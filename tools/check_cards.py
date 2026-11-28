@@ -1,5 +1,6 @@
 # Checks every tech card in index.json has its detail in r/<collection>.json with ingredients and steps.
 # Run from the repo root: python3 tools/check_cards.py  (fails on missing files, details, ingredients or steps)
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import json,os,math,collections
 d=json.load(open('index.json')); F=d['folders']; R=d['r']
 cache={}; prob=collections.Counter(); ex={}
