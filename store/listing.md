@@ -27,7 +27,7 @@ KNOW WHAT IS IN EVERY DISH
 • Vegetarian and vegan filters, calories and nutrition per portion
 
 LEARN
-• 14 modules and 64 short lessons: knife skills, food safety, meat and fish, sauces, pastry, bar and coffee, special diets and IDDSI, buffet sizing, food cost, team management
+• 20 modules and 98 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger and charcuterie, equipment, banquets, modern techniques, bar and coffee, special diets and IDDSI, food cost, team management
 • Tests with PDF certificates
 • Kitchen tools: doneness, sous-vide, salt and brines, yield, baker's percentage, buffet planner, food cost, glossary EN · BG · RU
 

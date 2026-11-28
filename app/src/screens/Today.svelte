@@ -65,7 +65,7 @@
 
   <section class="sec two">
     {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">Recipe of the day</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
-    <a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>{lessonsDone ? lessonsDone + " lessons done" : "14 modules, 64 lessons"}</b><small>Card of the day, tests and certificates</small></span></a>
+    <a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>{lessonsDone ? lessonsDone + " lessons done" : "20 modules, 98 lessons"}</b><small>Card of the day, tests and certificates</small></span></a>
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">Favourites</small><b>{nFav} saved recipe{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
 </div>
