@@ -5,7 +5,7 @@
 //
 // Accounts are optional: the app works without them. Signing in with Google gives a cloud copy,
 // shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
-// Anonymous usage counts need no account and store no device or person id.
+// Anonymous usage counts and error reports need no account and store no device or person id.
 
 const ORIGINS = ["https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -74,7 +74,8 @@ CREATE TABLE IF NOT EXISTS community (id TEXT PRIMARY KEY, uid TEXT NOT NULL, au
 CREATE INDEX IF NOT EXISTS community_at ON community(status, at);
 CREATE TABLE IF NOT EXISTS reports (cid TEXT NOT NULL, uid TEXT NOT NULL, PRIMARY KEY (cid, uid));
 CREATE TABLE IF NOT EXISTS stats (day TEXT NOT NULL, ev TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, ev, v));
-CREATE TABLE IF NOT EXISTS usage (device TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (device, day));`;
+CREATE TABLE IF NOT EXISTS usage (device TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (device, day));
+CREATE TABLE IF NOT EXISTS errs (day TEXT NOT NULL, v TEXT NOT NULL, msg TEXT NOT NULL, src TEXT NOT NULL, route TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, v, msg, src, route));`;
 let READY = false;
 async function ready(env) { if (READY) return; for (const s of SCHEMA.split(";").map((x) => x.trim()).filter(Boolean)) await env.DB.prepare(s).run(); READY = true; }
 const one = (env, sql, ...a) => env.DB.prepare(sql).bind(...a).first();
@@ -111,6 +112,22 @@ async function route(req, env, url) {
     const b = await body(), v = str(b.v, 20) || "?", evs = Array.isArray(b.ev) ? b.ev.slice(0, 40) : [];
     for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) await run(env, "INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1", day(), ev, v); }
     return { ok: true };
+  }
+  /* anonymous error reports: error text, file:line, app version and screen; no ids */
+  if (p === "/err" && m === "POST") {
+    const b = await body(), v = str(b.v, 20) || "?", es = Array.isArray(b.e) ? b.e.slice(0, 5) : [];
+    const clean = (x, n) => str(x, n).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "<email>").replace(/\?[^\s):]*/g, "");
+    for (const e of es) {
+      if (!e || typeof e !== "object") continue;
+      const msg = clean(e.m, 200), src = clean(e.s, 120), route = clean(e.r, 40).replace(/[^#a-z0-9-]/gi, "");
+      if (msg) await run(env, "INSERT INTO errs(day, v, msg, src, route, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(day, v, msg, src, route) DO UPDATE SET n = n + 1", day(), v, msg, src, route);
+    }
+    return { ok: true };
+  }
+  if (p === "/errors" && m === "GET") {
+    const u = await auth(req, env); if (!isAdmin(u, env)) fail(403, "admin");
+    const from = day(now() - (Number(url.searchParams.get("days")) || 7) * 864e5);
+    return { from, errors: await all(env, "SELECT v, msg, src, route, SUM(n) AS n, MAX(day) AS last FROM errs WHERE day >= ?1 GROUP BY v, msg, src, route ORDER BY n DESC LIMIT 100", from) };
   }
   if (p === "/stats" && m === "GET") {
     const u = await auth(req, env); if (!isAdmin(u, env)) fail(403, "admin");

@@ -69,6 +69,8 @@
       <div><Button href="#account">Sign in</Button></div>{/if}
     <label class="sw"><input type="checkbox" bind:checked={cloud.a.stats} onchange={() => cloud.save()} />
       <span><b>Send anonymous usage counts</b><small>Only which screens and tools are opened, with no account, device or person id. Helps decide what to improve.</small></span></label>
+    <label class="sw"><input type="checkbox" bind:checked={cloud.a.errs} onchange={() => cloud.save()} />
+      <span><b>Send error reports</b><small>If something breaks: the error text, app version and screen. No account, device or person id.</small></span></label>
   </section>
 
   <section class="card pad st" id="data">

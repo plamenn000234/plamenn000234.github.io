@@ -554,6 +554,18 @@ await test("simple screens: 4 recipe actions, the rest under More; allergens up 
   assert(p.errors.length === 0 && n.errors.length === 0, p.errors.concat(n.errors).join("; "));
 });
 
+await test("error reports: a crash is sent once with version and screen, not when turned off", async () => {
+  const p = await page(); await p.goto(BASE + "#tools"); await ready(p);
+  await p.evaluate((m) => { setTimeout(() => { throw new Error(m); }); setTimeout(() => { throw new Error(m); }, 10); }, "test boom " + RUN); await p.waitForTimeout(800);
+  const q = await page({ init: () => localStorage.setItem("cs-account", JSON.stringify({ errs: false })) }); await q.goto(BASE + "#tools"); await ready(q);
+  await q.evaluate((m) => setTimeout(() => { throw new Error(m); }), "test off " + RUN); await q.waitForTimeout(800);
+  const a = await p.evaluate(async (api) => (await fetch(api + "/auth/google", { method: "POST", body: JSON.stringify({ credential: "dev:9:admin@example.com:Admin" }) })).json(), API);
+  const r = await p.evaluate(async ([api, t]) => (await fetch(api + "/errors", { headers: { Authorization: "Bearer " + t } })).json(), [API, a.token]);
+  const e = r.errors.filter((x) => x.msg.includes("test boom " + RUN));
+  assert(e.length === 1 && e[0].n === 1 && e[0].route === "#tools", JSON.stringify(e));
+  assert(!r.errors.some((x) => x.msg.includes("test off " + RUN)), "sent while turned off");
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);

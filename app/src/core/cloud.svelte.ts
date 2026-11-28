@@ -11,8 +11,8 @@ const AK = "cs-account";
 
 export interface User { id: string; email: string; name: string }
 export interface KitchenRef { id: string; name: string; role: "owner" | "chef" | "cook" }
-interface Acct { token: string; user: User | null; kitchens: KitchenRef[]; syncAt: number; auto: boolean; stats: boolean }
-const blank = (): Acct => ({ token: "", user: null, kitchens: [], syncAt: 0, auto: true, stats: false });
+interface Acct { token: string; user: User | null; kitchens: KitchenRef[]; syncAt: number; auto: boolean; stats: boolean; errs: boolean }
+const blank = (): Acct => ({ token: "", user: null, kitchens: [], syncAt: 0, auto: true, stats: false, errs: true });
 function load(): Acct { try { return { ...blank(), ...JSON.parse(localStorage.getItem(AK) || "{}") }; } catch { return blank(); } }
 
 class Cloud {
@@ -113,7 +113,22 @@ function flush() {
   const body = JSON.stringify({ v: __APP_VERSION__, ev: evq.splice(0) });
   try { if (!navigator.sendBeacon?.(API + "/ev", new Blob([body], { type: "text/plain" }))) fetch(API + "/ev", { method: "POST", body, keepalive: true }).catch(() => {}); } catch {}
 }
-export function startStats() { track("open"); addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush()); addEventListener("pagehide", flush); }
+export function startStats() { track("open"); addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush()); addEventListener("pagehide", flush); startErrors(); }
+
+/* ---------- anonymous error reports: error text, file:line, version and screen; on by default, can be turned off ---------- */
+const sent = new Set<string>();
+function report(m: unknown, s: string) {
+  if (!cloud.a.errs || sent.size >= 5) return;
+  const msg = String(m || "").slice(0, 200); if (!msg || /ResizeObserver loop|Script error\.?$/i.test(msg)) return;
+  const src = s.replace(/^.*\/(v3\/)?/, "").slice(0, 120), r = location.hash.split("?")[0].slice(0, 40);
+  if (sent.has(msg)) return; sent.add(msg);
+  const body = JSON.stringify({ v: __APP_VERSION__, e: [{ m: msg, s: src, r }] });
+  try { if (!navigator.sendBeacon?.(API + "/err", new Blob([body], { type: "text/plain" }))) fetch(API + "/err", { method: "POST", body, keepalive: true }).catch(() => {}); } catch {}
+}
+function startErrors() {
+  addEventListener("error", (e) => { if (e.error || e.message) report(e.message, `${e.filename || ""}:${e.lineno || 0}:${e.colno || 0}`); });
+  addEventListener("unhandledrejection", (e) => { const x = e.reason; if (x && (x.name === "AbortError" || /Failed to fetch|NetworkError|Load failed/i.test(String(x.message || x)))) return; report(x?.message || x, String(x?.stack || "").split("\n").find((l) => /\.js:\d+/.test(l))?.trim() || ""); });
+}
 
 /* ---------- verifiable certificates ---------- */
 export const certUrl = (id: string) => API + "/c/" + id;
