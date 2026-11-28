@@ -85,6 +85,15 @@ await test("community: share, list and search without account, report hides afte
   eq((await api("GET", "/community")).j.list.length, 1, "restored");
   eq((await api("DELETE", "/community/" + cid, null, other.token)).s, 403, "not yours");
 });
+await test("error reports: anonymous, cleaned, admin only", async () => {
+  await api("POST", "/err", { v: "3.0.0", e: [{ m: "x is undefined for maria@example.com", s: "index.js?v=2:10:5", r: "#r-abc?p=4" }, { m: "" }, "bad"] });
+  await api("POST", "/err", { v: "3.0.0", e: [{ m: "x is undefined for maria@example.com", s: "index.js?v=2:10:5", r: "#r-abc?p=4" }] });
+  const admin = await login("9", "admin@example.com", "Admin"); const r = await api("GET", "/errors", null, admin.token);
+  const e = r.j.errors.find((x) => x.msg.startsWith("x is undefined"));
+  eq(e && e.n, 2, "counted twice"); eq(e.msg.includes("@"), false, "email removed"); eq(e.route, "#r-abc", "query removed"); eq(e.src, "index.js:10:5", "src");
+  const cook = await login("10", "cook2@example.com", "Cook"); eq((await api("GET", "/errors", null, cook.token)).s, 403, "not admin");
+});
+
 await test("anonymous stats: counts only, admin report", async () => {
   await api("POST", "/ev", { v: "3.0.0", ev: ["open", "tool:salt", "bad name!"] }); await api("POST", "/ev", { v: "3.0.0", ev: ["open"] });
   const admin = await login("9", "admin@example.com", "Admin"); const s = await api("GET", "/stats", null, admin.token);
