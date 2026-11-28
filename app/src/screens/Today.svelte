@@ -35,7 +35,7 @@
 
   {#if news.show}<section class="card news" aria-label="What's new">
     <div class="nh"><p class="eyebrow">New in Chefsheet</p><button class="ok" onclick={() => news.done()}>Got it</button></div>
-    <ul>{#each NEWS[0].items as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
+    <ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
   </section>{/if}
   <a class="hero press" href="#kitchen" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)">
     <div class="ht"><p class="eyebrow">Kitchen{o.lines.length ? " · current order" : ""}</p>
