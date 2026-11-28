@@ -73,9 +73,7 @@
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />Favourites {favs.v.length || ""}</a>
     <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>My recipes {folderCount[mineFolder()] || ""}</a>
     <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />What can I cook?</a>
-    <a class="chip" href="#community"><Icon name="book" size={14} />Community</a>
-    <a class="chip" href="#new">New recipe</a>
-    <a class="chip" href="#new-semi">New semi-finished</a>
+    <a class="chip" href="#new"><Icon name="plus" size={14} />New recipe</a>
   </div>
   {/if}
   {#if course >= 0}
@@ -134,6 +132,7 @@
         <div class="rack">{#each ids as i}<a class="coll" href="#c-{D.folders[i][1]}"><img src={dishImg(folderStyle(i)[1])} alt="" width="72" height="72" loading="lazy" /><span><b>{D.folders[i][0]}</b><small>{folderCount[i]} recipes</small></span></a>{/each}</div>
       </section>
     {/each}
+    <a class="sec card pad off press" href="#community"><div><b>Community recipes</b><p class="note">Recipes other cooks shared. Share your own from My recipes.</p></div><Icon name="fwd" size={18} /></a>
     <section class="sec card pad off"><div><b>Use it without internet</b><p class="note">Save every recipe collection on this phone, so recipes open in a basement kitchen or on a plane.</p></div><Button icon="check" onclick={saveOffline}>Save all recipes</Button></section>
   {/if}
 </div>

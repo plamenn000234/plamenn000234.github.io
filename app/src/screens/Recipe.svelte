@@ -24,7 +24,7 @@
   const r = $derived(byId.get(id));
   let d = $state<Detail | null>(null), err = $state(false);
   let p = $state(1);
-  let editNote = $state(false), draft = $state("");
+  let editNote = $state(false), draft = $state(""), more = $state(false);
   const note = $derived.by(() => { void notes.v; return r ? noteOf(r.id) : ""; });
   function saveNote() { if (!r) return; setNote(r.id, draft); editNote = false; toast.show(draft.trim() ? "Note saved" : "Note removed"); }
   let got = $state(new Set<string>()), done = $state(new Set<string>());
@@ -81,19 +81,23 @@
     <div><dt>Batch</dt><dd>{r.N}<small> portions</small></dd></div>
     <div><dt>Portion</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
     {#if r.kcal}<div><dt>Energy</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
+    <div class="k alg"><dt>Allergens</dt><dd class="sm">{r.algs.length ? r.algs.map((a) => ALG[a]).join(" · ") : "None of the 14"}</dd></div>
     {#if sh.txt || sh.temp}<div class="k"><dt>Keeps</dt><dd class="sm">{[sh.temp, sh.txt].filter(Boolean).join(" · ")}</dd></div>{/if}
   </dl>
   <div class="acts">
     <Button kind={io ? "line" : "pri"} icon={io ? "check" : "plus"} onclick={() => toast.show(addLine(r.id) ? "Added to the order" : "Removed from the order")}>{io ? "In the order" : "Add to order"}</Button>
-    <button class="rb" class:on={fav} aria-pressed={fav} aria-label="Favourite" onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><Icon name="star" size={20} /></button>
-    <button class="rb" aria-label="Share" onclick={() => shareText(r.t, text())}><Icon name="share" size={20} /></button>
-    <button class="rb" aria-label="Copy" onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={20} /></button>
     <a class="rb cookb" aria-label="Cook mode" title="Cook mode: one step at a time, the screen stays on" href="#cook-{r.id}?p={p}"><Icon name="flame" size={20} /></a>
-    <button class="rb" aria-label="PDF" title="PDF for {p} portions" onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={20} /></button>
-    <button class="rb" aria-label="Service card" title="Service card for the front of house" onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={20} /></button>
-    {#if r.mine}<a class="rb" aria-label="Edit" href="#edit-{r.id}"><Icon name="edit" size={20} /></a><a class="rb" aria-label="Share with the community" title="Share with the community" href="#community?share={r.id}"><Icon name="share" size={20} /></a>
-    {:else}<a class="rb" aria-label="Make it mine" title="Make it mine: a copy you can edit" href="#new?from={r.id}"><Icon name="edit" size={20} /></a>{/if}
+    <button class="rb" class:on={fav} aria-pressed={fav} aria-label="Favourite" onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><Icon name="star" size={20} /></button>
+    <button class="rb" class:open={more} aria-expanded={more} aria-label="More" onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
+  {#if more}<div class="menu card" role="group" aria-label="More for this recipe">
+    <button aria-label="PDF" onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>PDF for {p} portions</span></button>
+    <button aria-label="Service card" onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>Service card for the waiters</span></button>
+    <button aria-label="Share" onclick={() => shareText(r.t, text())}><Icon name="share" size={18} /><span>Share as text</span></button>
+    <button aria-label="Copy" onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>Copy as text</span></button>
+    {#if r.mine}<a aria-label="Edit" href="#edit-{r.id}"><Icon name="edit" size={18} /><span>Edit</span></a><a aria-label="Share with the community" href="#community?share={r.id}"><Icon name="book" size={18} /><span>Share with the community</span></a>
+    {:else}<a aria-label="Make it mine" href="#new?from={r.id}"><Icon name="edit" size={18} /><span>Make it mine: a copy you can edit</span></a>{/if}
+  </div>{/if}
 
   <section class="bench" aria-label="Tools for this recipe">
     <p class="eyebrow">Tools for this batch</p>
@@ -186,6 +190,12 @@
   .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 4px; }
   .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); transition: transform .18s var(--ease); }
   .rb:active { transform: scale(.9); }
+  .rb.open { background: var(--ink); color: var(--surface); box-shadow: none; }
+  .menu { max-width: 420px; margin: 12px auto 0; padding: 6px; display: grid; }
+  .menu button, .menu a { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 12px; border-radius: var(--r-s); font-size: 15px; color: var(--ink); text-align: left; }
+  .menu button:active, .menu a:active { background: var(--hair); }
+  .menu :global(.ic) { color: var(--muted); }
+  .pass div.alg dd { color: var(--accent); font-weight: 600; }
   .rb.on { color: var(--accent); background: var(--accent-soft); box-shadow: none; }
   .rb.on :global(path) { fill: currentColor; }
   .bench { margin: 30px 0 6px; }

@@ -170,6 +170,7 @@ await test("guest allergens: QR in the allergen matrix, link opens a clean page,
 
 await test("recipe PDF and service card", async () => {
   const { p, ids } = await withOrder(); await p.goto(BASE + "#r-" + ids[0]); await p.waitForSelector(".ing li");
+  await p.click("button[aria-label='More']");
   let f = await download(p, () => p.click("button[aria-label='PDF']")); assert(/p\.pdf$/.test(f), f);
   f = await download(p, () => p.click("button[aria-label='Service card']")); assert(/^Service_Card_/.test(f), f);
 });
@@ -198,7 +199,7 @@ await test("make it mine: copy a library recipe, note carried over; notes show i
   await p.goto(BASE + "#cook-" + rid); await p.waitForSelector(".cn:has-text('Plate on 28 cm.')");
   await p.goto(BASE + "#r-" + rid); await p.waitForSelector(".ing li");
   const nIng = await p.locator(".ing li:not(.yl)").count();
-  await p.click("a[aria-label='Make it mine']"); await p.waitForSelector("h1:has-text('Make it mine')");
+  await p.click("button[aria-label='More']"); await p.click("a[aria-label='Make it mine']"); await p.waitForSelector("h1:has-text('Make it mine')");
   await p.waitForFunction(() => document.querySelector("#ed-name").value.length > 0);
   const rows = await p.locator(".ir").count(); assert(rows > 0 && rows <= nIng, `rows ${rows} vs ${nIng}`);
   if (SHOTS) await p.screenshot({ path: SHOTS + "/make-mine.png", fullPage: true });
@@ -539,6 +540,18 @@ await test("recipes by dish: soups, then fish, then a cuisine; old Bulgarian lin
   await p.goto(BASE + "#c-bulgarian-classics"); await p.waitForSelector("h1:has-text('Adriatic & Balkan')");
   await p.fill("input[aria-label='Search recipes']", "banitsa"); await p.waitForSelector("a.row");
   assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("simple screens: 4 recipe actions, the rest under More; allergens up top; 3 news items at most", async () => {
+  const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
+  assert(await p.locator(".chips .chip").count() <= 4, "too many chips on Recipes");
+  await p.fill("input[aria-label='Search recipes']", "baba ganoush"); await p.waitForSelector("a.row"); await p.click("a.row >> nth=0"); await p.waitForSelector(".ing li");
+  assert(await p.locator(".acts > *").count() === 4, "recipe actions " + await p.locator(".acts > *").count());
+  await p.waitForSelector(".pass .alg:has-text('Sesame')");
+  assert(await p.locator(".menu").count() === 0, "menu open"); await p.click("button[aria-label='More']"); await p.waitForSelector(".menu button:has-text('Service card')");
+  const n = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); } } }); await n.goto(BASE); await ready(n);
+  await n.waitForSelector(".news li"); assert(await n.locator(".news li").count() <= 3, "news items");
+  assert(p.errors.length === 0 && n.errors.length === 0, p.errors.concat(n.errors).join("; "));
 });
 
 await b.close();

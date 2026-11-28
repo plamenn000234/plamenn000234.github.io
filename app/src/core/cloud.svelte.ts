@@ -12,7 +12,7 @@ const AK = "cs-account";
 export interface User { id: string; email: string; name: string }
 export interface KitchenRef { id: string; name: string; role: "owner" | "chef" | "cook" }
 interface Acct { token: string; user: User | null; kitchens: KitchenRef[]; syncAt: number; auto: boolean; stats: boolean }
-const blank = (): Acct => ({ token: "", user: null, kitchens: [], syncAt: 0, auto: true, stats: true });
+const blank = (): Acct => ({ token: "", user: null, kitchens: [], syncAt: 0, auto: true, stats: false });
 function load(): Acct { try { return { ...blank(), ...JSON.parse(localStorage.getItem(AK) || "{}") }; } catch { return blank(); } }
 
 class Cloud {
