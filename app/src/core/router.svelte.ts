@@ -28,6 +28,7 @@ export function parse(h: string): Route {
   if (h === "#recipes-have") return { tab: "recipes", view: "recipes", arg: "have", q };
   if ((a = m("#c-")) != null) return { tab: "recipes", view: "recipes", arg: "c:" + a, q };
   if ((a = m("#d-")) != null) return { tab: "recipes", view: "recipes", arg: "d:" + a, q };
+  if ((a = m("#season-")) != null) return { tab: "recipes", view: "season", arg: a, q };
   if ((a = m("#cook-")) != null) return { tab: "recipes", view: "cook", arg: a, q };
   if ((a = m("#r-")) != null) return { tab: "recipes", view: "recipe", arg: a, q };
   if (h === "#guest") return { tab: "app", view: "guest", arg: "", q };

@@ -10,6 +10,10 @@
   import { read, KEYS } from "../core/store.svelte";
   import { timers } from "../core/ui.svelte";
   import { news, NEWS } from "../core/news.svelte";
+  import SeasonCard from "../ui/SeasonCard.svelte";
+  import { activeSeason, hideSeason } from "../core/seasons";
+  const sea = activeSeason();
+  let seaShow = $state(!!sea);
   import { H, dueToday } from "../core/haccp.svelte";
   const nDue = H.v.on ? dueToday().length : 0;
   import { S, low } from "../core/stock.svelte";
@@ -33,6 +37,7 @@
 <div class="page">
   <div class="head"><p class="eyebrow">{dateStr}</p><h1>{hello}</h1></div>
 
+  {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
   {#if news.show}<section class="card news" aria-label="What's new">
     <div class="nh"><p class="eyebrow">New in Chefsheet</p><button class="ok" onclick={() => news.done()}>Got it</button></div>
     <ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
@@ -76,6 +81,7 @@
   .news ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
   .news a { display: grid; gap: 2px; padding: 8px 0; color: var(--ink); box-shadow: inset 0 -1px 0 var(--hair); } .news li:last-child a { box-shadow: none; }
   .news b { font: 600 15px var(--f-display); } .news small { font-size: 13px; color: var(--muted); }
+  .seawrap { margin-bottom: 14px; }
   .head { margin: 22px 0 20px; display: grid; gap: 6px; }
   h1 { font-size: 36px; }
   .hero { position: relative; display: grid; gap: 18px; padding: 22px 22px 20px; border-radius: 24px; color: var(--hero-ink); overflow: hidden;
