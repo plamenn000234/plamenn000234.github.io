@@ -55,9 +55,10 @@ jobs:
         if: env.KEYSTORE_FILE != ''
         run: |
           mkdir -p release
-          cp android/app/build/outputs/bundle/release/app-release.aab release/chefsheet-v4.aab
+          V=$(grep -oP 'versionCode \K[0-9]+' android/app/build.gradle)
+          cp android/app/build/outputs/bundle/release/app-release.aab release/chefsheet-v$V.aab
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add release/chefsheet-v4.aab
-          git commit -m "Signed app bundle v4" || exit 0
+          git add release/chefsheet-v$V.aab
+          git commit -m "Signed app bundle v$V" || exit 0
           git push
