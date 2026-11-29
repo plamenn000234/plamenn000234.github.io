@@ -512,7 +512,7 @@ await test("games: rank on Learn, weekly challenge, result link to the team tabl
   // blitz
   await p.goto(BASE + "#blitz"); await ready(p); await p.click("button:has-text('Start')"); await p.waitForSelector(".bq");
   for (let i = 0; i < 5; i++) await p.locator(".bq .opts button").first().click();
-  await p.click("button:has-text('Stop')"); await p.waitForSelector(".res .num");
+  await p.click(".acts button:text-is('Stop')"); await p.waitForSelector(".res .num");
   // badges: food safety (m3 passed) and perfect test are earned
   await p.goto(BASE + "#badges"); await ready(p); await p.waitForSelector(".bgrid");
   assert(await p.locator(".bd:not(.off)").count() >= 4, "badges " + await p.locator(".bd:not(.off)").count());
