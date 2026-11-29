@@ -118,23 +118,9 @@ ART["five-rules"] = () => {
 ART["core-temps"] = ART["five-rules"];
 
 ART["standard-cuts"] = () => {
-  const S = 2.3, ax = Math.cos(Math.PI / 6);
-  const box = (w, h, d) => {
-    const P = (X, Y, Z) => [(X - Z) * ax * S, (X + Z) * 0.5 * S - Y * S];
-    const pts = [[0, 0, 0], [w, 0, 0], [w, 0, d], [0, 0, d], [0, h, 0], [w, h, 0], [w, h, d], [0, h, d]].map((p) => P(...p));
-    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), mx = Math.min(...xs), my = Math.min(...ys);
-    const f = (i) => (pts[i][0] - mx + 2).toFixed(1) + "," + (pts[i][1] - my + 2).toFixed(1);
-    const pg = (ix, c) => `<polygon points="${ix.map(f).join(" ")}" fill="${c}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`;
-    return { w: Math.max(...xs) - mx + 4, h: Math.max(...ys) - my + 4, s: pg([4, 5, 6, 7], G1) + pg([1, 2, 6, 5], G3) + pg([2, 3, 7, 6], G2) };
-  };
-  const cuts = [["Brunoise", "3 mm", "Garnish, sauces", [3, 3, 3]], ["Small dice", "5 mm", "Soups, risotto base", [5, 5, 5]], ["Medium dice", "12 mm", "Roast veg, ragout", [12, 12, 12]], ["Large dice", "20 mm", "Stews, stocks", [20, 20, 20]], ["Julienne", "3 × 3 × 50 mm", "Salads, stir-fry", [3, 3, 50]], ["Bâtonnet", "6 × 6 × 60 mm", "Crudités, sides", [6, 6, 60]], ["Paysanne", "12 × 12 × 3 mm", "Soups", [12, 3, 12]], ["Chiffonade", "1–2 mm ribbons", "Basil, spinach", null]];
-  const it = cuts.map(([n, sz, use, d]) => {
-    let svg;
-    if (d) { const b = box(...d); svg = `<svg viewBox="0 0 ${b.w.toFixed(1)} ${b.h.toFixed(1)}" width="${b.w.toFixed(0)}">${b.s}</svg>`; }
-    else svg = `<svg viewBox="0 0 110 50" width="110">${[0, 1, 2, 3, 4].map((i) => `<path d="M8 ${42 - i * 7} C40 ${30 - i * 7} 70 ${46 - i * 7} 102 ${34 - i * 7}" fill="none" stroke="${INK}" stroke-width="1"/>`).join("")}</svg>`;
-    return `<div class="ci"><div class="pic">${svg}</div><b>${n}</b><span>${sz}</span><small>${use}</small></div>`;
-  }).join("");
-  return fig("Classic cuts", "Every piece drawn to the same scale.", `<div class="cg">${it}</div>`);
+  const cuts = [["brunoise", "Brunoise", "3 × 3 × 3 mm", "Garnish, sauces"], ["small-dice", "Small dice", "5 × 5 × 5 mm", "Soups, risotto base"], ["medium-dice", "Medium dice", "12 × 12 × 12 mm", "Roast veg, ragout"], ["large-dice", "Large dice", "20 × 20 × 20 mm", "Stews, stocks"], ["julienne", "Julienne", "3 × 3 × 50 mm", "Salads, stir-fry"], ["batonnet", "Bâtonnet", "6 × 6 × 60 mm", "Crudités, sides"], ["paysanne", "Paysanne", "12 × 12 × 3 mm", "Soups"], ["chiffonade", "Chiffonade", "1–2 mm ribbons", "Basil, spinach"]];
+  const it = cuts.map(([f, n, sz, use]) => `<div class="ci"><div class="pic"><img src="${src("cut-" + f)}" alt="" loading="lazy"></div><b>${n}</b><span>${sz}</span><small>${use}</small></div>`).join("");
+  return fig("Classic cuts", "Same size, same cooking time.", `<div class="cg">${it}</div>`, "Square off the vegetable first, cut planks, then sticks, then dice.");
 };
 
 ART["mise-en-place"] = () => {

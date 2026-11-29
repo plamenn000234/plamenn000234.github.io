@@ -38,7 +38,7 @@ await test("lesson diagrams: pictures load, no page errors, no sideways scroll",
   const p = await page({ vp: { width: 360, height: 780 } });
   for (const id of ["beef-cuts", "pork-lamb", "poultry-breakdown", "fish-prep", "sharpening", "combi-oven", "blast-chiller", "vacuum-kit", "fryer-small", "foams-siphon", "spherification", "shaping-baking", "mise-en-place", "five-rules", "standard-cuts"]) {
     await p.goto(BASE + "#l-" + id); await p.reload(); await ready(p); await p.waitForSelector(".art .lart", { timeout: 10000 });
-    const bad = await p.evaluate(async () => { const ims = [...document.querySelectorAll(".art image")].map((i) => i.getAttribute("href"));
+    const bad = await p.evaluate(async () => { const ims = [...document.querySelectorAll(".art image, .art img")].map((i) => i.getAttribute("href") || i.getAttribute("src"));
       const r = await Promise.all(ims.map((u) => fetch(u).then((x) => x.ok).catch(() => false))); return ims.filter((_, i) => !r[i]); });
     assert(bad.length === 0, id + ": missing " + bad.join(", ")); await noHScroll(p);
   }
@@ -224,7 +224,7 @@ await test("learn: lesson with diagram, mark done, test, mistakes, card of the d
   const p = await page(); await p.goto(BASE + "#learn"); await ready(p); await p.waitForSelector(".mods li");
   const mid = await p.$eval(".mods a", (a) => a.getAttribute("href").slice(3));
   await p.click(".mods a"); await p.waitForSelector(".ls a");
-  await p.goto(BASE + "#l-standard-cuts?by=Chef%20Ivan&due=2030-01-01"); await p.waitForSelector(".lart svg");
+  await p.goto(BASE + "#l-standard-cuts?by=Chef%20Ivan&due=2030-01-01"); await p.waitForSelector(".lart .ci img");
   assert((await p.evaluate(() => location.hash)) === "#l-standard-cuts", "query not stripped");
   await p.waitForSelector("text=From Chef Ivan");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/lesson.png", fullPage: true });
