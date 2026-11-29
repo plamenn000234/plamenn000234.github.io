@@ -2,7 +2,7 @@
   // The optional account: sign in with Google, cloud copy, kitchens, sign out, delete.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
-  import { cloud, googleButton, signOut, deleteAccount, refresh, pushCopy, pullCopy, tryApi, api, errText, syncNow } from "../core/cloud.svelte";
+  import { cloud, teamOn, googleButton, signOut, deleteAccount, refresh, pushCopy, pullCopy, tryApi, api, errText, syncNow } from "../core/cloud.svelte";
   import { toast } from "../core/ui.svelte";
   import { fmtD } from "../core/files";
   import { router } from "../core/router.svelte";
@@ -40,10 +40,10 @@
       <h2>Sign in to keep your kitchen in the cloud</h2>
       <ul class="ben">
         <li><Icon name="check" size={16} /><span><b>Cloud copy</b> of everything you saved: open it on a new phone or tablet.</span></li>
-        <li><Icon name="kitchen" size={16} /><span><b>Shared kitchen</b>: invite your team with a code, give roles, share recipes.</span></li>
-        <li><Icon name="tool-prep" size={16} /><span><b>Live prep board</b>: tasks for the shift, cooks tick them off, everyone sees it at once.</span></li>
+        {#if teamOn()}<li><Icon name="kitchen" size={16} /><span><b>Shared kitchen</b>: invite your team with a code, give roles, share recipes.</span></li>
+        <li><Icon name="tool-prep" size={16} /><span><b>Live prep board</b>: tasks for the shift, cooks tick them off, everyone sees it at once.</span></li>{/if}
         <li><Icon name="learn-cert" size={16} /><span><b>Certificates with a QR</b> that an employer can check.</span></li>
-        <li><Icon name="book" size={16} /><span><b>Share recipes</b> with other cooks in the community.</span></li>
+        {#if teamOn()}<li><Icon name="book" size={16} /><span><b>Share recipes</b> with other cooks in the community.</span></li>{/if}
       </ul>
       <div class="g" bind:this={gEl}></div>
       {#if gState === "no"}<p class="note">{isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on plamenn000234.github.io/v3/ in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online."}</p>{/if}
@@ -59,7 +59,8 @@
       <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>Save now</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud"}</Button></div>
     </section>
     {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>Admin</b><small>Recipe reports, app errors, usage, community</small></span><Icon name="fwd" size={16} /></a>{/if}
-    <section class="card pad st">
+    {#if !teamOn()}<a class="card pad row" href="#settings"><Icon name="kitchen" size={18} /><span><b>Shared kitchen for your team</b><small>Turn on in Settings → Extra sections → Team and community</small></span><Icon name="fwd" size={16} /></a>
+    {:else}<section class="card pad st">
       <h2>Kitchens</h2>
       {#if cloud.a.kitchens.length}<div class="ks">{#each cloud.a.kitchens as k (k.id)}<a class="row" href="#team-{k.id}"><Icon name="kitchen" size={18} /><span><b>{k.name}</b><small>{ROLE[k.role]}</small></span><Icon name="fwd" size={16} /></a>{/each}</div>
       {:else}<p class="note">Make a kitchen for your team, or join one with the code from your chef.</p>{/if}
@@ -67,7 +68,7 @@
         <div class="add"><label class="tf"><span>New kitchen</span><input bind:value={kName} placeholder="e.g. Hotel main kitchen" maxlength="60" onkeydown={(e) => e.key === "Enter" && create()} /></label><Button icon="plus" onclick={create}>Create</Button></div>
         <div class="add"><label class="tf"><span>Join with a code</span><input bind:value={kCode} placeholder="6 letters" maxlength="12" autocapitalize="characters" onkeydown={(e) => e.key === "Enter" && join()} /></label><Button onclick={join}>Join</Button></div>
       </div>
-    </section>
+    </section>{/if}
     <section class="card pad st">
       <div class="acts"><Button icon="back" onclick={() => signOut().then(() => toast.show("Signed out. Your data stays on this device"))}>Sign out</Button>
         <Button icon="trash" onclick={() => confirm("del", () => deleteAccount().then(() => toast.show("Account and cloud data deleted")).catch((e) => toast.show(errText(e))))}>{arm === "del" ? "Tap again: delete forever" : "Delete account"}</Button></div>

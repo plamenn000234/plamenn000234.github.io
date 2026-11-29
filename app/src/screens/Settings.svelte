@@ -75,6 +75,8 @@
       <span><b>Stock and write-offs</b><small>What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen.</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={seaOn} onchange={() => { setSeasonsOn(seaOn); toast.show(seaOn ? "Holiday packs are on" : "Holiday packs hidden"); }} />
       <span><b>Holiday packs</b><small>Before Christmas, New Year, Easter and other big holidays: festive tech cards on Today and in Recipes.</small></span></label>
+    <label class="sw"><input type="checkbox" bind:checked={cloud.a.team} onchange={() => { cloud.save(); toast.show(cloud.a.team ? "Team and community are on" : "Team and community hidden"); }} />
+      <span><b>Team and community</b><small>Shared kitchen with roles, live prep board, community recipes and the leaderboard. Needs a free account.</small></span></label>
   </section>
 
   <section class="card pad st" id="reminders">
@@ -97,7 +99,7 @@
   <section class="card pad st">
     <h2>Account</h2>
     {#if cloud.signed}<a class="row" href="#account"><Icon name="check" size={18} /><span>{cloud.a.user?.name} · cloud copy, kitchens</span><Icon name="fwd" size={16} /></a>
-    {:else}<p class="note">Optional. Sign in for a cloud copy, a shared kitchen with your team, a live prep board and certificates with a QR. Without it everything works as now.</p>
+    {:else}<p class="note">Optional. Sign in for a cloud copy on all your devices and certificates with a QR. Without it everything works as now.</p>
       <div><Button href="#account">Sign in</Button></div>{/if}
     <label class="sw"><input type="checkbox" bind:checked={cloud.a.stats} onchange={() => cloud.save()} />
       <span><b>Send anonymous usage counts</b><small>Only which screens and tools are opened, with no account, device or person id. Helps decide what to improve.</small></span></label>
