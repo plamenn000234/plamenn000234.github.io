@@ -92,13 +92,29 @@
   .art :global(.ci) { background: #fff; border-radius: 14px; padding: 8px; text-align: center; min-width: 0; }
   .art :global(.ci .pic) { height: 84px; display: flex; align-items: flex-end; justify-content: center; }
   .art :global(.ci b) { display: block; font-size: 14px; margin-top: 4px; }
-  .art :global(.ci span) { font-size: 11px; color: #D9480F; font-weight: 700; }
+  .art :global(.ci span) { font-size: 11px; color: #C2410C; font-weight: 700; }
   .art :global(.ci small) { display: block; font-size: 11px; color: #5E646C; }
   .art :global(.lg) { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 12px; font-weight: 700; }
   .art :global(.lg i) { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -2px; }
   .art :global(ol) { margin: 10px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
   .art :global(.yb) { display: flex; height: 26px; border-radius: 9px; overflow: hidden; margin-top: 10px; font-size: 11.5px; font-weight: 800; }
   .art :global(.yb span) { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; }
+  .art :global(.lart > svg) { margin: 0 auto; }
+  .art :global(.lk) { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.4; }
+  .art :global(.lk li) { display: flex; gap: 9px; align-items: flex-start; }
+  .art :global(.lk i) { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: #C2410C; }
+  .art :global(.lk i.sw) { color: #1A1D21; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(26, 29, 33, .25); }
+  .art :global(.lk b) { font-weight: 700; }
+  .art :global(.pk) { display: grid; grid-template-columns: minmax(0, 42%) 1fr; gap: 12px; align-items: center; }
+  .art :global(.pc) { max-width: 240px; margin: 0 auto; }
+  .art :global(.pk .lk) { margin: 0; font-size: 13px; }
+  .art :global(.tg) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; font-size: 12px; line-height: 1.35; color: #5E646C; }
+  .art :global(.tg.two) { grid-template-columns: 1fr 1fr; }
+  .art :global(.tg span) { background: #fff; border-radius: 12px; padding: 8px 10px; }
+  .art :global(.tg b) { display: block; font-size: 13px; color: #1A1D21; margin-bottom: 2px; }
+  .art :global(.lsub) { margin: 4px 0 6px; font-size: 13px; font-weight: 700; }
+  .art :global(.lsub ~ .lsub) { margin-top: 18px; }
+  .art :global(.gap) { height: 16px; }
   .art :global(.lcap) { margin: 10px 0 0; font-size: 12px; color: #5E646C; }
-  .art { --accent: #D9480F; --muted: #5E646C; --surface: #fff; --ink: #1A1917; }
+  .art { --accent: #C2410C; --muted: #5E646C; --surface: #fff; --ink: #1A1917; }
 </style>

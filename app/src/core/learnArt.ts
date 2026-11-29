@@ -1,56 +1,204 @@
 // @ts-nocheck
-// Lesson diagrams drawn in SVG (ported from 2.x as is). Each returns an HTML string for {@html}; the content is our own, not user input.
-const ART={};
-const artFig=(t,sub,body,cap)=>`<figure class="lart"><figcaption><b>${t}</b><small>${sub}</small></figcaption>${body}${cap?`<p class="lcap">${cap}</p>`:""}</figure>`;
-function shadeHex(hex,k){const n=parseInt(hex.slice(1),16);return `rgb(${[n>>16,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*k))).join(",")})`}
-ART["standard-cuts"]=()=>{const S=2.1,ax=Math.cos(Math.PI/6);
-  const box=(w,h,d,col)=>{const W=w*S,H=h*S,Dd=d*S,P=(x,y,z)=>[x*ax-z*ax,x*.5+z*.5-y];
-    const pts=[[0,0,0],[W,0,0],[W,0,Dd],[0,0,Dd],[0,H,0],[W,H,0],[W,H,Dd],[0,H,Dd]].map(p=>P(...p));
-    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys);
-    const f=i=>(pts[i][0]-mx+3).toFixed(1)+","+(pts[i][1]-my+3).toFixed(1);
-    const poly=(ix,c)=>`<polygon points="${ix.map(f).join(" ")}" fill="${c}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>`;
-    return {w:Math.max(...xs)-mx+6,h:Math.max(...ys)-my+6,s:poly([4,5,6,7],shadeHex(col,1.18))+poly([1,2,6,5],shadeHex(col,.82))+poly([2,3,7,6],col)}};
-  const cuts=[["Brunoise","3 × 3 × 3 mm","Garnish, sauces",[3,3,3],"#F2B84B"],["Small dice","5 × 5 × 5 mm","Soups, risotto base",[5,5,5],"#E98A3A"],["Medium dice","12 × 12 × 12 mm","Roast veg, ragout",[12,12,12],"#E2552B"],["Large dice","20 × 20 × 20 mm","Stews, stocks",[20,20,20],"#B9431F"],
-    ["Julienne","3 × 3 × 50 mm","Salads, stir-fry",[3,3,50],"#6BAF5B"],["Bâtonnet","6 × 6 × 60 mm","Crudités, sides",[6,6,60],"#3E8E5A"],["Paysanne","12 × 12 × 3 mm","Soups",[12,3,12],"#E8A317"],["Chiffonade","1–2 mm ribbons","Basil, spinach",null,"#21875A"]];
-  const it=cuts.map(([n,sz,use,dim,col])=>{let svg;
-    if(dim){const b=box(dim[0],dim[1],dim[2],col),cnt=dim[0]<=3&&dim[2]<=3?5:dim[0]<=6&&dim[2]<=6?3:1;let inner="";
-      for(let i=0;i<cnt;i++){const ox=(i%3)*b.w*.62+Math.floor(i/3)*b.w*.3,oy=Math.floor(i/3)*-b.h*.55+(cnt>3?b.h*.55:0);inner+=`<g transform="translate(${ox.toFixed(1)},${oy.toFixed(1)})">${b.s}</g>`}
-      const W=cnt>1?b.w*2.3+(cnt>3?b.w*.3:0):b.w,H=b.h*(cnt>3?1.55:1);svg=`<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" width="${W.toFixed(0)}" height="${H.toFixed(0)}">${inner}</svg>`}
-    else svg=`<svg viewBox="0 0 120 60" width="110" height="55">${[0,1,2,3,4,5].map(i=>`<path d="M${10+i*4} ${50-i*7} q30 -${10+i} 60 0 t40 -4" fill="none" stroke="${shadeHex(col,1-i*.05)}" stroke-width="5" stroke-linecap="round"/>`).join("")}</svg>`;
-    return `<div class="ci"><div class="pic">${svg}</div><b>${n}</b><span>${sz}</span><small>${use}</small></div>`}).join("");
-  let tk="";for(let mm=0;mm<=40;mm++){const x=(4+mm*S*ax).toFixed(1);tk+=`<line x1="${x}" x2="${x}" y1="2" y2="${mm%10===0?16:mm%5===0?11:7}"/>`}
-  return artFig("Classic cuts","All pieces drawn at the same scale.",`<div class="cg">${it}</div><div style="display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)"><svg width="82" height="20" viewBox="0 0 82 20"><g stroke="currentColor" stroke-width="1.2">${tk}</g></svg>40 mm at the same scale</div>`)};
-ART["protein-texture"]=()=>{const G="#E2552B",Ro="#F2B84B",B="#8C5A3C";
-  const parts=[["Chuck",B,"60,50 90,40 120,42 120,100 60,100",88,74],["Rib",Ro,"120,42 160,44 160,100 120,100",140,74],["Striploin",G,"160,44 200,45 200,100 160,100",180,68],["Sirloin",G,"200,45 235,44 235,100 200,100",217,74],
-    ["Round",Ro,"235,44 275,42 292,56 290,100 282,130 235,130",260,90],["Brisket",B,"60,100 110,100 110,128 85,132 64,121",86,116],["Plate",B,"110,100 175,100 175,132 110,128",142,118],["Flank",G,"175,100 235,100 235,130 175,132",205,118],
-    ["Shank",B,"76,129 105,130 103,166 86,166",94,152],["Shank",B,"240,130 272,130 268,166 250,166",257,152]];
-  const sv=`<svg viewBox="0 0 310 172" width="310"><polygon points="60,50 30,50 12,62 14,82 32,93 60,100" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/><circle cx="34" cy="64" r="2.4" fill="currentColor"/><path d="M291 58 q12 18 6 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    ${parts.map(([n,c,pts])=>`<polygon points="${pts}" fill="${c}" fill-opacity=".85" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>`).join("")}
-    ${parts.map(([n,c,pts,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${n==="Shank"?7.5:n.length>7?8.5:9.5}" font-weight="800" ${c===B?'style="fill:#fff"':""}>${n}</text>`).join("")}
-    <text x="180" y="88" text-anchor="middle" font-size="7.5" font-weight="700" style="fill:#fff">+ fillet</text></svg>`;
-  return artFig("Beef: match the method to the cut","Muscles that work hard have more collagen and need time.",sv+`<div class="lg"><span><i style="background:${G}"></i>Grill, sear, short</span><span><i style="background:${Ro}"></i>Roast, slice thin</span><span><i style="background:${B}"></i>Braise, long and slow</span></div>`)};
-ART["fish-prep"]=()=>{const A="var(--accent)";
-  const sv=`<svg viewBox="0 0 320 150" width="320"><path d="M18 75 C60 22 200 18 252 60 L302 28 L292 75 L302 122 L252 90 C200 132 60 128 18 75 Z" fill="#9DB7C9" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M120 33 L150 10 L190 30" fill="#7F9DB2" stroke="currentColor" stroke-width="1.2"/><path d="M150 118 L170 138 L195 116" fill="#7F9DB2" stroke="currentColor" stroke-width="1.2"/>
-    <path d="M90 96 C130 112 200 110 240 92" fill="#F6E3D6" fill-opacity=".8" stroke="none"/><circle cx="46" cy="66" r="5" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/><circle cx="46" cy="66" r="2" fill="currentColor"/>
-    <path d="M80 36 Q68 75 80 114" fill="none" stroke="${A}" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M84 75 L250 75" fill="none" stroke="${A}" stroke-width="2.4" stroke-dasharray="5 4"/>
-    <g stroke="currentColor" stroke-width="1.2">${[0,1,2,3,4,5,6].map(i=>`<line x1="${100+i*9}" y1="60" x2="${103+i*9}" y2="70"/>`).join("")}</g>
-    ${[[80,26,1],[160,86,2],[127,50,3],[168,106,4]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="8" fill="${A}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="800" style="fill:#fff">${n}</text>`).join("")}</svg>`;
-  return artFig("Round fish: four cuts","Sea bass, sea bream, trout. Blue board, sharp flexible knife.",sv+`<ol><li>Cut behind the head and gills, down to the bone.</li><li>Fillet along the backbone, tail to head, knife flat on the bones.</li><li>Pull pin bones with tweezers, against the grain.</li><li>Trim the belly flap and fins; bones go to fumet.</li></ol>
-    <div class="yb"><span style="width:42%;background:var(--accent);color:#fff">Fillets 40–45 %</span><span style="flex:1;background:var(--surface);color:var(--muted)">Head, frame, skin, trim</span></div>`)};
-ART["five-rules"]=()=>{const y=t=>250-(t+20)*2.3;
-  const band=(a,b,c,lab,sub,mt)=>{const m=mt!=null?y(mt):(y(a)+y(b))/2;return `<rect x="40" y="${y(b)}" width="26" height="${y(a)-y(b)}" fill="${c}"/><line x1="66" x2="104" y1="${m}" y2="${m}" stroke="${c}" stroke-width="2"/><text x="110" y="${m-2}" font-size="11" font-weight="800">${lab}</text><text x="110" y="${m+11}" font-size="9.5" opacity=".7">${sub}</text>`};
-  let tk="";for(let t=-20;t<=80;t+=10)tk+=`<line x1="30" x2="40" y1="${y(t)}" y2="${y(t)}" stroke="currentColor"/><text x="26" y="${y(t)+3}" font-size="8.5" text-anchor="end" opacity=".7">${t}</text>`;
-  const sv=`<svg viewBox="0 0 320 290" width="320"><rect x="40" y="${y(80)}" width="26" height="${y(-20)-y(80)}" rx="13" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
-    ${band(-20,-18,"#4C7BD9","Freezer","−18 °C or colder")}${band(0,4,"#7DB7E8","Fridge","0–4 °C, record twice per shift")}${band(5,62,"#F0A08A","Danger zone","5–63 °C: bacteria grow fast")}${band(63,80,"#F2B84B","Hot holding","63 °C or above",67)}
-    <line x1="40" x2="318" y1="${y(75)}" y2="${y(75)}" stroke="#C8341C" stroke-width="2" stroke-dasharray="5 3"/><text x="318" y="${y(75)-4}" text-anchor="end" font-size="10" font-weight="800" style="fill:#C8341C">Cook / reheat 75 °C core</text>
-    <line x1="40" x2="318" y1="${y(10)}" y2="${y(10)}" stroke="#4C7BD9" stroke-width="1.6" stroke-dasharray="3 3"/><text x="318" y="${y(10)-4}" text-anchor="end" font-size="10" font-weight="800" style="fill:#4C7BD9">Cool below 10 °C within 2 h</text>
-    <circle cx="53" cy="${y(-20)+12}" r="16" fill="#C8341C" stroke="currentColor" stroke-width="1.2"/>${tk}</svg>`;
-  return artFig("Temperature zones","Keep food out of the danger zone, or move it through fast.",sv)};
-ART["core-temps"]=ART["five-rules"];
-ART["mise-en-place"]=()=>{const k=.25,W=530*k,H=325*k;
-  const frame=(ox,oy,cols,rows,lab,dim)=>{let r="";const cw=W/cols,rh=H/rows;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)r+=`<rect x="${(ox+i*cw+1.5).toFixed(1)}" y="${(oy+j*rh+1.5).toFixed(1)}" width="${(cw-3).toFixed(1)}" height="${(rh-3).toFixed(1)}" rx="3" fill="var(--surface)" stroke="currentColor" stroke-width="1.1"/>`;
-    return `<rect x="${ox-3}" y="${oy-3}" width="${W+6}" height="${H+6}" rx="5" fill="none" stroke="var(--accent)" stroke-width="1.6"/>${r}<text x="${ox}" y="${oy+H+16}" font-size="11" font-weight="800">${lab}</text><text x="${ox+W}" y="${oy+H+16}" font-size="9" text-anchor="end" opacity=".7">${dim}</text>`};
-  const sv=`<svg viewBox="0 0 310 230" width="310">${frame(6,6,2,1,"GN 1/2 × 2","325 × 265")}${frame(168,6,3,1,"GN 1/3 × 3","325 × 176")}${frame(6,124,3,2,"GN 1/6 × 6","176 × 162")}${frame(168,124,3,3,"GN 1/9 × 9","176 × 108")}</svg>`;
-  return artFig("Gastronorm layout","Every pan fits the 1/1 frame: 530 × 325 mm. Drawn to scale.",sv+`<div class="lg"><span>1/9 herbs, garnish</span><span>1/6 sauces, dressings</span><span>1/3 proteins, veg</span><span>1/2 and 1/1 batches</span></div>`,"Depths: 20 · 40 · 65 · 100 · 150 · 200 mm. Shallow pans chill faster.")};
+// Lesson diagrams. Technical-sheet style: graphite lines, greys, one orange accent.
+// Animals and equipment are our own pictures in app/public/learn; cut lines, tints and numbers are drawn over them in SVG.
+// Each function returns an HTML string for {@html}; the content is our own, not user input.
+const ART = {};
+const INK = "#1A1D21", G1 = "#F4F5F7", G2 = "#E2E5E9", G3 = "#C5CBD2", G4 = "#8A929C", AC = "#C2410C", AC2 = "#F3C9B3", AC3 = "#E58A5E";
+const BASE = import.meta.env?.BASE_URL || "./";
+const src = (n) => BASE + "learn/" + n + ".webp";
+const fig = (t, sub, body, cap) => `<figure class="lart"><figcaption><b>${t}</b><small>${sub}</small></figcaption>${body}${cap ? `<p class="lcap">${cap}</p>` : ""}</figure>`;
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 11}" font-weight="${o.fw || 500}" text-anchor="${o.a || "middle"}" style="fill:${o.c || INK}"${o.ls ? ` letter-spacing="${o.ls}"` : ""}>${s}</text>`;
+let uid = 0;
+
+/** A picture with tinted areas and cut lines (both kept inside the drawing's outline) and numbered marks. */
+function pic(n, w, h, { areas = [], cuts = [], marks = [], over = "", width } = {}) {
+  const id = "lm" + ++uid, im = `<image href="${src(n)}" width="${w}" height="${h}"/>`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="${width || w}" role="img">`;
+  if (areas.length || cuts.length) s += `<defs><mask id="${id}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${im}</mask></defs>`;
+  s += im;
+  if (areas.length) s += `<g mask="url(#${id})" style="mix-blend-mode:multiply">${areas.map(([pts, c]) => pts[0] === "M" ? `<path d="${pts}" fill="${c}" fill-rule="evenodd"/>` : `<polygon points="${pts}" fill="${c}"/>`).join("")}</g>`;
+  if (cuts.length) s += `<g mask="url(#${id})" fill="none" stroke-linecap="round" stroke-linejoin="round">${cuts.map((d) => `<path d="${d}" stroke="#fff" stroke-width="4.5"/><path d="${d}" stroke="${INK}" stroke-width="1.8" stroke-dasharray="6 4"/>`).join("")}</g>`;
+  s += over + marks.map(([x, y, k]) => num(x, y, k)).join("");
+  return s + `</svg>`;
+}
+const num = (x, y, k) => `<circle cx="${x}" cy="${y}" r="11" fill="${AC}" stroke="#fff" stroke-width="2.5"/>` + T(x, y + 4.3, k, { fs: 12.5, fw: 800, c: "#fff" });
+/** Numbered key: rows of [title, text, swatch colour?]. */
+const keys = (rows, from = 1) => `<ol class="lk">${rows.map(([t, d, c], i) => `<li><i${c ? ` class="sw" style="background:${c}"` : ""}>${i + from}</i><span><b>${t}</b>${d ? ` ${d}` : ""}</span></li>`).join("")}</ol>`;
+const side = (p, k) => `<div class="pk">${p}${k}</div>`;
+const mid = (p) => `<div class="pc">${p}</div>`;
+const legend = (rows) => `<div class="lg">${rows.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+
+// Method colours for the meat maps
+const FAST = AC3, ROAST = AC2, SLOW = G3;
+const METHOD = legend([[FAST, "Grill, sear, roast"], [ROAST, "Roast pink, slice thin"], [SLOW, "Braise, long and slow"]]);
+
+ART["beef-cuts"] = () => {
+  const P = [ // [area, colour, mark x, mark y]
+    ["98,0 112,0 112,108 90,108 72,96 84,64 98,40", SLOW, 100, 74],
+    ["112,0 172,0 172,108 112,108", SLOW, 142, 62],
+    ["172,0 222,0 222,106 172,108", FAST, 197, 62],
+    ["222,0 278,0 278,104 222,106", FAST, 250, 58],
+    ["278,0 330,0 318,88 282,104 278,104", FAST, 302, 54],
+    ["330,0 345,0 352,40 354,205 296,205 296,150 282,104 318,88", ROAST, 332, 128],
+    ["60,96 90,108 172,108 170,164 118,168 60,150", SLOW, 135, 136],
+    ["172,108 234,106 234,170 172,170", SLOW, 203, 138],
+    ["234,106 282,104 296,150 300,166 234,170", FAST, 262, 136],
+    ["118,164 172,164 172,215 118,215", SLOW, 146, 192],
+    ["290,205 356,205 356,228 290,228", SLOW, 322, 216],
+  ];
+  const cuts = ["M98,34 C90,54 82,76 74,96", "M112,26 L112,108", "M172,24 L172,170", "M222,24 L222,106", "M278,24 L278,104", "M330,26 L318,88 L282,104 L298,152", "M90,108 L282,104", "M234,106 L234,170", "M118,164 L172,164", "M290,205 L354,205"];
+  const no = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10];
+  const s = pic("beef", 377, 255, { areas: P.map(([p, c]) => [p, c]), cuts, marks: P.map(([, , x, y], i) => [x, y, no[i]]) });
+  const k = [["Neck", "mince, braise", SLOW], ["Chuck", "braise, stew; the flat iron inside grills", SLOW], ["Rib", "rib-eye steaks, rib roast", FAST], ["Striploin", "sirloin steaks; the fillet runs under it and the rump", FAST], ["Rump", "steaks, roast", FAST], ["Round", "topside, silverside: roast pink or braise", ROAST], ["Brisket", "braise, smoke, cure", SLOW], ["Plate", "short ribs: braise. Skirt and onglet: hot and fast", SLOW], ["Flank", "bavette: hot and fast, slice across the grain", FAST], ["Shin and shank", "osso buco, braise, stock", SLOW]];
+  return fig("Beef primals", "The middle of the back is tender. Legs, shoulder and belly work hard and need time.", s + METHOD + keys(k));
+};
+ART["protein-texture"] = ART["beef-cuts"];
+
+ART["pork-lamb"] = () => {
+  const pig = pic("pig", 374, 212, {
+    areas: [["86,0 168,0 168,86 86,86", SLOW], ["86,86 168,86 168,150 92,150", SLOW], ["168,0 282,0 282,88 168,88", FAST], ["168,88 282,88 288,150 168,150", SLOW], ["282,0 345,0 345,40 360,58 360,172 280,172 288,150 282,88", ROAST], ["100,150 172,150 172,186 100,186", SLOW], ["276,172 360,172 360,192 276,192", SLOW]],
+    cuts: ["M84,46 C90,80 92,110 92,146", "M168,10 L168,150", "M282,6 L282,88 L288,150 L282,172", "M86,86 L168,86", "M168,88 L282,88", "M104,150 L170,150", "M280,172 L352,172"],
+    marks: [[128, 50, 1], [130, 118, 2], [225, 50, 3], [226, 120, 4], [318, 110, 5], [136, 168, 6], [318, 182, 6]],
+  });
+  const lamb = pic("lamb", 302, 252, {
+    areas: [["40,72 70,66 98,42 100,120 66,126 40,100", SLOW], ["100,40 165,46 165,124 100,120", SLOW], ["165,0 205,0 205,124 165,124", FAST], ["205,0 248,0 248,120 205,124", FAST], ["248,0 286,0 286,192 232,192 236,165 248,120", ROAST], ["66,126 116,118 165,124 205,124 248,120 236,165 130,170 70,165", SLOW], ["70,165 132,165 132,212 70,212", SLOW], ["226,192 296,192 296,215 226,215", SLOW]],
+    cuts: ["M100,42 L100,120", "M165,48 L165,124", "M205,48 L205,124", "M248,50 L248,120 L236,165 L232,192", "M66,126 L248,120", "M70,165 L132,165", "M226,192 L294,192"],
+    marks: [[76, 98, 7], [132, 86, 8], [185, 86, 9], [226, 86, 10], [266, 120, 11], [176, 146, 12], [100, 190, 13], [262, 204, 13]],
+  });
+  const k1 = [["Neck end, collar", "marbled: grill, roast or braise; 68–70 °C core", SLOW], ["Hand (picnic shoulder)", "braise or slow roast to 90–95 °C for pulled pork", SLOW], ["Loin", "chops, roast to 63–65 °C, rest 5 min; tenderloin inside", FAST], ["Belly", "slow roast or braise; dry the skin for crackling", SLOW], ["Leg", "roast, or cure for ham", ROAST], ["Hock (knuckle)", "braise, then crisp", SLOW]];
+  const k2 = [["Lamb neck", "braise, 3–8 h", SLOW], ["Shoulder", "slow roast, braise", SLOW], ["Rack (best end)", "French-trim, roast to 56–58 °C", FAST], ["Loin, saddle", "roast to 56–58 °C", FAST], ["Leg", "roast pink 58–60 °C, or braise", ROAST], ["Breast", "roll and braise", SLOW], ["Shank", "braise", SLOW]];
+  return fig("Pork and lamb", "Same rule as beef: the loin is fast, the shoulder and legs are slow.", pig + keys(k1) + `<div class="gap"></div>` + lamb + keys(k2, 7) + METHOD);
+};
+
+ART["poultry-breakdown"] = () => {
+  const s = pic("chicken", 289, 206, {
+    areas: [["0,30 118,30 150,32 200,52 230,64 234,104 200,130 150,152 120,172 0,172", AC2], ["0,0 118,0 118,30 0,30", G3], ["0,172 120,172 120,206 0,206", G3], ["118,0 240,0 240,64 230,64 200,52 150,32 118,30", AC3], ["240,0 289,0 289,80 240,70", FAST], ["120,172 150,152 200,130 234,104 246,96 246,206 120,206", AC3], ["246,86 289,86 289,206 246,206", FAST]],
+    cuts: ["M76,97 L196,97", "M150,32 C190,44 222,56 240,66", "M150,154 C190,138 222,122 244,104", "M240,38 L244,70", "M248,90 L246,134", "M120,20 L112,34", "M122,184 L112,170"],
+    marks: [[100, 64, 1], [100, 132, 1], [70, 14, 2], [70, 188, 2], [185, 24, 3], [196, 168, 3], [266, 54, 4], [266, 112, 4]],
+  });
+  const k = [["Breast", "cut along the keel bone, wishbone out first. Two fillets, skinless: 24–28 %", AC2], ["Wing", "for a supreme the first joint stays on the breast. Both: 9–11 %", G3], ["Thigh", "cut the skin, pop the hip joint, keep the oyster on", AC3], ["Drumstick", "split from the thigh on the fat line over the joint. Both legs: 28–32 %", FAST]];
+  return fig("Chicken: 8 pieces", "Seen from above, breast up. Yellow board.", s + keys(k), "Carcass, neck and trim: 30–35 %, to stock. Skin and fat to crackling. Weigh your own yields.");
+};
+
+ART["fish-prep"] = () => {
+  const round = pic("roundfish", 368, 195, {
+    areas: [["M100,36 150,32 195,36 240,48 270,62 306,76 306,116 280,128 250,150 200,160 150,160 104,150 Z M100,112 125,103 160,101 150,118 135,129 108,128 Z", AC2]],
+    cuts: ["M98,38 C108,70 112,110 102,150", "M104,98 C170,98 240,98 304,98", "M108,134 C150,142 200,144 236,138"],
+    marks: [[100, 28, 1], [232, 98, 2], [146, 66, 3], [176, 150, 4]],
+    over: `<g stroke="${INK}" stroke-width="1.4">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<line x1="${116 + i * 7}" y1="78" x2="${118 + i * 7}" y2="88"/>`).join("")}</g>`,
+  });
+  const flat = pic("flatfish", 338, 245, {
+    areas: [["M92,60 120,40 160,32 200,38 230,58 255,95 264,120 255,145 235,180 200,202 160,207 125,200 100,186 92,170 Z M94,122 132,118 128,132 112,148 98,146 Z", AC2]],
+    cuts: ["M92,120 L262,120", "M94,62 C80,100 82,150 98,180"],
+    marks: [[176, 120, 1], [190, 76, 2], [190, 166, 2]],
+  });
+  const k1 = [["Behind the head", "cut behind the gills and the pectoral fin, down to the bone."], ["Along the backbone", "knife flat on the bones, head to tail, lift the fillet."], ["Pin bones", "feel along the front half; pull with tweezers towards the head."], ["Belly", "trim the thin belly flap and the fins; bones go to fumet."]];
+  const k2 = [["Head and spine", "cut round the head, then down the middle along the spine to the tail."], ["Two top fillets", "knife flat on the bones, work out to the frill, one side then the other."], ["Underside", "turn the fish over and repeat: four fillets in all."]];
+  return fig("Fish: fillet cleanly", "Blue board, sharp flexible knife. Weigh your yields.",
+    `<p class="lsub">Round fish: sea bass, sea bream, trout</p>` + round + keys(k1) +
+    `<div class="yb"><span style="width:42%;background:${AC};color:#fff">Fillets 40–45 %</span><span style="flex:1;background:#fff;color:#5E646C">Head, frame, skin, trim</span></div>` +
+    `<p class="lsub">Flat fish: sole, turbot, plaice</p>` + flat + keys(k2));
+};
+
+ART["five-rules"] = () => {
+  const x = (t) => 12 + (t + 25) * 2.6, W = x(105) + 12;
+  let s = `<svg viewBox="0 0 ${W} 200" width="${W}" role="img">`;
+  const band = (a, b, f) => `<rect x="${x(a)}" y="62" width="${x(b) - x(a)}" height="44" fill="${f}"/>`;
+  s += `<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${AC2}"/><line x1="0" y1="0" x2="0" y2="8" stroke="${AC3}" stroke-width="2.5"/></pattern></defs>`;
+  s += band(-25, -18, G3) + band(-18, 0, G2) + band(0, 5, G3) + band(5, 63, "url(#hz)") + band(63, 105, G2);
+  s += `<rect x="${x(-25)}" y="62" width="${x(105) - x(-25)}" height="44" fill="none" stroke="${INK}" stroke-width="1.5"/>`;
+  for (let t = -20; t <= 100; t += 10) { s += `<line x1="${x(t)}" x2="${x(t)}" y1="106" y2="${t % 20 === 0 ? 116 : 112}" stroke="${INK}" stroke-width="1.2"/>`; if (t % 20 === 0) s += T(x(t), 132, t + "°", { fs: 13, c: G4 }); }
+  const up = (t, lab, sub, c = INK) => `<line x1="${x(t)}" x2="${x(t)}" y1="26" y2="106" stroke="${c}" stroke-width="2"/>` + T(x(t) + 6, 22, lab, { a: "start", fw: 700, fs: 16, c }) + T(x(t) + 6, 42, sub, { a: "start", fs: 13.5, c: G4 });
+  const dn = (t, lab, sub, c = INK) => `<line x1="${x(t)}" x2="${x(t)}" y1="62" y2="158" stroke="${c}" stroke-width="2"/>` + T(x(t) + 6, 170, lab, { a: "start", fw: 700, fs: 16, c }) + T(x(t) + 6, 190, sub, { a: "start", fs: 13.5, c: G4 });
+  s += up(5, "5 °C", "fridge limit") + up(63, "63 °C", "hot holding") + dn(-18, "−18 °C", "freezer") + dn(75, "75 °C", "cook, reheat", AC);
+  s += T((x(5) + x(63)) / 2, 89, "DANGER ZONE", { fw: 800, fs: 14, c: AC, ls: 0.4 });
+  s += `</svg>`;
+  return fig("Temperature zones", "Keep food out of the danger zone, or move it through fast.", s, "Fridge 0–4 °C. Cool cooked food from 63 °C to below 10 °C within 2 h. Reheat once, to 75 °C core.");
+};
+ART["core-temps"] = ART["five-rules"];
+
+ART["standard-cuts"] = () => {
+  const S = 2.3, ax = Math.cos(Math.PI / 6);
+  const box = (w, h, d) => {
+    const P = (X, Y, Z) => [(X - Z) * ax * S, (X + Z) * 0.5 * S - Y * S];
+    const pts = [[0, 0, 0], [w, 0, 0], [w, 0, d], [0, 0, d], [0, h, 0], [w, h, 0], [w, h, d], [0, h, d]].map((p) => P(...p));
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), mx = Math.min(...xs), my = Math.min(...ys);
+    const f = (i) => (pts[i][0] - mx + 2).toFixed(1) + "," + (pts[i][1] - my + 2).toFixed(1);
+    const pg = (ix, c) => `<polygon points="${ix.map(f).join(" ")}" fill="${c}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`;
+    return { w: Math.max(...xs) - mx + 4, h: Math.max(...ys) - my + 4, s: pg([4, 5, 6, 7], G1) + pg([1, 2, 6, 5], G3) + pg([2, 3, 7, 6], G2) };
+  };
+  const cuts = [["Brunoise", "3 mm", "Garnish, sauces", [3, 3, 3]], ["Small dice", "5 mm", "Soups, risotto base", [5, 5, 5]], ["Medium dice", "12 mm", "Roast veg, ragout", [12, 12, 12]], ["Large dice", "20 mm", "Stews, stocks", [20, 20, 20]], ["Julienne", "3 × 3 × 50 mm", "Salads, stir-fry", [3, 3, 50]], ["Bâtonnet", "6 × 6 × 60 mm", "Crudités, sides", [6, 6, 60]], ["Paysanne", "12 × 12 × 3 mm", "Soups", [12, 3, 12]], ["Chiffonade", "1–2 mm ribbons", "Basil, spinach", null]];
+  const it = cuts.map(([n, sz, use, d]) => {
+    let svg;
+    if (d) { const b = box(...d); svg = `<svg viewBox="0 0 ${b.w.toFixed(1)} ${b.h.toFixed(1)}" width="${b.w.toFixed(0)}">${b.s}</svg>`; }
+    else svg = `<svg viewBox="0 0 110 50" width="110">${[0, 1, 2, 3, 4].map((i) => `<path d="M8 ${42 - i * 7} C40 ${30 - i * 7} 70 ${46 - i * 7} 102 ${34 - i * 7}" fill="none" stroke="${INK}" stroke-width="1"/>`).join("")}</svg>`;
+    return `<div class="ci"><div class="pic">${svg}</div><b>${n}</b><span>${sz}</span><small>${use}</small></div>`;
+  }).join("");
+  return fig("Classic cuts", "Every piece drawn to the same scale.", `<div class="cg">${it}</div>`);
+};
+
+ART["mise-en-place"] = () => {
+  const k = 0.25, W = 530 * k, H = 325 * k;
+  const frame = (ox, oy, cols, rows, lab, dim) => {
+    let r = ""; const cw = W / cols, rh = H / rows;
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) r += `<rect x="${(ox + i * cw + 1.5).toFixed(1)}" y="${(oy + j * rh + 1.5).toFixed(1)}" width="${(cw - 3).toFixed(1)}" height="${(rh - 3).toFixed(1)}" rx="3" fill="${G1}" stroke="${INK}" stroke-width="1.1"/>`;
+    return `<rect x="${ox - 3}" y="${oy - 3}" width="${W + 6}" height="${H + 6}" rx="5" fill="${G2}" stroke="${INK}" stroke-width="1.4"/>${r}` + T(ox, oy + H + 18, lab, { a: "start", fw: 700, fs: 13 }) + T(ox + W, oy + H + 18, dim, { a: "end", fs: 11, c: G4 });
+  };
+  const sv = `<svg viewBox="0 0 310 236" width="310" role="img">${frame(6, 6, 2, 1, "GN 1/2 × 2", "325 × 265")}${frame(168, 6, 3, 1, "GN 1/3 × 3", "325 × 176")}${frame(6, 128, 3, 2, "GN 1/6 × 6", "176 × 162")}${frame(168, 128, 3, 3, "GN 1/9 × 9", "176 × 108")}</svg>`;
+  const pans = pic("gn", 279, 230);
+  const k2 = `<ul class="lk plain"><li><span><b>1/9</b> herbs, garnish</span></li><li><span><b>1/6</b> sauces, dressings</span></li><li><span><b>1/3</b> proteins, veg</span></li><li><span><b>1/2 and 1/1</b> batches. Shallow pans chill faster.</span></li></ul>`;
+  return fig("Gastronorm layout", "Every pan fits the 1/1 frame: 530 × 325 mm. Drawn to scale.", sv + side(pans, k2), "Depths: 20 · 40 · 65 · 100 · 150 · 200 mm.");
+};
+
+ART["sharpening"] = () => {
+  const a = Math.PI / 10, c = Math.cos(a), sn = Math.sin(a);
+  const over = `<g transform="translate(6,8)"><line x1="0" y1="62" x2="92" y2="62" stroke="${INK}" stroke-width="2"/><line x1="0" y1="62" x2="${(92 * c).toFixed(1)}" y2="${(62 - 92 * sn).toFixed(1)}" stroke="${AC}" stroke-width="2.5"/><path d="M60 62 A60 60 0 0 0 ${(60 * c).toFixed(1)} ${(62 - 60 * sn).toFixed(1)}" fill="none" stroke="${AC}" stroke-width="1.5"/>` + T(0, 14, "15–20°", { a: "start", fs: 15, fw: 800, c: AC }) + T(0, 30, "per side", { a: "start", fs: 12, c: G4 }) + `</g>`;
+  const s = pic("knife-stone", 249, 224, { over, marks: [[100, 138, 1], [196, 104, 2], [34, 212, 3]] });
+  const k = [["Same angle every stroke", "European knives 15–20°, Japanese 10–15° per side."], ["Wet stone", "soak 10–15 min. 1000 grit sharpens, 3000–6000 polishes."], ["Holder or damp cloth", "the stone never slides. Flatten it often."]];
+  return fig("On the stone", "Honing straightens the edge, sharpening makes a new one.", s + keys(k), "Sharpen until a burr runs along the whole edge, then remove it with light alternate strokes. Test: it slices paper or tomato skin with no pressure.");
+};
+
+ART["combi-oven"] = () => {
+  const s = pic("combi", 248, 252, { marks: [[27, 84, 1], [140, 106, 2], [72, 152, 3]] });
+  const k = [["Control panel", "steam 30–130 °C, hot air 30–300 °C, combi 100–250 °C."], ["Rails", "GN pans with space for the air; never block the fan at the back."], ["Door", "keep it shut while cooking; clean the seal and check it daily."]];
+  return fig("Combi oven", "Steam, dry heat or both, controlled by the core probe.", mid(s) + keys(k), "Core probe in the thickest part, not in fat, not touching bone. Delta-T: the chamber stays a set number of degrees (e.g. 50 °C) above the core, gentle for big roasts.");
+};
+
+ART["blast-chiller"] = () => {
+  const s = pic("chiller", 223, 270, { marks: [[96, 64, 1], [124, 140, 2], [62, 236, 3]] });
+  const k = [["Control panel", "pick the cycle; probe in the thickest piece; log start, end and core temperatures."], ["Load it hot", "70 → 3 °C within 90 min. GN 50–65 mm deep, food up to 5 cm, spaced."], ["Vents", "keep them clear and do not overload: the air must move."]];
+  const cyc = `<div class="tg"><span><b>Soft</b>air about 0 °C, delicate food</span><span><b>Hard</b>air to −20 °C, braises, rice</span><span><b>Freeze</b>−18 °C core within 240 min</span></div>`;
+  return fig("Blast chiller", "Straight from the stove into the chiller, never cooled on the bench.", mid(s) + keys(k) + cyc, "Cook-chill: store at 0–3 °C, regenerate to 75 °C core.");
+};
+
+ART["vacuum-kit"] = () => {
+  const s = pic("vacuum", 229, 278, { marks: [[106, 34, 1], [92, 170, 2], [170, 132, 3], [108, 246, 4]] });
+  const k = [["Lid and gasket", "gasket clean and without cracks, or the chamber leaks."], ["Seal bar", "clean and dry; double seal for long cooks."], ["Chamber", "chill liquids first: warm liquid boils under vacuum."], ["Control panel", "vacuum 99 % for solids, lower for liquids and soft food."]];
+  return fig("Chamber vacuum packer", "Right bags, checked seals, every pack labelled.", mid(s) + keys(k), "Calibrate probes weekly: iced water 0 °C ± 1, boiling water 100 °C ± 1.");
+};
+
+ART["fryer-small"] = () => {
+  const s = pic("fryer", 251, 254, { marks: [[98, 88, 1], [216, 44, 2], [34, 112, 3]] });
+  const k = [["Basket", "dry food, shake off ice, do not overfill."], ["Thermostat", "170–180 °C, never above 190 °C. Fries: 150–160 °C, then 180 °C."], ["Oil tank", "oil between the min and max lines; filter daily; change at 24–27 % polar compounds."]];
+  return fig("Deep fryer", "Separate fryers for gluten-free and for fish.", s + keys(k), "Oil fire: switch off, lid or fire blanket, class F extinguisher. Never water.");
+};
+
+ART["foams-siphon"] = () => {
+  const s = pic("siphon", 124, 272, { marks: [[20, 30, 1], [108, 30, 2], [62, 108, 3], [64, 200, 4]] });
+  const k = [["Nozzle", "strain the base through a fine sieve or it clogs."], ["Charger", "N₂O only. 0.5 L: 1 charge, 1 L: 2 charges."], ["Head and gasket", "check the gasket; release the gas before opening."], ["Bottle", "fill to the line. Cold foam: chill 2 h. Hot: hold at 60–65 °C."]];
+  return fig("The siphon", "A stabiliser plus gas. N₂O for foams, CO₂ only for fizz.", side(s, keys(k)));
+};
+
+ART["spherification"] = () => {
+  const s = pic("spheres", 254, 148);
+  const cmp = `<div class="tg two"><span><b>Direct</b>0.5–1 % alginate in the flavour → drip into 0.5–1 % calcium chloride → rinse. Serve within minutes.</span><span><b>Reverse</b>2 % calcium lactate gluconate in the flavour → spoon into 0.5 % alginate for 2–3 min → rinse. Keeps for hours.</span></div>`;
+  return fig("Spheres", "Alginate + calcium = a skin.", s + cmp, "Below pH 4 direct does not set: add sodium citrate, or use reverse.");
+};
+
+ART["shaping-baking"] = () => {
+  const s = pic("bread", 266, 160, { marks: [[66, 40, 1], [22, 128, 2], [210, 128, 3]] });
+  const k = [["Score", "with a lame at 30–45°, 5–10 mm deep, for an ear."], ["Bake dark", "lean bread 230–250 °C, steam for 10–15 min, then vent."], ["Check the core", "96–98 °C lean, 88–92 °C enriched. Cool 1 h on a rack."]];
+  return fig("Score, steam, bake", "Tension when shaping, proof to the finger test.", s + keys(k), "Finger test: the dent springs back slowly and not completely.");
+};
+
 export { ART };

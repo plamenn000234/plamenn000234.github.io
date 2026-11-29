@@ -34,6 +34,17 @@ await test("cold start shows Today without errors", async () => {
   if (SHOTS) await p.screenshot({ path: SHOTS + "/today.png" });
 });
 
+await test("lesson diagrams: pictures load, no page errors, no sideways scroll", async () => {
+  const p = await page({ vp: { width: 360, height: 780 } });
+  for (const id of ["beef-cuts", "pork-lamb", "poultry-breakdown", "fish-prep", "sharpening", "combi-oven", "blast-chiller", "vacuum-kit", "fryer-small", "foams-siphon", "spherification", "shaping-baking", "mise-en-place", "five-rules", "standard-cuts"]) {
+    await p.goto(BASE + "#l-" + id); await p.reload(); await ready(p); await p.waitForSelector(".art .lart", { timeout: 10000 });
+    const bad = await p.evaluate(async () => { const ims = [...document.querySelectorAll(".art image")].map((i) => i.getAttribute("href"));
+      const r = await Promise.all(ims.map((u) => fetch(u).then((x) => x.ok).catch(() => false))); return ims.filter((_, i) => !r[i]); });
+    assert(bad.length === 0, id + ": missing " + bad.join(", ")); await noHScroll(p);
+  }
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 for (const [h, sel] of [["#tools", "text=Salt & brine"], ["#kitchen", "text=The order is empty"], ["#recipes", "text=Cuisines"], ["#learn", "text=Start Here"], ["#tool-salt", "text=Fine salt"], ["#tool-glossary", "text=English"]]) {
   await test(`screen ${h}`, async () => {
     for (const vp of [{ width: 390, height: 844 }, { width: 1100, height: 800 }]) for (const dark of [false, true]) {
