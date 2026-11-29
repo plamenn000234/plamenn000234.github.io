@@ -25,7 +25,21 @@ import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+
+import org.json.JSONObject;
+
 import java.io.OutputStream;
+import java.util.concurrent.Executor;
 
 public class MainActivity extends Activity {
 
@@ -199,6 +213,10 @@ public class MainActivity extends Activity {
         }
     }
 
+    void googleResult(String token) {
+        web.evaluateJavascript("window.chefsheetGoogle && window.chefsheetGoogle(" + JSONObject.quote(token) + ")", null);
+    }
+
     class Bridge {
         @JavascriptInterface
         public String saveFile(String name, String mime, String base64) {
@@ -255,6 +273,36 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void cancelTimer(String id) {
             TimerReceiver.cancel(MainActivity.this, id);
+        }
+
+        /** Google sign-in with Credential Manager: the ID token goes back to the page through window.chefsheetGoogle(token). */
+        @JavascriptInterface
+        public void googleSignIn(String clientId) {
+            runOnUiThread(() -> {
+                GetSignInWithGoogleOption option = new GetSignInWithGoogleOption.Builder(clientId).build();
+                GetCredentialRequest request = new GetCredentialRequest.Builder().addCredentialOption(option).build();
+                Executor onUi = MainActivity.this::runOnUiThread;
+                CredentialManager.create(MainActivity.this).getCredentialAsync(MainActivity.this, request, new android.os.CancellationSignal(), onUi,
+                    new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                        @Override
+                        public void onResult(GetCredentialResponse response) {
+                            String token = "";
+                            Credential c = response.getCredential();
+                            if (c instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
+                                try { token = GoogleIdTokenCredential.createFrom(((CustomCredential) c).getData()).getIdToken(); }
+                                catch (Exception e) { token = ""; }
+                            }
+                            googleResult(token);
+                        }
+
+                        @Override
+                        public void onError(GetCredentialException e) {
+                            if (!(e instanceof GetCredentialCancellationException))
+                                Toast.makeText(MainActivity.this, "Google sign-in is not available on this device", Toast.LENGTH_LONG).show();
+                            googleResult("");
+                        }
+                    });
+            });
         }
 
         @JavascriptInterface

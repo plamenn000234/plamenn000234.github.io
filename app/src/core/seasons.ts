@@ -1,6 +1,7 @@
 // Holiday packs. Each pack has a date window: inside it, Today shows the pack card and Recipes a chip.
 // Packs ship with the site, so a new one needs no Android update. #season-<id> opens a pack at any time (preview).
 import { read, write, KEYS } from "./store.svelte";
+import { MARDI, PADDY, HOLI, PESACH, MOTHER, ADHA, GRILL, MOON, OKTO, DIWALI, SPOOKY, HANUKKAH } from "./seasons-more";
 const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 export interface Season {
@@ -8,7 +9,7 @@ export interface Season {
   from: string; to: string;               // YYYY-MM-DD, both days included
   count: [label: string, date: string][]; // countdown chips
   title: string; blurb: string;
-  look: "xmas" | "newyear" | "lunar" | "love" | "ramadan" | "spring" | "warm";
+  look: "xmas" | "newyear" | "lunar" | "love" | "ramadan" | "spring" | "harvest" | "carnival" | "shamrock" | "holi" | "okto" | "diwali" | "spooky" | "hanukkah" | "warm";
   secs: [title: string, ids: string[]][];
   links?: [title: string, sub: string, href: string][];
   /** A ready banquet menu: loads into the current order for any number of guests. */
@@ -314,6 +315,102 @@ function again(b: Season, sw: Swap[], patch: Partial<Season> = {}, years = 0): S
   return { ...JSON.parse(t), ...patch };
 }
 const [XMAS, NY, LUNAR, LOVE, RAMADAN, EASTER] = BASE;
+
+// Thanksgiving (USA): the fourth Thursday of November. 2027: 25 Nov, 2028: 23 Nov, 2029: 22 Nov.
+const THANKS: Season = {
+  id: "thanksgiving-2027", name: "Thanksgiving", eyebrow: "Thanksgiving · Thursday 25 November",
+  from: "2027-10-25", to: "2027-11-26",
+  count: [["days to Thanksgiving 25.11", "2027-11-25"]],
+  title: "Thanksgiving dinner for a full house",
+  blurb: "Roast and smoked turkey, cornbread stuffing, gravy and cranberry sauce, the classic casseroles and sides, dinner rolls, pumpkin and pecan pies and warm cider. With a dinner menu, a turkey timeline and a short test.",
+  look: "harvest",
+  secs: [
+    ["Soups & starters", ["82ea3e14", "7a9a7716", "a78fbe30", "f09a52e4", "4f0eaa60", "e4811baf", "689c94e8", "8ad9e54e", "02941fad"]],
+    ["Turkey", ["e70966d9", "2e100356", "1f9823ad", "b7e2e45b", "f1c1fa24", "0e3598c7"]],
+    ["Ham, beef & pork", ["161295cf", "59d4eb61", "2178dd6c"]],
+    ["Vegetarian & vegan mains", ["5db14853", "b8755f9e"]],
+    ["Stuffing, gravy & cranberry", ["ee22ea98", "8360001e", "3e1c7eca", "b16bcbc1", "a7dac97a"]],
+    ["Casseroles & sides", ["f876e86b", "a2001323", "6e8586b6", "c5f00c92", "b969ecc2", "17897eef", "b175317c", "0d344a9b", "510c31c4", "cfd993e9", "91dfa813"]],
+    ["Rolls & cornbread", ["56c1e766", "5d645d98", "4c76e277"]],
+    ["Pies & desserts", ["db31247b", "ec719f36", "9607c266", "fc83d3fb", "a6efa078", "173bb224", "78492c15"]],
+    ["Cider & drinks", ["344b82ce", "c1170f57", "9f09ef68", "38a919ba"]],
+  ],
+  links: [["American Diner & Southern", "Diner plates, Southern sides and pies", "#c-american-diner-southern"], ["BBQ & Smokehouse", "Smoked turkey, ham and sides", "#c-bbq-smokehouse"]],
+  menu: { name: "Thanksgiving dinner", pax: 60, date: "2027-11-25", lines: [
+    ["Soup", "82ea3e14"], ["Salad", "8ad9e54e"], ["Main", "e70966d9"], ["Gravy", "b16bcbc1"], ["Sauce", "a7dac97a"], ["Stuffing", "ee22ea98"],
+    ["Side", "f876e86b"], ["Side", "a2001323"], ["Side", "6e8586b6"], ["Bread", "56c1e766"], ["Pie", "db31247b"], ["Pie", "ec719f36"],
+  ] },
+  plan: [
+    ["3 weeks before", "Close the menu and the guest count. Order the turkeys now: count 500–600 g of whole bird per guest, or 180–200 g of cooked meat. Fresh birds sell out in Thanksgiving week."],
+    ["Saturday", "Frozen turkeys go into the walk-in on trays: they need about 24 h per 2 kg to thaw at 0–4 °C, so a 9 kg bird needs 4–5 days."],
+    ["Monday", "Bake the cornbread for the stuffing and let it dry. Make the cranberry sauce: it keeps a week chilled. Roast the turkey wings and necks for the gravy stock."],
+    ["Tuesday", "Pie dough and blind-baked shells. Make the gravy base. Brine the turkeys (or dry-brine with salt) for 24–48 h."],
+    ["Wednesday", "Bake the pumpkin and pecan pies. Mix the stuffing and the casseroles in trays, cover and chill. Peel the potatoes, keep them in water. Label everything with date and allergens."],
+    ["Thursday, 08:00", "Turkeys out of the brine, dry the skin. Count back from service: about 12–15 min per kg at 160–165 °C for a whole bird, plus 45 min rest."],
+    ["Thursday, 10:00", "Turkeys in the oven. Probe the thickest part of the thigh and the breast: 74 °C, or the time-temperature table of your HACCP plan."],
+    ["Thursday, 14:00", "Turkeys rest under foil. Stuffing and casseroles in the oven: stuffing to 74 °C in the core. Finish the gravy with the roasting juices. Rolls in the oven."],
+    ["Thursday, 15:00", "Carve and serve. Hot food at 63 °C or hotter on the line. Pies and whipped cream at the end."],
+    ["Friday", "Cool the leftover turkey within 2 hours, slice it off the bone and label it. Turkey stock from the carcasses. Close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Cooking a Thanksgiving dinner",
+    text: [
+      "Thanksgiving is the big family dinner of the United States, on the fourth Thursday of November. In 2027 it falls on 25 November. Canada celebrates its own Thanksgiving earlier, on the second Monday of October.",
+      "The centre is a whole roast turkey with stuffing (dressing), gravy and cranberry sauce, then mashed potatoes, green bean casserole, sweet potatoes and rolls, and pumpkin and pecan pies to finish.",
+      "A frozen turkey thaws in the fridge, never on the bench: about 24 hours for every 2 kg at 0–4 °C. Start early: a 9 kg bird needs 4–5 days.",
+      "Turkey is safe at 74 °C in the thickest part of the thigh and the breast. Probe it, do not judge by colour or by the pop-up timer.",
+      "Stuffing inside the bird must also reach 74 °C, which overcooks the breast. Professional kitchens bake the stuffing in trays and roast the turkey empty, or bone it into a crown and a leg ballotine.",
+      "Rest the turkey 30–45 minutes under foil before carving: the juices settle and the core temperature keeps rising a few degrees.",
+    ],
+    quiz: [
+      ["When is Thanksgiving in the United States?", ["The last Monday of November", "The fourth Thursday of November", "Always on 25 November", "The second Monday of October"], 1],
+      ["How long does a 9 kg frozen turkey need to thaw in the walk-in?", ["4–5 days", "One night", "2 hours in warm water", "It is roasted frozen"], 0],
+      ["What core temperature makes turkey safe?", ["58 °C", "65 °C", "74 °C in the thigh and the breast", "90 °C"], 2],
+      ["Why do many kitchens bake the stuffing in trays?", ["It is cheaper", "Stuffing in the bird must reach 74 °C, which overcooks the breast", "Guests prefer it", "It needs no seasoning"], 1],
+      ["How long does the turkey rest before carving?", ["None", "2 minutes", "30–45 minutes under foil", "3 hours in the fridge"], 2],
+    ],
+  },
+};
+
+// Christmas from 2027 is a full pack: the 2026 collection plus a dinner menu, a timeline and a test.
+const XMAS_FULL: Season = {
+  ...XMAS,
+  blurb: "Roasts, festive canapés, sides and sauces, Christmas baking and mulled drinks from kitchens across Europe and America. With a Christmas dinner menu, a prep timeline and a short test.",
+  menu: { name: "Christmas Day lunch", pax: 60, date: "2026-12-25", lines: [
+    ["Canapés", "ce48d753"], ["Canapés", "a6f447b8"], ["Soup", "735f8294"], ["Main", "b7e2e45b"], ["Gravy", "b16bcbc1"], ["Sauce", "f4aaba0f"],
+    ["Side", "d07d3d45"], ["Side", "5e2553e3"], ["Side", "b5bdec88"], ["Vegetarian", "c8a1a5c8"], ["Dessert", "44d2c8ef"], ["Dessert", "13d7e08c"],
+  ] },
+  plan: [
+    ["6–8 weeks before", "Make the Christmas puddings and the fruit cake: they mature for weeks. Feed the cake with brandy once a week."],
+    ["3 weeks before", "Close the menu and the guest count. Order turkeys, geese, beef and game, smoked salmon and oysters: suppliers are full in Christmas week."],
+    ["2 weeks before", "Bake and freeze mince pies, stollen, lebkuchen and cookies. Make the cranberry sauce and the brandy butter (they keep chilled)."],
+    ["20 Dec", "Frozen turkeys into the walk-in: about 24 h per 2 kg to thaw at 0–4 °C."],
+    ["22 Dec", "Roast bones and make the gravy base and the jus. Bake the Yule log sponge. Bone and tie the turkey ballotines."],
+    ["23 Dec", "Mix the stuffing, wrap the pigs in blankets, prepare the sprouts, roots and red cabbage. Label everything with date and allergens."],
+    ["24 Dec", "Blanch the potatoes for roasting. Assemble the Yule log and the trifles. Christmas Eve dinners: carp, julbord, fish dishes."],
+    ["25 Dec, 08:00", "Turkeys in the oven, probe to 74 °C. Steam the puddings 2 h. Check deliveries and fridge temperatures."],
+    ["25 Dec, 11:30", "Turkeys rest. Potatoes and stuffing in the oven, finish the gravy. Brigade briefing: menu, timings, the allergen matrix."],
+    ["25 Dec, 13:00", "Canapés and drinks, then soup, the main, the pudding with brandy butter. Cool the leftovers within 2 hours."],
+  ],
+  lesson: {
+    title: "Running a Christmas lunch",
+    text: [
+      "Christmas lunch is a banquet that most guests know by heart, so the classics must be perfect: roast turkey or goose, stuffing, gravy, sprouts, roast potatoes, a pudding or a Yule log.",
+      "Some things are made weeks ahead. Christmas pudding and fruit cake mature for 6–8 weeks; mince pies, stollen and biscuits freeze well.",
+      "A frozen turkey thaws in the fridge: about 24 hours for every 2 kg at 0–4 °C. Roast it to 74 °C in the thickest part of the thigh and the breast, then rest it 30–45 minutes.",
+      "A boned turkey ballotine cooks evenly and carves into equal portions. It is the professional answer to a dry breast and an underdone leg.",
+      "Christmas Day has more allergens than most days: nuts in stuffing and desserts, gluten in stuffing, bread sauce and pastry, alcohol in puddings and sauces. Keep the allergen matrix on the pass.",
+      "Plan the oven space hour by hour. Turkeys roast in the morning; potatoes, stuffing and pigs in blankets go in while the birds rest.",
+    ],
+    quiz: [
+      ["When do you make the Christmas puddings?", ["On Christmas Eve", "6–8 weeks before", "In the morning of the 25th", "In January"], 1],
+      ["How long does a 10 kg frozen turkey need in the walk-in?", ["About 5 days", "One night", "2 hours", "It is roasted frozen"], 0],
+      ["What core temperature makes turkey safe?", ["60 °C", "74 °C in the thigh and the breast", "65 °C in the wing", "100 °C"], 1],
+      ["Why roast a boned turkey ballotine?", ["It cooks evenly and carves into equal portions", "It needs no seasoning", "It is a vegetarian dish", "It can be served raw"], 0],
+      ["What goes in the oven while the turkeys rest?", ["The puddings", "The cranberry sauce", "Roast potatoes, stuffing and pigs in blankets", "Nothing"], 2],
+    ],
+  },
+};
 // Valentine's: the weekday of 14 February changes every year.
 const loveWeek: Swap[] = [
   ["14 February 2027 is a Sunday: many suppliers do not deliver, so book Friday and Saturday deliveries.", "Check which days your suppliers deliver that week and book the deliveries for the 12th and the 13th."],
@@ -325,7 +422,7 @@ const loveWeek: Swap[] = [
 const LATER: Season[] = [
   // Christmas, New Year's Eve and Valentine's keep their dates: only the year moves.
   ...[1, 2].flatMap((n) => [
-    again(XMAS, [["christmas-2026", "christmas-" + (2026 + n)], ["Christmas 2026", "Christmas " + (2026 + n)]], {}, n),
+    again(XMAS_FULL, [["christmas-2026", "christmas-" + (2026 + n)], ["Christmas 2026", "Christmas " + (2026 + n)]], {}, n),
     again(NY, [["new-year-2027", "new-year-" + (2027 + n)]], {}, n),
     again(LOVE, [["valentines-2027", "valentines-" + (2027 + n)], ...loveWeek], {}, n),
   ]),
@@ -356,6 +453,77 @@ const LATER: Season[] = [
   again(EASTER, [["easter-2027", "easter-2029"], ["five weeks", "one week"], ["In 2027", "In 2029"], ["Easter in 2027", "Easter in 2029"],
     ["28 March", "1 April"], ["2 May", "8 April"], ["28.03", "1.04"], ["2.05", "8.04"],
     ["2027-03-28", "2029-04-01"], ["2027-05-02", "2029-04-08"], ["2027-02-26", "2029-03-01"], ["2027-05-03", "2029-04-09"]]),
+  // Mardi Gras: 47 days before Western Easter. 2028: 29 Feb, 2029: 13 Feb.
+  MARDI,
+  again(MARDI, [["mardi-gras-2027", "mardi-gras-2028"], ["In 2027", "In 2028"], ["9 February", "29 February"], ["9.02", "29.02"],
+    ["2027-02-09", "2028-02-29"], ["2027-01-12", "2028-02-01"], ["2027-02-10", "2028-03-01"]]),
+  again(MARDI, [["mardi-gras-2027", "mardi-gras-2029"], ["In 2027", "In 2029"], ["9 February", "13 February"], ["9.02", "13.02"],
+    ["2027-02-09", "2029-02-13"], ["2027-01-12", "2029-01-16"], ["2027-02-10", "2029-02-14"]]),
+  // St Patrick's Day keeps its date.
+  PADDY,
+  ...[1, 2].map((n) => again(PADDY, [["st-patricks-2027", "st-patricks-" + (2027 + n)]], {}, n)),
+  // Holi follows the full moon of Phalguna. 2028: Saturday 11 March, 2029: Thursday 1 March.
+  HOLI,
+  again(HOLI, [["holi-2027", "holi-2028"], ["in 2027", "in 2028"], ["Monday 22 March", "Saturday 11 March"], ["22 March", "11 March"], ["22.03", "11.03"],
+    ["2027-03-22", "2028-03-11"], ["2027-02-20", "2028-02-09"], ["2027-03-23", "2028-03-12"]]),
+  again(HOLI, [["holi-2027", "holi-2029"], ["in 2027", "in 2029"], ["Monday 22 March", "Thursday 1 March"], ["22 March", "1 March"], ["22.03", "1.03"],
+    ["2027-03-22", "2029-03-01"], ["2027-02-20", "2029-01-29"], ["2027-03-23", "2029-03-02"]]),
+  // Passover: first Seder on the evening of 10 April 2028 and 30 March 2029.
+  PESACH,
+  again(PESACH, [["passover-2027", "passover-2028"], ["in 2027", "in 2028"], ["21 April", "10 April"], ["21.04", "10.04"],
+    ["2027-04-21", "2028-04-10"], ["2027-03-25", "2028-03-14"], ["2027-04-29", "2028-04-18"]]),
+  again(PESACH, [["passover-2027", "passover-2029"], ["in 2027", "in 2029"], ["21 April", "30 March"], ["21.04", "30.03"],
+    ["2027-04-21", "2029-03-30"], ["2027-03-25", "2029-03-03"], ["2027-04-29", "2029-04-07"]]),
+  // Mother's Day: second Sunday of May. 2028: 14 May, 2029: 13 May.
+  MOTHER,
+  again(MOTHER, [["mothers-day-2027", "mothers-day-2028"], ["in 2027 that is 9 May", "in 2028 that is 14 May"], ["Sunday 9 May", "Sunday 14 May"], ["9.05", "14.05"],
+    ["2027-05-09", "2028-05-14"], ["2027-04-12", "2028-04-17"], ["2027-05-10", "2028-05-15"]]),
+  again(MOTHER, [["mothers-day-2027", "mothers-day-2029"], ["in 2027 that is 9 May", "in 2029 that is 13 May"], ["Sunday 9 May", "Sunday 13 May"], ["9.05", "13.05"],
+    ["2027-05-09", "2029-05-13"], ["2027-04-12", "2029-04-16"], ["2027-05-10", "2029-05-14"]]),
+  // Eid al-Adha moves about 11 days earlier each year: about 5 May 2028, 24 April 2029.
+  ADHA,
+  again(ADHA, [["eid-al-adha-2027", "eid-al-adha-2028"], ["in 2027 it is expected around 16 May", "in 2028 it is expected around 5 May"], ["about 16 May", "about 5 May"], ["≈ 16.05", "≈ 5.05"],
+    ["2027-05-16", "2028-05-05"], ["2027-04-19", "2028-04-08"], ["2027-05-19", "2028-05-08"]]),
+  again(ADHA, [["eid-al-adha-2027", "eid-al-adha-2029"], ["in 2027 it is expected around 16 May", "in 2029 it is expected around 24 April"], ["about 16 May", "about 24 April"], ["≈ 16.05", "≈ 24.04"],
+    ["2027-05-16", "2029-04-24"], ["2027-04-19", "2029-03-28"], ["2027-05-19", "2029-04-27"]]),
+  // Summer grill and the 4th of July keep their dates.
+  GRILL,
+  ...[1, 2].map((n) => again(GRILL, [["summer-grill-2027", "summer-grill-" + (2027 + n)]], {}, n)),
+  // Mid-Autumn: 15th day of the 8th lunar month. 2028: Tuesday 3 October, 2029: Saturday 22 September.
+  MOON,
+  again(MOON, [["mid-autumn-2027", "mid-autumn-2028"], ["In 2027 it is on 15 September", "In 2028 it is on 3 October"], ["Wednesday 15 September", "Tuesday 3 October"], ["15.09", "3.10"],
+    ["2027-09-15", "2028-10-03"], ["2027-08-18", "2028-09-05"], ["2027-09-16", "2028-10-04"]]),
+  again(MOON, [["mid-autumn-2027", "mid-autumn-2029"], ["In 2027 it is on 15 September", "In 2029 it is on 22 September"], ["Wednesday 15 September", "Saturday 22 September"], ["15.09", "22.09"],
+    ["2027-09-15", "2029-09-22"], ["2027-08-18", "2029-08-25"], ["2027-09-16", "2029-09-23"]]),
+  // Oktoberfest: opens on a Saturday, ends on the first Sunday of October or 3 October. 2028: 16.09–3.10, 2029: 22.09–7.10.
+  OKTO,
+  again(OKTO, [["oktoberfest-2027", "oktoberfest-2028"], ["In 2027 it runs from 18 September to 3 October", "In 2028 it runs from 16 September to 3 October"], ["18 September", "16 September"], ["18.09", "16.09"],
+    ["2027-09-18", "2028-09-16"], ["2027-08-25", "2028-08-23"], ["2027-10-03", "2028-10-03"]]),
+  again(OKTO, [["oktoberfest-2027", "oktoberfest-2029"], ["In 2027 it runs from 18 September to 3 October", "In 2029 it runs from 22 September to 7 October"], ["18 September – 3 October", "22 September – 7 October"], ["18.09", "22.09"], ["3.10", "7.10"],
+    ["2027-09-18", "2029-09-22"], ["2027-08-25", "2029-08-29"], ["2027-10-03", "2029-10-07"]]),
+  // Diwali follows the new moon of Kartika. 2028: Tuesday 17 October, 2029: Monday 5 November.
+  DIWALI,
+  again(DIWALI, [["diwali-2027", "diwali-2028"], ["in 2027 the main day is 29 October", "in 2028 the main day is 17 October"], ["Friday 29 October", "Tuesday 17 October"], ["29.10", "17.10"],
+    ["2027-10-29", "2028-10-17"], ["2027-10-04", "2028-09-22"], ["2027-10-31", "2028-10-19"]]),
+  again(DIWALI, [["diwali-2027", "diwali-2029"], ["in 2027 the main day is 29 October", "in 2029 the main day is 5 November"], ["Friday 29 October", "Monday 5 November"], ["29.10", "5.11"],
+    ["2027-10-29", "2029-11-05"], ["2027-10-04", "2029-10-11"], ["2027-10-31", "2029-11-07"]]),
+  // Halloween and Día de Muertos keep their dates.
+  SPOOKY,
+  ...[1, 2].map((n) => again(SPOOKY, [["halloween-2027", "halloween-" + (2027 + n)]], {}, n)),
+  // Hanukkah: 25 Kislev. First candle on the evening of 12 December 2028 and 1 December 2029.
+  HANUKKAH,
+  again(HANUKKAH, [["hanukkah-2027", "hanukkah-2028"], ["in 2027 the first candle is lit on the evening of 24 December", "in 2028 the first candle is lit on the evening of 12 December"], ["evening of 24 December", "evening of 12 December"], ["24.12", "12.12"],
+    ["2027-12-24", "2028-12-12"], ["2027-11-26", "2028-11-14"], ["2028-01-01", "2028-12-20"]]),
+  again(HANUKKAH, [["hanukkah-2027", "hanukkah-2029"], ["in 2027 the first candle is lit on the evening of 24 December", "in 2029 the first candle is lit on the evening of 1 December"], ["evening of 24 December", "evening of 1 December"], ["24.12", "1.12"],
+    ["2027-12-24", "2029-12-01"], ["2027-11-26", "2029-11-03"], ["2028-01-01", "2029-12-09"]]),
+  // Thanksgiving moves with the fourth Thursday: 23 Nov 2028, 22 Nov 2029.
+  THANKS,
+  again(THANKS, [["thanksgiving-2027", "thanksgiving-2028"], ["In 2027 it falls on 25 November", "In 2028 it falls on 23 November"],
+    ["Thursday 25 November", "Thursday 23 November"], ["25.11", "23.11"],
+    ["2027-11-25", "2028-11-23"], ["2027-11-26", "2028-11-24"], ["2027-10-25", "2028-10-23"]]),
+  again(THANKS, [["thanksgiving-2027", "thanksgiving-2029"], ["In 2027 it falls on 25 November", "In 2029 it falls on 22 November"],
+    ["Thursday 25 November", "Thursday 22 November"], ["25.11", "22.11"],
+    ["2027-11-25", "2029-11-22"], ["2027-11-26", "2029-11-23"], ["2027-10-25", "2029-10-22"]]),
 ];
 
 export const SEASONS: Season[] = [...BASE, ...LATER];
