@@ -737,7 +737,7 @@ await test("menu engineering: classes from price, sold and cost", async () => {
 const API = "http://localhost:8787", RUN = Date.now().toString(36);
 async function signIn(p, who, name) {
   const j = await p.evaluate(async ([api, c]) => (await fetch(api + "/auth/google", { method: "POST", body: JSON.stringify({ credential: c }) })).json(), [API, `dev:${who}${RUN}:${who}${RUN}@example.com:${name}`]);
-  await p.evaluate((j) => localStorage.setItem("cs-account", JSON.stringify({ token: j.token, user: j.user, kitchens: [], syncAt: 0, auto: true, stats: true })), j);
+  await p.evaluate((j) => localStorage.setItem("cs-account", JSON.stringify({ token: j.token, user: j.user, kitchens: [], syncAt: 0, auto: true, stats: true, team: true, asked: true })), j);
   return j;
 }
 await test("account: optional, cloud copy, kitchen with code, live prep board with roles", async () => {
@@ -912,6 +912,22 @@ await test("error reports: a crash is sent once with version and screen, not whe
   const e = r.errors.filter((x) => x.msg.includes("test boom " + RUN));
   assert(e.length === 1 && e[0].n === 1 && e[0].route === "#tools", JSON.stringify(e));
   assert(!r.errors.some((x) => x.msg.includes("test off " + RUN)), "sent while turned off");
+});
+
+await test("launch simplicity: team and community hidden until turned on; one question about usage counts", async () => {
+  const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".ask:has-text('Help make Chefsheet better?')");
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/ask-stats.png" });
+  await p.click(".ask button:has-text('No, thanks')"); assert(await p.locator(".ask").count() === 0, "ask stays");
+  const a = await p.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(a.asked === true && a.stats === false, JSON.stringify(a));
+  await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#badges']"); assert(await p.locator("a[href='#leaders']").count() === 0, "leaderboard shown");
+  await p.goto(BASE + "#recipes"); await p.waitForSelector("text=Use it without internet"); assert(await p.locator("a[href='#community']").count() === 0, "community shown");
+  await p.goto(BASE + "#settings"); await p.check("label.sw:has-text('Team and community') input");
+  await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#leaders']");
+  await p.goto(BASE + "#recipes"); await p.waitForSelector("a[href='#community']");
+  await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".ask").count() === 0, "asked again");
+  const q = await page(); await q.goto(BASE + "#today"); await ready(q); await q.click(".ask button:has-text('Yes, send')");
+  const b2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(b2.stats === true && b2.asked === true, JSON.stringify(b2));
+  assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });
 
 await b.close();

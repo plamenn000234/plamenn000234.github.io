@@ -12,10 +12,10 @@ const AK = "cs-account";
 export interface User { id: string; email: string; name: string }
 export interface KitchenRef { id: string; name: string; role: "owner" | "chef" | "cook" }
 export interface Profile { nick: string; pub: boolean }
-interface Acct { token: string; user: User | null; kitchens: KitchenRef[]; syncAt: number; auto: boolean; stats: boolean; errs: boolean; profile: Profile; admin: boolean; rem: Rem }
+interface Acct { token: string; user: User | null; kitchens: KitchenRef[]; syncAt: number; auto: boolean; stats: boolean; errs: boolean; profile: Profile; admin: boolean; rem: Rem; team: boolean; asked: boolean }
 /** Reminders: card of the day, temperature checks, the opening day of holiday packs. Times are HH:MM on this device. */
 export interface Rem { on: boolean; card: string; haccp: string[]; packs: boolean }
-const blank = (): Acct => ({ token: "", user: null, kitchens: [], syncAt: 0, auto: true, stats: false, errs: true, profile: { nick: "", pub: false }, admin: false, rem: { on: false, card: "09:00", haccp: [], packs: true } });
+const blank = (): Acct => ({ token: "", user: null, kitchens: [], syncAt: 0, auto: true, stats: false, errs: true, profile: { nick: "", pub: false }, admin: false, rem: { on: false, card: "09:00", haccp: [], packs: true }, team: false, asked: false });
 function load(): Acct { try { return { ...blank(), ...JSON.parse(localStorage.getItem(AK) || "{}") }; } catch { return blank(); } }
 
 class Cloud {
@@ -28,6 +28,10 @@ class Cloud {
   save() { try { localStorage.setItem(AK, JSON.stringify(this.a)); } catch {} }
 }
 export const cloud = new Cloud();
+/** Team and community screens (shared kitchen, prep board, community recipes, leaderboard) are hidden until turned on in Settings, or until the cook is in a kitchen. Links keep working. */
+export const teamOn = () => cloud.a.team || cloud.a.kitchens.length > 0;
+/** Asks once on Today whether to send anonymous usage counts. */
+export function answerStats(yes: boolean) { cloud.a = { ...cloud.a, stats: yes, asked: true }; cloud.save(); }
 
 export class ApiError extends Error { constructor(public status: number, public code: string) { super(code); } }
 export async function api<T = any>(method: string, path: string, body?: unknown): Promise<T> {
@@ -38,7 +42,7 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
   cloud.online = true;
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
-    if (r.status === 401 && j.error === "sign_in" && cloud.a.token) { cloud.a = { ...blank(), auto: cloud.a.auto, stats: cloud.a.stats, rem: cloud.a.rem }; cloud.save(); }
+    if (r.status === 401 && j.error === "sign_in" && cloud.a.token) { cloud.a = { ...blank(), auto: cloud.a.auto, stats: cloud.a.stats, rem: cloud.a.rem, team: cloud.a.team, asked: cloud.a.asked }; cloud.save(); }
     throw new ApiError(r.status, j.error || "server");
   }
   return j as T;
@@ -85,9 +89,9 @@ export async function googleButton(el: HTMLElement, done: (u: User) => void) {
 }
 export async function signOut() {
   try { await api("POST", "/auth/logout"); } catch {}
-  cloud.a = { ...blank(), auto: cloud.a.auto, stats: cloud.a.stats, rem: cloud.a.rem }; cloud.save();
+  cloud.a = { ...blank(), auto: cloud.a.auto, stats: cloud.a.stats, rem: cloud.a.rem, team: cloud.a.team, asked: cloud.a.asked }; cloud.save();
 }
-export async function deleteAccount() { await api("DELETE", "/me"); cloud.a = { ...blank(), stats: cloud.a.stats, rem: cloud.a.rem }; cloud.save(); }
+export async function deleteAccount() { await api("DELETE", "/me"); cloud.a = { ...blank(), stats: cloud.a.stats, rem: cloud.a.rem, team: cloud.a.team, asked: cloud.a.asked }; cloud.save(); }
 export async function refresh() {
   if (!cloud.a.token) return null;
   const j = await api<{ user: User; kitchens: KitchenRef[]; sync: { at: number } | null; admin?: boolean; profile?: Profile }>("GET", "/me");

@@ -10,6 +10,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { timers } from "../core/ui.svelte";
   import { news, NEWS } from "../core/news.svelte";
+  import { cloud, answerStats } from "../core/cloud.svelte";
   import SeasonCard from "../ui/SeasonCard.svelte";
   import { activeSeason, hideSeason } from "../core/seasons";
   const sea = activeSeason();
@@ -45,6 +46,10 @@
     <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">New</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>Got it</button></div>{/if}
+  </section>{/if}
+  {#if !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Chefsheet">
+    <p><b>Help make Chefsheet better?</b><small>Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.</small></p>
+    <div class="aa"><button class="ok" onclick={() => answerStats(true)}>Yes, send</button><button onclick={() => answerStats(false)}>No, thanks</button></div>
   </section>{/if}
   <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label="Today's shift">
     <div class="ht"><p class="eyebrow">{o.lines.length ? "Today's shift · current order" : "Kitchen"}</p>
@@ -85,6 +90,11 @@
   </section>
 </div>
 <style>
+  .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
+  .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
+  .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ask button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+  .ask button.ok { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
   .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); overflow: hidden; }
   .nl { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border: 0; background: none; text-align: left; color: var(--ink); font-size: 14px; }
   .nl .pill { flex: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }

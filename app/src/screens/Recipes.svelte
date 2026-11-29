@@ -9,6 +9,7 @@
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES } from "../core/constants";
   import { favs } from "../core/kitchen.svelte";
+  import { teamOn } from "../core/cloud.svelte";
   import { router } from "../core/router.svelte";
   import { saveOffline } from "../core/offline";
   import { pantry, avoid } from "../core/have.svelte";
@@ -135,7 +136,7 @@
         <div class="rack">{#each ids as i}<a class="coll" href="#c-{D.folders[i][1]}"><img src={dishImg(folderStyle(i)[1])} alt="" width="72" height="72" loading="lazy" /><span><b>{D.folders[i][0]}</b><small>{folderCount[i]} recipes</small></span></a>{/each}</div>
       </section>
     {/each}
-    <a class="sec card pad off press" href="#community"><div><b>Community recipes</b><p class="note">Recipes other cooks shared. Share your own from My recipes.</p></div><Icon name="fwd" size={18} /></a>
+    {#if teamOn()}<a class="sec card pad off press" href="#community"><div><b>Community recipes</b><p class="note">Recipes other cooks shared. Share your own from My recipes.</p></div><Icon name="fwd" size={18} /></a>{/if}
     <section class="sec card pad off"><div><b>Use it without internet</b><p class="note">Save every recipe collection on this phone, so recipes open in a basement kitchen or on a plane.</p></div><Button icon="check" onclick={saveOffline}>Save all recipes</Button></section>
   {/if}
 </div>
