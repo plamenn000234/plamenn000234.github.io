@@ -24,6 +24,8 @@
   .sea { position: relative; overflow: hidden; display: grid; gap: 16px; padding: 22px; border-radius: 24px; color: #F4F5F7; box-shadow: var(--sh-3); isolation: isolate;
     background: radial-gradient(120% 90% at 88% 0%, #5A2A12 0%, #1B1512 46%, #121315 100%); }
   .sea.newyear { background: radial-gradient(120% 90% at 88% 0%, #3A3222 0%, #17171A 46%, #0F1013 100%); }
+  .sea.lunar { background: radial-gradient(120% 90% at 88% 0%, #7A1712 0%, #2A1210 48%, #141213 100%); }
+  .sea.love { background: radial-gradient(120% 90% at 88% 0%, #6B1F33 0%, #24141A 48%, #131215 100%); }
   .sea::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #C2410C, #E0A84A); }
   .eyebrow { color: #E0A84A; }
   h2 { font-size: 23px; line-height: 1.2; color: #fff; margin-top: 6px; max-width: 24ch; }
@@ -38,6 +40,8 @@
   .hide { border: 1px solid rgba(255, 255, 255, .25); background: none; color: #DADFE4; border-radius: 999px; padding: 9px 14px; font-size: 13.5px; }
   .sp { position: absolute; border-radius: 50%; background: #FFB36B; box-shadow: 0 0 12px 3px rgba(255, 150, 70, .55); z-index: 0; animation: tw 4s ease-in-out infinite; }
   .newyear .sp { background: #F2D58A; box-shadow: 0 0 12px 3px rgba(240, 200, 110, .5); }
+  .lunar .sp { background: #F5C45E; box-shadow: 0 0 12px 3px rgba(245, 180, 70, .55); }
+  .love .sp { background: #FF9DB0; box-shadow: 0 0 12px 3px rgba(255, 120, 150, .5); }
   .a { width: 5px; height: 5px; right: 42px; top: 28px; } .b { width: 3px; height: 3px; right: 96px; top: 56px; animation-delay: 1s; }
   .c { width: 4px; height: 4px; right: 24px; top: 92px; animation-delay: 2s; } .d { width: 3px; height: 3px; right: 140px; top: 20px; animation-delay: 3s; }
   .e { width: 2px; height: 2px; right: 70px; top: 120px; animation-delay: 1.5s; }

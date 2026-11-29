@@ -317,7 +317,7 @@ await test("holiday pack: card on Today in the window, pack page, hide, Settings
 });
 
 await test("holiday pack: outside the window nothing shows, but the link works", async () => {
-  const p = await page({ init: () => { const T = new Date("2027-01-20T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; } });
+  const p = await page({ init: () => { const T = new Date("2026-11-10T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; } });
   await p.goto(BASE); await ready(p); await p.waitForTimeout(300); assert(!(await p.locator(".sea").count()), "pack shown out of season");
   await p.goto(BASE + "#season-christmas-2026"); await ready(p); await p.waitForSelector("a.row");
 });
@@ -344,6 +344,30 @@ await test("holiday pack: New Year's Eve gala menu into the order, timeline, tes
   if (SHOTS) await p.screenshot({ path: SHOTS + "/season-ny.png", fullPage: true });
   await p.click("button:has-text('Use as my order')"); await p.waitForURL(/#kitchen/);
   const o = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-order"))); assert(o.lines.length >= 6 && /gala/i.test(o.name), JSON.stringify(o).slice(0, 120));
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("holiday packs 2027: Lunar New Year first, Valentine's next, banquet menu, test passed", async () => {
+  const p = await page({ init: () => { const T = new Date("2027-02-01T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; } });
+  await p.goto(BASE); await ready(p); await p.waitForSelector(".sea.lunar");
+  assert(/days to 6\.02/.test(await p.locator(".sea").innerText()), "no countdown");
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-lunar-today.png" });
+  await p.click(".sea .go"); await p.waitForSelector(".plan li");
+  const n = await p.locator("a.row").count(); assert(n >= 50, "only " + n + " recipes");
+  const rights = [2, 0, 1, 3, 1];
+  for (let i = 0; i < rights.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(rights[i]).click();
+  await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass"); await noHScroll(p);
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-lunar.png", fullPage: true });
+  await p.click("button:has-text('Use as my order')"); await p.waitForURL(/#kitchen/);
+  const o = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-order"))); assert(o.lines.length >= 8 && /reunion/i.test(o.name), JSON.stringify(o).slice(0, 120));
+  await p.goto(BASE); await ready(p); await p.click(".sea .hide"); await p.waitForSelector(".sea.lunar", { state: "detached" }); await p.reload(); await ready(p); await p.waitForSelector(".sea.love");
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-love-today.png" });
+  await p.click(".sea .go"); await p.waitForSelector(".plan li");
+  const v = await p.locator("a.row").count(); assert(v >= 45, "only " + v + " Valentine recipes");
+  const vr = [0, 1, 2, 1, 3];
+  for (let i = 0; i < vr.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(vr[i]).click();
+  await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass");
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-love.png", fullPage: true });
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
