@@ -347,7 +347,7 @@ await test("holiday pack: New Year's Eve gala menu into the order, timeline, tes
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
-await test("holiday packs 2027: Lunar New Year first, Valentine's next, banquet menu, test passed", async () => {
+await test("holiday packs 2027: Lunar New Year first, Ramadan next, Valentine's, Easter, menus and tests", async () => {
   const p = await page({ init: () => { const T = new Date("2027-02-01T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; } });
   await p.goto(BASE); await ready(p); await p.waitForSelector(".sea.lunar");
   assert(/days to 6\.02/.test(await p.locator(".sea").innerText()), "no countdown");
@@ -360,14 +360,22 @@ await test("holiday packs 2027: Lunar New Year first, Valentine's next, banquet 
   if (SHOTS) await p.screenshot({ path: SHOTS + "/season-lunar.png", fullPage: true });
   await p.click("button:has-text('Use as my order')"); await p.waitForURL(/#kitchen/);
   const o = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-order"))); assert(o.lines.length >= 8 && /reunion/i.test(o.name), JSON.stringify(o).slice(0, 120));
-  await p.goto(BASE); await ready(p); await p.click(".sea .hide"); await p.waitForSelector(".sea.lunar", { state: "detached" }); await p.reload(); await ready(p); await p.waitForSelector(".sea.love");
-  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-love-today.png" });
-  await p.click(".sea .go"); await p.waitForSelector(".plan li");
+  await p.goto(BASE); await ready(p); await p.click(".sea .hide"); await p.waitForSelector(".sea.lunar", { state: "detached" }); await p.reload(); await ready(p); await p.waitForSelector(".sea.ramadan");
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-ramadan-today.png" });
+  await p.goto(BASE + "#season-valentines-2027"); await ready(p); await p.waitForSelector(".plan li");
   const v = await p.locator("a.row").count(); assert(v >= 45, "only " + v + " Valentine recipes");
   const vr = [0, 1, 2, 1, 3];
   for (let i = 0; i < vr.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(vr[i]).click();
   await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/season-love.png", fullPage: true });
+  for (const [id, min, rs] of [["ramadan-2027", 55, [0, 1, 2, 3, 1]], ["easter-2027", 40, [1, 2, 0, 3, 2]]]) {
+    await p.goto(BASE + "#season-" + id); await ready(p); await p.waitForSelector(".plan li");
+    await p.waitForFunction((m) => document.querySelectorAll("a.row").length >= m, min, { timeout: 5000 }).catch(() => {});
+    const k = await p.locator("a.row").count(); assert(k >= min, id + ": only " + k);
+    for (let i = 0; i < rs.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(rs[i]).click();
+    await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass"); await noHScroll(p);
+    if (SHOTS) await p.screenshot({ path: SHOTS + "/season-" + id + ".png", fullPage: true });
+  }
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
