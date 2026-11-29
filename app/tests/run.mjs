@@ -379,6 +379,17 @@ await test("holiday packs 2027: Lunar New Year first, Ramadan next, Valentine's,
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("holiday packs repeat in 2028 and 2029 with their own dates", async () => {
+  const at = (iso) => ({ init: new Function(`const T = new Date("${iso}T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };`) });
+  for (const [day, cls, text] of [["2028-01-20", "lunar", /Monkey[\s\S]*26\.01/], ["2029-03-20", "spring", /1 April[\s\S]*1\.04/], ["2027-12-20", "xmas", /24\.12/], ["2029-01-05", "ramadan", /16\.01/]]) {
+    const p = await page(at(day)); await p.goto(BASE); await ready(p); await p.waitForSelector(".sea." + cls);
+    const t = await p.locator(".sea." + cls).innerText(); assert(text.test(t), day + ": " + t);
+    assert(p.errors.length === 0, p.errors.join("; ")); await p.close();
+  }
+  const p = await page(); await p.goto(BASE + "#season-valentines-2028"); await ready(p); await p.waitForSelector(".plan li");
+  assert(!/2027|Sunday/.test(await p.locator(".page").innerText()), "2027 text left in the 2028 pack");
+});
+
 await test("games: rank on Learn, weekly challenge, result link to the team table, blitz, badges, cook card", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-learn", JSON.stringify({ done: { a: 1, b: 2 }, quiz: { m3: { best: 100, pass: true, at: 1 } }, name: "Ana", miss: {}, streak: { last: "", n: 0 }, tasks: {} })) });
   await p.goto(BASE + "#learn"); await ready(p); await p.waitForSelector(".rk h2");

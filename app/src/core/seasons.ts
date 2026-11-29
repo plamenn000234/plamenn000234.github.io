@@ -19,7 +19,8 @@ export interface Season {
   lesson?: { title: string; text: string[]; quiz: [q: string, options: string[], right: number][] };
 }
 
-export const SEASONS: Season[] = [
+// 2027 packs, written out in full. Later years are made from them below: new dates and the text that names a date.
+const BASE: Season[] = [
   {
     id: "christmas-2026", name: "Christmas 2026", eyebrow: "Christmas · until 26 December",
     from: "2026-11-29", to: "2026-12-26",
@@ -303,6 +304,61 @@ export const SEASONS: Season[] = [
     },
   },
 ];
+
+type Swap = [string, string];
+const swap = (t: string, sw: Swap[]) => sw.reduce((x, [a, b]) => x.split(a).join(b), t);
+/** A pack for another year: text swaps first (they may name ISO dates), then fields that replace whole values. */
+function again(b: Season, sw: Swap[], patch: Partial<Season> = {}, years = 0): Season {
+  let t = swap(JSON.stringify(b), sw);
+  if (years) t = t.replace(/"(20\d\d)-(\d\d-\d\d)"/g, (_, y, md) => `"${+y + years}-${md}"`);
+  return { ...JSON.parse(t), ...patch };
+}
+const [XMAS, NY, LUNAR, LOVE, RAMADAN, EASTER] = BASE;
+// Valentine's: the weekday of 14 February changes every year.
+const loveWeek: Swap[] = [
+  ["14 February 2027 is a Sunday: many suppliers do not deliver, so book Friday and Saturday deliveries.", "Check which days your suppliers deliver that week and book the deliveries for the 12th and the 13th."],
+  [" (Fri)", ""], [" (Sat)", ""],
+  ["14 February 2027 is a Sunday. How do you get the oysters?", "Your supplier does not deliver on 14 February. How do you get the oysters?"],
+  ["Sunday morning, if the supplier delivers", "On the morning of the 14th"], ["On Saturday, kept at", "On the 13th, kept at"],
+];
+
+const LATER: Season[] = [
+  // Christmas, New Year's Eve and Valentine's keep their dates: only the year moves.
+  ...[1, 2].flatMap((n) => [
+    again(XMAS, [["christmas-2026", "christmas-" + (2026 + n)], ["Christmas 2026", "Christmas " + (2026 + n)]], {}, n),
+    again(NY, [["new-year-2027", "new-year-" + (2027 + n)]], {}, n),
+    again(LOVE, [["valentines-2027", "valentines-" + (2027 + n)], ...loveWeek], {}, n),
+  ]),
+  // Lunar New Year: 26 Jan 2028 (Monkey), 13 Feb 2029 (Rooster). Lantern Festival on day 15.
+  again(LUNAR, [["lunar-new-year-2027", "lunar-new-year-2028"], ["Year of the Goat", "Year of the Monkey"], ["In 2027", "In 2028"],
+    ["6 February", "26 January"], ["20 February", "9 February"], ["6.02", "26.01"],
+    ['"6 Feb – 20 Feb"', '"26 Jan – 9 Feb"'], ['"1 Feb"', '"21 Jan"'], ['"2 Feb"', '"22 Jan"'], ['"3 Feb"', '"23 Jan"'], ['"4 Feb"', '"24 Jan"'], ['"5 Feb, ', '"25 Jan, '],
+    ["2027-02-06", "2028-01-26"], ["2027-02-20", "2028-02-09"], ["2027-02-05", "2028-01-25"], ["2027-01-07", "2027-12-27"]]),
+  again(LUNAR, [["lunar-new-year-2027", "lunar-new-year-2029"], ["Year of the Goat", "Year of the Rooster"], ["In 2027", "In 2029"],
+    ["6 February", "13 February"], ["20 February", "27 February"], ["6.02", "13.02"],
+    ['"6 Feb – 20 Feb"', '"13 Feb – 27 Feb"'], ['"1 Feb"', '"8 Feb"'], ['"2 Feb"', '"9 Feb"'], ['"3 Feb"', '"10 Feb"'], ['"4 Feb"', '"11 Feb"'], ['"5 Feb, ', '"12 Feb, '],
+    ["2027-02-06", "2029-02-13"], ["2027-02-20", "2029-02-27"], ["2027-02-05", "2029-02-12"], ["2027-01-07", "2029-01-14"]]),
+  // Ramadan and Eid al-Fitr move about 11 days earlier every year; the exact days follow the moon.
+  again(RAMADAN, [["ramadan-2027", "ramadan-2028"], ["In 2027", "In 2028"], ["8 February", "28 January"], ["10 March", "26 February"], ["12 March", "28 February"],
+    ["≈ 8.02", "≈ 28.01"], ["≈ 10.03", "≈ 26.02"], ["2027-02-08", "2028-01-28"], ["2027-03-10", "2028-02-26"], ["2027-03-12", "2028-02-28"], ["2027-01-18", "2028-01-07"]]),
+  again(RAMADAN, [["ramadan-2027", "ramadan-2029"], ["In 2027", "In 2029"], ["8 February", "16 January"], ["10 March", "14 February"], ["12 March", "16 February"],
+    ["≈ 8.02", "≈ 16.01"], ["≈ 10.03", "≈ 14.02"], ["2027-02-08", "2029-01-16"], ["2027-03-10", "2029-02-14"], ["2027-03-12", "2029-02-16"], ["2027-01-18", "2028-12-27"]]),
+  // Easter: 2028 both churches on 16 April; 2029 Western 1 April, Orthodox 8 April.
+  again(EASTER, [["easter-2027", "easter-2028"],
+    ["Easter · 28 March and Orthodox 2 May", "Easter · 16 April, East and West"], ["Easter lunch, twice: 28 March and 2 May", "Easter lunch: 16 April, East and West together"],
+    ["In 2027 the Western churches celebrate it on 28 March and the Orthodox churches on 2 May, five weeks apart, so a kitchen with guests from both plans lamb, eggs and Easter breads twice.", "In 2028 the Western and the Orthodox churches both celebrate it on 16 April, so all your Easter guests come on the same weekend."],
+    ["lamb is short in Easter week, and Orthodox Easter needs it again five weeks later.", "lamb is short in Easter week, and this year both Easters fall on the same day."],
+    [" Plan the same for Orthodox Easter on 2 May.", ""],
+    ["When is Easter in 2027?", "When is Easter in 2028?"], ["Both on 28 March", "Western on 16 April, Orthodox on 23 April"], ["Western on 28 March, Orthodox on 2 May", "Both on 16 April"],
+    ["Western on 2 May, Orthodox on 28 March", "Western on 2 April, Orthodox on 16 April"],
+    ["2027-03-28", "2028-04-16"], ["2027-02-26", "2028-03-17"], ["2027-05-03", "2028-04-17"]],
+    { count: [["days to Easter 16.04", "2028-04-16"]] }),
+  again(EASTER, [["easter-2027", "easter-2029"], ["five weeks", "one week"], ["In 2027", "In 2029"], ["Easter in 2027", "Easter in 2029"],
+    ["28 March", "1 April"], ["2 May", "8 April"], ["28.03", "1.04"], ["2.05", "8.04"],
+    ["2027-03-28", "2029-04-01"], ["2027-05-02", "2029-04-08"], ["2027-02-26", "2029-03-01"], ["2027-05-03", "2029-04-09"]]),
+];
+
+export const SEASONS: Season[] = [...BASE, ...LATER];
 
 export const seasonById = (id: string) => SEASONS.find((s) => s.id === id);
 export const seasonIds = (s: Season) => s.secs.flatMap((x) => x[1]);
