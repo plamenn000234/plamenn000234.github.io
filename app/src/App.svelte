@@ -37,9 +37,11 @@
     Learn: () => import("./screens/Learn.svelte"),
     Season: () => import("./screens/Season.svelte"),
     Play: () => import("./screens/Play.svelte"),
+    Leaders: () => import("./screens/Leaders.svelte"),
+    Admin: () => import("./screens/Admin.svelte"),
   };
   import { load } from "./core/catalog";
-  import { track } from "./core/cloud.svelte";
+  import { track, cloud } from "./core/cloud.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
   load().then(() => (ready = true)).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
@@ -65,6 +67,8 @@
   {:else if rt.view === "lesson"}{#key rt.arg}<Lazy load={L.Lesson} id={rt.arg} />{/key}
   {:else if rt.view === "quiz"}{#key rt.arg}<Lazy load={L.Quiz} id={rt.arg} />{/key}
   {:else if rt.view === "season"}{#key rt.arg}<Lazy load={L.Season} id={rt.arg} />{/key}
+  {:else if rt.view === "leaders"}<Lazy load={L.Leaders} />
+  {:else if rt.view === "admin"}<Lazy load={L.Admin} />
   {:else if rt.view === "game"}{#key rt.arg}<Lazy load={L.Play} id={rt.arg} />{/key}
   {:else if rt.view === "review"}<Lazy load={L.Review} />
   {:else if rt.view === "onboard"}<Lazy load={L.Onboard} />
@@ -82,12 +86,15 @@
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}
 </main>
+{#if cloud.fresh}<div class="fresh" role="status"><span>Changes from your other device are in.</span><button onclick={() => location.reload()}>Show them</button></div>{/if}
 {#if rt.view !== "guest"}<TabBar place="bottom" />{/if}
 <TimerBar />
 <Toast />
 <Search bind:open={searching} />
 {#if ready && tour.on && rt.view !== "cook" && rt.view !== "guest"}<Tour />{/if}
 <style>
+  .fresh { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: var(--sh-3, 0 8px 24px rgba(0,0,0,.25)); max-width: calc(100vw - 32px); }
+  .fresh button { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }
   .boot { display: grid; justify-items: center; gap: 14px; padding-top: 30vh; text-align: center; }
   .boot.sk { justify-items: stretch; padding-top: 30px; gap: 12px; text-align: left; }
   .sk i { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--sunk) 0%, var(--surface) 50%, var(--sunk) 100%); background-size: 200% 100%; animation: sk 1.3s ease-in-out infinite; }

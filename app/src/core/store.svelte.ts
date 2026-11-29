@@ -12,7 +12,27 @@ export function read<T>(k: Key, d: T): T {
   try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch { return d; }
 }
 export function write(k: Key, v: unknown) {
-  try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; }
+  try { localStorage.setItem(k, JSON.stringify(v)); touchKey(k); return true; } catch { return false; }
+}
+
+/* ---------- change times per key, for sync between devices (kept outside bb-*, 2.x never sees them) ---------- */
+const MT = "cs-mt";
+let quiet = false, onWrite: (() => void) | null = null;
+export function mtimes(): Record<string, number> { try { return JSON.parse(localStorage.getItem(MT) || "{}") || {}; } catch { return {}; } }
+export function saveMt(m: Record<string, number>) { try { localStorage.setItem(MT, JSON.stringify(m)); } catch {} }
+function touchKey(k: string) { if (quiet || k === KEYS.schema) return; const m = mtimes(); m[k] = Date.now(); saveMt(m); onWrite?.(); }
+/** Called after every local change (the sync uses it to save a little later). */
+export function setOnWrite(f: (() => void) | null) { onWrite = f; }
+/** Data saved before change times existed counts as very old, so a newer copy from another device wins. */
+export function initMt() { const m = mtimes(); let c = false; for (const k of Object.values(KEYS)) if (!(k in m) && localStorage.getItem(k) != null) { m[k] = 1; c = true; } if (c) saveMt(m); }
+/** Takes from another device's copy every part that changed there later than here. Returns how many parts it took. */
+export function mergeIn(o: any) {
+  if (!o || o.app !== "chefsheet" || typeof o.data !== "object") return 0;
+  const lm = mtimes(), rm: Record<string, number> = o.mt || {}, allowed = new Set<string>(Object.values(KEYS)); let n = 0;
+  quiet = true;
+  try { for (const [k, v] of Object.entries(o.data)) if (allowed.has(k) && k !== KEYS.schema && (rm[k] || 0) > (lm[k] || 0)) { localStorage.setItem(k, JSON.stringify(v)); lm[k] = rm[k]; n++; } }
+  finally { quiet = false; }
+  saveMt(lm); return n;
 }
 
 /** A saved value that the UI can read reactively. Changes, also nested ones, are written back on their own. */
@@ -61,7 +81,7 @@ export function migrate() {
 
 /** Everything in one file, for the "Back up everything" button. */
 export function backup() {
-  const o: Record<string, unknown> = { app: "chefsheet", v: 3, at: new Date().toISOString(), data: {} };
+  const o: Record<string, unknown> = { app: "chefsheet", v: 3, at: new Date().toISOString(), data: {}, mt: mtimes() };
   for (const k of Object.values(KEYS)) { const raw = localStorage.getItem(k); if (raw != null) (o.data as any)[k] = JSON.parse(raw); }
   return o;
 }

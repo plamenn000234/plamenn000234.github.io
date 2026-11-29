@@ -3,6 +3,7 @@
 import { LP, dayKey, DAY, shuf, streakNow, passed, addMiss, SITE } from "./learnProgress.svelte";
 import { LD, type Module } from "./learn";
 import { read, KEYS } from "./store.svelte";
+import { postScore } from "./cloud.svelte";
 
 export interface WeekRes { s: number; n: number; at: number }
 export interface TeamRes { name: string; s: number; n: number; at: number }
@@ -26,7 +27,9 @@ export function G(): Game {
 
 /* ---------- daily goal: 3 learning actions a day (a lesson, the card of the day, a test, the challenge or a blitz) ---------- */
 export const GOAL = 3;
-export function act(n = 1) { const g = G(), d = dayKey(); g.goal = g.goal.d === d ? { d, n: g.goal.n + n } : { d, n }; LP.save(); }
+export function act(n = 1) { const g = G(), d = dayKey(); g.goal = g.goal.d === d ? { d, n: g.goal.n + n } : { d, n }; LP.save(); syncScore(); }
+/** Signed in: the score goes to the kitchen and (if turned on) the public leaderboard. */
+export function syncScore() { const g = G(), w = isoWeek(), r = g.week[w]; postScore({ week: w, xp: xp(), rank: rank().i, ws: r?.s || 0, wn: r?.n || 0, blitz: g.blitz }); }
 export const goalToday = () => { const g = G(); return g.goal.d === dayKey() ? Math.min(GOAL, g.goal.n) : 0; };
 
 /* ---------- ISO week, for the weekly challenge and the streak freeze ---------- */

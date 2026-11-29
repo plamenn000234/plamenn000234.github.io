@@ -9,6 +9,10 @@
   import { ord, portions } from "../core/kitchen.svelte";
   import { byId } from "../core/catalog";
   import { toast } from "../core/ui.svelte";
+  import { router } from "../core/router.svelte";
+  type Shared = { name: string; date: string; pax: number; reserve: number; lines: any[]; list: { id: string; t: string; p: number }[] };
+  let shared = $state<{ order: Shared | null; by?: string; at?: number }>({ order: null }), orev = -1;
+  async function loadOrder() { try { shared = await api("GET", `/kitchens/${id}/order`); } catch {} }
   let { id }: { id: string } = $props();
   type Task = { id: string; text: string; qty: string; who: string; done: number; by: string; at: number };
   const iso = (k: number) => { const d = new Date(); d.setDate(d.getDate() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -18,7 +22,7 @@
   async function poll(force = false) {
     try {
       const j = await api("GET", `/kitchens/${id}/board?day=${d}${force ? "" : "&rev=" + rev}`); live = true;
-      if (!j.same) { tasks = j.tasks; rev = j.rev; } loaded = true;
+      if (!j.same) { tasks = j.tasks; rev = j.rev; if (orev !== j.rev) { orev = j.rev; loadOrder(); } } loaded = true;
     } catch (e: any) { live = false; if (e?.code !== "offline") err = e?.code || "server"; }
   }
   $effect(() => { if (cloud.signed) meta(); });
@@ -44,6 +48,18 @@
     const j = await tryApi(() => api("POST", `/kitchens/${id}/board`, { day: d, tasks: list }));
     if (j) { toast.show(j.added.length + " dishes added to the board"); poll(true); }
   }
+  async function shareOrder() {
+    const o = ord.v, list = o.lines.map((l) => { const r = byId.get(l.id); return r ? { id: l.id, t: r.t, p: Math.round(portions(l)) } : null; }).filter(Boolean);
+    if (!list.length) { toast.show("The current order is empty"); return; }
+    const data = { name: o.name, date: o.date, pax: o.pax, reserve: o.reserve, lines: JSON.parse(JSON.stringify(o.lines)), list };
+    if (await tryApi(() => api("PUT", `/kitchens/${id}/order`, { data }))) { toast.show("The brigade sees this order now"); poll(true); }
+  }
+  let armO = $state(false);
+  function useOrder() {
+    const s = shared.order; if (!s) return;
+    if (ord.v.lines.length && !armO) { armO = true; setTimeout(() => (armO = false), 3500); return; }
+    armO = false; ord.set({ name: s.name, date: s.date, pax: s.pax, reserve: s.reserve, lines: s.lines, sid: null }); toast.show("It is your current order now"); router.go("#kitchen");
+  }
   let arm = $state("");
   async function del(t: Task) {
     if (arm !== t.id) { arm = t.id; setTimeout(() => { if (arm === t.id) arm = ""; }, 3000); return; }
@@ -65,6 +81,13 @@
         <span class="tx"><b>{t.text}</b><small>{[t.qty, t.who ? "→ " + t.who : "", t.done && t.by ? "done by " + t.by + " " + hm(t.at) : ""].filter(Boolean).join(" · ")}</small></span>
         {#if canEdit}<button class="x" class:arm={arm === t.id} aria-label="Delete {t.text}" onclick={() => del(t)}>{#if arm === t.id}Delete?{:else}<Icon name="close" size={14} />{/if}</button>{/if}
       </li>{/each}</ul>{/if}
+    <section class="card pad so">
+      <div class="soh"><b>Order for the brigade</b>{#if shared.order}<small>{shared.order.name || "Order"}{shared.order.date ? " · " + shared.order.date : ""} · from {shared.by}</small>{/if}</div>
+      {#if shared.order}<ul class="ol">{#each shared.order.list as x (x.id)}<li><a href="#r-{x.id}">{x.t}</a><b class="num">{x.p} portions</b></li>{/each}</ul>
+        <div class="acts"><Button onclick={useOrder}>{armO ? "Tap again: replace my order" : "Use as my order"}</Button>{#if canEdit && ord.v.lines.length}<Button icon="share" onclick={shareOrder}>Share my current order instead</Button>{/if}</div>
+      {:else}<p class="note">{canEdit ? "Share your current order and every cook sees the dishes and portions." : "Your chef has not shared an order yet."}</p>
+        {#if canEdit && ord.v.lines.length}<div class="acts"><Button kind="pri" icon="share" onclick={shareOrder}>Share my current order</Button></div>{/if}{/if}
+    </section>
     {#if canEdit}<section class="card pad form">
       <label class="tf"><span>Task</span><input bind:value={nt.text} placeholder="e.g. Beef stock 20 L" maxlength="160" onkeydown={(e) => e.key === "Enter" && add()} /></label>
       <div class="g2"><label class="tf"><span>Amount</span><input bind:value={nt.qty} placeholder="e.g. 5 kg" maxlength="40" /></label><label class="tf"><span>Who</span><input bind:value={nt.who} placeholder="Name or station" maxlength="40" /></label></div>
@@ -87,6 +110,8 @@
   .done .tx b { text-decoration: line-through; color: var(--muted); }
   .x { width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
+  .so { display: grid; gap: 10px; margin-top: 14px; max-width: 760px; } .soh { display: grid; gap: 2px; } .soh small { font-size: 12.5px; color: var(--muted); }
+  .ol { list-style: none; margin: 0; padding: 0; } .ol li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; box-shadow: inset 0 -1px 0 var(--hair); font-size: 14.5px; } .ol a { color: var(--ink); font-weight: 600; } .ol b { white-space: nowrap; }
   .form { display: grid; gap: 12px; margin-top: 14px; max-width: 760px; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>
