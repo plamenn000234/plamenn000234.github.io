@@ -9,7 +9,7 @@ let failed = 0;
 async function test(name, fn) {
   if (process.env.ONLY && !name.includes(process.env.ONLY)) return; // ONLY="part of a name" runs just those tests
   try { await fn(); results.push("ok   " + name); }
-  catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0] + " " + ((String(e?.stack || "").match(/run\.mjs:\d+/g) || []).pop() || "") + (process.env.STACK ? "\n" + e.stack : "")); }
+  catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0] + " " + ((String(e?.stack || "").match(/run\.mjs:\d+/g) || [])[0] || "") + (process.env.STACK ? "\n" + e.stack : "")); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
@@ -442,6 +442,32 @@ await test("holiday packs: Mother's Day, Eid al-Adha, summer grill and Mid-Autum
   assert(p.errors.length === 0, p.errors.join("; ")); await p.close();
 });
 
+await test("holiday packs: Oktoberfest, Diwali, Halloween & Día de Muertos and Hanukkah with menus and tests, their own dates", async () => {
+  const at = (iso) => ({ init: new Function(`const T = new Date("${iso}T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };`) });
+  for (const [day, cls, text] of [["2027-09-20", "okto", /3\.10/], ["2027-10-20", "diwali", /29\.10/], ["2027-10-30", "spooky", /31\.10/], ["2027-11-28", "hanukkah", /24\.12/],
+    ["2028-10-10", "diwali", /17\.10/], ["2029-11-03", "diwali", /5\.11/], ["2029-11-24", "hanukkah", /1\.12/], ["2029-09-25", "okto", /7\.10/]]) {
+    const p = await page(at(day)); await p.goto(BASE); await ready(p);
+    await p.waitForSelector(".sea." + cls, { timeout: 8000 }).catch(async () => { throw new Error(day + ": " + await p.locator(".sea").first().getAttribute("class").catch(() => "no card")); });
+    const t = await p.locator(".sea." + cls).innerText(); assert(text.test(t), day + ": " + t);
+    assert(p.errors.length === 0, p.errors.join("; ")); await p.close();
+  }
+  const p = await page();
+  for (const [id, min, rs, re] of [["oktoberfest-2027", 38, [2, 1, 1, 1, 1], /oktoberfest/i], ["diwali-2027", 40, [1, 1, 1, 1, 0], /diwali/i], ["halloween-2027", 35, [1, 1, 1, 1, 1], /halloween/i], ["hanukkah-2027", 18, [2, 1, 1, 1, 1], /hanukkah/i]]) {
+    await p.goto(BASE + "#season-" + id); await ready(p); await p.waitForFunction((m) => document.querySelectorAll("a.row").length >= m && document.querySelector(".plan li"), min, { timeout: 10000 }).catch(() => {});
+    const k = await p.locator("a.row").count(); assert(k >= min, id + ": only " + k);
+    for (let i = 0; i < rs.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(rs[i]).click();
+    await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass"); await noHScroll(p);
+    if (SHOTS) await p.screenshot({ path: SHOTS + "/season-" + id + ".png", fullPage: true });
+    await p.click("button:has-text('Use as my order')");
+    if (await p.locator("button:has-text('Tap again to replace')").count()) await p.click("button:has-text('Tap again to replace')");
+    await p.waitForURL(/#kitchen/);
+    const o = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-order"))); assert(o.lines.length >= 8 && re.test(o.name), id + " " + JSON.stringify(o).slice(0, 100));
+  }
+  await p.goto(BASE + "#season-oktoberfest-2029"); await ready(p); await p.waitForFunction(() => /In 2029 it runs from 22 September to 7 October/.test(document.querySelector(".page")?.textContent || ""), null, { timeout: 10000 });
+  assert(!/2027|18 September/.test(await p.locator(".page").innerText()), "2027 text left in Oktoberfest 2029");
+  assert(p.errors.length === 0, p.errors.join("; ")); await p.close();
+});
+
 await test("holiday packs: Thanksgiving full pack, Christmas 2027 with menu, plan and test", async () => {
   const at = (iso) => ({ init: new Function(`const T = new Date("${iso}T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };`) });
   let p = await page(at("2027-11-05")); await p.goto(BASE); await ready(p); await p.waitForSelector(".sea.harvest");
@@ -465,7 +491,7 @@ await test("holiday packs: Thanksgiving full pack, Christmas 2027 with menu, pla
   await p.goto(BASE + "#season-thanksgiving-2029"); await ready(p); await p.waitForFunction(() => /falls on 22 November/.test(document.querySelector(".page")?.textContent || ""), null, { timeout: 10000 });
   const t = await p.locator(".page").innerText(); assert(!/2027|falls on 25/.test(t) && /falls on 22 November/.test(t), "2027 text left in the 2029 pack");
   assert(p.errors.length === 0, p.errors.join("; ")); await p.close();
-  p = await page(at("2028-11-01")); await p.goto(BASE); await ready(p); await p.waitForSelector(".sea.harvest");
+  p = await page(at("2028-11-05")); await p.goto(BASE); await ready(p); await p.waitForSelector(".sea.harvest");
   assert(/23\.11/.test(await p.locator(".sea").innerText()), "2028 date"); await p.close();
 });
 

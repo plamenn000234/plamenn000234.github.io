@@ -1,7 +1,7 @@
 // Holiday packs. Each pack has a date window: inside it, Today shows the pack card and Recipes a chip.
 // Packs ship with the site, so a new one needs no Android update. #season-<id> opens a pack at any time (preview).
 import { read, write, KEYS } from "./store.svelte";
-import { MARDI, PADDY, HOLI, PESACH, MOTHER, ADHA, GRILL, MOON } from "./seasons-more";
+import { MARDI, PADDY, HOLI, PESACH, MOTHER, ADHA, GRILL, MOON, OKTO, DIWALI, SPOOKY, HANUKKAH } from "./seasons-more";
 const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 export interface Season {
@@ -9,7 +9,7 @@ export interface Season {
   from: string; to: string;               // YYYY-MM-DD, both days included
   count: [label: string, date: string][]; // countdown chips
   title: string; blurb: string;
-  look: "xmas" | "newyear" | "lunar" | "love" | "ramadan" | "spring" | "harvest" | "carnival" | "shamrock" | "holi" | "warm";
+  look: "xmas" | "newyear" | "lunar" | "love" | "ramadan" | "spring" | "harvest" | "carnival" | "shamrock" | "holi" | "okto" | "diwali" | "spooky" | "hanukkah" | "warm";
   secs: [title: string, ids: string[]][];
   links?: [title: string, sub: string, href: string][];
   /** A ready banquet menu: loads into the current order for any number of guests. */
@@ -495,6 +495,27 @@ const LATER: Season[] = [
     ["2027-09-15", "2028-10-03"], ["2027-08-18", "2028-09-05"], ["2027-09-16", "2028-10-04"]]),
   again(MOON, [["mid-autumn-2027", "mid-autumn-2029"], ["In 2027 it is on 15 September", "In 2029 it is on 22 September"], ["Wednesday 15 September", "Saturday 22 September"], ["15.09", "22.09"],
     ["2027-09-15", "2029-09-22"], ["2027-08-18", "2029-08-25"], ["2027-09-16", "2029-09-23"]]),
+  // Oktoberfest: opens on a Saturday, ends on the first Sunday of October or 3 October. 2028: 16.09–3.10, 2029: 22.09–7.10.
+  OKTO,
+  again(OKTO, [["oktoberfest-2027", "oktoberfest-2028"], ["In 2027 it runs from 18 September to 3 October", "In 2028 it runs from 16 September to 3 October"], ["18 September", "16 September"], ["18.09", "16.09"],
+    ["2027-09-18", "2028-09-16"], ["2027-08-25", "2028-08-23"], ["2027-10-03", "2028-10-03"]]),
+  again(OKTO, [["oktoberfest-2027", "oktoberfest-2029"], ["In 2027 it runs from 18 September to 3 October", "In 2029 it runs from 22 September to 7 October"], ["18 September – 3 October", "22 September – 7 October"], ["18.09", "22.09"], ["3.10", "7.10"],
+    ["2027-09-18", "2029-09-22"], ["2027-08-25", "2029-08-29"], ["2027-10-03", "2029-10-07"]]),
+  // Diwali follows the new moon of Kartika. 2028: Tuesday 17 October, 2029: Monday 5 November.
+  DIWALI,
+  again(DIWALI, [["diwali-2027", "diwali-2028"], ["in 2027 the main day is 29 October", "in 2028 the main day is 17 October"], ["Friday 29 October", "Tuesday 17 October"], ["29.10", "17.10"],
+    ["2027-10-29", "2028-10-17"], ["2027-10-04", "2028-09-22"], ["2027-10-31", "2028-10-19"]]),
+  again(DIWALI, [["diwali-2027", "diwali-2029"], ["in 2027 the main day is 29 October", "in 2029 the main day is 5 November"], ["Friday 29 October", "Monday 5 November"], ["29.10", "5.11"],
+    ["2027-10-29", "2029-11-05"], ["2027-10-04", "2029-10-11"], ["2027-10-31", "2029-11-07"]]),
+  // Halloween and Día de Muertos keep their dates.
+  SPOOKY,
+  ...[1, 2].map((n) => again(SPOOKY, [["halloween-2027", "halloween-" + (2027 + n)]], {}, n)),
+  // Hanukkah: 25 Kislev. First candle on the evening of 12 December 2028 and 1 December 2029.
+  HANUKKAH,
+  again(HANUKKAH, [["hanukkah-2027", "hanukkah-2028"], ["in 2027 the first candle is lit on the evening of 24 December", "in 2028 the first candle is lit on the evening of 12 December"], ["evening of 24 December", "evening of 12 December"], ["24.12", "12.12"],
+    ["2027-12-24", "2028-12-12"], ["2027-11-26", "2028-11-14"], ["2028-01-01", "2028-12-20"]]),
+  again(HANUKKAH, [["hanukkah-2027", "hanukkah-2029"], ["in 2027 the first candle is lit on the evening of 24 December", "in 2029 the first candle is lit on the evening of 1 December"], ["evening of 24 December", "evening of 1 December"], ["24.12", "1.12"],
+    ["2027-12-24", "2029-12-01"], ["2027-11-26", "2029-11-03"], ["2028-01-01", "2029-12-09"]]),
   // Thanksgiving moves with the fourth Thursday: 23 Nov 2028, 22 Nov 2029.
   THANKS,
   again(THANKS, [["thanksgiving-2027", "thanksgiving-2028"], ["In 2027 it falls on 25 November", "In 2028 it falls on 23 November"],

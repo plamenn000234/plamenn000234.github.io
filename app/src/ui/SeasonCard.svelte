@@ -31,6 +31,10 @@
   .sea.carnival { background: radial-gradient(120% 90% at 88% 0%, #4B1D6B 0%, #1E1530 48%, #111315 100%); }
   .sea.shamrock { background: radial-gradient(120% 90% at 88% 0%, #145A32 0%, #12241A 48%, #111315 100%); }
   .sea.holi { background: radial-gradient(120% 90% at 88% 0%, #B0306A 0%, #3A1F4A 48%, #111315 100%); }
+  .sea.okto { background: radial-gradient(120% 90% at 88% 0%, #1F4E8C 0%, #16243A 48%, #111315 100%); }
+  .sea.diwali { background: radial-gradient(120% 90% at 88% 0%, #8A4B08 0%, #2E1A2E 48%, #111315 100%); }
+  .sea.spooky { background: radial-gradient(120% 90% at 88% 0%, #8A3B0B 0%, #1F1420 48%, #0E0F11 100%); }
+  .sea.hanukkah { background: radial-gradient(120% 90% at 88% 0%, #1D4E9E 0%, #1A2238 48%, #111315 100%); }
   .sea.harvest { background: radial-gradient(120% 90% at 88% 0%, #6B3A12 0%, #24180F 48%, #111315 100%); }
   .sea::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #C2410C, #E0A84A); }
   .eyebrow { color: #E0A84A; }
@@ -53,6 +57,10 @@
   .carnival .sp { background: #F5C542; box-shadow: 0 0 12px 3px rgba(245, 197, 66, .5); }
   .shamrock .sp { background: #7EE08A; box-shadow: 0 0 12px 3px rgba(126, 224, 138, .5); }
   .holi .sp { background: #FFD23F; box-shadow: 0 0 12px 3px rgba(255, 140, 200, .6); }
+  .okto .sp { background: #9CCBFF; box-shadow: 0 0 12px 3px rgba(156, 203, 255, .5); }
+  .diwali .sp { background: #FFC94A; box-shadow: 0 0 14px 4px rgba(255, 190, 70, .65); }
+  .spooky .sp { background: #FF8A2A; box-shadow: 0 0 12px 3px rgba(255, 138, 42, .55); }
+  .hanukkah .sp { background: #FFE08A; box-shadow: 0 0 12px 3px rgba(255, 224, 138, .55); }
   .harvest .sp { background: #F2A541; box-shadow: 0 0 12px 3px rgba(242, 165, 65, .5); }
   .a { width: 5px; height: 5px; right: 42px; top: 28px; } .b { width: 3px; height: 3px; right: 96px; top: 56px; animation-delay: 1s; }
   .c { width: 4px; height: 4px; right: 24px; top: 92px; animation-delay: 2s; } .d { width: 3px; height: 3px; right: 140px; top: 20px; animation-delay: 3s; }
