@@ -1,6 +1,7 @@
 // Holiday packs. Each pack has a date window: inside it, Today shows the pack card and Recipes a chip.
 // Packs ship with the site, so a new one needs no Android update. #season-<id> opens a pack at any time (preview).
 import { read, write, KEYS } from "./store.svelte";
+import { MARDI, PADDY, HOLI, PESACH } from "./seasons-more";
 const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 export interface Season {
@@ -8,7 +9,7 @@ export interface Season {
   from: string; to: string;               // YYYY-MM-DD, both days included
   count: [label: string, date: string][]; // countdown chips
   title: string; blurb: string;
-  look: "xmas" | "newyear" | "lunar" | "love" | "ramadan" | "spring" | "harvest" | "warm";
+  look: "xmas" | "newyear" | "lunar" | "love" | "ramadan" | "spring" | "harvest" | "carnival" | "shamrock" | "holi" | "warm";
   secs: [title: string, ids: string[]][];
   links?: [title: string, sub: string, href: string][];
   /** A ready banquet menu: loads into the current order for any number of guests. */
@@ -452,6 +453,27 @@ const LATER: Season[] = [
   again(EASTER, [["easter-2027", "easter-2029"], ["five weeks", "one week"], ["In 2027", "In 2029"], ["Easter in 2027", "Easter in 2029"],
     ["28 March", "1 April"], ["2 May", "8 April"], ["28.03", "1.04"], ["2.05", "8.04"],
     ["2027-03-28", "2029-04-01"], ["2027-05-02", "2029-04-08"], ["2027-02-26", "2029-03-01"], ["2027-05-03", "2029-04-09"]]),
+  // Mardi Gras: 47 days before Western Easter. 2028: 29 Feb, 2029: 13 Feb.
+  MARDI,
+  again(MARDI, [["mardi-gras-2027", "mardi-gras-2028"], ["In 2027", "In 2028"], ["9 February", "29 February"], ["9.02", "29.02"],
+    ["2027-02-09", "2028-02-29"], ["2027-01-12", "2028-02-01"], ["2027-02-10", "2028-03-01"]]),
+  again(MARDI, [["mardi-gras-2027", "mardi-gras-2029"], ["In 2027", "In 2029"], ["9 February", "13 February"], ["9.02", "13.02"],
+    ["2027-02-09", "2029-02-13"], ["2027-01-12", "2029-01-16"], ["2027-02-10", "2029-02-14"]]),
+  // St Patrick's Day keeps its date.
+  PADDY,
+  ...[1, 2].map((n) => again(PADDY, [["st-patricks-2027", "st-patricks-" + (2027 + n)]], {}, n)),
+  // Holi follows the full moon of Phalguna. 2028: Saturday 11 March, 2029: Thursday 1 March.
+  HOLI,
+  again(HOLI, [["holi-2027", "holi-2028"], ["in 2027", "in 2028"], ["Monday 22 March", "Saturday 11 March"], ["22 March", "11 March"], ["22.03", "11.03"],
+    ["2027-03-22", "2028-03-11"], ["2027-02-20", "2028-02-09"], ["2027-03-23", "2028-03-12"]]),
+  again(HOLI, [["holi-2027", "holi-2029"], ["in 2027", "in 2029"], ["Monday 22 March", "Thursday 1 March"], ["22 March", "1 March"], ["22.03", "1.03"],
+    ["2027-03-22", "2029-03-01"], ["2027-02-20", "2029-01-29"], ["2027-03-23", "2029-03-02"]]),
+  // Passover: first Seder on the evening of 10 April 2028 and 30 March 2029.
+  PESACH,
+  again(PESACH, [["passover-2027", "passover-2028"], ["in 2027", "in 2028"], ["21 April", "10 April"], ["21.04", "10.04"],
+    ["2027-04-21", "2028-04-10"], ["2027-03-25", "2028-03-14"], ["2027-04-29", "2028-04-18"]]),
+  again(PESACH, [["passover-2027", "passover-2029"], ["in 2027", "in 2029"], ["21 April", "30 March"], ["21.04", "30.03"],
+    ["2027-04-21", "2029-03-30"], ["2027-03-25", "2029-03-03"], ["2027-04-29", "2029-04-07"]]),
   // Thanksgiving moves with the fourth Thursday: 23 Nov 2028, 22 Nov 2029.
   THANKS,
   again(THANKS, [["thanksgiving-2027", "thanksgiving-2028"], ["In 2027 it falls on 25 November", "In 2028 it falls on 23 November"],

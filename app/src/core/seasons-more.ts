@@ -1,0 +1,205 @@
+// More 2027 holiday packs (spring). seasons.ts repeats them for later years with new dates.
+import type { Season } from "./seasons";
+
+export const MARDI: Season = {
+  id: "mardi-gras-2027", name: "Mardi Gras & Carnival", eyebrow: "Mardi Gras · Tuesday 9 February",
+  from: "2027-01-12", to: "2027-02-10",
+  count: [["days to Mardi Gras 9.02", "2027-02-09"]],
+  title: "Carnival food, from New Orleans to Rio",
+  blurb: "Gumbo, jambalaya and po'boys from New Orleans, feijoada and coxinhas for Rio, Carnival doughnuts from all over Europe, pancakes for Shrove Tuesday and the classic cocktails. With a party menu, a prep timeline and a short test.",
+  look: "carnival",
+  secs: [
+    ["Gumbo, étouffée & jambalaya", ["d58946fc", "f0de6a4c", "3e28c95f", "dfb3356a", "024c6b26", "74ce5452", "979748e9", "bbd4b6fe", "59217805", "3eaa4eda"]],
+    ["Po'boys & party food", ["b98e5819", "444b7758", "73736601", "9d4092d4", "2a4c0e96", "6442fe0c", "a3594214"]],
+    ["Southern sides", ["5d645d98", "e59bfd75", "b5b31ce2", "aaab142f", "38fd48bd"]],
+    ["Rio Carnival", ["86dc1c9e", "5d30b059", "7418780d", "0c9fff75", "66aac914", "aedfe71c", "f6f66e47"]],
+    ["Carnival doughnuts & fritters", ["261025b4", "9e5df77c", "f8553520", "a16b2de2", "54a3fc4d", "5dcf19e9", "198be28e", "eb5c8252", "437bfb22"]],
+    ["Pancake Day", ["04330e6e", "eef1f98e", "983d9d9d", "96a56cd9", "7fe904b4", "5c2290ec", "f9c5c680"]],
+    ["Sweets", ["8c73f659", "725e1277", "7df930c5", "fc83d3fb"]],
+    ["Carnival cocktails", ["478cf589", "afa84ad4", "9f093180", "b1fcbcf9", "94cd9b41"]],
+  ],
+  links: [["American Diner & Southern", "Southern plates and sides", "#c-american-diner-southern"], ["Latin American", "Brazil, Mexico and the Andes", "#c-latin-american"]],
+  menu: { name: "Mardi Gras party", pax: 80, date: "2027-02-09", lines: [
+    ["Starter", "2a4c0e96"], ["Starter", "9d4092d4"], ["Snack", "e59bfd75"], ["Main", "d58946fc"], ["Main", "3e28c95f"], ["Main", "f0de6a4c"],
+    ["Street food", "b98e5819"], ["Side", "dfb3356a"], ["Side", "5d645d98"], ["Dessert", "261025b4"], ["Dessert", "725e1277"], ["Cocktail", "478cf589"],
+  ] },
+  plan: [
+    ["3 weeks before", "Close the menu and the guest count. Order andouille, shrimp, crawfish or prawns and oysters now: Carnival week is busy for every seafood supplier."],
+    ["1 week before", "Make and freeze the dark roux in portions: it is the slow part of gumbo. Make the Cajun spice blend and the rémoulade base."],
+    ["3 days before", "Gumbo and red beans: cook, cool within 2 hours and chill. Both taste better on the second day. Soak the beans for the feijoada."],
+    ["2 days before", "Jambalaya and étouffée bases, without the seafood. Doughnut and beignet doughs can be made and kept cold overnight."],
+    ["Day before", "Shrimp cleaned, oysters checked and on ice. Cornbread and hush puppy mix ready. Cocktail syrups and garnishes. Label everything with date and allergens."],
+    ["Party day, 14:00", "Reheat gumbo and red beans to 75 °C in the core. Fry hush puppies and po'boy shrimp to order. Oysters opened at the last minute and kept on ice."],
+    ["Party day, 17:00", "Seafood goes into the hot bases just before service so it stays tender. Hot food at 63 °C or hotter on the line."],
+    ["Party day, 19:00", "Fry the beignets and doughnuts in small batches at 175–180 °C and dust them warm. Bananas flambé at the table or the station."],
+    ["Ash Wednesday", "Lent begins: many guests eat no meat. Cool and label the leftovers within 2 hours, freeze the gumbo base, close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Carnival in the kitchen",
+    text: [
+      "Mardi Gras means Fat Tuesday: the last day before Lent, when the rich food had to be eaten. In 2027 it falls on 9 February. It moves with Easter: always 47 days before Easter Sunday.",
+      "In the United Kingdom and Ireland the same day is Shrove Tuesday, or Pancake Day. Germany and Austria fry Krapfen, Poland eats pączki on Fat Thursday, Italy fries chiacchiere and Sweden bakes semla buns.",
+      "New Orleans cooking starts with a roux and the holy trinity: onion, celery and green pepper. A dark roux for gumbo is cooked slowly to a chocolate colour; it must not burn, or it turns bitter and has to be thrown away.",
+      "Frying for a party: keep the oil at 170–180 °C, fry in small batches so the temperature does not fall, and change the oil when it darkens or foams. Keep a lid and a fire blanket next to the fryer.",
+      "Shellfish on the party table: oysters alive and on ice, opened at the last minute. Cooked shrimp are kept at 5 °C or colder, or at 63 °C or hotter, never in between for more than 2 hours.",
+    ],
+    quiz: [
+      ["When is Mardi Gras?", ["Always on 9 February", "The day before Ash Wednesday, 47 days before Easter", "The first Monday of March", "The day after Easter"], 1],
+      ["What is the holy trinity of New Orleans cooking?", ["Garlic, chilli and lime", "Onion, celery and green pepper", "Carrot, leek and celery", "Tomato, basil and garlic"], 1],
+      ["What do you do with a roux that burns?", ["Add cream to it", "Use less of it", "Throw it away and start again", "Add sugar"], 2],
+      ["What frying temperature suits doughnuts and beignets?", ["120 °C", "140 °C", "170–180 °C", "220 °C"], 2],
+      ["How do you hold cooked shrimp on a buffet?", ["At room temperature", "At 5 °C or colder, or 63 °C or hotter", "At 20 °C under a cloth", "In warm water"], 1],
+    ],
+  },
+};
+
+export const PADDY: Season = {
+  id: "st-patricks-2027", name: "St Patrick's Day", eyebrow: "St Patrick's Day · 17 March",
+  from: "2027-02-15", to: "2027-03-18",
+  count: [["days to St Patrick's 17.03", "2027-03-17"]],
+  title: "St Patrick's Day: Irish stew to Irish coffee",
+  blurb: "Irish stew and Dublin coddle, beef and Guinness pie, colcannon and boxty, soda bread, smoked salmon and oysters, puddings and Irish coffee. With a pub menu, a prep timeline and a short test.",
+  look: "shamrock",
+  secs: [
+    ["Soups & starters", ["bb23e58d", "88846db4", "451a90ba", "5d845ee4", "cdf37aa0", "48134f7a", "571b69cb", "5b16e370", "2a4c0e96"]],
+    ["Stews & pies", ["4f5f1b98", "0d54c953", "7df84af1", "9cf10f5a", "95e407fb", "3b771eed", "25534cb1", "6708064b", "d9476939"]],
+    ["Roasts & corned beef", ["fb17a3db", "124916cb", "4393e524", "15ed2f49"]],
+    ["Potatoes & sides", ["f5fd05dd", "a7bd1c13", "ee0cef73", "e7cf18e2", "a3820d09", "d3ecfab6"]],
+    ["Breakfast & breads", ["d6dc7f89", "81acbe00", "9bb17b36"]],
+    ["Puddings", ["598016b1", "db1fc765", "e4d1d510", "4d19ea1f", "3ccd3324"]],
+    ["Drinks", ["cbd50da8", "46b0b22f", "0b88c4c4"]],
+  ],
+  links: [["British & Irish Pub", "Pies, roasts and puddings", "#c-british-irish-pub"]],
+  menu: { name: "St Patrick's pub lunch", pax: 80, date: "2027-03-17", lines: [
+    ["Soup", "bb23e58d"], ["Starter", "451a90ba"], ["Starter", "cdf37aa0"], ["Main", "4f5f1b98"], ["Main", "9cf10f5a"], ["Main", "6708064b"],
+    ["Side", "f5fd05dd"], ["Side", "ee0cef73"], ["Bread", "81acbe00"], ["Pudding", "598016b1"], ["Pudding", "db1fc765"], ["Drink", "cbd50da8"],
+  ] },
+  plan: [
+    ["3 weeks before", "Close the menu and the covers: St Patrick's is one of the busiest pub days of the year. Order lamb neck, beef chuck, stout and Irish whiskey."],
+    ["1 week before", "Book extra staff for the bar and the pass. Make and freeze the pie fillings and the stew base if you cook in large batches."],
+    ["2 days before", "Braise the beef for the pies and the lamb for the stew. Cool within 2 hours, chill, label with date and allergens."],
+    ["Day before", "Pie bases and lids rolled and chilled. Soda bread dough is quick: bake it fresh in the morning. Smoked mackerel pâté and pickles ready. Chocolate stout cake baked."],
+    ["17 March, 08:00", "Bake the soda bread and the barmbrack. Peel the potatoes for colcannon and boxty, keep them in water."],
+    ["17 March, 10:00", "Reheat the stews to 75 °C in the core. Bake the pies. Boxty batter mixed, colcannon made in batches."],
+    ["17 March, 12:00", "Service. Hot food at 63 °C or hotter. Irish coffee: hot coffee, warm glass, cream lightly whipped so it floats."],
+    ["18 March", "Cool and label the leftover stew within 2 hours. Close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Cooking for St Patrick's Day",
+    text: [
+      "St Patrick's Day, 17 March, is the national day of Ireland and is celebrated wherever Irish people live: in the United States, the United Kingdom, Canada and Australia. For pubs it is one of the busiest days of the year.",
+      "Irish stew is lamb or mutton neck with potatoes, onion and sometimes carrots or pearl barley. The potatoes thicken the stew, so no flour is needed.",
+      "Corned beef and cabbage is the Irish-American version; in Ireland bacon and cabbage is more common. Corned beef is brisket cured in brine; it is simmered slowly, never boiled hard.",
+      "Soda bread rises with bicarbonate of soda and buttermilk, not yeast. Mix it quickly and bake it at once: the soda starts working as soon as the buttermilk goes in.",
+      "Irish coffee: warm the glass, add brown sugar and Irish whiskey, fill with hot coffee and float lightly whipped cream on top. Do not stir it.",
+    ],
+    quiz: [
+      ["When is St Patrick's Day?", ["The first Sunday of March", "17 March every year", "The day before Easter", "1 May"], 1],
+      ["What thickens a classic Irish stew?", ["Flour", "Cream", "The potatoes", "Corn starch"], 2],
+      ["What makes soda bread rise?", ["Yeast", "Bicarbonate of soda and buttermilk", "Eggs", "Sourdough starter"], 1],
+      ["Why do you bake soda bread as soon as it is mixed?", ["It dries out", "The soda starts working when the buttermilk goes in", "It gets too warm", "It is a tradition only"], 1],
+      ["How is the cream served on an Irish coffee?", ["Stirred in", "Lightly whipped and floating on top", "As a cold foam on the side", "Boiled with the coffee"], 1],
+    ],
+  },
+};
+
+export const HOLI: Season = {
+  id: "holi-2027", name: "Holi", eyebrow: "Holi · Monday 22 March",
+  from: "2027-02-20", to: "2027-03-23",
+  count: [["days to Holi 22.03", "2027-03-22"]],
+  title: "Holi: street snacks, sweets and a vegetarian feast",
+  blurb: "Chaat and pani puri, samosas and pakoras, chole and paneer for a vegetarian Holi lunch, puris and naans, gulab jamun, jalebi and shrikhand, lassi and chai. With a menu, a prep timeline and a short test.",
+  look: "holi",
+  secs: [
+    ["Chaat & street snacks", ["30cb912e", "d215aee7", "2f43b10b", "cfa6c316", "cf920c6f", "db9bd060", "b7f6f4da", "0ab74fa0", "589618b4"]],
+    ["Fritters & small plates", ["59d3575d", "25e2674a", "d2da8dd0", "510f0ebb", "0d3ae572", "8b9ce4a8", "2d055d27"]],
+    ["Vegetarian Holi lunch", ["7531666e", "17683484", "b5d7692b", "1b5078b9", "2fec40aa", "35fdb19c", "bb05eb11", "83c51551", "940787f4", "1f1daae9"]],
+    ["Breads & rice", ["09f96f6a", "c1f51bb1", "e6bcb426", "2d272b6f", "fc079277"]],
+    ["Chutneys & raita", ["c9527cd2", "770e57a0", "41bc3aed", "b8da821a"]],
+    ["Sweets", ["637b3cf0", "f0920bf6", "1e76123c", "c27225f4", "3bd74bd6", "3ee1a661"]],
+    ["Drinks", ["91be02a5", "9745b5b3", "4704f2ea"]],
+  ],
+  links: [["Indian", "From Punjab to Kerala", "#c-indian"], ["Street Food", "Stalls and snacks of the world", "#c-street-food"]],
+  menu: { name: "Holi vegetarian lunch", pax: 80, date: "2027-03-22", lines: [
+    ["Chaat", "2f43b10b"], ["Chaat", "30cb912e"], ["Snack", "59d3575d"], ["Snack", "25e2674a"], ["Main", "7531666e"], ["Main", "2fec40aa"],
+    ["Main", "940787f4"], ["Bread", "09f96f6a"], ["Rice", "2d272b6f"], ["Sweet", "637b3cf0"], ["Sweet", "1e76123c"], ["Drink", "91be02a5"],
+  ] },
+  plan: [
+    ["2 weeks before", "Close the menu and the covers. Holi food is usually vegetarian: plan the whole menu without meat, fish or eggs, and mark the dishes that are also vegan."],
+    ["1 week before", "Order paneer, gram flour, semolina for puri shells, khoya or milk powder, ghee, spices and fresh coriander. Grind the masalas fresh."],
+    ["3 days before", "Make the tamarind and mint chutneys, the shrikhand base (hung yoghurt needs a night to drain) and the sugar syrup for gulab jamun and jalebi."],
+    ["2 days before", "Chole and dal: cook, cool within 2 hours and chill. Gulab jamun fried and soaked in syrup. Samosa filling."],
+    ["Day before", "Fold the samosas, chill them on trays. Dahi bhalla soaked. Jalebi batter fermenting. Label everything with date and allergens: dairy, gluten, nuts, sesame."],
+    ["Holi, 09:00", "Fry the puri shells, samosas and pakoras in batches at 175–180 °C. Make the lassi and keep it cold."],
+    ["Holi, 11:00", "Reheat chole, dal and paneer dishes to 75 °C in the core. Puris fried to order so they puff. Chaat assembled only at the pass, so it stays crisp."],
+    ["After Holi", "Cool and label leftovers within 2 hours. Throw away assembled chaat: it does not keep. Close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Cooking for Holi",
+    text: [
+      "Holi is the Hindu festival of colours and the arrival of spring, celebrated across India, Nepal and wherever Indian communities live. It follows the full moon of the month Phalguna; in 2027 the colour day is 22 March, after the Holika bonfire on the evening before.",
+      "Many guests eat vegetarian for Holi. Vegetarian here means no meat, no fish and usually no eggs. Some guests also avoid onion and garlic (for example Jain guests): ask, and keep separate pans and spoons.",
+      "Chaat is assembled at the last moment: crisp shells, potato and chickpeas, yoghurt, tamarind and mint chutneys, sev and spice. Assembled early, it goes soft.",
+      "Gram flour (besan) is the base of pakoras, sev, dhokla and ladoo. It is gluten-free, but many fried snacks share oil with wheat puris and samosas, so they are not safe for coeliac guests.",
+      "Sweets carry most of the allergens: milk and ghee in nearly all of them, nuts in barfi, halwa and kulfi, and often silver leaf. Label every tray.",
+    ],
+    quiz: [
+      ["What does Holi celebrate?", ["The harvest of rice", "Colours and the arrival of spring", "The new year in October", "The end of a fast"], 1],
+      ["What does vegetarian usually mean for Holi guests?", ["No red meat only", "No meat, no fish and usually no eggs", "No dairy", "No gluten"], 1],
+      ["When do you assemble chaat?", ["The day before", "In the morning for the whole day", "At the pass, just before it goes out", "It is served frozen"], 2],
+      ["Is a pakora fried in shared oil safe for a coeliac guest?", ["Yes, gram flour has no gluten", "No, the oil is shared with wheat breads and samosas", "Yes, frying kills gluten", "Only if it is small"], 1],
+      ["Which allergen is in almost every Indian sweet?", ["Fish", "Milk and ghee", "Celery", "Mustard"], 1],
+    ],
+  },
+};
+
+export const PESACH: Season = {
+  id: "passover-2027", name: "Passover", eyebrow: "Passover · from the evening of 21 April",
+  from: "2027-03-25", to: "2027-04-29",
+  count: [["days to the first Seder 21.04", "2027-04-21"]],
+  title: "Passover: the Seder dinner and the week after",
+  blurb: "Chicken soup with matzo balls, gefilte fish and chopped liver, braised brisket, roast chicken and Sephardic fish, potato kugel and pareve desserts. Only dishes that suit a kosher-style Passover menu. With a Seder menu, a timeline and a short test.",
+  look: "spring",
+  secs: [
+    ["Seder starters & soup", ["9cc5d31f", "9f88114a", "6b6d77da", "720ba4ab", "9a593bf7"]],
+    ["Mains", ["8ecac461", "cce95392", "8d309171", "e7a0a9db", "0924500e"]],
+    ["Sides", ["76d4f920", "f3508de2", "112df7b3"]],
+    ["Pareve desserts", ["2a4dd840", "7034f753", "1938409b"]],
+    ["Kitchen rules & breakfast", ["b4777ed2", "c342600d"]],
+  ],
+  links: [["Religious & Cultural Diets", "Kosher-style, halal, Jain and more", "#c-religious-cultural-diets"]],
+  menu: { name: "Seder dinner", pax: 40, date: "2027-04-21", lines: [
+    ["Starter", "9cc5d31f"], ["Starter", "9f88114a"], ["Soup", "6b6d77da"], ["Salad", "720ba4ab"], ["Main", "8ecac461"], ["Main", "cce95392"],
+    ["Side", "76d4f920"], ["Side", "f3508de2"], ["Dessert", "2a4dd840"], ["Dessert", "7034f753"], ["Dessert", "1938409b"],
+  ] },
+  plan: [
+    ["4 weeks before", "Agree with the client what level of kashrut they need. A kosher-certified event needs a supervised kitchen (mashgiach) and certified products: this pack is for kosher-style menus only."],
+    ["3 weeks before", "Close the menu and the covers. Order matzo and matzo meal, brisket, chickens and fish. Check every product for a kosher-for-Passover label where the client needs it."],
+    ["1 week before", "Clean the station of all chametz: flour, bread, pasta, beer and leavened baking. Separate meat and dairy equipment; desserts after meat must be pareve (no dairy)."],
+    ["3 days before", "Braise the brisket: it slices better cold and reheats in its sauce. Cool within 2 hours, chill, label with date and allergens."],
+    ["2 days before", "Chicken stock for the soup. Gefilte fish terrine and horseradish-beet chrain. Coconut macaroons and the olive oil cake (with kosher-for-Passover baking powder)."],
+    ["Day before", "Matzo ball mix rests overnight in the fridge. Chopped liver and the salads. Potato kugel prepped. Seder plate items: roasted shank bone, egg, bitter herbs, parsley, salt water and charoset."],
+    ["Seder day, 15:00", "Matzo balls simmered gently, covered, 30–40 minutes. Kugel in the oven. Chickens roasted to 74 °C in the thigh."],
+    ["Seder day, 19:00", "The Seder ritual comes before the meal and can last an hour or more: hold hot food at 63 °C or hotter, and plan the soup to go out when the host calls for it."],
+    ["The week after", "Passover lasts 8 days (7 in Israel): no leavened bread or baking. Cool and label the leftovers within 2 hours and close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Cooking a Passover Seder",
+    text: [
+      "Passover (Pesach) remembers the Exodus from Egypt. It starts at sunset with the Seder dinner; in 2027 the first Seder is on the evening of 21 April. It lasts 7 days in Israel and 8 days for many Jewish families elsewhere.",
+      "During Passover no chametz is eaten: nothing made from wheat, barley, rye, oats or spelt that has risen. Matzo, an unleavened bread baked under supervision, takes its place, and matzo meal replaces flour and breadcrumbs.",
+      "Kosher kitchens keep meat and dairy apart. After a meat meal the dessert must be pareve: no butter, milk or cream. That is why Passover desserts use olive oil, eggs, almonds and coconut.",
+      "The Seder plate holds a roasted shank bone, a roasted egg, bitter herbs, a green vegetable such as parsley, salt water and charoset (apple, nuts and wine). The kitchen prepares it, the host leads the ritual.",
+      "Kosher-style is not kosher. If the client needs a certified kosher meal, the kitchen, the products and the staff must be supervised; offer sealed certified meals instead of cooking them yourself.",
+    ],
+    quiz: [
+      ["What is chametz?", ["Any meat", "Grain products that have risen, such as bread", "Any fish", "Wine"], 1],
+      ["What replaces flour and breadcrumbs during Passover?", ["Corn starch", "Matzo meal", "Rice flour", "Semolina"], 1],
+      ["What kind of dessert follows a meat Seder dinner?", ["A cream cheesecake", "A pareve dessert without dairy", "Ice cream with butter cookies", "Any dessert"], 1],
+      ["When does the Seder dinner start?", ["At noon", "At sunset", "At midnight", "In the morning"], 1],
+      ["A client asks for a certified kosher Seder. What do you do?", ["Cook it as kosher-style", "Remove the pork from the menu", "Use a supervised kitchen or certified sealed meals", "Use new pans only"], 2],
+    ],
+  },
+};
+
+export const SPRING_PACKS = [MARDI, PADDY, HOLI, PESACH];

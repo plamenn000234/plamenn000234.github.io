@@ -28,6 +28,9 @@
   .sea.love { background: radial-gradient(120% 90% at 88% 0%, #6B1F33 0%, #24141A 48%, #131215 100%); }
   .sea.ramadan { background: radial-gradient(120% 90% at 88% 0%, #0F4A4A 0%, #11201F 48%, #101315 100%); }
   .sea.spring { background: radial-gradient(120% 90% at 88% 0%, #3E5A1E 0%, #1A2016 48%, #111315 100%); }
+  .sea.carnival { background: radial-gradient(120% 90% at 88% 0%, #4B1D6B 0%, #1E1530 48%, #111315 100%); }
+  .sea.shamrock { background: radial-gradient(120% 90% at 88% 0%, #145A32 0%, #12241A 48%, #111315 100%); }
+  .sea.holi { background: radial-gradient(120% 90% at 88% 0%, #B0306A 0%, #3A1F4A 48%, #111315 100%); }
   .sea.harvest { background: radial-gradient(120% 90% at 88% 0%, #6B3A12 0%, #24180F 48%, #111315 100%); }
   .sea::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #C2410C, #E0A84A); }
   .eyebrow { color: #E0A84A; }
@@ -47,6 +50,9 @@
   .love .sp { background: #FF9DB0; box-shadow: 0 0 12px 3px rgba(255, 120, 150, .5); }
   .ramadan .sp { background: #F2D58A; box-shadow: 0 0 12px 3px rgba(240, 200, 110, .5); }
   .spring .sp { background: #F4E27A; box-shadow: 0 0 12px 3px rgba(240, 220, 110, .5); }
+  .carnival .sp { background: #F5C542; box-shadow: 0 0 12px 3px rgba(245, 197, 66, .5); }
+  .shamrock .sp { background: #7EE08A; box-shadow: 0 0 12px 3px rgba(126, 224, 138, .5); }
+  .holi .sp { background: #FFD23F; box-shadow: 0 0 12px 3px rgba(255, 140, 200, .6); }
   .harvest .sp { background: #F2A541; box-shadow: 0 0 12px 3px rgba(242, 165, 65, .5); }
   .a { width: 5px; height: 5px; right: 42px; top: 28px; } .b { width: 3px; height: 3px; right: 96px; top: 56px; animation-delay: 1s; }
   .c { width: 4px; height: 4px; right: 24px; top: 92px; animation-delay: 2s; } .d { width: 3px; height: 3px; right: 140px; top: 20px; animation-delay: 3s; }
