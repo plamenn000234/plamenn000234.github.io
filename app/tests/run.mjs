@@ -9,7 +9,7 @@ let failed = 0;
 async function test(name, fn) {
   if (process.env.ONLY && !name.includes(process.env.ONLY)) return; // ONLY="part of a name" runs just those tests
   try { await fn(); results.push("ok   " + name); }
-  catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0] + (process.env.STACK ? "\n" + e.stack : "")); }
+  catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0] + " " + ((String(e?.stack || "").match(/run\.mjs:\d+/g) || []).pop() || "") + (process.env.STACK ? "\n" + e.stack : "")); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
