@@ -8,7 +8,7 @@ export interface Season {
   from: string; to: string;               // YYYY-MM-DD, both days included
   count: [label: string, date: string][]; // countdown chips
   title: string; blurb: string;
-  look: "xmas" | "newyear" | "lunar" | "love" | "spring" | "warm";
+  look: "xmas" | "newyear" | "lunar" | "love" | "ramadan" | "spring" | "warm";
   secs: [title: string, ids: string[]][];
   links?: [title: string, sub: string, href: string][];
   /** A ready banquet menu: loads into the current order for any number of guests. */
@@ -198,6 +198,107 @@ export const SEASONS: Season[] = [
         ["How can you make chocolate fondants ahead?", ["Bake them in the morning and reheat", "Freeze them baked and microwave", "Pipe the batter into prepared moulds, chill, bake to order", "You cannot"], 2],
         ["Why take bookings every 15 minutes?", ["For better tips", "So the tickets do not hit the pass at once", "To clean between tables", "To sell more drinks"], 1],
         ["14 February 2027 is a Sunday. How do you get the oysters?", ["Sunday morning, if the supplier delivers", "Thursday, kept in fresh water", "On Monday", "On Saturday, kept at 2–6 °C under a damp cloth"], 3],
+      ],
+    },
+  },
+  {
+    id: "ramadan-2027", name: "Ramadan & Eid al-Fitr", eyebrow: "Ramadan & Eid · until 12 March",
+    from: "2027-01-18", to: "2027-03-12",
+    count: [["to Ramadan ≈ 8.02", "2027-02-08"], ["to Eid ≈ 10.03", "2027-03-10"]],
+    title: "Iftar every evening, sweets for Eid",
+    blurb: "Dates and drinks to break the fast, iftar soups, mezze and pastries, slow-roast lamb and rice dishes from the Gulf to Morocco and India, suhoor, Ramadan sweets and Eid cookies. All halal-friendly, with an iftar menu, a daily timeline and a short test.",
+    look: "ramadan",
+    secs: [
+      ["Dates & drinks to break the fast", ["689be17b", "7fdcc41e", "f3683e27", "d2089b4e"]],
+      ["Iftar soups", ["3c824548", "d457d94e", "775e867a", "ea762db9", "887249ee", "b2be7e72", "d7848315"]],
+      ["Cold mezze & salads", ["ffe953c1", "5aab97d1", "dca3049e", "08976f25", "01b142aa"]],
+      ["Hot mezze & pastries", ["c5a74d7e", "a4bb6ccb", "6ec7c991", "4abf7420", "023c1e1a", "59d3575d", "f2e65dfe", "f6ef19ad"]],
+      ["Lamb, chicken & rice", ["b495ea41", "5801fcc6", "c4cdc110", "9b2d1c9f", "5385fd70", "84e1bccd", "0e7cb82b", "04172135", "13861ecd", "c7a0ea47", "447251a0", "2d272b6f", "9f3a9d9e", "fc885c21", "c307c34e", "037115b9", "aebcf4df"]],
+      ["Suhoor before dawn", ["3a40f8e2", "ece026fe"]],
+      ["Ramadan sweets", ["48b858c7", "b831e33b", "24580985", "88ab807f", "4b3eb627", "c051ca13", "ee4f1c8d", "4bf2c7a7", "d4e42e40", "f0920bf6"]],
+      ["Eid al-Fitr", ["34500507", "ad6a840f", "823b4e73", "fbbfe54f", "52fd1085"]],
+    ],
+    menu: { name: "Iftar buffet", pax: 120, date: "2027-02-08", lines: [
+      ["Dates", "689be17b"], ["Drink", "7fdcc41e"], ["Soup", "3c824548"], ["Cold mezze", "ffe953c1"], ["Salad", "dca3049e"],
+      ["Hot mezze", "c5a74d7e"], ["Main", "b495ea41"], ["Main", "9b2d1c9f"], ["Sweet", "48b858c7"], ["Sweet", "b831e33b"],
+    ] },
+    plan: [
+      ["3–4 weeks before", "Write a 7- to 10-day menu cycle for the 30 nights. Print the sunset and dawn times for every day. Order dates, lamb, basmati, nuts, ghee and orange blossom water, with halal certificates for the meat."],
+      ["1 week before", "Make and freeze the sambousek, kibbeh, briouats and samosas raw on trays. Make the drink syrups (jallab, qamar al-din)."],
+      ["Every day, 10:00", "Check deliveries and the halal certificates. Soak chickpeas and rice for the next day."],
+      ["Every day, 13:00", "Lamb shoulders in the oven: 4–5 h at 150 °C, covered. Start the soups."],
+      ["Sunset − 45 min", "Dates, water and drinks on the tables. Soups and mains on the line at ≥ 63 °C. Fry the pastries in batches."],
+      ["Sunset", "Guests break the fast with dates and water, then soup. Hot mezze go out now."],
+      ["Sunset + 20 min", "After the sunset prayer: carve the lamb, rice dishes and mains, then the sweets and qatayef."],
+      ["After iftar", "Cool and label what is left. Set up the suhoor buffet that is eaten before dawn."],
+      ["Last 10 nights", "Expect more guests. Bake maamoul and kleicha for Eid: they keep 2 weeks in a tin."],
+      ["Eid al-Fitr (≈ 10 March)", "Eid breakfast and lunch: sheer khurma, maamoul, mrouzia, baklava. Confirm the date with the local community: it follows the moon."],
+    ],
+    lesson: {
+      title: "Cooking for Ramadan and Eid",
+      text: [
+        "Ramadan is the month of fasting for Muslims: no food or drink from dawn to sunset. In 2027 it is expected to begin around 8 February, and Eid al-Fitr, the feast at its end, around 10 March. The exact days follow the sighting of the moon, so confirm them with the local community.",
+        "Iftar is the meal at sunset. It traditionally starts with dates and water or a cool drink, then soup. Mezze and the main dishes follow, often after the sunset prayer. Suhoor is the lighter meal eaten before dawn.",
+        "Sunset moves a minute or so every day and every guest eats at the same minute. Print a timetable and plan the fryer, the soup and the pass around it.",
+        "A halal menu has no pork and no alcohol, and the meat comes from halal suppliers with certificates. Watch the hidden sources: gelatin, wine in sauces, vanilla extract, stocks made with pork bones, a shared fryer or board.",
+        "Long buffets need safe hot holding: soups and mains at 63 °C or hotter, or a time limit with the times written down.",
+        "A cook who fasts cannot taste. Season by weight from the tech card, let a colleague who is not fasting taste, and plan breaks.",
+      ],
+      quiz: [
+        ["What is traditionally eaten first at iftar?", ["Dates and water", "Soup", "Dessert", "Coffee"], 0],
+        ["Why plan the iftar service to the minute?", ["Gas is cheaper in the evening", "Every guest breaks the fast at sunset, at the same time", "The staff go home early", "It is a hotel rule"], 1],
+        ["Which ingredient is fine on a halal menu?", ["Pork gelatin", "A red wine reduction", "Olive oil", "Lard pastry"], 2],
+        ["How hot must soups and mains stay on the iftar line?", ["40 °C", "50 °C", "Room temperature", "63 °C or hotter"], 3],
+        ["How does a fasting cook season the food?", ["Tastes and spits", "By weight from the tech card, and a colleague who is not fasting tastes", "Leaves the salt out", "By eye"], 1],
+      ],
+    },
+  },
+  {
+    id: "easter-2027", name: "Easter", eyebrow: "Easter · 28 March and Orthodox 2 May",
+    from: "2027-02-26", to: "2027-05-03",
+    count: [["days to Easter 28.03", "2027-03-28"], ["to Orthodox Easter 2.05", "2027-05-02"]],
+    title: "Easter lunch, twice: 28 March and 2 May",
+    blurb: "Easter breads from Italy to Greece and Ukraine, eggs and cold starters, spring lamb, Good Friday fish, Easter soups and sweets. With an Easter lunch menu, a timeline for Holy Week and a short test.",
+    look: "spring",
+    secs: [
+      ["Easter breads", ["34bf8862", "9125b5e5", "c46599bb", "b08f22a6", "d4b09a5e", "ba36f87f", "6684c2ad", "721a0f7e", "523ffa53", "d8dd68d2"]],
+      ["Eggs & cold starters", ["41395ce4", "267f3e69", "7bdf58f8", "dbf9a4d8", "c810a5ed", "cc36f71f", "5925b367", "77a3bbc9"]],
+      ["Easter soups", ["e6473408", "a44be861", "db6dff67"]],
+      ["Spring lamb", ["368c8953", "5a5b6549", "c9a0ecf6", "124916cb", "8dd705d6", "a1661b60", "cbb83ac2", "a97cb613", "bfcbf1b8"]],
+      ["Ham & Good Friday fish", ["161295cf", "88bcded4", "a8f21dd9", "b1ae66d5"]],
+      ["Spring sides", ["38e3b15e"]],
+      ["Easter sweets", ["4959c0d9", "40f238c4", "aa15b52a", "d96c56e9", "2635c023", "08cc8e44", "036fa0bc", "475b3e4a", "274e7dc3"]],
+    ],
+    menu: { name: "Easter Sunday lunch", pax: 60, date: "2027-03-28", lines: [
+      ["Cold starter", "41395ce4"], ["Cold starter", "c810a5ed"], ["Warm starter", "5925b367"], ["Main", "368c8953"],
+      ["Side", "38e3b15e"], ["Bread", "c46599bb"], ["Dessert", "40f238c4"],
+    ] },
+    plan: [
+      ["4 weeks before", "Set the menus for both Easters. Order spring lamb legs and racks now: lamb is short in Easter week, and Orthodox Easter needs it again five weeks later. Offer vegan Lenten dishes for guests who keep the Great Lent."],
+      ["1 week before", "Candied peel, mahlepi and mastic in stock. Bake a test loaf of each Easter bread and check the proof times."],
+      ["Holy Thursday", "Dye the eggs (Orthodox: red). Make the paskha and press it in the fridge for 12–24 h. Marzipan the simnel cake."],
+      ["Good Friday", "Fish on the menu: salt cod and salmon. Mix the enriched doughs and give them a long cold proof overnight. Marinate the lamb."],
+      ["Saturday", "Bake colomba, tsoureki and paska. Cool the colomba upside down. Orthodox: magiritsa for after the midnight service."],
+      ["Sunday, 09:00", "Lamb legs in: about 160 °C to 58–60 °C in the core for pink, then rest 15–20 min. Kleftiko and shoulders 4 h at 150 °C."],
+      ["Sunday, 12:00", "Brigade briefing: menu, allergens (eggs, gluten, nuts in the breads and sweets), carving times. Eggs for eating go back in the fridge within 2 hours."],
+      ["Monday", "Cool and label what is left, count stock. Plan the same for Orthodox Easter on 2 May."],
+    ],
+    lesson: {
+      title: "Cooking for Easter",
+      text: [
+        "Easter is the biggest Christian feast. In 2027 the Western churches celebrate it on 28 March and the Orthodox churches on 2 May, five weeks apart, so a kitchen with guests from both plans lamb, eggs and Easter breads twice.",
+        "Before Orthodox Easter many guests keep the Great Lent: no meat, dairy or eggs, and on some days no fish or oil. Offer clearly labelled vegan dishes. Good Friday is a fish day in many countries.",
+        "Roast a leg of lamb to 58–60 °C in the core for pink and rest it for 15–20 minutes: the core rises another 3–5 °C while it rests. Shoulders and kleftiko cook slowly for 4 hours or more until tender.",
+        "Easter breads are rich doughs with a lot of butter, sugar and eggs. They ferment slowly, so give them time and a cold proof overnight. A colomba is cooled upside down so it does not collapse.",
+        "Paskha is set from curd cheese, butter and eggs. The cooked method heats the mixture so it is safe to eat, then it is pressed in a mould in the fridge for 12–24 hours.",
+        "Dyed eggs that sit on the tables as decoration are not for eating. Eggs that will be eaten go back into the fridge within 2 hours.",
+      ],
+      quiz: [
+        ["When is Easter in 2027?", ["Both on 28 March", "Western on 28 March, Orthodox on 2 May", "Both on 2 May", "Western on 2 May, Orthodox on 28 March"], 1],
+        ["What do you offer guests who keep the Great Lent?", ["Veal", "Cheese boards", "Clearly labelled vegan dishes", "Ham"], 2],
+        ["How do you roast a leg of lamb for pink?", ["To 58–60 °C in the core, then rest 15–20 min", "To 45 °C, no rest", "To 80 °C", "To 70 °C, rest 1 min"], 0],
+        ["Why use the cooked method for paskha?", ["It is faster", "It is whiter", "It is cheaper", "The heat makes the egg and curd mixture safe"], 3],
+        ["What happens to the eggs that will be eaten?", ["They stay on the table all day", "They are frozen", "They go back into the fridge within 2 hours", "They keep 3 days at room temperature"], 2],
       ],
     },
   },
