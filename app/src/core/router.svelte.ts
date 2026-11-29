@@ -41,6 +41,7 @@ export function parse(h: string): Route {
   if (h === "#learn") return { tab: "learn", view: "learn", arg: "", q };
   if (h === "#onboard-new") return { tab: "learn", view: "onboard", arg: "", q };
   if (h === "#welcome") return { tab: "learn", view: "welcome", arg: "", q };
+  if (h === "#challenge" || h === "#blitz" || h === "#badges") return { tab: "learn", view: "game", arg: h.slice(1), q };
   if (h === "#review") return { tab: "learn", view: "review", arg: "", q };
   if ((a = m("#m-")) != null) return { tab: "learn", view: "module", arg: a, q };
   if ((a = m("#l-")) != null) return { tab: "learn", view: "lesson", arg: a, q };

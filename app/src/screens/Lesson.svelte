@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from "svelte";
+  import { act } from "../core/game.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
@@ -22,7 +23,7 @@
   function mark(lid: string) {
     const v = LP.v, e = LD.byL.get(lid); if (!e) return;
     if (v.done[lid]) { delete v.done[lid]; LP.save(); return; }
-    v.done[lid] = Date.now(); LP.save();
+    v.done[lid] = Date.now(); act();
     if (v.tasks["l:" + lid]) { toast.show("Done. Now tell " + v.tasks["l:" + lid].by); return; }
     const nx = e.m.L[e.li + 1];
     if (nx) { toast.show("Lesson done"); router.go("#l-" + nx.id); } else toast.show("Module lessons done. Take the test");

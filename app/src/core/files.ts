@@ -14,7 +14,7 @@ export function pdfSafe(s: unknown) {
 export function fileBase(s: unknown) {
   return pdfSafe(s || "file").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w-]+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "").slice(0, 80);
 }
-const typeOf = (f: string) => /\.pdf$/i.test(f) ? "application/pdf" : /\.csv$/i.test(f) ? "text/csv" : /\.json$/i.test(f) ? "application/json" : "application/octet-stream";
+const typeOf = (f: string) => /\.pdf$/i.test(f) ? "application/pdf" : /\.png$/i.test(f) ? "image/png" : /\.csv$/i.test(f) ? "text/csv" : /\.json$/i.test(f) ? "application/json" : "application/octet-stream";
 
 export async function saveFile(filename: string, data: ArrayBuffer | string) {
   const A = window.ChefsheetApp;

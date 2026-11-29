@@ -12,6 +12,7 @@
   import { makePdf, fileBase } from "../core/files";
   import { toast } from "../core/ui.svelte";
   import { OB, progress } from "../core/onboard.svelte";
+  import { xp, rank, RANKS, goalToday, GOAL, streakSafe, freezeLeft, G, isoWeek, weekEnds, badgesGot, BADGES } from "../core/game.svelte";
   const v = LP.v;
   function courseCert() {
     v.name = v.name.trim(); LP.save();
@@ -31,9 +32,14 @@
     {@const nMiss = Object.keys(v.miss).length}
     {@const tks = Object.keys(v.tasks).filter((k) => taskTitle(k)).sort((a, b) => Number(taskDone(a)) - Number(taskDone(b)) || ((v.tasks[a].due || "9") < (v.tasks[b].due || "9") ? -1 : 1))}
     {@const dp = dailyPick()}{@const [qm, qi, qx] = dp.q}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
+    {@const X = xp()}{@const rk = rank(X)}{@const gl = goalToday()}{@const ss = streakSafe()}{@const wk = G().week[isoWeek()]}{@const bg = badgesGot()}
     <section class="card pad prog" style="--img:url({BASE}bg/learn-dark.webp)">
-      <div><b class="num">{done}</b><small>of {all} lessons · {nPass} of {LD.mods.length} tests passed</small></div>
-      <div class="bar" role="progressbar" aria-label="Lessons done" aria-valuenow={Math.round((done / all) * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{all ? (done / all) * 100 : 0}%"></i></div>
+      <div class="rk"><div><p class="eyebrow">Your rank</p><h2>{rk.name}</h2></div>
+        <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="Daily goal {gl} of {GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>today</small></span></div></div>
+      <div class="xp"><b class="num">{X.toLocaleString("en")}</b> XP{#if rk.next}<span> · {rk.toNext.toLocaleString("en")} to {rk.next}</span>{/if}{#if ss}<span class="fire"> · {ss}-day streak{freezeLeft() ? "" : " · freeze used"}</span>{/if}</div>
+      <div class="bar" role="progressbar" aria-label="To the next rank" aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
+      <div class="ladder">{#each RANKS as r, i}<span class:on={i === rk.i}>{r[1]}</span>{/each}</div>
+      <div><small>{done} of {all} lessons · {nPass} of {LD.mods.length} tests passed</small></div>
       <div class="pa">
         {#if next}<a class="hb" href="#l-{next.id}">{done ? "Continue" : "Start"}: {next.t}</a>{:else}<span class="hb">All lessons done</span>{/if}
         <a class="hb2" href="#tool-glossary">Glossary</a>
@@ -60,6 +66,14 @@
       <div class="opts">{#each shuf(qx[1].length, today + qm.id + qi) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
       {#if d}<p class="dres" class:good={d.a === qx[2]}>{d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes."}</p>
       {:else}<p class="note">Answer every day to keep your streak.</p>{/if}
+    </section>
+
+    <section class="sec"><div class="sec-h"><h2>Play</h2></div>
+      <div class="games">
+        <a class="gm card press" href="#challenge"><span class="gi"><b class="num">{wk ? wk.s : 10}</b><small>{wk ? "of " + wk.n : "questions"}</small></span><span><b>Weekly challenge</b><small>{wk ? "Done this week · try to beat it" : "Same 10 for every cook · ends " + new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long" })}</small></span></a>
+        <a class="gm card press" href="#blitz"><span class="gi"><b class="num">60</b><small>sec</small></span><span><b>Blitz</b><small>{G().blitz ? "Best: " + G().blitz + " right" : "As many right answers as you can"}</small></span></a>
+      </div>
+      <a class="bdg card press" href="#badges"><span class="bl">{#each bg.slice(-5) as b}<i class="bm">{b.mark}</i>{:else}<i class="bm off">★</i>{/each}</span><span><b>Badges</b><small>{bg.length} of {BADGES.length}</small></span><Icon name="fwd" size={16} /></a>
     </section>
 
     {#if nMiss}
@@ -95,7 +109,22 @@
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }
   .prog { display: grid; gap: 14px; background: linear-gradient(90deg, var(--hero) 35%, color-mix(in srgb, var(--hero) 50%, transparent) 65%, transparent 100%), var(--img) right center / auto 100% no-repeat, var(--hero); color: var(--hero-ink); border-radius: 24px; box-shadow: var(--sh-3); }
   .prog small { color: var(--hero-muted); display: block; margin-top: 4px; font-size: 13px; }
-  .prog b { font: 700 34px var(--f-display); }
+  .rk { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .rk .eyebrow { color: var(--hero-muted); } .rk h2 { font-size: 24px; color: var(--hero-ink); margin-top: 4px; }
+  .ring { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--p) * 360deg), rgba(255, 255, 255, .14) 0); }
+  .ring span { width: 52px; height: 52px; border-radius: 50%; background: var(--hero); display: grid; place-items: center; align-content: center; text-align: center; }
+  .ring b { font: 700 14px/1 var(--f-display); } .ring small { font-size: 9.5px; margin: 1px 0 0; letter-spacing: .04em; text-transform: uppercase; }
+  .xp { font-size: 13.5px; color: var(--hero-muted); } .xp b { font: 700 28px var(--f-display); color: var(--hero-ink); letter-spacing: -.02em; } .xp .fire { color: #FF9A5C; font-weight: 600; }
+  .ladder { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--hero-muted); margin-top: -6px; } .ladder .on { color: #FF9A5C; font-weight: 700; }
+  .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gm { display: grid; gap: 10px; padding: 14px; color: var(--ink); }
+  .gi { width: 56px; height: 56px; border-radius: 16px; background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
+  .gi b { font: 700 20px/1 var(--f-display); color: #FF9A5C; } .gi small { font-size: 10px; color: #AEB5BE; margin-top: 2px; }
+  .gm > span:last-child { display: grid; gap: 2px; } .gm b { font: 600 15px var(--f-display); } .gm small { font-size: 12.5px; color: var(--muted); }
+  .bdg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 10px; color: var(--ink); }
+  .bdg > span:nth-child(2) { flex: 1; display: grid; } .bdg b { font-weight: 600; } .bdg small { font-size: 12.5px; color: var(--muted); }
+  .bl { display: flex; } .bm { width: 34px; height: 34px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--f-display); font-style: normal; color: #FF8A4C; background: #1C2026; border: 2px solid #E0A84A; }
+  .bm.off { color: var(--muted); background: var(--sunk); border-color: var(--line); }
   .bar { height: 6px; background: rgba(255, 255, 255, .14); border-radius: 999px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
   .pa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }

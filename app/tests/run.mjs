@@ -347,6 +347,49 @@ await test("holiday pack: New Year's Eve gala menu into the order, timeline, tes
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("games: rank on Learn, weekly challenge, result link to the team table, blitz, badges, cook card", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-learn", JSON.stringify({ done: { a: 1, b: 2 }, quiz: { m3: { best: 100, pass: true, at: 1 } }, name: "Ana", miss: {}, streak: { last: "", n: 0 }, tasks: {} })) });
+  await p.goto(BASE + "#learn"); await ready(p); await p.waitForSelector(".rk h2");
+  assert(/Commis/.test(await p.locator(".rk h2").innerText()), "rank"); assert(/190/.test(await p.locator(".xp").innerText()), await p.locator(".xp").innerText());
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/learn-rank.png" });
+  await p.click("a:has-text('Weekly challenge')"); await p.waitForSelector(".qz li");
+  const n = await p.locator(".qz > li").count(); assert(n === 10, "questions " + n);
+  for (let i = 0; i < n; i++) await p.locator(".qz > li").nth(i).locator(".opts button").first().click();
+  await p.click("button:has-text('Finish')"); await p.waitForSelector(".res .num");
+  const g = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).game); assert(Object.keys(g.week).length === 1 && g.goal.n >= 1, JSON.stringify(g));
+  // a cook's result link adds a row to the chef's table; a forged one does not
+  const w = Object.keys(g.week)[0];
+  await p.goto(BASE + "#challenge?n=Ivan&w=" + w + "&s=9&t=10&c=bad"); await ready(p); await p.waitForSelector(".team");
+  assert(!(await p.locator(".board li:has-text('Ivan')").count()), "forged result accepted");
+  // blitz
+  await p.goto(BASE + "#blitz"); await ready(p); await p.click("button:has-text('Start')"); await p.waitForSelector(".bq");
+  for (let i = 0; i < 5; i++) await p.locator(".bq .opts button").first().click();
+  await p.click("button:has-text('Stop')"); await p.waitForSelector(".res .num");
+  // badges: food safety (m3 passed) and perfect test are earned
+  await p.goto(BASE + "#badges"); await ready(p); await p.waitForSelector(".bgrid");
+  assert(await p.locator(".bd:not(.off)").count() >= 4, "badges " + await p.locator(".bd:not(.off)").count());
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/badges.png" });
+  const f = await download(p, () => p.click("button:has-text('Save my cook card')")); assert(/^Chefsheet_Cook_Card_Ana\.png$/.test(f), f);
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("games: a valid result link from a cook lands in the team table", async () => {
+  const p = await page(); await p.goto(BASE + "#learn"); await ready(p); await p.waitForSelector(".rk");
+  const url = await p.evaluate(() => { const s = (t) => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return (h % 1679616).toString(36).padStart(4, "0"); };
+    return `#challenge?n=Ivan&w=2026-W49&s=9&t=10&c=${s("Ivan" + "2026-W49" + 9 + 10)}`; });
+  await p.goto(BASE + url.replace("#challenge?", "#challenge?") ); await ready(p); await p.waitForSelector(".team");
+  const t = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).game.team["2026-W49"]); assert(t && t[0].name === "Ivan" && t[0].s === 9, JSON.stringify(t));
+});
+
+await test("games: one missed day is bridged by the weekly streak freeze", async () => {
+  const p = await page({ init: () => { const d = new Date(Date.now() - 2 * 864e5); const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (!sessionStorage.f) { sessionStorage.f = 1; localStorage.setItem("bb-learn", JSON.stringify({ done: {}, quiz: {}, name: "", miss: {}, streak: { last: k, n: 6 }, tasks: {} })); } } });
+  await p.goto(BASE + "#learn"); await ready(p); await p.waitForSelector("#daily .opts button");
+  assert(/6-day streak/.test(await p.locator(".xp").innerText()), "streak not kept: " + await p.locator(".xp").innerText());
+  await p.locator("#daily .opts button").first().click(); await p.waitForSelector(".dres");
+  const v = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn"))); assert(v.streak.n === 7 && v.game.freeze && v.game.cards === 1, JSON.stringify(v.streak) + JSON.stringify(v.game));
+});
+
 await test("welcome tour on the first start, then never again", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p);
   await p.waitForSelector(".tour"); if (SHOTS) await p.screenshot({ path: SHOTS + "/tour.png" });

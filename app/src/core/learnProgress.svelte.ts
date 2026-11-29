@@ -5,6 +5,7 @@ import { LD, type Module } from "./learn";
 import { R, type Recipe } from "./catalog";
 import { fold } from "./util";
 import { pdfDoc, pdfSafe } from "./files";
+import { beforeDaily, afterDaily, act, G } from "./game.svelte";
 
 export interface QuizRes { best: number; pass: boolean; at: number | null; last?: number }
 export interface Task { by: string; due: string; at: number; sent?: number }
@@ -13,7 +14,7 @@ export interface LearnP {
   miss: Record<string, { due: number; n: number }>; streak: { last: string; n: number }; daily?: { d: string; a: number }; tasks: Record<string, Task>;
 }
 export const LP = new Persisted<LearnP>(KEYS.learn, { done: {}, quiz: {}, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {} });
-{ const v = LP.v; if (!v.done) v.done = {}; if (!v.quiz) v.quiz = {}; if (!v.miss) v.miss = {}; if (!v.streak) v.streak = { last: "", n: 0 }; if (!v.tasks) v.tasks = {}; if (v.name == null) v.name = ""; }
+{ const v = LP.v; if (!v.done) v.done = {}; if (!v.quiz) v.quiz = {}; if (!v.miss) v.miss = {}; if (!v.streak) v.streak = { last: "", n: 0 }; if (!v.tasks) v.tasks = {}; if (v.name == null) v.name = ""; G(); }
 
 export const DAY = 864e5;
 export const dayKey = (t?: number) => { const d = new Date(t || Date.now()); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -37,10 +38,10 @@ export function dailyPick() {
 export function streakNow() { const t = dayKey(), y = dayKey(Date.now() - DAY), s = LP.v.streak; return s.last === t || s.last === y ? s.n : 0; }
 export function answerDaily(j: number) {
   const { q: [m, i, x] } = dailyPick(), today = dayKey(), v = LP.v; if (v.daily && v.daily.d === today) return;
-  v.daily = { d: today, a: j };
+  v.daily = { d: today, a: j }; beforeDaily();
   v.streak = { last: today, n: (v.streak.last === dayKey(Date.now() - DAY) ? v.streak.n : 0) + 1 };
   if (j !== x[2]) addMiss(m.id, i); else delete v.miss[m.id + ":" + i];
-  LP.save();
+  afterDaily();
 }
 
 /* ---------- mistakes come back after a day ---------- */
@@ -54,7 +55,7 @@ export function submitQuiz(m: Module, answers: Record<number, number>) {
   const prev = LP.v.quiz[m.id] || { best: 0, pass: false, at: null };
   LP.v.quiz[m.id] = { best: Math.max(prev.best, sc), pass: prev.pass || sc >= 80, at: sc >= 80 && !prev.pass ? Date.now() : prev.at || null, last: sc };
   quiz.forEach((x, i) => { if (answers[i] !== x[2]) addMiss(m.id, i); else delete LP.v.miss[m.id + ":" + i]; });
-  LP.save(); return sc;
+  act(); return sc;
 }
 
 /* ---------- tasks from a chef: #l-<id>?by=Name&due=YYYY-MM-DD or #quiz-<id>?by=… ---------- */
