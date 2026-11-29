@@ -410,7 +410,7 @@ await test("holiday packs: Thanksgiving full pack, Christmas 2027 with menu, pla
   for (let i = 0; i < xr.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(xr[i]).click();
   await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/season-xmas27.png", fullPage: true });
-  await p.goto(BASE + "#season-thanksgiving-2029"); await ready(p); await p.waitForSelector(".plan li");
+  await p.goto(BASE + "#season-thanksgiving-2029"); await ready(p); await p.waitForFunction(() => /falls on 22 November/.test(document.querySelector(".page")?.textContent || ""), null, { timeout: 10000 });
   const t = await p.locator(".page").innerText(); assert(!/2027|falls on 25/.test(t) && /falls on 22 November/.test(t), "2027 text left in the 2029 pack");
   assert(p.errors.length === 0, p.errors.join("; ")); await p.close();
   p = await page(at("2028-11-01")); await p.goto(BASE); await ready(p); await p.waitForSelector(".sea.harvest");
