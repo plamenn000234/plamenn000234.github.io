@@ -202,4 +202,202 @@ export const PESACH: Season = {
   },
 };
 
-export const SPRING_PACKS = [MARDI, PADDY, HOLI, PESACH];
+
+export const MOTHER: Season = {
+  id: "mothers-day-2027", name: "Mother's Day", eyebrow: "Mother's Day · Sunday 9 May",
+  from: "2027-04-12", to: "2027-05-10",
+  count: [["days to Mother's Day 9.05", "2027-05-09"]],
+  title: "Mother's Day brunch and afternoon tea",
+  blurb: "Eggs Benedict and Royale, soufflé pancakes and French toast, a side of salmon for lunch, finger sandwiches, scones with clotted cream, little cakes and lemonades. With a brunch menu, a prep timeline and a short test.",
+  look: "love",
+  secs: [
+    ["Brunch eggs", ["77a3bbc9", "cdd4727b", "72f02ac8", "531d8761", "92a56ae2", "44b90314", "343985ed", "0f5f5a31", "5b11d665", "be9e0701"]],
+    ["Sweet brunch", ["c6fbb959", "453beb1d", "7e55348d", "be2886a7", "8e5f48aa", "1c0c1463"]],
+    ["Sunday lunch", ["9054d9a8", "124916cb", "f3508de2", "5d933f40"]],
+    ["Finger sandwiches & savouries", ["33879513", "44d1146e", "0cbeb92f", "e281c476", "be40200e", "edc99a7e", "68473393"]],
+    ["Scones & cream", ["a3dd0e55", "95853f2d", "d53de0cf"]],
+    ["Cakes & pastries", ["8262ec21", "b914a9c1", "0e709fc0", "123f063d", "92a115b5", "19642733", "e2b7542b"]],
+    ["Lemonades & coolers", ["c8b35696", "a3f2d291", "f43d5eaf", "f6d064dd", "95c5e873"]],
+  ],
+  links: [["Afternoon Tea", "Sandwiches, scones and pâtisserie", "#c-afternoon-tea"], ["Brunch & Eggs", "Eggs, hashes and sweet brunch", "#c-brunch-eggs"]],
+  menu: { name: "Mother's Day brunch", pax: 80, date: "2027-05-09", lines: [
+    ["Eggs", "77a3bbc9"], ["Eggs", "cdd4727b"], ["Sweet", "c6fbb959"], ["Main", "9054d9a8"], ["Side", "f3508de2"], ["Sandwich", "33879513"],
+    ["Sandwich", "44d1146e"], ["Scone", "a3dd0e55"], ["Cream", "d53de0cf"], ["Cake", "8262ec21"], ["Pastry", "b914a9c1"], ["Drink", "a3f2d291"],
+  ] },
+  plan: [
+    ["3 weeks before", "Close the menu and the seatings: Mother's Day books out early, often in two or three sittings. Order salmon, crab, asparagus and strawberries."],
+    ["1 week before", "Bake and freeze the scones unbaked, and the sponges if your freezer allows. Order flowers or small gifts for the tables if the client wants them."],
+    ["2 days before", "Clotted cream (it needs about 12 hours in the oven and a night in the fridge). Lemon curd, jams, the choux and the shortbread."],
+    ["Day before", "Hollandaise reduction and clarified butter. Sandwich fillings made and chilled. French toast soaked overnight. Cakes filled and finished. Label everything with date and allergens."],
+    ["Sunday, 07:00", "Bake the scones fresh. Roast the side of salmon. Cut the sandwiches as close to service as possible and keep them under a damp cloth in the fridge."],
+    ["Sunday, 09:30", "Hollandaise made in small batches and held at 60–65 °C, never longer than 2 hours. Poach the eggs ahead in a bain-marie and reheat them to order."],
+    ["Sunday, 10:00", "Service. Tea and lemonades ready. Hot food at 63 °C or hotter, cream cakes and sandwiches at 5 °C or colder until they go out."],
+    ["After service", "Throw away the hollandaise and the cut sandwiches. Cool and label leftovers within 2 hours and close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Brunch and afternoon tea for Mother's Day",
+    text: [
+      "Mother's Day falls on different dates around the world. The United States, Canada, Australia, Germany, Italy, Japan and many other countries celebrate it on the second Sunday of May; in 2027 that is 9 May. The United Kingdom and Ireland celebrate Mothering Sunday in Lent, three weeks before Easter.",
+      "Hollandaise is an emulsion of egg yolk and butter. It is held at 60–65 °C: hotter and it splits, colder and bacteria grow. Use pasteurised yolks for a large service and make a fresh batch every 2 hours.",
+      "Poached eggs for 100 covers: poach them ahead, stop them in iced water, keep them chilled and reheat them for 45–60 seconds in water at 65 °C at the pass.",
+      "Afternoon tea is eaten in order: sandwiches, then scones with cream and jam, then cakes. Sandwiches are cut without crusts and kept under a damp cloth so they do not dry out.",
+      "Scones rise best from a cold dough that is handled as little as possible. Cut straight down without twisting the cutter, or they rise crooked.",
+    ],
+    quiz: [
+      ["When do most countries celebrate Mother's Day?", ["The first Sunday of March", "The second Sunday of May", "Always 8 March", "The last Sunday of June"], 1],
+      ["At what temperature is hollandaise held?", ["30 °C", "45 °C", "60–65 °C", "85 °C"], 2],
+      ["How often do you make fresh hollandaise on a long service?", ["Once for the day", "Every 2 hours", "Every 6 hours", "Never, it keeps"], 1],
+      ["In what order is afternoon tea eaten?", ["Cakes, scones, sandwiches", "Sandwiches, scones, cakes", "Scones, cakes, sandwiches", "All at once"], 1],
+      ["How do you cut scones so they rise straight?", ["Twist the cutter", "Cut straight down without twisting", "Use a knife", "Cut them after baking"], 1],
+    ],
+  },
+};
+
+export const ADHA: Season = {
+  id: "eid-al-adha-2027", name: "Eid al-Adha", eyebrow: "Eid al-Adha · about 16 May",
+  from: "2027-04-19", to: "2027-05-19",
+  count: [["days to Eid al-Adha ≈ 16.05", "2027-05-16"]],
+  title: "Eid al-Adha: lamb feasts from Morocco to Indonesia",
+  blurb: "Slow-roast lamb shoulder, ouzi and mansaf, biryani and nihari, kebabs from the grill, tagines, mezze and the Eid sweets. Halal from the supplier to the plate. With a feast menu, a prep timeline and a short test.",
+  look: "ramadan",
+  secs: [
+    ["Whole lamb & roasts", ["c0153a16", "b495ea41", "5801fcc6", "447251a0"]],
+    ["Curries & slow braises", ["c7a0ea47", "13861ecd", "499b9a61", "6be7084e", "e5527b67", "cc3b6daa"]],
+    ["From the grill", ["aebcf4df", "284217f6", "b75a3f7a", "c4d9a1f3", "b79cafa9", "5c3c3251"]],
+    ["Tagines & stews", ["f0a5f9e2", "f5e7260a", "0e7cb82b", "3858cdde"]],
+    ["Mezze & pastries", ["812907d7", "86866f6f", "6b119094", "c5a74d7e", "31956609", "b218186e", "dca3049e"]],
+    ["Rice & grains", ["9b2d1c9f", "c81d69b4", "fc079277"]],
+    ["Eid sweets", ["34500507", "48b858c7", "88ab807f", "fbbfe54f", "24580985", "52afe711"]],
+    ["Tea & drinks", ["b456de49", "91be02a5", "9745b5b3"]],
+  ],
+  links: [["Middle Eastern", "Levant, Gulf and Turkey", "#c-middle-eastern"], ["Iftar & Halal Buffet", "Mezze, mains and sweets", "#c-iftar-halal-buffet"]],
+  menu: { name: "Eid al-Adha feast", pax: 80, date: "2027-05-16", lines: [
+    ["Mezze", "812907d7"], ["Mezze", "b218186e"], ["Pastry", "6b119094"], ["Main", "c0153a16"], ["Main", "447251a0"], ["Grill", "c4d9a1f3"],
+    ["Stew", "f0a5f9e2"], ["Rice", "9b2d1c9f"], ["Sweet", "34500507"], ["Sweet", "24580985"], ["Tea", "b456de49"],
+  ] },
+  plan: [
+    ["4 weeks before", "Agree the menu and the covers. The date depends on the moon and is confirmed only a few days before: plan for the expected day and one day either side."],
+    ["3 weeks before", "Order halal lamb from a certified supplier and ask for the certificate. Prices and demand peak in Eid week: confirm shoulders, legs and minced lamb early."],
+    ["1 week before", "Make the spice blends, ghee and the sugar syrups. Bake and freeze maamoul. Check that every product (stock, gelatine, sauces, sweets) is halal: no pork, no alcohol."],
+    ["3 days before", "Lamb delivered and checked: 0–4 °C on arrival, the certificate filed. Butcher the shoulders and legs, marinate the biryani lamb and the kebab meat."],
+    ["Day before", "Slow-cook the nihari and the haleem. Rice soaked. Mezze dips and salads. Knafeh and baklava assembled. Label everything with date and allergens."],
+    ["Eid, 06:00", "Lamb shoulders into the oven at 150 °C for 5–6 hours. Biryani sealed (dum) and cooked. Many guests come after the morning Eid prayer."],
+    ["Eid, 12:00", "Grill the kebabs to order: minced lamb to 75 °C in the core. Hot food at 63 °C or hotter. Tea and sweets after the meal."],
+    ["The days after", "Eid lasts three to four days. Cool and label leftovers within 2 hours, portion and freeze lamb you will not use, close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Cooking for Eid al-Adha",
+    text: [
+      "Eid al-Adha, the Feast of the Sacrifice, is the second great festival of Islam. It falls on the 10th day of Dhu al-Hijjah, at the end of the Hajj pilgrimage. The Islamic calendar follows the moon, so it moves about 11 days earlier each year; in 2027 it is expected around 16 May.",
+      "Families who can afford it sacrifice a sheep, goat or cow (qurbani) and share the meat in three parts: for the family, for friends and neighbours, and for people in need. That is why lamb is the heart of the menu.",
+      "Halal meat comes from an animal slaughtered by Islamic rules. A kitchen buys it from a certified supplier, keeps the certificate, and keeps it away from pork and alcohol, including in stocks, sauces, gelatine and desserts.",
+      "Large amounts of fresh meat in a short time: check the temperature on delivery (0–4 °C), break it down quickly, and chill or freeze what you will not cook in the next days. Minced lamb is cooked to 75 °C in the core.",
+      "Slow cooking suits lamb shoulder and shank: 150 °C for 5–6 hours until the meat comes off the bone. The leg and the cutlets are better roasted or grilled pink.",
+    ],
+    quiz: [
+      ["Why does the date of Eid al-Adha move every year?", ["It follows the solar year", "The Islamic calendar follows the moon", "Each country chooses it", "It is always on a Friday"], 1],
+      ["How is qurbani meat traditionally shared?", ["All of it is sold", "In three parts: family, friends and neighbours, people in need", "Only to the mosque", "It is not eaten"], 1],
+      ["What makes meat halal for a kitchen?", ["It is lamb", "It comes from a certified halal supplier and is kept away from pork and alcohol", "It is cooked well done", "It has no fat"], 1],
+      ["To what core temperature do you cook minced lamb kebabs?", ["55 °C", "63 °C", "75 °C", "100 °C"], 2],
+      ["How do you cook a lamb shoulder for a feast?", ["Grill it rare", "Slowly at about 150 °C for 5–6 hours", "Boil it for 20 minutes", "Fry it in slices"], 1],
+    ],
+  },
+};
+
+export const GRILL: Season = {
+  id: "summer-grill-2027", name: "Summer grill & 4th of July", eyebrow: "Summer grill · 4th of July",
+  from: "2027-06-01", to: "2027-07-05",
+  count: [["days to the 4th of July", "2027-07-04"]],
+  title: "Summer grill: smoked brisket to strawberry shortcake",
+  blurb: "Brisket, pulled pork and ribs from the smoker, steaks and fish from the grill, burgers and hot dogs, the rubs and sauces, slaw and potato salad, pies and cobblers, lemonades and iced tea. With a cookout menu, a smoker timeline and a short test.",
+  look: "warm",
+  secs: [
+    ["From the smoker", ["64dc1a72", "6ba7bca0", "6cd60277", "b001bd38", "3c27e418", "5a179486", "eb51ec33", "7a563bbd", "2a9007be", "e36f6234"]],
+    ["From the grill", ["771fe447", "edd56062", "ac929b77", "c688ba9c", "47c98c32", "a2f8491c", "15b3c384", "94d426d0"]],
+    ["Burgers & hot dogs", ["e5534749", "44db0c42", "e32d3da7", "bb63bf03", "24412cc2", "f1d69b45"]],
+    ["Rubs & sauces", ["24d2ed61", "40f6ae14", "d57a0df6", "02dc560c", "c336706c"]],
+    ["Sides & salads", ["59cb1de2", "fc4729d0", "f12a3649", "e579795b", "17897eef", "4c76e277", "4f584f97", "59f7cceb", "e018467a"]],
+    ["Pies & cobblers", ["0ef7f1f1", "b0b796df", "ddebc6f1", "cb891db4", "0a0fbd39", "0a30c7da", "fd2c74c2"]],
+    ["Lemonades & iced tea", ["c8b35696", "a3f2d291", "f6d064dd", "12485c4e"]],
+  ],
+  links: [["BBQ & Smokehouse", "Smoked meats, rubs and sides", "#c-bbq-smokehouse"], ["Grill & Steak", "Steaks, chops and fish", "#c-grill-steak"]],
+  menu: { name: "4th of July cookout", pax: 100, date: "2027-07-04", lines: [
+    ["Smoker", "64dc1a72"], ["Smoker", "6ba7bca0"], ["Smoker", "6cd60277"], ["Grill", "e5534749"], ["Grill", "44db0c42"], ["Veg", "15b3c384"],
+    ["Side", "59cb1de2"], ["Side", "fc4729d0"], ["Side", "e579795b"], ["Bread", "4c76e277"], ["Dessert", "b0b796df"], ["Drink", "c8b35696"],
+  ] },
+  plan: [
+    ["2 weeks before", "Close the menu and the guest count. Order whole briskets and pork shoulders, wood and charcoal. Check the smoker, thermometers and gas bottles."],
+    ["1 week before", "Mix the rubs and make the BBQ sauces: they keep 2 weeks chilled. Make the pickles."],
+    ["2 days before", "Trim the briskets and the ribs, rub them and chill them uncovered overnight. Burger patties formed and chilled between paper."],
+    ["Day before, 20:00", "Brisket into the smoker at 110–120 °C. Count about 1–1.5 h per kg, plus a long rest. Pork shoulder goes in with it."],
+    ["Party day, 07:00", "Wrap the brisket when the bark is set (about 70 °C core). Pull it at 93–96 °C when a probe slides in like butter, rest it 1–2 hours wrapped."],
+    ["Party day, 10:00", "Ribs on (3-2-1 for spare ribs). Slaw and potato salad made and chilled at 5 °C. Pies baked."],
+    ["Party day, 13:00", "Grill burgers to 70 °C core and sausages to order. Raw and cooked meat on separate boards and tongs. Hot food at 63 °C or hotter, salads on ice outside."],
+    ["After the party", "Food out in the sun more than 2 hours is thrown away. Cool and label the leftover brisket within 2 hours. Close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Smoking and grilling for a crowd",
+    text: [
+      "The 4th of July is Independence Day in the United States and the biggest cookout day of the year. Across the northern hemisphere June and July are the grill season: Father's Day in June, national days and summer parties.",
+      "Low and slow: a smoker runs at 110–120 °C. Brisket and pork shoulder are cooked until the collagen melts, at 93–96 °C in the core, not to a time. A big brisket can take 12–16 hours.",
+      "The stall: around 65–75 °C the core temperature stops rising for hours while moisture evaporates. Wrapping in butcher paper or foil pushes through it.",
+      "Burgers are minced meat: bacteria from the surface are mixed inside, so they are cooked to 70 °C in the core, unlike a whole steak, which can be served pink.",
+      "Hot days are risky days. Keep salads with mayonnaise at 5 °C or colder on ice, use separate tongs for raw and cooked meat, and throw away food that sat in the heat more than 2 hours.",
+    ],
+    quiz: [
+      ["At what temperature does a smoker usually run for brisket?", ["60–70 °C", "110–120 °C", "180–200 °C", "250 °C"], 1],
+      ["When is a smoked brisket ready?", ["After exactly 6 hours", "At 93–96 °C when a probe slides in easily", "At 55 °C", "When the bark is black"], 1],
+      ["What is the stall?", ["A broken smoker", "Hours when the core temperature stops rising while moisture evaporates", "A type of rub", "Resting the meat"], 1],
+      ["Why are burgers cooked to 70 °C in the core?", ["For colour", "Mincing moves surface bacteria inside the meat", "Guests prefer it", "To melt the cheese"], 1],
+      ["Potato salad sat in the sun for 3 hours. What do you do?", ["Put it back in the fridge", "Throw it away", "Add more vinegar", "Serve it first"], 1],
+    ],
+  },
+};
+
+export const MOON: Season = {
+  id: "mid-autumn-2027", name: "Mid-Autumn Festival", eyebrow: "Mid-Autumn · Wednesday 15 September",
+  from: "2027-08-18", to: "2027-09-16",
+  count: [["days to Mid-Autumn 15.09", "2027-09-15"]],
+  title: "Mid-Autumn: mooncakes and a reunion dinner",
+  blurb: "Mooncakes and moon-viewing sweets, Cantonese roast duck and crispy pork, dim sum, Korean Chuseok dishes and Vietnamese favourites for the moon festival. With a reunion menu, a mooncake timeline and a short test.",
+  look: "lunar",
+  secs: [
+    ["Mooncakes & sweets", ["cfeb559d", "9d6eb2fa", "1e64af22", "11e192f7", "6ed6915a", "c6505c92", "620b6202", "63b03ca7"]],
+    ["Reunion dinner", ["d50f7322", "aaeaaaff", "fb179915", "beca2fa8", "e9d18674", "24f057eb", "825c5cdd"]],
+    ["Dim sum", ["619e2966", "967718a3", "a17492ef", "491b173e", "744dae5b", "cc8aa4e5"]],
+    ["Chuseok (Korea)", ["b19d3517", "cd19158c", "3682e390", "9be58846", "9956920c", "a22a14d2", "91eb4afc", "99d34c0d", "c845fdf9", "6e4833ae"]],
+    ["Tết Trung Thu (Vietnam)", ["873b1b1c", "88d04085", "090c8e3f", "9bdddd4d"]],
+  ],
+  links: [["Dim Sum & Cantonese Roast", "Dumplings and siu mei", "#c-dim-sum-cantonese-roast"], ["Asian Pâtisserie", "Mooncakes, mochi and buns", "#c-asian-p-tisserie"]],
+  menu: { name: "Mid-Autumn reunion dinner", pax: 60, date: "2027-09-15", lines: [
+    ["Dim sum", "619e2966"], ["Dim sum", "a17492ef"], ["Roast", "d50f7322"], ["Roast", "aaeaaaff"], ["Chicken", "beca2fa8"], ["Fish", "e9d18674"],
+    ["Main", "b19d3517"], ["Noodles", "cd19158c"], ["Sweet", "cfeb559d"], ["Sweet", "9d6eb2fa"],
+  ] },
+  plan: [
+    ["4 weeks before", "Close the menu and the covers. Decide whether you make mooncakes or buy them; if you make them, order the moulds, lotus seed paste and salted egg yolks now."],
+    ["3 weeks before", "Make the golden syrup for the mooncake skin: it needs at least 2 weeks to mature, or the skin stays pale and hard."],
+    ["10 days before", "Bake the mooncakes. They need 1–3 days for the oil to come back to the surface (hui you) before the skin turns soft and shiny. Pack them airtight."],
+    ["3 days before", "Ducks and pork belly ordered for delivery. Master stock (lou seui) brought to the boil and checked. Dumpling fillings planned."],
+    ["Day before", "Pork belly salted and dried uncovered in the fridge for the crackling. Ducks scalded, glazed and hung to dry. Dumplings folded and chilled or frozen. Label everything with date and allergens."],
+    ["Festival day, 14:00", "Roast the pork belly and the ducks. Steam the white cut chicken and ice it. Galbi jjim braised."],
+    ["Festival day, 18:00", "Dim sum steamed to order. Hot food at 63 °C or hotter. Mooncakes cut in wedges and served with tea after dinner, when the moon is up."],
+    ["Day after", "Cool and label leftovers within 2 hours. Mooncakes with salted egg yolk keep about 2 weeks airtight. Close the HACCP logs."],
+  ],
+  lesson: {
+    title: "Cooking for the Mid-Autumn Festival",
+    text: [
+      "The Mid-Autumn Festival falls on the 15th day of the 8th lunar month, at the full moon. In 2027 it is on 15 September. Families gather for a reunion dinner and look at the moon. Korea celebrates Chuseok on the same day, Vietnam Tết Trung Thu, and Japan has its own moon viewing (tsukimi).",
+      "Mooncakes are the symbol of the festival. The Cantonese kind has a thin baked skin made from golden syrup, a lotus seed paste filling and often a salted egg yolk, the full moon.",
+      "The golden syrup for the skin must mature for at least two weeks. After baking, mooncakes rest 1–3 days until oil from the filling comes back to the skin (hui you): then the skin is soft and shiny.",
+      "Mooncakes carry allergens: wheat, egg, and often nuts, seeds or lard. Label them clearly, and offer a vegetarian version made with vegetable oil.",
+      "Chuseok tables have jeon (pan-fried pancakes), galbi jjim, japchae and songpyeon rice cakes. In Vietnam children carry lanterns and eat mooncakes and fruit.",
+    ],
+    quiz: [
+      ["When is the Mid-Autumn Festival?", ["The first day of the lunar year", "The 15th day of the 8th lunar month, at the full moon", "Always on 1 September", "The autumn equinox"], 1],
+      ["How long must the golden syrup for mooncakes mature?", ["One hour", "One night", "At least two weeks", "It is used fresh"], 2],
+      ["What is hui you?", ["A type of filling", "Oil coming back to the skin 1–3 days after baking", "The mould", "A Korean dish"], 1],
+      ["Which country celebrates Chuseok on the same day?", ["Japan", "Korea", "Thailand", "India"], 1],
+      ["Which allergens are common in Cantonese mooncakes?", ["None", "Wheat, egg and often nuts or seeds", "Only milk", "Fish and shellfish"], 1],
+    ],
+  },
+};

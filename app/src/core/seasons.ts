@@ -1,7 +1,7 @@
 // Holiday packs. Each pack has a date window: inside it, Today shows the pack card and Recipes a chip.
 // Packs ship with the site, so a new one needs no Android update. #season-<id> opens a pack at any time (preview).
 import { read, write, KEYS } from "./store.svelte";
-import { MARDI, PADDY, HOLI, PESACH } from "./seasons-more";
+import { MARDI, PADDY, HOLI, PESACH, MOTHER, ADHA, GRILL, MOON } from "./seasons-more";
 const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 export interface Season {
@@ -474,6 +474,27 @@ const LATER: Season[] = [
     ["2027-04-21", "2028-04-10"], ["2027-03-25", "2028-03-14"], ["2027-04-29", "2028-04-18"]]),
   again(PESACH, [["passover-2027", "passover-2029"], ["in 2027", "in 2029"], ["21 April", "30 March"], ["21.04", "30.03"],
     ["2027-04-21", "2029-03-30"], ["2027-03-25", "2029-03-03"], ["2027-04-29", "2029-04-07"]]),
+  // Mother's Day: second Sunday of May. 2028: 14 May, 2029: 13 May.
+  MOTHER,
+  again(MOTHER, [["mothers-day-2027", "mothers-day-2028"], ["in 2027 that is 9 May", "in 2028 that is 14 May"], ["Sunday 9 May", "Sunday 14 May"], ["9.05", "14.05"],
+    ["2027-05-09", "2028-05-14"], ["2027-04-12", "2028-04-17"], ["2027-05-10", "2028-05-15"]]),
+  again(MOTHER, [["mothers-day-2027", "mothers-day-2029"], ["in 2027 that is 9 May", "in 2029 that is 13 May"], ["Sunday 9 May", "Sunday 13 May"], ["9.05", "13.05"],
+    ["2027-05-09", "2029-05-13"], ["2027-04-12", "2029-04-16"], ["2027-05-10", "2029-05-14"]]),
+  // Eid al-Adha moves about 11 days earlier each year: about 5 May 2028, 24 April 2029.
+  ADHA,
+  again(ADHA, [["eid-al-adha-2027", "eid-al-adha-2028"], ["in 2027 it is expected around 16 May", "in 2028 it is expected around 5 May"], ["about 16 May", "about 5 May"], ["≈ 16.05", "≈ 5.05"],
+    ["2027-05-16", "2028-05-05"], ["2027-04-19", "2028-04-08"], ["2027-05-19", "2028-05-08"]]),
+  again(ADHA, [["eid-al-adha-2027", "eid-al-adha-2029"], ["in 2027 it is expected around 16 May", "in 2029 it is expected around 24 April"], ["about 16 May", "about 24 April"], ["≈ 16.05", "≈ 24.04"],
+    ["2027-05-16", "2029-04-24"], ["2027-04-19", "2029-03-28"], ["2027-05-19", "2029-04-27"]]),
+  // Summer grill and the 4th of July keep their dates.
+  GRILL,
+  ...[1, 2].map((n) => again(GRILL, [["summer-grill-2027", "summer-grill-" + (2027 + n)]], {}, n)),
+  // Mid-Autumn: 15th day of the 8th lunar month. 2028: Tuesday 3 October, 2029: Saturday 22 September.
+  MOON,
+  again(MOON, [["mid-autumn-2027", "mid-autumn-2028"], ["In 2027 it is on 15 September", "In 2028 it is on 3 October"], ["Wednesday 15 September", "Tuesday 3 October"], ["15.09", "3.10"],
+    ["2027-09-15", "2028-10-03"], ["2027-08-18", "2028-09-05"], ["2027-09-16", "2028-10-04"]]),
+  again(MOON, [["mid-autumn-2027", "mid-autumn-2029"], ["In 2027 it is on 15 September", "In 2029 it is on 22 September"], ["Wednesday 15 September", "Saturday 22 September"], ["15.09", "22.09"],
+    ["2027-09-15", "2029-09-22"], ["2027-08-18", "2029-08-25"], ["2027-09-16", "2029-09-23"]]),
   // Thanksgiving moves with the fourth Thursday: 23 Nov 2028, 22 Nov 2029.
   THANKS,
   again(THANKS, [["thanksgiving-2027", "thanksgiving-2028"], ["In 2027 it falls on 25 November", "In 2028 it falls on 23 November"],

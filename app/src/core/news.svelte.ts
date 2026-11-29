@@ -4,7 +4,7 @@ import { Persisted, KEYS, read } from "./store.svelte";
 export interface News { id: string; date: string; items: [title: string, text: string, href: string][] }
 export const NEWS: News[] = [
   { id: "2026-11-30", date: "30 November 2026", items: [
-    ["Holiday packs", "Christmas, New Year, Lunar New Year, Valentine's, Mardi Gras, St Patrick's, Holi, Ramadan & Eid, Easter, Passover and Thanksgiving: tech cards, a menu for your order, a prep timeline and a short test.", "#season-new-year-2027"],
+    ["Holiday packs", "Christmas, New Year, Lunar New Year, Valentine's, Mardi Gras, St Patrick's, Holi, Ramadan & Eid, Easter, Passover, Mother's Day, Eid al-Adha, summer grill, Mid-Autumn and Thanksgiving: tech cards, a menu for your order, a prep timeline and a short test.", "#season-new-year-2027"],
     ["Leaderboard and games", "Ranks, badges, a weekly challenge and blitz. Signed in: your kitchen's table and a public board under a nickname.", "#leaders"],
     ["Sync and reminders", "Signed in, your phone and tablet stay in sync. Reminders for the card of the day and temperature checks are in Settings.", "#settings"],
     ["A new look", "Today shows your shift at a glance, tools show their last result, recipes show allergen icons.", "#today"],
