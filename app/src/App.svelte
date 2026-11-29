@@ -36,6 +36,7 @@
     Welcome: () => import("./screens/Welcome.svelte"),
     Learn: () => import("./screens/Learn.svelte"),
     Season: () => import("./screens/Season.svelte"),
+    Play: () => import("./screens/Play.svelte"),
   };
   import { load } from "./core/catalog";
   import { track } from "./core/cloud.svelte";
@@ -64,6 +65,7 @@
   {:else if rt.view === "lesson"}{#key rt.arg}<Lazy load={L.Lesson} id={rt.arg} />{/key}
   {:else if rt.view === "quiz"}{#key rt.arg}<Lazy load={L.Quiz} id={rt.arg} />{/key}
   {:else if rt.view === "season"}{#key rt.arg}<Lazy load={L.Season} id={rt.arg} />{/key}
+  {:else if rt.view === "game"}{#key rt.arg}<Lazy load={L.Play} id={rt.arg} />{/key}
   {:else if rt.view === "review"}<Lazy load={L.Review} />
   {:else if rt.view === "onboard"}<Lazy load={L.Onboard} />
   {:else if rt.view === "welcome"}<Lazy load={L.Welcome} />

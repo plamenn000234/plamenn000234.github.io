@@ -7,6 +7,7 @@
   import Empty from "../ui/Empty.svelte";
   import { LD } from "../core/learn";
   import { LP, missDue, shuf, addMiss } from "../core/learnProgress.svelte";
+  import { G } from "../core/game.svelte";
   let round = $state<{ keys: string[]; a: Record<string, number>; early: boolean } | null>(null);
   function start() {
     const due = missDue(), v = LP.v;
@@ -15,7 +16,7 @@
   }
   function answer(k: string, j: number, right: number) {
     if (!round || round.a[k] != null) return; round.a[k] = j;
-    const [mid, i] = k.split(":"); if (j === right) delete LP.v.miss[k]; else addMiss(mid, +i); LP.save();
+    const [mid, i] = k.split(":"); if (j === right) { delete LP.v.miss[k]; G().fixed++; } else addMiss(mid, +i); LP.save();
   }
   start();
 </script>
