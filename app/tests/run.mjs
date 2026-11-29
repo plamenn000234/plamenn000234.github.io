@@ -7,6 +7,7 @@ const SHOTS = process.env.SHOTS || "";
 const results = [];
 let failed = 0;
 async function test(name, fn) {
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) return; // ONLY="part of a name" runs just those tests
   try { await fn(); results.push("ok   " + name); }
   catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0]); }
 }
@@ -320,6 +321,17 @@ await test("holiday pack: outside the window nothing shows, but the link works",
   await p.goto(BASE + "#season-christmas-2026"); await ready(p); await p.waitForSelector("a.row");
 });
 
+await test("visual: tool tile on Today shows the last result; tablet rail; skeleton gone", async () => {
+  const p = await page(); await p.goto(BASE + "#tool-salt"); await ready(p); await p.waitForSelector(".outs b");
+  await p.goto(BASE); await ready(p); await p.waitForSelector(".tile.compact");
+  const t = await p.locator(".tile.compact", { hasText: "Salt" }).innerText(); assert(/\d/.test(t), "no last result: " + t);
+  assert(!(await p.locator(".boot").count()), "skeleton still shown");
+  const q = await page({ vp: { width: 820, height: 1180 } }); await q.goto(BASE + "#recipes"); await ready(q);
+  const box = await q.locator("nav.tabs.bottom").boundingBox(); assert(box && box.width < 120 && box.x < 40, "no side rail " + JSON.stringify(box));
+  await noHScroll(q); if (SHOTS) await q.screenshot({ path: SHOTS + "/tablet-rail.png" });
+  assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
+});
+
 await test("welcome tour on the first start, then never again", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p);
   await p.waitForSelector(".tour"); if (SHOTS) await p.screenshot({ path: SHOTS + "/tour.png" });
@@ -388,7 +400,7 @@ await test("recipes without a product: no mushrooms", async () => {
 await test("what's new: card on Today for an updated app, gone after Got it; not on a first start", async () => {
   let p = await page({ tour: true }); await p.goto(BASE); await ready(p); assert(await p.locator(".news").count() === 0, "news on a first start");
   p = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); } } }); await p.goto(BASE); await ready(p);
-  await p.waitForSelector(".news li"); await p.click(".news button:has-text('Got it')"); await p.reload(); await ready(p);
+  await p.click(".news .nl"); await p.waitForSelector(".news li"); await p.click(".news button:has-text('Got it')"); await p.reload(); await ready(p);
   assert(await p.locator(".news").count() === 0, "news still shown"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
@@ -584,7 +596,7 @@ await test("simple screens: 4 recipe actions, the rest under More; allergens up 
   await p.waitForSelector(".pass .alg:has-text('Sesame')");
   assert(await p.locator(".menu").count() === 0, "menu open"); await p.click("button[aria-label='More']"); await p.waitForSelector(".menu button:has-text('Service card')");
   const n = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); } } }); await n.goto(BASE); await ready(n);
-  await n.waitForSelector(".news li"); assert(await n.locator(".news li").count() <= 3, "news items");
+  await n.click(".news .nl"); await n.waitForSelector(".news li"); assert(await n.locator(".news li").count() <= 3, "news items");
   assert(p.errors.length === 0 && n.errors.length === 0, p.errors.concat(n.errors).join("; "));
 });
 

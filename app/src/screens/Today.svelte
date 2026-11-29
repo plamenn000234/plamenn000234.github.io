@@ -33,29 +33,33 @@
   const fr = pool.length ? pool[(Math.floor(Date.now() / 864e5) * 7919) % pool.length] : null;
   const lp = read<any>(KEYS.learn, { done: {} });
   const lessonsDone = Object.keys(lp.done || {}).length;
+  const name = (lp.name || "").trim().split(/\s+/)[0];
+  let newsOpen = $state(false);
+  const last = $derived(rec[0]);
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{dateStr}</p><h1>{hello}</h1></div>
+  <div class="head"><p class="eyebrow">{dateStr}</p><h1>{hello}{name ? ", " + name : ""}</h1></div>
 
   {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
-  {#if news.show}<section class="card news" aria-label="What's new">
-    <div class="nh"><p class="eyebrow">New in Chefsheet</p><button class="ok" onclick={() => news.done()}>Got it</button></div>
-    <ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
+  {#if news.show}<section class="card news" class:open={newsOpen} aria-label="What's new">
+    <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">New</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
+    {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
+      <div class="nf"><button class="ok" onclick={() => news.done()}>Got it</button></div>{/if}
   </section>{/if}
-  <a class="hero press" href="#kitchen" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)">
-    <div class="ht"><p class="eyebrow">Kitchen{o.lines.length ? " · current order" : ""}</p>
+  <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label="Today's shift">
+    <div class="ht"><p class="eyebrow">{o.lines.length ? "Today's shift · current order" : "Kitchen"}</p>
       <h2>{o.lines.length ? o.name || "Order" : "Start an order"}</h2>
-      {#if o.lines.length && o.date}<p class="hs">{new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>{/if}
-      {#if !o.lines.length}<p class="hs">Pick dishes, set guests, get the supplier list and prep list.</p>{/if}</div>
-    {#if o.lines.length}<div class="stats"><div><b>{o.lines.length}</b><small>dishes</small></div><div><b>{o.pax}</b><small>guests</small></div><div><b>{items}</b><small>products</small></div></div>{/if}
-    <span class="go">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></span>
-  </a>
-  {#if o.lines.length || timers.list.length || nDue || nLow}<div class="minis">
-    {#if nDue}<a class="mini card press" href="#haccp"><span class="mi"><Icon name="thermo" size={22} /></span><span><b>Temperature check</b><small>{nDue} unit{nDue > 1 ? "s" : ""} not checked today</small></span></a>{/if}
-    {#if nLow}<a class="mini card press" href="#stock"><span class="mi"><Icon name="stock" size={22} /></span><span><b>Running low</b><small>{nLow} product{nLow > 1 ? "s" : ""} under the minimum</small></span></a>{/if}
-    {#if o.lines.length}<a class="mini card press" href="#prep"><span class="mi"><Icon name="tool-prep" size={22} /></span><span><b>Prep list</b><small>For this order</small></span></a>{/if}
-    {#if timers.list.length}<div class="mini card"><span class="mi"><Icon name="timer" size={22} /></span><span><b>{timers.list.length} timer{timers.list.length > 1 ? "s" : ""}</b><small>Running now</small></span></div>{/if}
-  </div>{/if}
+      {#if o.lines.length}<p class="hs">{o.pax} guests{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
+      {:else}<p class="hs">Pick dishes, set guests, get the supplier list and prep list.</p>{/if}</div>
+    {#if o.lines.length || timers.list.length || nDue || nLow}<div class="kpis">
+      {#if o.lines.length}<a class="kpi press" href="#kitchen"><b class="num">{o.lines.length}</b><small>dishes · {items} products</small></a>{/if}
+      {#if timers.list.length}<div class="kpi hot"><b class="num">{timers.list.length}</b><small>timer{timers.list.length > 1 ? "s" : ""} running</small></div>{/if}
+      {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>temperature check{nDue > 1 ? "s" : ""} due</small></a>{/if}
+      {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>running low</small></a>{/if}
+    </div>{/if}
+    <div class="hb"><a class="go press" href="#kitchen">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></a>
+      {#if o.lines.length}<a class="go2 press" href="#prep">Prep list</a>{/if}</div>
+  </section>
 
   <section class="sec">
     <div class="sec-h"><h2>{toolFavs.v.length ? "Your tools" : "Tools"}</h2><a href="#tools">All tools</a></div>
@@ -63,25 +67,34 @@
     {#if !toolFavs.v.length}<p class="note hint">Pin the tools you use most: open a tool and tap “Pin to Today”.</p>{/if}
   </section>
 
-  {#if rec.length}
+  {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>Continue</h2></div>
+    <div class="list group cont">
+      {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={last.ty[1]} size={44} /><span><b>{last.t}</b><small>Last opened · {D.folders[last.f][0]}</small></span><Icon name="fwd" size={16} /></a>{/if}
+      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>Learn</b><small>{lessonsDone} of 98 lessons done</small></span><Icon name="fwd" size={16} /></a>{/if}
+    </div></section>{/if}
+
+  {#if rec.length > 1}
     <section class="sec"><div class="sec-h"><h2>Recently opened</h2><a href="#recipes">Recipes</a></div>
       <div class="car">{#each rec as r (r!.id)}<a class="rc card press" href="#r-{r!.id}"><Dish kind={r!.ty[1]} size={88} /><b>{r!.t}</b><small>{D.folders[r!.f][0]}</small></a>{/each}</div></section>
   {/if}
 
   <section class="sec two">
     {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">Recipe of the day</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
-    <a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>{lessonsDone ? lessonsDone + " lessons done" : "20 modules, 98 lessons"}</b><small>Card of the day, tests and certificates</small></span></a>
+    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>20 modules, 98 lessons</b><small>Card of the day, tests and certificates</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">Favourites</small><b>{nFav} saved recipe{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
 </div>
 <style>
-  .news { padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
-  .nh { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .nh .eyebrow { color: var(--accent); }
+  .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); overflow: hidden; }
+  .nl { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border: 0; background: none; text-align: left; color: var(--ink); font-size: 14px; }
+  .nl .pill { flex: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .nl .nt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .nl .chev { color: var(--muted); display: grid; transition: transform .25s var(--ease); } .open .nl .chev { transform: rotate(90deg); }
+  .nf { display: flex; justify-content: flex-end; padding: 0 16px 14px; }
   .ok { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 600; }
-  .news ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+  .news ul { list-style: none; margin: 0; padding: 0 16px 6px 18px; display: grid; gap: 2px; animation: enter .3s var(--ease) both; }
   .news a { display: grid; gap: 2px; padding: 8px 0; color: var(--ink); box-shadow: inset 0 -1px 0 var(--hair); } .news li:last-child a { box-shadow: none; }
   .news b { font: 600 15px var(--f-display); } .news small { font-size: 13px; color: var(--muted); }
-  .seawrap { margin-bottom: 14px; }
   .head { margin: 22px 0 20px; display: grid; gap: 6px; }
   h1 { font-size: 36px; }
   .hero { position: relative; display: grid; gap: 18px; padding: 22px 22px 20px; border-radius: 24px; color: var(--hero-ink); overflow: hidden;
@@ -93,15 +106,19 @@
   .hero .eyebrow { color: var(--hero-muted); }
   .hero h2 { font-size: 26px; color: var(--hero-ink); margin-top: 6px; }
   .hs { color: var(--hero-muted); font-size: 14px; margin-top: 6px; max-width: 34ch; }
-  .stats { display: flex; gap: 28px; }
-  .stats div { display: grid; } .stats b { font: 600 30px/1 var(--f-display); font-variant-numeric: tabular-nums; } .stats small { font-size: 12px; color: var(--hero-muted); margin-top: 4px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-width: 520px; }
+  .kpi { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; color: var(--hero-ink); background: color-mix(in srgb, var(--hero-ink) 8%, transparent); border: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .kpi b { font: 700 24px/1.1 var(--f-display); letter-spacing: -.03em; } .kpi small { font-size: 11.5px; color: var(--hero-muted); line-height: 1.3; }
+  .kpi.hot b { color: var(--accent); }
+  .hb { display: flex; gap: 8px; flex-wrap: wrap; }
+  .go2 { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent); color: var(--hero-ink); font-size: 14px; font-weight: 600; }
+  .cont .cr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); }
+  .cr > span:not(.ci) { flex: 1; min-width: 0; display: grid; } .cr b { font: 600 15px var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cr small { font-size: 12.5px; color: var(--muted); }
+  .ci { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+  .cr > :global(svg:last-child) { color: var(--muted); flex: none; }
   .go { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--hero-ink); color: var(--hero); font-size: 14px; font-weight: 600; }
-  .minis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 12px; }
-  .mini { display: flex; align-items: center; gap: 12px; padding: 14px; color: var(--ink); }
-  .mi, .fi { width: 44px; height: 44px; border-radius: 14px; background: var(--sunk); display: grid; place-items: center; flex: none; }
-  .fi { width: 72px; height: 72px; border-radius: 22px; }
-  .mini span:last-child { display: grid; } .mini b { font: 600 15.5px var(--f-display); } .mini small { font-size: 12.5px; color: var(--muted); }
-  .tools { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .fi { width: 72px; height: 72px; border-radius: 22px; background: var(--sunk); display: grid; place-items: center; flex: none; }
+  .tools { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; }
   .hint { margin-top: 10px; }
   .car { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 4px var(--gap) 12px; scroll-snap-type: x mandatory; }
   .car::-webkit-scrollbar { display: none; }

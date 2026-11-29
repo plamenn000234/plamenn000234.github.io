@@ -210,6 +210,8 @@ export function dishType(r: Recipe): [number, string] {
   if(W("cheese|burrata|halloumi|feta|camembert|brie|fondue|raclette|mozzarella|labneh"))return [50,"cheese"];
   if(f==="Salads"||W("salad|slaw|tabbouleh|ceviche|carpaccio"))return [108,"leaf"];
   if(W("curry|stew|tagine|ragout|ragu|goulash|chili|casserole|braise|kapama|moussaka|dal|daal"))return [22,"pot"];
+  // meat cut by name when the bird or joint is counted in pieces (goose, capon, whole turkey)
+  if(r.diet===0&&W("goose|turkey|capon|duck|chicken|poussin|guinea fowl|pheasant|quail|lamb|beef|pork|veal|venison|steak|ham|ribs|brisket|shank|loin|wellington|roast"))return [W("goose|turkey|capon|duck|chicken|poussin|guinea fowl|pheasant|quail")?30:8,"meat"];
   return [r.diet===2?140:120,"leaf"];
 }
 import { DISH, DISHA, FST, ALG } from "./constants";
