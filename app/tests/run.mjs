@@ -711,6 +711,19 @@ await test("reminders in the Android app: planned on the phone for the next days
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("new tools: converter, pans, gross & net, ratios, par, oven, thawing, sugar, shelf life", async () => {
+  const p = await page(); await p.goto(BASE + "#tools"); await ready(p);
+  const cases = [["convert", ["125", "g"]], ["pans", ["0.5", "1,153"]], ["trim", ["8.8", "1.2"]], ["ratios", ["333"]], ["par", ["6.6", "9.6"]], ["oven", ["160", "355", "4"]], ["thaw", ["2.1 days", "5 h"]], ["pastry", ["250", "1,250"]], ["shelf", ["3"]]];
+  for (const [id, want] of cases) {
+    await p.goto(BASE + "#tool-" + id); await p.waitForSelector(".outs"); await p.waitForTimeout(400);
+    const t = await p.locator(".outs").first().innerText();
+    for (const w of want) assert(t.includes(w), `${id}: "${w}" not in ${t.replace(/\n/g, " ")}`);
+  }
+  await p.goto(BASE + "#tool-shelf"); await p.waitForSelector(".dot"); assert(/Use by/.test(await p.locator(".lab").innerText()), "label");
+  await p.goto(BASE + "#tools"); await p.fill("input[placeholder^='Salt, yield']", "cups"); await p.waitForSelector("text=Unit converter");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("recipes by dish: soups, then fish, then a cuisine; old Bulgarian link opens Balkans", async () => {
   const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
   await p.click("a.dt:has-text('Soups')"); await p.waitForSelector("h1:has-text('Soups')");
