@@ -370,6 +370,7 @@ await test("holiday packs 2027: Lunar New Year first, Ramadan next, Valentine's,
   if (SHOTS) await p.screenshot({ path: SHOTS + "/season-love.png", fullPage: true });
   for (const [id, min, rs] of [["ramadan-2027", 55, [0, 1, 2, 3, 1]], ["easter-2027", 40, [1, 2, 0, 3, 2]]]) {
     await p.goto(BASE + "#season-" + id); await ready(p); await p.waitForSelector(".plan li");
+    await p.waitForFunction((m) => document.querySelectorAll("a.row").length >= m, min, { timeout: 5000 }).catch(() => {});
     const k = await p.locator("a.row").count(); assert(k >= min, id + ": only " + k);
     for (let i = 0; i < rs.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(rs[i]).click();
     await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass"); await noHScroll(p);
