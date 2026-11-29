@@ -14,6 +14,9 @@ export const ord = new Persisted<Order>(KEYS.order, blankOrder());
 export const prices = new Persisted<Record<string, number>>(KEYS.prices, {});
 export const cur = new Persisted<string>(KEYS.cur, "EUR");
 export const toolFavs = new Persisted<string[]>(KEYS.toolfav, []);
+/** Last headline result of each tool ("Cooked 740 g"), shown on its tile. */
+class LastOut { m = new Persisted<Record<string, string>>(KEYS.toolout, {}); put(id: string, t: string) { if (this.m.v[id] !== t) this.m.v[id] = t; } get(id: string) { return this.m.v[id] || ""; } }
+export const lastOut = new LastOut();
 if (!ord.v || !Array.isArray(ord.v.lines)) ord.set(blankOrder());
 
 export const curSym = () => (CURS.find((c) => c[0] === cur.v) || CURS[0])[1];

@@ -1,6 +1,11 @@
 <script lang="ts">
   // Results row of a tool: label over a big number.
+  import { untrack } from "svelte";
+  import { router } from "../core/router.svelte";
+  import { lastOut } from "../core/kitchen.svelte";
   let { items }: { items: [string, string, string?][] } = $props();
+  // Remember the tool's headline result, so its tile on Today can show it.
+  $effect(() => { const rt = router.route; const it = items[0]; if (rt.view === "tool" && it && it[1] && it[1] !== "–") { const t = it[0] + " " + it[1] + (it[2] ? " " + it[2] : ""); untrack(() => lastOut.put(rt.arg, t)); } });
 </script>
 <div class="outs" class:odd={items.length > 1 && items.length % 2 === 1}>
   {#each items as [l, v, u]}<div><small>{l}</small><b class="num">{v}<span>{u || ""}</span></b></div>{/each}

@@ -2,6 +2,8 @@
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
   const BASE = import.meta.env.BASE_URL;
   import Icon from "../ui/Icon.svelte";
+  // Module cover photos in public/learn/cover-<id>.webp; a module without one shows its number.
+  const COVERS = new Set<string>([]);
   import Button from "../ui/Button.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import { sendBack } from "../ui/Assign.svelte";
@@ -75,7 +77,7 @@
         {#each LD.mods as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
           <li class:here={cur === m} class:full={!!q?.pass}>
             <a class="mh press" href="#m-{m.id}">
-              <span class="n">{m.n}</span>
+              {#if COVERS.has(m.id)}<span class="cv" style="background-image:url({BASE}learn/cover-{m.id}.webp)"><i>{m.n}</i></span>{:else}<span class="n">{m.n}</span>{/if}
               <span class="t">{#if cur === m}<em>You are here</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
                 <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
               <Icon name="fwd" size={16} />
@@ -133,6 +135,8 @@
   .mods li.here::before { background: var(--accent); border-color: var(--accent); }
   .mh { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); box-shadow: var(--sh-1); border-radius: var(--r-m); color: var(--ink); }
   .n { font: 700 20px var(--f-display); color: var(--muted); width: 26px; flex: none; }
+  .cv { position: relative; width: 56px; height: 56px; flex: none; border-radius: 14px; background: var(--hero) center / cover; box-shadow: inset 0 0 0 1px var(--hair); }
+  .cv i { position: absolute; left: 4px; bottom: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px; background: rgba(20, 23, 27, .82); color: #fff; font: 700 11px/20px var(--f-display); font-style: normal; text-align: center; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-weight: 600; font-size: 15.5px; } .t small { font-size: 12.5px; color: var(--muted); }
   .t em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .pb { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin-top: 6px; } .pb i { display: block; height: 100%; background: var(--ok); }

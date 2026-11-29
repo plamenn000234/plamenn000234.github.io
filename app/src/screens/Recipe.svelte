@@ -10,11 +10,12 @@
   import Stepper from "../ui/Stepper.svelte";
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
+  import Allergen from "../ui/Allergen.svelte";
   import { byId, detail, D, R, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
   import { fmtG, shelf } from "../core/util";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
-  import { toast, shareText, copyText } from "../core/ui.svelte";
+  import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
   import { router } from "../core/router.svelte";
   import { recipePdf, svcPdf } from "../core/pdfs";
@@ -63,7 +64,7 @@
     if (d.st) t += `\nStorage: ${d.st}`; if (r.algs.length) t += `\nAllergens: ${r.algs.map((a) => ALG[a]).join(", ")}`;
     return t + "\n\nChefsheet";
   }
-  const tick = (s: Set<string>, k: string) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
+  const tick = (s: Set<string>, k: string) => { haptic(8); const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
 {#if !r}
@@ -72,7 +73,7 @@
 <article class="page sheet">
   <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />Back</a>
   <header class="hd">
-    <div class="art"><Dish kind={r.ty[1]} size={168} /></div>
+    <div class="art"><Dish kind={r.ty[1]} size={176} /></div>
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{r.sub ? " · " + r.sub : ""}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
@@ -81,7 +82,8 @@
     <div><dt>Batch</dt><dd>{r.N}<small> portions</small></dd></div>
     <div><dt>Portion</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
     {#if r.kcal}<div><dt>Energy</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
-    <div class="k alg"><dt>Allergens</dt><dd class="sm">{r.algs.length ? r.algs.map((a) => ALG[a]).join(" · ") : "None of the 14"}</dd></div>
+    {#if cost && cost.n}<div><dt>Cost</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> / port.</small></dd></div>{/if}
+    <div class="k alg"><dt>Allergens</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}None of the 14{/if}</dd></div>
     {#if sh.txt || sh.temp}<div class="k"><dt>Keeps</dt><dd class="sm">{[sh.temp, sh.txt].filter(Boolean).join(" · ")}</dd></div>{/if}
   </dl>
   <div class="acts">
@@ -173,9 +175,12 @@
   .notes textarea { width: 100%; }
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .hd { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 8px 0 4px; max-width: 680px; margin: 0 auto; }
-  .art { width: 220px; height: 220px; display: grid; place-items: center; border-radius: 50%; margin-bottom: 8px;
-    background: radial-gradient(closest-side, var(--surface) 0%, var(--surface) 62%, transparent 63%), radial-gradient(closest-side, transparent 70%, var(--hair) 71%, transparent 72%); }
-  .art :global(.dish) { box-shadow: var(--sh-2); }
+  .art { width: 100%; max-width: 680px; height: 236px; display: grid; place-items: center; border-radius: 28px; margin-bottom: 14px; position: relative; overflow: hidden;
+    background: radial-gradient(60% 70% at 50% 60%, var(--surface) 0%, transparent 70%), linear-gradient(160deg, var(--sunk), var(--bg)); box-shadow: inset 0 0 0 1px var(--hair); }
+  .art::after { content: ""; position: absolute; left: 50%; bottom: 26px; width: 150px; height: 18px; margin-left: -75px; border-radius: 50%; background: rgba(0, 0, 0, .1); filter: blur(8px); }
+  .art :global(.dish) { position: relative; z-index: 1; box-shadow: var(--sh-3); animation: rise .5s var(--spring) both; }
+  @keyframes rise { from { transform: translateY(10px) scale(.94); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .art :global(.dish) { animation: none; } }
   .hd .eyebrow a { color: inherit; }
   h1 { font-size: clamp(28px, 7.5vw, 42px); line-height: 1.12; }
   .sub { color: var(--muted); font-size: 15px; }
@@ -184,9 +189,10 @@
   .pass div + div { box-shadow: inset 1px 0 0 var(--hair); }
   .pass div.k { grid-column: 1 / -1; box-shadow: inset 0 1px 0 var(--hair); }
   dt { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  dd { margin: 0; font: 600 22px/1.1 var(--f-display); font-variant-numeric: tabular-nums; }
+  dd { margin: 0; font: 700 26px/1.1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   dd small { font: 500 12px var(--f-body); color: var(--muted); }
-  dd.sm { font-size: 14px; }
+  dd.sm { font-size: 14px; letter-spacing: 0; font-weight: 600; }
+  .algs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
   .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 4px; }
   .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); transition: transform .18s var(--ease); }
   .rb:active { transform: scale(.9); }
@@ -202,15 +208,18 @@
   .bench .eyebrow { margin-bottom: 12px; }
   .strip { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 10px; }
   .strip::-webkit-scrollbar { display: none; }
-  .strip > * { flex: none; display: grid; justify-items: center; align-content: center; gap: 8px; width: 96px; height: 96px; padding: 10px 6px; border: 0; background: var(--surface); box-shadow: var(--sh-1); border-radius: var(--r); color: var(--ink); font-size: 12px; font-weight: 500; text-align: center; line-height: 1.2; transition: transform .18s var(--ease), box-shadow .2s; }
-  @media (hover: hover) { .strip > *:hover { box-shadow: var(--sh-2); transform: translateY(-2px); } }
+  .strip { padding: 14px; margin: 0 calc(-1 * var(--gap)); gap: 8px; background: #1C2026; border-radius: 0; }
+  @media (min-width: 600px) { .strip { margin: 0; border-radius: var(--r); } }
+  .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); border-radius: 999px; color: #F4F5F7; font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
+  .strip > * :global(svg) { color: #FF8A4C; }
+  @media (hover: hover) { .strip > *:hover { background: rgba(255, 255, 255, .13); } }
   .strip > *:active { transform: scale(.95); }
   .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; margin: 18px 0 22px; border-radius: 22px;
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--sh-2); }
   .lb { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .qk { display: flex; gap: 4px; flex-wrap: wrap; }
-  .qk button { min-width: 44px; padding: 8px 10px; border: 0; border-radius: 999px; background: var(--sunk); font-size: 13.5px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background .2s, color .2s; }
-  .qk button[aria-pressed="true"] { background: var(--pri); color: var(--pri-ink); }
+  .qk { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); }
+  .qk button { min-width: 44px; padding: 7px 10px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
+  .qk button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
   .fx { margin-left: auto; }
   @media (max-width: 560px) { .fx { margin-left: 0; width: 100%; } }
   .skel { height: 300px; border-radius: var(--r); background: linear-gradient(90deg, var(--sunk), var(--surface), var(--sunk)); background-size: 200% 100%; animation: sk 1.2s infinite; }
@@ -225,12 +234,15 @@
   .ing b { font: 600 16px var(--f-display); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ing li.yl { color: var(--muted); font-style: italic; }
   .ing li.got button { color: var(--muted); text-decoration: line-through; }
+  .ing li.got b { animation: done .35s var(--spring); }
+  @keyframes done { 40% { transform: scale(1.18); color: var(--ok); } }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2px; }
   .steps li { counter-increment: s; display: flex; gap: 16px; padding: 12px 6px; border-radius: var(--r-m); cursor: pointer; font-size: 15.5px; line-height: 1.6; transition: background .15s; }
   .steps li:active { background: var(--sunk); }
   .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); box-shadow: var(--sh-1); display: grid; place-items: center; font: 600 14px var(--f-display); margin-top: 0; transition: background .2s, color .2s; }
   .steps li.done { color: var(--muted); }
   .steps li.done::before { content: "✓"; background: var(--ok); color: var(--bg); box-shadow: none; }
+  .steps li.done::before { animation: done .35s var(--spring); }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
   .facts h4 { font-family: var(--f-body); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }

@@ -13,9 +13,12 @@ export function applyTheme() {
 }
 export function nextTheme() { const i = THEMES.findIndex((x) => x[0] === theme.v); theme.set(THEMES[(i + 1) % THEMES.length][0]); applyTheme(); return THEMES[(i + 1) % THEMES.length][1]; }
 
+/** A short buzz to confirm a tap (Android only; the phone setting for touch vibration still applies). */
+export function haptic(ms = 12) { try { navigator.vibrate?.(ms); } catch {} }
+
 /* ---------- toast ---------- */
 class Toasts { msg = $state(""); n = $state(0); private t: any = 0;
-  show(m: string) { this.msg = m; this.n++; clearTimeout(this.t); this.t = setTimeout(() => (this.msg = ""), 2600); } }
+  show(m: string) { haptic(); this.msg = m; this.n++; clearTimeout(this.t); this.t = setTimeout(() => (this.msg = ""), 2600); } }
 export const toast = new Toasts();
 
 /* ---------- timers ---------- */

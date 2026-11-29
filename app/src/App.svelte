@@ -50,7 +50,7 @@
   {#if err}
     <div class="page boot"><h2>Could not load the recipe library</h2><p class="note">Check your connection and reload. ({err})</p></div>
   {:else if !ready}
-    <div class="page boot"><div class="ink"></div><p class="note">Loading the recipe library…</p></div>
+    <div class="page boot sk" aria-busy="true" aria-label="Loading the recipe library"><i class="b w30"></i><i class="b w60 h"></i><i class="blk hero"></i><div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
   {:else if rt.view === "today"}<Today />
   {:else if rt.view === "tools"}<Tools />
@@ -87,6 +87,11 @@
 {#if ready && tour.on && rt.view !== "cook" && rt.view !== "guest"}<Tour />{/if}
 <style>
   .boot { display: grid; justify-items: center; gap: 14px; padding-top: 30vh; text-align: center; }
-  .ink { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin 1s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .boot.sk { justify-items: stretch; padding-top: 30px; gap: 12px; text-align: left; }
+  .sk i { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--sunk) 0%, var(--surface) 50%, var(--sunk) 100%); background-size: 200% 100%; animation: sk 1.3s ease-in-out infinite; }
+  .sk .b { height: 12px; } .sk .w30 { width: 30%; } .sk .w60 { width: 62%; } .sk .h { height: 34px; margin-bottom: 8px; }
+  .sk .blk { height: 64px; border-radius: var(--r); } .sk .hero { height: 200px; border-radius: 24px; } .sk .tall { height: 150px; }
+  .sk .g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @keyframes sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk i { animation: none; } }
 </style>

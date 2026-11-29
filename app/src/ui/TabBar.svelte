@@ -22,6 +22,12 @@
   a[aria-current="page"] .pill :global(svg) { stroke-width: 1.9; }
   .badge { position: absolute; top: 6px; left: calc(50% + 12px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 10.5px/17px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px var(--surface); }
   .top { display: none; }
+  /* tablets in portrait: a rail on the left keeps the thumb zone free and gives the page its full height */
+  @media (min-width: 700px) and (max-width: 980px) {
+    .tabs.bottom { left: calc(12px + env(safe-area-inset-left, 0px)); right: auto; top: calc(var(--sat) + 84px); bottom: auto; width: 80px; height: auto; grid-template-columns: 1fr; grid-auto-rows: 70px; padding: 8px 0; border-radius: 26px; }
+    :global(main) { padding-left: 92px; }
+    :global(.tbar) { left: 104px !important; bottom: calc(var(--sab) + 16px) !important; }
+  }
   @media (min-width: 981px) {
     .bottom { display: none; }
     .tabs.top { position: static; display: flex; height: auto; padding: 4px; gap: 2px; background: var(--sunk); backdrop-filter: none; box-shadow: none; border-radius: 999px; }

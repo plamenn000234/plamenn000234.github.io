@@ -1,16 +1,53 @@
 <script lang="ts">
+  // Empty states: graphite line drawings with one orange accent, in the app's own style.
   import type { Snippet } from "svelte";
-  import { ROOT } from "../core/catalog";
   let { art = "", title, children }: { art?: string; title: string; children?: Snippet } = $props();
 </script>
 <div class="empty">
-  {#if art}<img src="{ROOT}img/empty/{art}.webp" alt="" width="140" height="140" />{/if}
+  {#if art}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
+    <circle cx="70" cy="70" r="62" class="bg" />
+    <ellipse cx="70" cy="118" rx="34" ry="5" class="sh" />
+    {#if art === "orders"}
+      <path class="paper" d="M44 26h52v80l-6.5-5-6.5 5-6.5-5-6.5 5-6.5-5-6.5 5-6.5-5-6.5 5z" />
+      <path class="ln" d="M54 42h32M54 54h24M54 66h28M54 78h18" />
+      <circle class="acc" cx="96" cy="30" r="13" /><path class="plus" d="M96 24v12M90 30h12" />
+    {:else if art === "menu"}
+      <rect class="paper" x="40" y="22" width="60" height="86" rx="6" />
+      <path class="ln" d="M58 36h24M52 52h36M52 62h28M52 76h36M52 86h22" />
+      <path class="acc-ln" d="M62 44h16" />
+    {:else if art === "fav"}
+      <rect class="paper2" x="50" y="30" width="56" height="70" rx="8" transform="rotate(8 78 65)" />
+      <rect class="paper" x="36" y="32" width="56" height="70" rx="8" />
+      <path class="ln" d="M46 86h36M46 94h24" />
+      <path class="acc" d="M64 44l5.3 10.7 11.7 1.7-8.5 8.3 2 11.7L64 70.8l-10.5 5.6 2-11.7-8.5-8.3 11.7-1.7z" />
+    {:else if art === "book"}
+      <path class="paper" d="M70 40c-10-6-22-8-34-6v62c12-2 24 0 34 6 10-6 22-8 34-6V34c-12-2-24 0-34 6z" />
+      <path class="ln" d="M70 40v62M44 48h16M44 58h18M44 68h14M80 48h16M78 58h18M80 68h12" />
+      <path class="acc" d="M88 32h10v24l-5-4-5 4z" />
+    {:else}
+      <rect class="paper" x="34" y="30" width="56" height="72" rx="8" />
+      <path class="ln" d="M44 46h36M44 56h28M44 66h32M44 76h20" />
+      <circle class="lens" cx="88" cy="78" r="17" /><path class="acc-ln thick" d="M100 90l12 12" />
+    {/if}
+  </svg>{/if}
   <b>{title}</b>
   <div class="tx">{@render children?.()}</div>
 </div>
 <style>
   .empty { text-align: center; padding: 28px 18px; display: grid; gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
-  img { width: 140px; height: 140px; object-fit: contain; }
+  .art { width: 140px; height: 140px; margin-bottom: 4px; animation: pop .5s var(--spring) both; }
+  @keyframes pop { from { transform: scale(.9); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
+  .bg { fill: var(--sunk); }
+  .sh { fill: var(--ink); opacity: .07; }
+  .paper, .paper2, .lens { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2.2; stroke-linejoin: round; }
+  .paper2 { fill: var(--sunk); stroke: var(--line); }
+  .lens { fill: color-mix(in srgb, var(--surface) 70%, transparent); stroke-width: 3; }
+  .ln { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+  .acc { fill: var(--accent); }
+  .acc-ln { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .thick { stroke-width: 6; }
+  .plus { fill: none; stroke: var(--accent-ink); stroke-width: 2.6; stroke-linecap: round; }
   b { font-family: var(--f-display); font-size: 18px; color: var(--ink); font-weight: 600; }
   .tx { max-width: 420px; }
 </style>
