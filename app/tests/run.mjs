@@ -308,8 +308,9 @@ await test("holiday pack: card on Today in the window, pack page, hide, Settings
   const n = await p.locator("a.row").count(); assert(n >= 50, "only " + n + " recipes");
   await noHScroll(p); if (SHOTS) await p.screenshot({ path: SHOTS + "/season-pack.png" });
   await p.goto(BASE + "#recipes"); await ready(p); await p.waitForSelector(".chip.sea");
-  await p.goto(BASE); await ready(p); await p.click(".sea .hide"); await p.waitForSelector(".sea", { state: "detached" });
-  await p.reload(); await ready(p); await p.waitForTimeout(300); assert(!(await p.locator(".sea").count()), "hidden pack came back");
+  await p.goto(BASE); await ready(p); await p.click(".sea .hide"); await p.waitForSelector(".sea.xmas", { state: "detached" });
+  // the next open pack (New Year's Eve) takes its place; Christmas stays hidden after a reload
+  await p.reload(); await ready(p); await p.waitForSelector(".sea.newyear"); assert(!(await p.locator(".sea.xmas").count()), "hidden pack came back");
   await p.goto(BASE + "#settings"); await ready(p); await p.click("text=Holiday packs");
   await p.goto(BASE + "#recipes"); await ready(p); await p.waitForTimeout(300); assert(!(await p.locator(".chip.sea").count()), "chip shown with packs off");
   assert(p.errors.length === 0, p.errors.join("; "));
@@ -330,6 +331,20 @@ await test("visual: tool tile on Today shows the last result; tablet rail; skele
   const box = await q.locator("nav.tabs.bottom").boundingBox(); assert(box && box.width < 120 && box.x < 40, "no side rail " + JSON.stringify(box));
   await noHScroll(q); if (SHOTS) await q.screenshot({ path: SHOTS + "/tablet-rail.png" });
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
+});
+
+await test("holiday pack: New Year's Eve gala menu into the order, timeline, test passed", async () => {
+  const p = await page({ init: () => { const T = new Date("2026-12-28T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; } });
+  await p.goto(BASE); await ready(p); await p.waitForSelector(".sea.newyear");
+  await p.click(".sea .go"); await p.waitForSelector(".plan li");
+  assert(await p.locator(".menu li").count() >= 6, "menu too short");
+  const rights = [1, 2, 0, 1, 1];
+  for (let i = 0; i < rights.length; i++) await p.locator(".qz > li").nth(i).locator(".opts button").nth(rights[i]).click();
+  await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res.pass");
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-ny.png", fullPage: true });
+  await p.click("button:has-text('Use as my order')"); await p.waitForURL(/#kitchen/);
+  const o = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-order"))); assert(o.lines.length >= 6 && /gala/i.test(o.name), JSON.stringify(o).slice(0, 120));
+  assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("welcome tour on the first start, then never again", async () => {

@@ -3,6 +3,10 @@
 import { Persisted, KEYS, read } from "./store.svelte";
 export interface News { id: string; date: string; items: [title: string, text: string, href: string][] }
 export const NEWS: News[] = [
+  { id: "2026-11-30", date: "30 November 2026", items: [
+    ["Holiday packs", "Christmas and New Year's Eve: festive tech cards, a gala menu for your order, a prep timeline and a short test.", "#season-new-year-2027"],
+    ["A new look", "Today shows your shift at a glance, tools show their last result, recipes show allergen icons.", "#today"],
+  ] },
   { id: "2026-11-29", date: "29 November 2026", items: [
     ["6 new Learn modules", "Butchery, garde manger & charcuterie, bread, kitchen equipment, banquets, modern techniques.", "#learn"],
     ["10 new lessons in the first modules", "Hygiene, reading a tech card, sharpening, vegetable prep, cleaning, fridge order, pickles, cultured dairy, free-from, nutrition.", "#learn"],

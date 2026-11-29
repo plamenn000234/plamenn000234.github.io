@@ -189,7 +189,7 @@ export function dishType(r: Recipe): [number, string] {
   const f=D.folders[r.f][0], t=" "+fold(r.t)+" ";
   const sec=[0,0,0,0,0,0,0,0];for(const [pi,g] of r.lines){const p=D.products[pi];if(p[2]!=="pcs")sec[p[1]]+=g}
   const W=(re: string)=>new RegExp("\\b("+re+")","i").test(t);
-  if(f==="Drinks"||f==="Bar & Lounge"||W("cocktail|smoothie|lemonade|spritz|mocktail|punch|juice|negroni|martini|mojito|sangria|liqueur"))return W("coffee|espresso|latte|chai|tea|cocoa|chocolate|lassi|ayran")?[28,"coffee"]:[265,"glass"];
+  if(f==="Drinks"||f==="Bar & Lounge"||/Cocktail|Punch|Mocktail|Bar Spec/.test(f)||W("cocktail|smoothie|lemonade|spritz|mocktail|punch|juice|negroni|martini|mojito|sangria|liqueur"))return W("coffee|espresso|latte|chai|tea|cocoa|chocolate|lassi|ayran")?[28,"coffee"]:[265,"glass"];
   if(f==="Desserts")return W("ice cream|gelato|sorbet|semifreddo|granita|affogato|popsicle|kulfi")?[300,"ice"]:[335,"cake"];
   if(f==="Soups"||W("soup|chorba|veloute|bisque|shorba|ramen|pho|chowder|gazpacho|consomme|minestrone|borscht|tarator"))return [36,"soup"];
   if(W("burger|slider"))return [26,"burger"];
