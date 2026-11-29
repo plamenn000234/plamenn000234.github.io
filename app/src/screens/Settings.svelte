@@ -17,6 +17,17 @@
   let seaOn = $state(seasonsOn());
   import { S } from "../core/stock.svelte";
   import { cloud } from "../core/cloud.svelte";
+  import { applyReminders, reminderSupport } from "../core/remind";
+  const rs = reminderSupport();
+  let newT = $state("15:00");
+  async function remSave(ask = false) {
+    cloud.save(); const ok = await applyReminders(ask);
+    if (ask && cloud.a.rem.on && !ok) { cloud.a.rem.on = false; cloud.save(); toast.show(rs === "push" ? "Allow notifications for this site in the browser, then try again" : "Could not set reminders here"); return; }
+    if (ask) toast.show(cloud.a.rem.on ? "Reminders are on" : "Reminders are off");
+  }
+  function remOn(e: Event) { cloud.a.rem.on = (e.target as HTMLInputElement).checked; if (cloud.a.rem.on && H.v.on && !cloud.a.rem.haccp.length) cloud.a.rem.haccp = ["08:00", "15:00"]; remSave(true); }
+  function addT() { if (!/^\d\d:\d\d$/.test(newT) || cloud.a.rem.haccp.includes(newT) || cloud.a.rem.haccp.length >= 6) return; cloud.a.rem.haccp = [...cloud.a.rem.haccp, newT].sort(); remSave(); }
+  function delT(t: string) { cloud.a.rem.haccp = cloud.a.rem.haccp.filter((x) => x !== t); remSave(); }
   let showNews = $state(false);
   const VERSION = __APP_VERSION__;
   let ti = $state(Math.max(0, THEMES.findIndex((t) => t[0] === theme.v)));
@@ -64,6 +75,23 @@
       <span><b>Stock and write-offs</b><small>What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen.</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={seaOn} onchange={() => { setSeasonsOn(seaOn); toast.show(seaOn ? "Holiday packs are on" : "Holiday packs hidden"); }} />
       <span><b>Holiday packs</b><small>Before Christmas, New Year, Easter and other big holidays: festive tech cards on Today and in Recipes.</small></span></label>
+  </section>
+
+  <section class="card pad st" id="reminders">
+    <h2>Reminders</h2>
+    {#if rs === "update"}<p class="note">Reminders come with the next update of the Android app.</p>
+    {:else if rs === "no"}<p class="note">This browser can't show reminders. Use Chrome, Edge or Firefox, or the Android app.</p>
+    {:else}
+      <label class="sw"><input type="checkbox" checked={cloud.a.rem.on} onchange={remOn} />
+        <span><b>Remind me</b><small>{rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection."}</small></span></label>
+      {#if cloud.a.rem.on}
+        <div class="rr"><span><b>Card of the day</b><small>Keeps your Learn streak going</small></span><input type="time" aria-label="Card of the day time" bind:value={cloud.a.rem.card} onchange={() => remSave()} /></div>
+        {#if H.v.on}<div class="rr"><span><b>Temperature checks</b><small>{cloud.a.rem.haccp.length ? "Every day at" : "No times yet"}</small></span></div>
+          <div class="tc">{#each cloud.a.rem.haccp as t (t)}<button class="chip on" aria-label="Remove {t}" onclick={() => delT(t)}>{t} ×</button>{/each}
+            <input type="time" aria-label="New check time" bind:value={newT} /><Button onclick={addT}>Add</Button></div>{/if}
+        <label class="sw"><input type="checkbox" bind:checked={cloud.a.rem.packs} onchange={() => remSave()} /><span><b>New holiday packs</b><small>On the day a pack opens, at 10:00</small></span></label>
+      {/if}
+    {/if}
   </section>
 
   <section class="card pad st">
@@ -116,6 +144,10 @@
   .row:last-child { box-shadow: none; }
   .row span { flex: 1; } .row :global(svg) { color: var(--muted); flex: none; }
   .nw { padding: 6px 2px 12px; box-shadow: inset 0 -1px 0 var(--hair); } .nw ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .rr { display: flex; align-items: center; gap: 12px; } .rr span { flex: 1; display: grid; gap: 2px; } .rr b { font-weight: 600; font-size: 15px; } .rr small { font-size: 13px; color: var(--muted); }
+  .rr input, .tc input { padding: 8px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); font-size: 15px; color: var(--ink); }
+  .tc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tc .chip { border: 0; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; }
   .sw { display: flex; gap: 12px; align-items: flex-start; } .sw input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
   .sw span { display: grid; gap: 2px; } .sw b { font-weight: 600; font-size: 15px; } .sw small { font-size: 13px; color: var(--muted); }
   .ver { margin: 18px 0 8px; text-align: center; }

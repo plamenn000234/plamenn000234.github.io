@@ -51,6 +51,18 @@ self.addEventListener("message", (e) => {
     (await self.clients.matchAll()).forEach((x) => x.postMessage({ type: "cached", ok, n: d.urls.length }));
   }));
 });
+
+// reminders: the server sends an empty push, the message comes from the server, so nothing private travels in the push
+const API = "https://patient-firefly-eed2.plamenn000234.workers.dev";
+self.addEventListener("push", (e) => {
+  e.waitUntil(self.registration.pushManager.getSubscription().then((s) => s ? fetch(API + "/push/msg", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: s.endpoint }) }).then((r) => r.json()) : {})
+    .catch(() => ({})).then((j) => { const m = (j && j.msg) || { title: "Chefsheet", body: "Open the app", url: "" };
+      return self.registration.showNotification(m.title, { body: m.body, icon: "../icon-192.png", badge: "../icon-192.png", tag: m.url || "cs", data: { url: m.url || "" } }); }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close(); const url = self.registration.scope + (e.notification.data && e.notification.data.url || "");
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => { const c = cs.find((x) => x.url.startsWith(self.registration.scope)); return c ? c.navigate(url).then((w) => (w || c).focus()) : self.clients.openWindow(url); }));
+});
 `;
 
 // 3.0 is served from /v3/ next to the live 2.x app. Data files (index.json, r/, learn.json, img/) stay at the site root.

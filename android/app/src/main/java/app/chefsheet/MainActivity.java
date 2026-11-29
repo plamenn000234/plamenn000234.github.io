@@ -241,6 +241,18 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void setReminder(String id, double at, String title, String text) {
+            askNotifications();
+            ReminderReceiver.channel(MainActivity.this);
+            ReminderReceiver.schedule(MainActivity.this, id, (long) at, title, text);
+        }
+
+        @JavascriptInterface
+        public void cancelReminder(String id) {
+            ReminderReceiver.cancel(MainActivity.this, id);
+        }
+
+        @JavascriptInterface
         public void cancelTimer(String id) {
             TimerReceiver.cancel(MainActivity.this, id);
         }

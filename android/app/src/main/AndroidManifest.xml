@@ -37,6 +37,7 @@
         </activity>
 
         <receiver android:name=".TimerReceiver" android:exported="false" />
+        <receiver android:name=".ReminderReceiver" android:exported="false" />
 
     </application>
 </manifest>

@@ -9,7 +9,7 @@ let failed = 0;
 async function test(name, fn) {
   if (process.env.ONLY && !name.includes(process.env.ONLY)) return; // ONLY="part of a name" runs just those tests
   try { await fn(); results.push("ok   " + name); }
-  catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0]); }
+  catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0] + (process.env.STACK ? "\n" + e.stack : "")); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
@@ -596,7 +596,7 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
   const p = await page(); await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("text=Send anonymous usage counts");
   await p.click("a:has-text('Sign in')"); await p.waitForSelector("text=Sign in to keep your kitchen in the cloud");
   await signIn(p, "chef", "Plamen"); await p.reload(); await p.waitForSelector(".who:has-text('Plamen')");
-  await p.click("button:has-text('Save now')"); await p.waitForSelector("text=Last saved");
+  await p.click("button:has-text('Save now')"); await p.waitForSelector("text=Last synced");
   await p.fill("input[placeholder='e.g. Hotel main kitchen']", "Main kitchen"); await p.click("button:has-text('Create')");
   await p.waitForSelector("h1:has-text('Main kitchen')"); const code = (await p.locator(".code b").innerText()).trim(); assert(/^[A-Z0-9]{6}$/.test(code), "code " + code);
   const kid = p.url().split("#team-")[1];
@@ -626,6 +626,89 @@ await test("community: share my recipe, find it signed out, save a copy", async 
   await g.click("button:has-text('Save to my recipes')"); await g.waitForSelector(`h1:has-text('Banitsa ${RUN}')`);
   const n = await g.evaluate(() => JSON.parse(localStorage.getItem("bb-mine")).length); assert(n === 1, "saved " + n);
   assert(p.errors.length === 0 && g.errors.length === 0, p.errors.concat(g.errors).join("; "));
+});
+
+await test("leaderboard: kitchen table and public board with a nickname", async () => {
+  const a = await page(); await a.goto(BASE + "#account"); await ready(a); await signIn(a, "lba", "Anna");
+  const kc = await a.evaluate(async ([api, t]) => (await (await fetch(api + "/kitchens", { method: "POST", headers: { Authorization: "Bearer " + t }, body: JSON.stringify({ name: "Score kitchen" }) })).json()).kitchen, [API, JSON.parse(await a.evaluate(() => localStorage.getItem("cs-account"))).token]);
+  const c = await page(); await c.goto(BASE + "#account"); await ready(c); await signIn(c, "lbb", "Boris");
+  await c.evaluate(async ([api, t, code]) => fetch(api + "/kitchens/join", { method: "POST", headers: { Authorization: "Bearer " + t }, body: JSON.stringify({ code }) }), [API, JSON.parse(await c.evaluate(() => localStorage.getItem("cs-account"))).token, kc.code]);
+  for (const p of [a, c]) { // both answer the first option everywhere
+    await p.goto(BASE + "#challenge"); await p.reload(); await p.waitForSelector("h1:has-text('Weekly challenge')");
+    const n = await p.locator(".qz > li").count();
+    for (let i = 0; i < n; i++) await p.locator(".qz > li").nth(i).locator(".opts button").first().click();
+    await p.click("button:has-text('Finish')"); await p.waitForSelector(".res");
+  }
+  await a.goto(BASE + "#leaders"); await a.waitForSelector("h1:has-text('Leaderboard')");
+  await a.waitForSelector(".board li:has-text('Boris')", { timeout: 15000 }); await a.waitForSelector(".board li.me:has-text('Anna')");
+  if (SHOTS) await a.screenshot({ path: SHOTS + "/leaders.png", fullPage: true });
+  await a.click("button[role=tab]:has-text('Everyone')"); await a.waitForSelector("text=Show me on the public board");
+  await a.fill("input[placeholder='e.g. SauceBoss']", "Anna" + RUN.slice(-4)); await a.check(".st .sw input"); await a.click(".st button:has-text('Save')");
+  await a.waitForSelector(`.board li:has-text('Anna${RUN.slice(-4)}')`, { timeout: 15000 }); await a.waitForSelector(".mine:has-text('Your place')");
+  assert(await a.locator(".board li:has-text('Boris')").count() === 0, "Boris is not public");
+  assert(a.errors.length === 0 && c.errors.length === 0, a.errors.concat(c.errors).join("; "));
+});
+await test("tech card by link: send, open in another browser, save", async () => {
+  const mine = [{ id: "L" + RUN, name: "Beurre blanc " + RUN, N: 4, algs: [7], ing: [["Butter", 250], ["Shallot", 40]], steps: ["Reduce", "Mount"], updatedAt: 1 }];
+  const p = await page({ init: () => { navigator.share = undefined; } }); await p.addInitScript((m) => localStorage.setItem("bb-mine", m), JSON.stringify(mine));
+  await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await p.goto(BASE + "#r-L" + RUN); await ready(p); await p.click("button[aria-label='More']"); await p.click("button:has-text('Send by link')");
+  await p.waitForTimeout(800); const txt = await p.evaluate(() => navigator.clipboard.readText()); const id = (txt.match(/\/s\/([a-z0-9]+)/) || [])[1]; assert(id, "link " + txt);
+  const g = await page(); await g.goto(BASE + "#shared-" + id); await ready(g); await g.waitForSelector("text=Sent to you by link"); await g.waitForSelector(".ing li:has-text('Butter')");
+  await g.click("button:has-text('Save to my recipes')"); await g.waitForSelector(`h1:has-text('Beurre blanc ${RUN}')`);
+  assert(p.errors.length === 0 && g.errors.length === 0, p.errors.concat(g.errors).join("; "));
+});
+await test("report a mistake in a recipe; the admin sees it and closes it", async () => {
+  const p = await page(); await p.goto(BASE + "#recipes"); await ready(p); await p.fill("input[aria-label='Search recipes']", "salmon"); await p.locator("a.row").first().click(); await p.waitForSelector("article h1");
+  const name = (await p.locator("article h1").first().innerText()).trim();
+  await p.click("button:has-text('Report a mistake')"); await p.click(".rfx button:has-text('Method')"); await p.fill(".rfx textarea", "Step 3 says 300 °C " + RUN); await p.click(".rfx button:has-text('Send')");
+  await p.waitForSelector("text=your report was sent");
+  const a = await page(); await a.goto(BASE + "#account"); await ready(a);
+  const j = await a.evaluate(async (api) => (await fetch(api + "/auth/google", { method: "POST", body: JSON.stringify({ credential: "dev:9:admin@example.com:Admin" }) })).json(), API);
+  await a.evaluate((j) => localStorage.setItem("cs-account", JSON.stringify({ token: j.token, user: j.user, kitchens: [], syncAt: 0, auto: false, admin: true })), j);
+  await a.goto(BASE + "#admin"); await a.reload(); await a.waitForSelector(`.it:has-text('${RUN}')`);
+  assert(await a.locator(`.it:has-text('${RUN}') small:has-text('Method')`).count() === 1, "kind");
+  if (SHOTS) await a.screenshot({ path: SHOTS + "/admin.png", fullPage: true });
+  await a.locator(`.it:has-text('${RUN}') button:has-text('Fixed')`).click(); await a.waitForSelector(`.it:has-text('${RUN}')`, { state: "detached" });
+  assert(name && p.errors.length === 0 && a.errors.length === 0, p.errors.concat(a.errors).join("; "));
+});
+await test("sync between devices: favourites from the phone appear on the tablet, the tablet's newer note stays", async () => {
+  const ph = await page(); await ph.goto(BASE + "#account"); await ready(ph); const acct = await signIn(ph, "sync", "Sam");
+  const tb = await page({ vp: { width: 900, height: 1200 } }); await tb.goto(BASE + "#account"); await ready(tb);
+  await tb.evaluate((j) => localStorage.setItem("cs-account", JSON.stringify({ token: j.token, user: j.user, kitchens: [], syncAt: 0, auto: true })), acct);
+  await tb.evaluate(() => { localStorage.setItem("bb-notes", JSON.stringify({ x: "tablet note" })); localStorage.setItem("cs-mt", JSON.stringify({ "bb-notes": Date.now() + 60000 })); });
+  await ph.goto(BASE + "#recipes"); await ph.reload(); await ready(ph); await ph.fill("input[aria-label='Search recipes']", "salmon"); await ph.locator("a.row").first().click(); await ph.waitForSelector("article h1");
+  const rid = ph.url().split("#r-")[1].split("?")[0];
+  await ph.click("button[aria-label='Favourite']"); await ph.evaluate(() => localStorage.setItem("bb-notes", JSON.stringify({ x: "phone note" })));
+  await ph.goto(BASE + "#account"); await ph.click("button:has-text('Save now')"); await ph.waitForSelector("text=Saved to the cloud");
+  await tb.reload(); await ready(tb);
+  const st = await tb.evaluate(() => [JSON.parse(localStorage.getItem("bb-favs") || "[]"), JSON.parse(localStorage.getItem("bb-notes") || "{}")]);
+  assert(st[0].includes(rid), "fav synced " + JSON.stringify(st[0])); assert(st[1].x === "tablet note", "newer note kept " + JSON.stringify(st[1]));
+  await tb.goto(BASE + "#recipes-fav"); await tb.waitForSelector(`a[href^='#r-${rid}']`);
+  assert(ph.errors.length === 0 && tb.errors.length === 0, ph.errors.concat(tb.errors).join("; "));
+});
+await test("kitchen order: the chef shares the order, the cook sees it on the board and can take it", async () => {
+  const { p: ch } = await withOrder(); await signIn(ch, "ordc", "Olga"); const tok = JSON.parse(await ch.evaluate(() => localStorage.getItem("cs-account"))).token;
+  const k = await ch.evaluate(async ([api, t]) => (await (await fetch(api + "/kitchens", { method: "POST", headers: { Authorization: "Bearer " + t }, body: JSON.stringify({ name: "Order kitchen" }) })).json()).kitchen, [API, tok]);
+  await ch.goto(BASE + "#board-" + k.id); await ch.reload(); await ch.click("button:has-text('Share my current order')"); await ch.waitForSelector(".ol li");
+  const n = await ch.locator(".ol li").count();
+  const ck = await page(); await ck.goto(BASE + "#account"); await ready(ck); await signIn(ck, "ordk", "Pavel"); const t2 = JSON.parse(await ck.evaluate(() => localStorage.getItem("cs-account"))).token;
+  await ck.evaluate(async ([api, t, code]) => fetch(api + "/kitchens/join", { method: "POST", headers: { Authorization: "Bearer " + t }, body: JSON.stringify({ code }) }), [API, t2, k.code]);
+  await ck.goto(BASE + "#board-" + k.id); await ck.reload(); await ck.waitForSelector(".so:has-text('from Olga')"); assert(await ck.locator(".ol li").count() === n, "same dishes");
+  assert(await ck.locator("button:has-text('Share my current order')").count() === 0, "cook can share");
+  if (SHOTS) await ck.screenshot({ path: SHOTS + "/board-order.png", fullPage: true });
+  await ck.click("button:has-text('Use as my order')"); await ck.waitForSelector("h1:has-text('Kitchen')");
+  const lines = await ck.evaluate(() => JSON.parse(localStorage.getItem("bb-order")).lines.length); assert(lines === n, "order taken " + lines);
+  assert(ch.errors.length === 0 && ck.errors.length === 0, ch.errors.concat(ck.errors).join("; "));
+});
+await test("reminders in the Android app: planned on the phone for the next days", async () => {
+  const p = await page({ init: () => { window.__rem = []; window.ChefsheetApp = { setReminder: (id, at, t, b) => window.__rem.push([id, at, t]), cancelReminder: () => {} }; } });
+  await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("#reminders");
+  await p.check("#reminders .sw input"); await p.waitForSelector("text=Card of the day");
+  const r = await p.evaluate(() => window.__rem);
+  assert(r.filter((x) => x[0].startsWith("card-")).length >= 6, "card reminders " + r.length);
+  assert(r.every((x) => x[1] > Date.now()), "future only");
+  assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("recipes by dish: soups, then fish, then a cuisine; old Bulgarian link opens Balkans", async () => {

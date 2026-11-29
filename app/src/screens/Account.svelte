@@ -2,7 +2,7 @@
   // The optional account: sign in with Google, cloud copy, kitchens, sign out, delete.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
-  import { cloud, googleButton, signOut, deleteAccount, refresh, pushCopy, pullCopy, tryApi, api, errText } from "../core/cloud.svelte";
+  import { cloud, googleButton, signOut, deleteAccount, refresh, pushCopy, pullCopy, tryApi, api, errText, syncNow } from "../core/cloud.svelte";
   import { toast } from "../core/ui.svelte";
   import { fmtD } from "../core/files";
   import { router } from "../core/router.svelte";
@@ -54,10 +54,11 @@
     <section class="card pad st who"><span class="av">{u.name.slice(0, 1).toUpperCase()}</span><span><b>{u.name}</b><small>{u.email}</small></span></section>
     <section class="card pad st">
       <h2>Cloud copy</h2>
-      <p class="note">{cloud.a.syncAt ? "Last saved " + fmtD(cloud.a.syncAt, true) : "Not saved yet."} The cloud copy holds the same as “Back up everything”.</p>
-      <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => cloud.save()} /><span><b>Save automatically</b><small>When you leave the app, at most every 5 minutes</small></span></label>
+      <p class="note">{cloud.a.syncAt ? "Last synced " + fmtD(cloud.a.syncAt, true) : "Not saved yet."} The cloud copy holds the same as “Back up everything”.</p>
+      <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => { cloud.save(); if (cloud.a.auto) syncNow(); }} /><span><b>Sync between my devices</b><small>Sign in on your phone and tablet: favourites, own recipes, orders, notes and Learn progress follow you. The newest change wins.</small></span></label>
       <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>Save now</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud"}</Button></div>
     </section>
+    {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>Admin</b><small>Recipe reports, app errors, usage, community</small></span><Icon name="fwd" size={16} /></a>{/if}
     <section class="card pad st">
       <h2>Kitchens</h2>
       {#if cloud.a.kitchens.length}<div class="ks">{#each cloud.a.kitchens as k (k.id)}<a class="row" href="#team-{k.id}"><Icon name="kitchen" size={18} /><span><b>{k.name}</b><small>{ROLE[k.role]}</small></span><Icon name="fwd" size={16} /></a>{/each}</div>
@@ -86,6 +87,7 @@
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .sw { display: flex; gap: 12px; align-items: flex-start; } .sw input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
   .sw span { display: grid; gap: 2px; } .sw b { font-weight: 600; font-size: 15px; } .sw small { font-size: 13px; color: var(--muted); }
+  .adm { margin-top: 18px; padding: 14px 16px; max-width: 760px; box-shadow: var(--sh-1); }
   .ks { display: grid; } .row { display: flex; align-items: center; gap: 12px; padding: 12px 2px; color: var(--ink); box-shadow: inset 0 -1px 0 var(--hair); }
   .row span { flex: 1; display: grid; } .row b { font-weight: 600; } .row small { font-size: 12.5px; color: var(--muted); } .row :global(svg) { color: var(--muted); flex: none; }
   .two { display: grid; gap: 14px; } @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; } }

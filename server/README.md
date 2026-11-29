@@ -9,7 +9,8 @@
    - `GOOGLE_CLIENT_ID` (Text): the Web client ID from Google Cloud (see below).
    - `ADMIN_EMAILS` (Text): emails that may see `/stats` and moderate community recipes, comma separated.
    - `ANTHROPIC_API_KEY` (Secret), only for the photo import later.
-4. Tables are created on the first request. No SQL to paste.
+4. Settings → Triggers → Cron Triggers → Add: `*/15 * * * *` (reminders by web push, every 15 minutes).
+5. Tables and the web push key are created on the first request. No SQL to paste, no key to copy.
 
 ## Google sign-in
 Google Cloud Console → APIs & Services → OAuth consent screen (External, app name Chefsheet, scopes: email, profile) →
@@ -22,6 +23,9 @@ after `ChefsheetApp.googleSignIn(clientId)`.
 `/auth/google`, `/auth/logout`, `/me` (GET, PATCH, DELETE = delete account and data), `/sync` (cloud copy),
 `/kitchens` (create, join, members and roles, `/board` prep board, `/recipes` shared recipes), `/certs` + `/c/<id>` (public check page),
 `/community` (list, search, share, report, admin moderation), `/ev` (anonymous counts) + `/stats` (admin), `/import` (photo, needs the key).
+v3: `/scores` + `/kitchens/<id>/scores` + `/leaders` (leaderboards, public only with a nickname), `/me/profile`, `/share` + `/s/<id>` (tech card by link),
+`/fix` + `/admin/fixes` (recipe mistake reports), `/sync?meta=1` and `base` (sync between devices), `/kitchens/<id>/order` (order for the brigade),
+`/push`, `/push/key`, `/push/msg` + the cron `scheduled()` (reminders).
 
 ## Tests
 `node --no-warnings server/test.mjs` runs the API on Node with SQLite in place of D1.

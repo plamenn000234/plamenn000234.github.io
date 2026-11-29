@@ -11,6 +11,9 @@
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
   import Allergen from "../ui/Allergen.svelte";
+  import ReportFix from "../ui/ReportFix.svelte";
+  import { shareLink, shareUrl, errText } from "../core/cloud.svelte";
+  import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
   import { fmtG, shelf } from "../core/util";
@@ -45,6 +48,14 @@
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
   const reportHref = (rr: Recipe) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Chefsheet: problem in " + rr.t) + "&body=" + encodeURIComponent("Recipe: " + rr.name + "\nCollection: " + D.folders[rr.f][0] + "\nID: " + rr.id + "\n\nWhat is wrong:\n");
+  let linkBusy = $state(false);
+  async function byLink(rr: Recipe) {
+    const m = read<any[]>(KEYS.mine, []).find((x) => x.id === rr.id); if (!m) return;
+    linkBusy = true;
+    try { const { from: _f, ...data } = m; const id = await shareLink(data); shareText(rr.t, rr.t + " · tech card\n" + shareUrl(id)); }
+    catch (e) { toast.show(errText(e)); }
+    linkBusy = false;
+  }
   function batch(rr: Recipe, dd: Detail | null) {
     let tot = 0, yl: number | null = null;
     (dd?.c || []).forEach((c) => c[2].forEach((x) => { if (typeof x[1] !== "number") return; if (/^(cooked |total )?yield/i.test(x[0])) { yl = (yl || 0) + x[1]; return; } if (/\([A-Z]\)\s*$/.test(x[0])) return; tot += x[1]; }));
@@ -97,7 +108,7 @@
     <button aria-label="Service card" onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>Service card for the waiters</span></button>
     <button aria-label="Share" onclick={() => shareText(r.t, text())}><Icon name="share" size={18} /><span>Share as text</span></button>
     <button aria-label="Copy" onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>Copy as text</span></button>
-    {#if r.mine}<a aria-label="Edit" href="#edit-{r.id}"><Icon name="edit" size={18} /><span>Edit</span></a><a aria-label="Share with the community" href="#community?share={r.id}"><Icon name="book" size={18} /><span>Share with the community</span></a>
+    {#if r.mine}<a aria-label="Edit" href="#edit-{r.id}"><Icon name="edit" size={18} /><span>Edit</span></a><button aria-label="Send by link" disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>Send by link: anyone can open and save it</span></button><a aria-label="Share with the community" href="#community?share={r.id}"><Icon name="book" size={18} /><span>Share with the community</span></a>
     {:else}<a aria-label="Make it mine" href="#new?from={r.id}"><Icon name="edit" size={18} /><span>Make it mine: a copy you can edit</span></a>{/if}
   </div>{/if}
 
@@ -162,7 +173,7 @@
       {#if d.nu?.p}<div><h4>Nutrition</h4><table class="nut"><thead><tr><th><span class="sr">Per</span></th><th>Protein</th><th>Fat</th><th>Carbs</th><th>kcal</th></tr></thead><tbody>
         <tr><td>Portion</td>{#each d.nu.p as v}<td>{v}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v}<td>{v}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
-    <p class="disc">{r.mine ? "Your own recipe, saved on this device. " : ""}Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates. {#if !r.mine}<a href={reportHref(r)}>Report a problem with this recipe</a>{/if}</p>
+    <p class="disc">{r.mine ? "Your own recipe, saved on this device. " : ""}Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates. </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
   {/if}
 </article>
 {/if}

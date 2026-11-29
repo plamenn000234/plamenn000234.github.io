@@ -5,6 +5,8 @@ export interface News { id: string; date: string; items: [title: string, text: s
 export const NEWS: News[] = [
   { id: "2026-11-30", date: "30 November 2026", items: [
     ["Holiday packs", "Christmas and New Year's Eve: festive tech cards, a gala menu for your order, a prep timeline and a short test.", "#season-new-year-2027"],
+    ["Leaderboard and games", "Ranks, badges, a weekly challenge and blitz. Signed in: your kitchen's table and a public board under a nickname.", "#leaders"],
+    ["Sync and reminders", "Signed in, your phone and tablet stay in sync. Reminders for the card of the day and temperature checks are in Settings.", "#settings"],
     ["A new look", "Today shows your shift at a glance, tools show their last result, recipes show allergen icons.", "#today"],
   ] },
   { id: "2026-11-29", date: "29 November 2026", items: [

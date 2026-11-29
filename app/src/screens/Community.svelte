@@ -21,7 +21,16 @@
     catch (e) { err = errText(e); }
     loading = false;
   }
-  async function open(cid: string) { one = null; loading = true; try { one = (await api("GET", "/community/" + cid)).recipe; err = ""; } catch (e) { err = errText(e); } loading = false; }
+  const link = id.startsWith("s:"); // #shared-<id>: a tech card someone sent by link
+  async function open(cid: string) {
+    one = null; loading = true;
+    try {
+      if (link) { const r = (await api("GET", "/share/" + cid.slice(2))).recipe; one = { id: cid.slice(2), author: "", name: r.name, at: r.at, mine: false, data: r.data }; }
+      else one = (await api("GET", "/community/" + cid)).recipe;
+      err = "";
+    } catch (e) { err = errText(e); }
+    loading = false;
+  }
   $effect(() => { if (id) open(id); else search(); });
   let t: any; function typed() { clearTimeout(t); t = setTimeout(() => search(), 350); }
 
@@ -35,7 +44,7 @@
     const j = await tryApi(() => api("POST", "/community", { data, author: author.trim() })); if (!j) return;
     toast.show("Shared: " + r.name); pick = ""; router.go("#community-" + j.id);
   }
-  function save(f: Full) { const nid = "c" + f.id; mineSave({ ...f.data, id: nid }); toast.show("Saved to your recipes. Change it as you like"); router.go("#r-" + nid); }
+  function save(f: Full) { const nid = (link ? "s" : "c") + f.id; mineSave({ ...f.data, id: nid }); toast.show("Saved to your recipes. Change it as you like"); router.go("#r-" + nid); }
   let armR = $state(false);
   async function report(f: Full) {
     if (!cloud.signed) { toast.show("Sign in to report"); return; }
@@ -47,19 +56,19 @@
 </script>
 <div class="page">
   {#if id}
-    <a class="back" href="#community"><Icon name="back" size={16} />Community</a>
+    {#if link}<a class="back" href="#recipes"><Icon name="back" size={16} />Recipes</a>{:else}<a class="back" href="#community"><Icon name="back" size={16} />Community</a>{/if}
     {#if one}
-      <div class="head"><p class="eyebrow">Shared by {one.author} · {fmtD(one.at)}</p><h1>{one.name}</h1></div>
+      <div class="head"><p class="eyebrow">{link ? "Sent to you by link" : "Shared by " + one.author} · {fmtD(one.at)}</p><h1>{one.name}</h1></div>
       <section class="card pad st">
         <p class="note">{one.data.N} portion{one.data.N === 1 ? "" : "s"}{one.data.algs?.length ? " · allergens: " + one.data.algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
         <ul class="ing">{#each one.data.ing as [n, x]}<li><span>{n}</span><b>{qty(x)}</b></li>{/each}</ul>
         {#if one.data.steps?.length}<ol class="steps">{#each one.data.steps as s}<li>{s}</li>{/each}</ol>{/if}
         <div class="acts"><Button kind="pri" icon="plus" onclick={() => save(one!)}>Save to my recipes</Button>
-          {#if one.mine}<Button icon="trash" onclick={() => remove(one!)}>Remove</Button>{:else}<Button onclick={() => report(one!)}>{armR ? "Tap again to report" : "Report"}</Button>{/if}</div>
-        <p class="note">Shared by a cook, not checked by Chefsheet. Check allergens and food safety before you cook it for guests.</p>
+          {#if link}{:else if one.mine}<Button icon="trash" onclick={() => remove(one!)}>Remove</Button>{:else}<Button onclick={() => report(one!)}>{armR ? "Tap again to report" : "Report"}</Button>{/if}</div>
+        <p class="note">{link ? "Sent by a cook" : "Shared by a cook"}, not checked by Chefsheet. Check allergens and food safety before you cook it for guests.</p>
       </section>
     {:else if loading}<p class="note">Loading…</p>
-    {:else}<Empty title="Recipe not found">{err}</Empty>{/if}
+    {:else}<Empty title="Recipe not found">{err}{#if link} The link may be wrong, or the cook removed the card.{/if}</Empty>{/if}
   {:else}
     <a class="back" href="#recipes"><Icon name="back" size={16} />Recipes</a>
     <div class="head"><p class="eyebrow">From other cooks</p><h1>Community recipes</h1></div>

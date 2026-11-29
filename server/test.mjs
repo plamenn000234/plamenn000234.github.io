@@ -1,5 +1,5 @@
 // API tests for server/worker.js on Node (no Cloudflare needed): node --no-warnings server/test.mjs
-import worker from "./worker.js";
+import worker, { tick } from "./worker.js";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
 async function api(method, path, body, token) {
@@ -12,7 +12,7 @@ const ok = (c, m) => { if (!c) throw new Error(m); };
 const login = async (id, email, name) => (await api("POST", "/auth/google", { credential: `dev:${id}:${email}:${name}` })).j;
 
 let chef, cook, other, kid, code;
-await test("health and CORS", async () => { const r = await api("GET", "/"); eq(r.j.v, 2, "v"); eq(r.h.get("access-control-allow-origin"), "https://plamenn000234.github.io", "cors"); });
+await test("health and CORS", async () => { const r = await api("GET", "/"); eq(r.j.v, 3, "v"); eq(r.h.get("access-control-allow-origin"), "https://plamenn000234.github.io", "cors"); });
 await test("no account: private routes say sign_in", async () => { const r = await api("GET", "/me"); eq([r.s, r.j.error], [401, "sign_in"], "me"); });
 await test("google sign-in makes a user once; bad token refused", async () => {
   chef = await login("1", "chef@example.com", "Plamen"); ok(chef.token && chef.user.id, "token");
@@ -99,6 +99,72 @@ await test("anonymous stats: counts only, admin report", async () => {
   const admin = await login("9", "admin@example.com", "Admin"); const s = await api("GET", "/stats", null, admin.token);
   eq(s.j.events.find((x) => x.ev === "open").n, 2, "open"); ok(!s.j.events.some((x) => x.ev === "bad name!"), "filtered"); ok(s.j.users >= 4, "users");
   eq((await api("GET", "/stats", null, chef.token)).s, 403, "not admin");
+});
+await test("leaderboards: kitchen sees members, public board only with a nickname", async () => {
+  const a = await login("20", "a@example.com", "Anna"), b = await login("21", "b@example.com", "Boris"), c = await login("22", "c@example.com", "Chen");
+  const k = (await api("POST", "/kitchens", { name: "Board kitchen" }, a.token)).j.kitchen; await api("POST", "/kitchens/join", { code: k.code }, b.token);
+  eq((await api("POST", "/scores", { week: "bad" }, a.token)).s, 400, "week");
+  await api("POST", "/scores", { week: "2026-W49", xp: 900, rank: 1, ws: 7, wn: 10, blitz: 12 }, a.token);
+  await api("POST", "/scores", { week: "2026-W49", xp: 300, rank: 0, ws: 9, wn: 10, blitz: 5 }, b.token);
+  await api("POST", "/scores", { week: "2026-W49", xp: 950, rank: 1, ws: 4, wn: 10, blitz: 3 }, a.token);
+  await api("POST", "/scores", { week: "2026-W49", xp: 5000, rank: 3, ws: 99, wn: 10 }, c.token);
+  const ks = (await api("GET", `/kitchens/${k.id}/scores?week=2026-W49`, null, b.token)).j.list;
+  eq(ks.map((x) => [x.name, x.ws, x.xp]), [["Boris", 9, 300], ["Anna", 7, 950]], "kitchen: best week score kept, latest xp");
+  eq((await api("GET", `/kitchens/${k.id}/scores?week=2026-W49`, null, c.token)).s, 404, "outsider");
+  eq((await api("GET", "/leaders?week=2026-W49")).j.week.length, 0, "nobody public yet");
+  eq((await api("PATCH", "/me/profile", { nick: "x", pub: true }, a.token)).j.error, "nick", "short nick");
+  await api("PATCH", "/me/profile", { nick: "Anna <b>K", pub: true }, a.token); await api("PATCH", "/me/profile", { nick: "Chen", pub: true }, c.token);
+  const L = (await api("GET", "/leaders?week=2026-W49", null, a.token)).j;
+  eq(L.week.map((x) => [x.nick, x.ws]), [["Chen", 10], ["Anna bK", 7]], "public week, score capped at 10");
+  eq(L.me, { ws: 7, wn: 10, place: 2 }, "my place"); eq(L.xp[0].nick, "Chen", "xp board");
+  eq((await api("GET", "/me", null, a.token)).j.profile, { nick: "Anna bK", pub: true }, "profile in /me");
+});
+await test("shared tech card link: anyone opens it, HTML page, owner deletes", async () => {
+  eq((await api("POST", "/share", { data: { name: "x", ing: [] } })).s, 400, "empty");
+  const id = (await api("POST", "/share", { data: { name: "Beurre blanc", N: 4, ing: [["Butter", 250], ["Shallot", 40]], steps: ["Reduce", "Mount"] } }, cook.token)).j.id; ok(id, "id");
+  eq((await api("GET", "/share/" + id)).j.recipe.data.ing.length, 2, "json");
+  const page = String((await api("GET", "/s/" + id)).j); ok(page.includes("Beurre blanc") && page.includes("#shared-" + id), "page");
+  eq((await api("DELETE", "/share/" + id, null, other.token)).s, 403, "not yours");
+  eq((await api("DELETE", "/share/" + id, null, cook.token)).j.ok, true, "delete"); eq((await api("GET", "/share/" + id)).s, 404, "gone");
+});
+await test("report a recipe mistake: anonymous, admin list and close", async () => {
+  eq((await api("POST", "/fix", { rid: "abc" })).s, 400, "empty");
+  eq((await api("POST", "/fix", { rid: "abc", name: "Beef stock", kind: "qty", text: "Salt 10x too much", v: "3.0.0" })).j.ok, true, "sent");
+  const admin = await login("9", "admin@example.com", "Admin"); const l = (await api("GET", "/admin/fixes", null, admin.token)).j.list;
+  eq([l.length, l[0].kind, l[0].name], [1, "qty", "Beef stock"], "listed");
+  await api("PATCH", "/admin/fixes/" + l[0].id, { status: "done" }, admin.token);
+  eq((await api("GET", "/admin/fixes", null, admin.token)).j.list.length, 0, "closed"); eq((await api("GET", "/admin/fixes", null, cook.token)).s, 403, "not admin");
+});
+await test("sync: meta, other device, stale base refused", async () => {
+  const s = await login("30", "s@example.com", "Sync"), data = { app: "chefsheet", v: 3, data: {}, mt: {} };
+  const a = (await api("PUT", "/sync", { data, device: "phone", base: 0 }, s.token)).j.at;
+  eq((await api("GET", "/sync?meta=1", null, s.token)).j, { at: a, device: "phone" }, "meta");
+  eq((await api("PUT", "/sync", { data, device: "tablet", base: 0 }, s.token)).j.error, "changed", "stale");
+  ok((await api("PUT", "/sync", { data, device: "tablet", base: a }, s.token)).j.at >= a, "ok with base");
+});
+await test("kitchen order: chef shares, cook reads only", async () => {
+  const a = await login("40", "o@example.com", "Olga"), b = await login("41", "p@example.com", "Petar");
+  const k = (await api("POST", "/kitchens", { name: "Order kitchen" }, a.token)).j.kitchen; await api("POST", "/kitchens/join", { code: k.code }, b.token);
+  eq((await api("GET", `/kitchens/${k.id}/order`, null, b.token)).j.order, null, "none");
+  eq((await api("PUT", `/kitchens/${k.id}/order`, { data: { lines: [{ id: "r1", p: 40 }] } }, b.token)).s, 403, "cook");
+  await api("PUT", `/kitchens/${k.id}/order`, { data: { name: "Banquet", lines: [{ id: "r1", p: 40 }] } }, a.token);
+  const o = (await api("GET", `/kitchens/${k.id}/order`, null, b.token)).j; eq([o.order.name, o.by], ["Banquet", "Olga"], "read");
+});
+await test("reminders: subscribe, cron wakes once a day at local time, message, gone endpoint removed", async () => {
+  const key = (await api("GET", "/push/key")).j.key; ok(key.length > 80, "key");
+  eq((await api("POST", "/push", { endpoint: "https://evil.example.com/x", rem: [] })).j.error, "endpoint", "host allowlist");
+  const ep = "https://fcm.googleapis.com/fcm/send/abc";
+  await api("POST", "/push", { endpoint: ep, tz: -120, rem: [{ k: "card", t: "09:00", title: "Card of the day", body: "Keep your streak", url: "#learn" }, { k: "ny", t: "10:00", d: "2026-12-05", title: "New Year's Eve pack is open", url: "#season-new-year-2027" }] });
+  const calls = []; const T = { ...E, FETCH: async (u, o) => { calls.push([u, o.headers.Authorization]); return new Response("", { status: 201 }); } };
+  const at = (iso) => Date.parse(iso);
+  eq(await tick(T, at("2026-12-05T06:30:00Z")), 0, "08:30 local: not yet");
+  eq(await tick(T, at("2026-12-05T07:05:00Z")), 1, "09:05 local: card"); ok(/^vapid t=.+\..+\..+, k=/.test(calls[0][1]), "vapid header");
+  eq((await api("POST", "/push/msg", { endpoint: ep })).j.msg.title, "Card of the day", "message"); eq((await api("POST", "/push/msg", { endpoint: ep })).j.msg, null, "taken once");
+  eq(await tick(T, at("2026-12-05T07:20:00Z")), 0, "not twice a day");
+  eq(await tick(T, at("2026-12-05T08:10:00Z")), 1, "the pack day"); eq((await api("POST", "/push/msg", { endpoint: ep })).j.msg.url, "#season-new-year-2027", "pack url");
+  eq(await tick(T, at("2026-12-06T08:10:00Z")), 0, "pack only on its day... card window passed");
+  const G = { ...E, FETCH: async () => new Response("", { status: 410 }) }; await tick(G, at("2026-12-07T07:05:00Z"));
+  eq((await api("POST", "/push/msg", { endpoint: ep })).j.msg, null, "removed");
 });
 await test("delete account removes data and owned kitchens; sign out", async () => {
   eq((await api("DELETE", "/me", null, chef.token)).j.ok, true, "delete");

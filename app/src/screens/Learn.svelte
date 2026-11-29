@@ -74,6 +74,7 @@
         <a class="gm card press" href="#blitz"><span class="gi"><b class="num">60</b><small>sec</small></span><span><b>Blitz</b><small>{G().blitz ? "Best: " + G().blitz + " right" : "As many right answers as you can"}</small></span></a>
       </div>
       <a class="bdg card press" href="#badges"><span class="bl">{#each bg.slice(-5) as b}<i class="bm">{b.mark}</i>{:else}<i class="bm off">★</i>{/each}</span><span><b>Badges</b><small>{bg.length} of {BADGES.length}</small></span><Icon name="fwd" size={16} /></a>
+      <a class="bdg card press" href="#leaders"><span class="bl"><i class="bm">1</i></span><span><b>Leaderboard</b><small>Your kitchen and everyone · this week</small></span><Icon name="fwd" size={16} /></a>
     </section>
 
     {#if nMiss}

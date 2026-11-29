@@ -1,7 +1,8 @@
-// Chefsheet API v2 (Cloudflare Worker + D1). One file: paste it into the worker editor and Deploy.
+// Chefsheet API v3 (Cloudflare Worker + D1). One file: paste it into the worker editor and Deploy.
 // Bindings: D1 database "chefsheet" as DB.
 // Variables (Settings > Variables and Secrets): GOOGLE_CLIENT_ID (text), ADMIN_EMAILS (text, comma separated),
 // ANTHROPIC_API_KEY (secret, only for photo import). Nothing secret lives in this file.
+// Triggers > Cron Triggers: "*/15 * * * *" for reminders (web push). The push key is made by the server itself.
 //
 // Accounts are optional: the app works without them. Signing in with Google gives a cloud copy,
 // shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
@@ -9,7 +10,7 @@
 
 const ORIGINS = ["https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const LIMITS = { sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300 };
+const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300 };
 const SESSION_DAYS = 180;
 
 /* ---------- small helpers ---------- */
@@ -75,6 +76,14 @@ CREATE INDEX IF NOT EXISTS community_at ON community(status, at);
 CREATE TABLE IF NOT EXISTS reports (cid TEXT NOT NULL, uid TEXT NOT NULL, PRIMARY KEY (cid, uid));
 CREATE TABLE IF NOT EXISTS stats (day TEXT NOT NULL, ev TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, ev, v));
 CREATE TABLE IF NOT EXISTS usage (device TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (device, day));
+CREATE TABLE IF NOT EXISTS profiles (uid TEXT PRIMARY KEY, nick TEXT NOT NULL DEFAULT '', pub INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS scores (uid TEXT NOT NULL, week TEXT NOT NULL, xp INTEGER NOT NULL, rank INTEGER NOT NULL, ws INTEGER NOT NULL, wn INTEGER NOT NULL, blitz INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (uid, week));
+CREATE TABLE IF NOT EXISTS shares (id TEXT PRIMARY KEY, uid TEXT NOT NULL DEFAULT '', name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, views INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS fixes (id TEXT PRIMARY KEY, rid TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL, v TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'new');
+CREATE TABLE IF NOT EXISTS syncmeta (uid TEXT PRIMARY KEY, device TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS korder (kid TEXT PRIMARY KEY, data TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS pushsubs (id TEXT PRIMARY KEY, endpoint TEXT UNIQUE NOT NULL, tz INTEGER NOT NULL, rem TEXT NOT NULL, sent TEXT NOT NULL DEFAULT '{}', msg TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS errs (day TEXT NOT NULL, v TEXT NOT NULL, msg TEXT NOT NULL, src TEXT NOT NULL, route TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, v, msg, src, route));`;
 let READY = false;
 async function ready(env) { if (READY) return; for (const s of SCHEMA.split(";").map((x) => x.trim()).filter(Boolean)) await env.DB.prepare(s).run(); READY = true; }
@@ -82,6 +91,50 @@ const one = (env, sql, ...a) => env.DB.prepare(sql).bind(...a).first();
 const all = async (env, sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [];
 const run = (env, sql, ...a) => env.DB.prepare(sql).bind(...a).run();
 async function bump(env, key, max) { const r = await one(env, "INSERT INTO usage(device, day, n) VALUES (?1, ?2, 1) ON CONFLICT(device, day) DO UPDATE SET n = n + 1 RETURNING n", key, day()); if (r.n > max) fail(429, "limit"); return r.n; }
+
+const ipKey = async (req, k) => k + ":" + (await sha(req.headers.get("CF-Connecting-IP") || "local")).slice(0, 16);
+const b64e = (a) => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+/* ---------- web push (VAPID, empty message: the app asks the server what to show) ---------- */
+const PUSH_HOSTS = /(^|\.)(fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com|push\.apple\.com)$/;
+function pushEndpoint(e) {
+  let x; try { x = new URL(String(e || "")); } catch { fail(400, "endpoint"); }
+  if (x.protocol !== "https:" || !PUSH_HOSTS.test(x.hostname) || x.href.length > 800) fail(400, "endpoint"); return x.href;
+}
+async function vapid(env) {
+  let r = await one(env, "SELECT v FROM kv WHERE k = 'vapid'");
+  if (!r) { // made once by the server itself, so there is no key to copy around
+    const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const v = { priv: await crypto.subtle.exportKey("jwk", kp.privateKey), pub: b64e(await crypto.subtle.exportKey("raw", kp.publicKey)) };
+    await run(env, "INSERT OR IGNORE INTO kv(k, v) VALUES ('vapid', ?1)", JSON.stringify(v)); r = await one(env, "SELECT v FROM kv WHERE k = 'vapid'");
+  }
+  return JSON.parse(r.v);
+}
+async function sendPush(env, endpoint) {
+  const v = await vapid(env), enc = (o) => b64e(new TextEncoder().encode(JSON.stringify(o)));
+  const h = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud: new URL(endpoint).origin, exp: Math.floor(now() / 1000) + 12 * 3600, sub: "https://plamenn000234.github.io/v3/" });
+  const key = await crypto.subtle.importKey("jwk", v.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(h));
+  return (env.FETCH || fetch)(endpoint, { method: "POST", headers: { TTL: "3600", Urgency: "normal", Authorization: `vapid t=${h}.${b64e(sig)}, k=${v.pub}`, "Content-Length": "0" } });
+}
+/** Every 15 minutes (Cron Trigger): wakes the devices whose reminder time has come, once a day per reminder. */
+export async function tick(env, t = now()) {
+  await ready(env); let sent = 0;
+  for (const s of await all(env, "SELECT id, endpoint, tz, rem, sent FROM pushsubs")) {
+    const local = t - s.tz * 60e3, ld = day(local), d = new Date(local), lm = d.getUTCHours() * 60 + d.getUTCMinutes();
+    const done = JSON.parse(s.sent || "{}"); let msg = null;
+    for (const r of JSON.parse(s.rem)) {
+      const [hh, mm] = r.t.split(":").map(Number), tm = hh * 60 + mm;
+      if ((r.d && r.d !== ld) || lm < tm || lm - tm >= 60 || done[r.k] === ld) continue;
+      done[r.k] = ld; msg = { title: r.title, body: r.body, url: r.url };
+    }
+    if (!msg) continue;
+    for (const k of Object.keys(done)) if (done[k] < day(t - 3 * 864e5)) delete done[k];
+    await run(env, "UPDATE pushsubs SET sent = ?1, msg = ?2 WHERE id = ?3", JSON.stringify(done), JSON.stringify(msg), s.id);
+    try { const r = await sendPush(env, s.endpoint); if (r.status === 404 || r.status === 410) await run(env, "DELETE FROM pushsubs WHERE id = ?1", s.id); else sent++; } catch {}
+  }
+  return sent;
+}
 
 /* ---------- who is calling ---------- */
 async function auth(req, env, need = true) {
@@ -105,7 +158,7 @@ async function route(req, env, url) {
   const p = url.pathname.replace(/\/+$/, "") || "/", m = req.method, seg = p.split("/").filter(Boolean);
   const body = async () => { if (m === "GET" || m === "DELETE") return {}; try { return (await req.json()) || {}; } catch { fail(400, "bad_json"); } };
 
-  if (p === "/") return { ok: true, service: "chefsheet-api", v: 2, google: env.GOOGLE_CLIENT_ID || "" };
+  if (p === "/") return { ok: true, service: "chefsheet-api", v: 3, google: env.GOOGLE_CLIENT_ID || "" };
 
   /* anonymous usage counts: event names only, no ids */
   if (p === "/ev" && m === "POST") {
@@ -168,30 +221,102 @@ async function route(req, env, url) {
     return { recipe: { id: c.id, author: c.author, name: c.name, at: c.at, mine: c.uid === u?.id, data: JSON.parse(c.data) } };
   }
 
+
+  /* public leaderboard: only players who chose a nickname and turned it on */
+  if (p === "/leaders" && m === "GET") {
+    const w = str(url.searchParams.get("week"), 8); if (!/^\d{4}-W\d\d$/.test(w)) fail(400, "week");
+    const week = await all(env, "SELECT p.nick, s.ws, s.wn, s.rank FROM scores s JOIN profiles p ON p.uid = s.uid WHERE s.week = ?1 AND p.pub = 1 AND p.nick != '' AND s.wn > 0 ORDER BY s.ws DESC, s.at ASC LIMIT 50", w);
+    const xp = await all(env, "SELECT p.nick, s.xp, s.rank FROM profiles p JOIN scores s ON s.uid = p.uid AND s.at = (SELECT MAX(at) FROM scores WHERE uid = p.uid) WHERE p.pub = 1 AND p.nick != '' ORDER BY s.xp DESC LIMIT 50");
+    let me = null;
+    if (u) {
+      const s = await one(env, "SELECT ws, wn, at FROM scores WHERE uid = ?1 AND week = ?2", u.id, w);
+      if (s && s.wn > 0) { const b = await one(env, "SELECT COUNT(*) AS n FROM scores s JOIN profiles p ON p.uid = s.uid WHERE s.week = ?1 AND p.pub = 1 AND p.nick != '' AND (s.ws > ?2 OR (s.ws = ?2 AND s.at < ?3))", w, s.ws, s.at); me = { ws: s.ws, wn: s.wn, place: b.n + 1 }; }
+    }
+    return { week, xp, me };
+  }
+
+  /* a tech card shared by a private link (not listed anywhere) */
+  if (p === "/share" && m === "POST") {
+    const raw = await req.text(); if (raw.length > LIMITS.recipe) fail(413, "too_big");
+    let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
+    const d = b?.data, name = str(d?.name, 120); if (!name || !Array.isArray(d.ing) || !d.ing.length) fail(400, "not_recipe");
+    await bump(env, await ipKey(req, "share"), LIMITS.shares);
+    const id = rid(8); await run(env, "INSERT INTO shares(id, uid, name, data, at) VALUES (?1, ?2, ?3, ?4, ?5)", id, u?.id || "", name, JSON.stringify(d), now());
+    return { id };
+  }
+  if (seg[0] === "share" && seg[1] && m === "GET") {
+    const s = await one(env, "SELECT name, data, at FROM shares WHERE id = ?1", seg[1]); if (!s) fail(404, "not_found");
+    await run(env, "UPDATE shares SET views = views + 1 WHERE id = ?1", seg[1]);
+    return { recipe: { name: s.name, at: s.at, data: JSON.parse(s.data) } };
+  }
+
+  /* "Report a mistake" in a recipe: no account needed */
+  if (p === "/fix" && m === "POST") {
+    const b = await body(), rid_ = str(b.rid, 40), text = str(b.text, 500), kind = ["qty", "step", "allergen", "name", "other"].includes(b.kind) ? b.kind : "other";
+    if (!rid_ || !text) fail(400, "empty");
+    await bump(env, await ipKey(req, "fix"), LIMITS.fixes);
+    await run(env, "INSERT INTO fixes(id, rid, name, kind, text, v, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)", rid(10), rid_, str(b.name, 120), kind, text, str(b.v, 20), now());
+    return { ok: true };
+  }
+
+  /* reminders by web push: the device says when, the server only wakes it */
+  if (p === "/push/key" && m === "GET") return { key: (await vapid(env)).pub };
+  if (p === "/push" && (m === "POST" || m === "DELETE")) {
+    const b = await body(), ep = pushEndpoint(b.endpoint);
+    if (m === "DELETE") { await run(env, "DELETE FROM pushsubs WHERE endpoint = ?1", ep); return { ok: true }; }
+    const tz = Math.max(-840, Math.min(840, Math.round(Number(b.tz) || 0)));
+    const rem = (Array.isArray(b.rem) ? b.rem : []).slice(0, LIMITS.reminders).map((r) => ({ k: str(r?.k, 40), t: /^\d\d:\d\d$/.test(r?.t) ? r.t : "", d: /^\d{4}-\d\d-\d\d$/.test(r?.d) ? r.d : "", title: str(r?.title, 80), body: str(r?.body, 160), url: str(r?.url, 80).replace(/[^#a-z0-9?=&-]/gi, "") })).filter((r) => r.k && r.t && r.title);
+    if (!rem.length) { await run(env, "DELETE FROM pushsubs WHERE endpoint = ?1", ep); return { ok: true, n: 0 }; }
+    await run(env, "INSERT INTO pushsubs(id, endpoint, tz, rem, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(endpoint) DO UPDATE SET tz = ?3, rem = ?4, at = ?5", rid(), ep, tz, JSON.stringify(rem), now());
+    return { ok: true, n: rem.length };
+  }
+  if (p === "/push/msg" && m === "POST") {
+    const b = await body(), ep = pushEndpoint(b.endpoint), s = await one(env, "SELECT msg FROM pushsubs WHERE endpoint = ?1", ep);
+    if (s?.msg) await run(env, "UPDATE pushsubs SET msg = '' WHERE endpoint = ?1", ep);
+    return { msg: s?.msg ? JSON.parse(s.msg) : null };
+  }
+
   /* everything below needs an account */
   if (!u) fail(401, "sign_in");
 
   if (p === "/me" && m === "GET") {
     const ks = await all(env, "SELECT k.id, k.name, m.role FROM members m JOIN kitchens k ON k.id = m.kid WHERE m.uid = ?1 ORDER BY k.name", u.id);
     const s = await one(env, "SELECT at, size FROM sync WHERE uid = ?1", u.id);
-    return { user: u, kitchens: ks, sync: s || null, admin: isAdmin(u, env) };
+    const pr = await one(env, "SELECT nick, pub FROM profiles WHERE uid = ?1", u.id);
+    return { user: u, kitchens: ks, sync: s || null, admin: isAdmin(u, env), profile: { nick: pr?.nick || "", pub: !!pr?.pub } };
   }
   if (p === "/me" && m === "PATCH") { const b = await body(), n = str(b.name, 60); if (n) await run(env, "UPDATE users SET name = ?1 WHERE id = ?2", n, u.id); return { ok: true, name: n || u.name }; }
+  if (p === "/me/profile" && m === "PATCH") {
+    const b = await body(), nick = str(b.nick, 24).replace(/[^\p{L}\p{N} ._-]/gu, "").trim();
+    if (b.pub && nick.length < 2) fail(400, "nick");
+    await run(env, "INSERT INTO profiles(uid, nick, pub) VALUES (?1, ?2, ?3) ON CONFLICT(uid) DO UPDATE SET nick = ?2, pub = ?3", u.id, nick, b.pub ? 1 : 0);
+    return { ok: true, nick, pub: !!b.pub };
+  }
+  if (p === "/scores" && m === "POST") {
+    const b = await body(), w = str(b.week, 8); if (!/^\d{4}-W\d\d$/.test(w)) fail(400, "week");
+    const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+    const wn = n(b.wn, 10), ws = Math.min(n(b.ws, 10), wn), xp = n(b.xp, 100000), rk = n(b.rank, 10), bl = n(b.blitz, 200);
+    await run(env, "INSERT INTO scores(uid, week, xp, rank, ws, wn, blitz, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT(uid, week) DO UPDATE SET xp = ?3, rank = ?4, blitz = MAX(blitz, ?7), ws = CASE WHEN ?5 > ws THEN ?5 ELSE ws END, wn = CASE WHEN ?5 > ws THEN ?6 ELSE MAX(wn, ?6) END, at = CASE WHEN ?5 > ws THEN ?8 ELSE at END", u.id, w, xp, rk, ws, wn, bl, now());
+    return { ok: true };
+  }
   if (p === "/me" && m === "DELETE") {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
-    for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
+    for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
-    for (const t of ["sessions", "sync", "members", "certs", "community", "reports"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const t of ["sessions", "sync", "syncmeta", "members", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 
   /* cloud copy: the whole on-device backup, last write wins */
+  if (p === "/sync" && m === "GET" && url.searchParams.get("meta")) { const s = await one(env, "SELECT device, at FROM syncmeta WHERE uid = ?1", u.id), o = await one(env, "SELECT at FROM sync WHERE uid = ?1", u.id); return { at: o?.at || 0, device: s?.device || "" }; }
   if (p === "/sync" && m === "GET") { const s = await one(env, "SELECT data, at FROM sync WHERE uid = ?1", u.id); return s ? { at: s.at, data: JSON.parse(s.data) } : { at: 0, data: null }; }
   if (p === "/sync" && m === "PUT") {
     const raw = await req.text(); if (raw.length > LIMITS.sync) fail(413, "too_big");
     let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
     if (!b?.data || b.data.app !== "chefsheet") fail(400, "not_backup");
+    if (b.base != null) { const cur = await one(env, "SELECT at FROM sync WHERE uid = ?1", u.id); if ((cur?.at || 0) !== Number(b.base)) fail(409, "changed"); }
     const at = now(), data = JSON.stringify(b.data);
+    await run(env, "INSERT INTO syncmeta(uid, device, at) VALUES (?1, ?2, ?3) ON CONFLICT(uid) DO UPDATE SET device = ?2, at = ?3", u.id, str(b.device, 40), at);
     await run(env, "INSERT INTO sync(uid, data, at, size) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(uid) DO UPDATE SET data = ?2, at = ?3, size = ?4", u.id, data, at, data.length);
     return { at };
   }
@@ -228,7 +353,7 @@ async function route(req, env, url) {
     }
     if (!sub && m === "DELETE") {
       if (role !== "owner") fail(403, "role");
-      for (const t of ["members", "board", "krecipes"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, kid);
+      for (const t of ["members", "board", "krecipes", "korder"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, kid);
       await run(env, "DELETE FROM kitchens WHERE id = ?1", kid); return { ok: true };
     }
     if (seg[2] === "members" && seg[3]) {
@@ -272,6 +397,20 @@ async function route(req, env, url) {
         }
         await touch(env, kid); return { ok: true };
       }
+    }
+    /* the kitchen's leaderboard: XP and this week's challenge of every member */
+    if (seg[2] === "scores" && m === "GET") {
+      const w = str(url.searchParams.get("week"), 8);
+      return { list: await all(env, `SELECT m.uid, u.name, m.role, (SELECT xp FROM scores WHERE uid = m.uid ORDER BY at DESC LIMIT 1) AS xp, (SELECT rank FROM scores WHERE uid = m.uid ORDER BY at DESC LIMIT 1) AS rank, s.ws, s.wn, s.blitz
+        FROM members m JOIN users u ON u.id = m.uid LEFT JOIN scores s ON s.uid = m.uid AND s.week = ?2 WHERE m.kid = ?1 ORDER BY COALESCE(s.ws, -1) DESC, xp DESC`, kid, w) };
+    }
+    /* the order the chef shares with the brigade (read only for cooks) */
+    if (seg[2] === "order") {
+      if (m === "GET") { const o = await one(env, "SELECT data, by, at FROM korder WHERE kid = ?1", kid); return o ? { order: JSON.parse(o.data), by: o.by, at: o.at } : { order: null }; }
+      if (role === "cook") fail(403, "role");
+      if (m === "PUT") { const raw = await req.text(); if (raw.length > 200_000) fail(413, "too_big"); let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); } if (!Array.isArray(b?.data?.lines)) fail(400, "not_order");
+        await run(env, "INSERT INTO korder(kid, data, by, at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kid) DO UPDATE SET data = ?2, by = ?3, at = ?4", kid, JSON.stringify(b.data), u.name, now()); await touch(env, kid); return { ok: true }; }
+      if (m === "DELETE") { await run(env, "DELETE FROM korder WHERE kid = ?1", kid); await touch(env, kid); return { ok: true }; }
     }
     /* the kitchen's shared recipes (own recipes in the app format) */
     if (seg[2] === "recipes") {
@@ -324,6 +463,9 @@ async function route(req, env, url) {
     const c = await one(env, "SELECT uid FROM community WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
     if (c.uid !== u.id && !isAdmin(u, env)) fail(403, "role"); await run(env, "DELETE FROM community WHERE id = ?1", seg[1]); return { ok: true };
   }
+  if (seg[0] === "share" && seg[1] && m === "DELETE") { const x = await one(env, "SELECT uid FROM shares WHERE id = ?1", seg[1]); if (!x) fail(404, "not_found"); if (x.uid !== u.id && !isAdmin(u, env)) fail(403, "role"); await run(env, "DELETE FROM shares WHERE id = ?1", seg[1]); return { ok: true }; }
+  if (p === "/admin/fixes" && m === "GET") { if (!isAdmin(u, env)) fail(403, "admin"); const st = url.searchParams.get("status") || "new"; return { list: await all(env, "SELECT id, rid, name, kind, text, v, at, status FROM fixes WHERE status = ?1 ORDER BY at DESC LIMIT 200", st) }; }
+  if (seg[0] === "admin" && seg[1] === "fixes" && seg[2] && m === "PATCH") { if (!isAdmin(u, env)) fail(403, "admin"); const b = await body(); if (!["new", "done", "no"].includes(b.status)) fail(400, "status"); await run(env, "UPDATE fixes SET status = ?1 WHERE id = ?2", b.status, seg[2]); return { ok: true }; }
   if (p === "/admin/community" && m === "GET") { if (!isAdmin(u, env)) fail(403, "admin"); return { list: await all(env, "SELECT id, author, name, status, reports, at FROM community WHERE status != 'public' OR reports > 0 ORDER BY at DESC LIMIT 100") }; }
   if (seg[0] === "admin" && seg[1] === "community" && seg[2] && m === "PATCH") {
     if (!isAdmin(u, env)) fail(403, "admin"); const b = await body(); if (!["public", "hidden"].includes(b.status)) fail(400, "status");
@@ -343,6 +485,21 @@ async function certPage(id, env) {
 h1{font-size:28px;margin:6px 0}h2{font-size:20px;margin:6px 0 12px;color:#c2410c}.ok{color:#1f7a3a;font-weight:700}.no{color:#c92a2a;font-weight:700}small{color:#6a727c}
 @media(prefers-color-scheme:dark){body{background:#111315;color:#eef0f2}main{background:#1b1e21}}</style></head>
 <body><main>${body}<p><small>Chefsheet · certificate ${esc(id)}</small></p></main></body></html>`, { status: c ? 200 : 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+}
+
+/* ---------- a shared tech card, readable in any browser; "Open in Chefsheet" saves it ---------- */
+async function sharePage(id, env) {
+  const s = await one(env, "SELECT name, data FROM shares WHERE id = ?1", id), d = s ? JSON.parse(s.data) : null;
+  const ing = d ? d.ing.map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])} ${esc(x[2] || "g")}</td></tr>`).join("") : "";
+  const steps = d && Array.isArray(d.steps) ? d.steps.map((x) => `<li>${esc(x)}</li>`).join("") : "";
+  const body = d ? `<p class="k">Tech card · ${esc(d.N || 1)} portions</p><h1>${esc(s.name)}</h1><table>${ing}</table>${steps ? `<ol>${steps}</ol>` : ""}<a class="b" href="https://plamenn000234.github.io/v3/#shared-${esc(id)}">Open in Chefsheet</a>`
+    : `<h1>Not found</h1><p>This tech card was removed or the link is wrong.</p>`;
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s?.name || "Chefsheet")} · Chefsheet</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f3f4f6;color:#14171b}main{max-width:560px;margin:32px auto;padding:28px 22px;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:26px;margin:4px 0 14px}.k{color:#c2410c;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0}table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #e5e7eb}td+td{text-align:right;white-space:nowrap}
+ol{padding-left:20px}.b{display:block;margin-top:22px;text-align:center;background:#c2410c;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px}
+@media(prefers-color-scheme:dark){body{background:#111315;color:#eef0f2}main{background:#1b1e21}td{border-color:#2a2e33}}</style></head><body><main>${body}</main></body></html>`,
+    { status: d ? 200 : 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
 }
 
 /* ---------- photo import (needs ANTHROPIC_API_KEY; kept from v1) ---------- */
@@ -372,6 +529,7 @@ async function photoImport(req, env) {
 }
 
 export default {
+  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); },
   async fetch(req, env) {
     const h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
@@ -379,6 +537,7 @@ export default {
     try {
       await ready(env);
       if (url.pathname.startsWith("/c/") && req.method === "GET") return certPage(url.pathname.slice(3), env);
+      if (url.pathname.startsWith("/s/") && req.method === "GET") return sharePage(url.pathname.slice(3), env);
       const out = url.pathname === "/import" && req.method === "POST" ? await photoImport(req, env) : await route(req, env, url);
       return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...h } });
     } catch (e) {
