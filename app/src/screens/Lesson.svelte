@@ -91,6 +91,7 @@
   .art :global(.cg) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .art :global(.ci) { background: #fff; border-radius: 14px; padding: 8px; text-align: center; min-width: 0; }
   .art :global(.ci .pic) { height: 84px; display: flex; align-items: flex-end; justify-content: center; }
+  .art :global(.ci .pic img) { max-width: 100%; max-height: 84px; object-fit: contain; }
   .art :global(.ci b) { display: block; font-size: 14px; margin-top: 4px; }
   .art :global(.ci span) { font-size: 11px; color: #C2410C; font-weight: 700; }
   .art :global(.ci small) { display: block; font-size: 11px; color: #5E646C; }
