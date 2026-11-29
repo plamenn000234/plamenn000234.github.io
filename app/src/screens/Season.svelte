@@ -42,7 +42,7 @@
     {/each}
     {#if s.menu}<section class="sec"><div class="sec-h"><h2>Gala menu</h2><span class="note">{s.menu.lines.length} courses</span></div>
       <div class="card menu">
-        <ol>{#each s.menu.lines as [c, rid]}{@const r = byId.get(rid)}{#if r}<li><small>{c}</small><a href="#r-{r.id}"><b>{generic(r.t) && r.s ? r.s : r.t}</b>{#if r.s && !generic(r.t)}<span>{r.s}</span>{/if}</a></li>{/if}{/each}</ol>
+        <ol>{#each s.menu.lines as [c, rid]}{@const r = byId.get(rid)}{#if r}<li><small>{c}</small><a href="#r-{r.id}"><b>{generic(r.t) && r.s ? r.s.replace(/^\d+ [A-Za-z-]+ · /, "") : r.t}</b>{#if r.s && !generic(r.t)}<span>{r.s}</span>{/if}</a></li>{/if}{/each}</ol>
         <div class="ma"><Button kind="pri" icon="plus" onclick={() => useMenu(s)}>{arm ? "Tap again to replace the order" : "Use as my order"}</Button><span class="note">Then set the guests: grams and the shopping list follow.</span></div>
       </div></section>{/if}
     {#if s.plan?.length}<section class="sec"><div class="sec-h"><h2>Prep timeline</h2></div>
