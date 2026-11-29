@@ -13,6 +13,8 @@
   import { tour } from "../core/tour.svelte";
   import { NEWS } from "../core/news.svelte";
   import { H } from "../core/haccp.svelte";
+  import { seasonsOn, setSeasonsOn } from "../core/seasons";
+  let seaOn = $state(seasonsOn());
   import { S } from "../core/stock.svelte";
   import { cloud } from "../core/cloud.svelte";
   let showNews = $state(false);
@@ -60,6 +62,8 @@
       <span><b>Food safety logs (HACCP)</b><small>Fridge and freezer temperatures, cooling, deliveries, a monthly PDF. Shows in Kitchen.</small></span></label>
     <label class="sw"><input type="checkbox" checked={S.v.on} onchange={(e) => { S.v.on = (e.target as HTMLInputElement).checked; S.save(); toast.show(S.v.on ? "Stock is in Kitchen now" : "Stock hidden. Records are kept"); }} />
       <span><b>Stock and write-offs</b><small>What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen.</small></span></label>
+    <label class="sw"><input type="checkbox" bind:checked={seaOn} onchange={() => { setSeasonsOn(seaOn); toast.show(seaOn ? "Holiday packs are on" : "Holiday packs hidden"); }} />
+      <span><b>Holiday packs</b><small>Before Christmas, New Year, Easter and other big holidays: festive tech cards on Today and in Recipes.</small></span></label>
   </section>
 
   <section class="card pad st">

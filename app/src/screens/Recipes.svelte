@@ -12,6 +12,8 @@
   import { router } from "../core/router.svelte";
   import { saveOffline } from "../core/offline";
   import { pantry, avoid } from "../core/have.svelte";
+  import { activeSeasons } from "../core/seasons";
+  const seas = activeSeasons();
   let q = $state(router.route.q.get("q") || "");
   let diet = $state(0), sort = $state(0), free = $state(new Set<number>()), low = $state(false), showF = $state(false), shown = $state(40);
   const arg = $derived(router.route.arg);
@@ -70,6 +72,7 @@
     <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>Filters{nFilters ? " · " + nFilters : ""}</Button>
   </div>
   <div class="chips">
+    {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{s.name}</a>{/each}
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />Favourites {favs.v.length || ""}</a>
     <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>My recipes {folderCount[mineFolder()] || ""}</a>
     <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />What can I cook?</a>
@@ -158,6 +161,7 @@
   .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: transform .15s var(--ease); }
   .chip:active { transform: scale(.95); }
   .chip.on { background: var(--pri); color: var(--pri-ink); }
+  .chip.sea { background: #1B1512; color: #FFC58F; font-weight: 600; }
   .filters { display: grid; gap: 14px; margin-top: 10px; }
   .filters .eyebrow { margin-bottom: 6px; }
   .algs { display: flex; flex-wrap: wrap; gap: 6px; }

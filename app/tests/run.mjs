@@ -297,6 +297,29 @@ await test("what can I cook: any chicken + cream finds recipes", async () => {
   if (SHOTS) await p.screenshot({ path: SHOTS + "/have.png" });
 });
 
+await test("holiday pack: card on Today in the window, pack page, hide, Settings switch", async () => {
+  // a fixed date inside the Christmas 2026 window
+  const p = await page({ init: () => { const T = new Date("2026-12-10T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; } });
+  await p.goto(BASE); await ready(p); await p.waitForSelector(".sea");
+  assert(/days to 24\.12/.test(await p.locator(".sea").innerText()), "no countdown");
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/season-today.png" });
+  await p.click(".sea .go"); await p.waitForSelector(".page h1:has-text('Christmas 2026')");
+  const n = await p.locator("a.row").count(); assert(n >= 50, "only " + n + " recipes");
+  await noHScroll(p); if (SHOTS) await p.screenshot({ path: SHOTS + "/season-pack.png" });
+  await p.goto(BASE + "#recipes"); await ready(p); await p.waitForSelector(".chip.sea");
+  await p.goto(BASE); await ready(p); await p.click(".sea .hide"); await p.waitForSelector(".sea", { state: "detached" });
+  await p.reload(); await ready(p); await p.waitForTimeout(300); assert(!(await p.locator(".sea").count()), "hidden pack came back");
+  await p.goto(BASE + "#settings"); await ready(p); await p.click("text=Holiday packs");
+  await p.goto(BASE + "#recipes"); await ready(p); await p.waitForTimeout(300); assert(!(await p.locator(".chip.sea").count()), "chip shown with packs off");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("holiday pack: outside the window nothing shows, but the link works", async () => {
+  const p = await page({ init: () => { const T = new Date("2027-01-20T10:00:00").getTime(); const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; } });
+  await p.goto(BASE); await ready(p); await p.waitForTimeout(300); assert(!(await p.locator(".sea").count()), "pack shown out of season");
+  await p.goto(BASE + "#season-christmas-2026"); await ready(p); await p.waitForSelector("a.row");
+});
+
 await test("welcome tour on the first start, then never again", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p);
   await p.waitForSelector(".tour"); if (SHOTS) await p.screenshot({ path: SHOTS + "/tour.png" });
@@ -555,7 +578,7 @@ await test("recipes by dish: soups, then fish, then a cuisine; old Bulgarian lin
 
 await test("simple screens: 4 recipe actions, the rest under More; allergens up top; 3 news items at most", async () => {
   const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
-  assert(await p.locator(".chips .chip").count() <= 4, "too many chips on Recipes");
+  assert(await p.locator(".chips .chip:not(.sea)").count() <= 4, "too many chips on Recipes");
   await p.fill("input[aria-label='Search recipes']", "baba ganoush"); await p.waitForSelector("a.row"); await p.click("a.row >> nth=0"); await p.waitForSelector(".ing li");
   assert(await p.locator(".acts > *").count() === 4, "recipe actions " + await p.locator(".acts > *").count());
   await p.waitForSelector(".pass .alg:has-text('Sesame')");
