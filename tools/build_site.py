@@ -104,6 +104,23 @@ L = {  # interface words of the site in its three languages; tech cards themselv
                foot="Kostenlose Rezept- und Küchen-App für Profiköche. Ohne Werbung, funktioniert offline. Allergen- und Nährwertangaben werden aus den Zutaten berechnet und sind Schätzwerte; bitte immer die Produktetiketten prüfen."),
 }
 PFX = {"en": "", "es": "/es", "de": "/de"}
+RW = {  # tech card page words
+    "en": dict(tc="Tech cards", portions="portions", per_portion="per portion", ing="Ingredients", method="Method", storage="Storage and service", allergens="Allergens", none="none of the 14 declared allergens.",
+               nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
+               scale="All grams follow. In the app: order lists, cost, cook mode with timers.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
+               cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
+               title="{t} — tech card for {N} portions | Chefsheet", desc="Professional tech card: {t}{s}. {y}. Ingredients in grams, method, allergens{a}{k}. Scale it to your portions.",
+               c_title="{f}: {n} professional tech cards | Chefsheet", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
+               c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
+    "es": dict(tc="Fichas técnicas", portions="raciones", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
+               nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
+               scale="Todos los gramos se ajustan. En la app: listas de pedido, escandallo, modo cocina con temporizadores.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
+               cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
+               title="{t}: ficha técnica para {N} raciones | Chefsheet", desc="Ficha técnica profesional: {t}{s}. {y}. Ingredientes en gramos, elaboración, alérgenos{a}{k}. Escálala a tus raciones.",
+               c_title="{f}: {n} fichas técnicas profesionales | Chefsheet", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
+               c_lead="{n} fichas técnicas en gramos con rendimientos, alérgenos y nutrición.",
+               alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Moluscos", "Altramuces", "Sulfitos"]),
+}
 
 
 def page(path, title, desc, body, ld=None, lang="en", alts=None):
@@ -117,7 +134,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/feature.png">
 <meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
-<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Chefsheet</a><nav class="m"><a href="/recipes/">{t["cards"]}</a><a class="hide" href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
+<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Chefsheet</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a class="hide" href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
     foot = f"""</main><footer><div class="w"><p><a href="{px}/">Chefsheet</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
@@ -129,7 +146,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None):
 
 def get_app_buttons(id_=None, lang="en"):
     t = L[lang]
-    open_ = f'<a class="btn p" href="{APP}{"#r-" + id_ if id_ else ""}">{"Open in the free app" if id_ else t["open"]}</a>'
+    open_ = f'<a class="btn p" href="{APP}{"#r-" + id_ if id_ else ""}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if id_ else t["open"]}</a>'
     play = f'<a class="btn" href="{PLAY}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="btn" aria-disabled="true">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}</div>'
 
@@ -209,7 +226,7 @@ def main():
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
 
-    urls, by_folder, used = ["/", "/recipes/", "/services/"], {}, set()
+    urls, by_folder = ["/", "/recipes/", "/services/"], {}
     recipe_url = {}
     for a in rows:
         if folders[a[2]][0] in SKIP_FOLDERS or a[0] not in details: continue
@@ -218,85 +235,127 @@ def main():
         by_folder.setdefault(a[2], []).append(a)
         for x in a[9] or []: by_folder.setdefault(x, []).append(a)
 
-    # recipe pages
-    for a in rows:
-        if a[0] not in recipe_url: continue
+    # Spanish tech cards: tools/site-data/es/<collection>.json (text) + ing.json (ingredient names) + collections.json
+    esd = os.path.join(ROOT, "tools/site-data/es")
+    ES, ING, ESF = {}, {}, {}
+    if os.path.isdir(esd):
+        for f in sorted(os.listdir(esd)):
+            dd = json.load(open(os.path.join(esd, f), encoding="utf-8"))
+            if f == "ing.json": ING = dd
+            elif f == "collections.json": ESF = dd
+            else: ES.update({k: v for k, v in dd.items() if k in recipe_url})
+    es_url = {rid: f"/es/r/{slug(tx['n'].split(' · ')[0])}-{rid}/" for rid, tx in ES.items()}
+
+    def url_of(rid, lang): return es_url[rid] if lang == "es" else recipe_url[rid]
+    def fname_of(fi, lang): return ESF.get(folders[fi][1], folders[fi][0]) if lang == "es" else folders[fi][0]
+    def cpath(fi, lang): return ("/es" if lang == "es" else "") + f"/c/{folders[fi][1]}/"
+    def name_of(a, lang): return ES[a[0]]["n"] if lang == "es" else a[1]
+
+    def recipe_page(a, lang):
         rid, name, fi, sub, N, pg, pu, algs, kcal, also, lines, diet = a[:12]
+        R = RW[lang]; tx = ES.get(rid) if lang == "es" else None
         tg = a[12] if len(a) > 12 else [-1, -1, -1]
         d = details[rid]
-        parts = name.split(" · ")
+        parts = (tx["n"] if tx else name).split(" · ")
         t, s_ = parts[0], " · ".join(parts[1:])
-        fname, fslug = folders[fi]
+        fname = fname_of(fi, lang)
         N = N or 1
         course = COURSES[tg[0]] if tg and 0 <= tg[0] < len(COURSES) else ""
         cuisine = CUISINES[tg[2]] if tg and len(tg) > 2 and 0 <= tg[2] < len(CUISINES) else ""
-        alg_names = [ALG[x] for x in algs if x in ALG]
-        dietw = "Vegan" if diet == 2 else "Vegetarian" if diet == 1 else ""
+        alg_names = [R["alg"][x - 1] for x in algs if x in ALG]
+        dietw = R["vegan"] if diet == 2 else R["veg"] if diet == 1 else ""
         comps, ing_ld, steps_ld = [], [], []
-        for c in d.get("c", []):
+        for ci, c in enumerate(d.get("c", [])):
+            cname, csteps = (tx["c"][ci][0], tx["c"][ci][1]) if tx else (c[0], c[3])
             trs = []
             for x in c[2]:
                 y = re.match(r"^(cooked |total )?yield", x[0], re.I)
+                iname = (R["yield_"] if y and tx else ING.get(x[0], x[0])) if tx else x[0]
                 if isinstance(x[1], (int, float)):
                     amt = f'<td data-g="{x[1]}">{fmt_g(x[1])}</td>'
-                    if not y: ing_ld.append(f"{fmt_g(x[1])} {x[0]}")
+                    if not y: ing_ld.append(f"{fmt_g(x[1])} {iname}")
                 else:
-                    amt = f"<td>{e(x[1])}</td>"
-                    if not y: ing_ld.append(f"{x[1]} {x[0]}")
-                trs.append(f'<tr{" class=y" if y else ""}><td>{e(x[0])}</td>{amt}</tr>')
-            st = "".join(f"<li>{e(z)}</li>" for z in c[3])
-            steps_ld += [{"@type": "HowToStep", "text": (c[0] + ": " if c[0] and len(d["c"]) > 1 else "") + z} for z in c[3]]
-            hd = f"<h3>{e(comp_name(c[0]))}</h3>" if c[0] and len(d["c"]) > 1 else ""
+                    amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"
+                    if not y: ing_ld.append(f"{x[1]} {iname}")
+                trs.append(f'<tr{" class=y" if y else ""}><td>{e(iname)}</td>{amt}</tr>')
+            st = "".join(f"<li>{e(z)}</li>" for z in csteps)
+            many = cname and len(d["c"]) > 1
+            steps_ld += [{"@type": "HowToStep", "text": (cname + ": " if many else "") + z} for z in csteps]
+            hd = f"<h3>{e(comp_name(cname))}</h3>" if many else ""
             comps.append((hd + (f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>' if trs else ""), hd + (f'<ol class="steps">{st}</ol>' if st else "")))
         nu = d.get("nu") or {}
         nut = ""
         if nu.get("p"):
-            rows_ = f'<tr><td>Portion</td>{"".join(f"<td>{v}</td>" for v in nu["p"])}</tr>' + (f'<tr><td>100 g</td>{"".join(f"<td>{v}</td>" for v in nu["h"])}</tr>' if nu.get("h") else "")
-            nut = f'<h2>Nutrition</h2><table class="nut"><thead><tr><th>Per</th><th>Protein</th><th>Fat</th><th>Carbs</th><th>kcal</th></tr></thead><tbody>{rows_}</tbody></table>'
-        chips = [f'<a class="chip" href="/c/{fslug}/">{e(fname)}</a>', f'<span class="chip">{N} portions</span>']
-        if pg: chips.append(f'<span class="chip">{pg:g} {e(pu or "g")} per portion</span>')
+            rows_ = f'<tr><td>{R["portion"]}</td>{"".join(f"<td>{v}</td>" for v in nu["p"])}</tr>' + (f'<tr><td>100 g</td>{"".join(f"<td>{v}</td>" for v in nu["h"])}</tr>' if nu.get("h") else "")
+            nut = f'<h2>{R["nutr"]}</h2><table class="nut"><thead><tr>{"".join(f"<th>{h}</th>" for h in R["nut_h"])}</tr></thead><tbody>{rows_}</tbody></table>'
+        chips = [f'<a class="chip" href="{cpath(fi, lang)}">{e(fname)}</a>', f'<span class="chip">{N} {R["portions"]}</span>']
+        if pg: chips.append(f'<span class="chip">{pg:g} {e(pu or "g")} {R["per_portion"]}</span>')
         if kcal: chips.append(f'<span class="chip">{kcal} kcal</span>')
         if dietw: chips.append(f'<span class="chip a">{dietw}</span>')
-        alg_html = ("<p><b>Allergens:</b> " + e(", ".join(alg_names)) + "</p>") if alg_names else "<p><b>Allergens:</b> none of the 14 declared allergens.</p>"
-        if d.get("al"): alg_html += f'<p class="note">{e(d["al"])}</p>'
+        alg_html = (f"<p><b>{R['allergens']}:</b> " + e(", ".join(alg_names)) + "</p>") if alg_names else f"<p><b>{R['allergens']}:</b> {R['none']}</p>"
+        al, yl, stg = (tx.get("al"), tx.get("yl"), tx.get("st")) if tx else (d.get("al"), d.get("yl"), d.get("st"))
+        if al: alg_html += f'<p class="note">{e(al)}</p>'
         ing_col = "".join(x[0] for x in comps)
         step_col = "".join(x[1] for x in comps)
-        title = f"{t} — tech card for {N} portions | Chefsheet"
-        desc = f"Professional tech card: {t}{' (' + s_ + ')' if s_ else ''}. {d.get('yl') or str(N) + ' portions'}. Ingredients in grams, method, allergens{': ' + ', '.join(alg_names[:4]) if alg_names else ''}{', ' + str(kcal) + ' kcal per portion' if kcal else ''}. Scale it to your portions."
-        ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "recipeYield": f"{N} portions", "recipeIngredient": ing_ld[:80],
-              "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Chefsheet", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(fname, 'pot')}.webp"}
+        title = R["title"].format(t=t, N=N)
+        desc = R["desc"].format(t=t, s=(" (" + s_ + ")") if s_ else "", y=yl or f"{N} {R['portions']}", a=(": " + ", ".join(alg_names[:4])) if alg_names else "", k=(", " + str(kcal) + R["kcal"]) if kcal else "")
+        ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": f"{N} {R['portions']}", "recipeIngredient": ing_ld[:80],
+              "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Chefsheet", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
         if kcal: ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
         if course: ld["recipeCategory"] = course
         if cuisine: ld["recipeCuisine"] = cuisine
-        if dietw: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
-        related = [b for b in by_folder.get(fi, []) if b[0] != rid][:8]
-        rel = "".join(f'<li><a href="{recipe_url[b[0]]}">{e(b[1].split(" · ")[0])}<small>{b[4] or 1} portions{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in related)
-        body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/c/{fslug}/">{e(fname)}</a>{' › ' + e(sub) if sub else ''}</p>
+        if diet: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
+        pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
+        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{b[4] or 1} {R["portions"]}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool[:8])
+        cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
+        body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sub) if sub and lang == "en" else ''}</p>
 <h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>
-{f'<p class="note">{e(d["yl"])}</p>' if d.get("yl") else ''}
-<div class="scale"><label for="px"><b>Portions</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">All grams follow. In the app: order lists, cost, cook mode with timers.</span><button class="btn pr" type="button" onclick="print()">Print or save as PDF</button></div>
-<div class="two"><section class="card"><h2 style="margin-top:0">Ingredients</h2>{ing_col}</section><section class="card"><h2 style="margin-top:0">Method</h2>{step_col}
-{f'<h3>Storage and service</h3><p>{e(d["st"])}</p>' if d.get("st") else ''}</section></div>
-<h2>Allergens</h2>{alg_html}{nut}
-<div class="cta"><h2>Use this tech card in your kitchen</h2><p>Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.</p>{get_app_buttons(rid)}</div>
-{f'<h2>More from {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
+{f'<p class="note">{e(yl)}</p>' if yl else ''}
+<div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">{R["scale"]}</span><button class="btn pr" type="button" onclick="print()">{R["print"]}</button></div>
+<div class="two"><section class="card"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}</section><section class="card"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
+{f'<h3>{R["storage"]}</h3><p>{e(stg)}</p>' if stg else ''}</section></div>
+<h2>{R["allergens"]}</h2>{alg_html}{nut}
+<div class="cta"><h2>{R["cta_h"]}</h2><p>{R["cta_p"]}</p>{get_app_buttons(rid, lang)}</div>
+{f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
 <script src="/s.js" defer></script>"""
-        page(recipe_url[rid], title, desc, body, ld)
-        urls.append(recipe_url[rid])
+        alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
+        page(url_of(rid, lang), title, desc, body, ld, lang, alts)
+        urls.append(url_of(rid, lang))
+
+    for a in rows:
+        if a[0] not in recipe_url: continue
+        recipe_page(a, "en")
+        if a[0] in ES: recipe_page(a, "es")
 
     # collections
-    cards = []
+    cards, cards_es = [], []
     for fi, (fname, fslug) in enumerate(folders):
-        lst = sorted(by_folder.get(fi, []), key=lambda b: b[1].lower())
-        if not lst: continue
-        items = "".join(f'<li><a href="{recipe_url[b[0]]}">{e(b[1].split(" · ")[0])}<small>{e(b[3] or "")}{" · " if b[3] else ""}{b[4] or 1} portions{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in lst)
-        page(f"/c/{fslug}/", f"{fname}: {len(lst)} professional tech cards | Chefsheet", f"{len(lst)} professional tech cards for {fname}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
-             f'<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>{e(fname)}</h1><p class="lead">{len(lst)} tech cards in grams with batch yields, allergens and nutrition.</p>{get_app_buttons()}<ul class="list grid">{items}</ul>')
-        urls.append(f"/c/{fslug}/")
-        cards.append(f'<a class="card coll" href="/c/{fslug}/"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fname)}</b><small>{len(lst)} tech cards</small></span></a>')
+        for lang in ("en", "es"):
+            lst = [b for b in by_folder.get(fi, []) if lang == "en" or (b[0] in ES and fslug in ESF)]
+            if not lst: continue
+            R = RW[lang]; fn = fname_of(fi, lang)
+            lst.sort(key=lambda b: name_of(b, lang).lower())
+            items = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{e(b[3] or "") + " · " if b[3] and lang == "en" else ""}{b[4] or 1} {R["portions"]}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in lst)
+            has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
+            page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
+                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{get_app_buttons(lang=lang)}<ul class="list grid">{items}</ul>',
+                 None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
+            urls.append(cpath(fi, lang))
+            card = f'<a class="card coll" href="{cpath(fi, lang)}"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
+            (cards if lang == "en" else cards_es).append(card)
     n_rec = len(recipe_url)
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Chefsheet", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection.</p><div class="grid">{"".join(cards)}</div>')
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<div class="grid">{"".join(cards)}</div>',
+         None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
+    if ES:
+        page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Chefsheet", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
+             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p><div class="grid">{"".join(cards_es)}</div>',
+             None, "es", {"en": "/recipes/", "es": "/es/recetas/"})
+        urls.append("/es/recetas/")
+    missing = sorted({x[0] for rid in ES for c in details[rid]["c"] for x in c[2] if x[0] not in ING and not re.match(r"^(cooked |total )?yield", x[0], re.I)})
+    bad = [rid for rid, tx in ES.items() if len(tx["c"]) != len(details[rid]["c"])]
+    if missing: print(f"es: {len(missing)} ingredient names without translation, e.g. {missing[:5]}")
+    if bad: sys.exit(f"es: component count differs from the English card: {bad[:5]}")
 
     # home and chef services, in English, Spanish and German
     learn = json.load(open(os.path.join(ROOT, "learn.json"), encoding="utf-8"))
