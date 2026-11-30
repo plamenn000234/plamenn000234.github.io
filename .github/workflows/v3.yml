@@ -25,7 +25,7 @@ jobs:
         run: python3 ../tools/check_cards.py
       - name: Holiday data for the website is up to date
         run: (cd .. && node tools/export_site_data.mjs) && git diff --stat --exit-code -- ../tools/site-data || (echo "Run 'node tools/export_site_data.mjs' and commit tools/site-data." && exit 1)
-      - name: Website for chefsheet.app builds
+      - name: Website for toquebook.app builds
         run: python3 ../tools/build_site.py
       - name: API tests (server/worker.js on Node with SQLite)
         run: node --no-warnings ../server/test.mjs

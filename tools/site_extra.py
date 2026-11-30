@@ -1,4 +1,4 @@
-"""Extra sections of chefsheet.app, built by tools/build_site.py.
+"""Extra sections of toquebook.app, built by tools/build_site.py.
 
 Kitchen calculators, glossary, schools, kitchen teams and articles are in English, Spanish and German.
 Reference tables (from the Learn lessons) and holiday menus (from the app's holiday packs) are in English,
