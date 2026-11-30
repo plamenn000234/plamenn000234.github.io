@@ -1,0 +1,597 @@
+"""Extra sections of chefsheet.app, built by tools/build_site.py.
+
+Kitchen calculators, glossary, schools, kitchen teams and articles are in English, Spanish and German.
+Reference tables (from the Learn lessons) and holiday menus (from the app's holiday packs) are in English,
+like the tech cards. All text is our own.
+"""
+import datetime, json, os, re
+
+# ---------- section paths and names in the three languages ----------
+SEC = {  # key: {lang: (path, nav name)}
+    "tools": {"en": ("/tools/", "Calculators"), "es": ("/es/herramientas/", "Calculadoras"), "de": ("/de/werkzeuge/", "Rechner")},
+    "gloss": {"en": ("/glossary/", "Glossary"), "es": ("/es/glosario/", "Glosario"), "de": ("/de/glossar/", "Glossar")},
+    "arts": {"en": ("/articles/", "Articles"), "es": ("/es/articulos/", "Artículos"), "de": ("/de/artikel/", "Artikel")},
+    "schools": {"en": ("/schools/", "For schools"), "es": ("/es/escuelas/", "Para escuelas"), "de": ("/de/kochschulen/", "Für Kochschulen")},
+    "teams": {"en": ("/teams/", "For kitchen teams"), "es": ("/es/equipos/", "Para equipos"), "de": ("/de/kuechenteams/", "Für Küchenteams")},
+    "ref": {"en": ("/reference/", "Reference tables"), "es": ("/reference/", "Tablas de referencia (EN)"), "de": ("/reference/", "Referenztabellen (EN)")},
+    "hol": {"en": ("/holidays/", "Holiday menus"), "es": ("/holidays/", "Menús festivos (EN)"), "de": ("/holidays/", "Feiertagsmenüs (EN)")},
+}
+LANGS = ("en", "es", "de")
+
+
+def sp(key, lang): return SEC[key][lang][0]
+def sn(key, lang): return SEC[key][lang][1]
+def alts_of(key, tail=None):
+    """hreflang alternates for a section page; tail is {lang: sub-slug} for pages inside it."""
+    return {l: SEC[key][l][0] + ((tail[l] + "/") if tail else "") for l in LANGS}
+
+
+def footer_links(lang):
+    return [(sp(k, lang), sn(k, lang)) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams")]
+
+
+W = {  # small interface words
+    "en": dict(in_app="Open the free app", more_tools="All calculators", result="Result", read="Read", min="min read", app_line="These calculators are also in the free Chefsheet app, with your own products and prices, offline.",
+               en_only="", tool_link="Calculator"),
+    "es": dict(in_app="Abrir la app gratis", more_tools="Todas las calculadoras", result="Resultado", read="Leer", min="min de lectura", app_line="Estas calculadoras también están en la app gratuita Chefsheet, con tus productos y precios, sin conexión.",
+               en_only="El contenido de esta sección está en inglés.", tool_link="Calculadora"),
+    "de": dict(in_app="Kostenlose App öffnen", more_tools="Alle Rechner", result="Ergebnis", read="Lesen", min="Min. Lesezeit", app_line="Diese Rechner gibt es auch in der kostenlosen Chefsheet-App, mit deinen eigenen Produkten und Preisen, offline.",
+               en_only="Die Inhalte dieses Bereichs sind auf Englisch.", tool_link="Rechner"),
+}
+
+# ---------- product names for the calculators (EN -> ES, DE) ----------
+TR = {
+    "Custom": ("Otro valor", "Eigener Wert"),
+    "Onion, peeled": ("Cebolla, pelada", "Zwiebel, geschält"), "Carrot, peeled": ("Zanahoria, pelada", "Karotte, geschält"),
+    "Potato, peeled by hand": ("Patata, pelada a mano", "Kartoffel, von Hand geschält"), "Potato, machine peeled": ("Patata, pelada a máquina", "Kartoffel, maschinell geschält"),
+    "Celeriac": ("Apionabo", "Knollensellerie"), "Leek, white and light green": ("Puerro, blanco y verde claro", "Lauch, weiß und hellgrün"),
+    "Garlic, peeled": ("Ajo, pelado", "Knoblauch, geschält"), "Cauliflower, florets": ("Coliflor, ramilletes", "Blumenkohl, Röschen"),
+    "Broccoli, florets": ("Brócoli, ramilletes", "Brokkoli, Röschen"), "Cabbage, cored": ("Col, sin troncho", "Weißkohl, ohne Strunk"),
+    "Fennel": ("Hinojo", "Fenchel"), "Asparagus, peeled": ("Espárrago, pelado", "Spargel, geschält"), "Mushrooms, trimmed": ("Champiñones, limpios", "Champignons, geputzt"),
+    "Avocado": ("Aguacate", "Avocado"), "Pineapple": ("Piña", "Ananas"), "Melon": ("Melón", "Melone"), "Mango": ("Mango", "Mango"),
+    "Lemon, juice only": ("Limón, solo zumo", "Zitrone, nur Saft"), "Beef tenderloin, trimmed": ("Solomillo de ternera, limpio", "Rinderfilet, pariert"),
+    "Whole chicken → boneless meat": ("Pollo entero → carne sin hueso", "Ganzes Hähnchen → Fleisch ohne Knochen"),
+    "Pork loin, bone in → boneless": ("Lomo de cerdo con hueso → sin hueso", "Schweinerücken mit Knochen → ohne Knochen"),
+    "Whole salmon → skinless fillet": ("Salmón entero → lomo sin piel", "Ganzer Lachs → Filet ohne Haut"),
+    "Whole round fish → fillets": ("Pescado redondo entero → filetes", "Ganzer Rundfisch → Filets"),
+    "Whole flat fish → fillets": ("Pescado plano entero → filetes", "Ganzer Plattfisch → Filets"),
+    "Mussels → meat": ("Mejillones → carne", "Miesmuscheln → Fleisch"), "Prawns, shell on → peeled": ("Gambas con cáscara → peladas", "Garnelen mit Schale → geschält"),
+    # cooking yield
+    "Salmon fillet": ("Lomo de salmón", "Lachsfilet"), "White fish": ("Pescado blanco", "Weißfisch"), "Chicken breast": ("Pechuga de pollo", "Hähnchenbrust"),
+    "Beef tenderloin": ("Solomillo de ternera", "Rinderfilet"), "Pork neck": ("Cabezada de cerdo", "Schweinenacken"), "Beef striploin": ("Lomo bajo de ternera", "Rinderlende (Roastbeef)"),
+    "Chicken thigh, boneless": ("Contramuslo de pollo sin hueso", "Hähnchenschenkel ohne Knochen"), "Pork loin": ("Lomo de cerdo", "Schweinerücken"),
+    "Minced meat 80/20": ("Carne picada 80/20", "Hackfleisch 80/20"), "Meatballs": ("Albóndigas", "Fleischbällchen"), "Lamb leg": ("Pierna de cordero", "Lammkeule"),
+    "Pork knuckle, boneless": ("Codillo de cerdo sin hueso", "Schweinshaxe ohne Knochen"),
+    "Sous-vide": ("Sous-vide", "Sous-vide"), "Braise": ("Braseado", "Schmoren"), "Roast": ("Asado al horno", "Braten im Ofen"), "Grill": ("Parrilla", "Grillen"),
+    # converter
+    "Water, stock, wine": ("Agua, fondo, vino", "Wasser, Fond, Wein"), "Milk": ("Leche", "Milch"), "Cream 35 %": ("Nata 35 %", "Sahne 35 %"), "Oil": ("Aceite", "Öl"),
+    "Butter, melted": ("Mantequilla derretida", "Butter, geschmolzen"), "Honey, glucose": ("Miel, glucosa", "Honig, Glukose"), "Flour": ("Harina", "Mehl"),
+    "Sugar, caster": ("Azúcar blanquilla", "Zucker, fein"), "Icing sugar": ("Azúcar glas", "Puderzucker"), "Brown sugar, packed": ("Azúcar moreno, prensado", "Brauner Zucker, gepresst"),
+    "Cocoa powder": ("Cacao en polvo", "Kakaopulver"), "Salt, fine": ("Sal fina", "Salz, fein"), "Salt, flaky": ("Sal en escamas", "Salzflocken"), "Rice, raw": ("Arroz crudo", "Reis, roh"),
+    "Oats, rolled": ("Copos de avena", "Haferflocken"), "Breadcrumbs, dry": ("Pan rallado", "Semmelbrösel"), "Grated cheese": ("Queso rallado", "Geriebener Käse"), "Yogurt": ("Yogur", "Joghurt"),
+    "tsp": ("cdta", "TL"), "tbsp": ("cda", "EL"), "cup (US)": ("taza (EE. UU.)", "Cup (US)"), "fl oz (US)": ("fl oz (EE. UU.)", "fl oz (US)"),
+    "pint (US)": ("pinta (EE. UU.)", "Pint (US)"), "quart (US)": ("cuarto (EE. UU.)", "Quart (US)"),
+    # salting
+    "Scallops": ("Vieiras", "Jakobsmuscheln"), "Squid": ("Calamar", "Kalmar"), "Prawns": ("Gambas", "Garnelen"), "Salmon, trout": ("Salmón, trucha", "Lachs, Forelle"),
+    "White fish fillet": ("Filete de pescado blanco", "Weißfischfilet"), "Chicken leg": ("Muslo de pollo", "Hähnchenkeule"), "Duck breast": ("Magret de pato", "Entenbrust"),
+    "Whole chicken": ("Pollo entero", "Ganzes Hähnchen"), "Minced meat": ("Carne picada", "Hackfleisch"), "Beef steaks": ("Steaks de ternera", "Rindersteaks"),
+    "Roast beef": ("Rosbif", "Roastbeef"), "Fish fillet": ("Filete de pescado", "Fischfilet"), "Turkey breast": ("Pechuga de pavo", "Putenbrust"),
+    "Beef steak": ("Steak de ternera", "Rindersteak"), "Pork chop, lamb chop": ("Chuleta de cerdo o de cordero", "Schweine- oder Lammkotelett"),
+    "just before cooking": ("justo antes de cocinar", "direkt vor dem Garen"),
+    # doneness
+    "Rare": ("Poco hecho", "Rare (blutig)"), "Medium rare": ("Al punto menos", "Medium rare"), "Medium": ("Al punto", "Medium"), "Medium well": ("Hecho", "Medium well"), "Well done": ("Muy hecho", "Durchgebraten"),
+    "Deep red, cool centre": ("Rojo intenso, centro frío", "Tiefrot, kühler Kern"), "Red, warm centre": ("Rojo, centro tibio", "Rot, warmer Kern"), "Pink centre": ("Centro rosado", "Rosa Kern"),
+    "Light pink trace": ("Ligero tono rosado", "Leicht rosa"), "Grey-brown": ("Gris parduzco", "Graubraun"),
+    "Medium (blush pink)": ("Al punto (rosa pálido)", "Medium (zartrosa)"), "Pork belly, shoulder (slow)": ("Panceta, paleta (cocción lenta)", "Bauch, Schulter (langsam gegart)"),
+    "Pale pink, juicy": ("Rosa pálido, jugoso", "Zartrosa, saftig"), "White, no pink": ("Blanco, sin rosa", "Weiß, ohne Rosa"), "Pulls apart": ("Se deshace", "Zerfällt"),
+    "Chicken thigh, leg": ("Contramuslo, muslo de pollo", "Hähnchenschenkel, Keule"), "Whole chicken (thigh)": ("Pollo entero (en el muslo)", "Ganzes Hähnchen (an der Keule)"),
+    "Duck breast (pink)": ("Magret de pato (rosado)", "Entenbrust (rosa)"), "White, juices clear": ("Blanco, jugos claros", "Weiß, klarer Saft"),
+    "Tender, falls off the bone": ("Tierno, se separa del hueso", "Zart, löst sich vom Knochen"), "Juices clear at the joint": ("Jugos claros en la articulación", "Klarer Saft am Gelenk"),
+    "Rosy, fat rendered": ("Rosado, grasa fundida", "Rosa, Fett ausgelassen"), "Tuna, rare": ("Atún, poco hecho", "Thunfisch, rare"), "Salmon, medium": ("Salmón, al punto", "Lachs, medium"),
+    "Salmon, cooked through": ("Salmón, hecho", "Lachs, durchgegart"), "White fish (cod, sea bass)": ("Pescado blanco (bacalao, lubina)", "Weißfisch (Kabeljau, Wolfsbarsch)"),
+    "Seared outside, raw centre": ("Sellado fuera, crudo dentro", "Außen angebraten, innen roh"), "Translucent, flakes slightly": ("Translúcido, se lamina un poco", "Glasig, blättert leicht"),
+    "Opaque, flakes": ("Opaco, se lamina", "Opak, blättert"), "Opaque, flakes easily": ("Opaco, se lamina fácilmente", "Opak, blättert leicht"),
+    "Steak 2–3 cm": ("Steak de 2–3 cm", "Steak 2–3 cm"), "Thick steak, tomahawk, picanha": ("Steak grueso, tomahawk, picaña", "Dickes Steak, Tomahawk, Picanha"),
+    "Chicken breast / thigh": ("Pechuga / contramuslo de pollo", "Hähnchenbrust / -schenkel"), "Pork neck, chops": ("Cabezada, chuletas de cerdo", "Schweinenacken, Koteletts"),
+    "Lamb rack": ("Costillar de cordero", "Lammkarree"), "Whole roast": ("Asado entero", "Ganzer Braten"), "15–20 min, loosely covered": ("15–20 min, tapado sin apretar", "15–20 Min., locker abgedeckt"),
+}
+
+
+def tr(s, lang):
+    if lang == "en": return s
+    t = TR.get(s)
+    return t[0 if lang == "es" else 1] if t else s
+
+
+def mid(s):
+    n = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", s)]
+    return round(sum(n[:2]) / len(n[:2]), 2) if n else 0
+
+
+# ---------- calculator page parts ----------
+def fld(id_, label, val, unit="", step="any"):
+    return f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="number" inputmode="decimal" step="{step}" value="{val}">{f"<i>{unit}</i>" if unit else ""}</span></label>'
+
+
+def sel(id_, label, opts, cur=0):
+    o = "".join(f'<option value="{v}"{" selected" if i == cur else ""}{a}>{t}</option>' for i, (v, t, a) in enumerate((x if len(x) == 3 else (x[0], x[1], "")) for x in opts))
+    return f'<label class="f"><span>{label}</span><select id="{id_}">{o}</select></label>'
+
+
+def outs(items):
+    return '<div class="outs">' + "".join(f'<div><span>{l}</span><b id="{i}">–</b>{f"<i>{u}</i>" if u else ""}</div>' for i, l, u in items) + "</div>"
+
+
+def rows_of(learn, lid, n):
+    for m in learn["mods"]:
+        for x in m["L"]:
+            if x["id"] == lid: return x["tb"][n]["r"]
+    return []
+
+
+TRIM = [["Onion, peeled", 12], ["Carrot, peeled", 18], ["Potato, peeled by hand", 25], ["Potato, machine peeled", 20], ["Celeriac", 35], ["Leek, white and light green", 40], ["Garlic, peeled", 15], ["Cauliflower, florets", 40], ["Broccoli, florets", 35], ["Cabbage, cored", 20], ["Fennel", 30], ["Asparagus, peeled", 40], ["Mushrooms, trimmed", 5], ["Avocado", 30], ["Pineapple", 45], ["Melon", 45], ["Mango", 35], ["Lemon, juice only", 65], ["Beef tenderloin, trimmed", 22], ["Whole chicken → boneless meat", 38], ["Pork loin, bone in → boneless", 25], ["Whole salmon → skinless fillet", 45], ["Whole round fish → fillets", 55], ["Whole flat fish → fillets", 60], ["Mussels → meat", 75], ["Prawns, shell on → peeled", 45]]
+DENS = [["Water, stock, wine", 1], ["Milk", 1.03], ["Cream 35 %", 1.0], ["Oil", 0.92], ["Butter, melted", 0.91], ["Honey, glucose", 1.42], ["Flour", 0.53], ["Sugar, caster", 0.85], ["Icing sugar", 0.56], ["Brown sugar, packed", 0.93], ["Cocoa powder", 0.42], ["Salt, fine", 1.2], ["Salt, flaky", 0.6], ["Rice, raw", 0.85], ["Oats, rolled", 0.38], ["Breadcrumbs, dry", 0.45], ["Grated cheese", 0.42], ["Yogurt", 1.04]]
+UNITS = [["g", 1, 0], ["kg", 1000, 0], ["oz", 28.3495, 0], ["lb", 453.592, 0], ["ml", 1, 1], ["l", 1000, 1], ["tsp", 4.929, 1], ["tbsp", 14.787, 1], ["cup (US)", 236.59, 1], ["fl oz (US)", 29.574, 1], ["pint (US)", 473.18, 1], ["quart (US)", 946.35, 1]]
+PANS = [["GN 2/1 · 650×530", 630 * 510], ["GN 1/1 · 530×325", 510 * 305], ["GN 2/3 · 354×325", 335 * 305], ["GN 1/2 · 325×265", 305 * 245], ["GN 1/3 · 325×176", 305 * 158], ["GN 1/4 · 265×162", 245 * 142], ["GN 1/6 · 176×162", 158 * 142], ["GN 1/9 · 176×108", 158 * 90], ["60×40 tray", 580 * 380]]
+
+C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
+    "cost": {
+        "en": dict(slug="food-cost-calculator", h1="Food cost and menu price calculator", desc="Work out the menu price from the portion cost and your target food cost %, with VAT. Check the food cost of an existing menu price. Free calculator for chefs.",
+                   lead="Portion cost and target food cost % give the menu price, with and without VAT. Type a menu price to check its food cost.",
+                   l=["Portion cost", "VAT %", "Target food cost %", "Menu price with VAT", "Price, net", "Gross profit", "Check a menu price (with VAT)", "Food cost of that price", "Profit per portion"],
+                   note="Portion cost = recipe cost ÷ portions, using as-bought prices adjusted for trim and cooking loss. Most restaurants aim for 25–35 % food cost; banquets and buffets for 25–30 %."),
+        "es": dict(slug="calculadora-escandallo", h1="Calculadora de escandallo y precio de carta", desc="Calcula el precio de carta a partir del coste por ración y el % de food cost objetivo, con IVA. Comprueba el food cost de un precio. Calculadora gratuita para chefs.",
+                   lead="Con el coste por ración y el % de food cost objetivo obtienes el precio de carta, con y sin IVA. Escribe un precio para comprobar su food cost.",
+                   l=["Coste por ración", "IVA %", "Food cost objetivo %", "Precio de carta con IVA", "Precio sin IVA", "Margen bruto", "Comprobar un precio (con IVA)", "Food cost de ese precio", "Margen por ración"],
+                   note="Coste por ración = coste de la receta ÷ raciones, con precios de compra ajustados por merma y pérdida de cocción. La mayoría de restaurantes buscan un 25–35 % de food cost; banquetes y bufés un 25–30 %."),
+        "de": dict(slug="wareneinsatz-rechner", h1="Wareneinsatz- und Verkaufspreisrechner", desc="Verkaufspreis aus Portionskosten und Ziel-Wareneinsatz berechnen, mit Mehrwertsteuer. Wareneinsatz eines Preises prüfen. Kostenloser Rechner für Köche.",
+                   lead="Portionskosten und Ziel-Wareneinsatz ergeben den Verkaufspreis, brutto und netto. Gib einen Kartenpreis ein, um seinen Wareneinsatz zu prüfen.",
+                   l=["Portionskosten", "MwSt. %", "Ziel-Wareneinsatz %", "Kartenpreis brutto", "Preis netto", "Rohertrag", "Kartenpreis prüfen (brutto)", "Wareneinsatz dieses Preises", "Rohertrag pro Portion"],
+                   note="Portionskosten = Rezepturkosten ÷ Portionen, mit Einkaufspreisen inklusive Putz- und Garverlust. Die meisten Restaurants zielen auf 25–35 % Wareneinsatz, Bankett und Buffet auf 25–30 %."),
+    },
+    "trim": {
+        "en": dict(slug="trim-loss-calculator", h1="Gross and net weight: trim loss calculator", desc="How much to buy and what you get after peeling, trimming and filleting. Typical trim loss for vegetables, fruit, meat and fish, and the cost of a net kilo.",
+                   lead="What you buy (gross) and what you get after cleaning (net). Pick a product for a typical trim loss, or type your own %.",
+                   l=["Product", "Trim loss", "I have / I need", "I have this gross weight", "I need this net weight", "Weight", "Price per kg, as bought", "Gross (buy)", "Net (you get)", "Waste", "Cost per net kg", "Yield"],
+                   note="Typical values. Weigh your own trim a few times: size, season and the cook change it. Cooking loss is a second step: use the cooking yield calculator."),
+        "es": dict(slug="calculadora-bruto-neto-merma", h1="Peso bruto y neto: calculadora de merma", desc="Cuánto comprar y cuánto queda tras pelar, limpiar y filetear. Mermas típicas de verduras, fruta, carne y pescado, y el coste del kilo neto.",
+                   lead="Lo que compras (bruto) y lo que queda tras limpiar (neto). Elige un producto para una merma típica o escribe tu propio %.",
+                   l=["Producto", "Merma", "Tengo / Necesito", "Tengo este peso bruto", "Necesito este peso neto", "Peso", "Precio por kg de compra", "Bruto (comprar)", "Neto (queda)", "Merma", "Coste del kg neto", "Rendimiento"],
+                   note="Valores típicos. Pesa tus propias mermas varias veces: el tamaño, la temporada y el cocinero las cambian. La pérdida por cocción es otro paso: usa la calculadora de rendimiento."),
+        "de": dict(slug="brutto-netto-putzverlust-rechner", h1="Brutto und netto: Putzverlust-Rechner", desc="Wie viel einkaufen und was nach Schälen, Putzen und Filetieren bleibt. Typischer Putzverlust für Gemüse, Obst, Fleisch und Fisch und die Kosten pro Netto-Kilo.",
+                   lead="Was du einkaufst (brutto) und was nach dem Putzen bleibt (netto). Wähle ein Produkt für einen typischen Putzverlust oder gib deinen eigenen Wert ein.",
+                   l=["Produkt", "Putzverlust", "Ich habe / Ich brauche", "Ich habe dieses Bruttogewicht", "Ich brauche dieses Nettogewicht", "Gewicht", "Einkaufspreis pro kg", "Brutto (einkaufen)", "Netto (bleibt)", "Abfall", "Kosten pro Netto-kg", "Ausbeute"],
+                   note="Typische Werte. Wiege deinen eigenen Putzverlust einige Male: Größe, Saison und Koch verändern ihn. Garverlust ist ein zweiter Schritt: nutze den Garausbeute-Rechner."),
+    },
+    "yield": {
+        "en": dict(slug="cooking-yield-calculator", h1="Cooking yield calculator: raw to cooked weight", desc="Cooked weight from raw weight for meat and fish by method: sous-vide, braise, roast, grill. How much raw meat to buy for the cooked weight you need.",
+                   lead="Meat and fish lose water when cooked. Pick the product and the method to see the cooked weight, or how much raw to buy for the cooked weight you need.",
+                   l=["Product", "Method", "Raw weight", "Cooked weight needed", "Cooked", "Loss", "Buy raw", "Yield"],
+                   note="Yields are averages from kitchen tests. Weigh your own: equipment, cut and the core temperature change the numbers."),
+        "es": dict(slug="calculadora-rendimiento-coccion", h1="Calculadora de rendimiento: de crudo a cocinado", desc="Peso cocinado a partir del peso crudo de carne y pescado según el método: sous-vide, braseado, horno, parrilla. Cuánta carne cruda comprar.",
+                   lead="La carne y el pescado pierden agua al cocinarse. Elige producto y método para ver el peso cocinado, o cuánto crudo comprar para el peso cocinado que necesitas.",
+                   l=["Producto", "Método", "Peso crudo", "Peso cocinado necesario", "Cocinado", "Pérdida", "Comprar en crudo", "Rendimiento"],
+                   note="Rendimientos medios de pruebas en cocina. Haz tus propias pruebas: el equipo, el corte y la temperatura interior cambian los números."),
+        "de": dict(slug="garausbeute-rechner", h1="Garausbeute-Rechner: von roh zu gegart", desc="Gargewicht aus Rohgewicht für Fleisch und Fisch nach Garmethode: Sous-vide, Schmoren, Braten, Grillen. Wie viel Rohware für das benötigte Gargewicht.",
+                   lead="Fleisch und Fisch verlieren beim Garen Wasser. Wähle Produkt und Methode für das Gargewicht, oder wie viel Rohware du für das benötigte Gargewicht kaufst.",
+                   l=["Produkt", "Garmethode", "Rohgewicht", "Benötigtes Gargewicht", "Gegart", "Verlust", "Roh einkaufen", "Ausbeute"],
+                   note="Durchschnittswerte aus Küchentests. Mach eigene Tests: Gerät, Zuschnitt und Kerntemperatur verändern die Zahlen."),
+    },
+    "conv": {
+        "en": dict(slug="kitchen-unit-converter", h1="Kitchen unit converter: grams, cups, spoons, °C and °F", desc="Convert grams to cups, tablespoons and ml with the real density of flour, sugar, butter and other products. Oven °C to °F and eggs in grams.",
+                   lead="Cups and spoons measure volume, so the grams depend on the product. Pick it, type the amount and unit.",
+                   l=["Amount", "Unit", "Product (for cups and spoons)", "Oven temperature", "°C → °F", "°F → °C", "Eggs, size L", "Whole, out of shell", "Yolks", "Whites"],
+                   note="For pastry, weigh: cups depend on how they are filled. Egg L ≈ 63 g in shell: 55 g out of shell, 18 g yolk, 35 g white."),
+        "es": dict(slug="conversor-medidas-cocina", h1="Conversor de medidas de cocina: gramos, tazas, cucharadas, °C y °F", desc="Convierte gramos en tazas, cucharadas y ml con la densidad real de harina, azúcar, mantequilla y otros productos. °C a °F y huevos en gramos.",
+                   lead="Tazas y cucharas miden volumen, así que los gramos dependen del producto. Elígelo y escribe cantidad y unidad.",
+                   l=["Cantidad", "Unidad", "Producto (para tazas y cucharas)", "Temperatura del horno", "°C → °F", "°F → °C", "Huevos, talla L", "Enteros, sin cáscara", "Yemas", "Claras"],
+                   note="En pastelería, pesa: las tazas dependen de cómo se llenan. Huevo L ≈ 63 g con cáscara: 55 g sin cáscara, 18 g de yema, 35 g de clara."),
+        "de": dict(slug="kuechen-einheitenrechner", h1="Küchen-Einheitenrechner: Gramm, Cups, Löffel, °C und °F", desc="Gramm in Cups, Esslöffel und ml umrechnen, mit der echten Dichte von Mehl, Zucker, Butter und anderen Produkten. Ofen °C in °F und Eier in Gramm.",
+                   lead="Cups und Löffel messen Volumen, die Gramm hängen also vom Produkt ab. Wähle es, gib Menge und Einheit ein.",
+                   l=["Menge", "Einheit", "Produkt (für Cups und Löffel)", "Ofentemperatur", "°C → °F", "°F → °C", "Eier, Größe L", "Ganz, ohne Schale", "Eigelb", "Eiweiß"],
+                   note="In der Patisserie wiegen: Cups hängen davon ab, wie sie gefüllt werden. Ei L ≈ 63 g mit Schale: 55 g ohne Schale, 18 g Eigelb, 35 g Eiweiß."),
+    },
+    "pans": {
+        "en": dict(slug="gastronorm-pan-calculator", h1="Gastronorm pan calculator: scale a recipe to another pan", desc="Scale a recipe from one gastronorm pan, tray or round tin to another by area. GN 2/1, 1/1, 2/3, 1/2, 1/3, 1/4, 1/6, 1/9 and 60×40 trays.",
+                   lead="Same depth of filling, different pan: the recipe scales by the area of the pan. Round tins by diameter.",
+                   l=["Recipe is for", "I bake in", "Round tin, diameter", "Quantity in the recipe (any unit)", "Multiply by", "New quantity", "Round tin"],
+                   note="GN sizes use the inside of the pan. A thicker layer bakes longer: about +25 % time for each extra 1 cm of depth; check the core."),
+        "es": dict(slug="calculadora-bandejas-gastronorm", h1="Calculadora de bandejas gastronorm: adapta la receta a otra bandeja", desc="Adapta una receta de una bandeja gastronorm, placa o molde redondo a otro por superficie. GN 2/1, 1/1, 2/3, 1/2, 1/3, 1/4, 1/6, 1/9 y placas 60×40.",
+                   lead="Misma altura de relleno, otra bandeja: la receta cambia según la superficie. Moldes redondos por diámetro.",
+                   l=["La receta es para", "Yo uso", "Molde redondo, diámetro", "Cantidad de la receta (cualquier unidad)", "Multiplicar por", "Nueva cantidad", "Molde redondo"],
+                   note="Las medidas GN son interiores. Una capa más gruesa tarda más: unos +25 % de tiempo por cada cm extra; comprueba el interior."),
+        "de": dict(slug="gastronorm-rechner", h1="Gastronorm-Rechner: Rezept auf einen anderen Behälter umrechnen", desc="Rezept von einem GN-Behälter, Blech oder runder Form auf einen anderen umrechnen, nach Fläche. GN 2/1, 1/1, 2/3, 1/2, 1/3, 1/4, 1/6, 1/9 und Bleche 60×40.",
+                   lead="Gleiche Füllhöhe, anderer Behälter: das Rezept ändert sich mit der Fläche. Runde Formen nach Durchmesser.",
+                   l=["Rezept ist für", "Ich backe in", "Runde Form, Durchmesser", "Menge im Rezept (beliebige Einheit)", "Multiplizieren mit", "Neue Menge", "Runde Form"],
+                   note="GN-Maße sind Innenmaße. Eine dickere Schicht braucht länger: etwa +25 % Zeit pro zusätzlichem Zentimeter; Kerntemperatur prüfen."),
+    },
+    "salt": {
+        "en": dict(slug="brine-and-salt-calculator", h1="Brine and salt calculator for meat and fish", desc="How much salt for dry salting and quick brines: percentages and times for fish, seafood, chicken, beef, pork and lamb, with the water to cover the product.",
+                   lead="Salt as a % of the weight seasons evenly every time. Dry salting is % of the product; a brine is % of the water.",
+                   l=["Product", "Dry salting", "Brine (salt in water)", "Weight of the product", "Salt %", "Brine container", "In a bag · 1 : 1", "In a container · 1.5 : 1", "Fine salt", "Water", "Time"],
+                   note="Keep brines at 0–4 °C. Rinse and pat dry after brining. Dry-salted products rest uncovered on a rack in the fridge."),
+        "es": dict(slug="calculadora-salmuera-sal", h1="Calculadora de salmuera y sal para carne y pescado", desc="Cuánta sal para salar en seco y para salmueras rápidas: porcentajes y tiempos para pescado, marisco, pollo, ternera, cerdo y cordero, con el agua para cubrir.",
+                   lead="La sal en % del peso sazona igual cada vez. En seco es % del producto; la salmuera es % del agua.",
+                   l=["Producto", "Salado en seco", "Salmuera (sal en agua)", "Peso del producto", "Sal %", "Recipiente", "En bolsa · 1 : 1", "En recipiente · 1,5 : 1", "Sal fina", "Agua", "Tiempo"],
+                   note="Mantén las salmueras a 0–4 °C. Enjuaga y seca después. Lo salado en seco reposa sin tapar sobre rejilla en la cámara."),
+        "de": dict(slug="lake-und-salz-rechner", h1="Lake- und Salzrechner für Fleisch und Fisch", desc="Wie viel Salz zum Trockensalzen und für schnelle Laken: Prozente und Zeiten für Fisch, Meeresfrüchte, Hähnchen, Rind, Schwein und Lamm, mit dem Wasser zum Bedecken.",
+                   lead="Salz in % vom Gewicht würzt jedes Mal gleich. Trocken: % vom Produkt; Lake: % vom Wasser.",
+                   l=["Produkt", "Trockensalzen", "Lake (Salz in Wasser)", "Gewicht des Produkts", "Salz %", "Behälter", "Im Beutel · 1 : 1", "Im Behälter · 1,5 : 1", "Feines Salz", "Wasser", "Zeit"],
+                   note="Laken bei 0–4 °C halten. Danach abspülen und trocken tupfen. Trocken gesalzene Produkte offen auf einem Gitter im Kühlraum ruhen lassen."),
+    },
+    "done": {
+        "en": dict(slug="meat-doneness-temperatures", h1="Meat and fish doneness: core temperatures", desc="Core temperatures for beef, lamb, pork, poultry and fish: when to pull, the temperature after resting, how it looks, and resting times.",
+                   lead="Pull the meat a few degrees before the target: the core rises 2–5 °C while it rests.",
+                   l=["Beef & lamb", "Pork", "Poultry", "Fish", "Doneness", "Pull at", "After rest", "Look", "Resting", "Cut", "Rest"],
+                   notes=["Probe the thickest part, away from the bone.", "Whole cuts are safe at 63 °C core after 3 min rest. Minced pork: 72 °C.", "Chicken and turkey 74 °C core, or 65 °C held 10 min. Duck breast is served pink.", "Fish served below 60 °C must be frozen first (−20 °C for 24 h) against parasites."],
+                   note="Check the rules for your country and your HACCP plan: some require higher core temperatures for guests at risk."),
+        "es": dict(slug="temperaturas-punto-coccion-carne", h1="Puntos de cocción de carne y pescado: temperaturas interiores", desc="Temperaturas interiores para ternera, cordero, cerdo, aves y pescado: cuándo sacar, la temperatura tras el reposo, el aspecto y los tiempos de reposo.",
+                   lead="Saca la carne unos grados antes: el interior sube 2–5 °C durante el reposo.",
+                   l=["Ternera y cordero", "Cerdo", "Aves", "Pescado", "Punto", "Sacar a", "Tras reposo", "Aspecto", "Reposo", "Pieza", "Reposo"],
+                   notes=["Pincha la parte más gruesa, lejos del hueso.", "Las piezas enteras son seguras a 63 °C interior tras 3 min de reposo. Cerdo picado: 72 °C.", "Pollo y pavo 74 °C interior, o 65 °C mantenidos 10 min. El magret se sirve rosado.", "El pescado servido por debajo de 60 °C debe congelarse antes (−20 °C durante 24 h) por los parásitos."],
+                   note="Consulta la normativa de tu país y tu plan APPCC: algunas exigen temperaturas más altas para clientes de riesgo."),
+        "de": dict(slug="garstufen-kerntemperaturen", h1="Garstufen von Fleisch und Fisch: Kerntemperaturen", desc="Kerntemperaturen für Rind, Lamm, Schwein, Geflügel und Fisch: wann herausnehmen, die Temperatur nach dem Ruhen, das Aussehen und die Ruhezeiten.",
+                   lead="Nimm das Fleisch einige Grad vorher heraus: der Kern steigt beim Ruhen um 2–5 °C.",
+                   l=["Rind & Lamm", "Schwein", "Geflügel", "Fisch", "Garstufe", "Herausnehmen bei", "Nach dem Ruhen", "Aussehen", "Ruhezeit", "Stück", "Ruhen"],
+                   notes=["Am dicksten Teil messen, nicht am Knochen.", "Ganze Stücke sind bei 63 °C Kerntemperatur nach 3 Min. Ruhe sicher. Schweinehack: 72 °C.", "Hähnchen und Pute 74 °C Kern, oder 65 °C für 10 Min. Entenbrust wird rosa serviert.", "Fisch, der unter 60 °C serviert wird, muss vorher gefroren werden (−20 °C für 24 h), gegen Parasiten."],
+                   note="Prüfe die Vorschriften deines Landes und dein HACCP-Konzept: manche verlangen höhere Kerntemperaturen für Risikogruppen."),
+    },
+}
+C_ORDER = ["cost", "trim", "yield", "conv", "pans", "salt", "done"]
+
+DONE_ROWS = {
+    1: [["Medium (blush pink)", "60–61 °C", "63 °C", "Pale pink, juicy"], ["Well done", "68 °C", "71 °C", "White, no pink"], ["Pork belly, shoulder (slow)", "88–90 °C", "90 °C +", "Pulls apart"]],
+    2: [["Chicken breast", "70 °C", "74 °C", "White, juices clear"], ["Chicken thigh, leg", "78 °C", "82 °C", "Tender, falls off the bone"], ["Whole chicken (thigh)", "72 °C", "75 °C +", "Juices clear at the joint"], ["Duck breast (pink)", "54 °C", "57 °C", "Rosy, fat rendered"]],
+    3: [["Tuna, rare", "40 °C", "42 °C", "Seared outside, raw centre"], ["Salmon, medium", "46 °C", "48 °C", "Translucent, flakes slightly"], ["Salmon, cooked through", "52 °C", "54 °C", "Opaque, flakes"], ["White fish (cod, sea bass)", "55 °C", "57 °C", "Opaque, flakes easily"]],
+}
+
+
+def calc_body(key, lang, learn, e):
+    T = C_TXT[key][lang]; l = T["l"]; t = lambda s: e(tr(s, lang))
+    if key == "cost":
+        return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10)}</div>{fld("fc", l[2], 30, "%")}' \
+               f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h3>{l[6]}</h3>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
+    if key == "trim":
+        opts = [(p, t(n) + f" · {p} %") for n, p in TRIM] + [("", t("Custom"))]
+        return f'<div class="calc" data-calc="trim">{sel("p", l[0], opts)}{fld("l", l[1], TRIM[0][1], "%")}{sel("m", l[2], [(0, l[3]), (1, l[4])])}' \
+               f'<div class="g2">{fld("w", l[5], 10, "kg")}{fld("pr", l[6], 1.2)}</div>{outs([("o1", l[7], "kg"), ("o2", l[8], "kg"), ("o3", l[9], "kg"), ("o4", l[10], ""), ("o5", l[11], "%")])}</div>'
+    if key == "yield":
+        rw = rows_of(learn, "yield-method", 0)
+        data = [[mid(c) if re.search(r"\d", c) else 0 for c in r[1:5]] for r in rw]
+        ms = ["Sous-vide", "Braise", "Roast", "Grill"]
+        return f'<div class="calc" data-calc="yield" data-y=\'{json.dumps(data)}\'>{sel("p", l[0], [(i, t(r[0])) for i, r in enumerate(rw)])}{sel("k", l[1], [(i, t(m)) for i, m in enumerate(ms)], 2)}' \
+               f'<div class="g2">{fld("raw", l[2], 1000, "g")}{fld("need", l[3], 9000, "g")}</div>{outs([("o1", l[4], "g"), ("o2", l[5], "g"), ("o3", l[6], "g"), ("o4", l[7], "%")])}</div>'
+    if key == "conv":
+        uo = [(f"{k}|{v}", t(n)) for n, k, v in UNITS]
+        tbl = "".join(f'<tr><td>{t(n)}</td><td class="num" id="u{i}">–</td></tr>' for i, (n, _, _) in enumerate(UNITS))
+        return f'<div class="calc" data-calc="conv"><div class="g2">{fld("a", l[0], 1)}{sel("u", l[1], uo, 8)}</div>{sel("d", l[2], [(d, t(n) + f" · {d:g} g/ml") for n, d in DENS], 6)}' \
+               f'<table class="ing"><tbody>{tbl}</tbody></table><h3>{l[3]}</h3>{fld("t", l[3], 180)}{outs([("f1", l[4], "°F"), ("f2", l[5], "°C")])}' \
+               f'<h3>{l[6]}</h3>{fld("eg", l[6], 6)}{outs([("e1", l[7], "g"), ("e2", l[8], "g"), ("e3", l[9], "g")])}</div>'
+    if key == "pans":
+        po = [(a, n) for n, a in PANS] + [("r", l[6])]
+        return f'<div class="calc" data-calc="pans"><div class="g2"><div>{sel("a", l[0], po, 1)}{fld("da", l[2], 240, "mm")}</div><div>{sel("b", l[1], po, 3)}{fld("db", l[2], 260, "mm")}</div></div>' \
+               f'{fld("q", l[3], 2400)}{outs([("o1", l[4], "×"), ("o2", l[5], "")])}</div>'
+    if key == "salt":
+        dry = rows_of(learn, "salt-tables", 0); br = rows_of(learn, "salt-tables", 1)
+        opts = [(f"0|{mid(r[1])}|{t(r[2])}", t(r[0]) + " · " + r[1], "") for r in dry] + [(f"1|{mid(r[1])}|{t(r[2])}", t(r[0]) + " · " + r[1] + " · " + l[2].split(" (")[0].lower(), "") for r in br]
+        return f'<div class="calc" data-calc="salt">{sel("p", l[0], opts, 3)}<div class="g2">{fld("w", l[3], 1000, "g")}{fld("s", l[4], 1.0, "%")}</div>' \
+               f'{sel("cv", l[5], [(1, l[6]), (1.5, l[7])])}{outs([("o1", l[8], "g"), ("o2", l[9], "g"), ("o3", l[10], "")])}</div>'
+    if key == "done":
+        beef = rows_of(learn, "grill-doneness", 0); rest = rows_of(learn, "grill-doneness", 1)
+        out = ""
+        for k, rows in enumerate([beef, DONE_ROWS[1], DONE_ROWS[2], DONE_ROWS[3]]):
+            trs = "".join(f"<tr><td>{t(r[0])}</td><td>{e(r[1])}</td><td>{e(r[2])}</td><td>{t(r[3])}</td></tr>" for r in rows)
+            out += f'<h2>{l[k]}</h2><div class="tw"><table class="rt"><thead><tr><th>{l[4]}</th><th>{l[5]}</th><th>{l[6]}</th><th>{l[7]}</th></tr></thead><tbody>{trs}</tbody></table></div><p class="note">{T["notes"][k]}</p>'
+        trs = "".join(f"<tr><td>{t(r[0])}</td><td>{t(r[1])}</td></tr>" for r in rest)
+        return out + f'<h2>{l[8]}</h2><div class="tw"><table class="rt"><thead><tr><th>{l[9]}</th><th>{l[10]}</th></tr></thead><tbody>{trs}</tbody></table></div>'
+
+
+CALC_JS = r"""(function(){var f=document.querySelector('[data-calc]');if(!f)return;var k=f.dataset.calc,loc=document.documentElement.lang;
+function $(i){return document.getElementById(i)}function v(i){var e=$(i);if(!e)return 0;var x=parseFloat(String(e.value).replace(',','.'));return isFinite(x)?x:0}
+function n(x,d){return isFinite(x)&&x!==null?x.toLocaleString(loc,{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'–'}function s(i,t){var e=$(i);if(e)e.textContent=t}
+var C={cost:function(){var c=v('c'),vat=1+v('v')/100,fc=v('fc')/100,net=fc>0?c/fc:NaN;s('o1',n(net*vat,2));s('o2',n(net,2));s('o3',n(net-c,2));s('o0',n(fc*100,0));var mp=v('mp')/vat;s('o4',mp>0?n(c/mp*100,1):'–');s('o5',mp>0?n(mp-c,2):'–')},
+trim:function(ev){if(ev&&ev.target.id==='p'&&$('p').value!=='')$('l').value=$('p').value;var l=Math.min(99,Math.max(0,v('l')))/100,w=v('w'),need=$('m').value==='1',g=need?w/(1-l):w,nt=need?w:w*(1-l);s('o1',n(g,2));s('o2',n(nt,2));s('o3',n(g-nt,2));s('o4',n(v('pr')/(1-l),2));s('o5',n((1-l)*100,0))},
+yield:function(){var y=JSON.parse(f.dataset.y)[+$('p').value]||[],p=y[+$('k').value]||0,r=v('raw'),nd=v('need');if(!p){['o1','o2','o3','o4'].forEach(function(i){s(i,'–')});return}s('o1',n(r*p/100));s('o2',n(r*(1-p/100)));s('o3',nd>0?n(nd/(p/100)):'–');s('o4',n(p))},
+conv:function(){var u=$('u').value.split('|'),d=+$('d').value,g=v('a')*+u[0]*(u[1]==='1'?d:1);document.querySelectorAll('#u0,#u1,#u2,#u3,#u4,#u5,#u6,#u7,#u8,#u9,#u10,#u11').forEach(function(e,i){var o=$('u').options[i].value.split('|'),x=o[1]==='1'?g/d/+o[0]:g/+o[0];e.textContent=x>=100?n(x):n(x,x<10?2:1)});var t=v('t');s('f1',n(t*9/5+32));s('f2',n((t-32)*5/9));var eg=v('eg');s('e1',n(eg*55));s('e2',n(eg*18));s('e3',n(eg*35))},
+pans:function(){function a(id,dk){var x=$(id).value;$(dk).closest('label').style.display=x==='r'?'':'none';return x==='r'?Math.PI*Math.pow(v(dk)/2,2):+x}var A=a('a','da'),B=a('b','db'),m=A>0?B/A:0;s('o1',n(m,2));s('o2',m?n(v('q')*m):'–')},
+salt:function(ev){var o=$('p').value.split('|'),br=o[0]==='1';if(ev&&ev.target.id==='p')$('s').value=o[1];$('cv').closest('label').style.display=br?'':'none';var w=v('w'),p=v('s'),wa=br?w*+$('cv').value:0;s('o1',n((br?wa:w)*p/100,1));s('o2',br?n(wa):'–');s('o3',o[2])},
+done:function(){}};
+f.addEventListener('input',function(ev){C[k](ev)});f.addEventListener('change',function(ev){C[k](ev)});C[k]({target:{id:'p'}})})();"""
+
+EXTRA_CSS = """
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;max-width:720px}
+.calc h3{margin:8px 0 0}.g2{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}.g2>div{display:grid;gap:12px;align-content:start}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:600}label.f .in{display:flex;align-items:center;gap:8px}label.f i{font-style:normal;color:var(--muted)}
+label.f input,label.f select{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.outs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.outs div{background:var(--accs);border-radius:12px;padding:10px 12px}.outs span{display:block;font-size:13px;color:var(--muted)}.outs b{font-size:22px;font-variant-numeric:tabular-nums}.outs i{font-style:normal;margin-left:4px;color:var(--muted)}
+.tw{overflow-x:auto}table.rt{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}table.rt th,table.rt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rt th{font-size:13px;color:var(--muted);background:var(--bg)}
+td.num{text-align:right;font-weight:600}
+.art{max-width:720px}.art p,.art li{font-size:17px}
+.kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
+.btn.pr{cursor:pointer;font:inherit;font-weight:700}
+@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb{display:none!important}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
+"""
+
+# ---------- glossary ES / DE (EN terms come from learn.json) ----------
+GL_HEAD = {"en": ("Kitchen glossary in English, Spanish and German", "Kitchen words cooks use every day: pass calls, cuts, techniques, doneness, equipment, products and hygiene. In English, Spanish and German, for brigades that work in more than one language.", "English", "Spanish", "German"),
+           "es": ("Glosario de cocina en inglés, español y alemán", "Las palabras que se usan cada día en cocina: voces del pase, cortes, técnicas, puntos, equipo, productos e higiene. En inglés, español y alemán, para brigadas que trabajan en varios idiomas.", "Inglés", "Español", "Alemán"),
+           "de": ("Küchenglossar auf Englisch, Spanisch und Deutsch", "Wörter, die Köche jeden Tag benutzen: Zurufe am Pass, Schnitte, Techniken, Garstufen, Geräte, Produkte und Hygiene. Auf Englisch, Spanisch und Deutsch, für Brigaden mit mehreren Sprachen.", "Englisch", "Spanisch", "Deutsch")}
+GL_GROUPS = {"Pass calls": ("Voces del pase", "Zurufe am Pass"), "Cuts": ("Cortes", "Schnitte"), "Techniques": ("Técnicas", "Techniken"), "Doneness": ("Puntos de cocción", "Garstufen"),
+             "Equipment": ("Equipo", "Geräte"), "Products": ("Productos", "Produkte"), "Hygiene & storage": ("Higiene y conservación", "Hygiene und Lagerung")}
+GL = {
+    "Order in / Fire table 5": ("Marcha / Marcha la mesa 5", "Bon kommt / Tisch 5 abrufen"), "Yes, chef / Heard": ("Oído, chef", "Ja, Chef / Gehört"), "Behind!": ("¡Detrás!", "Hinter dir!"),
+    "Hot! / Hot behind": ("¡Quema! / ¡Caliente detrás!", "Heiß! / Heiß hinter dir"), "Sharp! / Knife": ("¡Cuchillo!", "Messer!"), "Corner!": ("¡Esquina!", "Ecke!"),
+    "Walking in / Pick up": ("Sale / Recoger", "Kommt / Abholen"), "All day: 4 steaks": ("En total: 4 steaks", "Insgesamt: 4 Steaks"), "86 (out of)": ("Se acabó / Agotado", "Aus / Ausverkauft"),
+    "On hold / Hold the sauce": ("En espera / Sin salsa", "Warten / Ohne Sauce"), "Rush / Push it": ("¡Rápido! / ¡Dale!", "Schnell! / Tempo!"), "Refire / Remake": ("Repetir / Rehacer", "Neu machen"),
+    "Mise en place": ("Mise en place", "Mise en place"), "Service / Rush hour": ("Servicio / Hora punta", "Service / Stoßzeit"),
+    "Brunoise (2–3 mm cube)": ("Brunoise (dados de 2–3 mm)", "Brunoise (Würfel 2–3 mm)"), "Small dice (5 mm)": ("Dados pequeños (5 mm)", "Kleine Würfel (5 mm)"), "Medium dice (1 cm)": ("Dados medianos (1 cm)", "Mittlere Würfel (1 cm)"),
+    "Julienne (matchsticks)": ("Juliana (bastoncitos)", "Julienne (Streifen)"), "Chiffonade": ("Chiffonade", "Chiffonade"), "Paysanne (thin slices)": ("Paisana (láminas finas)", "Paysanne (dünne Blättchen)"),
+    "Slice": ("Cortar en lonchas / rodajas", "In Scheiben schneiden"), "Chop / Mince": ("Picar", "Hacken"), "Peel": ("Pelar", "Schälen"), "Trim": ("Limpiar / Recortar", "Parieren / Putzen"),
+    "Fillet (verb)": ("Filetear", "Filetieren"), "Debone": ("Deshuesar", "Entbeinen"), "Butterfly": ("Abrir en mariposa", "Schmetterlingsschnitt"), "Score": ("Hacer cortes / Marcar", "Einschneiden"),
+    "Sear": ("Marcar / Sellar", "Scharf anbraten"), "Sauté": ("Saltear", "Sautieren"), "Pan-fry / Deep-fry": ("Freír en sartén / Freír en freidora", "In der Pfanne braten / Frittieren"),
+    "Roast / Bake": ("Asar / Hornear", "Braten / Backen"), "Grill / Broil": ("Asar a la parrilla / Gratinar", "Grillen / Überbacken"), "Braise": ("Brasear", "Schmoren"), "Stew": ("Guisar", "Dünsten / Eintopf"),
+    "Poach": ("Escalfar", "Pochieren"), "Simmer": ("Cocer a fuego lento", "Sieden / Köcheln"), "Boil": ("Hervir", "Kochen"), "Blanch / Refresh": ("Blanquear / Cortar la cocción", "Blanchieren / Abschrecken"),
+    "Steam": ("Cocer al vapor", "Dämpfen"), "Sous-vide": ("Sous-vide (al vacío)", "Sous-vide"), "Confit": ("Confitar", "Confieren"), "Reduce": ("Reducir", "Reduzieren"), "Deglaze": ("Desglasar", "Ablöschen / Deglacieren"),
+    "Emulsify / Mount with butter": ("Emulsionar / Montar con mantequilla", "Emulgieren / Mit Butter montieren"), "Thicken": ("Espesar / Ligar", "Binden"), "Season / Adjust seasoning": ("Sazonar / Rectificar", "Würzen / Abschmecken"),
+    "Marinate": ("Marinar", "Marinieren"), "Rest (meat)": ("Reposar (carne)", "Ruhen lassen (Fleisch)"), "Baste": ("Rociar / Arrosar", "Arrosieren / Begießen"), "Glaze": ("Glasear", "Glasieren"),
+    "Fold": ("Mezclar con movimientos envolventes", "Unterheben"), "Whisk / Whip": ("Batir / Montar", "Schlagen / Aufschlagen"), "Strain / Sieve": ("Colar / Tamizar", "Passieren / Sieben"),
+    "Temper (eggs, chocolate)": ("Templar (huevos, chocolate)", "Temperieren (Eier, Schokolade)"), "Proof (dough)": ("Fermentar (masa)", "Gehen lassen (Teig)"), "Knead": ("Amasar", "Kneten"),
+    "Plate / Garnish": ("Emplatar / Decorar", "Anrichten / Garnieren"),
+    "Rare": ("Poco hecho", "Rare (blutig)"), "Medium rare": ("Al punto menos", "Medium rare"), "Medium": ("Al punto", "Medium"), "Medium well": ("Hecho", "Medium well"), "Well done": ("Muy hecho", "Durchgebraten"),
+    "Al dente": ("Al dente", "Al dente"), "Crispy / Golden": ("Crujiente / Dorado", "Knusprig / Goldbraun"), "Tender / Tough": ("Tierno / Duro", "Zart / Zäh"),
+    "Raw / Undercooked / Overcooked": ("Crudo / Poco cocinado / Pasado", "Roh / Nicht durch / Übergart"), "Core temperature": ("Temperatura interior", "Kerntemperatur"),
+    "Chef's knife / Paring knife": ("Cuchillo cebollero / Puntilla", "Kochmesser / Officemesser"), "Boning knife / Fillet knife": ("Deshuesador / Cuchillo de filetear", "Ausbeinmesser / Filetiermesser"),
+    "Cutting board": ("Tabla de corte", "Schneidebrett"), "Sauté pan / Saucepan / Stockpot": ("Sartén salteadora / Cazo / Marmita", "Sauteuse / Stieltopf / Suppentopf"),
+    "Sheet pan / Gastronorm (GN)": ("Placa / Gastronorm (GN)", "Backblech / Gastronorm (GN)"), "Combi oven / Salamander": ("Horno mixto / Salamandra", "Kombidämpfer / Salamander"),
+    "Blast chiller": ("Abatidor de temperatura", "Schockkühler"), "Walk-in / Reach-in fridge": ("Cámara frigorífica / Nevera", "Kühlhaus / Kühlschrank"), "Probe thermometer": ("Termómetro de sonda", "Einstichthermometer"),
+    "Whisk / Ladle / Tongs": ("Varilla / Cazo / Pinzas", "Schneebesen / Schöpfkelle / Zange"), "Spatula / Fish slice": ("Espátula / Pala de pescado", "Spatel / Fischwender"),
+    "Chinois / Sieve": ("Chino / Colador", "Spitzsieb / Sieb"), "Mandoline / Blender / Robot coupe": ("Mandolina / Batidora / Robot coupe", "Gemüsehobel / Mixer / Robot Coupe"),
+    "Vacuum packer": ("Envasadora al vacío", "Vakuumiergerät"), "Pass / Heat lamp": ("Pase / Lámpara de calor", "Pass / Wärmelampe"),
+    "Beef tenderloin / Sirloin / Ribeye": ("Solomillo / Lomo bajo / Lomo alto (ribeye)", "Rinderfilet / Roastbeef / Entrecôte (Ribeye)"), "Pork neck / Pork loin / Belly": ("Cabezada / Lomo / Panceta de cerdo", "Schweinenacken / Schweinerücken / Bauch"),
+    "Lamb leg / Lamb rack": ("Pierna / Costillar de cordero", "Lammkeule / Lammkarree"), "Chicken breast / thigh / wings": ("Pechuga / Contramuslo / Alitas de pollo", "Hähnchenbrust / -schenkel / -flügel"),
+    "Minced meat": ("Carne picada", "Hackfleisch"), "Bones / Stock / Broth": ("Huesos / Fondo / Caldo", "Knochen / Fond / Brühe"), "Sea bass / Sea bream / Trout / Salmon": ("Lubina / Dorada / Trucha / Salmón", "Wolfsbarsch / Dorade / Forelle / Lachs"),
+    "Prawns / Mussels / Squid": ("Gambas / Mejillones / Calamar", "Garnelen / Miesmuscheln / Kalmar"), "White cheese / Yellow cheese": ("Queso fresco / Queso curado", "Weißkäse (Feta-Art) / Schnittkäse"),
+    "Butter / Cream / Yoghurt": ("Mantequilla / Nata / Yogur", "Butter / Sahne / Joghurt"), "Flour / Breadcrumbs / Yeast": ("Harina / Pan rallado / Levadura", "Mehl / Semmelbrösel / Hefe"),
+    "Onion / Garlic / Leek / Celery": ("Cebolla / Ajo / Puerro / Apio", "Zwiebel / Knoblauch / Lauch / Sellerie"), "Pepper (vegetable) / Chilli": ("Pimiento / Guindilla", "Paprika (Gemüse) / Chili"),
+    "Parsley / Dill / Savory": ("Perejil / Eneldo / Ajedrea", "Petersilie / Dill / Bohnenkraut"), "Sunflower oil / Olive oil / Vinegar": ("Aceite de girasol / Aceite de oliva / Vinagre", "Sonnenblumenöl / Olivenöl / Essig"),
+    "Salt / Black pepper / Paprika": ("Sal / Pimienta negra / Pimentón", "Salz / Schwarzer Pfeffer / Paprikapulver"),
+    "Use-by / Best before": ("Fecha de caducidad / Consumo preferente", "Verbrauchsdatum / Mindesthaltbarkeitsdatum"), "Label / Date label": ("Etiqueta / Etiqueta con fecha", "Etikett / Datumsetikett"),
+    "FIFO (first in, first out)": ("FIFO (primero en entrar, primero en salir)", "FIFO (first in, first out)"), "Cross-contamination": ("Contaminación cruzada", "Kreuzkontamination"),
+    "Thaw (in the fridge)": ("Descongelar (en cámara)", "Auftauen (im Kühlschrank)"), "Cool down / Chill / Freeze": ("Enfriar / Refrigerar / Congelar", "Abkühlen / Kühlen / Einfrieren"),
+    "Cling film / Container / Lid": ("Film transparente / Recipiente / Tapa", "Frischhaltefolie / Behälter / Deckel"), "Sanitiser / Detergent": ("Desinfectante / Detergente", "Desinfektionsmittel / Reinigungsmittel"),
+    "Gloves / Apron / Hairnet": ("Guantes / Delantal / Redecilla", "Handschuhe / Schürze / Haarnetz"), "Temperature log": ("Registro de temperaturas", "Temperaturprotokoll"), "Waste / Spoilage": ("Desperdicio / Producto estropeado", "Abfall / Verderb"),
+}
+
+# ---------- articles (our own text) ----------
+ARTS = [
+    {"tool": "cost", "en": dict(slug="food-cost-menu-price", t="Food cost: how to price a dish so the kitchen makes money", d="How chefs calculate portion cost, food cost % and the menu price, with VAT, rounding and a worked example.",
+        b=[("Start from the portion cost", ["Food cost starts with the tech card. Cost every ingredient at the price you pay, adjusted for trim: a kilo of whole salmon at €12 that yields 55 % skinless fillet really costs €21.80 per kilo of fillet. Add the cost of every component, divide by the number of portions in the batch, and you have the portion cost."]),
+           ("Pick a target food cost %", ["Food cost % is portion cost divided by the net selling price. Most à la carte kitchens work between 25 and 35 %. Banquets and buffets plan for 25–30 % because volumes are known. Expensive proteins run higher, desserts and starters lower: the menu as a whole has to hit the target, not every dish."]),
+           ("From cost to menu price", ["Net price = portion cost ÷ target %. With a portion cost of €3.20 and a 30 % target the net price is €10.67. Add VAT for the price the guest sees: at 10 % VAT that is €11.73, which most menus round up to €11.90 or €12.00. Always round up, so the real food cost stays at or below the target.", "Check it the other way too: if the menu says €12 with VAT, the net price is €10.91 and the food cost is 29.3 %."]),
+           ("Keep it true", ["Prices change every season. Re-cost the menu when a supplier price list changes and at least every quarter, and weigh real portions at the pass from time to time: an extra 20 g of a €40/kg protein is €0.80 on every plate."])]),
+     "es": dict(slug="escandallo-precio-de-un-plato", t="Escandallo: cómo poner precio a un plato para que la cocina gane dinero", d="Cómo calculan los chefs el coste por ración, el % de food cost y el precio de carta, con IVA, redondeo y un ejemplo.",
+        b=[("Empieza por el coste por ración", ["El escandallo parte de la ficha técnica. Valora cada ingrediente al precio que pagas, ajustado por la merma: un kilo de salmón entero a 12 € que rinde un 55 % de lomo sin piel cuesta en realidad 21,80 € por kilo de lomo. Suma el coste de todas las elaboraciones, divide por las raciones del lote y tienes el coste por ración."]),
+           ("Elige un % de food cost objetivo", ["El food cost es el coste por ración dividido por el precio de venta sin IVA. La mayoría de cocinas a la carta trabajan entre el 25 y el 35 %. Banquetes y bufés planifican un 25–30 % porque conocen los volúmenes. Las proteínas caras van más altas, postres y entrantes más bajos: es la carta en conjunto la que debe cumplir el objetivo."]),
+           ("Del coste al precio de carta", ["Precio sin IVA = coste por ración ÷ % objetivo. Con un coste de 3,20 € y un objetivo del 30 %, el precio sin IVA es 10,67 €. Con un 10 % de IVA, el cliente ve 11,73 €, que la mayoría de cartas redondea a 11,90 o 12,00 €. Redondea siempre hacia arriba para que el food cost real quede en el objetivo o por debajo.", "Compruébalo al revés: si la carta dice 12 € con IVA, el precio sin IVA es 10,91 € y el food cost es del 29,3 %."]),
+           ("Mantenlo al día", ["Los precios cambian cada temporada. Vuelve a escandallar cuando cambie la tarifa de un proveedor y como mínimo cada trimestre, y pesa raciones reales en el pase de vez en cuando: 20 g de más de una proteína a 40 €/kg son 0,80 € en cada plato."])]),
+     "de": dict(slug="wareneinsatz-preis-kalkulieren", t="Wareneinsatz: ein Gericht so kalkulieren, dass die Küche Geld verdient", d="Wie Köche Portionskosten, Wareneinsatz in % und den Kartenpreis berechnen, mit Mehrwertsteuer, Rundung und einem Rechenbeispiel.",
+        b=[("Mit den Portionskosten anfangen", ["Die Kalkulation beginnt mit der Rezeptur. Jede Zutat wird zum Einkaufspreis bewertet, bereinigt um den Putzverlust: ein Kilo ganzer Lachs für 12 €, der 55 % Filet ohne Haut ergibt, kostet in Wahrheit 21,80 € pro Kilo Filet. Alle Komponenten addieren, durch die Portionen der Charge teilen, und du hast die Portionskosten."]),
+           ("Einen Ziel-Wareneinsatz wählen", ["Wareneinsatz in % sind die Portionskosten geteilt durch den Nettoverkaufspreis. Die meisten À-la-carte-Küchen arbeiten mit 25 bis 35 %. Bankett und Buffet planen mit 25–30 %, weil die Mengen bekannt sind. Teure Proteine liegen höher, Desserts und Vorspeisen niedriger: die Karte als Ganzes muss das Ziel erreichen."]),
+           ("Von den Kosten zum Kartenpreis", ["Nettopreis = Portionskosten ÷ Ziel-%. Bei 3,20 € Portionskosten und 30 % Ziel liegt der Nettopreis bei 10,67 €. Mit 7 % MwSt. sieht der Gast 11,42 €, auf der Karte meist 11,50 oder 11,90 €. Immer aufrunden, damit der echte Wareneinsatz beim Ziel oder darunter bleibt.", "Auch umgekehrt prüfen: steht 12 € brutto auf der Karte, sind das bei 7 % MwSt. 11,21 € netto und 28,5 % Wareneinsatz."]),
+           ("Aktuell bleiben", ["Preise ändern sich mit jeder Saison. Kalkuliere neu, wenn sich eine Lieferantenpreisliste ändert, mindestens aber jedes Quartal, und wiege ab und zu echte Portionen am Pass: 20 g zu viel von einem Protein für 40 €/kg sind 0,80 € auf jedem Teller."])])},
+    {"tool": "trim", "en": dict(slug="gross-net-weight-order", t="Gross and net weight: how much to order for a banquet", d="Trim loss and cooking loss in two steps: how chefs work out the raw quantity to order for the cooked portions they serve.",
+        b=[("Two losses, two steps", ["Between the delivery and the plate a product loses weight twice. First the trim: peel, bones, skin, cores and the parts you cut away. Then the cooking loss: water and fat that leave in the pan or the oven. Work them out one after the other, never as one guess."]),
+           ("A worked example", ["A banquet for 120 guests with 150 g of cooked beef tenderloin each needs 18 kg cooked. Roasted tenderloin yields about 77 %, so you need 18 ÷ 0.77 = 23.4 kg trimmed raw meat. Trimming loses about 22 %, so you order 23.4 ÷ 0.78 = 30 kg as bought. Ordering 18 kg plus \"a bit\" would leave a third of the room without a main course."]),
+           ("Measure your own numbers", ["Published yields are averages. Your supplier, the size of the pieces and the cook all change them. Run a yield test: weigh the product as delivered, after trimming and after cooking, write the % on the tech card, and repeat it when you change supplier."]),
+           ("Then add a small reserve", ["For banquets add 3–5 % on top for replacements and the pass. On a buffet, where guests serve themselves, plan by the portion weights of your buffet standard rather than per plate."])]),
+     "es": dict(slug="peso-bruto-neto-cuanto-pedir", t="Peso bruto y neto: cuánto pedir para un banquete", d="Merma y pérdida por cocción en dos pasos: cómo calculan los chefs la cantidad en crudo para las raciones cocinadas que sirven.",
+        b=[("Dos pérdidas, dos pasos", ["Entre la entrega y el plato un producto pierde peso dos veces. Primero la merma: piel, huesos, espinas, corazones y todo lo que se recorta. Después la pérdida por cocción: agua y grasa que se quedan en la sartén o el horno. Calcúlalas una tras otra, nunca a ojo."]),
+           ("Un ejemplo", ["Un banquete de 120 comensales con 150 g de solomillo cocinado por persona necesita 18 kg cocinados. El solomillo asado rinde un 77 %, así que necesitas 18 ÷ 0,77 = 23,4 kg de carne limpia en crudo. La limpieza pierde un 22 %, así que pides 23,4 ÷ 0,78 = 30 kg en bruto. Pedir 18 kg y \"un poco más\" dejaría a un tercio de la sala sin plato principal."]),
+           ("Mide tus propios números", ["Los rendimientos publicados son medias. Tu proveedor, el tamaño de las piezas y el cocinero los cambian. Haz una prueba de rendimiento: pesa el producto tal como llega, después de limpiarlo y después de cocinarlo, anota el % en la ficha técnica y repítelo cuando cambies de proveedor."]),
+           ("Y añade una pequeña reserva", ["En banquetes suma un 3–5 % para reposiciones y el pase. En un bufé, donde el cliente se sirve solo, planifica según los gramajes de tu estándar de bufé y no por plato."])]),
+     "de": dict(slug="brutto-netto-bestellmenge", t="Brutto und netto: wie viel du für ein Bankett bestellst", d="Putzverlust und Garverlust in zwei Schritten: wie Köche die Rohware für die gegarten Portionen berechnen, die sie servieren.",
+        b=[("Zwei Verluste, zwei Schritte", ["Zwischen Lieferung und Teller verliert ein Produkt zweimal Gewicht. Zuerst beim Putzen: Schale, Knochen, Haut, Strunk und alles, was weggeschnitten wird. Dann beim Garen: Wasser und Fett, die in Pfanne oder Ofen bleiben. Rechne beides nacheinander, nie als eine Schätzung."]),
+           ("Ein Rechenbeispiel", ["Ein Bankett für 120 Gäste mit 150 g gegartem Rinderfilet pro Person braucht 18 kg gegart. Gebratenes Filet ergibt etwa 77 %, du brauchst also 18 ÷ 0,77 = 23,4 kg pariertes Rohfleisch. Beim Parieren gehen etwa 22 % verloren, also bestellst du 23,4 ÷ 0,78 = 30 kg brutto. Wer 18 kg und \"etwas mehr\" bestellt, lässt ein Drittel des Saals ohne Hauptgang."]),
+           ("Eigene Zahlen messen", ["Veröffentlichte Ausbeuten sind Durchschnittswerte. Lieferant, Stückgröße und Koch verändern sie. Mach einen Ausbeutetest: Ware wie geliefert wiegen, nach dem Putzen und nach dem Garen, den Prozentwert in die Rezeptur schreiben und bei einem Lieferantenwechsel wiederholen."]),
+           ("Dann eine kleine Reserve", ["Beim Bankett 3–5 % für Nachlieferungen und den Pass dazurechnen. Beim Buffet, wo sich die Gäste selbst bedienen, nach den Portionsgewichten deines Buffetstandards planen und nicht pro Teller."])])},
+    {"tool": "done", "en": dict(slug="cooling-cooked-food-safely", t="Cooling cooked food safely: cook-chill in a professional kitchen", d="Why cooked food must cool fast, the usual HACCP limits, how to cool big batches, labelling and reheating.",
+        b=[("Why speed matters", ["Bacteria grow fastest between about 10 and 60 °C. A stockpot of soup left to cool on the stove can sit in that range for many hours, and some bacteria form spores and toxins that reheating does not destroy. Cooling is a critical control point in every HACCP plan."]),
+           ("The usual limits", ["Many HACCP plans set two steps: the core goes from 60 °C to 10 °C or below within 2 hours, and the food is then stored at 0–4 °C. Some countries set stricter limits, for example 90 minutes. Use the numbers in your own HACCP plan and write the times and temperatures in the cooling log."]),
+           ("How to cool big batches", ["Use a blast chiller when you have one. Without it, divide the batch: shallow gastronorm pans no deeper than 5 cm, joints cut into pieces under 2.5 kg, stocks and sauces in an ice bath with stirring. Never put a hot full pot into the walk-in: it warms everything around it."]),
+           ("Label and reheat", ["Cover, label with the product, the date and time, and the use-by. Most cooked and chilled items keep 3 days at 0–4 °C unless your plan says otherwise. Reheat once, quickly, to at least 75 °C in the core, and do not cool the same food a second time."])]),
+     "es": dict(slug="enfriar-alimentos-cocinados", t="Enfriar alimentos cocinados con seguridad: cocinar-enfriar en cocina profesional", d="Por qué lo cocinado debe enfriarse rápido, los límites APPCC habituales, cómo enfriar lotes grandes, el etiquetado y la regeneración.",
+        b=[("Por qué importa la rapidez", ["Las bacterias crecen más rápido entre unos 10 y 60 °C. Una marmita de sopa que se enfría sobre el fogón puede pasar muchas horas en ese rango, y algunas bacterias forman esporas y toxinas que el recalentado no destruye. El enfriamiento es un punto de control crítico en todo plan APPCC."]),
+           ("Los límites habituales", ["Muchos planes APPCC fijan dos fases: el interior pasa de 60 °C a 10 °C o menos en 2 horas y después el alimento se guarda a 0–4 °C. Algunos países son más estrictos, por ejemplo 90 minutos. Usa los valores de tu propio plan y anota horas y temperaturas en el registro de enfriamiento."]),
+           ("Cómo enfriar lotes grandes", ["Usa el abatidor si lo tienes. Si no, divide el lote: bandejas gastronorm planas de no más de 5 cm, piezas de carne de menos de 2,5 kg, fondos y salsas en baño de hielo removiendo. Nunca metas una olla llena y caliente en la cámara: calienta todo lo que tiene alrededor."]),
+           ("Etiqueta y regenera", ["Tapa y etiqueta con el producto, la fecha y la hora, y la fecha de consumo. La mayoría de elaboraciones cocinadas y enfriadas duran 3 días a 0–4 °C salvo que tu plan diga otra cosa. Regenera una sola vez, rápido, hasta al menos 75 °C en el interior, y no vuelvas a enfriar el mismo alimento."])]),
+     "de": dict(slug="gegarte-speisen-sicher-abkuehlen", t="Gegarte Speisen sicher abkühlen: Cook & Chill in der Profiküche", d="Warum Gegartes schnell abkühlen muss, die üblichen HACCP-Grenzwerte, wie man große Mengen kühlt, Etikettierung und Regenerieren.",
+        b=[("Warum Tempo zählt", ["Bakterien vermehren sich am schnellsten zwischen etwa 10 und 60 °C. Ein Topf Suppe, der auf dem Herd abkühlt, kann viele Stunden in diesem Bereich bleiben, und manche Bakterien bilden Sporen und Toxine, die beim Aufwärmen nicht zerstört werden. Das Abkühlen ist in jedem HACCP-Konzept ein kritischer Kontrollpunkt."]),
+           ("Die üblichen Grenzwerte", ["Viele HACCP-Konzepte legen zwei Stufen fest: der Kern geht innerhalb von 2 Stunden von 60 °C auf 10 °C oder darunter, danach wird bei 0–4 °C gelagert. Manche Länder sind strenger, zum Beispiel 90 Minuten. Nutze die Werte deines eigenen Konzepts und trage Zeiten und Temperaturen ins Abkühlprotokoll ein."]),
+           ("Große Mengen abkühlen", ["Wenn vorhanden, den Schockkühler nutzen. Sonst die Menge teilen: flache GN-Behälter, höchstens 5 cm hoch, Fleischstücke unter 2,5 kg, Fonds und Saucen im Eisbad unter Rühren. Nie einen vollen heißen Topf ins Kühlhaus stellen: er erwärmt alles um sich herum."]),
+           ("Etikettieren und regenerieren", ["Abdecken, mit Produkt, Datum und Uhrzeit und Verbrauchsdatum etikettieren. Die meisten gegarten und gekühlten Speisen halten 3 Tage bei 0–4 °C, sofern dein Konzept nichts anderes sagt. Nur einmal regenerieren, schnell, auf mindestens 75 °C Kerntemperatur, und dieselbe Speise nicht ein zweites Mal abkühlen."])])},
+]
+ART_HEAD = {"en": ("Articles for professional cooks", "Short, practical articles on costing, ordering and food safety, written by a working chef."),
+            "es": ("Artículos para cocineros profesionales", "Artículos cortos y prácticos sobre escandallos, pedidos y seguridad alimentaria, escritos por un chef en activo."),
+            "de": ("Artikel für Profiköche", "Kurze, praktische Artikel über Kalkulation, Bestellung und Lebensmittelsicherheit, geschrieben von einem aktiven Küchenchef.")}
+
+# ---------- schools and kitchen teams ----------
+SCHOOLS = {
+    "en": dict(t="Chefsheet for culinary schools: lessons, tests and {n} tech cards | Chefsheet", h1="For culinary schools and apprenticeships",
+               lead="A free kitchen app your students keep after the course: lessons with tests and certificates, a glossary, kitchen calculators and {n} professional tech cards in grams.",
+               f=[("{m} training modules", "From knife skills, food safety and allergens to sauces, butchery, pastry, bread, banquets and modern techniques. Each lesson has key points, tables and common mistakes."),
+                  ("Tests and certificates", "Every module ends with a test. Students who pass get a certificate they can show to the teacher or to their first chef."),
+                  ("Real tech cards", "Batch recipes in grams with yields, methods, storage, 14 allergens and nutrition. Students scale them, cost them and cook from them in class."),
+                  ("Kitchen maths", "Food cost, trim loss, cooking yield, brines, baker's %, gastronorm pans and unit conversion: the numbers every cook needs at the station."),
+                  ("Works offline, free", "No accounts needed, no ads. It runs on any phone or tablet and in the browser, so it works in a teaching kitchen with poor signal.")],
+               cta="Using Chefsheet with a class?", ctap="Write to me: I can set up modules and tech cards for your course plan and help you start.", btn="Write to me"),
+    "es": dict(t="Chefsheet para escuelas de cocina: lecciones, tests y {n} fichas técnicas | Chefsheet", h1="Para escuelas de cocina y formación profesional",
+               lead="Una app de cocina gratuita que tus alumnos conservan después del curso: lecciones con tests y certificados, glosario, calculadoras y {n} fichas técnicas profesionales en gramos.",
+               f=[("{m} módulos de formación", "De cortes, seguridad alimentaria y alérgenos a salsas, despiece, pastelería, panadería, banquetes y técnicas modernas. Cada lección tiene puntos clave, tablas y errores frecuentes."),
+                  ("Tests y certificados", "Cada módulo termina con un test. Quien lo aprueba obtiene un certificado para enseñar al profesor o a su primer chef."),
+                  ("Fichas técnicas reales", "Recetas por lotes en gramos con rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Los alumnos las escalan, las escandallan y cocinan con ellas en clase."),
+                  ("Matemáticas de cocina", "Escandallo, merma, rendimiento, salmueras, porcentaje panadero, bandejas gastronorm y conversión de medidas: los números que todo cocinero necesita en su partida."),
+                  ("Sin conexión y gratis", "Sin cuentas ni anuncios. Funciona en cualquier móvil, tableta y en el navegador, también en un aula-cocina con mala cobertura.")],
+               cta="¿Usas Chefsheet con un grupo?", ctap="Escríbeme: puedo preparar módulos y fichas técnicas según tu programa y ayudarte a empezar.", btn="Escríbeme"),
+    "de": dict(t="Chefsheet für Kochschulen: Lektionen, Tests und {n} Rezepturen | Chefsheet", h1="Für Kochschulen und die Ausbildung",
+               lead="Eine kostenlose Küchen-App, die deine Auszubildenden nach dem Kurs behalten: Lektionen mit Tests und Zertifikaten, Glossar, Küchenrechner und {n} professionelle Rezepturen in Gramm.",
+               f=[("{m} Schulungsmodule", "Von Messertechnik, Lebensmittelsicherheit und Allergenen bis zu Saucen, Zerlegen, Patisserie, Brot, Bankett und modernen Techniken. Jede Lektion hat Kernpunkte, Tabellen und typische Fehler."),
+                  ("Tests und Zertifikate", "Jedes Modul endet mit einem Test. Wer besteht, bekommt ein Zertifikat für den Lehrer oder den ersten Küchenchef."),
+                  ("Echte Rezepturen", "Chargenrezepte in Gramm mit Ausbeute, Zubereitung, Lagerung, 14 Allergenen und Nährwerten. Die Auszubildenden skalieren, kalkulieren und kochen damit im Unterricht."),
+                  ("Küchenmathe", "Wareneinsatz, Putzverlust, Garausbeute, Laken, Bäckerprozent, GN-Behälter und Einheiten: die Zahlen, die jeder Koch am Posten braucht."),
+                  ("Offline und kostenlos", "Keine Konten, keine Werbung. Läuft auf jedem Handy, Tablet und im Browser, auch in einer Lehrküche mit schlechtem Empfang.")],
+               cta="Chefsheet mit einer Klasse nutzen?", ctap="Schreib mir: ich richte Module und Rezepturen nach deinem Lehrplan ein und helfe beim Start.", btn="Schreib mir"),
+}
+TEAMS = {
+    "en": dict(t="Chefsheet for kitchen teams: tech cards, order lists, HACCP logs | Chefsheet", h1="For kitchen teams in hotels, banquets and restaurants",
+               lead="One standard for the whole brigade: the same tech cards, the same portions, the same order list. Free for every cook.",
+               f=[("Your tech cards, one standard", "Write your own tech cards or start from {n} professional ones. Everyone cooks the same grams, the same method and the same plating."),
+                  ("Order lists in a minute", "Pick the dishes and the number of guests: the order list adds up every product with trim losses, grouped by section and supplier. Send it as PDF or CSV."),
+                  ("HACCP logs", "Fridge temperatures, cooling and deliveries with a monthly PDF for the inspector. Turn it on in Settings when your kitchen needs it."),
+                  ("Onboarding new cooks", "A first-week plan, short lessons and tests, a glossary for cooks who speak another language, and an allergen matrix with a QR for guests."),
+                  ("Shared kitchen (pilot)", "A shared space for the team with roles and the same recipes on every phone. We are testing it with a few kitchens in spring 2027.")],
+               cta="Want your kitchen in the pilot?", ctap="Free for pilot kitchens. Tell me what you cook and how big the team is.", btn="Join the pilot"),
+    "es": dict(t="Chefsheet para equipos de cocina: fichas técnicas, pedidos, registros APPCC | Chefsheet", h1="Para equipos de cocina de hoteles, banquetes y restaurantes",
+               lead="Un estándar para toda la brigada: las mismas fichas, las mismas raciones, la misma lista de pedido. Gratis para cada cocinero.",
+               f=[("Tus fichas, un estándar", "Escribe tus propias fichas técnicas o parte de {n} fichas profesionales. Todos cocinan los mismos gramos, la misma elaboración y el mismo emplatado."),
+                  ("Pedidos en un minuto", "Elige los platos y el número de comensales: la lista de pedido suma cada producto con mermas, agrupado por partida y proveedor. Envíala en PDF o CSV."),
+                  ("Registros APPCC", "Temperaturas de cámaras, enfriamiento y recepción, con un PDF mensual para la inspección. Actívalo en Ajustes cuando tu cocina lo necesite."),
+                  ("Incorporar cocineros", "Un plan para la primera semana, lecciones cortas y tests, un glosario para cocineros de otros idiomas y una matriz de alérgenos con QR para los clientes."),
+                  ("Cocina compartida (piloto)", "Un espacio común para el equipo con roles y las mismas recetas en cada móvil. Lo probamos con algunas cocinas en primavera de 2027.")],
+               cta="¿Quieres tu cocina en el piloto?", ctap="Gratis para las cocinas piloto. Cuéntame qué cocinas y cuántos sois.", btn="Unirme al piloto"),
+    "de": dict(t="Chefsheet für Küchenteams: Rezepturen, Bestelllisten, HACCP-Protokolle | Chefsheet", h1="Für Küchenteams in Hotel, Bankett und Restaurant",
+               lead="Ein Standard für die ganze Brigade: dieselben Rezepturen, dieselben Portionen, dieselbe Bestellliste. Kostenlos für jeden Koch.",
+               f=[("Deine Rezepturen, ein Standard", "Schreib eigene Rezepturen oder starte mit {n} professionellen. Alle kochen dieselben Gramm, dieselbe Zubereitung und dasselbe Anrichten."),
+                  ("Bestellliste in einer Minute", "Gerichte und Gästezahl wählen: die Bestellliste summiert jedes Produkt mit Putzverlust, nach Posten und Lieferant gruppiert. Als PDF oder CSV senden."),
+                  ("HACCP-Protokolle", "Kühltemperaturen, Abkühlen und Wareneingang mit Monats-PDF für die Kontrolle. In den Einstellungen einschalten, wenn deine Küche es braucht."),
+                  ("Neue Köche einarbeiten", "Ein Plan für die erste Woche, kurze Lektionen und Tests, ein Glossar für Köche mit anderer Sprache und eine Allergenmatrix mit QR für Gäste."),
+                  ("Gemeinsame Küche (Pilot)", "Ein gemeinsamer Bereich für das Team mit Rollen und denselben Rezepten auf jedem Handy. Wir testen ihn im Frühjahr 2027 mit einigen Küchen.")],
+               cta="Deine Küche im Pilot?", ctap="Kostenlos für Pilotküchen. Erzähl mir, was du kochst und wie groß das Team ist.", btn="Beim Pilot mitmachen"),
+}
+TOOL_HEAD = {"en": ("Free kitchen calculators for chefs", "Food cost, trim loss, cooking yield, brines, units and gastronorm pans. They work in the browser, on the phone, with no sign-up."),
+             "es": ("Calculadoras de cocina gratuitas para chefs", "Escandallo, merma, rendimiento, salmueras, medidas y bandejas gastronorm. Funcionan en el navegador y en el móvil, sin registro."),
+             "de": ("Kostenlose Küchenrechner für Köche", "Wareneinsatz, Putzverlust, Garausbeute, Laken, Einheiten und GN-Behälter. Im Browser und auf dem Handy, ohne Anmeldung.")}
+TOOL_FOR_LESSON = {"cost": "cost", "yield": "yield", "salt": "salt", "doneness": "done"}
+LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt"}
+
+
+def build(ctx):
+    page, e, buttons, contact = ctx["page"], ctx["e"], ctx["buttons"], ctx["contact"]
+    learn, recipe_url, names, out = ctx["learn"], ctx["recipe_url"], ctx["names"], ctx["out"]
+    n_rec = f'{len(recipe_url):,}'; n_mod = len(learn["mods"])
+    urls = []
+    with open(os.path.join(out, "t.js"), "w") as f: f.write(CALC_JS)
+    calc_url = {k: {l: sp("tools", l) + C_TXT[k][l]["slug"] + "/" for l in LANGS} for k in C_ORDER}
+    rlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}</a>' if i in recipe_url else e(names.get(i, ""))
+
+    # calculators
+    for lang in LANGS:
+        cards = ""
+        for k in C_ORDER:
+            T = C_TXT[k][lang]
+            others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
+            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
+                   f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
+                   f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script>"}'
+            page(calc_url[k][lang], T["h1"] + " | Chefsheet", T["desc"], body, None, lang, calc_url[k])
+            urls.append(calc_url[k][lang])
+            cards += f'<a class="card kv" href="{calc_url[k][lang]}"><b>{T["h1"]}</b><small>{T["lead"]}</small></a>'
+        h, ld = TOOL_HEAD[lang]
+        extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
+        page(sp("tools", lang), h + " | Chefsheet", ld, f'<h1>{h}</h1><p class="lead">{ld}</p><div class="grid">{cards}</div>{extra}', None, lang, alts_of("tools"))
+        urls.append(sp("tools", lang))
+
+    # glossary
+    for lang in LANGS:
+        h1, lead, ce, cs, cd = GL_HEAD[lang]
+        gi = 0 if lang == "es" else 1
+        secs = ""
+        for g, items in learn["gloss"]:
+            gname = g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi]
+            trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(GL.get(x[0], ("", ""))[0])}</td><td>{e(GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
+            secs += f'<h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div>'
+        page(sp("gloss", lang), h1 + " | Chefsheet", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p>{secs}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
+        urls.append(sp("gloss", lang))
+
+    # articles
+    for lang in LANGS:
+        lst = ""
+        for a in ARTS:
+            A = a[lang]; u = sp("arts", lang) + A["slug"] + "/"
+            words = sum(len(p.split()) for _, ps in A["b"] for p in ps)
+            body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in A["b"])
+            ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Chefsheet"}}
+            tool = calc_url[a["tool"]][lang]
+            page(u, A["t"] + " | Chefsheet", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
+                 f'<p><a class="btn p" href="{tool}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"]}</a></p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>',
+                 ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
+            urls.append(u)
+            lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])} · {max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
+        h, d = ART_HEAD[lang]
+        page(sp("arts", lang), h + " | Chefsheet", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list">{lst}</ul>', None, lang, alts_of("arts"))
+        urls.append(sp("arts", lang))
+
+    # schools and teams
+    for key, D in (("schools", SCHOOLS), ("teams", TEAMS)):
+        for lang in LANGS:
+            T = D[lang]
+            fs = "".join(f'<div class="card"><h3 style="margin-top:0">{h.format(n=n_rec, m=n_mod)}</h3><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
+            subj = "Chefsheet%20for%20schools" if key == "schools" else "Chefsheet%20kitchen%20pilot"
+            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>'
+                 f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
+            urls.append(sp(key, lang))
+
+    # reference tables (English)
+    idx = ""
+    for m in learn["mods"]:
+        items = ""
+        for x in m["L"]:
+            if not x.get("tb"): continue
+            u = f'/reference/{x["id"]}/'
+            tabs = ""
+            for tb in x["tb"]:
+                th = "".join(f"<th>{e(c)}</th>" for c in tb["h"])
+                trs = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in tb["r"])
+                tabs += f'<h2>{e(tb["c"])}</h2><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+            mist = ("<h2>Common mistakes</h2><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
+            tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
+            tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"]}</a></p>' if tk else ""
+            caps = ", ".join(tb["c"] for tb in x["tb"])
+            page(u, f'{x["t"]}: {caps} | Chefsheet', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
+                 f'<p class="crumb"><a href="/reference/">Reference tables</a> › {e(m["t"])}</p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{tabs}{mist}{tool}'
+                 f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
+            urls.append(u)
+            items += f'<li><a href="{u}">{e(x["t"])}<small>{e(caps)}</small></a></li>'
+        if items: idx += f'<h2>{e(m["t"])}</h2><ul class="list grid">{items}</ul>'
+    page("/reference/", "Reference tables for professional cooks | Chefsheet", "Kitchen reference tables from the Chefsheet lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
+         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Chefsheet lessons: temperatures, yields, ratios, salting, storage and service standards.</p>{idx}')
+    urls.append("/reference/")
+
+    # holiday menus (English)
+    packs = json.load(open(os.path.join(ctx["root"], "tools/site-data/seasons.json"), encoding="utf-8"))
+    today = datetime.date.today().isoformat()
+    by = {}
+    for s in packs: by.setdefault(re.sub(r"-\d{4}$", "", s["id"]), []).append(s)
+    hl = []
+    for key, lst in by.items():
+        lst.sort(key=lambda s: s["from"])
+        s = next((x for x in lst if x["to"] >= today), lst[-1])
+        name = re.sub(r"\s+20\d\d$", "", s["name"])
+        u = f"/holidays/{key}/"
+        secs = "".join(f'<h2>{e(t)}</h2><ul class="list grid">' + "".join(f"<li>{rlink(i)}</li>" for i in ids if i in recipe_url) + "</ul>" for t, ids in s["secs"] if any(i in recipe_url for i in ids))
+        menu = ""
+        if s.get("menu"):
+            M = s["menu"]
+            menu = f'<h2>Set menu: {e(M["name"])}</h2><p class="note">Planned for {M["pax"]} guests. In the app it loads into an order list for any number of guests.</p><div class="tw"><table class="rt"><tbody>' + \
+                   "".join(f"<tr><td>{e(c)}</td><td>{rlink(i)}</td></tr>" for c, i in M["lines"]) + "</tbody></table></div>"
+        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in s["plan"]) + "</tbody></table></div>") if s.get("plan") else ""
+        n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
+        page(u, f"{name}: tech cards, banquet menu and prep plan | Chefsheet", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
+             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{secs}'
+             f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
+        urls.append(u)
+        hl.append((s["from"] if s["to"] >= today else "9" + s["from"], f'<a class="card kv" href="{u}"><b>{e(name)}</b><small>{e(s["eyebrow"])} · {n_cards} tech cards</small></a>'))
+    hl.sort()
+    page("/holidays/", "Holiday menus for professional kitchens | Chefsheet", "Tech cards, banquet menus and prep timelines for Christmas, New Year, Lunar New Year, Ramadan, Easter, Thanksgiving, Diwali and other holidays around the world.",
+         f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p><div class="grid">{"".join(x[1] for x in hl)}</div>')
+    urls.append("/holidays/")
+    return urls

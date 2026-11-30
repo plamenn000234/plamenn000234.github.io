@@ -9,6 +9,8 @@ Cloudflare Pages: build command `python3 tools/build_site.py`, output directory 
 The app itself stays at APP (github.io); the site only links to it.
 """
 import html, json, os, re, shutil, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_extra as X
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
@@ -83,7 +85,7 @@ table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.
 .cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px;margin:28px 0}.cta h2{margin:0 0 6px}.cta p{margin:0;color:inherit;opacity:.8}.cta .btn{border-color:transparent}
 .lng{display:flex;gap:6px;margin-left:6px}.lng a{color:var(--muted);font-size:13px}.lng a[aria-current]{color:var(--ink)}
 .pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
-footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
+footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--muted)}footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 16px}
 nav.m a{white-space:nowrap}
 @media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .hide{display:none}.lng{margin-left:0}}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}}
@@ -115,9 +117,9 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/feature.png">
 <meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
-<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Chefsheet</a><nav class="m"><a href="/recipes/">{t["cards"]}</a><a class="hide" href="{px}/#tools">{t["tools"]}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
+<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Chefsheet</a><nav class="m"><a href="/recipes/">{t["cards"]}</a><a class="hide" href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
-    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Chefsheet</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a><a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
+    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Chefsheet</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
@@ -204,7 +206,7 @@ def main():
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v2.png"), os.path.join(OUT, "img/feature.png"))
     shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v3")))
     for f in shots: shutil.copy(os.path.join(ROOT, "store/screenshots-v3", f), os.path.join(OUT, "img", f))
-    open(os.path.join(OUT, "s.css"), "w").write(CSS.strip())
+    open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
 
     urls, by_folder, used = ["/", "/recipes/", "/services/"], {}, set()
@@ -272,7 +274,7 @@ def main():
         body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/c/{fslug}/">{e(fname)}</a>{' › ' + e(sub) if sub else ''}</p>
 <h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>
 {f'<p class="note">{e(d["yl"])}</p>' if d.get("yl") else ''}
-<div class="scale"><label for="px"><b>Portions</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">All grams follow. In the app: order lists, cost, cook mode with timers.</span></div>
+<div class="scale"><label for="px"><b>Portions</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">All grams follow. In the app: order lists, cost, cook mode with timers.</span><button class="btn pr" type="button" onclick="print()">Print or save as PDF</button></div>
 <div class="two"><section class="card"><h2 style="margin-top:0">Ingredients</h2>{ing_col}</section><section class="card"><h2 style="margin-top:0">Method</h2>{step_col}
 {f'<h3>Storage and service</h3><p>{e(d["st"])}</p>' if d.get("st") else ''}</section></div>
 <h2>Allergens</h2>{alg_html}{nut}
@@ -319,6 +321,9 @@ def main():
 <div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p><div class="acts"><a class="btn p" href="{CONTACT}?subject=Chef%20services">{S["btn"]}</a></div></div><p class="note">{S["note"]}</p>""",
              None, lang, {k: PFX[k] + "/services/" for k in SERV})
         if lang != "en": urls += [px + "/", px + "/services/"]
+
+    names = {a[0]: a[1].split(" · ")[0] for a in rows}
+    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT))
 
     # sitemap, robots, 404
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:

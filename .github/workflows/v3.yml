@@ -1,7 +1,7 @@
 name: Chefsheet 3.0 checks
 on:
   pull_request:
-    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "r/**", "tools/build_site.py", ".github/workflows/v3.yml"]
+    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "r/**", "tools/build_site.py", "tools/site_extra.py", "tools/export_site_data.mjs", "tools/site-data/**", ".github/workflows/v3.yml"]
   push:
     branches: [main]
     paths: ["app/**", "v3/**"]
@@ -23,6 +23,8 @@ jobs:
         run: git diff --stat --exit-code -- ../v3 || (echo "Run 'npm run build' in app/ and commit v3/." && exit 1)
       - name: Every tech card has ingredients and steps
         run: python3 ../tools/check_cards.py
+      - name: Holiday data for the website is up to date
+        run: (cd .. && node tools/export_site_data.mjs) && git diff --stat --exit-code -- ../tools/site-data || (echo "Run 'node tools/export_site_data.mjs' and commit tools/site-data." && exit 1)
       - name: Website for chefsheet.app builds
         run: python3 ../tools/build_site.py
       - name: API tests (server/worker.js on Node with SQLite)
