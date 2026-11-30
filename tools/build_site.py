@@ -109,15 +109,15 @@ RW = {  # tech card page words
                nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
                scale="All grams follow. In the app: order lists, cost, cook mode with timers.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
                cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
-               title="{t} — tech card for {N} portions | Chefsheet", desc="Professional tech card: {t}{s}. {y}. Ingredients in grams, method, allergens{a}{k}. Scale it to your portions.",
-               c_title="{f}: {n} professional tech cards | Chefsheet", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
+               title="{t} — tech card for {N} portions | Toquebook", desc="Professional tech card: {t}{s}. {y}. Ingredients in grams, method, allergens{a}{k}. Scale it to your portions.",
+               c_title="{f}: {n} professional tech cards | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
                c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
     "es": dict(tc="Fichas técnicas", portions="raciones", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
                nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
                scale="Todos los gramos se ajustan. En la app: listas de pedido, escandallo, modo cocina con temporizadores.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
                cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
-               title="{t}: ficha técnica para {N} raciones | Chefsheet", desc="Ficha técnica profesional: {t}{s}. {y}. Ingredientes en gramos, elaboración, alérgenos{a}{k}. Escálala a tus raciones.",
-               c_title="{f}: {n} fichas técnicas profesionales | Chefsheet", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
+               title="{t}: ficha técnica para {N} raciones | Toquebook", desc="Ficha técnica profesional: {t}{s}. {y}. Ingredientes en gramos, elaboración, alérgenos{a}{k}. Escálala a tus raciones.",
+               c_title="{f}: {n} fichas técnicas profesionales | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
                c_lead="{n} fichas técnicas en gramos con rendimientos, alérgenos y nutrición.",
                alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Moluscos", "Altramuces", "Sulfitos"]),
 }
@@ -134,9 +134,9 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/feature.png">
 <meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
-<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Chefsheet</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a class="hide" href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
+<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a class="hide" href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
-    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Chefsheet</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
+    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
@@ -152,7 +152,7 @@ def get_app_buttons(id_=None, lang="en"):
 
 
 HOME = {
-    "en": dict(title="Chefsheet: tech cards and kitchen tools for professional chefs", desc="Free app for professional kitchens: {n} tech cards you can scale, order lists for suppliers, food cost, HACCP logs, kitchen calculators and training for cooks. No ads, works offline.",
+    "en": dict(title="Toquebook: tech cards and kitchen tools for professional chefs", desc="Free app for professional kitchens: {n} tech cards you can scale, order lists for suppliers, food cost, HACCP logs, kitchen calculators and training for cooks. No ads, works offline.",
                h1="Tech cards and kitchen tools for professional chefs", lead="Scale any recipe to your guests, get the order list for your supplier, train your team. Made by a working chef. Free, no ads, works offline.",
                s1="tech cards in grams", s2="collections", s3="kitchen tools", s4="training modules", what="What it does", bycoll="Tech cards by collection", all="All {n} collections",
                cta_h="Need tech cards for your own menu?", cta_p="Menu development, tech cards with food cost and allergens, kitchen launch and audit.",
@@ -162,7 +162,7 @@ HOME = {
                       ("Train the team", "Short lessons from knife skills to banquets, tests with certificates, a first-week plan for a new cook."),
                       ("Cook mode", "Big text, the screen stays on, tap a time in a step to start a timer."),
                       ("Holiday packs", "Before Christmas, New Year, Easter, Ramadan, Thanksgiving and other big holidays: festive tech cards, a menu and a prep timeline.")]),
-    "es": dict(title="Chefsheet: fichas técnicas y herramientas para chefs profesionales", desc="App gratuita para cocinas profesionales: {n} fichas técnicas escalables, listas de pedido para proveedores, escandallos, registros APPCC, calculadoras de cocina y formación. Sin anuncios, funciona sin conexión.",
+    "es": dict(title="Toquebook: fichas técnicas y herramientas para chefs profesionales", desc="App gratuita para cocinas profesionales: {n} fichas técnicas escalables, listas de pedido para proveedores, escandallos, registros APPCC, calculadoras de cocina y formación. Sin anuncios, funciona sin conexión.",
                h1="Fichas técnicas y herramientas de cocina para chefs profesionales", lead="Escala cualquier receta a tus comensales, obtén la lista de pedido para tu proveedor y forma a tu equipo. Hecha por un chef en activo. Gratis, sin anuncios, funciona sin conexión.",
                s1="fichas técnicas en gramos", s2="colecciones", s3="herramientas de cocina", s4="módulos de formación", what="Qué hace", bycoll="Fichas técnicas por colección", all="Las {n} colecciones",
                en_note="Las fichas técnicas están en inglés.", cta_h="¿Necesitas fichas técnicas para tu carta?", cta_p="Desarrollo de cartas, fichas técnicas con escandallo y alérgenos, apertura y auditoría de cocinas.",
@@ -172,7 +172,7 @@ HOME = {
                       ("Forma al equipo", "Lecciones cortas, de cortes a banquetes, tests con certificado y un plan para la primera semana de un nuevo cocinero."),
                       ("Modo cocina", "Letra grande, la pantalla no se apaga y un toque en un tiempo del paso inicia el temporizador."),
                       ("Packs festivos", "Antes de Navidad, Año Nuevo, Semana Santa, Ramadán, Acción de Gracias y otras grandes fiestas: fichas festivas, un menú y un plan de producción.")]),
-    "de": dict(title="Chefsheet: Rezepturen und Küchenwerkzeuge für Profiköche", desc="Kostenlose App für Profiküchen: {n} skalierbare Rezepturen, Bestelllisten für Lieferanten, Wareneinsatz, HACCP-Protokolle, Küchenrechner und Schulung. Ohne Werbung, funktioniert offline.",
+    "de": dict(title="Toquebook: Rezepturen und Küchenwerkzeuge für Profiköche", desc="Kostenlose App für Profiküchen: {n} skalierbare Rezepturen, Bestelllisten für Lieferanten, Wareneinsatz, HACCP-Protokolle, Küchenrechner und Schulung. Ohne Werbung, funktioniert offline.",
                h1="Rezepturen und Küchenwerkzeuge für Profiköche", lead="Jedes Rezept auf deine Gäste skalieren, die Bestellliste für den Lieferanten erstellen, das Team schulen. Von einem aktiven Küchenchef. Kostenlos, ohne Werbung, funktioniert offline.",
                s1="Rezepturen in Gramm", s2="Sammlungen", s3="Küchenwerkzeuge", s4="Schulungsmodule", what="Was die App kann", bycoll="Rezepturen nach Sammlung", all="Alle {n} Sammlungen",
                en_note="Die Rezepturen sind auf Englisch.", cta_h="Rezepturen für deine eigene Karte?", cta_p="Menüentwicklung, Rezepturen mit Wareneinsatz und Allergenen, Küchenaufbau und Audit.",
@@ -184,21 +184,21 @@ HOME = {
                       ("Feiertagspakete", "Vor Weihnachten, Silvester, Ostern, Ramadan, Thanksgiving und anderen großen Festen: festliche Rezepturen, ein Menü und ein Produktionsplan.")]),
 }
 SERV = {
-    "en": dict(title="Chef services: tech cards, menu development, kitchen launch | Chefsheet", desc="A working chef turns your menu into professional tech cards with food cost, allergens and nutrition, develops new menus and sets up kitchens.",
-               lead="I am a working chef and the author of Chefsheet. I turn menus into professional tech cards, develop new menus and set up kitchens. Your team gets the cards in the app, ready to scale and cook.",
-               pk=[("Tech cards for your menu", "from €15 per dish", ["Grams, batch yield and portion weight", "Method, storage and service temperatures", "14 allergens, nutrition, food cost", "PDF and in the Chefsheet app for your team"], "A menu of 40 dishes: about €600–1,200."),
+    "en": dict(title="Chef services: tech cards, menu development, kitchen launch | Toquebook", desc="A working chef turns your menu into professional tech cards with food cost, allergens and nutrition, develops new menus and sets up kitchens.",
+               lead="I am a working chef and the author of Toquebook. I turn menus into professional tech cards, develop new menus and set up kitchens. Your team gets the cards in the app, ready to scale and cook.",
+               pk=[("Tech cards for your menu", "from €15 per dish", ["Grams, batch yield and portion weight", "Method, storage and service temperatures", "14 allergens, nutrition, food cost", "PDF and in the Toquebook app for your team"], "A menu of 40 dishes: about €600–1,200."),
                    ("New menu", "from €1,500", ["Concept, dishes and testing", "Food cost and selling prices", "Tech cards and plating standards", "Training the brigade"], ""),
                    ("Kitchen launch or audit", "from €150 per day", ["HACCP logs and standards", "Prep lists, ordering, par levels", "Onboarding plan for new cooks", "Hotel, banquet and buffet operations"], "")],
                cta_h="Tell me about your kitchen", cta_p="What you cook, how many covers, what you need. I reply within two days.", btn="Write to me", note="Prices are a guide and depend on the scope. Work is done remotely or on site."),
-    "es": dict(title="Servicios de chef: fichas técnicas, desarrollo de cartas, apertura de cocinas | Chefsheet", desc="Un chef en activo convierte tu carta en fichas técnicas profesionales con escandallo, alérgenos y nutrición, desarrolla cartas nuevas y pone en marcha cocinas.",
-               lead="Soy chef en activo y autor de Chefsheet. Convierto cartas en fichas técnicas profesionales, desarrollo cartas nuevas y pongo en marcha cocinas. Tu equipo recibe las fichas en la app, listas para escalar y cocinar.",
-               pk=[("Fichas técnicas de tu carta", "desde 15 € por plato", ["Gramos, rendimiento y peso por ración", "Elaboración, conservación y temperaturas de servicio", "14 alérgenos, nutrición, escandallo", "PDF y en la app Chefsheet para tu equipo"], "Una carta de 40 platos: unos 600–1.200 €."),
+    "es": dict(title="Servicios de chef: fichas técnicas, desarrollo de cartas, apertura de cocinas | Toquebook", desc="Un chef en activo convierte tu carta en fichas técnicas profesionales con escandallo, alérgenos y nutrición, desarrolla cartas nuevas y pone en marcha cocinas.",
+               lead="Soy chef en activo y autor de Toquebook. Convierto cartas en fichas técnicas profesionales, desarrollo cartas nuevas y pongo en marcha cocinas. Tu equipo recibe las fichas en la app, listas para escalar y cocinar.",
+               pk=[("Fichas técnicas de tu carta", "desde 15 € por plato", ["Gramos, rendimiento y peso por ración", "Elaboración, conservación y temperaturas de servicio", "14 alérgenos, nutrición, escandallo", "PDF y en la app Toquebook para tu equipo"], "Una carta de 40 platos: unos 600–1.200 €."),
                    ("Carta nueva", "desde 1.500 €", ["Concepto, platos y pruebas", "Escandallo y precios de venta", "Fichas técnicas y estándares de emplatado", "Formación de la brigada"], ""),
                    ("Apertura o auditoría de cocina", "desde 150 € por día", ["Registros APPCC y estándares", "Listas de producción, pedidos, stock mínimo", "Plan de incorporación para cocineros nuevos", "Hotel, banquetes y bufé"], "")],
                cta_h="Cuéntame sobre tu cocina", cta_p="Qué cocinas, cuántos cubiertos, qué necesitas. Respondo en dos días.", btn="Escríbeme", note="Los precios son orientativos y dependen del alcance. Trabajo en remoto o en tu cocina."),
-    "de": dict(title="Koch-Service: Rezepturen, Menüentwicklung, Küchenaufbau | Chefsheet", desc="Ein aktiver Küchenchef macht aus deiner Karte professionelle Rezepturen mit Wareneinsatz, Allergenen und Nährwerten, entwickelt neue Menüs und baut Küchen auf.",
-               lead="Ich bin aktiver Küchenchef und Autor von Chefsheet. Ich mache aus Speisekarten professionelle Rezepturen, entwickle neue Menüs und baue Küchen auf. Dein Team bekommt die Rezepturen in der App, bereit zum Skalieren und Kochen.",
-               pk=[("Rezepturen für deine Karte", "ab 15 € pro Gericht", ["Gramm, Ausbeute und Portionsgewicht", "Zubereitung, Lagerung und Ausgabetemperaturen", "14 Allergene, Nährwerte, Wareneinsatz", "PDF und in der Chefsheet-App für dein Team"], "Eine Karte mit 40 Gerichten: etwa 600–1.200 €."),
+    "de": dict(title="Koch-Service: Rezepturen, Menüentwicklung, Küchenaufbau | Toquebook", desc="Ein aktiver Küchenchef macht aus deiner Karte professionelle Rezepturen mit Wareneinsatz, Allergenen und Nährwerten, entwickelt neue Menüs und baut Küchen auf.",
+               lead="Ich bin aktiver Küchenchef und Autor von Toquebook. Ich mache aus Speisekarten professionelle Rezepturen, entwickle neue Menüs und baue Küchen auf. Dein Team bekommt die Rezepturen in der App, bereit zum Skalieren und Kochen.",
+               pk=[("Rezepturen für deine Karte", "ab 15 € pro Gericht", ["Gramm, Ausbeute und Portionsgewicht", "Zubereitung, Lagerung und Ausgabetemperaturen", "14 Allergene, Nährwerte, Wareneinsatz", "PDF und in der Toquebook-App für dein Team"], "Eine Karte mit 40 Gerichten: etwa 600–1.200 €."),
                    ("Neues Menü", "ab 1.500 €", ["Konzept, Gerichte und Probekochen", "Wareneinsatz und Verkaufspreise", "Rezepturen und Anrichtestandards", "Schulung der Brigade"], ""),
                    ("Küchenaufbau oder Audit", "ab 150 € pro Tag", ["HACCP-Protokolle und Standards", "Mise-en-place-Listen, Bestellung, Mindestbestände", "Einarbeitungsplan für neue Köche", "Hotel, Bankett und Buffet"], "")],
                cta_h="Erzähl mir von deiner Küche", cta_p="Was du kochst, wie viele Gedecke, was du brauchst. Ich antworte innerhalb von zwei Tagen.", btn="Schreib mir", note="Die Preise sind Richtwerte und hängen vom Umfang ab. Arbeit remote oder vor Ort."),
@@ -206,24 +206,24 @@ SERV = {
 
 
 ABOUT = {  # text only; testimonials will come later from app reviews
-    "en": dict(title="About the author | Chefsheet", desc="Chefsheet is made by a working chef from hotel, banquet and restaurant kitchens: tech cards and tools he uses on his own shifts.",
+    "en": dict(title="About the author | Toquebook", desc="Toquebook is made by a working chef from hotel, banquet and restaurant kitchens: tech cards and tools he uses on his own shifts.",
                p=["I am a working chef. Most of my years have been in hotel kitchens: banquets for hundreds of guests, breakfast and dinner buffets, à la carte service and themed nights.",
                   "In every kitchen I saw the same problem. Recipes lived in notebooks, old Excel files and in the heads of two or three people. When the order for a banquet changed from 80 to 140 guests, someone recalculated everything by hand, and the order to the supplier was a guess.",
-                  "I built Chefsheet to fix that for my own shifts first: tech cards in grams that scale to any number of guests, an order list for the supplier, allergens on every card, HACCP logs and short lessons for new cooks.",
+                  "I built Toquebook to fix that for my own shifts first: tech cards in grams that scale to any number of guests, an order list for the supplier, allergens on every card, HACCP logs and short lessons for new cooks.",
                   "Every tech card is written in the format I use at work: batch yield and portion weight, method with temperatures and times, storage, the 14 allergens and nutrition. The texts are our own, not copied from books or websites.",
                   "The app is free for cooks, without ads, and works offline. If your kitchen needs tech cards for its own menu, a new menu or help with a kitchen launch, see the chef services page or write to me."],
                btn="Write to me"),
-    "es": dict(title="Sobre el autor | Chefsheet", desc="Chefsheet lo hace un chef en activo de cocinas de hotel, banquetes y restaurante: fichas técnicas y herramientas que usa en sus propios turnos.",
+    "es": dict(title="Sobre el autor | Toquebook", desc="Toquebook lo hace un chef en activo de cocinas de hotel, banquetes y restaurante: fichas técnicas y herramientas que usa en sus propios turnos.",
                p=["Soy chef en activo. La mayor parte de mis años la he pasado en cocinas de hotel: banquetes para cientos de comensales, bufés de desayuno y cena, servicio a la carta y noches temáticas.",
                   "En todas las cocinas vi el mismo problema. Las recetas vivían en libretas, en viejos archivos de Excel y en la cabeza de dos o tres personas. Cuando un banquete pasaba de 80 a 140 comensales, alguien lo recalculaba todo a mano y el pedido al proveedor se hacía a ojo.",
-                  "Creé Chefsheet para resolverlo, primero en mis propios turnos: fichas técnicas en gramos que se escalan a cualquier número de comensales, una lista de pedido para el proveedor, alérgenos en cada ficha, registros APPCC y lecciones cortas para cocineros nuevos.",
+                  "Creé Toquebook para resolverlo, primero en mis propios turnos: fichas técnicas en gramos que se escalan a cualquier número de comensales, una lista de pedido para el proveedor, alérgenos en cada ficha, registros APPCC y lecciones cortas para cocineros nuevos.",
                   "Cada ficha técnica sigue el formato que uso en el trabajo: rendimiento y peso por ración, elaboración con temperaturas y tiempos, conservación, los 14 alérgenos y la información nutricional. Los textos son nuestros, no copiados de libros ni de webs.",
                   "La app es gratuita para cocineros, sin anuncios, y funciona sin conexión. Si tu cocina necesita fichas técnicas de su propia carta, una carta nueva o ayuda para poner en marcha una cocina, mira la página de servicios de chef o escríbeme."],
                btn="Escríbeme"),
-    "de": dict(title="Über den Autor | Chefsheet", desc="Chefsheet stammt von einem aktiven Küchenchef aus Hotel-, Bankett- und Restaurantküchen: Rezepturen und Werkzeuge, die er in seinen eigenen Schichten nutzt.",
+    "de": dict(title="Über den Autor | Toquebook", desc="Toquebook stammt von einem aktiven Küchenchef aus Hotel-, Bankett- und Restaurantküchen: Rezepturen und Werkzeuge, die er in seinen eigenen Schichten nutzt.",
                p=["Ich bin aktiver Koch. Die meisten Jahre habe ich in Hotelküchen gearbeitet: Bankette für Hunderte Gäste, Frühstücks- und Abendbuffets, À-la-carte-Service und Themenabende.",
                   "In jeder Küche sah ich dasselbe Problem. Rezepte lagen in Notizbüchern, alten Excel-Dateien und in den Köpfen von zwei oder drei Leuten. Wenn ein Bankett von 80 auf 140 Gäste wuchs, rechnete jemand alles von Hand um, und die Bestellung beim Lieferanten war geschätzt.",
-                  "Ich habe Chefsheet gebaut, um das zuerst in meinen eigenen Schichten zu lösen: Rezepturen in Gramm, die sich auf jede Gästezahl skalieren lassen, eine Bestellliste für den Lieferanten, Allergene auf jeder Rezeptur, HACCP-Protokolle und kurze Lektionen für neue Köche.",
+                  "Ich habe Toquebook gebaut, um das zuerst in meinen eigenen Schichten zu lösen: Rezepturen in Gramm, die sich auf jede Gästezahl skalieren lassen, eine Bestellliste für den Lieferanten, Allergene auf jeder Rezeptur, HACCP-Protokolle und kurze Lektionen für neue Köche.",
                   "Jede Rezeptur folgt dem Format, das ich in der Küche nutze: Ausbeute und Portionsgewicht, Zubereitung mit Temperaturen und Zeiten, Lagerung, die 14 Allergene und Nährwerte. Die Texte sind unsere eigenen, nicht aus Büchern oder Websites kopiert.",
                   "Die App ist für Köche kostenlos, ohne Werbung, und funktioniert offline. Wenn deine Küche Rezepturen für die eigene Karte, ein neues Menü oder Hilfe beim Küchenaufbau braucht, sieh dir den Koch-Service an oder schreib mir."],
                btn="Schreib mir"),
@@ -325,7 +325,7 @@ def main():
         title = R["title"].format(t=t, N=N)
         desc = R["desc"].format(t=t, s=(" (" + s_ + ")") if s_ else "", y=yl or f"{N} {R['portions']}", a=(": " + ", ".join(alg_names[:4])) if alg_names else "", k=(", " + str(kcal) + R["kcal"]) if kcal else "")
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": f"{N} {R['portions']}", "recipeIngredient": ing_ld[:80],
-              "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Chefsheet", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
+              "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
         if kcal: ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
         if course: ld["recipeCategory"] = course
         if cuisine: ld["recipeCuisine"] = cuisine
@@ -369,11 +369,11 @@ def main():
             card = f'<a class="card coll" href="{cpath(fi, lang)}"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
             (cards if lang == "en" else cards_es).append(card)
     n_rec = len(recipe_url)
-    page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Chefsheet", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
+    page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
          f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<div class="grid">{"".join(cards)}</div>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
-        page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Chefsheet", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
+        page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
              f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p><div class="grid">{"".join(cards_es)}</div>',
              None, "es", {"en": "/recipes/", "es": "/es/recetas/"})
         urls.append("/es/recetas/")
@@ -385,8 +385,8 @@ def main():
     # home and chef services, in English, Spanish and German
     learn = json.load(open(os.path.join(ROOT, "learn.json"), encoding="utf-8"))
     n_mod = len(learn["mods"])
-    shots_html = "".join(f'<img src="/img/{f}" alt="Chefsheet: {e(f[3:-4].replace("_", " "))}" loading="lazy" width="240">' for f in shots)
-    ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chefsheet", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE}
+    shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-4].replace("_", " "))}" loading="lazy" width="240">' for f in shots)
+    ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toquebook", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE}
     nr = f"{n_rec:,}"
     for lang, T in HOME.items():
         px = PFX[lang]
@@ -407,7 +407,7 @@ def main():
         A = ABOUT[lang]; ap = X.sp("about", lang)
         page(ap, A["title"], A["desc"],
              f"""<h1>{X.sn("about", lang)}</h1>{"".join(f'<p class="lead">{x}</p>' if i == 0 else f"<p>{x}</p>" for i, x in enumerate(A["p"]))}
-<div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a><a class="btn" href="{CONTACT}?subject=Chefsheet">{A["btn"]}</a></div>""",
+<div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a><a class="btn" href="{CONTACT}?subject=Toquebook">{A["btn"]}</a></div>""",
              None, lang, X.alts_of("about"))
         urls.append(ap)
         if lang != "en": urls += [px + "/", px + "/services/"]
@@ -419,7 +419,7 @@ def main():
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-    page("/404.html", "Page not found | Chefsheet", "This page does not exist.", '<h1>Page not found</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a> or the <a href="/">home page</a>.</p>')
+    page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<h1>Page not found</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a> or the <a href="/">home page</a>.</p>')
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")
     if n_files > 19000: sys.exit("too many files for Cloudflare Pages (20,000)")

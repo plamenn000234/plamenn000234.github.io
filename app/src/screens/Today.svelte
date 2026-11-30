@@ -47,8 +47,8 @@
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>Got it</button></div>{/if}
   </section>{/if}
-  {#if !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Chefsheet">
-    <p><b>Help make Chefsheet better?</b><small>Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.</small></p>
+  {#if !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Toquebook">
+    <p><b>Help make Toquebook better?</b><small>Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.</small></p>
     <div class="aa"><button class="ok" onclick={() => answerStats(true)}>Yes, send</button><button onclick={() => answerStats(false)}>No, thanks</button></div>
   </section>{/if}
   <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label="Today's shift">

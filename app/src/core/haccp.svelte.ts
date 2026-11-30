@@ -82,6 +82,6 @@ export async function haccpPdf(year: number, month: number, kitchen = "") {
     recv.forEach((r) => row([[fmtD(r.at), 2], [r.sup || "-", 26], [r.prod, 66], [r.t == null ? "-" : String(r.t), 112], [r.useBy ? fmtD(new Date(r.useBy + "T12:00").getTime()) : "-", 124], [r.pack ? "OK" : "Damaged", 148], [r.ok ? "Accepted" : "Rejected", 160], [r.by || "-", 178]], !r.ok));
   }
   page(14); y += 6; doc.setFontSize(9); doc.setTextColor(...INK); doc.text("Reviewed by (name, signature, date): ______________________________________", M, y);
-  y += 6; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text("Made with Chefsheet. Follow your own HACCP plan and local rules; these limits are common defaults.", M, y);
+  y += 6; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text("Made with Toquebook. Follow your own HACCP plan and local rules; these limits are common defaults.", M, y);
   return doc.output("arraybuffer") as ArrayBuffer;
 }

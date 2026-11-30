@@ -26,11 +26,11 @@
   }
   function sendResult(n: number) {
     v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show("Add your name first"); return; }
-    shareText("Chefsheet challenge", `${v.name}: ${wdone} of ${n} in the Chefsheet challenge ${week}.\nOpen to add it to your team table:\n${resultLink(v.name, week, wdone!, n)}`);
+    shareText("Toquebook challenge", `${v.name}: ${wdone} of ${n} in the Toquebook challenge ${week}.\nOpen to add it to your team table:\n${resultLink(v.name, week, wdone!, n)}`);
   }
   function invite() {
     v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show("Add your name first"); return; }
-    shareText("Chefsheet challenge", teamLink(v.name));
+    shareText("Toquebook challenge", teamLink(v.name));
   }
   const ends = new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
 
@@ -60,9 +60,9 @@
     const grd = g.createRadialGradient(900, 0, 50, 900, 0, 1300); grd.addColorStop(0, "#3A2A1E"); grd.addColorStop(.5, "#1B1D21"); grd.addColorStop(1, "#121315");
     g.fillStyle = grd; g.fillRect(0, 0, 1080, 1350); g.fillStyle = "#C2410C"; g.fillRect(0, 0, 1080, 10);
     g.fillStyle = "#E8590C"; g.beginPath(); g.arc(90, 110, 14, 0, 7); g.fill();
-    g.fillStyle = "#F4F5F7"; g.font = F(800, 46); g.fillText("Chefsheet", 120, 126);
+    g.fillStyle = "#F4F5F7"; g.font = F(800, 46); g.fillText("Toquebook", 120, 126);
     g.fillStyle = "#9AA2AC"; g.font = F(600, 30); g.fillText("COOK CARD", 80, 250);
-    g.fillStyle = "#FFFFFF"; g.font = F(800, 84); g.fillText(v.name || "Chefsheet cook", 80, 350, 920);
+    g.fillStyle = "#FFFFFF"; g.font = F(800, 84); g.fillText(v.name || "Toquebook cook", 80, 350, 920);
     g.fillStyle = "#FF9A5C"; g.font = F(700, 54); g.fillText(rk.name, 80, 440, 920);
     const stats: [string, string][] = [[X.toLocaleString("en"), "XP"], [String(nPass), "tests passed"], [String(Object.keys(v.done).length), "lessons"], [String(Math.max(G().best, streakSafe())), "best streak"]];
     stats.forEach(([n, l], i) => { const x = 80 + (i % 2) * 470, y = 540 + Math.floor(i / 2) * 190; g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.roundRect(x, y, 450, 160, 28); g.fill(); g.fillStyle = "#FFC58F"; g.font = F(800, 70); g.fillText(n, x + 34, y + 92); g.fillStyle = "#AEB5BE"; g.font = F(500, 30); g.fillText(l, x + 34, y + 136); });
@@ -70,7 +70,7 @@
     got.slice(0, 12).forEach((b, i) => { const x = 120 + (i % 6) * 150, y = 1090 + Math.floor(i / 6) * 140; g.fillStyle = "#1C2026"; g.beginPath(); g.arc(x, y, 56, 0, 7); g.fill(); g.strokeStyle = "#E0A84A"; g.lineWidth = 5; g.stroke(); g.fillStyle = "#FF8A4C"; g.font = F(800, b.mark.length > 2 ? 30 : 40); g.textAlign = "center"; g.fillText(b.mark, x, y + 14); g.textAlign = "left"; });
     g.fillStyle = "#6B737D"; g.font = F(500, 26); g.fillText("plamenn000234.github.io · professional kitchen training", 80, 1310);
     const blob: Blob | null = await new Promise((r) => c.toBlob(r, "image/png")); if (!blob) return;
-    saveFile("Chefsheet_Cook_Card_" + fileBase(v.name || "cook") + ".png", await blob.arrayBuffer());
+    saveFile("Toquebook_Cook_Card_" + fileBase(v.name || "cook") + ".png", await blob.arrayBuffer());
   }
 </script>
 <div class="page">
@@ -81,7 +81,7 @@
     <div class="head"><p class="eyebrow">Week {week.slice(6)} · ends {ends}</p><h1>Weekly challenge</h1></div>
     {#if by || v.chef}<p class="inv card"><Icon name="cap" size={18} /><span><b>{by || v.chef}</b> invited you. Finish and send your result back.</span></p>{/if}
     {#if wdone == null}
-      <p class="note">The same 10 questions for every Chefsheet cook this week. 10 XP for each right answer.{#if mine} Your best: {mine.s} of {mine.n}.{/if}</p>
+      <p class="note">The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.{#if mine} Your best: {mine.s} of {mine.n}.{/if}</p>
       <ol class="qz">{#each qs as x, i}<li><b>{x.q}</b><small>Module {x.m.n} · {x.m.t}</small>
         <div class="opts">{#each shuf(x.o.length, week + i) as j}<button aria-pressed={wa[i] === j} onclick={() => (wa[i] = j)}>{x.o[j]}</button>{/each}</div></li>{/each}</ol>
       <div class="acts"><Button kind="pri" icon="check" disabled={Object.keys(wa).length < qs.length} onclick={() => finishWeek(qs)}>Finish · {Object.keys(wa).length} of {qs.length}</Button></div>

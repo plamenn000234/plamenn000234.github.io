@@ -86,7 +86,7 @@ export function backup() {
   return o;
 }
 export function restore(o: any) {
-  if (!o || o.app !== "chefsheet" || typeof o.data !== "object") throw new Error("Not a Chefsheet backup");
+  if (!o || o.app !== "chefsheet" || typeof o.data !== "object") throw new Error("Not a Toquebook backup");
   const allowed = new Set<string>(Object.values(KEYS));
   let n = 0;
   for (const [k, v] of Object.entries(o.data)) if (allowed.has(k)) { write(k as Key, v); n++; }

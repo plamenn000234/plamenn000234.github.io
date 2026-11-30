@@ -25,7 +25,7 @@
     </li>{/each}</ul>
     <p class="disc">Allergens come from the recipe ingredients (EU list of 14). Traces can be present from the kitchen. Please tell your server about any allergy before you order.</p>
   {/if}
-  <p class="by">Chefsheet</p>
+  <p class="by">Toquebook</p>
 </div>
 <style>
   .gp { max-width: 640px; margin: 0 auto; padding: calc(var(--sat, 0px) + 28px) 18px 40px; }

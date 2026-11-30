@@ -1,4 +1,4 @@
-name: Chefsheet 3.0 checks
+name: Toquebook 3.0 checks
 on:
   pull_request:
     paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "r/**", "tools/build_site.py", "tools/site_extra.py", "tools/export_site_data.mjs", "tools/site-data/**", "tools/es_*.py", ".github/workflows/v3.yml"]

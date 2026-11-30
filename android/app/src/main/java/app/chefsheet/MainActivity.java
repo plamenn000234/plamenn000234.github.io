@@ -248,7 +248,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void copyText(String text) {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("Chefsheet", text));
+            cm.setPrimaryClip(ClipData.newPlainText("Toquebook", text));
         }
 
         @JavascriptInterface

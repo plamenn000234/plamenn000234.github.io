@@ -1,12 +1,12 @@
 # Google Play store listing
 
-**App name (max 30):** Chefsheet: Pro Kitchen Recipes
+**App name (max 30):** Toquebook: Pro Kitchen Recipes
 
 **Short description (max 80):**
 Pro recipe cards for chefs: scale any batch, build order lists, train the team.
 
 **Full description (max 4000):**
-Chefsheet is made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Recipes are technical cards in grams with batch yields, written for professional kitchens and trained staff.
+Toquebook is made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Recipes are technical cards in grams with batch yields, written for professional kitchens and trained staff.
 
 SCALE ANY RECIPE
 • 4,900+ technical recipe cards in 100+ collections: cuisines, courses, buffet, banquet, pastry, bakery, fine dining and more
@@ -43,6 +43,6 @@ Allergen and nutrition data are derived from ingredients and are estimates. Alwa
 **Privacy policy:** https://plamenn000234.github.io/privacy.html
 
 ## Graphics (in this folder)
-- App icon 512 × 512: `play-icon-512.png`
+- App icon 512 × 512: `play-icon-512-v3.png`
 - Feature graphic 1024 × 500: `feature-graphic-1024x500.png`
 - Phone screenshots 1080 × 1920: `screenshots/01_home.png` … `07_cook.png`

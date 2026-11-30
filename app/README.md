@@ -1,4 +1,4 @@
-# Chefsheet 3.0 (alpha)
+# Toquebook 3.0 (alpha)
 
 Svelte 5 + Vite + TypeScript. Built into `../v3/` and served at `/v3/` next to the live 2.x app (`/index.html`).
 Both versions share the same data files (`index.json`, `r/`, `learn.json`, `img/`) and the same `bb-*` keys in localStorage,
