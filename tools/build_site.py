@@ -205,6 +205,31 @@ SERV = {
 }
 
 
+ABOUT = {  # text only; testimonials will come later from app reviews
+    "en": dict(title="About the author | Chefsheet", desc="Chefsheet is made by a working chef from hotel, banquet and restaurant kitchens: tech cards and tools he uses on his own shifts.",
+               p=["I am a working chef. Most of my years have been in hotel kitchens: banquets for hundreds of guests, breakfast and dinner buffets, à la carte service and themed nights.",
+                  "In every kitchen I saw the same problem. Recipes lived in notebooks, old Excel files and in the heads of two or three people. When the order for a banquet changed from 80 to 140 guests, someone recalculated everything by hand, and the order to the supplier was a guess.",
+                  "I built Chefsheet to fix that for my own shifts first: tech cards in grams that scale to any number of guests, an order list for the supplier, allergens on every card, HACCP logs and short lessons for new cooks.",
+                  "Every tech card is written in the format I use at work: batch yield and portion weight, method with temperatures and times, storage, the 14 allergens and nutrition. The texts are our own, not copied from books or websites.",
+                  "The app is free for cooks, without ads, and works offline. If your kitchen needs tech cards for its own menu, a new menu or help with a kitchen launch, see the chef services page or write to me."],
+               btn="Write to me"),
+    "es": dict(title="Sobre el autor | Chefsheet", desc="Chefsheet lo hace un chef en activo de cocinas de hotel, banquetes y restaurante: fichas técnicas y herramientas que usa en sus propios turnos.",
+               p=["Soy chef en activo. La mayor parte de mis años la he pasado en cocinas de hotel: banquetes para cientos de comensales, bufés de desayuno y cena, servicio a la carta y noches temáticas.",
+                  "En todas las cocinas vi el mismo problema. Las recetas vivían en libretas, en viejos archivos de Excel y en la cabeza de dos o tres personas. Cuando un banquete pasaba de 80 a 140 comensales, alguien lo recalculaba todo a mano y el pedido al proveedor se hacía a ojo.",
+                  "Creé Chefsheet para resolverlo, primero en mis propios turnos: fichas técnicas en gramos que se escalan a cualquier número de comensales, una lista de pedido para el proveedor, alérgenos en cada ficha, registros APPCC y lecciones cortas para cocineros nuevos.",
+                  "Cada ficha técnica sigue el formato que uso en el trabajo: rendimiento y peso por ración, elaboración con temperaturas y tiempos, conservación, los 14 alérgenos y la información nutricional. Los textos son nuestros, no copiados de libros ni de webs.",
+                  "La app es gratuita para cocineros, sin anuncios, y funciona sin conexión. Si tu cocina necesita fichas técnicas de su propia carta, una carta nueva o ayuda para poner en marcha una cocina, mira la página de servicios de chef o escríbeme."],
+               btn="Escríbeme"),
+    "de": dict(title="Über den Autor | Chefsheet", desc="Chefsheet stammt von einem aktiven Küchenchef aus Hotel-, Bankett- und Restaurantküchen: Rezepturen und Werkzeuge, die er in seinen eigenen Schichten nutzt.",
+               p=["Ich bin aktiver Koch. Die meisten Jahre habe ich in Hotelküchen gearbeitet: Bankette für Hunderte Gäste, Frühstücks- und Abendbuffets, À-la-carte-Service und Themenabende.",
+                  "In jeder Küche sah ich dasselbe Problem. Rezepte lagen in Notizbüchern, alten Excel-Dateien und in den Köpfen von zwei oder drei Leuten. Wenn ein Bankett von 80 auf 140 Gäste wuchs, rechnete jemand alles von Hand um, und die Bestellung beim Lieferanten war geschätzt.",
+                  "Ich habe Chefsheet gebaut, um das zuerst in meinen eigenen Schichten zu lösen: Rezepturen in Gramm, die sich auf jede Gästezahl skalieren lassen, eine Bestellliste für den Lieferanten, Allergene auf jeder Rezeptur, HACCP-Protokolle und kurze Lektionen für neue Köche.",
+                  "Jede Rezeptur folgt dem Format, das ich in der Küche nutze: Ausbeute und Portionsgewicht, Zubereitung mit Temperaturen und Zeiten, Lagerung, die 14 Allergene und Nährwerte. Die Texte sind unsere eigenen, nicht aus Büchern oder Websites kopiert.",
+                  "Die App ist für Köche kostenlos, ohne Werbung, und funktioniert offline. Wenn deine Küche Rezepturen für die eigene Karte, ein neues Menü oder Hilfe beim Küchenaufbau braucht, sieh dir den Koch-Service an oder schreib mir."],
+               btn="Schreib mir"),
+}
+
+
 def main():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -379,6 +404,12 @@ def main():
              f"""<h1>{L[lang]["serv"]}</h1><p class="lead">{S["lead"]}</p><div class="pk">{pk}</div>
 <div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p><div class="acts"><a class="btn p" href="{CONTACT}?subject=Chef%20services">{S["btn"]}</a></div></div><p class="note">{S["note"]}</p>""",
              None, lang, {k: PFX[k] + "/services/" for k in SERV})
+        A = ABOUT[lang]; ap = X.sp("about", lang)
+        page(ap, A["title"], A["desc"],
+             f"""<h1>{X.sn("about", lang)}</h1>{"".join(f'<p class="lead">{x}</p>' if i == 0 else f"<p>{x}</p>" for i, x in enumerate(A["p"]))}
+<div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a><a class="btn" href="{CONTACT}?subject=Chefsheet">{A["btn"]}</a></div>""",
+             None, lang, X.alts_of("about"))
+        urls.append(ap)
         if lang != "en": urls += [px + "/", px + "/services/"]
 
     names = {a[0]: a[1].split(" · ")[0] for a in rows}

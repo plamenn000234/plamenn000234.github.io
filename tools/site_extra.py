@@ -14,6 +14,7 @@ SEC = {  # key: {lang: (path, nav name)}
     "schools": {"en": ("/schools/", "For schools"), "es": ("/es/escuelas/", "Para escuelas"), "de": ("/de/kochschulen/", "Für Kochschulen")},
     "teams": {"en": ("/teams/", "For kitchen teams"), "es": ("/es/equipos/", "Para equipos"), "de": ("/de/kuechenteams/", "Für Küchenteams")},
     "ref": {"en": ("/reference/", "Reference tables"), "es": ("/reference/", "Tablas de referencia (EN)"), "de": ("/reference/", "Referenztabellen (EN)")},
+    "about": {"en": ("/about/", "About the author"), "es": ("/es/sobre-el-autor/", "Sobre el autor"), "de": ("/de/ueber-den-autor/", "Über den Autor")},
     "hol": {"en": ("/holidays/", "Holiday menus"), "es": ("/holidays/", "Menús festivos (EN)"), "de": ("/holidays/", "Feiertagsmenüs (EN)")},
 }
 LANGS = ("en", "es", "de")
@@ -27,7 +28,7 @@ def alts_of(key, tail=None):
 
 
 def footer_links(lang):
-    return [(sp(k, lang), sn(k, lang)) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams")]
+    return [(sp(k, lang), sn(k, lang)) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams", "about")]
 
 
 W = {  # small interface words
