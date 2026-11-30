@@ -245,9 +245,9 @@ def main():
     os.makedirs(os.path.join(OUT, "img", "dish"))
     for f in os.listdir(os.path.join(ROOT, "img/dish")): shutil.copy(os.path.join(ROOT, "img/dish", f), os.path.join(OUT, "img/dish", f))
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
-    shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v2.png"), os.path.join(OUT, "img/feature.png"))
-    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v3")))
-    for f in shots: shutil.copy(os.path.join(ROOT, "store/screenshots-v3", f), os.path.join(OUT, "img", f))
+    shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
+    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v4")))
+    for f in shots: shutil.copy(os.path.join(ROOT, "store/screenshots-v4", f), os.path.join(OUT, "img", f))
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
 
