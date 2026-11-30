@@ -126,7 +126,7 @@ export const badgesGot = () => BADGES.filter((b) => b.got());
 
 /* ---------- team challenge by link, no server: the chef shares the week, cooks send their result back ---------- */
 export function teamLink(by: string, week = isoWeek()) {
-  return `${by} invites you to this week's Chefsheet challenge: 10 questions, the same for the whole team.\n${SITE}#challenge?by=${encodeURIComponent(by)}&w=${week}`;
+  return `${by} invites you to this week's Toquebook challenge: 10 questions, the same for the whole team.\n${SITE}#challenge?by=${encodeURIComponent(by)}&w=${week}`;
 }
 /** A short check so a result link is not typed by hand. */
 export function sig(s: string) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return (h % 1679616).toString(36).padStart(4, "0"); }

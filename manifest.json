@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Chefsheet: Pro Kitchen Recipes",
-  "short_name": "Chefsheet",
+  "name": "Toquebook: Pro Kitchen Recipes",
+  "short_name": "Toquebook",
   "description": "Professional recipes at any batch size, supplier order lists and kitchen training.",
   "lang": "en",
   "dir": "ltr",

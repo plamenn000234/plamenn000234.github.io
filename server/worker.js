@@ -1,4 +1,4 @@
-// Chefsheet API v3 (Cloudflare Worker + D1). One file: paste it into the worker editor and Deploy.
+// Toquebook API v3 (Cloudflare Worker + D1). One file: paste it into the worker editor and Deploy.
 // Bindings: D1 database "chefsheet" as DB.
 // Variables (Settings > Variables and Secrets): GOOGLE_CLIENT_ID (text), ADMIN_EMAILS (text, comma separated),
 // ANTHROPIC_API_KEY (secret, only for photo import). Nothing secret lives in this file.
@@ -479,22 +479,22 @@ async function route(req, env, url) {
 async function certPage(id, env) {
   const c = await one(env, "SELECT name, title, score, date FROM certs WHERE id = ?1", id);
   const body = c ? `<p class="ok">Valid certificate</p><h1>${esc(c.name)}</h1><p>completed</p><h2>${esc(c.title)}</h2><p>Score ${c.score} % · ${esc(c.date)}</p>`
-    : `<p class="no">Certificate not found</p><p>This code is not in the Chefsheet register. Ask the person for the original link.</p>`;
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chefsheet certificate check</title>
+    : `<p class="no">Certificate not found</p><p>This code is not in the Toquebook register. Ask the person for the original link.</p>`;
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toquebook certificate check</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f3f4f6;color:#14171b}main{max-width:520px;margin:40px auto;padding:32px 24px;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08);text-align:center}
 h1{font-size:28px;margin:6px 0}h2{font-size:20px;margin:6px 0 12px;color:#c2410c}.ok{color:#1f7a3a;font-weight:700}.no{color:#c92a2a;font-weight:700}small{color:#6a727c}
 @media(prefers-color-scheme:dark){body{background:#111315;color:#eef0f2}main{background:#1b1e21}}</style></head>
-<body><main>${body}<p><small>Chefsheet · certificate ${esc(id)}</small></p></main></body></html>`, { status: c ? 200 : 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+<body><main>${body}<p><small>Toquebook · certificate ${esc(id)}</small></p></main></body></html>`, { status: c ? 200 : 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
 }
 
-/* ---------- a shared tech card, readable in any browser; "Open in Chefsheet" saves it ---------- */
+/* ---------- a shared tech card, readable in any browser; "Open in Toquebook" saves it ---------- */
 async function sharePage(id, env) {
   const s = await one(env, "SELECT name, data FROM shares WHERE id = ?1", id), d = s ? JSON.parse(s.data) : null;
   const ing = d ? d.ing.map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])} ${esc(x[2] || "g")}</td></tr>`).join("") : "";
   const steps = d && Array.isArray(d.steps) ? d.steps.map((x) => `<li>${esc(x)}</li>`).join("") : "";
-  const body = d ? `<p class="k">Tech card · ${esc(d.N || 1)} portions</p><h1>${esc(s.name)}</h1><table>${ing}</table>${steps ? `<ol>${steps}</ol>` : ""}<a class="b" href="https://plamenn000234.github.io/v3/#shared-${esc(id)}">Open in Chefsheet</a>`
+  const body = d ? `<p class="k">Tech card · ${esc(d.N || 1)} portions</p><h1>${esc(s.name)}</h1><table>${ing}</table>${steps ? `<ol>${steps}</ol>` : ""}<a class="b" href="https://plamenn000234.github.io/v3/#shared-${esc(id)}">Open in Toquebook</a>`
     : `<h1>Not found</h1><p>This tech card was removed or the link is wrong.</p>`;
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s?.name || "Chefsheet")} · Chefsheet</title>
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s?.name || "Toquebook")} · Toquebook</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f3f4f6;color:#14171b}main{max-width:560px;margin:32px auto;padding:28px 22px;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 h1{font-size:26px;margin:4px 0 14px}.k{color:#c2410c;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0}table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #e5e7eb}td+td{text-align:right;white-space:nowrap}
 ol{padding-left:20px}.b{display:block;margin-top:22px;text-align:center;background:#c2410c;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px}

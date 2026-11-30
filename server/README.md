@@ -1,4 +1,4 @@
-# Chefsheet API (Cloudflare Worker + D1)
+# Toquebook API (Cloudflare Worker + D1)
 
 `worker.js` is the whole server. It is optional for the app: without it everything works offline as before.
 
@@ -13,7 +13,7 @@
 5. Tables and the web push key are created on the first request. No SQL to paste, no key to copy.
 
 ## Google sign-in
-Google Cloud Console → APIs & Services → OAuth consent screen (External, app name Chefsheet, scopes: email, profile) →
+Google Cloud Console → APIs & Services → OAuth consent screen (External, app name Toquebook, scopes: email, profile) →
 Credentials → Create OAuth client ID → Web application → Authorized JavaScript origins: `https://plamenn000234.github.io`.
 Copy the Client ID into `GOOGLE_CLIENT_ID`. The ID is public, it is not a secret.
 The Android app needs a native sign-in (WebView blocks Google sign-in): next Android update calls `window.chefsheetGoogle(idToken)`

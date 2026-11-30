@@ -75,7 +75,7 @@
       <label class="tf"><span>Dish name</span><input id="ed-name" bind:value={x.name} placeholder="e.g. Chicken liver pâté" maxlength="120" /></label>
       <div class="tf"><span>Type</span><Seg options={["Dish", "Semi-finished"]} value={x.semi ? 1 : 0} onchange={(i) => (x.semi = !!i)} /></div>
       {#if x.semi}
-        <p class="note">A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Chefsheet counts its products, cost and allergens there.{usedIn ? ` Used in ${usedIn} of your recipes, so keep the name.` : ""}</p>
+        <p class="note">A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Toquebook counts its products, cost and allergens there.{usedIn ? ` Used in ${usedIn} of your recipes, so keep the name.` : ""}</p>
         <label class="tf"><span>Batch yield, g or ml</span><input type="number" inputmode="decimal" min="0" step="any" bind:value={x.y} placeholder="empty = sum of the ingredients" /></label>
       {/if}
       <div class="g3">

@@ -7,7 +7,7 @@
   const S = [
     { i: "tab-recipes", t: "Recipes for a professional kitchen", x: `${R.length.toLocaleString("en")} tech cards in ${D.folders.length} collections. Scale any dish to your portions, filter by allergens, diet and kcal, and add your own recipes.` },
     { i: "tools", t: "Tools for the pass", x: "Yield and cost, brines, sous-vide, prep labels and timers that keep running while you cook. Tap a time in any method to start a timer." },
-    { i: "kitchen", t: "Orders and prep in one place", x: "Put dishes in the order with the number of guests. Chefsheet adds up the products by section or supplier, and makes the prep list, labels and PDFs." },
+    { i: "kitchen", t: "Orders and prep in one place", x: "Put dishes in the order with the number of guests. Toquebook adds up the products by section or supplier, and makes the prep list, labels and PDFs." },
     { i: "cap", t: "Learn the craft", x: "Short lessons on safety, knife work, sauces and costing, with tests, a card of the day and a certificate at the end." },
   ];
   let i = $state(0);
@@ -17,9 +17,9 @@
   const key = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") tour.close(); };
   $effect(() => { addEventListener("keydown", key); return () => removeEventListener("keydown", key); });
 </script>
-<div class="tour" role="dialog" aria-modal="true" aria-label="Welcome to Chefsheet">
+<div class="tour" role="dialog" aria-modal="true" aria-label="Welcome to Toquebook">
   <div class="card" onpointerdown={(e) => (x0 = e.clientX)} onpointerup={(e) => { const d = e.clientX - x0; if (Math.abs(d) > 60) go(d < 0 ? 1 : -1); }} role="presentation">
-    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="ic"><Icon name={S[i].i} size={30} /></span>{#if i === 0}<b class="brand">Chefsheet</b>{/if}</div>
+    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="ic"><Icon name={S[i].i} size={30} /></span>{#if i === 0}<b class="brand">Toquebook</b>{/if}</div>
     <div class="body">
       {#key i}<div class="sl"><h2>{S[i].t}</h2><p>{S[i].x}</p></div>{/key}
       <div class="dots" aria-hidden="true">{#each S as _, j}<i class:on={j === i}></i>{/each}</div>

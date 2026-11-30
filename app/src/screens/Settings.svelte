@@ -38,17 +38,17 @@
     [read<unknown[]>(KEYS.saved, []).length, "saved orders"], [read<unknown[]>(KEYS.menus, []).length, "menus"],
     [Object.keys(learn?.done || {}).length, "lessons done"],
   ] as [number, string][];
-  function backupAll() { saveFile("Chefsheet_Backup_" + today() + ".json", JSON.stringify(backup(), null, 1)); }
+  function backupAll() { saveFile("Toquebook_Backup_" + today() + ".json", JSON.stringify(backup(), null, 1)); }
   function restoreAll(e: Event) {
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
     f.text().then((t) => {
       inp.value = "";
       let n = -1; try { n = restore(JSON.parse(t)); } catch {}
-      if (n < 0) { toast.show("This file is not a Chefsheet backup"); return; }
+      if (n < 0) { toast.show("This file is not a Toquebook backup"); return; }
       toast.show(n + " parts restored. Reloading…"); setTimeout(() => location.reload(), 900);
     });
   }
-  const mail = "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Chefsheet " + VERSION + ": feedback") + "&body=" + encodeURIComponent("Device: " + navigator.userAgent + "\n\nWhat happened:\n");
+  const mail = "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook " + VERSION + ": feedback") + "&body=" + encodeURIComponent("Device: " + navigator.userAgent + "\n\nWhat happened:\n");
 </script>
 <div class="page">
   <div class="head"><p class="eyebrow">App</p><h1>Settings</h1></div>
@@ -130,7 +130,7 @@
     </div>
   </section>
   </div>
-  <p class="note ver">Chefsheet {VERSION} · free, no ads, account optional</p>
+  <p class="note ver">Toquebook {VERSION} · free, no ads, account optional</p>
 </div>
 <style>
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }

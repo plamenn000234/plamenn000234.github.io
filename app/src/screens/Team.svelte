@@ -21,7 +21,7 @@
   }
   $effect(() => { if (cloud.signed) load(); });
   const canEdit = $derived(role === "owner" || role === "chef");
-  const invite = $derived(k?.code ? `Join our kitchen “${k.name}” in Chefsheet: Settings → Account → Join with a code: ${k.code}` : "");
+  const invite = $derived(k?.code ? `Join our kitchen “${k.name}” in Toquebook: Settings → Account → Join with a code: ${k.code}` : "");
   let arm = $state("");
   function confirm(x: string, f: () => void) { if (arm !== x) { arm = x; setTimeout(() => { if (arm === x) arm = ""; }, 3500); return; } arm = ""; f(); }
   async function setRole(uid: string, r: string) { if (await tryApi(() => api("PATCH", `/kitchens/${id}/members/${uid}`, { role: r }))) { toast.show("Role changed"); load(); } }

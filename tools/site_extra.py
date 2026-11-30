@@ -32,11 +32,11 @@ def footer_links(lang):
 
 
 W = {  # small interface words
-    "en": dict(in_app="Open the free app", more_tools="All calculators", result="Result", read="Read", min="min read", app_line="These calculators are also in the free Chefsheet app, with your own products and prices, offline.",
+    "en": dict(in_app="Open the free app", more_tools="All calculators", result="Result", read="Read", min="min read", app_line="These calculators are also in the free Toquebook app, with your own products and prices, offline.",
                en_only="", tool_link="Calculator"),
-    "es": dict(in_app="Abrir la app gratis", more_tools="Todas las calculadoras", result="Resultado", read="Leer", min="min de lectura", app_line="Estas calculadoras también están en la app gratuita Chefsheet, con tus productos y precios, sin conexión.",
+    "es": dict(in_app="Abrir la app gratis", more_tools="Todas las calculadoras", result="Resultado", read="Leer", min="min de lectura", app_line="Estas calculadoras también están en la app gratuita Toquebook, con tus productos y precios, sin conexión.",
                en_only="El contenido de esta sección está en inglés.", tool_link="Calculadora"),
-    "de": dict(in_app="Kostenlose App öffnen", more_tools="Alle Rechner", result="Ergebnis", read="Lesen", min="Min. Lesezeit", app_line="Diese Rechner gibt es auch in der kostenlosen Chefsheet-App, mit deinen eigenen Produkten und Preisen, offline.",
+    "de": dict(in_app="Kostenlose App öffnen", more_tools="Alle Rechner", result="Ergebnis", read="Lesen", min="Min. Lesezeit", app_line="Diese Rechner gibt es auch in der kostenlosen Toquebook-App, mit deinen eigenen Produkten und Preisen, offline.",
                en_only="Die Inhalte dieses Bereichs sind auf Englisch.", tool_link="Rechner"),
 }
 
@@ -417,33 +417,33 @@ ART_HEAD = {"en": ("Articles for professional cooks", "Short, practical articles
 
 # ---------- schools and kitchen teams ----------
 SCHOOLS = {
-    "en": dict(t="Chefsheet for culinary schools: lessons, tests and {n} tech cards | Chefsheet", h1="For culinary schools and apprenticeships",
+    "en": dict(t="Toquebook for culinary schools: lessons, tests and {n} tech cards | Toquebook", h1="For culinary schools and apprenticeships",
                lead="A free kitchen app your students keep after the course: lessons with tests and certificates, a glossary, kitchen calculators and {n} professional tech cards in grams.",
                f=[("{m} training modules", "From knife skills, food safety and allergens to sauces, butchery, pastry, bread, banquets and modern techniques. Each lesson has key points, tables and common mistakes."),
                   ("Tests and certificates", "Every module ends with a test. Students who pass get a certificate they can show to the teacher or to their first chef."),
                   ("Real tech cards", "Batch recipes in grams with yields, methods, storage, 14 allergens and nutrition. Students scale them, cost them and cook from them in class."),
                   ("Kitchen maths", "Food cost, trim loss, cooking yield, brines, baker's %, gastronorm pans and unit conversion: the numbers every cook needs at the station."),
                   ("Works offline, free", "No accounts needed, no ads. It runs on any phone or tablet and in the browser, so it works in a teaching kitchen with poor signal.")],
-               cta="Using Chefsheet with a class?", ctap="Write to me: I can set up modules and tech cards for your course plan and help you start.", btn="Write to me"),
-    "es": dict(t="Chefsheet para escuelas de cocina: lecciones, tests y {n} fichas técnicas | Chefsheet", h1="Para escuelas de cocina y formación profesional",
+               cta="Using Toquebook with a class?", ctap="Write to me: I can set up modules and tech cards for your course plan and help you start.", btn="Write to me"),
+    "es": dict(t="Toquebook para escuelas de cocina: lecciones, tests y {n} fichas técnicas | Toquebook", h1="Para escuelas de cocina y formación profesional",
                lead="Una app de cocina gratuita que tus alumnos conservan después del curso: lecciones con tests y certificados, glosario, calculadoras y {n} fichas técnicas profesionales en gramos.",
                f=[("{m} módulos de formación", "De cortes, seguridad alimentaria y alérgenos a salsas, despiece, pastelería, panadería, banquetes y técnicas modernas. Cada lección tiene puntos clave, tablas y errores frecuentes."),
                   ("Tests y certificados", "Cada módulo termina con un test. Quien lo aprueba obtiene un certificado para enseñar al profesor o a su primer chef."),
                   ("Fichas técnicas reales", "Recetas por lotes en gramos con rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Los alumnos las escalan, las escandallan y cocinan con ellas en clase."),
                   ("Matemáticas de cocina", "Escandallo, merma, rendimiento, salmueras, porcentaje panadero, bandejas gastronorm y conversión de medidas: los números que todo cocinero necesita en su partida."),
                   ("Sin conexión y gratis", "Sin cuentas ni anuncios. Funciona en cualquier móvil, tableta y en el navegador, también en un aula-cocina con mala cobertura.")],
-               cta="¿Usas Chefsheet con un grupo?", ctap="Escríbeme: puedo preparar módulos y fichas técnicas según tu programa y ayudarte a empezar.", btn="Escríbeme"),
-    "de": dict(t="Chefsheet für Kochschulen: Lektionen, Tests und {n} Rezepturen | Chefsheet", h1="Für Kochschulen und die Ausbildung",
+               cta="¿Usas Toquebook con un grupo?", ctap="Escríbeme: puedo preparar módulos y fichas técnicas según tu programa y ayudarte a empezar.", btn="Escríbeme"),
+    "de": dict(t="Toquebook für Kochschulen: Lektionen, Tests und {n} Rezepturen | Toquebook", h1="Für Kochschulen und die Ausbildung",
                lead="Eine kostenlose Küchen-App, die deine Auszubildenden nach dem Kurs behalten: Lektionen mit Tests und Zertifikaten, Glossar, Küchenrechner und {n} professionelle Rezepturen in Gramm.",
                f=[("{m} Schulungsmodule", "Von Messertechnik, Lebensmittelsicherheit und Allergenen bis zu Saucen, Zerlegen, Patisserie, Brot, Bankett und modernen Techniken. Jede Lektion hat Kernpunkte, Tabellen und typische Fehler."),
                   ("Tests und Zertifikate", "Jedes Modul endet mit einem Test. Wer besteht, bekommt ein Zertifikat für den Lehrer oder den ersten Küchenchef."),
                   ("Echte Rezepturen", "Chargenrezepte in Gramm mit Ausbeute, Zubereitung, Lagerung, 14 Allergenen und Nährwerten. Die Auszubildenden skalieren, kalkulieren und kochen damit im Unterricht."),
                   ("Küchenmathe", "Wareneinsatz, Putzverlust, Garausbeute, Laken, Bäckerprozent, GN-Behälter und Einheiten: die Zahlen, die jeder Koch am Posten braucht."),
                   ("Offline und kostenlos", "Keine Konten, keine Werbung. Läuft auf jedem Handy, Tablet und im Browser, auch in einer Lehrküche mit schlechtem Empfang.")],
-               cta="Chefsheet mit einer Klasse nutzen?", ctap="Schreib mir: ich richte Module und Rezepturen nach deinem Lehrplan ein und helfe beim Start.", btn="Schreib mir"),
+               cta="Toquebook mit einer Klasse nutzen?", ctap="Schreib mir: ich richte Module und Rezepturen nach deinem Lehrplan ein und helfe beim Start.", btn="Schreib mir"),
 }
 TEAMS = {
-    "en": dict(t="Chefsheet for kitchen teams: tech cards, order lists, HACCP logs | Chefsheet", h1="For kitchen teams in hotels, banquets and restaurants",
+    "en": dict(t="Toquebook for kitchen teams: tech cards, order lists, HACCP logs | Toquebook", h1="For kitchen teams in hotels, banquets and restaurants",
                lead="One standard for the whole brigade: the same tech cards, the same portions, the same order list. Free for every cook.",
                f=[("Your tech cards, one standard", "Write your own tech cards or start from {n} professional ones. Everyone cooks the same grams, the same method and the same plating."),
                   ("Order lists in a minute", "Pick the dishes and the number of guests: the order list adds up every product with trim losses, grouped by section and supplier. Send it as PDF or CSV."),
@@ -451,7 +451,7 @@ TEAMS = {
                   ("Onboarding new cooks", "A first-week plan, short lessons and tests, a glossary for cooks who speak another language, and an allergen matrix with a QR for guests."),
                   ("Shared kitchen (pilot)", "A shared space for the team with roles and the same recipes on every phone. We are testing it with a few kitchens in spring 2027.")],
                cta="Want your kitchen in the pilot?", ctap="Free for pilot kitchens. Tell me what you cook and how big the team is.", btn="Join the pilot"),
-    "es": dict(t="Chefsheet para equipos de cocina: fichas técnicas, pedidos, registros APPCC | Chefsheet", h1="Para equipos de cocina de hoteles, banquetes y restaurantes",
+    "es": dict(t="Toquebook para equipos de cocina: fichas técnicas, pedidos, registros APPCC | Toquebook", h1="Para equipos de cocina de hoteles, banquetes y restaurantes",
                lead="Un estándar para toda la brigada: las mismas fichas, las mismas raciones, la misma lista de pedido. Gratis para cada cocinero.",
                f=[("Tus fichas, un estándar", "Escribe tus propias fichas técnicas o parte de {n} fichas profesionales. Todos cocinan los mismos gramos, la misma elaboración y el mismo emplatado."),
                   ("Pedidos en un minuto", "Elige los platos y el número de comensales: la lista de pedido suma cada producto con mermas, agrupado por partida y proveedor. Envíala en PDF o CSV."),
@@ -459,7 +459,7 @@ TEAMS = {
                   ("Incorporar cocineros", "Un plan para la primera semana, lecciones cortas y tests, un glosario para cocineros de otros idiomas y una matriz de alérgenos con QR para los clientes."),
                   ("Cocina compartida (piloto)", "Un espacio común para el equipo con roles y las mismas recetas en cada móvil. Lo probamos con algunas cocinas en primavera de 2027.")],
                cta="¿Quieres tu cocina en el piloto?", ctap="Gratis para las cocinas piloto. Cuéntame qué cocinas y cuántos sois.", btn="Unirme al piloto"),
-    "de": dict(t="Chefsheet für Küchenteams: Rezepturen, Bestelllisten, HACCP-Protokolle | Chefsheet", h1="Für Küchenteams in Hotel, Bankett und Restaurant",
+    "de": dict(t="Toquebook für Küchenteams: Rezepturen, Bestelllisten, HACCP-Protokolle | Toquebook", h1="Für Küchenteams in Hotel, Bankett und Restaurant",
                lead="Ein Standard für die ganze Brigade: dieselben Rezepturen, dieselben Portionen, dieselbe Bestellliste. Kostenlos für jeden Koch.",
                f=[("Deine Rezepturen, ein Standard", "Schreib eigene Rezepturen oder starte mit {n} professionellen. Alle kochen dieselben Gramm, dieselbe Zubereitung und dasselbe Anrichten."),
                   ("Bestellliste in einer Minute", "Gerichte und Gästezahl wählen: die Bestellliste summiert jedes Produkt mit Putzverlust, nach Posten und Lieferant gruppiert. Als PDF oder CSV senden."),
@@ -493,12 +493,12 @@ def build(ctx):
             body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
                    f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
                    f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script>"}'
-            page(calc_url[k][lang], T["h1"] + " | Chefsheet", T["desc"], body, None, lang, calc_url[k])
+            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None, lang, calc_url[k])
             urls.append(calc_url[k][lang])
             cards += f'<a class="card kv" href="{calc_url[k][lang]}"><b>{T["h1"]}</b><small>{T["lead"]}</small></a>'
         h, ld = TOOL_HEAD[lang]
         extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
-        page(sp("tools", lang), h + " | Chefsheet", ld, f'<h1>{h}</h1><p class="lead">{ld}</p><div class="grid">{cards}</div>{extra}', None, lang, alts_of("tools"))
+        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p><div class="grid">{cards}</div>{extra}', None, lang, alts_of("tools"))
         urls.append(sp("tools", lang))
 
     # glossary
@@ -510,7 +510,7 @@ def build(ctx):
             gname = g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi]
             trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(GL.get(x[0], ("", ""))[0])}</td><td>{e(GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
             secs += f'<h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div>'
-        page(sp("gloss", lang), h1 + " | Chefsheet", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p>{secs}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
+        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p>{secs}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
         urls.append(sp("gloss", lang))
 
     # articles
@@ -520,15 +520,15 @@ def build(ctx):
             A = a[lang]; u = sp("arts", lang) + A["slug"] + "/"
             words = sum(len(p.split()) for _, ps in A["b"] for p in ps)
             body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in A["b"])
-            ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Chefsheet"}}
+            ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Toquebook"}}
             tool = calc_url[a["tool"]][lang]
-            page(u, A["t"] + " | Chefsheet", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
+            page(u, A["t"] + " | Toquebook", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
                  f'<p><a class="btn p" href="{tool}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"]}</a></p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
             lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])} · {max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
         h, d = ART_HEAD[lang]
-        page(sp("arts", lang), h + " | Chefsheet", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list">{lst}</ul>', None, lang, alts_of("arts"))
+        page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list">{lst}</ul>', None, lang, alts_of("arts"))
         urls.append(sp("arts", lang))
 
     # schools and teams
@@ -536,7 +536,7 @@ def build(ctx):
         for lang in LANGS:
             T = D[lang]
             fs = "".join(f'<div class="card"><h3 style="margin-top:0">{h.format(n=n_rec, m=n_mod)}</h3><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
-            subj = "Chefsheet%20for%20schools" if key == "schools" else "Chefsheet%20kitchen%20pilot"
+            subj = "Toquebook%20for%20schools" if key == "schools" else "Toquebook%20kitchen%20pilot"
             page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>'
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))
@@ -557,14 +557,14 @@ def build(ctx):
             tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
             tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"]}</a></p>' if tk else ""
             caps = ", ".join(tb["c"] for tb in x["tb"])
-            page(u, f'{x["t"]}: {caps} | Chefsheet', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
+            page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
                  f'<p class="crumb"><a href="/reference/">Reference tables</a> › {e(m["t"])}</p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{tabs}{mist}{tool}'
                  f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
             urls.append(u)
             items += f'<li><a href="{u}">{e(x["t"])}<small>{e(caps)}</small></a></li>'
         if items: idx += f'<h2>{e(m["t"])}</h2><ul class="list grid">{items}</ul>'
-    page("/reference/", "Reference tables for professional cooks | Chefsheet", "Kitchen reference tables from the Chefsheet lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
-         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Chefsheet lessons: temperatures, yields, ratios, salting, storage and service standards.</p>{idx}')
+    page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
+         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p>{idx}')
     urls.append("/reference/")
 
     # holiday menus (English)
@@ -586,13 +586,13 @@ def build(ctx):
                    "".join(f"<tr><td>{e(c)}</td><td>{rlink(i)}</td></tr>" for c, i in M["lines"]) + "</tbody></table></div>"
         plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in s["plan"]) + "</tbody></table></div>") if s.get("plan") else ""
         n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
-        page(u, f"{name}: tech cards, banquet menu and prep plan | Chefsheet", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
+        page(u, f"{name}: tech cards, banquet menu and prep plan | Toquebook", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
              f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{secs}'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
         hl.append((s["from"] if s["to"] >= today else "9" + s["from"], f'<a class="card kv" href="{u}"><b>{e(name)}</b><small>{e(s["eyebrow"])} · {n_cards} tech cards</small></a>'))
     hl.sort()
-    page("/holidays/", "Holiday menus for professional kitchens | Chefsheet", "Tech cards, banquet menus and prep timelines for Christmas, New Year, Lunar New Year, Ramadan, Easter, Thanksgiving, Diwali and other holidays around the world.",
+    page("/holidays/", "Holiday menus for professional kitchens | Toquebook", "Tech cards, banquet menus and prep timelines for Christmas, New Year, Lunar New Year, Ramadan, Easter, Thanksgiving, Diwali and other holidays around the world.",
          f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p><div class="grid">{"".join(x[1] for x in hl)}</div>')
     urls.append("/holidays/")
     return urls

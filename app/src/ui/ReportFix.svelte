@@ -1,5 +1,5 @@
 <script lang="ts">
-  // "Report a mistake" under a library recipe: goes straight to the Chefsheet team, no account. Email when offline.
+  // "Report a mistake" under a library recipe: goes straight to the Toquebook team, no account. Email when offline.
   import Button from "./Button.svelte";
   import { sendFix, errText } from "../core/cloud.svelte";
   import { toast } from "../core/ui.svelte";

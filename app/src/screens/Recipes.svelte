@@ -45,7 +45,7 @@
   let rev = $state(0);
   function restore(e: Event) {
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
-    f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Chefsheet backup" : n + " recipes restored"); rev++; inp.value = ""; });
+    f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Toquebook backup" : n + " recipes restored"); rev++; inp.value = ""; });
   }
   const list = $derived.by(() => { void rev; return filtered({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : null, not: notSet, course, main, cui }); });
   $effect(() => { q; coll; course; main; cui; onlyFav; diet; sort; free; low; pantry.v; avoid.v; shown = 40; });
@@ -92,7 +92,7 @@
     </div>
   {/if}
   {#if coll === mineFolder()}
-    <div class="acts mine"><Button small icon="share" onclick={() => saveFile("Chefsheet_My_Recipes_" + today() + ".json", mineBackup())}>Back up my recipes</Button>
+    <div class="acts mine"><Button small icon="share" onclick={() => saveFile("Toquebook_My_Recipes_" + today() + ".json", mineBackup())}>Back up my recipes</Button>
       <label class="btnf"><Icon name="plus" size={16} />Restore from a file<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
     <p class="note">Your recipes live on this device. Back them up to a file to move them to a new phone.</p>
   {/if}

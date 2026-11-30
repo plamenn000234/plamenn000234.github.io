@@ -1,4 +1,4 @@
-// Smoke tests for Chefsheet 3.0. Serve the repo root on PORT (default 8765), then: npm test
+// Smoke tests for Toquebook 3.0. Serve the repo root on PORT (default 8765), then: npm test
 // Run in CI on every PR (see .github/workflows/v3.yml).
 import { createRequire } from "module";
 const { chromium } = createRequire(import.meta.url)("playwright"); // global install locally, npm i in CI
@@ -277,7 +277,7 @@ await test("settings: back up everything and restore it", async () => {
   await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("text=Your data");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/settings.png" });
   const [d] = await Promise.all([p.waitForEvent("download"), p.click("text=Back up everything")]);
-  assert(/^Chefsheet_Backup_\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()), d.suggestedFilename());
+  assert(/^Toquebook_Backup_\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()), d.suggestedFilename());
   const path = await d.path(); const j = JSON.parse(await (await import("fs")).promises.readFile(path, "utf8"));
   assert(j.app === "chefsheet" && j.data["bb-favs"][0] === "43fc74fc", "backup content");
   j.data["bb-favs"] = ["43fc74fc", "a781489f"];
@@ -285,7 +285,7 @@ await test("settings: back up everything and restore it", async () => {
   await p.waitForEvent("load"); await ready(p);
   assert((await p.evaluate(() => localStorage.getItem("bb-favs"))).includes("a781489f"), "not restored");
   await p.setInputFiles("input[type=file]", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
-  await p.waitForSelector("text=not a Chefsheet backup");
+  await p.waitForSelector("text=not a Toquebook backup");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
@@ -517,7 +517,7 @@ await test("games: rank on Learn, weekly challenge, result link to the team tabl
   await p.goto(BASE + "#badges"); await ready(p); await p.waitForSelector(".bgrid");
   assert(await p.locator(".bd:not(.off)").count() >= 4, "badges " + await p.locator(".bd:not(.off)").count());
   if (SHOTS) await p.screenshot({ path: SHOTS + "/badges.png" });
-  const f = await download(p, () => p.click("button:has-text('Save my cook card')")); assert(/^Chefsheet_Cook_Card_Ana\.png$/.test(f), f);
+  const f = await download(p, () => p.click("button:has-text('Save my cook card')")); assert(/^Toquebook_Cook_Card_Ana\.png$/.test(f), f);
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
@@ -915,7 +915,7 @@ await test("error reports: a crash is sent once with version and screen, not whe
 });
 
 await test("launch simplicity: team and community hidden until turned on; one question about usage counts", async () => {
-  const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".ask:has-text('Help make Chefsheet better?')");
+  const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".ask:has-text('Help make Toquebook better?')");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/ask-stats.png" });
   await p.click(".ask button:has-text('No, thanks')"); assert(await p.locator(".ask").count() === 0, "ask stays");
   const a = await p.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(a.asked === true && a.stats === false, JSON.stringify(a));

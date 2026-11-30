@@ -3,14 +3,14 @@
 <script>if(/ChefsheetApp\//.test(navigator.userAgent))document.documentElement.classList.add("native")</script><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Professional recipes at any batch size: 4,900+ technical recipe cards, order lists and kitchen training.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Chefsheet">
-<meta property="og:title" content="Chefsheet – professional recipes at any batch size">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Toquebook">
+<meta property="og:title" content="Toquebook – professional recipes at any batch size">
 <meta property="og:description" content="4,900+ technical recipe cards for professional kitchens: scale any batch, build supplier order lists, learn with lessons and kitchen tools.">
 <meta property="og:url" content="https://plamenn000234.github.io/"><meta property="og:image" content="https://plamenn000234.github.io/store/feature-graphic-1024x500.png">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://plamenn000234.github.io/">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>[hidden]{display:none!important}body{margin:0}html.native{--sat:0px;--sab:0px}</style>
-<title>Chefsheet</title>
+<title>Toquebook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F5F1E8"><script>try{var bt=JSON.parse(localStorage.getItem("bb-theme")||"null");if(bt&&bt!=="auto")document.documentElement.setAttribute("data-theme",bt)}catch(e){}</script>
@@ -840,7 +840,7 @@ ol.steps li.done::before{color:var(--muted)!important}
 </style>
 </head><body>
 <header class="top">
-  <a class="logo" href="#" aria-label="Chefsheet home"><span class="lg"><span class="ms f">skillet</span></span><b>Chefsheet</b></a>
+  <a class="logo" href="#" aria-label="Toquebook home"><span class="lg"><span class="ms f">skillet</span></span><b>Toquebook</b></a>
   <div class="search" role="search">
     <span class="ms" aria-hidden="true">search</span>
     <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search recipes" aria-label="Search recipes or ingredients">
@@ -1009,7 +1009,7 @@ function viewEditor(id){
   <p class="note-line" style="margin-top:4px">Saved on this device only. Your recipe works with scaling, orders, prep lists, labels, allergens and food cost.</p>
   <label class="fld"><span>Dish name</span><input id="ed-name" value="${esc(x.name)}" placeholder="e.g. Chicken liver pâté" maxlength="120"></label>
   <div class="fld"><span>Type</span><span class="seg" id="ed-semi">${[["Dish",0],["Semi-finished",1]].map(([l,v])=>`<button data-eds="${v}" aria-pressed="${!!x.semi===!!v}">${l}</button>`).join("")}</span></div>
-  <div class="ed-semi" ${x.semi?"":"hidden"}><p class="note-line" style="margin-top:0">A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Chefsheet counts its products, cost and allergens there.${usedIn?` Used in ${usedIn} of your recipes, so keep the name.`:""}</p>
+  <div class="ed-semi" ${x.semi?"":"hidden"}><p class="note-line" style="margin-top:0">A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Toquebook counts its products, cost and allergens there.${usedIn?` Used in ${usedIn} of your recipes, so keep the name.`:""}</p>
   <label class="fld"><span>Batch yield, g or ml</span><input id="ed-y" type="number" inputmode="decimal" min="0" step="any" value="${esc(x.y||"")}" placeholder="empty = sum of the ingredients"></label></div>
   <div class="ed-grid"><label class="fld"><span>Portions in this batch</span><input id="ed-N" type="number" inputmode="numeric" min="1" value="${esc(x.N)}"></label>
   <label class="fld"><span>Portion, g</span><input id="ed-pg" type="number" inputmode="numeric" min="0" value="${esc(x.pg)}" placeholder="optional"></label>
@@ -1038,11 +1038,11 @@ function editorSave(){
   if(u.semi&&mine.some(v=>v.id!==id&&v.semi&&fold(v.name).trim()===fold(name).trim())){toast("Another semi-finished recipe has this name");$("ed-name").focus();return}
   mineSave(u); cache.delete(MINE_SLUG); toast("Recipe saved"); scale={id:null,p:0}; location.hash="#r-"+id;
 }
-function mineExport(){saveFile("Chefsheet_My_Recipes_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({app:"chefsheet",kind:"my-recipes",v:1,recipes:lsGet("bb-mine",[])},null,1))}
+function mineExport(){saveFile("Toquebook_My_Recipes_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({app:"chefsheet",kind:"my-recipes",v:1,recipes:lsGet("bb-mine",[])},null,1))}
 function mineImport(file){const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);const list=Array.isArray(j)?j:j.recipes;if(!Array.isArray(list))throw 0;
   const a=lsGet("bb-mine",[]);let n=0;for(const u of list){if(!u||!u.name||!Array.isArray(u.ing))continue;u.id=String(u.id||"u"+Date.now().toString(36)+n);u.algs=Array.isArray(u.algs)?u.algs.map(Number).filter(x=>ALG[x]):[];u.steps=Array.isArray(u.steps)?u.steps.map(String):[];
     const i=a.findIndex(x=>x.id===u.id);if(i>=0)a[i]=u;else a.push(u);n++}
-  lsSet("bb-mine",a);mineSync();toast(n+" recipes restored");route()}catch(e){toast("This file is not a Chefsheet backup")}};rd.readAsText(file)}
+  lsSet("bb-mine",a);mineSync();toast(n+" recipes restored");route()}catch(e){toast("This file is not a Toquebook backup")}};rd.readAsText(file)}
 function folderIdx(name){return D.folders.findIndex(f=>f[0]===name)}
 function inColl(r,c){return r.f===c||r.also.includes(c)}
 function filtered(){
@@ -1147,7 +1147,7 @@ function viewHome(){
       <div class="sec"><div class="sec-h"><h2>How it works</h2></div><div class="how">
         <div>${msI("search")}<b>Find</b><p>Search by dish or by ingredient, then filter by diet, calories or the 14 allergens.</p></div>
         <div>${msI("tune")}<b>Scale</b><p>Open a recipe and set your portions. Every quantity in every component follows.</p></div>
-        <div>${msI("receipt_long")}<b>Order</b><p>Add dishes, set guests and grams per guest, and get a gross order list by section.</p></div></div>${STANDALONE?`<p class="note-line" style="text-align:center"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · <a href="${reportHref(null)}">Report a problem</a> · Chefsheet</p>`:""}</div>`;
+        <div>${msI("receipt_long")}<b>Order</b><p>Add dishes, set guests and grams per guest, and get a gross order list by section.</p></div></div>${STANDALONE?`<p class="note-line" style="text-align:center"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · <a href="${reportHref(null)}">Report a problem</a> · Toquebook</p>`:""}</div>`;
     return;
   }
   const list=filtered(); const title=ui.coll>=0?D.folders[ui.coll][0]:(ui.q?`Results for “${ui.q}”`:"All recipes");
@@ -1217,7 +1217,7 @@ function recipeText(r,d){
 }
 
 const REPORT_TO="plamenn000234@gmail.com";
-function reportHref(r){const s="Chefsheet: problem in "+(r?r.t:"the app"), b=(r?"Recipe: "+r.name+"\nCollection: "+D.folders[r.f][0]+"\nID: "+r.id+"\n\n":"")+"What is wrong:\n";return "mailto:"+REPORT_TO+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)}
+function reportHref(r){const s="Toquebook: problem in "+(r?r.t:"the app"), b=(r?"Recipe: "+r.name+"\nCollection: "+D.folders[r.f][0]+"\nID: "+r.id+"\n\n":"")+"What is wrong:\n";return "mailto:"+REPORT_TO+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)}
 /* ---------- prices (food cost) ---------- */
 let prices=lsGet("bb-prices",{});
 const CURS=[["EUR","€"],["USD","$"],["JPY","¥"],["GBP","£"],["CNY","CN¥"],["AUD","A$"],["CAD","C$"],["CHF","CHF"],["HKD","HK$"],["SGD","S$"]];
@@ -1307,7 +1307,7 @@ function viewOrder(){
 
     ${c.count?`<div class="tk-al">${c.cost.n?`Food cost: <span class="cost">${money(c.cost.sum)}</span>${Number(ord.pax)>0?` · ${money(c.cost.sum/Number(ord.pax))} per guest`:""}${c.cost.n<c.count?` · prices for ${c.cost.n} of ${c.count} products`:""}`:`No prices yet.`} <a href="#prices">${c.cost.n?"Edit prices":"Add prices"}</a></div>`:""}
     ${c.algs.length?`<div class="tk-alg">${msI("warning")} ${c.algs.map(a=>ALG[a]).join(" · ")}</div>`:""}
-    ${c.count?`<div class="tk-bar" aria-hidden="true"></div><div class="tk-thx">CHEFSHEET · THANK YOU, CHEF</div>`:""}</div></div>
+    ${c.count?`<div class="tk-bar" aria-hidden="true"></div><div class="tk-thx">TOQUEBOOK · THANK YOU, CHEF</div>`:""}</div></div>
     <div class="tk-acts"><button class="btn pri" id="o-save" ${ord.lines.length?"":"disabled"}>${ord.sid?"Update saved order":"Save order"}</button>
     <button class="btn" id="o-copy" ${c.count?"":"disabled"}>${ICON.copy}Copy</button><button class="btn" id="o-pdf" ${c.count?"":"disabled"}>${ICON.pdf}PDF</button>
     <button class="btn" id="o-share" ${c.count?"":"disabled"}>${msI("share")}Share</button><button class="btn" id="o-csv" ${c.count?"":"disabled"}>CSV</button>
@@ -1331,7 +1331,7 @@ function mxPdf(){const doc=window.jspdf?new window.jspdf.jsPDF({unit:"mm",format
     doc.setFont("helvetica","bold");doc.setTextColor(192,57,43);K.forEach((k,i)=>{if(r.algs.includes(k))doc.text("X",M+dw+i*cw+cw/2,y,{align:"center"})});doc.setTextColor(21,32,26);
     doc.setDrawColor(213,222,215);doc.line(M,y-4.5+rh,W-M,y-4.5+rh);y+=rh});
   y+=6;if(y>196){doc.addPage();y=16}doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(110,110,110);
-  doc.text("Made with Chefsheet. Allergens come from the listed ingredients; always check the labels of the products you buy and cross-contact in your kitchen.",M,y,{maxWidth:W-2*M});
+  doc.text("Made with Toquebook. Allergens come from the listed ingredients; always check the labels of the products you buy and cross-contact in your kitchen.",M,y,{maxWidth:W-2*M});
   return doc.output("arraybuffer")}
 
 /* ---------- prep list ---------- */
@@ -1390,7 +1390,7 @@ function svcCard(doc,r,d,top){const W=210,M=16,H=148.5;let y=top+16;
   doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(r.algs.length?192:23,r.algs.length?57:101,r.algs.length?43:74);doc.text("ALLERGENS",M+4,y+3.4);doc.setFontSize(12.5);doc.text(al2,M+4,y+9.2);y+=bh+5;
   const ing=svcIngr(d);if(ing.length){doc.setTextColor(21,32,26);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("CONTAINS",M,y);y+=4.6;doc.setFont("helvetica","normal");doc.setFontSize(10);const il=doc.splitTextToSize(pdfSafe(ing.join(", ")),W-2*M);const room=Math.max(1,Math.floor((top+H-34-y)/4.6));doc.text(il.slice(0,room),M,y);y+=Math.min(il.length,room)*4.6+3}
   doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(21,32,26);const ny=Math.max(y+2,top+H-28);doc.text("NOTES FOR SERVICE",M,ny);doc.setDrawColor(200,208,202);[0,1].forEach(i=>doc.line(M,ny+7+i*7,W-M,ny+7+i*7));
-  doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(120,120,120);doc.text("Allergens from the listed ingredients. Ask the kitchen about cross-contact. Made with Chefsheet.",M,top+H-6)}
+  doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(120,120,120);doc.text("Allergens from the listed ingredients. Ask the kitchen about cross-contact. Made with Toquebook.",M,top+H-6)}
 async function svcPdf(list){const doc=pdfDoc();if(!doc)return null;
   for(let i=0;i<list.length;i++){const r=list[i];let d=null;try{d=await detail(r)}catch(e){}
     if(i&&i%2===0)doc.addPage();const top=i%2?148.5:0;if(i%2){doc.setDrawColor(190,190,190);doc.setLineDashPattern([2,2],0);doc.line(8,148.5,202,148.5);doc.setLineDashPattern([],0)}svcCard(doc,r,d,top)}
@@ -1547,7 +1547,7 @@ function recipePdf(r,d){
     y+=4});
   if(d.st){const ls=doc.splitTextToSize(pdfSafe("Storage: "+d.st),W-2*M);page(ls.length*4.4);doc.setFontSize(9.5);doc.text(ls,M,y);y+=ls.length*4.4+2}
   if(d.nu&&d.nu.p){page(6);doc.text(pdfSafe(`Nutrition per portion: protein ${d.nu.p[0]} g, fat ${d.nu.p[1]} g, carbs ${d.nu.p[2]} g, ${d.nu.p[3]} kcal`),M,y);y+=6}
-  page(6); doc.setFontSize(8); doc.setTextColor(110,110,110); doc.text("Made with Chefsheet. Check product labels for allergens.",M,y);
+  page(6); doc.setFontSize(8); doc.setTextColor(110,110,110); doc.text("Made with Toquebook. Check product labels for allergens.",M,y);
   return doc.output("arraybuffer");
 }
 async function copyText(t,msg){if(window.ChefsheetApp){try{ChefsheetApp.copyText(t);toast(msg);return}catch(e){}}try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg)}catch(_){toast("Select the text and copy it")}ta.remove()}}
@@ -1580,7 +1580,7 @@ function assignForm(k){const q=k[0]==="q";return `<div class="asgf"><b>Send to a
 function assignSend(k){const by=($("asg-by").value||"").trim();if(!by){toast("Add your name first");$("asg-by").focus();return}LP.chef=by;saveLP();
   const n=$("asg-due").value, due=n?dayKey(Date.now()+n*DAY):"", t=taskTitle(k);
   const link=SITE+taskHref(k)+"?by="+encodeURIComponent(by)+(due?"&due="+due:"");
-  shareText("Chefsheet training",`${by} asks you to ${k[0]==="q"?"pass the test":"read the lesson"} “${t.replace(/^\w+ · /,"")}” in Chefsheet${due?" by "+dueTxt(due):""}.\n${k[0]==="q"?"When you pass, tap “Send certificate” and send it back.":"When you finish, tap “Tell "+by+"” and send it back."}\n${link}`)}
+  shareText("Toquebook training",`${by} asks you to ${k[0]==="q"?"pass the test":"read the lesson"} “${t.replace(/^\w+ · /,"")}” in Toquebook${due?" by "+dueTxt(due):""}.\n${k[0]==="q"?"When you pass, tap “Send certificate” and send it back.":"When you finish, tap “Tell "+by+"” and send it back."}\n${link}`)}
 function taskBanner(k){const tk=LP.tasks[k];if(!tk)return "";const dn=taskDone(k);
   return `<div class="tban">${msI("assignment_ind",1)}<span>From <b>${esc(tk.by)}</b>${tk.due?" · due "+dueTxt(tk.due):""}</span>${dn?`<button class="btn pri" data-tasksend="${esc(k)}">${msI("send")}${k[0]==="q"?"Send certificate":"Tell "+esc(tk.by)}</button>`:""}</div>`}
 function tasksHtml(){const ks=Object.keys(LP.tasks).filter(taskTitle);if(!ks.length)return "";const today=dayKey();
@@ -1589,10 +1589,10 @@ function tasksHtml(){const ks=Object.keys(LP.tasks).filter(taskTitle);if(!ks.len
     return `<div class="task">${msI(k[0]==="q"?"quiz":"school",1)}<a href="${taskHref(k)}"><b>${esc(taskTitle(k))}</b><small>From ${esc(tk.by)}${tk.due?" · due "+dueTxt(tk.due):""}</small>${dn?`<small class="ok">Done${tk.sent?" · sent":""}</small>`:late?`<small class="late">Overdue</small>`:""}</a>
     ${dn?`<button class="btn ${tk.sent?"":"pri"}" data-tasksend="${esc(k)}">${msI("send")}${tk.sent?"Again":"Send"}</button>`:""}<button class="ib" data-taskrm="${esc(k)}" aria-label="Remove">${msI("close")}</button></div>`}).join("")}</div></div>`}
 async function taskSend(k){const tk=LP.tasks[k];if(!tk)return;const [ty,id]=tParts(k);
-  if(ty==="l"){const e=LD.byL.get(id);tk.sent=Date.now();saveLP();shareText("Lesson done",`${tk.by}, I have read the lesson “${e.l.t}” (Module ${e.m.n}) in Chefsheet on ${new Date(LP.done[id]||Date.now()).toLocaleDateString("en-GB")}.${LP.name?"\n"+LP.name:""}`);refreshLearnView();return}
+  if(ty==="l"){const e=LD.byL.get(id);tk.sent=Date.now();saveLP();shareText("Lesson done",`${tk.by}, I have read the lesson “${e.l.t}” (Module ${e.m.n}) in Toquebook on ${new Date(LP.done[id]||Date.now()).toLocaleDateString("en-GB")}.${LP.name?"\n"+LP.name:""}`);refreshLearnView();return}
   if(!LP.name){toast("Add your name for the certificate first");location.hash="quiz-"+id;return}
   const m=LD.mods.find(x=>x.id===id),b=certPdf(id);if(!b){toast("PDF tool did not load");return}
-  const fn="Certificate_"+fileBase(LP.name)+"_Module_"+m.n+".pdf",txt=`${tk.by}, I passed the test “Module ${m.n}: ${m.t}” in Chefsheet with ${LP.quiz[id].best}%. ${LP.name}`;
+  const fn="Certificate_"+fileBase(LP.name)+"_Module_"+m.n+".pdf",txt=`${tk.by}, I passed the test “Module ${m.n}: ${m.t}” in Toquebook with ${LP.quiz[id].best}%. ${LP.name}`;
   tk.sent=Date.now();saveLP();
   try{const f=new File([b],fn,{type:"application/pdf"});if(!window.ChefsheetApp&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Certificate",text:txt});refreshLearnView();return}}catch(e){if(e&&e.name==="AbortError")return}
   await saveFile(fn,b);toast("Certificate saved. Attach it to the message.");setTimeout(()=>shareText("Certificate",txt+"\nThe certificate PDF is attached."),900);refreshLearnView()}

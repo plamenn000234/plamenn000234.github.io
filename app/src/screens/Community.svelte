@@ -65,7 +65,7 @@
         {#if one.data.steps?.length}<ol class="steps">{#each one.data.steps as s}<li>{s}</li>{/each}</ol>{/if}
         <div class="acts"><Button kind="pri" icon="plus" onclick={() => save(one!)}>Save to my recipes</Button>
           {#if link}{:else if one.mine}<Button icon="trash" onclick={() => remove(one!)}>Remove</Button>{:else}<Button onclick={() => report(one!)}>{armR ? "Tap again to report" : "Report"}</Button>{/if}</div>
-        <p class="note">{link ? "Sent by a cook" : "Shared by a cook"}, not checked by Chefsheet. Check allergens and food safety before you cook it for guests.</p>
+        <p class="note">{link ? "Sent by a cook" : "Shared by a cook"}, not checked by Toquebook. Check allergens and food safety before you cook it for guests.</p>
       </section>
     {:else if loading}<p class="note">Loading…</p>
     {:else}<Empty title="Recipe not found">{err}{#if link} The link may be wrong, or the cook removed the card.{/if}</Empty>{/if}

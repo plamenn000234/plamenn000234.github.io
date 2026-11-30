@@ -78,7 +78,7 @@ export function taskLink(k: string, by: string, days: number) {
   const due = days ? dayKey(Date.now() + days * DAY) : "", t = taskTitle(k) || "";
   const link = SITE + taskHref(k) + "?by=" + encodeURIComponent(by) + (due ? "&due=" + due : "");
   const q = k[0] === "q";
-  return `${by} asks you to ${q ? "pass the test" : "read the lesson"} “${t.replace(/^\w+ · /, "")}” in Chefsheet${due ? " by " + dueTxt(due) : ""}.\n${q ? "When you pass, tap “Send certificate” and send it back." : "When you finish, tap “Tell " + by + "” and send it back."}\n${link}`;
+  return `${by} asks you to ${q ? "pass the test" : "read the lesson"} “${t.replace(/^\w+ · /, "")}” in Toquebook${due ? " by " + dueTxt(due) : ""}.\n${q ? "When you pass, tap “Send certificate” and send it back." : "When you finish, tap “Tell " + by + "” and send it back."}\n${link}`;
 }
 
 /* ---------- recipes to practise after a lesson ---------- */

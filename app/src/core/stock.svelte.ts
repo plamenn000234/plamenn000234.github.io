@@ -133,6 +133,6 @@ export async function stockPdf(year: number, month: number) {
       row([[fmtD(m.at), 2], [m.p, 26], [KIND_LABEL[m.k] + " " + (m.k === "count" ? "" : m.k === "in" ? "+" : "-") + fmtQ(m.q), 92], [fmtQ(m.was) + " -> " + fmtQ(nw) + " " + m.u, 124], [m.ref || m.why || "", 150]]); });
   }
   page(14); y += 6; doc.setFontSize(9); doc.setTextColor(...INK); doc.text("Checked by (name, signature, date): ______________________________________", M, y);
-  y += 6; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text("Made with Chefsheet. Values use the prices saved on this device, without VAT.", M, y);
+  y += 6; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text("Made with Toquebook. Values use the prices saved on this device, without VAT.", M, y);
   return doc.output("arraybuffer") as ArrayBuffer;
 }

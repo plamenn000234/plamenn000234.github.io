@@ -1,5 +1,5 @@
 <script lang="ts">
-  // For the Chefsheet team only (ADMIN_EMAILS on the server): recipe mistake reports, app errors, usage counts, community moderation.
+  // For the Toquebook team only (ADMIN_EMAILS on the server): recipe mistake reports, app errors, usage counts, community moderation.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -24,8 +24,8 @@
 </script>
 <div class="page">
   <a class="back" href="#account"><Icon name="back" size={16} />Account</a>
-  <div class="head"><p class="eyebrow">Chefsheet team</p><h1>Admin</h1></div>
-  {#if !cloud.a.admin}<Empty title="Only for the Chefsheet team">Sign in with an admin account.</Empty>
+  <div class="head"><p class="eyebrow">Toquebook team</p><h1>Admin</h1></div>
+  {#if !cloud.a.admin}<Empty title="Only for the Toquebook team">Sign in with an admin account.</Empty>
   {:else}
     <div class="tabs" role="tablist">{#each [["fixes", "Recipe reports"], ["errors", "App errors"], ["stats", "Usage"], ["community", "Community"]] as [k, l]}<button role="tab" aria-selected={tab === k} onclick={() => (tab = k as any)}>{l}</button>{/each}</div>
     {#if err}<p class="note">{err}</p>{/if}
