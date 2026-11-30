@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the public website for chefsheet.app into site/ (not committed).
+"""Builds the public website for toquebook.app into site/ (not committed).
 
 Pages: home, every tech card (/r/<slug>-<id>/), collections (/c/<slug>/), all collections (/recipes/),
 chef services (/services/), sitemap.xml, robots.txt, 404.html. Data comes from index.json + r/*.json,
@@ -14,11 +14,11 @@ import site_extra as X
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
-BASE = "https://chefsheet.app"
+BASE = "https://toquebook.app"
 APP = "https://plamenn000234.github.io/"
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = False  # set True once the app is public on Google Play (production)
-CONTACT = "mailto:chef@chefsheet.app"
+CONTACT = "mailto:chef@toquebook.app"
 ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Molluscs", 13: "Lupin", 14: "Sulphites"}
 COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
 CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "Eastern Europe & Caucasus", "Middle East & Africa", "Indian", "East & Southeast Asia", "Latin America & Caribbean", "North American"]
