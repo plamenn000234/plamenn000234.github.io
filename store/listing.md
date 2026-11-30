@@ -43,6 +43,6 @@ Allergen and nutrition data are derived from ingredients and are estimates. Alwa
 **Privacy policy:** https://plamenn000234.github.io/privacy.html
 
 ## Graphics (in this folder)
-- App icon 512 × 512: `play-icon-512.png`
+- App icon 512 × 512: `play-icon-512-v3.png`
 - Feature graphic 1024 × 500: `feature-graphic-1024x500.png`
 - Phone screenshots 1080 × 1920: `screenshots/01_home.png` … `07_cook.png`
