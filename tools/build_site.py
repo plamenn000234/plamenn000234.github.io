@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Builds the public website for chefsheet.app into site/ (not committed).
+
+Pages: home, every tech card (/r/<slug>-<id>/), collections (/c/<slug>/), all collections (/recipes/),
+chef services (/services/), sitemap.xml, robots.txt, 404.html. Data comes from index.json + r/*.json,
+the same files the app uses, so a new recipe in the app is a new page here on the next build.
+
+Cloudflare Pages: build command `python3 tools/build_site.py`, output directory `site`.
+The app itself stays at APP (github.io); the site only links to it.
+"""
+import html, json, os, re, shutil, sys, unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "site")
+BASE = "https://chefsheet.app"
+APP = "https://plamenn000234.github.io/"
+PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
+PLAY_LIVE = False  # set True once the app is public on Google Play (production)
+CONTACT = "mailto:chef@chefsheet.app"
+ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Molluscs", 13: "Lupin", 14: "Sulphites"}
+COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
+CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "Eastern Europe & Caucasus", "Middle East & Africa", "Indian", "East & Southeast Asia", "Latin America & Caribbean", "North American"]
+SKIP_FOLDERS = {"My recipes"}
+
+e = lambda s: html.escape(str(s), quote=True)
+
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:70] or "recipe"
+
+
+def comp_name(n):  # "BEEF, SEARED → 690 g" -> "Beef, seared → 690 g"
+    head, sep, tail = n.partition("→")
+    return (head.capitalize() if head == head.upper() else head) + sep + tail
+
+
+def fmt_g(g):
+    if not g or g <= 0: return "–"
+    if g >= 1000: return f"{round(g / 10) / 100:,g} kg"
+    if g >= 100: return f"{round(g)} g"
+    if g >= 10: return f"{round(g * 2) / 2:g} g"
+    return f"{round(g * 10) / 10:g} g"
+
+
+def folder_icons():
+    src = open(os.path.join(ROOT, "app/src/core/constants.ts"), encoding="utf-8").read()
+    m = re.search(r"export const FST[^=]*=\{(.*?)\};", src, re.S)
+    return {k: v for k, v in re.findall(r'"([^"]+)":\[\d+,"([a-z]+)"\]', m.group(1))} if m else {}
+
+
+CSS = """
+:root{--bg:#F3F4F6;--surface:#fff;--ink:#14171B;--ink2:#353B43;--muted:#5B636D;--line:#D9DDE2;--acc:#C2410C;--accs:#FFF1EA;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0D0F12;--surface:#16191E;--ink:#EDEFF2;--ink2:#C8CDD4;--muted:#8A929C;--line:#2B3037;--acc:#FF7A33;--accs:#2A1A12}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;gap:16px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--ink)}.logo i{width:11px;height:11px;border-radius:50%;background:var(--acc);display:inline-block}
+nav.m{margin-left:auto;display:flex;gap:18px;font-weight:600;font-size:15px}nav.m a{color:var(--ink2)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:28px 0 10px;letter-spacing:-.02em}
+h2{font-size:22px;margin:32px 0 12px}h3{font-size:17px;margin:20px 0 8px}
+.lead{font-size:18px;color:var(--ink2);max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.note{color:var(--muted);font-size:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}.stats b{display:block;font-size:30px;letter-spacing:-.02em}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,240px);gap:14px;overflow-x:auto;padding:4px 0 12px}.shots img{width:100%;border-radius:20px;border:1px solid var(--line)}
+.coll{display:flex;align-items:center;gap:12px;color:var(--ink)}.coll img{width:44px;height:44px}.coll small{display:block;color:var(--muted)}
+ul.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.list a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}ul.list small{color:var(--muted);display:block}
+.crumb{font-size:14px;color:var(--muted);margin-top:18px}.crumb a{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}.chip.a{background:var(--accs);border-color:transparent;color:var(--acc);font-weight:600}
+.two{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:860px){.two{grid-template-columns:1.1fr .9fr}}
+table.ing{width:100%;border-collapse:collapse}table.ing td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}table.ing td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;padding-left:12px}table.ing tr.y td{color:var(--muted);font-weight:400}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin:0 0 10px}
+.scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.scale input{width:90px;min-height:42px;font:inherit;font-weight:700;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.nut td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}table.nut th:first-child,table.nut td:first-child{text-align:left}
+.cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px;margin:28px 0}.cta h2{margin:0 0 6px}.cta p{margin:0;color:inherit;opacity:.8}.cta .btn{border-color:transparent}
+.lng{display:flex;gap:6px;margin-left:6px}.lng a{color:var(--muted);font-size:13px}.lng a[aria-current]{color:var(--ink)}
+.pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
+footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
+nav.m a{white-space:nowrap}
+@media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .hide{display:none}.lng{margin-left:0}}
+@media(max-width:400px){.lng a:not([aria-current]){display:none}}
+"""
+
+SCALE_JS = """(function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n;function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=100)return Math.round(g)+' g';if(g>=10)return Math.round(g*2)/2+' g';return Math.round(g*10)/10+' g'}
+function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();"""
+
+
+L = {  # interface words of the site in its three languages; tech cards themselves are in English
+    "en": dict(cards="Tech cards", tools="Tools", serv="Chef services", priv="Privacy", terms="Terms", open="Open the free web app", play="Get it on Google Play", soon="Android app: public in December",
+               foot="Free recipe and kitchen app for professional chefs. No ads, works offline. Allergen and nutrition data are derived from ingredients and are estimates; always check product labels."),
+    "es": dict(cards="Fichas técnicas", tools="Herramientas", serv="Servicios de chef", priv="Privacidad", terms="Términos", open="Abrir la app web gratis", play="Disponible en Google Play", soon="App Android: pública en diciembre",
+               foot="App gratuita de recetas y cocina para chefs profesionales. Sin anuncios, funciona sin conexión. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones; revisa siempre las etiquetas."),
+    "de": dict(cards="Rezepturen", tools="Werkzeuge", serv="Koch-Service", priv="Datenschutz", terms="Nutzungsbedingungen", open="Kostenlose Web-App öffnen", play="Jetzt bei Google Play", soon="Android-App: öffentlich ab Dezember",
+               foot="Kostenlose Rezept- und Küchen-App für Profiköche. Ohne Werbung, funktioniert offline. Allergen- und Nährwertangaben werden aus den Zutaten berechnet und sind Schätzwerte; bitte immer die Produktetiketten prüfen."),
+}
+PFX = {"en": "", "es": "/es", "de": "/de"}
+
+
+def page(path, title, desc, body, ld=None, lang="en", alts=None):
+    t = L[lang]; px = PFX[lang]
+    canon = BASE + path
+    alt = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{v}">' for k, v in (alts or {}).items())
+    if alts: alt += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts["en"]}">'
+    switch = "".join(f'<a href="{v}"{" aria-current=page" if k == lang else ""}>{k.upper()}</a>' for k, v in (alts or {}).items())
+    head = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alt}
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/feature.png">
+<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css">
+{('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
+<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Chefsheet</a><nav class="m"><a href="/recipes/">{t["cards"]}</a><a class="hide" href="{px}/#tools">{t["tools"]}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
+<main class="w">"""
+    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Chefsheet</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a><a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
+<p>{t["foot"]}</p></div></footer></body></html>"""
+    if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
+    else:
+        d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
+    with open(fn, "w", encoding="utf-8") as f: f.write(head + body + foot)
+
+
+def get_app_buttons(id_=None, lang="en"):
+    t = L[lang]
+    open_ = f'<a class="btn p" href="{APP}{"#r-" + id_ if id_ else ""}">{"Open in the free app" if id_ else t["open"]}</a>'
+    play = f'<a class="btn" href="{PLAY}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="btn" aria-disabled="true">{t["soon"]}</span>'
+    return f'<div class="acts">{open_}{play}</div>'
+
+
+HOME = {
+    "en": dict(title="Chefsheet: tech cards and kitchen tools for professional chefs", desc="Free app for professional kitchens: {n} tech cards you can scale, order lists for suppliers, food cost, HACCP logs, kitchen calculators and training for cooks. No ads, works offline.",
+               h1="Tech cards and kitchen tools for professional chefs", lead="Scale any recipe to your guests, get the order list for your supplier, train your team. Made by a working chef. Free, no ads, works offline.",
+               s1="tech cards in grams", s2="collections", s3="kitchen tools", s4="training modules", what="What it does", bycoll="Tech cards by collection", all="All {n} collections",
+               cta_h="Need tech cards for your own menu?", cta_p="Menu development, tech cards with food cost and allergens, kitchen launch and audit.",
+               feats=[("Scale and order", "Set guests and portions, every gram follows. The order list groups products by section and supplier, with trim losses. PDF or CSV."),
+                      ("Kitchen tools", "Food cost, yield, brines, doneness, sous-vide by thickness, baker's %, gels, pans, unit converter, thawing, shelf life and more."),
+                      ("Allergens and HACCP", "14 allergens on every card, an allergen matrix with a QR for guests, temperature, cooling and delivery logs with a monthly PDF."),
+                      ("Train the team", "Short lessons from knife skills to banquets, tests with certificates, a first-week plan for a new cook."),
+                      ("Cook mode", "Big text, the screen stays on, tap a time in a step to start a timer."),
+                      ("Holiday packs", "Before Christmas, New Year, Easter, Ramadan, Thanksgiving and other big holidays: festive tech cards, a menu and a prep timeline.")]),
+    "es": dict(title="Chefsheet: fichas técnicas y herramientas para chefs profesionales", desc="App gratuita para cocinas profesionales: {n} fichas técnicas escalables, listas de pedido para proveedores, escandallos, registros APPCC, calculadoras de cocina y formación. Sin anuncios, funciona sin conexión.",
+               h1="Fichas técnicas y herramientas de cocina para chefs profesionales", lead="Escala cualquier receta a tus comensales, obtén la lista de pedido para tu proveedor y forma a tu equipo. Hecha por un chef en activo. Gratis, sin anuncios, funciona sin conexión.",
+               s1="fichas técnicas en gramos", s2="colecciones", s3="herramientas de cocina", s4="módulos de formación", what="Qué hace", bycoll="Fichas técnicas por colección", all="Las {n} colecciones",
+               en_note="Las fichas técnicas están en inglés.", cta_h="¿Necesitas fichas técnicas para tu carta?", cta_p="Desarrollo de cartas, fichas técnicas con escandallo y alérgenos, apertura y auditoría de cocinas.",
+               feats=[("Escalar y pedir", "Indica comensales y raciones y todos los gramos se ajustan. La lista de pedido agrupa productos por sección y proveedor, con mermas. PDF o CSV."),
+                      ("Herramientas", "Escandallo, rendimiento, salmueras, puntos de cocción, sous-vide por grosor, porcentaje panadero, gelificantes, bandejas GN, conversor, descongelación, vida útil y más."),
+                      ("Alérgenos y APPCC", "14 alérgenos en cada ficha, matriz de alérgenos con QR para clientes, registros de temperatura, enfriamiento y recepción con PDF mensual."),
+                      ("Forma al equipo", "Lecciones cortas, de cortes a banquetes, tests con certificado y un plan para la primera semana de un nuevo cocinero."),
+                      ("Modo cocina", "Letra grande, la pantalla no se apaga y un toque en un tiempo del paso inicia el temporizador."),
+                      ("Packs festivos", "Antes de Navidad, Año Nuevo, Semana Santa, Ramadán, Acción de Gracias y otras grandes fiestas: fichas festivas, un menú y un plan de producción.")]),
+    "de": dict(title="Chefsheet: Rezepturen und Küchenwerkzeuge für Profiköche", desc="Kostenlose App für Profiküchen: {n} skalierbare Rezepturen, Bestelllisten für Lieferanten, Wareneinsatz, HACCP-Protokolle, Küchenrechner und Schulung. Ohne Werbung, funktioniert offline.",
+               h1="Rezepturen und Küchenwerkzeuge für Profiköche", lead="Jedes Rezept auf deine Gäste skalieren, die Bestellliste für den Lieferanten erstellen, das Team schulen. Von einem aktiven Küchenchef. Kostenlos, ohne Werbung, funktioniert offline.",
+               s1="Rezepturen in Gramm", s2="Sammlungen", s3="Küchenwerkzeuge", s4="Schulungsmodule", what="Was die App kann", bycoll="Rezepturen nach Sammlung", all="Alle {n} Sammlungen",
+               en_note="Die Rezepturen sind auf Englisch.", cta_h="Rezepturen für deine eigene Karte?", cta_p="Menüentwicklung, Rezepturen mit Wareneinsatz und Allergenen, Küchenaufbau und Audit.",
+               feats=[("Skalieren und bestellen", "Gäste und Portionen eingeben, alle Grammangaben passen sich an. Die Bestellliste gruppiert nach Bereich und Lieferant, inklusive Putzverlust. PDF oder CSV."),
+                      ("Küchenwerkzeuge", "Wareneinsatz, Ausbeute, Laken, Garstufen, Sous-vide nach Dicke, Bäckerprozent, Geliermittel, GN-Behälter, Einheitenrechner, Auftauen, Haltbarkeit und mehr."),
+                      ("Allergene und HACCP", "14 Allergene auf jeder Rezeptur, Allergenmatrix mit QR für Gäste, Temperatur-, Abkühl- und Wareneingangsprotokolle mit Monats-PDF."),
+                      ("Team schulen", "Kurze Lektionen vom Messer bis zum Bankett, Tests mit Zertifikat und ein Plan für die erste Woche neuer Köche."),
+                      ("Kochmodus", "Große Schrift, der Bildschirm bleibt an, ein Tipp auf eine Zeit im Arbeitsschritt startet den Timer."),
+                      ("Feiertagspakete", "Vor Weihnachten, Silvester, Ostern, Ramadan, Thanksgiving und anderen großen Festen: festliche Rezepturen, ein Menü und ein Produktionsplan.")]),
+}
+SERV = {
+    "en": dict(title="Chef services: tech cards, menu development, kitchen launch | Chefsheet", desc="A working chef turns your menu into professional tech cards with food cost, allergens and nutrition, develops new menus and sets up kitchens.",
+               lead="I am a working chef and the author of Chefsheet. I turn menus into professional tech cards, develop new menus and set up kitchens. Your team gets the cards in the app, ready to scale and cook.",
+               pk=[("Tech cards for your menu", "from €15 per dish", ["Grams, batch yield and portion weight", "Method, storage and service temperatures", "14 allergens, nutrition, food cost", "PDF and in the Chefsheet app for your team"], "A menu of 40 dishes: about €600–1,200."),
+                   ("New menu", "from €1,500", ["Concept, dishes and testing", "Food cost and selling prices", "Tech cards and plating standards", "Training the brigade"], ""),
+                   ("Kitchen launch or audit", "from €150 per day", ["HACCP logs and standards", "Prep lists, ordering, par levels", "Onboarding plan for new cooks", "Hotel, banquet and buffet operations"], "")],
+               cta_h="Tell me about your kitchen", cta_p="What you cook, how many covers, what you need. I reply within two days.", btn="Write to me", note="Prices are a guide and depend on the scope. Work is done remotely or on site."),
+    "es": dict(title="Servicios de chef: fichas técnicas, desarrollo de cartas, apertura de cocinas | Chefsheet", desc="Un chef en activo convierte tu carta en fichas técnicas profesionales con escandallo, alérgenos y nutrición, desarrolla cartas nuevas y pone en marcha cocinas.",
+               lead="Soy chef en activo y autor de Chefsheet. Convierto cartas en fichas técnicas profesionales, desarrollo cartas nuevas y pongo en marcha cocinas. Tu equipo recibe las fichas en la app, listas para escalar y cocinar.",
+               pk=[("Fichas técnicas de tu carta", "desde 15 € por plato", ["Gramos, rendimiento y peso por ración", "Elaboración, conservación y temperaturas de servicio", "14 alérgenos, nutrición, escandallo", "PDF y en la app Chefsheet para tu equipo"], "Una carta de 40 platos: unos 600–1.200 €."),
+                   ("Carta nueva", "desde 1.500 €", ["Concepto, platos y pruebas", "Escandallo y precios de venta", "Fichas técnicas y estándares de emplatado", "Formación de la brigada"], ""),
+                   ("Apertura o auditoría de cocina", "desde 150 € por día", ["Registros APPCC y estándares", "Listas de producción, pedidos, stock mínimo", "Plan de incorporación para cocineros nuevos", "Hotel, banquetes y bufé"], "")],
+               cta_h="Cuéntame sobre tu cocina", cta_p="Qué cocinas, cuántos cubiertos, qué necesitas. Respondo en dos días.", btn="Escríbeme", note="Los precios son orientativos y dependen del alcance. Trabajo en remoto o en tu cocina."),
+    "de": dict(title="Koch-Service: Rezepturen, Menüentwicklung, Küchenaufbau | Chefsheet", desc="Ein aktiver Küchenchef macht aus deiner Karte professionelle Rezepturen mit Wareneinsatz, Allergenen und Nährwerten, entwickelt neue Menüs und baut Küchen auf.",
+               lead="Ich bin aktiver Küchenchef und Autor von Chefsheet. Ich mache aus Speisekarten professionelle Rezepturen, entwickle neue Menüs und baue Küchen auf. Dein Team bekommt die Rezepturen in der App, bereit zum Skalieren und Kochen.",
+               pk=[("Rezepturen für deine Karte", "ab 15 € pro Gericht", ["Gramm, Ausbeute und Portionsgewicht", "Zubereitung, Lagerung und Ausgabetemperaturen", "14 Allergene, Nährwerte, Wareneinsatz", "PDF und in der Chefsheet-App für dein Team"], "Eine Karte mit 40 Gerichten: etwa 600–1.200 €."),
+                   ("Neues Menü", "ab 1.500 €", ["Konzept, Gerichte und Probekochen", "Wareneinsatz und Verkaufspreise", "Rezepturen und Anrichtestandards", "Schulung der Brigade"], ""),
+                   ("Küchenaufbau oder Audit", "ab 150 € pro Tag", ["HACCP-Protokolle und Standards", "Mise-en-place-Listen, Bestellung, Mindestbestände", "Einarbeitungsplan für neue Köche", "Hotel, Bankett und Buffet"], "")],
+               cta_h="Erzähl mir von deiner Küche", cta_p="Was du kochst, wie viele Gedecke, was du brauchst. Ich antworte innerhalb von zwei Tagen.", btn="Schreib mir", note="Die Preise sind Richtwerte und hängen vom Umfang ab. Arbeit remote oder vor Ort."),
+}
+
+
+def main():
+    if os.path.isdir(OUT): shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    idx = json.load(open(os.path.join(ROOT, "index.json"), encoding="utf-8"))
+    folders, rows = idx["folders"], idx["r"]
+    icons = folder_icons()
+    details = {}
+    for fname, fslug in folders:
+        p = os.path.join(ROOT, "r", fslug + ".json")
+        if os.path.exists(p): details.update(json.load(open(p, encoding="utf-8")))
+
+    # static assets
+    os.makedirs(os.path.join(OUT, "img", "dish"))
+    for f in os.listdir(os.path.join(ROOT, "img/dish")): shutil.copy(os.path.join(ROOT, "img/dish", f), os.path.join(OUT, "img/dish", f))
+    shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
+    shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v2.png"), os.path.join(OUT, "img/feature.png"))
+    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v3")))
+    for f in shots: shutil.copy(os.path.join(ROOT, "store/screenshots-v3", f), os.path.join(OUT, "img", f))
+    open(os.path.join(OUT, "s.css"), "w").write(CSS.strip())
+    open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
+
+    urls, by_folder, used = ["/", "/recipes/", "/services/"], {}, set()
+    recipe_url = {}
+    for a in rows:
+        if folders[a[2]][0] in SKIP_FOLDERS or a[0] not in details: continue
+        s = slug(a[1].split(" · ")[0]) + "-" + a[0]
+        recipe_url[a[0]] = f"/r/{s}/"
+        by_folder.setdefault(a[2], []).append(a)
+        for x in a[9] or []: by_folder.setdefault(x, []).append(a)
+
+    # recipe pages
+    for a in rows:
+        if a[0] not in recipe_url: continue
+        rid, name, fi, sub, N, pg, pu, algs, kcal, also, lines, diet = a[:12]
+        tg = a[12] if len(a) > 12 else [-1, -1, -1]
+        d = details[rid]
+        parts = name.split(" · ")
+        t, s_ = parts[0], " · ".join(parts[1:])
+        fname, fslug = folders[fi]
+        N = N or 1
+        course = COURSES[tg[0]] if tg and 0 <= tg[0] < len(COURSES) else ""
+        cuisine = CUISINES[tg[2]] if tg and len(tg) > 2 and 0 <= tg[2] < len(CUISINES) else ""
+        alg_names = [ALG[x] for x in algs if x in ALG]
+        dietw = "Vegan" if diet == 2 else "Vegetarian" if diet == 1 else ""
+        comps, ing_ld, steps_ld = [], [], []
+        for c in d.get("c", []):
+            trs = []
+            for x in c[2]:
+                y = re.match(r"^(cooked |total )?yield", x[0], re.I)
+                if isinstance(x[1], (int, float)):
+                    amt = f'<td data-g="{x[1]}">{fmt_g(x[1])}</td>'
+                    if not y: ing_ld.append(f"{fmt_g(x[1])} {x[0]}")
+                else:
+                    amt = f"<td>{e(x[1])}</td>"
+                    if not y: ing_ld.append(f"{x[1]} {x[0]}")
+                trs.append(f'<tr{" class=y" if y else ""}><td>{e(x[0])}</td>{amt}</tr>')
+            st = "".join(f"<li>{e(z)}</li>" for z in c[3])
+            steps_ld += [{"@type": "HowToStep", "text": (c[0] + ": " if c[0] and len(d["c"]) > 1 else "") + z} for z in c[3]]
+            hd = f"<h3>{e(comp_name(c[0]))}</h3>" if c[0] and len(d["c"]) > 1 else ""
+            comps.append((hd + (f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>' if trs else ""), hd + (f'<ol class="steps">{st}</ol>' if st else "")))
+        nu = d.get("nu") or {}
+        nut = ""
+        if nu.get("p"):
+            rows_ = f'<tr><td>Portion</td>{"".join(f"<td>{v}</td>" for v in nu["p"])}</tr>' + (f'<tr><td>100 g</td>{"".join(f"<td>{v}</td>" for v in nu["h"])}</tr>' if nu.get("h") else "")
+            nut = f'<h2>Nutrition</h2><table class="nut"><thead><tr><th>Per</th><th>Protein</th><th>Fat</th><th>Carbs</th><th>kcal</th></tr></thead><tbody>{rows_}</tbody></table>'
+        chips = [f'<a class="chip" href="/c/{fslug}/">{e(fname)}</a>', f'<span class="chip">{N} portions</span>']
+        if pg: chips.append(f'<span class="chip">{pg:g} {e(pu or "g")} per portion</span>')
+        if kcal: chips.append(f'<span class="chip">{kcal} kcal</span>')
+        if dietw: chips.append(f'<span class="chip a">{dietw}</span>')
+        alg_html = ("<p><b>Allergens:</b> " + e(", ".join(alg_names)) + "</p>") if alg_names else "<p><b>Allergens:</b> none of the 14 declared allergens.</p>"
+        if d.get("al"): alg_html += f'<p class="note">{e(d["al"])}</p>'
+        ing_col = "".join(x[0] for x in comps)
+        step_col = "".join(x[1] for x in comps)
+        title = f"{t} — tech card for {N} portions | Chefsheet"
+        desc = f"Professional tech card: {t}{' (' + s_ + ')' if s_ else ''}. {d.get('yl') or str(N) + ' portions'}. Ingredients in grams, method, allergens{': ' + ', '.join(alg_names[:4]) if alg_names else ''}{', ' + str(kcal) + ' kcal per portion' if kcal else ''}. Scale it to your portions."
+        ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "recipeYield": f"{N} portions", "recipeIngredient": ing_ld[:80],
+              "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Chefsheet", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(fname, 'pot')}.webp"}
+        if kcal: ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
+        if course: ld["recipeCategory"] = course
+        if cuisine: ld["recipeCuisine"] = cuisine
+        if dietw: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
+        related = [b for b in by_folder.get(fi, []) if b[0] != rid][:8]
+        rel = "".join(f'<li><a href="{recipe_url[b[0]]}">{e(b[1].split(" · ")[0])}<small>{b[4] or 1} portions{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in related)
+        body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/c/{fslug}/">{e(fname)}</a>{' › ' + e(sub) if sub else ''}</p>
+<h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>
+{f'<p class="note">{e(d["yl"])}</p>' if d.get("yl") else ''}
+<div class="scale"><label for="px"><b>Portions</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">All grams follow. In the app: order lists, cost, cook mode with timers.</span></div>
+<div class="two"><section class="card"><h2 style="margin-top:0">Ingredients</h2>{ing_col}</section><section class="card"><h2 style="margin-top:0">Method</h2>{step_col}
+{f'<h3>Storage and service</h3><p>{e(d["st"])}</p>' if d.get("st") else ''}</section></div>
+<h2>Allergens</h2>{alg_html}{nut}
+<div class="cta"><h2>Use this tech card in your kitchen</h2><p>Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.</p>{get_app_buttons(rid)}</div>
+{f'<h2>More from {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
+<script src="/s.js" defer></script>"""
+        page(recipe_url[rid], title, desc, body, ld)
+        urls.append(recipe_url[rid])
+
+    # collections
+    cards = []
+    for fi, (fname, fslug) in enumerate(folders):
+        lst = sorted(by_folder.get(fi, []), key=lambda b: b[1].lower())
+        if not lst: continue
+        items = "".join(f'<li><a href="{recipe_url[b[0]]}">{e(b[1].split(" · ")[0])}<small>{e(b[3] or "")}{" · " if b[3] else ""}{b[4] or 1} portions{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in lst)
+        page(f"/c/{fslug}/", f"{fname}: {len(lst)} professional tech cards | Chefsheet", f"{len(lst)} professional tech cards for {fname}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
+             f'<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>{e(fname)}</h1><p class="lead">{len(lst)} tech cards in grams with batch yields, allergens and nutrition.</p>{get_app_buttons()}<ul class="list grid">{items}</ul>')
+        urls.append(f"/c/{fslug}/")
+        cards.append(f'<a class="card coll" href="/c/{fslug}/"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fname)}</b><small>{len(lst)} tech cards</small></span></a>')
+    n_rec = len(recipe_url)
+    page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Chefsheet", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection.</p><div class="grid">{"".join(cards)}</div>')
+
+    # home and chef services, in English, Spanish and German
+    learn = json.load(open(os.path.join(ROOT, "learn.json"), encoding="utf-8"))
+    n_mod = len(learn["mods"])
+    shots_html = "".join(f'<img src="/img/{f}" alt="Chefsheet: {e(f[3:-4].replace("_", " "))}" loading="lazy" width="240">' for f in shots)
+    ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chefsheet", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE}
+    nr = f"{n_rec:,}"
+    for lang, T in HOME.items():
+        px = PFX[lang]
+        feats = "".join(f'<div class="card"><h3 style="margin-top:0">{h}</h3><p>{x}</p></div>' for h, x in T["feats"])
+        page(px + "/", T["title"], T["desc"].format(n=nr),
+             f"""<h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p>{get_app_buttons(lang=lang)}
+<div class="stats"><div class="card"><b>{nr}</b>{T["s1"]}</div><div class="card"><b>{len(cards)}</b>{T["s2"]}</div><div class="card"><b>19</b>{T["s3"]}</div><div class="card"><b>{n_mod}</b>{T["s4"]}</div></div>
+<div class="shots">{shots_html}</div><h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
+<h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid">{"".join(cards[:12])}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p>
+<div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div>""",
+             ld_app, lang, {k: PFX[k] + "/" for k in HOME})
+        S = SERV[lang]
+        pk = "".join(f'<div class="card"><h2 style="margin-top:0">{h}</h2><div class="price">{pr}</div><ul>{"".join(f"<li>{i}</li>" for i in li)}</ul>{f"<p class=note>{n}</p>" if n else ""}</div>' for h, pr, li, n in S["pk"])
+        page(px + "/services/", S["title"], S["desc"],
+             f"""<h1>{L[lang]["serv"]}</h1><p class="lead">{S["lead"]}</p><div class="pk">{pk}</div>
+<div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p><div class="acts"><a class="btn p" href="{CONTACT}?subject=Chef%20services">{S["btn"]}</a></div></div><p class="note">{S["note"]}</p>""",
+             None, lang, {k: PFX[k] + "/services/" for k in SERV})
+        if lang != "en": urls += [px + "/", px + "/services/"]
+
+    # sitemap, robots, 404
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    page("/404.html", "Page not found | Chefsheet", "This page does not exist.", '<h1>Page not found</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a> or the <a href="/">home page</a>.</p>')
+    n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
+    print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")
+    if n_files > 19000: sys.exit("too many files for Cloudflare Pages (20,000)")
+
+
+if __name__ == "__main__":
+    main()
