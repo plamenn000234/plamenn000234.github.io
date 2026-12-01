@@ -1,26 +1,69 @@
 {
   "id": "./",
-  "name": "Toquebook: Pro Kitchen Recipes",
+  "name": "Toquebook: Kitchen Tools & Recipes",
   "short_name": "Toquebook",
-  "description": "Professional recipes at any batch size, supplier order lists and kitchen training.",
+  "description": "Kitchen tools and 6,900+ professional tech cards: scale any batch, food cost, supplier order lists, prep plans and kitchen training.",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "./index.html",
+  "start_url": "./v3/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F3F3F1",
-  "theme_color": "#E2552B",
-  "categories": ["food", "education", "productivity"],
+  "background_color": "#F3F4F6",
+  "theme_color": "#F3F4F6",
+  "categories": [
+    "food",
+    "education",
+    "productivity"
+  ],
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "screenshots": [
-    {"src": "store/screenshots/01_home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Recipe library"},
-    {"src": "store/screenshots/03_recipe.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Scale any recipe"},
-    {"src": "store/screenshots/04_order.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Order list"},
-    {"src": "store/screenshots/05_learn.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Kitchen training"}
+    {
+      "src": "store/screenshots-v4/01_today.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Today"
+    },
+    {
+      "src": "store/screenshots-v4/02_recipe.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Scale any recipe"
+    },
+    {
+      "src": "store/screenshots-v4/03_kitchen.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Kitchen"
+    },
+    {
+      "src": "store/screenshots-v4/06_learn.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Kitchen training"
+    }
   ]
 }
