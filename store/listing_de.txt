@@ -3,7 +3,7 @@ Rezeptkarten für Profiköche: jede Menge skalieren, Bestelllisten, Schulung.
 Toquebook ist für Küchenprofis gemacht: Küchenchefs, Sous-Chefs, Chefs de Partie, Patissiers, Bankett- und Cateringteams sowie Kochauszubildende. Die Rezepte sind technische Rezeptkarten in Gramm mit Chargenausbeute, geschrieben für Profiküchen und geschultes Personal.
 
 JEDES REZEPT SKALIEREN
-• Über 4.900 Rezeptkarten in über 100 Sammlungen: Länderküchen, Gänge, Buffet, Bankett, Patisserie, Bäckerei, Fine Dining und mehr
+• Über 6.900 Rezeptkarten in über 100 Sammlungen: Länderküchen, Gänge, Buffet, Bankett, Patisserie, Bäckerei, Fine Dining und mehr
 • Portionen eingeben, alle Komponenten passen sich an, in Gramm
 • Zutaten und Arbeitsschritte beim Kochen abhaken
 
@@ -21,7 +21,7 @@ WISSEN, WAS IN JEDEM GERICHT STECKT
 • Filter vegetarisch und vegan, Kalorien und Nährwerte pro Portion
 
 LERNEN
-• 14 Module und 64 kurze Lektionen: Messertechnik, Lebensmittelsicherheit, Fleisch und Fisch, Saucen, Patisserie, Bar und Kaffee, Sonderkostformen und IDDSI, Buffetplanung, Wareneinsatz, Teamführung
+• 20 Module und 98 kurze Lektionen: Messertechnik, Lebensmittelsicherheit, Fleisch und Fisch, Saucen, Patisserie, Bar und Kaffee, Sonderkostformen und IDDSI, Buffetplanung, Wareneinsatz, Teamführung
 • Tests mit PDF-Zertifikat
 • Werkzeuge: Garstufen, Sous-vide, Salz und Laken, Ausbeute, Bäckerprozente, Buffetplaner, Kalkulation, Glossar EN · BG · RU
 

@@ -276,6 +276,17 @@ def main():
     def cpath(fi, lang): return ("/es" if lang == "es" else "") + f"/c/{folders[fi][1]}/"
     def name_of(a, lang): return ES[a[0]]["n"] if lang == "es" else a[1]
 
+    TCOUNT = {}
+    for lg in ("en", "es"):
+        cnt = {}
+        for a_ in rows:
+            if lg == "es" and a_[0] not in ES: continue
+            k = ((ES[a_[0]]["n"] if lg == "es" else a_[1])).split(" · ")[0]
+            cnt[k] = cnt.get(k, 0) + 1
+        TCOUNT[lg] = cnt
+    FULL = {}
+    for a_ in rows: FULL[a_[1]] = FULL.get(a_[1], 0) + 1
+
     def recipe_page(a, lang):
         rid, name, fi, sub, N, pg, pu, algs, kcal, also, lines, diet = a[:12]
         R = RW[lang]; tx = ES.get(rid) if lang == "es" else None
@@ -322,7 +333,10 @@ def main():
         if al: alg_html += f'<p class="note">{e(al)}</p>'
         ing_col = "".join(x[0] for x in comps)
         step_col = "".join(x[1] for x in comps)
-        title = R["title"].format(t=t, N=N)
+        # several cards share a short first part ("Canapé", "Menu I"): add the next part so every page has its own title
+        tt = t + " · " + parts[1] if len(parts) > 1 and TCOUNT[lang].get(t, 0) > 1 else t
+        if FULL.get(name, 0) > 1: tt += " (" + fname + ")"  # the same dish in two collections
+        title = R["title"].format(t=tt, N=N)
         desc = R["desc"].format(t=t, s=(" (" + s_ + ")") if s_ else "", y=yl or f"{N} {R['portions']}", a=(": " + ", ".join(alg_names[:4])) if alg_names else "", k=(", " + str(kcal) + R["kcal"]) if kcal else "")
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": f"{N} {R['portions']}", "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}

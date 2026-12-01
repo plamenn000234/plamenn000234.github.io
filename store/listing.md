@@ -9,7 +9,7 @@ Pro recipe cards for chefs: scale any batch, build order lists, train the team.
 Toquebook is made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Recipes are technical cards in grams with batch yields, written for professional kitchens and trained staff.
 
 SCALE ANY RECIPE
-• 4,900+ technical recipe cards in 100+ collections: cuisines, courses, buffet, banquet, pastry, bakery, fine dining and more
+• 6,900+ technical recipe cards in 100+ collections: cuisines, courses, buffet, banquet, pastry, bakery, fine dining and more
 • Set your portions and every component follows, in grams
 • Tick off ingredients and steps as you cook
 
