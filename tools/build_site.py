@@ -48,7 +48,13 @@ def fmt_g(g):
 def folder_icons():
     src = open(os.path.join(ROOT, "app/src/core/constants.ts"), encoding="utf-8").read()
     m = re.search(r"export const FST[^=]*=\{(.*?)\};", src, re.S)
-    return {k: v for k, v in re.findall(r'"([^"]+)":\[\d+,"([a-z]+)"\]', m.group(1))} if m else {}
+    a = re.search(r"export const DISHA[^=]*=\{(.*?)\};", src, re.S)
+    alias = dict(re.findall(r'(\w+):"(\w+)"', a.group(1))) if a else {}
+    have = {f[:-5] for f in os.listdir(os.path.join(ROOT, "img/dish")) if f.endswith(".webp")}
+    def pic(v):  # same aliases as the app (snow -> fondue ...); never a missing file
+        v = alias.get(v, v)
+        return v if v in have else "pot"
+    return {k: pic(v) for k, v in re.findall(r'"([^"]+)":\[\d+,"([a-z]+)"\]', m.group(1))} if m else {}
 
 
 CSS = """
