@@ -1,10 +1,13 @@
 <script lang="ts">
   // Fuego, the kitchen flame (Rive). Eyes follow the finger or mouse, a tap makes him bounce,
-  // app events (fuego.cue) make him nod, jump or look proud. Loads the runtime only when shown.
+  // app events (fuego.cue) make him nod, jump, look proud or angry. `mood` is his resting face on this screen
+  // (0 calm, 1 unimpressed, 2 focused). Loads the runtime only when shown.
   import { onMount } from "svelte";
   import { fuego, still, type Cue } from "../core/fuego.svelte";
   import { rive, RIV } from "../core/rive";
-  let { size = 88, cue = undefined, sleepy = false }: { size?: number; cue?: Cue; sleepy?: boolean } = $props();
+  let { size = 88, cue = undefined, sleepy = false, mood: rest = 0 }: { size?: number; cue?: Cue; sleepy?: boolean; mood?: number } = $props();
+  let onRest: ((m: number) => void) | null = null;
+  $effect(() => { const m = rest; onRest?.(m); });
   // the 1024 artboard has room around Fuego for sparks and "zzz": draw it larger and centre the flame and burner in the box
   const K = 1.38, CX = 520 / 1024, CY = 505 / 1024;
   let cv: HTMLCanvasElement;
@@ -30,9 +33,11 @@
       const set = (n: string, v: number | boolean) => { if (inp[n]) inp[n].value = v; };
       const fire = (n: string) => inp[n]?.fire();
       const later = (f: () => void, ms: number) => { const t = setTimeout(f, ms); stop.push(() => clearTimeout(t)); };
-      let mood = 0, back: any = 0;
-      const setMood = (v: number, hold = 0) => { mood = v; set("mood", v); clearTimeout(back); if (hold) back = setTimeout(() => setMood(0), hold); };
-      set("mood", 0); set("follow", false);
+      let mood = rest, base = rest, back: any = 0;
+      const setMood = (v: number, hold = 0) => { mood = v; set("mood", v); clearTimeout(back); back = hold ? setTimeout(() => setMood(base), hold) : 0; };
+      set("mood", base); set("follow", false);
+      // the resting face changes with the screen's state; a reaction or a nap finishes first
+      onRest = (m) => { base = m; if (!back && mood !== 6) setMood(m); };
       if (calm) return;
 
       // app events
@@ -41,6 +46,7 @@
         else if (c === "tap") fire("tap");
         else if (c === "alarm") { fire("scare"); setMood(4, 4000); }
         else if (c === "proud") { setMood(5, 4500); later(() => fire("wink"), 600); }
+        else if (c === "angry") setMood(3, 4000);
       };
       stop.push(fuego.listen(act));
       if (cue) later(() => act(cue), 250);
@@ -64,7 +70,7 @@
       // nobody around for a while: he dozes off, and wakes up on the next touch or key
       if (sleepy) {
         let nap: any = 0;
-        const awake = () => { if (mood === 6) { setMood(0); fire("tap"); } clearTimeout(nap); nap = setTimeout(() => setMood(6), 120000); };
+        const awake = () => { if (mood === 6) { setMood(base); fire("tap"); } clearTimeout(nap); nap = setTimeout(() => setMood(6), 120000); };
         for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, awake, { passive: true });
         awake();
         stop.push(() => { clearTimeout(nap); for (const ev of ["pointerdown", "keydown", "scroll"]) removeEventListener(ev, awake); });
@@ -75,7 +81,7 @@
       io.observe(cv); stop.push(() => io.disconnect());
     }
 
-    return () => { dead = true; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
+    return () => { dead = true; onRest = null; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
   });
 </script>
 <span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label="Fuego, the kitchen flame"><canvas bind:this={cv} style="width:{size * K}px;height:{size * K}px;left:{size * (0.5 - CX * K)}px;top:{size * (0.5 - CY * K)}px"></canvas></span>

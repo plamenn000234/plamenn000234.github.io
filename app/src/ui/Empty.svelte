@@ -1,10 +1,14 @@
 <script lang="ts">
-  // Empty states: graphite line drawings with one orange accent, in the app's own style.
+  // Empty states: Fuego keeps the empty page company (unimpressed when a search finds nothing).
+  // With Fuego turned off: graphite line drawings with one orange accent, in the app's own style.
   import type { Snippet } from "svelte";
+  import Fuego from "./Fuego.svelte";
+  import { fuegoSet } from "../core/fuego.svelte";
   let { art = "", title, children }: { art?: string; title: string; children?: Snippet } = $props();
 </script>
 <div class="empty">
-  {#if art}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
+  {#if art && fuegoSet.v.on}<div class="fz"><Fuego size={112} mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div>
+  {:else if art}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
     <circle cx="70" cy="70" r="62" class="bg" />
     <ellipse cx="70" cy="118" rx="34" ry="5" class="sh" />
     {#if art === "orders"}
@@ -35,6 +39,7 @@
 </div>
 <style>
   .empty { text-align: center; padding: 28px 18px; display: grid; gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
+  .fz { width: 140px; height: 140px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--sunk); }
   .art { width: 140px; height: 140px; margin-bottom: 4px; animation: pop .5s var(--spring) both; }
   @keyframes pop { from { transform: scale(.9); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }

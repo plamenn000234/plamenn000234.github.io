@@ -6,7 +6,7 @@ import { Persisted, KEYS } from "./store.svelte";
 export const fuegoSet = new Persisted<{ on: boolean }>(KEYS.fuego, { on: true });
 
 /** What happened in the app, as Fuego sees it. */
-export type Cue = "nod" | "alarm" | "proud" | "tap";
+export type Cue = "nod" | "alarm" | "proud" | "tap" | "angry";
 
 type Fn = (c: Cue) => void;
 const ears = new Set<Fn>();
