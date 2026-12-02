@@ -27,7 +27,7 @@
   const best = $derived(s ? seasonQuiz(s.id) : null);
   function check(x: Season) {
     const q = x.lesson!.quiz; const ok = q.filter((it, i) => ans[i] === it[2]).length; const pct = Math.round((ok / q.length) * 100);
-    res = pct; shown = true; saveSeasonQuiz(x.id, pct); toast.show(pct >= 80 ? "Passed: " + pct + " %" : pct + " %. 80 % to pass");
+    res = pct; shown = true; saveSeasonQuiz(x.id, pct); toast.show(pct >= 80 ? "Passed: " + pct + " %. Yes, chef" : pct + " %. 80 % to pass");
   }
 </script>
 <div class="page">

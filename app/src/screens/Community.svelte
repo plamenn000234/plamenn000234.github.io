@@ -76,7 +76,7 @@
     {#if err}<p class="note">{err}</p>{/if}
     {#if list.length}<div class="cl">{#each list as r (r.id)}<a class="card press cr" href="#community-{r.id}"><b>{r.name}</b><small>{r.author} · {fmtD(r.at)}</small></a>{/each}</div>
       {#if more}<div class="mo"><Button onclick={() => search(true)}>More</Button></div>{/if}
-    {:else if !loading && !err}<p class="note emp">{q.trim() ? "Nothing found." : "No recipes yet. Be the first to share one."}</p>{/if}
+    {:else if !loading && !err}<p class="note emp">{q.trim() ? "Nothing on the pass. Try another word." : "No recipes yet. Be the first to share one."}</p>{/if}
     <section class="card pad st">
       <h2>Share your recipe</h2>
       {#if !cloud.signed}<p class="note">Sign in to share. <a href="#account">Account</a></p>
