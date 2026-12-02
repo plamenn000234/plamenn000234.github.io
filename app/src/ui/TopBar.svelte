@@ -24,6 +24,7 @@
   .sbtn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--muted); padding: 0 14px; font-size: 14px; text-align: left; transition: box-shadow .2s; }
   .sbtn:active { box-shadow: inset 0 0 0 2px var(--ink); }
   .sbtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 374px) { .sbtn { flex: 0 0 40px; padding: 0; justify-content: center; margin-left: auto; } .sbtn span { display: none; } }
   .ib { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--sunk); color: var(--ink); display: grid; place-items: center; flex: none; transition: transform .15s var(--ease); }
   .ib:active { transform: scale(.9); }
   @media (max-width: 520px) { .logo small { display: none; } }

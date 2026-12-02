@@ -4,10 +4,10 @@
   import Fuego from "./Fuego.svelte";
   import { tour } from "../core/tour.svelte";
   import { fuego, fuegoSet } from "../core/fuego.svelte";
-  import { R, D } from "../core/catalog";
+  import { R, libCollections } from "../core/catalog";
   const BASE = import.meta.env.BASE_URL;
   const S = [
-    { i: "tab-recipes", t: "Recipes for a professional kitchen", x: `${R.length.toLocaleString("en")} tech cards in ${D.folders.length} collections. Scale any dish to your portions, filter by allergens, diet and kcal, and add your own recipes.` },
+    { i: "tab-recipes", t: "Recipes for a professional kitchen", x: `${R.length.toLocaleString("en")} tech cards in ${libCollections()} collections. Scale any dish to your portions, filter by allergens, diet and kcal, and add your own recipes.` },
     { i: "tools", t: "Tools for the pass", x: "Yield and cost, brines, sous-vide, prep labels and timers that keep running while you cook. Tap a time in any method to start a timer." },
     { i: "kitchen", t: "Orders and prep in one place", x: "Put dishes in the order with the number of guests. Toquebook adds up the products by section or supplier, and makes the prep list, labels and PDFs." },
     { i: "cap", t: "Learn the craft", x: "Short lessons on safety, knife work, sauces and costing, with tests, a card of the day and a certificate at the end." },
@@ -22,7 +22,7 @@
 </script>
 <div class="tour" role="dialog" aria-modal="true" aria-label="Welcome to Toquebook">
   <div class="card" onpointerdown={(e) => (x0 = e.clientX)} onpointerup={(e) => { const d = e.clientX - x0; if (Math.abs(d) > 60) go(d < 0 ? 1 : -1); }} role="presentation">
-    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl"><span class="ic"><Icon name={S[i].i} size={30} /></span>{#if i === 0}<b class="brand">Toquebook</b>{/if}</span>{#if fuegoSet.v.on}<span class="fz"><Fuego size={104} cue="tap" mood={0} /></span>{/if}</div>
+    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl">{#if i === 0}<img class="ic app" src="{BASE}../icon-192.png" alt="" width="58" height="58" />{:else}<span class="ic"><Icon name={S[i].i} size={30} /></span>{/if}{#if i === 0}<b class="brand">Toquebook</b>{/if}</span>{#if fuegoSet.v.on}<span class="fz"><Fuego size={104} cue="tap" mood={0} /></span>{/if}</div>
     <div class="body">
       {#key i}<div class="sl"><h2>{S[i].t}</h2><p>{S[i].x}</p></div>{/key}
       <div class="dots" aria-hidden="true">{#each S as _, j}<i class:on={j === i}></i>{/each}</div>
@@ -40,6 +40,7 @@
   .card { width: min(440px, 100%); background: var(--surface); color: var(--ink); border-radius: 24px; overflow: hidden; box-shadow: var(--sh-3); touch-action: pan-y; }
   .hero { position: relative; height: 170px; background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--hero) 85%, transparent)), var(--img) center / cover no-repeat, var(--hero); display: flex; align-items: flex-end; justify-content: space-between; padding: 18px 20px; }
   .ic { width: 58px; height: 58px; border-radius: 16px; background: var(--accent); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+  .ic.app { display: block; object-fit: cover; background: none; }
   .hl { display: flex; align-items: center; gap: 12px; }
   .fz { margin: 0 -10px -14px 0; }
   .brand { color: #fff; font: 800 22px var(--f-display); letter-spacing: -.03em; }

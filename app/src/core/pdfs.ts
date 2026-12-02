@@ -1,6 +1,6 @@
 // Printable files: order list, recipe card, prep list, labels, service cards, allergen matrix, and the CSV.
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
-import { D, byId, detail, type Recipe, type Detail } from "./catalog";
+import { D, byId, detail, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
 import { fmtG, fmtQ, fold, shelf } from "./util";
 import { ord, portions, compute } from "./kitchen.svelte";
@@ -76,7 +76,7 @@ export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
   if (note) { const ls = doc.splitTextToSize(pdfSafe("Notes: " + note), W - 2 * M); page(ls.length * 4.4); doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.text(ls, M, y); doc.setFont("helvetica", "normal"); y += ls.length * 4.4 + 2; }
   if (d.st) { const ls = doc.splitTextToSize(pdfSafe("Storage: " + d.st), W - 2 * M); page(ls.length * 4.4); doc.setFontSize(9.5); doc.text(ls, M, y); y += ls.length * 4.4 + 2; }
   if (d.nu?.p) { page(6); doc.text(pdfSafe(`Nutrition per portion: protein ${d.nu.p[0]} g, fat ${d.nu.p[1]} g, carbs ${d.nu.p[2]} g, ${d.nu.p[3]} kcal`), M, y); y += 6; }
-  page(6); doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text("Made with Toquebook. Check product labels for allergens.", M, y);
+  page(6); doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(pdfSafe("Made with Toquebook · " + webUrl(r).replace("https://", "") + " · Check product labels for allergens."), M, y, { maxWidth: W - 2 * M });
   return doc.output("arraybuffer") as ArrayBuffer;
 }
 
@@ -99,7 +99,7 @@ export async function mxPdf() {
     doc.setDrawColor(...LINE); doc.line(M, y - 4.5 + rh, W - M, y - 4.5 + rh); y += rh;
   });
   y += 6; if (y > 196) { doc.addPage(); y = 16; } doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...MUTED);
-  doc.text("Made with Toquebook. Allergens come from the listed ingredients; always check the labels of the products you buy and cross-contact in your kitchen.", M, y, { maxWidth: W - 2 * M });
+  doc.text("Made with Toquebook (toquebook.app). Allergens come from the listed ingredients; always check the labels of the products you buy and cross-contact in your kitchen.", M, y, { maxWidth: W - 2 * M });
   return doc.output("arraybuffer") as ArrayBuffer;
 }
 
@@ -180,7 +180,7 @@ function svcCard(doc: any, r: Recipe, d: Detail | null, top: number) {
   const ing = svcIngr(d);
   if (ing.length) { doc.setTextColor(...INK); doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.text("CONTAINS", M, y); y += 4.6; doc.setFont("helvetica", "normal"); doc.setFontSize(10); const il = doc.splitTextToSize(pdfSafe(ing.join(", ")), W - 2 * M); const room = Math.max(1, Math.floor((top + H - 34 - y) / 4.6)); doc.text(il.slice(0, room), M, y); y += Math.min(il.length, room) * 4.6 + 3; }
   doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(...INK); const ny = Math.max(y + 2, top + H - 28); doc.text("NOTES FOR SERVICE", M, ny); doc.setDrawColor(...LINE); [0, 1].forEach((i) => doc.line(M, ny + 7 + i * 7, W - M, ny + 7 + i * 7));
-  doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(...MUTED); doc.text("Allergens from the listed ingredients. Ask the kitchen about cross-contact. Made with Toquebook.", M, top + H - 6);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(...MUTED); doc.text("Allergens from the listed ingredients. Ask the kitchen about cross-contact. Made with Toquebook (toquebook.app).", M, top + H - 6);
 }
 /** Front-of-house cards, two per A4 page. */
 export async function svcPdf(list: Recipe[]) {

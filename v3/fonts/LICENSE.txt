@@ -1,3 +1,8 @@
 jetbrains-mono-700.woff2 is a subset (digits, Latin, units) of JetBrains Mono Bold.
 JetBrains Mono, Copyright 2020 JetBrains s.r.o. https://github.com/JetBrains/JetBrainsMono
 Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+inter-*-wght-normal.woff2: Inter variable font (latin, latin-ext, vietnamese, cyrillic subsets from @fontsource-variable/inter 5.3.0).
+Inter, Copyright 2016 The Inter Project Authors https://github.com/rsms/inter
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Inter-Regular-pdf.ttf, Inter-Bold-pdf.ttf: Inter 4.1 (inter-ui) Regular and Bold as TrueType, subset to Latin, Latin Extended, Vietnamese, Cyrillic and kitchen symbols, for PDFs (SIL OFL 1.1).

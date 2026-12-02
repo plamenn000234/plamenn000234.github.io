@@ -4,7 +4,7 @@
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
   import Button from "../ui/Button.svelte";
-  import { R, D, filtered, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, mineFolder, mineBackup, mineRestore } from "../core/catalog";
+  import { R, D, filtered, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
   import { saveFile, today } from "../core/files";
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES } from "../core/constants";
@@ -127,7 +127,7 @@
       <Empty art="search" title="Nothing found">Try another word or fewer filters.</Empty>
     {/if}
   {:else}
-    <p class="count note">{R.length.toLocaleString("en")} recipes in {D.folders.length} collections</p>
+    <p class="count note">{R.length.toLocaleString("en")} recipes in {libCollections()} collections</p>
     <section class="sec"><div class="sec-h"><h2>What dish</h2></div>
       <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="44" height="44" loading="lazy" /><span><b>{COURSES[i][0]}</b><small>{n.toLocaleString("en")}</small></span></a>{/each}</div>
     </section>

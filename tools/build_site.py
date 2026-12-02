@@ -17,6 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
 BASE = "https://toquebook.app"
 APP = "https://plamenn000234.github.io/"
+APP3 = APP + "v3/"  # the app itself (the root only redirects here)
+PUBLISHED = "2026-11-30"  # tech cards went public with the site
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = False  # set True once the app is public on Google Play (production)
 CONTACT = "mailto:chef@toquebook.app"
@@ -36,6 +38,26 @@ def slug(s):
 def comp_name(n):  # "BEEF, SEARED → 690 g" -> "Beef, seared → 690 g"
     head, sep, tail = n.partition("→")
     return (head.capitalize() if head == head.upper() else head) + sep + tail
+
+
+TM_RE = re.compile(r"(\d+(?:[.,]\d+)?|½)(?:\s*(?:–|-|to)\s*(\d+(?:[.,]\d+)?))?\s*(hours?|hrs?|h|minutes?|mins?|min|seconds?|secs?|sec|s)(?![\w])")
+SEEN = {}
+
+
+def total_secs(steps):  # the times written in the method (same pattern as the app's timers), upper end of a range
+    tot = 0
+    for st in steps:
+        for m in TM_RE.finditer(st):
+            v = 0.5 if m.group(1) == "½" else float((m.group(2) or m.group(1)).replace(",", "."))
+            u = m.group(3)
+            sec = v * 3600 if u.startswith("h") else v * 60 if u.startswith("m") else v
+            if 0 < sec <= 172800: tot += sec
+    return int(tot)
+
+
+def iso_dur(sec):
+    h, m = divmod(round(sec / 60), 60)
+    return "PT" + (f"{h}H" if h else "") + (f"{m}M" if m or not h else "")
 
 
 def fmt_g(g):
@@ -118,7 +140,7 @@ nav.m a{white-space:nowrap}
 .tkt .note{color:#666;font-size:12.5px;margin:10px 0 0}
 @media(prefers-reduced-motion:no-preference){.tkt{animation:tkt .7s cubic-bezier(.34,1.4,.64,1) .15s both}}@keyframes tkt{from{transform:translateY(-18px) rotate(0);opacity:0}}
 @media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .hide{display:none}.lng{margin-left:0}}
-@media(max-width:400px){.lng a:not([aria-current]){display:none}}
+@media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}
 """
 
 SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n;function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=100)return Math.round(g)+' g';return Math.round(g*2)/2+' g'}
@@ -168,7 +190,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
 <header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a class="hide" href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
-    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
+    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="/privacy.html">{t["priv"]}</a><a href="/terms.html">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
@@ -178,7 +200,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 
 def get_app_buttons(id_=None, lang="en"):
     t = L[lang]
-    open_ = f'<a class="btn p" href="{APP}{"#r-" + id_ if id_ else ""}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if id_ else t["open"]}</a>'
+    open_ = f'<a class="btn p" href="{APP3}{"#r-" + id_ if id_ else ""}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if id_ else t["open"]}</a>'
     play = f'<a class="btn" href="{PLAY}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="btn" aria-disabled="true">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}</div>'
 
@@ -281,7 +303,15 @@ def main():
     os.makedirs(os.path.join(OUT, "fonts"))
     for f in ("jetbrains-mono-700.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
     shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v5")))
-    for f in shots: shutil.copy(os.path.join(ROOT, "store/screenshots-v5", f), os.path.join(OUT, "img", f))
+    try: from PIL import Image  # screenshots as WebP at the size the page shows them (2x of 240 px): about a tenth of the PNG weight
+    except ImportError: Image = None  # CI check without Pillow: plain copies
+    for f in shots:
+        if Image:
+            im = Image.open(os.path.join(ROOT, "store/screenshots-v5", f)).convert("RGB"); im.thumbnail((480, 1100))
+            im.save(os.path.join(OUT, "img", f[:-4] + ".webp"), "WEBP", quality=82, method=6)
+        else: shutil.copy(os.path.join(ROOT, "store/screenshots-v5", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
+    shots = [f[:-4] + ".webp" for f in shots]
+    for f in ("privacy.html", "terms.html"): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))  # legal pages on our own domain too
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
 
@@ -326,6 +356,7 @@ def main():
         w = re.split(r"[;.:]\s", z.strip(), maxsplit=1)[0].rstrip(".;:").split()
         return " ".join(w[:10]) + ("…" if len(w) > 10 else "")
 
+    SEEN.update(en=set(), es=set(), de=set())
     def recipe_page(a, lang):
         rid, name, fi, sub, N, pg, pu, algs, kcal, also, lines, diet = a[:12]
         R = RW[lang]; tx = ES.get(rid) if lang == "es" else None
@@ -375,10 +406,15 @@ def main():
         # several cards share a short first part ("Canapé", "Menu I"): add the next part so every page has its own title
         tt = t + " · " + parts[1] if len(parts) > 1 and TCOUNT[lang].get(t, 0) > 1 else t
         if FULL.get(name, 0) > 1: tt += " (" + fname + ")"  # the same dish in two collections
+        if tt in SEEN[lang]: tt += " (" + (sub if lang == "en" and sub else rid) + ")"  # two cards with the same name in one collection
+        SEEN[lang].add(tt)
         title = R["title"].format(t=tt, N=N)
         desc = R["desc"].format(t=t, s=(" (" + s_ + ")") if s_ else "", y=yl or f"{N} {R['portions']}", a=(": " + ", ".join(alg_names[:4])) if alg_names else "", k=(", " + str(kcal) + R["kcal"]) if kcal else "")
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": f"{N} {R['portions']}", "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
+        secs = total_secs([z for c in d.get("c", []) for z in c[3]])
+        if secs >= 60: ld["totalTime"] = iso_dur(secs)
+        ld["datePublished"] = PUBLISHED
         if kcal: ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
         if course: ld["recipeCategory"] = course
         if cuisine: ld["recipeCuisine"] = cuisine
@@ -452,7 +488,8 @@ def main():
     # home and chef services, in English, Spanish and German
     learn = json.load(open(os.path.join(ROOT, "learn.json"), encoding="utf-8"))
     n_mod = len(learn["mods"])
-    shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-4].replace("_", " "))}" loading="lazy" width="240">' for f in shots)
+    SHOT_H = 520 if not (shots and Image) else round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480)
+    shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-5].replace("_", " "))}" loading="lazy" width="240" height="{SHOT_H}">' for f in shots)
     ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toquebook", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE}
     nr = f"{n_rec:,}"
     # the home page ticket: a real tech card that scales while you slide the guests (Béarnaise, else the first card with grams)

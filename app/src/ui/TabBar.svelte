@@ -14,7 +14,7 @@
   .tabs { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(10px + var(--sab)); display: grid; grid-template-columns: repeat(5, 1fr); height: var(--tabh); padding: 0 4px;
     border-radius: 24px; background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px);
     box-shadow: var(--sh-3), inset 0 0 0 1px var(--hair); }
-  a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--muted); font-size: 10.5px; font-weight: 500; letter-spacing: .02em; transition: color .2s; -webkit-user-select: none; user-select: none; }
+  a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; transition: color .2s; -webkit-user-select: none; user-select: none; }
   .pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background .25s var(--ease), transform .25s var(--spring); }
   a:active .pill { transform: scale(.9); }
   a[aria-current="page"] { color: var(--ink); font-weight: 700; }
