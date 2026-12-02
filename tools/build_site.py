@@ -8,7 +8,7 @@ the same files the app uses, so a new recipe in the app is a new page here on th
 Cloudflare Pages: build command `python3 tools/build_site.py`, output directory `site`.
 The app itself stays at APP (github.io); the site only links to it.
 """
-import html, json, os, re, shutil, sys, unicodedata
+import hashlib, html, json, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_extra as X
 import og_images
@@ -28,6 +28,7 @@ CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "E
 SKIP_FOLDERS = {"My recipes"}
 
 e = lambda s: html.escape(str(s), quote=True)
+V = {}  # content hashes of s.css, s.js and fuego/f.js: ?v= in the links, so a phone never mixes a new page with an old cached file
 
 
 def slug(s):
@@ -192,7 +193,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     head = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
-<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css">
+<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
 <header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a class="hide" href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
@@ -201,6 +202,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"')
     with open(fn, "w", encoding="utf-8") as f: f.write(head + body + foot)
 
 
@@ -320,13 +322,20 @@ def main():
     for f in ("privacy.html", "terms.html"): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))  # legal pages on our own domain too
     # Fuego: the Rive runtime (tools/fuego/rive.min.js, MIT) and the same WASM and .riv the app ships in v3/assets
     os.makedirs(os.path.join(OUT, "fuego"))
-    for src, dst in (("tools/fuego/f.js", "f.js"), ("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
+    for src, dst in (("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
         shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "fuego", dst))
     for f in os.listdir(os.path.join(ROOT, "v3/assets")):
         if re.match(r"rive-[\w-]+\.wasm$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/rive.wasm"))
         if re.match(r"fuego-[\w-]+\.riv$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/fuego.riv"))
+    h = lambda b: hashlib.md5(b).hexdigest()[:8]
+    fjs = open(os.path.join(ROOT, "tools/fuego/f.js"), encoding="utf-8").read()
+    for n in ("rive.js", "rive.wasm", "fuego.riv"):  # the loader asks for exactly these versions
+        fjs = fjs.replace(f'"/fuego/{n}"', f'"/fuego/{n}?v={h(open(os.path.join(OUT, "fuego", n), "rb").read())}"')
+    open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
+    V["fuego"] = h(fjs.encode())
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
+    V["css"] = h((CSS.strip() + X.EXTRA_CSS).encode()); V["js"] = h(SCALE_JS.encode())
 
     urls, by_folder = ["/", "/recipes/", "/services/"], {}
     recipe_url = {}
