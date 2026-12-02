@@ -95,6 +95,7 @@ table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.
 .pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--muted)}footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 16px}
 nav.m a{white-space:nowrap}
+.calcs{display:flex;flex-wrap:wrap;gap:8px}.calcs .btn{min-height:42px;font-weight:600;font-size:15px}
 .hero{background:#101317;color:#F4F5F7;border-radius:22px;margin:20px 0 8px;padding:28px 22px 30px;position:relative;overflow:hidden;display:grid;gap:26px;grid-template-columns:1fr}
 .hero::before{content:"";position:absolute;top:-30%;left:35%;right:-10%;height:85%;background:radial-gradient(closest-side,rgba(255,122,51,.32),transparent);pointer-events:none}
 .hero>*{position:relative;min-width:0}
@@ -165,7 +166,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
 <meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
-<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a class="hide" href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
+<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a class="hide" href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
     foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{APP}privacy.html">{t["priv"]}</a><a href="{APP}terms.html">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
@@ -184,7 +185,7 @@ def get_app_buttons(id_=None, lang="en"):
 
 HOME = {
     "en": dict(title="Toquebook: tech cards and kitchen tools for professional chefs", desc="Free app for professional kitchens: {n} tech cards you can scale, order lists for suppliers, food cost, HACCP logs, kitchen calculators and training for cooks. No ads, works offline.",
-               h1="Tech cards and kitchen tools for professional chefs", slogan="Every gram.<br>Every guest.<br><em>Yes, chef.</em>", guests="Guests", demo="Slide it: every gram follows. A real card from the app.", lead="Scale any recipe to your guests, get the order list for your supplier, train your team. Made by a working chef. Free, no ads, works offline.",
+               h1="Tech cards and kitchen tools for professional chefs", all_calc="All calculators", slogan="Every gram.<br>Every guest.<br><em>Yes, chef.</em>", guests="Guests", demo="Slide it: every gram follows. A real card from the app.", lead="Scale any recipe to your guests, get the order list for your supplier, train your team. Made by a working chef. Free, no ads, works offline.",
                s1="tech cards in grams", s2="collections", s3="kitchen tools", s4="training modules", what="What it does", bycoll="Tech cards by collection", all="All {n} collections",
                cta_h="Need tech cards for your own menu?", cta_p="Menu development, tech cards with food cost and allergens, kitchen launch and audit.",
                feats=[("Scale and order", "Set guests and portions, every gram follows. The order list groups products by section and supplier, with trim losses. PDF or CSV."),
@@ -194,7 +195,7 @@ HOME = {
                       ("Cook mode", "Big text, the screen stays on, tap a time in a step to start a timer."),
                       ("Holiday packs", "Before Christmas, New Year, Easter, Ramadan, Thanksgiving and other big holidays: festive tech cards, a menu and a prep timeline.")]),
     "es": dict(title="Toquebook: fichas técnicas y herramientas para chefs profesionales", desc="App gratuita para cocinas profesionales: {n} fichas técnicas escalables, listas de pedido para proveedores, escandallos, registros APPCC, calculadoras de cocina y formación. Sin anuncios, funciona sin conexión.",
-               h1="Fichas técnicas y herramientas de cocina para chefs profesionales", slogan="Cada gramo.<br>Cada comensal.<br><em>¡Oído, chef!</em>", guests="Comensales", demo="Desliza: todos los gramos se ajustan. Una ficha real de la app.", lead="Escala cualquier receta a tus comensales, obtén la lista de pedido para tu proveedor y forma a tu equipo. Hecha por un chef en activo. Gratis, sin anuncios, funciona sin conexión.",
+               h1="Fichas técnicas y herramientas de cocina para chefs profesionales", all_calc="Todas las calculadoras", slogan="Cada gramo.<br>Cada comensal.<br><em>¡Oído, chef!</em>", guests="Comensales", demo="Desliza: todos los gramos se ajustan. Una ficha real de la app.", lead="Escala cualquier receta a tus comensales, obtén la lista de pedido para tu proveedor y forma a tu equipo. Hecha por un chef en activo. Gratis, sin anuncios, funciona sin conexión.",
                s1="fichas técnicas en gramos", s2="colecciones", s3="herramientas de cocina", s4="módulos de formación", what="Qué hace", bycoll="Fichas técnicas por colección", all="Las {n} colecciones",
                en_note="Las fichas técnicas están en inglés.", cta_h="¿Necesitas fichas técnicas para tu carta?", cta_p="Desarrollo de cartas, fichas técnicas con escandallo y alérgenos, apertura y auditoría de cocinas.",
                feats=[("Escalar y pedir", "Indica comensales y raciones y todos los gramos se ajustan. La lista de pedido agrupa productos por sección y proveedor, con mermas. PDF o CSV."),
@@ -204,7 +205,7 @@ HOME = {
                       ("Modo cocina", "Letra grande, la pantalla no se apaga y un toque en un tiempo del paso inicia el temporizador."),
                       ("Packs festivos", "Antes de Navidad, Año Nuevo, Semana Santa, Ramadán, Acción de Gracias y otras grandes fiestas: fichas festivas, un menú y un plan de producción.")]),
     "de": dict(title="Toquebook: Rezepturen und Küchenwerkzeuge für Profiköche", desc="Kostenlose App für Profiküchen: {n} skalierbare Rezepturen, Bestelllisten für Lieferanten, Wareneinsatz, HACCP-Protokolle, Küchenrechner und Schulung. Ohne Werbung, funktioniert offline.",
-               h1="Rezepturen und Küchenwerkzeuge für Profiköche", slogan="Jedes Gramm.<br>Jeder Gast.<br><em>Ja, Chef!</em>", guests="Gäste", demo="Schieben: jedes Gramm passt sich an. Eine echte Rezeptur aus der App.", lead="Jedes Rezept auf deine Gäste skalieren, die Bestellliste für den Lieferanten erstellen, das Team schulen. Von einem aktiven Küchenchef. Kostenlos, ohne Werbung, funktioniert offline.",
+               h1="Rezepturen und Küchenwerkzeuge für Profiköche", all_calc="Alle Rechner", slogan="Jedes Gramm.<br>Jeder Gast.<br><em>Ja, Chef!</em>", guests="Gäste", demo="Schieben: jedes Gramm passt sich an. Eine echte Rezeptur aus der App.", lead="Jedes Rezept auf deine Gäste skalieren, die Bestellliste für den Lieferanten erstellen, das Team schulen. Von einem aktiven Küchenchef. Kostenlos, ohne Werbung, funktioniert offline.",
                s1="Rezepturen in Gramm", s2="Sammlungen", s3="Küchenwerkzeuge", s4="Schulungsmodule", what="Was die App kann", bycoll="Rezepturen nach Sammlung", all="Alle {n} Sammlungen",
                en_note="Die Rezepturen sind auf Englisch.", cta_h="Rezepturen für deine eigene Karte?", cta_p="Menüentwicklung, Rezepturen mit Wareneinsatz und Allergenen, Küchenaufbau und Audit.",
                feats=[("Skalieren und bestellen", "Gäste und Portionen eingeben, alle Grammangaben passen sich an. Die Bestellliste gruppiert nach Bereich und Lieferant, inklusive Putzverlust. PDF oder CSV."),
@@ -279,8 +280,8 @@ def main():
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
     os.makedirs(os.path.join(OUT, "fonts"))
     for f in ("jetbrains-mono-700.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
-    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v4")))
-    for f in shots: shutil.copy(os.path.join(ROOT, "store/screenshots-v4", f), os.path.join(OUT, "img", f))
+    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v5")))
+    for f in shots: shutil.copy(os.path.join(ROOT, "store/screenshots-v5", f), os.path.join(OUT, "img", f))
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
 
@@ -469,7 +470,9 @@ def main():
         page(px + "/", T["title"], T["desc"].format(n=nr),
              f"""<section class="hero"><div><h1><span class="kick">{T["h1"]}</span>{T["slogan"]}</h1><p class="lead">{T["lead"]}</p>{get_app_buttons(lang=lang)}
 <div class="proof"><span><b>{nr}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>19</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T)}</section>
-<div class="shots">{shots_html}</div><h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
+<div class="shots">{shots_html}</div>
+<h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
+<h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid">{"".join(cards[:12])}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p>
 <div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div><script src="/s.js" defer></script>""",
              ld_app, lang, {k: PFX[k] + "/" for k in HOME})
