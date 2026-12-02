@@ -21,7 +21,7 @@
   function saveT(uid: string) {
     const t = num(tIn[uid]); if (t == null) { toast.show("Type the temperature"); return; }
     const u = unitOf(uid)!; addTemp(uid, t); tIn[uid] = "";
-    toast.show(tempOk(u.kind, t) ? "Saved: " + u.name + " " + t + " °C" : "Saved. " + u.name + " is outside the limit: act and write what you did");
+    toast.show(tempOk(u.kind, t) ? "Saved: " + u.name + " " + t + " °C" : "Saved. " + u.name + " is outside the limit: act and write what you did", tempOk(u.kind, t) ? undefined : "angry");
   }
   let nu = $state(""), nk = $state(0), editUnits = $state(false);
   function addUnit() { const n = nu.trim(); if (!n) return; H.v.units.push({ id: "u" + Date.now().toString(36), name: n, kind: KINDS[nk][0] }); H.save(); nu = ""; }
@@ -39,7 +39,7 @@
     checkCool(id, t); cIn[id] = "";
     const c = H.v.cool.find((x) => x.id === id)!;
     if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), "Cooling final check", food); toast.show("Stage 1 OK. Final check timer started"); }
-    else toast.show(coolState(c) === "ok" ? "Cooling done in time" : "Outside the limit: reheat to 75 °C or throw away, and note it");
+    else toast.show(coolState(c) === "ok" ? "Cooling done in time" : "Outside the limit: reheat to 75 °C or throw away, and note it", coolState(c) === "ok" ? undefined : "angry");
   }
   const active = $derived.by(() => { void now; return v.cool.filter((c) => !c.done); });
   const doneCool = $derived(v.cool.filter((c) => c.done).slice(0, 12));
@@ -53,7 +53,7 @@
     const t = RK[r.kind] === "ambient" ? null : num(r.t);
     if (RK[r.kind] !== "ambient" && t == null) { toast.show("Probe it and type the temperature"); return; }
     const ok = addRecv({ sup: r.sup.trim(), prod: r.prod.trim(), kind: RK[r.kind], t, useBy: r.useBy, pack: r.pack });
-    toast.show(ok ? "Delivery accepted" : "Reject it: " + (!r.pack ? "packaging damaged" : "too warm"));
+    toast.show(ok ? "Delivery accepted" : "Reject it: " + (!r.pack ? "packaging damaged" : "too warm"), ok ? undefined : "angry");
     r = { ...r, prod: "", t: "", useBy: "", pack: true };
   }
   const rWarn = $derived(RK[r.kind] !== "ambient" && num(r.t) != null && !recvOk(RK[r.kind], num(r.t)));

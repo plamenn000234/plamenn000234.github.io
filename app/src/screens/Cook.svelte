@@ -64,7 +64,7 @@
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
-      <div class="sh"><p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} />{/if}</div>
+      <div class="sh"><p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} mood={2} />{/if}</div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>{/key}
       {#if i === 0 && note}<p class="next cn"><span>My notes</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>Next</span>{steps[i + 1].s}</p>{/if}

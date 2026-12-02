@@ -45,7 +45,7 @@
   const last = $derived(rec[0]);
 </script>
 <div class="page">
-  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy />{/if}</div>
+  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy mood={nDue || nLow ? 1 : 0} />{/if}</div>
 
   {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
   {#if news.show}<section class="card news" class:open={newsOpen} aria-label="What's new">
