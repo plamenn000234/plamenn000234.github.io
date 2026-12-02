@@ -1,5 +1,6 @@
 // App-wide UI state: theme, toasts, timers, sheets.
 import { Persisted, KEYS } from "./store.svelte";
+import { fuego, type Cue } from "./fuego.svelte";
 
 declare global { interface Window { ChefsheetApp?: any; webkitAudioContext?: any } }
 export const native = () => !!window.ChefsheetApp;
@@ -17,8 +18,9 @@ export function nextTheme() { const i = THEMES.findIndex((x) => x[0] === theme.v
 export function haptic(ms = 12) { try { navigator.vibrate?.(ms); } catch {} }
 
 /* ---------- toast ---------- */
-class Toasts { msg = $state(""); n = $state(0); private t: any = 0;
-  show(m: string) { haptic(); this.msg = m; this.n++; clearTimeout(this.t); this.t = setTimeout(() => (this.msg = ""), 2600); } }
+class Toasts { msg = $state(""); n = $state(0); cue = $state<Cue | undefined>(undefined); private t: any = 0;
+  /** cue: Fuego reacts (the one on screen, or a small one in the toast). */
+  show(m: string, cue?: Cue) { haptic(); this.msg = m; this.cue = cue; this.n++; clearTimeout(this.t); this.t = setTimeout(() => (this.msg = ""), 2600); if (cue) fuego.cue(cue); } }
 export const toast = new Toasts();
 
 /* ---------- timers ---------- */
@@ -30,7 +32,7 @@ class Timers {
   add(sec: number, label: string, ctx = "") {
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch {}
     const t: Timer = { id: Math.random().toString(36).slice(2), label, ctx, dur: sec, end: Date.now() + sec * 1000, left: sec, run: true, fired: false };
-    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label);
+    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label, "nod");
   }
   private loop() { if (!this.iv) this.iv = setInterval(() => this.tick(), 500); }
   tick() {
@@ -59,7 +61,7 @@ function alarm(t: Timer) {
     if (!actx) return; const now = actx.currentTime;
     for (let i = 0; i < 3; i++) { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, now + i * 0.45); g.gain.exponentialRampToValueAtTime(0.4, now + i * 0.45 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.45 + 0.35); o.connect(g).connect(actx.destination); o.start(now + i * 0.45); o.stop(now + i * 0.45 + 0.4); }
   } catch {}
-  toast.show("Pick up! " + t.label);
+  toast.show("Pick up! " + t.label, "alarm");
 }
 
 /* ---------- share / copy ---------- */

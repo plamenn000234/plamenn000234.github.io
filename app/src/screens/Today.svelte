@@ -12,6 +12,8 @@
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
   import SeasonCard from "../ui/SeasonCard.svelte";
+  import Fuego from "../ui/Fuego.svelte";
+  import { fuegoSet } from "../core/fuego.svelte";
   import { activeSeason, hideSeason } from "../core/seasons";
   const sea = activeSeason();
   let seaShow = $state(!!sea);
@@ -43,7 +45,7 @@
   const last = $derived(rec[0]);
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>
+  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy />{/if}</div>
 
   {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
   {#if news.show}<section class="card news" class:open={newsOpen} aria-label="What's new">
@@ -109,7 +111,8 @@
   .news ul { list-style: none; margin: 0; padding: 0 16px 6px 18px; display: grid; gap: 2px; animation: enter .3s var(--ease) both; }
   .news a { display: grid; gap: 2px; padding: 8px 0; color: var(--ink); box-shadow: inset 0 -1px 0 var(--hair); } .news li:last-child a { box-shadow: none; }
   .news b { font: 600 15px var(--f-display); } .news small { font-size: 13px; color: var(--muted); }
-  .head { margin: 22px 0 20px; display: grid; gap: 6px; }
+  .head { margin: 22px 0 20px; display: flex; align-items: center; gap: 12px; } .hl { flex: 1; min-width: 0; display: grid; gap: 6px; }
+  .head.fz { margin: 10px 0 12px; }
   h1 { font-size: 36px; }
   .hero { position: relative; display: grid; gap: 18px; padding: 22px 22px 20px; border-radius: 24px; color: var(--hero-ink); overflow: hidden;
     background: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-d) right center / auto 100% no-repeat, var(--hero); box-shadow: var(--sh-3); }

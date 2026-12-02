@@ -14,6 +14,7 @@
   import { NEWS } from "../core/news.svelte";
   import { H } from "../core/haccp.svelte";
   import { seasonsOn, setSeasonsOn } from "../core/seasons";
+  import { fuegoSet } from "../core/fuego.svelte";
   let seaOn = $state(seasonsOn());
   import { S } from "../core/stock.svelte";
   import { cloud } from "../core/cloud.svelte";
@@ -59,6 +60,8 @@
     <div class="tf"><span>Theme</span><Seg wrap options={THEMES.map((t) => t[1])} bind:value={ti} onchange={setTheme} /></div>
     <label class="tf"><span>Currency for food cost</span>
       <select bind:value={cur.v}>{#each CURS as [c, s]}<option value={c}>{c} · {s}</option>{/each}</select></label>
+    <label class="sw"><input type="checkbox" checked={fuegoSet.v.on} onchange={(e) => { fuegoSet.v.on = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.on ? "Fuego is back on the stove" : "Fuego is off"); }} />
+      <span><b>Fuego, the kitchen flame</b><small>Lives on Today and in cook mode. Follows your finger, nods when you save a recipe, jumps when a timer rings.</small></span></label>
   </section>
 
   <section class="card pad st">
