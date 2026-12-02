@@ -4,7 +4,7 @@
   // (0 calm, 1 unimpressed, 2 focused). Loads the runtime only when shown.
   import { onMount } from "svelte";
   import { fuego, still, type Cue } from "../core/fuego.svelte";
-  import { rive, RIV } from "../core/rive";
+  import { rive, rivBytes } from "../core/rive";
   let { size = 88, cue = undefined, sleepy = false, mood: rest = 0 }: { size?: number; cue?: Cue; sleepy?: boolean; mood?: number } = $props();
   let onRest: ((m: number) => void) | null = null;
   $effect(() => { const m = rest; onRest?.(m); });
@@ -17,10 +17,10 @@
     let r: any = null, dead = false, visible = true;
     const stop: Array<() => void> = [];
     const calm = still();
-    rive().then((m) => {
+    Promise.all([rive(), rivBytes()]).then(([m, buf]) => {
       if (dead) return;
       r = new m.Rive({
-        src: RIV, canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm,
+        buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm,
         layout: new m.Layout({ fit: m.Fit.Contain, alignment: m.Alignment.Center }),
         onLoad: () => { if (dead) return; r.resizeDrawingSurfaceToCanvas(); shown = true; wire(); },
         onLoadError: () => {},

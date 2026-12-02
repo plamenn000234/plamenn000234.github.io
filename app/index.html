@@ -8,10 +8,8 @@
 <meta name="theme-color" content="#F3F4F6">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/icon-192.png">
-<link rel="preload" href="../index.json" as="fetch" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script>/* start the recipe index download at once; a plain <link> here would be copied into assets/ by the build and downloaded twice */
+  (function(){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="../index.json";document.head.appendChild(l)})();</script>
 <script>
   if(/ChefsheetApp\//.test(navigator.userAgent))document.documentElement.classList.add("native");
   try{var bt=JSON.parse(localStorage.getItem("bb-theme")||"null");if(bt&&bt!=="auto")document.documentElement.setAttribute("data-theme",bt)}catch(e){}

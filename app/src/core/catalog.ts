@@ -30,6 +30,8 @@ const cache = new Map<string, Promise<Record<string, Detail>>>();
 
 export const mineFolder = () => MINE_F;
 export const mineList = () => mine;
+/** Library collections, without the cook's own "My recipes" (same number as the website). */
+export const libCollections = () => D.folders.length - (MINE_F >= 0 ? 1 : 0);
 
 export async function load() {
   const res = await fetch(ROOT + "index.json");
@@ -49,6 +51,14 @@ export async function load() {
   if (MINE_F < 0) { D.folders.push(["My recipes", MINE_SLUG]); MINE_F = D.folders.length - 1; folderCount.push(0); }
   if (!D.sections.includes(OTHER_SEC)) D.sections.push(OTHER_SEC);
   mineSync();
+}
+
+// The public page of a library tech card on toquebook.app (same slug as tools/build_site.py), or the home page for own recipes.
+export const SITE = "https://toquebook.app";
+export function webUrl(r: Recipe | null | undefined) {
+  if (!r || r.mine || r.id.length !== 8) return SITE + "/";
+  let s = r.name.split(" · ")[0].normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";
+  return `${SITE}/r/${s}-${r.id}/`;
 }
 
 export function prodIndex(name: string) {
