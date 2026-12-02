@@ -303,10 +303,13 @@ def main():
     os.makedirs(os.path.join(OUT, "fonts"))
     for f in ("jetbrains-mono-700.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
     shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v5")))
-    from PIL import Image  # screenshots as WebP at the size the page shows them (2x of 240 px): about a tenth of the PNG weight
+    try: from PIL import Image  # screenshots as WebP at the size the page shows them (2x of 240 px): about a tenth of the PNG weight
+    except ImportError: Image = None  # CI check without Pillow: plain copies
     for f in shots:
-        im = Image.open(os.path.join(ROOT, "store/screenshots-v5", f)).convert("RGB"); im.thumbnail((480, 1100))
-        im.save(os.path.join(OUT, "img", f[:-4] + ".webp"), "WEBP", quality=82, method=6)
+        if Image:
+            im = Image.open(os.path.join(ROOT, "store/screenshots-v5", f)).convert("RGB"); im.thumbnail((480, 1100))
+            im.save(os.path.join(OUT, "img", f[:-4] + ".webp"), "WEBP", quality=82, method=6)
+        else: shutil.copy(os.path.join(ROOT, "store/screenshots-v5", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
     shots = [f[:-4] + ".webp" for f in shots]
     for f in ("privacy.html", "terms.html"): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))  # legal pages on our own domain too
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
@@ -485,7 +488,7 @@ def main():
     # home and chef services, in English, Spanish and German
     learn = json.load(open(os.path.join(ROOT, "learn.json"), encoding="utf-8"))
     n_mod = len(learn["mods"])
-    SHOT_H = round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480) if shots else 520
+    SHOT_H = 520 if not (shots and Image) else round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480)
     shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-5].replace("_", " "))}" loading="lazy" width="240" height="{SHOT_H}">' for f in shots)
     ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toquebook", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE}
     nr = f"{n_rec:,}"

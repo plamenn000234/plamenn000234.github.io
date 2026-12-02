@@ -97,6 +97,7 @@ function mineToR(u: Mine): Recipe {
   return o;
 }
 export function mineSync() {
+  VOCAB = null; fixCache.clear();
   mine = read<Mine[]>(KEYS.mine, []).filter((u) => u && u.id && u.name && Array.isArray(u.ing));
   SEMI = new Map(); for (const u of mine) if (u.semi) SEMI.set(key(u.name), u);
   R = R.filter((r) => !r.mine); for (const [id, r] of byId) if (r.mine) byId.delete(id);
@@ -117,8 +118,61 @@ export async function detail(r: Recipe): Promise<Detail> {
 /* ---------- search ---------- */
 export const inColl = (r: Recipe, c: number) => r.f === c || r.also.includes(c);
 export interface Filter { q: string; coll: number; diet: number; free: Set<number>; low: boolean; sort: "rel" | "az" | "kcal"; only?: Set<string> | null; not?: Set<number> | null; course?: number; main?: number; cui?: number }
+// Search that understands cooks from everywhere: US and UK names, plurals and one typo.
+// Each group lists names of the same thing; the first is the one used in the tech cards.
+const SYN: string[][] = [
+  ["coriander", "cilantro"], ["aubergine", "eggplant"], ["courgette", "zucchini"], ["rocket", "arugula", "roquette"],
+  ["spring onion", "scallion", "green onion"], ["prawn", "shrimp"], ["double cream", "heavy cream", "whipping cream"],
+  ["single cream", "light cream"], ["icing sugar", "powdered sugar", "confectioners sugar", "confectioners"], ["caster sugar", "superfine sugar"],
+  ["minced", "ground"], ["mince", "ground meat"], ["chickpea", "garbanzo"], ["cornflour", "cornstarch", "corn starch"], ["plain flour", "all-purpose flour", "all purpose flour", "ap flour"],
+  ["strong flour", "bread flour"], ["beetroot", "beet"], ["swede", "rutabaga"], ["mangetout", "snow pea"], ["broad bean", "fava"], ["butter bean", "lima bean"],
+  ["romaine", "cos"], ["biscuit", "cookie"], ["savoiardi", "ladyfinger"], ["fillet", "filet"], ["yoghurt", "yogurt"], ["chilli", "chili"],
+  ["pepper", "capsicum", "bell pepper"], ["grill", "broil"], ["crisps", "potato chips"], ["chips", "fries"], ["tomato puree", "tomato paste"], ["passata", "tomato sauce"],
+  ["bicarbonate of soda", "baking soda"], ["dark chocolate", "bittersweet chocolate", "semisweet chocolate"], ["treacle", "molasses"], ["golden syrup", "light corn syrup"],
+  ["stock", "broth"], ["minced beef", "ground beef", "hamburger meat"], ["clingfilm", "plastic wrap"], ["greaseproof paper", "parchment"], ["porridge", "oatmeal"],
+  ["pak choi", "bok choy"], ["sweetcorn", "corn"], ["mushroom", "champignon"], ["squid", "calamari"], ["langoustine", "scampi", "dublin bay prawn"],
+];
+const SYN_MAP = new Map<string, string[]>();
+for (const g of SYN) for (const w of g) SYN_MAP.set(fold(w), g.map(fold).filter((x) => x !== fold(w)));
+const SYN_RE: [RegExp, string[]][] = [...SYN_MAP].filter(([k]) => k.length > 2).map(([k, a]) => [new RegExp(`(^|[^\\p{L}])${k}(?=[^\\p{L}]|$)`, "u"), a]);
+const stem = (t: string) => t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
+let VOCAB: Set<string> | null = null;
+function vocab() {
+  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); }
+  return VOCAB;
+}
+function near(a: string, b: string, max: number) { // edit distance <= max (insert, delete, change, swap)
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j), pp: number[] = [];
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1);
+      cur.push(v); if (v < best) best = v;
+    }
+    if (best > max) return false; pp = prev; prev = cur;
+  }
+  return prev[b.length] <= max;
+}
+const fixCache = new Map<string, string>();
+function fixTypo(t: string) { // a word that appears nowhere: the closest word that does
+  if (t.length < 5 || /\d/.test(t)) return t;
+  if (fixCache.has(t)) return fixCache.get(t)!;
+  const V = vocab(); let out = t;
+  if (![...V].some((w) => w.includes(t))) { const max = t.length >= 8 ? 2 : 1; for (const w of V) if (near(t, w, max)) { out = w; break; } }
+  fixCache.set(t, out); return out;
+}
+/** Versions of the query to try: as typed (plurals stemmed, typos fixed) and with US/UK names swapped. */
+export function queryAlts(q: string): string[][] {
+  const base = fold(q).replace(/\s+/g, " ").trim();
+  const strs = new Set([base]);
+  for (const [re, alts] of SYN_RE) if (re.test(base)) for (const a of alts) for (const s0 of [...strs]) if (strs.size < 8) strs.add(s0.replace(re, `$1${a}`));
+  return [...strs].map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t) => t.length > 1 || /\d/.test(t)).map((t) => stem(fixTypo(t))));
+}
+
 export function filtered(ui: Filter): Recipe[] {
-  const toks = fold(ui.q).split(/[^\p{L}\p{N}%]+/u).filter((t) => t.length > 1 || /\d/.test(t));
+  const alts = ui.q.trim() ? queryAlts(ui.q) : [];
   const out: [Recipe, number][] = [];
   for (const r of R) {
     if (ui.only && !ui.only.has(r.id)) continue;
@@ -130,20 +184,24 @@ export function filtered(ui: Filter): Recipe[] {
     if (ui.free.size && r.algs.some((a) => ui.free.has(a))) continue;
     if (ui.low && !(r.kcal > 0 && r.kcal <= 400)) continue;
     if (ui.not?.size && r.lines.some((l) => ui.not!.has(l[0]))) continue;
-    let score = 0;
-    if (toks.length) {
-      let ok = true;
-      for (const t of toks) {
-        if (r.tl.startsWith(t)) score += 6; else if (r.tl.includes(t)) score += 4; else if (r.hay.includes(t)) score += 2;
-        else if (r.lines.some((l) => prodHay[l[0]].includes(t))) score += 1; else { ok = false; break; }
+    let score = -1;
+    if (alts.length) {
+      for (const toks of alts) {
+        let sc = 0, ok = toks.length > 0;
+        for (const t of toks) {
+          const o = t.includes("|") ? t.split("|") : [t], has = (h: string) => o.some((x) => h.includes(x)); // "cookies": cookie or cooky
+          if (o.some((x) => r.tl.startsWith(x))) sc += 6; else if (has(r.tl)) sc += 4; else if (has(r.hay)) sc += 2;
+          else if (r.lines.some((l) => has(prodHay[l[0]]))) sc += 1; else { ok = false; break; }
+        }
+        if (ok && sc > score) score = sc;
       }
-      if (!ok) continue;
-    }
+      if (score < 0) continue;
+    } else score = 0;
     out.push([r, score]);
   }
   if (ui.sort === "az") out.sort((a, b) => a[0].t.localeCompare(b[0].t));
   else if (ui.sort === "kcal") out.sort((a, b) => (a[0].kcal || 9999) - (b[0].kcal || 9999));
-  else if (toks.length) out.sort((a, b) => b[1] - a[1] || a[0].t.localeCompare(b[0].t));
+  else if (alts.length) out.sort((a, b) => b[1] - a[1] || a[0].t.localeCompare(b[0].t));
   else out.sort((a, b) => a[0].t.localeCompare(b[0].t));
   return out.map((x) => x[0]);
 }

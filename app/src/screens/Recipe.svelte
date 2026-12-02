@@ -61,7 +61,17 @@
     (dd?.c || []).forEach((c) => c[2].forEach((x) => { if (typeof x[1] !== "number") return; if (/^(cooked |total )?yield/i.test(x[0])) { yl = (yl || 0) + x[1]; return; } if (/\([A-Z]\)\s*$/.test(x[0])) return; tot += x[1]; }));
     return { raw: Math.round(tot * f), cooked: rr.pg && (!rr.pu || rr.pu === "g") ? Math.round(rr.pg * p) : dd && dd.c.length === 1 && yl != null ? Math.round(yl * f) : null };
   }
-  const strip = TOOLS.filter((t) => t.fromRecipe);
+  // tools that fit this dish, the most useful first: no sous-vide or brine under a baklava
+  const strip = $derived.by(() => {
+    const [course, main] = r?.tg || [-1, -1];
+    const ids = course === 10 ? ["cost"]
+      : course === 8 || course === 9 ? ["gel", "cost", "yield"]
+      : course === 6 || course === 7 ? ["gel", "yield", "salt", "cost"]
+      : main >= 0 && main <= 6 ? ["sousvide", "salt", "trim", "yield", "cost"]
+      : main === 9 || main === 10 ? ["yield", "trim", "salt", "cost", "sousvide"]
+      : ["yield", "cost", "trim", "salt", "gel", "sousvide"];
+    return ids.map((id) => TOOLS.find((t) => t.id === id && t.fromRecipe)).filter(Boolean) as typeof TOOLS;
+  });
   function openTool(tid: string) {
     if (!r) return; const b = batch(r, d);
     openWith(tid, { r, d, portions: p, raw: b.raw, cooked: b.cooked, costPortion: cost && cost.n ? cost.sum : null });
@@ -85,7 +95,7 @@
   <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />Back</a>
   <header class="hd">
     <div class="art"><Dish kind={r.ty[1]} size={176} /></div>
-    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{r.sub ? " · " + r.sub : ""}</p>
+    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)} · {m ? m[1] : r.sub}{#if m}<span class="orig"> {m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
   </header>
@@ -178,6 +188,7 @@
 </article>
 {/if}
 <style>
+  .orig { text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .7; }
   .notes { margin-top: 12px; padding: 12px 16px; display: grid; gap: 10px; }
   .nh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .nt { white-space: pre-wrap; font-size: 15px; line-height: 1.5; color: var(--ink); }

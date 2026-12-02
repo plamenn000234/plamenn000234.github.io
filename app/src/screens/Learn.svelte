@@ -115,13 +115,13 @@
   .rk .eyebrow { color: var(--hero-muted); } .rk h2 { font-size: 24px; color: var(--hero-ink); margin-top: 4px; }
   .ring { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--p) * 360deg), rgba(255, 255, 255, .14) 0); }
   .ring span { width: 52px; height: 52px; border-radius: 50%; background: var(--hero); display: grid; place-items: center; align-content: center; text-align: center; }
-  .ring b { font: 700 14px/1 var(--f-num); letter-spacing: -.04em; } .ring small { font-size: 9.5px; margin: 1px 0 0; letter-spacing: .04em; text-transform: uppercase; }
+  .ring b { font: 700 14px/1 var(--f-num); letter-spacing: -.04em; } .ring small { font-size: 10.5px; margin: 1px 0 0; letter-spacing: .04em; text-transform: uppercase; }
   .xp { font-size: 13.5px; color: var(--hero-muted); } .xp b { font: 700 28px var(--f-num); color: var(--hero-ink); letter-spacing: -.02em; } .xp .fire { color: #FF9A5C; font-weight: 600; }
-  .ladder { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--hero-muted); margin-top: -6px; } .ladder .on { color: #FF9A5C; font-weight: 700; }
+  .ladder { display: flex; justify-content: space-between; font-size: 12px; color: #D3D8DE; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); margin-top: -6px; } .ladder .on { color: #FF9A5C; font-weight: 700; }
   .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .gm { display: grid; gap: 10px; padding: 14px; color: var(--ink); }
   .gi { width: 56px; height: 56px; border-radius: 16px; background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
-  .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gi small { font-size: 10px; color: #AEB5BE; margin-top: 2px; }
+  .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gi small { font-size: 11.5px; color: #AEB5BE; margin-top: 2px; }
   .gm > span:last-child { display: grid; gap: 2px; } .gm b { font: 600 15px var(--f-display); } .gm small { font-size: 12.5px; color: var(--muted); }
   .bdg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 10px; color: var(--ink); }
   .bdg > span:nth-child(2) { flex: 1; display: grid; } .bdg b { font-weight: 600; } .bdg small { font-size: 12.5px; color: var(--muted); }

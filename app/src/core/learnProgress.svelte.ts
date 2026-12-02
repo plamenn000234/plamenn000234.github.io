@@ -108,7 +108,8 @@ export async function certPdf(id: string) {
   doc.setTextColor(217, 72, 15); doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("C H E F S H E E T   K I T C H E N   T R A I N I N G", W / 2, 38, { align: "center" });
   doc.setTextColor(20, 23, 27); doc.setFont("helvetica", "bold"); doc.setFontSize(32); doc.text(all ? "Certificate of Completion" : "Certificate of Achievement", W / 2, 60, { align: "center" });
   doc.setFont("helvetica", "normal"); doc.setFontSize(12); doc.setTextColor(106, 114, 124); doc.text("This certifies that", W / 2, 78, { align: "center" });
-  doc.setFont("times", "bolditalic"); doc.setFontSize(30); doc.setTextColor(20, 23, 27); doc.text(pdfSafe(v.name || "—"), W / 2, 96, { align: "center" });
+  const nm = v.name || "—", wide = /[^\x00-\xFF]/.test(nm); // a Cyrillic or Vietnamese name needs the Unicode font
+  doc.setFont(wide ? "helvetica" : "times", wide ? "bold" : "bolditalic"); doc.setFontSize(30); doc.setTextColor(20, 23, 27); doc.text(pdfSafe(nm), W / 2, 96, { align: "center" });
   doc.setDrawColor(200, 200, 200); doc.line(W / 2 - 70, 100, W / 2 + 70, 100);
   doc.setFont("helvetica", "normal"); doc.setFontSize(12); doc.setTextColor(106, 114, 124);
   doc.text(all ? "has completed all modules and passed every test of" : "has completed the module and passed the test", W / 2, 112, { align: "center" });
