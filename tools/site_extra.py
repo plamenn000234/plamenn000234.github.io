@@ -27,6 +27,11 @@ def alts_of(key, tail=None):
     return {l: SEC[key][l][0] + ((tail[l] + "/") if tail else "") for l in LANGS}
 
 
+def calc_links(lang):
+    """(url, name) of every web calculator, for the home page."""
+    return [(sp("tools", lang) + C_TXT[k][lang]["slug"] + "/", C_TXT[k][lang]["h1"].split(":")[0]) for k in C_ORDER]
+
+
 def footer_links(lang):
     return [(sp(k, lang), sn(k, lang)) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams", "about")]
 

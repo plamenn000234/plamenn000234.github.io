@@ -45,4 +45,4 @@ Allergen and nutrition data are derived from ingredients and are estimates. Alwa
 ## Graphics (in this folder)
 - App icon 512 × 512: `play-icon-512-v3.png`
 - Feature graphic 1024 × 500: `feature-graphic-1024x500-v3.png` (Toquebook)
-- Phone screenshots 1080 × 1920: `screenshots-v4/01_today.png` … `07_season.png` (Toquebook); tablets `screenshots-v4-tablet/`
+- Phone screenshots 1080 × 1920: `screenshots-v5/01_today.png` … `07_season.png` (Toquebook, 02.12, made by tools/site_shots.mjs); tablets `screenshots-v4-tablet/`
