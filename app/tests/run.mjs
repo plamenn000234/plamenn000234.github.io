@@ -942,9 +942,19 @@ await test("Fuego: lives on Today and in cook mode, files load locally, can be t
   assert(ext.length === 0, "runtime from a CDN: " + ext[0]);
   await p.goto(BASE + "#cook-" + (await p.evaluate(() => [...document.querySelectorAll("a[href^='#r-']")].map((a) => a.getAttribute("href").slice(3))[0])));
   await p.waitForSelector(".cook .sh .fuego.shown", { timeout: 20000 });
+  // empty pages: Fuego instead of the drawing
+  await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty .fuego.shown", { timeout: 20000 });
+  assert(!(await p.locator(".empty svg.art").count()), "drawing shown next to Fuego");
   await p.goto(BASE + "#settings"); await p.uncheck("label.sw:has-text('Fuego') input");
   await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".fuego").count() === 0, "Fuego still shown");
+  await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty svg.art");
   assert(p.errors.length === 0, p.errors.join("; "));
+  // the welcome tour: Fuego in the card, through to the last one
+  const t = await page({ fuego: true, tour: true }); await t.goto(BASE); await ready(t);
+  await t.waitForSelector(".tour .fuego.shown", { timeout: 20000 });
+  for (let i = 0; i < 3; i++) await t.click(".tour .nx");
+  await t.click("text=Start cooking"); await t.waitForSelector(".tour", { state: "detached" });
+  assert(t.errors.length === 0, t.errors.join("; "));
 });
 
 await b.close();

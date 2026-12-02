@@ -1,7 +1,9 @@
 <script lang="ts">
   // Welcome tour: four short cards on the first start. Swipe, arrows or the buttons move between them.
   import Icon from "./Icon.svelte";
+  import Fuego from "./Fuego.svelte";
   import { tour } from "../core/tour.svelte";
+  import { fuego, fuegoSet } from "../core/fuego.svelte";
   import { R, D } from "../core/catalog";
   const BASE = import.meta.env.BASE_URL;
   const S = [
@@ -12,14 +14,15 @@
   ];
   let i = $state(0);
   const last = $derived(i === S.length - 1);
-  function go(d: number) { const n = i + d; if (n >= 0 && n < S.length) i = n; else if (n >= S.length) tour.close(); }
+  // Fuego greets on the first card, nods at each next one and is proud on the last
+  function go(d: number) { const n = i + d; if (n >= 0 && n < S.length) { i = n; fuego.cue(n === S.length - 1 ? "proud" : "nod"); } else if (n >= S.length) tour.close(); }
   let x0 = 0;
   const key = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") tour.close(); };
   $effect(() => { addEventListener("keydown", key); return () => removeEventListener("keydown", key); });
 </script>
 <div class="tour" role="dialog" aria-modal="true" aria-label="Welcome to Toquebook">
   <div class="card" onpointerdown={(e) => (x0 = e.clientX)} onpointerup={(e) => { const d = e.clientX - x0; if (Math.abs(d) > 60) go(d < 0 ? 1 : -1); }} role="presentation">
-    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="ic"><Icon name={S[i].i} size={30} /></span>{#if i === 0}<b class="brand">Toquebook</b>{/if}</div>
+    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl"><span class="ic"><Icon name={S[i].i} size={30} /></span>{#if i === 0}<b class="brand">Toquebook</b>{/if}</span>{#if fuegoSet.v.on}<span class="fz"><Fuego size={104} cue="tap" mood={0} /></span>{/if}</div>
     <div class="body">
       {#key i}<div class="sl"><h2>{S[i].t}</h2><p>{S[i].x}</p></div>{/key}
       <div class="dots" aria-hidden="true">{#each S as _, j}<i class:on={j === i}></i>{/each}</div>
@@ -37,6 +40,8 @@
   .card { width: min(440px, 100%); background: var(--surface); color: var(--ink); border-radius: 24px; overflow: hidden; box-shadow: var(--sh-3); touch-action: pan-y; }
   .hero { position: relative; height: 170px; background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--hero) 85%, transparent)), var(--img) center / cover no-repeat, var(--hero); display: flex; align-items: flex-end; justify-content: space-between; padding: 18px 20px; }
   .ic { width: 58px; height: 58px; border-radius: 16px; background: var(--accent); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+  .hl { display: flex; align-items: center; gap: 12px; }
+  .fz { margin: 0 -10px -14px 0; }
   .brand { color: #fff; font: 800 22px var(--f-display); letter-spacing: -.03em; }
   .body { padding: 20px 22px 18px; display: grid; gap: 14px; }
   .sl { animation: in .25s var(--ease); display: grid; gap: 8px; min-height: 138px; }
