@@ -5,5 +5,9 @@ import RIV_URL from "../assets/fuego.riv?url";
 export const RIV = RIV_URL;
 let p: Promise<typeof import("@rive-app/webgl2")> | null = null;
 export function rive() {
-  return (p ??= import("@rive-app/webgl2").then((m) => { m.RuntimeLoader.setWasmUrl(WASM); return m; }));
+  return (p ??= import("@rive-app/webgl2").then((m) => {
+    m.RuntimeLoader.setWasmUrl(WASM);
+    m.Rive.suppressDeprecationWarnings = ["state-machine-inputs"]; // the file uses state machine inputs, not data binding
+    return m;
+  }));
 }

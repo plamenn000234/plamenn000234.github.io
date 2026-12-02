@@ -84,7 +84,7 @@
   .ib.on { background: var(--pri); color: var(--pri-ink); }
   .bar { height: 4px; margin: 0 16px; border-radius: 999px; background: var(--sunk); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--accent); transition: width .25s var(--ease); }
   .step { flex: 1; overflow-y: auto; padding: 28px 24px 16px; max-width: 760px; width: 100%; margin: 0 auto; touch-action: pan-y; }
-  .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; } .sh :global(.fuego) { margin: -18px -6px -22px 0; }
+  .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; } .sh :global(.fuego) { margin: -14px -4px -4px 0; }
   .n { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .tx { font-size: clamp(24px, 6.4vw, 34px); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; margin-top: 14px; animation: in .25s var(--ease); }
   .tx :global(button) { font-size: inherit; }

@@ -5,6 +5,8 @@
   import { fuego, still, type Cue } from "../core/fuego.svelte";
   import { rive, RIV } from "../core/rive";
   let { size = 88, cue = undefined, sleepy = false }: { size?: number; cue?: Cue; sleepy?: boolean } = $props();
+  // the 1024 artboard has room around Fuego for sparks and "zzz": draw it larger and centre the flame and burner in the box
+  const K = 1.38, CX = 520 / 1024, CY = 505 / 1024;
   let cv: HTMLCanvasElement;
   let shown = $state(false);
 
@@ -15,9 +17,10 @@
     rive().then((m) => {
       if (dead) return;
       r = new m.Rive({
-        src: RIV, canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: !calm,
+        src: RIV, canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm,
         layout: new m.Layout({ fit: m.Fit.Contain, alignment: m.Alignment.Center }),
         onLoad: () => { if (dead) return; r.resizeDrawingSurfaceToCanvas(); shown = true; wire(); },
+        onLoadError: () => {},
       });
     }).catch(() => {});
 
@@ -75,9 +78,10 @@
     return () => { dead = true; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
   });
 </script>
-<span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label="Fuego, the kitchen flame"><canvas bind:this={cv}></canvas></span>
+<span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label="Fuego, the kitchen flame"><canvas bind:this={cv} style="width:{size * K}px;height:{size * K}px;left:{size * (0.5 - CX * K)}px;top:{size * (0.5 - CY * K)}px"></canvas></span>
 <style>
   .fuego { display: block; flex: none; opacity: 0; transition: opacity .35s var(--ease, ease); }
-  .fuego canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+  .fuego { position: relative; }
+  .fuego canvas { position: absolute; display: block; touch-action: manipulation; }
   .fuego.shown { opacity: 1; }
 </style>

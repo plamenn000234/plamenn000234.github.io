@@ -932,6 +932,19 @@ await test("launch simplicity: team and community hidden until turned on; one qu
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });
 
+await test("Fuego: lives on Today and in cook mode, files load locally, can be turned off", async () => {
+  const p = await page(); const ext = [];
+  p.on("request", (r) => { if (/unpkg|jsdelivr|rive\.app/.test(r.url())) ext.push(r.url()); });
+  await p.goto(BASE); await ready(p); await p.waitForSelector(".head .fuego.shown", { timeout: 20000 });
+  await p.mouse.move(20, 700); await p.waitForTimeout(300);
+  assert(ext.length === 0, "runtime from a CDN: " + ext[0]);
+  await p.goto(BASE + "#cook-" + (await p.evaluate(() => [...document.querySelectorAll("a[href^='#r-']")].map((a) => a.getAttribute("href").slice(3))[0])));
+  await p.waitForSelector(".cook .sh .fuego.shown", { timeout: 20000 });
+  await p.goto(BASE + "#settings"); await p.uncheck("label.sw:has-text('Fuego') input");
+  await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".fuego").count() === 0, "Fuego still shown");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);
