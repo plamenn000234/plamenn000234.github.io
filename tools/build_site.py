@@ -138,6 +138,12 @@ nav.m a{white-space:nowrap}
 .tkt table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.tkt td{padding:7px 0;border-bottom:1px solid #eee}.tkt td:last-child{text-align:right;font:700 15px var(--num);white-space:nowrap;padding-left:12px}
 .tkt .stamp{position:absolute;right:14px;top:44px;font:800 11px var(--num);color:#C2410C;border:1.5px solid #C2410C;border-radius:4px;padding:1px 6px;transform:rotate(-8deg)}
 .tkt .note{color:#666;font-size:12.5px;margin:10px 0 0}
+.fgo{position:relative;display:block;width:120px;height:120px;flex:none}
+.fgo img,.fgo canvas{position:absolute;display:block;width:138%;height:138%;left:-20.1%;top:-18.1%;transition:opacity .4s}
+.fgo canvas{opacity:0}.fgo.on canvas{opacity:1}.fgo.on img{opacity:0}
+.tkt .fgo{position:absolute;right:64px;top:-112px;width:120px;height:120px}.hero .tkt{margin-top:96px}
+@media(min-width:860px){.tkt .fgo{right:72px;top:-142px;width:150px;height:150px}.hero .tkt{margin-top:120px}}
+.nf{display:grid;justify-items:center;text-align:center;padding:28px 0 12px}.nf .fgo{width:150px;height:150px;margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.tkt{animation:tkt .7s cubic-bezier(.34,1.4,.64,1) .15s both}}@keyframes tkt{from{transform:translateY(-18px) rotate(0);opacity:0}}
 @media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .hide{display:none}.lng{margin-left:0}}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}
@@ -312,6 +318,13 @@ def main():
         else: shutil.copy(os.path.join(ROOT, "store/screenshots-v5", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
     shots = [f[:-4] + ".webp" for f in shots]
     for f in ("privacy.html", "terms.html"): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))  # legal pages on our own domain too
+    # Fuego: the Rive runtime (tools/fuego/rive.min.js, MIT) and the same WASM and .riv the app ships in v3/assets
+    os.makedirs(os.path.join(OUT, "fuego"))
+    for src, dst in (("tools/fuego/f.js", "f.js"), ("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
+        shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "fuego", dst))
+    for f in os.listdir(os.path.join(ROOT, "v3/assets")):
+        if re.match(r"rive-[\w-]+\.wasm$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/rive.wasm"))
+        if re.match(r"fuego-[\w-]+\.riv$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/fuego.riv"))
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
 
@@ -498,7 +511,7 @@ def main():
     dN = demo[4] or 1
     def ticket(T):
         trs = "".join(f'<tr><td>{e(x[0])}</td><td data-d="{x[1]}">{fmt_g(x[1] * 80 / dN)}</td></tr>' for x in dlines)
-        return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(folders[demo[2]][0]).upper()}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span>
+        return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(folders[demo[2]][0]).upper()}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
 <h2><a href="{recipe_url[demo[0]]}">{e(demo[1].split(" · ")[0])}</a></h2><label for="gx">{T["guests"]}<input id="gx" type="range" min="10" max="200" step="10" value="80" data-n="{dN}"><output id="go" for="gx">80</output></label>
 <table><tbody>{trs}</tbody></table><p class="note">{T["demo"]}</p></div>"""
     for lang, T in HOME.items():
@@ -511,7 +524,7 @@ def main():
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
 <h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid">{"".join(cards[:12])}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p>
-<div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div><script src="/s.js" defer></script>""",
+<div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script>""",
              ld_app, lang, {k: PFX[k] + "/" for k in HOME})
         S = SERV[lang]
         pk = "".join(f'<div class="card"><h2 style="margin-top:0">{h}</h2><div class="price">{pr}</div><ul>{"".join(f"<li>{i}</li>" for i in li)}</ul>{f"<p class=note>{n}</p>" if n else ""}</div>' for h, pr, li, n in S["pk"])
@@ -534,7 +547,7 @@ def main():
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-    page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<h1>Page not found</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a> or the <a href="/">home page</a>.</p>')
+    page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<section class="nf"><span class="fgo" data-mood="1" role="img" aria-label="Fuego, unimpressed"><img src="/fuego/fuego.webp" alt="" width="180" height="180"></span><h1>86\'d. Not on the menu.</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a>, the <a href="/tools/">calculators</a> or the <a href="/">home page</a>.</p></section><script src="/fuego/f.js" defer></script>')
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")
     if n_files > 19000: sys.exit("too many files for Cloudflare Pages (20,000)")
