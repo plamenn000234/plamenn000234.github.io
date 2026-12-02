@@ -293,6 +293,11 @@ def main():
     FULL = {}
     for a_ in rows: FULL[a_[1]] = FULL.get(a_[1], 0) + 1
 
+    def step_name(z):
+        # short summary of a step for HowToStep.name: its first clause, at most 10 words
+        w = re.split(r"[;.:]\s", z.strip(), maxsplit=1)[0].rstrip(".;:").split()
+        return " ".join(w[:10]) + ("…" if len(w) > 10 else "")
+
     def recipe_page(a, lang):
         rid, name, fi, sub, N, pg, pu, algs, kcal, also, lines, diet = a[:12]
         R = RW[lang]; tx = ES.get(rid) if lang == "es" else None
@@ -322,7 +327,7 @@ def main():
                 trs.append(f'<tr{" class=y" if y else ""}><td>{e(iname)}</td>{amt}</tr>')
             st = "".join(f"<li>{e(z)}</li>" for z in csteps)
             many = cname and len(d["c"]) > 1
-            steps_ld += [{"@type": "HowToStep", "text": (cname + ": " if many else "") + z} for z in csteps]
+            steps_ld += [{"@type": "HowToStep", "name": step_name(z), "text": (cname + ": " if many else "") + z} for z in csteps]
             hd = f"<h3>{e(comp_name(cname))}</h3>" if many else ""
             comps.append((hd + (f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>' if trs else ""), hd + (f'<ol class="steps">{st}</ol>' if st else "")))
         nu = d.get("nu") or {}
@@ -349,6 +354,10 @@ def main():
         if kcal: ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
         if course: ld["recipeCategory"] = course
         if cuisine: ld["recipeCuisine"] = cuisine
+        kw = []
+        for k_ in (t, fname, sub if lang == "en" else "", course, cuisine, dietw, R["tc"]):
+            if k_ and k_.lower() not in [x.lower() for x in kw]: kw.append(k_)
+        ld["keywords"] = ", ".join(kw)
         if diet: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
         rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{b[4] or 1} {R["portions"]}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool[:8])
