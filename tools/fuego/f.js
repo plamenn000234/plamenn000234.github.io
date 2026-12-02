@@ -23,6 +23,8 @@
 
   function mount(R, el, buf) {
     var cv = document.createElement("canvas"), r, inp = {}, base = +(el.dataset.mood || 0), mood = base, back = 0, visible = true;
+    // size set here too: without it a canvas the page CSS does not reach would grow with every resize
+    cv.style.cssText = "position:absolute;display:block;width:138%;height:138%;left:-20.1%;top:-18.1%";
     el.appendChild(cv);
     function set(n, v) { if (inp[n]) inp[n].value = v; }
     function fire(n) { if (inp[n]) inp[n].fire(); }
