@@ -8,6 +8,8 @@
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
+  import Fuego from "../ui/Fuego.svelte";
+  import { fuego, fuegoSet, still } from "../core/fuego.svelte";
   let { id }: { id: string } = $props();
   const r = $derived(byId.get(id));
   const p = $derived(Math.max(1, Number(router.route.q.get("p")) || r?.N || 1));
@@ -38,7 +40,10 @@
     document.documentElement.classList.add("cooking");
     return () => { wake(false); document.removeEventListener("visibilitychange", vis); removeEventListener("keydown", key); document.documentElement.classList.remove("cooking"); };
   });
-  function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) toast.show("Last step done. Service!"); }
+  function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) toast.show("Last step done. Service!", "proud"); }
+  // the last step: Fuego is proud of the dish, then back to the recipe
+  let leaving = false;
+  function finish() { if (leaving) return; if (!fuegoSet.v.on || still() || !fuego.count) return exit(); leaving = true; fuego.cue("proud"); setTimeout(exit, 1300); }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
@@ -59,7 +64,7 @@
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
-      <p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>
+      <div class="sh"><p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} />{/if}</div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>{/key}
       {#if i === 0 && note}<p class="next cn"><span>My notes</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>Next</span>{steps[i + 1].s}</p>{/if}
@@ -67,7 +72,7 @@
     <nav class="nav">
       <button class="pv" disabled={i === 0} onclick={() => go(-1)}><Icon name="back" size={22} />Back</button>
       {#if i < steps.length - 1}<button class="nx" onclick={() => go(1)}>Next step<Icon name="fwd" size={22} /></button>
-      {:else}<button class="nx" onclick={exit}>Finish<Icon name="check" size={22} /></button>{/if}
+      {:else}<button class="nx" onclick={finish}>Finish<Icon name="check" size={22} /></button>{/if}
     </nav>
   {/if}
 </div>
@@ -79,6 +84,7 @@
   .ib.on { background: var(--pri); color: var(--pri-ink); }
   .bar { height: 4px; margin: 0 16px; border-radius: 999px; background: var(--sunk); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--accent); transition: width .25s var(--ease); }
   .step { flex: 1; overflow-y: auto; padding: 28px 24px 16px; max-width: 760px; width: 100%; margin: 0 auto; touch-action: pan-y; }
+  .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; } .sh :global(.fuego) { margin: -14px -4px -4px 0; }
   .n { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .tx { font-size: clamp(24px, 6.4vw, 34px); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; margin-top: 14px; animation: in .25s var(--ease); }
   .tx :global(button) { font-size: inherit; }

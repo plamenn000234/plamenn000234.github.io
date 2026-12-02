@@ -50,7 +50,7 @@
     const from = u?.from || fromId; if (from) r.from = from;
     if (x.semi) { r.semi = true; const y = num(x.y); if (y) r.y = y as number; }
     if (r.semi && mineList().some((v) => v.id !== nid && v.semi && k(v.name) === k(name))) { toast.show("Another semi-finished recipe has this name"); return; }
-    mineSave(r); if (fromId && !id && noteOf(fromId) && !noteOf(nid)) setNote(nid, noteOf(fromId)); toast.show("Recipe saved"); router.go("#r-" + nid);
+    mineSave(r); if (fromId && !id && noteOf(fromId) && !noteOf(nid)) setNote(nid, noteOf(fromId)); toast.show("Recipe saved", "nod"); router.go("#r-" + nid);
   }
   function del() {
     if (!u) return;

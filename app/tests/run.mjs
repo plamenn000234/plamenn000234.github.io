@@ -22,6 +22,8 @@ async function page(opts = {}) {
   p.on("pageerror", (e) => p.errors.push(e.message));
   await p.addInitScript(() => { if (!localStorage.getItem("cs-api")) localStorage.setItem("cs-api", "http://localhost:8787"); });
   if (!opts.tour) await p.addInitScript(() => localStorage.setItem("bb-tour3", "1"));
+  // Fuego draws with WebGL, which is software-rendered and slow in headless CI: only his own test turns him on
+  if (!opts.fuego) await p.addInitScript(() => { if (!localStorage.getItem("bb-fuego")) localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); });
   if (opts.init) await p.addInitScript(opts.init);
   return p;
 }
@@ -612,7 +614,7 @@ await test("what's new: card on Today for an updated app, gone after Got it; not
 
 await test("food safety logs: off by default, turn on, temperatures, cooling, delivery, PDF", async () => {
   const p = await page(); await p.goto(BASE + "#kitchen"); await ready(p); assert(await p.locator("a[href='#haccp']").count() === 0, "logs shown while off");
-  await p.goto(BASE + "#settings"); await p.waitForSelector("text=Food safety logs (HACCP)"); await p.check(".sw input");
+  await p.goto(BASE + "#settings"); await p.waitForSelector("text=Food safety logs (HACCP)"); await p.check("label.sw:has-text('Food safety logs') input");
   await p.goto(BASE + "#kitchen"); await p.waitForSelector("a.hz:has-text('2 units not checked today')");
   await p.goto(BASE + "#today"); await p.waitForSelector("text=Temperature check");
   await p.goto(BASE + "#haccp"); await p.waitForSelector(".unit");
@@ -930,6 +932,19 @@ await test("launch simplicity: team and community hidden until turned on; one qu
   const q = await page(old); await q.goto(BASE + "#today"); await ready(q); await q.click(".ask button:has-text('Yes, send')");
   const b2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(b2.stats === true && b2.asked === true, JSON.stringify(b2));
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
+});
+
+await test("Fuego: lives on Today and in cook mode, files load locally, can be turned off", async () => {
+  const p = await page({ fuego: true }); const ext = [];
+  p.on("request", (r) => { if (/unpkg|jsdelivr|rive\.app/.test(r.url())) ext.push(r.url()); });
+  await p.goto(BASE); await ready(p); await p.waitForSelector(".head .fuego.shown", { timeout: 20000 });
+  await p.mouse.move(20, 700); await p.waitForTimeout(300);
+  assert(ext.length === 0, "runtime from a CDN: " + ext[0]);
+  await p.goto(BASE + "#cook-" + (await p.evaluate(() => [...document.querySelectorAll("a[href^='#r-']")].map((a) => a.getAttribute("href").slice(3))[0])));
+  await p.waitForSelector(".cook .sh .fuego.shown", { timeout: 20000 });
+  await p.goto(BASE + "#settings"); await p.uncheck("label.sw:has-text('Fuego') input");
+  await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".fuego").count() === 0, "Fuego still shown");
+  assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await b.close();
