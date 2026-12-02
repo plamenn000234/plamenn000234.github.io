@@ -44,13 +44,13 @@
   }
   async function fromOrder() {
     const list = ord.v.lines.map((l) => { const r = byId.get(l.id); return r ? { text: r.t, qty: Math.round(portions(l)) + " portions" } : null; }).filter(Boolean);
-    if (!list.length) { toast.show("The current order is empty"); return; }
+    if (!list.length) { toast.show("No tickets yet: the order is empty"); return; }
     const j = await tryApi(() => api("POST", `/kitchens/${id}/board`, { day: d, tasks: list }));
     if (j) { toast.show(j.added.length + " dishes added to the board"); poll(true); }
   }
   async function shareOrder() {
     const o = ord.v, list = o.lines.map((l) => { const r = byId.get(l.id); return r ? { id: l.id, t: r.t, p: Math.round(portions(l)) } : null; }).filter(Boolean);
-    if (!list.length) { toast.show("The current order is empty"); return; }
+    if (!list.length) { toast.show("No tickets yet: the order is empty"); return; }
     const data = { name: o.name, date: o.date, pax: o.pax, reserve: o.reserve, lines: JSON.parse(JSON.stringify(o.lines)), list };
     if (await tryApi(() => api("PUT", `/kitchens/${id}/order`, { data }))) { toast.show("The brigade sees this order now"); poll(true); }
   }

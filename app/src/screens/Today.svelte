@@ -35,11 +35,15 @@
   const lp = read<any>(KEYS.learn, { done: {} });
   const lessonsDone = Object.keys(lp.done || {}).length;
   const name = (lp.name || "").trim().split(/\s+/)[0];
+  // the usage-count question waits for the second day, so the first visit shows one clear thing (local key, not synced)
+  const today = now.toISOString().slice(0, 10);
+  let first = today; try { first = localStorage.getItem("bb-first") || ""; if (!first) { localStorage.setItem("bb-first", today); first = today; } } catch {}
+  const day2 = first < today;
   let newsOpen = $state(false);
   const last = $derived(rec[0]);
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{dateStr}</p><h1>{hello}{name ? ", " + name : ""}</h1></div>
+  <div class="head"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>
 
   {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
   {#if news.show}<section class="card news" class:open={newsOpen} aria-label="What's new">
@@ -47,7 +51,7 @@
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>Got it</button></div>{/if}
   </section>{/if}
-  {#if !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Toquebook">
+  {#if day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Toquebook">
     <p><b>Help make Toquebook better?</b><small>Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.</small></p>
     <div class="aa"><button class="ok" onclick={() => answerStats(true)}>Yes, send</button><button onclick={() => answerStats(false)}>No, thanks</button></div>
   </section>{/if}
@@ -118,7 +122,7 @@
   .hs { color: var(--hero-muted); font-size: 14px; margin-top: 6px; max-width: 34ch; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-width: 520px; }
   .kpi { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; color: var(--hero-ink); background: color-mix(in srgb, var(--hero-ink) 8%, transparent); border: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .kpi b { font: 700 24px/1.1 var(--f-display); letter-spacing: -.03em; } .kpi small { font-size: 11.5px; color: var(--hero-muted); line-height: 1.3; }
+  .kpi b { font: 700 24px/1.1 var(--f-num); letter-spacing: -.04em; } .kpi small { font-size: 11.5px; color: var(--hero-muted); line-height: 1.3; }
   .kpi.hot b { color: var(--accent); }
   .hb { display: flex; gap: 8px; flex-wrap: wrap; }
   .go2 { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent); color: var(--hero-ink); font-size: 14px; font-weight: 600; }

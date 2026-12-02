@@ -43,7 +43,7 @@
   .tx, .cnt, .acts { position: relative; z-index: 1; }
   .cnt { display: flex; flex-wrap: wrap; gap: 8px; }
   .cnt div { display: grid; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); min-width: 76px; }
-  .cnt b { font: 700 22px/1.1 var(--f-display); color: #FFC58F; letter-spacing: -.02em; }
+  .cnt b { font: 700 22px/1.1 var(--f-num); color: #FFC58F; letter-spacing: -.02em; }
   .cnt small { font-size: 11px; color: #AEB5BE; }
   .acts { display: flex; gap: 8px; align-items: center; }
   .go { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #fff; color: #14171B; font-size: 14px; font-weight: 600; }

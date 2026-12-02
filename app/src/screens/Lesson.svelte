@@ -26,13 +26,13 @@
     v.done[lid] = Date.now(); act();
     if (v.tasks["l:" + lid]) { toast.show("Done. Now tell " + v.tasks["l:" + lid].by); return; }
     const nx = e.m.L[e.li + 1];
-    if (nx) { toast.show("Lesson done"); router.go("#l-" + nx.id); } else toast.show("Module lessons done. Take the test");
+    if (nx) { toast.show("Clean station. Lesson done"); router.go("#l-" + nx.id); } else toast.show("Mise en place done. Take the test");
   }
 </script>
 <LearnLoad>
   {@const e = LD.byL.get(id)}
   <div class="page">
-    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />Learn</a><Empty title="Lesson not found"><a href="#learn">Back to Learn</a></Empty>
+    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />Learn</a><Empty title="This lesson is not on the menu"><a href="#learn">Back to Learn</a></Empty>
     {:else}
       {@const m = e.m}{@const l = e.l}{@const nx = m.L[e.li + 1]}{@const pv = m.L[e.li - 1]}{@const dn = !!LP.v.done[l.id]}{@const lr = lessonRecipes(l)}{@const tool = l.tool ? TOOLS.find((t) => t.id === l.tool) : null}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>

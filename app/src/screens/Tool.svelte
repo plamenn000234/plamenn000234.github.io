@@ -21,7 +21,7 @@
   });
 </script>
 <div class="page">
-  {#if !t}<Empty title="Tool not found"><a href="#tools">All tools</a></Empty>
+  {#if !t}<Empty title="This tool is not on the line"><a href="#tools">All tools</a></Empty>
   {:else}
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : "Tools"}</a>
     <header class="hd">
@@ -29,7 +29,7 @@
       <div><p class="eyebrow">{t.group}</p><h1>{t.name}</h1><p class="note">{t.desc}</p></div>
     </header>
     <div class="acts">
-      <Button small icon="star" pressed={pinned} onclick={() => toast.show(toggleTool(id) ? "Pinned to Today" : "Unpinned")}>{pinned ? "Pinned" : "Pin to Today"}</Button>
+      <Button small icon="star" pressed={pinned} onclick={() => toast.show(toggleTool(id) ? "Heard. Pinned to Today" : "Unpinned")}>{pinned ? "Pinned" : "Pin to Today"}</Button>
       {#if fr}<span class="for"><Icon name="cook" size={16} />For {s.fromLabel || fr.t}</span>{/if}
     </div>
     <section class="card pad tool-body">

@@ -915,7 +915,9 @@ await test("error reports: a crash is sent once with version and screen, not whe
 });
 
 await test("launch simplicity: team and community hidden until turned on; one question about usage counts", async () => {
-  const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".ask:has-text('Help make Toquebook better?')");
+  const d1 = await page(); await d1.goto(BASE + "#today"); await ready(d1); await d1.waitForSelector(".hero"); assert(await d1.locator(".ask").count() === 0, "asked on the first day");
+  const old = { init: () => { if (!localStorage.getItem("bb-first")) localStorage.setItem("bb-first", "2026-01-01"); } };
+  const p = await page(old); await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".ask:has-text('Help make Toquebook better?')");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/ask-stats.png" });
   await p.click(".ask button:has-text('No, thanks')"); assert(await p.locator(".ask").count() === 0, "ask stays");
   const a = await p.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(a.asked === true && a.stats === false, JSON.stringify(a));
@@ -925,7 +927,7 @@ await test("launch simplicity: team and community hidden until turned on; one qu
   await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#leaders']");
   await p.goto(BASE + "#recipes"); await p.waitForSelector("a[href='#community']");
   await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".ask").count() === 0, "asked again");
-  const q = await page(); await q.goto(BASE + "#today"); await ready(q); await q.click(".ask button:has-text('Yes, send')");
+  const q = await page(old); await q.goto(BASE + "#today"); await ready(q); await q.click(".ask button:has-text('Yes, send')");
   const b2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(b2.stats === true && b2.asked === true, JSON.stringify(b2));
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });

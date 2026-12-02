@@ -106,7 +106,7 @@
       </div>
 
       <div class="acts">
-        <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Order saved on this device"); } }}>{o.sid ? "Update saved order" : "Save order"}</Button>
+        <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device"); } }}>{o.sid ? "Update saved order" : "Save order"}</Button>
         <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>PDF</Button>
         <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>CSV</Button>
         <Button icon="tool-prep" href="#prep">Prep list</Button>

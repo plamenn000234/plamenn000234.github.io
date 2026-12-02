@@ -43,7 +43,7 @@
       <LearnHead crumb="Module {m.n} · Test" title={m.t} stats={[["Questions", n], ["Pass mark", "80%"], ["Best score", q ? q.best + "%" : "–"]]} />
       <div class="qb">
         <Assign k={"q:" + m.id} mode="banner" />
-        {#if s.sub}<div class="res" class:pass><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Passed. Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes."}</p></div>{/if}
+        {#if s.sub}<div class="res" class:pass><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes."}</p></div>{/if}
         {#if s.sub ? pass : q?.pass}
           <div class="cf card pad"><label class="tf"><span>Name on the certificate</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder="Your full name" autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(m)}>Certificate PDF</Button></div>
         {/if}

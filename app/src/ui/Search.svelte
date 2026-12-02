@@ -30,7 +30,7 @@
       {#if recipes.length}<h4 class="eyebrow">Recipes</h4><div class="rl">{#each recipes as r (r.id)}<RecipeRow {r} />{/each}</div><a class="more" href="#recipes?q={encodeURIComponent(q)}">All recipes for “{q}”</a>{/if}
       {#if lessons.length}<h4 class="eyebrow">Lessons</h4><div class="tl">{#each lessons as l}<a href="#l-{l.id}"><Icon name="learn-module" size={22} /><span><b>{l.t}</b><small>{l.m}</small></span></a>{/each}</div>{/if}
       {#if gloss.length}<h4 class="eyebrow">Glossary</h4><div class="gl">{#each gloss as g}<div><b>{g[0]}</b><span>{g[1]}</span><span>{g[2]}</span></div>{/each}</div>{/if}
-      {#if toks.length && !tools.length && !recipes.length && !lessons.length && !gloss.length}<p class="note" style="padding:20px 4px">Nothing found for “{q}”.</p>{/if}
+      {#if toks.length && !tools.length && !recipes.length && !lessons.length && !gloss.length}<p class="note" style="padding:20px 4px">Nothing on the pass for “{q}”. Try another word.</p>{/if}
     </div>
   </div>
 {/if}

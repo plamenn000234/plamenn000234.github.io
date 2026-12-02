@@ -1,4 +1,6 @@
 /* Toquebook 3.0 design tokens, style "pro kitchen": steel white, graphite, one ticket-orange accent. */
+/* Numbers read like a kitchen scale: JetBrains Mono Bold (Apache 2.0, see fonts/LICENSE.txt), cut to digits, Latin and units, 5 KB, works offline. */
+@font-face { font-family: "Toque Num"; src: url("/fonts/jetbrains-mono-700.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
 :root {
   --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
   /* steel and graphite */
@@ -8,6 +10,7 @@
   --paper: #FFFFFF; --grain: transparent; --ill-bg: #F1F3F5;
   --f-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-num: "Toque Num", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* shape, depth, rhythm (8 pt grid) */
   --r: 16px; --r-m: 12px; --r-s: 8px; --gap: 20px; --tabh: 64px; --maxw: 1120px;
   --sh-1: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .04);
@@ -54,6 +57,8 @@ button { cursor: pointer; }
 .muted { color: var(--muted); }
 .note { font-size: 13px; color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
+/* the big numbers of the app (grams, portions, °C, timers, results) in the scale face */
+b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; letter-spacing: -.03em; }
 
 /* layout */
 .page { max-width: var(--maxw); margin: 0 auto; padding: 8px var(--gap) calc(var(--tabh) + var(--sab) + 48px); animation: enter .45s var(--ease) both; }

@@ -30,7 +30,7 @@ class Timers {
   add(sec: number, label: string, ctx = "") {
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch {}
     const t: Timer = { id: Math.random().toString(36).slice(2), label, ctx, dur: sec, end: Date.now() + sec * 1000, left: sec, run: true, fired: false };
-    this.list.push(t); this.native(t, true); this.loop(); toast.show("Timer started: " + label);
+    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label);
   }
   private loop() { if (!this.iv) this.iv = setInterval(() => this.tick(), 500); }
   tick() {
@@ -59,7 +59,7 @@ function alarm(t: Timer) {
     if (!actx) return; const now = actx.currentTime;
     for (let i = 0; i < 3; i++) { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, now + i * 0.45); g.gain.exponentialRampToValueAtTime(0.4, now + i * 0.45 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.45 + 0.35); o.connect(g).connect(actx.destination); o.start(now + i * 0.45); o.stop(now + i * 0.45 + 0.4); }
   } catch {}
-  toast.show("Time is up: " + t.label);
+  toast.show("Pick up! " + t.label);
 }
 
 /* ---------- share / copy ---------- */

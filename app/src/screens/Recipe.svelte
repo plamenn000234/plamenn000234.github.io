@@ -79,7 +79,7 @@
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
 {#if !r}
-  <div class="page"><Empty art="search" title="Recipe not found"><a href="#recipes">Back to all recipes</a></Empty></div>
+  <div class="page"><Empty art="search" title="This dish is not on the menu"><a href="#recipes">Back to all recipes</a></Empty></div>
 {:else}
 <article class="page sheet">
   <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />Back</a>
@@ -98,7 +98,7 @@
     {#if sh.txt || sh.temp}<div class="k"><dt>Keeps</dt><dd class="sm">{[sh.temp, sh.txt].filter(Boolean).join(" · ")}</dd></div>{/if}
   </dl>
   <div class="acts">
-    <Button kind={io ? "line" : "pri"} icon={io ? "check" : "plus"} onclick={() => toast.show(addLine(r.id) ? "Added to the order" : "Removed from the order")}>{io ? "In the order" : "Add to order"}</Button>
+    <Button kind={io ? "line" : "pri"} icon={io ? "check" : "plus"} onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}>{io ? "In the order" : "Add to order"}</Button>
     <a class="rb cookb" aria-label="Cook mode" title="Cook mode: one step at a time, the screen stays on" href="#cook-{r.id}?p={p}"><Icon name="flame" size={20} /></a>
     <button class="rb" class:on={fav} aria-pressed={fav} aria-label="Favourite" onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><Icon name="star" size={20} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label="More" onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
@@ -200,9 +200,9 @@
   .pass div + div { box-shadow: inset 1px 0 0 var(--hair); }
   .pass div.k { grid-column: 1 / -1; box-shadow: inset 0 1px 0 var(--hair); }
   dt { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  dd { margin: 0; font: 700 26px/1.1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  dd { margin: 0; font: 700 26px/1.1 var(--f-num); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   dd small { font: 500 12px var(--f-body); color: var(--muted); }
-  dd.sm { font-size: 14px; letter-spacing: 0; font-weight: 600; }
+  dd.sm { font: 600 14px/1.3 var(--f-body); letter-spacing: 0; }
   .algs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
   .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 4px; }
   .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); transition: transform .18s var(--ease); }
@@ -242,7 +242,7 @@
   .ing { list-style: none; margin: 0; padding: 0 16px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); }
   .ing li + li { box-shadow: inset 0 1px 0 var(--hair); }
   .ing button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border: 0; background: transparent; text-align: left; font-size: 15px; color: var(--ink); }
-  .ing b { font: 600 16px var(--f-display); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ing b { font: 700 15.5px var(--f-num); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ing li.yl { color: var(--muted); font-style: italic; }
   .ing li.got button { color: var(--muted); text-decoration: line-through; }
   .ing li.got b { animation: done .35s var(--spring); }

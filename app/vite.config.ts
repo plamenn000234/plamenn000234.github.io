@@ -12,7 +12,7 @@ function offline(): Plugin {
       const skip = /html2canvas|purify|index\.es-/; // parts of the PDF library our PDFs never use
       const own = ["./", "index.html", ...Object.keys(bundle).filter((f) => !skip.test(f) && !f.endsWith(".map")).sort()];
       const img = (d: string) => readdirSync(new URL("../" + d, import.meta.url)).filter((f) => /\.(webp|png)$/.test(f)).sort().map((f) => "../" + d + "/" + f);
-      const shared = ["../index.json", "../learn.json", "../icon-192.png", ...img("img/dish"), ...img("img/empty"), "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
+      const shared = ["../index.json", "../learn.json", "../icon-192.png", ...img("img/dish"), ...img("img/empty"), "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", "fonts/jetbrains-mono-700.woff2", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
       const list = [...own, ...shared];
       const h = createHash("sha1").update(list.join("|"));
       for (const f of shared) if (/\.(webp|png)$/.test(f)) h.update(readFileSync(new URL(f.startsWith("../") ? f : "public/" + f, import.meta.url))); // a new picture under the same name refreshes the cache too

@@ -21,7 +21,7 @@
   .t.fired { background: var(--accent); color: var(--accent-ink); animation: pulse 1s infinite; }
   .t.paused { opacity: .75; }
   .tx { flex: 1; min-width: 0; display: grid; line-height: 1.2; }
-  b { font: 600 18px var(--f-display); }
+  b { font: 700 17px var(--f-num); letter-spacing: -.02em; }
   small { font-size: 11.5px; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: inherit; display: grid; place-items: center; }
   @keyframes up { from { transform: translateY(10px); opacity: 0; } }
