@@ -8,6 +8,8 @@
   import { sup } from "../core/kitchen.svelte";
   import { makePdf, fmtD } from "../core/files";
   import { toast, timers } from "../core/ui.svelte";
+  import Fuego from "../ui/Fuego.svelte";
+  import { fuegoSet } from "../core/fuego.svelte";
   let tab = $state(0);
   const v = $derived(H.v);
   const hm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -21,7 +23,7 @@
   function saveT(uid: string) {
     const t = num(tIn[uid]); if (t == null) { toast.show("Type the temperature"); return; }
     const u = unitOf(uid)!; addTemp(uid, t); tIn[uid] = "";
-    toast.show(tempOk(u.kind, t) ? "Saved: " + u.name + " " + t + " °C" : "Saved. " + u.name + " is outside the limit: act and write what you did", tempOk(u.kind, t) ? undefined : "angry");
+    toast.show(tempOk(u.kind, t) ? "Saved: " + u.name + " " + t + " °C" : "Saved. " + u.name + " is outside the limit: act and write what you did", tempOk(u.kind, t) ? "nod" : "angry");
   }
   let nu = $state(""), nk = $state(0), editUnits = $state(false);
   function addUnit() { const n = nu.trim(); if (!n) return; H.v.units.push({ id: "u" + Date.now().toString(36), name: n, kind: KINDS[nk][0] }); H.save(); nu = ""; }
@@ -39,7 +41,7 @@
     checkCool(id, t); cIn[id] = "";
     const c = H.v.cool.find((x) => x.id === id)!;
     if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), "Cooling final check", food); toast.show("Stage 1 OK. Final check timer started"); }
-    else toast.show(coolState(c) === "ok" ? "Cooling done in time" : "Outside the limit: reheat to 75 °C or throw away, and note it", coolState(c) === "ok" ? undefined : "angry");
+    else toast.show(coolState(c) === "ok" ? "Cooling done in time" : "Outside the limit: reheat to 75 °C or throw away, and note it", coolState(c) === "ok" ? "nod" : "angry");
   }
   const active = $derived.by(() => { void now; return v.cool.filter((c) => !c.done); });
   const doneCool = $derived(v.cool.filter((c) => c.done).slice(0, 12));
@@ -53,7 +55,7 @@
     const t = RK[r.kind] === "ambient" ? null : num(r.t);
     if (RK[r.kind] !== "ambient" && t == null) { toast.show("Probe it and type the temperature"); return; }
     const ok = addRecv({ sup: r.sup.trim(), prod: r.prod.trim(), kind: RK[r.kind], t, useBy: r.useBy, pack: r.pack });
-    toast.show(ok ? "Delivery accepted" : "Reject it: " + (!r.pack ? "packaging damaged" : "too warm"), ok ? undefined : "angry");
+    toast.show(ok ? "Delivery accepted" : "Reject it: " + (!r.pack ? "packaging damaged" : "too warm"), ok ? "nod" : "angry");
     r = { ...r, prod: "", t: "", useBy: "", pack: true };
   }
   const rWarn = $derived(RK[r.kind] !== "ambient" && num(r.t) != null && !recvOk(RK[r.kind], num(r.t)));
@@ -67,7 +69,7 @@
 </script>
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />Kitchen</a>
-  <div class="head"><p class="eyebrow">Food safety</p><h1>Logs</h1></div>
+  <div class="head" class:fz={fuegoSet.v.on}><div><p class="eyebrow">Food safety</p><h1>Logs</h1></div>{#if fuegoSet.v.on}<Fuego size={56} mood={due.size ? 1 : 0} />{/if}</div>
   {#if !v.on}
     <Empty title="Food safety logs are off">Turn them on in Settings to record fridge temperatures, cooling and deliveries.<div class="ea"><Button href="#settings">Settings</Button></div></Empty>
   {:else}
@@ -131,7 +133,8 @@
 </div>
 <style>
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
-  .head { margin: 14px 0 14px; display: grid; gap: 6px; }
+  .head { margin: 14px 0 14px; display: grid; gap: 6px; } .head > div { display: grid; gap: 6px; }
+  .head.fz { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .head.fz :global(.fuego) { margin: -8px -4px -8px 0; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
   .by { flex: 1 1 200px; max-width: 320px; }

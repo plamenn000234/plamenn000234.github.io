@@ -495,15 +495,16 @@ def build(ctx):
         for k in C_ORDER:
             T = C_TXT[k][lang]
             others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
-            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
+            fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
+            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
                    f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
-                   f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script>"}'
-            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None, lang, calc_url[k])
+                   f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
+            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None, lang, calc_url[k], ctx.get("og_tools"))
             urls.append(calc_url[k][lang])
             cards += f'<a class="card kv" href="{calc_url[k][lang]}"><b>{T["h1"]}</b><small>{T["lead"]}</small></a>'
         h, ld = TOOL_HEAD[lang]
         extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
-        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p><div class="grid">{cards}</div>{extra}', None, lang, alts_of("tools"))
+        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p><div class="grid">{cards}</div>{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
         urls.append(sp("tools", lang))
 
     # glossary

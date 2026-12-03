@@ -67,6 +67,20 @@
         else if (mood === base) fire("nod");
       });
 
+      // a calculator page: he checks every new result; a food cost above 35 % gets the unimpressed look
+      var cf = document.querySelector("[data-calc]"), tt = 0;
+      if (cf) cf.addEventListener("input", function () {
+        clearTimeout(tt);
+        tt = setTimeout(function () {
+          var bad = false;
+          if (cf.dataset.calc === "cost") {
+            var fc = parseFloat((document.getElementById("fc") || {}).value), real = parseFloat(((document.getElementById("o4") || {}).textContent || "").replace(",", "."));
+            bad = fc > 35 || real > 35;
+          }
+          if (bad) setMood(1, 3500); else if (mood === base) fire("nod");
+        }, 700);
+      });
+
       // no drawing while he is off screen
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) r.play(); else r.pause(); }).observe(cv);
     }

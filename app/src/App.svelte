@@ -3,6 +3,8 @@
   import TimerBar from "./ui/TimerBar.svelte";
   import TabBar from "./ui/TabBar.svelte";
   import Toast from "./ui/Toast.svelte";
+  import Fuego from "./ui/Fuego.svelte";
+  import { fuegoSet } from "./core/fuego.svelte";
   import Search from "./ui/Search.svelte";
   import Today from "./screens/Today.svelte";
   import Tools from "./screens/Tools.svelte";
@@ -53,7 +55,7 @@
   {#if err}
     <div class="page boot"><h2>Could not load the recipe library</h2><p class="note">Check your connection and reload. ({err})</p></div>
   {:else if !ready}
-    <div class="page boot sk" aria-busy="true" aria-label="Loading the recipe library"><i class="b w30"></i><i class="b w60 h"></i><i class="blk hero"></i><div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
+    <div class="page boot sk" aria-busy="true" aria-label="Loading the recipe library"><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><span>Lighting the burner…</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
   {:else if rt.view === "today"}<Today />
   {:else if rt.view === "tools"}<Tools />
@@ -100,6 +102,10 @@
   .sk i { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--sunk) 0%, var(--surface) 50%, var(--sunk) 100%); background-size: 200% 100%; animation: sk 1.3s ease-in-out infinite; }
   .sk .b { height: 12px; } .sk .w30 { width: 30%; } .sk .w60 { width: 62%; } .sk .h { height: 34px; margin-bottom: 8px; }
   .sk .blk { height: 64px; border-radius: var(--r); } .sk .hero { height: 200px; border-radius: 24px; } .sk .tall { height: 150px; }
+  /* first start: Fuego lights up while the recipe library loads (shown only if it takes a moment) */
+  .bf { height: 200px; display: grid; place-items: center; align-content: center; gap: 4px; border-radius: 24px; background: var(--sunk); animation: bfin .4s .6s both; }
+  .bf span { font-size: 13px; color: var(--muted); }
+  @keyframes bfin { from { opacity: 0; } }
   .sk .g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @keyframes sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @media (prefers-reduced-motion: reduce) { .sk i { animation: none; } }

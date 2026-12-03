@@ -30,6 +30,7 @@ class Maker:
         self.f_brand = ImageFont.truetype(os.path.join(f, "Inter-ExtraBold.otf"), 30)
         self.f_num = ImageFont.truetype(os.path.join(f, "JetBrainsMono-Bold.ttf"), 46)
         self.f_small = ImageFont.truetype(os.path.join(f, "JetBrainsMono-Bold.ttf"), 20)
+        self.root = root
         self.dish_dir = os.path.join(root, "img/dish")
         self.dish = {}
         # ground: graphite with an orange glow from the top right, like the heat lamps over the pass
@@ -96,3 +97,21 @@ class Maker:
         d.text((W - 72 - d.textlength(u, font=self.f_small), 552), u, font=self.f_small, fill=MUTED)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         im.save(path, "JPEG", quality=76, optimize=True, progressive=True)
+
+    def brand(self, path, kicker, lines, accent):
+        """A brand poster (home page, calculators): the slogan on the left, Fuego on his burner on the right."""
+        if not hasattr(self, "fuego"):
+            self.fuego = Image.open(os.path.join(self.root, "tools/fuego/fuego-og.png")).convert("RGBA")
+        im = self.ground.copy()
+        f = self.fuego; im.paste(f, (W - 90 - f.width, (H - f.height) // 2 - 6), f)
+        d = ImageDraw.Draw(im); x = 72
+        d.text((x, 70), kicker, font=self.f_small, fill=MUTED)
+        y = 118
+        for i, ln in enumerate(lines + [accent]):
+            d.text((x, y), ln, font=self.f_title[0], fill=ACC if i == len(lines) else INK); y += 76
+        d.ellipse((x, 556, x + 16, 572), fill=ACC)
+        d.text((x + 26, 546), "Toquebook", font=self.f_brand, fill=INK)
+        u = "toquebook.app"
+        d.text((W - 72 - d.textlength(u, font=self.f_small), 552), u, font=self.f_small, fill=MUTED)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        im.save(path, "JPEG", quality=80, optimize=True, progressive=True)

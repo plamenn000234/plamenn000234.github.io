@@ -113,7 +113,7 @@ table.ing{width:100%;border-collapse:collapse}table.ing td{padding:7px 0;border-
 ol.steps{padding-left:22px;margin:0}ol.steps li{margin:0 0 10px}
 .scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.scale input{width:90px;min-height:42px;font:700 18px var(--num);padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.nut td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}table.nut th:first-child,table.nut td:first-child{text-align:left}
-.cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px;margin:28px 0}.cta h2{margin:0 0 6px}.cta p{margin:0;color:inherit;opacity:.8}.cta .btn{border-color:transparent}
+.cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px;margin:28px 0;position:relative}.cta .ctaf{position:absolute;right:14px;top:-34px;width:60px;height:auto;pointer-events:none}.cta.fz{padding-right:88px}@media(min-width:700px){.cta .ctaf{width:84px;top:-46px;right:22px}.cta.fz{padding-right:120px}}.cta h2{margin:0 0 6px}.cta p{margin:0;color:inherit;opacity:.8}.cta .btn{border-color:transparent}
 .lng{display:flex;gap:6px;margin-left:6px}.lng a{color:var(--muted);font-size:13px}.lng a[aria-current]{color:var(--ink)}
 .pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--muted)}footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 16px}
@@ -144,6 +144,7 @@ nav.m a{white-space:nowrap}
 .fgo canvas{opacity:0}.fgo.on canvas{opacity:1}.fgo.on img{opacity:0}
 .tkt .fgo{position:absolute;right:64px;top:-112px;width:120px;height:120px}.hero .tkt{margin-top:96px}
 @media(min-width:860px){.tkt .fgo{right:72px;top:-142px;width:150px;height:150px}.hero .tkt{margin-top:120px}}
+.fh{display:flex;align-items:center;justify-content:space-between;gap:12px}.fh h1{margin:0}.fh .fgo{width:84px;height:84px;margin:-6px -6px -6px 0}
 .nf{display:grid;justify-items:center;text-align:center;padding:28px 0 12px}.nf .fgo{width:150px;height:150px;margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.tkt{animation:tkt .7s cubic-bezier(.34,1.4,.64,1) .15s both}}@keyframes tkt{from{transform:translateY(-18px) rotate(0);opacity:0}}
 @media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .hide{display:none}.lng{margin-left:0}}
@@ -322,7 +323,7 @@ def main():
     for f in ("privacy.html", "terms.html"): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))  # legal pages on our own domain too
     # Fuego: the Rive runtime (tools/fuego/rive.min.js, MIT) and the same WASM and .riv the app ships in v3/assets
     os.makedirs(os.path.join(OUT, "fuego"))
-    for src, dst in (("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
+    for src, dst in (("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/fuego-mini.webp", "mini.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
         shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "fuego", dst))
     for f in os.listdir(os.path.join(ROOT, "v3/assets")):
         if re.match(r"rive-[\w-]+\.wasm$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/rive.wasm"))
@@ -455,7 +456,7 @@ def main():
 <div class="two"><section class="card"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}</section><section class="card"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {f'<h3>{R["storage"]}</h3><p>{e(stg)}</p>' if stg else ''}</section></div>
 <h2>{R["allergens"]}</h2>{alg_html}{nut}
-<div class="cta"><h2>{R["cta_h"]}</h2><p>{R["cta_p"]}</p>{get_app_buttons(rid, lang)}</div>
+<div class="cta fz"><img class="ctaf" src="/fuego/mini.webp" alt="" width="120" height="177" loading="lazy" decoding="async"><h2>{R["cta_h"]}</h2><p>{R["cta_p"]}</p>{get_app_buttons(rid, lang)}</div>
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
 <script src="/s.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
@@ -472,6 +473,10 @@ def main():
 
     OG = og_images.Maker(ROOT) if og_images.available() and os.environ.get("NO_OG") != "1" else None
     if not OG: print("og: Pillow not installed or NO_OG=1, tech card pages use the store graphic")
+    if OG:  # link previews of the home page and the calculators: Fuego on his burner
+        OG.brand(os.path.join(OUT, "og/home.jpg"), "TECH CARDS AND KITCHEN TOOLS FOR CHEFS", ["Every gram.", "Every guest."], "Yes, chef.")
+        OG.brand(os.path.join(OUT, "og/tools.jpg"), "FREE KITCHEN CALCULATORS", ["Food cost, yield,", "brines, pans."], "Works offline.")
+    OGB = (lambda n: f"{BASE}/og/{n}.jpg") if OG else (lambda n: None)
     for a in rows:
         if a[0] not in recipe_url: continue
         recipe_page(a, "en")
@@ -534,7 +539,7 @@ def main():
 <h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid">{"".join(cards[:12])}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p>
 <div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script>""",
-             ld_app, lang, {k: PFX[k] + "/" for k in HOME})
+             ld_app, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
         S = SERV[lang]
         pk = "".join(f'<div class="card"><h2 style="margin-top:0">{h}</h2><div class="price">{pr}</div><ul>{"".join(f"<li>{i}</li>" for i in li)}</ul>{f"<p class=note>{n}</p>" if n else ""}</div>' for h, pr, li, n in S["pk"])
         page(px + "/services/", S["title"], S["desc"],
@@ -550,7 +555,7 @@ def main():
         if lang != "en": urls += [px + "/", px + "/services/"]
 
     names = {a[0]: a[1].split(" · ")[0] for a in rows}
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT))
+    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT, og_tools=OGB("tools")))
 
     # sitemap, robots, 404
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
