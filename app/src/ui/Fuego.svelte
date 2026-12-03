@@ -6,12 +6,21 @@
   import { fuego, still, slang, type Cue } from "../core/fuego.svelte";
   import { toast } from "../core/ui.svelte";
   import { rive, rivBytes } from "../core/rive";
+  import { rank as myRank } from "../core/game.svelte";
   // asleep: starts dozing (the cook has been away for days) and wakes up with a nod on the first touch
-  let { size = 88, cue = undefined, sleepy = false, asleep = false, mood: rest = 0 }: { size?: number; cue?: Cue; sleepy?: boolean; asleep?: boolean; mood?: number } = $props();
+  // rank: what he wears (0 nothing, 1 commis badge, 2 neckerchief, 3 toque, 4 tall toque); by default the cook's Learn rank.
+  // Tiny Fuegos (timer, toast) stay bare. heat: the burner (0 pilot, 1 low, 2 normal, 3 full).
+  let { size = 88, cue = undefined, sleepy = false, asleep = false, mood: rest = 0, rank = undefined, heat = 2 }:
+    { size?: number; cue?: Cue; sleepy?: boolean; asleep?: boolean; mood?: number; rank?: number; heat?: number } = $props();
+  const RK = [1, 1, 2, 3, 4]; // Commis, Demi, Chef de partie, Sous-chef, Head chef → accessories
+  const wear = () => rank ?? (size >= 48 ? RK[myRank().i] ?? 1 : 0);
+  let onHeat: ((h: number) => void) | null = null;
+  $effect(() => { const h = heat; onHeat?.(h); });
   let onRest: ((m: number) => void) | null = null;
   $effect(() => { const m = rest; onRest?.(m); });
-  // the 1024 artboard has room around Fuego for sparks and "zzz": draw it larger and centre the flame and burner in the box
-  const K = 1.38, CX = 520 / 1024, CY = 505 / 1024;
+  // The artboard is 1024 wide and 1384 tall: the old 1024 square (room for sparks and "zzz") plus 360 above it for the tall toque.
+  // Draw it larger and centre the flame and burner in the box; a toque rises above the box.
+  const K = 1.38, AR = 1384 / 1024, CX = 520 / 1024, CY = (360 + 505) / 1384;
   let cv: HTMLCanvasElement;
   let shown = $state(false);
 
@@ -37,7 +46,8 @@
       const later = (f: () => void, ms: number) => { const t = setTimeout(f, ms); stop.push(() => clearTimeout(t)); };
       let mood = rest, base = rest, back: any = 0;
       const setMood = (v: number, hold = 0) => { mood = v; set("mood", v); clearTimeout(back); back = hold ? setTimeout(() => setMood(base), hold) : 0; };
-      set("mood", base); set("follow", false);
+      set("mood", base); set("follow", false); set("rank", wear()); set("heat", heat);
+      onHeat = (h) => set("heat", h);
       // the resting face changes with the screen's state; a reaction or a nap finishes first
       onRest = (m) => { base = m; if (!back && mood !== 6) setMood(m); };
       if (calm) return;
@@ -57,10 +67,11 @@
       let raf = 0, idle: any = 0, px = 0, py = 0;
       const look = () => {
         raf = 0; if (!visible) return;
-        const b = cv.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.45;
+        // measured on the box, not the canvas (the canvas is taller: room for a toque)
+        const b = cv.parentElement!.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.44;
         const k = (v: number) => Math.max(-100, Math.min(100, v));
-        set("lookX", k(((px - cx) / Math.max(160, b.width * 2)) * 100));
-        set("lookY", k(((py - cy) / Math.max(160, b.height * 2)) * 100));
+        set("lookX", k(((px - cx) / Math.max(160, b.width * K * 2)) * 100));
+        set("lookY", k(((py - cy) / Math.max(160, b.height * K * 2)) * 100));
         set("follow", true);
         clearTimeout(idle); idle = setTimeout(() => set("follow", false), 2500);
       };
@@ -99,10 +110,10 @@
       io.observe(cv); stop.push(() => io.disconnect());
     }
 
-    return () => { dead = true; onRest = null; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
+    return () => { dead = true; onRest = null; onHeat = null; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
   });
 </script>
-<span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label="Fuego, the kitchen flame"><canvas bind:this={cv} style="width:{size * K}px;height:{size * K}px;left:{size * (0.5 - CX * K)}px;top:{size * (0.5 - CY * K)}px"></canvas></span>
+<span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label="Fuego, the kitchen flame"><canvas bind:this={cv} style="width:{size * K}px;height:{size * K * AR}px;left:{size * (0.5 - CX * K)}px;top:{size * (0.5 - CY * K * AR)}px"></canvas></span>
 <style>
   .fuego { display: block; flex: none; opacity: 0; transition: opacity .35s var(--ease, ease); }
   .fuego { position: relative; }
