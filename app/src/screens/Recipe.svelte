@@ -1,5 +1,6 @@
 <script lang="ts" module>
   const scaleMem = new Map<string, number>();
+  let banquet = false; // Fuego's "that's a banquet" comes once per app session
 </script>
 <script lang="ts">
   // The recipe as a workbench: tools sit right under the title and open with this batch filled in.
@@ -40,6 +41,9 @@
     window.scrollTo(0, 0);
   });
   $effect(() => { if (r) scaleMem.set(r.id, p); });
+  // scaled up past 300 portions: a surprised Fuego (once per session, never when the card opens already scaled)
+  let p0 = -1;
+  $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "alarm"); } p0 = v; });
   const f = $derived(r ? p / r.N : 1);
   const quick = $derived(r ? [...new Set([r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   const cost = $derived(r ? recipeCost(r) : null);

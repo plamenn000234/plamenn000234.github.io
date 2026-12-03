@@ -21,3 +21,20 @@ export const fuego = {
 
 /** Animations off in the phone settings: Fuego stands still. */
 export const still = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+
+/** Kitchen slang, one line at a time (a long press on Fuego). */
+const SLANG = [
+  "Heard! = I got the order, chef", "86'd = that dish is off the menu tonight", "Behind! = I'm walking behind you, don't step back",
+  "Hands! = plates are ready, take them to the guests", "All day = the total count across all tickets", "Fire table 4 = start cooking their next course",
+  "In the weeds = buried in orders", "On the fly = I need it right now", "Mise en place = everything in its place before service",
+  "Walk-in = the walk-in fridge", "Corner! = coming round the corner, careful", "Family meal = the staff meal before service",
+  "Sharp! = I'm carrying a knife", "Hot behind! = hot pan coming through", "Dead plate = a plate that waited too long on the pass",
+];
+let si = Math.floor(Math.random() * SLANG.length);
+export const slang = () => SLANG[si++ % SLANG.length];
+
+/** Days since the app was last opened on this phone (local key, not synced). Call once per app start. */
+export function awayDays(): number {
+  const now = Date.now();
+  try { const last = +(localStorage.getItem("bb-seen") || 0); localStorage.setItem("bb-seen", String(now)); return last ? (now - last) / 864e5 : 0; } catch { return 0; }
+}

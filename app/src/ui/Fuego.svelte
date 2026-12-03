@@ -3,9 +3,11 @@
   // app events (fuego.cue) make him nod, jump, look proud or angry. `mood` is his resting face on this screen
   // (0 calm, 1 unimpressed, 2 focused). Loads the runtime only when shown.
   import { onMount } from "svelte";
-  import { fuego, still, type Cue } from "../core/fuego.svelte";
+  import { fuego, still, slang, type Cue } from "../core/fuego.svelte";
+  import { toast } from "../core/ui.svelte";
   import { rive, rivBytes } from "../core/rive";
-  let { size = 88, cue = undefined, sleepy = false, mood: rest = 0 }: { size?: number; cue?: Cue; sleepy?: boolean; mood?: number } = $props();
+  // asleep: starts dozing (the cook has been away for days) and wakes up with a nod on the first touch
+  let { size = 88, cue = undefined, sleepy = false, asleep = false, mood: rest = 0 }: { size?: number; cue?: Cue; sleepy?: boolean; asleep?: boolean; mood?: number } = $props();
   let onRest: ((m: number) => void) | null = null;
   $effect(() => { const m = rest; onRest?.(m); });
   // the 1024 artboard has room around Fuego for sparks and "zzz": draw it larger and centre the flame and burner in the box
@@ -63,16 +65,32 @@
         clearTimeout(idle); idle = setTimeout(() => set("follow", false), 2500);
       };
       const move = (e: PointerEvent) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); };
+      // typing into a field (a temperature, a weight): he watches the field
+      const focus = (e: FocusEvent) => {
+        const t = e.target as HTMLElement; if (!t?.matches?.("input,textarea,select")) return;
+        const b = t.getBoundingClientRect(); px = b.left + Math.min(b.width / 2, 60); py = b.top + b.height / 2; if (!raf) raf = requestAnimationFrame(look);
+      };
       addEventListener("pointermove", move, { passive: true });
       addEventListener("pointerdown", move, { passive: true });
-      stop.push(() => { removeEventListener("pointermove", move); removeEventListener("pointerdown", move); cancelAnimationFrame(raf); clearTimeout(idle); clearTimeout(back); });
+      addEventListener("focusin", focus);
+      // a long press on him: a line of kitchen slang
+      let hold: any = 0;
+      const down = () => { clearTimeout(hold); hold = setTimeout(() => { fire("wink"); toast.show(slang()); }, 600); };
+      const up = () => clearTimeout(hold);
+      cv.addEventListener("pointerdown", down); for (const ev of ["pointerup", "pointerleave", "pointercancel"]) cv.addEventListener(ev, up);
+      cv.addEventListener("contextmenu", (e) => e.preventDefault());
+      stop.push(() => { removeEventListener("pointermove", move); removeEventListener("pointerdown", move); removeEventListener("focusin", focus); clearTimeout(hold); cancelAnimationFrame(raf); clearTimeout(idle); clearTimeout(back); });
 
       // nobody around for a while: he dozes off, and wakes up on the next touch or key
       if (sleepy) {
         let nap: any = 0;
-        const awake = () => { if (mood === 6) { setMood(base); fire("tap"); } clearTimeout(nap); nap = setTimeout(() => setMood(6), 120000); };
+        let away = asleep;
+        const awake = () => {
+          if (mood === 6) { setMood(base); if (away) { away = false; fire("nod"); toast.show("Back on the line, chef"); } else fire("tap"); }
+          clearTimeout(nap); nap = setTimeout(() => setMood(6), 120000);
+        };
         for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, awake, { passive: true });
-        awake();
+        if (asleep) setMood(6); else awake();
         stop.push(() => { clearTimeout(nap); for (const ev of ["pointerdown", "keydown", "scroll"]) removeEventListener(ev, awake); });
       }
 

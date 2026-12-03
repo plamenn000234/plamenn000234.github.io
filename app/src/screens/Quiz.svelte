@@ -10,6 +10,8 @@
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Assign from "../ui/Assign.svelte";
   import Empty from "../ui/Empty.svelte";
+  import Fuego from "../ui/Fuego.svelte";
+  import { fuegoSet } from "../core/fuego.svelte";
   import { LD, type Module } from "../core/learn";
   import { LP, submitQuiz, takeTask, certPdf } from "../core/learnProgress.svelte";
   import { makePdf, fileBase } from "../core/files";
@@ -43,7 +45,7 @@
       <LearnHead crumb="Module {m.n} · Test" title={m.t} stats={[["Questions", n], ["Pass mark", "80%"], ["Best score", q ? q.best + "%" : "–"]]} />
       <div class="qb">
         <Assign k={"q:" + m.id} mode="banner" />
-        {#if s.sub}<div class="res" class:pass><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes."}</p></div>{/if}
+        {#if s.sub}<div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={64} mood={pass ? 0 : 1} cue={pass ? "proud" : undefined} />{/if}<div><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes."}</p></div></div>{/if}
         {#if s.sub ? pass : q?.pass}
           <div class="cf card pad"><label class="tf"><span>Name on the certificate</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder="Your full name" autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(m)}>Certificate PDF</Button></div>
         {/if}
@@ -66,6 +68,7 @@
   .qb { display: grid; gap: 14px; margin-top: 18px; }
   .res { padding: 16px 18px; border-radius: var(--r); background: var(--accent-soft); } .res.pass { background: var(--ok-soft); }
   .res b { font-size: 18px; } .res p { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+  .res.fz { display: flex; align-items: center; gap: 12px; padding-left: 8px; }
   .cf { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .cf .tf { flex: 1 1 220px; }
   .qz { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: q; }
   .qz li { padding: 16px; counter-increment: q; }

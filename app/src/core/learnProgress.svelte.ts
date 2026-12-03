@@ -100,12 +100,13 @@ export function lessonRecipes(l: { id: string; q?: string }) {
 
 /* ---------- certificate ---------- */
 import qrcode from "qrcode-generator";
+import STAMP from "../assets/fuego-stamp.png?url";
 import { registerCert, certUrl } from "./cloud.svelte";
 export async function certPdf(id: string) {
   const all = id === "all", m = all ? null : LD.mods.find((x) => x.id === id); if (!all && !m) return null;
   const v = LP.v, doc = await pdfDoc(true), W = 297, H = 210;
   doc.setFillColor(250, 250, 251); doc.rect(0, 0, W, H, "F"); doc.setDrawColor(217, 72, 15); doc.setLineWidth(1.4); doc.rect(10, 10, W - 20, H - 20); doc.setLineWidth(0.3); doc.rect(14, 14, W - 28, H - 28);
-  doc.setTextColor(217, 72, 15); doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("C H E F S H E E T   K I T C H E N   T R A I N I N G", W / 2, 38, { align: "center" });
+  doc.setTextColor(217, 72, 15); doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("T O Q U E B O O K   K I T C H E N   T R A I N I N G", W / 2, 38, { align: "center" });
   doc.setTextColor(20, 23, 27); doc.setFont("helvetica", "bold"); doc.setFontSize(32); doc.text(all ? "Certificate of Completion" : "Certificate of Achievement", W / 2, 60, { align: "center" });
   doc.setFont("helvetica", "normal"); doc.setFontSize(12); doc.setTextColor(106, 114, 124); doc.text("This certifies that", W / 2, 78, { align: "center" });
   const nm = v.name || "—", wide = /[^\x00-\xFF]/.test(nm); // a Cyrillic or Vietnamese name needs the Unicode font
@@ -132,6 +133,8 @@ export async function certPdf(id: string) {
     doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(106, 114, 124); doc.text("Scan to check", qx + size / 2, qy + size + 5, { align: "center" });
   }
   doc.text(no, W - 70, 165, { align: "center" }); doc.setDrawColor(200, 200, 200); doc.line(40, 168, 100, 168); doc.line(W - 100, 168, W - 40, 168);
+  // Fuego's stamp in the corner, the kitchen flame of the app (skipped if the picture can't load)
+  try { const b = new Uint8Array(await (await fetch(STAMP)).arrayBuffer()); doc.addImage(b, "PNG", 24, 20, 20.25, 30); } catch {}
   doc.setFillColor(217, 72, 15); doc.circle(W / 2, 166, 11, "F"); doc.setTextColor(255, 255, 255); doc.setFontSize(9); doc.text(all ? "COURSE" : "PASSED", W / 2, 167.2, { align: "center" });
   return doc.output("arraybuffer") as ArrayBuffer;
 }
