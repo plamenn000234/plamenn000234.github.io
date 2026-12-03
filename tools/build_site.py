@@ -22,7 +22,7 @@ PUBLISHED = "2026-11-30"  # tech cards went public with the site
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = False  # set True once the app is public on Google Play (production)
 CONTACT = "mailto:chef@toquebook.app"
-STICKERS = "https://t.me/addstickers/toquebook_fuego"  # Telegram sticker pack with Fuego
+STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
 ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Molluscs", 13: "Lupin", 14: "Sulphites"}
 COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
 CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "Eastern Europe & Caucasus", "Middle East & Africa", "Indian", "East & Southeast Asia", "Latin America & Caribbean", "North American"]
