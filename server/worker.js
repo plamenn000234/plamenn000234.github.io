@@ -8,7 +8,7 @@
 // shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
 // Anonymous usage counts and error reports need no account and store no device or person id.
 
-const ORIGINS = ["https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
+const ORIGINS = ["https://app.toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300 };
 const SESSION_DAYS = 180;
@@ -112,7 +112,7 @@ async function vapid(env) {
 }
 async function sendPush(env, endpoint) {
   const v = await vapid(env), enc = (o) => b64e(new TextEncoder().encode(JSON.stringify(o)));
-  const h = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud: new URL(endpoint).origin, exp: Math.floor(now() / 1000) + 12 * 3600, sub: "https://plamenn000234.github.io/v3/" });
+  const h = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud: new URL(endpoint).origin, exp: Math.floor(now() / 1000) + 12 * 3600, sub: "https://app.toquebook.app/v3/" });
   const key = await crypto.subtle.importKey("jwk", v.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(h));
   return (env.FETCH || fetch)(endpoint, { method: "POST", headers: { TTL: "3600", Urgency: "normal", Authorization: `vapid t=${h}.${b64e(sig)}, k=${v.pub}`, "Content-Length": "0" } });
@@ -492,7 +492,7 @@ async function sharePage(id, env) {
   const s = await one(env, "SELECT name, data FROM shares WHERE id = ?1", id), d = s ? JSON.parse(s.data) : null;
   const ing = d ? d.ing.map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])} ${esc(x[2] || "g")}</td></tr>`).join("") : "";
   const steps = d && Array.isArray(d.steps) ? d.steps.map((x) => `<li>${esc(x)}</li>`).join("") : "";
-  const body = d ? `<p class="k">Tech card · ${esc(d.N || 1)} portions</p><h1>${esc(s.name)}</h1><table>${ing}</table>${steps ? `<ol>${steps}</ol>` : ""}<a class="b" href="https://plamenn000234.github.io/v3/#shared-${esc(id)}">Open in Toquebook</a>`
+  const body = d ? `<p class="k">Tech card · ${esc(d.N || 1)} portions</p><h1>${esc(s.name)}</h1><table>${ing}</table>${steps ? `<ol>${steps}</ol>` : ""}<a class="b" href="https://app.toquebook.app/v3/#shared-${esc(id)}">Open in Toquebook</a>`
     : `<h1>Not found</h1><p>This tech card was removed or the link is wrong.</p>`;
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s?.name || "Toquebook")} · Toquebook</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f3f4f6;color:#14171b}main{max-width:560px;margin:32px auto;padding:28px 22px;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08)}

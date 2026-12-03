@@ -46,7 +46,7 @@
         {#if teamOn()}<li><Icon name="book" size={16} /><span><b>Share recipes</b> with other cooks in the community.</span></li>{/if}
       </ul>
       <div class="g" bind:this={gEl}></div>
-      {#if gState === "no"}<p class="note">{isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on plamenn000234.github.io/v3/ in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online."}</p>{/if}
+      {#if gState === "no"}<p class="note">{isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online."}</p>{/if}
       <p class="note">Without an account everything works as now and stays on this device. We only keep your name and email from Google. <a href="../privacy.html">Privacy policy</a></p>
     </section>
   {:else}

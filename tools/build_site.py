@@ -6,7 +6,7 @@ chef services (/services/), sitemap.xml, robots.txt, 404.html. Data comes from i
 the same files the app uses, so a new recipe in the app is a new page here on the next build.
 
 Cloudflare Pages: build command `python3 tools/build_site.py`, output directory `site`.
-The app itself stays at APP (github.io); the site only links to it.
+The app itself lives at APP (app.toquebook.app); the site only links to it.
 """
 import hashlib, html, json, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ import og_images
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
 BASE = "https://toquebook.app"
-APP = "https://plamenn000234.github.io/"
+APP = "https://app.toquebook.app/"
 APP3 = APP + "v3/"  # the app itself (the root only redirects here)
 PUBLISHED = "2026-11-30"  # tech cards went public with the site
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
@@ -310,6 +310,8 @@ def main():
     os.makedirs(os.path.join(OUT, "img", "dish"))
     for f in os.listdir(os.path.join(ROOT, "img/dish")): shutil.copy(os.path.join(ROOT, "img/dish", f), os.path.join(OUT, "img/dish", f))
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
+    # Android App Links: tech card pages on toquebook.app open in the app
+    shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(OUT, ".well-known"), dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
     os.makedirs(os.path.join(OUT, "fonts"))
     for f in ("jetbrains-mono-700.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
