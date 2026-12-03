@@ -22,6 +22,7 @@ PUBLISHED = "2026-11-30"  # tech cards went public with the site
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = False  # set True once the app is public on Google Play (production)
 CONTACT = "mailto:chef@toquebook.app"
+STICKERS = "https://t.me/addstickers/toquebook_fuego"  # Telegram sticker pack with Fuego
 ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Molluscs", 13: "Lupin", 14: "Sulphites"}
 COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
 CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "Eastern Europe & Caucasus", "Middle East & Africa", "Indian", "East & Southeast Asia", "Latin America & Caribbean", "North American"]
@@ -198,7 +199,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
 <header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a class="hide" href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
-    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="/privacy.html">{t["priv"]}</a><a href="/terms.html">{t["terms"]}</a>{switch}</p>
+    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{STICKERS}" rel="noopener">{dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang]}</a><a href="/privacy.html">{t["priv"]}</a><a href="/terms.html">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
