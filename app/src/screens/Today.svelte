@@ -44,13 +44,15 @@
   const name = (lp.name || "").trim().split(/\s+/)[0];
   // the usage-count question waits for the second day, so the first visit shows one clear thing (local key, not synced)
   const today = now.toISOString().slice(0, 10);
+  // Fuego's burner follows today's order list: a small service burns low, a big one (80+ guests) at full flame
+  const heat = $derived(o.lines.length && o.date === today ? ((p) => (p < 30 ? 1 : p < 80 ? 2 : 3))(Number(o.pax) || 0) : 2);
   let first = today; try { first = localStorage.getItem("bb-first") || ""; if (!first) { localStorage.setItem("bb-first", today); first = today; } } catch {}
   const day2 = first < today;
   let newsOpen = $state(false);
   const last = $derived(rec[0]);
 </script>
 <div class="page">
-  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} />{/if}</div>
+  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
 
   {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
   {#if news.show}<section class="card news" class:open={newsOpen} aria-label="What's new">
