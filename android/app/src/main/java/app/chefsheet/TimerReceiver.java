@@ -66,7 +66,7 @@ public class TimerReceiver extends BroadcastReceiver {
         Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent tap = PendingIntent.getActivity(c, code(id), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c);
-        b.setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+        b.setSmallIcon(R.drawable.ic_stat_fuego).setColor(0xFFE2552B)
                 .setContentTitle("Time is up")
                 .setContentText(label == null || label.isEmpty() ? "Kitchen timer" : label)
                 .setCategory(Notification.CATEGORY_ALARM)
