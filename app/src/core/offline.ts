@@ -8,3 +8,18 @@ export function saveOffline() {
   navigator.serviceWorker.addEventListener("message", (e) => { if (e.data?.type === "cached") toast.show(`Saved ${e.data.ok} of ${e.data.n} collections for offline use`); }, { once: true });
   sw.postMessage({ type: "cacheAll", urls }); toast.show("Saving " + urls.length + " collections for offline use…");
 }
+
+// Every recipe offline without a tap: once per library version, quietly, on Wi-Fi only (not on mobile data or Data Saver).
+// Off in Settings → Without internet. ~1.5 MB compressed.
+export const autoKey = "bb-offline-auto", doneKey = "bb-offline-v";
+export const autoOn = () => { try { return localStorage.getItem(autoKey) !== "0"; } catch { return true; } };
+export function autoOffline() {
+  try {
+    const sw = navigator.serviceWorker?.controller, c: any = (navigator as any).connection;
+    if (!sw || !autoOn() || !navigator.onLine || c?.saveData || c?.type === "cellular" || /2g|3g/.test(c?.effectiveType || "")) return;
+    if (localStorage.getItem(doneKey) === D.v) return;
+    const urls = D.folders.filter((f) => f[1] !== MINE_SLUG).map((f) => "../r/" + f[1] + ".json");
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data?.type === "cached" && e.data.ok === e.data.n) try { localStorage.setItem(doneKey, D.v); } catch {} }, { once: true });
+    sw.postMessage({ type: "cacheAll", urls });
+  } catch {}
+}

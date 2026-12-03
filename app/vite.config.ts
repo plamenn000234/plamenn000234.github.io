@@ -32,13 +32,18 @@ self.addEventListener("fetch", (e) => {
   const req = e.request; if (req.method !== "GET") return;
   const url = new URL(req.url), fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (url.origin !== self.location.origin && !fonts) return;
-  if (req.mode === "navigate" || /\\.json$/.test(url.pathname)) {
-    // network first for the page and data; the cached copy when offline or when the network is slower than 3 s
-    const net = fetch(req).then((r) => { if (r.ok) { const c = r.clone(); caches.open(V).then((x) => x.put(req, c)); } return r; });
-    const cached = () => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === "navigate" ? caches.match("index.html") : undefined));
-    const slow = new Promise((ok) => setTimeout(() => cached().then((r) => r && ok(r)), 3000));
-    e.respondWith(Promise.race([net.catch(() => cached().then((r) => r || Response.error())), slow]));
-    e.waitUntil(net.catch(() => {}));
+  if (req.mode === "navigate") {
+    // the app page: the copy saved with this version opens at once, even on a weak signal; a new version comes with a new sw.js
+    e.respondWith(caches.match("index.html").then((hit) => hit || fetch(req)).catch(() => fetch(req)));
+    return;
+  }
+  if (/\\.json$/.test(url.pathname)) {
+    // data: the saved copy at once, a fresh one in the background for the next start (?fresh asks the network first)
+    const net = fetch(req).then((r) => { if (r.ok) { const c = r.clone(); caches.open(V).then((x) => x.put(url.origin + url.pathname, c)); } return r; });
+    const cached = caches.match(url.origin + url.pathname, { ignoreSearch: true });
+    if (url.searchParams.has("fresh")) { e.respondWith(net.catch(() => cached.then((r) => r || Response.error()))); return; }
+    e.respondWith(cached.then((hit) => hit || net));
+    e.waitUntil(net.then(() => {}, () => {}));
     return;
   }
   // cache first for scripts, styles and pictures (built file names change when they change)

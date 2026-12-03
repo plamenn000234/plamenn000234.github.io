@@ -94,15 +94,18 @@
 
       // nobody around for a while: he dozes off, and wakes up on the next touch or key
       if (sleepy) {
-        let nap: any = 0;
+        let nap: any = 0, still: any = 0;
         let away = asleep;
+        // asleep for a while: the drawing stops too (a tablet in cook mode can stay on for hours)
+        const doze = () => { setMood(6); clearTimeout(still); still = setTimeout(() => r.pause(), 10000); };
         const awake = () => {
+          clearTimeout(still); if (visible) r.play();
           if (mood === 6) { setMood(base); if (away) { away = false; fire("nod"); toast.show("Back on the line, chef"); } else fire("tap"); }
-          clearTimeout(nap); nap = setTimeout(() => setMood(6), 120000);
+          clearTimeout(nap); nap = setTimeout(doze, 120000);
         };
         for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, awake, { passive: true });
-        if (asleep) setMood(6); else awake();
-        stop.push(() => { clearTimeout(nap); for (const ev of ["pointerdown", "keydown", "scroll"]) removeEventListener(ev, awake); });
+        if (asleep) doze(); else awake();
+        stop.push(() => { clearTimeout(nap); clearTimeout(still); for (const ev of ["pointerdown", "keydown", "scroll"]) removeEventListener(ev, awake); });
       }
 
       // no drawing while he is off screen

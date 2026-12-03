@@ -53,6 +53,11 @@
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
   const reportHref = (rr: Recipe) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook: problem in " + rr.t) + "&body=" + encodeURIComponent("Recipe: " + rr.name + "\nCollection: " + D.folders[rr.f][0] + "\nID: " + rr.id + "\n\nWhat is wrong:\n");
   let linkBusy = $state(false);
+  // the portions bar shrinks to "− 6 +" once it sticks under the top bar, so the method has room on a phone
+  let sent = $state<HTMLElement>(), stuck = $state(false);
+  $effect(() => { const el = sent; if (!el || !("IntersectionObserver" in window)) return; const io = new IntersectionObserver(([e]) => (stuck = !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: "-80px 0px 0px 0px" }); io.observe(el); return () => io.disconnect(); });
+  // tech cards this one refers to ("see the Pâte Sucrée tech card")
+  const links = $derived((d?.ln || []).map((x) => byId.get(x)).filter(Boolean) as Recipe[]);
   async function byLink(rr: Recipe) {
     const m = read<any[]>(KEYS.mine, []).find((x) => x.id === rr.id); if (!m) return;
     linkBusy = true;
@@ -99,7 +104,7 @@
   <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />Back</a>
   <header class="hd">
     <div class="art"><Dish kind={r.ty[1]} size={176} /></div>
-    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)} · {m ? m[1] : r.sub}{#if m}<span class="orig"> {m[2]}</span>{/if}{/if}</p>
+    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
   </header>
@@ -135,7 +140,8 @@
     </div>
   </section>
 
-  <div class="scaler card">
+  <div class="stick-s" bind:this={sent} aria-hidden="true"></div>
+  <div class="scaler card" class:stuck>
     <span class="lb">Portions</span>
     <Stepper bind:value={p} />
     <div class="qk">{#each quick as qv}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
@@ -170,6 +176,7 @@
         {#each d.c as c, ci}{#if c[3].length}<div class="comp">{#if d.c.length > 1}<h3>{c[0]}</h3>{/if}
           <ol class="steps">{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
         </div>{/if}{/each}
+        {#if links.length}<div class="lnk-c"><p class="eyebrow">Tech cards used here</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
     </div>
     <div class="facts">
@@ -192,6 +199,10 @@
 </article>
 {/if}
 <style>
+  .lnk-c { display: grid; gap: 8px; margin-top: 6px; } .lnk-c .eyebrow { margin: 0 0 2px; }
+  .lnk-c a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px 8px 8px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; font-size: 15px; }
+  .lnk-c a span { flex: 1; } .lnk-c a :global(.ic) { color: var(--muted); }
+  .stick-s { height: 1px; margin-bottom: -1px; }
   .orig { text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .7; }
   .notes { margin-top: 12px; padding: 12px 16px; display: grid; gap: 10px; }
   .nh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -279,4 +290,14 @@
   .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; } .disc a { text-decoration: underline; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pad { padding: 20px 0; }
+  /* phones: the dish picture and the numbers take a third of the screen, not all of it; ingredients come sooner */
+  @media (max-width: 600px) {
+    .art { height: 108px; border-radius: 22px; margin-bottom: 4px; } .art::after { display: none; }
+    .art :global(.dish) { transform: scale(.5); animation: none; }
+    .pass { margin-top: 14px; } .pass div { padding: 10px 8px; } dd { font-size: 22px; }
+    .acts { margin-top: 14px; }
+    .bench { margin-top: 18px; } .bench .eyebrow { display: none; }
+    .scaler.stuck { padding: 6px 10px; gap: 8px; } .scaler.stuck .qk, .scaler.stuck .fx { display: none; }
+  }
+  .scaler.stuck .fx { display: none; }
 </style>

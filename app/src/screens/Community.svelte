@@ -21,7 +21,7 @@
     catch (e) { err = errText(e); }
     loading = false;
   }
-  const link = id.startsWith("s:"); // #shared-<id>: a tech card someone sent by link
+  const link = $derived(id.startsWith("s:")); // #shared-<id>: a tech card someone sent by link
   async function open(cid: string) {
     one = null; loading = true;
     try {

@@ -37,7 +37,7 @@
     <section class="card pad prog" style="--img:url({BASE}bg/learn-dark.webp)">
       <div class="rk"><div><p class="eyebrow">Your rank</p><h2>{rk.name}</h2></div>
         <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="Daily goal {gl} of {GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>today</small></span></div></div>
-      <div class="xp"><b class="num">{X.toLocaleString("en")}</b> XP{#if rk.next}<span> · {rk.toNext.toLocaleString("en")} to {rk.next}</span>{/if}{#if ss}<span class="fire"> · {ss}-day streak{freezeLeft() ? "" : " · freeze used"}</span>{/if}</div>
+      <div class="xp"><b class="num">{X.toLocaleString("en")}</b> XP{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
       <div class="bar" role="progressbar" aria-label="To the next rank" aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
       <div class="ladder">{#each RANKS as r, i}<span class:on={i === rk.i}>{r[1]}</span>{/each}</div>
       <div><small>{done} of {all} lessons · {nPass} of {LD.mods.length} tests passed</small></div>

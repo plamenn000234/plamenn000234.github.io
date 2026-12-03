@@ -44,6 +44,7 @@ def comp_name(n):  # "BEEF, SEARED → 690 g" -> "Beef, seared → 690 g"
 
 TM_RE = re.compile(r"(\d+(?:[.,]\d+)?|½)(?:\s*(?:–|-|to)\s*(\d+(?:[.,]\d+)?))?\s*(hours?|hrs?|h|minutes?|mins?|min|seconds?|secs?|sec|s)(?![\w])")
 SEEN = {}
+SEEN_T = set()
 
 
 def total_secs(steps):  # the times written in the method (same pattern as the app's timers), upper end of a range
@@ -172,14 +173,14 @@ RW = {  # tech card page words
                nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
                scale="All grams follow. In the app: order lists, cost, cook mode with timers.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
                cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
-               title="{t} — tech card for {N} portions | Toquebook", desc="Professional tech card: {t}{s}. {y}. Ingredients in grams, method, allergens{a}{k}. Scale it to your portions.",
+               title="{t} — tech card for {N} portions | Toquebook", desc="{t}: professional tech card for {N} portions{g}. Grams, method, allergens{a}{k}.",
                c_title="{f}: {n} professional tech cards | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
                c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
     "es": dict(tc="Fichas técnicas", portions="raciones", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
                nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
                scale="Todos los gramos se ajustan. En la app: listas de pedido, escandallo, modo cocina con temporizadores.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
                cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
-               title="{t}: ficha técnica para {N} raciones | Toquebook", desc="Ficha técnica profesional: {t}{s}. {y}. Ingredientes en gramos, elaboración, alérgenos{a}{k}. Escálala a tus raciones.",
+               title="{t}: ficha técnica para {N} raciones | Toquebook", desc="{t}: ficha técnica profesional para {N} raciones{g}. Gramos, elaboración, alérgenos{a}{k}.",
                c_title="{f}: {n} fichas técnicas profesionales | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
                c_lead="{n} fichas técnicas en gramos con rendimientos, alérgenos y nutrición.",
                alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Moluscos", "Altramuces", "Sulfitos"]),
@@ -321,7 +322,8 @@ def main():
             im.save(os.path.join(OUT, "img", f[:-4] + ".webp"), "WEBP", quality=82, method=6)
         else: shutil.copy(os.path.join(ROOT, "store/screenshots-v5", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
     shots = [f[:-4] + ".webp" for f in shots]
-    for f in ("privacy.html", "terms.html"): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))  # legal pages on our own domain too
+    for f in ("privacy.html", "terms.html"):  # legal pages on our own domain too (the site keeps its icon in /img/)
+        open(os.path.join(OUT, f), "w", encoding="utf-8").write(open(os.path.join(ROOT, f), encoding="utf-8").read().replace('href="/icon-192.png"', 'href="/img/icon-192.png"'))
     # Fuego: the Rive runtime (tools/fuego/rive.min.js, MIT) and the same WASM and .riv the app ships in v3/assets
     os.makedirs(os.path.join(OUT, "fuego"))
     for src, dst in (("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/fuego-mini.webp", "mini.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
@@ -360,6 +362,7 @@ def main():
     es_url = {rid: f"/es/r/{slug(tx['n'].split(' · ')[0])}-{rid}/" for rid, tx in ES.items()}
 
     def url_of(rid, lang): return es_url[rid] if lang == "es" else recipe_url[rid]
+    BYID = {a[0]: a for a in rows if a[0] in recipe_url}
     def fname_of(fi, lang): return ESF.get(folders[fi][1], folders[fi][0]) if lang == "es" else folders[fi][0]
     def cpath(fi, lang): return ("/es" if lang == "es" else "") + f"/c/{folders[fi][1]}/"
     def name_of(a, lang): return ES[a[0]]["n"] if lang == "es" else a[1]
@@ -432,8 +435,15 @@ def main():
         if FULL.get(name, 0) > 1: tt += " (" + fname + ")"  # the same dish in two collections
         if tt in SEEN[lang]: tt += " (" + (sub if lang == "en" and sub else rid) + ")"  # two cards with the same name in one collection
         SEEN[lang].add(tt)
+        # search results show ~60 characters of a title and ~155 of a description: the facts go first, the long parts go when they do not fit
         title = R["title"].format(t=tt, N=N)
-        desc = R["desc"].format(t=t, s=(" (" + s_ + ")") if s_ else "", y=yl or f"{N} {R['portions']}", a=(": " + ", ".join(alg_names[:4])) if alg_names else "", k=(", " + str(kcal) + R["kcal"]) if kcal else "")
+        if len(title) > 65: title = tt + " | Toquebook"
+        if title in SEEN_T: title = title.replace(" | Toquebook", " · " + fname + " | Toquebook")
+        SEEN_T.add(title)
+        g_ = f" × {pg:g} {pu or 'g'}" if pg else ""
+        for a_, k_ in ((alg_names[:3], kcal), (alg_names[:2], kcal), (alg_names[:2], 0), ([], 0)):
+            desc = R["desc"].format(t=t, N=N, g=g_, a=(": " + ", ".join(a_)) if a_ else "", k=(", " + str(k_) + R["kcal"]) if k_ else "")
+            if len(desc) <= 158: break
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": f"{N} {R['portions']}", "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
         secs = total_secs([z for c in d.get("c", []) for z in c[3]])
@@ -450,12 +460,15 @@ def main():
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
         rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{b[4] or 1} {R["portions"]}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool[:8])
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
+        # tech cards this one refers to ("see the Pâte Sucrée tech card")
+        lk = [b for b in (BYID.get(x) for x in d.get("ln") or []) if b and (lang != "es" or b[0] in ES)]
+        lnk = (f'<h3>{dict(en="Tech cards used here", es="Fichas técnicas que se usan aquí").get(lang, "")}</h3><ul class="list">' + "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}</a></li>' for b in lk) + "</ul>") if lk else ""
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sub) if sub and lang == "en" else ''}</p>
 <h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>
 {f'<p class="note">{e(yl)}</p>' if yl else ''}
 <div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">{R["scale"]}</span><button class="btn pr" type="button" onclick="print()">{R["print"]}</button></div>
 <div class="two"><section class="card"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}</section><section class="card"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
-{f'<h3>{R["storage"]}</h3><p>{e(stg)}</p>' if stg else ''}</section></div>
+{lnk}{f'<h3>{R["storage"]}</h3><p>{e(stg)}</p>' if stg else ''}</section></div>
 <h2>{R["allergens"]}</h2>{alg_html}{nut}
 <div class="cta fz"><img class="ctaf" src="/fuego/mini.webp" alt="" width="120" height="177" loading="lazy" decoding="async"><h2>{R["cta_h"]}</h2><p>{R["cta_p"]}</p>{get_app_buttons(rid, lang)}</div>
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}

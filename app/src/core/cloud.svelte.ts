@@ -132,8 +132,8 @@ export function syncNow(): Promise<number> {
 }
 /** Before the screens load: take in the other devices' changes (waits at most 2.5 s, so a slow network never blocks the app). */
 export async function bootSync() {
-  initMt(); if (!cloud.signed || !cloud.a.auto) return;
-  await Promise.race([pullNewer().catch(() => 0), new Promise((ok) => setTimeout(ok, 2500))]);
+  initMt(); if (!cloud.signed || !cloud.a.auto || !navigator.onLine) return;
+  await Promise.race([pullNewer().catch(() => 0), new Promise((ok) => setTimeout(ok, 1200))]);
   if (Object.values(mtimes()).some((t) => t > cloud.a.syncAt)) { dirty = true; setTimeout(() => syncNow(), 4000); } // changed here while offline
 }
 export function autoCopy() {
