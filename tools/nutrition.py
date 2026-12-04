@@ -7,6 +7,26 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 04.12.2026 sauces pack: exact names first ----
+    (r"^arrowroot", 0.3, 0.1, 88, [], 2),
+    (r"^fish sauce", 5, 0, 4, [4], 0),
+    (r"^dried shrimp", 60, 3, 0, [2], 0),
+    (r"^queso fresco", 18, 20, 3, [7], 1),
+    (r"^evaporated milk", 6.8, 7.6, 10, [7], 1),
+    (r"^dried chiles de [áa]rbol|^dried guajillo", 12, 6, 50, [], 2),
+    (r"^huacatay paste", 3, 5, 8, [], 2),
+    (r"^ají mirasol paste|^aji mirasol paste", 2, 4, 10, [], 2),
+    (r"^maldive fish", 75, 2, 0, [4], 0),
+    (r"^smoked dried fish", 60, 6, 0, [4], 0),
+    (r"^chinese sesame paste", 18, 55, 10, [11], 2),
+    (r"^sichuan pepper oil", 0, 100, 0, [], 2),
+    (r"^rice syrup", 0, 0, 78, [], 2),
+    (r"^fresh grated coconut", 3.3, 33, 15, [], 2),
+    (r"^chicken velout[ée]|^veal velout[ée]|^fish velout[ée]", 2, 5, 5, [1, 7, 9], 0),
+    (r"^ground marigold|^imeretian saffron", 6, 3, 40, [], 2),
+    (r"^kala namak|^black salt", 0, 0, 0, [], 2),
+    (r"^soppressata", 26, 33, 1, [], 0),
+    (r"^verjuice|^verjus", 0.3, 0, 12, [], 2),
     # ---- 04.12.2026 plant protein pack: exact names first ----
     (r"^house seitan", 25, 3, 10, [1, 6], 2),
     (r"^nutritional yeast", 50, 4, 36, [], 2),
