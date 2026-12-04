@@ -1,0 +1,397 @@
+#! Staff canteen & cook-chill pack 04.12.2026 · cook-chill mains, 100 portions (15).
+
+=== Chicken Curry · Cook-Chill · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 300 · portions
+tag Mains / Poultry / Indian
+## CURRY
+Chicken thigh, boneless | 15000
+Sunflower oil | 600
+Onion | 6000
+Garlic | 400
+Ginger | 400
+Curry powder | 400
+Garam masala | 100
+Turmeric | 50
+Chopped tomatoes | 5000
+Coconut milk | 3000
+Water | 2000
+Salt | 300
+Coriander, fresh | 300
+Yield | 30000
+1. Dice the chicken 3 cm (keep at ≤ 5 °C until cooking); dice onions 1 cm.
+2. Bratt pan or 2 large rondeaux: fry onions in oil 25 min until golden; add garlic and ginger paste 3 min, spices 1 min.
+3. Add tomatoes; cook 10 min; add chicken; stir 10 min until sealed.
+4. Add coconut milk and water; simmer 35 min, stirring from the bottom every 5 min, until the chicken is tender and ≥ 75 °C core (record the temperature).
+5. Season; add chopped coriander.
+6. Cook-chill: portion into 4 cm deep gastronorm trays (max 5 kg each); blast chill to below 10 °C within 90 min, then to 0–4 °C; lid, label (product, cook date, use-by) and record.
+7. Regenerate covered at 160 °C combi steam 30–40 min to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+8. To serve: 300 g per portion with 200 g rice (separate card).
+st Cook-chill 0–4 °C 72 h; −18 °C 1 month. Regenerate once only; never re-chill.
+
+=== Beef Chilli con Carne · Cook-Chill · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 300 · portions
+tag Mains / Beef & veal / North American
+## CHILLI
+Beef mince | 12000
+Sunflower oil | 300
+Onion | 5000
+Red peppers | 3000
+Garlic | 300
+Cumin, ground | 200
+Smoked paprika | 200
+Chilli powder | 100
+Oregano, dried | 50
+Tomato paste | 1000
+Chopped tomatoes | 6000
+Kidney beans, cooked | 4000
+Beef stock | 2000
+Dark chocolate | 100
+Salt | 250
+Yield | 30000
+1. Brown the mince in batches in a hot bratt pan; drain excess fat.
+2. Add diced onion and pepper 15 min, garlic and spices 2 min, tomato paste 3 min.
+3. Add tomatoes and stock; simmer 1 h, stirring; add beans and chocolate 15 min (≥ 75 °C core, recorded).
+4. Season.
+5. Cook-chill: 4 cm gastronorm trays, blast chill below 10 °C within 90 min, store 0–4 °C; label and record.
+6. Regenerate covered to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+7. To serve: 300 g with rice, sour cream and tortilla chips.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+=== Cook-Chill Beef Lasagne · 4 Full Gastronorm Trays · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 350 · portions
+tag Mains / Beef & veal / Mediterranean
+## RAGÙ
+Beef mince | 9000
+Sunflower oil | 300
+Onion | 3000
+Carrots | 2000
+Celery | 1000
+Garlic | 200
+Tomato paste | 800
+Chopped tomatoes | 6000
+Beef stock | 1500
+Oregano, dried | 40
+Salt | 180
+Yield | 22000
+1. Brown mince in batches; add diced vegetables 15 min, garlic 2 min, tomato paste 3 min, tomatoes and stock; simmer 1 h (≥ 75 °C).
+## BÉCHAMEL & PASTA
+Butter | 800
+Plain flour | 800
+Whole milk | 9000
+Nutmeg | 5
+Lasagne sheets, dried | 3500
+Cheddar | 1500
+Salt | 50
+Yield | 13000
+1. Make a roux with butter and flour; whisk in hot milk; simmer 10 min; season.
+2. Layer 4 trays (GN 1/1, 10 cm): béchamel, pasta, ragù ×3, finish with pasta, béchamel and cheese.
+3. Bake covered at 170 °C 45 min, uncovered 15 min (≥ 75 °C core); rest 30 min; cut 25 per tray.
+4. Cook-chill: blast chill whole trays below 10 °C within 90 min; label.
+5. Regenerate covered at 160 °C 40 min to ≥ 75 °C core.
+6. To serve: 1 piece (350 g) with salad.
+st Cook-chill 0–4 °C 72 h; −18 °C 1 month.
+
+=== Cook-Chill Shepherd's Pie · Lamb & Vegetable Mince · Mash Topping · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 350 · portions
+tag Mains / Lamb & goat / Central & Northern Europe
+## FILLING
+Lamb mince | 10000
+Onion | 3000
+Carrots | 2500
+Frozen peas | 1500
+Plain flour | 300
+Tomato paste | 400
+Worcestershire sauce | 200
+Lamb stock | 3000
+Thyme | 20
+Salt | 150
+Yield | 20000
+1. Brown mince in batches; drain fat; add diced onion and carrot 15 min; flour and paste 3 min; stock, Worcestershire and thyme; simmer 40 min; add peas 5 min (≥ 75 °C).
+## MASH
+Potatoes | 15000
+Butter | 600
+Whole milk | 1500
+Salt | 150
+Yield | 15000
+1. Boil peeled potatoes; mash with hot milk, butter and salt.
+2. Fill 4 GN trays with mince; pipe mash on top; bake at 190 °C 30 min until golden (≥ 75 °C core).
+3. Cook-chill: blast chill below 10 °C within 90 min; label.
+4. Regenerate at 170 °C 40 min to ≥ 75 °C.
+5. To serve: 350 g with green vegetables.
+st Cook-chill 0–4 °C 72 h.
+
+=== Beef Goulash · Paprika & Caraway · Cook-Chill · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 280 · portions
+tag Mains / Beef & veal / Central & Northern Europe
+## GOULASH
+Beef chuck | 14000
+Sunflower oil | 500
+Onion | 7000
+Sweet paprika | 400
+Caraway seeds | 40
+Garlic | 200
+Tomato paste | 600
+Red peppers | 3000
+Beef stock | 5000
+Salt | 280
+Marjoram | 20
+Yield | 28000
+1. Cut beef 3 cm. Fry onions in oil 30 min until soft and golden; off the heat stir in paprika (burns easily).
+2. Add beef, caraway, garlic, paste; stir 10 min; add stock; braise covered 1 h 30 min.
+3. Add diced peppers; cook 20 min until the beef is tender (≥ 75 °C); season with marjoram.
+4. Cook-chill: 4 cm trays, below 10 °C within 90 min; label.
+5. Regenerate to ≥ 75 °C core.
+6. To serve: 280 g with bread dumplings, pasta or potatoes.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+=== Cook-Chill Chicken Cacciatore · Tomato, Pepper & Olive · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 320 · portions
+tag Mains / Poultry / Mediterranean
+## CACCIATORE
+Chicken thigh, boneless | 15000
+Olive oil | 500
+Onion | 4000
+Red peppers | 3000
+Button mushrooms | 3000
+Garlic | 300
+Dry white wine | 1500
+Chopped tomatoes | 6000
+Black olives | 800
+Rosemary | 30
+Salt | 250
+Yield | 32000
+1. Brown the thighs in batches in oil; set aside.
+2. Sweat onion, pepper and mushroom 15 min; garlic 2 min; wine; reduce by half.
+3. Add tomatoes, rosemary and chicken; simmer 35 min (≥ 75 °C core); add olives; season.
+4. Cook-chill in 4 cm trays below 10 °C within 90 min; label.
+5. Regenerate to ≥ 75 °C core.
+6. To serve: 320 g with pasta or polenta.
+st Cook-chill 0–4 °C 72 h.
+
+=== Cook-Chill Fish Pie · Pollock, Smoked Haddock & Egg · Mash Top · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 350 · portions
+tag Mains / Fish / Central & Northern Europe
+## FILLING
+Pollock fillets | 7000
+Smoked haddock | 3000
+Whole milk | 6000
+Butter | 600
+Plain flour | 600
+Eggs, hard-boiled | 2000
+Frozen peas | 1500
+Parsley | 200
+Salt | 100
+Yield | 20000
+1. Poach fish in milk 5 min; lift out; flake; keep the milk.
+2. Make a roux; whisk in the milk; simmer 10 min; add peas, chopped egg, parsley and fish; season.
+## MASH
+Potatoes | 15000
+Butter | 500
+Salt | 150
+Yield | 15000
+1. Boil, mash with butter and salt; pipe over the filling in 4 trays.
+2. Bake at 190 °C 30 min (≥ 75 °C core).
+3. Cook-chill below 10 °C within 90 min; label.
+4. Regenerate to ≥ 75 °C.
+5. To serve: 350 g with peas or greens.
+st Cook-chill 0–4 °C 48 h (fish).
+
+=== Thai Green Chicken Curry · Cook-Chill · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 280 · portions
+tag Mains / Poultry / East & Southeast Asia
+## CURRY
+Chicken thigh, boneless | 12000
+Sunflower oil | 300
+Green curry paste | 1200
+Coconut milk | 8000
+Chicken stock | 2000
+Fish sauce | 400
+Palm sugar | 200
+Green beans | 2000
+Courgettes | 2000
+Kaffir lime leaves | 30
+Thai basil | 200
+Yield | 28000
+1. Fry the paste in oil 3 min; add half the coconut milk; boil until it splits and is fragrant.
+2. Add chicken strips 10 min; add remaining coconut, stock, fish sauce, sugar and lime leaves; simmer 15 min.
+3. Add beans and courgette 8 min (≥ 75 °C core); add basil.
+4. Cook-chill below 10 °C within 90 min; label.
+5. Regenerate to ≥ 75 °C.
+6. To serve: 280 g with jasmine rice.
+st Cook-chill 0–4 °C 72 h.
+
+=== Turkey Meatballs in Tomato Sauce · 100 Portions · 4 Meatballs Each
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 280 · portions
+tag Mains / Poultry / Mediterranean
+## MEATBALLS
+Turkey mince | 9000
+Onion | 1500
+Garlic | 150
+Fresh white breadcrumbs | 900
+Eggs | 600
+Parsley | 200
+Salt | 150
+Black pepper | 20
+Yield | 12000
+1. Mix all; roll 30 g balls (400); bake on lined trays at 200 °C 15 min (≥ 75 °C core).
+## SAUCE
+Olive oil | 300
+Onion | 2000
+Garlic | 200
+Chopped tomatoes | 14000
+Basil | 200
+Sugar | 100
+Salt | 200
+Yield | 16000
+1. Sweat onion and garlic; add tomatoes; simmer 40 min; season; add basil.
+2. Combine with meatballs; simmer 10 min (≥ 75 °C).
+3. Cook-chill below 10 °C within 90 min; label.
+4. Regenerate to ≥ 75 °C.
+5. To serve: 4 meatballs with 160 g sauce, pasta or rice.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+=== Red Lentil & Vegetable Dal · Vegan · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 300 · portions
+tag Mains / Legumes / Indian
+## DAL
+Red lentils | 6000
+Water | 18000
+Turmeric | 60
+Sunflower oil | 500
+Cumin seeds | 60
+Onion | 3000
+Garlic | 200
+Ginger | 200
+Chopped tomatoes | 3000
+Spinach | 2000
+Garam masala | 80
+Salt | 250
+Lemon juice | 200
+Yield | 30000
+1. Rinse lentils; simmer in water with turmeric 30 min, stirring, until broken down.
+2. Fry cumin in oil; add onion 15 min, garlic and ginger 2 min, tomatoes 10 min; stir into the dal.
+3. Add spinach and garam masala; simmer 5 min (≥ 75 °C); season with salt and lemon.
+4. Cook-chill below 10 °C within 90 min (dal thickens; loosen with water on regeneration).
+5. To serve: 300 g with rice or chapati.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+=== Cook-Chill Macaroni Cheese · Leek & Mustard · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 300 · portions
+tag Mains / Cheese / North American
+## MAC & CHEESE
+Macaroni, dried | 7000
+Butter | 900
+Plain flour | 900
+Whole milk | 12000
+Leek | 2000
+Cheddar | 4000
+English mustard | 150
+Salt | 200
+Fresh white breadcrumbs | 500
+Yield | 30000
+1. Cook the macaroni 7 min (just under); refresh; drain.
+2. Make béchamel with butter, flour and milk; add sweated sliced leeks, 3.5 kg cheddar, mustard and salt.
+3. Mix with pasta; fill 4 trays; top with crumbs and remaining cheese; bake at 190 °C 25 min (≥ 75 °C).
+4. Cook-chill below 10 °C within 90 min.
+5. To serve: 300 g with salad.
+st Cook-chill 0–4 °C 72 h.
+
+=== Chickpea, Sweet Potato & Spinach Curry · Vegan · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 300 · portions
+tag Mains / Legumes / Indian
+## CURRY
+Chickpeas, cooked | 8000
+Sweet potatoes | 6000
+Sunflower oil | 400
+Onion | 4000
+Garlic | 200
+Ginger | 200
+Curry powder | 300
+Chopped tomatoes | 5000
+Coconut milk | 4000
+Spinach | 2000
+Salt | 250
+Water | 1000
+Yield | 30000
+1. Fry onions 20 min; add garlic, ginger and curry powder 2 min; add tomatoes 10 min.
+2. Add diced sweet potato (2 cm), coconut milk and water; simmer 20 min; add chickpeas 10 min, spinach 3 min (≥ 75 °C).
+3. Cook-chill below 10 °C within 90 min.
+4. To serve: 300 g with rice.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+=== Cook-Chill Pork Stroganoff · Paprika, Mushroom & Sour Cream · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 260 · portions
+tag Mains / Pork / Eastern Europe & Caucasus
+## STROGANOFF
+Pork shoulder | 13000
+Sunflower oil | 500
+Onion | 4000
+Button mushrooms | 4000
+Sweet paprika | 200
+Plain flour | 300
+Chicken stock | 3000
+Sour cream | 2500
+Dijon mustard | 200
+Gherkins | 800
+Salt | 220
+Parsley | 200
+Yield | 26000
+1. Cut pork in 1 × 5 cm strips; sear in batches.
+2. Fry onions and mushrooms 15 min; paprika and flour 2 min; stock; add pork; simmer 40 min until tender.
+3. Off the boil stir in sour cream, mustard and sliced gherkins (≥ 75 °C, do not boil after); parsley.
+4. Cook-chill below 10 °C within 90 min.
+5. To serve: 260 g with rice or buttered noodles.
+st Cook-chill 0–4 °C 72 h.
+
+=== Spanish Pork & Chorizo Bean Stew · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 300 · portions
+tag Mains / Pork / Mediterranean
+## STEW
+Pork shoulder | 8000
+Chorizo | 2000
+Olive oil | 300
+Onion | 3000
+Red peppers | 2000
+Garlic | 200
+Smoked paprika | 150
+Chopped tomatoes | 5000
+White beans, cooked | 7000
+Chicken stock | 3000
+Bay leaves | 10
+Salt | 200
+Yield | 30000
+1. Brown 3 cm pork in batches; fry sliced chorizo until it releases its oil.
+2. Add onion and pepper 15 min, garlic and paprika 2 min, tomatoes, stock and bay; braise 1 h 15 min.
+3. Add beans 15 min (≥ 75 °C core); season.
+4. Cook-chill below 10 °C within 90 min.
+5. To serve: 300 g with crusty bread.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+=== Vegetable Moussaka-Style Bake · Lentil Ragù & Aubergine · 100 Portions
+at Staff Canteen / Cook-Chill Mains · 100 Portions · N 100 · pg 320 · portions
+tag Mains / Vegetables / Mediterranean
+## RAGÙ
+Green lentils, cooked | 8000
+Olive oil | 400
+Onion | 3000
+Garlic | 200
+Chopped tomatoes | 6000
+Cinnamon | 20
+Oregano, dried | 40
+Salt | 200
+Aubergines | 8000
+Yield | 22000
+1. Slice aubergines 1 cm; brush with oil; roast at 200 °C 20 min.
+2. Simmer lentils with sweated onion, garlic, tomatoes, cinnamon and oregano 25 min.
+## TOPPING
+Butter | 500
+Plain flour | 500
+Whole milk | 7000
+Eggs | 600
+Cheddar | 1000
+Yield | 10000
+1. Make béchamel; off the heat beat in eggs and half the cheese.
+2. Layer aubergine and ragù in 4 trays; top with béchamel and cheese; bake at 180 °C 45 min (≥ 75 °C); rest 30 min; cut 25 per tray.
+3. Cook-chill below 10 °C within 90 min.
+4. To serve: 1 piece (320 g) with salad.
+st Cook-chill 0–4 °C 72 h.
