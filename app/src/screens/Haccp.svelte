@@ -106,7 +106,7 @@
       <section class="card pad cool" class:late={st === "late"}>
         <div class="un"><b>{c.food}</b><small>{tx("Started")} {hm(c.at)} at {c.t0} °C{c.t1 != null ? ` · ${hm(c.at1!)} ${c.t1} °C` : ""}</small>
           <em class:due={st === "late"}>{c.t1 == null ? `Below ${COOL1.t} °C: ${left(c, COOL1.h)}` : `Below ${COOL2.t} °C: ${left(c, COOL2.h)}`}</em></div>
-        <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tx("°C")} aria-label="Core temperature of {c.food}" /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? "2 h check" : "Final check"}</Button></div>
+        <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tx("°C")} aria-label="Core temperature of {c.food}" /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? "90 min check" : "Final check"}</Button></div>
       </section>
     {/each}
     {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {c.t0} → {c.t1 ?? "–"}{c.t2 != null ? " → " + c.t2 : ""} °C{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : "Failed"}</b><button class="x" class:arm={arm === c.id} aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}>{#if arm === c.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}

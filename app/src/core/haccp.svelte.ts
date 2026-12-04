@@ -74,7 +74,7 @@ export async function haccpPdf(year: number, month: number, kitchen = "") {
     temps.forEach((x) => { const u = unitOf(x.u); row([[fmtD(x.at), 2], [hm(x.at), 26], [u?.name || "Removed unit", 42], [String(x.t), 100], [x.by || "-", 116], [x.note || "", 146]], !!u && !tempOk(u.kind, x.t)); });
   }
   if (cool.length) {
-    head("Cooling", [["Date", 2], ["Food", 26], ["Start", 84], ["2 h check", 108], ["Final", 140], ["By", 168]]);
+    head("Cooling", [["Date", 2], ["Food", 26], ["Start", 84], ["90 min check", 108], ["Final", 140], ["By", 168]]);
     cool.forEach((c) => { const st = coolState(c); row([[fmtD(c.at), 2], [c.food, 26], [hm(c.at) + "  " + c.t0 + " C", 84], [c.t1 != null ? hm(c.at1!) + "  " + c.t1 + " C" : "-", 108], [c.t2 != null ? hm(c.at2!) + "  " + c.t2 + " C" : st === "late" ? "not checked" : "-", 140], [c.by || "-", 168]], st === "fail" || st === "late"); });
   }
   if (recv.length) {
