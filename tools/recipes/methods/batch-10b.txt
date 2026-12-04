@@ -1,0 +1,376 @@
+#! Method rewrite batch 10b · 04.12.2026 · NZ ice cream, seasonal bistro desserts, fine-dining plated and pre-desserts, Nordic baking and desserts.
+
+@@ 01f4b1bb
+## HOKEY POKEY
+1. Line a deep tray with baking paper; sift the baking soda.
+2. Boil sugar and golden syrup to 150 °C (hard crack, amber; probe).
+3. Off the heat whisk in the soda quickly (it foams); pour onto the tray without spreading.
+4. Cool 1 h; break into 1 cm pieces; keep airtight.
+## ICE CREAM
+1. Infuse the milk and cream with the split vanilla pods at 80 °C 15 min.
+2. Whisk yolks and sugar; temper; cook to 82 °C, stirring (record); strain.
+3. Cool below 10 °C within 90 min (record); age at 0–4 °C 12 h.
+4. Churn to −7 °C; fold in the honeycomb at the end; harden at −18 °C at least 4 h.
+5. Label with name, date and allergens (egg, milk).
+6. To serve: 2 scoops (100 g) per portion at −12 °C.
+st −18 °C 1 month (honeycomb softens after). Custard base 0–4 °C 48 h.
+
+@@ 1d65a6ed
+## FRUIT
+1. Peel and core the apples; cut 2 cm.
+2. Cook with the sugar 5 min until just softening; add blackberries and cinnamon.
+3. Cool below 10 °C within 90 min (record) if not baked at once.
+## CRUMBLE & CUSTARD
+1. Rub the butter into the flour; add oats, chopped hazelnuts and demerara; bake on a tray at 180 °C 12 min, stirring once.
+2. Whisk yolks and sugar; temper with hot milk; cook to 82 °C, stirring (record); hold at ≥ 63 °C max 2 h.
+3. Fill dishes with fruit; top with crumble; bake at 190 °C 15 min; core ≥ 75 °C (record).
+4. Label components with date and allergens (gluten, egg, milk, nuts).
+5. To serve: 200 g crumble in a warm dish with 50 g custard.
+st Fruit 0–4 °C 72 h. Crumble airtight 5 days. Custard on the day.
+
+@@ 684a1313
+## TART
+1. Line a 26 cm tin with the pastry 3 mm; chill 20 min; blind-bake at 170 °C 15 min.
+2. Cream the soft butter and sugar 3 min; add the eggs, then almonds and flour (frangipane).
+3. Spread the frangipane in the case.
+4. Halve and stone the damsons; press in cut side up.
+5. Bake at 170 °C 40 min until golden and set in the centre.
+6. Cool in the tin; cut 12 with a hot knife.
+7. Label with name, date and allergens (gluten, egg, milk, nuts).
+8. To serve: 1 slice (128 g) with 20 g crème fraîche.
+st Room temperature 24 h; 0–4 °C 72 h.
+
+@@ 3b4b94ae
+## RHUBARB & JELLY
+1. Cut the rhubarb 3 cm; roast with the sugar at 170 °C 10 min, covered, until just tender.
+2. Strain off 300 g juice; keep the rhubarb at 0–4 °C.
+3. Soak the gelatine in ice water 10 min; dissolve in the warm juice (60 °C).
+4. Pour into glasses; set at 0–4 °C 2 h.
+## CUSTARD & SPONGE
+1. Whisk yolks, sugar and cornflour; boil milk and cream; temper; cook to 82 °C until thick (record).
+2. Cool below 10 °C within 90 min with film on the surface (record).
+3. Layer ginger cake cubes, roasted rhubarb and custard over the set jelly.
+4. Label with name, date and allergens (gluten, egg, milk).
+5. To serve: 1 glass (200 g) per portion, chilled.
+st 0–4 °C 48 h.
+
+@@ 26da41c7
+## CLAFOUTIS
+1. Stone the cherries (or leave the stones in for the classic almond note, and warn guests).
+2. Whisk eggs and sugar; add flour and almonds; whisk in milk, cream and kirsch; rest 30 min.
+3. Butter and sugar 10 dishes.
+4. Divide the cherries; pour the batter over.
+5. Bake at 180 °C 30–35 min until puffed and set; core ≥ 75 °C (record).
+6. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. Label with name, date and allergens (gluten, egg, milk, nuts); contains alcohol.
+8. To serve: 170 g warm, dusted with icing sugar.
+st 0–4 °C 48 h.
+
+@@ 082487be
+## PLATE
+1. Whisk the egg whites, adding the caster sugar gradually, to stiff glossy peaks.
+2. Pipe small 1 cm kisses; dust with freshly ground black pepper; dry at 100 °C 1 h 30 min; store airtight.
+3. Hull and halve the strawberries; macerate with 30 g cordial 20 min.
+4. Whip the cream with sugar and the remaining cordial to soft peaks; keep at 0–4 °C.
+5. Chill the plates.
+6. Label meringues and cream with date and allergens (egg, milk).
+7. To serve: 80 g strawberries, 40 g elderflower cream and 6 meringue kisses on a chilled plate.
+st Meringues airtight 1 week. Cream 0–4 °C 24 h.
+
+@@ 776f7fdc
+## MONT BLANC
+1. Beat the chestnut purée with soft butter and rum until smooth.
+2. Pass through a fine sieve (no lumps block the nozzle).
+3. Fill a piping bag with a vermicelli nozzle; keep at 0–4 °C.
+4. Whip the cream with icing sugar and vanilla to soft peaks.
+5. Place 15 g meringue in each cup; pipe a 30 g Chantilly dome.
+6. Pipe 55 g chestnut cream in vermicelli strands over the dome.
+7. Label chestnut cream with date and allergens (egg, milk); contains alcohol.
+8. To serve: 1 cup (105 g) dusted with icing sugar; assemble to order.
+st Chestnut cream 0–4 °C 72 h. Assemble to order.
+
+@@ aa3832e2
+## TARTS
+1. Roll the pastry 2 mm; cut 10 discs Ø 12 cm; dock; chill 20 min.
+2. Peel, core and slice the apples 1 mm on a mandoline.
+3. Fan the slices tightly over each disc; brush with butter; dust with sugar.
+4. Bake at 200 °C 18–20 min, pressed between trays for the first 8 min, then open; glaze with the pan juices.
+## CARAMEL & ICE CREAM
+1. Cook the sugar dry to amber; deglaze with warm cream; whisk in butter and Calvados.
+2. Cool; label with date and allergens (gluten, milk, sulphites from Calvados).
+3. To serve: 1 warm tart with 20 g caramel and a 50 g scoop of ice cream.
+st Tarts best baked to order; raw assembled 0–4 °C 24 h. Caramel 0–4 °C 2 weeks.
+
+@@ 20a6a981
+## PARFAIT
+1. Infuse the toasted buckwheat in the hot cream 20 min; strain; chill to 4 °C; whip to soft peaks.
+2. Boil the honey to 118 °C; pour onto the whisking yolks; whisk until cool (pâte à bombe).
+3. Fold in the cream; fill moulds; freeze at −18 °C 12 h.
+## PEAR & CRUMB
+1. Cut the pears into wedges; roast with butter and sugar at 190 °C 15 min until caramelised; cool.
+2. Brown part of the butter; rub with flour and sugar; add the kasha; bake at 160 °C 15 min.
+3. Label components with date and allergens (gluten, egg, milk).
+4. To serve: 160 g per portion (68 g parfait, 90 g pear & crumb) on a chilled plate.
+st Components 0–4 °C 72 h; frozen elements −18 °C 2 weeks; crumb airtight with silica 5 days.
+
+@@ dcb65bc3
+## FONDANT
+1. Pipe 10 g praline discs on paper; freeze.
+2. Melt chocolate and butter at 45 °C.
+3. Whisk eggs, yolks and sugar to the ribbon; fold together with the flour.
+4. Butter the moulds and dust with cocoa; half fill; add a frozen praline disc; top up.
+5. Bake at 200 °C 8–9 min; unmould at once (molten centre).
+## MILK ICE CREAM
+1. Heat all ingredients to 85 °C (record); cool to 4 °C within 90 min; age 12 h; churn.
+2. Label with date and allergens (gluten, egg, milk, nuts).
+3. To serve: 160 g per portion (105 g fondant, 70 g milk ice cream), on a chilled plate.
+st Raw filled moulds 0–4 °C 48 h or −18 °C 2 weeks (bake from frozen 10–11 min).
+
+@@ 5e7302c6
+## GRANITA
+1. Cut the rhubarb 3 cm; bake with sugar and water covered at 150 °C 30 min.
+2. Hang through muslin 1 h (clear juice); add lemon juice and rose water.
+3. Cool below 10 °C within 90 min; freeze flat in a tray at −18 °C.
+4. Scrape every 30 min for 3 h to fine crystals.
+## VANILLA CREAM
+1. Whip the cream, crème fraîche, icing sugar and vanilla seeds to soft peaks.
+2. Freeze the glasses; label with date and allergens (milk).
+3. To serve: 80 g granita in a frozen glass over 5 g vanilla cream, 1 rose petal; serve at once.
+st Granita −18 °C 2 weeks; cream 0–4 °C 48 h.
+
+@@ 07e32c0a
+## SORBET
+1. Dissolve sugar and glucose in the warm water; cool below 10 °C.
+2. Whisk into the sheep's yoghurt with the lemon juice.
+3. Churn to −8 °C; harden at −18 °C; temper to −12 °C for quenelles.
+## GEL & MERINGUE
+1. Boil the sea buckthorn juice, sugar and agar 1 min; set at 0–4 °C; blend to a fluid gel.
+2. Whisk the whites with icing sugar to stiff peaks; pipe small dots; dry at 80 °C 2 h.
+3. Label with date and allergens (egg, milk).
+4. To serve: 70 g sorbet quenelle in a chilled bowl with gel dots, meringue and 5 g seasonal fruit; serve at once.
+st Components 0–4 °C 72 h; sorbet −18 °C 2 weeks; meringue airtight with silica 5 days.
+
+@@ e346f2dc
+## FIG LEAF ICE CREAM
+1. Toast the fig leaves lightly in a dry pan; infuse in hot milk and cream 30 min; strain.
+2. Whisk yolks and sugar; temper; cook to 82 °C, stirring (record).
+3. Cool below 10 °C within 90 min (record); age 12 h; churn to −7 °C.
+## FIGS & TUILE
+1. Halve the figs; roast with honey at 200 °C 6 min.
+2. Mix butter, icing sugar, whites, flour and honey to a tuile batter; spread thin through a stencil; bake at 170 °C 6 min.
+3. Label with date and allergens (gluten, egg, milk, nuts).
+4. To serve: 3 fig halves, 50 g ice cream, 1 tuile and toasted almonds per plate.
+st Components 0–4 °C 72 h; ice cream −18 °C 2 weeks; tuiles airtight with silica 5 days.
+
+@@ 26ee67bb
+## BALLS
+1. Brew the coffee; cool completely.
+2. Beat the soft butter with sugar, vanilla sugar and cocoa 2 min.
+3. Add the cold coffee and salt; mix in the oats.
+4. Chill 30 min at 0–4 °C.
+5. Roll 30 g balls with gloved hands.
+6. Roll in desiccated coconut; chill 1 h.
+7. Label with name, date and allergens (gluten unless GF oats, milk).
+8. Check the texture before rolling: firm enough to hold a ball; chill 10 min more if sticky.
+9. To serve: 2 balls (30 g) on a plate; serve at 4–8 °C.
+st 0–4 °C 1 week; −18 °C 2 months.
+
+@@ 2d6f1352
+## FILLING
+1. Crumb the biscuits finely.
+2. Mix with the soft butter, cocoa, icing sugar and rum to a firm paste.
+3. Roll into 24 logs, 2.5 cm wide and 8 cm long; chill 1 h.
+## COATING
+1. Tint the marzipan green; roll 2 mm between sheets.
+2. Wrap each log; trim the seam.
+3. Temper the chocolate (31 °C); dip both ends; set at room temperature.
+4. Label with name, date and allergens (gluten, milk, nuts); contains alcohol.
+5. To serve: 40 g per portion (26 g filling, 17 g coating).
+st 0–4 °C 1 week.
+
+@@ baf51ca4
+## COMPOTE
+1. Peel, core and slice the apples.
+2. Cook with sugar, water and split vanilla pod to a thick compote, 15 min.
+3. Cool below 10 °C within 90 min (record).
+## CRUMBS
+1. Crush the macaroons; toast with the breadcrumbs and sugar in the butter until golden and crisp.
+2. Cool on a tray; keep airtight.
+## TOPPING
+1. Whip the cream to soft peaks.
+2. Layer crumbs, compote, crumbs and compote in glasses; top with cream and a dot of redcurrant jelly; serve within 1 h.
+3. Label components with date and allergens (gluten, egg, milk, nuts).
+4. To serve: 170 g per portion (92 g compote, 35 g crumbs, 47 g topping).
+st Components 0–4 °C 72 h; assemble to order.
+
+@@ 15503955
+## PASTRY
+1. Rub the butter into flour, icing sugar and vanilla sugar; bind with the egg.
+2. Chill 1 h; roll into two 30 × 40 cm sheets on baking paper.
+3. Bake at 190 °C 12 min until pale gold; cool.
+## FILLING
+1. Stir the raspberry jam smooth; spread over one sheet.
+2. Place the second sheet on top.
+## ICING
+1. Mix icing sugar and water to a thick glaze; spread; scatter sprinkles.
+2. Set 1 h; cut 30 slices with a sharp knife; label with date and allergens (gluten, egg, milk).
+3. To serve: 1 slice (50 g) on a plate, with coffee; serve at room temperature.
+st Airtight, room temperature 72 h.
+
+@@ 7c3c2db1
+## CAKE
+1. Line a 24 cm tin; heat the oven to 175 °C.
+2. Melt the butter and chocolate; stir in sugar and vanilla.
+3. Stir in the eggs one at a time without whisking in air.
+4. Fold in flour, cocoa and salt.
+5. Bake 18 min: the edges set, the centre still gooey.
+6. Cool in the tin; chill at least 2 h; cut into 12.
+## TO SERVE
+1. Whip the cream to soft peaks; label cake with allergens (gluten, egg, milk; soya if in the chocolate).
+2. To serve: 1 slice (110 g) dusted with icing sugar, 25 g cream, 12 g raspberries.
+st 0–4 °C 72 h covered.
+
+@@ cb948cdf
+## SOUP
+1. Whisk the pasteurised yolks, sugar and vanilla seeds until pale.
+2. Whisk in the yoghurt, then the buttermilk, lemon juice and zest.
+3. Chill 2 h at 0–4 °C; whisk again before serving.
+## KAMMERJUNKERE
+1. Rub the butter into flour, sugar, baking powder and cardamom; bind with the egg.
+2. Roll into 2 cm logs; cut 1.5 cm; bake at 200 °C 10 min.
+3. Halve; bake again at 150 °C 15 min until dry and crisp; cool.
+4. Label soup and biscuits with date and allergens (gluten, egg, milk).
+5. To serve: 250 g koldskål in a chilled bowl: 6 kammerjunker biscuits (15 g) and 20 g strawberries on top; serve at 4–6 °C.
+st Soup 0–4 °C 48 h. Biscuits airtight 2 weeks.
+
+@@ 0232a2bd
+## DOUGH
+1. Mix the ground almonds and icing sugar.
+2. Work in the egg whites to a firm paste; rest overnight at 0–4 °C.
+3. Roll 1.5 cm ropes; place in greased kransekake ring moulds (18 sizes).
+4. Bake at 200 °C 10–12 min until pale gold; cool in the moulds.
+## ICING
+1. Beat icing sugar, pasteurised whites and lemon juice to a stiff royal icing.
+2. Pipe zigzags; stack the rings from largest to smallest; label with date and allergens (egg, nuts).
+3. To serve: 50 g kransekake (2–3 rings broken) on a plate with coffee or bubbly; serve at room temperature.
+st Airtight, room temperature 14 days; −18 °C 2 months.
+
+@@ e66efab7
+## BATTER
+1. Whisk eggs and sugar; add the melted butter, flour and cardamom.
+2. Rest 30 min.
+3. Heat the krumkake iron; bake 1 tbsp at a time 30–40 s until pale gold.
+4. Roll at once around a cone; cool; store airtight.
+## FILLING
+1. Whip the cream; fold in the cloudberry jam; keep at 0–4 °C.
+2. Fill the cones just before serving; label with date and allergens (gluten, egg, milk).
+3. To serve: 2 krumkaker (40 g), filled with 15 g cloudberry cream to order, on a plate; serve at once.
+st Empty cones airtight 14 days; filled serve within 1 h.
+
+@@ ee397de1
+## BASE & MERINGUE
+1. Cream the butter with 150 g sugar; add yolks, flour, baking powder and milk.
+2. Spread thin on a lined 30 × 40 cm tray.
+3. Whip the whites with the remaining 250 g sugar to a stiff meringue; spread over; scatter almonds and cinnamon.
+4. Bake at 175 °C 25 min; cool; halve.
+## VANILLA CREAM
+1. Beat the crème pâtissière smooth; whip the cream to soft peaks; fold together.
+2. Sandwich the halves, meringue side up; chill 2 h; label with date and allergens (gluten, egg, milk, nuts).
+3. To serve: 110 g per portion (62 g base & meringue, 50 g vanilla cream).
+st 0–4 °C 72 h covered.
+
+@@ cb228245
+## BUNS
+1. Warm the milk to 37 °C; dissolve the yeast; add sugar, cardamom, egg, flour and salt; knead 8 min; add soft butter and knead smooth.
+2. Rise 1 h; divide into 16 × 70 g; shape tight buns.
+3. Prove 40 min; egg wash; sprinkle with sugar nibs.
+4. Bake at 200 °C 12 min; cool on a rack.
+## FILLING
+1. Cut a lid from each bun; fill with 20 g marzipan (or jam).
+2. Pipe whipped cream with icing sugar; replace the lid; dust; label with date and allergens (gluten, egg, milk, nuts).
+3. To serve: 130 g per portion (78 g buns, 52 g filling).
+st Buns 24 h; filled 0–4 °C 12 h.
+
+@@ 271380eb
+## CHEESE
+1. Cut the cheese into 75 g wedges.
+2. Place in a hot pan or oven dish; pour the cream over.
+3. Bake at 200 °C 8 min until the cream bubbles and the cheese softens; core ≥ 63 °C.
+## JAM
+1. Warm the cloudberry jam gently to 50 °C.
+2. Spoon 25 g over each portion at the pass; label cheese with allergens (milk).
+3. Use an oven dish that holds the wedges in one layer so the cream covers the base.
+4. Serve within 5 min: the cheese firms as it cools.
+5. To serve: 110 g per portion (83 g cheese, 25 g jam), on a warm plate.
+st Cheese 0–4 °C per supplier date. Bake to order.
+
+@@ da4fa159
+## BASE
+1. Cream the butter and sugar; add the eggs.
+2. Add flour and baking powder; press into a lined 30 × 40 cm tray.
+## FILLING
+1. Scatter the blueberries over the base.
+2. Whisk sour cream, sugar, eggs and vanilla sugar; pour over.
+3. Bake at 200 °C 30 min until the custard is set; core ≥ 75 °C (record).
+4. Cool; cut 24; label with date and allergens (gluten, egg, milk).
+5. To serve: 1 slice (100 g) on a warm plate with 40 ml vanilla sauce; serve warm.
+st 0–4 °C 72 h.
+
+@@ 1da42444
+## GÉNOISE & FILLING
+1. Whisk eggs and sugar to the ribbon; fold in the sifted flour, potato starch and baking powder.
+2. Bake in a 24 cm tin at 175 °C 35 min; cool; cut 3 layers.
+3. Soak the gelatine; dissolve in a little warm custard; mix into half the crème pâtissière.
+4. Layer: sponge, jam, custard, sponge, set custard; dome high with whipped cream (icing sugar); top sponge; chill.
+## MARZIPAN
+1. Tint the marzipan green; roll 2 mm; drape; trim; add a pink marzipan rose; dust with icing sugar.
+2. Label with date and allergens (gluten, egg, milk, nuts).
+3. To serve: 1 slice (140 g), marzipan dome intact, on a chilled plate; serve at 4–6 °C.
+st 0–4 °C 72 h covered.
+
+@@ 49532b10
+## RICE PUDDING
+1. Simmer the rice in the water 2 min; add the milk and vanilla; cook gently 40 min, stirring.
+2. Cool below 10 °C within 90 min (record); chill completely.
+3. Blanch and chop the almonds (keep one whole).
+4. Fold in almonds, sugar and whipped cream; hide the whole almond.
+## CHERRY SAUCE
+1. Thicken the syrup with the starch slaked in water; boil 1 min; add the cherries; serve warm (60 °C).
+2. Label with date and allergens (milk, nuts).
+3. To serve: 180 g risalamande in a bowl: 40 g warm cherry sauce over; serve the pudding at 4–6 °C.
+st 0–4 °C 72 h covered.
+
+@@ 01b0cd8b
+## RØDGRØD
+1. Simmer the strawberries, raspberries, cherries, jelly, water and sugar 5 min.
+2. Mix the potato flour with a little cold water.
+3. Off the boil, stir in the slurry; bring just to a bubble; do not boil.
+4. Pour 180 g into bowls; sprinkle with sugar to stop a skin.
+5. Cool below 10 °C within 90 min (record); chill.
+## TO SERVE
+1. Chill the cream; label with date and allergens (milk).
+2. To serve: 180 g rødgrød in a deep plate: 30 ml cold cream poured over; serve at 4–8 °C.
+st 0–4 °C 72 h covered.
+
+@@ 4178f3cd
+## PORRIDGE
+1. Simmer the sour cream 5 min.
+2. Whisk in half the flour; cook until the butterfat separates; skim and keep the fat warm.
+3. Add the remaining flour; whisk in the hot milk; simmer 10 min to a thick porridge; season.
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (record).
+## SERVICE
+1. Melt the butter; label porridge with date and allergens (gluten, milk).
+2. To serve: 200 g per portion with the skimmed butterfat, melted butter and cinnamon sugar; cured meats on the side.
+st 0–4 °C 48 h; reheat ≥ 75 °C.
+
+@@ 8c73f659
+## BUNS
+1. Make a soft dough with flour, warm milk, butter, sugar, yeast, cardamom, egg and salt; knead 8 min.
+2. Prove 1 h; divide 12 × 75 g; prove 40 min.
+3. Egg-wash; bake at 220 °C 10 min; cool.
+## FILLING
+1. Cut a lid; scoop out the crumb; mix with almond paste and milk; refill.
+2. Pipe whipped cream tall; replace the lid; dust with icing sugar.
+3. Label with date and allergens (gluten, egg, milk, nuts).
+4. To serve: 140 g per portion (79 g buns, 69 g filling).
+st Buns airtight 24 h; fill to order, serve within 2 h.
