@@ -17,7 +17,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, webUrl, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { fmtG, shelf } from "../core/util";
+  import { fmtG, por, shelf } from "../core/util";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
@@ -88,12 +88,13 @@
   }
   function text() {
     if (!r || !d) return "";
-    let t = `${r.name}\n${p} portions${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
+    let t = `${r.name}\n${por(p)}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
     d.c.forEach((c) => { t += `\n${c[0] ? c[0].toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${x[0]} — ${typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}\n`)); if (c[3].length) t += "\n" + c[3].map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
     if (note) t += `\nNotes: ${note}`;
     if (d.st) t += `\nStorage: ${d.st}`; if (r.algs.length) t += `\nAllergens: ${r.algs.map((a) => ALG[a]).join(", ")}`;
     return t + "\n\nTech card in Toquebook: " + webUrl(r);
   }
+  const nv = (v: number, i: number) => (typeof v === "number" ? (i === 3 ? Math.round(v) : Math.round(v * 10) / 10) : v);
   const tick = (s: Set<string>, k: string) => { haptic(8); const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
@@ -103,13 +104,13 @@
 <article class="page sheet">
   <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />Back</a>
   <header class="hd">
-    <div class="art"><Dish kind={r.ty[1]} size={176} /></div>
+    <div class="art"><Dish kind={r.ty[1]} size={72} /></div>
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
   </header>
   <dl class="pass">
-    <div><dt>Batch</dt><dd>{r.N}<small> portions</small></dd></div>
+    <div><dt>Batch</dt><dd>{r.N}<small> {r.N === 1 ? "portion" : "portions"}</small></dd></div>
     <div><dt>Portion</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
     {#if r.kcal}<div><dt>Energy</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
     {#if cost && cost.n}<div><dt>Cost</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> / port.</small></dd></div>{/if}
@@ -165,11 +166,11 @@
   {:else}
     <div class="body">
       <section><h2>Ingredients</h2>
-        {#each d.c as c, ci}<div class="comp">
+        {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
           {#if d.c.length > 1 || c[0]}<h3>{c[0]}</h3>{/if}
           {#if c[1]?.length}<p class="note">{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
           <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}</b></button></li>{/each}</ul>
-        </div>{/each}
+        </div>{/if}{/each}
         <p class="note">Tap an ingredient or a step to tick it off. Tap a time to start a timer.</p>
       </section>
       <section><h2>Method</h2>
@@ -192,7 +193,7 @@
       <div><h4>Storage</h4><p>{d.st || "Not stated."}</p></div>
       <div><h4>Allergens</h4>{#if r.algs.length}<div class="alist">{#each r.algs as a}<span><i>{a}</i>{ALG[a]}</span>{/each}</div>{#if d.al}<p class="note">{d.al}</p>{/if}{:else}<p>No allergens from the list of 14.</p>{/if}</div>
       {#if d.nu?.p}<div><h4>Nutrition</h4><table class="nut"><thead><tr><th><span class="sr">Per</span></th><th>Protein</th><th>Fat</th><th>Carbs</th><th>kcal</th></tr></thead><tbody>
-        <tr><td>Portion</td>{#each d.nu.p as v}<td>{v}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v}<td>{v}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
+        <tr><td>Portion</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
     <p class="disc">{r.mine ? "Your own recipe, saved on this device. " : ""}Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates. </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
   {/if}
@@ -212,10 +213,9 @@
   .notes textarea { width: 100%; }
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .hd { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 8px 0 4px; max-width: 680px; margin: 0 auto; }
-  .art { width: 100%; max-width: 680px; height: 236px; display: grid; place-items: center; border-radius: 28px; margin-bottom: 14px; position: relative; overflow: hidden;
-    background: radial-gradient(60% 70% at 50% 60%, var(--surface) 0%, transparent 70%), linear-gradient(160deg, var(--sunk), var(--bg)); box-shadow: inset 0 0 0 1px var(--hair); }
-  .art::after { content: ""; position: absolute; left: 50%; bottom: 26px; width: 150px; height: 18px; margin-left: -75px; border-radius: 50%; background: rgba(0, 0, 0, .1); filter: blur(8px); }
-  .art :global(.dish) { position: relative; z-index: 1; box-shadow: var(--sh-3); animation: rise .5s var(--spring) both; }
+  /* no photo of the real dish: a small mark of the dish type, the name carries the header */
+  .art { display: grid; place-items: center; margin: 6px 0 2px; }
+  .art :global(.dish) { box-shadow: var(--sh-2); animation: rise .5s var(--spring) both; }
   @keyframes rise { from { transform: translateY(10px) scale(.94); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art :global(.dish) { animation: none; } }
   .hd .eyebrow a { color: inherit; }
@@ -245,11 +245,10 @@
   .bench .eyebrow { margin-bottom: 12px; }
   .strip { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 10px; }
   .strip::-webkit-scrollbar { display: none; }
-  .strip { padding: 14px; margin: 0 calc(-1 * var(--gap)); gap: 8px; background: #1C2026; border-radius: 0; }
-  @media (min-width: 600px) { .strip { margin: 0; border-radius: var(--r); } }
-  .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); border-radius: 999px; color: #F4F5F7; font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
-  .strip > * :global(svg) { color: #FF8A4C; }
-  @media (hover: hover) { .strip > *:hover { background: rgba(255, 255, 255, .13); } }
+  .strip { gap: 8px; }
+  .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); border-radius: 999px; color: var(--ink); font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
+  .strip > * :global(svg) { color: var(--accent); }
+  @media (hover: hover) { .strip > *:hover { background: var(--sunk); } }
   .strip > *:active { transform: scale(.95); }
   .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; margin: 18px 0 22px; border-radius: 22px;
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--sh-2); }
@@ -292,8 +291,7 @@
   .pad { padding: 20px 0; }
   /* phones: the dish picture and the numbers take a third of the screen, not all of it; ingredients come sooner */
   @media (max-width: 600px) {
-    .art { height: 108px; border-radius: 22px; margin-bottom: 4px; } .art::after { display: none; }
-    .art :global(.dish) { transform: scale(.5); animation: none; }
+    .art { margin: 0; } .art :global(.dish) { width: 52px !important; height: 52px !important; animation: none; }
     .pass { margin-top: 14px; } .pass div { padding: 10px 8px; } dd { font-size: 22px; }
     .acts { margin-top: 14px; }
     .bench { margin-top: 18px; } .bench .eyebrow { display: none; }

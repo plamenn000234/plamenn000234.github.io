@@ -7,11 +7,14 @@ export function splitName(n: string): [string, string] {
   const i = n.indexOf(" · ");
   return i < 0 ? [n, ""] : [n.slice(0, i), n.slice(i + 3)];
 }
+/** "1 portion", "10 portions". */
+export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
+/** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */
 export function fmtG(g: number) {
   if (!isFinite(g) || g <= 0) return "–";
   if (g >= 1000) return (Math.round(g / 10) / 100).toLocaleString("en") + " kg";
-  if (g >= 100) return Math.round(g) + " g";
-  if (g >= 10) return Math.round(g * 2) / 2 + " g";
+  if (g >= 500) return Math.round(g / 5) * 5 + " g";
+  if (g >= 10) return Math.round(g) + " g";
   return Math.round(g * 10) / 10 + " g";
 }
 export function roundQty(q: number, u: string) {
@@ -62,19 +65,52 @@ export function timeParts(s: string): Array<{ t: string; sec?: number }> {
   if (last < s.length) out.push({ t: s.slice(last) });
   return out;
 }
-/** Shelf life from a storage note: temperature and duration. */
+/** Shelf life from a storage note: the chilled (or ambient, then frozen) storage temperature and how long it keeps.
+ *  Cooling targets ("63 °C to 10 °C within 2 h"), hot holding and reheating are not shelf life, so they are skipped. */
 export function shelf(st: unknown) {
   const s = String(st || "");
   const r: { temp: string; ms: number | null; txt: string } = { temp: "", ms: null, txt: "" };
-  const t = s.match(/(−|-)?\d+\s*[–-]\s*\d+\s*°\s*C|[−-]\s*18\s*°\s*C|\d+\s*°\s*C/);
-  if (t) r.temp = t[0].replace(/\s+/g, " ");
-  if (/same day|day of/i.test(s) && !/\d+\s*(h|days?)\b/i.test(s)) { r.ms = 0; r.txt = "same day"; }
-  const d = s.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*(h|hrs?|hours?|days?|d|weeks?|wk|months?)\b/i);
-  if (d) {
-    const n = +d[1], u = d[2].toLowerCase(), H = 36e5;
-    r.ms = u[0] === "h" ? n * H : u[0] === "d" ? n * 24 * H : u[0] === "w" ? n * 7 * 24 * H : n * 30 * 24 * H;
-    r.txt = d[0];
+  const H = 36e5;
+  const DUR = /(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*\d+)?\s*(h|hrs?|hours?|days?|d|weeks?|wk|months?)\b/gi;
+  const TEMP = /(?:[≤<]\s*)?[−-]?\d+(?:\s*[–-]\s*[−-]?\d+)?\s*°\s*C/g;
+  const ms = (n: number, u: string) => { u = u.toLowerCase(); return u[0] === "h" ? n * H : u[0] === "d" ? n * 24 * H : u[0] === "w" ? n * 7 * 24 * H : n * 30 * 24 * H; };
+  const val = (t: string) => { const m = t.replace(/−/g, "-").match(/-?\d+/g) || []; return m.map(Number); };
+  // a duration that is a deadline for an action, not storage time
+  const isDeadline = (pre: string) => /(within|in|max\.?|for|up to|≤|after)\s*$/i.test(pre) &&
+    /(cool\w*|chill\w*|blast\w*|reheat\w*|serv\w*|plated|platter|station|garnish\w*|finish\w*|hot|≥\s*6\d\s*°\s*C|bake\w*|fry\w*|mincing|opening|room temp\w*|thaw\w*)[^.;]{0,30}$/i.test(pre);
+  const clauses = s.split(/(?<=[.;])\s+|\s*;\s*/);
+  type Hit = { kind: number; temp: string; n: number; u: string; txt: string };
+  const hits: Hit[] = [];
+  let carry = "";  // "Hold 0–5 °C; use within 48 h": the temperature of the clause before
+  for (const c of clauses) {
+    if (/\b(reheat|refresh|re-?crisp|regenerat)/i.test(c) && !/\d\s*(h|days?)\b[^.]*°\s*C|°\s*C[^.]*\d\s*(h|days?)\b/i.test(c.replace(/reheat[^,;.]*/gi, ""))) continue;
+    const temps = [...c.matchAll(TEMP)];
+    const durs = [...c.matchAll(DUR)].filter((d) => !isDeadline(c.slice(0, d.index!)));
+    const cold = temps.find((t) => { const v = val(t[0]); return Math.max(...v) <= 8 && Math.min(...v) >= -3; });
+    if (!durs.length) { carry = cold ? cold[0] : ""; continue; }
+    if (!temps.length && carry && !/room|ambient|frozen|freez/i.test(c)) temps.push(Object.assign([carry], { index: -1 }) as unknown as RegExpExecArray);
+    carry = "";
+    // pick the storage temperature of this clause: chilled first, then frozen, ignore hot ones
+    let best: { t: string; kind: number; at: number } | null = null;
+    for (const t of temps) {
+      const v = val(t[0]); const hi = Math.max(...v), lo = Math.min(...v);
+      const kind = hi <= 8 && lo >= -3 ? 0 : lo <= -15 ? 2 : hi >= 50 ? 9 : 1;
+      if (kind === 9) continue;
+      if (!best || kind < best.kind) best = { t: t[0], kind, at: t.index! };
+    }
+    const hot = /hot|≥\s*6\d\s*°|63\s*°/i.test(c) && (!best || best.kind > 1);
+    if (hot) continue;
+    let kind = best ? best.kind : /ambient|dry store|room temp|cool,? dry|airtight|cupboard/i.test(c) ? 1 : /frozen|freez/i.test(c) ? 2 : 1;
+    if (!best && /frozen|freez/i.test(c)) kind = 2;
+    // the duration nearest after the temperature, else the first in the clause
+    const d = (best && durs.find((x) => x.index! > best!.at)) || durs[0];
+    hits.push({ kind, temp: best ? best.t : "", n: parseFloat(d[1].replace(",", ".")), u: d[2], txt: d[0] });
   }
+  hits.sort((a, b) => a.kind - b.kind);
+  const h = hits[0];
+  if (h) { r.temp = h.temp.replace(/\s+/g, " "); r.ms = ms(h.n, h.u); r.txt = h.txt; return r; }
+  if (/same day|day of|serve (at once|immediately|fresh)|to order|do not store|best fresh|fresh|à la minute|hot hold|hold hot|≥\s*6\d\s*°/i.test(s)) { r.ms = 0; r.txt = "same day"; }
+  const t = s.match(TEMP); if (t && Math.max(...val(t[0])) < 50) r.temp = t[0].replace(/\s+/g, " ");
   return r;
 }
 

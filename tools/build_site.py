@@ -32,8 +32,16 @@ e = lambda s: html.escape(str(s), quote=True)
 V = {}  # content hashes of s.css, s.js and fuego/f.js: ?v= in the links, so a phone never mixes a new page with an old cached file
 
 
-def slug(s):
+TRANSLIT = str.maketrans({"œ": "oe", "Œ": "Oe", "æ": "ae", "Æ": "Ae", "ø": "o", "Ø": "O", "ß": "ss", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "þ": "th", "ð": "d", "ı": "i"})
+
+
+def old_slug(s):  # before 04.12.2026 letters like œ, æ, ß were dropped (/r/buf-bourguignon/): kept for the 301s
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:70] or "recipe"
+
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", s.translate(TRANSLIT)).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:70] or "recipe"
 
 
@@ -58,6 +66,12 @@ def total_secs(steps):  # the times written in the method (same pattern as the a
     return int(tot)
 
 
+def nv(v, i):  # nutrition cell: grams with one decimal, kcal whole
+    try: v = float(v)
+    except (TypeError, ValueError): return e(v)
+    return f"{round(v)}" if i == 3 else f"{round(v, 1):g}"
+
+
 def iso_dur(sec):
     h, m = divmod(round(sec / 60), 60)
     return "PT" + (f"{h}H" if h else "") + (f"{m}M" if m or not h else "")
@@ -66,8 +80,8 @@ def iso_dur(sec):
 def fmt_g(g):
     if not g or g <= 0: return "–"
     if g >= 1000: return f"{round(g / 10) / 100:,g} kg"
-    if g >= 100: return f"{round(g)} g"
-    if g >= 10: return f"{round(g * 2) / 2:g} g"
+    if g >= 500: return f"{round(g / 5) * 5} g"
+    if g >= 10: return f"{round(g)} g"
     return f"{round(g * 10) / 10:g} g"
 
 
@@ -107,6 +121,8 @@ h2{font-size:22px;margin:32px 0 12px}h3{font-size:17px;margin:20px 0 8px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}.stats b{display:block;font:700 30px var(--num);letter-spacing:-.04em}
 .shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,240px);gap:14px;overflow-x:auto;padding:4px 0 12px}.shots img{width:100%;border-radius:20px;border:1px solid var(--line)}
 .coll{display:flex;align-items:center;gap:12px;color:var(--ink)}.coll img{width:44px;height:44px}.coll small{display:block;color:var(--muted)}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin:8px 0 4px;scrollbar-width:none}.jump a{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--ink);background:var(--surface);font-size:14px;white-space:nowrap}.jump small{color:var(--muted)}
+.cf{width:100%;box-sizing:border-box;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin-top:16px}.grp{scroll-margin-top:72px}.grp h2{font-size:20px}
 ul.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.list a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}ul.list small{color:var(--muted);display:block}
 .crumb{font-size:14px;color:var(--muted);margin-top:18px}.crumb a{color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}.chip.a{background:var(--accs);border-color:transparent;color:var(--acc);font-weight:600}
@@ -117,6 +133,8 @@ ol.steps{padding-left:22px;margin:0}ol.steps li{margin:0 0 10px}
 table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.nut td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}table.nut th:first-child,table.nut td:first-child{text-align:left}
 .cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px;margin:28px 0;position:relative}.cta .ctaf{position:absolute;right:14px;top:-34px;width:60px;height:auto;pointer-events:none}.cta.fz{padding-right:88px}@media(min-width:700px){.cta .ctaf{width:84px;top:-46px;right:22px}.cta.fz{padding-right:120px}}.cta h2{margin:0 0 6px}.cta p{margin:0;color:inherit;opacity:.8}.cta .btn{border-color:transparent}
 .lng{display:flex;gap:6px;margin-left:6px}.lng a{color:var(--muted);font-size:13px}.lng a[aria-current]{color:var(--ink)}
+.how{list-style:none;counter-reset:h;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.how li{counter-increment:h;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.how li::before{content:counter(h);font:700 13px ui-monospace,monospace;color:var(--accent,#C2410C);display:block;margin-bottom:6px}.how b{display:block;margin-bottom:4px}.how span{color:var(--muted)}
+.sam{margin-top:20px}.std{padding-left:20px}.std li{margin:6px 0}.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 0;color:var(--muted)}
 .pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--muted)}footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 16px}
 nav.m a{white-space:nowrap}
@@ -153,30 +171,31 @@ nav.m a{white-space:nowrap}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}
 """
 
-SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n;function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=100)return Math.round(g)+' g';return Math.round(g*2)/2+' g'}
+SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n;function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
-(function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n;function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=100)return Math.round(g)+' g';if(g>=10)return Math.round(g*2)/2+' g';return Math.round(g*10)/10+' g'}
-function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();"""
+(function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n;function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
+function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();
+(function(){var i=document.getElementById('cf');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();"""
 
 
 L = {  # interface words of the site in its three languages; tech cards themselves are in English
-    "en": dict(cards="Tech cards", tools="Tools", serv="Chef services", priv="Privacy", terms="Terms", open="Open the free web app", play="Get it on Google Play", soon="Android app: public in December",
+    "en": dict(cards="Tech cards", tools="Tools", serv="Chef services", priv="Privacy", terms="Terms", open="Open the free web app", play="Get it on Google Play", soon="Android app: coming to Google Play",
                foot="Free recipe and kitchen app for professional chefs. No ads, works offline. Allergen and nutrition data are derived from ingredients and are estimates; always check product labels."),
-    "es": dict(cards="Fichas técnicas", tools="Herramientas", serv="Servicios de chef", priv="Privacidad", terms="Términos", open="Abrir la app web gratis", play="Disponible en Google Play", soon="App Android: pública en diciembre",
+    "es": dict(cards="Fichas técnicas", tools="Herramientas", serv="Servicios de chef", priv="Privacidad", terms="Términos", open="Abrir la app web gratis", play="Disponible en Google Play", soon="App Android: pronto en Google Play",
                foot="App gratuita de recetas y cocina para chefs profesionales. Sin anuncios, funciona sin conexión. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones; revisa siempre las etiquetas."),
-    "de": dict(cards="Rezepturen", tools="Werkzeuge", serv="Koch-Service", priv="Datenschutz", terms="Nutzungsbedingungen", open="Kostenlose Web-App öffnen", play="Jetzt bei Google Play", soon="Android-App: öffentlich ab Dezember",
+    "de": dict(cards="Rezepturen", tools="Werkzeuge", serv="Koch-Service", priv="Datenschutz", terms="Nutzungsbedingungen", open="Kostenlose Web-App öffnen", play="Jetzt bei Google Play", soon="Android-App: bald bei Google Play",
                foot="Kostenlose Rezept- und Küchen-App für Profiköche. Ohne Werbung, funktioniert offline. Allergen- und Nährwertangaben werden aus den Zutaten berechnet und sind Schätzwerte; bitte immer die Produktetiketten prüfen."),
 }
 PFX = {"en": "", "es": "/es", "de": "/de"}
 RW = {  # tech card page words
-    "en": dict(tc="Tech cards", portions="portions", per_portion="per portion", ing="Ingredients", method="Method", storage="Storage and service", allergens="Allergens", none="none of the 14 declared allergens.",
+    "en": dict(tc="Tech cards", portions="portions", batch="1 batch", per_portion="per portion", ing="Ingredients", method="Method", storage="Storage and service", allergens="Allergens", none="none of the 14 declared allergens.",
                nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
                scale="All grams follow. In the app: order lists, cost, cook mode with timers.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
                cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
                title="{t} — tech card for {N} portions | Toquebook", desc="{t}: professional tech card for {N} portions{g}. Grams, method, allergens{a}{k}.",
                c_title="{f}: {n} professional tech cards | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
                c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
-    "es": dict(tc="Fichas técnicas", portions="raciones", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
+    "es": dict(tc="Fichas técnicas", portions="raciones", batch="1 tanda", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
                nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
                scale="Todos los gramos se ajustan. En la app: listas de pedido, escandallo, modo cocina con temporizadores.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
                cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
@@ -254,19 +273,28 @@ SERV = {
                pk=[("Tech cards for your menu", "from €15 per dish", ["Grams, batch yield and portion weight", "Method, storage and service temperatures", "14 allergens, nutrition, food cost", "PDF and in the Toquebook app for your team"], "A menu of 40 dishes: about €600–1,200."),
                    ("New menu", "from €1,500", ["Concept, dishes and testing", "Food cost and selling prices", "Tech cards and plating standards", "Training the brigade"], ""),
                    ("Kitchen launch or audit", "from €150 per day", ["HACCP logs and standards", "Prep lists, ordering, par levels", "Onboarding plan for new cooks", "Hotel, banquet and buffet operations"], "")],
-               cta_h="Tell me about your kitchen", cta_p="What you cook, how many covers, what you need. I reply within two days.", btn="Write to me", note="Prices are a guide and depend on the scope. Work is done remotely or on site."),
+               cta_h="Tell me about your kitchen", cta_p="What you cook, how many covers, what you need. I reply within two days.", btn="Write to me", note="Prices are a guide and depend on the scope. Work is done remotely or on site.",
+               how_h="How it works", how=[("Brief", "You send the menu, covers, equipment and photos of how you plate today."), ("Draft", "Tech cards in grams with yields, method, storage, allergens and food cost, within 5–10 days for 40 dishes."), ("Kitchen test", "Your team cooks from the cards; I adjust grams, timings and plating from your notes."), ("Handover", "Final PDFs and the cards in the Toquebook app, ready to scale for any number of guests.")],
+               sam_h="See a real tech card", sam_p="Every card you get looks like the ones in the app: open one and scale it, or download a PDF sample.", sam_a="Open a tech card", sam_pdf="Download a PDF sample",
+               faq_h="Questions", faq=[("Do you copy recipes?", "No. The cards are written for your kitchen and your equipment; texts are original."), ("Who owns the tech cards?", "You do. The cards and PDFs are yours to use and change."), ("Which languages?", "English, Spanish or German for the cards; we talk in English."), ("Do I have to use the app?", "No. You always get the PDFs; the app is a free extra for the team.")]),
     "es": dict(title="Servicios de chef: fichas técnicas, desarrollo de cartas, apertura de cocinas | Toquebook", desc="Un chef en activo convierte tu carta en fichas técnicas profesionales con escandallo, alérgenos y nutrición, desarrolla cartas nuevas y pone en marcha cocinas.",
                lead="Soy chef en activo y autor de Toquebook. Convierto cartas en fichas técnicas profesionales, desarrollo cartas nuevas y pongo en marcha cocinas. Tu equipo recibe las fichas en la app, listas para escalar y cocinar.",
                pk=[("Fichas técnicas de tu carta", "desde 15 € por plato", ["Gramos, rendimiento y peso por ración", "Elaboración, conservación y temperaturas de servicio", "14 alérgenos, nutrición, escandallo", "PDF y en la app Toquebook para tu equipo"], "Una carta de 40 platos: unos 600–1.200 €."),
                    ("Carta nueva", "desde 1.500 €", ["Concepto, platos y pruebas", "Escandallo y precios de venta", "Fichas técnicas y estándares de emplatado", "Formación de la brigada"], ""),
                    ("Apertura o auditoría de cocina", "desde 150 € por día", ["Registros APPCC y estándares", "Listas de producción, pedidos, stock mínimo", "Plan de incorporación para cocineros nuevos", "Hotel, banquetes y bufé"], "")],
-               cta_h="Cuéntame sobre tu cocina", cta_p="Qué cocinas, cuántos cubiertos, qué necesitas. Respondo en dos días.", btn="Escríbeme", note="Los precios son orientativos y dependen del alcance. Trabajo en remoto o en tu cocina."),
+               cta_h="Cuéntame sobre tu cocina", cta_p="Qué cocinas, cuántos cubiertos, qué necesitas. Respondo en dos días.", btn="Escríbeme", note="Los precios son orientativos y dependen del alcance. Trabajo en remoto o en tu cocina.",
+               how_h="Cómo trabajo", how=[("Briefing", "Me envías la carta, los cubiertos, el equipamiento y fotos de cómo emplatas hoy."), ("Borrador", "Fichas técnicas en gramos con rendimientos, elaboración, conservación, alérgenos y escandallo, en 5–10 días para 40 platos."), ("Prueba en cocina", "Tu equipo cocina con las fichas; ajusto gramos, tiempos y emplatado según vuestras notas."), ("Entrega", "PDF finales y las fichas en la app Toquebook, listas para escalar a cualquier número de comensales.")],
+               sam_h="Mira una ficha técnica real", sam_p="Cada ficha que recibes es como las de la app: abre una y escálala, o descarga un PDF de muestra.", sam_a="Abrir una ficha técnica", sam_pdf="Descargar PDF de muestra",
+               faq_h="Preguntas", faq=[("¿Copias recetas?", "No. Las fichas se escriben para tu cocina y tu equipamiento; los textos son originales."), ("¿De quién son las fichas?", "Tuyas. Las fichas y los PDF son tuyos para usar y cambiar."), ("¿En qué idiomas?", "Fichas en inglés, español o alemán; hablamos en inglés o español."), ("¿Tengo que usar la app?", "No. Siempre recibes los PDF; la app es un extra gratuito para el equipo.")]),
     "de": dict(title="Koch-Service: Rezepturen, Menüentwicklung, Küchenaufbau | Toquebook", desc="Ein aktiver Küchenchef macht aus deiner Karte professionelle Rezepturen mit Wareneinsatz, Allergenen und Nährwerten, entwickelt neue Menüs und baut Küchen auf.",
                lead="Ich bin aktiver Küchenchef und Autor von Toquebook. Ich mache aus Speisekarten professionelle Rezepturen, entwickle neue Menüs und baue Küchen auf. Dein Team bekommt die Rezepturen in der App, bereit zum Skalieren und Kochen.",
                pk=[("Rezepturen für deine Karte", "ab 15 € pro Gericht", ["Gramm, Ausbeute und Portionsgewicht", "Zubereitung, Lagerung und Ausgabetemperaturen", "14 Allergene, Nährwerte, Wareneinsatz", "PDF und in der Toquebook-App für dein Team"], "Eine Karte mit 40 Gerichten: etwa 600–1.200 €."),
                    ("Neues Menü", "ab 1.500 €", ["Konzept, Gerichte und Probekochen", "Wareneinsatz und Verkaufspreise", "Rezepturen und Anrichtestandards", "Schulung der Brigade"], ""),
                    ("Küchenaufbau oder Audit", "ab 150 € pro Tag", ["HACCP-Protokolle und Standards", "Mise-en-place-Listen, Bestellung, Mindestbestände", "Einarbeitungsplan für neue Köche", "Hotel, Bankett und Buffet"], "")],
-               cta_h="Erzähl mir von deiner Küche", cta_p="Was du kochst, wie viele Gedecke, was du brauchst. Ich antworte innerhalb von zwei Tagen.", btn="Schreib mir", note="Die Preise sind Richtwerte und hängen vom Umfang ab. Arbeit remote oder vor Ort."),
+               cta_h="Erzähl mir von deiner Küche", cta_p="Was du kochst, wie viele Gedecke, was du brauchst. Ich antworte innerhalb von zwei Tagen.", btn="Schreib mir", note="Die Preise sind Richtwerte und hängen vom Umfang ab. Arbeit remote oder vor Ort.",
+               how_h="So arbeite ich", how=[("Briefing", "Du schickst Karte, Gedeckzahl, Ausstattung und Fotos, wie ihr heute anrichtet."), ("Entwurf", "Rezepturen in Gramm mit Ausbeute, Zubereitung, Lagerung, Allergenen und Wareneinsatz, in 5–10 Tagen für 40 Gerichte."), ("Probekochen", "Dein Team kocht nach den Rezepturen; ich passe Gramm, Zeiten und Anrichten nach euren Notizen an."), ("Übergabe", "Fertige PDFs und die Rezepturen in der Toquebook-App, skalierbar für jede Gästezahl.")],
+               sam_h="Sieh dir eine echte Rezeptur an", sam_p="Jede Rezeptur sieht aus wie die in der App: öffne eine und skaliere sie oder lade ein PDF-Beispiel.", sam_a="Rezeptur öffnen", sam_pdf="PDF-Beispiel laden",
+               faq_h="Fragen", faq=[("Kopierst du Rezepte?", "Nein. Die Rezepturen werden für deine Küche und Ausstattung geschrieben; die Texte sind eigene."), ("Wem gehören die Rezepturen?", "Dir. Rezepturen und PDFs gehören dir zum Nutzen und Ändern."), ("Welche Sprachen?", "Rezepturen auf Englisch, Spanisch oder Deutsch; wir sprechen Englisch."), ("Muss ich die App nutzen?", "Nein. Du bekommst immer die PDFs; die App ist ein kostenloses Extra fürs Team.")]),
 }
 
 
@@ -277,21 +305,24 @@ ABOUT = {  # text only; testimonials will come later from app reviews
                   "I built Toquebook to fix that for my own shifts first: tech cards in grams that scale to any number of guests, an order list for the supplier, allergens on every card, HACCP logs and short lessons for new cooks.",
                   "Every tech card is written in the format I use at work: batch yield and portion weight, method with temperatures and times, storage, the 14 allergens and nutrition. The texts are our own, not copied from books or websites.",
                   "The app is free for cooks, without ads, and works offline. If your kitchen needs tech cards for its own menu, a new menu or help with a kitchen launch, see the chef services page or write to me."],
-               btn="Write to me"),
+               btn="Write to me", std_h="How every tech card is made",
+               std=["Batch for a real kitchen: usually 10 portions or more, everything in grams, with a yield line for each component", "Method with temperatures, times and core temperatures; cooling, storage and reheating rules", "The 14 EU allergens with their source, vegetarian and vegan marks, nutrition per portion and per 100 g", "Written from kitchen practice, then checked by a script on every update: missing steps, impossible nutrition, allergen gaps"]),
     "es": dict(title="Sobre el autor | Toquebook", desc="Toquebook lo hace un chef en activo de cocinas de hotel, banquetes y restaurante: fichas técnicas y herramientas que usa en sus propios turnos.",
                p=["Soy chef en activo. La mayor parte de mis años la he pasado en cocinas de hotel: banquetes para cientos de comensales, bufés de desayuno y cena, servicio a la carta y noches temáticas.",
                   "En todas las cocinas vi el mismo problema. Las recetas vivían en libretas, en viejos archivos de Excel y en la cabeza de dos o tres personas. Cuando un banquete pasaba de 80 a 140 comensales, alguien lo recalculaba todo a mano y el pedido al proveedor se hacía a ojo.",
                   "Creé Toquebook para resolverlo, primero en mis propios turnos: fichas técnicas en gramos que se escalan a cualquier número de comensales, una lista de pedido para el proveedor, alérgenos en cada ficha, registros APPCC y lecciones cortas para cocineros nuevos.",
                   "Cada ficha técnica sigue el formato que uso en el trabajo: rendimiento y peso por ración, elaboración con temperaturas y tiempos, conservación, los 14 alérgenos y la información nutricional. Los textos son nuestros, no copiados de libros ni de webs.",
                   "La app es gratuita para cocineros, sin anuncios, y funciona sin conexión. Si tu cocina necesita fichas técnicas de su propia carta, una carta nueva o ayuda para poner en marcha una cocina, mira la página de servicios de chef o escríbeme."],
-               btn="Escríbeme"),
+               btn="Escríbeme", std_h="Cómo se hace cada ficha técnica",
+               std=["Tanda para una cocina real: normalmente 10 raciones o más, todo en gramos, con rendimiento de cada componente", "Elaboración con temperaturas, tiempos y temperaturas en el centro; reglas de enfriado, conservación y regeneración", "Los 14 alérgenos de la UE con su origen, marcas vegetariano y vegano, nutrición por ración y por 100 g", "Escrita desde la práctica de cocina y revisada por un script en cada actualización: pasos que faltan, nutrición imposible, alérgenos"]),
     "de": dict(title="Über den Autor | Toquebook", desc="Toquebook stammt von einem aktiven Küchenchef aus Hotel-, Bankett- und Restaurantküchen: Rezepturen und Werkzeuge, die er in seinen eigenen Schichten nutzt.",
                p=["Ich bin aktiver Koch. Die meisten Jahre habe ich in Hotelküchen gearbeitet: Bankette für Hunderte Gäste, Frühstücks- und Abendbuffets, À-la-carte-Service und Themenabende.",
                   "In jeder Küche sah ich dasselbe Problem. Rezepte lagen in Notizbüchern, alten Excel-Dateien und in den Köpfen von zwei oder drei Leuten. Wenn ein Bankett von 80 auf 140 Gäste wuchs, rechnete jemand alles von Hand um, und die Bestellung beim Lieferanten war geschätzt.",
                   "Ich habe Toquebook gebaut, um das zuerst in meinen eigenen Schichten zu lösen: Rezepturen in Gramm, die sich auf jede Gästezahl skalieren lassen, eine Bestellliste für den Lieferanten, Allergene auf jeder Rezeptur, HACCP-Protokolle und kurze Lektionen für neue Köche.",
                   "Jede Rezeptur folgt dem Format, das ich in der Küche nutze: Ausbeute und Portionsgewicht, Zubereitung mit Temperaturen und Zeiten, Lagerung, die 14 Allergene und Nährwerte. Die Texte sind unsere eigenen, nicht aus Büchern oder Websites kopiert.",
                   "Die App ist für Köche kostenlos, ohne Werbung, und funktioniert offline. Wenn deine Küche Rezepturen für die eigene Karte, ein neues Menü oder Hilfe beim Küchenaufbau braucht, sieh dir den Koch-Service an oder schreib mir."],
-               btn="Schreib mir"),
+               btn="Schreib mir", std_h="So entsteht jede Rezeptur",
+               std=["Charge für eine echte Küche: meist ab 10 Portionen, alles in Gramm, mit Ausbeute für jede Komponente", "Zubereitung mit Temperaturen, Zeiten und Kerntemperaturen; Regeln für Abkühlen, Lagern und Regenerieren", "Die 14 EU-Allergene mit Quelle, vegetarisch und vegan markiert, Nährwerte pro Portion und pro 100 g", "Aus der Küchenpraxis geschrieben und bei jedem Update per Skript geprüft: fehlende Schritte, unmögliche Nährwerte, Allergenlücken"]),
 }
 
 
@@ -310,19 +341,20 @@ def main():
     os.makedirs(os.path.join(OUT, "img", "dish"))
     for f in os.listdir(os.path.join(ROOT, "img/dish")): shutil.copy(os.path.join(ROOT, "img/dish", f), os.path.join(OUT, "img/dish", f))
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
+    shutil.copy(os.path.join(ROOT, "tools/site-data/toquebook-tech-card-sample.pdf"), os.path.join(OUT, "img/toquebook-tech-card-sample.pdf"))
     # Android App Links: tech card pages on toquebook.app open in the app
     shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(OUT, ".well-known"), dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
     os.makedirs(os.path.join(OUT, "fonts"))
     for f in ("jetbrains-mono-700.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
-    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v5")))
+    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v7")))
     try: from PIL import Image  # screenshots as WebP at the size the page shows them (2x of 240 px): about a tenth of the PNG weight
     except ImportError: Image = None  # CI check without Pillow: plain copies
     for f in shots:
         if Image:
-            im = Image.open(os.path.join(ROOT, "store/screenshots-v5", f)).convert("RGB"); im.thumbnail((480, 1100))
+            im = Image.open(os.path.join(ROOT, "store/screenshots-v7", f)).convert("RGB"); im.thumbnail((480, 1100))
             im.save(os.path.join(OUT, "img", f[:-4] + ".webp"), "WEBP", quality=82, method=6)
-        else: shutil.copy(os.path.join(ROOT, "store/screenshots-v5", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
+        else: shutil.copy(os.path.join(ROOT, "store/screenshots-v7", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
     shots = [f[:-4] + ".webp" for f in shots]
     for f in ("privacy.html", "terms.html"):  # legal pages on our own domain too (the site keeps its icon in /img/)
         open(os.path.join(OUT, f), "w", encoding="utf-8").write(open(os.path.join(ROOT, f), encoding="utf-8").read().replace('href="/icon-192.png"', 'href="/img/icon-192.png"'))
@@ -363,10 +395,22 @@ def main():
             else: ES.update({k: v for k, v in dd.items() if k in recipe_url})
     es_url = {rid: f"/es/r/{slug(tx['n'].split(' · ')[0])}-{rid}/" for rid, tx in ES.items()}
 
+    def nlab(b, lang):  # "10 portions"; a one-batch card shows its yield ("≈ 150 g", "1 drink") instead of "1 portions"
+        R = RW[lang]; n = b[4] or 1
+        if n > 1: return f"{n} {R['portions']}"
+        y = ((ES.get(b[0]) or {}).get("yl") if lang == "es" else None) or (details.get(b[0]) or {}).get("yl") or ""
+        y = re.sub(r"^\s*(Yield|Rendimiento)\s*:\s*", "", y.split(" · ")[0]).strip()
+        return y if 0 < len(y) <= 28 else R["batch"]
+
     def url_of(rid, lang): return es_url[rid] if lang == "es" else recipe_url[rid]
     BYID = {a[0]: a for a in rows if a[0] in recipe_url}
     def fname_of(fi, lang): return ESF.get(folders[fi][1], folders[fi][0]) if lang == "es" else folders[fi][0]
-    def cpath(fi, lang): return ("/es" if lang == "es" else "") + f"/c/{folders[fi][1]}/"
+    # a few collection ids lost their accented letters ("asian-p-tisserie"): the site uses a clean address, the app keeps the id
+    csl = {}
+    for fname_, fslug_ in folders:
+        clean = slug(fname_)
+        csl[fslug_] = clean
+    def cpath(fi, lang): return ("/es" if lang == "es" else "") + f"/c/{csl[folders[fi][1]]}/"
     def name_of(a, lang): return ES[a[0]]["n"] if lang == "es" else a[1]
 
     TCOUNT = {}
@@ -417,13 +461,14 @@ def main():
             many = cname and len(d["c"]) > 1
             steps_ld += [{"@type": "HowToStep", "name": step_name(z), "text": (cname + ": " if many else "") + z} for z in csteps]
             hd = f"<h3>{e(comp_name(cname))}</h3>" if many else ""
-            comps.append((hd + (f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>' if trs else ""), hd + (f'<ol class="steps">{st}</ol>' if st else "")))
+            real = [x for x in c[2] if not re.match(r"^(cooked |total )?yield", x[0], re.I)]
+            comps.append(((hd + f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>') if real else "", (hd + f'<ol class="steps">{st}</ol>') if st else ""))
         nu = d.get("nu") or {}
         nut = ""
         if nu.get("p"):
-            rows_ = f'<tr><td>{R["portion"]}</td>{"".join(f"<td>{v}</td>" for v in nu["p"])}</tr>' + (f'<tr><td>100 g</td>{"".join(f"<td>{v}</td>" for v in nu["h"])}</tr>' if nu.get("h") else "")
+            rows_ = f'<tr><td>{R["portion"]}</td>{"".join(f"<td>{nv(v, i)}</td>" for i, v in enumerate(nu["p"]))}</tr>' + (f'<tr><td>100 g</td>{"".join(f"<td>{nv(v, i)}</td>" for i, v in enumerate(nu["h"]))}</tr>' if nu.get("h") else "")
             nut = f'<h2>{R["nutr"]}</h2><table class="nut"><thead><tr>{"".join(f"<th>{h}</th>" for h in R["nut_h"])}</tr></thead><tbody>{rows_}</tbody></table>'
-        chips = [f'<a class="chip" href="{cpath(fi, lang)}">{e(fname)}</a>', f'<span class="chip">{N} {R["portions"]}</span>']
+        chips = [f'<a class="chip" href="{cpath(fi, lang)}">{e(fname)}</a>', f'<span class="chip">{e(nlab(a, lang))}</span>']
         if pg: chips.append(f'<span class="chip">{pg:g} {e(pu or "g")} {R["per_portion"]}</span>')
         if kcal: chips.append(f'<span class="chip">{kcal} kcal</span>')
         if dietw: chips.append(f'<span class="chip a">{dietw}</span>')
@@ -446,7 +491,7 @@ def main():
         for a_, k_ in ((alg_names[:3], kcal), (alg_names[:2], kcal), (alg_names[:2], 0), ([], 0)):
             desc = R["desc"].format(t=t, N=N, g=g_, a=(": " + ", ".join(a_)) if a_ else "", k=(", " + str(k_) + R["kcal"]) if k_ else "")
             if len(desc) <= 158: break
-        ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": f"{N} {R['portions']}", "recipeIngredient": ing_ld[:80],
+        ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": nlab(a, lang), "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
         secs = total_secs([z for c in d.get("c", []) for z in c[3]])
         if secs >= 60: ld["totalTime"] = iso_dur(secs)
@@ -460,7 +505,7 @@ def main():
         ld["keywords"] = ", ".join(kw)
         if diet: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
-        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{b[4] or 1} {R["portions"]}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool[:8])
+        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool[:8])
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
         # tech cards this one refers to ("see the Pâte Sucrée tech card")
         lk = [b for b in (BYID.get(x) for x in d.get("ln") or []) if b and (lang != "es" or b[0] in ES)]
@@ -481,7 +526,7 @@ def main():
             if lang == "en":
                 stats = [(f"{pg:g}{'' if (pu or 'g') == 'g' else ' '}{pu or 'g'}", "portion")] if pg else []
                 if kcal: stats.append((str(kcal), "kcal"))
-                stats.append((str(N), "portions"))
+                stats.append((str(N), "portions") if N > 1 else (nlab(a, "en")[:12], "yield"))
                 OG.make(os.path.join(OUT, "og", rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_, stats, icons.get(folders[fi][0], "pot"))
             og = f"{BASE}/og/{rid}.jpg"
         page(url_of(rid, lang), title, desc, body, ld, lang, alts, og)
@@ -506,10 +551,22 @@ def main():
             if not lst: continue
             R = RW[lang]; fn = fname_of(fi, lang)
             lst.sort(key=lambda b: name_of(b, lang).lower())
-            items = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{e(b[3] or "") + " · " if b[3] and lang == "en" else ""}{b[4] or 1} {R["portions"]}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in lst)
+            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{e(b[3] or "") + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>'
+            groups = {}
+            for b in lst: groups.setdefault(b[3] if lang == "en" and b[3] else "", []).append(b)
+            if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
+                order = sorted(groups, key=lambda g: (g == "", g.lower()))
+                gid = lambda g: "s-" + (slug(g) or "more")
+                other = dict(en="More", es="Más")[lang]
+                gn = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
+                items = (f'<input id="cf" class="cf" type="search" placeholder="{dict(en="Filter by dish or product", es="Filtrar por plato o producto")[lang]}" aria-label="Filter">'
+                         + '<nav class="jump">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
+                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{e(gn(g) or other)}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
+            else:
+                items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
             page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
-                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{get_app_buttons(lang=lang)}<ul class="list grid">{items}</ul>',
+                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{get_app_buttons(lang=lang)}{items}<script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
             urls.append(cpath(fi, lang))
             card = f'<a class="card coll" href="{cpath(fi, lang)}"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
@@ -544,6 +601,14 @@ def main():
         return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(folders[demo[2]][0]).upper()}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
 <h2><a href="{recipe_url[demo[0]]}">{e(demo[1].split(" · ")[0])}</a></h2><label for="gx">{T["guests"]}<input id="gx" type="range" min="10" max="200" step="10" value="80" data-n="{dN}"><output id="go" for="gx">80</output></label>
 <table><tbody>{trs}</tbody></table><p class="note">{T["demo"]}</p></div>"""
+    # the home page opens with the strongest collections for a professional kitchen, not the first letters of the alphabet
+    SAMPLE_ID = "d6c7599a"  # Bœuf Bourguignon: the sample card on the chef services page
+    FEATURED = ["plated-banquet-wedding", "buffet", "canapes", "modern-fine-dining", "french", "italian", "p-tisserie-boutique", "garde-manger-charcuterie", "festive-holidays", "bakery-bread", "breakfast", "sauces"]
+    def featured(cl):
+        by = {re.search(r'href="(?:/es)?/c/([^/]+)/', c).group(1): c for c in cl}
+        pick = [by[csl[x]] for x in FEATURED if csl.get(x) in by]
+        return (pick + [c for c in cl if c not in pick])[:12]
+
     for lang, T in HOME.items():
         px = PFX[lang]
         feats = "".join(f'<div class="card"><h3 style="margin-top:0">{h}</h3><p>{x}</p></div>' for h, x in T["feats"])
@@ -553,18 +618,22 @@ def main():
 <div class="shots">{shots_html}</div>
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
 <h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
-<h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid">{"".join(cards[:12])}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p>
+<h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid">{"".join(featured(cards))}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p>
 <div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script>""",
              ld_app, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
         S = SERV[lang]
         pk = "".join(f'<div class="card"><h2 style="margin-top:0">{h}</h2><div class="price">{pr}</div><ul>{"".join(f"<li>{i}</li>" for i in li)}</ul>{f"<p class=note>{n}</p>" if n else ""}</div>' for h, pr, li, n in S["pk"])
         page(px + "/services/", S["title"], S["desc"],
              f"""<h1>{L[lang]["serv"]}</h1><p class="lead">{S["lead"]}</p><div class="pk">{pk}</div>
+<h2>{S["how_h"]}</h2><ol class="how">{"".join(f"<li><b>{h}</b><span>{x}</span></li>" for h, x in S["how"])}</ol>
+<div class="card sam"><div><h2 style="margin-top:0">{S["sam_h"]}</h2><p>{S["sam_p"]}</p><div class="acts"><a class="btn" href="{recipe_url.get(SAMPLE_ID, "/recipes/")}">{S["sam_a"]}</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>{S["sam_pdf"]}</a></div></div></div>
+<h2>{S["faq_h"]}</h2><div class="faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in S["faq"])}</div>
 <div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p><div class="acts"><a class="btn p" href="{CONTACT}?subject=Chef%20services">{S["btn"]}</a></div></div><p class="note">{S["note"]}</p>""",
              None, lang, {k: PFX[k] + "/services/" for k in SERV})
         A = ABOUT[lang]; ap = X.sp("about", lang)
         page(ap, A["title"], A["desc"],
              f"""<h1>{X.sn("about", lang)}</h1>{"".join(f'<p class="lead">{x}</p>' if i == 0 else f"<p>{x}</p>" for i, x in enumerate(A["p"]))}
+<h2>{A["std_h"]}</h2><ul class="std">{"".join(f"<li>{x}</li>" for x in A["std"])}</ul>
 <div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a><a class="btn" href="{CONTACT}?subject=Toquebook">{A["btn"]}</a></div>""",
              None, lang, X.alts_of("about"))
         urls.append(ap)
@@ -572,6 +641,21 @@ def main():
 
     names = {a[0]: a[1].split(" · ")[0] for a in rows}
     urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT, og_tools=OGB("tools")))
+
+    # 301s from addresses that changed on 04.12.2026 (letters like œ, æ, ß, â used to be dropped)
+    redir = []
+    for a in rows:
+        if a[0] in recipe_url:
+            old = f"/r/{old_slug(a[1].split(' · ')[0])}-{a[0]}/"
+            if old != recipe_url[a[0]]: redir.append((old, recipe_url[a[0]]))
+        if a[0] in ES:
+            old = f"/es/r/{old_slug(ES[a[0]]['n'].split(' · ')[0])}-{a[0]}/"
+            if old != es_url[a[0]]: redir.append((old, es_url[a[0]]))
+    for fslug_, clean in csl.items():
+        if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
+    with open(os.path.join(OUT, "_redirects"), "w") as f:
+        f.write("".join(f"{o} {n} 301\n{o.rstrip('/')} {n} 301\n" for o, n in sorted(set(redir))))
+    print(f"_redirects: {len(set(redir))} old addresses")
 
     # sitemap, robots, 404
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:

@@ -1,6 +1,7 @@
 <script lang="ts">
   // A shared kitchen: invite code, members and roles, the kitchen's recipes, the prep board.
   import Icon from "../ui/Icon.svelte";
+  import { por } from "../core/util";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
   import { cloud, api, tryApi, refresh } from "../core/cloud.svelte";
@@ -69,7 +70,7 @@
     </section>
     <section class="card pad st">
       <h2>Kitchen recipes · {recs.length}</h2>
-      {#if recs.length}<ul class="ms">{#each recs as r (r.id)}<li><span class="nm"><b>{r.name}</b><small>{r.data.N} portions · {r.data.ing.length} ingredients</small></span>
+      {#if recs.length}<ul class="ms">{#each recs as r (r.id)}<li><span class="nm"><b>{r.name}</b><small>{por(r.data.N)} · {r.data.ing.length} ingredients</small></span>
         <Button small onclick={() => take(r)}>Save to mine</Button>
         {#if canEdit}<button class="x" class:arm={arm === "r:" + r.id} aria-label="Stop sharing {r.name}" onclick={() => confirm("r:" + r.id, () => unshare(r.id))}>{#if arm === "r:" + r.id}Remove?{:else}<Icon name="close" size={14} />{/if}</button>{/if}</li>{/each}</ul>
       {:else}<p class="note">{canEdit ? "Share your own recipes so the whole team cooks them the same way." : "Your chef has not shared recipes yet."}</p>{/if}
