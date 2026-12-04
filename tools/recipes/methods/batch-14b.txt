@@ -1,0 +1,360 @@
+#! Method rewrite batch 14b · 04.12.2026 · Italian zuppe and soup-course components, kaiseki soups, kids light bites, Andean and Latin American soups.
+
+@@ 779e81ae
+## STRACCIATELLA
+1. Keep the mozzarella and cream at 0–4 °C until the moment of use; chill a stainless bowl 15 min.
+2. Wash and sanitise hands and wear gloves: this is a ready-to-eat dairy product with no further cooking.
+3. Drain the mozzarella 10 min; tear by hand into thin strands 3–5 mm wide and 5–8 cm long.
+4. Fold the strands into the cream in the chilled bowl.
+5. Add the salt; mix gently with a spatula so the texture stays light and the strands do not break up.
+6. Transfer to a lidded container; press cling film onto the surface.
+7. Chill at 0–4 °C for at least 2 h to set before service (record the fridge temperature).
+8. Label with the date, use-by and allergens (milk).
+9. To serve: 100 g in a chilled bowl with 5 g olive oil and salt flakes, or spooned on a pizza after baking.
+st 0–4 °C 48 h, covered. Not suitable for freezing.
+
+@@ 707e6e17
+## STRACCIATELLA · 20 PORTIONS
+1. Mix the powders (sugar, dextrose, milk powder and stabiliser) dry so the stabiliser does not form lumps.
+2. Heat the milk and cream to 40 °C; whisk in the powders with a stick blender.
+3. Pasteurise: heat to 85 °C and hold 1 min (record).
+4. Blend 1 min; chill fast in an ice bath to 4 °C within 90 min (record); mature 6–12 h at 0–4 °C.
+5. Melt the chocolate at 45 °C.
+6. Churn the mix to −7 °C; in the last 30 s drizzle in the melted chocolate in a thin stream so it sets into shards.
+7. Harden at −25 °C 2 h; then hold at −12 to −14 °C in the display.
+8. Label with the date and allergens (soya, milk).
+9. To serve: 80 g (1 scoop) in a chilled cup or cone, served at −12 to −14 °C.
+st −20 °C 1 week.
+
+@@ 7c451a2c
+## CREMA (VANILLA + CHOCOLATE)
+1. Split the vanilla pod; heat the milk with the pod and lemon zest to 85 °C; infuse 10 min; remove the pod and zest.
+2. Whisk the yolks, sugar and starch until pale; pour on the hot milk while whisking.
+3. Return to the pan; whisk over medium heat until it boils and thickens; boil 1 min (≥ 85 °C, record).
+4. Divide in two; melt the chopped chocolate into one half.
+5. Cover each on contact with film; cool below 10 °C within 90 min (record).
+## ASSEMBLY · 12 PORTIONS
+1. Syrup: boil the water and sugar; cool; add the Alchermes.
+2. Dip the savoiardi briefly (1 s each side), wet but not soggy.
+3. Layer in a dish or glasses: biscuits, vanilla crema, biscuits, chocolate crema; repeat.
+4. Cover; chill at 0–4 °C ≥ 6 h to set; dust with cocoa just before service.
+5. Label with allergens (gluten, egg, soya, milk).
+6. To serve: 150 g in a glass or cut from the tray, served at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ f42099ee
+## BUSECCA
+1. Blanch the tripe 10 min in boiling water; rinse in cold water; cut in fine strips 5 mm × 5 cm.
+2. Dice the pancetta, onion, carrots and celery 5 mm.
+3. Sweat the pancetta, vegetables and sage in the butter 10 min without colour.
+4. Add the tripe and tomato paste; cook 3 min; add the stock; simmer 2 h until the tripe is tender.
+5. Add the beans; simmer 20 min; core ≥ 75 °C (record); season with salt and pepper.
+6. Hold ≥ 63 °C max 3 h, or cool below 10 °C within 90 min (cook-chill); label with allergens (milk, celery).
+## SERVICE
+1. To serve: 380 g in a warm bowl, a fried sage leaf and 8 g grated Parmesan on top; serve above 63 °C.
+st 0–4 °C 72 h. Hot hold ≥ 63 °C max 3 h. Cook-chill; reheat to ≥ 75 °C.
+
+@@ b5bf692b
+## CIUPPIN
+1. Clean the fish: remove gills, scales and guts; rinse; cut into 5 cm pieces; keep at 0–4 °C.
+2. Dice the onion, carrots and celery 5 mm; slice the garlic.
+3. Sweat the vegetables and garlic in the oil 8 min without colour.
+4. Add the fish; cook 5 min; add the wine; reduce by half.
+5. Add the tomatoes and water; simmer 30 min.
+6. Pass through a food mill to a thick soup; season; bring back to the boil; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, fish, celery, sulphites).
+## SERVICE
+1. Toast the bread 1.5 cm slices; rub with cut garlic.
+2. To serve: one garlic toast (30 g) in a warm bowl; 350 g soup over it; chopped parsley and olive oil on top.
+st 0–4 °C 48 h. Hot hold ≥ 63 °C max 2 h. Reheat to ≥ 75 °C.
+
+@@ 30d2e533
+## GARMUGIA
+1. Trim the artichokes to the hearts; slice 5 mm; hold in lemon water; slice the spring onions; cut the asparagus 2 cm.
+2. Render the diced pancetta in the oil 4 min; add the mince; brown 5 min, breaking it up.
+3. Add the spring onions; cook 5 min; add the artichokes; cook 5 min.
+4. Add the stock; simmer 15 min; add the broad beans, peas and asparagus; simmer 10 min; core ≥ 75 °C (record).
+5. Season with salt and pepper.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+## SERVICE
+1. Toast the bread 1.5 cm slices.
+2. To serve: 350 g in a warm bowl over a slice of toasted bread, 8 g grated Parmesan on top; serve above 63 °C.
+st 0–4 °C 48 h. Hot hold ≥ 63 °C max 2 h. Reheat to ≥ 75 °C.
+
+@@ a3c2ba66
+## LICURDIA
+1. Slice the onions fine; dice the potatoes 1.5 cm.
+2. Sweat the onions in the oil 25 min over low heat, stirring, until soft and sweet but not coloured.
+3. Add the potatoes, bay, chilli and stock; simmer 30 min; core ≥ 75 °C (record).
+4. Remove the bay; season with salt and pepper.
+5. Hold ≥ 63 °C max 3 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+## SERVICE
+1. Toast the bread 1.5 cm slices.
+2. To serve: toasted bread in a warm bowl; 350 g soup over it; 10 g grated vegetarian hard cheese and a pinch of chilli; serve above 63 °C.
+st 0–4 °C 72 h. Hot hold ≥ 63 °C max 3 h. Reheat to ≥ 75 °C.
+
+@@ 810d82a8
+## MACCU
+1. Soak the peeled dried favas 12 h at 0–4 °C; drain.
+2. Chop the onion, wild fennel and tomato.
+3. Simmer the favas with the onion, fennel and tomato in the water 1 h 30 min, stirring often, until they break down to a thick purée.
+4. Whisk smooth; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 3 h (loosen with hot water), or cool below 10 °C within 90 min; label: no declared allergens (check guests for favism).
+## SERVICE
+1. To serve: 350 g in a warm bowl, 10 g raw olive oil and chopped wild fennel on top; serve above 63 °C.
+st 0–4 °C 72 h. Hot hold ≥ 63 °C max 3 h.
+
+@@ 1430d49a
+## BROTH
+1. Simmer the ribs and hock in the water with the vegetables 2 h 30 min, skimming; add the sausages for the last 30 min; core ≥ 75 °C (record).
+2. Lift out the meat; strain the broth; pick the meat; slice the sausage 1 cm.
+## GREENS
+1. Wash each green 3 times; blanch each separately 3 min; refresh; squeeze; chop.
+2. Add the greens and meat to the broth; simmer 30 min; core ≥ 75 °C (record); season.
+3. Hold ≥ 63 °C max 3 h, or cool below 10 °C within 90 min (cook-chill); label with allergens (milk, celery).
+## SERVICE
+1. To serve: 400 g greens with sliced meats and broth in a warm bowl, 10 g grated pecorino; serve above 63 °C.
+st 0–4 °C 72 h. Hot hold ≥ 63 °C max 3 h. Cook-chill; reheat to ≥ 75 °C.
+
+@@ f6a17f0a
+## MINESTRONE
+1. Dice the courgette, carrot and celery 1 cm, keeping each separate.
+2. Sauté each vegetable separately in the olive oil 3–5 min until just tender, keeping its colour; spread on a tray; cool below 10 °C within 90 min if not used at once.
+3. Bring the tomato broth (clarified tomato water or passata thinned 1:1 with vegetable stock) to the boil; add the beans; season with salt.
+4. Core ≥ 75 °C (record); hold the broth ≥ 63 °C max 2 h.
+5. Label with allergens (celery; milk and nuts from the pesto, check the label).
+6. Per portion: place 90 g vegetables in a warm bowl; pour 230 g broth at ≥ 75 °C.
+7. To serve: finish with 10 g pesto; serve above 63 °C.
+st Vegetables and broth stored separately: 0–4 °C 72 h; broth −18 °C 3 months.
+
+@@ 0f8df3de
+## SOUP · 10 PORTIONS
+1. Use 2-day-old bread; remove the hard crust; tear into 3 cm pieces.
+2. Slice the onion and garlic; crush the tomatoes by hand.
+3. Sweat the onion and garlic in 100 g oil 8 min; add the tomatoes; simmer 15 min.
+4. Add the hot stock and bread; cook 10–15 min on low heat, whisking, until the bread breaks down to a thick porridge; core ≥ 75 °C (record).
+5. Off the heat add torn basil; season; rest 10 min.
+6. Cool below 10 °C within 90 min if made ahead; label with allergens (gluten, celery).
+7. To serve: 300 g warm or at room temperature in a bowl, 5 g raw olive oil and a basil leaf on top.
+st 0–4 °C 48 h.
+
+@@ 36447c97
+## SOUP · 10 PORTIONS
+1. Dice the onion, carrots and celery 5 mm; chop the garlic and rosemary.
+2. Sweat the soffritto, garlic and rosemary in the oil 10 min; add the tomato paste; fry 2 min.
+3. Add the chickpeas and stock; simmer 20 min; blend half and return.
+4. Cook the ditalini in the soup 9–10 min, stirring often (it catches); core ≥ 75 °C (record).
+5. Season; finish with chilli and raw olive oil.
+6. Hold ≥ 63 °C max 2 h (cook pasta separately for holding), or cool below 10 °C within 90 min; label with allergens (gluten, celery).
+7. To serve: 320 g in a warm bowl, rested 3 min to thicken, rosemary oil and pepper on top.
+st 0–4 °C 72 h; pasta separately for holding.
+
+@@ 75c3f5f4
+## SOUP
+1. Whisk the eggs with the Parmesan, nutmeg and 2 g salt until smooth.
+2. Bring the stock to a gentle simmer (85–90 °C).
+3. Pour in the egg mix in a thin stream while stirring gently with a fork to form fine strands.
+4. Return to a simmer; core ≥ 75 °C (record); season.
+5. Make to order in batches of 3–4 portions; do not hold the finished soup.
+6. Label any leftover stock with the date and allergens (egg, milk, celery).
+7. To serve: 310 g in a warm bowl, the egg in soft ribbons, 2 g Parmesan and nutmeg on top; serve at once.
+st Chicken stock: 0–4 °C 72 h; −18 °C 3 months. Finished soup: serve at once; 0–4 °C max. 24 h.
+
+@@ 4ec623f4
+## SOUP · 10 PORTIONS
+1. Rinse the farro; dice the soffritto 5 mm; chop the garlic and rosemary; shred the cavolo nero.
+2. Sweat the soffritto, garlic and rosemary in the oil 10 min.
+3. Add the tomatoes, farro and stock; simmer 25 min.
+4. Blend half the beans with a ladle of soup; add with the whole beans and cavolo nero; simmer 10 min; core ≥ 75 °C (record).
+5. Season with salt and pepper.
+6. Hold ≥ 63 °C max 2 h (loosen with stock), or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+7. To serve: 330 g in a warm bowl, 5 g olive oil and 8 g grated vegetarian hard cheese on top.
+st 0–4 °C 72 h (thickens: loosen with stock).
+
+@@ 4277b003
+## LENTIL SOUP · 10 PORTIONS
+1. Rinse the lentils (no soaking for green or Castelluccio).
+2. Dice the pancetta, onion, carrot and celery 5 mm; slice the garlic.
+3. Render the pancetta in the oil 4 min; lift out half for garnish; add the soffritto and garlic 10 min.
+4. Add the lentils, crushed tomatoes, hot stock, bay and rosemary; simmer 35–40 min until tender; salt at the end; core ≥ 75 °C (record).
+5. Blend a quarter and return for body; finish with raw oil.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (celery).
+7. To serve: 350 g in a warm bowl with the crisp pancetta, rosemary oil and a slice of grilled bread.
+st 0–4 °C 72 h; −18 °C 3 months.
+
+@@ e9ad5856
+## POMODORINI
+1. Wash the tomatoes in cold running water; dry; halve.
+2. Keep at 0–4 °C; season with the salt and dress with the oil just before service.
+## SERVICE
+1. Check the stracciatella use-by; take it out 20–30 min before service (12–14 °C) and return any unused to 0–4 °C within 2 h.
+2. Drain the anchovies; keep at 0–4 °C under oil.
+3. Label with allergens (fish, milk).
+4. Spoon 100 g stracciatella onto a cold plate; add 60 g dressed tomatoes and 10 g anchovy fillets.
+5. To serve: finish with 6 g olive oil and black pepper; serve at once.
+st Stracciatella: 0–4 °C, use within 48 h of opening and within the use-by date. Cut tomatoes: 0–4 °C 24 h. Anchovies, opened: 0–4 °C, under oil, 5 days.
+
+@@ efa09944
+## SHINJO
+1. Keep the prawns at 0–4 °C; devein; pat dry.
+2. Process the prawns with the salt to a sticky paste; beat in the egg white, sake and starch.
+3. Shape 10 quenelles of 25 g with 2 wet spoons.
+4. Poach at 85 °C 4 min until springy; core ≥ 75 °C (record).
+## SUIJI (SOUP)
+1. Warm the first dashi to 80 °C; season gently: 0.8 % salt and a few drops of usukuchi and sake; never boil after seasoning.
+2. Knot the mitsuba stems; cut thin yuzu peel folds.
+3. Label the shinjo paste with allergens (gluten, crustaceans, egg, fish, soya).
+4. Warm the lidded bowls; place the shinjo and knotted mitsuba; pour 160 ml suiji at 80 °C; add one fold of yuzu peel; lid on.
+5. To serve: 185 g per portion (25 g shinjo, 160 g suiji) in a warm lidded bowl.
+st Shinjo raw paste 0–4 °C 24 h. Soup seasoned to order.
+
+@@ ddb754ef
+## SOUP
+1. Cut the tofu into 1 cm cubes; trim the enoki; cut the mitsuba 3 cm.
+2. Bring the dashi to 90 °C; add the mushrooms 1 min.
+3. Dissolve the miso through a small strainer; never boil after the miso.
+4. Add the tofu; heat through; core ≥ 75 °C (record).
+5. Make to order; label any dashi base with the date and allergens (fish, soya).
+6. To serve: 180 g per portion in a lidded lacquer bowl, mushrooms and tofu, 1 g mitsuba and 0.5 g sansho; serve above 75 °C, lid on.
+st Make to order; dashi base 0–4 °C 48 h.
+
+@@ e466975d
+## SOUP
+1. Dice the onion, carrots, celery and potatoes 8 mm (spoon size for children).
+2. Sweat the onion, carrot and celery in the oil 8 min without colour.
+3. Add the potatoes, passata and stock; simmer 15 min.
+4. Add the alphabet pasta; cook 6 min; add the peas 2 min; core ≥ 75 °C (record).
+5. Season lightly (children's portion: low salt); finish with chopped parsley.
+6. Cool to 60–65 °C before serving a child; cool any leftovers below 10 °C within 90 min; label with allergens (gluten, celery).
+7. To serve: 250 ml per portion in a child's bowl; serve at 60–65 °C.
+st 0–4 °C 48 h; reheat to core 75 °C, then cool to serving temperature.
+
+@@ 1a6bbacd
+## QUESADILLA
+1. Grate the cheeses; drain the sweetcorn well.
+2. Fill half of each tortilla with the grated cheeses and corn; fold.
+3. Toast in a dry pan with 10–15 g butter 2 min each side until golden and the cheese has melted; core ≥ 75 °C (record).
+4. Rest 2 min; cut into 4 triangles.
+## SALSA & SOUR CREAM
+1. Dice the tomato and cucumber fine; season with lime and salt (no chilli, no raw onion).
+2. Keep the salsa and sour cream at 0–4 °C; label with allergens (gluten, milk).
+3. To serve: 1 quesadilla (180 g) per child, cut into 4 triangles on a warm plate, 20 g mild salsa and 20 g sour cream in ramekins; serve at about 55 °C.
+st Components 0–4 °C 48 h; cook to order, core 75 °C; serve warm (not hot) — check plate temperature before serving a child.
+
+@@ 24429a2d
+## DIPS
+1. Blend the chickpeas, tahini, lemon, oil, salt and 60 g water very smooth (no garlic for children).
+2. Mix the yoghurt with chopped dill.
+3. Keep both dips at 0–4 °C in labelled tubs (allergens: gluten from the pita, milk, sesame).
+## STICKS
+1. Wash the vegetables; cut the carrots, cucumbers and peppers into 8 cm batons.
+2. Halve the tomatoes (choking risk for under-4s: quarter them).
+3. Warm the pita at 180 °C 3 min; cut into triangles.
+4. To serve: 200 g per portion (82 g dips in 2 ramekins, 125 g sticks and pita) on a child's plate.
+st 0–4 °C 24 h; keep chilled until served.
+
+@@ f15aee89
+## BROTH
+1. Simmer the beef in the water with the onion and garlic 1 h 30 min, skimming; core ≥ 75 °C (record).
+2. Lift out the beef; dice half 5 mm for the filling; slice the rest for serving.
+3. Add the corn and the cassava cut 4 cm; simmer 20 min; season with cumin and salt.
+## BOLAS
+1. Peel and grate the raw plantain fine; knead with 150 g warm broth, the achiote and salt to a smooth dough.
+2. Toast and grind the peanuts; chop the egg; mix with the diced beef and raisins.
+3. Divide the dough into 10 pieces; wrap each round 1 spoon of filling to a smooth ball.
+4. Simmer the bolas in the broth 15 min until firm; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (egg, peanuts).
+6. To serve: 500 g per portion (400 g broth with corn and cassava, 1 bola of 125 g) in a warm bowl, above 63 °C.
+st Broth 0–4 °C 72 h; bolas 48 h; reheat ≥ 75 °C.
+
+@@ e9cd15d0
+## SOUP
+1. Soak the wheat 4 h; drain.
+2. Simmer the lamb and wheat in the water 1 h 30 min, skimming; core ≥ 75 °C (record); pick the meat.
+3. Dice the potatoes and carrot 1.5 cm; dice the onion; fry the onion with the ají paste, cumin and oregano 5 min.
+4. Add the potatoes (or rehydrated chuño), carrot, beans, corn and onion; simmer 25 min.
+5. Return the meat; season; finish with chopped mint.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten).
+7. To serve: 400 g per portion in a warm bowl, llajwa alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 94951519
+## SOUP
+1. Peel the yam and cut 3 cm; simmer in the water 30 min until falling apart; mash about a third to thicken.
+2. Hogao: chop the onion, garlic, spring onion and tomato; fry in the oil 8 min until soft.
+3. Add the hogao to the soup; simmer 10 min; season; core ≥ 75 °C (record) before adding the cheese.
+4. Cut the cheese into 1 cm cubes.
+5. Hold the base ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk).
+6. Add the cheese off the heat to order so it softens but does not melt; finish with lime juice.
+7. To serve: 400 g per portion in a warm bowl, lime and sliced spring onion on top; serve above 63 °C.
+st Base 0–4 °C 48 h; add cheese at service.
+
+@@ 8077c82e
+## SOUP
+1. Simmer the ribs in the water 1 h 30 min, skimming; core ≥ 75 °C (record).
+2. Blend the peanuts with 600 g cold broth to a smooth milk.
+3. Dice the onion and carrot 5 mm; chop the garlic.
+4. Add the peanut milk, onion, carrot, garlic, cumin and oregano; simmer 25 min, stirring often (peanut catches).
+5. Add the macaroni and peas; simmer 10 min; season.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, peanuts).
+## GARNISH
+1. Cut the potatoes into fine 2 mm straws; rinse; dry well.
+2. Fry at 175 °C 3–4 min until crisp; drain; salt.
+3. To serve: 450 g per portion in a warm deep bowl with a rib piece, 15 g fried potato straws and parsley on top; serve above 63 °C.
+st Soup 0–4 °C 72 h (thickens; loosen with water); reheat ≥ 75 °C.
+
+@@ 4ddcb520
+## FISH
+## SOUP
+1. Keep the fish at 0–4 °C. Simmer the bones and heads in the water 30 min; strain.
+2. Slice the onions, garlic, carrots and peppers; chop the tomatoes; slice the potatoes 1 cm.
+3. Sweat the onion, garlic, carrot and pepper in the oil 8 min; add the tomato, paprika and oregano 5 min; add the wine; reduce by half.
+4. Add the stock and potatoes; simmer 15 min.
+5. Add the fish steaks; poach 8 min; core ≥ 63 °C (record).
+6. Stir in the cream; season; finish with coriander.
+7. Hold the base ≥ 63 °C max 2 h (add fish to order), or cool below 10 °C within 90 min; label with allergens (fish, milk, sulphites).
+8. To serve: 450 g per portion in a warm deep bowl with 1 fish steak, coriander on top; serve above 63 °C.
+st Base 0–4 °C 48 h; add fish to order.
+
+@@ 7c9e7e0c
+## CAZUELA
+1. Cut the short ribs into 10 pieces; dice the onion, carrot and pepper 1 cm.
+2. Simmer the beef with the onion, garlic, carrot, pepper and spices in the water 1 h 30 min; skim; core ≥ 75 °C (record).
+3. Peel the potatoes; cut the squash into 10 wedges and the corn into 10 pieces.
+4. Add the potatoes, squash and corn; simmer 25 min; add the rice and beans 12 min.
+5. Season; hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 500 g per portion; each bowl gets one piece of beef, potato, squash and corn; coriander on top; serve above 63 °C.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 2609d0ca
+## SOUP
+## GARNISH
+1. Dice the bacon and sausage 5 mm; render 6 min.
+2. Add the chopped onion and garlic; fry 5 min.
+3. Add the beans, liquid and bay; simmer 15 min; remove the bay.
+4. Blend very smooth; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 150 g per portion in a small cup above 63 °C, topped with sliced spring onion, 3 g bacon bits and a drop of chilli oil.
+st 0–4 °C 72 h; freezes 3 months.
+
+@@ a9824a53
+## SOUP
+1. Simmer the turkey in the water 1 h 30 min, skimming; core ≥ 75 °C (record).
+2. Dry-roast the tomatoes, tomatillos, pepper, chillies (seeded), garlic and onion in a heavy pan until charred in spots.
+3. Blend with the achiote and 500 g broth; pass through a sieve into the pot.
+4. Simmer 20 min with the coriander and mint tied; season; remove the herbs.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 450 g per portion with a turkey piece in a warm deep bowl, rice and tamalitos alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 59ea35eb
+## TRIPE
+## SOUP
+## SERVE
+1. Scrub the tripe with the lime and salt; rinse; simmer in the water 2 h 30 min until tender; cut into strips; keep 4 l broth.
+2. Brown the ribs; add the hogao, cumin and garlic 5 min; add the broth and tripe; simmer 40 min.
+3. Dice the potatoes, yuca and carrots 2 cm; add 25 min, then the peas 5 min; core ≥ 75 °C (record).
+4. Finish with chopped coriander; season.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 450 g per portion in a warm bowl, 100 g rice, 50 g sliced avocado and a lime wedge alongside.
+st 0–4 °C 72 h.
