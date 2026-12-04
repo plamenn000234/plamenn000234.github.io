@@ -1,0 +1,369 @@
+#! Method rewrite batch 01e · 04.12.2026 · German, Greek, Indian & Bangladeshi, Italian mains.
+
+@@ fc7a1181
+## RAGOUT
+1. Soak the morels in 200 g warm water 30 min; lift out; rinse off grit; strain the soaking liquid through paper into the stock.
+2. Poach the chicken in the stock at 85 °C 15 min; core ≥ 75 °C (record); lift out; dice 2 cm.
+3. Peel the asparagus; cut into 3 cm; cook in the stock 6 min; lift out.
+4. Make a roux with butter and flour 2 min; whisk in 900 g stock and the wine; simmer 10 min.
+5. Add cream and lemon juice; season.
+6. Fold in chicken, asparagus, halved morels, peas and crayfish; heat through; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 1 h (crayfish toughen).
+## SHELLS
+1. Warm the vol-au-vent cases at 180 °C 5 min; fill at the pass so they stay crisp.
+2. To serve: 280 g ragout in a warm dish or vol-au-vent case with 150 g rice; serve above 63 °C.
+st Ragout 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 8358d410
+## SARDINES
+1. Scale, gut and behead the sardines; rinse under cold water; pat dry; keep at 0–4 °C.
+2. Grate the tomatoes, discarding the skins; slice the garlic; chop the parsley.
+3. Arrange the sardines in one layer in an oiled tray; season.
+4. Top with tomato, garlic, parsley, oregano and pepper; pour over the oil and lemon juice.
+5. Bake 200 °C 20 min until the fish flakes; core ≥ 63 °C (record).
+6. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min to serve cold.
+7. To serve: 250 g per portion in a warm dish with the tomato sauce and fresh parsley; serve above 63 °C or chilled.
+st Same day; cooked 0–4 °C 24 h, served cold.
+
+@@ 395131dc
+## SOUPIES
+1. Cut the cuttlefish into 4 cm pieces; slice the onion; chop the garlic.
+2. Sear the cuttlefish in a dry pan until its water has evaporated.
+3. Add the oil and onion; cook 8 min; add garlic 1 min.
+4. Deglaze with the wine; reduce 5 min.
+5. Add tomatoes, bay and allspice; cover; simmer 50–60 min until tender; core ≥ 75 °C (record); season.
+6. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+## SERVICE
+1. Remove the bay leaves and allspice.
+2. To serve: 260 g per portion in a warm deep plate with rice or pasta alongside; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 3312493e
+## FISH
+1. Scale and gut the mullet (keep the liver if very fresh); rinse; pat dry; keep on ice.
+2. Salt 15 min; pat dry again.
+3. Dust in flour; shake off the excess.
+4. Fry in olive oil at 180 °C 3–4 min per side until crisp; core ≥ 63 °C at the bone (record); drain on paper.
+## SERVICE
+1. Cut the lemons into wedges; salt the fish lightly.
+2. To serve: 250 g per portion: 3 red mullet on a warm plate with a lemon wedge and 50 g horta; fry to order and serve at once.
+st Fresh fish 0–2 °C on ice 48 h; fry to order.
+
+@@ 37f830b8
+## KOLIOS
+1. Gut and clean the mackerel; score twice per side; season inside and out.
+2. Slice the onion, peppers and tomatoes; slice the garlic.
+3. Make a bed of onion, pepper and garlic in an oiled tray; lay the fish on top.
+4. Cover with tomato slices, oregano and oil.
+5. Bake 200 °C 30–35 min; core ≥ 63 °C at the bone (record); scatter chopped parsley.
+6. Hold ≥ 63 °C max 1 h.
+## SERVICE
+1. Lift each fish with the vegetables beneath.
+2. To serve: 300 g per portion in a warm dish with the tomato and peppers; serve warm.
+st Fresh fish 0–2 °C 48 h; cooked: same day, 0–4 °C 24 h.
+
+@@ 736d00b7
+## GOAT
+1. Rinse the goat; cover with cold water; bring to the boil; skim well.
+2. Add onion, carrot, celery, salt and peppercorns; simmer 2 h until the meat comes off the bone; core ≥ 75 °C (record).
+3. Lift the meat; keep warm in a little broth ≥ 63 °C.
+4. Strain the broth (≈ 3 L); skim the fat.
+## PILAF
+1. Bring 2.4 kg broth to the boil; add the rice; cook 18 min, stirring now and then, to a loose, creamy pilaf.
+2. Finish with butter and lemon juice; season.
+3. To serve: 420 g per portion: 200 g goat on 220 g pilaf in a warm deep plate; serve at once.
+st Meat and broth 0–4 °C 72 h; pilaf same day.
+
+@@ f142877f
+## CHICKEN
+1. Cut the thighs into 3; dice the onion; chop the garlic.
+2. Brown the chicken in oil 6 min; add onion and garlic 5 min; tomato paste 2 min.
+3. Add tomatoes, cinnamon, allspice, bay and 300 g water; simmer 20 min.
+## ORZO
+1. Transfer to a GN tray; stir in the orzo and hot stock.
+2. Bake uncovered at 180 °C 35 min, stirring once, until the orzo is tender; core ≥ 75 °C (record).
+3. Remove the whole spices; top with grated cheese; return to the oven 3 min.
+4. Hold ≥ 63 °C max 1 h (the orzo keeps absorbing).
+5. To serve: 420 g per portion in a warm clay dish with grated cheese on top; serve above 63 °C.
+st 0–4 °C 48 h; reheat with a little stock to ≥ 75 °C.
+
+@@ 3e78fd09
+## BEKRI MEZE
+1. Cut the pork into 3 cm cubes; pat dry; dice the onion; chop the garlic.
+2. Brown hard in the oil in batches.
+3. Add onion and garlic; cook 5 min.
+4. Deglaze with the wine; reduce by half.
+5. Add tomatoes, chilli, allspice, bay, salt and pepper; cover; simmer 1 h 15 min until tender and the sauce thick; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 3 h, or cook-chill below 10 °C within 90 min.
+## SERVICE
+1. Remove the bay leaves.
+2. To serve: 300 g per portion in a small warm clay dish with 40 g bread alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 1ec47ead
+## FILLING
+1. Rinse the rice; chop onion, parsley and mint fine; grate the tomatoes.
+2. Mix both minces, rice, onion, tomato, herbs, cinnamon, salt and pepper raw; keep at 0–4 °C.
+## ROLLS
+1. Blanch the vine leaves 1 min; drain; cut off the stems.
+2. Roll 25 g filling in each leaf into a tight cigar (96 pieces).
+3. Line a pot with broken leaves; pack the rolls tightly seam down; add oil, lemon and water; weigh down with a plate.
+4. Simmer covered 1 h until the rice is soft; core ≥ 75 °C (record); rest 15 min.
+## SERVICE
+1. Hold ≥ 63 °C max 2 h.
+2. To serve: 200 g per portion: 8 koupepia on a warm plate with lemon and 30 g yoghurt alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ c5f38d44
+## KHICHURI
+1. Dry-roast the dal in a pan 5 min until fragrant; wash dal and rice together until the water runs clear; drain.
+2. Slice the onion; grate ginger and garlic; slit the chillies.
+3. Fry the onion in ghee 8 min until golden; add bay, cumin, ginger, garlic and turmeric 2 min.
+4. Add the dal and rice; fry 3 min.
+5. Add the hot water, salt and chillies; simmer covered 25 min, stirring now and then.
+6. Add the peas 5 min; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 1 h (it thickens; loosen with hot water).
+8. To serve: 350 g per portion in a warm bowl with a fried egg, begun bhaja or beef bhuna alongside.
+st Cool below 10 °C within 90 min; 0–4 °C 24 h; reheat once to ≥ 75 °C.
+
+@@ d32730b5
+## CHICKEN
+1. Cut the legs into 2; mix yoghurt, crushed birista, grated ginger and garlic, and salt; marinate 2 h at 0–4 °C.
+2. Heat the ghee; add cardamom and cinnamon 30 s; add the chicken with its marinade.
+3. Cook covered 30 min until tender; core ≥ 75 °C at the bone (record).
+## POLAO
+1. Wash the rice until clear; drain 20 min.
+2. Fry in ghee 3 min; add water, milk, sugar and salt; cook 10 min until the water is nearly absorbed.
+3. Layer with the chicken and its gravy; sprinkle with rose water; seal the lid.
+4. Dum on the lowest heat 20 min; core ≥ 75 °C (record).
+5. To serve: 450 g per portion with 1 boiled egg and borhani alongside; serve above 63 °C.
+st Cool below 10 °C within 90 min; 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ c6395ea4
+## KEBAB
+1. Toast coriander, cumin and anardana in a dry pan 1 min; crush coarse.
+2. Chop the onion, tomatoes, chillies, ginger and coriander fine.
+3. Mix the mince with the spices, chopped vegetables, egg, cornmeal and salt; knead 2 min; keep at 0–4 °C.
+4. Shape 20 thin patties of 110 g, 12 cm across; press a tomato slice into each.
+5. Shallow-fry in ghee 3–4 min per side until crusty; core ≥ 75 °C (record).
+6. To serve: 1 kebab (220 g) on a warm plate with 30 g sliced tomato and onion, a lemon wedge, 30 g mint-yoghurt chutney and 1 naan; serve at once.
+st Raw patties 0–4 °C 24 h; −18 °C 1 month.
+
+@@ a4cc6ee2
+## CHICKEN
+1. Remove the giblets; slash the legs and breast 1 cm deep.
+2. Rub with lemon juice, salt, pepper and chilli; marinate 6 h at 0–4 °C.
+## RICE STUFFING
+1. Fry the sliced onion until golden; add cumin 30 s; add the rinsed rice, water and salt; cover; cook 12 min; rest 10 min.
+2. Cool the rice below 10 °C within 60 min before stuffing (never stuff with warm rice).
+3. Stuff the birds; close the cavity with a skewer.
+4. Spit-roast or roast on racks at 180 °C 1 h 30 min, basting with ghee; core ≥ 75 °C in the thigh and the stuffing (record).
+5. Rest 10 min; joint.
+6. To serve: 450 g per portion (300 g chicken, 140 g rice stuffing) on a warm plate; serve above 63 °C.
+st Cook to order; hot hold ≥ 63 °C max 2 h.
+
+@@ e5f55c3d
+## CURRY
+1. Cut the tuna into 4 cm cubes; keep at 0–2 °C.
+2. Blend tamarind, pepper, garlic, ginger, chilli and salt to a thick paste; coat the fish; rest 15 min.
+3. Layer the fish in a clay pot with curry leaves, cinnamon and pandan; add the water and oil.
+4. Simmer uncovered 25 min, shaking the pot rather than stirring, until the sauce is dry and dark and coats the fish; core ≥ 63 °C (record).
+5. To serve: 180 g ambul thiyal in a warm bowl with 150 g steamed rice and 30 g pol sambol; serve above 63 °C.
+st 0–4 °C 72 h; serve warm or reheat to ≥ 75 °C.
+
+@@ bb29aa06
+## CHICKEN
+1. Grind coriander, mint, chillies, garlic, ginger, whole spices, turmeric, lime juice, vinegar and salt to a smooth green paste.
+2. Slash the legs to the bone; rub in the paste; marinate 12 h at 0–4 °C.
+3. Pan-fry in oil 8 min, turning, until coloured.
+4. Add 100 g water; cover; cook 20 min.
+5. Uncover; cook until the masala dries and clings; core ≥ 75 °C (record).
+6. To serve: 260 g per portion on a warm plate with lime wedges, onion rings and fried potatoes; serve above 63 °C.
+st Marinated 0–4 °C 24 h; cooked 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ c01a57e1
+## FISH
+1. Gut the mackerel through a slit along the back of the head or the belly; rinse; dry; slash twice per side.
+2. Rub with salt and lime juice; rest 15 min at 0–2 °C.
+3. Fill each fish with 25 g recheado masala and rub a little into the slashes.
+4. Press into semolina on both sides.
+5. Shallow-fry 4 min per side until crisp; core ≥ 63 °C (record).
+## RECHEADO MASALA
+1. Seed the chillies; soak in the vinegar 2 h.
+2. Grind with all the other ingredients to a thick paste.
+3. To serve: 1 mackerel (220 g), semolina-crusted, on a warm plate with a lime wedge and 30 g onion-tomato salad, 150 g rice and dal alongside; serve at once.
+st Masala 0–4 °C 14 days; stuffed fish 0–2 °C 12 h; fry to order.
+
+@@ 5827aed7
+## DHANSAK
+1. Rinse the dals; peel and dice pumpkin and aubergine 3 cm; dice the tomatoes; slice the onions; grate garlic and ginger; chop the methi.
+2. Simmer dals, pumpkin, aubergine, tomato and half the onion in the water 40 min; blend smooth.
+3. Fry the remaining onion in ghee until brown; add garlic, ginger and dhansak masala 2 min.
+4. Add the lamb; brown 10 min.
+5. Add the dal purée and methi; simmer covered 1 h 15 min until tender.
+6. Finish with tamarind and jaggery; season; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+8. To serve: 380 g per portion with caramelised brown rice and kachumber; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ a6423fd4
+## CURRY
+1. Cut the chicken into 3 cm pieces; dice onion; grate garlic and ginger.
+2. Fry the onion in oil 6 min; add garlic, ginger, curry leaves, curry powder and chilli 1 min.
+3. Add the chicken and coconut milk; simmer 25 min; core ≥ 75 °C (record); season.
+## KOTTU
+1. Shred the paratha into 1 cm strips; slice the leeks, carrot and cabbage into thin strips; chop the chillies.
+2. On a hot griddle fry the vegetables and chillies in oil 2 min; push aside; scramble the eggs in.
+3. Add the roti and the chopped chicken with some curry sauce; chop and mix with two blades 2 min; season; core ≥ 75 °C (record).
+4. To serve: 440 g per portion (280 g kottu, 160 g extra curry on the side) on a warm plate; serve at once.
+st Curry 0–4 °C 72 h; kottu to order.
+
+@@ b04444c7
+## BHURJI
+1. Crumble the paneer; chop onions, chillies and ginger fine; dice tomatoes and pepper 5 mm.
+2. Fry the cumin in ghee and oil 30 s; add onion, chilli and ginger; cook 6 min until soft.
+3. Add pepper and tomato; cook 6 min until the tomato breaks down.
+4. Add turmeric, chilli powder, pav bhaji masala and salt 1 min.
+5. Add the paneer and milk; toss over medium heat 3 min until hot and moist; core ≥ 75 °C (record).
+6. Finish with chopped coriander.
+7. To serve: 180 g per portion with 2 pav or a paratha; serve at once.
+st Cook to order or within 1 h; cooked 0–4 °C 48 h.
+
+@@ 493b24ef
+## GREENS
+1. Strip the thick stalks; wash all greens in several changes of water; chop.
+2. Simmer with ginger, garlic, chillies, water and salt 45 min until very soft.
+3. Whisk in the maize flour; cook 15 min, stirring, until it no longer tastes raw.
+4. Mash or pulse coarse (not smooth).
+## TADKA
+1. Chop onions and garlic; break the chillies.
+2. Fry in ghee 8 min until golden; stir into the saag; simmer 10 min; core ≥ 75 °C (record).
+## FINISH
+1. Hold ≥ 63 °C max 2 h.
+2. To serve: 200 g per portion in a warm bowl topped with 10 g white butter, makki di roti alongside; serve above 63 °C.
+st 0–4 °C 72 h; −18 °C 3 months; reheat once to ≥ 75 °C.
+
+@@ b84dd0ec
+## CURRY
+1. Rinse the jackfruit; cut into 3 cm pieces; simmer 10 min in salted turmeric water; drain.
+2. Slice the onion; chop garlic and ginger.
+3. Fry onion, garlic, ginger, curry leaves, pandan and cinnamon in oil 6 min.
+4. Add the curry powder and chilli 1 min.
+5. Add the jackfruit, coconut milk and tamarind; simmer 30 min until thick; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 200 g polos curry in a warm bowl with fried curry leaves and 150 g rice; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 9f0a34f7
+## CURRY
+1. Peel the shallots and garlic; cut the aubergine into 3 cm pieces; dice the tomatoes; dissolve the tamarind in the water.
+2. Heat the sesame oil; temper mustard seeds until they pop, then fenugreek and curry leaves 20 s.
+3. Add shallots and garlic; fry 6 min.
+4. Add aubergine and tomato; cook 5 min.
+5. Add sambar powder and turmeric 1 min, then tamarind water, jaggery and salt.
+6. Simmer 25 min until thick and the oil rises to the top; core ≥ 75 °C (record).
+7. To serve: 220 g kuzhambu in a warm bowl with 150 g rice and 15 g appalam; serve above 63 °C.
+st 0–4 °C 4 days (improves overnight); reheat once to ≥ 75 °C.
+
+@@ 6d058863
+## BASE
+1. Chop the onion and garlic; chop the parsley.
+2. Sweat onion and garlic in the oil 10 min; add the vinegar; reduce by half.
+3. Add passata and chilli; simmer 10 min; season.
+## FISH
+1. Clean the squid and cuttlefish; cut into 1 cm strips; cut monkfish into 4 cm pieces and the other fillets into 6 cm pieces; scrub and debeard the mussels (discard open ones that do not close).
+2. Simmer squid and cuttlefish in the base 20 min until tender.
+3. Layer the fish firmest first (monkfish, gurnard, then scorpion fish), mussels on top; cover.
+4. Shake the pan rather than stir; cook 10–12 min until the mussels open; core ≥ 63 °C (record); discard any closed mussels; add parsley.
+5. Toast the bread.
+6. To serve: 400 g per portion in a warm deep plate with toasted bread; serve at once.
+st Cook to order; base 0–4 °C 72 h.
+
+@@ 09243dff
+## STOCKFISH
+1. Use stockfish soaked 3–5 days at 0–4 °C, water changed daily; remove skin and bones; cut into 6 cm pieces; keep at 0–4 °C.
+## STEW
+1. Chop onion, celery and garlic; peel the potatoes and cut into 4 cm chunks.
+2. Sweat onion, celery and garlic in oil 8 min; add passata and water; simmer 15 min.
+3. Add potatoes, olives, capers, pine nuts, raisins and chilli; simmer 10 min.
+4. Lay in the stockfish; simmer gently covered 30 min, shaking the pan; core ≥ 63 °C (record); correct the salt.
+5. Hold ≥ 63 °C max 1 h.
+6. To serve: 380 g stew with potatoes and olives in a warm deep plate, chopped parsley; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ f9b592ef
+## TRIPPA
+1. Blanch the tripe 15 min; rinse; cut into 1 cm strips.
+2. Dice onion, carrot and celery 5 mm; chop the garlic.
+3. Sweat the vegetables and garlic in oil 10 min; add the tripe; cook 10 min.
+4. Add the wine; reduce.
+5. Add tomatoes; simmer 1 h 30 min until tender and the sauce thick; core ≥ 75 °C (record); season.
+6. Hold ≥ 63 °C max 3 h, or cook-chill below 10 °C within 90 min.
+## SERVICE
+1. Grate the Parmesan.
+2. To serve: 300 g in a warm deep plate, 15 g Parmesan on top; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 48cd7ceb
+## FRANCESINA
+1. Slice the onions thin; slice or shred the cooked beef, removing fat and gristle.
+2. Stew the onions in oil 30 min until soft and golden.
+3. Add tomatoes and sage; cook 15 min.
+4. Add the beef and stock; simmer 20 min until the sauce coats the meat; core ≥ 75 °C (record; reheated cooked meat); season.
+5. Hold ≥ 63 °C max 2 h.
+## SERVICE
+1. Remove the sage.
+2. To serve: 300 g in a warm deep plate with 40 g bread alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 271cfb50
+## SCOTTIGLIA
+1. Cut all the meat into 5 cm pieces on the bone; pat dry; season.
+2. Brown each kind separately in oil; reserve.
+3. Dice onion, carrot and celery; chop garlic; sweat with chilli, sage and rosemary 10 min.
+4. Return all the meat; add the wine; reduce by half.
+5. Add tomatoes; cover; simmer 1 h 30 min, adding water if needed, until all the meats are tender; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 3 h, or cook-chill below 10 °C within 90 min.
+## SERVICE
+1. Slice the bread 1.5 cm; toast; rub with cut garlic.
+2. To serve: 380 g mixed meats in their sauce in a warm deep plate over 1 slice garlic-rubbed toast (50 g); serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ c4fc7412
+## AGNELLO
+1. Cut the lamb into 5 cm pieces; pat dry; season.
+2. Brown in oil with crushed garlic and rosemary.
+3. Add the wine; reduce; add the water; cover; cook 1 h 15 min until tender; core ≥ 75 °C (record).
+4. Cook-chill the base if not serving at once: below 10 °C within 90 min.
+## CACIO E OVA
+1. Beat the eggs with grated pecorino, lemon juice and chopped parsley.
+2. Take the hot lamb off the heat; pour over the egg mix; stir 1–2 min until creamy, not scrambled; core ≥ 75 °C (record).
+## SERVICE
+1. Finish per batch; serve within 30 min.
+2. To serve: 300 g lamb in its egg-pecorino sauce on a warm plate with parsley; serve at once.
+st Lamb base cook-chill 0–4 °C 72 h; finish with egg per batch.
+
+@@ 70ca3c56
+## CONIGLIO
+1. Joint each rabbit into 10 pieces; pat dry; season.
+2. Brown in oil with whole peeled garlic in a wide terracotta pot.
+3. Add the wine; reduce by half.
+4. Add halved tomatoes, chilli and thyme; cover; cook gently 50 min, turning the pieces, until tender; core ≥ 75 °C (record).
+5. Add torn basil at the end; season.
+6. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+## SERVICE
+1. Keep the extra sauce for bucatini as a first course if wished.
+2. To serve: 350 g rabbit with tomatoes in a warm terracotta dish; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ fab8597e
+## BOMBETTE
+1. Slice the collar 5 mm (50 slices); bat to 10 × 6 cm between film.
+2. Cut the caciocavallo into 50 sticks of 8 g; chop the parsley.
+3. Lay pancetta, cheese, parsley and pepper on each slice; season; roll tight.
+4. Thread 5 per skewer; keep at 0–4 °C.
+5. Grill or roast at 220 °C 12–15 min, turning, until browned and the cheese starts to ooze; core ≥ 75 °C (record).
+## SERVICE
+1. Rest 2 min; remove the skewers.
+2. To serve: 4 bombette (200 g) straight off the grill on a warm plate with a lemon wedge; serve at once.
+st Rolled raw 0–4 °C 48 h; cook to order.
