@@ -26,7 +26,7 @@
   </div>
 {/if}
 <style>
-  .lnk { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+  .lnk { background: none; border: 0; padding: 12px 0; min-height: 44px; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
   .ok { color: var(--ok); font-weight: 600; }
   .rfx { display: grid; gap: 10px; padding: 14px; margin-top: 10px; color: var(--ink); font-size: 14px; max-width: 560px; }
   .ch { display: flex; flex-wrap: wrap; gap: 6px; }

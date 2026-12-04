@@ -43,10 +43,17 @@
     Admin: () => import("./screens/Admin.svelte"),
   };
   import { load } from "./core/catalog";
+  import { autoOffline } from "./core/offline";
   import { track, cloud } from "./core/cloud.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
-  load().then(() => (ready = true)).catch((e) => (err = String(e?.message || e)));
+  load().then(() => { ready = true; setTimeout(autoOffline, 20e3); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
+  // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
+  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "review", "game", "leaders", "account", "onboard"]);
+  // First start from a link (a shared tech card, a guest QR, a lesson): that page first, the welcome tour later on Today
+  let tourHold = $state(router.route.view !== "today");
+  $effect(() => { if (rt.view === "today") tourHold = false; });
+  const early = $derived(NOCAT.has(rt.view) || (rt.view === "tool" && rt.arg !== "menu"));
   $effect(() => { const v = rt.view; track(v === "tool" ? "tool:" + rt.arg : "view:" + v); });
   addEventListener("keydown", (e) => { if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !(e.target as HTMLElement)?.closest("input,textarea,select")) { e.preventDefault(); searching = true; } });
 </script>
@@ -54,7 +61,7 @@
 <main style="view-transition-name: main">
   {#if err}
     <div class="page boot"><h2>Could not load the recipe library</h2><p class="note">Check your connection and reload. ({err})</p></div>
-  {:else if !ready}
+  {:else if !ready && !early}
     <div class="page boot sk" aria-busy="true" aria-label="Loading the recipe library"><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><span>Lighting the burner…</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
   {:else if rt.view === "today"}<Today />
@@ -93,7 +100,7 @@
 <TimerBar />
 <Toast />
 <Search bind:open={searching} />
-{#if ready && tour.on && rt.view !== "cook" && rt.view !== "guest"}<Tour />{/if}
+{#if ready && tour.on && !tourHold && rt.view !== "cook" && rt.view !== "guest"}<Tour />{/if}
 <style>
   .fresh { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: var(--sh-3, 0 8px 24px rgba(0,0,0,.25)); max-width: calc(100vw - 32px); }
   .fresh button { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }

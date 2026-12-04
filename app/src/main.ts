@@ -4,15 +4,23 @@ import { migrate } from "./core/store.svelte";
 import { applyTheme } from "./core/ui.svelte";
 import { startStats, autoCopy, refresh, cloud, bootSync } from "./core/cloud.svelte";
 import { startReminders } from "./core/remind";
+import { moveHome } from "./core/move";
 
-migrate();
-applyTheme();
-startStats(); autoCopy();
-if (cloud.a.token) refresh().catch(() => {});
-// The screens load after the other devices' changes are in (at most 2.5 s), so they show the newest data.
-bootSync().then(() => import("./App.svelte")).then(({ default: App }) => { mount(App as any, { target: document.getElementById("app")! } as any); startReminders(); });
+// The app now lives at app.toquebook.app; the old address hands over the saved data once and then forwards.
+moveHome().then((away) => {
+  if (away) return;
+  migrate();
+  applyTheme();
+  startStats(); autoCopy();
+  if (cloud.a.token) refresh().catch(() => {});
+  // The screens load after the other devices' changes are in (at most 1.2 s; never when offline), so they show the newest data.
+  bootSync().then(() => import("./App.svelte")).then(({ default: App }) => { mount(App as any, { target: document.getElementById("app")! } as any); startReminders(); });
 
-// Offline: the service worker for /v3/ only. The 2.x app keeps its own sw.js at the site root.
-if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  addEventListener("load", () => { navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js", { scope: import.meta.env.BASE_URL }).catch(() => {}); });
-}
+  // Offline: the service worker for /v3/ only. The 2.x app keeps its own sw.js at the site root.
+  if ("serviceWorker" in navigator && import.meta.env.PROD) {
+    addEventListener("load", () => { navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js", { scope: import.meta.env.BASE_URL }).catch(() => {}); });
+    // The app opens from its saved copy at once; when a new version has installed in the background,
+    // the next tap on a link reloads into it (the page and its files always come from one version).
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => addEventListener("hashchange", () => location.reload(), { once: true }), { once: true });
+  }
+});

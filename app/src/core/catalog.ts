@@ -11,7 +11,7 @@ export interface Recipe {
   hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number];
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
 }
-export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null }
+export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[] }
 export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";
@@ -112,7 +112,12 @@ export async function detail(r: Recipe): Promise<Detail> {
     return { yl: "", c: u.ing.length || u.steps.length ? [["", [], u.ing.map((x) => [x[0], x[1]] as [string, number | string]), u.steps]] : [], st: u.st || "", al: "", nu: null };
   }
   if (!cache.has(slug)) cache.set(slug, fetch(ROOT + "r/" + slug + ".json").then((x) => { if (!x.ok) throw new Error("http"); return x.json(); }).catch((e) => { cache.delete(slug); throw e; }));
-  const all = await cache.get(slug)!; return all[r.id];
+  const all = await cache.get(slug)!;
+  if (!all[r.id]) { // a saved copy older than index.json: ask the network once
+    const x = await fetch(ROOT + "r/" + slug + ".json?fresh=1").then((y) => (y.ok ? y.json() : null)).catch(() => null);
+    if (x) { cache.set(slug, Promise.resolve(x)); return x[r.id]; }
+  }
+  return all[r.id];
 }
 
 /* ---------- search ---------- */

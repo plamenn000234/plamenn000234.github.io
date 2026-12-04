@@ -33,7 +33,7 @@
     return true;
   }
   $effect(() => {
-    untrack(() => wake(true).then((ok) => { awake = ok; if (!ok) toast.show("This browser can't keep the screen on"); }));
+    untrack(() => wake(true).then((ok) => { awake = ok; if (!ok) { try { if (!sessionStorage.getItem("bb-wake-told")) { sessionStorage.setItem("bb-wake-told", "1"); toast.show("This browser can't keep the screen on"); } } catch {} } }));
     const vis = () => { if (document.visibilityState === "visible" && !lock && !window.ChefsheetApp) wake(true); };
     const key = (e: KeyboardEvent) => { if (e.key === "ArrowRight" || e.key === " ") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") exit(); };
     document.addEventListener("visibilitychange", vis); addEventListener("keydown", key);
@@ -64,7 +64,7 @@
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
-      <div class="sh"><p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} mood={2} />{/if}</div>
+      <div class="sh"><p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} mood={2} sleepy />{/if}</div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>{/key}
       {#if i === 0 && note}<p class="next cn"><span>My notes</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>Next</span>{steps[i + 1].s}</p>{/if}

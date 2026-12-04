@@ -43,8 +43,12 @@ import java.util.concurrent.Executor;
 
 public class MainActivity extends Activity {
 
-    static final String HOST = "plamenn000234.github.io";
-    static final String HOME = "https://" + HOST + "/";
+    /* The app moved to app.toquebook.app. Until the cook's saved data has been handed over (the old address
+       does it by itself, once), the app starts at the old address; after that it starts at the new one. */
+    static final String HOST = "app.toquebook.app";
+    static final String OLD_HOST = "plamenn000234.github.io";
+    static final String SITE_HOST = "toquebook.app";
+    static final java.util.regex.Pattern CARD = java.util.regex.Pattern.compile("^(?:/es)?/r/[^/]*-([0-9a-f]{8})/?$");
     static final int REQ_SAVE = 41;
 
     WebView web;
@@ -114,7 +118,7 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " ChefsheetApp/4");
+        s.setUserAgentString(s.getUserAgentString() + " ChefsheetApp/5"); // 5 = can open app.toquebook.app
 
         web.addJavascriptInterface(new Bridge(), "ChefsheetApp");
         web.setWebChromeClient(new WebChromeClient());
@@ -122,9 +126,17 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
-                if ("https".equals(u.getScheme()) && HOST.equals(u.getHost())) return false;
+                if (isApp(u)) return false;
+                String card = cardUrl(u);
+                if (card != null) { view.loadUrl(card); return true; }
                 openExternal(u);
                 return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (url != null && url.startsWith("https://" + HOST + "/") && !moved())
+                    getPreferences(MODE_PRIVATE).edit().putBoolean("moved", true).apply();
             }
 
             @Override
@@ -143,10 +155,35 @@ public class MainActivity extends Activity {
         else web.loadUrl(startUrl(getIntent()));
     }
 
+    boolean moved() { return getPreferences(MODE_PRIVATE).getBoolean("moved", false); }
+
+    String home() { return "https://" + (moved() ? HOST : OLD_HOST) + "/"; }
+
+    static boolean isApp(Uri u) {
+        return "https".equals(u.getScheme()) && (HOST.equals(u.getHost()) || OLD_HOST.equals(u.getHost()));
+    }
+
+    /** A tech card page on toquebook.app (/r/<name>-<id>/ or /es/r/…) opens that card in the app. */
+    String cardUrl(Uri u) {
+        if (!"https".equals(u.getScheme()) || u.getPath() == null) return null;
+        String h = u.getHost();
+        if (!SITE_HOST.equals(h) && !("www." + SITE_HOST).equals(h)) return null;
+        java.util.regex.Matcher m = CARD.matcher(u.getPath());
+        return m.matches() ? home() + "v3/#r-" + m.group(1) : null;
+    }
+
     String startUrl(Intent i) {
         Uri d = i != null ? i.getData() : null;
-        if (d != null && "https".equals(d.getScheme()) && HOST.equals(d.getHost())) return d.toString();
-        return HOME;
+        if (d != null) {
+            if (isApp(d)) {
+                // before the hand-over, links to the new address go through the old one so no saved data is left behind
+                if (HOST.equals(d.getHost()) && !moved()) return d.buildUpon().authority(OLD_HOST).build().toString();
+                return d.toString();
+            }
+            String card = cardUrl(d);
+            if (card != null) return card;
+        }
+        return home();
     }
 
     @Override

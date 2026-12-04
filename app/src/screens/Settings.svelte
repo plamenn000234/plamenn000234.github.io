@@ -9,7 +9,8 @@
   import { backup, restore, read, KEYS } from "../core/store.svelte";
   import { mineList, ROOT } from "../core/catalog";
   import { saveFile, today } from "../core/files";
-  import { saveOffline } from "../core/offline";
+  import { saveOffline, autoOffline, autoOn, autoKey } from "../core/offline";
+  let offAuto = $state(autoOn());
   import { tour } from "../core/tour.svelte";
   import { NEWS } from "../core/news.svelte";
   import { H } from "../core/haccp.svelte";
@@ -66,8 +67,10 @@
 
   <section class="card pad st">
     <h2>Without internet</h2>
-    <p class="note">Tools, lessons and recipes you opened already work offline. Save every collection to open any recipe without a connection.</p>
-    <div><Button icon="check" onclick={saveOffline}>Save all recipes</Button></div>
+    <p class="note">Tools, lessons and recipes you opened already work offline.</p>
+    <label class="sw"><input type="checkbox" checked={offAuto} onchange={(e) => { offAuto = (e.target as HTMLInputElement).checked; try { localStorage.setItem(autoKey, offAuto ? "1" : "0"); } catch {} if (offAuto) autoOffline(); }} />
+      <span><b>Keep every recipe on this device</b><small>Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.</small></span></label>
+    <div><Button icon="check" onclick={saveOffline}>Save all recipes now</Button></div>
   </section>
 
   <section class="card pad st">
@@ -153,7 +156,7 @@
   .rr input, .tc input { padding: 8px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); font-size: 15px; color: var(--ink); }
   .tc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .tc .chip { border: 0; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; }
-  .sw { display: flex; gap: 12px; align-items: flex-start; } .sw input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+  .sw { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; cursor: pointer; } .sw input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
   .sw span { display: grid; gap: 2px; } .sw b { font-weight: 600; font-size: 15px; } .sw small { font-size: 13px; color: var(--muted); }
   .ver { margin: 18px 0 8px; text-align: center; }
 </style>

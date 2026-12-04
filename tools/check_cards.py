@@ -1,8 +1,10 @@
 # Checks every tech card in index.json has its detail in r/<collection>.json with ingredients and steps.
 # Run from the repo root: python3 tools/check_cards.py  (fails on missing files, details, ingredients or steps)
 import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import json,os,math,collections
+import json,os,math,collections,re
 d=json.load(open('index.json')); F=d['folders']; R=d['r']
+ids_all={a[0] for a in R}
+names=collections.Counter(a[1].lower() for a in R)
 cache={}; prob=collections.Counter(); ex={}
 def bad(k,id): prob[k]+=1; ex.setdefault(k,id)
 for a in R:
@@ -29,8 +31,16 @@ for a in R:
     if a[5] is not None and isinstance(a[5],(int,float)) and a[5]>3000: bad('portion>3kg',rid)
     if not a[8]: bad('no kcal',rid)
     if not a[10]: bad('no order lines',rid)
+    txt=json.dumps(x,ensure_ascii=False)
+    if re.search(r'\\\\[<>*_#\[\]]',txt): bad('markdown escape',rid)
+    if re.search(r'\bTTKs?\b',txt): bad('TTK abbreviation',rid)
+    h=(x.get('nu') or {}).get('h')
+    if h and (h[0]+h[1]+h[2]>100.5 or h[3]>905 or h[1]>100): bad('per 100 g impossible',rid)
+    for l in x.get('ln') or []:
+        if l not in ids_all: bad('broken link',rid)
 ids=[a[0] for a in R]; 
+if max(names.values())>1: bad('duplicate name',[k for k,v in names.items() if v>1][0])
 print('recipes',len(R),'dup ids',len(ids)-len(set(ids)))
 print(dict(prob)); print(ex)
-hard = {k: v for k, v in prob.items() if k in ('no file', 'no detail', 'no sections', 'no ingredients', 'no steps', 'empty ingredient name', 'bad qty', 'empty step', 'batch<1')}
+hard = {k: v for k, v in prob.items() if k in ('no file', 'no detail', 'no sections', 'no ingredients', 'no steps', 'empty ingredient name', 'bad qty', 'empty step', 'batch<1', 'markdown escape', 'TTK abbreviation', 'per 100 g impossible', 'broken link', 'duplicate name')}
 if hard or len(ids) != len(set(ids)): raise SystemExit('FAILED: ' + str(hard))

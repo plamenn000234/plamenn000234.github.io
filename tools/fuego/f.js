@@ -1,11 +1,13 @@
 // Fuego on toquebook.app: the same Rive file as in the app. Every <span class="fgo"> shows a still picture first;
 // after the page has loaded and the browser is idle, the Rive runtime (~90 KB gz + WASM) replaces it with the live flame.
-// No WebGL2 or "reduce motion" on: the picture stays. data-mood is his resting face (0 calm, 1 unimpressed).
+// No WebGL2, "reduce motion", Data Saver or a 2G/3G connection: the picture stays. data-mood is his resting face (0 calm, 1 unimpressed).
 (function () {
   var els = [].slice.call(document.querySelectorAll(".fgo"));
   if (!els.length) return;
   try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
   try { if (!document.createElement("canvas").getContext("webgl2")) return; } catch (e) { return; }
+  // Data Saver or a slow connection: the still picture stays (the live flame costs ~1 MB)
+  try { var c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ""))) return; } catch (e) {}
 
   function idle(f) { "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400); }
   function start() {

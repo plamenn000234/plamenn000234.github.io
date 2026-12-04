@@ -1,5 +1,6 @@
 // Training progress in bb-learn (same shape as 2.x): lessons done, test results, mistakes to repeat,
 // card of the day with a streak, and tasks a chef sends to a cook by link.
+import { APP } from "./move";
 import { Persisted, KEYS } from "./store.svelte";
 import { LD, type Module } from "./learn";
 import { R, type Recipe } from "./catalog";
@@ -59,7 +60,7 @@ export function submitQuiz(m: Module, answers: Record<number, number>) {
 }
 
 /* ---------- tasks from a chef: #l-<id>?by=Name&due=YYYY-MM-DD or #quiz-<id>?by=… ---------- */
-export const SITE = "https://plamenn000234.github.io/";
+export const SITE = APP;
 const tParts = (k: string) => { const i = k.indexOf(":"); return [k.slice(0, i), k.slice(i + 1)]; };
 export function taskTitle(k: string) {
   const [ty, id] = tParts(k);

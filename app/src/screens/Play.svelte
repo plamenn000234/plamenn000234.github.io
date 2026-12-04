@@ -68,7 +68,7 @@
     stats.forEach(([n, l], i) => { const x = 80 + (i % 2) * 470, y = 540 + Math.floor(i / 2) * 190; g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.roundRect(x, y, 450, 160, 28); g.fill(); g.fillStyle = "#FFC58F"; g.font = F(800, 70); g.fillText(n, x + 34, y + 92); g.fillStyle = "#AEB5BE"; g.font = F(500, 30); g.fillText(l, x + 34, y + 136); });
     g.fillStyle = "#9AA2AC"; g.font = F(600, 30); g.fillText(`BADGES · ${got.length} OF ${BADGES.length}`, 80, 990);
     got.slice(0, 12).forEach((b, i) => { const x = 120 + (i % 6) * 150, y = 1090 + Math.floor(i / 6) * 140; g.fillStyle = "#1C2026"; g.beginPath(); g.arc(x, y, 56, 0, 7); g.fill(); g.strokeStyle = "#E0A84A"; g.lineWidth = 5; g.stroke(); g.fillStyle = "#FF8A4C"; g.font = F(800, b.mark.length > 2 ? 30 : 40); g.textAlign = "center"; g.fillText(b.mark, x, y + 14); g.textAlign = "left"; });
-    g.fillStyle = "#6B737D"; g.font = F(500, 26); g.fillText("plamenn000234.github.io · professional kitchen training", 80, 1310);
+    g.fillStyle = "#6B737D"; g.font = F(500, 26); g.fillText("toquebook.app · professional kitchen training", 80, 1310);
     const blob: Blob | null = await new Promise((r) => c.toBlob(r, "image/png")); if (!blob) return;
     saveFile("Toquebook_Cook_Card_" + fileBase(v.name || "cook") + ".png", await blob.arrayBuffer());
   }

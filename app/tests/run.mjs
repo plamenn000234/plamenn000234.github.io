@@ -13,6 +13,9 @@ async function test(name, fn) {
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
+// The account tests need the local API: start it here when nobody runs it (node server/dev.mjs does the same by hand)
+let apiSrv = null;
+try { await fetch("http://localhost:8787/"); } catch { apiSrv = await (await import("../../server/dev.mjs")).serve(8787); }
 const b = await chromium.launch();
 async function page(opts = {}) {
   const ctx = await b.newContext({ viewport: opts.vp || { width: 390, height: 844 }, deviceScaleFactor: process.env.SHOTS ? 2 : 1, colorScheme: opts.dark ? "dark" : "light" });

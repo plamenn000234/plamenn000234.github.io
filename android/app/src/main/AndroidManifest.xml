@@ -34,6 +34,23 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="plamenn000234.github.io" />
             </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="app.toquebook.app" />
+            </intent-filter>
+            <!-- tech card pages on the site open the card in the app -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="toquebook.app" />
+                <data android:host="www.toquebook.app" />
+                <data android:pathPrefix="/r/" />
+                <data android:pathPrefix="/es/r/" />
+            </intent-filter>
         </activity>
 
         <receiver android:name=".TimerReceiver" android:exported="false" />

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Builds the app address (app.toquebook.app, Cloudflare Pages project "toquebook-app") into app_dist/.
+# The app is already built and committed in v3/; this only copies what the app needs, at the same paths
+# as on plamenn000234.github.io, so every link and the saved-data hand-over keep working.
+set -euo pipefail
+rm -rf app_dist && mkdir -p app_dist
+cp -r v3 r img .well-known app_dist/
+cp index.html 404.html index.json learn.json manifest.json sw.js privacy.html terms.html \
+   icon-192.png icon-512.png icon-maskable-512.png app_dist/
+printf 'User-agent: *\nDisallow: /\n' > app_dist/robots.txt   # the site (toquebook.app) is the one for search engines
+# the old address checks this before it moves anyone here
+printf '{"app":"toquebook"}\n' > app_dist/alive.json
+cat > app_dist/_headers <<'H'
+/alive.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+/v3/sw.js
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/v3/index.html
+  Cache-Control: no-cache
+/.well-known/assetlinks.json
+  Content-Type: application/json
+H
+echo "app_dist: $(find app_dist -type f | wc -l) files"

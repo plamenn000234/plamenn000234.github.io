@@ -6,3 +6,4 @@ android/local.properties
 *.jks
 __pycache__/
 site/
+app_dist/
