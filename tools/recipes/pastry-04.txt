@@ -224,7 +224,7 @@ Yield | 1250
 st Shaped unbaked −18 °C 1 month. Baked same day.
 
 === Croissant Dough · Laminating Schedule · 3 Single Turns
-at Viennoiserie Lab / Lamination Technique · N 30 · pg 75 · portions
+at Viennoiserie Lab / Croissant Variations · N 30 · pg 75 · portions
 tag Breakfast / -
 ## DOUGH
 Strong bread flour | 1000
