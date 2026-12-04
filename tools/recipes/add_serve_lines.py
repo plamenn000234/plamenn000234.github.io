@@ -8,8 +8,11 @@ COLD=re.compile(r'chill|0–4 °C|0–3 °C|cold|ice|≤ ?5 °C',re.I)
 def nm(c):
     n=re.sub(r'\s*[·(].*$','',c[0]).strip().lower()
     return n
-def fmt(g):
-    return f'{g:.0f} g' if g>=10 else f'{g:.1f} g'.replace('.0 g',' g')
+U='g'
+def fmt(g,u=None):
+    u=u or U
+    if u=='L': return f'{g:g} L'
+    return f'{g:.0f} {u}' if g>=10 else f'{g:.1f} {u}'.replace(f'.0 {u}',f' {u}')
 NOV=set('sauces prep-mise-en-place stocks-fonds-consomm-s marinades fermentation-pickling butchery-yield-tests salumi-dry-curing house-dairy-cheese-making breakfast-preserves bakery-bread sourdough-long-fermentation-bread viennoiserie-lab sugar-chocolate-decor bonbons-confectionery drinks bar-lounge batch-cocktails-event-punches classic-cocktails-bar-spec zero-proof-hot-beverages sous-vide-cook-chill fine-dining-components gluten-free-bakery-pastry asian-p-tisserie p-tisserie-boutique celebration-wedding-cakes canapes cheese-course-trolley texture-modified-meals-iddsi'.split())
 FOLDER=''
 USE=set('stocks-fonds-consomm-s marinades fermentation-pickling butchery-yield-tests house-dairy-cheese-making breakfast-preserves sous-vide-cook-chill fine-dining-components prep-mise-en-place'.split())
@@ -18,7 +21,8 @@ def build(k,v):
     r=R.get(k); 
     if not r: return None
     N=r[4]; pg=r[5]; unit=r[6]
-    if not N or unit!='g' or pg<10 or re.search(r'reference|guide|chart|card\b',r[1],re.I): return None
+    if not N or unit not in ('g','ml','L') or not pg or re.search(r'reference|guide|chart|card\b|protocol|handling|tableside|breakdown|stages|calibration|\bspec\b',r[1],re.I): return None
+    global U; U=unit
     parts=[]
     for c in v['c']:
         if ASM.search(c[0]) and not any(i[0]=='Yield' for i in c[2]): continue
@@ -26,8 +30,9 @@ def build(k,v):
         if not y or ASM.search(c[0]): continue
         g=y[0]/N
         if g<1: continue
-        parts.append((g,f'{fmt(g)} {nm(c)}'))
+        parts.append((g,f'{fmt(g,"g")} {nm(c)}'))
     tot=sum(g for g,_ in parts)
+    if U!='g': parts=[]
     if any(re.search(r'dough|batter|levain|détrempe|& ?(bake|fry|top|serve|cook)|\bfry\b|\bcook\b|\bprep\b|seal|shape|lamination|skin|wrap|fill\b|stuff\b',t,re.I) for _,t in parts): parts=[]
     parts=[t for g,t in parts] if parts and abs(tot-pg)<=0.1*pg and max(g for g,_ in parts)<0.9*pg else []
     st=v['st']; last=' '.join(v['c'][-1][3][-2:])
@@ -45,8 +50,9 @@ def build(k,v):
     if CN and HN: hot=None
     elif CN: hot='cold'
     elif HN: hot='hot'
-    use = FOLDER in USE or N==1
-    base=((f'To use: batch ≈ {fmt(pg)}' if N==1 else f'To use: portion {fmt(pg)}')+'; label with name, date and use-by' if use else f'To serve: {fmt(pg)} per portion')
+    use = FOLDER in USE or N==1 or bool(re.search(r'\bstock\b|\bfond\b|fumet|court-bouillon|\boil\b|\brub\b|spice blend|seven-spice|ras el hanout|za.atar|hawaij|\bblend\b|marinade|\bbrine\b|\bcure\b',r[1],re.I) and not re.search(r'soup|consommé',r[1],re.I))
+    if pg<30 and FOLDER not in ('p-tisserie-boutique','bonbons-confectionery'): use=True
+    base=((f'To use: batch ≈ {fmt(pg)}' if N==1 and pg>=50 else f'To use: portion {fmt(pg)}')+'; label with name, date and use-by' if use else f'To serve: {fmt(pg)} per portion')
     if len(parts)>=2 and not use: base+=' ('+', '.join(parts)+')'
     bowl=bool(re.search(r'soup|zuppa|minestr|broth|chowder|bisque|ramen|\bpho\b|laksa|congee|\bbowl\b|velouté|consommé|shorba|chorba|borscht|\bsopa\b',R[k][1],re.I))
     return base, (hot, hx, bowl, use)
@@ -60,7 +66,7 @@ def apply(f,dry=False):
         line,hot=b
         last=v['c'][-1][3]
         hot,hx,bowl,use=hot
-        if FOLDER in NOV or (BAKE.search(R[k][1]) and not hx): hot=None
+        if FOLDER in NOV or U!='g' and not bowl or (BAKE.search(R[k][1]) and not hx): hot=None
         tail={'hot':(', in a warm bowl' if bowl else ', on a warm plate')+(', above 63 °C' if hx else ''),'cold':(', in a chilled bowl' if bowl else ', on a chilled plate')}.get(hot,'')
         if use: new=line+'.'; last.append(new)
         elif last and re.match(r'(Serve|Plate|Plating|Present|Garnish|Finish|Dress|Portion|Divide|Spoon|Arrange)',last[-1]) and re.search(r'\d+ ?g\b',last[-1]):
