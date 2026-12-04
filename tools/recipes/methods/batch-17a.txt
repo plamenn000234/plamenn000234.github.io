@@ -1,0 +1,336 @@
+#! Method rewrite batch 17a · 04.12.2026 · Pre-batched classics, punch bowls and sangria, fresh juices and the first classic bar specs (highballs, spritz, sours).
+
+@@ 6ba3d2b8
+## BATCH
+1. Weigh the vodka, coffee liqueur, cold brew concentrate and sugar syrup into a clean, sanitised container; stir 30 s.
+2. Funnel into clean bottles; label with name, ABV approx., date and use-by; no declared allergens; 18+ only.
+3. Chill at 0–4 °C; the cold brew limits shelf life to 5 days.
+4. Chill the coupes in the freezer or on ice at least 10 min before service.
+5. Per drink: shake 90 g batch very hard with cubed ice 10–15 s for the crema (or charge in a cream whipper with N₂O); double strain.
+6. To serve: 90 g per serve in a chilled coupe, 3 coffee beans on the foam.
+st Bottled 0–4 °C up to 5 days (cold brew limits shelf life).
+
+@@ 2b14ec6e
+## BATCH
+1. Weigh the rye, sweet vermouth, bitters and filtered water into a clean container (the water replaces stirring dilution); stir 30 s.
+2. Funnel into clean bottles; label with name, ABV approx., date, use-by and allergens (sulphites); 18+ only.
+3. Store in the freezer at −18 °C so it pours ice-cold without stirring (the alcohol stops it freezing), or at 0–4 °C.
+4. Chill the coupes at least 10 min before service.
+5. Per drink: pour 94 g from the frozen bottle into the chilled coupe, or stir over ice 10 s if stored at 0–4 °C.
+6. To serve: 94 g per serve in a chilled coupe, cherry on a pick.
+st Bottled 0–4 °C or −18 °C up to 4 weeks (no citrus).
+
+@@ 991f3745
+## BATCH
+1. Juice the limes (or make the house super juice) on the day; keep at 0–4 °C.
+2. Weigh the tequila, orange liqueur, lime, agave syrup and water into a clean container; stir 30 s.
+3. Funnel into bottles; label with name, ABV approx., date and use-by; no declared allergens; 18+ only.
+4. Keep at 0–4 °C and use within 24 h (fresh lime).
+5. Rim half of each rocks glass with lime and salt; fill with fresh ice.
+6. Per drink: short, hard shake of 110 g batch with ice 5–8 s; strain over the ice.
+7. To serve: 110 g per serve in the salt-rimmed rocks glass, lime wheel.
+st Citrus batch 0–4 °C 24 h only.
+
+@@ 7b0fd868
+## BATCH
+1. Weigh the gin, Campari, sweet vermouth and filtered water into a clean container (the water replaces stirring dilution); stir 30 s.
+2. Funnel into clean bottles; label with name, ABV approx., date, use-by and allergens (sulphites); 18+ only.
+3. Chill at 0–4 °C or in the freezer for at least 4 h before service.
+4. Prepare orange peels per shift (no pith); keep covered at 0–4 °C.
+5. Per drink: pour 108 g over a large clear cube in a rocks glass; express the orange peel over the top.
+6. To serve: 108 g per serve over a large ice cube, orange twist.
+st Bottled 0–4 °C or −18 °C up to 4 weeks (no citrus).
+
+@@ 38a919ba
+## BATCH
+1. Weigh the bourbon, demerara syrup, both bitters and filtered water into a clean container; stir 30 s until the syrup dissolves.
+2. Funnel into clean bottles; rest 24 h so the bitters integrate.
+3. Label with name, ABV approx., date and use-by; no declared allergens; 18+ only.
+4. Chill at 0–4 °C or in the freezer before service.
+5. Per drink: pour 82 g over a large clear cube in a rocks glass; express the orange peel over the top and drop it in.
+6. To serve: 82 g per serve over a large ice cube, orange twist.
+st Bottled 0–4 °C or −18 °C up to 4 weeks (no citrus).
+
+@@ c355fb6c
+## OLEO-SACCHARUM
+1. Peel the lemons with no pith; rub the peels with the sugar; cover and leave 2–4 h at room temperature until syrupy.
+2. Add the lemon juice; stir to dissolve; strain out the peels; chill at 0–4 °C.
+## BASE
+3. Mix the oleo with the cognac and orange liqueur; chill at 0–4 °C; label with name, date, use-by and allergens (sulphites); 18+ only.
+## SPARKLING
+4. Chill the champagne to 4–6 °C; set a large ice block in the bowl.
+5. Pour the base over the ice; add the champagne gently down the side; stir once; keep the bowl max 2 h, then discard.
+6. To serve: 120 g per portion ladled into coupes (25 g oleo-saccharum, 20 g base, 75 g sparkling).
+st Base without sparkling 0–4 °C up to 24 h; in the bowl max 2 h on a large ice block; discard leftovers.
+
+@@ fd614a25
+## PER 50
+1. Chill the prosecco, cordial and sparkling water to 4–6 °C; wash the limes and mint.
+2. Cut the limes into wedges and wheels; pick the mint.
+3. Per jug: fill with ice; add 60 g cordial, then 375 g prosecco, then 150 g soda; add lime and mint; stir once only.
+4. Build each jug max 15 min before service so it stays sparkling.
+5. Label the cordial with date and use-by; allergens (sulphites); 18+ only.
+6. To serve: 124 g per glass poured into a wine glass over ice, mint sprig and lime wheel.
+st Cordial 0–4 °C per its label; jugs max 2 h, then discard.
+
+@@ 9997ff9c
+## OLEO-SACCHARUM
+1. Peel the lemons with no pith; rub the peels with the sugar; cover and leave 2–4 h until syrupy.
+2. Add the lemon juice; stir to dissolve; strain out the peels.
+## PUNCH BASE
+3. Brew the tea 4 min at 95 °C; strain; cool to below 10 °C within 90 min.
+4. Combine the oleo, spirits, peach liqueur and tea; add the ice water for dilution; chill at 0–4 °C.
+5. Label with name, date and use-by; no declared allergens; 18+ only.
+6. Pour over a single large ice block in the bowl; keep the bowl max 2 h, then discard.
+7. To serve: 115 g per portion (25 g oleo-saccharum, 90 g punch base) in a punch cup, nutmeg grated on top.
+st Base 0–4 °C up to 24 h; in the bowl max 2 h on a large ice block; discard leftovers.
+
+@@ 95e95ad9
+## SLUSH MIX
+1. Chill all ingredients to 0–4 °C.
+2. Blend the rum, strawberry purée, lime juice, syrup and water until smooth.
+3. Check the sugar with a refractometer: 14–16 °Bx (too low freezes solid, too high stays liquid); correct with syrup or water.
+4. Label with name, date and use-by; no declared allergens; 18+ only.
+5. Fill the clean slush machine at least 1 h before service; run at about −4 °C.
+6. Empty and clean the machine at the end of each day.
+7. To serve: 120 g per glass, lime wheel.
+st Mix 0–4 °C 24 h; in the machine for one service; clean the machine daily.
+
+@@ acf1eeef
+## BASE
+1. Juice the lemons on the day; mix with the gin, sweet vermouth and orange liqueur.
+2. Chill at 0–4 °C; label with name, date, use-by and allergens (sulphites); 18+ only.
+## TOP & GARNISH
+3. Wash the fruit and mint; slice the cucumber and oranges thin; halve the strawberries; keep at 0–4 °C max 4 h.
+4. Chill the ginger ale to 4–6 °C.
+5. Per jug: 1 part base to 1.2 parts ginger ale over ice with the fruit and mint; stir once.
+6. To serve: 135 g per glass (50 g base, 85 g ginger ale) in a highball over ice with cucumber, strawberry and mint; serve at once.
+st Base 0–4 °C up to 24 h (fruit added max 4 h before service).
+
+@@ 9f093180
+## PUNCH
+1. Juice the limes on the day.
+2. Mix the rum, lime, demerara syrup, grenadine and bitters; taste for balance (sharp but rounded).
+3. Add the ice water; chill at 0–4 °C.
+4. Label with name, date and use-by; no declared allergens; 18+ only.
+5. Use within 24 h; stir before each pour.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 101 g per serve over crushed ice in a highball, a dash of Angostura on top, grated nutmeg and an orange slice.
+st Batch 0–4 °C max 24 h.
+
+@@ 7d234b9d
+## MACERATION
+1. Wash the fruit; slice the oranges and lemons 5 mm; dice the apples 1 cm.
+2. Dissolve the sugar in the brandy and liqueur; combine with the wine, fruit and cinnamon.
+3. Macerate at 0–4 °C 4–12 h; remove the cinnamon.
+4. Label with name, date, use-by and allergens (sulphites); 18+ only.
+## TOP-UP
+5. Pour into dispensers or jugs on ice; top with sparkling water just before service.
+6. To serve: 126 g per glass (106 g maceration, 20 g top-up) with some of the fruit.
+st Base 0–4 °C up to 24 h; in the dispenser max 2 h on ice; discard leftovers.
+
+@@ 5d0e50a7
+## MACERATION
+1. Wash the fruit; slice the peaches and lemons; dice the apples 1 cm.
+2. Combine with the wine, elderflower liqueur and brandy.
+3. Macerate at 0–4 °C 2–4 h (longer turns the fruit soft).
+4. Label with name, date, use-by and allergens (sulphites); 18+ only.
+## SPARKLING
+5. Chill the cava to 4–6 °C; top each jug 50/50 with cava just before service; slap the mint into each glass.
+6. To serve: 122 g per glass (76 g maceration, 46 g sparkling) with fruit and mint.
+st Base 0–4 °C up to 24 h; jugs max 2 h; discard leftovers.
+
+@@ ba77cca6
+## JUICE
+1. Chill the pineapples to 0–4 °C; wash the outside before cutting.
+2. Peel and core; cut into chunks (≈ 3.5 kg).
+3. Press through a clean cold-press juicer with the mint; add the lime juice.
+4. Skim the foam; taste for sweet-sour balance.
+5. Pour into a clean, chilled jug; label with name, date and use-by; no declared allergens.
+6. Keep at 0–4 °C; stir before pouring; clean the juicer straight after use.
+7. To serve: 200 g per glass, over ice on request.
+st 0–4 °C 24 h.
+
+@@ 46c245d0
+## SMOOTHIE
+1. Soak the oats in a third of the kefir 30 min at 0–4 °C.
+2. Wash the berries if fresh; peel the bananas.
+3. Blend with the remaining kefir, berries, bananas and honey until smooth, in batches of max 2 kg.
+4. Taste for sweetness; thin with kefir if too thick.
+5. Keep at 0–4 °C in a covered jug; label with name, date, time and allergens (gluten, milk).
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g per glass, stirred before pouring.
+st 0–4 °C 12 h.
+
+@@ c45fd9b7
+## JUICE
+1. Wash and dry the watermelon; peel; cut into chunks (≈ 4 kg flesh).
+2. Blend with the mint in batches; strain through a fine sieve; add the lime.
+3. Taste for sweetness and acidity.
+4. Label with name, date and use-by; no declared allergens.
+5. Keep at 0–4 °C; serve from a chilled dispenser on ice; stir before pouring.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 200 g per glass.
+st 0–4 °C 24 h.
+
+@@ 24b86a7b
+## SPEC
+1. Chill a highball; prepare orange slices per shift and keep covered at 0–4 °C.
+2. Fill the glass with fresh cubed ice.
+3. Measure the Campari and vermouth with a jigger; build over the ice.
+4. Top with cold sparkling water; stir once to keep the bubbles.
+5. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 160 g in a highball over ice with an orange slice.
+st Made to order. Garnish prepped per shift.
+
+@@ b77b1ddc
+## SPEC
+1. Chill the prosecco and soda to 4–6 °C; prepare orange slices per shift.
+2. Fill a large wine glass with ice.
+3. Pour the prosecco, then the Aperol, then the soda (3 : 2 : 1), measured with a jigger.
+4. Stir once gently so the Aperol does not sink.
+5. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 195 g in a wine glass over ice with an orange slice.
+st Made to order. Garnish prepped per shift.
+
+@@ 448d5fcf
+## SPEC
+1. Keep the peach purée at 0–4 °C (use within its label date); chill the flutes and prosecco.
+2. Pour 50 g ice-cold purée into the flute.
+3. Top slowly with the prosecco, tilting the glass.
+4. Stir gently once to mix without losing the bubbles.
+5. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check the glass for chips and smears before building; discard chipped glassware.
+8. To serve: 150 g in a chilled flute; serve at once.
+st Made to order.
+
+@@ 94cd9b41
+## SPEC
+1. Chill the flutes and champagne; juice the lemons per shift.
+2. Measure the gin, lemon and syrup into a shaker.
+3. Shake with cubed ice 8–10 s; double strain into the flute.
+4. Top slowly with the cold champagne.
+5. Express a lemon twist over the drink. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check the glass for chips and smears before building; discard chipped glassware.
+8. To serve: 120 g in a chilled flute with a lemon twist.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 36b948a0
+## SPEC
+1. Pick fresh mint per shift; keep covered at 0–4 °C.
+2. Press the mint gently with the syrup in the glass (bruise, do not shred).
+3. Add the rum and lime; fill with crushed ice; churn with a bar spoon 10 s.
+4. Top with soda and more crushed ice.
+5. Slap a mint sprig and garnish; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 180 g in a highball with crushed ice, mint sprig and straw.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 813765c5
+## SPEC
+1. Chill the copper mug; keep the ginger beer at 4–6 °C.
+2. Fill the mug with fresh cubed ice.
+3. Measure the vodka and lime with a jigger; build over the ice.
+4. Top with the ginger beer; stir once.
+5. Garnish with a lime wedge; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check the glass for chips and smears before building; discard chipped glassware.
+8. To serve: 190 g in a copper mug over ice with a lime wedge.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ f9286334
+## SPEC
+1. Juice the grapefruit and limes per shift; keep at 0–4 °C.
+2. Salt half the rim of a highball; fill with ice.
+3. Measure the tequila, juices and agave into a shaker; shake briefly with ice 5 s.
+4. Strain into the glass; top with soda; stir once.
+5. Garnish with a grapefruit wedge; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 200 g in the salt-rimmed highball over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ f1dd3909
+## SPEC
+1. Juice the lemons per shift; chill the Collins glass.
+2. Measure the gin, lemon and syrup into a shaker; shake briefly with ice 5–6 s.
+3. Strain into the ice-filled Collins.
+4. Top with soda; stir once.
+5. Garnish with a lemon slice; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check the glass for chips and smears before building; discard chipped glassware.
+8. To serve: 185 g in a Collins glass over ice with a lemon slice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 485cbdc8
+## SPEC
+1. Juice the lemons per shift; wash the berries.
+2. Measure the gin, lemon and syrup into a shaker; shake with ice 8–10 s.
+3. Strain over crushed ice in a rocks glass.
+4. Drizzle the cassis over the top so it bleeds down.
+5. Top with more crushed ice; garnish; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 150 g in a rocks glass with a berry and a lemon slice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ de555530
+## SPEC
+1. Chill a martini glass; juice the limes per shift.
+2. Measure the vodka, orange liqueur, lime and cranberry into a shaker.
+3. Shake hard with cubed ice 10–12 s; double strain into the chilled glass.
+4. Flame an orange peel over the drink (lighter 10 cm away, away from guests); discard the peel.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 130 g in the chilled martini glass.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 98f4607c
+## SPEC
+1. Chill a coupe; juice the limes per shift.
+2. Measure the rum, lime and syrup into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s; double strain.
+4. Pour into the chilled coupe.
+5. Garnish with a thin lime wheel; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check the glass for chips and smears before building; discard chipped glassware.
+8. To serve: 120 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 3a68d10a
+## SPEC
+1. Chill a coupe or martini glass.
+2. Pull a fresh espresso; use within 1 min.
+3. Measure the vodka, coffee liqueur, espresso and syrup into a shaker.
+4. Shake very hard with ice 15 s to build the crema foam; double strain.
+5. Float 3 coffee beans; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check the glass for chips and smears before building; discard chipped glassware.
+8. To serve: 130 g in the chilled glass.
+st Made to order.
+
+@@ ef2d18b4
+## SPEC
+1. Chill a coupe; juice the limes per shift.
+2. Measure equal parts of gin, Chartreuse, maraschino and lime into a shaker.
+3. Shake hard with cubed ice 10–12 s; double strain.
+4. Strain into the chilled coupe.
+5. No garnish; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check the glass for chips and smears before building; discard chipped glassware.
+8. To serve: 120 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ bd1a9d60
+## SPEC
+1. Chill a coupe or rocks glass; juice the limes per shift.
+2. Rim half the glass with lime and fine salt.
+3. Measure the tequila, orange liqueur, lime and agave into a shaker.
+4. Shake hard with cubed ice 10–12 s; double strain into the coupe (or over fresh ice).
+5. Garnish with a lime wheel; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 130 g in the salt-rimmed glass.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+

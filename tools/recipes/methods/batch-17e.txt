@@ -1,0 +1,323 @@
+#! Method rewrite batch 17e · 04.12.2026 · Andean, Middle Eastern, Persian and Mongolian drinks, IDDSI thickened drinks, coffee programme, house syrups, cordials and shrubs.
+
+@@ 5db9bdb1
+## CHAMPÚS
+1. Simmer the water, panela, cinnamon, cloves and orange leaves 15 min until the panela dissolves.
+2. Cool to below 10 °C within 90 min (record); remove the whole spices.
+3. Peel and dice the pineapple 5 mm; thaw the lulo pulp at 0–4 °C.
+4. Add the hominy, lulo and pineapple; chill at 0–4 °C for 4 h.
+5. Label with name, date and use-by; no declared allergens.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g per portion in a chilled glass over ice, at 4–6 °C.
+st 0–4 °C 72 h.
+
+@@ 79a100c6
+## COLADA
+1. Simmer the pineapple peel, spices and herbs in the water 30 min; strain.
+2. Blend the blackberries and blueberries; sieve into the liquid.
+3. Whisk the corn flour with cold water; stir into the boiling liquid; simmer 15 min, stirring, until lightly thick; sweeten with the panela.
+4. Dice the pineapple and strawberries; add.
+5. Serve hot (hold at ≥ 63 °C max 2 h), or cool to below 10 °C within 90 min (record) and chill.
+6. Label with name, date and use-by; no declared allergens.
+7. To serve: 250 g per portion in a mug, warm or chilled, traditionally with a guagua de pan.
+st 0–4 °C 72 h.
+
+@@ 51e60c5c
+## LULADA
+1. Thaw the lulo pulp at 0–4 °C.
+2. Crush half the lulo by hand; blend the rest lightly with the sugar and lime.
+3. Mix with the iced water; taste for sweet-sour balance.
+4. Label with name, date and use-by; no declared allergens.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 300 g per portion in a tall chilled glass over ice, at 4–6 °C.
+st 0–4 °C 24 h.
+
+@@ 944c4977
+## MOROCHO
+1. Soak the cracked corn 12 h at 0–4 °C; drain.
+2. Simmer in the water 1 h until soft.
+3. Add the milk, spices and sugar; simmer 20 min, stirring, until creamy; core ≥ 75 °C (record).
+4. Add the raisins; hold at ≥ 63 °C for max 2 h, or cool to below 10 °C within 90 min.
+5. Label with name, date, use-by and allergens (milk).
+6. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+7. To serve: 250 g per portion in a warmed mug, cinnamon on top, hot.
+st 0–4 °C 48 h; reheat ≥ 75 °C.
+
+@@ b456de49
+## MINT TEA · 2 L
+1. Rinse the tea with 100 g boiling water 30 s; discard the water.
+2. Add 2 kg boiling water; steep 3 min.
+3. Add the washed spearmint sprigs and sugar; steep 3 min.
+4. Pour high into a glass and back into the pot 3 times to mix and froth.
+5. No declared allergens; serve fresh.
+6. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+7. To serve: 200 g poured from height into a small glass with 3 fresh mint leaves, at 80–85 °C.
+st Serve fresh.
+
+@@ f4ed6b66
+## AYRAN · 2.5 L
+1. Chill the yoghurt and water to 0–4 °C.
+2. Whisk the yoghurt with the salt until smooth.
+3. Whisk in the ice-cold water to a frothy drink (or blend 30 s).
+4. Label with name, date, use-by and allergens (milk); whisk again before serving.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 250 g per portion, very cold, with a mint sprig.
+st 0–4 °C 48 h.
+
+@@ 3013d123
+## DRINK
+1. Tear the apricot leather into pieces; soak in 2 kg hot water 4 h, or overnight at 0–4 °C.
+2. Blend smooth; add the remaining cold water, sugar, lemon and orange blossom water; strain.
+3. Chill to ≤ 5 °C; label with name, date, use-by and allergens (nuts, sulphites).
+4. Chop the pistachios.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 250 g in a chilled glass over ice with chopped pistachio and 1 g mint, at 4–6 °C.
+st 0–4 °C 72 h.
+
+@@ 99c64cd5
+## SAHLAB · 2 L
+1. Whisk the starch with 300 g cold milk.
+2. Heat the remaining milk, cream and sugar; whisk in the slurry; simmer 3–4 min until it coats a spoon (≥ 75 °C).
+3. Add the orange blossom and rose water.
+4. Hold at ≥ 63 °C for max 1 h. Allergens (milk, nuts).
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. To serve: 200 g per portion, hot, topped with cinnamon, chopped pistachio and coconut.
+st Make to order.
+
+@@ 588c0378
+## TEA
+1. Boil the water with the tea 5 min.
+2. Add the milk; bring back to the boil, ladling high to aerate (traditionally 20 times).
+3. Strain; add the salt and butter.
+4. Hold at ≥ 63 °C for max 2 h. Allergens (milk).
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. Taste before service; correct the strength or sweetness in small steps.
+8. To serve: 250 g per bowl, hot, with boortsog or buuz.
+st Serve on the day.
+
+@@ 5b9bffc2
+## SYRUP
+1. Simmer the cherries with the water 10 min; strain, pressing.
+2. Boil the juice with the sugar 10 min to a light syrup; add the lemon juice.
+3. Cool; bottle; label with name, date and use-by; no declared allergens.
+## SERVICE
+4. Per glass: mix 90 g syrup with 160 g iced water; add ice and a few cherries.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 250 g in a chilled glass over ice with 3 sour cherries, at 4–6 °C.
+st Syrup 0–4 °C 4 weeks.
+
+@@ b2eceed8
+## SMOOTHIE
+1. Blend the berries, banana, yoghurt, milk, milk powder and honey 2 min until completely smooth.
+2. Pass through a fine sieve to remove all seeds and bits.
+3. Whisk in the thickener; rest 5 min.
+4. IDDSI flow test (10 ml syringe, 10 s): more than 8 ml left; drips slowly from a spoon (record).
+5. Label each glass with guest name, IDDSI Level 3 and allergens (milk); keep at 0–4 °C.
+6. To serve: 180 g per glass at 4–6 °C, re-tested before service; no straw unless the care plan allows.
+st 0–4 °C max 12 h; re-test before serving.
+
+@@ 405fcbe9
+## DRINK
+1. Whisk the cocoa, sugar and milk powder into the cold milk.
+2. Heat to 70 °C, whisking.
+3. Whisk in the thickener per the product's Level 2 dosing; stand 2 min.
+4. IDDSI flow test (10 ml syringe, 10 s): 4–8 ml left (record).
+5. Label with guest name, IDDSI Level 2 and allergens (milk).
+6. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+7. Check each cup for chips and smears before serving; discard chipped cups.
+8. To serve: 200 g at 55–60 °C.
+st Make per service.
+
+@@ f042ccda
+## SMOOTHIE
+1. Blend the fruit, yoghurt and milk 2 min; pass through a fine sieve (no seeds).
+2. Add the thickener per Level 3 dosing; blend 30 s; stand 2 min.
+3. IDDSI flow test: more than 8 ml left after 10 s; flows slowly off a spoon (record).
+4. Label with guest name, IDDSI Level 3 and allergens (milk); keep at 0–4 °C.
+5. Use clean, sanitised equipment only; rinse the syringe and blender between textures.
+6. To serve: 200 g, cold (≤ 8 °C), re-tested before service.
+st 0–4 °C 24 h; re-test before serving.
+
+@@ fb782126
+## CONCENTRATE
+## LATTE
+1. Concentrate: steep the coarse coffee in cold filtered water at 0–4 °C 16 h.
+2. Strain through a paper filter; bottle; label with date and use-by.
+3. Per drink: fill a tall glass with 80 g ice; add 100 g concentrate, then 120 g cold milk (or oat drink on request).
+4. Allergens (milk).
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 300 g in a tall glass; serve at once.
+st Concentrate 0–4 °C 7 days.
+
+@@ 8e497b73
+## GANACHE
+## MOCHA
+1. Ganache: boil the cream; pour over the chopped chocolate; stir smooth.
+2. Hold at 40 °C in a bain-marie during service; chill leftovers at 0–4 °C.
+3. Per drink: 40 g ganache and 40 g espresso, stirred; add 180 g milk steamed to 60–65 °C.
+4. Allergens (milk).
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. To serve: 260 g in a warm cup.
+st Ganache 0–4 °C 7 days.
+
+@@ f97f47fc
+## CAFÉ DE OLLA
+1. Simmer the water, panela, cinnamon, cloves and orange zest 5 min.
+2. Off the heat, add the coffee; stir; steep 5 min covered.
+3. Strain through a fine cloth.
+4. Hold at ≥ 65 °C no longer than 30 min, then discard; no declared allergens.
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. To serve: 180 g in a warm clay cup with 1 cinnamon stick, at 70–75 °C.
+st Serve at once.
+
+@@ 010019d2
+## CAPPUCCINO
+1. Use fresh cold milk (≤ 4 °C) in a clean jug; fill to the base of the spout.
+2. Purge the steam wand; stretch 3–5 s (paper-tearing sound) to +30 % volume, then roll to 60–65 °C.
+3. Tap and swirl to a gloss; pour within 30 s of the shot.
+4. Flat white: 160 g cup, stretch 1–2 s, 0.5 cm microfoam. Oat drink: 55–60 °C only.
+5. Purge and wipe the wand after every jug. Allergens (milk).
+6. To serve: 180 g in a warm cup with latte art.
+st Serve at once.
+
+@@ 109544bc
+## BREW
+1. Grind the decaf fresh; brew at 60 g/L on the batch brewer (93–96 °C water), 5 kg per cycle.
+2. Transfer to a labelled insulated airpot ("DECAF", different colour).
+3. Note the brew time on the airpot; hold max 60 min; never on a hot plate.
+4. No declared allergens.
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. To serve: 200 g per cup.
+st Discard after 60 min.
+
+@@ caa8c3b2
+## DOUBLE SHOT
+1. Flush the group 3 s; dry and weigh the basket; dose 18.0 g ± 0.2 g.
+2. Distribute and tamp level once (no knocking); lock in and start within 5 s.
+3. Stop at 36 g out; target 27–30 s from pump start.
+4. Fast (< 25 s, sour): grind finer. Slow (> 32 s, bitter): coarser. Change one step, waste one shot.
+5. Log grind setting, time and taste at opening and after the lunch peak.
+6. To serve: 36 g double shot into a warm cup, within 10 s of extraction.
+st Beans airtight, cool, 7–30 days after roast; hopper max 24 h of beans.
+
+@@ 671f8588
+## DEMERARA SYRUP
+1. Dissolve the sugar in the hot water; cool; bottle; label with date.
+## SERVE
+2. Shake a hot double espresso with the syrup and ice hard 10 s (foams and chills).
+3. Strain into a glass of cubes; float the cold oat drink.
+4. Allergens (gluten unless certified gluten-free oat drink).
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 200 g in a chilled glass, foam on top; serve at once.
+st Syrup 0–4 °C 4 weeks; build to order.
+
+@@ 6a4e4971
+## LATTE
+1. Pull the doubles: 18 g → 40 g in about 28 s.
+2. Put 30 g condensed milk in each glass; add the espresso; stir.
+3. Steam 180 g milk per drink to 60–65 °C with fine microfoam; pour.
+4. Allergens (milk).
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. Taste before service; correct the strength or sweetness in small steps.
+8. To serve: 250 g in a warm glass.
+st Make to order.
+
+@@ 95acfe70
+## POUR-OVER
+1. Rinse the paper filter with hot water; discard the rinse; grind medium-fine (like sea salt).
+2. Bloom: 40 g water at 93–96 °C, swirl, 40 s.
+3. Pour to 150 g by 1:15 and to 250 g by 1:45 in slow circles; drawdown done by 3:00.
+4. Longer than 3:30: grind coarser. Serve in a warmed carafe; no declared allergens.
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. To serve: 220 g in a warm cup or carafe within 10 min, at 70–80 °C.
+st Hold no longer than 30 min, then discard.
+
+@@ f575be8e
+## APERITIVO SYRUP
+1. Chop the rhubarb; simmer the water, gentian, rhubarb, zest and cardamom 15 min.
+2. Add the hibiscus off the heat; steep 10 min (longer turns harsh); strain fine.
+3. Dissolve the sugar and citric acid; cool; bottle in sterilised bottles.
+4. Taste: bitter first, then orange. Label with name, date and use-by; no declared allergens.
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 30 g per drink topped with 120 g soda or tonic over ice.
+st 0–4 °C 4 weeks. Shake before use.
+
+@@ 39d6af2e
+## TONIC SYRUP
+1. Chop the lemongrass; simmer the water, cinchona, lemongrass, zests and allspice 20 min covered.
+2. Cool; rest 12 h at 0–4 °C; strain through a coffee filter twice until clear.
+3. Warm to 60 °C with the sugar and citric acid to dissolve; bottle in sterilised bottles.
+4. Label with name, date and use-by; no declared allergens; quinine: max 25 g per drink, not for pregnant guests.
+5. To serve: 25 g per drink topped with soda over ice.
+st 0–4 °C 4 weeks. Shake before use.
+
+@@ 654c9b2b
+## CORDIAL
+1. Warm the water and sugar to 60 °C until dissolved; take off the heat.
+2. Add the zest; infuse 30 min covered; strain fine.
+3. Cool; add the lime juice and citric acid; check ≈ 50 °Bx.
+4. Bottle in sterilised bottles; label with name, date and use-by; no declared allergens.
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 25 g per drink as a gimlet or highball base.
+st 0–4 °C 4 weeks. Shake before use.
+
+@@ 5b8d923e
+## OLEO-SACCHARUM
+1. Wash the lemons; peel with a Y-peeler, no white pith.
+2. Muddle the peels with the sugar; vac-pack or cover; 12 h at room temperature until the sugar is liquid.
+3. Add the lemon juice to dissolve the last crystals; strain out the peels.
+4. Bottle in sterilised bottles; label with name, date and use-by; no declared allergens.
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 15 g per drink in punches and lemonades.
+st 0–4 °C 4 weeks. Shake before use.
+
+@@ 7e16b31d
+## ORGEAT
+1. Toast the almonds at 160 °C 8 min; cool; pulse coarse.
+2. Blend with the water; soak 4 h at 0–4 °C; strain through muslin, squeezing hard.
+3. Warm the almond milk with the sugar to dissolve (do not boil); add the orange blossom.
+4. Bottle; label with name, date, use-by and allergens (nuts).
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 20 g per drink; shake before use.
+st 0–4 °C 2 weeks; separates, shake before use.
+
+@@ c8218823
+## FALERNUM
+1. Toast the almonds and cloves in a dry pan 2 min.
+2. Simmer with the water, sliced ginger and allspice 10 min; add the zest off the heat; infuse 1 h.
+3. Strain; dissolve the sugar while warm; cool; add the lime juice.
+4. Bottle in sterilised bottles; label with name, date, use-by and allergens (nuts).
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 20 g per drink in tiki-style and highball builds.
+st 0–4 °C 4 weeks. Shake before use.
+
+@@ 5d70f256
+## ADJUSTED OJ
+1. Squeeze the oranges; strain the juice; weigh exactly.
+2. Dissolve 32 g citric and 20 g malic acid per kg juice; stir 1 min.
+3. Taste against lime juice: it should be as sharp.
+4. Bottle; label "acid-adjusted" with name, date and use-by; no declared allergens.
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 25 g per drink in sours and spritzes in place of lime.
+st 0–4 °C 24 h.
+
+@@ f03a573c
+## SHRUB
+1. Crush the berries with the sugar; macerate with the sage at 0–4 °C 24 h.
+2. Add the vinegar; macerate 24 h more; strain.
+3. Bottle in sterilised bottles; label with name, date, use-by and allergens (sulphites).
+4. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+5. Taste a 10 g sample diluted 1 : 5 with soda before bottling; correct the balance in 2 g steps.
+6. To serve: 30 g with 170 g soda over ice.
+st 0–4 °C 4 weeks.
+

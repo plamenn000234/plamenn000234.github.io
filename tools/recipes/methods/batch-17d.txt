@@ -1,0 +1,329 @@
+#! Method rewrite batch 17d · 04.12.2026 · Mocktails, mulled and hot punches, smoothies, shakes and lassi, kvass, uzvar, Indian drinks and fior di latte gelato.
+
+@@ 213570b6
+## SPRITZ
+1. Squeeze the grapefruit fresh; strain.
+2. Mix with the rosemary syrup and lime juice; chill at 0–4 °C; label with name, date and use-by; no declared allergens.
+3. Chill the tonic and the wine glasses.
+4. Build over ice in wine glasses: 125 g base, then 100 g tonic; stir once.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 250 g in a wine glass with a rosemary sprig.
+st Base 0–4 °C 24 h.
+
+@@ 95c5e873
+## DRINK
+1. Juice the limes per shift; keep the purée and vanilla syrup at 0–4 °C.
+2. Per glass: 60 g purée, 20 g vanilla syrup and 10 g lime over ice.
+3. Top with 150 g soda; stir gently. No declared allergens.
+## GARNISH
+4. Halve the passion fruit per shift.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 300 g in a chilled wine glass with half a passion fruit floating; serve at once.
+st Make to order; purées and syrups 0–4 °C 72 h.
+
+@@ 308e9624
+## DRINK
+1. Grenadine: simmer 500 g pomegranate juice with 500 g sugar to 600 g; add 5 g lemon juice; cool; bottle; label with date.
+2. Per glass: ice, 220 g ginger ale and 10 g lime.
+3. Pour 25 g grenadine down the side (it sinks). No declared allergens.
+## GARNISH
+4. Drain the cherries; slice the oranges per shift.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 300 g in a chilled highball with 1 cherry and 1 orange slice; serve at once.
+st Grenadine 0–4 °C 3 weeks.
+
+@@ 3bf9e75d
+## DRINK
+1. Mix the pear juice, lemon juice and cinnamon syrup; chill at 0–4 °C.
+2. Label with name, date and use-by; no declared allergens.
+3. Chill the ginger beer and the glasses.
+4. Build over ice: 135 g base, then 100 g ginger beer; stir once.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 250 g with a pear slice.
+st Base 0–4 °C 48 h.
+
+@@ 1d174cf3
+## DRINK
+1. Mix the base: tomato juice, lemon, Worcestershire, Tabasco, horseradish, celery salt and pepper; chill at 0–4 °C.
+2. Label with name, date, use-by and allergens (fish, celery, sulphites); stir before use.
+3. Per glass: roll 250 g base between two tins with ice (do not shake); strain into an ice-filled highball.
+## GARNISH
+4. Wash and cut the celery sticks and lemon wedges per shift; rim with celery salt if requested.
+5. To serve: 250 g in an ice-filled highball with 1 celery stick and a lemon wedge.
+st Base 0–4 °C 72 h.
+
+@@ 7f3abcf2
+## DRINK
+1. Wash the limes; cut into wedges; pick the mint.
+2. Per glass: muddle 4 lime wedges with 15 g sugar gently; slap and add 10 mint leaves.
+3. Fill with crushed ice; top with 120 g soda; stir from the bottom. No declared allergens.
+## GARNISH
+4. Keep mint sprigs in iced water, covered, per shift.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 300 g in a chilled highball over crushed ice with 1 mint sprig, 1 lime wheel and a straw; serve at once.
+st Make to order.
+
+@@ 20001cad
+## DRINK
+1. Shake the coconut cream tin; keep opened cream at 0–4 °C.
+2. Per glass: blend 150 g pineapple juice, 60 g coconut cream, 6 g lime and a scoop of ice until smooth, 15 s.
+3. No declared allergens.
+## GARNISH
+4. Peel and cut the pineapple wedges per shift; keep at 0–4 °C.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 300 g in a chilled hurricane glass with 1 pineapple wedge, 1 cherry and a straw; serve at once.
+st Make to order; opened coconut cream 0–4 °C 5 days.
+
+@@ 477d0565
+## DRINK
+1. Wash the watermelon; peel; blend the flesh; strain through a fine sieve.
+2. Add the lime juice and sugar; stir until dissolved; chill at 0–4 °C.
+3. Label with name, date and use-by; no declared allergens.
+4. Build over ice: 160 g base, then 80 g sparkling water; stir once.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 250 g with a lime wheel.
+st Base 0–4 °C 24 h.
+
+@@ 1d535b7d
+## DRINK
+1. Simmer the water with the hibiscus, spices, ginger and sugar 5 min; off the heat add the tea 3 min; strain.
+2. Add the grape juice and sliced orange; heat to 75 °C (probe); infuse 15 min.
+3. Hold at 70–75 °C for max 4 h (never boil); label with time; no declared allergens; alcohol-free.
+4. Cool any leftovers to below 10 °C within 90 min and keep at 0–4 °C.
+5. To serve: 200 g at 65–70 °C in a heatproof glass with an orange slice and a cinnamon stick.
+st Cooled 0–4 °C 72 h; reheat to 75 °C.
+
+@@ ca5e8df6
+## EGGNOG
+1. Heat the milk, cream and spices to 80 °C.
+2. Whisk the yolks with the sugar; temper with the hot milk.
+3. Cook to 80 °C, stirring, until it coats the spoon (record); strain.
+4. Cool to below 10 °C within 90 min (record); add the rum (or omit for alcohol-free).
+5. Label with name, date, use-by and allergens (eggs, milk); 18+ if rum is added.
+6. Use clean, sanitised utensils and containers only; never return used scoops or spoons to the batch.
+7. To serve: 150 g cold in a small glass with grated nutmeg.
+st 0–4 °C 48 h.
+
+@@ c1170f57
+## PUNCH
+1. Slice the orange and ginger.
+2. Heat everything to 80 °C (probe); do not boil.
+3. Infuse 20 min; strain out the spices.
+4. Hold in a heated urn at 70–75 °C for max 2 h; label with time; no declared allergens.
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 200 g in a heatproof glass or mug with 1 orange slice and 1 cinnamon stick.
+st Hold 70 °C max 3 h; leftovers 0–4 °C 48 h.
+
+@@ 46b0b22f
+## DRINK
+1. Heat the water with the cinnamon to 85 °C.
+2. Per glass: 40 g whisky, 20 g honey and 10 g lemon; top with 130 g hot water; stir until dissolved.
+3. No declared allergens; 18+ only.
+## GARNISH
+4. Stud each lemon wheel with 1 clove.
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 200 g in a warm heatproof glass with the clove-studded lemon wheel, at 65–70 °C.
+st Make to order.
+
+@@ ba746b1e
+## DRINK
+1. Brew the tea 4 min at 95 °C; strain.
+2. Add the wine, juice, sugar and spices; heat to 75 °C; infuse 10 min; strain.
+3. Add the rum just before serving; do not boil.
+4. Hold at 70–75 °C for max 4 h; allergens (sulphites); 18+ only.
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 200 g in a warm glass mug with 1 orange slice, at 65–70 °C.
+st Cooled 0–4 °C 72 h; never boil.
+
+@@ 9f09ef68
+## DRINK
+1. Heat everything except the cranberries to 80 °C; infuse 15 min; strain.
+2. Add the cranberries.
+3. Hold in an urn at 70–75 °C for max 2 h; label with time; no declared allergens; honey not for infants under 1 year.
+4. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 200 g in a heatproof glass with 1 orange slice, 3 cranberries and a rosemary sprig.
+st Cooled 0–4 °C 72 h; never boil.
+
+@@ 97ac9e45
+## DRINK
+1. Warm the apple juice with the sugar, sliced citrus and spices to 80 °C; infuse 15 min.
+2. Add the wine; heat to 70–75 °C (never boil); infuse 15 min more; strain.
+3. Hold at 70–75 °C for max 4 h; allergens (sulphites); 18+ only.
+## GARNISH
+4. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 200 g per portion with an orange slice and a star anise, at 65–70 °C.
+st Cooled 0–4 °C 72 h; never boil.
+
+@@ f4141b53
+## DRINK
+1. Keep the milk at 0–4 °C; peel the bananas to order.
+2. Per glass: blend 120 g banana, 20 g peanut butter, 15 g oats, 180 g milk, 20 g whey, 8 g honey and ice 45 s.
+3. Allergens (gluten, peanuts, milk).
+4. Clean the blender jug between orders (peanut allergen).
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 350 g in a chilled tall glass with 2 banana slices on the rim; serve at once.
+st Make to order.
+
+@@ a6239452
+## DRINK
+1. Line the glasses with chocolate sauce; chill.
+2. Per glass: blend 150 g ice cream, 170 g milk and 3 g cocoa 20–30 s.
+3. Allergens (milk).
+## GARNISH
+4. Top with whipped cream and chocolate shavings.
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 350 g in a chilled shake glass with 15 g whipped cream, 2 g chocolate shavings and a straw; serve at once.
+st Make to order; ice cream at −18 °C.
+
+@@ 79f1bb85
+## DRINK
+1. Chill the glasses; keep the ice cream at −18 °C and the milk at 0–4 °C.
+2. Per glass: blend 150 g ice cream with 180 g cold milk 20–30 s (short, to keep it thick).
+3. Allergens (eggs, milk).
+## GARNISH
+4. Top with whipped cream.
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 350 g in a chilled shake glass with 15 g whipped cream, 1 cherry and a wide straw; serve at once.
+st Make to order.
+
+@@ 297dcb1f
+## DRINK
+1. Chill the glasses; keep the ice cream at −18 °C and the milk at 0–4 °C.
+2. Per glass: blend 150 g ice cream, 160 g milk and 2 biscuits 20 s; crush a third biscuit.
+3. Allergens (gluten, eggs, soy, milk).
+## GARNISH
+4. Top with cream and the biscuit crumb.
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. To serve: 350 g in a chilled shake glass with 15 g whipped cream, 1 biscuit on the rim and a straw; serve at once.
+st Make to order.
+
+@@ 4a803620
+## DRINK
+1. Keep the mango frozen at −18 °C and the purée and coconut water at 0–4 °C.
+2. Per glass: blend 150 g mango, 40 g passion fruit, 100 g coconut water, lime and agave until smooth.
+3. Taste for sweet-sour balance; no declared allergens; vegan.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 300 g in a chilled glass with 1 g coconut flakes; serve at once.
+st Make to order.
+
+@@ 9fa95f14
+## DRINK
+1. Wash and hull the strawberries per shift; keep at 0–4 °C.
+2. Per glass: blend 80 g strawberries with sugar; add 120 g ice cream and 150 g milk; blend 20 s.
+3. Allergens (eggs, milk).
+## GARNISH
+4. Top with cream and half a strawberry.
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. To serve: 350 g in a chilled shake glass with 15 g whipped cream, 1 strawberry on the rim and a straw; serve at once.
+st Make to order.
+
+@@ 65e0d626
+## DRINK
+1. Roast or steam the beetroot until tender (knife slides in); peel; cool to below 10 °C within 90 min; keep at 0–4 °C.
+2. Per glass: blend 100 g berries, 30 g beetroot, 100 g apple juice, 60 g yoghurt, 2 g ginger and 6 g honey until smooth.
+3. Allergens (milk).
+4. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 300 g in a chilled glass; serve at once.
+st Cooked beetroot 0–4 °C 72 h; smoothie to order.
+
+@@ f5229df8
+## FERMENT
+1. Dry the rye bread slices in the oven at 150 °C 40 min until dark (colour and flavour).
+2. Pour over boiling water; steep covered 6 h; strain.
+3. At 30 °C add the sugar, yeast and mint; ferment 12 h at 22 °C.
+4. Strain; bottle with 2–3 raisins each; leave 6 h at room temperature for fizz, then 0–4 °C.
+5. Label with name, date, use-by and allergens (gluten); traces of alcohol (< 1.2 %).
+## SERVICE
+6. Open bottles carefully (pressure).
+7. To serve: 250 g in a chilled glass or tankard, at 4–6 °C.
+st 0–4 °C 4 days in closed bottles.
+
+@@ 95797463
+## UZVAR
+1. Rinse the dried fruit; simmer 10 min in the water.
+2. Cover and steep 12 h; cool to below 10 °C within 90 min of steeping ending, or steep at 0–4 °C after the first 2 h.
+3. Strain; stir in the honey below 60 °C.
+4. Label with name, date, use-by and allergens (sulphites).
+5. Use clean, sanitised utensils and containers only; never return used scoops or spoons to the batch.
+6. To serve: 250 g in a glass, strained or with 2 fruit pieces, at 4–8 °C, or warm in winter.
+st 0–4 °C 72 h.
+
+@@ ea4a0def
+## SMOOTHIE
+1. Peel the kiwi for the base; wash the spinach; keep the kefir at 0–4 °C.
+2. Blend the kefir, spinach, bananas, kiwi and honey until completely smooth, to order.
+3. Allergens (milk); serve within 15 min; do not hold blended.
+## TOPPING
+4. Peel and slice the topping kiwi 5 mm; keep at 0–4 °C.
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. To serve: 270 g smoothie in a chilled bowl, topped with 30 g kiwi slices, 8 g hemp seeds and 4 g chia seeds in neat lines.
+st Blend to order; serve within 15 min.
+
+@@ bf0835b3
+## BORHANI
+1. Wear gloves; blend the mint, coriander and chillies with 200 g water to a paste.
+2. Whisk with the yoghurt, water and spices until smooth.
+3. Chill 2 h at 0–4 °C; taste for salt and heat.
+4. Label with name, date, use-by and allergens (milk, mustard).
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 190 g per glass, well chilled, with biryani or polao.
+st 0–4 °C 48 h.
+
+@@ 91be02a5
+## LASSI · 2500 G
+1. Chill the yoghurt, mango pulp and milk to 0–4 °C.
+2. Blend with the sugar and cardamom until frothy.
+3. Adjust the thickness with ice water; taste for sweetness.
+4. Label with name, date, use-by and allergens (milk, nuts).
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 250 g in a chilled tall glass, 1 g crushed pistachio and 0.2 g cardamom on top, at 4–6 °C.
+st 0–4 °C 24 h; re-blend before service.
+
+@@ 382f2d59
+## CHAAS
+## TADKA
+1. Blend the yoghurt with the ginger, chillies, mint and coriander.
+2. Add the cold water, cumin and salts; whisk until frothy.
+3. Crackle the mustard seeds, curry leaves and asafoetida in the oil 20–30 s; stir into the chaas.
+4. Chill at 0–4 °C; label with name, date, use-by and allergens (gluten, milk, mustard).
+5. Return the dairy (and any ice cream) to 0–4 °C (−18 °C) straight after use; never leave it on the counter.
+6. To serve: 250 g per portion at 4–6 °C, with ice; whisk before serving.
+st 0–4 °C 24 h.
+
+@@ 9745b5b3
+## CHAI · 2000 G
+1. Crush the spices and ginger; simmer in the water 5 min.
+2. Add the tea; simmer 2 min.
+3. Add the milk and sugar; bring to the boil twice, letting it rise.
+4. Strain; hold at 70 °C for max 1 h. Allergens (milk).
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 200 g in a warm glass or kulhad, strained at the pass, at 75–80 °C.
+st Best fresh; spice concentrate 0–4 °C 72 h.
+
+@@ 3b0b6e7e
+## FIOR DI LATTE · 18 PORTIONS
+1. Mix the powders (sugar, dextrose, milk powder, stabiliser) dry.
+2. Heat the milk and cream to 40 °C; whisk in the powders.
+3. Pasteurise at 85 °C for 1 min (record).
+4. Blend 1 min; chill fast to 4 °C within 90 min (record); mature 6–12 h at 0–4 °C.
+5. Churn to −7 °C; harden at −25 °C 2 h; store at −20 °C.
+6. Label with name, date, use-by and allergens (milk).
+7. To serve: 80 g (1 scoop) in a chilled cup or cone, at −12 to −14 °C.
+st −20 °C 1 week (best within 72 h).
+

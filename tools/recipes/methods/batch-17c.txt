@@ -1,0 +1,327 @@
+#! Method rewrite batch 17c · 04.12.2026 · Coffee and tea specials, fresh juices and lemonades, hot chocolates, iced teas, infused waters and mocktails.
+
+@@ c8b738c0
+## MATCHA LATTE · 10 CUPS
+1. Heat the water to 80 °C (boiling water makes matcha bitter).
+2. Per cup: sift 4 g matcha into a bowl; whisk with 60 g water in a W motion until frothy, 20–30 s (chasen).
+3. Sweeten with 8 g honey if requested.
+4. Hot: steam 220 g milk to 65 °C with fine microfoam; pour, then float the matcha. Iced: pour cold milk over ice and float the matcha.
+5. Allergens (milk); plant drink on request.
+6. To serve: 280 g in a warm cup with latte art, at 60–65 °C (or in a tall glass over ice).
+st Make to order.
+
+@@ 6a6b9f79
+## DRINK
+1. Syrup: simmer 300 g pumpkin purée, 300 g sugar, 300 g water, 6 g cinnamon and 2 g each ginger, nutmeg and clove 10 min; strain.
+2. Cool to below 10 °C within 90 min; label with date; keep at 0–4 °C.
+3. Per cup: 25 g syrup and a double espresso; add 220 g milk steamed to 65 °C with fine foam.
+## GARNISH
+4. Optional whipped cream and cinnamon. Allergens (milk).
+5. To serve: 300 g in a warm mug with 10 g whipped cream and 0.3 g pumpkin spice, at 65 °C.
+st Syrup 0–4 °C 7 days; drink to order.
+
+@@ 8217188d
+## TEH TARIK · 10 CUPS
+1. Boil the water; add the tea; simmer 3 min; steep 5 min; strain through a tea sock.
+2. Stir in the condensed and evaporated milk.
+3. Pour back and forth between two jugs from a height 5–6 times to cool slightly and build a thick froth.
+4. Allergens (milk); hold any batch at ≥ 63 °C max 1 h.
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. To serve: 250 g pulled until frothy into a warm glass, at 65–70 °C; serve at once.
+st Make to order.
+
+@@ 0163149a
+## DRINK
+1. Chill the produce to 0–4 °C; wash and scrub the beetroot and apples.
+2. Peel the beetroot and lemon; cut everything to fit the juicer.
+3. Juice the beetroot with the apples, mint and lemon; stir.
+4. Taste for sweet-sour balance; no declared allergens.
+5. Clean the juicer straight after use (beetroot stains).
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g in a chilled glass with 1 mint sprig, within 20 min of juicing.
+st Juice to order or max 4 h ahead, 0–4 °C, covered; stir before serving.
+
+@@ 76b14d64
+## DRINK
+1. Chill the produce to 0–4 °C; scrub the carrots; wash the oranges.
+2. Wear gloves (fresh turmeric stains); juice the carrots with the ginger and turmeric.
+3. Squeeze the oranges separately; combine 60 : 40 carrot to orange.
+4. Stir; taste; no declared allergens.
+5. Clean the juicer straight after use.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g in a chilled glass within 20 min of juicing.
+st Juice to order or max 4 h ahead, 0–4 °C, covered; stir before serving.
+
+@@ c8b35696
+## DRINK
+1. Dissolve the sugar in 300 g hot water; cool.
+2. Add the lemon juice and cold water (base 1 : 1 : 6); stir.
+3. Taste for sweet-sour balance; chill at 0–4 °C; label with name, date and use-by; no declared allergens.
+4. Wash and slice the lemons per shift.
+## GARNISH
+5. Pick the mint sprigs per shift; keep covered at 0–4 °C.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 300 g in a chilled glass over ice with 1 lemon wheel and 1 mint sprig; serve at once.
+st Base 0–4 °C 72 h.
+
+@@ 896acc14
+## DRINK
+1. Chill the oranges to 0–4 °C; wash them under running water.
+2. Roll on the board to loosen the juice; halve.
+3. Press; strain the pulp to preference (≈ 2 kg oranges per 1 kg juice).
+4. Keep covered at 0–4 °C; no declared allergens.
+5. Clean the press straight after use.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g in a chilled glass, no ice, within 20 min of squeezing.
+st Squeeze to order or max 4 h ahead, 0–4 °C, covered; stir before serving.
+
+@@ 5ae5c342
+## SHOTS
+1. Wash the ginger and fresh turmeric well (no need to peel); chop 1 cm; wear gloves (turmeric stains).
+2. Blend with the orange juice 2 min; strain through a fine sieve, pressing hard; discard the pulp.
+3. Stir in the lemon juice, honey and pepper (pepper helps curcumin uptake).
+4. Bottle in 40 g shots; chill to ≤ 5 °C.
+5. Label with name, date and use-by; no declared allergens; "strong ginger, not for children".
+6. To serve: 1 shot (40 g), chilled; shake before serving.
+st 0–4 °C 72 h; shake before serving.
+
+@@ c1f5f5cf
+## DRINK
+1. Chill the produce to 0–4 °C; wash everything well; cut to fit the juicer.
+2. Juice the spinach and celery between apple pieces for better extraction.
+3. Finish with the ginger and the peeled lemon; stir.
+4. Taste; allergens (celery).
+5. Clean the juicer straight after use.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass for chips and smears before serving; discard chipped glassware.
+8. To serve: 250 g in a chilled glass within 20 min of juicing.
+st Juice to order or max 4 h ahead, 0–4 °C, covered; stir before serving.
+
+@@ a3f2d291
+## DRINK
+1. Dissolve the sugar in the hot water; cool.
+2. Add the purée and lemon juice; strain through a fine sieve.
+3. Chill at 0–4 °C; label with name, date and use-by; no declared allergens.
+4. Per glass: 150 g base over ice; top with 120 g soda; stir once.
+## GARNISH
+5. Rinse the raspberries gently; keep at 0–4 °C.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 300 g in a chilled glass over ice with 3 raspberries and 1 lemon wheel; serve at once.
+st Base 0–4 °C 72 h.
+
+@@ 6c2a0695
+## HOT CHOCOLATE · 10 CUPS
+1. Slake the starch in 100 g of the cold milk.
+2. Bring the remaining milk, 200 g cream and the split vanilla to the boil; whisk in the cocoa, sugar, salt and starch.
+3. Off the heat, whisk in the chopped chocolate; return and simmer 2 min, whisking, until thick and glossy; blend 30 s; remove the vanilla pod.
+4. Whip the remaining 200 g cream with the icing sugar to soft peaks (chantilly); keep at 0–4 °C.
+5. Hold at 70 °C for max 2 h; or cool to below 10 °C within 90 min and reheat to 75 °C. Allergens (soy, milk).
+6. To serve: 220 g in warm cups with a spoon of chantilly.
+st 0–4 °C 48 h. Hold 70 °C 2 h.
+
+@@ d564198d
+## CIOCCOLATA CALDA · 10 PORTIONS
+1. Whisk the sugar, cocoa, salt and starch with 300 g cold milk to a smooth paste.
+2. Heat the remaining milk to 80 °C; whisk in the paste.
+3. Bring to the boil, whisking, 2 min until thick (coats a spoon).
+4. Off the heat, whisk in the chopped chocolate until glossy.
+5. Hold at ≥ 63 °C for max 2 h; or cool to below 10 °C within 90 min and reheat to 75 °C. Allergens (soy, milk).
+6. To serve: 200 g per portion in warm cups, optional whipped cream on top.
+st 0–4 °C 48 h. Reheat to 75 °C.
+
+@@ b2d12afc
+## DRINK
+1. Infuse the milk with the orange zest and cinnamon 10 min at 80 °C; strain.
+2. Whisk in the cocoa, sugar and chopped chocolate until glossy.
+3. Hold a base max 2 h at 70 °C (no boiling); or cool to below 10 °C within 90 min. Allergens (soy, milk); marshmallows contain gelatine.
+## GARNISH
+4. Zest the orange fresh per shift.
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. To serve: 250 g in a warm mug topped with mini marshmallows and 1 g orange zest, at 65–70 °C.
+st Cooled base 0–4 °C 48 h; reheat to 75 °C.
+
+@@ 55d62f2b
+## HOT CHOCOLATE
+1. Whisk the milk, cream, cocoa, sugar and salt in a saucepan; heat to 80–85 °C while whisking.
+2. Off the heat, add the finely chopped chocolate; rest 30 s, then blend with a stick blender until fully emulsified.
+3. Return to low heat 1–2 min; add the vanilla.
+4. Allergens (milk, soy; check chocolate label).
+## SERVICE
+5. Preheat a 350 g cup with hot water; empty and dry it.
+6. Hold max 30 min at ≥ 63 °C if not served at once.
+7. To serve: 350 g in the preheated cup, at 75–80 °C.
+st Made to order. Not for chilled or frozen storage.
+
+@@ 0c0e4009
+## DRINK
+1. Warm the milk to 80 °C; whisk in the cocoa, chopped chocolate, salt and 150 g caramel until smooth.
+2. Hold a base max 2 h at 70 °C (no boiling); or cool to below 10 °C within 90 min and reheat to 75 °C.
+3. Allergens (soy, milk).
+## GARNISH
+4. Warm the remaining caramel slightly so it drizzles.
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. To serve: 250 g in a warm mug with 10 g whipped cream, 5 g caramel drizzle and 0.3 g flaky salt, at 65–70 °C.
+st Cooled base 0–4 °C 48 h; reheat to 75 °C.
+
+@@ a86f61ce
+## DRINK
+1. Warm the oat drink with the cinnamon to 80 °C (do not boil: oat drink thickens).
+2. Whisk in the cocoa, chocolate and maple syrup until glossy; remove the cinnamon.
+3. Hold a base max 2 h at 70 °C; or cool to below 10 °C within 90 min and reheat to 75 °C.
+4. Allergens (gluten unless certified gluten-free oat drink, soy); vegan.
+5. Serve only in cups or mugs pre-heated with hot water, emptied and dried.
+6. To serve: 250 g in a warm mug with 1 g cocoa dust, at 65–70 °C.
+st Cooled base 0–4 °C 48 h; reheat to 75 °C.
+
+@@ ff109f44
+## DRINK
+1. Infuse the milk and cream with the split vanilla and crushed cardamom 10 min at 80 °C; strain.
+2. Pour over the chopped white chocolate; whisk or blend until smooth and frothy.
+3. Hold max 2 h at 70 °C (no boiling); or cool to below 10 °C within 90 min. Allergens (soy, milk).
+## GARNISH
+4. Top each cup with 20 g whipped cream and a dusting of cardamom.
+5. To serve: 250 g in a warm mug, 0.2 g ground cardamom on the cream, at 65–70 °C.
+st Cooled base 0–4 °C 48 h; reheat to 75 °C.
+
+@@ 992001a2
+## TEA
+1. Steep the tea in cold filtered water at 0–4 °C 8 h (cold brew is sweeter and less bitter).
+2. Strain through a fine sieve.
+3. Add the lychee purée; stir.
+4. Label with name, date and use-by; no declared allergens.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. Taste before service; correct the balance in small steps (2–3 g syrup, sugar or citrus).
+8. To serve: 300 g over ice.
+st 0–4 °C 48 h.
+
+@@ 1a8a8fe8
+## TEA
+1. Combine the rooibos, orange zest and cold water; steep at 0–4 °C 12 h.
+2. Strain; dissolve the honey in 100 g warm water; add with the vanilla.
+3. Taste; label with name, date and use-by; no declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. Taste before service; correct the balance in small steps (2–3 g syrup, sugar or citrus).
+7. To serve: 300 g over ice.
+st 0–4 °C 72 h.
+
+@@ 689b5d84
+## DRINK
+1. Brew the tea in 800 g water at 95 °C 4 min; strain; dissolve the sugar.
+2. Add the cold water and lemon juice; chill to ≤ 5 °C within 60 min.
+3. Label with name, date and use-by; no declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. Taste before service; correct the balance in small steps (2–3 g syrup, sugar or citrus).
+7. To serve: 300 g over ice with a lemon wheel.
+st 0–4 °C 48 h.
+
+@@ 12485c4e
+## DRINK
+1. Rinse the hibiscus; simmer with the cinnamon in 1 kg water 5 min; steep 20 min; strain.
+2. Dissolve the sugar; add the remaining cold water and lime juice.
+3. Chill to ≤ 5 °C; label with name, date and use-by; no declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 300 g in a chilled glass over ice with 1 lime wheel; serve at once.
+st Base 0–4 °C 72 h.
+
+@@ 56148501
+## CUCUMBER-MINT
+1. Wash the cucumber; slice 3 mm; add the mint; fill with cold filtered water and ice.
+## CITRUS-ROSEMARY
+2. Wash the citrus well (the peel goes in); slice; add the rosemary and cold water.
+## BERRY-BASIL
+3. Add the frozen berries and torn basil; top with cold water.
+4. Infuse all three 30 min before service; label each dispenser with time made; no declared allergens.
+5. Keep at ≤ 8 °C on ice; refill water up to 2 times, then replace the fruit; discard fruit after 4 h.
+6. To serve: 250 g per guest from the dispensers, glasses beside.
+st Max 4 h, then discard fruit; clean dispensers daily.
+
+@@ 5a26b622
+## DRINK
+1. Brew the green tea 3 min at 80 °C (hotter turns it bitter); strain onto the mint.
+2. Dissolve the honey; cool to below 10 °C within 90 min.
+3. Add the lemon juice; chill at 0–4 °C; label; no declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 300 g in a chilled glass over ice with 1 lemon wheel and 1 mint sprig; serve at once.
+st Tea base 0–4 °C 48 h.
+
+@@ f6d064dd
+## DRINK
+1. Brew the tea 4 min at 95 °C; strain; dissolve the sugar; cool quickly in an ice bath to below 10 °C.
+2. Mix with the peach purée and lemon juice; chill at 0–4 °C; label; no declared allergens.
+## GARNISH
+3. Wash and slice the peaches per shift; keep at 0–4 °C.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 300 g in a chilled glass over ice with 1 peach slice; serve at once.
+st Tea base 0–4 °C 48 h.
+
+@@ 4ac82348
+## COOLER
+1. Wash the watermelon; peel; blend the flesh 30 s; strain through a fine sieve.
+2. Mix with the water, lime and torn mint; chill to ≤ 5 °C.
+3. Label with name, date and use-by; no declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. Taste before service; correct the balance in small steps (2–3 g syrup, sugar or citrus).
+7. To serve: 300 g over ice.
+st 0–4 °C 24 h.
+
+@@ bd4f9bfc
+## DRINK
+1. Rinse the berries; pick the basil; juice the lemons per shift.
+2. Per glass: muddle 5 raspberries, 5 blueberries and 3 basil leaves; add 20 g lemon and 25 g syrup.
+3. Fill with crushed ice; top with soda; stir once.
+4. No declared allergens.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 300 g in a chilled rocks glass with 3 raspberries and 1 basil sprig; serve at once.
+st Make to order; syrups 0–4 °C 72 h.
+
+@@ d167b50d
+## DRINK
+1. Crush the blackberries with the sugar and thyme; add the lemon juice; rest 30 min; strain.
+2. Add the cold water; chill to ≤ 5 °C.
+3. Label with name, date and use-by; no declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. Taste before service; correct the balance in small steps (2–3 g syrup, sugar or citrus).
+7. To serve: 250 g over ice.
+st 0–4 °C 48 h.
+
+@@ e2539371
+## DRINK
+1. Pick the mint; juice the limes per shift.
+2. Muddle the mint lightly with the lime and syrup in each glass.
+3. Add 150 g coconut water and ice; top with 50 g soda; stir once.
+4. No declared allergens.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. Taste before service; correct the balance in small steps (2–3 g syrup, sugar or citrus).
+8. To serve: 250 g in a highball; serve at once.
+st Make to order.
+
+@@ b07ad6c8
+## DRINK
+1. Infuse the warm syrup with 4 rosemary sprigs 20 min; cool; strain; keep at 0–4 °C.
+2. Per glass: ice, 120 g cranberry, 40 g orange, 15 g rosemary syrup; top with soda; stir once.
+## GARNISH
+3. Use the frozen cranberries as ice; torch the rosemary sprig lightly. No declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. To serve: 300 g in a chilled wine glass with 1 rosemary sprig and 3 cranberries; serve at once.
+st Make to order; syrups 0–4 °C 72 h.
+
+@@ f43d5eaf
+## DRINK
+1. Wash the cucumbers; slice; pick the mint.
+2. Per glass: muddle 4 cucumber slices with mint; add 30 g cordial and 10 g lime; fill with ice; top with 150 g soda.
+## GARNISH
+3. Cut cucumber ribbons with a peeler; lay one inside each glass. No declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. To serve: 300 g in a chilled highball with 1 cucumber ribbon and 1 mint sprig; serve at once.
+st Make to order; syrups 0–4 °C 72 h.
+
