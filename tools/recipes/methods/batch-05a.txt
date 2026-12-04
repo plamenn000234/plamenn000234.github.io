@@ -1,0 +1,376 @@
+#! Method rewrite batch 05a · 04.12.2026 · Cuban, Mexican, Peruvian, Latin bases, live stations and main-course cards.
+
+@@ 7594ed8b
+## ROPA VIEJA
+1. Put the flank in the stock with the bay; simmer at 90 °C 2 h until tender; cool in the stock to below 60 °C.
+2. Shred the beef along the grain into 5 mm strands; keep the stock.
+3. Slice onion and peppers 5 mm; slice the garlic.
+4. Sweat onion, peppers and garlic in the oil 8 min without colour.
+5. Add wine and reduce by half; add passata, cumin, oregano and 300 g stock; simmer 15 min.
+6. Add the beef, olives and capers; simmer 15 min; season with the salt; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 280 g per portion on a warm plate, white rice, black beans and maduros alongside.
+st 0–4 °C 4 days; −18 °C 3 months.
+
+@@ 0f402f1f
+## AGUACHILE
+1. Squeeze the limes fresh; keep all ingredients at 0–4 °C.
+2. Blend lime juice, 1/3 of the cucumber, the chilli, coriander and salt until smooth.
+3. Strain; chill to 2 °C (record).
+## PRAWNS · ASSEMBLY
+1. Use prawns from a trusted supplier at 0–2 °C (raw by design, cured in lime); butterfly them; keep on ice.
+2. Brush the tortillas with the oil; bake at 180 °C 8–10 min until crisp (tostadas).
+3. Slice the remaining cucumber in half-moons and the red onion paper-thin; slice the avocado to order.
+4. 15 min before service pour the aguachile over the prawns; add cucumber and onion; keep at 0–2 °C.
+5. To serve: 170 g per portion (80 g prawns with their liquid, cucumber, onion and avocado slices) in a chilled shallow bowl with a tostada; serve within 30 min.
+st Prawns 0–2 °C. Cure max 20 min; serve within 30 min.
+
+@@ d79c91ea
+## DIABLA SAUCE
+1. Stem and seed the dried chillies; toast in a dry pan 20 s per side; soak in hot water 20 min; drain.
+2. Blend with tomatoes, onion, garlic, chipotle and stock until smooth.
+3. Fry the purée in the butter 10 min, stirring (it spits); add ketchup and salt.
+4. Use at once or cool below 10 °C within 90 min.
+## PRAWNS
+1. Keep the prawns at 0–2 °C; pat dry.
+2. Sear in the oil 1 min per side on high heat.
+3. Add the hot sauce; simmer 2 min until just cooked; core ≥ 63 °C (record).
+4. Finish with lime juice and chopped coriander.
+5. To serve: 220 g per portion (135 g prawns, 105 g diabla sauce) in a warm dish with white rice alongside.
+st Fish/seafood cooked to order; sauce 0–4 °C 48 h.
+
+@@ 8cc09851
+## CARNITAS
+1. Cut the pork into 8 cm chunks; rub with the salt; rest 2 h at 0–4 °C.
+2. Melt the lard in a heavy pot; add the pork, halved oranges, garlic, bay and cinnamon.
+3. Confit at 95 °C (fat temperature) 3 h until fork-tender.
+4. Add the milk; raise the heat and fry 15 min until the meat browns; core ≥ 75 °C (record).
+5. Drain; pull into 3 cm chunks; cool below 10 °C within 90 min if not used at once; keep in some of the fat.
+6. To order: crisp on a hot plancha 3–4 min; core ≥ 75 °C on reheat (record).
+7. To serve: 150 g per portion in 3 warm tortillas with diced onion, coriander, salsa verde and a lime wedge; serve at once.
+st 0–4 °C 4 days in its fat; −18 °C 2 months.
+
+@@ 2045b194
+## CHILI
+1. Dice onion and peppers 1 cm; crush the garlic.
+2. Brown the mince in batches in a very hot pan 5 min; drain off the fat.
+3. Sweat onion, garlic and peppers in the oil 8 min; add cumin, paprika, chilli and oregano 1 min; add tomato paste 2 min.
+4. Add the mince, tomatoes and water; simmer 45 min, stirring every 10 min.
+5. Add beans and chocolate; simmer 15 min; season with the salt; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## RICE · TOPPINGS
+1. Rinse the rice; cook with the water covered 12 min; rest 10 min; hold ≥ 63 °C.
+2. Chop coriander; cut lime wedges.
+3. To serve: 300 g chili per portion in a warm bowl with 100 g rice, 30 g sour cream, coriander and a lime wedge.
+st 0–4 °C 72 h; freeze 2 months; reheat core ≥ 75 °C.
+
+@@ 9883f3cf
+## SALSA VERDE
+1. Simmer tomatillos, jalapeño, onion and garlic in a little water 10 min.
+2. Blend with the coriander until smooth.
+3. Fry the purée in the oil 5 min; add the stock and salt; reduce to a coating consistency.
+4. Keep hot, or cool below 10 °C within 90 min.
+## FILLING & ASSEMBLY
+1. Poach the chicken with the onion at 80 °C to core 75 °C (record); shred; season with the salt.
+2. Dip tortillas in hot oil 3 s (soft, not crisp); dip in the salsa; roll each around 35 g chicken.
+3. Lay seam side down in a tray; cover with the remaining salsa.
+4. Bake at 180 °C 12 min; core ≥ 75 °C (record).
+5. Slice the red onion into rings; crumble the queso fresco.
+6. To serve: 380 g per portion (3 enchiladas with salsa) on a warm plate, finished with 30 g crema, 25 g queso fresco and onion rings.
+st Assembled 0–4 °C 24 h; salsa 5 days.
+
+@@ 5bd121e0
+## BEANS
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Cover with the water; add halved onion and garlic.
+3. Simmer 1 h 30 min until creamy; keep in their liquid.
+## CHARRO
+1. Dice onion 5 mm; chop tomatoes; slice the chilli; crumble the chorizo.
+2. Render bacon and chorizo 6 min; add onion and chilli 5 min; add tomato 5 min.
+3. Add beans with their liquid and the beer; simmer 30 min; core ≥ 75 °C (record).
+4. Season with the salt; finish with chopped coriander; hold ≥ 63 °C max 2 h.
+5. To serve: 280 g per portion in a warm bowl, coriander on top, warm tortillas alongside.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ c23e489d
+## FISH
+1. Pin-bone the fillets; cut 10 portions; keep at 0–2 °C.
+2. Season with lime juice and salt; rest 15 min at 0–4 °C; pat dry.
+3. Sear skin side down in the oil 3 min until crisp.
+4. Turn into the hot sauce; cook 4 min; core 63 °C (record).
+## VERACRUZANA
+1. Peel and chop the tomatoes; slice onion and garlic.
+2. Fry onion and garlic in the oil 5 min; add tomatoes; cook 15 min.
+3. Add olives, capers, whole chillies, bay, oregano and cinnamon; simmer 10 min; season; remove cinnamon.
+4. To serve: 280 g per portion (150 g fish, 130 g veracruzana) in a warm deep plate, a güero chilli on top, white rice alongside.
+st Fish/seafood cooked to order; sauce 0–4 °C 48 h.
+
+@@ d36f22ad
+## AJÍ DE GALLINA
+1. Poach the chicken in the stock at 80 °C to core 75 °C (record); shred fine; keep the stock.
+2. Soak the bread in the evaporated milk 10 min; blend with the pecans to a smooth paste.
+3. Dice the onion fine; sweat with garlic in the oil 8 min; add ají and cumin, 5 min.
+4. Add the bread paste and 500 g stock; simmer 10 min, stirring (it catches).
+5. Add the chicken and Parmesan; cook to a thick, creamy sauce; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## GARNISH
+1. Boil the potatoes in salted water 20 min; slice 1.5 cm.
+2. Boil the eggs 10 min; cool; quarter.
+3. To serve: 330 g per portion: sauce over 60 g potato slices in a warm plate, with egg quarter and an olive; white rice alongside.
+st 0–4 °C 72 h.
+
+@@ 624db521
+## CHAUFA
+1. Cook the rice with the water the day before; spread on trays; cool below 10 °C within 90 min (record); keep at 0–4 °C.
+2. Dice the chicken 1.5 cm; marinate in 40 g soy and grated ginger 20 min.
+3. Wok-fry the chicken in very hot oil 4 min; core ≥ 75 °C (record); remove.
+4. Beat the eggs; cook as a thin omelette; roll and slice.
+5. Wok-fry garlic, the rest of the ginger and diced pepper 1 min; add the rice; toss on high heat 3 min until smoky.
+6. Add chicken, egg and the remaining soy; toss; core ≥ 75 °C; finish with spring onion and sesame oil.
+7. To serve: 350 g per portion on a warm plate, spring onion on top, soy alongside; wok to order and serve at once.
+st Rice cooled below 10 °C within 90 min; 0–4 °C 24 h; wok to order.
+
+@@ bbf621cf
+## CARAPULCRA
+1. Toast the papa seca in a dry pan 5 min until fragrant; soak 1 h in water; drain.
+2. Cut the pork into 2 cm cubes; brown in the lard 8 min.
+3. Add diced onion, garlic, ají pastes and cumin; cook 10 min.
+4. Grind the peanuts; add with the papa seca and stock.
+5. Simmer 1 h, stirring often, until thick; core ≥ 75 °C (record).
+6. Finish with chocolate and port; season with the salt.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 300 g per portion in a warm deep plate, white rice and boiled yuca alongside.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ fa52ac68
+## SEAFOOD
+1. Cut the cod into 2 cm fingers and the squid into 1 cm rings; keep at 0–2 °C.
+2. Season fish, squid and prawns with crushed garlic and salt.
+3. Dip in beaten egg, then in the flour-starch mix; shake off.
+4. Fry at 180 °C 2–3 min in small batches until crisp; core ≥ 63 °C (record); drain on a rack.
+## YUCA & SALSAS
+1. Boil the yuca until tender, 25 min; remove the core; cut 1.5 cm batons; fry at 180 °C until crisp.
+2. Salsa criolla: slice red onion paper-thin, rinse; toss with lime juice, chopped chilli and salt.
+3. Ají mayo: blend the yolk with ají amarillo and lime; drizzle in the oil to an emulsion; keep at 0–4 °C.
+4. To serve: 280 g per portion (160 g seafood, 140 g yuca & salsas) piled on a warm platter, salsa criolla on top and ají mayo alongside; serve at once.
+st Fry to order; prepared filling/dough 0–4 °C 24 h.
+
+@@ 595062c7
+## LECHE DE TIGRE
+1. Keep all ingredients at 0–4 °C; squeeze the limes just before preparation (bitter if pressed hard or left to stand).
+2. Deseed the chilli; roughly chop the coriander.
+3. Blend lime juice, cold fish stock, chilli, coriander and salt 20 s to a homogeneous, slightly cloudy liquid.
+4. Strain through a fine sieve; adjust the salt.
+5. Chill to ≤ 4 °C (record); label with name, date and use-by.
+6. To serve: 40 g per portion poured over ceviche at the pass, or as a shot alongside.
+st Leche de tigre: 0–4 °C 24 h. Not suitable for freezing.
+
+@@ e4aab0cd
+## HUANCAÍNA
+1. Slice onion and garlic; sweat in the oil 5 min without colour.
+2. Blend with ají paste, crumbled cheese, evaporated milk and crackers to a thick pouring sauce.
+3. Season with the salt; chill below 10 °C within 90 min; keep at 0–4 °C.
+## PLATE
+1. Boil the potatoes in their skins in salted water 20 min; cool; peel; slice 1 cm.
+2. Boil the eggs 10 min; cool in ice water; halve.
+3. Wash and dry the lettuce.
+4. To serve: 220 g per portion: sliced potatoes on lettuce on a chilled plate, 85 g huancaína over, half an egg and an olive; serve at ≤ 8 °C.
+st Sauce 0–4 °C 72 h; serve cold.
+
+@@ c6363287
+## FISH
+1. Pin-bone the fillets; cut 10 portions; keep at 0–2 °C.
+2. To order: season; dust lightly with flour.
+3. Sear skin side down in the oil 3 min; turn; 1 min; core 63 °C (record).
+## MACHO SAUCE
+1. Dice onion fine; chop tomatoes; slice squid into rings; scrub mussels and discard open ones.
+2. Fry onion and garlic in the oil 5 min; add ají pastes and tomato; cook 5 min (aderezo).
+3. Add wine and stock; simmer 10 min.
+4. Add the mussels; cover until they open (2–3 min); discard any that stay shut.
+5. Add squid and prawns 2 min; core ≥ 63 °C (record); thicken lightly with the slaked starch; finish with evaporated milk and coriander.
+6. To serve: 330 g per portion (150 g fish, 200 g macho sauce spooned over) on a warm plate, white rice alongside.
+st Fish/seafood cooked to order; sauce 0–4 °C 48 h.
+
+@@ 832561ca
+## ROCOTO
+1. Wear gloves; cut a lid from each rocoto; remove seeds and veins.
+2. Blanch three times from cold water with sugar and vinegar, bringing to the boil each time (tames the heat); drain.
+## FILLING
+1. Fry diced onion, garlic and ají panca in the oil 8 min (aderezo).
+2. Add the mince; cook 15 min; core ≥ 75 °C (record).
+3. Add chopped peanuts, raisins, olives, oregano, cumin and salt.
+4. Boil the eggs 10 min; slice; fill the rocotos with the mix and an egg slice.
+## TOPPING
+1. Top each rocoto with a cheese slice; whisk milk and egg; pour over.
+2. Bake at 180 °C 25 min; core ≥ 75 °C (record).
+3. To serve: 1 rocoto (300 g with garnish) per portion on a warm plate with its lid, pastel de papa alongside; serve hot.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ de97141d
+## SECO
+1. Cut the beef into 5 cm pieces; season; sear in the oil until brown; remove.
+2. Blend coriander and spinach with 50 g stock to a bright green purée.
+3. Dice the onion; sweat with garlic, ají and cumin 8 min.
+4. Return the beef; add beer, the rest of the stock and the purée.
+5. Braise covered at 150 °C 2 h; core ≥ 75 °C (record).
+6. Add carrots and potatoes in 3 cm pieces 30 min; peas for the last 5 min; season with the salt.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 330 g per portion in a warm deep plate, canary beans and white rice alongside.
+st 0–4 °C 4 days; −18 °C 3 months.
+
+@@ 07dc8fc9
+## DISCS
+1. Rub the cold butter into the flour and salt to crumbs.
+2. Bind with the yolks, water and brandy; knead 5 min until smooth; rest 1 h at 0–4 °C.
+3. Divide into 8; roll paper-thin to 24 cm rounds; prick all over.
+4. Bake at 200 °C 5–6 min until pale gold; cool flat on racks.
+## FILLING & MERINGUE
+1. Layer the discs with the dulce de leche (110 g per layer), pressing gently.
+2. Boil sugar and water to 118 °C (probe); pour onto the whites whipped to soft peaks; whip until cool and glossy.
+3. Pipe meringue peaks over the top; colour with a blowtorch.
+4. Chill 2 h at 0–4 °C to firm before cutting with a hot knife.
+5. To serve: 1 slice (110 g) per portion on a plate; serve at room temperature.
+st 0–4 °C 72 h.
+
+@@ 1f8b0b9e
+## RICE
+1. Rinse the rice until the water runs clear; drain and dry 15 min.
+2. Fry the rice in the oil, stirring, 5 min until golden.
+3. Blend tomatoes, onion and garlic; add to the rice; fry 3 min.
+4. Add hot stock, diced carrot (5 mm) and salt; cover; cook on low heat 18 min.
+5. Add the peas; rest covered 10 min; fluff with a fork; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 150 g per portion in a warm dish alongside Mexican mains.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 40ea5c5b
+## PICKLE
+1. Peel the red onions; halve through the root; slice 2 mm on a mandoline (guard on).
+2. Blanch in boiling water 10 s; drain and spread out (softens the bite, sets the bright pink colour).
+3. Bring vinegar, water, sugar and salt to the boil.
+4. Pack the onions into a clean jar or tub with the halved habanero (gloves) and oregano; pour the hot liquor over to cover.
+5. Add lime juice; cool; chill 2 h at 0–4 °C before use; keep covered in the brine; label with name, date and use-by.
+6. To serve: 30 g per portion on tacos, cochinita or ceviche.
+st 0–4 °C 14 days, covered in brine.
+
+@@ 867b4e1b
+## BEANS
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Simmer in the water with half the onion, the garlic and bay 1.5 h until very soft; keep 500 g liquid.
+3. Dice the remaining onion; fry in the lard 6 min until golden.
+4. Add the beans and cumin; mash in the pan, adding cooking liquid, to a soft purée; season with the salt.
+5. Core ≥ 75 °C (record); hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 120 g per portion in a warm dish with crumbled cheese and totopos.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ 3697b621
+## MOLHO
+1. Wash the tomatoes and pepper; cut tomatoes in quarters and remove the seeds and jelly (keeps the molho from going watery).
+2. Dice tomato, onion and pepper into even 5 mm dice by hand (a processor bruises them).
+3. Rinse the onion in cold water 2 min; drain well on paper.
+4. Pick and chop the parsley fine.
+5. Mix everything with the vinegar, oil and salt; rest 30 min at 0–4 °C so the flavours meet.
+6. Taste for acidity and salt; keep at ≤ 5 °C (record); label with name, date and use-by.
+7. To serve: 50 g per portion in a small bowl beside churrasco, grilled meats or feijoada.
+st 0–4 °C 48 h.
+
+@@ 5e4e31d9
+## SALSA
+1. Wash the tomatoes; quarter and remove seeds and jelly; cut into even 5 mm dice by hand.
+2. Cut the red onion into 5 mm dice; rinse in cold water 2 min; drain well.
+3. Deseed the chilli (gloves) and chop fine; chop the coriander leaves and tender stems.
+4. Mix with lime juice, oil and salt; taste for heat and acidity.
+5. Rest 15 min at 0–4 °C; drain excess juice before service so it does not soak the tortillas.
+6. Make within 2 h of service; keep at ≤ 8 °C (record); label.
+7. To serve: 50 g per portion in a small bowl with tacos or totopos.
+st 0–4 °C 24 h.
+
+@@ 73b6cdab
+## TORTILLAS
+1. Mix masa harina and salt with the hot water to a soft play-dough; it should not crack at the edges.
+2. Rest covered 20 min.
+3. Divide into 31 g balls; keep covered with a damp cloth.
+4. Press to 14 cm between plastic sheets in a tortilla press.
+5. Cook on a 220 °C comal 40 s; flip 60 s; flip again 20 s until puffed.
+6. Stack in a cloth-lined tortillero.
+7. To serve: 1 tortilla (30 g) per portion warm in the tortillero; serve within 30 min of cooking.
+st Wrapped room temperature 24 h; 0–4 °C 4 days; −18 °C 2 months.
+
+@@ b06cb6d4
+## BRINE · 7 DAYS
+1. Boil the water with salt, sugar, pepper, coriander, bay and garlic; cool to 4 °C (record).
+2. Add the curing salt (nitrite: weigh exactly, label).
+3. Submerge the brisket under a weight; cure at 0–4 °C 7 days, turning daily.
+## COOKING
+1. Rinse the brisket; soak 2 h in cold water to remove excess salt.
+2. Cover with fresh cold water; add onion, carrots, bay and pepper.
+3. Simmer at 85–90 °C for 3–3.5 h until a skewer slides in easily; core ≥ 75 °C (record).
+4. Hold in the hot liquid ≥ 63 °C on the station, max 2 h.
+## SERVICE
+1. Slice the rye bread; slice the gherkins; put mustard in a ramekin with a spoon.
+2. Slice the beef to order 5 mm across the grain.
+3. To serve: 100 g hot beef per portion on rye with English mustard and sliced gherkins.
+st Cooked beef in liquid 0–4 °C 5 days. Hold hot food ≥63 °C, max 2 h on the station; cold sauces ≤5 °C.
+
+@@ 2ade8e91
+## BATTER
+1. Warm the milk to 35 °C; melt the butter.
+2. Whisk flours, yeast, sugar and salt with the milk, eggs and butter to a smooth batter.
+3. Cover; prove 1 h at room temperature until bubbly.
+4. Transfer to a squeeze bottle; keep at 0–4 °C for later batches.
+## TO ORDER
+1. Heat the poffertjes pan; brush each cup with butter.
+2. Fill each cup ¾ (5 g); cook 1 min until set at the edges.
+3. Flip with a fork; cook 40 s until golden and puffed.
+4. To serve: 12 poffertjes (80 g) per plate with 10 g butter and a heavy dusting of icing sugar; serve at once.
+st Batter 0–4 °C 12 h. Station max 2 h.
+
+@@ a668e7bc
+## HORSE MACKEREL
+1. Gut and scale the fish; remove the gills; rinse and pat dry.
+2. Score the thickest part twice on each side.
+3. Season with salt; dredge in flour; shake off the excess.
+4. Deep-fry at 180 °C 4–5 min until crisp and golden; core 63 °C (record).
+5. Drain on kitchen paper 30 s; season with a little salt while hot.
+6. Fry in small batches so the oil stays at 175–180 °C; change the oil when dark or foaming.
+7. To serve: 190 g per portion on a warm plate with a lemon wedge and a green salad; serve at once.
+st Raw whole fish: 0–2 °C on ice, 48 h; −18 °C 3 months. Cook to order; do not hold cooked fish. Change frying oil when dark or foaming.
+
+@@ 0d203f07
+## SEA BASS
+1. Scale, gut and rinse the fish; pat dry; score the skin twice on each side.
+2. Season inside and out with the salt; brush with olive oil.
+3. Heat the Josper to 250–300 °C; oil the fish cage.
+4. Grill whole 6–8 min per side until the skin is golden and crisp.
+5. Core 63 °C at the spine (record).
+6. Rest 2 min; fillet at the table or at the pass if requested.
+7. To serve: 320 g per portion (whole fish) on a warm platter with 20 g lemon wedge and a drizzle of olive oil; serve at once.
+st Raw whole fish: 0–2 °C on ice, 48 h; −18 °C 3 months. Cook to order; do not hold cooked fish.
+
+@@ 6c062551
+## CHICKEN
+1. Trim the thighs; season with the salt.
+2. Pan-fry skin side down in the oil 6 min until crisp; turn; 4 min; core ≥ 75 °C (record).
+3. Boil soy, mirin, sake, sugar, grated ginger and garlic 5 min.
+4. Thicken lightly with the starch slaked in 20 g water.
+5. Glaze the chicken in the sauce 1 min until shiny; slice 1.5 cm.
+## RICE & GARNISH
+1. Wash the rice until clear; cook with the water covered 12 min; rest 10 min; hold ≥ 63 °C.
+2. Cut broccoli into florets; steam 3 min.
+3. Toast sesame; slice spring onion fine.
+4. To serve: 380 g per portion: sliced chicken over rice with broccoli, sesame and spring onion on top.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 2600acb2
+## PORK
+1. Remove the silver skin; tie if uneven; season with salt, pepper and thyme.
+2. Sear in the oil on all sides 4 min.
+3. Roast at 180 °C 8–10 min to core 63 °C (record).
+4. Rest 5 min; slice into 2 cm medallions; keep the juices.
+## MUSHROOM CREAM
+1. Slice mushrooms 4 mm; chop shallots fine; chop parsley.
+2. Sauté mushrooms in the butter on high heat until golden; add shallots 2 min.
+3. Deglaze with wine; reduce until almost dry.
+4. Add cream; reduce to a coating consistency; whisk in mustard, resting juices and salt.
+5. To serve: 180 g pork medallions per portion on a warm plate, mushroom cream spooned over, parsley; serve at once.
+st Raw 0–4 °C 72 h. Sauce 0–4 °C 72 h. Cook pork to order or hold ≤ 30 min.
