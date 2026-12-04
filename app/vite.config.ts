@@ -58,7 +58,7 @@ self.addEventListener("message", (e) => {
 });
 
 // reminders: the server sends an empty push, the message comes from the server, so nothing private travels in the push
-const API = "https://patient-firefly-eed2.plamenn000234.workers.dev";
+const API = "https://api.toquebook.app";
 self.addEventListener("push", (e) => {
   e.waitUntil(self.registration.pushManager.getSubscription().then((s) => s ? fetch(API + "/push/msg", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: s.endpoint }) }).then((r) => r.json()) : {})
     .catch(() => ({})).then((j) => { const m = (j && j.msg) || { title: "Toquebook", body: "Open the app", url: "" };

@@ -3,7 +3,7 @@
   import { f1 } from "../core/util";
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte";
   let { s }: { s: any } = $props();
-  // [name, hours per kg in a fridge at 0–5 °C, hours per kg under cold running water (in a sealed bag), use within days after thawing, note]
+  // [name, hours per kg in a fridge at 0–4 °C, hours per kg under cold running water (in a sealed bag), use within days after thawing, note]
   const P: [string, number, number, number, string][] = [
     ["Whole poultry (turkey, chicken, duck)", 10, 1, 1, "Thaw on a tray, lowest shelf, away from ready-to-eat food. No ice crystals in the cavity before cooking."],
     ["Poultry portions", 8, 1, 1, ""], ["Large joints of meat", 10, 1.2, 2, ""], ["Steaks, chops, diced meat", 6, 0.8, 2, ""], ["Minced meat", 8, 1, 1, ""],

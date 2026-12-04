@@ -5,7 +5,8 @@
 import { backup, restore, mergeIn, initMt, setOnWrite, mtimes } from "./store.svelte";
 import { toast } from "./ui.svelte";
 
-const DEFAULT_API = "https://patient-firefly-eed2.plamenn000234.workers.dev";
+// own domain since 04.12.2026 (Workers custom domain); the old patient-firefly-eed2...workers.dev address keeps working
+const DEFAULT_API = "https://api.toquebook.app";
 export const API = (() => { try { return localStorage.getItem("cs-api") || DEFAULT_API; } catch { return DEFAULT_API; } })();
 const AK = "cs-account";
 

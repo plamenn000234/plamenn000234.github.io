@@ -154,7 +154,7 @@ ART["blast-chiller"] = () => {
   const s = pic("chiller", 223, 270, { marks: [[96, 64, 1], [124, 140, 2], [62, 236, 3]] });
   const k = [["Control panel", "pick the cycle; probe in the thickest piece; log start, end and core temperatures."], ["Load it hot", "70 → 3 °C within 90 min. GN 50–65 mm deep, food up to 5 cm, spaced."], ["Vents", "keep them clear and do not overload: the air must move."]];
   const cyc = `<div class="tg"><span><b>Soft</b>air about 0 °C, delicate food</span><span><b>Hard</b>air to −20 °C, braises, rice</span><span><b>Freeze</b>−18 °C core within 240 min</span></div>`;
-  return fig("Blast chiller", "Straight from the stove into the chiller, never cooled on the bench.", mid(s) + keys(k) + cyc, "Cook-chill: store at 0–3 °C, regenerate to 75 °C core.");
+  return fig("Blast chiller", "Straight from the stove into the chiller, never cooled on the bench.", mid(s) + keys(k) + cyc, "Cook-chill: store at 0–4 °C, regenerate to 75 °C core.");
 };
 
 ART["vacuum-kit"] = () => {

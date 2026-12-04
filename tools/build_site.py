@@ -29,6 +29,52 @@ CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "E
 SKIP_FOLDERS = {"My recipes"}
 
 e = lambda s: html.escape(str(s), quote=True)
+LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (tech cards and collections only)
+CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (left empty in a shallow clone)
+# Cloudflare Pages headers: versioned files (?v=hash) are cached for a year, every page gets HSTS and may not be framed
+HEADERS = """/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+/fuego/*
+  Cache-Control: public, max-age=86400
+/fuego/rive.js
+  Cache-Control: public, max-age=31536000, immutable
+/fuego/rive.wasm
+  Cache-Control: public, max-age=31536000, immutable
+/fuego/fuego.riv
+  Cache-Control: public, max-age=31536000, immutable
+/fuego/f.js
+  Cache-Control: public, max-age=31536000, immutable
+/s.css
+  Cache-Control: public, max-age=31536000, immutable
+/s.js
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/img/*
+  Cache-Control: public, max-age=86400
+/og/*
+  Cache-Control: public, max-age=604800
+"""
+
+
+def card_dates():
+    """Last-commit date of each r/*.json, for the sitemap. Skipped when git or its history is missing."""
+    import subprocess
+    try:
+        git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        # in a shallow clone the oldest fetched commits look as if they changed every file: their dates are not used
+        sh = git("rev-parse", "--git-path", "shallow")
+        edge = set(open(os.path.join(ROOT, sh)).read().split()) if git("rev-parse", "--is-shallow-repository") == "true" and os.path.exists(os.path.join(ROOT, sh)) else set()
+        for f in sorted(os.listdir(os.path.join(ROOT, "r"))):
+            if not f.endswith(".json"): continue
+            h, _, d = git("log", "-1", "--format=%H %cs", "--", "r/" + f).partition(" ")
+            if h and h not in edge and re.match(r"\d{4}-\d\d-\d\d$", d):
+                for rid in json.load(open(os.path.join(ROOT, "r", f), encoding="utf-8")): CARD_DATE[rid] = d
+    except Exception: CARD_DATE.clear()
+
+
 V = {}  # content hashes of s.css, s.js and fuego/f.js: ?v= in the links, so a phone never mixes a new page with an old cached file
 
 
@@ -175,7 +221,14 @@ SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
 (function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n;function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
 function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();
-(function(){var i=document.getElementById('cf');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();"""
+(function(){var i=document.getElementById('cf');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();
+(function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),idx=null,busy=0;
+function fold(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+'/';x[3]=j.c[x[3]];return[x,fold(x[0]+' '+x[1]+' '+x[3]+' '+x[5])]});busy=0;go()}).catch(function(){busy=0})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function go(){var q=fold(i.value.trim());if(q.length<2){out.hidden=true;grid.hidden=false;return}if(!idx){load();return}var w=q.split(/\\s+/),hit=[];for(var n=0;n<idx.length&&hit.length<300;n++){var h=idx[n][1],ok=true;for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0){ok=false;break}if(ok)hit.push(idx[n][0])}function sc(x){var t=fold(x[0]);return t.indexOf(q)==0?0:t.indexOf(q)>=0?1:t.indexOf(w[0])>=0?2:3}hit=hit.map(function(x,k){return[sc(x),k,x]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).slice(0,60).map(function(z){return z[2]});
+out.innerHTML=hit.length?hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join(''):'<li class="none">'+esc(i.dataset.none)+'</li>';out.hidden=false;grid.hidden=true}
+i.addEventListener('focus',load);i.addEventListener('input',go)})();"""
 
 
 L = {  # interface words of the site in its three languages; tech cards themselves are in English
@@ -215,11 +268,11 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     head = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
-<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
+<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
 <header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a class="hide" href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
-    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{STICKERS}" rel="noopener">{dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang]}</a><a href="/privacy.html">{t["priv"]}</a><a href="/terms.html">{t["terms"]}</a>{switch}</p>
+    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{STICKERS}" rel="noopener">{dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang]}</a><a href="/privacy">{t["priv"]}</a><a href="/terms">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
@@ -330,6 +383,7 @@ def main():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     idx = json.load(open(os.path.join(ROOT, "index.json"), encoding="utf-8"))
+    card_dates()
     folders, rows = idx["folders"], idx["r"]
     icons = folder_icons()
     details = {}
@@ -357,7 +411,14 @@ def main():
         else: shutil.copy(os.path.join(ROOT, "store/screenshots-v7", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
     shots = [f[:-4] + ".webp" for f in shots]
     for f in ("privacy.html", "terms.html"):  # legal pages on our own domain too (the site keeps its icon in /img/)
-        open(os.path.join(OUT, f), "w", encoding="utf-8").write(open(os.path.join(ROOT, f), encoding="utf-8").read().replace('href="/icon-192.png"', 'href="/img/icon-192.png"'))
+        html = open(os.path.join(ROOT, f), encoding="utf-8").read().replace('href="/icon-192.png"', 'href="/img/icon-192.png"')
+        html = html.replace(f'<link rel="canonical" href="{BASE}/{f}">', f'<link rel="canonical" href="{BASE}/{f[:-5]}">')  # Pages serves /privacy, .html redirects there
+        open(os.path.join(OUT, f), "w", encoding="utf-8").write(html)
+    # favicon.ico and apple-touch-icon.png at the root, where browsers and iOS look for them without asking
+    if Image:
+        ic = Image.open(os.path.join(ROOT, "icon-512.png")).convert("RGBA")
+        ic.save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+        ic.convert("RGB").resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"), optimize=True)
     # Fuego: the Rive runtime (tools/fuego/rive.min.js, MIT) and the same WASM and .riv the app ships in v3/assets
     os.makedirs(os.path.join(OUT, "fuego"))
     for src, dst in (("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/fuego-mini.webp", "mini.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
@@ -529,8 +590,10 @@ def main():
                 stats.append((str(N), "portions") if N > 1 else (nlab(a, "en")[:12], "yield"))
                 OG.make(os.path.join(OUT, "og", rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_, stats, icons.get(folders[fi][0], "pot"))
             og = f"{BASE}/og/{rid}.jpg"
+            ld["image"] = [og]  # Google wants a picture at least 696 px wide: the 1200x630 card poster, not the small category icon
         page(url_of(rid, lang), title, desc, body, ld, lang, alts, og)
         urls.append(url_of(rid, lang))
+        if rid in CARD_DATE: LASTMOD[url_of(rid, lang)] = CARD_DATE[rid]
 
     OG = og_images.Maker(ROOT) if og_images.available() and os.environ.get("NO_OG") != "1" else None
     if not OG: print("og: Pillow not installed or NO_OG=1, tech card pages use the store graphic")
@@ -569,15 +632,39 @@ def main():
                  f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{get_app_buttons(lang=lang)}{items}<script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
             urls.append(cpath(fi, lang))
+            ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]
+            if ds: LASTMOD[cpath(fi, lang)] = max(ds)
             card = f'<a class="card coll" href="{cpath(fi, lang)}"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
             (cards if lang == "en" else cards_es).append(card)
     n_rec = len(recipe_url)
+    # search across every tech card on /recipes/ (and /es/recetas/): a small index loaded when the box gets focus
+    def q_index(lang):
+        # {"p": address prefix, "c": collection names, "r": [name, descriptor, slug-id, collection, kcal, first ingredients]}
+        cols, ci, rows_ = [], {}, []
+        pre = "/r/" if lang == "en" else "/es/r/"
+        for a in rows:
+            rid = a[0]
+            if rid not in recipe_url or (lang == "es" and rid not in ES): continue
+            base, _, desc = name_of(a, lang).partition(" · ")
+            ings = " ".join(x[0].split(",")[0].split("(")[0].strip() for c in details.get(rid, {}).get("c", [])[:1] for x in c[2][:3] if not re.match(r"^(cooked |total )?yield", x[0], re.I)) if lang == "en" else ""
+            cn = fname_of(a[2], lang)
+            if cn not in ci: ci[cn] = len(cols); cols.append(cn)
+            rows_.append([base, desc, url_of(rid, lang)[len(pre):].strip("/"), ci[cn], a[8] or 0, ings])
+        fn_ = "q.json" if lang == "en" else "q-es.json"
+        open(os.path.join(OUT, fn_), "w", encoding="utf-8").write(json.dumps({"p": pre, "c": cols, "r": rows_}, ensure_ascii=False, separators=(",", ":")))
+        return "/" + fn_
+    def q_box(lang):
+        src = q_index(lang)
+        ph, none = (("Search 6,945 tech cards: dish, product or cuisine", "Nothing found. Try a product or another spelling.") if lang == "en"
+                    else ("Buscar ficha: plato, producto o cocina", "Nada encontrado. Prueba un producto u otra grafía."))
+        ph = ph.replace("6,945", f"{n_rec:,}")
+        return f'<input id="rq" class="cf" type="search" placeholder="{e(ph)}" aria-label="{e(ph)}" data-src="{src}" data-none="{e(none)}" autocomplete="off"><ul id="rr" class="list grid" hidden></ul>'
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<div class="grid">{"".join(cards)}</div>',
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}{q_box("en")}<div class="grid" id="rg">{"".join(cards)}</div><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
-             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p><div class="grid">{"".join(cards_es)}</div>',
+             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p>{q_box("es")}<div class="grid" id="rg">{"".join(cards_es)}</div><script src="/s.js" defer></script>',
              None, "es", {"en": "/recipes/", "es": "/es/recetas/"})
         urls.append("/es/recetas/")
     missing = sorted({x[0] for rid in ES for c in details[rid]["c"] for x in c[2] if x[0] not in ING and not re.match(r"^(cooked |total )?yield", x[0], re.I)})
@@ -665,7 +752,10 @@ def main():
 
     # sitemap, robots, 404
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+        lm = lambda u: f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc>{lm(u)}</url>\n" for u in urls) + "</urlset>\n")
+    with open(os.path.join(OUT, "_headers"), "w") as f:
+        f.write(HEADERS)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<section class="nf"><span class="fgo" data-mood="1" role="img" aria-label="Fuego, unimpressed"><img src="/fuego/fuego.webp" alt="" width="180" height="180"></span><h1>86\'d. Not on the menu.</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a>, the <a href="/tools/">calculators</a> or the <a href="/">home page</a>.</p></section><script src="/fuego/f.js" defer></script>')
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))

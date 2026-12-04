@@ -7,6 +7,7 @@
   import { cur, favs, ord } from "../core/kitchen.svelte";
   import { CURS, REPORT_TO } from "../core/constants";
   import { backup, restore, read, KEYS } from "../core/store.svelte";
+  import { kept } from "../core/keep";
   import { mineList, ROOT } from "../core/catalog";
   import { saveFile, today } from "../core/files";
   import { saveOffline, autoOffline, autoOn, autoKey } from "../core/offline";
@@ -40,7 +41,7 @@
     [read<unknown[]>(KEYS.saved, []).length, "saved orders"], [read<unknown[]>(KEYS.menus, []).length, "menus"],
     [Object.keys(learn?.done || {}).length, "lessons done"],
   ] as [number, string][];
-  function backupAll() { saveFile("Toquebook_Backup_" + today() + ".json", JSON.stringify(backup(), null, 1)); }
+  function backupAll() { kept(); saveFile("Toquebook_Backup_" + today() + ".json", JSON.stringify(backup(), null, 1)); }
   function restoreAll(e: Event) {
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
     f.text().then((t) => {
