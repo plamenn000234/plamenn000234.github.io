@@ -14,7 +14,7 @@ RULES = [
     (r"\bZucchini\b", "Courgette"), (r"\bzucchini\b", "courgette"),
     (r"\bScallions\b", "Spring onions"), (r"\bscallions\b", "spring onions"), (r"\bScallion\b", "Spring onion"), (r"\bscallion\b", "spring onion"),
     (r"\bCilantro\b", "Coriander"), (r"\bcilantro\b", "coriander"),
-    (r"\bcolor", "colour"), (r"\bColor", "Colour"),
+    (r"\bcolor\b", "colour"), (r"\bColor\b", "Colour"),
 ]
 RX = [(re.compile(a), b) for a, b in RULES]
 KEEP = re.compile(r"Cōng Yóu|Zucchine|zucchine")
