@@ -1,0 +1,343 @@
+#! Method rewrite batch 20e · 04.12.2026 · Salads: Tajik and Georgian salads, German and Austrian cabbage, cucumber, potato and bean salads, Greek village omelette and salates, bone marrow with parsley salad, tuna Niçoise, kosambari, buffet soba and yum nua, Maldivian slaw, Italian puntarelle, fennel and prosciutto salads, izakaya potato salad.
+
+@@ f227ff5d
+## KURUTOB
+1. Blend the yoghurt with the crumbled cheese and water to a thin sour sauce; keep at 0–4 °C.
+2. Slice the onion; fry golden in the oil; cool slightly.
+3. Dice the tomatoes and cucumbers 1 cm; chop the chilli and coriander.
+4. Tear the bread into a deep dish; pour over the sauce.
+5. Top with the onion and its oil, then the tomato, cucumber, chilli and coriander.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 300 g per portion on a wooden platter; serve at once.
+st Sauce 0–4 °C 48 h. Assemble to order.
+
+@@ b297c15c
+## SALAD
+1. Pound the walnuts with the garlic, salt and chilli to a paste.
+2. Loosen with the vinegar and water; keep at 0–4 °C.
+3. Cut the cucumbers and tomatoes into chunks; slice the onion into thin rings; chop the herbs.
+4. Toss the vegetables with the walnut dressing and herbs just before service.
+## SERVICE
+1. Label with allergens (nuts, sulphites).
+2. Taste and correct the seasoning in 1 g steps before service.
+3. To serve: 150 g per portion in a chilled bowl with a little coriander on top, at 4–8 °C.
+st Dressing 0–4 °C 72 h. Dress to order.
+
+@@ 2b59ae23
+## KRAUTSALAT
+1. Core the cabbage; shave very thin.
+2. Knead with the salt and sugar 5 min until soft.
+3. Render the lardons with the chopped onion; add the vinegar and caraway; bring to the boil.
+4. Pour hot over the cabbage; add the oil and pepper; toss.
+5. Marinate 2 h; cool below 10 °C within 90 min if kept.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per portion in a bowl, warmed to 30–40 °C, as a side to Schweinshaxe or Schweinsbraten.
+st 0–4 °C 48 h, covered.
+
+@@ 028d93f3
+## SALAD
+1. Wash the lettuce in three changes of cold water; spin dry; keep at 0–4 °C.
+2. Boil the potato; mash hot with the stock, vinegar, mustard, finely chopped shallot, oil, salt and pepper to a creamy dressing.
+3. Render the bacon until crisp; drain.
+4. Toast the bread cubes in the butter until golden.
+5. Warm the dressing to 65 °C; use within 2 h.
+6. To serve: 110 g per portion: lettuce dressed with warm dressing, topped with bacon and croutons.
+st Washed lettuce 0–4 °C 24 h. Dressing 0–4 °C 48 h.
+
+@@ 1518a9b9
+## SALAD
+1. Slice the cucumbers paper-thin; salt; drain 20 min; press out the liquid.
+2. Dice the shallots finely.
+3. Mix the sour cream, vinegar, sugar, shallot and white pepper; keep at 0–4 °C.
+4. Dress the cucumbers just before service; add chopped dill.
+5. Label with allergens (milk, sulphites).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 120 g per portion in a chilled bowl, at 4–8 °C.
+st Sliced cucumber 0–4 °C 12 h. Dressed salad 4 h.
+
+@@ 176320c2
+## SALAD
+1. Boil the potatoes in their skins until tender; peel warm; slice 3 mm.
+2. Boil the stock with the chopped onion, vinegar, mustard, sugar and salt.
+3. Pour hot over the potatoes; toss gently until creamy.
+4. Rest 1 h at room temperature; add the oil, pepper and chopped chives.
+5. Cool below 10 °C within 90 min if kept; bring back to 25–30 °C before service.
+6. To serve: 180 g per portion in a bowl, lukewarm, as a side to schnitzel or Leberkäse.
+st 0–4 °C 48 h, covered.
+
+@@ 454489c5
+## SALAD
+1. Drain the beans well.
+2. Dice the red onion finely.
+3. Toss the beans with the onion, vinegar, salt and pepper.
+4. Marinate 1 h at 0–4 °C.
+5. Drizzle with the pumpkin seed oil; scatter chopped chives.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 120 g per portion in a chilled bowl with 3 g extra pumpkin seed oil, at 8–12 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 54f5c52a
+## OMELETA · 10 PORTIONS
+1. Dice the potatoes 1 cm; fry in the oil until golden and soft (500 → ≈ 350 g); keep at 0–4 °C if prepped ahead.
+2. Dice the tomato and pepper 1 cm.
+3. Per portion: sauté 35 g potato, 20 g tomato and 10 g pepper; add 2 beaten eggs (100 g) with salt and pepper.
+4. Cook over medium heat until set underneath, core ≥ 72 °C (record); add 20 g feta; fold or flip.
+5. To serve: 1 omelette (190 g) per portion on a warm plate with oregano on top; serve at once.
+st Mise en place 0–4 °C 24 h. Cook to order.
+
+@@ ed5e8d93
+## LENTILS
+1. Rinse the lentils; simmer with the bay in the water 20 min until just tender.
+2. Drain; cool quickly in a thin layer below 10 °C within 90 min.
+## SALAD
+1. Dice the tomatoes and cucumber; slice the spring onions; chop the dill.
+2. Mix the lentils with the vegetables, dill, oil, vinegar and salt.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 150 g per portion in a chilled bowl with crumbled feta and herbs on top, at ≤ 8 °C.
+st 0–4 °C 48 h (without feta).
+
+@@ 5739fa10
+## SALAD
+1. Drain the cooked beans well while still warm.
+2. Dress the warm beans with the oil, vinegar, salt and pepper so they absorb the dressing.
+3. Cool below 10 °C within 90 min.
+4. Slice the onion finely; dice the pepper; chop the parsley.
+5. Fold in the onion, pepper, parsley and oregano.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 150 g per portion in a chilled bowl, parsley on top, at ≤ 8 °C.
+st 0–4 °C 72 h.
+
+@@ d2c6d216
+## HORTA · 10 PORTIONS
+1. Trim tough stems from the greens; wash in 3 changes of water.
+2. Boil in plenty of salted water 6–10 min until tender; drain well (2500 → ≈ 1300 g).
+3. Serve warm, or cool below 10 °C within 90 min.
+4. Dress warm with the oil, lemon and flaky salt.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 150 g per portion on a plate, warm or at room temperature.
+st Boiled, undressed 0–4 °C 48 h.
+
+@@ 0fa1ffe1
+## LAHANOSALATA · 10 PORTIONS
+1. Core the cabbage; shred very finely (1200 → ≈ 1000 g).
+2. Grate the carrots.
+3. Massage the cabbage with the salt 2 min to soften; add the carrot.
+4. Keep undressed at 0–4 °C.
+5. Dress with the oil and lemon just before service; add chopped parsley and dill.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 130 g per portion in a chilled bowl, at ≤ 8 °C.
+st Undressed 0–4 °C 48 h. Dressed 4 h.
+
+@@ 3ae52862
+## MAROULOSALATA · 10 PORTIONS
+1. Trim, wash and spin the romaine (800 → ≈ 650 g); shred 5 mm.
+2. Slice the spring onion thinly; chop the dill.
+3. Keep undressed at 0–4 °C.
+4. Dress with the oil, vinegar and salt just before serving.
+5. Label with allergens (sulphites).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 95 g per portion in a chilled bowl, at ≤ 8 °C.
+st Cut, undressed 0–4 °C 24 h.
+
+@@ f052bf9e
+## MAVROMATIKA · 10 PORTIONS
+1. Soak the beans 6 h; simmer 25–30 min until just tender (350 → ≈ 875 g); salt at the end; drain.
+2. Dress the warm beans with the oil and vinegar; cool below 10 °C within 90 min.
+3. Dice the onions, tomato and pepper 5 mm; chop the herbs.
+4. Fold in the vegetables and herbs; season.
+5. Label with allergens (sulphites).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 160 g per portion in a chilled bowl, at ≤ 8 °C.
+st 0–4 °C 48 h.
+
+@@ f28e5860
+## PANTZAROSALATA · 10 PORTIONS
+1. Boil or roast the beetroot in their skins 60–80 min until tender; peel (1500 → ≈ 1250 g); cut into wedges.
+2. Dress the warm beetroot with the oil, vinegar and salt; cool below 10 °C within 90 min.
+3. Mix the yoghurt with grated garlic; keep at 0–4 °C.
+4. Chop the walnuts and dill.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 170 g per portion: beetroot over a spoon of garlic yoghurt, walnuts and dill on top, at ≤ 8 °C.
+st Dressed beetroot 0–4 °C 4 days. Assemble to order.
+
+@@ 58581526
+## PATATOSALATA · 10 PORTIONS
+1. Boil the potatoes in their skins in salted water 25 min; peel warm (1500 → ≈ 1300 g); cut 2 cm chunks.
+2. Dress warm with the oil, vinegar, salt and pepper.
+3. Cool below 10 °C within 90 min if not served the same hour.
+4. Fold in the sliced onions, capers and chopped herbs.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 170 g per portion in a bowl, at room temperature or chilled.
+st 0–4 °C 72 h.
+
+@@ e787a4fa
+## SALAD
+1. Boil or roast the beetroot 50–60 min until tender; peel; cut into wedges.
+2. Dress warm with the vinegar, oil and salt; cool below 10 °C within 90 min.
+## YOGHURT
+1. Mix the yoghurt with crushed garlic and a little salt; keep at 0–4 °C.
+2. Toast and chop the walnuts; chop the parsley.
+## SERVICE
+1. Label with allergens (milk, nuts, sulphites).
+2. To serve: 150 g per portion on a chilled plate with 25 g garlic yoghurt, walnuts and parsley, at ≤ 8 °C.
+st Dressed beetroot 0–4 °C 72 h. Yoghurt 0–4 °C 48 h.
+
+@@ 4a174eca
+## POLITIKI · 10 PORTIONS
+1. Core and shred the cabbage very finely (800 → ≈ 700 g); rub with the salt 5 min.
+2. Grate the carrot; slice the pepper, celery and chilli thinly; chop the parsley and garlic.
+3. Mix the vegetables with the oil, vinegar and sugar.
+4. Rest 2 h at 0–4 °C (better the next day).
+5. Label with allergens (celery, sulphites).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 135 g per portion in a chilled bowl, at ≤ 8 °C.
+st 0–4 °C 72 h.
+
+@@ ce6275de
+## ROKA SALATA · 10 PORTIONS
+1. Wash and spin the rocket; halve the tomatoes.
+2. Toast the walnuts at 160 °C 6 min; chop.
+3. Whisk the oil, balsamic, honey and salt.
+4. Dress the rocket and tomatoes at service.
+5. Top with shaved kefalograviera and walnuts.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. Check each plate at the pass: temperature, portion weight and clean rims.
+9. To serve: 100 g per portion in a bowl, at ≤ 8 °C.
+st Components 0–4 °C 24 h. Dress to order.
+
+@@ 400f60b9
+## MARROW
+1. Soak the bones in the salted iced water 12 h at 0–4 °C, changing it once, to remove blood.
+2. Pat dry; set cut side up on a tray on a bed of coarse salt.
+3. Roast at 220 °C 15–18 min until the marrow is soft and bubbling at the edges, core ≥ 70 °C (record).
+## SALAD & TOAST
+1. Pick the parsley; slice the shallots into thin rings; rinse the capers.
+2. Grill the sourdough slices.
+3. Dress the parsley, shallot and capers with lemon, oil and salt at the last moment.
+4. To serve: 170 g marrow bones with 30 g parsley salad and 50 g toast per portion; serve at once.
+st Raw bones 0–4 °C 72 h. Roast to order.
+
+@@ 691aa14c
+## TUNA
+1. Use sashimi-grade tuna, or tuna frozen at −20 °C for 24 h.
+2. Season with salt and pepper; brush with oil.
+3. Sear 40 s per side (rare) or to the guest's request; rest; slice.
+## SALAD
+1. Boil the potatoes until tender; halve; cool below 10 °C within 90 min.
+2. Blanch the beans 3 min; refresh. Boil the eggs 7 min; cool; peel; halve.
+3. Whisk the mustard, vinegar and oil; dress the leaves and vegetables; top with tuna and egg.
+4. To serve: 350 g per portion (110 g tuna, 240 g salad) on a chilled plate.
+st Components 0–4 °C 48 h, covered. Sear and assemble to order.
+
+@@ 79285ea1
+## SALAD
+1. Soak the moong dal 2 h; drain well (it stays raw and crunchy); keep at 0–4 °C.
+2. Dice the cucumber 5 mm; grate the carrot; chop the chillies and coriander.
+## TADKA
+1. Crackle the mustard seeds, asafoetida and curry leaves in the oil; cool.
+2. Just before service toss the dal, vegetables, coconut, tempering, lemon and salt.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 100 g per portion in a chilled katori with coriander and a lemon wedge, at ≤ 8 °C.
+st Soaked dal and vegetables separately 0–4 °C 24 h. Dress to order.
+
+@@ aa284b47
+## DRESSING
+1. Grate the ginger and garlic.
+2. Whisk with the soy, vinegar, sesame oil and sugar; keep at 0–4 °C.
+## SALAD · 50 GUESTS
+1. Boil the soba 4–5 min; rinse under cold water until the starch is gone; drain well.
+2. Blanch the edamame 2 min; ice; julienne the carrots, cabbage and cucumber.
+3. Keep undressed at 0–4 °C; toss with the dressing max 1 h before service; top with sesame and herbs.
+4. To serve: 50 g per guest from a chilled bowl on ice; vegan label.
+st Undressed 0–4 °C 24 h. Dressing 0–4 °C 1 week.
+
+@@ c7f410c6
+## DRESSING
+1. Dissolve the palm sugar in the lime juice and fish sauce.
+2. Add the crushed chilli and garlic; keep at 0–4 °C.
+## SALAD · 50 GUESTS
+1. Grill the beef in whole pieces to core 55 °C (record); rest; cool below 10 °C within 90 min; slice thin.
+2. Slice the cucumber and onion; halve the tomatoes; pick the herbs.
+3. Dress in small batches every 30 min (herbs wilt); top with roasted rice powder.
+4. To serve: 60 g per guest from a chilled bowl on ice; max 30 min on display.
+st Components 0–4 °C 24 h.
+
+@@ 749ade97
+## SALAD · 10 PORTIONS
+1. Shred the cabbage very finely; slice the onion and chilli thinly; dice the cucumber.
+2. Rub the onion and chilli with the salt and lime by hand 1 min.
+3. Chop the curry leaves finely.
+4. Toss with the cabbage, coconut, cucumber and curry leaves just before service.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion in a chilled bowl with a lime wedge, at 4–8 °C.
+st Cut vegetables 0–4 °C 24 h. Dress to order.
+
+@@ 70fe6170
+## PUNTARELLE
+1. Separate the shoots; slice lengthways into thin strips.
+2. Soak in iced water 1 h until they curl; drain; spin dry.
+## DRESSING
+1. Pound the anchovies and garlic to a paste.
+2. Whisk in the vinegar, lemon, oil and pepper; keep at 0–4 °C.
+## SERVICE
+1. Toss the puntarelle with the dressing at the last moment.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+4. To serve: 130 g per portion in a chilled bowl, at ≤ 8 °C.
+st Cut shoots in water 0–4 °C 24 h. Dressing 0–4 °C 5 days.
+
+@@ ea6f628f
+## SALAD · 10 PORTIONS
+1. Slice the fennel 2 mm on a mandoline; ice water 15 min; drain well.
+2. Peel the oranges to the flesh (900 → ≈ 600 g); slice into wheels; keep the juice.
+3. Slice the red onion thinly.
+4. Dress with the oil, orange juice, salt and pepper at service.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 150 g per portion on a chilled plate with olives and torn mint on top.
+st Prepped parts 0–4 °C 24 h. Dress to order.
+
+@@ fa88ce8a
+## HONEY BALSAMIC DRESSING
+1. Warm the honey slightly if set.
+2. Whisk all the ingredients to an emulsion; keep at 0–4 °C.
+## SALAD
+1. Toast the walnuts in a dry pan 2–3 min; cool; break roughly.
+2. Quarter the figs.
+3. Arrange the rocket on a flat plate; drape the prosciutto in loose folds; add the figs.
+4. Finish with Parmesan shavings and walnuts; dress just before service.
+## SERVICE
+1. Label with allergens (milk, nuts, sulphites).
+2. To serve: 190 g per portion, plated to order; serve at once.
+st Dressing 0–4 °C 5 days. Cut figs 0–4 °C 12 h.
+
+@@ 85d4472e
+## SALAD
+1. Wash and dry the rocket; halve the tomatoes.
+2. Toss the rocket and tomatoes with the oil, balsamic, salt and pepper.
+3. Plate; add 2 slices of prosciutto; finish with Parmesan shavings.
+## SERVICE
+1. Slice the ciabatta; warm at 180 °C 3 min.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+4. To serve: 135 g salad per portion, plated to order, with 40 g ciabatta; serve at once.
+st Sliced prosciutto 0–4 °C 48 h. Assemble to order.
+
+@@ 036fdd59
+## SALAD
+1. Steam the potatoes in their skins 25 min; peel hot; mash roughly with the vinegar and salt; cool below 10 °C within 90 min.
+2. Slice the cucumber and onion thinly; salt 10 min; squeeze.
+3. Boil the diced carrot 4 min; boil the eggs 8 min; cool; chop. Dice the ham.
+4. Mix the mustard powder with a little water to a paste (karashi).
+5. Fold all together with the Kewpie and pepper, keeping a chunky texture.
+6. To serve: 140 g per portion in a small bowl as a quenelle, black pepper on top, at 6–8 °C.
+st 0–4 °C 48 h.
