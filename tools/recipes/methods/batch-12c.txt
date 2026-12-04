@@ -1,0 +1,342 @@
+#! Method rewrite batch 12c · 04.12.2026 · Latin American starters, Middle Eastern cold and hot mezze, New Zealand fritters, seasonal bistro starters.
+
+@@ 632f6aea
+## MOLLEJAS
+1. Soak the sweetbreads in the milk 6 h at 0–4 °C (record) to draw out blood.
+2. Bring the water, lemon juice and salt to the boil; blanch the sweetbreads 5 min.
+3. Plunge into iced water; peel off the membrane and fat.
+4. Press between trays under a 2 kg weight 2 h at 0–4 °C.
+## GRILL
+1. Grill over medium embers 20–25 min, turning, until crisp outside and creamy inside; core ≥ 70 °C (record).
+2. Slice 2 cm on the bias; season with the coarse salt.
+3. Label with allergens (milk).
+4. To serve: 150 g sliced on a warm plate with a lemon wedge and 20 g chimichurri; grill to order and serve at once.
+st Blanched, pressed sweetbreads 0–4 °C 48 h; grill to order.
+
+@@ 9198573f
+## FILLING
+1. Check the crab meat twice for shell; keep at 0–4 °C.
+2. Soak the bread in the milk; squeeze lightly.
+3. Sweat the chopped onion in the butter 6 min with the paprika and cumin.
+4. Add the wine; reduce by two-thirds.
+5. Fold in the crab, bread, cream, salt and pepper; heat gently to a soft mixture.
+## TOPPING
+1. Fill 10 ramekins or scallop shells with 210 g each; top with Parmesan and dots of butter.
+2. Bake at 220 °C 10 min until bubbling and golden; core ≥ 75 °C (record).
+3. Label with allergens (gluten, crustaceans, milk, sulphites).
+4. To serve: 1 dish (200 g) on an underplate with a napkin; serve at once.
+st Filling 0–4 °C 24 h; bake to order.
+
+@@ 103ab037
+## YUCA
+1. Cut the yuca into 8 cm pieces; boil in salted water 25 min until tender; core ≥ 75 °C (record).
+2. Split and remove the woody fibre; hold hot ≥ 63 °C max 2 h.
+## CHICHARRÓN
+1. Simmer the belly in salted water 40 min; drain; dry well on a rack 1 h.
+2. Cut into 3 cm pieces; fry at 180 °C 5–6 min until puffed and crisp; core ≥ 75 °C (record).
+## CURTIDO
+1. Shred the cabbage 2 mm; dice the tomato and onion; slice the chillies.
+2. Mix with the vinegar, lime juice and salt; rest 30 min at 0–4 °C.
+3. Label with date and allergens (sulphites).
+## SERVE
+1. Wipe the banana leaves; pass briefly over a flame to soften; cut into 30 cm squares.
+2. To serve: 350 g on a banana leaf: 170 g yuca, 80 g chicharrón and 100 g curtido on top; serve at once.
+st Curtido 0–4 °C 72 h; boiled yuca 0–4 °C 48 h; fry chicharrón to order.
+
+@@ ba309131
+## CHALUPAS
+1. Warm the shredded pork with a spoon of salsa roja to core ≥ 75 °C (record); hold hot ≥ 63 °C max 2 h.
+2. Chop the onion fine.
+3. Heat the lard on a griddle; fry the tortillas 1 min per side until the edges crisp.
+4. Spoon salsa roja over half and salsa verde over the other half while on the griddle.
+5. Top with warm pork and onion.
+6. Gluten-free, no declared allergens; contains pork.
+7. To serve: 4 chalupas (180 g) on a warm plate; fry to order and serve at once.
+st Pork 0–4 °C 72 h; make chalupas to order.
+
+@@ d88c9805
+## PRAWNS
+1. Bring the water, salt and bay to the boil; add the prawns; poach 2–3 min; core ≥ 63 °C (record).
+2. Chill in iced water; peel and devein; keep 300 g of the liquid, chilled.
+## COCKTAIL
+1. Mix the tomato juice, ketchup, lime, hot sauce, Worcestershire and prawn liquid; chill to 0–4 °C.
+2. Dice the onion, cucumber and chillies 3 mm; chop the coriander.
+3. Add the vegetables and prawns; season; keep at 0–4 °C.
+4. Dice the avocado to order.
+## SERVE
+1. Label with date and allergens (gluten, crustaceans, fish).
+2. To serve: 300 g very cold in a glass topped with avocado, saltine crackers and a lime wedge beside.
+st Mixed cocktail 0–4 °C 24 h; add avocado to order.
+
+@@ 916505f6
+## MOLOTES
+1. Mix the masa harina, flour, warm water and salt to a soft dough; rest 15 min covered.
+2. Boil the potatoes; mash; fry the chorizo 5 min; mix; cool.
+3. Press 50 g masa thin between sheets; fill with 20 g filling; fold into torpedoes; seal.
+4. Fry at 175 °C 3 min until golden; core ≥ 75 °C (record); drain.
+5. Label with allergens (gluten).
+6. To serve: 3 molotes (180 g) on a warm plate, crema and salsa verde over; fry to order and serve at once.
+st Shaped 0–4 °C 24 h; fry to order.
+
+@@ b02ddd07
+## TETELAS
+1. Mix the masa harina, warm water and salt to a soft dough; rest 15 min.
+2. Press 15 cm tortillas; half-cook on a hot comal 30 s per side.
+3. Spread the beans in the centre; add a hoja santa leaf and grated cheese.
+4. Fold three edges in to form a triangle.
+5. Cook 3 min per side until crisp; core ≥ 75 °C (record).
+6. Label with allergens (milk).
+7. To serve: 2 tetelas (200 g) on a plate with salsa and crema beside; serve warm.
+st Beans 0–4 °C 72 h; make tetelas to order.
+
+@@ 1c099d8c
+## TLACOYOS
+1. Mix the masa, warm water and salt; rest 15 min; divide into 20.
+2. Flatten each; fill with 20 g beans; seal into an oval.
+3. Cook on a hot comal 4 min per side until spotted; core ≥ 75 °C (record).
+## TOPPING
+1. Grill the nopales; rinse off the slime; dress with chopped onion and coriander.
+2. Crumble the queso fresco; label with allergens (milk).
+3. To serve: 2 tlacoyos (200 g) on a warm plate topped with salsa, 30 g nopales and 15 g cheese; serve at once.
+st Shaped 0–4 °C 24 h; cook to order.
+
+@@ 725361e7
+## FRITTERS
+1. Wash the sea lettuce in 3 changes of cold water to remove sand.
+2. Blanch 30 s; squeeze dry; chop fine.
+3. Whisk the flour, eggs, milk, baking powder, grated garlic and salt to a thick batter; fold in the seaweed.
+4. Drop 25 g spoonfuls into oil at 175 °C; fry 3 min until golden and puffed; core ≥ 75 °C (record); drain.
+5. Label with allergens (gluten, egg, milk).
+6. To serve: 4 fritters (100 g) on a warm plate with a lemon wedge; fry to order.
+st Batter 0–4 °C 12 h. Fry to order.
+
+@@ a781489f
+## EZME · 10 PORTIONS
+1. Seed the tomatoes; seed the peppers.
+2. Chop tomatoes, peppers, onion, herbs and garlic very fine by knife, not in a blender; drain 10 min in a sieve.
+3. Mix with the pepper paste, molasses, pul biber, sumac, lemon juice, oil and salt.
+4. Rest 30 min at 0–4 °C; adjust salt and acidity.
+5. Vegan, no declared allergens; label with date.
+6. To serve: 80 g in a small mezze bowl with 3 g molasses and 3 g olive oil over, parsley on top and a warm pide wedge; serve at 8–12 °C.
+st 0–4 °C 24 h.
+
+@@ b7a7f6ce
+## KIBBEH
+1. Use very fresh lamb from a trusted supplier, trimmed of all sinew; keep at 0–2 °C (record).
+2. Rinse the bulgur; drain 10 min.
+3. Chill the mincer parts; mince the lamb twice with the onion through the fine plate.
+4. Knead with the bulgur, spice, salt and iced water in a bowl over ice until smooth.
+5. Spread on chilled plates; groove with a spoon; dress with olive oil.
+## GARNISH
+1. Trim the radishes and spring onion; pick the mint.
+2. Label with allergens (gluten); warn that the dish is raw meat.
+3. To serve: 120 g on a chilled plate with 6 g olive oil, mint, spring onion, radishes and pita; serve within 2 h of mincing.
+st Serve within 2 h of mincing, at 0–4 °C. Do not store.
+
+@@ 1d0dfa01
+## LABNEH · 10 PORTIONS
+1. Stir the salt into the yoghurt.
+2. Hang in muslin over a bowl 18–24 h at 0–4 °C until thick and spreadable.
+3. Label with date and allergens (milk, sesame).
+4. Spread 80 g in a swirl per plate; make a well.
+5. Fill with olive oil; dust with za'atar; finish with torn mint.
+6. Discard the whey; check the labneh holds its shape on a spoon before plating.
+7. To serve: 85 g on a shallow plate with 6 g olive oil, 1 g za'atar, 3 olives, 2 mint leaves and a warm pita; serve at 6–10 °C.
+st Labneh 0–4 °C 7 days. Plate to order.
+
+@@ 2fc29f41
+## MAST-O-KHIAR · 10 PORTIONS
+1. Grate the cucumber; salt lightly 10 min; squeeze dry.
+2. Soak the raisins in warm water 10 min; drain; chop the walnuts.
+3. Mix the yoghurt with crushed garlic, dried mint, chopped dill, salt and pepper.
+4. Fold in the cucumber, walnuts and raisins.
+5. Chill 1 h at 0–4 °C; label with date and allergens (milk, nuts).
+6. To serve: 90 g in a chilled bowl, dried rose petals if available and 0.5 g mint on top; serve at 4–8 °C.
+st 0–4 °C 48 h.
+
+@@ 5056b4d7
+## DIP
+1. Grate the courgettes coarsely; toss with 6 g salt; drain 20 min; squeeze dry.
+2. Sauté in the oil over high heat 6–8 min until dry and lightly coloured.
+3. Cool below 10 °C within 90 min.
+4. Crush the garlic with the remaining salt; mix with the yoghurt, lemon juice and half the mint.
+5. Fold in the courgette; label with date and allergens (milk).
+6. To serve: 90 g in a shallow bowl with 3 g olive oil and 1 g dried mint rubbed between the palms, pita beside; serve at 6–10 °C.
+st 0–4 °C 48 h.
+
+@@ 5aab97d1
+## COURGETTE MUTABBAL · 10 PORTIONS
+1. Halve the courgettes lengthwise; char the cut side on a very hot griddle.
+2. Roast at 200 °C 15 min until soft.
+3. Chop fine; drain 15 min in a sieve.
+4. Mix with the tahini, yoghurt, crushed garlic, lemon juice and salt.
+5. Cool below 10 °C within 90 min; label with date and allergens (milk, sesame).
+6. Taste after chilling and adjust lemon and salt; stir before portioning.
+7. To serve: 80 g in a shallow bowl with 3 g olive oil and shredded mint on top; serve at 8–12 °C.
+st 0–4 °C 48 h.
+
+@@ c04109c6
+## ZAALOUK · 10 PORTIONS
+1. Char the aubergines over a flame or under a hot grill until collapsed; cool; peel; chop.
+2. Peel, seed and dice the tomatoes.
+3. Cook the tomatoes with the garlic, oil and spices 10 min.
+4. Add the aubergine; cook 15 min, mashing, until thick and jammy.
+5. Cool below 10 °C within 90 min; vegan, no declared allergens; label with date.
+6. To serve: 90 g in a bowl at room temperature, finished with chopped parsley, coriander and lemon juice.
+st 0–4 °C 4 days.
+
+@@ 60cb71c1
+## CAULIFLOWER
+1. Cut the cauliflower into 5 cm florets; blanch 2 min in salted water.
+2. Dry well on racks 20 min.
+## TARATOR
+1. Whisk the tahini, lemon juice, crushed garlic and salt.
+2. Add the iced water gradually until it coats a spoon; label with date and allergens (sesame).
+## FINISH
+1. Deep-fry the florets at 175 °C 5–6 min until deep golden; drain; season with salt and cumin.
+2. Chop the parsley.
+3. To serve: 150 g hot cauliflower on a warm plate, drizzled with 30 g tarator, parsley and pomegranate seeds; serve at once.
+st Tarator 0–4 °C 5 days; fry to order.
+
+@@ 2fbf8810
+## BATATA HARRA · 10 PORTIONS
+1. Cut the potatoes into 2 cm dice; parboil 5 min; steam-dry 5 min.
+2. Roast with two-thirds of the oil at 220 °C 30–35 min until crisp.
+3. Sizzle the garlic, chilli and half the coriander in the remaining oil 1 min.
+4. Toss the potatoes with the garlic oil, paprika, chilli flakes, lemon juice and salt; core ≥ 75 °C (record).
+5. Hold hot ≥ 63 °C max 1 h; vegan, no declared allergens.
+6. To serve: 150 g in a warm bowl with 2 g coriander and a lemon wedge, 20 g toum beside; serve at once.
+st Best fresh; hold hot ≥ 63 °C 1 h.
+
+@@ 559db83f
+## GRILLED HALLOUMI · 10 PORTIONS
+1. Slice the halloumi 1 cm; pat dry; brush with oil.
+2. Toast the sesame in a dry pan; warm the honey with the lemon juice.
+3. Grill on a very hot griddle 1–2 min per side until striped and soft.
+4. Drizzle with the honey; sprinkle za'atar, sesame and mint.
+5. Label with allergens (milk, sesame).
+6. To serve: 100 g (2 slices) on a warm plate with 5 g honey, a lemon wedge and 30 g tomato-mint salad; serve within 2 minutes, as it hardens as it cools.
+st Grill to order.
+
+@@ f9b677f0
+## IJJEH
+1. Chop the parsley, mint, spring onion and onion fine.
+2. Whisk the eggs with the flour, baking powder, allspice and salt; fold in the herbs.
+3. Heat 3 mm oil in a heavy pan.
+4. Ladle 50 g rounds; fry 2 min per side until puffed and golden; core ≥ 75 °C (record).
+5. Drain on paper; hold hot ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+6. Label with allergens (gluten, egg).
+7. To serve: 2 fritters (100 g) hot or warm with garlic yoghurt, or in pita.
+st Mix 0–4 °C 12 h; cooked 0–4 °C 24 h.
+
+@@ de9cbfa2
+## CHICKEN LIVERS · 10 PORTIONS
+1. Trim the sinews and any green spots; pat dry; keep at 0–2 °C.
+2. Sear in very hot oil in batches, 2 min per side.
+3. Add the sliced garlic and chilli 30 s.
+4. Deglaze with the molasses and lemon juice; season with allspice and salt.
+5. Cook to core ≥ 75 °C (record), no pink left; finish with coriander.
+6. Gluten-free, no declared allergens.
+7. To serve: 110 g with pan sauce in a warm shallow dish, a lemon wedge and pita beside; serve at once.
+st Cook to order. Raw livers 0–2 °C 24 h.
+
+@@ e24d94fd
+## DOUGH
+1. Mix the flour, yeast, sugar and salt; add the water and oil; knead 8 min.
+2. Rest 1 h covered; divide into 40; roll to 8 cm.
+## FILLING
+1. Chop the tomatoes and onion fine; squeeze dry.
+2. Mix raw with the lamb, molasses, yoghurt, baharat, pine nuts and salt; keep at 0–4 °C.
+3. Spread 20 g on each round; pinch the corners into squares.
+4. Bake at 230 °C 10 min; core ≥ 75 °C (record).
+5. Label with allergens (gluten, milk, nuts).
+6. To serve: 4 sfeeha (170 g) on a warm board with a lemon wedge and 40 g laban; serve warm.
+st Baked 0–4 °C 48 h; rewarm 200 °C 4 min to core ≥ 75 °C.
+
+@@ 4fabad4f
+## SIGARA BÖREĞİ · 30 PCS
+1. Crumble the feta; mix with the egg, chopped parsley and dill and pepper.
+2. Cut the filo into 30 × 12 cm strips; keep under a damp cloth.
+3. Spread 15 g filling at the wide end; fold the sides in; roll tight like a cigar; seal with milk.
+4. Fry at 175 °C 2–3 min until golden; core ≥ 75 °C (record); drain.
+5. Label raw rolls with date and allergens (gluten, egg, milk).
+6. To serve: 4 rolls (100 g) on a warm plate or in a paper-lined basket with parsley; fry to order and serve at once.
+st Raw rolled 0–4 °C 24 h, or −18 °C 1 month. Fry to order.
+
+@@ d734bcef
+## FRITTERS
+1. Mince the cleaned pāua through a 5 mm plate with the onion; keep at 0–4 °C.
+2. Mix with the eggs, flour, baking powder, salt and pepper.
+3. Shape 60 g patties.
+4. Fry in the butter 2 min per side until golden; core ≥ 75 °C (record); do not overcook, it toughens.
+5. Label with allergens (gluten, egg, milk, mustard, molluscs).
+6. Keep raw pāua separate from ready-to-eat food; use separate boards and tongs.
+7. To serve: 2 fritters (120 g) on a warm plate with 20 g tartare sauce; fry to order.
+st Raw minced pāua 0–4 °C 24 h. Fry to order.
+
+@@ 98d24d59
+## FRITTERS
+1. Rinse the whitebait; drain very well on paper.
+2. Whisk the eggs with the flour, salt and pepper; fold in the whitebait; it should be mostly fish, just bound by egg.
+3. Heat the butter until foaming.
+4. Fry 50 g ladles 1–2 min per side until just set; core ≥ 70 °C (record).
+5. Label with allergens (gluten, egg, fish, milk).
+6. To serve: 2 fritters (120 g) on a warm plate with a lemon wedge and buttered white bread; fry to order.
+st Raw whitebait 0–4 °C 24 h. Fry to order.
+
+@@ 077abc17
+## TART
+1. Roll the pastry 3 mm; cut 10 rectangles; prick the centre; egg-wash the border.
+2. Mix the crème fraîche with half the goat's cheese; spread inside the border.
+3. Top with quartered figs and slices of the remaining cheese.
+4. Bake at 200 °C 18 min until puffed and golden.
+5. Toast and chop the walnuts; warm the honey with the thyme.
+6. Label with allergens (gluten, egg, milk, nuts).
+7. To serve: 1 tart (150 g) on a warm plate with 5 g honey, thyme and chopped walnuts; serve within 2 h of baking.
+st Assembled unbaked 0–4 °C 12 h. Baked: serve within 2 h.
+
+@@ f397685a
+## CARPACCIO
+1. Choose only firm young porcini; brush clean, never wash; trim the stem base.
+2. Toast the hazelnuts at 170 °C 8 min; rub off the skins; crush.
+3. Shave the Parmigiano; whisk the oil with the lemon juice.
+4. Slice the porcini 1.5 mm on a mandoline just before service; they darken fast.
+5. Label with allergens (milk, nuts).
+6. To serve: 60 g porcini overlapped on a cold plate, dressed with lemon oil, fleur de sel and pepper, rocket, hazelnuts and Parmigiano scattered over.
+st Whole porcini 2–4 °C 48 h on a paper-lined tray. Slice to order.
+
+@@ cd5057f7
+## MUSHROOMS
+1. Brush the porcini clean; cut into 1 cm slices.
+2. Sear in a very hot pan with the oil in one layer 2 min per side until golden.
+3. Add the butter, chopped garlic and parsley; season.
+## TOAST & YOLK
+1. Confit the yolks in the oil at 63 °C 45 min until fudgy; keep at 63 °C max 1 h.
+2. Grill the toast.
+3. Label with allergens (gluten, egg, milk); yolk is soft, offer well-cooked to vulnerable guests.
+4. To serve: 50 g toast, 80 g porcini and 1 yolk on top with flaky salt, on a warm plate; serve at once.
+st Cook to order. Raw porcini 2–4 °C 48 h.
+
+@@ 60ce96ad
+## TOPPING
+1. Blanch the broad beans 90 s; refresh; pop out of their skins.
+2. Blanch the peas 1 min; refresh.
+3. Crush half of each roughly; mix with the whole ones, torn mint, lemon juice, oil and salt.
+## RICOTTA & BREAD
+1. Whip the ricotta with the zest and salt until light.
+2. Grill 10 sourdough slices of 50 g; rub with garlic.
+3. Label with allergens (gluten, milk).
+4. To serve: 50 g bread spread with 40 g ricotta, topped with 90 g beans and peas and an oil drizzle.
+st Topping 0–4 °C 24 h. Ricotta 0–4 °C 72 h.
+
+@@ a6713a7a
+## FLOWERS
+1. Open the flowers; remove the pistil; check for insects; keep cold.
+2. Mix the ricotta with the lemon zest, grated Parmigiano and chopped mint.
+3. Pipe 40 g into each flower; twist the petals closed.
+4. Dip in batter; fry at 175 °C 2 min until crisp; core ≥ 75 °C (record); drain; salt.
+5. Label with allergens (gluten, egg, milk).
+6. Change the frying oil at TPM ≥ 24 %; mix the batter just before frying and keep it on ice.
+7. To serve: 3 flowers (120 g) on a warm plate with a drizzle of honey; fry to order.
+st Filled flowers 0–4 °C 4 h. Fry to order.
+

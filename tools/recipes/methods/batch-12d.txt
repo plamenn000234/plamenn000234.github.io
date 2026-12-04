@@ -1,0 +1,339 @@
+#! Method rewrite batch 12d · 04.12.2026 · Seasonal bistro starters, bar snacks, fine-dining cold starters, Nordic cold table, North African starters, Cantonese and Sichuan small plates.
+
+@@ 11c477c3
+## PLATE
+1. Halve and stone the peaches; brush the cut side with oil.
+2. Grill cut side down 3 min until marked; cut into wedges; cool to room temperature.
+3. Toast the hazelnuts at 170 °C 8 min; rub off the skins; crush.
+4. Take the burrata out 20 min before service (12–14 °C, max 30 min).
+5. Label with allergens (milk, nuts).
+6. To serve: 1 peach in wedges (100 g), 50 g burrata torn open, 20 g prosciutto in loose folds, hazelnuts, basil, 3 g honey and 6 g olive oil with cracked pepper on a plate.
+st Grilled peaches 0–4 °C 24 h. Burrata to its date, use within 24 h of opening.
+
+@@ 4d7cb543
+## TATIN
+1. Quarter the radicchio lengthwise through the root; sear the cut sides in a dry hot pan 2 min.
+2. Make a dry caramel with the sugar to light amber; stir in the butter, then the balsamic.
+3. Pour 20 g into each of 10 small tins; lay the radicchio in, cut side down.
+4. Cut 10 pastry discs 1 cm wider than the tins; lay over; tuck in the edges; prick.
+5. Bake at 200 °C 20 min until the pastry is puffed and golden; rest 2 min; turn out.
+6. Toast the walnuts; label with allergens (gluten, milk, nuts, sulphites).
+7. To serve: 1 tatin (135 g) on a warm plate with 15 g Gorgonzola and chopped walnuts on top; serve warm.
+st Bake to order or hold max 2 h at room temperature.
+
+@@ 82f1e71c
+## FRITTERS
+1. Peel the salsify under running water wearing gloves; drop into lemon water at once.
+2. Simmer in salted lemon water 15–20 min until just tender; drain; cool; cut 6 cm; dry well.
+3. Dip in the batter; fry at 175 °C 3 min until crisp; drain; salt.
+## GRIBICHE
+1. Separate the hard-boiled yolks and whites; mash the yolks with the mustard and vinegar.
+2. Whisk in the oil in a thin stream; add the chopped whites, capers, gherkins and tarragon.
+3. Label with date and allergens (gluten, egg, milk, mustard, sulphites).
+4. To serve: 120 g fritters on a warm plate with 30 g gribiche; fry to order and serve at once.
+st Gribiche 0–4 °C 48 h. Fry to order.
+
+@@ 18023ee4
+## MARINATED OLIVES
+1. Drain and rinse the olives; dry on paper.
+2. Zest the orange with a microplane; pick the thyme.
+3. Toss with the olive oil, zest, thyme and pepper.
+4. Marinate 24 h at 0–4 °C; label with date.
+5. Take out 30 min before service.
+6. Keep the olives under oil and use a clean spoon only; discard olives returned from the table.
+7. Truffle oil is a flavouring: store it cool and dark, cap tightly and use within 1 month of opening.
+8. To serve: 60 g in a small bowl at room temperature, finished with 2 g truffle oil just before it goes out.
+st Marinated olives 0–4 °C 7 days. Truffle oil added to order.
+
+@@ 7ec11e20
+## PADRÓN PEPPERS
+1. Wash the peppers; dry completely so the oil does not spit.
+2. Heat the oil in a pan or on a plancha to 200 °C+.
+3. Blister the peppers 2–3 min, tossing, until the skins wrinkle and char in spots.
+4. Drain on paper; season generously with salt flakes; squeeze over a little lemon.
+5. Vegan, no declared allergens; warn that about 1 in 10 is hot.
+6. To serve: 80 g in a warm earthenware dish, flaky salt added at the pass; serve at once.
+st Raw peppers 4–8 °C 5 days. Cook to order only.
+
+@@ c9eb2cdd
+## KIMCHI CASHEWS
+1. Blend the kimchi with the sugar, oil and gochugaru to a smooth paste.
+2. Toss the cashews in the paste; spread on a silicone mat in one layer.
+3. Roast at 150 °C 18–22 min, stirring every 6 min, until dry and golden.
+4. Salt while hot; cool completely on the tray.
+5. Store airtight; label with date and allergens (nuts; fish or crustaceans if the kimchi contains them).
+6. To serve: 50 g in a small bowl as a bar snack.
+st Airtight, dry, room temperature 7 days.
+
+@@ 62b94f9a
+## ASSEMBLY · 10 PORTIONS
+1. Temper the burrata 30 min out of the fridge, one 125 g burrata per portion.
+2. Cut the tomatoes into wedges and slices; season with salt flakes 5 min before plating.
+3. Slice or rough-crush the avocado with lemon juice and salt to order.
+4. Label with allergens (milk).
+5. To serve: 90 g tomato and 50 g avocado on a plate, the burrata opened in the centre, 20 g jamón draped over, olive oil, basil and pepper; serve at once.
+st Burrata 0–4 °C to its date, use within 24 h of opening. Tomatoes at room temperature. Avocado cut to order.
+
+@@ ea637acd
+## FISH
+1. Use fish frozen at −20 °C 24 h (parasite control) or certified sashimi grade; keep on ice at 0–2 °C (record).
+2. Skin and pin-bone; cut 1.5 cm dice; keep the trim for the tiger's milk.
+## TIGER'S MILK
+1. Blend the lime juice, fish trim, celery, garlic, ginger, ají paste, coriander and ice water 20 s.
+2. Strain; chill at 0–4 °C; label with date and allergens (fish, celery).
+3. Toss 65 g fish with salt, then 25 ml tiger's milk per portion; cure 2 min to order.
+## GARNISH
+1. Roast the sweet potato at 200 °C 40 min; cool; cut into 1 cm cubes.
+2. Blanch the corn 3 min; slice the onion paper-thin; rinse in iced water.
+3. To serve: 130 g ceviche in a chilled bowl with 30 ml tiger's milk, sweet potato, corn, 5 g red onion and 2 g coriander; dress to order and serve at 4–6 °C.
+st Raw fish 0–4 °C max 2 h once diced. Garnish 0–4 °C 48 h.
+
+@@ 4cf0402d
+## BEETROOT
+1. Mix the coarse salt with the egg whites to a damp sand.
+2. Encase the beetroot in the crust; bake at 180 °C 75 min until a skewer slides in.
+3. Crack the crust; peel; cut into wedges; dress with the balsamic.
+## EEL & APPLE
+1. Cut the eel into 35 g pieces; remove any skin.
+2. Cut the apple into matchsticks; hold in lemon water.
+3. Warm the eel under the salamander 30 s just before plating.
+## CRÈME
+1. Mix the crème fraîche with the grated horseradish and salt; chill.
+2. Label with allergens (egg, fish, milk, sulphites).
+3. To serve: 130 g per plate: 35 g warm eel, 70 g beetroot, apple matchsticks and a 20 g crème quenelle; serve at once.
+st Components 0–4 °C 48 h, covered; assemble to order.
+
+@@ 2d0c8c92
+## TARTARE
+1. Wrap the beetroot in foil; bake at 180 °C 80 min; peel; cool.
+2. Dice 4 mm; drain on paper.
+3. Dress with the chopped shallot, capers, gherkins, mustard, vinegar, oil and salt.
+4. Set 90 g in a ring on each chilled plate.
+## YOLK & CRUMB
+1. Cold-smoke the yolks 10 min; confit in the oil at 63 °C 45 min; hold at 63 °C max 1 h.
+2. Dry the rye bread at 120 °C 30 min; blitz to crumbs; toast in the butter.
+3. Label with allergens (gluten, egg, milk, mustard, sulphites); yolk is soft, offer well-cooked to vulnerable guests.
+4. To serve: 140 g per plate: 100 g tartare topped with the yolk, rye crumb and fresh horseradish; serve at once.
+st Components 0–4 °C 48 h, covered; assemble to order.
+
+@@ 1f5bead2
+## SALAD
+1. Boil the eggs 9 min; chill in iced water; peel; chop coarsely.
+2. Chop the sprats fine; dice the onion 2 mm; chop the dill and chives.
+3. Soften the butter.
+4. Fold everything with the crème fraîche and butter; season with pepper only, as the sprats are salty.
+5. Chill at 0–4 °C; label with date and allergens (egg, fish, milk).
+6. Keep the salad at 0–4 °C until assembly; spread the bread to order so it stays crisp.
+7. To serve: 60 g on buttered rye or crispbread, dill on top; serve at 6–8 °C.
+st 0–4 °C 48 h.
+
+@@ 8691d36b
+## HERRING
+1. Drain the herring; cut into 2 cm pieces.
+2. Whisk the mustard, sugar, vinegar and salt.
+3. Whisk in the oil slowly to an emulsion; fold in the crème fraîche and chopped dill.
+4. Fold in the herring; jar; marinate 24 h at 0–4 °C (record).
+5. Label with date and allergens (fish, milk, mustard, sulphites).
+6. To serve: 60 g on a chilled plate with dill, 50 g boiled new potatoes and 10 g crème fraîche beside; serve at 4–8 °C.
+st 0–4 °C 5 days.
+
+@@ 5e9f4006
+## KARANTIKA
+1. Whisk the chickpea flour into the water until smooth; rest 1 h; skim off any foam.
+2. Whisk in the oil, eggs and salt.
+3. Oil a tray well; heat it in the oven 5 min.
+4. Pour in 2.5 cm deep; bake at 220 °C 40–45 min until set and browned on top; core ≥ 75 °C (record).
+5. Hold hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (egg).
+6. To serve: 1 square (100 g) on a warm plate or in baguette, dusted with 0.5 g cumin and 5 g harissa; serve warm.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 42f7912a
+## BAKOULA
+1. Wash the spinach, parsley and coriander; steam 5 min; cool.
+2. Squeeze very dry and chop.
+3. Warm the oil with the crushed garlic, paprika and cumin 1 min without colour.
+4. Add the greens; cook, stirring, 10 min until dry and dark.
+5. Off the heat add the diced preserved-lemon rind (flesh discarded), olives and salt.
+6. Cool below 10 °C within 90 min; label with date; no declared allergens.
+7. To serve: 100 g mounded at room temperature with a little extra olive oil.
+st 0–4 °C 48 h, covered; serve at room temperature.
+
+@@ 1b45a033
+## KAFTEJI
+1. Cut the potatoes, pumpkin, peppers and courgettes into 2 cm pieces; halve the tomatoes.
+2. Fry each vegetable separately at 170 °C until soft and lightly coloured; drain well.
+3. Fry the eggs until firm; core ≥ 75 °C (record).
+4. Chop everything together on a board with the harissa, caraway and salt to a coarse hash.
+5. Hold hot ≥ 63 °C max 2 h; label with allergens (egg).
+6. To serve: 250 g warm on a plate with bread; serve the same day.
+st Same day; hold ≥ 63 °C 2 h.
+
+@@ 4acd73b0
+## MAAKOUDA
+1. Boil the potatoes in their skins; peel and mash while hot; cool to 30 °C.
+2. Mix in the eggs, grated onion, crushed garlic, chopped parsley, spices, salt and flour.
+3. Shape 50 g discs 1.5 cm thick; keep at 0–4 °C.
+4. Shallow-fry in oil at 170 °C 3 min each side until deep golden; core ≥ 75 °C (record).
+5. Label with allergens (gluten, egg).
+6. To serve: 2 maakouda (100 g) on a warm plate with a lemon wedge and 15 g harissa mayo; fry to order and serve at once.
+st Mix 0–4 °C 12 h; fried 0–4 °C 24 h, re-crisp at 200 °C to core ≥ 75 °C.
+
+@@ 8602358f
+## TAKTOUKA
+1. Char the peppers over a flame; steam covered 10 min; peel, seed and dice 1 cm.
+2. Grate the tomatoes; discard the skins.
+3. Cook the tomatoes with the crushed garlic, oil, paprika and cumin 15 min until jammy.
+4. Add the peppers; cook 10 min more, stirring; season.
+5. Cool below 10 °C within 90 min; fold in the chopped parsley and coriander; no declared allergens.
+6. Taste after chilling and adjust salt and cumin; stir before portioning.
+7. To serve: 120 g at room temperature in a bowl.
+st 0–4 °C 48 h, covered; serve at room temperature.
+
+@@ 1007bdfb
+## GREENS · 10 PORTIONS
+1. Wash the greens; halve pak choi lengthwise.
+2. Blanch in boiling salted water with 10 g oil 1–2 min; drain; plate.
+3. Slice the garlic; fry in the remaining oil until golden; lift out.
+4. Add the oyster sauce, soy, sugar and water to the pan; bring to the boil; thicken with the starch slaked in a little water.
+5. Label with allergens (gluten, soya, molluscs).
+6. To serve: 130 g on a warm plate with the sauce poured over and the crispy garlic on top; serve at once.
+st Cook to order.
+
+@@ 9487ef06
+## CHAR SIU · 10 PORTIONS
+1. Cut the pork into 5 cm-thick strips.
+2. Mix all the marinade except the honey; marinate 12–24 h at 0–4 °C.
+3. Roast on a rack over a water tray at 220 °C 20 min; baste; 180 °C 20 min; core ≥ 72 °C (record).
+4. Brush with honey; blast at 230 °C 5 min until lacquered and charred at the edges.
+5. Rest 10 min; slice 5 mm.
+6. Hold hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, soya, sesame, sulphites).
+7. To serve: 130 g sliced on a warm plate, glaze brushed over, with rice or noodles; serve warm.
+st Cooked 0–4 °C 4 days.
+
+@@ e459deb4
+## CHOW MEIN · 10 PORTIONS
+1. Slice the chicken thin; velvet with 20 g soy and the starch 15 min at 0–4 °C.
+2. Shred the cabbage; julienne the carrot; slice the spring onion.
+3. Blanch the noodles 30 s; drain; fry in a hot wok in oil, pressing, until golden on one side.
+4. Stir-fry the chicken 2–3 min; core ≥ 75 °C (record); add the cabbage and carrot 1 min.
+5. Add the noodles, sauces, sugar and sprouts; toss 1 min; finish with spring onion and sesame oil.
+6. Label with allergens (gluten, egg, soya, molluscs, sesame).
+7. To serve: 320 g on a warm plate with spring onion on top; wok to order and serve at once.
+st Cook to order.
+
+@@ 272dd759
+## EGGS
+1. Boil the eggs 8 min; chill in iced water; tap the shells all over to crack without peeling.
+2. Simmer the water, tea, soy sauces, rock sugar, spices and salt 10 min.
+3. Add the eggs; simmer 40 min.
+4. Cool in the brine below 10 °C within 90 min; steep 24 h at 0–4 °C.
+5. Label with date and allergens (gluten, egg, soya).
+6. Keep the eggs fully covered by brine; use clean tongs only; discard if the brine turns cloudy or smells sour.
+7. To serve: 1 egg (55 g), peeled to show the marbling, or 2 as a snack.
+st In brine 0–4 °C 4 days.
+
+@@ 852c9548
+## DRY-FRIED BEANS · 10 PORTIONS
+1. Top the beans; dry thoroughly.
+2. Fry at 180 °C 2–3 min until blistered and wrinkled, or dry-fry in a wok; drain.
+3. Chop the garlic, ginger and ya cai fine.
+4. Wok: a little oil, chillies and Sichuan pepper 10 s; garlic, ginger and ya cai 30 s.
+5. Add the beans, soy, sugar and salt; toss 1 min until dry and fragrant.
+6. Label with allergens (gluten, soya); vegan.
+7. To serve: 130 g on a warm plate; wok to order and serve at once.
+st Cook to order.
+
+@@ 9b2e0e83
+## HONG SHAO ROU · 10 PORTIONS
+1. Cut the belly into 4 cm cubes; blanch 5 min; rinse.
+2. Caramelise the sugar to amber; add the pork; turn to coat 3 min.
+3. Add the wine, soy sauces, ginger, spring onion, star anise, cinnamon and water to just cover.
+4. Braise covered 1.5 h at a bare simmer; core ≥ 75 °C (record).
+5. Uncover; reduce to a sticky glaze.
+6. Blanch the pak choi 1 min.
+7. Hold hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, soya, sulphites).
+8. To serve: 150 g pork with 60 g pak choi on a warm plate, sauce glossy, rice beside.
+st 0–4 °C 4 days; reheat to ≥ 75 °C.
+
+@@ 60a8a623
+## PORK WONTONS · 60
+1. Steep the chopped ginger and spring onion in the water 10 min; strain.
+2. Beat the pork with the ginger water, soy, wine and salt in one direction until it absorbs the liquid.
+3. Fill each wrapper with 12 g; fold; keep on a floured tray at 0–4 °C.
+4. Boil 4 min until they float; core ≥ 75 °C (record).
+## RED OIL SAUCE
+1. Mix the crushed garlic, soy, vinegar, sugar and ground roasted Sichuan pepper.
+2. Label with date and allergens (gluten, egg, soya, sesame, sulphites).
+3. To serve: 6 hot wontons in a warm bowl with 35 g sauce, chilli oil, sesame and spring onion on top.
+st Raw −18 °C 1 month. Sauce 0–4 °C 7 days.
+
+@@ 84b0a4b6
+## CHILLI OIL · 1 KG
+1. Infuse the oil with the Sichuan pepper, star anise, cinnamon, ginger and spring onion at 120 °C 20 min; strain.
+2. Heat the infused oil to 160 °C.
+3. Pour over the chilli flakes, sesame and salt in three stages: bloom, colour, fragrance.
+4. Cool; jar in clean, dry jars.
+5. Label with name, date and allergens (sesame).
+6. Keep the solids covered by oil; use a clean, dry spoon only so no water gets in.
+7. To serve: 15 g per portion spooned over noodles, wontons or cold dishes.
+st Room temperature, dark 1 month; 0–4 °C 3 months.
+
+@@ 4c8aec08
+## SALT & PEPPER SQUID · 10 PORTIONS
+1. Score the squid tubes in a crosshatch; cut 4 cm pieces; pat dry.
+2. Mix the salt, pepper, five-spice and ground Sichuan pepper.
+3. Toss the squid in starch, rice flour and half the spice salt.
+4. Fry at 190 °C 60–90 s until just crisp; core ≥ 63 °C (record); drain.
+5. Wok-toss with fried garlic, chilli, spring onion and the remaining spice salt.
+6. Label with allergens (molluscs).
+7. To serve: 150 g on a warm plate with a lemon wedge; fry to order and serve at once.
+st Fry to order.
+
+@@ dc6de005
+## CHICKEN
+1. Bring the water with the ginger, spring onion, wine and salt to the boil.
+2. Add the legs; simmer 20 min; cover; leave off the heat 15 min; core ≥ 75 °C (record).
+3. Plunge into iced water 10 min; chill below 10 °C within 90 min; keep 150 g stock.
+4. Debone; cut into 2 cm strips keeping the skin.
+## DRESSING
+1. Whisk the chilli oil, soy, vinegar, sugar, sesame paste, crushed garlic, Sichuan pepper and stock until glossy.
+2. Label with date and allergens (gluten, peanuts, soya, celery, sesame, sulphites).
+## GARNISH
+1. Crush the peanuts; slice the spring onion; pick the coriander.
+2. To serve: 130 g chicken on a plate with 40 g dressing, peanuts, sesame, spring onion and coriander on top; serve cold.
+st Poached chicken 0–4 °C 48 h; dressing 0–4 °C 7 days.
+
+@@ fe702fe1
+## SMASHED CUCUMBER · 10 PORTIONS
+1. Smash the cucumbers with the flat of a cleaver; cut into bite-size chunks.
+2. Toss with the salt and sugar 15 min; drain the liquid.
+3. Mix the crushed garlic, vinegar, soy, chilli oil and sesame oil.
+4. Dress within 30 min of service; keep the cucumbers at 0–4 °C.
+5. Label with allergens (gluten, soya, sesame); vegan.
+6. Wear gloves when smashing and dressing; keep the dressing separate until 30 min before service.
+7. To serve: 100 g in a small chilled bowl, sesame seeds and coriander on top.
+st Dress within 30 min of service.
+
+@@ 2305a1e7
+## SIU MAI · 40 PCS
+1. Soak the shiitake 30 min; dice 3 mm; chop the prawns coarsely.
+2. Beat the pork with the seasonings and starch until springy; fold in the prawns and shiitake; chill 30 min.
+3. Trim the wrappers round; place 22 g filling; gather the sides into an open cup; flatten the top.
+4. Garnish with finely diced carrot (or tobiko).
+5. Steam 8 min on high; core ≥ 75 °C (record).
+6. Label with allergens (gluten, crustaceans, egg, soya, molluscs, sesame).
+7. To serve: 5 siu mai (120 g) in a steamer basket; serve at once.
+st Raw −18 °C 1 month.
+
+@@ 2d9a4d6f
+## COOKED RICE
+1. Rinse the rice until clear; cook with the water 15 min; rest 10 min.
+2. Spread on trays; cool below 10 °C within 90 min (Bacillus cereus control); chill uncovered overnight.
+## FRIED RICE
+1. Dice the char siu 1 cm; dice the carrot 5 mm; slice the spring onion.
+2. Per 3 portions in a very hot wok: oil, beaten egg; scramble half-set.
+3. Add the rice; toss and press until every grain is hot and separate; core ≥ 75 °C (record).
+4. Add the char siu, prawns, peas and carrot 2 min until the prawns are pink.
+5. Season; finish with spring onion; label with allergens (gluten, crustaceans, egg, soya, sesame).
+6. To serve: 300 g on a warm plate with spring onion on top; wok to order and serve at once.
+st Cooked rice 0–4 °C 24 h. Fry to order.
