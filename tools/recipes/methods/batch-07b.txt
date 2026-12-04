@@ -1,0 +1,371 @@
+#! Method rewrite batch 07b · 04.12.2026 · Street food (Americas, Europe, Middle East & Africa, sweet), sushi counter condiments and fish prep, IDDSI texture-modified mains.
+
+@@ 9c90b734
+## PATACÓN
+1. Top and tail the plantains; score the skin lengthways and peel; cut into 10 cm chunks.
+2. Fry at 150 °C 6 min until soft but pale; drain.
+3. Smash each chunk between oiled sheets of baking paper to a 20 cm disc.
+4. Fry to order at 180 °C 2–3 min until crisp and golden; drain; salt.
+## CARNE DESMECHADA & HOGAO
+1. Cover the flank with salted water; simmer 1 h 30 min until it shreds; cool in the liquid; shred along the grain.
+2. Hogao: sweat chopped spring onion, onion and garlic in the oil 5 min; add diced tomato and cumin; cook 15 min to a jammy sauce.
+3. Fold in the beef; heat to ≥ 75 °C core (record); hold ≥ 63 °C max 2 h.
+## TOPPINGS
+1. Mix mayonnaise and ketchup (pink sauce); crumble the queso fresco; slice the avocado to order.
+2. Top each patacón with 150 g beef, 30 g cheese, 40 g avocado and 16 g pink sauce.
+3. To serve: 1 patacón (330 g) loaded with toppings on a warm plate: sauces on top; serve at once.
+st Fry to order; prepared dough/batter/filling 0–4 °C 24 h.
+
+@@ 63846e69
+## FRIES
+1. Peel the potatoes; cut 1 cm batons; rinse and dry well.
+2. Blanch at 150 °C 5 min until soft but pale; drain; cool on trays.
+3. Fry to order at 180 °C 3 min until crisp; salt.
+## SALCHIPAPA
+1. Slice the sausages 1 cm on the bias; fry in the oil until blistered; core ≥ 75 °C (record).
+2. Golf sauce: mix 120 g mayonnaise with the ketchup. Ají mayo: mix 80 g mayonnaise with the ají amarillo paste.
+3. Toss fries and sausages; keep the sauces at 0–4 °C in squeeze bottles.
+4. To serve: 350 g per portion (170 g fries, 165 g salchipapa) in a cone or on a warm plate with golf sauce, ají mayo and mustard on top; serve above 63 °C.
+st Fry to order; prepared dough/batter/filling 0–4 °C 24 h.
+
+@@ 6d69ee4a
+## CALAMARES
+1. Cut the squid tubes into 1 cm rings; pat dry; keep at 0–4 °C.
+2. Beat the egg with the milk; dip the rings; dredge in flour; shake off the excess in a sieve.
+3. Fry at 180 °C in small batches 90 s until pale gold; core ≥ 63 °C; drain; salt.
+## ALIOLI & BREAD
+1. Pound the garlic with the salt to a paste; whisk in the yolks and lemon juice.
+2. Add the oil drop by drop, then in a thin stream, to a thick emulsion; keep at 0–4 °C max 24 h.
+3. Cut the baguette into 10 rolls; split and warm 2 min at 180 °C.
+4. Fill each roll with 130 g squid and 15 g alioli; add a lemon wedge.
+5. To serve: 280 g per portion (130 g calamares, 145 g alioli & bread), on a warm plate, above 63 °C.
+st Fry to order; prepared dough/batter/filling 0–4 °C 24 h.
+
+@@ 7b46be46
+## MATJES ROLL
+1. Halve the matjes fillets; slice the red onion into 2 mm rings; slice the gherkins lengthways.
+2. Fill 5 split rolls with matjes, onion rings, gherkins and lamb's lettuce; keep at 0–4 °C.
+## BACKFISCH ROLL
+1. Cut the cod into 80 g pieces; pat dry; dust in a little of the flour.
+2. Whisk the remaining flour, egg, cold beer and salt to a smooth batter.
+3. Dip and fry at 180 °C 4 min until golden; core ≥ 63 °C (record); drain.
+## REMOULADE & ROLLS
+1. Chop gherkins, capers and dill fine; fold into the mayonnaise; keep at 0–4 °C.
+2. Fill 5 split rolls with backfisch, 25 g remoulade and lettuce.
+3. To serve: 1 Fischbrötchen (260 g): matjes, onion rings, pickle, remoulade; serve at 8–10 °C.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ cd31d144
+## POTATO
+1. Scrub the potatoes; prick; bake on a bed of coarse salt at 200 °C 1 h 15 min until soft through (core ≥ 75 °C).
+2. Split lengthways; mash the flesh inside the skin with 20 g butter and 40 g grated kaşar until stretchy.
+3. Hold ≥ 63 °C max 2 h.
+## TOPPINGS
+1. Grill the corn 8 min, turning; cut off the cob.
+2. Slice the sausages 5 mm; fry 3 min to ≥ 75 °C core.
+3. Slice olives and gherkins; keep cabbage, olives and gherkins at 0–4 °C.
+4. Per potato: 3 toppings × 40 g plus mayonnaise and ketchup.
+5. To serve: 550 g per portion (400 g potato, 150 g toppings), on a warm plate, above 63 °C.
+st Baked potatoes held ≥ 63 °C max 2 h; toppings 0–4 °C 48 h.
+
+@@ 2c57a722
+## DOUGH
+1. Dissolve the yeast and sugar in the water; mix with flour, semolina, oil and salt.
+2. Knead 10 min to a soft, smooth dough; bulk ferment covered 2 h at 24 °C.
+3. Divide into 20 × 62 g pieces; ball; rest covered 1 h.
+## FILLING
+1. Dice the mozzarella 1 cm; drain in a sieve overnight at 0–4 °C.
+2. Season the passata with oregano and salt; reduce if thin; mix with the mozzarella.
+## FRY
+1. Roll each ball to a 15 cm disc; put 50 g filling on one half.
+2. Fold over; press out the air; seal the edge well with a fork.
+3. Fry at 175 °C 3 min, turning, until puffed and golden; core ≥ 75 °C; drain.
+4. To serve: 2 panzerotti (220 g), fried to order: in paper; warn guests of hot filling; serve at once.
+st Fry to order; prepared dough/batter/filling 0–4 °C 24 h.
+
+@@ 4fe102d4
+## PIZZA BIANCA
+1. Stretch the dough into an oiled tray 1.5 cm thick; dimple; sprinkle with coarse salt.
+2. Prove 1 h at 24 °C; bake at 250 °C 14 min until golden.
+3. Cool on a rack; cut 20 triangles; slit each into a pocket.
+## CACCIATORA
+1. Brown the thighs in the oil; add sliced garlic, rosemary and anchovy 1 min.
+2. Deglaze with the wine and vinegar; reduce by half.
+3. Add crushed tomatoes, olives and capers; braise covered 45 min; core ≥ 75 °C (record).
+4. Shred the chicken into the sauce; season; hold ≥ 63 °C max 2 h.
+## SERVE
+1. Warm the pocket at 200 °C 2 min; fill with 100 g cacciatora; grate 3 g parmesan over.
+2. To serve: 1 trapizzino (240 g) filled with chicken cacciatora: in paper; serve hot.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ c46405b0
+## MUSHROOMS
+1. Chop the mushrooms 3 mm; dice the onion 3 mm.
+2. Sweat the onion in the butter 5 min; add the mushrooms; cook over high heat 12 min until dry and browned.
+3. Season; cool; keep at 0–4 °C.
+## ASSEMBLY
+1. Cut the baguettes into 30 cm pieces; halve lengthways.
+2. Spread 40 g mushrooms on each half; cover with 25 g grated emmental.
+3. Bake at 230 °C 6–8 min until bubbling and crisp underneath (core ≥ 75 °C).
+4. Zigzag ketchup over; finish with chopped chives.
+5. To serve: 1 zapiekanka (280 g): cheese melted, 10 g ketchup line, 1 g chives; serve at once.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ 719341e9
+## ĆEVAPI
+1. Knead beef, lamb, salt, soda, crushed garlic and water 10 min until sticky.
+2. Rest covered 12 h at 0–4 °C.
+3. Pipe or roll 7 cm fingers (about 14 g); keep on trays at 0–4 °C.
+4. Grill over high heat 6–7 min, turning, to ≥ 75 °C core (record).
+## SERVE
+1. Dice the onion 5 mm.
+2. Warm the lepinja on the grill in the meat juices 1 min; split.
+3. Fill each with 10 ćevapi, 30 g kajmak, 30 g ajvar and 30 g onion.
+4. To serve: 380 g per portion (145 g ćevapi, 210 g serve), on a warm plate.
+st Raw meat 0–4 °C max 24 h; grill to order, core ≥ 75 °C.
+
+@@ 9e8bb156
+## MÉCHOUIA
+1. Char peppers, chillies, tomatoes and onion on a hot grill until blackened; cover in a bowl 10 min.
+2. Peel and deseed; chop fine with the garlic.
+3. Toast caraway and coriander 1 min; grind; mix in with oil, lemon and salt; keep at 0–4 °C.
+## SANDWICH
+1. Boil the eggs 9 min; cool in iced water; peel; slice.
+2. Boil 1 cm potato dice 8 min; cool below 10 °C within 90 min.
+3. Open 10 × 100 g baguettes; spread harissa; fill with méchouia, flaked tuna, potato, egg, olives, capers and chopped preserved lemon.
+4. To serve: 330 g per portion (90 g méchouia, 250 g sandwich).
+st Components 0–4 °C 48 h; assemble to order.
+
+@@ 2bf87155
+## DÖNER STACK
+1. Flatten the veal to 5 mm; grate the onion and squeeze out the juice.
+2. Marinate the veal with onion juice, yoghurt, oil, paste and spices 24 h at 0–4 °C; season the mince with the salt.
+3. Stack on a vertical spit alternating veal and mince; press; chill firm 4 h.
+4. Roast on the vertical grill; carve thin as it browns; each carving ≥ 75 °C core (record).
+## SANDWICH
+1. Shred the cabbage 2 mm; dice the tomatoes; slice the onion and toss with sumac.
+2. Mix the strained yoghurt with crushed garlic.
+3. Toast the pide pocket; fill with 140 g döner, salad, sumac onion, garlic yoghurt and chilli.
+4. To serve: 330 g per portion (140 g döner stack, 193 g sandwich).
+st Raw meat 0–4 °C max 24 h; grill to order, core ≥ 75 °C.
+
+@@ ae278110
+## PATTIES
+1. Grate the onion and squeeze; mix with beef, crumbs, egg, cumin, salt and pepper 2 min.
+2. Shape 20 thin 60 g patties between sheets of paper.
+3. Grill 2 min per side to ≥ 75 °C core (record).
+## WET SAUCE
+1. Melt the butter; fry crushed garlic and tomato paste 2 min.
+2. Add ketchup and water; simmer 5 min; season.
+## BUNS
+1. Dip each patty in sauce; place in a bun; brush the bun all over with sauce.
+2. Pack tightly in a covered steam box (hamam) 30 min before service; hold ≥ 63 °C.
+3. To serve: 2 wet burgers (220 g) from the steam box, in paper; serve at once.
+st Hold steamed ≥ 63 °C max 2 h.
+
+@@ 6d3b6657
+## KEBDA
+1. Remove membrane and veins from the liver; cut into 1 cm strips; keep at 0–4 °C.
+2. Slice the garlic; slice chilli and peppers into strips.
+3. Fry very hot in small batches 90 s with garlic, chilli and peppers.
+4. Season with cumin, coriander, lime, salt and pepper; keep slightly pink (core 70 °C, record).
+## SANDWICH
+1. Cut the baguette into 10 rolls; split and warm.
+2. Fill with 130 g liver, 10 g tahini and 20 g pickled turnips.
+3. To serve: 220 g per portion (130 g kebda, 110 g sandwich), on a warm plate; serve at once.
+st Liver 0–4 °C 24 h raw; cook to order.
+
+@@ 34c5d233
+## CHAPATI
+1. Mix flour, salt, sugar, water and 20 g oil; knead 5 min; rest covered 30 min.
+2. Divide 10 × 100 g; roll thin; brush with oil; roll up and coil; rest 10 min; roll to 22 cm.
+3. Cook on a dry griddle 1 min per side, then brush with oil and cook until spotted; stack under a cloth.
+## OMELETTE
+1. Shred the cabbage 2 mm; dice tomatoes, onion and pepper 5 mm.
+2. Per rolex: beat 2 eggs with 60 g vegetables and seasoning; fry thin in 6 g oil.
+3. Lay a chapati on top 30 s; flip; cook until the egg is set in the centre (core ≥ 75 °C).
+4. Roll up tight; cut in half.
+5. To serve: 280 g per portion (100 g chapati, 190 g omelette), on a warm plate.
+st Chapati 24 h covered; omelette to order.
+
+@@ 8da0a0c0
+## AUBERGINE
+1. Slice the aubergines 1 cm; salt; drain 30 min; pat dry.
+2. Fry at 170 °C 3–4 min until golden and soft; drain on paper.
+## HUMMUS & TAHINI
+1. Blend chickpeas, 100 g tahini, half the lemon juice, garlic and salt until smooth.
+2. Whip the remaining tahini with lemon juice and iced water to a pourable sauce.
+## FILL
+1. Boil the eggs 9 min (or overnight haminados); cool; peel; slice.
+2. Dice cucumber and tomato 5 mm with chopped parsley (salad).
+3. Spread hummus in warm pitta; layer aubergine, egg and salad; drizzle tahini and amba.
+4. To serve: 1 sabich (380 g) in pita: aubergine, egg, hummus, salad, amba and tahini; serve at once.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ 4fb83e06
+## TANTUNI
+1. Cut the beef into 5 mm strips.
+2. Simmer in salted water 20 min; drain; keep the liquid.
+3. Fry in a sac pan with oil, chilli and cumin, tossing, until crisp-edged; core ≥ 75 °C; moisten with a little liquid.
+## WRAP
+1. Dice the tomatoes 5 mm; slice the onion thin and toss with sumac; chop the parsley.
+2. Dip the lavash briefly in the pan juices; fill with 100 g beef, tomato, onion and parsley; roll tight.
+3. Cut the lemons into wedges.
+4. To serve: 1 tantuni wrap (250 g) in lavash: 1 lemon wedge, 5 g pickles; serve at once.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ 12bdd8d5
+## BATTER
+1. Whisk flour, tapioca starch, custard powder, baking powder and sugar.
+2. Whisk eggs, evaporated milk, water, oil and vanilla; whisk into the dry mix until smooth.
+3. Rest 1 h at 0–4 °C (no longer, or the waffles lose crispness).
+## COOK
+1. Heat the bubble-waffle iron on both sides; brush with oil.
+2. Pour 80 g batter; close and flip at once; cook 2–3 min per side until crisp shells.
+3. Cool on a rack 30 s; roll into a cone while warm.
+4. Fill with 30 g ice cream and 20 g berries, or serve plain.
+5. To serve: 1 egg waffle (100 g), rolled into a paper cone; serve within 2 minutes so it stays crisp.
+st Fry or bake to order; batter 0–4 °C 24 h.
+
+@@ 7301436d
+## NIKIRI
+1. Boil the sake and mirin 1 min to burn off the alcohol.
+2. Add soy sauce and dashi; bring just to a simmer; do not boil.
+3. Cool at room temperature 30 min, then below 5 °C; strain into a clean bottle.
+4. Label with name, date and use-by; store at 0–4 °C.
+5. Brush a thin coat on nigiri so guests do not dip.
+6. Check each morning: discard if cloudy or smells sour.
+7. To serve: 7 g per portion, brushed on just before the nigiri goes to the guest.
+st 0–4 °C 2 weeks.
+
+@@ be3cb03d
+## TARE
+1. Combine soy, mirin, sugar and sake in a heavy pan; stir until the sugar dissolves.
+2. Simmer on low heat 30–40 min until syrupy and it coats a spoon (it thickens further when cold).
+3. Cool; strain; bottle; label with date.
+4. Warm slightly (40 °C) before use so it brushes thinly.
+5. Keep a small working bottle at the grill; refill daily from the chilled stock so the main batch is never contaminated with brushes.
+6. To serve: 10 g per portion brushed on unagi during grilling or drizzled over rolls.
+st Dry store sealed 1 month; 0–4 °C 3 months.
+
+@@ 723c998e
+## ROE
+1. Dissolve the salt in 40 °C water; pour over the skein.
+2. Roll the skein gently over a coarse grid to release the eggs.
+3. Rinse several times in cold salted water, removing membranes, until the water is clear; drain well.
+## MARINADE
+1. Boil sake and mirin 30 s; add soy; cool completely below 5 °C.
+2. Marinate the roe 12 h at 0–2 °C; drain; portion into labelled tubs.
+3. To serve: 26 g per portion (21 g roe, 5.5 g marinade), on gunkan or rice.
+st 0–2 °C 72 h, or vacuum and freeze −18 °C 3 months.
+
+@@ e14325fa
+## CURE
+1. Use parasite-frozen or certified sashimi-grade fish; skin and trim the fillets.
+2. Salt lightly 15 min; pat dry.
+3. Wipe the kombu sheets with sake to soften; sandwich the fish between them; wrap tightly in film.
+4. Cure at 0–2 °C 3–6 h until firm and glossy; remove the kombu (reuse for dashi).
+5. Label with time cured; keep at 0–2 °C.
+6. To serve: 76 g per portion: sliced 5 mm as sashimi on a chilled plate with shiso and wasabi, or as 4 nigiri; serve at once.
+st 0–2 °C 24 h after curing.
+
+@@ 8e03d18c
+## ZUKE
+1. Bring sake and mirin to the boil to burn off the alcohol; add soy; cool below 5 °C.
+2. Blanch the saku in hot water 3 s, then iced water (shimofuri) to seal the surface; pat dry.
+3. Marinate 10–20 min at 0–4 °C, turning once.
+4. Drain; wrap in paper and film; label with the time.
+5. Slice for nigiri (8 mm) or don (5 mm).
+6. To serve: 82 g per portion as 4 nigiri, or sliced over 150 g rice as a donburi with nori and wasabi; serve at once.
+st Use within 6 h of marinating.
+
+@@ dfdbe172
+## CURE
+1. Use mackerel that has been parasite-frozen (−20 °C 24 h); pin-bone the fillets.
+2. Bury in salt 60 min; rinse; pat dry.
+3. Marinate in rice vinegar, sugar and kombu 20–30 min until the surface turns white.
+4. Peel the thin outer skin from head to tail, leaving the silver.
+5. Wrap and rest 12 h at 0–2 °C; label.
+6. To serve: 90 g per portion: sliced with skin pattern up as sashimi or nigiri, 2 g grated ginger and spring onion; serve at once.
+st 0–2 °C 72 h.
+
+@@ f5e75cf8
+## TAMAGO
+1. Blend the shrimp to a smooth paste.
+2. Blend in eggs, dashi, sugar, mirin, soy and salt; strain through a fine sieve.
+3. Pour into a lined tin 3 cm deep; bake at 160 °C 35–40 min until set and golden; core ≥ 75 °C, set in the centre (record).
+4. Cool to room temperature, then below 10 °C within 90 min; wrap.
+5. Cut blocks for nigiri (belted with nori) and batons for futomaki.
+6. To serve: 82 g per portion: 2 nigiri with nori belt, or 3 slices on a plate; serve at room temperature.
+st 0–4 °C 72 h.
+
+@@ fd608684
+## DAL
+1. Dice onion and carrot 1 cm; grate the ginger.
+2. Sweat onion and carrot in the oil 10 min; add ginger and spices 1 min.
+3. Add lentils and water; simmer 30 min until fully broken down; core ≥ 75 °C (record).
+4. Blend 2 min; pass through a fine sieve; adjust with hot water to Level 4; season.
+## RICE
+1. Overcook the rice in plenty of water 25 min; drain, keeping 100 g of the cooking water.
+2. Blend with the water until smooth; sieve.
+3. IDDSI spoon tilt test on both purées (record).
+4. To serve: 180 g dal and 100 g rice purée.
+st Blast chill below 10 °C within 90 min; 0–4 °C 48 h.
+
+@@ 611e10ae
+## HOTPOT
+1. Dice the lamb 3 cm; dice onion, carrot and swede 2 cm.
+2. Braise with stock and thyme covered at 160 °C 2 h until very tender; core ≥ 75 °C (record).
+3. Strain; mince meat and vegetables through a 4 mm plate or pulse to ≤ 4 mm.
+4. Thicken the liquid with the cornstarch slaked in water; boil 1 min.
+5. Fold back to a moist, cohesive texture; season.
+6. IDDSI fork test (record); hold ≥ 63 °C max 2 h.
+7. Label with the IDDSI level, guest and time.
+8. To serve: 280 g.
+st Blast chill below 10 °C within 90 min; 0–4 °C 48 h.
+
+@@ 1a68d3c6
+## KEDGEREE
+1. Poach the salmon in the milk 8 min to ≥ 63 °C (record); flake and check bones.
+2. Pulse the cooked rice with the poaching milk until soft and ≤ 4 mm.
+3. Mash the eggs with a fork to ≤ 4 mm.
+4. Warm the butter with curry powder 1 min; add cream, rice, salmon and egg; fold to a moist, cohesive mix; core ≥ 75 °C (record).
+5. IDDSI fork test (record); hold ≥ 63 °C max 2 h.
+6. Label with the IDDSI level, guest and time.
+7. To serve: 260 g.
+st Blast chill below 10 °C within 90 min; 0–4 °C 48 h (rice: reheat once only).
+
+@@ 34361235
+## CASSEROLE
+1. Cut chicken, onion, carrot and potato into 1.5 cm pieces (adult bite size = 1.5 × 1.5 cm).
+2. Simmer covered in stock with thyme 40 min until a fork cuts every piece easily; core ≥ 75 °C (record).
+3. Thicken the sauce with the cornstarch slaked in water so it coats.
+4. Season; IDDSI check: fork pressure squashes a piece and it does not return to shape (record).
+5. Hold ≥ 63 °C max 2 h.
+6. Label with the IDDSI level, guest and time.
+7. To serve: 320 g.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h.
+
+@@ fe6c5db1
+## MACARONI
+1. Overcook the macaroni 14 min until very soft; drain.
+2. Melt the butter; add the flour; cook 3 min; whisk in hot milk; simmer 10 min.
+3. Add grated cheddar and salt; fold in the pasta; keep the mix saucy (no crust: do not gratinate).
+4. Core ≥ 75 °C (record); IDDSI fork pressure test (record).
+5. Hold ≥ 63 °C max 2 h, covered.
+6. Label with the IDDSI level, guest and time; loosen with hot milk if it tightens.
+7. Serve in a warm bowl with a spoon, no garnish that breaks the texture level.
+8. To serve: 280 g.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h.
+
+@@ 265e3335
+## FISH
+1. Poach the fish in the milk to ≥ 63 °C (record); flake into 1.5 cm pieces; check bones.
+2. Make a sauce with butter, flour and the poaching milk; simmer 5 min.
+3. Fold in the fish and soft-cooked peas crushed lightly with a fork.
+## MASH
+1. Boil the potatoes 20 min; mash smooth with milk and butter.
+2. Top the fish with the mash; bake at 180 °C 20 min without crisping the top; core ≥ 75 °C (record).
+3. IDDSI fork pressure test (record).
+4. To serve: 160 g fish, 140 g mash.
+st Blast chill below 10 °C within 90 min; 0–4 °C 48 h.
