@@ -1,0 +1,335 @@
+#! Method rewrite batch 16e · 04.12.2026 · Last sauces (relishes, avocado and pea sauces, Spanish bases, zero-waste condiments) and Balkan, African, Alpine and après-ski drinks.
+
+@@ d304ff5c
+## RELISH
+1. Wash the tomatoes and herbs; dry well.
+2. Dice the tomatoes 5 mm; chop the olives and capers 3 mm; chop the parsley and dill fine.
+3. Combine with the shallot and garlic.
+4. Add the lemon zest, juice and olive oil; mix gently so the tomatoes keep their shape.
+5. Season with pepper; add salt only if needed (olives and capers are salty).
+6. Rest at 0–4 °C for 15–20 min; label with name, date and use-by; no declared allergens (check olive and caper labels for sulphites).
+7. To serve: spoon 50 g over hot trout immediately before service.
+st 0–4 °C 48 h. Do not freeze.
+
+@@ 79be0246
+## AVOCADO TAHINI SAUCE
+1. Halve 1 ripe avocado, remove the stone and scoop out the flesh (≈ 280 g).
+2. Blend immediately with the tahini, lemon juice, garlic and salt.
+3. Add the cold water gradually and blend to a silky, smooth sauce, 1 min.
+4. Taste for salt and lemon; correct in 1 g steps.
+5. Transfer to a container; press film onto the surface; chill at 0–4 °C.
+6. Label with name, date, use-by and allergens (sesame).
+7. To serve: 30 g per portion over falafel, grain bowls or roast vegetables.
+st 0–4 °C 24 h, surface covered with film to prevent browning; −18 °C 1 month.
+
+@@ ba175968
+## AVOCADO SAUCE
+1. Halve and stone 2 ripe avocados; scoop out the flesh (≈ 280 g).
+2. Pick the coriander; peel the garlic.
+3. Blend all ingredients to a smooth cream, 1 min.
+4. Taste for salt and acidity; correct with lime in 2 g steps.
+5. Transfer to a container, press film onto the surface and chill at 0–4 °C.
+6. Label with name, date and use-by; no declared allergens.
+7. Make close to service: avocado browns within hours even under film.
+8. To serve: 30 g per portion beside tacos, grilled chicken or fish.
+st 0–4 °C 24 h, surface covered with film to prevent browning; −18 °C 1 month.
+
+@@ f9396ffd
+## GREEN PEA SAUCE
+1. Blanch the peas in boiling salted water 40 s; shock in iced water and drain.
+2. Blend with the butter and cream to a smooth purée, 2 min.
+3. Pass through a fine sieve for a silky texture.
+4. Season with salt and white pepper.
+5. If storing, chill to below 10 °C within 90 min (record); label with name, date, use-by and allergens (milk).
+6. For service, heat to core ≥ 75 °C (record); hold at ≥ 63 °C for max 1 h to keep the colour.
+7. To serve: 50 g per portion as a base under fish, scallops or lamb.
+st 0–4 °C 48 h; −18 °C 2 months.
+
+@@ 837dfb5c
+## SPICY AVOCADO SAUCE
+1. Halve and stone 2 ripe avocados; scoop out the flesh (≈ 280 g).
+2. Wear gloves; halve the jalapeño; keep the seeds for more heat or remove them for a milder sauce.
+3. Blend all ingredients until smooth, 1 min.
+4. Taste for salt, heat and lime; correct in 1 g steps.
+5. Transfer to a container; press film onto the surface; chill at 0–4 °C.
+6. Label with name, date and use-by; no declared allergens.
+7. To serve: 30 g per portion beside tacos, nachos or grilled meat.
+st 0–4 °C 24 h, surface covered with film to prevent browning; −18 °C 1 month.
+
+@@ 0985737a
+## CARROTS
+1. Peel the carrots; halve large ones lengthways so all pieces are the same thickness.
+2. Bag flat in a single layer with the butter, honey, thyme and salt; vacuum seal.
+3. Cook in a water bath at 85 °C 50 min until just tender (a knife meets slight resistance).
+4. Cook-chill: plunge the bags into an ice bath to below 10 °C within 90 min (record); label with name, date, time and allergens (milk).
+5. For service, reheat in the bag at 85 °C 10 min, or open and reduce the bag juices in a pan; glaze the carrots 2 min until glossy; core ≥ 75 °C (record).
+6. Hold at ≥ 63 °C for max 2 h.
+7. To serve: 110 g per portion, glazed, beside roast meat or fish.
+st Chilled in bag 0–4 °C 7 days.
+
+@@ 48f8bf49
+## ALLIOLI
+1. Peel the garlic; remove any green germ.
+2. Pound the garlic with the salt in a mortar to a fine paste, 3–4 min.
+3. Add the oil drop by drop, pounding in one direction, until a thick, white emulsion forms, 15–20 min.
+4. Finish with the lemon juice; if it splits, start again with 5 g garlic paste and add the split sauce drop by drop.
+5. Store covered at 0–4 °C; label with name, date and use-by; no declared allergens. Raw garlic emulsion: never at room temperature.
+6. To serve: 20 g per portion beside rice, grilled fish or potatoes.
+st 0–4 °C 48 h in a covered container. Raw-garlic sauce: label with date.
+
+@@ 95ba8b08
+## MOJO ROJO
+1. Soak the dried peppers in hot water 20 min; drain; seed.
+2. Toast the cumin seeds in a dry pan 1 min until fragrant; grind.
+3. Blend the peppers, garlic, cumin, paprika, chilli, bread, vinegar and salt to a paste.
+4. Emulsify with the oil in a thin stream.
+## MOJO VERDE
+5. Toast and grind the cumin; blend with the herbs, pepper, garlic, vinegar and salt; emulsify with the oil.
+6. Store both at 0–4 °C; label with name, date, use-by and allergens (gluten for rojo; sulphites for both).
+7. To serve: 30 g per portion of either mojo with papas arrugadas, grilled fish or meat.
+st 0–4 °C 5 days (verde 72 h).
+
+@@ 9e59213d
+## PICADA
+1. Toast the almonds and hazelnuts at 170 °C 8 min; cool.
+2. Fry the bread slices in part of the oil until golden; drain.
+3. Pound or blend the garlic, nuts, bread, parsley and saffron to a coarse paste with the remaining oil and 30–50 g stock.
+4. Store at 0–4 °C covered; label with name, date, use-by and allergens (gluten, nuts).
+5. To serve: stir 15 g per portion into stews and sauces in the last 5 min to thicken and season.
+st 0–4 °C 48 h; −18 °C 1 month.
+
+@@ 6ed82959
+## SALSA
+1. Slice the onion thin; sweat very slowly in the oil 60 min until sweet and soft, without colour; add the garlic 2 min.
+2. Add the pepper paste, chopped tomato and bread; cook 10 min.
+3. Add the stock; simmer 15 min; blend; pass through a fine sieve; season; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C for max 2 h; or cool to below 10 °C within 90 min (record).
+5. Label with name, date, use-by and allergens (gluten, fish, celery).
+6. To serve: 60 g per portion with salt cod, hake or tripe.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ d0dab0b2
+## SOFRITO
+1. Dice the onion fine (3 mm); sweat in the oil 30 min until soft and golden.
+2. Dice the peppers 5 mm; add with the garlic; cook 15 min.
+3. Grate the tomatoes (discard skins); add and cook low 45–60 min, stirring, until dark and the oil separates.
+4. Add the paprika and sugar; season.
+5. Cool to below 10 °C within 90 min (record); portion into 250 g bags.
+6. Label with name, date and use-by; no declared allergens.
+7. To serve: 50 g per portion as the base for rice, stews or braises.
+st 0–4 °C 7 days; −18 °C 3 months in 250 g bags.
+
+@@ ee71f06e
+## MAYO
+1. Whisk the mayonnaise and sriracha until smooth.
+2. Add the sesame oil and lime juice; whisk until even.
+3. Taste for heat; adjust within the listed quantities.
+4. Fill squeeze bottles; label with name, date, use-by and allergens (eggs, sesame).
+5. Keep at 0–4 °C; out on the counter for max 2 h, then replace.
+6. Wipe the bottle nozzles at the end of each service and refill only into clean, dry bottles; never top up an old batch.
+7. To serve: 10 g per portion piped on rolls or nigiri, or in a ramekin.
+st 0–4 °C 5 days in a squeeze bottle.
+
+@@ 3bd931cf
+## PESTO
+1. Wash the leaves; dry well; blanch 10 s and refresh in iced water for a brighter colour (optional); squeeze dry.
+2. Blend cold with the nuts, cheese, lemon and salt; stream in the oil; pack with a film of oil on top.
+3. Store at 0–4 °C; label with name, date, use-by and allergens (milk, nuts).
+## PICKLED BUDS
+4. Salt the buds 24 h in a sieve at 0–4 °C (draws water); rinse.
+5. Boil the vinegar, water and sugar; pour over the buds in sterilised jars; close; mature 2 weeks at 0–4 °C.
+6. Label with name, date, use-by and allergens (sulphites).
+7. To serve: 20 g per portion (15 g pesto, 5 g pickled buds).
+st Pesto 0–4 °C 5 days, −18 °C 6 months; pickled buds 0–4 °C 6 months.
+
+@@ 1a5d15d1
+## KETCHUP
+1. Chop the onion, garlic and ginger; sweat 5 min without colour.
+2. Add everything else; simmer 20 min, stirring often (it catches easily).
+3. Blend very smooth; pass through a fine sieve.
+4. Bring back to ≥ 85 °C (record); bottle hot into sterilised bottles; seal; cool.
+5. Label with name, date and use-by; no declared allergens.
+6. Taste before bottling for sweet, sour and heat; correct with vinegar or sugar in 5 g steps.
+7. To serve: 25 g in a ramekin or squeeze bottle beside fried chicken or burgers.
+st Unopened 0–4 °C 3 months; opened 0–4 °C 4 weeks.
+
+@@ 6796b338
+## SALSA
+1. Use only tender herb stems; wash and dry; chop very fine by hand (a blender turns stems stringy).
+2. Mash the capers, anchovy and garlic; add the mustard and vinegar.
+3. Stir in the herbs and oil; taste for salt and acidity.
+4. Store at 0–4 °C under a film of oil; label with name, date, use-by and allergens (fish, mustard, sulphites).
+5. To serve: 25 g per portion spooned over grilled meat or fish, or as a sauce on the side.
+st 0–4 °C 48 h (colour fades after).
+
+@@ b03d93db
+## AIRYAN
+1. Chill the yoghurt and water to 0–4 °C.
+2. Whisk the yoghurt smooth; whisk in the very cold water gradually; add the salt.
+3. Taste for salt; correct in 2 g steps.
+4. Chill at 0–4 °C; label with name, date, use-by and allergens (milk).
+## SERVICE
+5. Whisk again before service (it separates).
+6. Make on the day where possible; discard any batch that smells sour or yeasty.
+7. Keep the jug at 0–4 °C during service and return it to the fridge between orders.
+8. To serve: 250 g per portion in a chilled glass, whisked frothy just before pouring, at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ 83aca34c
+## RAKIA
+1. Caramelise the sugar in a heavy pot to amber.
+2. Add the water carefully (it spits) and the honey; stir until dissolved.
+3. Add the sliced orange and spices; add the rakia; heat to 70 °C (probe); do not boil, the alcohol evaporates.
+4. Label the dispenser with name and time; no declared allergens; alcohol only for guests 18+.
+## SERVICE
+5. Keep at 60–70 °C for max 1 h, then discard.
+6. To serve: 100 g per portion in a small warmed glass or clay cup, at 60–65 °C.
+st Serve fresh; keep at 60–70 °C max 1 h.
+
+@@ 786fe96b
+## KOMPOT
+1. Wash the plums; halve and stone them (or leave whole for jars).
+2. Boil the water, sugar and spices; add the plums; simmer 5 min only (the fruit must stay whole).
+3. Cool to below 10 °C within 90 min (record); add the lemon juice; chill to 0–4 °C.
+4. Label with name, date and use-by; no declared allergens.
+## SERVICE
+5. Stir gently before service.
+6. Taste for sweetness and acidity once chilled; correct with lemon in 5 g steps.
+7. To serve: 250 g per portion in a chilled glass with 2–3 plums, at 4–8 °C.
+st 0–4 °C 5 days. Jars hot-filled and sealed: 12 months.
+
+@@ 1eb93b83
+## TEA
+1. Bring the water to the boil; add the dried mountain tea (whole stems); simmer 5 min; steep 10 min off the heat.
+2. Strain through a fine sieve.
+3. Cool to below 70 °C; sweeten with the honey; add lemon.
+4. Label the dispenser with name and time; no declared allergens.
+## SERVICE
+5. Hold at ≥ 63 °C for max 4 h.
+6. Taste for strength; dilute with hot water if too bitter after steeping.
+7. Discard any tea left in the dispenser after 4 h; clean and dry the dispenser.
+8. To serve: 250 g per portion in a warmed cup, honey and lemon alongside, at 70–80 °C.
+st 0–4 °C 48 h. Hot hold ≥ 63 °C 4 h.
+
+@@ 70563e58
+## TEA
+1. Crush the rosehips lightly. Bring the water to the boil; add the rosehips; simmer 10 min; steep 20 min off the heat.
+2. Strain through muslin (the hairs inside the hips irritate the throat).
+3. Cool to below 70 °C; sweeten with the honey; add lemon slices.
+4. Label the dispenser with name and time; no declared allergens.
+## SERVICE
+5. Hold at ≥ 63 °C for max 4 h.
+6. To serve: 250 g per portion in a warmed glass or cup, honey and a lemon slice alongside, at 70–80 °C.
+st 0–4 °C 72 h. Hot hold ≥ 63 °C 4 h.
+
+@@ e0155d69
+## BISSAP
+1. Rinse the hibiscus; steep in 3 kg boiling water with the mint and sliced ginger 15 min off the heat.
+2. Strain; dissolve the sugar.
+3. Add the remaining cold water, vanilla and orange blossom water.
+4. Cool to below 10 °C within 90 min (record); chill to ≤ 5 °C.
+5. Label with name, date and use-by; no declared allergens.
+6. Taste once chilled for sweet-sour balance; correct with sugar in 10 g steps.
+7. To serve: 250 g per portion in a chilled glass over ice with 1 mint sprig, at 4–6 °C.
+st 0–4 °C 5 days.
+
+@@ 95853f2d
+## SCONES
+1. Rub the cold butter into the flour, baking powder and salt to fine crumbs; add the sugar, poppy seeds and zest.
+2. Bind with the buttermilk, milk and egg; mix minimally; rest 20 min.
+3. Pat to 2.5 cm; cut straight down (no twist); egg-wash the tops only; rest 15 min.
+4. Bake at 200 °C 12–14 min until risen and golden; cool on a rack.
+## GLAZE
+5. Whisk the icing sugar and lemon juice smooth; drizzle on the cooled scones.
+6. Label with name, date and allergens (gluten, eggs, milk).
+7. To serve: 1 scone (40 g), warm, on the middle tier with 20 g lemon curd and 20 g clotted cream; serve within 1 h of baking.
+st Airtight box, ambient ≤ 20 °C 72 h; or freeze baked −18 °C 1 month. Best baked within 4 h of service.
+
+@@ e718d42c
+## APFELPUNSCH · 2500 G
+1. Wash the fruit; slice the orange, lemon and apple 5 mm.
+2. Heat the apple juice, water, orange juice and honey with the spices to 75 °C (probe); do not boil.
+3. Add the fruit slices; infuse 15 min.
+4. Label the dispenser with name and time; no declared allergens; alcohol-free.
+5. Hold at 70 °C for max 3 h.
+6. Taste for sweetness; correct with honey in 10 g steps.
+7. Discard any punch left after 3 h; clean the dispenser.
+8. To serve: 250 g per portion in mugs with an apple slice.
+st 0–4 °C 72 h. Hold 70 °C 3 h.
+
+@@ 79a46bcb
+## MULLED WINE
+1. Make a syrup: simmer the water, sugar, spices, ginger and orange-lemon peel 10 min.
+2. Add the orange juice, sliced oranges and wine; heat to 70–75 °C (probe); never boil, alcohol and aroma evaporate. Infuse 20 min.
+3. Strain; hold in a dispenser at 65–70 °C for max 4 h.
+4. Label with name and time and allergens (sulphites); alcohol only for guests 18+.
+5. To serve: 150 g per portion in glass mugs with a fresh orange slice and a cinnamon stick.
+st Without fruit 0–4 °C 72 h; reheat to 70 °C.
+
+@@ 51b39830
+## APRÈS-SKI
+1. Thick chocolate: bring the milk, cocoa and sugar to a simmer; melt the chocolate in, whisking.
+2. Lightly whip the cream to soft peaks; keep at 0–4 °C.
+3. In a small warm glass: 50 g chocolate, then 50 g espresso poured over the back of a spoon, then 30 g cream on top. Do not stir.
+4. Hold the chocolate at ≥ 63 °C for max 1 h; allergens (soy, milk).
+5. To serve: 150 g bicerin in a small warm glass, layers not stirred; serve at once.
+st Make to order; hold hot ≥ 63 °C max 1 h.
+
+@@ dc66dd51
+## APRÈS-SKI
+1. Heat the advocaat and brandy gently with the steam wand to 65 °C (probe); do not boil.
+2. Pour 90 g into warm heatproof glasses.
+3. Top with whipped cream and a dust of cinnamon.
+4. Allergens (eggs, milk); alcohol only for guests 18+.
+5. Warm the glasses with hot water before pouring; dry them.
+6. Keep the advocaat at 0–4 °C once opened and heat only what is needed for each order.
+7. Use a clean steam wand; purge and wipe it after every drink.
+8. To serve: 120 g in a warm glass with 15 g whipped cream on top, at 60 °C.
+st Make to order; alcohol only for guests 18+.
+
+@@ 5d1b3fc5
+## APRÈS-SKI
+1. Beat the butter, sugar, cinnamon, nutmeg and vanilla to a batter; label with date and allergens (milk); chill at 0–4 °C.
+2. Per glass: 20 g batter and 40 g rum; top with 150 g boiling water; stir until dissolved.
+3. Grate nutmeg on top.
+4. Alcohol only for guests 18+.
+5. Warm the mugs with hot water before building the drink.
+6. Portion the batter with a clean scoop; keep it covered at 0–4 °C between orders.
+7. To serve: 200 g in a warm mug with 1 cinnamon stick, at 65–70 °C.
+st Batter 0–4 °C 2 weeks. Drink made to order.
+
+@@ 432e18a6
+## APRÈS-SKI
+1. Heat the milk, cocoa and sugar; melt in the chocolate; whisk frothy; core ≥ 70 °C.
+2. Pour 20 g rum into a warm mug; top with 200 g hot chocolate.
+3. Finish with whipped cream and a dust of cocoa.
+4. Hold the chocolate at ≥ 63 °C for max 1 h; allergens (soy, milk); alcohol only for guests 18+.
+5. Warm the mugs with hot water before pouring.
+6. Whisk the chocolate before each pour so it stays smooth and frothy.
+7. To serve: 250 g in a warm mug with 15 g whipped cream, at 65 °C.
+st Make to order; hold hot ≥ 63 °C max 1 h; alcohol only for guests 18+.
+
+@@ 344b82ce
+## APRÈS-SKI
+1. Slice the oranges 5 mm.
+2. Warm the cider, juice, orange, spices and sugar to 75 °C (probe); do not boil; infuse 20 min.
+3. Strain; hold at ≥ 63 °C for max 1 h.
+4. Add brandy to order (alcohol only for guests 18+); no declared allergens.
+5. Wash the oranges well before slicing; the peel steeps in the drink.
+6. Taste for sweetness after infusing; correct with sugar in 10 g steps.
+7. Discard any cider left after 1 h hot; clean the pot.
+8. To serve: 200 g per portion with an orange slice and a cinnamon stick.
+st Make to order; hold hot ≥ 63 °C max 1 h; alcohol only for guests 18+.
+
+@@ 7c2abf7f
+## APRÈS-SKI
+1. Brew long coffee (Kaffee crema), 150 g per glass.
+2. Add the sugar and 20 g Pflümli; stir until dissolved.
+3. Top with whipped cream.
+4. Allergens (milk); alcohol only for guests 18+.
+5. Warm the glasses with hot water before brewing into them.
+6. Whip or pipe the cream to order from a chilled container kept at 0–4 °C.
+7. Serve at 65–70 °C; the cream should float on top and not sink.
+8. To serve: 200 g coffee in a warm glass with 20 g plum brandy and 10 g whipped cream; serve at once.
+st Make to order; alcohol only for guests 18+.
+

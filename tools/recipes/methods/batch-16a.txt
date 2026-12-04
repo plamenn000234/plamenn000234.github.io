@@ -1,0 +1,332 @@
+#! Method rewrite batch 16a · 04.12.2026 · Italian pestos and pasta sauces, kids mains, Latin American salsas and bases, Middle Eastern sauces, pickles and spice blends.
+
+@@ 69b978bf
+## PESTO ROSSO
+1. Toast the almonds at 170 °C 8 min until pale gold; cool completely.
+2. Drain the sun-dried tomatoes well (keep their oil for cooking).
+3. Pulse the almonds, tomatoes, garlic and basil to a coarse paste; add the grated cheese.
+4. Stream in the oil with the motor on in short pulses (keep it cool, below 25 °C); season.
+5. Pack into a clean container; cover the surface with a film of oil; keep at 0–4 °C.
+6. Label with name, date, use-by and allergens (milk, nuts).
+7. Loosen with pasta water when tossing; never boil the pesto.
+8. To serve: 80 g tossed with 100 g dry pasta (cooked), or spread on bruschetta.
+st 0–4 °C 5 days covered with oil; −18 °C 2 months.
+
+@@ dff475ab
+## PISTACHIO PESTO
+1. Use unsalted, peeled green pistachios (Bronte if possible); chill the blender jug 15 min.
+2. Blend the pistachios, basil, garlic, ice water and lemon zest to a paste.
+3. Add the oil in a thin stream, keeping the paste below 25 °C (heat kills the colour).
+4. Add the grated cheese last on pulse; season.
+5. Pack under a film of oil; keep at 0–4 °C; label with name, date, use-by and allergens (milk, nuts).
+6. Keep 10 g crushed pistachios for garnish.
+7. To serve: 80 g tossed with 100 g dry pasta (cooked) and a little pasta water, crushed pistachios on top.
+st 0–4 °C 5 days covered with oil; −18 °C 2 months.
+
+@@ 38d7262c
+## ROCKET PESTO
+1. Blanch the rocket 5 s; chill in iced water (keeps it green, tames bitterness); squeeze dry.
+2. Toast the pine nuts at 160 °C 6 min; cool.
+3. Blend the rocket, pine nuts, garlic, basil and ice water; add the oil in a thin stream (keep below 25 °C).
+4. Pulse in the grated cheese; season.
+5. Pack under a film of oil; keep at 0–4 °C; label with name, date, use-by and allergens (milk, nuts).
+6. Also for meat carpaccio, grilled fish or bruschetta.
+7. To serve: 80 g tossed with 100 g dry pasta (cooked), or spooned on grilled meat or fish.
+st 0–4 °C 5 days under oil; −18 °C 2 months.
+
+@@ ee66c58e
+## POMODORO SAUCE
+1. Slice the garlic thin; tear the basil just before use.
+2. Warm the oil; sweat the garlic gently 1 min without colour.
+3. Add the passata and salt; simmer gently 20 min, stirring every 5 min; core ≥ 75 °C (record).
+4. Off the heat add the torn basil; taste and adjust the salt.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min for batch use.
+6. Label with name, date and use-by; no declared allergens.
+7. To serve: 90 g tossed with 100 g dry spaghetti (cooked), basil and grated cheese.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ f96c70ac
+## FOUR-CHEESE SAUCE
+1. Dice the blue cheese and mozzarella 1 cm; grate the Emmental and hard cheese; keep at 0–4 °C.
+2. Bring the cream to a simmer; reduce by about 10 %.
+3. Over low heat add the diced blue cheese and mozzarella first, then the grated cheeses; stir until smooth; do not boil (it splits).
+4. Core ≥ 75 °C (record) without boiling.
+5. Toss at once with freshly drained pasta; made à la minute, do not hold or store.
+6. Label the cheese mise en place with allergens (milk).
+7. To serve: 90 g tossed with 100 g dry gnocchi or penne (cooked), or as a pizza bianca base.
+st Made à la minute; do not hold or store.
+
+@@ 4378348e
+## DUCK RAGÙ
+1. Score and season the legs; render skin side down 10 min; brown; remove; pour off the fat (keep 40 g).
+2. Dice the onion, carrots and celery 5 mm; soffritto in the duck fat 10 min.
+3. Add the wine; reduce by half; add the passata, stock, herbs, cloves and legs.
+4. Braise covered at 160 °C 2 h until the meat falls off the bone; core ≥ 75 °C (record).
+5. Pick the meat (no skin or bone); shred; return to the strained sauce; reduce 15 min; add orange zest; season.
+6. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (celery, sulphites).
+7. To serve: 150 g duck ragù tossed with 100 g dry pappardelle (cooked), orange zest and grated cheese.
+st 0–4 °C 72 h; −18 °C 3 months.
+
+@@ 63633e0c
+## SALMORIGLIO
+1. Whisk the salt into the lemon juice until dissolved.
+2. Whisk in the oil, then the hot water drop by drop over a bain-marie (warm emulsion, the traditional way).
+3. Add the grated garlic, chopped parsley and oregano; rest 30 min.
+4. Keep at 0–4 °C (garlic in oil); label with name, date and use-by; no declared allergens.
+5. Bring back to room temperature and whisk before use.
+6. Brush on hot grilled fish as it comes off the grill.
+7. To serve: 35 g spooned warm over grilled swordfish, tuna or lamb at the pass.
+st 0–4 °C 72 h; bring back to room temperature and whisk.
+
+@@ 4101cdc0
+## SALSA VERDE
+1. Wash and dry the parsley; pick the leaves.
+2. Chop the parsley, anchovies, capers and garlic finely by hand.
+3. Combine with the mustard and vinegar.
+4. Add the olive oil gradually, stirring, to a smooth, even texture.
+5. Season with the lemon juice, salt and pepper.
+6. Rest at 0–4 °C 1–2 h; label with name, date, use-by and allergens (fish, mustard, sulphites).
+## SERVICE
+1. To serve: 28 g per portion on or beside the steak, at room temperature (max 2 h out of refrigeration).
+st 0–4 °C 72 h. Not suitable for freezing.
+
+@@ aa05dbac
+## GORGONZOLA SAUCE
+1. Dice the blue cheese 1 cm; toast the walnuts at 160 °C 8 min; chop.
+2. Warm the cream, milk and butter to 80 °C.
+3. Off the boil add the blue cheese in pieces; whisk until smooth (do not boil: it splits); add pepper.
+4. Core ≥ 75 °C (record) without boiling.
+5. Hold at 63–70 °C max 2 h, or cool below 10 °C within 90 min.
+6. Label with allergens (milk, nuts).
+7. To serve: 100 g per portion over gnocchi, pasta or steak, finished with toasted chopped walnuts (optional).
+st 0–4 °C 72 h; reheat gently to 75 °C, whisking.
+
+@@ 669e2b7a
+## TRUFFLE SAUCE
+1. Chop the shallot and mushrooms finely.
+2. Sweat the shallot in the butter; add the mushrooms; cook dry 8 min.
+3. Add the cream; simmer 5 min; core ≥ 75 °C (record).
+4. Off the heat add the truffle paste and grated cheese (never boil the truffle).
+5. Blend half for body; season.
+6. Hold at 63–70 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk).
+7. To serve: 60 g tossed with 100 g dry tagliolini (cooked) or spooned over steak, a few truffle shavings on top if available.
+st 0–4 °C 72 h.
+
+@@ bc39b0a1
+## HIDDEN-VEG SAUCE
+1. Dice the onion, carrot, courgette and pepper 1 cm.
+2. Sweat them in the oil 10 min until soft.
+3. Add the tomatoes, sugar and salt; simmer 20 min; blend completely smooth; add basil; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C, or cool below 10 °C within 90 min.
+## PASTA
+1. Cook the penne al dente in salted water; drain.
+2. Toss with 130 g hot sauce per portion; cool to about 55 °C before serving a child.
+3. Label with allergens (gluten; milk in the cheese served on the side).
+4. To serve: 230 g per child in a warm bowl, 10 g grated cheese on the side; serve at about 55 °C.
+st Sauce 0–4 °C 4 days; freeze 2 months. Pasta best fresh.
+
+@@ dc30ee17
+## SAUSAGES & GRAVY
+1. Bake the sausages at 190 °C 18–20 min, turning once, to core ≥ 75 °C (record).
+2. Gravy: slice the onion; soften in the butter 10 min until golden; add the flour; cook 2 min.
+3. Whisk in the stock; simmer 10 min; blend smooth; core ≥ 75 °C (record).
+## MASH
+1. Peel the potatoes; boil 20–25 min; drain; mash with the hot milk and butter; season lightly.
+2. Hold all at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery; check sausage and stock labels).
+3. Cool to about 55 °C before serving a child.
+4. To serve: 280 g per portion: 150 g mash, 2 sausages and 40 ml gravy, peas or sweetcorn alongside.
+st 0–4 °C 48 h.
+
+@@ 24ce6030
+## AVOCADO SALSA VERDE
+1. Husk and wash the tomatillos; quarter.
+2. Blend the tomatillos, onion and garlic briefly.
+3. Halve and stone the avocados; scoop the flesh.
+4. Add the avocado, coriander, lime juice and salt; pulse to a slightly coarse texture.
+5. Press film onto the surface to prevent browning; chill at 0–4 °C.
+6. Label with name, date and use-by; no declared allergens.
+7. To serve: 30 g per portion in a small bowl with tacos, grilled meat or chips.
+st Avocado salsa verde: 0–4 °C 24 h, surface covered with film to prevent browning; −18 °C 1 month.
+
+@@ d48d52ab
+## CAJETA
+1. Bring the milk and sugar to a simmer in a wide heavy pan with the cinnamon.
+2. Dissolve the soda in 50 g milk; whisk in (it foams up: use a big pan).
+3. Simmer, stirring every 5 min and constantly at the end, 2 h 30 min until amber and coating a spoon; core ≥ 75 °C (record).
+4. Remove the cinnamon; add the vanilla.
+5. Jar hot (≥ 85 °C) in sterilised jars; seal; label with name, date, use-by and allergens (milk).
+6. Keep opened jars at 0–4 °C; warm to serve.
+7. To serve: 50 g per portion warm over crêpes or ice cream.
+st Sealed jars ambient 3 months; opened 0–4 °C 4 weeks.
+
+@@ d4c5ce33
+## CHILTOMATE
+1. Char the tomatoes, onion, habanero and garlic on a comal or under a grill until blackened in spots (wear gloves for the habanero).
+2. Pound or pulse coarse (not smooth), removing the habanero seeds to taste.
+3. Fry in the oil 5 min; core ≥ 75 °C (record).
+4. Add chopped coriander and salt.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with name, date and use-by; no declared allergens.
+6. To serve: 40 g per portion warm in a small bowl with poc chuc, papadzules or eggs.
+st 0–4 °C 5 days.
+
+@@ 668ac116
+## CHIPOTLE MAYO
+1. Keep the mayonnaise at 0–4 °C.
+2. Blend the chipotle and garlic to a smooth paste.
+3. Mix with the mayonnaise, lemon juice and salt until even.
+4. Chill at 0–4 °C 15 min to develop the flavour.
+5. Label with name, date, use-by and allergens (egg, mustard; check mayonnaise and chipotle labels).
+## SERVICE
+1. Take out only what is needed per service; discard any left out longer than 2 h.
+2. To serve: 31 g per portion in a small ramekin or drizzled over tacos, burgers, fries or grilled meats.
+st 0–4 °C 72 h. Not suitable for freezing.
+
+@@ d1968800
+## CHIPOTLE SAUCE
+1. Keep the mayonnaise at 0–4 °C; purée the chipotle.
+2. Mix all ingredients until homogeneous.
+3. Cover and chill at least 1 h at 0–4 °C before service.
+4. Label with name, date, use-by and allergens (egg, mustard; check mayonnaise, ketchup and chipotle labels).
+5. Take out only what is needed per service; discard any left at room temperature longer than 2 h.
+6. To serve: 30 g per portion in a ramekin or on a burger bun.
+st Chipotle sauce: 0–4 °C 72 h. Not suitable for freezing.
+
+@@ 7377e267
+## HOGAO
+1. Slice the spring onions fine; grate the tomatoes, discarding the skins; chop the garlic.
+2. Cook the onion and garlic in the oil 6 min until soft; add the tomato and spices.
+3. Simmer 20 min on low heat until thick and jammy; season; core ≥ 75 °C (record).
+4. Cool below 10 °C within 90 min; store at 0–4 °C.
+5. Label with name, date and use-by; no declared allergens.
+6. To serve: 40 g per portion spooned over arepas, eggs or patacones.
+st 0–4 °C 5 days; freezes 3 months.
+
+@@ 57d4b5a2
+## PEBRE
+1. Wash the tomatoes; seed and dice 3 mm.
+2. Chop the onion fine; rinse in cold water; drain.
+3. Chop the coriander and chilli (wear gloves); crush the garlic.
+4. Mix all with the oil, vinegar, lime and salt; rest 30 min at 0–4 °C.
+5. Label with name, date, use-by and allergens (sulphites); make on the day for best results.
+6. Taste after resting: adjust the salt and acidity; drain off excess liquid before service.
+7. To serve: 40 g per portion in a small bowl with bread, sopaipillas or grilled meat.
+st 0–4 °C 48 h.
+
+@@ 837e8dcd
+## SALSA
+1. Toast the chillies on a dry comal 20 s per side; seed; soak in the hot beer 20 min.
+2. Blend with the orange juice, garlic and half the onion.
+3. Fry in the oil 5 min; season with salt and sugar; core ≥ 75 °C (record).
+4. Cool below 10 °C within 90 min; finish with the remaining onion, finely chopped.
+5. Store at 0–4 °C; label with name, date, use-by and allergens (gluten from beer).
+6. To serve: 30 g per portion in a small bowl with barbacoa, mixiote or tacos; keep at ≤ 8 °C.
+st 0–4 °C 7 days.
+
+@@ 869f778d
+## SALSA
+1. Slice the garlic; seed the chillies.
+2. Fry the garlic in the oil at 140 °C until pale gold; add the peanuts, then the sesame 1 min.
+3. Off the heat add the chillies 30 s (they burn fast); cool 10 min.
+4. Pulse to a coarse sauce with the vinegar, sugar and salt.
+5. Store airtight; label with name, date, use-by and allergens (peanuts, sesame).
+6. Stir before use; use a clean dry spoon.
+7. To serve: 15 g per portion spooned over tacos, eggs or grilled meat.
+st Airtight room temperature 1 month.
+
+@@ 5c817b74
+## SALSA
+1. Char the tomatoes, onion, garlic and jalapeño on a dry plancha until blistered.
+2. Toast the dried chillies 15 s (wear gloves).
+3. Blend all coarsely with the lime and salt.
+4. Chill below 10 °C within 90 min; store at 0–4 °C.
+5. Label with name, date and use-by; no declared allergens.
+6. Taste after chilling: adjust the salt and lime; it should be smoky, sharp and medium-hot.
+7. Use a clean spoon for every service; never return salsa from the table to the batch.
+8. To serve: 40 g per portion in a small bowl with tacos, chips or grilled meat.
+st 0–4 °C 5 days.
+
+@@ 4a77878c
+## SALSA
+1. Drain the tomatillos; stem the jalapeños (seed for less heat; wear gloves); roughly chop the onion and garlic.
+2. Blend everything with the water to a coarse, spoonable salsa; do not purée smooth.
+3. Season with salt and lime; chill 30 min at 0–4 °C to let the flavours settle.
+4. Store covered at 0–4 °C; label with name, date and use-by; no declared allergens.
+5. To serve: 40 g in a small bowl with tacos, grilled meat or eggs.
+st 0–4 °C 4 days.
+
+@@ a096f370
+## SARSA
+1. Slice the onion into fine half-moons (pluma); soak in iced salted water 10 min; drain well.
+2. Seed and julienne the ají (wear gloves); chop the coriander.
+3. Keep the onion and ají separately at 0–4 °C; label: no declared allergens.
+4. Toss the onion with the ají, lime, oil and salt just before service.
+5. Taste after dressing; adjust the salt and lime.
+6. To serve: 30 g per portion as a topping on butifarras, fried fish or tamales; make max 1 h before service.
+st Onion and ají separately 0–4 °C 24 h; dress to order.
+
+@@ 5bbe86dd
+## DIP
+1. Toast the seeds in a dry pan until they pop; cool; grind fine.
+2. Char the tomatoes and habanero (wear gloves).
+3. Blend the tomatoes, chilli and juice; stir into the seeds with the water to a thick dip.
+4. Fold in the chopped chives and coriander; season.
+5. Chill at 0–4 °C; label with name, date and use-by; no declared allergens.
+6. Taste: adjust the salt and juice; loosen with 20 g cold water if it thickens in the fridge.
+7. To serve: 80 g per portion in a chilled bowl, totopos alongside; serve at ≤ 8 °C.
+st 0–4 °C 72 h.
+
+@@ 52f4fbab
+## CHICKEN
+1. Mix the harissa, oil, lemon, garlic, cumin and salt; marinate the chicken 4 h at 0–4 °C.
+2. Roast at 220 °C 18 min; core ≥ 75 °C (record); slice.
+## COUSCOUS & VEG
+1. Toast the couscous; cook in the stock 10 min; drain.
+2. Cut the peppers, courgettes and onion into chunks; roast at 220 °C 20 min; fold with the couscous, chickpeas and parsley.
+3. Tray: 180 g couscous and veg, 100 g chicken; blast-chill below 10 °C within 90 min; seal; label.
+## LEMON YOGHURT
+1. Mix the yoghurt, zest, chopped mint and salt; pack as a separate 40 g pot (add after reheating); label with allergens (gluten, milk, celery).
+2. To serve: reheat the tray to core 75 °C (800 W about 3–4 min, stir halfway); 420 g per portion (100 g chicken, 270 g couscous and veg, 40 g lemon yoghurt); serve above 63 °C.
+st Cook, blast chill below 10 °C within 90 min; seal trays; label. 0–4 °C use by D+3 or −18 °C 1 month. Reheat to core 75 °C (800 W ≈ 3–4 min, stir halfway).
+
+@@ c059da20
+## SAUCE
+1. Grate the tomatoes, discarding the skins; chop the garlic and chillies.
+2. Fry the garlic and chilli in the oil 1 min; add the paste 1 min; add the tomato and cumin.
+3. Simmer 20 min until thick; core ≥ 75 °C (record).
+4. Season with lime and salt; add chopped coriander.
+5. Serve warm, or cool below 10 °C within 90 min and keep at 0–4 °C; label: no declared allergens.
+6. To serve: 50 g per portion warm or cold with machboos.
+st 0–4 °C 5 days.
+
+@@ 9695f83c
+## BLEND
+1. Toast the cumin, pepper, coriander, cardamom and cloves in a dry pan 2–3 min until fragrant; do not let them smoke.
+2. Cool completely on a tray.
+3. Grind finely; sieve; mix with the turmeric.
+4. Store airtight, dark, ambient; label with name, date and use-by; no declared allergens.
+5. Use a clean dry spoon only.
+6. Check the colour and smell before use: it should be bright yellow and aromatic; replace the batch when it fades.
+7. Mark the jar with the toasting date; make small batches for freshness.
+8. To serve: 4 g per portion stirred into soups, stews or rice.
+st Airtight, dark, ambient 3 months.
+
+@@ bfcfef48
+## PICKLED TURNIPS · 2 L JAR
+1. Peel the turnips; cut into 1 cm batons; slice the beetroot.
+2. Pack into a sterilised jar with the garlic and bay.
+3. Dissolve the salt in the warm water; add the vinegar; cool; pour over to cover.
+4. Seal; keep at room temperature 5–7 days until pink and tangy; then refrigerate.
+5. Label with name, date and use-by; no declared allergens; use clean tongs only.
+6. To serve: 30 g per portion beside shawarma, falafel or mezze.
+st 0–4 °C 2 months after curing.
+
+@@ abfd4644
+## PRESERVED LEMONS · 1 L JAR
+1. Scrub the lemons; quarter from the top leaving the base joined.
+2. Pack each with 15 g coarse salt; press into a sterilised jar with the spices.
+3. Top with lemon juice to cover; seal.
+4. Cure 4 weeks at room temperature, turning the jar every few days.
+5. Label with name, date and use-by; no declared allergens; use clean tongs only.
+6. Use the rinsed rind only; discard the pulp.
+7. To serve: 10 g rinsed rind per portion, chopped into tagines, salads or dressings.
+st After curing: 0–4 °C 6 months.
