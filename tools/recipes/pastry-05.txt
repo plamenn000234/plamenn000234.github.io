@@ -1,0 +1,277 @@
+#! Pastry pack 04.12.2026 · Gelato & Frozen Desserts (15). Batches for a 5–6 L batch freezer; portion 70–90 g.
+
+=== Gelato al Pistacchio · Sicilian Pistachio · Milk Base
+at Gelato & Frozen Desserts / Milk Gelato · N 30 · pg 80 · scoops
+tag Desserts / -
+## MIX
+: Balanced mix: ≈ 37 % solids, sugars ≈ 20 %, fat ≈ 9 %
+Milk 3% | 1450
+Cream 35% | 250
+Skimmed milk powder | 60
+Sugar | 280
+Dextrose | 80
+Locust bean gum stabiliser | 5
+Pistachio paste | 230
+Salt | 1
+Yield | 2350
+1. Mix the sugar, dextrose, milk powder and stabiliser dry.
+2. Heat the milk and cream to 40 °C; whisk in the dry mix; pasteurise at 85 °C for 15 s (or 65 °C 30 min).
+3. Blend in the pistachio paste; cool to 4 °C within 90 min in a blast chiller or ice bath; mature 6–12 h at 0–4 °C.
+4. Churn to −7 °C; extract; harden at −35 °C 30 min (or −18 °C 4 h); display at −12/−14 °C.
+5. To serve: 80 g (2 scoops) in a cup or cone.
+st Mix 0–4 °C 72 h. Gelato −18 °C 2 weeks; display −12 °C max 5 days.
+
+=== Gelato alla Vaniglia · Bourbon Vanilla · Custard Base
+at Gelato & Frozen Desserts / Milk Gelato · N 30 · pg 80 · scoops
+tag Desserts / -
+## MIX
+Milk 3% | 1500
+Cream 35% | 350
+Egg yolks | 120
+Skimmed milk powder | 60
+Sugar | 330
+Dextrose | 50
+Locust bean gum stabiliser | 4
+Vanilla pod | 3
+Yield | 2400
+1. Split the vanilla; infuse in the milk and cream at 80 °C 20 min.
+2. Whisk yolks with the dry mix; add the hot milk; pasteurise at 85 °C 15 s, stirring.
+3. Cool to 4 °C within 90 min; mature 12 h; remove the pods; churn to −7 °C; harden.
+4. To serve: 80 g per portion.
+st Mix 0–4 °C 48 h. Gelato −18 °C 2 weeks.
+
+=== Gelato alla Stracciatella · Dark Chocolate Streaks
+at Gelato & Frozen Desserts / Milk Gelato · N 30 · pg 80 · scoops
+tag Desserts / -
+## MIX
+Milk 3% | 1600
+Cream 35% | 350
+Skimmed milk powder | 70
+Sugar | 320
+Dextrose | 60
+Locust bean gum stabiliser | 5
+Yield | 2400
+1. Make and pasteurise as fior di latte; cool to 4 °C within 90 min; mature 6 h.
+## STRACCIATELLA
+Dark chocolate 64% | 180
+Cocoa butter | 20
+Yield | 200
+1. Melt the chocolate and cocoa butter at 45 °C.
+2. Churn the base to −7 °C; in the last 30 s pour the chocolate in a thin stream into the running machine so it sets in streaks.
+3. To serve: 80 g per portion at −12 °C.
+st Gelato −18 °C 2 weeks.
+
+=== Gelato al Cioccolato Fondente · Dark Chocolate
+at Gelato & Frozen Desserts / Milk Gelato · N 30 · pg 80 · scoops
+tag Desserts / -
+## MIX
+Milk 3% | 1600
+Cream 35% | 150
+Sugar | 320
+Dextrose | 80
+Cocoa powder | 120
+Dark chocolate 70% | 150
+Locust bean gum stabiliser | 5
+Salt | 1
+Yield | 2400
+1. Whisk sugar, dextrose, cocoa and stabiliser into the milk and cream at 40 °C; bring to 85 °C; add the chocolate; blend.
+2. Cool to 4 °C within 90 min; mature 12 h.
+3. Churn to −8 °C; harden; serve at −12/−13 °C.
+4. To serve: 80 g per portion.
+st Gelato −18 °C 2 weeks.
+
+=== Gelato Banana e Dulce de Leche · Caramel Ripple
+at Gelato & Frozen Desserts / Milk Gelato · N 30 · pg 85 · scoops
+tag Desserts / -
+## MIX
+Milk 3% | 1200
+Cream 35% | 200
+Skimmed milk powder | 50
+Sugar | 220
+Dextrose | 60
+Locust bean gum stabiliser | 4
+Bananas, ripe, peeled | 700
+Lemon juice | 20
+Yield | 2450
+1. Pasteurise the milk base at 85 °C; cool to 4 °C within 90 min; mature 6 h.
+2. Blend in the bananas and lemon just before churning (keeps the colour).
+## RIPPLE
+Dulce de leche | 300
+Yield | 300
+1. Churn to −7 °C; layer with ribbons of dulce de leche; harden.
+2. To serve: 85 g per portion.
+st Gelato −18 °C 1 week (banana darkens).
+
+=== Gelato al Fiordilatte e Amarena · Sour Cherry Ripple
+at Gelato & Frozen Desserts / Milk Gelato · N 30 · pg 85 · scoops
+tag Desserts / -
+## BASE
+Gelato base, fior di latte | 2200
+Yield | 2200
+1. Churn the matured fior di latte base to −7 °C.
+## AMARENA RIPPLE
+Morello cherries, frozen, pitted | 300
+Sugar | 150
+Corn starch | 10
+Yield | 420
+1. Cook the cherries and sugar 15 min to a thick syrup; thicken with the slaked starch; cool to 4 °C.
+2. Layer the gelato in the pan with ribbons of cherry (≈ 15 %); harden.
+3. To serve: 85 g per portion with a cherry and its syrup on top.
+st Gelato −18 °C 2 weeks. Cherries 0–4 °C 2 weeks.
+
+=== Sorbetto Limone e Menta · Lemon & Mint
+at Gelato & Frozen Desserts / Sorbets · N 30 · pg 75 · scoops
+tag Desserts / -
+## SORBET
+Water | 1150
+Sugar | 450
+Dextrose | 100
+Locust bean gum stabiliser | 5
+Lemon juice | 600
+Lemon zest | 15
+Mint leaves | 20
+Yield | 2320
+1. Mix sugar, dextrose and stabiliser; whisk into the water at 40 °C; bring to 85 °C; add the zest and mint; infuse 10 min; strain; cool.
+2. Add the lemon juice cold (keeps it fresh); target ≈ 28 °Brix; chill to 4 °C.
+3. Churn to −8 °C; harden; serve at −12 °C.
+4. To serve: 75 g per portion; also as an intermezzo (40 g).
+st Sorbet −18 °C 2 weeks.
+
+=== Sorbetto al Mango · Alphonso Mango
+at Gelato & Frozen Desserts / Sorbets · N 30 · pg 75 · scoops
+tag Desserts / -
+## SORBET
+Mango purée | 1300
+Water | 500
+Sugar | 330
+Dextrose | 80
+Lime juice | 40
+Locust bean gum stabiliser | 4
+Yield | 2250
+1. Make a syrup with water, sugars and stabiliser at 85 °C; cool.
+2. Blend with the purée and lime; target ≈ 27 °Brix.
+3. Churn to −8 °C; harden; serve at −12 °C.
+4. To serve: 75 g per portion.
+st Sorbet −18 °C 2 weeks.
+
+=== Sorbetto al Lampone · Raspberry
+at Gelato & Frozen Desserts / Sorbets · N 30 · pg 75 · scoops
+tag Desserts / -
+## SORBET
+Raspberry purée | 1200
+Water | 550
+Sugar | 380
+Dextrose | 80
+Lemon juice | 30
+Locust bean gum stabiliser | 4
+Yield | 2250
+1. Make the syrup at 85 °C with the stabiliser; cool; blend with the purée and lemon; pass to remove seeds.
+2. Churn to −8 °C; harden; serve at −12 °C.
+3. To serve: 75 g per portion.
+st Sorbet −18 °C 2 weeks.
+
+=== Sorbetto al Cocco · Coconut · Vegan
+at Gelato & Frozen Desserts / Sorbets · N 30 · pg 75 · scoops
+tag Desserts / -
+## SORBET
+Coconut milk | 1400
+Water | 350
+Sugar | 380
+Dextrose | 100
+Locust bean gum stabiliser | 5
+Lime juice | 20
+Yield | 2250
+1. Heat water, sugars and stabiliser to 85 °C; blend with the coconut milk; cool to 4 °C; add lime.
+2. Churn to −8 °C; harden; serve at −12 °C.
+3. To serve: 75 g per portion with toasted coconut.
+st Sorbet −18 °C 2 weeks.
+
+=== Honey & Nougat Semifreddo · Slice
+at Gelato & Frozen Desserts / Frozen Desserts · N 20 · pg 90 · slices
+tag Desserts / -
+## SEMIFREDDO
+Egg yolks | 160
+Sugar | 120
+Honey | 80
+Water | 40
+Cream 35% | 700
+Nougat (torrone) | 250
+Vanilla pod | 1
+Yield | 1350
+1. Make a pâte à bombe with the yolks and a honey-sugar syrup at 118 °C; whisk until cold.
+2. Whip the cream with vanilla to soft peaks; fold into the pâte à bombe with the chopped nougat.
+3. Fill two lined 1 kg loaf tins; freeze at −18 °C 12 h.
+4. To serve: 1 slice (90 g), temper 5 min, with warm chocolate sauce or berries.
+st −18 °C 2 weeks, wrapped.
+
+=== Coffee Granita & Panna · Sicilian Breakfast Style
+at Gelato & Frozen Desserts / Frozen Desserts · N 20 · pg 150 · glasses
+tag Desserts / -
+## GRANITA
+Espresso | 1200
+Water | 800
+Sugar | 400
+Yield | 2400
+1. Dissolve the sugar in the hot espresso and water; cool.
+2. Freeze in a shallow tray; scrape every 30 min for 3–4 h to fine crystals (or churn slowly in a granita machine).
+## PANNA
+Cream 35% | 600
+Icing sugar | 40
+Yield | 640
+1. Whip the cream softly with icing sugar.
+2. To serve: 120 g granita in a chilled glass, 30 g panna on top; brioche on the side optional.
+st Granita −18 °C 1 week; re-scrape before service. Cream 0–4 °C 24 h.
+
+=== Ice Cream Sandwich · Chocolate Cookie · Vanilla Gelato
+at Gelato & Frozen Desserts / Frozen Desserts · N 20 · pg 110 · pieces
+tag Desserts / -
+## COOKIES
+Butter | 200
+Dark brown sugar | 200
+Eggs | 100
+Plain flour | 280
+Cocoa powder | 60
+Bicarbonate of soda | 5
+Salt | 3
+Yield | 820
+1. Cream butter and sugar; add eggs; fold in sifted dry ingredients.
+2. Roll 5 mm between paper; chill; cut 40 rounds Ø 8 cm; bake at 170 °C 9 min (soft); cool.
+## FILLING
+Gelato base, fior di latte | 1400
+Yield | 1400
+1. Churn; spread 3 cm in a frame; freeze; cut 20 rounds Ø 8 cm.
+2. Sandwich between two cookies; wrap; freeze at −18 °C 2 h.
+3. To serve: 1 sandwich (≈ 110 g), temper 3 min.
+st Wrapped −18 °C 2 weeks.
+
+=== Affogato al Caffè · Fior di Latte · Amaretti
+at Gelato & Frozen Desserts / Frozen Desserts · N 20 · pg 120 · glasses
+tag Desserts / -
+## AFFOGATO
+Gelato base, fior di latte | 1600
+Espresso | 600
+Amaretti biscuits | 200
+Yield | 2400
+1. Pre-chill the glasses at −18 °C.
+2. Pull a fresh double espresso (30 g) per guest at service.
+3. To serve: 80 g gelato (2 scoops) in the glass, 30 g espresso poured at the table, 1 crushed amaretto (10 g).
+st Gelato −18 °C 2 weeks. Espresso: pull to order.
+
+=== Frozen Yoghurt · Greek Yoghurt · Honey · Low-Fat
+at Gelato & Frozen Desserts / Frozen Desserts · N 30 · pg 80 · scoops
+tag Desserts / -
+## MIX
+Greek yoghurt, low-fat | 1500
+Milk 3% | 300
+Sugar | 250
+Dextrose | 80
+Honey | 80
+Skimmed milk powder | 60
+Locust bean gum stabiliser | 5
+Lemon juice | 20
+Yield | 2300
+1. Heat the milk to 85 °C with sugars, powder and stabiliser; cool to 4 °C within 90 min.
+2. Whisk in the yoghurt, honey and lemon (live cultures stay alive: do not heat the yoghurt).
+3. Churn to −7 °C; harden; serve at −12 °C.
+4. To serve: 80 g per portion with fruit or granola.
+st Mix 0–4 °C 48 h. Frozen yoghurt −18 °C 2 weeks.
