@@ -1,0 +1,334 @@
+#! Method rewrite batch 22c · 04.12.2026 · Bases: seed milk, confits, seasonings, sous-vide pear, sweet filling, stocks, clarified butter, court-bouillon, steamed rice, shallot and tomato prep, salt-free blend, glazes, aspic, consommés, salmon breakdown, fish cure and porcini powder.
+
+@@ d74a4c9e
+## MELON SEED MILK
+1. Wash the seeds thoroughly to remove all melon flesh.
+2. Soak in cold water at 0–4 °C for 4–8 h.
+3. Drain and rinse well; discard the soaking water.
+4. Blend with 700 g cold water and the salt at high speed 2–3 min until smooth.
+5. Strain through muslin, pressing well.
+6. Chill at once to 0–4 °C; bottle; label: none of the 14 declared allergens; name, date and use-by.
+7. To serve: 100 g per portion in a chilled glass at 4–6 °C; shake before pouring.
+st 0–4 °C 48 h; −18 °C 1 month (shake after thawing).
+
+@@ 37378d9f
+## ORANGE CONFIT
+1. Wash the oranges; slice 3 mm, peel on; remove seeds.
+2. Blanch the slices in 1 L boiling water 2 min; drain. Repeat 3 times.
+3. Bring the sugar and syrup water to the boil.
+4. Add the oranges; cook at 90 °C about 2 h until the peel is translucent and glossy.
+5. Cool in the syrup; chill to ≤ 4 °C; label: none of the 14 declared allergens; name, date and use-by.
+6. To serve: 30 g per portion (2–3 slices) on desserts, duck or cheese, with 5 g syrup.
+st In syrup: 0–4 °C 14 days; −18 °C 6 months.
+
+@@ 3e9fc6bc
+## SALMON CONFIT
+1. Use salmon frozen at −20 °C for at least 24 h (parasite control), thawed at 0–4 °C.
+2. Portion 140 g; salt lightly 20 min before cooking at 0–4 °C.
+3. Heat the oil with the thyme to 52 °C (water bath or combi steam 52 °C).
+4. Submerge the salmon; cook 25 min to a core of 50 °C (record); 63 °C for vulnerable guests.
+5. Serve at once; for later use blast chill below 10 °C within 90 min.
+6. Label: 4 Fish; name, date and use-by.
+7. To serve: 140 g per portion, lifted from the oil and drained, on a warm plate with flaky salt.
+st 0–4 °C 24 h, covered in oil. Not suitable for freezing.
+
+@@ cfb41fed
+## SEASONING
+1. Weigh all the dry ingredients into a dry bowl.
+2. Grind finely in a dry blender or spice grinder until even.
+3. Pass through a sieve; store airtight.
+4. Label: 7 Milk (sour cream and butter powder, check label); name and date.
+5. Use 10 g per 100 g chips or potatoes, or 20 g with 100 g sour cream for a dip.
+6. Check each batch for colour and aroma against the last one; discard if damp, clumped or musty.
+7. To serve: 10 g per portion, tossed through hot chips within 30 s of frying.
+st Airtight, dry and dark at 15–20 °C 3 months.
+
+@@ f87105c6
+## PEAR
+1. Peel and halve the pears; remove the core; brush with lemon juice.
+2. Vacuum-pack 2 halves per bag with the honey, butter and spices.
+3. Cook in a combi oven on steam at 85 °C (or a water bath at 85 °C) 60–90 min until tender.
+4. Serve warm, or chill in iced water below 10 °C within 90 min.
+5. Label: 7 Milk; name, date and use-by.
+6. To serve: 140 g per portion (2 halves) warmed in the bag to 60 °C, with 10 g of the cooking syrup.
+st Sealed: 0–4 °C 5 days; −18 °C 1 month.
+
+@@ 30b4eef9
+## FILLING
+1. Chill the cream to 2–4 °C; whip to soft peaks.
+2. Beat the cream cheese, icing sugar and vanilla until smooth.
+3. Fold the whipped cream into the cheese mixture in two goes.
+4. Chill at 0–4 °C 20–30 min before use; fill a piping bag.
+## SERVICE
+1. Label: 7 Milk; name, date and use-by.
+2. Keep the piping bag at 0–4 °C between services; discard any filling left out over 2 h.
+3. To serve: 45 g per waffle (Belgian or bubble waffles, pancakes), piped just before service.
+st 0–4 °C 48 h. Do not freeze.
+
+@@ 57521376
+## STOCK
+1. Roast the bones at 200 °C convection about 40 min until golden brown.
+2. Add the vegetables and tomato paste; roast 15 min more.
+3. Transfer to a stockpot; cover with cold water; deglaze the tray into the pot.
+4. Bring to the boil; skim; add the spices.
+5. Simmer gently (90–95 °C) 6–8 h, skimming.
+6. Strain; chill below 10 °C within 90 min (record); remove the fat.
+7. Label: 9 Celery; name, date and use-by.
+8. To serve: 100 g per portion as a base for sauces, soups and braises; bring to the boil before use.
+st 0–4 °C 72 h; −18 °C 3 months.
+
+@@ 6766526e
+## STOCK
+1. Rinse the bones; cover with cold water.
+2. Bring to the boil and skim well.
+3. Add the chopped vegetables and spices.
+4. Simmer gently (90–95 °C) 3–4 h without boiling.
+5. Strain through a fine chinois or muslin; add the salt.
+6. Chill below 10 °C within 90 min in an ice bath or blast chiller (record); remove the fat.
+7. Label: 9 Celery; name, date and use-by.
+8. To serve: 100 g per portion as a base for soups, risotto and sauces; bring to the boil before use.
+st 0–4 °C 72 h; −18 °C 3 months.
+
+@@ 8718d570
+## CLARIFIED BUTTER
+1. Melt unsalted butter in a heavy pan on very low heat (or a 90 °C oven, 1 h); do not stir.
+2. Skim the white foam from the surface.
+3. Ladle the clear yellow fat off the milk solids and water; strain through muslin.
+4. For ghee or beurre noisette: cook on to hazelnut brown at 120–130 °C, then strain.
+5. Pour into a clean lidded tub; label: 7 Milk; name, date and use-by.
+6. To serve: 100 g per batch for searing, roux or hollandaise (smoke point ≈ 230 °C).
+st 0–4 °C 3 months; room temp. 2 weeks. Smoke point ≈ 230 °C.
+
+@@ 66c36865
+## COURT-BOUILLON
+1. Slice the carrots, onion and celery thinly (quick infusion); slice the lemon.
+2. Combine everything except the peppercorns; bring to the boil; simmer 20 min.
+3. Add the crushed peppercorns for the last 8 min (avoids bitterness); strain.
+4. Use at 80–85 °C (barely trembling) for fish, shellfish and salmon; start whole fish in cold liquor.
+5. Cook fish to core ≥ 63 °C (record); cool unused liquor below 10 °C within 90 min.
+6. Label: 9 Celery · 12 Sulphites (white wine); name, date and use-by.
+7. To serve: 1 L per batch of fish; reuse once the same day for the same product only.
+st 0–4 °C 72 h; can be reused once the same day for the same product only.
+
+@@ 29200be5
+## STEAMED RICE
+1. Rinse the rice in cold running water until the water runs clear.
+2. Spread in a GN 1/1; add the water, salt and butter.
+3. Cover tightly with a lid or foil; cook at 100 °C, 100 % steam, 25–30 min.
+4. Rest covered 5–10 min; fluff with a fork.
+5. Hold at ≥ 63 °C max 2 h, or blast chill below 10 °C within 90 min; reheat once to ≥ 75 °C.
+6. Label: 7 Milk (butter); name, date and use-by.
+7. To serve: 150 g per portion, fluffed, in a warm bowl or moulded on the plate.
+st 0–4 °C 24 h. Hold at ≥ 63 °C, max 2 h. For later use blast-chill to below 10 °C within 90 min; reheat once to ≥ 75 °C.
+
+@@ fe00bf0d
+## STOCK
+1. Wash the vegetables; cut coarsely; crush the garlic.
+2. Colour lightly in a dry pan until just caramelised.
+3. Transfer to a pot with the spices and water.
+4. Simmer gently 1–1.5 h (no longer: it turns bitter and cloudy).
+5. Strain; chill below 10 °C within 90 min (record).
+6. Label: 9 Celery; name, date and use-by.
+7. To serve: 100 g per portion as a base for soups, risotto and vegetable sauces; bring to the boil before use.
+st 0–4 °C 72 h; −18 °C 3 months.
+
+@@ 56553adc
+## SHALLOTS
+1. Slice the shallots into even 2 mm rings on a mandoline (uneven slices burn).
+2. Start in cold oil; heat over a medium flame, stirring, 12–15 min.
+3. Lift out as soon as they turn light gold (they darken while draining).
+4. Drain on paper; salt; cool completely; store airtight with silica.
+5. Strain the oil; keep as shallot oil (0–4 °C 2 weeks) for dressings.
+6. Label: none of the 14 EU allergens; name and date.
+7. To serve: 5 g per portion on soups, salads, rice, noodles or curries, added at the last moment.
+st Airtight with silica sachet at room temperature 5 days.
+
+@@ a534fdbf
+## MATIGNON
+1. Cut the onion, carrot, celery and bacon into 3 mm paysanne.
+2. Sweat the bacon in the butter 3 min.
+3. Add the vegetables, thyme and bay; cover; sweat on low heat 15 min until soft, no colour.
+4. Deglaze with the wine; reduce dry.
+5. Cool on a tray below 10 °C within 90 min (record).
+6. Label: 7 Milk · 9 Celery · 12 Sulphites (white wine); name, date and use-by.
+7. To serve: 30 g per portion as a bed under poêléed poultry, braised sweetbreads or fish (meatless version: omit the bacon).
+st 0–4 °C 72 h; −18 °C 1 month.
+
+@@ 8c52636b
+## CONFIT
+1. Peel the shallots; slice 2 mm.
+2. Cook in the butter with the thyme, sugar and salt on very low heat, lid on, 40 min, stirring every 10 min.
+3. Stop when soft and lightly golden.
+4. Add the vinegar; cook uncovered 5 min until jammy.
+5. Cool below 10 °C within 90 min (record).
+6. Label: 7 Milk · 12 Sulphites (sherry vinegar); name, date and use-by.
+7. To serve: 20 g per portion, warmed, under steaks, on tarts, in sauces or with liver.
+st 0–4 °C 7 days; −18 °C 2 months.
+
+@@ 18042125
+## CONCASSÉ
+1. Core the tomatoes; score a cross on the base.
+2. Blanch in boiling water 10–15 s (riper fruit less); refresh in iced water 1 min.
+3. Peel; quarter; remove the seeds and inner membranes (keep for stock or tomato water).
+4. Cut the petals into 5 mm dice (3 mm for fine garnish).
+5. Store on kitchen paper in a lidded container at 0–4 °C; label: none of the 14 EU allergens.
+6. Season lightly just before use, not ahead (salt draws water).
+7. To serve: 30 g per portion in sauce vierge, salsas, garnishes or pasta.
+st 0–4 °C 24 h on kitchen paper in a lidded container. Yield ≈ 60 % of whole tomato.
+
+@@ f89068bf
+## BLEND
+1. Dry the citrus peel at 60 °C for 3 h until it snaps.
+2. Grind with all the other ingredients; sieve; regrind the coarse part.
+3. Store airtight and dark; label 'SALT-FREE': none of the 14 declared allergens; name and date.
+4. Keep a dedicated shaker at the pass for low-sodium orders; never refill from a salted blend.
+5. Check each batch for colour and aroma against the last one; discard if damp, clumped or musty.
+6. To serve: 2 g per plate at the pass in place of salt.
+st Airtight, dark, ambient 3 months.
+
+@@ c29f1675
+## FISH GLAZE
+1. Use fresh, clear fumet from flatfish bones (gelatinous); add the wine.
+2. Reduce briskly, skimming, moving to smaller pans as it reduces.
+3. Strain twice; stop at a syrupy, sticky consistency (about 1/12 of the volume).
+4. Pour into ice-cube trays; cool below 10 °C within 90 min.
+5. Label: 4 Fish · 9 Celery · 12 Sulphites (white wine); name, date and use-by.
+6. To serve: 20 g per batch of sauce, added to beurre blanc, fish velouté or pan sauces for depth.
+st Ice-cube trays; 0–4 °C 1 week, frozen 3 months.
+
+@@ abd6847e
+## GLAZE
+1. Use double-strength, fat-free brown chicken stock.
+2. Reduce in a wide pan at a steady simmer, moving to smaller pans as it reduces; skim constantly.
+3. Strain twice during the reduction.
+4. Stop when it coats a spoon thickly and sets firm when chilled (about 1/10).
+5. Set in ice-cube trays; cool below 10 °C within 90 min; label: 9 Celery; name, date and use-by.
+6. To serve: 20 g per portion whisked into sauces or brushed on roast poultry to lacquer.
+st Set in ice-cube trays; 0–4 °C 3 weeks, frozen 6 months.
+
+@@ ca61cdc4
+## ASPIC
+1. Use clarified (consommé-clear) stock; warm to 60 °C.
+2. Soak the gelatine in cold water; squeeze; dissolve in the stock (3 % for pâté en croûte, 2 % for coating, 5 % for cubes).
+3. Add the port and Madeira; season.
+4. Test-set a spoonful on a cold plate; adjust the gelatine.
+5. Cool to 25 °C (syrupy) before pouring or glazing.
+6. Label: 9 Celery · 12 Sulphites (port, Madeira); animal gelatine; name, date and use-by.
+7. To serve: 100 g per terrine or pâté portion batch, poured or brushed at 25 °C; set at 0–4 °C.
+st 0–4 °C 1 week; re-melt gently to 30 °C.
+
+@@ a9b5c9ff
+## CLARIFICATION
+1. Use cold fond de crustacés (or fish stock with shells); whisk in the whites, chopped fennel and tomato.
+2. Bring slowly to 85 °C, stirring until the raft forms; then stop stirring; clarify 40 min.
+3. Strain through muslin; infuse the saffron 10 min; season.
+## GARNISH
+1. Poach the tails in 30–50 ml consommé at 70 °C for 2 min to core ≥ 63 °C (record).
+2. Shave the fennel thin; pick the dill.
+3. Label: 2 Crustaceans · 3 Eggs · 4 Fish · 9 Celery.
+4. To serve: 240 g per portion: 1 sliced tail, fennel ribbons and dill in a warm bowl; pour 200 ml consommé at ≥ 75 °C at the table.
+st 0–4 °C 72 h. Cool from 60 °C to < 10 °C within 90 min (ice bath / blast chiller) in ≤ 5 L containers; freeze −18 °C 3 months. Label name, date, batch.
+
+@@ dc40fbad
+## CONSOMMÉ
+1. Bruise the lemongrass, galangal and lime leaves; mix with the mince and whites.
+2. Whisk into the cold stock; bring slowly to 85 °C, stirring until the raft forms.
+3. Clarify at 85 °C for 60 min without stirring.
+4. Strain through muslin; season with fish sauce and lime off the heat.
+## GARNISH
+1. Poach the prawns in consommé 2 min to core ≥ 63 °C (record); slice the chilli thinly.
+2. Label: 2 Crustaceans · 3 Eggs · 4 Fish · 9 Celery.
+3. To serve: 225 g per portion: 2 prawns, chilli and coriander in a warm bowl; 200 ml consommé at ≥ 75 °C.
+st 0–4 °C 72 h. Cool from 60 °C to < 10 °C within 90 min (ice bath / blast chiller) in ≤ 5 L containers; freeze −18 °C 3 months. Label name, date, batch.
+
+@@ 06d9bb43
+## MUSHROOM STOCK
+1. Soak the dried mushrooms in warm stock 30 min.
+2. Add the sliced fresh mushrooms; simmer 30 min; strain.
+3. Chill below 10 °C (cold stock is needed for clarifying).
+## CLARIFY & SERVE
+1. Blend the whites with the raw mushrooms and leek; whisk into the cold stock.
+2. Bring slowly to 70 °C until the raft sets; simmer at 85 °C 45 min without stirring.
+3. Strain through muslin; season with soy and Madeira.
+4. Label: 1 Gluten · 3 Eggs · 6 Soybeans · 12 Sulphites (Madeira).
+5. To serve: 240 g per portion: 220 ml consommé at ≥ 75 °C poured over raw enoki and chive tips in a warm bowl.
+st 0–4 °C 72 h. Cool from 60 °C to < 10 °C within 90 min (ice bath / blast chiller) in ≤ 5 L containers; freeze −18 °C 3 months. Label name, date, batch.
+
+@@ 7d638ba1
+## BROWN VEGETABLE STOCK
+1. Cut the vegetables 3 cm; toss with the mushroom trimmings in oil.
+2. Roast at 220 °C for 40 min until deeply caramelised; add the tomato paste for the last 10 min.
+3. Deglaze the tray with the wine; transfer to a pot with the water, porcini, soy and herbs.
+4. Simmer 60 min; strain, pressing lightly.
+5. Reduce by half for a vegan jus base.
+6. Cool below 10 °C within 90 min (record); label: 1 Gluten · 6 Soybeans · 9 Celery · 12 Sulphites (red wine).
+7. To serve: 100 g per portion as a base for vegan sauces and braises; bring to the boil before use.
+st 0–4 °C 72 h. Cool from 60 °C to < 10 °C within 90 min (ice bath / blast chiller) in ≤ 5 L containers; freeze −18 °C 3 months. Label name, date, batch.
+
+@@ e6c186bb
+## SHELLFISH STOCK
+1. Remove the sand sacs and gills; roast the shells in oil in a wide pan (or at 220 °C 20 min) until red and fragrant.
+2. Add the vegetables; colour lightly; add the tomato paste; cook 3 min.
+3. Flame with the cognac (lid ready, extractor on); deglaze with the wine.
+4. Cover with cold water; simmer 40 min (no longer: bitter).
+5. Crush the shells; infuse the tarragon 5 min; strain twice.
+6. Cool below 10 °C within 90 min (record); label: 2 Crustaceans · 12 Sulphites (white wine).
+7. To serve: 100 g per portion as a base for bisque, sauces and consommé; bring to the boil before use.
+st 0–4 °C 72 h. Cool from 60 °C to < 10 °C within 90 min (ice bath / blast chiller) in ≤ 5 L containers; freeze −18 °C 3 months. Label name, date, batch.
+
+@@ 157773a0
+## STOCK
+1. Blanch the bones and feet 3 min; rinse.
+2. Check the pressure-cooker valve and gasket.
+3. Load with the vegetables and cold water (max ⅔ full); lock; bring to full pressure (1 bar) on medium heat; cook 90 min.
+4. Depressurise naturally (20 min; clearer stock).
+5. Strain through muslin; cool below 10 °C within 90 min (record); lift the fat.
+6. Label: 9 Celery; name, date and use-by.
+7. To serve: 100 g per portion as a base for soups, sauces and risotto; bring to the boil before use.
+st 0–4 °C 72 h. Cool from 60 °C to < 10 °C within 90 min (ice bath / blast chiller) in ≤ 5 L containers; freeze −18 °C 3 months. Label name, date, batch.
+
+@@ b16bd71d
+## STOCK
+1. Soak the dried scallops in cold water 1 h.
+2. Blanch the chicken, pork and ham 5 min; rinse well.
+3. Cover with cold water; add the scallops with their water, ginger and spring onion; bring just to a simmer.
+4. Simmer at a bare tremble 5 h, never boiling (clarity); skim.
+5. Add the wine for the last 10 min; strain through muslin.
+6. Cool below 10 °C within 90 min (record); label: 1 Gluten · 12 Sulphites (Shaoxing wine) · 14 Molluscs (dried scallops).
+7. To serve: 100 g per portion as a base for banquet soups and braises; bring to the boil before use.
+st 0–4 °C 72 h. Cool from 60 °C to < 10 °C within 90 min (ice bath / blast chiller) in ≤ 5 L containers; freeze −18 °C 3 months. Label name, date, batch.
+
+@@ 372e5a7f
+## BREAKDOWN
+1. Use sashimi-grade salmon from an approved supplier, parasite-frozen (−20 °C ≥ 24 h) unless certified parasite-free farmed salmon; keep at 0–2 °C.
+2. Sanitise the board and knife; work fast, one side at a time.
+3. Remove the skin in one piece (keep for crackling), the bloodline and grey fat.
+4. Cut the loin into 3 saku blocks 3 × 6 cm (≈ 900 g) for nigiri and sashimi.
+5. Keep the belly (≈ 250 g) for aburi and harasu; tail and trim (≈ 200 g) for spicy salmon, maki and tartare.
+6. Loss (skin, bloodline, pin-bone strip) ≈ 25 %; weigh and record each side.
+7. Wrap the saku in paper and film; label: 4 Fish; name, date and use-by.
+8. To serve: 135 g usable fish per portion yield; slice to order at 0–2 °C.
+st Saku wrapped in paper + film 0–2 °C 24 h.
+
+@@ 0a0ce4fa
+## CURE
+1. Toast the coriander seeds 1 min; cool.
+2. Blitz the salt, sugar, zests, dill and coriander briefly; keep dry and covered.
+3. Freeze the raw fish at −20 °C for 24 h for parasite control before curing; thaw at 0–4 °C.
+4. Use 50 g cure per 1 kg skin-on fillet: 1 h 30 min for sea bass, 2 h for halibut, 6 h for trout or salmon, at 0–4 °C.
+5. Rinse; pat dry; slice thinly.
+6. Label: none of the 14 EU allergens (cured fish: 4 Fish); name, date and use-by.
+7. To serve: 50 g cure per 1 kg fish; cured fish sliced to order at 0–4 °C.
+st Dry cure in a sealed tub 0–4 °C 7 days. Cured fish 0–4 °C 72 h.
+
+@@ b12a9329
+## PORCINI POWDER
+1. Buy dried porcini only from an approved supplier with species ID on the delivery note.
+2. Dry further at 60 °C for 1 h until they snap.
+3. Grind in a spice grinder in short bursts; sieve; regrind the coarse part.
+4. Keep 30 g for the salt; pack the rest airtight; label.
+## PORCINI SALT
+1. Rub the flakes, 30 g porcini powder and dried thyme together lightly; do not crush the flakes fully.
+2. Label: none of the 14 declared allergens; name and date.
+3. To serve: 5 g powder per 1 kg risotto or 250 g butter; 2 g porcini salt per steak at the pass.
+st Airtight, dark and dry, 6 months.

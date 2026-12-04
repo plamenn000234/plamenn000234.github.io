@@ -1,0 +1,336 @@
+#! Method rewrite batch 22a · 04.12.2026 · Bases: poultry marinade, grab-and-go sandwich, spice blends, fine-dining components, dashi, kimchi fried rice, batters, binders, flatbread, bundles, rubs, brines, cures, compound butters and chilli oil.
+
+@@ 1d15b1e8
+## MARINADE
+1. Crush the garlic.
+2. Mix all the ingredients to a smooth paste.
+3. Coat the turkey evenly; cover; marinate at 2–4 °C for 4–18 h on the bottom shelf.
+4. Scrape off excess marinade before cooking; discard used marinade.
+5. Label: 7 Milk (yoghurt); name, date and use-by.
+6. Marinate in a covered container on the bottom shelf, below ready-to-eat food; use separate boards and gloves for raw poultry.
+7. Wash and sanitise the container and utensils at once after use.
+8. To serve: batch ≈ 281 g coats about 2.5 kg turkey; cook to core ≥ 75 °C (record).
+st Marinade: 0–4 °C 48 h. Meat in marinade: 0–4 °C within the stated time. Discard used marinade. Not suitable for freezing.
+
+@@ c37cc883
+## SANDWICH
+1. Work in a room at ≤ 12 °C with chilled fillings (≤ 5 °C) and gloves.
+2. Squeeze the sauerkraut very dry; slice the gherkins 3 mm; pat dry.
+3. Mix the mayonnaise and wholegrain mustard.
+4. Spread the mustard mayo thinly on both slices (12 g per sandwich).
+5. Layer 80 g folded pastrami, 30 g Emmental, 20 g sauerkraut and 20 g gherkins; close.
+6. Halve diagonally; wedge-pack; label: 1 Gluten · 3 Eggs · 7 Milk · 10 Mustard; use-by D+1.
+7. Chill to 0–4 °C at once.
+8. To serve: 1 sandwich (230 g) per pack, cut in half, wrapped and labelled; display at 0–4 °C, use within 24 h.
+st Assemble in a ≤ 12 °C room from chilled fillings; wedge-pack; label. 0–4 °C, use by D+1.
+
+@@ 85b73f29
+## BAHARAT · 150 G
+1. Toast the whole spices (allspice, pepper, cloves, coriander, cardamom) in a dry pan 2 min until fragrant.
+2. Cool on a tray.
+3. Grind fine; sieve; regrind the coarse remainder.
+4. Mix with the ground cinnamon, grated nutmeg and ginger.
+5. Store airtight, dark; label: none of the 14 declared allergens; name and date.
+6. Check each batch for colour and aroma against the last one; discard if damp, clumped or musty.
+7. To serve: 3 g per portion, rubbed on meat or stirred into rice and stews; 50 portions per batch.
+st Airtight, dark, 3 months.
+
+@@ 58461aa0
+## DUKKAH · 300 G
+1. Roast the hazelnuts at 160 °C 10 min; rub off the skins; cool.
+2. Toast the sesame in a dry pan 2–3 min until golden; tip out.
+3. Toast the coriander, cumin, fennel and pepper 1–2 min until fragrant; cool.
+4. Pulse the nuts and spices to a coarse crumb (not a paste); mix with the sesame and salt.
+5. Store airtight; label: 8 Nuts (hazelnuts) · 11 Sesame; name and date.
+6. To serve: 10 g per portion beside bread and olive oil, or scattered over salads and labneh.
+st Airtight, 6 weeks.
+
+@@ e27d5a73
+## RAS EL HANOUT · 145 G
+1. Toast the cumin, coriander, cardamom, allspice, cloves and peppercorns in a dry pan 2 min until fragrant.
+2. Cool on a tray.
+3. Grind to a fine powder; sieve.
+4. Mix with the ginger, turmeric, cinnamon, paprika, nutmeg and cayenne.
+5. Store airtight and dark; label: none of the 14 declared allergens; name and date.
+6. Check each batch for colour and aroma against the last one; discard if damp, clumped or musty.
+7. To serve: 3 g per portion in tagines, rubs and couscous; 48 portions per batch.
+st Airtight, dark, 3 months.
+
+@@ 969e9676
+## POWDER
+1. Brown the butter to 150–160 °C until amber and nutty; strain; cool to 30 °C, still liquid.
+2. Toast the milk powder at 150 °C for 6 min until golden; cool.
+3. Whisk the liquid brown butter into the maltodextrin and milk powder with the salt until a fine powder forms.
+4. Pass through a sieve; store airtight with silica.
+5. Label: 7 Milk; name and date.
+6. To serve: 5 g per portion spooned at the last moment (it melts on the tongue and on warm food).
+st Airtight with silica, room temperature 2 weeks.
+
+@@ 2cac6baf
+## CONFIT YOLKS
+1. Separate the yolks carefully; keep each whole in an oiled mould; cover with oil.
+2. Cook in a 63 °C water bath for 45 min.
+3. Hold at 55 °C max 1 h; pasteurised yolks for vulnerable guests.
+## CURED YOLKS
+1. Mix the salt and sugar; make hollows; lay in the yolks; cover completely.
+2. Cure 5 days at 0–4 °C; rinse; pat dry.
+3. Dry at 50 °C for 3 h; grate like cheese.
+4. Label: 3 Eggs; name, date and use-by.
+5. To serve: 1 confit yolk (20 g) per plate, placed at the pass, or 1 g grated cured yolk.
+st Confit yolks cook to order. Cured yolks 0–4 °C 1 month airtight.
+
+@@ 663faed5
+## FLUID GEL
+1. Weigh the liquid; use 1 % agar (0.8 % for soft, 1.2 % for acidic liquids).
+2. Whisk the agar and sugar into the cold juice.
+3. Boil 1 min, whisking; pour into a tray; set at 0–4 °C for 1 h.
+4. Blend to a smooth fluid gel; pass; vacuum or rest to remove bubbles.
+5. Fill squeeze bottles; label: none of the 14 declared allergens; name, date and use-by.
+6. Check the texture before service: glossy, smooth and holding its shape; blend again if it weeps.
+7. To serve: 10 g per portion in dots and swipes, at 4–8 °C.
+st 0–4 °C 5 days; re-blend if it weeps.
+
+@@ 0e2a888c
+## DASHI
+1. Wipe the kombu; soak in the cold water 1 h.
+2. Heat to 60 °C and hold 45 min; remove the kombu.
+3. Raise to 85 °C; add the bonito; turn off the heat; steep 3 min.
+4. Strain gently through muslin without pressing.
+5. Cool below 10 °C within 90 min if not used at once; label: 4 Fish (bonito); name, date and use-by.
+6. Taste for a clean, smoky-sea flavour; it should not be bitter or slimy (sign of boiled kombu or pressed flakes).
+7. To serve: 100 g per portion as a soup base or in sauces; bring to ≥ 75 °C before service.
+st 0–4 °C 72 h; −18 °C 1 month.
+
+@@ 3ad26a6a
+## GLASS
+1. Melt the isomalt to 170 °C in a clean pan; cool to 150 °C.
+2. Pour thinly onto a silicone mat.
+3. Press the flowers or herbs on top; cover with a second mat; roll thin.
+4. Cool; snap into shards; store airtight with silica.
+5. Label: none of the 14 declared allergens; name and date.
+6. Work on a clean dry surface away from steam; humidity makes the glass sticky.
+7. To serve: 5 g shard per portion set upright at the pass, just before the plate leaves.
+st Airtight with silica, dry room ≤ 50 % RH, 1 week.
+
+@@ c3857304
+## ICHIBAN DASHI · 2 L
+1. Wipe the kombu; soak in the cold water 30 min (or overnight at 0–4 °C).
+2. Heat slowly to 60 °C; hold 30–40 min; remove the kombu before boiling.
+3. Bring to 85 °C; add the katsuobushi; turn off; steep 2 min until the flakes sink.
+4. Strain through muslin without pressing.
+5. Cool below 10 °C within 90 min; label: 4 Fish (katsuobushi); name, date and use-by.
+6. To serve: 200 ml per use as the base for miso soup, tsuyu, agedashi or chawanmushi; bring to ≥ 75 °C.
+st 0–4 °C 72 h; -18 °C 1 month.
+
+@@ 21bd7a7d
+## COOKED RICE
+1. Rinse the rice until the water runs clear; cook with the water 12 min covered; rest 10 min.
+2. Spread on trays; cool below 10 °C within 90 min; keep at 0–4 °C overnight.
+## FRIED RICE
+1. Dice the pork 1 cm; chop the kimchi; dice the onion.
+2. Fry the pork 3 min until core ≥ 75 °C (record); add the onion and kimchi; fry 4 min until caramelised.
+3. Add the gochujang, rice, soy and sugar; toss until piping hot, core ≥ 75 °C.
+4. Finish with the butter and sesame oil.
+5. Fry the eggs to order until the white is set.
+6. Label: 1 Gluten · 3 Eggs · 6 Soybeans · 7 Milk · 11 Sesame.
+7. To serve: 330 g per portion in a warm bowl with 1 fried egg, 1 g shredded nori, 5 g spring onion and 1 g sesame.
+st Cooked rice: 0–4 °C 24 h. Fry to order.
+
+@@ 74b10060
+## BATTER
+1. Sift the flour, starch, baking powder and salt.
+2. Whisk in the cold lager to a batter that coats a finger thickly (like double cream).
+3. Rest at 0–4 °C 30 min.
+4. Dry the fish well; dust in flour; dip; let the excess drip 3 s.
+5. Lower into oil at 180 °C, away from you; fry 5–7 min by thickness until golden and the fish is ≥ 63 °C core (record).
+6. Label: 1 Gluten (flour, lager); name, date and use-by.
+7. To serve: about 60 g batter per 180 g fillet; drain on paper and serve at once.
+st 0–4 °C 4 h max (it loses lift). Contains gluten.
+
+@@ 97a92620
+## EGG WASH
+1. Golden shine (puff pastry, brioche): 1 yolk : 1 egg with the salt (salt thins the proteins so it brushes evenly).
+2. Light gloss (bread, choux): whole egg with 20 % milk.
+3. Deep colour (pies, en croûte): yolks with 15 % milk; brush twice, 10 min apart at 0–4 °C.
+4. Whisk; pass through a fine sieve; keep covered at 0–4 °C.
+5. Label: 3 Eggs · 7 Milk; time made.
+6. To serve: about 5 g per portion, brushed thinly, never into cut edges (stops puff pastry rising).
+st 0–4 °C 24 h covered, labelled with time. Raw egg: keep chilled.
+
+@@ c7e3bacb
+## BATTER
+1. Whisk the flours, spices, soda and salt.
+2. Whisk in the water gradually to a thick batter that coats a spoon (like thick yoghurt).
+3. Rest 15 min.
+4. Coat sliced onion, spinach, cauliflower, paneer or fish.
+5. Fry at 175 °C for 3–4 min until deep golden and crisp (fish core ≥ 63 °C).
+6. Label: none of the 14 EU allergens; gluten-free only in dedicated oil.
+7. To serve: about 40 g batter per portion; drain on paper and serve hot.
+st 0–4 °C 24 h; whisk again before use. Gluten-free when fried in dedicated oil.
+
+@@ 5310cd8c
+## PANADE
+1. Remove the crusts; tear the bread into 2 cm pieces.
+2. Soak in the cold milk 10 min; squeeze lightly and mash to a smooth paste.
+3. Ratio: 100 g panade per 1 kg mince keeps meatballs and burgers tender.
+4. For fine farces cook the panade in a pan 3 min until it leaves the sides; cool below 10 °C within 90 min.
+5. Label: 1 Gluten · 7 Milk; name, date and use-by.
+6. To serve: 20 g per portion mixed into meatballs or terrine; cook to core ≥ 75 °C (record).
+st 0–4 °C 24 h.
+
+@@ f6faeff6
+## BATTER
+1. Whisk the flour, salt, sugar, milk, oil and yolks to a smooth batter.
+2. Rest 1 h at 0–4 °C.
+3. Just before use, whisk the whites to soft peaks; fold in.
+4. Dip vegetables, fruit (apple rings, courgette flowers) or fish goujons.
+5. Fry at 175 °C for 2–3 min until puffed and golden (fish core ≥ 63 °C).
+6. Label: 1 Gluten · 3 Eggs · 7 Milk.
+7. Fry in small batches so the oil stays at 175 °C; skim debris between batches.
+8. To serve: about 40 g batter per portion; drain on paper and serve at once.
+st Base (step 1) 0–4 °C 24 h; fold whites in at service and use within 30 min.
+
+@@ f29d8e39
+## DOUGH · COOK
+1. Mix all except the butter 6 min to a soft dough.
+2. Prove 1 h at 26 °C until doubled.
+3. Divide into 85 g pieces; round; rest 10 min.
+4. Roll Ø 20 cm, 4 mm thick.
+5. Cook in a dry, very hot pan or griddle (250 °C) 60–90 s per side until puffed and charred in spots.
+6. Brush with melted butter (optional herbs or za'atar); stack under a cloth.
+7. Label: 1 Gluten · 7 Milk; name, date and use-by.
+8. To serve: 1 flatbread (80 g) per portion, warm, folded on the plate or in a basket.
+st Room temp. 24 h wrapped; freeze −18 °C 1 month; reheat on the griddle 20 s per side.
+
+@@ dc1ad249
+## BOUQUET GARNI
+1. Wash the leek greens; cut into 12 cm sheets.
+2. Lay the celery, thyme, bay and parsley stalks inside; fold; tie tightly with string, leaving a long tail.
+3. Make 2 bundles of 120 g: one per 10 L stock or 5 kg braise.
+## SACHET D'ÉPICES
+1. Crack the pepper; crush the garlic; tie everything in muslin.
+2. Label: 9 Celery (bouquet); name and date.
+3. To serve: 1 bouquet per 10 L stock and 1 sachet per 5 L, tied to the pan handle; remove before passing.
+st Bouquet garni 0–4 °C 72 h wrapped. Sachet without garlic: room temperature 1 month.
+
+@@ b8373683
+## BLEND
+1. Weigh all the spices and salt.
+2. Mix in a dry bowl; pass through a sieve.
+3. Store airtight; label: none of the 14 EU allergens; name and date.
+4. Use 15 g per 1 kg for blackened fish and chicken (dredge, sear in a very hot cast-iron pan); 10 g per 1 kg in gumbo and jambalaya.
+5. Check each batch for colour and aroma against the last one; discard if damp, clumped or musty.
+6. Use a clean dry spoon every time; keep the lid closed and away from steam.
+7. To serve: 4 g per portion; cook chicken to core ≥ 75 °C and fish to ≥ 63 °C (record).
+st Airtight, dark, room temperature 3 months.
+
+@@ b24992db
+## CURE
+1. Crush the garlic, juniper, pepper and bay; mix with the salt, thyme leaves and zest.
+2. Rub 10 g per duck leg (2 % of leg weight) over the flesh side; lay flesh side up in a tray.
+3. Cover; cure 12–18 h at 0–4 °C (longer = saltier).
+4. Rinse; pat dry.
+5. Confit at 90 °C in fat 8–10 h until the thigh bone twists free.
+6. Label: none of the 14 EU allergens; name, date and use-by.
+7. Keep the cure mix in a lidded, labelled tub; use a clean dry spoon each time.
+8. To serve: 10 g cure per leg.
+st Cure mix (without garlic) 0–4 °C 2 weeks.
+
+@@ c8a35995
+## BRINE
+1. Dissolve the salt and sugar in the cold water; chill to 0–4 °C.
+2. Submerge the fillets: thin (1 cm) 8 min, 2.5 cm salmon or cod portions 15–20 min.
+3. Lift out; rinse; pat dry.
+4. Rest skin side up on paper at 0–4 °C 30 min before cooking.
+5. Use 1 L brine per 1 kg fish; discard after use; label: none of the 14 EU allergens.
+6. To serve: about 160 g brine per 160 g fish portion; cook the fish to core ≥ 63 °C (record).
+st Brine 0–4 °C 72 h. Brine fish at 0–4 °C only.
+
+@@ 767774cd
+## RUB
+1. Weigh all the ingredients.
+2. Mix; break any sugar lumps through a sieve.
+3. Store airtight; label: 10 Mustard (mustard powder); name and date.
+4. Apply 25 g per 1 kg meat the night before; for ribs remove the membrane first.
+5. Smoke or roast low (110–120 °C) so the sugar does not burn.
+6. Check each batch for colour and aroma against the last one; discard if damp, clumped or musty.
+7. Use a clean dry spoon every time; keep the lid closed and away from steam.
+8. To serve: 10 g per portion; cook pork to core ≥ 75 °C for ribs and pulled cuts (record).
+st Airtight, dry, room temperature 3 months. Contains mustard.
+
+@@ afde6856
+## SEASONING
+1. Weigh all the ingredients.
+2. Mix in a bowl; pass through a coarse sieve so nothing clumps.
+3. Store in a labelled shaker and a sealed tub; label: none of the 14 EU allergens; name and date.
+4. Rule of thumb: 1 % of meat weight seasons grills and roasts (10 g per 1 kg).
+5. Check each batch for colour and aroma against the last one; discard if damp, clumped or musty.
+6. Use a clean dry spoon every time; keep the lid closed and away from steam.
+7. To serve: 5 g per portion on meat, fries or roast vegetables.
+st Airtight, dry, room temperature 3 months.
+
+@@ ccc4fa49
+## BRINE
+1. Boil 1 L of the water with the salt, sugar and crushed aromatics.
+2. Add 3 L ice-cold water; chill below 4 °C before use.
+3. Submerge the pork at 0–4 °C: chops 3 cm 6 h, loin 12–24 h, belly 24 h.
+4. Rinse; dry; rest 1 h at 0–4 °C before cooking.
+5. Use 1 L brine per 1 kg meat; discard after use; label: none of the 14 EU allergens.
+6. To serve: about 225 g brine per 225 g portion of pork; cook loin and chops to core 63–65 °C with a rest, belly to ≥ 75 °C (record).
+st Brine 0–4 °C 72 h. Brining meat 0–4 °C only.
+
+@@ 3a759329
+## BROWN BUTTER
+1. Dice the butter evenly; place in a heavy-based pan.
+2. Melt over medium heat; let the water boil off and the foam rise.
+3. Continue heating until the milk solids settle and brown.
+4. At 150–160 °C, when amber with a hazelnut aroma, take off the heat at once.
+5. Strain through muslin or a fine filter.
+6. Chill to ≤ 4 °C in a closed container; label: 7 Milk; name, date and use-by.
+7. To serve: 10 g per portion, warmed to liquid, spooned over fish, vegetables or pasta.
+st 0–4 °C 7 days, closed container; −18 °C 3 months.
+
+@@ 164e4843
+## BUTTER
+1. Soften the butter to 16–18 °C.
+2. Beat with the crumbled blue cheese until smooth.
+3. Roll into 4 cm logs in film; chill at 0–4 °C until firm.
+4. Label: 7 Milk; name, date and use-by.
+5. Wrap each log tightly to keep out fridge odours; slice with a hot dry knife.
+6. Keep a dated log in use at 0–4 °C on the pass; return it to the fridge after service.
+7. Taste the butter: balanced and salty; adjust with 2 g pepper per kg if flat.
+8. To serve: 20 g disc per portion on rested beef or roasted vegetables at the pass.
+st 0–4 °C 14 days; −18 °C 3 months.
+
+@@ ffdb7803
+## BUTTER
+1. Soften the butter to 16–18 °C.
+2. Beat with the shallot, mustard, anchovy paste and capers.
+3. Add the parsley, tarragon, lemon juice, salt and pepper; mix until even.
+4. Roll into 4 cm logs in film; chill at 0–4 °C until firm.
+5. Label: 4 Fish (anchovy) · 7 Milk · 10 Mustard; name, date and use-by.
+6. Wrap each log tightly to keep out fridge odours; slice with a hot dry knife.
+7. To serve: 20 g disc per portion on steaks and grills, melting on the rested meat.
+st 0–4 °C 7 days; −18 °C 3 months.
+
+@@ 0677cc6d
+## CHILI OIL
+1. Combine the chilli flakes and paprika with the cold oil in a small heavy saucepan.
+2. Heat to 70 °C and hold 30 min, stirring occasionally; do not let it fry.
+3. Take off the heat; cover; infuse 2 h at room temperature.
+4. Settle; decant the clear top layer; filter through a coffee filter.
+5. Bottle; label: none of the 14 declared allergens; name, date and use-by.
+6. To serve: 5 g per portion in drops or a drizzle at the pass.
+st 0–4 °C, protected from light, 3 weeks; −18 °C 3 months.
+
+@@ 8d30916f
+## COMPOUND BUTTER
+1. Temper the butter to 16–18 °C; all additions must have a dry surface.
+2. Mix at max. 20 °C until homogeneous.
+3. Roll into 3–4 cm logs; vacuum-pack; chill to 0–2 °C.
+4. Label: 7 Milk · 10 Mustard · 12 Sulphites (Dijon, check label); name, date and use-by.
+5. Wrap each log tightly to keep out fridge odours; slice with a hot dry knife.
+6. Keep a dated log in use at 0–4 °C on the pass; return it to the fridge after service.
+7. To serve: 18 g per portion on meat after cooking and resting.
+st Vacuum-packed: 0–2 °C 7 days; −18 °C 2 months.
+
