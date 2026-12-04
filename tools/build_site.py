@@ -221,7 +221,14 @@ SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
 (function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n;function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
 function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();
-(function(){var i=document.getElementById('cf');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();"""
+(function(){var i=document.getElementById('cf');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();
+(function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),idx=null,busy=0;
+function fold(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+'/';x[3]=j.c[x[3]];return[x,fold(x[0]+' '+x[1]+' '+x[3]+' '+x[5])]});busy=0;go()}).catch(function(){busy=0})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function go(){var q=fold(i.value.trim());if(q.length<2){out.hidden=true;grid.hidden=false;return}if(!idx){load();return}var w=q.split(/\\s+/),hit=[];for(var n=0;n<idx.length&&hit.length<300;n++){var h=idx[n][1],ok=true;for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0){ok=false;break}if(ok)hit.push(idx[n][0])}function sc(x){var t=fold(x[0]);return t.indexOf(q)==0?0:t.indexOf(q)>=0?1:t.indexOf(w[0])>=0?2:3}hit=hit.map(function(x,k){return[sc(x),k,x]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).slice(0,60).map(function(z){return z[2]});
+out.innerHTML=hit.length?hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join(''):'<li class="none">'+esc(i.dataset.none)+'</li>';out.hidden=false;grid.hidden=true}
+i.addEventListener('focus',load);i.addEventListener('input',go)})();"""
 
 
 L = {  # interface words of the site in its three languages; tech cards themselves are in English
@@ -583,6 +590,7 @@ def main():
                 stats.append((str(N), "portions") if N > 1 else (nlab(a, "en")[:12], "yield"))
                 OG.make(os.path.join(OUT, "og", rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_, stats, icons.get(folders[fi][0], "pot"))
             og = f"{BASE}/og/{rid}.jpg"
+            ld["image"] = [og]  # Google wants a picture at least 696 px wide: the 1200x630 card poster, not the small category icon
         page(url_of(rid, lang), title, desc, body, ld, lang, alts, og)
         urls.append(url_of(rid, lang))
         if rid in CARD_DATE: LASTMOD[url_of(rid, lang)] = CARD_DATE[rid]
@@ -629,12 +637,34 @@ def main():
             card = f'<a class="card coll" href="{cpath(fi, lang)}"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
             (cards if lang == "en" else cards_es).append(card)
     n_rec = len(recipe_url)
+    # search across every tech card on /recipes/ (and /es/recetas/): a small index loaded when the box gets focus
+    def q_index(lang):
+        # {"p": address prefix, "c": collection names, "r": [name, descriptor, slug-id, collection, kcal, first ingredients]}
+        cols, ci, rows_ = [], {}, []
+        pre = "/r/" if lang == "en" else "/es/r/"
+        for a in rows:
+            rid = a[0]
+            if rid not in recipe_url or (lang == "es" and rid not in ES): continue
+            base, _, desc = name_of(a, lang).partition(" · ")
+            ings = " ".join(x[0].split(",")[0].split("(")[0].strip() for c in details.get(rid, {}).get("c", [])[:1] for x in c[2][:3] if not re.match(r"^(cooked |total )?yield", x[0], re.I)) if lang == "en" else ""
+            cn = fname_of(a[2], lang)
+            if cn not in ci: ci[cn] = len(cols); cols.append(cn)
+            rows_.append([base, desc, url_of(rid, lang)[len(pre):].strip("/"), ci[cn], a[8] or 0, ings])
+        fn_ = "q.json" if lang == "en" else "q-es.json"
+        open(os.path.join(OUT, fn_), "w", encoding="utf-8").write(json.dumps({"p": pre, "c": cols, "r": rows_}, ensure_ascii=False, separators=(",", ":")))
+        return "/" + fn_
+    def q_box(lang):
+        src = q_index(lang)
+        ph, none = (("Search 6,945 tech cards: dish, product or cuisine", "Nothing found. Try a product or another spelling.") if lang == "en"
+                    else ("Buscar ficha: plato, producto o cocina", "Nada encontrado. Prueba un producto u otra grafía."))
+        ph = ph.replace("6,945", f"{n_rec:,}")
+        return f'<input id="rq" class="cf" type="search" placeholder="{e(ph)}" aria-label="{e(ph)}" data-src="{src}" data-none="{e(none)}" autocomplete="off"><ul id="rr" class="list grid" hidden></ul>'
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<div class="grid">{"".join(cards)}</div>',
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}{q_box("en")}<div class="grid" id="rg">{"".join(cards)}</div><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
-             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p><div class="grid">{"".join(cards_es)}</div>',
+             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p>{q_box("es")}<div class="grid" id="rg">{"".join(cards_es)}</div><script src="/s.js" defer></script>',
              None, "es", {"en": "/recipes/", "es": "/es/recetas/"})
         urls.append("/es/recetas/")
     missing = sorted({x[0] for rid in ES for c in details[rid]["c"] for x in c[2] if x[0] not in ING and not re.match(r"^(cooked |total )?yield", x[0], re.I)})
