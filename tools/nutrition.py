@@ -7,7 +7,22 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 04.12.2026 drinks pack ----
+    (r"^dried hibiscus|^rosehips, dried", 0, 0, 0, [], 2),
+    (r"^(?:rosemary|cinnamon) syrup", 0, 0, 65, [], 2),
+    (r"^ginger beer", 0, 0, 9, [], 2),
+    (r"^(?:assam|earl grey|gunpowder|jasmine green|rooibos)\b.*tea|^assam tea", 0, 0, 0, [], 2),
+    (r"^chamomile flowers", 0, 0, 0, [], 2),
+    (r"^decaffeinated coffee|^ground coffee", 0, 0, 0, [], 2),
+    (r"^lychee pur", 0.8, 0.4, 17, [], 2),
+    (r"^mini marshmallows|^marshmallows", 2, 0, 80, [], 0),
+    (r"^soda water", 0, 0, 0, [], 2),
+    (r"^tonic water", 0, 0, 9, [], 2),
+    (r"^whipped cream", 2, 30, 4, [7], 1),
     # ---- 04.12.2026 staff canteen pack ----
+    (r"^coconut flakes", 7, 64, 24, [], 2),
+    (r"^psyllium", 2, 0.6, 85, [], 2),
+    (r"^xanthan", 0, 0, 80, [], 2),
     (r"^gluten-free flour blend", 6, 1.5, 78, [], 2),
     (r"^tamari", 10, 0.1, 5, [6], 2),
     (r"^garlic-infused oil", 0, 100, 0, [], 2),

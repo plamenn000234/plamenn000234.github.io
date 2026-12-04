@@ -10,7 +10,7 @@ def bad(k,id): prob[k]+=1; ex.setdefault(k,id)
 # Cards that are not eaten (reference sheets, curing/testing protocols, sugar and chocolate showpieces):
 # 0 kcal, no order lines and a whole-piece portion are correct for them.
 NOT_FOOD={'75c28c5d','7df9bc88','7c70ea23','0d20fb12','2d14c9d7','7a21f13d','7f220a45','fcc9eed5','ff3debd0','66408f78','32937ae0','de477b50','d328877a',
-         'c8a35995','dd913d69'}  # 04.12.2026 fish brine, ferment brine
+         'c8a35995','dd913d69','109544bc'}  # 04.12.2026 fish brine, ferment brine
 for a in R:
     rid,f=a[0],a[2]; slug=F[f][1]
     if slug not in cache:

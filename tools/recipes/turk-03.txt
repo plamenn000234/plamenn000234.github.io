@@ -310,7 +310,7 @@ Yield | 3100
 st Cooled within 90 min, 0–3 °C 48 h.
 
 === Paçanga Böreği · Pastırma & Kaşar Yufka Rolls · Crisp Fried
-at Turkish / Börek, Pide & Hamur İşi̇ · N 20 · pg 100 · portions
+at Turkish / Börek, Pide & Hamur İşi̇ · N 20 · pg 100 · portions
 tag Starters & canapés / Beef & veal
 fry Sunflower oil
 ## BÖREK
@@ -328,7 +328,7 @@ Yield | 2000
 st Rolled raw börek 0–3 °C 12 h or freeze −18 °C 1 month. Fry to order.
 
 === Bazlama · Anatolian Skillet Yoghurt Bread
-at Turkish / Börek, Pide & Hamur İşi̇ · N 12 · pg 135 · breads
+at Turkish / Börek, Pide & Hamur İşi̇ · N 12 · pg 135 · breads
 tag Bread & bakery / -
 ## DOUGH
 Plain flour | 1000
@@ -345,7 +345,7 @@ Yield | 1620
 st Room temperature, wrapped, 24 h; freeze −18 °C 1 month.
 
 === Etli Ekmek · Konya Long Open Meat Flatbread
-at Turkish / Börek, Pide & Hamur İşi̇ · N 10 · pg 300 · pieces
+at Turkish / Börek, Pide & Hamur İşi̇ · N 10 · pg 300 · pieces
 tag Mains / Beef & veal
 ## DOUGH
 Plain flour | 1000

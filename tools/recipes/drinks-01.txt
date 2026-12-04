@@ -1,0 +1,483 @@
+#! Drinks pack 04.12.2026 · beverage stations, shrubs, iced teas, tea, coffee, mocktails (30).
+
+=== Batch Strawberry & Basil Shrub Soda · 100 Guests
+at Coffee Breaks & Conference / Beverage Stations · N 100 · pg 250 · portions
+tag Drinks / -
+## SHRUB
+Strawberries | 2000
+Sugar | 1500
+Cider vinegar | 1500
+Basil | 60
+Yield | 4000
+## TO SERVE
+Sparkling water | 17000
+Ice cubes | 4000
+Yield | 21000
+1. SHRUB (2 days ahead): hull and quarter washed strawberries; toss with sugar; macerate covered at 0–4 °C 24 h.
+2. Add vinegar and torn basil; stir until the sugar dissolves; macerate 24 h more; strain through muslin, pressing lightly.
+3. Bottle, label (date, use-by); 0–4 °C.
+4. Service: per 10 guests mix 400 g shrub with 1.7 kg chilled sparkling water in a 3 L jug or dispenser; add 400 g ice just before service.
+5. Keep dispensers ≤ 8 °C (ice core or ice bath); refill every 30 min; discard after 2 h at room temperature.
+6. To serve: 250 g over ice in a highball, basil leaf garnish.
+st Shrub 0–4 °C 4 weeks; mixed soda 2 h.
+
+=== Banquet Lemonade · Fresh Lemon & Mint · 100 Guests
+at Coffee Breaks & Conference / Beverage Stations · N 100 · pg 250 · portions
+tag Drinks / -
+## LEMONADE
+Lemon juice | 2500
+Sugar | 2200
+Water | 16000
+Mint | 100
+Ice cubes | 4200
+Yield | 25000
+1. Dissolve the sugar in 2 kg hot water; cool; add the remaining cold water and the freshly squeezed lemon juice (≈ 60 lemons; squeeze the same day).
+2. Taste: Brix 10–11 (refractometer); adjust with water.
+3. Chill to ≤ 5 °C; hold in dispensers with an ice core; add mint sprigs per dispenser.
+4. Add ice at service; refill every 30 min; discard after 2 h at ambient.
+5. To serve: 250 g in a glass with a lemon wheel.
+st Base without ice 0–4 °C 48 h.
+
+=== Hot Chocolate Station · 50 Guests · Toppings Bar
+at Coffee Breaks & Conference / Beverage Stations · N 50 · pg 250 · portions
+tag Drinks / -
+## HOT CHOCOLATE
+Whole milk | 10000
+Dark chocolate | 1000
+Cocoa powder | 200
+Sugar | 400
+Salt | 3
+Yield | 11500
+## TOPPINGS
+Whipped cream | 700
+Mini marshmallows | 200
+Chocolate shavings | 100
+Yield | 1000
+1. HOT CHOCOLATE: whisk cocoa, sugar and salt into 1 kg cold milk to a paste; heat the rest to 80 °C; whisk in paste and chopped chocolate until melted.
+2. Hold in a 12 L insulated urn at 75–80 °C; whisk every 20 min (it settles); max 2 h.
+3. TOPPINGS: whipped cream in a piping bag on ice (≤ 5 °C); marshmallows and shavings in covered bowls with tongs or spoons.
+4. Allergen sign: milk; check marshmallow gelatine (not vegetarian unless labelled).
+5. To serve: 230 g in a cup with 20 g toppings.
+st Hot hold max 2 h; discard leftovers.
+
+=== Iced Tea Urn · Black Tea, Lemon & Peach · 100 Guests
+at Coffee Breaks & Conference / Beverage Stations · N 100 · pg 250 · portions
+tag Drinks / -
+## ICED TEA
+Black tea leaves | 250
+Water | 18000
+Sugar | 1500
+Peach purée | 1500
+Lemon juice | 400
+Ice cubes | 3500
+Yield | 25000
+1. Brew the tea in 8 kg water at 95 °C for 4 min; strain (longer turns bitter).
+2. Dissolve sugar in the hot tea; add the remaining cold water, peach purée and lemon juice.
+3. Chill fast in an ice bath to ≤ 5 °C within 60 min.
+4. Hold in dispensers ≤ 8 °C; add ice at service; discard after 4 h.
+5. To serve: 250 g over ice with a lemon slice.
+st 0–4 °C 48 h.
+
+=== Mulled Apple Punch · Alcohol-Free · 100 Guests
+at Coffee Breaks & Conference / Beverage Stations · N 100 · pg 200 · portions
+tag Drinks / -
+## PUNCH
+Apple juice, cloudy | 16000
+Orange juice | 3000
+Cinnamon sticks | 30
+Cloves | 10
+Star anise | 10
+Orange zest | 30
+Honey | 400
+Yield | 20000
+1. Bring all ingredients to 85 °C in a steam kettle; infuse below the boil 20 min; strain.
+2. Hold in urns at 70–75 °C (hot to the hand, never boiling), max 3 h.
+3. To serve: 200 g in a heatproof glass with an orange slice.
+st Strained base 0–4 °C 72 h; reheat once.
+
+=== Masala Chai Urn · 50 Guests
+at Coffee Breaks & Conference / Beverage Stations · N 50 · pg 200 · portions
+tag Drinks / - / Indian
+## CHAI
+Water | 5000
+Whole milk | 5000
+Assam tea leaves | 200
+Ginger | 150
+Cardamom pods | 30
+Cinnamon sticks | 15
+Cloves | 5
+Black pepper | 3
+Sugar | 600
+Yield | 10000
+1. Crush cardamom, cloves and pepper; slice ginger.
+2. Boil spices and ginger in the water 8 min; add tea 3 min; add milk and sugar; bring back to a simmer twice.
+3. Strain into a pre-heated urn; hold at 75 °C max 2 h.
+4. To serve: 200 g in a cup.
+st Make per service.
+
+=== Infused Water Urn · Cucumber, Lime & Mint · 100 Guests
+at Coffee Breaks & Conference / Beverage Stations · N 100 · pg 250 · portions
+tag Drinks / -
+## WATER
+Water | 21000
+Cucumber | 1500
+Limes | 800
+Mint | 100
+Ice cubes | 3000
+Yield | 25000
+1. Wash cucumber and limes in clean water; slice 3 mm.
+2. Fill 3 dispensers with chilled water (≤ 5 °C), cucumber, lime and mint; infuse 30 min.
+3. Hold with an ice core; top with fresh water; replace fruit after 4 h.
+4. To serve: 250 g in a glass.
+st Discard after 6 h.
+
+=== Tropical Fruit Punch · Alcohol-Free · 100 Guests
+at Coffee Breaks & Conference / Beverage Stations · N 100 · pg 250 · portions
+tag Drinks / -
+## PUNCH
+Pineapple juice | 8000
+Orange juice | 6000
+Mango purée | 3000
+Lime juice | 500
+Grenadine | 500
+Sparkling water | 4000
+Ice cubes | 3000
+Yield | 25000
+1. Mix juices, purée, lime and grenadine; chill to ≤ 5 °C.
+2. Add sparkling water and ice per dispenser at service.
+3. Hold ≤ 8 °C; discard after 2 h at ambient.
+4. To serve: 250 g with a pineapple wedge.
+st Base 0–4 °C 48 h.
+
+=== Rhubarb & Ginger Shrub · Cold Process · Cider Vinegar
+at Zero-Proof & Hot Beverages / Shrubs & Acid-Adjusted Juices · N 40 · pg 30 · portions
+tag Drinks / -
+## SHRUB
+Rhubarb | 600
+Sugar | 450
+Cider vinegar | 400
+Ginger | 40
+Yield | 1200
+1. Cut rhubarb 1 cm; grate ginger; toss with sugar; macerate covered 0–4 °C 24 h.
+2. Add vinegar; stir; 24 h more; strain through muslin.
+3. Bottle and label.
+4. To serve: 30 g topped with 170 g soda or tonic over ice.
+st 0–4 °C 4 weeks.
+
+=== Blackberry & Sage Shrub · Cold Process · Red Wine Vinegar
+at Zero-Proof & Hot Beverages / Shrubs & Acid-Adjusted Juices · N 40 · pg 30 · portions
+tag Drinks / -
+## SHRUB
+Blackberries | 600
+Sugar | 450
+Red wine vinegar | 400
+Sage | 10
+Yield | 1200
+1. Crush the berries with sugar; macerate with sage 0–4 °C 24 h.
+2. Add vinegar; 24 h more; strain.
+3. Note: contains sulphites (wine vinegar) — declare.
+4. To serve: 30 g with 170 g soda over ice.
+st 0–4 °C 4 weeks.
+
+=== Pineapple & Chilli Shrub · Hot Process · Rice Vinegar
+at Zero-Proof & Hot Beverages / Shrubs & Acid-Adjusted Juices · N 40 · pg 30 · portions
+tag Drinks / -
+## SHRUB
+Pineapple | 900
+Sugar | 450
+Rice vinegar | 400
+Red chillies | 10
+Yield | 1200
+1. Peel, core and dice the pineapple 1 cm; simmer with sugar and split chilli 10 min.
+2. Add vinegar; bring back to the boil; cool; strain; bottle hot-filled in sterile bottles.
+3. To serve: 30 g with 170 g soda or ginger beer.
+st 0–4 °C 6 weeks.
+part Pineapple 0.5
+
+=== Plum & Star Anise Shrub · Hot Process · Cider Vinegar
+at Zero-Proof & Hot Beverages / Shrubs & Acid-Adjusted Juices · N 40 · pg 30 · portions
+tag Drinks / -
+## SHRUB
+Plums | 700
+Sugar | 450
+Cider vinegar | 400
+Star anise | 4
+Yield | 1200
+1. Halve and stone plums; simmer with sugar and star anise 12 min until collapsed.
+2. Add vinegar; boil 1 min; cool; strain without pressing (keeps it clear).
+3. To serve: 30 g with 170 g soda.
+st 0–4 °C 6 weeks.
+
+=== Watermelon & Mint Cooler · Infused Water · Lime
+at Drinks / Iced Teas & Infused Waters · N 10 · pg 300 · portions
+tag Drinks / -
+## COOLER
+Watermelon | 2000
+Water | 1500
+Lime juice | 60
+Mint | 20
+Ice cubes | 500
+Yield | 3000
+1. Peel the melon; blend the flesh 30 s; strain through a fine sieve.
+2. Mix with water, lime and torn mint; chill ≤ 5 °C.
+3. To serve: 300 g over ice.
+st 0–4 °C 24 h.
+part Watermelon 0.55
+
+=== Earl Grey Iced Lemonade · Arnold Palmer-Style
+at Drinks / Iced Teas & Infused Waters · N 10 · pg 300 · portions
+tag Drinks / -
+## DRINK
+Earl Grey tea leaves | 25
+Water | 1800
+Lemon juice | 250
+Sugar | 220
+Ice cubes | 700
+Yield | 3000
+1. Brew tea in 800 g water at 95 °C 4 min; strain; dissolve sugar.
+2. Add cold water and lemon juice; chill ≤ 5 °C within 60 min.
+3. To serve: 300 g over ice with a lemon wheel.
+st 0–4 °C 48 h.
+
+=== Cold-Brew Rooibos Iced Tea · Orange & Vanilla · Caffeine-Free
+at Drinks / Iced Teas & Infused Waters · N 10 · pg 300 · portions
+tag Drinks / -
+## TEA
+Rooibos tea | 40
+Water | 2500
+Orange zest | 10
+Vanilla extract | 5
+Honey | 150
+Ice cubes | 400
+Yield | 3000
+1. Combine rooibos, zest and cold water; steep 0–4 °C 12 h.
+2. Strain; stir in honey dissolved in 100 g warm water and vanilla.
+3. To serve: 300 g over ice.
+st 0–4 °C 72 h.
+
+=== Cold-Brew Jasmine Green Tea · Lychee
+at Drinks / Iced Teas & Infused Waters · N 10 · pg 300 · portions
+tag Drinks / - / East & Southeast Asia
+## TEA
+Jasmine green tea | 30
+Water | 2500
+Lychee purée | 300
+Ice cubes | 300
+Yield | 3000
+1. Steep tea in cold water 0–4 °C 8 h; strain (cold brew is sweeter and less bitter).
+2. Add lychee purée; stir.
+3. To serve: 300 g over ice.
+st 0–4 °C 48 h.
+
+=== Moroccan Mint Tea · Gunpowder Green Tea · Pot Service
+at Zero-Proof & Hot Beverages / Tea & Infusions · N 10 · pg 200 · portions
+tag Drinks / - / Middle East & Africa
+## TEA
+Gunpowder green tea | 30
+Mint | 60
+Sugar | 150
+Water | 2000
+Yield | 2000
+1. Rinse the tea with 100 g boiling water 10 s; discard the water.
+2. Add mint, sugar and 90 °C water; steep 4 min.
+3. Pour a glass and return it to the pot 3 times to mix.
+4. To serve: 200 g poured from height into glasses.
+st Make to order.
+
+=== Lemongrass, Ginger & Lime Leaf Tisane · Caffeine-Free
+at Zero-Proof & Hot Beverages / Tea & Infusions · N 10 · pg 250 · portions
+tag Drinks / - / East & Southeast Asia
+## TISANE
+Lemongrass | 120
+Ginger | 80
+Kaffir lime leaves | 10
+Water | 2600
+Honey | 100
+Yield | 2500
+1. Bruise and slice lemongrass; slice ginger.
+2. Simmer in water 10 min; add lime leaves off the heat 5 min; strain.
+3. Sweeten lightly with honey (offer unsweetened on request).
+4. To serve: 250 g in a glass cup.
+st 0–4 °C 48 h; reheat to order.
+
+=== Chamomile & Honey Bedtime Infusion · Lemon Peel
+at Zero-Proof & Hot Beverages / Tea & Infusions · N 10 · pg 250 · portions
+tag Drinks / -
+## INFUSION
+Chamomile flowers, dried | 20
+Water | 2500
+Honey | 80
+Lemon zest | 5
+Yield | 2500
+1. Pour 95 °C water over chamomile and lemon peel; steep covered 5 min; strain.
+2. Stir in honey.
+3. To serve: 250 g.
+st Make to order.
+
+=== Hibiscus & Rosehip Infusion · Hot or Iced
+at Zero-Proof & Hot Beverages / Tea & Infusions · N 10 · pg 250 · portions
+tag Drinks / -
+## INFUSION
+Dried hibiscus | 40
+Rosehips, dried | 30
+Water | 2600
+Sugar | 120
+Yield | 2500
+1. Infuse hibiscus and rosehips in 95 °C water 6 min; strain; sweeten.
+2. Serve hot, or chill ≤ 5 °C within 60 min for iced service.
+3. To serve: 250 g.
+st 0–4 °C 72 h.
+
+=== Spanish Latte · Condensed Milk · Double Espresso
+at Zero-Proof & Hot Beverages / Coffee Programme · N 10 · pg 250 · portions
+tag Drinks / -
+## LATTE
+Espresso coffee | 400
+Sweetened condensed milk | 300
+Whole milk | 1800
+Yield | 2500
+1. Pull 10 doubles (40 g each, 18 g → 40 g, 28 s).
+2. Put 30 g condensed milk in each glass; add espresso; stir.
+3. Steam 180 g milk per drink to 60–65 °C with fine microfoam; pour.
+4. To serve: 250 g.
+st Make to order.
+
+=== Café Mocha · Dark Chocolate Ganache · Espresso
+at Zero-Proof & Hot Beverages / Coffee Programme · N 10 · pg 260 · portions
+tag Drinks / -
+## GANACHE
+Dark chocolate | 200
+Double cream | 200
+Yield | 400
+## MOCHA
+Espresso coffee | 400
+Whole milk | 1800
+Yield | 2200
+1. GANACHE: boil cream; pour over chopped chocolate; stir smooth; hold at 40 °C in a bain-marie.
+2. Per drink: 40 g ganache, 40 g espresso, stir; add 180 g milk steamed to 60–65 °C.
+3. To serve: 260 g.
+st Ganache 0–4 °C 7 days.
+
+=== Batch Iced Latte · Cold-Brew Concentrate · Oat or Dairy
+at Zero-Proof & Hot Beverages / Coffee Programme · N 20 · pg 300 · portions
+tag Drinks / -
+## CONCENTRATE
+Ground coffee, coarse | 500
+Water | 2500
+Yield | 2000
+## LATTE
+Whole milk | 2400
+Ice cubes | 1600
+Yield | 4000
+1. CONCENTRATE: steep coarse coffee in cold filtered water 0–4 °C 16 h; strain through a paper filter.
+2. Per drink: 100 g concentrate, 120 g cold milk, 80 g ice.
+3. To serve: 300 g in a tall glass.
+st Concentrate 0–4 °C 7 days.
+
+=== Decaf Batch Brew · Swiss Water Process · 50 Cups
+at Zero-Proof & Hot Beverages / Coffee Programme · N 50 · pg 200 · portions
+tag Drinks / -
+## BREW
+Decaffeinated coffee, ground | 600
+Water | 11000
+Yield | 10000
+1. Brew 60 g/L on a batch brewer (93–96 °C water); 5 L per cycle.
+2. Hold in a labelled insulated airpot ("DECAF", different colour) max 60 min; never on a hot plate.
+3. To serve: 200 g per cup.
+st Discard after 60 min.
+
+=== Grapefruit & Rosemary Spritz · Alcohol-Free
+at Drinks / Mocktails · N 10 · pg 250 · portions
+tag Drinks / -
+## SPRITZ
+Pink grapefruit juice | 1000
+Rosemary syrup | 200
+Lime juice | 50
+Tonic water | 1000
+Ice cubes | 250
+Yield | 2500
+1. Squeeze grapefruit fresh; mix with syrup and lime; chill.
+2. Build over ice in wine glasses: 125 g base, 100 g tonic.
+3. To serve: 250 g with a rosemary sprig.
+st Base 0–4 °C 24 h.
+
+=== Watermelon & Lime Agua Fresca Spritz · Alcohol-Free
+at Drinks / Mocktails · N 10 · pg 250 · portions
+tag Drinks / - / Latin America & Caribbean
+## DRINK
+Watermelon | 2000
+Lime juice | 80
+Sugar | 60
+Sparkling water | 800
+Ice cubes | 300
+Yield | 2500
+1. Blend watermelon flesh; strain; add lime and sugar.
+2. Build over ice: 160 g base, 80 g sparkling water.
+3. To serve: 250 g with a lime wheel.
+st Base 0–4 °C 24 h.
+part Watermelon 0.55
+
+=== Spiced Pear & Ginger Fizz · Alcohol-Free
+at Drinks / Mocktails · N 10 · pg 250 · portions
+tag Drinks / -
+## DRINK
+Pear juice | 1200
+Lemon juice | 60
+Cinnamon syrup | 100
+Ginger beer | 1000
+Ice cubes | 200
+Yield | 2500
+1. Mix pear juice, lemon and syrup; chill.
+2. Build over ice: 135 g base, 100 g ginger beer.
+3. To serve: 250 g with a pear slice.
+st Base 0–4 °C 48 h.
+
+=== Blackberry Lemonade · Thyme · Alcohol-Free
+at Drinks / Mocktails · N 10 · pg 250 · portions
+tag Drinks / -
+## DRINK
+Blackberries | 300
+Lemon juice | 250
+Sugar | 220
+Thyme | 5
+Water | 1500
+Ice cubes | 300
+Yield | 2500
+1. Crush blackberries with sugar and thyme; add lemon juice; rest 30 min; strain.
+2. Add cold water; chill ≤ 5 °C.
+3. To serve: 250 g over ice.
+st 0–4 °C 48 h.
+
+=== Coconut, Lime & Mint Cooler · Alcohol-Free
+at Drinks / Mocktails · N 10 · pg 250 · portions
+tag Drinks / - / Latin America & Caribbean
+## DRINK
+Coconut water | 1500
+Lime juice | 120
+Sugar syrup | 150
+Mint | 20
+Soda water | 500
+Ice cubes | 250
+Yield | 2500
+1. Muddle mint lightly with lime and syrup in each glass.
+2. Add 150 g coconut water and ice; top with 50 g soda.
+3. To serve: 250 g.
+st Make to order.
+
+=== Ginger, Turmeric & Orange Wellness Shots · 50 Shots
+at Drinks / Fresh Juices & Lemonades · N 50 · pg 40 · portions
+tag Drinks / -
+## SHOTS
+Ginger | 500
+Turmeric, fresh | 150
+Orange juice | 1200
+Lemon juice | 200
+Honey | 80
+Black pepper | 2
+Yield | 2000
+1. Wash ginger and fresh turmeric well (no need to peel); chop 1 cm; wear gloves (turmeric stains).
+2. Blend with the orange juice 2 min; strain through a fine sieve, pressing hard; discard the pulp.
+3. Stir in lemon juice, honey and pepper (pepper helps curcumin uptake); bottle in 40 ml shots; chill ≤ 5 °C.
+4. Label: "contains ginger, strong"; not for children.
+5. To serve: 1 shot (40 g), chilled.
+st 0–4 °C 72 h; shake before serving.
