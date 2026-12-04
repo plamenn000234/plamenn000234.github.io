@@ -1,0 +1,333 @@
+#! Method rewrite batch 21b · 04.12.2026 · Salads: banquet tuna Niçoise, Portuguese bean and octopus salads, room-service sliders and smoked salmon, fish salads, grain and bean salads, meat and poultry salads, slaws, leaf and vegetable salads.
+
+@@ 52bf9e5b
+## TUNA
+1. Cut the tuna loin into 4 × 4 cm logs; season with salt and pepper; brush with oil.
+2. Sear 20 s per side in a very hot pan; chill at once at 0–2 °C.
+3. Slice 1 cm (40 g per plate) just before plating.
+## GARNISH
+1. Boil the potatoes 15 min; cool below 10 °C within 90 min; slice 1 cm.
+2. Blanch the beans 2 min; refresh; halve the cherry tomatoes.
+3. Boil the quail eggs 2 min 20 s; cool in iced water; peel; halve.
+4. Blend the olives with the oil, vinegar and anchovy to a dressing.
+5. To serve: 30 g potato, 15 g beans, 15 g tomato, 2 egg halves, 40 g tuna fanned and 6 g dressing per plate, at 8–12 °C.
+st Seared tuna 0–2 °C 24 h. Vegetables 0–4 °C 48 h. Dressing 0–4 °C 5 days.
+
+@@ 3916a4c6
+## SALAD
+1. Soak the peas 6 h; simmer with the bay 40 min until tender but whole; drain; cool below 10 °C within 90 min.
+2. Boil the eggs 10 min; cool in iced water; peel; chop.
+3. Chop the onion, parsley and garlic.
+4. Mix the peas with the onion, parsley, garlic, oil, vinegar and salt.
+5. Fold in the flaked tuna and egg gently.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 180 g per portion in a chilled bowl with half a boiled egg and parsley on top, at 6–10 °C.
+st 0–4 °C 48 h.
+
+@@ ea28a20f
+## OCTOPUS
+1. Freeze the octopus 24 h, then thaw at 0–4 °C (tenderises).
+2. Simmer with the onion and bay 50–60 min until tender, core ≥ 63 °C (record).
+3. Cool in the liquid below 10 °C within 90 min; cut 1.5 cm.
+## DRESSING
+1. Dice the onion and peppers finely; crush the garlic.
+2. Mix with the vinegar and oil; toss with the octopus; rest 1 h at 0–4 °C; add coriander.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 120 g per portion in a chilled bowl with 3 g olive oil, at 6–10 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 8ce9de07
+## PORK
+1. Mix the sugar, paprika, salt and powders; rub over the pork; rest 2 h at 0–4 °C.
+2. Braise covered with the apple juice at 150 °C 4 h to core 92 °C (record).
+3. Rest 30 min; pull; mix with the BBQ sauce.
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## SLAW & BUNS
+1. Shred the cabbage and apple; bind with the mayonnaise and vinegar; keep at 0–4 °C.
+2. Toast the buns; fill each with 45 g hot pork, slaw and gherkin.
+3. To serve: 2 sliders (270 g) on a warm plate with 20 g extra BBQ sauce; serve at once.
+st Pulled pork 0–4 °C 72 h; reheat to core ≥ 75 °C. Slaw 0–4 °C 24 h.
+
+@@ b8989b84
+## POTATOES
+1. Boil the potatoes in salted water 15–18 min until just tender.
+2. Halve warm; dress with the oil.
+## DRESSING & ASSEMBLY
+1. Mix the crème fraîche, chopped dill and lemon; season; keep at 0–4 °C.
+2. Slice the red onion thinly; rinse the capers.
+3. Toss the leaves and warm potatoes with half the dressing.
+4. Top with folded salmon, capers and red onion.
+5. To serve: 300 g per portion on a plate with the remaining dressing on the side; keep below 5 °C until delivery apart from the potatoes; serve at once.
+st Components 0–4 °C 48 h. Assemble to order.
+
+@@ 11ae0304
+## SALAD
+1. Shave the fennel and apple thinly on a mandoline; dress at once with the lemon juice, oil and salt.
+2. Skin the trout; flake into large pieces; keep at 0–4 °C.
+3. Mix the crème fraîche with the horseradish and salt.
+4. Pick the dill; wash and dry the watercress.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 10 g watercress, 50 g fennel and apple, 45 g trout, 14 g horseradish cream and dill per portion, at ≤ 8 °C.
+st 0–4 °C 24 h, covered. Dress to order.
+
+@@ 56943619
+## SALAD
+1. Rinse and drain the beans.
+2. Slice the onion; soak in iced water 10 min; drain.
+3. Slice the celery thinly; chop the parsley; flake the tuna.
+4. Combine the beans, tuna, onion, celery and parsley.
+5. Dress with the lemon, oil, salt and pepper to order.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 150 g per portion in a bowl with 3 g olive oil, at 8–12 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 9111621e
+## SALAD
+1. Rinse the freekeh; simmer in salted water 25 min until tender; drain; cool on a tray below 10 °C within 90 min.
+2. Chop the parsley and mint; slice the spring onion; dice the cucumber 5 mm.
+3. Whisk the oil, lemon juice, pomegranate molasses, sumac and salt.
+4. Combine the freekeh, herbs, spring onion and cucumber with the dressing; keep at 0–4 °C.
+5. To serve: 150 g per portion topped with pomegranate seeds and chopped pistachios.
+st 0–4 °C 48 h, covered.
+
+@@ d3ddc361
+## SALAD
+1. Top the beans; blanch 3 min; refresh in iced water; dry.
+2. Slice the shallots finely; crush the hazelnuts.
+3. Whisk the mustard and vinegar; stream in the oil; season.
+4. Dress the beans with the vinaigrette and shallot to order.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion with crushed hazelnuts and chopped parsley on top.
+st Blanched beans 0–4 °C 48 h. Dress to order.
+
+@@ 5330ed41
+## SALAD
+1. Blanch the green beans 3 min in salted water; refresh in iced water; cut 3 cm.
+2. Rinse and drain the cooked beans and chickpeas well.
+3. Whisk the oil, vinegar, sugar, crushed garlic and salt.
+4. Toss with the beans, sliced onion and chopped parsley.
+5. Marinate 1 h at 0–4 °C before serving.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 170 g per portion in a chilled bowl, at 4–8 °C.
+st 0–4 °C 72 h.
+
+@@ 8ad9e54e
+## SALAD
+1. Rinse the wild rice; simmer in salted water 40 min until the grains split; drain; cool below 10 °C within 90 min.
+2. Dice the celery; slice the spring onion; chop the parsley and pecans.
+3. Whisk the orange juice, maple syrup, vinegar, oil and salt.
+4. Combine everything; rest 30 min so the rice absorbs the dressing.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 150 g per portion at 8–12 °C; vegan label.
+st 0–4 °C 48 h, covered.
+
+@@ fe0f5b1a
+## SALAD
+1. Wash and dry the leaves; halve the tomatoes; slice the cucumber.
+2. Boil the eggs 10 min; cool in iced water; peel; quarter.
+3. Cut the ham, turkey and cheese into 5 mm strips; keep at 0–4 °C.
+4. Arrange the leaves and vegetables; lay the ham, turkey and cheese in rows; add the egg quarters.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 220 g per portion on a chilled plate with 15 g ranch dressing on the side, at 4–8 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 72c1bb66
+## SALAD
+1. Marinate the chicken in 150 g yoghurt, the tikka paste and lemon 6 h at 0–4 °C.
+2. Grill to core ≥ 75 °C (record); rest; slice; cool below 10 °C within 90 min if served cold.
+3. Kachumber: dice the cucumber, tomato and onion; add chopped coriander.
+4. Raita: mix the remaining yoghurt with chopped mint and salt.
+5. Assemble on the leaves; top with crushed poppadom.
+6. To serve: 220 g per portion on a chilled plate with 20 g raita drizzled over, chicken warm or cold.
+st Chicken 0–4 °C 48 h. Assemble to order.
+
+@@ b82b4eb0
+## SALAD
+1. Poach the chicken to core ≥ 75 °C (record); cool below 10 °C within 90 min; dice.
+2. Halve the grapes; slice the celery; toast the almonds.
+3. Mix the mayonnaise, yoghurt, chopped tarragon, lemon and salt.
+4. Fold in the chicken, grapes and celery.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 150 g per portion on a chilled plate with almonds and a little tarragon on top, at 4–8 °C.
+st 0–4 °C 48 h, covered.
+
+@@ b9520a53
+## SALAD
+1. Boil the potatoes in salted water 15–18 min; halve; dress warm with oil and salt; cool below 10 °C within 90 min.
+2. Slice the red onion thinly; cover with the vinegar and sugar 20 min; drain.
+3. Mix the crème fraîche with the horseradish, chopped chives and salt.
+4. Slice the cold roast beef thinly; keep at 0–4 °C.
+5. To serve: 70 g potatoes, 15 g watercress, 60 g beef folded on top, 20 g dressing and pickled onion per portion.
+st 0–4 °C 48 h, covered.
+
+@@ 1d2ebafc
+## SALAD
+1. Segment the oranges; keep the juice.
+2. Whisk the juice, vinegar, hazelnut oil and salt.
+3. Slice the red onion thinly; crush the hazelnuts; wash and dry the frisée.
+4. Toss the leaves with the vinaigrette; fan the duck slices; add orange and hazelnuts.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 120 g per portion on a chilled plate, at 6–10 °C.
+st 0–4 °C 24 h, covered. Dress to order.
+
+@@ 70c2c490
+## SALAD
+1. Boil the potatoes until tender; halve; crisp the cut side in oil.
+2. Slice the chorizo 5 mm; fry until crisp at the edges, core ≥ 75 °C (record).
+3. Deglaze the pan with the sherry vinegar and remaining oil for a warm dressing; add the paprika.
+4. Toss the potatoes and sliced onion with the dressing; add the rocket last.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 170 g per portion on a warm plate with the chorizo on top; serve at once.
+st Components 0–4 °C 48 h. Warm and assemble to order.
+
+@@ 49e329c5
+## SALAD
+1. Crisp the lardons in a dry pan; lift out; keep the fat.
+2. Shred the cabbage 5 mm; slice the onion; core and slice the apple.
+3. To order: sauté the cabbage and onion in the bacon fat 3 min over high heat, still crisp.
+4. Add the apple, cider, mustard and vinegar; toss 1 min, core ≥ 75 °C; season.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 130 g per portion, warm, with bacon and chopped parsley on top.
+st Components 0–4 °C 48 h. Cook to order.
+
+@@ 58ad9a58
+## SALAD
+1. Julienne the celeriac and apple; toss in the lemon at once.
+2. Toast the walnuts at 170 °C 8 min; chop.
+3. Mix the mayonnaise, yoghurt, mustard and salt.
+4. Fold the dressing, walnuts and chopped parsley through the slaw.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion in a chilled bowl with 3 g walnuts on top, at 4–8 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 59b61e13
+## VEGETABLES
+1. Shred the cabbages 1–2 mm on a mandoline; julienne the carrot; slice the shallot paper-thin.
+2. Toss with the salt; leave 10 min; drain off the liquid.
+## DRESSING
+1. Whisk all the dressing ingredients smooth.
+## SERVICE
+1. Fold the dressing into the drained vegetables; chill at 0–4 °C at least 1 h.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+4. To serve: 105 g per portion, chilled, at 4–8 °C.
+st Dressed coleslaw 0–4 °C 48 h. Do not freeze.
+
+@@ 02941fad
+## SALAD
+1. Quarter, core and shred the cabbage 2 mm; massage with the salt and vinegar 10 min.
+2. Julienne the apple (toss in a little vinegar) and carrot; chop the parsley.
+3. Whisk the honey with the oil; add to the cabbage with the apple, carrot and cranberries; rest 20 min.
+4. Keep at 0–4 °C.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 100 g per portion topped with toasted pumpkin seeds and parsley.
+st 0–4 °C 48 h, covered.
+
+@@ 53497dd9
+## SALAD
+1. Separate the chicory leaves; slice the apples into batons.
+2. Toast the walnuts at 170 °C 8 min; chop the chives.
+3. Whisk the vinegar and salt; whisk in the walnut and sunflower oils.
+4. Dress the chicory and apple to order.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion with crumbled blue cheese, walnuts and chives on top.
+st 0–4 °C 24 h, covered. Dress to order.
+
+@@ 195422b0
+## SALAD
+1. Boil the eggs 10 min; cool in iced water; peel; chop coarsely.
+2. Dice the celery finely; chop the chives.
+3. Fold the eggs with the mayonnaise, mustard, celery, chives, lemon, salt and pepper.
+4. Chill at 0–4 °C (below 10 °C within 90 min of boiling).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion in a chilled bowl or on bread, dusted with paprika, at 4–6 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 858aeff3
+## SALAD
+1. Wash the leaves in cold water; spin dry well.
+2. Slice the cucumber and radish; halve the tomatoes; julienne the carrot.
+3. Keep undressed at 0–4 °C.
+## VINAIGRETTE
+1. Whisk the mustard, honey, vinegar and salt; stream in the oil until emulsified; add pepper.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+4. To serve: 150 g per portion in a chilled bowl dressed to order with 15 g vinaigrette; serve at once.
+st Leaves 0–4 °C 48 h. Vinaigrette 0–4 °C 1 week.
+
+@@ 1d686faf
+## SALAD
+1. Peel the kohlrabi; julienne with the apple; toss with the lemon.
+2. Whisk the buttermilk, sour cream, sugar and salt.
+3. Fold through with chopped dill.
+4. Chill at 0–4 °C.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. Check each plate at the pass: temperature, portion weight and clean rims.
+8. To serve: 100 g per portion in a chilled bowl with a little dill on top, at 4–8 °C.
+st 0–4 °C 24 h, covered.
+
+@@ f2ac573e
+## SALAD
+1. Quarter the mushrooms; sear hot in batches; season.
+2. Warm the oil with the sliced garlic, thyme and chopped shallot 2 min; add the vinegar.
+3. Pour over the mushrooms; cool below 10 °C within 90 min.
+4. Marinate 4 h at 0–4 °C; add chopped parsley.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion in a bowl, at 8–12 °C; vegan label.
+st 0–4 °C 72 h in the marinade.
+
+@@ f7a4022c
+## SALAD
+1. Slice the cucumber thinly; salt 15 min; drain well.
+2. Fold through the sour cream, chopped dill, lemon and sugar.
+3. Chill at 0–4 °C.
+4. Label with date and allergens (milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. Check each plate at the pass: temperature, portion weight and clean rims.
+8. To serve: 100 g per portion in a chilled bowl with a little dill on top, at 4–6 °C.
+st 0–4 °C 12 h.
+
+@@ c7cbb53a
+## SALAD
+1. Toast the walnuts at 160 °C 8 min; cool.
+2. Whisk the vinegar, honey, mustard and salt; whisk in the oil.
+3. Wash and dry the rocket and lettuce; keep at 0–4 °C.
+4. To order: core and slice the pear; toss 35 g leaves with 9 g dressing.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: leaves, 50 g pear, 20 g crumbled blue cheese and 10 g walnuts per portion.
+st 0–4 °C 24 h, covered. Dress to order.
+
+@@ 8a31edbc
+## SALAD
+1. Shave the sprouts thinly on a mandoline.
+2. Whisk the lemon, mustard, honey, oil and salt.
+3. Toss the sprouts with the dressing 10 min before service.
+4. Toast the almonds at 160 °C 6 min.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion in a chilled bowl with shaved cheese, almonds and cranberries on top, at 4–8 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 0d91fcac
+## SALAD
+1. Shave the fennel 1 mm; ice water 10 min; drain.
+2. Segment the oranges; keep the juice.
+3. Slice the red onion thinly; halve the olives.
+4. Combine with the oil, juice, chilli, salt and torn mint.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 120 g per portion fanned on a chilled plate with 3 g olive oil, at 6–10 °C.
+st 0–4 °C 48 h, covered.
+
