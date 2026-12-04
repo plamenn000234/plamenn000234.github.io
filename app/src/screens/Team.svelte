@@ -7,7 +7,7 @@
   import Empty from "../ui/Empty.svelte";
   import { cloud, api, tryApi, refresh } from "../core/cloud.svelte";
   import { read, KEYS } from "../core/store.svelte";
-  import { mineSave, type Mine } from "../core/catalog";
+  import { mineSave, euAlgs, type Mine } from "../core/catalog";
   import { toast, copyText, shareText } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
   let { id }: { id: string } = $props();
@@ -45,7 +45,7 @@
   }
   function take(r: KR) {
     const have = read<Mine[]>(KEYS.mine, []).find((x) => x.id === r.id);
-    mineSave({ ...r.data, id: r.id }); toast.show((have ? "Updated in" : "Saved to") + " your recipes: " + r.name);
+    mineSave(euAlgs({ ...r.data, id: r.id })); toast.show((have ? "Updated in" : "Saved to") + " your recipes: " + r.name);
   }
   async function unshare(rid: string) { if (await tryApi(() => api("DELETE", `/kitchens/${id}/recipes/${rid}`))) load(); }
 </script>

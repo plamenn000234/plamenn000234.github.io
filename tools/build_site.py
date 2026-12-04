@@ -23,7 +23,7 @@ PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = False  # set True once the app is public on Google Play (production)
 CONTACT = "mailto:chef@toquebook.app"
 STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
-ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Molluscs", 13: "Lupin", 14: "Sulphites"}
+ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Sulphites", 13: "Lupin", 14: "Molluscs"}
 COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
 CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "Eastern Europe & Caucasus", "Middle East & Africa", "Indian", "East & Southeast Asia", "Latin America & Caribbean", "North American"]
 SKIP_FOLDERS = {"My recipes"}
@@ -255,7 +255,7 @@ RW = {  # tech card page words
                title="{t}: ficha técnica para {N} raciones | Toquebook", desc="{t}: ficha técnica profesional para {N} raciones{g}. Gramos, elaboración, alérgenos{a}{k}.",
                c_title="{f}: {n} fichas técnicas profesionales | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
                c_lead="{n} fichas técnicas en gramos con rendimientos, alérgenos y nutrición.",
-               alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Moluscos", "Altramuces", "Sulfitos"]),
+               alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Sulfitos", "Altramuces", "Moluscos"]),
 }
 
 

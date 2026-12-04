@@ -12,7 +12,7 @@ export interface Recipe {
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
 }
 export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[] }
-export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string }
+export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";
 export const D = { v: "", sections: [] as string[], folders: [] as [string, string][], products: [] as Product[] };
@@ -99,7 +99,9 @@ function mineToR(u: Mine): Recipe {
 }
 export function mineSync() {
   VOCAB = null; fixCache.clear();
-  mine = read<Mine[]>(KEYS.mine, []).filter((u) => u && u.id && u.name && Array.isArray(u.ing));
+  const all = read<Mine[]>(KEYS.mine, []);
+  if (Array.isArray(all) && all.some((u) => u && typeof u === "object" && u.av !== ALG_V)) { all.forEach((u) => u && typeof u === "object" && euAlgs(u)); write(KEYS.mine, all); }
+  mine = (Array.isArray(all) ? all : []).filter((u) => u && u.id && u.name && Array.isArray(u.ing));
   SEMI = new Map(); for (const u of mine) if (u.semi) SEMI.set(key(u.name), u);
   R = R.filter((r) => !r.mine); for (const [id, r] of byId) if (r.mine) byId.delete(id);
   for (const u of mine) { const o = mineToR(u); R.push(o); byId.set(o.id, o); }
@@ -293,7 +295,16 @@ export const dishImg = (k: string) => { const d = DISH.includes(k) ? k : DISHA[k
 export const folderStyle = (i: number): [number, string] => FST[D.folders[i]?.[0]] || [150, "pot"];
 
 /* ---------- the cook's own recipes: save, delete, backup ---------- */
+/** Allergen numbers follow the EU order (Reg. 1169/2011 Annex II) since 04.12.2026: 12 Sulphites, 13 Lupin, 14 Molluscs.
+ *  Recipes saved before that carry no av and have 12 and 14 the other way round: euAlgs swaps them once and marks them. */
+export const ALG_V = 2;
+export const swapOld = (a: number) => (a === 12 ? 14 : a === 14 ? 12 : a);
+export function euAlgs<T extends { algs?: number[]; av?: number }>(u: T): T {
+  if (u && typeof u === "object" && u.av !== ALG_V) { u.algs = (Array.isArray(u.algs) ? u.algs.map(Number) : []).map(swapOld).sort((a, b) => a - b); u.av = ALG_V; }
+  return u;
+}
 export function mineSave(u: Mine) {
+  u.av ??= ALG_V;
   const a = read<Mine[]>(KEYS.mine, []); const i = a.findIndex((x) => x.id === u.id); u.up = Date.now(); u.updatedAt = u.up;
   if (i >= 0) a[i] = u; else a.unshift(u); write(KEYS.mine, a); mineSync();
 }
@@ -306,7 +317,7 @@ export function mineRestore(text: string) {
     const a = read<Mine[]>(KEYS.mine, []); let n = 0;
     for (const u of list) {
       if (!u || !u.name || !Array.isArray(u.ing)) continue;
-      u.id = String(u.id || "u" + Date.now().toString(36) + n); u.algs = Array.isArray(u.algs) ? u.algs.map(Number).filter((x: number) => ALG[x]) : []; u.steps = Array.isArray(u.steps) ? u.steps.map(String) : [];
+      u.id = String(u.id || "u" + Date.now().toString(36) + n); euAlgs(u); u.algs = u.algs.filter((x: number) => (ALG as Record<number, string>)[x]); u.steps = Array.isArray(u.steps) ? u.steps.map(String) : [];
       const i = a.findIndex((x) => x.id === u.id); if (i >= 0) a[i] = u; else a.push(u); n++;
     }
     write(KEYS.mine, a); mineSync(); return n;
