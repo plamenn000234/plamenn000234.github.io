@@ -1,0 +1,353 @@
+#! Method rewrite batch 21d · 04.12.2026 · Bases: fermented drinks (kvass, tepache, water kefir), lacto-ferments and kimchi, cultured butter, vinegar pickles and preserves, powders, crumbs and a fluid gel.
+
+@@ 698f0c63
+## BATCH
+1. Slice the rye bread 1 cm; toast at 180 °C 20–25 min until dark brown but not burnt.
+2. Pour 3 L boiling water over the toast; cover; steep 6 h at room temperature.
+3. Strain through a cloth without pressing; dissolve the sugar.
+4. Cool to 25 °C; sprinkle in the yeast; add the mint; cover with a cloth.
+5. Ferment at 20 °C for 12–24 h until lightly sour and foaming.
+6. Strain again; bottle in pressure-rated bottles with 2–3 raisins each.
+7. Carbonate 12 h at room temperature; burp; chill to 0–4 °C.
+8. Label: 1 Gluten (rye bread); contains < 1.2 % alcohol; name, date and use-by.
+9. To serve: 250 g per portion in a chilled glass at 4–6 °C, poured gently to keep the fizz.
+st Bottle in pressure-rated swing-top bottles; burp daily during carbonation; then 0–4 °C max 3 weeks. Contains < 1.2 % alcohol.
+
+@@ cd5728c5
+## BATCH
+1. Wash the pineapple well; use the peel and core plus some flesh, cut in 3 cm pieces.
+2. Dissolve the sugar in the water in a sanitised jar.
+3. Add the pineapple, cinnamon and cloves; cover with a cloth.
+4. Ferment at 22–25 °C for 2–3 days; skim the foam daily.
+5. Taste daily; stop when lightly sour and fizzy; discard if mouldy or slimy.
+6. Strain; chill to 0–4 °C.
+7. Label: none of the 14 declared allergens; contains < 1 % alcohol; name, date and use-by.
+8. To serve: 200 g per portion in a chilled glass over potable-water ice at 4–6 °C.
+st 0–4 °C max 5 days; contains < 1 % alcohol.
+
+@@ 66178870
+## BATCH
+1. Dissolve the sugar in non-chlorinated water in a sanitised jar.
+2. Add the water kefir grains, the dried figs and a lemon slice; cover.
+3. Ferment at 20–24 °C for 48 h.
+4. Strain the grains with a plastic sieve; refresh them in fresh sugar water.
+5. Bottle the liquid with sliced ginger and the remaining lemon juice in pressure-rated bottles.
+6. Carbonate 24 h at room temperature; burp; chill to 0–4 °C.
+7. Label: none of the 14 declared allergens; contains < 1.2 % alcohol; name, date and use-by.
+8. To serve: 200 g per portion in a chilled glass at 4–6 °C, poured gently to keep the fizz.
+st Bottle in pressure-rated swing-top bottles; burp daily during carbonation; then 0–4 °C max 3 weeks. Contains < 1.2 % alcohol.
+
+@@ 5fff7a55
+## BATCH
+1. Quarter the cabbage lengthways; salt between the leaves; rest 6 h, turning twice.
+2. Rinse 3 times in cold water; drain cut side down 30 min.
+3. Blend the pear, onion, garlic and ginger with the water; strain; season with the sugar and 15 g salt.
+4. Julienne the daikon and carrot 3 mm; cut the spring onion 3 cm.
+5. Stuff the leaves with the vegetables; fold each quarter.
+6. Pack into a sanitised container; pour over the liquid to cover; weight down.
+7. Ferment at 18–20 °C for 2 days; check daily; chill to 0–4 °C.
+8. Label: none of the 14 declared allergens; vegan, no chilli; name, date and use-by.
+9. To serve: 60 g per portion cut in 3 cm pieces in a small bowl with 20 g of its liquid, taken with clean tongs, at 4–8 °C.
+st Ferment as stated at 18–22 °C, weighted under brine, airlock or loose lid; check daily (discard if pink/furry mould, slimy or off-smell). Then 0–4 °C up to 6 months.
+
+@@ 818c7174
+## BUTTER (≈ 900 g) + BUTTERMILK (≈ 1 L)
+1. Stir the starter into the cream in a sanitised bowl; cover.
+2. Culture at 20–22 °C for 18–24 h until thick and tangy.
+3. Chill to 12 °C; whip in a mixer on medium until the butter separates; drain the buttermilk and keep it at 0–4 °C.
+4. Wash the butter in iced water, kneading, until the water runs clear.
+5. Knead out the water; work in the salt (1.5 % of the butter weight).
+6. Shape into 250 g blocks or 20 g portions; wrap; chill to 0–4 °C.
+7. Label: 7 Milk; name, date and use-by.
+8. To serve: 20 g per portion, quenelled or in a small dish, at 12–16 °C (out of the fridge 20 min).
+st Butter 0–4 °C 3 weeks or frozen 3 months; buttermilk 0–4 °C 7 days.
+
+@@ bf5ac0fa
+## BATCH
+1. Remove the outer cabbage leaves; core; shred 2 mm.
+2. Julienne the carrot; slice the onion and jalapeño thinly (gloves).
+3. Weigh the vegetables; massage with 2 % salt and the oregano until wet.
+4. Pack tightly into a sanitised crock; press until the brine covers; weight down.
+5. Ferment at 20 °C for 4–7 days to taste (pH ≤ 4.2); check daily.
+6. Chill to 0–4 °C.
+7. Label: none of the 14 declared allergens; name, date and use-by.
+8. To serve: 50 g per portion with pupusas, tacos or grilled meats, taken with clean tongs, at 4–8 °C.
+st Ferment as stated at 18–22 °C, weighted under brine, airlock or loose lid; check daily (discard if pink/furry mould, slimy or off-smell). Then 0–4 °C up to 6 months.
+
+@@ d07dc80b
+## BATCH
+1. Peel the garlic cloves; bruise each lightly with the flat of a knife.
+2. Place in a sanitised jar, ⅔ full; cover completely with raw honey.
+3. Close with a loose lid; turn the jar daily and burp.
+4. Ferment at 20 °C for 4 weeks until the honey is runny and the garlic mellow.
+5. Check pH ≤ 4.6 before use (record); discard if mouldy.
+6. Label: none of the 14 declared allergens; not for infants under 1 year; name, date and use-by.
+7. To serve: 20 g per portion for glazes, dressings or marinades, taken with a clean spoon.
+st Ferments 4 weeks at 20 °C; then cool dry store 12 months. Check pH ≤ 4.6 before use; not for infants under 1 year.
+
+@@ d9720235
+## BATCH
+1. Destem the chillies (gloves); weigh with the garlic.
+2. Pulse with 3 % salt of the total weight to a coarse mash.
+3. Pack into a sanitised jar; press to release liquid; top with 300 ml 3 % brine; fit an airlock.
+4. Ferment at 20–22 °C for 3–4 weeks to pH ≤ 3.8 (record).
+5. Blend with the vinegar and sugar; pass through a fine sieve.
+6. Bottle in sanitised bottles; chill to 0–4 °C.
+7. Label: none of the 14 declared allergens; name, date and use-by.
+8. To serve: 15 g per portion in a small dish or squeeze bottle.
+st Bottled 0–4 °C up to 6 months; pH ≤ 3.8 required.
+
+@@ f518fbce
+## BATCH
+1. Remove the outer leaves (keep 2 whole); quarter, core and shred the cabbage 2 mm; weigh.
+2. Massage with 2 % salt (20 g/kg) for 10 min until brine forms; mix in the spices.
+3. Pack tightly into a crock; the brine must cover; top with the whole leaves and a weight.
+4. Ferment at 18–20 °C for 3–4 weeks to pH ≤ 4.0 (record); skim scum.
+5. Chill to 0–4 °C.
+6. Label: none of the 14 declared allergens; name, date and use-by.
+7. To serve: 50 g per portion, drained, with a clean fork, at 4–8 °C or warmed to ≥ 63 °C as a side.
+st Ferment as stated at 18–22 °C, weighted under brine, airlock or loose lid; check daily (discard if pink/furry mould, slimy or off-smell). Then 0–4 °C up to 6 months.
+
+@@ a04b9237
+## BATCH
+1. Peel the daikon; cut into 2 cm cubes.
+2. Toss with the salt and sugar; rest 45 min; drain (do not rinse).
+3. Cook the rice flour with the water to a paste, 2 min stirring; cool.
+4. Mix the paste with the gochugaru, fish sauce, grated garlic and ginger.
+5. Coat the radish with gloves; add the spring onion cut 3 cm.
+6. Pack into a sanitised container; press down; ferment at 20 °C for 1–2 days until sour; chill to 0–4 °C.
+7. Label: 4 Fish (fish sauce); name, date and use-by.
+8. To serve: 50 g per portion in a small bowl, taken with clean tongs, at 4–8 °C.
+st Ferment as stated at 18–22 °C, weighted under brine, airlock or loose lid; check daily (discard if pink/furry mould, slimy or off-smell). Then 0–4 °C up to 6 months.
+
+@@ e1eba52f
+## BATCH
+1. Scrub the cucumbers; trim the blossom end (its enzymes soften); soak in iced water 1 h.
+2. Dissolve the salt in the water (3.5 % brine).
+3. Pack the jar with cucumbers, garlic, dill, spices and tea (tannins keep the crunch).
+4. Cover with brine; weight down so nothing floats.
+5. Ferment at 18–20 °C: half-sour 4–5 days, full-sour 2–3 weeks; check daily.
+6. Chill to 0–4 °C.
+7. Label: 10 Mustard (mustard seeds); name, date and use-by.
+8. To serve: 60 g per portion, halved or in spears, with clean tongs, at 4–8 °C.
+st Ferment as stated at 18–22 °C, weighted under brine, airlock or loose lid; check daily (discard if pink/furry mould, slimy or off-smell). Then 0–4 °C up to 6 months.
+
+@@ 679b52b6
+## BATCH
+1. Peel the carrots; cut into 10 cm × 1 cm batons.
+2. Dissolve the salt in the water (2.5 % brine).
+3. Pack upright with sliced ginger, garlic and dill in a sanitised jar.
+4. Cover with brine; weight down.
+5. Ferment at 20 °C for 5–7 days until sour; check daily.
+6. Chill to 0–4 °C.
+7. Label: none of the 14 declared allergens; name, date and use-by.
+8. Open jars with a clean spoon or tongs only; keep the contents under the liquid; date the jar when opened.
+9. To serve: 50 g per portion with clean tongs, at 4–8 °C.
+st Ferment as stated at 18–22 °C, weighted under brine, airlock or loose lid; check daily (discard if pink/furry mould, slimy or off-smell). Then 0–4 °C up to 6 months.
+
+@@ a59fdbf7
+## BATCH
+1. Cut the cucumbers into 8 cm pieces; split crosswise in an X, leaving 1 cm uncut at the base.
+2. Soak in 4 % brine 1 h; drain well.
+3. Cut the chives 1 cm; julienne the carrot; slice the onion thinly.
+4. Mix with the gochugaru, fish sauce, grated garlic and ginger and sugar.
+5. Stuff each cucumber with gloves; pack in a sanitised container.
+6. Ferment at 20 °C for 1 day; chill to 0–4 °C.
+7. Label: 4 Fish (fish sauce); name, date and use-by.
+8. To serve: 60 g per portion (2 pieces) in a small bowl, at 4–8 °C, best within 2 weeks.
+st Ferment 24 h at 20 °C, then 0–4 °C max 2 weeks.
+
+@@ 29b2932a
+## BATCH
+1. Rub the koji between your hands to break the clumps.
+2. Mix with the salt in a sanitised jar.
+3. Add the water just to cover; stir.
+4. Ferment at 22–25 °C for 7–10 days, stirring daily, until sweet-savoury and porridge-like.
+5. Blend smooth (optional); chill to 0–4 °C.
+6. Label: none of the 14 declared allergens; name, date and use-by.
+7. To serve: use 10 % of the protein weight (20 g per 200 g) as a marinade for 12–24 h at 0–4 °C; wipe off before cooking.
+st 0–4 °C up to 6 months.
+
+@@ d3311e12
+## BATCH
+1. Peel and grate the papaya; toss with the salt; rest 1 h; squeeze very dry.
+2. Julienne the carrot, pepper and ginger; slice the onion and garlic.
+3. Boil the vinegar, sugar and pepper 2 min; cool to 60 °C.
+4. Pack the vegetables and raisins into sterilised jars.
+5. Pour the brine over to cover; seal.
+6. Mature at 0–4 °C for 3 days.
+7. Label: none of the 14 declared allergens; name, date and use-by.
+8. To serve: 40 g per portion with grilled meat or fish, taken with a clean fork, at 4–8 °C.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ 991cc0f5
+## BATCH
+1. Lower the eggs into boiling water; cook 9 min; chill in iced water; peel (20 eggs).
+2. Peel and slice the beetroot; slice the onion.
+3. Simmer the vinegar, water, sugar, salt, spices and beetroot 10 min.
+4. Cool the liquor below 10 °C within 90 min.
+5. Pack the eggs with the onion in sanitised jars; pour the liquor over.
+6. Refrigerate 3 days at 0–4 °C before serving.
+7. Label: 3 Eggs · 10 Mustard (mustard seeds) · 12 Sulphites (white wine vinegar); name, date and use-by.
+8. To serve: 60 g per portion (1 egg, halved) with a ploughman's or at the bar, at 4–8 °C.
+st Always refrigerated 0–4 °C; max 3 weeks; never stored at room temperature.
+
+@@ 3dc9a418
+## BATCH
+1. Wash the beans; trim to jar height.
+2. Sterilise the jars at 120 °C 15 min.
+3. Pack the beans upright with garlic, dill, chilli and mustard seeds.
+4. Boil the vinegar, water and salt; pour over hot, leaving 1 cm headspace; seal.
+5. Cool; mature at 0–4 °C for 1 week.
+6. Label: 10 Mustard (mustard seeds); name, date and use-by.
+7. Open jars with a clean spoon or tongs only; keep the contents under the liquid; date the jar when opened.
+8. To serve: 40 g per portion with clean tongs, at 4–8 °C.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ ac74fc5c
+## BATCH
+1. Peel young ginger with a spoon; shave paper-thin along the grain.
+2. Toss with the salt; rest 30 min.
+3. Blanch 30 s in boiling water; drain well.
+4. Boil the vinegar and sugar; pour over the hot ginger in a sterilised jar.
+5. Cool; chill 2 days at 0–4 °C (turns pale pink with young ginger).
+6. Label: none of the 14 declared allergens; name, date and use-by.
+7. To serve: 10 g per portion beside sushi or sashimi, taken with clean chopsticks.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ 3799965e
+## BATCH
+1. Slice the jalapeños in rounds or slit whole (gloves); cut the carrots in diagonal coins; the onion in petals.
+2. Fry the garlic, onion and carrot in the oil 3 min.
+3. Add the vinegar, water, herbs, salt and sugar; boil.
+4. Add the jalapeños; cook 2 min until olive-green.
+5. Fill sterilised jars hot; seal; cool.
+6. Label: none of the 14 declared allergens; name, date and use-by.
+7. To serve: 30 g per portion with tacos or grilled meat, taken with a clean fork.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ c5c5d939
+## BATCH
+1. Peel and core the pears and quince; cut into 2 cm pieces.
+2. Macerate with the sugar and lemon juice 12 h at 0–4 °C.
+3. Drain the syrup; boil 5 min; pour back over the fruit; repeat the next day.
+4. Cook the fruit in the syrup with the wine and apricots until translucent (103–104 °C syrup); add the cherries.
+5. Bloom the mustard powder in 20 g wine; stir in off the heat with the seeds.
+6. Fill sterilised jars hot; seal.
+7. Label: 10 Mustard · 12 Sulphites (dried apricots, white wine); name, date and use-by.
+8. To serve: 25 g per portion with boiled meats or cheese, taken with a clean spoon.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ 9ec992b5
+## BATCH
+1. Rinse the seeds; blanch 1 min; drain; repeat twice (removes bitterness).
+2. Simmer with the vinegar, water, sugar, salt and bay 40 min until plump and glossy; top up with water as needed.
+3. Cool in the liquid below 10 °C within 90 min.
+4. Fill sanitised jars; keep the seeds covered with liquid.
+5. Label: 10 Mustard (mustard seeds); name, date and use-by.
+6. Stir before use so the seeds are coated evenly.
+7. To serve: 10 g per portion with charcuterie or fish, taken with a clean spoon.
+st 0–4 °C up to 3 months.
+
+@@ 132f07fd
+## BATCH
+1. Trim the fennel; shave 2 mm on a mandoline (guard on).
+2. Zest the orange in strips; squeeze the juice.
+3. Warm the vinegar, water, sugar, salt, seeds and zest until dissolved; add the juice.
+4. Pour at 60 °C over the fennel to keep the crunch.
+5. Cool; chill to 0–4 °C; ready after 1 h.
+6. Label: 12 Sulphites (white wine vinegar); name, date and use-by.
+7. To serve: 30 g per portion, drained, with fish or salads, at 4–8 °C.
+st 0–4 °C max 1 week.
+
+@@ 023c9e38
+## BATCH
+1. Wash the beetroot; boil whole 45–60 min until tender.
+2. Cool; peel with gloves; slice 5 mm.
+3. Boil the vinegar, water, sugar, salt and spices 5 min.
+4. Layer the beetroot and sliced onion in sterilised jars.
+5. Pour the hot liquor over; seal.
+6. Mature at 0–4 °C for 3 days.
+7. Label: 12 Sulphites (red wine vinegar); name, date and use-by.
+8. Open jars with a clean spoon or tongs only; keep the contents under the liquid; date the jar when opened.
+9. To serve: 50 g per portion, drained, with a clean fork, at 4–8 °C.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ babc3d59
+## BATCH
+1. Peel, quarter and core firm pears.
+2. Boil the vinegar, water, sugar, spices and lemon zest 5 min.
+3. Poach the pears gently 5–8 min until just tender.
+4. Lift the pears into sterilised jars.
+5. Reduce the liquor 5 min; pour over; seal.
+6. Label: 12 Sulphites (white wine vinegar); name, date and use-by.
+7. Open jars with a clean spoon or tongs only; keep the contents under the liquid; date the jar when opened.
+8. To serve: 50 g per portion (1 quarter) with cheese or charcuterie, with 5 g of the syrup.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ a168a616
+## BATCH
+1. Peel the daikon; cut into 1 cm half-moons.
+2. Toss with the salt; rest 2 h; squeeze dry.
+3. Heat the vinegar, water, sugar, turmeric and kombu until dissolved; cool.
+4. Pack the daikon in sterilised jars; pour the liquor over to cover.
+5. Chill 3 days at 0–4 °C before use.
+6. Label: none of the 14 declared allergens; name, date and use-by.
+7. Open jars with a clean spoon or tongs only; keep the contents under the liquid; date the jar when opened.
+8. To serve: 30 g per portion beside rice or bento, taken with clean chopsticks.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ f2b90bd7
+## BATCH
+1. Roast the aubergines whole at 220 °C 40 min until collapsed; peel; chop.
+2. Chop the parsley and coriander; crush the garlic.
+3. Simmer the herbs and garlic in 200 ml vinegar 2 min.
+4. Combine everything with the remaining vinegar, spices and salt into a thick paste.
+5. Fill sterilised jars; seal; mature at 0–4 °C for 2 weeks before use.
+6. Label: 12 Sulphites (white wine vinegar); name, date and use-by.
+7. To serve: 30 g per portion with rice or grilled meat, taken with a clean spoon.
+st Hot-filled sterilised jars, sealed; 0–4 °C up to 3 months; once open 4 weeks.
+
+@@ 3eec3b61
+## POWDER
+1. Peel the beetroot with gloves; slice 1 mm on a mandoline (guard on).
+2. Lay on lined dehydrator trays without overlapping.
+3. Dehydrate at 55 °C for 12 h until the slices snap.
+4. Grind fine; sieve; mix with the citric acid.
+5. Store airtight with silica gel; label: none of the 14 declared allergens, vegan; name and date.
+6. Check each batch: dry, free-flowing and evenly coloured; discard if clumped, damp or off-smelling.
+7. To serve: 1 g per portion dusted through a fine sieve at the pass.
+st Airtight with silica gel, ambient; dry powders 2 weeks, fat-bound crumbs 5 days.
+
+@@ 3e737f77
+## SEASONING
+1. Toast the nori over a flame 5 s per side until crisp and green.
+2. Dry the kombu at 120 °C 20 min; cool.
+3. Toast the sesame in a dry pan 2–3 min; cool.
+4. Grind all with the salt and sugar to a coarse seasoning.
+5. Store airtight with silica gel; label: 11 Sesame; name and date.
+6. Check each batch: dry, free-flowing and evenly coloured; discard if clumped, damp or off-smelling.
+7. Keep away from steam and the dishwasher area; close the lid after every use.
+8. To serve: 1 g per portion sprinkled over rice, fish or vegetables.
+st Airtight with silica gel, ambient; dry powders 2 weeks, fat-bound crumbs 5 days.
+
+@@ 526c9c45
+## CRUMB
+1. Dice the bread 1 cm; dry at 120 °C 40 min; blitz to coarse crumbs.
+2. Brown the butter to a nutty colour.
+3. Toss the crumbs with the butter, malt, caraway, sugar and salt.
+4. Bake at 150 °C for 15 min, stirring every 5 min; cool on the tray.
+5. Store airtight with silica gel; label: 1 Gluten (rye bread, malt) · 7 Milk (butter); name and date.
+6. Check each batch: dry, free-flowing and evenly coloured; discard if clumped, damp or off-smelling.
+7. To serve: 8 g per portion scattered at the pass.
+st Airtight with silica gel, ambient; dry powders 2 weeks, fat-bound crumbs 5 days.
+
+@@ c8520243
+## GEL
+1. Juice the skin-on apples with the lemon juice immediately (stays green); strain; weigh 550 g.
+2. Shear the gellan and sugar into the cold juice with a stick blender.
+3. Bring to 90 °C for 1 min; pour into a tray; set 20 min.
+4. Blend the set gel 2 min to a smooth fluid gel; pass; fill squeeze bottles.
+5. Chill to 0–4 °C; label: none of the 14 declared allergens, vegan; name, date and use-by.
+6. To serve: 10 g per portion piped in dots or a swipe, at 4–8 °C.
+st Squeeze bottles, 0–4 °C 5 days; blend again if it weeps.

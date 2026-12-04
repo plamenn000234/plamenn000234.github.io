@@ -1,0 +1,369 @@
+#! Method rewrite batch 21c · 04.12.2026 · Salads: leaf, citrus and picnic salads, 63 °C egg, Spanish tapas salads, special-diet plates, canteen and Turkish meze salads, foraged herbs; Bases: rib marinades, BBQ rub, Memphis ribs, pickled onions and fermented drinks.
+
+@@ 6ef3fd97
+## CUCUMBERS
+1. Wash the cucumbers under cold running water; trim the ends.
+2. Split each lengthways into 2–4 pieces; smash lightly with the flat of a cleaver until cracked but not crushed.
+3. Cut into 3–4 cm pieces; toss with the salt in a colander; leave 15 min at 0–4 °C.
+4. Drain off the liquid (≈ 200 g) and pat dry; keep at 0–4 °C.
+## DRESSING
+1. Peel and mince the garlic finely.
+2. Whisk the rice vinegar, soy sauce and sugar until the sugar dissolves.
+3. Whisk in the sesame oil and chilli oil; add the garlic; rest 10 min.
+4. Taste and correct the balance in 2 g steps (vinegar or sugar).
+## FINISH
+1. Toast the sesame seeds in a dry pan 2–3 min until golden; cool on a tray.
+2. Pick and chop the coriander or slice the spring onion 3 mm.
+3. Toss the drained cucumbers with the dressing no more than 30 min before service.
+## SERVICE
+1. Label: 1 Gluten (wheat, soy sauce) · 6 Soybeans · 11 Sesame · chilli oil: check label.
+2. To serve: 210 g per portion in a chilled bowl, with dressing spooned over, 2 g sesame and 2 g coriander on top, at 4–8 °C, within 30 min of dressing.
+st Dressing: 0–4 °C 5 days. Dressed cucumbers: 0–4 °C 12 h (softens). Do not freeze.
+
+@@ 254a45eb
+## SALAD
+1. Wash the spinach in 2 changes of cold water (≤ 5 °C); spin dry thoroughly; keep chilled in a covered tray.
+2. Halve the cherry tomatoes; keep at 0–4 °C.
+3. Toast the pine nuts at 160 °C for 5–6 min until light golden; cool on a tray.
+4. Slice the red onion 2 mm; soak in iced water 10 min; drain well.
+5. Shave the vegetarian hard cheese with a peeler; keep chilled.
+## BALSAMIC DRESSING
+1. Whisk the mustard, honey, balsamic, salt and pepper.
+2. Whisk in the olive oil in a thin stream until emulsified.
+3. Taste and correct the seasoning in 1 g steps; whisk again before use.
+## SERVICE
+1. Toss the spinach, tomatoes and onion gently with 14 g dressing per portion, just before service.
+2. Label: 7 Milk (vegetarian hard cheese) · 10 Mustard · 12 Sulphites (balsamic vinegar) · pine nuts: declare to nut-allergic guests.
+3. To serve: plate 160 g dressed salad in a chilled bowl; finish with 12 g pine nuts and 12 g shaved vegetarian hard cheese; serve at once.
+st Undressed components and dressing: 0–4 °C 24 h. Dressed salad: serve immediately. Not suitable for freezing.
+
+@@ e018467a
+## SALAD
+1. Wash the whole watermelon before cutting; sanitise the board.
+2. Peel and cut into 2 cm cubes; chill at 0–4 °C on a tray (keep below 5 °C: cut melon is high-risk).
+3. Peel, deseed and dice the cucumber 1 cm.
+4. Toast the pumpkin seeds at 160 °C for 5–6 min; cool.
+5. Pick the mint and basil leaves; tear large leaves just before service.
+## LIME DRESSING
+1. Whisk the lime juice, white balsamic, honey, salt and pepper.
+2. Whisk in the olive oil until emulsified.
+3. Taste and correct the seasoning in 1 g steps.
+## SERVICE
+1. Toss the watermelon, cucumber, mint and basil gently with 13 g dressing per portion.
+2. Label: 7 Milk (feta) · 12 Sulphites (white balsamic vinegar).
+3. To serve: plate 175 g in a chilled bowl; top with 35 g crumbled feta and 5 g pumpkin seeds; serve at 4–8 °C.
+st Cut watermelon and dressing: 0–4 °C 24 h. Dressed salad: serve within 2 h. Not suitable for freezing.
+
+@@ eeeff0ea
+## SALAD
+1. Wash the citrus; cut off top and base; remove peel and pith with a knife down to the flesh.
+2. Slice the oranges and grapefruit into 6 mm wheels; remove seeds; keep juices for the dressing.
+3. Slice the red onion 2 mm; soak in iced water 10 min; drain.
+4. Pick the mint; crumble the feta; keep both at 0–4 °C.
+5. Whisk the olive oil, honey, salt and 20 g reserved citrus juice.
+6. Label: 7 Milk (feta).
+7. To serve: 120 g per portion: fan the citrus wheels on a chilled plate; scatter 5 g onion, 12 g pomegranate seeds, 2 g mint and 10 g crumbled feta; spoon over 5 g dressing; serve at 6–10 °C.
+st Prepared 0–4 °C 24 h, covered; dress to order.
+
+@@ 0222fd7e
+## SALAD
+1. Wash the potatoes; cover with cold salted water (10 g/L); bring to the boil and simmer 15–18 min until a knife slides in.
+2. Drain; halve while warm.
+3. Blanch the beans in boiling salted water 3 min; refresh in iced water; drain; cut in 3.
+4. Dice the shallots 2 mm; whisk with the vinegar, both mustards, salt and pepper; whisk in the oil.
+5. Dress the warm potatoes with the vinaigrette so they absorb it.
+6. Cool to below 10 °C within 90 min (record); fold in the beans, chopped chives and parsley.
+7. Taste and correct the seasoning in 1 g steps; pack 150 g into lidded pots; label packed time and allergens: 10 Mustard · 12 Sulphites (white wine vinegar).
+8. To serve: 150 g per guest in a lidded pot with a fork, packed in a cool bag with an ice pack at 0–4 °C; eat within 4 h.
+st Packed cold: assemble at ≤ 5 °C, wrap tightly, pack with an ice pack in an insulated bag; label packed time and allergens; consume within 4 h of leaving the chiller, otherwise discard.
+
+@@ 05c436b5
+## EGGS
+1. Use fresh eggs (pasteurised in-shell eggs for vulnerable guests); check for cracks; discard cracked eggs.
+2. Heat a water bath to 63 °C; check with a calibrated probe.
+3. Lower the whole eggs in with a slotted spoon; cook 50 min at 63 °C.
+4. For service: crack each into a ramekin; slip off the loose thin white; season with flakes.
+5. For batch: chill in iced water 15 min to below 10 °C; dry; label; store at 0–4 °C.
+6. Reheat batch eggs in a 60 °C bath for 10 min; use within 30 min of reheating.
+7. Label: 3 Eggs.
+8. To serve: 1 egg (≈ 55 g without shell), cracked into a warm bowl or onto the dish at 60 °C with 0.2 g flaky salt; serve at once.
+st Cooked in shell 0–4 °C 5 days.
+
+@@ f5f583e4
+## SALAD
+1. Lower the eggs into boiling water; cook 10 min; cool in iced water; peel and quarter.
+2. Cross-cut the tomatoes; blanch 10 s; refresh in iced water; peel.
+3. Cut the tomatoes into 2 cm chunks; keep the juices.
+4. Slice the spring onions 3 mm.
+5. Toss the tomatoes with the onion, oil, sherry vinegar, salt and oregano; rest 15 min at 0–4 °C.
+6. Drain and flake the tuna into large pieces; keep at 0–4 °C.
+7. Taste the tomatoes and correct the seasoning in 1 g steps.
+8. Label: 3 Eggs · 4 Fish (tuna) · 12 Sulphites (sherry vinegar).
+9. To serve: plate 150 g per portion: 100 g dressed tomatoes with their juice, 25 g flaked tuna, 2 egg quarters (15 g) and 10 g olives on top, at 8–12 °C.
+st Dressed tomatoes 0–4 °C 12 h. Eggs peeled 0–4 °C 48 h. Assemble to order.
+
+@@ bb42be80
+## COD
+1. Rinse the salt cod; cover with plenty of cold water at 0–4 °C.
+2. Desalt 36–48 h, changing the water every 8 h; taste a flake: it should be pleasantly salted.
+3. Remove the skin and bones; flake into large petals; keep at 0–2 °C.
+## SALAD
+1. Peel the oranges to the flesh with a knife; slice into 7 mm rounds; remove seeds.
+2. Lower the eggs into boiling water; cook 10 min; cool in iced water; peel and quarter.
+3. Slice the spring onions 3 mm on the bias.
+4. Label: 3 Eggs · 4 Fish (salt cod).
+5. To serve: 130 g per portion: 80 g orange rounds overlapping on a chilled plate, 25 g cod petals, 5 g spring onion, 10 g olives and 1 egg quarter; dress with 8 g olive oil and 0.2 g paprika; serve at 8–12 °C within 2 h.
+st Desalted cod 0–2 °C 48 h. Assembled salad serve within 2 h.
+
+@@ 2eb498a1
+## CHICKEN
+1. Trim the chicken breasts; flatten to an even 2 cm; rub with oil and salt.
+2. Grill on a hot ridged grill 6 min per side to core ≥ 75 °C (record).
+3. Rest 5 min; slice 1 cm; or cool below 10 °C within 90 min and keep at 0–4 °C.
+## DRESSING & SALAD
+1. Blend the mayonnaise, anchovy, garlic, lemon juice and 50 g grated Parmesan until smooth.
+2. Grate 100 g Parmesan; spread in 10 thin discs on a silicone mat; bake at 180 °C 6 min until golden; cool to crisp.
+3. Wash the romaine in cold water; spin dry; cut into 4 cm pieces.
+4. Taste the dressing and correct with lemon in 2 g steps.
+5. Label: 3 Eggs (mayonnaise) · 4 Fish (anchovy) · 7 Milk (Parmesan) · 10 Mustard (mayonnaise). Keto: no croutons.
+6. To serve: 100 g romaine tossed with 40 g dressing, 100 g sliced chicken on top and 1 Parmesan crisp (10 g); serve at once.
+st Dressing 0–4 °C 72 h; chicken 0–4 °C 72 h.
+
+@@ 0924500e
+## SEA BASS & QUINOA
+1. Rinse the quinoa; simmer in 1 L salted water 12 min; drain; spread on a tray and cool below 10 °C within 90 min.
+2. Chop the parsley and mint; dice the tomatoes and cucumbers 5 mm.
+3. Mix the quinoa with the herbs, vegetables, lemon juice, 80 g olive oil and 10 g salt; keep at 0–4 °C.
+4. Score the sea bass skin; pat dry; season with the remaining salt.
+5. Sear skin side down in 40 g hot oil 3 min, pressing flat; flip 30 s to core ≥ 63 °C (record).
+6. Use separate pareve tray and utensils; label with the diet and guest/room: 4 Fish. Kosher-style, not certified.
+7. To serve: 330 g per portion: 180 g tabbouleh in a 9 cm ring, 150 g sea bass skin up on top, 10 ml olive oil and lemon around; serve at once.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 7b9e2c9a
+## SALMON
+1. Check pin bones; place the portions skin down on an oiled tray; season with salt; add lemon slices.
+2. Bake at 180 °C 10–12 min to core 52 °C for medium (63 °C for vulnerable guests) (record).
+3. Rest 2 min; cook to order.
+## QUINOA SALAD
+1. Rinse the quinoa; simmer 12 min; drain; steam-dry 5 min.
+2. Blanch the beans 3 min; refresh in iced water; cut in 3; halve the tomatoes.
+3. Dress with the olive oil and salt; cool below 10 °C within 90 min; store 0–4 °C.
+## DILL YOGHURT
+1. Chop the dill finely; mix into the yoghurt.
+2. Label: 4 Fish (salmon) · 7 Milk (Greek yoghurt). Low-GI: no added sugar; carbohydrate on the card.
+3. To serve: 220 g quinoa salad on a warm plate, 130 g salmon on top and 30 g dill yoghurt alongside; serve at once.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ df04e4c9
+## CHICKEN
+1. Marinate the chicken in oil, lemon, salt and pepper 1 h at 0–4 °C.
+2. Grill 6–7 min per side to core ≥ 75 °C (record); rest 5 min; slice 1 cm.
+## LENTIL SALAD
+1. Rinse the lentils; simmer in unsalted water 20 min until tender but whole; drain.
+2. Dress warm with half the oil, the lemon juice and salt.
+3. Dice the peppers, courgettes and onion 2 cm; toss with the remaining oil; roast at 220 °C 20 min.
+4. Fold the vegetables through the lentils; cool below 10 °C within 90 min if not served warm.
+## HERB YOGHURT
+1. Blend the mint and parsley into the yoghurt until green.
+2. Label: 7 Milk (Greek yoghurt). Low-GI: no added sugar; carbohydrate on the card.
+3. To serve: 350 g per portion: 200 g lentil salad with 20 g rocket folded through, 120 g sliced chicken on top and 40 g herb yoghurt alongside.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 3089be2c
+## SALAD
+1. Wash the leaves in cold water (≤ 5 °C); spin dry; keep in covered trays at 0–4 °C.
+2. Cut the cucumber into 4 mm half-moons and the tomatoes into wedges; coarsely grate the carrots.
+3. Mix the vegetables with the leaves in batches of 2 kg just before service.
+## VINAIGRETTE
+1. Whisk the mustard, vinegar, sugar and salt; whisk in the oil in a thin stream.
+2. Keep salad and dressing separate at 0–4 °C; display at ≤ 8 °C max 4 h, then discard.
+3. Label: 10 Mustard · 12 Sulphites (white wine vinegar).
+4. To serve: 85 g salad in a bowl with 9 g dressing on the plate (dress on the plate).
+st Salad 0–4 °C 24 h; vinaigrette 0–4 °C 7 days.
+
+@@ a8240952
+## SALAD
+1. Remove the outer cabbage leaves; quarter; cut out the core; wash.
+2. Shred the cabbage finely (2 mm); grate the carrots on the coarse side.
+3. Rub the cabbage with the salt and sugar 1–2 min until it softens.
+4. Add the carrots, oil, vinegar and chopped dill; mix.
+5. Rest 15 min at 0–4 °C; taste and correct the seasoning in 1 g steps.
+6. Label: none of the 14 declared allergens.
+7. To serve: 150 g per portion in a chilled salad bowl at the counter; serve at 4–6 °C.
+st Shredded vegetables: 0–4 °C 24 h. Dressed salad: 0–4 °C 24 h.
+
+@@ 1a67fbe8
+## SALAD
+1. Wash the leaves in cold water; spin dry; keep chilled.
+2. Halve the tomatoes; slice the cucumbers 4 mm; crumble the feta.
+3. Whisk the oil, lemon juice, salt and pepper.
+4. Dress the leaves only at service.
+5. Label: 7 Milk (feta).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per portion in a chilled bowl: leaves, tomato and cucumber dressed at the last moment, 18 g crumbled feta on top; serve at 4–6 °C.
+st Washed leaves: 0–4 °C 24 h. Dressed salad: serve within 1 h.
+
+@@ 253db3c8
+## SALAD
+1. Roast the peppers at 220 °C 15–20 min until blistered; cover 10 min; peel; cut in strips (or dice raw).
+2. Dice the tomatoes and cucumbers 1.5 cm; chop the onion and parsley.
+3. Keep the cut vegetables undressed at 0–4 °C.
+4. Season with salt, oil and vinegar just before service.
+5. Grate the sirene finely; keep at 0–4 °C.
+6. Label: 7 Milk (sirene) · 12 Sulphites (red wine vinegar).
+7. To serve: 150 g per portion in a chilled bowl: dressed vegetables with 25 g grated sirene heaped on top and 1 roasted pepper strip; serve at 4–6 °C.
+st Cut vegetables (undressed): 0–4 °C 12 h. Dressed salad: serve within 2 h.
+
+@@ e79ddfc2
+## SALAD
+1. Pick over and rinse the beans; soak 6 h in cold water at 0–4 °C; drain.
+2. Cover with fresh water; simmer 25–30 min until just tender (they split if overcooked); drain.
+3. Dress while warm with the oil, lemon juice and salt.
+4. Cool below 10 °C within 90 min.
+5. Slice the spring onions; chop the dill and parsley; dice the tomatoes 1 cm.
+6. Fold in the onion, herbs and tomato; finish with pomegranate molasses and pul biber.
+7. Label: none of the 14 declared allergens.
+8. To serve: 100 g salad in a chilled bowl with 1 g dill on top; serve at 4–8 °C.
+st 0–4 °C 72 h (add herbs on the day).
+
+@@ f856a708
+## SALAD
+1. Prick the aubergines; char them and the peppers over an open flame, turning, until black and collapsed (15–20 min).
+2. Peel; drain in a colander 20 min.
+3. Chop with a knife (not blended) to keep texture.
+4. Mix with grated garlic, lemon juice, 60 g oil, diced tomato, chopped parsley and salt.
+5. Cool below 10 °C within 90 min; keep covered at 0–4 °C.
+6. Label: none of the 14 declared allergens.
+7. To serve: 100 g salad in a bowl with 3 g olive oil and 1 g parsley; serve at 8–12 °C.
+st Prepared 0–4 °C 48 h, covered.
+
+@@ 6a1ec59f
+## SALAD
+1. Pick the purslane leaves and tender tips; discard thick stems.
+2. Wash in iced water; spin dry; chop coarsely.
+3. Toast the walnuts at 160 °C 6–8 min; cool; chop.
+4. Mix the yoghurt with crushed garlic and salt; keep at 0–4 °C.
+5. Fold in the purslane just before service (it weeps).
+6. Label: 7 Milk (strained yoghurt) · 8 Nuts (walnuts).
+7. To serve: 80 g per portion on a chilled plate, drizzled with 3 g olive oil and 5 g walnuts scattered on top; serve at 4–8 °C.
+st Garlic yoghurt 0–4 °C 72 h. Mix to order (purslane weeps).
+
+@@ aa797bab
+## SALAD
+1. Wash the beetroot; wrap in foil; roast at 200 °C for 1 h until tender.
+2. Cool; peel with gloves; grate coarsely or cut in batons.
+3. Cool below 10 °C within 90 min.
+4. Mix the yoghurt with crushed garlic, salt and oil; fold in the beetroot to a marbled pink.
+5. Toast and chop the walnuts; chop the dill.
+6. Label: 7 Milk (strained yoghurt) · 8 Nuts (walnuts).
+7. To serve: 90 g salad in a small bowl with 4 g walnuts and 1 g dill on top; serve at 6–10 °C.
+st 0–4 °C 72 h.
+
+@@ e88a7e3d
+## LEAVES
+1. Accept foraged plants only from approved suppliers with species ID; check every wild garlic leaf (not lily of the valley or autumn crocus).
+2. Pick through every leaf; wash in 3 changes of ice water; spin dry; keep in a damp cloth at 0–4 °C.
+3. Tear the wild garlic; keep the wood sorrel whole for garnish.
+## HAZELNUT VINAIGRETTE
+1. Roast the hazelnuts at 160 °C 8–10 min; rub off skins; crush.
+2. Whisk the vinegar, mustard, honey and salt; whisk in both oils.
+3. Label: 8 Nuts (hazelnut oil, hazelnuts) · 10 Mustard.
+4. To serve: dress 90 g leaves per portion with 18 g vinaigrette at the pass; top with 8 g crushed hazelnuts and wood sorrel; serve at once.
+st Washed leaves 0–4 °C 24 h; dress to order.
+
+@@ 76473af2
+## MARINADE
+1. Crush the garlic; crumble the bay leaves.
+2. Whisk the beer, mustard, salt and pepper; whisk in the oil; add the garlic and bay.
+3. Coat the ribs evenly; cover; marinate at 0–4 °C for 6–8 h.
+4. Before cooking, remove excess marinade; discard any used marinade.
+5. Label: 1 Gluten (barley, in beer) · 10 Mustard · 12 Sulphites (beer, mustard, check label); name, date and use-by.
+6. To serve: batch ≈ 230 g coats about 2 kg ribs; cook the ribs to core ≥ 75 °C (record).
+st Marinade (unused): 0–4 °C 72 h; −18 °C 1 month. Ribs in marinade: 0–4 °C within the stated time, max 24 h. Discard marinade that has touched raw meat.
+
+@@ 8381af72
+## MARINADE
+1. Crush the garlic to a fine paste.
+2. Whisk all ingredients until smooth and the honey is dissolved.
+3. Coat the ribs evenly; cover; marinate at 0–4 °C for 4–6 h.
+4. Before cooking, remove excess marinade; discard any used marinade.
+5. Label: 1 Gluten (wheat, in soy sauce) · 6 Soybeans · 12 Sulphites (vinegar, check label); ketchup: check label; name, date and use-by.
+6. To serve: batch ≈ 205 g coats about 2 kg ribs; cook the ribs to core ≥ 75 °C (record).
+st Marinade (unused): 0–4 °C 72 h; −18 °C 1 month. Ribs in marinade: 0–4 °C within the stated time, max 24 h. Discard marinade that has touched raw meat.
+
+@@ 40f6ae14
+## RUB
+1. Dry the brown sugar on a tray 1 h at 60 °C if damp; cool.
+2. Weigh all ingredients; mix in a dry bowl.
+3. Sieve to remove lumps; mix again.
+4. Store in an airtight container; label: 9 Celery (celery seed); name and date.
+5. Apply 40 g per kg raw meat at least 1 h (up to 12 h) before cooking, at 0–4 °C.
+6. Check the colour and smell of each new batch against the last one; keep the rub dry and away from steam.
+7. To serve: 40 g per kg raw meat; use a clean dry spoon; never return rub that has touched raw meat.
+st Airtight, dry, 3 months.
+
+@@ b001bd38
+## RIBS
+1. Peel the membrane from the bone side; trim loose fat.
+2. Mix the spices and sugar; coat the ribs (keep 20 % for finishing); rest 1 h at 0–4 °C.
+3. Smoke unwrapped at 120 °C for 4.5–5 h, mopping hourly from hour 2.
+4. Done when the rack bends and cracks at the surface (bend test), core ≥ 92 °C (record).
+5. Dust with reserved rub; cut between the bones. Hot hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## VINEGAR WASH
+1. Mix the vinegar, water and salt until dissolved; use for mopping and serve on the side.
+2. Label: 9 Celery (celery seed).
+3. To serve: 1/2 rack (325 g) on a warm board or butcher paper with 30 ml vinegar wash on the side and 100 g slaw; serve at once.
+st 0–4 °C 72 h. Reheat to core ≥ 75 °C.
+
+@@ 3b583bd7
+## PICKLED ONIONS
+1. Top and tail the onions; peel.
+2. Toss with the salt; dry-brine 24 h at 0–4 °C; rinse and dry.
+3. Boil the vinegar, sugar and spices 2 min; cool.
+4. Sterilise the jars at 120 °C 15 min; fill with onions; cover completely with the vinegar.
+5. Seal; label: 1 Gluten (malt vinegar) · 10 Mustard (mustard seeds); date; mature 3 weeks before use.
+6. To serve: 50 g pickled onions (3–4) in a small dish with a ploughman's or pie, taken with a clean spoon; serve at room temperature.
+st Sealed jars ambient 3 months; opened 0–4 °C 4 weeks.
+
+@@ e698c464
+## BATCH
+1. Scrub and peel the beetroot; cut into 2 cm cubes (not grated).
+2. Dissolve the salt in the water (1 % brine).
+3. Pack the beetroot and sliced ginger in a sanitised jar; cover with brine; weigh down.
+4. Ferment at 20 °C 5–7 days until tangy (pH ≤ 4.2); skim daily; discard if mouldy.
+5. Strain; chill to 0–4 °C; reuse the beets once.
+6. Label: none of the 14 declared allergens; name, date and use-by.
+7. To serve: 150 g per portion in a chilled glass at 4–6 °C.
+st 0–4 °C max 3 weeks.
+
+@@ e965fc9f
+## BATCH
+1. Add the grains to fresh milk in a clean jar; cover with a cloth.
+2. Ferment at 20–22 °C for 24 h until thickened and tangy.
+3. Strain the grains with a plastic sieve; refresh them in fresh milk.
+4. Chill the kefir to 0–4 °C; optional second ferment with fruit 12 h at 0–4 °C.
+5. Label: 7 Milk; name, date and use-by.
+6. Check aroma and texture: clean, tangy and pourable; discard if pink, yellow or mouldy.
+7. To serve: 200 g per portion in a chilled glass at 4–6 °C; stir before pouring.
+st 0–4 °C max 7 days.
+
+@@ 5f98df17
+## BATCH
+1. Brew the tea in 1 L boiling water 10 min; strain; dissolve the sugar; add the remaining cold water (≤ 25 °C).
+2. Add the SCOBY and starter (10 %); cover with cloth; ferment at 22–25 °C for 7–10 days to pH 2.5–3.5 (record).
+3. Keep the SCOBY and 400 ml for the next batch.
+4. Second ferment: bottle with grated ginger; 2–3 days at room temperature; burp daily; chill to 0–4 °C.
+5. Label: none of the 14 declared allergens; contains < 1.2 % alcohol; name, date and use-by.
+6. To serve: 200 g per portion in a chilled glass at 4–6 °C, poured gently to keep the fizz.
+st Bottle in pressure-rated swing-top bottles; burp daily during carbonation; then 0–4 °C max 3 weeks. Contains < 1.2 % alcohol.
+
+@@ b0867500
+## BATCH
+1. Ginger bug: 30 g grated ginger + 30 g sugar + 250 ml water; feed daily 5 days until fizzy.
+2. Wort: simmer 150 g grated ginger with 2.5 L water 15 min; dissolve 300 g sugar; cool below 25 °C; add the lemon juice.
+3. Add 250 ml strained bug; bottle in pressure-rated bottles.
+4. Carbonate 2–3 days at room temperature; burp daily; chill to 0–4 °C.
+5. Label: none of the 14 declared allergens; contains < 1.2 % alcohol; name, date and use-by.
+6. To serve: 250 g per portion in a chilled glass at 4–6 °C, poured gently to keep the fizz.
+st Bottle in pressure-rated swing-top bottles; burp daily during carbonation; then 0–4 °C max 3 weeks. Contains < 1.2 % alcohol.

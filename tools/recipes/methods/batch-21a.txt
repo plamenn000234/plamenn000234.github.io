@@ -1,0 +1,334 @@
+#! Method rewrite batch 21a · 04.12.2026 · Salads: Peruvian solterito, Middle Eastern and North African salads, spring-to-winter bistro salads, Swedish seafood salad, Burmese, Chinese, Japanese, Korean, Thai and Vietnamese salads, vegan lentil salad, banquet caprese.
+
+@@ 7d81e606
+## SALAD
+1. Blanch the broad beans 2 min; refresh in iced water; peel off the skins.
+2. Cook the corn 5 min in salted water; refresh; drain.
+3. Dice the queso fresco and seeded tomatoes 1 cm and the red onion 5 mm; seed and finely dice the rocoto; halve the olives; chop the parsley.
+4. Mix everything with the lime juice, oil and salt; chill 15 min at 0–4 °C.
+5. Label with date and allergens (milk).
+6. To serve: 200 g per portion in a chilled bowl, at ≤ 8 °C.
+st 0–4 °C 24 h.
+
+@@ a4c89e52
+## OLIVE SALAD · 10 PORTIONS
+1. Rinse the olives in cold water; drain; chop roughly.
+2. Toast the walnuts at 170 °C 8 min; cool; chop.
+3. Seed the tomatoes and dice 5 mm; dice the red onion 5 mm; chop the parsley.
+4. Combine with the pomegranate molasses, pul biber, lemon juice and oil; marinate 30 min at 0–4 °C.
+5. Label with date and allergens (nuts).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 60 g per portion in a small bowl with 4 g pomegranate seeds on top.
+st 0–4 °C 48 h.
+
+@@ fbf2bcca
+## BALILA
+1. Soak the chickpeas 12 h with the bicarbonate; rinse.
+2. Simmer in fresh water 1 h 15 min until tender, core ≥ 75 °C; keep 200 g cooking liquid.
+3. Pound the garlic with the salt and cumin; whisk with the lemon and oil.
+4. Toast the pine nuts at 160 °C 6 min.
+5. Toss the hot chickpeas with the dressing and a splash of liquid; top with chopped parsley and pine nuts.
+6. To serve: 150 g per portion in a warm bowl with 5 g olive oil, a pinch of cumin and a lemon wedge, with pita; serve at once.
+st Cooked chickpeas in liquid 0–4 °C 4 days; reheat to core ≥ 75 °C.
+
+@@ 482067d5
+## KISIR · 10 PORTIONS
+1. Mix the fine bulgur with both pastes and the salt; pour over the boiling water; cover 20 min.
+2. Rub with the oil to separate the grains; cool below 10 °C within 90 min.
+3. Dice the tomatoes 5 mm; slice the spring onion; chop the parsley and mint.
+4. Mix in the vegetables, herbs, molasses, lemon, pul biber and cumin (add herbs the same day).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 120 g per portion in romaine leaves, at ≤ 8 °C.
+st 0–4 °C 48 h.
+
+@@ 720ba4ab
+## CARROT SALAD · 10 PORTIONS
+1. Cut the carrots into batons; blanch 4 min al dente; refresh in iced water; drain.
+2. Warm the oil with the crushed garlic and spices 30 s.
+3. Whisk in the juices, blossom water, honey and salt.
+4. Toss the carrots in the dressing; marinate 1 h at 0–4 °C.
+5. Finish with chopped parsley.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 100 g per portion in a chilled bowl with a pinch of cumin, at 6–10 °C.
+st 0–4 °C 72 h.
+
+@@ 89bbf5b4
+## ORANGE SALAD · 10 PORTIONS
+1. Peel the oranges to the flesh; slice 5 mm rounds; keep the juice.
+2. Halve the olives; slice the onion into thin rings.
+3. Arrange the orange with the olives and onion.
+4. Whisk the juice, oil, blossom water, cumin and salt; spoon over.
+5. Dust with paprika; scatter torn mint.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 100 g per portion fanned on a chilled plate, at 6–10 °C.
+st 0–4 °C 12 h.
+
+@@ 1de9f24e
+## SHIRAZI SALAD · 10 PORTIONS
+1. Dice the cucumber, seeded tomato and onion 5 mm.
+2. Keep undressed at 0–4 °C.
+3. Crush the dried mint.
+4. Dress with the lime, oil, dried mint, salt and pepper at service.
+5. Top with torn fresh mint.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. Check each plate at the pass: temperature, portion weight and clean rims.
+9. To serve: 100 g per portion in a chilled bowl, at ≤ 8 °C.
+st Cut vegetables 0–4 °C 12 h. Dress to order.
+
+@@ 2a95f848
+## SALAD
+1. Dice the cucumber, seeded tomato, onion and pepper into even 5 mm cubes.
+2. Chop the herbs; combine with the vegetables at ≤ 5 °C.
+## DRESSING
+1. Thin the tahini with the lemon and water; keep at 0–4 °C.
+2. Dress the vegetables with lemon, oil, sumac and salt just before service.
+3. Label with allergens (sesame).
+4. Taste and correct the seasoning in 1 g steps before service.
+5. To serve: 150 g per portion in a chilled bowl with the tahini spooned over and a little mint, at 4–8 °C.
+st Cut vegetables 0–4 °C 12 h, undressed.
+
+@@ dca3049e
+## TABBOULEH · 10 PORTIONS
+1. Rinse the fine bulgur; soak in the lemon juice and juice from the tomatoes 20 min.
+2. Pick the parsley; chop very finely with a sharp knife (do not bruise); shred the mint.
+3. Dice the tomatoes 5 mm; slice the spring onion.
+4. Combine; keep at 0–4 °C undressed.
+5. Dress with the oil, allspice and salt at service.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 100 g per portion on a chilled plate with 2 baby gem leaves and a lemon wedge, at 4–8 °C; holds 2 h.
+st Components 0–4 °C 24 h. Dress to order.
+
+@@ 831f2326
+## ÇOBAN SALATASI · 10 PORTIONS
+1. Dice the tomatoes, cucumbers and peppers 1 cm.
+2. Slice the onion thinly; rub with the sumac and 1 g salt; rest 10 min.
+3. Chop the parsley; halve the olives.
+4. Keep the cut vegetables covered at 0–4 °C max 12 h.
+5. Whisk the pomegranate molasses, lemon juice, oil and remaining salt.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 100 g vegetables tossed with 10 g dressing per portion, sumac onions and olives on top.
+st Cut vegetables 0–4 °C 12 h. Dress to order.
+
+@@ 22b52ee0
+## SALAD
+1. Peel the kohlrabi deeply; slice 1 mm on a mandoline; salt lightly 5 min; hold in iced water.
+2. Cut the apple into 2 mm matchsticks into the lemon juice; slice the radishes 1 mm.
+## DRESSING
+1. Blend the buttermilk with the dill, mustard and sugar; keep at 0–4 °C.
+2. Drain and dry the kohlrabi.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 100 g kohlrabi overlapped on a cold plate, 30 g apple and radish, 20 g dressing and a drizzle of oil.
+st Sliced kohlrabi 0–4 °C 24 h in iced water. Dressing 0–4 °C 72 h.
+
+@@ 1bc0ef17
+## SALAD
+1. Boil the potatoes in salted water 15 min; cool below 10 °C within 90 min; halve.
+2. Blanch the wild garlic 10 s; refresh; squeeze; blend into the mayonnaise with the lemon.
+3. Pick the crab carefully for shell; season with lemon and salt; keep at 0–4 °C.
+4. Dress the potatoes with half the mayonnaise.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 110 g potatoes, 50 g crab, 20 g mayonnaise and watercress per portion on a chilled plate.
+st Crab 0–4 °C 24 h. Dressed potatoes 0–4 °C 24 h.
+
+@@ a4221897
+## SALAD
+1. Blend 300 g tomato trimmings with a little salt; hang in muslin 6 h at 0–4 °C for clear tomato water.
+2. Cut the tomatoes in varied shapes; season with fleur de sel 10 min before service.
+3. Slice the shallots into thin rings; marinate in the vinegar 10 min.
+4. Keep cut tomatoes at room temperature max 2 h.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 160 g tomatoes, 30 g tomato water, 6 g basil oil, 10 g croûtons and shallot rings per portion.
+st Tomato water 0–4 °C 48 h. Never refrigerate whole tomatoes.
+
+@@ 7346922e
+## SALAD
+1. Top the beans; blanch 3 min; refresh in iced water; drain.
+2. Toast the hazelnuts at 170 °C 8 min; rub off the skins; chop.
+3. Whisk the mustard, vinegar, chopped shallot and oil; season.
+4. Dress the beans no more than 15 min before service (acid turns them grey).
+5. Add the hazelnuts and chopped tarragon.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 150 g per portion on a plate.
+st Blanched beans 0–4 °C 48 h. Dressed: serve within 30 min.
+
+@@ a1f5d69c
+## SALAD
+1. Peel the blood oranges to the flesh; slice 5 mm.
+2. Shave the fennel 1 mm into iced water; drain and dry.
+3. Chop the pistachios; pick the mint.
+4. Keep the components covered at 0–4 °C.
+5. Season with salt and oil at service.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 70 g orange, 50 g fennel, 15 g pomegranate, mint, 5 g pistachios and 6 g oil per portion.
+st Sliced oranges 0–4 °C 24 h.
+
+@@ 605596e1
+## SALAD
+1. Blanch the asparagus 2 min and peas 1 min; refresh in iced water.
+2. Slice the champignons; boil the eggs 9 min; cool; quarter.
+3. Keep all seafood at 0–4 °C until plating.
+## DRESSING
+1. Mix the mayonnaise, crème fraîche, chilli sauce, mustard and salt; keep at 0–4 °C.
+2. Arrange the lettuce, vegetables and seafood; add the eggs, lemon and dill.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 220 g per portion with dressing on the side, kept below 5 °C.
+st Components 0–4 °C 24 h. Assembled 4 h.
+
+@@ 79b29d66
+## SALAD
+1. Boil the beetroot in salted water 60 min until tender; peel while warm.
+2. Dice 1.5 cm.
+3. Whisk the oil, vinegar, sugar, cumin, orange blossom water and salt.
+4. Toss with the warm beetroot; cool below 10 °C within 90 min.
+5. Label with date and allergens (sulphites).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 120 g per portion in a bowl with chopped parsley, at 6–10 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 20337522
+## OCTOPUS
+1. Simmer the octopus with the bay, onion and salt 50–60 min until a skewer slides in, core ≥ 63 °C (record).
+2. Cool in the liquid below 10 °C within 90 min; cut into 1.5 cm pieces.
+## SALAD
+1. Boil the diced potatoes 10 min; cool.
+2. Whisk the lemon, oil and harissa.
+3. Toss with the octopus, potato, sliced celery and onion, capers and olives; chill to ≤ 5 °C.
+4. To serve: 110 g per portion in a chilled bowl with chopped parsley and a lemon wedge, at 6–10 °C.
+st 0–4 °C 48 h.
+
+@@ afc10dc4
+## SALAD
+1. Dice the tomatoes, cucumbers and peppers 5 mm; chop the onion finely; chop the parsley and mint.
+2. Keep the cut vegetables drained at 0–4 °C.
+3. Whisk the tahini with a little water and salt to a thin drizzle.
+4. To order: dress 150 g salad with lemon, oil, cumin and salt.
+5. Label with allergens (sesame).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 160 g per portion in a chilled bowl with 6 g tahini drizzled over and a little mint, at 4–8 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 8b68648c
+## MECHOUIA
+1. Grill the peppers, tomatoes, onion and chilli whole over a flame until blackened; cover 10 min; peel and seed.
+2. Pound the garlic with the caraway, coriander seed and salt.
+3. Chop the vegetables finely with a knife; mix with the spice paste, lemon and oil.
+4. Cool below 10 °C within 90 min.
+## GARNISH
+1. Boil the eggs 9 min; cool; quarter.
+2. To serve: 120 g mechouia per portion topped with 20 g flaked tuna, egg quarters, capers, olives and a thread of olive oil.
+st 0–4 °C 48 h, covered.
+
+@@ 98e2739e
+## SALAD
+1. Mix the laphet with the oil, lime, fish sauce and chopped chilli; keep at 0–4 °C.
+2. Shred the cabbage; dice the tomato.
+3. Pound the dried shrimp.
+4. At service toss the laphet with the cabbage and tomato.
+5. Top with the fried beans, peanuts, sesame, fried garlic and shrimp.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion piled on a plate, or in separate mounds for the guest to mix at the table.
+st Dressed laphet 0–4 °C 7 days. Assemble to order.
+
+@@ b8e59242
+## SALAD
+1. Rinse the kelp well; blanch 2 min with a splash of vinegar; shock in iced water.
+2. Cut into 5 mm strips; julienne the carrot; mince the garlic.
+## DRESSING
+1. Mix the soy, black vinegar, sugar, chilli oil, sesame oil and salt.
+2. Toss with the kelp, carrot, garlic and coriander; rest 20 min at 0–4 °C.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 80 g per portion in a chilled small bowl, coriander on top, at ≤ 8 °C.
+st 0–4 °C 72 h.
+
+@@ b28b7b94
+## DRESSING
+1. Dissolve the sugar in the soy, vinegar and water; add the sesame oil; chill.
+## NOODLES
+1. Boil the noodles 1–2 min; rinse under cold water; drain well.
+## TOPPINGS
+1. Make thin omelettes (kinshi tamago) cooked through; slice into fine threads.
+2. Julienne the ham and cucumber; blanch the sprouts 30 s and chill; cut the tomatoes into wedges.
+3. To serve: 130 g noodles per portion with toppings arranged radially, 50 ml dressing, sesame, beni shoga and a dab of karashi.
+st Toppings 0–4 °C 24 h; dressing 0–4 °C 7 days. Plate to order.
+
+@@ 96793ab1
+## SUNOMONO · 10 PORTIONS
+1. Slice the cucumber paper-thin; salt 10 min; squeeze.
+2. Dissolve the sugar in the vinegar and soy.
+3. Squeeze the wakame dry; cut into bite-size pieces.
+4. Toss the cucumber and wakame in the dressing; chill 15 min.
+5. Top with toasted sesame.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 70 g per portion in a small chilled bowl, at ≤ 5 °C.
+st Same day.
+
+@@ fce70b95
+## SALAD
+1. Julienne the radish 3 mm.
+2. Toss with the salt and sugar; rest 15 min; squeeze out 30–50 ml liquid.
+3. Rub with the gochugaru until red.
+4. Add the fish sauce, vinegar, crushed garlic, sliced spring onion and sesame; mix.
+5. Chill at 0–4 °C.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 80 g per portion in a small chilled bowl as banchan, at ≤ 8 °C.
+st 0–4 °C 72 h.
+
+@@ 861abc0f
+## RICE & HERBS
+1. Cool the cooked rice below 10 °C within 90 min.
+2. Slice the lemongrass, lime leaves, shallots and beans finely.
+3. Toast the coconut; pound the dried shrimp; segment the pomelo.
+## BUDU DRESSING
+1. Simmer all the dressing ingredients 10 min to a light syrup; strain; cool.
+2. Arrange the rice with the herbs and toppings around it.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 210 g rice and herbs per portion on a chilled plate with 35 g dressing for the guest to mix in.
+st Dressing 0–4 °C 2 weeks. Assemble to order.
+
+@@ 6cf2b3e1
+## LARB · 10 PORTIONS
+1. Cook the mince with the water in a dry pan, breaking it up, 5–6 min to core ≥ 75 °C (record); do not brown.
+2. Off the heat season with the fish sauce, lime and chilli flakes.
+3. Slice the shallots and spring onion; pick the herbs.
+4. Fold in the roasted rice powder, shallot, spring onion, mint and coriander.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 160 g per portion, warm, with crisp lettuce leaves, cucumber and cabbage wedges.
+st Serve within 2 h; do not reheat.
+
+@@ 9bdddd4d
+## GOI GA · 10 PORTIONS
+1. Poach the chicken at 80 °C 15 min to core ≥ 75 °C (record); cool below 10 °C within 90 min; shred.
+2. Shred the cabbage and carrot finely; soak the onion slices in iced water 10 min.
+3. Mix the fish sauce, lime, sugar, crushed garlic and chopped chilli.
+4. Toss everything with the dressing and herbs.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 180 g per portion in a bowl with peanuts and fried shallots on top, at ≤ 8 °C.
+st Components 0–4 °C 24 h. Dress to order.
+
+@@ b4a07393
+## SALAD
+1. Cook the lentils 20 min, keeping a bite; drain; cool below 10 °C within 90 min.
+2. Roast the squash cubes with the oil and cumin at 210 °C 25 min; cool.
+3. Massage the shredded kale with the salt; slice the red onion finely.
+4. Mix all with the herbs.
+## DRESSING
+1. Whisk the molasses, lemon and oil; dress the salad 30 min before service.
+2. To serve: 220 g per portion at room temperature with pomegranate seeds and herbs on top; serve within 4 h.
+st 0–4 °C 48 h.
+
+@@ a14bd1bd
+## COMPONENTS
+1. Slice the tomatoes 8 mm; halve cherry varieties; season with salt 10 min before plating.
+2. Slice the focaccia 3 mm; bake at 160 °C 10 min until crisp; store airtight.
+3. Drain the mozzarella; tear into 40 g pieces 20 min before plating.
+4. Label the plating sheet with allergens (gluten, milk, nuts, sulphites).
+5. To serve: 50 g tomatoes, 40 g mozzarella, 6 g pesto, 1.5 g balsamic, 3 g oil, 12 g focaccia crisp and basil per plate, at 12–15 °C.
+st Mozzarella 0–4 °C per supplier. Cut tomatoes 2 h at room temperature, then discard. Crisps airtight 48 h.
+
