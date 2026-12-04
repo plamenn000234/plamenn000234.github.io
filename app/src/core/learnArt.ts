@@ -113,7 +113,7 @@ ART["five-rules"] = () => {
   s += up(5, "5 °C", "fridge limit") + up(63, "63 °C", "hot holding") + dn(-18, "−18 °C", "freezer") + dn(75, "75 °C", "cook, reheat", AC);
   s += T((x(5) + x(63)) / 2, 89, "DANGER ZONE", { fw: 800, fs: 14, c: AC, ls: 0.4 });
   s += `</svg>`;
-  return fig("Temperature zones", "Keep food out of the danger zone, or move it through fast.", s, "Fridge 0–4 °C. Cool cooked food from 63 °C to below 10 °C within 2 h. Reheat once, to 75 °C core.");
+  return fig("Temperature zones", "Keep food out of the danger zone, or move it through fast.", s, "Fridge 0–4 °C. Cool cooked food from 60 °C to below 10 °C within 90 min. Reheat once, to 75 °C core.");
 };
 ART["core-temps"] = ART["five-rules"];
 
@@ -152,7 +152,7 @@ ART["combi-oven"] = () => {
 
 ART["blast-chiller"] = () => {
   const s = pic("chiller", 223, 270, { marks: [[96, 64, 1], [124, 140, 2], [62, 236, 3]] });
-  const k = [["Control panel", "pick the cycle; probe in the thickest piece; log start, end and core temperatures."], ["Load it hot", "70 → 3 °C within 90 min. GN 50–65 mm deep, food up to 5 cm, spaced."], ["Vents", "keep them clear and do not overload: the air must move."]];
+  const k = [["Control panel", "pick the cycle; probe in the thickest piece; log start, end and core temperatures."], ["Load it hot", "60 °C → below 10 °C within 90 min. GN 50–65 mm deep, food up to 5 cm, spaced."], ["Vents", "keep them clear and do not overload: the air must move."]];
   const cyc = `<div class="tg"><span><b>Soft</b>air about 0 °C, delicate food</span><span><b>Hard</b>air to −20 °C, braises, rice</span><span><b>Freeze</b>−18 °C core within 240 min</span></div>`;
   return fig("Blast chiller", "Straight from the stove into the chiller, never cooled on the bench.", mid(s) + keys(k) + cyc, "Cook-chill: store at 0–4 °C, regenerate to 75 °C core.");
 };
