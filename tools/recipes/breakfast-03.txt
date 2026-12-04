@@ -1,0 +1,252 @@
+#! Hotel breakfast pack 04.12.2026 · fruit, porridge, juices & yoghurt (15).
+
+=== Melon Platter · Cantaloupe, Honeydew & Watermelon · Cutting Yields
+at Breakfast / Fruit & Compotes · N 50 · pg 80 · portions
+tag Breakfast
+## MELONS
+Cantaloupe melon | 2500
+part Cantaloupe melon 0.55
+Honeydew melon | 2500
+part Honeydew melon 0.55
+Watermelon | 4000
+part Watermelon 0.55
+Mint leaves | 20
+Yield | 4000
+1. Wash the melons in cold running water and dry before cutting (surface bacteria travel with the knife).
+2. Top and tail; stand upright; cut away the rind in strips following the curve; halve; scoop the seeds.
+3. Cut into 8 mm crescents or 2.5 cm cubes. Record yields: cantaloupe ≈ 55 %, honeydew ≈ 55 %, watermelon ≈ 50 %.
+4. Display on chilled platters at ≤ 5 °C in small batches; replace every 45 min; max 2 h.
+5. To serve: 80 g mixed melon per portion; garnish with mint.
+st Cut melon 0–4 °C 24 h covered. Whole melons ambient until ripe, then 0–4 °C.
+
+=== Grilled Grapefruit · Brown Sugar · Mint
+at Breakfast / Fruit & Compotes · N 20 · pg 160 · portions
+tag Breakfast
+## GRAPEFRUIT
+Pink grapefruit | 3500
+part Pink grapefruit 0.5
+Demerara sugar | 200
+Mint leaves | 10
+Yield | 3200
+1. Halve the grapefruit across; run a serrated knife around each segment to loosen.
+2. Sprinkle each half with 10 g demerara; caramelise under a hot salamander 3–4 min or with a blowtorch.
+3. To serve: 1 half (160 g) warm, with a mint leaf; warn guests on statins (grapefruit interaction) via the menu note.
+st Halved prepped fruit 0–4 °C 24 h covered.
+
+=== Apricot & Cardamom Compote · for Yoghurt & Porridge
+at Breakfast / Fruit & Compotes · N 30 · pg 50 · portions
+tag Breakfast
+## COMPOTE
+Dried apricots | 600
+Water | 900
+Sugar | 80
+Cardamom | 3
+Lemon juice | 30
+Orange zest | 5
+Yield | 1500
+1. Crush the cardamom pods; simmer all ingredients covered 20 min until the apricots are plump and the syrup glossy.
+2. Cool below 10 °C within 90 min.
+3. To serve: 50 g per portion over yoghurt, porridge or pancakes.
+st 0–4 °C 7 days.
+
+=== Baked Pears · Vanilla & Honey · Breakfast Buffet
+at Breakfast / Fruit & Compotes · N 20 · pg 120 · portions
+tag Breakfast
+## PEARS
+Pears | 2600
+Honey | 150
+Butter | 60
+Vanilla pod | 1
+Lemon juice | 30
+Water | 200
+Yield | 2400
+1. Halve and core the pears; lay cut-side up in a gastronorm.
+2. Warm the honey, butter, water, lemon and split vanilla; pour over.
+3. Bake at 180 °C 25–30 min, basting twice, until tender.
+4. To serve: 1 pear half (120 g) with syrup, warm or chilled.
+st 0–4 °C 72 h.
+
+=== Tropical Fruit Platter · Pineapple, Papaya, Mango & Dragon Fruit · Cutting Yields
+at Breakfast / Fruit & Compotes · N 50 · pg 80 · portions
+tag Breakfast
+## FRUIT
+Pineapple | 3000
+part Pineapple 0.5
+Papaya | 1500
+part Papaya 0.65
+Mango | 1500
+part Mango 0.6
+Dragon fruit | 1000
+part Dragon fruit 0.7
+Limes | 200
+Yield | 4000
+1. Wash all fruit; cut on a dedicated fruit board.
+2. Pineapple: top, tail, peel, quarter, remove the core; slice 8 mm (yield ≈ 50 %).
+3. Papaya: peel, halve, seed, cut wedges (≈ 65 %). Mango: cheeks, crosshatch or slice (≈ 60 %). Dragon fruit: peel, cut wedges (≈ 70 %).
+4. Display at ≤ 5 °C; squeeze lime over papaya; replace every 45 min.
+5. To serve: 80 g per portion.
+st Cut fruit 0–4 °C 24 h covered.
+
+=== Berry Bowl · Buffet Display · Strawberries, Blueberries & Raspberries
+at Breakfast / Fruit & Compotes · N 50 · pg 50 · portions
+tag Breakfast
+## BERRIES
+Strawberries | 1200
+Blueberries | 700
+Raspberries | 600
+Mint leaves | 10
+Yield | 2400
+1. Rinse strawberries and blueberries just before use in cold water; dry on paper. Never wash raspberries in advance (they collapse); check for mould.
+2. Hull and halve the strawberries.
+3. Display in small chilled bowls over ice; replace every 45 min.
+4. To serve: 50 g per portion.
+st Washed berries 0–4 °C 24 h.
+
+=== Spiced Pineapple Compote · Star Anise & Lime
+at Breakfast / Fruit & Compotes · N 30 · pg 50 · portions
+tag Breakfast
+## COMPOTE
+Pineapple | 2400
+part Pineapple 0.5
+Sugar | 120
+Star anise | 3
+Lime juice | 40
+Water | 200
+Yield | 1500
+1. Peel and core the pineapple; dice 1 cm (≈ 1.2 kg).
+2. Simmer with sugar, star anise and water 10 min until translucent; add lime.
+3. Cool below 10 °C within 90 min.
+4. To serve: 50 g per portion with yoghurt, coconut pancakes or porridge.
+st 0–4 °C 5 days.
+
+=== Steel-Cut Oats · Brown Sugar · Cream
+at Breakfast / Porridge, Cereals & Smoothies · N 20 · pg 250 · portions
+tag Breakfast / Pasta, rice & grains
+## OATS
+Steel-cut oats | 1000
+Water | 3000
+Whole milk | 1000
+Salt | 6
+Yield | 4500
+1. Soak the oats in the water overnight at 0–4 °C (halves the cooking time).
+2. Bring to the boil with the milk and salt; simmer 20–25 min, stirring, until creamy with a bite. Hold at ≥ 63 °C max 2 h, loosening with hot milk.
+## TOPPING
+Light brown sugar | 200
+Single cream | 300
+Yield | 500
+1. To serve: 225 g oats, 10 g brown sugar and 15 g cream per bowl.
+st Cooked oats 0–4 °C 72 h; reheat with milk to ≥ 75 °C.
+
+=== Pshennaya Kasha · Millet & Pumpkin Porridge · Butter
+at Breakfast / Porridge, Cereals & Smoothies · N 20 · pg 250 · portions
+tag Breakfast / Pasta, rice & grains / Eastern Europe & Caucasus
+## KASHA
+Millet | 800
+Pumpkin | 1500
+Water | 1500
+Whole milk | 1500
+Sugar | 80
+Salt | 8
+Butter | 150
+Yield | 5000
+1. Rinse the millet in hot water 3 times (removes bitterness).
+2. Simmer the diced pumpkin in the water 10 min; add the millet; cook 10 min; add milk, sugar and salt; cook 15 min more, stirring, until thick.
+3. Rest covered 10 min; stir in the butter. Hold at ≥ 63 °C max 2 h.
+4. To serve: 250 g per bowl.
+st 0–4 °C 72 h; reheat with milk to ≥ 75 °C.
+
+=== Mannaya Kasha · Semolina Milk Porridge · Butter & Jam
+at Breakfast / Porridge, Cereals & Smoothies · N 20 · pg 230 · portions
+tag Breakfast / Pasta, rice & grains / Eastern Europe & Caucasus
+## KASHA
+Whole milk | 3600
+Semolina | 400
+Sugar | 120
+Salt | 6
+Butter | 100
+Raspberry jam | 400
+Yield | 4600
+1. Bring the milk with sugar and salt to the boil.
+2. Rain in the semolina while whisking continuously; simmer 5 min, stirring, until smooth and thick.
+3. Rest 5 min; stir in butter. Hold at ≥ 63 °C max 1 h (thickens; loosen with hot milk).
+4. To serve: 210 g kasha and 20 g jam per bowl.
+st 0–4 °C 48 h.
+
+=== Watermelon & Mint Juice · Fresh Pressed
+at Breakfast / Porridge, Cereals & Smoothies · N 20 · pg 200 · glasses
+tag Drinks
+## JUICE
+Watermelon | 7000
+part Watermelon 0.55
+Mint leaves | 20
+Lime juice | 60
+Yield | 4000
+1. Wash and dry the watermelon; peel; cut into chunks (≈ 4 kg flesh).
+2. Blend with the mint in batches; strain through a fine sieve; add lime.
+3. Keep at 0–4 °C; serve in a chilled dispenser on ice; stir before pouring.
+4. To serve: 200 g per glass.
+st 0–4 °C 24 h.
+
+=== Cold-Pressed Pineapple, Mint & Lime Juice
+at Breakfast / Porridge, Cereals & Smoothies · N 20 · pg 200 · glasses
+tag Drinks
+## JUICE
+Pineapple | 6500
+part Pineapple 0.5
+Mint leaves | 30
+Lime juice | 100
+Yield | 4000
+1. Peel and core the pineapples; cut into chunks (≈ 3.5 kg).
+2. Press through a cold-press juicer with the mint; add lime; skim the foam.
+3. To serve: 200 g per glass, over ice on request.
+st 0–4 °C 24 h.
+
+=== Yoghurt & Toppings Bar · Natural, Greek & Plant-Based · Buffet
+at Breakfast / Porridge, Cereals & Smoothies · N 50 · pg 100 · portions
+tag Breakfast
+## YOGHURTS
+Natural yoghurt | 1500
+Greek yoghurt | 1500
+Coconut yoghurt | 800
+Yield | 3800
+1. Keep the yoghurts in their own chilled bowls on ice at ≤ 5 °C, each with a separate spoon and allergen label (milk; plant-based labelled vegan).
+## TOPPINGS
+Honey almond granola | 600
+Mixed seeds | 200
+Honey | 300
+Mixed berries | 500
+Yield | 1600
+1. Set toppings in small bowls; nuts and seeds clearly labelled; replace rather than top up.
+2. To serve: 75 g yoghurt and 25 g toppings per portion.
+st Opened yoghurt 0–4 °C 72 h. Display max 2 h at ≤ 5 °C.
+
+=== Kefir Breakfast Smoothie · Oats & Berries
+at Breakfast / Porridge, Cereals & Smoothies · N 20 · pg 250 · glasses
+tag Drinks
+## SMOOTHIE
+Kefir | 3000
+Rolled oats | 300
+Mixed berries | 1200
+Bananas | 600
+Honey | 120
+Yield | 5000
+1. Soak the oats in a third of the kefir 30 min.
+2. Blend with the remaining kefir, berries, peeled bananas and honey until smooth.
+3. To serve: 250 g per glass, made in batches of max 2 L; keep at 0–4 °C.
+st 0–4 °C 12 h.
+
+=== Granola Parfait Cups · Yoghurt, Berry Compote & Granola · Grab & Go
+at Breakfast / Porridge, Cereals & Smoothies · N 30 · pg 180 · cups
+tag Breakfast
+## PARFAIT
+Greek yoghurt | 3000
+Vanilla pod | 1
+Honey | 150
+Mixed berry compote | 1200
+Honey almond granola | 1000
+Yield | 5400
+1. Sweeten the yoghurt with honey and vanilla seeds.
+2. Layer in 30 cups: 20 g compote, 50 g yoghurt, 20 g compote, 55 g yoghurt (145 g per cup before granola).
+3. Lid and label (date, allergens: milk, nuts, gluten); top with 35 g granola in a separate lid tray or just before service to stay crisp.
+4. To serve: 1 cup (180 g) per portion.
+st Assembled cups without granola 0–4 °C 48 h.
