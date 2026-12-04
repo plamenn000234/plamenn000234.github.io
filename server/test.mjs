@@ -1,5 +1,5 @@
 // API tests for server/worker.js on Node (no Cloudflare needed): node --no-warnings server/test.mjs
-import worker, { tick } from "./worker.js";
+import worker, { tick, digest } from "./worker.js";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
 async function api(method, path, body, token) {
@@ -165,6 +165,18 @@ await test("reminders: subscribe, cron wakes once a day at local time, message, 
   eq(await tick(T, at("2026-12-06T08:10:00Z")), 0, "pack only on its day... card window passed");
   const G = { ...E, FETCH: async () => new Response("", { status: 410 }) }; await tick(G, at("2026-12-07T07:05:00Z"));
   eq((await api("POST", "/push/msg", { endpoint: ep })).j.msg, null, "removed");
+});
+await test("weekly digest: Monday 06 UTC only, once a week, counts and errors in the mail", async () => {
+  await api("POST", "/ev", { v: "3.9", ev: ["open", "open", "view:recipe", "tool:yield", "file:pdf", "cook:done"] });
+  await api("POST", "/err", { v: "3.9", e: [{ m: "TypeError: x is undefined", s: "a.js:1", r: "#today" }] });
+  const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
+  const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
+  const mon = new Date(); mon.setUTCDate(mon.getUTCDate() + ((8 - mon.getUTCDay()) % 7 || 7)); mon.setUTCHours(6, 5, 0, 0);
+  // events were counted today; the digest covers the 7 days before its Monday, so look at the Monday after them
+  eq(await digest(M, mon.getTime() - 3600e3), false, "05 UTC: not yet"); eq(await digest({ ...M, DIGEST: undefined }, mon.getTime()), false, "no binding");
+  eq(await digest(M, mon.getTime()), true, "sent"); eq(await digest(M, mon.getTime() + 600e3), false, "once");
+  const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString();
+  eq(sent[0].t, "owner@example.com", "to"); ok(/Opens: [2-9]/.test(body) && /PDF 1/.test(body) && /Cook mode finished: 1/.test(body) && /TypeError/.test(body), body);
 });
 await test("delete account removes data and owned kitchens; sign out", async () => {
   eq((await api("DELETE", "/me", null, chef.token)).j.ok, true, "delete");

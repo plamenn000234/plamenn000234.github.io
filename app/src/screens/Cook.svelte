@@ -60,7 +60,7 @@
   function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) toast.show("Last step done. Service!", "proud"); }
   // the last step: Fuego is proud of the dish, then back to the recipe
   let leaving = false;
-  function finish() { win(); if (leaving) return; if (!fuegoSet.v.on || still() || !fuego.count) return exit(); leaving = true; fuego.cue("proud"); setTimeout(exit, 1300); }
+  function finish() { win("cook:done"); if (leaving) return; if (!fuegoSet.v.on || still() || !fuego.count) return exit(); leaving = true; fuego.cue("proud"); setTimeout(exit, 1300); }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
