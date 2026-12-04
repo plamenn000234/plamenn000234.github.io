@@ -1,0 +1,332 @@
+#! Method rewrite batch 19a · 04.12.2026 · Breakfast: German pan, granola, Greek egg dishes and pies, yoghurt bowls, healthy breakfasts, Indian and Sri Lankan breakfasts, Italian colazione, kids eggs, Latin American breakfasts, waffle station, grab-and-go pots.
+
+@@ cb0805df
+## PAN
+1. Boil the potatoes in their skins in salted water 20–25 min until a knife slides in; drain; cool below 10 °C within 90 min; peel and slice 5 mm.
+2. Dice the roast pork 1.5 cm; cut the bacon into 1 cm lardons; slice the onion thinly.
+3. Render the bacon in a wide pan over medium heat 5 min; add the butter and potatoes; fry 10–12 min, turning, until crisp and golden.
+4. Add the onion and pork; fry 5 min until the onion is soft and the pork is hot through.
+5. Beat the eggs with the milk, salt and pepper; pour over; stir gently over low heat 2–3 min until just set, core ≥ 72 °C (record). Cook per 3–4 portions.
+6. To serve: 320 g per portion in a warm pan or on a warm plate, 2 g chives scattered over, 40 g sliced gherkins alongside; serve at once.
+st Boiled potatoes and roast pork 0–4 °C 72 h. Pan: cook to order.
+
+@@ 19d976dd
+## GRANOLA
+1. Heat the oven to 150 °C; line 2 trays with baking paper.
+2. Mix the buckwheat groats, pumpkin and sunflower seeds, flaked almonds, coconut and cinnamon in a large bowl.
+3. Warm the maple syrup and oil to 40 °C; pour over the dry mix; toss until every grain is coated.
+4. Spread 1 cm thick on the trays; bake 25–30 min, stirring every 10 min, until evenly golden.
+5. Cool completely on the trays (it crisps as it cools); break into clusters.
+6. Store in airtight tubs; label with name, date and allergens (nuts). Use a dedicated scoop to keep it gluten-free.
+7. To serve: 50 g per portion in a bowl with 150 g yoghurt or 150 g cold milk.
+st Airtight, ambient, 3 weeks.
+
+@@ c5312739
+## KAGIANAS · 10 PORTIONS
+1. Dice the syglino (or smoked pork belly) 1 cm; render in the olive oil over medium heat 5 min until lightly crisp.
+2. Halve the tomatoes and grate them, discarding the skins; add to the pan with the salt; cook 8–10 min until thick and jammy.
+3. Beat the eggs lightly; pour over the tomato; stir gently over low heat 2–3 min until softly set, core ≥ 72 °C (record). Cook per 2–3 portions.
+4. Fold in the crumbled feta off the heat; season with pepper.
+5. To serve: 150 g per portion in a small warm pan with 40 g country bread alongside; cook to order and serve at once.
+st Tomato base 0–4 °C 72 h. Eggs: cook to order.
+
+@@ 61a8db0c
+## DOUGH
+1. Mix the flour and salt; add the water, olive oil and lemon juice; knead 8 min to a soft, smooth dough.
+2. Cover; rest 30 min at room temperature; divide into 12 balls of 68 g.
+## FILLING
+1. Drain the mizithra in a sieve at 0–4 °C 2 h; crumble.
+2. Flatten each dough ball to 10 cm; put 50 g mizithra in the centre; gather the edges and pinch to seal.
+3. Rest 5 min; roll out gently to a 20 cm disc without breaking the skin.
+4. Heat a heavy pan over medium heat with 5 g oil; cook each pie 2–3 min per side until spotted brown and the cheese is hot, core ≥ 75 °C (record).
+## SERVICE
+1. Warm the honey to 40 °C.
+2. To serve: 1 pie (120 g) per portion on a warm plate, 12 g warm honey drizzled over; serve at once.
+st Raw discs between paper 0–4 °C 24 h. Cook to order.
+
+@@ 58c8458d
+## DOUGH
+1. Mix the flour and salt; add the water, olive oil and lemon juice; knead 8 min until smooth and elastic.
+2. Cover and rest 30 min at room temperature.
+## FILL & COOK · 10 PCS
+1. Divide the dough into 10 balls of 82 g; flatten each to 10 cm.
+2. Put 50 g crumbled myzithra in the centre; gather the edges and seal; rest 5 min.
+3. Roll gently to 20 cm discs; keep between baking paper.
+4. Cook in a lightly oiled pan (4 g oil each) over medium heat 3 min per side until golden with brown spots, core ≥ 75 °C (record).
+5. To serve: 1 pie (145 g) per portion on a warm plate, 15 g honey drizzled on top; serve at once.
+st Uncooked pies 0–4 °C 24 h. Cook to order.
+
+@@ 725a82e3
+## STRAPATSADA · 10 PORTIONS
+1. Halve the tomatoes and grate them, discarding the skins.
+2. Cook the tomato in the oil with 1 g salt over medium heat 10 min until jammy (1000 → ≈ 600 g).
+3. Beat the eggs with the remaining salt; pour into the tomato; stir gently over low heat 2–3 min until softly set, core ≥ 72 °C (record). Cook per 2–3 portions.
+4. Fold in the crumbled feta off the heat; finish with sliced spring onion, oregano and pepper.
+5. To serve: 160 g per portion in a small warm pan or on a warm plate, 40 g bread alongside; cook to order and serve at once.
+st Tomato base 0–4 °C 72 h. Eggs: cook to order.
+
+@@ a1aea73c
+## TIGANITES · 30 PCS
+1. Whisk the flour, baking powder, sugar and salt; add the water and olive oil; whisk to a thick, smooth batter; rest 30 min.
+2. Toast the walnuts at 170 °C 6 min; chop; warm the honey to 40 °C with the cinnamon.
+3. Heat 1 cm sunflower oil in a heavy pan to 170 °C (probe).
+4. Fry 35 g spoonfuls 1–2 min per side until puffed and golden; drain on paper. Fry in small batches to keep the oil at 170 °C.
+5. To serve: 3 pancakes (140 g) per portion on a warm plate, 20 g warm honey, 10 g walnuts and a pinch of the cinnamon honey; serve at once.
+st Batter 0–4 °C 12 h. Fry to order.
+
+@@ d303517c
+## YIAOURTI ME VISSINO · 10 PORTIONS
+1. Cook the cherries with the sugar and lemon juice over medium heat 15 min, skimming, until syrupy (600 → ≈ 470 g).
+2. Cool the compote below 10 °C within 90 min; chill in a covered tub; label with date.
+3. Toast the pistachios at 160 °C 6 min; cool; chop roughly.
+4. Keep the strained yoghurt at 0–4 °C until service.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 150 g yoghurt in a chilled bowl, 45 g compote spooned over and 3 g chopped pistachio on top.
+st Compote 0–4 °C 2 weeks. Assembled: 4 h at 0–4 °C.
+
+@@ 44051f36
+## BASE
+1. Keep the açaí, berries and peeled bananas frozen at −18 °C; chill the oat milk at 0–4 °C.
+2. Slice and freeze half the bananas; reserve the other half fresh for topping.
+3. Per 2 bowls: blend 200 g açaí, 80 g frozen banana, 100 g berries and 60 ml oat milk on pulse until thick soft-serve; scrape down; do not over-blend.
+## TOPPINGS
+1. Slice the remaining banana 5 mm to order; rinse the blueberries.
+2. Spread 260 g base in a chilled bowl; arrange banana, 30 g granola, 20 g blueberries and 4 g coconut in rows.
+3. To serve: 330 g per portion (260 g base, 70 g toppings) in a chilled bowl with a spoon; serve at once.
+st Blend to order; base max 15 min at 0–4 °C.
+
+@@ ef94cb6d
+## FRITTATA
+1. Line a GN 1/1 (65 mm) with baking paper; heat the combi to 160 °C, 30 % steam.
+2. Dice the onion and peppers 1 cm; sauté in the oil 6 min until soft; add the spinach; wilt 1 min; season; spread in the tray.
+3. Whisk the whites, eggs, salt and pepper; pour over the vegetables; crumble the feta on top.
+4. Bake 25–30 min until just set in the centre, core ≥ 75 °C (record); rest 5 min; cut 10 wedges.
+5. For later service cool below 10 °C within 90 min; reheat to core ≥ 75 °C.
+6. To serve: 1 wedge (230 g) on a warm plate with 20 g dressed leaves; serve at once.
+st 0–4 °C 48 h; reheat once to core ≥ 75 °C.
+
+@@ 489732ab
+## OATS
+1. Whisk the milk, skyr, honey and vanilla until smooth.
+2. Stir in the oats and chia; rest 10 min; stir again to break up chia clumps.
+3. Fill 200 g into sealed jars; chill at 0–4 °C for at least 8 h.
+4. Thaw the berries at 0–4 °C overnight in a covered tray; drain.
+5. Label each jar with name, date, use-by and allergens (gluten, milk).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 1 jar (260 g) per portion, 50 g berries on top, at 4–6 °C with a spoon.
+st 0–4 °C 72 h in sealed jars.
+
+@@ 8897808b
+## KIRIBATH
+1. Wash the rice in 3 changes of water; cook in the water at a simmer, covered, 15 min until very soft.
+2. Mix the coconut milk with the salt; stir into the rice; cook on low heat 10 min, stirring, until thick and creamy.
+3. Spread 3 cm thick in an oiled tray; smooth with a banana leaf or oiled spatula; rest 10 min; cut into diamonds.
+4. Keep warm at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## LUNU MIRIS
+1. Slice the red onion finely; pound with the chilli flakes, Maldive fish and salt to a coarse, moist paste.
+2. Stir in the lime juice; taste; keep at 0–4 °C.
+3. To serve: 200 g kiribath diamonds on a plate with 20 g lunu miris and 50 g curry; serve warm or at room temperature.
+st Kiribath same day; 0–4 °C 24 h. Lunu miris 0–4 °C 48 h.
+
+@@ b5d7692b
+## HALWA
+1. Boil the water with the sugar and crushed cardamom 2 min; keep hot.
+2. Roast the semolina in the ghee over low heat 8 min, stirring, until golden and nutty.
+3. Pour in the hot syrup carefully (it spits); stir 3–4 min until the halwa thickens and leaves the pan.
+4. Top with toasted flaked almonds; hold covered at ≥ 63 °C max 2 h.
+## PURI
+1. Mix the flour and salt; add the water; knead 5 min to a firm, smooth dough; rest 20 min covered.
+2. Divide into 20 balls of 45 g; roll to 12 cm rounds.
+3. Fry at 185 °C (probe) one at a time, pressing gently, until puffed and golden, 30–40 s per side; drain.
+## CHANA
+1. Fry the chopped onion in the oil 8 min until golden; add grated ginger 1 min and the chopped tomatoes 5 min.
+2. Add the garam masala, chilli and salt; then the chickpeas and water; simmer 15 min until thick; core ≥ 75 °C (record).
+3. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+4. To serve: 380 g per portion on a warm plate (130 g halwa, 2 puri 90 g, 160 g chana); serve at once.
+st Halwa and chana 0–4 °C 72 h; reheat to core ≥ 75 °C. Puri fried to order.
+
+@@ c342600d
+## SAUCE
+1. Slice the onion and peppers 5 mm; sweat in the oil 15 min until soft.
+2. Add the crushed garlic, cumin, smoked paprika, chilli and harissa; cook 2 min.
+3. Add the tomatoes, salt and sugar; simmer 25 min until thick; taste.
+4. Use hot, or cool below 10 °C within 90 min and reheat to core ≥ 75 °C before baking.
+## BAKE · 2 GN 1/1
+1. Spread the hot sauce 3 cm deep in 2 GN 1/1 trays; make 13 wells per tray; crack in the eggs.
+2. Bake at 180 °C combi 8–10 min until the whites are set and yolks still soft; for vulnerable guests bake until yolks set (core ≥ 70 °C).
+3. To serve: 220 g per portion (1–2 eggs with sauce), 10 g crumbled feta and chopped herbs on top, 50 g flatbread alongside. Bake a new tray every 30 min.
+st Sauce 0–4 °C 72 h. Bake in small batches through service.
+
+@@ 0819a80b
+## CIAMBELLONE · 12 SLICES
+1. Heat the oven to 170 °C; butter and flour a 24 cm ring mould.
+2. Whisk the eggs and sugar 8 min to a thick ribbon.
+3. Add the lemon zest and vanilla seeds; stream in the oil, then the milk, at low speed.
+4. Fold in the sifted flour and baking powder in 3 parts.
+5. Pour into the mould; bake 45–50 min until a skewer comes out clean (core 96 °C).
+6. Cool 10 min in the mould; turn out on a rack; cool completely; dust with icing sugar.
+7. Label with name, date, use-by and allergens (gluten, eggs, milk).
+8. To serve: 1 slice (85 g) per portion on a small plate with coffee.
+st Ambient, covered, 72 h.
+
+@@ a4f004db
+## FROLLINI · 40 PCS
+1. Rub the cold butter into the flour, 150 g sugar, salt and baking powder to fine crumbs.
+2. Add the eggs, cream, honey and vanilla seeds; bring together without kneading; wrap; chill 1 h.
+3. Roll 6 mm on a lightly floured bench; cut with a Ø 6 cm fluted cutter; dip the tops in the remaining sugar.
+4. Bake at 175 °C 12–14 min until pale gold; cool on racks.
+5. Store airtight; label with name, date and allergens (gluten, eggs, milk).
+6. To serve: 2 biscuits (40 g) per portion on a small plate with coffee or milk.
+st Airtight, ambient, 2 weeks.
+
+@@ 7cf87819
+## WHIPPED RICOTTA · 10 PORTIONS
+1. If wet, drain the ricotta in a lined sieve at 0–4 °C overnight.
+2. Toast the walnuts at 160 °C 8 min; cool; chop.
+3. Whip the ricotta with the icing sugar, zest and vanilla seeds 2 min until smooth.
+4. Whip the cream to soft peaks; fold into the ricotta; keep at 0–4 °C.
+5. Label with name, date and allergens (milk, nuts on the side).
+6. To serve: 120 g whipped ricotta in a bowl, 15 g honey drizzled, 15 g walnuts and a dusting of cinnamon; toast or fruit alongside.
+st Whipped ricotta 0–4 °C 48 h. Assemble to order.
+
+@@ 247fc812
+## GLASSA REALE
+1. Beat the icing sugar, pasteurised egg white and lemon juice 3 min to a thick, spreadable glaze.
+2. Cover with cling film on the surface; use within 2 h.
+## ASSEMBLY & BAKE · 20 PCS
+1. Roll the puff pastry to 3 mm; chill 20 min on a tray.
+2. Spread the glaze in a thin, even layer.
+3. Cut 3 × 12 cm strips with a wet knife; pipe a fine line of jam along half of them.
+4. Bake at 180 °C 16–18 min until puffed and the glaze is ivory, not brown.
+5. Cool on racks; store airtight with paper between layers.
+6. To serve: 2 sfogliatine (35 g) per portion on a small plate with coffee.
+st Airtight, ambient, 72 h.
+
+@@ 30a950c6
+## TOAST · 10 PORTIONS
+1. Per toast: lay 2 slices of bread (60 g); fill with 40 g ham and 30 g thinly sliced Emmental.
+2. Brush the outsides lightly with soft butter (6 g per toast).
+3. Heat the panini grill to 200 °C; press the toast 3–4 min until golden and the cheese has melted, core ≥ 75 °C (record).
+4. Cut diagonally with a clean bread knife.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 toast (130 g) cut diagonally on a warm plate; serve at once.
+st Assembled raw toasts 0–4 °C 24 h. Grill to order.
+
+@@ a9bbbdf5
+## TO ORDER · 10 PORTIONS
+1. Slice the sourdough 1.5 cm; toast to order.
+2. Per portion: whisk 2 eggs with 10 g cream and 1 g salt; do not over-aerate.
+3. Melt 6 g butter in a non-stick pan over low heat; add the eggs; stir with a spatula 2–3 min to soft curds, ≥ 70 °C (record).
+4. Off the heat fold in 5 g truffle paste and 5 g grated cheese.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 105 g eggs on 50 g toasted sourdough, 1 g chopped chives on top; serve at once.
+st Cook to order; hold max 10 min.
+
+@@ 5f7b51cf
+## EGGS & TOAST
+1. Bring the eggs to room temperature 20 min; bring a pan of water to a gentle simmer.
+2. Lower in the eggs; cook 6 min (set white, soft yolk); for under-5s and vulnerable children cook 8 min (set yolk), or use Lion-type eggs.
+3. Toast the bread; butter it; cut into 2 cm soldiers; halve the cherry tomatoes.
+4. Set each egg in an egg cup; slice off the top.
+5. To serve: 2 eggs in egg cups, 4 buttered toast soldiers and 30 g cherry tomatoes (150 g) per child on a warm plate; serve at once.
+st Cook to order.
+
+@@ e86da6be
+## BOLÓN
+1. Peel the plantains; cut into 5 cm pieces; boil in salted water 20 min until soft.
+2. Cut the pork belly 1 cm; render in a dry pan 15 min until crisp, core ≥ 75 °C (record); keep the fat.
+3. Mash the hot plantain with the butter, achiote and salt; mix in the pork and crumbled cheese.
+4. Shape 10 balls of 250 g with wet hands.
+5. Fry in a pan with 20 g pork fat over medium heat 8–10 min, turning, until crusty all round, core ≥ 75 °C.
+## SERVICE
+1. Fry the eggs to order in the oil (yolk soft, or set for vulnerable guests).
+2. To serve: 1 bolón (250 g) and 1 fried egg (50 g) per portion on a warm plate; serve at once.
+st Shaped balls 0–4 °C 48 h; fry to core ≥ 75 °C.
+
+@@ 9e379d67
+## BATTER
+1. Blend the sweetcorn, milk, sugar and salt to a coarse batter.
+2. Stir in the corn flour; rest 10 min to thicken.
+3. Heat a griddle to 180 °C; brush with butter.
+4. Cook 90 g ladles 3 min per side until browned and set in the centre.
+## SERVICE
+1. Slice the cheese 30 g per cachapa.
+2. Fold each hot cachapa over a slice of cheese; brush with 6 g melted butter.
+3. To serve: 1 cachapa (250 g) per portion folded on a warm plate, cheese melting inside; serve at once.
+st Batter 0–4 °C 24 h. Cook to order.
+
+@@ 40934462
+## SOUP
+1. Slice the spring onion; toast the bread 1.5 cm thick; pick the coriander.
+2. Simmer the milk, water, spring onion and salt 8 min; do not boil hard.
+3. Crack the eggs one at a time into a cup; slide into the simmering milk; poach 3–4 min, core ≥ 72 °C (record).
+4. Place 30 g toasted bread in each warm bowl.
+5. To serve: 350 g per portion: 1 egg and 300 ml milk broth over the bread in a warm bowl, coriander on top; serve at once.
+st Make to order.
+
+@@ 7539e5bc
+## TORTILLAS
+1. Rub the lard into the flour, baking powder and salt until sandy.
+2. Add the warm milk and water; knead 5 min to a soft dough; rest 30 min covered.
+3. Divide into 120 g balls; rest 15 min covered.
+## FILLING
+1. Heat the beans to core ≥ 75 °C (record); hold at ≥ 63 °C max 2 h.
+2. Stretch each ball by hand to 22 cm; cook on a hot comal 1 min per side until spotted and puffed.
+3. Spread 75 g hot beans, 25 g crema and 20 g cheese; add 40 g sliced avocado (and 50 g scrambled egg if ordered); fold in half.
+4. To serve: 1 baleada (220 g) per portion folded on a warm plate; serve at once.
+st Dough balls 0–4 °C 24 h; beans 0–4 °C 72 h. Cook tortillas to order.
+
+@@ cb22daf3
+## GALLO PINTO
+1. Use rice cooked the day before, cooled below 10 °C within 90 min.
+2. Dice the onion and peppers 1 cm; crush the garlic; fry in the oil 6 min until soft.
+3. Add the beans and their liquid; simmer 3 min until the liquid colours the beans.
+4. Add the rice and brown sauce; fold over medium heat 6 min until hot and evenly coloured, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h; reheat once only.
+6. To serve: 200 g per portion on a warm plate, 3 g chopped coriander on top, with eggs, 30 g sour cream and fried plantain.
+st Cooked 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ 033875aa
+## MACHACA
+1. Soak the shredded dried beef in warm water 10 min; squeeze dry.
+2. Dice the onion and tomatoes 1 cm; slice the green chillies.
+3. Fry the onion and chilli in the oil 3 min; add the beef 3 min; add the tomato 2 min.
+4. Add the beaten eggs and salt; scramble softly over low heat, core ≥ 72 °C (record). Cook per 2–3 portions.
+5. To serve: 230 g per portion on a warm plate with 2 warm flour tortillas and 80 g beans; serve at once.
+st Make to order.
+
+@@ f0016181
+## LIÈGE DOUGH
+1. Mix the flour, warm milk (30 °C), eggs, yeast, sugar, salt and vanilla 8 min on low speed.
+2. Add the soft butter in 4 parts; mix 5 min until smooth and glossy.
+3. Prove covered 1 h at 26 °C; fold in the pearl sugar by hand.
+4. Divide into 95 g balls; prove 20 min.
+## TOPPINGS
+1. Whip the cream with half the icing sugar to soft peaks; keep in a chilled insert at 0–4 °C.
+2. Rinse the berries; set berries and spread in inserts; label with allergens (milk, nuts, gluten, eggs).
+3. Cook each ball in a cast-iron waffle iron at 180 °C 3–4 min until the sugar caramelises.
+4. To serve: 1 waffle (90 g) per portion with 15 g cream, 20 g berries or 12 g spread, dusted with icing sugar. Station max 2 h; cream back in the fridge between waves.
+st Dough balls 0–4 °C 24 h; −18 °C 1 month.
+
+@@ 2772c582
+## FLAPJACK
+1. Line a 30 × 40 cm tray; heat the oven to 170 °C.
+2. Melt the butter, syrup, sugar and salt over low heat until the sugar dissolves.
+3. Chop the apricots; mix the oats, fruit, seeds and cinnamon; pour over the syrup; mix well.
+4. Press 2 cm thick into the tray; bake 22 min until golden at the edges.
+5. Cool completely in the tray; cut 24 bars.
+6. Wrap individually; label with name, date and allergens (gluten, milk, sulphites).
+7. To serve: 1 bar (60 g) per portion.
+st Airtight, ambient, 7 days.
+
+@@ 9876beb7
+## COMPOTE
+1. Cut the rhubarb 4 cm; toss with the sugar and orange juice in a tray; cover.
+2. Bake at 160 °C 12 min until just tender; fold in the chopped stem ginger.
+3. Cool below 10 °C within 90 min; chill.
+## POT
+1. Toss the oats and seeds with melted butter and maple; bake at 170 °C 15 min, stirring once; cool.
+2. Mix the skyr with vanilla and honey.
+3. Fill pots: 70 g compote, 120 g skyr; crunch (30 g) in the lid cup; seal; label with date and allergens (gluten, milk).
+4. To serve: 1 pot (220 g) per portion at 0–4 °C; tip the crunch on just before eating.
+st Sealed pots 0–4 °C, use by D+3.

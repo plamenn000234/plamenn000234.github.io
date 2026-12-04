@@ -1,0 +1,325 @@
+#! Method rewrite batch 19d · 04.12.2026 · Sides: BBQ hush puppies, pickles, smoked corn, smoked mac and cheese, braised greens; British pub sides; buffet garnishes (braised vegetables, mashes, purées, gratins, roast and sauté potatoes).
+
+@@ e59bfd75
+## BATTER & FRY
+1. Mix the cornmeal, flour, baking powder, sugar and salt.
+2. Whisk the buttermilk and eggs; add the grated onion, sliced spring onion and finely diced jalapeño.
+3. Combine wet and dry to a thick batter; rest 20 min.
+4. Heat the oil to 175 °C (probe).
+5. Scoop 25 g balls into the oil; fry 3–4 min until deep golden, core ≥ 75 °C (record); drain on paper.
+6. To serve: 4 hush puppies (100 g) per portion in a lined basket with 15 g honey butter or hot sauce; serve within 20 min.
+st Batter 0–4 °C 24 h. Fry to order.
+
+@@ 941797af
+## VEG
+1. Wear gloves; slice the jalapeños 5 mm; slice the carrot and onion thinly; peel the garlic.
+2. Sterilise the jars and lids (boiling water or dishwasher at ≥ 82 °C); dry.
+## BRINE
+1. Boil the vinegar, water, sugar, salt, oregano and bay 2 min.
+2. Pack the vegetables into the hot jars; pour over the boiling brine to cover by 1 cm; seal.
+3. Cool to room temperature; refrigerate 48 h before use.
+4. Label with name, date, use-by and allergens (sulphites).
+5. To serve: 30 g per portion beside BBQ plates or on burgers, lifted with a clean fork.
+st 0–4 °C 2 months; once opened 2 weeks.
+
+@@ 881bfa9c
+## VEG
+1. Trim the okra stems without cutting into the pod (keeps it crisp, not slimy).
+2. Sterilise the jars (boiling water or dishwasher at ≥ 82 °C).
+3. Pack the okra upright with the garlic, dill, chilli and mustard seed.
+## BRINE
+1. Boil the vinegar, water, salt and sugar 2 min.
+2. Pour over the okra to cover by 1 cm; seal.
+3. Cool; refrigerate at least 5 days before serving.
+4. Label with name, date, use-by and allergens (mustard).
+5. To serve: 40 g per portion beside BBQ plates or in a Bloody Mary, lifted with a clean fork.
+st 0–4 °C 2 months; once opened 2 weeks.
+
+@@ 816d20d8
+## CORN
+1. Peel back the husks and remove the silk; tie the husks back as a handle, or strip them.
+2. Rub the cobs with oil and salt.
+3. Smoke at 130 °C 45 min until tender and tinted, core ≥ 75 °C (record).
+## BUTTER
+1. Chop the chipotle finely; crush the garlic.
+2. Beat the soft butter with the chipotle, lime zest, lime juice and garlic; keep at 0–4 °C; soften before service.
+## FINISH
+1. Char the cobs briefly on a hot grill 2–3 min, turning.
+2. To serve: 1 cob (220 g) on a warm plate, brushed with 15 g chipotle-lime butter, 10 g crumbled cotija and chopped coriander; serve at once.
+st Butter 0–4 °C 14 days. Corn to order.
+
+@@ 17897eef
+## CHEESE SAUCE
+1. Melt the butter; add the flour; cook 2 min.
+2. Whisk in the hot milk; simmer 5 min, stirring, until smooth.
+3. Off the heat, melt in the grated cheeses, mustard, paprika and salt.
+## PASTA & SMOKE
+1. Boil the macaroni in salted water 2 min less than al dente; drain.
+2. Fold into the sauce; spread 5 cm deep in a tray; top with breadcrumbs tossed in melted butter.
+3. Smoke at 140 °C 40 min until bubbling, core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 4 h, or cool below 10 °C within 90 min.
+5. To serve: 200 g per portion in a warm skillet or tin, smoky crust up.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ bd6ac331
+## STOCK
+1. Simmer the hock with the stock, sliced onion, garlic and chilli 2 h until the meat is tender.
+2. Lift out the hock; pick and shred the meat; strain the stock (≈ 1.5 kg).
+## GREENS
+1. Strip the stems; cut the leaves 2 cm; wash in 3 changes of water.
+2. Braise in the hock stock 45–60 min until silky; return the meat.
+3. Finish with vinegar, sugar, butter and salt; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 4 h, or cool below 10 °C within 90 min.
+5. To serve: 100 g per portion in a warm dish with a little of the liquor.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ d3ecfab6
+## CAULIFLOWER CHEESE
+1. Cut the cauliflower into 4 cm florets; blanch in salted water 4 min; drain very well.
+2. Melt the butter; add the flour; cook 2 min; whisk in the hot milk; simmer 5 min.
+3. Off the heat, melt in 200 g cheddar and the mustard; season with nutmeg and salt.
+4. Coat the florets in a buttered dish; top with crumbs and the remaining cheese.
+5. Bake at 200 °C 20 min until golden and bubbling, core ≥ 75 °C (record).
+6. To serve: 220 g per portion in a warm dish as a side to the roast.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C; hold at ≥ 63 °C max 2 h.
+
+@@ 576010f5
+## MUSHY PEAS
+1. Soak the peas 12 h in the water with the baking soda; rinse well.
+2. Simmer in fresh water 45 min, stirring, until broken down.
+3. Beat in the butter, chopped mint and salt; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 120 g per portion in a warm ramekin beside fish and chips.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ bb3f4574
+## CAKE
+1. Peel and slice the potatoes 3 mm; slice the onions thinly; grate the cheese.
+2. Heat the dripping in a heavy ovenproof pan.
+3. Layer potatoes, onion and two thirds of the cheese, seasoning each layer; finish with potato.
+4. Cover; cook on low heat 20 min to crust the base.
+5. Uncover; bake at 190 °C 30 min; top with the remaining cheese; grill until golden, core ≥ 75 °C (record).
+6. To serve: 1 wedge (180 g) per portion on a warm plate, hot.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 2d2d7a0a
+## PUDDING
+1. Soak the split peas overnight at 0–4 °C; drain.
+2. Simmer in the ham stock with the chopped onion 1 h 30 min until very soft; drain off excess liquid.
+3. Blend with the butter and white pepper; season carefully (the stock is salty); core ≥ 75 °C (record).
+4. Serve hot, or cool below 10 °C within 90 min for cold use.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 100 g per portion spread in a stottie with ham, or as a side, warm or at room temperature.
+st 0–4 °C 5 days.
+
+@@ e7cf18e2
+## ROAST POTATOES
+1. Peel the potatoes; cut 5 cm pieces; parboil in salted water 8 min; drain; shake to rough the edges; steam-dry 5 min.
+2. Heat the dripping in a roasting tray at 220 °C until smoking.
+3. Add the potatoes carefully; baste; roast 50 min, turning twice, until deep golden and crisp.
+4. Add the rosemary and crushed garlic for the last 10 min; season with flaky salt.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 220 g per portion in a warm dish; serve at once.
+st Parboiled potatoes 0–4 °C 48 h. Roast to order; hold at ≥ 63 °C max 1 h.
+
+@@ a7bd1c13
+## CHAMP
+1. Peel the potatoes; boil in salted water 20 min until soft; drain; steam-dry.
+2. Slice the spring onions; simmer in the milk 3 min.
+3. Mash the potatoes with the onion milk and half the butter; season with salt and white pepper; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 200 g per portion on a warm plate with a well in the centre filled with 8 g melted butter.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 53d91d5b
+## CELERY
+1. Trim the celery hearts; halve lengthways; blanch 5 min; refresh; drain.
+2. Dice the bacon, onions and carrots; sweat in the butter in a braising pan 8 min.
+3. Lay the celery on top; add the stock, thyme and bay; cover with paper and a lid.
+4. Braise at 170 °C 45 min until tender, core ≥ 75 °C (record).
+5. Lift out the celery; reduce the liquor to a glaze; spoon over.
+6. To serve: 120 g per guest in a GN chafing dish with bacon and jus; hold at ≥ 63 °C max 2 h.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ aabdc901
+## FENNEL
+1. Trim the fennel; cut each bulb into 6 wedges through the root.
+2. Colour the cut sides in the oil and butter 4 min.
+3. Add the sliced garlic, orange juice, stock, salt and pepper; cover; braise at 170 °C 30 min until tender.
+4. Uncover; sprinkle with the grated cheese; gratinate at 220 °C 8 min, core ≥ 75 °C (record).
+## SERVICE
+1. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. To serve: 120 g per guest in a GN chafing dish with a little orange zest on top.
+st 0–4 °C 72 h; reheat at 180 °C to core ≥ 75 °C.
+
+@@ f6eea88b
+## LEEKS
+1. Trim the leeks to 12 cm lengths; halve lengthways; wash between the layers.
+2. Lay cut side down in a buttered tray; add the stock, thyme, salt and pepper.
+3. Cover; braise at 170 °C 25–30 min until tender, core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## CRUMBS
+1. Toast the crumbs in the butter until golden; add chopped parsley; keep dry.
+2. To serve: 120 g per guest in a GN chafing dish, crumbs scattered over just before setting out.
+st Leeks 0–4 °C 72 h; reheat covered to core ≥ 75 °C; add crumbs after reheating.
+
+@@ 17904b07
+## LENTILS
+1. Rinse the lentils; pick out any stones.
+2. Cut the shallot, carrot and celery into 3 mm brunoise; sweat with the garlic in the oil 8 min.
+3. Add the lentils, wine, stock, thyme and bay; simmer 20–25 min until tender but whole.
+4. Finish with the butter, sherry vinegar, chopped parsley and salt; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per portion in a warm dish.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ e414f3bd
+## CABBAGE
+1. Core the cabbage; shred 1 cm.
+2. Blanch 2 min in boiling salted water; refresh in iced water; drain very well.
+3. Render the lardons until crisp; add the butter and caraway.
+4. Add the cabbage; toss over high heat 3 min; season, core ≥ 75 °C (record).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 120 g per guest in a GN chafing dish with bacon on top; hold at ≥ 63 °C max 1 h (colour fades).
+st Blanched cabbage 0–4 °C 48 h.
+
+@@ 62cfd160
+## MASH
+1. Peel and dice the swede and carrots 2 cm.
+2. Simmer in salted water 20–25 min until very soft.
+3. Drain well; steam-dry 5 min (wet mash weeps on the buffet).
+4. Crush coarsely with the butter; season with white pepper and nutmeg; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per guest in a GN chafing dish, chopped chives on top.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 16987b18
+## PURÉE
+1. Peel the celeriac thickly; dice 2 cm; peel and dice the potato.
+2. Simmer in the milk, water and salt 25 min until very soft; drain, keeping the liquid.
+3. Blend with the butter and hot cream until silky, adding liquid as needed; pass through a fine sieve.
+4. Season with lemon and nutmeg; core ≥ 75 °C (record); hold covered at ≥ 63 °C max 2 h.
+5. For later service cool below 10 °C within 90 min.
+6. To serve: 120 g per guest in a GN chafing dish, a little brown butter drizzled on top.
+st 0–4 °C 72 h; reheat with a splash of milk to core ≥ 75 °C.
+
+@@ 8abb67a2
+## LEEKS
+1. Halve the leeks; wash thoroughly; slice 1 cm.
+2. Sweat in the butter with the thyme, covered, 12 min until soft without colour.
+3. Add the cream; reduce 5 min to coat; season with nutmeg, salt and white pepper; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 100 g per guest in a GN chafing dish with a grating of nutmeg.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ cb4716b6
+## SPINACH
+1. Wilt the spinach in batches in a hot pan 1 min; squeeze very dry; chop coarsely.
+2. Sweat the chopped shallot and garlic in the butter 2 min.
+3. Add the cream; reduce by a third.
+4. Add the spinach and grated cheese; season with nutmeg and salt; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per guest in a GN chafing dish with a grating of nutmeg.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ b57499a1
+## VEGETABLES
+1. Peel the roots; cut into even 5 cm batons; peel the shallots.
+2. Lay in a wide pan in a single layer with the butter, sugar, salt, thyme and stock to half-cover.
+3. Cover with a cartouche; simmer 12–15 min until tender.
+4. Uncover; reduce until glossy and glazed, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per portion in a warm dish, chopped parsley on top.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ b46f48c1
+## VEGETABLES · 3 PLATTERS
+1. Slice the courgette and aubergine 1 cm on the bias; quarter the peppers; cut the onion into 1 cm rings.
+2. Crush the garlic into half the oil; leave to infuse.
+3. Brush the vegetables with the remaining oil; season.
+4. Char-grill 2–3 min per side; finish at 180 °C 5 min if needed until tender.
+5. Dress with the garlic oil, balsamic and chopped parsley.
+6. To serve: 3 platters of 550 g (110 g per guest), warm or at room temperature; max 2 h on the buffet.
+st 0–4 °C 48 h.
+
+@@ 112df7b3
+## QUINOA
+1. Rinse the quinoa well in a fine sieve (removes bitterness); drain.
+2. Toast in half the oil 2 min.
+3. Add the stock and salt; cover; simmer 13 min; rest covered 5 min; fluff with a fork.
+4. Mix in the zest, lemon juice, remaining oil and chopped parsley.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min for a cold salad base.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per guest in a GN chafing dish, parsley on top.
+st 0–4 °C 72 h.
+
+@@ cfd993e9
+## CARROTS
+1. Peel the carrots; halve lengthways or cut 6 cm batons.
+2. Toss with the oil, salt, pepper and thyme; roast at 210 °C 25 min.
+3. Add the honey, butter and orange zest; toss; roast 8 min more until glazed, core ≥ 75 °C (record).
+## GARNISH
+1. Toast the hazelnuts at 170 °C 8 min; rub off the skins; chop.
+2. Hold the carrots at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+3. To serve: 120 g per guest in a GN chafing dish, 4 g hazelnuts and thyme on top; label nuts on the buffet card.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 233505af
+## LEEKS
+1. Cut the leeks into 3 cm pieces; wash; blanch 3 min with the salt; drain very well; toss with the butter.
+## SAUCE
+1. Make a béchamel: melt the butter, add the flour, cook 2 min, whisk in the hot milk, simmer 5 min; add nutmeg.
+2. Stir in half the cheese and the mustard.
+3. Mix with the leeks in a GN 1/2; top with the remaining cheese.
+4. Bake at 190 °C 25 min until bubbling, core ≥ 75 °C (record).
+5. To serve: 150 g per guest cut in squares into a chafing dish; hold at ≥ 63 °C max 2 h.
+st 0–4 °C 72 h; reheat at 180 °C to core ≥ 75 °C.
+
+@@ c21d4985
+## POTATOES
+1. Boil the potatoes in their skins until just tender; cool below 10 °C within 90 min; peel; slice 5 mm.
+2. Slice the onions thinly; cook slowly in half the butter 25 min until golden and sweet.
+3. Sauté the potatoes in the oil and remaining butter in batches until golden on both sides.
+4. Add the onions; toss; season; add chopped parsley; core ≥ 75 °C (record).
+5. To serve: 150 g per guest in a GN chafing dish; hold at ≥ 63 °C max 90 min.
+st Par-boiled potatoes 0–4 °C 72 h.
+
+@@ d715eccf
+## POTATOES
+1. Scoop the potatoes into 2.5 cm balls with a parisienne scoop (trim yield ≈ 60 %; use offcuts for purée).
+2. Blanch 3 min from cold salted water; drain; dry.
+3. Roast in the clarified butter at 200 °C 20 min, shaking often, until golden and tender, core ≥ 75 °C (record).
+4. Toss with the butter, chopped parsley and salt.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 120 g per guest in a GN chafing dish; hold at ≥ 63 °C max 2 h.
+st Blanched balls 0–4 °C 24 h.
+
+@@ c114e927
+## PARSNIPS
+1. Peel the parsnips; quarter lengthways; remove woody cores.
+2. Blanch 3 min; drain; steam-dry.
+3. Toss in the flour, grated cheese and salt.
+4. Roast in hot oil at 210 °C 30 min, turning once.
+5. Glaze with the honey and mustard; roast 5 min more, core ≥ 75 °C (record); scatter thyme.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per guest in an uncovered GN chafing dish; hold at ≥ 63 °C max 2 h.
+st Blanched parsnips 0–4 °C 48 h.
+
+@@ 5aa34623
+## POTATOES
+1. Cut the potatoes into 2 cm dice; par-boil 4 min from cold salted water; drain; steam-dry 5 min.
+2. Toss in the oil on trays; roast at 220 °C 25 min, turning once, until crisp.
+3. Finish in a pan with the butter, crushed garlic and rosemary 2 min; season with flakes and pepper; core ≥ 75 °C (record).
+4. Taste and correct the seasoning in 1 g steps before service.
+5. To serve: 150 g per portion in a warm dish; hold at ≥ 63 °C max 60 min.
+st Par-boiled potatoes 0–4 °C 48 h.
+
