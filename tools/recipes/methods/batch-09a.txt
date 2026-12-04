@@ -1,0 +1,397 @@
+#! Method rewrite batch 09a · 04.12.2026 · Eastern European sweets, Christmas and Easter baking, savoury crumble, French fried pastry.
+
+@@ 9a06312b
+## SPONGE
+1. Line a 30 × 40 cm tray with baking paper; heat the oven to 180 °C (170 °C convection).
+2. Whisk eggs and sugar 6–8 min to a pale, thick ribbon.
+3. Fold in the milk, melted butter (max 40 °C) and lemon zest.
+4. Sift flour with baking powder; fold in gently in 3 additions without knocking out air.
+5. Spread evenly; scatter the drained pitted cherries over the top (they sink into "bubbles").
+6. Bake 30 min until golden and a skewer comes out clean (core ≥ 90 °C); cool 15 min in the tray.
+7. Cut 16 squares of 90 g; label with name, date and allergens (gluten, egg, milk).
+8. To serve: 1 square (90 g) on a dessert plate: 1 g icing sugar; serve warm or at room temperature.
+st Room temperature 48 h covered; 0–4 °C 4 days.
+
+@@ 3c9855d6
+## KISIEL
+1. Bring the frozen berries, 650 g of the water and the sugar to a simmer; cook 5 min until the berries burst.
+2. Whisk the potato starch into the remaining 150 g cold water until smooth (no lumps).
+3. Pour the slurry into the simmering berries in a thin stream, stirring constantly.
+4. Bring back just to the boil (≥ 90 °C) until glossy and thickened; do not boil longer or it thins.
+5. Stir in the lemon juice; pour into glasses at once.
+6. For chilled service cool below 10 °C within 90 min (record); cover the surface to stop a skin.
+7. Label with name, date and allergens (none; milk only with the cream topping).
+8. To serve: 150 g kisiel in a glass or bowl: 10 g lightly whipped cream; serve warm (45–50 °C) or chilled at 4–8 °C.
+st 0–4 °C 48 h.
+
+@@ b07198ed
+## KUTIA
+1. Soak the wheat berries in cold water 12 h at 0–4 °C; drain.
+2. Simmer in 1,600 g fresh water 1 h 30 min until tender but whole; drain; cool below 10 °C within 90 min (record).
+3. Bring the milk to 90 °C; pour over the poppy seeds; soak 2 h; drain well.
+4. Grind the poppy seeds (or pass twice through a fine mincer) until they turn milky-grey.
+5. Toast the walnuts and almonds at 160 °C 8 min; cool; chop the walnuts 5 mm.
+6. Mix wheat, poppy, honey, nuts, raisins and diced candied peel (5 mm); chill at 0–4 °C 2 h.
+7. Label with name, date and allergens (gluten, milk, nuts).
+8. To serve: 150 g kutia in a bowl or glass: 2 g chopped walnuts on top; serve at 4–8 °C.
+st 0–4 °C 72 h.
+
+@@ 16b48986
+## MERINGUE
+1. Age the egg whites 12 h at 0–4 °C; bring to 18–20 °C before whisking.
+2. Whisk the whites, adding the sugar gradually, to stiff glossy peaks.
+3. Fold in the chopped roasted hazelnuts mixed with the flour.
+4. Spread two 24 cm discs on lined trays; dry at 120 °C 2 h; cool in the switched-off oven.
+## BUTTERCREAM
+1. Cook the yolks with the condensed milk, stirring, to 80 °C (record); cool below 25 °C, covered.
+2. Beat the soft butter with the vanilla sugar 5 min until pale; beat in the cooled base gradually.
+3. Flavour half the cream with the sifted cocoa.
+4. Sandwich the discs with plain cream; mask the sides; pipe the cocoa cream on top; set 4 h at 0–4 °C.
+5. Cut with a hot serrated knife into 16; label with name, date and allergens (gluten, egg, milk, nuts).
+6. To serve: 80 g per portion (53 g meringue, 31 g buttercream).
+st 0–4 °C 72 h.
+
+@@ 0fccc12e
+## DOUGH
+1. Dissolve the yeast in the milk at 35 °C with a spoon of the sugar; rest 10 min.
+2. Knead with flour, remaining sugar, yolks and salt 8 min; add the soft butter; knead 4 min more until smooth.
+3. Prove covered at 26–28 °C 1 h until doubled; divide in 2; roll each 30 × 25 cm.
+## FILLING
+1. Scald the ground poppy seeds in the milk; cook with honey, sugar and butter 15 min, stirring, until thick; cool below 25 °C.
+2. Add zest and raisins; whisk the whites to soft peaks and fold in.
+3. Spread on the dough leaving 2 cm edges; roll up tight; seal; place seam down in paper.
+4. Prove 40 min; bake at 175 °C 40 min until deep golden (core ≥ 92 °C); cool on a rack; glaze with icing.
+5. Label with name, date and allergens (gluten, egg, milk).
+6. To serve: 1 slice (110 g), 2 cm thick to show the spiral: on a dessert plate, light icing glaze, 2 g orange zest; serve at room temperature.
+st Airtight, room temperature 4 days; −18 °C 1 month unglazed.
+
+@@ d96c56e9
+## BASE
+1. Rub the cold diced butter into the flour, icing sugar and salt to fine crumbs.
+2. Bind with the yolks; press flat; wrap; chill 1 h at 0–4 °C.
+3. Roll 4 mm; line a 30 × 22 cm tray; form a lattice rim from the trimmings; prick the base.
+4. Bake at 180 °C 18 min until pale golden; cool completely.
+## KAJMAK
+1. Warm the kajmak with the butter to 40 °C, stirring, until spreadable.
+2. Spread 1 cm thick over the cold base inside the rim.
+3. Decorate with toasted walnuts, flaked almonds and sliced apricots; set 2 h at room temperature.
+4. Cut 16 with a hot knife; label with name, date and allergens (gluten, egg, milk, nuts, sulphites from the apricots).
+5. To serve: 80 g per portion (42 g base, 40 g kajmak).
+st Ambient 5 days.
+
+@@ aabefce8
+## PUDDING
+1. Cut the stale rolls into 2 cm cubes.
+2. Warm the milk to 50 °C with half the sugar and the vanilla; pour over the bread; soak 10 min, turning once.
+3. Mix the ground poppy seed with the icing sugar, lemon zest and remaining sugar.
+4. Butter a GN 1/1 dish; layer bread and poppy mix in 3 layers; dot with the remaining butter.
+5. Bake at 180 °C 20 min; core ≥ 75 °C (record).
+6. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min for chilled service (record).
+7. Label with name, date and allergens (gluten, egg, milk).
+8. To serve: 180 g mákos guba in a bowl: 30 g vanilla custard poured over; serve warm or chilled.
+st 0–4 °C 48 h.
+
+@@ 6c5b6925
+## CAKE
+1. Warm honey, sugar and butter to 60 °C until dissolved; cool to 30 °C.
+2. Mix in both flours, eggs, spice and the soda dissolved in 20 g water to a smooth dough.
+3. Wrap; rest at 0–4 °C at least 24 h (up to a week for the traditional aged flavour).
+4. Divide in 3; roll each to fit a 30 × 25 cm tray; bake at 170 °C 15 min each; cool.
+5. Sandwich with the plum jam; wrap; press under a board 2 days at room temperature.
+## GLAZE
+1. Bring the cream to the boil; pour over the chopped chocolate; stir to a glossy ganache at 35 °C.
+2. Pour over the pressed cake; spread; set 1 h; cut 20 with a hot knife.
+3. Label with name, date and allergens (gluten, egg, milk; soya if in the chocolate).
+4. To serve: 90 g per portion (80 g cake, 12 g glaze).
+st Ambient 3 weeks wrapped.
+
+@@ f8553520
+## DOUGH
+1. Dissolve the yeast in the milk at 35 °C with 1 spoon of sugar; rest 10 min.
+2. Knead with flour, yolks, sugar, rum and salt 10 min; add soft butter; knead to a glossy, elastic dough.
+3. Prove covered at 26–28 °C 1 h until doubled.
+4. Roll 1.5 cm; cut 7 cm rounds; prove on floured cloths 30 min.
+5. Fry in oil at 165 °C (check with a probe) 3 min per side until deep golden with a pale ring; drain on paper.
+## FILLING & GLAZE
+1. Pipe 12 g rose-hip jam into each through the side.
+2. Mix icing sugar, orange juice and zest to a thick glaze; dip the tops; set 10 min.
+3. Label with name, date and allergens (gluten, egg, milk); discard the frying oil when dark or foaming.
+4. To serve: 2 pączki (140 g), glazed and topped with 2 g candied orange peel: on a plate or in a paper sleeve; serve the same day at room temperature.
+st Best same day.
+
+@@ ac4137bc
+## FRITTERS
+1. Dissolve yeast and sugar in the milk at 35 °C; rest 10 min.
+2. Mix in flour, eggs and salt to a thick batter; prove covered at 26–28 °C 45 min until bubbly.
+3. Peel and core the apples; cut 5 mm slices or dice; fold into the batter.
+4. Heat 5 mm oil in a heavy pan to 170 °C.
+5. Fry 40 g spoonfuls 2 min per side until golden and cooked through (no raw batter in the centre); drain on paper.
+6. Mix the icing sugar with the cinnamon; dust the fritters.
+7. Label any batter with name, time and allergens (gluten, egg, milk); use within 2 h.
+8. To serve: 170 g racuchy (4 pieces) on a warm plate: 3 g icing sugar, 0.5 g cinnamon, 20 g sour cream; serve at once.
+st Cook to order; hold ≥ 63 °C max 30 min.
+
+@@ a7400ab0
+## CRUMB
+1. Dry the rye bread at 120 °C 20 min; cool; grate or blitz to coarse crumbs.
+2. Toast with the butter, sugar and cinnamon in a wide pan 8 min, stirring, until crisp; spread on a tray; cool.
+## LAYERS
+1. Cook the cranberries with the sugar 5 min to a loose jam; cool below 10 °C within 90 min (record).
+2. Whip the cold cream (4 °C) with the vanilla sugar to soft peaks.
+3. Layer in glasses: crumb, cranberry, cream; repeat once; finish with crumb.
+4. Chill 1 h at 0–4 °C so the crumb softens slightly.
+5. Label with name, date and allergens (gluten, milk).
+6. To serve: 170 g per portion (60 g crumb, 100 g layers).
+st 0–4 °C 24 h.
+
+@@ e320eec6
+## SHORTCRUST
+1. Rub the cold butter into flour, sugar and baking powder to fine crumbs; bind with the yolks.
+2. Wrap; chill 1 h at 0–4 °C.
+3. Press two thirds into a 30 × 25 cm tray; keep one third chilled for the lattice.
+## FILLING
+1. Press the quark through a fine sieve (or blend) until smooth.
+2. Beat the soft butter with sugar; add eggs one by one, then quark, starch, vanilla and zest; fold in the raisins.
+3. Pour over the base; roll the remaining dough into 1 cm strips; lay a lattice on top.
+4. Bake at 160 °C 60 min until just set with a slight wobble (core ≥ 75 °C); cool 1 h in the oven with the door ajar.
+5. Chill at 0–4 °C at least 6 h; cut 12; label with name, date and allergens (gluten, egg, milk).
+6. To serve: 1 slice (130 g) with its lattice top: on a dessert plate, 1 g icing sugar dust; serve at 8–12 °C.
+st Covered 0–4 °C 72 h.
+
+@@ f0c96758
+## RYE SHELL
+1. Knead the rye flour, soft butter, water and salt to a firm dough; rest 20 min covered.
+2. Roll 2 mm; cut 14 cm rounds; pleat the edges up into open shells 2 cm high.
+## FILLINGS
+1. Boil the peeled potatoes until tender; mash with the butter and salt; cool to 30 °C.
+2. Cook the peeled, sliced carrots until soft; purée; mix with egg, sugar, sour cream and cinnamon.
+3. Spread 30 g potato in each shell; top with 45 g carrot; smooth into a dome.
+4. Bake at 200 °C 25 min until the shell is crisp; core ≥ 75 °C (record); dust with cinnamon.
+5. Cool below 10 °C within 90 min if not served the same day; label with name, date and allergens (gluten, egg, milk).
+6. To serve: 120 g per portion (47 g rye shell, 75 g fillings).
+st 0–4 °C 72 h.
+
+@@ abfe3548
+## PASTRY
+1. Rub the cold butter into flour, sugar and baking powder; bind with the eggs; divide in 2.
+2. Wrap; freeze one half 1 h; chill the other at 0–4 °C 30 min.
+3. Grate the chilled half into a 30 × 25 cm tray; press lightly; bake blind at 180 °C 12 min.
+## APPLES
+1. Peel, core and coarsely grate the apples.
+2. Stew with sugar, lemon and cinnamon 10 min until the juice has evaporated; cool to 30 °C.
+3. Spread over the base; grate the frozen pastry evenly on top.
+4. Bake at 180 °C 45 min until golden; cool in the tray; dust with icing sugar.
+5. Cut 12; label with name, date and allergens (gluten, egg, milk).
+6. To serve: 1 square (140 g): on a dessert plate, 1 g icing sugar, 40 g vanilla ice cream or whipped cream; serve warm or at room temperature.
+st Covered 0–4 °C 72 h; serve at room temperature.
+
+@@ 3c34f032
+## DOUGH
+1. Warm the milk to 35 °C; dissolve the yeast and sugar; rest 10 min.
+2. Rub the butter into the flour and salt; add the yolks and yeast milk; knead briefly to a short dough.
+3. Rest 30 min at 0–4 °C; divide into 3 equal sheets for a 30 × 25 cm tray.
+## FILLING & GLAZE
+1. Mix the ground walnuts with the sugar.
+2. Layer: dough, half the jam, half the walnuts; dough, jam, walnuts; top dough sheet; prick with a fork.
+3. Bake at 175 °C 40 min until golden; cool completely.
+4. Bring the cream to the boil; pour over the chopped chocolate; stir to a glaze at 35 °C; spread over.
+5. Set 1 h; cut 24 with a hot knife; label with name, date and allergens (gluten, egg, milk, nuts).
+6. To serve: 1 slice (85 g) with chocolate glaze: on a small plate or petit-four tray; serve at room temperature.
+st Ambient 5 days; 0–4 °C 10 days.
+
+@@ 6766e79a
+## BAKE
+1. Slice the day-old bread 1.5 cm.
+2. Beat milk, eggs, sugar and vanilla sugar; soak the bread 5 min.
+3. Peel and slice the apples 5 mm; mix with raisins and cinnamon.
+4. Butter a GN 1/1; layer bread, apples, crumbled quark; repeat; finish with bread; dot with butter.
+5. Bake at 170 °C 40 min; core ≥ 75 °C (record).
+## MERINGUE
+1. Whisk the whites, adding the sugar gradually, to stiff glossy peaks.
+2. Spread over the hot bake; bake at 160 °C 10 min until golden.
+3. Hot-hold ≥ 63 °C max 2 h; label any leftovers with name, date and allergens (gluten, egg, milk).
+4. To serve: 300 g žemlovka on a warm plate: meringue top golden; serve warm.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 6221d3ed
+## RUM BALLS
+1. Blitz the biscuits to fine crumbs; mix with ground hazelnuts and cocoa.
+2. Melt chocolate and butter over a bain-marie (max 45 °C).
+3. Stir in the condensed milk and rum; combine with the crumbs to a firm paste.
+4. Chill at 0–4 °C 1 h until firm enough to roll.
+5. Roll 22 g balls with cool hands (wear gloves); coat in cocoa or chocolate vermicelli.
+6. Set on a tray at 0–4 °C 30 min; place in paper cases.
+7. Label with name, date and allergens (gluten, milk, nuts; soya if in the chocolate); contains alcohol.
+8. To serve: 2 rum balls (40 g) in paper cases: on a petit-four tray; serve at 8–12 °C.
+st 0–4 °C 2 weeks.
+
+@@ 253a7992
+## BASE · JELLY
+1. Line a glass bowl (or 10 glasses) with sponge fingers; sprinkle with the sherry.
+2. Scatter half the raspberries over.
+3. Soak the gelatine in ice water 10 min.
+4. Heat water and sugar to 70 °C; dissolve the squeezed gelatine; add the remaining berries; cool to 25 °C.
+5. Pour over the sponge; set at 0–4 °C 3 h.
+## CUSTARD · CREAM
+1. Whisk yolks, sugar and cornflour; bring the milk to the boil; pour over, whisking; return to the pan.
+2. Boil 1 min, whisking, until thick; add vanilla; cool below 10 °C within 90 min with film on the surface (record).
+3. Spread the custard over the set jelly.
+4. Whip the cream with icing sugar to soft peaks; spread on top; finish with chopped toasted hazelnuts.
+5. Label with name, date and allergens (gluten, egg, milk, nuts, sulphites from the sherry).
+6. To serve: 200 g per portion (105 g base, 115 g custard), on a chilled plate.
+st 0–4 °C 48 h.
+
+@@ 5aa4c8d7
+## SAFFRON DOUGH
+1. Crush the saffron with 1 spoon of the sugar; infuse in the milk with the melted butter at 37 °C for 15 min.
+2. Knead with flour, sugar, yeast, salt and quark 10 min to a soft, elastic dough.
+3. Prove covered at 26–28 °C 1 h until doubled.
+4. Divide 60 g pieces; roll 25 cm ropes; coil both ends in opposite directions into an S; press a raisin into each coil.
+5. Prove on lined trays 40 min until puffy.
+6. Brush with beaten egg; bake at 200 °C 9–10 min until golden (core ≥ 92 °C); cool on racks.
+7. Label with name, date and allergens (gluten, egg, milk).
+8. To serve: 1 lussekatt (60 g): on a plate with glögg or coffee; serve the same day.
+st Best on the day; −18 °C 1 month.
+
+@@ 379ca4ad
+## LEBKUCHEN
+1. Whisk eggs, brown sugar and honey 8 min to a thick foam.
+2. Fold in almond flour, ground hazelnuts, finely chopped peel, spice, flour and baking powder.
+3. Rest the mixture covered 1 h at room temperature.
+4. Dome 35 g on each 7 cm wafer with a wet palette knife.
+5. Dry uncovered 2 h; bake at 160 °C 18–20 min until just firm; cool on racks.
+## CHOCOLATE GLAZE
+1. Melt the chocolate and butter together to 45 °C; cool to 32 °C.
+2. Dip the tops; let excess drip; set on racks at 18–20 °C.
+3. Label with name, date and allergens (gluten, egg, milk, nuts; soya if in the chocolate).
+4. To serve: 45 g per portion (35 g lebkuchen, 11 g chocolate glaze).
+st Airtight 3 weeks.
+
+@@ be3e0240
+## PANFORTE · 24 PORTIONS
+1. Toast almonds and hazelnuts at 160 °C 10 min; chop the peel and candied fruit 5 mm.
+2. Mix the nuts and fruit with the flour, cocoa, cinnamon, mixed spice and pepper.
+3. Line a 24 cm ring with rice paper or baking paper.
+4. Boil honey and sugar to 118 °C (soft ball, probe); pour over the dry mix; stir fast until coated.
+5. Press 2 cm thick into the ring with wet hands; smooth the top.
+6. Bake at 150 °C 30 min; cool completely in the ring.
+7. Dust thickly with icing sugar and cinnamon; cut 24 thin wedges; label with name, date and allergens (gluten, nuts).
+8. To serve: 1 thin wedge (40 g): on a plate with coffee or vin santo; serve at room temperature.
+st Wrapped, room temperature, 2 months.
+
+@@ ac3a9035
+## PFEFFERNÜSSE
+1. Warm honey, brown sugar and butter to 60 °C until dissolved; cool to 30 °C; beat in the egg.
+2. Mix in flour, almond flour, spice, pepper and soda to a firm dough.
+3. Wrap; rest 12 h at 0–4 °C.
+4. Roll 13 g balls; place 3 cm apart on lined trays.
+5. Bake at 170 °C 12 min until risen and lightly coloured.
+## GLAZE
+1. Mix icing sugar and water to a thin, flowing glaze.
+2. Dip the warm biscuits; dry on racks 2 h until the glaze is opaque and hard.
+3. Label with name, date and allergens (gluten, egg, milk, nuts).
+4. To serve: 3 Pfeffernüsse (50 g): on a plate or in a tin; serve at room temperature.
+st Airtight 4 weeks; they soften with time.
+
+@@ 1afa3ed1
+## SPECULAAS
+1. Cream the soft butter with brown sugar 3 min; add the milk.
+2. Sift in flour, almond flour, spice, baking powder and salt; mix only until combined.
+3. Wrap; chill at 0–4 °C 2 h.
+4. Roll 4 mm between sheets (or press into floured wooden moulds); cut; place on lined trays.
+5. Chill the shapes 15 min so the pattern stays sharp.
+6. Bake at 170 °C 12–14 min until the edges darken slightly; cool on racks.
+7. Label containers with name, date and allergens (gluten, milk, nuts).
+8. To serve: 2 speculaas (30 g): on a saucer with coffee; serve at room temperature.
+st Airtight 4 weeks.
+
+@@ 9a70db16
+## ZIMTSTERNE
+1. Whisk the whites with icing sugar and lemon juice 8–10 min to a stiff, glossy meringue.
+2. Set aside 60 g meringue for the glaze, covered.
+3. Knead the rest with almond flour and cinnamon to a firm, slightly sticky dough.
+4. Roll 8 mm between sheets dusted with icing sugar.
+5. Spread thinly with the reserved meringue; cut stars with a wet cutter; place on lined trays.
+6. Dry 2 h at room temperature; bake at 140 °C 8–10 min (the glaze must stay white).
+7. Cool on the tray; label with name, date and allergens (egg, nuts).
+8. To serve: 2 Zimtsterne (24 g): on a plate; serve at room temperature.
+st Airtight 4 weeks.
+
+@@ 2635c023
+## KOULOURAKIA · 50 PCS
+1. Cream the soft butter and sugar 5 min until pale.
+2. Beat in the eggs one by one, then milk, zest and vanilla.
+3. Work in the flour and baking powder to a soft, non-sticky dough; rest 15 min.
+4. Roll 30 g pieces into 18 cm ropes; fold and twist into braids or coils.
+5. Egg-wash; sprinkle with sesame seeds.
+6. Bake at 180 °C 15–18 min until golden (1,568 → ≈ 1,400 g); cool on racks.
+7. Label containers with name, date and allergens (gluten, egg, milk, sesame).
+8. To serve: 2 koulourakia (28 g): on a plate with coffee; serve at room temperature.
+st Airtight, ambient, 2 weeks.
+
+@@ 4959c0d9
+## PASKHA
+1. Hang the quark in muslin 12 h at 0–4 °C; press through a fine sieve.
+2. Whisk yolks, sugar and cream; cook over low heat, stirring, to 82 °C (record).
+3. Cool to 40 °C; beat in the soft butter and vanilla.
+4. Fold in the quark, raisins, chopped candied fruit and toasted almonds.
+5. Line a paskha mould (or perforated pot) with damp muslin; pack in the mixture.
+6. Weight lightly; drain over a bowl at 0–4 °C 24 h; unmould.
+7. Label with name, date and allergens (egg, milk, nuts).
+8. To serve: 1 slice (100 g) on a chilled plate: 3 g candied fruit on top; serve at 4–6 °C.
+st 0–4 °C 5 days.
+
+@@ 6e8586b6
+## SWEET POTATO
+1. Roast whole sweet potatoes at 200 °C 50 min until soft; split; scoop out the flesh.
+2. Mash while hot with butter, brown sugar, cinnamon and salt; cool to 50 °C.
+3. Beat in the eggs and milk until smooth.
+4. Spread 4 cm deep in a buttered dish.
+## PECAN TOPPING
+1. Rub flour, brown sugar and butter to crumbs; add the chopped pecans.
+2. Scatter over one half; marshmallows over the other half.
+3. Bake at 180 °C 25 min until golden; core ≥ 75 °C (record).
+4. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with name, date and allergens (gluten, egg, milk, nuts).
+5. To serve: 170 g casserole in a warm dish: pecan crumble top; serve above 63 °C.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 58f05715
+## CRUMBLE
+1. Cook the butter until nut-brown (150 °C); pour into a tray; chill until set; dice 1 cm.
+2. Pick and chop the thyme leaves fine.
+3. Rub the cold brown butter into flour, ground hazelnuts, vegetarian hard cheese, thyme and salt to coarse crumbs.
+4. Freeze on a tray 20 min.
+5. Bake on silicone at 160 °C 18 min, breaking up every 6 min, until evenly golden.
+6. Cool completely on the tray; store with silica gel.
+7. Portion 10 g; label with name, date, use-by and allergens (gluten, milk, nuts).
+8. To serve: 10 g per portion scattered over salads, soups or vegetable dishes just before service.
+st Airtight with silica gel, ambient 5 days.
+
+@@ 158fbeb7
+## SOAK
+1. Split the vanilla pod; scrape the seeds into the milk and cream.
+2. Whisk with eggs, yolks and sugar until smooth; strain; keep at 0–4 °C.
+## BRIOCHE
+1. Cut the day-old brioche into 10 slices 3 cm thick.
+2. Soak each slice 30 s per side in the custard just before cooking.
+## COOK
+1. Heat butter in a non-stick pan until foaming.
+2. Fry the soaked slices 2 min per side over medium heat until golden; core ≥ 75 °C (record).
+3. Sprinkle the top with sugar; flip; caramelise 30 s; repeat on the other side.
+## SERVE
+1. Scoop the ice cream into 60 g quenelles at −12 °C.
+2. Label the custard with name, date and allergens (gluten, egg, milk).
+3. To serve: 1 slice caramelised side up on a warm plate with 60 g ice cream; serve at once.
+st Custard 0–4 °C 24 h; cook to order.
+
+@@ 54a3fc4d
+## BUGNES · 12 PORTIONS
+1. Mix flour, sugar, salt, baking powder, eggs, soft butter, milk, orange blossom water and zest to a smooth, firm dough.
+2. Wrap; rest 2 h at 0–4 °C.
+3. Roll 2 mm; cut 10 × 4 cm rectangles; cut a 4 cm slit in the centre; pull one end through.
+4. Heat the oil to 175 °C (check with a probe).
+5. Fry 1 min per side until golden and puffed; drain on paper.
+6. Cool; dust with icing sugar.
+7. Label with name, date and allergens (gluten, egg, milk); discard the oil when dark or foaming.
+8. To serve: 60 g bugnes per portion piled on a plate or in a paper cone with extra icing sugar.
+st Airtight, 48 h.
