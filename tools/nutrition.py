@@ -7,6 +7,31 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 04.12.2026 game, offal & premium fish pack: exact names first ----
+    (r"^caf[ée] de paris butter", 1, 75, 2, [4, 7, 10], 0),
+    (r"^scallops?\b", 17, 0.8, 3, [14], 0),
+    (r"^carabineros|^red prawns", 20, 1, 0, [2], 0),
+    (r"^xo sauce", 10, 35, 12, [2, 4, 6, 14], 0),
+    (r"^mixed salad leaves", 1.5, 0.3, 2.5, [], 2),
+    (r"^vinaigrette", 0.2, 50, 3, [10], 2),
+    (r"^sea urchin", 13, 5, 3, [], 0),
+    (r"^tabasco|^hot sauce", 1, 0.5, 1, [], 2),
+    (r"^brill", 18, 2, 0, [4], 0),
+    (r"^salsify|^scorzonera", 1.4, 0.2, 15, [], 2),
+    (r"^sea aster|^sea purslane|^sea herbs", 2, 0.3, 3, [], 2),
+    (r"^butter beans", 7, 0.5, 18, [], 2),
+    (r"^pig cheeks?|^pork cheeks?", 18, 10, 0, [], 0),
+    (r"^chipolatas?", 14, 25, 6, [1], 0),
+    (r"^crab apples?", 0.4, 0.3, 20, [], 2),
+    (r"^damsons?", 0.5, 0, 10, [], 2),
+    (r"^venison|^wild boar|^hare\b", 21, 4, 0, [], 0),
+    (r"^cavolo nero", 3, 0.7, 5, [], 2),
+    (r"^redcurrant jelly|^rowan jelly|^crab apple jelly", 0.2, 0, 65, [], 2),
+    (r"^ginger$", 1.8, 0.8, 18, [], 2),
+    (r"^lamb's lettuce|^corn salad", 2, 0.4, 3.6, [], 2),
+    (r"^pigeon|^wood pigeon|^squab", 22, 7, 0, [], 0),
+    (r"^mallard|^wild duck|^teal\b", 23, 5, 0, [], 0),
+    (r"^brown sauce", 1, 0.1, 25, [1], 2),
     # ---- 04.12.2026 banquet pack: exact names first ----
     (r"^cheese powder", 30, 30, 25, [7], 1),
     (r"^instant yeast", 40, 7, 41, [], 2),
