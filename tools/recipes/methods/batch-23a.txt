@@ -1,0 +1,356 @@
+#! Method rewrite batch 23a · 04.12.2026 · Bread: pain d'épices, Caucasus and Central Asian breads and pies, gluten-free bakery (buns, grissini, wraps, loaf, muffins, rolls, pastry, Yorkshire batter, flour blend), Greek pies and buns, cauliflower pizza, chapati, pizza sauces, kids pizza and muffins, Latin American cheese and festive breads.
+
+@@ a6f22f43
+## LOAF
+1. Warm the honey, milk, sugar and butter until dissolved; cool to 40 °C.
+2. Whisk into the flours, soda and spices.
+3. Add the eggs, zest and chopped peel; rest 1 h.
+4. Pour into a lined 30 cm loaf tin.
+5. Bake at 160 °C 55–60 min to core ≥ 95 °C.
+6. Wrap while warm; mature 24 h before slicing.
+7. Label: 1 Gluten · 3 Eggs · 7 Milk.
+8. Check the centre with a skewer: it must come out clean; return to the oven 5 min if not.
+9. To serve: 1 slice (50 g) per portion with coffee, or toasted with foie gras or cheese.
+st Wrapped, room temperature 2 weeks.
+
+@@ 316a47a7
+## DOUGH
+1. Warm the milk and water to 35 °C; dissolve the yeast and sugar.
+2. Knead with the flour, eggs, butter and salt to a soft dough; prove 1 h.
+3. Roll 1 cm; cut 4 cm squares; rest 15 min.
+4. Heat the oil to 175 °C (pan max ⅓ full).
+5. Fry in batches 3 min until puffed and golden; core ≥ 92 °C.
+6. Drain on paper; label: 1 Gluten · 3 Eggs · 7 Milk.
+7. To serve: 120 g baursak (6 pieces) in a basket with 20 g honey, butter or kaymak; serve warm.
+st Same day; refresh 2 min in a 180 °C oven.
+
+@@ 55120d3d
+## CAKES
+1. Bring the milk, water, butter and salt to the boil.
+2. Pour onto the cornmeal; mix; cool to warm.
+3. Knead in the coarsely grated sulguni to a firm dough.
+4. Shape 20 × 85 g cakes, 1.5 cm thick.
+5. Pan-fry in 10–15 g oil on medium heat 4 min a side until crusted and the cheese oozes; core ≥ 72 °C.
+6. Label: 7 Milk; gluten-free if the cornmeal is certified.
+7. To serve: 2 cakes (90 g) on a warm plate with 5 g butter; serve warm, within 1 h.
+st Best within 1 h. Shaped raw cakes 0–4 °C 24 h.
+
+@@ 1784fd66
+## DOUGH
+1. Warm the milk to 30 °C; dissolve the yeast and sugar.
+2. Knead with the flour, yoghurt, salt and butter 10 min to a soft dough; prove 1 h at 26 °C.
+## FILLING
+1. Boil the eggs 10 min; cool in iced water; peel; chop.
+2. Crumble the cheese; mix with the eggs; keep at 0–4 °C.
+## SHAPE & BAKE
+1. Divide the dough into 12 × 120 g; roll ovals; fill with 100 g; fold into crescents; seal well.
+2. Brush with yolk; bake at 200 °C 18–20 min until golden; core ≥ 75 °C (record).
+## SERVICE
+1. Label: 1 Gluten · 3 Eggs · 7 Milk.
+2. To serve: 1 pie (180 g) on a warm plate; serve warm (reheat 180 °C 6 min to ≥ 75 °C).
+st 0–4 °C 48 h; reheat 180 °C 6 min.
+
+@@ 79ca56a1
+## DOUGH
+1. Knead the flour, water and salt to a soft dough; rest 30 min.
+2. Chop the onion finely.
+3. Divide into 10; roll each paper-thin; brush with butter; scatter onion and pepper.
+4. Roll into a rope; coil; flatten to 18 cm.
+5. Bake at 220 °C 14 min, or griddle 4 min per side, until crisp and golden.
+6. Label: 1 Gluten · 7 Milk.
+7. Weigh the dough pieces on a scale (±2 g) so every portion bakes evenly.
+8. To serve: 1 kattama (120 g), crisp, on a warm plate with tea; serve warm.
+st Same day; reheat 2 min at 200 °C.
+
+@@ 3dd6504f
+## DOUGH
+1. Knead the flour, water, yeast, salt and oil 8 min; rise 1 h.
+2. Divide into 20 × 55 g; roll paper-thin to 25 cm.
+## TOPPING
+1. Chop the vegetables finely; mix with the lamb, pepper paste and seasoning; keep at 0–4 °C.
+2. Spread 60 g very thin on each base.
+3. Bake on a stone at 280 °C 5 min; core ≥ 75 °C (record).
+4. Label: 1 Gluten.
+5. To serve: 2 lahmajo (220 g) on a warm board with 20 g parsley-onion and 1 lemon wedge, rolled to eat; serve at once.
+st Topping 0–4 °C 24 h; bake to order.
+
+@@ 735d904d
+## MCHADI
+1. Mix the cornmeal, salt and hot water to a firm dough; rest 15 min.
+2. Shape 60 g oval cakes, 1.5 cm thick, with wet hands.
+3. Cook in a lightly oiled pan, covered, 6 min per side until crusty.
+4. Keep warm under a cloth; serve within 30 min.
+## TO SERVE
+1. Slice the sulguni 5 mm; label: 7 Milk.
+2. Weigh the dough pieces on a scale (±2 g) so every portion bakes evenly.
+3. To serve: 110 g per portion: 2 warm mchadi with 20 g sliced sulguni (or with lobio or pkhali).
+st Dough 0–4 °C 24 h; fillings 0–4 °C 48 h; bake to order, serve within 30 min.
+
+@@ 151376d4
+## PASTRY
+1. Grate the cheeses; mix; keep at 0–4 °C.
+2. Roll the pastry 3 mm; cut 10 × 16 cm squares.
+3. Place 80 g cheese in the centre; fold the corners to the centre; pinch; slit the top.
+4. Rest 15 min at 0–4 °C; egg-wash.
+5. Bake at 200 °C 20 min until deep golden.
+6. Label: 1 Gluten · 3 Eggs · 7 Milk.
+7. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+8. To serve: 1 square (200 g) on a warm plate; serve hot, within 15 min of baking.
+st Dough 0–4 °C 24 h; fillings 0–4 °C 48 h; bake to order, serve within 30 min.
+
+@@ a8c7f76f
+## DOUGH
+1. Knead the flour, water, salt and oil to a firm, smooth dough; rest 30 min.
+2. Divide into 20 × 47 g; roll paper-thin to 20 cm.
+## GREENS FILLING
+1. Wash and chop the greens finely; salt; squeeze lightly; season with sumac.
+2. Spread 40 g on half of each round; fold; seal the edge.
+3. Cook on a dry griddle 1.5 min per side; brush with melted butter.
+## SUMAC YOGHURT
+1. Mix the yoghurt with the sumac; keep at 0–4 °C.
+2. Label: 1 Gluten · 7 Milk.
+3. To serve: 2 qutab (130 g) per portion on a warm plate with 40 g sumac yoghurt.
+st Dough 0–4 °C 24 h; fillings 0–4 °C 48 h; bake to order, serve within 30 min.
+
+@@ d521e16e
+## DOUGH
+1. Knead the flour, water, yeast, salt and sugar 10 min; prove 1 h 30 min.
+2. Divide into 10 × 180 g; round; rest 20 min.
+3. Flatten to 18 cm with a thick rim; stamp the centre with a chekich or fork.
+4. Brush with milk; sprinkle nigella and sesame.
+5. Bake on a stone at 260 °C 10–12 min until deep golden.
+6. Label: 1 Gluten · 7 Milk · 11 Sesame.
+7. To serve: 1 non (200 g), torn at the table, on a board; serve warm, within 4 h of baking.
+st Same day; freeze −18 °C 1 month.
+
+@@ 1eaec245
+## DOUGH
+1. Work in the separate gluten-free area with sanitised equipment, before standard bakery; certified GF raw materials only.
+2. Dissolve the yeast in the warm milk and water; mix with all the ingredients 5 min.
+3. Scoop 95 g balls with wet hands into greased 10 cm ring moulds; flatten slightly.
+## PROVE & BAKE
+1. Prove 45–60 min warm; egg-wash; sprinkle sesame.
+2. Bake at 190 °C fan 20–22 min; cool covered with a cloth to keep soft.
+3. Label: 3 Eggs · 7 Milk · 11 Sesame; GF.
+4. To serve: 1 bun (90 g) per guest, split and toasted on a clean grill tray, kept apart from wheat buns; label the burger GF at the pass.
+st Day 1 ambient wrapped; slice and freeze −18 °C 1 month; refresh 180 °C 5 min.
+
+@@ bd92277e
+## DOUGH
+1. Work in the separate gluten-free area with sanitised equipment; certified GF raw materials only.
+2. Mix to a smooth dough; rest 30 min.
+3. Roll on rice-floured paper 6 mm thick; cut 1 cm strips, 25 cm long; roll gently to round.
+4. Bake at 190 °C fan 18–22 min until crisp and golden; cool on racks.
+5. Store airtight apart from wheat products; label: 7 Milk; GF.
+6. To serve: 3 grissini (15 g) per guest, standing in a GF-labelled glass, away from wheat breadbaskets.
+st Airtight, ambient 1 week.
+
+@@ 6b52a6bb
+## DOUGH
+1. Work in the separate gluten-free area; certified GF raw materials only.
+2. Mix to a soft dough; rest covered 20 min.
+3. Divide into 15 × 84 g; roll between paper to 22 cm.
+4. Cook on a dry hot GF-only griddle 1–1½ min per side until blistered; stack under a cloth.
+5. Label: 7 Milk; GF.
+6. Keep the griddle at an even heat; test one piece first and adjust before cooking the batch.
+7. To serve: 1 flatbread (80 g) per guest, warmed 30 s per side on a clean pan, wrapped in a napkin in a GF-labelled basket.
+st Wrapped ambient 24 h; frozen 1 month with paper between; warm 20 s per side.
+
+@@ 3eb15a30
+## LOAF
+1. Work in the gluten-free area with certified GF raw materials.
+2. Mash the peeled bananas; whisk with the eggs, sugar and oil.
+3. Fold in the sifted flour, raising agents and salt; add the chopped walnuts.
+4. Divide into 2 lined 900 g tins.
+5. Bake at 165 °C 55–60 min to core 96 °C; cool; slice 10 per loaf.
+6. Label: 3 Eggs · 8 Nuts (walnuts); GF.
+7. To serve: 1 slice (70 g) per portion on a GF-labelled plate, plain or with butter.
+st Airtight ambient 3 days; −18 °C 1 month.
+
+@@ 81b7c998
+## BATTER
+1. Work in the gluten-free area; certified GF raw materials only.
+2. Whisk the dry ingredients; whisk the wet ingredients and zest separately.
+3. Combine; rest 15 min (the blend hydrates).
+4. Fold in the blueberries; fill cases ¾.
+5. Bake at 190 °C 5 min, then 175 °C 18–20 min until a skewer comes out clean.
+6. Label: 3 Eggs · 7 Milk · 8 Nuts (almond); GF.
+7. To serve: 1 muffin (75 g) per guest in its case, from a separate GF-labelled basket or dome with its own tongs; display at room temperature max 4 h.
+st Airtight 48 h; freeze 1 month.
+
+@@ da27ae7f
+## DOUGH
+1. Work in the gluten-free area; certified GF raw materials only.
+2. Mix all 5 min to a soft dough; chill 30 min to firm.
+## FILLING
+1. Beat the butter, brown sugar and cinnamon.
+2. Roll the dough on rice-floured paper to 40 × 30 cm; spread the filling.
+3. Roll up using the paper; cut 16; place in a lined tray; prove 45 min.
+4. Bake at 180 °C fan 22–25 min.
+## GLAZE
+1. Beat the cream cheese, icing sugar and vanilla smooth; keep at 0–4 °C.
+2. Label: 3 Eggs · 7 Milk; GF.
+3. To serve: 1 roll (110 g) per guest, warm, glaze spread at service, on a separate GF-labelled plate with its own tongs; serve within 4 h.
+st Best on the day; 0–4 °C 48 h; warm 160 °C 5 min.
+
+@@ 0affd7de
+## PASTRY
+1. Work in the gluten-free area; certified GF raw materials only.
+2. Rub the cold diced butter into the flour, xanthan and salt to crumbs.
+3. Add the egg and water; bring together; do not knead.
+4. Divide into 10 × 200 g discs; wrap; chill 1 h at 0–4 °C.
+5. Roll between parchment (GF pastry tears); line the tin; chill 20 min.
+6. Blind bake at 180 °C 15 min.
+7. Label: 3 Eggs · 7 Milk; GF.
+8. To serve: 200 g lines one 24 cm tart case.
+st 0–4 °C 72 h; −18 °C 3 months.
+
+@@ 2957b276
+## BATTER
+1. Whisk the starch, flour and salt; whisk in the eggs and milk until smooth.
+2. Rest 30 min at 0–4 °C.
+3. Heat 5 g oil per hole in a 20-hole tin at 230 °C for 10 min.
+4. Fill each hole with 55 g batter.
+5. Bake at 220 °C 20–22 min without opening the door.
+6. Label: 3 Eggs · 7 Milk; GF (certified flour blend).
+7. Check that the oil smokes lightly before filling; cold fat stops the batter rising.
+8. To serve: 1 pudding (60 g) per portion beside roast beef with gravy; serve at once.
+st Batter 0–4 °C 24 h.
+
+@@ 87743fcc
+## BLEND
+1. Grind whole psyllium husk to powder in a spice grinder (or use powder; reduce to 800 g).
+2. Whisk all the flours and starches together 2 min; sift twice.
+3. Work in the gluten-free area with certified GF raw materials only.
+4. Store airtight; label: GF bread blend, none of the 14 declared allergens, date and batch.
+5. Hydration 85–95 % of blend weight; doughs are soft and need only 5 min mixing.
+6. To serve: 1000 g per bread batch, as the card states.
+st Airtight, cool and dry, 3 months.
+
+@@ 38dd0bb7
+## DOUGH
+1. Knead the flour, water, yeast, sugar, oil, zest and salt 10 min; prove 1 h.
+## FILLING
+1. Mix the tahini, sugar and cinnamon.
+2. Roll the dough to 60 × 40 cm; spread the filling; roll up tight.
+3. Cut 20 slices; twist each into a flat spiral; prove 30 min.
+4. Bake at 190 °C 20 min until golden (core ≥ 92 °C).
+## SERVICE
+1. Label: 1 Gluten · 11 Sesame (tahini); vegan.
+2. To serve: 1 bun (90 g) per portion on a plate; serve at room temperature.
+st Room temperature 48 h airtight. Freeze 1 month.
+
+@@ f4e76394
+## ALEVROPITA · 12 PORTIONS
+1. Whisk the flour, water, eggs and salt to a thin batter (like crêpes); rest 15 min.
+2. Heat the oil in the tray in the oven at 230 °C for 5 min.
+3. Pour in the batter; scatter crumbled feta and flakes of butter.
+4. Bake at 230 °C 25–30 min until crisp and golden at the edges; cut into 12.
+5. Label: 1 Gluten · 3 Eggs · 7 Milk.
+6. To serve: 1 square (140 g) per portion on a warm plate; serve warm (recrisp 200 °C 8 min).
+st Best within 2 h; 0–4 °C 48 h; recrisp 200 °C 8 min.
+
+@@ 088f7e2f
+## CHEESE FILLING
+1. Crumble the feta; mix with the grated kefalograviera, ricotta, eggs, chopped mint and pepper; keep at 0–4 °C.
+## FOLD & BAKE · 50 PCS
+1. Cut buttered filo into 8 cm strips (2 layers); place 25 g filling; fold into triangles.
+2. Brush the tops; sprinkle sesame.
+3. Bake at 190 °C 20–22 min until golden and crisp; core ≥ 75 °C.
+4. Label: 1 Gluten · 3 Eggs · 7 Milk · 11 Sesame.
+5. To serve: 1 triangle (42 g) per portion on a warm platter or in a napkin; serve warm.
+st Unbaked: −18 °C 2 months (bake from frozen +5 min). Baked: 0–4 °C 48 h.
+
+@@ 157e8512
+## CRUST
+1. Rice the cauliflower; steam 5 min; cool; squeeze very dry in a cloth.
+2. Mix with the eggs, vegetarian hard cheese, almond flour and seasoning.
+3. Press into 10 thin rounds on lined trays.
+4. Bake at 210 °C 15 min until golden.
+## TOPPING
+1. Spread the passata; add the torn mozzarella; bake at 220 °C 6 min.
+2. Top with rocket and oil; label: 3 Eggs · 7 Milk · 8 Nuts (almond).
+3. To serve: 280 g per portion (180 g crust, 125 g topping) on a warm plate, above 63 °C.
+st Components 0–4 °C 48 h; reheat to core 75 °C or cook to order.
+
+@@ a149aa55
+## CHAPATI · 20 PCS
+1. Knead the atta, salt, water and oil 8 min to a soft dough; rest covered 30 min.
+2. Divide into 38 g; roll thinly to Ø 16 cm with a little dry flour.
+3. Cook on a hot tawa 30 s per side until spotted.
+4. Puff directly over the flame with tongs.
+5. Brush with ghee; stack in a cloth-lined container.
+6. Label: 1 Gluten · 7 Milk (ghee; vegan without it).
+7. To serve: 2 chapatis (70 g), puffed and brushed with 2 g ghee, in a cloth-lined warm basket; serve at once with curry or dal.
+st Best fresh; wrapped, 6 h.
+
+@@ 5ae62f4a
+## PIZZA TOMATO SAUCE
+1. Whisk all the ingredients together until the sugar and salt dissolve.
+2. Rest 30 min at 0–4 °C before use.
+3. Taste; correct the seasoning in 1 g steps.
+4. Keep covered at 0–4 °C; label: none of the 14 allergens; name, date and use-by.
+5. Use a clean ladle for every batch; never top up an old tub with fresh sauce.
+6. Stir before every use; the oil separates on standing.
+7. Discard any sauce left on the pizza station at the end of service.
+8. To serve: 80 g per pizza, spread to 1 cm from the edge; batch ≈ 277 g.
+st 0–4 °C 72 h, covered and labelled; −18 °C 3 months.
+
+@@ 7143e748
+## PIZZAIOLA
+1. Gently fry the sliced garlic in the oil without colour.
+2. Add the hand-crushed tomatoes; simmer 15–20 min.
+3. Add the oregano, rinsed capers and chilli; season; tear in the basil.
+4. Cool below 10 °C within 90 min if not used at once.
+5. Label: none of the 14 declared allergens; vegan.
+6. Use: sear the meat, then finish 5 min in the sauce to core ≥ 75 °C for chicken (record).
+7. To serve: 90 g spooned over pan-seared steak, chicken or escalopes, oregano on top.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ 7c3f7c0f
+## BASE & SAUCE
+1. Stretch 130 g dough balls to Ø 18 cm.
+2. Spread 40 g sauce.
+## TOPPINGS & BAKE
+1. Cover with mozzarella; make a face: tomato eyes, pepper smile, ham cheeks, sweetcorn hair.
+2. Bake at 250 °C 7–9 min (deck) until the base is crisp and the cheese bubbles; core ≥ 75 °C.
+3. Cool 2 min; check the temperature before serving a child.
+4. Label: 1 Gluten · 7 Milk.
+5. To serve: 1 pizza face (230 g) per child, cut into 4 on a warm plate; serve at about 55 °C.
+st Components 0–4 °C 48 h; cook to order, core 75 °C; serve warm (not hot) — check plate temperature before serving a child.
+
+@@ 6d20b186
+## MUFFINS
+1. Mash the bananas; whisk in the eggs, oil and milk.
+2. Fold in the oats, flour, baking powder, cinnamon and raisins (do not over-mix).
+3. Spoon 60 g into paper cases.
+4. Bake at 180 °C 20–22 min until a skewer comes out clean.
+5. Cool on a rack; label: 1 Gluten (wheat, oats) · 3 Eggs · 7 Milk; no added sugar.
+6. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+7. To serve: 1 muffin (60 g) per child on a plate, at room temperature.
+st Airtight, room temperature 48 h or −18 °C 1 month.
+
+@@ f9786531
+## DOUGH
+1. Blend the cheese fine.
+2. Mix in the starch, corn flour, sugar and baking powder.
+3. Add the egg and milk to a soft dough.
+4. Shape 20 rings or balls.
+5. Bake at 200 °C 18 min until golden.
+6. Label: 3 Eggs · 7 Milk; gluten-free if the corn flour is certified.
+7. Weigh the dough pieces on a scale (±2 g) so every portion bakes evenly.
+8. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+9. To serve: 1 pandebono (50 g) per portion warm in a basket; serve hot from the oven.
+st Raw shaped frozen 1 month; bake from frozen.
+
+@@ 73650423
+## DOUGH
+1. Knead the flour, eggs, sugar, milk, yeast, zest, orange blossom, anise and salt; add the butter; knead to a silky dough.
+2. Prove 2 h.
+3. Shape 2 rounds; top with dough "bones" and a knob.
+4. Prove 1 h; bake at 175 °C 30 min to core ≥ 92 °C.
+## TOPPING
+1. Brush the warm loaves with melted butter; dust with caster sugar.
+2. Label: 1 Gluten · 3 Eggs · 7 Milk.
+3. To serve: 1 piece (90 g) per portion on a plate with hot chocolate; serve on the day of baking.
+st Ambient 48 h.
