@@ -1,0 +1,354 @@
+#! Method rewrite batch 03a · 04.12.2026 · Balkan and African cards.
+
+@@ 425503c9
+## LONAC
+1. Cut beef and lamb into 4 cm cubes; pat dry; season lightly.
+2. Peel the potatoes and cut into 5 cm chunks; cut the cabbage into 6 cm wedges, the carrots into 3 cm pieces, the onions into quarters and the peppers into 4 cm squares; quarter the tomatoes; peel the garlic.
+3. Layer meats and vegetables in a deep pot or clay lonac, scattering garlic, parsley stalks, peppercorns, bay and salt between the layers.
+4. Add water to three-quarters of the height; cover with parchment and a tight lid.
+5. Simmer on very low heat (or 150 °C oven) 3 h without stirring until the meat is tender; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 3 h, or cook-chill below 10 °C within 90 min.
+7. To serve: 450 g per portion with meat, vegetables and broth in the pot or a warm deep plate, chopped parsley over and somun bread alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 8cfbd152
+## LAMB IN MILK
+1. Cut the lamb into 200 g pieces on the bone; pat dry; season with salt and pepper.
+2. Peel the potatoes and slice 1 cm; slice the garlic.
+3. Brown the lamb in butter in batches 4 min per side.
+4. Layer the potatoes in a deep tray; set the lamb on top; add garlic, rosemary and bay.
+5. Pour the milk over to two-thirds of the height; cover with foil.
+6. Bake at 160 °C 2 h until the lamb is tender; core ≥ 75 °C (record).
+7. Uncover; bake at 200 °C 30 min until the milk turns golden and curdy.
+8. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+9. To serve: 450 g per portion in a warm deep plate: lamb pieces on the potatoes with 80 g reduced milk sauce and a rosemary sprig; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ dd036b5e
+## DOUGH
+1. Dissolve the yeast and sugar in the warm water (30 °C); add flour and salt; knead 10 min to a smooth, elastic dough.
+2. Prove covered 1 h at room temperature until doubled.
+3. Divide into 10 × 160 g pieces; round; rest 10 min.
+4. Roll each into a 30 cm oval; fold the long edges in 2 cm and pinch the ends into a boat shape.
+## TOPPING
+1. Dice the pastrma 1 cm; slice the chillies.
+2. Fill each boat with 100 g pastrma; bake at 250 °C 10 min until the base is golden.
+3. Crack an egg into each boat; bake 3 min until the white is set and the yolk runny (or longer to order); core ≥ 75 °C for a set egg.
+4. Brush the edges with melted butter.
+5. To serve: 1 boat (300 g) per portion straight from the oven on a board, chilli on top, pickled chillies alongside; serve at once.
+st Dough 0–4 °C 24 h; bake to order.
+
+@@ bc9b1a10
+## TUFAHIJE
+1. Peel the apples, leaving the stalk; core with a wide corer to leave a 3 cm hollow; hold in lemon water.
+2. Boil sugar, water and lemon juice 3 min.
+3. Poach the apples in the syrup at a bare simmer 8–10 min until a skewer passes through with slight resistance; turn once.
+4. Cool the apples in the syrup; lift out onto a tray.
+5. Mix the walnuts with 100 g syrup; fill the hollows generously.
+6. Reduce the remaining syrup by half 10 min; cool; spoon over the apples; chill 2 h at 0–4 °C.
+7. Whip the cream with the vanilla seeds to soft peaks.
+8. To serve: 1 stuffed apple (220 g) per portion in a chilled glass bowl, 30 g whipped cream on top and 20 g syrup around; serve at ≤ 5 °C.
+st 0–4 °C 48 h; whip cream to order.
+
+@@ cbb3b532
+## STEW
+1. Dice the onion and carrot 1 cm; crush the garlic; peel the potatoes and cut into 3 cm chunks.
+2. Sweat onion and carrot in oil 8 min without colour; add the garlic 1 min.
+3. Take off the heat; stir in the paprika (it burns easily).
+4. Return to the heat; add tomato paste 2 min, then the tomatoes, potatoes, water, bay and savory.
+5. Simmer covered 25 min until the potatoes are soft and the sauce thick; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 300 g per portion in a warm deep plate, chopped parsley over, bread alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ a7bb4a2c
+## WHEAT
+1. Rinse the wheat; soak in cold water 12 h at 0–4 °C; drain.
+2. Cover with the fresh water and salt; bring to the boil; simmer 1 h 15 min – 1 h 30 min until the grains burst and are tender.
+3. Drain; spread on a tray; cool below 10 °C within 90 min.
+## DRESSING
+1. Toast the walnuts at 170 °C 8 min; cool; chop 5 mm.
+2. Soak the raisins in warm water 10 min; drain.
+3. Mix the wheat with honey, sugar, cinnamon, walnuts, raisins and lemon zest; rest 30 min for the flavours to meld.
+4. To serve: 120 g per portion in a small bowl, dusted with cinnamon; serve chilled or at room temperature.
+st 0–4 °C 72 h.
+
+@@ ec0de1cc
+## RISOTTO
+1. Cut the cuttlefish into 1.5 × 5 cm strips; keep at 0–2 °C. Dice the onion 3 mm; chop the garlic. Heat the stock to a simmer.
+2. Sweat onion and garlic in the oil 5 min; add the cuttlefish; stew covered 25 min until tender; core ≥ 63 °C.
+3. Add the rice; toast 2 min; deglaze with the wine.
+4. Stir in tomato paste and squid ink.
+5. Add hot stock a ladle at a time, stirring, 17–18 min until the rice is al dente; season.
+6. Off the heat beat in the butter and chopped parsley (all'onda: it should flow); core ≥ 75 °C (record).
+7. To serve: 300 g per portion in a warm shallow bowl with a lemon wedge; no cheese (Dalmatian tradition); serve at once.
+st Cook to order; raw cuttlefish 0–2 °C on ice, use within 24 h.
+
+@@ 200bfee7
+## BUZARA
+1. Rinse and scrub the mussels; pull off the beards; tap open ones and discard any that do not close.
+2. Slice the garlic thinly; chop the parsley; cut the lemons into wedges.
+3. Per batch of 5 portions: warm the oil with the garlic in a wide pan 1 min without colour.
+4. Add the mussels and wine; cover; cook on high heat 4 min, shaking, until every shell opens; core ≥ 75 °C (record); discard any that stay closed.
+5. Sprinkle in the breadcrumbs and parsley; toss 1 min to thicken the juices; season with pepper.
+6. To serve: 400 g per portion in a warm deep bowl with the juices, lemon wedge and bread alongside; serve at once.
+st Live mussels 2–6 °C under a damp cloth, max 48 h; cook to order.
+
+@@ a69ac082
+## PEKA
+1. Cut the lamb into 200 g pieces on the bone; season; rub with crushed garlic, chopped rosemary and half the oil.
+2. Peel the potatoes and quarter; cut the onions into wedges; toss both with the remaining oil and salt.
+3. Layer potatoes and onions in a heavy roasting pan; lay the lamb on top; pour the wine over.
+4. Cover tightly with foil and a lid; roast at 160 °C 2 h 30 min.
+5. Uncover; baste with the juices; roast at 220 °C 25 min until crisp; core ≥ 75 °C (record).
+6. Rest 10 min. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+7. To serve: 450 g per portion: lamb pieces and crisp potatoes on a warm plate, pan juices over, rosemary on top; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 3cde5ca7
+## STEW
+1. Cut all meats into 3 cm cubes; dice the onions 1 cm; crush the garlic.
+2. Melt the pork fat in a heavy pot or kettle; sweat the onions 20 min until soft and golden.
+3. Add the meats; sear 10 min, stirring.
+4. Take off the heat; stir in garlic, both paprikas and tomato paste; return to the heat; add wine and bay.
+5. Add the water; simmer covered on low heat 2 h 30 min, topping up with water to keep a thick, soupy stew.
+6. Season; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 3 h, or cook-chill below 10 °C within 90 min.
+## SERVICE
+1. Remove the bay leaves; check seasoning and heat.
+2. To serve: 450 g per portion in a warm deep plate or kettle-pot, hot paprika and bread alongside; serve above 63 °C.
+st 0–4 °C 72 h or −18 °C 3 months; reheat once to ≥ 75 °C.
+
+@@ a34f304c
+## TOCHITURĂ
+1. Cut the shoulder and belly into 2 cm cubes; slice the sausage 1 cm; crush the garlic.
+2. Render the belly in the lard 8 min; brown the shoulder in batches 5 min.
+3. Add the sausage, garlic and paprika; fry 1 min.
+4. Deglaze with wine; add passata and thyme; simmer covered 50 min until tender; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+## SERVICE
+1. Bring the water and salt to the boil; whisk in the corn meal in a thin stream; cook 30 min on low, stirring, until thick.
+2. Grate the telemea. Fry the eggs sunny side up in oil to order.
+3. To serve: 450 g per portion: 220 g tochitură beside 150 g mămăligă topped with 40 g grated telemea and a fried egg; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C. Eggs fried to order.
+
+@@ a87e5645
+## ZACUSCĂ
+1. Roast the aubergines and peppers whole under a grill or over a flame 15–20 min, turning, until blackened and soft.
+2. Peel; seed the peppers; drain both in a colander 2 h; chop finely.
+3. Dice the onion 3 mm; cook slowly in the oil 20 min until soft and golden.
+4. Add the peppers and tomato paste; cook 20 min, stirring.
+5. Add the aubergine, bay, sugar, salt and pepper; cook on low 1 h, stirring often, until thick and the oil rises; core ≥ 75 °C (record).
+6. Hot-fill sterilised jars at ≥ 85 °C, seal and invert; or cool below 10 °C within 90 min for use within a week.
+7. To serve: 50 g per portion in a small bowl with bread; serve at room temperature.
+st Sealed jars cool and dark 6 months; opened or unjarred 0–4 °C 1 week.
+
+@@ 2946a7ae
+## PREBRANAC
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Cover with fresh water; add bay; simmer 1 h until tender but whole; drain, keeping 600 g liquor.
+3. Slice the onions 3 mm; cook slowly in the oil 30 min until soft and golden.
+4. Off the heat add crushed garlic and both paprikas; season.
+5. Layer beans and onions in a clay dish; pour over the liquor.
+6. Bake at 180 °C 1 h until a crust forms; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+8. To serve: 300 g per portion in a warm clay dish straight from the oven, crust intact, bread alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 59ecc2ce
+## KUPUS
+1. Cut the pork shoulder into 80 g pieces; cut ribs and hock into pieces; shred the fresh cabbage 1 cm; squeeze the sauerkraut lightly (rinse if very sour).
+2. Layer cabbage, sauerkraut, meats and lardons in a clay pot or deep roaster, seasoning each layer with bay, pepper and paprika.
+3. Add the water; cover tightly.
+4. Bake at 150 °C 4 h without stirring until the meats are tender; core ≥ 75 °C (record).
+5. Rest 20 min.
+6. Hold ≥ 63 °C max 3 h, or cook-chill below 10 °C within 90 min.
+7. To serve: 450 g per portion in a warm clay dish or deep plate with the smoked meats on top, bread and fresh chilli alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 428421f0
+## ŽGANCI
+1. Bring the salted water to the boil in a heavy pot.
+2. Drop the flour in as one mound (do not stir); pierce a few holes with a spoon handle; simmer covered 20 min.
+3. Pour off and keep about a third of the water.
+4. Break the mound with a fork into crumbs, adding water back until fluffy and evenly moist; core ≥ 75 °C (record).
+5. Chop the cracklings; fry in the lard 3 min until hot and crisp.
+6. Pour the hot cracklings and fat over the žganci; toss.
+7. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+8. To serve: 250 g per portion in a warm bowl, with sauerkraut, jota or a glass of cold sour milk alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ c997f2ba
+## PLATE
+1. Slice the onion 3 mm. Render the lardons in a heavy pan 5 min; add the onion; sweat 5 min.
+2. Add sauerkraut, caraway, bay and water; braise covered 40 min, stirring occasionally; core ≥ 75 °C (record).
+3. Heat the sausages in water at 80 °C 20 min (never boil or the casings burst); core ≥ 75 °C (record).
+4. Hold kraut and sausages ≥ 63 °C max 2 h.
+5. To serve: 330 g per portion: one 180 g sausage on 120 g warm sauerkraut, 10 g wholegrain mustard and 8 g fresh horseradish alongside; serve above 63 °C.
+st Sauerkraut 0–4 °C 72 h; reheat once to ≥ 75 °C. Sausages heated to order.
+
+@@ 63eb1832
+## DORO WAT
+1. Chop the onions very finely (food processor). Skin the chicken legs; cut into thigh and drumstick; rub with lemon juice and a little salt.
+2. Boil the eggs 9 min; cool; peel; score 4 shallow cuts in each.
+3. Cook the onions in a dry heavy pot on medium-low 30 min, stirring, until jammy and brown.
+4. Add the kibbeh; add berbere, crushed garlic, grated ginger and tomato paste; cook 10 min, stirring.
+5. Add the chicken and water; simmer covered 45 min; core ≥ 75 °C (record).
+6. Add the eggs for the last 10 min; season.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 300 g doro wat with 1 egg on an injera-lined tray, 20 g ayib cheese and 1 rolled injera alongside; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ b0897ac9
+## GOMEN
+1. Strip the collards from the stalks; wash; chop 2 cm.
+2. Blanch in boiling salted water 3 min; drain; squeeze dry.
+3. Dice the onion 5 mm; chop garlic and ginger; slice the chilli.
+4. Sweat onion, garlic and ginger in the kibbeh 6 min.
+5. Add the greens and chilli; cook 10 min, stirring; season with lemon juice and salt; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 150 g gomen on injera or in a warm bowl; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ fa3d9e9a
+## MISIR WAT
+1. Pick over the lentils for stones; rinse until the water runs clear; drain.
+2. Chop the onion very finely; crush garlic and ginger.
+3. Cook the onion in a dry pot 8 min until soft; add the oil, berbere, garlic, ginger and tomato paste; fry 5 min.
+4. Add the lentils and water; simmer 25 min, stirring, until creamy; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Check the consistency before service: loosen with hot water if it has set thick.
+7. To serve: 220 g misir wat on injera or in a warm bowl; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ d1148047
+## FISH
+1. Check the steaks for bones and scales; pat dry.
+2. Mix lemon juice, crushed garlic, turmeric and salt; coat the fish; marinate 30 min at 0–4 °C.
+3. Brush with oil; grill on a hot grill 3 min per side; core ≥ 63 °C (record).
+## KUPAKA SAUCE
+1. Grate onion, garlic and ginger; slice the chilli.
+2. Simmer the coconut milk with aromatics and ground spices 10 min.
+3. Add tamarind; reduce to a coating consistency 5 min; season; core ≥ 75 °C; hold ≥ 63 °C max 2 h.
+4. Brush the grilled fish with sauce; flash under the grill 1 min.
+5. To serve: 300 g per portion (180 g fish, 110 g sauce poured over) on a warm plate, chopped coriander on top; serve at once.
+st Sauce 0–4 °C 48 h; fish grilled to order.
+
+@@ d575f246
+## SHIRO
+1. Chop the onion very finely; crush the garlic; grate the tomatoes.
+2. Sweat onion and garlic 5 min; add the oil, tomato and berbere; cook 5 min.
+3. Whisk the chickpea flour into the cold water until smooth.
+4. Add gradually to the pot, whisking constantly to avoid lumps.
+5. Simmer 15 min, stirring, to a smooth, thick sauce; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 200 g shiro bubbling in a hot clay pot with injera alongside; serve at once.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 85e8632d
+## SUKUMA
+1. Strip the kale from the stalks; roll the leaves and slice 3 mm.
+2. Dice the onion and tomatoes 1 cm; crush the garlic.
+3. Sweat the onion in oil 5 min; add garlic 1 min; add the tomatoes; cook 5 min.
+4. Add the kale and bouillon; cook 8 min, stirring, until tender but still green; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 1 h (colour dulls), or cool below 10 °C within 90 min.
+6. To serve: 150 g sukuma wiki in a warm dish with ugali alongside; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 6bc59595
+## TIBS
+1. Cut the beef into 2 cm strips; pat dry. Slice the onion 5 mm; slice garlic and chillies; dice the tomatoes 1 cm.
+2. Per batch of 5 portions: sear the beef in a very hot pan 2 min; core 55–57 °C for medium-rare or ≥ 63 °C for medium (record).
+3. Add kibbeh, onion, garlic, chilli and rosemary; toss 3 min.
+4. Add tomato, mitmita and salt; toss 1 min.
+5. Heat clay dishes in the oven at 200 °C.
+6. To serve: 200 g tibs sizzling in a hot clay dish with 1 injera and 10 g awaze alongside; serve at once.
+st Cook to order.
+
+@@ ccfd4e71
+## POTJIE
+1. Trim excess fat from the oxtail; season; dust with flour.
+2. Brown in oil in the potjie in batches 6 min.
+3. Add sliced onion and garlic 5 min; add tomato paste 2 min; deglaze with wine; add stock, bay and thyme.
+4. Cover; simmer over low coals or at 150 °C 3 h until the meat starts to come off the bone.
+5. Peel and cut carrots 3 cm; halve the potatoes; cut the beans 4 cm.
+6. Layer carrots, potatoes, butternut and beans on top (do not stir); cover; cook 45 min more; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 380 g potjie on a warm plate, the layers spooned out intact, with 150 g rice or pap; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 4811b412
+## VETKOEK
+1. Mix flour, yeast, sugar and salt; add the warm water; knead 8 min to a soft dough; prove covered 1 h.
+2. Divide into 60 g pieces; flatten to 1.5 cm; prove 15 min on an oiled tray.
+3. Fry at 165 °C 4 min per side until golden and hollow-sounding; drain on a rack.
+## CURRIED MINCE
+1. Dice the onion 5 mm; crush the garlic; grate the carrots.
+2. Brown the mince with the onion in oil 8 min; add garlic and curry powder 1 min.
+3. Add tomatoes and carrot; simmer 25 min; add peas and chutney 5 min; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Split each vetkoek; fill with 110 g mince.
+6. To serve: 300 g per portion (vetkoek with filling) on a warm plate; serve at once.
+st Mince 0–4 °C 48 h; vetkoek fried to order.
+
+@@ dd6dafab
+## MAAFE
+1. Cut the lamb into 4 cm cubes; dice the onion; crush garlic and ginger; cut sweet potato and carrot into 3 cm chunks; trim the okra.
+2. Brown the lamb in oil in batches 5 min.
+3. Add onion, garlic and ginger 5 min; add tomato paste; fry 5 min.
+4. Whisk the peanut butter into the hot stock; add with the whole chilli; simmer covered 1 h 15 min, stirring often (peanut catches).
+5. Add sweet potato and carrot 20 min, then okra 10 min; remove the chilli; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 330 g maafe in a warm bowl with 150 g white rice; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 0992081c
+## BEAN STEW
+1. Soak the beans 8 h; drain; simmer in fresh water 50 min until soft; drain.
+2. Dice the onion 5 mm; crush garlic and ginger.
+3. Fry onion, garlic and ginger in the palm oil 6 min.
+4. Add tomatoes, whole chilli and smoked paprika; simmer 15 min.
+5. Add the beans; simmer 10 min until thick; remove the chilli; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## PLANTAIN
+1. Peel the plantains; slice 1 cm on the bias.
+2. Fry in oil at 170 °C 3 min until caramelised at the edges; drain.
+3. To serve: 300 g per portion (210 g bean stew, 85 g plantain) on a warm plate; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C. Plantain fried to order.
+
+@@ 0d72e897
+## SUYA
+1. Slice the beef very thinly (3 mm); soak bamboo skewers 30 min.
+2. Thread the beef concertina-style onto the skewers.
+3. Rub with oil, bouillon, salt and two-thirds of the yaji; rest 1 h at 0–4 °C.
+4. Grill over high heat 3–4 min per side, basting with oil; core 55–57 °C for medium-rare or ≥ 63 °C for medium (record); rest 5 min.
+5. Dust with the remaining yaji.
+## GARNISH
+1. Slice the onion thinly; slice the tomatoes and cucumbers 5 mm.
+2. To serve: 180 g per portion on paper or a board with sliced onion, tomato and cucumber and extra yaji alongside; serve at once.
+st Marinated raw beef 0–4 °C 24 h; grill to order.
+
+@@ ee4cbe25
+## WAAKYE
+1. Rinse the beans; tie the hibiscus in a muslin bag.
+2. Boil beans and hibiscus in the water 40 min until the beans are nearly soft and the water deep red.
+3. Remove the hibiscus; add the washed rice and salt; cover; cook on low 20 min until dry and purple-brown; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## SIDES
+1. Boil the eggs 9 min; cool; peel.
+2. Make a quick tomato stew: fry the diced onion 5 min; add chopped tomato; cook 10 min; season.
+3. To serve: 300 g per portion: 240 g waakye with 1 egg, shito and tomato stew (90 g sides) on a warm plate, gari alongside; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ b52a65d0
+## MUSTARD BUTTER
+1. Beat the soft butter with the mustard and honey until light; it replaces plain butter on both slices.
+## ASSEMBLY
+1. Brush the ham slices with honey; flash under a salamander 1 min; chill to 0–4 °C.
+2. Spread mustard butter edge to edge on all slices.
+3. Fold the ham onto half the slices; scatter pea shoots; close with the remaining slices.
+4. Press under a tray 10 min at 0–4 °C.
+5. Trim the crusts; cut each round into 3 fingers 9 × 3 cm.
+6. Cover with a damp cloth and film; hold at 0–4 °C until service.
+7. To serve: 2 fingers (35 g) per portion on the bottom tier of the stand; serve at 8–10 °C, max 2 h out of the fridge.
+st Make ≤ 3 h before service in a ≤ 12 °C room; hold 0–4 °C; discard at end of service.

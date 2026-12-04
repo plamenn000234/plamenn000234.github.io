@@ -1,0 +1,369 @@
+#! Method rewrite batch 03c · 04.12.2026 · Après-ski, BBQ, bar, British pub, buffet, burger and Caribbean cards.
+
+@@ 5002a90c
+## APRÈS-SKI
+1. Cut the pork into 3 cm cubes; dice the onions 5 mm; crush the garlic; rinse and squeeze the sauerkraut.
+2. Sweat the onions in oil 10 min until golden.
+3. Take off the heat; stir in paprika, caraway, garlic and tomato paste.
+4. Add the pork and water; simmer covered 1 h.
+5. Add the sauerkraut and bay; simmer 40 min until the pork is tender; core ≥ 75 °C (record).
+6. Stir in 150 g sour cream off the boil; season.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 380 g Szegediner in a warm deep plate with 10 g sour cream on top and a slice of bread; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 2e100356
+## TURKEY
+1. Dissolve salt and sugar in 1 L hot water; add the rest of the water cold, bay and pepper; cool to 0–4 °C (6 % brine).
+2. Submerge the turkey; brine 12 h at 0–4 °C.
+3. Rinse; pat dry; dry uncovered on a rack 2 h at 0–4 °C so the skin smokes well.
+## SAGE BUTTER & SMOKE
+1. Beat the butter with chopped sage and crushed garlic.
+2. Loosen the skin; push the butter underneath, spreading evenly.
+3. Smoke at 130 °C 2 h 30 min – 3 h to core 72 °C; rest 30 min tented (carry-over to ≥ 74 °C, record).
+4. Slice 5 mm across the grain. Hold ≥ 63 °C max 4 h, or cool below 10 °C within 90 min.
+5. To serve: 120 g sliced turkey per portion on a warm plate or butcher paper with the pan butter over and pickles alongside; serve at once.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 571b69cb
+## SALMON
+1. Dissolve salt and sugar in the water; chill to 0–4 °C. Pin-bone the salmon portions.
+2. Brine 2 h at 0–4 °C; rinse; pat dry.
+3. Dry uncovered on racks 4 h at 0–4 °C until a tacky pellicle forms.
+4. Hot-smoke over beech or oak at 70–80 °C about 1 h to core ≥ 63 °C (record).
+5. Finish with cracked pepper and chopped dill.
+6. Serve warm, or cool to below 10 °C within 90 min and chill to 0–4 °C.
+7. To serve: 120 g salmon per portion on a plate with 20 g horseradish cream, a lemon wedge and 40 g leaves; serve warm or chilled.
+st 0–4 °C 7 days; vacuum-packed −18 °C 2 months.
+
+@@ b43af8d9
+## PORK BELLY
+1. Cut the belly into 3.5 cm cubes.
+2. Mix sugar, paprika, salt, pepper and garlic powder; toss the cubes in the rub.
+3. Smoke on a rack at 120 °C 3 h until a dark bark forms.
+## GLAZE & BRAISE
+1. Melt the butter with maple syrup, ketchup, chopped chipotle and vinegar.
+2. Put the cubes in a tray; pour over the glaze; cover with foil.
+3. Cook at 135 °C 1 h 30 min until probe-tender (core about 93 °C, record).
+4. Uncover; cook 20 min to set the glaze.
+5. Hold ≥ 63 °C max 4 h, or cool below 10 °C within 90 min.
+6. To serve: 100 g burnt ends per portion in a warm tin tray, glaze tossed to order, 20 g pickled jalapeño; serve above 63 °C.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ e36f6234
+## PULLED JACKFRUIT
+1. Drain and rinse the jackfruit; squeeze dry; cut out the hard cores; shred with two forks.
+2. Slice the onion; crush the garlic.
+3. Sweat onion and garlic in oil 5 min; add paprika and cumin 30 s.
+4. Add the jackfruit; fry 8 min until coloured.
+5. Add the BBQ sauce; braise 20 min, stirring.
+6. Spread on a tray; roast at 200 °C 10 min for crisp edges; core ≥ 75 °C (record).
+## SLAW · BUN
+1. Shred the cabbage finely; grate the carrot; dress with mayonnaise and vinegar; season; keep at 0–4 °C.
+2. Slice the gherkins. Toast the buns cut side down.
+3. Fill each bun with 130 g jackfruit, 60 g slaw and pickles.
+4. To serve: 300 g per portion (1 burger) on a plate; serve at once.
+st Jackfruit 0–4 °C 72 h; reheat to ≥ 75 °C. Slaw 0–4 °C 12 h.
+
+@@ 8370aad6
+## ASSEMBLY
+1. House pulled pork: rub the shoulder; cook at 120 °C 6–8 h to core 90–95 °C (record); rest 30 min; pull into shreds, discarding fat and bone.
+2. Cool below 10 °C within 90 min if not used at once.
+3. To order: warm 130 g pulled pork with 30 g BBQ sauce, stirring, to core ≥ 75 °C (record).
+4. Toast the bun cut side down 1 min.
+5. Fill with the pork; top with 40 g shredded cabbage; close.
+6. To serve: 280 g per portion (1 sandwich) on a plate or paper; serve at once.
+st Pulled pork blast-chilled 0–4 °C 72 h or −18 °C 2 months. Assembled sandwich: serve immediately.
+
+@@ 5a179486
+## CHICKEN
+1. Dissolve salt and sugar in the water; chill to 0–4 °C (6 % brine).
+2. Brine the chickens 4 h at 0–4 °C; rinse; dry uncovered 2 h at 0–4 °C.
+3. Spatchcock; cut in half through the breastbone.
+4. Season with paprika, pepper and garlic powder.
+5. Smoke at 140 °C about 2 h to core ≥ 74 °C in the breast and ≥ 80 °C in the thigh (record).
+## ALABAMA WHITE SAUCE
+1. Whisk mayonnaise, vinegar, horseradish, lemon juice, pepper, cayenne and salt; rest 1 h at 0–4 °C.
+2. Dip the hot halves in sauce; keep the rest for the side.
+3. Hold chicken ≥ 63 °C max 4 h, or cool below 10 °C within 90 min.
+4. To serve: 1 half chicken (500 g) per portion on a warm tray with 40 g white sauce and 100 g slaw; serve at once.
+st Chicken 0–4 °C 72 h; reheat to ≥ 75 °C. Sauce 0–4 °C 5 days.
+
+@@ c6e33f15
+## LAMB
+1. Trim excess fat to 5 mm; mix the spices, salt and sugar; rub all over; rest overnight at 0–4 °C.
+2. Smoke at 120 °C to core 74 °C (about 5 h).
+3. Wrap in butcher paper; continue to core 93 °C (about 2 h; record); rest 45 min.
+4. Pull into large pieces; discard bone and sinew.
+5. Hold ≥ 63 °C max 4 h, or cool below 10 °C within 90 min.
+6. Reheat chilled lamb to ≥ 75 °C.
+## MINT YOGHURT
+1. Chop the mint; crush the garlic; mix with yoghurt and lemon juice; season; keep at 0–4 °C.
+2. To serve: 150 g pulled lamb per portion on a warm board or flatbread with 40 g mint yoghurt; serve at once.
+st Lamb 0–4 °C 72 h. Mint yoghurt 0–4 °C 72 h.
+
+@@ 7a563bbd
+## SAUSAGE
+1. Soak the casings in cold water 1 h; flush through.
+2. Chill meat, fat and mincer parts to 0–2 °C; dice; mince through a 6 mm plate.
+3. Mix with ice water, salt, curing salt, spices and crushed garlic 2 min until tacky; keep below 4 °C.
+4. Fry a test patty; adjust seasoning.
+5. Stuff into casings; twist into 100 g links; dry 1 h at 0–4 °C.
+6. Smoke at 90 °C 1 h, then 110 °C to core ≥ 68 °C (record).
+7. Chill in an ice bath; dry; cool below 10 °C within 90 min.
+8. To serve: 100 g per portion, finished on the grill to order to core ≥ 75 °C; serve at once.
+st Smoked links 0–4 °C 7 days; −18 °C 3 months.
+
+@@ 14c75bd5
+## FRENCH FRIES
+1. Keep the fries frozen at −18 °C until frying; do not thaw (thawed fries absorb oil and go limp). Weigh 150 g portions into baskets just before service.
+2. Check the fryer oil (filter daily; change by TPM test) and heat to 175 °C.
+## METHOD
+1. To order: fry 150 g from frozen at 175 °C 3–4 min, shaking once, until golden and crisp.
+2. Drain well over the fryer 20 s; tip into a bowl.
+3. Salt at once while hot (salt does not stick once they cool); toss in a stainless bowl.
+4. Never hold fries more than 5 min under the lamp; fry a new portion instead.
+5. To serve: 150 g per portion in a lined ramekin or cone on the sandwich plate; serve at once.
+st Fries frozen −18 °C until frying; never refreeze. Fryer oil: filter daily, change by TPM test.
+
+@@ c12db6b6
+## GREEN SALAD
+1. Wash the lettuce in cold water; spin dry; keep covered at 0–4 °C.
+2. Halve the cherry tomatoes; slice the cucumbers 3 mm; keep chilled separately.
+## METHOD
+1. Whisk olive oil, lemon juice, salt and pepper; keep at 0–4 °C.
+2. To order: combine 55 g leaves, 12 g tomato and 12 g cucumber.
+3. Toss with 6 g dressing at the last moment so the leaves stay crisp.
+4. To serve: 80 g per portion in a small bowl on the sandwich plate, beside the sandwich; serve at once.
+st Washed lettuce and cut vegetables 0–4 °C 24 h, covered; dressing 0–4 °C 72 h.
+
+@@ 6708064b
+## FILLING
+1. Cut the haddock and cod into 4 cm pieces; boil the eggs 9 min, cool and quarter; chop the parsley.
+2. Poach the fish in the milk with bay at a bare simmer 4 min; lift out; flake into large pieces; strain and keep the milk.
+3. Cook butter and flour 2 min; whisk in the hot milk and cream; simmer 5 min; add parsley and lemon juice; season.
+4. Fold in the fish, raw prawns and eggs; spread in a tray; cool below 10 °C within 90 min.
+## TOPPING
+1. Boil the peeled potatoes 20 min; drain; dry; rice; beat in butter, milk and salt; grate the Cheddar.
+2. Pipe the mash over the cool filling; scatter the Cheddar.
+3. Bake at 190 °C 30 min until golden; core ≥ 75 °C (record). Hold ≥ 63 °C max 2 h.
+4. To serve: 430 g fish pie per portion in a warm bowl or its dish with a golden top, 80 g peas alongside; serve above 63 °C.
+st Raw assembled pies 0–4 °C 48 h; baked pies 0–4 °C 48 h, reheat at 170 °C to ≥ 75 °C.
+
+@@ a5a2efd4
+## KIPPERS
+1. Mix the soft butter with lemon zest, juice and chopped parsley; roll in film; chill; cut 10 discs.
+2. Lay the kippers on an oiled tray skin side up.
+3. Grill 3 min; turn; add a disc of butter; grill flesh side 2 min; core ≥ 63 °C (record).
+4. Cut the lemons into wedges.
+## BREAD
+1. Slice the bread; butter 2 slices per plate; cut in half.
+2. To serve: 1 pair of kippers (300 g with butter) per portion on a warm plate with the lemon-parsley butter melting on top, a lemon wedge and buttered brown bread alongside; serve at once.
+st Cook to order. Lemon-parsley butter 0–4 °C 5 days.
+
+@@ cdf37aa0
+## MUSSELS
+1. Scrub and debeard the mussels; tap any open ones and discard if they do not close; discard broken shells.
+2. Slice the leek 5 mm; chop garlic and parsley.
+3. Per pot (500 g): fry 30 g lardons 3 min; add butter, leek and garlic; sweat 3 min.
+4. Add the mussels and 60 g cider; cover; steam on high heat 4 min, shaking, until all open; core ≥ 75 °C (record); discard any closed.
+5. Add 30 g cream and parsley; toss.
+## BREAD
+1. Warm the bread at 180 °C 4 min.
+2. To serve: 500 g mussels in a warm pot with the cider-cream sauce, parsley on top, an empty-shell bowl and 80 g crusty bread alongside; serve at once.
+st Live mussels 2–6 °C under a damp cloth, max 48 h; cook to order.
+
+@@ 71d1663d
+## SCAMPI
+1. Pat the tails dry; season with salt.
+2. Set up flour, beaten egg and panko; coat each tail, pressing the crumbs on; keep at 0–4 °C.
+3. To order: fry at 180 °C 2 min until golden; core ≥ 63 °C (record); drain; salt.
+## TARTARE & CHIPS
+1. Chop gherkins, capers and parsley finely; fold into the mayonnaise with lemon juice; keep at 0–4 °C.
+2. Peel the potatoes; cut 1.5 cm chips; rinse; dry.
+3. Blanch at 130 °C 8 min until soft but pale; drain; cool.
+4. To order: fry at 180 °C 3–4 min until crisp; salt. Cut the lemons into wedges.
+5. To serve: 380 g per portion in a lined basket: 150 g scampi, 190 g chips, 40 g tartare and a lemon wedge; serve at once.
+st Raw breaded scampi 0–4 °C 24 h; fry to order at 175–180 °C; discard oil at TPM ≥ 24 %.
+
+@@ 7df84af1
+## STEW
+1. Cut the beef into 4 cm cubes; dust with flour. Cut onion, carrots, parsnips and celery into 2 cm pieces.
+2. Brown the beef hard in oil in batches; set aside.
+3. Brown the vegetables 8 min; add tomato paste 2 min.
+4. Add stout, stock, sugar, thyme, bay and salt; return the beef.
+5. Braise covered at 160 °C 2 h 30 min until tender; core ≥ 75 °C (record).
+## DUMPLINGS
+1. Mix flour, suet, baking powder, chopped parsley and salt; add the water to a soft dough.
+2. Roll into 20 balls with floured hands.
+3. Sit on the stew for the last 25 min with the lid on until risen and fluffy.
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (cook dumplings fresh on reheating).
+5. To serve: 480 g stew in a warm deep bowl with 2 dumplings on top and chopped parsley; serve above 63 °C.
+st Stew 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 15ed2f49
+## GAMMON & EGG
+1. Snip the fat edge of the gammon every 2 cm so it does not curl.
+2. Grill 4 min per side; core ≥ 70 °C (record).
+3. Grill the pineapple rings 2 min per side until marked.
+4. Fry the eggs to order in oil.
+## CHIPS & PEAS
+1. Peel the potatoes; cut 1.5 cm chips; rinse; dry.
+2. Blanch at 130 °C 8 min; drain; cool.
+3. To order: fry at 180 °C 4 min until crisp; salt.
+4. Boil the peas 3 min; drain; hold ≥ 63 °C.
+5. To serve: 520 g per portion on a warm plate: 200 g gammon with a pineapple ring and fried egg on top, 220 g chips and 60 g peas; serve at once.
+st Cook to order. Blanched chips 0–4 °C 24 h.
+
+@@ 124916cb
+## LAMB
+1. Make 20 small incisions in the leg; push in garlic slivers and rosemary sprigs; rub with oil; season.
+2. Roast at 220 °C 20 min, then at 170 °C to core 58–60 °C for pink (record); rest 30 min.
+3. Carve 170 g per plate across the grain.
+## GRAVY & MINT SAUCE
+1. Skim the fat from the roasting tray; add the flour 1 min; deglaze with wine; add stock and redcurrant jelly.
+2. Reduce 10 min; strain; season; core ≥ 75 °C; hold ≥ 63 °C.
+3. Mint sauce: chop the mint with the sugar; add the boiling water, then the vinegar; stand 30 min.
+4. To serve: 300 g per portion on a warm plate: 170 g carved lamb, 100 g gravy over and 10 g mint sauce alongside; serve above 63 °C.
+st Cooked lamb 0–4 °C 48 h, served cold or reheated to ≥ 75 °C. Mint sauce 0–4 °C 72 h.
+
+@@ f5fd05dd
+## COLCANNON
+1. Peel the potatoes; cut evenly; boil in salted water 20 min; drain; dry 2 min.
+2. Mash with hot milk and 100 g butter; season.
+3. Strip and shred the kale and cabbage; slice the spring onions.
+4. Sauté the greens in 30 g butter 4 min; add the spring onions 1 min.
+5. Fold the greens into the mash; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 200 g colcannon in a warm dish with a well on top filled with 2 g melting butter; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 0d54c953
+## CODDLE
+1. Cut the bacon into 3 cm pieces; slice onions 3 mm; peel and slice potatoes 1 cm.
+2. Brown the sausages and bacon lightly 5 min.
+3. Layer onion, potato and meats in a deep tray, finishing with potato; season with pepper and thyme.
+4. Pour over the stock; cover.
+5. Braise at 160 °C 1 h 30 min; uncover 15 min to colour the top; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 450 g coddle in a warm deep bowl with chopped parsley and a slice of buttered soda bread; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 119d4101
+## INGREDIENTS
+1. Dice onion, carrot, pepper and courgette 1 cm; crush the garlic; drain the chickpeas; chop the parsley.
+## METHOD
+1. Sweat onion and carrot in the oil 6 min; add garlic, cumin and paprika; cook 1 min.
+2. Add the pepper and courgette; cook 3 min.
+3. Add tomatoes, water and chickpeas; simmer 20 min until thick; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C at the pass, separate from meat dishes, max 2 h; or cool below 10 °C within 90 min.
+5. To serve: 250 g per portion in a warm buffet dish or bowl, chopped parsley over; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 4fb6e5c2
+## MUSHROOMS
+1. Slice the mushrooms 5 mm; chop the garlic.
+2. Sauté in butter on high heat in batches 5 min until golden; add garlic and thyme 1 min; season; core ≥ 75 °C.
+## PATTY & BUILD
+1. Divide the mince into 10 × 180 g; shape 2 cm patties; season just before cooking; keep at 0–2 °C.
+2. Grill 4 min per side; core ≥ 75 °C (record).
+3. Top with 60 g mushrooms and a slice of Emmental; cover 1 min to melt.
+4. Mix mayonnaise with Dijon. Toast the buns cut side down.
+5. Spread the mayo; add rocket and the patty; close.
+6. To serve: 1 burger (350 g) per portion on a warm plate with 100 g fries; serve at once.
+st Raw patties 0–2 °C 24 h. Mushrooms 0–4 °C 48 h.
+
+@@ c12e21b9
+## ASSEMBLY
+1. Score the frankfurters diagonally every 1 cm, 3 mm deep, so the glaze clings. Shred the nori finely with scissors; drain the pickled ginger.
+2. Grill to core ≥ 75 °C (record), brushing with teriyaki in the last minute.
+3. Warm the buns 1 min on the grill, cut side down, so they stay soft outside.
+4. Per hot dog: 1 bun, 1 frankfurter (80 g) brushed with 15 g teriyaki, 15 g mayonnaise in a zigzag, 10 g pickled ginger, 8 g crispy onion and 0.5 g nori on top.
+5. To serve: 1 hot dog (230 g) per portion in its bun on a plate; serve at once.
+st Assemble to order; opened components 0–4 °C to label.
+
+@@ 1d1a10c1
+## FISH
+1. Pin-bone the fillets; cut into 220 g pieces; score the skin 3 times.
+2. Season with lime juice, salt and pepper; rest 10 min; pat dry; dust in flour.
+3. Shallow-fry skin side down in hot oil 3 min until crisp; turn 2 min; core ≥ 63 °C (record); drain.
+## ESCOVITCH PICKLE
+1. Bring vinegar, water, sugar, pimento and salt to the boil.
+2. Cut onion, carrot and peppers into thin strips; slice the Scotch bonnet (gloves).
+3. Pour the hot liquid over the vegetables; rest at least 1 h.
+4. To serve: 300 g per portion: 190 g hot fish on a warm plate with 110 g pickle and its liquid spooned over, festival or bammy alongside; serve at once.
+st Fish fried to order; pickle 0–4 °C 7 days.
+
+@@ 0df8f968
+## PEPPERPOT
+1. Cut the beef into 5 cm pieces and the ribs between the bones. Slice the onion; crush the garlic.
+2. Put beef, ribs, cassareep, sugar, onion, garlic, thyme, cinnamon, cloves, orange zest, whole chilli, water and salt in a heavy pot.
+3. Bring to the boil; skim; simmer covered 3 h until the meat is tender and the sauce dark, glossy and spoonable; core ≥ 75 °C (record).
+4. Remove cinnamon, cloves and chilli.
+5. Cool below 10 °C within 90 min; rest 24 h at 0–4 °C (flavour deepens).
+6. Reheat to ≥ 75 °C; hold ≥ 63 °C max 2 h.
+7. To serve: 280 g pepperpot in a warm bowl with a slice of plait bread; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 794299c0
+## PASTRY
+1. Mix flour, turmeric, curry powder and salt; rub in the cold diced butter and lard to coarse crumbs.
+2. Bind with the iced water; press into a block; rest 1 h at 0–4 °C.
+3. Roll 3 mm; cut 20 rounds Ø 15 cm; keep chilled between sheets.
+## FILLING
+1. Chop onion, spring onion and garlic finely; seed and chop the chilli.
+2. Brown the beef 6 min; add aromatics, thyme, curry powder and crushed pimento; cook 3 min.
+3. Add the stock; simmer 20 min; bind with the breadcrumbs; season; cool below 10 °C within 90 min.
+## FINISH
+1. Fill each round with 95 g filling; fold into a half-moon; crimp with a fork; brush with egg wash.
+2. Bake at 190 °C 25 min until golden; core ≥ 75 °C (record).
+3. To serve: 1 patty (260 g for 2 pieces) per portion on a warm plate or in coco bread; serve hot.
+st Baked 0–4 °C 72 h, reheat at 170 °C 12 min to ≥ 75 °C; unbaked frozen −18 °C 1 month.
+
+@@ f9557b26
+## MARINADE
+1. Cut the goat into 4 cm pieces on the bone.
+2. Chop onion, garlic, ginger and spring onion; seed and chop the Scotch bonnet (gloves); crush the pimento.
+3. Rub the goat with curry powder, aromatics, thyme and salt; marinate 12 h at 0–4 °C.
+## BRAISE
+1. Heat the oil; fry the extra curry powder 30 s until dark (burn the curry).
+2. Sear the goat in batches 5 min.
+3. Add the water; braise covered on low 2 h 30 min.
+4. Peel and dice the potatoes 2 cm; add 30 min before the end until they break and thicken the gravy; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 300 g curry goat on a warm plate with 180 g rice and peas and 30 g fried plantain; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ fe303edf
+## POLLO GUISADO
+1. Cut the chicken into pieces; rub with lime juice, crushed garlic, oregano and adobo; marinate 1 h at 0–4 °C.
+2. Dice onion and peppers 1 cm; chop coriander.
+3. Heat the oil with the sugar until dark amber; brown the chicken in the caramel 6 min.
+4. Add onion and peppers 3 min, tomato paste 2 min, olives and water.
+5. Simmer covered 35 min; core ≥ 75 °C (record); reduce uncovered 5 min; season; add coriander.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 280 g pollo guisado on a warm plate with 150 g white rice and beans; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ a731a319
+## PELAU
+1. Cut the chicken into 3 cm pieces; marinate with crushed garlic, thyme and salt 1 h at 0–4 °C.
+2. Dice onion, pepper and carrot 1 cm; rinse the rice until clear.
+3. Heat the oil with the sugar in a heavy pot until dark amber (not black).
+4. Add the chicken; stir to coat and brown 6 min; add onion, pepper and carrot 3 min.
+5. Add rice, pigeon peas, coconut milk, stock, ketchup and the whole chilli; bring to the boil.
+6. Cover; cook on low 25 min until dry and tender; core ≥ 75 °C (record).
+7. Remove the chilli; fork through with sliced spring onion. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 350 g pelau on a warm plate with 30 g coleslaw or cucumber; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 4ece7676
+## RICE
+1. Blend onion, pepper, garlic and coriander to a sofrito; dice the ham 5 mm; rinse the rice.
+2. Cook sofrito, ham and achiote in the oil 5 min.
+3. Add passata, olives, gandules and stock; bring to the boil; season.
+4. Add the rice; cook uncovered until the liquid is level with the rice.
+5. Fold once; cover with foil and a lid; cook on low 25 min; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 200 g arroz con gandules in a warm bowl as a side to pernil or chicken; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
