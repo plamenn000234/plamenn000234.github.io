@@ -7,7 +7,15 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 04.12.2026 missing cuisines pack ----
+    (r"^fresh cappelletti|^fresh tortellini", 12, 6, 40, [1, 3, 7], 1),
+    (r"^green tea leaves", 0, 0, 0, [], 2),
+    (r"^meringue kisses", 5, 0, 95, [3], 1),
+    (r"^fresh (?:round |flat )?rice noodles", 1.7, 0.4, 25, [], 2),
+    (r"^jimbu", 3, 0.5, 6, [], 2),
+    (r"^momo masala", 12, 10, 45, [], 2),
     # ---- 04.12.2026 sauces pack: exact names first ----
+    (r"^aquavit|^akvavit", 0, 0, 0, [], 2),
     (r"^arrowroot", 0.3, 0.1, 88, [], 2),
     (r"^fish sauce", 5, 0, 4, [4], 0),
     (r"^dried shrimp", 60, 3, 0, [2], 0),
