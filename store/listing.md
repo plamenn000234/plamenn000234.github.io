@@ -29,7 +29,7 @@ ALLERGENS AND FOOD SAFETY
 • Temperature, cooling and delivery logs with a monthly PDF
 
 TRAIN YOUR BRIGADE
-• 20 modules, 98 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger, banquets, modern techniques, special diets and IDDSI, food cost, team management
+• 20 modules, 118 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger, banquets, modern techniques, special diets and IDDSI, food cost, team management
 • Tests with PDF certificates and ranks from Commis to Head chef
 • A first-month plan for new cooks
 

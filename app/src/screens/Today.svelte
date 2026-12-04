@@ -88,7 +88,7 @@
   {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>Continue</h2></div>
     <div class="list group cont">
       {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={last.ty[1]} size={44} /><span><b>{last.t}</b><small>Last opened · {D.folders[last.f][0]}</small></span><Icon name="fwd" size={16} /></a>{/if}
-      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>Learn</b><small>{lessonsDone} of 98 lessons done</small></span><Icon name="fwd" size={16} /></a>{/if}
+      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>Learn</b><small>{lessonsDone} of 118 lessons done</small></span><Icon name="fwd" size={16} /></a>{/if}
     </div></section>{/if}
 
   {#if rec.length > 1}
@@ -98,7 +98,7 @@
 
   <section class="sec two">
     {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">Recipe of the day</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
-    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>20 modules, 98 lessons</b><small>Card of the day, tests and certificates</small></span></a>{/if}
+    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>20 modules, 118 lessons</b><small>Card of the day, tests and certificates</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">Favourites</small><b>{nFav} saved recipe{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
 </div>
