@@ -3,7 +3,7 @@
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte";
   import { copyText } from "../core/ui.svelte";
   let { s }: { s: any } = $props();
-  // [name, days at 0–5 °C, note]: common kitchen practice; your HACCP plan decides
+  // [name, days at 0–4 °C, note]: common kitchen practice; your HACCP plan decides
   const P: [string, number, string][] = [["Cooked meat and poultry", 3, ""], ["Cooked rice, grains, pasta", 1, "Cool fast: rice spores (B. cereus)"], ["Raw minced meat", 1, ""], ["Raw poultry", 2, ""], ["Raw red meat, whole cuts", 3, ""], ["Raw fish and seafood", 1, ""], ["Smoked or cured fish, opened", 3, ""], ["Stocks, soups, sauces", 3, ""], ["Hollandaise, béarnaise (warm)", 0, "Keep at 60 °C or use within 2 hours"], ["Mayonnaise and aioli, house made", 2, "Pasteurised yolks only"], ["Dressings, vinaigrette", 5, ""], ["Cut fruit and vegetables", 2, ""], ["Washed salad leaves", 1, ""], ["Desserts with cream or custard", 2, ""], ["Doughs, raw", 2, ""], ["Sous-vide, cooked and chilled in the bag", 5, "Chill to ≤ 3 °C within 90 min"], ["Defrosted raw meat or fish", 1, "Never refreeze raw"], ["Frozen (−18 °C) prepared food", 90, ""], ["Custom", -1, ""]];
   const DOT = [["Sunday", "#1B1F24"], ["Monday", "#2F6FEB"], ["Tuesday", "#F2C200"], ["Wednesday", "#D92D20"], ["Thursday", "#2F9E44"], ["Friday", "#8B5A2B"], ["Saturday", "#F76707"]];
   const iso = (t: Date) => t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
@@ -23,7 +23,7 @@
 <div class="g2"><label class="tf"><span>Name on the label</span><input bind:value={s.n} placeholder={P[s.p][0]} /></label><label class="tf"><span>By</span><input bind:value={s.by} placeholder="Initials" /></label></div>
 <pre class="lab">{label}</pre>
 <div><button class="cp" onclick={() => copyText(label, "Label copied")}>Copy label text</button></div>
-<p class="note">Chilled 0–5 °C, day of making counts as day 0. These are common kitchen limits, not a law: your HACCP plan and the supplier's date come first, the shorter one wins.</p>
+<p class="note">Chilled 0–4 °C, day of making counts as day 0. These are common kitchen limits, not a law: your HACCP plan and the supplier's date come first, the shorter one wins.</p>
 <style>
   .tf { display: grid; gap: 6px; } .tf span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
   .tf input { border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 12px 14px; font-size: 16px; color: var(--ink); min-width: 0; }
