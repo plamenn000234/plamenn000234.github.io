@@ -14,7 +14,12 @@ import site_extra as X
 import og_images
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "site")
+OUT = os.environ.get("SITE_OUT") or os.path.join(ROOT, "site")
+# Tech card link posters (1200x630, one per card) are served by the app project (app.toquebook.app/og/<id>.jpg):
+# they are ~6,900 files and Cloudflare Pages allows 20,000 per project. tools/build_app.sh renders them with
+# CARD_OG_DIR=app_dist/og; the site build only links to them.
+CARD_OG_DIR = os.environ.get("CARD_OG_DIR")
+OG_HOST = "https://app.toquebook.app"
 BASE = "https://toquebook.app"
 APP = "https://app.toquebook.app/"
 APP3 = APP + "v3/"  # the app itself (the root only redirects here)
@@ -54,7 +59,7 @@ HEADERS = """/*
   Cache-Control: public, max-age=2592000
 /img/*
   Cache-Control: public, max-age=86400
-/og/*
+/og-site/*
   Cache-Control: public, max-age=604800
 """
 
@@ -598,8 +603,8 @@ def main():
                 stats = [(f"{pg:g}{'' if (pu or 'g') == 'g' else ' '}{pu or 'g'}", "portion")] if pg else []
                 if kcal: stats.append((str(kcal), "kcal"))
                 stats.append((str(N), "portions") if N > 1 else (nlab(a, "en")[:12], "yield"))
-                OG.make(os.path.join(OUT, "og", rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_, stats, icons.get(folders[fi][0], "pot"))
-            og = f"{BASE}/og/{rid}.jpg"
+                if CARD_OG_DIR: OG.make(os.path.join(CARD_OG_DIR, rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_, stats, icons.get(folders[fi][0], "pot"))
+            og = f"{OG_HOST}/og/{rid}.jpg"
             ld["image"] = [og]  # Google wants a picture at least 696 px wide: the 1200x630 card poster, not the small category icon
         page(url_of(rid, lang), title, desc, body, ld, lang, alts, og)
         urls.append(url_of(rid, lang))
@@ -607,10 +612,11 @@ def main():
 
     OG = og_images.Maker(ROOT) if og_images.available() and os.environ.get("NO_OG") != "1" else None
     if not OG: print("og: Pillow not installed or NO_OG=1, tech card pages use the store graphic")
+    if CARD_OG_DIR and not OG: sys.exit("CARD_OG_DIR needs Pillow (pip install -r requirements.txt)")
     if OG:  # link previews of the home page and the calculators: Fuego on his burner
-        OG.brand(os.path.join(OUT, "og/home.jpg"), "TECH CARDS AND KITCHEN TOOLS FOR CHEFS", ["Every gram.", "Every guest."], "Yes, chef.")
-        OG.brand(os.path.join(OUT, "og/tools.jpg"), "FREE KITCHEN CALCULATORS", ["Food cost, yield,", "brines, pans."], "Works offline.")
-    OGB = (lambda n: f"{BASE}/og/{n}.jpg") if OG else (lambda n: None)
+        OG.brand(os.path.join(OUT, "og-site/home.jpg"), "TECH CARDS AND KITCHEN TOOLS FOR CHEFS", ["Every gram.", "Every guest."], "Yes, chef.")
+        OG.brand(os.path.join(OUT, "og-site/tools.jpg"), "FREE KITCHEN CALCULATORS", ["Food cost, yield,", "brines, pans."], "Works offline.")
+    OGB = (lambda n: f"{BASE}/og-site/{n}.jpg") if OG else (lambda n: None)
     for a in rows:
         if a[0] not in recipe_url: continue
         recipe_page(a, "en")
@@ -779,6 +785,8 @@ def main():
     for fslug_, clean in csl.items():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
     with open(os.path.join(OUT, "_redirects"), "w") as f:
+        # link posters moved: site ones to /og-site/, tech card ones to the app project (see CARD_OG_DIR)
+        f.write("/og/home.jpg /og-site/home.jpg 301\n/og/tools.jpg /og-site/tools.jpg 301\n/og/* " + OG_HOST + "/og/:splat 301\n")
         f.write("".join(f"{o} {n} 301\n{o.rstrip('/')} {n} 301\n" for o, n in sorted(set(redir))))
     print(f"_redirects: {len(set(redir))} old addresses")
 

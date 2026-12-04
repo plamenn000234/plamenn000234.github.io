@@ -7,7 +7,13 @@ rm -rf app_dist && mkdir -p app_dist
 cp -r v3 r img .well-known app_dist/
 cp index.html 404.html index.json learn.json manifest.json sw.js privacy.html terms.html \
    icon-192.png icon-512.png icon-maskable-512.png app_dist/
-printf 'User-agent: *\nDisallow: /\n' > app_dist/robots.txt   # the site (toquebook.app) is the one for search engines
+# tech card link posters for the site (toquebook.app links to app.toquebook.app/og/<id>.jpg): the site project
+# stays far below the 20,000-file limit of Cloudflare Pages. The site pages built here are thrown away.
+tmp=$(mktemp -d)
+SITE_OUT="$tmp/site" CARD_OG_DIR=app_dist/og python3 tools/build_site.py
+rm -rf "$tmp"
+# the site (toquebook.app) is the one for search engines; the posters stay open for link previews and Google Images
+printf 'User-agent: *\nAllow: /og/\nDisallow: /\n' > app_dist/robots.txt
 # the old address checks this before it moves anyone here
 printf '{"app":"toquebook"}\n' > app_dist/alive.json
 cat > app_dist/_headers <<'H'
@@ -17,6 +23,9 @@ cat > app_dist/_headers <<'H'
   X-Frame-Options: SAMEORIGIN
 /v3/assets/*
   Cache-Control: public, max-age=31536000, immutable
+/og/*
+  Cache-Control: public, max-age=604800
+  Access-Control-Allow-Origin: *
 /alive.json
   Access-Control-Allow-Origin: *
   Cache-Control: no-store
