@@ -1,0 +1,358 @@
+#! Method rewrite batch 06e · 04.12.2026 · Sous-vide meats and vegetables, Spanish mains and stews, keto, kosher-style and low-FODMAP cards.
+
+@@ 7bb91751
+## SHOULDER
+1. Season the shoulder with salt and cumin; bag with garlic, rosemary and oil; vacuum.
+2. Cook at 65 °C 24 h (record bath temperature twice a day).
+3. Open while warm; pull into chunks, removing bone, fat and sinew.
+4. Mix with 100 g strained bag juices; press in a lined tray under a weight.
+5. Chill below 10 °C within 90 min (record); press 12 h at 0–4 °C; label.
+6. Cut into 160 g blocks; crisp in a hot pan 3 min per side; finish at 180 °C 6 min; core ≥ 75 °C (record).
+7. To serve: 160 g per portion crisp side up on a warm plate.
+st Pressed 0–4 °C 7 days; −18 °C 2 months.
+
+@@ 223d73c5
+## PORK BELLY
+1. Crush fennel, star anise and pepper; mix with salt and sugar; cure the belly 4 h at 0–4 °C; rinse; dry.
+2. Bag flat; vacuum; cook at 75 °C 12 h (record bath temperature).
+3. Press between trays under a weight; chill below 10 °C within 90 min (record); press 12 h at 0–4 °C.
+4. Cut into 150 g blocks; score the skin.
+5. Fry skin side down in a pan at 160 °C until the crackling starts, then roast at 200 °C 10 min; core ≥ 75 °C (record).
+6. Rest 2 min on a rack (keeps the crackling crisp).
+7. To serve: 150 g per portion crackling side up on a warm plate.
+st Pressed 0–4 °C 7 days; −18 °C 2 months.
+
+@@ 098cbd99
+## PORK
+1. Brush the tenderloin with mustard; season; bag with sage and garlic; vacuum.
+2. Cook at 60 °C 2 h (record bath temperature; whole muscle, pink by design).
+3. Cook-chill option: ice bath to below 10 °C within 90 min (record); label; regenerate at 60 °C 40 min.
+4. Dry; sear in foaming butter 2 min all round.
+5. Rest 2 min; slice into medallions.
+6. Label bags with name, date and time; check the bath is calibrated each morning.
+7. To serve: 150 g per portion fanned on a warm plate with the pan butter.
+st Chilled in bag 0–4 °C 5 days.
+
+@@ 2c9880f2
+## VEAL CHEEKS
+1. Trim the cheeks of silver skin; salt; sear golden in the oil; chill.
+2. Bag with sage; vacuum; cook at 68 °C 18 h (record bath temperature).
+3. Cook-chill: ice bath to below 10 °C within 90 min (record); label date and time.
+## MARSALA JUS
+1. Sweat sliced shallots; reduce the Marsala by 70 %.
+2. Add the jus and strained bag juices; reduce to coating; mount with the butter.
+3. Regenerate the cheeks at 60 °C 40 min, then glaze in the jus to ≥ 75 °C (record).
+4. To serve: 150 g veal cheeks per portion on a warm plate, glazed with Marsala jus.
+st Chilled in bag 0–4 °C 10 days; −18 °C 3 months.
+
+@@ 29f37020
+## LEEKS
+1. Trim to the white and pale green; split the green ends; wash well.
+2. Bag flat with oil and salt; vacuum.
+3. Cook at 85 °C 35 min until tender.
+4. Chill in iced water below 10 °C within 90 min (record); label.
+## VINAIGRETTE & GARNISH
+1. Whisk mustard and vinegar; emulsify with the oil.
+2. Boil the eggs 10 min; cool; grate.
+3. Chop the chives.
+4. Bring the leeks to room temperature 20 min before service.
+5. To serve: 140 g leeks per portion on a plate, dressed with vinaigrette, grated egg and chives on top.
+st Leeks chilled in bag 0–4 °C 5 days.
+
+@@ 8e61f37d
+## BEETROOT
+1. Peel the beetroot (gloves); cut into 3 cm wedges.
+2. Bag with orange juice, vinegar, oil, thyme and salt; vacuum.
+3. Cook at 85 °C 1 h 30 min until tender (knife slides in).
+4. Cook-chill: ice bath to below 10 °C within 90 min (record); label date and time.
+5. Drain to serve; reduce the bag juices to a glaze if serving warm.
+6. Warm in the glaze to ≥ 63 °C, or serve at room temperature in salads.
+7. To serve: 100 g per portion as a side or salad base.
+st Chilled in bag 0–4 °C 10 days.
+
+@@ 025c3546
+## FENNEL
+1. Trim the fennel; cut into 8 wedges each, keeping the root.
+2. Bag flat with oil, zest, seeds and salt; vacuum.
+3. Cook at 85 °C 40 min until tender.
+4. Cook-chill: ice bath to below 10 °C within 90 min (record); label date and time.
+5. To order: caramelise the cut sides in a hot pan 2 min; core ≥ 63 °C.
+6. Season with a few drops of lemon juice.
+7. Label bags with name, date and time; check the bath is calibrated each morning (record).
+8. To serve: 100 g per portion beside fish or as a side.
+st Chilled in bag 0–4 °C 7 days.
+
+@@ 17863984
+## TUNA
+1. Keep the tuna at 0–2 °C (histamine control); cut into 3 cm cubes; salt 15 min.
+2. Slice the onions and garlic thin.
+3. Cook onion and garlic in the oil slowly 45 min until soft and golden; add bay, peppercorns and paprika.
+4. Add sherry and water; simmer 10 min.
+5. Add the tuna; poach gently, covered, 6–8 min; core ≥ 63 °C (record).
+6. Rest 5 min off the heat.
+7. To serve: 300 g per portion in a warm cazuela with parsley, bread or fries alongside.
+st Onion base 0–4 °C 5 days. Finished dish 0–4 °C 24 h.
+
+@@ f81ea8e1
+## COD
+1. Desalt the cod 36 h at 0–4 °C, changing the water every 8 h; flake into large pieces.
+2. Soak the choricero peppers 1 h; scrape the flesh.
+3. Fry sliced garlic and chilli in the oil 1 min.
+4. Add onion and peppers in strips; cook slowly 25 min.
+5. Add the choricero flesh and crushed tomato; reduce 15 min.
+6. Fold in the cod; cook gently 8 min; core ≥ 63 °C (record).
+7. To serve: 300 g per portion in a warm cazuela with bread; hold ≥ 63 °C max 1 h.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ c94dc3e4
+## CACHOPO
+1. Flatten the escalopes to 4 mm; season.
+2. Sandwich ham and cheese between two escalopes; press the edges to seal.
+3. Coat in flour, egg and crumbs; chill 30 min at 0–4 °C.
+4. Fry at 170 °C 6–8 min, turning, until golden; core ≥ 75 °C (record) and the cheese melted.
+## SERVICE
+1. Fry the chips; warm the roasted peppers.
+2. Cut each cachopo in half.
+3. To serve: 450 g per portion: half a cachopo on a warm plate with 100 g fries and 30 g roasted peppers; serve at once.
+st Breaded raw cachopo 0–4 °C 24 h. Fry to order.
+
+@@ e710bf97
+## CARRILLERAS
+1. Trim the cheeks; season; dust in flour; brown in the oil; remove.
+2. Dice onion and carrot; sweat with garlic 10 min.
+3. Add PX and wine; reduce by half; add stock, bay and thyme.
+4. Braise covered at 160 °C 2.5 h until tender; core ≥ 75 °C (record).
+5. Strain the sauce; reduce to a glaze; return the cheeks.
+## POTATO PURÉE
+1. Boil the potatoes 20 min; dry 2 min; pass through a ricer.
+2. Beat in butter and hot milk; season; hold ≥ 63 °C.
+3. To serve: 160 g carrilleras per portion on a warm plate with 40 g PX glaze over and 100 g potato purée.
+st 0–4 °C 4 days; freeze cheeks 3 months.
+
+@@ 4c2924fd
+## MARINADE
+1. Pound garlic with the pepper paste, paprika, cumin, thyme, oregano and bay.
+2. Mix with the wine, vinegar and salt.
+3. Coat the rabbit; marinate covered 12–24 h at 0–4 °C.
+## COOKING
+1. Drain the rabbit (keep the marinade); pat dry.
+2. Brown in the oil in batches.
+3. Add the marinade and water; braise covered 50 min until tender and the sauce is reduced; core ≥ 75 °C (record).
+4. To serve: 300 g per portion on a warm plate with papas arrugadas or roast potatoes; hold ≥ 63 °C max 2 h.
+st 0–4 °C 72 h.
+
+@@ 04756733
+## STEW
+1. Season the lamb; brown in the oil in batches; remove.
+2. Soak the choricero peppers 1 h; scrape the flesh.
+3. Fry diced ham, onion, garlic and pepper strips 20 min.
+4. Add choricero flesh and tomato; cook 10 min.
+5. Return the lamb with wine, bay and water; cover; simmer 1 h 30 min until tender; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 350 g per portion in a warm clay cazuela with bread.
+st 0–4 °C 72 h; freeze −18 °C 3 months.
+
+@@ b45a0adb
+## MARINADE
+1. Cut onion and carrot into 2 cm pieces; crush garlic and juniper.
+2. Cover the venison with wine, vegetables and aromatics.
+3. Marinate 24 h at 0–4 °C.
+## STEW
+1. Drain the meat (keep liquid and vegetables); dry; season; flour; brown in the oil in batches.
+2. Sweat the marinade vegetables; add the strained wine; boil 2 min; add stock and meat.
+3. Braise covered at 150 °C 2 h.
+4. Add sautéed mushrooms and chestnuts; 20 min more; core ≥ 75 °C (record).
+5. Finish the sauce with the chocolate; correct the salt.
+6. To serve: 320 g per portion in a warm deep plate; hold ≥ 63 °C max 2 h.
+st 0–4 °C 72 h; freeze −18 °C 3 months.
+
+@@ cae0e732
+## POLLO
+1. Chop the chicken into 5 cm pieces; season.
+2. Brown slowly in the oil 15 min with the crushed garlic cloves.
+3. Add bay and thyme; add the fino; reduce by half.
+4. Add the stock; cover; cook 15 min; core ≥ 75 °C (record).
+5. Uncover; reduce to a glaze; finish with chopped parsley.
+6. Hold ≥ 63 °C max 1 h if cooked ahead for service.
+7. To serve: 280 g per portion in a warm clay cazuela with garlic cloves and sauce over, bread alongside; serve at once.
+st 0–4 °C 72 h.
+
+@@ 4fe4b645
+## MARMITAKO
+1. Dice onion and peppers; crush the garlic; grate the tomatoes.
+2. Sweat onion, peppers and garlic in the oil 15 min; add pepper paste and tomato 5 min.
+3. Peel the potatoes; break (not cut) into chunks so they release starch.
+4. Add the potatoes; cover with hot stock; simmer 20 min until tender; season.
+5. Off the heat add the tuna in 3 cm cubes; cover; rest 5 min (tuna stays pink; core ≥ 63 °C, record).
+6. Finish with parsley.
+7. To serve: 420 g per portion in a warm clay bowl with bread.
+st 0–4 °C 48 h (add tuna at reheating).
+
+@@ 4ad73a3f
+## PISTO
+1. Dice onion, peppers and courgette 1 cm; grate the tomatoes.
+2. Sweat the onion in the oil 15 min; add peppers and garlic 15 min.
+3. Add courgette 10 min.
+4. Add tomato and sugar; cook on low heat 40 min until jammy; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## EGGS
+1. Fry the eggs to order in the oil.
+2. To serve: 220 g pisto in a warm cazuela with a fried egg on top and bread alongside.
+st Pisto 0–4 °C 4 days; freeze 2 months.
+
+@@ 79c427c2
+## BURGER
+1. Keep the mince at 0–4 °C; shape 10 × 180 g patties, 2 cm thick, with a dimple in the centre.
+2. Season with salt and pepper just before grilling.
+3. Grill 4 min per side to core ≥ 75 °C (record; minced meat).
+4. Top with the cheddar; cover 30 s to melt.
+## WRAP
+1. Separate the iceberg leaves; wash; dry well.
+2. Slice the pickles.
+3. Wrap each patty in 60 g iceberg with 15 g pickles and 15 g mayonnaise.
+4. To serve: 1 wrapped burger (260 g) on a plate; label keto on the ticket; serve at once.
+st Raw patties 0–4 °C 24 h.
+
+@@ 3e230892
+## CHICKEN
+1. Season the thighs; sear skin side down in the oil until crisp, 6 min.
+2. Finish at 190 °C to core 75 °C (record).
+3. In the same pan sauté sliced mushrooms in the butter with garlic and thyme 5 min.
+4. Add the cream; reduce by a third; add Parmesan; wilt in the spinach; season.
+5. Return the chicken skin side up.
+6. Cook-chill option: cool below 10 °C within 90 min; 0–4 °C 48 h; reheat to ≥ 75 °C; label with the diet and guest name.
+7. To serve: 300 g per portion: 2 thighs on 100 g mushroom-spinach sauce on a warm plate; no starch garnish (keto).
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ b2fb1bd3
+## COD
+1. Portion the cod 160 g; pat dry.
+2. Pan-roast in a little butter 3 min skin side; finish at 180 °C 5 min to core ≥ 63 °C (record).
+3. Brown the rest of the butter to hazelnut; add capers, lemon juice and parsley.
+## PURÉE
+1. Cut the cauliflower into florets; simmer in salted water 12 min.
+2. Drain very well; steam-dry 2 min.
+3. Blend with cream, butter and salt until smooth; hold ≥ 63 °C.
+4. To serve: 300 g per portion: 160 g cod on 135 g purée on a warm plate, 15 g brown butter over; label keto.
+st Purée 0–4 °C 72 h; cod cook to order.
+
+@@ c6d80276
+## PORK BELLY
+1. Score the skin; rub with salt and caraway.
+2. Roast at 160 °C 2 h 30 min, then 230 °C 20 min until crackled; core ≥ 75 °C (record).
+3. Rest 15 min; cut 10 portions.
+## CABBAGE
+1. Shred the cabbage 3 mm.
+2. Sweat in the butter, covered, 40 min, stirring often.
+3. Add the vinegar (no sugar, no apple); season; core ≥ 75 °C.
+## MUSTARD CREAM
+1. Reduce the cream by a quarter.
+2. Whisk in the mustard; keep warm.
+3. To serve: 300 g per portion: 160 g pork, 100 g cabbage and 34 g mustard cream on a warm plate (≈ 8 g net carbohydrate); label keto.
+st Pork: blast chill below 10 °C within 90 min, 0–4 °C 72 h; re-crisp skin at 230 °C.
+
+@@ ebeb32f0
+## RIBEYE
+1. Beat soft butter with crushed garlic and chopped herbs; roll in film; chill.
+2. Cut the ribeye into 10 steaks; temper 30 min; season.
+3. Grill to order; core 52–54 °C for medium-rare (record), or to the guest's request.
+4. Rest 4 min; top with 15 g herb butter.
+## CREAMED SPINACH
+1. Wilt the spinach; squeeze dry; chop.
+2. Reduce the cream by a third; add spinach, Parmesan and nutmeg; core ≥ 75 °C (record).
+3. To serve: 320 g per portion (190 g ribeye, 130 g creamed spinach) on a warm plate; label keto.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ a8bf0db1
+## SALMON & GARNISH
+1. Pan-roast the salmon skin side down in the oil 3 min.
+2. Finish at 180 °C to core 52 °C (record; previously frozen fish).
+3. Trim and blanch the asparagus 2 min; season.
+4. Halve and fan the avocado to order.
+## HOLLANDAISE
+1. Clarify the butter; keep at 60 °C.
+2. Whisk the yolks with 30 g water over a bain-marie to a ribbon at 65 °C (record).
+3. Stream in the butter; season with lemon and salt; hold at 60 °C max 2 h.
+4. To serve: 360 g per portion: salmon skin up on a warm plate, asparagus beside, avocado fanned and 40 g hollandaise in a warm ramekin; serve at once.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 8ecac461
+## BRISKET
+1. Sear the brisket on all sides in the oil.
+2. Lay on sliced onions with garlic; spread tomato paste over.
+3. Add wine, water, bay, thyme and salt; cover; braise at 150 °C 3 h 30 min; core ≥ 75 °C (record).
+4. Cool in the liquor; slice across the grain; reduce the liquor to a sauce.
+## TZIMMES
+1. Cut the carrots into coins.
+2. Braise around the brisket for the last hour with prunes and honey.
+3. Reheat sliced brisket in the sauce to ≥ 75 °C (record).
+4. To serve: 320 g per portion (220 g brisket, 110 g tzimmes) on a warm plate; separate meat equipment (kosher-style).
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 9f88114a
+## CHOPPED LIVER
+1. Slice the onions; fry slowly in the oil until deep golden; remove (keep 100 g for garnish).
+2. Sear the livers in the same oil to core 75 °C (record); cool below 10 °C within 90 min.
+3. Hard-boil the eggs 10 min; cool.
+4. Chop livers, onions and most of the eggs coarsely together; season.
+5. Chill at 0–4 °C.
+6. To serve: 100 g per portion quenelled on a chilled plate, 10 g crisp onion and 15 g chopped egg on top, 2 rye crispbreads beside; serve at 6–8 °C.
+st 0–4 °C 48 h, covered.
+
+@@ cce95392
+## CHICKEN & POTATOES
+1. Rub the birds with oil, crushed garlic, paprika and salt; put lemon halves and rosemary inside.
+2. Cut the potatoes into wedges; lay in the tray.
+3. Roast the chickens on the potatoes at 190 °C 1 h 15 min to core 75 °C in the thigh (record).
+4. Rest 10 min; quarter.
+5. Skim the pan juices.
+6. To serve: 420 g per portion: chicken quarter on the potatoes on a warm plate, pan juices spooned over; separate meat equipment (kosher-style).
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 43e8c9a0
+## STIR-FRY
+1. Toss the beef with cornflour and 20 g tamari.
+2. Slice pepper and carrot into batons; halve pak choi; grate ginger; slice spring onion greens only.
+3. Wok-fry the beef in batches in garlic-infused oil 90 s; core ≥ 63 °C (record); remove.
+4. Fry ginger, carrot, pepper and pak choi 2 min.
+5. Return the beef with the remaining tamari and vinegar; toss; add the greens.
+## RICE
+1. Rinse the rice; cook with the water covered 12 min; rest 10 min.
+2. To serve: 350 g per portion in a warm bowl with 150 g steamed rice; only green tops of spring onion, no garlic or onion; low-FODMAP label on the ticket; serve at once.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ eb260577
+## CHICKEN
+1. Cut the chicken into strips.
+2. Marinate with tamari, garlic-infused oil (no garlic solids: fructans stay in the solids) and turmeric 1 h at 0–4 °C.
+3. Thread onto skewers.
+4. Grill 8–10 min, turning, to core ≥ 75 °C (record).
+## SAUCE
+1. Warm peanut butter, coconut milk, lime juice, maple and tamari together.
+2. Whisk smooth (no onion, no garlic); keep warm.
+## TO SERVE
+1. Warm the rice to ≥ 75 °C; slice the cucumber.
+2. To serve: 340 g per portion: 125 g chicken, 45 g sauce, 120 g rice and 50 g cucumber; low-FODMAP label on the ticket.
+st Sauce 0–4 °C 5 days; chicken 0–4 °C 72 h.
+
+@@ a22ef793
+## CURRY
+1. Cut the lamb into 3 cm pieces; brown in the garlic-infused oil.
+2. Add grated ginger and spices; cook 1 min.
+3. Add tomatoes and water; simmer covered 1 h 15 min.
+4. Add the potatoes in 3 cm pieces; cook 25 min; core ≥ 75 °C (record).
+5. Season; finish with sliced spring onion greens only (white parts are high-FODMAP).
+6. Hold ≥ 63 °C max 2 h, or blast chill below 10 °C within 90 min.
+7. To serve: 380 g per portion in a warm bowl with plain rice (separate card); low-FODMAP label on the ticket.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h.
+
+@@ 57814cbf
+## STIR-FRY
+1. Soak the noodles in hot water 8 min; drain.
+2. Cut carrot into batons and pepper into strips; halve the bok choy; grate the ginger.
+3. Stir-fry the prawns in the oil 2 min until opaque; core ≥ 63 °C (record); remove.
+4. Stir-fry ginger 30 s, then carrot, pepper and bok choy 3 min.
+5. Add noodles, tamari, lime juice and prawns; toss 2 min.
+6. Finish with spring onion greens only.
+7. To serve: 320 g per portion on a warm plate; low-FODMAP label on the ticket; serve at once.
+st Cook to order; prepped vegetables 0–4 °C 48 h.

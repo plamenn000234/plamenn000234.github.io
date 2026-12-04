@@ -1,0 +1,364 @@
+#! Method rewrite batch 06d · 04.12.2026 · Hot sandwiches and wraps, seafood mains, raw bar, shellfish, ski picnic and sous-vide cards.
+
+@@ b7fe5a7d
+## SANDWICH
+1. Keep the pulled beef and coleslaw at 0–4 °C until use.
+2. Mix 180 g pulled beef with 40 g BBQ sauce per portion.
+3. Heat in a covered pan or combi to a core of 75 °C (record); hold ≥ 63 °C max 1 h.
+4. Split the brioche buns; toast the cut sides on the plancha 30 s.
+5. Fill the bun with the hot beef.
+6. Top with 80 g cold coleslaw; close.
+7. Secure with a pick; check the bun is warm and the slaw cold.
+8. To serve: 420 g per portion on a warm plate, plated to order; serve at once.
+st Cooked pulled beef: 0–4 °C 72 h; −18 °C 3 months. Coleslaw: 0–4 °C 48 h. Assembled sandwich: serve at once; not for storage.
+
+@@ 8e4e63ae
+## ASSEMBLE & GRILL
+1. Bring the butter to room temperature; slice the Brie 5 mm.
+2. Butter the outside of 20 slices (60 g).
+3. Spread 30 g cranberry on the inside of each sandwich.
+4. Layer 100 g turkey and 60 g Brie; close.
+5. Toast in a press at 160 °C 4–5 min until golden and the Brie melts; core ≥ 75 °C (record).
+6. Open the top; add the rocket; close.
+7. Cut on the diagonal.
+8. To serve: 1 toastie (330 g) cut in half on a plate; serve at once.
+st Sliced turkey 0–4 °C 72 h. Assemble to order.
+
+@@ 4f876102
+## SANDWICH
+1. Cut the chicken into strips; marinate in 150 g yoghurt, tikka paste, lemon juice and salt 4 h at 0–4 °C.
+2. Roast at 220 °C 15–18 min; core ≥ 75 °C (record); cool below 10 °C within 90 min; slice.
+3. Raita: grate and squeeze the cucumber; mix with the remaining yoghurt and chopped mint.
+4. Slice the onion thin; toss with lemon and salt.
+5. Warm the tortillas 10 s per side.
+6. Layer lettuce, chicken, raita, chutney and onion; roll tightly; halve on the bias.
+7. To serve: 1 wrap (270 g) on a chilled plate with 20 g mango chutney, at 6–10 °C.
+st Fillings 0–4 °C 48 h; assemble and toast/grill to order, core ≥ 75 °C.
+
+@@ 36fedd18
+## SANDWICH
+1. Grill the chicken to core 75 °C (record); rest; slice.
+2. Crisp the bacon in the oven at 200 °C 8 min; chop.
+3. Toss chicken and bacon with half the ranch.
+4. Shred the romaine; slice the tomatoes; grate the Cheddar.
+5. Lay romaine, tomato, chicken mix and Cheddar on each tortilla; add the remaining ranch; roll.
+6. Toast seam side down on the plancha 1 min per side.
+7. To serve: 1 wrap (280 g) cut on the bias on a warm plate; serve at once.
+st Fillings 0–4 °C 48 h; assemble and toast/grill to order, core ≥ 75 °C.
+
+@@ 3e4164cc
+## SANDWICH
+1. Hummus: blend chickpeas, tahini, lemon juice, garlic, 20 g oil, ice water and salt until smooth.
+2. Cut peppers, courgettes and onion into 2 cm strips; toss with the remaining oil, paprika and salt.
+3. Roast at 210 °C 20 min until tender and coloured; cool below 10 °C within 90 min.
+4. Keep hummus and vegetables at 0–4 °C (record).
+5. Spread 60 g hummus on each tortilla; add spinach and 105 g vegetables.
+6. Roll tight; halve; assemble to order or max 4 h ahead.
+7. To serve: 260 g per wrap (80 g tortilla, 60 g hummus, 15 g spinach, 105 g vegetables); label vegan.
+st Fillings 0–4 °C 48 h; assemble to order (or ≤ 4 h ahead, wrapped, 0–4 °C).
+
+@@ 1f095690
+## SANDWICH
+1. Grate pear, garlic and ginger; mix with soy, sugar and sesame oil; marinate the beef 2 h at 0–4 °C.
+2. Sear in very hot oil in batches 2 min; core ≥ 75 °C (record).
+3. Mix mayonnaise and gochujang.
+4. Julienne carrot and cucumber; slice spring onion; chop the kimchi.
+5. Layer vegetables, kimchi, beef, gochujang mayo, sesame and spring onion on each tortilla; roll.
+6. Toast seam side down 1 min.
+7. To serve: 1 wrap (270 g) cut on the bias on a warm plate with 20 g kimchi; serve at once.
+st Fillings 0–4 °C 48 h; assemble and toast/grill to order, core ≥ 75 °C.
+
+@@ 992e211a
+## SANDWICH
+1. Grate and squeeze the onion; mix with lamb, garlic, spices, chopped parsley and salt; knead 2 min.
+2. Shape 20 fingers on skewers.
+3. Grill 8–10 min, turning; core ≥ 75 °C (record).
+4. Mix yoghurt with chopped mint; slice red onion thin and toss with sumac.
+5. Shred lettuce; slice tomatoes.
+6. Warm the lavash; layer lettuce, tomato, 2 koftas, yoghurt and onion; roll.
+7. To serve: 1 wrap (280 g) cut on the bias on a warm plate; serve at once.
+st Fillings 0–4 °C 48 h; assemble and toast/grill to order, core ≥ 75 °C.
+
+@@ 37552cd1
+## SAUERKRAUT
+1. Rinse the sauerkraut; squeeze dry.
+2. Render the bacon with the butter 4 min; sweat diced onion 5 min.
+3. Add sauerkraut, juniper, bay and wine; braise covered 40 min; core ≥ 75 °C (record).
+## RIESLING CREAM
+1. Reduce shallot, Riesling and stock by ⅔.
+2. Add cream; reduce to coating; mount with butter; strain; add chives.
+3. Hold at 60–65 °C max 1 h.
+## ZANDER
+1. Pin-bone and portion the zander; score the skin.
+2. Fry skin side in the oil 4 min until crisp; turn; baste with butter 1 min; core 55–60 °C (record).
+3. To serve: 315 g per portion: 130 g sauerkraut, fish skin up on top and 45 g Riesling cream around, on a warm plate.
+st Sauerkraut 0–4 °C 4 days. Fish to order.
+
+@@ e83c8624
+## BEAN STEW
+1. Crisp the chorizo in the oil 3 min.
+2. Add diced onion and garlic 6 min; paprika 30 s.
+3. Add wine, tomatoes, beans and stock; simmer 15 min.
+4. Wilt in the spinach; add parsley; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h.
+## COD
+1. Portion the cod; salt 15 min; pat dry.
+2. Sear skin side in the oil 3 min; roast at 200 °C 5–6 min; core 55–60 °C (record).
+3. To serve: 360 g per portion: cod on 220 g stew in a warm deep plate.
+st Stew 0–4 °C 72 h. Cod to order.
+
+@@ 5522729a
+## WASABI MASH
+1. Boil the potatoes 20 min; dry 2 min; pass through a ricer.
+2. Beat in hot milk, butter, wasabi and salt; core ≥ 75 °C (record).
+3. Hold at 65 °C max 2 h.
+## PAK CHOI · GLAZE
+1. Simmer soy, mirin, sugar, grated ginger and vinegar 3 min; thicken with the slaked cornflour; strain.
+2. Halve the pak choi; stir-fry with sesame oil and garlic 2 min.
+## TUNA
+1. Use sashimi-grade tuna at 0–2 °C (histamine control); cut 150 g steaks.
+2. Press both sides in sesame seeds.
+3. Sear 45 s per side in hot oil (rare centre, served raw by design); slice in two.
+4. To serve: 370 g per portion: 135 g mash, pak choi, tuna and 20 g glaze on a warm plate.
+st Mash holds 65 °C 2 h. Tuna sear to order.
+
+@@ e7bf6804
+## POTATOES
+1. Steam the potatoes 18 min until tender.
+2. Toss with chopped parsley and salt; hold ≥ 63 °C.
+## SKATE
+1. Keep the skate at 0–2 °C; trim the edges; portion.
+2. Season and flour the wings; shake off excess.
+3. Pan-fry in the oil 4 min per side until golden and the flesh lifts from the cartilage; core ≥ 63 °C (record).
+## BEURRE NOISETTE
+1. Cook the butter to hazelnut brown.
+2. Off the heat add capers, lemon juice and parsley.
+3. To serve: 390 g per portion (145 g potatoes, 215 g skate, 30 g beurre noisette spooned over the wing at the pass).
+st Cook to order. Skate 0–2 °C max 48 h.
+
+@@ 5d933f40
+## CRAB
+1. Pick the white meat twice on a cold tray for shell; keep at 0–2 °C.
+2. Mix the brown meat with Dijon, cayenne and lemon.
+3. Season the white meat with mayonnaise.
+4. Boil the eggs 10 min; cool; sieve whites and yolks separately.
+5. Fill the shells or rings: brown meat in the centre, white meat each side, lines of egg and parsley.
+## TOAST
+1. Slice and toast the sourdough to order.
+2. To serve: 165 g per portion (125 g crab, 40 g toast) on a chilled plate.
+st Crab 0–4 °C 24 h.
+
+@@ 35f346ed
+## RICE
+1. Rinse the rice; cook with the water 12 min; rest 10 min.
+2. Spread on trays; cool below 10 °C within 90 min (record).
+3. Chill uncovered 24 h at 0–4 °C (dry grains).
+## SEAFOOD & WOK
+1. Kill the lobsters humanely; cook 8 min in boiling salted water; core ≥ 63 °C; chill in iced water.
+2. Pick and dice the meat (≈ 500 g); pick the crab for shell; keep both at 0–4 °C.
+3. Per 2 portions: scramble 80 g egg in hot oil; add garlic and 460 g rice; toss over fierce heat 2 min.
+4. Add 15 g XO, soy, 100 g lobster and 30 g crab; toss to ≥ 75 °C (record); add spring onion.
+5. To serve: 330 g fried rice per bowl, lobster pieces on top; serve at once.
+st Cooked chilled rice 0–4 °C 24 h. Picked lobster 0–4 °C 48 h. Fried rice made to order.
+
+@@ 0123a687
+## CURRY BROTH
+1. Slice the shallots; bruise the lemongrass.
+2. Fry in the oil 2 min; add curry paste; fry 2 min until fragrant.
+3. Add coconut milk, fish sauce, sugar and lime leaves; simmer 5 min.
+## MUSSELS
+1. Scrub and debeard the mussels; discard open or broken ones.
+2. Add 300 g per portion to the boiling broth; cover 4 min until open; core ≥ 63 °C (record).
+3. Discard any that stay closed.
+4. To serve: 390 g per portion (300 g mussels, 90 g broth) in a warm bowl, finished with lime juice, basil and coriander.
+st Broth 0–4 °C 72 h. Live mussels 2–6 °C max 72 h.
+
+@@ 5038c964
+## PEA PURÉE
+1. Cook the peas in the stock 3 min.
+2. Blend with butter, cream and mint until smooth; pass; season.
+3. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+## SCALLOPS · BLACK PUDDING
+1. Bake the pancetta slices between trays at 180 °C 12 min until crisp.
+2. Slice the black pudding 1.5 cm; pan-fry 2 min per side; core ≥ 75 °C (record).
+3. Dry the scallops; sear in a very hot pan 90 s; turn; 60 s; core ≥ 50 °C; squeeze lemon over.
+4. To serve: 200 g per portion: 60 g purée, 3 scallops, black pudding and a pancetta shard on a warm plate.
+st Purée 0–4 °C 48 h. Scallops cook to order.
+
+@@ 6f257359
+## INFUSION
+1. Slice the ginger and orange.
+2. Combine juice, water, ginger, honey, orange, cinnamon and cloves.
+3. Bring to a simmer; infuse 20 min below the boil.
+4. Strain; add the lemon juice.
+5. Pre-heat the flasks with boiling water 5 min; empty.
+6. Fill at ≥ 75 °C (record); seal; label with time filled.
+7. Check the flask temperature at departure and log it; discard any left after 4 h.
+8. To serve: 300 g per guest in a heat-proof mug with an apple slice and cinnamon stick, poured at 65–70 °C.
+st Hot: as flask rule. Chilled base 0–4 °C 72 h.
+
+@@ 4515fe4e
+## CHEESE & GARNISH
+1. Drain the bocconcini well; pat dry.
+2. Slice the sun-dried tomatoes.
+3. Layer cheese, olives and tomato in 20 clean jars (85 g).
+## OIL MARINADE
+1. Warm the oil to 60 °C with sliced garlic and chilli; cool to room temperature.
+2. Add torn basil and pepper.
+3. Cover the cheese completely with oil (25 g per jar); lid; label; keep at 0–4 °C.
+4. Pack into a cool bag with ice packs at departure (record time).
+5. To serve: 110 g per guest in the lidded jar with a fork; eat within 4 h of leaving the kitchen.
+st 0–4 °C 72 h; in the picnic bag max 4 h.
+
+@@ 12d8868b
+## CHICKEN
+1. Season 200 g breasts (skin-on where available) with salt, pepper and thyme.
+2. Sear skin side in the oil 3 min until golden; do not cook through.
+3. Lay on racks in trays; chill below 10 °C within 90 min (record); cover; label.
+4. Finish: oven at 180 °C 14–16 min to core 75 °C (record).
+5. Brush with melted butter; rest 3 min.
+6. Slice or plate whole; hold ≥ 63 °C max 30 min at the pass.
+7. To serve: 170 g per portion on a warm banquet plate with the garnish of the menu.
+st Seared raw-centre chicken 0–4 °C 24 h max; finish to core 75 °C.
+
+@@ 3f415821
+## VEGETABLES
+1. Trim the beans and broccoli; keep the peas frozen until use.
+2. Blanch each vegetable separately in heavily salted boiling water (1 %) until just tender: beans 3 min, broccoli 2 min, peas 1 min.
+3. Shock in iced water; drain well.
+4. Portion in trays; cover with a damp cloth; keep at 0–4 °C (record).
+5. Regenerate per 10: 30 s in boiling salted water, or 2 min in a pan with butter and a splash of water; core ≥ 63 °C.
+6. Season; glaze with the butter.
+7. To serve: 80 g per portion on the banquet plate beside the main.
+st 0–4 °C 48 h.
+
+@@ cd123938
+## PRAWNS
+1. Keep the prawns at 0–2 °C; devein; season with the salt.
+2. Bag in one layer with butter, sliced garlic, chilli and zest; vacuum.
+3. Cook at 60 °C 15 min in a calibrated bath (record).
+4. Serve to order: tip into a hot pan with the butter 30 s.
+5. Finish with chopped parsley.
+6. Label bags with name, date and bath time; cook only as many bags as the service needs.
+7. Check the bag is fully submerged and the bath is calibrated each morning (record).
+8. To serve: 120 g per portion on a warm plate with the butter spooned over; serve at once.
+st Cook to order.
+
+@@ cbe1d5d5
+## COD
+1. Brine the cod 10 min in 5 % salt water; dry.
+2. Bag 165 g portions with oil and zest; vacuum gently (do not crush).
+3. Cook at 52 °C 20 min (record bath temperature); the flakes should just separate.
+4. Use only very fresh fish (served below pasteurisation); cook to order.
+## BEURRE BLANC
+1. Reduce shallots, wine and vinegar to 40 g; add the cream.
+2. Whisk in the cold butter in cubes off the boil; season; hold at 60 °C max 2 h.
+3. To serve: 150 g cod per portion on a warm plate with 40 g beurre blanc spooned around.
+st Cook to order.
+
+@@ d0b2bb33
+## OCTOPUS
+1. Freeze and thaw the octopus (tenderises).
+2. Bag the tentacles flat with 30 g oil, garlic and bay; vacuum.
+3. Cook at 77 °C 5 h.
+4. Cook-chill: ice bath to below 10 °C within 90 min (record); label date and time.
+5. To order: grill or char over high heat 2 min per side; core ≥ 75 °C (record).
+6. Dress with the remaining oil, paprika, lemon juice and salt flakes.
+7. To serve: 120 g per portion on a warm plate with a lemon wedge.
+st Chilled in bag 0–4 °C 7 days; −18 °C 2 months.
+
+@@ 33527df2
+## SALMON
+1. Use previously frozen salmon (parasite control).
+2. Dry-brine with salt and sugar 20 min; rinse; dry.
+3. Bag portions with dill, zest and oil; vacuum gently.
+4. Cook at 50 °C 25 min (record bath temperature).
+5. Crisp the skin separately in a hot pan.
+6. Cook to order; do not hold.
+7. Label bags with name, date and time; check the bath is calibrated each morning (record).
+8. Discard any cooked portion not served within 30 min.
+9. To serve: 140 g per portion on a warm plate with the crisp skin on top; serve at once.
+st Cook to order; raw portions bagged 0–4 °C 24 h.
+
+@@ 4905f264
+## SEA BASS
+1. Score the skin lightly; salt the flesh 10 min.
+2. Bag flat with the oil; vacuum gently.
+3. Cook at 52 °C 15 min (record bath temperature).
+4. Dry the skin; crisp skin side down in a hot pan 60–90 s.
+5. Foam the butter with orange zest and lemon juice.
+6. Spoon over the fish.
+7. Label bags with name, date and time; check the bath is calibrated each morning (record).
+8. Pin-bone the fillets before bagging; keep raw portions at 0–2 °C.
+9. To serve: 140 g per portion skin side up on a warm plate; serve at once.
+st Cook to order.
+
+@@ ee1539ca
+## BEEF FILLET
+1. Portion 185 g (or keep 2 logs); season lightly; bag with thyme and garlic; vacuum.
+2. Cook at 54 °C 2 h (4.5 cm thick) to core 54 °C (record).
+3. Cook-chill option: ice bath to below 10 °C within 90 min; label; regenerate at 54 °C 45 min.
+4. Dry; sear in a smoking pan with the oil 45 s per side.
+5. Baste with butter; rest 2 min; salt flakes and pepper.
+6. To serve: 160 g per portion, sliced or whole, on a warm plate.
+st Chilled in bag 0–4 °C 5 days.
+
+@@ 231ba631
+## SHORT RIB
+1. Cut into 3-bone pieces; season; sear all sides in the oil.
+2. Bag with garlic, soy and sugar; vacuum.
+3. Cook at 57 °C 48 h (record bath temperature twice a day).
+4. Cook-chill: ice bath to below 10 °C within 90 min (record); label date and time.
+5. Bone and trim cold; portion 180 g.
+6. Regenerate at 57 °C 1 h; glaze and sear or grill 1 min per side.
+7. Brush with the reduced bag juices as a glaze.
+8. To serve: 180 g per portion on a warm plate, glazed side up.
+st Chilled in bag 0–4 °C 10 days; −18 °C 3 months.
+
+@@ 408898de
+## CHICKEN
+1. Season the breasts (190 g); bag flat with zest, thyme and oil; vacuum.
+2. Cook at 63 °C 1 h 45 min; core 63 °C held ≥ 30 min (pasteurised, record).
+3. Cook-chill option: ice bath to below 10 °C within 90 min; label date and time.
+4. To order: dry; sear the presentation side 2 min.
+5. Slice on the bias.
+6. Label bags with name, date and time; check the bath is calibrated each morning (record).
+7. Rest 2 min after searing; keep the juices for the sauce.
+8. To serve: 160 g per portion on a warm plate.
+st Chilled in bag 0–4 °C 5 days.
+
+@@ 054bb91c
+## THIGHS
+1. Season the thighs; bag flat skin side down in one layer; vacuum.
+2. Cook at 65 °C 3 h (record bath temperature).
+3. Cook-chill option: ice bath to below 10 °C within 90 min; label date and time.
+4. To order: press skin side down in a hot oiled pan 5–6 min until crisp; turn 30 s.
+5. Core ≥ 63 °C on reheat (record).
+6. Label bags with name, date and time; check the bath is calibrated each morning (record).
+7. To serve: 180 g per portion skin side up on a warm plate.
+st Chilled in bag 0–4 °C 5 days.
+
+@@ b5de9594
+## DUCK
+1. Score the skin 3 mm in a cross-hatch; season with zest and spices.
+2. Bag; vacuum.
+3. Cook at 57 °C 2 h (record bath temperature; pink duck exception per STANDARD).
+4. Cook-chill option: ice bath to below 10 °C within 90 min; label date and time.
+5. To order: render skin side down from a cold pan on medium heat 6–8 min; turn 30 s.
+6. Rest 3 min; slice.
+7. Season the skin with salt flakes after rendering.
+8. To serve: 150 g per portion fanned on a warm plate.
+st Chilled in bag 0–4 °C 5 days.
+
+@@ cdedcb8a
+## LAMB RUMP
+1. Score the fat cap; season; bag with rosemary, garlic and oil; vacuum.
+2. Cook at 56 °C 2 h (record bath temperature).
+3. Cook-chill option: ice bath to below 10 °C within 90 min; label date and time.
+4. To order: render fat side down in a dry pan 4 min; sear the sides.
+5. Rest 3 min; slice.
+6. Label bags with name, date and time; check the bath is calibrated each morning (record).
+7. Season the slices with salt flakes and the resting juices.
+8. To serve: 150 g per portion fanned on a warm plate.
+st Chilled in bag 0–4 °C 5 days.
+
