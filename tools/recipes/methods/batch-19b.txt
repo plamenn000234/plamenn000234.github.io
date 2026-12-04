@@ -1,0 +1,338 @@
+#! Method rewrite batch 19b · 04.12.2026 · Breakfast: fruit pots, Middle Eastern and Persian eggs, NZ rosti, Danish egg cake and øllebrød, Asian congees and porridges, tempeh bacon, shrimp and grits, huevos rotos, special-diet breakfasts, IDDSI eggs, Turkish breakfast breads, viennoiserie.
+
+@@ 67586f5a
+## FRUIT
+1. Work in the dedicated fruit area with a clean board and knife; wash hands and change gloves.
+2. Peel the pineapple, mango and papaya; remove cores and seeds; cut into 2 cm cubes; keep at ≤ 5 °C.
+## SYRUP
+1. Boil the sugar and water 1 min; add the lime zest; cool below 10 °C within 90 min.
+2. Add the lime juice and finely shredded mint just before use.
+3. Toss the fruit lightly with the syrup; fill 190 g into lidded pots; top each with 10 g passion fruit pulp.
+4. Seal; label with name, date and use-by.
+5. To serve: 1 pot (200 g) with a fork in the lid; display at 0–4 °C.
+st Sealed pots 0–4 °C, use by D+1.
+
+@@ ab172644
+## MFARAKEH
+1. Peel the potatoes; cut 1 cm dice; rinse and dry well on a cloth.
+2. Sauté in the oil over medium heat 15–18 min, tossing, until golden and tender; season with half the salt.
+3. Add the crushed garlic and half the chopped coriander; cook 1 min.
+4. Beat the eggs with the remaining salt and the pepper; pour over; fold gently 2 min until just set, core ≥ 72 °C (record). Cook per 3–4 portions.
+5. To serve: 130 g per portion on a warm mezze plate, the remaining coriander and 0.3 g sumac on top; serve at once.
+st Diced potatoes in water 0–4 °C 24 h. Cook to order.
+
+@@ bd0be738
+## ROSTI
+1. Peel and coarsely grate the kūmara and potato; squeeze very dry in a clean cloth.
+2. Dice the bacon 5 mm; fry until crisp; drain on paper.
+3. Mix the grated veg with the bacon, beaten egg, flour and salt.
+4. Shape 10 cakes of 160 g, 1.5 cm thick.
+5. Fry in butter over medium heat 5 min per side until crisp and cooked through, core ≥ 75 °C (record).
+6. For later service cool below 10 °C within 90 min; reheat at 200 °C 8 min to core ≥ 75 °C.
+7. To serve: 1 rosti (160 g) on a warm plate with 20 g sour cream and 2 g chopped chives.
+st Mix 0–4 °C 12 h. Cooked rosti 0–4 °C 48 h.
+
+@@ 8bb0f888
+## OMELETTE
+1. Lay the bacon on lined trays; bake at 200 °C 10–12 min until crisp; drain.
+2. Whisk the eggs, milk, flour, salt and pepper until smooth.
+3. Pour into a buttered GN 1/1 tray; bake at 160 °C 18–22 min until just set, core ≥ 72 °C (record).
+4. Cut the tomatoes into wedges; chop the chives.
+5. Top the omelette with bacon, tomato and chives; cut 12 portions.
+6. Hold at ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+7. To serve: 170 g æggekage on a warm plate with 50 g buttered rye bread; serve at once.
+st Chilled 0–4 °C 24 h; serve cold or reheat to core ≥ 75 °C.
+
+@@ 7bce200f
+## PORRIDGE
+1. Break the rye bread into pieces; soak in the water and beer at 0–4 °C 12 h.
+2. Bring to the boil; simmer 15 min, stirring often, until smooth; blend with a stick blender if needed.
+3. Season with the sugar, orange zest, lemon juice, cinnamon and salt to a balanced sweet-sour taste; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## TOPPING
+1. Whip the cream to soft peaks; keep at 0–4 °C.
+2. To serve: 250 g øllebrød in a warm bowl, 25 g whipped cream and a little orange zest on top; serve warm.
+st Porridge 0–4 °C 4 days; reheat to core ≥ 75 °C, let down with water.
+
+@@ 58b31422
+## PORK
+1. Rub the pork with the salt; cure covered at 0–4 °C 12 h; rinse; pat dry.
+## CONGEE
+1. Wash the rice until the water runs clear; rub with the oil.
+2. Bring the water and stock to the boil; add the rice, the whole pork and 2 diced century eggs; simmer 90 min, stirring often, until silky.
+3. Lift out the pork; shred and return. Add the remaining diced century eggs, julienned ginger and white pepper; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## GARNISH
+1. Slice the youtiao 1 cm; warm at 180 °C 4 min to crisp; slice the spring onion; pick the coriander.
+2. To serve: 450 g congee per portion in a warm bowl, 25 g youtiao, spring onion and coriander on top; serve at once.
+st 0–4 °C 48 h; thin with hot water and reheat to core ≥ 75 °C.
+
+@@ 66e38dae
+## PORRIDGE
+1. Dice the chicken 2 cm; keep at 0–4 °C until use.
+2. Sweat the julienned ginger, crushed garlic and chopped onion in the oil 5 min.
+3. Add the chicken and fish sauce; cook 5 min; add both rices; stir 2 min.
+4. Add the stock; simmer 40 min, stirring, until creamy; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## TOPPING
+1. Boil the eggs 9 min; cool in iced water; peel; halve.
+2. Slice the spring onion; halve the calamansi.
+3. To serve: 400 g per portion in a warm bowl, 1 egg half, 5 g fried garlic, spring onion and calamansi; serve at ≥ 63 °C.
+st Porridge 0–4 °C 48 h; loosen with stock, reheat to core ≥ 75 °C.
+
+@@ 9f463d6b
+## PORRIDGE
+1. Rinse the glutinous rice once.
+2. Simmer in the water 25 min, stirring often so it does not catch, until soft.
+3. Whisk in the cocoa, chopped chocolate, sugar and salt; cook 5 min to a thick pudding; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Label with name, date and allergens (milk).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 300 g per portion in a warm bowl, 30 g evaporated milk drizzled over.
+st 0–4 °C 48 h; loosen with water, reheat to core ≥ 75 °C.
+
+@@ 3e074a58
+## PORRIDGE
+1. Simmer the chicken with garlic and ginger in the water 1 h, skimming, core ≥ 75 °C (record).
+2. Lift out the chicken; strain the broth; shred the meat, discarding skin and bones.
+3. Soak the rice 30 min; drain; sauté in the sesame oil 2 min.
+4. Add 3 kg broth; simmer 40 min, stirring, until creamy; add the chicken and finely diced carrot; cook 5 min; season.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 400 g per portion in a warm bowl, sliced spring onion and 1.5 g toasted sesame on top.
+st 0–4 °C 48 h; loosen with broth, reheat to core ≥ 75 °C.
+
+@@ 3555b458
+## PORRIDGE
+1. Peel and dice the pumpkin and sweet potato 2 cm; bruise the lemongrass.
+2. Simmer the rice in the water with the lemongrass 20 min.
+3. Add the pumpkin and sweet potato; simmer 20 min; mash part of the pumpkin into the porridge.
+4. Add the corn 5 min; add the greens and basil at the end; season; core ≥ 75 °C (record); remove the lemongrass.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## SAMBAL ROA
+1. Flake the mackerel, removing bones; pound with the chillies, shallots and garlic.
+2. Fry in the oil 10 min, stirring, until dark and fragrant; cool; store at 0–4 °C.
+3. To serve: 450 g porridge in a warm bowl with 40 g sambal roa alongside; serve at ≥ 63 °C.
+st Porridge 0–4 °C 48 h; sambal 0–4 °C 7 days.
+
+@@ 553fce97
+## NARGESI
+1. Wilt the spinach in batches; cool; squeeze dry; chop.
+2. Slice the onion; cook in the butter and oil 15 min until golden; add garlic and turmeric 1 min.
+3. Add the spinach, salt and pepper; cook 3 min.
+4. Spread in a pan or individual skillets; make wells; crack in 1 egg per portion.
+5. Cover and cook over low heat (or 180 °C oven) 6–8 min until whites are set, core ≥ 72 °C (record).
+6. To serve: 150 g nargesi in a warm pan with the egg set on top and 30 g lavash; serve at once.
+st Spinach base 0–4 °C 48 h. Eggs to order.
+
+@@ f19b89fd
+## TEMPEH
+1. Steam the tempeh block 10 min (removes bitterness); cool; slice 4 mm.
+2. Mix the soy sauce, maple, liquid smoke and paprika; marinate the slices 1 h at 0–4 °C.
+3. Pan-fry in the oil 2 min per side until crisp and dark, core ≥ 75 °C (record).
+4. For later service cool below 10 °C within 90 min; reheat at 200 °C 4 min.
+5. Label with name, date and allergens (gluten, soy).
+6. To serve: 4 rashers (40 g) per portion, hot, alongside eggs or in a sandwich.
+st Marinated 0–4 °C 5 days. Cooked 0–4 °C 72 h.
+
+@@ bbd4b6fe
+## CHEDDAR GRITS
+1. Bring the milk, water and salt to the boil; whisk in the cornmeal in a stream.
+2. Cook on low heat 25 min, stirring often, until thick and smooth.
+3. Finish with the butter and grated cheddar; hold covered at ≥ 65 °C max 2 h.
+## CAJUN PRAWNS
+1. Slice the andouille 5 mm; brown in a pan 3 min.
+2. Add the butter, diced onion, peppers and celery; sauté 5 min.
+3. Add the garlic and Cajun seasoning 1 min; add the stock; reduce by half.
+4. Add the prawns; cook 3 min until pink and opaque, core ≥ 63 °C (record); finish with lemon and spring onion.
+5. To serve: 190 g grits in a warm bowl, 170 g prawns and sauce spooned over; serve at once.
+st Grits hold at ≥ 65 °C 2 h. Prawns cook to order.
+
+@@ 53f96671
+## HUEVOS ROTOS
+1. Peel the potatoes; cut 1.5 cm batons; rinse and dry.
+2. Confit at 140 °C 8 min until tender; drain. Fry to order at 180 °C until golden; drain; salt.
+3. Fry the eggs in hot oil until the edges are crisp and yolks still soft (set yolk for vulnerable guests).
+4. Tear the jamón into strips.
+5. To serve: 120 g per portion in a warm cazuela: potatoes topped with 1 fried egg and 20 g jamón, dusted with paprika; break the yolk at the table.
+st Blanched potatoes 0–4 °C 24 h. Cook to order.
+
+@@ 9ac7b617
+## PLATE
+1. Grill the bacon until crisp; slice the halloumi 1 cm; grill 1 min per side.
+2. Blister the cherry tomatoes in a hot pan 2 min.
+3. Cook 2 eggs per portion to order in butter (fried or scrambled to ≥ 70 °C for vulnerable guests).
+4. Wilt the spinach 30 s; halve and fan the avocado to order.
+5. To serve: 310 g per portion on a warm plate: 2 eggs, 2 bacon rashers, 2 halloumi slices, half an avocado, 4 tomatoes and spinach; no bread; keto label on the ticket.
+st Cook to order; bacon and halloumi may be pre-grilled ≤ 1 h and held at ≥ 63 °C.
+
+@@ f77b4858
+## OMELETTE
+1. Slice the mushrooms; sauté in 30 g butter 5 min; wilt the spinach 1 min; squeeze; keep warm.
+2. Per portion: beat 3 eggs (170 g) with salt.
+3. Cook in 7 g butter, stirring, until just set; ≥ 70 °C in the centre for vulnerable guests.
+4. Fill with 60 g vegetables and 20 g grated Gruyère; fold.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 1 omelette (240 g) on a warm plate; serve at once.
+st Cooked mushrooms 0–4 °C 48 h. Omelette: cook to order.
+
+@@ e242fe99
+## BATTER
+1. Whisk the flour, sugar and baking powder; add the milk and eggs; whisk smooth; rest 10 min.
+2. Heat a griddle to 180 °C; brush with butter.
+3. Cook 65 g pancakes 1–2 min per side until risen and cooked through.
+## TO SERVE
+1. Rinse the blueberries; warm the maple syrup to 40 °C.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. To serve: 2 pancakes (130 g) on a warm plate with 30 g blueberries and 20 g maple syrup; serve at once.
+st Batter 0–4 °C 24 h. Pancakes to order.
+
+@@ 3d721022
+## OATS
+1. Mix the oats, chia and cinnamon; whisk in the milk and yoghurt (no sugar).
+2. Rest 10 min; stir to break up chia clumps.
+3. Portion 198 g into pots; cover; chill at 0–4 °C 8 h. Label with date and allergens (gluten, milk, nuts).
+## TOPPING
+1. Wash and dry the berries.
+2. Toast the almonds at 160 °C 6 min; cool.
+3. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+4. To serve: 1 pot (198 g oats) topped with 30 g berries and 5 g almonds, at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ 6dcdb81e
+## OMELETTE
+1. Chop the chives and parsley.
+2. Per portion: beat 3 eggs with herbs and pepper (no salt).
+3. Cook in 6 g oil, stirring, until just set (≥ 70 °C in the centre for vulnerable guests); fold.
+## SALAD
+1. Slice the tomatoes 5 mm; dress with lemon juice and oil just before service.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. To serve: 175 g omelette and 85 g tomato salad on a warm plate; low-sodium label on the ticket; serve at once.
+st Cook to order.
+
+@@ 5cf5b7dc
+## EGGS
+1. Whisk the eggs with the milk and salt.
+2. Cook in butter on low heat, stirring constantly, to ≥ 70 °C (record), keeping small soft curds (≤ 4 mm).
+3. Stir in the cream off the heat to keep the eggs moist; there must be no dry or crumbly pieces.
+4. Check with the IDDSI fork test: pieces ≤ 4 mm, mash easily, no free liquid (record).
+5. Label the plate "IDDSI Level 5 Minced & Moist".
+6. To serve: 150 g per portion in a warm bowl; serve within 30 min.
+st Cook to order; do not hot-hold longer than 30 min.
+
+@@ b5a96ca3
+## DOUGH
+1. Warm the milk to 30 °C; dissolve the yeast and sugar.
+2. Add the flour, eggs and salt; knead 8 min; work in the soft butter; knead 4 min until smooth.
+3. Prove covered at 26 °C 1 h until doubled.
+## GLAZE
+1. Divide into 24 pieces of 78 g; roll each into a 35 cm rope; twist and join into rings.
+2. Prove 40 min; brush with yolk; sprinkle nigella.
+3. Bake at 190 °C 15–18 min until deep golden; cool on racks.
+4. To serve: 1 açma (80 g) per portion on a plate with tea; serve warm or the same day.
+st Room temperature 24 h.
+
+@@ 4c52f5cc
+## DOUGH
+1. Dissolve the yeast and sugar in the warm water (30 °C); add the yoghurt, flour and salt; mix to a soft, sticky dough.
+2. Cover; prove 1 h until doubled.
+3. Pull 45 g pieces; stretch flat with oiled hands; poke a hole in the centre.
+4. Fry in the oil at 180 °C (probe) 1 min per side until puffed and golden; drain.
+## SERVE
+1. Slice the white cheese; keep at 0–4 °C until service.
+2. To serve: 2 pişi (90 g) per portion, warm, with 20 g white cheese and 10 g honey.
+st Dough 0–4 °C 24 h. Fry to order.
+
+@@ 9098ab7d
+## DOUGH
+1. Warm the milk to 30 °C; dissolve the yeast.
+2. Mix with the flour, sugar, salt and cardamom 6 min; add the butter; mix 4 min to an elastic dough.
+3. Bulk 1 h at 24 °C covered.
+## FILLING & GLAZE
+1. Beat the soft butter, sugar and cardamom to a paste.
+2. Roll the dough to 40 × 60 cm; spread the filling on half; fold over; cut 25 strips 2 cm.
+3. Twist and knot each strip; place on lined trays.
+4. Prove at 26 °C 1 h; egg-wash; sprinkle nib sugar.
+5. Bake at 200 °C 10–12 min until golden; cool on racks.
+6. To serve: 1 knot (75 g) per portion at room temperature.
+st Baked airtight 24 h; −18 °C 1 month.
+
+@@ 0e3f3ba8
+## FILLED CROISSANT
+1. Roll the dough to 4 mm; cut 20 triangles; spread 2 g mustard on each.
+2. Lay 25 g ham and 10 g Gruyère; roll up from the base; set on lined trays.
+3. Prove at 26 °C, 75 % humidity, 2 h; egg-wash; sprinkle 5 g Gruyère.
+4. Bake at 170 °C 18 min, core ≥ 75 °C (record).
+## BÉCHAMEL TOPPING
+1. Melt the butter; add the flour; cook 2 min; whisk in the milk; boil 2 min to a thick béchamel; add nutmeg.
+2. Pipe a line of béchamel on each croissant for the last 5 min of baking.
+3. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+4. To serve: 1 croissant (110 g) warm on a plate.
+st Shaped −18 °C 1 month. Baked 0–4 °C 24 h; reheat to core ≥ 75 °C.
+
+@@ 15f38168
+## BOSTOCK
+1. Cut the day-old brioche into 20 slices 2 cm thick.
+2. Boil the sugar, water and orange juice 1 min; add the orange blossom water; keep warm.
+3. Dip each slice in the syrup 2 s; drain on a rack.
+4. Spread 25 g frangipane on each; press on the flaked almonds.
+5. Bake at 170 °C 15–18 min until set and golden, core ≥ 72 °C (record); cool on racks.
+6. Label with date and allergens (gluten, eggs, milk, nuts).
+7. To serve: 1 slice (90 g) per portion, dusted with icing sugar, warm or at room temperature.
+st Baked 0–4 °C 48 h; refresh at 160 °C 4 min.
+
+@@ c9c9642e
+## DOUGH
+1. Mix all ingredients except the butter 8 min on low speed; add the butter; mix 5 min to a smooth dough at 24 °C.
+2. Bulk 1 h covered; divide into 60 g pieces; shape elongated rolls.
+3. Snip the tops with scissors; prove at 28 °C, 75 % humidity, 1½ h.
+4. Egg-wash; sprinkle nib sugar.
+5. Bake at 180 °C 12–14 min until golden; cool on racks.
+6. Check the bake: even colour, fully baked base and the right weight per piece.
+7. To serve: 1 roll (55 g) per portion in the breakfast basket.
+st Baked airtight 24 h; −18 °C 1 month.
+
+@@ bfff8ee9
+## CROISSANTS & SYRUP
+1. Boil the sugar and water 1 min; add the rum; cool.
+2. Split the croissants horizontally; brush each half with 15 g syrup.
+## FRANGIPANE
+1. Beat the butter and sugar until pale; add the eggs one at a time; fold in the ground almonds and flour.
+2. Spread 25 g inside each croissant; close; spread 15 g on top; press on the flaked almonds.
+3. Bake at 170 °C 15–18 min until set and golden, core ≥ 72 °C (record); cool; dust with icing sugar.
+4. To serve: 1 croissant (110 g) per portion at room temperature or warm.
+st Baked 0–4 °C 48 h; refresh at 160 °C 4 min. Frangipane 0–4 °C 5 days.
+
+@@ 4bcbd5c1
+## DANISH
+1. Roll the dough to 4 mm; cut 10 cm squares; fold two opposite corners to the centre.
+2. Prove at 26 °C, 75 % humidity, 1½ h; egg-wash.
+3. Pipe 20 g crème pâtissière in the centre; add 1 drained apricot half (24 g).
+4. Bake at 175 °C 16–18 min until golden.
+5. Brush with hot apricot jam; sprinkle chopped pistachio.
+6. Check the bake: even colour, fully baked base and the right weight per piece.
+7. To serve: 1 Danish (85 g) per portion from the bakery display at room temperature, within 6 h.
+st Shaped −18 °C 1 month. Baked same day; hold at 0–4 °C if kept over 6 h.
+
+@@ 86e23637
+## BAR
+1. Roll the dough to 40 × 50 cm, 3.5 mm thick.
+2. Spread the crème pâtissière on one half; scatter the chocolate chips; fold over; press; chill 20 min.
+3. Cut 20 bars of 4 × 12 cm; set on lined trays.
+4. Prove at 26 °C, 75 % humidity, 1½ h; egg-wash.
+5. Bake at 170 °C 18–20 min until deep golden; cool on racks.
+6. Check the bake: even colour, fully baked base and the right weight per piece.
+7. To serve: 1 bar (95 g) per portion, warm or at room temperature.
+st Baked same day; hold at 0–4 °C if kept over 6 h.
+
+@@ dabecb66
+## DOUGH
+1. Roll the laminated dough to 4 mm; cut 8 × 15 cm rectangles (65 g).
+2. Lay one baton at the edge; fold once; add the second baton; roll up; place seam down.
+3. Prove at 26 °C, 75 % humidity, 2 h; egg-wash twice.
+4. Bake at 170 °C (fan) 16–18 min until deep golden; cool on racks.
+5. Check the bake: even colour, fully baked base and the right weight per piece.
+6. Use clean, sanitised trays, tools and boards; keep allergen items labelled and apart.
+7. To serve: 1 piece (75 g) per portion, warm.
+st Shaped −18 °C 1 month. Baked same day.
+

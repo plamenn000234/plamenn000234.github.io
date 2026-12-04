@@ -1,0 +1,328 @@
+#! Method rewrite batch 19c · 04.12.2026 · Last viennoiserie breakfasts; sides: Balkan potato bakes and rice, chard and potatoes, African mash, fried potatoes, coconut rice, samp and fufu, Alpine sides and dumplings, Southern sides, après-ski fries, BBQ pit beans.
+
+@@ 13f3f69f
+## DOUGH
+1. Roll the laminated dough to 3 mm; cut 20 strips of 6 × 35 cm.
+2. Roll each strip into a tight spiral; place cut side up in buttered muffin trays.
+3. Prove at 26 °C, 75 % humidity, 2 h.
+4. Bake at 180 °C 20–22 min until deep golden; turn out; roll hot in the sugar; cool on a rack.
+## FILLING
+1. Beat the crème pâtissière smooth; mix in the pistachio paste; keep at 0–4 °C.
+2. Pipe 10 g raspberry jam and 20 g pistachio crème into each from the top; finish with chopped pistachio.
+3. Label with date and allergens (gluten, eggs, milk, nuts).
+4. To serve: 1 cruffin (100 g) per portion within 6 h of filling.
+st Filled 0–4 °C 12 h. Unfilled, baked: airtight 24 h.
+
+@@ f7a2c397
+## FILLING
+1. Soak the raisins in the rum and 100 g warm water 2 h; drain well.
+2. Beat the crème pâtissière smooth; keep at 0–4 °C.
+## SHAPE & BAKE
+1. Roll the dough to 40 × 60 cm, 4 mm; spread the crème, leaving 2 cm bare at one long edge; scatter the raisins.
+2. Roll up tightly; chill 20 min; cut 25 slices 2.5 cm; lay flat, tail underneath.
+3. Prove at 26 °C, 75 % humidity, 2 h; egg-wash the sides.
+4. Bake at 170 °C 18 min until golden; brush with hot apricot jam.
+5. Cool on racks; label with date and allergens (gluten, eggs, milk).
+6. To serve: 1 spiral (85 g) per portion, warm.
+st Shaped −18 °C 1 month. Baked same day.
+
+@@ 2a07d811
+## BATTER
+1. Heat the oven to 220 °C; oil a GN 1/1 tray and heat it in the oven 10 min.
+2. Peel and finely grate the potatoes; squeeze lightly.
+3. Mix with the flour, eggs, water and 14 g salt to a thick batter.
+4. Pour into the hot tray 2 cm deep; bake 40–45 min until golden and set, core ≥ 75 °C (record).
+## TOPPING
+1. Beat the yoghurt with the crushed garlic and 4 g salt; keep at 0–4 °C.
+2. Cut the bake into 12 squares; hold at ≥ 63 °C max 2 h.
+3. To serve: 1 square (200 g) per portion on a warm plate with 60 g garlic yoghurt spooned over; serve warm.
+st Bake 0–4 °C 48 h; reheat to core ≥ 75 °C. Yoghurt topping to order.
+
+@@ 37f8c4e8
+## POTATOES
+1. Peel the potatoes; slice 5 mm; par-boil in salted water 4 min; drain.
+2. Oil a GN 1/1; layer the potatoes with sliced garlic, savory, salt and pepper.
+3. Pour over the cream; cover with foil; bake at 180 °C 30 min.
+4. Uncover; top with grated kashkaval; bake 15 min until golden, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 200 g per portion, crust up, beside the main on a warm plate.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ fd53f4d9
+## RICE
+1. Rinse the rice until the water runs clear; drain.
+2. Sweat the chopped onion and grated carrot in the oil and butter 6 min; add the sliced mushrooms; cook until dry.
+3. Add the rice; toast 2 min; add the paprika, hot stock, salt and pepper.
+4. Bring to the boil; cover; cook on the lowest heat or at 180 °C 18 min.
+5. Rest 10 min covered; fluff with a fork, core ≥ 75 °C (record).
+## SERVICE
+1. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. To serve: 180 g per portion in a warm dish or beside the main, chopped parsley on top.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ 8f19fbb8
+## BLITVA
+1. Peel the potatoes; cut 3 cm pieces; boil in salted water 10 min.
+2. Wash the chard; separate the stems and slice 1 cm; shred the leaves.
+3. Add the stems to the potatoes for 3 min, then the leaves for 2 min; drain well.
+4. Crush roughly with the sliced garlic, olive oil and pepper; taste for salt.
+5. Hold at ≥ 63 °C max 60 min (the colour fades).
+6. To serve: 200 g per portion beside grilled fish or in a warm dish, a thread of olive oil over.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ ca12b5e6
+## MUKIMO
+1. Peel the potatoes; boil in salted water 20 min until soft; drain; steam dry.
+2. Boil the peas and corn 5 min; drain.
+3. Blanch the spinach 1 min; blend to a smooth purée.
+4. Sweat the chopped onion in the butter 8 min.
+5. Mash the potatoes with the green purée; fold in the peas, corn and onion; season; core ≥ 75 °C (record).
+6. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 250 g mukimo on a warm plate beside nyama choma or stew.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 1f65c041
+## POTATOES
+1. Peel the potatoes; boil whole in salted water 15 min until just tender; cool below 10 °C within 90 min; halve.
+## BATTER
+1. Whisk the chickpea flour with the water, turmeric, grated garlic and ginger, chilli, salt and chopped coriander to a thick coating batter.
+## FRY
+1. Heat the oil to 175 °C (probe).
+2. Dip the potatoes in the batter; fry 4–5 min until crisp and golden, core ≥ 75 °C; drain.
+3. To serve: 150 g per portion, hot, with 30 g tamarind chutney and chilli sauce.
+st Boiled potatoes and batter 0–4 °C 24 h. Fry to order.
+
+@@ 5023de70
+## RICE
+1. Soak the split peas 4 h; boil in fresh water 25 min until just tender; drain.
+2. Rinse the rice until the water runs clear.
+3. Bring the coconut milk, water and salt to the boil; add the rice and peas; stir once.
+4. Cover; cook on the lowest heat 20 min; rest 10 min covered; fluff, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 250 g per portion beside grilled fish, matapa or curry.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ f7b3643e
+## SAMP
+1. Soak the samp and beans together overnight at 0–4 °C; drain.
+2. Simmer in the fresh water 2 h 30 min, topping up, until soft and creamy.
+3. Fry the chopped onion in the butter 8 min; add the chopped tomato and diced potato; cook 15 min.
+4. Stir into the samp with the chilli and salt; simmer 10 min, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 300 g per portion in a warm bowl as a side to braaied meat or stew.
+st 0–4 °C 4 days; reheat to core ≥ 75 °C.
+
+@@ c3c06065
+## FUFU
+1. Peel the cassava (remove the woody core) and plantain; cut into 5 cm chunks.
+2. Boil 25 min until very soft; drain, keeping some cooking water.
+3. Pound (or mix with a dough hook) with the salt and 30–50 ml cooking water until smooth and elastic.
+4. Shape 250 g balls with wet hands; hold covered at ≥ 63 °C max 2 h.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 fufu ball (250 g), smooth, in a warm bowl of 380 g light or groundnut soup; serve at once.
+st Make fresh; hold at ≥ 63 °C 2 h covered.
+
+@@ 2f6f161d
+## CABBAGE
+1. Quarter the cabbage; remove the core; cut 2 cm ribbons.
+2. Blanch 2 min in boiling salted water; refresh in iced water; drain well.
+3. Render the lardons; add the butter and sliced onion; cook 5 min.
+4. Add the cabbage, caraway and stock; braise covered 8–10 min until tender but still green.
+5. Uncover; reduce to a glaze; season with salt, pepper and nutmeg; core ≥ 75 °C (record).
+6. To serve: 130 g per portion in a warm dish as a side to roast or sausages.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 0b8ebb4b
+## SPÄTZLE · 10 PORTIONS
+1. Beat the flour, eggs, water, 8 g salt and nutmeg with a wooden spoon to a bubbly, elastic batter; rest 20 min.
+2. Bring a large pot of water to the boil with 40 g salt.
+3. Press the batter through a spätzle board into the water; lift out when they float; refresh in iced water; drain.
+4. For later service toss in a little butter; keep at 0–4 °C.
+5. To order, toss in foaming brown butter 2–3 min until hot and lightly coloured, core ≥ 75 °C (record); add chopped parsley.
+6. To serve: 150 g per portion in a warm dish as a side to goulash or roast.
+st Blanched spätzle 0–4 °C 48 h.
+
+@@ 76673445
+## FARÇON · 12 PORTIONS
+1. Grate the raw potatoes; squeeze well in a cloth.
+2. Chop the prunes; mix the potatoes with the eggs, cream, milk, flour, prunes, raisins, lardons, sugar and seasoning.
+3. Line a buttered terrine mould with the bacon slices; fill; fold the bacon over; cover with foil.
+4. Bake in a bain-marie at 160 °C 3 h, core ≥ 75 °C (record); rest 15 min; unmould; slice 12.
+5. For later service cool below 10 °C within 90 min; pan-fry slices to core ≥ 75 °C.
+6. To serve: 1 slice (150 g) per portion on a warm plate with 40 g green salad.
+st 0–4 °C 72 h.
+
+@@ dc11c662
+## GRATIN · 10 PORTIONS
+1. Butter a gratin dish; rub with the cut garlic.
+2. Peel and slice the potatoes 3 mm (do not rinse).
+3. Layer the potatoes with grated Beaufort, salt, pepper, nutmeg and butter flakes.
+4. Pour the hot stock to just below the top layer; finish with cheese and butter.
+5. Bake at 180 °C 1 h 15 min until tender and golden, core ≥ 75 °C (record); rest 10 min.
+6. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 220 g per portion from the dish as a side to roast meat.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ c55d59b0
+## POLENTA TARAGNA · 2200 G
+1. Mix the cornmeal and buckwheat flour.
+2. Bring the salted water to the boil; rain in the flours, whisking.
+3. Cook 45–50 min over low heat, stirring often, until thick and leaving the sides.
+4. Brown the butter with the sage leaves; dice the cheese.
+5. Beat in the sage butter and cheese until melted and stringy; core ≥ 75 °C (record).
+6. Hold covered at ≥ 63 °C max 1 h.
+7. To serve: 220 g per portion in a warm bowl or on a board, cheese melting through.
+st Best fresh; 0–4 °C 48 h, reheat to core ≥ 75 °C.
+
+@@ 5a6b0b88
+## SEMMELKNÖDEL · 10 PCS
+1. Slice the rolls thinly; pour over the warm milk; rest 15 min.
+2. Sweat the chopped onion in the butter 5 min; cool.
+3. Add the onion, eggs, chopped parsley, salt and nutmeg; knead lightly; add crumbs if soft.
+4. Shape 10 dumplings of 110 g with wet hands.
+5. Simmer in salted water 20 min (do not boil), core ≥ 75 °C (record).
+6. Hold in hot water at ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+7. To serve: 1 dumpling (110 g) beside roast and sauce on a warm plate.
+st 0–4 °C 48 h; slice and pan-fry leftovers.
+
+@@ c5f00c92
+## POTATOES
+1. Peel the sweet potatoes; cut 2 cm rounds; par-boil 8 min; drain; lay in a GN 1/1.
+## GLAZE
+1. Melt the butter with the sugar, orange juice, spices and salt; simmer 3 min; add the vanilla.
+2. Pour over the potatoes; bake at 190 °C 40 min, basting every 10 min, until glossy and tender, core ≥ 75 °C (record).
+## TOPPING
+1. Chop the pecans; scatter over for the last 10 min.
+2. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+3. To serve: 180 g per portion in a warm dish as a side to roast turkey or ham.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 8b1ce391
+## CORN
+1. If using cobs, cut the kernels and scrape the milk from the cob.
+2. Dice the bacon, onion, pepper and celery 5 mm.
+3. Render the bacon; add the butter and vegetables; cook 6 min; add the garlic 1 min.
+4. Add the corn and its milk; smother 12 min on low heat, stirring, until sweet and lightly caramelised.
+5. Add the diced tomato, cream, Cajun seasoning and salt; cook 4 min, core ≥ 75 °C (record); finish with spring onion.
+6. To serve: 150 g per portion in a warm dish as a side to fish or chicken.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 0dfa3646
+## OKRA
+1. Trim the okra; cut 1.5 cm coins; toss in the buttermilk; keep at 0–4 °C.
+2. Mix the cornmeal, flour, salt and cayenne.
+3. Drain the okra; toss in the coating; shake off the excess.
+4. Fry at 180 °C (probe) 3 min until crisp and golden; drain; salt.
+## DIP
+1. Whisk the mayonnaise, chilli sauce and hot sauce; keep at 0–4 °C; label with allergens (eggs, mustard).
+2. To serve: 150 g fried okra in a paper-lined basket with 25 g dip; serve at once while crisp.
+st Dip 0–4 °C 5 days. Fry to order.
+
+@@ dc457c96
+## POTATOES
+1. Scrub and dry the potatoes; prick; rub with oil and flaky salt.
+2. Bake on a rack at 200 °C 1 h 10 min until the skin is crisp and the centre fluffy, core ≥ 75 °C (record).
+## TOPPINGS
+1. Crisp the lardons in a dry pan; drain; chop the chives.
+2. Split each potato; add 10 g butter and 20 g grated cheddar; melt under the salamander.
+3. To serve: 1 potato (260 g) per portion on a warm plate, topped with 30 g sour cream, 20 g bacon and chives.
+st Baked potatoes 0–4 °C 48 h; reheat to core ≥ 75 °C; hold at ≥ 63 °C max 2 h.
+
+@@ b175317c
+## CREAMED CORN
+1. Sweat the chopped onion in the butter 5 min; add the corn; cook 5 min.
+2. Blend a third of the corn with the milk until smooth.
+3. Return to the pan with the cream and sugar; simmer 5 min.
+4. Thicken lightly with the corn starch slaked in a little cold milk; boil 1 min; season; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 150 g per portion in a warm dish beside fried chicken or BBQ.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 510c31c4
+## HAM HOCK STOCK
+1. Simmer the hock in the water 1 h 30 min until the meat is tender; lift out; keep 1 L liquor.
+2. Pick the meat, discarding skin and bone; keep at 0–4 °C.
+## GREENS
+1. Strip the stems; cut the leaves into 2 cm ribbons; wash in 3 changes of water.
+2. Sweat the onion and garlic; add the greens and hock liquor; braise covered 45 min.
+3. Add the hock meat, vinegar, sugar and chilli; season; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. To serve: 150 g per portion in a warm bowl with a little pot likker.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 91dfa813
+## SQUASH
+1. Slice the squash 1 cm; cook with the sliced onion in the butter and salt 15 min until soft.
+2. Drain hard in a colander 10 min.
+## BINDER
+1. Beat the eggs and sour cream; fold in the squash, grated cheddar and pepper.
+## TOPPING
+1. Spread the mix in a buttered GN 1/2; top with the crackers tossed in melted butter.
+2. Bake at 180 °C 30 min until set and golden, core ≥ 75 °C (record).
+3. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+4. To serve: 170 g per portion in a warm dish with the crisp cracker top.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 0d344a9b
+## SUCCOTASH
+1. Blanch the broad beans 2 min; refresh; slip off the skins.
+2. Slice the okra 1 cm; halve the tomatoes; dice the onion; crush the garlic.
+3. Sauté the onion and garlic in the butter 3 min; add the okra; cook over high heat 4 min.
+4. Add the corn and beans; cook 2 min; add the tomatoes 1 min.
+5. Finish with thyme, vinegar and salt; core ≥ 75 °C (record).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion in a warm dish, hot.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C; hold at ≥ 63 °C max 2 h.
+
+@@ dc263d50
+## STEW
+1. Dice the bacon; render; add the chopped onion and garlic; sweat 6 min.
+2. Cut the okra 2 cm; sear 5 min over high heat (reduces slime).
+3. Add the tomatoes, vinegar, sugar, thyme, cayenne, salt and pepper.
+4. Simmer 20 min until tender, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion in a warm dish, over rice or as a side.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 1ab296bf
+## APRÈS-SKI
+1. Chilli: brown the mince; add the chopped onion, garlic and spices 3 min; add the tomatoes and beans; simmer 40 min, core ≥ 75 °C (record).
+2. Cheese sauce: heat the milk; thicken with the slaked starch; take off the boil; melt in the grated cheddar.
+3. Cut the potatoes 1 cm; rinse; blanch at 150 °C 6 min; fry to order at 180 °C until golden; salt.
+4. Hold chilli and sauce at ≥ 63 °C max 2 h.
+5. To serve: 300 g per portion: fries topped with chilli and cheese sauce, 20 g sour cream and 4 g sliced green chilli; serve at once.
+st Chilli and sauce 0–4 °C 48 h; reheat to core ≥ 75 °C. Fry to order; serve within 20 min.
+
+@@ 0caddaf9
+## APRÈS-SKI
+1. Cut the potatoes 1 cm; rinse and dry; blanch at 150 °C 6 min.
+2. Fry to order at 180 °C until golden; drain; salt.
+3. Melt the raclette slices under the salamander or on a raclette grill until bubbling.
+4. Pour the cheese over the fries; scatter torn ham, halved pickled onions and sliced gherkins; dust with paprika and pepper.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 230 g per portion on a warm plate; serve at once.
+st Blanched chips 0–4 °C 48 h. Fry to order; serve within 20 min.
+
+@@ 0dad8463
+## APRÈS-SKI
+1. Dice the rolls; soak in the warm milk and eggs 20 min.
+2. Sweat the onion and garlic in 30 g butter; add the thawed, squeezed and chopped spinach; cool.
+3. Combine with the bread, flour, grated mountain cheese, nutmeg and salt; shape 20 dumplings of 100 g.
+4. Simmer in salted water 15 min, core ≥ 75 °C (record).
+5. Brown the remaining butter to a nutty foam.
+6. To serve: 2 dumplings (200 g) on a warm plate with 10 g brown butter and 6 g grated vegetarian hard cheese.
+st Cooked 0–4 °C 72 h; reheat to core ≥ 75 °C; hold at ≥ 63 °C max 2 h.
+
+@@ f12a3649
+## BEANS
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Simmer in fresh water with the bay leaves 60–75 min until tender; drain.
+## PIT BEANS
+1. Render the lardons; sweat the diced onion and pepper 6 min.
+2. Combine with the beans and all remaining ingredients in a deep tray.
+3. Smoke uncovered at 130 °C 2.5 h, stirring every 45 min, until glossy and thick, core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 4 h, or cool below 10 °C within 90 min.
+5. To serve: 160 g per portion in a warm crock.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+

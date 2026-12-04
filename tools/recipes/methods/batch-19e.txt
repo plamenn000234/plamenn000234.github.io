@@ -1,0 +1,327 @@
+#! Method rewrite batch 19e · 04.12.2026 · Sides: buffet mash and tian, Caribbean plantains, Eastern European dumplings, kasha, sauerkraut, pickles, barley and potato bakes; French vegetable garnishes and purées; game chips; Georgian cornmeal porridges; German creamed vegetables.
+
+@@ 452c7825
+## MASH
+1. Prick the sweet potatoes; roast whole at 200 °C 45–50 min until soft (more flavour than boiling).
+2. Halve; scoop out the flesh.
+3. Warm the milk with the butter; mash into the flesh until smooth.
+4. Season with salt and cinnamon; core ≥ 75 °C (record).
+5. Hold covered at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per guest in a GN chafing dish, smoothed, a little butter on top.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ b9715087
+## GRATIN
+1. Slice the potatoes 3 mm; par-boil 4 min; drain. Slice the courgettes, tomatoes and aubergine 5 mm.
+2. Soften the sliced onion and garlic in 50 g oil 8 min; spread in an oiled GN 1/1.
+3. Arrange alternate overlapping slices upright in rows; season; drizzle with the remaining oil; scatter thyme.
+4. Cover; bake at 180 °C 35 min; uncover; add the grated cheese; bake 15 min until golden, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 150 g per guest cut from the tray, a little thyme oil on top.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ ba4c7ea6
+## TOSTONES
+1. Peel the green plantains; cut 3 cm.
+2. Fry at 160 °C 4 min until tender but pale; drain.
+3. Smash flat to 1 cm between paper; fry at 180 °C until crisp; drain; salt.
+## MADUROS
+1. Slice the very ripe plantains 1.5 cm on the bias.
+2. Pan-fry in the oil over medium heat 3 min per side until deeply caramelised; drain.
+## GARLIC MOJO
+1. Warm the sliced garlic in the oil 1 min without colour; add the lime and orange juice and salt.
+2. Drizzle over the tostones.
+3. To serve: 150 g tostones and maduros per portion on a warm plate with 20 g mojo; serve at once.
+st Mojo 0–4 °C 72 h. Fry to order.
+
+@@ 51ed8fb9
+## BUNS
+1. Warm the milk to 30 °C; dissolve the yeast and sugar.
+2. Add the flour, eggs, melted butter and salt; knead 8 min to a smooth dough; prove covered 1 h.
+3. Shape 20 balls of 60 g; prove 20 min on floured cloth.
+4. Steam over boiling water, covered, 15 min without lifting the lid, core ≥ 75 °C (record).
+## MUSHROOM SAUCE
+1. Fry the chopped onion in the butter 5 min; add the sliced mushrooms; cook until golden.
+2. Add the sour cream and salt; simmer 3 min; add chopped dill, core ≥ 75 °C (record).
+3. To serve: 2 buns (120 g) per portion with 100 g mushroom sauce on a warm plate (sweet version: plum compote).
+st Steamed buns 0–4 °C 24 h; re-steam 4 min. Sauce 0–4 °C 48 h.
+
+@@ 083b8f42
+## KASHA
+1. Rinse the buckwheat; toast dry in a heavy pan 2 min.
+2. Add the salted boiling water; cover; cook on low heat 15 min; rest 10 min covered.
+3. Slice the mushrooms and onion; sauté in the butter until golden; season.
+4. Fold half through the kasha; add chopped dill; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 180 g kasha in a warm bowl with 30 g mushrooms and onion on top.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 8d57abfd
+## KAPUSTA
+1. Squeeze the sauerkraut lightly; chop roughly.
+2. Simmer in 50 ml water, covered, 40 min until soft.
+3. Fry the lardons and chopped onion until golden; sprinkle with the flour; cook 2 min.
+4. Stir into the cabbage; season with sugar, caraway and pepper; simmer 5 min, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion in a warm dish beside roast pork or sausage.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 67b4e84e
+## PICKLE
+1. Wash the cucumbers; slit lengthways, not quite through.
+2. Pack upright in a clean jar with the dill and halved garlic.
+3. Dissolve the salt in the water; pour over to cover.
+4. Lay the rye bread on top; cover loosely; ferment 3–4 days at 20–25 °C until sour and the brine is cloudy.
+5. Remove the bread; seal; chill at 0–4 °C; label with name, date and allergens (gluten).
+6. To serve: 75 g cucumbers, halved lengthways, in a small bowl with 20 ml brine, at 4–8 °C.
+st 0–4 °C 2 weeks once fermented.
+
+@@ a19c2d30
+## KUBA
+1. Soak the porcini in 400 g warm water 30 min; lift out and chop; strain the water.
+2. Rinse the barley; cook in the remaining water plus porcini water 35 min until tender; drain.
+3. Fry the chopped onion and sliced mushrooms in the butter 8 min; add the porcini, garlic, marjoram, caraway, salt and pepper.
+4. Mix with the barley in a buttered dish; bake at 180 °C 25 min until crusty, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 200 g per portion on a warm plate with a pinch of marjoram, as a side or Christmas Eve main.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 25d1f20a
+## KUGELIS
+1. Fry the lardons and chopped onion until golden.
+2. Grate the potatoes finely; drain lightly; mix at once with the hot milk, eggs, bacon-onion, salt and pepper (stops browning).
+3. Pour into a greased GN 1/1; bake at 180 °C 1 h 15 min until deep golden, core ≥ 75 °C (record).
+4. Rest 10 min; cut 10 squares.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 1 square (250 g) on a warm plate with 40 g sour cream on top.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ a4b0ddc5
+## PASTA
+1. Knead the flour, eggs, water and salt to a firm dough; rest 30 min covered.
+2. Roll 1.5 mm; cut 2 cm squares; dry 15 min.
+3. Boil in salted water 4 min; drain.
+## CABBAGE
+1. Fry the chopped onion and sliced mushrooms in the butter 8 min.
+2. Add the shredded cabbage, salt and pepper; braise covered 25 min until soft and sweet.
+3. Toss with the pasta; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. To serve: 250 g per portion (75 g pasta, 175 g cabbage) on a warm plate.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 187233b6
+## MASH
+1. Soak the barley 2 h; drain.
+2. Simmer in the water 25 min; add the peeled, halved potatoes; cook 25 min together until soft.
+3. Drain off part of the water; mash with the butter and salt to a coarse mash.
+## SAUCE
+1. Dice the bacon; render; add the chopped onion; fry until soft and golden.
+2. Stir in the sour cream; heat through, core ≥ 75 °C (record).
+3. Hold mash and sauce at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+4. To serve: 250 g mash with 65 g bacon and onion sauce spooned over, on a warm plate.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 93c5ea1e
+## TARHONYA
+1. Toast the tarhonya in the lard over medium heat 8 min, stirring, until golden brown.
+2. Add the chopped onion 3 min, then the paprika off the heat (it burns).
+3. Add the hot water and salt; cover; cook 15 min until absorbed, core ≥ 75 °C (record).
+4. Fluff; finish with chopped parsley.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 180 g per portion on a warm plate as a side to pörkölt or paprikás.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ f06636e3
+## SALAD
+1. Slice the cucumbers paper-thin on a mandoline.
+2. Toss with the salt; rest 20 min; squeeze out the liquid firmly.
+3. Mix the water, vinegar, sugar and crushed garlic; pour over the cucumbers.
+4. Chill at 0–4 °C 30 min.
+5. Label with date and allergens (milk, sulphites).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 100 g per portion in a chilled bowl with 10 g sour cream and a dusting of paprika.
+st 0–4 °C 24 h.
+
+@@ aa44dfb0
+## ĆWIKŁA
+1. Boil or roast the beetroot until tender; cool; peel.
+2. Grate the beetroot coarsely.
+3. Mix with the horseradish, vinegar, sugar and salt; rest 2 h at 0–4 °C.
+4. Pack into a clean jar; label with name, date and allergens (sulphites).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 60 g per portion in a small bowl beside cold meats, ham or sausages, at 4–8 °C.
+st 0–4 °C 7 days in a jar.
+
+@@ 34b930c1
+## ALIGOT
+1. Steam or boil the potatoes in their skins until tender; peel; pass through a ricer.
+2. Warm the cream with the crushed garlic.
+3. Return the potato to a heavy pan over low heat with the butter, garlic cream and salt.
+4. Add the cheese in thin slices; beat with a wooden spatula in a figure-of-eight, lifting high, 8–10 min until smooth and elastic, core ≥ 75 °C (record).
+5. To serve: 200 g per portion, stretched from the pan onto a warm plate at ≥ 63 °C; serve at once.
+st Serve immediately; hold at ≥ 63 °C max 30 min.
+
+@@ 42f520f3
+## CABBAGE
+1. Quarter and core the cabbage; shred finely; toss with the vinegar (keeps the red colour).
+2. Sweat the sliced onions in the goose fat 6 min.
+3. Add the cabbage, grated apple, wine, sugar, cinnamon, cloves, bay and salt.
+4. Cover; braise at 150 °C 1 h 30 min, stirring twice, until tender and glossy, core ≥ 75 °C (record).
+5. Remove the whole spices; stir in the redcurrant jelly.
+6. To serve: 150 g per portion in a warm dish beside game or roast pork.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ 926094dc
+## BEANS
+1. Soak the beans 12 h at 0–4 °C; blanch 5 min; drain.
+2. Blanch the pork rind 5 min; cut into strips.
+3. Sweat the diced bacon, onion, carrot and garlic in the duck fat 8 min; add the chopped tomato.
+4. Add the beans, rind, stock, thyme and bay; cover; cook at 150 °C 2 h 30 min until creamy, core ≥ 75 °C (record).
+5. Season at the end; hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 200 g per portion in a warm earthenware dish, or beside confit duck or sausage.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 66aa704a
+## HARICOTS VERTS · 1000 G
+1. Top the beans.
+2. Blanch in heavily salted boiling water 4–5 min until al dente; refresh in iced water; drain; dry.
+3. To order: sweat the chopped shallot in the butter 1 min; add the beans; toss 2 min to heat, core ≥ 75 °C.
+4. Finish with chopped garlic and parsley; season with salt.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion in a warm dish or beside the main.
+st Blanched beans 0–4 °C 48 h.
+
+@@ 76929ea7
+## CAKES
+1. Peel and boil the potatoes until soft; mash; dry over low heat 2 min.
+2. Mix in the flour, eggs, 80 g melted butter, milk and salt to a soft dough.
+3. Shape 24 cakes 1.5 cm thick on a floured tray.
+4. Pan-fry in the remaining butter 4 min per side until golden, core ≥ 75 °C (record).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 2 potato cakes (100 g) per portion on a warm plate with salted butter, or beside ham or sausages; serve hot.
+st Shaped cakes 0–4 °C 24 h. Fry to order.
+
+@@ 38e3b15e
+## PETITS POIS · 1200 G
+1. Sweat the pearl onions in 50 g butter 5 min without colour.
+2. Shred the lettuce 1 cm; add with the peas, sugar, salt and stock; cover; simmer 8 min.
+3. Knead 30 g butter with the flour (beurre manié); whisk in; simmer 1 min to bind, core ≥ 75 °C (record).
+4. Finish with white pepper and shredded mint.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 120 g per portion in a warm vegetable dish or beside the main, glossy with butter.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 6330b56c
+## LYONNAISES · 10 PORTIONS
+1. Boil the potatoes in their skins until just tender; cool below 10 °C within 90 min; peel; slice 5 mm.
+2. Slowly caramelise the sliced onions in 40 g butter 20 min.
+3. Sauté the potatoes in the oil and remaining butter until golden on both sides; season.
+4. Toss with the onions, core ≥ 75 °C (record); finish with chopped parsley.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 170 g per portion in a warm vegetable dish or beside the main.
+st Boiled potatoes 0–4 °C 48 h. Sauté to order.
+
+@@ efb0a8aa
+## POTATOES
+1. Bake the potatoes on the coarse salt at 190 °C 1 h until floury.
+2. Scoop out the flesh while hot; mash with the butter, yolks, chopped chives, salt, pepper and nutmeg.
+3. Shape 150 g cakes 2 cm thick; chill 30 min.
+## COOK
+1. Dust the cakes with flour.
+2. Pan-fry in the clarified butter 3 min per side until crusted, core ≥ 75 °C (record).
+3. To serve: 1 potato cake (150 g) per portion, golden both sides, beside the main on a warm plate.
+st Shaped cakes 0–4 °C 48 h.
+
+@@ d26421cf
+## PURÉE
+1. Cook the potatoes in their skins in salted water from cold until tender; peel while hot.
+2. Pass through a drum sieve or ricer.
+3. Over low heat, work in the cold diced butter, then the hot milk and cream gradually with a spatula; do not overwork.
+4. Season with salt and nutmeg; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h with a film of cream on top.
+6. To serve: 150 g per portion spooned or piped beside the main on a warm plate.
+st Make fresh; hold at ≥ 63 °C max 2 h.
+
+@@ 44bb5a4b
+## PURÉE
+1. Peel the celeriac and potato; cut 3 cm.
+2. Simmer in the milk, water and salt 25 min until very soft.
+3. Drain, keeping the liquid; blend with the cream until silky, adding liquid as needed.
+4. Brown the butter to noisette; whisk in; season with pepper and lemon; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 120 g per portion beside game or roast meat on a warm plate.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ cbe9bd26
+## TOMATOES
+1. Halve the tomatoes across; scoop out a little seed.
+2. Season the cut sides with the salt and sugar; invert on a rack to drain 15 min.
+## PERSILLADE
+1. Blend the crumbs, garlic, parsley, thyme and pepper; bind with the oil.
+2. Sear the tomatoes cut side down in the oil 2 min; place in a tray cut side up; top with the persillade.
+3. Bake at 200 °C 15 min until soft and golden, core ≥ 75 °C (record).
+4. To serve: 2 halves (150 g) per portion, crust up, beside grilled lamb or fish; serve warm.
+st 0–4 °C 48 h; reheat at 180 °C to core ≥ 75 °C.
+
+@@ f6fc236a
+## CRISPS
+1. Slice the potatoes 1 mm on a mandoline (guard on); rinse in cold water until clear; dry thoroughly.
+2. Peel the parsnips into long ribbons with a peeler.
+3. Fry the potatoes at 160 °C 3–4 min, stirring, until golden and the bubbling stops; drain on paper; salt at once.
+4. Fry the parsnip ribbons at 150 °C 2 min until light golden; drain; salt.
+5. Cool completely; store airtight with paper.
+6. To serve: 25 g mixed crisps per portion, piled beside roast game.
+st Airtight, dry store, 48 h.
+
+@@ 2cdb70dd
+## ELARJI
+1. Grate the sulguni.
+2. Bring the salted water to the boil; rain in the grits, whisking.
+3. Cook on low heat 30 min, stirring, until thick.
+4. Add the cheese in 3 lots, beating hard with a wooden spoon until smooth and stretching in long ribbons, core ≥ 75 °C (record).
+## SERVICE
+1. Keep the bazhe at room temperature for service (0–4 °C between services).
+2. Taste and correct the seasoning in 1 g steps before service.
+3. To serve: 220 g elarji in a warm bowl with 30 g bazhe alongside; serve at once.
+st Serve immediately; it sets as it cools.
+
+@@ 18d7349d
+## GHOMI
+1. Bring the water to the boil; rain in the grits, whisking.
+2. Simmer 30 min, stirring with a wooden spoon.
+3. Add the flour; beat hard 5 min until smooth and pulling from the pan; salt; core ≥ 75 °C (record).
+## CHEESE
+1. Slice the sulguni 5 mm.
+2. Lay 46 g cheese on each warm plate; spoon the hot ghomi over so it softens and strings.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 230 g per portion (183 g ghomi, 46 g cheese); serve at once.
+st Hold at ≥ 63 °C max 1 h. Cooled ghomi can be sliced and grilled.
+
+@@ cdf0c80b
+## KOHLRABI
+1. Peel the kohlrabi; cut 1 cm batons.
+2. Cook in the stock 6 min until just tender; drain, keeping the liquid.
+3. Melt the butter; add the flour; cook 2 min; whisk in the liquid and cream; simmer 5 min.
+4. Fold in the kohlrabi; season with nutmeg and salt; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 140 g per portion in a warm dish, chopped parsley on top.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 47c790c6
+## RAHMWIRSING
+1. Cut the savoy into 1 cm strips; blanch 2 min; refresh; squeeze dry.
+2. Sweat the chopped onion in the butter 4 min.
+3. Add the savoy, stock and cream; simmer 8 min until creamy.
+4. Season with nutmeg, salt and white pepper; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion in a warm dish as a side.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
