@@ -1,0 +1,386 @@
+#! Method rewrite batch 09c · 04.12.2026 · Italian sorbets, Caucasus and Central Asian sweets, German and Austrian puddings and cakes.
+
+@@ a28256c3
+## SORBET
+1. Wash, dry and hull the strawberries; blend smooth with the lemon juice; keep at 0–4 °C.
+2. Whisk sugar, dextrose and stabiliser together; whisk into the water at 40 °C.
+3. Heat the syrup to 85 °C (record); pour hot over the basil; infuse 10 min; strain.
+4. Cool the syrup below 10 °C within 90 min (record).
+5. Blend with the strawberry purée; check 29 °Brix with a refractometer; adjust with water or syrup.
+6. Mature at 0–4 °C 1 h; batch-freeze to −8 °C; harden at −18 °C at least 4 h.
+7. Label with date, batch and allergens (none).
+8. To serve: 80 g per portion in a chilled coupe, 1 small basil leaf and half a strawberry; serve from the display at −12 to −14 °C.
+st Hardened −18 °C 2 weeks (best within 1 week); display −12/−14 °C max 72 h.
+
+@@ e242a261
+## SORBET
+1. Mix sugar, dextrose and stabiliser dry (prevents lumps).
+2. Whisk into the water at 40 °C; bring to 85 °C (record).
+3. Add the lemon zest and mint; infuse 10 min off the heat; strain.
+4. Cool below 10 °C within 90 min (record).
+5. Add the cold lemon juice (keeps it fresh); target ≈ 28 °Brix; chill to 4 °C.
+6. Churn to −8 °C; harden at −18 °C at least 4 h.
+7. Temper to −12 °C; label with name, date and allergens (none).
+8. To serve: 75 g per portion; also as an intermezzo (40 g).
+st Sorbet −18 °C 2 weeks.
+
+@@ 1c5df526
+## SORBET
+1. Mix sugar, dextrose, stabiliser, salt and cocoa dry (prevents lumps).
+2. Whisk into the water at 40 °C.
+3. Boil 2 min, whisking (develops the cocoa flavour).
+4. Pour over the chopped dairy-free chocolate; blend smooth with the blade submerged.
+5. Cool below 10 °C within 90 min (record); mature at 0–4 °C 4 h.
+6. Batch-freeze to −10 °C; harden at −18 °C at least 4 h.
+7. Label with date, batch and allergens (check the chocolate label for milk and soya traces).
+8. To serve: 80 g per portion in a chilled cup, 2 g cocoa nibs on top; serve from the display at −12 to −14 °C.
+st Hardened −18 °C 2 weeks (best within 1 week); display −12/−14 °C max 72 h.
+
+@@ 213e692b
+## SORBET
+1. Mix sugar, dextrose and stabiliser dry.
+2. Whisk into the water at 40 °C; bring to 85 °C (record).
+3. Blend with the coconut milk until smooth.
+4. Cool to 4 °C within 90 min (record); add the lime juice.
+5. Mature at 0–4 °C 2 h; blend 30 s.
+6. Churn to −8 °C; harden at −18 °C at least 4 h.
+7. Toast desiccated coconut at 160 °C 5 min for garnish; label with name, date and allergens (none; coconut).
+8. To serve: 75 g per portion with toasted coconut; serve at −12 °C.
+st Sorbet −18 °C 2 weeks.
+
+@@ e527194f
+## SORBET
+1. Mix sugar, dextrose and stabiliser dry.
+2. Whisk into the water; boil at 85 °C 2 min (record).
+3. Cool below 10 °C within 90 min (record).
+4. Blend with the cold passion fruit purée; check 28–30 °Brix.
+5. Mature at 0–4 °C 2 h.
+6. Batch-freeze to −10 °C; harden at −18 °C at least 4 h.
+7. Label with date, batch and allergens (none).
+8. To serve: 80 g per portion in a chilled coupe, 5 g passion-fruit seeds spooned on top; serve from the display at −12 to −14 °C.
+st Hardened −18 °C 2 weeks (best within 1 week); display −12/−14 °C max 72 h.
+
+@@ cb9673fd
+## SORBET
+1. Mix sugar, dextrose and stabiliser dry.
+2. Whisk into the water; heat to 85 °C (record).
+3. Cool below 10 °C within 90 min (record).
+4. Blend with the raspberry purée and lemon juice.
+5. Pass through a fine sieve to remove the seeds; check 28 °Brix.
+6. Churn to −8 °C; harden at −18 °C at least 4 h.
+7. Temper to −12 °C; label with name, date and allergens (none).
+8. Scoop with a spade dipped in cold running water; keep the pan covered in the display, max 72 h at −12/−14 °C.
+9. To serve: 75 g per portion.
+st Sorbet −18 °C 2 weeks.
+
+@@ baa6663a
+## SORBET
+1. Wash the mandarins; squeeze in the production session (December–February best); strain.
+2. Mix sugar, dextrose and stabiliser dry.
+3. Heat 300 g of the juice to 85 °C (record); whisk in the dry mix until dissolved.
+4. Cool below 10 °C within 90 min; add to the remaining cold juice with the orange zest and lemon.
+5. Check 28 °Brix; mature at 0–4 °C 1 h.
+6. Batch-freeze to −8 °C; harden at −18 °C at least 4 h.
+7. Label with date, batch and allergens (none).
+8. To serve: 80 g per portion in a chilled cup or coupe, 1 g fine mandarin zest on top; serve from the display at −12 to −14 °C.
+st Hardened −18 °C 2 weeks (best within 1 week); display −12/−14 °C max 72 h.
+
+@@ 46c9a842
+## SORBET
+1. Mix sugar, dextrose and stabiliser dry.
+2. Whisk into the water; heat to 85 °C (record).
+3. Cool below 10 °C within 90 min (record).
+4. Blend with the mango purée and lime juice; target ≈ 27 °Brix.
+5. Mature at 0–4 °C 1 h.
+6. Churn to −8 °C; harden at −18 °C at least 4 h.
+7. Temper to −12 °C; label with name, date and allergens (none).
+8. Taste the purée first: if the mango is very sweet, reduce the sugar by 30 g to stay at 27 °Brix.
+9. Scoop with a spade dipped in cold running water; keep the pan covered in the display, max 72 h at −12/−14 °C.
+10. To serve: 75 g per portion.
+st Sorbet −18 °C 2 weeks.
+
+@@ efbb732a
+## SORBET
+1. Mix sugar, dextrose and stabiliser dry.
+2. Whisk into the water; heat to 85 °C (record).
+3. Cool below 10 °C within 90 min (record).
+4. Blend with the blackcurrant purée; pass through a fine sieve; check 28–30 °Brix.
+5. Mature at 0–4 °C 2 h.
+6. Batch-freeze to −10 °C; harden at −18 °C at least 4 h.
+7. Label with date, batch and allergens (none).
+8. To serve: 80 g per portion, worked with the spatula and laid in a chilled cup or coupe, 3 fresh blackcurrants on top; serve from the display at −12 to −14 °C.
+st Hardened −18 °C 2 weeks (best within 1 week); display −12/−14 °C max 72 h.
+
+@@ 423f7fdf
+## SORBET
+1. Peel and core very ripe pears; blend at once with the lemon juice (prevents browning).
+2. Mix sugar, dextrose and stabiliser dry; whisk into the water; heat to 85 °C (record).
+3. Cool the syrup below 10 °C within 90 min (record).
+4. Blend with the pear purée; check 30 °Brix.
+5. Mature at 0–4 °C 1 h.
+6. Batch-freeze to −8 °C; harden at −18 °C at least 4 h.
+7. Label with date, batch and allergens (none).
+8. To serve: 80 g per portion in a chilled coupe, 2 thin pear slices beside; serve from the display at −12 to −14 °C.
+st Hardened −18 °C 2 weeks (best within 1 week); display −12/−14 °C max 72 h.
+
+@@ 06696fbf
+## DOUGH
+1. Warm the milk to 35 °C; dissolve the yeast; knead with flour, eggs, melted butter and salt to a soft, smooth dough.
+2. Rest covered 1 h; divide in 12; roll each paper-thin to the tray size (rishta sheets).
+## FILLING & SYRUP
+1. Chop the walnuts 3 mm; mix with 250 g sugar and the cardamom.
+2. Layer 12 sheets with the filling between (11 layers), brushing each sheet with butter.
+3. Cut into 20 diamonds; press a walnut half on each; brush with yolk mixed with the soaked saffron.
+4. Bake at 170 °C 50 min, basting with the remaining butter, until deep golden.
+5. Boil honey, remaining sugar and water 3 min; pour hot over the hot pakhlava; rest 12 h at room temperature.
+6. Label with name, date and allergens (gluten, egg, milk, nuts).
+7. To serve: 2 diamonds (120 g) on a plate: 1 walnut half on each, 5 g syrup; serve at room temperature with tea.
+st Airtight, cool and dry, 7 days.
+
+@@ b47ee514
+## DOUGH
+1. Knead flour, eggs, vodka and salt to a firm, smooth dough; rest 30 min covered.
+2. Roll 2 mm; cut into 5 mm × 4 cm sticks; toss in flour to separate.
+3. Heat the oil to 180 °C (probe); fry in small batches 1–2 min until pale golden.
+4. Drain on paper; cool completely.
+## HONEY SYRUP
+1. Boil honey, sugar and water to 115 °C (probe).
+2. Fold through the fried sticks quickly until evenly coated.
+3. Press into a ring on an oiled plate with wet hands; cool 1 h until set; cut 10 pieces.
+4. Label with name, date and allergens (gluten, egg); discard the frying oil when dark.
+5. To serve: 1 piece (125 g) on a plate: with tea; serve at room temperature.
+st Airtight at ≤ 20 °C 7 days.
+
+@@ 44ad493b
+## CHURCHKHELA
+1. Thread walnut halves on 10 strings with a needle, 40 g nuts per string; tie a loop at the top.
+2. Reduce 1,700 g of the grape juice by a third.
+3. Whisk the flour and sugar into the remaining 300 g cold juice until smooth.
+4. Stream into the simmering juice; cook 10 min, stirring, to a thick, glossy pelamushi (it coats a spoon thickly).
+5. Cool to 60 °C; dip each string, let drip; dry 15 min; repeat 3–4 times to a 5 mm coat.
+6. Hang in a dry, airy place 5–7 days until firm and no longer sticky.
+7. Wrap; label with name, date and allergens (gluten, nuts).
+8. To serve: 90 g churchkhela, cut on the bias into 2 cm slices: on a plate with tea or wine; serve at room temperature.
+st Airtight, cool and dry, 2 months.
+
+@@ 317cd522
+## GHAPAMA
+1. Wash the pumpkins; cut lids; scoop out the seeds and fibres.
+2. Par-boil the rice in salted water 7 min; drain.
+3. Chop apricots, prunes and walnuts 1 cm; mix with rice, raisins, honey, melted butter, cinnamon and salt.
+4. Fill the pumpkins loosely (rice swells); replace the lids; set on a tray with 1 cm water.
+5. Bake at 170 °C 1.5–2 h until the flesh is tender; core of filling ≥ 75 °C (record).
+6. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. Label with name, date and allergens (milk, nuts, sulphites from the dried fruit).
+8. To serve: 1 wedge (300 g) cut from the whole pumpkin at the table: on a warm plate, 5 g honey and 2 g cinnamon over; serve above 63 °C.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ eb2f457b
+## GOZINAKI
+1. Toast the walnuts at 160 °C 10 min; rub off loose skins; chop coarse.
+2. Wet a wooden board or line a tray with oiled paper.
+3. Boil honey with sugar to 120 °C (probe), stirring gently.
+4. Stir in the walnuts; cook 3 min over low heat until the honey darkens slightly.
+5. Spread 1 cm thick on the board; roll flat with a wet rolling pin.
+6. Cut into diamonds while warm; cool completely.
+7. Store airtight between paper; label with name, date and allergens (nuts).
+8. To serve: 3 diamonds (60 g): on a plate with tea or coffee; serve at room temperature.
+st Airtight, cool and dry, 3 weeks.
+
+@@ 4e9c78ac
+## DOUGH
+1. Melt the butter; cool to 30 °C; dissolve the yeast in the yoghurt.
+2. Mix flour, yoghurt, butter and salt to a soft dough; rest 1 h at 0–4 °C.
+## FILLING
+1. Rub flour, soft butter, sugar and vanilla seeds to a moist crumb.
+2. Roll the dough 3 mm to 30 × 60 cm; spread the crumb evenly.
+3. Roll up tightly from the long side; flatten slightly; cut 24 diagonal pieces.
+4. Brush with yolk; bake at 180 °C 25 min until golden and flaky; cool on racks.
+5. Label with name, date and allergens (gluten, egg, milk).
+6. To serve: 1 piece (50 g): on a plate with tea; serve at room temperature.
+st Airtight, room temperature, 5 days.
+
+@@ 5189b969
+## NISHOLDA
+1. Bring the pasteurised whites to 18–20 °C.
+2. Boil sugar and water to 118 °C (probe).
+3. Whisk the whites to stiff peaks.
+4. Pour the syrup in a thin stream down the side of the bowl, whisking at full speed.
+5. Whisk 10 min until glossy, thick and cool (below 25 °C).
+6. Add vanilla and lemon juice; whisk 5 min more.
+7. Decant into a clean tub; label with name, date and allergens (egg).
+8. To serve: 48 g nisholda in a small bowl: with flatbread, tea and halva; serve at room temperature.
+st 0–4 °C 72 h airtight.
+
+@@ 07f6de88
+## PELAMUSHI
+1. Toast the walnuts at 160 °C 8 min; chop coarse.
+2. Whisk flour and starch into 400 g of the cold juice until smooth.
+3. Bring the remaining juice to the boil with the sugar.
+4. Stream in the slurry, whisking; cook 8 min until thick and glossy (no floury taste).
+5. Pour into rinsed moulds or bowls; cover the surface.
+6. Cool below 10 °C within 90 min (record); set at 0–4 °C 4 h.
+7. Label with name, date and allergens (gluten, nuts).
+8. To serve: 150 g pelamushi turned out of the mould or in a bowl: 3 g walnuts on top; serve at 4–8 °C.
+st 0–4 °C 72 h covered.
+
+@@ 170b06a0
+## DOUGH
+1. Dissolve the yeast in the milk at 35 °C; knead with flour, eggs, sugar and salt 8 min; add the soft butter; knead 4 min.
+2. Rise covered 1 h at 26–28 °C; shape 20 balls of 55 g; prove 40 min on floured cloths.
+3. Heat the oil to 170 °C (probe); fry 2 min per side until golden; drain on paper; cool.
+## CUSTARD
+1. Whisk yolks, sugar and cornflour; boil the milk; pour over, whisking; return to the pan.
+2. Boil 1 min until thick; core ≥ 85 °C (record); add vanilla.
+3. Cool below 10 °C within 90 min with film on the surface (record); beat smooth.
+4. Pipe 35 g into each doughnut through the side; dust with icing sugar.
+5. Label with name, time and allergens (gluten, egg, milk); keep filled ponchiks at 0–4 °C.
+6. To serve: 2 ponchiks (100 g), filled: on a plate, 2 g icing sugar; serve the same day.
+st Same day; filled 0–4 °C 12 h.
+
+@@ 7eafabbe
+## DOUGH
+1. Warm the milk to 35 °C; dissolve the yeast.
+2. Mix flour, soft butter, sour cream, egg, salt and the yeast milk to a soft dough; rest 1 h at 0–4 °C.
+3. Roll 2 mm; cut 9 cm rounds.
+## FILLING
+1. Toast the walnuts at 160 °C 8 min; grind with the sugar and cardamom.
+2. Fill each round with 18 g; fold into a crescent; seal and crimp the edge.
+3. Pinch a herringbone pattern over the top with tweezers (maqqash).
+4. Bake at 180 °C 20 min until pale gold; cool on racks.
+5. Label with name, date and allergens (gluten, egg, milk, nuts).
+6. To serve: 2 shakarbura (90 g): on a plate with tea; serve at room temperature.
+st Airtight, cool and dry, 7 days.
+
+@@ 63e9c3e6
+## DAMPFNUDELN
+1. Dissolve the yeast in the milk at 35 °C; knead with flour, sugar, egg, butter, zest and salt 8 min to a soft dough.
+2. Prove covered 1 h until doubled; divide into 85 g pieces; ball tightly; prove 20 min.
+## STEAMING LIQUID
+1. Heat milk, butter, sugar and salt in a heavy pan with a tight lid.
+2. Set the buns in, 1 cm apart; cover; cook on low heat 25 min without lifting the lid, until the base caramelises (listen for crackling); core ≥ 92 °C.
+## VANILLA SAUCE
+1. Infuse the milk with the split vanilla pod; whisk yolks and sugar; temper; cook to 82 °C, stirring (record).
+2. Strain; hold at 60–63 °C max 2 h, or cool below 10 °C within 90 min.
+3. Label the sauce with name, date and allergens (gluten, egg, milk).
+4. To serve: 190 g per portion (90 g dampfnudeln, 30 g steaming liquid, 70 g vanilla sauce), on a warm plate, above 63 °C.
+st Serve fresh; sauce 0–4 °C 48 h.
+
+@@ 65de71cb
+## CREAM
+1. Whisk sugar, cornflour and yolks with 200 g of the milk; boil the rest with the split vanilla pod.
+2. Pour on, whisking; return to the pan; boil 1 min to a thick pudding; core ≥ 85 °C (record).
+3. Cover the surface with film; cool below 10 °C within 90 min (record); chill to 5 °C.
+4. Beat the cold pudding smooth; add the rum.
+5. Whip the cream to soft peaks; fold in with two thirds of the coarsely grated chocolate.
+6. Fill glasses; top with the remaining chocolate; chill 2 h at 0–4 °C.
+7. Label with name, date and allergens (egg, milk; soya if in the chocolate); contains alcohol.
+8. To serve: 150 g Herrencreme in a glass: 3 g grated dark chocolate; serve at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ a4eb384b
+## RICE
+1. Bring the milk, butter, salt, split vanilla pod and zest to the boil.
+2. Add the rice; simmer on very low heat 35–40 min, stirring often, until creamy; core ≥ 75 °C.
+3. Stir in the sugar at the end; remove the vanilla pod.
+4. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (record); let down with milk when serving cold.
+## COMPOTE
+1. Bring the cherries, syrup, sugar and cinnamon to the boil; thicken with the cornflour slaked in 30 g water; boil 1 min.
+2. Cool below 10 °C within 90 min (record); remove the cinnamon.
+## CINNAMON SUGAR
+1. Mix the sugar and cinnamon; keep airtight.
+2. Label rice and compote with name, date and allergens (milk).
+3. To serve: 230 g per portion (183 g rice, 52 g compote, 5.5 g cinnamon sugar).
+st Rice 0–4 °C 72 h. Compote 0–4 °C 5 days.
+
+@@ f6d82af4
+## NOODLES
+1. Bake the potatoes at 200 °C 50 min; peel and rice while hot; spread to steam dry; cool.
+2. Knead quickly with flour, semolina, yolks, melted butter and salt (do not overwork).
+3. Roll into 6 cm finger noodles with pointed ends.
+4. Poach in simmering salted water until they float, then 1 min more; core ≥ 75 °C.
+5. Drain; cool below 10 °C within 90 min if not finished at once (record).
+## POPPY BUTTER
+1. Foam the butter; toss the noodles 2 min until hot (≥ 75 °C) and lightly golden.
+2. Add the ground poppy seeds and half the icing sugar; toss; label stored noodles with allergens (gluten, egg, milk).
+3. To serve: 220 g per portion (130 g noodles, 92 g poppy butter) dusted with icing sugar, with plum compote.
+st Noodles poached 0–4 °C 48 h; finish to order.
+
+@@ 2c538f5a
+## BATTER
+1. Whisk flour, sugar and salt; whisk in eggs, then the milk gradually; add the melted butter.
+2. Strain; rest 30 min at 0–4 °C.
+3. Heat a 22 cm pan; butter lightly.
+4. Cook 55 g batter per crêpe, 40–60 s per side, until lightly spotted.
+5. Stack interleaved with paper; keep covered.
+## FILLING
+1. Loosen the jam with the rum.
+2. Spread 20 g on each crêpe; roll; warm in a 160 °C oven 3 min.
+3. Label crêpes with name, date and allergens (gluten, egg, milk).
+4. To serve: 2 Palatschinken (150 g), rolled with apricot jam: on a plate, 2 g icing sugar; serve warm.
+st Crêpes 0–4 °C 48 h, interleaved; fill at service.
+
+@@ 18dca5d7
+## PANCAKES
+1. Boil the potatoes in their skins; peel and rice; chill overnight at 0–4 °C.
+2. Drain the quark in a sieve 1 h.
+3. Mix potato, quark, eggs, flour, sugar, zest, soaked raisins and salt to a firm dough.
+4. Shape 30 patties of 50 g, 1.5 cm thick, with floured hands.
+5. Fry in foaming butter 3 min per side until golden; core ≥ 75 °C (record).
+## TO SERVE
+1. Mix cinnamon sugar; warm or chill the apple sauce as preferred.
+2. Label shaped patties with name, date and allergens (gluten, egg, milk).
+3. To serve: 3 Quarkkeulchen (200 g) on a warm plate: 5 g cinnamon sugar, 40 g apple sauce; serve at once.
+st Shaped 0–4 °C 24 h; fry to order.
+
+@@ 199e6921
+## PUDDING
+1. Slice the stale brioche 1.5 cm; soak in milk beaten with eggs, sugar and vanilla 10 min.
+2. Peel, core and slice the apples 5 mm; toss with raisins, rum and cinnamon.
+3. Butter a GN 1/1; layer brioche and apples in 3 layers; finish with brioche; dot with butter.
+4. Bake at 170 °C 40 min; core ≥ 75 °C (record).
+## MERINGUE
+1. Whisk the whites, adding the sugar gradually, to stiff glossy peaks.
+2. Spread over the hot pudding; bake at 200 °C 6 min until golden.
+3. Hot-hold ≥ 63 °C max 2 h; label any leftovers with name, date and allergens (gluten, egg, milk); contains alcohol.
+4. To serve: 215 g Scheiterhaufen on a warm plate: meringue top, 40 ml vanilla sauce; serve warm.
+st 0–4 °C 48 h; rewarm 160 °C 10 min to ≥ 75 °C.
+
+@@ 3241b6fc
+## DOUGH
+1. Dissolve the yeast in the milk at 35 °C; knead with flour, sugar, eggs, salt and zest 5 min; add the soft butter; knead 3 min more.
+2. Prove covered 1 h at 26 °C until doubled.
+3. Roll onto a buttered 40 × 60 cm tray; prove 20 min.
+## STREUSEL
+1. Rub flour, sugar, cold butter, vanilla sugar and cinnamon to coarse crumbs; chill 20 min.
+2. Brush the dough with water; scatter the streusel thickly and evenly.
+3. Bake at 180 °C 25–30 min until the crumbs are golden; cool in the tray.
+4. Cut 24 squares; label with name, date and allergens (gluten, egg, milk).
+5. To serve: 1 square (100 g): on a plate, with coffee; serve at room temperature.
+st Room temperature 48 h covered; −18 °C 1 month.
+
+@@ 3ccd3324
+## BATTER
+1. Cream the soft butter and sugar 4 min until pale.
+2. Beat in the eggs one at a time.
+3. Fold in the flour with baking powder and salt, then the milk and zest.
+## APPLES
+1. Peel, quarter and core the apples; score the round side finely; toss in lemon juice.
+2. Spread the batter in a lined 26 cm tin; press the quarters in, scored side up.
+3. Bake at 175 °C 50 min until a skewer comes out clean.
+4. Brush with hot sieved apricot jam; cool; dust the edges with icing sugar.
+5. Label with name, date and allergens (gluten, egg, milk).
+6. To serve: 1 slice (110 g): on a dessert plate, 2 g icing sugar, 20 g whipped cream; serve at room temperature.
+st Covered 0–4 °C 72 h; serve at room temperature.
+
+@@ 2b5a1263
+## PLUMS
+1. Halve and stone the plums.
+2. Caramelise the sugar lightly in a wide pan to pale amber.
+3. Add the water (careful, it spits), cinnamon, cloves and zest; stir until the caramel dissolves.
+4. Add the plums; cook covered on low heat 15–20 min, stirring rarely, until soft but holding shape; core ≥ 75 °C.
+5. Stir in the rum; remove the cinnamon and cloves.
+6. Hot-fill into sterilised jars and invert, or cool below 10 °C within 90 min (record).
+7. Label with name, date and allergens (none); contains alcohol.
+8. To serve: 80 g Zwetschgenröster in a small bowl, beside Kaiserschmarrn or Knödel; serve warm or cold.
+st Hot-filled jars: 3 months; opened 0–4 °C 10 days.
