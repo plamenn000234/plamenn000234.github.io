@@ -1,0 +1,327 @@
+#! Method rewrite batch 18a · 04.12.2026 · Last drinks (super juice, shrubs, teas and infusions, zero-proof signature serves) and the first Balkan breakfast cards.
+
+@@ a2fc9245
+## SUPER JUICE
+1. Wash the limes; peel thinly (about 10 limes); weigh 100 g peel.
+2. Cover the peel with the citric and malic acid; rest 1 h to draw out the oils.
+3. Add the water; blend 30 s on high.
+4. Strain fine; add the squeezed lime juice; bottle in sterilised bottles.
+5. Label with name, date and use-by; no declared allergens. Best aroma within 48 h.
+6. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+7. To serve: 20 g per drink in place of fresh lime juice.
+st 0–4 °C 72 h.
+
+@@ 33578513
+## SHRUB
+1. Wash and grate the pears; mix with the sugar and thyme; cover; 24 h at 0–4 °C.
+2. Strain through muslin, pressing.
+3. Add the vinegar; bottle in sterilised bottles; rest 3 days at 0–4 °C.
+4. Label with name, date, use-by and allergens (sulphites).
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 30 g per drink topped with 150 g tonic or soda over ice.
+st 0–4 °C 3 months.
+
+@@ fd5e8fb0
+## SHRUB
+1. Peel, core and dice the pineapple 1 cm; wear gloves and split the chillies.
+2. Simmer with the sugar and chilli 10 min.
+3. Add the vinegar; bring back to the boil; strain; hot-fill into sterilised bottles; cool.
+4. Label with name, date and use-by; no declared allergens.
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 30 g with 170 g soda or ginger beer over ice.
+st 0–4 °C 6 weeks.
+
+@@ 857f585f
+## SHRUB
+1. Wash, halve and stone the plums.
+2. Simmer with the sugar and star anise 12 min until collapsed.
+3. Add the vinegar; boil 1 min; cool; strain without pressing (keeps it clear).
+4. Bottle in sterilised bottles; label with name, date and use-by; no declared allergens.
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 30 g with 170 g soda over ice.
+st 0–4 °C 6 weeks.
+
+@@ 57e118e2
+## SHRUB
+1. Crush the raspberries with the sugar and cracked pepper; cover; 24 h at 0–4 °C.
+2. Strain, pressing the fruit; dissolve any remaining sugar.
+3. Add the vinegar; bottle in sterilised bottles; rest 3 days at 0–4 °C before use.
+4. Label with name, date and use-by; no declared allergens.
+5. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+6. To serve: 30 g per drink topped with 150 g soda over ice.
+st 0–4 °C 3 months.
+
+@@ d4e853f1
+## SHRUB
+1. Cut the rhubarb 1 cm; grate the ginger; toss with the sugar; macerate covered at 0–4 °C 24 h.
+2. Add the vinegar; stir; 24 h more; strain through muslin.
+3. Bottle in sterilised bottles; label with name, date and use-by; no declared allergens.
+4. Sterilise the bottles and funnels before filling (boiling water or dishwasher at ≥ 82 °C); fill with clean, dry tools.
+5. To serve: 30 g topped with 170 g soda or tonic over ice.
+st 0–4 °C 4 weeks.
+
+@@ 9aa8c61c
+## INFUSION
+1. Heat the water to 95 °C.
+2. Pour over the chamomile and lemon peel; steep covered 5 min (longer turns bitter); strain.
+3. Stir in the honey; no declared allergens; honey not for infants under 12 months.
+4. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+5. Check each cup for chips and smears before serving; discard chipped cups.
+6. Taste before service; correct the strength or sweetness in small steps.
+7. To serve: 250 g in a warm cup.
+st Make to order.
+
+@@ 8561c11d
+## INFUSION
+1. Infuse the hibiscus and rosehips in 95 °C water 6 min; strain through muslin; sweeten.
+2. Serve hot, or chill to ≤ 5 °C within 60 min for iced service.
+3. Label any chilled batch with date and use-by; no declared allergens.
+4. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+5. Check each cup for chips and smears before serving; discard chipped cups.
+6. To serve: 250 g hot in a cup or iced in a glass.
+st 0–4 °C 72 h.
+
+@@ 4d5aa2c1
+## HOJICHA LATTE
+1. Steep the hojicha at 90 °C 3 min (double strength); strain.
+2. Steam the milk to 65 °C with fine microfoam.
+3. Per cup: 50 g tea and 8 g honey stirred; add 200 g milk.
+4. Allergens (milk); low caffeine.
+5. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. Taste before service; correct the strength or sweetness in small steps.
+8. To serve: 250 g in a warm cup with microfoam, at 60–65 °C.
+st Hold no longer than 30 min, then discard.
+
+@@ 82c68bde
+## PRESERVE & SERVE
+1. Wash the lemons; slice paper-thin; remove the seeds.
+2. Layer with the sugar, honey and yuzu in a sterilised jar; 24 h at 0–4 °C.
+3. Label with date and use-by; no declared allergens; honey not for infants under 12 months.
+4. Per cup: 30 g preserve (slices and syrup) in a glass mug; top with 220 g water at 80 °C; stir.
+5. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+6. To serve: 250 g in a warm glass mug with 1 lemon wheel and a spoon, at 70 °C.
+st Preserve 0–4 °C 2 weeks; serve hot to order.
+
+@@ 4575a09e
+## KAHWA
+1. Simmer the water with the crushed cardamom, cinnamon and saffron 5 min.
+2. Off the heat, add the green tea; steep 2 min; strain.
+3. Sweeten with the honey.
+4. Allergens (nuts).
+5. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. Taste before service; correct the strength or sweetness in small steps.
+8. To serve: 200 g in a warm glass with 2 g slivered almonds and saffron strands, at 75 °C.
+st Hold no longer than 30 min, then discard.
+
+@@ 7f70d797
+## TISANE
+1. Bruise and slice the lemongrass; slice the ginger.
+2. Simmer in the water 10 min; add the lime leaves off the heat for 5 min; strain.
+3. Sweeten lightly with the honey (offer unsweetened on request); no declared allergens.
+4. Cool any batch to below 10 °C within 90 min; reheat to order.
+5. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. To serve: 250 g in a glass cup.
+st 0–4 °C 48 h; reheat to order.
+
+@@ 851061b5
+## LONDON FOG
+1. Steep the tea in the water at 95 °C 4 min; strain hard.
+2. Steam the milk to 65 °C with light foam.
+3. Per cup: 15 g vanilla syrup, 100 g tea, 150 g milk; spoon the foam on top.
+4. Allergens (milk).
+5. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. Taste before service; correct the strength or sweetness in small steps.
+8. To serve: 250 g in a warm cup with vanilla foam, at 60–65 °C.
+st Hold no longer than 30 min, then discard.
+
+@@ 2db766aa
+## TEA
+1. Rinse the tea with 100 g boiling water 10 s; discard the water.
+2. Add the mint, sugar and 90 °C water; steep 4 min.
+3. Pour a glass and return it to the pot 3 times to mix.
+4. No declared allergens.
+5. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. Taste before service; correct the strength or sweetness in small steps.
+8. To serve: 200 g poured from height into glasses.
+st Make to order.
+
+@@ 93ed83fb
+## TISANE
+1. Bring the water to 95 °C (not a rolling boil).
+2. Steep the herbs and linden 6 min covered.
+3. Strain; honey on the side with a lemon slice; no declared allergens.
+4. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+5. Check each cup for chips and smears before serving; discard chipped cups.
+6. Taste before service; correct the strength or sweetness in small steps.
+7. To serve: 250 g in a glass teapot or mug, at 75–80 °C.
+st Hold no longer than 30 min, then discard.
+
+@@ ad94c0d4
+## ROOIBOS CHAI
+1. Simmer the water, sliced ginger and crushed spices 8 min.
+2. Add the rooibos; simmer 3 min (rooibos does not over-extract).
+3. Add the milk and honey; heat to 70 °C; strain; froth before serving.
+4. Allergens (milk); caffeine-free.
+5. Pre-heat the cups or mugs with hot water before pouring; empty and dry them.
+6. Check each cup for chips and smears before serving; discard chipped cups.
+7. To serve: 250 g in a warm mug, 0.3 g cinnamon on the foam, at 65 °C.
+st Hold no longer than 30 min, then discard.
+
+@@ 7d7ea99e
+## BATCH
+1. Bruise the sage into the syrup; infuse 30 min; strain.
+2. Mix the apple juice, verjus and sage syrup; chill at 0–4 °C.
+3. Label with name, date and use-by; no declared allergens (verjus may contain sulphites).
+4. Per glass: 110 g batch over cubes; top with 50 g soda.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 250 g in a chilled highball with 1 sage leaf and 1 apple fan; serve at once.
+st Batch 0–4 °C 48 h; build to order.
+
+@@ 887387a8
+## SERVE
+1. Fill a chilled highball with cubes; pour 150 g cold tonic.
+2. Pull a double ristretto (40 g) straight on top, slowly, to layer.
+3. Express the orange peel; serve unstirred; no declared allergens.
+4. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+5. Check each glass for chips and smears before serving; discard chipped glassware.
+6. To serve: 200 g in the highball, ristretto floated on top, with 1 orange twist; serve at once.
+st Build to order.
+
+@@ 97b52956
+## HIBISCUS CONCENTRATE
+1. Boil the water; steep the hibiscus and crushed pink pepper 8 min; strain.
+2. Dissolve the sugar; cool; label with date.
+## SOUR
+3. Dry-shake the concentrate, lime and aquafaba 10 s.
+4. Shake hard with ice; double strain into a chilled coupe.
+5. No declared allergens; pink peppercorn is related to cashew: warn nut-allergic guests.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 140 g in the chilled coupe, foam on top, 0.2 g crushed pink peppercorn; serve at once.
+st Batch components 0–4 °C 48 h; build to order.
+
+@@ 3a3820e8
+## BATCH
+1. Brew the tea strong (10 g per 400 g water, 95 °C, 4 min); strain; cool (adds tannin).
+2. Combine with the aperitivo syrup and grape juice; chill at 0–4 °C; label with date.
+3. Per glass: 120 g over one large cube; stir 10 s.
+4. No declared allergens; light caffeine.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 120 g in a chilled rocks glass with 1 orange twist; serve at once.
+st Batch 0–4 °C 48 h; build to order.
+
+@@ f50913a3
+## BATCH
+1. Pre-batch the grapefruit, super juice, agave and salt; chill at 0–4 °C; label with date.
+2. Per glass: half-rim with smoked salt; 90 g batch over cubes; top with 100 g soda.
+3. Torch a rosemary sprig 2 s; place it in the glass.
+4. No declared allergens.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 250 g in the salt-rimmed highball with 1 grapefruit wedge; serve at once.
+st Batch 0–4 °C 48 h; build to order.
+
+@@ 5d628e4a
+## SERVE
+1. Fill a chilled wine glass with cubes; add 30 g shrub.
+2. Top with 70 g tonic and 50 g soda; lift once with a spoon.
+3. Garnish with a thyme sprig and a thin pear slice.
+4. No declared allergens (shrub vinegar contains sulphites: check the shrub label).
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 200 g in the wine glass; serve at once.
+st Build to order.
+
+@@ 18b93af8
+## SPARKLING TEA
+1. Cold-brew the tea 12 h at 0–4 °C; strain fine.
+2. Add the verjus and syrup; chill to 2 °C.
+3. Carbonate in a soda siphon (2 chargers per litre) or keg.
+4. No declared allergens (verjus may contain sulphites); light caffeine.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 120 g in a chilled flute, at 4–6 °C.
+st 0–4 °C 24 h before carbonating.
+
+@@ 8a634e3a
+## BATCH
+1. Whisk the tamarind, lime and syrup until smooth; strain; chill; label with date.
+2. Per mug: 45 g base over cubes; top with 130 g ginger beer; stir.
+3. Garnish with a mint sprig and a lime wheel.
+4. No declared allergens.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass for chips and smears before serving; discard chipped glassware.
+7. To serve: 250 g in a chilled copper mug; serve at once.
+st Batch 0–4 °C 48 h; build to order.
+
+@@ 849421fd
+## CICVARA
+1. Dice the young cheese 1 cm.
+2. Melt the kajmak and cheese in a heavy pot on low heat, stirring.
+3. Add the milk and water; bring to a simmer.
+4. Rain in the cornmeal, whisking; cook on low heat 20–25 min, stirring constantly, until the fat separates and the mass is stretchy; season.
+5. Hold at ≥ 63 °C for max 1 h (it tightens as it cools). Allergens (milk).
+## SERVICE
+6. Warm the bowls.
+7. To serve: 220 g per portion in a warm bowl, kajmak melting on top, yoghurt or sour milk alongside; serve at once.
+st Serve at once; hold ≥ 63 °C max 1 h.
+
+@@ 37e455c6
+## KACHAMAK
+1. Bring the salted water to the boil; rain in the cornmeal while whisking.
+2. Cook on low heat 30 min, stirring with a wooden paddle, until it pulls away from the sides.
+3. Beat in the butter; hold at ≥ 63 °C for max 60 min (sets firm).
+## TOPPING
+4. Dice the fatback 5 mm; render slowly 20–25 min until golden cracklings; strain; keep the fat hot.
+5. Crumble the sirene. Allergens (milk).
+6. To serve: 250 g kachamak with a well in the centre, 15 g hot pork fat with paprika, 50 g sirene and the cracklings.
+st Cracklings 0–4 °C 7 days. Leftover set kachamak: slice and fry.
+
+@@ 030861f4
+## BATTER
+1. Whisk the eggs, milk and sugar; whisk in the flour and salt until smooth.
+2. Add the sparkling water and oil; rest 1 h at 0–4 °C.
+3. Cook on a large hot pan or griddle at 220 °C, very thin, 40 s per side.
+4. Stack under a cloth; label any batter with time and allergens (gluten, eggs, milk, nuts in the service).
+## SERVICE
+5. Toast and chop the walnuts.
+6. To serve: 3 katmi (200 g) per portion folded on a warm plate with 30 g honey and 15 g walnuts on top; serve at once.
+st Batter 0–4 °C 24 h. Cooked katmi 0–4 °C 48 h; reheat on the griddle.
+
+@@ 32df0e6f
+## DOUGH
+1. Mix the yoghurt with the soda; add the eggs, water and salt, then the flour, to a soft dough; rest 20 min.
+2. Divide into 24; stretch thin by hand to 18 cm rounds.
+## SERVICE
+3. Fry in 1 cm oil at 175 °C 1 min per side until puffed and golden; drain on paper.
+4. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 120 g per portion, warm, with honey or crumbled sirene.
+st Best fresh. Dough 0–4 °C 12 h.
+
+@@ afcf4829
+## POPARA
+1. Cut the bread into 2 cm cubes; dry 10 min at 150 °C if fresh.
+2. Heat the milk to 85 °C with the butter and salt.
+3. Hold the milk at ≥ 63 °C in a bain-marie for max 2 h.
+4. Allergens (gluten, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 80 g bread in a warm bowl, 180 g hot milk and 40 g crumbled sirene on top (300 g); serve at once.
+st Milk ≥ 63 °C max 2 h. Sweet version: sirene replaced with 20 g honey.
+
+@@ 091b00e6
+## MINCE
+1. Grate the onion; mix the mince with the onion, egg, spices, salt and chopped parsley; chill at 0–4 °C 30 min.
+## TOASTS
+2. Spread 40 g mince evenly to the edges of each slice (it shrinks).
+3. Bake on a tray at 200 °C 10 min until the mince is cooked through; core ≥ 75 °C (record).
+4. Top with 15 g kashkaval; bake 3 min more until melted.
+5. Allergens (gluten, eggs, milk).
+6. To serve: 2 toasts (220 g) per portion on a warm plate with pickles or tomato; serve at once.
+st Raw spread toasts 0–4 °C 12 h. Bake to order.
+
