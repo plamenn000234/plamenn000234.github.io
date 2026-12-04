@@ -1,0 +1,320 @@
+#! Method rewrite batch 18e · 04.12.2026 · Breakfast: butters, granola and muesli, curds and marmalade, British and Irish fry-ups, brunch eggs, savoury brunch plates, sweet brunch, oladyi and apricot jam.
+
+@@ fb38f747
+## HONEY BUTTER
+1. Bring the butter to 18 °C; beat in a stand mixer 5 min until pale and doubled.
+2. Stream in the honey; add the fleur de sel; beat 1 min more.
+3. Pipe 20 g rosettes onto lined trays; chill at 0–4 °C; store layered.
+4. Label with name, date, use-by and allergens (milk).
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. Check the batch for texture, colour and taste before service.
+7. To serve: 20 g rosette per portion at 14–16 °C for spreading.
+st 0–4 °C 2 weeks; −18 °C 3 months.
+
+@@ 1c55bb87
+## BARS
+1. Toast the oats, almonds and seeds at 160 °C 10 min.
+2. Blend the dates to a paste; boil the honey, butter and sugar 1 min; stir in the date paste.
+3. Mix everything with the cranberries, cinnamon and salt; press very firmly into a lined GN tray (1.5 cm).
+4. Bake at 160 °C 15 min; cool completely; chill 2 h; cut 30 bars.
+5. Wrap individually; label with date and allergens (gluten, milk, nuts).
+6. To serve: 1 bar (45 g) per portion.
+st Airtight, cool and dry, 4 weeks.
+
+@@ c85eeac1
+## GRANOLA
+1. Warm the maple, oil, sugar, vanilla and salt; pour over the oats, pecans, coconut and linseed; mix.
+2. Fold in the lightly whisked egg white (makes clusters).
+3. Press flat on 2 lined trays; bake at 150 °C 30–35 min, rotating once; do not stir.
+4. Cool completely on the tray; break into clusters.
+5. Store airtight; label with date and allergens (gluten, eggs, nuts).
+6. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+7. To serve: 40 g per portion with yoghurt or milk.
+st Airtight, cool and dry, 4 weeks.
+
+@@ a5b37366
+## GRANOLA
+1. Clean bowls, trays and scoops before use; no nuts in the area.
+2. Melt the honey and coconut oil; mix through the oats, seeds, coconut, cinnamon and salt.
+3. Bake at 150 °C 25–30 min, stirring every 10 min, until golden.
+4. Cool; store in a separate labelled container with its own scoop.
+5. Label with date and allergens (gluten, sesame); nut-free recipe.
+6. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+7. To serve: 40 g per portion with yoghurt or milk.
+st Airtight, cool and dry, 4 weeks.
+
+@@ c17c85cd
+## MUESLI
+1. Toast the oats, spelt and hazelnuts at 160 °C 12 min; cool.
+2. Dice the apricots 5 mm.
+3. Mix with the raisins and seeds.
+4. Store airtight; label with date and allergens (gluten, nuts, sulphites).
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. Check the batch for texture, colour and taste before service.
+7. Record the time on the label; discard anything past its limit.
+8. To serve: 50 g per portion with cold milk, yoghurt or grated apple.
+st Airtight, cool and dry, 4 weeks.
+
+@@ b1e582f1
+## CURD
+1. Reduce the blood orange juice by half to concentrate colour and flavour; cool slightly.
+2. Whisk the eggs, sugar, zest, lemon and reduced juice; cook to 82–84 °C, stirring (record).
+3. Strain; cool to 60 °C; blend in the cold butter; jar in sterilised jars.
+4. Chill 4 h; label with name, date, use-by and allergens (eggs, milk).
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. To serve: 20 g per portion; on the buffet max 4 h at room temperature, then discard.
+st 0–4 °C 3 weeks unopened, 1 week opened.
+
+@@ 043a4f26
+## MARMALADE
+1. Halve the limes; juice; slice the peels into fine shreds; tie the pips in muslin.
+2. Simmer the peel, juice, water, grated ginger and muslin 1 h 15 min.
+3. Remove the bag; add the sugar; boil to 104–104.5 °C (65 °Bx). Test on a frozen plate: it should wrinkle.
+4. Rest 5 min; fill hot (≥ 85 °C) into sterilised jars; lid; invert 5 min.
+5. Label with name, date and use-by; no declared allergens.
+6. To serve: 20 g per portion, decanted into portion pots daily.
+st Unopened, cool and dark 12 months. Opened 0–4 °C 4 weeks.
+
+@@ 9b66f760
+## CURD
+1. Whisk the eggs and sugar; add the purée and lemon.
+2. Cook over a bain-marie or low heat, stirring, to 82–84 °C (coats a spoon, first bubbles) (record).
+3. Strain; cool to 60 °C; blend in the diced cold butter with a stick blender until glossy.
+4. Jar; film to the surface; chill 4 h to set; label with date and allergens (eggs, milk).
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. To serve: 20 g per portion; on the buffet max 4 h at room temperature, then discard.
+st 0–4 °C 3 weeks unopened, 1 week opened.
+
+@@ ee0cef73
+## BOXTY
+1. Grate the raw potato; squeeze dry in a cloth.
+2. Mix with the mash, flour, soda, salt and enough buttermilk for a dropping batter.
+3. Fry ladlefuls in butter 4 min per side until crisp and cooked through; core ≥ 75 °C.
+## SERVE
+4. Grill the bacon 3–4 min until cooked; chop the chives.
+5. Allergens (gluten, milk).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 220 g per portion with grilled bacon, sour cream and chives.
+st Batter 0–4 °C 12 h.
+
+@@ 6717b966
+## LAVER CAKES
+1. Mix the laverbread and oatmeal; season; shape 20 small cakes; coat in more oatmeal.
+## PLATE
+2. Fry the bacon; keep warm at ≥ 63 °C.
+3. Fry the laver cakes in the bacon fat 2 min per side.
+4. Warm the cockles in butter 2 min with pepper and lemon; core ≥ 75 °C (record).
+5. Allergens (gluten, milk, molluscs).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 250 g plate: 2 laver cakes, 60 g cockles, 2 rashers bacon; serve at once.
+st Laver cakes raw 0–4 °C 24 h; cockles 0–4 °C 48 h.
+
+@@ d27325c6
+## MEATS
+1. Bake the sausages at 190 °C 20 min; core ≥ 75 °C (record); grill the bacon 4 min.
+2. Fry 40 g pudding slices 2 min each side; core ≥ 75 °C.
+## VEG, BEANS & EGGS
+3. Heat the beans to ≥ 75 °C; sauté the mushrooms in butter; halve and grill the tomatoes.
+4. Fry the eggs to order; toast. Hold components at ≥ 63 °C max 2 h. Allergens (gluten, eggs, soy, milk, sulphites).
+5. To serve: 520 g per portion (170 g meats, 350 g veg, beans and eggs) on a warm plate.
+st Cooked components 0–4 °C 48 h; reheat to core 75 °C.
+
+@@ d6dc7f89
+## MEATS & PUDDINGS
+1. Bake the sausages at 190 °C 20 min; core ≥ 75 °C (record); grill the back rashers 4 min; fry the pudding slices 2 min each side.
+## SODA FARLS & SIDES
+2. Mix the flour, soda, salt and buttermilk to a soft dough; pat 1.5 cm; cut farls; cook dry on the griddle 6 min each side.
+3. Fry the eggs; grill the tomatoes; sauté the mushrooms; split the farls and fry in the fat.
+4. Hold components at ≥ 63 °C max 2 h. Allergens (gluten, eggs, milk, sulphites).
+5. To serve: 500 g per portion (185 g meats and puddings, 280 g farls and sides) on a warm plate.
+st Cooked components 0–4 °C 48 h; reheat to core 75 °C.
+
+@@ 7049aabe
+## CHILLI CHEESE
+1. Grate the cheese; mix with the chopped chilli, onion and coriander; keep at 0–4 °C.
+## TOAST & EGG
+2. Butter and toast thick slices; spread the mustard; pile 75 g cheese mix; grill until bubbling.
+3. Fry the eggs to order with crisp edges (core 70 °C unless served runny on request).
+4. Allergens (gluten, eggs, milk, mustard).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 toast (80 g bread, 75 g cheese mix) with a fried egg on top and 10 g ketchup on the side.
+st Cheese mix 0–4 °C 48 h.
+
+@@ 343985ed
+## GREENS
+1. Sweat the leek and garlic; add the cumin; wilt the chard stems, then the leaves and spinach.
+2. Add the cream; reduce; season with lemon.
+## FINISH
+3. Make wells; crack 2 eggs into each portion; cover; cook 6 min to soft yolks (core 70 °C unless soft on request).
+4. Zhoug: blitz the herbs, chilli, oil and salt. Crumble the feta; warm the pita. Allergens (gluten, eggs, milk).
+5. To serve: 330 g per portion in the pan on a board, 30 g feta and zhoug on top, bread beside; warn the pan is hot.
+st Greens 0–4 °C 48 h; eggs cooked to order.
+
+@@ 7994025c
+## SALSA & BEANS
+1. Char the tomatoes and onion; blend with a touch of habanero; fry in the oil 10 min.
+2. Fry and mash the beans in lard to a thick paste; ≥ 75 °C.
+## ASSEMBLY
+3. Fry the tortillas crisp; spread with beans; top with fried eggs (core 70 °C unless soft on request).
+4. Fry the plantain slices; warm the ham and peas. Allergens (eggs, milk).
+5. To serve: 360 g per portion with salsa spooned over, diced ham and peas, fried plantain and crumbled cheese alongside.
+st Salsa and beans 0–4 °C 48 h; eggs to order.
+
+@@ 9ec7e78b
+## REVUELTO
+1. Sauté the mushrooms hard; add the garlic, spring onion and prawns 90 s; prawns core ≥ 63 °C.
+2. Lower the heat; add the beaten eggs; fold slowly to soft, glossy curds (core 70 °C unless soft on request); add parsley.
+3. Toast the sourdough.
+4. Cook to order. Allergens (gluten, crustaceans, eggs).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 180 g revuelto on a warm plate with 50 g toasted sourdough.
+st Prepped components 0–4 °C 48 h.
+
+@@ 5b11d665
+## EGG SHEET
+1. Whisk; pour on a lined 30 × 40 cm tray; bake at 180 °C 10 min until just set; cover with film; cool.
+## FILLING
+2. Beat the cheese with the crème fraîche, zest, chopped capers and herbs; spread; lay the salmon and spinach.
+3. Roll tight from the long side; wrap; chill 3 h at 0–4 °C; trim; slice 2 cm.
+4. Label with date and allergens (gluten, eggs, fish, milk).
+5. To serve: 150 g per portion: 3 slices on a chilled plate with 10 g dressed leaves and lemon, at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ e0ab9deb
+## UITSMIJTER
+1. Butter two slices per plate; layer the ham and cheese.
+2. Fry 3 eggs together in butter, sunny side up (core 70 °C unless soft on request); slide over; season.
+3. Slice the gherkins and tomatoes.
+4. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 330 g per portion on a warm plate, pickles and tomato beside; serve at once.
+st Components 0–4 °C 48 h; eggs to order.
+
+@@ 9ac87a55
+## PIZZA
+1. Stretch 250 g bases; spread the crème fraîche; add mozzarella, raw lardons, wafer-thin potato and rosemary.
+2. Bake at 280 °C 5 min; crack 2 eggs on each; bake 3–4 min more until the whites are fully set.
+3. Finish with Parmesan, chives and pepper; cut.
+4. Bake to order. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: half a pizza (≈ 300 g) with one egg on a warm board.
+st Bases and toppings 0–4 °C 48 h.
+
+@@ 04174a53
+## KIDNEYS
+1. Halve and core the kidneys; dust in the flour, cayenne and mustard powder.
+2. Sear very hot in butter 1 min per side; remove; sweat the shallot; deglaze with the vinegar, Worcestershire and stock; reduce.
+3. Add the cream; return the kidneys 30 s; core ≥ 63 °C (fully cooked for vulnerable guests).
+## TOAST
+4. Toast and butter the bread. Allergens (gluten, fish, milk, celery, mustard, sulphites).
+5. To serve: 180 g per portion (130 g kidneys, 54 g toast) on hot buttered toast, with parsley.
+st Kidneys raw 0–4 °C 24 h; cook to order.
+
+@@ 9113669f
+## KIPPERS
+1. Beat the butter with the zest, juice, parsley and pepper; roll and chill.
+2. Grill the kippers skin side 2 min, flesh side 2 min; core ≥ 63 °C.
+3. Top with a butter coin; add lemon wedges and buttered brown bread.
+4. Allergens (gluten, fish, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 250 g per portion: kipper on a warm plate, 15 g lemon-parsley butter melting on top, 1 slice brown toast; serve at once.
+st Kippers 0–4 °C; grill to order.
+
+@@ 37f8f174
+## MIGAS
+1. Fry the tortilla strips crisp; brown the chorizo (core ≥ 75 °C); add the onion, chilli and tomato.
+2. Add the beaten eggs and strips; scramble soft; fold in the cheese.
+3. Scramble to order; hold max 30 min at ≥ 63 °C.
+## SERVE
+4. Warm the tortillas; slice the avocado; blend the tomatillos into salsa verde. Allergens (eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 3 tacos (90 g migas each) with 40 g avocado, salsa verde and coriander.
+st Components 0–4 °C 48 h.
+
+@@ 8e5f48aa
+## SYRUP
+1. Boil the sugar and water; infuse the zest; cool; add the orange blossom.
+## FRANGIPANE & BAKE
+2. Cream the butter and sugar; add the eggs, ground almonds and flour.
+3. Slice the brioche 2.5 cm; soak briefly in syrup; spread 35 g frangipane; scatter flaked almonds.
+4. Bake at 180 °C 15–18 min until golden; dust with icing sugar.
+5. Allergens (gluten, eggs, milk, nuts).
+6. To serve: 1 bostock (120 g), warm, with 30 g crème fraîche, within 2 h of baking.
+st Airtight 24 h.
+
+@@ 453beb1d
+## CARAMEL BASE
+1. Melt the butter, sugar and maple; pour into the GN.
+## TOAST
+2. Slice the brioche 3 cm; layer over the caramel; pour over the vanilla-orange custard; press; chill overnight at 0–4 °C.
+3. Bake covered at 175 °C 35 min, uncovered 10 min; core ≥ 75 °C.
+4. Invert; brûlée the top with sugar and a torch. Allergens (gluten, eggs, milk).
+5. To serve: 180 g caramel side up on a warm plate with 30 g berries and 15 g crème fraîche; serve at once.
+st Assembled 0–4 °C 24 h; bake to order.
+
+@@ c6fbb959
+## BATTER
+1. Whisk the yolks, milk and vanilla; sift in the flour and baking powder.
+2. Whip the whites with the lemon, adding the sugar gradually, to firm glossy peaks; fold in 3 stages.
+## COOK & SERVE
+3. Pipe into oiled 9 cm rings, 4 cm high, on a 150 °C griddle; add 15 g water; cover 6 min; flip; cover 5 min.
+4. Whip the cream with the icing sugar. Allergens (gluten, eggs, milk).
+5. To serve: 160 g per portion with chantilly, berries and maple; serve immediately.
+st Cook to order; batter is not held.
+
+@@ 5675a6c8
+## BATTER
+1. Whisk to a thin batter; rest 30 min; keep at 0–4 °C.
+## FILLING
+2. Lay the bacon and thin apple slices in a buttered pan; pour 170 g batter over.
+3. Cook until set; flip; brown; bacon cooked through.
+4. Cook to order. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 1 pancake on a warm plate, dusted with 4 g icing sugar, with 20 g syrup in a jug.
+st Batter 0–4 °C 24 h.
+
+@@ be2886a7
+## POPOVERS
+1. Blend to a smooth batter; rest 1 h at room temperature.
+2. Heat a buttered popover tin in the oven at 230 °C; fill halfway.
+3. Bake 20 min at 230 °C, then 15 min at 180 °C without opening the door; pierce to release steam.
+## STRAWBERRY BUTTER
+4. Beat the butter; add the mashed strawberries and icing sugar; pipe. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 popover (90 g) straight from the oven with 20 g strawberry butter; serve at once.
+st Bake to order; butter 0–4 °C 5 days.
+
+@@ 1c0c1463
+## PANNA COTTA
+1. Soak the gelatine in cold water 5 min.
+2. Warm the cream, sugar and vanilla; dissolve the squeezed gelatine; whisk into the yoghurt; pour into glasses; set 4 h at 0–4 °C.
+## RHUBARB & CRUNCH
+3. Cut the rhubarb 4 cm; bake with the sugar and orange juice covered at 160 °C 12 min until just tender; cool in the syrup.
+4. Top the glasses with rhubarb and syrup; add granola at service. Allergens (gluten, milk, nuts).
+5. To serve: 200 g per portion (98 g panna cotta, 100 g rhubarb and crunch), chilled.
+st Covered 0–4 °C 72 h.
+
+@@ e6f635a7
+## PANCAKES
+1. Warm the kefir to 35 °C; whisk with the eggs, sugar and salt.
+2. Beat in the flour to a thick batter; add the soda last; rest 10 min until bubbly (do not stir again).
+3. Spoon 45 g rounds into a lightly oiled pan; fry over medium heat 2 min per side until risen and cooked through.
+## TO SERVE
+4. Hold covered at ≥ 63 °C for max 30 min. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: hot, with 25 g sour cream and 20 g jam.
+st Cook to order.
+
+@@ c2a8fd5f
+## JAM · 1500 G
+1. Halve and stone the apricots; macerate with 800 g sugar, the lemon and vanilla 12 h at 0–4 °C.
+2. Bring to the boil; cook rapidly 10 min.
+3. Add the pectin mixed with 100 g sugar; boil 2 min to 104 °C (cold-plate test).
+4. Fill sterilised jars at ≥ 85 °C; close; invert 5 min.
+5. Label with name, date and use-by; no declared allergens.
+6. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+7. To serve: 30 g per portion.
+st Sealed jars: dry store 12 months; opened 0–4 °C 3 weeks.
+

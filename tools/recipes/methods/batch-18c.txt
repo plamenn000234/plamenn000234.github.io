@@ -1,0 +1,314 @@
+#! Method rewrite batch 18c · 04.12.2026 · Breakfast: fruit and compotes, hot buffet (sausages, puddings, potatoes, fish, mushrooms, eggs) and the first international hotel breakfast cards.
+
+@@ 19b8d9fe
+## PEARS
+1. Wash, halve and core the pears; lay cut-side up in a gastronorm.
+2. Warm the honey, butter, water, lemon and split vanilla; pour over.
+3. Bake at 180 °C 25–30 min, basting twice, until tender (a knife slides in).
+4. Serve warm (hold at ≥ 63 °C max 2 h), or cool to below 10 °C within 90 min (record).
+5. Label with name, date, use-by and allergens (milk).
+6. Use a dedicated fruit board and knife; wash hands and change gloves before handling ready-to-eat fruit.
+7. To serve: 1 pear half (120 g) with its syrup, warm or chilled.
+st 0–4 °C 72 h.
+
+@@ f4a18d8f
+## BERRIES
+1. Check the berries for mould; discard any soft ones.
+2. Rinse the strawberries and blueberries just before use in cold water; dry on paper. Never wash raspberries in advance (they collapse).
+3. Hull and halve the strawberries; pick the mint.
+4. Display in small chilled bowls over ice at ≤ 5 °C; replace every 45 min; no declared allergens.
+5. Use a dedicated fruit board and knife; wash hands and change gloves before handling ready-to-eat fruit.
+6. To serve: 50 g per portion, garnished with a mint leaf.
+st Washed berries 0–4 °C 24 h.
+
+@@ 7ea2aa16
+## SKEWERS
+1. Wash the fruit; peel and cut into 2.5 cm pieces on a dedicated fruit board; keep the strawberries whole.
+2. Thread alternating colours on 20 cm skewers; keep at 0–4 °C.
+## DIP
+3. Mix the yoghurt, honey, lime zest and chopped mint; keep at 0–4 °C; label with date and allergens (milk).
+4. Display at ≤ 8 °C for max 2 h.
+5. Use a dedicated fruit board and knife; wash hands and change gloves before handling ready-to-eat fruit.
+6. To serve: 2 skewers (130 g) on a chilled plate with 30 g dip, at 4–8 °C.
+st Cut fruit 0–4 °C 24 h. Skewers within 4 h.
+
+@@ fbc9812e
+## GRAPEFRUIT
+1. Wash the grapefruit; halve across; run a serrated knife around each segment to loosen.
+2. Sprinkle each half with 10 g demerara.
+3. Caramelise under a hot salamander 3–4 min or with a blowtorch until bubbling.
+4. No declared allergens; menu note warns guests on statins (grapefruit interaction).
+5. Use a dedicated fruit board and knife; wash hands and change gloves before handling ready-to-eat fruit.
+6. To serve: 1 half (160 g), warm, with a mint leaf.
+st Halved prepped fruit 0–4 °C 24 h covered.
+
+@@ c2838543
+## COMPOTE
+1. Peel and core the pineapple; dice 1 cm (≈ 1.2 kg).
+2. Simmer with the sugar, star anise and water 10 min until translucent; add the lime.
+3. Cool to below 10 °C within 90 min (record); remove the star anise.
+4. Store at 0–4 °C; label with name, date and use-by; no declared allergens.
+5. Use a dedicated fruit board and knife; wash hands and change gloves before handling ready-to-eat fruit.
+6. To serve: 50 g per portion with yoghurt, coconut pancakes or porridge.
+st 0–4 °C 5 days.
+
+@@ 8772a05f
+## APPLES
+1. Peel and core; cut the Bramleys in 2 cm dice and the dessert apples in 1.5 cm dice.
+2. Simmer the Bramleys with the sugar, water, lemon and cinnamon covered 8 min until they fall.
+3. Add the dessert apples and sultanas; 5 min more so they hold their shape.
+4. Cool to below 10 °C within 90 min (record); remove the cinnamon.
+5. Label with name, date and use-by; no declared allergens.
+6. To serve: 120 g in a bowl with porridge or yoghurt, warm or chilled.
+st 0–4 °C 5 days.
+
+@@ f244d5d4
+## COMPOTE
+1. Brew the Earl Grey at 95 °C for 4 min; strain over the prunes and quartered figs; soak 1 h.
+2. Add the sugar, zest, orange juice and cinnamon; simmer gently 15–20 min until plump and the syrup coats a spoon.
+3. Add the lemon juice; cool to below 10 °C within 90 min (record).
+4. Store in a lidded container at 0–4 °C; label; no declared allergens; always use a clean ladle.
+5. To serve: 120 g compote in a bowl with 30 g Greek yoghurt, warm or chilled.
+st 0–4 °C 7 days.
+
+@@ 3ddfdc11
+## FRUIT
+1. Wash all fruit; cut on a dedicated fruit board.
+2. Pineapple: top, tail, peel, quarter, remove the core; slice 8 mm (yield ≈ 50 %).
+3. Papaya: peel, halve, seed, cut wedges (≈ 65 %). Mango: cheeks, crosshatch or slice (≈ 60 %). Dragon fruit: peel, cut wedges (≈ 70 %).
+4. Squeeze lime over the papaya; no declared allergens.
+5. Display at ≤ 5 °C; replace every 45 min; discard displayed fruit after 2 h.
+6. To serve: 80 g per portion.
+st Cut fruit 0–4 °C 24 h covered.
+
+@@ 6789e1d7
+## PATTIES
+1. Mix the cold mince (≤ 4 °C) with the seasonings and ice water 1 min until tacky.
+2. Shape 60 g patties 1 cm thick; chill at 0–4 °C.
+3. Griddle 3 min per side; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C for max 1 h. No declared allergens.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 2 patties (100 g) on a warm plate with eggs and toast, or in a chafing dish on the buffet.
+st Raw 0–4 °C 48 h; −18 °C 1 month.
+
+@@ 5c84760a
+## PUDDING
+1. Peel the casings; cut into 1.5 cm slices (≈ 20 g).
+2. Lay on oiled trays; bake at 200 °C 6–8 min, turning once, until crisp-edged; core ≥ 75 °C (record).
+3. Hold at ≥ 63 °C for max 1 h (dries out after); cook in waves.
+4. Allergens (gluten).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 1 slice of each (40 g) per portion.
+st Unopened per supplier date; opened 0–4 °C 72 h.
+
+@@ 6ba36af0
+## POTATOES
+1. Wash the potatoes; dice 2 cm with skin on; blanch in salted water 5 min; drain and steam-dry.
+2. Toss with the oil, paprika, salt and pepper; roast at 210 °C (fan) 20 min on GN trays.
+3. Add the diced onion and peppers; roast 10–12 min more until golden and crisp.
+4. Finish with parsley; hold at ≥ 63 °C uncovered for max 1 h. No declared allergens.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 130 g per portion.
+st Cooked 0–4 °C 24 h; recrisp at 200 °C 6 min.
+
+@@ 5a463ce5
+## SAUSAGES
+1. Lay the sausages on an oiled GN tray; do not prick.
+2. Bake at 190 °C (fan) 15–18 min, turning once, until browned; core ≥ 75 °C (record).
+3. Optional: glaze 1 min in the pan with the juices.
+4. Hold at ≥ 63 °C for max 1.5 h. Check the supplier label for gluten (rusk) and sulphites.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 2 chipolatas (80 g) on a warm plate, or in a chafing dish on the buffet.
+st Cooked 0–4 °C 72 h; reheat core ≥ 75 °C.
+
+@@ 3089fb6b
+## CAKES
+1. Boil the potatoes until tender; drain; mash dry with half the butter.
+2. Shred the cabbage and onion; fry in the remaining butter 6 min; fold into the mash; season.
+3. Shape 100 g cakes; chill 30 min at 0–4 °C.
+4. Fry in the oil 3 min per side until deep golden; core ≥ 75 °C (record). Allergens (milk).
+5. To serve: 1 cake (200 g with garnish) on a warm plate with a fried or poached egg on top, bacon optional; serve at once.
+st Shaped 0–4 °C 48 h. Fry to order or reheat at 200 °C 10 min.
+
+@@ f45361fa
+## SAUSAGES
+1. Mince the chilled thigh and skin through a 5 mm plate; mix with the hydrated rusk, chopped herbs, salt and pepper until tacky (≤ 4 °C).
+2. Fill and link at 55 g; chill overnight at 0–4 °C.
+3. Roast at 190 °C 15 min, turning once; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C for max 2 h; label halal; separate tongs. Allergens (gluten).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 sausage per portion.
+st Raw 0–4 °C 48 h or −18 °C 3 months.
+
+@@ 6a0b2e27
+## BOARD
+1. Slice the hard cheeses 3 mm; cut the brie into 20 g wedges; cube the feta 2 cm.
+2. Wash the grapes; arrange with the cheese on a chilled board.
+3. Label each cheese and its allergens (milk; nuts on the side).
+4. Display at ≤ 8 °C for max 2 h; replace every 45 min; discard displayed cheese.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 40 g cheese per portion with grapes and walnuts.
+st Cut cheese 0–4 °C 72 h wrapped.
+
+@@ 3f3ada8e
+## PLATTER
+1. Keep all meats at 0–4 °C until plating.
+2. Plate small platters (500 g) in overlapping rows by type; keep pork separate from halal items, labelled, with separate tongs.
+3. Display at ≤ 5 °C for max 2 h out of refrigeration; replace every 45 min.
+4. Discard displayed meat after service; no declared allergens.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 40 g mixed cuts per portion with cornichons.
+st Sliced meats 0–4 °C 72 h.
+
+@@ fb17a3db
+## HASH
+1. Dice the potatoes 1.5 cm; boil 6 min; drain; steam-dry.
+2. Fry the potatoes in the oil and butter 10 min until crisp; add the onion 5 min.
+3. Add the diced corned beef and Worcestershire; press and colour 5 min; core ≥ 75 °C (record); add parsley.
+## EGGS
+4. Fry one egg per portion to order.
+5. Hold the hash at ≥ 63 °C for max 2 h. Allergens (eggs, fish, milk, sulphites).
+6. To serve: 250 g per portion (200 g hash, 1 fried egg) on a warm plate.
+st Hash 0–4 °C 48 h; reheat core ≥ 75 °C. Eggs to order.
+
+@@ 47d506a7
+## MUSHROOMS
+1. Wipe and quarter the mushrooms; fry in batches on high heat until golden.
+2. Add the butter, garlic and thyme 1 min; add the cream; reduce 2 min; finish with lemon, parsley, salt and pepper; ≥ 75 °C.
+## TOAST
+3. Brush the sourdough with oil; grill.
+4. Hold the mushrooms at ≥ 63 °C for max 2 h. Allergens (gluten, milk).
+5. To serve: 130 g mushrooms on 1 slice sourdough (220 g total) on a warm plate with 1 g thyme and 5 g vegetarian hard cheese; serve at once.
+st Mushrooms 0–4 °C 48 h; reheat core ≥ 75 °C.
+
+@@ 3041b079
+## TOMATOES
+1. Halve the tomatoes across; place cut side up in an oiled GN.
+2. Mix the breadcrumbs, chopped garlic, parsley, thyme and oil.
+3. Season the tomatoes; top with the crumb.
+4. Bake at 200 °C (fan) 12–15 min until soft but holding shape and the crumb is golden.
+5. Hold at ≥ 63 °C for max 1 h. Allergens (gluten).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 1 tomato half (110 g) on a warm plate beside eggs.
+st Cook in batches; leftovers 0–4 °C 24 h.
+
+@@ 5bf6386b
+## FISH · RICE
+1. Poach the haddock in the milk 6 min; core ≥ 63 °C; flake; keep the milk.
+2. Sweat the onion in the butter; add the curry powder 1 min; add the rice, water and 200 g poaching milk; cook covered 12 min.
+## FINISH
+3. Boil the eggs 8 min; cool; peel; quarter.
+4. Fold the fish, cream, parsley and lemon through the rice; core ≥ 75 °C; top with the eggs.
+5. Hold at ≥ 63 °C for max 2 h. Allergens (eggs, fish, milk, mustard).
+6. To serve: 280 g in a warm bowl with 1 halved egg, 1 g parsley and 1 lemon wedge.
+st 0–4 °C 24 h; cool fast.
+
+@@ af53f95d
+## MISH-MASH
+1. Peel and seed the roasted peppers; cut into strips. Peel and dice the tomatoes.
+2. Sweat the sliced onion in the oil 5 min; add the peppers 3 min, then the tomatoes; cook 8–10 min until thick.
+3. Add the crumbled sirene; stir 1 min.
+4. Pour in the beaten eggs; stir gently over low heat 2–3 min until just set; core ≥ 75 °C.
+5. Check salt (sirene is salty); hold at ≥ 63 °C for max 1 h. Allergens (eggs, milk).
+6. To serve: 150 g per portion, finished with parsley.
+st Cook in batches.
+
+@@ 3ebbcbe0
+## RASHERS
+1. Lay the rashers on lined trays without overlapping; brush lightly with oil.
+2. Bake at 200 °C 6–8 min until the edges crisp; core ≥ 75 °C.
+3. Hold covered at ≥ 63 °C for max 1 h; cook in small waves.
+4. Label halal; keep separate tongs; no declared allergens.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 2 rashers (30 g) per portion.
+st Raw per supplier date; opened 0–4 °C 72 h.
+
+@@ 65e8a6c0
+## HADDOCK
+1. Portion into 20 × 130 g.
+2. Poach in the milk with bay at 80 °C 6–8 min; core ≥ 63 °C (record).
+## PARSLEY BUTTER
+3. Melt the butter; add the chopped parsley and lemon.
+4. Poach to order or in small batches; hold max 30 min. Allergens (fish, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 1 fillet (120 g) with 18 g parsley butter, and a poached egg on request.
+st Raw 0–4 °C 72 h.
+
+@@ f0273786
+## MUSHROOMS
+1. Wipe the mushrooms; remove the stalks; lay gill-side up on lined trays.
+2. Beat the soft butter with the garlic, thyme leaves and salt; dot 6 g on each.
+3. Roast at 200 °C 12–15 min until tender and juicy; ≥ 75 °C; scatter parsley.
+4. Hold at ≥ 63 °C for max 2 h. Allergens (milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 60 g (1 large mushroom) per portion with its juices.
+st Raw 0–4 °C 72 h. Garlic butter 0–4 °C 7 days.
+
+@@ 11f3ed37
+## POTATOES
+1. Boil the potatoes in their skins 18–20 min; cool to below 10 °C within 90 min if prepared ahead; peel; slice 6 mm.
+2. Slice the onions thin; cook in the butter 20 min to golden.
+3. Sauté the potatoes in the oil in batches until golden on both sides.
+4. Toss with the onion, salt and parsley; heat to ≥ 75 °C; hold at ≥ 63 °C for max 2 h. Allergens (milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 100 g per portion.
+st Boiled potatoes 0–4 °C 48 h.
+
+@@ ff859e2b
+## HASH
+1. Cut the potatoes into 1.5 cm dice; toss with the oil, paprika and salt.
+2. Roast at 210 °C 25 min, turning once.
+3. Add the diced peppers and onion; roast 10 min more; fold in the shredded kale; roast 3 min; ≥ 75 °C.
+4. Hold at ≥ 63 °C for max 2 h. No declared allergens; vegan.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 120 g per portion.
+st Roasted hash 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 70f23e8b
+## RAREBIT
+1. Cook the butter and flour roux 1 min; whisk in the milk; simmer 2 min.
+2. Off the heat, melt in the grated cheddar; add the mustard, Worcestershire and cayenne.
+3. Cool slightly; beat in the yolks; chill at 0–4 °C; label with date and allergens (gluten, eggs, fish, milk, mustard, sulphites).
+## TOAST
+4. Toast the slices on one side; spread 80 g rarebit on the other.
+5. Grill under the salamander 3 min until bubbling and blistered (≥ 75 °C).
+6. To serve: 140 g per portion on a warm plate; serve at once.
+st Mix 0–4 °C 4 days. Grill to order.
+
+@@ 106fbcc1
+## TAPIOCA
+1. Sieve the goma; season.
+2. Spread 80 g evenly in a dry non-stick pan over medium heat; cook 1 min until the starch fuses into a disc.
+## FILLING
+3. Savoury: 25 g cheese folded inside; sweet: 8 g coconut and 8 g condensed milk.
+4. Brush with butter; fold; cook 30 s more. Allergens (milk); naturally gluten-free.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 tapioca (80 g) with 40 g filling per plate; serve at once.
+st Goma 0–4 °C 7 days in an airtight tub.
+
+@@ cbb78014
+## PORRIDGE
+1. Soak the mung beans 4 h; drain.
+2. Simmer with the water, knotted pandan and sliced ginger 40–45 min until the beans burst.
+3. Add the palm sugar and salt; simmer 5 min; add 800 g coconut milk; heat to ≥ 75 °C (record).
+4. Hold at ≥ 63 °C for max 2 h; or cool to below 10 °C within 90 min. No declared allergens.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 230 g porridge with 20 g coconut milk drizzled over, warm.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 474fd1c2
+## BAGUETTE & EGGS
+1. Fry 2 eggs per portion in butter in a small pan until the whites set and the edges crisp; core ≥ 72 °C; season with Maggi.
+2. Warm the baguettes at 180 °C 3 min until crackling.
+## PICKLES & HERBS
+3. Julienne the carrot and daikon; pickle in the vinegar, sugar and 100 g water 30 min (đồ chua).
+4. Slice the cucumber and chilli; pick the coriander. Allergens (gluten, eggs, soy, milk).
+5. To serve: baguette split and spread with 30 g pâté, 2 fried eggs, 50 g pickles, cucumber, coriander and chilli (280 g).
+st Đồ chua 0–4 °C 7 days. Pâté opened 0–4 °C 48 h.

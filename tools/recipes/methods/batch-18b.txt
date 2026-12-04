@@ -1,0 +1,325 @@
+#! Method rewrite batch 18b · 04.12.2026 · Breakfast: Balkan and Malagasy dishes, diner plates, breakfast bakery and eggs.
+
+@@ dc04d1c4
+## BREAD
+1. Slice the bread 2 cm.
+2. Whisk the eggs, milk and salt; keep at 0–4 °C.
+## TOPPING
+3. Soak each slice 10 s per side; fry in the oil at 170 °C 1–2 min per side until golden and the egg is set; core ≥ 72 °C.
+4. Drain on paper; crumble the sirene. Allergens (gluten, eggs, milk).
+## SERVICE
+5. Warm the plates.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 3 slices (150 g) per portion on a warm plate, crumbled sirene on top or jam and icing sugar alongside; serve at once.
+st Egg mix 0–4 °C 12 h. Cook to order.
+
+@@ a6d40069
+## BATTER
+1. Soak the rice in cold water 6 h; drain.
+2. Blend with the coconut milk and water to a smooth batter, 3–4 min.
+3. Add the sugar and yeast; ferment 3 h at room temperature until bubbly; then keep at 0–4 °C.
+4. Heat an oiled aebleskiver or mofo pan over medium heat; fill the cups three-quarters full; cover.
+5. Cook 3 min, turn, cook 2 min more until golden and cooked through. No declared allergens.
+6. To serve: 3 cakes (60 g) per portion, warm, with coffee.
+st Batter 0–4 °C 24 h after fermenting. Cooked: room temperature 12 h.
+
+@@ d131b096
+## PORRIDGE
+1. Dice the pork 1 cm; fry 8 min until coloured; add the garlic and ginger 1 min.
+2. Add the rice and water; simmer 35 min, stirring, until soft and loose.
+3. Wash and chop the greens; add for 5 min; core ≥ 75 °C (record); season.
+4. Hold at ≥ 63 °C for max 2 h; or cool to below 10 °C within 90 min. No declared allergens.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 350 g per bowl with sakay on the side.
+st 0–4 °C 48 h; reheat ≥ 75 °C with water.
+
+@@ 996f55b1
+## FILLING
+1. Par-cook the diced potato (1 cm) in salted water 6 min; drain; dice the onion.
+2. Fry the crumbled chorizo 5 min; add the potato and onion; fry until crisp; chorizo core ≥ 75 °C (record).
+3. Softly scramble the eggs (core ≥ 72 °C); fold in the chorizo mix and cheddar.
+## WRAP & SALSA
+4. Roast the tomatoes; blend with the onion, jalapeño, lime, coriander and salt.
+5. Warm each tortilla; fill with 240 g; fold and roll; sear seam-side on the griddle 1 min.
+6. Hold cooked components at ≥ 63 °C max 2 h. Allergens (gluten, eggs, milk).
+7. To serve: 1 burrito (380 g) cut on the bias on a warm plate with 50 g salsa; serve at once.
+st Cooked components 0–4 °C 48 h; reheat to core 75 °C.
+
+@@ 20156fd1
+## OMELETTE
+1. Dice the ham, pepper and onion 5 mm; sauté 4 min; cool if prepared ahead.
+2. Per omelette: pour 3 beaten eggs into foaming butter; set gently; fill with 60 g mix and 20 g cheddar; fold; core ≥ 72 °C.
+## HASH BROWNS & TOAST
+3. Grate par-boiled, chilled potatoes; squeeze dry; season.
+4. Griddle 100 g patties 5 min per side until crisp; toast the bread to order.
+5. Allergens (gluten, eggs, soy, milk).
+6. To serve: 380 g per portion (240 g omelette, 140 g hash browns and toast) on a warm plate.
+st Cook eggs to order; mise 0–4 °C 24 h.
+
+@@ af938d6f
+## COOKIES
+1. Mash the bananas; chop the dates and walnuts.
+2. Mix everything to a thick dough; rest 10 min so the oats absorb.
+3. Scoop 55 g balls onto lined trays; flatten to 1.5 cm.
+4. Bake at 175 °C 18 min until golden at the edges; cool on the tray.
+5. Store airtight; label with date and allergens (gluten, peanuts, nuts).
+6. Check the bake: even colour, fully baked base and the right weight per piece.
+7. To serve: 2 cookies (50 g) on a plate, at room temperature.
+st Airtight 72 h.
+
+@@ c025fb95
+## MUFFINS
+1. Soak the bran in the buttermilk 20 min.
+2. Whisk the eggs, sugar and oil; add the bran mix.
+3. Fold in the sifted flour, raising agents, cinnamon and salt until just combined; add the raisins.
+4. Fill lined muffin trays; bake at 190 °C 20 min; core ≥ 90 °C; cool on racks.
+5. Store airtight; label with date and allergens (gluten, eggs, milk).
+6. Check the bake: even colour, fully baked base and the right weight per piece.
+7. To serve: 1 muffin (90 g) on a plate or in the pastry basket, the same day.
+st Airtight 48 h; −18 °C 1 month.
+
+@@ a1254d09
+## BATTER
+1. Warm the milk and water to 35 °C; whisk with the flour, yeast and sugar 3 min; rest 1 h until bubbly.
+2. Whisk in the salt and soda dissolved in 50 g water; rest 20 min.
+3. Cook 55 g in oiled rings on a low griddle 8 min until the top is set and full of holes; remove the rings; turn 1 min.
+4. Cool on racks; store airtight; label with date and allergens (gluten, milk).
+5. To serve: 2 crumpets (50 g), toasted, on a warm plate with 10 g butter; serve at once.
+st Airtight 48 h; −18 °C 1 month.
+
+@@ 76847082
+## DOUGH
+1. Mix to a soft dough; knead 8 min; prove 1 h at 26 °C.
+2. Roll 2 cm thick on semolina; cut 9 cm rounds; prove 40 min on semolina-dusted trays.
+3. Griddle at 160 °C 6 min per side; finish in the oven at 170 °C 5 min; core 94 °C.
+4. Cool on racks; store airtight; label with date and allergens (gluten, milk).
+5. Check the bake: even colour, fully baked base and the right weight per piece.
+6. To serve: 1 muffin (80 g), split and toasted, on a warm plate with 10 g butter and 15 g jam; serve at once.
+st Airtight 48 h; −18 °C 1 month.
+
+@@ 47ae6450
+## BAKE
+1. Split the croissants and tear into 3 pieces; layer in a buttered GN with the diced ham and two-thirds of the cheese.
+2. Whisk the eggs, milk, cream, mustard, nutmeg and seasoning; pour over; press down; soak 30 min at 0–4 °C.
+3. Top with the rest of the cheese; bake at 170 °C 40 min until puffed and set; core ≥ 75 °C (record).
+4. Hold at ≥ 63 °C for max 2 h; or cool to below 10 °C within 90 min. Allergens (gluten, eggs, milk, mustard).
+## SERVICE
+5. Cut into 16 even portions.
+6. To serve: 160 g on a warm plate with 1 g chives; serve warm.
+st Assembled 0–4 °C 12 h. Baked 0–4 °C 48 h.
+
+@@ 72ca08fd
+## BATTER
+1. Mix the dry ingredients; fold in the grated carrot and apple, raisins, walnuts and coconut.
+2. Whisk the eggs, oil and vanilla; fold in just to combine.
+3. Fill 20 lined cups; bake at 175 °C 22–25 min until a skewer comes out clean.
+4. Cool 5 min in the tray, then on a rack; store airtight; label with date and allergens (gluten, eggs, nuts).
+5. Check the bake: even colour, fully baked base and the right weight per piece.
+6. To serve: 1 muffin (≈ 80 g), warmed at 160 °C 3 min, with 10 g butter.
+st Airtight 72 h; −18 °C 1 month.
+
+@@ f60f4f57
+## DOUGH
+1. Knead to a stiff, smooth dough 10 min; rest 20 min.
+2. Divide into 100 g pieces; shape rings; cover; retard at 0–4 °C overnight.
+## BOIL · BAKE
+3. Boil the bagels in water with the honey and soda 45 s per side.
+4. Egg-wash; sesame on half.
+5. Bake at 230 °C 18 min until deep golden; cool on racks. Allergens (gluten, eggs, sesame).
+6. Check the bake: even colour, fully baked base and the right weight per piece.
+7. To serve: 1 bagel (95 g), split and toasted, with 30 g cream cheese; the same day.
+st Airtight 48 h; −18 °C 1 month.
+
+@@ 94451b44
+## SPIRALS
+1. Soak the raisins in the rum and 50 g hot water 1 h; drain.
+2. Roll the dough 4 mm into a 60 × 35 cm sheet; spread the crème pâtissière; scatter the raisins.
+3. Roll tight from the long side; chill 20 min; cut 3 cm slices.
+4. Prove at 26 °C 1.5–2 h; egg-wash; bake at 180 °C 16–18 min; glaze with hot apricot jam.
+5. Allergens (gluten, eggs, milk).
+6. To serve: 1 pain aux raisins (110 g) on a plate or in the pastry basket, the same day.
+st Best same day; −18 °C unbaked 1 month.
+
+@@ 95c68746
+## DOUGH
+1. Mix to a soft dough; knead 2 min; oil; rest covered at 0–4 °C overnight.
+2. Roll 1 cm thick; cut strips 3 × 20 cm; stack two; press a chopstick along the centre.
+3. Stretch to 30 cm; fry at 190 °C 2 min, turning, until puffed and golden; drain.
+4. Allergens (gluten, eggs, milk). Filter and check the frying oil daily.
+5. Check the bake: even colour, fully baked base and the right weight per piece.
+6. To serve: 1 youtiao (90 g) on a plate with 250 g warm soy milk or congee; serve at once.
+st Fry to order; best within 30 min.
+
+@@ 2bdb10c5
+## AKURI
+1. Soften the onion in the ghee 6 min; add the ginger, chilli and spices 1 min; add the diced tomato 2 min.
+2. Add the eggs beaten with cream and salt; stir on low heat to very soft curds; core 72 °C; add coriander.
+## PAV
+3. Split and toast the pav in butter on the plancha.
+4. Allergens (gluten, eggs, milk). Cook to order; hold max 15 min.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 220 g per portion (160 g akuri, 52 g pav) on a warm plate, above 63 °C.
+st Cook to order.
+
+@@ d624fd39
+## MUFFINS
+1. Bake the bacon at 190 °C 10 min until crisp.
+2. Cook the eggs in greased 9 cm rings on the plancha 3 min (yolk broken); core ≥ 72 °C; season.
+3. Split and toast the muffins; butter; layer cheddar, egg and 2 rashers; close.
+4. Wrap in paper; hold max 20 min. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 muffin (165 g) wrapped or on a warm plate with 20 g ketchup or hot sauce; serve at once.
+st Assemble to order.
+
+@@ 917f6fca
+## CUPS
+1. Butter the tray; line each hole with a slice of ham to form a cup.
+2. Wilt the spinach; squeeze dry; put 12 g in each cup with 6 g cheese.
+3. Crack one egg (50 g) into each cup; season.
+4. Bake at 180 °C 12–14 min: white set, yolk soft (vulnerable guests: 18 min, core ≥ 70 °C).
+5. Allergens (eggs, milk).
+## SERVICE
+6. Finish with chives; serve within 30 min.
+7. Taste and correct the seasoning in 1 g steps before service.
+8. To serve: 1 ham cup (90 g) on a warm plate; serve at once.
+st Raw cups 0–4 °C max 4 h. Bake in batches to demand.
+
+@@ cc1f86f3
+## EGGS
+1. Butter 20 coddlers or ramekins; add 15 g chopped smoked salmon and 15 g cream to each; crack in 2 eggs; season.
+2. Close the coddlers (or cover with foil); stand in a bain-marie at 90 °C.
+3. Cook 12–15 min until the whites are set; core ≥ 70 °C.
+## SERVICE
+4. Toast the sourdough; cut into soldiers.
+5. Allergens (gluten, eggs, fish, milk).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 1 coddler (120 g) on a warm plate with 1 g chives and 2 toast soldiers; serve at once.
+st Make to order.
+
+@@ 66f8a5c7
+## EGGS & ASPARAGUS
+1. Snap the woody ends from the asparagus; peel the lower third; blanch 2 min; roll in butter.
+2. Fry the duck eggs in foaming butter over medium heat 3–4 min, basting the white until set (yolk soft on request; guest informed; fully set for vulnerable guests).
+3. Toast the sourdough.
+4. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 duck egg (75 g), 100 g asparagus and 50 g toast per plate, with sea salt.
+st Duck eggs 0–4 °C per stamp.
+
+@@ fe6ed2b9
+## OMELETTE
+1. Chop the onion, seeded tomato, chilli and coriander fine.
+2. Beat 3 eggs per portion with the spices, salt and 30 g vegetables.
+3. Cook in 6 g hot ghee 1 min; flip; cook 40 s; core 72 °C; fold.
+4. Allergens (eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 1 omelette (180 g) on a warm plate with 1 g coriander, 20 g ketchup or green chutney and 1 slice toast; serve at once.
+st Vegetable mix 0–4 °C 24 h. Cook to order.
+
+@@ 49e777fb
+## MENEMEN
+1. Dice the onion and peppers; sweat in the oil 8 min.
+2. Add the grated tomatoes and pul biber; cook 8–10 min until jammy; season.
+3. Add the lightly beaten eggs; fold gently to soft curds; core 72 °C; add parsley.
+4. Allergens (eggs). Cook to order or in 2-portion pans; hold max 20 min.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 200 g in its sahan pan, with bread; serve at once.
+st Cook to order.
+
+@@ c5ed1bc2
+## EGGS
+1. Whisk the eggs with the cream and seasoning; strain.
+2. Cook in foaming butter over low heat, stirring with a spatula, until soft curds form (68–70 °C); off the heat.
+## GARNISH
+3. Toast the brioche slices.
+4. Fold the torn salmon into the eggs at the last moment; spoon onto the brioche; crème fraîche and dill on top.
+5. Allergens (gluten, eggs, fish, milk).
+## SERVICE
+6. To serve: 200 g eggs and salmon on toasted brioche on a warm plate, 1 g dill; serve at once.
+st Egg mix 0–4 °C 24 h. Cook to order; do not hold.
+
+@@ af6a87af
+## OMELETTE
+1. Beat 3 eggs per omelette with salt and pepper.
+## FILLING
+2. Flake the trout; mix with the crème fraîche, chives and lemon; keep at 0–4 °C.
+3. Cook the eggs in 10 g foaming butter in a 24 cm pan, stirring, until just set; core ≥ 70 °C; spoon 60 g filling on one half.
+4. Fold; slide onto a plate; garnish with watercress. Allergens (eggs, fish, milk).
+5. To serve: 1 omelette (220 g) on a warm plate with 15 g crème fraîche and 1 g chives; serve at once.
+st Filling 0–4 °C 48 h; omelettes to order.
+
+@@ 1becf493
+## EGGS
+1. Per portion: whisk 3 eggs with salt; melt 10 g butter in a small non-stick pan over low heat.
+2. Add the eggs; stir constantly with a spatula 2–3 min until soft curds form and the mix reaches 70 °C.
+3. Take off the heat while still glossy; fold in 10 g crème fraîche; finish with chives.
+4. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 160 g eggs on 40 g toasted sourdough per plate, within 1 min.
+st Raw eggs 0–4 °C per stamp. Cook to order only.
+
+@@ 89bae4ac
+## SAHAN
+1. Slice the sucuk 5 mm; fry in the butter 1 min per side until it releases its fat; core ≥ 75 °C.
+2. Crack 2 eggs over the sucuk; cover; cook 3 min until the whites set (yolks runny; fully set for vulnerable guests).
+3. Season; add pul biber and parsley.
+4. Allergens (eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 140 g in its sahan pan, with bread; serve at once.
+st Cook to order.
+
+@@ 44a9c116
+## EGG SALAD · SANDWICH
+1. Boil the eggs 10 min; ice; peel.
+2. Mash the whites fine; mash the yolks with the mayo, mustard, sugar, milk, salt and pepper; combine; keep at 0–4 °C.
+3. Butter thick white bread; spread 110 g egg salad; close; press under film 15 min.
+4. Trim the crusts; cut in halves. Allergens (gluten, eggs, soy, milk, mustard).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 sando (170 g), cut face up on a plate, at 4–8 °C.
+st Egg salad 0–4 °C 24 h. Sandwiches within 4 h.
+
+@@ 252112a0
+## TORTILLA
+1. Slice the potatoes 3 mm and the onion thinly; confit in the olive oil at 120 °C 20–25 min until soft, not coloured; drain well.
+2. Mix with the beaten salted eggs; rest 10 min.
+3. Cook in an oiled pan on medium heat 6 min; flip onto a plate; cook 3 min; core 72 °C.
+4. Rest 10 min; cut 8 wedges. Cool any not served within 2 h to below 10 °C within 90 min. Allergens (eggs).
+5. To serve: 1 wedge (180 g) on a plate with 20 g bread and 10 g alioli, warm or at room temperature.
+st 0–4 °C 48 h.
+
+@@ 477de689
+## SCRAMBLE
+1. Press the tofu 15 min; crumble coarsely.
+2. Sauté the onion and peppers in the oil 5 min; add the garlic and spices 30 s.
+3. Add the tofu and almond milk; cook 4 min until hot and creamy (≥ 75 °C); fold in the spinach; season.
+4. Allergens (soy, nuts); vegan.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 200 g on a warm plate with 1 slice toast and 1 g chives; serve at once.
+st 0–4 °C 48 h; reheat core ≥ 75 °C.
+
+@@ 210d61e4
+## GARLIC YOGHURT
+1. Mix the yoghurt with the grated garlic and salt; bring to room temperature for service (max 2 h out).
+## EGGS · CHILLI BUTTER
+2. Poach the eggs in barely simmering water with the vinegar 3 min; drain.
+3. Foam the butter; add the pul biber off the heat.
+4. Allergens (eggs, milk, sulphites).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 230 g per portion: 100 g yoghurt, 2 eggs, chilli butter and dill, with toasted bread.
+st Yoghurt 0–4 °C 24 h. Poach to order.
+
+@@ b68d7854
+## COMPOTE
+1. Crush the cardamom pods.
+2. Simmer all ingredients covered 20 min until the apricots are plump and the syrup glossy.
+3. Cool to below 10 °C within 90 min (record).
+4. Store at 0–4 °C; label with name, date, use-by and allergens (sulphites).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 50 g per portion over yoghurt, porridge or pancakes.
+st 0–4 °C 7 days.
+

@@ -1,0 +1,335 @@
+#! Method rewrite batch 18d · 04.12.2026 · Breakfast: international hotel breakfast, pancakes and griddle, porridges, cereals, smoothie bowls and breakfast butters and spreads.
+
+@@ 580ce4b7
+## MOLLETES
+1. Split the rolls (2 halves per portion); butter; toast cut-side down on the plancha until golden.
+2. Heat the refried beans to ≥ 75 °C (record); spread 40 g on each half; top with 15 g grated cheese.
+3. Bake at 200 °C 6–8 min until melted (≥ 75 °C).
+## PICO DE GALLO
+4. Dice the tomato and onion 5 mm; chop the coriander and chilli; mix with the lime and salt; keep at 0–4 °C.
+5. Allergens (gluten, milk).
+6. To serve: 2 molletes (190 g) and 40 g pico de gallo per plate; serve at once.
+st Refried beans 0–4 °C 72 h. Pico 0–4 °C 12 h.
+
+@@ 4ab01656
+## DOUGH
+1. Mix all to a soft, smooth dough; knead 8 min; prove 1 h until doubled.
+2. Roll 8 mm; cut into triangles (60 × 30 g); prove 20 min.
+3. Fry at 175 °C 2 min per side until puffed and golden; drain on paper.
+4. Cool on racks; store airtight; label with date and allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 3 mandazi (90 g) per portion with chai or honey.
+st Ambient airtight 24 h; −18 °C 1 month.
+
+@@ 6a1acbf9
+## BOARD
+1. Boil the eggs 8 min; cool in iced water; peel; slice.
+2. Slice the cheese with a cheese plane; slice the cucumber.
+3. Keep all components at 0–4 °C until plating; display max 2 h.
+4. Allergens (gluten, eggs, fish, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve per guest: 40 g knäckebröd and 40 g rye bread, 15 g butter, 1 egg sliced with 20 g roe spread, 40 g cheese and 30 g cucumber.
+st Components 0–4 °C.
+
+@@ 6956fed2
+## PLATTER
+1. Boil the eggs 8 min; cool; peel; halve.
+2. Slice the cheeses; slice the tomatoes and cucumbers; drain the olives.
+3. Arrange on platters for 2: cheeses, olives, vegetables, eggs; kaymak with honey drizzled over; jam in a ramekin.
+4. Warm the simit at 180 °C 4 min. Display max 2 h. Allergens (gluten, eggs, milk, sesame).
+5. To serve per guest: 80 g cheese, 50 g olives, 110 g vegetables, 1 egg, 20 g kaymak, 20 g honey, 20 g jam and 80 g simit; offer çay.
+st Platter components 0–4 °C.
+
+@@ ac7e7e6b
+## BATTER
+1. Peel, core and dice the apples 5 mm; toss in half the cinnamon.
+2. Whisk the batter; fold in the apples; rest 15 min at 0–4 °C.
+3. Cook 50 g cakes on a buttered griddle at 180 °C 2 min per side until set in the centre.
+## SAUCE
+4. Mix the crème fraîche with half the honey; keep at 0–4 °C.
+5. Allergens (gluten, eggs, milk).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 2 cakes (115 g), 15 g crème fraîche and 10 g honey drizzled per plate.
+st Batter with apple 0–4 °C 12 h.
+
+@@ de18f845
+## FRENCH TOAST
+1. Slice the banana bread 2 cm (20 slices).
+2. Whisk the eggs, milk and cinnamon; dip each slice 5 s per side (it is soft).
+3. Fry in butter over medium heat 2 min per side until golden; core ≥ 75 °C.
+## TOPPING
+4. Toast the pecans at 160 °C 8 min; chop coarse. Slice the bananas to order.
+5. Allergens (gluten, eggs, milk, nuts).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 2 slices (140 g), 20 g yoghurt, 30 g banana, 15 g pecans and 30 g maple syrup per plate.
+st Banana bread 0–4 °C 5 days. Cook to order.
+
+@@ e5b376e0
+## BATTER
+1. Mix the dry ingredients; whisk the buttermilk, eggs and melted butter; combine with a few strokes (lumps are fine); rest 20 min.
+2. Ladle 50 g onto a buttered griddle at 180 °C; drop 6–8 blueberries on each; cook 2 min until the bubbles set; turn; 1 min more.
+3. Hold cooked pancakes covered at ≥ 63 °C for max 30 min.
+## LEMON BUTTER & SYRUP
+4. Beat the butter, icing sugar and zest.
+5. Allergens (gluten, eggs, milk).
+6. To serve: 3 pancakes (150 g), 10 g lemon butter and 30 g maple syrup per plate.
+st Batter 0–4 °C 24 h.
+
+@@ b9d1428e
+## BATTER
+1. Use a clean, allergen-segregated griddle and utensils (gluten-free); whisk the batter; rest 20 min.
+2. Cook 50 g pancakes at 180 °C 2 min per side.
+## BERRIES
+3. Toss the berries with a little honey.
+4. Allergens (eggs, milk); label gluten-free.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 3 pancakes (125 g), 30 g berries and 10 g honey per plate.
+st Batter 0–4 °C 24 h.
+
+@@ be4d7c74
+## BATTER
+1. Whisk the batter; rest 15 min.
+2. Ladle 40 g onto a buttered griddle at 175 °C; scatter the chocolate chips; turn after 2 min; cook 1 min.
+## TOPPING
+3. Hull and quarter the strawberries.
+4. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 3 small pancakes (110 g), 25 g strawberries and 10 g syrup per plate.
+st Batter 0–4 °C 24 h.
+
+@@ 648af230
+## BATTER
+1. Mix the dry ingredients; whisk the coconut milk, eggs and zest; combine; rest 15 min.
+2. Cook 50 g pancakes in coconut oil at 180 °C 2 min per side.
+## FRUIT & SYRUP
+3. Dice the mango and pineapple 1 cm.
+4. Boil the passion fruit pulp with the sugar 2 min; cool. Allergens (gluten, eggs).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 2 pancakes (110 g), 55 g fruit and 15 g syrup per plate.
+st Batter 0–4 °C 24 h. Cut fruit 0–4 °C 24 h.
+
+@@ ba43f5f6
+## LATKES
+1. Grate the potatoes and onion coarsely; squeeze out all the liquid; keep the starch that settles.
+2. Mix with the starch, eggs, flour, salt and pepper.
+3. Shallow-fry 50 g flat cakes in 1 cm oil at 175 °C 3 min per side; core ≥ 75 °C; drain.
+## APPLE SAUCE · SOUR CREAM
+4. Cook the diced apples with the sugar, lemon and water 10 min; mash; cool.
+5. Allergens (gluten, eggs, milk).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 3 latkes with 20 g sour cream and 20 g apple sauce.
+st Fried 0–4 °C 24 h; re-crisp at 200 °C 6 min.
+
+@@ 9bd74633
+## HOTCAKES
+1. Whisk the ricotta, milk and yolks; fold in the flour, baking powder, sugar and salt.
+2. Whip the whites to soft peaks; fold in gently.
+3. Cook 50 g ladles in a buttered pan on medium-low heat 2 min per side until risen and golden.
+## TOPPING
+4. Slice the banana to order. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 3 hotcakes (150 g) with half a sliced banana and 15 g maple syrup, dusted with icing sugar.
+st Batter max 2 h at 0–4 °C. Cook to order.
+
+@@ 5c2290ec
+## SYRNIKI
+1. Press the quark through a sieve; mix with the eggs, sugar, vanilla, salt and 120 g flour to a soft dough.
+2. Shape 45 g patties 1.5 cm thick; dust with the remaining flour.
+3. Fry in oil on medium heat 3 min per side; finish at 170 °C 5 min; core ≥ 72 °C.
+## TO SERVE
+4. Allergens (gluten, eggs, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 3 syrniki with 20 g sour cream and 15 g jam.
+st Shaped raw 0–4 °C 24 h; fried 48 h.
+
+@@ f9c5c680
+## BATTER
+1. Mash the bananas; whisk with the almond milk, oil and vanilla.
+2. Fold into the dry ingredients just to combine; rest 10 min.
+3. Cook 50 g ladles on a lightly oiled griddle over medium heat 2 min per side.
+## TOPPING
+4. Allergens (gluten, nuts); vegan.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 3 pancakes with 30 g berries and 15 g maple syrup.
+st Batter max 2 h at 0–4 °C. Cook to order.
+
+@@ 9c37c35d
+## BAKED OATS
+1. Mix the oats, baking powder, cinnamon and salt.
+2. Whisk the milk, eggs, syrup and butter; combine with the oats.
+3. Layer the sliced banana and half the berries in the tray; pour over the oats; top with the remaining berries and walnuts.
+4. Bake at 180 °C 40 min until set and golden; core ≥ 75 °C.
+5. Serve warm, or cool to below 10 °C within 90 min. Allergens (gluten, eggs, milk, nuts).
+6. To serve: 1 square (280 g) with 30 g Greek yoghurt and 5 g maple syrup.
+st 0–4 °C 4 days; reheat at 160 °C 10 min.
+
+@@ b17043ea
+## SMOOTHIE BASE
+1. Blend all very thick (spoonable, not drinkable).
+2. Store at 0–4 °C max 12 h in a covered container; re-blend 10 s before service.
+## TOPPINGS
+3. Slice the banana to order; rinse the berries.
+4. Allergens (milk, nuts).
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. Check the batch for texture, colour and taste before service.
+7. To serve: 230 g base in a chilled bowl with 30 g banana, 30 g berries, 6 g pumpkin seeds, 4 g chia and 4 g coconut in neat rows.
+st Base 0–4 °C 12 h.
+
+@@ b1a077ac
+## ENERGY BALLS
+1. Soak the dates in hot water 10 min; drain well.
+2. Pulse the oats to coarse crumbs; add the dates, peanut butter, cocoa, chia, syrup and salt; blend to a firm paste.
+3. Roll 25 g balls; roll in coconut; chill 1 h.
+4. Label with date and allergens (gluten, peanuts); vegan.
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. To serve: 2 balls (50 g) on a plate or in paper cases, at 4–8 °C.
+st 0–4 °C 7 days.
+
+@@ 668d665f
+## PARFAIT
+1. Sweeten the yoghurt with the honey and vanilla seeds.
+2. Layer in 30 cups: 20 g compote, 50 g yoghurt, 20 g compote, 55 g yoghurt.
+3. Lid and label with date and allergens (gluten, milk, nuts).
+4. Top with 35 g granola just before service, or in a separate lid tray, so it stays crisp.
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. Check the batch for texture, colour and taste before service.
+7. To serve: 1 cup (180 g) per portion.
+st Assembled cups without granola 0–4 °C 48 h.
+
+@@ 47ac1361
+## KASHA
+1. Bring the milk with the sugar and salt to the boil.
+2. Rain in the semolina while whisking continuously; simmer 5 min, stirring, until smooth and thick.
+3. Rest 5 min; stir in the butter.
+4. Hold at ≥ 63 °C for max 1 h (it thickens; loosen with hot milk). Allergens (gluten, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 210 g kasha and 20 g jam per bowl.
+st 0–4 °C 48 h.
+
+@@ f1e45c15
+## MIX
+1. Toast the oats, seeds and chopped almonds at 160 °C 12 min.
+2. Blend the dates with the honey, melted coconut oil, cinnamon and salt into a paste; mix with the dry ingredients.
+3. Press firmly into the tray 1.5 cm; bake at 170 °C 18–20 min until golden at the edges.
+4. Cool completely in the tray; cut 30 bars.
+## SERVICE
+5. Store airtight; label with date and allergens (gluten, nuts).
+6. To serve: 1 bar (50 g) on a plate or wrapped, at room temperature.
+st Airtight 10 days. −18 °C 2 months.
+
+@@ 3fab1fb5
+## PORRIDGE
+1. Bring the milk, water and salt to a simmer in a heavy pot.
+2. Rain in the oats, stirring; cook on low 8–10 min, stirring often, until creamy.
+3. Stir in the honey and cinnamon; loosen with hot milk if too thick (it sets on holding).
+4. Hold at ≥ 63 °C for max 2 h; discard leftovers. Allergens (gluten, milk); certified gluten-free oats on request.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 200 g per portion from a soup marmite, toppings on the side.
+st Hot-hold ≥ 63 °C max 2 h.
+
+@@ 9e3775aa
+## KASHA
+1. Rinse the millet in hot water 3 times (removes bitterness).
+2. Simmer the diced pumpkin in the water 10 min; add the millet; cook 10 min.
+3. Add the milk, sugar and salt; cook 15 min more, stirring, until thick.
+4. Rest covered 10 min; stir in the butter; hold at ≥ 63 °C for max 2 h. Allergens (milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 250 g per bowl.
+st 0–4 °C 72 h; reheat with milk to ≥ 75 °C.
+
+@@ 8a4568d5
+## PORRIDGE
+1. Rinse the quinoa well.
+2. Simmer with the water, 1 kg almond milk, cinnamon, vanilla and salt 20 min, stirring.
+3. Add the remaining milk and syrup to a creamy texture.
+4. Dice and sauté the apple; toast the walnuts. Allergens (nuts); vegan.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 250 g in a warm bowl with 30 g apple, 5 g nuts and 0.5 g cinnamon.
+st 0–4 °C 72 h; loosen with almond milk when reheating.
+
+@@ 09649122
+## BERRY · BANANA
+1. Blend 60 s until completely smooth; adjust the thickness with milk.
+## GREEN
+2. Core the apples; peel the kiwi; blend everything with ice 60–90 s until smooth.
+## TROPICAL (VEGAN)
+3. Blend until smooth and frothy.
+4. Keep all three at ≤ 5 °C; serve within 2 h; never stored overnight. Allergens (milk in berry-banana only).
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. To serve: 250 g in a chilled glass with a fruit garnish on the rim.
+st Serve within 2 h, ≤ 5 °C.
+
+@@ 53574643
+## OATS
+1. Soak the oats in the water overnight at 0–4 °C (halves the cooking time).
+2. Bring to the boil with the milk and salt; simmer 20–25 min, stirring, until creamy with a bite.
+3. Hold at ≥ 63 °C for max 2 h, loosening with hot milk.
+## TOPPING
+4. Allergens (gluten, milk).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 225 g oats, 10 g brown sugar and 15 g cream per bowl.
+st Cooked oats 0–4 °C 72 h; reheat with milk to ≥ 75 °C.
+
+@@ 69752e7c
+## YOGHURTS
+1. Keep the yoghurts in their own chilled bowls on ice at ≤ 5 °C, each with a separate spoon and label (milk; plant-based labelled vegan).
+## TOPPINGS
+2. Set the toppings in small bowls; label nuts and seeds clearly; replace rather than top up.
+3. Allergens (gluten, milk, nuts, sesame). Display max 2 h.
+4. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+5. To serve: 75 g yoghurt and 25 g toppings per portion.
+st Opened yoghurt 0–4 °C 72 h.
+
+@@ b1c36a3b
+## MAPLE BUTTER
+1. Beat the butter until pale, 4 min.
+2. Add the brown sugar, cinnamon and salt; beat 1 min; stream in the maple syrup.
+3. Roll into 3 cm logs in film; chill; slice 20 g discs to order.
+4. Label with name, date, use-by and allergens (milk).
+5. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+6. Check the batch for texture, colour and taste before service.
+7. To serve: 20 g per portion at 14–16 °C for spreading, on pancakes, waffles or French toast.
+st 0–4 °C 2 weeks; −18 °C 3 months.
+
+@@ d0147480
+## SPREAD
+1. Roast the hazelnuts at 160 °C 12 min; rub off the skins.
+2. Grind in a food processor or melanger 8–10 min to a liquid paste.
+3. Add the sugar, cocoa, milk powder and salt; grind 5 min more; add the melted chocolate and oil.
+4. Blend to 40 °C, smooth and glossy; jar; rest 12 h to set softly.
+5. Label with name, date, use-by and allergens (soy, milk, nuts).
+6. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+7. To serve: 20 g per portion.
+st Airtight jars, cool and dark (≤ 20 °C) 6 weeks; do not refrigerate.
+
+@@ 8f7a7a07
+## PEANUT BUTTER
+1. Warm the peanuts at 150 °C 6 min for flow.
+2. Process 6–8 min, scraping down, until it turns liquid.
+3. Add the honey, salt and oil; process 1 min. Crunchy: fold in 150 g chopped peanuts.
+4. Jar; label with name, date, use-by and allergens (peanuts).
+5. Use separate utensils and pot; keep away from other spreads on the buffet.
+6. Use clean, sanitised tools and containers; keep allergen items labelled and apart.
+7. To serve: 20 g per portion.
+st Airtight jars, cool and dark 8 weeks.
+
+@@ 1cf97d12
+## APPLE BUTTER
+1. Quarter the apples (skin and core in for pectin); simmer with the juice 40 min until collapsed.
+2. Pass through a food mill; return the purée to a wide pan.
+3. Add the sugar and spices; cook on low or in a 150 °C oven 2–3 h, stirring every 20 min, until dark and a spoon leaves a clear trail.
+4. Add the vinegar and lemon; fill hot (≥ 85 °C) into sterilised jars; lid; invert 5 min.
+5. Label with name, date and use-by; no declared allergens.
+6. To serve: 20 g per portion, decanted into portion pots daily; never return leftovers to the jar.
+st Unopened, cool and dark 12 months. Opened 0–4 °C 4 weeks.
