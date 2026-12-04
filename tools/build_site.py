@@ -744,6 +744,12 @@ def main():
             for fn in (slug, old_slug):
                 old = f"/r/{fn(oldn.split(' · ')[0])}-{rid}/"
                 if old != recipe_url[rid]: redir.append((old, recipe_url[rid]))
+    # 301s for duplicate cards merged on 04.12.2026 (old id -> the card that was kept)
+    merged = json.load(open(os.path.join(ROOT, "tools", "site-data", "merged-04-12-2026.json"), encoding="utf-8"))
+    for rid, (keep, oldn) in merged.items():
+        if keep in recipe_url:
+            for fn in (slug, old_slug):
+                redir.append((f"/r/{fn(oldn.split(' · ')[0])}-{rid}/", recipe_url[keep]))
     for fslug_, clean in csl.items():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
     with open(os.path.join(OUT, "_redirects"), "w") as f:

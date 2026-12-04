@@ -47,6 +47,8 @@ export async function load() {
     folderCount[a[2]]++; o.also.forEach((x) => folderCount[x]++); o.ty = dishType(o);
     byId.set(o.id, o); return o;
   });
+  // cards merged into another card keep working for favourites, notes, plans and old links
+  for (const [old, keep] of Object.entries((j.gone || {}) as Record<string, string>)) { const k = byId.get(keep); if (k && !byId.has(old)) byId.set(old, k); }
   MINE_F = D.folders.findIndex((f) => f[0] === "My recipes");
   if (MINE_F < 0) { D.folders.push(["My recipes", MINE_SLUG]); MINE_F = D.folders.length - 1; folderCount.push(0); }
   if (!D.sections.includes(OTHER_SEC)) D.sections.push(OTHER_SEC);
