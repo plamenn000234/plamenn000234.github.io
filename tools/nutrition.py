@@ -7,6 +7,31 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 04.12.2026 hotel breakfast pack: exact names first ----
+    (r"^japanese pickles", 1, 0.2, 6, [], 2),
+    (r"^dashimaki|^tamagoyaki", 11, 9, 4, [3, 4, 6], 0),
+    (r"^beyaz peynir", 14, 20, 1, [7], 1),
+    (r"^herrg[åa]rd", 27, 28, 0, [7], 1),
+    (r"^kn[äa]ckebr[öo]d", 9, 2, 65, [1], 2),
+    (r"^simit", 10, 6, 55, [1, 11], 2),
+    (r"^atchara", 0.6, 0.1, 15, [], 2),
+    (r"^maggi", 5, 0, 5, [1, 6], 2),
+    (r"^chicken liver p[âa]t[ée]", 12, 25, 3, [7], 0),
+    (r"^cantaloupe|^honeydew|^galia melon", 0.8, 0.2, 8, [], 2),
+    (r"^watermelon", 0.6, 0.2, 7.5, [], 2),
+    (r"^papaya", 0.5, 0.3, 11, [], 2),
+    (r"^dragon fruit", 1.2, 0.4, 13, [], 2),
+    (r"^mixed seeds", 22, 45, 15, [11], 2),
+    (r"^mixed berry compote", 0.5, 0.2, 25, [], 2),
+    (r"^buckwheat flour", 13, 3, 70, [], 2),
+    (r"^banana bread", 5, 10, 50, [1, 3, 7], 1),
+    (r"^baked beans", 4.7, 0.4, 13, [], 2),
+    (r"^brie\b", 21, 28, 0.5, [7], 1),
+    (r"^fresh fruit salad", 0.7, 0.2, 11, [], 2),
+    (r"^rusk", 11, 2, 75, [1], 2),
+    (r"^vital wheat gluten", 75, 2, 14, [1], 2),
+    (r"^white pudding", 7, 22, 25, [1], 0),
+    (r"^honey almond granola", 10, 20, 60, [1, 8], 1),
     # ---- 04.12.2026 game, offal & premium fish pack: exact names first ----
     (r"^caf[ée] de paris butter", 1, 75, 2, [4, 7, 10], 0),
     (r"^scallops?\b", 17, 0.8, 3, [14], 0),

@@ -1,0 +1,244 @@
+#! Hotel breakfast pack 04.12.2026 · hot buffet (13). Batch of 50 guests unless stated.
+
+=== Hotel Breakfast Hot Section Plan · 100 Guests · Quantities, Waves & HACCP
+at Breakfast / Hot Buffet · N 100 · pg 210 · guests
+tag Breakfast / Eggs
+## HOT SECTION PER 100 GUESTS
+Eggs | 6000
+Butter | 300
+Cream 35% | 300
+Pork breakfast sausages | 3000
+Smoked back bacon | 2500
+Baked beans | 3000
+Button mushrooms | 2000
+Tomatoes | 2000
+Potatoes | 3000
+Sunflower oil | 300
+Salt | 60
+Yield | 21000
+1. Plan per 100 guests (70 % take hot food): scrambled eggs 6 kg raw egg (60 g per guest), sausages 3 kg (1.5 pieces), bacon 2.5 kg raw (1 rasher cooked ≈ 12 g), beans 3 kg, mushrooms 2 kg, tomatoes 2 kg, potatoes 3 kg.
+2. Cook in waves, never all at once: wave 1 at opening for 40 % of guests, then 20 % every 30 min; fill chafing dishes half-full and replace, never top up.
+3. Scrambled eggs: cook 1.5 kg at a time in a bratt pan at 80–85 °C with butter and cream, stirring, until just set (≥ 70 °C core); hold at ≥ 63 °C max 30 min, then discard.
+4. Sausages and bacon on trays at 200 °C (combi, dry): sausages 18–20 min to 75 °C core, bacon 8–10 min; hold at ≥ 63 °C max 2 h.
+5. Beans to ≥ 75 °C; mushrooms roasted at 220 °C 10 min; tomatoes halved, seasoned, 200 °C 10 min; potatoes boiled, sliced and sautéed.
+6. Record every hot-hold temperature every 30 min on the HACCP sheet; discard anything below 63 °C for more than 2 h.
+7. To serve: per guest about 60 g eggs, 30 g sausage, 20 g bacon, 30 g beans, 20 g mushrooms, 20 g tomato, 30 g potatoes.
+st Raw breakfast meats 0–4 °C per supplier date. Cooked leftovers are discarded at the end of service (no re-use on a buffet).
+
+=== Hotel Breakfast Cold Section Plan · 100 Guests · Yoghurt, Fruit, Cold Cuts & Bakery
+at Breakfast / Hot Buffet · N 100 · pg 235 · guests
+tag Breakfast
+## COLD SECTION PER 100 GUESTS
+Greek yoghurt | 3000
+Natural yoghurt | 2000
+Honey almond granola | 1500
+Fresh fruit salad | 4000
+Smoked salmon | 1000
+Ham, sliced | 1000
+Emmental, sliced | 1000
+Butter portions | 1000
+Croissants | 3000
+Bread rolls | 3000
+Sourdough bread | 2000
+Jam | 1000
+Yield | 23500
+1. Quantities per 100 guests: yoghurts 5 kg, granola 1.5 kg, fruit 4 kg net, smoked salmon 1 kg, ham 1 kg, cheese 1 kg, butter 1 kg, 50 croissants (60 g), 50 rolls, 2 kg bread, 1 kg preserves.
+2. Display chilled items on refrigerated wells or ice at ≤ 5 °C; check and log the temperature every hour; out-of-refrigeration display max 2 h, then discard.
+3. Refill from small batches kept in the walk-in; never mix new product into old dishes.
+4. Bake croissants and rolls in 3 waves (06:30, 07:30, 08:30); hold in baskets max 3 h.
+5. Label every allergen at the display (nuts in granola, gluten in bakery, fish, milk, eggs).
+6. To serve: per guest about 50 g yoghurt, 15 g granola, 40 g fruit, 10 g salmon, 10 g ham, 10 g cheese, 10 g butter, 1 pastry (30 g net), 50 g bread, 10 g preserves.
+st Smoked salmon and cold cuts 0–4 °C per supplier date, opened 72 h. Displayed items discarded after 2 h out of refrigeration.
+
+=== Halal Beef Breakfast Sausages · Coriander & Black Pepper
+at Breakfast / Hot Buffet · N 50 · pg 60 · portions
+tag Breakfast / Beef & veal
+## SAUSAGES
+Beef chuck, minced | 2200
+Beef fat, minced | 300
+Rusk | 200
+Water, iced | 250
+Salt | 45
+Black pepper | 8
+Coriander seeds | 8
+Nutmeg | 2
+Sheep casings | 60
+Yield | 3000
+1. Keep all meat and fat at 0–2 °C; mince through 5 mm plate with the toasted, ground spices.
+2. Hydrate the rusk with iced water; mix with meat, fat and salt 2 min until tacky (≤ 4 °C).
+3. Fill into rinsed sheep casings; link at 60 g (50 sausages); rest overnight uncovered at 0–4 °C.
+4. Roast on lined trays at 190 °C 15–18 min, turning once, to 75 °C core. Hold at ≥ 63 °C max 2 h.
+5. To serve: 1 sausage (60 g cooked weight ≈ 55 g) per portion.
+st Raw sausages 0–4 °C 72 h or −18 °C 3 months. Certified halal meat and casings, separate equipment.
+
+=== Chicken & Herb Breakfast Sausages · Halal Buffet
+at Breakfast / Hot Buffet · N 50 · pg 55 · portions
+tag Breakfast / Poultry
+## SAUSAGES
+Chicken thigh, boneless | 2400
+Chicken skin | 200
+Rusk | 180
+Water, iced | 200
+Parsley | 30
+Sage | 10
+Salt | 40
+White pepper | 5
+Sheep casings | 60
+Yield | 2800
+1. Mince chilled thigh and skin through 5 mm plate; mix with hydrated rusk, chopped herbs, salt and pepper until tacky (≤ 4 °C).
+2. Fill and link at 55 g; chill overnight.
+3. Roast at 190 °C 15 min, turning once, to 75 °C core; hold at ≥ 63 °C max 2 h.
+4. To serve: 1 sausage per portion.
+st Raw 0–4 °C 48 h or −18 °C 3 months.
+
+=== Vegan Breakfast Sausages · Bean, Mushroom & Sage
+at Breakfast / Hot Buffet · N 50 · pg 55 · portions
+tag Breakfast / Legumes
+## SAUSAGES
+Cannellini beans, cooked | 1000
+Brown cap mushrooms | 800
+Onion | 300
+Olive oil | 80
+Fresh white breadcrumbs | 500
+Vital wheat gluten | 150
+Sage | 15
+Smoked paprika | 6
+Soy sauce | 40
+Salt | 15
+Yield | 2800
+1. Chop the mushrooms and onion fine; cook in half the oil until dry (15 min); cool.
+2. Pulse the beans coarse; mix with the mushroom mix, crumbs, gluten, sage, paprika, soy and salt; knead 2 min.
+3. Roll into 50 × 56 g sausages in oiled film; steam at 90 °C 20 min; cool below 10 °C within 90 min; unwrap.
+4. To order or for the buffet: brush with oil; roast at 200 °C 12 min until browned and ≥ 75 °C; hold at ≥ 63 °C max 2 h.
+5. To serve: 1 sausage per portion; label vegan, contains gluten and soy.
+st Steamed sausages 0–4 °C 5 days or −18 °C 3 months.
+
+=== Black & White Pudding Slices · Oven-Baked · Buffet
+at Breakfast / Hot Buffet · N 50 · pg 40 · portions
+tag Breakfast / Pork
+## PUDDING
+Black pudding | 1200
+White pudding | 1000
+Sunflower oil | 50
+Yield | 2000
+1. Peel the casings; cut into 1.5 cm slices (≈ 20 g).
+2. Lay on oiled trays; bake at 200 °C 6–8 min, turning once, until crisp edged and ≥ 75 °C core.
+3. Hold at ≥ 63 °C max 1 h (dries out after).
+4. To serve: 1 slice of each (40 g) per portion.
+st Unopened per supplier date; opened 0–4 °C 72 h.
+
+=== Roast Field Mushrooms · Garlic & Thyme Butter · Buffet Tray
+at Breakfast / Hot Buffet · N 50 · pg 60 · portions
+tag Breakfast / Mushrooms
+## MUSHROOMS
+Flat field mushrooms | 4000
+Butter | 300
+Garlic | 40
+Thyme | 10
+Parsley | 20
+Salt | 25
+Yield | 3000
+1. Wipe the mushrooms; remove the stalks; lay gill-side up on lined trays.
+2. Beat the soft butter with garlic, thyme leaves and salt; dot 6 g on each.
+3. Roast at 200 °C 12–15 min until tender and juicy; scatter parsley. Hold at ≥ 63 °C max 2 h.
+4. To serve: 60 g (1 large mushroom) per portion with its juices.
+st Raw 0–4 °C 72 h. Garlic butter 0–4 °C 7 days.
+
+=== Sautéed Potatoes Lyonnaise · Breakfast Buffet
+at Breakfast / Hot Buffet · N 50 · pg 100 · portions
+tag Breakfast / Vegetables
+## POTATOES
+Waxy potatoes | 5000
+Onion | 1000
+Sunflower oil | 200
+Butter | 150
+Parsley | 30
+Salt | 40
+Yield | 5000
+1. Boil the potatoes in skins 18–20 min; cool; peel; slice 6 mm.
+2. Slice the onions thin; cook in butter 20 min to golden.
+3. Sauté the potatoes in oil in batches until golden both sides; toss with onion, salt and parsley; heat to ≥ 75 °C. Hold at ≥ 63 °C max 2 h.
+4. To serve: 100 g per portion.
+st Boiled potatoes, cooled below 10 °C within 90 min, 0–4 °C 48 h.
+
+=== Oven-Crisped Turkey Rashers · Halal Buffet
+at Breakfast / Hot Buffet · N 50 · pg 30 · portions
+tag Breakfast / Poultry
+## RASHERS
+Turkey rashers | 1800
+Sunflower oil | 30
+Yield | 1500
+1. Lay the rashers on lined trays without overlapping; brush lightly with oil.
+2. Bake at 200 °C 6–8 min until the edges crisp (≥ 75 °C).
+3. Hold covered at ≥ 63 °C max 1 h; cook in small waves.
+4. To serve: 2 rashers (30 g) per portion; label halal and keep separate tongs.
+st Raw per supplier date, opened 0–4 °C 72 h.
+
+=== Continental Cold Cuts Platter · Ham, Turkey, Salami & Bresaola
+at Breakfast / Hot Buffet · N 50 · pg 40 · portions
+tag Breakfast / Pork
+## PLATTER
+Cooked ham, sliced | 600
+Smoked turkey breast, sliced | 500
+Salami, sliced | 400
+Bresaola, sliced | 300
+Cornichons | 150
+Yield | 1950
+1. Keep all meats at 0–4 °C until plating; plate on chilled platters in overlapping rows by type (pork separate from halal items, labelled).
+2. Plate small platters (500 g) and replace every 45 min; display at ≤ 5 °C, max 2 h out of refrigeration.
+3. To serve: 40 g mixed cuts per portion with cornichons.
+st Sliced meats 0–4 °C 72 h. Displayed meat discarded after service.
+
+=== Continental Breakfast Cheese Board · Emmental, Brie, Gouda & Feta
+at Breakfast / Hot Buffet · N 50 · pg 40 · portions
+tag Breakfast / Cheese
+## BOARD
+Emmental | 500
+Brie | 400
+Gouda | 500
+Feta | 400
+Grapes | 300
+Walnuts | 100
+Yield | 2200
+1. Slice the hard cheeses 3 mm; cut brie into 20 g wedges; cube the feta 2 cm.
+2. Arrange on a chilled board; label each cheese and its allergens (milk, nuts on the side).
+3. Replace every 45 min; display at ≤ 8 °C, max 2 h.
+4. To serve: 40 g cheese per portion with grapes.
+st Cut cheese 0–4 °C 72 h wrapped.
+
+=== Poached Smoked Haddock · Parsley Butter · Breakfast
+at Breakfast / Hot Buffet · N 20 · pg 138 · portions
+tag Breakfast / Fish
+## HADDOCK
+Smoked haddock fillet | 2600
+Whole milk | 1500
+Bay leaves | 2
+Yield | 2400
+1. Portion into 20 × 130 g; poach in milk with bay at 80 °C 6–8 min to 63 °C core.
+## PARSLEY BUTTER
+Butter | 300
+Parsley | 40
+Lemon juice | 20
+Yield | 350
+1. Melt the butter; add chopped parsley and lemon.
+2. To serve: 1 fillet (120 g), 18 g parsley butter and an optional poached egg per plate.
+st Raw 0–4 °C 72 h. Poach to order or in small batches; hold max 30 min.
+
+=== Veggie Breakfast Hash · Sweet Potato, Kale & Peppers
+at Breakfast / Hot Buffet · N 50 · pg 120 · portions
+tag Breakfast / Vegetables
+## HASH
+Sweet potatoes | 3000
+Potatoes | 1500
+Red peppers | 800
+Red onion | 600
+Kale | 500
+Olive oil | 200
+Smoked paprika | 15
+Salt | 35
+Yield | 6000
+1. Cut the potatoes into 1.5 cm dice; toss with oil, paprika and salt; roast at 210 °C 25 min, turning once.
+2. Add the diced peppers and onion; roast 10 min more; fold in the shredded kale; roast 3 min.
+3. Hold at ≥ 63 °C max 2 h.
+4. To serve: 120 g per portion; vegan.
+st Roasted hash 0–4 °C 48 h; reheat to ≥ 75 °C.
