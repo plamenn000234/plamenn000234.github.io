@@ -17,8 +17,8 @@ export const H = new Persisted<Haccp>(KEYS.haccp, blank());
 export const KINDS: [Kind, string, string][] = [["fridge", "Fridge", "0 to 5 °C"], ["freezer", "Freezer", "-18 °C or colder"], ["hot", "Hot holding", "63 °C or hotter"]];
 /** true = within the limit. */
 export function tempOk(kind: Kind, t: number) { return kind === "fridge" ? t <= 5 && t >= -1 : kind === "freezer" ? t <= -18 : t >= 63; }
-// Cooling: from 60 °C to 21 °C within 2 hours, then to 5 °C within 4 more hours (6 hours in all).
-export const COOL1 = { t: 21, h: 2 }, COOL2 = { t: 5, h: 6 };
+// Cooling (Toquebook rule, 04.12.2026): from 60 °C to below 10 °C within 90 minutes, then to 5 °C or colder in the fridge within 6 hours from the start.
+export const COOL1 = { t: 10, h: 1.5 }, COOL2 = { t: 5, h: 6 };
 export function coolState(c: Cool): "run" | "ok" | "late" | "fail" {
   const h1 = c.at1 ? (c.at1 - c.at) / 36e5 : null, h2 = c.at2 ? (c.at2 - c.at) / 36e5 : null;
   if (c.t1 != null && (c.t1 > COOL1.t || (h1 ?? 0) > COOL1.h)) return "fail";
@@ -74,7 +74,7 @@ export async function haccpPdf(year: number, month: number, kitchen = "") {
     temps.forEach((x) => { const u = unitOf(x.u); row([[fmtD(x.at), 2], [hm(x.at), 26], [u?.name || "Removed unit", 42], [String(x.t), 100], [x.by || "-", 116], [x.note || "", 146]], !!u && !tempOk(u.kind, x.t)); });
   }
   if (cool.length) {
-    head("Cooling", [["Date", 2], ["Food", 26], ["Start", 84], ["2 h check", 108], ["Final", 140], ["By", 168]]);
+    head("Cooling", [["Date", 2], ["Food", 26], ["Start", 84], ["90 min check", 108], ["Final", 140], ["By", 168]]);
     cool.forEach((c) => { const st = coolState(c); row([[fmtD(c.at), 2], [c.food, 26], [hm(c.at) + "  " + c.t0 + " C", 84], [c.t1 != null ? hm(c.at1!) + "  " + c.t1 + " C" : "-", 108], [c.t2 != null ? hm(c.at2!) + "  " + c.t2 + " C" : st === "late" ? "not checked" : "-", 140], [c.by || "-", 168]], st === "fail" || st === "late"); });
   }
   if (recv.length) {

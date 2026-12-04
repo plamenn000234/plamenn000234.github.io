@@ -1,7 +1,8 @@
 // Allergens for guests: the dishes of a menu packed into a link (and a QR code). No server: the link holds the menu,
 // library dishes by id (the guest's phone reads their allergens from index.json), own recipes with their allergens inline.
+// v: 2 = EU allergen numbers; older links carry 12 and 14 the other way round.
 import qrcode from "qrcode-generator";
-import { byId, type Recipe } from "./catalog";
+import { byId, swapOld, type Recipe } from "./catalog";
 import { pdfDoc, pdfSafe } from "./files";
 
 export interface GuestDish { t: string; s: string; algs: number[]; diet: number }
@@ -9,7 +10,7 @@ import { b64u as b64, unb64u as unb64, appBase } from "./util";
 
 export function guestLink(name: string, dishes: Recipe[]) {
   const d = dishes.map((r) => (r.mine ? [r.t, r.algs, r.diet] : r.id));
-  return appBase() + "#guest?d=" + b64(JSON.stringify({ n: name.slice(0, 60), d }));
+  return appBase() + "#guest?d=" + b64(JSON.stringify({ n: name.slice(0, 60), d, v: 2 }));
 }
 export function readGuest(q: string | null): { name: string; dishes: GuestDish[] } | null {
   if (!q) return null;
@@ -18,7 +19,7 @@ export function readGuest(q: string | null): { name: string; dishes: GuestDish[]
     const dishes: GuestDish[] = [];
     for (const x of o.d) {
       if (typeof x === "string") { const r = byId.get(x); if (r) dishes.push({ t: r.t, s: r.s, algs: r.algs, diet: r.diet }); }
-      else if (Array.isArray(x) && typeof x[0] === "string") dishes.push({ t: String(x[0]).slice(0, 120), s: "", algs: (Array.isArray(x[1]) ? x[1] : []).map(Number).filter((a: number) => a >= 1 && a <= 14), diet: Number(x[2]) || 0 });
+      else if (Array.isArray(x) && typeof x[0] === "string") dishes.push({ t: String(x[0]).slice(0, 120), s: "", algs: (Array.isArray(x[1]) ? x[1] : []).map(Number).map((a: number) => (o.v === 2 ? a : swapOld(a))).filter((a: number) => a >= 1 && a <= 14), diet: Number(x[2]) || 0 });
     }
     return { name: String(o.n || "").slice(0, 60), dishes };
   } catch { return null; }

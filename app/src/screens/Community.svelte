@@ -6,7 +6,7 @@
   import Empty from "../ui/Empty.svelte";
   import { cloud, api, tryApi, errText } from "../core/cloud.svelte";
   import { read, KEYS } from "../core/store.svelte";
-  import { mineSave, type Mine } from "../core/catalog";
+  import { mineSave, euAlgs, type Mine } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { toast } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
@@ -45,7 +45,7 @@
     const j = await tryApi(() => api("POST", "/community", { data, author: author.trim() })); if (!j) return;
     toast.show("Shared: " + r.name); pick = ""; router.go("#community-" + j.id);
   }
-  function save(f: Full) { const nid = (link ? "s" : "c") + f.id; mineSave({ ...f.data, id: nid }); toast.show(tx("Saved to your recipes. Change it as you like")); router.go("#r-" + nid); }
+  function save(f: Full) { const nid = (link ? "s" : "c") + f.id; mineSave(euAlgs({ ...f.data, id: nid })); toast.show(tx("Saved to your recipes. Change it as you like")); router.go("#r-" + nid); }
   let armR = $state(false);
   async function report(f: Full) {
     if (!cloud.signed) { toast.show(tx("Sign in to report")); return; }
@@ -61,7 +61,7 @@
     {#if one}
       <div class="head"><p class="eyebrow">{link ? "Sent to you by link" : "Shared by " + one.author} · {fmtD(one.at)}</p><h1>{one.name}</h1></div>
       <section class="card pad st">
-        <p class="note">{one.data.N} portion{one.data.N === 1 ? "" : "s"}{one.data.algs?.length ? " · allergens: " + one.data.algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
+        <p class="note">{one.data.N} portion{one.data.N === 1 ? "" : "s"}{one.data.algs?.length ? " · allergens: " + euAlgs({ ...one.data }).algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
         <ul class="ing">{#each one.data.ing as [n, x]}<li><span>{n}</span><b>{qty(x)}</b></li>{/each}</ul>
         {#if one.data.steps?.length}<ol class="steps">{#each one.data.steps as s}<li>{s}</li>{/each}</ol>{/if}
         <div class="acts"><Button kind="pri" icon="plus" onclick={() => save(one!)}>{tx("Save to my recipes")}</Button>

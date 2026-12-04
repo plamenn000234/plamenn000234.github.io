@@ -627,7 +627,7 @@ await test("food safety logs: off by default, turn on, temperatures, cooling, de
   await p.waitForSelector(".log li.bad:has-text('Freezer 1')"); assert(await p.locator("em.due").count() === 0, "still due");
   await p.click(".seg button:has-text('Cooling')"); await p.fill(".form input >> nth=0", "Beef stock"); await p.click("button:has-text('Start cooling')");
   await p.waitForSelector(".cool:has-text('Beef stock')"); await p.waitForSelector(".tbar .t");
-  await p.fill("input[aria-label='Core temperature of Beef stock']", "18"); await p.click("button:has-text('2 h check')");
+  await p.fill("input[aria-label='Core temperature of Beef stock']", "8"); await p.click("button:has-text('90 min check')");
   await p.fill("input[aria-label='Core temperature of Beef stock']", "4"); await p.click("button:has-text('Final check')");
   await p.waitForSelector(".log li:has-text('Beef stock'):has-text('OK')");
   await p.click(".seg button:has-text('Deliveries')"); await p.fill(".form input >> nth=1", "Chicken breast"); await p.fill(".form input[type=number]", "9");

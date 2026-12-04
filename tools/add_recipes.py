@@ -27,7 +27,7 @@ import json, re, sys, os, glob, hashlib, html, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
 from nutrition import look
 
-ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Molluscs", 13: "Lupin", 14: "Sulphites"}
+ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Sulphites", 13: "Lupin", 14: "Molluscs"}
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 args = sys.argv[1:]
 DRY = "--dry" in args

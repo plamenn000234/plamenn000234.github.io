@@ -23,7 +23,7 @@ PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = False  # set True once the app is public on Google Play (production)
 CONTACT = "mailto:chef@toquebook.app"
 STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
-ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Molluscs", 13: "Lupin", 14: "Sulphites"}
+ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Sulphites", 13: "Lupin", 14: "Molluscs"}
 COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
 CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "Eastern Europe & Caucasus", "Middle East & Africa", "Indian", "East & Southeast Asia", "Latin America & Caribbean", "North American"]
 SKIP_FOLDERS = {"My recipes"}
@@ -217,9 +217,9 @@ nav.m a{white-space:nowrap}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}
 """
 
-SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n;function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
+SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
-(function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n;function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
+(function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n,L=document.documentElement.lang||'en';function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();
 (function(){var i=document.getElementById('cf');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();
 (function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),idx=null,busy=0;
@@ -255,7 +255,7 @@ RW = {  # tech card page words
                title="{t}: ficha técnica para {N} raciones | Toquebook", desc="{t}: ficha técnica profesional para {N} raciones{g}. Gramos, elaboración, alérgenos{a}{k}.",
                c_title="{f}: {n} fichas técnicas profesionales | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
                c_lead="{n} fichas técnicas en gramos con rendimientos, alérgenos y nutrición.",
-               alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Moluscos", "Altramuces", "Sulfitos"]),
+               alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Sulfitos", "Altramuces", "Moluscos"]),
 }
 
 
@@ -512,8 +512,9 @@ def main():
                 y = re.match(r"^(cooked |total )?yield", x[0], re.I)
                 iname = (R["yield_"] if y and tx else ING.get(x[0], x[0])) if tx else x[0]
                 if isinstance(x[1], (int, float)):
-                    amt = f'<td data-g="{x[1]}">{fmt_g(x[1])}</td>'
-                    if not y: ing_ld.append(f"{fmt_g(x[1])} {iname}")
+                    gtxt = fmt_g(x[1]) if lang == "en" else fmt_g(x[1]).replace(".", ",")
+                    amt = f'<td data-g="{x[1]}">{gtxt}</td>'
+                    if not y: ing_ld.append(f"{gtxt} {iname}")
                 else:
                     amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"
                     if not y: ing_ld.append(f"{x[1]} {iname}")
@@ -546,18 +547,27 @@ def main():
         # search results show ~60 characters of a title and ~155 of a description: the facts go first, the long parts go when they do not fit
         title = R["title"].format(t=tt, N=N)
         if len(title) > 65: title = tt + " | Toquebook"
+        if len(title) > 65:  # still long: cut the name at a word, keep the brand
+            cut = tt[:52].rsplit(" ", 1)[0].rstrip(" ·,(") + "…"
+            title = cut + " | Toquebook"
         if title in SEEN_T: title = title.replace(" | Toquebook", " · " + fname + " | Toquebook")
         SEEN_T.add(title)
         g_ = f" × {pg:g} {pu or 'g'}" if pg else ""
         for a_, k_ in ((alg_names[:3], kcal), (alg_names[:2], kcal), (alg_names[:2], 0), ([], 0)):
             desc = R["desc"].format(t=t, N=N, g=g_, a=(": " + ", ".join(a_)) if a_ else "", k=(", " + str(k_) + R["kcal"]) if k_ else "")
             if len(desc) <= 158: break
+        if len(desc) > 158: desc = desc[:155].rsplit(" ", 1)[0].rstrip(" ,·:") + "…"
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": nlab(a, lang), "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
         secs = total_secs([z for c in d.get("c", []) for z in c[3]])
         if secs >= 60: ld["totalTime"] = iso_dur(secs)
         ld["datePublished"] = PUBLISHED
-        if kcal: ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
+        nup = (d.get("nu") or {}).get("p")
+        if kcal:
+            ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
+            if nup and None not in nup:
+                ld["nutrition"].update(proteinContent=f"{nup[0]:g} g", fatContent=f"{nup[1]:g} g", carbohydrateContent=f"{nup[2]:g} g")
+            if pg and (pu or "g") == "g": ld["nutrition"]["servingSize"] = f"{pg:g} g"
         if course: ld["recipeCategory"] = course
         if cuisine: ld["recipeCuisine"] = cuisine
         kw = []
@@ -683,10 +693,26 @@ def main():
     demo = next((a for a in rows if a[0] == "0c385889" and a[0] in details), None) or next(a for a in rows if a[0] in recipe_url)
     dlines = [x for c in details[demo[0]].get("c", []) for x in c[2] if isinstance(x[1], (int, float)) and not re.match(r"^(cooked |total )?yield", x[0], re.I)][:9]
     dN = demo[4] or 1
-    def ticket(T):
-        trs = "".join(f'<tr><td>{e(x[0])}</td><td data-d="{x[1]}">{fmt_g(x[1] * 80 / dN)}</td></tr>' for x in dlines)
-        return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(folders[demo[2]][0]).upper()}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
-<h2><a href="{recipe_url[demo[0]]}">{e(demo[1].split(" · ")[0])}</a></h2><label for="gx">{T["guests"]}<input id="gx" type="range" min="10" max="200" step="10" value="80" data-n="{dN}"><output id="go" for="gx">80</output></label>
+    # the ticket speaks the page's language (names and decimal comma); Spanish uses the card translations where they exist
+    DEMO_TX = {"es": {"Béarnaise": "Bearnesa", "SAUCES": "SALSAS", "Shallot, chopped": "Chalota picada", "White wine vinegar": "Vinagre de vino blanco",
+                      "Dry white wine": "Vino blanco seco", "Tarragon stalks": "Tallos de estragón", "Black pepper, crushed": "Pimienta negra machacada",
+                      "Egg yolks, pasteurised": "Yemas pasteurizadas", "Clarified butter": "Mantequilla clarificada",
+                      "Tarragon leaves, chopped": "Hojas de estragón picadas", "Salt": "Sal"},
+               "de": {"Béarnaise": "Béarnaise", "SAUCES": "SAUCEN", "Shallot, chopped": "Schalotte, gehackt", "White wine vinegar": "Weißweinessig",
+                      "Dry white wine": "Trockener Weißwein", "Tarragon stalks": "Estragonstiele", "Black pepper, crushed": "Schwarzer Pfeffer, geschrotet",
+                      "Egg yolks, pasteurised": "Eigelb, pasteurisiert", "Clarified butter": "Geklärte Butter",
+                      "Tarragon leaves, chopped": "Estragonblätter, gehackt", "Salt": "Salz"}}
+    def loc_g(g, lang):
+        t = fmt_g(g)
+        return t.replace(",", "\u202f").replace(".", ",") if lang in ("es", "de") else t
+    def ticket(T, lang="en"):
+        tx = DEMO_TX.get(lang, {})
+        def nm(x): return tx.get(x) or (ING.get(x, x) if lang == "es" else x)
+        trs = "".join(f'<tr><td>{e(nm(x[0]))}</td><td data-d="{x[1]}">{loc_g(x[1] * 80 / dN, lang)}</td></tr>' for x in dlines)
+        fo = folders[demo[2]][0].upper(); dn = demo[1].split(" · ")[0]
+        href = es_url.get(demo[0], recipe_url[demo[0]]) if lang == "es" else recipe_url[demo[0]]
+        return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(tx.get(fo, fo))}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
+<h2><a href="{href}">{e(tx.get(dn, dn))}</a></h2><label for="gx">{T["guests"]}<input id="gx" type="range" min="10" max="200" step="10" value="80" data-n="{dN}"><output id="go" for="gx">80</output></label>
 <table><tbody>{trs}</tbody></table><p class="note">{T["demo"]}</p></div>"""
     # the home page opens with the strongest collections for a professional kitchen, not the first letters of the alphabet
     SAMPLE_ID = "d6c7599a"  # Bœuf Bourguignon: the sample card on the chef services page
@@ -699,9 +725,9 @@ def main():
     for lang, T in HOME.items():
         px = PFX[lang]
         feats = "".join(f'<div class="card"><h3 style="margin-top:0">{h}</h3><p>{x}</p></div>' for h, x in T["feats"])
-        page(px + "/", T["title"], T["desc"].format(n=nr),
+        page(px + "/", T["title"], T["desc"].format(n=nr if lang == "en" else nr.replace(",", ".")),
              f"""<section class="hero"><div><h1><span class="kick">{T["h1"]}</span>{T["slogan"]}</h1><p class="lead">{T["lead"]}</p>{get_app_buttons(lang=lang)}
-<div class="proof"><span><b>{nr}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>19</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T)}</section>
+<div class="proof"><span><b>{nr if lang == "en" else nr.replace(",", ".")}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>19</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T, lang)}</section>
 <div class="shots">{shots_html}</div>
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
 <h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
@@ -744,6 +770,12 @@ def main():
             for fn in (slug, old_slug):
                 old = f"/r/{fn(oldn.split(' · ')[0])}-{rid}/"
                 if old != recipe_url[rid]: redir.append((old, recipe_url[rid]))
+    # 301s for duplicate cards merged on 04.12.2026 (old id -> the card that was kept)
+    merged = json.load(open(os.path.join(ROOT, "tools", "site-data", "merged-04-12-2026.json"), encoding="utf-8"))
+    for rid, (keep, oldn) in merged.items():
+        if keep in recipe_url:
+            for fn in (slug, old_slug):
+                redir.append((f"/r/{fn(oldn.split(' · ')[0])}-{rid}/", recipe_url[keep]))
     for fslug_, clean in csl.items():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
     with open(os.path.join(OUT, "_redirects"), "w") as f:

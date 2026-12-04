@@ -350,7 +350,7 @@ const THANKS: Season = {
     ["Thursday, 10:00", "Turkeys in the oven. Probe the thickest part of the thigh and the breast: 74 °C, or the time-temperature table of your HACCP plan."],
     ["Thursday, 14:00", "Turkeys rest under foil. Stuffing and casseroles in the oven: stuffing to 74 °C in the core. Finish the gravy with the roasting juices. Rolls in the oven."],
     ["Thursday, 15:00", "Carve and serve. Hot food at 63 °C or hotter on the line. Pies and whipped cream at the end."],
-    ["Friday", "Cool the leftover turkey within 2 hours, slice it off the bone and label it. Turkey stock from the carcasses. Close the HACCP logs."],
+    ["Friday", "Cool the leftover turkey within 90 minutes, slice it off the bone and label it. Turkey stock from the carcasses. Close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking a Thanksgiving dinner",
@@ -390,7 +390,7 @@ const XMAS_FULL: Season = {
     ["24 Dec", "Blanch the potatoes for roasting. Assemble the Yule log and the trifles. Christmas Eve dinners: carp, julbord, fish dishes."],
     ["25 Dec, 08:00", "Turkeys in the oven, probe to 74 °C. Steam the puddings 2 h. Check deliveries and fridge temperatures."],
     ["25 Dec, 11:30", "Turkeys rest. Potatoes and stuffing in the oven, finish the gravy. Brigade briefing: menu, timings, the allergen matrix."],
-    ["25 Dec, 13:00", "Canapés and drinks, then soup, the main, the pudding with brandy butter. Cool the leftovers within 2 hours."],
+    ["25 Dec, 13:00", "Canapés and drinks, then soup, the main, the pudding with brandy butter. Cool the leftovers within 90 minutes."],
   ],
   lesson: {
     title: "Running a Christmas lunch",

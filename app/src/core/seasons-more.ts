@@ -26,13 +26,13 @@ export const MARDI: Season = {
   plan: [
     ["3 weeks before", "Close the menu and the guest count. Order andouille, shrimp, crawfish or prawns and oysters now: Carnival week is busy for every seafood supplier."],
     ["1 week before", "Make and freeze the dark roux in portions: it is the slow part of gumbo. Make the Cajun spice blend and the rémoulade base."],
-    ["3 days before", "Gumbo and red beans: cook, cool within 2 hours and chill. Both taste better on the second day. Soak the beans for the feijoada."],
+    ["3 days before", "Gumbo and red beans: cook, cool within 90 minutes and chill. Both taste better on the second day. Soak the beans for the feijoada."],
     ["2 days before", "Jambalaya and étouffée bases, without the seafood. Doughnut and beignet doughs can be made and kept cold overnight."],
     ["Day before", "Shrimp cleaned, oysters checked and on ice. Cornbread and hush puppy mix ready. Cocktail syrups and garnishes. Label everything with date and allergens."],
     ["Party day, 14:00", "Reheat gumbo and red beans to 75 °C in the core. Fry hush puppies and po'boy shrimp to order. Oysters opened at the last minute and kept on ice."],
     ["Party day, 17:00", "Seafood goes into the hot bases just before service so it stays tender. Hot food at 63 °C or hotter on the line."],
     ["Party day, 19:00", "Fry the beignets and doughnuts in small batches at 175–180 °C and dust them warm. Bananas flambé at the table or the station."],
-    ["Ash Wednesday", "Lent begins: many guests eat no meat. Cool and label the leftovers within 2 hours, freeze the gumbo base, close the HACCP logs."],
+    ["Ash Wednesday", "Lent begins: many guests eat no meat. Cool and label the leftovers within 90 minutes, freeze the gumbo base, close the HACCP logs."],
   ],
   lesson: {
     title: "Carnival in the kitchen",
@@ -77,12 +77,12 @@ export const PADDY: Season = {
   plan: [
     ["3 weeks before", "Close the menu and the covers: St Patrick's is one of the busiest pub days of the year. Order lamb neck, beef chuck, stout and Irish whiskey."],
     ["1 week before", "Book extra staff for the bar and the pass. Make and freeze the pie fillings and the stew base if you cook in large batches."],
-    ["2 days before", "Braise the beef for the pies and the lamb for the stew. Cool within 2 hours, chill, label with date and allergens."],
+    ["2 days before", "Braise the beef for the pies and the lamb for the stew. Cool within 90 minutes, chill, label with date and allergens."],
     ["Day before", "Pie bases and lids rolled and chilled. Soda bread dough is quick: bake it fresh in the morning. Smoked mackerel pâté and pickles ready. Chocolate stout cake baked."],
     ["17 March, 08:00", "Bake the soda bread and the barmbrack. Peel the potatoes for colcannon and boxty, keep them in water."],
     ["17 March, 10:00", "Reheat the stews to 75 °C in the core. Bake the pies. Boxty batter mixed, colcannon made in batches."],
     ["17 March, 12:00", "Service. Hot food at 63 °C or hotter. Irish coffee: hot coffee, warm glass, cream lightly whipped so it floats."],
-    ["18 March", "Cool and label the leftover stew within 2 hours. Close the HACCP logs."],
+    ["18 March", "Cool and label the leftover stew within 90 minutes. Close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking for St Patrick's Day",
@@ -128,11 +128,11 @@ export const HOLI: Season = {
     ["2 weeks before", "Close the menu and the covers. Holi food is usually vegetarian: plan the whole menu without meat, fish or eggs, and mark the dishes that are also vegan."],
     ["1 week before", "Order paneer, gram flour, semolina for puri shells, khoya or milk powder, ghee, spices and fresh coriander. Grind the masalas fresh."],
     ["3 days before", "Make the tamarind and mint chutneys, the shrikhand base (hung yoghurt needs a night to drain) and the sugar syrup for gulab jamun and jalebi."],
-    ["2 days before", "Chole and dal: cook, cool within 2 hours and chill. Gulab jamun fried and soaked in syrup. Samosa filling."],
+    ["2 days before", "Chole and dal: cook, cool within 90 minutes and chill. Gulab jamun fried and soaked in syrup. Samosa filling."],
     ["Day before", "Fold the samosas, chill them on trays. Dahi bhalla soaked. Jalebi batter fermenting. Label everything with date and allergens: dairy, gluten, nuts, sesame."],
     ["Holi, 09:00", "Fry the puri shells, samosas and pakoras in batches at 175–180 °C. Make the lassi and keep it cold."],
     ["Holi, 11:00", "Reheat chole, dal and paneer dishes to 75 °C in the core. Puris fried to order so they puff. Chaat assembled only at the pass, so it stays crisp."],
-    ["After Holi", "Cool and label leftovers within 2 hours. Throw away assembled chaat: it does not keep. Close the HACCP logs."],
+    ["After Holi", "Cool and label leftovers within 90 minutes. Throw away assembled chaat: it does not keep. Close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking for Holi",
@@ -176,12 +176,12 @@ export const PESACH: Season = {
     ["4 weeks before", "Agree with the client what level of kashrut they need. A kosher-certified event needs a supervised kitchen (mashgiach) and certified products: this pack is for kosher-style menus only."],
     ["3 weeks before", "Close the menu and the covers. Order matzo and matzo meal, brisket, chickens and fish. Check every product for a kosher-for-Passover label where the client needs it."],
     ["1 week before", "Clean the station of all chametz: flour, bread, pasta, beer and leavened baking. Separate meat and dairy equipment; desserts after meat must be pareve (no dairy)."],
-    ["3 days before", "Braise the brisket: it slices better cold and reheats in its sauce. Cool within 2 hours, chill, label with date and allergens."],
+    ["3 days before", "Braise the brisket: it slices better cold and reheats in its sauce. Cool within 90 minutes, chill, label with date and allergens."],
     ["2 days before", "Chicken stock for the soup. Gefilte fish terrine and horseradish-beet chrain. Coconut macaroons and the olive oil cake (with kosher-for-Passover baking powder)."],
     ["Day before", "Matzo ball mix rests overnight in the fridge. Chopped liver and the salads. Potato kugel prepped. Seder plate items: roasted shank bone, egg, bitter herbs, parsley, salt water and charoset."],
     ["Seder day, 15:00", "Matzo balls simmered gently, covered, 30–40 minutes. Kugel in the oven. Chickens roasted to 74 °C in the thigh."],
     ["Seder day, 19:00", "The Seder ritual comes before the meal and can last an hour or more: hold hot food at 63 °C or hotter, and plan the soup to go out when the host calls for it."],
-    ["The week after", "Passover lasts 8 days (7 in Israel): no leavened bread or baking. Cool and label the leftovers within 2 hours and close the HACCP logs."],
+    ["The week after", "Passover lasts 8 days (7 in Israel): no leavened bread or baking. Cool and label the leftovers within 90 minutes and close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking a Passover Seder",
@@ -232,7 +232,7 @@ export const MOTHER: Season = {
     ["Sunday, 07:00", "Bake the scones fresh. Roast the side of salmon. Cut the sandwiches as close to service as possible and keep them under a damp cloth in the fridge."],
     ["Sunday, 09:30", "Hollandaise made in small batches and held at 60–65 °C, never longer than 2 hours. Poach the eggs ahead in a bain-marie and reheat them to order."],
     ["Sunday, 10:00", "Service. Tea and lemonades ready. Hot food at 63 °C or hotter, cream cakes and sandwiches at 5 °C or colder until they go out."],
-    ["After service", "Throw away the hollandaise and the cut sandwiches. Cool and label leftovers within 2 hours and close the HACCP logs."],
+    ["After service", "Throw away the hollandaise and the cut sandwiches. Cool and label leftovers within 90 minutes and close the HACCP logs."],
   ],
   lesson: {
     title: "Brunch and afternoon tea for Mother's Day",
@@ -283,7 +283,7 @@ export const ADHA: Season = {
     ["Day before", "Slow-cook the nihari and the haleem. Rice soaked. Mezze dips and salads. Knafeh and baklava assembled. Label everything with date and allergens."],
     ["Eid, 06:00", "Lamb shoulders into the oven at 150 °C for 5–6 hours. Biryani sealed (dum) and cooked. Many guests come after the morning Eid prayer."],
     ["Eid, 12:00", "Grill the kebabs to order: minced lamb to 75 °C in the core. Hot food at 63 °C or hotter. Tea and sweets after the meal."],
-    ["The days after", "Eid lasts three to four days. Cool and label leftovers within 2 hours, portion and freeze lamb you will not use, close the HACCP logs."],
+    ["The days after", "Eid lasts three to four days. Cool and label leftovers within 90 minutes, portion and freeze lamb you will not use, close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking for Eid al-Adha",
@@ -333,7 +333,7 @@ export const GRILL: Season = {
     ["Party day, 07:00", "Wrap the brisket when the bark is set (about 70 °C core). Pull it at 93–96 °C when a probe slides in like butter, rest it 1–2 hours wrapped."],
     ["Party day, 10:00", "Ribs on (3-2-1 for spare ribs). Slaw and potato salad made and chilled at 5 °C. Pies baked."],
     ["Party day, 13:00", "Grill burgers to 70 °C core and sausages to order. Raw and cooked meat on separate boards and tongs. Hot food at 63 °C or hotter, salads on ice outside."],
-    ["After the party", "Food out in the sun more than 2 hours is thrown away. Cool and label the leftover brisket within 2 hours. Close the HACCP logs."],
+    ["After the party", "Food out in the sun more than 2 hours is thrown away. Cool and label the leftover brisket within 90 minutes. Close the HACCP logs."],
   ],
   lesson: {
     title: "Smoking and grilling for a crowd",
@@ -381,7 +381,7 @@ export const MOON: Season = {
     ["Day before", "Pork belly salted and dried uncovered in the fridge for the crackling. Ducks scalded, glazed and hung to dry. Dumplings folded and chilled or frozen. Label everything with date and allergens."],
     ["Festival day, 14:00", "Roast the pork belly and the ducks. Steam the white cut chicken and ice it. Galbi jjim braised."],
     ["Festival day, 18:00", "Dim sum steamed to order. Hot food at 63 °C or hotter. Mooncakes cut in wedges and served with tea after dinner, when the moon is up."],
-    ["Day after", "Cool and label leftovers within 2 hours. Mooncakes with salted egg yolk keep about 2 weeks airtight. Close the HACCP logs."],
+    ["Day after", "Cool and label leftovers within 90 minutes. Mooncakes with salted egg yolk keep about 2 weeks airtight. Close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking for the Mid-Autumn Festival",
@@ -430,7 +430,7 @@ export const OKTO: Season = {
     ["Opening day, 07:00", "Pork shoulders and knuckles into the oven: slow first, then a hot finish for the crackling. Pretzels baked fresh."],
     ["Opening day, 11:00", "Weißwurst is poached at 75–80 °C, never boiled, or the skins burst. Sausages grilled to order. Hot food at 63 °C or hotter."],
     ["Opening day, 12:00", "O'zapft is: service. Potato salad at room temperature only for the service, kept cold until then. Strudel warm with vanilla sauce."],
-    ["Each night", "Cool and label leftovers within 2 hours. Crackling does not keep: cook it fresh each day. Close the HACCP logs."],
+    ["Each night", "Cool and label leftovers within 90 minutes. Crackling does not keep: cook it fresh each day. Close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking for Oktoberfest",
@@ -480,7 +480,7 @@ export const DIWALI: Season = {
     ["2 days before", "Rasmalai (it is better after a night in the syrup). Marinate the chicken and the paneer tikka. Samosa filling."],
     ["Day before", "Fold the samosas. Korma and makhani gravies made and chilled. Biryani rice and masala ready."],
     ["Diwali, 14:00", "Fry the snacks in batches at 175–180 °C. Biryani sealed and cooked. Reheat gravies to 75 °C in the core."],
-    ["Diwali, 18:00", "Service after the evening puja. Hot food at 63 °C or hotter, milk sweets at 5 °C or colder until they go out. Cool and label leftovers within 2 hours afterwards."],
+    ["Diwali, 18:00", "Service after the evening puja. Hot food at 63 °C or hotter, milk sweets at 5 °C or colder until they go out. Cool and label leftovers within 90 minutes afterwards."],
   ],
   lesson: {
     title: "Cooking for Diwali",
@@ -528,7 +528,7 @@ export const SPOOKY: Season = {
     ["Day before", "Graveyard cups and panna cotta set. Candy apples dipped (keep them dry). Label everything with date and allergens; mark nuts and food colours on the kids' sweets."],
     ["31 October, 15:00", "Bake the mummy sausages and the jack-o'-lantern potatoes. Reheat the soup and the mole to 75 °C in the core."],
     ["31 October, 18:00", "Party. Hot food at 63 °C or hotter. Popcorn, candy apples and sweets out last. Day of the Dead dishes for the 1st and 2nd: reheat tamales by steaming."],
-    ["2 November", "Cool and label leftovers within 2 hours. Close the HACCP logs."],
+    ["2 November", "Cool and label leftovers within 90 minutes. Close the HACCP logs."],
   ],
   lesson: {
     title: "Halloween and Día de Muertos in the kitchen",
@@ -571,12 +571,12 @@ export const HANUKKAH: Season = {
   plan: [
     ["3 weeks before", "Agree with the client what level of kashrut they need: this pack is for kosher-style menus. Decide on a meat dinner or a dairy meal; do not mix them on one menu."],
     ["2 weeks before", "Order brisket, chickens, potatoes and oil. For a dairy meal: cream cheese, quark and sour cream."],
-    ["3 days before", "Braise the brisket: it slices better cold. Cool within 2 hours, chill, label with date and allergens."],
+    ["3 days before", "Braise the brisket: it slices better cold. Cool within 90 minutes, chill, label with date and allergens."],
     ["Day before", "Chicken soup and matzo balls. Challah dough or bake. Doughnut dough proved overnight in the fridge. Pareve olive oil cake baked."],
     ["Hanukkah, 15:00", "Grate the potatoes for latkes at the last moment, squeeze them dry and keep them from browning. Fry at 175–180 °C in plenty of oil."],
     ["Hanukkah, 17:00", "Fry and fill the doughnuts. Reheat the brisket in its sauce to 75 °C in the core. Hot food at 63 °C or hotter."],
     ["Candle lighting", "Dinner follows the lighting of the menorah after sunset. Latkes are best straight from the fryer: fry them in waves through the evening."],
-    ["The eight nights", "Change the frying oil when it darkens or foams. Cool and label leftovers within 2 hours and close the HACCP logs."],
+    ["The eight nights", "Change the frying oil when it darkens or foams. Cool and label leftovers within 90 minutes and close the HACCP logs."],
   ],
   lesson: {
     title: "Cooking for Hanukkah",

@@ -31,8 +31,10 @@ Every component has its own steps. Steps are short imperative sentences, one act
 1. Mise en place: cut sizes in cm/mm, soaking, marinating times.
 2. Heat and time: pan/oven temperature in °C (combi mode and humidity where relevant), minutes, visual cue
    ("until golden", "until the fat renders").
-3. Core temperature for meat, poultry, fish, eggs and reheating (poultry ≥ 75 °C, minced meat ≥ 72 °C,
-   whole cuts to the stated doneness, reheat ≥ 75 °C).
+3. Core temperature for meat, poultry, fish, eggs and reheating: chicken and turkey ≥ 75 °C, minced meat
+   and sausages ≥ 75 °C, pork loin and chops 63–65 °C + 5 min rest, whole beef/lamb/venison cuts to the
+   stated doneness, reheat ≥ 75 °C. Exception: duck breast, pigeon, quail and game-bird breasts may be served
+   pink (52–57 °C core) as whole muscle cooked to order, never minced, never held; say so in the step.
 4. HACCP points: cool from 60 °C to below 10 °C within 90 min (blast chiller), hot hold ≥ 63 °C
    max 2 h, raw/cooked separation, label and date.
 5. Holding for service: how to keep each component until the pass.
