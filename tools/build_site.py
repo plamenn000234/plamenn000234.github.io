@@ -217,9 +217,9 @@ nav.m a{white-space:nowrap}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}
 """
 
-SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n;function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
+SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
-(function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n;function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString('en')+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return Math.round(g*10)/10+' g'}
+(function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n,L=document.documentElement.lang||'en';function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();
 (function(){var i=document.getElementById('cf');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();
 (function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),idx=null,busy=0;
@@ -512,8 +512,9 @@ def main():
                 y = re.match(r"^(cooked |total )?yield", x[0], re.I)
                 iname = (R["yield_"] if y and tx else ING.get(x[0], x[0])) if tx else x[0]
                 if isinstance(x[1], (int, float)):
-                    amt = f'<td data-g="{x[1]}">{fmt_g(x[1])}</td>'
-                    if not y: ing_ld.append(f"{fmt_g(x[1])} {iname}")
+                    gtxt = fmt_g(x[1]) if lang == "en" else fmt_g(x[1]).replace(".", ",")
+                    amt = f'<td data-g="{x[1]}">{gtxt}</td>'
+                    if not y: ing_ld.append(f"{gtxt} {iname}")
                 else:
                     amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"
                     if not y: ing_ld.append(f"{x[1]} {iname}")
@@ -683,10 +684,26 @@ def main():
     demo = next((a for a in rows if a[0] == "0c385889" and a[0] in details), None) or next(a for a in rows if a[0] in recipe_url)
     dlines = [x for c in details[demo[0]].get("c", []) for x in c[2] if isinstance(x[1], (int, float)) and not re.match(r"^(cooked |total )?yield", x[0], re.I)][:9]
     dN = demo[4] or 1
-    def ticket(T):
-        trs = "".join(f'<tr><td>{e(x[0])}</td><td data-d="{x[1]}">{fmt_g(x[1] * 80 / dN)}</td></tr>' for x in dlines)
-        return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(folders[demo[2]][0]).upper()}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
-<h2><a href="{recipe_url[demo[0]]}">{e(demo[1].split(" · ")[0])}</a></h2><label for="gx">{T["guests"]}<input id="gx" type="range" min="10" max="200" step="10" value="80" data-n="{dN}"><output id="go" for="gx">80</output></label>
+    # the ticket speaks the page's language (names and decimal comma); Spanish uses the card translations where they exist
+    DEMO_TX = {"es": {"Béarnaise": "Bearnesa", "SAUCES": "SALSAS", "Shallot, chopped": "Chalota picada", "White wine vinegar": "Vinagre de vino blanco",
+                      "Dry white wine": "Vino blanco seco", "Tarragon stalks": "Tallos de estragón", "Black pepper, crushed": "Pimienta negra machacada",
+                      "Egg yolks, pasteurised": "Yemas pasteurizadas", "Clarified butter": "Mantequilla clarificada",
+                      "Tarragon leaves, chopped": "Hojas de estragón picadas", "Salt": "Sal"},
+               "de": {"Béarnaise": "Béarnaise", "SAUCES": "SAUCEN", "Shallot, chopped": "Schalotte, gehackt", "White wine vinegar": "Weißweinessig",
+                      "Dry white wine": "Trockener Weißwein", "Tarragon stalks": "Estragonstiele", "Black pepper, crushed": "Schwarzer Pfeffer, geschrotet",
+                      "Egg yolks, pasteurised": "Eigelb, pasteurisiert", "Clarified butter": "Geklärte Butter",
+                      "Tarragon leaves, chopped": "Estragonblätter, gehackt", "Salt": "Salz"}}
+    def loc_g(g, lang):
+        t = fmt_g(g)
+        return t.replace(",", "\u202f").replace(".", ",") if lang in ("es", "de") else t
+    def ticket(T, lang="en"):
+        tx = DEMO_TX.get(lang, {})
+        def nm(x): return tx.get(x) or (ING.get(x, x) if lang == "es" else x)
+        trs = "".join(f'<tr><td>{e(nm(x[0]))}</td><td data-d="{x[1]}">{loc_g(x[1] * 80 / dN, lang)}</td></tr>' for x in dlines)
+        fo = folders[demo[2]][0].upper(); dn = demo[1].split(" · ")[0]
+        href = es_url.get(demo[0], recipe_url[demo[0]]) if lang == "es" else recipe_url[demo[0]]
+        return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(tx.get(fo, fo))}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
+<h2><a href="{href}">{e(tx.get(dn, dn))}</a></h2><label for="gx">{T["guests"]}<input id="gx" type="range" min="10" max="200" step="10" value="80" data-n="{dN}"><output id="go" for="gx">80</output></label>
 <table><tbody>{trs}</tbody></table><p class="note">{T["demo"]}</p></div>"""
     # the home page opens with the strongest collections for a professional kitchen, not the first letters of the alphabet
     SAMPLE_ID = "d6c7599a"  # Bœuf Bourguignon: the sample card on the chef services page
@@ -699,9 +716,9 @@ def main():
     for lang, T in HOME.items():
         px = PFX[lang]
         feats = "".join(f'<div class="card"><h3 style="margin-top:0">{h}</h3><p>{x}</p></div>' for h, x in T["feats"])
-        page(px + "/", T["title"], T["desc"].format(n=nr),
+        page(px + "/", T["title"], T["desc"].format(n=nr if lang == "en" else nr.replace(",", ".")),
              f"""<section class="hero"><div><h1><span class="kick">{T["h1"]}</span>{T["slogan"]}</h1><p class="lead">{T["lead"]}</p>{get_app_buttons(lang=lang)}
-<div class="proof"><span><b>{nr}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>19</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T)}</section>
+<div class="proof"><span><b>{nr if lang == "en" else nr.replace(",", ".")}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>19</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T, lang)}</section>
 <div class="shots">{shots_html}</div>
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
 <h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
