@@ -7,6 +7,14 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 04.12.2026 staff canteen pack ----
+    (r"^gluten-free flour blend", 6, 1.5, 78, [], 2),
+    (r"^tamari", 10, 0.1, 5, [6], 2),
+    (r"^garlic-infused oil", 0, 100, 0, [], 2),
+    (r"^spring onion greens", 1.8, 0.2, 5, [], 2),
+    (r"^lactose-free milk", 3.3, 1.5, 4.8, [7], 1),
+    (r"^bechamel sauce|^béchamel sauce", 4, 7, 9, [1, 7], 1),
+    (r"^macaroni, dried|^penne, dried|^fusilli, dried", 12.5, 1.5, 72, [1], 2),
     # ---- 04.12.2026 seasonal pack ----
     (r"^blood oranges?", 0.9, 0.1, 12, [], 2),
     (r"^venison jus|^game jus", 1, 0.5, 1, [9], 0),
