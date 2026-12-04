@@ -1,0 +1,343 @@
+#! Method rewrite batch 13b · 04.12.2026 · Spanish hot tapas, cold, fried and hot starters.
+
+@@ 5d00024f
+## ROLLS
+1. Bat the escalopes to 3 mm between film; season lightly, as the ham is salty.
+2. Cover each with ham; roll tightly into a long cigar; secure with a toothpick; chill 30 min.
+3. Coat in flour, beaten egg and breadcrumbs.
+4. Fry at 175 °C 5–6 min until golden; core ≥ 72 °C (record).
+5. Rest 2 min; remove the toothpicks; cut in two on the bias.
+## SERVICE
+1. Fry the chips; label with allergens (gluten, egg, mustard).
+2. To serve: 1 flamenquín (100 g) cut on the bias on a warm plate with 85 g chips and 15 g mayonnaise; serve at once.
+st Raw breaded rolls 0–4 °C 24 h. Fry to order.
+
+@@ 22db1790
+## GAMBAS
+1. Thaw frozen prawns at 0–4 °C; pat dry; season.
+2. Slice the garlic 2 mm; break the chillies.
+3. Heat the oil in small cazuelas with the garlic and chilli to 150 °C until the garlic is pale gold.
+4. Add the prawns; cook 2 min, turning, until pink; core ≥ 63 °C (record).
+5. Splash in the fino; scatter chopped parsley.
+6. Label with allergens (crustaceans, sulphites).
+7. To serve: 90 g prawns sizzling in the cazuela with the oil, bread beside; warn the guest the dish is hot.
+st Cook to order.
+
+@@ 583253a3
+## BEANS
+1. Soak the beans 24 h in cold water at 0–4 °C; drain.
+2. Start in cold water with the ham hock, whole onion and bay; simmer 2 h until tender.
+3. Fry the sliced garlic in the oil; add the paprika off the heat.
+4. Stir into the pot with the sliced chorizo and chillies.
+5. Simmer 30 min more until the broth is thick; core ≥ 75 °C (record); salt at the end.
+6. Hold hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; no declared allergens (check chorizo label).
+7. To serve: 200 g in a small warm clay dish with bread.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ b963f1b8
+## MORCILLA
+1. Chill the morcilla well so the slices hold; slice 1.5 cm.
+2. Pan-fry in the oil on medium heat 2 min each side until crisp outside and hot through; core ≥ 75 °C (record).
+## PEPPERS
+1. Wash and dry the peppers.
+2. Fry whole in the oil until blistered and soft; salt.
+## SERVICE
+1. Allergens: none declared; check the morcilla label (gluten possible).
+2. Fry the peppers just before the morcilla so both reach the pass together.
+3. To serve: 4 slices (90 g) with 2–3 peppers (30 g) on a warm plate; serve hot.
+st Morcilla 0–4 °C to the supplier's date. Cooked: serve at once.
+
+@@ 3b14c8c7
+## PINCHOS
+1. Cut the pork into 2.5 cm cubes.
+2. Mix with the oil, crushed garlic, spices, lemon juice and salt; marinate 12 h at 0–4 °C.
+3. Thread 50 g raw per skewer.
+4. Grill hot 8–10 min, turning; core ≥ 72 °C (record).
+5. Finish with chopped parsley.
+6. No declared allergens.
+7. Soak wooden skewers 30 min so they do not burn; keep raw skewers apart from cooked food.
+8. Rest 1 min after grilling so the juices settle.
+9. To serve: 2 skewers (110 g) on a warm plate with a lemon wedge, 0.5 g smoked paprika and 10 g mojo picón; serve at once.
+st Marinated raw 0–4 °C 48 h.
+
+@@ f04a79b2
+## CUTTLEFISH
+1. Score the inside of the bodies in a fine crosshatch; cut into 6 × 4 cm pieces.
+2. Griddle on a very hot plancha in oil 1–2 min each side until opaque and lightly charred; core ≥ 63 °C (record); salt.
+## AJILLO
+1. Blend the oil, garlic and parsley briefly.
+2. Add the lemon juice just before service.
+## SERVICE
+1. Mix the mayonnaise with crushed garlic; label with allergens (egg, mustard, molluscs).
+2. To serve: 150 g cuttlefish on a warm plate with the parsley oil spooned over and 15 g alioli; serve at once.
+st Cleaned raw cuttlefish 0–2 °C 24 h. Parsley oil 0–4 °C 48 h.
+
+@@ f3b6c484
+## TORTILLITAS
+1. Whisk the flours, water and salt to a thin batter; rest 1 h at 0–4 °C.
+2. Chop the shrimp; chop the onion and parsley fine; stir into the batter.
+3. Heat 1 cm oil to 180 °C.
+4. Spoon thin, lacy discs into the oil; fry 1 min per side until crisp; core ≥ 75 °C (record).
+5. Drain on paper; label with allergens (gluten, crustaceans).
+6. To serve: 90 g (3 tortillitas) on a warm plate on paper; fry to order and serve at once.
+st Batter 0–4 °C 12 h; fry to order.
+
+@@ 41ec581f
+## STARTER
+1. Drain the prawns; pat dry.
+2. Bind with the mayonnaise, ketchup, brandy and cayenne.
+3. Dice the avocado 1 cm; season with lime juice and salt.
+4. Cut the cucumber into brunoise.
+5. Layer in an 8 cm ring: cucumber, avocado, prawns; press lightly; unmould.
+6. Label with allergens (crustaceans, egg).
+7. Dice the avocado no more than 1 h ahead; press film onto the surface so it does not brown.
+8. Keep the rings and plates chilled; assemble in batches of 10.
+9. To serve: 150 g per plate finished with leaves and chives; serve ≤ 5 °C.
+st Components 0–4 °C 24 h, covered; assemble to order.
+
+@@ 100b873d
+## STARTER
+1. Flake the trout, checking for bones.
+2. Fold into the cream cheese, crème fraîche, horseradish, lemon juice and chopped dill; season.
+3. Slice the cucumber thin; toss with the vinegar, sugar and 1 g salt 20 min.
+4. Toast thin rye slices.
+5. Label with date and allergens (gluten, fish, milk, sulphites).
+6. Keep the pâté at 0–4 °C until plating; toast the rye to order so it stays crisp.
+7. To serve: 60 g pâté quenelle with 20 g pickled cucumber, dill and 2 slices rye toast; serve at 8–10 °C.
+st Pâté 0–4 °C 72 h; assemble to order.
+
+@@ 6c5e3439
+## STARTER
+1. Soak the porcini in 100 ml warm water 20 min; chop; keep the liquor.
+2. Cook the mushrooms, porcini, 100 g shallot, garlic and thyme in the oil until all moisture is gone.
+3. Toast the walnuts 8 min at 170 °C.
+4. Blend with the walnuts, soy and soaking liquor to a coarse pâté; season; chill below 10 °C within 90 min.
+5. Pickle the remaining shallot rings in the vinegar, sugar and salt 30 min.
+6. Label with allergens (gluten, soya, nuts, sulphites); vegan.
+7. To serve: 70 g pâté with pickled shallot and 40 g toasted sourdough.
+st Pâté 0–4 °C 72 h.
+
+@@ 9c7b33e5
+## STARTER
+1. Cut the chilled Camembert into wedges.
+2. Coat in flour, egg and panko twice; chill 30 min.
+3. Simmer the cranberries with the sugar, orange zest and juice 8 min; cool.
+4. Fry at 180 °C 2 min until golden; drain.
+5. Dress the leaves with the oil and salt.
+6. Label with allergens (gluten, egg, milk).
+7. Change the frying oil at TPM ≥ 24 %; fry from cold so the cheese melts without bursting.
+8. To serve: 3 wedges (75 g) with 40 g compote and 10 g dressed leaves on a warm plate; serve at once.
+st Breaded cheese 0–4 °C 24 h. Compote 0–4 °C 1 week. Fry to order.
+
+@@ 4d193ca0
+## STARTER
+1. Pick the crab twice for shell.
+2. Whisk the flour, baking powder, eggs and milk to a thick batter.
+3. Fold in the crab, corn, sliced spring onion, chilli and coriander.
+4. Shallow-fry 40 g spoonfuls 3 min per side (30 pieces); core ≥ 75 °C (record).
+5. Mix the mayonnaise with lime zest and juice.
+6. Label with allergens (gluten, crustaceans, egg, milk).
+7. To serve: 3 fritters (120 g) on a warm plate with 10 g lime mayo; serve at once.
+st Batter 0–4 °C 12 h. Fry to order.
+
+@@ 5a633265
+## STARTER
+1. Mix the crab, cream cheese, spring onion and garlic.
+2. Fill each wrapper with 12 g; fold into four-point parcels; seal with water (45 pieces).
+3. Keep on a floured tray at 0–4 °C.
+4. Fry at 175 °C 2 min until golden; core ≥ 75 °C (record).
+5. Label with allergens (gluten, crustaceans, egg, milk).
+6. Seal the parcels well and press out the air so they do not burst in the oil.
+7. Change the frying oil at TPM ≥ 24 %.
+8. To serve: 4 rangoons (85 g) with 15 g plum sauce on a warm plate; serve at once.
+st Raw parcels 0–4 °C 24 h. Fry to order.
+
+@@ 198d7c4f
+## STARTER
+1. Blanch the gnocchi 1 min; drain; dry well on a tray.
+2. Fry at 180 °C 3 min until crisp and puffed; core ≥ 75 °C (record).
+3. Toss with the grated cheese and salt.
+4. Fold the pesto into the yoghurt with lemon juice.
+5. Label with allergens (gluten, milk, nuts).
+6. Change the frying oil at TPM ≥ 24 %; fry in small batches so the oil stays at 180 °C.
+7. Pat the gnocchi very dry after blanching; wet gnocchi spit in the oil.
+8. To serve: 110 g gnocchi in a warm bowl with 20 g pesto yoghurt; serve at once.
+st Dip 0–4 °C 48 h. Fry to order.
+
+@@ 6b68e9fb
+## STARTER
+1. Peel the sweet potatoes; cut 1 cm fries; soak 30 min; dry well.
+2. Toss in the cornflour.
+3. Blanch-fry at 150 °C 4 min; cool on a rack.
+4. Finish at 180 °C 2–3 min; season with paprika salt.
+5. Blend the mayonnaise with the chipotle and lime juice.
+6. Label with allergens (egg).
+7. Fry in small batches so the oil stays hot and the fries crisp.
+8. Change the frying oil at TPM ≥ 24 %.
+9. To serve: 110 g fries in a paper-lined cone with 20 g chipotle-lime mayo; serve at once.
+st Blanched fries 0–4 °C 24 h. Dip 0–4 °C 5 days.
+
+@@ 93c443d2
+## STARTER
+1. Butterfly the prawns lightly; score the belly to stop curling.
+2. Coat in flour, beaten egg and panko, holding the tail.
+3. Fry at 180 °C 2 min until golden; core ≥ 63 °C (record); drain.
+4. Sharpen the sweet chilli sauce with lime juice.
+5. Label with allergens (gluten, crustaceans, egg).
+6. Keep breaded prawns on a tray at 0–4 °C in one layer; fry in batches of 10.
+7. Change the frying oil at TPM ≥ 24 %.
+8. To serve: 105 g prawns on a warm plate with 15 g sweet chilli-lime dip; serve at once.
+st Breaded raw prawns 0–4 °C 24 h. Fry to order.
+
+@@ 5f0e239f
+## STARTER
+1. Split two 450 g Brie wheels horizontally; spread with fig jam, walnuts and thyme; reassemble.
+2. Wrap in the pastry; seal; egg-wash twice; chill 20 min.
+3. Bake at 200 °C 25 min until deep golden; rest 10 min.
+4. Cut into 5 wedges per wheel; toast the baguette.
+5. Label with allergens (gluten, egg, milk, nuts).
+6. Rest before cutting so the cheese does not run out; cut with a hot serrated knife.
+7. To serve: 1 wedge (140 g) on a warm plate with 30 g toasted baguette; serve at once.
+st Wrapped raw 0–4 °C 24 h. Bake to order.
+
+@@ 7bca77be
+## STARTER
+1. Cut 20 × 7 cm vol-au-vent cases; egg-wash; bake at 200 °C 18 min; scoop out the centres.
+2. Dice the chicken; sauté in the butter; add the mushrooms and shallot.
+3. Add the flour; then the wine, stock and cream; simmer 10 min; core ≥ 75 °C (record); add tarragon.
+4. Hold the filling hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Label with allergens (gluten, egg, milk, celery, sulphites).
+6. To serve: 2 vol-au-vents (150 g) filled to order on a warm plate with tarragon; serve at once.
+st Filling 0–4 °C 48 h; reheat to ≥ 75 °C. Cases airtight 48 h.
+
+@@ 01d50cbd
+## STARTER
+1. Blanch the peas 1 min; refresh; crush with the oil, mint, lemon juice and salt.
+2. Toast oiled sourdough slices.
+3. Spread with ricotta; top with the peas, shaved cheese, chilli and oil.
+4. Label with allergens (gluten, milk).
+5. Make the pea mix no more than 4 h ahead so it stays bright green.
+6. Toast the bread to order so it stays crisp under the topping.
+7. To serve: 2 crostini (110 g) on a plate with a mint leaf each and 2 g olive oil; serve at room temperature.
+st Peas 0–4 °C 24 h; assemble to order.
+
+@@ cf5508c4
+## STARTER
+1. Line 10 × 10 cm tins with the pastry; blind bake at 180 °C 15 min.
+2. Cook the sliced onion in the butter 40 min over low heat until jammy; add the sugar, balsamic and thyme; season.
+3. Fill the cases with onion and goat cheese.
+4. Pour over the egg-cream mix.
+5. Bake at 170 °C 15 min until just set; core ≥ 75 °C (record).
+6. Label with allergens (gluten, egg, milk, sulphites).
+7. To serve: 1 tartlet (130 g) on a warm plate with 8 g rocket; serve warm.
+st Baked 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ dea6753e
+## STARTER
+1. Cut the beef into 3 cm cubes; thread 4 per skewer with onion petals (20 skewers).
+2. Chop the parsley and garlic; mix with the oregano, chilli, vinegar, oil and salt; rest 1 h.
+3. Grill on high heat 2 min per side to medium (core 57 °C, record); whole-muscle beef may be served pink.
+4. Rest 2 min; spoon chimichurri over.
+5. Label with allergens (sulphites).
+6. To serve: 2 skewers (100 g) on a warm plate with 20 g chimichurri and a charred lime; serve at once.
+st Raw skewers 0–4 °C 24 h. Chimichurri 0–4 °C 72 h.
+
+@@ cd49721f
+## STARTER
+1. Marinate the prawns in the oil, crushed garlic, paprika and lemon zest 30 min (max 2 h) at 0–4 °C.
+2. Thread alternately with 1 cm chorizo slices (2 skewers per portion).
+3. Grill 2 min each side until the prawns are opaque; core ≥ 63 °C (record).
+4. Finish with lemon juice and chopped parsley.
+5. Label with allergens (crustaceans).
+6. Soak wooden skewers 30 min so they do not burn; keep raw prawns apart from cooked food.
+7. To serve: 2 skewers (100 g) on a warm plate; serve at once.
+st Raw skewers 0–4 °C 12 h. Grill to order.
+
+@@ 649f8b87
+## STARTER
+1. Par-boil the potatoes 8 min; cool below 10 °C within 90 min; grate coarsely; season.
+2. Fry 10 cm rösti in the butter 4 min per side until crisp.
+3. Mix the crème fraîche with the horseradish and lemon zest.
+4. Flake the salmon, checking for bones.
+5. Label with allergens (fish, milk).
+6. Keep the rösti warm uncovered at 70 °C max 30 min so they stay crisp.
+7. To serve: 1 rösti (110 g) on a warm plate topped with 40 g salmon, 10 g horseradish cream, dill and watercress; serve at once.
+st Par-boiled potatoes 0–4 °C 48 h. Fry to order.
+
+@@ b96d0c10
+## STARTER
+1. Sauté the chopped mushrooms until dry; add the shallot, garlic and thyme; wilt the spinach; drain; cool.
+2. Fold in the crumbled feta; season.
+3. Layer 3 buttered filo sheets; fill; fold into parcels (20 pieces).
+4. Bake at 200 °C 15 min until golden; core ≥ 75 °C (record).
+5. Label with allergens (gluten, milk).
+6. Keep the filo under a damp cloth while working; brush every layer with butter.
+7. To serve: 2 parcels (125 g) on a warm plate with 20 g tzatziki; serve warm.
+st Raw parcels 0–4 °C 24 h. Bake to order.
+
+@@ 959ee006
+## STARTER
+1. Egg-wash the pastry; scatter the grated cheese and paprika; fold; roll 3 mm.
+2. Cut 1.5 cm strips; twist (40 pieces).
+3. Bake at 200 °C 12 min until crisp; cool on a rack.
+4. Simmer the chopped tomatoes, sugar, vinegar, chilli and garlic 40 min until jammy; cool.
+5. Label with allergens (gluten, egg, milk, sulphites).
+6. Chill the twisted straws 15 min before baking so they keep their shape.
+7. Cool the straws completely before storing or they soften.
+8. To serve: 4 straws (80 g) with 20 g tomato-chilli jam.
+st Straws airtight 72 h. Jam 0–4 °C 2 weeks.
+
+@@ 923a5c2a
+## STARTER
+1. Pulse the prawns, back fat, egg white, starch, ginger, salt and sesame oil to a coarse paste; add the spring onion.
+2. Spread 3–4 mm on crustless bread; press into sesame seeds; cut into triangles (40 pieces).
+3. Fry paste-side down at 170 °C 2 min, flip 1 min; core ≥ 75 °C (record).
+4. Drain on paper.
+5. Label with allergens (gluten, crustaceans, egg, sesame).
+6. To serve: 4 triangles (80 g) on a plate with 20 g sweet chilli dip; serve at once.
+st Raw spread toasts 0–4 °C 12 h. Fry to order.
+
+@@ d17377b1
+## STARTER
+1. Brown the lamb; add the onion, garlic and spices; cook 10 min; drain the fat.
+2. Add the pine nuts and parsley; cool below 10 °C within 90 min.
+3. Cut the filo into strips; brush with butter; roll 30 g filling into tight cigars (30 pieces).
+4. Bake at 200 °C 12–15 min until golden; core ≥ 75 °C (record).
+5. Mix the yoghurt with chopped mint.
+6. Label with allergens (gluten, milk, nuts).
+7. To serve: 3 cigars (100 g) with 20 g mint yoghurt on a warm plate.
+st Raw cigars 0–4 °C 24 h; −18 °C 1 month. Bake to order.
+
+@@ 276be37f
+## STARTER
+1. Drain the peppers upside down 30 min.
+2. Beat the cheeses with chopped chives and pepper.
+3. Pipe into the peppers.
+4. Chill 30 min at 0–4 °C.
+5. Blend the basil with the oil.
+6. Label with allergens (milk).
+7. Keep the filled peppers covered at 0–4 °C; discard any left out more than 2 h.
+8. Make the basil oil the same day; blanch the basil 10 s first so it stays green.
+9. To serve: 5 peppers (100 g) on a chilled plate with basil oil, rocket and chives; serve at 6–10 °C.
+st Filled peppers 0–4 °C 24 h, covered.
+
+@@ 7e5a342a
+## STARTER
+1. Joint the wings; roast at 220 °C 30 min until crisp; core ≥ 75 °C (record).
+2. Caramelise the sugar to amber; add the fish sauce, chopped garlic, shallot, ginger and pepper; reduce to a syrup.
+3. Toss the wings in the caramel; add lime juice.
+4. Finish with spring onion, coriander and sliced chilli.
+5. Label with allergens (fish).
+6. To serve: 160 g wings on a warm plate with coriander, chilli and a lime wedge; serve at once.
+st Roasted wings 0–4 °C 48 h; reheat to ≥ 75 °C. Caramel 0–4 °C 1 week.
+
+@@ 4f912c2e
+## STARTER
+1. Clean and tear the mushrooms.
+2. Sauté in hot butter in small batches until golden.
+3. Add the shallot and garlic 1 min; deglaze with the wine; reduce.
+4. Add the cream; reduce to coating; add tarragon, parsley and seasoning; core ≥ 75 °C (record).
+5. Toast thick slices of brioche.
+6. Label with allergens (gluten, egg, milk, sulphites).
+7. To serve: 110 g mushrooms spooned over 40 g toasted brioche on a warm plate; serve at once.
+st Cook to order. Raw mushrooms 0–4 °C 72 h.

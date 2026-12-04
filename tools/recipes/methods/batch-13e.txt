@@ -1,0 +1,360 @@
+#! Method rewrite batch 13e · 04.12.2026 · British, Caribbean, Eastern European, French and Caucasus soups, fine-dining soup components.
+
+@@ 88846db4
+## HAM HOCKS
+1. Soak the hocks 6 h in cold water at 0–4 °C; rinse.
+## SOUP
+1. Rinse the split peas; dice the onion, carrot and celery.
+2. Simmer the hocks with the split peas, vegetables and water 2 h 30 min, skimming; core ≥ 75 °C (record).
+3. Lift out the hocks; pick the meat into flakes; discard skin and bone.
+4. Add the frozen peas 5 min; blend; adjust the texture with water.
+5. Fold back the ham; finish with chopped mint; taste before salting.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (celery).
+7. To serve: 330 g in a warm bowl with 10 g ham flakes and mint on top.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 712ac4bc
+## CAWL
+1. Cut the lamb into 3 cm pieces; cover with the water; bring to a simmer; skim.
+2. Simmer 1 h, skimming; skim off the fat.
+3. Add the onion and root vegetables in chunks; simmer 30 min.
+4. Add the sliced leeks for the last 10 min; core ≥ 75 °C (record); season; finish with parsley.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Label with allergens (gluten, milk).
+7. To serve: 400 g cawl in a warm bowl with 50 g Caerphilly and bread on the side.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 632cb30b
+## CALLALOO
+1. Sweat the onion, garlic and spring onion in the butter 5 min.
+2. Add the sliced okra, diced pumpkin and thyme 5 min.
+3. Add the coconut milk, stock and the whole chilli; simmer 20 min.
+4. Add the spinach; cook 5 min; remove the chilli.
+5. Swizzle or blend smooth; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery; crustaceans if crab is added).
+7. To serve: 280 g in a warm bowl, with rice or as a side to Sunday lunch.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 5f7c11a3
+## SOUP
+1. Soak the porcini 30 min in 300 g warm stock; chop; strain and keep the liquid.
+2. Sweat the onion in the butter; add the flour to a light roux.
+3. Whisk in the stock and soaking liquid.
+4. Add the diced roots, potatoes, mushrooms and caraway; simmer 25 min.
+5. Crush the garlic with the marjoram; stir in off the heat; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+7. To serve: 350 g in a warm bowl with marjoram and 1 slice rye bread.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 92254405
+## BROTH
+1. Cover the chicken and vegetables with cold water; bring to a simmer; skim.
+2. Simmer 1 h; core ≥ 75 °C (record).
+3. Lift the chicken; pick the meat; strain the broth.
+## HALUSHKY
+1. Knead the flour, eggs, water and salt to a firm dough; rest 20 min.
+2. Roll 1 cm; tear into 3 cm pieces.
+3. Poach in the boiling broth 8 min until they rise.
+4. Render the diced salo until crisp; chop the dill.
+5. Label with allergens (gluten, egg).
+6. To serve: 270 g broth with chicken and 110 g halushky in a warm bowl, crackling and dill on top.
+st Broth 0–4 °C 72 h; reheat to ≥ 75 °C. Dumplings made fresh.
+
+@@ 34b94fcf
+## FISH BASE
+1. Slice the onion, pepper and tomato.
+2. Simmer with the fish trimmings (or 600 g fillet) and salt in the water 1 h.
+3. Press through a sieve.
+4. Off the heat stir in the paprika (it burns if boiled hard); return to the heat.
+## TO FINISH
+1. Cut the carp into 4 cm pieces; check for bones.
+2. Poach in the base 12 min without stirring; core ≥ 63 °C (record).
+3. Label with allergens (fish).
+4. To serve: 380 g in a warm bowl with pepper rings and hot paprika on the side.
+st Base 0–4 °C 48 h; cook the fish to order.
+
+@@ 73bf9c3b
+## SOUP
+1. Simmer the cherries in the water with the sugar, cinnamon, cloves and zest 8 min.
+2. Whisk the sour cream with the flour and a ladle of hot liquid.
+3. Stir in; simmer 3 min until lightly thick.
+4. Remove the cinnamon and cloves.
+5. Cool below 10 °C within 90 min in an ice bath; chill ≥ 4 h.
+6. Whip the cream; label with allergens (gluten, milk).
+7. To serve: 250 g in a cold bowl or cup with 10 g whipped cream and 3 cherries; serve at 4–6 °C.
+st 0–4 °C 72 h.
+
+@@ fbb31ef8
+## SOUP
+1. Simmer the ribs in the water 1 h; take the meat off the bone; keep the stock.
+2. Render the diced bacon; sweat the onion and carrot; add the tomato paste.
+3. Chop the sauerkraut; add with the stock, diced potato and spices; simmer 30 min.
+4. Return the meat; core ≥ 75 °C (record); finish with dill.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; no declared allergens.
+6. To serve: 350 g with rib meat and potato in a warm bowl, dill on top and 1 slice rye bread.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 847fec2d
+## KULESH
+1. Rinse the millet in hot water 3 times.
+2. Simmer with the diced potatoes and bay 20 min.
+3. Fry the diced salo until crisp; add the onion and carrot 8 min.
+4. Add to the pot; simmer 10 min to a thick soup; core ≥ 75 °C (record).
+5. Finish with crushed garlic and chopped dill; season.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; no declared allergens.
+7. Taste for salt after the potatoes are tender; the soup should coat a spoon thinly, so add 100 g hot water per 1,000 g if it has thickened during holding.
+8. To serve: 380 g in a warm bowl.
+st 0–4 °C 72 h; reheat to ≥ 75 °C, loosening with water.
+
+@@ 297700e9
+## BASE
+1. Boil the potatoes in their skins and the eggs 10 min; cool below 10 °C within 90 min.
+2. Peel; cut the beef, potatoes, cucumbers, radishes and eggs into 5 mm dice.
+3. Chop the spring onions and dill; keep at 0–4 °C.
+## LIQUID
+1. Whisk the kefir, sparkling water, mustard, salt and lemon juice.
+2. Chill below 5 °C.
+## SERVICE
+1. Label with allergens (egg, milk, mustard).
+2. To serve: 120 g base in a chilled bowl, topped with 230 g cold kefir liquid at the table, dill and half an egg; serve at 4–6 °C.
+st Base and liquid separately 0–4 °C 24 h. Serve below 8 °C.
+
+@@ 3d373015
+## ROSÓŁ
+1. Cover the meat with cold water; bring slowly to a bare simmer; skim.
+2. Char the halved onion on a dry pan.
+3. Add the vegetables, onion and spices; simmer 3 h without boiling; core ≥ 75 °C (record).
+4. Strain clear; season; slice the carrot; pull the chicken.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## NOODLES
+1. Cook the noodles separately; drain.
+2. Label with allergens (gluten, egg, celery).
+3. To serve: 280 g rosół with 40 g noodles in a warm soup plate, 10 g carrot rounds and parsley.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ bde727fb
+## SOUP
+1. Boil the eggs 10 min; cool; peel; halve.
+2. Sweat the onion and carrot in the butter.
+3. Add the stock and diced potato; simmer 15 min.
+4. Add the shredded sorrel and spinach; simmer 3 min; core ≥ 75 °C (record).
+5. Add the chopped spring onion and dill.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (egg, milk, celery).
+7. To serve: 300 g in a warm bowl with half a boiled egg and 20 g sour cream.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ e5d4cb8f
+## SOUP
+1. Simmer the diced potato and carrot in the stock 15 min.
+2. Grate the pickles; soften in the butter with the onion 5 min.
+3. Add to the pot with the brine; simmer 10 min.
+4. Temper the sour cream with the flour; stir in; core ≥ 75 °C (record).
+5. Finish with chopped dill.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+7. To serve: 350 g in a warm bowl with 15 g sour cream and dill.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 151a18e7
+## SOUP
+1. Boil the beetroot until tender; cool; peel.
+2. Boil the eggs 10 min; cool; peel; halve.
+3. Julienne the beetroot and cucumber.
+4. Mix with the kefir, sliced spring onion and dill; season; chill 1 h at 0–4 °C.
+## POTATOES
+1. Boil the potatoes; toss with the butter and dill.
+2. Label with allergens (egg, milk).
+3. Use pasteurised kefir only; stir the base before every portion and keep it at 0–4 °C; discard any portion left out longer than 2 h.
+4. To serve: 300 g ice-cold soup with half a boiled egg and 120 g hot potatoes on the side.
+st Soup 0–4 °C 24 h; potatoes cooked to order.
+
+@@ 0926ab8e
+## VELOUTÉ
+1. Sweat the shallots in the butter; colour the mushrooms hard.
+2. Deglaze with the Madeira; add the stock and soaked porcini; simmer 20 min.
+3. Add the cream; blend; pass through a fine sieve; core ≥ 75 °C (record).
+4. Cool below 10 °C within 90 min if prepared ahead.
+5. To order: heat 200 ml with the milk and lecithin to 60 °C; blend at the surface to a thick foam.
+6. Label with allergens (soya, milk, sulphites).
+7. To serve: 60 g spooned into a cup with drops of truffle oil.
+st Base 0–4 °C 48 h. Hold foam at 60–65 °C max 2 h; discard leftovers after service.
+
+@@ 57607632
+## BROTH
+1. Soak the hocks 6 h; cover with cold water; simmer 3 h with the vegetables; core ≥ 75 °C (record).
+2. Pick the meat for garnish; strain the broth.
+3. Cool below 10 °C within 90 min; chill; lift off the fat.
+## CLARIFICATION
+1. Mix the raft ingredients with 500 ml cold broth; whisk into the rest.
+2. Bring slowly to 80 °C, stirring, until the raft forms; make a chimney.
+3. Barely simmer 45 min; ladle through muslin; season.
+4. Label with allergens (egg, celery).
+5. To serve: 100 g hot consommé in a warm cup with peas, ham and parsley.
+st 0–4 °C 72 h, or −18 °C 3 months in labelled 500 ml tubs.
+
+@@ da0b1a96
+## POT
+1. Sweat the onion, leek and garlic in the butter 6 min.
+2. Add the potato in 2 cm slices, the stock and herbs; simmer 15 min.
+3. Add the hake 4 min, then the mackerel and mussels; cover 4 min until the mussels open; core ≥ 75 °C (record); discard closed mussels.
+## VINAIGRETTE
+1. Whisk the oil, vinegar, mustard, chopped shallot and chives.
+## SERVE
+1. Toast the bread; label with allergens (gluten, fish, milk, celery, mustard, molluscs).
+2. To serve: 400 g per portion: broth over toast first, then fish and potatoes with vinaigrette on the side.
+st Broth base 0–4 °C 48 h; make to order.
+
+@@ c0025e83
+## CRÈME CRÉCY · 3000 G
+1. Slice the carrot and onion; sweat in the butter with the sugar 10 min.
+2. Add the rice and stock; simmer 25 min until the rice is very soft.
+3. Blend smooth; pass through a fine sieve.
+4. Add the cream; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+6. Taste and adjust salt after blending; pass through a fine sieve for a velvet texture; record the colour and consistency on the batch sheet.
+7. To serve: 300 g in a warm bowl with chervil.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 47642553
+## SOUP
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Cover the knuckle and belly with water; bring to the boil; skim.
+3. Simmer 1 h with the beans, thyme and bay.
+4. Sweat the onion and garlic in the oil; add to the pot with the carrot, turnip and cabbage; simmer 30 min.
+5. Add the potato; simmer 20 min.
+6. Lift the meats; remove bones and skin; dice; return; core ≥ 75 °C (record); season.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; no declared allergens.
+8. To serve: 350 g in a warm earthenware bowl.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 903d345f
+## SOUP
+1. Sweat the leek in the butter 6 min.
+2. Add the potatoes and stock; simmer 20 min.
+3. Add the watercress stalks and three-quarters of the leaves; boil 2 min only to keep the colour.
+4. Blend; pass; add the cream; core ≥ 75 °C (record); season.
+5. Blanch the remaining leaves 10 s for garnish.
+6. Cool fast in an ice bath below 10 °C within 90 min; label with allergens (milk, celery).
+7. To serve: 250 g in a warm bowl with a cream swirl and 2 watercress sprigs on top.
+st 0–4 °C 48 h (colour fades); reheat to ≥ 75 °C.
+
+@@ 0de43491
+## CROÛTONS
+1. Dice the baguette 1 cm; toss with the oil.
+2. Bake at 170 °C 8–10 min until golden and dry.
+## SOUP · 3000 G
+1. Sweat the sliced leek and onion in the butter 10 min without colour.
+2. Add the diced potatoes and stock; simmer 20 min until tender.
+3. Blend smooth (or pass through a mouli); add the cream; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+5. To serve: 300 g in a warm bowl with chives and 16 g croûtons.
+st 0–4 °C 72 h; reheat to ≥ 75 °C. Croûtons airtight 72 h.
+
+@@ fc4a68f3
+## PISTOU
+1. Pound or blend the basil, garlic and salt; emulsify with the oil.
+2. Stir in the grated cheese; label with date.
+## SOUP · 3000 G
+1. Sweat the onion and leek in the oil 5 min.
+2. Add the diced carrot, potato and stock; simmer 10 min.
+3. Add the diced courgette, green beans, peeled diced tomato and beans; simmer 10 min.
+4. Add the pasta; cook 8 min; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h; label with allergens (gluten, milk, celery).
+6. To serve: 300 g in a warm bowl with 20 g pistou stirred in at the table.
+st 0–4 °C 72 h (pasta softens: add to order). Pistou 0–4 °C 72 h.
+
+@@ d2a0ef22
+## SOUP
+1. Sweat the onion in the butter 8 min.
+2. Add the pumpkin and potato in 2 cm dice; sweat covered 10 min.
+3. Add the stock; simmer 25 min until very soft.
+4. Blend with the milk to a smooth velouté; core ≥ 75 °C (record); season with nutmeg.
+## GARNISH
+1. Toast the seeds dry 4 min.
+2. Label with allergens (milk, celery).
+3. Check the pumpkin is fully soft before blending (a knife slides in without resistance); blend in batches no more than half full to avoid hot splashes.
+4. To serve: 250 g in a warm bowl with a 10 g crème fraîche swirl and 5 g seeds on top.
+st 0–4 °C 72 h; −18 °C 2 months; reheat to ≥ 75 °C.
+
+@@ 8fc49b94
+## VELOUTÉ · 3000 G
+1. Keep 200 g small florets; toss in the oil; roast at 200 °C 12 min.
+2. Sweat the leek and onion in the butter 8 min.
+3. Add the remaining cauliflower, potato and stock; simmer 20 min.
+4. Add the milk and cream; blend very smooth; pass through a fine sieve.
+5. Season with salt, white pepper and nutmeg; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h; label with allergens (milk, celery).
+7. To serve: 300 g in a warm bowl with roasted florets and chervil.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ d2db99b4
+## SOUP
+1. Sweat the onion and celeriac in the butter 10 min.
+2. Add the chestnuts, stock and thyme; simmer 25 min.
+3. Blend very smooth; pass; add the cream; core ≥ 75 °C (record); season.
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## GARNISH
+1. Slice the smoked duck into fine strips; chop the chives.
+2. Label with allergens (milk, celery).
+3. Pass the velouté through a fine sieve, pressing the chestnut pulp; check seasoning and adjust the body with 50 g hot stock per 1,000 g if too thick.
+4. To serve: 250 g in a warm bowl with duck strips and chives on top.
+st 0–4 °C 72 h; −18 °C 2 months; reheat to ≥ 75 °C.
+
+@@ 30947289
+## SOUP
+1. Whisk the yoghurt with the iced water and salt until smooth.
+2. Dice the cucumber and radish 5 mm; chop the spring onion, dill, coriander and basil; crush the garlic.
+3. Combine all; season with pepper.
+4. Chill ≥ 2 h at 0–4 °C (record); label with date and allergens (milk).
+5. Keep the base at 0–4 °C until service; stir before portioning as the yoghurt settles; discard any portion left at room temperature longer than 2 h.
+6. Chill the bowls in the fridge for 30 min before service so the soup stays below 8 °C at the table.
+7. To serve: 300 g in a chilled bowl with flatbread; serve at ≤ 5 °C.
+st 0–4 °C 24 h.
+
+@@ 7c9cda55
+## SOUP
+1. Simmer the chicken in the water 1 h; core ≥ 75 °C (record).
+2. Lift out; pull the meat; strain the broth.
+3. Sweat the sliced onion in the butter; dust with flour.
+4. Add the broth, spices and meat; simmer 10 min.
+5. Temper the yolks with the vinegar and hot broth; stir in off the boil; do not boil again.
+6. Hold at 65–70 °C max 1 h; label with allergens (gluten, egg, milk, sulphites).
+7. To serve: 330 g in a warm bowl with coriander and dill.
+st Cooked 0–4 °C 48 h; reheat gently to ≥ 75 °C without boiling.
+
+@@ 788d4b2c
+## SOUP
+1. Whisk the yoghurt, water, egg, flour and rice.
+2. Heat slowly, stirring constantly in one direction, until it boils (stops curdling).
+3. Simmer 15 min, stirring, until the rice is cooked.
+4. Add the chopped spinach, herbs and chickpeas; simmer 5 min; core ≥ 75 °C (record).
+5. Cool below 10 °C within 90 min if serving chilled.
+## SERVICE
+1. Label with allergens (gluten, egg, milk).
+2. To serve: 300 g in a bowl with dill, warm (60 °C) or chilled at 4–8 °C.
+st 0–4 °C 72 h.
+
+@@ eafd24b7
+## SOUP
+1. Simmer the brisket in the water 2 h, skimming; core ≥ 75 °C (record).
+2. Remove the meat; cut 2 cm; strain the stock.
+3. Sweat the onion; add the tomato paste.
+4. Add the stock, rice and meat; simmer 15 min.
+5. Add the walnuts, tkemali, spices and crushed garlic; simmer 5 min; finish with coriander.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (nuts).
+7. To serve: 350 g in a warm bowl with coriander and khmeli suneli on top.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ a06baa51
+## MEATBALLS
+1. Parboil the rice 5 min; cool.
+2. Mix the mince with the grated onion, rice, salt and pepper.
+3. Shape 10 large balls around a dried plum; keep at 0–4 °C.
+## BROTH
+1. Simmer the bones in the water 1 h 30 min; skim; strain.
+2. Add the meatballs; simmer 30 min.
+3. Add the potatoes, chickpeas and onion; simmer 20 min; core ≥ 75 °C (record).
+4. Add the infused saffron and mint.
+## SERVICE
+1. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; no declared allergens.
+2. To serve: 400 g in a warm bowl: 1 meatball with chickpeas, potato and broth, dried mint on top.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
