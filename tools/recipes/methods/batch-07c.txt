@@ -1,0 +1,353 @@
+#! Method rewrite batch 07c · 04.12.2026 · Turkish börek, kebabs, meat, fish and vegetable mains; vegetarian pasta and plated mains.
+
+@@ 41c4e61a
+## DOUGH
+1. Mix flour, eggs, water and salt; knead 10 min to a stiff, smooth dough.
+2. Rest covered 30 min; divide into 10 balls.
+3. Roll each ball paper-thin to the size of the tray (use cornflour to stop sticking); stack between cloths.
+## FILLING & ASSEMBLY
+1. Crumble the feta; chop the parsley; mix.
+2. Lay 2 raw sheets in a buttered tray; brush with butter.
+3. Boil each remaining sheet 1 min; refresh in iced water; drain; layer in the tray, brushing each with butter; spread the filling after half the sheets.
+4. Finish with 1 raw sheet; brush with the remaining butter; cut 12 squares.
+5. Bake at 190 °C 40 min until golden and crisp on top; core ≥ 75 °C; rest 10 min.
+6. To serve: 1 square (130 g), cut from the tray: on a warm plate; with ayran or tea; serve warm.
+st Shaped raw 0–4 °C 24 h or frozen −18 °C 1 month; bake to order.
+
+@@ 07ffb75e
+## FILLING
+1. Dice the lamb 1.5 cm; dice onion, carrot and potato 1 cm.
+2. Brown the lamb in the butter in batches; add onion 5 min and tomato paste 2 min.
+3. Add the water; braise covered 1 h until tender.
+4. Add carrots, potatoes and peas 20 min; reduce to a thick stew; core ≥ 75 °C (record); season.
+5. Cool below 10 °C within 90 min, then below 5 °C before filling the pastry.
+## PASTRY
+1. Roll the puff pastry 3 mm; cut 15 cm squares; keep at 0–4 °C.
+2. Place 160 g filling in the centre; bring the corners up and pinch into parcels; chill 15 min.
+3. Brush with yolk; sprinkle with sesame; bake at 200 °C 25 min until puffed and golden; core ≥ 75 °C (record).
+4. To serve: 1 parcel (250 g) on a warm plate; serve hot from the oven.
+st Filled raw parcels 0–4 °C 24 h; frozen −18 °C 1 month.
+
+@@ 90940969
+## SHELL
+1. Soak the fine bulgur and semolina in the hot water 20 min.
+2. Knead with the mince, pepper paste, cumin and salt 15 min until smooth and pliable (wet hands).
+## FILLING
+1. Dice the onion 3 mm; chop the walnuts; chop the parsley.
+2. Cook the onion and mince in the oil until dry and browned 10 min; core ≥ 75 °C.
+3. Add walnuts, pul biber and allspice; cool below 10 °C within 90 min; add parsley.
+4. Take 40 g shell; hollow it around a finger into a thin cup; fill with 15 g filling; seal into a pointed oval.
+## FRY
+1. Fry at 175 °C 4 min (or boil 6 min) until crisp; core ≥ 75 °C (record).
+2. Drain on paper.
+3. To serve: 3 içli köfte (165 g), fried to order: on a warm plate, 1 lemon wedge, 20 g parsley-onion salad; serve at once.
+st Shaped raw frozen −18 °C 1 month; fry to order to core 75 °C.
+
+@@ e8a813a0
+## MEAT
+1. Slice the lamb 5 mm; grate the onion and squeeze out the juice.
+2. Marinate the lamb in onion juice, milk and pepper 24 h at 0–4 °C.
+3. Stack the slices tightly on a horizontal spit into a cone; salt the outside; chill 2 h to firm.
+4. Roast in front of the fire or a horizontal grill, turning; slice off the cooked outside onto small skewers; core ≥ 75 °C (record).
+## SERVE
+1. Slice the onion thin; chop the parsley; mix.
+2. Warm the lavash on the grill 10 s.
+3. To serve: 250 g per portion on lavash with sliced onion and parsley.
+st Marinated meat 0–4 °C 48 h.
+
+@@ eb87bf63
+## LAMB
+1. Dice the lamb 3 cm; brown in the butter in batches.
+2. Add the water, salt, pepper and thyme; braise covered 1 h until tender.
+3. Reduce the liquid to a few spoonfuls; core ≥ 75 °C; spread in a buttered dish.
+## TOPPING
+1. Melt the butter; add the flour; cook 2 min; whisk in the milk; cook 3 min; cool slightly.
+2. Whisk into the yoghurt with eggs, nutmeg and salt.
+3. Pour over the lamb; bake at 180 °C 35 min until set and golden; core ≥ 75 °C (record).
+4. Rest 10 min before cutting.
+5. To serve: 380 g tava in its clay dish, golden yoghurt top; serve hot from the oven.
+st 0–4 °C 48 h.
+
+@@ c5f8e157
+## KÖFTE
+1. Grate the onion and squeeze; knead with mince, crumbs, cumin, pepper and salt 5 min.
+2. Rest 2 h at 0–4 °C; shape 50 small flat köfte (25 g).
+3. Grill over charcoal 3 min a side; core ≥ 75 °C (record).
+## BREAD & GARNISH
+1. Grill the whole green peppers and halved tomatoes 5 min until blistered.
+2. Slice the bread 2 cm; toast briefly on the grill; dip into hot stock (islama = soaked).
+3. Sizzle the butter with the pepper flakes.
+4. To serve: 300 g per portion. Plate the bread, top with köfte, grilled peppers and tomatoes; spoon over the pepper butter.
+st Raw köfte 0–4 °C 24 h. Grill to order.
+
+@@ c82cf10f
+## KAPAMA
+1. Pat the lamb dry; brown in the butter in batches.
+2. Add the water and salt; braise covered 1 h 15 min.
+3. Slice the spring onions 2 cm; cut the lettuce into 3 cm ribbons; chop the dill.
+4. Layer onions, lettuce and dill over the lamb; cover tightly; cook 30 min more until tender; core ≥ 75 °C (record).
+5. Season with pepper and lemon juice; hold ≥ 63 °C max 2 h.
+6. To serve: 400 g kapama on a warm plate: 2 g dill; with bread; serve above 63 °C.
+st 0–4 °C 48 h.
+
+@@ ab40a52c
+## LAMB
+1. Crush the garlic; mix with thyme, cumin and salt; rub over the shoulder.
+2. Wrap in baking paper, then foil; add the water in the tray.
+3. Roast at 140 °C 5 h until the meat falls from the bone; core ≥ 75 °C (record).
+4. Rest 20 min; pull into chunks, discarding bone and gristle.
+5. Skim the pan juices; spoon over; hold ≥ 63 °C max 2 h.
+6. To serve: 220 g tandır pulled from the bone on a warm plate: over 120 g bulgur pilav, 30 ml roasting juices, 20 g sumac onion; serve above 63 °C.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ be9cd18a
+## SHANKS
+1. Season the shanks; brown in the oil on all sides; remove.
+2. Sweat chopped onion and garlic 5 min; add paste 2 min and chopped tomato.
+3. Return the shanks; add water and herbs; braise covered at 160 °C 3 h until tender; core ≥ 75 °C (record).
+4. Add peeled pearl onions for the last 40 min; reduce the sauce to coat.
+## PURÉE
+1. Char the aubergines over a flame until collapsed; peel; chop.
+2. Make a roux with butter and flour; whisk in the milk; cook 3 min.
+3. Add aubergine and kashkaval; cook 5 min, stirring, until thick and smooth.
+4. To serve: 500 g per portion: shank on the purée with sauce and pearl onions.
+st Braised shanks 0–4 °C 72 h.
+
+@@ 5a3b3962
+## STEW
+1. Dice the lamb 3 cm; brown in the butter in batches.
+2. Add chopped onion 5 min and paste 3 min.
+3. Add the water; braise covered 1 h 15 min.
+4. Add 2 cm carrot and potato dice and peeled pearl onions; cook 25 min.
+5. Add peas 5 min; core ≥ 75 °C (record); season with thyme, salt and pepper.
+6. Hold ≥ 63 °C max 2 h.
+7. Label the hot-hold tray with the time; discard anything left after 2 h.
+8. To serve: 380 g orman kebabı on a warm plate: with 150 g rice pilav; serve above 63 °C.
+st 0–4 °C 72 h.
+
+@@ 62df97da
+## KEBAB
+1. Cut the aubergines into 3 cm rounds; salt 20 min; pat dry; brush with half the oil.
+2. Knead the mince with grated onion, garlic, pul biber and salt; shape 3 cm patties.
+3. Alternate aubergine and patties on skewers or tightly in a GN tray; top with tomato slices and pepper strips.
+4. Drizzle with the remaining oil; bake at 200 °C 35 min; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, covered.
+6. To serve: 300 g with the pan juices, warm flatbread alongside.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 2a483be7
+## KAVURMA
+1. Dice the tail fat 5 mm; slice onion and peppers; cut tomatoes into wedges.
+2. Render the tail fat on a very hot sac or wok until crisp.
+3. Sear the lamb in batches 4 min until browned; core ≥ 63 °C (record).
+4. Add onion and peppers; toss 3 min; add tomato and butter; toss 2 min.
+5. Season with salt, pepper, pul biber and thyme.
+6. To serve: 300 g kavurma in the hot sac or on a warm plate: with lavash; serve at once.
+st Diced raw lamb 0–4 °C 48 h.
+
+@@ af659540
+## TAS KEBABI
+1. Cut the lamb into 3 cm cubes; brown in the butter in batches.
+2. Add peeled whole shallots; brown lightly; add tomato paste and fry 2 min.
+3. Add chopped tomatoes, water, thyme, bay, salt and pepper.
+4. Cover; braise at 160 °C 1 h 30 min until tender; core ≥ 75 °C (record).
+5. Reduce the sauce to coat; hold ≥ 63 °C max 2 h.
+6. Label the hot-hold tray with the time; discard anything left after 2 h.
+7. For cook-chill: cool in 5 cm trays below 10 °C within 90 min (record); reheat once to ≥ 75 °C core.
+8. To serve: 300 g over rice pilaf, sauce spooned over.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 958a3f37
+## SOTE
+1. Cut the chicken into 3 cm pieces; slice onion and peppers; quarter mushrooms; grate the tomatoes.
+2. Sear the chicken in the oil over high heat in batches.
+3. Add onion and garlic 3 min, then peppers and mushrooms; sauté 5 min.
+4. Add tomato, pepper paste and thyme; simmer 15 min until saucy; core ≥ 75 °C (record); season.
+5. Hold ≥ 63 °C max 2 h.
+6. To serve: 300 g sote on a warm plate: with 150 g rice pilav; serve above 63 °C.
+st 0–4 °C 72 h. Hot hold ≥ 63 °C max 2 h. Cooled within 90 min; reheat to ≥ 75 °C.
+
+@@ b0aed379
+## TAVUK
+1. Cut the thighs into 3 cm cubes.
+2. Mix yoghurt, pastes, grated garlic, oil, pul biber, lemon and salt; marinate the chicken 12 h at 0–4 °C.
+3. Thread 150 g per skewer.
+4. Grill over medium-high heat 10–12 min, turning, to ≥ 75 °C core (record).
+## GARNISH
+1. Slice the red onion thin; toss with sumac and chopped parsley.
+2. Warm the lavash on the grill 10 s.
+3. Rest the skewers 2 min off the grill before plating.
+4. To serve: 1 skewer on 40 g lavash with 25 g sumac onion.
+st Marinated raw 0–4 °C 24 h; grill to order to ≥ 75 °C core.
+
+@@ bac86778
+## TESTİ
+1. Cut the beef into 2.5 cm cubes; mix with butter, pepper paste, thyme and salt.
+2. Soak the clay pots 30 min.
+3. Layer beef with sliced onion, pepper, tomato, garlic and mushrooms; add the water.
+4. Seal the opening with dough or foil; place in a cold oven; set to 180 °C; bake 2 h 30 min; core ≥ 75 °C (record).
+5. Hold sealed at ≥ 63 °C max 1 h.
+6. To serve: crack the neck of the pot at the table; pour 350 g into a hot bowl; rice alongside.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 2552f50f
+## KEBAB
+1. Mince lamb and tail fat together with a zırh knife or coarse plate.
+2. Knead with salt, isot and pepper until sticky; chill 2 h.
+3. Shape 120 g onto flat skewers with wet hands.
+4. Grill over charcoal 6–8 min, turning; core ≥ 75 °C (record).
+## SERVE
+1. Grill whole tomatoes and peppers alongside 6 min.
+2. Slice the onion thin; toss with sumac and chopped parsley.
+3. To serve: 260 g per portion on lavash with sumac onion, parsley salad and grilled vegetables.
+st Shaped raw kebabs 0–4 °C 24 h.
+
+@@ e291e1f5
+## SKEWERS
+1. Grate the onion and squeeze; mix the juice with garlic, oil, paste, pul biber, thyme and salt.
+2. Marinate the lamb 6 h at 0–4 °C.
+3. Thread 8–10 pieces on thin wooden skewers, a cube of tail fat every few pieces.
+4. Grill over hot charcoal 4–5 min, turning; core ≥ 63 °C (record).
+## SERVE
+1. Halve and grill the tomatoes 3 min.
+2. Warm the lavash on the grill 10 s.
+3. To serve: 4 small skewers (200 g) on lavash on a warm plate: 20 g sumac onion, 1 grilled pepper; serve at once.
+st Marinated skewers 0–4 °C 48 h.
+
+@@ 7646de98
+## KÖFTE
+1. Grate the onion; squeeze the juice only into the meat.
+2. Knead the meats with juice, crumbs, soda and salt 10 min until sticky.
+3. Rest covered 12 h at 0–4 °C.
+4. Shape 30 g fingers with wet hands.
+5. Grill over hot charcoal 6 min, turning; core ≥ 75 °C (record).
+6. Grill the peppers and halved tomatoes alongside 5 min.
+7. Mix the piyaz (white beans, onion, parsley, oil, vinegar) to order; keep at 0–4 °C.
+8. To serve: 150 g köfte on a warm plate: 1 grilled pepper and tomato, 20 g piyaz, 1 slice bread; serve at once.
+st Raw köfte 0–4 °C 24 h; grill to order to ≥ 75 °C core.
+
+@@ 20239ec4
+## HAMSİ
+1. Remove heads and backbones (butterfly) from the anchovies; keep the tails; rinse; drain.
+2. Toss in corn meal mixed with salt; shake off.
+3. Fan in a hot oiled pan or fry at 180 °C 2 min until crisp; core ≥ 63 °C.
+4. Slice the onion thin; chop the parsley; cut the lemon into wedges.
+5. Drain on a rack 30 s; season with salt.
+6. To serve: 150 g hamsi fanned in a circle on a warm plate: 20 g raw onion, 1 lemon wedge, 1 slice cornbread; serve at once.
+st Raw fish 0–2 °C 24 h; fry to order.
+
+@@ be0784f4
+## RICE
+1. Soak the rice 20 min; drain.
+2. Sweat chopped onion in the butter 5 min; toast the pine nuts 2 min.
+3. Add rice, allspice, pepper and currants; stir 2 min; add hot stock and salt.
+4. Cook covered 12 min; fold in chopped dill and parsley.
+## FISH
+1. Salt the anchovies; line a buttered round tin skin-down in a sunburst, tails over the edge.
+2. Fill with rice; fold the tails over; cover with the remaining fish.
+3. Bake at 200 °C 25 min; core ≥ 75 °C (record); rest 5 min; turn out.
+4. To serve: 1 slice (250 g) of the anchovy-wrapped pilaf: on a warm plate, 1 lemon wedge; serve hot.
+st 0–4 °C 24 h.
+
+@@ 61621dad
+## MÜCVER
+1. Grate the courgettes coarsely; salt; leave 15 min; squeeze very dry in a cloth.
+2. Mix with crumbled feta, eggs, flour, chopped spring onion, dill and mint to a thick batter.
+3. Heat oil 1 cm deep to 170 °C; drop 40 g spoonfuls and flatten slightly.
+4. Fry 2–3 min per side until golden; core ≥ 75 °C; drain on paper.
+## YOGHURT
+1. Beat the yoghurt with grated garlic and 1 g salt; keep at 0–4 °C.
+2. To serve: 3 fritters (120 g), hot, with 50 g garlic yoghurt.
+st Mix 0–4 °C 6 h; fry to order.
+
+@@ cc1daff1
+## FISH
+1. Slice onion and peppers; slice the mushrooms; slice the tomatoes 5 mm; slice the garlic.
+2. Sweat onion, peppers, mushrooms and garlic in the oil in a wide pan 5 min; lay tomato slices on top.
+3. Lay the fillets on top, skin up; add bay, lemon slices, wine and salt.
+4. Cover tightly; steam-braise 10–12 min to ≥ 63 °C core (record).
+5. Scatter chopped parsley.
+6. To serve: 300 g per portion: fish on the vegetables with the juices, on a warm plate; serve at once.
+st Vegetable base 0–4 °C 24 h; fish cooked to order.
+
+@@ 8d2bff65
+## PILAKI
+1. Dice onion, carrot, celeriac and potato 1 cm; slice the garlic.
+2. Sweat in the olive oil 10 min; add chopped tomato, sugar, water and salt; simmer 10 min.
+3. Spread in a GN; lay salted bonito steaks on top; spoon vegetables over; top with lemon slices.
+4. Cover; bake at 180 °C 20–25 min; core ≥ 63 °C (record).
+5. Cool in the dish below 10 °C within 90 min (record); chill.
+6. To serve: 300 g per portion at room temperature with lemon juice and chopped parsley.
+st 0–4 °C 48 h. Cooled within 90 min.
+
+@@ 6c54fcd6
+## TÜRLÜ
+1. Cut aubergine, courgettes and potatoes into 3 cm pieces; beans into 4 cm; trim the okra; slice onion and peppers.
+2. Sweat onion and garlic in the oil 5 min; add tomato paste 2 min.
+3. Layer the vegetables in a GN tray, longest-cooking (potato, beans) at the bottom.
+4. Add chopped tomato, the onion mix, 200 ml water and salt.
+5. Cover; bake at 180 °C 50 min until tender; core ≥ 75 °C.
+6. To serve: 250 g warm or at room temperature with bread or yoghurt.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ e8d9def0
+## PİLAV
+1. Wash the rice until the water runs clear; soak 20 min in warm salted water; drain.
+2. Toast the vermicelli in the butter, stirring, until deep golden.
+3. Add the rice; stir 2 min until coated.
+4. Add the boiling stock and salt; cover; cook on the lowest heat 15 min.
+5. Lay a cloth under the lid; rest 15 min off the heat; fluff.
+6. To serve: 180 g şehriyeli pilav in a warm bowl: as a side to kuru fasulye or kebab; serve above 63 °C.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ f2996795
+## SUGO
+1. Halve the cherry tomatoes; toss with oil, sliced garlic, sugar, thyme, chilli and salt.
+2. Roast cut side up at 150 °C 1 h 15 min until jammy.
+3. Crush half into a sauce; keep half whole.
+## PASTA & BURRATA
+1. Blend the basil leaves with the oil 1 min; strain (basil oil).
+2. Cook the paccheri in boiling salted water 12 min to al dente.
+3. Toss with the sugo and pasta water until glossy; add the whole tomatoes.
+4. Take the burrata out of the fridge 20 min before service.
+5. To serve: 330 g paccheri on a warm plate: 100 g burrata torn on top, basil oil, pepper, 2 basil leaves; serve at once.
+st Sugo 0–4 °C 72 h; cook pasta to order.
+
+@@ 2f3eb595
+## PESTO
+1. Strip the cavolo nero; blanch 2 min; refresh; squeeze dry.
+2. Toast the walnuts at 170 °C 8 min.
+3. Blend with basil, garlic, walnuts, cheese, lemon, oil and salt to a coarse pesto; keep at 0–4 °C under oil.
+## PASTA & GARNISH
+1. Crumble the chestnuts; roast in the butter with sage and chilli 4 min until crisp.
+2. Cook the pasta in boiling salted water to al dente.
+3. Toss with pesto and pasta water off the heat; top with chestnuts and shaved cheese.
+4. To serve: 300 g strozzapreti on a warm plate: chestnuts on top, 5 g vegetarian hard cheese; serve at once.
+st Pesto 0–4 °C 72 h; cook pasta to order.
+
+@@ de0294d4
+## SKEWERS
+1. Cube the halloumi and vegetables 3 cm.
+2. Marinate in oil, lemon, oregano, garlic and pepper 1 h at 0–4 °C.
+3. Thread 20 skewers; chargrill 6–8 min, turning, until charred.
+## LEMON POTATOES
+1. Cut the potatoes into wedges; toss with oil, lemon, stock, garlic, oregano and salt.
+2. Roast at 200 °C 50 min, turning, until the liquid is absorbed and edges crisp.
+## TZATZIKI & PITTA
+1. Mix the yoghurt, squeezed cucumber, garlic, dill, oil, vinegar and salt; rest 1 h at 0–4 °C.
+2. Char the pitta on the grill; cut into triangles.
+3. To serve: 480 g plate: 2 skewers, 150 g lemon potatoes, 40 g tzatziki, pitta triangles, 1 lemon wedge; serve at once.
+st Components 0–4 °C 48 h; finish to order.
+
+@@ 1f46adcb
+## BEANS
+1. Slice the leek 1 cm; wash; sweat in oil and butter with garlic and thyme 15 min.
+2. Deglaze with the wine; reduce by half.
+3. Add beans, stock, cream and mustard; simmer 10 min.
+4. Fold in the shredded cavolo nero and lemon zest; season; core ≥ 75 °C; fill gratin dishes.
+## CRUMB & BREAD
+1. Mix crumbs, cheese, zest, chopped parsley and oil; scatter over the beans.
+2. Bake at 200 °C 20 min until bubbling and golden.
+3. Slice and grill the sourdough.
+4. To serve: 420 g per portion (370 g beans, 90 g crumb & bread), with grilled sourdough.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.

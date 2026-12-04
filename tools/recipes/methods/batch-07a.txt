@@ -1,0 +1,353 @@
+#! Method rewrite batch 07a · 04.12.2026 · Special diets (low-FODMAP, low-GI, low-sodium), staff canteen cook-chill and staff meals, Americas street food.
+
+@@ 3a1293ea
+## SALMON & GARNISH
+1. Halve the baby potatoes; cover with cold water and 8 g salt; simmer 15–18 min until a knife slides in; drain and keep hot at ≥ 63 °C.
+2. Top the green beans; blanch in boiling salted water 3 min; refresh in iced water; drain (weigh 70 g per plate to stay within the low-FODMAP limit).
+3. Pat the salmon dry; season with the remaining salt; heat the oil in a heavy pan until it shimmers.
+4. Lay the salmon skin side down; press flat 10 s; cook 4 min until the skin is crisp.
+5. Turn onto a tray; finish at 180 °C 4 min to 52–55 °C core for pink or ≥ 63 °C fully cooked (record).
+6. Melt the butter at 60 °C with chopped chives (3 mm), lemon zest and juice; reheat the beans in a little of it 1 min.
+7. To serve: 370 g per portion: salmon on a warm plate with potatoes and green beans, lemon-chive butter spooned over, lemon wedge beside; low-FODMAP label on the ticket; serve at once.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 66e6dc0c
+## CRUMBLE
+1. Melt the butter with the maple syrup; rub into the gluten-free oats and pumpkin seeds until clumpy.
+2. Spread 1 cm thick on a lined tray; bake at 170 °C 15 min, stirring every 5 min, until golden.
+3. Cool on the tray (it crisps as it cools); break into 1 cm clusters; store airtight.
+## POT
+1. Hull the strawberries; peel the kiwi; cut both into 1 cm dice; keep at 0–4 °C.
+2. Stir the lactose-free yoghurt smooth; spoon 60 g into each glass, add 50 g fruit, repeat once.
+3. Cover and hold at 0–4 °C; label low-FODMAP and the guest/room.
+4. To serve: 260 g per portion (36 g crumble, 220 g pot); scatter the crumble on top at service; serve on a chilled plate.
+st 0–4 °C 24 h without crumble; crumble airtight 1 week.
+
+@@ abdd6e19
+## TAGINE
+1. Dice the onion 5 mm; cut carrots, courgettes and peppers into 2 cm pieces; crush the garlic.
+2. Sweat the onion in the oil 8 min without colour; add garlic and ras el hanout 1 min.
+3. Add carrots, tomatoes and water; simmer covered 10 min.
+4. Add peppers, courgettes and chickpeas; simmer 15 min until the carrots are tender; core ≥ 75 °C (record).
+5. Season with the salt; stir in chopped coriander; hold ≥ 63 °C max 2 h.
+## BULGUR
+1. Bring the water to the boil; pour over the bulgur in a deep gastronorm; cover with film.
+2. Stand 15 min; fluff with a fork; hold covered at ≥ 63 °C.
+3. To serve: 320 g tagine, 60 g bulgur in a warm bowl; low-GI label on the ticket.
+st Tagine: blast chill below 10 °C within 90 min, 0–4 °C 72 h.
+
+@@ 9489080b
+## MEATBALLS
+1. Grate the onion and squeeze; chop the parsley; mix with turkey, oats, eggs, salt and pepper 2 min until sticky.
+2. Shape 40 × 40 g balls with wet hands; lay on a lined tray; chill 15 min to firm.
+3. Roast at 200 °C 14 min to ≥ 75 °C core (record).
+## SAUCE & COURGETTE
+1. Sweat the sliced garlic in the oil 1 min; add the tomatoes; simmer 20 min until thick; tear in the basil; season.
+2. Add the meatballs; simmer 5 min, coating in sauce; core ≥ 75 °C; hold ≥ 63 °C max 2 h.
+3. Cut the courgettes into ribbons with a peeler; blanch 30 s in boiling water; drain well.
+4. To serve: 4 meatballs (160 g) with 120 g sauce on 80 g courgette ribbons in a warm bowl; low-GI label.
+st Meatballs in sauce: blast chill below 10 °C within 90 min, 0–4 °C 72 h.
+
+@@ 3aa276fc
+## CHILLI
+1. Dice onion and peppers 1 cm; crush the garlic.
+2. Brown the turkey mince in the oil over high heat 8 min, breaking it up.
+3. Add onion, garlic and peppers 8 min; add cumin, paprika and chilli 1 min; add tomato paste 2 min.
+4. Add the tomatoes; simmer 30 min, stirring.
+5. Add the beans; simmer 10 min; core ≥ 75 °C (record); season (no sugar: sweetness comes from peppers and paste).
+## BROWN RICE
+1. Rinse the rice until the water runs clear; add water and salt; bring to the boil.
+2. Cover; simmer 30 min; rest off the heat 10 min; fluff; hold ≥ 63 °C.
+3. To serve: 430 g per portion (300 g chilli, 130 g brown rice), on a warm plate, above 63 °C; low-GI label.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 3c9a2edd
+## SALMON
+1. Portion the salmon into 10 × 150 g pieces; check for pin bones; keep at 0–4 °C.
+2. Chop parsley and dill fine; mix with lemon zest, pepper and oil (no salt).
+3. Press 8 g herb crust on each fillet; lay on a lined tray.
+4. Bake at 180 °C combi 50 % humidity 10–12 min to 52–55 °C core for pink or ≥ 63 °C fully cooked (record).
+## QUINOA & GREENS
+1. Rinse the quinoa; simmer in unsalted water 15 min; rest covered 5 min; fluff.
+2. Cut the broccoli into 3 cm florets; top the beans.
+3. Steam broccoli and beans 4 min; toss with lemon juice and oil.
+4. To serve: 145 g salmon, 120 g quinoa, 75 g greens on a warm plate; low-sodium label, pepper and lemon on the side.
+st Cooked salmon 0–4 °C 48 h; quinoa 0–4 °C 72 h.
+
+@@ 380cb2d3
+## STEW
+1. Cut the beef into 4 cm cubes; pat dry; dust with the flour.
+2. Brown hard in batches in the oil (deep colour replaces salt); set aside.
+3. Cut carrots and celeriac into 2 cm pieces; slice the onion; crush the garlic; sweat 8 min in the same pan.
+4. Add paprika and chopped tomatoes; deglaze with the wine; reduce by half.
+5. Return the beef; add water, thyme, rosemary and bay; cover; braise at 160 °C 2 h.
+6. Add 3 cm potato pieces; braise 40 min until the beef is tender; core ≥ 75 °C (record); add pepper and 5 g salt for 10 plates only.
+7. To serve: 400 g per portion in a warm bowl or deep plate, 2 g chopped parsley; no salt on the pass, lemon and pepper on the side; low-sodium label; serve above 63 °C.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 5b47f591
+## COD
+1. Portion the cod into 10 × 160 g pieces; pat dry; keep at 0–4 °C.
+2. Blend almonds, parsley, dill, zest and oil to a green crumb.
+3. Press 15 g crumb on top of each piece; lay on a lined tray.
+4. Bake at 200 °C 8–10 min to 55 °C core for just-set or ≥ 63 °C fully cooked (record).
+## POTATOES & BROCCOLI
+1. Halve the potatoes; steam 18–20 min until tender.
+2. Cut the broccoli into 3 cm florets; steam 4 min.
+3. Dress both with lemon juice and pepper; 3 g salt for 10 plates only.
+4. To serve: 380 g per portion (150 g cod, 230 g potatoes & broccoli), on a warm plate, above 63 °C; low-sodium label.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ b7b393d1
+## PORK
+1. Trim the tenderloin of sinew and silver skin; rub with oil, chopped sage and pepper.
+2. Sear in a hot pan 6 min, turning, until browned all over.
+3. Roast at 180 °C 12–15 min to 63–65 °C core (record); rest 8 min; slice 1.5 cm.
+## APPLE & SQUASH
+1. Peel and deseed the squash; cut into 3 cm cubes; toss with oil and thyme.
+2. Roast at 200 °C 25 min, turning once.
+3. Core the apples; cut into 2 cm wedges; add for the last 10 min; splash with cider vinegar.
+4. To serve: 150 g pork, 210 g squash and apple on a warm plate; low-sodium label, pepper on the side.
+st Cooked pork 0–4 °C 72 h; squash 0–4 °C 72 h.
+
+@@ 8f28771e
+## CHICKEN & JUS
+1. Crush the garlic; chop rosemary and thyme; zest the lemons; rub over the chicken with the oil.
+2. Sear skin side down 4 min until golden; roast at 190 °C 18–22 min to ≥ 75 °C core (record); rest 5 min.
+3. Deglaze the tray with the wine and lemon juice; reduce by half.
+4. Add the unsalted stock; reduce by half; mount with the cold unsalted butter; hold ≥ 63 °C.
+## ROAST ROOTS
+1. Cut carrots and parsnips into 6 cm batons; cut the red onion into 8 wedges.
+2. Toss with oil; roast at 200 °C 30 min, turning once.
+3. Season with pepper and 4 g salt for 10 plates only.
+4. To serve: 380 g per portion: chicken supreme sliced in 2 on a warm plate with the garnish, 40 ml lemon-herb jus; low-sodium label; serve above 63 °C.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ fc2cd1ea
+## PASTA
+1. Slice the garlic thin; halve a quarter of the tomatoes.
+2. Heat the oil; add garlic and chilli 30 s; add the tomatoes; cook over high heat 6–8 min until they blister and burst.
+3. Toast the pine nuts in a dry pan at medium heat 3 min until golden.
+4. Cook the spaghetti in unsalted boiling water 9 min to al dente; keep 200 g cooking water.
+5. Toss the pasta with the tomatoes, torn basil, lemon zest and cooking water until glossy.
+6. Spoon ricotta (low-salt cheese) and pine nuts on top.
+7. To serve: 300 g per portion in a warm bowl, blistered tomatoes on top, basil leaves; no added salt, pepper and lemon on the side; low-sodium label; serve at once.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 9ec5378e
+## CURRY
+1. Slice the onions; grate garlic and ginger; peel the sweet potatoes and cut 2 cm dice.
+2. Fry the onions in the oil 20 min until golden; add garlic, ginger and curry powder 2 min.
+3. Add the tomatoes; cook 10 min until the oil separates.
+4. Add sweet potato, coconut milk and water; simmer 20 min until just tender.
+5. Add chickpeas 10 min, then spinach 3 min; core ≥ 75 °C (record); season.
+6. Cook-chill in 5 cm trays below 10 °C within 90 min (record); label.
+7. Regenerate to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+8. To serve: 300 g with rice.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+@@ 35c9e2c8
+## CACCIATORE
+1. Cut the thighs in half; season; brown in batches in the oil; set aside.
+2. Slice onion and peppers 1 cm; quarter mushrooms; sweat 15 min; add garlic 2 min.
+3. Add the wine; reduce by half.
+4. Add tomatoes, rosemary and chicken; simmer 35 min; core ≥ 75 °C (record); add olives; season.
+5. Cook-chill in 4 cm trays below 10 °C within 90 min (record); label.
+6. Regenerate to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+7. To serve: 320 g with pasta or polenta.
+st Cook-chill 0–4 °C 72 h.
+
+@@ 15745e5f
+## FILLING
+1. Poach the pollock and haddock in the milk 5 min below the boil; lift out; flake; keep the milk.
+2. Melt the butter; add the flour; cook 3 min; whisk in the hot milk; simmer 10 min.
+3. Fold in peas, quartered eggs, parsley and fish; season; spread into 4 GN trays.
+## MASH
+1. Peel the potatoes; boil 20 min; drain; mash with butter and salt.
+2. Pipe over the filling; bake at 190 °C 30 min to ≥ 75 °C core (record).
+3. Cook-chill below 10 °C within 90 min (record); label.
+4. Regenerate to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+5. To serve: 350 g with peas or greens.
+st Cook-chill 0–4 °C 48 h (fish).
+
+@@ d5fea687
+## MAC & CHEESE
+1. Cook the macaroni 7 min (just under); refresh; drain; oil lightly.
+2. Slice the leeks 5 mm; sweat in 200 g butter 10 min.
+3. Make a roux with the remaining butter and flour; cook 3 min; whisk in hot milk; simmer 10 min.
+4. Add leeks, 3.5 kg grated cheddar, mustard and salt; fold in the pasta.
+5. Fill 4 GN trays; top with crumbs and the remaining cheese; bake at 190 °C 25 min to ≥ 75 °C core (record).
+6. Cook-chill below 10 °C within 90 min (record); label; regenerate to ≥ 75 °C core.
+7. To serve: 300 g with salad.
+st Cook-chill 0–4 °C 72 h.
+
+@@ 1a806a8e
+## STROGANOFF
+1. Cut the pork into 1 × 5 cm strips; sear in batches in hot oil; set aside.
+2. Slice onions and mushrooms; fry 15 min until golden.
+3. Add paprika and flour 2 min; add the stock; return the pork; simmer 40 min until tender.
+4. Off the boil stir in sour cream, mustard and sliced gherkins; core ≥ 75 °C (record), do not boil after; add parsley.
+5. Cook-chill below 10 °C within 90 min (record); label.
+6. Regenerate gently to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+7. To serve: 260 g with rice or buttered noodles.
+st Cook-chill 0–4 °C 72 h.
+
+@@ b3829625
+## DAL
+1. Rinse the lentils; simmer in the water with turmeric 30 min, stirring, until broken down.
+2. Fry the cumin seeds in the oil 30 s; add sliced onion 15 min; garlic and ginger 2 min; tomatoes 10 min.
+3. Stir the onion mix into the dal; add spinach and garam masala; simmer 5 min; core ≥ 75 °C (record).
+4. Season with salt and lemon juice.
+5. Cook-chill below 10 °C within 90 min (record); label (dal thickens; loosen with water on regeneration).
+6. Regenerate to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+7. To serve: 300 g with rice or chapati.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+@@ d63226a4
+## STEW
+1. Cut the pork into 3 cm cubes; brown in batches in the oil.
+2. Slice the chorizo 5 mm; fry until it releases its oil.
+3. Add sliced onion and peppers 15 min; garlic and paprika 2 min.
+4. Add tomatoes, stock, bay and the pork; braise covered 1 h 15 min.
+5. Add the beans 15 min; core ≥ 75 °C (record); season.
+6. Cook-chill below 10 °C within 90 min (record); label; regenerate to ≥ 75 °C core.
+7. To serve: 300 g with crusty bread.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+@@ 484c7163
+## CURRY
+1. Cut the chicken into 2 cm strips; cut beans into 3 cm lengths and courgettes into half-moons.
+2. Fry the paste in the oil 3 min; add half the coconut milk; boil until it splits and is fragrant.
+3. Add the chicken 10 min; add remaining coconut milk, stock, fish sauce, sugar and lime leaves; simmer 15 min.
+4. Add beans and courgette 8 min; core ≥ 75 °C (record); add basil.
+5. Cook-chill below 10 °C within 90 min (record); label.
+6. Regenerate to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+7. To serve: 280 g with jasmine rice.
+st Cook-chill 0–4 °C 72 h.
+
+@@ a8091421
+## MEATBALLS
+1. Grate the onion; crush the garlic; chop the parsley; mix with turkey, crumbs, eggs, salt and pepper 2 min.
+2. Roll 30 g balls (400); bake on lined trays at 200 °C 15 min to ≥ 75 °C core (record).
+## SAUCE
+1. Sweat the chopped onion and garlic in the oil 10 min.
+2. Add tomatoes and sugar; simmer 40 min; season; add torn basil.
+3. Combine with the meatballs; simmer 10 min; core ≥ 75 °C.
+4. Cook-chill below 10 °C within 90 min (record); label.
+5. Regenerate to ≥ 75 °C core; hold ≥ 63 °C max 2 h.
+6. To serve: 4 meatballs with 160 g sauce, pasta or rice.
+st Cook-chill 0–4 °C 72 h; −18 °C 2 months.
+
+@@ 6ccf4df8
+## FISH
+1. Check fillets for bones; portion 150 g; keep at 0–4 °C.
+2. Melt the butter; mix with crumbs, chopped parsley, crushed garlic and lemon juice.
+3. Lay the fish on lined GN trays; season; press 12 g crumb on each.
+4. Bake at 200 °C dry combi 12–15 min until the flesh flakes and the core is ≥ 63 °C (record).
+5. Hold ≥ 63 °C max 30 min, uncovered so the crumb stays crisp.
+6. To serve: 160 g fish with 200 g boiled potatoes and 80 g peas.
+st Cooked fish is not re-chilled for staff service; discard leftovers.
+
+@@ c9a7e2d6
+## KOFTA
+1. Grate the onion and squeeze; mix with lamb, chopped parsley, garlic, spices and salt; knead 3 min.
+2. Shape 150 × 43 g oval kofta; chill 30 min (0–4 °C max 24 h).
+3. Roast on oiled trays at 220 °C dry 12 min to ≥ 75 °C core (record).
+4. Hold ≥ 63 °C max 1 h.
+## TO SERVE
+1. Grate the cucumber; salt; squeeze dry; mix with the yoghurt; keep at 0–4 °C.
+2. Warm the flatbreads on the griddle 20 s per side.
+3. To serve: 3 kofta (130 g) in 80 g flatbread with 50 g cucumber yoghurt.
+st Raw mix 0–4 °C 24 h; cooked kofta blast chill below 10 °C within 90 min, 0–4 °C 72 h.
+
+@@ 7bb7edf9
+## STEW
+1. Dice onion, carrot and celery 1 cm; quarter mushrooms.
+2. Brown mushrooms in batches in hot oil 8 min; remove.
+3. Sweat the vegetables 10 min; add garlic and tomato paste 3 min; add rinsed barley, stock, thyme and bay.
+4. Simmer 40 min until the barley is tender; return mushrooms 5 min; core ≥ 75 °C (record); season.
+5. Hold ≥ 63 °C max 2 h, loosening with hot stock.
+6. Label the hot-hold tray with the time; discard anything left after 2 h.
+7. To serve: 320 g with 50 g bread.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h; −18 °C 2 months.
+
+@@ c3bbbe84
+## PORK
+1. Cut the pork into 5 cm chunks; rub with cumin, oregano and salt.
+2. Braise covered with sliced onion, garlic and orange juice at 160 °C combi steam 2 h 30 min until tender; core ≥ 75 °C (record).
+3. Shred; reduce the liquid by half and fold back; add lime juice.
+4. Hold ≥ 63 °C max 2 h.
+## TO ASSEMBLE
+1. Shred the cabbage 2 mm; keep at 0–4 °C.
+2. Warm the tortillas on a dry griddle 15 s per side; keep in a cloth.
+3. To serve: 3 tortillas (60 g), 140 g pork, 30 g cabbage, 20 g salsa.
+st Pork: blast chill below 10 °C within 90 min, 0–4 °C 72 h, −18 °C 2 months.
+
+@@ b7e46bd0
+## CASSEROLE
+1. Brown the sausages on oiled trays at 200 °C dry 15 min; cut each in 3.
+2. Sweat sliced onion and 1 cm carrot dice 15 min; add garlic, paprika and tomato paste 3 min.
+3. Add tomatoes, stock, thyme, sausages and beans; simmer covered 30 min to ≥ 75 °C core (record).
+4. Season; hold ≥ 63 °C max 2 h, stirring every 30 min.
+5. Label the hot-hold tray with the time; discard anything left after 2 h.
+6. For cook-chill: cool in 5 cm trays below 10 °C within 90 min (record) and reheat once to ≥ 75 °C core.
+7. To serve: 330 g in a bowl with 60 g crusty bread.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ f1f09215
+## BAURU
+1. Slice the roast beef 2 mm; slice tomatoes 5 mm; slice gherkins lengthways.
+2. Melt the mozzarella in a pan with butter and water over low heat (or bain-marie) 3–4 min into a soft, stretchy mass.
+3. Warm the beef in a covered pan 2 min to ≥ 63 °C.
+4. Split the rolls; remove some crumb; toast the cut sides on the griddle 1 min.
+5. Fill each roll with 90 g beef, 50 g melted cheese, tomato and gherkin; season with oregano and salt.
+6. To serve: 1 Bauru (280 g), cut in half: in paper or on a plate; serve at once.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ ab29c2a7
+## ROAST BEEF & JUS
+1. Rub the beef with oregano, pepper, chilli and salt; sear on all sides.
+2. Roast at 160 °C to 55 °C core (record); cool; chill below 10 °C within 90 min (record).
+3. Slice paper-thin on a slicer; keep at 0–4 °C.
+4. Simmer the stock with the roasting juices, sliced onion, garlic and oregano 20 min (jus); strain; hold ≥ 63 °C.
+## SANDWICH
+1. Slice the green peppers into strips; sauté in the oil 6 min until soft.
+2. Warm 150 g beef in the jus 30 s; pile into the split roll; add peppers and giardiniera; dip the whole sandwich in jus ('wet').
+3. To serve: 1 Italian beef (360 g): roll dipped in jus, 30 g giardiniera, 20 g sweet peppers; serve at once in paper.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ 51ea7439
+## CHOPPED BEEF
+1. Dice the onion 5 mm; heat the griddle to 220 °C.
+2. Smash 180 g mince per portion on the griddle with onion, garlic powder, salt and pepper.
+3. Chop with two spatulas as it browns 4–5 min; core ≥ 75 °C (record).
+4. Lay 2 cheese slices over; chop through until melted.
+## HERO
+1. Shred the lettuce 3 mm; slice the tomatoes 5 mm.
+2. Split and toast the roll on the griddle 1 min; spread with mayo; fill with the beef; add lettuce, tomato and ketchup.
+3. To serve: 1 chopped cheese hero (330 g): lettuce, tomato, mayo, ketchup; wrap in paper, cut in half, serve at once.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ 6e21ca4f
+## COMPLETO
+1. Dice the tomatoes 5 mm; drain; season.
+2. Mash the avocado with lime juice and salt to a coarse purée; cover with film on the surface.
+3. Squeeze and warm the sauerkraut 3 min.
+4. Simmer the sausages 6 min to ≥ 75 °C core (record); hold in hot water ≥ 63 °C max 1 h.
+5. Steam the rolls 1 min until soft.
+6. Fill each roll: sausage, 20 g sauerkraut, 40 g tomato, 60 g avocado; pipe a thick line of mayo.
+7. To serve: 1 completo (300 g): tomato, avocado and mayo on top; serve at once.
+st Components 0–4 °C 48 h; assemble to order, serve within 15 min.
+
+@@ 210750d5
+## BATTER
+1. Whisk corn meal, flour, sugar, baking powder and salt.
+2. Beat eggs, honey and buttermilk; whisk into the dry mix to a thick batter.
+3. Rest 10 min; pour into a tall cup for dipping; keep at 0–4 °C max 24 h.
+## DOGS
+1. Pat the sausages dry; push a skewer lengthways through each.
+2. Dust in the cornflour; dip and twist in the batter to coat evenly.
+3. Fry at 175 °C 3–4 min, turning, until deep golden; core ≥ 75 °C (record).
+4. Drain on a rack 1 min.
+5. To serve: 2 corn dogs (200 g) on sticks with 15 g mustard and 15 g ketchup; serve at once.
+st Fry to order; prepared batter 0–4 °C 24 h.
