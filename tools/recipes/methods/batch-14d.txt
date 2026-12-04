@@ -1,0 +1,331 @@
+#! Method rewrite batch 14d · 04.12.2026 · North African soups, Burmese, Chinese, Filipino, Himalayan, Hunan, Japanese, Korean, Malaysian-Indonesian and Mongolian soups.
+
+@@ 7149f546
+## BISSARA
+1. Soak the fava 6 h in cold water at 0–4 °C; drain; rinse.
+2. Simmer with the peeled garlic in the water 1 h, skimming, until completely broken down.
+3. Blend until smooth; season with salt; adjust to a thick pouring consistency with hot water.
+4. Bring back to the boil; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens (check guests for favism).
+6. To serve: 300 g at ≥ 75 °C in a warm bowl, 10 g olive oil, 0.3 g each of cumin and paprika and a squeeze of lemon; bread alongside.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ b2be7e72
+## CHORBA
+1. Cut the lamb into 2 cm cubes; chop the onion; grate the tomatoes.
+2. Brown the lamb with the onion in the oil 8 min.
+3. Add the tomato, tomato paste, cinnamon, paprika, pepper and the water; simmer 1 h.
+4. Rinse the freekeh; add; simmer 30 min, stirring now and then, until tender.
+5. Add the chickpeas and salt; simmer 10 min; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h (loosen with hot water), or cool below 10 °C within 90 min; label with allergens (gluten).
+7. To serve: 350 g at ≥ 75 °C in a warm bowl, finished with chopped coriander and mint; lemon wedge alongside.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 5c07a854
+## SOUP
+1. Keep the fish at 0–4 °C; check for bones; cut into 3 cm pieces.
+2. Chop the onion, garlic and celery; sweat in the oil 8 min.
+3. Add the tomato paste, harissa and caraway; fry 2 min.
+4. Add the stock; simmer 15 min; add the orzo; cook 8 min.
+5. Add the fish; poach 5 min; core ≥ 63 °C (record).
+6. Season with lemon and salt; finish with chopped parsley.
+7. Hold the base ≥ 63 °C max 2 h (add fish to order), or cool below 10 °C within 90 min; label with allergens (gluten, fish, celery).
+8. To serve: 350 g chorba hout in a warm bowl, 1 lemon wedge, 5 g harissa on the side; serve above 75 °C at the pass.
+st Base 0–4 °C 72 h; add fish to order.
+
+@@ 84b35ffb
+## DOBARA
+1. Soak the chickpeas and broad beans 12 h at 0–4 °C; drain.
+2. Simmer in the water 1 h 30 min, skimming, until tender.
+3. Pound the garlic, harissa, cumin and paprika to a paste.
+4. Fry the paste with the tomato paste in the oil 3 min; add to the pot; simmer 15 min; core ≥ 75 °C (record).
+5. Season with salt; add the lemon juice off the heat.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens (check guests for favism).
+7. To serve: 350 g per portion in a warm bowl with 5 g olive oil, a lemon wedge and bread; serve above 63 °C.
+st 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 94a32832
+## SOUP
+1. Rinse the barley grits in a fine sieve.
+2. Simmer in the water with the salt and aniseed 30 min, stirring often so it does not catch.
+3. Add the milk; simmer 15 min until creamy; core ≥ 75 °C (record).
+4. Hold at 63–75 °C max 2 h, stirring every 15 min, or cool below 10 °C within 90 min.
+5. Label with allergens (gluten, milk).
+6. To serve: 300 g per portion in a warm bowl, finished with 7 g butter; serve hot at breakfast or iftar.
+st 0–4 °C 48 h; loosen with milk when reheating to ≥75 °C.
+
+@@ ffdfb1bb
+## MOLOKHIA
+1. Poach the chicken with the onion, cardamom and bay in the water 50 min; core ≥ 75 °C (record).
+2. Strain 1.5 l broth; roast the chicken at 220 °C 15 min until golden.
+3. Simmer the molokhia in the broth 5 min (do not boil long or it turns slimy).
+4. Ta'leya: fry the crushed garlic and ground coriander in the ghee until golden; stir in sizzling.
+5. Season; hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## RICE
+1. Toast the vermicelli in the butter until golden; add the rinsed rice and 750 g water; cook covered 18 min.
+2. Rest 5 min; fluff; hold ≥ 63 °C or cool below 10 °C within 90 min (Bacillus cereus).
+3. Label with allergens (gluten, milk).
+4. To serve: 420 g per portion (320 g molokhia with chicken, 135 g rice) in a warm bowl, above 63 °C.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ d457d94e
+## SOUP
+1. Rinse the lentils until the water runs clear.
+2. Dice the onion and carrot; chop the garlic and tomatoes.
+3. Sweat the onion, carrot and garlic in the butter 8 min; add the lentils, tomato, cumin and stock.
+4. Simmer 25 min until soft; blend smooth; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+6. To serve: 300 g at ≥ 75 °C in a warm bowl, 6 g crispy onions on top, lemon wedge.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 8343f7e0
+## BROTH
+1. Keep the fish at 0–4 °C. Poach it in the stock with the bruised lemongrass 10 min; flake; keep the stock.
+2. Pound the shallot, garlic, ginger, turmeric and chilli to a paste; fry in the oil 5 min.
+3. Add the fish, shrimp paste and stock; whisk in the toasted flours slaked in cold water.
+4. Simmer 20 min with the sliced banana stem; season with fish sauce and pepper; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## SERVICE
+1. Boil the eggs 9 min; peel; halve. Cook the noodles; refresh; portion.
+2. Label with allergens (crustaceans, egg, fish, celery).
+3. To serve: 120 g noodles in a warm bowl, 360 g broth over, half an egg, coriander and lime.
+st Broth 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 9b0c7ab4
+## SOUP
+1. Soak the dried scallops 1 h in warm water; keep the water.
+2. Blanch the ribs 5 min; rinse.
+3. Simmer the ribs with the scallops, their water, sliced ginger and wine in the water 1 h; skim.
+4. Peel the melon; cut into 3 cm cubes; add; simmer 20 min until translucent.
+5. Season with salt and white pepper; core ≥ 75 °C (record); finish with spring onion.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, sulphites, molluscs).
+7. To serve: 400 g per portion with ribs and melon in a warm bowl; serve above 63 °C.
+st 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 6c64eee7
+## BROTH
+1. Blanch the shank 10 min; rinse.
+2. Simmer 3 h 30 min with the onion and pepper; skim; core ≥ 75 °C (record).
+3. Season with fish sauce; keep the marrow in the bone.
+## VEGETABLES
+1. Cut the corn into 4 cm rounds; simmer in the broth 10 min; add the cabbage and bok choy 3 min.
+2. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (fish).
+3. To serve: 500 g per portion (350 g broth with shank, 160 g vegetables) in a warm bowl, above 63 °C.
+st Broth 0–4 °C 72 h; remove fat cap; reheat ≥ 75 °C.
+
+@@ 47874f62
+## BROTH & PORK
+1. Blanch the ribs 5 min; rinse.
+2. Simmer with the water, onion and tomatoes 1 h 15 min until tender; core ≥ 75 °C (record); skim.
+3. Season with tamarind and fish sauce to a clear, sharp sourness.
+## VEGETABLES
+1. Cut the daikon 1 cm, the beans 5 cm and the aubergine 2 cm.
+2. Add the daikon 8 min, the aubergine and beans 4 min, the chillies and kangkong 1 min before service.
+3. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (fish).
+4. To serve: 450 g per portion (320 g broth and pork, 125 g vegetables) in a warm bowl, above 63 °C.
+st Broth and ribs 0–4 °C 72 h; add vegetables on reheating to ≥ 75 °C.
+
+@@ 26995cc9
+## SOUP
+1. Slice the ginger into matchsticks; crush the garlic; slice the onion.
+2. Sweat the ginger, garlic and onion in the oil 3 min; add the chicken and fish sauce; cook 5 min.
+3. Add the stock; simmer 30 min; core ≥ 75 °C (record).
+4. Peel and seed the papaya; cut into wedges; add 10 min; add the spinach (or chilli leaves) at the end.
+5. Season with pepper; hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (fish, celery).
+6. To serve: 450 g per portion with a chicken piece in a warm bowl, rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 71937a7b
+## CURRY
+1. Rinse the bamboo shoots twice; cut the potatoes into 2 cm cubes.
+2. Heat the mustard oil to smoking; cool slightly; fry the fenugreek 20 s until dark.
+3. Add the onion 8 min, the garlic and ginger 2 min, the spices 30 s.
+4. Add the tomato 5 min, then the potato, bamboo, beans and water; simmer 25 min until the potato softens and thickens the broth; core ≥ 75 °C (record).
+5. Season; finish with coriander.
+6. Hold ≥ 63 °C max 2 h, or cool 60 → 10 °C within 90 min; label with allergens (mustard).
+7. To serve: 350 g in a warm bowl with sel roti or rice.
+st 0–4 °C 72 h (cool 60 → 10 °C in 90 min); reheat ≥ 75 °C.
+
+@@ a44155be
+## TOPPING
+1. Cut the pork into 2 cm cubes; blanch 3 min; drain.
+2. Caramelise the sugar in the oil; add the pork 3 min; add the ginger, star anise, soys, wine and water.
+3. Braise covered 1 h until tender; core ≥ 75 °C (record); cool below 10 °C within 90 min if not used.
+## SOUP & NOODLES
+1. Season the hot broth; core ≥ 75 °C (record).
+2. Blanch the noodles 20 s and the pak choi 1 min.
+3. Label with allergens (gluten, soya, celery, sulphites).
+4. To serve: 150 g noodles, 300 g broth, 40 g pak choi, 110 g pork with its sauce, 15 g pickles, spring onion and chilli oil per bowl.
+st Braised pork 0–4 °C 72 h; broth 0–4 °C 72 h (reheat ≥ 75 °C).
+
+@@ 4faf1202
+## SOUP
+1. Heat the dashi; season with soy, salt and mirin.
+2. Thicken lightly with the starch slurry (helps the egg float in clouds).
+3. Beat the eggs; grate the ginger and squeeze the juice; cut the mitsuba 3 cm.
+4. At a bare simmer pour the egg in a thin stream through a slotted spoon; wait 10 s; stir once; core ≥ 75 °C (record).
+5. Make to order; label the dashi base with allergens (gluten, egg, fish, soya).
+6. To serve: 220 g per portion in a warm bowl with mitsuba and a few drops of ginger juice.
+st Make to order from hot dashi base (base 0–4 °C 72 h).
+
+@@ 91912b1c
+## MISO SOUP · 10 PORTIONS
+1. Cut the tofu into 1 cm cubes; slice the spring onion.
+2. Bring the dashi to a simmer; add the tofu and wakame 1 min.
+3. Turn the heat to low; whisk the miso through a small sieve into the pot.
+4. Do not boil after adding the miso; core ≥ 75 °C (record).
+5. Hold ≤ 80 °C max 1 h; label with allergens (fish, soya).
+6. To serve: 220 ml per portion in a lidded lacquer bowl, tofu and wakame inside, spring onion on top; serve at 70–80 °C.
+st Hold ≤ 80 °C 1 h. Dashi base: 0–4 °C 72 h.
+
+@@ 26c0a38c
+## SOUP
+1. Cut the daikon and carrot icho-giri (quarter moons), the burdock sasagaki and the taro into chunks; tear the konnyaku and parboil 2 min.
+2. Fry the pork in the sesame oil 2 min; add the vegetables 3 min.
+3. Add the dashi and sake; simmer 15 min until tender, skimming.
+4. Add the tofu; dissolve the miso off the boil; core ≥ 75 °C (record); do not boil after the miso.
+5. Hold the base before miso ≥ 63 °C or cool below 10 °C within 90 min; label with allergens (fish, soya, sesame).
+6. To serve: 330 g per portion in a warm bowl with sliced leek and shichimi.
+st Base before miso 0–4 °C 72 h; add miso to order.
+
+@@ c845fdf9
+## SOUP
+1. Soak the ribs in cold water 1 h at 0–4 °C to draw the blood; blanch 5 min; rinse each rib.
+2. Simmer the ribs with the onion, garlic, ginger and whole radish 2 h, skimming, until tender.
+3. Strain; chill to lift the fat; slice the radish.
+4. Fry thin egg sheets (yolk and white separately); cut into ribbons.
+5. Season the broth with soy and salt; reheat with the ribs, radish and soaked noodles; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, soya).
+7. To serve: 600 g per portion in a warm bowl with egg ribbons, jujube and spring onion.
+st 0–4 °C 72 h; −18 °C 2 months.
+
+@@ 5aa94d09
+## STEW
+## SEASONING
+## FINISH
+1. Soak the bones 2 h in cold water at 0–4 °C; blanch 10 min; rinse and trim.
+2. Simmer with the onion, ginger, doenjang and water 90 min until the meat pulls away.
+3. Mix the seasoning; add to the pot with the whole peeled potatoes and blanched cabbage; simmer 30 min; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, fish, soya).
+5. To serve: 600 g per portion in a hot pot at the table, finished with perilla leaves, perilla seed powder and spring onion.
+st 0–4 °C 72 h.
+
+@@ 97357c97
+## SOUP
+1. Simmer the bones and shin 3 h; skim; remove the shin and slice; strain the broth.
+2. Blanch the cabbage; squeeze; dress with the doenjang, gochugaru and garlic.
+3. Add to the broth with the sprouts and beef; simmer 20 min; season with soy; core ≥ 75 °C (record).
+4. Finish with sliced leek.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, soya).
+6. To serve: 500 g per portion in a warm bowl, rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 9bfd6f24
+## SOUP
+1. Rinse the sprouts; remove the husks.
+2. Bring the stock to the boil; add the sprouts; cover and cook 6 min without lifting the lid (prevents a raw-bean smell).
+3. Add the minced garlic, soy and salt; simmer 2 min; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, fish, soya).
+5. To serve: 330 g per portion in a warm bowl, finished with spring onion and gochugaru to taste.
+st 0–4 °C 48 h.
+
+@@ eadeea8f
+## STEW
+1. Keep the fish at 0–4 °C; cut into 5 cm pieces; slice the radish 5 mm; cut the tofu and courgette 2 cm.
+2. Simmer the radish in the stock 10 min with the gochujang, doenjang, gochugaru, garlic and ginger.
+3. Add the fish, tofu and courgette; simmer 8 min without stirring; core ≥ 63 °C (record).
+4. Season with soy; add the watercress, spring onion and chillies.
+5. Hold the base ≥ 63 °C max 2 h (fish to order), or cool below 10 °C within 90 min; label with allergens (gluten, fish, soya).
+6. To serve: 500 g per portion in a hot pot or warm deep bowl, watercress and spring onion on top, rice alongside; serve bubbling.
+st Base 0–4 °C 72 h; fish cooked to order.
+
+@@ ab3c5b4f
+## SOUP
+1. Soak the wakame 20 min; rinse; squeeze; cut short.
+2. Slice the beef thin; fry in the sesame oil 3 min; add the wakame and soy; fry 2 min.
+3. Add the water and garlic; simmer 30 min until the beef is tender and the broth rich; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, soya, sesame).
+5. To serve: 330 g per portion in a warm bowl, rice alongside; serve above 63 °C.
+st 0–4 °C 72 h.
+
+@@ 250da816
+## BIRDS
+1. Soak the glutinous rice 2 h; drain. Rinse the birds; remove excess fat; keep at 0–4 °C.
+2. Stuff each poussin with 50 g rice, 1 ginseng root, 2 jujubes, garlic and a chestnut; cross the legs and tie.
+## BROTH
+1. Simmer the birds in the water with more garlic and jujubes 60 min; core ≥ 75 °C at the thigh and the stuffing (record).
+2. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min in the broth.
+## SEASONING
+1. Label: no declared allergens; keep at 0–4 °C any birds not cooked the same day.
+2. To serve: 650 g per portion: one whole bird in its broth in a hot stone bowl; salt, pepper and spring onion on the side for diners to season.
+st 0–4 °C 48 h in the broth; reheat ≥75 °C.
+
+@@ 5675793e
+## BROTH
+1. Soak the brisket 30 min in cold water; simmer with the leek and garlic 1 h 30 min; core ≥ 75 °C (record).
+2. Shred the beef; season the broth with soy and salt; cool below 10 °C within 90 min if made ahead.
+## SOUP
+1. Soak the rice cakes 20 min; simmer in the broth 5 min until soft; core ≥ 75 °C (record).
+2. Fry egg yolk and white sheets separately; cut into strips.
+3. Label with allergens (gluten, egg, soya, sesame).
+4. To serve: 450 g per portion in a warm bowl with beef, egg strips, spring onion, shredded laver and sesame oil.
+st Broth 0–4 °C 72 h; rice cakes cooked to order.
+
+@@ 0c9d25ce
+## BEEF
+## SEASONING
+## VEG
+1. Simmer the brisket with the onion and garlic in the water 2 h; lift out; shred; strain the broth.
+2. Mix the sesame oil and gochugaru into a chilli oil; toss with the beef, bracken, sprouts, blanched leek and the seasoning.
+3. Add to the boiling broth; simmer 20 min; core ≥ 75 °C (record).
+4. Drizzle in the beaten egg at the end.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, fish, soya, sesame).
+6. To serve: 500 g per portion in a warm bowl, rice alongside; serve above 63 °C.
+st 0–4 °C 72 h.
+
+@@ f70a1979
+## SOUP
+## HERB PACK
+## SERVE
+1. Blanch the ribs 5 min; rinse.
+2. Tie the herbs in muslin; simmer the ribs with the whole garlic heads, water and herb pack 1 h 30 min until tender.
+3. Season with the soys, rock sugar and salt; add the soaked shiitake and tofu puffs for the last 20 min; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, soya).
+5. To serve: 450 g per portion in a warm bowl with rice, cut youtiao for dipping and sliced chilli in soy.
+st Soup 0–4 °C 72 h; reheat to ≥75 °C.
+
+@@ 343d0f65
+## SOUP
+1. Simmer the beef in the water 1 h 30 min; cut into 2 cm cubes; keep the broth.
+2. Crack the kluwak nuts; scoop out the flesh; blend with the shallot, garlic, candlenut, turmeric and coriander seed.
+3. Fry the paste with the galangal, lemongrass and lime leaves in the oil 10 min.
+4. Add to the broth with the beef; simmer 30 min; season with salt and palm sugar; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## SERVICE
+1. Label with allergens (crustaceans, egg, nuts).
+2. To serve: 450 g per portion in a warm bowl with 30 g raw sprouts, half a salted egg, crackers and rice.
+st 0–4 °C 72 h; reheat ≥ 75 °C.
+
+@@ 705fd141
+## SAYUR LODEH · 10 PORTIONS
+1. Blend the shallot, garlic, candlenut, turmeric and chilli; fry 5 min with the galangal, lemongrass and lime leaves.
+2. Fry the tempeh and tofu cubes until golden; drain.
+3. Add the water and coconut milk; bring to a gentle simmer.
+4. Add the carrot and beans 5 min, then the aubergine, cabbage, tempeh and tofu 5 min; core ≥ 75 °C (record).
+5. Season with palm sugar and salt; do not boil hard (coconut splits).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (soya).
+7. To serve: 300 g per portion in a warm bowl, with rice or lontong; serve above 63 °C.
+st 0–4 °C 48 h.
+
+@@ 02a7a8f8
+## DUMPLINGS
+1. Make a firm dough with the flour and water; knead 8 min; rest 30 min.
+2. Roll 2 mm; cut 6 cm discs (about 60).
+3. Mix the mince, grated onion, garlic and salt; keep at 0–4 °C.
+4. Fill each disc with 10 g; fold to a half-moon and pinch.
+## BROTH
+1. Simmer the tea in the water 5 min; strain; add the milk and salt; bring back to a simmer (suutei tsai).
+2. Cook the bansh in the broth 8 min until they float; core ≥ 75 °C (record).
+3. Label with allergens (gluten, milk).
+4. To serve: 6 bansh with 200 g broth in a warm bowl.
+st Raw bansh −18 °C 2 months. Broth on the day.

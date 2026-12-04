@@ -1,0 +1,339 @@
+#! Method rewrite batch 14e · 04.12.2026 · Mongolian, Thai, Vietnamese and Persian soups, banquet soups, Portuguese soups and soupy rice, shōjin soup, room service, cold and cream soups.
+
+@@ 92d6b21f
+## SOUP
+1. Cut the mutton into 1 cm strips; cut the onion, carrots and potatoes into 5 mm strips.
+2. Fry the mutton in the oil 5 min; add the onion and carrot; fry 5 min.
+3. Add the stock; simmer 40 min until tender; add the potato strips 10 min.
+4. Season with salt and pepper; hold the base ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## NOODLES
+1. Knead the flour, water and salt 8 min to a firm dough; rest 30 min covered.
+2. Roll 2 mm; cut 5 mm × 6 cm noodles; dust with flour.
+3. Cook the noodles in the simmering soup 4 min; core ≥ 75 °C (record); season.
+4. Label with allergens (gluten, celery).
+5. To serve: 450 g per warm bowl (about 70 g noodles with mutton, vegetables and broth); serve above 63 °C.
+st Soup base 0–4 °C 72 h (noodles cooked to order).
+
+@@ 985bc641
+## PASTE
+1. Soak the dried shrimp 10 min; drain.
+2. Pound the shallots, peppercorns, dried shrimp, shrimp paste and krachai in a mortar to a fine paste.
+## SOUP
+1. Peel and seed the squash; cut into 2 cm pieces; slice the courgette and baby corn; tear the mushrooms.
+2. Dissolve the paste in the water; bring to the boil.
+3. Add the squash 8 min, the courgette and corn 4 min, the mushrooms 2 min.
+4. Keep the prawns at 0–4 °C; add 2 min until opaque; core ≥ 63 °C (record).
+5. Season with fish sauce; finish with lemon basil off the heat.
+6. Cool the base without prawns below 10 °C within 90 min; label with allergens (crustaceans, fish).
+7. To serve: 330 g per portion in a warm bowl with 3 prawns; serve above 63 °C.
+st Base without prawns 0–4 °C 48 h.
+
+@@ c59a3970
+## TOM KHA · 10 PORTIONS
+1. Slice the galangal; bruise and cut the lemongrass 4 cm; tear the lime leaves; crush the shallots.
+2. Simmer the coconut milk and water with the aromatics 10 min.
+3. Slice the chicken thinly; simmer gently 6–8 min; core ≥ 75 °C (record); add the sliced mushrooms 2 min.
+4. Season with fish sauce and palm sugar; off the heat add the lime juice.
+5. Hold at 63–75 °C max 2 h without boiling, or cool below 10 °C within 90 min; label with allergens (fish); aromatics are not eaten.
+6. To serve: 320 g per portion in a warm bowl with coriander and a few drops of chilli oil.
+st 0–4 °C 48 h; reheat gently, do not boil hard.
+
+@@ 434bef95
+## SOUP
+1. Blanch the ribs 5 min; rinse; simmer in fresh water 90 min until tender, skimming.
+2. Char the shallots in a dry pan; bruise the lemongrass and galangal.
+3. Add them with the lime leaves; simmer 15 min; core ≥ 75 °C (record).
+4. Toast the dried chillies and grind; toast the glutinous rice until golden and grind to powder.
+5. Season with fish sauce; off the heat add lime juice, chilli flakes and rice powder.
+6. Hold the base without lime and herbs ≥ 63 °C or cool below 10 °C within 90 min; label with allergens (fish).
+7. To serve: 400 g per portion in a warm bowl, finished with sawtooth coriander, mint and spring onion.
+st Base without lime and herbs 0–4 °C 72 h.
+
+@@ 71faae4b
+## CANH CHUA · 10 PORTIONS
+1. Dissolve the tamarind in 300 g hot water; strain.
+2. Slice the garlic; fry in the oil until golden; reserve.
+3. Cut the pineapple and tomatoes into wedges; slice the okra; cut the fish into 4 cm pieces; keep at 0–4 °C.
+4. Bring the water and tamarind to the boil; season with fish sauce and sugar (sweet-sour-salty).
+5. Add the pineapple, tomato and okra 3 min; add the fish 4 min; core ≥ 63 °C (record); add the sprouts.
+6. Cook to order (fish breaks if held); label with allergens (fish).
+7. To serve: 350 g per portion in a warm bowl, finished with basil, coriander, chilli and fried garlic.
+st Cook to order (fish breaks if held).
+
+@@ f406a328
+## SOUP
+1. Dice the onion; chop the garlic; rinse the barley.
+2. Sweat the onion, garlic and turmeric in the butter; add the tomato paste 1 min.
+3. Add the barley and stock; simmer 50 min.
+4. Poach the chicken in the soup 20 min; core ≥ 75 °C (record); lift out; shred; return.
+5. Grate the carrots; add for the last 15 min.
+## FINISH
+1. Stir in the cream off the boil; adjust with lime juice; finish with chopped parsley.
+2. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+3. To serve: 320 g soup in a warm bowl, 1 lime wedge, 1 g parsley; serve above 75 °C at the pass.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 60b4166f
+## VELOUTÉ
+1. Cut the celeriac, apple and onion into 2 cm pieces; sweat in the butter 15 min without colour.
+2. Add the stock; simmer 30 min until soft; add the milk.
+3. Blend very smooth in batches; pass; add the cream and salt; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h in bain-marie, or blast-chill below 10 °C within 90 min in 5 cm deep trays.
+## GARNISH
+1. Toast the hazelnuts 160 °C 10 min; rub off the skins; crush.
+2. Cut the apple into 3 mm dice at service; chop the chives.
+3. Label with allergens (milk, nuts, celery).
+4. To serve: 230 g velouté in a warm bowl, 5 g apple, 4 g hazelnut, 0.5 g truffle oil and chives; serve at ≥ 70 °C.
+st Velouté 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 3a1e2914
+## SOUP
+1. Slice the onion and leek; sweat in the butter 10 min without colour.
+2. Add the water; boil; add the peas 3 min, then the spinach and mint 30 s.
+3. Blend immediately with the sugar, salt and lemon juice; pass.
+4. Chill over ice to keep the colour: below 10 °C within 90 min, then to 4 °C (record).
+## GARNISH
+1. Keep the crème fraîche at 0–4 °C; label with allergens (milk).
+2. Plate 15 min ahead in chilled bowls; keep at 0–4 °C until service.
+3. To serve: 200 g per plate in a chilled bowl, 10 g crème fraîche, micro herbs and oil drops on top; serve at 4–6 °C.
+st 0–4 °C 48 h. Blast-chill. Serve chilled ≤ 8 °C.
+
+@@ ff969b03
+## CONSOMMÉ
+1. Wash the tomatoes and celery; quarter.
+2. Blend the tomatoes, celery, shallot, basil and salt coarse.
+3. Hang in muslin over a container at 0–4 °C 12 h without squeezing.
+4. Season the clear water with sugar; keep at 0–4 °C (record); label with allergens (celery).
+## GARNISH
+1. Score, blanch 10 s and peel the cherry tomatoes; quarter.
+2. To serve: 15 g concassé in a chilled bowl; pour 140 g consommé at the table; 3 g basil oil and micro basil; serve at 4–6 °C.
+st Consommé 0–4 °C 48 h. Basil oil 0–4 °C 4 days.
+
+@@ d3989442
+## SOUP
+1. Slice the onions 3 mm; cook in the butter with the sugar at medium heat 60–75 min, stirring, to a deep mahogany.
+2. Add the flour 2 min; deglaze with the wine; reduce by half.
+3. Add the stock, thyme and bay; simmer 40 min; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## CROUTONS
+1. Slice the baguette 1.5 cm (100 slices); toast.
+2. Top each with 12 g grated gruyère; grill to order until bubbling.
+3. Label with allergens (gluten, milk, celery, sulphites).
+4. To serve: 220 g soup in a hot bowl, crouton floating, thyme leaves; serve at ≥ 70 °C.
+st Soup 0–4 °C 72 h or −18 °C 3 months; reheat to ≥ 75 °C. Croutons: grill to order.
+
+@@ addb7358
+## ARROZ
+1. Keep all shellfish at 0–4 °C; discard any clams or mussels that stay open when tapped; purge the clams 1 h in salted water.
+2. Cook the prawns, clams and mussels in the wine covered 3–4 min; discard any that stay closed; keep the liquor; shell half the prawns.
+3. Refogado: chopped onion, pepper, garlic and tomato in the oil 15 min; add the squid rings 2 min.
+4. Add the rice, stock and liquor; simmer 15 min; it must stay soupy (malandrinho).
+5. Return the shellfish; core ≥ 75 °C (record); add the chilli and coriander.
+6. Serve at once; label with allergens (crustaceans, fish, celery, sulphites, molluscs).
+7. To serve: 400 g arroz de marisco in a warm deep bowl or the pot, 2 prawns on top, 1 g coriander; serve at once, rice still soupy.
+st Serve immediately; cooked rice 0–4 °C 24 h, reheat once to core 75 °C.
+
+@@ 7152d182
+## RICE
+1. Chop the onion and garlic; grate the tomatoes.
+2. Refogado: cook the onion, garlic and tomato in the oil 15 min.
+3. Add the rice, water and bay; cook 15 min to a loose texture; core ≥ 75 °C (record).
+4. Add chopped coriander; season.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (Bacillus cereus); label: no declared allergens.
+6. To serve: 200 g arroz de tomate in a warm bowl, 1 g coriander, beside fried fish or pataniscas; serve at once.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 5cf4d528
+## AÇORDA
+1. Pound the garlic, coriander and salt to a paste in a bowl; work in the oil.
+2. Bring the water to the boil; pour it over the paste; taste.
+3. Poach the eggs in the broth at 85–90 °C 3 min; yolk soft (use pasteurised eggs for vulnerable guests).
+4. Tear the stale bread into 3 cm pieces; 60 g per bowl.
+5. Make to order; label with allergens (gluten, egg).
+6. To serve: 350 ml açorda in a warm bowl: bread in the bowl, garlic-coriander broth poured over, 1 poached egg on top; serve at once.
+st Paste 0–4 °C 24 h; make broth and poach eggs to order.
+
+@@ 09c72a7b
+## SOUP
+1. Peel and dice the potatoes; slice the onion and garlic.
+2. Simmer them in the water 25 min; blend smooth with the oil except 30 g.
+3. Shred the kale into fine 1 mm ribbons; add; boil 4 min (bright green); core ≥ 75 °C (record).
+4. Pan-fry the chouriço slices 2 min each side.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 300 ml caldo verde in a warm clay bowl, 2 slices chouriço, 3 g olive oil; 30 g broa alongside; serve above 75 °C at the pass.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 6c3f84ad
+## CANJA
+1. Simmer the chicken with the onion and carrot in the water 1 h; skim; core ≥ 75 °C (record).
+2. Strain; shred the meat, discarding skin and bone.
+3. Cook the rinsed rice in the broth 15 min; return the meat; season.
+4. Add the lemon juice and mint leaves off the heat.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 350 ml canja in a warm bowl, 1 g mint leaves; serve above 75 °C at the pass.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ daaa5067
+## SOUP
+1. Slice the onion, garlic and pepper; sweat in the oil 20 min.
+2. Peel and chop the tomatoes; add with the bay; cook 20 min.
+3. Add the water; simmer 15 min; add chopped coriander; correct salt; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## SERVICE
+1. Poach the eggs in the simmering soup to order 3–4 min.
+2. Lay a slice of bread in each bowl; label with allergens (gluten, egg).
+3. To serve: 380 g soup in a warm clay bowl over 1 slice of bread, 1 poached egg on top; serve at once.
+st Soup base 0–4 °C 72 h. Eggs to order.
+
+@@ 69872e71
+## SOUP
+1. Tear the tofu and konnyaku by hand (rough edges hold the broth); parboil the konnyaku 2 min.
+2. Cut the daikon and carrot into quarter moons; slice the shiitake.
+3. Stir-fry the vegetables, konnyaku and tofu in the sesame oil 4 min.
+4. Add the kombu dashi; simmer 15 min, skimming; season with soy, mirin and salt; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, soya, sesame).
+6. To serve: 1 bowl (300 g) per portion in a lidded lacquer bowl, 1 g sliced spring onion; vegan (shōjin), no garlic or onion in the soup; serve above 75 °C at the pass.
+st 0–4 °C 48 h. Hold ≥ 63 °C max 2 h; or cool to below 10 °C within 90 min, reheat once to ≥ 75 °C.
+
+@@ 6a708bf2
+## SANDWICH
+1. Grate and mix the three cheeses; keep at 0–4 °C.
+2. Butter the outside of the bread; spread thin Dijon inside.
+3. Fill with 70 g mixed cheese per sandwich.
+4. Cook on the plancha at 160 °C 3–4 min each side, pressed, until golden and melted; core ≥ 75 °C (record).
+## TOMATO SOUP SHOT
+1. Sweat the chopped onion and garlic in the oil; add the tomatoes; simmer 20 min.
+2. Blend with the basil and cream; season; core ≥ 75 °C (record); cool below 10 °C within 90 min if made ahead.
+3. Label with allergens (gluten, milk, mustard).
+4. To serve: 300 g per portion (180 g sandwich halved, 100 ml tomato soup in a cup) under a cloche; serve above 63 °C within 20 min of plating.
+st Components 0–4 °C 48 h; cook / assemble to order; serve above 63 °C within 20 min of plating (room service cloche).
+
+@@ b7dee9c2
+## CULLEN SKINK
+1. Poach the haddock in the milk with the bay 6 min; lift out; flake; remove bones; strain the milk.
+2. Sweat the onion and leek in the butter 8 min; add the diced potatoes and stock; simmer 15 min.
+3. Add the milk; crush a third of the potatoes to thicken.
+4. Add the haddock and cream; heat to 75 °C (record); season with pepper; add chives.
+5. Hold at 63–75 °C max 2 h without boiling, or cool below 10 °C within 90 min; label with allergens (fish, milk).
+6. To serve: 330 g per portion in a warm bowl, flaked haddock on top, 2 g chives; serve above 75 °C at the pass.
+st 0–4 °C 48 h; reheat gently to 75 °C.
+
+@@ 7dbff2f0
+## SOUP
+1. Soak the beans overnight at 0–4 °C; drain; simmer with the bay 1 h 30 min until tender.
+2. Sofrito: chopped onion, pepper and garlic in the oil 10 min with the cumin and oregano; add to the beans; simmer 20 min.
+3. Blend half; add the vinegar; season; core ≥ 75 °C (record).
+4. Mix the sour cream with lime zest; keep at 0–4 °C.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, sulphites).
+6. To serve: 300 ml soup in a warm bowl, 10 g lime crema, 5 g red onion, coriander and 1 lime wedge; serve above 75 °C at the pass.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 802329bb
+## SOUP
+1. Soak the porcini in 300 ml warm water 20 min; chop; keep the strained water.
+2. Dice the onion, carrot and celery 5 mm; slice the mushrooms.
+3. Sweat the vegetables in the butter 8 min; add the mushrooms until their liquid evaporates.
+4. Add the barley, stock, porcini and their water and thyme; simmer 40 min until the barley is tender; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h (add stock as it thickens), or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+## SERVICE
+1. To serve: 330 g soup in a warm bowl, 10 g sour cream, chopped dill and 1 thyme tip; serve above 75 °C at the pass.
+st 0–4 °C 72 h; thickens: add stock on reheating to ≥ 75 °C.
+
+@@ 19b7d906
+## SOUP
+1. Dice the onions and carrots; chop the garlic; rinse the lentils.
+2. Sweat the onion, carrot and garlic in the oil 10 min; add the spices; cook 1 min.
+3. Add the lentils, tomatoes and stock; simmer 25 min until the lentils collapse.
+4. Blend partly or fully; season with lemon and salt; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (celery).
+6. To serve: 250 g per portion in a warm bowl with chopped coriander. Vegan.
+st 0–4 °C 4 days; thickens, loosen with stock.
+
+@@ 64b89533
+## SOUP
+1. Wash the cucumbers; halve and stone the avocados; keep all at 0–4 °C.
+2. Blend everything very smooth with the cold stock; pass.
+3. Chill 2 h at 0–4 °C; press film onto the surface to prevent browning; record ≤ 5 °C before service.
+4. Label with allergens (milk, celery); add crab or prawn only to order (declare crustaceans).
+5. To serve: 300 ml per portion in a chilled bowl at ≤ 5 °C, garnished with diced cucumber and oil.
+st Chilled soup 0–4 °C 48 h; serve ≤ 5 °C.
+
+@@ d2de4674
+## SOUP
+## GARNISH
+1. Peel and deseed the cucumbers; keep 300 g finely diced for garnish.
+2. Blend the rest with the yoghurt, garlic, herbs, lemon, oil and iced water until smooth; season.
+3. Chill to ≤ 5 °C for at least 2 h (record).
+4. Toast the walnuts 160 °C 8 min; cool; chop.
+5. Label with allergens (milk, nuts).
+6. Taste after chilling: cold dulls salt, so adjust with 1 g salt or 5 g lemon per 1,000 g; whisk again before portioning as the yoghurt settles.
+7. To serve: 200 g per portion in a chilled bowl with diced cucumber, 4 g chopped walnuts and a drop of olive oil.
+st 0–4 °C 48 h.
+
+@@ c836c902
+## SOUP
+1. Peel and seed the melon; grate the ginger.
+2. Blend the melon with the lime, mint, ginger and yoghurt; strain.
+3. Chill 2 h at 0–4 °C; record ≤ 5 °C before service.
+4. Lay the prosciutto on a lined tray; bake 170 °C 10 min until crisp; cool; break into shards.
+5. Label with allergens (milk).
+6. Taste the melon first: if it is not fully ripe add up to 20 g sugar syrup per 1,000 g; adjust sharpness with lime.
+7. Chill the bowls or glasses 30 min; keep the soup at 0–4 °C until the moment of service and discard any portion left out longer than 2 h.
+8. To serve: 300 ml soup in a chilled bowl or glass, 1 prosciutto crisp, 1 mint leaf; serve at 4–6 °C.
+st Chilled soup 0–4 °C 48 h; serve ≤ 5 °C.
+
+@@ b9e24c65
+## SOUP
+## GARNISH
+1. Separate the florets; peel and chop the stalks; slice the onion, leek and celery.
+2. Sweat the onion, leek, celery and stalks in the butter 10 min.
+3. Add the diced potato and stock; simmer 15 min; add the florets; simmer 6 min only, to keep green.
+4. Blend smooth; core ≥ 75 °C (record); off the boil add the crumbled Stilton and cream; season carefully (cheese is salty).
+5. Hold at 63–75 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, nuts, celery).
+6. To serve: 250 g per portion in a warm bowl with 5 g toasted chopped walnuts.
+st 0–4 °C 48 h; reheat to ≥75 °C without boiling.
+
+@@ 04002865
+## SOUP
+1. Chop the onion; peel and dice the potatoes; cut the broccoli into florets.
+2. Sweat the onion in the butter 5 min without colour.
+3. Add the potatoes and broccoli; sauté lightly 3 min.
+4. Add the stock; simmer until soft, 12–15 min; add the spinach for 1 min.
+5. Blend; add the cream; season with salt and white pepper; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C, or blast-chill below 10 °C within 90 min; label with allergens (milk; check the stock label for celery).
+7. To serve: 310 g per portion in a warm bowl; serve above 63 °C.
+st Soup: 0–4 °C 72 h; −18 °C 3 months (freeze before adding cream). Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ 82ea3e14
+## SOUP
+## GARNISH
+1. Peel and dice the squash 2 cm; roast with the oil and salt at 200 °C 30 min until caramelised.
+2. Sweat the onion, carrot and garlic; add the squash and stock; simmer 15 min.
+3. Blend; add the cream and nutmeg; season; core ≥ 75 °C (record).
+4. Cook the butter with the sage leaves until nut-brown; lift out the crisp leaves; toast the seeds.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+6. To serve: 250 g per portion in a warm bowl with a drizzle of brown butter, crisp sage and 5 g toasted seeds.
+st 0–4 °C 72 h.
+
+@@ d8dafecf
+## SOUP
+1. Slice the onion and carrots; chop the garlic.
+2. Sweat the onion and garlic in the oil 8 min; add the ground coriander 1 min.
+3. Add the carrots and stock; simmer 25 min; blend smooth with the orange juice; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (celery).
+## FINISH
+1. Toast the seeds; chop the coriander.
+## SERVICE
+1. To serve: 300 g soup in a warm bowl, 3 g toasted seeds, 1 g coriander; serve above 75 °C at the pass.
+st 0–4 °C 72 h; reheat to ≥ 75 °C. Freezes −18 °C 3 months.
+
+@@ 90d7e467
+## SOUP
+## GARNISH
+1. Slice the onion and carrots; grate the ginger.
+2. Sweat the onion, carrot and ginger in the butter 10 min.
+3. Add the stock; simmer 25 min until the carrots are very soft.
+4. Blend with the orange juice and zest; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+6. To serve: 250 g per portion in a warm bowl with a 10 g swirl of crème fraîche and chives.
+st 0–4 °C 72 h.
