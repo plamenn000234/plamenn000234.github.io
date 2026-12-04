@@ -1,0 +1,371 @@
+#! Method rewrite batch 23c · 04.12.2026 · Desserts: modern tarts, petits fours and mignardises (calissons, caramels, madeleines, gianduja, biscuits, meringues, financiers, mini pavlova, tatin and éclairs, nougat, orangettes, pâte de fruits, sablés), room-service desserts, trail snacks, sous-vide desserts and fruit, Spanish custards.
+
+@@ 5bd57adf
+## BASE
+1. Roll the sablée 2.5 mm; line 20 rings Ø 8 cm; chill 20 min.
+2. Blind bake at 160 °C 12 min until pale golden; cool.
+## FILLING
+1. Brown the butter to noisette; cool to 40 °C.
+2. Whisk with the syrup, sugar, eggs, vanilla and salt.
+3. Lay 17 g pecans in each case; fill with 35 g mixture.
+4. Bake at 160 °C 18–20 min until set with a slight wobble (core ≥ 72 °C); cool.
+## BOURBON CREAM
+1. Whip the cream with the icing sugar and bourbon to soft peaks; keep at 0–4 °C.
+2. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (pecans).
+3. To serve: 1 tart (≈ 90 g) at room temperature with a 15 g bourbon cream quenelle.
+st Tarts airtight room temperature 48 h; 0–4 °C 5 days. Cream 0–4 °C 24 h.
+
+@@ 8dbcc7b9
+## QUINCE
+1. Peel, core and quarter the quince; keep in lemon water.
+2. Poach in the syrup with vanilla and cinnamon at a bare simmer 2–2½ h until ruby.
+3. Cool in the syrup below 10 °C within 90 min; slice.
+## TART
+1. Rub the cold butter into the flour, icing sugar, 40 g almonds and salt; bind with 50 g egg; chill; line the rings; bake the shells at 160 °C 12 min.
+2. Whisk the remaining eggs, sugar and almonds; pour in the nutty brown butter.
+3. Fan the quince in the shells; fill; bake at 165 °C 18 min until set.
+4. Glaze with reduced syrup.
+5. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (almond).
+6. To serve: 100 g per portion (40 g quince, 60 g tart) with a 10 g crème fraîche quenelle.
+st Shells airtight 5 days; fill on the day; 0–4 °C, sell within 24 h.
+
+@@ b8983472
+## SHELLS & CARAMEL
+1. Make a sucrée with the flour, butter, icing sugar, almonds, egg and salt; line Ø 8 cm rings 2.5 mm; bake at 160 °C 15 min; seal with cocoa butter.
+2. Caramel: cook the sugar dry to 180 °C; add the glucose and hot cream; stir in the butter and salt at 40 °C.
+3. Fold in half the chopped peanuts; fill the shells ⅔.
+## CHANTILLY
+1. Pour the hot cream over the chocolate and peanut butter with the sugar; emulsify; chill 12 h.
+2. Whip to firm; pipe a quenelle; top with caramelised peanuts.
+3. Label: 1 Gluten · 3 Eggs · 5 Peanuts · 6 Soybeans · 7 Milk · 8 Nuts (almond).
+4. To serve: 90 g per portion (65 g shell and caramel, 30 g chantilly) at 8–12 °C.
+st Shells airtight 5 days; fill on the day; 0–4 °C, sell within 24 h.
+
+@@ adc95c25
+## BASE & FRANGIPANE
+1. Line 20 rings Ø 8 cm with sucrée 2.5 mm; blind bake at 160 °C 12 min.
+2. Beat the butter, sugar, eggs, almonds, pistachio paste and flour.
+3. Pipe 15 g into each case; bake at 165 °C 12 min; cool.
+## DIPLOMATE & FRUIT
+1. Wash, dry and halve the strawberries.
+2. Pipe 25 g diplomate in a dome; cover with halved strawberries (40 g) cut side out.
+3. Brush with glaze gel; sprinkle chopped pistachio.
+4. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (almond, pistachio).
+5. To serve: 1 tart (≈ 95 g) at 4–8 °C within 12 h.
+st Baked cases airtight 72 h. Finished tarts 0–4 °C 12 h.
+
+@@ ba46b394
+## SABLÉ CACAO
+1. Rub the butter into the flour, cocoa, icing sugar, almonds and salt; bind with the egg; chill 1 h.
+2. Roll 2.5 mm; line 20 rings Ø 8 cm; chill 20 min.
+3. Bake at 160 °C 16 min; cool.
+## GANACHE
+1. Boil the cream and glucose; pour over the chocolate; emulsify; add the butter at 40 °C.
+2. Fill the cases at 35 °C (45 g); set at 15–18 °C 2 h.
+3. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (almond).
+4. To serve: 1 tartlet (≈ 80 g) at 15–18 °C with a few salt flakes and a cocoa nib; never serve fridge-cold.
+st 15–18 °C 48 h, covered; 0–4 °C 5 days (temper 30 min).
+
+@@ d0e8c469
+## CALISSON PASTE
+1. Blitz the candied fruit to a paste.
+2. Add the almond, sugar, glucose and blossom water; cook in a bain-marie 10 min to a stiff paste.
+3. Roll 1 cm on wafer paper; dry 12 h.
+## ICING
+1. Beat the whites, icing sugar and lemon to a thin royal icing; spread over the paste.
+2. Cut shapes; dry in a 160 °C oven, switched off, door ajar, 10 min.
+3. Label: 3 Eggs · 8 Nuts (almond).
+4. To serve: 1 calisson (12 g) on a petit-four plate or in a box, at room temperature.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ 58fa80e3
+## CARAMELS
+1. Warm the cream with the split vanilla.
+2. Cook the sugar and glucose to amber (180 °C); deglaze with the hot cream (steam: stand back).
+3. Cook to 118–120 °C (soft) with a calibrated thermometer.
+4. Off the heat stir in the butter and salt.
+5. Pour into a frame on silicone; set 12 h at room temperature.
+6. Cut 2.5 × 2 cm with an oiled knife; wrap in cellophane; label: 7 Milk.
+7. To serve: 1 caramel (10 g), wrapped, on a petit-four plate at room temperature.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ 65865ca0
+## MADELEINE
+1. Whisk the eggs, sugar, honey and zest until pale.
+2. Fold in the flour, baking powder and coconut, then the butter at 45 °C.
+3. Rest 12 h at 0–4 °C (for the hump).
+4. Pipe 12 g into buttered mini madeleine trays.
+5. Bake at 200 °C 6–7 min until domed and golden.
+6. Label: 1 Gluten · 3 Eggs · 7 Milk.
+7. Weigh each piece on a scale (±1 g) for even portions and baking.
+8. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+9. To serve: 2 madeleines (≈ 24 g) warm, dusted with lime zest.
+st Batter 0–4 °C 72 h. Baked airtight 24 h.
+
+@@ 9d0badc1
+## GIANDUJA
+1. Base: mix the praliné with 60 g melted chocolate and the feuilletine; spread 3 mm in a frame.
+2. Melt the chocolates and cocoa butter to 45 °C; mix in the hazelnut paste.
+3. Table to 27 °C; pour over the base.
+4. Crystallise 12 h at 16 °C.
+5. Cut 2.5 cm squares with a hot knife or guitar; dust with cocoa.
+6. Label: 1 Gluten · 6 Soybeans · 7 Milk · 8 Nuts (hazelnut).
+7. To serve: 1 square (10 g) on a petit-four plate at 16–18 °C.
+st 16–18 °C 50–60% RH, airtight, dark; ganache bonbons 3 weeks, praliné 6 weeks. Never refrigerate (bloom).
+
+@@ 0f1993d7
+## BISCUITS
+1. Cream the butter, sugar and vanilla seeds.
+2. Add the whites gradually; fold in the flour.
+3. Pipe 6 cm fingers on silicone; tap the tray.
+4. Bake at 190 °C 6–8 min until the edges are golden; cool.
+5. Dip one end in tempered chocolate (31 °C); set on paper.
+6. Label: 1 Gluten · 3 Eggs · 6 Soybeans · 7 Milk.
+7. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+8. Store in an airtight box with silica, away from humidity and the dishwasher steam.
+9. To serve: 3 langues de chat (15 g) with ice cream or coffee; store airtight.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ 7a694b74
+## MERINGUE
+1. Whisk the whites and sugar over a bain-marie to 60 °C.
+2. Whip to cool, stiff and glossy; add the vanilla seeds.
+3. Split; flavour half with raspberry powder; paint a pink stripe inside the bag.
+4. Pipe 4 g kisses; dry at 90 °C 1 h 45 min; cool in the oven.
+5. Store airtight with silica; label: 3 Eggs.
+6. Weigh each piece on a scale (±1 g) for even portions and baking.
+7. Store in an airtight box with silica, away from humidity and the dishwasher steam.
+8. To serve: 3 kisses (12 g) on a petit-four plate, kept dry.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ acef77fa
+## FINANCIER
+1. Brown the butter to noisette; strain; cool to 40 °C.
+2. Mix the dry ingredients; whisk in the whites, then the butter.
+3. Rest 2 h at 0–4 °C.
+4. Pipe 12 g into buttered mini barquette moulds; top with a hazelnut half.
+5. Bake at 190 °C 8–9 min until golden-edged.
+6. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (hazelnut).
+7. Weigh each piece on a scale (±1 g) for even portions and baking.
+8. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+9. To serve: 2 financiers (≈ 24 g) warm or at room temperature.
+st Batter 0–4 °C 4 days. Baked airtight 48 h.
+
+@@ a65ba0e4
+## MERINGUE
+1. Whip the whites to soft peaks; add the sugar gradually to a stiff gloss.
+2. Fold in the starch and vinegar.
+3. Pipe 40 nests Ø 4 cm; bake at 100 °C 60 min; cool in the oven.
+## FILLING
+1. Keep the curd at 0–4 °C; wash and dry the berries.
+2. Label: 3 Eggs · 7 Milk · 12 Sulphites (white wine vinegar).
+3. Store in an airtight box with silica, away from humidity and the dishwasher steam.
+4. To serve: 1 nest (10 g) with 6 g curd, 2 berries and a mint tip (≈ 20 g); fill within 1 h of service.
+st Nests airtight 1 week. Lemon curd 0–4 °C 5 days.
+
+@@ 3868ea0f
+## TATIN
+1. Make a dry caramel; add the butter; pour 8 g into mini silicone moulds.
+2. Peel and cut the apples into 1.5 cm cubes; pack 25 g into each mould.
+3. Bake at 180 °C 15 min.
+4. Top with 4 cm discs of puff, 2.5 mm thick; bake 20 min more until the puff is golden.
+5. Rest 5 min; turn out.
+6. Label: 1 Gluten · 7 Milk.
+7. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+8. To serve: 1 tatin (≈ 30 g) warm with a 3 g crème fraîche dot.
+st Baked 0–4 °C 48 h; re-warm 160 °C 5 min.
+
+@@ 431cb992
+## CHOUX
+1. Pipe 40 fingers, 6 × 1.5 cm, on a perforated mat.
+2. Bake at 170 °C (fan) 22 min until dry and golden; cool.
+## COFFEE CRÈME
+1. Make a crème pâtissière with the milk, coffee, yolks, sugar and starch; boil 1 min, whisking.
+2. Add the butter; cover the surface; chill below 10 °C within 90 min (record).
+## GLAZE
+1. Pierce the éclairs; fill each with 15 g crème.
+2. Warm the fondant with the coffee and water to 37 °C; dip the tops.
+3. Label: 1 Gluten · 3 Eggs · 7 Milk.
+4. To serve: 2 mini éclairs (≈ 35 g) at 8–12 °C within 8 h.
+st Filled 0–4 °C 24 h. Shells airtight 48 h, −18 °C 1 month.
+
+@@ b6732d0f
+## NOUGAT
+1. Warm the nuts at 100 °C.
+2. Cook the honey to 130 °C; start whipping the whites when it reaches 120 °C; stream the honey in.
+3. Cook the sugar, glucose and water to 145 °C; stream into the whites.
+4. Whip 5 min, warming the bowl with a heat gun.
+5. Fold in the warm nuts; press between wafer sheets 2 cm thick; set 12 h.
+6. Cut 3 × 2 cm with a serrated knife; label: 3 Eggs · 8 Nuts (almond, pistachio).
+7. To serve: 1 piece (15 g) on a petit-four plate or wrapped, at room temperature.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ b0fc333e
+## PEEL
+1. Wash the oranges; cut the peel in 6 mm batons with a little pith.
+2. Blanch 3 times from cold water.
+3. Simmer in syrup at 30 °Brix, raising to 70 °Brix over 2 days.
+4. Drain 24 h on a rack.
+## COATING
+1. Dip ⅔ of each baton in tempered chocolate (31 °C); set on acetate.
+2. Label: 6 Soybeans (chocolate).
+3. Check the temper: a test dip should set glossy and snap within 5 min at 18 °C.
+4. Store in an airtight box with silica, away from humidity and the dishwasher steam.
+5. To serve: 2 orangettes (12 g) on a petit-four plate at 16–18 °C.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ 9fd419a2
+## PÂTE DE FRUITS
+1. Warm the purées to 50 °C; whisk in 50 g sugar mixed with the pectin; boil.
+2. Add the remaining sugar in 3 lots, then the glucose.
+3. Cook to 107 °C (75 °Brix) with a calibrated thermometer.
+4. Off the heat add the acid; pour into a frame on silicone.
+5. Set 12 h at room temperature; cut; roll in sugar.
+6. Label: none of the 14 declared allergens; vegan.
+7. To serve: 1 piece (10 g), sugared, on a petit-four plate at room temperature.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ 6791842c
+## SABLÉS
+1. Cream the butter, sugar, vanilla seeds and salt; add the yolk.
+2. Add the flour, just combined; roll into 4 cm logs; chill 2 h.
+3. Brush with the white; roll in the sugar.
+4. Slice 8 mm; bake at 165 °C 12–14 min; cool.
+5. Label: 1 Gluten · 3 Eggs · 7 Milk.
+6. Weigh each piece on a scale (±1 g) for even portions and baking.
+7. Check the colour: even golden all over; turn the tray halfway if the oven colours unevenly.
+8. Store in an airtight box with silica, away from humidity and the dishwasher steam.
+9. To serve: 2 sablés (20 g) on a plate with coffee; store airtight.
+st Airtight box with silica, 16–18 °C, away from light; 2–3 weeks.
+
+@@ e6e34776
+## STRAWBERRIES
+1. Wash, dry and quarter the strawberries.
+2. Blend 200 g with the sugar and lemon to a sauce; fold through the rest; macerate 20 min at 0–4 °C.
+## ASSEMBLY
+1. Whip the cream with the icing sugar and vanilla to soft peaks; keep at 0–4 °C.
+2. To order, fold the cream, strawberries and roughly crushed meringue in a glass (do not over-mix); top with mint.
+3. Label: 3 Eggs · 7 Milk.
+4. To serve: 200 g Eton mess in a chilled glass with 1 strawberry on top; assemble to order, serve at once.
+st Strawberries and cream 0–4 °C 24 h; assemble to order.
+
+@@ 3d3b07c7
+## POSSET
+1. Boil the cream and sugar 3 min (do not let it boil over).
+2. Off the heat whisk in the lemon juice and zest; rest 10 min; strain.
+3. Pour 120 g per glass; chill at 0–4 °C at least 4 h until set.
+## GARNISH
+1. Wash and dry the raspberries.
+2. Label: 1 Gluten · 7 Milk.
+3. Check the set before service: smooth, no weeping; discard any portion with a skin or split.
+4. To serve: 150 g posset in a glass with 4 raspberries and 1 shortbread biscuit alongside; serve at 4–6 °C.
+st 0–4 °C 72 h, covered.
+
+@@ 35e7a9a8
+## MIX
+1. Roast the almonds at 160 °C 10 min with the salt; cool completely.
+2. Quarter the apricots; chop the chocolate into 1 cm chunks.
+3. Mix all the ingredients.
+4. Weigh 50 g into resealable bags.
+5. Label: 6 Soybeans · 7 Milk · 8 Nuts · 12 Sulphites (dried apricots); date.
+6. Check the nuts and fruit for shells, stones and foreign bodies before mixing.
+7. Store the bags in an airtight box, cool and dry, away from light.
+8. To serve: 50 g per guest in a labelled paper bag or pouch.
+st Airtight, cool and dry, labelled with date and allergens. 1 month.
+
+@@ 8a2ec428
+## BARS
+1. Melt the chocolate, butter and syrup over a bain-marie (max 45 °C).
+2. Break the biscuits into 1–2 cm pieces.
+3. Fold in the biscuits, pistachios, cherries and marshmallows.
+4. Press into a lined 20 × 30 cm tray; chill 3 h at 0–4 °C.
+5. Cut 24 bars with a hot knife; wrap individually.
+6. Label: 1 Gluten · 6 Soybeans · 7 Milk · 8 Nuts (pistachio).
+7. Weigh each piece on a scale (±1 g) for even portions and baking.
+8. To serve: 1 bar (54 g) per guest, wrapped in baking paper and labelled.
+st 0–4 °C 10 days; packed at room temperature max 24 h.
+
+@@ a80a656b
+## SLAB
+1. Line a 20 × 30 cm tray.
+2. Dissolve the sugar, glucose, water and milk.
+3. Boil to 118 °C without stirring (calibrated thermometer).
+4. Off the heat add the peppermint; stir vigorously until opaque and grainy.
+5. Pour 1 cm deep at once; score into bars at 5 min; cool 1 h; break.
+6. Wrap each 25 g bar; label: 7 Milk.
+7. Weigh each piece on a scale (±1 g) for even portions and baking.
+8. To serve: 1 piece (25 g) per guest, wrapped in foil, for the pocket or ski bag.
+st Airtight, cool and dry, labelled with date and allergens. 2 months.
+
+@@ 9f8fd4ce
+## POT DE CRÈME
+1. Bring the cream and milk to 80 °C; pour over the chopped chocolate; emulsify.
+2. Whisk the yolks and sugar; combine; strain.
+3. Fill jars with 100 g; close finger-tight.
+4. Cook at 82 °C for 1 h (core ≥ 72 °C held, record).
+5. Chill in iced water below 10 °C within 90 min; then 4 h at 0–4 °C.
+6. Label: 3 Eggs · 6 Soybeans · 7 Milk; date and time.
+7. Check the set before service: smooth, no weeping; discard any portion with a skin or split.
+8. To serve: 1 pot (100 g) at 4–8 °C with 1 g salt flakes.
+st Closed jars 0–4 °C 7 days.
+
+@@ 400ad453
+## CUSTARD
+1. Warm the cream and milk with split vanilla to 60 °C; infuse 15 min.
+2. Whisk the yolks and sugar without aerating; strain in the cream; skim the foam.
+3. Fill jars with 110 g; close finger-tight.
+4. Cook at 82 °C for 1 h (core ≥ 72 °C held, record).
+5. Chill in iced water below 10 °C within 90 min; then 4 h at 0–4 °C.
+## TOPPING
+1. Label: 3 Eggs · 7 Milk; date and time.
+2. To serve: 1 jar (110 g) at 4–6 °C with 8 g caster sugar torched to amber at service.
+st Closed jars 0–4 °C 7 days.
+
+@@ 4e51ee04
+## QUINCE
+1. Peel, core and cut the quince in eighths; keep in lemon water.
+2. Boil the wine and sugar 1 min; cool.
+3. Bag with the quince and spices; vacuum.
+4. Cook at 85 °C for 3 h until tender and rosy.
+5. Cook-chill: iced water below 10 °C within 90 min (record); label date and time.
+6. Label: 12 Sulphites (red wine).
+7. Check each bag for a tight seal before cooking; re-bag any that leak.
+8. To serve: 120 g per portion, warmed in the bag to 60 °C, with 15 g reduced syrup.
+st Chilled in bag 0–4 °C 14 days.
+
+@@ 1f72f393
+## APPLES
+1. Brown the butter; cool.
+2. Peel and core the apples; cut in sixths; toss with the lemon, sugar and Calvados.
+3. Bag with the brown butter and cinnamon; vacuum.
+4. Cook at 85 °C for 35 min.
+5. Cook-chill: iced water below 10 °C within 90 min (record); label date and time.
+6. Label: 7 Milk.
+7. Check each bag for a tight seal before cooking; re-bag any that leak.
+8. To serve: 120 g per portion, warmed to 60 °C, with the juices reduced to a glaze.
+st Chilled in bag 0–4 °C 7 days.
+
+@@ 651a9907
+## PUDDING
+1. Blanch the rice 3 min; drain.
+2. Infuse the milk with the lemon peel and cinnamon 15 min.
+3. Add the rice; cook very gently 1 h, stirring, until creamy.
+4. Remove the aromatics; stir in the butter and sugar; cook 10 min more.
+5. Cool below 10 °C within 90 min (record); portion into bowls.
+## CRUST
+1. Label: 7 Milk.
+2. To serve: 150 g arroz con leche in a bowl with 10 g sugar caramelised on top with a hot iron or torch to order; serve at 4–8 °C.
+st 0–4 °C 4 days. Burn the sugar to order.
+
+@@ 156c0887
+## CREMA
+1. Infuse the milk with the zests and cinnamon 15 min; strain.
+2. Whisk the yolks, sugar and corn flour; temper with the milk.
+3. Cook, stirring, to a boil 1 min until thick.
+4. Pour into dishes; film; chill below 10 °C within 90 min, then 4 h.
+## CARAMEL CRUST
+1. Label: 3 Eggs · 7 Milk.
+2. Check the set before service: smooth, no weeping; discard any portion with a skin or split.
+3. To serve: 130 g crema in its terracotta dish with 10 g sugar caramelised with a hot iron or torch to order; serve at once, custard at 4–6 °C.
+st Custard 0–4 °C 72 h; burn to order.
+

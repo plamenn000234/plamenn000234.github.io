@@ -1,0 +1,356 @@
+#! Method rewrite batch 23d · 04.12.2026 · Desserts: Spanish postres (filloas, leche frita, leche merengada, natillas, quesada, tarta de Santiago, torrijas), special-diet desserts, staff-canteen batch desserts, sweet street food, sugar and chocolate décor, IDDSI desserts and Turkish quince and bread desserts.
+
+@@ b7f2f894
+## BATTER
+1. Blend the milk, water, eggs, flour and salt until smooth.
+2. Rest 1 h at 0–4 °C; stir before use.
+3. Grease a hot crêpe pan lightly with lard.
+4. Cook very thin crêpes 30 s each side; stack on a plate.
+## SERVICE
+1. Fold each crêpe in quarters.
+2. Label: 1 Gluten · 3 Eggs · 7 Milk; contains lard.
+3. Cook one test crêpe first; thin the batter with 20 g milk if it does not spread evenly.
+4. To serve: 2 filloas (90 g), folded, on a warm plate with 10 g honey or 5 g sugar; serve warm.
+st Crêpes 0–4 °C 48 h, interleaved with paper.
+
+@@ bd0e42a7
+## CUSTARD
+1. Infuse the milk with the cinnamon and zest 15 min; strain.
+2. Whisk the sugar, corn flour and yolks; add the milk.
+3. Cook, stirring, 5 min to a very thick custard (boil 1 min).
+4. Pour into an oiled tray 2 cm deep; film the surface; chill below 10 °C within 90 min, then 6 h.
+5. Cut into 30 squares.
+## COATING · FRY
+1. Coat each square in flour, then beaten egg.
+2. Fry at 180 °C 1 min per side until golden; drain on paper.
+3. Roll in cinnamon sugar; label: 1 Gluten · 3 Eggs · 7 Milk.
+4. To serve: 3 squares (130 g), fried to order, on a warm plate with 5 g cinnamon sugar; serve warm.
+st Custard tray 0–4 °C 72 h; fry to order.
+
+@@ fe791c8a
+## MILK
+1. Bring the milk, sugar, cinnamon and peel to a simmer.
+2. Infuse off the heat 30 min; strain.
+3. Cool below 10 °C within 90 min (record).
+## MERINGUE
+1. Whip the pasteurised whites with the sugar to soft peaks; fold into the cold milk.
+2. Freeze in a shallow tray, forking every 30 min, until slushy (about 3 h); or churn briefly.
+3. Label: 3 Eggs · 7 Milk.
+4. To serve: 150 g per portion in a chilled glass with a pinch (0.2 g) of ground cinnamon; soften 10 min before serving.
+st −18 °C 2 weeks. Soften 10 min before serving.
+
+@@ 80a8ec8e
+## NATILLAS
+1. Infuse the milk with the cinnamon and zest 15 min; strain.
+2. Whisk the yolks, sugar and corn flour; temper with the hot milk.
+3. Cook, stirring, to 82 °C until it coats the spoon (record).
+4. Pour into cups over a biscuit; film the surface.
+5. Chill below 10 °C within 90 min, then 4 h.
+6. Label: 1 Gluten · 3 Eggs · 7 Milk.
+7. To serve: 130 g natillas in a bowl with 1 María biscuit on top and 0.5 g cinnamon; serve at 4–6 °C.
+st 0–4 °C 72 h.
+
+@@ 311337e5
+## QUESADA
+1. Beat the drained cheese smooth.
+2. Add the melted butter, sugar and eggs; fold in the flour, zest and cinnamon.
+3. Pour into a buttered 26 × 20 cm tin.
+4. Bake at 180 °C 40–45 min until golden and just set (core ≥ 75 °C, record).
+5. Cool in the tin; chill below 10 °C within 90 min; cut into 12.
+6. Label: 1 Gluten · 3 Eggs · 7 Milk.
+7. Check the centre: it should wobble slightly and spring back; return 5 min if liquid.
+8. To serve: 1 slice (110 g) on a dessert plate at room temperature.
+st 0–4 °C 4 days.
+
+@@ 2c5a0a35
+## TARTA
+1. Butter and line a 26 cm tin.
+2. Whisk the eggs and sugar until pale and thick (ribbon stage).
+3. Fold in the almond flour, zest and cinnamon.
+4. Bake at 170 °C 40–45 min until a skewer comes out clean; cool in the tin.
+5. Dust icing sugar over the Santiago cross stencil.
+6. Label: 3 Eggs · 7 Milk · 8 Nuts (almond); gluten-free.
+7. To serve: 1 slice (100 g) per portion at room temperature, with coffee or a glass of sweet wine.
+st Airtight at room temperature 5 days.
+
+@@ 08cc8e44
+## INFUSED MILK
+1. Bring the milk with the sugar, cinnamon and zest to the boil.
+2. Infuse 30 min; cool to warm.
+## TORRIJAS
+1. Cut day-old bread 2.5 cm thick; soak in the milk 1–2 min per side; drain on a rack.
+2. Dip in beaten egg; fry at 170 °C 2 min per side until golden; drain.
+3. Coat in cinnamon sugar or drizzle with warm honey.
+4. Label: 1 Gluten · 3 Eggs · 7 Milk.
+5. To serve: 2 torrijas (150 g) on a plate with 5 g cinnamon sugar or 10 g honey syrup; serve warm or at room temperature.
+st 0–4 °C 72 h; serve room temperature.
+
+@@ fe483d3f
+## ALMOND CRUMB
+1. Mix the almonds, melted butter and erythritol.
+2. Bake at 170 °C 10 min, stirring; cool; store airtight.
+## LEMON CREAM
+1. Beat the cream cheese, erythritol, zest, juice and vanilla.
+2. Whip the cream to soft peaks; fold in.
+3. Put 40 g crumb in each glass; pipe 110 g cream over; top with 3 raspberries; chill 2 h.
+4. Label: 7 Milk · 8 Nuts (almond); keto; diet and guest name.
+5. To serve: 1 glass (40 g crumb, 110 g cream, 3 raspberries) straight from the fridge at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ 7034f753
+## CAKE
+1. Use separate pareve equipment; check every label is dairy-free.
+2. Melt the chocolate with the oil; whisk the eggs and sugar to ribbon; combine.
+3. Fold in the almonds, cocoa, baking powder, zest and salt.
+4. Bake in a lined 24 cm tin at 170 °C 35 min (moist centre); cool in the tin.
+5. Label: 3 Eggs · 6 Soybeans · 8 Nuts (almond); pareve, kosher-style (not certified).
+6. To serve: 1 slice (110 g) per guest on a dessert plate with 20 g orange segments, plated with dairy-free utensils; serve at room temperature.
+st Ambient covered 72 h; 0–4 °C 5 days.
+
+@@ 552e814b
+## APPLES
+1. Wash and core 10 × 200 g apples; score the skin round the middle.
+## YOGHURT
+1. Fill the apples with chopped walnut and cinnamon.
+2. Bake at 180 °C with the water in the tray 30–35 min until soft.
+3. Mix the yoghurt with the vanilla (no sugar); keep at 0–4 °C.
+4. Cool any apples not served below 10 °C within 90 min.
+5. Label: 7 Milk · 8 Nuts (walnut); no added sugar.
+6. Check each apple with a knife: soft right through, skin split but holding.
+7. To serve: 1 apple (150 g) warm with 30 g vanilla yoghurt.
+st Baked apples 0–4 °C 72 h.
+
+@@ 7a7e78c1
+## PANNA COTTA
+1. Soak the gelatine in cold water.
+2. Heat the cream, milk, split vanilla and erythritol to 80 °C; infuse 10 min.
+3. Squeeze the gelatine; dissolve in the cream; strain.
+4. Pour into 10 moulds (120 g); chill below 10 °C within 90 min, then 4 h.
+## BERRY COMPOTE
+1. Warm the berries with the erythritol and lemon 3 min; cool.
+2. Label: 7 Milk; animal gelatine; no added sugar.
+3. To serve: 160 g per portion (120 g panna cotta, 40 g berry compote) on a chilled plate.
+st 0–4 °C 72 h, covered.
+
+@@ de5ae38c
+## BROWNIE
+1. Melt the chocolate and butter over a bain-marie (max 50 °C).
+2. Whisk the eggs and sugar 5 min until pale.
+3. Fold in the chocolate, then the sifted flour, cocoa and salt.
+4. Pour into 2 lined GN 1/1, 2 cm deep (3.5 kg each).
+5. Bake at 165 °C dry 28–32 min until just set (a skewer shows moist crumbs).
+6. Cool completely; chill 2 h; cut 50 pieces per tray with a hot knife.
+7. Label: 1 Gluten · 3 Eggs · 7 Milk.
+8. To serve: 1 piece (70 g) per portion on a plate or in a paper case.
+st Ambient airtight 3 days or 0–4 °C 5 days; −18 °C 2 months.
+
+@@ 440dcfa9
+## FLAPJACK
+1. Melt the butter, syrup and sugar until the sugar dissolves (do not boil).
+2. Stir in the oats and salt.
+3. Press into 2 lined GN 1/1 trays (3.3 kg each).
+4. Bake at 170 °C dry 22–25 min until golden at the edges.
+5. Mark 50 bars per tray while warm; cool completely; cut.
+6. Label: 1 Gluten (oats) · 7 Milk.
+7. Weigh the bars on a scale (±2 g) for even portions.
+8. Store in an airtight box, layered with paper, away from humidity.
+9. To serve: 1 bar (60 g) per portion on a plate or wrapped.
+st Airtight ambient 5 days.
+
+@@ e20f2479
+## FRUIT
+1. Wash all the fruit; sanitise the boards.
+2. Peel the pineapple and melon; cut the fruit in 2 cm pieces.
+3. Segment the oranges; halve the grapes; core and dice the apples last (they brown).
+4. Toss with the lime juice and shredded mint.
+5. Keep at 0–4 °C; display at ≤ 8 °C max 4 h, then discard.
+6. Label: none of the 14 EU allergens.
+7. Taste a piece of each fruit before mixing; discard any bruised or overripe fruit.
+8. To serve: 120 g in a bowl.
+st 0–4 °C 24 h.
+
+@@ 7a3d5d37
+## PUDDING
+1. Rinse the rice.
+2. Bring the milk, sugar and butter to the boil in a steam kettle.
+3. Add the rice; simmer gently 40–50 min, stirring every 5 min from the bottom, until creamy; add the vanilla.
+4. Hold at ≥ 63 °C max 2 h, or blast chill below 10 °C within 90 min for cold service (record).
+## TO SERVE
+1. Label: 7 Milk.
+2. Check the texture: creamy, grains soft; loosen with 200 g hot milk if too thick.
+3. To serve: 170 g pudding in a bowl with 10 g jam on top; reheat once to ≥ 75 °C if served hot.
+st 0–4 °C 72 h; serve cold or reheat once to ≥ 75 °C.
+
+@@ 261025b4
+## DOUGH
+1. Mix the flour, yeast, water, evaporated milk, sugar, egg, butter and salt to a soft dough; knead 8 min.
+2. Bulk 2 h, or overnight at 0–4 °C.
+3. Roll 5 mm; cut 6 cm squares; rest 20 min.
+## FRY
+1. Fry at 180 °C 1 min per side until puffed; drain on paper.
+2. Bury in icing sugar.
+3. Label: 1 Gluten · 3 Eggs · 7 Milk.
+4. To serve: 3 beignets (120 g) under 10 g icing sugar in a paper bag or on a plate, with café au lait; serve at once.
+st Fry or bake to order; dough 0–4 °C 24 h.
+
+@@ 4c647a65
+## DOUGH
+1. Knead the flour, milk, yeast, sugar, eggs, butter and salt to an enriched dough.
+2. Bulk 1 h; divide into 10 × 140 g; roll into 1 cm strips.
+## COATING
+1. Wind each strip tightly round a buttered spit; roll flat; brush with butter; roll in sugar.
+2. Rotate over embers or in a chimney-cake oven at 220 °C 10–12 min until the caramel crackles.
+3. Roll in walnut or cinnamon sugar; slide off the spit.
+4. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (walnut).
+5. To serve: 1 chimney cake (160 g), sugar-coated, in a paper sleeve; serve warm.
+st Fry or bake to order; dough 0–4 °C 24 h.
+
+@@ a565b371
+## BATTER
+1. Warm the milk to 30 °C; dissolve the yeast.
+2. Whisk with the flours, eggs, sugar and salt until smooth.
+3. Prove 1 h; keep the batter at 0–4 °C max 24 h.
+## COOK
+1. Butter a hot poffertjes pan; pipe the batter into the cups.
+2. Turn with a fork when bubbles set (1 min); cook 1 min more.
+3. Label: 1 Gluten · 3 Eggs · 7 Milk.
+4. To serve: 110 g poffertjes (about 15) on a warm plate with 10 g butter and 5 g icing sugar; cook to order, serve at once.
+st Fry or bake to order; dough 0–4 °C 24 h.
+
+@@ 00b72a9c
+## DOUGH
+1. Beat a very soft, sticky dough 8 min by machine.
+2. Prove covered 2 h until tripled.
+## FRY & GLAZE
+1. With wet hands pull 35 g pieces; poke a hole and stretch to an open ring.
+2. Drop straight into oil at 180 °C; fry 2 min per side, crisp outside and airy inside.
+3. Drain; brush with warm honey and orange blossom; sprinkle sesame.
+4. Label: 1 Gluten · 11 Sesame.
+5. To serve: 1 sfenj (120 g) with honey on paper; serve warm, within 30 min.
+st Fry or bake to order; dough 0–4 °C 24 h.
+
+@@ bb87a699
+## NUTS
+1. Roast the hazelnuts at 160 °C 10 min; rub off the skins.
+2. Push a cocktail stick into each nut.
+## CARAMEL
+1. Cook the sugar, water and glucose to 165 °C; cool until thick.
+2. Dip each nut; hang upside down from a shelf edge over paper so a long thread drips and sets.
+3. Trim the tail with scissors; remove the sticks.
+4. Store airtight with silica; label: 8 Nuts (hazelnut).
+5. To serve: 14 g per portion (about 3 nuts) on croquembouche or a gâteau, set at the last moment.
+st Store airtight with silica gel at 16–18 °C, RH < 50%; never refrigerate sugar or chocolate décor (condensation). 24 h.
+
+@@ c00761f6
+## CRYSTALLISE
+1. Use only food-grade, pesticide-free flowers; trim the stems; clean with a dry brush.
+2. Beat the pasteurised whites lightly.
+3. Paint each petal thinly with white; sprinkle fine sugar all over; shake off the excess.
+4. Dry on a rack at room temperature 12–24 h (or a 50 °C dehydrator 2 h) until crisp.
+5. Store airtight with silica; label: 3 Eggs; name and date.
+6. To serve: 2 g per portion, placed with tweezers at the pass.
+st Store airtight with silica gel at 16–18 °C, RH < 50%; never refrigerate sugar or chocolate décor (condensation). 2 weeks.
+
+@@ 74605089
+## NOUGATINE
+1. Warm the almonds at 120 °C.
+2. Cook the sugar and glucose to a light caramel (165 °C); add the butter and hot almonds; mix.
+3. Pour on silicone; roll between two mats to 2 mm while warm.
+4. Cut with an oiled knife or cutters; shape over cones or moulds; reheat in a 160 °C oven to soften.
+5. Store airtight with silica; label: 7 Milk · 8 Nuts (almond).
+6. To serve: 1 piece (10 g) per dessert, or as a cone or base, set at the last moment.
+st Store airtight with silica gel at 16–18 °C, RH < 50%; never refrigerate sugar or chocolate décor (condensation). 1 week.
+
+@@ f2aa23ad
+## LEAVES & FEATHERS
+1. Temper the couverture (31–32 °C dark, 29–30 °C milk).
+2. Leaves: wash and dry non-toxic leaves (rose, bay); brush the underside with chocolate; set; peel.
+3. Feathers: dip a palette tip in chocolate, press onto acetate and drag; comb with a fork; curve on a rolling pin.
+4. Lace: pipe fine lattices from a paper cornet onto acetate; set on a curve.
+5. Store airtight with silica; label: 6 Soybeans · 7 Milk.
+6. To serve: 5 g per portion, placed with tweezers or gloves at the pass.
+st Store airtight with silica gel at 16–18 °C, RH < 50%; never refrigerate sugar or chocolate décor (condensation).
+
+@@ 0d90de88
+## BUBBLE SUGAR
+1. Cook the isomalt with the water to 165 °C.
+2. Spray crumpled baking paper lightly with vodka.
+3. Pour a thin stream over the paper; lift and tilt so it spreads into bubbles; cool.
+4. Break into shards; add colour or lustre dust.
+## SUGAR LACE
+1. Pipe 160 °C isomalt from a paper cone onto silicone in lace patterns; cool and lift.
+2. Store airtight with silica; label: none of the 14 declared allergens.
+3. To serve: 10 g per portion (6 g bubble sugar, 4 g sugar lace), set at the last moment.
+st Store airtight with silica gel at 16–18 °C, RH < 50%; never refrigerate sugar or chocolate décor (condensation). 1 week.
+
+@@ 7a21f13d
+## PASTILLAGE
+1. Soak the gelatine in the water; melt at 40 °C; add the lemon.
+2. Mix into the sifted sugar and starch; knead quickly to a firm, smooth paste; keep covered (it dries in minutes).
+3. Roll 3–5 mm on starch; cut with templates.
+4. Dry flat 24–48 h, turning once.
+5. Sand the edges smooth; assemble with royal icing; paint or airbrush.
+6. Label: none of the 14 declared allergens (royal icing: 3 Eggs); animal gelatine.
+7. To serve: batch ≈ 1170 g for one showpiece; display only, not for eating.
+st Store airtight with silica gel at 16–18 °C, RH < 50%; never refrigerate sugar or chocolate décor (condensation). Dried pieces 6 months.
+
+@@ fcc9eed5
+## ROCK SUGAR
+1. Line a deep box with foil.
+2. Cook the sugar and water to 138 °C; add the colour.
+3. Off the heat stir in the royal icing quickly: the mass foams and rises.
+4. Return to the heat 5 s; pour at once into the box.
+5. Cool 1 h; break into rocks.
+6. Label: 3 Eggs (royal icing).
+7. Work with heat-proof gloves and goggles; the foaming sugar is above 130 °C.
+8. Keep the rocks away from humidity; they turn sticky.
+9. To serve: batch ≈ 1050 g for one showpiece element; display only.
+st Store airtight with silica gel at 16–18 °C, RH < 50%; never refrigerate sugar or chocolate décor (condensation). 1 month.
+
+@@ a7a66708
+## APPLE
+1. Peel and core the apples; cook with the sugar, covered, 15 min until collapsed.
+2. Blend smooth; pass through a fine sieve.
+## CUSTARD
+1. Make a thick custard with the milk, powder and sugar; boil 1 min.
+2. Cover the surface; cool below 10 °C within 90 min (record).
+3. IDDSI Level 4 check: smooth, no lumps, holds its shape on a spoon, slides off with a tilt (spoon tilt test, record).
+4. Label: 7 Milk; IDDSI 4; guest name.
+5. To serve: 75 g apple and 75 g custard layered in a glass, at 4–8 °C.
+st 0–4 °C 48 h.
+
+@@ 2d135c88
+## PEARS
+1. Peel and core the pears.
+2. Poach in the syrup with vanilla 25 min until a fork slides through without resistance.
+3. Cut in 1.5 cm pieces; cool below 10 °C within 90 min.
+## CUSTARD
+1. Make a thick custard with the milk, powder and sugar; boil 1 min; cover the surface.
+2. IDDSI Level 6 fork pressure test: pieces squash under fork pressure and do not return to shape (record).
+3. Label: 7 Milk; IDDSI 6; guest name.
+4. To serve: 90 g pear and 90 g custard in a bowl.
+st Pears in syrup 0–4 °C 72 h.
+
+@@ c496ee17
+## QUINCE
+1. Peel and halve the quinces; core, keeping the seeds and peel in a muslin bag.
+2. Arrange cut side up in a wide pan; add the sugar, water, spices and the bag (pectin turns them ruby).
+3. Cover; simmer 1 h 30 min, basting, until deep red and tender.
+4. Reduce the syrup; cool below 10 °C within 90 min.
+## SERVE
+1. Grind the pistachios.
+2. Label: 7 Milk · 8 Nuts (pistachio).
+3. To serve: 200 g per portion (1 half with syrup), cold, with 25 g kaymak and 4 g pistachio.
+st 0–4 °C 5 days in syrup.
+
+@@ 6358af5f
+## KADAYIF
+1. Boil the sugar and water 10 min; add the lemon.
+2. Place the rusk in a deep tray; ladle over the hot syrup in stages.
+3. Simmer on low 15 min, basting, until soft and fully soaked.
+4. Cool in the syrup; cut into 12 wedges.
+## TO SERVE
+1. Top each wedge with 30 g kaymak and ground pistachio.
+2. Label: 1 Gluten · 7 Milk · 8 Nuts (pistachio).
+3. To serve: 1 slice (145 g) on a plate with 30 g kaymak and 2 g pistachio; serve at room temperature.
+st Soaked kadayıf room temperature 24 h, then 0–4 °C 72 h. Kaymak 0–4 °C per supplier.

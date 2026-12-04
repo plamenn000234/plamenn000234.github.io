@@ -1,0 +1,286 @@
+#! Method rewrite batch 23e · 04.12.2026 · Desserts (final batch): Turkish tatlılar, winter tasting-menu desserts, zero-waste bread ice cream and rice cakes, à la carte plated desserts.
+
+@@ c2887681
+## SÜTLAÇ
+1. Rinse the rice; cook in the water 10 min.
+2. Add the milk; simmer 20 min, stirring from the bottom.
+3. Whisk the rice flour with 100 g cold milk; stir in; cook 3 min until thick; add the sugar and vanilla.
+4. Pour into clay cups set in a bain-marie.
+5. Grill the tops at 250 °C 8 min to brown.
+6. Cool below 10 °C within 90 min (record); chill.
+7. Label: 7 Milk.
+8. To serve: 180 g sütlaç in its clay dish, browned top, with 0.5 g cinnamon; serve at 4–6 °C.
+st 0–4 °C 72 h covered.
+
+@@ d4e42e40
+## GÜLLAÇ
+1. Warm the milk with the sugar to 40 °C; add the rosewater.
+2. Lay a sheet in a tray; ladle over milk; repeat to half the sheets.
+3. Scatter chopped walnuts; continue layering with milk.
+4. Soak 3 h at 0–4 °C.
+5. Cut into 16 squares; garnish with pistachio and pomegranate.
+6. Label: 7 Milk · 8 Nuts (walnut, pistachio).
+7. To serve: 1 slice (150 g) on a chilled plate with 3 g pistachio and pomegranate seeds; serve at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ 13eff892
+## HALVA
+1. Melt the cheese gently in a pan with the butter until it releases its whey (do not exceed 70 °C).
+2. Add the semolina; cook, stirring, 12 min until golden and the butter separates.
+3. Add the sugar; cook 5 min more until glossy (≥ 75 °C, record).
+4. Chop the pistachios.
+5. Cool any leftover below 10 °C within 90 min.
+6. Label: 1 Gluten · 7 Milk · 8 Nuts (pistachio).
+7. To serve: 120 g höşmerim in a warm bowl with 2 g pistachio; serve warm.
+st 0–4 °C 48 h; rewarm gently.
+
+@@ 832ec156
+## KABAK
+1. Cut the pumpkin into 6 × 4 cm pieces; layer with the sugar; leave overnight at 0–4 °C to release juice.
+2. Simmer covered in its own syrup 40 min until glossy.
+3. Cool below 10 °C within 90 min.
+4. Toast and crush the walnuts.
+5. Label: 7 Milk · 8 Nuts (walnut) · 11 Sesame (tahini).
+6. Check the pumpkin with a knife: glossy and tender right through, still holding its shape.
+7. To serve: 150 g on a plate with 10 g tahini drizzled, 3 g crushed walnuts and 20 g kaymak; serve at 8–12 °C.
+st 0–4 °C 72 h covered.
+
+@@ ab412817
+## DOUGH
+1. Knead the flour, water and salt to a smooth dough.
+2. Divide into 12; rest in melted butter 2 h.
+## FILLING
+1. Stretch each piece paper-thin on oiled marble.
+2. Spread kaymak in a square in the centre; scatter pistachio and sugar; fold into an envelope.
+3. Cook on a hot sac or flat-top with butter 2 min per side until crisp.
+4. Label: 1 Gluten · 7 Milk · 8 Nuts (pistachio).
+5. To serve: 1 katmer (120 g), cut in squares, on a warm plate; serve at once.
+st Filling 0–4 °C 48 h; bake to order.
+
+@@ c1b2099d
+## DUMPLINGS
+1. Knead the cheese, semolina, eggs and baking powder; rest 20 min.
+2. Shape 40 small discs.
+3. Bake at 180 °C 20 min until pale gold; cool.
+## SYRUP
+1. Boil the sugar and water 10 min; add the lemon.
+2. Simmer the dumplings in the syrup 15 min until swollen; cool in the syrup.
+## SERVE
+1. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (walnut).
+2. Check a dumpling: fully soaked and soft to the centre; simmer 5 min more if dry.
+3. To serve: 80 g per portion (2 dumplings) with 10 g kaymak and 4 g walnuts.
+st 0–4 °C 5 days in syrup.
+
+@@ 0d20d9f6
+## KEŞKÜL
+1. Bring the milk to a simmer; add the ground almonds; infuse off the heat 20 min.
+2. Whisk the sugar, rice flour, starch and yolks with a little cold milk.
+3. Whisk into the hot milk; cook, stirring, until thick and bubbling, 3 min; add the vanilla.
+4. Pour 150 g into cups; cover the surface.
+5. Cool below 10 °C within 90 min, then chill at least 4 h.
+6. Label: 3 Eggs · 7 Milk · 8 Nuts (almond, pistachio).
+7. To serve: 150 g keşkül with 2 g chopped pistachio and 1 g coconut on top; serve at 4–6 °C.
+st 0–4 °C 72 h covered.
+
+@@ ab33ba63
+## KÜNEFE
+1. Pull the kadaif apart; rub with the butter.
+2. Press half into the pans; layer the cheese; top with the rest; press.
+3. Cook on the stove or bake at 220 °C 12 min until golden; flip.
+## SYRUP
+1. Boil the sugar and water 10 min; add the lemon; pour 60 ml hot over the hot künefe.
+2. Label: 1 Gluten · 7 Milk · 8 Nuts (pistachio).
+3. To serve: 150 g künefe hot from the pan on a warm plate with 15 g syrup, 2 g pistachio and 20 g kaymak optional; the cheese must still stretch; serve at once.
+st Assembled raw 0–4 °C 24 h; bake to order.
+
+@@ e18067f2
+## DOUGH
+1. Beat the flour, water, yeast, sugar and salt to a loose batter; prove 1 h until bubbly.
+## SYRUP
+1. Boil the sugar and water 10 min; add the lemon; cool to room temperature.
+2. Heat the oil to 175 °C (pan max ⅓ full).
+3. Squeeze walnut-size balls through the fist into the oil; fry 3–4 min until golden.
+4. Drop hot into the cool syrup 2 min; drain; dust with cinnamon.
+5. Label: 1 Gluten; vegan.
+6. To serve: 90 g lokma (about 6) on a warm plate with 5 g syrup and 0.5 g cinnamon; serve warm.
+st Best within 4 h; room temperature 24 h.
+
+@@ 506bf641
+## PUDDING
+1. Lay 10 g biscuit in the bottom of each cup.
+2. Whisk the cold milk with the sugar, cocoa, cornflour and flour.
+3. Cook, stirring, until it boils; boil 2 min.
+4. Off the heat add the chocolate, butter and vanilla seeds; whisk smooth; pour over the biscuits.
+5. Cover the surface; cool below 10 °C within 90 min, then chill 4 h.
+6. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (pistachio).
+7. To serve: 160 g supangle in a bowl with 5 g crumbled biscuit and 2 g pistachio; serve at 4–6 °C.
+st 0–4 °C 72 h.
+
+@@ 8a6fd5b1
+## HELVA
+1. Heat the milk, water and sugar until the sugar dissolves; keep hot.
+2. Roast the semolina and pine nuts in the butter 20 min, stirring, until golden and fragrant.
+3. Pour in the hot milk syrup (stand back: it spits); stir until absorbed.
+4. Cover 15 min off the heat to swell.
+5. Label: 1 Gluten · 7 Milk · 8 Nuts (pine nuts).
+6. To serve: 120 g helva shaped with a spoon on a warm plate with 2 g pine nuts and 0.5 g cinnamon, and 40 g vanilla ice cream optional; serve warm.
+st Airtight, cool and dry, up to 5 days unless stated.
+
+@@ 50aee64e
+## COOKIES
+1. Cream the butter and icing sugar; add the egg.
+2. Fold in the semolina, flour and baking powder; rest 15 min.
+3. Shape 25 g balls; press an almond into each.
+4. Bake at 180 °C 20 min until golden.
+## SYRUP
+1. Boil the sugar and water 10 min; add the lemon juice.
+2. Pour the warm syrup over the hot cookies; soak 2 h, turning once.
+3. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (almond).
+4. To serve: 2 cookies (90 g with syrup) on a plate with tea or coffee.
+st Airtight, cool and dry, up to 5 days unless stated.
+
+@@ e8da7f1a
+## PEARS
+1. Peel, halve and core the pears.
+2. Poach in the wine, sugar and vanilla just below a simmer 20 min; cool in the liquor below 10 °C within 90 min.
+## CHESTNUT CREAM & SOIL
+1. Whip the cream; fold into the chestnut cream; fill a piping bag.
+2. Rub the flour, butter, sugar and cocoa to crumbs; bake at 160 °C 12 min; mix with chopped chocolate.
+## BROWN BUTTER ICE CREAM
+1. Cook an anglaise with the milk, cream, yolks, sugar and brown butter to 84 °C (record); blend.
+2. Chill below 10 °C within 90 min, then 4 h; churn.
+3. Label: 1 Gluten · 3 Eggs · 6 Soybeans · 7 Milk · 12 Sulphites (red wine).
+4. To serve: 125 g per portion: 15 g soil, half a pear, 20 g chestnut quenelle and 30 g ice cream on a chilled plate.
+st Components prepared same day, chilled 0–4 °C covered; sauces 48 h; plate to order.
+
+@@ a86826ae
+## CURD & GEL
+1. Cook the lemon juice, sugar and eggs to 82 °C (record); blend in the butter at 60 °C; chill.
+2. Boil the blood orange juice with 30 g sugar and the agar 1 min; set; blend to a fluid gel.
+## SORBET & MERINGUE
+1. Make a syrup with the sugar and glucose; add the mandarin juice; chill; churn.
+2. Whisk the whites with sugar to 60 °C (Swiss); whip; pipe kisses; dry at 90 °C 2 h.
+3. Segment the mandarins.
+4. Label: 3 Eggs · 7 Milk.
+5. To serve: 110 g per portion: 25 g curd swirl, gel dots, 30 g mandarin segments, 3 meringues and 35 g sorbet on a chilled plate.
+st Components prepared same day, chilled 0–4 °C covered; sauces 48 h; plate to order.
+
+@@ 4ac58600
+## HONEY CAKE
+1. Whisk the eggs, sugar and honey until pale.
+2. Fold in the flour and baking powder, then the warm brown butter.
+3. Bake in a lined tray at 170 °C 22 min; cool; cut 10 rectangles.
+## WALNUT ICE CREAM
+1. Infuse the toasted walnuts in the hot milk 30 min; blend; strain.
+2. Cook an anglaise with the cream, yolks and sugar to 84 °C (record); chill below 10 °C within 90 min; churn.
+## PEAR & TUILE
+1. Caramelise the pear wedges in the butter and sugar.
+2. Mix the tuile batter; spread thin; bake at 160 °C 7 min; shape.
+3. Label: 1 Gluten · 3 Eggs · 7 Milk · 8 Nuts (walnut).
+4. To serve: 145 g per portion: warm cake, 40 g pear, 30 g ice cream and 1 tuile on a warm plate.
+st Components prepared same day, chilled 0–4 °C covered; sauces 48 h; plate to order.
+
+@@ 7930351f
+## CRUMB
+1. Collect the day-old bread the same day in a labelled container.
+2. Blitz to a coarse crumb; toss with melted butter and sugar.
+3. Bake at 180 °C 12–15 min, stirring, until crunchy and dark gold; cool.
+## BASE
+1. Cook an anglaise to 82–84 °C (record); whisk in the brown butter.
+2. Chill below 10 °C within 90 min; mature 4 h.
+3. Churn; fold in the crumb at the end; freeze at −18 °C.
+4. Label: 1 Gluten · 3 Eggs · 7 Milk.
+5. To serve: 102 g per portion (2 scoops) in a chilled bowl, at −12 °C.
+st By-products collected the same day in labelled food-grade containers 0–4 °C; same hygiene standard as primary product (no floor waste, no plate returns). −18 °C 2 weeks (crumb softens after that).
+
+@@ 5440dc76
+## CAKES
+1. Use day-old rice cooled below 10 °C within 90 min of cooking and kept at 0–4 °C.
+2. Mix with the spring onion, sesame and salt; press 1.5 cm into a lined tray; chill 1 h.
+3. Cut 5 × 5 cm; fry flat in a hot pan 4 min per side until a deep crust forms (core ≥ 75 °C, record).
+## GLAZE
+1. Reduce the soy and mirin by half; brush over the crust.
+2. Label: 1 Gluten · 6 Soybeans · 11 Sesame.
+3. To serve: 138 g per portion: rice cakes crisp on both sides on a warm plate with spring onion and 10 ml soy-sesame dip; serve at once.
+st By-products collected the same day in labelled food-grade containers 0–4 °C; same hygiene standard as primary product (no floor waste, no plate returns). Pressed tray 0–4 °C 24 h max; fry to order; never reheat twice.
+
+@@ bc160481
+## BROWNIE
+1. Melt the chocolate and butter.
+2. Whisk the eggs and sugar 3 min; combine; fold in the flour, cocoa and salt.
+3. Bake in a lined 30 × 20 cm tray at 170 °C 22–25 min (fudgy centre).
+4. Cool; cut 12 pieces.
+## SERVICE
+1. Ripple the malt powder into softened ice cream; refreeze.
+2. Label: 1 Gluten · 3 Eggs · 7 Milk.
+3. To serve: 150 g per portion: warm brownie (≈ 90 g, 160 °C 4 min), 20 g warm caramel, 50 g malted ice cream and cocoa nibs.
+st Brownies airtight 4 days; −18 °C 1 month.
+
+@@ c4bc44a4
+## RICE PUDDING
+1. Simmer the rice, milk, vanilla and sugar 35–40 min, stirring, until creamy and tender.
+2. Add the cream and butter.
+3. Fill 10 shallow dishes with 140 g; chill below 10 °C within 90 min (record).
+## FINISH
+1. Cut the rhubarb 3 cm; bake with the sugar at 160 °C 10 min; cool.
+2. Label: 7 Milk.
+3. To serve: 170 g per portion: pudding with 8 g demerara torched to a glass crust and 30 g rhubarb on the side; serve cold or warmed to ≥ 63 °C.
+st Rice pudding 0–4 °C 72 h. Rhubarb 0–4 °C 72 h.
+
+@@ f73be23c
+## PUFF
+1. Roll the pastry 2 mm; dock.
+2. Bake between trays at 180 °C 25 min.
+3. Dust with icing sugar; caramelise at 230 °C 2–3 min.
+4. Cut 30 rectangles 10 × 3.5 cm with a serrated knife.
+## DIPLOMATE
+1. Pipe 40 g diplomate in bulbs on a pastry strip; add a second strip; repeat; top with a strip.
+2. Label: 1 Gluten · 3 Eggs · 7 Milk.
+3. Check the puff: crisp and caramelised all over; return pale strips to the oven 2 min.
+4. To serve: 1 mille-feuille (≈ 130 g) on its side or upright; assemble within 30 min of service.
+st Baked pastry airtight 48 h. Diplomate 0–4 °C 48 h.
+
+@@ e9728316
+## POSSET
+1. Boil the cream and sugar 3 min (full boil).
+2. Off the heat add the juice and zest; rest 5 min; pass.
+3. Fill 10 glasses with 100 g; set at 0–4 °C 4 h.
+## GARNISH
+1. Wash and dry the raspberries; pick the mint.
+2. Label: 1 Gluten · 7 Milk.
+3. Check the set before service: smooth, no weeping; discard any portion that has split.
+4. To serve: 150 g per portion: posset with 20 g raspberries and a mint tip, and 1 shortbread finger (20 g) on the side; serve at 4–8 °C.
+st 0–4 °C 72 h.
+
+@@ f95304a2
+## PINEAPPLE
+1. Peel the pineapple; slice 2 mm on the slicer.
+2. Lay 100 g per plate in overlapping circles; cover; chill.
+3. Boil the sugar and water; add the lime juice, zest and finely chopped chilli; cool.
+## SORBET & CRUNCH
+1. Toast the coconut at 160 °C 5 min; cool.
+2. Label: none of the 14 EU allergens.
+3. To serve: 160 g per portion: pineapple carpaccio brushed with 15 g syrup, 50 g coconut sorbet in the centre, toasted coconut and mint; serve at 4–8 °C.
+st Sliced pineapple 0–4 °C 12 h. Syrup 0–4 °C 1 week.
+
+@@ bc142739
+## MERINGUE
+1. Whip the whites to a stiff gloss with the sugar; fold in the starch and vinegar.
+2. Pipe 10 nests Ø 9 cm; bake at 100 °C 90 min; cool in the oven.
+## TOPPING
+1. Whip the cream, mascarpone and icing sugar to soft peaks.
+2. Quarter the strawberries; dress with torn basil and balsamic 10 min before service.
+3. Label: 3 Eggs · 7 Milk · 12 Sulphites (vinegar, balsamic).
+4. To serve: 130 g per portion: 1 nest, 45 g cream, 50 g strawberries and basil leaves; serve at once.
+st Nests airtight 1 week. Assemble to order.
+
+@@ 064e9c51
+## PUDDING
+1. Slice the brioche 1 cm; butter and spread with marmalade; cut into triangles.
+2. Layer in a buttered 30 × 20 cm dish with the sultanas.
+3. Heat the milk, cream and vanilla to 80 °C; pour onto the eggs, yolks and sugar; pour over the bread; soak 30 min.
+4. Sprinkle demerara; bake in a bain-marie at 160 °C 40 min until just set (core ≥ 72 °C, record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Label: 1 Gluten · 3 Eggs · 7 Milk.
+7. To serve: 180 g per portion warm with 20 g crème anglaise or cream.
+st Baked 0–4 °C 72 h; reheat to ≥ 75 °C.
