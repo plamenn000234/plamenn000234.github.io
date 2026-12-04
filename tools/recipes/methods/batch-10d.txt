@@ -1,0 +1,362 @@
+#! Method rewrite batch 10d · 04.12.2026 · Korean and Vietnamese, Persian sweets, plant-based desserts and bases, banquet intermezzi and wedding desserts, Portuguese doces.
+
+@@ 489c1778
+## TTEOKBOKKI · 10 PORTIONS
+1. Soak hard rice cakes in cold water 20 min; drain.
+2. Simmer the anchovies and kombu in the water 10 min; strain (stock).
+3. Boil the eggs 9 min; cool in iced water; peel; halve.
+4. Dissolve gochujang, gochugaru, soy sauce, sugar and grated garlic in the stock; bring to the boil.
+5. Add the rice cakes; simmer 8–10 min, stirring, until soft and the sauce is thick.
+6. Add sliced fish cakes and cabbage; cook 3 min; core ≥ 75 °C (record).
+7. Add the eggs and spring onion; label with allergens (gluten, egg, fish, soya, sesame).
+8. To serve: 300 g per portion in a warm shallow bowl, half a boiled egg and sesame on top; serve at once.
+st Cook to order (rice cakes harden when cold).
+
+@@ ff921bdf
+## CA KHO · 10 PORTIONS
+1. Cut the fish into 160 g steaks; marinate with half the fish sauce, pepper and sliced shallot 30 min at 0–4 °C.
+2. Make a dark caramel with the sugar and 30 g water in a clay pot or heavy pan.
+3. Add oil, garlic, remaining shallot and ginger; fry 1 min.
+4. Add the fish, coconut water and remaining fish sauce.
+5. Simmer gently 20–25 min, basting, until the sauce is sticky; core ≥ 63 °C (record).
+6. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+7. Label with date and allergens (fish).
+8. To serve: 200 g per portion with cracked pepper, chilli and spring onion, steamed rice alongside.
+st 0–4 °C 48 h; reheat to 75 °C.
+
+@@ 1940a528
+## FROZEN CREAM SHARDS
+1. Spread the cream 5 mm on a lined tray.
+2. Freeze at −18 °C 2 h; break into 1 cm shards; keep frozen.
+## BASE
+1. Bloom the saffron in the hot water 10 min; infuse the milk and cream with it at 80 °C.
+2. Whisk yolks and sugar; temper; cook to 82 °C (record); add the mastic.
+3. Cool below 10 °C within 90 min (record); add rose water; churn to −7 °C.
+## FINISH
+1. Fold the chopped pistachios and cream shards through; freeze 4 h.
+2. Label with date and allergens (egg, milk, nuts).
+3. To serve: 100 g bastani in a chilled coupe: 2 g pistachio, 1 g rose petals, 2 wafers; serve at −12 °C.
+st −18 °C 14 days.
+
+@@ 14b64583
+## BATTER
+1. Whisk eggs and sugar 5 min until thick.
+2. Stream in the oil; add yoghurt, rose water and cardamom.
+3. Fold in the flour and baking powder.
+4. Fill paper cases two-thirds.
+## TOP
+1. Sprinkle with chopped pistachio.
+2. Bake at 180 °C 20 min until domed and golden; cool on racks.
+3. Label with date and allergens (gluten, egg, milk, nuts).
+4. Check one cake: a skewer comes out clean and the top springs back.
+5. To serve: 1 cake (60 g) in its paper case with tea; serve at room temperature.
+st Airtight, room temperature 72 h.
+
+@@ de9d62aa
+## FERNI
+1. Whisk rice flour and starch with 300 g cold milk.
+2. Heat the remaining milk with sugar and cardamom to 90 °C.
+3. Whisk in the slurry; cook 10 min, stirring, until thick and silky; core ≥ 85 °C.
+4. Add rose water; pour into glasses.
+5. Cool below 10 °C within 90 min (record); chill 3 h.
+## GARNISH
+1. Top with ground pistachio and rose petals.
+2. Label with date and allergens (milk, nuts).
+3. To serve: 150 g ferni in a bowl: 5 g rose syrup, 2 g pistachio; serve at 4–6 °C.
+st Covered 0–4 °C 72 h.
+
+@@ 3507fa15
+## KACHI
+1. Bloom the saffron in 30 g hot water 10 min.
+2. Make a syrup with the water, sugar and saffron; add rose water and cardamom; keep hot.
+3. Melt the butter; add the flour; toast 12 min, stirring, until golden and nutty.
+4. Whisk in the hot syrup carefully (it spits).
+5. Cook 3 min until it leaves the pan.
+6. Spoon into warm bowls; garnish with pistachio.
+7. Label with date and allergens (gluten, milk, nuts).
+8. To serve: 120 g kachi in a warm bowl with 1 g pistachio; serve warm.
+st Same day; reheat gently with a little water.
+
+@@ 9f2bb6bf
+## DOUGH
+1. Mix flour, soft butter, icing sugar, eggs, yoghurt, baking powder and yeast to a soft dough.
+2. Rest 1 h at 0–4 °C.
+## FILLING
+1. Grind the walnuts with sugar and spices.
+2. Bind with the rose water.
+## GLAZE
+1. Roll 30 g balls; flatten; fill with 15 g walnut mix; seal; press into a mould or stamp a pattern.
+2. Brush with yolk; bake at 180 °C 18–20 min until golden; cool; label with allergens (gluten, egg, milk, nuts).
+3. To serve: 1 koloocheh (50 g) on a plate with tea; serve at room temperature.
+st Airtight ambient 2 weeks.
+
+@@ bfbb0970
+## DOUGH
+1. Cream the soft butter and icing sugar 3 min.
+2. Add the yolks, rose water and cardamom.
+3. Mix in the rice flour to a soft dough; chill 1 h.
+4. Roll 12 g balls; flatten; mark with a fork; top with crushed pistachio.
+5. Bake at 160 °C 12–14 min; they must stay white.
+6. Cool on the tray (fragile when warm).
+7. Label with date and allergens (egg, milk, nuts).
+8. To serve: 3 cookies (60 g) on a plate with tea; serve at room temperature.
+st Airtight, room temperature 10 days.
+
+@@ 823b4e73
+## PUDDING
+1. Fry the vermicelli in the butter 2 min until golden.
+2. Add the milk; simmer 15 min, stirring.
+3. Add sugar, chopped dates and cardamom; simmer 10 min until creamy; core ≥ 75 °C.
+4. Add the rose water.
+5. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (record).
+6. Sliver the pistachios and almonds.
+7. Label with date and allergens (gluten, milk, nuts).
+8. To serve: 200 g sheer khurma in a warm bowl with 3 g pistachio and almond slivers; serve warm.
+st 0–4 °C 48 h; loosen with milk.
+
+@@ 77c5759a
+## PUDDING
+1. Rinse the rice; simmer in the water 15 min.
+2. Add the milk; cook 40 min, stirring, until creamy; core ≥ 75 °C.
+3. Add sugar, cardamom and rose water.
+4. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (record).
+5. Grind the pistachios.
+6. Label with date and allergens (milk, nuts).
+7. Stir the base often in the last 15 min; scrape the corners so the rice does not catch.
+8. To serve: 180 g shir berenj in a bowl with ground pistachio and 5 g rose syrup or jam; serve warm or chilled.
+st 0–4 °C 72 h.
+
+@@ ad6ce841
+## SOHAN
+1. Line trays with silicone mats; dissolve the saffron in the rose water.
+2. Cook sugar, glucose and honey to 140 °C (probe).
+3. Add butter, saffron rose water and cardamom; cook to 150 °C, stirring.
+4. Stir in the almonds 30 s.
+5. Drop 20 g discs onto the mats; top with pistachios.
+6. Cool completely; store airtight with silica gel.
+7. Label with date and allergens (milk, nuts).
+8. To serve: 1 piece (25 g) on a plate with tea; serve at room temperature.
+st Airtight ambient 3 weeks.
+
+@@ 7f75ceef
+## PUDDING
+1. Use cleaned equipment and check every label is free from the 14 allergens.
+2. Simmer the rice with coconut milk, water, sugar, vanilla and salt 30 min, stirring, until creamy; core ≥ 75 °C.
+3. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (record).
+4. Dice the mango 1 cm; zest the lime.
+5. Label "free-from" with date; store apart from allergen-containing desserts.
+6. To serve: 180 g per portion in a bowl or glass, mango and lime zest on top; serve warm or at 6–8 °C.
+st 0–4 °C 72 h.
+
+@@ 0e69f729
+## MOUSSE
+1. Melt the chocolate over a bain-marie at max 50 °C.
+2. Drain the tofu.
+3. Blend the tofu with maple syrup, vanilla and salt 1 min until silky.
+4. Blend in the warm chocolate until smooth.
+5. Pipe 100 g into each glass; set at 0–4 °C 3 h.
+## GARNISH
+1. Wash and dry the raspberries; label with date and allergens (soya; check the chocolate for milk traces).
+2. To serve: 100 g mousse, 20 g raspberries and 2 g cocoa nibs on top per glass.
+st 0–4 °C 72 h covered.
+
+@@ 0a74b07a
+## CASHEW CRÈME
+1. Soak the cashews 6 h at 0–4 °C; rinse.
+2. Blend with the water 2–3 min on high to completely smooth.
+3. Stir in the live coconut yoghurt.
+4. Cover with a cloth; culture 18–24 h at 24 °C until tangy.
+5. Season with lemon and salt.
+6. Chill 4 h at 0–4 °C to thicken.
+7. Label vegan with date and allergens (nuts: cashew).
+8. Check the culture: pleasantly sour, no pink or grey spots, no off smell; discard if in doubt.
+9. Use a clean, dry spoon every time.
+10. To serve: 40 g per portion as a quenelle or dollop.
+st 0–4 °C 5 days, clean spoon only.
+
+@@ f8e636c3
+## CRÈME
+1. Infuse the split vanilla pod in the hot oat milk and coconut cream.
+2. Whisk sugar, starch, turmeric (colour) and salt.
+3. Temper in the hot milk; return to the pan.
+4. Boil 2 min, whisking, until glossy; core ≥ 85 °C (record).
+5. Off the heat whisk in the plant butter.
+6. Cover with film on the surface; cool below 10 °C within 90 min (record); chill below 5 °C.
+7. Label vegan with date and allergens (gluten unless GF oat milk).
+8. To serve: 50 g per portion in tarts, choux or plated desserts; whisk smooth before piping.
+st 0–4 °C 72 h.
+
+@@ f8eb9b29
+## CRÉMEUX
+1. Boil the oat milk, coconut cream, sugar and starch 1 min.
+2. Pour over the chocolate; blend; stream in the olive oil.
+3. Pipe into a tray or moulds; set 4 h at 4 °C.
+## ORANGE & CRUMB
+1. Segment the oranges; set the juice with agar (boil 1 min); chill; blend to a gel.
+2. Caramelise the sugar; add the hazelnuts; cool; crush; rub flour and plant butter, bake at 160 °C 12 min, mix with the praline.
+3. Label vegan with allergens (gluten, nuts).
+4. To serve: crumb, 60 g crémeux quenelle, segments, gel dots and salt flakes per plate (125 g).
+st Components same day, 0–4 °C in dedicated plant-based containers; plate to order.
+
+@@ e69438b1
+## GRANITA
+1. Dissolve the sugar in the water at 70 °C; cool below 10 °C within 90 min.
+2. Add the cold sparkling wine, raspberry purée and lemon juice.
+3. Pour 2 cm deep into shallow trays; freeze at −18 °C.
+4. Scrape with a fork every 30 min for 3–4 h to fine crystals.
+5. Freeze the glasses.
+6. Label with date and allergens (sulphites); contains alcohol.
+7. To serve: 47 g granita in a chilled glass with 1 raspberry; serve straight from −18 °C.
+st −18 °C 1 week; re-scrape before service.
+
+@@ 49aa9c76
+## GRANITA
+1. Juice the cucumber with the mint; strain.
+2. Mix with cordial, water, sugar, lemon juice and salt until dissolved.
+3. Pour into shallow GN trays; freeze at −18 °C.
+4. Scrape with a fork every 30 min for 3 h.
+5. Freeze the glasses; scrape into them ≤ 15 min before service.
+6. Label with date and allergens (none).
+7. To serve: 45 g per plate in a frozen glass, mint leaf on top; serve from −18 °C, glasses out max 2 min before.
+st −18 °C 2 weeks.
+
+@@ 4abc9998
+## SORBET
+1. Boil water, sugar and glucose.
+2. Add the zest and basil; infuse 10 min off the heat; strain.
+3. Cool below 10 °C within 90 min (record).
+4. Add the lemon juice; chill below 4 °C.
+5. Churn to −8 °C; harden at −18 °C 4 h.
+6. Temper 10 min to −12 °C before quenelling.
+7. Label with date and allergens (none).
+8. Use a refractometer: target 28 °Brix; adjust with water or syrup before churning.
+9. To serve: 1 quenelle × 45 g in a chilled glass, basil tip; serve at −12 °C.
+st −18 °C 2 weeks, covered.
+
+@@ 96342c16
+## SORBET
+1. Boil the water, sugar and glucose; cool below 10 °C within 90 min.
+2. Add the Prosecco and lemon juice (Brix 26–28).
+3. Churn to −8 °C; harden at −18 °C (or freeze in Pacojet beakers and spin to order).
+## TO SERVE
+1. Quenelle into frozen glasses; top 10 ml Prosecco at the table; mint tip.
+2. Label with date and allergens (sulphites); contains alcohol.
+3. To serve: 50 g per plate as a quenelle in a frozen glass, mint leaf on top; serve from −14 °C, out max 2 min before.
+st −18 °C 2 weeks.
+
+@@ f89e8793
+## FONDANT
+1. Butter 100 moulds and dust with cocoa.
+2. Melt chocolate and butter at 45 °C; whisk eggs and sugar to the ribbon; fold together with the flour.
+3. Fill moulds 100 g; chill at least 1 h.
+4. Bake at 200 °C 10–11 min; rest 1 min; turn out.
+## GARNISH
+1. Crush the pistachios; temper the ice cream to −12 °C; warm the caramel to 40 °C.
+2. Label fondants with date and allergens (gluten, egg, milk, nuts).
+3. To serve: fondant, 40 g ice cream on 10 g crushed pistachio, 15 g caramel; serve the fondant hot, at once.
+st Unbaked fondants 0–4 °C 48 h or −18 °C 1 month (bake from frozen 15 min).
+
+@@ c064f38c
+## TART
+1. Line the rings with pastry; blind bake at 170 °C 20 min; egg-wash; 3 min more.
+2. Whisk eggs, sugar, juice, zest and cream; rest 1 h; skim.
+3. Fill the cases in the oven; bake at 120 °C 35–40 min until a slight wobble; core ≥ 75 °C (record).
+4. Cool below 10 °C within 90 min; chill; cut 10 slices per tart.
+## GARNISH
+1. Label with date and allergens (gluten, egg, milk).
+2. To serve: tart slice (110 g), 20 g crème fraîche, 15 g raspberries, icing sugar; serve at 8–12 °C.
+st Tarts 0–4 °C 72 h.
+
+@@ 1885268e
+## PUDDING
+1. Simmer the dates in the water 5 min; add the bicarbonate; blend.
+2. Cream butter and sugar; add eggs, flour and the date purée.
+3. Fill 100 greased moulds with 75 g.
+4. Bake at 170 °C 22–25 min until springy.
+## SAUCE & SERVE
+1. Boil butter, sugar and half the cream 3 min; add the rest of the cream.
+2. Reheat puddings to ≥ 75 °C; hold sauce ≥ 63 °C max 2 h; label with allergens (gluten, egg, milk).
+3. To serve: warm pudding (70 g), 40 g hot sauce, 40 g ice cream; serve at once.
+st Puddings 0–4 °C 5 days or −18 °C 1 month. Sauce 0–4 °C 7 days.
+
+@@ 8e779140
+## CHEESECAKE
+1. Blitz the biscuits; mix with melted butter; press 20 g into 100 rings; chill.
+2. Soak the gelatine 10 min; dissolve in 200 g warm cream.
+3. Melt the chocolate; beat with cream cheese and sugar; add the gelatine cream; fold in the remaining cream, whipped.
+4. Fill the rings with 80 g, pressing in 3 raspberries; set at 0–4 °C 6 h.
+## SORBET & TUILE
+1. Label with date and allergens (gluten, milk; soya if in the chocolate).
+2. To serve: unmoulded cheesecake (100 g), 30 g sorbet quenelle, 1 tuile, raspberry crumb; cheesecake at 4–8 °C, sorbet at −12 °C.
+st Cheesecakes 0–4 °C 72 h or −18 °C 1 month.
+
+@@ 7d9d2906
+## ARROZ DOCE
+1. Cook the rice in the water with the lemon peel 10 min.
+2. Add the milk and cinnamon stick; simmer 25 min, stirring often.
+3. Off the heat add the sugar, then the tempered yolks; cook 1 min; core ≥ 75 °C.
+4. Remove the peel and cinnamon.
+5. Spread on plates; cool below 10 °C within 90 min (record).
+6. Draw a cinnamon lattice on top.
+7. Label with date and allergens (egg, milk).
+8. To serve: 180 g per portion on a plate; serve at room temperature or chilled.
+st 0–4 °C 72 h covered.
+
+@@ d5bc42ee
+## CAKE
+1. Brew the espresso; cool completely.
+2. Beat the soft butter with icing sugar 5 min; add the pasteurised yolks.
+3. Dip the biscuits briefly in the cold coffee.
+4. Layer with the butter cream in a 20 cm ring.
+5. Cover with cream; top with crushed biscuit.
+6. Chill 6 h at 0–4 °C.
+7. Label with date and allergens (gluten, egg, milk).
+8. Cut with a hot knife, wiping between slices.
+9. To serve: 1 slice (110 g) on a chilled plate, 1 g cocoa; serve at 4–6 °C.
+st 0–4 °C 72 h covered.
+
+@@ 001a481b
+## SYRUP
+1. Boil sugar and water to a thread syrup, 108 °C (probe), in a wide pan.
+2. Keep at a bare simmer.
+## EGGS
+1. Whisk yolks and eggs lightly; strain.
+2. Pour in a thin spiral over the simmering syrup; set 1 min; fold over to loose curds; cook to 85 °C (record).
+3. Spread on a dish; dust with cinnamon; scorch the top under a salamander.
+4. Label with date and allergens (egg).
+5. To serve: 80 g encharcada in its dish, 0.5 g cinnamon; serve at room temperature.
+st 0–4 °C 4 days.
+
+@@ c47cd0c9
+## MERINGUES
+1. Bring the milk, lemon peel and cinnamon to a bare simmer.
+2. Whip the whites and sugar to stiff peaks.
+3. Poach large spoonfuls in the milk 1 min each side; meringue core ≥ 72 °C; drain.
+## CUSTARD
+1. Whisk yolks, sugar and starch; add the strained poaching milk; cook to 82 °C until it coats a spoon (record).
+2. Cool below 10 °C within 90 min (record); label with date and allergens (egg, milk).
+3. To serve: 150 g per portion: custard in a bowl, meringues on top, dusted with cinnamon.
+st 0–4 °C 24 h.
+
+@@ cd094828
+## CREME
+1. Infuse the milk with lemon peel and cinnamon at 80 °C 15 min.
+2. Whisk yolks, 150 g sugar and starch; temper with the milk; cook, stirring, to a 2 min boil; core ≥ 85 °C (record).
+3. Pour into flat dishes; cool below 10 °C within 90 min (record); chill.
+4. Heat the caramelising iron until red-hot.
+5. To order sprinkle 8 g sugar; burn with the iron.
+6. Label with date and allergens (egg, milk).
+7. To serve: 120 g leite creme in its dish with burnt sugar; serve at once, custard at 4–6 °C.
+st 0–4 °C 72 h covered.
+
+@@ 0ead769e
+## OVOS MOLES
+1. Boil sugar and water to 110 °C (probe); cool to 70 °C.
+2. Whisk the yolks with the rice flour.
+3. Pour in the syrup in a thin stream, whisking.
+4. Cook over low heat, stirring, to 82–85 °C until thick and glossy (record).
+5. Cool below 10 °C within 90 min.
+## SERVICE
+1. Pipe into wafer shells or small cups; label with allergens (egg; gluten from wafers).
+2. To serve: 40 g ovos moles in wafer shells or a small pot on a plate; serve at room temperature.
+st 0–4 °C 5 days.
