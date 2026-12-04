@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
   const BASE = import.meta.env.BASE_URL;
   import Icon from "../ui/Icon.svelte";
@@ -17,13 +18,13 @@
   const v = LP.v;
   function courseCert() {
     v.name = v.name.trim(); LP.save();
-    if (!v.name) { toast.show("Add your name first"); return; }
+    if (!v.name) { toast.show(tx("Add your name first")); return; }
     makePdf("Certificate_" + fileBase(v.name) + "_Course.pdf", () => certPdf("all"));
   }
-  function rmTask(k: string) { delete v.tasks[k]; LP.save(); toast.show("Removed"); }
+  function rmTask(k: string) { delete v.tasks[k]; LP.save(); toast.show(tx("Removed")); }
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">Training</p><h1>Learn</h1></div>
+  <div class="head"><p class="eyebrow">{tx("Training")}</p><h1>{tx("Learn")}</h1></div>
   <LearnLoad>
     {@const all = LD.mods.reduce((a, m) => a + m.L.length, 0)}
     {@const done = LD.mods.reduce((a, m) => a + modDone(m), 0)}
@@ -35,66 +36,66 @@
     {@const dp = dailyPick()}{@const [qm, qi, qx] = dp.q}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
     {@const X = xp()}{@const rk = rank(X)}{@const gl = goalToday()}{@const ss = streakSafe()}{@const wk = G().week[isoWeek()]}{@const bg = badgesGot()}
     <section class="card pad prog" style="--img:url({BASE}bg/learn-dark.webp)">
-      <div class="rk"><div><p class="eyebrow">Your rank</p><h2>{rk.name}</h2></div>
+      <div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
         <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="Daily goal {gl} of {GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>today</small></span></div></div>
-      <div class="xp"><b class="num">{X.toLocaleString("en")}</b> XP{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
-      <div class="bar" role="progressbar" aria-label="To the next rank" aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
+      <div class="xp"><b class="num">{X.toLocaleString("en")}</b> {tx("XP")}{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
+      <div class="bar" role="progressbar" aria-label={tx("To the next rank")} aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
       <div class="ladder">{#each RANKS as r, i}<span class:on={i === rk.i}>{r[1]}</span>{/each}</div>
-      <div><small>{done} of {all} lessons · {nPass} of {LD.mods.length} tests passed</small></div>
+      <div><small>{done} of {all} {tx("lessons ·")} {nPass} of {LD.mods.length} {tx("tests passed")}</small></div>
       <div class="pa">
-        {#if next}<a class="hb" href="#l-{next.id}">{done ? "Continue" : "Start"}: {next.t}</a>{:else}<span class="hb">All lessons done</span>{/if}
-        <a class="hb2" href="#tool-glossary">Glossary</a>
+        {#if next}<a class="hb" href="#l-{next.id}">{done ? "Continue" : "Start"}: {next.t}</a>{:else}<span class="hb">{tx("All lessons done")}</span>{/if}
+        <a class="hb2" href="#tool-glossary">{tx("Glossary")}</a>
       </div>
     </section>
 
     <div class="cols"><div class="main">
     {#if OB.v.packs.length}{@const pk = OB.v.packs[0]}{@const pp = progress(pk)}
-      <a class="sec card ob press" href="#welcome"><span class="ri"><Icon name="cap" size={22} /></span><span><b>Your first weeks{pk.st ? " · " + pk.st : ""}</b><small>From {pk.by} · {pp.done} of {pp.total} done</small></span><Icon name="fwd" size={16} /></a>
+      <a class="sec card ob press" href="#welcome"><span class="ri"><Icon name="cap" size={22} /></span><span><b>{tx("Your first weeks")}{pk.st ? " · " + pk.st : ""}</b><small>{tx("From")} {pk.by} · {pp.done} of {pp.total} done</small></span><Icon name="fwd" size={16} /></a>
     {/if}
     {#if tks.length}
-      <section class="sec"><div class="sec-h"><h2>Assigned to you</h2><small class="muted">{tks.filter((k) => !taskDone(k)).length} open</small></div>
+      <section class="sec"><div class="sec-h"><h2>{tx("Assigned to you")}</h2><small class="muted">{tks.filter((k) => !taskDone(k)).length} open</small></div>
         <div class="group">{#each tks as k (k)}{@const tk = v.tasks[k]}{@const dn = taskDone(k)}{@const late = !dn && tk.due && tk.due < dayKey()}
-          <div class="task"><a href={taskHref(k)}><b>{taskTitle(k)}</b><small>From {tk.by}{tk.due ? " · due " + dueTxt(tk.due) : ""}</small>{#if dn}<small class="ok">Done{tk.sent ? " · sent" : ""}</small>{:else if late}<small class="late">Overdue</small>{/if}</a>
+          <div class="task"><a href={taskHref(k)}><b>{taskTitle(k)}</b><small>{tx("From")} {tk.by}{tk.due ? " · due " + dueTxt(tk.due) : ""}</small>{#if dn}<small class="ok">{tx("Done")}{tk.sent ? " · sent" : ""}</small>{:else if late}<small class="late">{tx("Overdue")}</small>{/if}</a>
             {#if dn}<Button small kind={tk.sent ? "line" : "pri"} icon="share" onclick={() => sendBack(k)}>{tk.sent ? "Again" : "Send"}</Button>{/if}
-            <button class="x" aria-label="Remove task" onclick={() => rmTask(k)}><Icon name="close" size={16} /></button></div>
+            <button class="x" aria-label={tx("Remove task")} onclick={() => rmTask(k)}><Icon name="close" size={16} /></button></div>
         {/each}</div></section>
     {/if}
 
     <section class="sec card pad daily" id="daily">
-      <div class="dh"><p class="eyebrow">Card of the day</p>{#if sn}<span class="st">{sn} {sn === 1 ? "day" : "days"} in a row</span>{/if}</div>
-      <a class="fact" href="#l-{fl.id}"><span>{fl.k}</span><small>{fl.t} · Module {fm.n}</small></a>
+      <div class="dh"><p class="eyebrow">{tx("Card of the day")}</p>{#if sn}<span class="st">{sn} {sn === 1 ? "day" : "days"} {tx("in a row")}</span>{/if}</div>
+      <a class="fact" href="#l-{fl.id}"><span>{fl.k}</span><small>{fl.t} {tx("· Module")} {fm.n}</small></a>
       <p class="dq">{qx[0]}</p>
       <div class="opts">{#each shuf(qx[1].length, today + qm.id + qi) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
       {#if d}<p class="dres" class:good={d.a === qx[2]}>{d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes."}</p>
-      {:else}<p class="note">Answer every day to keep your streak.</p>{/if}
+      {:else}<p class="note">{tx("Answer every day to keep your streak.")}</p>{/if}
     </section>
 
-    <section class="sec"><div class="sec-h"><h2>Play</h2></div>
+    <section class="sec"><div class="sec-h"><h2>{tx("Play")}</h2></div>
       <div class="games">
-        <a class="gm card press" href="#challenge"><span class="gi"><b class="num">{wk ? wk.s : 10}</b><small>{wk ? "of " + wk.n : "questions"}</small></span><span><b>Weekly challenge</b><small>{wk ? "Done this week · try to beat it" : "Same 10 for every cook · ends " + new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long" })}</small></span></a>
-        <a class="gm card press" href="#blitz"><span class="gi"><b class="num">60</b><small>sec</small></span><span><b>Blitz</b><small>{G().blitz ? "Best: " + G().blitz + " right" : "As many right answers as you can"}</small></span></a>
+        <a class="gm card press" href="#challenge"><span class="gi"><b class="num">{wk ? wk.s : 10}</b><small>{wk ? "of " + wk.n : "questions"}</small></span><span><b>{tx("Weekly challenge")}</b><small>{wk ? "Done this week · try to beat it" : "Same 10 for every cook · ends " + new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long" })}</small></span></a>
+        <a class="gm card press" href="#blitz"><span class="gi"><b class="num">60</b><small>sec</small></span><span><b>{tx("Blitz")}</b><small>{G().blitz ? "Best: " + G().blitz + " right" : "As many right answers as you can"}</small></span></a>
       </div>
-      <a class="bdg card press" href="#badges"><span class="bl">{#each bg.slice(-5) as b}<i class="bm">{b.mark}</i>{:else}<i class="bm off">★</i>{/each}</span><span><b>Badges</b><small>{bg.length} of {BADGES.length}</small></span><Icon name="fwd" size={16} /></a>
-      {#if teamOn()}<a class="bdg card press" href="#leaders"><span class="bl"><i class="bm">1</i></span><span><b>Leaderboard</b><small>Your kitchen and everyone · this week</small></span><Icon name="fwd" size={16} /></a>{/if}
+      <a class="bdg card press" href="#badges"><span class="bl">{#each bg.slice(-5) as b}<i class="bm">{b.mark}</i>{:else}<i class="bm off">★</i>{/each}</span><span><b>{tx("Badges")}</b><small>{bg.length} of {BADGES.length}</small></span><Icon name="fwd" size={16} /></a>
+      {#if teamOn()}<a class="bdg card press" href="#leaders"><span class="bl"><i class="bm">1</i></span><span><b>{tx("Leaderboard")}</b><small>{tx("Your kitchen and everyone · this week")}</small></span><Icon name="fwd" size={16} /></a>{/if}
     </section>
 
     {#if nMiss}
-      <a class="sec card rv press" href="#review"><span class="ri"><Icon name="today" size={22} /></span><span><b>Repeat mistakes</b><small>{missDue().length} due now · {nMiss} in total</small></span><Icon name="fwd" size={16} /></a>
+      <a class="sec card rv press" href="#review"><span class="ri"><Icon name="today" size={22} /></span><span><b>{tx("Repeat mistakes")}</b><small>{missDue().length} {tx("due now ·")} {nMiss} {tx("in total")}</small></span><Icon name="fwd" size={16} /></a>
     {/if}
 
     {#if nPass === LD.mods.length}
-      <section class="sec card pad cc"><b>Course complete</b><p class="note">All {LD.mods.length} tests passed. Download your course certificate.</p>
-        <div class="cf"><label class="tf"><span>Name on the certificate</span><input bind:value={v.name} onchange={() => LP.save()} placeholder="Your full name" autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={courseCert}>Certificate PDF</Button></div></section>
+      <section class="sec card pad cc"><b>{tx("Course complete")}</b><p class="note">{tx("All")} {LD.mods.length} {tx("tests passed. Download your course certificate.")}</p>
+        <div class="cf"><label class="tf"><span>{tx("Name on the certificate")}</span><input bind:value={v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={courseCert}>{tx("Certificate PDF")}</Button></div></section>
     {/if}
 
     </div><div class="side">
-    <section class="sec"><div class="sec-h"><h2>Modules</h2><small class="muted">{LD.mods.length} modules</small></div>
+    <section class="sec"><div class="sec-h"><h2>{tx("Modules")}</h2><small class="muted">{LD.mods.length} modules</small></div>
       <ol class="mods">
         {#each LD.mods as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
           <li class:here={cur === m} class:full={!!q?.pass}>
             <a class="mh press" href="#m-{m.id}">
               {#if COVERS.has(m.id)}<span class="cv" style="background-image:url({BASE}learn/cover-{m.id}.webp)"><i>{m.n}</i></span>{:else}<span class="n">{m.n}</span>{/if}
-              <span class="t">{#if cur === m}<em>You are here</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
+              <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
                 <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
               <Icon name="fwd" size={16} />
             </a>
@@ -103,8 +104,8 @@
       </ol>
     </section>
     </div></div>
-    <a class="sec card rv press chefs" href="#onboard-new"><span class="ri"><Icon name="share" size={20} /></span><span><b>For chefs: onboard a new cook</b><small>One link with tests, recipes and a first-week checklist</small></span><Icon name="fwd" size={16} /></a>
-    <p class="note">Progress and test results are saved on this device.</p>
+    <a class="sec card rv press chefs" href="#onboard-new"><span class="ri"><Icon name="share" size={20} /></span><span><b>{tx("For chefs: onboard a new cook")}</b><small>{tx("One link with tests, recipes and a first-week checklist")}</small></span><Icon name="fwd" size={16} /></a>
+    <p class="note">{tx("Progress and test results are saved on this device.")}</p>
   </LearnLoad>
 </div>
 <style>

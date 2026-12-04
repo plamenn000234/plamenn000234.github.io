@@ -17,6 +17,7 @@
   }
 </script>
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // "Send to a cook": a chef shares a lesson or a test as a link with a due date. And the banner the cook sees.
   import Button from "./Button.svelte";
   import { LP, taskLink, taskDone, dueTxt } from "../core/learnProgress.svelte";
@@ -24,27 +25,27 @@
   let { k, mode = "send" }: { k: string; mode?: "send" | "banner" } = $props();
   let open = $state(false), by = $state(LP.v.chef || LP.v.name || ""), days = $state(7);
   function send() {
-    const n = by.trim(); if (!n) { toast.show("Add your name first"); return; }
+    const n = by.trim(); if (!n) { toast.show(tx("Add your name first")); return; }
     LP.v.chef = n; LP.save(); shareText("Toquebook training", taskLink(k, n, days)); open = false;
   }
   const tk = $derived(LP.v.tasks[k]);
   const done = $derived.by(() => { void JSON.stringify(LP.v.done); void JSON.stringify(LP.v.quiz); return taskDone(k); });
 </script>
 {#if mode === "send"}
-  {#if !open}<Button small icon="share" onclick={() => (open = true)}>Send to a cook</Button>
+  {#if !open}<Button small icon="share" onclick={() => (open = true)}>{tx("Send to a cook")}</Button>
   {:else}
     <div class="af card pad">
-      <b>Send to a cook</b>
-      <p class="note">The cook opens the link, {k[0] === "q" ? "takes the test and sends you the certificate" : "reads the lesson and tells you when it is done"}. No account needed.</p>
+      <b>{tx("Send to a cook")}</b>
+      <p class="note">{tx("The cook opens the link,")} {k[0] === "q" ? "takes the test and sends you the certificate" : "reads the lesson and tells you when it is done"}{tx(". No account needed.")}</p>
       <div class="g2">
-        <label class="tf"><span>Your name</span><input bind:value={by} placeholder="e.g. Chef Ivan" autocomplete="name" maxlength="60" /></label>
-        <label class="tf"><span>Due</span><select bind:value={days}><option value={0}>No date</option><option value={1}>Tomorrow</option><option value={3}>In 3 days</option><option value={7}>In a week</option><option value={14}>In 2 weeks</option></select></label>
+        <label class="tf"><span>{tx("Your name")}</span><input bind:value={by} placeholder={tx("e.g. Chef Ivan")} autocomplete="name" maxlength="60" /></label>
+        <label class="tf"><span>{tx("Due")}</span><select bind:value={days}><option value={0}>{tx("No date")}</option><option value={1}>{tx("Tomorrow")}</option><option value={3}>{tx("In 3 days")}</option><option value={7}>{tx("In a week")}</option><option value={14}>{tx("In 2 weeks")}</option></select></label>
       </div>
-      <div class="acts"><Button kind="pri" icon="share" onclick={send}>Share link</Button><Button onclick={() => (open = false)}>Cancel</Button></div>
+      <div class="acts"><Button kind="pri" icon="share" onclick={send}>{tx("Share link")}</Button><Button onclick={() => (open = false)}>{tx("Cancel")}</Button></div>
     </div>
   {/if}
 {:else if tk}
-  <div class="ban"><span>From <b>{tk.by}</b>{tk.due ? " · due " + dueTxt(tk.due) : ""}</span>
+  <div class="ban"><span>{tx("From")} <b>{tk.by}</b>{tk.due ? " · due " + dueTxt(tk.due) : ""}</span>
     {#if done}<Button small kind="pri" icon="share" onclick={() => sendBack(k)}>{k[0] === "q" ? "Send certificate" : "Tell " + tk.by}</Button>{/if}</div>
 {/if}
 <style>

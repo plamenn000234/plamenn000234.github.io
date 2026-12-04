@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Leaderboards (#leaders): my kitchens (members only) and everyone (only cooks who chose a nickname). Needs an account.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -24,41 +25,41 @@
   }
   $effect(() => { const t = tab; untrack(() => load(t)); });
   async function saveNick() {
-    if (on && nick.trim().length < 2) { toast.show("Choose a nickname, at least 2 letters"); return; }
+    if (on && nick.trim().length < 2) { toast.show(tx("Choose a nickname, at least 2 letters")); return; }
     try { await saveProfile({ nick: nick.trim(), pub: on }); toast.show(on ? "You are on the public board" : "You are hidden from the public board"); load("all"); } catch (e) { toast.show(errText(e)); }
   }
   const short = (i: number | null) => (i == null ? "" : RANKS[i]?.[1] || "");
 </script>
 <div class="page">
-  <a class="back" href="#learn"><Icon name="back" size={16} />Learn</a>
-  <div class="head"><p class="eyebrow">Week {week.slice(6)}</p><h1>Leaderboard</h1></div>
+  <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
+  <div class="head"><p class="eyebrow">{tx("Week")} {week.slice(6)}</p><h1>{tx("Leaderboard")}</h1></div>
   {#if !cloud.signed}
-    <Empty title="Sign in to see the leaderboard">Your kitchen's table and the public board need a free account. Learning itself works without one.<div class="ea"><Button href="#account">Account</Button></div></Empty>
+    <Empty title={tx("Sign in to see the leaderboard")}>{tx("Your kitchen's table and the public board need a free account. Learning itself works without one.")}<div class="ea"><Button href="#account">{tx("Account")}</Button></div></Empty>
   {:else}
     <div class="tabs" role="tablist">
       {#each cloud.a.kitchens as k (k.id)}<button role="tab" aria-selected={tab === k.id} onclick={() => (tab = k.id)}>{k.name}</button>{/each}
-      <button role="tab" aria-selected={tab === "all"} onclick={() => (tab = "all")}>Everyone</button>
+      <button role="tab" aria-selected={tab === "all"} onclick={() => (tab = "all")}>{tx("Everyone")}</button>
     </div>
     {#if err}<p class="note">{err}</p>{/if}
     {#if tab && tab !== "all"}
-      <p class="note">Everyone in this kitchen: this week's challenge and XP.</p>
+      <p class="note">{tx("Everyone in this kitchen: this week's challenge and XP.")}</p>
       {#if list.length}<ol class="board">{#each list as r, i (r.uid)}<li class:me={r.uid === cloud.a.user?.id}><span class="pos">{r.ws != null ? i + 1 : "·"}</span><span class="nm">{r.name}<small>{short(r.rank)}{r.xp != null ? " · " + r.xp.toLocaleString("en") + " XP" : " · no score yet"}</small></span><b class="num">{r.ws != null ? r.ws + "/" + r.wn : "–"}</b></li>{/each}</ol>
-      {:else if !loading}<p class="note">No scores yet.</p>{/if}
-      {#if !G().week[week]}<div class="acts"><Button kind="pri" href="#challenge">Take this week's challenge</Button></div>{/if}
+      {:else if !loading}<p class="note">{tx("No scores yet.")}</p>{/if}
+      {#if !G().week[week]}<div class="acts"><Button kind="pri" href="#challenge">{tx("Take this week's challenge")}</Button></div>{/if}
     {:else if tab === "all"}
-      <div class="seg"><button aria-pressed={mode === "week"} onclick={() => (mode = "week")}>This week</button><button aria-pressed={mode === "xp"} onclick={() => (mode = "xp")}>All-time XP</button></div>
+      <div class="seg"><button aria-pressed={mode === "week"} onclick={() => (mode = "week")}>{tx("This week")}</button><button aria-pressed={mode === "xp"} onclick={() => (mode = "xp")}>{tx("All-time XP")}</button></div>
       {#if pub}
-        {#if pub.me && mode === "week"}<p class="mine card">Your place: <b class="num">{pub.me.place}</b> · {pub.me.ws}/{pub.me.wn}</p>{/if}
+        {#if pub.me && mode === "week"}<p class="mine card">{tx("Your place:")} <b class="num">{pub.me.place}</b> · {pub.me.ws}/{pub.me.wn}</p>{/if}
         {@const rows = mode === "week" ? pub.week : pub.xp}
         {#if rows.length}<ol class="board">{#each rows as r, i}<li class:me={on && r.nick === cloud.a.profile.nick}><span class="pos">{i + 1}</span><span class="nm">{r.nick}<small>{short(r.rank)}</small></span><b class="num">{mode === "week" ? r.ws + "/" + r.wn : (r.xp || 0).toLocaleString("en")}</b></li>{/each}</ol>
-        {:else}<p class="note">Nobody on the public board yet. Be the first.</p>{/if}
+        {:else}<p class="note">{tx("Nobody on the public board yet. Be the first.")}</p>{/if}
       {/if}
       <section class="card pad st">
-        <b>Show me on the public board</b>
-        <p class="note">Only your nickname, rank and scores are shown. Not your name or email.</p>
-        <label class="tf"><span>Nickname</span><input bind:value={nick} maxlength="24" placeholder="e.g. SauceBoss" /></label>
-        <label class="sw"><input type="checkbox" bind:checked={on} /><span>Show me on the public board</span></label>
-        <div><Button kind="pri" onclick={saveNick}>Save</Button></div>
+        <b>{tx("Show me on the public board")}</b>
+        <p class="note">{tx("Only your nickname, rank and scores are shown. Not your name or email.")}</p>
+        <label class="tf"><span>{tx("Nickname")}</span><input bind:value={nick} maxlength="24" placeholder={tx("e.g. SauceBoss")} /></label>
+        <label class="sw"><input type="checkbox" bind:checked={on} /><span>{tx("Show me on the public board")}</span></label>
+        <div><Button kind="pri" onclick={saveNick}>{tx("Save")}</Button></div>
       </section>
     {/if}
   {/if}

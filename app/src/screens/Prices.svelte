@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Product prices per kg, litre or piece. Used for food cost in recipes and orders.
   import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
@@ -29,18 +30,18 @@
 </script>
 <div class="page">
   <a class="back" href={r ? "#r-" + r.id : "#kitchen"}><Icon name="back" size={16} />{r ? r.t : "Kitchen"}</a>
-  <div class="sub-h"><div><p class="eyebrow">{nSet} price{nSet === 1 ? "" : "s"} set</p><h1>Product prices</h1></div>
-    <label class="tf cur"><span>Currency</span><select bind:value={cur.v} onchange={() => cur.save()}>{#each CURS as c}<option value={c[0]}>{c[0]} ({c[1]})</option>{/each}</select></label></div>
-  <p class="note">Price you pay per kg, litre or piece, without VAT. Saved on this device and used for food cost in recipes and orders. Changing the currency does not convert prices you already entered.</p>
+  <div class="sub-h"><div><p class="eyebrow">{nSet} price{nSet === 1 ? "" : "s"} set</p><h1>{tx("Product prices")}</h1></div>
+    <label class="tf cur"><span>{tx("Currency")}</span><select bind:value={cur.v} onchange={() => cur.save()}>{#each CURS as c}<option value={c[0]}>{c[0]} ({c[1]})</option>{/each}</select></label></div>
+  <p class="note">{tx("Price you pay per kg, litre or piece, without VAT. Saved on this device and used for food cost in recipes and orders. Changing the currency does not convert prices you already entered.")}</p>
   <div class="bar">{#if modes.length > 1}<Seg options={modes.map((m) => labels[m])} value={modes.indexOf(mode)} onchange={(i) => (mode = modes[i])} />{/if}
-    <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder="Search products, e.g. butter" aria-label="Search products" autocomplete="off" /></label></div>
+    <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Search products, e.g. butter")} aria-label={tx("Search products")} autocomplete="off" /></label></div>
   <div class="group">
     {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = prices.v[p[0]]}
       <label class="pr"><span><b>{p[0]}</b><small>{D.sections[p[1]]}</small></span>
         <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={typeof v === "number" ? v : ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label="Price of {p[0]} per {p[2]}" /><i>/ {p[2]}</i></span></label>
-    {:else}<p class="pr muted">No products match.</p>{/each}
+    {:else}<p class="pr muted">{tx("No products match.")}</p>{/each}
   </div>
-  {#if ids.length > 300}<p class="note" style="margin-top:10px">Showing 300 of {ids.length}. Search to find more.</p>{/if}
+  {#if ids.length > 300}<p class="note" style="margin-top:10px">{tx("Showing 300 of")} {ids.length}{tx(". Search to find more.")}</p>{/if}
 </div>
 <style>
   .cur { width: 200px; }

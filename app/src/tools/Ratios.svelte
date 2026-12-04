@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Base ratios by weight: give one part (or the total) and get every part.
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte";
   let { s }: { s: any } = $props();
@@ -26,9 +27,9 @@
   const parts = $derived(R[s.r][1]), sum = $derived(parts.reduce((a, p) => a + p[1], 0));
   const unit = $derived(s.by ? (+s.w || 0) / sum : (+s.w || 0) / (parts[Math.min(s.p, parts.length - 1)]?.[1] || 1));
 </script>
-<Select label="Base" options={R.map((r) => r[0] + " · " + r[1].map((p) => +p[1].toFixed(2)).join(":"))} bind:value={s.r} />
+<Select label={tx("Base")} options={R.map((r) => r[0] + " · " + r[1].map((p) => +p[1].toFixed(2)).join(":"))} bind:value={s.r} />
 <Seg options={["From one part", "From the total"]} bind:value={s.by} />
-<div class="g2">{#if !s.by}<Select label="I have" options={parts.map((p) => p[0])} bind:value={s.p} />{/if}<Field label={s.by ? "Total weight" : "Weight of it"} unit="g" bind:value={s.w} /></div>
+<div class="g2">{#if !s.by}<Select label={tx("I have")} options={parts.map((p) => p[0])} bind:value={s.p} />{/if}<Field label={s.by ? "Total weight" : "Weight of it"} unit="g" bind:value={s.w} /></div>
 <Outs items={parts.map((p) => [p[0], Math.round(p[1] * unit).toLocaleString("en"), "g"] as [string, string, string])} />
 {#if R[s.r][2]}<p class="note">{R[s.r][2]}</p>{/if}
-<p class="note">All ratios by weight. They are starting points that pros adjust to the flour, the eggs and the dish.</p>
+<p class="note">{tx("All ratios by weight. They are starting points that pros adjust to the flour, the eggs and the dish.")}</p>

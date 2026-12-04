@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // A tool tile: an icon in the tone of its group (calculate, heat, texture, money, safety, reference), so tiles tell apart at a glance. Compact tiles (Today) sit in a row and show the last result.
   import Icon from "./Icon.svelte";
   import type { ToolDef } from "../tools/registry.svelte";
@@ -9,7 +10,7 @@
 </script>
 <a class="tile" class:compact href="#tool-{t.id}">
   <span class="ic" style="--tone:{TONE[t.group] || TONE.Calculate}"><Icon name={t.icon} size={compact ? 20 : 26} /></span>
-  <span class="tx"><b>{t.name}</b>{#if compact}<small class="num">{last || t.desc}</small>{:else}<small>{t.desc}</small>{#if last}<small class="last num">Last: {last}</small>{/if}{/if}</span>
+  <span class="tx"><b>{tx(t.name)}</b>{#if compact}<small class="num">{last || tx(t.desc)}</small>{:else}<small>{tx(t.desc)}</small>{#if last}<small class="last num">{tx("Last:")} {last}</small>{/if}{/if}</span>
 </a>
 <style>
   .tile { display: grid; align-content: space-between; gap: 18px; padding: 16px; min-height: 148px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); color: var(--ink);

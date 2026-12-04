@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx, lang, setLang } from "../core/i18n.svelte";
   // Settings: look, currency, offline, a full backup of everything saved on this device, and help.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -35,6 +36,7 @@
   const VERSION = __APP_VERSION__;
   let ti = $state(Math.max(0, THEMES.findIndex((t) => t[0] === theme.v)));
   function setTheme(i: number) { theme.set(THEMES[i][0]); applyTheme(); }
+  let li = $state(lang.v === "es" ? 1 : 0);
   const learn = read<any>(KEYS.learn, {});
   const counts = [
     [favs.v.length, "favourites"], [mineList().length, "own recipes"], [ord.v.lines.length, "dishes in the order"],
@@ -47,97 +49,98 @@
     f.text().then((t) => {
       inp.value = "";
       let n = -1; try { n = restore(JSON.parse(t)); } catch {}
-      if (n < 0) { toast.show("This file is not a Toquebook backup"); return; }
+      if (n < 0) { toast.show(tx("This file is not a Toquebook backup")); return; }
       toast.show(n + " parts restored. Reloading…"); setTimeout(() => location.reload(), 900);
     });
   }
   const mail = "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook " + VERSION + ": feedback") + "&body=" + encodeURIComponent("Device: " + navigator.userAgent + "\n\nWhat happened:\n");
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">App</p><h1>Settings</h1></div>
+  <div class="head"><p class="eyebrow">{tx("App")}</p><h1>{tx("Settings")}</h1></div>
   <div class="cols">
 
   <section class="card pad st">
-    <h2>Look</h2>
-    <div class="tf"><span>Theme</span><Seg wrap options={THEMES.map((t) => t[1])} bind:value={ti} onchange={setTheme} /></div>
-    <label class="tf"><span>Currency for food cost</span>
+    <h2>{tx("Look")}</h2>
+    <div class="tf"><span>{tx("Theme")}</span><Seg wrap options={THEMES.map((t) => tx(t[1]))} bind:value={ti} onchange={setTheme} /></div>
+    <div class="tf"><span>{tx("Language")}</span><Seg options={["English", "Español"]} bind:value={li} onchange={(i) => setLang(i ? "es" : "en")} /></div>
+    <label class="tf"><span>{tx("Currency for food cost")}</span>
       <select bind:value={cur.v}>{#each CURS as [c, s]}<option value={c}>{c} · {s}</option>{/each}</select></label>
     <label class="sw"><input type="checkbox" checked={fuegoSet.v.on} onchange={(e) => { fuegoSet.v.on = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.on ? "Fuego is back on the stove" : "Fuego is off"); }} />
-      <span><b>Fuego, the kitchen flame</b><small>Lives on Today and in cook mode. Follows your finger, nods when you save a recipe, jumps when a timer rings.</small></span></label>
+      <span><b>{tx("Fuego, the kitchen flame")}</b><small>{tx("Lives on Today and in cook mode. Follows your finger, nods when you save a recipe, jumps when a timer rings.")}</small></span></label>
   </section>
 
   <section class="card pad st">
-    <h2>Without internet</h2>
-    <p class="note">Tools, lessons and recipes you opened already work offline.</p>
+    <h2>{tx("Without internet")}</h2>
+    <p class="note">{tx("Tools, lessons and recipes you opened already work offline.")}</p>
     <label class="sw"><input type="checkbox" checked={offAuto} onchange={(e) => { offAuto = (e.target as HTMLInputElement).checked; try { localStorage.setItem(autoKey, offAuto ? "1" : "0"); } catch {} if (offAuto) autoOffline(); }} />
-      <span><b>Keep every recipe on this device</b><small>Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.</small></span></label>
-    <div><Button icon="check" onclick={saveOffline}>Save all recipes now</Button></div>
+      <span><b>{tx("Keep every recipe on this device")}</b><small>{tx("Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.")}</small></span></label>
+    <div><Button icon="check" onclick={saveOffline}>{tx("Save all recipes now")}</Button></div>
   </section>
 
   <section class="card pad st">
-    <h2>Extra sections</h2>
+    <h2>{tx("Extra sections")}</h2>
     <label class="sw"><input type="checkbox" checked={H.v.on} onchange={(e) => { H.v.on = (e.target as HTMLInputElement).checked; H.save(); toast.show(H.v.on ? "Food safety logs are in Kitchen now" : "Food safety logs hidden. Records are kept"); }} />
-      <span><b>Food safety logs (HACCP)</b><small>Fridge and freezer temperatures, cooling, deliveries, a monthly PDF. Shows in Kitchen.</small></span></label>
+      <span><b>{tx("Food safety logs (HACCP)")}</b><small>{tx("Fridge and freezer temperatures, cooling, deliveries, a monthly PDF. Shows in Kitchen.")}</small></span></label>
     <label class="sw"><input type="checkbox" checked={S.v.on} onchange={(e) => { S.v.on = (e.target as HTMLInputElement).checked; S.save(); toast.show(S.v.on ? "Stock is in Kitchen now" : "Stock hidden. Records are kept"); }} />
-      <span><b>Stock and write-offs</b><small>What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen.</small></span></label>
+      <span><b>{tx("Stock and write-offs")}</b><small>{tx("What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen.")}</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={seaOn} onchange={() => { setSeasonsOn(seaOn); toast.show(seaOn ? "Holiday packs are on" : "Holiday packs hidden"); }} />
-      <span><b>Holiday packs</b><small>Before Christmas, New Year, Easter and other big holidays: festive tech cards on Today and in Recipes.</small></span></label>
+      <span><b>{tx("Holiday packs")}</b><small>{tx("Before Christmas, New Year, Easter and other big holidays: festive tech cards on Today and in Recipes.")}</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={cloud.a.team} onchange={() => { cloud.save(); toast.show(cloud.a.team ? "Team and community are on" : "Team and community hidden"); }} />
-      <span><b>Team and community</b><small>Shared kitchen with roles, live prep board, community recipes and the leaderboard. Needs a free account.</small></span></label>
+      <span><b>{tx("Team and community")}</b><small>{tx("Shared kitchen with roles, live prep board, community recipes and the leaderboard. Needs a free account.")}</small></span></label>
   </section>
 
   <section class="card pad st" id="reminders">
-    <h2>Reminders</h2>
-    {#if rs === "update"}<p class="note">Reminders come with the next update of the Android app.</p>
-    {:else if rs === "no"}<p class="note">This browser can't show reminders. Use Chrome, Edge or Firefox, or the Android app.</p>
+    <h2>{tx("Reminders")}</h2>
+    {#if rs === "update"}<p class="note">{tx("Reminders come with the next update of the Android app.")}</p>
+    {:else if rs === "no"}<p class="note">{tx("This browser can't show reminders. Use Chrome, Edge or Firefox, or the Android app.")}</p>
     {:else}
       <label class="sw"><input type="checkbox" checked={cloud.a.rem.on} onchange={remOn} />
-        <span><b>Remind me</b><small>{rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection."}</small></span></label>
+        <span><b>{tx("Remind me")}</b><small>{rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection."}</small></span></label>
       {#if cloud.a.rem.on}
-        <div class="rr"><span><b>Card of the day</b><small>Keeps your Learn streak going</small></span><input type="time" aria-label="Card of the day time" bind:value={cloud.a.rem.card} onchange={() => remSave()} /></div>
-        {#if H.v.on}<div class="rr"><span><b>Temperature checks</b><small>{cloud.a.rem.haccp.length ? "Every day at" : "No times yet"}</small></span></div>
+        <div class="rr"><span><b>{tx("Card of the day")}</b><small>{tx("Keeps your Learn streak going")}</small></span><input type="time" aria-label={tx("Card of the day time")} bind:value={cloud.a.rem.card} onchange={() => remSave()} /></div>
+        {#if H.v.on}<div class="rr"><span><b>{tx("Temperature checks")}</b><small>{cloud.a.rem.haccp.length ? "Every day at" : "No times yet"}</small></span></div>
           <div class="tc">{#each cloud.a.rem.haccp as t (t)}<button class="chip on" aria-label="Remove {t}" onclick={() => delT(t)}>{t} ×</button>{/each}
-            <input type="time" aria-label="New check time" bind:value={newT} /><Button onclick={addT}>Add</Button></div>{/if}
-        <label class="sw"><input type="checkbox" bind:checked={cloud.a.rem.packs} onchange={() => remSave()} /><span><b>New holiday packs</b><small>On the day a pack opens, at 10:00</small></span></label>
+            <input type="time" aria-label={tx("New check time")} bind:value={newT} /><Button onclick={addT}>{tx("Add")}</Button></div>{/if}
+        <label class="sw"><input type="checkbox" bind:checked={cloud.a.rem.packs} onchange={() => remSave()} /><span><b>{tx("New holiday packs")}</b><small>{tx("On the day a pack opens, at 10:00")}</small></span></label>
       {/if}
     {/if}
   </section>
 
   <section class="card pad st">
-    <h2>Account</h2>
-    {#if cloud.signed}<a class="row" href="#account"><Icon name="check" size={18} /><span>{cloud.a.user?.name} · cloud copy, kitchens</span><Icon name="fwd" size={16} /></a>
-    {:else}<p class="note">Optional. Sign in for a cloud copy on all your devices and certificates with a QR. Without it everything works as now.</p>
-      <div><Button href="#account">Sign in</Button></div>{/if}
+    <h2>{tx("Account")}</h2>
+    {#if cloud.signed}<a class="row" href="#account"><Icon name="check" size={18} /><span>{cloud.a.user?.name} {tx("· cloud copy, kitchens")}</span><Icon name="fwd" size={16} /></a>
+    {:else}<p class="note">{tx("Optional. Sign in for a cloud copy on all your devices and certificates with a QR. Without it everything works as now.")}</p>
+      <div><Button href="#account">{tx("Sign in")}</Button></div>{/if}
     <label class="sw"><input type="checkbox" bind:checked={cloud.a.stats} onchange={() => cloud.save()} />
-      <span><b>Send anonymous usage counts</b><small>Only which screens and tools are opened, with no account, device or person id. Helps decide what to improve.</small></span></label>
+      <span><b>{tx("Send anonymous usage counts")}</b><small>{tx("Only which screens and tools are opened, with no account, device or person id. Helps decide what to improve.")}</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={cloud.a.errs} onchange={() => cloud.save()} />
-      <span><b>Send error reports</b><small>If something breaks: the error text, app version and screen. No account, device or person id.</small></span></label>
+      <span><b>{tx("Send error reports")}</b><small>{tx("If something breaks: the error text, app version and screen. No account, device or person id.")}</small></span></label>
   </section>
 
   <section class="card pad st" id="data">
-    <h2>Your data</h2>
-    <p class="note">{cloud.signed ? "Saved on this device, and in the cloud when you save a cloud copy." : "Everything is saved on this device only."} Back it up to a file to move to a new phone or to keep it safe.</p>
+    <h2>{tx("Your data")}</h2>
+    <p class="note">{cloud.signed ? "Saved on this device, and in the cloud when you save a cloud copy." : "Everything is saved on this device only."} {tx("Back it up to a file to move to a new phone or to keep it safe.")}</p>
     <ul class="cnt">{#each counts as [n, t]}<li><b class="num">{n}</b><small>{t}</small></li>{/each}</ul>
     <div class="acts">
-      <Button kind="pri" icon="share" onclick={backupAll}>Back up everything</Button>
-      <label class="btnf"><Icon name="plus" size={16} />Restore from a file<input type="file" accept=".json,application/json" onchange={restoreAll} hidden /></label>
+      <Button kind="pri" icon="share" onclick={backupAll}>{tx("Back up everything")}</Button>
+      <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restoreAll} hidden /></label>
     </div>
-    <p class="note">Restoring replaces what is on this device with the data from the file.</p>
+    <p class="note">{tx("Restoring replaces what is on this device with the data from the file.")}</p>
   </section>
 
   <section class="card pad st">
-    <h2>Help</h2>
+    <h2>{tx("Help")}</h2>
     <div class="links">
-      <button class="row" aria-expanded={showNews} onclick={() => (showNews = !showNews)}><Icon name="star" size={18} /><span>What's new</span><Icon name="fwd" size={16} /></button>
+      <button class="row" aria-expanded={showNews} onclick={() => (showNews = !showNews)}><Icon name="star" size={18} /><span>{tx("What's new")}</span><Icon name="fwd" size={16} /></button>
       {#if showNews}<div class="nw">{#each NEWS as n}<p class="eyebrow">{n.date}</p><ul>{#each n.items as [t, x]}<li><b>{t}</b> · {x}</li>{/each}</ul>{/each}</div>{/if}
-      <button class="row" onclick={() => tour.open()}><Icon name="book" size={18} /><span>Show the welcome tour again</span><Icon name="fwd" size={16} /></button>
-      <a class="row" href={mail}><Icon name="edit" size={18} /><span>Send feedback or report a problem</span><Icon name="fwd" size={16} /></a>
-      <a class="row" href="{ROOT}privacy.html"><Icon name="check" size={18} /><span>Privacy policy</span><Icon name="fwd" size={16} /></a>
-      <a class="row" href="{ROOT}terms.html"><Icon name="book" size={18} /><span>Terms of use</span><Icon name="fwd" size={16} /></a>
+      <button class="row" onclick={() => tour.open()}><Icon name="book" size={18} /><span>{tx("Show the welcome tour again")}</span><Icon name="fwd" size={16} /></button>
+      <a class="row" href={mail}><Icon name="edit" size={18} /><span>{tx("Send feedback or report a problem")}</span><Icon name="fwd" size={16} /></a>
+      <a class="row" href="{ROOT}privacy.html"><Icon name="check" size={18} /><span>{tx("Privacy policy")}</span><Icon name="fwd" size={16} /></a>
+      <a class="row" href="{ROOT}terms.html"><Icon name="book" size={18} /><span>{tx("Terms of use")}</span><Icon name="fwd" size={16} /></a>
     </div>
   </section>
   </div>
-  <p class="note ver">Toquebook {VERSION} · free, no ads, account optional</p>
+  <p class="note ver">{tx("Toquebook")} {VERSION} {tx("· free, no ads, account optional")}</p>
 </div>
 <style>
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }

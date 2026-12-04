@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Learning games: #challenge (weekly, also by link from a chef), #blitz (60 seconds) and #badges (with a shareable cook card).
   import { onDestroy } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -25,11 +26,11 @@
     wdone = s; saveWeek(week, s, qs.length); haptic(30);
   }
   function sendResult(n: number) {
-    v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show("Add your name first"); return; }
+    v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show(tx("Add your name first")); return; }
     shareText("Toquebook challenge", `${v.name}: ${wdone} of ${n} in the Toquebook challenge ${week}.\nOpen to add it to your team table:\n${resultLink(v.name, week, wdone!, n)}`);
   }
   function invite() {
-    v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show("Add your name first"); return; }
+    v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show(tx("Add your name first")); return; }
     shareText("Toquebook challenge", teamLink(v.name));
   }
   const ends = new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
@@ -74,57 +75,57 @@
   }
 </script>
 <div class="page">
-  <a class="back" href="#learn"><Icon name="back" size={16} />Learn</a>
+  <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
   <LearnLoad>
   {#if id === "challenge"}
     {@const qs = weekQs(week)}{@const mine = G().week[week]}{@const team = [...(G().team[week] || [])].sort((a, b) => b.s - a.s || a.at - b.at)}
-    <div class="head"><p class="eyebrow">Week {week.slice(6)} · ends {ends}</p><h1>Weekly challenge</h1></div>
-    {#if by || v.chef}<p class="inv card"><Icon name="cap" size={18} /><span><b>{by || v.chef}</b> invited you. Finish and send your result back.</span></p>{/if}
+    <div class="head"><p class="eyebrow">{tx("Week")} {week.slice(6)} {tx("· ends")} {ends}</p><h1>{tx("Weekly challenge")}</h1></div>
+    {#if by || v.chef}<p class="inv card"><Icon name="cap" size={18} /><span><b>{by || v.chef}</b> {tx("invited you. Finish and send your result back.")}</span></p>{/if}
     {#if wdone == null}
-      <p class="note">The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.{#if mine} Your best: {mine.s} of {mine.n}.{/if}</p>
-      <ol class="qz">{#each qs as x, i}<li><b>{x.q}</b><small>Module {x.m.n} · {x.m.t}</small>
+      <p class="note">{tx("The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.")}{#if mine} {tx("Your best:")} {mine.s} of {mine.n}.{/if}</p>
+      <ol class="qz">{#each qs as x, i}<li><b>{x.q}</b><small>{tx("Module")} {x.m.n} · {x.m.t}</small>
         <div class="opts">{#each shuf(x.o.length, week + i) as j}<button aria-pressed={wa[i] === j} onclick={() => (wa[i] = j)}>{x.o[j]}</button>{/each}</div></li>{/each}</ol>
-      <div class="acts"><Button kind="pri" icon="check" disabled={Object.keys(wa).length < qs.length} onclick={() => finishWeek(qs)}>Finish · {Object.keys(wa).length} of {qs.length}</Button></div>
+      <div class="acts"><Button kind="pri" icon="check" disabled={Object.keys(wa).length < qs.length} onclick={() => finishWeek(qs)}>{tx("Finish ·")} {Object.keys(wa).length} of {qs.length}</Button></div>
     {:else}
       <section class="res card"><b class="num">{wdone}<small> / {qs.length}</small></b><p>{wdone === qs.length ? "Perfect week." : wdone >= 8 ? "Strong result." : "Wrong answers go to Repeat mistakes."}</p>
         <ol class="rev">{#each qs as x, i}<li class:bad={wa[i] !== x.a}><span>{x.q}</span><small>{x.o[x.a]}</small></li>{/each}</ol>
-        {#if by || v.chef}<label class="tf"><span>Your name</span><input bind:value={v.name} placeholder="Name for the team table" autocomplete="name" /></label>
-          <Button kind="pri" icon="share" onclick={() => sendResult(qs.length)}>Send to {by || v.chef}</Button>{/if}
-        <Button onclick={() => { wa = {}; wdone = null; }}>Try again</Button></section>
+        {#if by || v.chef}<label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} placeholder={tx("Name for the team table")} autocomplete="name" /></label>
+          <Button kind="pri" icon="share" onclick={() => sendResult(qs.length)}>{tx("Send to")} {by || v.chef}</Button>{/if}
+        <Button onclick={() => { wa = {}; wdone = null; }}>{tx("Try again")}</Button></section>
     {/if}
-    <section class="sec"><div class="sec-h"><h2>Your team this week</h2></div>
+    <section class="sec"><div class="sec-h"><h2>{tx("Your team this week")}</h2></div>
       <div class="card pad team">
-        <p class="note">For chefs: send the challenge to your cooks. Each one sends a result link back; open it and they join this table. No account needed.</p>
-        <label class="tf"><span>Your name</span><input bind:value={v.name} placeholder="e.g. Chef Ivan" autocomplete="name" /></label>
-        <div><Button kind="pri" icon="share" onclick={invite}>Invite the team</Button></div>
+        <p class="note">{tx("For chefs: send the challenge to your cooks. Each one sends a result link back; open it and they join this table. No account needed.")}</p>
+        <label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} placeholder={tx("e.g. Chef Ivan")} autocomplete="name" /></label>
+        <div><Button kind="pri" icon="share" onclick={invite}>{tx("Invite the team")}</Button></div>
         {#if team.length || mine}<ol class="board">
-          {#if mine}<li class="me"><span class="pos">·</span><span class="nm">You</span><b class="num">{mine.s}/{mine.n}</b></li>{/if}
+          {#if mine}<li class="me"><span class="pos">·</span><span class="nm">{tx("You")}</span><b class="num">{mine.s}/{mine.n}</b></li>{/if}
           {#each team as r, i}<li><span class="pos">{i + 1}</span><span class="nm">{r.name}</span><b class="num">{r.s}/{r.n}</b></li>{/each}
         </ol>{/if}
       </div></section>
   {:else if id === "blitz"}
-    <div class="head"><p class="eyebrow">60 seconds</p><h1>Blitz</h1></div>
+    <div class="head"><p class="eyebrow">{tx("60 seconds")}</p><h1>{tx("Blitz")}</h1></div>
     {#if bState === "idle"}
-      <section class="card pad bz"><p>Answer as many questions as you can in 60 seconds. Questions come from all 20 modules. 5 XP for each right answer in your best run.</p>
-        {#if G().blitz}<p class="note">Your best: {G().blitz}</p>{/if}<div><Button kind="pri" icon="play" onclick={startBlitz}>Start</Button></div></section>
+      <section class="card pad bz"><p>{tx("Answer as many questions as you can in 60 seconds. Questions come from all 20 modules. 5 XP for each right answer in your best run.")}</p>
+        {#if G().blitz}<p class="note">{tx("Your best:")} {G().blitz}</p>{/if}<div><Button kind="pri" icon="play" onclick={startBlitz}>{tx("Start")}</Button></div></section>
     {:else if bState === "run" && cur}
       <div class="bh"><span class="t num" class:low={left <= 10}>{left}</span><span class="sc num">{score} right</span></div>
       <div class="bar"><i style="width:{(left / 60) * 100}%"></i></div>
       <section class="card pad bq {flash}"><p class="q">{cur.q}</p>
         <div class="opts">{#each shuf(cur.o.length, cur.m.id + cur.i + seen) as j (j)}<button onclick={() => answer(j)}>{cur.o[j]}</button>{/each}</div></section>
-      <div class="acts"><Button onclick={stopBlitz}>Stop</Button></div>
+      <div class="acts"><Button onclick={stopBlitz}>{tx("Stop")}</Button></div>
     {:else}
-      <section class="res card"><b class="num">{score}<small> right</small></b><p>{seen} questions in 60 seconds. Best: {G().blitz}.</p>
-        <div class="acts"><Button kind="pri" icon="play" onclick={startBlitz}>Again</Button><Button href="#review">Repeat mistakes</Button></div></section>
+      <section class="res card"><b class="num">{score}<small> right</small></b><p>{seen} {tx("questions in 60 seconds. Best:")} {G().blitz}.</p>
+        <div class="acts"><Button kind="pri" icon="play" onclick={startBlitz}>{tx("Again")}</Button><Button href="#review">{tx("Repeat mistakes")}</Button></div></section>
     {/if}
   {:else}
     {@const X = xp()}{@const rk = rank(X)}{@const n = BADGES.filter((b) => b.got()).length}
-    <div class="head"><p class="eyebrow">{rk.name} · {X.toLocaleString("en")} XP</p><h1>Badges</h1></div>
-    <p class="note">{n} of {BADGES.length}. They come from lessons, tests, the card of the day, the weekly challenge, blitz and holiday packs.</p>
+    <div class="head"><p class="eyebrow">{rk.name} · {X.toLocaleString("en")} {tx("XP")}</p><h1>{tx("Badges")}</h1></div>
+    <p class="note">{n} of {BADGES.length}{tx(". They come from lessons, tests, the card of the day, the weekly challenge, blitz and holiday packs.")}</p>
     <div class="bgrid">{#each BADGES as b (b.id)}{@const ok = b.got()}<div class="bd" class:off={!ok}><i>{b.mark}</i><b>{b.name}</b><small>{b.how}</small></div>{/each}</div>
-    <section class="sec card pad team"><b>Cook card</b><p class="note">A picture with your rank, XP, tests and badges for your CV or social media.</p>
-      <label class="tf"><span>Your name</span><input bind:value={v.name} placeholder="Your full name" autocomplete="name" /></label>
-      <div><Button kind="pri" icon="share" onclick={card}>Save my cook card</Button></div></section>
+    <section class="sec card pad team"><b>{tx("Cook card")}</b><p class="note">{tx("A picture with your rank, XP, tests and badges for your CV or social media.")}</p>
+      <label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} placeholder={tx("Your full name")} autocomplete="name" /></label>
+      <div><Button kind="pri" icon="share" onclick={card}>{tx("Save my cook card")}</Button></div></section>
   {/if}
   </LearnLoad>
 </div>

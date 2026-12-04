@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Menu price from portion cost: by target food cost %, or by the profit each portion must bring. Optional rounding to a menu-friendly price.
   import { f1 } from "../core/util";
   import { curSym } from "../core/kitchen.svelte";
@@ -19,12 +20,12 @@
   const net = $derived(gross / vat);
   const m2 = (v: number) => (isFinite(v) ? (Math.round(v * 100) / 100).toFixed(2) : "–");
 </script>
-<div class="g2"><Field label="Portion cost" unit={c} bind:value={s.c} /><Field label="VAT %" bind:value={s.v} /></div>
+<div class="g2"><Field label={tx("Portion cost")} unit={c} bind:value={s.c} /><Field label={tx("VAT %")} bind:value={s.v} /></div>
 <Seg options={["By food cost %", "By profit per portion"]} bind:value={s.by} />
-{#if s.by}<Field label="Profit each portion must bring" unit={c} bind:value={s.gp} />
-{:else}<Field label="Target food cost %" bind:value={s.fc} />{/if}
-<div class="tf"><span>Round the menu price</span><Seg options={RD} bind:value={s.rd} /></div>
+{#if s.by}<Field label={tx("Profit each portion must bring")} unit={c} bind:value={s.gp} />
+{:else}<Field label={tx("Target food cost %")} bind:value={s.fc} />{/if}
+<div class="tf"><span>{tx("Round the menu price")}</span><Seg options={RD} bind:value={s.rd} /></div>
 <Outs items={[["Menu price, with VAT", m2(gross), " " + c], ["Price, net", m2(net), " " + c], ["Gross profit", m2(net - cost), " " + c], ["Food cost", net > 0 && isFinite(net) ? f1((cost / net) * 100) : "–", " %"]]} />
-<h3>Check a menu price</h3>
-<div class="g2"><Field label="Menu price with VAT" unit={c} placeholder="e.g. 18" bind:value={s.mp} />{#if +s.mp > 0}<Outs items={[["Food cost", f1((cost / (+s.mp / vat)) * 100), " %"], ["Profit", m2(+s.mp / vat - cost), " " + c]]} />{/if}</div>
-<p class="note">Portion cost = recipe cost ÷ portions, using yield-adjusted (as-bought) prices. Rounding always goes up, so food cost stays at or under the target.</p>
+<h3>{tx("Check a menu price")}</h3>
+<div class="g2"><Field label={tx("Menu price with VAT")} unit={c} placeholder={tx("e.g. 18")} bind:value={s.mp} />{#if +s.mp > 0}<Outs items={[["Food cost", f1((cost / (+s.mp / vat)) * 100), " %"], ["Profit", m2(+s.mp / vat - cost), " " + c]]} />{/if}</div>
+<p class="note">{tx("Portion cost = recipe cost ÷ portions, using yield-adjusted (as-bought) prices. Rounding always goes up, so food cost stays at or under the target.")}</p>

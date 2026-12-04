@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // The holiday pack hero: warm light on graphite, countdown chips. The brand colours stay as they are.
   import Icon from "./Icon.svelte";
   import { daysTo, seasonIds, type Season } from "../core/seasons";
@@ -14,11 +15,11 @@
     {#if !link}<p class="bl">{s.blurb}</p>{/if}
   </div>
   <div class="cnt">
-    <div><b class="num">{n}</b><small>tech cards</small></div>
+    <div><b class="num">{n}</b><small>{tx("tech cards")}</small></div>
     {#each counts as [l, d]}<div><b class="num">{d}</b><small>{d === 0 ? "today" : l}</small></div>{/each}
   </div>
-  {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">Open the pack<Icon name="fwd" size={16} /></a>
-    {#if onhide}<button class="hide" onclick={onhide}>Hide</button>{/if}</div>{/if}
+  {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">{tx("Open the pack")}<Icon name="fwd" size={16} /></a>
+    {#if onhide}<button class="hide" onclick={onhide}>{tx("Hide")}</button>{/if}</div>{/if}
 </section>
 <style>
   .sea { position: relative; overflow: hidden; display: grid; gap: 16px; padding: 22px; border-radius: 24px; color: #F4F5F7; box-shadow: var(--sh-3); isolation: isolate;

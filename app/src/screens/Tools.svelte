@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import Icon from "../ui/Icon.svelte";
   import { TOOLS, TOOL_GROUPS } from "../tools/registry.svelte";
@@ -10,14 +11,14 @@
   const pinned = $derived(toolFavs.v.map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean));
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">Kitchen tools</p><h1>Tools</h1><p class="note">Calculators that work offline. Open one from a recipe and it starts with that batch.</p></div>
-  <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder="Salt, yield, sous-vide, price…" autocomplete="off" aria-label="Search tools" /></label>
+  <div class="head"><p class="eyebrow">{tx("Kitchen tools")}</p><h1>{tx("Tools")}</h1><p class="note">{tx("Calculators that work offline. Open one from a recipe and it starts with that batch.")}</p></div>
+  <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Salt, yield, sous-vide, price…")} autocomplete="off" aria-label={tx("Search tools")} /></label>
   {#if toks.length}
-    <div class="grid sec">{#each hit as t (t.id)}<ToolTile {t} />{:else}<p class="note">No tool matches “{q}”.</p>{/each}</div>
+    <div class="grid sec">{#each hit as t (t.id)}<ToolTile {t} />{:else}<p class="note">{tx("No tool matches “")}{q}”.</p>{/each}</div>
   {:else}
-    {#if pinned.length}<section class="sec"><div class="sec-h"><h2>Pinned</h2></div><div class="grid">{#each pinned as t (t!.id)}<ToolTile t={t!} />{/each}</div></section>{/if}
+    {#if pinned.length}<section class="sec"><div class="sec-h"><h2>{tx("Pinned")}</h2></div><div class="grid">{#each pinned as t (t!.id)}<ToolTile t={t!} />{/each}</div></section>{/if}
     {#each TOOL_GROUPS as g}{@const list = TOOLS.filter((t) => t.group === g)}{#if list.length}
-      <section class="sec"><div class="sec-h"><h2>{g}</h2><small class="muted">{list.length}</small></div><div class="grid">{#each list as t (t.id)}<ToolTile {t} />{/each}</div></section>
+      <section class="sec"><div class="sec-h"><h2>{tx(g)}</h2><small class="muted">{list.length}</small></div><div class="grid">{#each list as t (t.id)}<ToolTile {t} />{/each}</div></section>
     {/if}{/each}
   {/if}
 </div>

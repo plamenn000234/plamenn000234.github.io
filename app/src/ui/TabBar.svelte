@@ -1,13 +1,14 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import Icon from "./Icon.svelte";
   import { router, type Tab } from "../core/router.svelte";
   import { ord } from "../core/kitchen.svelte";
   let { place = "bottom" }: { place?: "top" | "bottom" } = $props();
   const TABS: [Tab, string, string, string][] = [["today", "Today", "#today", "today"], ["tools", "Tools", "#tools", "calc"], ["kitchen", "Kitchen", "#kitchen", "kitchen"], ["recipes", "Recipes", "#recipes", "book"], ["learn", "Learn", "#learn", "cap"]];
 </script>
-<nav class="tabs {place}" aria-label="Main">
+<nav class="tabs {place}" aria-label={tx("Main")}>
   {#each TABS as [id, label, href, icon]}
-    <a {href} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><Icon name={icon} size={22} /></i><span>{label}</span>{#if id === "kitchen" && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
+    <a {href} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><Icon name={icon} size={22} /></i><span>{tx(label)}</span>{#if id === "kitchen" && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
   {/each}
 </nav>
 <style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Cook mode: one step at a time in large type, the screen stays on, swipe or tap to move, times start timers.
   import { untrack } from "svelte";
   import { win } from "../core/review";
@@ -50,7 +51,7 @@
     return true;
   }
   $effect(() => {
-    untrack(() => wake(true).then((ok) => { awake = ok; if (!ok) { try { if (!sessionStorage.getItem("bb-wake-told")) { sessionStorage.setItem("bb-wake-told", "1"); toast.show("This browser can't keep the screen on"); } } catch {} } }));
+    untrack(() => wake(true).then((ok) => { awake = ok; if (!ok) { try { if (!sessionStorage.getItem("bb-wake-told")) { sessionStorage.setItem("bb-wake-told", "1"); toast.show(tx("This browser can't keep the screen on")); } } catch {} } }));
     const vis = () => { if (document.visibilityState === "visible" && !lock && !window.ChefsheetApp) wake(true); };
     const key = (e: KeyboardEvent) => { if (e.key === "ArrowRight" || e.key === " ") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") exit(); };
     document.addEventListener("visibilitychange", vis); addEventListener("keydown", key);
@@ -66,31 +67,31 @@
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
-<div class="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
+<div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
-    <button class="ib" aria-label="Exit cook mode" onclick={exit}><Icon name="close" size={20} /></button>
+    <button class="ib" aria-label={tx("Exit cook mode")} onclick={exit}><Icon name="close" size={20} /></button>
     <div class="ttl"><b>{r?.t || "Recipe"}</b><small>{por(p)} · {awake ? "screen stays on" : "larger text"}</small></div>
-    <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label="Ingredients" onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
+    <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label={tx("Ingredients")} onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
-  {#if !d}<p class="wait">Loading…</p>
+  {#if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
-    <section class="ing">{#if note}<p class="cnote"><span>My notes</span>{note}</p>{/if}<h2>Ingredients for {por(p)}</h2>
+    <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>
       <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{x.comp}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) : x.q}</b></li>{/each}</ul>
-      <button class="back2" onclick={() => (showIng = false)}>Back to the steps</button></section>
-  {:else if !steps.length}<p class="wait">This recipe has no method yet.</p>
+      <button class="back2" onclick={() => (showIng = false)}>{tx("Back to the steps")}</button></section>
+  {:else if !steps.length}<p class="wait">{tx("This recipe has no method yet.")}</p>
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
-      <div class="sh"><p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} mood={2} sleepy />{/if}</div>
+      <div class="sh"><p class="n">{tx("Step")} {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} mood={2} sleepy />{/if}</div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
-        {#if steps[i].use.length}<ul class="use" aria-label="Quantities for this step">{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}</b></li>{/each}</ul>{/if}{/key}
-      {#if i === 0 && note}<p class="next cn"><span>My notes</span>{note}</p>{/if}
-      {#if steps[i + 1]}<p class="next"><span>Next</span>{steps[i + 1].s}</p>{/if}
+        {#if steps[i].use.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}</b></li>{/each}</ul>{/if}{/key}
+      {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
+      {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}
     </section>
     <nav class="nav">
-      <button class="pv" disabled={i === 0} onclick={() => go(-1)}><Icon name="back" size={22} />Back</button>
-      {#if i < steps.length - 1}<button class="nx" onclick={() => go(1)}>Next step<Icon name="fwd" size={22} /></button>
-      {:else}<button class="nx" onclick={finish}>Finish<Icon name="check" size={22} /></button>{/if}
+      <button class="pv" disabled={i === 0} onclick={() => go(-1)}><Icon name="back" size={22} />{tx("Back")}</button>
+      {#if i < steps.length - 1}<button class="nx" onclick={() => go(1)}>{tx("Next step")}<Icon name="fwd" size={22} /></button>
+      {:else}<button class="nx" onclick={finish}>{tx("Finish")}<Icon name="check" size={22} /></button>{/if}
     </nav>
   {/if}
 </div>

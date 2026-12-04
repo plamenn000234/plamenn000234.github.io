@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Units: weight ↔ volume with the product's density, US/imperial measures, eggs and oven °C/°F.
   import { f1 } from "../core/util";
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte";
@@ -13,15 +14,15 @@
   const F = $derived((+s.t || 0) * 9 / 5 + 32), C = $derived(((+s.t || 0) - 32) * 5 / 9);
   const e = $derived(+s.e || 0);
 </script>
-<div class="g2"><Field label="Amount" bind:value={s.v} /><Select label="Unit" options={U.map((u) => u[0])} bind:value={s.u} /></div>
-<Select label="Product (for cups and spoons)" options={P.map((p) => p[0] + " · " + p[1] + " g/ml")} bind:value={s.p} />
+<div class="g2"><Field label={tx("Amount")} bind:value={s.v} /><Select label={tx("Unit")} options={U.map((u) => u[0])} bind:value={s.u} /></div>
+<Select label={tx("Product (for cups and spoons)")} options={P.map((p) => p[0] + " · " + p[1] + " g/ml")} bind:value={s.p} />
 <Outs items={[["Weight", grams >= 1000 ? f1(grams / 1000) : Math.round(grams).toLocaleString("en"), grams >= 1000 ? "kg" : "g"], ["Volume", to(4), "ml"], ["Cups (US)", to(8), ""], ["Tablespoons", to(7), ""]]} />
 <table class="tb"><tbody>{#each U as u, i}<tr><td>{u[0]}</td><td class="num">{to(i)}</td></tr>{/each}</tbody></table>
-<h3>Oven temperature</h3>
-<div class="g2"><Field label="Temperature" bind:value={s.t} /><Outs items={[["°C → °F", Math.round(F) + "", "°F"], ["°F → °C", Math.round(C) + "", "°C"]]} /></div>
-<h3>Eggs</h3>
-<div class="g2"><Field label="Eggs, size L" bind:value={s.e} /><Outs items={[["Whole, out of shell", Math.round(e * 55) + "", "g"], ["Yolks", Math.round(e * 18) + "", "g"], ["Whites", Math.round(e * 35) + "", "g"]]} /></div>
-<p class="note">Cups and spoons depend on how the product is filled; for pastry weigh, don't measure. Egg L ≈ 63 g in shell: 55 g out of shell, 18 g yolk, 35 g white.</p>
+<h3>{tx("Oven temperature")}</h3>
+<div class="g2"><Field label={tx("Temperature")} bind:value={s.t} /><Outs items={[["°C → °F", Math.round(F) + "", "°F"], ["°F → °C", Math.round(C) + "", "°C"]]} /></div>
+<h3>{tx("Eggs")}</h3>
+<div class="g2"><Field label={tx("Eggs, size L")} bind:value={s.e} /><Outs items={[["Whole, out of shell", Math.round(e * 55) + "", "g"], ["Yolks", Math.round(e * 18) + "", "g"], ["Whites", Math.round(e * 35) + "", "g"]]} /></div>
+<p class="note">{tx("Cups and spoons depend on how the product is filled; for pastry weigh, don't measure. Egg L ≈ 63 g in shell: 55 g out of shell, 18 g yolk, 35 g white.")}</p>
 <style>
   .tb { width: 100%; border-collapse: collapse; margin-top: 4px; } .tb td { padding: 8px 4px; box-shadow: inset 0 -1px 0 var(--hair); font-size: 14.5px; } .tb td.num { text-align: right; font-weight: 600; }
 </style>

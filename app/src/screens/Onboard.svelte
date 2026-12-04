@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // For chefs: one link for a new cook with the tests to pass, the recipes of the section and a first-week checklist.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -15,8 +16,8 @@
   const pool = [...new Set([...ord.v.lines.map((l) => l.id), ...favs.v])].map((id) => byId.get(id)).filter((r) => r && !r.mine).slice(0, 40);
   const tog = (s: Set<string>, k: string) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
   function link() {
-    const b = by.trim(); if (!b) { toast.show("Add your name first"); return ""; }
-    if (!mods.size && !recs.size && !check.trim()) { toast.show("Pick at least one test, recipe or checklist line"); return ""; }
+    const b = by.trim(); if (!b) { toast.show(tx("Add your name first")); return ""; }
+    if (!mods.size && !recs.size && !check.trim()) { toast.show(tx("Pick at least one test, recipe or checklist line")); return ""; }
     LP.v.chef = b; LP.save();
     return packLink({ by: b, st: st.trim(), due: "", mods: [...mods], recs: [...recs], check: check.split("\n").map((x) => x.trim()).filter(Boolean) }, days);
   }
@@ -24,27 +25,27 @@
   function copy() { const l = link(); if (l) copyText(l, "Link copied"); }
 </script>
 <div class="page">
-  <a class="back" href="#learn"><Icon name="back" size={16} />Learn</a>
-  <div class="head"><p class="eyebrow">For chefs</p><h1>Onboard a new cook</h1></div>
-  <p class="note lead">One link with everything for the first weeks. The cook opens it on their phone: the tests appear as tasks from you, and they send you each certificate. No account needed.</p>
+  <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
+  <div class="head"><p class="eyebrow">{tx("For chefs")}</p><h1>{tx("Onboard a new cook")}</h1></div>
+  <p class="note lead">{tx("One link with everything for the first weeks. The cook opens it on their phone: the tests appear as tasks from you, and they send you each certificate. No account needed.")}</p>
   <LearnLoad>
     <section class="card pad blk">
       <div class="g3">
-        <label class="tf"><span>Your name</span><input bind:value={by} placeholder="e.g. Chef Ivan" maxlength="60" /></label>
-        <label class="tf"><span>Section</span><input bind:value={st} placeholder="e.g. Cold kitchen" maxlength="60" /></label>
-        <label class="tf"><span>Tests due</span><select bind:value={days}><option value={0}>No date</option><option value={7}>In a week</option><option value={14}>In 2 weeks</option><option value={30}>In a month</option></select></label>
+        <label class="tf"><span>{tx("Your name")}</span><input bind:value={by} placeholder={tx("e.g. Chef Ivan")} maxlength="60" /></label>
+        <label class="tf"><span>{tx("Section")}</span><input bind:value={st} placeholder={tx("e.g. Cold kitchen")} maxlength="60" /></label>
+        <label class="tf"><span>{tx("Tests due")}</span><select bind:value={days}><option value={0}>{tx("No date")}</option><option value={7}>{tx("In a week")}</option><option value={14}>{tx("In 2 weeks")}</option><option value={30}>{tx("In a month")}</option></select></label>
       </div>
     </section>
-    <section class="card pad blk"><h2>Tests to pass</h2>
+    <section class="card pad blk"><h2>{tx("Tests to pass")}</h2>
       <div class="ch">{#each LD.mods as m}<button aria-pressed={mods.has(m.id)} onclick={() => (mods = tog(mods, m.id))}>{m.n}. {m.t}</button>{/each}</div>
     </section>
-    <section class="card pad blk"><h2>Recipes to learn</h2>
+    <section class="card pad blk"><h2>{tx("Recipes to learn")}</h2>
       {#if pool.length}<div class="ch">{#each pool as r}<button aria-pressed={recs.has(r!.id)} onclick={() => (recs = tog(recs, r!.id))}>{r!.t}</button>{/each}</div>
-      {:else}<p class="note">Star the recipes of the section, or add them to the order, and they show here.</p>{/if}
+      {:else}<p class="note">{tx("Star the recipes of the section, or add them to the order, and they show here.")}</p>{/if}
     </section>
-    <section class="card pad blk"><label class="tf"><span>First-week checklist, one line each</span><textarea rows="7" bind:value={check}></textarea></label></section>
-    <div class="acts end"><Button kind="pri" icon="share" onclick={share}>Share the link</Button><Button icon="copy" onclick={copy}>Copy link</Button></div>
-    <p class="note">{mods.size} tests · {recs.size} recipes · {check.split("\n").filter((x) => x.trim()).length} checklist lines</p>
+    <section class="card pad blk"><label class="tf"><span>{tx("First-week checklist, one line each")}</span><textarea rows="7" bind:value={check}></textarea></label></section>
+    <div class="acts end"><Button kind="pri" icon="share" onclick={share}>{tx("Share the link")}</Button><Button icon="copy" onclick={copy}>{tx("Copy link")}</Button></div>
+    <p class="note">{mods.size} {tx("tests ·")} {recs.size} {tx("recipes ·")} {check.split("\n").filter((x) => x.trim()).length} {tx("checklist lines")}</p>
   </LearnLoad>
 </div>
 <style>

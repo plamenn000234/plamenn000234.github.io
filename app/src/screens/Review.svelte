@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Repeat mistakes: wrong answers come back after a day. A right answer clears one.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -21,21 +22,21 @@
   start();
 </script>
 <div class="page">
-  <a class="back" href="#learn"><Icon name="back" size={16} />Learn</a>
+  <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
   <LearnLoad>
     {#if round}
       {@const items = round.keys.map((k) => { const [mid, i] = k.split(":"); const m = LD.mods.find((x) => x.id === mid); return m && m.quiz[+i] ? { k, m, x: m.quiz[+i] } : null; }).filter((x) => !!x)}
       {@const done = Object.keys(round.a).length}{@const ok = items.filter((it) => round!.a[it.k] === it.x[2]).length}
-      <LearnHead crumb="Learn · Practice" title="Repeat mistakes" stats={[["In this round", items.length], ["Answered", done], ["Right", ok]]} />
+      <LearnHead crumb="Learn · Practice" title={tx("Repeat mistakes")} stats={[["In this round", items.length], ["Answered", done], ["Right", ok]]} />
       <p class="note sub">{round.early && items.length ? "Nothing is due yet. Practise early if you like." : "Questions you got wrong come back after a day. Answer right to clear them."}</p>
       {#if items.length}
         <ol class="qz">{#each items as it (it.k)}{@const a = round.a[it.k]}
-          <li class="card"><p>{it.x[0]}<small>Module {it.m.n} · {it.m.t}</small></p><div class="opts">
+          <li class="card"><p>{it.x[0]}<small>{tx("Module")} {it.m.n} · {it.m.t}</small></p><div class="opts">
             {#each shuf(it.x[1].length, it.k) as j}<button disabled={a != null} class:right={a != null && j === it.x[2]} class:wrong={a === j && j !== it.x[2]} onclick={() => answer(it.k, j, it.x[2])}>{it.x[1][j]}</button>{/each}
           </div></li>{/each}</ol>
-        <div class="foot"><Button icon="today" onclick={start}>New round</Button><Button kind="pri" href="#learn">Done</Button></div>
+        <div class="foot"><Button icon="today" onclick={start}>{tx("New round")}</Button><Button kind="pri" href="#learn">{tx("Done")}</Button></div>
       {:else}
-        <Empty art="book" title="Nothing to repeat">Wrong answers from tests and the card of the day appear here.</Empty>
+        <Empty art="book" title={tx("Nothing to repeat")}>{tx("Wrong answers from tests and the card of the day appear here.")}</Empty>
       {/if}
     {/if}
   </LearnLoad>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // The optional account: sign in with Google, cloud copy, kitchens, sign out, delete.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -13,66 +14,66 @@
   const isNative = document.documentElement.classList.contains("native");
   function confirm(k: string, f: () => void) { if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3500); return; } arm = ""; f(); }
   async function create() {
-    const n = kName.trim(); if (!n) { toast.show("Type the kitchen name"); return; }
+    const n = kName.trim(); if (!n) { toast.show(tx("Type the kitchen name")); return; }
     const j = await tryApi(() => api("POST", "/kitchens", { name: n })); if (!j) return;
     kName = ""; await refresh(); router.go("#team-" + j.kitchen.id);
   }
   async function join() {
-    const c = kCode.trim(); if (!c) { toast.show("Type the code from your chef"); return; }
+    const c = kCode.trim(); if (!c) { toast.show(tx("Type the code from your chef")); return; }
     const j = await tryApi(() => api("POST", "/kitchens/join", { code: c })); if (!j) return;
     kCode = ""; await refresh(); toast.show("You joined " + j.kitchen.name); router.go("#team-" + j.kitchen.id);
   }
-  async function save() { cloud.busy = true; const at = await tryApi(pushCopy); cloud.busy = false; if (at) toast.show("Saved to the cloud"); }
+  async function save() { cloud.busy = true; const at = await tryApi(pushCopy); cloud.busy = false; if (at) toast.show(tx("Saved to the cloud")); }
   function restoreCloud() {
     confirm("pull", async () => {
       cloud.busy = true; const n = await tryApi(pullCopy); cloud.busy = false;
-      if (n == null) return; if (n < 0) { toast.show("No cloud copy yet. Save one first"); return; }
+      if (n == null) return; if (n < 0) { toast.show(tx("No cloud copy yet. Save one first")); return; }
       toast.show(n + " parts restored. Reloading…"); setTimeout(() => location.reload(), 900);
     });
   }
   const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Cook" };
 </script>
 <div class="page">
-  <a class="back" href="#settings"><Icon name="back" size={16} />Settings</a>
-  <div class="head"><p class="eyebrow">Optional</p><h1>Account</h1></div>
+  <a class="back" href="#settings"><Icon name="back" size={16} />{tx("Settings")}</a>
+  <div class="head"><p class="eyebrow">{tx("Optional")}</p><h1>{tx("Account")}</h1></div>
   {#if !cloud.signed}
     <section class="card pad st">
-      <h2>Sign in to keep your kitchen in the cloud</h2>
+      <h2>{tx("Sign in to keep your kitchen in the cloud")}</h2>
       <ul class="ben">
-        <li><Icon name="check" size={16} /><span><b>Cloud copy</b> of everything you saved: open it on a new phone or tablet.</span></li>
-        {#if teamOn()}<li><Icon name="kitchen" size={16} /><span><b>Shared kitchen</b>: invite your team with a code, give roles, share recipes.</span></li>
-        <li><Icon name="tool-prep" size={16} /><span><b>Live prep board</b>: tasks for the shift, cooks tick them off, everyone sees it at once.</span></li>{/if}
-        <li><Icon name="learn-cert" size={16} /><span><b>Certificates with a QR</b> that an employer can check.</span></li>
-        {#if teamOn()}<li><Icon name="book" size={16} /><span><b>Share recipes</b> with other cooks in the community.</span></li>{/if}
+        <li><Icon name="check" size={16} /><span><b>{tx("Cloud copy")}</b> {tx("of everything you saved: open it on a new phone or tablet.")}</span></li>
+        {#if teamOn()}<li><Icon name="kitchen" size={16} /><span><b>{tx("Shared kitchen")}</b>{tx(": invite your team with a code, give roles, share recipes.")}</span></li>
+        <li><Icon name="tool-prep" size={16} /><span><b>{tx("Live prep board")}</b>{tx(": tasks for the shift, cooks tick them off, everyone sees it at once.")}</span></li>{/if}
+        <li><Icon name="learn-cert" size={16} /><span><b>{tx("Certificates with a QR")}</b> {tx("that an employer can check.")}</span></li>
+        {#if teamOn()}<li><Icon name="book" size={16} /><span><b>{tx("Share recipes")}</b> {tx("with other cooks in the community.")}</span></li>{/if}
       </ul>
       <div class="g" bind:this={gEl}></div>
       {#if gState === "no"}<p class="note">{isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online."}</p>{/if}
-      <p class="note">Without an account everything works as now and stays on this device. We only keep your name and email from Google. <a href="../privacy.html">Privacy policy</a></p>
+      <p class="note">{tx("Without an account everything works as now and stays on this device. We only keep your name and email from Google.")} <a href="../privacy.html">{tx("Privacy policy")}</a></p>
     </section>
   {:else}
     {@const u = cloud.a.user!}
     <section class="card pad st who"><span class="av">{u.name.slice(0, 1).toUpperCase()}</span><span><b>{u.name}</b><small>{u.email}</small></span></section>
     <section class="card pad st">
-      <h2>Cloud copy</h2>
-      <p class="note">{cloud.a.syncAt ? "Last synced " + fmtD(cloud.a.syncAt, true) : "Not saved yet."} The cloud copy holds the same as “Back up everything”.</p>
-      <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => { cloud.save(); if (cloud.a.auto) syncNow(); }} /><span><b>Sync between my devices</b><small>Sign in on your phone and tablet: favourites, own recipes, orders, notes and Learn progress follow you. The newest change wins.</small></span></label>
-      <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>Save now</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud"}</Button></div>
+      <h2>{tx("Cloud copy")}</h2>
+      <p class="note">{cloud.a.syncAt ? "Last synced " + fmtD(cloud.a.syncAt, true) : "Not saved yet."} {tx("The cloud copy holds the same as “Back up everything”.")}</p>
+      <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => { cloud.save(); if (cloud.a.auto) syncNow(); }} /><span><b>{tx("Sync between my devices")}</b><small>{tx("Sign in on your phone and tablet: favourites, own recipes, orders, notes and Learn progress follow you. The newest change wins.")}</small></span></label>
+      <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>{tx("Save now")}</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud"}</Button></div>
     </section>
-    {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>Admin</b><small>Recipe reports, app errors, usage, community</small></span><Icon name="fwd" size={16} /></a>{/if}
-    {#if !teamOn()}<a class="card pad row" href="#settings"><Icon name="kitchen" size={18} /><span><b>Shared kitchen for your team</b><small>Turn on in Settings → Extra sections → Team and community</small></span><Icon name="fwd" size={16} /></a>
+    {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>{tx("Admin")}</b><small>{tx("Recipe reports, app errors, usage, community")}</small></span><Icon name="fwd" size={16} /></a>{/if}
+    {#if !teamOn()}<a class="card pad row" href="#settings"><Icon name="kitchen" size={18} /><span><b>{tx("Shared kitchen for your team")}</b><small>{tx("Turn on in Settings → Extra sections → Team and community")}</small></span><Icon name="fwd" size={16} /></a>
     {:else}<section class="card pad st">
-      <h2>Kitchens</h2>
+      <h2>{tx("Kitchens")}</h2>
       {#if cloud.a.kitchens.length}<div class="ks">{#each cloud.a.kitchens as k (k.id)}<a class="row" href="#team-{k.id}"><Icon name="kitchen" size={18} /><span><b>{k.name}</b><small>{ROLE[k.role]}</small></span><Icon name="fwd" size={16} /></a>{/each}</div>
-      {:else}<p class="note">Make a kitchen for your team, or join one with the code from your chef.</p>{/if}
+      {:else}<p class="note">{tx("Make a kitchen for your team, or join one with the code from your chef.")}</p>{/if}
       <div class="two">
-        <div class="add"><label class="tf"><span>New kitchen</span><input bind:value={kName} placeholder="e.g. Hotel main kitchen" maxlength="60" onkeydown={(e) => e.key === "Enter" && create()} /></label><Button icon="plus" onclick={create}>Create</Button></div>
-        <div class="add"><label class="tf"><span>Join with a code</span><input bind:value={kCode} placeholder="6 letters" maxlength="12" autocapitalize="characters" onkeydown={(e) => e.key === "Enter" && join()} /></label><Button onclick={join}>Join</Button></div>
+        <div class="add"><label class="tf"><span>{tx("New kitchen")}</span><input bind:value={kName} placeholder={tx("e.g. Hotel main kitchen")} maxlength="60" onkeydown={(e) => e.key === "Enter" && create()} /></label><Button icon="plus" onclick={create}>{tx("Create")}</Button></div>
+        <div class="add"><label class="tf"><span>{tx("Join with a code")}</span><input bind:value={kCode} placeholder={tx("6 letters")} maxlength="12" autocapitalize="characters" onkeydown={(e) => e.key === "Enter" && join()} /></label><Button onclick={join}>{tx("Join")}</Button></div>
       </div>
     </section>{/if}
     <section class="card pad st">
-      <div class="acts"><Button icon="back" onclick={() => signOut().then(() => toast.show("Signed out. Your data stays on this device"))}>Sign out</Button>
+      <div class="acts"><Button icon="back" onclick={() => signOut().then(() => toast.show("Signed out. Your data stays on this device"))}>{tx("Sign out")}</Button>
         <Button icon="trash" onclick={() => confirm("del", () => deleteAccount().then(() => toast.show("Account and cloud data deleted")).catch((e) => toast.show(errText(e))))}>{arm === "del" ? "Tap again: delete forever" : "Delete account"}</Button></div>
-      <p class="note">Deleting removes your account, the cloud copy, kitchens you made, your certificates and shared recipes from the server. What is on this device stays.</p>
+      <p class="note">{tx("Deleting removes your account, the cloud copy, kitchens you made, your certificates and shared recipes from the server. What is on this device stays.")}</p>
     </section>
   {/if}
 </div>

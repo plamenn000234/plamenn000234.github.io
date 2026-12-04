@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // One search for everything: tools, recipes, lessons, glossary.
   import Icon from "./Icon.svelte";
   import RecipeRow from "./RecipeRow.svelte";
@@ -23,14 +24,14 @@
 </script>
 {#if open}
   <div class="scrim" onclick={close} role="presentation"></div>
-  <div class="panel" role="dialog" aria-label="Search">
-    <div class="bar"><Icon name="search" size={18} /><input bind:this={el} bind:value={q} type="search" placeholder="Salt, brine, risotto, braise…" autocomplete="off" onkeydown={(e) => e.key === "Escape" && close()} /><button onclick={close} aria-label="Close search"><Icon name="close" /></button></div>
+  <div class="panel" role="dialog" aria-label={tx("Search")}>
+    <div class="bar"><Icon name="search" size={18} /><input bind:this={el} bind:value={q} type="search" placeholder={tx("Salt, brine, risotto, braise…")} autocomplete="off" onkeydown={(e) => e.key === "Escape" && close()} /><button onclick={close} aria-label={tx("Close search")}><Icon name="close" /></button></div>
     <div class="res">
-      {#if tools.length}<h4 class="eyebrow">Tools</h4><div class="tl">{#each tools as t}<a href="#tool-{t.id}"><Icon name={t.icon} size={22} /><span><b>{t.name}</b><small>{t.desc}</small></span></a>{/each}</div>{/if}
-      {#if recipes.length}<h4 class="eyebrow">Recipes</h4><div class="rl">{#each recipes as r (r.id)}<RecipeRow {r} />{/each}</div><a class="more" href="#recipes?q={encodeURIComponent(q)}">All recipes for “{q}”</a>{/if}
-      {#if lessons.length}<h4 class="eyebrow">Lessons</h4><div class="tl">{#each lessons as l}<a href="#l-{l.id}"><Icon name="learn-module" size={22} /><span><b>{l.t}</b><small>{l.m}</small></span></a>{/each}</div>{/if}
-      {#if gloss.length}<h4 class="eyebrow">Glossary</h4><div class="gl">{#each gloss as g}<div><b>{g[0]}</b><span>{g[1]}</span><span>{g[2]}</span></div>{/each}</div>{/if}
-      {#if toks.length && !tools.length && !recipes.length && !lessons.length && !gloss.length}<p class="note" style="padding:20px 4px">Nothing on the pass for “{q}”. Try another word.</p>{/if}
+      {#if tools.length}<h4 class="eyebrow">{tx("Tools")}</h4><div class="tl">{#each tools as t}<a href="#tool-{t.id}"><Icon name={t.icon} size={22} /><span><b>{tx(t.name)}</b><small>{tx(t.desc)}</small></span></a>{/each}</div>{/if}
+      {#if recipes.length}<h4 class="eyebrow">{tx("Recipes")}</h4><div class="rl">{#each recipes as r (r.id)}<RecipeRow {r} />{/each}</div><a class="more" href="#recipes?q={encodeURIComponent(q)}">{tx("All recipes for “")}{q}”</a>{/if}
+      {#if lessons.length}<h4 class="eyebrow">{tx("Lessons")}</h4><div class="tl">{#each lessons as l}<a href="#l-{l.id}"><Icon name="learn-module" size={22} /><span><b>{l.t}</b><small>{l.m}</small></span></a>{/each}</div>{/if}
+      {#if gloss.length}<h4 class="eyebrow">{tx("Glossary")}</h4><div class="gl">{#each gloss as g}<div><b>{g[0]}</b><span>{g[1]}</span><span>{g[2]}</span></div>{/each}</div>{/if}
+      {#if toks.length && !tools.length && !recipes.length && !lessons.length && !gloss.length}<p class="note" style="padding:20px 4px">{tx("Nothing on the pass for “")}{q}{tx("”. Try another word.")}</p>{/if}
     </div>
   </div>
 {/if}

@@ -3,6 +3,7 @@
   const QA: Record<string, { a: Record<number, number>; sub: boolean; o: number[][] }> = {};
 </script>
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -31,14 +32,14 @@
   function reset(m: Module) { delete QA[m.id]; rev++; window.scrollTo(0, 0); }
   function cert(m: Module) {
     LP.v.name = LP.v.name.trim(); LP.save();
-    if (!LP.v.name) { toast.show("Add your name first"); (document.getElementById("cert-name") as HTMLInputElement)?.focus(); return; }
+    if (!LP.v.name) { toast.show(tx("Add your name first")); (document.getElementById("cert-name") as HTMLInputElement)?.focus(); return; }
     makePdf("Certificate_" + fileBase(LP.v.name) + "_Module_" + m.n + ".pdf", () => certPdf(m.id));
   }
 </script>
 <LearnLoad>
   {@const m = LD.mods.find((x) => x.id === id)}
   <div class="page">
-    {#if !m}<a class="back" href="#learn"><Icon name="back" size={16} />Learn</a><Empty title="Test not found"><a href="#learn">Back to Learn</a></Empty>
+    {#if !m}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty title={tx("Test not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const s = { ...st(m), rev }}{@const n = m.quiz.length}{@const ok = m.quiz.filter((x, i) => s.a[i] === x[2]).length}{@const sc = Math.round((ok / n) * 100)}{@const pass = sc >= 80}{@const q = LP.v.quiz[m.id]}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
@@ -47,7 +48,7 @@
         <Assign k={"q:" + m.id} mode="banner" />
         {#if s.sub}<div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={64} mood={pass ? 0 : 1} cue={pass ? "proud" : undefined} />{/if}<div><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes."}</p></div></div>{/if}
         {#if s.sub ? pass : q?.pass}
-          <div class="cf card pad"><label class="tf"><span>Name on the certificate</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder="Your full name" autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(m)}>Certificate PDF</Button></div>
+          <div class="cf card pad"><label class="tf"><span>{tx("Name on the certificate")}</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(m)}>{tx("Certificate PDF")}</Button></div>
         {/if}
         <ol class="qz">
           {#each m.quiz as x, i}
@@ -57,8 +58,8 @@
           {/each}
         </ol>
         <div class="foot">
-          {#if s.sub}<Button icon="today" onclick={() => reset(m)}>Try again</Button><Button kind="pri" href="#learn">Back to Learn</Button>
-          {:else}<span class="note">{Object.keys(s.a).length} of {n} answered</span><Button kind="pri" disabled={Object.keys(s.a).length < n} onclick={() => check(m)}>Check answers</Button>{/if}
+          {#if s.sub}<Button icon="today" onclick={() => reset(m)}>{tx("Try again")}</Button><Button kind="pri" href="#learn">{tx("Back to Learn")}</Button>
+          {:else}<span class="note">{Object.keys(s.a).length} of {n} answered</span><Button kind="pri" disabled={Object.keys(s.a).length < n} onclick={() => check(m)}>{tx("Check answers")}</Button>{/if}
         </div>
       </div>
     {/if}

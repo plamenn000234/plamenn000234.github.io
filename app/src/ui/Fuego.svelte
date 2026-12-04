@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Fuego, the kitchen flame (Rive). Eyes follow the finger or mouse, a tap makes him bounce,
   // app events (fuego.cue) make him nod, jump, look proud or angry. `mood` is his resting face on this screen
   // (0 calm, 1 unimpressed, 2 focused). Loads the runtime only when shown.
@@ -100,7 +101,7 @@
         const doze = () => { setMood(6); clearTimeout(still); still = setTimeout(() => r.pause(), 10000); };
         const awake = () => {
           clearTimeout(still); if (visible) r.play();
-          if (mood === 6) { setMood(base); if (away) { away = false; fire("nod"); toast.show("Back on the line, chef"); } else fire("tap"); }
+          if (mood === 6) { setMood(base); if (away) { away = false; fire("nod"); toast.show(tx("Back on the line, chef")); } else fire("tap"); }
           clearTimeout(nap); nap = setTimeout(doze, 120000);
         };
         for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, awake, { passive: true });
@@ -116,7 +117,7 @@
     return () => { dead = true; onRest = null; onHeat = null; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
   });
 </script>
-<span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label="Fuego, the kitchen flame"><canvas bind:this={cv} style="width:{size * K}px;height:{size * K * AR}px;left:{size * (0.5 - CX * K)}px;top:{size * (0.5 - CY * K * AR)}px"></canvas></span>
+<span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label={tx("Fuego, the kitchen flame")}><canvas bind:this={cv} style="width:{size * K}px;height:{size * K * AR}px;left:{size * (0.5 - CX * K)}px;top:{size * (0.5 - CY * K * AR)}px"></canvas></span>
 <style>
   .fuego { display: block; flex: none; opacity: 0; transition: opacity .35s var(--ease, ease); }
   .fuego { position: relative; }

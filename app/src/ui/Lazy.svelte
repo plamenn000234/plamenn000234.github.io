@@ -4,6 +4,7 @@
   const done = new Map<Loader, Component<any>>();
 </script>
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // A screen that loads its code the first time it opens, so the app starts faster.
   let { load, ...rest }: { load: Loader; [k: string]: any } = $props();
   // svelte-ignore state_referenced_locally
@@ -14,4 +15,4 @@
     failed = true;
   }); });
 </script>
-{#if C}<C {...rest} />{:else if failed}<div class="page"><p class="note" style="margin-top:40px">Could not open this screen. Check your connection and try again.</p></div>{/if}
+{#if C}<C {...rest} />{:else if failed}<div class="page"><p class="note" style="margin-top:40px">{tx("Could not open this screen. Check your connection and try again.")}</p></div>{/if}

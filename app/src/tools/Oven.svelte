@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Oven settings: conventional ↔ fan (convection) ↔ °F ↔ gas mark, and time for a fuller oven.
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Seg from "../ui/Seg.svelte";
   let { s }: { s: any } = $props();
@@ -10,9 +11,9 @@
   const time = $derived(Math.round((+s.min || 0) * (1 + 0.1 * Math.max(0, (+s.tr || 1) - 1))));
 </script>
 <Seg options={["Conventional °C", "Fan / combi °C", "°F"]} bind:value={s.m} />
-<Field label="Recipe temperature" bind:value={s.t} />
+<Field label={tx("Recipe temperature")} bind:value={s.t} />
 <Outs items={[["Fan / combi hot air", Math.round(fan) + "", "°C"], ["Conventional", Math.round(conv) + "", "°C"], ["Fahrenheit", Math.round(fahr / 5) * 5 + "", "°F"], ["Gas mark", conv < 130 ? "<1" : gas + "", ""]]} />
-<h3>Fuller oven</h3>
-<div class="g2"><Field label="Time for one tray" unit="min" bind:value={s.min} /><Field label="Trays at once" bind:value={s.tr} /></div>
+<h3>{tx("Fuller oven")}</h3>
+<div class="g2"><Field label={tx("Time for one tray")} unit="min" bind:value={s.min} /><Field label={tx("Trays at once")} bind:value={s.tr} /></div>
 <Outs items={[["Expect about", time + "", "min"]]} />
-<p class="note">Fan ovens run about 20 °C hotter than conventional. Every extra tray adds roughly 10 % time; rotate trays halfway and go by colour and core temperature.</p>
+<p class="note">{tx("Fan ovens run about 20 °C hotter than conventional. Every extra tray adds roughly 10 % time; rotate trays halfway and go by colour and core temperature.")}</p>

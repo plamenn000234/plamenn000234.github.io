@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Menu engineering: each dish by popularity (how many sold) and by profit per portion.
   // Star = popular and profitable, Plowhorse = popular but low profit, Puzzle = profitable but rarely ordered, Dog = neither.
   // Popular = at least 70 % of an equal share of the sales (Kasavana & Smith). Profitable = profit per portion at or above the menu's weighted average.
@@ -60,23 +61,23 @@
   }
 </script>
 {#if !srcs.length}
-  <p class="note">Build an order or save a menu in Kitchen first. Then enter the price and how many portions you sold of each dish.</p>
-  <div><Button small href="#kitchen">Kitchen</Button></div>
+  <p class="note">{tx("Build an order or save a menu in Kitchen first. Then enter the price and how many portions you sold of each dish.")}</p>
+  <div><Button small href="#kitchen">{tx("Kitchen")}</Button></div>
 {:else}
   <div class="g2">
-    <label class="tf"><span>Dishes from</span><select bind:value={M.v.src}>{#each srcs as [k, l]}<option value={k}>{l}</option>{/each}</select></label>
-    <Field label="VAT in menu prices %" bind:value={M.v.vat} />
+    <label class="tf"><span>{tx("Dishes from")}</span><select bind:value={M.v.src}>{#each srcs as [k, l]}<option value={k}>{l}</option>{/each}</select></label>
+    <Field label={tx("VAT in menu prices %")} bind:value={M.v.vat} />
   </div>
-  <p class="note">For each dish: menu price with VAT and portions sold in the period (a week or a month from your till). Portion cost comes from your product prices; type it if it is missing.</p>
+  <p class="note">{tx("For each dish: menu price with VAT and portions sold in the period (a week or a month from your till). Portion cost comes from your product prices; type it if it is missing.")}</p>
   <div class="mm">{#each ids as id (id)}{@const x = M.v.rows[id]}{@const r = res.rows.find((y) => y.id === id)}{#if x}
     <div class="dish">
       <div class="dn"><a href="#r-{id}">{byId.get(id)!.t}</a>{#if r?.cls}<em class="cls {r.cls.toLowerCase()}">{r.cls}</em>{/if}</div>
       <div class="g3">
-        <Field label="Menu price" unit={c} bind:value={x.p} />
-        <Field label="Sold" bind:value={x.n} />
-        <Field label="Portion cost" unit={c} placeholder={r?.ac != null ? m2(r.ac) : "type it"} bind:value={x.c} />
+        <Field label={tx("Menu price")} unit={c} bind:value={x.p} />
+        <Field label={tx("Sold")} bind:value={x.n} />
+        <Field label={tx("Portion cost")} unit={c} placeholder={r?.ac != null ? m2(r.ac) : "type it"} bind:value={x.c} />
       </div>
-      {#if r?.cm != null}<small class="muted">Profit {m2(r.cm)} {c} · food cost {f1(r.fc!)} %{r.mix != null ? " · " + f1(r.mix) + " % of sales" : ""}</small>{/if}
+      {#if r?.cm != null}<small class="muted">{tx("Profit")} {m2(r.cm)} {c} {tx("· food cost")} {f1(r.fc!)} %{r.mix != null ? " · " + f1(r.mix) + " % of sales" : ""}</small>{/if}
     </div>
   {/if}{/each}</div>
   {#if res.n >= 2}
@@ -87,9 +88,9 @@
       {/each}
     </div>
     {#each ["Star", "Plowhorse", "Puzzle", "Dog"] as k}{#if res.rows.some((r) => r.cls === k)}<p class="note"><b>{k}:</b> {ADVICE[k]}</p>{/if}{/each}
-    <p class="note">Popular = at least {f1(res.popLim)} % of portions sold (70 % of an equal share). High profit = {m2(res.avgCm)} {c} per portion or more (the weighted average).</p>
-    <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>Copy</Button><Button small icon="share" onclick={() => shareText("Menu engineering", text())}>Share</Button></div>
-  {:else}<p class="note">Enter price and sold for at least two dishes to see the result.</p>{/if}
+    <p class="note">{tx("Popular = at least")} {f1(res.popLim)} {tx("% of portions sold (70 % of an equal share). High profit =")} {m2(res.avgCm)} {c} {tx("per portion or more (the weighted average).")}</p>
+    <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Menu engineering", text())}>{tx("Share")}</Button></div>
+  {:else}<p class="note">{tx("Enter price and sold for at least two dishes to see the result.")}</p>{/if}
 {/if}
 <style>
   .mm { display: grid; gap: 10px; }

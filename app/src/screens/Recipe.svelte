@@ -3,6 +3,7 @@
   let banquet = false; // Fuego's "that's a banquet" comes once per app session
 </script>
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // The recipe as a workbench: tools sit right under the title and open with this batch filled in.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -99,10 +100,10 @@
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
 {#if !r}
-  <div class="page"><Empty art="search" title="This dish is not on the menu"><a href="#recipes">Back to all recipes</a></Empty></div>
+  <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
 <article class="page sheet">
-  <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />Back</a>
+  <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a>
   <header class="hd">
     <div class="art"><Dish kind={r.ty[1]} size={72} /></div>
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
@@ -110,92 +111,92 @@
     {#if r.s}<p class="sub">{r.s}</p>{/if}
   </header>
   <dl class="pass">
-    <div><dt>Batch</dt><dd>{r.N}<small> {r.N === 1 ? "portion" : "portions"}</small></dd></div>
-    <div><dt>Portion</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
-    {#if r.kcal}<div><dt>Energy</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
-    {#if cost && cost.n}<div><dt>Cost</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> / port.</small></dd></div>{/if}
-    <div class="k alg"><dt>Allergens</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}None of the 14{/if}</dd></div>
-    {#if sh.txt || sh.temp}<div class="k"><dt>Keeps</dt><dd class="sm">{[sh.temp, sh.txt].filter(Boolean).join(" · ")}</dd></div>{/if}
+    <div><dt>{tx("Batch")}</dt><dd>{r.N}<small> {r.N === 1 ? "portion" : "portions"}</small></dd></div>
+    <div><dt>{tx("Portion")}</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
+    {#if r.kcal}<div><dt>{tx("Energy")}</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
+    {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
+    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("None of the 14")}{/if}</dd></div>
+    {#if sh.txt || sh.temp}<div class="k"><dt>{tx("Keeps")}</dt><dd class="sm">{[sh.temp, sh.txt].filter(Boolean).join(" · ")}</dd></div>{/if}
   </dl>
   <div class="acts">
     <Button kind={io ? "line" : "pri"} icon={io ? "check" : "plus"} onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}>{io ? "In the order" : "Add to order"}</Button>
-    <a class="rb cookb" aria-label="Cook mode" title="Cook mode: one step at a time, the screen stays on" href="#cook-{r.id}?p={p}"><Icon name="flame" size={20} /></a>
-    <button class="rb" class:on={fav} aria-pressed={fav} aria-label="Favourite" onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><Icon name="star" size={20} /></button>
-    <button class="rb" class:open={more} aria-expanded={more} aria-label="More" onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
+    <a class="rb cookb" aria-label={tx("Cook mode")} title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={20} /></a>
+    <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><Icon name="star" size={20} /></button>
+    <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
-  {#if more}<div class="menu card" role="group" aria-label="More for this recipe">
-    <button aria-label="PDF" onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>PDF for {p} portions</span></button>
-    <button aria-label="Service card" onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>Service card for the waiters</span></button>
-    <button aria-label="Share" onclick={() => shareText(r.t, text())}><Icon name="share" size={18} /><span>Share as text</span></button>
-    <button aria-label="Copy" onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>Copy as text</span></button>
-    {#if r.mine}<a aria-label="Edit" href="#edit-{r.id}"><Icon name="edit" size={18} /><span>Edit</span></a><button aria-label="Send by link" disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>Send by link: anyone can open and save it</span></button><a aria-label="Share with the community" href="#community?share={r.id}"><Icon name="book" size={18} /><span>Share with the community</span></a>
-    {:else}<a aria-label="Make it mine" href="#new?from={r.id}"><Icon name="edit" size={18} /><span>Make it mine: a copy you can edit</span></a>{/if}
+  {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
+    <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} portions</span></button>
+    <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
+    <button aria-label={tx("Share")} onclick={() => shareText(r.t, text())}><Icon name="share" size={18} /><span>{tx("Share as text")}</span></button>
+    <button aria-label={tx("Copy")} onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>{tx("Copy as text")}</span></button>
+    {#if r.mine}<a aria-label={tx("Edit")} href="#edit-{r.id}"><Icon name="edit" size={18} /><span>{tx("Edit")}</span></a><button aria-label={tx("Send by link")} disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>{tx("Send by link: anyone can open and save it")}</span></button><a aria-label={tx("Share with the community")} href="#community?share={r.id}"><Icon name="book" size={18} /><span>{tx("Share with the community")}</span></a>
+    {:else}<a aria-label={tx("Make it mine")} href="#new?from={r.id}"><Icon name="edit" size={18} /><span>{tx("Make it mine: a copy you can edit")}</span></a>{/if}
   </div>{/if}
 
-  <section class="bench" aria-label="Tools for this recipe">
-    <p class="eyebrow">Tools for this batch</p>
+  <section class="bench" aria-label={tx("Tools for this recipe")}>
+    <p class="eyebrow">{tx("Tools for this batch")}</p>
     <div class="strip">
       {#each strip as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{t.name}</span></button>{/each}
-      <a href="#prep"><Icon name="tool-prep" size={22} /><span>Prep list</span></a>
-      <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>Prices</span></a>
+      <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep list")}</span></a>
+      <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
     </div>
   </section>
 
   <div class="stick-s" bind:this={sent} aria-hidden="true"></div>
   <div class="scaler card" class:stuck>
-    <span class="lb">Portions</span>
+    <span class="lb">{tx("Portions")}</span>
     <Stepper bind:value={p} />
     <div class="qk">{#each quick as qv}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
-    <span class="fx note">× {(Math.round(f * 100) / 100).toLocaleString("en")} of the base batch</span>
+    <span class="fx note">× {(Math.round(f * 100) / 100).toLocaleString("en")} {tx("of the base batch")}</span>
   </div>
 
-  <section class="card notes" aria-label="My notes">
+  <section class="card notes" aria-label={tx("My notes")}>
     {#if editNote}
-      <label class="tf"><span>My notes</span><!-- svelte-ignore a11y_autofocus --><textarea rows="4" bind:value={draft} maxlength="2000" autofocus placeholder="e.g. We plate it on a 28 cm plate. Less salt for the banquet."></textarea></label>
-      <div class="na"><Button small kind="pri" icon="check" onclick={saveNote}>Save note</Button><Button small onclick={() => (editNote = false)}>Cancel</Button></div>
+      <label class="tf"><span>{tx("My notes")}</span><!-- svelte-ignore a11y_autofocus --><textarea rows="4" bind:value={draft} maxlength="2000" autofocus placeholder={tx("e.g. We plate it on a 28 cm plate. Less salt for the banquet.")}></textarea></label>
+      <div class="na"><Button small kind="pri" icon="check" onclick={saveNote}>{tx("Save note")}</Button><Button small onclick={() => (editNote = false)}>{tx("Cancel")}</Button></div>
     {:else if note}
-      <div class="nh"><span class="eyebrow">My notes</span><button class="ne" onclick={() => { draft = note; editNote = true; }}>Edit</button></div>
+      <div class="nh"><span class="eyebrow">{tx("My notes")}</span><button class="ne" onclick={() => { draft = note; editNote = true; }}>{tx("Edit")}</button></div>
       <p class="nt">{note}</p>
     {:else}
-      <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />Add a note for your kitchen</button>
+      <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx("Add a note for your kitchen")}</button>
     {/if}
   </section>
-  {#if err}<p class="note pad">Could not load this recipe. Check your connection and open it again.</p>
+  {#if err}<p class="note pad">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
   {:else if !d}<div class="skel"></div>
-  {:else if !d.c.length}<Empty title="This recipe card is not finished yet">Ingredients and method will be added in an update.</Empty>
+  {:else if !d.c.length}<Empty title={tx("This recipe card is not finished yet")}>{tx("Ingredients and method will be added in an update.")}</Empty>
   {:else}
     <div class="body">
-      <section><h2>Ingredients</h2>
+      <section><h2>{tx("Ingredients")}</h2>
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
           {#if d.c.length > 1 || c[0]}<h3>{c[0]}</h3>{/if}
           {#if c[1]?.length}<p class="note">{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
           <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}</b></button></li>{/each}</ul>
         </div>{/if}{/each}
-        <p class="note">Tap an ingredient or a step to tick it off. Tap a time to start a timer.</p>
+        <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
-      <section><h2>Method</h2>
+      <section><h2>{tx("Method")}</h2>
         {#each d.c as c, ci}{#if c[3].length}<div class="comp">{#if d.c.length > 1}<h3>{c[0]}</h3>{/if}
           <ol class="steps">{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
         </div>{/if}{/each}
-        {#if links.length}<div class="lnk-c"><p class="eyebrow">Tech cards used here</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
+        {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
     </div>
     <div class="facts">
-      {#if r.mine && (r.semi || r.semis?.length)}<div><h4>Semi-finished</h4>
-        {#if r.semi}<p>Batch yield <b>{fmtG((r.y || 0) * f)}</b>{#if cost?.n && r.y}<br />{money((cost.sum * r.N) / r.y * 1000)} per kg{/if}</p>
-          <p class="note">{#if usedIn.length}Used in {#each usedIn as u, i}{i ? ", " : ""}<a href="#r-{u.id}">{u.t}</a>{/each}{:else}Type its name as an ingredient in another of your recipes to use it there.{/if}</p>{/if}
-        {#if r.semis?.length}<p>Made with</p>{#each r.semis as [sid, g]}{@const s = byId.get(sid)}{#if s}<p><a href="#r-{sid}">{s.t}</a> · {fmtG(g * p)}</p>{/if}{/each}<p class="note">Its products, cost and allergens are counted in this recipe.</p>{/if}
+      {#if r.mine && (r.semi || r.semis?.length)}<div><h4>{tx("Semi-finished")}</h4>
+        {#if r.semi}<p>{tx("Batch yield")} <b>{fmtG((r.y || 0) * f)}</b>{#if cost?.n && r.y}<br />{money((cost.sum * r.N) / r.y * 1000)} {tx("per kg")}{/if}</p>
+          <p class="note">{#if usedIn.length}{tx("Used in")} {#each usedIn as u, i}{i ? ", " : ""}<a href="#r-{u.id}">{u.t}</a>{/each}{:else}{tx("Type its name as an ingredient in another of your recipes to use it there.")}{/if}</p>{/if}
+        {#if r.semis?.length}<p>{tx("Made with")}</p>{#each r.semis as [sid, g]}{@const s = byId.get(sid)}{#if s}<p><a href="#r-{sid}">{s.t}</a> · {fmtG(g * p)}</p>{/if}{/each}<p class="note">{tx("Its products, cost and allergens are counted in this recipe.")}</p>{/if}
       </div>{/if}
-      {#if r.lines.length && cost}<div><h4>Food cost</h4>
-        {#if cost.n}<p><b class="big">{money(cost.sum)}</b> per portion · {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}Gross as-bought quantities.</p>
-        {:else}<p class="note">Add your product prices to see the cost per portion.</p>{/if}
+      {#if r.lines.length && cost}<div><h4>{tx("Food cost")}</h4>
+        {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}{tx("Gross as-bought quantities.")}</p>
+        {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
-      <div><h4>Storage</h4><p>{d.st || "Not stated."}</p></div>
-      <div><h4>Allergens</h4>{#if r.algs.length}<div class="alist">{#each r.algs as a}<span><i>{a}</i>{ALG[a]}</span>{/each}</div>{#if d.al}<p class="note">{d.al}</p>{/if}{:else}<p>No allergens from the list of 14.</p>{/if}</div>
-      {#if d.nu?.p}<div><h4>Nutrition</h4><table class="nut"><thead><tr><th><span class="sr">Per</span></th><th>Protein</th><th>Fat</th><th>Carbs</th><th>kcal</th></tr></thead><tbody>
-        <tr><td>Portion</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
+      <div><h4>{tx("Storage")}</h4><p>{d.st || "Not stated."}</p></div>
+      <div><h4>{tx("Allergens")}</h4>{#if r.algs.length}<div class="alist">{#each r.algs as a}<span><i>{a}</i>{ALG[a]}</span>{/each}</div>{#if d.al}<p class="note">{d.al}</p>{/if}{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
+      {#if d.nu?.p}<div><h4>{tx("Nutrition")}</h4><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
+        <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
-    <p class="disc">{r.mine ? "Your own recipe, saved on this device. " : ""}Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates. </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
+    <p class="disc">{r.mine ? "Your own recipe, saved on this device. " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
   {/if}
 </article>
 {/if}
