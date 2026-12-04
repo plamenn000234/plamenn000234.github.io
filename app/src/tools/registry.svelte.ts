@@ -48,7 +48,7 @@ export const TOOLS: ToolDef[] = [
     load: () => import("./Pastry.svelte") },
   { id: "shelf", name: "Shelf life & labels", group: "Safety", icon: "tool-label", desc: "Use-by date, day dots, FIFO", kw: "shelf life use by expiry label fifo day dot date haccp storage",
     load: () => import("./Shelf.svelte") },
-  { id: "glossary", name: "Kitchen glossary", group: "Reference", icon: "learn-glossary", desc: "EN · BG · RU terms", kw: "translate bulgarian russian terms dictionary", learn: true,
+  { id: "glossary", name: "Kitchen glossary", group: "Reference", icon: "learn-glossary", desc: "300+ terms · EN BG RU ES DE", kw: "translate bulgarian russian spanish german terms dictionary", learn: true,
     load: () => import("./Glossary.svelte") },
 ];
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);

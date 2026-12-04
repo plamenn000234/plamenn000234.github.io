@@ -319,11 +319,13 @@ td.num{text-align:right;font-weight:600}
 """
 
 # ---------- glossary ES / DE (EN terms come from learn.json) ----------
-GL_HEAD = {"en": ("Kitchen glossary in English, Spanish and German", "Kitchen words cooks use every day: pass calls, cuts, techniques, doneness, equipment, products and hygiene. In English, Spanish and German, for brigades that work in more than one language.", "English", "Spanish", "German"),
-           "es": ("Glosario de cocina en inglés, español y alemán", "Las palabras que se usan cada día en cocina: voces del pase, cortes, técnicas, puntos, equipo, productos e higiene. En inglés, español y alemán, para brigadas que trabajan en varios idiomas.", "Inglés", "Español", "Alemán"),
-           "de": ("Küchenglossar auf Englisch, Spanisch und Deutsch", "Wörter, die Köche jeden Tag benutzen: Zurufe am Pass, Schnitte, Techniken, Garstufen, Geräte, Produkte und Hygiene. Auf Englisch, Spanisch und Deutsch, für Brigaden mit mehreren Sprachen.", "Englisch", "Spanisch", "Deutsch")}
+GL_HEAD = {"en": ("Kitchen glossary in English, Spanish and German", "Kitchen words cooks use every day: pass calls, cuts, techniques, doneness, sauces, pastry, equipment, products, allergens, hygiene, service and cost: 300+ terms. In English, Spanish and German, for brigades that work in more than one language.", "English", "Spanish", "German"),
+           "es": ("Glosario de cocina en inglés, español y alemán", "Las palabras que se usan cada día en cocina: voces del pase, cortes, técnicas, puntos, salsas, pastelería, equipo, productos, alérgenos, higiene, servicio y costes: más de 300 términos. En inglés, español y alemán, para brigadas que trabajan en varios idiomas.", "Inglés", "Español", "Alemán"),
+           "de": ("Küchenglossar auf Englisch, Spanisch und Deutsch", "Wörter, die Köche jeden Tag benutzen: Zurufe am Pass, Schnitte, Techniken, Garstufen, Saucen, Patisserie, Geräte, Produkte, Allergene, Hygiene, Service und Kosten: über 300 Begriffe. Auf Englisch, Spanisch und Deutsch, für Brigaden mit mehreren Sprachen.", "Englisch", "Spanisch", "Deutsch")}
 GL_GROUPS = {"Pass calls": ("Voces del pase", "Zurufe am Pass"), "Cuts": ("Cortes", "Schnitte"), "Techniques": ("Técnicas", "Techniken"), "Doneness": ("Puntos de cocción", "Garstufen"),
-             "Equipment": ("Equipo", "Geräte"), "Products": ("Productos", "Produkte"), "Hygiene & storage": ("Higiene y conservación", "Hygiene und Lagerung")}
+             "Equipment": ("Equipo", "Geräte"), "Products": ("Productos", "Produkte"), "Hygiene & storage": ("Higiene y conservación", "Hygiene und Lagerung"),
+             "Sauces & stocks": ("Salsas y fondos", "Saucen und Fonds"), "Pastry & bakery": ("Pastelería y panadería", "Patisserie und Bäckerei"), "Allergens & diets": ("Alérgenos y dietas", "Allergene und Kostformen"),
+             "Service & front of house": ("Servicio y sala", "Service und Restaurant"), "Cost & management": ("Costes y gestión", "Kosten und Führung")}
 GL = {
     "Order in / Fire table 5": ("Marcha / Marcha la mesa 5", "Bon kommt / Tisch 5 abrufen"), "Yes, chef / Heard": ("Oído, chef", "Ja, Chef / Gehört"), "Behind!": ("¡Detrás!", "Hinter dir!"),
     "Hot! / Hot behind": ("¡Quema! / ¡Caliente detrás!", "Heiß! / Heiß hinter dir"), "Sharp! / Knife": ("¡Cuchillo!", "Messer!"), "Corner!": ("¡Esquina!", "Ecke!"),
@@ -514,7 +516,7 @@ def build(ctx):
         secs = ""
         for g, items in learn["gloss"]:
             gname = g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi]
-            trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(GL.get(x[0], ("", ""))[0])}</td><td>{e(GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
+            trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td>{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
             secs += f'<h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div>'
         page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p>{secs}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
         urls.append(sp("gloss", lang))
