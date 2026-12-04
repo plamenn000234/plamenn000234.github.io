@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // For the Toquebook team only (ADMIN_EMAILS on the server): recipe mistake reports, app errors, usage counts, community moderation.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -23,24 +24,24 @@
   async function mod(id: string, status: string) { if (await tryApi(() => api("PATCH", "/admin/community/" + id, { status }))) load(); }
 </script>
 <div class="page">
-  <a class="back" href="#account"><Icon name="back" size={16} />Account</a>
-  <div class="head"><p class="eyebrow">Toquebook team</p><h1>Admin</h1></div>
-  {#if !cloud.a.admin}<Empty title="Only for the Toquebook team">Sign in with an admin account.</Empty>
+  <a class="back" href="#account"><Icon name="back" size={16} />{tx("Account")}</a>
+  <div class="head"><p class="eyebrow">{tx("Toquebook team")}</p><h1>{tx("Admin")}</h1></div>
+  {#if !cloud.a.admin}<Empty title={tx("Only for the Toquebook team")}>{tx("Sign in with an admin account.")}</Empty>
   {:else}
     <div class="tabs" role="tablist">{#each [["fixes", "Recipe reports"], ["errors", "App errors"], ["stats", "Usage"], ["community", "Community"]] as [k, l]}<button role="tab" aria-selected={tab === k} onclick={() => (tab = k as any)}>{l}</button>{/each}</div>
     {#if err}<p class="note">{err}</p>{/if}
     {#if tab === "fixes"}
       {#each fixes as f (f.id)}<div class="card pad it"><div class="h"><a href="#r-{f.rid}"><b>{f.name || f.rid}</b></a><small>{KIND[f.kind] || f.kind} · {fmtD(f.at, true)} · {f.v}</small></div><p>{f.text}</p>
-        <div class="ac"><Button kind="pri" icon="check" onclick={() => close(f.id, "done")}>Fixed</Button><Button onclick={() => close(f.id, "no")}>Not a mistake</Button></div></div>
-      {:else}<p class="note">No open reports.</p>{/each}
+        <div class="ac"><Button kind="pri" icon="check" onclick={() => close(f.id, "done")}>{tx("Fixed")}</Button><Button onclick={() => close(f.id, "no")}>{tx("Not a mistake")}</Button></div></div>
+      {:else}<p class="note">{tx("No open reports.")}</p>{/each}
     {:else if tab === "errors"}
-      {#each errors as e}<div class="card pad it"><b>{e.msg}</b><small>{e.n}× · {e.src} · {e.route || "–"} · {e.v} · last {e.last}</small></div>{:else}<p class="note">No errors in the last days.</p>{/each}
+      {#each errors as e}<div class="card pad it"><b>{e.msg}</b><small>{e.n}× · {e.src} · {e.route || "–"} · {e.v} {tx("· last")} {e.last}</small></div>{:else}<p class="note">{tx("No errors in the last days.")}</p>{/each}
     {:else if tab === "stats"}
-      {#if stats}<p class="note">{stats.users} accounts.</p><table class="tb"><tbody>{#each stats.events as e}<tr><td>{e.ev}</td><td class="num">{e.n}</td></tr>{/each}</tbody></table>{/if}
+      {#if stats}<p class="note">{stats.users} {tx("accounts.")}</p><table class="tb"><tbody>{#each stats.events as e}<tr><td>{e.ev}</td><td class="num">{e.n}</td></tr>{/each}</tbody></table>{/if}
     {:else}
       {#each comm as c (c.id)}<div class="card pad it"><div class="h"><a href="#community-{c.id}"><b>{c.name}</b></a><small>{c.author} · {c.status} · {c.reports} reports</small></div>
-        <div class="ac"><Button onclick={() => mod(c.id, "public")}>Show</Button><Button onclick={() => mod(c.id, "hidden")}>Hide</Button></div></div>
-      {:else}<p class="note">Nothing reported.</p>{/each}
+        <div class="ac"><Button onclick={() => mod(c.id, "public")}>{tx("Show")}</Button><Button onclick={() => mod(c.id, "hidden")}>{tx("Hide")}</Button></div></div>
+      {:else}<p class="note">{tx("Nothing reported.")}</p>{/each}
     {/if}
   {/if}
 </div>

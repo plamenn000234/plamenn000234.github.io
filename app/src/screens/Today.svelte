@@ -4,6 +4,7 @@
   const AWAY = _ad() >= 3;
 </script>
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   const BASE = import.meta.env.BASE_URL;
   import ToolTile from "../ui/ToolTile.svelte";
   import RecipeRow from "../ui/RecipeRow.svelte";
@@ -60,55 +61,55 @@
   <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
 
   {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
-  {#if news.show}<section class="card news" class:open={newsOpen} aria-label="What's new">
-    <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">New</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
+  {#if news.show}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
+    <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
-      <div class="nf"><button class="ok" onclick={() => news.done()}>Got it</button></div>{/if}
+      <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
   </section>{/if}
-  {#if keepShow}<section class="card pad ask" aria-label="Keep a copy of your work">
-    <p><b>Keep a copy of your work</b><small>Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.</small></p>
-    <div class="aa"><button class="ok" onclick={keepFile}>Save a backup</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>Sign in</a><button onclick={() => { kept(); keepShow = false; }}>Later</button></div>
+  {#if keepShow}<section class="card pad ask" aria-label={tx("Keep a copy of your work")}>
+    <p><b>{tx("Keep a copy of your work")}</b><small>{tx("Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.")}</small></p>
+    <div class="aa"><button class="ok" onclick={keepFile}>{tx("Save a backup")}</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>{tx("Sign in")}</a><button onclick={() => { kept(); keepShow = false; }}>{tx("Later")}</button></div>
   </section>{/if}
-  {#if !keepShow && day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Toquebook">
-    <p><b>Help make Toquebook better?</b><small>Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.</small></p>
-    <div class="aa"><button class="ok" onclick={() => answerStats(true)}>Yes, send</button><button onclick={() => answerStats(false)}>No, thanks</button></div>
+  {#if !keepShow && day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
+    <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
+    <div class="aa"><button class="ok" onclick={() => answerStats(true)}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
   </section>{/if}
-  <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label="Today's shift">
+  <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label={tx("Today's shift")}>
     <div class="ht"><p class="eyebrow">{o.lines.length ? "Today's shift · current order" : "Kitchen"}</p>
       <h2>{o.lines.length ? o.name || "Order" : "Start an order"}</h2>
       {#if o.lines.length}<p class="hs">{o.pax} guests{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
-      {:else}<p class="hs">Pick dishes, set guests, get the supplier list and prep list.</p>{/if}</div>
+      {:else}<p class="hs">{tx("Pick dishes, set guests, get the supplier list and prep list.")}</p>{/if}</div>
     {#if o.lines.length || timers.list.length || nDue || nLow}<div class="kpis">
-      {#if o.lines.length}<a class="kpi press" href="#kitchen"><b class="num">{o.lines.length}</b><small>dishes · {items} products</small></a>{/if}
+      {#if o.lines.length}<a class="kpi press" href="#kitchen"><b class="num">{o.lines.length}</b><small>{tx("dishes ·")} {items} products</small></a>{/if}
       {#if timers.list.length}<div class="kpi hot"><b class="num">{timers.list.length}</b><small>timer{timers.list.length > 1 ? "s" : ""} running</small></div>{/if}
-      {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>temperature check{nDue > 1 ? "s" : ""} due</small></a>{/if}
-      {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>running low</small></a>{/if}
+      {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>{tx("temperature check")}{nDue > 1 ? "s" : ""} due</small></a>{/if}
+      {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
     </div>{/if}
     <div class="hb"><a class="go press" href="#kitchen">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></a>
-      {#if o.lines.length}<a class="go2 press" href="#prep">Prep list</a>{/if}</div>
+      {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep list")}</a>{/if}</div>
   </section>
 
   <section class="sec">
-    <div class="sec-h"><h2>{toolFavs.v.length ? "Your tools" : "Tools"}</h2><a href="#tools">All tools</a></div>
+    <div class="sec-h"><h2>{toolFavs.v.length ? "Your tools" : "Tools"}</h2><a href="#tools">{tx("All tools")}</a></div>
     <div class="grid tools">{#each pinned as t (t!.id)}<ToolTile t={t!} compact />{/each}</div>
-    {#if !toolFavs.v.length}<p class="note hint">Pin the tools you use most: open a tool and tap “Pin to Today”.</p>{/if}
+    {#if !toolFavs.v.length}<p class="note hint">{tx("Pin the tools you use most: open a tool and tap “Pin to Today”.")}</p>{/if}
   </section>
 
-  {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>Continue</h2></div>
+  {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>{tx("Continue")}</h2></div>
     <div class="list group cont">
-      {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={last.ty[1]} size={44} /><span><b>{last.t}</b><small>Last opened · {D.folders[last.f][0]}</small></span><Icon name="fwd" size={16} /></a>{/if}
-      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>Learn</b><small>{lessonsDone} of 118 lessons done</small></span><Icon name="fwd" size={16} /></a>{/if}
+      {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={last.ty[1]} size={44} /><span><b>{last.t}</b><small>{tx("Last opened ·")} {D.folders[last.f][0]}</small></span><Icon name="fwd" size={16} /></a>{/if}
+      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>{tx("Learn")}</b><small>{lessonsDone} {tx("of 118 lessons done")}</small></span><Icon name="fwd" size={16} /></a>{/if}
     </div></section>{/if}
 
   {#if rec.length > 1}
-    <section class="sec"><div class="sec-h"><h2>Recently opened</h2><a href="#recipes">Recipes</a></div>
+    <section class="sec"><div class="sec-h"><h2>{tx("Recently opened")}</h2><a href="#recipes">{tx("Recipes")}</a></div>
       <div class="car">{#each rec as r (r!.id)}<a class="rc card press" href="#r-{r!.id}"><Dish kind={r!.ty[1]} size={88} /><b>{r!.t}</b><small>{D.folders[r!.f][0]}</small></a>{/each}</div></section>
   {/if}
 
   <section class="sec two">
-    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">Recipe of the day</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
-    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>20 modules, 118 lessons</b><small>Card of the day, tests and certificates</small></span></a>{/if}
-    {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">Favourites</small><b>{nFav} saved recipe{nFav === 1 ? "" : "s"}</b></span></a>{/if}
+    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
+    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{tx("20 modules, 118 lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
+    {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
 </div>
 <style>

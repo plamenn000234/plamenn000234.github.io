@@ -25,20 +25,22 @@ export function fileBase(s: unknown) {
 }
 const typeOf = (f: string) => /\.pdf$/i.test(f) ? "application/pdf" : /\.png$/i.test(f) ? "image/png" : /\.csv$/i.test(f) ? "text/csv" : /\.json$/i.test(f) ? "application/json" : "application/octet-stream";
 
+const kindOf = (f: string) => "file:" + ((/\.(\w+)$/.exec(f)?.[1] || "x").toLowerCase());
+
 export async function saveFile(filename: string, data: ArrayBuffer | string) {
   const A = window.ChefsheetApp;
   if (A?.saveFile) {
     try {
       const by = typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data);
       let bin = ""; for (let i = 0; i < by.length; i += 32768) bin += String.fromCharCode.apply(null, by.subarray(i, i + 32768) as any);
-      if (A.saveFile(filename, typeOf(filename), btoa(bin)) === "ok") { win(); return true; }
+      if (A.saveFile(filename, typeOf(filename), btoa(bin)) === "ok") { win(kindOf(filename)); return true; }
     } catch {}
     toast.show("Could not save the file. Use Copy."); return false;
   }
   try {
     const u = URL.createObjectURL(new Blob([data], { type: typeOf(filename) }));
     const a = document.createElement("a"); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 4000); toast.show("Saved " + filename); win(); return true;
+    setTimeout(() => URL.revokeObjectURL(u), 4000); toast.show("Saved " + filename); win(kindOf(filename)); return true;
   } catch { toast.show("Could not save the file. Use Copy."); return false; }
 }
 

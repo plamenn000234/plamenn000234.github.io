@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Prep list for the current order: semi-finished first, then each dish scaled, tick lines off as you go.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -18,18 +19,18 @@
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
 </script>
 <div class="page">
-  <a class="back" href="#kitchen"><Icon name="back" size={16} />Kitchen</a>
+  <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   {#if !o.lines.length}
-    <Empty art="orders" title="The order is empty">Add dishes to an order first.<div class="ea"><Button kind="pri" href="#recipes">Pick dishes</Button></div></Empty>
+    <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" href="#recipes">{tx("Pick dishes")}</Button></div></Empty>
   {:else}
-    <div class="sub-h"><div><p class="eyebrow">{o.name || "Order"} · {o.date || "no date"} · {o.pax} guests · reserve {o.reserve}%</p><h1>Prep list</h1></div>
-      <div class="acts"><Button icon="tool-label" onclick={() => makePdf("Labels_" + fileBase(o.name || "prep") + "_" + today() + ".pdf", labelsPdf)}>Labels</Button><Button kind="pri" icon="pdf" onclick={() => makePdf("Prep_List_" + base() + ".pdf", prepPdf)}>PDF</Button></div></div>
-    <p class="note">Tap a line to tick it off. Labels print on an A4 sheet of 14 (99 × 38 mm), with the use-by date from the storage note.</p>
+    <div class="sub-h"><div><p class="eyebrow">{o.name || "Order"} · {o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep list")}</h1></div>
+      <div class="acts"><Button icon="tool-label" onclick={() => makePdf("Labels_" + fileBase(o.name || "prep") + "_" + today() + ".pdf", labelsPdf)}>{tx("Labels")}</Button><Button kind="pri" icon="pdf" onclick={() => makePdf("Prep_List_" + base() + ".pdf", prepPdf)}>{tx("PDF")}</Button></div></div>
+    <p class="note">{tx("Tap a line to tick it off. Labels print on an A4 sheet of 14 (99 × 38 mm), with the use-by date from the storage note.")}</p>
     {#if !P}
       <div class="skel"></div>
     {:else}
       {#if need.length}
-        <section class="card pd semi"><h2>Semi-finished to make first</h2><small class="muted">For the dishes below. Open one to scale its batch.</small>
+        <section class="card pd semi"><h2>{tx("Semi-finished to make first")}</h2><small class="muted">{tx("For the dishes below. Open one to scale its batch.")}</small>
           <ul>{#each need as [id, g]}{@const s = byId.get(id)}{#if s}<li class:got={got.has("s" + id)}><button onclick={() => tick("s" + id)}><span><a href="#r-{id}" onclick={(e) => e.stopPropagation()}>{s.t}</a></span><b class="num">{fmtG(g)}</b></button></li>{/if}{/each}</ul></section>
       {/if}
       {#each P as { r, d, p }, di}
@@ -37,12 +38,12 @@
         <section class="card pd">
           <h2><a href="#r-{r.id}">{r.t}</a></h2>
           <small class="muted">{(Math.round(p * 10) / 10).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""} · {D.folders[r.f][0]}</small>
-          {#if !d || !d.c.length}<p class="note">No recipe card yet.</p>
+          {#if !d || !d.c.length}<p class="note">{tx("No recipe card yet.")}</p>
           {:else}{#each d.c as c, ci}
             {@const yl = c[2].find((x) => isY(x[0]))}
             <h3>{c[0] || "Ingredients"}</h3>
             <ul>{#each c[2].filter((x) => !isY(x[0])) as x, i}{@const k = di + "." + ci + "." + i}<li class:got={got.has(k)}><button onclick={() => tick(k)}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}</b></button></li>{/each}</ul>
-            {#if yl && typeof yl[1] === "number"}<p class="yl">Yield ≈ {fmtG(yl[1] * f)}</p>{/if}
+            {#if yl && typeof yl[1] === "number"}<p class="yl">{tx("Yield ≈")} {fmtG(yl[1] * f)}</p>{/if}
           {/each}{/if}
           {#if d?.st}<p class="note st">{d.st}</p>{/if}
         </section>

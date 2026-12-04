@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import { untrack } from "svelte";
   import { act } from "../core/game.svelte";
   import Icon from "../ui/Icon.svelte";
@@ -26,13 +27,13 @@
     v.done[lid] = Date.now(); act();
     if (v.tasks["l:" + lid]) { toast.show("Done. Now tell " + v.tasks["l:" + lid].by); return; }
     const nx = e.m.L[e.li + 1];
-    if (nx) { toast.show("Clean station. Lesson done"); router.go("#l-" + nx.id); } else toast.show("Mise en place done. Take the test");
+    if (nx) { toast.show(tx("Clean station. Lesson done")); router.go("#l-" + nx.id); } else toast.show(tx("Mise en place done. Take the test"));
   }
 </script>
 <LearnLoad>
   {@const e = LD.byL.get(id)}
   <div class="page">
-    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />Learn</a><Empty title="This lesson is not on the menu"><a href="#learn">Back to Learn</a></Empty>
+    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty title={tx("This lesson is not on the menu")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const m = e.m}{@const l = e.l}{@const nx = m.L[e.li + 1]}{@const pv = m.L[e.li - 1]}{@const dn = !!LP.v.done[l.id]}{@const lr = lessonRecipes(l)}{@const tool = l.tool ? TOOLS.find((t) => t.id === l.tool) : null}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
@@ -41,25 +42,25 @@
         <Assign k={"l:" + l.id} mode="banner" />
         <div class="key"><Icon name="today" size={22} /><p>{l.k}</p></div>
         {#if ART[l.id]}<div class="art">{@html ART[l.id]()}</div>{/if}
-        {#if l.p?.length}<h2>Key points</h2><ul class="pts">{#each l.p as p}<li><Timed text={p} label={l.t} /></li>{/each}</ul>{/if}
+        {#if l.p?.length}<h2>{tx("Key points")}</h2><ul class="pts">{#each l.p as p}<li><Timed text={p} label={l.t} /></li>{/each}</ul>{/if}
         {#each l.tb || [] as tb}
           <div class="tw"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{c}</td>{/each}</tr>{/each}</tbody></table></div>
         {/each}
-        {#if l.x?.length}<div class="mist"><h3>Common mistakes</h3><ul>{#each l.x as x}<li>{x}</li>{/each}</ul></div>{/if}
+        {#if l.x?.length}<div class="mist"><h3>{tx("Common mistakes")}</h3><ul>{#each l.x as x}<li>{x}</li>{/each}</ul></div>{/if}
         <div class="la">
-          {#if tool}<a class="tool card press" href="#tool-{tool.id}"><span class="ti"><Icon name={tool.icon} size={22} /></span><span><b>Try it: {tool.name}</b><small>Interactive tool</small></span><Icon name="fwd" size={16} /></a>{/if}
+          {#if tool}<a class="tool card press" href="#tool-{tool.id}"><span class="ti"><Icon name={tool.icon} size={22} /></span><span><b>{tx("Try it:")} {tx(tool.name)}</b><small>{tx("Interactive tool")}</small></span><Icon name="fwd" size={16} /></a>{/if}
           <Assign k={"l:" + l.id} />
         </div>
         {#if lr.top.length}
-          <h2>Recipes to practise</h2>
+          <h2>{tx("Recipes to practise")}</h2>
           <div class="group">{#each lr.top as r (r.id)}<RecipeRow {r} />{/each}</div>
-          {#if lr.n > lr.top.length}<p class="note" style="margin-top:8px">{lr.n} recipes match “{lr.q}”. Search for it in Recipes.</p>{/if}
+          {#if lr.n > lr.top.length}<p class="note" style="margin-top:8px">{lr.n} {tx("recipes match “")}{lr.q}{tx("”. Search for it in Recipes.")}</p>{/if}
         {/if}
       </article>
       <div class="foot">
-        {#if pv}<Button href="#l-{pv.id}" icon="back">Previous</Button>{:else}<span></span>{/if}
+        {#if pv}<Button href="#l-{pv.id}" icon="back">{tx("Previous")}</Button>{:else}<span></span>{/if}
         <Button kind={dn ? "line" : "pri"} icon={dn ? "check" : undefined} pressed={dn} onclick={() => mark(l.id)}>{dn ? "Done" : "Mark as done"}</Button>
-        {#if nx}<Button href="#l-{nx.id}">Next</Button>{:else}<Button href="#quiz-{m.id}" icon="learn-quiz">Test</Button>{/if}
+        {#if nx}<Button href="#l-{nx.id}">{tx("Next")}</Button>{:else}<Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Test")}</Button>{/if}
       </div>
     {/if}
   </div>

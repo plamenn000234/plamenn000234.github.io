@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "./core/i18n.svelte";
   import TopBar from "./ui/TopBar.svelte";
   import TimerBar from "./ui/TimerBar.svelte";
   import TabBar from "./ui/TabBar.svelte";
@@ -62,9 +63,9 @@
 {#if rt.view !== "guest"}<TopBar onsearch={() => (searching = true)} />{/if}
 <main style="view-transition-name: main">
   {#if err}
-    <div class="page boot"><h2>Could not load the recipe library</h2><p class="note">Check your connection and reload. ({err})</p></div>
+    <div class="page boot"><h2>{tx("Could not load the recipe library")}</h2><p class="note">{tx("Check your connection and reload. (")}{err})</p></div>
   {:else if !ready && !early}
-    <div class="page boot sk" aria-busy="true" aria-label="Loading the recipe library"><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><span>Lighting the burner…</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
+    <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
   {:else if rt.view === "today"}<Today />
   {:else if rt.view === "tools"}<Tools />
@@ -97,7 +98,7 @@
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}
 </main>
-{#if cloud.fresh}<div class="fresh" role="status"><span>Changes from your other device are in.</span><button onclick={() => location.reload()}>Show them</button></div>{/if}
+{#if cloud.fresh}<div class="fresh" role="status"><span>{tx("Changes from your other device are in.")}</span><button onclick={() => location.reload()}>{tx("Show them")}</button></div>{/if}
 {#if rt.view !== "guest"}<TabBar place="bottom" />{/if}
 <TimerBar />
 <Toast />

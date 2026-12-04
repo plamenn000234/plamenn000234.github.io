@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import { rowsOf } from "../core/learn";
   import { num, f0, f1 } from "../core/util";
   import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte"; import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Timed from "../ui/Timed.svelte";
@@ -22,12 +23,12 @@
 <Seg options={["Dry salting", "By dish", "Brine"]} bind:value={s.m} />
 <Select label={s.m === 2 ? "Product (salt in water)" : "Product"} options={L.map((x) => x[0])} bind:value={s.i} />
 {#if s.m === 2}
-  <div class="g2"><Field label="Product to brine" unit="g" placeholder="e.g. 5000" bind:value={s.pw} /><Field label="Salt %" bind:value={s.p} /></div>
-  <div class="tf"><span>Brine to cover it</span><Seg options={["In a bag · 1 : 1", "In a container · 1.5 : 1"]} bind:value={s.cv} /></div>
+  <div class="g2"><Field label={tx("Product to brine")} unit="g" placeholder={tx("e.g. 5000")} bind:value={s.pw} /><Field label={tx("Salt %")} bind:value={s.p} /></div>
+  <div class="tf"><span>{tx("Brine to cover it")}</span><Seg options={["In a bag · 1 : 1", "In a container · 1.5 : 1"]} bind:value={s.cv} /></div>
   <Outs items={[["Water", f0(water), " g"], ["Fine salt", f1((water * (+s.p || 0)) / 100), " g"]]} />
 {:else}
-  <div class="g2"><Field label="Weight" unit="g" bind:value={s.w} /><Field label="Salt %" bind:value={s.p} /></div>
+  <div class="g2"><Field label={tx("Weight")} unit="g" bind:value={s.w} /><Field label={tx("Salt %")} bind:value={s.p} /></div>
   <Outs items={[["Fine salt", f1(((+s.w || 0) * (+s.p || 0)) / 100), " g"]]} />
 {/if}
-{#if it[2]}<p class="note">Time: <Timed text={it[2]} label={it[0]} /></p>{/if}
+{#if it[2]}<p class="note">{tx("Time:")} <Timed text={it[2]} label={it[0]} /></p>{/if}
 <p class="note">{s.m === 2 ? "Brine % is salt in water. Keep it at 0–4 °C. Rinse and pat dry after brining." : s.m === 1 ? "Weigh the finished batch (or raw meat), then season to the %." : "Spread evenly, refrigerate uncovered on a rack."}</p>

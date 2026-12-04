@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Production: the current order, its order list by section or by supplier, files to print, saved orders and menus.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -44,36 +45,36 @@
     if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3000); return; }
     arm = ""; deleteSaved(id, menu); rev++; toast.show(menu ? "Menu deleted" : "Order deleted");
   }
-  function newOrder() { ord.set(blankOrder()); ticked = new Set(); toast.show("New order"); }
+  function newOrder() { ord.set(blankOrder()); ticked = new Set(); toast.show(tx("New order")); }
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">Production</p><h1>Kitchen</h1></div>
-  {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>Food safety logs</b><small>{nDue ? nDue + " unit" + (nDue > 1 ? "s" : "") + " not checked today" : "Temperatures checked today"}</small></span><Icon name="fwd" size={16} /></a>{/if}
-  {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>Stock and write-offs</b><small>{nLow ? nLow + " product" + (nLow > 1 ? "s" : "") + " running low" : Object.keys(S.v.have).length + " products on hand"}</small></span><Icon name="fwd" size={16} /></a>{/if}
-  {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#board-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>Prep board · {kk.name}</b><small>Live tasks for your team</small></span><Icon name="fwd" size={16} /></a>{/each}
-  <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>Current order</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>Saved orders and menus</a></div>
+  <div class="head"><p class="eyebrow">{tx("Production")}</p><h1>{tx("Kitchen")}</h1></div>
+  {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? nDue + " unit" + (nDue > 1 ? "s" : "") + " not checked today" : "Temperatures checked today"}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? nLow + " product" + (nLow > 1 ? "s" : "") + " running low" : Object.keys(S.v.have).length + " products on hand"}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#board-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep board ·")} {kk.name}</b><small>{tx("Live tasks for your team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
+  <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>{tx("Current order")}</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>{tx("Saved orders and menus")}</a></div>
 
   {#if tab === 0}
     {#if !o.lines.length}
-      <Empty art="orders" title="The order is empty">Open a recipe and tap “Add to order”, or start from a saved menu.<div class="ea"><Button kind="pri" href="#recipes" icon="tab-recipes">Pick dishes</Button><Button href="#kitchen-saved">Saved menus</Button></div></Empty>
+      <Empty art="orders" title={tx("The order is empty")}>{tx("Open a recipe and tap “Add to order”, or start from a saved menu.")}<div class="ea"><Button kind="pri" href="#recipes" icon="tab-recipes">{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
     {:else}
       <div class="kcols"><div class="kl">
       <section class="card pad ev">
-        <label class="tf"><span>Event or menu</span><input bind:value={o.name} oninput={upd} placeholder="e.g. Saturday buffet" /></label>
-        <label class="tf"><span>Date</span><input type="date" bind:value={o.date} oninput={upd} /></label>
-        <Field label="Guests" bind:value={o.pax} /><Field label="Reserve %" bind:value={o.reserve} />
+        <label class="tf"><span>{tx("Event or menu")}</span><input bind:value={o.name} oninput={upd} placeholder={tx("e.g. Saturday buffet")} /></label>
+        <label class="tf"><span>{tx("Date")}</span><input type="date" bind:value={o.date} oninput={upd} /></label>
+        <Field label={tx("Guests")} bind:value={o.pax} /><Field label={tx("Reserve %")} bind:value={o.reserve} />
       </section>
-      <section class="sec"><div class="sec-h"><h2>Dishes</h2><small class="muted">{o.lines.length}</small></div>
+      <section class="sec"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small></div>
         <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}
           <div class="ln card">
             <div class="lt"><Dish kind={r.ty[1]} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{(Math.round(portions(l) * 10) / 10).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
               <button class="x" aria-label="Remove {r.t}" onclick={() => remove(l.id)}><Icon name="close" size={16} /></button></div>
             <Seg options={["Buffet", "Plated"]} value={l.mode === "buffet" ? 0 : 1} onchange={(i) => { l.mode = i ? "plated" : "buffet"; upd(); }} />
             <div class="g3">
-              <label class="tf"><span>Guests</span><input type="number" inputmode="numeric" min="0" value={l.pax ?? ""} placeholder={String(o.pax)} oninput={(e) => { const v = (e.target as HTMLInputElement).value; l.pax = v === "" ? null : Number(v); upd(); }} /></label>
+              <label class="tf"><span>{tx("Guests")}</span><input type="number" inputmode="numeric" min="0" value={l.pax ?? ""} placeholder={String(o.pax)} oninput={(e) => { const v = (e.target as HTMLInputElement).value; l.pax = v === "" ? null : Number(v); upd(); }} /></label>
               {#if l.mode === "buffet"}
-                <label class="tf"><span>g per guest</span><input type="number" inputmode="decimal" min="0" value={l.gpg ?? ""} placeholder={r.pg ? String(r.pg) : ""} oninput={(e) => { const v = (e.target as HTMLInputElement).value; l.gpg = v === "" ? null : Number(v); upd(); }} /></label>
-                <label class="tf"><span>K popularity</span><select value={String(l.k)} onchange={(e) => { l.k = Number((e.target as HTMLSelectElement).value); upd(); }}>{#each KS as k}<option value={k}>{k}</option>{/each}</select></label>
+                <label class="tf"><span>{tx("g per guest")}</span><input type="number" inputmode="decimal" min="0" value={l.gpg ?? ""} placeholder={r.pg ? String(r.pg) : ""} oninput={(e) => { const v = (e.target as HTMLInputElement).value; l.gpg = v === "" ? null : Number(v); upd(); }} /></label>
+                <label class="tf"><span>{tx("K popularity")}</span><select value={String(l.k)} onchange={(e) => { l.k = Number((e.target as HTMLSelectElement).value); upd(); }}>{#each KS as k}<option value={k}>{k}</option>{/each}</select></label>
               {/if}
             </div>
           </div>
@@ -82,62 +83,62 @@
 
       </div>
       <section class="sec ticket paper">
-        <div class="th"><div><p class="eyebrow">Order list</p><h2>{o.name || "Order"}</h2><p class="note">{o.date || "no date"} · {o.pax} guests · reserve {o.reserve}% · {c.count} products</p></div>
-          <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>Copy</Button><Button small icon="share" onclick={() => shareText("Order list", orderText(c))}>Share</Button></div></div>
+        <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{o.name || "Order"}</h2><p class="note">{o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} products</p></div>
+          <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Order list", orderText(c))}>{tx("Share")}</Button></div></div>
         {#if c.count}<div class="segw"><Seg options={["By section", "By supplier"]} value={by} onchange={(i) => (by = i)} /></div>{/if}
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
             <h3>{D.sections[i]}</h3>
-            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if sb?.tracked}<small class="sb">On hand {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQ(it.q)} <i>{it.unit}</i></b></button></li>{/each}</ul>
+            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQ(it.q)} <i>{it.unit}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
           {#each groups as g}
             <div class="sg"><h3>{g.s ? g.s.name : "No supplier"} · {g.items.length}</h3>
-              {#if g.s}<span class="sga"><a class="mini" href="https://wa.me/{supPhone(g.s.phone)}?text={encodeURIComponent(supText(g))}" target="_blank" rel="noopener">WhatsApp</a><a class="mini" href="viber://forward?text={encodeURIComponent(supText(g))}">Viber</a><button class="mini" aria-label="Share the order for {g.s.name}" onclick={() => shareText("Order for " + g.s!.name, supText(g))}><Icon name="share" size={15} /></button></span>{/if}</div>
-            <ul>{#each g.items as it}<li class="si"><span>{it.name}{#if sup.v.list.length}<select aria-label="Supplier for {it.name}" value={sup.v.map[it.name] || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">Supplier…</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQ(it.q)} <i>{it.unit}</i></b></li>{/each}</ul>
+              {#if g.s}<span class="sga"><a class="mini" href="https://wa.me/{supPhone(g.s.phone)}?text={encodeURIComponent(supText(g))}" target="_blank" rel="noopener">{tx("WhatsApp")}</a><a class="mini" href="viber://forward?text={encodeURIComponent(supText(g))}">{tx("Viber")}</a><button class="mini" aria-label="Share the order for {g.s.name}" onclick={() => shareText("Order for " + g.s!.name, supText(g))}><Icon name="share" size={15} /></button></span>{/if}</div>
+            <ul>{#each g.items as it}<li class="si"><span>{it.name}{#if sup.v.list.length}<select aria-label="Supplier for {it.name}" value={sup.v.map[it.name] || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">{tx("Supplier…")}</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQ(it.q)} <i>{it.unit}</i></b></li>{/each}</ul>
           {/each}
-          {#if sup.v.list.length}<p class="note"><a href="#suppliers">Manage suppliers</a></p>
-          {:else}<div class="nosup"><b>No suppliers yet</b><p class="note">Add your suppliers, then pick one for each product. The app remembers it for every next order.</p><Button small href="#suppliers" icon="plus">Add suppliers</Button></div>{/if}
+          {#if sup.v.list.length}<p class="note"><a href="#suppliers">{tx("Manage suppliers")}</a></p>
+          {:else}<div class="nosup"><b>{tx("No suppliers yet")}</b><p class="note">{tx("Add your suppliers, then pick one for each product. The app remembers it for every next order.")}</p><Button small href="#suppliers" icon="plus">{tx("Add suppliers")}</Button></div>{/if}
         {/if}
-        {#if c.algs.length}<p class="note al">Allergens: {c.algs.map((a) => ALG[a]).join(", ")}</p>{/if}
-        {#if c.miss.length}<p class="note">Not counted (no product data yet): {c.miss.join(", ")}</p>{/if}
-        {#if c.count}<p class="cost">{#if c.cost.n}Food cost <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} per guest` : ""}{c.cost.n < c.count ? ` · prices for ${c.cost.n} of ${c.count} products` : ""}{:else}No prices yet.{/if} <a href="#prices">{c.cost.n ? "Edit prices" : "Add prices"}</a></p>{/if}
+        {#if c.algs.length}<p class="note al">{tx("Allergens:")} {c.algs.map((a) => ALG[a]).join(", ")}</p>{/if}
+        {#if c.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {c.miss.join(", ")}</p>{/if}
+        {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} per guest` : ""}{c.cost.n < c.count ? ` · prices for ${c.cost.n} of ${c.count} products` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{c.cost.n ? "Edit prices" : "Add prices"}</a></p>{/if}
       </section>
       </div>
 
       <div class="acts">
         <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device"); } }}>{o.sid ? "Update saved order" : "Save order"}</Button>
-        <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>PDF</Button>
-        <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>CSV</Button>
-        <Button icon="tool-prep" href="#prep">Prep list</Button>
-        <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>Allergen matrix</Button>
-        <Button icon="cook" onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>Service cards</Button>
-        <Button icon="book" onclick={() => { const m = saveMenu(); if (m) { rev++; toast.show((m.updated ? "Menu updated: " : "Menu saved: ") + m.name); } }}>Save as menu</Button>
-        <Button icon="plus" onclick={newOrder}>New order</Button>
+        <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{tx("PDF")}</Button>
+        <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{tx("CSV")}</Button>
+        <Button icon="tool-prep" href="#prep">{tx("Prep list")}</Button>
+        <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>{tx("Allergen matrix")}</Button>
+        <Button icon="cook" onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>{tx("Service cards")}</Button>
+        <Button icon="book" onclick={() => { const m = saveMenu(); if (m) { rev++; toast.show((m.updated ? "Menu updated: " : "Menu saved: ") + m.name); } }}>{tx("Save as menu")}</Button>
+        <Button icon="plus" onclick={newOrder}>{tx("New order")}</Button>
       </div>
       {#if showMx}
         <section class="card pad mx">
-          <div class="th"><div><p class="eyebrow">The 14 allergens, EU 1169/2011</p><h2>Allergen matrix</h2></div><Button small icon="pdf" onclick={() => makePdf("Allergen_Matrix_" + base() + ".pdf", mxPdf)}>PDF</Button></div>
-          <div class="mxw"><table><thead><tr><th>Dish</th>{#each AK as k}<th title={ALG[k]}>{k}</th>{/each}</tr></thead>
+          <div class="th"><div><p class="eyebrow">{tx("The 14 allergens, EU 1169/2011")}</p><h2>{tx("Allergen matrix")}</h2></div><Button small icon="pdf" onclick={() => makePdf("Allergen_Matrix_" + base() + ".pdf", mxPdf)}>{tx("PDF")}</Button></div>
+          <div class="mxw"><table><thead><tr><th>{tx("Dish")}</th>{#each AK as k}<th title={ALG[k]}>{k}</th>{/each}</tr></thead>
             <tbody>{#each dishes as r}<tr><td>{r.t}</td>{#each AK as k}<td class:y={r.algs.includes(k)} title={ALG[k]}>{r.algs.includes(k) ? "●" : ""}</td>{/each}</tr>{/each}</tbody></table></div>
-          <p class="note">{AK.map((k) => k + " " + ALG[k]).join(" · ")}. From the listed ingredients: check product labels.</p>
-          <div class="qa"><Button small icon="share" pressed={showQr} onclick={() => (showQr = !showQr)}>QR for guests</Button></div>
+          <p class="note">{AK.map((k) => k + " " + ALG[k]).join(" · ")}{tx(". From the listed ingredients: check product labels.")}</p>
+          <div class="qa"><Button small icon="share" pressed={showQr} onclick={() => (showQr = !showQr)}>{tx("QR for guests")}</Button></div>
           {#if showQr}<div class="qr">
             <div class="qimg">{@html qrSvg(gLink, 180)}</div>
-            <div class="qt"><b>Guests scan it and see the allergens of each dish</b><p class="note">No app or internet account needed. Print table cards, or share the link. If you change the dishes, print new cards.</p>
-              <div class="acts"><Button small kind="pri" icon="pdf" onclick={() => makePdf("Allergen_QR_" + base() + ".pdf", () => guestPdf(o.name || "", gLink))}>Table cards PDF</Button><Button small icon="copy" onclick={() => copyText(gLink, "Link copied")}>Copy link</Button><Button small href={gLink}>Preview</Button></div></div>
+            <div class="qt"><b>{tx("Guests scan it and see the allergens of each dish")}</b><p class="note">{tx("No app or internet account needed. Print table cards, or share the link. If you change the dishes, print new cards.")}</p>
+              <div class="acts"><Button small kind="pri" icon="pdf" onclick={() => makePdf("Allergen_QR_" + base() + ".pdf", () => guestPdf(o.name || "", gLink))}>{tx("Table cards PDF")}</Button><Button small icon="copy" onclick={() => copyText(gLink, "Link copied")}>{tx("Copy link")}</Button><Button small href={gLink}>{tx("Preview")}</Button></div></div>
           </div>{/if}
         </section>
       {/if}
-      <p class="note">Gross (as-bought) quantities from the recipe net weights with standard trim losses. Deduct your stock on hand. Deep-frying oil is not included. Suppliers: <a href="#suppliers">{sup.v.list.length ? sup.v.list.length + " saved" : "add yours"}</a>.</p>
+      <p class="note">{tx("Gross (as-bought) quantities from the recipe net weights with standard trim losses. Deduct your stock on hand. Deep-frying oil is not included. Suppliers:")} <a href="#suppliers">{sup.v.list.length ? sup.v.list.length + " saved" : "add yours"}</a>.</p>
     {/if}
   {:else}
-    <section class="sec"><div class="sec-h"><h2>Saved orders</h2><small class="muted">{saved.length}</small></div>
-      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show("Opened: " + s.name); }}><b>{s.name}</b><small>{s.date || "no date"} · {s.pax} guests · {s.lines.length} dishes</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label="Delete {s.name}" onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}Delete?{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
-      {:else}<p class="note">Save an order to keep it here.</p>{/if}</section>
-    <section class="sec"><div class="sec-h"><h2>Menus</h2><small class="muted">{menus.length}</small></div>
-      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show("New order from menu: " + s.name); }}><b>{s.name}</b><small>{s.lines.length} dishes · {s.pax} guests · reserve {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label="Delete menu {s.name}" onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}Delete?{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
-      {:else}<Empty art="menu" title="No menus yet">A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.</Empty>{/if}</section>
+    <section class="sec"><div class="sec-h"><h2>{tx("Saved orders")}</h2><small class="muted">{saved.length}</small></div>
+      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show("Opened: " + s.name); }}><b>{s.name}</b><small>{s.date || "no date"} · {s.pax} {tx("guests ·")} {s.lines.length} dishes</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label="Delete {s.name}" onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {:else}<p class="note">{tx("Save an order to keep it here.")}</p>{/if}</section>
+    <section class="sec"><div class="sec-h"><h2>{tx("Menus")}</h2><small class="muted">{menus.length}</small></div>
+      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show("New order from menu: " + s.name); }}><b>{s.name}</b><small>{s.lines.length} {tx("dishes ·")} {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label="Delete menu {s.name}" onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {:else}<Empty art="menu" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
   {/if}
 </div>
 <style>

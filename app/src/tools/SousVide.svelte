@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Sous-vide guide row + the time the core needs to reach the bath, by thickness and shape,
   // plus the pasteurisation hold for poultry and pork. Tables: D. Baldwin, as published by the
   // NSW Food Authority, "Sous vide food safety precautions for restaurants" (2022), tables 3, 5, 6.
@@ -39,21 +40,21 @@
   const guideMax = $derived.by(() => { const v = String(r[2]).match(/[\d.]+/g)?.map(Number) || []; const m = Math.max(...v); return /h/.test(r[2]) ? m * 60 : m; });
   const maxMm = $derived(s.sh ? 95 : 65);
 </script>
-<Select label="Product" options={rw.map((x) => x[0])} bind:value={s.i} />
+<Select label={tx("Product")} options={rw.map((x) => x[0])} bind:value={s.i} />
 <Outs items={[["Bath", r[1]], ["Time", r[2]], ["Result", r[4]]]} />
-<p class="note">Start a timer: <Timed text={r[2]} label={r[0]} /></p>
+<p class="note">{tx("Start a timer:")} <Timed text={r[2]} label={r[0]} /></p>
 {#if !veg}
-  <h3>Time by thickness</h3>
-  <div class="g2"><Field label="Thickness" unit="mm" bind:value={s.mm} /><Seg options={["Slab", "Cylinder"]} bind:value={s.sh} /></div>
+  <h3>{tx("Time by thickness")}</h3>
+  <div class="g2"><Field label={tx("Thickness")} unit="mm" bind:value={s.mm} /><Seg options={["Slab", "Cylinder"]} bind:value={s.sh} /></div>
   <Seg options={["From the fridge", "Frozen"]} bind:value={s.fz} />
   {#if isFinite(mins)}
     <Outs items={needHold ? [["Core reaches bath", hm(mins)], ["Hold at " + bath + " °C", hm(hold)], ["Minimum in bath", hm(total)]] : [["Minimum in bath", hm(total)]]} />
-    <p class="note">Start a timer for the minimum: <Timed text={total + " min"} label={r[0]} />{#if total > guideMax}{" "}The piece is thicker than the guide row: go by this time, not {r[2]}.{/if}</p>
-  {:else}<p class="note">Over {maxMm} mm is past the table{s.sh ? "" : " for a slab"}. Cut the piece thinner or check the core with a probe.</p>{/if}
-  <p class="note">Thickness is the thinnest side of the piece. Slab: steak, breast, fillet. Cylinder: loin, tenderloin, rolled roast.
-    {#if needHold}The hold makes {r[0].toLowerCase()} safe at {bath} °C (Listeria, 6-log), counted from when the core reaches the bath.{:else if fish}Fish at this bath is not pasteurised: serve it right away, and freeze it first (−20 °C, 24 h) against parasites.{/if}
-    Times: D. Baldwin, via NSW Food Authority (2022).</p>
+    <p class="note">{tx("Start a timer for the minimum:")} <Timed text={total + " min"} label={r[0]} />{#if total > guideMax}{" "}{tx("The piece is thicker than the guide row: go by this time, not")} {r[2]}.{/if}</p>
+  {:else}<p class="note">{tx("Over")} {maxMm} {tx("mm is past the table")}{s.sh ? "" : " for a slab"}{tx(". Cut the piece thinner or check the core with a probe.")}</p>{/if}
+  <p class="note">{tx("Thickness is the thinnest side of the piece. Slab: steak, breast, fillet. Cylinder: loin, tenderloin, rolled roast.")}
+    {#if needHold}{tx("The hold makes")} {r[0].toLowerCase()} {tx("safe at")} {bath} {tx("°C (Listeria, 6-log), counted from when the core reaches the bath.")}{:else if fish}{tx("Fish at this bath is not pasteurised: serve it right away, and freeze it first (−20 °C, 24 h) against parasites.")}{/if}
+    {tx("Times: D. Baldwin, via NSW Food Authority (2022).")}</p>
 {/if}
-{#if !veg}<div class="g2"><Field label="Raw weight" unit="g" bind:value={s.w} /><Outs items={[["Salt " + r[3], f1(((+s.w || 0) * num(r[3])) / 100), " g"]]} /></div>
-{:else}<p class="note">No salt in the bag for {r[0].toLowerCase()}: season after cooking.</p>{/if}
-<p class="note">Chill the bag in iced water if not served at once.</p>
+{#if !veg}<div class="g2"><Field label={tx("Raw weight")} unit="g" bind:value={s.w} /><Outs items={[["Salt " + r[3], f1(((+s.w || 0) * num(r[3])) / 100), " g"]]} /></div>
+{:else}<p class="note">{tx("No salt in the bag for")} {r[0].toLowerCase()}{tx(": season after cooking.")}</p>{/if}
+<p class="note">{tx("Chill the bag in iced water if not served at once.")}</p>

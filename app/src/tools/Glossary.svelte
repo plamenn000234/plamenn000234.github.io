@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import { LD } from "../core/learn";
   import { fold } from "../core/util";
   import Seg from "../ui/Seg.svelte";
@@ -10,12 +11,12 @@
   const col = $derived(LANGS[s.lang] ?? LANGS[0]);
   const hits = $derived.by(() => { const q = fold(s.q); return LD.gloss.flatMap(([, rows], si) => (s.sec === 0 || s.sec - 1 === si ? rows.filter((r) => !q || r.some((c) => fold(c).includes(q))) : [])); });
 </script>
-<label class="sfld"><span>Search in any language</span><input type="search" bind:value={s.q} placeholder="e.g. blanch, бланширане, blanquear, blanchieren" autocomplete="off" /></label>
+<label class="sfld"><span>{tx("Search in any language")}</span><input type="search" bind:value={s.q} placeholder={tx("e.g. blanch, бланширане, blanquear, blanchieren")} autocomplete="off" /></label>
 <Seg options={LANGS.map((l) => l[0])} bind:value={s.lang} />
 <Seg options={secs} bind:value={s.sec} />
-<div class="tw"><table><thead><tr><th>English</th><th>{col[0]}</th></tr></thead>
-  <tbody>{#each hits.slice(0, 400) as r}<tr><td>{r[0]}</td><td>{r[col[1]] ?? ""}</td></tr>{:else}<tr><td colspan="2">No terms match.</td></tr>{/each}</tbody></table></div>
-<p class="note">{LD.gloss.reduce((n, g) => n + g[1].length, 0)} terms in English, Bulgarian, Russian, Spanish and German.</p>
+<div class="tw"><table><thead><tr><th>{tx("English")}</th><th>{col[0]}</th></tr></thead>
+  <tbody>{#each hits.slice(0, 400) as r}<tr><td>{r[0]}</td><td>{r[col[1]] ?? ""}</td></tr>{:else}<tr><td colspan="2">{tx("No terms match.")}</td></tr>{/each}</tbody></table></div>
+<p class="note">{LD.gloss.reduce((n, g) => n + g[1].length, 0)} {tx("terms in English, Bulgarian, Russian, Spanish and German.")}</p>
 <style>
   .sfld { display: grid; gap: 5px; } .sfld span { font-size: 12px; color: var(--muted); }
   input { border: 0; border-bottom: 1px solid var(--muted); background: transparent; padding: 8px 0; font-size: 16px; outline: none; } input:focus { border-color: var(--accent); }

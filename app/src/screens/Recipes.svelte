@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import RecipeRow from "../ui/RecipeRow.svelte";
   import Seg from "../ui/Seg.svelte";
   import Icon from "../ui/Icon.svelte";
@@ -55,80 +56,80 @@
 </script>
 <div class="page">
   <div class="head">
-    {#if coll >= 0}<a class="back" href="#recipes"><Icon name="back" size={16} />All recipes</a><h1>{D.folders[coll][0]}</h1>
-    {:else if course >= 0}<a class="back" href="#recipes"><Icon name="back" size={16} />All recipes</a><h1>{COURSES[course][0]}</h1>
-    {:else if onlyFav}<a class="back" href="#recipes"><Icon name="back" size={16} />All recipes</a><h1>Favourites</h1>
-    {:else if haveMode}<a class="back" href="#recipes"><Icon name="back" size={16} />All recipes</a><h1>What can I cook?</h1>
-    {:else}<p class="eyebrow">Library</p><h1>Recipes</h1>{/if}
+    {#if coll >= 0}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{D.folders[coll][0]}</h1>
+    {:else if course >= 0}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{COURSES[course][0]}</h1>
+    {:else if onlyFav}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("Favourites")}</h1>
+    {:else if haveMode}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("What can I cook?")}</h1>
+    {:else}<p class="eyebrow">{tx("Library")}</p><h1>{tx("Recipes")}</h1>{/if}
   </div>
   {#if haveMode}
-    <p class="note">Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.</p>
-    <div class="sbar"><div class="pk"><label class="sq"><Icon name="plus" size={18} /><input id="pq" type="search" bind:value={pq} placeholder="Add a product, e.g. chicken" autocomplete="off" aria-label="Add a product you have" onkeydown={(e) => { if (e.key === "Enter") { if (wordN > 1) pick(word); else if (sugg.length) pick(sugg[0]); } }} /></label>
-      {#if wordN > 1 || sugg.length}<ul class="sg" role="listbox">{#if wordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => pick(word)}>Any {word}<small>{wordN} products</small></button></li>{/if}{#each sugg as i}<li><button role="option" aria-selected="false" onclick={() => pick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div>
-      <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>Filters{nFilters ? " · " + nFilters : ""}</Button></div>
-    {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="Remove {pickName(i)}">{pickName(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>Clear</button></div>{/if}
+    <p class="note">{tx("Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.")}</p>
+    <div class="sbar"><div class="pk"><label class="sq"><Icon name="plus" size={18} /><input id="pq" type="search" bind:value={pq} placeholder={tx("Add a product, e.g. chicken")} autocomplete="off" aria-label={tx("Add a product you have")} onkeydown={(e) => { if (e.key === "Enter") { if (wordN > 1) pick(word); else if (sugg.length) pick(sugg[0]); } }} /></label>
+      {#if wordN > 1 || sugg.length}<ul class="sg" role="listbox">{#if wordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => pick(word)}>{tx("Any")} {word}<small>{wordN} products</small></button></li>{/if}{#each sugg as i}<li><button role="option" aria-selected="false" onclick={() => pick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div>
+      <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button></div>
+    {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="Remove {pickName(i)}">{pickName(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
   {:else}
   <div class="sbar">
-    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder="Dish, product or collection" autocomplete="off" aria-label="Search recipes" /></label>
-    <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>Filters{nFilters ? " · " + nFilters : ""}</Button>
+    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish, product or collection")} autocomplete="off" aria-label={tx("Search recipes")} /></label>
+    <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button>
   </div>
   <div class="chips">
     {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{s.name}</a>{/each}
-    <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />Favourites {favs.v.length || ""}</a>
-    <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>My recipes {folderCount[mineFolder()] || ""}</a>
-    <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />What can I cook?</a>
-    <a class="chip" href="#new"><Icon name="plus" size={14} />New recipe</a>
+    <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />{tx("Favourites")} {favs.v.length || ""}</a>
+    <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>{tx("My recipes")} {folderCount[mineFolder()] || ""}</a>
+    <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />{tx("What can I cook?")}</a>
+    <a class="chip" href="#new"><Icon name="plus" size={14} />{tx("New recipe")}</a>
   </div>
   {/if}
   {#if course >= 0}
-    <div class="tags" aria-label="Made of">
-      <button class="chip" class:on={main < 0} onclick={() => (main = -1)}>Any</button>
+    <div class="tags" aria-label={tx("Made of")}>
+      <button class="chip" class:on={main < 0} onclick={() => (main = -1)}>{tx("Any")}</button>
       {#each MAINS as m, i}{#if mainN[i]}<button class="chip" class:on={main === i} onclick={() => (main = main === i ? -1 : i)}>{m} <small>{mainN[i]}</small></button>{/if}{/each}
     </div>
-    <div class="tags" aria-label="Cuisine">
-      <button class="chip" class:on={cui < -1} onclick={() => (cui = -2)}>All cuisines</button>
+    <div class="tags" aria-label={tx("Cuisine")}>
+      <button class="chip" class:on={cui < -1} onclick={() => (cui = -2)}>{tx("All cuisines")}</button>
       {#each CUISINES as k, i}{#if cuiN[i]}<button class="chip" class:on={cui === i} onclick={() => (cui = cui === i ? -2 : i)}>{k} <small>{cuiN[i]}</small></button>{/if}{/each}
-      {#if cuiN[CUISINES.length]}<button class="chip" class:on={cui === -1} onclick={() => (cui = cui === -1 ? -2 : -1)}>International <small>{cuiN[CUISINES.length]}</small></button>{/if}
+      {#if cuiN[CUISINES.length]}<button class="chip" class:on={cui === -1} onclick={() => (cui = cui === -1 ? -2 : -1)}>{tx("International")} <small>{cuiN[CUISINES.length]}</small></button>{/if}
     </div>
   {/if}
   {#if coll === mineFolder()}
-    <div class="acts mine"><Button small icon="share" onclick={() => saveFile("Toquebook_My_Recipes_" + today() + ".json", mineBackup())}>Back up my recipes</Button>
-      <label class="btnf"><Icon name="plus" size={16} />Restore from a file<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
-    <p class="note">Your recipes live on this device. Back them up to a file to move them to a new phone.</p>
+    <div class="acts mine"><Button small icon="share" onclick={() => saveFile("Toquebook_My_Recipes_" + today() + ".json", mineBackup())}>{tx("Back up my recipes")}</Button>
+      <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
+    <p class="note">{tx("Your recipes live on this device. Back them up to a file to move them to a new phone.")}</p>
   {/if}
-  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label="Allow {pickName(i)} again">Without {pickName(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
+  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label="Allow {pickName(i)} again">{tx("Without")} {pickName(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
   {#if showF}
     <div class="filters card pad">
-      <div><p class="eyebrow">Diet</p><Seg options={["Any", "Vegetarian", "Vegan"]} bind:value={diet} /></div>
-      <div><p class="eyebrow">Free from</p><div class="algs">{#each Object.entries(ALG) as [a, n]}<button aria-pressed={free.has(+a)} onclick={() => toggleAlg(+a)}>{n}</button>{/each}</div></div>
-      <div><p class="eyebrow">Without</p>
-        <div class="pk"><label class="sq sm"><Icon name="minus" size={16} /><input type="search" bind:value={aq} placeholder="e.g. mushroom, pork, garlic" autocomplete="off" aria-label="Recipes without this product" onkeydown={(e) => { if (e.key === "Enter") { if (awordN > 1) avoidPick(aword); else if (asugg.length) avoidPick(asugg[0]); } }} /></label>
-          {#if awordN > 1 || asugg.length}<ul class="sg" role="listbox">{#if awordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => avoidPick(aword)}>Any {aword}<small>{awordN} products</small></button></li>{/if}{#each asugg as i}<li><button role="option" aria-selected="false" onclick={() => avoidPick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div></div>
-      <div class="fr"><label class="ck"><input type="checkbox" bind:checked={low} /> Up to 400 kcal</label><span><span class="eyebrow">Sort</span> <Seg options={["Best match", "A–Z", "Lightest"]} bind:value={sort} /></span></div>
+      <div><p class="eyebrow">{tx("Diet")}</p><Seg options={["Any", "Vegetarian", "Vegan"]} bind:value={diet} /></div>
+      <div><p class="eyebrow">{tx("Free from")}</p><div class="algs">{#each Object.entries(ALG) as [a, n]}<button aria-pressed={free.has(+a)} onclick={() => toggleAlg(+a)}>{n}</button>{/each}</div></div>
+      <div><p class="eyebrow">{tx("Without")}</p>
+        <div class="pk"><label class="sq sm"><Icon name="minus" size={16} /><input type="search" bind:value={aq} placeholder={tx("e.g. mushroom, pork, garlic")} autocomplete="off" aria-label={tx("Recipes without this product")} onkeydown={(e) => { if (e.key === "Enter") { if (awordN > 1) avoidPick(aword); else if (asugg.length) avoidPick(asugg[0]); } }} /></label>
+          {#if awordN > 1 || asugg.length}<ul class="sg" role="listbox">{#if awordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => avoidPick(aword)}>{tx("Any")} {aword}<small>{awordN} products</small></button></li>{/if}{#each asugg as i}<li><button role="option" aria-selected="false" onclick={() => avoidPick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div></div>
+      <div class="fr"><label class="ck"><input type="checkbox" bind:checked={low} /> {tx("Up to 400 kcal")}</label><span><span class="eyebrow">{tx("Sort")}</span> <Seg options={["Best match", "A–Z", "Lightest"]} bind:value={sort} /></span></div>
     </div>
   {/if}
   {#if haveMode}
-    {#if !pantry.v.length}<Empty art="search" title="Start with what is in the fridge">Add two or three products, for example chicken, cream and mushrooms.</Empty>
+    {#if !pantry.v.length}<Empty art="search" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
     {:else}
-      <p class="count note">{haves.length.toLocaleString("en")} recipe{haves.length === 1 ? "" : "s"} use your products</p>
+      <p class="count note">{haves.length.toLocaleString("en")} recipe{haves.length === 1 ? "" : "s"} {tx("use your products")}</p>
       {#if haves.length}
         <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow r={h.r} hint={`Uses ${h.hit} of ${pantry.v.length}` + (h.miss ? ` · ${h.miss} more to get` : " · nothing else to buy")} />{/each}</div>
-        {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>Show more ({haves.length - shown})</Button></div>{/if}
-      {:else}<Empty art="search" title="No recipe uses these">Try fewer filters or another product.</Empty>{/if}
+        {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{haves.length - shown})</Button></div>{/if}
+      {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
   {:else if browsing}
     <p class="count note">{list.length.toLocaleString("en")} recipe{list.length === 1 ? "" : "s"}</p>
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow {r} />{/each}</div>
-      {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>Show more ({list.length - shown})</Button></div>{/if}
+      {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
     {:else if onlyFav && !favs.v.length}
-      <Empty art="fav" title="No favourites yet">Tap the star on a recipe to keep it here.</Empty>
+      <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
     {:else}
-      <Empty art="search" title="Nothing found">Try another word or fewer filters.</Empty>
+      <Empty art="search" title={tx("Nothing found")}>{tx("Try another word or fewer filters.")}</Empty>
     {/if}
   {:else}
-    <p class="count note">{R.length.toLocaleString("en")} recipes in {libCollections()} collections</p>
-    <section class="sec"><div class="sec-h"><h2>What dish</h2></div>
+    <p class="count note">{R.length.toLocaleString("en")} {tx("recipes in")} {libCollections()} collections</p>
+    <section class="sec"><div class="sec-h"><h2>{tx("What dish")}</h2></div>
       <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="44" height="44" loading="lazy" /><span><b>{COURSES[i][0]}</b><small>{n.toLocaleString("en")}</small></span></a>{/each}</div>
     </section>
     {#each groups as [g, ids]}
@@ -136,8 +137,8 @@
         <div class="rack">{#each ids as i}<a class="coll" href="#c-{D.folders[i][1]}"><img src={dishImg(folderStyle(i)[1])} alt="" width="72" height="72" loading="lazy" /><span><b>{D.folders[i][0]}</b><small>{folderCount[i]} recipes</small></span></a>{/each}</div>
       </section>
     {/each}
-    {#if teamOn()}<a class="sec card pad off press" href="#community"><div><b>Community recipes</b><p class="note">Recipes other cooks shared. Share your own from My recipes.</p></div><Icon name="fwd" size={18} /></a>{/if}
-    <section class="sec card pad off"><div><b>Use it without internet</b><p class="note">Save every recipe collection on this phone, so recipes open in a basement kitchen or on a plane.</p></div><Button icon="check" onclick={saveOffline}>Save all recipes</Button></section>
+    {#if teamOn()}<a class="sec card pad off press" href="#community"><div><b>{tx("Community recipes")}</b><p class="note">{tx("Recipes other cooks shared. Share your own from My recipes.")}</p></div><Icon name="fwd" size={18} /></a>{/if}
+    <section class="sec card pad off"><div><b>{tx("Use it without internet")}</b><p class="note">{tx("Save every recipe collection on this phone, so recipes open in a basement kitchen or on a plane.")}</p></div><Button icon="check" onclick={saveOffline}>{tx("Save all recipes")}</Button></section>
   {/if}
 </div>
 <style>

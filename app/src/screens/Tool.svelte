@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -21,21 +22,21 @@
   });
 </script>
 <div class="page">
-  {#if !t}<Empty title="This tool is not on the line"><a href="#tools">All tools</a></Empty>
+  {#if !t}<Empty title={tx("This tool is not on the line")}><a href="#tools">{tx("All tools")}</a></Empty>
   {:else}
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : "Tools"}</a>
     <header class="hd">
       <span class="ic"><Icon name={t.icon} size={34} /></span>
-      <div><p class="eyebrow">{t.group}</p><h1>{t.name}</h1><p class="note">{t.desc}</p></div>
+      <div><p class="eyebrow">{tx(t.group)}</p><h1>{tx(t.name)}</h1><p class="note">{tx(t.desc)}</p></div>
     </header>
     <div class="acts">
       <Button small icon="star" pressed={pinned} onclick={() => toast.show(toggleTool(id) ? "Heard. Pinned to Today" : "Unpinned")}>{pinned ? "Pinned" : "Pin to Today"}</Button>
-      {#if fr}<span class="for"><Icon name="cook" size={16} />For {s.fromLabel || fr.t}</span>{/if}
+      {#if fr}<span class="for"><Icon name="cook" size={16} />{tx("For")} {s.fromLabel || fr.t}</span>{/if}
     </div>
     <section class="card pad tool-body">
-      {#if err}<p class="note">Could not load this tool. Check your connection and open it again.</p>
+      {#if err}<p class="note">{tx("Could not load this tool. Check your connection and open it again.")}</p>
       {:else if comp}{@const C = comp}<C {s} />
-      {:else}<p class="note">Loading…</p>{/if}
+      {:else}<p class="note">{tx("Loading…")}</p>{/if}
     </section>
   {/if}
 </div>

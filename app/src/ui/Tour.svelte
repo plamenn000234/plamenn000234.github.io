@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Welcome tour: four short cards on the first start. Swipe, arrows or the buttons move between them.
   import Icon from "./Icon.svelte";
   import Fuego from "./Fuego.svelte";
@@ -20,15 +21,15 @@
   const key = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") tour.close(); };
   $effect(() => { addEventListener("keydown", key); return () => removeEventListener("keydown", key); });
 </script>
-<div class="tour" role="dialog" aria-modal="true" aria-label="Welcome to Toquebook">
+<div class="tour" role="dialog" aria-modal="true" aria-label={tx("Welcome to Toquebook")}>
   <div class="card" onpointerdown={(e) => (x0 = e.clientX)} onpointerup={(e) => { const d = e.clientX - x0; if (Math.abs(d) > 60) go(d < 0 ? 1 : -1); }} role="presentation">
-    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl">{#if i === 0}<img class="ic app" src="{BASE}../icon-192.png" alt="" width="58" height="58" />{:else}<span class="ic"><Icon name={S[i].i} size={30} /></span>{/if}{#if i === 0}<b class="brand">Toquebook</b>{/if}</span>{#if fuegoSet.v.on}<span class="fz"><Fuego size={104} cue="tap" mood={0} /></span>{/if}</div>
+    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl">{#if i === 0}<img class="ic app" src="{BASE}../icon-192.png" alt="" width="58" height="58" />{:else}<span class="ic"><Icon name={S[i].i} size={30} /></span>{/if}{#if i === 0}<b class="brand">{tx("Toquebook")}</b>{/if}</span>{#if fuegoSet.v.on}<span class="fz"><Fuego size={104} cue="tap" mood={0} /></span>{/if}</div>
     <div class="body">
       {#key i}<div class="sl"><h2>{S[i].t}</h2><p>{S[i].x}</p></div>{/key}
       <div class="dots" aria-hidden="true">{#each S as _, j}<i class:on={j === i}></i>{/each}</div>
-      <p class="sr" aria-live="polite">Card {i + 1} of {S.length}</p>
+      <p class="sr" aria-live="polite">{tx("Card")} {i + 1} of {S.length}</p>
       <div class="bt">
-        {#if !last}<button class="skip" onclick={() => tour.close()}>Skip</button>{:else}<span class="free">Free · no account · works offline</span>{/if}
+        {#if !last}<button class="skip" onclick={() => tour.close()}>{tx("Skip")}</button>{:else}<span class="free">{tx("Free · no account · works offline")}</span>{/if}
         <button class="nx" onclick={() => go(1)}>{last ? "Start cooking" : "Next"}<Icon name={last ? "check" : "fwd"} size={18} /></button>
       </div>
     </div>

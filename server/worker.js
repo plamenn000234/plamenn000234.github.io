@@ -3,6 +3,7 @@
 // Variables (Settings > Variables and Secrets): GOOGLE_CLIENT_ID (text), ADMIN_EMAILS (text, comma separated),
 // ANTHROPIC_API_KEY (secret, only for photo import). Nothing secret lives in this file.
 // Triggers > Cron Triggers: "*/15 * * * *" for reminders (web push). The push key is made by the server itself.
+// Weekly digest (Monday 06:00 UTC): Send email binding DIGEST + DIGEST_TO (text); optional CF_API_TOKEN (secret) + CF_ACCOUNT_ID for site visits.
 //
 // Accounts are optional: the app works without them. Signing in with Google gives a cloud copy,
 // shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
@@ -134,6 +135,67 @@ export async function tick(env, t = now()) {
     try { const r = await sendPush(env, s.endpoint); if (r.status === 404 || r.status === 410) await run(env, "DELETE FROM pushsubs WHERE id = ?1", s.id); else sent++; } catch {}
   }
   return sent;
+}
+
+/* ---------- weekly digest: one plain email to the owner on Monday morning ---------- */
+// Needs a "Send email" binding DIGEST (Email Routing, destination = the owner's verified address) and DIGEST_TO (text).
+// Site visits come from Cloudflare Web Analytics when CF_API_TOKEN (Account Analytics: Read) and CF_ACCOUNT_ID are set.
+const sumOf = (rows, f) => rows.filter(f).reduce((a, r) => a + r.n, 0);
+async function siteVisits(env, from, to) {
+  if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID) return null;
+  const q = `query($a:String!,$f:Date!,$t:Date!){viewer{accounts(filter:{accountTag:$a}){rumPageloadEventsAdaptiveGroups(limit:20,filter:{date_geq:$f,date_lt:$t,bot:0},orderBy:[sum_visits_DESC]){sum{visits} count dimensions{requestHost}}}}}`;
+  try {
+    const r = await (env.FETCH || fetch)("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: { Authorization: "Bearer " + env.CF_API_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify({ query: q, variables: { a: env.CF_ACCOUNT_ID, f: from, t: to } }) });
+    const g = (await r.json())?.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups || [];
+    return g.map((x) => ({ host: x.dimensions.requestHost, visits: x.sum.visits, views: x.count }));
+  } catch { return null; }
+}
+export async function digestText(env, t = now()) {
+  const to = day(t), from = day(t - 7 * 864e5), prev = day(t - 14 * 864e5);
+  const ev = await all(env, "SELECT ev, SUM(n) AS n FROM stats WHERE day >= ?1 AND day < ?2 GROUP BY ev ORDER BY n DESC", from, to);
+  const evp = await all(env, "SELECT ev, SUM(n) AS n FROM stats WHERE day >= ?1 AND day < ?2 GROUP BY ev", prev, from);
+  const n = (rows, e) => sumOf(rows, (r) => r.ev === e);
+  const ch = (a, b) => (b ? ` (${a >= b ? "+" : ""}${Math.round(((a - b) / b) * 100)}% vs week before)` : "");
+  const top = (pre, k = 5) => ev.filter((r) => r.ev.startsWith(pre)).slice(0, k).map((r) => `${r.ev.slice(pre.length)} ${r.n}`).join(", ") || "none";
+  const files = ev.filter((r) => r.ev.startsWith("file:")).map((r) => `${r.ev.slice(5).toUpperCase()} ${r.n}`).join(", ") || "none";
+  const cnt = async (sql, ...a) => (await one(env, sql, ...a))?.n || 0;
+  const ms = Date.parse(from), me = Date.parse(to);
+  const users = await cnt("SELECT COUNT(*) AS n FROM users"), newUsers = await cnt("SELECT COUNT(*) AS n FROM users WHERE created >= ?1 AND created < ?2", ms, me);
+  const kitchens = await cnt("SELECT COUNT(*) AS n FROM kitchens"), shares = await cnt("SELECT COUNT(*) AS n FROM shares WHERE at >= ?1 AND at < ?2", ms, me);
+  const posts = await cnt("SELECT COUNT(*) AS n FROM community WHERE at >= ?1 AND at < ?2", ms, me), fixes = await cnt("SELECT COUNT(*) AS n FROM fixes WHERE status = 'new'");
+  const errs = await all(env, "SELECT msg, v, SUM(n) AS n FROM errs WHERE day >= ?1 AND day < ?2 GROUP BY msg, v ORDER BY n DESC LIMIT 5", from, to);
+  const site = await siteVisits(env, from, to);
+  const L = [
+    `Toquebook, week ${from} to ${day(t - 864e5)}`, "",
+    "APP (anonymous counts from people who left usage stats on)",
+    `Opens: ${n(ev, "open")}${ch(n(ev, "open"), n(evp, "open"))}`,
+    `Screens: ${top("view:")}`, `Calculators: ${top("tool:")}`,
+    `Files saved: ${files}`, `Cook mode finished: ${n(ev, "cook:done")}`, "",
+    "ACCOUNTS AND SHARING",
+    `Accounts: ${users} (new this week: ${newUsers}), shared kitchens: ${kitchens}`,
+    `Tech cards shared by link: ${shares}, community recipes posted: ${posts}`,
+    `Mistake reports waiting: ${fixes}${fixes ? " (Admin screen in the app)" : ""}`, "",
+    "ERRORS",
+    ...(errs.length ? errs.map((e) => `${e.n}x ${e.msg} (v${e.v})`) : ["none"]), "",
+    "SITE",
+    ...(site ? (site.length ? site.map((x) => `${x.host}: ${x.visits} visits, ${x.views} page views`) : ["no visits recorded"]) : ["Web Analytics: https://dash.cloudflare.com/?to=/:account/web-analytics"]),
+    "", "Installs and ratings: https://play.google.com/console/u/1/developers", "",
+    "Sent every Monday by the Toquebook API (server/worker.js).",
+  ];
+  return L.join("\n");
+}
+const b64 = (s) => { const by = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < by.length; i += 32768) x += String.fromCharCode.apply(null, by.subarray(i, i + 32768)); return btoa(x).replace(/.{76}/g, "$&\r\n"); };
+export async function digest(env, t = now()) {
+  const d = new Date(t);
+  if (!env.DIGEST || !env.DIGEST_TO || d.getUTCDay() !== 1 || d.getUTCHours() !== 6) return false;
+  const wk = day(t); if ((await one(env, "SELECT v FROM kv WHERE k = 'digest'"))?.v === wk) return false;
+  await run(env, "INSERT INTO kv(k, v) VALUES ('digest', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1", wk);
+  const from = env.DIGEST_FROM || "chef@toquebook.app", text = await digestText(env, t);
+  const raw = [`From: Toquebook <${from}>`, `To: ${env.DIGEST_TO}`, `Subject: Toquebook week to ${wk}`, `Date: ${d.toUTCString()}`, `Message-ID: <digest-${wk}-${rid(6)}@toquebook.app>`,
+    "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", b64(text)].join("\r\n");
+  const EmailMessage = env.EmailMessage || (await import("cloudflare:email")).EmailMessage;
+  await env.DIGEST.send(new EmailMessage(from, env.DIGEST_TO, raw));
+  return true;
 }
 
 /* ---------- who is calling ---------- */
@@ -529,7 +591,7 @@ async function photoImport(req, env) {
 }
 
 export default {
-  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); },
+  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); ctx.waitUntil(digest(env).catch((e) => console.error("digest", e))); },
   async fetch(req, env) {
     const h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });

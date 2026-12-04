@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Brutto / netto: what you buy (gross) and what you get after cleaning and trimming (net), with the cost of a net kilo.
   import { f1 } from "../core/util";
   import { curSym } from "../core/kitchen.svelte";
@@ -12,9 +13,9 @@
   const loss = $derived(Math.min(99, Math.max(0, +s.l || 0)) / 100);
   const gross = $derived(s.m ? (+s.w || 0) / (1 - loss) : +s.w || 0), net = $derived(s.m ? +s.w || 0 : (+s.w || 0) * (1 - loss));
 </script>
-<Select label="Product" options={T.map((t) => (t[1] ? t[0] + " · " + t[1] + " %" : t[0]))} bind:value={s.i} />
-<Field label="Trim loss" unit="%" bind:value={s.l} />
+<Select label={tx("Product")} options={T.map((t) => (t[1] ? t[0] + " · " + t[1] + " %" : t[0]))} bind:value={s.i} />
+<Field label={tx("Trim loss")} unit="%" bind:value={s.l} />
 <Seg options={["I have (gross)", "I need (net)"]} bind:value={s.m} />
-<div class="g2"><Field label={s.m ? "Net weight needed" : "Gross weight"} unit="kg" bind:value={s.w} /><Field label="Price per kg, as bought" unit={c} bind:value={s.p} /></div>
+<div class="g2"><Field label={s.m ? "Net weight needed" : "Gross weight"} unit="kg" bind:value={s.w} /><Field label={tx("Price per kg, as bought")} unit={c} bind:value={s.p} /></div>
 <Outs items={[[s.m ? "Buy (gross)" : "You get (net)", f1(s.m ? gross : net), "kg"], ["Waste", f1(gross - net), "kg"], ["Cost per net kg", loss < 1 ? (Math.round(((+s.p || 0) / (1 - loss)) * 100) / 100).toFixed(2) : "–", c], ["Yield", Math.round((1 - loss) * 100) + "", "%"]]} />
-<p class="note">Typical values. Weigh your own trim a few times and type the % you get: it depends on size, season and the cook. Cooking loss is a second step: use the Yield tool.</p>
+<p class="note">{tx("Typical values. Weigh your own trim a few times and type the % you get: it depends on size, season and the cook. Cooking loss is a second step: use the Yield tool.")}</p>

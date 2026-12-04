@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
@@ -11,21 +12,21 @@
   import { toast } from "../core/ui.svelte";
   let { id }: { id: string } = $props();
   function cert(m: { id: string; n: number }) {
-    if (!LP.v.name) { toast.show("Add your name on the test page first"); location.hash = "#quiz-" + m.id; return; }
+    if (!LP.v.name) { toast.show(tx("Add your name on the test page first")); location.hash = "#quiz-" + m.id; return; }
     makePdf("Certificate_" + fileBase(LP.v.name) + "_Module_" + m.n + ".pdf", () => certPdf(m.id));
   }
 </script>
 <div class="page">
-  <a class="back" href="#learn"><Icon name="back" size={16} />Learn</a>
+  <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
   <LearnLoad>
     {@const m = LD.mods.find((x) => x.id === id)}
-    {#if !m}<Empty title="Module not found"><a href="#learn">Back to Learn</a></Empty>
+    {#if !m}<Empty title={tx("Module not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const d = modDone(m)}{@const q = LP.v.quiz[m.id]}{@const nx = m.L.find((l) => !LP.v.done[l.id]) || m.L[0]}
       <LearnHead crumb="Module {m.n} · {m.L.length} lessons" title={m.t} stats={[["Lessons done", d + " of " + m.L.length], ["Test", m.quiz.length + " questions"], ["Best score", q ? q.best + "%" : "–"]]}>
         <Button kind="pri" href="#l-{nx.id}" icon="cap">{d ? (d === m.L.length ? "Review lessons" : "Continue") : "Start module"}</Button>
-        <Button href="#quiz-{m.id}" icon="learn-quiz">Take the test</Button>
-        {#if q?.pass}<Button icon="pdf" onclick={() => cert(m)}>Certificate</Button>{/if}
+        <Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Take the test")}</Button>
+        {#if q?.pass}<Button icon="pdf" onclick={() => cert(m)}>{tx("Certificate")}</Button>{/if}
       </LearnHead>
       <div class="asg"><Assign k={"q:" + m.id} /></div>
       <ol class="ls group">

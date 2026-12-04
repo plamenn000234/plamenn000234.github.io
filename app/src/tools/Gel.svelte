@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Gels and thickeners: how much gelatin, agar, starch, roux or xanthan for a weight of liquid.
   // Gelatin % is for 200 bloom; other blooms by strength ∝ bloom × concentration², so g = g200 × √(200 / bloom).
   import { f0, f1 } from "../core/util";
@@ -38,8 +39,8 @@
   ];
 </script>
 <Seg wrap options={["Gelatin", "Agar", "Starch", "Xanthan"]} bind:value={s.m} />
-<Select label="Use" options={L.map((x) => x[0] + " · " + x[1] + " %")} bind:value={s.i} />
-{#if s.m === 0}<Select label="Gelatin you have" options={GEL.map((x) => x[0])} bind:value={s.g} />{/if}
-<div class="g2"><Field label="Liquid" unit="g" bind:value={s.w} /><Field label={roux ? "Flour %" : "Dose %"} bind:value={s.p} /></div>
+<Select label={tx("Use")} options={L.map((x) => x[0] + " · " + x[1] + " %")} bind:value={s.i} />
+{#if s.m === 0}<Select label={tx("Gelatin you have")} options={GEL.map((x) => x[0])} bind:value={s.g} />{/if}
+<div class="g2"><Field label={tx("Liquid")} unit="g" bind:value={s.w} /><Field label={roux ? "Flour %" : "Dose %"} bind:value={s.p} /></div>
 <Outs items={outs} />
 <p class="note">{NOTE[s.m]}</p>

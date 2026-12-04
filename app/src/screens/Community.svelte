@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Community recipes: anyone can read; signed-in cooks share their own recipes. Save one to make it yours.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -38,54 +39,54 @@
   const mine = read<Mine[]>(KEYS.mine, []);
   let pick = $state(router.route.q.get("share") || ""), author = $state(cloud.a.user?.name || ""), ok = $state(false);
   async function share() {
-    const r = mine.find((x) => x.id === pick); if (!r) { toast.show("Pick one of your recipes"); return; }
-    if (!ok) { toast.show("Tick the box first"); return; }
+    const r = mine.find((x) => x.id === pick); if (!r) { toast.show(tx("Pick one of your recipes")); return; }
+    if (!ok) { toast.show(tx("Tick the box first")); return; }
     const { from: _f, ...data } = r as any;
     const j = await tryApi(() => api("POST", "/community", { data, author: author.trim() })); if (!j) return;
     toast.show("Shared: " + r.name); pick = ""; router.go("#community-" + j.id);
   }
-  function save(f: Full) { const nid = (link ? "s" : "c") + f.id; mineSave({ ...f.data, id: nid }); toast.show("Saved to your recipes. Change it as you like"); router.go("#r-" + nid); }
+  function save(f: Full) { const nid = (link ? "s" : "c") + f.id; mineSave({ ...f.data, id: nid }); toast.show(tx("Saved to your recipes. Change it as you like")); router.go("#r-" + nid); }
   let armR = $state(false);
   async function report(f: Full) {
-    if (!cloud.signed) { toast.show("Sign in to report"); return; }
+    if (!cloud.signed) { toast.show(tx("Sign in to report")); return; }
     if (!armR) { armR = true; setTimeout(() => (armR = false), 3000); return; }
-    if (await tryApi(() => api("POST", `/community/${f.id}/report`))) toast.show("Thank you. We will check it");
+    if (await tryApi(() => api("POST", `/community/${f.id}/report`))) toast.show(tx("Thank you. We will check it"));
   }
-  async function remove(f: Full) { if (await tryApi(() => api("DELETE", "/community/" + f.id))) { toast.show("Removed from the community"); router.go("#community"); } }
+  async function remove(f: Full) { if (await tryApi(() => api("DELETE", "/community/" + f.id))) { toast.show(tx("Removed from the community")); router.go("#community"); } }
   const qty = (x: number | string) => (typeof x === "number" ? (x >= 1000 ? Math.round(x / 10) / 100 + " kg" : x + " g") : x);
 </script>
 <div class="page">
   {#if id}
-    {#if link}<a class="back" href="#recipes"><Icon name="back" size={16} />Recipes</a>{:else}<a class="back" href="#community"><Icon name="back" size={16} />Community</a>{/if}
+    {#if link}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a>{:else}<a class="back" href="#community"><Icon name="back" size={16} />{tx("Community")}</a>{/if}
     {#if one}
       <div class="head"><p class="eyebrow">{link ? "Sent to you by link" : "Shared by " + one.author} · {fmtD(one.at)}</p><h1>{one.name}</h1></div>
       <section class="card pad st">
         <p class="note">{one.data.N} portion{one.data.N === 1 ? "" : "s"}{one.data.algs?.length ? " · allergens: " + one.data.algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
         <ul class="ing">{#each one.data.ing as [n, x]}<li><span>{n}</span><b>{qty(x)}</b></li>{/each}</ul>
         {#if one.data.steps?.length}<ol class="steps">{#each one.data.steps as s}<li>{s}</li>{/each}</ol>{/if}
-        <div class="acts"><Button kind="pri" icon="plus" onclick={() => save(one!)}>Save to my recipes</Button>
-          {#if link}{:else if one.mine}<Button icon="trash" onclick={() => remove(one!)}>Remove</Button>{:else}<Button onclick={() => report(one!)}>{armR ? "Tap again to report" : "Report"}</Button>{/if}</div>
-        <p class="note">{link ? "Sent by a cook" : "Shared by a cook"}, not checked by Toquebook. Check allergens and food safety before you cook it for guests.</p>
+        <div class="acts"><Button kind="pri" icon="plus" onclick={() => save(one!)}>{tx("Save to my recipes")}</Button>
+          {#if link}{:else if one.mine}<Button icon="trash" onclick={() => remove(one!)}>{tx("Remove")}</Button>{:else}<Button onclick={() => report(one!)}>{armR ? "Tap again to report" : "Report"}</Button>{/if}</div>
+        <p class="note">{link ? "Sent by a cook" : "Shared by a cook"}{tx(", not checked by Toquebook. Check allergens and food safety before you cook it for guests.")}</p>
       </section>
-    {:else if loading}<p class="note">Loading…</p>
-    {:else}<Empty title="Recipe not found">{err}{#if link} The link may be wrong, or the cook removed the card.{/if}</Empty>{/if}
+    {:else if loading}<p class="note">{tx("Loading…")}</p>
+    {:else}<Empty title={tx("Recipe not found")}>{err}{#if link} {tx("The link may be wrong, or the cook removed the card.")}{/if}</Empty>{/if}
   {:else}
-    <a class="back" href="#recipes"><Icon name="back" size={16} />Recipes</a>
-    <div class="head"><p class="eyebrow">From other cooks</p><h1>Community recipes</h1></div>
-    <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} oninput={typed} placeholder="Search by dish or product" aria-label="Search community recipes" /></label>
+    <a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a>
+    <div class="head"><p class="eyebrow">{tx("From other cooks")}</p><h1>{tx("Community recipes")}</h1></div>
+    <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} oninput={typed} placeholder={tx("Search by dish or product")} aria-label={tx("Search community recipes")} /></label>
     {#if err}<p class="note">{err}</p>{/if}
     {#if list.length}<div class="cl">{#each list as r (r.id)}<a class="card press cr" href="#community-{r.id}"><b>{r.name}</b><small>{r.author} · {fmtD(r.at)}</small></a>{/each}</div>
-      {#if more}<div class="mo"><Button onclick={() => search(true)}>More</Button></div>{/if}
+      {#if more}<div class="mo"><Button onclick={() => search(true)}>{tx("More")}</Button></div>{/if}
     {:else if !loading && !err}<p class="note emp">{q.trim() ? "Nothing on the pass. Try another word." : "No recipes yet. Be the first to share one."}</p>{/if}
     <section class="card pad st">
-      <h2>Share your recipe</h2>
-      {#if !cloud.signed}<p class="note">Sign in to share. <a href="#account">Account</a></p>
-      {:else if !mine.length}<p class="note"><a href="#new">Make your own recipe</a> or use “Make it mine” on a library recipe, then share it here.</p>
+      <h2>{tx("Share your recipe")}</h2>
+      {#if !cloud.signed}<p class="note">{tx("Sign in to share.")} <a href="#account">{tx("Account")}</a></p>
+      {:else if !mine.length}<p class="note"><a href="#new">{tx("Make your own recipe")}</a> {tx("or use “Make it mine” on a library recipe, then share it here.")}</p>
       {:else}
-        <div class="g2"><label class="tf"><span>Recipe</span><select bind:value={pick}><option value="">Pick a recipe…</option>{#each mine as r}<option value={r.id}>{r.name}</option>{/each}</select></label>
-          <label class="tf"><span>Shown as</span><input bind:value={author} maxlength="60" placeholder="Your name or kitchen" /></label></div>
-        <label class="sw"><input type="checkbox" bind:checked={ok} /><span>It is my own recipe, anyone may read and copy it, and it has no names of my employer or guests.</span></label>
-        <div><Button kind="pri" icon="share" onclick={share}>Share with the community</Button></div>
+        <div class="g2"><label class="tf"><span>{tx("Recipe")}</span><select bind:value={pick}><option value="">{tx("Pick a recipe…")}</option>{#each mine as r}<option value={r.id}>{r.name}</option>{/each}</select></label>
+          <label class="tf"><span>{tx("Shown as")}</span><input bind:value={author} maxlength="60" placeholder={tx("Your name or kitchen")} /></label></div>
+        <label class="sw"><input type="checkbox" bind:checked={ok} /><span>{tx("It is my own recipe, anyone may read and copy it, and it has no names of my employer or guests.")}</span></label>
+        <div><Button kind="pri" icon="share" onclick={share}>{tx("Share with the community")}</Button></div>
       {/if}
     </section>
   {/if}

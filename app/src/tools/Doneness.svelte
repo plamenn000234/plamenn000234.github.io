@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Pull temperatures by kind of meat. Beef and lamb come from the Learn table; pork, poultry and fish are kitchen standards.
   import { rowsOf } from "../core/learn";
   import Seg from "../ui/Seg.svelte"; import Outs from "../ui/Outs.svelte"; import Timed from "../ui/Timed.svelte";
@@ -34,6 +35,6 @@
 <Seg wrap options={KINDS.map((k) => k[0])} bind:value={s.t} />
 <Seg wrap options={K[1].map((x) => x[0])} bind:value={s.i} />
 <Outs items={[["Pull at", r[1]], ["After rest", r[2]], ["Look", r[3]]]} />
-<p class="note">{K[2]} The core rises 2–5 °C while it rests.</p>
-<h3>Resting</h3>
+<p class="note">{K[2]} {tx("The core rises 2–5 °C while it rests.")}</p>
+<h3>{tx("Resting")}</h3>
 <div class="tlist">{#each rs as x}<div><span>{x[0]}</span><b><Timed text={x[1]} label={x[0]} /></b></div>{/each}</div>

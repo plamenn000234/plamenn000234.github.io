@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   // Own recipe or semi-finished product, saved in bb-mine (same format as 2.x).
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -32,7 +33,7 @@
     Object.assign(x, { name: m.name, N: m.N, pg: m.pg || "", kcal: m.kcal || "", diet: m.diet || 0, algs: m.algs, st: m.st || "", steps: m.steps.join("\n"),
       ing: m.ing.length ? m.ing.map((i) => ({ n: String(i[0]), q: i[1] })) : x.ing });
     fromName = src.t; fromId = src.id;
-  }).catch(() => toast.show("Could not load the recipe to copy"));
+  }).catch(() => toast.show(tx("Could not load the recipe to copy")));
   const k = (s: string) => fold(s).replace(/\s+/g, " ").trim();
   const usedIn = u ? mineList().filter((v) => v.id !== u.id && v.ing.some((i) => k(String(i[0])) === k(u.name))).length : 0;
   const semis = mineList().filter((v) => v.semi && v.id !== id);
@@ -41,7 +42,7 @@
   let armDel = $state(false);
 
   function save() {
-    const name = x.name.trim(); if (!name) { toast.show("Add a dish name"); (document.getElementById("ed-name") as HTMLInputElement)?.focus(); return; }
+    const name = x.name.trim(); if (!name) { toast.show(tx("Add a dish name")); (document.getElementById("ed-name") as HTMLInputElement)?.focus(); return; }
     const nid = id || "u" + Date.now().toString(36);
     const num = (v: unknown) => { const q = parseFloat(String(v).replace(",", ".")); return isFinite(q) && q > 0 ? Math.round(q * 100) / 100 : ""; };
     const r: Mine = { id: nid, name, N: Math.max(1, Math.round(Number(x.N) || 1)), pg: Number(x.pg) || 0, kcal: Number(x.kcal) || 0, diet: x.diet, algs: [...x.algs].sort((a, b) => a - b),
@@ -49,7 +50,7 @@
       steps: x.steps.split("\n").map((s) => s.trim()).filter(Boolean), st: x.st.trim() };
     const from = u?.from || fromId; if (from) r.from = from;
     if (x.semi) { r.semi = true; const y = num(x.y); if (y) r.y = y as number; }
-    if (r.semi && mineList().some((v) => v.id !== nid && v.semi && k(v.name) === k(name))) { toast.show("Another semi-finished recipe has this name"); return; }
+    if (r.semi && mineList().some((v) => v.id !== nid && v.semi && k(v.name) === k(name))) { toast.show(tx("Another semi-finished recipe has this name")); return; }
     mineSave(r); if (fromId && !id && noteOf(fromId) && !noteOf(nid)) setNote(nid, noteOf(fromId)); toast.show("Recipe saved", "nod"); router.go("#r-" + nid);
   }
   function del() {
@@ -58,57 +59,57 @@
     mineRemove(u.id);
     favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id));
     ord.v.lines = ord.v.lines.filter((l) => l.id !== u.id); ord.save();
-    toast.show("Recipe deleted"); router.go("#c-" + MINE_SLUG);
+    toast.show(tx("Recipe deleted")); router.go("#c-" + MINE_SLUG);
   }
   function toggleAlg(n: number) { x.algs = x.algs.includes(n) ? x.algs.filter((a) => a !== n) : [...x.algs, n]; }
 </script>
 <div class="page">
   <a class="back" href={back}><Icon name="back" size={16} />{u ? u.name : src ? src.t : "My recipes"}</a>
   {#if missing}
-    <Empty title="Recipe not found">It may have been deleted on this device.<div class="ea"><Button href="#c-{MINE_SLUG}">My recipes</Button></div></Empty>
+    <Empty title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
   {:else}
-    <div class="sub-h"><div><p class="eyebrow">My recipes</p><h1>{u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe"}</h1></div></div>
-    {#if fromName}<p class="note from">A copy of <a href="#r-{fromId}">{fromName}</a>. Change grams, steps and serving as you work. The library recipe stays as it is.</p>{/if}
-    <p class="note">Saved on this device only. Your recipe works with scaling, orders, prep lists, labels, allergens and food cost.</p>
+    <div class="sub-h"><div><p class="eyebrow">{tx("My recipes")}</p><h1>{u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe"}</h1></div></div>
+    {#if fromName}<p class="note from">{tx("A copy of")} <a href="#r-{fromId}">{fromName}</a>{tx(". Change grams, steps and serving as you work. The library recipe stays as it is.")}</p>{/if}
+    <p class="note">{tx("Saved on this device only. Your recipe works with scaling, orders, prep lists, labels, allergens and food cost.")}</p>
 
     <section class="card pad ed">
-      <label class="tf"><span>Dish name</span><input id="ed-name" bind:value={x.name} placeholder="e.g. Chicken liver pâté" maxlength="120" /></label>
-      <div class="tf"><span>Type</span><Seg options={["Dish", "Semi-finished"]} value={x.semi ? 1 : 0} onchange={(i) => (x.semi = !!i)} /></div>
+      <label class="tf"><span>{tx("Dish name")}</span><input id="ed-name" bind:value={x.name} placeholder={tx("e.g. Chicken liver pâté")} maxlength="120" /></label>
+      <div class="tf"><span>{tx("Type")}</span><Seg options={["Dish", "Semi-finished"]} value={x.semi ? 1 : 0} onchange={(i) => (x.semi = !!i)} /></div>
       {#if x.semi}
-        <p class="note">A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Toquebook counts its products, cost and allergens there.{usedIn ? ` Used in ${usedIn} of your recipes, so keep the name.` : ""}</p>
-        <label class="tf"><span>Batch yield, g or ml</span><input type="number" inputmode="decimal" min="0" step="any" bind:value={x.y} placeholder="empty = sum of the ingredients" /></label>
+        <p class="note">{tx("A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Toquebook counts its products, cost and allergens there.")}{usedIn ? ` Used in ${usedIn} of your recipes, so keep the name.` : ""}</p>
+        <label class="tf"><span>{tx("Batch yield, g or ml")}</span><input type="number" inputmode="decimal" min="0" step="any" bind:value={x.y} placeholder={tx("empty = sum of the ingredients")} /></label>
       {/if}
       <div class="g3">
-        <label class="tf"><span>Portions in this batch</span><input type="number" inputmode="numeric" min="1" bind:value={x.N} /></label>
-        <label class="tf"><span>Portion, g</span><input type="number" inputmode="numeric" min="0" bind:value={x.pg} placeholder="optional" /></label>
-        <label class="tf"><span>kcal per portion</span><input type="number" inputmode="numeric" min="0" bind:value={x.kcal} placeholder="optional" /></label>
+        <label class="tf"><span>{tx("Portions in this batch")}</span><input type="number" inputmode="numeric" min="1" bind:value={x.N} /></label>
+        <label class="tf"><span>{tx("Portion, g")}</span><input type="number" inputmode="numeric" min="0" bind:value={x.pg} placeholder={tx("optional")} /></label>
+        <label class="tf"><span>{tx("kcal per portion")}</span><input type="number" inputmode="numeric" min="0" bind:value={x.kcal} placeholder={tx("optional")} /></label>
       </div>
     </section>
 
     <section class="card pad ed">
-      <h2>Ingredients</h2><p class="note">For the whole batch, net, in g or ml.</p>
+      <h2>{tx("Ingredients")}</h2><p class="note">{tx("For the whole batch, net, in g or ml.")}</p>
       <div class="ing">
         {#each x.ing as row, i}
-          <div class="ir"><input class="n" list="prodlist" bind:value={row.n} placeholder="Ingredient, e.g. Butter" autocomplete="off" aria-label="Ingredient {i + 1}" /><input class="q" type="number" inputmode="decimal" step="any" min="0" bind:value={row.q} placeholder="g / ml" aria-label="Amount {i + 1}" />
+          <div class="ir"><input class="n" list="prodlist" bind:value={row.n} placeholder={tx("Ingredient, e.g. Butter")} autocomplete="off" aria-label="Ingredient {i + 1}" /><input class="q" type="number" inputmode="decimal" step="any" min="0" bind:value={row.q} placeholder={tx("g / ml")} aria-label="Amount {i + 1}" />
             <button class="x" aria-label="Remove ingredient {i + 1}" onclick={() => x.ing.splice(i, 1)}><Icon name="close" size={16} /></button></div>
         {/each}
       </div>
-      <div><Button small icon="plus" onclick={() => x.ing.push({ n: "", q: "" })}>Add ingredient</Button></div>
-      <p class="note">Pick a name from the list to link it to the product catalogue and its prices. Your semi-finished recipes are in the list too. A new name goes to “{OTHER_SEC}” in the order list.</p>
-      <datalist id="prodlist">{#each semis as v}<option value={v.name} label="Semi-finished"></option>{/each}{#each prods as p}<option value={p[0]}></option>{/each}</datalist>
+      <div><Button small icon="plus" onclick={() => x.ing.push({ n: "", q: "" })}>{tx("Add ingredient")}</Button></div>
+      <p class="note">{tx("Pick a name from the list to link it to the product catalogue and its prices. Your semi-finished recipes are in the list too. A new name goes to “")}{OTHER_SEC}{tx("” in the order list.")}</p>
+      <datalist id="prodlist">{#each semis as v}<option value={v.name} label={tx("Semi-finished")}></option>{/each}{#each prods as p}<option value={p[0]}></option>{/each}</datalist>
     </section>
 
     <section class="card pad ed">
-      <label class="tf"><span>Method, one step per line</span><textarea rows="6" bind:value={x.steps} placeholder={"Melt the butter.\nAdd the onions and cook for 10 min."}></textarea></label>
-      <label class="tf"><span>Storage</span><input bind:value={x.st} placeholder="e.g. 0–4 °C 3 days" /></label>
-      <div class="tf"><span>Diet</span><Seg options={["None", "Vegetarian", "Vegan"]} value={x.diet} onchange={(i) => (x.diet = i)} /></div>
-      <div class="tf"><span>Allergens it contains</span>
+      <label class="tf"><span>{tx("Method, one step per line")}</span><textarea rows="6" bind:value={x.steps} placeholder={"Melt the butter.\nAdd the onions and cook for 10 min."}></textarea></label>
+      <label class="tf"><span>{tx("Storage")}</span><input bind:value={x.st} placeholder={tx("e.g. 0–4 °C 3 days")} /></label>
+      <div class="tf"><span>{tx("Diet")}</span><Seg options={["None", "Vegetarian", "Vegan"]} value={x.diet} onchange={(i) => (x.diet = i)} /></div>
+      <div class="tf"><span>{tx("Allergens it contains")}</span>
         <div class="al">{#each Object.entries(ALG) as [n, a]}<button class="chip" class:on={x.algs.includes(+n)} aria-pressed={x.algs.includes(+n)} onclick={() => toggleAlg(+n)}><i>{n}</i>{a}</button>{/each}</div></div>
     </section>
 
     <div class="acts end">
-      <Button kind="pri" icon="check" onclick={save}>Save recipe</Button>
-      <Button href={back}>Cancel</Button>
+      <Button kind="pri" icon="check" onclick={save}>{tx("Save recipe")}</Button>
+      <Button href={back}>{tx("Cancel")}</Button>
       {#if u}<button class="delb" class:arm={armDel} onclick={del}><Icon name="trash" size={17} />{armDel ? "Tap again to delete" : "Delete"}</button>{/if}
     </div>
   {/if}
