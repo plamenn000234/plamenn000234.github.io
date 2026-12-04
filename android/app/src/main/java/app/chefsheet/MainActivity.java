@@ -35,6 +35,8 @@ import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
 
 import org.json.JSONObject;
 
@@ -339,6 +341,17 @@ public class MainActivity extends Activity {
                             googleResult("");
                         }
                     });
+            });
+        }
+
+        /** Asks Google Play to show its rating sheet. Play may show nothing (quota); the page never learns the answer. */
+        @JavascriptInterface
+        public void requestReview() {
+            runOnUiThread(() -> {
+                ReviewManager m = ReviewManagerFactory.create(MainActivity.this);
+                m.requestReviewFlow().addOnCompleteListener(t -> {
+                    if (t.isSuccessful() && !isFinishing()) m.launchReviewFlow(MainActivity.this, t.getResult());
+                });
             });
         }
 

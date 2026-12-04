@@ -1,6 +1,7 @@
 <script lang="ts">
   // Cook mode: one step at a time in large type, the screen stays on, swipe or tap to move, times start timers.
   import { untrack } from "svelte";
+  import { win } from "../core/review";
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
   import { byId, detail, type Detail } from "../core/catalog";
@@ -59,7 +60,7 @@
   function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) toast.show("Last step done. Service!", "proud"); }
   // the last step: Fuego is proud of the dish, then back to the recipe
   let leaving = false;
-  function finish() { if (leaving) return; if (!fuegoSet.v.on || still() || !fuego.count) return exit(); leaving = true; fuego.cue("proud"); setTimeout(exit, 1300); }
+  function finish() { win(); if (leaving) return; if (!fuegoSet.v.on || still() || !fuego.count) return exit(); leaving = true; fuego.cue("proud"); setTimeout(exit, 1300); }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };

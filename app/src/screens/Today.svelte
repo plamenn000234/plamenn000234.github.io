@@ -16,6 +16,9 @@
   import { timers } from "../core/ui.svelte";
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
+  import { askKeep, kept } from "../core/keep";
+  import { backup } from "../core/store.svelte";
+  import { saveFile, today as isoToday } from "../core/files";
   import SeasonCard from "../ui/SeasonCard.svelte";
   import Fuego from "../ui/Fuego.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
@@ -48,6 +51,8 @@
   const heat = $derived(o.lines.length && o.date === today ? ((p) => (p < 30 ? 1 : p < 80 ? 2 : 3))(Number(o.pax) || 0) : 2);
   let first = today; try { first = localStorage.getItem("bb-first") || ""; if (!first) { localStorage.setItem("bb-first", today); first = today; } } catch {}
   const day2 = first < today;
+  let keepShow = $state(askKeep(cloud.signed, first));
+  function keepFile() { kept(); keepShow = false; saveFile("Toquebook_Backup_" + isoToday() + ".json", JSON.stringify(backup(), null, 1)); }
   let newsOpen = $state(false);
   const last = $derived(rec[0]);
 </script>
@@ -60,7 +65,11 @@
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>Got it</button></div>{/if}
   </section>{/if}
-  {#if day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Toquebook">
+  {#if keepShow}<section class="card pad ask" aria-label="Keep a copy of your work">
+    <p><b>Keep a copy of your work</b><small>Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.</small></p>
+    <div class="aa"><button class="ok" onclick={keepFile}>Save a backup</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>Sign in</a><button onclick={() => { kept(); keepShow = false; }}>Later</button></div>
+  </section>{/if}
+  {#if !keepShow && day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label="Help improve Toquebook">
     <p><b>Help make Toquebook better?</b><small>Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.</small></p>
     <div class="aa"><button class="ok" onclick={() => answerStats(true)}>Yes, send</button><button onclick={() => answerStats(false)}>No, thanks</button></div>
   </section>{/if}
@@ -107,6 +116,7 @@
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
   .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }
   .ask button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+  .ask .btn2 { font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); display: inline-flex; align-items: center; text-decoration: none; }
   .ask button.ok { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
   .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1); overflow: hidden; }
   .nl { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border: 0; background: none; text-align: left; color: var(--ink); font-size: 14px; }

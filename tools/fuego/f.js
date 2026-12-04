@@ -21,7 +21,14 @@
     };
     document.head.appendChild(s);
   }
-  if (document.readyState === "complete") idle(start); else addEventListener("load", function () { idle(start); });
+  // only once a Fuego is on screen: a visitor who never scrolls to him never downloads the runtime (~1 MB)
+  function whenSeen(f) {
+    if (!("IntersectionObserver" in window)) return f();
+    var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); f(); } }, { rootMargin: "200px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  function go() { idle(function () { whenSeen(start); }); }
+  if (document.readyState === "complete") go(); else addEventListener("load", go);
 
   function mount(R, el, buf) {
     var cv = document.createElement("canvas"), r, inp = {}, base = +(el.dataset.mood || 0), mood = base, back = 0, visible = true;

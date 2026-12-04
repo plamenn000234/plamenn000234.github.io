@@ -11,6 +11,12 @@ printf 'User-agent: *\nDisallow: /\n' > app_dist/robots.txt   # the site (toqueb
 # the old address checks this before it moves anyone here
 printf '{"app":"toquebook"}\n' > app_dist/alive.json
 cat > app_dist/_headers <<'H'
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+/v3/assets/*
+  Cache-Control: public, max-age=31536000, immutable
 /alive.json
   Access-Control-Allow-Origin: *
   Cache-Control: no-store

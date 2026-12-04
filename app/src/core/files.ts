@@ -1,5 +1,6 @@
 // Files: safe names, saving through the Android bridge or a download, and the PDF library (loaded on first use).
 import { toast } from "./ui.svelte";
+import { win } from "./review";
 
 const CYR: Record<string, string> = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sht", "ъ": "a", "ы": "y", "ь": "y", "э": "e", "ю": "yu", "я": "ya" };
 const EXTRA: Record<string, string> = { "ı": "i", "ł": "l", "ő": "o", "ű": "u", "œ": "oe", "Œ": "OE" };
@@ -30,14 +31,14 @@ export async function saveFile(filename: string, data: ArrayBuffer | string) {
     try {
       const by = typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data);
       let bin = ""; for (let i = 0; i < by.length; i += 32768) bin += String.fromCharCode.apply(null, by.subarray(i, i + 32768) as any);
-      if (A.saveFile(filename, typeOf(filename), btoa(bin)) === "ok") return true;
+      if (A.saveFile(filename, typeOf(filename), btoa(bin)) === "ok") { win(); return true; }
     } catch {}
     toast.show("Could not save the file. Use Copy."); return false;
   }
   try {
     const u = URL.createObjectURL(new Blob([data], { type: typeOf(filename) }));
     const a = document.createElement("a"); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 4000); toast.show("Saved " + filename); return true;
+    setTimeout(() => URL.revokeObjectURL(u), 4000); toast.show("Saved " + filename); win(); return true;
   } catch { toast.show("Could not save the file. Use Copy."); return false; }
 }
 
