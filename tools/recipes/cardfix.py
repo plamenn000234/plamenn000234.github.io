@@ -97,3 +97,53 @@ def save():
     for f in DIRTY:
         jsonio.save(f, FILES[f])
     jsonio.save("index.json", D)
+
+
+ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soybeans", 7: "Milk", 8: "Nuts", 9: "Celery",
+       10: "Mustard", 11: "Sesame", 12: "Sulphites", 13: "Lupin", 14: "Molluscs"}
+
+
+def _split_al(s):
+    """Leading list of "N Name (sources)" segments, and the rest of the text."""
+    segs, rest, pos = [], "", 0
+    while True:
+        m = re.compile(r"(\d{1,2}) ([A-Z][A-Za-z]+)((?: \([^)]*\))?)").match(s, pos)
+        if not m:
+            rest = s[pos:]; break
+        segs.append([int(m.group(1)), m.group(2), m.group(3)])
+        pos = m.end()
+        if s.startswith(" · ", pos) and re.match(r"\d{1,2} [A-Z]", s[pos + 3:]):
+            pos += 3
+        else:
+            rest = s[pos:]; break
+    return segs, rest
+
+
+def _join_al(segs, rest):
+    if not segs:
+        r = rest.lstrip(" ·.")
+        return ("None of the 14 EU allergens." + (" " + r if r else "")).strip()
+    return " · ".join(f"{n} {nm}{src}" for n, nm, src in sorted(segs)) + rest
+
+
+def _contains(rest, segs):
+    return re.sub(r"\. Contains [^.]*\.", "." + (" Contains " + ", ".join(nm.lower() for _, nm, _ in sorted(segs)) + "." if segs else ""), rest, count=1).replace("..", ".")
+
+
+def remove_alg(rid, n):
+    f, c = CARDS[rid]; a = IDX[rid]
+    if n in a[7]: a[7].remove(n)
+    segs, rest = _split_al(c.get("al") or "")
+    segs = [s for s in segs if s[0] != n]
+    c["al"] = _join_al(segs, _contains(rest, segs)); DIRTY.add(f)
+
+
+def add_alg(rid, n, source):
+    f, c = CARDS[rid]; a = IDX[rid]
+    if n not in a[7]: a[7].append(n); a[7].sort()
+    al = c.get("al") or ""
+    if re.match(r"None of the 14", al): al = ""
+    segs, rest = _split_al(al)
+    if not any(s[0] == n for s in segs):
+        segs.append([n, ALG[n], f" ({source})"])
+    c["al"] = _join_al(segs, _contains(rest, segs)); DIRTY.add(f)
