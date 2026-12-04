@@ -1,0 +1,358 @@
+#! Method rewrite batch 11b · 04.12.2026 · Pub starters, buffet cold starters, fish and meat canapés.
+
+@@ 4118b894
+## WHITEBAIT
+1. Thaw the whitebait at 0–4 °C 12 h; drain well.
+2. Dip in the milk; drain.
+3. Toss in flour seasoned with cayenne, smoked paprika and salt; shake off the excess in a sieve.
+4. Fry at 180 °C 2–3 min until crisp; core ≥ 75 °C (record); salt at once.
+## LEMON MAYO
+1. Mix the mayonnaise with lemon zest and juice; portion 30 g ramekins; cut lemon wedges.
+2. Discard frying oil at TPM ≥ 24 %; label mayo with date and allergens (gluten, fish, egg, milk).
+3. To serve: 160 g whitebait, fried to order, on a warm plate with 1 lemon wedge, 25 g lemon mayonnaise and 0.5 g cayenne; serve at once.
+st Raw prep 0–4 °C 24 h; fry to order.
+
+@@ 796ee05e
+## DEVILS
+1. Stone the prunes if needed.
+2. Stretch the rashers with the back of a knife; cut in half.
+3. Wrap each prune in half a rasher; skewer with a cocktail stick; place seam down.
+4. Bake at 200 °C 12 min until the bacon is crisp.
+5. Warm the chutney with the Worcestershire; brush over; bake 2 min more; core ≥ 75 °C (record).
+6. Hot-hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. Label with date and allergens (fish and sulphites from Worcestershire).
+8. To serve: 5 devils (100 g) on a warm plate or slate with cocktail sticks; serve at once.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C.
+
+@@ 106c48ff
+## EELS
+1. Cover the eel pieces with cold water; add onion, bay, lemon juice, salt and peppercorns.
+2. Simmer gently 20 min; core ≥ 75 °C (record).
+3. Lift the eel into bowls.
+4. Soak the gelatine 10 min; strain the hot stock; dissolve the gelatine in it.
+5. Pour over the eel; cool below 10 °C within 90 min (record).
+6. Chill at least 6 h until set.
+7. Label with date and allergens (fish).
+8. To serve: 120 g per portion cold, with malt and chilli vinegar and white pepper.
+st 0–4 °C 72 h.
+
+@@ 46b699b2
+## BEEF
+1. Braise the shin in the stock, covered, at 150 °C 3 h until it falls apart; core ≥ 75 °C (record).
+2. Shred while warm; beat with butter, 30–50 g cooking liquor, spices, chopped anchovy, salt and pepper.
+3. Pack into pots; cool below 10 °C within 90 min (record).
+4. Seal with 5 mm clarified butter; chill.
+5. Temper 30 min before service to 10–12 °C.
+6. Toast the bread to order.
+7. Label with date and allergens (fish, milk, celery if in the stock).
+8. To serve: 70 g potted beef in its ramekin under butter, 2 slices toast, 15 g pickle; serve at 10–12 °C.
+st 0–4 °C 7 days sealed; once opened 48 h.
+
+@@ 78f84809
+## POTTED SHRIMPS
+1. Warm 200 g clarified butter with mace, nutmeg and cayenne to 60 °C; do not fry.
+2. Fold in the shrimps and lemon juice.
+3. Fill 10 ramekins with 70 g; chill 30 min.
+4. Seal with the remaining clarified butter; set 2 h at 0–4 °C.
+## TOAST
+1. Slice the sourdough 20 × 30 g; toast to order.
+2. Temper each pot 10 min at room temperature; label with date and allergens (crustaceans, milk, gluten).
+3. To serve: 140 g per portion (76 g potted shrimps, 60 g toast).
+st 0–4 °C 48 h; plate to order.
+
+@@ 451a90ba
+## PÂTÉ
+1. Skin and flake the mackerel; check for bones.
+2. Pulse with cream cheese, crème fraîche, horseradish and lemon to a coarse pâté.
+3. Fold in the chives; keep at 0–4 °C.
+## CUCUMBER & OATCAKES
+1. Ribbon the cucumber; pickle in vinegar, sugar and salt 20 min.
+2. Mix oats, flour, salt, melted butter and hot water; roll 4 mm; cut 30 rounds; bake at 170 °C 18 min.
+3. Label pâté with date and allergens (fish, milk, gluten).
+4. To serve: 150 g per portion (100 g pâté quenelle, 65 g cucumber & oatcakes).
+st Pâté 0–4 °C 48 h; oatcakes airtight 1 week.
+
+@@ 39c0f65a
+## CHEESE
+1. Keep all cheeses wrapped at 0–4 °C; use separate boards and knives for blue cheese.
+2. Cut kashkaval 5 mm batons, sirene 2 cm cubes, blue cheese wedges, goat cheese 1 cm rounds, vegetarian hard cheese shards.
+## GARNISH
+1. Toast the walnuts at 160 °C 8 min; cool.
+2. Portion the honey into small ramekins.
+## METHOD
+1. Take the cheeses out 30 min before service; serve at 12–15 °C.
+2. Arrange on boards in groups, mild to strong clockwise; discard plated cheese after 2 h at room temperature; allergens (milk, nuts).
+3. To serve: 250 g per portion on a wooden board or slate, walnuts and honey in a small ramekin.
+st Cut cheese 0–4 °C 24 h, wrapped.
+
+@@ b6434320
+## CASES
+1. Roll the pastry 2 mm; line 60 mini tartlet moulds; chill 15 min.
+2. Blind-bake at 180 °C 12 min; cool; store airtight.
+## FILLING
+1. Pick the crab twice for shell on a chilled tray.
+2. Fold with crème fraîche, mayonnaise, lemon, chopped chives, cayenne and salt; keep at 0–4 °C.
+3. Fill 8 g into each case within 1 h of service; garnish with chive.
+4. Label filling with date and allergens (crustaceans, gluten, egg, milk).
+5. To serve: 3 tartlets (60 g) per guest on a chilled platter or passed on trays; hold at ≤ 5 °C.
+st Filling 0–4 °C 24 h. Filled tartlets ≤ 2 h at room temperature.
+
+@@ 4f0eaa60
+## EGGS
+1. Lower the eggs into simmering water; boil 10 min (core ≥ 75 °C).
+2. Cool in iced water; peel.
+3. Halve; pass the yolks through a sieve.
+4. Beat yolks with mayonnaise, mustard, Worcestershire, lemon and salt until smooth.
+5. Pipe into the whites with a star tube; dust with paprika; add chives.
+## SERVICE
+1. Keep at 0–4 °C; label with date and allergens (egg, mustard, fish).
+2. To serve: 2 egg halves (50 g) per guest on a chilled platter; hold at ≤ 5 °C, max 2 h on the buffet.
+st 0–4 °C 24 h, covered.
+
+@@ c95d9240
+## RILLETTES
+1. Skin the mackerel; check for pin bones; flake.
+2. Beat crème fraîche with cream cheese, horseradish, lemon juice, zest and pepper.
+3. Fold in the fish and chopped herbs, keeping some texture.
+4. Fill 20 small jars (≈ 65 g); chill at 0–4 °C.
+## TO SERVE
+1. Toast the rye bread; slice the pickled cucumber; label jars with date and allergens (fish, milk, gluten).
+2. To serve: 70 g rillettes per guest in a jar or quenelle, 30 g rye toast and pickled cucumber alongside; hold at ≤ 5 °C, max 2 h.
+st 0–4 °C 72 h.
+
+@@ 6d545e7c
+## PLATTER
+1. Chill the platters; keep the salmon at 0–4 °C.
+2. Lay the salmon slices in loose waves.
+3. Scatter capers and very fine shallot; garnish with dill and lemon wedges.
+## HORSERADISH CREAM
+1. Mix crème fraîche, horseradish, lemon juice and salt; keep at 0–4 °C.
+## SERVICE
+1. Butter the rye bread; cut in triangles; label with allergens (fish, milk, gluten).
+2. To serve: 120 g per portion on ice at ≤ 5 °C, max 2 h, with buttered rye and horseradish cream.
+st Platter covered 0–4 °C 12 h.
+
+@@ 6f36d22d
+## PRAWNS
+1. Butterfly the prawns, leaving the tails; season.
+2. Dust in flour, dip in egg, coat in the panko-coconut mix; keep at 0–4 °C.
+3. Fry at 175 °C 2 min until golden; core ≥ 63 °C (record); drain.
+## MANGO-CHILLI DIP
+1. Simmer diced mango, sugar and vinegar 5 min; blend; add chopped chilli, lime and coriander; chill.
+2. Label with date and allergens (crustaceans, gluten, egg).
+3. To serve: 1 prawn (25 g), fried to order, on a warm tray, 5 g mango-chilli dip in a spoon; pass within 10 min.
+st Crumbed raw 0–4 °C 12 h. Fry to order.
+
+@@ 23c35c62
+## CRAB SALAD
+1. Pick the crab twice for shell on a chilled tray.
+2. Cut the apple 3 mm brunoise; hold in the lemon juice.
+3. Fold crab, apple, mayonnaise, zest, chopped chives, cayenne and salt; keep at 0–4 °C.
+## ENDIVE
+1. Separate the inner leaves 6–8 cm; refresh in iced water; dry well.
+2. Assemble within 1 h of service; label with allergens (crustaceans, egg).
+3. Pat the leaves dry before filling so the mayonnaise does not slide.
+4. To serve: 12 g crab in each leaf tip with a chive tip, at ≤ 5 °C.
+st Crab salad 0–4 °C 24 h.
+
+@@ 9d4092d4
+## CRAB CAKES
+1. Pick the crab for shell.
+2. Mix crab, mayonnaise, egg, mustard, chopped spring onion and parsley, zest, cayenne and 60 g panko.
+3. Shape 22 g cakes; coat in the remaining panko; chill 30 min.
+4. Shallow-fry at 170 °C 2 min per side; core ≥ 75 °C (record); drain.
+## RÉMOULADE
+1. Chop gherkins, capers and tarragon; mix with mayonnaise and lemon.
+2. Pipe 3 g on each cake; label raw cakes with date and allergens (crustaceans, gluten, egg, mustard).
+3. To serve: 25 g per portion (21 g crab cake, 3.6 g rémoulade).
+st Raw cakes 0–4 °C 24 h. Fry to order.
+
+@@ 3cc41fe7
+## FISH
+1. Cut the cod 1.5 × 4 cm; dry on paper.
+2. Whisk flour, baking powder and salt with ice-cold sparkling water to a thin batter.
+3. Dip and fry at 180 °C 2–3 min; core ≥ 63 °C (record); drain; salt.
+## CHIPS · SAUCE
+1. Cut 6 mm fries; blanch in oil at 140 °C 5 min; finish at 180 °C 2 min.
+2. Mix the tartare sauce: mayonnaise, chopped gherkins, capers, parsley and lemon.
+3. Fill cones with 20 g fries and 1 goujon; 4 g sauce on top.
+4. Allergens: gluten, fish, egg.
+5. To serve: 40 g per cone (17 g fish, 25 g chips) within 10 min.
+st Fry to order.
+
+@@ 0f3164db
+## PRAWNS
+1. Poach in salted water with lemon at 85 °C 2–3 min until just opaque; core ≥ 63 °C (record).
+2. Chill in iced water; drain; cut large ones in half; keep at 0–4 °C.
+## MARIE ROSE · ASSEMBLY
+1. Mix mayonnaise, tomato paste, lemon, cognac and Tabasco.
+2. Layer: 5 g shredded romaine, 4 g diced avocado, 15 g prawns, 8 g sauce; paprika and dill.
+3. Label with date and allergens (crustaceans, egg).
+4. To serve: 1 shot glass (35 g) with 0.2 g paprika and 1 lemon twist; serve at 4–6 °C within 2 h.
+st Prawns 0–4 °C 24 h.
+
+@@ 0db587e2
+## TARTLETS
+1. Lower the quail eggs into boiling water; cook 2 min 20 s; ice bath; peel; halve.
+2. Mix the crème fraîche with chopped chives, zest and salt.
+3. Pipe 4 g cream in each shell.
+4. Add half an egg, 2 g trout roe and a chive tip.
+5. Fill ≤ 30 min before service; keep at 0–4 °C.
+6. Label with date and allergens (egg, fish, milk, gluten).
+7. Check one egg: set white, soft jammy yolk; adjust timing by 10 s if needed.
+8. To serve: 1 tartlet (16 g) on a chilled tray, at 8–10 °C.
+st Eggs peeled 0–4 °C 24 h.
+
+@@ a66e129e
+## CEVICHE
+1. Use sashimi-grade scallops frozen at −20 °C 24 h (parasite control, record), thawed at 0–4 °C.
+2. Slice 4 mm; keep on ice at ≤ 2 °C.
+3. Cut the mango 3 mm; slice the red onion and chilli very fine.
+4. Dress with lime, salt and chilli 5 min before service (no longer).
+5. Add mango, red onion and oil.
+6. Spoon 15 g into spoons or shells; add a coriander leaf.
+7. Allergens: molluscs.
+8. To serve: 15 g ceviche per spoon on a chilled tray, at 4–6 °C within 30 min.
+st Scallops ≤ 2 °C. Dress to order.
+
+@@ 1522fbf5
+## PEA PURÉE · PANCETTA
+1. Boil the peas 3 min; blend with butter, mint and salt until silky; pass.
+2. Cool below 10 °C within 90 min (record) if made ahead; reheat to ≥ 75 °C.
+3. Bake thin pancetta slices between trays at 180 °C 10 min; break into shards.
+## SCALLOPS
+1. Halve the scallops horizontally; dry on paper; season.
+2. Sear 45 s on the first side, 20 s on the second in hot oil; add butter and lemon; core ≥ 50 °C.
+3. Allergens: molluscs, milk.
+4. To serve: 8 g warm purée in a spoon, a scallop half, a pancetta shard and a pea shoot.
+st Purée 0–4 °C 48 h. Sear to order.
+
+@@ dacafe8d
+## SHRIMP
+1. Sauté the shrimps with oil and garlic 2 min; core ≥ 63 °C (record).
+2. Cool on a tray below 10 °C within 90 min; keep at 0–4 °C.
+## AVOCADO & ASSEMBLY
+1. Dice the avocado 5 mm; mix with lime, very finely diced onion, chilli, coriander and salt.
+2. Place 10 g avocado on each spoon; top with a shrimp and a coriander leaf; assemble ≤ 1 h before service.
+3. Label with allergens (crustaceans).
+4. To serve: 1 spoon (20 g) on a chilled tray with 1 lime zest twist, at 6–8 °C.
+st Shrimps 0–4 °C 24 h.
+
+@@ 69703e91
+## BEETROOT
+1. Roast the beetroot in foil at 180 °C 60–75 min; peel.
+2. Slice 7 mm; cut 4 cm discs; dress with vinegar and salt.
+## MACKEREL PÂTÉ
+1. Skin and bone the mackerel.
+2. Pulse with cream cheese, crème fraîche, horseradish, lemon and pepper; leave slightly coarse.
+3. Pipe 9 g on each disc; add a dill sprig.
+4. Label with date and allergens (fish, milk).
+5. Blot the beetroot discs on paper before piping so they do not bleed into the pâté.
+6. To serve: 1 piece (18 g) on a chilled tray, at 8–10 °C within 2 h.
+st Pâté 0–4 °C 72 h.
+
+@@ 48134f7a
+## SALMON ROULADE
+1. Overlap the salmon slices on film into two 30 × 15 cm sheets.
+2. Beat the cream cheese with chopped dill, zest, horseradish and pepper; spread evenly.
+3. Roll tight in the film; chill 2 h; slice 1.2 cm.
+## RYE BASES
+1. Cut 4 cm rounds from 1 cm rye slices; butter lightly; toast at 160 °C 6 min.
+2. Set a roulade slice on each base; add a dill sprig.
+3. Label with date and allergens (fish, milk, gluten).
+4. To serve: 20 g per canapé (14 g salmon roulade, 7 g rye base), at ≤ 5 °C within 2 h.
+st Roulade 0–4 °C 48 h.
+
+@@ ce748a2c
+## MOUSSE
+1. Flake the trout, checking for bones.
+2. Blend with cream cheese, lemon and horseradish until smooth.
+3. Fold in chopped dill; fill a piping bag with a star nozzle; chill 30 min.
+## BASE & ASSEMBLY
+1. Cut the cucumbers in 1 cm slices (≈ 50); pat dry.
+2. Pipe 11 g mousse on each; top with a few pearls of roe and a dill sprig ≤ 2 h before service.
+3. Label with date and allergens (fish, milk).
+4. To serve: 1 cucumber round (18 g) on a chilled tray, at 6–8 °C.
+st Mousse 0–4 °C 48 h.
+
+@@ 31b569b5
+## ROLLS
+1. Slice the beef 2 mm; pound to 3 mm sheets.
+2. Blanch the spring onion 10 s; refresh; lay along the beef; roll tight.
+3. Sear the rolls 3 min until browned all over; core ≥ 63 °C (record).
+## TERIYAKI
+1. Reduce soy, mirin, sake and sugar to a glaze.
+2. Glaze the rolls in the pan; slice 2.5 cm; sprinkle sesame; add a pick.
+3. Label raw rolls with date and allergens (soya, gluten, sesame).
+4. To serve: 22 g per canapé (18 g roll, 4 g teriyaki), warm.
+st Raw rolls 0–4 °C 24 h. Cook to order.
+
+@@ 5bad24e8
+## CHICKEN
+1. Cut the thighs into 50 strips.
+2. Marinate with soy, coconut milk, turmeric, garlic and sugar 2 h at 0–4 °C.
+3. Thread on soaked bamboo picks.
+4. Grill 2–3 min per side; core ≥ 75 °C (record).
+## PEANUT SAUCE
+1. Warm all ingredients, whisking until smooth; loosen with water if needed.
+2. Label with date and allergens (peanuts, soya, gluten).
+3. To serve: 1 skewer (28 g) on a warm tray, 5 g peanut sauce and 1 g crushed peanuts; pass within 20 min.
+st Raw marinated 0–4 °C 24 h. Grill to order.
+
+@@ f2c3213b
+## CHICKEN
+1. Poach the breast in barely simmering stock to core 75 °C (record), about 15 min.
+2. Cool in the liquor below 10 °C within 90 min (record); dice 5 mm.
+## DRESSING · CUPS
+1. Bloom the curry powder in a little warm oil; cool; mix with mayonnaise, yoghurt, chutney and lemon.
+2. Fold in the chicken; chill.
+3. Fill cups with 13 g ≤ 30 min before service; top with toasted almonds and a coriander leaf.
+4. Label filling with date and allergens (egg, milk, nuts, gluten).
+5. To serve: 18 g per canapé (7.6 g chicken, 10 g dressing).
+st Filling 0–4 °C 48 h.
+
+@@ f5a00ce6
+## LAMB
+1. Marinate the cutlets with oil, garlic and rosemary 1 h at 0–4 °C.
+2. Season; chargrill 1.5 min per side.
+3. Finish at 180 °C 2 min to core 58 °C (pink, whole muscle; record); rest 3 min.
+## MINT SALSA VERDE
+1. Chop herbs, capers, anchovy and garlic fine; stir in mustard, vinegar and oil.
+2. Label with date and allergens (fish, mustard, sulphites).
+3. To serve: 1 cutlet with 3 g salsa verde, bone wrapped in a paper frill; hold max 15 min.
+st Grill to order.
+
+@@ d9486565
+## PATTIES
+1. Shape 50 × 25 g patties, 1 cm thick and 5 cm wide; keep at 0–2 °C.
+2. Grill 1.5 min per side; core ≥ 75 °C (record).
+3. Add a small square of cheddar for the last 30 s.
+## BUILD
+1. Toast 50 mini buns (20 g).
+2. Spread burger sauce (mayonnaise and ketchup); add lettuce, patty and a gherkin slice; secure with a pick.
+3. Label raw patties with date and allergens (gluten, egg, milk, mustard).
+4. To serve: 1 slider (45 g) with a pick on a warm tray; pass within 15 min.
+st Raw patties 0–2 °C 24 h.
+
+@@ 757935a9
+## BÉCHAMEL
+1. Cook the butter and flour 2 min; whisk in the hot milk.
+2. Simmer 5 min; season with nutmeg, mustard and salt; cool below 10 °C within 90 min (record).
+## SANDWICHES
+1. Butter the bread; layer ham and half the Gruyère; close; press.
+2. Spread béchamel on top; scatter the remaining Gruyère.
+3. Bake at 200 °C 8–10 min until golden and bubbling; core ≥ 75 °C (record).
+4. Trim crusts; cut 4 cm squares; add picks; label with allergens (gluten, milk, mustard).
+5. To serve: 1 piece (25 g) on a warm tray; pass within 15 min.
+st Assembled 0–4 °C 24 h. Bake to order.
+
+@@ d133ea2d
+## FILLING
+1. Sweat the diced onion; cool below 10 °C.
+2. Mix pork, onion, chopped sage, crumbs, egg, mustard, salt and pepper; pipe into 2.5 cm logs.
+## PASTRY
+1. Roll the sausage in 3 mm pastry strips; seal; egg-wash; sesame; chill 20 min; cut 4 cm.
+2. Bake at 200 °C 18–20 min; core ≥ 75 °C (record).
+3. Hold hot ≥ 63 °C max 1 h; label raw rolls with date and allergens (gluten, egg, milk, mustard, sesame).
+4. To serve: 1 roll (25 g) on a warm tray with 2 g mustard dip; serve warm.
+st Raw 0–4 °C 24 h; −18 °C 1 month.

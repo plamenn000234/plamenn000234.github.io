@@ -1,0 +1,364 @@
+#! Method rewrite batch 11c · 04.12.2026 · Meat, sweet and vegetarian canapés.
+
+@@ 6675c507
+## SHELLS
+1. Roll the pastry 2.5 mm; line 50 mini moulds; chill 20 min.
+2. Blind-bake at 170 °C 10 min; cool.
+## FILLING · BAKE
+1. Render the lardons 5 min; add the diced onion; cook 5 min; drain; cool below 10 °C.
+2. Whisk eggs, cream, milk, nutmeg, pepper and salt.
+3. Fill the shells: 4 g lardons, 2 g grated Gruyère, custard to the rim.
+4. Bake at 160 °C convection 12–14 min until just set; core ≥ 75 °C (record).
+5. Label with date and allergens (gluten, egg, milk).
+6. To serve: 1 quiche (25 g) on a warm tray; serve warm or at room temperature.
+st 0–4 °C 48 h; reheat 160 °C 5 min to ≥ 75 °C; −18 °C baked 1 month.
+
+@@ 9f014321
+## SKEWERS
+1. Keep melon and prosciutto at 0–4 °C until assembly.
+2. Peel the melon; cut 50 cubes or balls of 2 cm (≈ 900 g net).
+3. Drain the melon on paper.
+4. Cut the prosciutto in 50 thin ribbons.
+5. Fold a ribbon onto each piece of melon with a mint leaf; thread on picks.
+6. Drizzle with oil and crack pepper just before service.
+7. Allergens: none (check prosciutto label).
+8. To serve: 1 skewer (25 g) on a chilled tray with 0.2 g black pepper; hold at ≤ 8 °C, max 2 h.
+st 0–4 °C max 6 h.
+
+@@ e891b9d6
+## CROSTINI
+1. Slice the baguette 1 cm on the bias; brush with oil.
+2. Bake at 170 °C 8 min until crisp; cool; store airtight.
+## TOPPING
+1. Reduce the balsamic with honey by half; cool.
+2. Cut figs into 6 wedges; keep mascarpone at 0–4 °C.
+3. Pipe 4 g mascarpone; fold 5 g prosciutto; add a fig wedge, a rocket leaf and a drop of glaze ≤ 1 h before service.
+4. Label with allergens (gluten, milk, sulphites).
+5. To serve: 1 crostino (20 g) on a tray, 1 g honey; serve at 10–12 °C.
+st Crostini airtight 72 h.
+
+@@ 4c049c20
+## ROAST BEEF
+1. Season the striploin; sear all sides 4 min.
+2. Roast at 160 °C to core 54 °C (medium-rare, whole muscle; record); rest 20 min.
+3. Cool below 10 °C within 90 min (record); slice paper-thin.
+## CROSTINI · CREAM
+1. Toast oiled 1 cm baguette slices at 180 °C 8–10 min.
+2. Mix sour cream, horseradish, mustard and salt.
+3. Pipe 4 g cream; drape 12 g beef; finish with a gherkin slice and chives ≤ 1 h before service.
+4. Label beef with date; allergens (gluten, milk, mustard).
+5. To serve: 1 crostino (24 g) with a roast beef rosette, horseradish cream and 1 cress sprig, at 10–12 °C.
+st Beef 0–4 °C 72 h.
+
+@@ 25d6a2a7
+## PORK BELLY
+1. Rub the belly with salt, crushed fennel and garlic.
+2. Roast covered with the apple juice at 150 °C 3 h until tender; core ≥ 75 °C.
+3. Press between trays overnight at 0–4 °C (cool below 10 °C within 90 min first); cut 3 cm cubes.
+4. Crisp in a hot pan 2 min per side; core ≥ 75 °C (record).
+## APPLE GEL
+1. Boil juice, sugar, vinegar and agar 1 min; set; blend to a smooth gel.
+2. Pipe 4 g on each cube; add a crisp sage leaf and a pick; no declared allergens.
+3. To serve: 25 g per canapé (20 g pork belly, 6.4 g apple gel).
+st Pressed belly 0–4 °C 4 days. Crisp to order.
+
+@@ 401718e8
+## STRAWBERRIES
+1. Wipe the strawberries (do not wash); dry fully; keep at room temperature.
+2. Temper the dark chocolate: melt 45 °C, cool 27 °C, work at 31 °C.
+3. Dip two thirds of each berry; set on paper.
+4. Drizzle with melted white chocolate.
+5. Sprinkle chopped pistachio on some.
+6. Keep in a cool, dry place; do not refrigerate (sweating).
+7. Allergens: milk, nuts (soya if in the chocolate).
+8. To serve: 1 strawberry (20 g) on a tray or in a paper case, at 10–12 °C within 6 h.
+st Cool dry place up to 6 h.
+
+@@ 2968db2b
+## LEMON CURD
+1. Whisk juice, zest, sugar and eggs over a bain-marie to 82 °C until thick (record).
+2. Blend in the cold butter; cool below 10 °C within 90 min (record).
+## SHELLS · MERINGUE
+1. Boil sugar and water to 118 °C (probe); pour onto whites whipped to soft peak; whip until cool.
+2. Fill the shells with 11 g curd ≤ 2 h before service; pipe a meringue kiss; torch.
+3. Label with date and allergens (gluten, egg, milk).
+4. To serve: 20 g per canapé (12 g lemon curd, 10 g shell).
+st Curd 0–4 °C 5 days.
+
+@@ 6be21008
+## BASE
+1. Crush the biscuits; mix with the butter.
+2. Press 5 g into 50 lined mini muffin cups.
+## CHEESECAKE · COMPOTE
+1. Beat the cheese with 150 g sugar smooth; add eggs one by one, then sour cream, vanilla and zest.
+2. Fill the cups; bake at 150 °C 18 min with a water tray; core ≥ 72 °C.
+3. Cool below 10 °C within 90 min; chill 4 h.
+4. Cook the berries with 50 g sugar 3 min; thicken with starch; cool; top 2 g.
+5. Label with date and allergens (gluten, egg, milk).
+6. To serve: 1 mini cheesecake (25 g) in a paper case with 2 g compote and 1 berry, at 4–8 °C.
+st 0–4 °C 4 days.
+
+@@ 8c492edb
+## MOUSSE
+1. Soak the gelatine; boil 150 g of the cream; pour over the chocolate with the gelatine; emulsify; cool to 30 °C.
+2. Fold in the purée and the remaining cream whipped to soft peak.
+3. Pipe 30 g into cups; set 3 h at 0–4 °C.
+## TOPPING
+1. Top each cup with crushed amaretti, a raspberry and a mint tip.
+2. Label with date and allergens (milk, gluten, egg, nuts from amaretti).
+3. To serve: 1 cup (35 g) on a chilled tray with a white chocolate shaving and a mini spoon, at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ 269fb789
+## BROWNIE
+1. Melt the chocolate with the butter.
+2. Whisk in sugar and eggs; fold in flour, cocoa and salt.
+3. Bake at 170 °C 20–22 min (centre just set); cool; chill; cut 3.5 cm squares.
+## SALTED CARAMEL
+1. Caramelise the sugar dry to amber; deglaze with hot cream; whisk in butter and salt; cool.
+2. Pipe 4 g on each square; add a flake of fleur de sel.
+3. Label with date and allergens (gluten, egg, milk).
+4. To serve: 1 bite (20 g) in a paper case, at room temperature.
+st 0–4 °C 4 days.
+
+@@ ed050519
+## JELLY
+1. Soak the gelatine 10 min.
+2. Warm purée, sugar and lemon to 60 °C; dissolve the gelatine.
+3. Add the cold prosecco gently (keeps the bubbles).
+4. Pour 34 ml over diced strawberries in shot glasses; set at least 4 h at 0–4 °C.
+## VANILLA CREAM
+1. Whip the cream with sugar and vanilla seeds to soft peak; pipe 5 g on each shot; add a strawberry slice.
+2. Label with date and allergens (milk, sulphites); contains alcohol.
+3. To serve: 1 shot glass (50 g) with a mini spoon, at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ 57738fe8
+## SKEWERS
+1. Quarter the artichokes; drain well on paper.
+2. Halve the cherry tomatoes.
+3. Thread: olive, basil leaf, artichoke, sun-dried tomato, tomato half.
+4. Keep at 0–4 °C on lined trays.
+5. Brush with oil and balsamic just before service.
+6. Allergens: sulphites (balsamic, sun-dried tomatoes).
+7. Assemble on chilled trays in batches of 25; keep the cured meat at 0–4 °C until the skewers go on (record fridge temperature).
+8. QC: every skewer 4 items, straight, no oil pooling on the tray; label with time and allergens; display max 2 h at room temperature, then discard.
+9. To serve: 1 skewer (15 g) on a chilled tray or slate in rows of 6; pass or display at ≤ 8 °C, max 2 h.
+st 0–4 °C 24 h.
+
+@@ b70ce92c
+## TOSTADAS
+1. Cut 5 cm rounds from the tortillas.
+2. Fry at 180 °C 45 s until crisp; drain; salt; store airtight.
+## AVOCADO · ONION
+1. Slice the onion fine; pour over hot vinegar with sugar and salt; cool 30 min.
+2. Crush the avocado with lime, chopped jalapeño and salt ≤ 1 h ahead; film on the surface.
+3. Pipe 10 g on each tostada; add pickled onion and a coriander leaf.
+4. Allergens: none.
+5. To serve: 1 tostada (18 g) topped to order with 1 lime zest twist; serve within 15 min.
+st Tostadas airtight 48 h.
+
+@@ 10476c3d
+## FILLING
+1. Beat the blue cheese and cream cheese smooth.
+2. Dice the pears 4 mm; toss in lemon.
+## ENDIVE
+1. Separate 6–8 cm leaves; refresh in iced water; dry.
+2. Pipe 6 g cheese; add 4 g pear, a walnut piece, a drop of honey and a chive ≤ 1 h before service.
+3. Label filling with date and allergens (milk, nuts).
+4. Separate the endive leaves no more than 2 h before service; keep in iced water 5 min, then drain and dry on paper so the filling sticks.
+5. Pipe 12 g per leaf; QC: leaves same length, no browning at the cut; label (milk, nuts) and hold at 0–4 °C max 4 h.
+6. To serve: 1 endive leaf (16 g) on a chilled tray, at 8–10 °C.
+st Filling 0–4 °C 48 h.
+
+@@ ce48d753
+## PARCELS
+1. Layer 3 filo sheets, brushing each with butter; cut 8 cm squares.
+2. Place 9 g brie, 3 g cranberry, chopped walnut and thyme in the centre.
+3. Gather into a purse; brush with butter.
+4. Keep raw parcels at 0–4 °C, covered.
+5. Bake at 190 °C 10–12 min until golden; core ≥ 75 °C.
+6. Label raw parcels with date and allergens (gluten, milk, nuts).
+7. To serve: 1 parcel (20 g), baked to order, on a warm tray with 1 g cranberry on top; serve within 20 min.
+st Raw parcels 0–4 °C 24 h; −18 °C 1 month.
+
+@@ 13448b69
+## SPOON FILLING
+1. Peel, seed and dice the tomatoes 4 mm.
+2. Dress with very fine shallot, oil, salt and pepper; keep at 0–4 °C.
+3. Tear the burrata; drain in a sieve.
+4. Assemble ≤ 30 min before service; keep at ≤ 5 °C.
+5. Spoon 8 g tomato and 10 g burrata.
+6. Add 1 g pesto and flaky salt.
+7. Allergens: milk, nuts (pesto).
+8. Tear the burrata only at service; keep it whole in its whey at 0–4 °C (record) and use within 24 h of opening.
+9. QC: spoons wiped clean, no liquid running on the tray; label with milk; hold filled spoons at 0–4 °C max 1 h, display max 1 h, then discard.
+10. To serve: 1 spoon (20 g) on a chilled tray.
+st Assemble to order.
+
+@@ d4947bc9
+## CAPRESE
+1. Drain the bocconcini; marinate in oil, salt and pepper 15 min at 0–4 °C.
+2. Reduce the balsamic by half to a glaze; cool.
+3. Thread: cherry tomato, basil leaf, bocconcino.
+4. Keep at 0–4 °C on lined trays.
+5. Drizzle with glaze just before service.
+6. Allergens: milk, sulphites.
+7. Pick basil leaves into iced water 2 min, drain and pat dry; thread just before assembly so the leaves stay green.
+8. QC: tomato cut side up, no oil drips; label (milk); hold at 0–4 °C max 4 h; display max 2 h at room temperature, then discard.
+9. To serve: 1 skewer (22 g) on a chilled tray with 1 g balsamic dot and 0.2 g flaky salt; hold at ≤ 8 °C, max 2 h.
+st 0–4 °C max 6 h.
+
+@@ 423f1f50
+## CAULIFLOWER
+1. Cut 3 cm florets; blanch 2 min; dry well.
+2. Whisk rice flour, starch, salt and ice-cold sparkling water to a batter.
+3. Dip; fry at 180 °C 3 min until crisp; core ≥ 75 °C; drain.
+## GOCHUJANG GLAZE
+1. Simmer gochujang, soy, vinegar, sugar and garlic 2 min; add sesame oil.
+2. Toss the hot florets in the glaze; add sesame, spring onion and a pick; allergens (gluten, soya, sesame).
+3. To serve: 25 g per canapé (21 g cauliflower, 4.4 g glaze).
+st Fry and glaze to order.
+
+@@ 689c94e8
+## MAC & CHEESE
+1. Cook the macaroni 2 min under al dente; drain.
+2. Make a béchamel; melt in the cheeses and mustard; fold in the pasta; core ≥ 75 °C.
+3. Press into a lined tray 3 cm deep; cool below 10 °C within 90 min (record); chill 4 h; cut 3 cm cubes.
+## COATING · AIOLI
+1. Flour, egg and panko each cube.
+2. Fry at 175 °C 2–3 min; core ≥ 75 °C (record).
+3. Label crumbed cubes with date and allergens (gluten, egg, milk, mustard).
+4. To serve: 1 bite (25 g) with 2 g paprika-garlic aioli.
+st Crumbed 0–4 °C 48 h; −18 °C 1 month.
+
+@@ d86f7d4e
+## CUCUMBER · FETA
+1. Score the cucumber skin with a fork; cut 1.5 cm slices; scoop a small hollow; drain on paper.
+2. Blend feta, cream cheese, yoghurt, lemon zest and pepper to a pipeable cream.
+3. Pipe 8 g on each slice.
+4. Top with a dill sprig, a sliver of olive and a drop of oil.
+5. Assemble ≤ 2 h before service; keep at ≤ 5 °C.
+6. Label feta cream with date and allergens (milk).
+7. To serve: 1 cucumber round (18 g) on a chilled tray; hold at ≤ 8 °C, max 2 h.
+st Feta cream 0–4 °C 72 h.
+
+@@ c69b47c6
+## GAZPACHO
+1. Blend tomatoes, cucumber, pepper and garlic 3 min.
+2. Add vinegar, sugar and salt; emulsify in the oil.
+3. Pass through a fine sieve; chill at least 4 h at 0–4 °C.
+## BASIL OIL · GARNISH
+1. Blanch the basil 5 s; refresh; blend with the oil 2 min; strain.
+2. Pour 56 g into chilled shot glasses; add 3 drops basil oil and 2 mm cucumber dice; allergens (sulphites from sherry vinegar).
+3. To serve: 60 g gazpacho per shot glass with 1 g basil oil, at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ 44cb112b
+## LOLLIPOPS
+1. Beat the goat and cream cheese with pepper.
+2. Roll 12 g balls; chill 30 min at 0–4 °C.
+3. Chop the pistachios finely.
+4. Roll the balls in pistachio; insert lollipop sticks.
+5. Warm the honey with thyme to 40 °C.
+6. Drizzle just before service.
+7. Label with date and allergens (milk, nuts).
+8. Roll 15 g balls with gloved hands, chill 20 min at 0–4 °C to firm before coating; QC: balls round and even, coating covers fully.
+9. Insert the sticks after chilling; label (milk, nuts if used); hold at 0–4 °C max 24 h covered.
+10. To serve: 1 lollipop (15 g) on a chilled tray or stood in a block, at 8–10 °C.
+st 0–4 °C 48 h (without honey).
+
+@@ fd597646
+## HALLOUMI
+1. Cut the halloumi into 50 batons of 18 g (1.5 × 1.5 × 6 cm); dry on paper.
+2. Toss in the flour mixed with half the za'atar.
+3. Fry at 180 °C 1½–2 min until golden; drain; dust with the remaining za'atar.
+## GARNISH
+1. Whisk the yoghurt smooth; pick the mint.
+2. Label cut halloumi with date and allergens (milk, gluten, sesame).
+3. To serve: 1 halloumi fry upright in a cone or on a spoon of 2 g yoghurt, 1 g molasses, pomegranate seeds and mint; serve at ≥ 60 °C within 10 min.
+st Cut halloumi 0–4 °C 48 h. Fried: serve at once.
+
+@@ 83304a29
+## HUMMUS
+1. Blend the warm chickpeas with tahini, lemon, garlic, cumin and salt 3 min.
+2. Add ice-cold water until silky; finish with oil; cool below 10 °C within 90 min.
+## CRUDITÉS
+1. Cut the vegetables into 8 cm × 6 mm batons; keep in iced water; dry.
+2. Pipe 20 g hummus into each cup; stand 3 batons; dust with paprika; add a drop of oil.
+3. Label hummus with date and allergens (sesame); vegan.
+4. To serve: 1 cup (40 g) on a tray, at 8–12 °C within 2 h.
+st Hummus 0–4 °C 72 h.
+
+@@ 1d73f3dc
+## CROSTINI
+1. Slice the baguette 1 cm; brush with oil.
+2. Toast at 180 °C 8–10 min; cool; store airtight.
+## MUSHROOM TOPPING
+1. Chop the mushrooms 5 mm; sauté in batches in very hot butter until all liquid evaporates and they brown.
+2. Add shallots, garlic and thyme 2 min; season; cool below 10 °C within 90 min.
+3. Spread 3 g cream cheese on each crostino; top with 14 g mushrooms; finish with parsley.
+4. Label mushrooms with date and allergens (gluten, milk).
+5. To serve: 1 crostino (25 g) with 1 thyme tip and 0.5 g vegetarian hard cheese; serve warm.
+st Mushrooms 0–4 °C 48 h.
+
+@@ 08632af8
+## FALAFEL
+1. Soak the dried chickpeas 12 h; drain.
+2. Pulse with the thawed peas, onion, garlic and herbs to a coarse crumb (not a paste).
+3. Mix in spices, baking powder and salt; chill 30 min.
+4. Shape 50 balls of 17 g; fry at 175 °C 3 min until deep golden; core ≥ 75 °C (record); drain.
+## LEMON TAHINI
+1. Whisk tahini, lemon, water, garlic and salt to a pourable sauce.
+2. Label with date and allergens (sesame); vegan.
+3. To serve: 1 falafel on a pick over 3 g lemon tahini with a mint leaf; serve at ≥ 60 °C within 15 min.
+st Falafel mix 0–4 °C 24 h. Tahini sauce 0–4 °C 5 days.
+
+@@ d348a454
+## CROSTINI
+1. Slice the baguette 1 cm on the bias; brush with oil.
+2. Bake at 170 °C 8 min; cool.
+## ROMESCO · VEGETABLES
+1. Toast the almonds at 160 °C 8 min; blend with peppers, garlic, vinegar, paprika, oil and salt to a coarse paste.
+2. Slice courgette and aubergine 5 mm; oil; chargrill; cut 3 cm.
+3. Spread 6 g romesco; top with vegetables, a flaked almond and parsley ≤ 1 h before service.
+4. Label romesco with date and allergens (gluten, nuts, sulphites).
+5. To serve: 1 crostino (20 g) with 1 basil leaf, at room temperature.
+st Romesco 0–4 °C 5 days.
+
+@@ 4da78aa9
+## PASTRY
+1. Roll the puff 2.5 mm; dock; cut 50 rounds with a 5 cm cutter; chill 20 min.
+2. Bake between two trays at 190 °C 12–14 min until golden and flat; cool.
+## TOPPING
+1. Slice the tomatoes 4 mm; season with oil and salt.
+2. Spread 2 g olive paste on each disc; overlap 3 tomato slices; bake at 200 °C 3 min.
+3. Label with date and allergens (gluten, milk).
+4. Cool the baked bases on a wire rack 10 min so the bottom stays crisp; store dry in an airtight box up to 24 h.
+5. QC: tops golden, bases flat and cooked through; label (gluten, milk); hold assembled tarts at room temperature max 2 h, then discard.
+6. To serve: 1 tart (16 g) with a basil leaf; serve warm within 20 min.
+st Baked pastry airtight 48 h. Olive paste 0–4 °C 2 weeks. Sliced tomatoes 0–4 °C 6 h.
+
+@@ 1ea6b1bc
+## CUBES
+1. Cut the watermelon into 2.5 cm cubes; drain on paper.
+2. Cut the feta into 2 × 2 × 0.8 cm slabs.
+3. Stack feta on melon.
+4. Add a mint leaf, lime zest, a drop of oil and pepper; secure with a pick.
+5. Assemble ≤ 1 h before service; keep at 0–4 °C.
+6. Label with date and allergens (milk).
+7. Crumble or dice the feta 5 mm; keep at 0–4 °C until assembly (record fridge temperature).
+8. QC: cubes same size, top flat, no juice pooling; label (milk); hold at 0–4 °C max 2 h, display max 1 h, then discard.
+9. To serve: 1 cube (20 g) on a chilled tray with 0.1 g flaky salt, at 6–8 °C.
+st Cut melon 0–4 °C 24 h.
+
+@@ 43296469
+## CROSTINI
+1. Slice the baguette 7 mm on the bias (50); brush with oil.
+2. Bake at 170 °C 8 min until crisp; cool.
+## RICOTTA & GRAPES
+1. Whip the drained ricotta with lemon zest and salt 2 min until light; fill a piping bag.
+2. Roast the grapes with 10 g honey and thyme at 200 °C 10 min until blistered; cool.
+3. Label with date and allergens (gluten, milk).
+4. To serve: crostino (6 g), 8 g ricotta, 1–2 roast grapes (5 g), 0.5 g honey, pepper and a thyme leaf; serve at 12–15 °C within 45 min.
+st Whipped ricotta 0–4 °C 48 h. Roast grapes 0–4 °C 72 h. Crostini airtight 48 h.

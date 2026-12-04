@@ -1,0 +1,371 @@
+#! Method rewrite batch 11a · 04.12.2026 · Balkan meze and starters, African fritters, diner stew, bowl food (cold, hot, sweet), pub starters.
+
+@@ 988c61fd
+## PLATE
+1. Keep the pršut and cheese at 0–4 °C until plating.
+2. Slice the pršut paper-thin by machine just before service; lay in loose folds.
+3. Cut the cheese into thin triangles; tomatoes in wedges; cucumber in 1 × 6 cm batons.
+4. Plate per portion: 50 g pršut, 50 g cheese, 15 g kajmak, 20 g olives, 50 g vegetables.
+5. Drizzle the oil over the vegetables only.
+## SERVICE
+1. Discard plates left at room temperature more than 2 h; label opened cheese and kajmak with date; allergens (milk).
+2. To serve: 150 g per portion at once with bread; ideal with a glass of red Vranac.
+st Cured ham and cheese 0–4 °C. Plated max 2 h at room temperature.
+
+@@ f89a8594
+## VEGETABLES
+1. Roast the peppers, aubergines, tomatoes and chillies at 230 °C 25–35 min until blistered and soft.
+2. Sweat the peppers in a covered bowl 15 min.
+3. Peel all the vegetables; seed the peppers; drain in a colander 20 min.
+## FINISH
+1. Chop finely by hand (not a purée).
+2. Stir in crushed garlic, oil, vinegar and salt; rest 1 h; finish with chopped parsley.
+3. Cool below 10 °C within 90 min (record); cover with a film of oil.
+## SERVICE
+1. Label with date and allergens (none).
+2. To serve: 80 g per portion in a small bowl with bread and white cheese, at room temperature.
+st 0–4 °C 4 days, covered with a film of oil.
+
+@@ 83a9dc20
+## CHEESE
+1. Cut the kashkaval into 150 g slabs 1.5 cm thick.
+2. Coat: flour, egg, breadcrumbs, egg, breadcrumbs (double crumb seals the cheese).
+3. Freeze 20 min so the cheese does not run before the crust sets.
+4. Heat the oil to 180 °C (probe); fry 60–90 s per side until golden; drain; rest 1 min.
+## SERVICE
+1. Label breaded slices with date and allergens (gluten, egg, milk).
+2. To serve: 1 kashkaval slab (150 g) per portion on a warm plate, 30 g blueberry jam alongside; serve at once.
+st Breaded raw slices 0–4 °C 72 h or −18 °C 1 month. Fry to order.
+
+@@ d43f5f94
+## FRITTERS
+1. Grate the courgettes coarsely; salt 15 min; squeeze very dry in a cloth.
+2. Mix with crumbled sirene, eggs, flour, chopped dill, sliced spring onion, garlic and pepper.
+3. Heat 1 cm oil to 170 °C.
+4. Fry 40 g spoonfuls 2–3 min per side until golden; core ≥ 75 °C (record).
+5. Drain on paper.
+## SERVICE
+1. Label batter with time and allergens (gluten, egg, milk); fry within 1 h.
+2. To serve: 4 fritters (200 g) per portion on a warm plate, garlic yoghurt alongside; serve at once.
+st Batter: fry within 1 h. Fried 0–4 °C 48 h; reheat at 200 °C to ≥ 75 °C.
+
+@@ 9c520502
+## PLATE
+1. Keep the meats and cheeses at 0–4 °C until plating.
+2. Slice the lukanka 2 mm on the bias just before service.
+3. Cut the sirene into 2 cm cubes and the kashkaval into thin batons.
+4. Plate per portion: 40 g lukanka, 40 g sirene, 30 g kashkaval, 20 g pickles, 10 g olives, 10 g tomato.
+## SERVICE
+1. Discard plates left out more than 2 h; allergens (milk, sulphites possible in lukanka; check label).
+2. To serve: 150 g per portion at once with bread and rakia.
+st Cured meats and cheese 0–4 °C. Plated max 2 h at room temperature.
+
+@@ f81799bd
+## PEPPERS
+1. Wash and dry the peppers completely (wet peppers spit).
+2. Pierce each once with a knife tip (prevents bursting).
+3. Heat the oil to 170 °C (probe); fry 3–4 min until blistered; drain; salt.
+## DRESSING
+1. Crush the garlic; mix with the vinegar; chop the parsley.
+2. Pour over the hot peppers; scatter parsley; cool below 10 °C within 90 min if stored.
+3. Label with date and allergens (none).
+4. To serve: 120 g per portion in a warm dish with the dressing; serve warm or at room temperature.
+st Room temperature max 2 h, or 0–4 °C 72 h in the dressing.
+
+@@ 109447de
+## LYUTIKA
+1. Roast the hot peppers with the kapia at 230 °C 20 min; sweat covered 10 min; peel.
+2. Grill or char the tomatoes; peel.
+3. Pound (or chop by hand, do not blend) peppers, tomatoes and garlic to a coarse paste.
+4. Fold in the crumbled sirene, oil, vinegar and chopped parsley; season.
+5. Cool below 10 °C within 90 min (record).
+## SERVICE
+1. Label with date and allergens (milk).
+2. To serve: 60 g per portion in a small bowl with warm bread or grilled meat, at ≤ 8 °C.
+st 0–4 °C 72 h covered.
+
+@@ bfe874cc
+## BRAINS
+1. Soak the brains in cold salted water 2 h at 0–4 °C; peel off the membrane and blood vessels.
+2. Poach in water with vinegar, bay and salt 10 min below the boil (90 °C).
+3. Cool in the liquid below 10 °C within 90 min (record); cut 2 cm slices.
+## COAT
+1. Flour, egg and crumb each slice.
+2. Fry at 175 °C 2 min until golden; core ≥ 75 °C (record).
+3. Mix yoghurt with crushed garlic; cut lemon wedges; label with allergens (gluten, egg, milk).
+4. To serve: 150 g per portion with lemon wedges and garlic yoghurt.
+st Poached brains 0–4 °C 24 h. Fry to order.
+
+@@ a0187753
+## AUBERGINE
+1. Slice the aubergines 1 cm lengthwise; salt; drain 30 min; pat dry.
+2. Brush with 80 g of the oil.
+3. Grill on a hot ridged grill 3 min per side until marked and soft.
+## DRESSING
+1. Pound the garlic with salt; mix with the vinegar, remaining oil and chopped parsley.
+2. Spoon over the warm slices.
+3. Cool below 10 °C within 90 min if held.
+## SERVICE
+1. Label with date and allergens (milk from sirene).
+2. To serve: 150 g per portion warm or at room temperature, sirene crumbled on top.
+st 0–4 °C 48 h; bring to room temperature 30 min before service.
+
+@@ b7d4e6c5
+## FISH
+1. Gut the goby and remove the heads (scale if large); rinse; dry well.
+2. Salt 15 min at 0–4 °C.
+3. Toss in the flour mixed with cornmeal; shake off.
+4. Fry at 180 °C 3–4 min until crisp; core ≥ 75 °C (record).
+## SAUCE
+1. Grate the cucumber; squeeze dry; mix with crushed garlic, chopped dill and salt into the yoghurt.
+2. Keep at 0–4 °C.
+## GARNISH
+1. Cut the lemons into wedges.
+## SERVICE
+1. Label sauce with date; allergens (gluten, fish, milk).
+2. To serve: 200 g fried goby per portion on a warm plate, lemon wedges and yoghurt sauce alongside; serve at once.
+st Fresh fish 0–2 °C on ice max 24 h. Fry to order.
+
+@@ 6fd938ff
+## CHEESE
+1. Cut the sirene into 150 g slabs; soak in cold water 30 min if very salty; pat completely dry.
+2. Flour, egg, breadcrumbs, egg, breadcrumbs (double crumb seals the cheese).
+3. Chill 30 min at 0–4 °C.
+4. Fry at 175 °C 90 s per side until golden; drain on a rack.
+## SERVICE
+1. Toast the walnuts at 160 °C 8 min; label breaded slices with date and allergens (gluten, egg, milk, nuts).
+2. To serve: 1 cheese slab (150 g) per portion on a warm plate, 15 g honey and 8 g walnuts on top; serve at once.
+st Breaded raw slices 0–4 °C 48 h or −18 °C 1 month (fry from frozen at 165 °C).
+
+@@ 23af8835
+## CURE
+1. Trim the loin of silverskin; keep a 5 mm fat cap; weigh.
+2. Weigh salt, nitrite and sugar exactly for the meat weight (record the nitrite dose).
+3. Rub in; vacuum-pack; cure at 0–4 °C 10 days, turning daily.
+## COATING
+1. Rinse; dry 24 h at 0–4 °C; roll in savory, paprika and crushed pepper.
+2. Wrap in muslin; tie; weigh (record start weight).
+3. Hang at 12–14 °C, 75–80 % RH for 3–4 weeks to 40 % weight loss (record weekly).
+## SERVICE
+1. Slice paper-thin by machine; label with date and allergens (none; nitrite cured).
+2. To serve: 40 g per portion on a charcuterie board, at 12–16 °C.
+st Vacuum 0–4 °C 3 months. HACCP: nitrite dose and weight-loss log.
+
+@@ d02d7a5d
+## FISH
+1. Small fish (up to 8 cm) are fried whole; on larger ones pull out the guts with the head.
+2. Rinse; drain well on a cloth; keep at 0–2 °C.
+3. Toss in flour; shake in a sieve.
+4. Fry at 180 °C in batches 2–3 min until crisp; core ≥ 75 °C (record).
+5. Drain; salt with coarse salt immediately.
+## GARNISH
+1. Cut lemons into wedges; chop the parsley.
+## SERVICE
+1. Allergens: gluten, fish.
+2. To serve: 200 g per portion piled on a warm plate with coarse salt, parsley and lemon wedges; serve within 15 min.
+st Fresh fish 0–2 °C on ice max 24 h. Fry to order.
+
+@@ 46d4b391
+## CHEESE
+1. Drain the curd cheese in a sieve 30 min at 0–4 °C.
+2. Mix with half the sour cream and the salt until creamy but with texture.
+3. Slice the spring onions thin.
+4. Slice the dark bread 1.5 cm.
+5. Keep cheese and cream at 0–4 °C until plating; max 2 h out.
+6. Label with date and allergens (milk; gluten in bread).
+7. To serve: 100 g curd cheese per plate topped with 20 g sour cream, paprika and spring onion, dark bread alongside.
+st 0–4 °C 48 h. Service ≤ 2 h out of the fridge.
+
+@@ 2915e4dc
+## BAKE
+1. Divide the ajvar into 10 small clay dishes (100 g each).
+2. Crumble the feta over.
+3. Make a well; add half a beaten egg and a slice of chilli.
+4. Bake at 220 °C 10–12 min until bubbling and the egg is set; core ≥ 75 °C (record).
+5. Warm the lepinja.
+6. Label opened ajvar with date; allergens (egg, milk).
+7. Serve on a wooden board: the clay dish stays very hot.
+8. To serve: 1 clay dish (200 g) per portion straight from the oven, egg just set, bread alongside; serve at once.
+st Assemble to order. Opened ajvar 0–4 °C 7 days.
+
+@@ 0f5de255
+## FILLING
+1. Fry the mince 8 min until dry and browned.
+2. Add chopped onion, garlic, ginger and curry powder; cook 5 min; core ≥ 75 °C (record).
+3. Season; add chopped coriander.
+4. Cool below 10 °C within 90 min (record).
+5. Cut the pastry into 8 cm strips; fold into triangles with 20 g filling; seal with flour paste (40 pieces).
+6. Fry at 175 °C 3 min until golden; core ≥ 75 °C; drain.
+7. Label raw samosas with date and allergens (gluten).
+8. To serve: 4 sambos (125 g) per portion with sakay or lime.
+st Filled raw −18 °C 1 month. Fry to order.
+
+@@ 939d21e7
+## FRITTERS
+1. Soak the beans 12 h at 0–4 °C; rub off the skins under water; drain.
+2. Blend with onion, garlic, chilli and water to a thick, fluffy paste; beat 2 min.
+3. Add chopped coriander, soda and salt.
+4. Drop 30 g spoonfuls into oil at 175 °C; fry 4 min until deep golden; core ≥ 75 °C.
+## DIP
+1. Blend the mayonnaise with chillies and lemon juice.
+2. Label paste and dip with date and allergens (egg).
+3. To serve: 4 badjias (125 g) with 25 g dip per portion.
+st Bean paste 0–4 °C 24 h. Fry to order.
+
+@@ fd4984be
+## STEW
+1. Dice the onion, carrots and celery 1 cm; sweat in the butter 8 min.
+2. Add the flour; cook 2 min; whisk in the hot stock.
+3. Add the diced chicken (3 cm) and thyme; simmer 25 min; core ≥ 75 °C (record).
+4. Add the cream and peas; season.
+## DUMPLINGS
+1. Rub the cold butter into flour, baking powder and salt; stir in buttermilk and chopped parsley to a sticky dough.
+2. Drop 30 spoonfuls onto the simmering stew; cover; cook 15 min without lifting the lid; dumpling core ≥ 92 °C.
+3. Hold ≥ 63 °C max 2 h; label with date and allergens (gluten, milk, celery).
+4. To serve: 450 g chicken and dumplings in a warm deep bowl, 2 dumplings on top, 1 g parsley, 0.5 g black pepper; serve above 63 °C.
+st Cooked components 0–4 °C 48 h; reheat to core 75 °C.
+
+@@ b5745131
+## TOMATOES
+1. Cut the tomatoes into mixed wedges and halves; salt 10 min.
+2. Dress with oil, vinegar, finely sliced onion and torn basil.
+## WHIPPED FETA
+1. Blend feta, yoghurt, oil and lemon zest until smooth and light; keep at 0–4 °C.
+## ZA'ATAR CROUTONS
+1. Tear the bread into 1.5 cm pieces; toss with oil and za'atar; bake at 180 °C 10 min until crisp; cool.
+2. Assemble ≤ 30 min before passing: 30 g feta, 84 g tomatoes, croutons on top.
+3. Label components with date and allergens (gluten, milk, sesame).
+4. To serve: 120 g per bowl (84 g tomatoes, 30 g whipped feta, 9 g za'atar croutons); out of refrigeration max 1 h.
+st Components 0–4 °C 48 h; chilled bowls.
+
+@@ 267afd4d
+## CHICKEN & QUINOA
+1. Poach the chicken at 80 °C in salted water to core 75 °C (record); cool in the liquid below 10 °C within 90 min; dice 1.5 cm.
+2. Cook the quinoa 12 min; drain; cool below 10 °C within 90 min.
+3. Char the corn on the grill; cut off the kernels.
+4. Mix quinoa, corn, halved tomatoes, sliced spring onion and oil; season.
+## GREEN GODDESS
+1. Blend mayonnaise, yoghurt, avocado, herbs, anchovy, lemon and garlic until smooth and bright green.
+2. Assemble ≤ 30 min before passing: 66 g quinoa salad, 44 g chicken, 22 g dressing.
+3. Label with date and allergens (egg, fish, milk).
+4. To serve: 130 g per bowl (110 g chicken & quinoa, 22 g green goddess); out of refrigeration max 1 h.
+st Components 0–4 °C 48 h; chilled bowls.
+
+@@ 31028ee3
+## PRAWNS
+1. Thaw at 0–4 °C 12 h if frozen; drain and dry on paper.
+2. Dress with lemon at service only.
+## BLOODY MARY SAUCE
+1. Mix mayonnaise, ketchup, vodka, Worcestershire, horseradish, hot sauce and celery salt; adjust with lemon.
+2. Chill at 0–4 °C.
+## LEAVES & GARNISH
+1. Shred the gem 1 cm; dice the cucumber 5 mm; dice the avocado 1 cm with lime to order.
+2. Label components with date and allergens (crustaceans, egg, fish, celery, mustard).
+3. To serve: 24 g lettuce, 18 g avocado, 10 g cucumber, 36 g prawns, 15 g sauce, chives and paprika per bowl; serve at 4–8 °C within 20 min.
+st Thawed prawns 0–4 °C 24 h. Sauce 0–4 °C 5 days. Cut lettuce 0–4 °C 12 h.
+
+@@ 1cc20b91
+## TARTARE
+1. Use sashimi-grade salmon frozen at −20 °C 24 h (parasite control, record) and thawed at 0–4 °C.
+2. Dice 5 mm on a chilled board; keep on ice.
+3. Season in 1 kg batches ≤ 15 min before plating.
+## AVOCADO
+1. Dice or crush the avocado with lime and salt; cover the surface.
+## CRÈME & CRISP
+1. Mix the crème fraîche with chopped dill and zest; break the rye crisp into shards.
+2. Assemble: 30 g avocado, 70 g tartare, 10 g crème, a shard of rye crisp; label with allergens (fish, milk, mustard, gluten).
+3. To serve: 115 g per bowl (70 g tartare, 31 g avocado, 16 g crème & crisp), chilled; out max 30 min.
+st Tartare 0–2 °C, mix to order.
+
+@@ 66370f7b
+## SALAD
+1. Segment the oranges over a bowl; keep the juice.
+2. Pick the frisée to the yellow heart; wash and spin dry with the lamb's lettuce.
+3. Toast the walnuts at 160 °C 8 min.
+## WALNUT DRESSING
+1. Whisk walnut oil, vinegar, mustard, honey, fine shallot, salt and the orange juice.
+2. Dress the leaves; add 40 g duck, orange, walnuts and pomegranate per bowl; label with allergens (nuts, mustard, sulphites).
+3. To serve: 1 bowl (105 g) per guest, duck slices on the frisée, pomegranate on top, fork in each; carried at ≤ 8 °C.
+st Components 0–4 °C 48 h; plate ≤ 30 min before passing; out of refrigeration max 1 h.
+
+@@ e7ec8069
+## SAFFRON ORZO
+1. Bloom the saffron in 50 g hot stock.
+2. Sweat the shallots and garlic in oil; toast the orzo 2 min; deglaze with wine.
+3. Add the hot stock in stages; cook 10–12 min to loose al dente; finish with butter; core ≥ 75 °C.
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (record).
+## PRAWNS & CHORIZO
+1. Render the diced chorizo; sauté the prawns in its oil with chilli 2–3 min until just opaque; core ≥ 63 °C (record).
+2. Toss with zest and parsley; label with allergens (gluten, crustaceans, fish, milk, sulphites).
+3. To serve: 145 g per bowl (100 g saffron orzo, 46 g prawns & chorizo).
+st Orzo base cook-chill 0–4 °C 48 h, reheat with stock to ≥ 75 °C; prawns cooked to order.
+
+@@ 8f4c6d02
+## CHOCOLATE CRÉMEUX
+1. Chop the chocolate fine.
+2. Cook milk, cream, yolks, sugar and salt to 84 °C (anglaise, record).
+3. Pour over the chocolate; emulsify with a stick blender (no air).
+4. Pour 66 g into bowls; set 4 h at 3 °C.
+## TOPPING
+1. Label with date and allergens (egg, milk; soya if in the chocolate).
+2. Check the set: a spoon leaves a clean, glossy cut; garnish only when passing.
+3. To serve: 1 pot (90 g) with 12 g caramel, a quenelle of crème fraîche and cocoa nibs, garnished just before passing.
+st 0–4 °C 48 h.
+
+@@ a0e13745
+## BASE
+1. Crumble the shortbread; mix with the melted butter.
+2. Press 12 g into each bowl; pipe 40 g lemon curd on top; chill.
+## ITALIAN MERINGUE
+1. Cook sugar and water to 121 °C (probe); pour onto the whites whipping at medium speed.
+2. Whip until cool and stiff; pipe 23 g peaks; torch.
+## GARNISH
+1. Sprinkle with crushed freeze-dried raspberries; label with allergens (gluten, egg, milk).
+2. To serve: 1 bowl (85 g) per guest, meringue torched at the pass, spoon in each; served within 30 min of torching.
+st 0–4 °C 24 h; torch meringue ≤ 2 h before service.
+
+@@ 9eb355de
+## CRUMB
+1. Blitz the biscuits; mix with the melted butter; press 14 g into each bowl.
+## FILLING
+1. Beat cream cheese, icing sugar, zest, lime juice and vanilla smooth.
+2. Whip the cream to soft peaks; fold in; pipe 51 g; chill 3 h at 0–4 °C.
+## MANGO
+1. Dice two thirds of the mango 5 mm; blend the rest with sugar and lime; fold together.
+2. Spoon 25 g on top just before passing; label with date and allergens (gluten, milk).
+3. To serve: 90 g per bowl (14 g crumb, 51 g filling, 25 g mango).
+st 0–4 °C 48 h.
+
+@@ 8920c6ad
+## POSSET
+1. Boil the cream and sugar 3 min (record ≥ 85 °C).
+2. Off the heat whisk in the purée and lemon juice; rest 10 min; strain.
+3. Pour 74 g into bowls; set at least 4 h at 3 °C.
+## COCONUT CRUMBLE & FRUIT
+1. Rub flour, butter, sugar and coconut to crumbs; bake at 170 °C 12–14 min; cool.
+2. Top each posset with 6 g pulp and 10 g crumble just before passing; label with allergens (gluten, milk).
+3. To serve: 90 g per bowl (74 g posset, 16 g coconut crumble & fruit).
+st 0–4 °C 48 h.
+
+@@ 539efb8d
+## POTS
+1. Skin and flake the smokies, checking carefully for bones.
+2. Dice the tomatoes 5 mm, deseeded.
+3. Butter 12 ramekins; divide fish and tomato; season with pepper.
+4. Cover with cream; top with grated cheddar.
+5. Bake at 200 °C 12–15 min until bubbling; core ≥ 75 °C (record).
+6. Toast the sourdough; cut into soldiers.
+7. Label raw pots with date and allergens (fish, milk, gluten).
+8. To serve: 1 pot (130 g) on a warm plate, chives on the golden top, 2 toast soldiers; serve at once.
+st Assembled raw pots 0–4 °C 24 h.
+
+@@ de23f60c
+## KIDNEYS
+1. Halve the kidneys; remove the white core with scissors.
+2. Dust in flour seasoned with cayenne, mustard powder and salt.
+3. Sear in foaming butter 1 min per side; core ≥ 70 °C (record).
+4. Add Worcestershire, mustard, stock and cream; reduce 2 min to coat.
+5. Toast and butter the bread.
+6. Label trimmed kidneys with date and allergens (gluten, milk, mustard, fish from Worcestershire).
+7. To serve: 160 g per portion on hot buttered toast with chopped parsley.
+st Trimmed raw kidneys 0–4 °C 24 h; cook to order.
