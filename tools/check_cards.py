@@ -7,6 +7,9 @@ ids_all={a[0] for a in R}
 names=collections.Counter(a[1].lower() for a in R)
 cache={}; prob=collections.Counter(); ex={}
 def bad(k,id): prob[k]+=1; ex.setdefault(k,id)
+# Cards that are not eaten (reference sheets, curing/testing protocols, sugar and chocolate showpieces):
+# 0 kcal, no order lines and a whole-piece portion are correct for them.
+NOT_FOOD={'75c28c5d','7df9bc88','7c70ea23','0d20fb12','2d14c9d7','7a21f13d','7f220a45','fcc9eed5','ff3debd0','66408f78','32937ae0','de477b50','d328877a'}
 for a in R:
     rid,f=a[0],a[2]; slug=F[f][1]
     if slug not in cache:
@@ -28,9 +31,10 @@ for a in R:
         for st in s[3]:
             if not str(st).strip(): bad('empty step',rid)
     if not a[4] or a[4]<1: bad('batch<1',rid)
-    if a[5] is not None and isinstance(a[5],(int,float)) and a[5]>3000: bad('portion>3kg',rid)
-    if not a[8]: bad('no kcal',rid)
-    if not a[10]: bad('no order lines',rid)
+    if rid not in NOT_FOOD:
+        if a[5] is not None and isinstance(a[5],(int,float)) and a[5]>3000: bad('portion>3kg',rid)
+        if not a[8]: bad('no kcal',rid)
+        if not a[10]: bad('no order lines',rid)
     txt=json.dumps(x,ensure_ascii=False)
     if re.search(r'\\\\[<>*_#\[\]]',txt): bad('markdown escape',rid)
     if re.search(r'\bTTKs?\b',txt): bad('TTK abbreviation',rid)
