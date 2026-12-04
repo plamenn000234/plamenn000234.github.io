@@ -1,0 +1,337 @@
+#! Method rewrite batch 17b · 04.12.2026 · Classic bar specs (sours, stirred, tiki and brunch), banquet beverage stations, pizzette and coffee and tea specials.
+
+@@ b4c7389e
+## SPEC
+1. Chill a coupe; juice the limes per shift; use pasteurised egg white only, kept at 0–4 °C.
+2. Measure the pisco, lime, syrup and egg white into a shaker.
+3. Dry-shake without ice 10 s to build the foam, then shake hard with ice 10 s.
+4. Double strain into the coupe; let the foam settle 10 s.
+5. Drop 3 dots of Angostura on the foam and swirl with a pick. Allergens (eggs); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 175 g in the chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 39569bfa
+## SPEC
+1. Chill a coupe; juice the lemons per shift.
+2. Rim half the coupe with sugar.
+3. Measure the cognac, orange liqueur and lemon into a shaker.
+4. Shake hard with cubed ice 10–12 s; double strain into the coupe.
+5. Orange twist optional; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 120 g in the sugar-rimmed coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 0b88c4c4
+## SPEC
+1. Juice the lemons per shift; use pasteurised egg white only, kept at 0–4 °C.
+2. Measure the bourbon, lemon, syrup and egg white into a shaker.
+3. Dry-shake without ice 10 s to build the foam, then shake hard with ice 10 s.
+4. Strain over fresh ice in a rocks glass (or into a chilled coupe).
+5. Drop 3 dots of Angostura on the foam. Allergens (eggs); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 155 g in a rocks glass or coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 5a32df07
+## SPEC
+1. Chill a rocks glass or coupe; prepare orange peels per shift.
+2. Measure the bourbon, Campari and vermouth into a mixing glass.
+3. Stir with cubed ice 30–40 s until well chilled (about 25 % dilution).
+4. Strain over a large cube (or up into the coupe).
+5. Express the orange peel over the top. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 115 g over a large cube, orange twist.
+st Made to order. Opened vermouth 0–4 °C 4 weeks.
+
+@@ edec901d
+## SPEC
+1. Keep the martini glass in the freezer.
+2. Measure the gin, vermouth and bitters into a mixing glass.
+3. Stir 40–50 s with very cold, dry ice.
+4. Strain into the frozen glass.
+5. Express a lemon twist (or an olive on request; "dirty" = +5 g brine). Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 90 g in the frozen martini glass.
+st Made to order. Opened vermouth 0–4 °C 4 weeks.
+
+@@ 255d2630
+## SPEC
+1. Keep the coupe in the freezer.
+2. Measure the rye, vermouth and 2 dashes of bitters into a mixing glass.
+3. Stir with cubed ice 30–40 s until well chilled (about 25 % dilution).
+4. Strain into the frozen coupe.
+5. Garnish with a cherry on a pick. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 100 g in the frozen coupe.
+st Made to order. Opened vermouth 0–4 °C 4 weeks.
+
+@@ b455ae3a
+## SPEC
+1. Chill a coupe; prepare orange peels per shift.
+2. Measure the gin, vermouth, maraschino and bitters into a mixing glass.
+3. Stir with cubed ice 30–40 s until well chilled (about 25 % dilution).
+4. Strain into the chilled coupe.
+5. Express an orange twist. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 120 g in the chilled coupe.
+st Made to order. Opened vermouth 0–4 °C 4 weeks.
+
+@@ 3d20fd83
+## SPEC
+1. Chill a rocks glass; prepare orange peels per shift.
+2. Measure the gin, Campari and vermouth into a mixing glass.
+3. Stir with cubed ice 30–40 s until well chilled (about 25 % dilution).
+4. Strain over a large cube.
+5. Express the orange peel over the top and drop it in. Allergens (sulphites); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 115 g over a large cube in a rocks glass.
+st Made to order. Opened vermouth 0–4 °C 4 weeks.
+
+@@ 55365671
+## SPEC
+1. Chill a rocks glass; prepare orange peels per shift.
+2. Measure the syrup, bitters and bourbon into a mixing glass.
+3. Stir with a few cubes 40 s.
+4. Strain over a large cube.
+5. Express the orange peel over the drink, rim the glass with it and drop it in; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 85 g over a large cube in a rocks glass.
+st Made to order. Syrups 0–4 °C 2 weeks.
+
+@@ 478cf589
+## SPEC
+1. Chill a rocks glass.
+2. Rinse the chilled glass with the absinthe; discard the excess.
+3. Measure the rye, syrup and bitters into a mixing glass; stir with ice 30 s.
+4. Strain into the glass (no ice).
+5. Express the lemon peel over it and discard; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 80 g in the absinthe-rinsed glass, no ice.
+st Made to order. Syrups 0–4 °C 2 weeks.
+
+@@ 630af2b8
+## SPEC
+1. Juice the lemons per shift; use pasteurised egg white only, kept at 0–4 °C.
+2. Measure the amaretto, bourbon, lemon, syrup and egg white into a shaker.
+3. Dry-shake without ice 10 s, then shake hard with ice 10 s.
+4. Strain over fresh ice in a rocks glass.
+5. Garnish with lemon peel and a cherry. Allergens (eggs); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 140 g over ice in a rocks glass.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+@@ 3a6871a0
+## SPEC
+1. Juice the lemons per shift; wash and cut the celery stalks; keep at 0–4 °C.
+2. Measure the vodka, tomato juice, lemon, Worcestershire, Tabasco, celery salt and pepper into a shaker tin with ice.
+3. Roll between two tins 6–8 times (do not shake: keeps the tomato silky).
+4. Strain over fresh ice in a highball.
+5. Garnish with the celery stick, a lemon wedge and cracked pepper. Allergens (fish, celery, sulphites); 18+ only.
+6. To serve: 230 g in a highball over ice.
+st Made to order. Opened tomato juice 0–4 °C 72 h.
+
+@@ afa84ad4
+## SPEC
+1. Wash the limes; cut half a lime into 4 wedges; remove the white core (bitter).
+2. Muddle firmly with the sugar in the glass to extract juice and oils.
+3. Add the cachaça; fill with crushed ice; churn 10 s.
+4. Top up with crushed ice.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 140 g in a rocks glass with crushed ice and a short straw.
+st Made to order.
+
+@@ 08bd6ddd
+## SPEC
+1. Juice the limes per shift; keep the orgeat at 0–4 °C.
+2. Measure everything except the dark rum into a shaker; shake with crushed ice 8 s.
+3. Dump into a rocks glass; top with crushed ice.
+4. Float the dark rum on top.
+5. Garnish with a mint sprig and the spent lime shell. Allergens (nuts, orgeat); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 150 g in a rocks glass with crushed ice.
+st Made to order. Orgeat 0–4 °C 2 weeks.
+
+@@ f3328339
+## SPEC
+1. Chill a hurricane glass; shake the cream of coconut tin before use.
+2. Measure the rum, cream of coconut, pineapple and lime into the blender.
+3. Blend with 150 g crushed ice until smooth and thick, 15 s.
+4. Pour into the chilled glass.
+5. Garnish with a pineapple wedge and a cherry; no declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 300 g in the chilled glass with a straw.
+st Made to order. Opened cream of coconut 0–4 °C 5 days.
+
+@@ 942ce0d6
+## SPEC
+1. Keep the cream at 0–4 °C.
+2. Fill a rocks glass with ice; measure the vodka and coffee liqueur over it; stir.
+3. Shake the cream briefly in a tin to thicken lightly.
+4. Float the cream over the back of a spoon.
+5. Allergens (milk); 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 120 g in a rocks glass, cream layer on top.
+st Made to order; cream 0–4 °C.
+
+@@ bd84354c
+## LEMONADE
+1. Squeeze about 60 lemons the same day; strain; keep at 0–4 °C.
+2. Dissolve the sugar in 2 kg hot water; cool; add the remaining cold water and the lemon juice.
+3. Check sweetness: 10–11 °Bx (refractometer); adjust with water.
+4. Chill to ≤ 5 °C; label with name, date and use-by; no declared allergens.
+5. Hold in dispensers with an ice core; add mint sprigs per dispenser.
+6. Add ice at service; refill every 30 min; discard after 2 h at ambient.
+7. To serve: 250 g in a glass with a lemon wheel.
+st Base without ice 0–4 °C 48 h.
+
+@@ 060fe3a8
+## ICED TEA
+1. Brew the tea in 8 kg water at 95 °C for 4 min; strain (longer turns bitter).
+2. Dissolve the sugar in the hot tea; add the remaining cold water, peach purée and lemon juice.
+3. Chill fast in an ice bath to ≤ 5 °C within 60 min (record).
+4. Label with name, date and use-by; no declared allergens.
+5. Hold in dispensers at ≤ 8 °C; add ice at service; discard after 4 h.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g over ice with a lemon slice.
+st 0–4 °C 48 h.
+
+@@ 0c7b3819
+## WATER
+1. Wash the cucumber and limes in clean water; slice 3 mm; pick the mint.
+2. Fill 3 dispensers with chilled water (≤ 5 °C), cucumber, lime and mint; infuse 30 min.
+3. Label with time made; no declared allergens.
+4. Hold with an ice core; top up with fresh water; replace the fruit after 4 h.
+5. Discard everything after 6 h; wash and sanitise the dispensers.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g in a glass.
+st Discard after 6 h.
+
+@@ 9c356519
+## CHAI
+1. Crush the cardamom, cloves and pepper; slice the ginger.
+2. Boil the spices and ginger in the water 8 min; add the tea 3 min.
+3. Add the milk and sugar; bring back to a simmer twice (≥ 75 °C).
+4. Strain into a pre-heated urn; label with time and allergens (milk).
+5. Hold at 75 °C for max 2 h, then discard.
+6. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+7. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+8. To serve: 200 g in a cup.
+st Make per service.
+
+@@ ae1c414d
+## PUNCH
+1. Bring all ingredients to 85 °C in a steam kettle; infuse below the boil 20 min; strain.
+2. Label with name, time and use-by; no declared allergens.
+3. Hold in urns at 70–75 °C (hot to the hand, never boiling), max 3 h.
+4. If storing, cool the strained base to below 10 °C within 90 min and keep at 0–4 °C; reheat once only.
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. To serve: 200 g in a heatproof glass with an orange slice.
+st Strained base 0–4 °C 72 h; reheat once.
+
+@@ 7b059e01
+## PUNCH
+1. Mix the juices, purée, lime and grenadine; chill to ≤ 5 °C.
+2. Label with name, date and use-by; no declared allergens.
+3. Add the sparkling water and ice per dispenser at service.
+4. Hold at ≤ 8 °C; discard after 2 h at ambient.
+5. Wash and cut the pineapple wedges per shift; keep at 0–4 °C.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 250 g in a glass with a pineapple wedge.
+st Base 0–4 °C 48 h.
+
+@@ c64bc027
+## DOUGH
+1. Mix the flour, water and yeast; add the salt and oil; knead 10 min until smooth.
+2. Cold-prove 24 h at 0–4 °C; divide into 27 g balls; prove 1 h at room temperature.
+## TOPPING & BAKE
+3. Drain and dice the mozzarella.
+4. Press the balls to 7 cm discs on perforated trays; spread 8 g sauce; add 12 g mozzarella; oregano.
+5. Bake at 260 °C (deck) 6–7 min or 240 °C fan 8 min until the base is crisp and the cheese bubbles.
+6. Hold at ≥ 63 °C for max 2 h, or serve at room temperature within 2 h. Allergens (gluten, milk).
+7. To serve: 45 g per portion, finished with oil and a basil leaf.
+st Bake on the day; 0–4 °C 48 h.
+
+@@ 930c61d2
+## THAI TEA · 10 GLASSES
+1. Bring the water to the boil; add the tea; steep 5 min; strain twice through a fine sock.
+2. Stir in the sugar and condensed milk while hot.
+3. Cool to below 10 °C within 90 min; chill at 0–4 °C; label with date and allergens (milk).
+4. Fill the glasses with ice; pour 170 g tea.
+5. Float 30 g evaporated milk on top.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 300 g in a tall glass over ice, evaporated milk floated on top, with a straw; serve at once.
+st Tea base 0–4 °C 48 h.
+
+@@ afd7b2eb
+## DRINK
+1. Concentrate: steep 250 g coarse ground coffee in 1.25 kg cold filtered water 18 h at 0–4 °C.
+2. Filter twice through paper (≈ 1 kg concentrate); bottle; label with date and use-by.
+3. Per glass: 100 g concentrate and 60 g cold water over ice.
+4. Add 30 g milk on request (allergens: milk only if added).
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 250 g in a tall glass over ice; serve at once.
+st Concentrate 0–4 °C 7 days, sealed.
+
+@@ 32d1d453
+## CA PHE SUA DA · 10 GLASSES
+1. Per glass: 30 g condensed milk in the glass; 25 g coffee in a phin filter.
+2. Bloom with 20 g just-boiled water 30 s; fill with 80 g; drip 4–5 min.
+3. Stir the coffee into the condensed milk.
+4. Pour over a glass full of ice. Allergens (milk).
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+7. To serve: 200 g in a glass over ice; serve at once.
+st Brew to order.
+
+@@ ab448c4d
+## DRINK
+1. Peel the ginger; slice thin; simmer in the water 10 min.
+2. Cool any surplus to below 10 °C within 90 min; label and keep at 0–4 °C; reheat to 90 °C for use.
+3. Wash and slice the lemon; pick the mint.
+4. Per pot: 300 g ginger water over 2 lemon slices and mint; honey on the side; no declared allergens.
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. To serve: 300 g in a glass teapot or mug with 2 ginger slices, 1 lemon wheel and 2 mint leaves, at 70–75 °C.
+st Ginger water 0–4 °C 72 h; reheat to 90 °C.
+
+@@ b05c0759
+## DRINK
+1. Syrup: simmer 500 g brown sugar, 500 g water, 30 g fresh ginger, 2 cinnamon sticks, 4 cloves and 2 g nutmeg 10 min; strain.
+2. Cool; label with date; keep at 0–4 °C.
+3. Per cup: 25 g syrup and a double espresso; top with milk steamed to 65 °C.
+## GARNISH
+4. Crumb the gingerbread; keep airtight. Allergens (gluten, milk).
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. To serve: 300 g in a warm latte glass or mug with 10 g whipped cream and 1 g gingerbread crumb, at 65 °C.
+st Syrup 0–4 °C 14 days; drink to order.
+
+@@ a56b772c
+## DRINK
+1. Grate the ginger; whisk the spices and ginger into the milk.
+2. Heat to 75 °C; infuse 5 min; strain.
+3. Sweeten with the honey; froth with the steam wand.
+4. Hold a base max 2 h at 70 °C (no boiling); or cool to below 10 °C within 90 min. Allergens (milk).
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. Check each glass or cup for chips and smears before serving; discard chipped glassware.
+7. To serve: 250 g in a warm mug, 0.3 g cinnamon on the foam, at 65 °C.
+st Cooled base 0–4 °C 48 h; reheat to 75 °C.
+
+@@ cbd50da8
+## DRINK
+1. Warm a stemmed glass with hot water.
+2. Per glass: 10 g sugar, 40 g whiskey, a double espresso and 40 g hot water; stir until dissolved.
+3. Whip the cream to a pourable ribbon (not stiff); keep at 0–4 °C.
+4. Float 30 g cream over the back of a spoon; do not stir. Allergens (milk); 18+ only.
+5. Serve only in cups or glasses pre-heated with hot water, emptied and dried.
+6. To serve: 200 g in a warm Irish coffee glass; serve at once.
+st Make to order; cream 0–4 °C.
+
