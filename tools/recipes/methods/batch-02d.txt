@@ -1,0 +1,363 @@
+#! Method rewrite batch 02d · 04.12.2026 · Chinese, Filipino, Himalayan, Hunan, Japanese and Korean mains.
+
+@@ a0f49b47
+## STEW
+1. Chop the chicken through the bone into 4 cm pieces; pat dry. Peel the potatoes and cut into 4 cm chunks (hold in water). Cut peppers and onion into 3 cm pieces; slice ginger and garlic.
+2. Brown the chicken in hot oil in a wide wok or pot in batches 5 min; set aside.
+3. In the same oil fry dried chillies, Sichuan pepper, star anise, cumin, ginger and garlic 1 min until fragrant (do not burn the chillies); add doubanjiang 1 min until the oil turns red.
+4. Return the chicken; add beer, both soy sauces, rock sugar and water; bring to the boil; simmer covered 15 min.
+5. Add the potatoes; simmer 20 min until tender and the sauce has thickened.
+6. Add peppers and onion; cook 3 min (they should stay bright); core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h without the peppers, or cool below 10 °C within 90 min.
+## NOODLES
+1. Boil the noodles in plenty of salted water 3–4 min until just tender; drain; toss with a ladle of stew sauce.
+2. To serve: 500 g per portion on a large warm plate: 90 g noodles underneath, 420 g stew on top so the noodles soak up the sauce; serve above 63 °C.
+st Stew 0–4 °C 72 h; reheat once to ≥ 75 °C. Noodles cooked to order.
+
+@@ a17f406f
+## BRAISED PORK
+1. Cut the belly into 6 cm pieces; cover with cold water; bring to the boil; blanch 5 min; rinse.
+2. Put pork, both soy sauces, wine, rock sugar, sliced ginger, star anise, cinnamon, bay and water in a pot; bring to the boil.
+3. Braise covered on a low simmer 2 h until the pork is very tender; core ≥ 75 °C (record).
+4. Rest the pork in the liquor (it stays moist); cool below 10 °C within 90 min if not used at once.
+## BÁIJÍ MÓ BREAD
+1. Mix flour, yeast and baking powder; add warm water and oil; knead 8 min to a firm dough; prove covered 1 h.
+2. Divide into 10 × 100 g pieces; roll each into a rope, coil like a snail and press into a 10 cm disc.
+3. Dry-fry on a medium flat pan 2 min per side until marked; bake at 200 °C 6 min until puffed.
+4. Chop the warm pork with seeded green chillies, coriander and 30 g hot liquor; core ≥ 75 °C (record).
+5. Split each bread from the side, leaving a hinge; fill with 120 g pork.
+6. To serve: 230 g per portion (120 g braised pork in 130 g báijí mó bread) wrapped in a paper sleeve; serve at once.
+st Pork in liquor 0–4 °C 72 h. Bread same day, or freeze −18 °C 1 month.
+
+@@ a60e818e
+## LAMB
+1. Slice the lamb 3 mm across the grain into 4 cm strips.
+2. Mix soy, wine, egg white and cornflour; coat the lamb; marinate 30 min at 0–4 °C.
+3. Crush the cumin seeds coarsely; snip the dried chillies into 1 cm pieces; slice the garlic; cut the onion into 1 cm strips; chop the coriander.
+4. Heat the oil to 180 °C; fry the lamb in batches of 400 g 60 s until just coloured; core ≥ 63 °C (record); drain well.
+5. Pour off the oil, leaving 30 g; toast cumin and chillies 20 s in the hot wok until fragrant.
+6. Add garlic and onion; toss 1 min.
+7. Return the lamb with salt and chilli flakes; toss 30 s; add the coriander.
+8. To serve: 200 g per portion on a warm plate, coriander on top; wok to order and serve at once.
+st Marinated raw lamb 0–4 °C 24 h; cook to order.
+
+@@ cdeadcd1
+## LAMB
+1. Slice the lamb 3 mm across the grain; marinate with soy, wine and cornflour 20 min at 0–4 °C.
+2. Cut the leeks on the bias into 5 mm slices; slice the garlic.
+3. Heat the wok until smoking; sear the lamb in 4 batches in very hot oil 60 s each; core ≥ 63 °C (record); set aside.
+4. Fry garlic and leeks in the same wok 30 s.
+5. Return the lamb; season with vinegar, sugar and white pepper; toss 20 s; finish with sesame oil.
+6. To serve: 220 g per portion on a warm plate, steamed rice alongside; wok to order and serve at once.
+st Sliced marinated lamb 0–4 °C 24 h; cook to order.
+
+@@ 10252839
+## NOODLES
+1. Soak the rice noodles in warm water 10 min until pliable; drain.
+2. Slice chicken and pork thinly into 4 cm strips; slice onion and carrot into 3 mm strips; shred the cabbage 1 cm; trim the snow peas.
+3. Stir-fry garlic and onion in hot oil 1 min; add the meats; fry 5 min; core ≥ 75 °C (record).
+4. Add carrot and cabbage; fry 2 min.
+5. Add stock, soy and oyster sauce; bring to the boil.
+6. Add the noodles; toss with tongs 4–5 min until all the liquid is absorbed; add snow peas 1 min.
+7. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+8. To serve: 350 g per portion on a warm plate with 10 g calamansi halves; serve above 63 °C.
+st Hot hold ≥ 63 °C max 1 h; or chill below 10 °C within 90 min, 0–4 °C 48 h.
+
+@@ 466fd341
+## FISH
+1. Cut the fillets into 180 g pieces; check for bones; keep at 0–4 °C.
+2. Slice the ginger and garlic thinly; slice the onion 5 mm; cut the aubergine into 2 cm chunks; seed and slice the bitter melon 1 cm.
+3. Layer ginger, garlic, onion, aubergine and bitter melon in a wide pan; lay the fish on top skin side up.
+4. Add vinegar, water, fish sauce, pepper and whole chillies.
+5. Bring to the boil uncovered 2 min (do not stir: the vinegar must cook off); cover; simmer 12 min; core ≥ 63 °C (record).
+6. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+7. To serve: 300 g per portion in a warm deep plate with fish, vegetables and vinegar broth, steamed rice alongside; serve warm.
+st 0–4 °C 48 h; serve warm or reheat to ≥ 75 °C.
+
+@@ 6bb79928
+## PORK
+1. Put the belly in a pot with water, crushed garlic, bay, pepper and salt; bring to the boil; simmer 50 min until tender; core ≥ 75 °C (record).
+2. Drain; dry the skin with paper; chill uncovered on racks at 0–4 °C 12 h (a dry skin blisters).
+3. Cut into 4 cm slabs.
+4. Deep-fry at 180 °C 6–8 min with a lid half on (it spits) until the skin blisters and crackles; core ≥ 75 °C.
+5. Rest 3 min on a rack; chop into 2 cm pieces.
+## LIVER SAUCE
+1. Poach the liver in simmering water 10 min; core ≥ 75 °C (record).
+2. Blend liver, breadcrumbs, vinegar, sugar, onion, garlic and water until smooth.
+3. Simmer 5 min, stirring, until thick; season; hold ≥ 63 °C.
+4. To serve: 230 g per portion: 170 g crisp pork on a warm plate with 65 g liver sauce in a dish, rice alongside; serve at once.
+st Poached and dried belly 0–4 °C 72 h; fry to order. Sauce 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 72459010
+## MARINADE & CHICKEN
+1. Separate the legs into thigh and drumstick; slash each twice to the bone.
+2. Bruise and chop the lemongrass; blend with ginger and garlic.
+3. Mix with vinegar, calamansi juice, sugar, salt and pepper; coat the chicken; marinate 6 h at 0–4 °C.
+## BASTING OIL
+1. Warm the oil to 80 °C; add annatto seeds; steep 10 min off the heat until deep orange; strain.
+2. Add butter and crushed garlic; keep warm.
+3. Thread the chicken onto skewers; grill over medium charcoal 25 min, turning and basting every 5 min; core ≥ 75 °C (record).
+4. To serve: 320 g per portion (270 g chicken, 30 g basting oil brushed on at the end) on a warm plate, garlic rice and spiced vinegar alongside; serve at once.
+st Marinated raw chicken 0–4 °C 24 h; grill to order.
+
+@@ 7b0b2450
+## STEW
+1. Cut the pork into 2 cm cubes; chop onion, garlic and ginger finely; seed and slice the green chillies 5 mm; slice the bird's eye chillies (gloves).
+2. Brown the pork in oil 5 min; add onion, garlic, ginger and shrimp paste; fry 3 min.
+3. Add the coconut milk; simmer uncovered 50 min until the pork is tender and the oil separates.
+4. Add the chillies and coconut cream; simmer 5 min; core ≥ 75 °C (record); season.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 300 g per portion in a warm bowl, steamed rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 8735cb35
+## MEATLOAF
+1. Boil the eggs 9 min; cool; peel; halve lengthwise. Halve the frankfurters lengthwise.
+2. Grate carrot and cheese; dice the peppers 3 mm; chop gherkins and raisins.
+3. Mix the pork with raw eggs, carrot, peppers, gherkins, raisins, cheese, crumbs, salt and pepper; knead 2 min.
+4. Spread 600 g of the mix on a 30 × 30 cm sheet of foil; lay boiled egg and frankfurter along the centre; roll into a tight 6 cm log; twist the ends; make 3 logs.
+5. Steam 60 min; core ≥ 75 °C (record).
+6. Cool below 10 °C within 90 min; chill until firm; slice 2 cm.
+7. Serve cold, or pan-fry the slices 2 min per side to ≥ 75 °C.
+8. To serve: 3 slices (180 g) per portion on a plate with banana ketchup alongside; serve warm or chilled.
+st Cooked logs 0–4 °C 5 days; freeze −18 °C 2 months.
+
+@@ 8a7f2894
+## STEW
+1. Pat the chicken dry; season with half the fish sauce. Dice the onion 5 mm; crush the garlic.
+2. Peel the potatoes and carrots and cut into 3 cm chunks; cut the peppers into 3 cm squares.
+3. Brown the chicken skin side down in oil 6 min; turn 2 min.
+4. Add onion and garlic 3 min; add passata, stock, bay and the rest of the fish sauce; simmer covered 20 min.
+5. Add potatoes and carrots; simmer 15 min.
+6. Add peppers and peas; simmer 5 min; core ≥ 75 °C (record); season with salt only after tasting.
+7. Hold ≥ 63 °C max 2 h, or cool from 60 °C to below 10 °C within 90 min.
+8. To serve: 400 g per portion in a warm deep plate with 1 thigh, vegetables and sauce, steamed rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 9317fd0e
+## STEW
+1. Cut the beef into 4 cm cubes; pat dry; season. Dice the onion 5 mm; crush the garlic.
+2. Peel the potatoes and carrots and cut into 3 cm chunks; cut the peppers into 3 cm squares; grate the cheese.
+3. Brown the beef in oil in batches 5 min; add onion, garlic and tomato paste; fry 3 min.
+4. Add passata, stock and bay; braise covered on a low simmer 1 h 45 min.
+5. Add potatoes and carrots; cook 20 min; add peppers and olives 5 min.
+6. Stir in the liver pâté, cheese and fish sauce until the sauce is thick and glossy; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 380 g per portion in a warm deep plate, steamed rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ bb14750b
+## STEW
+1. Cut the pork into 2 cm cubes; marinate in soy and calamansi juice 1 h at 0–4 °C.
+2. Dice the liver 1.5 cm (keep at 0–4 °C); dice onion 5 mm; crush garlic; cut potato and carrot 1.5 cm and peppers 1.5 cm.
+3. Drain the pork (keep the marinade); brown in oil 5 min; add onion and garlic 3 min.
+4. Add passata, water, bay and the marinade; simmer covered 45 min.
+5. Add potato and carrot; simmer 15 min.
+6. Add liver, peppers, chickpeas and raisins; simmer 8 min; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 350 g per portion in a warm deep plate, steamed rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ d30d5992
+## BEEF
+1. Slice the beef 5 mm across the grain; flatten lightly.
+2. Squeeze the calamansi; mix juice with soy, crushed garlic and pepper; marinate the beef 2 h at 0–4 °C.
+3. Slice the onions into 5 mm rings.
+4. Fry the onion rings in oil 2 min until just soft but still crunchy; set aside.
+5. Drain the beef (keep the marinade); sear in batches in very hot oil 1 min per side.
+6. Boil the marinade with the water 1 min; return the beef 2 min; core ≥ 75 °C (record).
+7. To serve: 230 g per portion on a warm plate with the sauce, onion rings on top and steamed rice alongside; serve above 63 °C.
+st Marinated raw beef 0–4 °C 24 h; cook to order.
+
+@@ ebfebb31
+## SHAPTA
+1. Slice the beef 3 mm across the grain into 4 cm strips; marinate with soy and cornstarch 20 min at 0–4 °C.
+2. Slice the onion 5 mm; slice the chillies on the bias; chop garlic and ginger; cut the tomatoes into wedges; cut the spring onion into 4 cm batons.
+3. Heat the wok on full heat; sear the beef in 3 batches 1 min each in oil; set aside.
+4. Fry onion, chilli, garlic and ginger 2 min; add the tomato 2 min.
+5. Return the beef with any juices; toss 1 min; core ≥ 75 °C (record).
+6. Add the spring onion and salt; toss 20 s.
+7. To serve: 220 g shapta on a warm plate with 1 tingmo served separately; serve within 30 min.
+st Marinated beef 0–4 °C 24 h. Cooked shapta: serve within 30 min.
+
+@@ 3b9a3598
+## STIR-FRY
+1. Slice the tofu 4 mm; slice the pork 3 mm into 4 cm strips; marinate the pork with 10 g soy and the starch 15 min.
+2. Cut the leek on the bias into 1 cm slices; slice the chillies; chop the garlic; rinse and chop the black beans.
+3. Fry the tofu in half the oil 3 min until browned at the edges; remove.
+4. Stir-fry the pork in the remaining oil 2 min; core ≥ 75 °C.
+5. Add garlic, black beans and chilli 30 s; add the leek 2 min.
+6. Return the tofu; add the remaining soy and salt; toss 1 min; core ≥ 75 °C (record).
+7. To serve: 200 g per portion on a warm plate, steamed rice alongside; serve within 30 min.
+st Cook to order; serve within 30 min.
+
+@@ ed3cfbf6
+## LA ROU
+1. Wash the smoked belly in warm water to remove surface salt and soot; steam 20 min to soften; cool; slice 3 mm (wok-sized pieces 4 cm long).
+2. Cut the garlic shoots into 4 cm lengths; snip the chillies; rinse the black beans.
+3. Fry the slices in oil on medium heat 3 min until the fat turns glassy and slightly crisp.
+4. Add chillies and black beans 30 s.
+5. Add the garlic shoots; toss 2 min until bright and just tender; add the soy; core ≥ 75 °C (record).
+6. To serve: 180 g per portion on a warm plate, steamed rice alongside; serve at once.
+st Steamed la rou 0–4 °C 5 days. Stir-fry to order.
+
+@@ 02602ed9
+## PRAWNS
+1. Devein the prawns; score the belly 4 times and press flat to straighten (so they do not curl); season with salt and white pepper.
+2. Set up flour, beaten egg and panko; coat each prawn, pressing the panko on firmly; keep at 0–2 °C.
+3. To order: fry at 175 °C 2 min until golden; core ≥ 63 °C (record); drain on a rack.
+## TARTARE
+1. Chop the boiled eggs, pickles and onion 3 mm; chop the parsley; cut the lemons into wedges.
+2. Fold into the mayonnaise; season; keep at 0–4 °C.
+3. Shred white cabbage finely and keep in iced water; drain before plating.
+4. To serve: 200 g per portion: 5 prawns on shredded cabbage with 50 g tartare and a lemon wedge; serve at once.
+st Breaded raw prawns 0–2 °C 24 h; tartare 0–4 °C 48 h.
+
+@@ 1f1b5e76
+## POT
+1. Wipe the kombu; soak in the water 1 h; heat to 60 °C and hold 30 min (do not boil or it turns slimy).
+2. Cut the tofu carefully into 5 cm cubes; slice the shiitake caps; cut the cabbage into 4 cm pieces.
+## DIP
+1. Mix soy, yuzu juice, mirin and dashi (ponzu); keep at 0–4 °C.
+## YAKUMI
+1. Slice the spring onion very thinly; grate the ginger; set out the shichimi.
+2. To order: put tofu, shiitake and cabbage into the kombu broth; heat gently to 80–85 °C until the tofu just sways; core ≥ 75 °C (record).
+3. To serve: 300 g per portion in a donabe at the table on a burner, with ponzu and yakumi in small dishes; serve hot.
+st Cook to order; ponzu 0–4 °C 14 days.
+
+@@ 30bbeed7
+## NIKOMI
+1. Boil the tendon 10 min; rinse well under cold water.
+2. Simmer in fresh water with sliced ginger 2 h until soft and gelatinous; cut into 3 cm pieces.
+3. Peel the daikon; cut into 2 cm half-moons; parboil 15 min. Tear the konnyaku into bite-size pieces; blanch 2 min.
+4. Mix dashi, sake, mirin, sugar, soy and miso; add the tendon; simmer 1 h.
+5. Add daikon and konnyaku; simmer 30 min until the daikon is translucent; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (it improves overnight).
+7. To serve: 250 g per portion in a warm bowl, topped with sliced spring onion and shichimi; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 31a3351c
+## CURRY
+1. Cut the beef into 3 cm cubes; slice the onions 3 mm; cut carrot and potato into 3 cm chunks; grate the apple, garlic and ginger.
+2. Brown the beef in oil in batches 5 min; set aside.
+3. Caramelise the onions in the same pot 25 min, stirring, until deep brown.
+4. Add garlic, ginger, apple, beef and water; simmer covered 90 min until tender.
+5. Add carrot and potato; simmer 20 min.
+6. Off the heat dissolve the roux; return to a simmer 5 min, stirring, until thick; season with honey and soy; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (shallow trays).
+## SERVE
+1. Wash the rice until clear; soak 30 min; cook with 1.1 × its volume of water 15 min; rest 10 min.
+2. To serve: 450 g per portion on a warm plate: 200 g rice on one side, 250 g curry on the other, fukujinzuke alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C. Rice cooled below 10 °C within 90 min.
+
+@@ 7095dd84
+## PATTY
+1. Dice the onion 3 mm; sauté until soft 8 min; cool below 10 °C.
+2. Soak the panko in the milk 5 min.
+3. Knead both minces with the salt until sticky; add onion, soaked panko, egg, pepper and nutmeg.
+4. Shape into 130 g oval patties 2.5 cm thick; press a dimple in the centre.
+## COATING
+1. Dust in flour, dip in beaten egg, coat in panko; chill 30 min at 0–4 °C.
+2. Fry at 165 °C 6–7 min until deep golden; core ≥ 75 °C (record); rest 2 min on a rack.
+## SERVE
+1. Shred the cabbage very finely; keep in iced water; drain well before plating.
+2. To serve: 220 g per portion: 1 katsu halved on a plate with 50 g cabbage, tonkatsu sauce spooned over and karashi alongside; serve at once.
+st Raw patties 0–4 °C 24 h; fry to order.
+
+@@ c70f9450
+## SHIGURE-NI
+1. Cut the ginger into fine julienne. Cut the beef into 4 cm pieces.
+2. Blanch the beef 10 s in boiling water to remove scum; drain.
+3. Bring sake, mirin, sugar, soy and water to the boil; add the ginger; simmer 2 min.
+4. Add the beef; simmer, stirring, 10–12 min until the liquid is almost gone and the beef glossy; core ≥ 75 °C (record).
+5. Cool below 10 °C within 90 min if not used at once.
+6. To serve: 80 g per portion over a bowl of hot rice, in onigiri or in a bento; serve warm or at room temperature within 2 h.
+st 0–4 °C 5 days.
+
+@@ 0ca92907
+## BRAISE
+1. Peel the radish; cut into 1.5 cm rounds; lay in a wide, shallow pan.
+2. Cut the mackerel into 160 g pieces; slice the onion 1 cm; slice chillies and spring onion on the bias.
+## SAUCE
+1. Mix soy, gochugaru, gochujang, sugar, mirin, crushed garlic and grated ginger.
+2. Spoon half the sauce over the radish with the water; simmer covered 10 min.
+3. Add the mackerel and onion; spoon over the remaining sauce; simmer 12 min, basting often; core ≥ 63 °C (record).
+4. Add chilli and spring onion 1 min.
+5. To serve: 280 g per portion (160 g fish, radish and sauce) in a warm shallow bowl, steamed rice alongside; serve above 63 °C.
+st 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 3682e390
+## PATTIES
+1. Grate the pear and onion; squeeze out the juice and keep it for the glaze.
+2. Chop garlic and spring onion finely.
+3. Knead the meats with pear, onion, garlic, spring onion, soy, sugar, honey, sesame oil, pepper and rice flour 3 min until sticky; rest 1 h at 0–4 °C.
+4. Shape into 150 g flat ovals 2 cm thick.
+## GLAZE
+1. Boil soy, honey, water and the pear juice 3 min until syrupy. Chop the pine nuts.
+2. Grill the patties over medium charcoal 4 min per side, brushing with glaze; core ≥ 75 °C (record).
+3. To serve: 180 g per portion: 1 patty on a warm plate brushed with glaze, chopped pine nuts over, rice and banchan alongside; serve at once.
+st Raw patties 0–4 °C 24 h or −18 °C 1 month.
+
+@@ 394ea9cf
+## SQUID
+1. Rinse and dry the squid; score the inside of the bodies in a cross-hatch; cut into 5 × 3 cm pieces; separate the tentacles. Keep at 0–4 °C.
+## SAUCE
+1. Mix gochujang, gochugaru, soy, sugar, crushed garlic, grated ginger and sesame oil.
+## WOK
+1. Slice the onion 1 cm; cut the cabbage into 3 cm pieces and the carrot into thin batons; slice spring onion and chillies on the bias.
+2. Per batch of 4 portions: stir-fry onion, cabbage and carrot in very hot oil 1 min.
+3. Add the squid and sauce; toss 2 min only (overcooking toughens it); core ≥ 63 °C (record).
+4. Add spring onion and chilli; toss 10 s.
+5. To serve: 250 g per portion on a warm plate, sesame on top, steamed rice alongside; serve at once.
+st Cook to order.
+
+@@ 4f8ca5dd
+## PORK
+1. Dissolve the doenjang in the water; add onion, garlic, ginger, coffee, peppercorns and bay; bring to the boil.
+2. Add the belly in 2 pieces; simmer 60 min until a skewer slides in; core ≥ 75 °C (record).
+3. Rest 10 min in the liquid; lift out; slice 7 mm.
+## WRAPS
+1. Rinse the salted cabbage leaves; pat dry.
+2. Set out the radish salad, ssamjang, salted shrimp, sliced garlic and sliced chillies in small dishes.
+3. To serve: 210 g per portion: warm sliced pork on a board with cabbage leaves, radish salad, ssamjang, saeujeot, garlic and chilli for wrapping; serve at once.
+st Cooked pork 0–4 °C 72 h; re-steam 5 min to ≥ 75 °C to serve warm.
+
+@@ 70e44aa7
+## SAUCE
+1. Peel and core the pear; blend with gochujang, gochugaru, vinegar, sugar, soy, sesame oil and garlic until smooth; chill at 0–4 °C.
+## NOODLES
+1. Boil the somen in plenty of water 3 min; drain.
+2. Rinse vigorously in cold water, rubbing to remove starch; drain very well.
+## TOPPINGS
+1. Boil the eggs 8 min; cool in iced water; peel; halve.
+2. Chop the kimchi; julienne the cucumber; toast the sesame.
+3. To order: toss 90 g (dry weight) noodles with 50 g sauce.
+4. To serve: 300 g per portion in a chilled bowl: dressed noodles topped with kimchi, cucumber, half an egg and sesame; serve at ≤ 8 °C.
+st Sauce 0–4 °C 7 days; assemble to order.
+
+@@ a306718f
+## STEW
+1. Blanch the chicken pieces 5 min in boiling water; rinse.
+2. Peel the potatoes and carrots and cut into 4 cm chunks; cut the onion into 2 cm wedges.
+## SAUCE
+1. Mix gochujang, gochugaru, soy, sugar, crushed garlic, grated ginger and pepper.
+2. Combine chicken, sauce and water in a wide pot; bring to the boil; simmer covered 15 min.
+3. Add potato and carrot; simmer 15 min; add the onion 5 min.
+4. Reduce uncovered until the sauce is thick; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## FINISH
+1. Slice the spring onion and chillies on the bias; toast the sesame.
+2. To serve: 400 g per portion in a warm deep bowl with spring onion, chilli and sesame on top, steamed rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ e44b5371
+## BRAISE
+1. Soak the trotters in cold water 2 h; blanch 10 min; rinse.
+2. Put trotters, soy, sugar, rice syrup, ginger, garlic, onion, coffee, cinnamon, star anise and water in a large pot; bring to the boil.
+3. Simmer 2 h 30 min until the skin is soft and sticky; core ≥ 75 °C (record).
+4. While still warm, remove the bones; roll the meat tightly in cling film into a 7 cm log.
+5. Cool below 10 °C within 90 min; chill 6 h until set; slice 7 mm.
+## SERVICE
+1. Wash and dry the lettuce and perilla leaves.
+2. To serve: 200 g per portion: sliced jokbal on a platter with lettuce, perilla and salted shrimp for wrapping; serve chilled or at room temperature.
+st Pressed rolls 0–4 °C 5 days.
