@@ -1,31 +1,41 @@
 Toquebook: Recetas para chefs
 Fichas técnicas para chefs: escala cualquier lote, pedidos y formación.
-Toquebook está hecha para profesionales de cocina: chefs, segundos de cocina, jefes de partida, pasteleros, equipos de banquetes y catering, y estudiantes de cocina. Las recetas son fichas técnicas en gramos con rendimiento por lote, escritas para cocinas profesionales y personal formado.
+Toquebook está hecho para profesionales de cocina: jefes de cocina, segundos, jefes de partida, pasteleros, equipos de banquetes y catering y estudiantes de cocina. Cada receta es una ficha técnica en gramos con rendimiento por tanda, elaboración con temperaturas y tiempos, conservación, alérgenos y nutrición.
 
 ESCALA CUALQUIER RECETA
-• Más de 6.900 fichas técnicas en más de 100 colecciones: cocinas del mundo, platos, buffet, banquete, pastelería, panadería, alta cocina y más
-• Indica las raciones y todos los componentes se ajustan, en gramos
-• Marca ingredientes y pasos mientras cocinas
+• Más de 6.900 fichas técnicas en 100+ colecciones: cocinas del mundo, banquetes, bufé, canapés, alta cocina, pastelería, panadería, charcutería, bar
+• Indica las raciones y cada componente se ajusta en gramos
+• Marca ingredientes y pasos mientras trabajas
 
-MODO COCINA Y TEMPORIZADORES
-• Texto más grande y la pantalla no se apaga
-• Toca cualquier tiempo de un paso para iniciar un temporizador con sonido y vibración
+MODO COCINA
+• Un paso cada vez en letra grande, la pantalla no se apaga
+• Los gramos de cada paso aparecen en el propio paso
+• Toca un tiempo en la elaboración y arranca un temporizador con sonido y vibración
 
-LISTAS DE PEDIDO
-• Añade platos, comensales, gramos por comensal y un factor de popularidad
-• Obtén una lista de pedido bruta por secciones, con las mermas incluidas
-• Exporta a PDF o CSV, o compártela con tu proveedor
+PEDIDOS, PRODUCCIÓN Y ETIQUETAS
+• Añade platos, comensales y gramos por comensal
+• Lista de pedido en bruto por secciones, con las mermas de limpieza
+• Lista de producción y etiquetas con fecha de consumo; PDF, CSV o envío al proveedor
 
-SABES QUÉ LLEVA CADA PLATO
-• Los 14 alérgenos en cada receta y filtros sin alérgenos
-• Filtros vegetariano y vegano, calorías y nutrición por ración
+ALÉRGENOS Y SEGURIDAD ALIMENTARIA
+• Los 14 alérgenos de la UE en cada ficha, filtros sin alérgenos, vegetariano y vegano
+• Matriz de alérgenos con código QR para los clientes
+• Registros de temperaturas, enfriamiento y recepción con PDF mensual
 
-APRENDE
-• 20 módulos y 98 lecciones cortas: cuchillo, seguridad alimentaria, carne y pescado, salsas, pastelería, bar y café, dietas especiales e IDDSI, cálculo de buffet, coste de plato, gestión del equipo
-• Tests con certificado en PDF
-• Herramientas: punto de cocción, sous-vide, sal y salmueras, rendimiento, porcentaje del panadero, planificador de buffet, coste, glosario EN · BG · RU
+FORMA A TU BRIGADA
+• 20 módulos, 118 lecciones cortas: cuchillo, seguridad alimentaria, carne y pescado, despiece, salsas, pan y pastelería, garde manger, banquetes, técnicas modernas, dietas especiales e IDDSI, escandallo, gestión de equipos
+• Tests con certificados en PDF y rangos de commis a jefe de cocina
+• Un plan para el primer mes de los cocineros nuevos
 
-PRIVADA POR DISEÑO
-• Sin cuenta, sin anuncios, sin rastreo. Favoritos, pedidos y progreso se quedan en tu dispositivo.
+19 HERRAMIENTAS DE COCINA
+Escandallo y precio de carta, ingeniería de menús, rendimiento, bruto y neto, salmueras, puntos de cocción, sous-vide por grosor, porcentaje panadero, gelificantes, azúcar y chocolate, bandejas GN, conversores de horno y unidades, descongelación, vida útil, stock mínimo
+
+DE TEMPORADA
+Paquetes festivos antes de Navidad, Año Nuevo, Pascua, Ramadán, Acción de Gracias y más: fichas técnicas, un menú y un plan de producción.
+
+PRIVACIDAD
+• Sin anuncios. No hace falta cuenta: recetas, pedidos y progreso se quedan en tu dispositivo.
+• Inicio de sesión con Google opcional, solo para una copia en la nube y una cocina compartida.
+• Estadísticas anónimas de uso solo si aceptas; los informes de errores se pueden desactivar en Ajustes.
 
 La interfaz de la app está en inglés. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones. Revisa siempre las etiquetas de los productos.

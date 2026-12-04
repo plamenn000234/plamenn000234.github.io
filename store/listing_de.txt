@@ -1,31 +1,41 @@
 Toquebook: Profi-Küchenrezepte
 Rezeptkarten für Profiköche: jede Menge skalieren, Bestelllisten, Schulung.
-Toquebook ist für Küchenprofis gemacht: Küchenchefs, Sous-Chefs, Chefs de Partie, Patissiers, Bankett- und Cateringteams sowie Kochauszubildende. Die Rezepte sind technische Rezeptkarten in Gramm mit Chargenausbeute, geschrieben für Profiküchen und geschultes Personal.
+Toquebook ist für Küchenprofis gemacht: Küchenchefs, Sous-Chefs, Chefs de Partie, Patissiers, Bankett- und Catering-Teams und Kochschüler. Jedes Rezept ist eine Rezeptur in Gramm mit Chargenausbeute, Zubereitung mit Temperaturen und Zeiten, Lagerung, Allergenen und Nährwerten.
 
 JEDES REZEPT SKALIEREN
-• Über 6.900 Rezeptkarten in über 100 Sammlungen: Länderküchen, Gänge, Buffet, Bankett, Patisserie, Bäckerei, Fine Dining und mehr
-• Portionen eingeben, alle Komponenten passen sich an, in Gramm
-• Zutaten und Arbeitsschritte beim Kochen abhaken
+• Über 6.900 Rezepturen in 100+ Sammlungen: Länderküchen, Bankett, Buffet, Canapés, Fine Dining, Patisserie, Bäckerei, Charcuterie, Bar
+• Portionen eingeben, jede Komponente rechnet in Gramm mit
+• Zutaten und Arbeitsschritte beim Arbeiten abhaken
 
-KOCHMODUS UND TIMER
-• Größere Schrift, der Bildschirm bleibt an
-• Jede Zeitangabe in einem Arbeitsschritt antippen und der Timer startet, mit Ton und Vibration
+KOCHMODUS
+• Ein Schritt nach dem anderen in großer Schrift, der Bildschirm bleibt an
+• Die Grammzahlen für jeden Schritt stehen direkt am Schritt
+• Eine Zeit im Arbeitsschritt antippen startet einen Timer mit Ton und Vibration
 
-BESTELLLISTEN
-• Gerichte, Gäste, Gramm pro Gast und einen Beliebtheitsfaktor eingeben
-• Bruttobestellliste nach Warengruppen, Putzverluste schon eingerechnet
-• Export als PDF oder CSV oder direkt an den Lieferanten teilen
+BESTELLUNGEN, MISE EN PLACE UND ETIKETTEN
+• Gerichte, Gäste und Gramm pro Gast eingeben
+• Brutto-Bestellliste nach Warengruppen, mit Putzverlusten
+• Mise-en-place-Liste und Etiketten mit Verbrauchsdatum; PDF, CSV oder an den Lieferanten senden
 
-WISSEN, WAS IN JEDEM GERICHT STECKT
-• Die 14 Allergene bei jedem Rezept, Filter ohne Allergene
-• Filter vegetarisch und vegan, Kalorien und Nährwerte pro Portion
+ALLERGENE UND LEBENSMITTELSICHERHEIT
+• Die 14 EU-Allergene auf jeder Rezeptur, Filter ohne Allergene, vegetarisch und vegan
+• Allergenmatrix mit QR-Code für Gäste
+• Temperatur-, Abkühl- und Wareneingangsprotokolle mit Monats-PDF
 
-LERNEN
-• 20 Module und 98 kurze Lektionen: Messertechnik, Lebensmittelsicherheit, Fleisch und Fisch, Saucen, Patisserie, Bar und Kaffee, Sonderkostformen und IDDSI, Buffetplanung, Wareneinsatz, Teamführung
-• Tests mit PDF-Zertifikat
-• Werkzeuge: Garstufen, Sous-vide, Salz und Laken, Ausbeute, Bäckerprozente, Buffetplaner, Kalkulation, Glossar EN · BG · RU
+DIE BRIGADE SCHULEN
+• 20 Module, 118 kurze Lektionen: Messer, Lebensmittelsicherheit, Fleisch und Fisch, Zerlegen, Saucen, Brot und Patisserie, Garde-Manger, Bankette, moderne Techniken, Sonderkost und IDDSI, Wareneinsatz, Teamführung
+• Tests mit PDF-Zertifikaten und Rängen vom Commis bis zum Küchenchef
+• Ein Plan für den ersten Monat neuer Köche
 
-PRIVAT VON ANFANG AN
-• Kein Konto, keine Werbung, kein Tracking. Favoriten, Bestellungen und Fortschritt bleiben auf deinem Gerät.
+19 KÜCHENWERKZEUGE
+Wareneinsatz und Menüpreis, Menu Engineering, Ausbeute, Brutto und Netto, Laken, Garstufen, Sous-vide nach Dicke, Bäckerprozent, Geliermittel, Zucker und Schokolade, GN-Behälter, Ofen- und Einheitenrechner, Auftauen, Haltbarkeit, Mindestbestände
 
-Die App-Oberfläche ist auf Englisch. Allergen- und Nährwertangaben werden aus den Zutaten berechnet und sind Schätzungen. Bitte immer die Produktetiketten prüfen.
+ZUR SAISON
+Feiertagspakete vor Weihnachten, Silvester, Ostern, Ramadan, Thanksgiving und mehr: Rezepturen, ein Menü und ein Produktionsplan.
+
+DATENSCHUTZ
+• Keine Werbung. Kein Konto nötig: Rezepte, Bestellungen und Fortschritt bleiben auf deinem Gerät.
+• Anmeldung mit Google optional, nur für eine Cloud-Kopie und eine gemeinsame Küche.
+• Anonyme Nutzungszahlen nur mit deiner Zustimmung; Fehlerberichte lassen sich in den Einstellungen abschalten.
+
+Die App-Oberfläche ist auf Englisch. Allergen- und Nährwertangaben werden aus den Zutaten berechnet und sind Schätzwerte. Prüfe immer die Produktetiketten.

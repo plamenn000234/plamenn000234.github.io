@@ -6,43 +6,53 @@
 Pro recipe cards for chefs: scale any batch, build order lists, train the team.
 
 **Full description (max 4000):**
-Toquebook is made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Recipes are technical cards in grams with batch yields, written for professional kitchens and trained staff.
+Toquebook is made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Every recipe is a technical card in grams with a batch yield, method with temperatures and times, storage, allergens and nutrition.
 
 SCALE ANY RECIPE
-• 6,900+ technical recipe cards in 100+ collections: cuisines, courses, buffet, banquet, pastry, bakery, fine dining and more
+• 6,900+ tech cards in 100+ collections: cuisines, banquet, buffet, canapés, fine dining, pastry, bakery, charcuterie, bar
 • Set your portions and every component follows, in grams
-• Tick off ingredients and steps as you cook
+• Tick off ingredients and steps as you work
 
-COOK MODE AND TIMERS
-• Larger text and the screen stays on
-• Tap any time in a method step to start a timer with sound and vibration
+COOK MODE
+• One step at a time in large type, the screen stays on
+• The grams for each step are shown on the step
+• Tap a time in the method to start a timer with sound and vibration
 
-ORDER LISTS
-• Add dishes, set guests, grams per guest and a popularity factor
-• Get a gross (as-bought) order list by section, with trim losses included
-• Export to PDF or CSV, or share with your supplier
+ORDERS, PREP LISTS AND LABELS
+• Add dishes, guests and grams per guest
+• Get the gross (as-bought) order list by section, with trim losses
+• Prep list and food labels with use-by dates; PDF, CSV or share with your supplier
 
-KNOW WHAT IS IN EVERY DISH
-• 14 allergens on every recipe, allergen-free filters
-• Vegetarian and vegan filters, calories and nutrition per portion
+ALLERGENS AND FOOD SAFETY
+• The 14 EU allergens on every card, allergen-free and vegetarian/vegan filters
+• Allergen matrix with a QR code for guests
+• Temperature, cooling and delivery logs with a monthly PDF
 
-LEARN
-• 20 modules and 98 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger and charcuterie, equipment, banquets, modern techniques, bar and coffee, special diets and IDDSI, food cost, team management
-• Tests with PDF certificates
-• Kitchen tools: doneness, sous-vide, salt and brines, yield, baker's percentage, buffet planner, food cost, glossary EN · BG · RU
+TRAIN YOUR BRIGADE
+• 20 modules, 118 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger, banquets, modern techniques, special diets and IDDSI, food cost, team management
+• Tests with PDF certificates and ranks from Commis to Head chef
+• A first-month plan for new cooks
 
-PRIVATE BY DESIGN
-• No account, no ads, no tracking. Favourites, orders and progress stay on your device.
+19 KITCHEN TOOLS
+Food cost and menu price, menu engineering, yield, gross and net, brines, doneness, sous-vide by thickness, baker's percentage, gels, sugar and chocolate, pans, oven and unit converters, thawing, shelf life, par levels
+
+FOR THE SEASON
+Holiday packs before Christmas, New Year, Easter, Ramadan, Thanksgiving and more: tech cards, a menu and a prep timeline.
+
+PRIVACY
+• No ads. No account needed: your recipes, orders and progress stay on your device.
+• Optional Google sign-in, only for a cloud copy and a shared kitchen.
+• Anonymous usage counts only if you agree; error reports can be turned off in Settings.
 
 Allergen and nutrition data are derived from ingredients and are estimates. Always check product labels.
 
 **Category:** Food & Drink
 **Tags:** recipes, cooking, chef, kitchen
-**Contact email:** plamenn000234@gmail.com
-**Website:** https://plamenn000234.github.io
-**Privacy policy:** https://plamenn000234.github.io/privacy.html
+**Contact email:** chef@toquebook.app
+**Website:** https://toquebook.app
+**Privacy policy:** https://toquebook.app/privacy.html
 
 ## Graphics (in this folder)
 - App icon 512 × 512: `play-icon-512-v3.png`
 - Feature graphic 1024 × 500: `feature-graphic-1024x500-v3.png` (Toquebook)
-- Phone screenshots 1080 × 1920: `screenshots-v5/01_today.png` … `07_season.png` (Toquebook, 02.12, made by tools/site_shots.mjs); tablets `screenshots-v4-tablet/`
+- Phone screenshots 1080 × 1920: `screenshots-v7/01_recipe.png` … `07_today.png` (04.12, made by tools/store_shots.mjs: grams for 80 guests first, no dated holiday cards); tablets `screenshots-v4-tablet/`

@@ -2,6 +2,7 @@
   // Live prep board of a shared kitchen. Chefs add tasks, everyone ticks them; the screen asks the server
   // for changes every few seconds while it is open, so the whole team sees the same board.
   import Icon from "../ui/Icon.svelte";
+  import { por } from "../core/util";
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -83,7 +84,7 @@
       </li>{/each}</ul>{/if}
     <section class="card pad so">
       <div class="soh"><b>Order for the brigade</b>{#if shared.order}<small>{shared.order.name || "Order"}{shared.order.date ? " · " + shared.order.date : ""} · from {shared.by}</small>{/if}</div>
-      {#if shared.order}<ul class="ol">{#each shared.order.list as x (x.id)}<li><a href="#r-{x.id}">{x.t}</a><b class="num">{x.p} portions</b></li>{/each}</ul>
+      {#if shared.order}<ul class="ol">{#each shared.order.list as x (x.id)}<li><a href="#r-{x.id}">{x.t}</a><b class="num">{por(x.p)}</b></li>{/each}</ul>
         <div class="acts"><Button onclick={useOrder}>{armO ? "Tap again: replace my order" : "Use as my order"}</Button>{#if canEdit && ord.v.lines.length}<Button icon="share" onclick={shareOrder}>Share my current order instead</Button>{/if}</div>
       {:else}<p class="note">{canEdit ? "Share your current order and every cook sees the dishes and portions." : "Your chef has not shared an order yet."}</p>
         {#if canEdit && ord.v.lines.length}<div class="acts"><Button kind="pri" icon="share" onclick={shareOrder}>Share my current order</Button></div>{/if}{/if}

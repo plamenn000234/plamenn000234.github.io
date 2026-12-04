@@ -2,7 +2,7 @@
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
 import { D, byId, detail, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
-import { fmtG, fmtQ, fold, shelf } from "./util";
+import { fmtG, fmtQ, fold, por, shelf } from "./util";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
 
@@ -64,7 +64,7 @@ export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
   doc.setTextColor(...INK); doc.setFontSize(18); const tl = doc.splitTextToSize(pdfSafe(r.t), W - 2 * M); doc.text(tl, M, y); y += tl.length * 7;
   if (r.s) { doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(...MUTED); const sl = doc.splitTextToSize(pdfSafe(r.s), W - 2 * M); doc.text(sl, M, y); y += sl.length * 5 + 1; }
   doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...INK);
-  doc.text(pdfSafe(`${n} portions${r.pg ? " x " + r.pg + " " + (r.pu || "g") : ""}   |   ${r.kcal ? r.kcal + " kcal / portion   |   " : ""}Allergens: ${r.algs.length ? r.algs.map((a) => a + " " + ALG[a]).join(", ") : "none"}`), M, y + 2, { maxWidth: W - 2 * M }); y += 10;
+  doc.text(pdfSafe(`${por(n)}${r.pg ? " x " + r.pg + " " + (r.pu || "g") : ""}   |   ${r.kcal ? r.kcal + " kcal / portion   |   " : ""}Allergens: ${r.algs.length ? r.algs.map((a) => a + " " + ALG[a]).join(", ") : "none"}`), M, y + 2, { maxWidth: W - 2 * M }); y += 10;
   d.c.forEach((c) => {
     page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...ACC); doc.text(pdfSafe(c[0] || "Ingredients"), M + 2, y); doc.setTextColor(...INK); y += 6.5;
     doc.setFontSize(10);

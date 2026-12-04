@@ -88,7 +88,7 @@
   {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>Continue</h2></div>
     <div class="list group cont">
       {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={last.ty[1]} size={44} /><span><b>{last.t}</b><small>Last opened · {D.folders[last.f][0]}</small></span><Icon name="fwd" size={16} /></a>{/if}
-      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>Learn</b><small>{lessonsDone} of 98 lessons done</small></span><Icon name="fwd" size={16} /></a>{/if}
+      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>Learn</b><small>{lessonsDone} of 118 lessons done</small></span><Icon name="fwd" size={16} /></a>{/if}
     </div></section>{/if}
 
   {#if rec.length > 1}
@@ -98,17 +98,17 @@
 
   <section class="sec two">
     {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">Recipe of the day</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
-    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>20 modules, 98 lessons</b><small>Card of the day, tests and certificates</small></span></a>{/if}
+    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">Learn</small><b>20 modules, 118 lessons</b><small>Card of the day, tests and certificates</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">Favourites</small><b>{nFav} saved recipe{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
 </div>
 <style>
-  .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
+  .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1); }
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
   .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }
   .ask button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
   .ask button.ok { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
-  .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); overflow: hidden; }
+  .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1); overflow: hidden; }
   .nl { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border: 0; background: none; text-align: left; color: var(--ink); font-size: 14px; }
   .nl .pill { flex: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
   .nl .nt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
@@ -126,7 +126,6 @@
   /* light theme: the daylight photo and a light card */
   :global(:root[data-theme="light"]) .hero { --hero: #EEF1F4; --hero-ink: var(--ink); --hero-muted: var(--muted); background-image: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-l); box-shadow: var(--sh-2); }
   @media (prefers-color-scheme: light) { :global(:root:not([data-theme])) .hero { --hero: #EEF1F4; --hero-ink: var(--ink); --hero-muted: var(--muted); background-image: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-l); box-shadow: var(--sh-2); } }
-  .hero::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); }
   .hero .eyebrow { color: var(--hero-muted); }
   .hero h2 { font-size: 26px; color: var(--hero-ink); margin-top: 6px; }
   .hs { color: var(--hero-muted); font-size: 14px; margin-top: 6px; max-width: 34ch; }

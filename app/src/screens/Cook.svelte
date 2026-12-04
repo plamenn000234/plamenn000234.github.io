@@ -4,7 +4,7 @@
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
   import { byId, detail, type Detail } from "../core/catalog";
-  import { fmtG } from "../core/util";
+  import { fmtG, por } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
@@ -17,7 +17,23 @@
   const note = $derived(noteOf(id));
   let d = $state<Detail | null>(null), i = $state(0), showIng = $state(false), awake = $state(false);
   $effect(() => { const rr = r; if (rr) detail(rr).then((x) => (d = x || { c: [] })).catch(() => (d = { c: [] })); });
-  const steps = $derived(d ? d.c.flatMap((c) => c[3].map((s) => ({ comp: d!.c.length > 1 ? c[0] : "", s }))) : []);
+  // the grams of the ingredients a step names ("Season the beef with the salt and pepper" -> beef 2 kg · salt 20 g · pepper 5 g)
+  const SKIP = new Set(["fresh", "ground", "whole", "chopped", "sliced", "diced", "peeled", "dried", "unsalted", "salted", "minced", "grated", "crushed", "large", "small", "medium", "white", "black", "green", "plain", "light", "dark", "extra", "virgin", "cold", "warm", "soft", "hard", "with", "without", "cooked", "raw", "house", "dice", "cubes", "leaves", "sprigs", "juice", "pieces"]);
+  function named(text: string, list: Detail["c"][number][2]) {
+    const t = " " + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
+    const out: { n: string; q: number }[] = []; const taken = new Set<string>();
+    for (const x of list) {
+      if (typeof x[1] !== "number" || /^(cooked |total )?yield/i.test(x[0])) continue;
+      const base = x[0].split(/[,(;]/)[0].toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").trim();
+      const words = base.split(/\s+/).filter((w) => w.length >= 4 && !SKIP.has(w));
+      // a word shared by two ingredients ("beef" in Beef chuck and Beef stock) goes to the first one unless the step names the other in full
+      const full = t.includes(" " + base + " ");
+      const w = words.find((w) => !taken.has(w) && (t.includes(" " + w + " ") || t.includes(" " + w + "s ") || (w.endsWith("s") && t.includes(" " + w.slice(0, -1) + " "))));
+      if (full || w) { out.push({ n: x[0].split(/[,(]/)[0].trim(), q: x[1] }); if (w) taken.add(w); }
+    }
+    return out.slice(0, 6);
+  }
+  const steps = $derived(d ? d.c.flatMap((c) => c[3].map((s) => ({ comp: d!.c.length > 1 ? c[0] : "", s, use: named(s, c[2]) }))) : []);
   const ings = $derived(d ? d.c.flatMap((c) => c[2].map((x) => ({ comp: d!.c.length > 1 ? c[0] : "", n: x[0], q: x[1] }))) : []);
 
   // keep the screen on: the Android bridge, else the Wake Lock API
@@ -52,12 +68,12 @@
 <div class="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
   <header>
     <button class="ib" aria-label="Exit cook mode" onclick={exit}><Icon name="close" size={20} /></button>
-    <div class="ttl"><b>{r?.t || "Recipe"}</b><small>{p} portions · {awake ? "screen stays on" : "larger text"}</small></div>
+    <div class="ttl"><b>{r?.t || "Recipe"}</b><small>{por(p)} · {awake ? "screen stays on" : "larger text"}</small></div>
     <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label="Ingredients" onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
   {#if !d}<p class="wait">Loading…</p>
   {:else if showIng}
-    <section class="ing">{#if note}<p class="cnote"><span>My notes</span>{note}</p>{/if}<h2>Ingredients for {p} portions</h2>
+    <section class="ing">{#if note}<p class="cnote"><span>My notes</span>{note}</p>{/if}<h2>Ingredients for {por(p)}</h2>
       <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{x.comp}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) : x.q}</b></li>{/each}</ul>
       <button class="back2" onclick={() => (showIng = false)}>Back to the steps</button></section>
   {:else if !steps.length}<p class="wait">This recipe has no method yet.</p>
@@ -65,7 +81,8 @@
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">Step {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} mood={2} sleepy />{/if}</div>
-      {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>{/key}
+      {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
+        {#if steps[i].use.length}<ul class="use" aria-label="Quantities for this step">{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}</b></li>{/each}</ul>{/if}{/key}
       {#if i === 0 && note}<p class="next cn"><span>My notes</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>Next</span>{steps[i + 1].s}</p>{/if}
     </section>
@@ -77,6 +94,9 @@
   {/if}
 </div>
 <style>
+  .use { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .use li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); font-size: 15px; }
+  .use b { font-size: 16px; color: var(--accent); }
   .cook { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); padding: calc(var(--sat) + 10px) 0 calc(var(--sab) + 14px); }
   header { display: flex; align-items: center; gap: 12px; padding: 0 16px 10px; }
   .ttl { flex: 1; min-width: 0; display: grid; text-align: center; } .ttl b { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ttl small { font-size: 12.5px; color: var(--muted); }
