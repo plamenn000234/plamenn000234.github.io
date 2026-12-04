@@ -651,6 +651,12 @@ def main():
         if a[0] in ES:
             old = f"/es/r/{old_slug(ES[a[0]]['n'].split(' · ')[0])}-{a[0]}/"
             if old != es_url[a[0]]: redir.append((old, es_url[a[0]]))
+    renamed = json.load(open(os.path.join(ROOT, "tools", "site-data", "renamed-04-12-2026.json"), encoding="utf-8"))
+    for rid, oldn in renamed.items():
+        if rid in recipe_url:
+            for fn in (slug, old_slug):
+                old = f"/r/{fn(oldn.split(' · ')[0])}-{rid}/"
+                if old != recipe_url[rid]: redir.append((old, recipe_url[rid]))
     for fslug_, clean in csl.items():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
     with open(os.path.join(OUT, "_redirects"), "w") as f:
