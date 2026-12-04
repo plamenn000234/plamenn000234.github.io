@@ -1,0 +1,373 @@
+#! Method rewrite batch 08b · 04.12.2026 · Confectionery (clusters, truffles, toffee, gummies, tablets, lollipops, brittle), sweet flying bowls, British and Irish pub puddings, sweet canapés.
+
+@@ ce6e4ffc
+## PECANS
+1. Toast the pecans at 160 °C 10 min; cool.
+2. Arrange in clusters of 3 halves on baking paper (60 clusters).
+## SOFT CARAMEL
+1. Cook sugar, glucose, cream and split vanilla to 118 °C, stirring; check with a probe.
+2. Off the heat add the butter and salt; remove the vanilla pod.
+3. Cool to 85 °C; spoon 11 g over each cluster; set 30 min.
+## COATING
+1. Temper the milk chocolate (melt 45 °C, cool 27 °C, work at 29–30 °C).
+2. Spoon or dip 8 g over each cluster; flake with salt; set at 16 °C 30 min.
+3. Box with dated allergen labels (nuts, milk).
+4. To serve: 1 cluster (27 g) on a petits fours plate.
+st Store 16–18 °C, RH < 60%, airtight, dark, away from odours. Ganache bonbons 3–4 weeks; never refrigerate unboxed (condensation = sugar bloom). Label date + allergens.
+
+@@ 1a0d385f
+## CHAMPAGNE GANACHE
+1. Bring the cream and invert sugar to 80 °C; pour over the chopped chocolate in three additions; emulsify.
+2. Add the butter at 34 °C; add the marc below 32 °C.
+3. Pour into a tray; cover with film on the surface; set 12 h at 17 °C.
+## ROLL & COAT
+1. Pipe 10 g bulbs; roll by hand (gloves, cold hands) into balls.
+2. Temper the chocolate; pre-coat each ball thinly in the palm.
+3. Roll in icing sugar while the coating is wet (net 3 g chocolate + 2 g sugar per truffle).
+4. Set 30 min at 16 °C; box with date and allergen labels.
+5. To serve: 1 truffle (15 g) on a petits fours plate.
+st Store 16–18 °C, RH < 60%, airtight, dark, away from odours. Ganache bonbons 3–4 weeks; never refrigerate unboxed (condensation = sugar bloom). Label date + allergens.
+
+@@ d3e68753
+## TOFFEE
+1. Toast and chop the whole almonds.
+2. Melt butter, sugar, water, glucose and salt; cook, stirring, to 150 °C (amber).
+3. Off the heat stir in the almonds and baking soda; pour 6 mm thick on a silicone mat.
+4. Score into 3 × 4 cm while warm; cool fully; break along the scores.
+## CHOCOLATE & NUTS
+1. Temper the milk chocolate; coat one side; sprinkle with flaked almonds; set.
+2. Repeat on the other side; set 30 min at 16 °C.
+3. To serve: 1 piece (25 g: 18 g toffee, 7 g chocolate & nuts) on a petits fours plate.
+st Store 16–18 °C, RH < 60%, airtight, dark, away from odours. Ganache bonbons 3–4 weeks; never refrigerate unboxed (condensation = sugar bloom). Label date + allergens.
+
+@@ b0459894
+## GUMMY BASE
+1. Bloom the gelatine in cold water 5 min; squeeze.
+2. Cook the purées, sugar and glucose to 110 °C, stirring.
+3. Cool to 80 °C; dissolve the gelatine; add the citric acid.
+4. Rest 10 min so the foam settles; skim.
+5. Deposit 6 g into starch or silicone moulds; set 24 h at 18 °C.
+## SOUR COAT
+1. Mix sugar and citric acid.
+2. Steam the gummies lightly; toss in the sour sugar; dry 2 h on a rack.
+3. To serve: 3 gummies (21 g) per guest in a small dish or bag.
+st Airtight, 18 °C. 3 weeks.
+
+@@ d403f3f0
+## TABLETS
+1. Toast the buckwheat dry 3 min; cool.
+2. Temper the chocolate (melt 50 °C, cool 28 °C, work at 31–32 °C).
+3. Fill clean, polished tablet moulds with 72 g; vibrate to release air.
+4. Scatter buckwheat, nibs, salt and raspberries on the back; press lightly.
+5. Set 1 h at 16 °C; release at 10 °C.
+6. Wrap in foil and a sleeve; label weight, allergens and best-before.
+7. To serve: 1 tablet (80 g) per guest, wrapped, with a printed allergen band.
+st Wrapped, 16–18 °C, dark. 3 months.
+
+@@ 458ed277
+## CANDY
+1. Cook the isomalt and water to 165 °C; cool to 140 °C so the bubbles settle.
+2. Stir in the cordial, lemon zest and citric acid (it steams).
+3. Pour into lollipop moulds with sticks; press a flower into each.
+4. Release after 20 min.
+5. Wrap individually at once in cello bags (isomalt is hygroscopic); store with silica.
+6. Label: sugar-free sweetener, excess consumption may have a laxative effect.
+7. To serve: 1 lollipop (21 g) per guest in a cello bag with a twist tie.
+st Individually wrapped, airtight with silica, 18 °C. 3 months.
+
+@@ bcaca40f
+## BRITTLE
+1. Toast the pistachios and sesame at 160 °C 6 min; keep warm.
+2. Cook sugar, glucose, honey and water to 150 °C.
+3. Add butter, nuts and seeds; stir to 160 °C (golden).
+4. Off the heat stir in the baking soda (aerates).
+5. Pour on an oiled mat; stretch thin with gloved hands as it cools.
+6. Sprinkle with fleur de sel; break into 15 g shards; store with silica gel.
+7. To serve: 1 shard (15 g) per guest on a petits fours plate or in a bag.
+st Airtight with silica gel sachet, 18 °C. 4 weeks.
+
+@@ ccd9a49d
+## APPLES
+1. Cut the apples into 1.5 cm dice; keep in lemon water.
+2. Melt the butter; add apples, brown sugar, cinnamon and lemon juice.
+3. Cook 8 min until just soft but holding shape; core ≥ 75 °C.
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## CRUMBLE & CUSTARD
+1. Rub the flour and cold butter to crumbs; mix in sugar and oats.
+2. Bake loose on a tray at 180 °C 15 min until golden, stirring once; cool.
+3. Heat the custard to ≥ 75 °C; hold ≥ 63 °C.
+4. To serve: 64 g hot apple in the bowl, 26 g crumble, 40 g hot custard (≥ 63 °C); serve at once.
+st Cooked apple 0–4 °C 72 h. Crumble airtight 1 week. Custard 0–4 °C 48 h.
+
+@@ 168d5d37
+## CHOCOLATE CRÉMEUX
+1. Heat cream and milk to 80 °C.
+2. Whisk yolks and sugar; pour on the hot liquid; cook to 82 °C, stirring (crème anglaise).
+3. Pour over the chocolate and praline paste; blend smooth.
+4. Fill 50 pots with 75 g; cool below 10 °C within 90 min; set at 0–4 °C 4 h.
+## GARNISH
+1. Toast the hazelnuts at 160 °C 10 min.
+2. Caramelise in the sugar; spread on a mat; cool; chop coarse.
+3. To serve: 1 pot (75 g) with 8 g crème fraîche quenelle and 6 g praline nuts; serve at 8–12 °C.
+st Pots 0–4 °C 72 h. Praline nuts airtight 2 weeks.
+
+@@ cf65d752
+## RICE PUDDING
+1. Rinse the rice.
+2. Simmer in coconut milk, water, sugar and salt 30–35 min, stirring, until creamy; add the zest.
+3. Serve warm (hold ≥ 63 °C max 2 h), or blast-chill below 10 °C within 90 min and serve cold.
+## MANGO
+1. Cut the mango into 1 cm dice; toss with lime juice.
+2. Toast the coconut at 160 °C 5 min until golden.
+3. Label: vegan, contains coconut.
+4. To serve: 88 g rice pudding, 26 g mango, 2 g toasted coconut; warm or at 4–8 °C.
+st Rice pudding 0–4 °C 72 h. Cut mango 0–4 °C 24 h.
+
+@@ ef076887
+## CUSTARD
+1. Infuse the cream and milk with split vanilla at 80 °C 20 min.
+2. Whisk the yolks and sugar lightly (no foam); pour on the cream; pass; skim.
+3. Fill 50 pots with 85 g.
+4. Bake in a bain-marie at 100 °C 35–40 min until just set (core 82 °C).
+5. Chill below 10 °C within 90 min; set 4 h.
+## TOPPING & SHORTBREAD
+1. Dry the surface with paper; sprinkle 5 g demerara evenly.
+2. To serve: caramelise with a blowtorch; serve with 1 shortbread (10 g) within 30 min.
+st Custards 0–4 °C 72 h.
+
+@@ 4db92155
+## COMPONENTS
+1. Hull and quarter the strawberries.
+2. Macerate a third with sugar and balsamic 20 min; blend half of that to a coulis.
+3. Whip the cream with vanilla seeds and icing sugar to soft peaks; keep at 0–4 °C.
+4. Break the meringue into 2 cm pieces at service (keeps it crisp).
+5. Layer cream, strawberries and meringue in the bowl; ripple the coulis through.
+6. Pick the mint leaves.
+7. To serve: 30 g cream, 40 g strawberries, 8 g meringue, 5 g coulis, mint; serve at 4–8 °C within 15 min.
+st Strawberries cut 0–4 °C 12 h. Whipped cream 0–4 °C 24 h. Assemble to order.
+
+@@ 5d845ee4
+## FRITTERS
+1. Slice the pudding 2 cm (30 discs); cut apple rings 1 cm.
+2. Whisk flour, cold ale and salt to a batter.
+3. Sandwich apple on pudding; dip in batter.
+4. Fry at 175 °C 3 min to ≥ 75 °C core (record); drain.
+## MUSTARD MAYO
+1. Mix the mayonnaise with the mustard; keep at 0–4 °C.
+2. Rest the fritters 30 s on a rack so the batter stays crisp; season with a pinch of salt.
+3. To serve: 150 g fritters (3 pieces), fried to order, on a warm plate with 23 g mustard mayo, 1 g chives; serve at once.
+st Raw prep 0–4 °C 24 h; fry to order 175–180 °C; oil TPM ≥ 24 % discard.
+
+@@ ee52943c
+## FILLING
+1. Dice the chicken 2 cm; poach in the stock 12 min to ≥ 75 °C core; strain, keeping the stock.
+2. Slice the leek; sweat in the butter 8 min; add the flour; cook 2 min.
+3. Whisk in stock and cream; simmer 5 min.
+4. Fold in chicken, diced ham, mustard and tarragon; season.
+5. Cool below 10 °C within 90 min (record).
+## PASTRY
+1. Fill pie dishes with 300 g; cover with puff; crimp; egg-wash; cut a steam hole.
+2. Bake at 200 °C 25 min to ≥ 75 °C core (record).
+3. To serve: 380 g per portion (300 g filling, 80 g pastry), on a warm plate, above 63 °C.
+st Baked pies 0–4 °C 48 h; reheat 170 °C to core 75 °C. Raw filling 0–4 °C 48 h.
+
+@@ 95e407fb
+## LAMB BASE
+1. Brown the mince hard in batches; drain the fat.
+2. Sweat diced onion, carrot, celery and garlic 8 min; add paste and flour 2 min.
+3. Deglaze with the wine; add stock, Worcestershire and herbs.
+4. Simmer 45 min until thick; season; cool slightly.
+## MASH TOP
+1. Boil the potatoes 20 min; mash firm with butter, milk and salt; beat in the yolks.
+2. Pipe over the base; scatter with cheddar.
+3. Bake at 190 °C 30 min to ≥ 75 °C core (record).
+4. To serve: 450 g per portion (230 g lamb base, 220 g mash top), on a warm plate, above 63 °C.
+st Baked pies 0–4 °C 48 h; reheat 170 °C to core 75 °C. Raw filling 0–4 °C 48 h.
+
+@@ 4d19ea1f
+## PIE
+1. Blitz the biscuits; mix with the melted butter.
+2. Press into a ring on a board; chill 30 min.
+3. Spread the dulce de leche evenly; chill.
+4. Slice the bananas to order and layer (prevents browning).
+5. Whip the cream with icing sugar softly; spread on top.
+6. Grate the chocolate over.
+7. To serve: 1 slice (150 g) on a chilled plate, 3 banana slices, 2 g grated chocolate; serve at 4–6 °C within 4 h of adding the bananas.
+st Base + caramel 0–4 °C 72 h; finish with banana and cream same day.
+
+@@ 598016b1
+## PUDDING
+1. Butter the brioche slices; cut into triangles.
+2. Layer in a buttered dish with the sultanas.
+3. Heat milk and cream with split vanilla to 80 °C; pour onto eggs, yolks and sugar; strain over the bread.
+4. Soak 30 min, pressing down.
+5. Grate nutmeg on top; bake in a bain-marie at 160 °C 40 min until just set (core ≥ 75 °C).
+6. Glaze with warm apricot jam.
+7. To serve: 170 g pudding on a warm plate with 50 ml crème anglaise; serve warm.
+st 0–4 °C 48 h.
+
+@@ db1fc765
+## CAKE
+1. Melt the butter in the stout; whisk in cocoa and sugar.
+2. Beat sour cream, eggs and vanilla; combine with the stout mix.
+3. Fold in flour and soda.
+4. Bake in a lined 23 cm tin at 170 °C 45–50 min until a skewer comes out clean; cool completely.
+## FROSTING
+1. Beat cream cheese and icing sugar; add cream; whip to thick.
+2. Spread on top like a stout head.
+3. To serve: 1 slice (130 g) with frosting on a dessert plate; serve at 10–12 °C.
+st 0–4 °C 4 days covered.
+
+@@ 0590fef7
+## CRANACHAN
+1. Toast the oats dry in a pan until nutty; cool.
+2. Whip the cream softly with honey and whisky.
+3. Crush half the raspberries with the sugar.
+4. Layer cream, crushed berries and oats in chilled glasses.
+5. Finish with whole raspberries and oats at service.
+6. Keep at 0–4 °C until service.
+7. To serve: 145 g cranachan in a chilled glass: layers of whisky-honey cream, raspberries and toasted oats, 3 raspberries and 2 g oats on top; serve at 4–6 °C.
+st 0–4 °C 24 h; add oats topping to order to keep crunch.
+
+@@ 34f62516
+## FRUIT
+1. Top and tail the gooseberries.
+2. Cook with the sugar 8 min until bursting; add the cordial.
+3. Cool below 10 °C within 90 min; crush half, keep half whole.
+## CREAM
+1. Whip the cream to soft peaks.
+2. Fold in the yoghurt and icing sugar.
+## SERVE
+1. Ripple the fruit through the cream; spoon into glasses; chill 1 h.
+2. Label with date and allergens (milk, gluten in shortbread).
+3. To serve: 150 g fool in a chilled glass with 1 shortbread finger on the side; serve at 4–6 °C.
+st 0–4 °C 24 h.
+
+@@ d00e269d
+## ROLL
+1. Mix flour, suet, sugar and baking powder; bind with milk to a soft dough.
+2. Roll 2 rectangles 30 × 20 cm; spread with jam leaving a 2 cm edge.
+3. Roll up; seal the ends; wrap loosely in parchment.
+4. Bake at 180 °C 40 min until golden; slice into 10.
+## CUSTARD
+1. Infuse the milk, cream and vanilla at 80 °C.
+2. Whisk yolks, sugar and starch; temper; cook to 82–84 °C until it coats the spoon; strain.
+3. Hold at ≥ 63 °C max 2 h.
+4. To serve: 260 g per portion (115 g roll, 120 g custard), on a warm plate, above 63 °C.
+st 0–4 °C 72 h covered; reheat hot puddings to core 75 °C; custard 0–4 °C 48 h.
+
+@@ e4d1d510
+## FRUIT
+1. Cut the rhubarb into 3 cm pieces.
+2. Toss with sugar, ginger and zest in a baking dish.
+## CRUMBLE
+1. Rub the flour and cold butter to crumbs; stir in sugar, oats and ginger.
+2. Scatter over the fruit; bake at 180 °C 35–40 min until golden and bubbling (fruit ≥ 75 °C).
+## CUSTARD
+1. Heat milk, cream and vanilla to 80 °C; pour onto the yolks and sugar.
+2. Cook to 82 °C, stirring; strain; hold ≥ 63 °C.
+3. To serve: 200 g crumble in a warm dish with 80 ml hot custard in a jug; serve above 63 °C.
+st Crumble 0–4 °C 72 h; custard 48 h.
+
+@@ 697f79c0
+## SPONGE
+1. Mix flour, suet, sugar, baking powder, salt, currants and zest.
+2. Bind with milk to a soft dough.
+3. Shape 2 rolls; wrap loosely in buttered parchment and foil (pleat for expansion).
+4. Steam 1 h 30 min; core ≥ 75 °C; slice into 10.
+## CUSTARD
+1. Infuse the milk, cream and vanilla at 80 °C.
+2. Whisk yolks, sugar and starch; temper; cook to 82–84 °C until it coats the spoon; strain.
+3. To serve: 1 slice (105 g) in a warm bowl with 120 ml hot custard poured over; serve above 63 °C.
+st 0–4 °C 72 h covered; reheat hot puddings to core 75 °C; custard 0–4 °C 48 h.
+
+@@ 62b6ad88
+## TART
+1. Line a tart ring with the pastry 3 mm; chill 20 min.
+2. Blind-bake at 180 °C 15 min; remove the beans.
+3. Warm the syrup to 40 °C; mix in crumbs, egg, cream, lemon and ginger.
+4. Fill; bake at 160 °C 35 min until just set; cool to warm.
+## TO SERVE
+1. Quenelle the clotted cream with a hot spoon.
+2. Warm each slice at 160 °C 5 min before service.
+3. Label with date and allergens (gluten, egg, milk).
+4. To serve: 1 slice (130 g) on a warm plate with 30 g clotted cream; serve warm.
+st 0–4 °C 72 h covered; reheat hot puddings to core 75 °C; custard 0–4 °C 48 h.
+
+@@ 94a9d7e5
+## CAKE
+1. Melt butter, syrup, treacle and sugar together (do not boil).
+2. Mix oatmeal, flour and spices.
+3. Pour in the melted mixture; beat in eggs and milk.
+4. Bake in a lined 30 × 20 cm tin at 150 °C 1 h 15 min.
+5. Cool; wrap; keep at least 3 days before cutting (it becomes stickier).
+6. Cut 24 squares.
+7. Label with the bake date and allergens (gluten, oats, egg, milk).
+8. Store wrapped in paper and foil in an airtight tin.
+9. To serve: 1 square (70 g) on a plate with tea; serve at room temperature.
+st Airtight, room temperature 14 days.
+
+@@ 24443547
+## BATTER
+1. Whisk eggs, milk, flour and salt smooth.
+2. Rest 1 h (or overnight at 0–4 °C).
+3. Heat 10 g dripping per cup at 230 °C until smoking.
+4. Fill each cup one third with batter (it must sizzle).
+5. Bake at 230 °C 20 min without opening the oven.
+6. Check the oven is fully at 230 °C before the tray goes in; open only once the puddings are set and brown.
+7. To serve: 1 Yorkshire pudding (70 g), puffed and crisp, on the plate with the roast, gravy in the cup; serve within 5 minutes of the oven.
+st Best fresh; hold baked 4 h ambient, refresh 200 °C 3 min.
+
+@@ a3820d09
+## CAKES
+1. Boil the potatoes 20 min; drain; crush roughly.
+2. Shred and blanch the cabbage 2 min; squeeze dry.
+3. Sweat the chopped onion in 30 g butter; mix with potato, cabbage, salt and pepper.
+4. Shape 10 × 200 g cakes; chill 30 min.
+5. Fry in the remaining butter 4 min each side until deep golden; core ≥ 75 °C.
+## EGGS
+1. Fry the eggs to order in the oil.
+2. To serve: 280 g per portion (200 g cake, 60 g egg), a dash of Worcestershire or brown sauce, on a warm plate, above 63 °C.
+st Cooked components 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ d07104df
+## CHURROS
+1. Boil the water, butter, sugar and salt; add the flour; beat 1 min.
+2. Cool 5 min; beat in the eggs to a smooth paste.
+3. Pipe 6 cm lengths through a 1 cm star nozzle into oil at 180 °C.
+4. Fry 2 min 30 s until golden; drain.
+## COATING & DIP
+1. Mix the sugar and cinnamon; toss the hot churros in it.
+2. Fill mini cups with 4 g dulce de leche.
+3. Check the oil at 180 °C between batches; change when dark.
+4. To serve: 1 churro on a pick over 4 g dulce de leche in a mini cup; serve warm within 15 min.
+st Dough 0–4 °C 12 h. Piped raw churros −18 °C 1 month (fry from frozen 3½ min). Fry to order.
+
+@@ f07f6024
+## COCONUT PANNA COTTA
+1. Soak the gelatine in cold water 5 min.
+2. Warm coconut milk, cream and sugar to 70 °C; dissolve the squeezed gelatine.
+3. Cool over ice to 25 °C, stirring.
+4. Pour 26 g into 50 shot glasses; set at 0–4 °C 3 h.
+## MANGO
+1. Mix the purée, lime juice and sugar.
+2. Pour 15 g over each set panna cotta; chill 30 min.
+3. Label the tray with date and allergens (milk).
+4. Keep the shots covered on a chilled tray during service.
+5. To serve: 1 shot (45 g) with lime zest on top; serve at 4–8 °C.
+st 0–4 °C 48 h, covered.
+
+@@ 044fa0a9
+## GANACHE
+1. Bring the cream to 80 °C; whisk in the matcha.
+2. Pour over the chopped chocolate; emulsify with a stick blender; add the butter.
+3. Cover the surface; set at 15–18 °C 4 h.
+## COATING
+1. Pipe 50 × 11 g balls; roll smooth with gloves; chill 15 min.
+2. Dip in tempered white chocolate (29 °C).
+3. Roll half in sesame; dust half with matcha.
+4. Label with date and allergens (milk, sesame).
+5. Set the truffles on paper 20 min at 16 °C before boxing.
+6. To serve: 1 truffle (15 g) in a paper case at 15–18 °C.
+st Airtight, 12–15 °C 10 days or 0–4 °C 2 weeks (bring to 15 °C before service).
+

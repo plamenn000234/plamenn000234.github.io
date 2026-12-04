@@ -1,0 +1,371 @@
+#! Method rewrite batch 08a · 04.12.2026 · Afternoon tea pâtisserie and savouries, Alpine and American diner desserts, après-ski, Asian pâtisserie, smokehouse cobbler, mint thins.
+
+@@ 123e0af5
+## SHORTBREAD
+1. Cream the soft butter, sugar, lemon zest, picked thyme leaves and salt 2 min (do not aerate).
+2. Add both flours; mix on low just until a dough forms.
+3. Press 1 cm thick into a lined 25 × 35 cm frame; chill 1 h at 0–4 °C.
+4. Mark 50 fingers; dock with a fork.
+5. Bake at 150 °C 30 min until pale gold.
+6. Cut along the marks while warm; sprinkle with caster sugar; cool in the frame.
+7. To serve: 1 finger (15 g), sugared, on the top tier; serve at room temperature.
+st Airtight box, ambient ≤ 20 °C 72 h; or freeze baked −18 °C 1 month.
+
+@@ e7ddf9b2
+## SHORTBREAD
+1. Cream butter and sugar 2 min; mix in flour, starch and salt to a dough.
+2. Press 7 mm thick into a lined 30 × 40 cm frame; dock.
+3. Bake at 160 °C 25 min until pale gold; cool.
+## CARAMEL & CHOCOLATE
+1. Cook condensed milk, butter, brown sugar and syrup, stirring constantly, to 108 °C (about 8 min boil); add the salt.
+2. Pour over the shortbread; spread; set 1 h.
+3. Melt the chocolate with the oil (or temper); pour over; mark 3 × 4 cm.
+4. Chill 30 min; cut with a hot knife.
+5. To serve: 1 square (25 g) on the top tier; serve at room temperature.
+st Airtight box, 0–4 °C 7 days; or freeze baked −18 °C 1 month.
+
+@@ 123f063d
+## LOAVES
+1. Cream butter, sugar and lemon zest 5 min until pale.
+2. Add the eggs gradually; fold in flour and baking powder; add the milk.
+3. Pipe 28 g into greased mini loaf moulds.
+4. Bake at 170 °C 16 min until a skewer comes out clean.
+## DRIZZLE
+1. Mix sugar with lemon juice without heating (the sugar must stay grainy).
+2. Pierce the warm loaves; spoon the lemon sugar over so it sets into a crunchy crust.
+3. Top with a strip of zest; cool in the moulds 10 min; unmould.
+4. To serve: 1 loaf (32 g: 28 g loaf, 6 g drizzle) on the top tier at room temperature.
+st Airtight box, ambient ≤ 20 °C 72 h; or freeze baked −18 °C 1 month.
+
+@@ 8262ec21
+## SPONGE
+1. Cream butter and sugar 8 min until pale and light.
+2. Add the eggs gradually; fold in flour and baking powder; add milk and vanilla.
+3. Spread into 2 lined frames; bake at 170 °C 18 min; cool on racks.
+## FILLING
+1. Beat the soft butter with icing sugar and vanilla seeds 6 min until white.
+2. Spread jam on the base, buttercream on top; cover with the second sheet.
+3. Chill 1 h; cut 4 × 4 cm with a hot knife; dust icing sugar through a stencil.
+4. To serve: 1 mini sponge (30 g), icing-sugar dusted, on the top tier; serve at room temperature.
+st Hold 0–4 °C; use within 48 h; finish and garnish ≤ 2 h before service.
+
+@@ e2b7542b
+## BISCUITS
+1. Beat butter, icing sugar and vanilla 8 min until very pale.
+2. Fold in sifted flour and starch.
+3. Pipe 100 rosettes with a 10 mm star tube on lined trays.
+4. Chill 20 min (keeps the ridges sharp); bake at 170 °C 12 min until just golden; cool.
+## FILLING
+1. Beat butter with icing sugar and vanilla seeds 5 min.
+2. Pipe a buttercream ring and a jam centre on half the biscuits; sandwich; dust with icing sugar.
+3. To serve: 1 whirl (22 g), sandwiched, on the top tier; serve at room temperature.
+st Airtight box, ambient ≤ 20 °C 72 h; or freeze baked −18 °C 1 month.
+
+@@ c9ced298
+## DOUGH
+1. Mix flour, yeast, sugar, salt, spice, warm milk and butter 8 min to a smooth dough.
+2. Add currants, sultanas and peel on low speed; prove covered 1 h at 26 °C.
+3. Divide 40 g pieces; roll flat to 7 cm; prove 40 min.
+4. Bake at 200 °C 12 min; brush with hot sugar syrup; cool.
+## SERVICE
+1. Split and toast the cut sides 1 min.
+2. Butter while hot.
+3. To serve: 1 teacake (45 g), split, toasted and buttered (5 g), on a warm plate; serve at once.
+st Airtight box, ambient ≤ 20 °C 72 h; or freeze baked −18 °C 1 month.
+
+@@ fc8af81e
+## ONION
+1. Slice the onions fine.
+2. Cook slowly in the butter with thyme and salt 45 min, stirring, to deep brown.
+3. Chop; cool below 10 °C within 90 min.
+## PALMIERS
+1. Roll the pastry 35 × 50 cm; spread the onion; scatter cheese and pepper.
+2. Fold both long sides to the centre twice; freeze 20 min.
+3. Cut 8 mm slices; lay flat on lined trays; egg-wash.
+4. Bake at 200 °C 12 min; turn; bake 4 min more until crisp.
+5. To serve: 2 palmiers (22 g), warm, on the savoury tier; serve within 30 min of baking.
+st Bake on the day; hold 0–4 °C; refresh 160 °C 4–5 min; serve warm within 2 h.
+
+@@ 7a0c74b7
+## GÂTEAU DE SAVOIE · 12 PORTIONS
+1. Butter the tall Savoie mould; dust with flour.
+2. Beat yolks, sugar, vanilla and zest 5 min until pale and thick.
+3. Whisk the whites with salt to firm peaks.
+4. Fold the whites into the yolks alternately with sifted flour and starch.
+5. Bake at 165 °C 40–45 min until a skewer comes out clean.
+6. Unmould onto a rack; cool; dust with icing sugar.
+7. To serve: 1 slice (50 g) on a plate, 1 g icing sugar, 20 g fruit compote; serve at room temperature.
+st Airtight, 72 h.
+
+@@ 319fd615
+## PANCAKES
+1. Whisk flour, baking powder, soda, sugar and salt.
+2. Whisk eggs, buttermilk and melted butter.
+3. Combine just to a lumpy batter; rest 15 min.
+4. Ladle 60 g onto a 180 °C greased griddle; flip when bubbles set (2 min); cook 1 min more.
+## TOPPINGS
+1. Bake the bacon on a rack at 200 °C 12 min until crisp.
+2. Whip the soft butter until light.
+3. Warm the maple syrup to 40 °C.
+4. To serve: 300 g per portion: 3 pancakes (180 g), 60 g bacon, 10 g whipped butter, 40 ml syrup, on a warm plate; serve at once.
+st Batter 0–4 °C 24 h; cook to order.
+
+@@ 5f296d20
+## SAUCE
+1. Melt butter, brown sugar and cinnamon in a wide pan until bubbling and caramelised, 3 min.
+2. Add the banana liqueur.
+## FRUIT
+1. Peel the bananas; halve lengthwise and quarter.
+2. Cook in the sauce 2 min a side.
+## SERVE
+1. Off the heat add the rum; tilt to flame away from the extraction, lid ready; baste until the flame dies.
+2. Scoop the ice cream into cold bowls.
+3. Flambé only with the dining room manager's OK and a fire blanket in reach.
+4. To serve: 100 g banana and sauce over 80 g ice cream; serve at once.
+st Make to order.
+
+@@ a97958ea
+## SPONGE
+1. Whisk eggs and sugar to the ribbon stage, 8 min.
+2. Fold in sifted flour and baking powder.
+3. Heat milk and butter to 60 °C; fold in with the vanilla.
+4. Bake in 2 × 24 cm tins at 175 °C 22 min; cool.
+## PASTRY CREAM & GLAZE
+1. Cook the pastry cream (milk, yolks, sugar, starch, vanilla), boiling 1–2 min while whisking so the starch cooks; core ≥ 85 °C; add butter.
+2. Chill below 5 °C within 90 min; sandwich the layers.
+3. Pour the hot cream over the chopped chocolate; stir to a glaze; pour over the top at 35 °C; set 2 h.
+4. To serve: 1 slice (120 g) on a dessert plate, ganache glaze up; serve at 6–10 °C.
+st 0–4 °C 72 h covered; slice cold, serve at room temp 15 min.
+
+@@ 0ef7f1f1
+## PIE
+1. Rub the cold butter into flour, 20 g sugar and salt; bind with ice water; chill 1 h.
+2. Roll 3 mm; line the tin; keep the trimmings for the lattice.
+3. Toss blueberries with 140 g sugar, starch, lemon juice and zest; fill.
+4. Weave a lattice top; egg-wash.
+5. Bake at 200 °C 20 min, then 175 °C 40 min until bubbling in the centre.
+6. Cool 3 h to set before cutting.
+## TO SERVE
+1. Warm each wedge 5 min at 160 °C.
+2. To serve: 1 wedge (190 g), 1/8 of the pie, on a plate with 60 g vanilla ice cream à la mode; serve at once.
+st 0–4 °C 72 h covered; slice cold, serve at room temp 15 min.
+
+@@ 54f16277
+## CAKE
+1. Mix flour, soda, cinnamon and salt.
+2. Whisk eggs, oil, sugar and vanilla.
+3. Fold in mashed banana, crushed pineapple and chopped pecans; combine with the dry mix.
+4. Bake in 3 × 20 cm tins at 170 °C 28 min; cool.
+## FROSTING
+1. Beat butter and cream cheese 2 min; add icing sugar and vanilla; beat smooth (do not overbeat).
+2. Fill and coat the layers; chill 1 h.
+3. Toast the pecans; chop; scatter on top.
+4. To serve: 1 slice (150 g) on a dessert plate, 3 g chopped pecans on top; serve at 10–12 °C.
+st 0–4 °C 72 h covered; slice cold, serve at room temp 15 min.
+
+@@ cb891db4
+## PIE
+1. Crush the biscuits; mix with melted butter and sugar.
+2. Press into the tin; bake at 170 °C 10 min.
+3. Whisk condensed milk, yolks, zest and lime juice until thick.
+4. Pour into the crust; bake at 160 °C 15 min until just set (core 72 °C).
+5. Cool; chill 4 h at 0–4 °C.
+## CHANTILLY
+1. Whip the cream with icing sugar to soft peaks.
+2. To serve: 1 slice (130 g) on a chilled plate, 20 g whipped cream rosette, 1 lime wheel; serve at 4–6 °C.
+st 0–4 °C 72 h covered; slice cold, serve at room temp 15 min.
+
+@@ 0e7a7dd2
+## CRUST & FUDGE
+1. Crush the biscuits; mix with melted butter; press into the tin; bake at 170 °C 8 min.
+2. Melt chocolate with butter at 45 °C; whisk in sugar, eggs and flour.
+3. Pour into the crust; bake at 160 °C 25 min until just set (fudgy); cool.
+## CUSTARD & TOP
+1. Cook the milk, sugar, starch and yolks to 85 °C 1 min; whisk in the chocolate.
+2. Cool with film on the surface; spread over the fudge layer.
+3. Whip the cream; spread on top; dust with cocoa; chill 4 h.
+4. To serve: 1 slice (140 g) on a chilled plate, 20 g whipped cream, 2 g chocolate shavings; serve at 4–6 °C.
+st 0–4 °C 72 h covered; slice cold, serve at room temp 15 min.
+
+@@ b0b796df
+## SHORTCAKES
+1. Mix flour, sugar, baking powder and salt; rub in the cold butter to crumbs.
+2. Stir in the buttermilk just to a shaggy dough.
+3. Pat 3 cm thick; cut 10 rounds.
+4. Brush with cream; sprinkle with sugar; bake at 200 °C 15 min until golden.
+## FILLING
+1. Slice the strawberries; macerate with sugar and lemon 30 min.
+2. Whip the cream with icing sugar and vanilla to soft peaks.
+3. Split the warm shortcakes; fill with berries and juices and cream; replace the tops.
+4. To serve: 220 g per portion (90 g shortcake, 130 g filling) on a dessert plate; serve at once.
+st Shortcakes 24 h airtight; assemble to order.
+
+@@ 759aaaaa
+## PATTIES & ONIONS
+1. Slice the onions; caramelise in the butter 40 min, stirring.
+2. Season the beef; shape 10 oval patties to fit the bread.
+3. Griddle 3 min each side to ≥ 75 °C core (record).
+## BUILD
+1. Butter the outside of the rye slices.
+2. Layer cheese, patty, onions and cheese between 2 slices.
+3. Griddle over low heat 3 min each side until the cheese melts; halve.
+4. To serve: 320 g per portion (165 g patty & onions, 140 g build), on a warm plate, above 63 °C.
+st Cooked components 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 16e372cc
+## APRÈS-SKI
+1. Heat cream and milk to a simmer.
+2. Pour over the chopped chocolate; rest 1 min; stir smooth.
+3. Keep warm at 40–45 °C in fondue pots.
+4. Cut pineapple, banana and apple to 2 cm bites just before service (apple and banana in lemon water).
+5. Cut the brioche into 2 cm cubes; toast at 180 °C 6 min.
+6. Arrange the dippers on boards with fondue forks.
+7. Stir the fondue every 15 min; discard after 2 h at the table.
+8. To serve: 110 g chocolate and dippers per guest.
+st Fondue held 40–45 °C max 2 h; fruit cut to order.
+
+@@ 76df57ef
+## DOUGH
+1. Whisk the flour and water smooth; add the sugar.
+2. Steam 25 min, stirring with a wet spatula every 8 min (or microwave 600 W 2 + 2 + 1 min, stirring) until translucent and elastic.
+3. Knead hot in the bowl 2 min with a wet spatula to build stretch.
+## DUST & PORTION
+1. Turn onto a starch-dusted tray; dust the top; cool 10 min.
+2. Divide into 30 g pieces with a starch-dusted scraper.
+3. To serve: flatten each piece to 8 cm; brush off excess starch before wrapping fillings.
+st Same day at 18–22 °C, covered. Do not chill (hardens).
+
+@@ 09998fac
+## SAGO
+1. Boil the water; add the sago; cook 12 min, stirring, until translucent with a small white dot.
+2. Cover; rest 10 min off the heat; rinse in cold water; drain; keep at 0–4 °C.
+## MANGO CREAM
+1. Peel the mangoes; blend 600 g with coconut milk, evaporated milk and sugar; chill below 5 °C.
+2. Dice the remaining mango 1 cm.
+3. Peel the pomelo segments; break into sacs.
+4. To serve: 150 g mango cream, 35 g sago, 20 g diced mango, 10 g pomelo, in a chilled bowl at 4–6 °C.
+st Mango cream 0–4 °C 24 h. Sago 0–4 °C 24 h.
+
+@@ 9d6eb2fa
+## SAGO
+1. Boil the water; add the sago; simmer 10 min, stirring.
+2. Cover 10 min off the heat until clear; rinse cold; drain; keep at 0–4 °C.
+## MANGO BASE
+1. Peel the mangoes; blend 600 g with coconut milk, evaporated milk and sugar; chill below 5 °C.
+2. Dice the remaining mango 1 cm; break the pomelo into sacs.
+3. Chill the bowls.
+4. Stir the base before ladling (the mango settles).
+5. To serve: 165 g base over 35 g sago in a chilled bowl, topped with mango dice and pomelo.
+st Chill 0–4 °C; base 48 h, assembled same day.
+
+@@ ac99a2be
+## MOCHI
+1. Mix flour, water and sugar smooth.
+2. Steam 20 min or microwave in 1-minute bursts, stirring, until translucent and stretchy.
+3. Turn onto potato starch; divide into 20 pieces of 22 g.
+## FILLING
+1. Hull the strawberries; pat dry.
+2. Wrap each strawberry (15 g) in 20 g anko, tip showing.
+3. Stretch a mochi piece around each; seal underneath; dust off the excess starch.
+4. To serve: 2 daifuku (about 80 g), halved to show the strawberry, at room temperature, the same day.
+st Same day at room temperature (mochi hardens in the fridge).
+
+@@ 50c6ab4f
+## PANCAKES
+1. Whisk eggs, sugar and honey until pale; add the mirin.
+2. Fold in flour and baking powder; add water to a thick pouring batter; rest 20 min.
+3. Cook 24 pancakes of 30 g on an oiled plancha at 160 °C 90 s until bubbles appear; turn 30 s.
+4. Cool under a cloth so they stay soft.
+## FILLING
+1. Sandwich 37 g anko between two pancakes; pinch the edges.
+2. Wrap in film 10 min to shape.
+3. To serve: 1 dorayaki (about 90 g) at room temperature.
+st Wrapped room temperature 24 h; −18 °C 1 month.
+
+@@ f2c00bab
+## SPONGE
+1. Whisk eggs and sugar over a bain-marie to 40 °C, then off the heat to a ribbon.
+2. Fold in sifted flour and matcha, then the warm milk and oil.
+3. Spread on a lined 40 × 30 cm tray; bake at 180 °C 10–11 min.
+4. Cool under a cloth.
+## FILLING
+1. Whip the cream with sugar to firm peaks.
+2. Spread on the sponge; scatter the azuki.
+3. Roll tightly from the short side; wrap; chill 2 h at 0–4 °C.
+4. To serve: 1 slice 2.5 cm (about 80 g) at 4–8 °C.
+st 0–4 °C 48 h.
+
+@@ c6505c92
+## DANGO
+1. Mix both flours with the water to an earlobe-soft dough.
+2. Roll 15 g balls.
+3. Boil until they float, then 2 min more; ice water 1 min; drain.
+4. Skewer 3 per stick; char lightly on the grill or with a torch.
+## MITARASHI GLAZE
+1. Bring soy, sugar, mirin and water to a simmer.
+2. Thicken with the starch slaked in water to a glossy coat; boil 30 s.
+3. Keep the glaze warm at 60 °C in a bain-marie during service.
+4. To serve: 1 skewer with 25 g glaze spooned over warm.
+st Serve same day; do not chill.
+
+@@ 25a4dd60
+## BATTER
+1. Whisk eggs, sugar, honey, milk and oil.
+2. Whisk in the sifted flour and baking powder; rest 30 min.
+## FILL & COOK
+1. Heat the taiyaki pan over medium heat; brush with oil.
+2. Fill each side 60 % with batter; add 30 g anko on one side.
+3. Close; cook 2–3 min per side until golden.
+4. Trim the edges; cool on a rack 1 min.
+5. Keep the anko at room temperature in a piping bag for fast filling.
+6. To serve: 1 taiyaki (67 g) per guest, warm from the iron, in a paper sleeve; serve within 10 min.
+st Serve within 30 min; re-crisp 180 °C 3 min.
+
+@@ 015ae687
+## DOUGH
+1. Mix flours, warm water (35 °C), sugar, yeast and salt to a sticky dough.
+2. Prove covered 1 h at 26 °C until doubled.
+3. Divide into 20 × 35 g with oiled hands.
+## FILLING
+1. Mix brown sugar, cinnamon, seeds and chopped peanuts.
+2. Flatten each dough piece; add 11 g filling; seal.
+3. Fry seam side down in 2 g oil over medium heat 1 min; turn; press flat; cook 90 s per side until crisp and the sugar melts (warn staff: liquid sugar very hot).
+4. To serve: 2 hotteok (about 100 g) in paper; cool 2 min before eating.
+st Dough 0–4 °C 24 h. Cook to order.
+
+@@ c46356b4
+## STICKY RICE
+1. Soak the rice 4 h; drain.
+2. Steam on a cloth with knotted pandan 25 min until tender.
+3. Heat coconut milk, sugar and salt until dissolved; pour over the hot rice; cover 30 min to absorb.
+## TOPPING
+1. Simmer the coconut milk with rice flour and salt 2 min to a pouring cream; cool.
+2. Toast the mung beans dry until crisp and golden.
+3. Peel and slice the mangoes to order.
+4. To serve: 120 g rice, 80 g mango, 20 g coconut cream, 2 g mung beans, at room temperature.
+st Rice: same day at room temperature max 4 h. Coconut cream 0–4 °C 48 h.
+
+@@ 0a0fbd39
+## PEACHES
+1. Blanch the peaches 30 s; refresh; peel; stone; slice 1.5 cm.
+2. Toss with sugars, lemon juice, starch and cinnamon.
+3. Spread in a buttered tray.
+## TOPPING & BAKE
+1. Rub the cold butter into flour, sugar, baking powder and salt.
+2. Stir in the buttermilk just to combine.
+3. Drop spoonfuls over the fruit leaving gaps; sprinkle with sugar.
+4. Bake at 190 °C 40–45 min until golden and bubbling (fruit ≥ 75 °C); rest 15 min.
+5. To serve: 150 g cobbler in a warm bowl with 40 g vanilla ice cream; serve warm.
+st 0–4 °C 72 h; reheat 160 °C 15 min.
+
+@@ fee5e28a
+## MINT FONDANT
+1. Warm fondant and glucose to 45 °C.
+2. Mix in the melted cocoa butter and peppermint oil (taste: strength varies).
+3. Spread 4 mm thick in a frame on a chocolate-precoated mat; set 2 h at 16–18 °C.
+4. Cut 3 × 3 cm squares.
+## ENROBING
+1. Temper the chocolate (melt 50 °C, cool 28 °C, work at 31–32 °C).
+2. Enrobe each square (net 5 g); comb lines or leave plain; set at 16 °C.
+3. To serve: 1 thin (12 g: 6.7 g mint fondant, 5 g chocolate) on a petits fours plate.
+st Store 16–18 °C, RH < 60%, airtight, dark, away from odours. Ganache bonbons 3–4 weeks; never refrigerate unboxed (condensation = sugar bloom). Label date + allergens.

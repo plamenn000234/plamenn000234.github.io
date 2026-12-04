@@ -1,0 +1,363 @@
+#! Method rewrite batch 08d · 04.12.2026 · Dessert bases and preparations (compotes, sauces, tempering, glazes, pastes, sponges, creams, inserts, syrups).
+
+@@ aa71579c
+## APPLE COMPOTE
+1. Peel and core the apples; dice 1 cm; toss with the lemon juice.
+2. Melt the butter; add apples, sugar, cinnamon and vanilla.
+3. Cook covered over medium heat 8–10 min until tender but holding shape (15 min for a smooth compote); core ≥ 75 °C.
+4. Spread in a shallow tray; cool below 10 °C within 90 min (record).
+5. Decant into a clean tub; label with name, date and use-by.
+6. Reheat portions to ≥ 75 °C if served warm.
+7. To serve: 40 g per portion as a filling, under crumble or beside a dessert or porridge, warm or cold.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ a9c172ce
+## CHOCOLATE SAUCE
+1. Chop the chocolate fine; place in a bowl.
+2. Mix the sugar with the cocoa (prevents lumps).
+3. Bring cream, milk, glucose and the sugar-cocoa mix to the boil, whisking.
+4. Pour over the chocolate; rest 1 min; blend smooth with the blade submerged (no air).
+5. Cool below 10 °C within 90 min if not used at once; label with name, date and use-by.
+6. Reheat in a bain-marie to 50 °C, stirring.
+7. To serve: 40 g per portion at 45–50 °C (profiteroles, ice cream, crêpes) or cold as a dip.
+st 0–4 °C 1 week. Reheat in a bain-marie to 50 °C.
+
+@@ 9dc6384b
+## TEMPERING
+1. Melt two thirds (700 g) of the couverture at 50–55 °C.
+2. Add the remaining third (300 g) as callets; stir to 31–32 °C (milk 29–30 °C, white 28–29 °C).
+3. Test: a strip on paper sets glossy in 3–5 min at 20 °C with a clean snap.
+4. Keep at working temperature; re-warm by 1 °C max if it thickens.
+5. Set finished pieces at 15–18 °C; do not refrigerate.
+6. Label finished pieces with name, date and allergens (milk, soy).
+7. To serve: 10 g per portion (100 portions per 1 kg batch).
+st Finished chocolate: 15–18 °C, dry, dark, 2 months.
+
+@@ 65d7b151
+## COCOA GLAZE
+1. Soak the gelatine in ice water 10 min.
+2. Boil water, sugar and cream; whisk in the sifted cocoa.
+3. Simmer to 103–104 °C, stirring (about 5 min).
+4. Off the heat add the squeezed gelatine; blend without air; strain.
+5. Cover with film on the surface; chill 12 h; label with name, date and use-by.
+6. Melt to 35–40 °C; glaze frozen entremets (−18 °C) on a rack in one pour.
+7. Check the glaze on a test piece first: it should coat in one pass, 1–2 mm thick; adjust the temperature by 1 °C, not the recipe.
+8. To serve: 20 g glaze per portion.
+st 0–4 °C 1 week; −18 °C 1 month. Re-melt max 2 times.
+
+@@ 99362206
+## COCOA SABLÉ
+1. Paddle butter, icing sugar, almond flour and salt to a smooth paste.
+2. Add the eggs, then sifted flour and cocoa; mix just to combine.
+3. Flatten; wrap in film; rest at 0–4 °C 2 h.
+4. Roll 2.5–3 mm; line rings or cut shapes; chill 20 min.
+5. Bake at 160 °C convection 12–15 min until firm (colour is hard to judge).
+6. Label dough and baked shells with name, date and allergens (gluten, egg, milk, nuts).
+7. To serve: 20 g per portion (47 portions per 950 g batch).
+st Dough: 0–4 °C 5 days; −18 °C 1 month. Baked: airtight, 5 days.
+
+@@ 0b52bee1
+## CRAQUELIN
+1. Paddle the soft butter with the brown sugar.
+2. Add the flour; mix just to a paste.
+3. Roll 1.5–2 mm between sheets of baking paper; freeze 30 min.
+4. Cut discs the size of the piped choux (3–4 cm).
+5. Place on the raw choux; bake as pâte à choux (165 °C convection).
+6. Store spare discs flat between papers, labelled with name, date and allergens (gluten, milk).
+7. Keep the discs frozen until the choux are piped; place them straight from the freezer.
+8. To serve: 5 g per choux (168 portions per 840 g batch).
+st Rolled sheets or discs: −18 °C 3 months.
+
+@@ a083e524
+## CREAM CHEESE FROSTING
+1. Beat the soft butter and icing sugar 3 min until pale.
+2. Add the cold cream cheese in 2 additions; beat on medium only until smooth (30–60 s); over-beating makes it runny.
+3. Add the vanilla.
+4. Chill 30 min before piping.
+5. Label with name, date, use-by and allergens (milk).
+6. Keep frosted cakes at 0–4 °C.
+7. Use within the day once piped; discard frosting left at room temperature more than 2 h.
+8. To serve: 30 g per portion, piped or spread on cakes and cupcakes at 4–8 °C.
+st 0–4 °C 5 days, covered. Frosted cakes: 0–4 °C.
+
+@@ a2880a65
+## CHANTILLY
+1. Chill the cream, bowl and whisk to 4 °C.
+2. Whip the cream, icing sugar and vanilla on medium speed.
+3. Stop at soft peaks for folding, firm peaks for piping; do not overwhip (grainy).
+4. Use at once or keep covered at 0–4 °C.
+5. Label with name, date and use-by.
+6. Re-whisk by hand a few strokes if it loosens.
+7. Whip in small batches through service; discard any left at room temperature more than 2 h.
+8. Use full-fat cream at 33–35 % for a stable result.
+9. To serve: 30 g per portion, piped or quenelled to order from 4 °C.
+st 0–4 °C 24 h, covered.
+
+@@ 50e64656
+## CRÈME MOUSSELINE
+1. Bring the crème pâtissière and the butter to the same temperature, 20–22 °C.
+2. Whip the butter 3 min until light.
+3. Beat the pastry cream smooth; add gradually; whip 5 min on medium until airy.
+4. For Paris-Brest add 100 g praline paste; for fraisier use at once.
+5. Label with name, date, use-by and allergens (egg, milk).
+6. Re-whip at 20 °C before use if chilled.
+7. To serve: 40 g per portion, piped into fraisier, Paris-Brest or tarts at 18–20 °C.
+st 0–4 °C 48 h. Re-whip at 20 °C before use.
+
+@@ 23b4bdb9
+## FRANGIPANE
+1. Paddle the soft butter (18–20 °C) with icing sugar to a smooth cream; do not aerate.
+2. Add the almond flour, then the eggs gradually.
+3. Add flour and rum; mix just to combine.
+4. Label with name, date, use-by and allergens (gluten, egg, milk, nuts).
+5. Pipe into raw or par-baked shells two thirds full.
+6. Bake at 165–170 °C convection 20–25 min (tarts) until golden and set; core ≥ 75 °C.
+7. To serve: 30 g per portion, baked in a tart shell.
+st Raw: 0–4 °C 5 days; −18 °C 1 month.
+
+@@ 42569ecb
+## GLAÇAGE
+1. Toast the chopped almonds at 160 °C 10 min; cool.
+2. Melt the chocolate and cocoa butter at 45 °C.
+3. Add the oil and almonds; stir.
+4. Cool to 35–40 °C.
+5. Dip frozen pieces (−18 °C or colder) once; drain 5 s; set on a grid.
+6. Strain the remainder and re-use once; label with date and allergens (nuts, milk, soy).
+7. Keep the glaze in a deep, narrow container so pieces can be dipped to the right height.
+8. Wipe the base of each dipped piece on a clean scraper before setting.
+9. To serve: about 25 g per petit gâteau of 7 cm.
+st Airtight at room temperature 1 month; melt to 40 °C before use.
+
+@@ 1fc27b3a
+## PRALINE CRUNCH
+1. Melt the chocolate and butter at 40–45 °C.
+2. Stir in the praline paste.
+3. Fold in the feuilletine gently (keep it crisp).
+4. Spread 4–5 mm between papers or press into rings.
+5. Set at 0–4 °C 30 min; cut or use as an entremet insert or base.
+6. Label with name, date and allergens (milk, nuts, gluten, soy).
+7. Weigh each insert or base to keep portions even.
+8. Keep the feuilletine dry until the last moment; humidity softens it.
+9. To serve: 20 g per portion as an insert or base.
+st Airtight: 0–4 °C 1 week; −18 °C 1 month.
+
+@@ e626b617
+## LADYFINGERS
+1. Whip the whites, adding the sugar gradually, to firm glossy peaks.
+2. Fold in the lightly beaten yolks.
+3. Sift the flour and starch over; fold in gently.
+4. Pipe 10 cm fingers (12 mm plain nozzle) on lined trays, or a 20 cm disc for charlottes.
+5. Dust twice with icing sugar, 5 min apart.
+6. Bake at 190 °C convection 8–10 min until pale golden; cool on the paper; label.
+7. Store on the baking paper in an airtight box; peel off just before use.
+8. To serve: 8 g per portion (1 finger).
+st Airtight, dry, 1 week; −18 °C 1 month.
+
+@@ 9159c7ac
+## DARK CHOCOLATE GANACHE
+1. Heat the cream to 85 °C; pour over the chocolate; emulsify.
+2. Add the butter at 35–40 °C; crystallise at 17 °C 12 h.
+## RASPBERRY WHITE CHOCOLATE GANACHE
+1. Heat the purée to 70 °C; pour over the white chocolate; emulsify.
+2. Add the butter at 35 °C; crystallise at 17 °C 12 h.
+3. Fill piping bags; label with name, date and allergens (milk, soy).
+4. Pipe onto half the shells; close; mature filled macarons 24 h at 0–4 °C.
+5. To serve: 8 g filling per macaron.
+st 0–4 °C 1 week, covered.
+
+@@ 5c82196b
+## MARZIPAN
+1. Cook sugar, water and glucose to 118 °C.
+2. Pour onto the almond flour in the mixer; paddle on low 3–4 min to a paste.
+3. Cool to 30 °C; knead on the table to smooth (dust lightly with icing sugar).
+4. Wrap tightly in film; label with name, date and allergens (nuts).
+5. Colour with gel as needed.
+6. Roll 2 mm between sheets for covering, or model figures.
+7. Keep covered at all times; exposed marzipan dries and cracks.
+8. For covering, roll on icing sugar, never flour.
+9. To serve: 20 g per portion.
+st Airtight, 12–16 °C 1 month; −18 °C 3 months.
+
+@@ 4adbc6c5
+## MASCARPONE CREAM
+1. Beat the cold mascarpone with icing sugar and vanilla on low 30–40 s until smooth; do not overbeat (splits).
+2. Whip the cream to soft peaks.
+3. Fold the cream into the mascarpone in 2 additions.
+4. Pipe or fill at once.
+5. Keep covered at 0–4 °C.
+6. Label with name, date, use-by and allergens (milk).
+7. Use pasteurised products only; keep the mixing bowl chilled.
+8. Discard any cream left out of refrigeration more than 2 h.
+9. To serve: 40 g per portion, quenelled or piped from 4 °C.
+st 0–4 °C 48 h, covered.
+
+@@ c925d589
+## BERRY COMPOTE
+1. Bring berries, sugar and lemon to the boil.
+2. Mix the starch with the cold water.
+3. Stir into the berries; boil 1 min until glossy.
+4. Spread in a shallow tray; cool below 10 °C within 90 min (record).
+5. Decant into a clean tub; label with name, date and use-by.
+6. Warm portions gently if served hot.
+7. Taste and adjust with lemon juice: frozen berries vary in sweetness.
+8. To serve: 40 g per portion, warm or cold, over yoghurt, cheesecake or pancakes.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ 7d286238
+## SPONGE
+1. Warm the almond paste 10 s in the microwave.
+2. Beat with the eggs added one at a time, 10 min on high, until it falls in a ribbon.
+3. Fold in the sifted flour and baking powder, then the warm butter and orange blossom water.
+4. Pour into a buttered 24 cm ring or 30 × 40 cm frame.
+5. Bake at 170 °C 25 min (ring) or 15 min (frame).
+6. Cool; wrap; label with date and allergens (gluten, egg, milk, nuts).
+7. To serve: 45 g per portion as a moist base for fruit entremets and tea cakes.
+st Wrapped room temperature 48 h; −18 °C 1 month.
+
+@@ 3121422f
+## CRÉMEUX
+1. Soak the gelatine in cold water 5 min.
+2. Whisk purée, eggs and sugar; cook over a bain-marie to 82 °C until thick (record).
+3. Add the squeezed gelatine; cool to 40 °C.
+4. Blend in the soft butter in pieces.
+5. Cast into inserts and freeze at −18 °C, or set in a piping bag at 0–4 °C 4 h.
+6. Label with name, date and allergens (egg, milk).
+7. Weigh each insert; keep portions within ± 2 g.
+8. Wrap frozen inserts airtight to prevent freezer burn.
+9. To serve: 35 g per portion.
+st 0–4 °C 72 h; frozen −18 °C 1 month.
+
+@@ 5870ef82
+## PASTE
+1. Roast the pistachios at 140 °C 10 min, just warm, not coloured.
+2. Cool 10 min.
+3. Grind in a food processor 8–12 min, scraping down, until smooth and runny.
+4. Add the oil only if needed; keep below 50 °C (pause the machine).
+5. Jar; label with name, date and allergens (nuts).
+6. Stir before use (oil separates).
+7. Check for rancidity before each use: discard if bitter or smells of paint.
+8. To serve: 20 g per portion for gelato, crème pâtissière, ganache or financiers.
+st Airtight at 0–4 °C 1 month.
+
+@@ 28030150
+## PÂTE À BOMBE
+1. Cook the sugar and water to 118 °C.
+2. Whisk the yolks at medium speed.
+3. Pour the syrup down the side of the bowl in a thin stream.
+4. Whisk on high until cold, thick and pale, 8–10 min (the syrup brings the yolks above 75 °C).
+5. Use at once, or cover and chill at 0–4 °C; label with time made.
+6. Fold into whipped cream and melted chocolate (mousse) or semi-whipped cream (frozen parfait).
+7. To serve: 25 g per portion.
+st Use at once; or 0–4 °C 24 h, covered.
+
+@@ 1d4ff44b
+## COMPOTÉE
+1. Warm the purée and berries to 40 °C.
+2. Whisk in the sugar mixed with the pectin.
+3. Boil 1 min, stirring; add the lemon juice.
+4. Pour 30 g into 5 cm moulds or a thin layer in a ring.
+5. Freeze at −18 °C 3 h; unmould.
+6. Bag; label with name and date.
+7. Check the set: a frozen insert must unmould cleanly and hold its shape at 4 °C.
+8. Wrap the inserts airtight in labelled bags; keep flat at −18 °C.
+9. Thaw inside the entremet only, never on their own.
+10. To serve: 1 insert (30 g) per petit gâteau, or 250 g per 18 cm entremet.
+st 0–4 °C 5 days; frozen inserts −18 °C 2 months.
+
+@@ dad2f1bc
+## RASPBERRY COULIS
+1. Bring raspberries, sugar and water to the boil; simmer 3–4 min.
+2. Blend smooth.
+3. Pass through a fine sieve, pressing out the seeds.
+4. Add the lemon juice; adjust thickness with 30–50 g water.
+5. Cool over ice below 10 °C within 90 min; fill squeeze bottles.
+6. Label with name, date and use-by.
+7. Shake the bottle before use; the coulis settles.
+8. Discard after 5 days or if it smells fermented.
+9. To serve: 20 g per portion as dots and swipes at 4–8 °C.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ 180e803a
+## ROYAL ICING
+1. Use pasteurised egg whites.
+2. Beat the whites and lemon juice on low; add the sifted icing sugar gradually.
+3. Beat 5–7 min on medium to stiff peaks (piping, gingerbread houses).
+4. For flooding thin with water, 5 g at a time, to a 10-second consistency.
+5. Keep covered with a damp cloth at all times; tint with gel colour.
+6. Label with name, date and allergens (egg).
+7. Check the consistency before each use; re-beat 1 min if it has separated.
+8. To serve: 10 g per portion.
+st Airtight, 0–4 °C 5 days; re-beat before use.
+
+@@ 9a837297
+## SABLÉ BRETON
+1. Cream butter, sugar and salt; add the yolks.
+2. Add sifted flour and baking powder; mix just to combine.
+3. Roll 6–8 mm between papers; chill 2 h or freeze.
+4. Cut and bake inside rings at 160 °C convection 15–18 min until golden.
+5. Cool in the rings 5 min; unmould.
+6. Label dough and bakes with name, date and allergens (gluten, egg, milk).
+7. Check each base for even colour; trim any dark edges with a microplane.
+8. To serve: 20 g per portion (39 portions per 780 g batch).
+st Dough: 0–4 °C 5 days; −18 °C 2 months. Baked: airtight, 5 days.
+
+@@ fb63175f
+## CRÉMEUX
+1. Soak the gelatine; warm the cream to 70 °C.
+2. Cook the sugar dry to a deep amber (180 °C); deglaze with the warm cream in three additions (it spits).
+3. Pour over the yolks; return to the pan; cook to 84 °C (record).
+4. Add the squeezed gelatine and salt; cool to 40 °C; blend in the butter.
+5. Cast into inserts and freeze at −18 °C, or set in a piping bag at 0–4 °C 6 h.
+6. Label with name, date and allergens (egg, milk).
+7. To serve: 35 g per portion.
+st 0–4 °C 72 h; frozen −18 °C 1 month.
+
+@@ 51215fdd
+## SOAKING SYRUP
+1. Bring water, sugar and vanilla to the boil; boil 1 min.
+2. Cool below 30 °C.
+3. Add the rum (or coffee, liqueur, citrus juice to taste).
+4. Bottle; label with name, date and alcohol content.
+5. Warm to 30–40 °C for brushing.
+6. Brush sponge layers evenly, weighing the sponge before and after.
+7. Discard any syrup left in the brushing bowl at the end of the shift.
+8. For alcohol-free versions, label clearly and keep a separate bottle.
+9. To serve: 15 g per portion brushed on sponge layers.
+st 0–4 °C 2 weeks, closed bottle.
+
+@@ bbbedb80
+## TUILE
+1. Mix the icing sugar and flour.
+2. Whisk in the whites, then the melted butter (40 °C) and vanilla.
+3. Rest at 0–4 °C 1 h.
+4. Spread thin through a stencil on silicone mats.
+5. Bake at 160–170 °C convection 5–7 min until the edges are golden.
+6. Shape at once over a rolling pin or mould; store with silica gel.
+7. Bake a test tuile first to check thickness and colour.
+8. Handle with gloves; tuiles pick up moisture from hands.
+9. To serve: 4 g per portion (85 portions per 400 g batch).
+st Batter: 0–4 °C 1 week. Baked: airtight with silica gel, 72 h.
+
+@@ f358ae48
+## INSERT
+1. Infuse the cream and milk with split vanilla at 80 °C 20 min.
+2. Soak the gelatine; whisk the yolks and sugar lightly.
+3. Pour on the cream; add the squeezed gelatine; pass; skim.
+4. Pour 45 g into 6 cm silicone moulds, or a 16 cm ring on film.
+5. Bake at 95 °C 30–40 min until set with a slight wobble (core 82 °C, record).
+6. Cool; freeze at −18 °C 4 h; unmould frozen; wrap and label.
+7. To serve: 1 insert (45 g) per petit gâteau.
+st Frozen inserts −18 °C 1 month, wrapped.
+
+@@ 386d689f
+## GANACHE MONTÉE
+1. Heat the hot cream with glucose to 85 °C.
+2. Pour over the white chocolate in 3 additions; emulsify.
+3. Add the cold cream and vanilla; hand-blend with the blade submerged.
+4. Cover with film on the surface; mature at 0–4 °C 12 h.
+5. Whip cold (4–6 °C) to a firm, smooth piping texture; stop before grainy.
+6. Label with name, date and allergens (milk, soy).
+7. Check the texture after whipping: it must hold a sharp piped shape at 18 °C.
+8. To serve: 25 g per portion, piped at once.
+st Unwhipped: 0–4 °C 5 days. Piped: 0–4 °C 24 h.
+
