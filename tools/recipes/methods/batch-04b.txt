@@ -1,0 +1,351 @@
+#! Method rewrite batch 04b · 04.12.2026 · Greek ladera, grill & steak, healthy and hot-pot cards.
+
+@@ 1ca10483
+## LAHANORIZO · 10 PORTIONS
+1. Core the cabbage; shred coarsely 1 cm. Dice the onion 5 mm; rinse the rice; chop the dill.
+2. Sweat the onion in the oil 6 min; add the cabbage; cook 10 min until wilted.
+3. Add paprika, passata, rice and hot water; season.
+4. Simmer covered 18 min until the rice is soft; core ≥ 75 °C (record).
+5. Finish with dill, lemon juice and pepper; rest 5 min.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 250 g per portion in a warm deep plate with a lemon wedge; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C. Vegan.
+
+@@ 7024ba3b
+## PATATES YAHNI · 10 PORTIONS
+1. Peel the potatoes; cut into 4 cm chunks. Dice the onion; slice the garlic; chop the parsley.
+2. Sweat the onion in oil 8 min; add garlic, paste and paprika 1 min.
+3. Add potatoes, tomatoes, water, bay and oregano; season.
+4. Simmer covered 35 min until tender and the sauce thick; core ≥ 75 °C (record).
+5. Remove the bay; finish with parsley.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 250 g per portion in a warm deep plate, feta and bread alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C. Vegan.
+
+@@ 35ae23a8
+## PRASORIZO · 10 PORTIONS
+1. Trim the leeks; split and wash out the grit; slice 1 cm. Dice the onion; rinse the rice; chop the dill.
+2. Sweat onion and leek in the oil 10 min until soft; add the paste 1 min.
+3. Add rice, hot water and salt; simmer covered 18 min until soft and loose; core ≥ 75 °C (record).
+4. Finish with lemon juice, dill and pepper; rest 5 min.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 270 g per portion in a warm deep plate with a lemon wedge; serve above 63 °C.
+st 0–4 °C 48 h; reheat with a splash of water to ≥ 75 °C.
+
+@@ 9cef332c
+## SPANAKORIZO · 10 PORTIONS
+1. Wash the spinach in several changes of water; chop roughly. Dice the onion; slice the spring onion; chop the dill; rinse the rice.
+2. Sweat both onions in half the oil 5 min; add the spinach until wilted.
+3. Add rice, hot water and salt; cover; simmer 18–20 min until the rice is soft and still loose; core ≥ 75 °C (record).
+4. Off the heat stir in dill, lemon juice and the remaining oil; rest 5 min.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 300 g per portion in a warm deep plate with a lemon wedge and feta alongside; serve above 63 °C.
+st 0–4 °C 48 h; reheat with a splash of water to ≥ 75 °C.
+
+@@ fcecfea9
+## STEAK
+1. Cut the sirloin between the bones into 10 steaks (400 g raw); temper 30 min; season with coarse salt and pepper.
+2. Stand the steaks on the fat cap on the grill 2 min to render.
+3. Grill 4 min per side over high heat.
+4. Finish in the oven at 200 °C to the guest's order: rare 50 °C, medium-rare 55 °C, medium 60 °C, medium-well 65 °C, well-done 70 °C core after resting (record).
+5. Rest 6 min on a rack.
+## MARROW BUTTER & LEAVES
+1. Soak the marrow in iced salted water 2 h; dice; render briefly 2 min; cool.
+2. Beat into the soft butter with finely chopped shallot, parsley and salt; roll in film; chill; slice 20 g discs.
+3. Dress the watercress lightly with oil.
+4. To serve: 400 g per portion: steak on a warm plate with a 20 g marrow butter disc melting on top and 20 g watercress alongside; serve within 10 min.
+st Raw meat 0–4 °C; marrow butter 0–4 °C 72 h. Cook to order.
+
+@@ f420b67a
+## STRIPLOIN
+1. Cut the striploin into 10 × 280 g steaks; score the fat cap every 2 cm.
+2. Temper 45 min; season with salt and pepper; brush with oil.
+3. Stand the steaks on the fat cap on the grill 2 min to render.
+4. Grill 3 min per side for medium-rare (core 52 °C before resting) or to the guest's order.
+5. Baste with butter, rosemary and crushed garlic in a pan 1 min.
+6. Rest 5 min; record the core temperature after resting (medium-rare 55 °C).
+7. To serve: 280 g steak per portion on a warm plate, fat side crisp, sliced 1 cm against the grain and fanned, 20 g herb butter on top; serve at once.
+st Raw steaks 0–4 °C vacuum-packed; cook to order.
+
+@@ 47c98c32
+## PRAWNS · 10 PORTIONS
+1. Split the prawns along the back with scissors; devein; keep heads and shells on.
+2. Chop garlic and parsley; cut the lemons into wedges.
+3. Marinate 15 min in half the oil with garlic, chilli and half the parsley (no salt yet) at 0–4 °C.
+4. Grill or plancha at 230 °C 2 min per side until just opaque; core ≥ 63 °C (record); salt.
+5. Drizzle with the remaining oil and parsley.
+6. To serve: 230 g per portion on a warm plate with lemon wedges (salmoriglio optional); serve at once.
+st Raw prawns 0–2 °C 24 h; grill to order.
+
+@@ 94d426d0
+## MUSHROOMS & HALLOUMI
+1. Remove the mushroom stalks; wipe the caps.
+2. Marinate with oil, crushed garlic and thyme 30 min.
+3. Grill gill side down 4 min, turn 4 min; brush with butter; season; core ≥ 75 °C (record).
+4. Slice the halloumi 1 cm; grill 1 min per side until marked.
+## CHIMICHURRI & LEAVES
+1. Chop parsley, oregano and garlic finely by hand; mix with vinegar, oil and chilli; season.
+2. Blister the cherry tomatoes on the grill 2 min.
+3. To serve: 320 g per portion: 2 caps stacked with halloumi on a warm plate, 30 g chimichurri spooned over, rocket and blistered tomatoes alongside; serve at once.
+st Chimichurri 0–4 °C 72 h. Grill to order.
+
+@@ 46af7ebc
+## SALMON
+1. Pin-bone the fillet; cut into 10 × 180 g portions; pat very dry.
+2. Brush with oil; season.
+3. Clean and oil the grill bars; heat very hot.
+4. Grill presentation side down 3 min without moving; turn 90° for crosshatch marks.
+5. Turn; cook 2–3 min more; core 50–52 °C for just opaque, or ≥ 63 °C on request (record).
+6. Halve the lemons; char cut side down 2 min. Chop dill and parsley.
+7. To serve: 180 g per portion on a warm plate with chopped herbs, a drizzle of oil and a charred lemon half; serve at once.
+st Raw salmon 0–2 °C 48 h; cook to order.
+
+@@ a2f8491c
+## SWORDFISH
+1. Cut the swordfish into 2.5 cm steaks (180 g); oil; season.
+2. Grill very hot 2–3 min per side; core 55 °C (just opaque, moist) or ≥ 63 °C on request (record).
+## SALMORIGLIO & PEPPERS
+1. Whisk oil, lemon juice, chopped oregano and parsley and crushed garlic over a bowl of warm water to emulsify (salmoriglio).
+2. Cut peppers and onion into 1 cm strips; roast at 200 °C 20 min; toss with capers, vinegar and sugar; season.
+3. Boil the potatoes in salted water 15 min; halve; hold ≥ 63 °C.
+4. To serve: 380 g per portion: potatoes and peppers on a warm plate, 150 g swordfish on top, 20 g salmoriglio spooned over; serve at once.
+st Raw fish 0–2 °C, use within 24 h; peppers 0–4 °C 72 h.
+
+@@ 082faa2d
+## BEEF
+1. Cut the tenderloin into 10 × 180 g steaks; tie; season.
+2. Sear 3 min per side; finish at 200 °C to the guest's order (medium-rare 55 °C after resting; record).
+3. Rest 5 min.
+## PRAWNS
+1. Split the prawns along the back; devein.
+2. Grill shell side down 2 min; turn 1 min; core ≥ 63 °C (record).
+3. Toss with oil warmed with garlic and chilli, lemon juice and parsley.
+## BUTTER & LEAVES
+1. Beat the butter with mustard, curry, garlic, chopped anchovy and lemon; roll; chill; slice 20 g discs.
+2. To serve: 380 g per portion: steak with a 20 g butter disc on top, prawns alongside and a handful of rocket on a warm plate; serve within 10 min.
+st Raw meat 0–4 °C; prawns 0–2 °C 24 h; butter 0–4 °C 7 days. Cook to order.
+
+@@ 008daec3
+## VEAL
+1. Temper the chops 30 min; oil; season; rub with rosemary.
+2. Grill 4 min per side for marks.
+3. Finish at 180 °C to core 60 °C; rest 6 min (carry-over to ≥ 63 °C, pink; record).
+## GARNISH
+1. Boil the potatoes 15 min; crush lightly with oil and salt; hold ≥ 63 °C.
+2. Snap the woody ends from the asparagus; grill 3 min.
+3. Foam the butter with sage leaves; add lemon juice.
+4. To serve: 480 g per portion: veal chop on a warm plate with 20 g sage-lemon butter spooned over, crushed potatoes and asparagus alongside; serve at once.
+st Raw meat 0–4 °C; cook to order.
+
+@@ ced321d1
+## MEATS
+1. Portion sirloin (120 g), lamb cutlets (2 per guest) and chicken thighs (100 g).
+2. Marinate lamb and chicken with oil, crushed garlic and rosemary 2 h at 0–4 °C.
+3. Grill in order of cooking time: chicken to core ≥ 75 °C, sausages to core ≥ 75 °C, lamb cutlets pink (60 °C), sirloin to the guest's order (record all).
+4. Rest the red meats 3 min.
+## VEG & SAUCE
+1. Slice courgette and peppers 1 cm; halve the mushrooms; oil; grill 3–4 min; season.
+2. Toast the crushed pepper in a dry pan; flame with cognac; add jus and cream; reduce to a coating consistency; core ≥ 75 °C.
+3. To serve: 500 g per portion: mixed meats and grilled vegetables on a warm plate, 40 g peppercorn sauce in a jug; serve within 10 min.
+st Raw meat 0–4 °C; temper 30 min; cook to order. Sauce 0–4 °C 48 h.
+
+@@ 2a63c752
+## CAFÉ DE PARIS BUTTER
+1. Soften the butter to 18–20 °C (soft enough to beat, not oily). Peel the garlic; rinse the anchovies; pick the parsley and thyme leaves.
+2. Blend garlic, mustard, anchovy, parsley, thyme, curry, lemon, salt and pepper to a paste.
+3. Beat into the butter until homogeneous.
+4. Roll into a 4 cm log in cling film; chill at 0–4 °C until firm.
+5. Cut into 20 g discs with a hot knife; lay on parchment; wrap; label with name, date and use-by. Freeze what will not be used within 7 days.
+6. To serve: 1 disc (20 g) on the hot steak at the pass so it starts to melt as it goes out.
+st 0–4 °C 7 days; −18 °C 3 months, wrapped and labelled.
+
+@@ 328f811a
+## POTATO
+1. Scrub the potatoes; dry; prick 4 times with a fork.
+2. Rub with oil and coarse salt.
+3. Bake directly on the oven rack at 200 °C 60–75 min until the skin is crisp and the centre soft (core about 95 °C, record).
+4. Hold uncovered at ≥ 63 °C max 2 h.
+## TOPPING
+1. Bake the bacon at 200 °C 12 min until crisp; drain; crumble. Snip the chives.
+2. Split each potato in a cross; squeeze open.
+3. To serve: 320 g per portion: 1 potato (250 g) on a warm plate with 10 g butter, 40 g sour cream, chives and 15 g bacon; serve at once.
+st Hold baked potatoes uncovered ≥ 63 °C max 2 h. Bacon 0–4 °C 72 h.
+
+@@ 5902bb9c
+## CHICKEN
+1. Mix skyr, crushed garlic, spices, lemon and salt; coat the chicken; marinate 4–12 h at 0–4 °C.
+2. Roast on a lined tray at 220 °C 22 min; core ≥ 75 °C (record); rest 5 min; slice.
+## BOWL
+1. Sauté the cauliflower rice with turmeric in the oil 4 min; season; core ≥ 75 °C.
+2. Slice the cabbage finely; pickle in vinegar with a little salt 1 h.
+3. Dice cucumber and tomatoes 1 cm; chop the parsley.
+4. Thin the tahini with water and lemon to a pouring sauce.
+5. To serve: 380 g per bowl: turmeric cauliflower rice, 120 g chicken, pickled cabbage, cucumber, tomato, parsley and 10 g tahini; serve warm.
+st Components 0–4 °C 48 h; reheat chicken to ≥ 75 °C.
+
+@@ 9a8b9bc9
+## BOWL
+1. Season the chicken with paprika and salt; grill 5–6 min per side; core ≥ 75 °C (record); rest; slice.
+2. Cut the sweet potato into 2 cm cubes; toss with half the oil; roast at 210 °C 25 min.
+3. Cut the broccoli into florets; steam 4 min.
+4. Boil the eggs 7 min; cool in iced water; peel; halve.
+5. Slice the avocado to order; dress with lemon juice and the remaining oil.
+6. Hold hot components ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 420 g per bowl: 150 g chicken, 120 g sweet potato, 80 g broccoli, 1 egg and 50 g avocado; serve warm.
+st Components 0–4 °C 48 h; reheat chicken to ≥ 75 °C.
+
+@@ 57cc6de1
+## TEMPEH
+1. Slice the tempeh 1 cm; steam 10 min.
+2. Marinate in tamari and maple 30 min.
+3. Pan-fry in oil 2 min per side until golden; core ≥ 75 °C (record).
+## BOWL & DRESSING
+1. Rinse the rice; simmer in the water covered 30 min; rest 10 min; cool below 10 °C within 90 min if not served warm.
+2. Julienne carrot and cabbage; blanch the edamame 2 min; slice the cucumber.
+3. Whisk peanut butter, lime, grated ginger, 10 g tamari and water to a pouring dressing.
+4. To serve: 380 g per bowl: brown rice, 95 g tempeh, vegetables and 20 g peanut dressing; serve warm or at room temperature.
+st Components 0–4 °C 48 h, covered; dress and assemble to order.
+
+@@ 77a55e66
+## FILLING
+1. Chop garlic and ginger; dice the water chestnuts and carrot 5 mm; slice spring onions; chop coriander.
+2. Stir-fry the mince in a very hot wok with the oil until browned and dry 6 min; core ≥ 75 °C (record).
+3. Add garlic, ginger, water chestnuts and carrot; fry 3 min.
+4. Season with tamari and lime juice; finish with spring onion and coriander.
+## CUPS
+1. Separate 30 crisp lettuce leaves; trim into cups; keep in iced water; drain and dry before service.
+2. To serve: 230 g per portion: 170 g hot filling in a bowl with 4 lettuce cups and a lime wedge; guests fill at the table; serve at once.
+st Filling 0–4 °C 48 h; reheat to ≥ 75 °C. Leaves 0–4 °C 24 h.
+
+@@ bb8e9329
+## COD
+1. Cut the cod into 10 × 160 g portions; check for bones.
+2. Season with salt, lemon zest, chopped dill and the oil.
+3. Bake on parchment at 180 °C 10–12 min until it flakes; core ≥ 63 °C (record).
+## VEGETABLES
+1. Cut carrots into batons, broccoli into florets, beans 5 cm and courgette into half-moons.
+2. Steam the carrots 6 min, then broccoli, beans and courgette 3–4 min (bright and al dente).
+3. Dress with lemon juice, oil and salt.
+4. To serve: 330 g per portion: 160 g vegetables and 160 g cod on a warm plate with a lemon wedge; serve at once.
+st Raw fish 0–2 °C 48 h; cook to order.
+
+@@ dbacd3c8
+## PATTIES
+1. Rinse the quinoa; simmer in 300 g water 12 min; drain; cool.
+2. Dice the onion 3 mm; crush the garlic.
+3. Mash half the beans; mix with whole beans, quinoa, onion, garlic, spices, flaxseed, oats and salt; rest 30 min.
+4. Shape 10 × 150 g patties.
+5. Bake at 200 °C 20 min, turning once; core ≥ 75 °C (record).
+## WRAP & SALSA
+1. Dice tomatoes and onion 5 mm; mix with chopped coriander and lime juice; season.
+2. Separate the lettuce leaves into cups; slice the avocado to order.
+3. To serve: 280 g per portion: 1 patty in lettuce cups with 50 g avocado and 50 g salsa; serve at once.
+st Patties 0–4 °C 48 h; reheat to ≥ 75 °C. Salsa 0–4 °C 24 h.
+
+@@ 125ae676
+## COD
+1. Portion the cod 160 g; season.
+2. Mix panko, chopped parsley, zest and oil; press on top of each portion.
+3. Bake at 200 °C 10–12 min until the crust is golden; core ≥ 63 °C (record).
+## RATATOUILLE
+1. Cut aubergine, courgette and peppers into 2 cm dice; dice the onion; slice the garlic.
+2. Roast aubergine, courgette and peppers at 220 °C 20 min.
+3. Sweat onion and garlic 5 min; add tomatoes and thyme; simmer 15 min.
+4. Fold in the roasted vegetables and torn basil; season; core ≥ 75 °C. Hold ≥ 63 °C max 2 h.
+5. To serve: 360 g per portion: 220 g ratatouille on a warm plate with 145 g cod on top; serve above 63 °C.
+st Ratatouille 0–4 °C 72 h; cod cooked to order.
+
+@@ c6401a05
+## BEEF STIR-FRY
+1. Slice the beef thinly against the grain; toss with starch and half the tamari.
+2. Slice ginger and garlic; trim the broccoli; cut peppers into strips; slice spring onion.
+3. Stir-fry the beef in a very hot wok in batches 90 s; remove.
+4. Fry ginger, garlic, broccoli and peppers 3 min.
+5. Return the beef; add the remaining tamari and 100 g water; toss 1 min; core ≥ 75 °C (record).
+## BROWN RICE
+1. Rinse the rice; simmer covered in salted water 30 min; rest 10 min. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. To serve: 380 g per portion: 150 g brown rice with 230 g stir-fry on top and spring onion; serve at once.
+st Rice 0–4 °C 24 h; stir-fry cooked to order.
+
+@@ 99b24018
+## STEAK
+1. Temper the steaks 30 min; season.
+2. Grill 3 min per side to core 55 °C (medium-rare) or to the guest's order (record).
+3. Rest 5 min; slice.
+## SIDES
+1. Cut the sweet potato into wedges; toss with half the oil; roast at 210 °C 30 min.
+2. Chimichurri: chop parsley, oregano and garlic; mix with vinegar, chilli and the remaining oil; season.
+3. To serve: 360 g per portion: 135 g sliced steak with 150 g sweet potato and rocket on a warm plate, 20 g chimichurri over; serve at once.
+st Chimichurri 0–4 °C 72 h; cook steak to order.
+
+@@ 5a7e3b8c
+## CHILLI
+1. Dice onion and peppers 1 cm; crush the garlic.
+2. Brown the mince without oil in a non-stick pan 8 min.
+3. Add onion, peppers, garlic and spices; cook 5 min.
+4. Add tomatoes and beans; simmer 30 min; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## RICE & TOPPING
+1. Rinse the rice; simmer in the water covered 30 min; rest 10 min.
+2. Chop the coriander.
+3. To serve: 400 g per portion: 120 g brown rice with 250 g chilli, 30 g yoghurt and coriander on top; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ f99528fa
+## DAL
+1. Rinse the lentils until clear; simmer with water and turmeric 20 min, skimming.
+2. Dice the onion; chop garlic and ginger.
+3. Fry the cumin seeds in coconut oil 30 s; add onion 6 min, garlic and ginger 1 min.
+4. Add tomatoes; cook 5 min; stir into the dal.
+5. Add the spinach until wilted; finish with lime and salt; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## RICE
+1. Rinse the rice; simmer covered 30 min; rest 10 min.
+2. To serve: 380 g per portion: 100 g brown rice with 280 g dal in a warm bowl; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 7b7a1c7c
+## TOAST
+1. Slice the shallots thinly; pickle in vinegar 30 min.
+2. Mash the avocado with lemon juice and a little salt (to order to avoid browning).
+3. Toast the rye slices.
+4. Spread with avocado; top with 60 g salmon.
+5. Poach the eggs in barely simmering water with a dash of vinegar 3 min (soft) or to core ≥ 75 °C for vulnerable guests.
+6. Place an egg on each toast; finish with pickled shallot and chives.
+7. To serve: 230 g per portion on a plate; serve at once.
+st Pickled shallot 0–4 °C 72 h; assemble to order.
+
+@@ 45192eb1
+## MEATBALLS
+1. Grate the onion; crush the garlic; chop the parsley.
+2. Mix mince, egg whites, onion, garlic, parsley, Parmesan and salt gently.
+3. Roll 40 balls; bake on lined trays at 200 °C 14 min; core ≥ 75 °C (record).
+## SAUCE & COURGETTI
+1. Simmer tomatoes with garlic and oil 25 min; blend coarsely; add basil; season.
+2. Add the meatballs to the sauce; hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+3. Spiralise the courgettes; toss in a hot pan 1 min to order (do not overcook).
+4. To serve: 360 g per portion: courgetti in a warm bowl with 4 meatballs and sauce on top; serve above 63 °C.
+st Meatballs in sauce 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 70b6e5ab
+## SALMON
+1. Portion the salmon 120 g; season.
+2. Roast at 190 °C 9 min; core ≥ 63 °C (record); flake into large pieces.
+## LENTILS & BEET
+1. Rinse the lentils; simmer 20 min until just tender; drain.
+2. Dress warm with vinegar, oil and finely diced red onion; add chopped parsley.
+3. Wrap the beetroot in foil; roast at 180 °C 70 min; peel; cut into wedges.
+4. Mix the skyr with horseradish; season.
+5. To serve: 320 g per portion: warm lentils and beetroot on a plate, salmon on top, rocket and 30 g horseradish yoghurt alongside; serve at once.
+st Lentils and beetroot 0–4 °C 48 h; salmon cooked to order.
+
+@@ ff24c274
+## GOMA-DARE
+1. Toast the sesame in a dry pan on medium heat 3–4 min, shaking, until fragrant and pale gold; tip onto a cold tray so it does not keep colouring.
+2. Grind in a suribachi (or spice grinder) to an oily paste.
+3. Whisk in tahini, soy, vinegar, mirin, sugar and grated garlic.
+4. Loosen with cold dashi to a pouring cream.
+5. Chill below 5 °C in a lidded container; label with name, date and use-by. Allergens: sesame, soy, wheat, fish (dashi).
+6. Stir before use (it separates).
+7. To serve: 50 g per guest in a small bowl beside the pot, with ponzu alongside.
+st 0–4 °C 5 days.

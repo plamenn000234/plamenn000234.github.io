@@ -1,0 +1,386 @@
+#! Method rewrite batch 04e · 04.12.2026 · Kaiseki, kids menu, Argentina & Chile, Brazil and Cuban cards.
+
+@@ ceacb4ed
+## KABURA
+1. Cut the sea bream into 40 g pieces; sprinkle with 1 g of the salt and the sake; rest 15 min at 0–4 °C; pat dry.
+2. Slice the shiitake; warm the ginkgo nuts.
+3. Peel and grate the turnip fine; drain lightly in a sieve (keep it moist, not dry).
+4. Whisk the egg whites to soft foam; fold into the turnip with the remaining salt.
+5. Place a bream piece, a shiitake slice and 3 ginkgo in each bowl; dome 80 g turnip over.
+6. Steam on medium heat 12 min until set and the fish is cooked; core ≥ 63 °C (record).
+## GIN-AN
+1. Heat the dashi with usukuchi and mirin to a simmer.
+2. Slake the kuzu with 30 g cold water; whisk in; cook 1 min until clear and lightly coating (nappe).
+3. Spoon 50 g over each bowl; top with a dot of wasabi.
+4. To serve: 172 g per portion (120 g kabura, 52 g gin-an) in a lidded warm bowl; serve at once.
+st Steam to order. Gin-an 0–4 °C 48 h.
+
+@@ f2c7ad84
+## TOSAZU JELLY
+1. Soak the gelatine leaves in cold water 5 min.
+2. Bring vinegar, dashi, soy, mirin and sugar to the boil; add the katsuobushi off the heat; steep 5 min.
+3. Strain through a cloth; while still at 60 °C dissolve the squeezed gelatine.
+4. Pour into a tray; set at 0–4 °C for 3 h; break up with a fork into glistening crumbs.
+## SALAD
+1. Pick the crab meat for shell; keep at 0–2 °C.
+2. Slice cucumbers paper-thin; toss with the salt; rest 10 min; squeeze dry.
+3. Cut the rehydrated wakame into 3 cm pieces; squeeze dry.
+4. Cut the ginger into fine needles (hari-shoga); soak in cold water 5 min.
+5. To serve: arrange 30 g cucumber, 10 g wakame and 30 g crab in a chilled glass bowl, spoon 35 g jelly over and top with needle ginger (101 g per portion).
+st Components 0–4 °C 24 h; assemble to order.
+
+@@ e671051c
+## YUAN-JI MARINADE
+1. Cut the mackerel into 10 portions of 70–80 g; salt lightly; rest 20 min at 0–4 °C; rinse and pat dry.
+2. Mix soy, mirin and sake 1 : 1 : 1 with yuzu juice and zest.
+3. Marinate the fish 6 h at 0–2 °C; drain, keeping the marinade.
+4. Thread on skewers (noshi-gushi) so the fillets stay flat.
+5. Grill over binchotan or under a salamander 4 min skin side, 2 min flesh side, brushing with marinade twice; core 60 °C (record).
+## GARNISH
+1. Trim the pickled ginger shoots or portion the gari; cut the lemon into wedges.
+2. To serve: 83 g per portion (one fillet, skin up) on a long plate with a pickled ginger shoot (hajikami) or 6 g gari and a lemon wedge.
+st Marinated fish 0–4 °C max 24 h. Grill to order.
+
+@@ b20901e7
+## ASAZUKE
+1. Cut cucumbers into 1 cm slanting slices and the kabu into 4 mm wedges.
+2. Cut the kombu into thin strips; slice the chilli; tear the shiso.
+3. Massage the vegetables with the salt (2.5 %), kombu, chilli and shiso.
+4. Press under a weight in a bag or pickle press 3–6 h at 0–4 °C; squeeze out the liquid.
+## SHIBAZUKE-STYLE & TAKUAN
+1. Slice the aubergine and ginger thin; salt lightly 1 h; squeeze hard.
+2. Dress with the red ume vinegar (it turns purple); press 1 day at 0–4 °C.
+3. Slice the takuan 3 mm.
+4. To serve: 31 g per portion: 3 pickles × 10 g each arranged on a small plate with the rice course.
+st 0–4 °C: asazuke 72 h, shibazuke 1 week.
+
+@@ f155f90e
+## CHICKEN
+1. Trim the chicken breasts; brush with oil; season with the salt.
+2. Grill 4–5 min per side to a core of 75 °C (record).
+3. Rest 5 min; slice 5 mm thin; keep at 0–4 °C if not used at once (cool below 10 °C within 90 min).
+## WRAP
+1. Mix the yoghurt and mayonnaise for the dressing; keep at 0–4 °C.
+2. Grate the cheddar; wash and dry the lettuce; core and slice the apples, toss in lemon water.
+3. Spread 20 g dressing on each tortilla; add lettuce, 20 g cheese and 45 g chicken; roll tight.
+4. Toast seam side down in a dry pan 1 min per side; cut in half on the bias.
+5. Check the plate temperature: warm, not hot.
+6. To serve: 200 g per portion (2 wrap halves) with 50 g apple slices alongside.
+st Components 0–4 °C 48 h; cook to order, core 75 °C; serve warm (not hot) — check plate temperature before serving a child.
+
+@@ 2fd5a44a
+## FISH
+1. Clean the area; use a colour-coded board, clean utensils and fresh oil; cook this plate first.
+2. Check the cod for bones by hand; cut 90 g portions.
+3. Steam 8–10 min to a core of 63 °C (record).
+4. Dress with the olive oil, lemon juice and salt.
+## RICE & CARROTS
+1. Rinse the rice; cook in plain water (no stock, no butter) covered 12 min; rest 5 min.
+2. Peel the carrots; cut into 5 mm coins; steam 8 min until soft; toss with the oil and salt.
+3. Plate separately from other dishes; cover and label 'ALLERGEN-FREE'.
+4. To serve: 250 g per portion (78 g fish, 175 g rice & carrots) on a warm (not hot) plate; carry to the table separately.
+st Cook first in a cleaned area; cover and label 'ALLERGEN-FREE'; 0–4 °C 24 h.
+
+@@ 4f7d5ecf
+## ESCALOPES
+1. Bat the escalopes between film to 6 mm; cut into 90 g pieces; season lightly.
+2. Set up flour, beaten eggs and breadcrumbs; coat each piece and press the crumb on.
+3. Shallow-fry at 170 °C 2–3 min per side until golden; core ≥ 75 °C (record).
+4. Drain on paper.
+## MASH, BEANS & GRAVY
+1. Peel and cut the potatoes; boil in salted water 20 min; drain and dry 2 min; rice.
+2. Beat in hot milk and butter to a smooth mash; hold ≥ 63 °C.
+3. Top and tail the beans; boil 5 min (soft for children); drain.
+4. Bring the stock to the boil; whisk in the starch slaked with 30 g water; simmer 1 min to a light gravy.
+5. To serve: 270 g per portion (85 g escalope, 190 g mash, beans & gravy) on a warm (not hot) plate; check the plate temperature before serving a child.
+st Components 0–4 °C 48 h; cook to order, core 75 °C; serve warm (not hot) — check plate temperature before serving a child.
+
+@@ 31cb9b05
+## CHICKEN
+1. Cut the thighs into 2 cm pieces; remove sinew and excess fat.
+2. Pan-fry in a hot non-stick pan 6–7 min until golden; core ≥ 75 °C (record).
+3. Add the teriyaki; toss 1 min to glaze; sprinkle with toasted sesame.
+## RICE & VEG
+1. Rinse the rice; cook with the water covered 12 min; rest 10 min; hold ≥ 63 °C.
+2. Cut the broccoli into small florets; steam 4 min.
+3. Peel the carrots into ribbons; blanch 30 s.
+4. Build the bowl: rice, then chicken, then vegetables in sections.
+5. To serve: 260 g per portion (75 g chicken, 185 g rice & veg) in a warm (not hot) bowl; check the temperature before serving a child.
+st Components 0–4 °C 48 h; cook to order, core 75 °C; serve warm (not hot) — check plate temperature before serving a child.
+
+@@ 3510b4e2
+## SALMON BITES
+1. Check the salmon for pin bones by hand; cut 3 cm cubes; season with the salt.
+2. Coat in flour, beaten egg and panko; press the crumb on.
+3. Lay on an oiled tray; drizzle with the rest of the oil.
+4. Bake at 200 °C 10–12 min, turning once, until golden; core ≥ 63 °C (record).
+## MASH & PEAS
+1. Boil the potatoes in salted water 20 min; drain, dry 2 min and rice.
+2. Beat in hot milk and butter; hold ≥ 63 °C.
+3. Cook the peas 3 min; toss with 10–15 g butter.
+## DIP
+1. Mix mayonnaise, yoghurt and lemon juice; keep at 0–4 °C.
+2. Portion 25 g per child in a ramekin.
+3. To serve: 260 g per portion (75 g salmon bites, 165 g mash & peas, 26 g dip) on a warm (not hot) plate, dip alongside; check the temperature before serving a child.
+st Components 0–4 °C 48 h; cook to order, core 75 °C; serve warm (not hot) — check plate temperature before serving a child.
+
+@@ 9354f0b8
+## FISH FINGERS
+1. Use skinless, pin-boned hake; run a hand over every fillet for bones.
+2. Cut into 8 × 2.5 cm fingers; season lightly with the salt.
+3. Coat in flour, then beaten egg, then the mixed panko and breadcrumbs; press to coat.
+4. Shallow-fry at 170 °C 2 min per side, or bake on oiled trays at 210 °C 12 min, turning once; core ≥ 63 °C (record).
+5. Drain on paper; cut the lemon into wedges.
+6. To serve: 120 g fish fingers per portion on a warm (not hot) plate with chips or mash, peas and mild tartare or ketchup; serve within 30 min.
+st Breaded raw 0–4 °C 24 h; freeze 1 month (fry from frozen, +2 min). Cooked: serve within 30 min.
+
+@@ b25e7a26
+## CHICKEN
+1. Cut the breasts into 2 cm strips; marinate with oil, lemon juice and salt 30 min at 0–4 °C.
+2. Grill 3 min per side until golden; core ≥ 75 °C (record).
+3. Rest 2 min; slice into bite-size pieces.
+## RICE & VEGETABLES
+1. Rinse the rice; cook with butter, water and salt, covered, 15 min; rest 5 min; hold ≥ 63 °C.
+2. Cut carrots into 6 cm sticks; steam 6 min.
+3. Cut broccoli into small florets; steam with the peas 3 min.
+4. Toss the vegetables with 10–15 g butter.
+5. To serve: 260 g per portion: chicken, a scoop of rice and colourful vegetables on a warm (not hot) plate; check the temperature before serving a child.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 97a447bb
+## HOT DOGS
+1. Bring water to a gentle simmer (90 °C); add the frankfurters.
+2. Simmer 6–8 min to a core of 75 °C (record); never boil hard (they split).
+3. Warm the buns in the oven at 160 °C 3 min.
+4. Fill each bun with a frankfurter; portion the ketchup into ramekins.
+## CORN & CARROTS
+1. Warm the sweetcorn with the butter to ≥ 63 °C.
+2. Peel the carrots; cut into 8 cm × 8 mm batons; keep in cold water.
+3. Check the plate temperature: warm, not hot.
+4. To serve: 2 mini hot dogs, 60 g buttered corn and carrot sticks (230 g) per child on a warm plate, 20 g ketchup in a ramekin; serve at about 55 °C.
+st Components 0–4 °C 48 h; cook to order, core 75 °C; serve warm (not hot) — check plate temperature before serving a child.
+
+@@ 9aa4faed
+## JELLY
+1. Soak the gelatine leaves in cold water 5 min.
+2. Warm the purée, water and sugar to 70 °C, stirring until the sugar dissolves.
+3. Squeeze the gelatine; dissolve in the hot liquid; strain.
+4. Cool to 25 °C over ice, stirring (so the fruit does not float).
+## FRUIT & CREAM
+1. Hull and quarter the strawberries; wash the blueberries.
+2. Place 30 g fruit in each cup; pour 110 g jelly over; chill at 0–4 °C min 4 h to set.
+3. Whip the cream to soft peaks; top each cup with 15 g.
+4. To serve: 150 g per portion (110 g jelly, 45 g fruit & cream) in a cup on a chilled plate with a teaspoon.
+st 0–4 °C 72 h, covered.
+
+@@ a9ab43b9
+## CARBONADA
+1. Cut beef into 3 cm cubes; dice onion and pepper 1 cm; chop tomatoes; peel and cut squash, sweet potato and potatoes into 3 cm pieces; cut corn into 3 cm wheels.
+2. Brown the beef in the oil in batches, 3–4 min per side.
+3. Add onion and pepper 8 min; tomatoes and oregano 5 min.
+4. Add the stock; simmer covered 1 h until the beef is nearly tender.
+5. Add the root vegetables, corn and rice; simmer 30 min; core ≥ 75 °C (record).
+6. Add peeled peach wedges for the last 10 min; season with the salt.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min. For a buffet, serve in a roasted whole pumpkin.
+8. To serve: 400 g per portion in a warm deep plate or squash shell.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 23f53c6d
+## HUMITA
+1. Grate the corn off the cobs on a box grater into a bowl (≈ 1,700 g with the milky pulp).
+2. Dice onion, red pepper and squash 5 mm.
+3. Sweat onion, pepper and squash in the butter 10 min until soft.
+4. Add the corn, milk, sugar and paprika; cook on low heat 20 min, stirring all the time, until thick and creamy; core ≥ 75 °C (record).
+5. Season with the salt; hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Cut the queso fresco into 1 cm cubes; tear the basil.
+7. To serve: 250 g per portion in a warm bowl, finished with basil and 15 g cubed cheese.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 17c15101
+## LOCRO
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Cut pork and brisket into 3 cm pieces; slice the chorizo 1 cm; dice onion; cut squash into 3 cm pieces.
+3. Cook beans, brisket and pork in the water at a simmer 1 h 30 min, skimming.
+4. Add hominy, chorizo, bacon, onion, cumin, paprika and squash.
+5. Simmer 1 h, stirring often (it catches), until the squash melts and thickens; core ≥ 75 °C (record); season with the salt.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## QUIQUIRIMICHI
+1. Slice the spring onion thin; fry in the lard 2 min.
+2. Off the heat add paprika and chilli (paprika burns easily).
+3. To serve: 400 g locro per portion in a warm deep bowl with 15 g quiquirimichi spooned on top.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ e4291b59
+## ROLL
+1. Hard-boil the eggs 10 min; cool and halve; cut carrots and peppers into 1 cm strips; blanch the carrots 3 min.
+2. Butterfly the flank and flatten to 1 cm; season with crushed garlic, parsley, oregano, chilli and salt.
+3. Lay egg halves, carrot and pepper strips and olives in rows; roll tight with the grain running along the roll; tie in a cloth.
+4. Poach in salted stock at 90 °C 2 h 30 min; core ≥ 75 °C (record).
+5. Cool from 60 °C to below 10 °C within 90 min; press under a weight overnight at 0–4 °C.
+6. Untie; slice 1 cm thick with a sharp knife.
+## SERVE
+1. Wash and dry the salad leaves.
+2. To serve: 200 g per portion (190 g sliced matambre, 10 g leaves) cold on a plate with Russian salad or chimichurri alongside.
+st Prepared 0–4 °C 48 h, covered.
+
+@@ c96b0099
+## MILANESA
+1. Slice beef 8 mm across the grain; pound to 5 mm (180 g each).
+2. Beat eggs with crushed garlic, chopped parsley and salt; dip the beef; press into the crumbs on both sides.
+3. Rest breaded at 0–4 °C 20 min so the crumb sets.
+4. Shallow-fry at 175 °C 2 min per side until golden; core ≥ 63 °C (record); drain on a rack.
+## TOPPING
+1. Spread 40 g passata on each milanesa; lay a ham slice and 40 g sliced mozzarella on top; sprinkle oregano.
+2. Bake at 220 °C 6 min until the cheese melts and bubbles; core ≥ 75 °C (record).
+3. To serve: 300 g per portion (220 g milanesa, 105 g topping) on a warm plate with fries or mash; serve at once.
+st Breaded raw 0–4 °C 24 h; −18 °C 1 month.
+
+@@ beb6c0b1
+## POROTOS
+1. Soak the beans 12 h at 0–4 °C; drain; simmer in the water 1 h until tender; keep the liquid.
+2. Dice the onion; crush the garlic; cut the squash into 2 cm cubes.
+3. Fry onion and garlic in the oil 8 min; add paprika for 30 s (colour, no burning).
+4. Add the squash; cook 15 min until it breaks down; add beans and liquid.
+5. Grate half the corn in for creaminess; add the rest as kernels; cook 10 min; core ≥ 75 °C (record).
+6. Season with the salt; finish with torn basil.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 300 g per portion in a warm deep plate, basil on top.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 947e3e17
+## PROVOLETA
+1. Cut the provolone into 2 cm discs (100 g each); chill well at 0–4 °C (holds its shape).
+2. Sprinkle both sides with oregano and chilli flakes.
+3. Heat a cast-iron pan or parrilla grid until very hot.
+4. Grill 2 min per side until crusted outside and soft inside.
+5. Slice and grill the bread rolls; drizzle the cheese with the oil.
+6. To serve: 1 provoleta (110 g) per portion in a small hot skillet, oregano and chilli on top, 40 g grilled bread alongside; serve bubbling.
+st Grill to order.
+
+@@ 9e38a9e4
+## BEANS
+1. Rinse the beans; cover with the water; add the bay.
+2. Simmer 35 min until just tender (not broken); keep 500 g cooking liquid.
+3. Use at once or cool below 10 °C within 90 min.
+## BAIÃO
+1. Slice the calabresa 5 mm; dice the onion; crush the garlic; cut the coalho into 1.5 cm cubes.
+2. Render the bacon and calabresa 5 min; add onion and garlic 5 min.
+3. Add the rice; toast 2 min.
+4. Add the beans, their liquid and the water; cook covered on low heat 18 min; core ≥ 75 °C (record).
+5. Sear the coalho cubes in the butter until golden; fold in with chopped coriander and the salt.
+6. To serve: 330 g per portion in a warm dish, queijo coalho cubes and coriander on top; hold ≥ 63 °C max 2 h.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ c1fea8fd
+## BOBÓ CREAM
+1. Cut cassava into 4 cm pieces; remove the woody core; boil 25 min until soft.
+2. Blend with half the coconut milk to a smooth purée.
+3. Dice onion and pepper 5 mm; chop tomatoes; crush the garlic.
+4. Fry onion, garlic, pepper and tomato in the dendê 8 min.
+5. Add the purée and remaining coconut milk; simmer 10 min, stirring; season with the salt.
+## PRAWNS
+1. Season prawns with lime juice, crushed garlic and salt; rest 15 min at 0–4 °C.
+2. Fold into the hot bobó; cook 3 min; core ≥ 63 °C (record).
+3. Finish with chopped coriander.
+4. To serve: 300 g per portion (210 g bobó cream, 115 g prawns) in a warm bowl with white rice and farofa alongside.
+st Fish/seafood cooked to order; sauce 0–4 °C 48 h.
+
+@@ a84e1a3a
+## FAROFA
+1. Crisp the bacon in a wide pan 5 min; add the butter and diced onion; cook until golden.
+2. Add the beaten eggs; scramble in the pan.
+3. Add the cassava flour; toast 5–6 min, stirring all the time, until sandy and golden.
+4. Season with the salt; fold in chopped parsley; cool on a tray.
+## COUVE
+1. Remove the thick stems; stack and roll the leaves; cut into 2 mm ribbons.
+2. Heat the oil with sliced garlic until fragrant.
+3. Flash the greens 1–2 min until bright green; season with the salt.
+4. To serve: 50 g farofa per portion in a warm dish beside feijoada or churrasco, sautéed couve alongside; serve warm.
+st Farofa airtight 5 days; couve cook to order.
+
+@@ 86dc1c9e
+## FEIJOADA
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Simmer hock, ribs and shoulder in the water 1 h, skimming.
+3. Add beans and bay; cook 1.5 h until beans are soft.
+4. Fry bacon, diced onion and garlic in the oil; add 2 ladles of beans; mash; return to the pot.
+5. Add sliced sausage; simmer 30 min until thick.
+6. Pull meat from the bones in large pieces; season with the salt; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 450 g per portion in a warm clay bowl with rice, farofa, couve and 50 g orange slices.
+st 0–4 °C 4 days; −18 °C 3 months.
+
+@@ bbc47214
+## GALINHADA
+1. Marinate the chicken with lime juice, crushed garlic and half the salt 1 h at 0–4 °C.
+2. Brown the chicken well in the lard, 8 min; remove.
+3. Fry diced onion 5 min; add turmeric 30 s; add rice; toast 2 min.
+4. Add stock, chopped tomatoes and corn kernels; nestle the chicken in; cook covered 20 min on low heat.
+5. Core ≥ 75 °C at the bone (record); rest covered 10 min.
+6. Fold in diced peppers, parsley and spring onion (cheiro-verde); season with the remaining salt.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 380 g per portion in a warm deep plate, parsley and spring onion on top.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ aedfe71c
+## MOQUECA
+1. Cut the fish into 5 cm pieces; marinate with lime juice, crushed garlic and salt 30 min at 0–4 °C.
+2. Slice onion and peppers into 5 mm rings; slice tomatoes 5 mm.
+3. Layer half the onion, peppers and tomato in a wide clay pan or rondeau; set fish and prawns on top; cover with the rest of the vegetables.
+4. Pour over coconut milk and dendê; add the chilli whole.
+5. Cover; simmer gently 12–15 min without stirring; core ≥ 63 °C (record).
+6. Remove the chilli; finish with chopped coriander.
+7. To serve: 350 g per portion in a warm bowl with white rice and pirão or farofa; do not stir, lift portions with a wide spoon.
+st Cook to order or hold 63 °C max 1 h.
+
+@@ 0c9fff75
+## DOUGH
+1. Mix flour and salt; add water, cachaça and oil; knead 8 min to a smooth dough.
+2. Wrap; rest 1 h at room temperature.
+3. Roll through a pasta machine to 1 mm; cut 12 × 20 cm rectangles; keep covered.
+## FILLINGS
+1. Cook the beef with diced onion and garlic 10 min; core ≥ 75 °C (record); cool below 10 °C within 90 min.
+2. Add chopped olives and chopped hard-boiled egg; season.
+3. Cheese filling: diced mozzarella, diced deseeded tomato and oregano.
+4. Place 70 g filling on half of each rectangle; fold; seal with a fork.
+## FRY
+1. Fry at 185 °C 2 min until blistered and golden; drain on a rack.
+2. To serve: 1 pastel (200 g) per portion on paper, hot sauce or lime alongside; fry to order and serve at once.
+st Fry to order; prepared filling/dough 0–4 °C 24 h.
+
+@@ 7418780d
+## DOUGH
+1. Bring milk, water, oil and salt to the boil.
+2. Pour over the polvilho in a mixer bowl; beat with the paddle 5 min until cooled to 40 °C.
+3. Beat in the eggs one at a time, then the grated cheeses, to a sticky, elastic dough.
+4. Roll 28 g balls with oiled hands; set on lined trays (or freeze raw for service).
+5. Bake at 190 °C 22–25 min until puffed and golden (from frozen: +5 min).
+6. To serve: 4 pão de queijo (110 g) per portion in a warm basket; serve hot from the oven.
+st Raw balls frozen 1 month; bake to order.
+
+@@ 248e492f
+## BRAISE
+1. Cut the ribs into 8 cm pieces; marinate with lime juice and crushed garlic 1 h at 0–4 °C.
+2. Season with the salt and pepper; brown hard in the lard, 4 min per side.
+3. Add diced onion 5 min, chopped tomato, pepper and paprika 5 min.
+4. Add the water and bay; braise covered on low heat 2 h 30 min until nearly tender.
+## CASSAVA
+1. Cut the cassava into 4 cm chunks, removing the woody core.
+2. Add to the braise; cook 40 min until it breaks and thickens the broth ('stuck in the mud'); core ≥ 75 °C (record).
+3. Finish with chopped parsley and spring onion; hold ≥ 63 °C max 2 h.
+4. To serve: 400 g per portion (240 g braise, 180 g cassava) in a warm deep plate.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 96a66d62
+## PORK
+1. Score the skin 1 cm apart; stab the meat all over with a knife.
+2. Rub with salt, crushed garlic, cumin and oregano; pour over orange and lime juice.
+3. Marinate 24 h at 0–4 °C, turning once.
+4. Roast covered at 150 °C 4 h; core ≥ 90 °C (record) so it pulls.
+5. Uncover; roast at 220 °C 25 min to crackle the skin.
+6. Rest 20 min; pull or slice; hold ≥ 63 °C max 2 h.
+## MOJO
+1. Warm the oil with sliced garlic to 90 °C for 2 min (no colour).
+2. Off the heat add orange and lime juice, cumin, oregano and salt; cool.
+3. To serve: 180 g pork per portion sliced on a warm plate, 30 g mojo over, moros and fried plantain alongside.
+st 0–4 °C 4 days; mojo 7 days.

@@ -1,0 +1,362 @@
+#! Method rewrite batch 04a · 04.12.2026 · German & Austrian, gluten-free and Greek cards.
+
+@@ 53e80e80
+## KRAUTFLECKERL
+1. Core the cabbage; cut into 1.5 cm squares; toss with 10 g salt; rest 20 min; squeeze out the water.
+2. Dice the onion 5 mm.
+3. Render the lardons in a wide pan 5 min; add the oil and sugar; cook to a light caramel.
+4. Add onion and cabbage; braise slowly 35 min, stirring often, until golden brown and soft.
+5. Boil the pasta in salted water until al dente; drain.
+6. Toss pasta with the cabbage, caraway, vinegar, remaining salt and pepper; core ≥ 75 °C (record).
+7. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+8. To serve: 300 g Krautfleckerl on a warm plate with cracked pepper on top and 40 g green salad alongside; serve at once.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ fae65fe7
+## DOUGH
+1. Knead flour, eggs, water, oil and salt 8 min to a smooth, elastic dough.
+2. Wrap; rest 30 min at room temperature.
+3. Roll to 1.5 mm; cut 9 cm rounds; keep covered.
+## FILLING
+1. Boil the potatoes in their skins; peel; rice while hot.
+2. Dice the onion 3 mm; sweat in butter 5 min; chop mint and chervil.
+3. Mix potato, quark, onion and herbs; season; chill.
+## FINISH
+1. Place 40 g filling on each round; fold over; crimp the edge into a plait (krendeln) to seal.
+2. Simmer in salted water 12 min; core ≥ 75 °C (record); drain.
+3. Cook the butter to nut-brown; chop the chives.
+4. To serve: 270 g per portion (5 Kasnudeln) on a warm plate with 10 g brown butter, chives and 40 g green salad; serve at once.
+st Raw nudeln frozen −18 °C 1 month; cooked 0–4 °C 24 h.
+
+@@ 23a130a1
+## MATJES
+1. Soak the fillets in milk 1 h at 0–4 °C to soften the salt; drain; pat dry.
+## HAUSFRAUEN SAUCE
+1. Core the apples; cut apple, onion and gherkin into fine 3 mm strips; chop the dill.
+2. Fold into sour cream and yoghurt; season sweet-sour with lemon, sugar and pepper.
+3. Lay the fillets in the sauce; marinate at least 2 h at 0–4 °C.
+## POTATOES
+1. Scrub the potatoes; boil in their skins in salted water 20 min until tender.
+2. Drain; dress with butter; hold ≥ 63 °C max 1 h.
+3. To serve: 380 g per portion: 120 g matjes in 140 g sauce on a cold plate side, 155 g warm buttered potatoes alongside; serve sauce at ≤ 8 °C.
+st Matjes in sauce 0–4 °C 48 h.
+
+@@ 921aecc0
+## PATTIES
+1. Soak the rolls in milk 10 min; squeeze.
+2. Dice the onion 3 mm; sweat 5 min; cool. Chop the parsley.
+3. Mix both minces, rolls, onion, eggs, mustard, marjoram, parsley, lemon zest, salt and pepper 2 min.
+4. Shape 95 g flat patties with wet hands.
+5. Pan-fry in oil 4 min per side; finish at 170 °C 5 min; core ≥ 75 °C (record).
+## WARM POTATO SALAD
+1. Boil the potatoes in their skins; peel warm; slice 5 mm.
+2. Bring stock, vinegar, finely diced onion and mustard to the boil; pour over; rest 20 min.
+3. Fold in the oil and chives; season; serve warm.
+4. To serve: 360 g per portion on a warm plate: 2 patties (165 g) with 180 g warm potato salad and sweet mustard alongside; serve above 63 °C.
+st Patties 0–4 °C 48 h; reheat to ≥ 75 °C. Potato salad 0–4 °C 24 h.
+
+@@ 82b3f784
+## PASTA DOUGH
+1. Knead flour, eggs, oil and salt 10 min to a firm, smooth dough.
+2. Rest 30 min; roll into 1 mm sheets 12 cm wide.
+## FILLING
+1. Wilt the spinach; squeeze dry; chop with the ham.
+2. Soak the rolls in water; squeeze. Dice the onion; sweat 5 min.
+3. Mix mince, ham, spinach, rolls, onion, egg, parsley, marjoram, nutmeg and salt.
+## FINISH
+1. Spread the filling along the sheets; roll up; press into 8 cm pockets with a spoon handle; cut.
+2. Simmer in the stock 12 min; core ≥ 75 °C (record).
+3. Slice the onions; brown slowly in butter 15 min.
+4. To serve: 300 g per portion: 3 Maultaschen in 50 g broth in a warm deep plate with browned onions and chives on top; serve above 63 °C.
+st Cooked 0–4 °C 48 h; raw pockets −18 °C 1 month.
+
+@@ 1cc6d64e
+## WURZELFLEISCH
+1. Cut the pork into 4 pieces; put in a pot with water, halved onion, garlic, bay, juniper, pepper, caraway, vinegar and salt.
+2. Bring to the boil; skim; simmer gently 2 h until tender; core ≥ 75 °C (record).
+3. Lift out the pork; strain the broth.
+## ROOTS
+1. Cut carrots, parsnips, celeriac and leek into 6 cm batons.
+2. Cook in the strained broth 12 min until just tender.
+3. Boil the peeled potatoes separately in salted water 20 min.
+## FINISH
+1. Slice the pork 1 cm; hold in hot broth ≥ 63 °C max 2 h.
+2. To serve: 420 g per portion in a warm deep plate: 190 g pork, roots and potatoes with 100 g broth, fresh horseradish grated over and chives; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ afc1827a
+## BACKHENDL
+1. Season the chicken pieces with lemon juice and salt; rest 30 min at 0–4 °C.
+2. Set up flour, beaten egg and crumbs; coat each piece (do not press the crumbs; they should puff).
+3. Fry at 160 °C 12–14 min until golden; core ≥ 75 °C (record); drain on a rack.
+## SALAD
+1. Boil the potatoes in their skins; peel warm; slice 5 mm.
+2. Pour over hot stock, vinegar, oil and finely diced onion; rest 30 min.
+3. Fold in the lamb's lettuce just before service; drizzle with pumpkin seed oil.
+4. To serve: 380 g per portion: 240 g backhendl with a lemon wedge and 135 g salad on a warm plate; serve at once.
+st Fry to order; potato salad 0–4 °C 24 h (leaves added at service).
+
+@@ 5952bf55
+## SHORTBREAD
+1. Work in a gluten-free area with clean, dedicated equipment.
+2. Cream the butter, sugar and salt lightly 2 min (do not aerate much).
+3. Work in the GF blend and rice flour to a smooth dough.
+4. Press 1.5 cm thick into a lined frame; prick all over; chill 30 min.
+5. Bake at 150 °C fan 40–45 min until pale gold.
+6. Mark into 45 fingers while hot; sprinkle with sugar; cool in the frame; cut.
+7. Store airtight with a GF label.
+8. To serve: 1 finger (30 g) per guest on a separate GF-labelled plate; serve at room temperature.
+st Airtight 2 weeks.
+
+@@ 2496fc2d
+## BOURDETO · 10 PORTIONS
+1. Cut the hake into 10 × 160 g portions; salt; keep at 0–4 °C.
+2. Slice the onion 3 mm; sweat in the oil 10 min until soft.
+3. Add paprika, cayenne and tomato paste; cook 1 min (do not burn).
+4. Add tomatoes and water; simmer 10 min; season. Hold the sauce ≥ 63 °C max 2 h.
+5. Lay the fish in the sauce; cover; poach 10–12 min, shaking the pan; core ≥ 63 °C (record).
+6. Finish with lemon juice.
+7. To serve: 230 g per portion (fish in red sauce) in a warm deep plate with bread; serve at once.
+st Sauce 0–4 °C 4 days; fish cooked to order.
+
+@@ 9ec3bc73
+## FRIED ANCHOVIES · 10 PORTIONS
+1. Pinch off the heads and pull out the guts; rinse in iced water; drain well on a cloth.
+2. Keep on ice at 0–2 °C until frying.
+3. Salt; toss in flour; shake off the excess in a sieve.
+4. Fry in fans of 5–6 at 180 °C 2 min until crisp; core ≥ 63 °C (record).
+5. Drain on paper; salt lightly.
+6. Cut the lemons into wedges.
+7. To serve: 150 g per portion piled on a warm plate with a lemon wedge; fry to order and serve at once.
+st Raw fish 0–2 °C, same day; fry to order.
+
+@@ 2810f69f
+## LADOLEMONO
+1. Whisk oil, lemon juice, oregano and salt to an emulsion.
+2. Add chopped parsley just before service.
+## HORTA (WARM GREENS)
+1. Wash the greens in several changes of water.
+2. Blanch in salted boiling water 1–2 min; drain well; press lightly.
+3. Dress warm with oil, lemon and salt; hold ≥ 63 °C max 30 min.
+## GRILL · 10 PORTIONS
+1. Pin-bone the fillets; score the skin; oil and season (10 × 160 g).
+2. Grill or plancha skin side down 3–4 min until crisp; turn 1 min; core ≥ 63 °C (record).
+3. To serve: 225 g per portion: 65 g horta on a warm plate, the fish skin side up on top, 30 g ladolemono spooned over; serve at once.
+st Ladolemono 0–4 °C 72 h (herbs added fresh); fish cooked to order.
+
+@@ 857756b0
+## MARIDES · 10 PORTIONS
+1. Rinse the fish in iced water; gut any larger than 8 cm (small ones are eaten whole); drain well in a colander; pat dry on a cloth.
+2. Keep on ice at 0–2 °C until frying; check the fryer oil and heat to 180 °C.
+3. Salt; toss in flour; shake off excess in a sieve.
+4. Fry in small batches at 180 °C 2–3 min until crisp; core ≥ 63 °C (record).
+5. Drain on paper; salt again.
+6. Cut the lemons into wedges.
+7. To serve: 160 g per portion piled on a warm plate with a lemon wedge; fry to order and serve within 15 min.
+st Raw fish 0–2 °C, same day; fry to order.
+
+@@ 312ed5b0
+## PLAKI SAUCE
+1. Slice onion 3 mm; slice garlic.
+2. Sweat onion and garlic in the oil 10 min until soft and sweet.
+3. Add paste 1 min; add wine, tomatoes, sugar and oregano; simmer 15 min; add half the parsley; season.
+## BAKE · 10 PORTIONS
+1. Season the hake portions (10 × 160 g) with salt and lemon juice.
+2. Spread half the sauce in a tray; lay in the fish; cover with the rest.
+3. Bake at 190 °C 18–20 min; core ≥ 63 °C (record).
+4. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+5. To serve: 240 g per portion (fish with sauce) on a warm plate, chopped parsley over, bread or boiled potatoes alongside; serve above 63 °C.
+st Sauce 0–4 °C 4 days; baked fish 0–4 °C 24 h, reheat to ≥ 75 °C.
+
+@@ 453f50e7
+## SARDELES · 10 PORTIONS
+1. Check the butterflied sardines for scales and bones; pat dry; keep at 0–2 °C.
+2. Brush with half the oil; salt.
+3. Grill skin side down on a very hot grill 2 min; turn 1 min; core ≥ 63 °C (record).
+4. Whisk the remaining oil with lemon juice, crushed garlic and oregano.
+5. Dress the hot sardines; scatter chopped parsley.
+6. Cut the lemons into wedges.
+7. To serve: 135 g per portion on a warm plate with lemon wedges; serve at once.
+st Raw sardines 0–2 °C 24 h; grill to order.
+
+@@ 9579a4c1
+## BIFTEKI MIX · 20 PCS
+1. Grate the onion; soak the bread in water and squeeze; chop the parsley.
+2. Knead both minces with onion, bread, egg, parsley, oregano, salt and pepper 3 min; rest 1 h at 0–4 °C.
+3. Cut the feta into 20 × 15 g sticks.
+4. Divide the meat into 20 × 83 g; flatten; place a feta stick in each; seal into 2 cm oval patties.
+## GRILL · 10 PORTIONS
+1. Brush with oil; grill 4–5 min per side; core ≥ 75 °C (record).
+2. Hold ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+3. To serve: 160 g per portion (2 bifteki) on a warm plate with lemon potatoes or fries and tomato; serve at once.
+st Raw shaped 0–4 °C 24 h or −18 °C 1 month; cooked 0–4 °C 72 h.
+
+@@ b164f23c
+## CHICKEN SKEWERS · 20 PCS
+1. Cut the thighs into 3 cm cubes; crush the garlic.
+2. Mix yoghurt, oil, lemon, garlic, oregano, paprika, salt and pepper; marinate the chicken 4–12 h at 0–4 °C.
+3. Soak wooden skewers 30 min; thread 20 skewers × 80 g.
+4. Grill 10–12 min, turning; core ≥ 75 °C (record).
+## SERVE · 10 PORTIONS
+1. Cut the tomatoes into wedges; slice the onion; chop the parsley; cut the lemons.
+2. To serve: 175 g per portion: 2 skewers on a warm plate with tomato, onion, parsley and lemon, pita, tzatziki and fries alongside; serve at once.
+st Marinated raw chicken 0–4 °C 24 h; cooked 0–4 °C 72 h.
+
+@@ 02920da6
+## KOTOPOULO LEMONATO · 10 PORTIONS
+1. Marinate the legs with half the lemon juice, oil, garlic, oregano, salt and pepper 2 h at 0–4 °C.
+2. Cut the potatoes into wedges; toss with the remaining oil, lemon, oregano and salt.
+3. Lay the potatoes in a roasting tray; set the chicken on top; pour in the stock.
+4. Roast at 190 °C 60–70 min, basting twice, until the skin is crisp; core ≥ 75 °C (record) at the thigh.
+5. Finish the pan juices with butter.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 330 g per portion (1 leg, potatoes) on a warm plate with pan juices spooned over; serve above 63 °C.
+st 0–4 °C 72 h; reheat at 180 °C 15 min to ≥ 75 °C.
+
+@@ b5a852f7
+## KOKKINISTO · 10 PORTIONS
+1. Cut the beef into 5 cm pieces; pat dry; season. Dice the onion; crush the garlic.
+2. Sear the beef in oil in batches 5 min.
+3. Add onion and garlic 5 min; tomato paste 1 min.
+4. Deglaze with wine; reduce 2 min; add tomatoes, water, cinnamon, allspice, bay and sugar.
+5. Braise covered at 160 °C 2 h 30 min until tender; core ≥ 75 °C (record).
+6. Remove the whole spices; reduce the sauce to a coating consistency; season.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 280 g per portion with sauce on a warm plate, with kritharaki, pilafi, mash or spaghetti; serve above 63 °C.
+st 0–4 °C 4 days; −18 °C 2 months; reheat once to ≥ 75 °C.
+
+@@ d4a6626f
+## SOFRITO · 10 PORTIONS
+1. Slice the veal 1 cm (10 × 180 g); season; dust with flour.
+2. Sear 1 min per side in oil; layer in a wide pan.
+3. Slice the garlic; chop the parsley.
+4. Scatter garlic and half the parsley over the meat; add vinegar, wine and water.
+5. Simmer covered 50–60 min until tender and the sauce creamy; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 190 g per portion with sauce on a warm plate, remaining parsley over, mash or rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat in the sauce to ≥ 75 °C.
+
+@@ 743b70ab
+## SPETZOFAI · 10 PORTIONS
+1. Slice the sausage 2 cm; cut peppers and onion into 1 cm strips; slice the garlic.
+2. Brown the sausage in a dry pan 6 min; remove.
+3. Fry peppers and onion in the oil 10 min until soft; add garlic 1 min.
+4. Deglaze with wine; add tomatoes, oregano, chilli and the sausage.
+5. Simmer 20 min until thick; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 280 g per portion in a warm clay dish with village bread alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 785a075e
+## DOMATORIZO · 10 PORTIONS
+1. Rinse the rice until the water runs clear; drain.
+2. Dice the onion 3 mm; chop the garlic.
+3. Sweat onion and garlic in oil 5 min; add paste 1 min; add the rice; toast 2 min.
+4. Add passata, hot stock, sugar and salt; bring to the boil.
+5. Cover; cook on low 16 min; rest 10 min off the heat; core ≥ 75 °C (record).
+6. Fluff with butter and chopped mint.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 180 g per portion in a warm dish or beside the main on a warm plate; serve above 63 °C.
+st 0–4 °C 24 h; reheat once to ≥ 75 °C.
+
+@@ a014cf44
+## DOUGH
+1. Dissolve the yeast and sugar in the water (30 °C).
+2. Knead with flour, salt and oil 10 min to a firm, smooth dough; rest 20 min.
+3. Divide into 20 × 84 g; roll 50 cm ropes; fold in half and twist; close into rings.
+## DIP, SEED & BAKE · 20 RINGS
+1. Mix water and honey in a wide bowl; spread the sesame on a tray.
+2. Dip each ring in honey-water, then press into sesame on all sides.
+3. Prove 30 min on lined trays.
+4. Bake at 220 °C 15–18 min until golden brown; cool on racks.
+5. To serve: 1 koulouri (85 g) per portion in a bread basket; serve on the day of baking.
+st Best the same day; −18 °C 1 month.
+
+@@ 74fbac13
+## KRITHARAKI · 10 PORTIONS
+1. Dice the onion 3 mm; chop the garlic; grate the kefalotyri; heat the stock.
+2. Sweat onion and garlic in oil 4 min; add the orzo; toast 2 min.
+3. Add passata and hot stock; simmer 12–14 min, stirring, until tender and creamy; core ≥ 75 °C (record).
+4. Finish with butter; season.
+5. Hold ≥ 63 °C max 1 h (it thickens; loosen with stock), or cool below 10 °C within 90 min.
+6. To serve: 180 g per portion in a warm dish with 6 g grated kefalotyri over; serve above 63 °C.
+st 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+@@ 5d9c8380
+## LAGANA · 2 FLATBREADS
+1. Dissolve the yeast and sugar in the water (30 °C).
+2. Knead with flour, salt and 30 g oil 10 min; prove covered 1 h 30 min.
+3. Divide in 2; stretch into long ovals 1.5 cm thick on oiled trays; prove 40 min.
+4. Brush with water and the remaining oil; press finger dimples all over; sprinkle with sesame.
+5. Bake at 220 °C 20–25 min until golden and hollow-sounding.
+6. Cool on racks.
+7. To serve: 1 piece (75 g) per portion torn from the flatbread at the table; serve on the day of baking.
+st Ambient 24 h. Traditionally vegan.
+
+@@ f0dbda51
+## DOUGH
+1. Dissolve the yeast in the warm water (30 °C).
+2. Mix with both flours, salt and oil to a sticky dough; knead 8 min.
+3. Prove covered 2 h until risen by half.
+## BAKE & DRY · 20 PORTIONS
+1. Shape into 4 rings or logs; prove 45 min.
+2. Bake at 200 °C 35 min; cool on racks.
+3. Slice 2 cm thick with a bread knife.
+4. Dry at 90 °C 4–5 h until completely hard throughout; cool; store airtight.
+5. To serve: 1 rusk (50 g) per portion, sprinkled with water before topping for dakos, or in a bread basket.
+st Airtight at ambient 3 months.
+
+@@ cf77789b
+## ANGINARES · 10 PORTIONS
+1. Peel the potatoes and cut into 4 cm pieces; peel the carrots and cut 2 cm; slice the onions; chop the dill.
+2. Sweat the onions in the oil 5 min.
+3. Add potatoes, carrots and water; simmer 10 min.
+4. Add the artichoke hearts, half the dill and salt; simmer covered 20 min.
+5. Mix the starch with the lemon juice; stir in; shake the pan 2 min until the sauce turns light and velvety; core ≥ 75 °C (record).
+6. Finish with the remaining dill and pepper.
+7. Cool below 10 °C within 90 min if not served the same session.
+8. To serve: 300 g per portion in a warm deep plate, dill on top; serve warm.
+st 0–4 °C 4 days.
+
+@@ 838d1cd4
+## ARAKAS · 10 PORTIONS
+1. Peel the potatoes and cut into 3 cm pieces; slice the carrots 1 cm; dice the onion; slice the spring onion; chop the dill.
+2. Sweat both onions in the oil 6 min; add potatoes and carrots 3 min.
+3. Add tomatoes, water, sugar and salt; simmer 15 min.
+4. Add the peas and dill; simmer 15 min until the vegetables are soft and the sauce thick; core ≥ 75 °C (record).
+5. Season; cool below 10 °C within 90 min if not served the same session.
+6. To serve: 330 g per portion in a warm deep plate with dill on top, feta and bread alongside; serve warm.
+st 0–4 °C 4 days.
+
+@@ 246240fa
+## BAMIES · 10 PORTIONS
+1. Trim the okra caps without cutting into the pod.
+2. Toss with the vinegar and a little salt; air-dry 1 h (prevents sliminess); rinse; drain.
+3. Slice onion and garlic; sweat in the oil 6 min.
+4. Add paste, tomatoes, water, sugar and salt; simmer 10 min.
+5. Add the okra; shake the pan (do not stir); simmer covered 30–35 min, or bake at 180 °C 40 min, until tender; core ≥ 75 °C (record).
+6. Cool below 10 °C within 90 min if not served the same session.
+7. To serve: 270 g per portion in a warm deep plate with chopped parsley; serve warm.
+st 0–4 °C 4 days.
+
+@@ fd36ac6a
+## FASOLAKIA · 10 PORTIONS
+1. Top and tail the beans; cut the potatoes into 3 cm pieces; dice the onion; slice the garlic.
+2. Sweat onion and garlic in half the oil 6 min; add paste 1 min.
+3. Add beans, potatoes, tomatoes, water, sugar, salt and pepper; cover.
+4. Simmer gently 45–50 min until the beans are very soft and the sauce oily-thick; core ≥ 75 °C (record).
+5. Cool below 10 °C within 90 min if not served the same session.
+6. To serve: 350 g per portion in a warm deep plate with chopped parsley and the remaining raw oil drizzled over, feta and bread alongside; serve warm.
+st 0–4 °C 4 days.
+
+@@ 6e1b61fe
+## KOUNOUPIDI · 10 PORTIONS
+1. Cut the cauliflower into large florets; dice the onion; slice the garlic.
+2. Brown the florets in half the oil 6 min; remove.
+3. Sweat onion and garlic in the remaining oil 5 min; add paste 1 min; deglaze with wine.
+4. Add tomatoes, cinnamon, allspice, bay, sugar and 200 g water; return the cauliflower.
+5. Simmer covered 20 min until tender but not mushy; core ≥ 75 °C (record).
+6. Remove the whole spices; season.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 250 g per portion in a warm deep plate, feta alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C. Vegan.

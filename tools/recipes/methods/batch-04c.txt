@@ -1,0 +1,343 @@
+#! Method rewrite batch 04c · 04.12.2026 · Hot-pot bar, iftar buffet, Indian and island-resort cards.
+
+@@ b43aaf7d
+## TARE
+1. Boil sake and mirin 1 min to cook off the alcohol.
+2. Add soy and sugar; stir until dissolved.
+3. Peel and grate the pear, onion, garlic and ginger finely.
+4. Add the purée to the liquid; simmer 5 min; core ≥ 75 °C.
+5. Cool below 10 °C within 90 min; add sesame oil and toasted seeds.
+6. Bottle; label with name, date and use-by.
+7. To serve: 30 g per guest in a small dish as a dip; as a marinade use 15 % of the meat weight for 30 min at 0–4 °C.
+st 0–4 °C 2 weeks.
+
+@@ 9eab3212
+## MOMIJI-OROSHI
+1. Soak the chillies in warm water 10 min; seed.
+2. Peel the daikon; make 3–4 holes with a chopstick; push in the chillies.
+3. Grate daikon and chilli together on a fine grater; drain lightly in a sieve; keep at 0–4 °C.
+## YAKUMI
+1. Slice the spring onion very finely; rinse in cold water; drain well.
+2. Peel and grate the ginger.
+3. Portion yuzu kosho and shichimi into small dishes.
+4. Hold all at 0–4 °C covered; prepare max 2 h before service.
+5. To serve: 59 g per guest (35 g momiji-oroshi, 15 g negi, a little ginger, yuzu kosho and shichimi) in a condiment tray beside the pot.
+st Prepare max 2 h before service; 0–4 °C.
+
+@@ fc51fa23
+## DANGO
+1. Mince the negi finely; grate the ginger; shred the shiso.
+2. Mix the chicken mince with the salt 2 min until tacky.
+3. Add negi, ginger, shiso, egg, starch, soy and sake; mix well; chill 30 min.
+4. Scoop 25 g dumplings with two wet spoons.
+5. Either drop into simmering broth at the table, or pre-poach in simmering water 6 min to core ≥ 75 °C (record), cool below 10 °C within 90 min and chill.
+6. Guests cook raw dango 5 min in the broth until they float and core ≥ 75 °C.
+7. To serve: 125 g per guest (5 dango) on a chilled plate beside the pot.
+st Raw mix 0–4 °C 24 h; poached 0–4 °C 48 h.
+
+@@ 96b5b7ca
+## PLATTER
+1. Wash all vegetables; cut the cabbage into 5 cm pieces, keeping stems and leaves separate.
+2. Pick the shungiku; trim the enoki root; score the shiitake caps with a star (hoshigiri).
+3. Cut the tofu into 3 cm cubes; cut daikon and carrot into 5 mm rounds (flower-cut the carrot); slice the negi on the bias.
+4. Soak the glass noodles in warm water 10 min; drain. Soak the tteok 10 min if hard.
+5. Arrange by colour on chilled platters, about 440 g per guest; cover with film.
+6. Hold at 0–4 °C until service.
+7. To serve: 1 platter per guest beside the simmering pot; guests cook vegetables 2–5 min and tofu and rice cakes until hot (core ≥ 75 °C).
+st Prep 0–4 °C max 24 h; assemble platters max 2 h before service.
+
+@@ 689be17b
+## DATES
+1. Split one-third of the dates; stuff each with a pistachio.
+2. Drizzle one-third with tahini and toasted sesame; keep the last third plain.
+3. Arrange on platters; cover; hold at room temperature max 4 h.
+4. Set at every table and the entrance: guests break the fast with dates and water first.
+## LABAN
+1. Whisk the yoghurt smooth; add the iced water and salt; strain.
+2. Chill to ≤ 5 °C in closed jugs; sprinkle dried mint on top at service.
+3. To serve: 135 g per guest: 3 dates (46 g) on a small plate and 90 g chilled laban in a glass; serve from sunset.
+st Laban 0–4 °C 48 h; dispensers replaced every 2 h.
+
+@@ 7fdcc41e
+## JALLAB
+1. Whisk the grape molasses and date syrup into the cold water until fully dissolved.
+2. Add the rose water; chill 2 h to ≤ 5 °C in closed jugs.
+3. Soak the raisins in warm water 30 min; drain.
+4. Toast the pine nuts at 170 °C 5 min; cool.
+5. Fill dispensers over crushed ice from sunset; replace every 2 h.
+6. To serve: 180 g per guest in a glass over crushed ice with raisins and pine nuts floated on top; serve at 4–6 °C.
+st 0–4 °C 48 h.
+
+@@ f3683e27
+## APRICOT NECTAR
+1. Tear the apricot sheets into 3 cm pieces.
+2. Soak in 3 L warm water 4 h, stirring occasionally, until soft.
+3. Blend until smooth.
+4. Add the remaining cold water, sugar and orange blossom water; whisk until the sugar dissolves.
+5. Pass through a fine sieve; chill to ≤ 5 °C in closed jugs.
+6. To serve: 170 g per guest in a chilled glass or from a glass dispenser on ice; serve at 4–6 °C, dispensers replaced every 2 h.
+st 0–4 °C 48 h.
+
+@@ d2089b4e
+## TAMARIND COOLER
+1. Break up the tamarind block; soak in 2 L hot water (80 °C) 20 min; press through a sieve, discarding seeds and fibre.
+2. Dissolve the sugar in the warm tamarind water, stirring.
+3. Cool; add the remaining cold water, lemon juice and rose water; taste for sweet-sour balance.
+4. Strain twice through a fine chinois.
+5. Chill to ≤ 5 °C in closed, labelled jugs (record).
+6. Slice lemons for the rims.
+7. To serve: 180 g per guest in a chilled glass or from a glass dispenser on ice with a lemon slice; serve at 4–6 °C, dispensers replaced every 2 h.
+st 0–4 °C 48 h.
+
+@@ b3de4825
+## MEATBALLS
+1. Grate the onion and squeeze out the juice; chop the parsley; toast the pine nuts.
+2. Mix both minces, onion, parsley, baharat, pine nuts and salt 2 min.
+3. Roll 20 g balls (about 180); set on lined trays.
+4. Roast at 220 °C 8 min to colour.
+## SAUCE
+1. Colour the pearl onions in the oil 8 min; add crushed garlic 1 min and tomato paste 2 min.
+2. Add tomatoes and water; simmer 20 min; season.
+3. Add the meatballs; simmer 15 min; core ≥ 75 °C (record); stir in the pomegranate molasses.
+4. Hold in chafing dishes ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+5. To serve: 160 g per guest (4 meatballs, 88 g sauce) from the chafing dish onto a warm plate; serve above 63 °C.
+st Cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 04172135
+## HAREES
+1. Soak the wheat 12 h at 0–4 °C; drain.
+2. Put chicken, wheat, cinnamon sticks, cardamom, salt and water in a heavy pot; bring to the boil; skim.
+3. Simmer on low 3 h, stirring often (it catches), until the wheat bursts and the chicken falls apart; core ≥ 75 °C (record).
+4. Remove the whole spices.
+5. Beat with a paddle or stick blender until smooth and elastic.
+6. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+7. To serve: 150 g per guest in a warm bowl with a well of 5 g hot ghee and a dusting of ground cinnamon; serve above 63 °C.
+st Cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 6ae3a2bf
+## SALOONA
+1. Dice onion; chop garlic and ginger; chop tomatoes; peel and cut potatoes into 3 cm pieces and courgettes into 2 cm half-moons; pierce the dried limes.
+2. Sweat onion, garlic and ginger in the oil 8 min.
+3. Fry the ground spices 1 min; add paste, tomatoes, water, limes, potatoes and salt; simmer 15 min.
+4. Add the courgettes and fish steaks; poach 8–10 min without stirring; core ≥ 63 °C (record).
+5. Add chopped coriander at service.
+6. Hold ≥ 63 °C max 1 h (fish dries); cook in batches for long services.
+7. To serve: 200 g per guest from a GN chafing dish, fish pieces and broth ladled over 80 g plain rice, lemon wedges alongside; serve above 63 °C.
+st Base without fish 0–4 °C 48 h; reheat to ≥ 75 °C and poach fish to order.
+
+@@ 0e7cb82b
+## STEW
+1. Cut the lamb into 150 g pieces on the bone; pat dry.
+2. Dice onion; chop garlic and tomatoes; cut potatoes and carrots into 4 cm pieces and courgettes into 3 cm chunks; pierce the limes.
+3. Brown the lamb in ghee in batches 6 min.
+4. Add onion, garlic, tomato paste, spices and limes; fry 3 min; add tomatoes and water.
+5. Simmer 1 h 30 min; add carrots and potatoes 25 min, courgettes for the last 10 min; core ≥ 75 °C (record); season.
+6. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+## BREAD
+1. Tear the lavash into a deep platter; ladle hot broth over just before service; top with lamb and vegetables.
+2. To serve: 250 g per guest (220 g stew over 30 g soaked bread) on a warm plate; serve above 63 °C.
+st Cook-chill stew 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ 3ec73246
+## MUJADDARA
+1. Slice the onions 3 mm; fry slowly in the oil in batches 25–30 min until dark brown and crisp; drain on paper; keep the oil.
+2. Pick over and rinse the lentils; simmer in the water 15 min.
+3. Add the rinsed rice, cumin, salt and 150 g onion oil; cover; cook on low 18 min; rest 10 min; core ≥ 75 °C (record).
+4. Fold in half the onions.
+5. Hold ≥ 63 °C max 2 h, or cook-chill below 10 °C within 90 min.
+6. To serve: 150 g per guest from a GN chafing dish with 15 g crispy onions on top and yoghurt or salad alongside; serve above 63 °C.
+st Cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C; onions airtight 24 h.
+
+@@ 05139349
+## FISH
+1. Cut the hake into 90 g pieces; season with cumin and salt; dust with flour.
+2. Pan-fry in oil 3 min per side or roast at 200 °C 8 min; core ≥ 63 °C (record).
+## ONION RICE
+1. Slice the onions 3 mm; fry slowly in the oil 30 min to deep brown.
+2. Blend half the onions into the hot stock.
+3. Rinse the rice; cook in the onion stock with cumin, cinnamon and salt 18 min covered; rest 10 min; core ≥ 75 °C (record).
+4. Fold in the remaining onions; remove the cinnamon.
+## GARNISH
+1. Toast almonds and pine nuts at 170 °C 6 min; cut the lemons into wedges; chop the parsley.
+2. Hold rice and fish ≥ 63 °C max 1 h, or cool below 10 °C within 90 min.
+3. To serve: 200 g per guest: 120 g onion rice on a warm plate, 72 g fish on top, nuts, parsley and a lemon wedge; serve above 63 °C.
+st Cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C.
+
+@@ d9e6d58d
+## LADOO · 30 PCS
+1. Sift the gram flour and icing sugar separately; chop the cashews and pistachios.
+2. Melt the ghee in a heavy pan; add the gram flour.
+3. Roast on low heat 25–30 min, stirring constantly, until nutty, golden and loose.
+4. Cool to about 45 °C (warm, not hot, or the sugar melts).
+5. Mix in icing sugar, cardamom and the nuts.
+6. Shape 30 g balls with firm pressure; set 1 h on a tray.
+7. To serve: 2 ladoos (60 g) per portion in paper cases on a small plate or in a sweet box, slivered pistachio on top; serve at room temperature.
+st Airtight 2 weeks.
+
+@@ 1e76123c
+## SHRIKHAND · 1000 G
+1. Hang the yoghurt in muslin over a bowl 8 h at 0–4 °C until thick (it halves in weight).
+2. Soak the saffron in the warm milk 15 min.
+3. Whisk the hung yoghurt with icing sugar, saffron milk and cardamom until silky.
+4. Chill 2 h at 0–4 °C (record ≤ 5 °C before service).
+5. Sliver the pistachios; toast the almonds at 160 °C 6 min until pale gold; cool.
+6. To serve: 100 g per portion in a chilled katori with nuts on top, with 2 pooris or as a dessert; serve at 4–6 °C.
+st 0–4 °C 4 days.
+
+@@ b89b181b
+## SAAG GOSHT · 10 PORTIONS
+1. Cut the lamb into 3 cm cubes; pat dry. Dice onion; chop chilli and tomatoes; wash the spinach.
+2. Sear the lamb in oil in batches; set aside.
+3. Bloom cumin, bay, cardamom and cloves in the oil 30 s; fry the onion 10 min until golden; add paste and chilli 2 min.
+4. Add tomato and ground spices; cook 8 min until the oil separates.
+5. Return the lamb with the water; braise covered 1 h 30 min until tender.
+6. Blanch the spinach 1 min; blend coarsely; stir in; simmer 10 min; core ≥ 75 °C (record); season.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 160 g per portion in a warm bowl finished with garam masala, ghee and a swirl of cream; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 7e1bbb9e
+## TANDOORI CHICKEN · 10 LEGS
+1. Skin the legs; slash deeply to the bone 3 times.
+2. Rub with lemon juice, salt and half the chilli powder; rest 30 min at 0–4 °C.
+3. Mix yoghurt, ginger-garlic paste, spices, methi, mustard oil and the remaining chilli; coat the chicken; marinate 12–24 h at 0–4 °C.
+4. Roast on a rack at 240 °C 30–35 min, basting with melted butter; core ≥ 75 °C (record).
+5. Char under a hot grill 2 min.
+6. Slice the onion into rings; cut lemons into wedges.
+7. To serve: 230 g per portion (1 leg) on a warm plate with onion rings, a lemon wedge and chaat masala; serve at once.
+st Marinated raw 0–4 °C 24 h; cooked 0–4 °C 48 h, reheat to ≥ 75 °C.
+
+@@ 18e7c2d1
+## LEMON RICE · 1800 G
+1. Rinse the rice; cook in the salted water 15 min covered; spread on a tray to cool so the grains stay separate.
+2. Chop ginger and green chilli; chop the coriander.
+3. Heat the oil; crackle the mustard seeds; fry the dals and peanuts until golden.
+4. Add curry leaves, dried chillies, ginger, green chilli, turmeric and hing; fry 30 s.
+5. Off the heat add the lemon juice and salt.
+6. Fold through the rice; core ≥ 75 °C (record); add coriander.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 180 g per portion in a warm bowl with peanuts, fried curry leaves and coriander on top, coconut chutney or papad alongside; serve warm.
+st 0–4 °C 24 h; serve warm or at room temperature.
+
+@@ 09f96f6a
+## POORI · 30 PCS
+1. Mix flour, semolina, salt, sugar and oil; add water gradually; knead to a stiff, smooth dough.
+2. Rest covered 20 min.
+3. Divide into 20 g balls; roll into 10 cm discs 2 mm thick, using a little oil (not flour, which burns in the fryer).
+4. Heat the oil to 190 °C.
+5. Slide in one disc; press gently with a slotted spoon until it puffs; turn; fry 20 s; drain on a rack.
+6. Keep warm in a cloth-lined basket; serve within 10 min.
+7. To serve: 3 pooris (90 g) per portion, puffed, in a warm basket or on a steel plate with aloo sabzi or chole; serve at once.
+st Best fresh; dough 0–4 °C 24 h.
+
+@@ 1f1daae9
+## ALOO GOBI · 1800 G
+1. Cut the cauliflower into 4 cm florets and the potatoes into 2 cm cubes. Dice onion; chop ginger, chilli and tomato.
+2. Heat the oil; crackle the cumin; fry onion, ginger and chilli 5 min.
+3. Add tomato, turmeric, ground coriander and chilli powder; cook 3 min.
+4. Add the vegetables and salt; toss to coat; cover; cook on low 15 min.
+5. Uncover; fry 5 min until tender and lightly charred; core ≥ 75 °C (record).
+6. Finish with garam masala, amchur and chopped coriander.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 180 g per portion in a warm bowl, with roti or rice; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 680b18be
+## MATAR PANEER · 2200 G
+1. Cut the paneer into 2 cm cubes; dice the onion; blend the tomatoes; chop chilli and coriander.
+2. Crackle cumin and bay in oil; fry the onion 10 min until golden; add paste and chilli 2 min.
+3. Add the tomato purée and spices; cook 12 min until the oil separates.
+4. Add water and peas; simmer 6 min.
+5. Add the paneer; simmer 3 min; core ≥ 75 °C (record).
+6. Finish with garam masala, cream and coriander.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+8. To serve: 220 g per portion in a warm bowl with coriander and ginger julienne, 2 chapatis or 150 g jeera rice alongside; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 234a38fe
+## DAL · 50 GUESTS
+1. Pick over and rinse the dal and beans; soak 12 h at 0–4 °C; drain.
+2. Pressure-cook in the water 25 min (or simmer 2 h) until very soft; boil the beans hard at least 10 min.
+3. Fry ginger-garlic paste in half the butter 1 min; add chilli powder and passata; cook 10 min.
+4. Add the dal with its liquid; simmer 45 min on low, stirring and mashing some lentils, until creamy.
+5. Finish with cream, remaining butter, garam masala, crushed methi and salt; core ≥ 75 °C (record).
+6. Hold in a chafing dish ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 80 g per guest from the chafing dish; serve above 63 °C.
+st 0–4 °C 4 days; loosen with water when reheating to ≥ 75 °C.
+
+@@ a91796a1
+## PALAK · 50 GUESTS
+1. Blanch the spinach 1 min; refresh in iced water; squeeze; blend smooth.
+2. Dice the onion; chop tomato and chilli; cut the paneer into 2 cm cubes.
+3. Fry cumin in ghee 20 s; add onion; cook 8 min until golden; add ginger-garlic, chilli and tomato 5 min.
+4. Add the spinach purée; simmer 5 min only (keeps green); season; core ≥ 75 °C (record).
+5. Sear the paneer in a hot pan until coloured; fold in with cream, garam masala and crushed methi.
+6. Hold in a chafing dish ≥ 63 °C max 2 h.
+7. To serve: 70 g per guest from a copper handi or chafing dish with a cream swirl; serve above 63 °C.
+st Purée 0–4 °C 24 h. Finished dish: serve the same day.
+
+@@ 101482cb
+## HERB OIL
+1. Pick parsley and coriander; peel garlic; seed the chilli.
+2. Blend with the oil 30 s; add lime juice and salt; keep at 0–4 °C.
+## FISH · 10 PORTIONS
+1. Scale and trim the fins; rinse the cavity; score 3 cuts each side to the bone; salt inside and out.
+2. Oil the fish and the clean, hot grill bars (or use a fish cage).
+3. Grill on medium-high 6–8 min per side, turning once; done when the flesh lifts from the spine; core ≥ 63 °C (record).
+4. Cut the limes into wedges.
+5. To serve: 450 g per portion (1 fish) on a warm platter with 30 g herb oil spooned over and lime wedges; serve at once.
+st Raw fish on ice 0–2 °C 48 h; herb oil 0–4 °C 48 h.
+
+@@ 9e3d63eb
+## BURRATA · 10 PORTIONS
+1. Take the burrata out of the fridge 30 min before service (cold mutes flavour); drain.
+2. Cut the heirloom tomatoes into mixed wedges and slices; halve the cherry tomatoes.
+3. Season the tomatoes with flaky salt 5 min before plating.
+4. Arrange tomatoes on chilled plates; place a 125 g burrata in the centre.
+5. Tear basil over; drizzle with oil and a few drops of balsamic; grind pepper.
+6. To serve: 350 g per portion; serve at once (max 30 min out of the fridge).
+st Burrata 0–4 °C to its date; once opened use the same day.
+
+@@ ce2f97e3
+## ARRABBIATA · 10 PORTIONS
+1. Crush the tomatoes by hand; slice the garlic; crush the chillies; chop the parsley.
+2. Warm the oil with garlic and chilli on low heat until the garlic is pale gold.
+3. Add the tomatoes; simmer 20 min; season (sauce about 1.4 kg); hold ≥ 63 °C.
+4. Cook the penne in salted water (10 g/L) 1 min short of al dente.
+5. Finish 1 min in the sauce with a ladle of pasta water; core ≥ 75 °C.
+6. Add parsley and a drizzle of oil.
+7. To serve: 320 g plated per portion (100 g dry penne) in a warm bowl with parsley and chilli flakes; serve at once.
+st Sauce 0–4 °C 4 days.
+
+@@ 2572a1e4
+## ACQUA PAZZA · 10 PORTIONS
+1. Portion the fish 180 g skin on; salt 10 min before cooking.
+2. Slice garlic and chilli; halve the tomatoes; chop the parsley.
+3. Warm garlic and chilli in the oil 1 min; add the tomatoes; cook 3 min until they burst.
+4. Add wine, water, olives and capers; simmer 5 min.
+5. Lay the fish in skin up; cover; poach 6–8 min; core ≥ 63 °C (record).
+6. Grill bread slices for service.
+7. To serve: 160 g fish per portion in a warm deep plate with the broth, parsley, raw olive oil and grilled bread; serve at once.
+st Raw fish 0–2 °C; cook to order.
+
+@@ 903e0ad4
+## COTOLETTA · 10 PORTIONS
+1. Butterfly and pound the breasts to an even 8 mm (180 g each); season.
+2. Mix crumbs with grated Parmesan; set up flour, beaten egg and crumbs.
+3. Coat each piece, pressing the crumbs on well.
+4. Pan-fry in clarified butter at 170 °C 3 min per side until golden; core ≥ 75 °C (record); drain; salt.
+5. Halve the tomatoes; dress rocket and tomatoes with oil and balsamic; cut the lemons.
+6. To serve: 200 g per portion: 1 cotoletta on a warm plate with 40 g rocket and 40 g tomatoes on top and a lemon wedge; serve at once.
+st Breaded raw 0–4 °C 24 h; fry to order.
+
+@@ 82048a0b
+## VEAL
+1. Tie the meat; bring water, wine, onion, carrot, celery, salt and bay to a simmer.
+2. Poach the veal gently to core 58–60 °C (about 45 min; record).
+3. Cool in the liquid, then below 10 °C within 90 min; chill.
+4. Slice 2–3 mm on the slicer.
+## TONNATO SAUCE
+1. Blend tuna, capers, anchovies and lemon juice smooth.
+2. Fold into the mayonnaise; loosen with cold poaching stock to a coating consistency.
+3. To serve: 100 g per portion: veal slices overlapping on a chilled plate, coated with sauce, caper berries on top; serve at 4–8 °C.
+st Veal 0–4 °C 72 h; sauce 0–4 °C 48 h.
