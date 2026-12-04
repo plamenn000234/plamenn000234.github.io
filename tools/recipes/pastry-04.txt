@@ -1,0 +1,310 @@
+#! Pastry pack 04.12.2026 · Viennoiserie Lab (15). Laminated dough = croissant dough from the Bases card or the recipe given.
+
+=== Classic Butter Croissant · 27 Layers · Production Batch
+at Viennoiserie Lab / Croissant Variations · N 30 · pg 70 · pieces
+tag Breakfast / -
+## DÉTREMPE
+Strong bread flour | 1000
+Water | 300
+Milk 3% | 200
+Sugar | 120
+Salt | 20
+Fresh yeast | 40
+Butter | 50
+Yield | 1700
+1. Mix all at low speed 4 min, medium 4 min, to a smooth dough at 24 °C; flatten to 2 cm; film; ferment 1 h at 0–4 °C, then 12 h at 0–4 °C.
+## LAMINATION
+Butter sheet, 82% fat | 500
+Yield | 2200
+1. Lock the butter sheet (plastic, 10–12 °C) into the dough; give one double turn and one single turn (27 layers), chilling 30 min between turns.
+2. Roll to 4 mm; cut triangles 9 × 25 cm (≈ 70 g); roll without pressing; place tip under on trays.
+3. Prove at 26 °C, 75 % humidity, 2–2½ h until jiggly and layers visible.
+4. Egg-wash twice; bake at 170 °C (fan) 17–18 min until deep golden.
+5. To serve: 1 croissant (≈ 60 g baked) warm within 4 h of baking.
+st Shaped unproved −18 °C 1 month (thaw at 0–4 °C overnight, prove). Baked same day; −18 °C 1 month, refresh 160 °C 5 min.
+
+=== Pain au Chocolat · Two Batons · Production Batch
+at Viennoiserie Lab / Sweet Laminated Pastries · N 30 · pg 75 · pieces
+tag Breakfast / -
+## DOUGH
+Croissant / Danish dough | 2000
+Chocolate batons | 180
+Eggs | 100
+Yield | 2200
+1. Roll the laminated dough to 4 mm; cut rectangles 8 × 15 cm (≈ 65 g).
+2. Lay one baton at the edge, fold once, second baton, roll up; seam underneath.
+3. Prove at 26 °C, 75 % humidity, 2 h. Egg-wash twice.
+4. Bake at 170 °C (fan) 16–18 min.
+5. To serve: 1 piece (≈ 70 g) warm.
+st Shaped −18 °C 1 month. Baked same day.
+
+=== Almond Croissant · Twice-Baked · Frangipane · Flaked Almonds
+at Viennoiserie Lab / Croissant Variations · N 20 · pg 110 · pieces
+tag Breakfast / -
+## CROISSANTS & SYRUP
+Croissants, day-old | 1200
+Sugar | 150
+Water | 150
+Dark rum | 15
+Yield | 1450
+1. Boil the sugar and water; add rum; cool. Split the croissants horizontally; brush each half generously with 15 g syrup.
+## FRANGIPANE
+Butter | 200
+Sugar | 200
+Eggs | 200
+Ground almonds | 200
+Plain flour | 30
+Almonds, flaked | 150
+Icing sugar | 30
+Yield | 1000
+1. Beat butter and sugar; add eggs, almonds and flour.
+2. Spread 25 g inside each croissant; close; spread 15 g on top; press flaked almonds.
+3. Bake at 170 °C 15–18 min until set and golden (core ≥ 72 °C). Cool; dust icing sugar.
+4. To serve: 1 croissant (≈ 110 g) at room temperature or warm.
+st Baked 0–4 °C 48 h; refresh 160 °C 4 min. Frangipane 0–4 °C 5 days.
+
+=== Rum Raisin Spiral · Pain aux Raisins · Crème Pâtissière
+at Viennoiserie Lab / Sweet Laminated Pastries · N 25 · pg 85 · pieces
+tag Breakfast / -
+## FILLING
+Raisins | 300
+Dark rum | 40
+Crème pâtissière | 500
+Yield | 800
+1. Soak the raisins in the rum and 100 g warm water 2 h; drain.
+## SHAPE & BAKE
+Croissant / Danish dough | 1500
+Eggs | 80
+Apricot jam | 100
+Yield | 2300
+1. Roll the dough to 40 × 60 cm, 4 mm; spread the crème, leaving 2 cm at one long edge; scatter raisins.
+2. Roll up tightly; chill 20 min; cut 25 slices 2.5 cm; lay flat, tail underneath.
+3. Prove at 26 °C, 75 % humidity, 2 h. Egg-wash the sides.
+4. Bake at 170 °C 18 min; glaze with hot apricot jam.
+5. To serve: 1 spiral (≈ 85 g) warm.
+st Shaped −18 °C 1 month. Baked same day.
+
+=== Cinnamon Kouign-Amann · Caramelised Laminated Sugar Dough
+at Viennoiserie Lab / Sweet Laminated Pastries · N 20 · pg 90 · pieces
+tag Breakfast / -
+## DOUGH
+Strong bread flour | 700
+Water | 420
+Fresh yeast | 20
+Salt | 14
+Butter | 30
+Yield | 1180
+1. Mix 8 min to a smooth dough; rest 1 h at 0–4 °C.
+## LAMINATION
+Butter sheet, 82% fat | 400
+Sugar | 350
+Cinnamon, ground | 8
+Butter | 60
+Yield | 1950
+1. Lock in the butter; give 2 single turns; on the third turn sprinkle 250 g sugar-cinnamon over the dough before folding.
+2. Roll to 5 mm on the remaining sugar; cut 10 cm squares; fold the corners to the centre; press into buttered 10 cm rings or muffin trays sprinkled with sugar.
+3. Prove at 26 °C 1 h (sugar draws moisture; do not over-prove).
+4. Bake at 180 °C 25–30 min until deep caramel. Turn out at once on a mat.
+5. To serve: 1 piece (≈ 90 g) at room temperature within 6 h.
+st Baked same day. Shaped −18 °C 2 weeks.
+
+=== Danish Pastry · Vanilla Custard · Seasonal Fruit · Apricot Glaze
+at Viennoiserie Lab / Sweet Laminated Pastries · N 25 · pg 85 · pieces
+tag Breakfast / -
+## DANISH
+Croissant / Danish dough | 1500
+Crème pâtissière | 500
+Apricot halves, canned | 600
+Eggs | 80
+Apricot jam | 100
+Pistachios | 20
+Yield | 2650
+1. Roll the dough 4 mm; cut 10 cm squares; fold two opposite corners to the centre (pinwheel or "windmill").
+2. Prove at 26 °C, 75 % humidity, 1½ h. Egg-wash.
+3. Pipe 20 g crème in the centre; add 1 apricot half (24 g).
+4. Bake at 175 °C 16–18 min; glaze with hot apricot jam; chopped pistachio.
+5. To serve: 1 Danish (≈ 85 g) on the bakery display at room temperature, within 6 h.
+st Shaped −18 °C 1 month. Baked same day; filled custard 0–4 °C if held over 6 h.
+
+=== Pain Suisse Chocolat · Short Laminated Bar
+at Viennoiserie Lab / Sweet Laminated Pastries · N 20 · pg 95 · pieces
+tag Breakfast / -
+## BAR
+Croissant / Danish dough | 1300
+Crème pâtissière | 500
+Dark chocolate chips | 200
+Eggs | 80
+Yield | 2000
+1. Roll the dough to 40 × 50 cm, 3.5 mm; spread the crème on one half; scatter the chips; fold over; press; chill 20 min.
+2. Cut 20 bars 4 × 12 cm. Prove at 26 °C, 75 % humidity, 1½ h. Egg-wash.
+3. Bake at 170 °C 18–20 min.
+4. To serve: 1 bar (≈ 95 g) warm or at room temperature.
+st Baked same day.
+
+=== Ham & Cheese Croissant · Béchamel · Gruyère
+at Viennoiserie Lab / Brioche, Viennois & Savoury · N 20 · pg 110 · pieces
+tag Breakfast / Pork / French
+## FILLED CROISSANT
+Croissant / Danish dough | 1400
+Cooked ham | 500
+Gruyère | 300
+Dijon mustard | 40
+Eggs | 80
+Yield | 2300
+1. Cut triangles as for croissants; spread 2 g mustard; lay 25 g ham and 10 g gruyère; roll.
+2. Prove at 26 °C, 75 % humidity, 2 h; egg-wash; sprinkle 5 g gruyère.
+3. Bake at 170 °C 18 min (core ≥ 75 °C).
+## BÉCHAMEL TOPPING
+Milk 3% | 300
+Butter | 25
+Plain flour | 25
+Nutmeg | 1
+Yield | 340
+1. Make a thick béchamel; pipe a line on top before the last 5 min of baking.
+2. To serve: 1 croissant (≈ 110 g) warm (≥ 63 °C) within 2 h.
+st Shaped −18 °C 1 month. Baked 0–4 °C 24 h; reheat to ≥ 75 °C.
+
+=== Brioche à Tête · Individual · Rich Butter Brioche
+at Viennoiserie Lab / Brioche, Viennois & Savoury · N 30 · pg 50 · pieces
+tag Breakfast / -
+## BRIOCHE
+Strong bread flour | 750
+Eggs | 450
+Milk 3% | 60
+Sugar | 90
+Salt | 15
+Fresh yeast | 25
+Butter | 450
+Yield | 1800
+1. Mix flour, eggs, milk, sugar, salt and yeast on low 5 min, medium 8 min until elastic; add the soft butter in pieces at low speed; mix until it clears the bowl (dough ≤ 24 °C).
+2. Bulk 1 h at room temperature; knock back; 12 h at 0–4 °C.
+3. Divide 50 g; shape a ball with a 10 g head; set in buttered fluted moulds.
+4. Prove at 28 °C 2 h; egg-wash; bake at 180 °C 14–16 min.
+5. To serve: 1 brioche (≈ 45 g baked) warm with butter and jam.
+st Dough 0–4 °C 24 h. Baked airtight 24 h; −18 °C 1 month.
+
+=== Orange Bostock · Brioche · Orange Blossom Syrup · Almond Cream
+at Viennoiserie Lab / Brioche, Viennois & Savoury · N 20 · pg 90 · pieces
+tag Breakfast / -
+## BOSTOCK
+Brioche loaf | 1000
+Sugar | 150
+Water | 150
+Orange juice | 100
+Orange blossom water | 10
+Frangipane | 500
+Almonds, flaked | 150
+Icing sugar | 30
+Yield | 1900
+1. Cut day-old brioche into 20 slices 2 cm thick.
+2. Boil sugar, water and orange juice; add blossom water; soak each slice 2 s.
+3. Spread 25 g frangipane; press flaked almonds; bake at 170 °C 15–18 min until set and golden.
+4. To serve: 1 slice (≈ 90 g), icing sugar; warm or at room temperature.
+st Baked 0–4 °C 48 h; refresh 160 °C 4 min.
+
+=== Apple Turnover · Chausson aux Pommes · Inverted Puff
+at Viennoiserie Lab / Sweet Laminated Pastries · N 20 · pg 100 · pieces
+tag Breakfast / -
+## FILLING
+Apples | 1000
+Butter | 40
+Sugar | 100
+Lemon juice | 20
+Vanilla pod | 1
+Yield | 900
+1. Peel, core and cut the apples 1 cm; cook with butter, sugar, lemon and vanilla 10–12 min until soft but chunky; cool below 10 °C within 90 min.
+## PASTRY
+Inverted puff pastry | 1200
+Eggs | 100
+Yield | 1250
+1. Roll 3 mm; cut 20 fluted ovals 15 × 11 cm; roll the centre thinner to elongate.
+2. Fill with 40 g apple; fold; seal; chill 30 min. Egg-wash twice; score leaves; pierce 2 holes.
+3. Bake at 190 °C 25 min until deep golden.
+4. To serve: 1 chausson (≈ 100 g) warm or at room temperature.
+st Shaped unbaked −18 °C 1 month. Baked same day.
+
+=== Croissant Dough · Laminating Schedule · 3 Single Turns
+at Viennoiserie Lab / Lamination Technique · N 30 · pg 75 · portions
+tag Breakfast / -
+## DOUGH
+Strong bread flour | 1000
+Water | 270
+Milk 3% | 250
+Sugar | 110
+Salt | 20
+Fresh yeast | 40
+Butter | 60
+Butter sheet, 82% fat | 500
+Yield | 2250
+1. Day 1, 16:00: mix the détrempe 8 min to 24 °C; flatten; 12 h at 0–4 °C (dough 4 °C).
+2. Day 2, 06:00: butter sheet at 10–12 °C, pliable; dough at 4 °C. Lock in; roll 7 mm; single turn; 20 min at −18 °C.
+3. Second and third single turns (27 layers), 20 min freezer rests; rest 1 h at 0–4 °C.
+4. Roll to 4 mm in two directions, relaxing 10 min mid-way to stop shrinkage. Keep the room at 18–20 °C.
+5. To use: 75 g pieces for croissants, 65 g for pain au chocolat. Faults: butter breaking = too cold; layers fused = too warm.
+st Laminated dough 0–4 °C 24 h; −18 °C 2 weeks.
+
+=== Pain au Lait · Soft Milk Rolls
+at Viennoiserie Lab / Brioche, Viennois & Savoury · N 30 · pg 55 · pieces
+tag Breakfast / -
+## DOUGH
+Strong bread flour | 1000
+Milk 3% | 500
+Eggs | 100
+Sugar | 100
+Salt | 18
+Fresh yeast | 30
+Butter | 150
+Nib sugar | 60
+Yield | 1900
+1. Mix all but the butter 8 min; add butter; mix 5 min to a smooth dough at 24 °C.
+2. Bulk 1 h; divide 60 g; shape elongated rolls; snip the top with scissors.
+3. Prove at 28 °C, 75 % humidity, 1½ h; egg-wash; nib sugar.
+4. Bake at 180 °C 12–14 min.
+5. To serve: 1 roll (≈ 55 g) for the breakfast basket.
+st Baked airtight 24 h; −18 °C 1 month.
+
+=== Cardamom Knots · Swedish Kardemummabullar
+at Viennoiserie Lab / Brioche, Viennois & Savoury · N 25 · pg 75 · pieces
+tag Breakfast / -
+## DOUGH
+Plain flour | 900
+Milk 3% | 450
+Fresh yeast | 40
+Sugar | 120
+Salt | 8
+Cardamom, ground | 10
+Butter | 150
+Yield | 1650
+1. Mix all, butter last, 10 min to an elastic dough; bulk 1 h at 24 °C.
+## FILLING & GLAZE
+Butter | 200
+Sugar | 150
+Cardamom, ground | 8
+Eggs | 60
+Nib sugar | 60
+Yield | 470
+1. Beat the filling butter, sugar and cardamom.
+2. Roll the dough to 40 × 60 cm; spread the filling on half; fold; cut 25 strips 2 cm; twist and knot.
+3. Prove at 26 °C 1 h; egg-wash; nib sugar; bake at 200 °C 10–12 min.
+4. To serve: 1 knot (≈ 75 g) at room temperature.
+st Baked airtight 24 h; −18 °C 1 month.
+
+=== Pistachio & Raspberry Cruffin Roll · Laminated Brioche
+at Viennoiserie Lab / Sweet Laminated Pastries · N 20 · pg 100 · pieces
+tag Breakfast / -
+## DOUGH
+Croissant / Danish dough | 1400
+Sugar | 100
+Yield | 1500
+1. Roll to 3 mm; cut 20 strips 6 × 35 cm; roll each into a tight spiral; place cut side up in buttered muffin trays.
+2. Prove at 26 °C 2 h; bake at 180 °C 20–22 min; roll the hot pastry in sugar.
+## FILLING
+Crème pâtissière | 400
+Pistachio paste | 60
+Raspberry jam | 200
+Pistachios | 30
+Yield | 690
+1. Mix the crème with the pistachio paste.
+2. Pipe 10 g jam and 20 g pistachio crème into each from the top; chopped pistachio.
+3. To serve: 1 piece (≈ 100 g) within 6 h.
+st Filled 0–4 °C 12 h. Unfilled baked airtight 24 h.
