@@ -547,18 +547,27 @@ def main():
         # search results show ~60 characters of a title and ~155 of a description: the facts go first, the long parts go when they do not fit
         title = R["title"].format(t=tt, N=N)
         if len(title) > 65: title = tt + " | Toquebook"
+        if len(title) > 65:  # still long: cut the name at a word, keep the brand
+            cut = tt[:52].rsplit(" ", 1)[0].rstrip(" ·,(") + "…"
+            title = cut + " | Toquebook"
         if title in SEEN_T: title = title.replace(" | Toquebook", " · " + fname + " | Toquebook")
         SEEN_T.add(title)
         g_ = f" × {pg:g} {pu or 'g'}" if pg else ""
         for a_, k_ in ((alg_names[:3], kcal), (alg_names[:2], kcal), (alg_names[:2], 0), ([], 0)):
             desc = R["desc"].format(t=t, N=N, g=g_, a=(": " + ", ".join(a_)) if a_ else "", k=(", " + str(k_) + R["kcal"]) if k_ else "")
             if len(desc) <= 158: break
+        if len(desc) > 158: desc = desc[:155].rsplit(" ", 1)[0].rstrip(" ,·:") + "…"
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": nlab(a, lang), "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{icons.get(folders[fi][0], 'pot')}.webp"}
         secs = total_secs([z for c in d.get("c", []) for z in c[3]])
         if secs >= 60: ld["totalTime"] = iso_dur(secs)
         ld["datePublished"] = PUBLISHED
-        if kcal: ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
+        nup = (d.get("nu") or {}).get("p")
+        if kcal:
+            ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
+            if nup and None not in nup:
+                ld["nutrition"].update(proteinContent=f"{nup[0]:g} g", fatContent=f"{nup[1]:g} g", carbohydrateContent=f"{nup[2]:g} g")
+            if pg and (pu or "g") == "g": ld["nutrition"]["servingSize"] = f"{pg:g} g"
         if course: ld["recipeCategory"] = course
         if cuisine: ld["recipeCuisine"] = cuisine
         kw = []
