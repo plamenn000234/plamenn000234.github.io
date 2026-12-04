@@ -1,0 +1,363 @@
+#! Method rewrite batch 13a · 04.12.2026 · Portuguese petiscos, kosher-style terrine, salumi, raw bar, shellfish, Spanish cold and hot tapas.
+
+@@ dcc7435f
+## GIZZARDS
+1. Trim the gizzards of any silver skin and grit; halve; rinse; keep at 0–4 °C.
+2. Sweat the chopped onion and garlic in the oil 10 min.
+3. Add the gizzards, bay and pepper paste; fry 5 min.
+4. Add the wine, tomato, chilli and water; braise covered 1 h 30 min at a gentle simmer until tender.
+5. Uncover; reduce to a thick sauce; core ≥ 75 °C (record).
+6. Hold hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with date and allergens (sulphites).
+7. To serve: 150 g in a small warm clay dish with bread beside.
+st 0–4 °C 72 h; −18 °C 2 months; reheat to ≥ 75 °C.
+
+@@ 9cc5d31f
+## TERRINE
+1. Chill the mincer parts; mince the fish with the grated onion twice.
+2. Beat in the eggs, matzo meal, sugar, salt and pepper over ice.
+3. Poach a test quenelle; adjust seasoning.
+4. Cook the carrots 10 min; slice; line the terrine with them.
+5. Fill with the fish mix; cover with oiled paper and foil.
+6. Bake in a water bath at 150 °C about 60 min to core ≥ 72 °C (record).
+7. Press lightly; cool below 10 °C within 90 min; chill 12 h.
+## CHRAIN
+1. Grate the cooked beetroot; mix with the horseradish, vinegar and sugar; rest 2 h at 0–4 °C.
+2. Label with date and allergens (gluten, egg, fish, sulphites).
+3. To serve: 150 g terrine slice on a chilled plate with 40 g chrain.
+st 0–4 °C 72 h.
+
+@@ f5fd1a39
+## CURE
+1. Remove the chain and silverskin; weigh and record.
+2. Mix the curing salt, dextrose, pepper, crushed garlic and thyme; rub in evenly.
+3. Vacuum-pack; cure 7 days at 2–4 °C (record), turning daily.
+## CASE & DRY
+1. Rinse; dry; tie two fillets head to tail in the casing for even thickness; weigh and record.
+2. Hang in the curing chamber at 12–15 °C, 75–85 % RH, gentle airflow; weigh weekly and log.
+3. Release at 35 % weight loss (3–4 weeks); check for case hardening and off smells.
+4. Vacuum-pack; label with batch, dates and weight loss; no declared allergens.
+5. To serve: 50 g sliced 1 mm on the slicer, laid flat on a chilled board with 5 ml olive oil; serve at 14–16 °C.
+st Whole piece vacuum-packed 0–4 °C 2 months after release; sliced 0–4 °C 72 h, interleaved.
+
+@@ 20d26d72
+## CURE
+1. Trim the silverskin, leaving a 5 mm fat cap; weigh and record.
+2. Mix the curing salt, dextrose, pepper, fennel, garlic and rosemary; rub in evenly.
+3. Vacuum-pack; cure 10 days at 2–4 °C (record), turning every 2 days.
+## CASE & DRY
+1. Rinse; dry overnight uncovered at 0–4 °C; case in soaked fibrous casing; net.
+2. Weigh and record; hang in the curing chamber at 12–15 °C, 75–85 % RH, gentle airflow.
+3. Weigh weekly and log; release at 35 % weight loss (6–8 weeks).
+4. Vacuum-pack; label with batch, dates and weight loss; no declared allergens.
+5. To serve: 50 g sliced 1 mm, folded on a board with grissini; serve at 14–16 °C.
+st Whole piece vacuum-packed 0–4 °C 2 months after release; sliced 0–4 °C 72 h, interleaved.
+
+@@ 64a97178
+## TARTARE
+1. Freeze the tuna at −20 °C 24 h for parasite control (supplier histamine certificate); thaw at 0–4 °C (record).
+2. Chop the shallot and chives fine.
+3. Dice the tuna 5 mm on a chilled board; keep over ice.
+4. Dress with shallot, chives, yuzu kosho, soy and sesame oil within 5 min of service.
+## CRACKERS
+1. Break the rice paper into 6 cm shards; fry at 190 °C 3 s until puffed; drain.
+2. Label with allergens (gluten, fish, soya, sesame).
+3. To serve: 85 g tartare in a ring, 5 g caviar on top and 10 g crackers per plate; serve at 2–5 °C.
+st Thawed tuna 0–2 °C 24 h. Dress to order only.
+
+@@ 77f7af77
+## YUZU SOY
+1. Whisk the yuzu, soy and olive oil; chill.
+## CRUDO
+1. Use hamachi frozen at −20 °C 24 h or certified sashimi grade; keep the loin at 0–2 °C (record).
+2. Slice the jalapeño and radish paper-thin on a mandoline; keep in iced water.
+3. Slice the fish 4 mm against the grain onto chilled plates (65 g per portion).
+4. Top with drained jalapeño and radish; spoon 12 ml yuzu soy; add coriander and salt flakes.
+5. Label with allergens (gluten, fish, soya).
+6. To serve: 90 g per plate (74 g crudo, 12 g yuzu soy); serve within 15 min of slicing.
+st Fish 0–2 °C; slice to order.
+
+@@ bbc2d9a0
+## BLINIS
+1. Warm the milk to 35 °C; mix with the flours and yeast; prove 1 h.
+2. Separate the eggs; beat the yolks and melted butter into the batter with the salt.
+3. Whisk the whites to soft peaks; fold in.
+4. Cook 30 blinis of 5 cm on a buttered griddle 1 min per side.
+## TOPPING
+1. Keep the roe on ice at 0–2 °C; chop the dill.
+2. Label with allergens (gluten, egg, fish, milk).
+3. To serve: 3 warm blinis (55 g) with 15 g sour cream, 20 g ikura and dill per plate.
+st Blinis 0–4 °C 48 h, warm before service. Opened ikura 0–2 °C 72 h.
+
+@@ 830289fa
+## RÖSTI
+1. Par-boil the whole potatoes 8 min; cool below 10 °C within 90 min; chill.
+2. Grate coarse; season.
+3. Fry 10 × 50 g rösti in rings in the clarified butter 4 min per side until deep golden and crisp.
+## TOPPING
+1. Keep the caviar tin on ice; use a mother-of-pearl spoon.
+2. Chop the chives; label with allergens (fish, milk).
+3. Fry the rösti close to service; keep warm uncovered at 70 °C max 30 min so they stay crisp.
+4. To serve: 1 warm rösti with 15 g crème fraîche, a 10 g caviar quenelle and chives per plate.
+st Unopened caviar −2 to 2 °C to the supplier's date; opened 48 h. Par-boiled potatoes 0–4 °C 48 h.
+
+@@ 764a4b6f
+## CITRUS DRESSING
+1. Reduce the orange juice by half; cool.
+2. Whisk with the lemon juice, oil and salt; chill.
+## CARPACCIO
+1. Use sashimi-grade scallops, previously frozen at −20 °C 24 h; keep at 0–2 °C (record).
+2. Firm 15 min in the freezer; slice 2 mm.
+3. Fan 50 g per chilled plate; dress with 12 ml dressing.
+4. Add radish julienne, chives, 5 g roe and salt flakes.
+5. Label with allergens (fish, molluscs).
+6. To serve: 80 g per plate (64 g carpaccio, 15 g dressing); serve at once.
+st Scallops 0–2 °C; slice to order.
+
+@@ 2b49b6f9
+## BRANDADE
+1. Salt the halibut 1 h at 0–4 °C; rinse; pat dry.
+2. Cold-smoke 2 h, or hot-smoke at 80 °C 20 min.
+3. Poach in the milk with the garlic at 80 °C 8 min to core ≥ 63 °C (record); flake.
+4. Boil and rice the potatoes.
+5. Beat the fish with the hot potato, warm oil and cream to a coarse emulsion; season.
+6. Hold warm ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## TOASTS & SHALLOTS
+1. Slice and toast the baguette; rub with garlic.
+2. Slice the shallots into rings; pickle in the vinegar 1 h.
+3. Label with allergens (gluten, fish, milk, sulphites).
+4. To serve: 90 g warm brandade with 25 g toasts and 10 g shallots per plate.
+st Brandade 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ e45026cc
+## CLAMS
+1. Purge the clams in 3 % salted water 2 h in the dark at 10–15 °C; rinse; discard any open that do not close when tapped.
+2. Soak the kombu in the sake 20 min.
+3. Heat a wide pan; add the clams, sliced garlic and the sake with kombu; cover.
+4. Steam 3–4 min, shaking, until all open; core ≥ 75 °C (record); discard any closed.
+5. Add the butter and soy; toss; scatter sliced spring onion.
+6. Label with allergens (gluten, soya, milk, molluscs).
+7. To serve: 300 g clams with juices per bowl, with a spoon and a shell bowl.
+st Live clams 2–4 °C under a damp cloth 48 h. Cook to order.
+
+@@ fa264e3b
+## CLAMS
+1. Purge the clams 2 h in salted water; discard any open that do not close.
+2. Steam with the wine 3 min until just open; remove the top shells; loosen the meat (60 clams).
+## TOPPING
+1. Dice the bacon 3 mm; cook until crisp.
+2. Sweat the diced pepper, shallot and garlic in the fat; cool.
+3. Mix with the soft butter, panko and parsley.
+4. Top each clam with 7 g; bake at 230 °C 5–6 min until golden; core ≥ 75 °C (record).
+5. Label with allergens (gluten, milk, molluscs, sulphites).
+6. To serve: 6 clams (100 g with topping) on rock salt with a lemon wedge per plate.
+st Live clams 2–4 °C 48 h. Topped raw clams 0–4 °C 12 h.
+
+@@ b2e01123
+## SCALLOPS
+1. Open the scallops; remove the frill and black stomach; rinse.
+2. Keep the meat and roe on the cleaned deep shell (30 scallops) at 0–2 °C.
+## CAFÉ DE PARIS BUTTER
+1. Chop the shallots, capers, anchovy and herbs fine.
+2. Beat into the soft butter with the mustard, ketchup, curry, brandy and lemon.
+3. Roll into a log in film; chill.
+4. Place a 10 g slice on each scallop; grill under a hot salamander or over coals 3–4 min until bubbling; core ≥ 63 °C (record).
+5. Label with allergens (fish, milk, mustard, molluscs).
+6. To serve: 3 scallops in shell with butter (130 g net) on rock salt per plate.
+st Live scallops 2–4 °C 48 h. Cleaned in shell 0–2 °C 24 h. Butter 0–4 °C 14 days or −18 °C 3 months.
+
+@@ 44e07c04
+## LANGOUSTINES
+1. Chill the langoustines on ice; dispatch; peel and devein the tails, keeping the tail fan (30 tails, about 700 g).
+2. Whisk the ice-cold sparkling water and yolk; add the flours with chopsticks, leaving lumps.
+3. Dust the tails in flour; dip; fry at 180 °C 1 min 30 s; core ≥ 63 °C (record); drain; salt.
+## YUZU MAYO
+1. Mix the mayonnaise with the yuzu juice.
+2. Label with allergens (gluten, crustaceans, egg, mustard).
+3. To serve: 3 tempura (90 g) dusted with shichimi and 20 g mayo per plate; serve at once.
+st Peeled raw tails 0–2 °C 24 h. Mayo 0–4 °C 5 days.
+
+@@ feddf9e3
+## OYSTERS
+1. Check the oysters are tightly closed; discard any open.
+2. Open 60 oysters; loosen the meat; keep in the deep shell on rock salt at 0–4 °C.
+## TOPPING
+1. Dice the bacon fine; cook until crisp.
+2. Mix with melted butter, Worcestershire and ketchup.
+3. Spoon 4 g on each oyster; grill under a hot salamander 2–3 min until bubbling and the edges curl; core ≥ 63 °C (record).
+4. Label with allergens (fish, milk, molluscs).
+5. To serve: 6 oysters (130 g net) on rock salt with chopped parsley per plate.
+st Live oysters 2–4 °C 5 days, cupped side down. Topping 0–4 °C 5 days.
+
+@@ 3adb85f5
+## PONZU
+1. Mix the soy, yuzu, mirin and vinegar; chill.
+## CRAB TEMPURA
+1. Thaw the crabs at 0–4 °C; pat dry.
+2. Dust in tempura flour.
+3. Mix the remaining flour with ice-cold sparkling water to a lumpy batter.
+4. Dip and fry at 175 °C 3 min until crisp; core ≥ 75 °C (record); drain; season.
+5. Grate the daikon; slice the spring onion.
+6. Label with allergens (gluten, crustaceans, soya, sesame).
+7. To serve: 150 g crab halved on a warm plate on paper, with daikon, spring onion, shichimi and 20 ml ponzu; serve within 2 min of frying.
+st Crabs −18 °C; thaw at 0–4 °C. Fry to order.
+
+@@ dabdb040
+## OLIVES
+1. Crack the green olives lightly; rinse both olives.
+2. Crush the garlic; zest the orange.
+3. Toss with the garlic, herbs, zest, chilli, vinegar and oil.
+4. Marinate 24 h at 0–4 °C; label with date and allergens (sulphites).
+5. Take out 30 min before service.
+6. Keep the olives under the marinade; use a clean spoon only.
+7. Discard olives returned from the table; never put them back into the tub.
+8. To serve: 60 g in a small earthenware dish with a little marinade and a dish for stones.
+st 0–4 °C 2 weeks, covered in marinade.
+
+@@ 669e99ec
+## AJO BLANCO
+1. Blanch the almonds 1 min; peel (or use blanched).
+2. Soak the bread in water; squeeze.
+3. Blend the almonds, bread, garlic and salt with half the ice water to a fine cream, 3 min.
+4. Stream in the oil; add the remaining water and vinegar.
+5. Strain through a fine sieve; chill 2 h at 0–4 °C.
+6. Peel and halve the grapes; label with allergens (gluten, nuts, sulphites).
+7. To serve: 200 g in a chilled bowl at 4 °C with halved grapes on top; stir before serving.
+st 0–4 °C 48 h.
+
+@@ a4ca1594
+## ESCALIVADA
+1. Rub the whole vegetables with oil.
+2. Roast at 220 °C (or in embers) 45–60 min until collapsed and charred.
+3. Cover 15 min; peel; seed the peppers.
+4. Tear into long strips.
+5. Dress with oil, sliced garlic, vinegar, salt and parsley.
+6. Cool below 10 °C within 90 min; label with date and allergens (sulphites).
+7. Keep the roasting juices; strain and add to the dressing for flavour.
+8. To serve: 150 g at room temperature on a plate with the dressing spooned over.
+st 0–4 °C 72 h.
+
+@@ 27f4d1fe
+## ESQUEIXADA
+1. Desalt the cod 36–48 h at 0–4 °C, changing the water every 8 h (record).
+2. Skin; shred raw into flakes; squeeze dry.
+3. Dice the tomatoes, peppers and onion 5 mm.
+4. Dress the cod and vegetables with the oil and vinegar; taste before salting.
+5. Top with olives; label with date and allergens (fish, sulphites).
+6. Taste a flake after soaking: it should be pleasantly salty, not harsh; soak 8 h more if needed.
+7. Drain the vegetables before dressing so the salad stays crisp.
+8. To serve: 150 g on a chilled plate; serve at 6–10 °C.
+st 0–4 °C 24 h.
+
+@@ e674b0c9
+## GILDA
+1. Drain the olives, anchovies and guindillas on paper.
+2. Thread on each cocktail stick: olive, folded anchovy, 2 guindillas, olive.
+3. Brush with oil; keep covered at 0–4 °C.
+4. Label with allergens (fish).
+5. Make in batches of 30 so the anchovies do not dry out; keep the made gildas covered.
+6. Allergen note: guindillas are pickled in vinegar; check the label for sulphites.
+7. To serve: 3 gildas (45 g) on a chilled tapas plate with 2 g olive oil drizzled; serve at 6–10 °C.
+st 0–4 °C 24 h, covered.
+
+@@ c027b905
+## EGGS
+1. Lower the eggs into boiling water; cook 10 min; cool in iced water 10 min.
+2. Peel; halve; remove the yolks.
+## FILLING
+1. Mash the yolks with the tuna; fold in 150 g mayonnaise, lemon juice and salt.
+2. Pipe into the whites.
+3. Blend the piquillos with the remaining mayonnaise; spoon a little over each egg.
+4. Label with date and allergens (egg, fish, mustard).
+5. To serve: 2 egg halves (95 g) on a chilled plate with 1 olive slice and 0.5 g paprika; serve at 4–8 °C; max 2 h on the buffet.
+st Filled eggs 0–4 °C 24 h, covered.
+
+@@ ff16614b
+## PIPIRRANA
+1. Boil the eggs 10 min; cool; peel; chop.
+2. Dice the tomatoes, peppers, cucumber and onion 5 mm.
+3. Pound the garlic with the salt and cumin; whisk with the vinegar and oil.
+4. Toss the vegetables with the dressing; chill 30 min.
+5. Top with the tuna and egg; label with allergens (egg, fish, sulphites).
+6. Check the tuna for bones and skin; flake into large pieces.
+7. To serve: 180 g in a chilled bowl with a hard-boiled egg quarter and 3 g olive oil; serve at 4–8 °C.
+st 0–4 °C 24 h; dress max 2 h before service.
+
+@@ 48778c8c
+## CLAMS
+1. Purge the clams in salted water 2 h; discard any open or cracked.
+2. Sweat the chopped onion and garlic in the oil 5 min; add the flour and paprika 1 min.
+3. Add the wine; reduce by half; add the stock.
+4. Add the clams; cover; cook 2–4 min until every shell opens; core ≥ 75 °C (record); discard any closed.
+5. Shake the pan to thicken the sauce; add chopped parsley and chilli.
+6. Label with allergens (gluten, fish, celery, sulphites, molluscs).
+7. To serve: 300 g in a warm cazuela with bread; cook to order.
+st Live clams 2–6 °C under a damp cloth 48 h. Cook to order.
+
+@@ 0864cb9b
+## BERENJENAS
+1. Cut the aubergines into 7 mm sticks; soak in salted water 30 min; drain.
+2. Dip in the milk; toss in flour; shake off the excess.
+3. Fry at 180 °C 3 min until crisp; drain on paper.
+4. Season lightly.
+5. Label with allergens (gluten, milk).
+6. Change the frying oil at TPM ≥ 24 %; fry in small batches so the oil stays at 180 °C.
+7. To serve: 120 g on a warm plate with 10 g cane molasses drizzled and 0.5 g flaky salt; fry to order and serve at once.
+st Fry to order.
+
+@@ 78ddd67c
+## MARINADE
+1. Cut the fish into 3 cm cubes.
+2. Crush the garlic with the paprika, cumin and oregano; mix with the vinegar, water and salt.
+3. Marinate the fish covered 12 h at 0–4 °C (record).
+## FRY
+1. Drain the fish well; dredge in the mixed flours; shake off the excess.
+2. Fry at 180 °C 2–3 min until golden; core ≥ 63 °C (record); drain.
+3. Label with allergens (gluten, fish, sulphites).
+4. To serve: 120 g on a warm plate on paper with a lemon wedge; fry to order and serve at once.
+st Marinated raw fish 0–2 °C 24 h max. Fry to order.
+
+@@ b151388f
+## MUSHROOMS
+1. Wipe the mushrooms; quarter.
+2. Sauté hot in the oil in batches until browned; season.
+3. Add the sliced garlic and chilli 1 min.
+4. Add the wine; reduce by half; core ≥ 75 °C (record).
+5. Finish with lemon juice and chopped parsley.
+6. Label with allergens (sulphites).
+7. Cook in batches of 3 portions so the pan stays hot and the mushrooms brown instead of stewing.
+8. Slice the garlic 1 mm and add it late so it turns golden, not bitter.
+9. To serve: 80 g in a hot cazuela with the juices; cook to order.
+st Cook to order; mise en place 0–4 °C 24 h.
+
+@@ 5d860ac7
+## SQUID
+1. Dry the squid well on a cloth.
+2. Toss in the mixed flours and salt; shake off the excess in a sieve.
+3. Fry at 180 °C 60–90 s until crisp and pale gold; core ≥ 63 °C (record); drain; salt.
+4. Mix the mayonnaise with the crushed garlic.
+5. Label with allergens (gluten, egg, mustard, molluscs).
+6. Change the frying oil at TPM ≥ 24 %; keep raw squid apart from ready-to-eat food.
+7. To serve: 120 g on a warm plate on paper with a lemon wedge and 15 g alioli; serve within 5 min.
+st Cleaned raw squid 0–2 °C 24 h. Fry to order.
+
+@@ f54cd477
+## CHORIZO
+1. Prick the chorizo; place in a pan with the cider and bay.
+2. Simmer uncovered 25–30 min until the cider reduces to a glaze; core ≥ 75 °C (record).
+3. Slice 1.5 cm on the bias.
+4. Hold hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Allergens: none declared; check the chorizo label.
+6. Use semi-cured cooking chorizo, not dry-cured; it must be cooked through before serving.
+7. To serve: 90 g chorizo with the cider sauce in a warm clay cazuela with 20 g bread.
+st 0–4 °C 4 days.
+
+@@ de4e133e
+## ESPINACAS
+1. Wilt the spinach; squeeze dry; chop.
+2. Fry the garlic and bread in the oil until golden.
+3. Pound with the cumin, paprika and vinegar to a picada.
+4. Warm the chickpeas with the water; add the spinach and picada; simmer 10 min; core ≥ 75 °C (record); season.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Label with allergens (gluten, sulphites).
+7. To serve: 150 g in a hot cazuela with a drizzle of olive oil and 2 slices of fried bread.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
