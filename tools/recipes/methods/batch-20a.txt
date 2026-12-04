@@ -1,0 +1,323 @@
+#! Method rewrite batch 20a · 04.12.2026 · Sides: German dumplings and vegetables, Greek potatoes, pilaf and ladera, grilled corn, Bangladeshi bhorta, Indian rice, buffet fried rice, Italian risotti and contorni.
+
+@@ bb2ededf
+## KNÖDEL
+1. Dice the rolls 1 cm; pour over the warm milk beaten with the eggs.
+2. Sweat the chopped onion in 30 g butter 5 min; add with the chopped parsley, nutmeg and salt; mix lightly; rest 20 min.
+3. Roll into 2 logs (6 cm) in buttered cling film, then a cloth; tie the ends.
+4. Simmer 40 min, core ≥ 75 °C (record); rest 5 min; unwrap.
+5. For later service cool below 10 °C within 90 min.
+6. Slice 2 cm; brown the slices in the remaining butter to order.
+7. To serve: 3 slices (130 g) on a warm plate with 5 g brown butter, beside roast or goulash.
+st Cooked logs 0–4 °C 72 h; slice and fry to order to core ≥ 75 °C.
+
+@@ 148d0c36
+## BEANS
+1. Top the beans; blanch 4 min in salted water; refresh in iced water; drain; dry.
+2. Bundle 8–10 beans; wrap each bundle in a bacon rasher, seam down.
+3. Roast at 200 °C 10–12 min until the bacon is crisp, core ≥ 75 °C (record).
+4. Melt the butter with the savory and pepper; brush over the bundles.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 3 bundles (120 g) on a warm plate beside roast meat; hold at ≥ 63 °C max 1 h.
+st Wrapped bundles raw 0–4 °C 48 h.
+
+@@ 1012249c
+## TURNIPS
+1. Peel the turnips; keep them whole.
+2. Caramelise the sugar in the butter to light amber; roll the turnips in it 3 min.
+3. Add the stock and salt; dust with the flour; stir.
+4. Braise covered 15 min until glossy and tender, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion in a warm dish beside roast goose or pork.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ a9b56265
+## POTATOES
+1. Peel the potatoes; cut long wedges.
+2. Toss with the oil, lemon juice, crushed garlic, oregano, salt and pepper.
+3. Spread in one layer in a tray; add the water.
+4. Roast at 200 °C 1 h 10 min, turning twice, until the liquid is absorbed and the edges brown, core ≥ 75 °C (record).
+## SERVICE
+1. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. To serve: 200 g per portion in a warm dish or beside roast meat or fish, a pinch of oregano on top.
+st 0–4 °C 48 h; reheat at 200 °C to core ≥ 75 °C.
+
+@@ eb54abe7
+## PILAFI · 10 PORTIONS
+1. Rinse the rice until the water runs clear; drain.
+2. Sweat the chopped onion in the oil and half the butter 4 min; add the rice; toast 2 min.
+3. Add the boiling stock and salt; cover; cook on the lowest heat 15 min.
+4. Rest off the heat 10 min under a cloth; fluff with the remaining butter and lemon, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 180 g per portion in a warm dish or beside the main.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ a694e672
+## PRASSORIZO
+1. Slice the leeks 2 cm; wash well; dice the onion and carrot.
+2. Sweat the onion and carrot in the oil 5 min; add the leeks; cook 10 min.
+3. Add the tomato paste, rice, hot water and salt; cover; simmer 18 min until the rice is soft and still a little loose, core ≥ 75 °C (record).
+4. Off the heat stir in the lemon juice, chopped dill and pepper; rest 10 min.
+## SERVICE
+1. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. To serve: 250 g per portion in a warm deep plate, warm or at room temperature, a little dill on top.
+st 0–4 °C 24 h.
+
+@@ 749e32d0
+## TSIGARELI
+1. Wash the greens and fennel; chop roughly, keeping the fronds; blanch the chard stems 2 min.
+2. Sweat the chopped onion and garlic in the oil 6 min; add the tomato paste and chilli; cook 2 min.
+3. Add the greens in batches; cover; stew 15 min until soft and the oil separates, core ≥ 75 °C (record); season.
+## SERVICE
+1. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. To serve: 200 g per portion in a warm deep plate with 40 g bread alongside.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ e579795b
+## CORN
+1. Boil the cobs in salted water 5 min; drain.
+2. Chop the chipotle; beat the soft butter with the chipotle, lime zest and juice; keep at 0–4 °C.
+3. Grill the cobs on high heat 6–8 min, turning, until charred in spots, core ≥ 75 °C (record).
+4. Brush with 12 g butter; roll in the crumbled feta; scatter coriander.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 1 cob (200 g) per portion on a warm plate with a lime wedge; serve at once.
+st Butter 0–4 °C 14 days. Blanched cobs 0–4 °C 48 h; grill to order.
+
+@@ 6454dc2d
+## ALOO BHORTA
+1. Boil the potatoes in their skins until soft; peel; mash.
+2. Fry the dried chillies in a dry pan 1 min; crumble.
+3. Mash in the raw mustard oil, finely sliced onion, chopped green chilli, crumbled chilli, chopped coriander and salt.
+## BEGUN BHORTA
+1. Char the aubergines over a flame 15 min, turning, until collapsed; cool; peel.
+2. Mash with the mustard oil, crushed garlic, lime juice and salt.
+3. Cool both bhortas below 10 °C within 90 min if not served at once.
+4. To serve: 75 g of each bhorta shaped as balls on the plate with rice and dal.
+st 0–4 °C 48 h.
+
+@@ fc079277
+## JEERA RICE · 1500 G
+1. Rinse the rice until the water runs clear; soak 30 min; drain.
+2. Crackle the cumin, bay and cardamom in the ghee 30 s; add the rice; toss 1 min.
+3. Add the boiling salted water; cover; cook on low heat 12 min.
+4. Rest off the heat 10 min; fluff, core ≥ 75 °C (record); fold in chopped coriander.
+5. Hold at ≥ 65 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 150 g per portion in a warm bowl as a side to dal or curry.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ f2e5a0ce
+## PULAO · 1800 G
+1. Rinse the rice until clear; soak 30 min; drain.
+2. Bloom the whole spices in the ghee 30 s; fry the sliced onion until golden.
+3. Add the ginger-garlic paste and diced vegetables; cook 3 min.
+4. Add the rice, boiling water and salt; cover tightly; cook on low heat 12 min.
+5. Rest 10 min; fluff with torn mint, core ≥ 75 °C (record); hold at ≥ 65 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 180 g pulao in a warm bowl with 80 g cucumber raita.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ a05fe2a5
+## RICE · DAY BEFORE
+1. Rinse the rice; cook in the water 15 min covered; rest 10 min.
+2. Spread thin on trays; cool below 10 °C within 90 min; cover; use the next day.
+## WOK · 50 GUESTS
+1. Dice the chicken, prawns and carrot 1 cm; poach the chicken to core ≥ 75 °C (record); blanch the carrot and peas.
+2. Wok in 3 batches: scramble the eggs half set; add the rice; break up; toss 2 min very hot.
+3. Add the prawns, chicken and vegetables; toss until the prawns are opaque and all is hot, core ≥ 75 °C (record).
+4. Season with soy, salt and white pepper; add sliced spring onion.
+5. To serve: 120 g per guest from a GN chafing dish; hold at ≥ 63 °C max 2 h; discard leftovers.
+st Cooked rice 0–4 °C 24 h. Fried rice: no re-chilling (Bacillus cereus).
+
+@@ 50c2d9df
+## RISOTTO · 10 PORTIONS
+1. Heat the stock to a bare simmer; chop the shallots finely.
+2. Sweat the shallots in 20 g butter; add the rice; toast 2 min.
+3. Add the wine; reduce dry.
+4. Add the hot stock a ladle at a time, stirring, 16–17 min until all'onda, core ≥ 75 °C (record).
+5. Off the heat beat in the cold diced butter and finely grated cheese (mantecatura); season; rest 1 min.
+6. To serve: 270 g per portion spread flat on a warm plate, 5 g aged balsamic in drops on top; serve at once.
+st Cook to order.
+
+@@ 7657f7c2
+## RISOTTO · 10 PORTIONS
+1. Cut the speck into 5 mm strips; crisp half in a dry pan for garnish.
+2. Heat the stock to a bare simmer.
+3. Sweat the chopped onion and remaining speck in 30 g butter; add the rice; toast 2 min; add the wine; reduce.
+4. Add the stock a ladle at a time, stirring, 16 min, core ≥ 75 °C (record).
+5. Off the heat stir in the diced rindless Taleggio, cold butter and Parmesan until melted.
+6. To serve: 300 g per portion flattened on a warm plate, crisp speck, pepper and thyme on top; serve at once.
+st Cook to order.
+
+@@ 429f477a
+## ASPARAGUS · 10 PORTIONS
+1. Snap off the woody ends; peel the lower third (1600 → ≈ 1200 g).
+2. Blanch 2–3 min in salted water, tips out of the water; refresh in iced water; drain.
+3. Arrange in a buttered gratin dish; season; cover with the grated cheese.
+4. Brown the butter; spoon over.
+5. Gratinate at 220 °C 5–6 min until golden, core ≥ 75 °C (record).
+6. To serve: 130 g per portion on a warm plate with the brown butter spooned over (add a fried egg for a main).
+st Blanched asparagus 0–4 °C 48 h. Gratinate to order.
+
+@@ 31d6a2e6
+## BROCCOLI · 10 PORTIONS
+1. Cut the florets 4 cm; peel and slice the stalks.
+2. Blanch in salted water 2 min; drain (do not chill).
+3. Warm the sliced garlic and chilli in the oil 1 min.
+4. Add the broccoli; toss 5 min over high heat, crushing lightly with a spoon, core ≥ 75 °C (record); season.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 160 g per portion in a warm dish with a thread of raw olive oil.
+st Blanched broccoli 0–4 °C 48 h. Finish to order.
+
+@@ 2b814c49
+## CAVOLO NERO · 10 PORTIONS
+1. Strip the leaves from the ribs; cut 3 cm.
+2. Blanch 3 min in salted water; drain; squeeze lightly.
+3. Warm the sliced garlic and chilli in the oil until pale gold.
+4. Add the kale; toss 3–4 min, core ≥ 75 °C (record); salt; add the lemon juice.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 100 g per portion in a warm dish with a thread of raw olive oil.
+st Blanched kale 0–4 °C 48 h.
+
+@@ bfc4f7c2
+## CIAMBOTTA
+1. Cut all the vegetables into 2.5 cm pieces; chop the tomatoes.
+2. Fry the potatoes in half the oil 8 min; set aside; fry the aubergine and pepper 8 min.
+3. Sweat the onion and garlic in the remaining oil; add the tomato; cook 5 min.
+4. Add all the vegetables and the courgette; cover; stew 20 min until tender, core ≥ 75 °C (record); add salt, chilli and basil.
+## SERVICE
+1. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. To serve: 250 g per portion in a warm dish, warm or at room temperature, basil on top.
+st 0–4 °C 72 h.
+
+@@ 5bc302c0
+## STEW
+1. Cut all the vegetables into 2 cm pieces.
+2. Sweat the onion and garlic in the oil 5 min; add the potatoes and peppers; cook 10 min.
+3. Add the aubergine and courgettes; cook 10 min.
+4. Add the halved tomatoes, salt and pepper; cover; simmer 20 min until soft but whole, core ≥ 75 °C (record); finish with basil.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 200 g per portion in a warm dish, warm or at room temperature, with a thread of olive oil.
+st 0–4 °C 72 h.
+
+@@ dc11c29b
+## CIPOLLINE · 10 PORTIONS
+1. Blanch the onions 1 min to peel easily; trim the root, keeping it intact.
+2. Brown in the butter 5 min; add the sugar; caramelise lightly.
+3. Add the vinegars, water, bay and salt; cover; cook 20–25 min until tender.
+4. Uncover; reduce to a shiny glaze, core ≥ 75 °C (record).
+5. Cool below 10 °C within 90 min if not served warm; label with allergens (milk, sulphites).
+6. To serve: 160 g per portion at room temperature on an antipasto board or beside roasts.
+st 0–4 °C 7 days.
+
+@@ 4fc4c882
+## BEANS · 10 PORTIONS
+1. Top and tail the beans; blanch 3 min; drain.
+2. Sweat the chopped onion and garlic in the oil 6 min; add the crushed tomatoes; cook 10 min.
+3. Add the beans; cover; cook 15–20 min until fully tender and the sauce clings, core ≥ 75 °C (record).
+4. Season; add torn basil.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 180 g per portion in a warm dish with olive oil and basil on top.
+st 0–4 °C 72 h.
+
+@@ ad2e3652
+## FRIGGITELLI
+1. Wash and dry the peppers; leave whole with stalks.
+2. Fry in the oil over a high flame 6–8 min until blistered and soft.
+3. Add the sliced garlic and halved tomatoes; cook 3 min, core ≥ 75 °C (record); salt; add torn basil.
+## SERVICE
+1. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. To serve: 150 g per portion in a warm dish, warm or at room temperature, with a thread of olive oil.
+st 0–4 °C 48 h.
+
+@@ 3d0662a4
+## MUSHROOMS · 10 PORTIONS
+1. Clean the mushrooms with a brush; slice 5 mm; slice the porcini.
+2. Sauté in very hot oil in small batches 4–5 min until the water evaporates and they colour.
+3. Add the chopped garlic 1 min; add the wine; reduce dry.
+4. Add the butter and chopped parsley; season with salt and pepper; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion as a side or on polenta.
+st 0–4 °C 48 h.
+
+@@ 9c5f881e
+## GRILLED AUBERGINE
+1. Slice the aubergine lengthways 1 cm thick; brush with the olive oil; season with the salt.
+2. Grill on a hot chargrill 3–4 min per side until marked and soft through.
+3. Cool below 10 °C within 90 min if not served the same hour.
+## TOPPING
+1. Toast the walnuts at 160 °C 8 min; cool; crush roughly.
+2. Keep the ricotta at 0–4 °C until plating.
+## SERVICE
+1. Label with allergens (milk, nuts).
+2. To serve: 160 g aubergine, 65 g ricotta, 10 g honey and 17 g walnuts per portion, at room temperature.
+st Grilled aubergine 0–4 °C 72 h. Opened ricotta 0–4 °C 48 h. Walnuts airtight 2 weeks.
+
+@@ 20ef7116
+## PEPERONATA · 10 PORTIONS
+1. Seed the peppers; cut 2 cm strips; slice the onion; crush the garlic.
+2. Sweat the onion and garlic in the oil 8 min; add the peppers and salt; cook covered 15 min.
+3. Add the crushed tomatoes; uncover; cook 20–25 min until soft and saucy, core ≥ 75 °C (record).
+4. Finish with the vinegar, sugar and torn basil; season.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 180 g per portion, warm or at room temperature.
+st 0–4 °C 4 days.
+
+@@ bd7ab4b8
+## PEAS · 10 PORTIONS
+1. Cut the prosciutto in thin strips; slice the spring onion.
+2. Sweat the spring onion in the oil and butter 5 min; add half the prosciutto 1 min.
+3. Add the peas and stock; cover; cook 6–8 min (keep green), core ≥ 75 °C (record).
+4. Uncover; reduce 2 min; season with salt and pepper.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 180 g per portion in a warm dish, the remaining prosciutto and shredded mint on top.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 6bc50b28
+## POLENTA
+1. Bring the water and salt to the boil.
+2. Rain in the polenta, whisking constantly.
+3. Cook 4–6 min over medium heat, stirring, until smooth, core ≥ 75 °C (record).
+4. Off the heat stir in the butter and grated cheese.
+5. Rest 2–3 min; hold covered at ≥ 63 °C max 1 h.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+8. To serve: 150 g spooned onto a warm plate as a base for stews, mushrooms or ragù.
+st Best to order. Cooked polenta 0–4 °C 72 h; loosen with water and reheat to core ≥ 75 °C.
+
+@@ 1343531a
+## PURÈ · 10 PORTIONS
+1. Steam or boil the potatoes in their skins 30–35 min; peel hot; pass through a ricer (never blend).
+2. Heat the milk.
+3. Over low heat beat in the diced butter, then the hot milk in stages, with a spatula.
+4. Finish with the grated cheese, nutmeg and salt; core ≥ 75 °C (record).
+5. Hold covered at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 180 g per portion in a warm dish or beside the main.
+st 0–4 °C 48 h; reheat with a little milk to core ≥ 75 °C.
+
+@@ 2826077f
+## RADICCHIO
+1. Trim the root ends, keeping the leaves joined; cut halves or quarters lengthways; rinse; dry well.
+2. Brush with 100 g of the oil; season with the salt.
+3. Grill on a hot ridged grill (≈ 220 °C) 2–3 min per side until wilted and caramelised at the edges.
+4. Cool below 10 °C within 90 min if not served at once.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 140 g per portion, warm, finished with 7 g olive oil, 10 g balsamic and black pepper.
+st Raw, trimmed 0–4 °C 48 h. Grilled 0–4 °C 48 h. Do not freeze.
+
+@@ ae943a3b
+## SPINACH · 10 PORTIONS
+1. Wash the spinach in 3 changes of water.
+2. Blanch in salted boiling water 30 s; chill in iced water; squeeze well.
+3. Warm the sliced garlic and chilli in the oil 1 min until pale gold.
+4. Add the spinach; toss 3–4 min over high heat, core ≥ 75 °C (record); season.
+5. Taste and correct the seasoning in 1 g steps before service.
+6. Use clean, sanitised utensils and boards; keep raw and ready-to-eat items apart.
+7. To serve: 140 g per portion in a warm dish with a lemon wedge.
+st Blanched spinach 0–4 °C 48 h. Sauté to order.
+

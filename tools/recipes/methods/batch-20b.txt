@@ -1,0 +1,325 @@
+#! Method rewrite batch 20b · 04.12.2026 · Sides: Italian grilled and sweet-sour vegetables, kids fried rice and gnocchi, Latin American okra, rice and beans, seasonal bistro sides, Nordic potato and root casseroles, Filipino and Hunan vegetables, Japanese and Korean banchan.
+
+@@ 33c10b39
+## GRILLED VEGETABLES · 10 PORTIONS
+1. Slice the aubergine and courgette 7 mm lengthways; cut the onion into rings; quarter the peppers.
+2. Brush lightly with 40 g oil; char-grill on a very hot grill until marked on both sides; grill the peppers skin side until blistered, then peel.
+3. Crush the garlic; chop the parsley.
+4. Dress the warm vegetables with the remaining oil, garlic, parsley, oregano, balsamic, salt and pepper; rest 30 min.
+5. Cool below 10 °C within 90 min if not served the same hour.
+6. To serve: 150 g per portion at room temperature on a platter or beside the main.
+st 0–4 °C 72 h.
+
+@@ ef783eaa
+## PUMPKIN · 10 PORTIONS
+1. Slice the pumpkin 1 cm; toss in 100 g oil and the salt.
+2. Roast at 200 °C 20–25 min until golden and tender.
+3. Warm the remaining oil with the sliced garlic and chilli 1 min; add the vinegar and sugar; boil 1 min.
+4. Pour over the pumpkin; add torn mint; marinate at least 2 h, cooled below 10 °C within 90 min.
+5. Label with date and allergens (sulphites).
+6. To serve: 150 g per portion at room temperature on an antipasto board, mint leaves on top.
+st 0–4 °C 5 days (better on day 2).
+
+@@ a66b6dfa
+## GRILLED COURGETTES
+1. Slice the courgettes lengthways 6–8 mm; brush with a third of the oil.
+2. Grill on a very hot chargrill 2–3 min per side until well marked.
+3. Season with the salt and pepper; dress with the remaining oil, lemon juice and torn mint.
+4. Cool below 10 °C within 90 min if not served the same hour.
+## SERVICE
+1. Take out of the fridge 20 min before service.
+2. Taste and correct the seasoning in 1 g steps before service.
+3. To serve: 155 g per portion at room temperature, max 2 h out of refrigeration.
+st 0–4 °C 48 h. Do not freeze.
+
+@@ 3a43d44a
+## RICE
+1. Rinse the rice; cook in the water 15 min covered; rest 10 min.
+2. Spread thin on trays; cool below 10 °C within 90 min; chill overnight uncovered.
+## WOK
+1. Dice the chicken 1 cm; fry in half the oil to core ≥ 75 °C (record); remove.
+2. Scramble the eggs until set; remove.
+3. Fry the diced carrot 2 min; add the rice; toss hot 3 min.
+4. Add the peas, corn, chicken, egg and soy; heat through, core ≥ 75 °C (record); finish with the sesame oil.
+5. To serve: 250 g per child in a warm bowl, no chilli; check it has cooled to about 55 °C before serving.
+st Cooked rice and chicken 0–4 °C 24 h. Fried rice: cook to order, do not re-chill.
+
+@@ 5a1bc5b3
+## SAUCE
+1. Grate the onion and carrot; sweat in the oil 8 min.
+2. Add the passata, sugar and salt; simmer 20 min; blend smooth, core ≥ 75 °C (record).
+3. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## GNOCCHI
+1. Cook the gnocchi in salted water until they float, plus 30 s; drain.
+2. Toss in 100 g sauce per portion; top with torn mozzarella; flash under the salamander until melted, core ≥ 75 °C.
+3. To serve: 230 g per child in a warm bowl with 1 basil leaf; check it has cooled to about 55 °C before serving.
+st Sauce 0–4 °C 72 h. Gnocchi: cook to order.
+
+@@ 4c5cfcc1
+## CARURU
+1. Dice the okra 5 mm.
+2. Soak the dried shrimp 10 min; drain; grind with the cashews, peanuts, onion, ginger and garlic to a coarse paste.
+3. Fry the paste in the dendê 6 min, stirring.
+4. Add the okra and stock; cook 20 min, stirring, until thick and glossy, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 200 g per portion in a warm bowl, chopped coriander on top, with acarajé, vatapá or rice.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ c1135ff7
+## RICE AND PEAS
+1. Soak the beans overnight at 0–4 °C; drain.
+2. Boil hard in the water 10 min, then simmer 1 h until tender; keep 900 g cooking liquid.
+3. Add the coconut milk, sliced spring onion, crushed garlic, thyme, allspice, salt and the whole unbroken chilli; bring to the boil.
+4. Add the washed rice; cover tightly; cook on low heat 25 min, core ≥ 75 °C (record).
+5. Remove the chilli and thyme; fluff; hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 220 g per portion in a warm dish or beside jerk or curry.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ 579d7367
+## RICE
+1. Soak the beans overnight; simmer in the water 1 h until tender; keep 1 kg liquid.
+2. Dice the bacon; fry in the oil; add the chopped onion, pepper and garlic; cook 8 min.
+3. Add the cumin, oregano and bay, then the rinsed rice, beans, bean liquid and salt.
+4. Cover; cook on low heat 25 min, core ≥ 75 °C (record); finish with the vinegar.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 230 g per portion in a warm dish or beside the main.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ 0d662c94
+## SIDE
+1. Char the poblanos over a flame; sweat in a covered bowl 10 min; peel, seed and dice.
+2. Dice the courgettes and tomatoes 1.5 cm; chop the onion and garlic.
+3. Sweat the onion and garlic in the oil 3 min; add the courgette; cook 4 min.
+4. Add the corn, tomato and poblano; cook 5 min until tender-crisp, core ≥ 75 °C (record); season.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 200 g per portion in a warm dish with 15 g crumbled queso fresco on top.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 933c32f4
+## RICE
+1. Rinse the rice until clear; dry on a cloth 30 min.
+2. Chop the onion and garlic.
+## GREEN PURÉE
+1. Roast, peel and seed the poblanos.
+2. Blend with the spinach, coriander, stock and salt until smooth.
+## FINISH
+1. Fry the rice in the oil 6 min until opaque and lightly golden; add the onion and garlic 2 min.
+2. Add the green stock and peas; boil; cover; cook on the lowest heat 18 min; rest 10 min; fluff, core ≥ 75 °C (record).
+3. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+4. To serve: 150 g per portion in a warm dish or beside the main.
+st 0–4 °C 24 h; reheat once to core ≥ 75 °C.
+
+@@ f345db16
+## ARTICHOKES
+1. Scrub the artichokes (do not peel); halve lengthways; toss with the oil, thyme and salt.
+2. Roast cut side down at 210 °C 30 min until caramelised and soft, core ≥ 75 °C (record).
+3. Squeeze over the lemon juice.
+## PESTO & GARNISH
+1. Toast the hazelnuts at 170 °C 8 min; rub off the skins.
+2. Blend coarsely with the parsley, garlic and oil; season; keep at 0–4 °C.
+3. Fry the sage leaves at 160 °C 20 s; drain on paper.
+4. To serve: 150 g artichokes, 25 g pesto, 20 g ricotta and 3 crisp sage leaves per portion on a warm plate.
+st Roast artichokes 0–4 °C 48 h; reheat at 200 °C 8 min. Pesto 0–4 °C 72 h.
+
+@@ f723bfc6
+## GRATIN
+1. Peel the kohlrabi deeply; slice 3 mm.
+2. Simmer the cream, milk, crushed garlic, thyme, nutmeg and salt; add the kohlrabi; cook 8 min.
+3. Layer in a buttered dish; pour over the cream.
+4. Top with the grated Comté; bake at 170 °C 40 min until tender and golden, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 180 g per portion from the dish beside the main.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 92f12b29
+## CABBAGE
+1. Quarter and core the cabbage; shred 3 mm; slice the onion; grate the apple.
+2. Sweat the onion in the butter 5 min.
+3. Add the cabbage, apple, sugar, vinegar, port, crushed juniper, cinnamon and salt.
+4. Cover; braise at 150 °C 1 h 30 min, stirring twice, until tender and glossy, core ≥ 75 °C (record).
+5. Remove the cinnamon; cool below 10 °C within 90 min if not served the same day.
+6. To serve: 150 g per portion beside game, duck, pork or Christmas roasts.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ 77d93dcb
+## SALSIFY
+1. Wear gloves (the sap stains); mix cold water with the lemon juice and flour.
+2. Peel the roots; drop at once into the acidulated water.
+3. Cut into 8 cm batons; simmer in salted lemon water 10 min until just tender; drain.
+4. Roast in the butter at 200 °C 15 min, turning, until golden, core ≥ 75 °C (record).
+5. Toast and crush the hazelnuts; add with chopped parsley.
+6. To serve: 150 g per portion as a starter or beside fish or game.
+st Blanched salsify 0–4 °C 72 h in its liquor.
+
+@@ de9ea9ee
+## POTATOES
+1. Peel the potatoes; set each in a large spoon and cut thin slices ¾ through.
+2. Rinse; dry; brush with half the melted butter.
+3. Roast at 220 °C 30 min.
+4. Brush with the remaining butter; sprinkle with the crumbs and grated cheese; roast 20 min more until crisp, core ≥ 75 °C (record).
+5. Taste and correct the seasoning in 1 g steps before service.
+6. To serve: 2 potatoes (200 g), fanned and crisp, on a warm plate beside roast meat, flaky salt on top; hold at ≥ 63 °C max 1 h.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 7388bd50
+## GRATIN
+1. Cut the potatoes into 5 mm batons; slice the onion; sweat it in half the butter 8 min.
+2. Layer potatoes, onion and sprat fillets in a buttered GN 1/2; finish with potatoes.
+3. Pour over the cream, milk and sprat brine; scatter the crumbs and remaining butter.
+4. Bake at 200 °C 50–60 min until golden and tender, core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 200 g per portion from the dish or on a warm plate.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 73511464
+## CASSEROLE
+1. Peel the swede; cut 3 cm; boil 25 min until very soft; drain; mash.
+2. Soak the crumbs in the cream 10 min.
+3. Mix the warm mash with the soaked crumbs, eggs, syrup, nutmeg, ginger and salt.
+4. Spread in a buttered dish; mark a pattern with a fork; dot with butter.
+5. Bake at 175 °C 1 h until browned, core ≥ 75 °C (record).
+6. Cool below 10 °C within 90 min if made ahead.
+7. To serve: 150 g per portion on a warm plate beside Christmas ham.
+st 0–4 °C 72 h; −18 °C 2 months; reheat to core ≥ 75 °C.
+
+@@ 353c6011
+## CASSEROLE
+1. Cook the rice in the water 5 min; add the milk; simmer 20 min to a porridge; cool below 10 °C within 90 min.
+2. Grate the carrots finely.
+3. Mix the porridge with the carrot, eggs, sugar and salt.
+4. Spread in a buttered dish; top with the crumbs and butter flakes.
+5. Bake at 175 °C 1 h until golden, core ≥ 75 °C (record).
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion on a warm plate beside Christmas ham.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ b13b8a2e
+## MASH
+1. Peel and dice the swede and carrot 3 cm; boil 20 min.
+2. Add the peeled, diced potato; cook 20 min more until all is soft.
+3. Drain; mash coarsely with the butter and warm milk.
+4. Season with salt, allspice and white pepper; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 180 g per portion on a warm plate beside fläsklägg or sausage.
+st 0–4 °C 72 h; reheat to core ≥ 75 °C.
+
+@@ 18577146
+## STEW
+1. Cut the pork into 1 cm cubes; render until crisp, core ≥ 75 °C (record).
+2. Add the garlic, onion and chopped tomato; cook down 5 min; add the shrimp paste 2 min.
+3. Add the water and squash; cook 8 min.
+4. Add the aubergine, beans, bitter melon and okra; cover; cook 6 min without stirring, core ≥ 75 °C.
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+6. To serve: 300 g per portion in a warm bowl with rice alongside.
+st 0–4 °C 48 h; reheat to core ≥ 75 °C.
+
+@@ 5f58b643
+## POTATOES
+1. Peel the potatoes; cut into 2 mm matchsticks on a mandoline.
+2. Soak in cold water 20 min, changing it twice (removes starch so they stay crisp); drain and dry well.
+3. Heat the wok on full; fry the peppercorns and chillies in the oil 20 s; add the sliced garlic.
+4. Add the potato; toss 2–3 min until translucent but crunchy, core ≥ 75 °C; add the vinegar and salt; toss 30 s.
+5. To serve: 180 g per portion on a warm plate, sliced spring onion on top; serve at once.
+st Cut potato in water 0–4 °C 24 h. Cook to order.
+
+@@ 7adacdeb
+## PEPPERS
+1. Wash and dry the peppers; flatten lightly with a cleaver.
+2. Dry-fry in a wok over medium heat, pressing, 6–8 min until blistered and striped dark.
+3. Push aside; fry the sliced garlic in the oil 30 s.
+4. Add the vinegar, soy, sugar and salt; toss until glazed.
+5. Cool below 10 °C within 90 min if not served the same hour.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 150 g per portion, warm or at room temperature.
+st 0–4 °C 48 h.
+
+@@ cfee177e
+## NIMONO
+1. Soak the hijiki 30 min; rinse well; drain.
+2. Pour boiling water over the aburaage to remove oil; slice thin.
+3. Stir-fry the hijiki and julienned carrot in the sesame oil 2 min.
+4. Add the aburaage, soybeans, dashi, sugar and mirin; simmer 5 min.
+5. Add the soy; simmer 8 min until nearly dry, core ≥ 75 °C (record); cool below 10 °C within 90 min.
+6. To serve: 70 g per portion in a small bowl as part of a teishoku, at room temperature.
+st 0–4 °C 5 days.
+
+@@ f64c3b00
+## BEANS
+1. Top the beans; blanch in salted water 2–3 min; shock in iced water.
+2. Cut 4 cm; dry well; keep at 0–4 °C.
+## GOMA-AE
+1. Toast the sesame in a dry pan until it pops and smells nutty; cool slightly.
+2. Grind in a suribachi until oily but still textured.
+3. Mix in the sugar, soy and dashi; keep at 0–4 °C.
+4. Taste and correct the seasoning in 1 g steps before service.
+5. To serve: 70 g beans per portion dressed with the sesame just before service, in a small bowl.
+st Beans 0–4 °C 48 h; dressing 0–4 °C 5 days.
+
+@@ 093adc18
+## GREENS
+1. Wash the komatsuna well.
+2. Blanch the stems 40 s, then the leaves 20 s, in salted water; shock in iced water; squeeze firmly.
+## HITASHI-JI
+1. Mix the dashi, soy and mirin; chill to 0–4 °C.
+2. Cut the greens 4 cm; steep in the liquid 30 min at 0–4 °C.
+## GARNISH
+1. Toast the sesame lightly.
+2. Squeeze the greens lightly; stand in small mounds.
+3. Taste and correct the seasoning in 1 g steps before service.
+4. To serve: 70 g per portion in a small chilled bowl with katsuobushi and sesame on top, at ≤ 8 °C.
+st 0–4 °C 24 h.
+
+@@ 163a9aed
+## TOFU
+1. Cut the tofu into 1.5 cm slices; salt 10 min; pat dry.
+2. Pan-fry in the oil until golden on both sides.
+## SAUCE
+1. Mix the soy, water, gochugaru, sugar, crushed garlic and sesame oil.
+2. Pour over the tofu; simmer 6 min, basting, until nearly absorbed, core ≥ 75 °C (record).
+3. Cool below 10 °C within 90 min if not served the same hour.
+4. To serve: 130 g per portion on a small warm plate, sauce, sliced spring onion and sesame on top.
+st 0–4 °C 72 h.
+
+@@ 5994617f
+## BANCHAN
+1. Pour boiling water over the fish cakes to remove excess oil; cut into strips.
+2. Slice the onion, carrot and peppers thinly.
+3. Stir-fry the onion and carrot in the oil 1 min; add the fish cake and peppers; cook 2 min.
+4. Add the soy, syrup, sugar, crushed garlic and water; toss until glazed, core ≥ 75 °C (record).
+5. Finish with sesame oil and seeds; cool below 10 °C within 90 min.
+6. To serve: 70 g per portion in a small bowl as banchan.
+st 0–4 °C 5 days.
+
+@@ 34c44273
+## BANCHAN
+1. Halve the larger potatoes; rinse off the starch; dry.
+2. Fry in the oil 5 min until the skins blister.
+3. Add the soy, sugar, water and crushed garlic; simmer covered 12 min.
+4. Uncover; add the corn syrup; reduce, tossing, until shiny and sticky, core ≥ 75 °C (record).
+5. Finish with sesame oil and seeds; cool below 10 °C within 90 min if made ahead.
+6. To serve: 80 g per portion in a small bowl as banchan, warm or at room temperature.
+st 0–4 °C 5 days.
+
+@@ 6e4833ae
+## BRAISE
+1. Soak the beef in cold water 30 min to draw out blood; drain.
+2. Simmer in the water with the onion and ginger 60 min.
+3. Boil the quail eggs 3 min; cool; peel.
+4. Add the soy, sugar, garlic and eggs to the broth; simmer 25 min.
+5. Add the shishito 3 min, core ≥ 75 °C (record); cool in the liquid below 10 °C within 90 min; tear the beef along the grain.
+6. To serve: 70 g per portion in a small bowl as banchan with a little braising liquid, at room temperature.
+st 0–4 °C 7 days in the liquid.
+
+@@ a07b9363
+## BANCHAN
+1. Sift the anchovies to remove dust; dry-toast 3 min in a pan.
+2. Add the oil and almonds; toss 1 min; remove.
+3. Simmer the garlic, soy, sugar, syrup and water until bubbling.
+4. Off the heat, toss in the anchovies and almonds until coated.
+5. Spread on a tray to cool and crisp; finish with sesame; store airtight.
+6. Taste and correct the seasoning in 1 g steps before service.
+7. To serve: 25 g per portion in a small bowl as banchan.
+st Airtight 0–4 °C 2 weeks.
+
