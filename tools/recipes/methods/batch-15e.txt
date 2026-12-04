@@ -1,0 +1,318 @@
+#! Method rewrite batch 15e · 04.12.2026 · gluten-free gravy, Greek saltses and marinades, healthy mains filed under sauces, Indian chutneys, raitas and spice blends, Italian pasta sauces.
+
+@@ 52557a9b
+## GRAVY
+1. Use a stock made without wheat or barley (check labels: many stock bases contain gluten); use clean, gluten-free pans and whisks.
+2. Dice the onion fine; sweat in the butter 10 min until brown.
+3. Add the rice flour; cook 3 min, stirring.
+4. Whisk in the hot stock and tomato paste; simmer 15 min; strain; season; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or blast-chill below 10 °C within 90 min.
+6. Label "gluten-free" with allergens (milk, celery).
+7. To serve: 100 g per portion in a warm sauce boat.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h.
+
+@@ 17e68707
+## GYROS SPICE MIX · 400 G
+1. Toast the coriander seeds 2 min in a dry pan; cool; grind.
+2. Mix all the spices, sugar and salt evenly; sieve.
+3. Store airtight, dark, ambient; label with name, date, use-by; no declared allergens.
+4. For marinating: 20 g per kg pork or chicken with 30 g oil, 1 grated onion and lemon; marinate 12 h at 0–4 °C.
+5. Marinated meat 0–4 °C max 24 h; cook to core ≥ 75 °C (chicken) or ≥ 72 °C (pork) (record).
+6. To serve: 20 g mix per kg of pork or chicken, rubbed in with the oil, onion and lemon.
+st Airtight, dark, ambient, 3 months.
+
+@@ d7f828ca
+## LADOLEMONO · 400 G
+1. Squeeze the lemons fresh; strain the juice.
+2. Dissolve the salt in the lemon juice.
+3. Whisk in the oil in a thin stream to a cloudy emulsion (or shake in a bottle).
+4. Add the rubbed oregano and pepper.
+5. Keep at 0–4 °C overnight; label with name, date and use-by; no declared allergens.
+6. Whisk again before each use; it separates on standing.
+7. To serve: 20 g per portion whisked and spooned over grilled fish, meat or horta at the pass.
+st 0–4 °C 5 days. Vegan.
+
+@@ 04900b3e
+## LADOXIDO · 400 G
+1. Grate the garlic; dissolve the salt and honey in the vinegar.
+2. Whisk in the oil; add the oregano and pepper.
+3. Rest 30 min; shake before use.
+4. Keep at 0–4 °C (fresh garlic in oil); label with name, date, use-by and allergens (sulphites).
+5. Take out only what is needed per service.
+6. Taste on a lettuce leaf: adjust with 1 g salt or 10 g vinegar per 400 g; the garlic gets stronger after a day.
+7. To serve: 20 g per portion over salads, gavros or grilled vegetables at the pass.
+st 0–4 °C 7 days.
+
+@@ ce67f42e
+## SOUVLAKI MARINADE · 800 G
+1. Grate the onion and garlic; whisk with all the other ingredients.
+2. Keep at 0–4 °C; label with name, date, use-by and allergens (sulphites).
+3. Toss 100 g per kg cubed pork, chicken or lamb; marinate 4–12 h at 0–4 °C in a covered container.
+4. Salt the skewers just before grilling; discard used marinade, never use it as a sauce.
+5. Grill to core ≥ 75 °C for chicken, ≥ 72 °C for pork (record).
+6. To serve: 100 g marinade per kg of meat, used before grilling.
+st Marinade: 0–4 °C 72 h.
+
+@@ dab3c734
+## TOMATO SAUCE · 2500 G
+1. Grate the onion; slice the garlic.
+2. Sweat the onion in the oil 10 min; add the garlic 1 min.
+3. Add the tomatoes, sugar, bay and cinnamon; simmer 35–40 min, stirring, until thick (3,030 → 2,500 g).
+4. Remove the bay and cinnamon; blend if needed; season; add torn basil; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with name, date and use-by; no declared allergens.
+6. To serve: 100 g per portion for pasta, meatballs, gemista or baked fish.
+st 0–4 °C 5 days; −18 °C 3 months. Vegan.
+
+@@ 52f3e168
+## SKORDALIA · 850 G
+1. Remove the crusts; soak the bread in water; squeeze lightly.
+2. Blitz the garlic, salt and walnuts to a paste; add the bread.
+3. Stream in the oil and vinegar alternately to a thick, smooth sauce; loosen with water.
+4. Rest 1 h at 0–4 °C; label with name, date, use-by and allergens (gluten, nuts, sulphites).
+5. Take out 20 min before service; never leave at room temperature longer than 2 h.
+6. To serve: 50 g per portion in a small bowl beside fried fish (bakaliaros), beetroot or fried courgette.
+st 0–4 °C 4 days. Vegan.
+
+@@ bf8f4bc8
+## TIROKAFTERI
+1. Char the fresh chillies over a flame; peel; deseed (wear gloves).
+2. Pulse the feta, yoghurt, peppers, chillies and vinegar to a coarse cream; stream in the oil.
+3. Adjust the heat with the flakes; chill 1 h at 0–4 °C.
+4. Label with name, date, use-by and allergens (milk, sulphites).
+5. Taste after chilling: feta varies in salt, so add no salt until tasted; loosen with 10 g yoghurt if too stiff to spoon.
+6. To serve: 75 g per portion in a small bowl, olive oil and chilli flakes on top, pita alongside; serve at ≤ 8 °C.
+st 0–4 °C 4 days.
+
+@@ be102719
+## CHICKEN
+1. Mix the harissa, lemon, oil and salt; coat the chicken; marinate 2–12 h at 0–4 °C.
+2. Grill 5–6 min per side to core 75 °C (record); rest 3 min; slice.
+## TABBOULEH & YOGHURT
+1. Rinse the quinoa; simmer in the water 12 min; rest 5 min covered; spread out and cool below 10 °C within 90 min.
+2. Dice the cucumber and tomato 5 mm; chop the herbs; fold in with the lemon and oil.
+3. Mix the skyr with grated garlic and a squeeze of lemon; keep at 0–4 °C.
+4. Label with allergens (milk).
+5. To serve: 380 g per portion (135 g sliced chicken, 210 g tabbouleh, 40 g lemon yoghurt) on a plate; chicken served hot above 63 °C.
+st Components 0–4 °C 48 h; reheat to core 75 °C or cook to order.
+
+@@ 07edf745
+## SALMON
+1. Keep the salmon at 0–4 °C; portion 150 g; check for pin bones.
+2. Brush with the miso, mirin and honey; marinate 1 h at 0–4 °C.
+3. Roast at 200 °C 8–10 min to core 52–55 °C (record; tell guests it is served medium); glaze under the salamander.
+## SOBA & GREENS
+1. Cook the soba 4 min; rinse cold.
+2. Blanch the edamame and halved bok choy 1 min.
+3. Label with allergens (gluten, fish, soya, sesame); use 100 % buckwheat soba for gluten-free.
+4. To serve: 360 g per portion (130 g salmon, 240 g soba and greens); dress the soba with tamari, vinegar and sesame oil; top with the greens, seeds and spring onion.
+st Components 0–4 °C 48 h; reheat to core 75 °C or cook to order.
+
+@@ 0a399a8d
+## CAULIFLOWER
+1. Cut the cauliflower into 4 cm florets; dry well.
+2. Roast at 220 °C with the oil 25 min, or fry at 175 °C 4 min, until deep golden; drain; season.
+3. Cool below 10 °C within 90 min if not served warm.
+4. Whisk the tahini, lemon, crushed garlic and water to a pourable sauce.
+5. Label with allergens (sesame); halal.
+6. Display on ice or ≤ 5 °C, ≤ 2 h per batch; refill in small batches.
+7. To serve: 70 g per portion; dress on platters with the tahini, pomegranate and parsley.
+st 0–4 °C 48 h. Display on ice or ≤ 5 °C, ≤ 2 h per batch; refill in small batches.
+
+@@ b82a68ed
+## RAITA
+1. Soak the boondi in warm water 5 min; squeeze gently; drain.
+2. Whisk the yoghurt with the milk until smooth; add the roasted cumin, black salt and salt.
+3. Fold in the boondi within 2 h of service so it keeps some texture; chill at 0–4 °C.
+4. Label with the date and allergens (milk).
+5. Store at 0–4 °C max 24 h.
+6. Taste after chilling: adjust with black salt 1 g at a time; stir before portioning as the yoghurt loosens.
+7. To serve: 80 g in a chilled bowl, 0.1 g chilli powder and chopped mint and coriander on top.
+st 0–4 °C 24 h; add boondi within 2 h of service for best texture.
+
+@@ 450c046e
+## BLEND
+1. Dry-roast the cumin, coriander, pepper and ajwain on low heat 3 min until fragrant; cool.
+2. Grind fine with the dried mint; sift.
+3. Mix with the amchur, black salt, salt, chilli, ginger, asafoetida and tartaric acid; sift again.
+4. Store airtight, dark, at 18 °C; label with name, date, use-by and allergens (gluten from compounded asafoetida).
+5. Check the roast by smell, not colour: burnt cumin turns bitter; discard any batch that smokes.
+6. To serve: 3 g per portion sprinkled on chaat, fruit or salads.
+st Airtight, dark, 18 °C 3 months.
+
+@@ 41bc3aed
+## RAITA
+1. Wash the cucumbers; grate; squeeze out the water.
+2. Toast the cumin in a dry pan 30 s; crush.
+3. Mix the yoghurt with the cucumber, chopped mint, cumin, lemon and salt.
+4. Chill 30 min at 0–4 °C; label with the date and allergens (milk).
+5. Squeeze the grated cucumber well in a clean cloth so the raita does not turn watery on standing.
+6. Taste after chilling and adjust with salt and lemon; stir before each service.
+7. To serve: 50 g per portion in a chilled bowl with curries, tikka, biryani or grilled meats.
+st 0–4 °C 48 h.
+
+@@ c9527cd2
+## HARI CHUTNEY · 600 G
+1. Pick the coriander and mint; stem the chillies; peel the ginger.
+2. Blend the herbs, chilli, ginger and lemon juice with 30 g iced water to a fine paste (cold keeps it green).
+3. Whisk the yoghurt smooth; stir in the paste, cumin, chaat masala, sugar and salt.
+4. Chill at 0–4 °C; label with the date and allergens (milk).
+5. Taste: adjust the heat with more chilli and the sharpness with lemon; the colour dulls after 24 h, so make it daily for best results.
+6. To serve: 30 g in a small bowl with tandoori dishes, kebabs or chaat.
+st 0–4 °C 48 h.
+
+@@ 770e57a0
+## IMLI CHUTNEY · 600 G
+1. Simmer all the ingredients 15–20 min until syrupy; core ≥ 75 °C (record).
+2. Blend; pass through a fine sieve.
+3. Cool below 10 °C within 90 min; adjust salt and sweetness.
+4. Store at 0–4 °C in a clean jar; label with name, date and use-by; no declared allergens.
+5. Check the consistency when cold: it should coat a spoon; loosen with 20 g hot water if too thick, or reduce 5 min more if thin.
+6. To serve: 30 g per portion in a small bowl beside samosas, chaat or pakoras.
+st 0–4 °C 1 month.
+
+@@ b8da821a
+## KACHUMBER · 1000 G
+1. Wash all produce; seed the cucumbers and tomatoes; dice with the red onion into 5 mm cubes; chop the chilli, coriander and mint.
+2. Keep the cut vegetables covered at 0–4 °C max 12 h.
+3. Dress to order with the lemon juice, chaat masala, cumin and salt; add the herbs.
+4. Label: no declared allergens.
+5. Cut on a clean board kept for ready-to-eat produce; do not dress more than 15 min ahead (it turns watery).
+6. Taste after dressing and adjust the salt and lemon.
+7. To serve: 100 g in a chilled bowl.
+st Cut veg: 0–4 °C 12 h; dress to order.
+
+@@ ca25c6c0
+## CHUTNEY
+## TADKA
+1. Grind the roasted gram, coconut, chillies, ginger, tamarind and salt with the water to a smooth, thick chutney.
+2. Keep at 0–4 °C (fresh coconut sours quickly).
+3. Tadka to order: crackle the mustard seeds, urad dal, curry leaves and chilli in the coconut oil; pour over.
+4. Label with the date and allergens (mustard).
+5. Taste for salt and sourness; loosen with 20 g water if it has thickened in the fridge.
+6. To serve: 40 g per portion in a katori beside dosa or idli; serve at room temperature.
+st 0–4 °C 24 h (fresh coconut sours quickly).
+
+@@ 949b876a
+## LACCHA PYAAZ · 500 G
+1. Slice the onions into 2 mm rings; soak in ice water 20 min (crisp, less sharp); drain well.
+2. Toss with the lemon, vinegar, chilli, chaat masala and salt; rest 15 min.
+3. Add torn mint.
+4. Keep at 0–4 °C; label with name, date and use-by; no declared allergens.
+5. Use a sharp knife or mandoline with a guard for even 2 mm rings.
+6. Drain well after soaking so the dressing is not diluted; taste and adjust the salt and lemon.
+7. To serve: 30 g per portion beside tandoori dishes and kebabs.
+st 0–4 °C 48 h.
+
+@@ 01646ba5
+## PODI
+1. Dry-roast the dals separately on low heat until golden and nutty.
+2. Roast the chillies in the oil until crisp; toast the sesame and curry leaves.
+3. Cool completely; grind with the asafoetida, jaggery and salt to a coarse powder.
+4. Store airtight, dry, at 18 °C; label with name, date, use-by and allergens (gluten, sesame).
+5. Taste the powder: adjust the salt and heat before jarring; it should be nutty, hot and slightly sweet.
+6. Use only a clean dry spoon; any moisture makes the podi spoil.
+7. To serve: 10 g with sesame oil or ghee alongside idli or dosa.
+st Airtight, dry, 18 °C 2 months.
+
+@@ 4be4ca67
+## LIME PICKLE · 1000 G
+1. Wash and dry the limes; cut into 8; toss with the salt and turmeric.
+2. Cure in a sterilised jar 7 days in a warm place, shaking daily, until the skins soften.
+3. Heat the mustard oil to smoking; cool to 120 °C; add the crushed mustard and fenugreek seeds and hing.
+4. Cool the oil; mix with the chilli, jaggery and cured limes; jar; mature 1 week.
+5. Label with name, date, use-by and allergens (gluten from hing, mustard); clean dry spoon only.
+6. To serve: 15 g per portion in a small dish beside dal, rice or parathas.
+st Ambient, dark, 6 months; clean dry spoon only.
+
+@@ 45936764
+## CHUTNEY
+## TADKA
+1. Fry the dals and chillies in 40 g oil until golden; add the shallots and garlic 4 min; add the chopped tomato; cook 12 min until thick; core ≥ 75 °C (record).
+2. Cool below 10 °C within 90 min; grind with the tamarind and salt to a smooth chutney.
+3. Crackle the mustard, curry leaves and asafoetida in 20 g oil; pour over.
+4. Store at 0–4 °C covered; label with allergens (gluten, mustard, sesame).
+5. To serve: 40 g per portion beside dosa, idli or uttapam in a katori; serve at room temperature.
+st 0–4 °C 5 days in a clean, covered container.
+
+@@ 8429cd18
+## COCONUT CHUTNEY
+1. Dry-roast the chana dal 3 min until golden; cool.
+2. Blend the coconut, dal, green chilli, ginger, salt and water to a coarse paste.
+3. Tadka: heat the coconut oil; crackle the mustard seeds, then add the curry leaves and broken dried chillies for 10 s.
+4. Pour the tadka over the chutney; stir lightly.
+5. Store at 0–4 °C max 24 h (fresh coconut sours quickly); label with allergens (mustard).
+6. To serve: 40 g with dosa, idli or vada.
+st 0–4 °C 24 h.
+
+@@ 04b4d432
+## ALFREDO SAUCE
+1. Grate the cheese very fine; keep at 0–4 °C until use.
+2. Melt the butter over low heat without colouring.
+3. Add the hot pasta water; whisk hard to emulsify.
+4. Off the heat (60–65 °C), add the cheese gradually, tossing with the freshly drained hot pasta until smooth and glossy; season with pepper.
+5. Made à la minute; do not hold or store; label the grated cheese with allergens (milk).
+6. To serve: 80 g sauce tossed off the heat with 100 g dry fettuccine (cooked) and pasta water until creamy; serve at once.
+st Made à la minute; do not hold or store.
+
+@@ 27e2bab8
+## AMATRICIANA SAUCE
+1. Cut the guanciale into strips 5 mm × 3 cm.
+2. Render from a cold pan until golden.
+3. Deglaze with the wine; reduce until the alcohol has evaporated.
+4. Add the passata, chilli and salt; simmer 10–12 min; core ≥ 75 °C (record).
+5. Hold at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min (without pecorino); label with allergens (milk, sulphites; check guanciale label).
+6. Add the pecorino just before serving, off the heat.
+7. To serve: 100 g sauce tossed with 100 g dry bucatini (cooked), pecorino on top.
+st Sauce without pecorino: 0–4 °C 72 h; −18 °C 3 months.
+
+@@ 5af3f4f8
+## ARRABBIATA SAUCE
+1. Slice the garlic; chop the chilli.
+2. Sweat the garlic and chilli in the oil 1 min without colour.
+3. Add the passata and salt; reduce 10 min; core ≥ 75 °C (record).
+4. Use at once, or cool below 10 °C within 90 min; label: no declared allergens.
+5. Taste and adjust the salt and heat; if the passata is sharp add 5 g sugar per 1,000 g.
+6. Store in a labelled container with the date; reheat to ≥ 75 °C once only.
+7. To serve: 80 g sauce tossed with 100 g dry penne (cooked), parsley on top.
+st 0–4 °C 5 days; −18 °C 3 months.
+
+@@ 74638f82
+## BAGNETTO ROSSO
+1. Roast the peppers at 220 °C 25 min; peel and seed.
+2. Chop the tomatoes, onion and garlic; cook with the peppers in the oil 40 min on low heat.
+3. Add the vinegar, sugar and chilli; cook 5 min; blend coarse; reduce to a thick sauce; core ≥ 75 °C (record).
+4. Cool below 10 °C within 90 min; store at 0–4 °C; label with allergens (sulphites).
+5. To serve: 40 g alongside bollito misto or grilled meats, at room temperature.
+st 0–4 °C 7 days.
+
+@@ acc8d286
+## CACIO E PEPE SAUCE
+1. Grate the cheese very fine; crack the pepper.
+2. Toast the pepper in a dry pan 30 s.
+3. Add the pasta water; bring to a simmer to form a starchy base; add the pasta.
+4. Off the heat let it drop to about 65 °C, then add the cheese gradually, tossing hard until creamy (too hot and the cheese clumps).
+5. Made à la minute; label the grated cheese with allergens (milk).
+6. To serve: 85 g emulsion tossed off the heat with 100 g dry tonnarelli (cooked); serve at once.
+st Made à la minute; do not hold or store.
+
+@@ 9c6a0e34
+## GREMOLATA
+1. Crush the garlic with the salt to a fine paste.
+2. Chop the capers finely and add.
+3. Add the lemon zest and lemon juice.
+4. Whisk in the olive oil in a thin stream.
+5. Chop the parsley very finely and fold in last.
+6. Season with black pepper; check the salt; keep at 0–4 °C; label: no declared allergens.
+7. Stir before each use; make on the day.
+8. To serve: 20 g scattered over ossobuco, braises or grilled fish at the pass.
+st 0–4 °C 24 h (parsley loses colour after this). Do not freeze.
+
+@@ 09db1434
+## PESTO
+1. Chill the blender jar and oil at 0–4 °C to keep the colour.
+2. Blend the garlic, pine nuts and basil in short pulses; add the cheeses.
+3. Add the oil in a thin stream without overheating (keep below 25 °C); season with the salt.
+4. Cover with a film of oil; keep at 0–4 °C.
+5. Label with allergens (milk; pine nuts declared on request).
+6. To serve: 55 g tossed off the heat with 100 g dry trofie or trenette (cooked) and a little pasta water; never cooked.
+st 0–4 °C 72 h under an oil film; −18 °C 3 months.

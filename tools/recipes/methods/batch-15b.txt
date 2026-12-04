@@ -1,0 +1,327 @@
+#! Method rewrite batch 15b · 04.12.2026 · last soups (Spanish, special diets, staff canteen, Turkish, zero-waste) and first sauces and dips (Balkan, après-ski, BBQ).
+
+@@ 29721b8a
+## SOPA
+1. Slice the garlic thin; cut the jamón into strips; slice the day-old bread 5 mm.
+2. Fry the garlic in the oil over low heat 3 min until pale gold; add the jamón 1 min.
+3. Add the bread; toss 2 min; off the heat add the paprika (it burns easily).
+4. Add the hot stock; simmer 15 min; season; core ≥ 75 °C (record).
+5. Hold the base ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## EGGS
+1. Ladle 300 ml soup into ovenproof bowls; crack an egg into each.
+2. Bake at 200 °C 5 min until the white sets; sprinkle parsley.
+3. Label with allergens (gluten, egg, celery).
+4. To serve: 300 ml sopa de ajo in a warm clay bowl with 1 baked egg and 0.5 g paprika; serve above 75 °C at the pass.
+st Soup base 0–4 °C 72 h; eggs to order.
+
+@@ 6b6d77da
+## SOUP
+1. Use a separate meat-only board, pot and utensils (kosher-style, meat meal: no dairy anywhere in the dish).
+2. Cover the chicken with cold water; bring to a bare simmer; skim well.
+3. Add the onion, carrots, parsnips and celery; simmer 2 h; core ≥ 75 °C (record).
+4. Strain; pick the meat; slice the carrots; return them; keep the dill and parsley for service.
+## MATZO BALLS
+1. Whisk the eggs, oil, water and salt; fold in the matzo meal; chill 30 min.
+2. Roll 35 g balls with wet hands; simmer covered in salted water 30 min; core ≥ 75 °C (record).
+3. Cook to order, or cool below 10 °C within 90 min; label with the diet, guest/room and allergens (gluten, egg, celery).
+4. To serve: 380 g per portion (320 g soup, 2 matzo balls of 35 g) in a warm bowl with dill and parsley, above 63 °C, on a separate tray.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 03fea0f9
+## SOUP
+1. No salt, stock cubes or salted butter at any step; check every ingredient label.
+2. Cover the thighs with cold water; bring to a simmer; skim; add the bay and pepper; simmer 25 min; core ≥ 75 °C (record); lift out and shred.
+3. Dice the onion, carrot, celery, leek and potato 1 cm; add; simmer 15 min until tender.
+4. Return the chicken; finish with lemon juice and chopped dill.
+5. Hold ≥ 63 °C max 2 h, or blast-chill below 10 °C within 90 min; label with the diet, guest/room and allergens (celery).
+6. To serve: 350 g in a warm bowl with lemon wedges at the table.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h.
+
+@@ db9fbcf3
+## SOUP
+1. Soak the beans overnight at 0–4 °C; simmer 1 h in unsalted water until tender.
+2. Dice the onion, carrots, celery, leek and courgettes 1 cm; chop the garlic and tomatoes.
+3. Sweat the vegetables in the oil 10 min; add the water, bay and tomatoes; simmer 20 min; add the beans.
+4. Check that no stock or tomato product contains added salt; core ≥ 75 °C (record).
+5. Finish with basil, parsley, lemon and pepper; no salt.
+6. Cook-chill: cool below 10 °C within 90 min, 0–4 °C 48 h, reheat to core ≥ 75 °C; label with the diet, guest/room and allergens (celery).
+7. To serve: 350 g in a warm bowl with a lemon wedge, on a separate tray.
+st Cook to order or cook-chill 0–4 °C 48 h; reheat to ≥ 75 °C. Label with the diet and guest/room; separate tray and utensils.
+
+@@ 93540210
+## SOUP
+1. Dice the onion and carrot; chop the garlic; rinse the lentils.
+2. Sweat the onion and carrot in the oil 10 min; add the garlic and spices 1 min.
+3. Add the lentils, tomatoes (no-added-salt tins) and water; simmer 25 min until the lentils collapse; core ≥ 75 °C (record).
+4. Blend smooth; add the lemon juice; adjust the consistency with hot water; no salt.
+5. Hold ≥ 63 °C max 2 h, or blast-chill below 10 °C within 90 min; label with the diet and guest/room; no declared allergens.
+6. To serve: 350 g in a warm bowl with 2 g chopped parsley.
+st Blast chill below 10 °C within 90 min; 0–4 °C 72 h; −18 °C 2 months.
+
+@@ 6c6d609f
+## SOUP
+1. Rinse the lentils; bring to the boil in the water with the bay; simmer 15 min.
+2. Dice the onion and carrot; chop the garlic; sauté in the oil 5 min.
+3. Off the heat stir in the paprika (it burns); add the tomatoes.
+4. Add to the lentils; simmer 20–25 min until soft; season with salt and savory; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 300 g per portion in a warm soup bowl, 2 g dried savory or chopped parsley on top, 1 lemon wedge on the side; serve above 75 °C at the pass.
+st Finished soup: 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ a26fd2e6
+## SOUP
+1. Dice the onion, carrot and pepper 5 mm; peel and dice the potatoes 1.5 cm.
+2. Sauté the onion, carrot and pepper in the oil 5 min; stir in the paprika and tomato paste 1 min.
+3. Add the water and potatoes; simmer 20–25 min until soft.
+4. Season with salt, pepper and savory; add chopped parsley; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 300 g per portion in a warm soup bowl, stirred from the bottom, 2 g chopped dill or parsley on top; serve above 75 °C at the pass.
+st Finished soup: 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 353f6938
+## COLD SOUP
+1. Wash the cucumbers; peel if bitter; dice 5 mm or grate coarsely.
+2. Whisk the yoghurt with the cold water until smooth; add the crushed garlic, salt and oil.
+3. Add the cucumber and chopped dill; chill ≥ 1 h at 0–4 °C (record ≤ 5 °C).
+4. Crush the walnuts; serve them on the side for nut-free portions.
+5. Label with allergens (milk, nuts).
+6. To serve: 250 g per portion in a chilled bowl or glass, 2 g chopped dill and 5 g crushed walnuts on top, 2 ice cubes optional; serve at 4–6 °C.
+st Finished tarator: 0–4 °C 24 h.
+
+@@ 9fd39334
+## SOUP
+1. Simmer the whole thighs in the stock 25 min; core ≥ 75 °C (record); lift out and shred.
+2. Dice the onion, carrot and celery 5 mm; add; simmer 15 min.
+3. Cook the noodles separately 5 min; drain; add per service (they swell in the soup).
+4. Return the chicken; season; add chopped parsley.
+5. Hold ≥ 63 °C max 2 h, or blast-chill without noodles below 10 °C within 90 min; label with allergens (gluten, egg, celery).
+6. To serve: 400 g in a deep bowl (about 60 g noodles, chicken, vegetables and broth); serve above 63 °C.
+st Soup without noodles: blast chill below 10 °C within 90 min, 0–4 °C 72 h.
+
+@@ b53fb250
+## SOUP
+1. Rinse the lentils, bulgur and rice together.
+2. Sweat the chopped onion in the butter 5 min; add the tomato and pepper pastes, dried mint and pul biber; fry 1 min.
+3. Add the grains and hot stock; simmer 40 min, stirring now and then, until the lentils dissolve; leave it textured, do not blend.
+4. Season with salt; adjust to a pouring consistency with hot water; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+6. To serve: 300 ml at ≥ 75 °C in a warm bowl with a lemon wedge.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 34bea5d9
+## SOUP
+1. Rinse the bones and heads; remove the gills; simmer 30 min in the water; strain.
+2. Dice the onion, carrot and celery 5 mm and the potato 1 cm.
+3. Sweat the onion, carrot and celery in the oil; add the flour 1 min; add the stock and potato; simmer 15 min.
+4. Keep the fillet at 0–4 °C; cut into 3 cm pieces; poach 5 min; core ≥ 63 °C (record).
+5. Whisk the yolks with the lemon; temper with a ladle of soup; stir back off the boil; core ≥ 75 °C without boiling (record); finish with dill.
+6. Serve within 2 h at ≥ 63 °C, or cool below 10 °C within 90 min; label with allergens (gluten, egg, fish, celery).
+7. To serve: 350 g soup in a warm bowl, 1 g dill, 1 lemon wedge; serve above 75 °C at the pass.
+st 0–4 °C 24 h.
+
+@@ 8ce9b566
+## SOUP
+1. Singe and scrub the heads and trotters; blanch 10 min; rinse.
+2. Simmer with the bay and salt in the water 4 h until the meat falls off; core ≥ 75 °C (record).
+3. Strain; pick and chop the meat; discard bones, eyes and gristle.
+4. Make a roux with the butter and flour; whisk in the stock; simmer 5 min.
+5. Temper the yolks and lemon with a ladle of soup; return off the boil with the meat; core ≥ 75 °C without boiling (record).
+6. Crush the garlic into the vinegar for service.
+7. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, milk, sulphites).
+8. To serve: 350 g per portion in a warm bowl with garlic vinegar and pul biber on the side.
+st 0–4 °C 48 h.
+
+@@ 775e867a
+## SOUP
+1. Rinse the lentils; dice the onion, carrot and potato.
+2. Sweat the vegetables in the butter 8 min; add the tomato paste and cumin.
+3. Add the lentils and hot stock; simmer 30 min until soft.
+4. Blend very smooth; season; adjust with hot water; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## TOPPING
+1. Melt the butter; add the pul biber and dried mint off the heat; label with allergens (milk, celery).
+2. To serve: 300 ml at ≥ 75 °C in a warm bowl, 4 g chilli butter drizzled on top, lemon wedge.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 1a2afc8b
+## SOUP
+## FINISH
+1. Soak the tarhana in 500 g cold water 20 min to a paste.
+2. Sweat the chopped onion in the butter; add the pastes; cook 2 min; add the stock and remaining water.
+3. Whisk in the tarhana; simmer 15 min, whisking often (≥ 85 °C); season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, milk, celery).
+5. Sizzle the mint and pul biber in the finishing butter.
+6. To serve: 300 g tarhana in a warm bowl, 3 g mint-chilli butter drizzled; serve above 75 °C at the pass.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ 03f7887f
+## SOUP
+1. Simmer the chicken in the water 1 h; core ≥ 75 °C (record); lift out; shred; strain the stock.
+2. Make a light roux with the butter and flour; whisk in the stock; add the grated carrot; simmer 5 min.
+3. Add the vermicelli; cook 6 min.
+4. Return the chicken; temper the yolks and lemon; stir back off the boil; core ≥ 75 °C (record); finish with parsley.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, milk).
+6. To serve: 300 g soup in a warm bowl, 1 lemon wedge; serve above 75 °C at the pass.
+st 0–4 °C 48 h.
+
+@@ f288d383
+## SOUP
+1. Soak the wheat and chickpeas overnight at 0–4 °C; boil 1 h until soft; drain.
+2. Whisk the yoghurt, yolks and flour; temper with 500 g hot stock.
+3. Add to the pot with the grains and remaining stock; bring to a simmer stirring constantly in one direction (≥ 85 °C); season; core ≥ 75 °C (record).
+4. Melt the butter with the dried mint.
+5. Hold at 65–75 °C max 2 h without boiling, or cool below 10 °C within 90 min; label with allergens (gluten, egg, milk, celery).
+6. To serve: 300 g toyga in a warm bowl, 3 g dried-mint butter; serve at 65–70 °C, do not boil after the yoghurt.
+st 0–4 °C 48 h.
+
+@@ adcf4928
+## SOUP
+## SERVE
+1. Blanch the tripe 5 min; rinse; simmer in the salted water 3 h until tender (pressure cooker 50 min); core ≥ 75 °C (record).
+2. Strain, keeping the stock; cut the tripe into thin strips.
+3. Make a light roux; whisk in the hot stock; add the tripe; simmer 10 min.
+4. Temper the yolks, lemon and milk with a ladle of soup; stir back off the boil (≥ 75 °C, do not boil).
+5. Crush the garlic into the vinegar; melt the butter with the pul biber.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, milk, sulphites).
+7. To serve: 350 g per portion in a warm bowl with garlic vinegar and pul biber butter on the side.
+st 0–4 °C 48 h; reheat to ≥ 75 °C without boiling.
+
+@@ fe22e81d
+## SOUP
+1. Collect the stalks, leek tops and rinds the same day in labelled food-grade containers at 0–4 °C; same hygiene standard as primary product.
+2. Simmer the rinds in the water 30 min; remove the rinds (stock).
+3. Wash the leek tops well (grit); slice; sweat in the butter 5 min; add the diced stalks and potato; cover with the rind stock.
+4. Simmer 15 min until tender; blend smooth; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk).
+6. To serve: 300 g per portion in a warm soup bowl, 5 ml herb oil and crisp leek-top shreds on top; serve above 75 °C at the pass.
+st By-products collected the same day in labelled food-grade containers 0–4 °C; same hygiene standard as primary product (no floor waste, no plate returns). Cool to below 10 °C within 90 min; 0–4 °C 72 h; reheat to ≥75 °C.
+
+@@ d098324d
+## MAKALO
+1. Roast the peppers at 220 °C 25 min; sweat covered 10 min; peel and seed.
+2. Soak the bread in water; squeeze dry.
+3. Pound the garlic with the salt to a paste.
+4. Blend the peppers, bread, walnuts and garlic; add the oil in a thin stream; season with vinegar and hot paprika; fold in chopped parsley.
+5. Cool below 10 °C within 90 min; keep at 0–4 °C (raw garlic in oil); label with allergens (gluten, nuts, sulphites).
+## SERVICE
+1. To serve: 50 g per portion in a small bowl beside grilled meats or with bread; take out 20 min before service, never left at room temperature longer than 2 h.
+st 0–4 °C 5 days in a covered container. Raw garlic in oil: keep chilled, never at room temperature.
+
+@@ e967bc89
+## ZUCCHINI
+1. Cut the courgettes on the bias 8 mm; salt; rest 15 min; pat very dry.
+2. Dust in flour; shake off excess.
+3. Shallow-fry at 175 °C 2 min per side until golden; drain on paper; core ≥ 75 °C (record).
+4. Fry to order or max 30 min ahead; hold uncovered at ≥ 63 °C.
+## GARLIC YOGHURT
+1. Mix the yoghurt, crushed garlic, chopped dill, oil and salt; keep at 0–4 °C.
+2. Chop the walnuts (optional; omit for nut allergy); label with allergens (gluten, milk, nuts).
+3. To serve: 200 g courgettes on a warm plate with 60 g garlic yoghurt alongside or spooned over and chopped walnuts on top.
+st Fry to order or max 30 min ahead. Sauce 0–4 °C 48 h.
+
+@@ a8547a84
+## MIX
+1. Toast the pumpkin seeds 160 °C 8 min; cool; grind.
+2. Rub the dried savory between the palms to crumble.
+3. Mix all; sieve to remove stems; check for foreign matter.
+4. Store airtight, dark, labelled with name, date and use-by; no declared allergens.
+## SERVICE
+1. Keep a clean dry spoon for the jar; never return unused mix from the table.
+2. To serve: 10 g per portion in a small dish beside bread and oil or sprinkled over pitka, eggs, potatoes or grilled meat.
+st Airtight jar, dark, 6 months.
+
+@@ c8eaa4a7
+## SAUCE
+1. Crush the garlic with the salt to a paste.
+2. Whisk into the strained yoghurt with the oil and lemon; add chopped dill.
+3. Keep at 0–4 °C in a lidded container; label with the date and allergens (milk).
+## SERVICE
+1. Drain the yoghurt 2 h in muslin at 0–4 °C if it is not already strained; it must hold a spoon line.
+2. Taste: adjust with 1 g salt or 5 g lemon per 500 g; garlic gets stronger after 2 h, so make it the day of service where possible.
+3. To serve: 50 g per portion in a small chilled bowl beside fried vegetables or meatballs; keep at 0–4 °C until service.
+st 0–4 °C 72 h.
+
+@@ 814b2d07
+## URNEBES
+1. Crumble the cheese; mash with the kajmak and sour cream.
+2. Mince the chilli and garlic; bloom the paprika in the warm oil (60 °C) 1 min; cool.
+3. Fold everything together; season.
+4. Rest 2 h at 0–4 °C covered; label with the date and allergens (milk).
+5. Taste after resting: heat builds as it stands; add more paprika or chilli only after the 2 h rest.
+6. To serve: 60 g per portion in a small bowl or quenelle, hot paprika on top, lepinja or grilled meat alongside; serve at 8–12 °C.
+st 0–4 °C 72 h, covered; serve at 8–12 °C.
+
+@@ 1ac95e8c
+## APRÈS-SKI
+1. Grate the Cheddar; crush the garlic.
+2. Make a roux with the butter and flour; whisk in the beer; simmer 2 min.
+3. Off the boil melt in the cream cheese and Cheddar; add the mustard, garlic and paprika; core ≥ 75 °C (record).
+4. Hold at 63–70 °C max 2 h, or cool below 10 °C within 90 min.
+5. Warm the pretzels at 160 °C 4 min; slice the radishes.
+6. Label with allergens (gluten, milk, mustard).
+7. To serve: 200 g per portion (60 g dip warm in a ramekin, 100 g pretzel, 15 g sliced radishes) on a board.
+st Dip 0–4 °C 72 h; reheat gently to 63 °C.
+
+@@ 1a8a9df1
+## APRÈS-SKI
+1. Spätzle: beat the flour, eggs, milk, salt and nutmeg to a bubbly dough; rest 15 min.
+2. Press into boiling salted water; cook until they float, 2 min; refresh; drain.
+3. Sauté the sliced mushrooms hot in half the butter; add the shallot; deglaze with the wine.
+4. Add the stock and cream; reduce to coating; add parsley; core ≥ 75 °C (record).
+5. Toss the spätzle in the rest of the butter until hot; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, milk, celery, sulphites).
+7. To serve: 330 g Spätzle with mushroom cream sauce on a warm plate, 1 g parsley; serve above 63 °C.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C; hold ≥ 63 °C max 2 h.
+
+@@ 14a5b933
+## BBQ SAUCE, CLASSIC
+1. Weigh all ingredients; combine in a heavy saucepan.
+2. Simmer over low heat 10–12 min, stirring constantly, until slightly thickened; core ≥ 75 °C (record).
+3. Cool below 10 °C within 90 min in a shallow container.
+4. Store covered at 0–4 °C; label with name, date, use-by and allergens (gluten, fish, sulphites; check ketchup and Worcestershire labels).
+5. To serve: 30 g per portion in a ramekin, or brushed on as a glaze in the last 10 min of cooking.
+st 0–4 °C 14 days; −18 °C 3 months.
+
+@@ b71813be
+## BBQ SAUCE, SPICY
+1. Dice the jalapeño fine (wear gloves); weigh all ingredients.
+2. Combine in a heavy saucepan; simmer over low heat 10 min, stirring, until homogeneous; core ≥ 75 °C (record).
+3. Cool below 10 °C within 90 min in a shallow container.
+4. Store covered at 0–4 °C; label with name, date, use-by and allergens (gluten, fish, sulphites; check ketchup and Worcestershire labels).
+5. To serve: 30 g in a ramekin with smoked meats.
+st 0–4 °C 7 days (fresh jalapeño); −18 °C 3 months.
+
+@@ 02dc560c
+## SAUCE
+1. Weigh all ingredients; whisk in a heavy pan.
+2. Simmer gently 5 min, whisking; core ≥ 75 °C (record).
+3. Cool below 10 °C within 90 min; pour into sterilised jars or squeeze bottles.
+4. Store at 0–4 °C; label with name, date, use-by and allergens (fish, mustard, sulphites).
+5. Taste after cooling: adjust sweetness with honey 10 g at a time or sharpness with vinegar; shake or whisk before each service as it separates.
+6. Use a clean spoon or squeeze bottle for service; never return sauce from the table to the batch.
+7. To serve: 30 g with pulled pork or chicken, in a ramekin or squeeze bottle.
+st 0–4 °C 1 month.
+
+@@ 57df3bcd
+## SAUCE
+1. Chop the onion and garlic; sweat in the oil 6 min.
+2. Add all the other ingredients; simmer 30 min, stirring every 5 min.
+3. Blend smooth; pass; simmer to coating consistency; core ≥ 75 °C (record).
+4. Cool below 10 °C within 90 min; jar.
+5. Store at 0–4 °C; label with name, date, use-by and allergens (fish).
+6. Check the cherries for stones before blending; taste and balance with vinegar or sugar so it is tart, sweet and smoky.
+7. To serve: 30 g brushed on duck, pork ribs or chicken in the last 15 min of cooking, or on the side.
+st 0–4 °C 1 month.
+
+@@ bf907f26
+## SAUCE
+1. Warm 200 g of the cider vinegar to 60 °C; dissolve the sugar and salt.
+2. Add everything else; stir; bottle in clean squeeze bottles.
+3. Rest 24 h at 0–4 °C before use; shake before serving.
+4. Label with name, date and use-by; no declared allergens.
+5. Use stainless or glass containers only (vinegar attacks aluminium).
+6. Taste after 24 h: it should be sharp with a slow chilli heat; adjust with 5 g sugar per 1,000 g if too harsh.
+7. Never pour back sauce that has touched raw or cooked meat; decant small bottles per service.
+8. To serve: 30 ml per portion in a squeeze bottle over pulled pork.
+st 0–4 °C 3 months.
+

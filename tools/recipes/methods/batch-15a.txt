@@ -1,0 +1,326 @@
+#! Method rewrite batch 15a · 04.12.2026 · last soups: cream and purée soups, meat and broth soups, Spanish soups and stews.
+
+@@ d434eda2
+## SOUP
+1. Toast the almonds at 160 °C 10 min until pale gold; keep 36 g for garnish.
+2. Cut the cauliflower into florets; slice the onion and garlic.
+3. Sweat the onion and garlic in the butter 8 min without colour; add the cauliflower and almonds 5 min.
+4. Add the stock; simmer 20 min until soft; blend very smooth with the milk; pass; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## FINISH
+1. Cook the butter to hazelnut brown; strain; chop the chives.
+2. Label with allergens (milk, nuts, celery); mark "contains nuts" on the buffet.
+## SERVICE
+1. To serve: 280 g soup in a warm bowl, 3 g brown butter, 3 g toasted almonds and chives; serve above 75 °C at the pass.
+st 0–4 °C 72 h; reheat to ≥ 75 °C. Contains nuts: label on the buffet.
+
+@@ d66ebf76
+## SOUP
+## GARNISH
+1. Peel and dice the celeriac and apple 2 cm; slice the onion.
+2. Sweat them in the butter 10 min without colour.
+3. Add the stock, milk and thyme; simmer 25 min until very soft.
+4. Blend until silky; add the cream; season; core ≥ 75 °C (record).
+5. Toast the hazelnuts 160 °C 10 min; rub off the skins; crush; chop the chives.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, nuts, celery).
+7. To serve: 250 g per portion in a warm bowl with 5 g crushed hazelnuts and chives.
+st 0–4 °C 72 h.
+
+@@ 9f63531b
+## SOUP
+1. Slice the onion and celery; sweat in the butter 10 min; add the chestnuts and thyme 5 min.
+2. Add the stock; simmer 25 min; blend very smooth; pass.
+3. Add the cream; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## CEP CREAM
+1. Grind the dried ceps; infuse in the warm cream 20 min; chill to 0–4 °C; whip to soft peaks.
+2. Label with allergens (milk, celery).
+## SERVICE
+1. To serve: 280 g soup in a warm bowl, 10 g cep cream and 1 thyme tip; serve above 75 °C at the pass.
+st 0–4 °C 72 h; reheat to ≥ 75 °C.
+
+@@ af0f68cf
+## SOUP
+1. Sweat the onion, ginger and garlic in the oil 5 min without colour.
+2. Add the corn; cook 5 min.
+3. Add the stock; simmer 15 min.
+4. Blend with the coconut milk; pass through a fine sieve.
+5. Season with salt; bring back to a simmer; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or blast-chill below 10 °C within 90 min; label with allergens (celery).
+7. Taste after sieving: adjust with 2 g salt per 1,000 g and a squeeze of lime if the corn is very sweet; do not boil hard after the coconut milk (it splits).
+8. To serve: 250 g per portion in a warm bowl; serve above 63 °C.
+st Soup: 0–4 °C 72 h; −18 °C 3 months. Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ da30ee99
+## SOUP
+1. Slice the onion and garlic; slice the courgettes.
+2. Sweat the onion and garlic in the oil; add the courgette 5 min; add the stock; simmer 10 min.
+3. Add the peas and basil 2 min; blend; core ≥ 75 °C (record); cool fast below 10 °C within 90 min to keep the colour.
+4. Bake 10 discs of grated vegetarian hard cheese (6 g each) at 180 °C 6 min on paper; cool for crisps.
+5. Label with allergens (milk, celery).
+6. To serve: reheat to 75 °C; 300 ml soup in a warm bowl, 1 cheese crisp, 2 basil leaves; serve above 75 °C at the pass.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ d4f6f846
+## SOUP
+1. Snap off the woody ends (use in stock); cut off the tips; blanch the tips 2 min; refresh for garnish.
+2. Slice the leek, shallot and stems; dice the potato.
+3. Sweat the leek and shallot in the butter; add the potato, stems and stock; simmer 15 min.
+4. Blend smooth with the cream; pass; season; core ≥ 75 °C (record).
+5. Mix the crème fraîche with chopped chives; keep at 0–4 °C.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+7. To serve: 300 ml per portion in a warm bowl, 3 asparagus tips and 10 g chive crème fraîche.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 23b62a0a
+## SOUP
+1. Slice the celery and onion; sweat in the butter 12 min without colour.
+2. Add the diced potatoes and stock; simmer 20 min; blend smooth; pass through a fine sieve (celery fibres).
+3. Add the cream; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+## CROUTONS
+1. Cut the bread into 1 cm cubes; toast in the butter until golden; crumble the cheese over while hot.
+2. Label with allergens (gluten, milk, celery).
+## SERVICE
+1. To serve: 300 g soup in a warm bowl, 3 blue cheese croutons, 1 celery leaf; serve above 75 °C at the pass.
+st 0–4 °C 72 h; reheat to ≥ 75 °C. Freezes −18 °C 2 months (without cream best).
+
+@@ 99ef25dc
+## SOUP
+1. Slice the fennel (keep the fronds) and the onion; dice the potato.
+2. Sweat the fennel and onion in the butter 12 min without colour.
+3. Add the potato and stock; simmer 25 min.
+4. Blend smooth; pass through a sieve; add the cream, pastis and zest; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+6. To serve: 250 g per portion in a warm bowl with fennel fronds and dill.
+st 0–4 °C 72 h.
+
+@@ 3f7a2242
+## SOUP
+1. Slice the onion and garlic; sweat in the butter 10 min; add the curry powder 2 min.
+2. Peel and chop the parsnip and apple; add; cover with the stock; simmer 25 min until soft.
+3. Blend smooth; add the cream; correct salt and consistency; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+5. To serve: 250 g per portion in a warm bowl, finished with chopped coriander.
+st 0–4 °C 72 h; freeze −18 °C 3 months; reheat once to ≥ 75 °C.
+
+@@ d865fcf5
+## SOUP
+1. Wash the lentils until the water runs clear; pick out any stones.
+2. Sweat the onion, carrot and garlic in the oil 6 min.
+3. Add the cumin; fry 30 s.
+4. Add the lentils, potatoes and stock; simmer 30–35 min until completely soft.
+5. Blend smooth; correct the salt; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or blast-chill below 10 °C within 90 min; label with allergens (celery).
+7. To serve: 320 g per portion in a warm bowl; serve above 63 °C.
+st Soup: 0–4 °C 72 h; −18 °C 3 months. Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ 10dc22fe
+## SOUP
+1. Brush the porcini clean; slice; keep 50 g of the best slices for garnish.
+2. Sauté the porcini and shallot in the butter over high heat until golden.
+3. Deglaze with the wine; reduce by half.
+4. Add the stock and cream; simmer 10 min.
+5. Blend partially, leaving some texture; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C, or blast-chill below 10 °C within 90 min; label with allergens (milk, sulphites; check the stock label for celery).
+## SERVICE
+1. To serve: 330 g soup in a warm bowl, 2 g truffle oil and 5 g sautéed porcini; serve above 75 °C at the pass.
+st Soup: 0–4 °C 72 h; −18 °C 3 months (freeze before adding cream). Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ 9ff707a6
+## SOUP
+1. Sweat the onion and carrot in the butter 5 min.
+2. Add the pumpkin; caramelise lightly 8 min.
+3. Add the ginger and stock; simmer 15–20 min until soft.
+4. Blend; add the cream; season with salt and white pepper; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C, or blast-chill below 10 °C within 90 min; label with allergens (milk; check the stock label for celery).
+6. To serve: 300 g per portion in a warm bowl; serve above 63 °C.
+st Soup: 0–4 °C 72 h; −18 °C 3 months (freeze before adding cream). Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ be15c8c7
+## SOUP
+1. Peel the parsnips; cut into 3 cm pieces; roast at 200 °C 30 min; shave one into ribbons and fry at 160 °C until crisp for garnish.
+2. Sweat the onion and apple in the butter; add the parsnips and stock; simmer 15 min.
+3. Blend with the milk; season; core ≥ 75 °C (record).
+4. Warm the oil with the curry powder to 60 °C; infuse 10 min; strain.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery, mustard).
+6. To serve: 300 ml soup in a warm bowl, 2 g curry oil, 3 g parsnip crisps; serve above 75 °C at the pass.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 434cfc20
+## SOUP
+1. Sauté the parsnip, celeriac and potatoes in 40 g butter to a light colour.
+2. Sweat the onion separately in 20 g butter 5 min.
+3. Combine; add the stock; simmer about 20 min until soft.
+4. Blend; add the cream; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C, or blast-chill below 10 °C within 90 min; label with allergens (milk, celery; check the stock label).
+6. To serve: 265 g per portion in a warm bowl; serve above 63 °C.
+st Soup: 0–4 °C 72 h; −18 °C 3 months (freeze before adding cream). Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ 7a9a7716
+## SOUP
+## GARNISH
+1. Roast the peeled, diced pumpkin with half the oil at 200 °C 25 min until caramelised.
+2. Sweat the onion, garlic and ginger in the rest of the oil 6 min; add the spices; cook 1 min.
+3. Add the pumpkin, stock and coconut milk; simmer 10 min; blend smooth; add the lime and salt; core ≥ 75 °C (record).
+4. Toast the pumpkin seeds 3 min; chop the coriander.
+5. Hold ≥ 63 °C max 3 h, or cool below 10 °C within 90 min; label with allergens (celery).
+6. To serve: 250 g in a warm bowl with 5 g toasted seeds and coriander.
+st 0–4 °C 72 h. Hot hold ≥63 °C max 3 h. Cooled within 90 min; reheat to ≥75 °C.
+
+@@ f09a52e4
+## CHOWDER
+1. Dice the bacon, onion and celery 5 mm; dice the potatoes 1 cm.
+2. Render the bacon; lift out a third for garnish; add the butter, onion and celery 8 min; dust with the flour 2 min.
+3. Whisk in the stock and milk; add the potatoes, thyme and two-thirds of the corn; simmer 15 min.
+4. Blend a third of the soup with the rest of the corn; return; add the cream; season; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, milk, celery).
+## SERVICE
+1. To serve: 330 g chowder in a warm bowl, 5 g crisp bacon, 1 g chives; serve above 75 °C at the pass.
+st 0–4 °C 72 h; reheat gently to ≥ 75 °C.
+
+@@ 19c46868
+## SOUP
+1. Sweat the onion, carrot and garlic in the oil 8 min.
+2. Add the tomatoes; reduce 10 min.
+3. Add the stock; simmer 10 min.
+4. Blend; add the cream.
+5. Correct the acidity with the sugar; season; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C, or blast-chill below 10 °C within 90 min; label with allergens (milk; check the stock label for celery).
+7. Taste after blending: if the tomatoes are sharp add the sugar 5 g at a time; adjust the body with 50 g hot stock per 1,000 g; pass through a fine sieve for a smooth finish.
+8. To serve: 280 g per portion in a warm bowl; serve above 63 °C.
+st Soup: 0–4 °C 72 h; −18 °C 3 months (freeze before adding cream). Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ 61493dec
+## SOUP
+1. Wash the watercress 3 times; keep 20 leaves for garnish.
+2. Sweat the onion in the butter; add the diced potato and stock; simmer 15 min.
+3. Add the watercress (stems and leaves) 2 min only; blend immediately to keep green.
+4. Add the milk and nutmeg; season; core ≥ 75 °C (record).
+5. Cool quickly below 10 °C within 90 min if holding (colour); label with allergens (milk, celery).
+6. To serve: 300 ml soup in a warm bowl, 10 g crème fraîche swirl, 2 watercress leaves; serve above 75 °C at the pass.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 62757869
+## SOUP
+1. Poach the chicken in the stock with the sliced ginger 15 min; core ≥ 75 °C (record); shred.
+2. Blend a third of the corn to a coarse purée; add all the corn to the stock; simmer 5 min; season with soy.
+3. Thicken with the starch slaked in 80 g cold water; boil 1 min.
+4. Drizzle in the beaten egg in a thin stream while stirring; return the chicken.
+5. Finish with sesame oil, white pepper and spring onion.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, soya, celery, sesame).
+7. To serve: 300 ml soup in a warm bowl, 1 g spring onion; serve above 75 °C at the pass.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 726a097e
+## SOUP
+1. Dice the bacon; render 8 min; keep a third for garnish.
+2. Dice the onion, carrot and celery; sweat in the bacon fat 8 min; add the garlic, paprika and tomato paste.
+3. Add the rinsed lentils, stock and bay; simmer 25 min; blend half for body; season; core ≥ 75 °C (record).
+4. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (celery).
+## SERVICE
+1. To serve: 330 g soup in a warm bowl, 5 g crisp bacon, 0.3 g smoked paprika; serve above 75 °C at the pass.
+st 0–4 °C 72 h; reheat to ≥ 75 °C. Freezes −18 °C 3 months.
+
+@@ 26fddd48
+## SOUP
+1. Simmer the beef in the stock 1 h until tender; core ≥ 75 °C (record); slice into strips.
+2. Slice the onion; cut the bacon and sausages into strips; julienne the gherkins.
+3. Fry the onion, bacon and sausage 6 min; add the paste and gherkins; cook 5 min.
+4. Combine with the stock, brine, olives and capers; simmer 10 min; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+6. To serve: 300 ml per portion in a warm bowl with a lemon slice, 15 g sour cream and dill.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 54d4c11a
+## SOUP
+1. Heat the coconut milk and stock with the lemongrass, galangal and lime leaves to a simmer; infuse 5 min.
+2. Add the chicken; simmer 6–8 min; core ≥ 75 °C (record).
+3. Season with fish sauce and lime juice off the heat.
+4. Hold ≥ 63 °C without boiling, or blast-chill below 10 °C within 90 min.
+5. Label with allergens (fish; check the stock label for celery); aromatics are not eaten.
+6. To serve: 440 g per portion in a warm bowl with fresh coriander; serve above 63 °C.
+st Soup: 0–4 °C 72 h; −18 °C 3 months. Reheat to 75 °C core; hold at ≥ 63 °C.
+
+@@ 04e0c74b
+## SOUP
+1. Bring the stock to the boil with the lemongrass, galangal and lime leaves; infuse 5 min.
+2. Stir in the tom yum paste, then the coconut milk.
+3. Keep the prawns at 0–4 °C; add 2–3 min until opaque; core ≥ 63 °C (record).
+4. Balance with lime juice; no added salt, the paste seasons the soup.
+5. Cool any broth without prawns below 10 °C within 90 min; label with allergens (crustaceans; check paste and stock labels).
+6. To serve: 390 g per portion in a warm bowl with 80 g prawns; serve at once.
+st Broth without prawns: 0–4 °C 72 h; −18 °C 3 months. Cook prawns to order; cooked soup with prawns: 0–4 °C 24 h, reheat to 75 °C.
+
+@@ 9e728b69
+## SOUP
+1. Skin and crumble the sausage; brown 6 min; lift out; sweat the onion and garlic in the fat 5 min.
+2. Slice the potatoes 5 mm; add with the stock; simmer 15 min.
+3. Strip and shred the kale; add with the sausage, chilli and cream; simmer 5 min; core ≥ 75 °C (record).
+4. Season; hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (milk, celery).
+5. To serve: 300 ml soup in a warm bowl, 5 g grated hard cheese, 0.5 g chilli flakes; serve above 75 °C at the pass.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ a44be861
+## SOUP
+1. Simmer the sausage and bacon in the water with the bay 20 min; slice the sausage.
+2. Add the chopped onion, garlic and diced potatoes; cook 15 min.
+3. Shake the żur; stir in with the marjoram; simmer 10 min; core ≥ 75 °C (record).
+4. Add the horseradish and cream off the boil; season.
+5. Boil the eggs 10 min; cool; peel; halve.
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (gluten, egg, milk).
+7. To serve: 300 ml per portion in a warm bowl with sausage slices and half a boiled egg.
+st Cooked 0–4 °C 72 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
+
+@@ 27cc2c76
+## SALMOREJO
+1. Wash the tomatoes; blend; pass through a sieve.
+2. Soak the crustless bread in the tomato 10 min; add the garlic and salt; blend; stream in the oil until thick and glossy.
+3. Season with the vinegar; chill 2 h to 4 °C (record).
+## GARNISH
+1. Boil the eggs 10 min; cool in iced water; peel; chop fine; keep at 0–4 °C.
+2. Cut the jamón into thin strips; label with allergens (gluten, egg, sulphites).
+3. To serve: 200 g per portion in a chilled bowl, topped with 15 g egg, 8 g jamón strips and a drop of oil; serve cold.
+st 0–4 °C 48 h.
+
+@@ e516373c
+## BROTH
+1. Soak the beans 12 h at 0–4 °C; soak the ham hock 6 h.
+2. Simmer the meats in the water 1 h, skimming; add the beans and lard; simmer 1 h more; core ≥ 75 °C (record).
+## FINISH
+1. Add the potatoes in chunks and the shredded greens; simmer 25 min.
+2. Lift the meats; bone and dice; return; correct salt.
+3. Rest 30 min before service (traditionally served the next day); cool below 10 °C within 90 min if kept.
+4. Label: no declared allergens.
+5. To serve: 380 g caldo in a warm clay bowl; serve above 75 °C at the pass.
+st 0–4 °C 72 h.
+
+@@ 7f53e11f
+## BEANS
+1. Soak the beans 12 h at 0–4 °C; drain.
+2. Start in cold water with the whole onion, bay and the belly; simmer gently 2 h 30 min, adding 30–50 ml cold water whenever it boils hard ("asustar").
+3. Add the chorizo and ear for the last 45 min, the morcilla for the last 15 min.
+4. Fry the sliced garlic in the oil; add the paprika off the heat; stir in; salt at the end; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 380 g judiones in a warm clay bowl with the meats sliced on top; serve above 63 °C.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C.
+
+@@ 099cdbdd
+## STEW
+1. Soak the choriceros in hot water 1 h; scrape out the pulp.
+2. Sweat the onion, pepper and garlic in the oil 15 min; add the chorizo in 2 cm slices 5 min; add the paprikas and pepper pulp.
+3. Break the potatoes into chunks ("chascadas"); add with the bay and water just to cover.
+4. Simmer 30 min, shaking the pot, until the sauce thickens from the starch; core ≥ 75 °C (record); rest 10 min.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 380 g patatas a la riojana in a warm clay bowl, 1 g parsley; serve above 63 °C.
+st 0–4 °C 72 h.
+
+@@ bb884628
+## SOUP
+1. Simmer the desalted cod in the water 5 min; lift out; flake, removing bones and skin; keep the water.
+2. Sweat the leeks in 3 cm pieces with the garlic in the oil 10 min; add the carrot and broken potato chunks.
+3. Add the cod water; simmer 25 min until the potatoes break.
+4. Return the cod; correct salt; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (fish).
+6. To serve: 330 g porrusalda in a warm bowl, 2 g olive oil; serve above 75 °C at the pass.
+st 0–4 °C 72 h.

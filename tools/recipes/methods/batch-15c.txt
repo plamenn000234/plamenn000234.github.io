@@ -1,0 +1,319 @@
+#! Method rewrite batch 15c · 04.12.2026 · BBQ rubs, mops and sauces, pub sauces and pickles, festive sauces, fine-dining butter sauces, foams, jus and glaces.
+
+@@ 1abb7dea
+## DIP
+1. Weigh all ingredients into a stainless pan (vinegar attacks aluminium).
+2. Simmer 5 min, stirring, until the sugar dissolves; core ≥ 75 °C (record).
+3. Cool below 10 °C within 90 min; bottle in clean squeeze bottles.
+4. Rest 24 h at 0–4 °C to marry; shake before use.
+5. Label with name, date and use-by; no declared allergens.
+6. Use as a mop for pork shoulder, to dress chopped pork and in red slaw; decant per service, never return used sauce to the batch.
+7. To serve: 30 g per portion over chopped pork or in slaw.
+st 0–4 °C 1 month.
+
+@@ 4544caf4
+## RUB
+1. Break up any lumps in the brown sugar with your fingers or a sieve.
+2. Sift all ingredients together; mix thoroughly in a dry bowl.
+3. Store airtight, dry and dark; label with name, date, use-by and allergens (celery, mustard).
+4. Decant the amount needed per cook into a separate bowl; never put hands that have touched raw meat into the main batch.
+5. Apply about 30 g per kg to ribs or pork 1–12 h before smoking; keep the meat at 0–4 °C while it rests.
+6. Reserve a clean portion to dust after cooking.
+7. To serve: 15 g per 300 g ribs or pork, rubbed on before smoking.
+st Airtight, dry, dark, 3 months. Label with allergens (celery, mustard).
+
+@@ c336706c
+## SAUCE
+1. Wear gloves; smoke the whole jalapeños at 100 °C 45 min; stem them (seed half for less heat).
+2. Chop the onion and garlic.
+3. Simmer the jalapeños with the onion, garlic, vinegar, salt and sugar 15 min.
+4. Blend smooth with the lime juice; sieve.
+5. Bring back to the boil; hot-fill sterilised bottles at ≥ 85 °C (record); cap; invert 5 min.
+6. Label with name, date and use-by; no declared allergens; opened bottles at 0–4 °C.
+7. To serve: 20 g per portion in a bottle on the table.
+st Sealed 3 months; opened 0–4 °C 1 month.
+
+@@ 9de3ff37
+## SMOKY BBQ SAUCE
+1. Keep the mayonnaise at 0–4 °C; weigh all ingredients.
+2. Whisk all ingredients to a smooth sauce.
+3. Cover and chill at least 1 h at 0–4 °C before service (record).
+4. Label with name, date, use-by and allergens (egg, mustard; check mayonnaise, ketchup and BBQ sauce labels).
+5. Hold at 0–4 °C; take out only what is needed per service; discard any left at room temperature longer than 2 h.
+6. To serve: 30 g per portion on a beef burger bun or in a ramekin.
+st Smoky BBQ sauce: 0–4 °C 72 h. Not suitable for freezing.
+
+@@ adc305ed
+## MOP
+1. Slice the onions, garlic and lemon.
+2. Simmer all ingredients with the sliced lemon 15 min; core ≥ 75 °C (record).
+3. Keep warm at ≥ 63 °C during the cook in a covered pot.
+4. Mop brisket or beef ribs every 45–60 min after the bark sets, using a clean mop dipped from a small decanted bowl.
+5. Discard any mop that touched raw meat; never reuse as a sauce.
+6. Cool unused, untouched mop below 10 °C within 90 min; label with allergens (fish, milk, celery).
+7. To serve: 50 g per portion mopped on brisket during smoking; discard what is left after the cook.
+st 0–4 °C 72 h unused.
+
+@@ 24d2ed61
+## RUB
+1. Weigh the salt, pepper and garlic; mix in a dry bowl.
+2. Fill a dredger; store the rest airtight, labelled with name, date and use-by; no declared allergens.
+3. Pat the meat dry; keep at 0–4 °C until rubbing.
+4. Use about 12 g per kg on brisket, beef ribs and chuck; apply evenly 1 h before smoking.
+5. Never return the dredger contents to the main batch after use near raw meat.
+6. To serve: 12 g per portion of brisket or beef ribs, applied evenly before smoking.
+st Airtight 6 months.
+
+@@ 71aa7300
+## BEANS
+1. Dice the onion fine; sweat in the oil 5 min without colour.
+2. Add the passata, sugar, vinegar, paprika, salt and water; simmer 10 min; blend smooth.
+3. Drain the beans; add; simmer gently 15 min until the sauce coats the beans; core ≥ 75 °C (record).
+4. Adjust the sweet-sour balance.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label: no declared allergens.
+6. To serve: 100 g beans in a warm ramekin beside breakfast or BBQ; serve above 63 °C.
+st 0–4 °C 72 h; reheat core ≥ 75 °C once only.
+
+@@ aac673b3
+## CHUTNEY
+1. Peel and dice the apples, swede, carrots and onion 5 mm; chop the dates.
+2. Simmer everything 1 h 30 min, stirring every 10 min, until thick and dark and a spoon drawn across leaves a clear trail.
+3. Sterilise jars at 120 °C 15 min; pot the chutney at ≥ 85 °C (record); seal at once.
+4. Label with name, date and allergens (gluten from malt vinegar, mustard, sulphites).
+5. Mature 2 weeks before use.
+6. Opened jars at 0–4 °C 4 weeks; use a clean spoon.
+7. To serve: 30 g in a ramekin on a ploughman's board with Cheddar, ham and bread.
+st Sealed jars ambient 6 months; opened 0–4 °C 4 weeks.
+
+@@ e55e0059
+## SAUCE
+1. Pare the orange and lemon zest; shred very fine; blanch 2 min; drain.
+2. Juice the oranges and lemon; chop the shallots fine.
+3. Melt the jelly with the port, citrus juice, shallot, mustard and ginger; simmer 5 min; core ≥ 75 °C (record).
+4. Add the zest; cool below 10 °C within 90 min.
+5. Store at 0–4 °C; label with name, date, use-by and allergens (mustard, sulphites).
+6. To serve: 30 g per portion beside ham, game terrine or cold meats; serve at room temperature.
+st 0–4 °C 14 days.
+
+@@ c84c8d4a
+## SAUCE
+1. Peel the horseradish; grate just before mixing (wear eye protection; the fumes sting).
+2. Toss at once with the vinegar to keep it pale.
+3. Whip the cream lightly; fold in the crème fraîche, horseradish, mustard, sugar and salt.
+4. Keep at 0–4 °C; label with name, date, use-by and allergens (milk, mustard, sulphites).
+5. Taste after 30 min: heat fades as it stands; add more fresh horseradish if needed.
+6. To serve: 25 g per portion beside roast beef or smoked fish, chilled.
+st 0–4 °C 72 h.
+
+@@ 860f0c8c
+## SAUCE
+1. Melt the sugar, butter and syrup over medium heat, stirring, until the sugar dissolves; boil 3 min to a deep amber.
+2. Off the heat whisk in the cream carefully (it spits); return to the boil 2 min until glossy; core ≥ 75 °C (record).
+3. Add the vanilla and salt.
+4. Hold in a bain-marie at ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+5. Label with allergens (milk).
+6. To serve: 40 g warm per portion over sponge, ice cream or waffles.
+st 0–4 °C 2 weeks in a sealed container. Reheat gently to ≥75 °C, stirring.
+
+@@ cc8aa4e5
+## RED VINEGAR & GINGER
+1. Julienne the ginger fine; mix into the vinegar with the sugar; rest 1 h.
+## CHILLI OIL
+1. Heat the oil with the Sichuan pepper, star anise and sliced garlic to 120 °C; infuse 15 min.
+2. Strain; heat to 160 °C; pour over the chilli, sesame and salt in a heatproof bowl; cool; never leave unattended.
+## SWEET SOY
+1. Simmer the soy, sugar and water until the sugar dissolves; cool.
+## HOT MUSTARD
+1. Mix the mustard powder to a paste with cold water; rest 10 min to develop heat.
+2. Label each with name, date and allergens (gluten, soya, mustard, sesame).
+3. To serve: 20 g per portion in four small dishes (5 g red vinegar and ginger, 7 g chilli oil, 6 g sweet soy, 2 g hot mustard).
+st Chill 0–4 °C: vinegar 1 week, chilli oil 1 month, sweet soy 2 weeks, mustard 48 h.
+
+@@ 4f97fcfc
+## BRANDY BUTTER
+1. Beat the soft butter until pale; add the icing sugar; beat in the brandy slowly.
+2. Pipe 10 g rosettes; chill at 0–4 °C.
+## BRANDY SAUCE
+1. Slake the cornflour with 100 g of the milk.
+2. Boil the remaining milk, cream and sugar; whisk in the slaked cornflour; simmer 2 min, whisking; core ≥ 75 °C (record).
+3. Off the heat add the butter and brandy.
+4. Hold at 63–70 °C max 2 h, or cool below 10 °C within 90 min; label both with allergens (milk); contains alcohol.
+5. To serve: 20 g per portion (one brandy-butter rosette or a spoon of warm brandy sauce) beside Christmas pudding or mince pies.
+st Brandy butter 0–4 °C 3 weeks. Sauce 0–4 °C 72 h.
+
+@@ f4aaba0f
+## SAUCE
+1. Bring the sugar, orange juice, water and cinnamon to the boil.
+2. Add the cranberries; simmer 10–12 min until most berries burst and the sauce thickens (it sets more on cooling); core ≥ 75 °C (record).
+3. Remove the cinnamon; add the zest.
+4. Cool below 10 °C within 90 min; store at 0–4 °C.
+5. Label with name, date and use-by; no declared allergens.
+6. To serve: 35 g per portion in a sauce boat beside roast turkey, goose, ham or cheese, at room temperature.
+st 0–4 °C 2 weeks; freeze 3 months.
+
+@@ b16bcbc1
+## GRAVY
+1. Chop the wings and neck; keep the giblets (no liver); roast with the chopped vegetables at 200 °C 40 min.
+2. Cover with the water; add the herbs; simmer 2 h, skimming; strain.
+3. Cook the flour in 50 g turkey roasting fat 2 min; deglaze with the port.
+4. Whisk in the hot stock; simmer 10 min; season; strain; core ≥ 75 °C (record).
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min; label with name, date, use-by and allergens (gluten, celery, sulphites).
+6. To serve: 60 ml per portion in a warm sauce boat beside the roast turkey.
+st 0–4 °C 4 days; freeze 3 months.
+
+@@ af50b2a6
+## SAUCE
+1. Dice the butter; cold-smoke 20 min with smouldering oak chips in a smoking gun or a covered hotel pan; chill at 0–4 °C.
+2. Chop the shallots; reduce with the wine and vinegar to 30 g.
+3. Add the cream; boil 30 s.
+4. Whisk in the smoked butter piece by piece at 65 °C; never above 70 °C (it splits); pass; season with lemon and salt.
+5. Hold at 60–65 °C max 2 h; discard leftovers after service.
+6. Label with allergens (milk, sulphites).
+7. To serve: 25 ml per portion spooned over scallops, leeks or white fish.
+st Make to order, or hold at 60–65 °C ≤ 2 h; siphon bases 0–4 °C 48 h; discard leftovers after service.
+
+@@ 4d0086db
+## SAUCE
+1. Dill oil: blend the dill with the oil at 70 °C 3 min; strain through a coffee filter; chill quickly to keep it green.
+2. Season the buttermilk with the crème fraîche, lemon and salt; keep at 0–4 °C.
+3. Label both with the date and allergens (milk).
+4. Plate cold: pour the buttermilk, then break it with drops of dill oil.
+5. Hold at 0–4 °C; discard leftovers after service.
+6. To serve: 30 ml per portion with raw fish or spring vegetables, dill-oil drops on top.
+st Hold 0–4 °C, use within 48 h; discard leftovers after service.
+
+@@ 857457e4
+## BEURRE BLANC
+1. Chop the shallots fine; reduce with the wine and vinegar to 30 g.
+2. Add the cream; boil 30 s.
+3. Off the heat whisk in the cold diced butter piece by piece at 60–65 °C; pass; season with lemon (no salt: caviar is salty).
+4. Hold the base at 55–60 °C max 2 h; keep the caviar tin on ice at 0–4 °C.
+5. Label with allergens (fish, milk, sulphites).
+6. At the pass fold in the caviar and chopped chives; do not heat after adding.
+7. To serve: 40 g per portion spooned over the fish.
+st Base held at 55–60 °C max 2 h; caviar added to order.
+
+@@ f3fc671b
+## AIR
+1. Use any flavourful thin liquid (stock, citrus juice, dashi, milk); season it strongly.
+2. Warm the stock to 50 °C; add the lemon juice, butter, salt and lecithin; blend to dissolve.
+3. At 45–55 °C hold a stick blender at the surface, tilting the jug, to draw in air.
+4. Rest 1 min; spoon off only the stable bubbles; re-blend between plates.
+5. Hold the base at 60–65 °C max 2 h, or cool below 10 °C within 90 min; label with allergens (fish, soya, milk).
+6. To serve: 10 ml air per portion spooned on at the pass.
+st Make to order, or hold at 60–65 °C ≤ 2 h; siphon bases 0–4 °C 48 h; discard leftovers after service.
+
+@@ 901962e1
+## BUTTER
+1. Remove the stomach sacs from the heads; dry the shells at 160 °C 20 min; crush.
+2. Cook with the butter at 90 °C 1 h without browning.
+3. Add the tomato paste and brandy; add the water; simmer 10 min.
+4. Pass through muslin; chill to 0–4 °C; lift off the set orange butter; discard the water.
+5. Label with allergens (crustaceans, milk).
+6. Use only shells from lobsters cooked the same day or kept at 0–4 °C max 24 h; discard any with an off smell.
+7. To serve: 20 g per portion to mount bisque or sauces, or to glaze lobster.
+st 0–4 °C 14 days; −18 °C 3 months.
+
+@@ 832e9f16
+## SAUCE
+1. Chop the shallots; sweat in the butter 3 min.
+2. Deglaze with 150 ml vin jaune; reduce by three-quarters; add the stock; reduce by half; add the cream; simmer to nappe.
+3. Sauté the morels or mushrooms separately; add.
+4. Finish with the last 50 ml vin jaune off the heat (aroma) and lemon; core ≥ 75 °C before the wine (record).
+5. Hold at 60–65 °C max 2 h; label with allergens (milk, celery, sulphites).
+6. To serve: 40 ml per portion spooned over chicken or turbot.
+st Make to order, or hold at 60–65 °C ≤ 2 h; siphon bases 0–4 °C 48 h; discard leftovers after service.
+
+@@ 26202974
+## BUTTER
+1. Keep the uni at 0–4 °C; check it is firm and sweet-smelling.
+2. Push the uni through a fine sieve; beat into the soft butter with the lemon and a little salt.
+3. Roll into a log in film; chill at 0–4 °C.
+4. Label with the date and allergens (milk); sea urchin is an echinoderm, not a declared allergen; tell guests.
+5. Slice the chilled log into 15 g discs; keep on a tray at 0–4 °C during service and return to the fridge within 2 h.
+6. Taste before rolling: uni varies in salt, so adjust with lemon and salt sparingly.
+7. To serve: 15 g per portion, melted into pasta or on hot fish at the pass.
+st 0–4 °C 72 h; −18 °C 1 month.
+
+@@ d80cde96
+## SAUCE
+1. Chop the shallots; sweat with the vadouvan 2 min.
+2. Deglaze with the wine; add the fish stock; reduce to 60 ml; add the cream; boil.
+3. Mount with cold butter at 65 °C; pass; season with lime and salt.
+4. Hold at 60–65 °C max 2 h; discard leftovers after service.
+5. Label with allergens (fish, milk, mustard, sulphites).
+6. Taste and adjust the spice: vadouvan strength varies, add up to 2 g more with the shallots next time if the sauce is mild.
+7. To serve: 25 ml per portion spooned around scallops, monkfish or cauliflower.
+st Make to order, or hold at 60–65 °C ≤ 2 h; siphon bases 0–4 °C 48 h; discard leftovers after service.
+
+@@ a2ee5bfa
+## ESPUMA
+1. Peel the potatoes; boil in salted water until soft; drain; pass through a ricer while hot.
+2. Whisk in the hot milk, cream and butter; season strongly; pass through a fine chinois (no lumps: they block the nozzle); core ≥ 75 °C (record).
+3. Fill the siphon two-thirds; charge twice; shake; hold in a 65 °C bain-marie max 2 h.
+4. Label with allergens (milk).
+5. To serve: 40 g per portion piped at the pass, finished with brown butter and chives.
+st Make to order, or hold at 60–65 °C ≤ 2 h; siphon bases 0–4 °C 48 h; discard leftovers after service.
+
+@@ 94236648
+## JUS
+1. Roast the bones at 220 °C 40 min; soak the marrow (from 2 canoe-cut bones) in salted iced water at 0–4 °C; dice.
+2. Colour the shallots, garlic and mushroom trimmings in the roasting fat; deglaze with Madeira and wine; reduce to a glaze.
+3. Add the stock and bones; simmer 3 h, skimming; pass; reduce to nappe (about 1 l).
+4. Cool below 10 °C within 90 min in labelled 500 ml tubs, or hold at ≥ 63 °C.
+5. To order: warm the jus to ≥ 75 °C (record); whisk in the diced marrow off the heat; add a drop of vinegar.
+6. Label with allergens (celery, sulphites).
+7. To serve: 30 g per portion beside the meat.
+st 0–4 °C 72 h. Chill below 10 °C within 90 min; or −18 °C 3 months in labelled 500 ml tubs. Finish and mount to order.
+
+@@ e5e9d48e
+## JUS
+1. Chop the carcasses small; roast in the duck fat in a rondeau to deep golden; pour off the fat.
+2. Add the shallots and garlic; colour; deglaze with the port, then the wine; reduce to a glaze.
+3. Add the stock; simmer 2 h, skimming; infuse the juniper, zest and thyme 10 min; pass.
+4. Reduce to nappe (about 1 l); cool below 10 °C within 90 min in labelled tubs.
+5. To order: reheat to ≥ 75 °C (record); mount 10 g butter per 150 ml; 2 drops vinegar.
+6. Label with allergens (milk, celery, sulphites).
+7. To serve: 30 g per portion beside the duck.
+st 0–4 °C 72 h. Chill below 10 °C within 90 min; or −18 °C 3 months in labelled 500 ml tubs. Finish and mount to order.
+
+@@ 67066e8f
+## JUS
+1. Roast the bones at 220 °C 45 min; sweat the onion, garlic and apple in the roasting fat.
+2. Deglaze with the vinegar, juice and wine; reduce by half; add the stock; simmer 3 h; pass.
+3. Reduce to nappe; cool below 10 °C within 90 min in labelled tubs.
+4. To order: reheat to ≥ 75 °C (record); infuse the sage 5 min; whisk in the mustard and butter.
+5. Label with allergens (milk, celery, mustard, sulphites).
+6. To serve: 30 g per portion beside roast pork.
+st 0–4 °C 72 h. Chill below 10 °C within 90 min; or −18 °C 3 months in labelled 500 ml tubs. Finish and mount to order.
+
+@@ 561050bd
+## JUS
+1. Soak the frames 1 h in iced water at 0–4 °C; dry; roast at 220 °C 20 min until golden (no longer: bitterness).
+2. Sweat the shallots and mushrooms in the oil; add the wines; reduce to a syrup.
+3. Add the bones and stock; simmer 30 min only; pass.
+4. Reduce to nappe; cool below 10 °C within 90 min in labelled tubs.
+5. To order: reheat to ≥ 75 °C (record); mount with cold butter.
+6. Label with allergens (fish, milk, celery, sulphites).
+7. To serve: 25 ml per portion beside turbot, brill or monkfish.
+st 0–4 °C 72 h. Chill below 10 °C within 90 min; or −18 °C 3 months in labelled 500 ml tubs. Finish and mount to order.
+
+@@ bf39cdc7
+## JUS
+1. Roast the mushrooms, onion and carrots with the oil at 220 °C 40 min until very dark; add the tomato paste for the last 10 min.
+2. Deglaze with the wine; add the water, soaked porcini and kombu; remove the kombu at 60 °C.
+3. Simmer 1 h; press through a chinois.
+4. Reduce by two-thirds with the soy and black garlic; blend; set lightly with the slaked starch; boil 1 min; core ≥ 75 °C (record).
+5. Cool below 10 °C within 90 min in labelled tubs; label with allergens (gluten, soya, sulphites); vegan.
+6. To serve: 30 g per portion reheated to ≥ 75 °C, beside the vegetables or plant protein.
+st 0–4 °C 72 h. Chill below 10 °C within 90 min; or −18 °C 3 months in labelled 500 ml tubs. Finish and mount to order.
+
+@@ 22d24ae0
+## SAUCE
+1. Chop the shallots; sweat in the butter; deglaze with the Madeira; reduce by two-thirds.
+2. Add the demi-glace; simmer 10 min; core ≥ 75 °C (record); pass.
+3. Cool below 10 °C within 90 min if made ahead; reheat to ≥ 75 °C before the truffle.
+4. Off the heat add the chopped truffle and truffle paste; infuse 10 min; mount with cold butter to order; never boil.
+5. Label with allergens (milk, celery, sulphites).
+6. To serve: 30 ml per portion beside beef fillet or poultry.
+st 0–4 °C 72 h. Chill below 10 °C within 90 min; or −18 °C 3 months in labelled 500 ml tubs. Add truffle after reheating; never boil.
