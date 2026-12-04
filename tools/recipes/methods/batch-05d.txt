@@ -1,0 +1,330 @@
+#! Method rewrite batch 05d · 04.12.2026 · Japanese, Korean, Malaysian, Thai, Vietnamese and Persian cards.
+
+@@ 01d4aa8a
+## AGEDASHI · 10 PORTIONS
+1. Press the tofu 20 min between towels under a light tray; cut into 4 cm cubes; keep at 0–4 °C.
+2. Tsuyu: bring dashi, soy and mirin to a simmer; keep hot ≥ 63 °C.
+3. Grate the daikon and ginger; drain the daikon lightly; slice the spring onion fine.
+4. To order: dust the tofu in potato starch; rest 1 min; dust again.
+5. Fry at 175 °C 2–3 min until crisp but pale; drain on a rack.
+6. To serve: 200 g per portion: tofu in a warm bowl, 60 g hot tsuyu poured around (not over), topped with daikon, ginger, spring onion and bonito; serve at once.
+st Fry to order.
+
+@@ a4e5aec2
+## ASAZUKE · 1 KG
+1. Cut the cucumber into 1.5 cm slanting pieces, daikon and carrot into 4 mm half-moons, and the napa cabbage into 3 cm squares.
+2. Cut the kombu into thin strips with scissors; slice the chilli.
+3. Put everything in a zip bag with the salt and vinegar; massage 1 min; press out the air.
+4. Pickle 3–12 h at 0–4 °C under a light weight.
+5. Squeeze lightly; discard the liquid; label with name, date and use-by.
+6. To serve: 40 g per portion in a small bowl with rice or as part of a set meal.
+st 0–4 °C 72 h.
+
+@@ ee596d7b
+## SUSHI RICE
+1. Wash the rice until the water runs clear; drain 30 min; cook (12 min + 10 min rest).
+2. Dissolve sugar and salt in the vinegar; cut into the hot rice in a hangiri while fanning to body temperature.
+3. Cover with a damp cloth; hold at room temperature max 4 h; 200 g per bowl.
+## TOPPINGS · 10
+1. Use sashimi-grade, previously frozen fish (parasite control) held at 0–2 °C (record).
+2. Slice salmon and tuna 1 cm; halve scallops (5 salmon, 5 tuna, 3 scallop pieces per bowl).
+3. Beat the eggs with a little sugar and salt; cook a thin tamagoyaki; cut into ribbons.
+4. Slice the cucumber thin; shred the nori.
+5. Scatter nori on the rice; arrange fish, ikura, tamago, cucumber, gari and wasabi.
+6. To serve: 380 g per portion (200 g sushi rice, 180 g toppings) in a lacquer bowl, soy alongside; serve at once.
+st Raw fish 0–2 °C, sashimi grade, previously frozen. Assemble to order.
+
+@@ 04f25464
+## GOMA-AE · 10 PORTIONS
+1. Wash the spinach; keep the stems together.
+2. Blanch 30 s in salted boiling water; shock in iced water; squeeze tightly; cut into 4 cm lengths.
+3. Toast the sesame in a dry pan until golden and popping.
+4. Grind in a suribachi to a coarse paste; mix with soy, sugar and mirin.
+5. Keep the spinach at 0–4 °C; dress just before serving (it weeps if dressed early).
+6. To serve: 70 g per portion shaped into small logs in a small bowl, dressing spooned over.
+st Spinach: 0–4 °C 24 h. Dress to order.
+
+@@ 126bdc9c
+## KAKEJIRU & AGE
+1. Heat the dashi with usukuchi, mirin and salt to a simmer; keep ≥ 75 °C.
+2. Pour boiling water over the tofu puffs to remove excess oil; squeeze.
+3. Simmer the puffs in water, soy and sugar 10 min until absorbed and glossy; cut each in half.
+## BOWL · PER 10
+1. Slice the negi thin; slice the fish cake.
+2. Boil the udon 1–2 min; drain well.
+3. Bowl: udon, 400 g hot broth, 2 pieces age, fish cake and negi.
+4. To serve: 600 g per portion: udon in a warm deep bowl, 400 g hot kakejiru, sweet age on top, spring onion and shichimi; serve at once.
+st Broth: 0–4 °C 72 h.
+
+@@ 4ed9e270
+## SHARI · 2.2 KG
+1. Wash the rice until the water runs clear; drain 30 min.
+2. Cook with the water and kombu (rice cooker, or covered pot 12 min + 10 min rest).
+3. Warm vinegar, sugar and salt until dissolved (sushi-zu).
+4. Turn the rice into a hangiri; remove the kombu; cut in the sushi-zu with a paddle while fanning to body temperature.
+5. Cover with a damp cloth; hold at room temperature (acidified, pH < 4.6) max 4 h; label the time made.
+6. To serve: 150 g per portion shaped as nigiri, rolls or a bowl base.
+st Hold covered at room temperature, max 4 h. Do not refrigerate.
+
+@@ 65403c37
+## TONKATSU · 10 PORTIONS
+1. Cut the loin into 2 cm steaks (150 g); snip the fat edge every 2 cm (stops curling); pound lightly; season.
+2. Coat in flour, beaten egg and panko, pressing the crumb on well.
+3. Fry at 165 °C 4–5 min, turning once, until deep golden.
+4. Rest 3 min on a rack (carry-over); core ≥ 68 °C (record).
+5. Slice into 2 cm strips.
+## CABBAGE
+1. Shred the cabbage very fine; soak in iced water 10 min; drain well.
+2. Cut lemon wedges; serve with tonkatsu sauce and karashi mustard.
+3. To serve: 270 g per portion (190 g tonkatsu, 80 g cabbage) on a warm plate, lemon, sauce and mustard alongside.
+st Fry to order.
+
+@@ 6cfa921e
+## KARAAGE · 10 PORTIONS
+1. Cut the thighs into 40 g pieces.
+2. Marinate with soy, sake, grated ginger and garlic and sugar 1–4 h at 0–4 °C.
+3. Drain; toss in potato starch; rest 2 min.
+4. First fry at 160 °C 3 min; rest 4 min on a rack.
+5. Second fry at 185 °C 1 min until very crisp; core ≥ 75 °C (record).
+6. Cut lemon wedges; spoon Kewpie into ramekins.
+7. To serve: 170 g per portion on a warm plate with 15 g Kewpie and a lemon wedge; serve at once.
+st Marinated raw: 0–4 °C 24 h. Fry to order.
+
+@@ 9ce0bc58
+## YAKI UDON · 10 PORTIONS
+1. Slice the pork belly 3 mm; slice cabbage 2 cm, shiitake 5 mm, carrot into batons and onion thin; slice spring onion.
+2. Mix soy, mirin, oyster sauce and sugar.
+3. Loosen the udon in hot water 30 s; drain.
+4. Per 3 portions, very hot wok: oil, pork 2 min; core ≥ 75 °C (record).
+5. Add onion, carrot and shiitake 1 min; cabbage 1 min.
+6. Add the udon and sauce; toss 2 min until glossy.
+7. To serve: 380 g per portion on a warm plate, spring onion, katsuobushi and beni shoga on top; wok to order and serve at once.
+st Cook to order.
+
+@@ a8005de8
+## ZARU SOBA · 10 PORTIONS
+1. Tsuyu: boil the mirin 1 min; add soy, sugar and dashi; simmer 2 min; cool below 10 °C within 90 min; chill.
+2. Slice the spring onion fine; cut the nori into thin strips.
+3. Cook the soba in plenty of boiling water 4–5 min.
+4. Rinse vigorously under cold water to remove starch; shock in iced water; drain well.
+5. Portion 280 g on bamboo zaru.
+6. To serve: 280 g per portion on a zaru topped with nori, 60 g cold tsuyu, negi and 2 g wasabi on the side for dipping.
+st Tsuyu: 0–4 °C 7 days. Noodles to order.
+
+@@ 75a7841f
+## DAKGALBI · 10 PORTIONS
+1. Cut the chicken into 3 cm pieces.
+2. Mix gochujang, gochugaru, soy, sugar, grated garlic and ginger and curry powder; marinate 2–12 h at 0–4 °C.
+3. Slice sweet potato 5 mm; cut cabbage into 3 cm pieces; slice onion; soak rice cakes 10 min.
+4. Heat a large pan or griddle with the oil; fry sweet potato 4 min.
+5. Add chicken and marinade 6 min.
+6. Add cabbage, onion and rice cakes; stir-fry 8 min until the potato is tender; core ≥ 75 °C (record).
+7. To serve: 380 g per portion on a hot plate or in the pan, finished with spring onion (and perilla leaves if available).
+st Marinated raw: 0–4 °C 24 h.
+
+@@ bd5b643c
+## DOENJANG JJIGAE · 10 PORTIONS
+1. Stock: simmer anchovies and kombu in the water 15 min; strain.
+2. Cut potato and courgette into 1.5 cm pieces, onion into wedges, shiitake into slices and tofu into 2 cm cubes.
+3. Dissolve doenjang and gochujang in the hot stock.
+4. Add potato and onion; simmer 8 min.
+5. Add courgette, mushrooms and crushed garlic 5 min; add tofu 3 min; core ≥ 75 °C (record).
+6. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min.
+7. To serve: 380 g per portion bubbling in a stone pot, sliced green chilli and spring onion on top, rice alongside.
+st 0–4 °C 72 h.
+
+@@ fbb88522
+## MANDU · 50 PCS
+1. Mix flour, water and salt; knead 8 min; rest 30 min; roll thin; cut 10 cm wrappers.
+2. Squeeze the tofu and chopped kimchi dry in a cloth; soak and chop the noodles.
+3. Mix pork, tofu, kimchi, noodles, chopped spring onion, garlic, soy, sesame oil and egg until sticky.
+4. Fill each wrapper with 20 g; fold into half-moons; pleat.
+5. Pan-fry in the oil 2 min; add 50 g water; cover 5 min; uncover to crisp; core ≥ 75 °C (record). Or steam 10 min.
+## DIP
+1. Mix soy, vinegar and gochugaru; keep at 0–4 °C.
+2. To serve: 6 mandu (160 g) per portion crisp side up on a warm plate, 13 g dip alongside; serve at once.
+st Raw: -18 °C 1 month.
+
+@@ 6028fa79
+## GYERAN JJIM · 10 PORTIONS
+1. Warm the dashi to 40 °C (helps an even set).
+2. Whisk the eggs with dashi, salt and fish sauce without making foam; strain through a fine sieve.
+3. Pour into small stone pots or ramekins; skim off bubbles.
+4. Steam at 90 °C 12–14 min until just set (core ≥ 75 °C, record).
+5. Or cook in a ttukbaegi over low heat, stirring, then covered, until puffed.
+6. Top with spring onion, sesame oil and seeds.
+7. To serve: 150 g per portion in the hot earthenware pot it was cooked in; serve at once.
+st Cook to order.
+
+@@ 77d5d009
+## JEYUK · 10 PORTIONS
+1. Slice the pork 3 mm while semi-frozen.
+2. Blend pear, garlic and ginger; mix with gochujang, gochugaru, soy and sugar.
+3. Marinate the pork 2–12 h at 0–4 °C.
+4. Slice the onion; cut spring onion into 4 cm lengths; wash and dry the lettuce.
+5. Stir-fry in a very hot pan in batches with the onion 4–5 min until caramelised; core ≥ 75 °C (record).
+6. Finish with spring onion, sesame oil and seeds.
+7. To serve: 250 g per portion on a warm plate with 30 g lettuce for wrapping and steamed rice.
+st Marinated raw: 0–4 °C 24 h.
+
+@@ 99d34c0d
+## NAMUL · 10 PORTIONS
+1. Spinach: blanch 30 s; shock in iced water; squeeze; dress with soy, part of the sesame oil and garlic.
+2. Sprouts: boil covered 5 min (do not lift the lid early); drain; dress with salt, sesame oil, garlic and spring onion.
+3. Radish: julienne; salt 10 min; squeeze; dress with gochugaru, vinegar and sugar.
+4. Cool all three below 10 °C within 90 min; keep at 0–4 °C separately.
+5. Toast the sesame seeds.
+6. To serve: 120 g per portion: the three namul side by side in a small dish, sesame on top.
+st 0–4 °C 48 h.
+
+@@ 21f5d248
+## SUNDUBU · 10 PORTIONS
+1. Purge the clams in salted water 1 h; discard open ones.
+2. Chilli oil: fry gochugaru and garlic in the oil on low heat 1 min.
+3. Add diced onion and courgette 2 min; add dashi, soy and fish sauce; bring to the boil.
+4. Add the clams and prawns 3 min until the clams open; core ≥ 63 °C (record); discard closed clams.
+5. Spoon in large curds of tofu; simmer 3 min.
+6. Portion into hot stone pots; crack an egg into each (60 g).
+7. To serve: 400 g per portion bubbling in the stone pot, spring onion on top, rice alongside; serve at once.
+st Cook to order.
+
+@@ c315bea0
+## CHAR KWAY TEOW · 10 PORTIONS
+1. Separate the noodle sheets by hand; slice the lap cheong thin; cut chives into 4 cm lengths.
+2. Mix soy, dark soy, kecap manis and sambal.
+3. Per 2 portions, very hot wok: lard, garlic, sausage 30 s, prawns 1 min.
+4. Add noodles and sauce; toss and char 1 min.
+5. Push aside; scramble 2 eggs; fold in.
+6. Add sprouts and chives 30 s; core ≥ 75 °C (record).
+7. To serve: 320 g per portion on a warm plate, chives on top; wok to order and serve at once.
+st Cook to order.
+
+@@ 62bd4b4e
+## MEE GORENG · 10 PORTIONS
+1. Boil the potatoes; cool; cut 2 cm cubes. Fry the tofu cubes golden.
+2. Shred cabbage; cut tomatoes in wedges; cut lime wedges.
+3. Per 3 portions, hot wok: oil, garlic, prawns 1 min; push aside; scramble the egg.
+4. Add noodles, cabbage, tomato, potato, tofu, sambal, kecap, ketchup and soy; toss 2 min.
+5. Add sprouts 30 s; core ≥ 75 °C (record).
+6. To serve: 330 g per portion on a warm plate with a lime wedge and fried shallots; wok to order and serve at once.
+st Cook to order.
+
+@@ c1394e05
+## CASHEW CHICKEN · 10 PORTIONS
+1. Cut the chicken into 2.5 cm pieces; dust with starch.
+2. Shallow-fry at 170 °C 4 min until golden; core ≥ 75 °C (record); drain.
+3. Toast cashews and dried chillies in 15 g oil until golden; remove.
+4. Cut onion and pepper into 2.5 cm pieces; cut spring onion into 4 cm lengths.
+5. Wok: garlic, onion and pepper 1 min; add chicken, sauces, chilli jam and sugar; toss to glaze.
+6. Return cashews and chillies; add spring onion.
+7. To serve: 220 g per portion on a warm plate with jasmine rice.
+st Cook to order or hold hot ≥ 63 °C 1 h.
+
+@@ c167e3c8
+## STICKY RICE · 10 PORTIONS
+1. Rinse the rice until the water runs clear.
+2. Soak 6–12 h (minimum 4 h) in cold water at 0–4 °C.
+3. Drain; steam in a muslin-lined basket over boiling water 20–25 min, flipping the mass once halfway.
+4. Tip into a bowl; fold to release steam; keep covered in a bamboo basket or cloth.
+5. Hold ≥ 63 °C max 2 h, or cool below 10 °C within 90 min and re-steam.
+6. To serve: 150 g per portion in a woven basket or covered bowl, beside som tam or grilled meats.
+st Hold covered ≥ 63 °C 2 h; or 0–4 °C 24 h and re-steam.
+
+@@ df77a6e1
+## MOO PING · 30 SKEWERS
+1. Slice the pork 5 mm × 3 cm.
+2. Pound garlic, coriander root and pepper to a paste; mix with 100 g coconut milk, palm sugar, fish sauce, soy and oyster sauce.
+3. Marinate 4–12 h at 0–4 °C; thread 65 g per skewer.
+4. Grill over medium heat 8–10 min, basting with the remaining coconut milk, until caramelised at the edges.
+5. Core ≥ 75 °C (record).
+6. To serve: 5 skewers (150 g) per portion on a warm plate, 100 g sticky rice and 30 g jaew alongside; serve at once.
+st Raw skewers: 0–4 °C 24 h.
+
+@@ dd001e6b
+## DRUNKEN NOODLES · 10 PORTIONS
+1. Soak the noodles 30 min in warm water; drain.
+2. Pound garlic and chilli; slice pepper and onion; halve the tomatoes.
+3. Per 2 portions, very hot wok: oil, garlic-chilli 20 s, prawns 1.5 min; core ≥ 63 °C (record).
+4. Add onion, pepper and peppercorns 1 min.
+5. Add noodles, sauces and sugar; toss 1–2 min.
+6. Add tomatoes and basil; toss to wilt.
+7. To serve: 320 g per portion on a warm plate, basil and sliced chilli on top; wok to order and serve at once.
+st Cook to order.
+
+@@ 9f6a397d
+## MIXED VEG · 10 PORTIONS
+1. Cut all vegetables bite-size (3 cm); slice the garlic.
+2. Blanch broccoli and carrot 1 min; refresh; drain.
+3. Mix oyster sauce, soy, sugar and water.
+4. Very hot wok in 2–3 batches: oil and garlic 15 s; hard vegetables 1 min, then soft vegetables 1 min.
+5. Add the sauce; toss 30 s to glaze; keep crunchy; core ≥ 75 °C (record).
+6. To serve: 160 g per portion on a warm plate or as a shared dish, sauce glossy; serve at once.
+st Cook to order or hold hot ≥ 63 °C 30 min.
+
+@@ 13b7507c
+## STEAMED FISH
+1. Pin-bone the fillets; cut into 10 portions; keep at 0–2 °C.
+2. Bruise the lemongrass; halve the pak choi.
+3. Lay the fillets on lemongrass over pak choi in a deep tray; season with the salt.
+4. Steam at 100 °C 7–9 min to core 63 °C (record).
+## LIME-GARLIC BROTH
+1. Pound garlic and chilli.
+2. Mix with hot stock, lime juice, fish sauce and sugar; taste sour-salty-hot.
+3. To serve: 260 g per portion (200 g steamed fish and pak choi, 65 g broth poured over at the pass) in a warm bowl, coriander on top.
+st Steam to order.
+
+@@ 058e33c3
+## CRISPY FISH
+1. Pin-bone the fillets; pat dry; score the skin; season with the salt.
+2. Dust with the rice flour and starch mix; shake off.
+3. Deep-fry at 180 °C 4–5 min until crisp; core ≥ 63 °C (record); drain.
+## RAD PRIK SAUCE
+1. Chop garlic, shallot and chilli; fry in a little oil 2 min.
+2. Add tamarind, palm sugar, fish sauce and water; reduce 5 min to a glossy sauce.
+3. Fry the basil leaves at 170 °C 10 s until crisp; drain.
+4. To serve: 220 g per portion (165 g crispy fish, 55 g sauce spooned over) on a warm plate, topped with crisp basil.
+st Fry to order. Sauce: 0–4 °C 5 days.
+
+@@ 57b58b95
+## GA XAO SA OT · 10 PORTIONS
+1. Cut the chicken into 2.5 cm pieces; marinate with half the fish sauce, half the sugar and the turmeric 30 min at 0–4 °C.
+2. Mince the lemongrass fine; slice shallot, garlic and chilli; slice the onion.
+3. Fry the lemongrass in the oil until golden and crisp; add shallot, garlic and chilli 1 min.
+4. Add the chicken; sear 6–8 min; core ≥ 75 °C (record).
+5. Add onion and the remaining fish sauce and sugar; toss until sticky.
+6. To serve: 190 g per portion on a warm plate, coriander on top, rice alongside.
+st Cook to order or hold hot ≥ 63 °C 1 h.
+
+@@ dfdfbba3
+## NUOC CHAM · 1 L
+1. Warm the water to 50 °C; dissolve the sugar; cool to room temperature.
+2. Squeeze the limes fresh; add fish sauce, lime juice and vinegar.
+3. Taste and balance sweet, sour and salty (adjust with sugar or lime, 5 g at a time).
+4. Chop garlic and chilli very fine (brunoise 1 mm).
+5. Add; rest 15 min (garlic floats when the balance is right).
+6. Chill at 0–4 °C (record); label with name, date and use-by.
+7. To serve: 40 g per portion in a small dipping bowl with spring rolls, bún or grilled meats.
+st 0–4 °C 5 days.
+
+@@ 4bde932e
+## DO CHUA · 1 KG
+1. Peel carrot and daikon; cut into even 5 mm × 6 cm batons (julienne for bánh mì).
+2. Massage with the salt and 15 g sugar 10 min until bendy; rinse well in cold water and squeeze dry.
+3. Dissolve the remaining sugar in warm vinegar and water; cool.
+4. Pack the vegetables in a clean jar; pour over the liquid to cover; pickle at least 2 h at 0–4 °C (best after 24 h).
+5. Label with name, date and use-by.
+6. To serve: 40 g per portion in bánh mì, bún bowls or beside grilled meats.
+st 0–4 °C 2 weeks.
+
+@@ 05fecbfb
+## STEW
+1. Cut the lamb into 4 cm pieces; slice the onion.
+2. Fry the onion in the oil with turmeric 8 min until golden.
+3. Brown the lamb 5 min; add tomato paste 2 min.
+4. Add the water, salt and pepper; simmer covered 1 h 15 min.
+## AUBERGINE
+1. Peel the aubergines in stripes; halve lengthways; salt 30 min; pat dry.
+2. Fry golden on both sides at 170 °C; drain on paper.
+3. Lay aubergine and halved tomatoes on the stew with sour grapes, lemon juice and saffron water; cover; simmer gently 30 min without stirring; core ≥ 75 °C (record).
+4. To serve: 330 g per portion (250 g stew, 90 g aubergine) on a warm plate with chelow rice; hold ≥ 63 °C max 2 h.
+st Cooked 0–4 °C 48 h; reheat to core 75 °C, hold ≥ 63 °C max 2 h.
