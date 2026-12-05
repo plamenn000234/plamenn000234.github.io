@@ -59,7 +59,6 @@
   const quick = $derived(r ? [...new Set([r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   const cost = $derived(r ? recipeCost(r) : null);
   const sh = $derived(shelf(d?.st));
-  const nItems = $derived(d?.c ? d.c.reduce((a, c) => a + c[2].length, 0) : 0);
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
   const reportHref = (rr: Recipe) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook: problem in " + rr.t) + "&body=" + encodeURIComponent("Recipe: " + rr.name + "\nCollection: " + D.folders[rr.f][0] + "\nID: " + rr.id + "\n\nWhat is wrong:\n");

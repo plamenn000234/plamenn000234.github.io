@@ -10,7 +10,6 @@
   import { byId } from "../core/catalog";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
-  // svelte-ignore state_referenced_locally
   const d = router.route.q.get("d");
   let pid = $state("");
   $effect(() => {

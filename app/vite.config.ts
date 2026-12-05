@@ -34,7 +34,7 @@ self.addEventListener("install", (e) => { e.waitUntil(caches.open("cs3-meta").th
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("cs3-") && k !== V && k !== "cs3-meta").map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
   const req = e.request; if (req.method !== "GET" || dead) return;
-  const url = new URL(req.url), fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
+  const url = new URL(req.url), fonts = /^fonts\\.(googleapis|gstatic)\\.com$/.test(url.hostname);
   if (url.origin !== self.location.origin && !fonts) return;
   if (req.mode === "navigate") {
     e.waitUntil(checkReset());

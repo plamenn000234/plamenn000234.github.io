@@ -132,6 +132,7 @@
           <p class="note">{AK.map((k) => k + " " + ALG[k]).join(" · ")}{tx(". From the listed ingredients: check product labels.")}</p>
           <div class="qa"><Button small icon="share" pressed={showQr} onclick={() => (showQr = !showQr)}>{tx("QR for guests")}</Button></div>
           {#if showQr}<div class="qr">
+            <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own QR SVG -->
             <div class="qimg">{@html qrSvg(gLink, 180)}</div>
             <div class="qt"><b>{tx("Guests scan it and see the allergens of each dish")}</b><p class="note">{tx("No app or internet account needed. Print table cards, or share the link. If you change the dishes, print new cards.")}</p>
               <div class="acts"><Button small kind="pri" icon="pdf" onclick={() => makePdf("Allergen_QR_" + base() + ".pdf", () => guestPdf(o.name || "", gLink))}>{tx("Table cards PDF")}</Button><Button small icon="copy" onclick={() => copyText(gLink, "Link copied")}>{tx("Copy link")}</Button><Button small href={gLink}>{tx("Preview")}</Button></div></div>

@@ -7,7 +7,7 @@ export type Table = string[][];
 
 /** CSV or pasted text: tab, semicolon or comma, with "quoted, cells". */
 export function parseText(text: string): Table {
-  const t = text.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  const t = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const first = t.split("\n").find((l) => l.trim()) || "";
   const cnt = (c: string) => first.split(c).length - 1;
   const sep = cnt("\t") ? "\t" : cnt(";") > cnt(",") ? ";" : ",";

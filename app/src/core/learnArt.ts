@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment -- generated SVG drawing code */
 // @ts-nocheck
 // Lesson diagrams. Technical-sheet style: graphite lines, greys, one orange accent.
 // Animals and equipment are our own pictures in app/public/learn; cut lines, tints and numbers are drawn over them in SVG.

@@ -6,7 +6,7 @@
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
   import { replan } from "../core/remind";
-  import { H, KINDS, tempOk, coolState, recvOk, addTemp, startCool, checkCool, addRecv, removeRec, dueToday, unitOf, haccpPdf, COOL1, COOL2, type Kind } from "../core/haccp.svelte";
+  import { H, KINDS, tempOk, coolState, recvOk, addTemp, startCool, checkCool, addRecv, removeRec, dueToday, unitOf, haccpPdf, COOL1, COOL2 } from "../core/haccp.svelte";
   import { sup } from "../core/kitchen.svelte";
   import { makePdf, fmtD } from "../core/files";
   import { toast, timers } from "../core/ui.svelte";

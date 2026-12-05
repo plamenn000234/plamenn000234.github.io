@@ -7,7 +7,6 @@
   import { t as tx } from "../core/i18n.svelte";
   const BASE = import.meta.env.BASE_URL;
   import ToolTile from "../ui/ToolTile.svelte";
-  import RecipeRow from "../ui/RecipeRow.svelte";
   import Icon from "../ui/Icon.svelte";
   import Dish from "../ui/Dish.svelte";
   import { TOOLS } from "../tools/registry.svelte";

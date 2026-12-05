@@ -13,6 +13,7 @@ function latin1(s: unknown) {
     .replace(/[^\x00-\xFF]/g, (ch) => { const b = ch.normalize("NFD")[0]; return b.charCodeAt(0) < 256 ? b : EXTRA[ch] || ""; });
 }
 // Characters the PDF font (Inter, subset in public/fonts/Inter-*-pdf.ttf) can draw: Latin, Latin Extended, Vietnamese, Cyrillic, kitchen symbols.
+// eslint-disable-next-line no-misleading-character-class -- a range of combining accents, on purpose
 const COVERED = /^[\u0020-\u007E\u00A0-\u024F\u0300-\u036F\u0400-\u052F\u1E00-\u1EFF\u2000-\u206F\u20AC\u2122\u2190-\u2193\u2212\u2215\u2264\u2265\u2248\u2153\u2154\u215B\u2116\u2103\u2030\u2032\u2033\n\r\t]$/;
 let uni = false;
 /** Text for a PDF: as written when the Unicode font is loaded (Cyrillic, Turkish, Vietnamese...), Latin-1 otherwise. */

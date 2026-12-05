@@ -11,7 +11,6 @@
   import { byId } from "../core/catalog";
   import { f1 } from "../core/util";
   import { copyText, shareText } from "../core/ui.svelte";
-  let { s }: { s: any } = $props();
   type Row = { p?: number | ""; n?: number | ""; c?: number | "" };
   const M = new Persisted<{ vat: number | ""; src: string; rows: Record<string, Row> }>(KEYS.mix, { vat: 20, src: "", rows: {} });
   if (!M.v.rows) M.v.rows = {};

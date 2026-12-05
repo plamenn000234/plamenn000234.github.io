@@ -41,6 +41,7 @@
       <article class="lb">
         <Assign k={"l:" + l.id} mode="banner" />
         <div class="key"><Icon name="today" size={22} /><p>{l.k}</p></div>
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own lesson diagrams -->
         {#if ART[l.id]}<div class="art">{@html ART[l.id]()}</div>{/if}
         {#if l.p?.length}<h2>{tx("Key points")}</h2><ul class="pts">{#each l.p as p}<li><Timed text={p} label={l.t} /></li>{/each}</ul>{/if}
         {#each l.tb || [] as tb}
