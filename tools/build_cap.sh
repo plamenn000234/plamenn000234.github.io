@@ -13,7 +13,7 @@ printf '{"app":"toquebook"}\n' > cap_dist/alive.json
 cat > cap_dist/index.html <<'H'
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Toquebook</title>
 <style>html{background:#F3F3F1}</style><script>
-(function(){var go=function(){location.replace("v3/"+location.search+location.hash)};
+(function(){var go=function(){location.replace("/v3/index.html"+location.search+location.hash)};
 var t=setTimeout(go,1500);
 Promise.all([
  navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):0,
