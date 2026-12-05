@@ -2,6 +2,7 @@
 // Off by default; turned on in Settings. Everything lives in bb-haccp on this device and goes into the full backup.
 import { Persisted, KEYS } from "./store.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
+import { rules } from "./region";
 
 export type Kind = "fridge" | "freezer" | "hot";
 export interface Unit { id: string; name: string; kind: Kind }
@@ -15,10 +16,12 @@ export const H = new Persisted<Haccp>(KEYS.haccp, blank());
 { const b = blank(), v: any = H.v; if (!v || typeof v !== "object") H.set(b); else for (const k of Object.keys(b) as (keyof Haccp)[]) if (v[k] == null) v[k] = b[k]; }
 
 export const KINDS: [Kind, string, string][] = [["fridge", "Fridge", "0 to 5 °C"], ["freezer", "Freezer", "-18 °C or colder"], ["hot", "Hot holding", "63 °C or hotter"]];
+Object.defineProperty(KINDS[2], 2, { get: () => rules().hot + " °C or hotter" });
 /** true = within the limit. */
-export function tempOk(kind: Kind, t: number) { return kind === "fridge" ? t <= 5 && t >= -1 : kind === "freezer" ? t <= -18 : t >= 63; }
-// Cooling (Toquebook rule, 04.12.2026): from 60 °C to below 10 °C within 90 minutes, then to 5 °C or colder in the fridge within 6 hours from the start.
-export const COOL1 = { t: 10, h: 1.5 }, COOL2 = { t: 5, h: 6 };
+export function tempOk(kind: Kind, t: number) { return kind === "fridge" ? t <= 5 && t >= -1 : kind === "freezer" ? t <= -18 : t >= rules().hot; }
+// Cooling by region (core/region.ts). EU/UK (Toquebook rule, 04.12.2026): from 60 °C to below 10 °C within 90 minutes, then to 5 °C or colder within 6 hours from the start.
+// US (FDA Food Code): 57 → 21 °C within 2 h, then 5 °C within 6 h in total.
+export const COOL1 = { get t() { return rules().cool1.t; }, get h() { return rules().cool1.h; } }, COOL2 = { get t() { return rules().cool2.t; }, get h() { return rules().cool2.h; } };
 export function coolState(c: Cool): "run" | "ok" | "late" | "fail" {
   const h1 = c.at1 ? (c.at1 - c.at) / 36e5 : null, h2 = c.at2 ? (c.at2 - c.at) / 36e5 : null;
   if (c.t1 != null && (c.t1 > COOL1.t || (h1 ?? 0) > COOL1.h)) return "fail";
@@ -28,7 +31,7 @@ export function coolState(c: Cool): "run" | "ok" | "late" | "fail" {
   if ((c.t1 == null && now > COOL1.h) || now > COOL2.h) return "late";
   return "run";
 }
-export function recvOk(kind: Recv["kind"], t: number | null) { if (t == null || kind === "ambient") return true; return kind === "chilled" ? t <= 5 : t <= -15; }
+export function recvOk(kind: Recv["kind"], t: number | null) { if (t == null || kind === "ambient") return true; return kind === "chilled" ? t <= rules().chilledIn : t <= -15; }
 
 const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const KEEP = 400 * 864e5; // older records are dropped

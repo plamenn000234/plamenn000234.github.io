@@ -5,6 +5,7 @@ export const KEYS = {
   theme: "bb-theme", favs: "bb-favs", recent: "bb-recent", order: "bb-order", saved: "bb-saved", menus: "bb-menus",
   mine: "bb-mine", prices: "bb-prices", cur: "bb-cur", sup: "bb-sup", learn: "bb-learn", toolfav: "bb-toolfav",
   schema: "bb-schema", tools: "bb-tools3", tour: "bb-tour3", notes: "bb-notes", news: "bb-news3", haccp: "bb-haccp", onboard: "bb-onboard", stock: "bb-stock", mix: "bb-mix", season: "bb-season", toolout: "bb-toolout", fuego: "bb-fuego", role: "bb-role", checks: "bb-checks",
+  region: "bb-region",
 } as const;
 export type Key = (typeof KEYS)[keyof typeof KEYS];
 

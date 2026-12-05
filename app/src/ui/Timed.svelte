@@ -1,12 +1,13 @@
 <script lang="ts">
   // Text where every time ("20 min", "2–3 h") is a button that starts a timer.
   import { timeParts } from "../core/util";
+  import { withF } from "../core/region";
   import { timers } from "../core/ui.svelte";
   import Icon from "./Icon.svelte";
   let { text, label = "", ctx = "" }: { text: string; label?: string; ctx?: string } = $props();
   // punctuation right after a time stays on the same line as the time ("2 min;" never breaks before the ";")
   const parts = $derived.by(() => {
-    const ps = timeParts(String(text ?? "")).map((p) => ({ ...p, tail: "" }));
+    const ps = timeParts(withF(String(text ?? ""))).map((p) => ({ ...p, tail: "" }));
     for (let i = 0; i < ps.length - 1; i++) if (ps[i].sec && !ps[i + 1].sec) { const m = /^[;,.:)!?]+/.exec(ps[i + 1].t); if (m) { ps[i].tail = m[0]; ps[i + 1].t = ps[i + 1].t.slice(m[0].length); } }
     return ps;
   });

@@ -12,6 +12,7 @@
   import { toast, timers } from "../core/ui.svelte";
   import Fuego from "../ui/Fuego.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
+  import { region, rules } from "../core/region";
   let tab = $state(0);
   const v = $derived(H.v);
   const hm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -99,7 +100,8 @@
 
   {:else if tab === 1}
     <section class="card pad form">
-      <p class="note">{tx("Cool cooked food from 60 °C to")} {COOL1.t} {tx("°C within")} {COOL1.h} {tx("hours, then to")} {COOL2.t} {tx("°C within")} {COOL2.h} {tx("hours from the start. Timers remind you to probe.")}</p>
+      <p class="note">{tx("Cool cooked food from")} {rules().cool0} {tx("°C to")} {COOL1.t} {tx("°C within")} {COOL1.h} {tx("hours, then to")} {COOL2.t} {tx("°C within")} {COOL2.h} {tx("hours from the start. Timers remind you to probe.")}</p>
+      {#if region() !== "eu"}<p class="note">{tx(rules().note)}</p>{/if}
       <div class="g2"><label class="tf"><span>{tx("Food")}</span><input bind:value={cf} placeholder={tx("e.g. Beef stock 20 L")} /></label><label class="tf"><span>{tx("Start temperature, °C")}</span><input type="number" inputmode="decimal" bind:value={ct} /></label></div>
       <div><Button kind="pri" icon="timer" onclick={start}>{tx("Start cooling")}</Button></div>
     </section>
@@ -107,7 +109,7 @@
       <section class="card pad cool" class:late={st === "late"}>
         <div class="un"><b>{c.food}</b><small>{tx("Started")} {hm(c.at)} at {c.t0} °C{c.t1 != null ? ` · ${hm(c.at1!)} ${c.t1} °C` : ""}</small>
           <em class:due={st === "late"}>{c.t1 == null ? `Below ${COOL1.t} °C: ${left(c, COOL1.h)}` : `Below ${COOL2.t} °C: ${left(c, COOL2.h)}`}</em></div>
-        <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tx("°C")} aria-label="Core temperature of {c.food}" /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? "90 min check" : "Final check"}</Button></div>
+        <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tx("°C")} aria-label="Core temperature of {c.food}" /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? (COOL1.h === 1.5 ? "90 min check" : COOL1.h + " h check") : "Final check"}</Button></div>
       </section>
     {/each}
     {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {c.t0} → {c.t1 ?? "–"}{c.t2 != null ? " → " + c.t2 : ""} °C{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : "Failed"}</b><button class="x" class:arm={arm === c.id} aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}>{#if arm === c.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
@@ -119,7 +121,7 @@
         <label class="tf"><span>{tx("Product")}</span><input bind:value={r.prod} placeholder={tx("e.g. Chicken breast 10 kg")} /></label>
       </div>
       <datalist id="haccp-sup">{#each sup.v.list as s}<option value={s.name}></option>{/each}</datalist>
-      <Seg options={["Chilled ≤ 5 °C", "Frozen ≤ -15 °C", "Dry store"]} bind:value={r.kind} />
+      <Seg options={["Chilled ≤ " + rules().chilledIn + " °C", "Frozen ≤ -15 °C", "Dry store"]} bind:value={r.kind} />
       <div class="g2">
         {#if RK[r.kind] !== "ambient"}<label class="tf"><span>{tx("Probe temperature, °C")}</span><input type="number" inputmode="decimal" step="0.1" bind:value={r.t} class:badin={rWarn} /></label>{/if}
         <label class="tf"><span>{tx("Use by")}</span><input type="date" bind:value={r.useBy} /></label>

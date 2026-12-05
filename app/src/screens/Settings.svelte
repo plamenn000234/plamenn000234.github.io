@@ -1,9 +1,11 @@
 <script lang="ts">
   import { gamesOn, setGames } from "../core/game.svelte";
   import { ROLES, role, setRole, type Role } from "../core/role";
+  import { REGIONS, region, setRegion, type Region } from "../core/region";
   import { installWay, install } from "../core/install";
   let iw = $state(installWay());
   let myRole = $state<string>(role());
+  let myReg = $state<Region>(region());
   let gmOn = $state(gamesOn());
   import { lifeConsent } from "../core/life";
   import { t as tx, lang, setLang } from "../core/i18n.svelte";
@@ -89,6 +91,9 @@
     <div class="rr"><span><b>{tx("Your work in the kitchen")}</b><small>{tx("Sets the tools on Today. Nothing is hidden.")}</small></span>
       <select aria-label={tx("Your work in the kitchen")} value={myRole} onchange={async (e) => { const v = (e.target as HTMLSelectElement).value as Role; myRole = v; await setRole(v); if (v === "student") gmOn = true; toast.show("Saved"); }}>
         <option value="" disabled>{tx("Choose")}</option>{#each ROLES as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
+    <div class="rr"><span><b>{tx("Region and food safety rules")}</b><small>{tx(REGIONS.find((x) => x[0] === myReg)?.[2] || "")}</small></span>
+      <select aria-label={tx("Region and food safety rules")} value={myReg} onchange={(e) => { const v = (e.target as HTMLSelectElement).value as Region; myReg = v; setRegion(v); toast.show("Saved"); }}>
+        {#each REGIONS as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
     <label class="sw"><input type="checkbox" checked={H.v.on} onchange={(e) => { H.v.on = (e.target as HTMLInputElement).checked; H.save(); toast.show(H.v.on ? "Food safety logs are in Kitchen now" : "Food safety logs hidden. Records are kept"); }} />
       <span><b>{tx("Food safety logs (HACCP)")}</b><small>{tx("Fridge and freezer temperatures, cooling, deliveries, a monthly PDF. Shows in Kitchen.")}</small></span></label>
     <label class="sw"><input type="checkbox" checked={S.v.on} onchange={(e) => { S.v.on = (e.target as HTMLInputElement).checked; S.save(); toast.show(S.v.on ? "Stock is in Kitchen now" : "Stock hidden. Records are kept"); }} />
