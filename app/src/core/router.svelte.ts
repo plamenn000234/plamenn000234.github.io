@@ -27,6 +27,7 @@ export function parse(h: string): Route {
   if ((a = m("#edit-")) != null) return { tab: "recipes", view: "editor", arg: a, q };
   if (h === "#recipes") return { tab: "recipes", view: "recipes", arg: "", q };
   if (h === "#recipes-fav") return { tab: "recipes", view: "recipes", arg: "fav", q };
+  if (h === "#recipes-new") return { tab: "recipes", view: "recipes", arg: "new", q };
   if (h === "#recipes-have") return { tab: "recipes", view: "recipes", arg: "have", q };
   if ((a = m("#c-")) != null) return { tab: "recipes", view: "recipes", arg: "c:" + a, q };
   if ((a = m("#d-")) != null) return { tab: "recipes", view: "recipes", arg: "d:" + a, q };
@@ -34,6 +35,8 @@ export function parse(h: string): Route {
   if ((a = m("#cook-")) != null) return { tab: "recipes", view: "cook", arg: a, q };
   if ((a = m("#r-")) != null) return { tab: "recipes", view: "recipe", arg: a, q };
   if (h === "#guest") return { tab: "app", view: "guest", arg: "", q };
+  if ((a = m("#class-")) != null) return { tab: "learn", view: "class", arg: a, q };
+  if (h === "#chefpage") return { tab: "app", view: "chefpage", arg: "", q };
   if (h === "#account") return { tab: "app", view: "account", arg: "", q };
   if ((a = m("#team-")) != null) return { tab: "kitchen", view: "team", arg: a, q };
   if ((a = m("#board-")) != null) return { tab: "kitchen", view: "board", arg: a, q };

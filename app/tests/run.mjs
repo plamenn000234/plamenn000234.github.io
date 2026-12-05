@@ -637,6 +637,14 @@ await test("station screen: no tabs, today's prep tasks tick and stay, big quick
   assert(q.errors.length === 0, q.errors.join("; ")); await noHScroll(q);
 });
 
+await test("monthly drop: Recipes shows New this month and filters to those cards", async () => {
+  const q = await page(); const d = new Date(), m = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  await q.route("**/drops.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify([{ m, t: "This month", intro: "", hi: [], ids: ["428421f0", "43fc74fc"] }]) }));
+  await q.goto(BASE + "#recipes"); await ready(q); await q.waitForSelector("a.drop:has-text('2 new tech cards')");
+  await q.click("a.drop"); await q.waitForFunction(() => document.querySelectorAll("a.row").length === 2);
+  assert(q.errors.length === 0, q.errors.join("; "));
+});
+
 await test("accessibility basics: no unnamed buttons or images", async () => {
   for (const h of ["#today", "#recipes", "#settings", "#learn"]) {
     const p = await page(); await p.goto(BASE + h); await ready(p); await p.waitForTimeout(600);
@@ -865,6 +873,37 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
   await p.waitForSelector(`.ms li small:has-text('v2 · less shallot')`);
   await c.goto(BASE + "#team-" + kid); await c.waitForSelector(`.ms li:has-text('House jus H${RUN}') .new`);
   assert(p.errors.length === 0 && c.errors.length === 0, p.errors.concat(c.errors).join("; "));
+});
+await test("chef page: off until public, own cards and the link; the link is unique", async () => {
+  const mine = [{ id: "P" + RUN, name: "Brown butter jus " + RUN, N: 8, algs: [7], ing: [["Veal jus", 800], ["Butter", 60]], steps: ["Brown the butter", "Whisk into the jus"], updatedAt: 1 }];
+  const p = await page(); await p.addInitScript((m) => localStorage.setItem("bb-mine", m), JSON.stringify(mine));
+  await p.goto(BASE + "#account"); await ready(p); await signIn(p, "page" + RUN, "Ana Costa"); await p.reload();
+  await p.click("a:has-text('Your chef page')"); await p.waitForSelector("h1:has-text('Your chef page')"); await p.waitForSelector("input[aria-label='Link']");
+  const slug = "ana-costa-" + RUN; await p.fill("input[aria-label='Link']", slug);
+  await p.fill("input[placeholder^='e.g. Sous-chef']", "Sous-chef · banquets");
+  await p.click(`.ml label:has-text('Brown butter jus ${RUN}')`); await p.click("button:has-text('Make it public')");
+  await p.waitForSelector(".live .url"); const html = await (await fetch(API + "/chef/" + slug)).text();
+  assert(/Ana Costa/.test(html) && html.includes("Brown butter jus " + RUN) && /Sous-chef · banquets/.test(html) && /Make your own chef page/.test(html), "public page content");
+  const q = await page(); await q.goto(BASE + "#account"); await ready(q); await signIn(q, "page2" + RUN, "Ana Other"); await q.reload();
+  await q.goto(BASE + "#chefpage"); await q.waitForSelector("input[aria-label='Link']"); await q.fill("input[aria-label='Link']", slug); await q.click("button:has-text('Make it public')");
+  await q.waitForSelector("text=This link is taken");
+  await p.click("button:has-text('Hide the page')"); await p.waitForTimeout(400);
+  assert((await fetch(API + "/chef/" + slug)).status === 404, "hidden page still public");
+  assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
+});
+await test("teacher mode: class with a code, modules to do, the teacher sees each student's progress", async () => {
+  const t = await page(); await t.goto(BASE + "#account"); await ready(t); await signIn(t, "teach", "Chef Teacher"); await t.reload();
+  await t.goto(BASE + "#learn"); await t.click("button:has-text('Classes: join with a code')"); await t.fill("input[placeholder^='e.g. Culinary school']", "Group 2B"); await t.click("button:has-text('Create')");
+  await t.waitForSelector("h1:has-text('Group 2B')"); const code = (await t.locator(".code b").innerText()).trim(); const cid = t.url().split("#class-")[1];
+  await t.click("button:has-text('Change')"); await t.click(".ml label:has-text('Start Here')"); await t.fill("input[aria-label='Due date for Start Here']", "2030-01-31"); await t.click("button:has-text('Save')");
+  await t.waitForSelector(".ml li:has-text('Due 2030-01-31')");
+  const s = await page({ init: () => localStorage.setItem("bb-learn", JSON.stringify({ done: { "first-month": 1 }, quiz: { m1: { best: 90, pass: true, at: 1 } }, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {} })) });
+  await s.goto(BASE + "#account"); await ready(s); await signIn(s, "stud", "Lena Student"); await s.reload();
+  await s.goto(BASE + "#learn"); await s.click("button:has-text('Classes: join with a code')"); await s.fill("input[placeholder='6 letters']", code); await s.click(".cls button:has-text('Join')");
+  await s.waitForSelector("h1:has-text('Group 2B')"); await s.waitForSelector(".ml li:has-text('Start Here')"); await s.waitForTimeout(800);
+  await t.goto(BASE + "#class-" + cid); await t.reload(); await t.waitForSelector(".pt td:has-text('Lena Student')");
+  const row = await t.locator(".pt tbody tr").first().innerText(); assert(/1\/5 · 90% ✓/.test(row), "progress row: " + row.replace(/\s+/g, " "));
+  assert(t.errors.length === 0 && s.errors.length === 0, t.errors.concat(s.errors).join("; "));
 });
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
   const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");
