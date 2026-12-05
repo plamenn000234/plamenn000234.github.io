@@ -147,13 +147,6 @@ export function autoCopy() {
   addEventListener("online", () => dirty && syncNow());
 }
 
-/* ---------- leaderboards: the learning score goes to the server when signed in ---------- */
-export interface Score { week: string; xp: number; rank: number; ws: number; wn: number; blitz: number }
-let scoreT: any = 0, lastScore = "";
-export function postScore(s: Score) {
-  if (!cloud.signed) return; const k = JSON.stringify(s); if (k === lastScore) return;
-  clearTimeout(scoreT); scoreT = setTimeout(() => api("POST", "/scores", s).then(() => (lastScore = k)).catch(() => {}), 1200);
-}
 export async function saveProfile(p: Profile) { const j = await api<Profile & { ok: boolean }>("PATCH", "/me/profile", p); cloud.a.profile = { nick: j.nick, pub: j.pub }; cloud.save(); return j; }
 
 /* ---------- a tech card by private link, and "Report a mistake" ---------- */

@@ -1,6 +1,7 @@
 // Every tool has the same shape, so search, Today, pins and the recipe tool strip pick it up on their own.
 import type { Component } from "svelte";
 import type { Recipe, Detail } from "../core/catalog";
+import { read, KEYS } from "../core/store.svelte";
 
 export interface FromRecipe { r: Recipe; d: Detail | null; portions: number; raw: number; cooked: number | null; costPortion: number | null }
 export interface ToolDef {
@@ -8,11 +9,12 @@ export interface ToolDef {
   load: () => Promise<{ default: Component<any> }>;
   learn?: boolean;               // needs learn.json tables
   fromRecipe?: (x: FromRecipe) => Record<string, any> | null;
+  hide?: () => boolean;          // not on the Tools screen (still opens by link, pin and search)
 }
 export const TOOL_GROUPS = ["Calculate", "Heat & time", "Salt & texture", "Money", "Safety", "Reference"];
 
 export const TOOLS: ToolDef[] = [
-  { id: "yield", name: "Yield", group: "Calculate", icon: "tool-yield", desc: "Raw to cooked, cooked to raw", kw: "loss shrink raw cooked trim weight", learn: true,
+  { id: "yield", name: "Yield & trim", group: "Calculate", icon: "tool-yield", desc: "Raw to cooked, gross to net, trim loss", kw: "loss shrink raw cooked trim weight", learn: true,
     load: () => import("./Yield.svelte"), fromRecipe: (x) => ({ raw: x.raw || 1000, need: "" }) },
   { id: "bakers", name: "Baker's percentage", group: "Calculate", icon: "wheat", desc: "Dough from pieces × weight", kw: "bread pizza pasta dough flour hydration", learn: true,
     load: () => import("./Bakers.svelte") },
@@ -28,13 +30,13 @@ export const TOOLS: ToolDef[] = [
     load: () => import("./Gel.svelte"), fromRecipe: (x) => ({ w: x.cooked || x.raw || 1000 }) },
   { id: "cost", name: "Food cost & price", group: "Money", icon: "tool-price", desc: "Menu price from cost and target %", kw: "food cost menu price margin vat profit",
     load: () => import("./Cost.svelte"), fromRecipe: (x) => (x.costPortion ? { c: Math.round(x.costPortion * 100) / 100 } : null) },
-  { id: "menu", name: "Menu engineering", group: "Money", icon: "tool-menu", desc: "Stars, plowhorses, puzzles and dogs from sales", kw: "menu engineering mix sales popularity profit margin contribution star dog puzzle plowhorse analysis",
+  { id: "menu", name: "Menu engineering", hide: () => !read<any>(KEYS.stock, {}).on, group: "Money", icon: "tool-menu", desc: "Stars, plowhorses, puzzles and dogs from sales", kw: "menu engineering mix sales popularity profit margin contribution star dog puzzle plowhorse analysis",
     load: () => import("./MenuMix.svelte") },
   { id: "convert", name: "Unit converter", group: "Calculate", icon: "calc", desc: "Grams, cups, spoons, ounces, °F, eggs", kw: "convert conversion cup cups spoon tablespoon teaspoon ounce oz pound lb fahrenheit density volume ml egg",
     load: () => import("./Convert.svelte") },
   { id: "pans", name: "Pan & GN resize", group: "Calculate", icon: "kitchen", desc: "Scale a recipe to another pan or tin", kw: "gastronorm gn pan tray tin round square size scale area hotel pan",
     load: () => import("./Pans.svelte") },
-  { id: "trim", name: "Gross & net", group: "Calculate", icon: "tool-trim", desc: "Trim loss, what to buy, cost of a net kilo", kw: "brutto netto gross net trim waste peel clean fillet bone yield purchase",
+  { id: "trim", name: "Yield & trim", hide: () => true, group: "Calculate", icon: "tool-trim", desc: "Trim loss, what to buy, cost of a net kilo", kw: "brutto netto gross net trim waste peel clean fillet bone yield purchase",
     load: () => import("./Trim.svelte"), fromRecipe: (x) => ({ m: 1, w: Math.round((x.raw || 1000) / 100) / 10 }) },
   { id: "ratios", name: "Base ratios", group: "Calculate", icon: "book", desc: "Vinaigrette, roux, doughs, custards by weight", kw: "ratio ratios vinaigrette mayonnaise roux pasta dough choux shortcrust crepe custard anglaise brine pickle risotto polenta rice",
     load: () => import("./Ratios.svelte") },
@@ -48,7 +50,7 @@ export const TOOLS: ToolDef[] = [
     load: () => import("./Pastry.svelte") },
   { id: "shelf", name: "Shelf life & labels", group: "Safety", icon: "tool-label", desc: "Use-by date, day dots, FIFO", kw: "shelf life use by expiry label fifo day dot date haccp storage",
     load: () => import("./Shelf.svelte") },
-  { id: "glossary", name: "Kitchen glossary", group: "Reference", icon: "learn-glossary", desc: "300+ terms · EN BG RU ES DE", kw: "translate bulgarian russian spanish german terms dictionary", learn: true,
+  { id: "glossary", name: "Kitchen glossary", hide: () => true, group: "Reference", icon: "learn-glossary", desc: "300+ terms · EN BG RU ES DE", kw: "translate bulgarian russian spanish german terms dictionary", learn: true,
     load: () => import("./Glossary.svelte") },
 ];
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);

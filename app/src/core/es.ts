@@ -857,5 +857,22 @@ export const ES: Record<string, string> = {
 "Light": "Claro",
 "Dark": "Oscuro",
 "Warm night": "Noche cálida",
-"Language": "Idioma"
+"Language": "Idioma",
+// 05.12.2026 simplification
+"Yield & trim": "Rendimiento y merma",
+"Raw to cooked, gross to net, trim loss": "De crudo a cocido, bruto a neto, merma",
+"Raw → cooked": "Crudo → cocido",
+"More tools": "Más herramientas",
+"Your progress": "Tu progreso",
+"lessons": "lecciones",
+"Practice": "Práctica",
+"Learning games": "Juegos de aprendizaje",
+"Ranks, XP, streaks and badges in Learn, and Fuego's outfit for your rank. Good for students.": "Rangos, XP, rachas e insignias en Aprender, y el atuendo de Fuego según tu rango. Ideal para estudiantes.",
+"Your team on one kitchen: roles, shared orders and a live prep board. Needs a free account.": "Tu equipo en una cocina: roles, pedidos compartidos y un tablero de producción en vivo. Necesita una cuenta gratuita.",
+"Lives on Today, on empty screens and in the welcome tour. Follows your finger, nods when you save a recipe, jumps when a timer rings.": "Vive en Hoy, en las pantallas vacías y en el tour de bienvenida. Sigue tu dedo, asiente cuando guardas una receta y salta cuando suena un temporizador.",
+"What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen, with menu engineering in Tools.": "Lo que tienes, las mermas con motivo y valor, qué comprar para un pedido. Aparece en Cocina, con ingeniería de menú en Herramientas.",
+"Sent to you by link": "Te lo enviaron por enlace",
+"Sent by a cook, not checked by Toquebook. Check allergens and food safety before you cook it for guests.": "Enviada por un cocinero, no revisada por Toquebook. Revisa alérgenos y seguridad alimentaria antes de cocinarla para clientes.",
+"Recipe reports, app errors, usage": "Avisos de recetas, errores de la app, uso",
+"Turn on in Settings → Extra sections → Shared kitchen": "Actívala en Ajustes → Secciones extra → Cocina compartida",
 };

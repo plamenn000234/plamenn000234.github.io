@@ -7,14 +7,14 @@
   import { fuego, still, slang, type Cue } from "../core/fuego.svelte";
   import { toast } from "../core/ui.svelte";
   import { rive, rivBytes } from "../core/rive";
-  import { rank as myRank } from "../core/game.svelte";
+  import { rank as myRank, gamesOn } from "../core/game.svelte";
   // asleep: starts dozing (the cook has been away for days) and wakes up with a nod on the first touch
   // rank: what he wears (0 nothing, 1 commis badge, 2 neckerchief, 3 toque, 4 tall toque); by default the cook's Learn rank.
   // Tiny Fuegos (timer, toast) stay bare. heat: the burner (0 pilot, 1 low, 2 normal, 3 full).
   let { size = 88, cue = undefined, sleepy = false, asleep = false, mood: rest = 0, rank = undefined, heat = 2 }:
     { size?: number; cue?: Cue; sleepy?: boolean; asleep?: boolean; mood?: number; rank?: number; heat?: number } = $props();
   const RK = [1, 1, 2, 3, 4]; // Commis, Demi, Chef de partie, Sous-chef, Head chef → accessories
-  const wear = () => rank ?? (size >= 48 ? RK[myRank().i] ?? 1 : 0);
+  const wear = () => rank ?? (size >= 48 && gamesOn() ? RK[myRank().i] ?? 1 : 0);
   let onHeat: ((h: number) => void) | null = null;
   $effect(() => { const h = heat; onHeat?.(h); });
   let onRest: ((m: number) => void) | null = null;

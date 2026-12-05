@@ -10,7 +10,6 @@
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES } from "../core/constants";
   import { favs } from "../core/kitchen.svelte";
-  import { teamOn } from "../core/cloud.svelte";
   import { router } from "../core/router.svelte";
   import { saveOffline } from "../core/offline";
   import { pantry, avoid } from "../core/have.svelte";
@@ -52,7 +51,8 @@
   $effect(() => { q; coll; course; main; cui; onlyFav; diet; sort; free; low; pantry.v; avoid.v; shown = 40; });
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
-  const groups = GROUPS.map(([g, names]) => [g, names.map((n) => D.folders.findIndex((f) => f[0] === n)).filter((i) => i >= 0)] as [string, number[]]);
+  // "Courses" collections repeat the dish types at the top of the screen: their cards stay, found by dish type and search
+  const groups = GROUPS.filter(([g]) => g !== "Courses").map(([g, names]) => [g, names.map((n) => D.folders.findIndex((f) => f[0] === n)).filter((i) => i >= 0)] as [string, number[]]);
 </script>
 <div class="page">
   <div class="head">
@@ -137,7 +137,6 @@
         <div class="rack">{#each ids as i}<a class="coll" href="#c-{D.folders[i][1]}"><img src={dishImg(folderStyle(i)[1])} alt="" width="72" height="72" loading="lazy" /><span><b>{D.folders[i][0]}</b><small>{folderCount[i]} recipes</small></span></a>{/each}</div>
       </section>
     {/each}
-    {#if teamOn()}<a class="sec card pad off press" href="#community"><div><b>{tx("Community recipes")}</b><p class="note">{tx("Recipes other cooks shared. Share your own from My recipes.")}</p></div><Icon name="fwd" size={18} /></a>{/if}
     <section class="sec card pad off"><div><b>{tx("Use it without internet")}</b><p class="note">{tx("Save every recipe collection on this phone, so recipes open in a basement kitchen or on a plane.")}</p></div><Button icon="check" onclick={saveOffline}>{tx("Save all recipes")}</Button></section>
   {/if}
 </div>

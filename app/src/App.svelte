@@ -25,7 +25,7 @@
     Account: () => import("./screens/Account.svelte"),
     Team: () => import("./screens/Team.svelte"),
     Board: () => import("./screens/Board.svelte"),
-    Community: () => import("./screens/Community.svelte"),
+    Shared: () => import("./screens/Shared.svelte"),
     Prices: () => import("./screens/Prices.svelte"),
     Editor: () => import("./screens/Editor.svelte"),
     Cook: () => import("./screens/Cook.svelte"),
@@ -40,7 +40,6 @@
     Learn: () => import("./screens/Learn.svelte"),
     Season: () => import("./screens/Season.svelte"),
     Play: () => import("./screens/Play.svelte"),
-    Leaders: () => import("./screens/Leaders.svelte"),
     Admin: () => import("./screens/Admin.svelte"),
   };
   import { load } from "./core/catalog";
@@ -52,7 +51,7 @@
   load().then(() => { ready = true; setTimeout(autoOffline, 20e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
-  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "review", "game", "leaders", "account", "onboard"]);
+  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "review", "game", "account", "onboard"]);
   // First start from a link (a shared tech card, a guest QR, a lesson): that page first, the welcome tour later on Today
   let tourHold = $state(router.route.view !== "today");
   $effect(() => { if (rt.view === "today") tourHold = false; });
@@ -79,7 +78,6 @@
   {:else if rt.view === "lesson"}{#key rt.arg}<Lazy load={L.Lesson} id={rt.arg} />{/key}
   {:else if rt.view === "quiz"}{#key rt.arg}<Lazy load={L.Quiz} id={rt.arg} />{/key}
   {:else if rt.view === "season"}{#key rt.arg}<Lazy load={L.Season} id={rt.arg} />{/key}
-  {:else if rt.view === "leaders"}<Lazy load={L.Leaders} />
   {:else if rt.view === "admin"}<Lazy load={L.Admin} />
   {:else if rt.view === "game"}{#key rt.arg}<Lazy load={L.Play} id={rt.arg} />{/key}
   {:else if rt.view === "review"}<Lazy load={L.Review} />
@@ -93,7 +91,7 @@
   {:else if rt.view === "account"}<Lazy load={L.Account} />
   {:else if rt.view === "team"}{#key rt.arg}<Lazy load={L.Team} id={rt.arg} />{/key}
   {:else if rt.view === "board"}{#key rt.arg}<Lazy load={L.Board} id={rt.arg} />{/key}
-  {:else if rt.view === "community"}{#key rt.arg}<Lazy load={L.Community} id={rt.arg} />{/key}
+  {:else if rt.view === "shared"}{#key rt.arg}<Lazy load={L.Shared} id={rt.arg} />{/key}
   {:else if rt.view === "editor"}{#key rt.arg}<Lazy load={L.Editor} id={rt.arg.startsWith("+") ? "" : rt.arg} semi={rt.arg === "+semi"} />{/key}
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}

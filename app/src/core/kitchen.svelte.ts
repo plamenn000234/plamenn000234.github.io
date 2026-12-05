@@ -13,7 +13,13 @@ export const favs = new Persisted<string[]>(KEYS.favs, []);
 export const recent = new Persisted<string[]>(KEYS.recent, []);
 export const ord = new Persisted<Order>(KEYS.order, blankOrder());
 export const prices = new Persisted<Record<string, number>>(KEYS.prices, {});
-export const cur = new Persisted<string>(KEYS.cur, "EUR");
+// first guess from the phone's region; the cook can change it in Settings
+function curGuess() {
+  try { const rg = (new Intl.Locale(navigator.language).maximize().region || "").toUpperCase();
+    const m: Record<string, string> = { US: "USD", GB: "GBP", JP: "JPY", CN: "CNY", AU: "AUD", CA: "CAD", CH: "CHF", HK: "HKD", SG: "SGD" };
+    return m[rg] || "EUR"; } catch { return "EUR"; }
+}
+export const cur = new Persisted<string>(KEYS.cur, curGuess());
 export const toolFavs = new Persisted<string[]>(KEYS.toolfav, []);
 /** Last headline result of each tool ("Cooked 740 g"), shown on its tile. */
 class LastOut { m = new Persisted<Record<string, string>>(KEYS.toolout, {}); put(id: string, t: string) { if (this.m.v[id] !== t) this.m.v[id] = t; } get(id: string) { return this.m.v[id] || ""; } }

@@ -35,16 +35,16 @@ export function parse(h: string): Route {
   if (h === "#account") return { tab: "app", view: "account", arg: "", q };
   if ((a = m("#team-")) != null) return { tab: "kitchen", view: "team", arg: a, q };
   if ((a = m("#board-")) != null) return { tab: "kitchen", view: "board", arg: a, q };
-  if (h === "#community") return { tab: "recipes", view: "community", arg: "", q };
-  if ((a = m("#community-")) != null) return { tab: "recipes", view: "community", arg: a, q };
+  // community recipes and the leaderboard were taken out (05.12.2026): old links land on Recipes and Learn
+  if (h === "#community" || h.startsWith("#community-")) return { tab: "recipes", view: "recipes", arg: "", q };
   if (h === "#settings") return { tab: "app", view: "settings", arg: "", q };
   if (h === "#learn") return { tab: "learn", view: "learn", arg: "", q };
   if (h === "#onboard-new") return { tab: "learn", view: "onboard", arg: "", q };
   if (h === "#welcome") return { tab: "learn", view: "welcome", arg: "", q };
   if (h === "#challenge" || h === "#blitz" || h === "#badges") return { tab: "learn", view: "game", arg: h.slice(1), q };
-  if (h === "#leaders") return { tab: "learn", view: "leaders", arg: "", q };
+  if (h === "#leaders") return { tab: "learn", view: "learn", arg: "", q };
   if (h === "#admin") return { tab: "app", view: "admin", arg: "", q };
-  if ((a = m("#shared-")) != null) return { tab: "recipes", view: "community", arg: "s:" + a, q };
+  if ((a = m("#shared-")) != null) return { tab: "recipes", view: "shared", arg: a, q };
   if (h === "#review") return { tab: "learn", view: "review", arg: "", q };
   if ((a = m("#m-")) != null) return { tab: "learn", view: "module", arg: a, q };
   if ((a = m("#l-")) != null) return { tab: "learn", view: "lesson", arg: a, q };
