@@ -5,6 +5,7 @@ import { ALG } from "./constants";
 import { fmtG, fmtQ, fold, por, shelf } from "./util";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
+import { dayPlan, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
 
 const INK: [number, number, number] = [20, 23, 27], ACC: [number, number, number] = [217, 72, 15], BAND: [number, number, number] = [241, 243, 245];
 const LINE: [number, number, number] = [217, 221, 226], MUTED: [number, number, number] = [106, 114, 124], WARN: [number, number, number] = [201, 42, 42];
@@ -106,8 +107,19 @@ export async function mxPdf() {
 export async function prepPdf() {
   const P = await prepData(); if (!P.length) return null; const o = ord.v;
   const doc = await pdfDoc(); const W = 210, M = 14; let y = 16; const page = (h = 0) => { if (y + h > 284) { doc.addPage(); y = 16; } };
-  doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(...INK); doc.text(pdfSafe("Prep list" + (o.name ? " - " + o.name : "")), M, y); y += 6;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(...INK); doc.text(pdfSafe("Prep plan" + (o.name ? " - " + o.name : "")), M, y); y += 6;
   doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...MUTED); doc.text(pdfSafe(`${o.date || "no date"}  |  ${o.pax} guests  |  reserve ${o.reserve}%`), M, y); y += 8; doc.setTextColor(...INK);
+  const plan = dayPlan(P);
+  ([-2, -1, 0] as Day[]).forEach((dd) => {
+    const T = plan.filter((x) => x.day === dd); if (!T.length) return;
+    page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.5, W - 2 * M, 6.5, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(...ACC);
+    doc.text(pdfSafe(DAY_NAME[dd] + (dayDate(o.date, dd) ? "  |  " + dayDate(o.date, dd) : "")), M + 2, y); doc.setTextColor(...INK); y += 7;
+    T.forEach((x) => { page(5); doc.setFontSize(9.5); doc.setFont("helvetica", "normal"); doc.rect(M + 2, y - 3, 3, 3);
+      doc.text(pdfSafe(x.dish + " - " + x.what + (hrsText(x.hrs) ? " (needs " + hrsText(x.hrs) + ")" : "")), M + 8, y, { maxWidth: 150 });
+      doc.setFont("helvetica", "bold"); doc.text(pdfSafe(fmtG(x.g)), W - M - 2, y, { align: "right" }); y += 5; });
+    y += 4;
+  });
+  y += 4;
   const need = semiNeeds(P);
   if (need.size) {
     page(14); doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.text("Semi-finished to make first", M, y); y += 6; doc.setFontSize(9.5);

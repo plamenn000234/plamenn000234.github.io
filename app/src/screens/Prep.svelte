@@ -9,11 +9,16 @@
   import { fmtG } from "../core/util";
   import { prepData, semiNeeds, prepPdf, labelsPdf, type PrepItem } from "../core/pdfs";
   import { makePdf, fileBase, today } from "../core/files";
+  import Seg from "../ui/Seg.svelte";
+  import { dayPlan, DAY_NAME, dayDate, hrsText, type Day } from "../core/plan";
   const o = ord.v;
   let P = $state<PrepItem[] | null>(null);
   let got = $state(new Set<string>());
   $effect(() => { prepData().then((x) => (P = x)); });
   const need = $derived(P ? [...semiNeeds(P)] : []);
+  let view = $state(0);
+  const plan = $derived(P ? dayPlan(P) : []);
+  const days = $derived(([-2, -1, 0] as Day[]).map((d) => ({ d, tasks: plan.filter((x) => x.day === d) })).filter((x) => x.tasks.length));
   const isY = (n: string) => /^(cooked )?yield/i.test(n);
   function tick(k: string) { const n = new Set(got); n.has(k) ? n.delete(k) : n.add(k); got = n; }
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
@@ -23,11 +28,18 @@
   {#if !o.lines.length}
     <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" href="#recipes">{tx("Pick dishes")}</Button></div></Empty>
   {:else}
-    <div class="sub-h"><div><p class="eyebrow">{o.name || "Order"} · {o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep list")}</h1></div>
+    <div class="sub-h"><div><p class="eyebrow">{o.name || "Order"} · {o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep plan")}</h1></div>
       <div class="acts"><Button icon="tool-label" onclick={() => makePdf("Labels_" + fileBase(o.name || "prep") + "_" + today() + ".pdf", labelsPdf)}>{tx("Labels")}</Button><Button kind="pri" icon="pdf" onclick={() => makePdf("Prep_List_" + base() + ".pdf", prepPdf)}>{tx("PDF")}</Button></div></div>
-    <p class="note">{tx("Tap a line to tick it off. Labels print on an A4 sheet of 14 (99 × 38 mm), with the use-by date from the storage note.")}</p>
+    <div class="segw"><Seg options={["By day", "By dish"]} value={view} onchange={(i) => (view = i)} /></div>
+    <p class="note">{view === 0 ? tx("When to make each part, from the tech cards: long brines, stocks and overnight sets move earlier, the last part is finished on the day. Move tasks to suit your kitchen.") : tx("Tap a line to tick it off. Labels print on an A4 sheet of 14 (99 × 38 mm), with the use-by date from the storage note.")}</p>
     {#if !P}
       <div class="skel"></div>
+    {:else if view === 0}
+      {#each days as { d, tasks } (d)}
+        <section class="card pd day" class:svc={d === 0}><h2>{tx(DAY_NAME[d])}{#if dayDate(o.date, d)}<span class="dd">{" · " + dayDate(o.date, d)}</span>{/if}</h2><small class="muted">{tasks.length} {tx(tasks.length === 1 ? "task" : "tasks")}</small>
+          <ul>{#each tasks as x (x.k)}<li class:got={got.has("d" + x.k)}><button onclick={() => tick("d" + x.k)}><span><b class="dn">{x.dish}</b><small>{tx(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></button></li>{/each}</ul>
+        </section>
+      {/each}
     {:else}
       {#if need.length}
         <section class="card pd semi"><h2>{tx("Semi-finished to make first")}</h2><small class="muted">{tx("For the dishes below. Open one to scale its batch.")}</small>
@@ -63,6 +75,11 @@
   li.got button { color: var(--muted); text-decoration: line-through; }
   .yl { font-size: 13px; color: var(--muted); margin-top: 8px; font-style: italic; }
   .st { margin-top: 10px; }
+  .segw { margin: 4px 0 8px; }
+  .day h2 .dd { color: var(--muted); font-weight: 500; }
+  .day li span { display: grid; gap: 2px; } .day li small { font-size: 12.5px; color: var(--muted); text-decoration: none; }
+  .dn { color: var(--ink); font-weight: 500; }
+  .svc { box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
   .skel { height: 240px; border-radius: var(--r); margin-top: 14px; background: linear-gradient(90deg, var(--sunk), var(--surface), var(--sunk)); background-size: 200% 100%; animation: sk 1.2s infinite; }
   @keyframes sk { to { background-position: -200% 0; } }
 </style>

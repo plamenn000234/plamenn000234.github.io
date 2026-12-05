@@ -7,6 +7,7 @@
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
   import Dish from "../ui/Dish.svelte";
+  import AddDish from "../ui/AddDish.svelte";
   import { ord, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supPhone } from "../core/kitchen.svelte";
   import { orderPdf, orderCsv, mxPdf, svcPdf, orderDishes } from "../core/pdfs";
   import { makePdf, saveFile, fileBase } from "../core/files";
@@ -45,6 +46,8 @@
     if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3000); return; }
     arm = ""; deleteSaved(id, menu); rev++; toast.show(menu ? "Menu deleted" : "Order deleted");
   }
+  const STEPS = [["ev", "Event"], ["dishes", "Dishes"], ["shop", "Shopping"], ["", "Prep plan"], ["files", "Files"]];
+  function goStep(id: string) { if (!id) return router.go("#prep"); document.getElementById("k-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
   function newOrder() { ord.set(blankOrder()); ticked = new Set(); toast.show(tx("New order")); }
 </script>
 <div class="page">
@@ -56,15 +59,17 @@
 
   {#if tab === 0}
     {#if !o.lines.length}
-      <Empty art="orders" title={tx("The order is empty")}>{tx("Open a recipe and tap “Add to order”, or start from a saved menu.")}<div class="ea"><Button kind="pri" href="#recipes" icon="tab-recipes">{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
+      <Empty art="orders" title={tx("The order is empty")}>{tx("Plan an event in five steps: the event, the dishes, the shopping list, the prep plan by day and the files to print. Start with a dish.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" href="#recipes" icon="tab-recipes">{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
     {:else}
+      <nav class="steps" aria-label={tx("Event steps")}>{#each STEPS as [id, name], i}<button onclick={() => goStep(id)}><i>{i + 1}</i>{tx(name)}</button>{/each}</nav>
       <div class="kcols"><div class="kl">
-      <section class="card pad ev">
+      <section class="card pad ev" id="k-ev">
         <label class="tf"><span>{tx("Event or menu")}</span><input bind:value={o.name} oninput={upd} placeholder={tx("e.g. Saturday buffet")} /></label>
         <label class="tf"><span>{tx("Date")}</span><input type="date" bind:value={o.date} oninput={upd} /></label>
         <Field label={tx("Guests")} bind:value={o.pax} /><Field label={tx("Reserve %")} bind:value={o.reserve} />
       </section>
-      <section class="sec"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small></div>
+      <section class="sec" id="k-dishes"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small></div>
+        <AddDish />
         <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}
           <div class="ln card">
             <div class="lt"><Dish kind={r.ty[1]} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{(Math.round(portions(l) * 10) / 10).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
@@ -82,7 +87,7 @@
       </section>
 
       </div>
-      <section class="sec ticket paper">
+      <section class="sec ticket paper" id="k-shop">
         <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{o.name || "Order"}</h2><p class="note">{o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} products</p></div>
           <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Order list", orderText(c))}>{tx("Share")}</Button></div></div>
         {#if c.count}<div class="segw"><Seg options={["By section", "By supplier"]} value={by} onchange={(i) => (by = i)} /></div>{/if}
@@ -106,11 +111,11 @@
       </section>
       </div>
 
-      <div class="acts">
+      <a class="card hz press plan" href="#prep"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep plan by day")}</b><small>{tx("Two days before, the day before, service day: what to start when")}</small></span><Icon name="fwd" size={16} /></a>
+      <div class="acts" id="k-files">
         <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device"); } }}>{o.sid ? "Update saved order" : "Save order"}</Button>
         <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{tx("PDF")}</Button>
         <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{tx("CSV")}</Button>
-        <Button icon="tool-prep" href="#prep">{tx("Prep list")}</Button>
         <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>{tx("Allergen matrix")}</Button>
         <Button icon="cook" onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>{tx("Service cards")}</Button>
         <Button icon="book" onclick={() => { const m = saveMenu(); if (m) { rev++; toast.show((m.updated ? "Menu updated: " : "Menu saved: ") + m.name); } }}>{tx("Save as menu")}</Button>
@@ -149,6 +154,12 @@
   .tabs2 { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); margin-bottom: 18px; width: max-content; max-width: 100%; }
   .tabs2 a { padding: 8px 14px; border-radius: 9px; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .tabs2 a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06); }
+  .steps { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 16px; padding-bottom: 2px; scrollbar-width: none; }
+  .steps button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 6px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 13.5px; font-weight: 500; }
+  .steps i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); color: var(--accent); font: 600 12px var(--f-display); }
+  [id^="k-"] { scroll-margin-top: 70px; }
+  .plan { margin: 16px 0 0; }
+  .ead { max-width: 480px; margin: 14px auto 0; text-align: left; }
   .ea { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
   .ev { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
   .tf { display: grid; gap: 5px; min-width: 0; }

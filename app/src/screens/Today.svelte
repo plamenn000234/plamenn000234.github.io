@@ -89,7 +89,7 @@
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
     </div>{/if}
     <div class="hb"><a class="go press" href="#kitchen">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></a>
-      {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep list")}</a>{/if}</div>
+      {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
   </section>
 
   <section class="sec">
