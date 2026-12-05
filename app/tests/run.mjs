@@ -152,6 +152,20 @@ await test("prep list, labels and order PDF, CSV", async () => {
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("event flow: steps, add a dish inline, prep plan by day with dates", async () => {
+  const { p } = await withOrder(); await p.goto(BASE + "#kitchen"); await p.reload(); await p.waitForSelector(".steps button");
+  assert(await p.locator(".steps button").count() === 5, "five steps");
+  await p.fill("input[aria-label='Add a dish']", "beef bourguignon"); await p.waitForSelector(".hits button");
+  await p.locator(".hits button:not([disabled])").first().click();
+  assert(await p.locator(".ln").count() === 3, "dish not added inline");
+  await p.click(".steps button:has-text('Prep plan')"); await p.waitForSelector(".day h2");
+  const h = await p.locator(".day h2").allInnerTexts();
+  assert(h.some((x) => /Service day · Sat 5 Dec/.test(x)), h.join(" | "));
+  assert(h.some((x) => /The day before · Fri 4 Dec/.test(x)), h.join(" | "));
+  await p.click(".seg button:has-text('By dish')"); await p.waitForSelector(".pd h2 a");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("suppliers: add one, assign a product, order grouped by supplier", async () => {
   const { p } = await withOrder(); await p.goto(BASE + "#suppliers"); await p.reload(); await ready(p);
   await p.fill("input[aria-label='New supplier']", "Metro"); await p.fill("input[aria-label='New supplier phone']", "+359 88 123 4567"); await p.click("button[aria-label='Add supplier']");
@@ -908,7 +922,7 @@ await test("launch simplicity: team and community hidden until turned on; one qu
   await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#badges']"); await p.waitForSelector("text=Your rank");
   // fewer tools on the Tools screen: yield & trim are one, the glossary lives in Learn, menu engineering comes with Stock
   await p.goto(BASE + "#tools"); await p.waitForSelector("text=Salt & brine");
-  for (const n of ["Gross & net", "Kitchen glossary", "Menu engineering"]) assert(await p.locator(`.page a:has-text('${n}')`).count() === 0, n + " on Tools");
+  for (const n of ["Gross & net", "Kitchen glossary", "Menu engineering", "Buffet planner", "Par level"]) assert(await p.locator(`.page a:has-text('${n}')`).count() === 0, n + " on Tools");
   await p.goto(BASE + "#tool-trim"); await p.waitForSelector(".pair"); await p.click(".pair button:has-text('Raw')"); await p.waitForSelector("text=Cooked weight needed");
   await p.goto(BASE + "#recipes"); await p.waitForSelector("text=Cuisines"); assert(await p.locator("h2:text-is('Courses')").count() === 0, "Courses group shown");
   await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".ask").count() === 0, "asked again");

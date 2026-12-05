@@ -144,7 +144,7 @@
     <div class="strip">
       {#each front as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
       {#if moreTools}{#each rest as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
-        <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep list")}</span></a>
+        <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep plan")}</span></a>
         <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
       {:else}<button class="more" aria-expanded="false" onclick={() => (moreTools = true)}><Icon name="plus" size={20} /><span>{tx("More tools")}</span></button>{/if}
     </div>
