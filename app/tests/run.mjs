@@ -91,7 +91,9 @@ await test("recipe workbench: scale, add to order, supplier list", async () => {
 
 await test("tool opens from the recipe with the batch filled in", async () => {
   const p = await page(); await p.goto(BASE + "#r-" + rid); await p.waitForSelector(".ing li");
-  await p.click(".strip button:has-text('Salt')"); await p.waitForSelector("text=Fine salt");
+  // two tools up front, the rest under "More tools"
+  assert(await p.locator(".strip > button:not(.more)").count() <= 2, "too many tools up front");
+  await p.click(".strip .more"); await p.click(".strip button:has-text('Salt')"); await p.waitForSelector("text=Fine salt");
   assert(await p.locator("text=For ").count() > 0, "no 'For recipe' tag");
   const w = Number(await p.locator(".tool-body input[type=number]").first().inputValue()); assert(w > 0 && w !== 1000, "weight not from recipe: " + w);
 });
@@ -103,7 +105,7 @@ await test("2.x data is kept and migrated", async () => {
   await p.goto(BASE); await ready(p);
   const s = await p.evaluate(() => ({ saved: JSON.parse(localStorage.getItem("bb-saved")), schema: localStorage.getItem("bb-schema"), favs: localStorage.getItem("bb-favs"), theme: document.documentElement.dataset.theme }));
   assert(s.schema === "1", "schema " + s.schema); assert(s.saved[0].updatedAt > 0 && s.saved[0].name === "Old", "saved not migrated");
-  assert(s.favs === '["zzz"]', "favs changed"); assert(s.theme === "night", "theme not applied");
+  assert(s.favs === '["zzz"]', "favs changed"); assert(s.theme === "dark", "old Warm night theme not shown as dark: " + s.theme);
 });
 
 await test("old links: #order → #kitchen, #fav → favourites", async () => {
@@ -696,7 +698,8 @@ await test("tool upgrades: doneness kinds, price rounding, brine to cover, dough
 });
 
 await test("stock: off by default, turn on, add, delivered and cooked order, write-off, undo, PDF", async () => {
-  const { p } = await withOrder(); await p.goto(BASE + "#kitchen"); await p.reload(); await ready(p);
+  const { p } = await withOrder(); await p.evaluate(() => localStorage.setItem("bb-cur", JSON.stringify("EUR"))); // the default follows the phone's region
+  await p.goto(BASE + "#kitchen"); await p.reload(); await ready(p);
   assert(await p.locator("a[href='#stock']").count() === 0, "stock shown while off");
   await p.goto(BASE + "#settings"); await p.waitForSelector("text=Stock and write-offs"); await p.check(".sw:has-text('Stock and write-offs') input");
   await p.goto(BASE + "#stock"); await p.waitForSelector("text=Current order: Test banquet");
@@ -768,39 +771,12 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
   await p.goto(BASE + "#kitchen"); await p.waitForSelector("a.hz:has-text('Prep board · Main kitchen')");
   assert(p.errors.length === 0 && c.errors.length === 0, p.errors.concat(c.errors).join("; "));
 });
-await test("community: share my recipe, find it signed out, save a copy", async () => {
-  const mine = [{ id: "u" + RUN, name: "Banitsa " + RUN, N: 8, algs: [1, 3], ing: [["Filo pastry", 500], ["Sirene cheese", 400], ["Eggs", "4 pcs"]], steps: ["Layer", "Bake 40 min at 180 °C"], updatedAt: 1 }];
-  const p = await page(); await p.addInitScript((m) => localStorage.setItem("bb-mine", m), JSON.stringify(mine));
-  await p.goto(BASE + "#r-u" + RUN); await ready(p); await signIn(p, "baker", "Maria");
-  await p.goto(BASE + "#community?share=u" + RUN); await p.reload(); await p.waitForSelector("text=Share your recipe");
-  await p.check(".sw input"); await p.click("button:has-text('Share with the community')"); await p.waitForSelector("h1:has-text('Banitsa')");
-  const g = await page(); await g.goto(BASE + "#community"); await ready(g); await g.fill("input[aria-label='Search community recipes']", "sirene");
-  await g.click(`a.cr:has-text('Banitsa ${RUN}')`); await g.waitForSelector("text=Shared by Maria"); await g.waitForSelector(".ing li:has-text('Filo pastry')");
-  await g.click("button:has-text('Save to my recipes')"); await g.waitForSelector(`h1:has-text('Banitsa ${RUN}')`);
-  const n = await g.evaluate(() => JSON.parse(localStorage.getItem("bb-mine")).length); assert(n === 1, "saved " + n);
-  assert(p.errors.length === 0 && g.errors.length === 0, p.errors.concat(g.errors).join("; "));
+await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
+  const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");
+  await p.goto(BASE + "#leaders"); await p.waitForSelector("text=Start Here");
+  assert(p.errors.length === 0, p.errors.join("; "));
 });
 
-await test("leaderboard: kitchen table and public board with a nickname", async () => {
-  const a = await page(); await a.goto(BASE + "#account"); await ready(a); await signIn(a, "lba", "Anna");
-  const kc = await a.evaluate(async ([api, t]) => (await (await fetch(api + "/kitchens", { method: "POST", headers: { Authorization: "Bearer " + t }, body: JSON.stringify({ name: "Score kitchen" }) })).json()).kitchen, [API, JSON.parse(await a.evaluate(() => localStorage.getItem("cs-account"))).token]);
-  const c = await page(); await c.goto(BASE + "#account"); await ready(c); await signIn(c, "lbb", "Boris");
-  await c.evaluate(async ([api, t, code]) => fetch(api + "/kitchens/join", { method: "POST", headers: { Authorization: "Bearer " + t }, body: JSON.stringify({ code }) }), [API, JSON.parse(await c.evaluate(() => localStorage.getItem("cs-account"))).token, kc.code]);
-  for (const p of [a, c]) { // both answer the first option everywhere
-    await p.goto(BASE + "#challenge"); await p.reload(); await p.waitForSelector("h1:has-text('Weekly challenge')");
-    const n = await p.locator(".qz > li").count();
-    for (let i = 0; i < n; i++) await p.locator(".qz > li").nth(i).locator(".opts button").first().click();
-    await p.click("button:has-text('Finish')"); await p.waitForSelector(".res");
-  }
-  await a.goto(BASE + "#leaders"); await a.waitForSelector("h1:has-text('Leaderboard')");
-  await a.waitForSelector(".board li:has-text('Boris')", { timeout: 15000 }); await a.waitForSelector(".board li.me:has-text('Anna')");
-  if (SHOTS) await a.screenshot({ path: SHOTS + "/leaders.png", fullPage: true });
-  await a.click("button[role=tab]:has-text('Everyone')"); await a.waitForSelector("text=Show me on the public board");
-  await a.fill("input[placeholder='e.g. SauceBoss']", "Anna" + RUN.slice(-4)); await a.check(".st .sw input"); await a.click(".st button:has-text('Save')");
-  await a.waitForSelector(`.board li:has-text('Anna${RUN.slice(-4)}')`, { timeout: 15000 }); await a.waitForSelector(".mine:has-text('Your place')");
-  assert(await a.locator(".board li:has-text('Boris')").count() === 0, "Boris is not public");
-  assert(a.errors.length === 0 && c.errors.length === 0, a.errors.concat(c.errors).join("; "));
-});
 await test("tech card by link: send, open in another browser, save", async () => {
   const mine = [{ id: "L" + RUN, name: "Beurre blanc " + RUN, N: 4, algs: [7], ing: [["Butter", 250], ["Shallot", 40]], steps: ["Reduce", "Mount"], updatedAt: 1 }];
   const p = await page({ init: () => { navigator.share = undefined; } }); await p.addInitScript((m) => localStorage.setItem("bb-mine", m), JSON.stringify(mine));
@@ -926,25 +902,29 @@ await test("launch simplicity: team and community hidden until turned on; one qu
   if (SHOTS) await p.screenshot({ path: SHOTS + "/ask-stats.png" });
   await p.click(".ask button:has-text('No, thanks')"); assert(await p.locator(".ask").count() === 0, "ask stays");
   const a = await p.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(a.asked === true && a.stats === false, JSON.stringify(a));
-  await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#badges']"); assert(await p.locator("a[href='#leaders']").count() === 0, "leaderboard shown");
-  await p.goto(BASE + "#recipes"); await p.waitForSelector("text=Use it without internet"); assert(await p.locator("a[href='#community']").count() === 0, "community shown");
-  await p.goto(BASE + "#settings"); await p.check("label.sw:has-text('Team and community') input");
-  await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#leaders']");
-  await p.goto(BASE + "#recipes"); await p.waitForSelector("a[href='#community']");
+  // a new cook sees lessons, tests and certificates; ranks and badges are a choice in Settings
+  await p.goto(BASE + "#learn"); await p.waitForSelector("text=Your progress"); assert(await p.locator("a[href='#badges']").count() === 0, "badges shown");
+  await p.goto(BASE + "#settings"); await p.check("label.sw:has-text('Learning games') input");
+  await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#badges']"); await p.waitForSelector("text=Your rank");
+  // fewer tools on the Tools screen: yield & trim are one, the glossary lives in Learn, menu engineering comes with Stock
+  await p.goto(BASE + "#tools"); await p.waitForSelector("text=Salt & brine");
+  for (const n of ["Gross & net", "Kitchen glossary", "Menu engineering"]) assert(await p.locator(`.page a:has-text('${n}')`).count() === 0, n + " on Tools");
+  await p.goto(BASE + "#tool-trim"); await p.waitForSelector(".pair"); await p.click(".pair button:has-text('Raw')"); await p.waitForSelector("text=Cooked weight needed");
+  await p.goto(BASE + "#recipes"); await p.waitForSelector("text=Cuisines"); assert(await p.locator("h2:text-is('Courses')").count() === 0, "Courses group shown");
   await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".ask").count() === 0, "asked again");
   const q = await page(old); await q.goto(BASE + "#today"); await ready(q); await q.click(".ask button:has-text('Yes, send')");
   const b2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(b2.stats === true && b2.asked === true, JSON.stringify(b2));
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });
 
-await test("Fuego: lives on Today and in cook mode, files load locally, can be turned off", async () => {
+await test("Fuego: lives on Today, not in cook mode, files load locally, can be turned off", async () => {
   const p = await page({ fuego: true }); const ext = [];
   p.on("request", (r) => { if (/unpkg|jsdelivr|rive\.app/.test(r.url())) ext.push(r.url()); });
   await p.goto(BASE); await ready(p); await p.waitForSelector(".head .fuego.shown", { timeout: 20000 });
   await p.mouse.move(20, 700); await p.waitForTimeout(300);
   assert(ext.length === 0, "runtime from a CDN: " + ext[0]);
   await p.goto(BASE + "#cook-" + (await p.evaluate(() => [...document.querySelectorAll("a[href^='#r-']")].map((a) => a.getAttribute("href").slice(3))[0])));
-  await p.waitForSelector(".cook .sh .fuego.shown", { timeout: 20000 });
+  await p.waitForSelector(".cook .sh"); await p.waitForTimeout(500); assert(await p.locator(".cook .fuego").count() === 0, "Fuego in cook mode");
   // empty pages: Fuego instead of the drawing
   await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty .fuego.shown", { timeout: 20000 });
   assert(!(await p.locator(".empty svg.art").count()), "drawing shown next to Fuego");

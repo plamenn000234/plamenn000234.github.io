@@ -6,10 +6,10 @@ declare global { interface Window { ChefsheetApp?: any; webkitAudioContext?: any
 export const native = () => !!window.ChefsheetApp;
 
 /* ---------- theme ---------- */
-export const THEMES = [["auto", "Like the phone"], ["light", "Light"], ["dark", "Dark"], ["night", "Warm night"]] as const;
+export const THEMES = [["auto", "Like the phone"], ["light", "Light"], ["dark", "Dark"]] as const;
 export const theme = new Persisted<string>(KEYS.theme, "auto");
 export function applyTheme() {
-  const t = THEMES.some((x) => x[0] === theme.v) ? theme.v : "auto";
+  const t = theme.v === "night" ? "dark" : THEMES.some((x) => x[0] === theme.v) ? theme.v : "auto";
   if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
 }
 export function nextTheme() { const i = THEMES.findIndex((x) => x[0] === theme.v); theme.set(THEMES[(i + 1) % THEMES.length][0]); applyTheme(); return THEMES[(i + 1) % THEMES.length][1]; }

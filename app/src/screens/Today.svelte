@@ -21,7 +21,7 @@
   import { askKeep, kept } from "../core/keep";
   import { backup } from "../core/store.svelte";
   import { saveFile, today as isoToday } from "../core/files";
-  import SeasonCard from "../ui/SeasonCard.svelte";
+  import { daysTo, seasonIds } from "../core/seasons";
   import Fuego from "../ui/Fuego.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
   import { activeSeason, hideSeason } from "../core/seasons";
@@ -61,8 +61,10 @@
 <div class="page">
   <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
 
-  {#if sea && seaShow}<div class="seawrap"><SeasonCard s={sea} onhide={() => { hideSeason(sea.id); seaShow = false; }} /></div>{/if}
-  {#if news.show}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
+  {#if sea && seaShow}{@const c0 = sea.count.map(([l, d]) => [l, daysTo(d)] as [string, number]).find((c) => c[1] >= 0)}
+    <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{sea.eyebrow}</small><b>{sea.title}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{c0[1] === 0 ? "today" : c0[1] + " " + c0[0]}{/if}</small></span><Icon name="fwd" size={16} /></a>
+      <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
+  {#if news.show && !keepShow && !(day2 && !cloud.a.asked && !cloud.a.stats)}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
     <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
@@ -114,6 +116,11 @@
   </section>
 </div>
 <style>
+  .sealine { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; padding: 4px 6px 4px 4px; box-shadow: var(--sh-1); }
+  .sealine a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 10px; color: var(--ink); border-radius: 16px; }
+  .sealine { border-left: 4px solid #C2410C; }
+  .sealine .st { flex: 1; min-width: 0; display: grid; gap: 1px; } .sealine .st b { font-size: 15px; line-height: 1.25; } .sealine .st small { font-size: 12.5px; color: var(--muted); } .sealine .st .eyebrow { color: var(--accent); font-size: 11px; }
+  .sealine .hide { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
   .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1); }
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
   .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }

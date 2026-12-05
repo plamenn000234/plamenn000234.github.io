@@ -17,7 +17,7 @@
     <div class="grid sec">{#each hit as t (t.id)}<ToolTile {t} />{:else}<p class="note">{tx("No tool matches “")}{q}”.</p>{/each}</div>
   {:else}
     {#if pinned.length}<section class="sec"><div class="sec-h"><h2>{tx("Pinned")}</h2></div><div class="grid">{#each pinned as t (t!.id)}<ToolTile t={t!} />{/each}</div></section>{/if}
-    {#each TOOL_GROUPS as g}{@const list = TOOLS.filter((t) => t.group === g)}{#if list.length}
+    {#each TOOL_GROUPS as g}{@const list = TOOLS.filter((t) => t.group === g && !t.hide?.())}{#if list.length}
       <section class="sec"><div class="sec-h"><h2>{tx(g)}</h2><small class="muted">{list.length}</small></div><div class="grid">{#each list as t (t.id)}<ToolTile {t} />{/each}</div></section>
     {/if}{/each}
   {/if}

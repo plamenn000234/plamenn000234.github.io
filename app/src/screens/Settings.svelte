@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { gamesOn, setGames } from "../core/game.svelte";
+  let gmOn = $state(gamesOn());
   import { lifeConsent } from "../core/life";
   import { t as tx, lang, setLang } from "../core/i18n.svelte";
   // Settings: look, currency, offline, a full backup of everything saved on this device, and help.
@@ -67,7 +69,7 @@
     <label class="tf"><span>{tx("Currency for food cost")}</span>
       <select bind:value={cur.v}>{#each CURS as [c, s]}<option value={c}>{c} · {s}</option>{/each}</select></label>
     <label class="sw"><input type="checkbox" checked={fuegoSet.v.on} onchange={(e) => { fuegoSet.v.on = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.on ? "Fuego is back on the stove" : "Fuego is off"); }} />
-      <span><b>{tx("Fuego, the kitchen flame")}</b><small>{tx("Lives on Today and in cook mode. Follows your finger, nods when you save a recipe, jumps when a timer rings.")}</small></span></label>
+      <span><b>{tx("Fuego, the kitchen flame")}</b><small>{tx("Lives on Today, on empty screens and in the welcome tour. Follows your finger, nods when you save a recipe, jumps when a timer rings.")}</small></span></label>
   </section>
 
   <section class="card pad st">
@@ -83,17 +85,18 @@
     <label class="sw"><input type="checkbox" checked={H.v.on} onchange={(e) => { H.v.on = (e.target as HTMLInputElement).checked; H.save(); toast.show(H.v.on ? "Food safety logs are in Kitchen now" : "Food safety logs hidden. Records are kept"); }} />
       <span><b>{tx("Food safety logs (HACCP)")}</b><small>{tx("Fridge and freezer temperatures, cooling, deliveries, a monthly PDF. Shows in Kitchen.")}</small></span></label>
     <label class="sw"><input type="checkbox" checked={S.v.on} onchange={(e) => { S.v.on = (e.target as HTMLInputElement).checked; S.save(); toast.show(S.v.on ? "Stock is in Kitchen now" : "Stock hidden. Records are kept"); }} />
-      <span><b>{tx("Stock and write-offs")}</b><small>{tx("What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen.")}</small></span></label>
+      <span><b>{tx("Stock and write-offs")}</b><small>{tx("What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen, with menu engineering in Tools.")}</small></span></label>
+    <label class="sw"><input type="checkbox" bind:checked={gmOn} onchange={() => { setGames(gmOn); toast.show(gmOn ? "Ranks and badges are on in Learn" : "Learn shows lessons, tests and certificates"); }} />
+      <span><b>{tx("Learning games")}</b><small>{tx("Ranks, XP, streaks and badges in Learn, and Fuego's outfit for your rank. Good for students.")}</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={seaOn} onchange={() => { setSeasonsOn(seaOn); toast.show(seaOn ? "Holiday packs are on" : "Holiday packs hidden"); }} />
       <span><b>{tx("Holiday packs")}</b><small>{tx("Before Christmas, New Year, Easter and other big holidays: festive tech cards on Today and in Recipes.")}</small></span></label>
-    <label class="sw"><input type="checkbox" bind:checked={cloud.a.team} onchange={() => { cloud.save(); toast.show(cloud.a.team ? "Team and community are on" : "Team and community hidden"); }} />
-      <span><b>{tx("Team and community")}</b><small>{tx("Shared kitchen with roles, live prep board, community recipes and the leaderboard. Needs a free account.")}</small></span></label>
+    <label class="sw"><input type="checkbox" bind:checked={cloud.a.team} onchange={() => { cloud.save(); toast.show(cloud.a.team ? "Shared kitchen is on" : "Shared kitchen hidden"); }} />
+      <span><b>{tx("Shared kitchen")}</b><small>{tx("Your team on one kitchen: roles, shared orders and a live prep board. Needs a free account.")}</small></span></label>
   </section>
 
-  <section class="card pad st" id="reminders">
+  {#if rs !== "no"}<section class="card pad st" id="reminders">
     <h2>{tx("Reminders")}</h2>
     {#if rs === "update"}<p class="note">{tx("Reminders come with the next update of the Android app.")}</p>
-    {:else if rs === "no"}<p class="note">{tx("This browser can't show reminders. Use Chrome, Edge or Firefox, or the Android app.")}</p>
     {:else}
       <label class="sw"><input type="checkbox" checked={cloud.a.rem.on} onchange={remOn} />
         <span><b>{tx("Remind me")}</b><small>{rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection."}</small></span></label>
@@ -105,7 +108,7 @@
         <label class="sw"><input type="checkbox" bind:checked={cloud.a.rem.packs} onchange={() => remSave()} /><span><b>{tx("New holiday packs")}</b><small>{tx("On the day a pack opens, at 10:00")}</small></span></label>
       {/if}
     {/if}
-  </section>
+  </section>{/if}
 
   <section class="card pad st">
     <h2>{tx("Account")}</h2>

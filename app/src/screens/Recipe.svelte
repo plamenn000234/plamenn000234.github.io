@@ -83,9 +83,14 @@
       : ["yield", "cost", "trim", "salt", "gel", "sousvide"];
     return ids.map((id) => TOOLS.find((t) => t.id === id && t.fromRecipe)).filter(Boolean) as typeof TOOLS;
   });
+  // up front: yield & trim and food cost (drinks: cost only); everything else waits under "More tools"
+  const front = $derived(strip.filter((t) => t.id === "yield" || t.id === "cost").sort((a) => (a.id === "yield" ? -1 : 1)));
+  const rest = $derived(strip.filter((t) => !front.includes(t) && t.id !== "trim"));
+  let moreTools = $state(false);
   function openTool(tid: string) {
     if (!r) return; const b = batch(r, d);
-    openWith(tid, { r, d, portions: p, raw: b.raw, cooked: b.cooked, costPortion: cost && cost.n ? cost.sum : null });
+    const x = { r, d, portions: p, raw: b.raw, cooked: b.cooked, costPortion: cost && cost.n ? cost.sum : null };
+    openWith(tid, x); if (tid === "yield" || tid === "trim") openWith(tid === "yield" ? "trim" : "yield", x);
     router.go("#tool-" + tid);
   }
   function text() {
@@ -130,16 +135,18 @@
     <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
     <button aria-label={tx("Share")} onclick={() => shareText(r.t, text())}><Icon name="share" size={18} /><span>{tx("Share as text")}</span></button>
     <button aria-label={tx("Copy")} onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>{tx("Copy as text")}</span></button>
-    {#if r.mine}<a aria-label={tx("Edit")} href="#edit-{r.id}"><Icon name="edit" size={18} /><span>{tx("Edit")}</span></a><button aria-label={tx("Send by link")} disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>{tx("Send by link: anyone can open and save it")}</span></button><a aria-label={tx("Share with the community")} href="#community?share={r.id}"><Icon name="book" size={18} /><span>{tx("Share with the community")}</span></a>
+    {#if r.mine}<a aria-label={tx("Edit")} href="#edit-{r.id}"><Icon name="edit" size={18} /><span>{tx("Edit")}</span></a><button aria-label={tx("Send by link")} disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>{tx("Send by link: anyone can open and save it")}</span></button>
     {:else}<a aria-label={tx("Make it mine")} href="#new?from={r.id}"><Icon name="edit" size={18} /><span>{tx("Make it mine: a copy you can edit")}</span></a>{/if}
   </div>{/if}
 
   <section class="bench" aria-label={tx("Tools for this recipe")}>
     <p class="eyebrow">{tx("Tools for this batch")}</p>
     <div class="strip">
-      {#each strip as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{t.name}</span></button>{/each}
-      <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep list")}</span></a>
-      <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
+      {#each front as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
+      {#if moreTools}{#each rest as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
+        <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep list")}</span></a>
+        <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
+      {:else}<button class="more" aria-expanded="false" onclick={() => (moreTools = true)}><Icon name="plus" size={20} /><span>{tx("More tools")}</span></button>{/if}
     </div>
   </section>
 

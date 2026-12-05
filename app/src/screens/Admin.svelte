@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
-  // For the Toquebook team only (ADMIN_EMAILS on the server): recipe mistake reports, app errors, usage counts, community moderation.
+  // For the Toquebook team only (ADMIN_EMAILS on the server): recipe mistake reports, app errors, usage counts.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -8,15 +8,14 @@
   import { cloud, api, tryApi, errText } from "../core/cloud.svelte";
   import { fmtD } from "../core/files";
   const KIND: Record<string, string> = { qty: "Quantity", step: "Method", allergen: "Allergen", name: "Name", other: "Other" };
-  let tab = $state<"fixes" | "errors" | "stats" | "community">("fixes"), err = $state("");
-  let fixes = $state<any[]>([]), errors = $state<any[]>([]), stats = $state<any>(null), comm = $state<any[]>([]);
+  let tab = $state<"fixes" | "errors" | "stats">("fixes"), err = $state("");
+  let fixes = $state<any[]>([]), errors = $state<any[]>([]), stats = $state<any>(null);
   async function load() {
     err = "";
     try {
       if (tab === "fixes") fixes = (await api("GET", "/admin/fixes")).list;
       else if (tab === "errors") errors = (await api("GET", "/errors")).errors;
-      else if (tab === "stats") stats = await api("GET", "/stats?days=90");
-      else comm = (await api("GET", "/admin/community")).list;
+      else stats = await api("GET", "/stats?days=90");
     } catch (e) { err = errText(e); }
   }
   $effect(() => { void tab; if (cloud.signed) untrack(load); });
@@ -26,14 +25,13 @@
   const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) + "%" : "–");
   const weeks = $derived.by(() => { const m = new Map<string, any>(); for (const r of stats?.weekly || []) { const w = m.get(r.wk) || { wk: r.wk, wau: 0, work: 0, inst: 0 }; if (r.ev === "wau") w.wau = r.n; else if (r.ev === "wau:work") w.work = r.n; else w.inst = r.n; m.set(r.wk, w); } return [...m.values()].reverse(); });
   async function close(id: string, status: string) { if (await tryApi(() => api("PATCH", "/admin/fixes/" + id, { status }))) fixes = fixes.filter((x) => x.id !== id); }
-  async function mod(id: string, status: string) { if (await tryApi(() => api("PATCH", "/admin/community/" + id, { status }))) load(); }
 </script>
 <div class="page">
   <a class="back" href="#account"><Icon name="back" size={16} />{tx("Account")}</a>
   <div class="head"><p class="eyebrow">{tx("Toquebook team")}</p><h1>{tx("Admin")}</h1></div>
   {#if !cloud.a.admin}<Empty title={tx("Only for the Toquebook team")}>{tx("Sign in with an admin account.")}</Empty>
   {:else}
-    <div class="tabs" role="tablist">{#each [["fixes", "Recipe reports"], ["errors", "App errors"], ["stats", "Usage"], ["community", "Community"]] as [k, l]}<button role="tab" aria-selected={tab === k} onclick={() => (tab = k as any)}>{l}</button>{/each}</div>
+    <div class="tabs" role="tablist">{#each [["fixes", "Recipe reports"], ["errors", "App errors"], ["stats", "Usage"]] as [k, l]}<button role="tab" aria-selected={tab === k} onclick={() => (tab = k as any)}>{l}</button>{/each}</div>
     {#if err}<p class="note">{err}</p>{/if}
     {#if tab === "fixes"}
       {#each fixes as f (f.id)}<div class="card pad it"><div class="h"><a href="#r-{f.rid}"><b>{f.name || f.rid}</b></a><small>{KIND[f.kind] || f.kind} · {fmtD(f.at, true)} · {f.v}</small></div><p>{f.text}</p>
@@ -41,7 +39,7 @@
       {:else}<p class="note">{tx("No open reports.")}</p>{/each}
     {:else if tab === "errors"}
       {#each errors as e}<div class="card pad it"><b>{e.msg}</b><small>{e.n}× · {e.src} · {e.route || "–"} · {e.v} {tx("· last")} {e.last}</small></div>{:else}<p class="note">{tx("No errors in the last days.")}</p>{/each}
-    {:else if tab === "stats"}
+    {:else}
       {#if stats}
         <h2 class="h2">Main number: cooks who did real work</h2>
         <p class="note">Per week: cooks who saved a PDF, CSV or label or finished cook mode, of all weekly active cooks. Only people with usage counts on.</p>
@@ -50,10 +48,7 @@
         <table class="tb"><tbody>{#each FUNNEL as [e, l] (e)}<tr><td>{l}</td><td class="num">{cnt(e)}</td><td class="num">{pct(cnt(e), cnt("f:install"))}</td></tr>{/each}</tbody></table>
         <h2 class="h2">All events</h2>
         <p class="note">{stats.users} {tx("accounts.")}</p><table class="tb"><tbody>{#each stats.events as e}<tr><td>{e.ev}</td><td class="num">{e.n}</td></tr>{/each}</tbody></table>{/if}
-    {:else}
-      {#each comm as c (c.id)}<div class="card pad it"><div class="h"><a href="#community-{c.id}"><b>{c.name}</b></a><small>{c.author} · {c.status} · {c.reports} reports</small></div>
-        <div class="ac"><Button onclick={() => mod(c.id, "public")}>{tx("Show")}</Button><Button onclick={() => mod(c.id, "hidden")}>{tx("Hide")}</Button></div></div>
-      {:else}<p class="note">{tx("Nothing reported.")}</p>{/each}
+
     {/if}
   {/if}
 </div>

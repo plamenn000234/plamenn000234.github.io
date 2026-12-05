@@ -10,7 +10,6 @@
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
-  import Fuego from "../ui/Fuego.svelte";
   import { fuego, fuegoSet, still } from "../core/fuego.svelte";
   let { id }: { id: string } = $props();
   const r = $derived(byId.get(id));
@@ -82,7 +81,7 @@
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
-      <div class="sh"><p class="n">{tx("Step")} {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p>{#if fuegoSet.v.on}<Fuego size={56} mood={2} sleepy />{/if}</div>
+      <div class="sh"><p class="n">{tx("Step")} {i + 1} of {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p></div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
         {#if steps[i].use.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}</b></li>{/each}</ul>{/if}{/key}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}

@@ -8,6 +8,10 @@
   import { byId } from "../core/catalog";
   import { toolFavs, toggleTool } from "../core/kitchen.svelte";
   import { toast } from "../core/ui.svelte";
+  import { router } from "../core/router.svelte";
+  import Seg from "../ui/Seg.svelte";
+  // Yield (raw to cooked) and Gross & net (trim) are one tool on the screen: two views of the same question.
+  const PAIR = ["yield", "trim"];
   let { id }: { id: string } = $props();
   // svelte-ignore state_referenced_locally
   if (!TS[id]) TS[id] = {};
@@ -33,6 +37,7 @@
       <Button small icon="star" pressed={pinned} onclick={() => toast.show(toggleTool(id) ? "Heard. Pinned to Today" : "Unpinned")}>{pinned ? "Pinned" : "Pin to Today"}</Button>
       {#if fr}<span class="for"><Icon name="cook" size={16} />{tx("For")} {s.fromLabel || fr.t}</span>{/if}
     </div>
+    {#if PAIR.includes(id)}<div class="pair"><Seg options={[tx("Raw → cooked"), tx("Gross & net")]} value={PAIR.indexOf(id)} onchange={(i) => router.go("#tool-" + PAIR[i])} /></div>{/if}
     <section class="card pad tool-body">
       {#if err}<p class="note">{tx("Could not load this tool. Check your connection and open it again.")}</p>
       {:else if comp}{@const C = comp}<C {s} />
@@ -46,6 +51,7 @@
   .hd div { display: grid; gap: 4px; }
   .ic { width: 72px; height: 72px; border-radius: 22px; background: var(--surface); box-shadow: var(--sh-2); display: grid; place-items: center; flex: none; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 18px; }
+  .pair { margin: -4px 0 14px; max-width: 420px; }
   .tool-body { border-radius: 24px; padding: 22px; }
   .for { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--accent); }
 </style>
