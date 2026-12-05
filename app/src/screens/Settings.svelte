@@ -1,6 +1,8 @@
 <script lang="ts">
   import { gamesOn, setGames } from "../core/game.svelte";
   import { ROLES, role, setRole, type Role } from "../core/role";
+  import { installWay, install } from "../core/install";
+  let iw = $state(installWay());
   let myRole = $state<string>(role());
   let gmOn = $state(gamesOn());
   import { lifeConsent } from "../core/life";
@@ -115,6 +117,12 @@
         <label class="sw"><input type="checkbox" bind:checked={cloud.a.rem.packs} onchange={() => remSave()} /><span><b>{tx("New holiday packs")}</b><small>{tx("On the day a pack opens, at 10:00")}</small></span></label>
       {/if}
     {/if}
+  </section>{/if}
+
+  {#if iw}<section class="card pad st" id="install">
+    <h2>{tx("Home screen")}</h2>
+    {#if iw === "ios"}<p class="note">{tx("In Safari tap Share, then “Add to Home Screen”. Toquebook opens full screen and works offline.")}</p>
+    {:else}<div class="rr"><span><b>{tx("Install on this device")}</b><small>{tx("Opens full screen like an app and works offline.")}</small></span><Button onclick={async () => { if (await install()) toast.show(tx("Toquebook is on your home screen")); iw = installWay(); }}>{tx("Install")}</Button></div>{/if}
   </section>{/if}
 
   <section class="card pad st">

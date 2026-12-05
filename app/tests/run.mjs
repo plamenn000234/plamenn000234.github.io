@@ -568,6 +568,20 @@ await test("welcome tour on the first start, then never again", async () => {
   assert(!(await p.locator(".tour").count()), "tour shown again");
 });
 
+await test("home screen: iPhone Safari gets the Share steps on the second day, once; the manifest is linked", async () => {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" });
+  const p = await ctx.newPage(); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
+  await p.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); if (!localStorage.getItem("bb-first")) localStorage.setItem("bb-first", "2026-01-01");
+    localStorage.setItem("cs-keep", "1"); const a = JSON.parse(localStorage.getItem("cs-account") || "{}"); a.asked = true; localStorage.setItem("cs-account", JSON.stringify(a)); });
+  await p.goto(BASE + "#today"); await ready(p);
+  assert(await p.evaluate(() => !!document.querySelector("link[rel=manifest]") && !!document.querySelector("link[rel=apple-touch-icon]")), "manifest links");
+  await p.waitForSelector(".inst:has-text('Add to Home Screen')");
+  await p.click(".inst button:has-text('Got it')"); await p.waitForSelector(".inst", { state: "detached" });
+  await p.reload(); await ready(p); await p.waitForTimeout(400); assert(await p.locator(".inst").count() === 0, "shown again");
+  await p.goto(BASE + "#settings"); await p.waitForSelector("#install:has-text('Add to Home Screen')");
+  assert(p.errors.length === 0, p.errors.join("; ")); await ctx.close();
+});
+
 await test("role at the end of the tour: a student lands in Learn with the games on; a pastry cook gets pastry tools on Today", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
   for (let i = 0; i < 3; i++) await p.click(".tour .nx");
