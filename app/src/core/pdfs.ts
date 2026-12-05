@@ -3,6 +3,7 @@
 import { D, byId, detail, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
 import { fmtG, fmtQ, fold, por, shelf } from "./util";
+import { withF } from "./region";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
 import { dayPlan, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
@@ -72,11 +73,11 @@ export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
     doc.setFontSize(10);
     c[2].forEach((x) => { page(6); doc.setFont("helvetica", "normal"); doc.text(pdfSafe(x[0]), M + 2, y, { maxWidth: 140 }); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); doc.setDrawColor(...LINE); doc.line(M, y + 1.6, W - M, y + 1.6); y += 5.6; });
     y += 2; doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
-    c[3].forEach((s, i) => { const ls = doc.splitTextToSize(pdfSafe(s), W - 2 * M - 8); page(ls.length * 4.4 + 1); doc.setFont("helvetica", "bold"); doc.text(String(i + 1) + ".", M + 2, y); doc.setFont("helvetica", "normal"); doc.text(ls, M + 8, y); y += ls.length * 4.4 + 1.4; });
+    c[3].forEach((s, i) => { const ls = doc.splitTextToSize(pdfSafe(withF(s)), W - 2 * M - 8); page(ls.length * 4.4 + 1); doc.setFont("helvetica", "bold"); doc.text(String(i + 1) + ".", M + 2, y); doc.setFont("helvetica", "normal"); doc.text(ls, M + 8, y); y += ls.length * 4.4 + 1.4; });
     y += 4;
   });
   if (note) { const ls = doc.splitTextToSize(pdfSafe("Notes: " + note), W - 2 * M); page(ls.length * 4.4); doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.text(ls, M, y); doc.setFont("helvetica", "normal"); y += ls.length * 4.4 + 2; }
-  if (d.st) { const ls = doc.splitTextToSize(pdfSafe("Storage: " + d.st), W - 2 * M); page(ls.length * 4.4); doc.setFontSize(9.5); doc.text(ls, M, y); y += ls.length * 4.4 + 2; }
+  if (d.st) { const ls = doc.splitTextToSize(pdfSafe("Storage: " + withF(d.st)), W - 2 * M); page(ls.length * 4.4); doc.setFontSize(9.5); doc.text(ls, M, y); y += ls.length * 4.4 + 2; }
   if (d.nu?.p) { page(6); doc.text(pdfSafe(`Nutrition per portion: protein ${d.nu.p[0]} g, fat ${d.nu.p[1]} g, carbs ${d.nu.p[2]} g, ${d.nu.p[3]} kcal`), M, y); y += 6; }
   { const ck = checkOf(r), v = cardVer(r);
     const line = (r.mine ? "Version " + v.ver + (v.at ? ", saved " + fmtD(v.at) : "") : "Toquebook tech-card standard, " + STANDARD_ED) + (ck ? "   |   Checked by " + ck.by + ", " + fmtD(ck.at) + (ck.stale ? " (changed since)" : "") : "   |   Checked by: ____________   Date: ________");
@@ -138,7 +139,7 @@ export async function prepPdf() {
       c[2].forEach((x) => { const yl = isYield(x[0]); page(5); doc.setFont("helvetica", yl ? "italic" : "normal"); doc.setFontSize(9.5); if (!yl) doc.rect(M + 2, y - 3, 3, 3); doc.text(pdfSafe(x[0]), M + (yl ? 2 : 8), y, { maxWidth: 130 }); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += 5; });
       y += 1.5;
     });
-    if (d?.st) { const ls = doc.splitTextToSize(pdfSafe("Storage: " + d.st), W - 2 * M); page(ls.length * 4); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4; }
+    if (d?.st) { const ls = doc.splitTextToSize(pdfSafe("Storage: " + withF(d.st)), W - 2 * M); page(ls.length * 4); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4; }
     y += 5;
   });
   return doc.output("arraybuffer") as ArrayBuffer;

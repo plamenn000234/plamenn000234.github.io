@@ -10,8 +10,13 @@ export function splitName(n: string): [string, string] {
 /** "1 portion", "10 portions". */
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
 /** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */
+import { usWeight } from "./region";
 export function fmtG(g: number) {
   if (!isFinite(g) || g <= 0) return "–";
+  const us = usWeight(g); if (us) return fmtG0(g) + " (" + us + ")";
+  return fmtG0(g);
+}
+function fmtG0(g: number) {
   if (g >= 1000) return (Math.round(g / 10) / 100).toLocaleString("en") + " kg";
   if (g >= 500) return Math.round(g / 5) * 5 + " g";
   if (g >= 10) return Math.round(g) + " g";

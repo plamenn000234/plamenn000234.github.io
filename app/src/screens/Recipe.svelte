@@ -20,6 +20,7 @@
   import { byId, detail, D, R, webUrl, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
   import { fmtG, por, shelf } from "../core/util";
+  import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
@@ -136,7 +137,7 @@
     {#if r.kcal}<div><dt>{tx("Energy")}</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
     {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
     <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("None of the 14")}{/if}</dd></div>
-    {#if sh.txt || sh.temp}<div class="k"><dt>{tx("Keeps")}</dt><dd class="sm">{[sh.temp, sh.txt].filter(Boolean).join(" · ")}</dd></div>{/if}
+    {#if sh.txt || sh.temp}<div class="k"><dt>{tx("Keeps")}</dt><dd class="sm">{withF([sh.temp, sh.txt].filter(Boolean).join(" · "))}</dd></div>{/if}
   </dl>
   <div class="acts">
     <Button kind={io ? "line" : "pri"} icon={io ? "check" : "plus"} onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}>{io ? "In the order" : "Add to order"}</Button>
@@ -213,7 +214,7 @@
         {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}{tx("Gross as-bought quantities.")}</p>
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
-      <div><h4>{tx("Storage")}</h4><p>{d.st || "Not stated."}</p></div>
+      <div><h4>{tx("Storage")}</h4><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
       <div><h4>{tx("Allergens")}</h4>{#if r.algs.length}<div class="alist">{#each r.algs as a}<span><i>{a}</i>{ALG[a]}</span>{/each}</div>{#if d.al}<p class="note">{d.al}</p>{/if}{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
       {#if d.nu?.p}<div><h4>{tx("Nutrition")}</h4><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}

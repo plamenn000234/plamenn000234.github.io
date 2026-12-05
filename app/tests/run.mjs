@@ -610,6 +610,19 @@ await test("role at the end of the tour: a student lands in Learn with the games
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });
 
+await test("region: US shows °F and oz next to °C and grams and FDA cooling; EU stays metric", async () => {
+  const q = await page({ init: () => localStorage.setItem("bb-region", '"us"') }); await q.goto(BASE + "#r-428421f0"); await ready(q);
+  await q.waitForSelector("text=Storage"); const t = await q.locator("main").innerText();
+  assert(/0–4 °C \(32–39 °F\)/.test(t), "no °F in storage: " + (t.match(/.{0,30}°C.{0,30}/) || [""])[0]);
+  assert(/\d oz\)|\d lb\)/.test(t), "no oz/lb next to grams");
+  assert(/FDA Food Code/.test(t), "no FDA rule note");
+  await q.goto(BASE + "#settings"); await q.selectOption("select[aria-label='Region and food safety rules']", "eu");
+  await q.waitForTimeout(300); assert(await q.evaluate(() => localStorage.getItem("bb-region")) === '"eu"', "region saved");
+  await q.goto(BASE + "#r-428421f0"); await q.waitForSelector("text=Storage"); const e = await q.locator("main").innerText();
+  assert(!/°F|\d oz\)/.test(e) && !/FDA/.test(e), "EU shows US units");
+  assert(q.errors.length === 0, q.errors.join("; "));
+});
+
 await test("accessibility basics: no unnamed buttons or images", async () => {
   for (const h of ["#today", "#recipes", "#settings", "#learn"]) {
     const p = await page(); await p.goto(BASE + h); await ready(p); await p.waitForTimeout(600);
