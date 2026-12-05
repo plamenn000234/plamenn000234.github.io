@@ -3,6 +3,7 @@
   let banquet = false; // Fuego's "that's a banquet" comes once per app session
 </script>
 <script lang="ts">
+  import { lifeHit } from "../core/life";
   import { t as tx } from "../core/i18n.svelte";
   // The recipe as a workbench: tools sit right under the title and open with this batch filled in.
   import { untrack } from "svelte";
@@ -37,7 +38,7 @@
   $effect(() => {
     const rr = r; d = null; err = false; got = new Set(); done = new Set(); editNote = false;
     if (!rr) return;
-    p = scaleMem.get(rr.id) || rr.N; untrack(() => seen(rr.id));
+    p = scaleMem.get(rr.id) || rr.N; untrack(() => { seen(rr.id); lifeHit("card"); });
     detail(rr).then((x) => { if (r === rr) d = x || { c: [] }; }).catch(() => (err = true));
     window.scrollTo(0, 0);
   });

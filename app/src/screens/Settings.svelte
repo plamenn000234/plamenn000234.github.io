@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { lifeConsent } from "../core/life";
   import { t as tx, lang, setLang } from "../core/i18n.svelte";
   // Settings: look, currency, offline, a full backup of everything saved on this device, and help.
   import Icon from "../ui/Icon.svelte";
@@ -111,7 +112,7 @@
     {#if cloud.signed}<a class="row" href="#account"><Icon name="check" size={18} /><span>{cloud.a.user?.name} {tx("· cloud copy, kitchens")}</span><Icon name="fwd" size={16} /></a>
     {:else}<p class="note">{tx("Optional. Sign in for a cloud copy on all your devices and certificates with a QR. Without it everything works as now.")}</p>
       <div><Button href="#account">{tx("Sign in")}</Button></div>{/if}
-    <label class="sw"><input type="checkbox" bind:checked={cloud.a.stats} onchange={() => cloud.save()} />
+    <label class="sw"><input type="checkbox" bind:checked={cloud.a.stats} onchange={() => { cloud.save(); if (cloud.a.stats) lifeConsent(); }} />
       <span><b>{tx("Send anonymous usage counts")}</b><small>{tx("Only which screens and tools are opened, with no account, device or person id. Helps decide what to improve.")}</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={cloud.a.errs} onchange={() => cloud.save()} />
       <span><b>{tx("Send error reports")}</b><small>{tx("If something breaks: the error text, app version and screen. No account, device or person id.")}</small></span></label>

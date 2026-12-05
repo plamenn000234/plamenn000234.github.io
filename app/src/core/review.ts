@@ -3,6 +3,7 @@
 // start asks Play to show the sheet, at most once in 90 days. Play itself may still show nothing.
 // Kept outside bb-*, so it never lands in a backup file.
 import { track } from "./cloud.svelte";
+import { lifeHit } from "./life";
 
 const K = "cs-review";
 const DAY = 86_400_000;
@@ -11,7 +12,7 @@ function read(): R { try { return { n: 0, at: 0, ...JSON.parse(localStorage.getI
 function write(r: R) { try { localStorage.setItem(K, JSON.stringify(r)); } catch {} }
 
 /** One finished piece of real work; its kind ("file:pdf", "cook:done") also goes to the anonymous weekly counts. */
-export function win(kind = "") { const r = read(); r.n++; write(r); if (kind) track(kind); }
+export function win(kind = "") { const r = read(); r.n++; write(r); if (kind) track(kind); lifeHit("work"); }
 
 /** On app start: ask Play for the rating sheet when the cook has had 3 wins and was not asked for 90 days. */
 export function maybeAskReview() {

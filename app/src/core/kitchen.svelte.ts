@@ -3,6 +3,7 @@ import { Persisted, KEYS, read, write } from "./store.svelte";
 import { D, byId, type Recipe } from "./catalog";
 import { CURS, ALG } from "./constants";
 import { roundQty, fmtQ } from "./util";
+import { lifeHit } from "./life";
 
 export interface Line { id: string; pax: number | null | ""; mode: "buffet" | "plated"; gpg: number | null; pre: string | null; k: number }
 export interface Order { name: string; date: string; pax: number; reserve: number; lines: Line[]; sid: string | null }
@@ -55,7 +56,7 @@ export function addLine(id: string) {
   if (inOrder(id)) { ord.v.lines = ord.v.lines.filter((l) => l.id !== id); ord.save(); return false; }
   const c = course(r), buf = !!r.pg && (r.pu === "g" || !r.pu);
   ord.v.lines.push({ id, pax: null, mode: buf ? "buffet" : "plated", gpg: buf ? c[1] : null, pre: buf ? c[0] : null, k: 1 });
-  ord.save(); return true;
+  ord.save(); lifeHit("order"); return true;
 }
 export const linePax = (l: Line) => (l.pax === null || l.pax === "" || isNaN(l.pax as number) ? Number(ord.v.pax) || 0 : Number(l.pax));
 export function portions(l: Line) {
