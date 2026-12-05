@@ -28,9 +28,17 @@ async function connect() {
   try { wv = await device.webView({ pkg: PKG }, { timeout: 60000 }); }
   catch (e) { console.log(diag()); throw new Error("no WebView to talk to: " + String(e.message).split("\n")[0]); }
   const p = await wv.page();
+  p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("     console: " + m.text().slice(0, 200)); });
+  p.on("pageerror", (e) => console.log("     page error: " + String(e).slice(0, 200)));
   for (let i = 0; i < 40 && !p.url().includes("app.toquebook.app/v3/"); i++) await sleep(1000);
   check(p.url().includes("app.toquebook.app/v3/"), "the app page did not open: " + p.url());
-  await p.waitForFunction(() => (document.getElementById("app")?.innerText || "").length > 50, null, { timeout: 30000 });
+  try { await p.waitForFunction(() => (document.getElementById("app")?.innerText || "").length > 50, null, { timeout: 30000 }); }
+  catch (e) {
+    try { adb("shell screencap -p /sdcard/s.png"); adb("pull /sdcard/s.png cap-shots/stuck.png"); } catch {}
+    console.log("     page: " + JSON.stringify(await p.evaluate(() => ({ url: location.href, ready: document.readyState, body: document.body?.innerHTML.slice(0, 600), scripts: [...document.scripts].map((x) => x.src) }))));
+    console.log(diag());
+    throw e;
+  }
   return p;
 }
 function diag() {
