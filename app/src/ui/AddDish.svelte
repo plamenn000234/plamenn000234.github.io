@@ -5,10 +5,11 @@
   import Dish from "./Dish.svelte";
   import { filtered, type Recipe } from "../core/catalog";
   import { addLine, inOrder } from "../core/kitchen.svelte";
+  import { replan } from "../core/remind";
   let { onadd }: { onadd?: () => void } = $props();
   let q = $state("");
   const hits = $derived<Recipe[]>(q.trim().length < 2 ? [] : filtered({ q, coll: -1, diet: 0, free: new Set(), low: false, sort: "rel" }).slice(0, 6));
-  function add(r: Recipe) { if (!inOrder(r.id)) addLine(r.id); q = ""; onadd?.(); }
+  function add(r: Recipe) { if (!inOrder(r.id)) addLine(r.id); replan(); q = ""; onadd?.(); }
 </script>
 <div class="add">
   <label class="box"><Icon name="search" size={17} /><input bind:value={q} aria-label={tx("Add a dish")} placeholder={tx("Add a dish: type a name")} autocomplete="off" /></label>

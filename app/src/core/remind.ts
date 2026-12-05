@@ -1,14 +1,19 @@
-// Reminders: card of the day, temperature checks and the day a holiday pack opens.
+// Reminders for the work: the prep plan on the days before an event, cooling checks (90 min and 6 h), temperature checks,
+// the day a holiday pack opens, and the card of the day only for people who use the learning games.
 // Android app: planned on the phone a week ahead (no server). Browser: web push, the server only wakes the device at the time it was given.
 import { cloud, api } from "./cloud.svelte";
 import { SEASONS, seasonsOn } from "./seasons";
 
 export interface Reminder { k: string; t: string; d?: string; title: string; body: string; url: string }
+const hm = (t: number) => { const d = new Date(t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
 const ymd = (t: number) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
-export function reminderList(): Reminder[] {
+export async function reminderList(): Promise<Reminder[]> {
   const r = cloud.a.rem, out: Reminder[] = [], today = ymd(Date.now());
-  if (r.card) out.push({ k: "card", t: r.card, title: "Card of the day", body: "One question, half a minute. Keep your streak going.", url: "#learn" });
+  const { coolDue, prepDays, gamesOn } = await import("./shift");
+  if (r.cool !== false) for (const c of coolDue()) if (c.at > Date.now()) out.push({ k: "cool-" + c.id + (c.first ? "a" : "b"), t: hm(c.at), d: ymd(c.at), title: (c.first ? "90-minute" : "6-hour") + " cooling check", body: c.food + ": probe it now. It should be " + c.max + " °C or below.", url: "#haccp" });
+  out.push(...(await prepDays(r.prep)));
+  if (r.card && gamesOn()) out.push({ k: "card", t: r.card, title: "Card of the day", body: "One question, half a minute. Keep your streak going.", url: "#learn" });
   r.haccp.filter((t) => /^\d\d:\d\d$/.test(t)).slice(0, 6).forEach((t, i) => out.push({ k: "haccp" + i, t, title: "Temperature check", body: "Time to log the fridge and freezer temperatures.", url: "#haccp" }));
   if (r.packs && seasonsOn()) for (const s of SEASONS) if (s.from >= today) out.push({ k: "pack-" + s.id, t: "10:00", d: s.from, title: s.name + " pack is open", body: s.title, url: "#season-" + s.id });
   return out.slice(0, 12);
@@ -52,10 +57,13 @@ async function planByPush(list: Reminder[], ask: boolean) {
 export async function applyReminders(ask = false) {
   const s = reminderSupport();
   try {
-    if (s === "app") { planOnPhone(reminderList()); return true; }
-    if (s === "push") return await planByPush(reminderList(), ask);
+    if (s === "app") { planOnPhone(await reminderList()); return true; }
+    if (s === "push") return await planByPush(await reminderList(), ask);
   } catch { return false; }
   return false;
 }
 /** On every start: plans the next week again (Android) and tells the server the current time zone (browser). */
 export function startReminders() { if (cloud.a.rem.on) setTimeout(() => applyReminders(false), 3000); }
+/** Plans again a moment after the order or a log changed (several quick edits make one call). */
+let rt: ReturnType<typeof setTimeout> | undefined;
+export function replan() { if (!cloud.a.rem.on) return; clearTimeout(rt); rt = setTimeout(() => applyReminders(false), 2000); }

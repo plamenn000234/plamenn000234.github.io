@@ -27,7 +27,7 @@ async function page(opts = {}) {
   if (!opts.tour) await p.addInitScript(() => localStorage.setItem("bb-tour3", "1"));
   // Fuego draws with WebGL, which is software-rendered and slow in headless CI: only his own test turns him on
   if (!opts.fuego) await p.addInitScript(() => { if (!localStorage.getItem("bb-fuego")) localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); });
-  if (opts.init) await p.addInitScript(opts.init);
+  if (opts.init) await p.addInitScript(opts.init, opts.arg);
   return p;
 }
 const ready = (p) => p.waitForSelector("main .page:not(.boot)", { timeout: 15000 });
@@ -847,10 +847,37 @@ await test("kitchen order: the chef shares the order, the cook sees it on the bo
 await test("reminders in the Android app: planned on the phone for the next days", async () => {
   const p = await page({ init: () => { window.__rem = []; window.ChefsheetApp = { setReminder: (id, at, t, b) => window.__rem.push([id, at, t]), cancelReminder: () => {} }; } });
   await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("#reminders");
-  await p.check("#reminders .sw input"); await p.waitForSelector("text=Card of the day");
-  const r = await p.evaluate(() => window.__rem);
+  await p.check("#reminders .sw input"); await p.waitForSelector("text=Prep plan days");
+  let r = await p.evaluate(() => window.__rem);
+  assert(r.filter((x) => x[0].startsWith("card-")).length === 0, "card of the day without learning games " + r.length);
+  // learning games on: the card of the day comes back
+  await p.check("label.sw:has-text('Learning games') input"); await p.waitForSelector("text=Card of the day"); await p.waitForTimeout(500);
+  r = await p.evaluate(() => window.__rem);
   assert(r.filter((x) => x[0].startsWith("card-")).length >= 6, "card reminders " + r.length);
   assert(r.every((x) => x[1] > Date.now()), "future only");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("my shift: the prep plan and an open cooling log on Today, with work reminders on the phone", async () => {
+  const q = await page(); await q.goto(BASE + "#recipes"); await ready(q);
+  await q.fill("input[aria-label='Search recipes']", "beef bourguignon"); await q.waitForSelector("a.row");
+  const id = await q.$eval("a.row", (a) => a.getAttribute("href").slice(3));
+  const p = await page({ init: (id) => {
+    window.__rem = []; window.ChefsheetApp = { setReminder: (rid, at, t) => window.__rem.push([rid, at, t]), cancelReminder: () => {} };
+    if (localStorage.getItem("__set")) return; localStorage.setItem("__set", "1");
+    const d = new Date(); d.setDate(d.getDate() + 1); const ds = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    localStorage.setItem("bb-order", JSON.stringify({ name: "Gala", date: ds, pax: 60, reserve: 5, sid: null, lines: [{ id, pax: null, mode: "plated", gpg: null, pre: null, k: 1 }] }));
+    const h = { on: true, by: "", units: [{ id: "f1", name: "Fridge 1", kind: "fridge" }], temps: [], cool: [{ id: "c1", food: "Veal stock", t0: 80, at: Date.now() - 10 * 60e3, by: "" }], recv: [] };
+    localStorage.setItem("bb-haccp", JSON.stringify(h));
+    const a = JSON.parse(localStorage.getItem("cs-account") || "{}"); a.rem = { on: true, card: "09:00", haccp: [], packs: false }; localStorage.setItem("cs-account", JSON.stringify(a));
+  }, arg: id });
+  await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".shift .sl.hot");
+  assert(/Veal stock/.test(await p.locator(".shift").innerText()), "cooling line");
+  await p.waitForSelector(".shift .sh:has-text('The day before')");
+  await p.waitForTimeout(3600);
+  const r = await p.evaluate(() => window.__rem.map((x) => x[0]));
+  assert(r.some((x) => x.startsWith("cool-c1a")), "cooling reminder " + r.join(","));
+  assert(r.some((x) => x.startsWith("prep-1") || x.startsWith("prep0")), "prep reminder " + r.join(","));
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 

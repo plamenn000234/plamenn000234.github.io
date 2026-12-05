@@ -5,6 +5,7 @@
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
+  import { replan } from "../core/remind";
   import { H, KINDS, tempOk, coolState, recvOk, addTemp, startCool, checkCool, addRecv, removeRec, dueToday, unitOf, haccpPdf, COOL1, COOL2, type Kind } from "../core/haccp.svelte";
   import { sup } from "../core/kitchen.svelte";
   import { makePdf, fmtD } from "../core/files";
@@ -35,11 +36,11 @@
   let cf = $state(""), ct = $state("70"), cIn = $state<Record<string, string>>({});
   function start() {
     const f = cf.trim(), t = num(ct); if (!f || t == null) { toast.show(tx("Type the food and its temperature")); return; }
-    startCool(f, t); cf = ""; timers.add(COOL1.h * 3600, "Cooling check", f);
+    startCool(f, t); cf = ""; timers.add(COOL1.h * 3600, "Cooling check", f); replan();
   }
   function check(id: string, food: string, first: boolean) {
     const t = num(cIn[id]); if (t == null) { toast.show(tx("Type the core temperature")); return; }
-    checkCool(id, t); cIn[id] = "";
+    checkCool(id, t); cIn[id] = ""; replan();
     const c = H.v.cool.find((x) => x.id === id)!;
     if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), "Cooling final check", food); toast.show(tx("Stage 1 OK. Final check timer started")); }
     else toast.show(coolState(c) === "ok" ? "Cooling done in time" : "Outside the limit: reheat to 75 °C or throw away, and note it", coolState(c) === "ok" ? "nod" : "angry");

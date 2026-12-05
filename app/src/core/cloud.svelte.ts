@@ -15,7 +15,7 @@ export interface KitchenRef { id: string; name: string; role: "owner" | "chef" |
 export interface Profile { nick: string; pub: boolean }
 interface Acct { token: string; user: User | null; kitchens: KitchenRef[]; syncAt: number; auto: boolean; stats: boolean; errs: boolean; profile: Profile; admin: boolean; rem: Rem; team: boolean; asked: boolean }
 /** Reminders: card of the day, temperature checks, the opening day of holiday packs. Times are HH:MM on this device. */
-export interface Rem { on: boolean; card: string; haccp: string[]; packs: boolean }
+export interface Rem { on: boolean; card: string; haccp: string[]; packs: boolean; prep?: string; cool?: boolean }
 const blank = (): Acct => ({ token: "", user: null, kitchens: [], syncAt: 0, auto: true, stats: false, errs: true, profile: { nick: "", pub: false }, admin: false, rem: { on: false, card: "09:00", haccp: [], packs: true }, team: false, asked: false });
 function load(): Acct { try { return { ...blank(), ...JSON.parse(localStorage.getItem(AK) || "{}") }; } catch { return blank(); } }
 
