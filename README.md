@@ -2,7 +2,9 @@
 
 **Professional recipes at any batch size.** 4,900+ technical recipe cards, supplier order lists and kitchen training in one app.
 
-**Android:** [Google Play (closed testing)](#android-google-play-closed-testing) · **Web:** https://plamenn000234.github.io
+**Android:** [Google Play (closed testing)](#android-google-play-closed-testing) · **Web:** https://app.toquebook.app · **Site:** https://toquebook.app
+
+How it is built and run: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)
 
 ## Who it is for
 
