@@ -10,7 +10,7 @@ function offline(): Plugin {
     apply: "build",
     generateBundle(_, bundle) {
       const skip = /html2canvas|purify|index\.es-/; // parts of the PDF library our PDFs never use
-      const own = ["./", "index.html", ...Object.keys(bundle).filter((f) => !skip.test(f) && !f.endsWith(".map")).sort()];
+      const own = ["./", ...Object.keys(bundle).filter((f) => !skip.test(f) && !f.endsWith(".map")).sort()];
       const img = (d: string) => readdirSync(new URL("../" + d, import.meta.url)).filter((f) => /\.(webp|png)$/.test(f)).sort().map((f) => "../" + d + "/" + f);
       const shared = ["../index.json", "../learn.json", "../icon-192.png", ...img("img/dish"), ...img("img/empty"), "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", "fonts/jetbrains-mono-700.woff2", "fonts/inter-latin-wght-normal.woff2", "fonts/inter-latin-ext-wght-normal.woff2", "fonts/inter-vietnamese-wght-normal.woff2", "fonts/inter-cyrillic-wght-normal.woff2", "fonts/Inter-Regular-pdf.ttf", "fonts/Inter-Bold-pdf.ttf", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
       const list = [...own, ...shared];
@@ -34,7 +34,9 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin && !fonts) return;
   if (req.mode === "navigate") {
     // the app page: the copy saved with this version opens at once, even on a weak signal; a new version comes with a new sw.js
-    e.respondWith(caches.match("index.html").then((hit) => hit || fetch(req)).catch(() => fetch(req)));
+    // the page is saved under "./": the host answers index.html with a redirect, and a redirected answer to a page open is refused (net::ERR_FAILED)
+    const clean = (r) => r && r.redirected ? r.blob().then((b) => new Response(b, { status: r.status, statusText: r.statusText, headers: r.headers })) : r;
+    e.respondWith(caches.match("./").then(clean).then((hit) => hit || fetch(req)).catch(() => fetch(req)));
     return;
   }
   if (/\\.json$/.test(url.pathname)) {
