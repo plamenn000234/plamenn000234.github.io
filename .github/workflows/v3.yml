@@ -37,3 +37,5 @@ jobs:
           (node --no-warnings ../server/dev.mjs >/dev/null 2>&1 &)
           sleep 1
           npm test
+      - name: Offline worker on a Cloudflare-like server (redirects, server down, emergency reset)
+        run: node tests/sw.mjs

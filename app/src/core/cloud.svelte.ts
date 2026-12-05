@@ -171,7 +171,7 @@ function report(m: unknown, s: string) {
   const msg = String(m || "").slice(0, 200); if (!msg || /ResizeObserver loop|Script error\.?$/i.test(msg)) return;
   const src = s.replace(/^.*\/(v3\/)?/, "").slice(0, 120), r = location.hash.split("?")[0].slice(0, 40);
   if (sent.has(msg)) return; sent.add(msg);
-  const body = JSON.stringify({ v: __APP_VERSION__, e: [{ m: msg, s: src, r }] });
+  const body = JSON.stringify({ v: __APP_VERSION__ + "+" + __BUILD__, e: [{ m: msg, s: src, r }] });
   try { if (!navigator.sendBeacon?.(API + "/err", new Blob([body], { type: "text/plain" }))) fetch(API + "/err", { method: "POST", body, keepalive: true }).catch(() => {}); } catch {}
 }
 function startErrors() {

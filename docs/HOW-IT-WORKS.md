@@ -32,6 +32,8 @@ mistake reports, anonymous usage counts and the owner's weekly email.
    Cloudflare's own Git builds are switched off: the free plan allows only 500 of them a month for the whole account.
 4. Roll back: GitHub → Actions → Deploy → Run workflow, `ref` = the last good commit, `what` = all. Faster, for the site or app only: Cloudflare dashboard → Workers & Pages → the project → Deployments → an older one → "Rollback to this deployment".
    Try something on test addresses first: Run workflow with `target` = preview → preview.toquebook-app.pages.dev and preview.chefsheet.pages.dev.
+   If phones keep a broken saved copy of the app (as on 05.12.2026), deploy a fix and change the id in `app/public/ok.json` (rebuild `v3/`): at the next start every phone drops its saved copy of the app and loads it fresh. Saved data (bb-*) stays.
+   The API checks every 15 minutes that the app and the site answer, and emails the owner after two failed rounds (and again when they are back).
 5. Android: only when `android/` changes. Run the "Android app" workflow, download the `.aab`, upload it in Play Console, send for review.
 
 Local checks: `cd app && npx svelte-check`, `npx vite build`; from the repo root `python3 -m http.server 8765` and `node server/dev.mjs`, then `cd app && node tests/run.mjs` (`ONLY="part of a name"` runs some). API alone: `node server/test.mjs`.
