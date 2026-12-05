@@ -14,12 +14,17 @@
   import { saveOffline } from "../core/offline";
   import { pantry, avoid } from "../core/have.svelte";
   import { activeSeasons } from "../core/seasons";
+  import { latestDrop, type Drop } from "../core/drops";
   const seas = activeSeasons();
   let q = $state(router.route.q.get("q") || "");
   let diet = $state(0), sort = $state(0), free = $state(new Set<number>()), low = $state(false), showF = $state(false), shown = $state(40);
   const arg = $derived(router.route.arg);
   const onlyFav = $derived(arg === "fav");
   const haveMode = $derived(arg === "have");
+  const onlyNew = $derived(arg === "new");
+  let drop = $state<Drop | null>(null);
+  latestDrop().then((d) => (drop = d));
+  const newIds = $derived(drop ? new Set(drop.ids) : new Set<string>());
   let pq = $state("");
   const word = $derived(completeWord(pq));
   const wordN = $derived(word.length >= 3 && !pantry.v.includes(word) ? pickSet(word).size : 0);
@@ -41,14 +46,14 @@
   const mainN = $derived(MAINS.map((_, i) => inCourse.filter((r) => r.tg[1] === i && (cui < -1 || r.tg[2] === cui)).length));
   const cuiN = $derived([...CUISINES.map((_, i) => inCourse.filter((r) => r.tg[2] === i && (main < 0 || r.tg[1] === main)).length), inCourse.filter((r) => r.tg[2] === -1 && (main < 0 || r.tg[1] === main)).length]);
   const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter((x) => x[1] > 0);
-  const browsing = $derived(!!q.trim() || coll >= 0 || course >= 0 || onlyFav || diet > 0 || free.size > 0 || low || avoid.v.length > 0);
+  const browsing = $derived(!!q.trim() || coll >= 0 || course >= 0 || onlyFav || onlyNew || diet > 0 || free.size > 0 || low || avoid.v.length > 0);
   let rev = $state(0);
   function restore(e: Event) {
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
     f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Toquebook backup" : n + " recipes restored"); rev++; inp.value = ""; });
   }
-  const list = $derived.by(() => { void rev; return filtered({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : null, not: notSet, course, main, cui }); });
-  $effect(() => { q; coll; course; main; cui; onlyFav; diet; sort; free; low; pantry.v; avoid.v; shown = 40; });
+  const list = $derived.by(() => { void rev; return filtered({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : null, not: notSet, course, main, cui }); });
+  $effect(() => { q; coll; course; main; cui; onlyFav; onlyNew; diet; sort; free; low; pantry.v; avoid.v; shown = 40; });
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
   // "Courses" collections repeat the dish types at the top of the screen: their cards stay, found by dish type and search
@@ -73,6 +78,7 @@
     <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish, product or collection")} autocomplete="off" aria-label={tx("Search recipes")} /></label>
     <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button>
   </div>
+  {#if drop}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.t} · {drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
   <div class="chips">
     {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{s.name}</a>{/each}
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />{tx("Favourites")} {favs.v.length || ""}</a>
@@ -192,4 +198,7 @@
   @media (hover: hover) { .coll:hover { box-shadow: var(--sh-2); transform: translateY(-2px); } }
   .coll img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 6px; }
   .coll span { display: grid; gap: 2px; min-width: 0; } .coll b { font: 600 15px/1.25 var(--f-display); } .coll small { font-size: 12px; color: var(--muted); }
+  .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
+  .drop b { color: var(--accent); font-weight: 700; } .drop span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drop.on { background: var(--accent); } .drop.on b, .drop.on span { color: #fff; }
 </style>

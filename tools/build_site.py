@@ -277,7 +277,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
 <header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{t["cards"]}</a><a href="{X.sp('tools', lang)}">{X.sn('tools', lang)}</a><a class="hide" href="{px}/services/">{t["serv"]}</a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
-    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}<a href="{STICKERS}" rel="noopener">{dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang]}</a><a href="/privacy">{t["priv"]}</a><a href="/terms">{t["terms"]}</a>{switch}</p>
+    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}{'<a href="/new/">New this month</a>' if lang == "en" else ''}<a href="{STICKERS}" rel="noopener">{dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang]}</a><a href="/privacy">{t["priv"]}</a><a href="/terms">{t["terms"]}</a>{switch}</p>
 <p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
@@ -760,6 +760,32 @@ def main():
 
     names = {a[0]: a[1].split(" · ")[0] for a in rows}
     urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT, og_tools=OGB("tools")))
+
+    # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
+    dp = os.path.join(ROOT, "drops.json")
+    if os.path.exists(dp):
+        drops, rowmap = json.load(open(dp, encoding="utf-8")), {a[0]: a for a in rows}
+        def drop_html(d, full):
+            got = [rowmap[i] for i in d["ids"] if i in rowmap and i in recipe_url]
+            hi = "".join(f"<li><b>{e(h)}</b> {e(x)}</li>" for h, x in d.get("hi", []))
+            out = f'<h2 id="{e(d["m"])}">{e(d["t"])} · {len(got):,} new tech cards</h2><p class="lead">{e(d.get("intro", ""))}</p>{"<ul class=std>" + hi + "</ul>" if hi else ""}'
+            if full:
+                byf = {}
+                for a in got: byf.setdefault(a[2], []).append(a)
+                for fi in sorted(byf, key=lambda k: -len(byf[k])):
+                    out += f'<details><summary>{e(folders[fi][0])} · {len(byf[fi])}</summary><ul class="nl">{"".join(f"<li><a href={chr(34)}{recipe_url[a[0]]}{chr(34)}>{e(a[1])}</a></li>" for a in byf[fi])}</ul></details>'
+            return out, len(got)
+        body = "".join(drop_html(d, i == 0)[0] for i, d in enumerate(drops))
+        first = drops[0]; n_first = drop_html(first, False)[1]
+        page("/new/", f"New tech cards · {first['t']} | Toquebook", f"{n_first:,} new professional tech cards in {first['t']}. A new drop every month.",
+             f"""<h1>New this month</h1><p class="note">A new drop of tech cards every month. Follow it with the <a href="/new/feed.xml">RSS feed</a> or in the app: Recipes → New this month.</p>{body}
+<style>.nl{{columns:2 260px;padding-left:18px}}.nl li{{margin:4px 0}}details{{border-top:1px solid #e5e7eb;padding:10px 0}}summary{{cursor:pointer;font-weight:600}}</style>""", None, "en")
+        urls.append("/new/")
+        import datetime, email.utils
+        rfc = lambda m: email.utils.format_datetime(datetime.datetime(int(m[:4]), int(m[5:7]), 1, 9, tzinfo=datetime.timezone.utc))
+        items = "".join(f"<item><title>{e(d['t'])}: {len([i for i in d['ids'] if i in recipe_url]):,} new tech cards</title><link>{BASE}/new/#{e(d['m'])}</link><guid isPermaLink=\"false\">toquebook-drop-{e(d['m'])}</guid><pubDate>{rfc(d['m'])}</pubDate><description>{e(d.get('intro', ''))}</description></item>" for d in drops)
+        with open(os.path.join(OUT, "new", "feed.xml"), "w", encoding="utf-8") as f:
+            f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Toquebook · new tech cards</title><link>{BASE}/new/</link><description>A monthly drop of professional tech cards.</description>{items}</channel></rss>\n')
 
     # 301s from addresses that changed on 04.12.2026 (letters like œ, æ, ß, â used to be dropped)
     redir = []

@@ -637,6 +637,14 @@ await test("station screen: no tabs, today's prep tasks tick and stay, big quick
   assert(q.errors.length === 0, q.errors.join("; ")); await noHScroll(q);
 });
 
+await test("monthly drop: Recipes shows New this month and filters to those cards", async () => {
+  const q = await page(); const d = new Date(), m = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  await q.route("**/drops.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify([{ m, t: "This month", intro: "", hi: [], ids: ["428421f0", "43fc74fc"] }]) }));
+  await q.goto(BASE + "#recipes"); await ready(q); await q.waitForSelector("a.drop:has-text('2 new tech cards')");
+  await q.click("a.drop"); await q.waitForFunction(() => document.querySelectorAll("a.row").length === 2);
+  assert(q.errors.length === 0, q.errors.join("; "));
+});
+
 await test("accessibility basics: no unnamed buttons or images", async () => {
   for (const h of ["#today", "#recipes", "#settings", "#learn"]) {
     const p = await page(); await p.goto(BASE + h); await ready(p); await p.waitForTimeout(600);

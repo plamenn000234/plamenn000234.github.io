@@ -408,6 +408,8 @@ export const ES: Record<string, string> = {
 "Leave this class": "Salir de esta clase",
 "You left the class": "Has salido de la clase",
 "Class deleted": "Clase borrada",
+"New this month": "Nuevo este mes",
+"new tech cards": "fichas técnicas nuevas",
 "Prep plan": "Plan de producción",
 "By day": "Por día",
 "By dish": "Por plato",
