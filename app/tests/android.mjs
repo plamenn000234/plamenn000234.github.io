@@ -2,7 +2,7 @@
 // Talks to the app's WebView through Chrome DevTools (debug builds allow it), with Playwright.
 import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
-import { chromium } from "playwright-core";
+import { _android } from "playwright-core";
 
 const APK = process.argv[2];
 const PKG = "app.chefsheet";
@@ -13,31 +13,31 @@ mkdirSync("cap-shots", { recursive: true });
 const idx = JSON.parse(readFileSync(new URL("../../index.json", import.meta.url), "utf8"));
 const [RID, RNAME] = idx.r[0];
 
-let fails = 0, browser = null;
+let fails = 0;
 async function test(name, fn) {
   try { await fn(); console.log("ok   " + name); }
   catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
 }
 function check(ok, msg) { if (!ok) throw new Error(msg); }
 
+// Playwright's Android support talks to the app's WebView over adb (debug builds allow it)
+const [device] = await _android.devices();
+if (!device) throw new Error("no emulator");
 async function connect() {
-  if (browser) { try { await browser.close(); } catch {} browser = null; }
-  for (let i = 0; i < 40; i++) {
-    const sock = adb("shell cat /proc/net/unix").split("\n").map((l) => l.match(/@(webview_devtools_remote_\d+)/)?.[1]).find(Boolean);
-    if (sock) {
-      try { adb("forward --remove-all"); } catch {}
-      adb("forward tcp:9333 localabstract:" + sock);
-      try { browser = await chromium.connectOverCDP("http://127.0.0.1:9333"); break; } catch {}
-    }
-    await sleep(1500);
-  }
-  check(browser, "no WebView to talk to");
-  for (let i = 0; i < 40; i++) {
-    const p = browser.contexts().flatMap((c) => c.pages()).find((x) => x.url().includes("app.toquebook.app/v3/"));
-    if (p) { await p.waitForFunction(() => (document.getElementById("app")?.innerText || "").length > 50, null, { timeout: 30000 }); return p; }
-    await sleep(1000);
-  }
-  throw new Error("the app page did not open: " + browser.contexts().flatMap((c) => c.pages()).map((x) => x.url()).join(", "));
+  let wv = null;
+  try { wv = await device.webView({ pkg: PKG }, { timeout: 60000 }); }
+  catch (e) { console.log(diag()); throw new Error("no WebView to talk to: " + String(e.message).split("\n")[0]); }
+  const p = await wv.page();
+  for (let i = 0; i < 40 && !p.url().includes("app.toquebook.app/v3/"); i++) await sleep(1000);
+  check(p.url().includes("app.toquebook.app/v3/"), "the app page did not open: " + p.url());
+  await p.waitForFunction(() => (document.getElementById("app")?.innerText || "").length > 50, null, { timeout: 30000 });
+  return p;
+}
+function diag() {
+  let out = "";
+  try { out += "pid: " + adb(`shell pidof ${PKG}`) + "\n"; } catch { out += "app not running\n"; }
+  try { out += adb("logcat -d -t 400").split("\n").filter((l) => /AndroidRuntime|Capacitor|chromium|FATAL|chefsheet/i.test(l)).slice(-40).join("\n"); } catch {}
+  return out;
 }
 const start = (extra = "") => { adb(`shell am force-stop ${PKG}`); adb(`shell am start -W ${extra} -n ${PKG}/.MainActivity`); };
 const net = (on) => { adb(`shell svc wifi ${on ? "enable" : "disable"}`); adb(`shell svc data ${on ? "enable" : "disable"}`); };
@@ -76,7 +76,6 @@ await test("with internet: the API answers from inside the app", async () => {
 
 await test("saved data survives an app update", async () => {
   await page.evaluate(() => localStorage.setItem("bb-android-test", "kept"));
-  await browser.close(); browser = null;
   adb("install -r " + APK);
   start(); page = await connect();
   const v = await page.evaluate(() => localStorage.getItem("bb-android-test"));
@@ -100,6 +99,5 @@ await test("back from a card returns to the previous screen", async () => {
   await page.screenshot({ path: "cap-shots/tools.png" });
 });
 
-if (browser) await browser.close();
 console.log(fails ? `\n${fails} failed` : "\nall passed");
 process.exit(fails ? 1 : 0);
