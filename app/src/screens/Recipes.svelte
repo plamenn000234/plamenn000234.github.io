@@ -125,7 +125,7 @@
       {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
   {:else if browsing}
-    <p class="count note">{list.length.toLocaleString("en")} recipe{list.length === 1 ? "" : "s"}</p>
+    <p class="count note">{list.length.toLocaleString("en")} recipe{list.length === 1 ? "" : "s"}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow {r} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
@@ -177,7 +177,7 @@
   .algs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); text-decoration: line-through; }
   .fr { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
   .ck { display: flex; gap: 6px; align-items: center; font-size: 14px; }
-  .count { margin: 16px 0 10px; }
+  .count { margin: 16px 0 10px; } .bk { color: var(--accent); font-weight: 600; }
   .list { display: grid; max-width: 760px; }
   .more { display: flex; justify-content: center; margin-top: 14px; }
   .rack { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 12px; scroll-snap-type: x mandatory; }
