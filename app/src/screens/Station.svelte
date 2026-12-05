@@ -7,7 +7,7 @@
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Board from "./Board.svelte";
-  import { timers, toast } from "../core/ui.svelte";
+  import { timers } from "../core/ui.svelte";
   import { cloud } from "../core/cloud.svelte";
   import { router } from "../core/router.svelte";
   import { fmtG } from "../core/util";

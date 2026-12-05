@@ -14,8 +14,7 @@ async function test(name, fn) {
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
 // The account tests need the local API: start it here when nobody runs it (node server/dev.mjs does the same by hand)
-let apiSrv = null;
-try { await fetch("http://localhost:8787/"); } catch { apiSrv = await (await import("../../server/dev.mjs")).serve(8787); }
+try { await fetch("http://localhost:8787/"); } catch { await (await import("../../server/dev.mjs")).serve(8787); }
 const b = await chromium.launch();
 async function page(opts = {}) {
   const ctx = await b.newContext({ viewport: opts.vp || { width: 390, height: 844 }, deviceScaleFactor: process.env.SHOTS ? 2 : 1, colorScheme: opts.dark ? "dark" : "light" });
@@ -879,7 +878,7 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
   await c.goto(BASE + "#team-" + kid); await c.reload(); await c.waitForSelector(`.ms li:has-text('House jus H${RUN}') .new`);
   await c.click(`.ms li:has-text('House jus H${RUN}') button:has-text('Read')`); await c.waitForSelector(`h1:has-text('House jus H${RUN}')`);
   await p.reload(); await p.click(".secs button:has-text('House cards')"); await p.waitForSelector(".rd:has-text('Ivan')");
-  await p.evaluate((rid) => { const m = JSON.parse(localStorage.getItem("bb-mine")); m[0].ing[1][1] = 80; localStorage.setItem("bb-mine", JSON.stringify(m)); }, "H" + RUN);
+  await p.evaluate((_rid) => { const m = JSON.parse(localStorage.getItem("bb-mine")); m[0].ing[1][1] = 80; localStorage.setItem("bb-mine", JSON.stringify(m)); }, "H" + RUN);
   await p.reload(); await p.click(".secs button:has-text('House cards')"); await p.selectOption(".st select", "H" + RUN); await p.fill("input[placeholder='e.g. less salt, new plating']", "less shallot"); await p.click(".st button:has-text('Share')");
   await p.waitForSelector(`.ms li small:has-text('v2 · less shallot')`);
   await c.goto(BASE + "#team-" + kid); await c.waitForSelector(`.ms li:has-text('House jus H${RUN}') .new`);
@@ -1006,7 +1005,7 @@ await test("own cards: import from pasted Excel rows and from an .xlsx file, all
 });
 
 await test("reminders in the Android app: planned on the phone for the next days", async () => {
-  const p = await page({ init: () => { window.__rem = []; window.ChefsheetApp = { setReminder: (id, at, t, b) => window.__rem.push([id, at, t]), cancelReminder: () => {} }; } });
+  const p = await page({ init: () => { window.__rem = []; window.ChefsheetApp = { setReminder: (id, at, t, _b) => window.__rem.push([id, at, t]), cancelReminder: () => {} }; } });
   await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("#reminders");
   await p.check("#reminders .sw input"); await p.waitForSelector("text=Prep plan days");
   let r = await p.evaluate(() => window.__rem);

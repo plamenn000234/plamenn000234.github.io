@@ -22,7 +22,6 @@ export function stepHours(steps: string[]) {
   }
   return Math.min(h, 96);
 }
-const early = (h: number): Day => (h >= 20 ? -2 : -1);
 const COOK = /\b(roast|bake|braise|simmer|boil|fry|fried|poach|grill|sear|blanch|toast|oven|reduce|stew|confit|smoke|steam|cook)/i;
 /** Fresh, uncooked parts with no long wait (tartare, salsa, cut herbs) are made on the service day; cooked or long ones the day before. */
 const compDay = (h: number, steps: string[]): Day => (h >= 20 ? -2 : h >= 2 || COOK.test(steps.join(" ")) ? -1 : 0);

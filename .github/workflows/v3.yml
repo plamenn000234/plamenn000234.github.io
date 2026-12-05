@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npm run check
+      - name: Lint (real bugs only; warnings do not fail)
+        run: npm run lint
       - name: Unit tests (kitchen math)
         run: npm run unit
       - name: Build

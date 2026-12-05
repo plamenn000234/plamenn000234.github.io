@@ -60,7 +60,7 @@ export const SITE = "https://toquebook.app";
 export function webUrl(r: Recipe | null | undefined) {
   if (!r || r.mine || r.id.length !== 8) return SITE + "/";
   const TR: Record<string, string> = { "œ": "oe", "Œ": "Oe", "æ": "ae", "Æ": "Ae", "ø": "o", "Ø": "O", "ß": "ss", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "þ": "th", "ð": "d", "ı": "i" };  // same as the site's slug()
-  let s = r.name.split(" · ")[0].replace(/[œŒæÆøØßđĐłŁþðı]/g, (c) => TR[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";
+  const s = r.name.split(" · ")[0].replace(/[œŒæÆøØßđĐłŁþðı]/g, (c) => TR[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";
   return `${SITE}/r/${s}-${r.id}/`;
 }
 
