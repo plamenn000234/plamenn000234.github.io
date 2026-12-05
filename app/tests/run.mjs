@@ -866,6 +866,23 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
   await c.goto(BASE + "#team-" + kid); await c.waitForSelector(`.ms li:has-text('House jus H${RUN}') .new`);
   assert(p.errors.length === 0 && c.errors.length === 0, p.errors.concat(c.errors).join("; "));
 });
+await test("chef page: off until public, own cards and the link; the link is unique", async () => {
+  const mine = [{ id: "P" + RUN, name: "Brown butter jus " + RUN, N: 8, algs: [7], ing: [["Veal jus", 800], ["Butter", 60]], steps: ["Brown the butter", "Whisk into the jus"], updatedAt: 1 }];
+  const p = await page(); await p.addInitScript((m) => localStorage.setItem("bb-mine", m), JSON.stringify(mine));
+  await p.goto(BASE + "#account"); await ready(p); await signIn(p, "page" + RUN, "Ana Costa"); await p.reload();
+  await p.click("a:has-text('Your chef page')"); await p.waitForSelector("h1:has-text('Your chef page')"); await p.waitForSelector("input[aria-label='Link']");
+  const slug = "ana-costa-" + RUN; await p.fill("input[aria-label='Link']", slug);
+  await p.fill("input[placeholder^='e.g. Sous-chef']", "Sous-chef · banquets");
+  await p.click(`.ml label:has-text('Brown butter jus ${RUN}')`); await p.click("button:has-text('Make it public')");
+  await p.waitForSelector(".live .url"); const html = await (await fetch(API + "/chef/" + slug)).text();
+  assert(/Ana Costa/.test(html) && html.includes("Brown butter jus " + RUN) && /Sous-chef · banquets/.test(html) && /Make your own chef page/.test(html), "public page content");
+  const q = await page(); await q.goto(BASE + "#account"); await ready(q); await signIn(q, "page2" + RUN, "Ana Other"); await q.reload();
+  await q.goto(BASE + "#chefpage"); await q.waitForSelector("input[aria-label='Link']"); await q.fill("input[aria-label='Link']", slug); await q.click("button:has-text('Make it public')");
+  await q.waitForSelector("text=This link is taken");
+  await p.click("button:has-text('Hide the page')"); await p.waitForTimeout(400);
+  assert((await fetch(API + "/chef/" + slug)).status === 404, "hidden page still public");
+  assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
+});
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
   const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");
   await p.goto(BASE + "#leaders"); await p.waitForSelector("text=Start Here");

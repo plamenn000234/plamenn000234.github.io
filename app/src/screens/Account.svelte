@@ -58,6 +58,7 @@
       <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => { cloud.save(); if (cloud.a.auto) syncNow(); }} /><span><b>{tx("Sync between my devices")}</b><small>{tx("Sign in on your phone and tablet: favourites, own recipes, orders, notes and Learn progress follow you. The newest change wins.")}</small></span></label>
       <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>{tx("Save now")}</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud"}</Button></div>
     </section>
+    <a class="card pad row" href="#chefpage"><Icon name="share" size={18} /><span><b>{tx("Your chef page")}</b><small>{tx("A public link with your tech cards and certificates, for a CV or Instagram")}</small></span><Icon name="fwd" size={16} /></a>
     {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>{tx("Admin")}</b><small>{tx("Recipe reports, app errors, usage")}</small></span><Icon name="fwd" size={16} /></a>{/if}
     {#if !teamOn()}<a class="card pad row" href="#settings"><Icon name="kitchen" size={18} /><span><b>{tx("Shared kitchen for your team")}</b><small>{tx("Turn on in Settings → Extra sections → Shared kitchen")}</small></span><Icon name="fwd" size={16} /></a>
     {:else}<section class="card pad st">

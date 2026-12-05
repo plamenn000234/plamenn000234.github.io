@@ -11,7 +11,7 @@
 
 const ORIGINS = ["https://app.toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300 };
+const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12 };
 const SESSION_DAYS = 180;
 
 /* ---------- small helpers ---------- */
@@ -73,6 +73,7 @@ CREATE INDEX IF NOT EXISTS board_kd ON board(kid, day);
 CREATE TABLE IF NOT EXISTS krecipes (id TEXT NOT NULL, kid TEXT NOT NULL, uid TEXT NOT NULL, name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (kid, id));
 CREATE TABLE IF NOT EXISTS kcards (kid TEXT NOT NULL, rid TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, note TEXT NOT NULL DEFAULT '', by TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, PRIMARY KEY (kid, rid));
 CREATE TABLE IF NOT EXISTS kreads (kid TEXT NOT NULL, rid TEXT NOT NULL, uid TEXT NOT NULL, ver INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (kid, rid, uid));
+CREATE TABLE IF NOT EXISTS chefpages (uid TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, line TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', cards TEXT NOT NULL DEFAULT '[]', certs INTEGER NOT NULL DEFAULT 1, pub INTEGER NOT NULL DEFAULT 0, views INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS certs (id TEXT PRIMARY KEY, uid TEXT NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, score INTEGER NOT NULL, date TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS community (id TEXT PRIMARY KEY, uid TEXT NOT NULL, author TEXT NOT NULL, name TEXT NOT NULL, hay TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'public', reports INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS community_at ON community(status, at);
@@ -363,6 +364,25 @@ async function route(req, env, url) {
     await run(env, "INSERT INTO profiles(uid, nick, pub) VALUES (?1, ?2, ?3) ON CONFLICT(uid) DO UPDATE SET nick = ?2, pub = ?3", u.id, nick, b.pub ? 1 : 0);
     return { ok: true, nick, pub: !!b.pub };
   }
+  /* public chef page: /chef/<slug> on the API host. Off until the chef turns it on; shows only what they pick */
+  if (p === "/me/page" && m === "GET") {
+    const pg = await one(env, "SELECT slug, name, line, bio, cards, certs, pub, views, at FROM chefpages WHERE uid = ?1", u.id);
+    return { page: pg ? { ...pg, cards: JSON.parse(pg.cards), certs: !!pg.certs, pub: !!pg.pub } : null };
+  }
+  if (p === "/me/page" && m === "PUT") {
+    const raw = await req.text(); if (raw.length > LIMITS.page) fail(413, "too_big");
+    let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
+    const slug = str(b.slug, 30).toLowerCase(); if (!/^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/.test(slug)) fail(400, "slug");
+    const name = str(b.name, 60) || u.name, line = str(b.line, 80), bio = str(b.bio, 600);
+    const cards = (Array.isArray(b.cards) ? b.cards : []).slice(0, LIMITS.pageCards).map((c) => ({ name: str(c?.name, 120), N: Math.max(1, Math.min(1000, Number(c?.N) || 1)),
+      ing: (Array.isArray(c?.ing) ? c.ing : []).slice(0, 80).map((x) => [str(x?.[0], 120), typeof x?.[1] === "number" ? x[1] : str(x?.[1], 40), str(x?.[2] || "", 12)]),
+      steps: (Array.isArray(c?.steps) ? c.steps : []).slice(0, 40).map((x) => str(x, 600)) })).filter((c) => c.name && c.ing.length);
+    const taken = await one(env, "SELECT uid FROM chefpages WHERE slug = ?1", slug); if (taken && taken.uid !== u.id) fail(409, "slug_taken");
+    await run(env, "INSERT INTO chefpages(uid, slug, name, line, bio, cards, certs, pub, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ON CONFLICT(uid) DO UPDATE SET slug = ?2, name = ?3, line = ?4, bio = ?5, cards = ?6, certs = ?7, pub = ?8, at = ?9",
+      u.id, slug, name, line, bio, JSON.stringify(cards), b.certs === false ? 0 : 1, b.pub ? 1 : 0, now());
+    return { ok: true, slug, url: "/chef/" + slug };
+  }
+  if (p === "/me/page" && m === "DELETE") { await run(env, "DELETE FROM chefpages WHERE uid = ?1", u.id); return { ok: true }; }
   if (p === "/scores" && m === "POST") {
     const b = await body(), w = str(b.week, 8); if (!/^\d{4}-W\d\d$/.test(w)) fail(400, "week");
     const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
@@ -374,7 +394,7 @@ async function route(req, env, url) {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
     for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
-    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 
@@ -574,10 +594,11 @@ h1{font-size:28px;margin:6px 0}h2{font-size:20px;margin:6px 0 12px;color:#c2410c
 
 /* ---------- a shared tech card, readable in any browser; "Open in Toquebook" saves it ---------- */
 async function sharePage(id, env) {
-  const s = await one(env, "SELECT name, data FROM shares WHERE id = ?1", id), d = s ? JSON.parse(s.data) : null;
+  const s = await one(env, "SELECT name, data, uid FROM shares WHERE id = ?1", id), d = s ? JSON.parse(s.data) : null;
+  const cp = s?.uid ? await one(env, "SELECT slug, name FROM chefpages WHERE uid = ?1 AND pub = 1", s.uid) : null;
   const ing = d ? d.ing.map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])} ${esc(x[2] || "g")}</td></tr>`).join("") : "";
   const steps = d && Array.isArray(d.steps) ? d.steps.map((x) => `<li>${esc(x)}</li>`).join("") : "";
-  const body = d ? `<p class="k">Tech card · ${esc(d.N || 1)} portions</p><h1>${esc(s.name)}</h1><table>${ing}</table>${steps ? `<ol>${steps}</ol>` : ""}<a class="b" href="https://app.toquebook.app/v3/#shared-${esc(id)}">Open in Toquebook</a>`
+  const body = d ? `<p class="k">Tech card · ${esc(d.N || 1)} portions</p><h1>${esc(s.name)}</h1><table>${ing}</table>${steps ? `<ol>${steps}</ol>` : ""}<a class="b" href="https://app.toquebook.app/v3/#shared-${esc(id)}">Open in Toquebook</a>${cp ? `<p style="text-align:center;margin:14px 0 0"><a href="/chef/${esc(cp.slug)}" style="color:#c2410c;font-weight:600">More from ${esc(cp.name)}</a></p>` : ""}`
     : `<h1>Not found</h1><p>This tech card was removed or the link is wrong.</p>`;
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s?.name || "Toquebook")} · Toquebook</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f3f4f6;color:#14171b}main{max-width:560px;margin:32px auto;padding:28px 22px;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
@@ -585,6 +606,32 @@ h1{font-size:26px;margin:4px 0 14px}.k{color:#c2410c;font-weight:700;font-size:1
 ol{padding-left:20px}.b{display:block;margin-top:22px;text-align:center;background:#c2410c;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px}
 @media(prefers-color-scheme:dark){body{background:#111315;color:#eef0f2}main{background:#1b1e21}td{border-color:#2a2e33}}</style></head><body><main>${body}</main></body></html>`,
     { status: d ? 200 : 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+}
+
+/* ---------- public chef page: name, line, about, picked tech cards, certificates; "Get Toquebook" closes the loop ---------- */
+async function chefPage(slug, env) {
+  const pg = /^[a-z0-9-]{3,30}$/.test(slug) ? await one(env, "SELECT uid, slug, name, line, bio, cards, certs FROM chefpages WHERE slug = ?1 AND pub = 1", slug) : null;
+  const head = (t, d) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><meta name="description" content="${esc(d)}">
+<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="profile"><meta property="og:image" content="https://toquebook.app/og-site/home.jpg">
+<style>body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f3f4f6;color:#14171b}main{max-width:640px;margin:28px auto;padding:0 16px}.c{background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:24px 22px;margin-bottom:14px}
+.k{color:#c2410c;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0}h1{font-size:30px;margin:4px 0 2px}.ln{color:#4b525b;margin:0 0 12px;font-weight:600}.bio{white-space:pre-line;margin:0}
+h2{font-size:18px;margin:0 0 8px}details{border-top:1px solid #e5e7eb;padding:12px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:600;font-size:17px}summary small{color:#6a727c;font-weight:400}
+table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border-bottom:1px solid #eef0f2}td+td{text-align:right;white-space:nowrap;padding-left:12px}ol{padding-left:20px}
+.ct a{display:block;padding:8px 0;color:#14171b;text-decoration:none;border-top:1px solid #eef0f2}.ct a:first-of-type{border-top:0}.ct b{color:#1f7a3a}
+.b{display:block;text-align:center;background:#c2410c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px}.f{text-align:center;color:#6a727c;font-size:13px}
+@media(prefers-color-scheme:dark){body{background:#111315;color:#eef0f2}.c{background:#1b1e21}.ln{color:#b8bec6}td,details,.ct a{border-color:#2a2e33}.ct a{color:#eef0f2}}</style></head><body><main>`;
+  const res = (h, st) => new Response(h + `</main></body></html>`, { status: st, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=120" } });
+  if (!pg) return res(head("Chef page · Toquebook", "This chef page is not public.") + `<div class="c"><h1>Not found</h1><p>This chef page is not public, or the link is wrong.</p></div>`, 404);
+  await run(env, "UPDATE chefpages SET views = views + 1 WHERE uid = ?1", pg.uid);
+  const cards = JSON.parse(pg.cards || "[]"), certs = pg.certs ? await all(env, "SELECT id, title, score, date FROM certs WHERE uid = ?1 ORDER BY date DESC LIMIT 20", pg.uid) : [];
+  const q = (v) => (typeof v === "number" ? (v >= 1000 ? Math.round(v / 10) / 100 + " kg" : Math.round(v * 10) / 10 + " g") : esc(v));
+  const cardHtml = cards.map((c) => `<details><summary>${esc(c.name)} <small>· ${esc(c.N)} portion${c.N > 1 ? "s" : ""}</small></summary><table>${c.ing.map((x) => `<tr><td>${esc(x[0])}</td><td>${typeof x[1] === "number" ? q(x[1]) : esc(x[1]) + (x[2] ? " " + esc(x[2]) : "")}</td></tr>`).join("")}</table>${c.steps.length ? `<ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}</details>`).join("");
+  const desc = (pg.line ? pg.line + ". " : "") + (pg.bio || "Tech cards by " + pg.name + " on Toquebook.");
+  return res(head(pg.name + " · Chef · Toquebook", desc.slice(0, 160)) +
+    `<div class="c"><p class="k">Chef</p><h1>${esc(pg.name)}</h1>${pg.line ? `<p class="ln">${esc(pg.line)}</p>` : ""}${pg.bio ? `<p class="bio">${esc(pg.bio)}</p>` : ""}</div>` +
+    (cards.length ? `<div class="c"><h2>Tech cards · ${cards.length}</h2>${cardHtml}</div>` : "") +
+    (certs.length ? `<div class="c ct"><h2>Certificates</h2>${certs.map((c) => `<a href="/c/${esc(c.id)}"><b>✓</b> ${esc(c.title)} · ${esc(c.score)} % · ${esc(c.date)}</a>`).join("")}</div>` : "") +
+    `<div class="c"><a class="b" href="https://toquebook.app/?ref=chef">Make your own chef page with Toquebook</a><p class="f">Free professional tech cards, scaling and kitchen tools.</p></div>`, 200);
 }
 
 /* ---------- photo import (needs ANTHROPIC_API_KEY; kept from v1) ---------- */
@@ -623,6 +670,7 @@ export default {
       await ready(env);
       if (url.pathname.startsWith("/c/") && req.method === "GET") return certPage(url.pathname.slice(3), env);
       if (url.pathname.startsWith("/s/") && req.method === "GET") return sharePage(url.pathname.slice(3), env);
+      if (url.pathname.startsWith("/chef/") && req.method === "GET") return chefPage(decodeURIComponent(url.pathname.slice(6)).replace(/\/+$/, "").toLowerCase(), env);
       const out = url.pathname === "/import" && req.method === "POST" ? await photoImport(req, env) : await route(req, env, url);
       return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...h } });
     } catch (e) {

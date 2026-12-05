@@ -30,6 +30,7 @@
     Editor: () => import("./screens/Editor.svelte"),
     Import: () => import("./screens/Import.svelte"),
     Station: () => import("./screens/Station.svelte"),
+    ChefPage: () => import("./screens/ChefPage.svelte"),
     Cook: () => import("./screens/Cook.svelte"),
     Module: () => import("./screens/Module.svelte"),
     Lesson: () => import("./screens/Lesson.svelte"),
@@ -96,6 +97,7 @@
   {:else if rt.view === "shared"}{#key rt.arg}<Lazy load={L.Shared} id={rt.arg} />{/key}
   {:else if rt.view === "import"}<Lazy load={L.Import} />
   {:else if rt.view === "station"}<Lazy load={L.Station} />
+  {:else if rt.view === "chefpage"}<Lazy load={L.ChefPage} />
   {:else if rt.view === "editor"}{#key rt.arg}<Lazy load={L.Editor} id={rt.arg.startsWith("+") ? "" : rt.arg} semi={rt.arg === "+semi"} />{/key}
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}
