@@ -21,6 +21,7 @@ export function parse(h: string): Route {
   if (h === "#suppliers") return { tab: "kitchen", view: "suppliers", arg: "", q };
   if (h === "#prices") return { tab: "kitchen", view: "prices", arg: "", q };
   if ((a = m("#prices-")) != null) return { tab: "recipes", view: "prices", arg: a, q };
+  if (h === "#import") return { tab: "recipes", view: "import", arg: "", q };
   if (h === "#new" || h === "#new-semi") return { tab: "recipes", view: "editor", arg: h === "#new-semi" ? "+semi" : "+", q };
   if ((a = m("#edit-")) != null) return { tab: "recipes", view: "editor", arg: a, q };
   if (h === "#recipes") return { tab: "recipes", view: "recipes", arg: "", q };

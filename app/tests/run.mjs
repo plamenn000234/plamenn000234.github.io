@@ -844,6 +844,36 @@ await test("kitchen order: the chef shares the order, the cook sees it on the bo
   const lines = await ck.evaluate(() => JSON.parse(localStorage.getItem("bb-order")).lines.length); assert(lines === n, "order taken " + lines);
   assert(ch.errors.length === 0 && ck.errors.length === 0, ch.errors.concat(ck.errors).join("; "));
 });
+await test("own cards: import from pasted Excel rows and from an .xlsx file, allergens guessed, into My recipes", async () => {
+  const p = await page(); await p.goto(BASE + "#import"); await ready(p);
+  const rows = ["Dish\tPortions\tIngredient\tQty\tUnit\tMethod", "Garlic butter\t20\tButter, unsalted\t1\tkg\tSoften the butter.", "\t\tGarlic\t60\tg\tBeat in the garlic and parsley.", "\t\tParsley\t40\tg\t",
+    "Fish cakes\t10\tCod fillet\t1,2\tkg\tPoach the cod.", "\t\tEggs\t3\tpcs\tMix, shape, chill 1 h."].join("\n");
+  await p.fill("textarea[aria-label='Pasted rows']", rows); await p.click("button:has-text('Read the rows')"); await p.waitForSelector(".dr");
+  assert(await p.locator(".dr").count() === 2, "two recipes");
+  const t = await p.locator(".dl").innerText();
+  assert(/Milk/.test(t) && /Fish/.test(t) && /Eggs/.test(t), "allergens guessed: " + t.replace(/\n/g, " "));
+  assert(/1 amount not in grams/.test(t), "pcs flagged");
+  await p.click("button:has-text('Import 2')"); await p.waitForSelector("a.row:has-text('Garlic butter')");
+  const m = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-mine")));
+  const gb = m.find((x) => x.name === "Garlic butter"); assert(gb && gb.N === 20 && gb.ing[0][1] === 1000 && gb.steps.length === 2, JSON.stringify(gb));
+  assert(m.find((x) => x.name === "Fish cakes").ing[0][1] === 1200, "1,2 kg");
+  // .xlsx: shared strings and numbers; pine nuts are not one of the EU tree nuts
+  const { zipSync, strToU8 } = createRequire(import.meta.url)("fflate");
+  const ss = ["Recipe", "Portions", "Ingredient", "Quantity", "Unit", "Pesto", "Basil", "g", "Pine nuts", "Parmesan"];
+  const sst = '<?xml version="1.0"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' + ss.map((x) => "<si><t>" + x + "</t></si>").join("") + "</sst>";
+  const c = (r, v, s) => s ? `<c r="${r}" t="s"><v>${v}</v></c>` : `<c r="${r}"><v>${v}</v></c>`;
+  const sheet = '<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+    + `<row r="1">${c("A1", 0, 1)}${c("B1", 1, 1)}${c("C1", 2, 1)}${c("D1", 3, 1)}${c("E1", 4, 1)}</row>`
+    + `<row r="2">${c("A2", 5, 1)}${c("B2", 8)}${c("C2", 6, 1)}${c("D2", 120)}${c("E2", 7, 1)}</row>`
+    + `<row r="3">${c("C3", 8, 1)}${c("D3", 50)}${c("E3", 7, 1)}</row><row r="4">${c("C4", 9, 1)}${c("D4", 60)}${c("E4", 7, 1)}</row></sheetData></worksheet>`;
+  const xlsx = Buffer.from(zipSync({ "xl/sharedStrings.xml": strToU8(sst), "xl/worksheets/sheet1.xml": strToU8(sheet) }));
+  await p.goto(BASE + "#import"); await p.waitForSelector("h1:has-text('Import from a spreadsheet')");
+  await p.setInputFiles("input[aria-label='Spreadsheet file']", { name: "cards.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: xlsx });
+  await p.waitForSelector(".dr:has-text('Pesto')"); const x = await p.locator(".dr").innerText();
+  assert(/8 portions · 3 ingredients/.test(x) && !/Nuts/.test(x) && /Milk/.test(x), x.replace(/\n/g, " "));
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("reminders in the Android app: planned on the phone for the next days", async () => {
   const p = await page({ init: () => { window.__rem = []; window.ChefsheetApp = { setReminder: (id, at, t, b) => window.__rem.push([id, at, t]), cancelReminder: () => {} }; } });
   await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("#reminders");
