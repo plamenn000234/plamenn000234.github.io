@@ -209,6 +209,32 @@ export async function digest(env, t = now()) {
   return true;
 }
 
+/* ---------- is everything up? (cron, every 15 min) ---------- */
+// Opens the app page, its offline worker and the website. Two failed rounds in a row -> one email to the owner;
+// another when it works again. Uses the same Send email binding as the digest.
+export const WATCH = ["https://app.toquebook.app/v3/", "https://app.toquebook.app/v3/sw.js", "https://app.toquebook.app/index.json", "https://toquebook.app/"];
+export async function watch(env, t = now()) {
+  const f = env.FETCH || fetch, bad = [];
+  for (const u of WATCH) {
+    try { const r = await f(u, { redirect: "manual", headers: { "User-Agent": "Toquebook-watch" }, cf: { cacheTtl: 0 } }); if (r.status !== 200) bad.push(u + " -> " + r.status); }
+    catch (e) { bad.push(u + " -> " + String(e?.message || e).slice(0, 80)); }
+  }
+  const st = JSON.parse((await one(env, "SELECT v FROM kv WHERE k = 'watch'"))?.v || '{"fails":0,"down":false}');
+  st.fails = bad.length ? st.fails + 1 : 0;
+  let mail = null;
+  if (bad.length && st.fails >= 2 && !st.down) { st.down = true; st.since = t; mail = ["Toquebook is DOWN", "These addresses did not answer 200 twice in a row (15 min apart):\n\n" + bad.join("\n") + "\n\nRoll back: GitHub > Actions > Deploy > Run workflow with the last good commit, or Cloudflare > Workers & Pages > project > Deployments > Rollback.\nPhones that already have the app keep working offline."]; }
+  else if (!bad.length && st.down) { mail = ["Toquebook is back up", "Everything answers again. It was down for about " + Math.round((t - (st.since || t)) / 60000) + " min."]; st.down = false; delete st.since; }
+  await run(env, "INSERT INTO kv(k, v) VALUES ('watch', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1", JSON.stringify(st));
+  if (mail && env.DIGEST && env.DIGEST_TO) {
+    const from = env.DIGEST_FROM || "chef@toquebook.app", d = new Date(t);
+    const raw = [`From: Toquebook <${from}>`, `To: ${env.DIGEST_TO}`, `Subject: ${mail[0]}`, `Date: ${d.toUTCString()}`, `Message-ID: <watch-${t}-${rid(6)}@toquebook.app>`,
+      "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", b64(mail[1])].join("\r\n");
+    const EmailMessage = env.EmailMessage || (await import("cloudflare:email")).EmailMessage;
+    await env.DIGEST.send(new EmailMessage(from, env.DIGEST_TO, raw));
+  }
+  return { bad, ...st, mailed: !!mail };
+}
+
 /* ---------- who is calling ---------- */
 async function auth(req, env, need = true) {
   const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
@@ -715,7 +741,7 @@ async function photoImport(req, env) {
 }
 
 export default {
-  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); ctx.waitUntil(digest(env).catch((e) => console.error("digest", e))); },
+  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); ctx.waitUntil(digest(env).catch((e) => console.error("digest", e))); ctx.waitUntil(watch(env).catch((e) => console.error("watch", e))); },
   async fetch(req, env) {
     const h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });

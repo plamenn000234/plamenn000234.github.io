@@ -42,7 +42,8 @@
   function addT() { if (!/^\d\d:\d\d$/.test(newT) || cloud.a.rem.haccp.includes(newT) || cloud.a.rem.haccp.length >= 6) return; cloud.a.rem.haccp = [...cloud.a.rem.haccp, newT].sort(); remSave(); }
   function delT(t: string) { cloud.a.rem.haccp = cloud.a.rem.haccp.filter((x) => x !== t); remSave(); }
   let showNews = $state(false);
-  const VERSION = __APP_VERSION__;
+  const AND = navigator.userAgent.match(/ChefsheetApp\/(\d+)/)?.[1];
+  const VERSION = __APP_VERSION__ + " (" + __BUILD__ + (AND ? ", Android " + AND : "") + ")";
   let ti = $state(Math.max(0, THEMES.findIndex((t) => t[0] === theme.v)));
   function setTheme(i: number) { theme.set(THEMES[i][0]); applyTheme(); }
   let li = $state(lang.v === "es" ? 1 : 0);
