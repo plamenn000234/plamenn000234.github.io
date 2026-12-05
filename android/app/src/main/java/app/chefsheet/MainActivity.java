@@ -56,6 +56,13 @@ public class MainActivity extends Activity {
     WebView web;
     View topBar, bottomBar;
     byte[] pendingBytes;
+    /** The address of the page now open: only the app's own pages may use the bridge. */
+    volatile String page = "";
+    /* A broken saved copy of the app (as on 05.12.2026) must not keep the app closed: if the page does not
+       report ready() within START_WAIT, or fails to load, the saved copy is dropped once and the app opens fresh. */
+    static final long START_WAIT = 20000;
+    volatile boolean started, resetTried, resetting;
+    final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -120,7 +127,7 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " ChefsheetApp/5"); // 5 = can open app.toquebook.app
+        s.setUserAgentString(s.getUserAgentString() + " ChefsheetApp/6"); // 5 = can open app.toquebook.app, 6 = ready()/reset
 
         web.addJavascriptInterface(new Bridge(), "ChefsheetApp");
         web.setWebChromeClient(new WebChromeClient());
@@ -136,14 +143,22 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                page = url == null ? "" : url;
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
+                if (resetting && url != null && url.endsWith("/robots.txt")) { clearSavedApp(); return; }
                 if (url != null && url.startsWith("https://" + HOST + "/") && !moved())
                     getPreferences(MODE_PRIVATE).edit().putBoolean("moved", true).apply();
             }
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
-                if (req.isForMainFrame()) view.loadUrl("file:///android_asset/offline.html");
+                if (!req.isForMainFrame()) return;
+                if (!resetTried && online()) resetSavedApp();
+                else view.loadUrl("file:///android_asset/offline.html");
             }
         });
 
@@ -153,8 +168,54 @@ public class MainActivity extends Activity {
                     () -> { if (web.canGoBack()) web.goBack(); else finish(); });
         }
 
+        // a new install has no saved data at the old address: it starts at the new one straight away
+        android.content.SharedPreferences pr = getPreferences(MODE_PRIVATE);
+        if (!pr.getBoolean("seen", false)) {
+            boolean fresh = false;
+            try { android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0); fresh = pi.firstInstallTime == pi.lastUpdateTime; }
+            catch (Exception e) { /* keep the old way */ }
+            android.content.SharedPreferences.Editor ed = pr.edit().putBoolean("seen", true);
+            if (fresh) ed.putBoolean("moved", true);
+            ed.apply();
+        }
+
         if (state != null) web.restoreState(state);
         else web.loadUrl(startUrl(getIntent()));
+        handler.postDelayed(this::checkStarted, START_WAIT);
+    }
+
+    boolean online() {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        android.net.NetworkInfo n = cm == null ? null : cm.getActiveNetworkInfo();
+        return n != null && n.isConnected();
+    }
+
+    /** No ready() from the page in time (and it is not still loading): the start is broken, reset once. */
+    void checkStarted() {
+        if (started || resetTried || isFinishing()) return;
+        if (web.getProgress() < 100) { handler.postDelayed(this::checkStarted, 5000); return; }
+        if (page.startsWith("https://") && online()) resetSavedApp();
+    }
+
+    /** Opens a plain file of the app's address (outside the app's offline worker), then clears the saved copy there. */
+    void resetSavedApp() {
+        resetTried = true; resetting = true;
+        web.loadUrl(home() + "robots.txt");
+    }
+
+    void clearSavedApp() {
+        String js = "(function(){var d=function(){try{ChefsheetApp.resetDone()}catch(e){}};"
+            + "Promise.all([caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('cs3-')==0&&k!='cs3-meta'||k.indexOf('bb-')==0}).map(function(k){return caches.delete(k)}))}),"
+            + "navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))})]).then(d,d)})()";
+        web.evaluateJavascript(js, null);
+        handler.postDelayed(() -> { if (resetting) afterReset(); }, 4000); // in case the page cannot call back
+    }
+
+    void afterReset() {
+        if (!resetting) return;
+        resetting = false;
+        web.clearCache(false); // the WebView's HTTP cache; saved data (localStorage) is not touched
+        web.loadUrl(home());
     }
 
     boolean moved() { return getPreferences(MODE_PRIVATE).getBoolean("moved", false); }
@@ -256,9 +317,21 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.chefsheetGoogle && window.chefsheetGoogle(" + JSONObject.quote(token) + ")", null);
     }
 
+    boolean trusted() {
+        try { return isApp(Uri.parse(page)); } catch (Exception e) { return false; }
+    }
+
     class Bridge {
+        /** The app calls this once it has started (3.1+). */
+        @JavascriptInterface
+        public void ready() { started = true; }
+
+        @JavascriptInterface
+        public void resetDone() { runOnUiThread(MainActivity.this::afterReset); }
+
         @JavascriptInterface
         public String saveFile(String name, String mime, String base64) {
+            if (!trusted()) return "error";
             try {
                 pendingBytes = Base64.decode(base64, Base64.DEFAULT);
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
@@ -277,6 +350,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void shareText(String title, String text) {
+            if (!trusted()) return;
             Intent i = new Intent(Intent.ACTION_SEND);
             i.setType("text/plain");
             i.putExtra(Intent.EXTRA_SUBJECT, title);
@@ -286,12 +360,14 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void copyText(String text) {
+            if (!trusted()) return;
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             cm.setPrimaryClip(ClipData.newPlainText("Toquebook", text));
         }
 
         @JavascriptInterface
         public void setTimer(String id, double endAt, String label) {
+            if (!trusted()) return;
             askNotifications();
             TimerReceiver.channel(MainActivity.this);
             TimerReceiver.schedule(MainActivity.this, id, (long) endAt, label);
@@ -299,6 +375,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setReminder(String id, double at, String title, String text) {
+            if (!trusted()) return;
             askNotifications();
             ReminderReceiver.channel(MainActivity.this);
             ReminderReceiver.schedule(MainActivity.this, id, (long) at, title, text);
@@ -317,6 +394,7 @@ public class MainActivity extends Activity {
         /** Google sign-in with Credential Manager: the ID token goes back to the page through window.chefsheetGoogle(token). */
         @JavascriptInterface
         public void googleSignIn(String clientId) {
+            if (!trusted()) return;
             runOnUiThread(() -> {
                 GetSignInWithGoogleOption option = new GetSignInWithGoogleOption.Builder(clientId).build();
                 GetCredentialRequest request = new GetCredentialRequest.Builder().addCredentialOption(option).build();
@@ -347,6 +425,7 @@ public class MainActivity extends Activity {
         /** Asks Google Play to show its rating sheet. Play may show nothing (quota); the page never learns the answer. */
         @JavascriptInterface
         public void requestReview() {
+            if (!trusted()) return;
             runOnUiThread(() -> {
                 ReviewManager m = ReviewManagerFactory.create(MainActivity.this);
                 m.requestReviewFlow().addOnCompleteListener(t -> {
@@ -357,6 +436,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void keepScreenOn(boolean on) {
+            if (!trusted()) return;
             runOnUiThread(() -> {
                 if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
