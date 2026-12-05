@@ -31,7 +31,7 @@
   const nDue = H.v.on ? dueToday().length : 0;
   import { S, low } from "../core/stock.svelte";
   const nLow = S.v.on ? low().length : 0;
-  import { shiftTasks, coolDue } from "../core/remind";
+  import { shiftTasks, coolDue } from "../core/shift";
   import { DAY_NAME, hrsText } from "../core/plan";
   import { fmtG } from "../core/util";
   let shift = $state<Awaited<ReturnType<typeof shiftTasks>>>(null);
