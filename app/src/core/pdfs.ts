@@ -6,6 +6,7 @@ import { fmtG, fmtQ, fold, por, shelf } from "./util";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
 import { dayPlan, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
+import { checkOf, cardVer, STANDARD_ED } from "./checks.svelte";
 
 const INK: [number, number, number] = [20, 23, 27], ACC: [number, number, number] = [217, 72, 15], BAND: [number, number, number] = [241, 243, 245];
 const LINE: [number, number, number] = [217, 221, 226], MUTED: [number, number, number] = [106, 114, 124], WARN: [number, number, number] = [201, 42, 42];
@@ -77,6 +78,9 @@ export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
   if (note) { const ls = doc.splitTextToSize(pdfSafe("Notes: " + note), W - 2 * M); page(ls.length * 4.4); doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.text(ls, M, y); doc.setFont("helvetica", "normal"); y += ls.length * 4.4 + 2; }
   if (d.st) { const ls = doc.splitTextToSize(pdfSafe("Storage: " + d.st), W - 2 * M); page(ls.length * 4.4); doc.setFontSize(9.5); doc.text(ls, M, y); y += ls.length * 4.4 + 2; }
   if (d.nu?.p) { page(6); doc.text(pdfSafe(`Nutrition per portion: protein ${d.nu.p[0]} g, fat ${d.nu.p[1]} g, carbs ${d.nu.p[2]} g, ${d.nu.p[3]} kcal`), M, y); y += 6; }
+  { const ck = checkOf(r), v = cardVer(r);
+    const line = (r.mine ? "Version " + v.ver + (v.at ? ", saved " + fmtD(v.at) : "") : "Toquebook tech-card standard, " + STANDARD_ED) + (ck ? "   |   Checked by " + ck.by + ", " + fmtD(ck.at) + (ck.stale ? " (changed since)" : "") : "   |   Checked by: ____________   Date: ________");
+    page(6); doc.setFontSize(9); doc.setTextColor(...INK); doc.text(pdfSafe(line), M, y, { maxWidth: W - 2 * M }); y += 6; }
   page(6); doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(pdfSafe("Made with Toquebook · " + webUrl(r).replace("https://", "") + " · Check product labels for allergens."), M, y, { maxWidth: W - 2 * M });
   return doc.output("arraybuffer") as ArrayBuffer;
 }

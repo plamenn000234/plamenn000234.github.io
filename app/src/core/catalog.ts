@@ -12,7 +12,7 @@ export interface Recipe {
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
 }
 export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[] }
-export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string }
+export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";
 export const D = { v: "", sections: [] as string[], folders: [] as [string, string][], products: [] as Product[] };
@@ -308,6 +308,7 @@ export function euAlgs<T extends { algs?: number[]; av?: number }>(u: T): T {
 export function mineSave(u: Mine) {
   u.av ??= ALG_V;
   const a = read<Mine[]>(KEYS.mine, []); const i = a.findIndex((x) => x.id === u.id); u.up = Date.now(); u.updatedAt = u.up;
+  u.ver = (i >= 0 ? Number(a[i].ver) || 1 : 0) + 1;
   if (i >= 0) a[i] = u; else a.unshift(u); write(KEYS.mine, a); mineSync();
 }
 export function mineRemove(id: string) { write(KEYS.mine, read<Mine[]>(KEYS.mine, []).filter((x) => x.id !== id)); mineSync(); }

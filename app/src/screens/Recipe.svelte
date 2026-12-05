@@ -27,6 +27,14 @@
   import { recipePdf, svcPdf } from "../core/pdfs";
   import { makePdf, fileBase } from "../core/files";
   import { notes, noteOf, setNote } from "../core/notes.svelte";
+  import { CK, checkOf, markChecked, unmark, cardVer, STANDARD_ED } from "../core/checks.svelte";
+  import { LP } from "../core/learnProgress.svelte";
+  import { cloud } from "../core/cloud.svelte";
+  import { fmtD } from "../core/files";
+  const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
+  let ckOpen = $state(false), ckBy = $state("");
+  function openCheck() { ckBy = LP.v.chef || cloud.a.user?.name || LP.v.name || ""; ckOpen = true; }
+  function doCheck() { if (!r || !ckBy.trim()) return; LP.v.chef = ckBy.trim(); LP.save(); markChecked(r, ckBy); ckOpen = false; toast.show(tx("Checked. The date goes on the PDF too")); }
   let { id }: { id: string } = $props();
   const r = $derived(byId.get(id));
   let d = $state<Detail | null>(null), err = $state(false);
@@ -115,6 +123,12 @@
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
+    <div class="ver">
+      <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {STANDARD_ED}{/if}</span>
+      {#if ck}<span class="ok" class:stale={ck.stale}><Icon name="check" size={14} />{tx("Checked by")} {ck.by}, {fmtD(ck.at)}{#if ck.stale}{" · " + tx("changed since, check again")}{/if}</span><button class="lnk" onclick={() => r && unmark(r.id)}>{tx("Undo")}</button>
+      {:else if !ckOpen}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
+    </div>
+    {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}
   </header>
   <dl class="pass">
     <div><dt>{tx("Batch")}</dt><dd>{r.N}<small> {r.N === 1 ? "portion" : "portions"}</small></dd></div>
@@ -230,6 +244,11 @@
   .hd .eyebrow a { color: inherit; }
   h1 { font-size: clamp(28px, 7.5vw, 42px); line-height: 1.12; }
   .sub { color: var(--muted); font-size: 15px; }
+  .ver { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .ver .ok { display: inline-flex; align-items: center; gap: 4px; color: var(--ok, #2f855a); font-weight: 600; } .ver .ok.stale { color: var(--warn); }
+  .lnk { border: 0; background: none; padding: 2px 0; color: var(--accent); font-size: 12.5px; font-weight: 600; }
+  .ckf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .ckf input { flex: 1 1 180px; min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 12px; font-size: 15px; color: var(--ink); }
   .pass { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-auto-flow: dense; margin: 22px auto 0; max-width: 680px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); overflow: hidden; }
   .pass div { padding: 14px 12px; text-align: center; display: grid; gap: 4px; align-content: center; }
   .pass div + div { box-shadow: inset 1px 0 0 var(--hair); }

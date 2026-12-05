@@ -568,6 +568,20 @@ await test("welcome tour on the first start, then never again", async () => {
   assert(!(await p.locator(".tour").count()), "tour shown again");
 });
 
+await test("card version and \"checked by the chef\": stamp, PDF, own card version goes up and asks for a new check", async () => {
+  const p = await page(); await p.goto(BASE + "#r-" + rid); await p.waitForSelector(".ver");
+  assert(/tech-card standard/.test(await p.locator(".ver").innerText()), "standard line");
+  await p.click("button:has-text('Mark as checked by the chef')"); await p.fill("input[aria-label='Checked by']", "Chef Ana"); await p.click(".ckf button:has-text('Checked')");
+  await p.waitForSelector(".ver .ok:has-text('Chef Ana')");
+  const f = await download(p, async () => { await p.click("button[aria-label='More']"); await p.click("button[aria-label='PDF']"); }); assert(/\.pdf$/.test(f), f);
+  await p.goto(BASE + "#new"); await p.waitForSelector("#ed-name"); await p.fill("#ed-name", "House brine");
+  await p.fill("input[aria-label='Ingredient 1']", "Water"); await p.click("button:has-text('Save recipe')"); await p.waitForSelector(".ver:has-text('Version 1')");
+  await p.click("button:has-text('Mark as checked by the chef')"); await p.click(".ckf button:has-text('Checked')"); await p.waitForSelector(".ver .ok");
+  const id = p.url().split("#r-")[1]; await p.goto(BASE + "#edit-" + id); await p.waitForSelector("#ed-name"); await p.click("button:has-text('Save recipe')");
+  await p.waitForSelector(".ver:has-text('Version 2')"); await p.waitForSelector(".ver .ok.stale");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("home screen: iPhone Safari gets the Share steps on the second day, once; the manifest is linked", async () => {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" });
   const p = await ctx.newPage(); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
