@@ -9,7 +9,13 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/icon-192.png">
 <script>/* start the recipe index download at once; a plain <link> here would be copied into assets/ by the build and downloaded twice */
-  (function(){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="../index.json";document.head.appendChild(l)})();</script>
+  (function(){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="../index.json";document.head.appendChild(l);
+  /* install: the site manifest and the iPhone home-screen icon (added here for the same reason) */
+  [["manifest","../manifest.json"],["apple-touch-icon","../icon-192.png"]].forEach(function(x){var k=document.createElement("link");k.rel=x[0];k.href=x[1];document.head.appendChild(k)})})();</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toquebook">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
   if(/ChefsheetApp\//.test(navigator.userAgent))document.documentElement.classList.add("native");
   try{var bt=JSON.parse(localStorage.getItem("bb-theme")||"null");if(bt&&bt!=="auto")document.documentElement.setAttribute("data-theme",bt)}catch(e){}

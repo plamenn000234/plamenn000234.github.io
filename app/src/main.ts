@@ -6,6 +6,7 @@ import { startStats, autoCopy, refresh, cloud, bootSync } from "./core/cloud.sve
 import { startReminders } from "./core/remind";
 import { moveHome } from "./core/move";
 import { lifeStart } from "./core/life";
+import "./core/install"; // keeps the browser's install prompt for later
 
 // The app now lives at app.toquebook.app; the old address hands over the saved data once and then forwards.
 moveHome().then((away) => {

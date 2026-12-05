@@ -65,6 +65,13 @@
   let keepShow = $state(askKeep(cloud.signed, first));
   function keepFile() { kept(); keepShow = false; saveFile("Toquebook_Backup_" + isoToday() + ".json", JSON.stringify(backup(), null, 1)); }
   let newsOpen = $state(false);
+  import { toast } from "../core/ui.svelte";
+  import { installWay, install, installAsked, installDone, onInstallable } from "../core/install";
+  let way = $state(installWay());
+  $effect(() => onInstallable(() => (way = installWay())));
+  let instShow = $state(day2 && !installAsked());
+  const statsAsk = $derived(day2 && !cloud.a.asked && !cloud.a.stats);
+  async function doInstall() { const ok = await install(); installDone(); instShow = false; if (ok) toast.show(tx("Toquebook is on your home screen")); }
   const last = $derived(rec[0]);
 </script>
 <div class="page">
@@ -85,6 +92,12 @@
   {#if !keepShow && day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
     <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
     <div class="aa"><button class="ok" onclick={() => { answerStats(true); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
+  </section>{/if}
+  {#if instShow && way && !keepShow && !statsAsk}<section class="card pad ask inst" aria-label={tx("Put Toquebook on your home screen")}>
+    <p><b>{tx("Put Toquebook on your home screen")}</b>
+      {#if way === "ios"}<small>{tx("Opens full screen like an app and works offline. In Safari tap")} <span class="shr" aria-label={tx("Share")}><Icon name="share" size={14} /></span> {tx("Share, then “Add to Home Screen”.")}</small>
+      {:else}<small>{tx("Opens full screen like an app and works offline. No store, no account.")}</small>{/if}</p>
+    <div class="aa">{#if way === "prompt"}<button class="ok" onclick={doInstall}>{tx("Install")}</button>{/if}<button onclick={() => { installDone(); instShow = false; }}>{way === "ios" ? tx("Got it") : tx("Later")}</button></div>
   </section>{/if}
   <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label={tx("Today's shift")}>
     <div class="ht"><p class="eyebrow">{o.lines.length ? "Today's shift · current order" : "Kitchen"}</p>
@@ -138,6 +151,7 @@
   .sealine .hide { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
   .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1); }
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
+  .shr { display: inline-grid; place-items: center; vertical-align: -2px; color: var(--accent); }
   .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }
   .ask button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
   .ask .btn2 { font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); display: inline-flex; align-items: center; text-decoration: none; }
