@@ -623,6 +623,20 @@ await test("region: US shows °F and oz next to °C and grams and FDA cooling; E
   assert(q.errors.length === 0, q.errors.join("; "));
 });
 
+await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
+  const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
+  const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });
+  await q.goto(BASE + "#kitchen"); await ready(q); await q.click("a.hz:has-text('Station screen')"); await q.waitForSelector(".stn h1");
+  assert(await q.locator("nav.tabs").count() === 0, "tabs on the station screen");
+  await q.waitForSelector(".stn .tl li"); const n = await q.locator(".stn .tl li").count(); assert(n >= 1, "no tasks");
+  await q.locator(".stn .tl li button").first().click(); await q.waitForSelector(".stn .tl li.done");
+  await q.click(".quick button:has-text('5')"); await q.waitForSelector(".tms li .tt b"); assert(/^[45]:\d\d$/.test((await q.locator(".tms .tt b").first().innerText()).trim()), "timer digits");
+  await q.click("button:has-text('Set up')"); await q.fill("input[placeholder='e.g. Sauce, Grill, Pastry']", "Sauce"); await q.waitForSelector(".stn h1:has-text('Sauce')");
+  await q.reload(); await q.waitForSelector(".stn h1:has-text('Sauce')"); await q.waitForSelector(".stn .tl li.done");
+  await q.click("button:has-text('Exit')"); await q.click("button:has-text('Tap again to exit')"); await q.waitForSelector("nav.tabs");
+  assert(q.errors.length === 0, q.errors.join("; ")); await noHScroll(q);
+});
+
 await test("accessibility basics: no unnamed buttons or images", async () => {
   for (const h of ["#today", "#recipes", "#settings", "#learn"]) {
     const p = await page(); await p.goto(BASE + h); await ready(p); await p.waitForTimeout(600);
@@ -837,7 +851,19 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
   await c.click(".tl .ck"); await c.waitForSelector(".tl li.done");
   await p.waitForSelector(".tl li.done:has-text('done by Ivan')", { timeout: 12000 });
   if (SHOTS) await p.screenshot({ path: SHOTS + "/board.png", fullPage: true });
-  await p.goto(BASE + "#kitchen"); await p.waitForSelector("a.hz:has-text('Prep board · Main kitchen')");
+  await p.goto(BASE + "#kitchen"); await p.waitForSelector("a.hz:has-text('Kitchen mode · Main kitchen')");
+  // house cards: share with a note, the cook reads it, a change makes v2 and asks again
+  await p.evaluate((rid) => localStorage.setItem("bb-mine", JSON.stringify([{ id: rid, name: "House jus " + rid, N: 10, algs: [], ing: [["Veal stock", 2000], ["Shallot", 100]], steps: ["Reduce by half"], updatedAt: 1 }])), "H" + RUN);
+  await p.goto(BASE + "#team-" + kid); await p.reload(); await p.waitForSelector("h1:has-text('Main kitchen')"); await p.waitForSelector(".tl, .emp");
+  await p.click(".secs button:has-text('House cards')"); await p.selectOption(".st select", "H" + RUN); await p.click(".st button:has-text('Share')");
+  await p.waitForSelector(`.ms li:has-text('House jus H${RUN}') small:has-text('v1')`);
+  await c.goto(BASE + "#team-" + kid); await c.reload(); await c.waitForSelector(`.ms li:has-text('House jus H${RUN}') .new`);
+  await c.click(`.ms li:has-text('House jus H${RUN}') button:has-text('Read')`); await c.waitForSelector(`h1:has-text('House jus H${RUN}')`);
+  await p.reload(); await p.click(".secs button:has-text('House cards')"); await p.waitForSelector(".rd:has-text('Ivan')");
+  await p.evaluate((rid) => { const m = JSON.parse(localStorage.getItem("bb-mine")); m[0].ing[1][1] = 80; localStorage.setItem("bb-mine", JSON.stringify(m)); }, "H" + RUN);
+  await p.reload(); await p.click(".secs button:has-text('House cards')"); await p.selectOption(".st select", "H" + RUN); await p.fill("input[placeholder='e.g. less salt, new plating']", "less shallot"); await p.click(".st button:has-text('Share')");
+  await p.waitForSelector(`.ms li small:has-text('v2 · less shallot')`);
+  await c.goto(BASE + "#team-" + kid); await c.waitForSelector(`.ms li:has-text('House jus H${RUN}') .new`);
   assert(p.errors.length === 0 && c.errors.length === 0, p.errors.concat(c.errors).join("; "));
 });
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {

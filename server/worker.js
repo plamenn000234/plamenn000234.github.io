@@ -71,6 +71,8 @@ CREATE INDEX IF NOT EXISTS members_uid ON members(uid);
 CREATE TABLE IF NOT EXISTS board (id TEXT PRIMARY KEY, kid TEXT NOT NULL, day TEXT NOT NULL, text TEXT NOT NULL, qty TEXT NOT NULL DEFAULT '', who TEXT NOT NULL DEFAULT '', done INTEGER NOT NULL DEFAULT 0, by TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, pos INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS board_kd ON board(kid, day);
 CREATE TABLE IF NOT EXISTS krecipes (id TEXT NOT NULL, kid TEXT NOT NULL, uid TEXT NOT NULL, name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (kid, id));
+CREATE TABLE IF NOT EXISTS kcards (kid TEXT NOT NULL, rid TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, note TEXT NOT NULL DEFAULT '', by TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, PRIMARY KEY (kid, rid));
+CREATE TABLE IF NOT EXISTS kreads (kid TEXT NOT NULL, rid TEXT NOT NULL, uid TEXT NOT NULL, ver INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (kid, rid, uid));
 CREATE TABLE IF NOT EXISTS certs (id TEXT PRIMARY KEY, uid TEXT NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, score INTEGER NOT NULL, date TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS community (id TEXT PRIMARY KEY, uid TEXT NOT NULL, author TEXT NOT NULL, name TEXT NOT NULL, hay TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'public', reports INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS community_at ON community(status, at);
@@ -370,9 +372,9 @@ async function route(req, env, url) {
   }
   if (p === "/me" && m === "DELETE") {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
-    for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
+    for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
-    for (const t of ["sessions", "sync", "syncmeta", "members", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 
@@ -422,7 +424,7 @@ async function route(req, env, url) {
     }
     if (!sub && m === "DELETE") {
       if (role !== "owner") fail(403, "role");
-      for (const t of ["members", "board", "krecipes", "korder"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, kid);
+      for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, kid);
       await run(env, "DELETE FROM kitchens WHERE id = ?1", kid); return { ok: true };
     }
     if (seg[2] === "members" && seg[3]) {
@@ -484,15 +486,29 @@ async function route(req, env, url) {
     /* the kitchen's shared recipes (own recipes in the app format) */
     if (seg[2] === "recipes") {
       const r = seg[3];
-      if (!r && m === "GET") return { rev: k.rev, list: (await all(env, "SELECT id, name, data, at FROM krecipes WHERE kid = ?1 ORDER BY name", kid)).map((x) => ({ ...x, data: JSON.parse(x.data) })) };
+      /* house cards: every change makes a new version with a "what changed" note; each cook confirms reading the version they cook from */
+      if (!r && m === "GET") {
+        const list = await all(env, "SELECT r.id, r.name, r.data, r.at, COALESCE(c.ver, 1) AS ver, COALESCE(c.note, '') AS note, COALESCE(c.by, '') AS by, (SELECT ver FROM kreads WHERE kid = r.kid AND rid = r.id AND uid = ?2) AS mine FROM krecipes r LEFT JOIN kcards c ON c.kid = r.kid AND c.rid = r.id WHERE r.kid = ?1 ORDER BY r.name", kid, u.id);
+        const reads = role === "cook" ? [] : await all(env, "SELECT d.rid, d.ver, u.name FROM kreads d JOIN users u ON u.id = d.uid JOIN members m ON m.kid = d.kid AND m.uid = d.uid WHERE d.kid = ?1", kid);
+        return { rev: k.rev, list: list.map(({ mine, ...x }) => ({ ...x, data: JSON.parse(x.data), read: mine != null && mine >= x.ver, readBy: role === "cook" ? undefined : reads.filter((d) => d.rid === x.id && d.ver >= x.ver).map((d) => d.name) })) };
+      }
+      if (r && seg[4] === "read" && m === "POST") {
+        const c = await one(env, "SELECT COALESCE((SELECT ver FROM kcards WHERE kid = ?1 AND rid = ?2), 1) AS ver, (SELECT 1 FROM krecipes WHERE kid = ?1 AND id = ?2) AS ok", kid, r); if (!c?.ok) fail(404, "not_found");
+        await run(env, "INSERT INTO kreads(kid, rid, uid, ver, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(kid, rid, uid) DO UPDATE SET ver = ?4, at = ?5", kid, r, u.id, c.ver, now());
+        await touch(env, kid); return { ok: true, ver: c.ver };
+      }
       if (r && m === "PUT") {
         if (role === "cook") fail(403, "role"); const raw = await req.text(); if (raw.length > LIMITS.recipe) fail(413, "too_big");
         let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
         const name = str(b?.data?.name, 120); if (!name || !Array.isArray(b.data.ing)) fail(400, "not_recipe");
-        await run(env, "INSERT INTO krecipes(id, kid, uid, name, data, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(kid, id) DO UPDATE SET name = ?4, data = ?5, at = ?6, uid = ?3", str(r, 40), kid, u.id, name, JSON.stringify(b.data), now());
-        await touch(env, kid); return { ok: true };
+        const rid2 = str(r, 40), data = JSON.stringify(b.data), was = await one(env, "SELECT data FROM krecipes WHERE kid = ?1 AND id = ?2", kid, rid2);
+        await run(env, "INSERT INTO krecipes(id, kid, uid, name, data, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(kid, id) DO UPDATE SET name = ?4, data = ?5, at = ?6, uid = ?3", rid2, kid, u.id, name, data, now());
+        const note = str(b.note, 140), cur = await one(env, "SELECT ver FROM kcards WHERE kid = ?1 AND rid = ?2", kid, rid2);
+        let ver = cur?.ver || 1; if (was && was.data !== data) ver++;
+        if (!was || was.data !== data || note) await run(env, "INSERT INTO kcards(kid, rid, ver, note, by, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(kid, rid) DO UPDATE SET ver = ?3, note = ?4, by = ?5, at = ?6", kid, rid2, ver, note, u.name, now());
+        await touch(env, kid); return { ok: true, ver };
       }
-      if (r && m === "DELETE") { if (role === "cook") fail(403, "role"); await run(env, "DELETE FROM krecipes WHERE kid = ?1 AND id = ?2", kid, r); await touch(env, kid); return { ok: true }; }
+      if (r && m === "DELETE") { if (role === "cook") fail(403, "role"); for (const t of ["krecipes WHERE kid = ?1 AND id = ?2", "kcards WHERE kid = ?1 AND rid = ?2", "kreads WHERE kid = ?1 AND rid = ?2"]) await run(env, "DELETE FROM " + t, kid, r); await touch(env, kid); return { ok: true }; }
     }
     fail(404, "not_found");
   }

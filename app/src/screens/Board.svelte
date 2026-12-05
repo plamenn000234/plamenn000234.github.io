@@ -15,7 +15,7 @@
   type Shared = { name: string; date: string; pax: number; reserve: number; lines: any[]; list: { id: string; t: string; p: number }[] };
   let shared = $state<{ order: Shared | null; by?: string; at?: number }>({ order: null }), orev = -1;
   async function loadOrder() { try { shared = await api("GET", `/kitchens/${id}/order`); } catch {} }
-  let { id }: { id: string } = $props();
+  let { id, embed = false }: { id: string; embed?: boolean } = $props();
   type Task = { id: string; text: string; qty: string; who: string; done: number; by: string; at: number };
   const iso = (k: number) => { const d = new Date(); d.setDate(d.getDate() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   let di = $state(0), tasks = $state<Task[]>([]), rev = $state(0), role = $state(""), name = $state(""), err = $state(""), loaded = $state(false), live = $state(true);
@@ -69,12 +69,12 @@
   }
   const hm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 </script>
-<div class="page">
-  <a class="back" href="#team-{id}"><Icon name="back" size={16} />{name || "Kitchen"}</a>
+<div class:page={!embed}>
+  {#if !embed}<a class="back" href="#team-{id}"><Icon name="back" size={16} />{name || "Kitchen"}</a>{/if}
   {#if !cloud.signed}<Empty title={tx("Sign in first")}>{tx("The prep board is part of a shared kitchen.")}<div class="ea"><Button href="#account">{tx("Account")}</Button></div></Empty>
   {:else if err}<Empty title={err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the board"}><div class="ea"><Button onclick={() => { err = ""; meta(); poll(true); }}>{tx("Try again")}</Button></div></Empty>
   {:else}
-    <div class="head"><p class="eyebrow">{name} · <span class:off={!live}>{live ? "live" : "offline, showing the last state"}</span></p><h1>{tx("Prep board")}</h1></div>
+    {#if !embed}<div class="head"><p class="eyebrow">{name} · <span class:off={!live}>{live ? "live" : "offline, showing the last state"}</span></p><h1>{tx("Prep board")}</h1></div>{:else if !live}<p class="note off">{tx("Offline, showing the last state")}</p>{/if}
     <div class="bar"><Seg options={["Today", "Tomorrow"]} bind:value={di} /><span class="note">{loaded ? (tasks.length ? left + " of " + tasks.length + " left" : "") : "Loading…"}</span></div>
     {#if loaded && !tasks.length}<p class="note emp">{canEdit ? "No tasks yet. Add them below, or take the dishes from the current order." : "No tasks yet. Your chef adds them here."}</p>{/if}
     {#if tasks.length}<ul class="tl card">{#each tasks as t (t.id)}

@@ -29,6 +29,7 @@
     Prices: () => import("./screens/Prices.svelte"),
     Editor: () => import("./screens/Editor.svelte"),
     Import: () => import("./screens/Import.svelte"),
+    Station: () => import("./screens/Station.svelte"),
     Cook: () => import("./screens/Cook.svelte"),
     Module: () => import("./screens/Module.svelte"),
     Lesson: () => import("./screens/Lesson.svelte"),
@@ -60,7 +61,7 @@
   $effect(() => { const v = rt.view; track(v === "tool" ? "tool:" + rt.arg : "view:" + v); });
   addEventListener("keydown", (e) => { if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !(e.target as HTMLElement)?.closest("input,textarea,select")) { e.preventDefault(); searching = true; } });
 </script>
-{#if rt.view !== "guest"}<TopBar onsearch={() => (searching = true)} />{/if}
+{#if rt.view !== "guest" && rt.view !== "station"}<TopBar onsearch={() => (searching = true)} />{/if}
 <main style="view-transition-name: main">
   {#if err}
     <div class="page boot"><h2>{tx("Could not load the recipe library")}</h2><p class="note">{tx("Check your connection and reload. (")}{err})</p></div>
@@ -94,16 +95,17 @@
   {:else if rt.view === "board"}{#key rt.arg}<Lazy load={L.Board} id={rt.arg} />{/key}
   {:else if rt.view === "shared"}{#key rt.arg}<Lazy load={L.Shared} id={rt.arg} />{/key}
   {:else if rt.view === "import"}<Lazy load={L.Import} />
+  {:else if rt.view === "station"}<Lazy load={L.Station} />
   {:else if rt.view === "editor"}{#key rt.arg}<Lazy load={L.Editor} id={rt.arg.startsWith("+") ? "" : rt.arg} semi={rt.arg === "+semi"} />{/key}
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}
 </main>
 {#if cloud.fresh}<div class="fresh" role="status"><span>{tx("Changes from your other device are in.")}</span><button onclick={() => location.reload()}>{tx("Show them")}</button></div>{/if}
-{#if rt.view !== "guest"}<TabBar place="bottom" />{/if}
-<TimerBar />
+{#if rt.view !== "guest" && rt.view !== "station"}<TabBar place="bottom" />{/if}
+{#if rt.view !== "station"}<TimerBar />{/if}
 <Toast />
 <Search bind:open={searching} />
-{#if ready && tour.on && !tourHold && rt.view !== "cook" && rt.view !== "guest"}<Tour />{/if}
+{#if ready && tour.on && !tourHold && rt.view !== "cook" && rt.view !== "guest" && rt.view !== "station"}<Tour />{/if}
 <style>
   .fresh { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: var(--sh-3, 0 8px 24px rgba(0,0,0,.25)); max-width: calc(100vw - 32px); }
   .fresh button { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }
