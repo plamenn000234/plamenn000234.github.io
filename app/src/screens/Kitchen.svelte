@@ -119,6 +119,7 @@
         <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{tx("PDF")}</Button>
         <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{tx("CSV")}</Button>
         <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>{tx("Allergen matrix")}</Button>
+        <Button icon="pdf" href="#book-order">{tx("Card book")}</Button>
         <Button icon="cook" onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>{tx("Service cards")}</Button>
         <Button icon="book" onclick={() => { const m = saveMenu(); if (m) { rev++; toast.show((m.updated ? "Menu updated: " : "Menu saved: ") + m.name); } }}>{tx("Save as menu")}</Button>
         <Button icon="plus" onclick={newOrder}>{tx("New order")}</Button>

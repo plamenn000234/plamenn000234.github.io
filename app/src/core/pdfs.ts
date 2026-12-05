@@ -61,8 +61,13 @@ export function orderCsv() {
 }
 
 export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
-  const doc = await pdfDoc(); const W = 210, M = 14, f = n / r.N; let y = 16;
-  const page = (h = 0) => { if (y + h > 284) { doc.addPage(); y = 16; } };
+  const doc = await pdfDoc(); drawCard(doc, r, d, n, note);
+  return doc.output("arraybuffer") as ArrayBuffer;
+}
+/** One tech card from the top of the current page (the single-card PDF and every card of the book). */
+function drawCard(doc: any, r: Recipe, d: Detail, n: number, note = "", bottom = 284) {
+  const W = 210, M = 14, f = n / r.N; let y = 16;
+  const page = (h = 0) => { if (y + h > bottom) { doc.addPage(); y = 16; } };
   doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text(pdfSafe((D.folders[r.f][0] + (r.sub ? " / " + r.sub : "")).toUpperCase()), M, y); y += 7;
   doc.setTextColor(...INK); doc.setFontSize(18); const tl = doc.splitTextToSize(pdfSafe(r.t), W - 2 * M); doc.text(tl, M, y); y += tl.length * 7;
   if (r.s) { doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(...MUTED); const sl = doc.splitTextToSize(pdfSafe(r.s), W - 2 * M); doc.text(sl, M, y); y += sl.length * 5 + 1; }
@@ -83,6 +88,45 @@ export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
     const line = (r.mine ? "Version " + v.ver + (v.at ? ", saved " + fmtD(v.at) : "") : "Toquebook tech-card standard, " + STANDARD_ED) + (ck ? "   |   Checked by " + ck.by + ", " + fmtD(ck.at) + (ck.stale ? " (changed since)" : "") : "   |   Checked by: ____________   Date: ________");
     page(6); doc.setFontSize(9); doc.setTextColor(...INK); doc.text(pdfSafe(line), M, y, { maxWidth: W - 2 * M }); y += 6; }
   page(6); doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(pdfSafe("Made with Toquebook · " + webUrl(r).replace("https://", "") + " · Check product labels for allergens."), M, y, { maxWidth: W - 2 * M });
+  doc.setTextColor(...INK);
+}
+
+/* ---------- the kitchen's card book (global plan item 11): cover with logo, contents, one card per page, page numbers ---------- */
+export interface BookOpts { title: string; kitchen: string; logo: string; n: number | null }
+export async function bookPdf(list: Recipe[], o: BookOpts, onProgress?: (i: number) => void) {
+  if (!list.length) return null;
+  const doc = await pdfDoc(); const W = 210, M = 14, now = Date.now();
+  // cover
+  let y = 70;
+  if (o.logo) { try { const im = doc.getImageProperties(o.logo), h = 36, w = Math.min(120, (im.width / im.height) * h); doc.addImage(o.logo, (W - w) / 2, 34, w, h); y = 92; } catch {} }
+  doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text("TECH CARD BOOK", W / 2, y, { align: "center" }); y += 14;
+  doc.setTextColor(...INK); doc.setFontSize(28); const tl = doc.splitTextToSize(pdfSafe(o.title || "Tech cards"), W - 40); doc.text(tl, W / 2, y, { align: "center" }); y += tl.length * 11 + 2;
+  if (o.kitchen) { doc.setFont("helvetica", "normal"); doc.setFontSize(14); doc.setTextColor(...MUTED); doc.text(pdfSafe(o.kitchen), W / 2, y, { align: "center" }); y += 10; }
+  doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(...MUTED);
+  doc.text(pdfSafe(`${list.length} tech card${list.length > 1 ? "s" : ""} · ${o.n ? "each for " + por(o.n) : "portions as written"} · ${fmtD(now)}`), W / 2, y + 4, { align: "center" });
+  doc.setFontSize(9); doc.text("Made with Toquebook (toquebook.app). Allergens come from the listed ingredients; check the labels of the products you buy.", W / 2, 280, { align: "center", maxWidth: W - 40 });
+  // contents pages are kept free, filled in once the cards know their pages
+  const PER = 38, tocN = Math.ceil(list.length / PER), tocFirst = 2;
+  for (let i = 0; i < tocN; i++) doc.addPage();
+  const at: number[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const r = list[i]; let d: Detail | null = null; try { d = await detail(r); } catch {}
+    doc.addPage(); at.push(doc.getNumberOfPages());
+    if (d) drawCard(doc, r, d, o.n || r.N, "", 278);
+    else { doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text(pdfSafe(r.t), M, 24); doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.text("This card did not load (no connection). Open it once in the app and make the book again.", M, 34); }
+    onProgress?.(i + 1);
+  }
+  for (let t = 0; t < tocN; t++) {
+    doc.setPage(tocFirst + t); let yy = 22;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(...INK); doc.text(t ? "Contents (continued)" : "Contents", M, yy); yy += 10; doc.setFontSize(10);
+    list.slice(t * PER, (t + 1) * PER).forEach((r, k) => {
+      const i = t * PER + k; doc.setFont("helvetica", "normal"); doc.setTextColor(...INK);
+      { let ln = i + 1 + ".  " + r.t + (r.s ? " · " + r.s : ""); while (doc.getTextWidth(pdfSafe(ln)) > W - 2 * M - 16 && ln.length > 20) ln = ln.slice(0, -2).trimEnd() + "…"; doc.text(pdfSafe(ln.replace(/……$/, "…")), M, yy); } doc.setFont("helvetica", "bold"); doc.text(String(at[i]), W - M, yy, { align: "right" });
+      doc.setDrawColor(...LINE); doc.line(M, yy + 1.8, W - M, yy + 1.8); yy += 6.6;
+    });
+  }
+  const N = doc.getNumberOfPages();
+  for (let pg = 2; pg <= N; pg++) { doc.setPage(pg); doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(pdfSafe((o.kitchen ? o.kitchen + " · " : "") + (o.title || "Tech cards")), M, 291); doc.text(pg + " / " + N, W - M, 291, { align: "right" }); }
   return doc.output("arraybuffer") as ArrayBuffer;
 }
 

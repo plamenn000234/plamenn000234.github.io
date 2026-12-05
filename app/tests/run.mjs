@@ -645,6 +645,17 @@ await test("monthly drop: Recipes shows New this month and filters to those card
   assert(q.errors.length === 0, q.errors.join("; "));
 });
 
+await test("card book: favourites into one PDF with a cover, contents and one card per page", async () => {
+  const q = await page({ init: () => localStorage.setItem("bb-favs", JSON.stringify(["428421f0", "43fc74fc"])) }); await q.goto(BASE + "#recipes-fav"); await ready(q);
+  await q.click("a.bk:has-text('Card book PDF')"); await q.waitForSelector("h1:has-text('Card book')");
+  await q.fill("input[placeholder='Shown on the cover and every page']", "Test Kitchen");
+  const [d] = await Promise.all([q.waitForEvent("download", { timeout: 30000 }), q.click("button:has-text('Make the book')")]);
+  assert(/^Card_Book_.*\.pdf$/.test(d.suggestedFilename()), d.suggestedFilename());
+  const buf = createRequire(import.meta.url)("fs").readFileSync(await d.path()).toString("latin1"); const pages = (buf.match(/\/Type\s*\/Page[^s]/g) || []).length;
+  assert(pages >= 4, "pages " + pages);
+  assert(q.errors.length === 0, q.errors.join("; "));
+});
+
 await test("accessibility basics: no unnamed buttons or images", async () => {
   for (const h of ["#today", "#recipes", "#settings", "#learn"]) {
     const p = await page(); await p.goto(BASE + h); await ready(p); await p.waitForTimeout(600);
