@@ -568,6 +568,20 @@ await test("welcome tour on the first start, then never again", async () => {
   assert(!(await p.locator(".tour").count()), "tour shown again");
 });
 
+await test("role at the end of the tour: a student lands in Learn with the games on; a pastry cook gets pastry tools on Today", async () => {
+  const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
+  for (let i = 0; i < 3; i++) await p.click(".tour .nx");
+  await p.click(".roles button:has-text('Student')"); await p.click("text=Start cooking");
+  await p.waitForSelector("text=Your rank"); assert(p.url().endsWith("#learn"), p.url());
+  assert(await p.evaluate(() => localStorage.getItem("bb-role")) === '"student"', "role saved");
+  const q = await page({ init: () => localStorage.setItem("bb-role", '"pastry"') }); await q.goto(BASE + "#today"); await ready(q);
+  await q.waitForSelector(".tile.compact"); const t = await q.locator(".tools").innerText();
+  assert(/Baker/.test(t) && /Sugar/.test(t), "pastry tools: " + t.replace(/\n/g, " "));
+  await q.goto(BASE + "#settings"); await q.selectOption("select[aria-label='Your work in the kitchen']", "chef");
+  await q.waitForTimeout(300); assert(await q.evaluate(() => localStorage.getItem("bb-role")) === '"chef"', "role changed in Settings");
+  assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
+});
+
 await test("accessibility basics: no unnamed buttons or images", async () => {
   for (const h of ["#today", "#recipes", "#settings", "#learn"]) {
     const p = await page(); await p.goto(BASE + h); await ready(p); await p.waitForTimeout(600);
