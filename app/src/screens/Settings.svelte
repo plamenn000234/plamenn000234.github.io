@@ -86,7 +86,7 @@
       <span><b>{tx("Food safety logs (HACCP)")}</b><small>{tx("Fridge and freezer temperatures, cooling, deliveries, a monthly PDF. Shows in Kitchen.")}</small></span></label>
     <label class="sw"><input type="checkbox" checked={S.v.on} onchange={(e) => { S.v.on = (e.target as HTMLInputElement).checked; S.save(); toast.show(S.v.on ? "Stock is in Kitchen now" : "Stock hidden. Records are kept"); }} />
       <span><b>{tx("Stock and write-offs")}</b><small>{tx("What you have on hand, write-offs with a reason and their value, what to buy for an order. Shows in Kitchen, with menu engineering in Tools.")}</small></span></label>
-    <label class="sw"><input type="checkbox" bind:checked={gmOn} onchange={() => { setGames(gmOn); toast.show(gmOn ? "Ranks and badges are on in Learn" : "Learn shows lessons, tests and certificates"); }} />
+    <label class="sw"><input type="checkbox" bind:checked={gmOn} onchange={() => { setGames(gmOn); if (cloud.a.rem.on) remSave(); toast.show(gmOn ? "Ranks and badges are on in Learn" : "Learn shows lessons, tests and certificates"); }} />
       <span><b>{tx("Learning games")}</b><small>{tx("Ranks, XP, streaks and badges in Learn, and Fuego's outfit for your rank. Good for students.")}</small></span></label>
     <label class="sw"><input type="checkbox" bind:checked={seaOn} onchange={() => { setSeasonsOn(seaOn); toast.show(seaOn ? "Holiday packs are on" : "Holiday packs hidden"); }} />
       <span><b>{tx("Holiday packs")}</b><small>{tx("Before Christmas, New Year, Easter and other big holidays: festive tech cards on Today and in Recipes.")}</small></span></label>
@@ -101,7 +101,9 @@
       <label class="sw"><input type="checkbox" checked={cloud.a.rem.on} onchange={remOn} />
         <span><b>{tx("Remind me")}</b><small>{rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection."}</small></span></label>
       {#if cloud.a.rem.on}
-        <div class="rr"><span><b>{tx("Card of the day")}</b><small>{tx("Keeps your Learn streak going")}</small></span><input type="time" aria-label={tx("Card of the day time")} bind:value={cloud.a.rem.card} onchange={() => remSave()} /></div>
+        <div class="rr"><span><b>{tx("Prep plan days")}</b><small>{tx("Two days before, the day before and on the day of an event with a date: what to start")}</small></span><input type="time" aria-label={tx("Prep plan reminder time")} value={cloud.a.rem.prep ?? "07:30"} onchange={(e) => { cloud.a.rem.prep = (e.target as HTMLInputElement).value; remSave(); }} /></div>
+        {#if H.v.on}<label class="sw"><input type="checkbox" checked={cloud.a.rem.cool !== false} onchange={(e) => { cloud.a.rem.cool = (e.target as HTMLInputElement).checked; remSave(); }} /><span><b>{tx("Cooling checks")}</b><small>{tx("90 minutes and 6 hours after you start a cooling log")}</small></span></label>{/if}
+        {#if gmOn}<div class="rr"><span><b>{tx("Card of the day")}</b><small>{tx("Keeps your Learn streak going")}</small></span><input type="time" aria-label={tx("Card of the day time")} bind:value={cloud.a.rem.card} onchange={() => remSave()} /></div>{/if}
         {#if H.v.on}<div class="rr"><span><b>{tx("Temperature checks")}</b><small>{cloud.a.rem.haccp.length ? "Every day at" : "No times yet"}</small></span></div>
           <div class="tc">{#each cloud.a.rem.haccp as t (t)}<button class="chip on" aria-label="Remove {t}" onclick={() => delT(t)}>{t} ×</button>{/each}
             <input type="time" aria-label={tx("New check time")} bind:value={newT} /><Button onclick={addT}>{tx("Add")}</Button></div>{/if}

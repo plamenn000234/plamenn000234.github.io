@@ -8,6 +8,7 @@
   import Empty from "../ui/Empty.svelte";
   import Dish from "../ui/Dish.svelte";
   import AddDish from "../ui/AddDish.svelte";
+  import { replan } from "../core/remind";
   import { ord, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supPhone } from "../core/kitchen.svelte";
   import { orderPdf, orderCsv, mxPdf, svcPdf, orderDishes } from "../core/pdfs";
   import { makePdf, saveFile, fileBase } from "../core/files";
@@ -32,7 +33,7 @@
   const saved = $derived.by(() => { void rev; return savedOrders(); });
   const menus = $derived.by(() => { void rev; return savedMenus(); });
   const KS = ["0.5", "0.7", "0.8", "1", "1.2", "1.3", "1.5"];
-  function upd() { ord.save(); }
+  function upd() { ord.save(); replan(); }
   function remove(id: string) { o.lines = o.lines.filter((l) => l.id !== id); upd(); }
   function tick(k: string) { const n = new Set(ticked); n.has(k) ? n.delete(k) : n.add(k); ticked = n; }
   let by = $state(0), showMx = $state(false), arm = $state("");

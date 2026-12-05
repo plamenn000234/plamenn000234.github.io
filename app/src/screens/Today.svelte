@@ -31,6 +31,13 @@
   const nDue = H.v.on ? dueToday().length : 0;
   import { S, low } from "../core/stock.svelte";
   const nLow = S.v.on ? low().length : 0;
+  import { shiftTasks, coolDue } from "../core/remind";
+  import { DAY_NAME, hrsText } from "../core/plan";
+  import { fmtG } from "../core/util";
+  let shift = $state<Awaited<ReturnType<typeof shiftTasks>>>(null);
+  $effect(() => { void JSON.stringify(ord.v); shiftTasks().then((x) => (shift = x)).catch(() => {}); });
+  const cools = coolDue();
+  const hhmm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const DEFAULT = ["yield", "salt", "cost", "doneness"];
   const pinned = $derived((toolFavs.v.length ? toolFavs.v : DEFAULT).map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean));
   const rec = $derived(recent.v.map((id) => byId.get(id)).filter(Boolean).slice(0, 5));
@@ -87,6 +94,12 @@
       {#if timers.list.length}<div class="kpi hot"><b class="num">{timers.list.length}</b><small>timer{timers.list.length > 1 ? "s" : ""} running</small></div>{/if}
       {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>{tx("temperature check")}{nDue > 1 ? "s" : ""} due</small></a>{/if}
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
+    </div>{/if}
+    {#if cools.length || shift?.tasks.length}<div class="shift">
+      {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {c.max} °C</small></span><Icon name="thermo" size={18} /></a>{/each}
+      {#if shift?.tasks.length}<p class="sh">{tx(DAY_NAME[shift.day])} · {shift.tasks.length} {tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
+        {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{x.dish}</b><small>{tx(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
+        {#if shift.tasks.length > 5}<a class="more" href="#prep">{shift.tasks.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}
     </div>{/if}
     <div class="hb"><a class="go press" href="#kitchen">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
@@ -145,6 +158,7 @@
   /* light theme: the daylight photo and a light card */
   :global(:root[data-theme="light"]) .hero { --hero: #EEF1F4; --hero-ink: var(--ink); --hero-muted: var(--muted); background-image: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-l); box-shadow: var(--sh-2); }
   @media (prefers-color-scheme: light) { :global(:root:not([data-theme])) .hero { --hero: #EEF1F4; --hero-ink: var(--ink); --hero-muted: var(--muted); background-image: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-l); box-shadow: var(--sh-2); } }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .hero .eyebrow { color: var(--hero-muted); }
   .hero h2 { font-size: 26px; color: var(--hero-ink); margin-top: 6px; }
   .hs { color: var(--hero-muted); font-size: 14px; margin-top: 6px; max-width: 34ch; }
@@ -153,6 +167,14 @@
   .kpi b { font: 700 24px/1.1 var(--f-num); letter-spacing: -.04em; } .kpi small { font-size: 11.5px; color: var(--hero-muted); line-height: 1.3; }
   .kpi.hot b { color: var(--accent); }
   .hb { display: flex; gap: 8px; flex-wrap: wrap; }
+  .shift { position: relative; display: grid; gap: 6px; max-width: 520px; min-width: 0; }
+  .sl span small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sh { font: 600 12px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 4px 0 0; }
+  .sl { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 12px; color: var(--hero-ink); background: color-mix(in srgb, var(--hero-ink) 8%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .sl span { display: grid; min-width: 0; } .sl span b { font: 600 14.5px var(--f-display); } .sl small { font-size: 12px; color: var(--hero-muted); }
+  .sl > b { font: 600 14px var(--f-num); white-space: nowrap; }
+  .sl.hot { box-shadow: inset 3px 0 0 var(--accent); } .sl.hot :global(svg) { color: var(--accent); }
+  .more { font-size: 13px; color: var(--hero-muted); padding: 2px 4px; }
   .go2 { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent); color: var(--hero-ink); font-size: 14px; font-weight: 600; }
   .cont .cr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); }
   .cr > span:not(.ci) { flex: 1; min-width: 0; display: grid; } .cr b { font: 600 15px var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cr small { font-size: 12.5px; color: var(--muted); }
