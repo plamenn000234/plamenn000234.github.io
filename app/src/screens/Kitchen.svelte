@@ -55,7 +55,7 @@
   <div class="head"><p class="eyebrow">{tx("Production")}</p><h1>{tx("Kitchen")}</h1></div>
   {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? nDue + " unit" + (nDue > 1 ? "s" : "") + " not checked today" : "Temperatures checked today"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? nLow + " product" + (nLow > 1 ? "s" : "") + " running low" : Object.keys(S.v.have).length + " products on hand"}</small></span><Icon name="fwd" size={16} /></a>{/if}
-  {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#board-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep board ·")} {kk.name}</b><small>{tx("Live tasks for your team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
+  {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#team-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Kitchen mode ·")} {kk.name}</b><small>{tx("Prep board, house cards and team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
   <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>{tx("Current order")}</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>{tx("Saved orders and menus")}</a></div>
 
   {#if tab === 0}

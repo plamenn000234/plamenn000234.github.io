@@ -1,10 +1,12 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
-  // A shared kitchen: invite code, members and roles, the kitchen's recipes, the prep board.
+  // Kitchen mode: one screen for a shared kitchen. Prep board (live), house cards (versions, "read" by each cook), team and invite code.
   import Icon from "../ui/Icon.svelte";
   import { por } from "../core/util";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
+  import Seg from "../ui/Seg.svelte";
+  import Board from "./Board.svelte";
   import { cloud, api, tryApi, refresh } from "../core/cloud.svelte";
   import { read, KEYS } from "../core/store.svelte";
   import { mineSave, euAlgs, type Mine } from "../core/catalog";
@@ -12,13 +14,15 @@
   import { router } from "../core/router.svelte";
   let { id }: { id: string } = $props();
   type Member = { uid: string; name: string; role: "owner" | "chef" | "cook" };
-  type KR = { id: string; name: string; data: Mine; at: number };
+  type KR = { id: string; name: string; data: Mine; at: number; ver: number; note: string; by: string; read: boolean; readBy?: string[] };
+  let sec = $state(0), picked = false;
   let k = $state<{ id: string; name: string; code: string | null } | null>(null), role = $state(""), me = $state(""), members = $state<Member[]>([]), recs = $state<KR[]>([]), err = $state("");
   const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Cook" };
   async function load() {
     try {
       const j = await api("GET", "/kitchens/" + id); k = j.kitchen; role = j.role; me = j.me; members = j.members;
       recs = (await api("GET", "/kitchens/" + id + "/recipes")).list; err = "";
+      if (!picked) { picked = true; sec = members.length < 2 && role === "owner" ? 2 : recs.some((r) => !r.read) ? 1 : 0; }
     } catch (e: any) { err = e?.code || "server"; }
   }
   $effect(() => { if (cloud.signed) load(); });
@@ -38,15 +42,20 @@
 
   /* recipes */
   const mine = read<Mine[]>(KEYS.mine, []);
-  let pick = $state("");
+  let pick = $state(""), note = $state("");
+  const unread = $derived(recs.filter((r) => !r.read).length);
   async function share() {
     const r = mine.find((x) => x.id === pick); if (!r) { toast.show(tx("Pick one of your recipes")); return; }
-    if (await tryApi(() => api("PUT", `/kitchens/${id}/recipes/${r.id}`, { data: r }))) { toast.show("Shared with the kitchen: " + r.name); pick = ""; load(); }
+    const j = await tryApi(() => api("PUT", `/kitchens/${id}/recipes/${r.id}`, { data: r, note: note.trim() }));
+    if (j) { toast.show((j.ver > 1 ? "New version " + j.ver + ": " : "Shared with the kitchen: ") + r.name); pick = ""; note = ""; load(); }
   }
-  function take(r: KR) {
-    const have = read<Mine[]>(KEYS.mine, []).find((x) => x.id === r.id);
-    mineSave(euAlgs({ ...r.data, id: r.id })); toast.show((have ? "Updated in" : "Saved to") + " your recipes: " + r.name);
+  /** Opens a house card: it is saved to my recipes (works offline on the line) and counted as read in this version. */
+  async function open(r: KR) {
+    mineSave(euAlgs({ ...r.data, id: r.id }));
+    if (!r.read) { await tryApi(() => api("POST", `/kitchens/${id}/recipes/${r.id}/read`, {})); r.read = true; }
+    router.go("#r-" + r.id);
   }
+
   async function unshare(rid: string) { if (await tryApi(() => api("DELETE", `/kitchens/${id}/recipes/${rid}`))) load(); }
 </script>
 <div class="page">
@@ -56,7 +65,21 @@
   {:else if !k}<p class="note">{tx("Loading…")}</p>
   {:else}
     <div class="head"><p class="eyebrow">{tx("Kitchen ·")} {ROLE[role]}</p><h1>{k.name}</h1></div>
-    <a class="card hz press" href="#board-{id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep board")}</b><small>{tx("Tasks for today and tomorrow, live for the whole team")}</small></span><Icon name="fwd" size={16} /></a>
+    <div class="secs"><Seg options={[tx("Prep board"), tx("House cards") + (unread ? " · " + unread : ""), tx("Team")]} bind:value={sec} /></div>
+    {#if sec === 0}<Board {id} embed />
+    {:else if sec === 1}
+    <section class="card pad st">
+      <h2>{tx("House cards ·")} {recs.length}</h2>
+      {#if recs.length}<ul class="ms">{#each recs as r (r.id)}<li><span class="nm"><b>{r.name}{#if !r.read}<em class="new">{tx("New")}</em>{/if}</b><small>v{r.ver}{r.note ? " · " + r.note : ""}{r.by ? " · " + r.by : ""} · {por(r.data.N)}</small>
+          {#if r.readBy}<small class="rd">{tx("Read")} {r.readBy.length}/{members.length}{r.readBy.length ? ": " + r.readBy.join(", ") : ""}</small>{/if}</span>
+        <Button small kind={r.read ? undefined : "pri"} onclick={() => open(r)}>{r.read ? tx("Open") : tx("Read")}</Button>
+        {#if canEdit}<button class="x" class:arm={arm === "r:" + r.id} aria-label="Stop sharing {r.name}" onclick={() => confirm("r:" + r.id, () => unshare(r.id))}>{#if arm === "r:" + r.id}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}</li>{/each}</ul>
+      {:else}<p class="note">{canEdit ? tx("Share your own tech cards so the whole team cooks them the same way. Every change makes a new version and each cook confirms reading it.") : tx("Your chef has not shared house cards yet.")}</p>{/if}
+      {#if canEdit}{#if mine.length}<div class="add"><label class="tf"><span>{tx("Share or update one of my recipes")}</span><select bind:value={pick}><option value="">{tx("Pick a recipe…")}</option>{#each mine as r}<option value={r.id}>{r.name}</option>{/each}</select></label></div>
+        <div class="add"><label class="tf"><span>{tx("What changed (optional)")}</span><input bind:value={note} maxlength="140" placeholder={tx("e.g. less salt, new plating")} /></label><Button icon="share" onclick={share}>{tx("Share")}</Button></div>
+      {:else}<p class="note"><a href="#new">{tx("Make your own recipe")}</a> {tx("or use “Make it mine” on any library recipe, then share it here.")}</p>{/if}{/if}
+    </section>
+    {:else}
     {#if k.code}<section class="card pad st">
       <h2>{tx("Invite your team")}</h2>
       <div class="code"><b class="num">{k.code}</b><span class="acts"><Button small icon="copy" onclick={() => copyText(k!.code!, "Code copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Join our kitchen", invite)}>{tx("Share")}</Button></span></div>
@@ -70,28 +93,18 @@
       </li>{/each}</ul>
     </section>
     <section class="card pad st">
-      <h2>{tx("Kitchen recipes ·")} {recs.length}</h2>
-      {#if recs.length}<ul class="ms">{#each recs as r (r.id)}<li><span class="nm"><b>{r.name}</b><small>{por(r.data.N)} · {r.data.ing.length} ingredients</small></span>
-        <Button small onclick={() => take(r)}>{tx("Save to mine")}</Button>
-        {#if canEdit}<button class="x" class:arm={arm === "r:" + r.id} aria-label="Stop sharing {r.name}" onclick={() => confirm("r:" + r.id, () => unshare(r.id))}>{#if arm === "r:" + r.id}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}</li>{/each}</ul>
-      {:else}<p class="note">{canEdit ? "Share your own recipes so the whole team cooks them the same way." : "Your chef has not shared recipes yet."}</p>{/if}
-      {#if canEdit}{#if mine.length}<div class="add"><label class="tf"><span>{tx("Share one of my recipes")}</span><select bind:value={pick}><option value="">{tx("Pick a recipe…")}</option>{#each mine as r}<option value={r.id}>{r.name}</option>{/each}</select></label><Button icon="share" onclick={share}>{tx("Share")}</Button></div>
-      {:else}<p class="note"><a href="#new">{tx("Make your own recipe")}</a> {tx("or use “Make it mine” on any library recipe, then share it here.")}</p>{/if}{/if}
-    </section>
-    <section class="card pad st">
       {#if role === "owner"}
         <div class="add"><label class="tf"><span>{tx("Rename the kitchen")}</span><input bind:value={rename} placeholder={k.name} maxlength="60" /></label><Button onclick={doRename}>{tx("Save")}</Button></div>
         <div class="acts"><Button icon="tools" onclick={newCode}>{tx("New invite code")}</Button><Button icon="trash" onclick={() => confirm("del", delKitchen)}>{arm === "del" ? "Tap again: delete for everyone" : "Delete kitchen"}</Button></div>
       {:else}<div class="acts"><Button icon="back" onclick={() => confirm("leave", () => remove(me))}>{arm === "leave" ? "Tap again to leave" : "Leave this kitchen"}</Button></div>{/if}
     </section>
+    {/if}
   {/if}
 </div>
 <style>
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
-  .hz { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: var(--ink); max-width: 760px; }
-  .hz span { flex: 1; display: grid; } .hz b { font: 600 15.5px var(--f-display); } .hz small { font-size: 12.5px; color: var(--muted); }
   .st { display: grid; gap: 12px; margin-top: 14px; max-width: 760px; } .st h2 { font-size: 18px; }
   .code { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: var(--r-s); background: var(--sunk); }
   .code b { font: 700 28px var(--f-display); letter-spacing: .14em; }
@@ -105,4 +118,7 @@
   .x { width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .add { display: flex; gap: 8px; align-items: end; } .add .tf { flex: 1; }
+  .secs { max-width: 760px; margin-bottom: 4px; }
+  .new { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+  .rd { color: var(--ink-2) !important; }
 </style>
