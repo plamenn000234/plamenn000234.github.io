@@ -7,3 +7,4 @@ android/local.properties
 __pycache__/
 site/
 app_dist/
+cap_dist/

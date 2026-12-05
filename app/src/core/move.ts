@@ -48,7 +48,8 @@ async function go() {
   const rest = location.pathname + location.search;
   if (localStorage.getItem(DONE)) { location.replace(APP.slice(0, -1) + rest + location.hash); return true; }
   // Only move when the new address really serves the app (alive.json comes with the app's own build); otherwise stay here and try again next time.
-  const up = await Promise.race([fetch(APP + "alive.json", { cache: "no-store" }).then((r) => r.json()).then((j) => j?.app === "toquebook", () => false), new Promise<boolean>((r) => setTimeout(() => r(false), 3000))]);
+  // the Android app 3.1+ (ChefsheetApp/7) has the new address built in: it is always there
+  const up = (+(navigator.userAgent.match(/ChefsheetApp\/(\d+)/)?.[1] || 0) >= 7) || await Promise.race([fetch(APP + "alive.json", { cache: "no-store" }).then((r) => r.json()).then((j) => j?.app === "toquebook", () => false), new Promise<boolean>((r) => setTimeout(() => r(false), 3000))]);
   if (!up) return false;
   const d: Record<string, string> = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; if (k !== DONE && k !== "bb-lazy-reload") d[k] = localStorage.getItem(k)!; }

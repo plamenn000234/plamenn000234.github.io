@@ -13,7 +13,7 @@
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
-  import { THEMES, theme, applyTheme, toast } from "../core/ui.svelte";
+  import { THEMES, theme, applyTheme, toast, builtIn } from "../core/ui.svelte";
   import { cur, favs, ord } from "../core/kitchen.svelte";
   import { CURS, REPORT_TO } from "../core/constants";
   import { backup, restore, read, KEYS } from "../core/store.svelte";
@@ -81,10 +81,14 @@
 
   <section class="card pad st">
     <h2>{tx("Without internet")}</h2>
+    {#if builtIn()}
+    <p class="note">{tx("Every tool, lesson and tech card is inside the app: it works with no internet at all.")}</p>
+    {:else}
     <p class="note">{tx("Tools, lessons and recipes you opened already work offline.")}</p>
     <label class="sw"><input type="checkbox" checked={offAuto} onchange={(e) => { offAuto = (e.target as HTMLInputElement).checked; try { localStorage.setItem(autoKey, offAuto ? "1" : "0"); } catch {} if (offAuto) autoOffline(); }} />
       <span><b>{tx("Keep every recipe on this device")}</b><small>{tx("Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.")}</small></span></label>
     <div><Button icon="check" onclick={saveOffline}>{tx("Save all recipes now")}</Button></div>
+    {/if}
   </section>
 
   <section class="card pad st">

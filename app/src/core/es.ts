@@ -721,6 +721,7 @@ export const ES: Record<string, string> = {
 "Lives on Today and in cook mode. Follows your finger, nods when you save a recipe, jumps when a timer rings.": "Vive en Hoy y en el modo cocina. Sigue tu dedo, asiente cuando guardas una receta y salta cuando suena un temporizador.",
 "Without internet": "Sin internet",
 "Tools, lessons and recipes you opened already work offline.": "Las herramientas, lecciones y recetas que ya abriste funcionan sin conexión.",
+"Every tool, lesson and tech card is inside the app: it works with no internet at all.": "Todas las herramientas, lecciones y fichas técnicas están dentro de la app: funciona sin internet.",
 "Keep every recipe on this device": "Guardar todas las recetas en este dispositivo",
 "Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.": "Se guardan en silencio por Wi-Fi, unos 1,5 MB, y se actualizan cuando cambia la biblioteca. Nunca con datos móviles.",
 "Save all recipes now": "Guardar todas las recetas ahora",

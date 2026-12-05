@@ -19,7 +19,7 @@ moveHome().then((away) => {
   bootSync().then(() => import("./App.svelte")).then(({ default: App }) => { mount(App as any, { target: document.getElementById("app")! } as any); startReminders(); });
 
   // Offline: the service worker for /v3/ only. The 2.x app keeps its own sw.js at the site root.
-  if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  if ("serviceWorker" in navigator && import.meta.env.PROD && !(window as any).Capacitor?.isNativePlatform?.()) {
     addEventListener("load", () => { navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js", { scope: import.meta.env.BASE_URL }).catch(() => {}); });
     // The app opens from its saved copy at once; when a new version has installed in the background,
     // the next tap on a link reloads into it (the page and its files always come from one version).

@@ -1,0 +1,318 @@
+package app.chefsheet;
+
+import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Base64;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
+import android.widget.Toast;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+
+import com.getcapacitor.BridgeActivity;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
+
+import org.json.JSONObject;
+
+import java.io.OutputStream;
+import java.util.concurrent.Executor;
+
+/**
+ * Toquebook 3.x on Capacitor. The app (v3/, tech cards, Learn) is built into the APK and served by Capacitor at
+ * https://app.toquebook.app/, the same address the 2.x app opened. Saved data (favourites, orders, notes: bb-* in
+ * localStorage) is kept per address, so it is still there after the update. Opens with no network at all.
+ * The page talks to Android through the same window.ChefsheetApp bridge as 2.x, so the web app needs no changes.
+ */
+public class MainActivity extends BridgeActivity {
+
+    static final String HOST = "app.toquebook.app";
+    static final String OLD_HOST = "plamenn000234.github.io";
+    static final String SITE_HOST = "toquebook.app";
+    static final String HOME = "https://" + HOST + "/";
+    static final java.util.regex.Pattern CARD = java.util.regex.Pattern.compile("^(?:/es)?/r/[^/]*-([0-9a-f]{8})/?$");
+
+    byte[] pendingBytes;
+    ActivityResultLauncher<Intent> saveLauncher;
+
+    @SuppressLint({"AddJavascriptInterface", "SetJavaScriptEnabled"})
+    @Override
+    protected void onCreate(Bundle state) {
+        saveLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), r -> saved(r.getResultCode(), r.getData()));
+        super.onCreate(state);
+        WebView web = bridge.getWebView();
+        web.addJavascriptInterface(new Bridge(), "ChefsheetApp");
+
+        // edge to edge with the page kept clear of the status bar, navigation bar, cutouts and keyboard (as in 2.x)
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        View root = (View) web.getParent();
+        root.setBackgroundColor(Color.parseColor("#E2552B"));
+        web.setBackgroundColor(Color.parseColor("#F3F3F1"));
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets i = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            v.setPadding(i.left, i.top, i.right, 0);
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) web.getLayoutParams();
+            lp.bottomMargin = i.bottom;
+            web.setLayoutParams(lp);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        WindowInsetsControllerCompat wic = WindowCompat.getInsetsController(getWindow(), root);
+        wic.setAppearanceLightStatusBars(false);
+        wic.setAppearanceLightNavigationBars(true);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (web.canGoBack()) web.goBack();
+                else finish();
+            }
+        });
+
+        String start = startUrl(getIntent());
+        if (state == null && start != null) web.loadUrl(start);
+    }
+
+    SharedPreferences prefs() { return getPreferences(MODE_PRIVATE); } // same file as the 2.x app ("MainActivity")
+
+    /**
+     * Where to open, or null for the app's own start page (Capacitor already loads it).
+     * A cook who used 2.x before it moved to app.toquebook.app still has saved data at the old address: that page
+     * packs it into the link and opens the new address once (core/move.ts), as 2.6–2.8 did.
+     */
+    String startUrl(Intent i) {
+        Uri d = i != null ? i.getData() : null;
+        String link = d == null ? null : linkUrl(d);
+        SharedPreferences p = prefs();
+        if (!p.getBoolean("moved", false) && p.getBoolean("seen", false)) {
+            p.edit().putBoolean("moved", true).apply();
+            return "https://" + OLD_HOST + "/v3/";
+        }
+        p.edit().putBoolean("seen", true).putBoolean("moved", true).apply();
+        return link;
+    }
+
+    /** An app link (app.toquebook.app or the old address) or a tech card page of toquebook.app, as an address inside the app. */
+    static String linkUrl(Uri u) {
+        if (!"https".equals(u.getScheme()) || u.getHost() == null) return null;
+        String h = u.getHost(), path = u.getPath() == null ? "/" : u.getPath();
+        if (HOST.equals(h) || OLD_HOST.equals(h)) {
+            // the start page (/) passes the query and #screen on to /v3/ after it has tidied up
+            return HOME + (u.getEncodedQuery() != null ? "?" + u.getEncodedQuery() : "") + (u.getEncodedFragment() != null ? "#" + u.getEncodedFragment() : "");
+        }
+        if (SITE_HOST.equals(h) || ("www." + SITE_HOST).equals(h)) {
+            java.util.regex.Matcher m = CARD.matcher(path);
+            if (m.matches()) return HOME + "#r-" + m.group(1);
+        }
+        return null;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Uri d = intent.getData();
+        String u = d == null ? null : linkUrl(d);
+        if (u != null) bridge.getWebView().loadUrl(u);
+    }
+
+    void saved(int res, Intent data) {
+        byte[] b = pendingBytes;
+        pendingBytes = null;
+        if (res != RESULT_OK || data == null || data.getData() == null || b == null) return;
+        try (OutputStream o = getContentResolver().openOutputStream(data.getData())) {
+            o.write(b);
+            toast("Saved");
+        } catch (Exception e) {
+            toast("Could not save the file");
+        }
+    }
+
+    boolean askedNotif;
+
+    /** Once per session: allow notifications (Android 13+) and exact alarms (Android 12+), so timers ring on time. */
+    void askNotifications() {
+        if (askedNotif) return;
+        askedNotif = true;
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            runOnUiThread(() -> requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 42));
+            return;
+        }
+        android.app.AlarmManager am = (android.app.AlarmManager) getSystemService(Context.ALARM_SERVICE);
+        if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms() && !prefs().getBoolean("askedExact", false)) {
+            prefs().edit().putBoolean("askedExact", true).apply();
+            runOnUiThread(() -> {
+                toast("Allow alarms so timers ring on time with the screen off");
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName())));
+                } catch (ActivityNotFoundException e) { /* settings screen missing */ }
+            });
+        }
+    }
+
+    void toast(String t) { Toast.makeText(this, t, Toast.LENGTH_SHORT).show(); }
+
+    void googleResult(String token) {
+        bridge.getWebView().evaluateJavascript("window.chefsheetGoogle && window.chefsheetGoogle(" + JSONObject.quote(token) + ")", null);
+    }
+
+    /** Only the app's own pages may use the bridge (Capacitor opens every other address in the browser). */
+    volatile String page = HOME;
+
+    boolean trusted() {
+        runOnUiThread(() -> { String u = bridge.getWebView().getUrl(); if (u != null) page = u; });
+        try { return HOST.equals(Uri.parse(page).getHost()); } catch (Exception e) { return false; }
+    }
+
+    class Bridge {
+        /** The app calls this once it has started. The app is built in, so there is nothing to repair here. */
+        @JavascriptInterface
+        public void ready() { }
+
+        @JavascriptInterface
+        public void resetDone() { }
+
+        /** 3 = Capacitor build with the app inside (the page may ask, e.g. to skip its own offline worker). */
+        @JavascriptInterface
+        public int shell() { return 3; }
+
+        @JavascriptInterface
+        public String saveFile(String name, String mime, String base64) {
+            if (!trusted()) return "error";
+            try {
+                pendingBytes = Base64.decode(base64, Base64.DEFAULT);
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType(mime);
+                i.putExtra(Intent.EXTRA_TITLE, name);
+                runOnUiThread(() -> {
+                    try { saveLauncher.launch(i); }
+                    catch (ActivityNotFoundException e) { toast("No app can save files"); }
+                });
+                return "ok";
+            } catch (Exception e) {
+                return "error";
+            }
+        }
+
+        @JavascriptInterface
+        public void shareText(String title, String text) {
+            if (!trusted()) return;
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_SUBJECT, title);
+            i.putExtra(Intent.EXTRA_TEXT, text);
+            runOnUiThread(() -> startActivity(Intent.createChooser(i, title)));
+        }
+
+        @JavascriptInterface
+        public void copyText(String text) {
+            if (!trusted()) return;
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("Toquebook", text));
+        }
+
+        @JavascriptInterface
+        public void setTimer(String id, double endAt, String label) {
+            if (!trusted()) return;
+            askNotifications();
+            TimerReceiver.channel(MainActivity.this);
+            TimerReceiver.schedule(MainActivity.this, id, (long) endAt, label);
+        }
+
+        @JavascriptInterface
+        public void setReminder(String id, double at, String title, String text) {
+            if (!trusted()) return;
+            askNotifications();
+            ReminderReceiver.channel(MainActivity.this);
+            ReminderReceiver.schedule(MainActivity.this, id, (long) at, title, text);
+        }
+
+        @JavascriptInterface
+        public void cancelReminder(String id) { ReminderReceiver.cancel(MainActivity.this, id); }
+
+        @JavascriptInterface
+        public void cancelTimer(String id) { TimerReceiver.cancel(MainActivity.this, id); }
+
+        /** Google sign-in with Credential Manager: the ID token goes back to the page through window.chefsheetGoogle(token). */
+        @JavascriptInterface
+        public void googleSignIn(String clientId) {
+            if (!trusted()) return;
+            runOnUiThread(() -> {
+                GetSignInWithGoogleOption option = new GetSignInWithGoogleOption.Builder(clientId).build();
+                GetCredentialRequest request = new GetCredentialRequest.Builder().addCredentialOption(option).build();
+                Executor onUi = MainActivity.this::runOnUiThread;
+                CredentialManager.create(MainActivity.this).getCredentialAsync(MainActivity.this, request, new android.os.CancellationSignal(), onUi,
+                    new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                        @Override
+                        public void onResult(GetCredentialResponse response) {
+                            String token = "";
+                            Credential c = response.getCredential();
+                            if (c instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
+                                try { token = GoogleIdTokenCredential.createFrom(((CustomCredential) c).getData()).getIdToken(); }
+                                catch (Exception e) { token = ""; }
+                            }
+                            googleResult(token);
+                        }
+
+                        @Override
+                        public void onError(GetCredentialException e) {
+                            if (!(e instanceof GetCredentialCancellationException))
+                                Toast.makeText(MainActivity.this, "Google sign-in is not available on this device", Toast.LENGTH_LONG).show();
+                            googleResult("");
+                        }
+                    });
+            });
+        }
+
+        /** Asks Google Play to show its rating sheet. Play may show nothing (quota); the page never learns the answer. */
+        @JavascriptInterface
+        public void requestReview() {
+            if (!trusted()) return;
+            runOnUiThread(() -> {
+                ReviewManager m = ReviewManagerFactory.create(MainActivity.this);
+                m.requestReviewFlow().addOnCompleteListener(t -> {
+                    if (t.isSuccessful() && !isFinishing()) m.launchReviewFlow(MainActivity.this, t.getResult());
+                });
+            });
+        }
+
+        @JavascriptInterface
+        public void keepScreenOn(boolean on) {
+            if (!trusted()) return;
+            runOnUiThread(() -> {
+                if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+    }
+}
