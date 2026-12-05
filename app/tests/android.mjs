@@ -15,7 +15,7 @@ const [RID, RNAME] = idx.r[0];
 
 let fails = 0;
 async function test(name, fn) {
-  try { await fn(); console.log("ok   " + name); }
+  try { await Promise.race([fn(), sleep(150000).then(() => { throw new Error("took over 150 s"); })]); console.log("ok   " + name); }
   catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
 }
 function check(ok, msg) { if (!ok) throw new Error(msg); }
@@ -23,9 +23,10 @@ function check(ok, msg) { if (!ok) throw new Error(msg); }
 // Playwright's Android support talks to the app's WebView over adb (debug builds allow it)
 const [device] = await _android.devices();
 if (!device) throw new Error("no emulator");
-async function connect() {
+// a new WebView appears each time the app process starts: wait for that one, not one of a process that is gone
+async function connect(fresh) {
   let wv = null;
-  try { wv = await device.webView({ pkg: PKG }, { timeout: 60000 }); }
+  try { wv = fresh ? await fresh : await device.webView({ pkg: PKG }, { timeout: 60000 }); }
   catch (e) { console.log(diag()); throw new Error("no WebView to talk to: " + String(e.message).split("\n")[0]); }
   const p = await wv.page();
   p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("     console: " + m.text().slice(0, 200)); });
@@ -47,7 +48,8 @@ function diag() {
   try { out += adb("logcat -d -t 400").split("\n").filter((l) => /AndroidRuntime|Capacitor|chromium|FATAL|chefsheet/i.test(l)).slice(-40).join("\n"); } catch {}
   return out;
 }
-const start = (extra = "") => { adb(`shell am force-stop ${PKG}`); adb(`shell am start -W ${extra} -n ${PKG}/.MainActivity`); };
+const next = () => device.waitForEvent("webview", { predicate: (w) => w.pkg() === PKG, timeout: 60000 });
+const start = () => { const w = next(); adb(`shell am force-stop ${PKG}`); adb(`shell am start -W -n ${PKG}/.MainActivity`); return w; };
 const net = (on) => { adb(`shell svc wifi ${on ? "enable" : "disable"}`); adb(`shell svc data ${on ? "enable" : "disable"}`); };
 
 adb("install -r " + APK);
@@ -56,7 +58,7 @@ adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
 let page;
 await test("first start with no internet at all: Today opens from the files inside the app", async () => {
   net(false); await sleep(2000);
-  start(); page = await connect();
+  page = await connect(start());
   const t = await page.evaluate(() => document.getElementById("app").innerText);
   check(/tools/i.test(t), "Today has no tools: " + t.slice(0, 120));
   await page.screenshot({ path: "cap-shots/today-offline.png" });
@@ -84,8 +86,9 @@ await test("with internet: the API answers from inside the app", async () => {
 
 await test("saved data survives an app update", async () => {
   await page.evaluate(() => localStorage.setItem("bb-android-test", "kept"));
+  await sleep(8000); // the WebView writes localStorage to disk a few seconds later (a cook's data is long on disk by an update)
   adb("install -r " + APK);
-  start(); page = await connect();
+  page = await connect(start());
   const v = await page.evaluate(() => localStorage.getItem("bb-android-test"));
   check(v === "kept", "after the update: " + v);
 });
