@@ -167,6 +167,11 @@ export async function digestText(env, t = now()) {
   const site = await siteVisits(env, from, to);
   const L = [
     `Toquebook, week ${from} to ${day(t - 864e5)}`, "",
+    "MAIN NUMBER: cooks who used a tech card for real work (PDF/CSV/label saved or cook mode finished)",
+    `${n(ev, "wau:work")} of ${n(ev, "wau")} weekly active${ch(n(ev, "wau:work"), n(evp, "wau:work"))}`, "",
+    "NEW COOKS THIS WEEK (each step counted once per device)",
+    `Installed ${n(ev, "f:install")} > opened a tech card ${n(ev, "f:first_card")} > added to an order ${n(ev, "f:first_order")} > real work ${n(ev, "f:first_work")}`,
+    `Came back: next day ${n(ev, "f:d1")}, in week 2 ${n(ev, "f:d7")}, after a month ${n(ev, "f:d30")}`, "",
     "APP (anonymous counts from people who left usage stats on)",
     `Opens: ${n(ev, "open")}${ch(n(ev, "open"), n(evp, "open"))}`,
     `Screens: ${top("view:")}`, `Calculators: ${top("tool:")}`,
@@ -249,8 +254,10 @@ async function route(req, env, url) {
     const from = day(now() - (Number(url.searchParams.get("days")) || 30) * 864e5);
     const rows = await all(env, "SELECT ev, SUM(n) AS n FROM stats WHERE day >= ?1 GROUP BY ev ORDER BY n DESC LIMIT 200", from);
     const byDay = await all(env, "SELECT day, SUM(n) AS n FROM stats WHERE day >= ?1 AND ev = 'open' GROUP BY day ORDER BY day", from);
+    // weekly active and the main number (did real work this week), by the Monday-based week of the day they were counted
+    const weekly = await all(env, "SELECT strftime('%Y-%W', day) AS wk, ev, SUM(n) AS n FROM stats WHERE day >= ?1 AND ev IN ('wau', 'wau:work', 'f:install') GROUP BY wk, ev ORDER BY wk", from);
     const users = await one(env, "SELECT COUNT(*) AS n FROM users"), kitchens = await one(env, "SELECT COUNT(*) AS n FROM kitchens"), posts = await one(env, "SELECT COUNT(*) AS n FROM community WHERE status = 'public'");
-    return { from, events: rows, opens: byDay, users: users.n, kitchens: kitchens.n, community: posts.n };
+    return { from, events: rows, opens: byDay, weekly, users: users.n, kitchens: kitchens.n, community: posts.n };
   }
 
   /* public certificate check */

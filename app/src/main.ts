@@ -5,13 +5,14 @@ import { applyTheme } from "./core/ui.svelte";
 import { startStats, autoCopy, refresh, cloud, bootSync } from "./core/cloud.svelte";
 import { startReminders } from "./core/remind";
 import { moveHome } from "./core/move";
+import { lifeStart } from "./core/life";
 
 // The app now lives at app.toquebook.app; the old address hands over the saved data once and then forwards.
 moveHome().then((away) => {
   if (away) return;
   migrate();
   applyTheme();
-  startStats(); autoCopy();
+  startStats(); lifeStart(); autoCopy();
   if (cloud.a.token) refresh().catch(() => {});
   // The screens load after the other devices' changes are in (at most 1.2 s; never when offline), so they show the newest data.
   bootSync().then(() => import("./App.svelte")).then(({ default: App }) => { mount(App as any, { target: document.getElementById("app")! } as any); startReminders(); });

@@ -98,6 +98,9 @@ await test("anonymous stats: counts only, admin report", async () => {
   await api("POST", "/ev", { v: "3.0.0", ev: ["open", "tool:salt", "bad name!"] }); await api("POST", "/ev", { v: "3.0.0", ev: ["open"] });
   const admin = await login("9", "admin@example.com", "Admin"); const s = await api("GET", "/stats", null, admin.token);
   eq(s.j.events.find((x) => x.ev === "open").n, 2, "open"); ok(!s.j.events.some((x) => x.ev === "bad name!"), "filtered"); ok(s.j.users >= 4, "users");
+  await api("POST", "/ev", { v: "3.0.0", ev: ["wau", "wau:work", "f:install", "f:first_card"] });
+  const w = (await api("GET", "/stats", null, admin.token)).j.weekly;
+  ok(w.some((x) => x.ev === "wau:work" && x.n === 1) && w.some((x) => x.ev === "f:install") && !w.some((x) => x.ev === "f:first_card"), JSON.stringify(w));
   eq((await api("GET", "/stats", null, chef.token)).s, 403, "not admin");
 });
 await test("leaderboards: kitchen sees members, public board only with a nickname", async () => {
@@ -167,7 +170,7 @@ await test("reminders: subscribe, cron wakes once a day at local time, message, 
   eq((await api("POST", "/push/msg", { endpoint: ep })).j.msg, null, "removed");
 });
 await test("weekly digest: Monday 06 UTC only, once a week, counts and errors in the mail", async () => {
-  await api("POST", "/ev", { v: "3.9", ev: ["open", "open", "view:recipe", "tool:yield", "file:pdf", "cook:done"] });
+  await api("POST", "/ev", { v: "3.9", ev: ["open", "open", "view:recipe", "tool:yield", "file:pdf", "cook:done", "wau", "wau", "wau:work", "f:install", "f:first_card"] });
   await api("POST", "/err", { v: "3.9", e: [{ m: "TypeError: x is undefined", s: "a.js:1", r: "#today" }] });
   const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
   const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
@@ -176,7 +179,7 @@ await test("weekly digest: Monday 06 UTC only, once a week, counts and errors in
   eq(await digest(M, mon.getTime() - 3600e3), false, "05 UTC: not yet"); eq(await digest({ ...M, DIGEST: undefined }, mon.getTime()), false, "no binding");
   eq(await digest(M, mon.getTime()), true, "sent"); eq(await digest(M, mon.getTime() + 600e3), false, "once");
   const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString();
-  eq(sent[0].t, "owner@example.com", "to"); ok(/Opens: [2-9]/.test(body) && /PDF 1/.test(body) && /Cook mode finished: 1/.test(body) && /TypeError/.test(body), body);
+  eq(sent[0].t, "owner@example.com", "to"); ok(/Opens: [2-9]/.test(body) && /PDF 1/.test(body) && /Cook mode finished: 1/.test(body) && /TypeError/.test(body) && /2 of 3 weekly active/.test(body) && /Installed 2 > opened a tech card 2 > added to an order 0/.test(body), body);
 });
 await test("delete account removes data and owned kitchens; sign out", async () => {
   eq((await api("DELETE", "/me", null, chef.token)).j.ok, true, "delete");

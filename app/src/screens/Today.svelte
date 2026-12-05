@@ -17,6 +17,7 @@
   import { timers } from "../core/ui.svelte";
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
+  import { lifeConsent } from "../core/life";
   import { askKeep, kept } from "../core/keep";
   import { backup } from "../core/store.svelte";
   import { saveFile, today as isoToday } from "../core/files";
@@ -72,7 +73,7 @@
   </section>{/if}
   {#if !keepShow && day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
     <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
-    <div class="aa"><button class="ok" onclick={() => answerStats(true)}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
+    <div class="aa"><button class="ok" onclick={() => { answerStats(true); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
   </section>{/if}
   <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label={tx("Today's shift")}>
     <div class="ht"><p class="eyebrow">{o.lines.length ? "Today's shift · current order" : "Kitchen"}</p>
