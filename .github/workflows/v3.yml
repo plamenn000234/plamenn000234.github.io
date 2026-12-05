@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npm run check
+      - name: Unit tests (kitchen math)
+        run: npm run unit
       - name: Build
         run: npm run build
       - name: Built /v3/ matches the sources
