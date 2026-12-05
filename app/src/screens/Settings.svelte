@@ -1,5 +1,7 @@
 <script lang="ts">
   import { gamesOn, setGames } from "../core/game.svelte";
+  import { ROLES, role, setRole, type Role } from "../core/role";
+  let myRole = $state<string>(role());
   let gmOn = $state(gamesOn());
   import { lifeConsent } from "../core/life";
   import { t as tx, lang, setLang } from "../core/i18n.svelte";
@@ -82,6 +84,9 @@
 
   <section class="card pad st">
     <h2>{tx("Extra sections")}</h2>
+    <div class="rr"><span><b>{tx("Your work in the kitchen")}</b><small>{tx("Sets the tools on Today. Nothing is hidden.")}</small></span>
+      <select aria-label={tx("Your work in the kitchen")} value={myRole} onchange={async (e) => { const v = (e.target as HTMLSelectElement).value as Role; myRole = v; await setRole(v); if (v === "student") gmOn = true; toast.show("Saved"); }}>
+        <option value="" disabled>{tx("Choose")}</option>{#each ROLES as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
     <label class="sw"><input type="checkbox" checked={H.v.on} onchange={(e) => { H.v.on = (e.target as HTMLInputElement).checked; H.save(); toast.show(H.v.on ? "Food safety logs are in Kitchen now" : "Food safety logs hidden. Records are kept"); }} />
       <span><b>{tx("Food safety logs (HACCP)")}</b><small>{tx("Fridge and freezer temperatures, cooling, deliveries, a monthly PDF. Shows in Kitchen.")}</small></span></label>
     <label class="sw"><input type="checkbox" checked={S.v.on} onchange={(e) => { S.v.on = (e.target as HTMLInputElement).checked; S.save(); toast.show(S.v.on ? "Stock is in Kitchen now" : "Stock hidden. Records are kept"); }} />
@@ -163,7 +168,7 @@
   .row span { flex: 1; } .row :global(svg) { color: var(--muted); flex: none; }
   .nw { padding: 6px 2px 12px; box-shadow: inset 0 -1px 0 var(--hair); } .nw ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
   .rr { display: flex; align-items: center; gap: 12px; } .rr span { flex: 1; display: grid; gap: 2px; } .rr b { font-weight: 600; font-size: 15px; } .rr small { font-size: 13px; color: var(--muted); }
-  .rr input, .tc input { padding: 8px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); font-size: 15px; color: var(--ink); }
+  .rr input, .rr select, .tc input { padding: 8px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); font-size: 15px; color: var(--ink); }
   .tc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .tc .chip { border: 0; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; }
   .sw { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; cursor: pointer; } .sw input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }

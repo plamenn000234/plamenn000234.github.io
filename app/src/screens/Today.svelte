@@ -38,7 +38,9 @@
   $effect(() => { void JSON.stringify(ord.v); shiftTasks().then((x) => (shift = x)).catch(() => {}); });
   const cools = coolDue();
   const hhmm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const DEFAULT = ["yield", "salt", "cost", "doneness"];
+  import { role, TOOLS_FOR } from "../core/role";
+  const rl = role();
+  const DEFAULT = rl ? TOOLS_FOR[rl] : ["yield", "salt", "cost", "doneness"];
   const pinned = $derived((toolFavs.v.length ? toolFavs.v : DEFAULT).map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean));
   const rec = $derived(recent.v.map((id) => byId.get(id)).filter(Boolean).slice(0, 5));
   const nFav = $derived(favs.v.length);
