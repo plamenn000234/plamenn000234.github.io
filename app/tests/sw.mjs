@@ -1,0 +1,52 @@
+// Offline worker tests on a server that answers like Cloudflare Pages: /v3/index.html -> 308 to /v3/.
+// 05.12.2026 the saved copy of a redirected page stopped the app from opening (net::ERR_FAILED): never again.
+// Also checks the emergency reset (/v3/ok.json). Run from app/: node tests/sw.mjs (CI: .github/workflows/v3.yml).
+import { createRequire } from "module";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { join, extname } from "node:path";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const ROOT = new URL("../../", import.meta.url).pathname, PORT = 8771;
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".wasm": "application/wasm", ".riv": "application/octet-stream", ".ttf": "font/ttf" };
+let reset = "a", down = false;
+const srv = createServer(async (req, res) => {
+  const u = new URL(req.url, "http://x");
+  if (u.pathname.endsWith("/index.html")) { res.writeHead(308, { Location: u.pathname.slice(0, -10) || "/" }); return res.end(); }
+  if (down && u.pathname === "/v3/") { res.writeHead(503); return res.end("down"); }
+  if (u.pathname === "/v3/ok.json") { res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }); return res.end(JSON.stringify({ reset })); }
+  let f = join(ROOT, decodeURIComponent(u.pathname)); if (f.endsWith("/")) f += "index.html";
+  try { const b = await readFile(f); res.writeHead(200, { "Content-Type": TYPES[extname(f)] || "application/octet-stream" }); res.end(b); }
+  catch { res.writeHead(404); res.end(); }
+}).listen(PORT);
+
+let failed = 0; const out = [];
+async function test(name, fn) { try { await fn(); out.push("ok   " + name); } catch (e) { failed++; out.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0]); } }
+const assert = (c, m) => { if (!c) throw new Error(m); };
+const b = await chromium.launch();
+const ctx = await b.newContext();
+await ctx.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|toquebook\.app/, (r) => r.abort());
+await ctx.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); localStorage.setItem("cs-api", "http://localhost:1"); });
+const p = await ctx.newPage();
+const URL0 = `http://localhost:${PORT}/v3/`;
+const opens = async () => { await p.goto(URL0); await p.waitForSelector("main .page:not(.boot)", { timeout: 20000 }); };
+const controlled = () => p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
+
+await test("first open, then the worker takes over", async () => { await opens(); await p.reload(); await controlled(); });
+await test("opens from the saved copy although index.html redirects (05.12 bug)", async () => {
+  await opens(); assert(await p.evaluate(() => !!navigator.serviceWorker.controller), "not controlled");
+  const hit = await p.evaluate(async () => { const r = await caches.match("./"); return r ? [r.status, r.redirected] : null; });
+  assert(hit && hit[0] === 200, "saved page " + JSON.stringify(hit));
+});
+await test("opens while the server is down", async () => { down = true; try { await opens(); } finally { down = false; } });
+await test("a new reset id drops the worker and its saved copies, the data stays", async () => {
+  reset = "b"; await p.goto(URL0); // this open sees the new id in the background
+  await p.waitForFunction(async () => (await navigator.serviceWorker.getRegistrations()).length === 0, null, { timeout: 15000, polling: 300 });
+  // (the open page registers a fresh worker again at once; it saves fresh copies from the network)
+  const seen = await p.evaluate(async () => { const r = await (await caches.open("cs3-meta")).match("reset"); return r && r.text(); });
+  assert(seen === "b", "reset id kept: " + seen);
+  assert(await p.evaluate(() => localStorage.getItem("bb-tour3")) === "1", "saved data must stay");
+  await opens(); // and the app still opens, from the network
+});
+await b.close(); srv.close();
+console.log(out.join("\n") + `\n\n${failed ? failed + " failed" : "all " + out.length + " passed"}`);
+process.exit(failed ? 1 : 0);

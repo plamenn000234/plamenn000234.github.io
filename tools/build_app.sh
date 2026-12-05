@@ -31,6 +31,8 @@ cat > app_dist/_headers <<'H'
   Cache-Control: no-store
 /v3/sw.js
   Cache-Control: no-cache
+/v3/ok.json
+  Cache-Control: no-store
 /sw.js
   Cache-Control: no-cache
 /v3/index.html

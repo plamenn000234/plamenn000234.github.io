@@ -1098,4 +1098,5 @@ export const ES: Record<string, string> = {
 "Sent by a cook, not checked by Toquebook. Check allergens and food safety before you cook it for guests.": "Enviada por un cocinero, no revisada por Toquebook. Revisa alérgenos y seguridad alimentaria antes de cocinarla para clientes.",
 "Recipe reports, app errors, usage": "Avisos de recetas, errores de la app, uso",
 "Turn on in Settings → Extra sections → Shared kitchen": "Actívala en Ajustes → Secciones extra → Cocina compartida",
+"Not saved: this device's storage is full. Make a backup in Settings and delete old orders or logs.": "No se guardó: la memoria del dispositivo está llena. Haz una copia en Ajustes y borra pedidos o registros antiguos.",
 };

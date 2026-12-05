@@ -13,7 +13,14 @@ export function read<T>(k: Key, d: T): T {
   try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch { return d; }
 }
 export function write(k: Key, v: unknown) {
-  try { localStorage.setItem(k, JSON.stringify(v)); touchKey(k); return true; } catch { return false; }
+  try { localStorage.setItem(k, JSON.stringify(v)); touchKey(k); return true; }
+  catch { saveFailed(k); return false; }
+}
+/** The phone refused to save (storage full or blocked): the app shows a warning instead of losing the change silently. */
+let lastFail = 0;
+function saveFailed(k: string) {
+  if (Date.now() - lastFail < 60000) return; lastFail = Date.now();
+  try { dispatchEvent(new CustomEvent("cs-save-failed", { detail: k })); } catch {}
 }
 
 /* ---------- change times per key, for sync between devices (kept outside bb-*, 2.x never sees them) ---------- */

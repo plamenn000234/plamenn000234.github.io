@@ -1,5 +1,5 @@
 // API tests for server/worker.js on Node (no Cloudflare needed): node --no-warnings server/test.mjs
-import worker, { tick, digest } from "./worker.js";
+import worker, { tick, digest, watch } from "./worker.js";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
 async function api(method, path, body, token) {
@@ -180,6 +180,16 @@ await test("weekly digest: Monday 06 UTC only, once a week, counts and errors in
   eq(await digest(M, mon.getTime()), true, "sent"); eq(await digest(M, mon.getTime() + 600e3), false, "once");
   const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString();
   eq(sent[0].t, "owner@example.com", "to"); ok(/Opens: [2-9]/.test(body) && /PDF 1/.test(body) && /Cook mode finished: 1/.test(body) && /TypeError/.test(body) && /2 of 3 weekly active/.test(body) && /Installed 2 > opened a tech card 2 > added to an order 0/.test(body), body);
+});
+await test("uptime watch: mail after two failed rounds, once, and again when back", async () => {
+  const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
+  let status = 200; const W = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM, FETCH: async (u) => new Response("", { status: u.includes("sw.js") ? status : 200 }) };
+  eq((await watch(W, 1e12)).mailed, false, "all fine");
+  status = 308; eq((await watch(W, 1e12 + 9e5)).mailed, false, "first failure: wait");
+  const r = await watch(W, 1e12 + 18e5); eq(r.mailed, true, "second failure: mail"); ok(/sw\.js -> 308/.test(r.bad[0]), r.bad);
+  eq((await watch(W, 1e12 + 27e5)).mailed, false, "not again while down");
+  status = 200; eq((await watch(W, 1e12 + 36e5)).mailed, true, "back up: mail"); eq(sent.length, 2, "two mails");
+  ok(/DOWN/.test(sent[0].raw) && /back up/.test(sent[1].raw), "subjects");
 });
 await test("delete account removes data and owned kitchens; sign out", async () => {
   eq((await api("DELETE", "/me", null, chef.token)).j.ok, true, "delete");

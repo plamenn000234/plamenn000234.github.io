@@ -52,6 +52,7 @@
   import { maybeAskReview } from "./core/review";
   import { keepStorage } from "./core/keep";
   import { track, cloud } from "./core/cloud.svelte";
+  import { toast } from "./core/ui.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
   load().then(() => { ready = true; setTimeout(autoOffline, 20e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
@@ -62,6 +63,10 @@
   $effect(() => { if (rt.view === "today") tourHold = false; });
   const early = $derived(NOCAT.has(rt.view) || (rt.view === "tool" && rt.arg !== "menu"));
   $effect(() => { const v = rt.view; track(v === "tool" ? "tool:" + rt.arg : "view:" + v); });
+  // a change that could not be saved on this device: say so (storage full), never lose it silently
+  addEventListener("cs-save-failed", () => toast.show(tx("Not saved: this device's storage is full. Make a backup in Settings and delete old orders or logs.")));
+  // the Android app (2.8+) waits for this: no call within a few seconds means a broken start, and it resets the saved copy
+  try { (window as any).ChefsheetApp?.ready?.(); } catch {}
   addEventListener("keydown", (e) => { if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !(e.target as HTMLElement)?.closest("input,textarea,select")) { e.preventDefault(); searching = true; } });
 </script>
 {#if rt.view !== "guest" && rt.view !== "station"}<TopBar onsearch={() => (searching = true)} />{/if}
