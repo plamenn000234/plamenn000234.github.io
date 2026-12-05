@@ -883,6 +883,20 @@ await test("chef page: off until public, own cards and the link; the link is uni
   assert((await fetch(API + "/chef/" + slug)).status === 404, "hidden page still public");
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });
+await test("teacher mode: class with a code, modules to do, the teacher sees each student's progress", async () => {
+  const t = await page(); await t.goto(BASE + "#account"); await ready(t); await signIn(t, "teach", "Chef Teacher"); await t.reload();
+  await t.goto(BASE + "#learn"); await t.click("button:has-text('Classes: join with a code')"); await t.fill("input[placeholder^='e.g. Culinary school']", "Group 2B"); await t.click("button:has-text('Create')");
+  await t.waitForSelector("h1:has-text('Group 2B')"); const code = (await t.locator(".code b").innerText()).trim(); const cid = t.url().split("#class-")[1];
+  await t.click("button:has-text('Change')"); await t.click(".ml label:has-text('Start Here')"); await t.fill("input[aria-label='Due date for Start Here']", "2030-01-31"); await t.click("button:has-text('Save')");
+  await t.waitForSelector(".ml li:has-text('Due 2030-01-31')");
+  const s = await page({ init: () => localStorage.setItem("bb-learn", JSON.stringify({ done: { "first-month": 1 }, quiz: { m1: { best: 90, pass: true, at: 1 } }, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {} })) });
+  await s.goto(BASE + "#account"); await ready(s); await signIn(s, "stud", "Lena Student"); await s.reload();
+  await s.goto(BASE + "#learn"); await s.click("button:has-text('Classes: join with a code')"); await s.fill("input[placeholder='6 letters']", code); await s.click(".cls button:has-text('Join')");
+  await s.waitForSelector("h1:has-text('Group 2B')"); await s.waitForSelector(".ml li:has-text('Start Here')"); await s.waitForTimeout(800);
+  await t.goto(BASE + "#class-" + cid); await t.reload(); await t.waitForSelector(".pt td:has-text('Lena Student')");
+  const row = await t.locator(".pt tbody tr").first().innerText(); assert(/1\/5 · 90% ✓/.test(row), "progress row: " + row.replace(/\s+/g, " "));
+  assert(t.errors.length === 0 && s.errors.length === 0, t.errors.concat(s.errors).join("; "));
+});
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
   const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");
   await p.goto(BASE + "#leaders"); await p.waitForSelector("text=Start Here");

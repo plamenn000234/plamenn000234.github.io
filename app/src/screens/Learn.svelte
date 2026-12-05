@@ -7,6 +7,7 @@
   const COVERS = new Set<string>(Array.from({ length: 20 }, (_, i) => "m" + (i + 1)));
   import Button from "../ui/Button.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
+  import Classes from "../ui/Classes.svelte";
   import { sendBack } from "../ui/Assign.svelte";
   import { LD } from "../core/learn";
   import { LP, modDone, passed, dailyPick, streakNow, answerDaily, missDue, shuf, dayKey, taskTitle, taskDone, taskHref, dueTxt, certPdf } from "../core/learnProgress.svelte";
@@ -61,6 +62,7 @@
             <button class="x" aria-label={tx("Remove task")} onclick={() => rmTask(k)}><Icon name="close" size={16} /></button></div>
         {/each}</div></section>
     {/if}
+    <Classes />
 
     <section class="sec card pad daily" id="daily">
       <div class="dh"><p class="eyebrow">{tx("Card of the day")}</p>{#if sn && gm}<span class="st">{sn} {sn === 1 ? "day" : "days"} {tx("in a row")}</span>{/if}</div>

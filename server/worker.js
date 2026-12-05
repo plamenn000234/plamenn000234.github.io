@@ -11,7 +11,7 @@
 
 const ORIGINS = ["https://app.toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12 };
+const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, classes: 20, students: 80 };
 const SESSION_DAYS = 180;
 
 /* ---------- small helpers ---------- */
@@ -74,6 +74,9 @@ CREATE TABLE IF NOT EXISTS krecipes (id TEXT NOT NULL, kid TEXT NOT NULL, uid TE
 CREATE TABLE IF NOT EXISTS kcards (kid TEXT NOT NULL, rid TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, note TEXT NOT NULL DEFAULT '', by TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, PRIMARY KEY (kid, rid));
 CREATE TABLE IF NOT EXISTS kreads (kid TEXT NOT NULL, rid TEXT NOT NULL, uid TEXT NOT NULL, ver INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (kid, rid, uid));
 CREATE TABLE IF NOT EXISTS chefpages (uid TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, line TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', cards TEXT NOT NULL DEFAULT '[]', certs INTEGER NOT NULL DEFAULT 1, pub INTEGER NOT NULL DEFAULT 0, views INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS classes (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner TEXT NOT NULL, code TEXT UNIQUE NOT NULL, assign TEXT NOT NULL DEFAULT '[]', created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS cmembers (cid TEXT NOT NULL, uid TEXT NOT NULL, prog TEXT NOT NULL DEFAULT '{}', at INTEGER NOT NULL DEFAULT 0, joined INTEGER NOT NULL, PRIMARY KEY (cid, uid));
+CREATE INDEX IF NOT EXISTS cmembers_uid ON cmembers(uid);
 CREATE TABLE IF NOT EXISTS certs (id TEXT PRIMARY KEY, uid TEXT NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, score INTEGER NOT NULL, date TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS community (id TEXT PRIMARY KEY, uid TEXT NOT NULL, author TEXT NOT NULL, name TEXT NOT NULL, hay TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'public', reports INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS community_at ON community(status, at);
@@ -364,6 +367,55 @@ async function route(req, env, url) {
     await run(env, "INSERT INTO profiles(uid, nick, pub) VALUES (?1, ?2, ?3) ON CONFLICT(uid) DO UPDATE SET nick = ?2, pub = ?3", u.id, nick, b.pub ? 1 : 0);
     return { ok: true, nick, pub: !!b.pub };
   }
+  /* teacher mode: a class with a join code; the teacher assigns Learn modules with a due date and sees each student's progress */
+  if (p === "/classes" && m === "GET") {
+    const list = await all(env, "SELECT c.id, c.name, CASE WHEN c.owner = ?1 THEN 'teacher' ELSE 'student' END AS role, c.assign FROM classes c WHERE c.owner = ?1 OR c.id IN (SELECT cid FROM cmembers WHERE uid = ?1) ORDER BY c.created DESC", u.id);
+    return { list: list.map((c) => ({ ...c, assign: JSON.parse(c.assign) })) };
+  }
+  if (p === "/classes" && m === "POST") {
+    const b = await body(), name = str(b.name, 60); if (!name) fail(400, "name");
+    const n = await one(env, "SELECT COUNT(*) AS n FROM classes WHERE owner = ?1", u.id); if (n.n >= LIMITS.classes) fail(429, "limit");
+    const c = { id: rid(), name, code: code() };
+    await run(env, "INSERT INTO classes(id, name, owner, code, created) VALUES (?1, ?2, ?3, ?4, ?5)", c.id, name, u.id, c.code, now());
+    return { class: { ...c, role: "teacher" } };
+  }
+  if (p === "/classes/join" && m === "POST") {
+    const b = await body(), cd = str(b.code, 12).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const c = await one(env, "SELECT id, name, owner FROM classes WHERE code = ?1", cd); if (!c) fail(404, "bad_code");
+    if (c.owner === u.id) return { class: { id: c.id, name: c.name, role: "teacher" } };
+    const have = await one(env, "SELECT 1 AS x FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
+    if (!have) { const n = await one(env, "SELECT COUNT(*) AS n FROM cmembers WHERE cid = ?1", c.id); if (n.n >= LIMITS.students) fail(429, "full");
+      await run(env, "INSERT INTO cmembers(cid, uid, joined) VALUES (?1, ?2, ?3)", c.id, u.id, now()); }
+    return { class: { id: c.id, name: c.name, role: "student" } };
+  }
+  if (seg[0] === "classes" && seg[1]) {
+    const c = await one(env, "SELECT id, name, owner, code, assign FROM classes WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
+    const teacher = c.owner === u.id, me = teacher ? null : await one(env, "SELECT prog FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
+    if (!teacher && !me) fail(403, "not_member");
+    if (seg.length === 2 && m === "GET") {
+      const base = { id: c.id, name: c.name, assign: JSON.parse(c.assign), role: teacher ? "teacher" : "student" };
+      if (!teacher) return { class: base };
+      const st = await all(env, "SELECT m.uid, u.name, m.prog, m.at FROM cmembers m JOIN users u ON u.id = m.uid WHERE m.cid = ?1 ORDER BY u.name", c.id);
+      return { class: { ...base, code: c.code }, students: st.map((x) => ({ ...x, prog: JSON.parse(x.prog) })) };
+    }
+    if (seg.length === 2 && m === "PATCH") {
+      if (!teacher) fail(403, "role"); const b = await body();
+      if (str(b.name, 60)) await run(env, "UPDATE classes SET name = ?1 WHERE id = ?2", str(b.name, 60), c.id);
+      if (Array.isArray(b.assign)) await run(env, "UPDATE classes SET assign = ?1 WHERE id = ?2", JSON.stringify(b.assign.slice(0, 40).map((a) => ({ m: str(a?.m, 40), due: /^\d{4}-\d\d-\d\d$/.test(a?.due || "") ? a.due : "" })).filter((a) => a.m)), c.id);
+      if (b.newCode) await run(env, "UPDATE classes SET code = ?1 WHERE id = ?2", code(), c.id);
+      return { ok: true };
+    }
+    if (seg.length === 2 && m === "DELETE") { if (!teacher) fail(403, "role"); await run(env, "DELETE FROM cmembers WHERE cid = ?1", c.id); await run(env, "DELETE FROM classes WHERE id = ?1", c.id); return { ok: true }; }
+    if (seg[2] === "progress" && m === "PUT") {
+      if (teacher) return { ok: true }; const raw = await req.text(); if (raw.length > 20_000) fail(413, "too_big");
+      let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
+      await run(env, "UPDATE cmembers SET prog = ?1, at = ?2 WHERE cid = ?3 AND uid = ?4", JSON.stringify(b?.prog || {}), now(), c.id, u.id); return { ok: true };
+    }
+    if (seg[2] === "members" && seg[3] && m === "DELETE") {
+      if (!teacher && seg[3] !== u.id) fail(403, "role");
+      await run(env, "DELETE FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, seg[3]); return { ok: true };
+    }
+  }
   /* public chef page: /chef/<slug> on the API host. Off until the chef turns it on; shows only what they pick */
   if (p === "/me/page" && m === "GET") {
     const pg = await one(env, "SELECT slug, name, line, bio, cards, certs, pub, views, at FROM chefpages WHERE uid = ?1", u.id);
@@ -394,7 +446,9 @@ async function route(req, env, url) {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
     for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
-    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const c of await all(env, "SELECT id FROM classes WHERE owner = ?1", u.id)) await run(env, "DELETE FROM cmembers WHERE cid = ?1", c.id);
+    await run(env, "DELETE FROM classes WHERE owner = ?1", u.id);
+    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "cmembers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 
