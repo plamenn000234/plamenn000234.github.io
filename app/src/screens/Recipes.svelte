@@ -94,6 +94,7 @@
   {/if}
   {#if coll === mineFolder()}
     <div class="acts mine"><Button small icon="share" onclick={() => saveFile("Toquebook_My_Recipes_" + today() + ".json", mineBackup())}>{tx("Back up my recipes")}</Button>
+      <Button small icon="plus" href="#import">{tx("Import from Excel or CSV")}</Button>
       <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
     <p class="note">{tx("Your recipes live on this device. Back them up to a file to move them to a new phone.")}</p>
   {/if}

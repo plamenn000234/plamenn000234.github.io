@@ -69,6 +69,7 @@
     <Empty title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
   {:else}
     <div class="sub-h"><div><p class="eyebrow">{tx("My recipes")}</p><h1>{u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe"}</h1></div></div>
+    {#if !u && !fromName}<p class="note imp">{tx("Have your tech cards in Excel?")} <a href="#import">{tx("Import them all at once")}</a></p>{/if}
     {#if fromName}<p class="note from">{tx("A copy of")} <a href="#r-{fromId}">{fromName}</a>{tx(". Change grams, steps and serving as you work. The library recipe stays as it is.")}</p>{/if}
     <p class="note">{tx("Saved on this device only. Your recipe works with scaling, orders, prep lists, labels, allergens and food cost.")}</p>
 
@@ -131,4 +132,5 @@
   .end { margin: 18px 0 8px; align-items: center; }
   .delb { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--warn); font-size: 14px; font-weight: 500; }
   .delb.arm { background: var(--warn); color: #fff; }
+  .imp { margin: -4px 0 12px; }
 </style>

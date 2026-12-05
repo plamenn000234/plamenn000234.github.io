@@ -19,6 +19,7 @@
   "type": "module",
   "dependencies": {
     "@rive-app/webgl2": "2.51.0",
+    "fflate": "0.4.9",
     "jspdf": "2.5.1",
     "qrcode-generator": "^2.0.4"
   }
