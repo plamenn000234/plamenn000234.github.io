@@ -3,7 +3,7 @@ Rezeptkarten für Profiköche: jede Menge skalieren, Bestelllisten, Schulung.
 Toquebook ist für Küchenprofis gemacht: Küchenchefs, Sous-Chefs, Chefs de Partie, Patissiers, Bankett- und Catering-Teams und Kochschüler. Jedes Rezept ist eine Rezeptur in Gramm mit Chargenausbeute, Zubereitung mit Temperaturen und Zeiten, Lagerung, Allergenen und Nährwerten.
 
 JEDES REZEPT SKALIEREN
-• Über 6.900 Rezepturen in 100+ Sammlungen: Länderküchen, Bankett, Buffet, Canapés, Fine Dining, Patisserie, Bäckerei, Charcuterie, Bar
+• Über 7.700 Rezepturen in 100+ Sammlungen: Länderküchen, Bankett, Buffet, Canapés, Fine Dining, Patisserie, Bäckerei, Charcuterie, Bar
 • Portionen eingeben, jede Komponente rechnet in Gramm mit
 • Zutaten und Arbeitsschritte beim Arbeiten abhaken
 
@@ -27,8 +27,8 @@ DIE BRIGADE SCHULEN
 • Tests mit PDF-Zertifikaten und Rängen vom Commis bis zum Küchenchef
 • Ein Plan für den ersten Monat neuer Köche
 
-19 KÜCHENWERKZEUGE
-Wareneinsatz und Menüpreis, Menu Engineering, Ausbeute, Brutto und Netto, Laken, Garstufen, Sous-vide nach Dicke, Bäckerprozent, Geliermittel, Zucker und Schokolade, GN-Behälter, Ofen- und Einheitenrechner, Auftauen, Haltbarkeit, Mindestbestände
+14 KÜCHENWERKZEUGE
+Wareneinsatz und Menüpreis, Ausbeute und Putzverlust (Brutto und Netto), Salz und Laken, Garstufen, Sous-vide nach Dicke, Bäckerprozent, Grundverhältnisse, Gelier- und Bindemittel, Zucker und Schokolade, GN-Behälter umrechnen, Ofen- und Einheitenrechner, Auftauen, Haltbarkeit und Etiketten
 
 ZUR SAISON
 Feiertagspakete vor Weihnachten, Silvester, Ostern, Ramadan, Thanksgiving und mehr: Rezepturen, ein Menü und ein Produktionsplan.

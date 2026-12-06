@@ -1,21 +1,21 @@
-// Google Play phone screenshots v7 (1080 x 1920): the main thing first (a tech card in grams for 80 guests),
+// Google Play phone screenshots v8 (1080 x 1920): the main thing first (a tech card in grams for 80 guests),
 // no dated holiday cards, Learn with real progress. Run from the repo root with the repo served locally:
-//   python3 -m http.server 8765 &   node tools/store_shots.mjs   -> store/screenshots-v7/*.png
+//   python3 -m http.server 8765 &   node tools/store_shots.mjs   -> store/screenshots-v8/*.png
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { mkdirSync, readFileSync } from "node:fs";
 
 const BASE = process.env.BASE || "http://localhost:8765/v3/";
-const OUT = process.env.OUT || "store/screenshots-v7";
+const OUT = process.env.OUT || "store/screenshots-v8";
 const DISH = "d6c7599a"; // Bœuf Bourguignon
 // [file, route, line 1, line 2, prepare(page)]
 const SHOTS = [
-  ["01_recipe", "#r-" + DISH, "6,900+ tech cards", "in grams for 80 guests", async (p) => { await setPortions(p, 80); await p.evaluate(() => document.querySelector(".body")?.scrollIntoView({ block: "start" })); await p.evaluate(() => scrollBy(0, -150)); }],
+  ["01_recipe", "#r-" + DISH, "7,700+ tech cards", "in grams for 80 guests", async (p) => { await setPortions(p, 80); await p.evaluate(() => document.querySelector(".body")?.scrollIntoView({ block: "start" })); await p.evaluate(() => scrollBy(0, -150)); }],
   ["02_cook", "#cook-" + DISH + "?p=80", "Cook mode: the grams", "on every step", null],
   ["03_kitchen", "#kitchen", "Order list for", "your supplier", async (p) => { await p.evaluate(() => document.querySelector(".ticket")?.scrollIntoView({ block: "start" })); await p.evaluate(() => scrollBy(0, -70)); }],
   ["04_guest", "#guest?d=" + Buffer.from(JSON.stringify({ n: "Gala dinner", d: ["43fc74fc", "0c385889", DISH, "2cb1dc4a", "1b695f7f"] })).toString("base64url"), "14 allergens,", "a QR for your guests", null],
-  ["05_tools", "#tool-cost", "19 kitchen tools", "that work offline", null],
-  ["06_learn", "#learn", "Train your brigade,", "Commis to Head chef", null],
+  ["05_tools", "#tool-cost", "14 kitchen tools", "that work offline", null],
+  ["06_learn", "#learn", "118 short lessons", "for your brigade", null],
   ["07_today", "#today", "Your whole shift", "at a glance", null],
 ];
 const ORDER = { name: "Gala dinner", date: "2027-02-12", pax: 80, reserve: 10, sid: null,
