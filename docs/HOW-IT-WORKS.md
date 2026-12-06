@@ -47,7 +47,7 @@ Names only; the values are in the services themselves.
 | Worker variables | `GOOGLE_CLIENT_ID` | Web OAuth client ID (public, not a secret) |
 | Worker variables | `ADMIN_EMAILS` | who sees `/stats`, the admin screen and fix reports |
 | Worker binding | `DB` | D1 database `chefsheet` |
-| Worker binding | `DIGEST` (Send email) + variable `DIGEST_TO` | the Monday usage email to the owner |
+| Worker binding | `DIGEST` (Send email) + variable `DIGEST_TO` | the Monday usage email, the daily launch email (until `DAILY_UNTIL` in the worker) and the Sunday database backup email to the owner |
 | Worker (optional) | `CF_API_TOKEN`, `CF_ACCOUNT_ID` | site visits in the weekly email |
 | D1 table `kv` | `vapid` | the web-push key pair, created on the first request. Losing it only means browsers subscribe again |
 | GitHub secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | the "Deploy" workflow: token "Toquebook GitHub deploy" (Account: Cloudflare Pages Edit, Workers Scripts Edit). If it is lost, make a new one with the same rights in Cloudflare → My Profile → API Tokens |
@@ -61,6 +61,7 @@ Names only; the values are in the services themselves.
 |---|---|---|
 | Code, cards, lessons, store graphics | GitHub (this repo) + every Cloudflare Pages deployment keeps the built site and app | Clone the repo. Without GitHub: download a deployment from Cloudflare Pages, or the owner's monthly offline copy (see below) |
 | Accounts, cloud copies, kitchens (D1) | D1 Time Travel: any minute of the last 7 days on the Free plan (30 days on Workers Paid) | Cloudflare dashboard → D1 → `chefsheet` → Time Travel → restore, or `wrangler d1 time-travel restore chefsheet --timestamp=…` |
+| Accounts, cloud copies, kitchens (outside Cloudflare) | every Sunday 03:00 UTC the worker emails `toquebook-db-YYYY-MM-DD.json.gz` (all tables except sessions) to `DIGEST_TO` | `node tools/restore_db.mjs toquebook-db-….json.gz > restore.sql`, then `npx wrangler d1 execute chefsheet --remote --file restore.sql`. Everyone signs in again |
 | A user's own data | on their device; signed-in users also in the cloud copy; any user can save a backup file (Settings) | Settings → Restore |
 | Android listing, testers, reviews | Google Play Console | Play Console account recovery |
 | Android signing | Play App Signing (required for new apps) keeps the app signing key; the upload key is in GitHub secrets | Lost upload key: Play Console → App integrity → request an upload key reset |

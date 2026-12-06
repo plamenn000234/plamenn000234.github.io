@@ -1,5 +1,6 @@
 // API tests for server/worker.js on Node (no Cloudflare needed): node --no-warnings server/test.mjs
-import worker, { tick, digest, watch } from "./worker.js";
+import worker, { tick, digest, watch, daily, backup, backupData, DAILY_UNTIL } from "./worker.js";
+import { gunzipSync } from "node:zlib";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
 async function api(method, path, body, token) {
@@ -180,6 +181,29 @@ await test("weekly digest: Monday 06 UTC only, once a week, counts and errors in
   eq(await digest(M, mon.getTime()), true, "sent"); eq(await digest(M, mon.getTime() + 600e3), false, "once");
   const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString();
   eq(sent[0].t, "owner@example.com", "to"); ok(/Opens: [2-9]/.test(body) && /PDF 1/.test(body) && /Cook mode finished: 1/.test(body) && /TypeError/.test(body) && /2 of 3 weekly active/.test(body) && /Installed 2 > opened a tech card 2 > added to an order 0/.test(body), body);
+});
+await test("daily launch mail: 06 UTC, not Monday, once a day, stops after DAILY_UNTIL", async () => {
+  const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
+  const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
+  const tue = Date.parse("2026-12-08T06:05:00Z"), mon = Date.parse("2026-12-07T06:05:00Z");
+  eq(await daily(M, tue - 3600e3), false, "05 UTC: not yet"); eq(await daily(M, mon), false, "Monday = digest day");
+  eq(await daily(M, tue), true, "sent"); eq(await daily(M, tue + 600e3), false, "once a day");
+  eq(await daily(M, tue + 864e5), true, "next day"); eq(await daily(M, Date.parse(DAILY_UNTIL + "T06:05:00Z") + 864e5), false, "after the launch weeks");
+  const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString();
+  ok(/Toquebook day 2026-12-07/.test(sent[0].raw) && /Opens: \d+/.test(body) && /New cooks: installed/.test(body) && /ERRORS/.test(body), body);
+});
+await test("weekly backup: Sunday 03 UTC, once, gzipped JSON attachment without sessions", async () => {
+  const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
+  const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
+  const sun = Date.parse("2026-12-13T03:05:00Z");
+  eq(await backup(M, sun - 3600e3), false, "02 UTC: not yet"); eq(await backup(M, sun + 864e5), false, "Monday: no");
+  eq(await backup({ ...M, DIGEST: undefined }, sun), false, "no binding");
+  eq(await backup(M, sun), true, "sent"); eq(await backup(M, sun + 600e3), false, "once");
+  const raw = sent[0].raw, part = raw.split('filename="toquebook-db-2026-12-13.json.gz"')[1];
+  ok(part, "attachment named"); const b64 = part.split("\r\n\r\n")[1].split("\r\n--")[0].replace(/\r\n/g, "");
+  const data = JSON.parse(gunzipSync(Buffer.from(b64, "base64")).toString());
+  eq(data.app, "toquebook-db", "format"); ok(!("sessions" in data.tables), "no session tokens"); ok(Array.isArray(data.tables.users) && Array.isArray(data.tables.stats) && data.tables.stats.length > 0, Object.keys(data.tables));
+  eq(Object.keys((await backupData(M)).tables).length, Object.keys(data.tables).length, "same tables");
 });
 await test("uptime watch: mail after two failed rounds, once, and again when back", async () => {
   const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
