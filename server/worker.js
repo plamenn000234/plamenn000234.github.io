@@ -3,7 +3,8 @@
 // Variables (Settings > Variables and Secrets): GOOGLE_CLIENT_ID (text), ADMIN_EMAILS (text, comma separated),
 // ANTHROPIC_API_KEY (secret, only for photo import). Nothing secret lives in this file.
 // Triggers > Cron Triggers: "*/15 * * * *" for reminders (web push). The push key is made by the server itself.
-// Weekly digest (Monday 06:00 UTC): Send email binding DIGEST + DIGEST_TO (text); optional CF_API_TOKEN (secret) + CF_ACCOUNT_ID for site visits.
+// Weekly digest (Monday 06:00 UTC), daily mail until DAILY_UNTIL, weekly database backup (Sunday 03:00 UTC):
+// Send email binding DIGEST + DIGEST_TO (text); optional CF_API_TOKEN (secret) + CF_ACCOUNT_ID for site visits.
 //
 // Accounts are optional: the app works without them. Signing in with Google gives a cloud copy,
 // shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
@@ -206,6 +207,77 @@ export async function digest(env, t = now()) {
     "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", b64(text)].join("\r\n");
   const EmailMessage = env.EmailMessage || (await import("cloudflare:email")).EmailMessage;
   await env.DIGEST.send(new EmailMessage(from, env.DIGEST_TO, raw));
+  return true;
+}
+
+/* ---------- launch weeks: a short daily mail (08:00 Sofia), until DAILY_UNTIL ---------- */
+// The weekly digest still comes on Monday; on the other days this one says what happened in the last 24 hours.
+export const DAILY_UNTIL = "2026-12-31";
+async function mailOwner(env, t, subject, text, file) {
+  const from = env.DIGEST_FROM || "chef@toquebook.app", d = new Date(t), id = `<${subject.replace(/\W+/g, "-").slice(0, 30)}-${t}-${rid(6)}@toquebook.app>`;
+  const head = [`From: Toquebook <${from}>`, `To: ${env.DIGEST_TO}`, `Subject: ${subject}`, `Date: ${d.toUTCString()}`, `Message-ID: ${id}`, "MIME-Version: 1.0"];
+  let raw;
+  if (!file) raw = [...head, "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", b64(text)].join("\r\n");
+  else {
+    const B = "tq" + rid(16);
+    let bin = ""; for (let i = 0; i < file.bytes.length; i += 32768) bin += String.fromCharCode.apply(null, file.bytes.subarray(i, i + 32768));
+    raw = [...head, `Content-Type: multipart/mixed; boundary="${B}"`, "", `--${B}`, "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", b64(text),
+      `--${B}`, `Content-Type: ${file.type}; name="${file.name}"`, `Content-Disposition: attachment; filename="${file.name}"`, "Content-Transfer-Encoding: base64", "",
+      btoa(bin).replace(/.{76}/g, "$&\r\n"), `--${B}--`, ""].join("\r\n");
+  }
+  const EmailMessage = env.EmailMessage || (await import("cloudflare:email")).EmailMessage;
+  await env.DIGEST.send(new EmailMessage(from, env.DIGEST_TO, raw));
+}
+export async function dailyText(env, t = now()) {
+  const from = day(t - 864e5), to = day(t);
+  const ev = await all(env, "SELECT ev, SUM(n) AS n FROM stats WHERE day >= ?1 AND day < ?2 GROUP BY ev", from, to);
+  const n = (e) => sumOf(ev, (r) => r.ev === e);
+  const cnt = async (sql, ...a) => (await one(env, sql, ...a))?.n || 0;
+  const ms = Date.parse(from), me = Date.parse(to);
+  const errs = await all(env, "SELECT msg, v, SUM(n) AS n FROM errs WHERE day >= ?1 AND day < ?2 GROUP BY msg, v ORDER BY n DESC LIMIT 5", from, to);
+  return [
+    `Toquebook, ${from}`, "",
+    `Opens: ${n("open")}, weekly-active pings: ${n("wau")}, real work: ${n("wau:work")}`,
+    `New cooks: installed ${n("f:install")} > opened a tech card ${n("f:first_card")} > added to an order ${n("f:first_order")} > real work ${n("f:first_work")}`,
+    `Files saved: ${sumOf(ev, (r) => r.ev.startsWith("file:"))}, cook mode finished: ${n("cook:done")}`,
+    `New accounts: ${await cnt("SELECT COUNT(*) AS n FROM users WHERE created >= ?1 AND created < ?2", ms, me)}, new mistake reports: ${await cnt("SELECT COUNT(*) AS n FROM fixes WHERE at >= ?1 AND at < ?2", ms, me)}`, "",
+    "ERRORS", ...(errs.length ? errs.map((e) => `${e.n}x ${e.msg} (v${e.v})`) : ["none"]), "",
+    "Installs, crashes and reviews: https://play.google.com/console/u/1/developers",
+    `Daily until ${DAILY_UNTIL}, then only the Monday digest. Sent by the Toquebook API (server/worker.js).`,
+  ].join("\n");
+}
+export async function daily(env, t = now()) {
+  const d = new Date(t);
+  if (!env.DIGEST || !env.DIGEST_TO || d.getUTCHours() !== 6 || d.getUTCDay() === 1 || day(t) > DAILY_UNTIL) return false;
+  if ((await one(env, "SELECT v FROM kv WHERE k = 'daily'"))?.v === day(t)) return false;
+  await run(env, "INSERT INTO kv(k, v) VALUES ('daily', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1", day(t));
+  await mailOwner(env, t, `Toquebook day ${day(t - 864e5)}`, await dailyText(env, t));
+  return true;
+}
+
+/* ---------- weekly backup of the database to the owner's mailbox (Sunday 03:00 UTC) ---------- */
+// A copy outside Cloudflare: every table as JSON, gzipped, attached to one email. Session tokens are left out
+// (everyone simply signs in again after a restore). Restore: docs/HOW-IT-WORKS.md.
+const BACKUP_SKIP = new Set(["sessions"]);
+const BACKUP_MAX = 20_000_000; // bytes of gzip; mail limit is about 25 MB
+export async function backupData(env) {
+  const tables = (await all(env, "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")).map((r) => r.name)
+    .filter((n) => !BACKUP_SKIP.has(n) && !n.startsWith("sqlite_") && !n.startsWith("_cf_") && !n.startsWith("d1_"));
+  const out = { app: "toquebook-db", v: 1, at: new Date().toISOString(), tables: {} };
+  for (const name of tables) out.tables[name] = await all(env, `SELECT * FROM "${name}"`);
+  return out;
+}
+export async function backup(env, t = now()) {
+  const d = new Date(t);
+  if (!env.DIGEST || !env.DIGEST_TO || d.getUTCDay() !== 0 || d.getUTCHours() !== 3) return false;
+  if ((await one(env, "SELECT v FROM kv WHERE k = 'backup'"))?.v === day(t)) return false;
+  await run(env, "INSERT INTO kv(k, v) VALUES ('backup', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1", day(t));
+  const data = await backupData(env), json = JSON.stringify(data);
+  const gz = new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+  const rows = Object.entries(data.tables).map(([k, v]) => `${k}: ${v.length}`).join(", ");
+  if (gz.length > BACKUP_MAX) { await mailOwner(env, t, `Toquebook backup ${day(t)} TOO BIG`, `The database is ${Math.round(gz.length / 1e6)} MB gzipped, too big for one email. Time to move the backup to R2 or GitHub (see docs/HOW-IT-WORKS.md).\n\nRows: ${rows}`); return true; }
+  await mailOwner(env, t, `Toquebook backup ${day(t)}`, `Weekly copy of the Toquebook database (accounts, kitchens, shared cards, reports). Keep this email; the attachment is private data.\n\nRows: ${rows}\nSize: ${Math.round(gz.length / 1024)} KB gzipped\n\nRestore: docs/HOW-IT-WORKS.md in the repository.`,
+    { name: `toquebook-db-${day(t)}.json.gz`, type: "application/gzip", bytes: gz });
   return true;
 }
 
@@ -741,7 +813,7 @@ async function photoImport(req, env) {
 }
 
 export default {
-  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); ctx.waitUntil(digest(env).catch((e) => console.error("digest", e))); ctx.waitUntil(watch(env).catch((e) => console.error("watch", e))); },
+  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); ctx.waitUntil(digest(env).catch((e) => console.error("digest", e))); ctx.waitUntil(watch(env).catch((e) => console.error("watch", e))); ctx.waitUntil(daily(env).catch((e) => console.error("daily", e))); ctx.waitUntil(backup(env).catch((e) => console.error("backup", e))); },
   async fetch(req, env) {
     const h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
