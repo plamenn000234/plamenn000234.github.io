@@ -1,0 +1,128 @@
+@@ c46356b4
+- Steam on a cloth with knotted pandan 25 min until tender. => Steam on a cloth with knotted pandan over boiling water (100 °C) 25 min until tender.
+- Heat coconut milk, sugar and salt until dissolved; => Heat coconut milk, sugar and salt to ≈ 80 °C until dissolved;
+- Simmer the coconut milk with rice flour and salt 2 min to a pouring cream; cool. => Simmer the coconut milk with rice flour and salt at 90 °C 2 min to a pouring cream; cool below 10 °C within 90 min.
+@@ 620b6202
+- Spread on a kinako-dusted tray; chill only 20 min in iced water bath (not the fridge); => Spread on a kinako-dusted tray; chill only 20 min over an iced water bath to ≈ 15 °C (not the fridge);
+- Simmer kokuto and water 5 min to a light syrup; cool. => Simmer kokuto and water at a boil (≈ 103 °C) 5 min to a light syrup; cool.
+@@ 80790a19
+- Dry caramel to amber; deglaze with hot cream; => Dry caramel to amber (175–180 °C); deglaze with hot cream (80 °C);
+- Make 2:1 ganache; set overnight. => Make 2:1 ganache (cream boiled, poured onto chocolate, emulsified at 35–40 °C); set overnight at 16–18 °C.
+@@ 2787243b
+- Brush ganache lightly with cooled boiled water; => Brush ganache (firm, chilled tier at 0–4 °C, brought to 16–18 °C) lightly with cooled boiled water;
+@@ c490c6a3
+- Reverse-cream method with pistachio paste beaten into the butter; bake; chill; level. => Reverse-cream method with pistachio paste beaten into the butter; bake at 170 °C until a skewer comes out clean (core ≈ 96 °C); chill at 0–4 °C; level.
+- Pectin-set filling; blend smooth. => Pectin-set filling: boil to 104 °C (pectin set); cool; blend smooth.
+- Swiss meringue buttercream; => Swiss meringue buttercream (whites and sugar whisked over a bain-marie to 70 °C);
+@@ 80bcf1e7
+- bake 3 layers per tier. => bake 3 layers per tier at 170 °C until a skewer comes out clean (core ≈ 96 °C).
+- Chill overnight; level each layer to 3 cm. => Chill overnight at 0–4 °C; level each layer to 3 cm.
+- Boil sugar and water; cool; add cordial. => Boil sugar and water (100 °C); cool below 25 °C; add cordial.
+- Make Swiss meringue buttercream. => Make Swiss meringue buttercream (whites and sugar whisked over a bain-marie to 70 °C).
+@@ ad40ce67
+- Transport chilled and flat; => Transport chilled (0–5 °C) and flat;
+@@ 44d2c8ef
+- Steam 6 h (topping up water); => Steam over simmering water (≈ 95–100 °C) 6 h (topping up with boiling water);
+- To serve: steam 2 h; turn out; => To serve: steam 2 h to core ≥ 75 °C; turn out;
+@@ 180e803a
+- Use pasteurised egg whites. => Use pasteurised egg whites (kept at 0–4 °C).
+@@ 11e192f7
+- Steam on full steam 30–35 min, => Steam on full steam (100 °C) 30–35 min,
+@@ 3fdbcd47
+- Cook in salted simmering water 8 min after they float. => Cook in salted simmering water (90–95 °C) 8 min after they float.
+- Fry breadcrumbs in butter until golden-brown; => Fry breadcrumbs in butter at ≈ 150 °C until golden-brown;
+@@ b0b2d5bd
+- season well; cool. => season well; cool below 10 °C within 90 min.
+- Boil 3 min after they float; => Boil (100 °C) 3 min after they float;
+@@ 1abfe7dc
+- Rinse the sauerkraut; simmer 30 min; squeeze and chop. => Rinse the sauerkraut; simmer at 95 °C 30 min; squeeze and chop.
+- boil 3 min after floating; => boil (100 °C) 3 min after floating;
+@@ 2024f3a0
+- Poach whole peaches in vanilla syrup 5–8 min; => Poach whole peaches in vanilla syrup at 85–90 °C 5–8 min;
+- cool in syrup. => cool in syrup below 10 °C within 90 min.
+@@ 7523a066
+- Pasteurise; blend in paste; => Pasteurise at 85 °C for 15 s (or 72 °C 5 min); blend in paste;
+- Pasteurise with cocoa; => Pasteurise with cocoa at 85 °C for 15 s;
+- freeze 6 h; turn out; => freeze at −18 °C 6 h; turn out;
+@@ a428b069
+- Under a very hot grill spread 2 mm layers => Under a very hot grill (≈ 250 °C) spread 2 mm layers
+- coat with tempered chocolate. => coat with tempered dark chocolate (31–32 °C).
+@@ 8e416bdf
+- Store away from wheat flour on a top shelf => Store dry at ≤ 20 °C away from wheat flour on a top shelf
+@@ 8f2fd595
+- Caramelise 200 g sugar dry to amber. => Caramelise 200 g sugar dry to amber (≈ 175 °C).
+- brown under a hot grill 5 min; => brown under a hot grill (≈ 250 °C) 5 min;
+@@ b502ef33
+- invert over a steamer hole; steam 5 min until firm. => invert over a steamer hole; steam over boiling water (100 °C) 5 min until firm.
+@@ 98decc4b
+- Cook with milk on medium heat 50–60 min, => Cook with milk at a simmer (90–95 °C) 50–60 min,
+@@ 36819405
+- Bring milk to the boil; => Bring milk to the boil (≈ 95–100 °C);
+- cover; boil 12 min until they double; cool in the syrup. => cover; boil (≈ 102 °C) 12 min until they double; cool in the syrup below 10 °C within 90 min.
+- Reduce milk by 40% on medium heat, stirring; add sugar, saffron and cardamom; chill. => Reduce milk by 40% at a simmer (90 °C), stirring; add sugar, saffron and cardamom; chill below 10 °C within 90 min.
+@@ 4704f2ea
+- Cook vermicelli 3 min; refresh in ice water. => Cook vermicelli in boiling water (100 °C) 3 min; refresh in ice water.
+- Chill milk sweetened with sugar and half the rose syrup. => Chill milk sweetened with sugar and half the rose syrup to 0–4 °C.
+@@ f2670a37
+- Heat and grease the heart waffle iron. => Heat and grease the heart waffle iron (≈ 190 °C).
+@@ 1dc8f3ad
+- Steam over the stew 15 min; => Steam over the simmering stew (≈ 100 °C steam) 15 min;
+@@ 841c3d0c
+- steam separately 12–15 min until tender. => steam separately over boiling water (100 °C) 12–15 min until tender.
+- Simmer coconut milk, water, sugar, knotted pandan and salt 5 min (do not boil hard). => Simmer coconut milk, water, sugar, knotted pandan and salt at 85–90 °C 5 min (do not boil hard).
+@@ 01cf1882
+- Soak mung beans 2 h; steam 25 min; => Soak mung beans 2 h; steam over boiling water (100 °C) 25 min;
+@@ 75ba6824
+- Cook flour, starch, pandan extract, water and salt, stirring, until thick and glossy, 8 min. => Cook flour, starch, pandan extract, water and salt at 90–95 °C, stirring, until thick and glossy, 8 min.
+- into iced water; chill 30 min; drain. => into iced water (≤ 4 °C); chill 30 min; drain.
+@@ d6f8b8eb
+- lukewarm milk => milk warmed to 35 °C
+- prove 1 h until doubled. => prove 1 h at 26–28 °C until doubled.
+- Fry seam-down in oil 1 min; => Fry seam-down in oil at 160–170 °C 1 min;
+@@ 0aa86b07
+- cook with the water and salt. => cook with the water and salt, covered, at a simmer (≈ 98 °C) 15 min until the grains are fully soft.
+@@ 501f8e34
+- Toast sesame 3 min; => Toast sesame at 150 °C 3 min;
+- freeze 20 min. => freeze at −18 °C 20 min.
+- Boil dumplings 5–6 min until they float plus 1 min; => Boil dumplings (100 °C) 5–6 min until they float plus 1 min;
+@@ 77c6bc5f
+- Soak the glutinous rice 6 h; drain; steam 30 min. => Soak the glutinous rice 6 h; drain; steam over boiling water (100 °C) 30 min.
+@@ 9875271f
+- Toast flour in ghee over medium-low heat 25–30 min, => Toast flour in ghee over medium-low heat (≈ 130–140 °C) 25–30 min,
+@@ 3507fa15
+- Bloom the saffron in 30 g hot water 10 min. => Bloom the saffron in 30 g hot water (80 °C) 10 min.
+- toast 12 min, stirring, until golden and nutty. => toast at ≈ 140 °C 12 min, stirring, until golden and nutty.
+@@ 6a7b08c6
+- Satin a 50 g piece of warm sugar => Satin a 50 g piece of sugar warmed to 50–55 °C
+@@ 7c1ee8e1
+- Knead in remaining sugar and melted cocoa butter => Knead in remaining sugar and cocoa butter melted at 35–40 °C
+@@ d97e62f8
+- steam in moulds 35 min (moist, no crust). => steam in moulds over boiling water (100 °C) 35 min (core ≥ 90 °C; moist, no crust).
+- Cook custard thick; => Cook custard thick (≥ 82 °C, hold ≥ 63 °C);
+@@ 6358af5f
+- Boil the sugar and water 10 min; add the lemon. => Boil the sugar and water (≈ 104 °C) 10 min; add the lemon.
+- Simmer on low 15 min, basting, => Simmer on low (≈ 95 °C) 15 min, basting,
+@@ ab412817
+- Cook on a hot sac or flat-top with butter 2 min per side until crisp. => Cook on a sac or flat-top heated to ≈ 220 °C with butter 2 min per side until crisp.
+@@ 49fbc842
+- Bring milk, water and sugar to the boil; keep hot. => Bring milk, water and sugar to the boil (≈ 100 °C); keep hot (≥ 80 °C).
+- stir over medium-low heat 25–30 min => stir over medium-low heat (≈ 140 °C) 25–30 min
+@@ 8a6fd5b1
+- Heat the milk, water and sugar until the sugar dissolves; keep hot. => Heat the milk, water and sugar until the sugar dissolves; keep hot (≈ 85 °C).
+- Roast the semolina and pine nuts in the butter 20 min, => Roast the semolina and pine nuts in the butter at ≈ 140 °C 20 min,
+@@ 1b40a069
+- Whisk the flours, warm milk, 250 ml warm water, => Whisk the flours, milk and 250 ml water warmed to 35 °C,
+- Cook low 8 min until the holes open and the top sets. => Cook low (griddle ≈ 170 °C) 8 min until the holes open and the top sets.
+@@ 735d904d
+- Mix the cornmeal, salt and hot water => Mix the cornmeal, salt and hot water (≈ 80 °C)
+- Cook in a lightly oiled pan, covered, 6 min per side until crusty. => Cook in a lightly oiled pan at ≈ 180 °C, covered, 6 min per side until crusty.
+@@ 6b52a6bb
+- Cook on a dry hot GF-only griddle 1–1½ min per side => Cook on a dry GF-only griddle at ≈ 220 °C 1–1½ min per side
+@@ 87743fcc
+- Store airtight; label: => Store airtight, dry, at ≤ 20 °C; label:
+@@ e6bcb426
+- Cook on a hot tawa 1 min per side; => Cook on a tawa at ≈ 200 °C 1 min per side;
+@@ a149aa55
+- Cook on a hot tawa 30 s per side until spotted. => Cook on a tawa at ≈ 220 °C 30 s per side until spotted.
+@@ ba8d08f2
+- cook on a hot tawa with ghee 2 min per side => cook on a tawa at ≈ 200 °C with ghee 2 min per side

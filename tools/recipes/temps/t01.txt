@@ -1,0 +1,123 @@
+# K1 06.12.2026: cooking temperatures and HACCP points for cards whose method had no °C
+@@ 18bd2a1b
+- grill 1–2 min per side. => grill on a 220–250 °C griddle 1–2 min per side.
+- Poach eggs in barely simmering water with a little vinegar 3 min; drain on paper. => Poach eggs in water at 85–90 °C with a little vinegar 3 min (white set, yolk soft; fully set ≥ 70 °C for vulnerable guests on request); drain on paper.
+@@ db990c56
+- Bring salted water to a rolling boil; lower the eggs in a basket. => Bring salted water to a rolling boil (100 °C); lower the eggs (from 0–4 °C) in a basket.
+- Medium/hard: chill in iced water 5 min to stop cooking and ease peeling. => Medium/hard: chill in iced water 5 min to stop cooking and ease peeling; buffet eggs below 5 °C, on ice max 4 h.
+@@ 106fbcc1
+- in a dry non-stick pan over medium heat; cook 1 min => in a dry non-stick pan at 180–200 °C (medium heat); cook 1 min
+@@ 08592ddf
+- Fry in hot oil 5 min; add stock; simmer 10 min; season. => Fry in oil at 170–180 °C (pan heat) 5 min; add stock; simmer at 95 °C 10 min; season. Hold ≥ 63 °C max 2 h or cool below 10 °C within 90 min.
+- Fry one egg per portion. => Fry one egg per portion in a 160 °C pan until the white is fully set.
+@@ 66f8a5c7
+- blanch 2 min; roll in butter. => blanch in boiling salted water (100 °C) 2 min; roll in butter.
+- Fry the duck eggs in foaming butter over medium heat 3–4 min => Fry the duck eggs in foaming butter at 150–160 °C 3–4 min
+@@ 668d665f
+- Sweeten the yoghurt with the honey and vanilla seeds. => Sweeten the yoghurt (kept at 0–4 °C) with the honey and vanilla seeds.
+- Lid and label with date and allergens (gluten, milk, nuts). => Lid and label with date and allergens (gluten, milk, nuts); chill at 0–4 °C; display in a chilled cabinet at ≤ 5 °C.
+@@ fbc9812e
+- Caramelise under a hot salamander 3–4 min => Caramelise under a hot salamander (≈ 250 °C) 3–4 min
+@@ f70179e1
+- Fry salsa in oil with cumin 8 min; season. => Fry salsa in oil with cumin 8 min; simmer at 95 °C; season; hold ≥ 63 °C or cool below 10 °C within 90 min.
+- Fry 2 eggs per portion sunny side up. => Fry 2 eggs per portion sunny side up in a 160 °C pan until the white is set.
+@@ ffa05b1c
+- cover 8 min until tender. => cover 8 min until tender (potato core ≥ 90 °C, knife passes through).
+- steam covered 3 min on low heat => steam covered 3 min on low heat to ≥ 75 °C throughout
+@@ 8a4568d5
+- Simmer with the water, 1 kg almond milk, cinnamon, vanilla and salt 20 min, stirring. => Simmer at 90–95 °C with the water, 1 kg almond milk, cinnamon, vanilla and salt 20 min, stirring.
+- toast the walnuts. => toast the walnuts at 160 °C for 6–8 min.
+@@ d21008f0
+- Dry-roast semolina 6 min until fragrant, not coloured; set aside. => Dry-roast semolina at medium heat (pan ≈ 150 °C) 6 min until fragrant, not coloured; set aside.
+- cover on low heat 3 min. => cover on low heat 3 min (≥ 75 °C throughout).
+@@ 9bd74633
+- Cook 50 g ladles in a buttered pan on medium-low heat 2 min per side until risen and golden. => Cook 50 g ladles in a buttered pan at 160–170 °C 2 min per side until risen and golden (centre ≥ 72 °C, springs back).
+@@ f9c5c680
+- Cook 50 g ladles on a lightly oiled griddle over medium heat 2 min per side. => Cook 50 g ladles on a lightly oiled griddle at 170–180 °C 2 min per side, until the centre springs back.
+@@ 210d61e4
+- Poach the eggs in barely simmering water with the vinegar 3 min; drain. => Poach the eggs in water at 85–90 °C with the vinegar 3 min; drain.
+- Foam the butter; add the pul biber off the heat. => Foam the butter (≈ 130 °C); add the pul biber off the heat so it does not burn.
+@@ 941078d9
+- ferment 8 h. => ferment 8 h at 25–28 °C.
+- in a hot oiled hopper pan => in an oiled hopper pan heated to ≈ 200 °C
+@@ 44b90314
+- Poach haddock in milk 6 min; flake; keep the milk. => Poach haddock in milk at 80–85 °C for 6 min (core ≥ 63 °C); flake; keep the milk.
+- Cook a 3-egg open (flat) omelette, barely set. => Cook a 3-egg open (flat) omelette in a 160 °C pan, barely set.
+- glaze under a salamander until blistered. => glaze under a 250 °C salamander 1–2 min until blistered.
+@@ 2740165e
+- Heat 10 g butter in a 22 cm non-stick pan until foaming => Heat 10 g butter in a 22 cm non-stick pan until foaming (≈ 130 °C)
+@@ 5f7b51cf
+- bring a pan of water to a gentle simmer. => bring a pan of water to a gentle simmer (95 °C).
+@@ 36cf94cb
+- Fry in a dry pan 3 min per side until flaky and golden. => Fry in a dry pan at 180–190 °C 3 min per side until flaky and golden.
+@@ a2209dc8
+- Cook oats in milk 10 min; blend until completely smooth; pass. => Cook oats in milk at 90–95 °C for 10 min; blend until completely smooth; pass.
+@@ 8dcaba5d
+- simmer with bay 1 h 30 min until very soft. => simmer at 95 °C with bay 1 h 30 min until very soft.
+- blend hot with garlic, salt and oil => blend hot (≥ 70 °C) with garlic, salt and oil; cool below 10 °C within 90 min if not served the same session
+@@ 496f7fb3
+- render on low heat, stirring, 1 h 30 min. => render on low heat (fat 110–120 °C), stirring, 1 h 30 min.
+- raise the heat and fry 10–15 min, stirring, to deep gold. => raise the heat and fry at 150–160 °C 10–15 min, stirring, to deep gold.
+@@ 71d087c0
+- Add hot stock in stages 12 min; spread on trays; chill fast. => Add hot stock (90 °C) in stages 12 min; spread 2 cm on trays; cool below 10 °C within 90 min.
+- Finish risotto with stock 5 min => Finish risotto with stock 5 min to ≥ 75 °C
+@@ 5b16e370
+- simmer with veg and bay 3 h until meat falls off. => simmer at 90–95 °C with veg and bay 3 h until meat falls off.
+- press into lined terrine; chill 12 h. => press into lined terrine; cool below 10 °C within 90 min; set 12 h at 0–4 °C.
+@@ 125d8ef5
+- Spread 2 cm thick; chill 4 h; cut 3.5 cm squares. => Spread 2 cm thick; cool below 10 °C within 90 min; set 4 h at 0–4 °C; cut 3.5 cm squares.
+- Fry in oil 2 min per side until crisp. => Fry in oil at 180 °C 2 min per side until crisp.
+@@ 56921f93
+- keep back-up chilled. => keep back-up at 0–4 °C.
+@@ d053eb7d
+- Grapes in small bunches on ice; => Grapes in small bunches on ice (≤ 5 °C);
+@@ 76673741
+- Weigh the first portion of each cheese; then cut by eye to ±2 g. => Cut cheese at 10–14 °C (firm enough to cut cleanly); weigh the first portion of each cheese; then cut by eye to ±2 g.
+@@ 009d32b2
+- Griddle on medium with a press 4 min per side until golden and molten. => Griddle at 170 °C with a press 4 min per side until golden and molten (cheese ≥ 70 °C in the centre).
+@@ b2f364e5
+- Stir-fry pork in oil until opaque; => Stir-fry pork in oil until opaque and cooked through (≥ 75 °C);
+- steam 7 min. => steam over rapidly boiling water (100 °C) 7 min; filling core ≥ 75 °C.
+@@ 967718a3
+- cover and cook 8 min until dry; uncover, crisp bases. => cover and cook 8 min until dry (filling core ≥ 75 °C); uncover, crisp bases.
+@@ 16f9eeab
+- Poach eggs in barely simmering water with vinegar (1 L : 50 ml) 3 min; refresh; trim; reheat 30 s to order. => Poach eggs in water at 85–90 °C with vinegar (1 L : 50 ml) 3 min; refresh in iced water; trim; reheat in 60 °C water 30 s to order.
+- simmer 5 min. => simmer at 95 °C 5 min; hold ≥ 63 °C.
+@@ 230d31fb
+- simmer 45 min until rice is soft. => simmer at 95 °C 45 min until rice is soft.
+- Cool in the liquor; serve at room temperature with yoghurt and lemon. => Cool in the liquor below 10 °C within 90 min (shallow tray); serve at room temperature (max 2 h out) with yoghurt and lemon.
+@@ 5ff6d267
+- Fry in a hot pan with the oil 1–2 min per side => Fry in a pan with the oil at 180–190 °C 1–2 min per side
+@@ 5367254a
+- simmer 25–30 min until rice is soft. => simmer at 95 °C 25–30 min until rice is soft.
+- Cool in the pan; serve at room temperature with lemon. => Cool below 10 °C within 90 min; serve at room temperature (max 2 h out) with lemon.
+@@ 15b3c384
+- grill 8–10 min on medium-high, turning => grill 8–10 min at 220–240 °C, turning
+@@ cf920c6f
+- shallow-fry 3–4 min each side until crisp. => shallow-fry at 170–180 °C 3–4 min each side until crisp (core ≥ 75 °C).
+- Simmer all ingredients 15 min until syrupy. => Simmer all ingredients at 95 °C 15 min until syrupy.
+@@ db9bd060
+- cook 5 min to a spreadable mash. => cook 5 min to a spreadable mash (≥ 75 °C).
+- Toast in butter on a griddle 1 min per side. => Toast in butter on a 180 °C griddle 1 min per side.
+@@ 8b9ce4a8
+- Cook in a heavy pan over medium heat, stirring constantly, 10–12 min => Cook in a heavy pan over medium heat (mix at 90–95 °C), stirring constantly, 10–12 min
+@@ b7f6f4da
+- Boil potatoes, cauliflower, peas and carrots until very soft; drain; mash. => Boil potatoes, cauliflower, peas and carrots at 100 °C until very soft; drain; mash.
+- Finish with remaining butter, lemon and coriander. => Finish with remaining butter, lemon and coriander; hold ≥ 63 °C max 2 h or cool below 10 °C within 90 min.
+@@ af227ee0
+- grill or char-grill 1–2 min per side. => grill or char-grill at 220–250 °C 1–2 min per side.
+- Make no more than 1 h before service. => Make no more than 1 h before service; keep at 0–4 °C until 15 min before plating.
+@@ 0b8e25b5
+- Cover and braise on low heat for 25–30 min => Cover and braise at a bare simmer (90 °C) for 25–30 min
+@@ 26371109
+- Dip each rusk in cold water 5 s; => Dip each rusk in cold water (≤ 10 °C) 5 s;
+@@ 559db83f
+- Grill on a very hot griddle 1–2 min per side until striped and soft. => Grill on a griddle at 220–240 °C 1–2 min per side until striped and soft.
+@@ 5ea72039
+- Char aubergines whole over an open flame or under a salamander 15–20 min, turning, until collapsed. => Char aubergines whole over an open flame or under a 250 °C salamander 15–20 min, turning, until collapsed.
+- fold through the aubergine and vegetables. => fold through the aubergine and vegetables; chill at 0–4 °C until service.
+@@ 62b94f9a
+- Temper the burrata 30 min out of the fridge, one 125 g burrata per portion. => Temper the burrata 30 min out of the fridge (from 0–4 °C to ≈ 14 °C), one 125 g burrata per portion.
+@@ 9e6d1093
+- Season pulp with salt and oil; use same day (no garlic in pulp). => Season pulp with salt and oil; keep at 0–4 °C; use same day (no garlic in pulp).
+- Split bread, toast or grill until crisp outside. => Split bread, toast or grill at 220 °C until crisp outside.

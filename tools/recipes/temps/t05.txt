@@ -1,0 +1,122 @@
+@@ a5d4ec05
+- Dissolve yeast in warm milk; => Dissolve yeast in milk warmed to 35 °C;
+- prove 1 h. => prove 1 h at 26–28 °C.
+- Cook 15 g blinis on a buttered pan 1 min each side. => Cook 15 g blinis on a buttered pan at 170 °C 1 min each side.
+@@ fc2cd1ea
+- cook over high heat 6–8 min until they blister and burst. => cook over high heat (pan ≈ 220 °C) 6–8 min until they blister and burst.
+- Cook the spaghetti in unsalted boiling water 9 min => Cook the spaghetti in unsalted boiling water (100 °C) 9 min
+@@ 3713091e
+- lay thin salmon slices; => lay thin salmon slices (from 0–2 °C; previously frozen at −20 °C 24 h);
+@@ 1061ffd8
+- Blanch peas 1 min; refresh; => Blanch peas in boiling salted water (100 °C) 1 min; refresh in iced water;
+- Cook ravioli 3 min; => Cook ravioli in salted water at a gentle boil (98 °C) 3 min;
+@@ 84419349
+- cook with shallot, garlic, thyme in butter until completely dry; cool. => cook with shallot, garlic, thyme in butter until completely dry; cool below 10 °C within 90 min.
+- Cook tortelloni 3–4 min; => Cook tortelloni in salted water at a gentle boil (98 °C) 3–4 min;
+@@ 36631740
+- add hot stock in stages over 18 min, => add hot stock (90 °C) in stages over 18 min,
+- sauté in the butter over high heat 5 min. => sauté in the butter over high heat (≈ 200 °C pan) 5 min.
+@@ dfc4b821
+- Soak porcini in 300 ml warm water; => Soak porcini in 300 ml warm water (40 °C);
+- Par-cook to 25 min for service. => Par-cook to 25 min for service; spread thin and cool below 10 °C within 90 min; finish to ≥ 75 °C.
+@@ 5029cc7e
+- Purge in cold 3% brine 1 h; => Purge in cold 3% brine (≤ 8 °C) 1 h;
+- Cook on a very hot plancha 1–2 min until they open; => Cook on a plancha at 230–250 °C 1–2 min until they open;
+@@ 76952147
+- Present the fish to the guest; => Present the fish to the guest (fish ≥ 63 °C, plates warmed to ≈ 60 °C);
+@@ dd4daaac
+- Use large mussels, debearded; => Use large live mussels, held at 2–4 °C until service, debearded;
+@@ 3233bee5
+- blanch 1 min; refresh; => blanch in boiling water (100 °C) 1 min; refresh in iced water;
+- refrigerate 24 h => refrigerate at 0–4 °C 24 h
+- Brown butter with sage leaves until nutty; => Brown butter with sage leaves until nutty (≈ 150 °C);
+@@ 889985ac
+- Cook in boiling salted water (10 g/L) => Cook in boiling salted water (100 °C, 10 g/L)
+- Dry-sauté chanterelles on high heat; => Dry-sauté chanterelles on high heat (≈ 200 °C pan);
+@@ e5c297f2
+- rise 45 min. => rise 45 min at 26–28 °C.
+- Steam 15 min (or simmer covered in salted water 7 min each side). => Steam over boiling water (100 °C) 15 min (or simmer covered in salted water 7 min each side); core ≥ 90 °C, skewer clean.
+@@ 14c9472f
+- Steam with wine covered 4 min until open; => Steam with wine covered at full boil (100 °C) 4 min until open;
+- cover; cook on low heat 15 min => cover; cook on low heat (≈ 95 °C) 15 min
+@@ 79918cfc
+- Crackle mustard, urad dal, chillies and curry leaves in coconut oil; => Crackle mustard, urad dal, chillies and curry leaves in coconut oil at ≈ 170 °C;
+@@ 1b0c0f06
+- Add hot stock a ladle at a time, 16–17 min, stirring. => Add hot stock (90 °C) a ladle at a time, 16–17 min, stirring.
+- Last 3 min: squid, prawns, diced tomato; then shellfish. => Last 3 min: squid, prawns, diced tomato; then shellfish (seafood core ≥ 63 °C).
+@@ 09b60c1b
+- add hot stock gradually 16–17 min; => add hot stock (90 °C) gradually 16–17 min;
+@@ 9856585d
+- cook with hot stock 14 min. => cook with hot stock (90 °C) 14 min.
+@@ 118371e7
+- add fish stock; simmer 20 min; strain hard. => add fish stock; simmer at 90–95 °C 20 min; strain hard.
+- Add tails cut in 2; 2 min more (just opaque). => Add tails cut in 2; 2 min more (just opaque, core ≥ 63 °C).
+@@ 8a65536d
+- Soak dried porcini in 300 g warm water 20 min; => Soak dried porcini in 300 g warm water (40 °C) 20 min;
+- Stock ladle by ladle 16–17 min; => Hot stock (90 °C) ladle by ladle 16–17 min;
+@@ f0ec2929
+- Add hot stock in stages, stirring, 16–18 min => Add hot stock (90 °C) in stages, stirring, 16–18 min
+@@ 547969ed
+- keep stock simmering. => keep stock simmering (90 °C).
+@@ f9e3c2d8
+- Fry the paste in hot oil 2 min until fragrant. => Fry the paste in oil at ≈ 170 °C 2 min until fragrant.
+- toss over maximum heat 1 min until just wilted. => toss over maximum heat (wok ≈ 250 °C) 1 min until just wilted.
+@@ a07b9363
+- dry-toast 3 min in a pan. => dry-toast 3 min in a pan at ≈ 140 °C.
+- Simmer the garlic, soy, sugar, syrup and water until bubbling. => Simmer the garlic, soy, sugar, syrup and water until bubbling (≈ 105 °C).
+@@ fb8acdb6
+- cook covered on lowest heat 15 min; => cook covered on lowest heat (≈ 95 °C) 15 min;
+@@ 6ae58708
+- stir-fry 2 min over high heat (they stay crunchy). => stir-fry 2 min over high heat (wok ≈ 250 °C; they stay crunchy).
+@@ e912c418
+- keep chilled. => keep at 0–4 °C.
+@@ 33a8dcb9
+- When the milk solids turn golden-amber => When the butter reaches ≈ 150 °C and the milk solids turn golden-amber
+@@ e0d61ff7
+- add demi-glace; simmer 30 min, skimming. => add demi-glace; simmer at 90–95 °C 30 min, skimming.
+@@ 102eb481
+- Simmer plums with water 15 min until they burst; => Simmer plums with water at 95 °C 15 min until they burst;
+- Fill hot into sterile jars or chill quickly. => Fill hot (≥ 85 °C) into sterile jars, or chill below 10 °C within 90 min.
+@@ 435ada69
+- Loosen tahini with warm water 1 : 0.5 => Loosen tahini with warm water (40 °C) 1 : 0.5
+- chop coriander and spring onion; crush peanuts. => chop coriander and spring onion; crush peanuts; set all toppings over ice (≤ 5 °C).
+@@ a2cc5368
+- in a dry pan on low heat 2 min until fragrant; => in a dry pan on low heat (≈ 140 °C) 2 min until fragrant;
+@@ d2058bdb
+- Toast the pine nuts in a dry pan over low heat for 2–3 min until light golden; => Toast the pine nuts in a dry pan over low heat (≈ 140 °C) for 2–3 min until light golden;
+- Bring 4 L water to the boil with the salt (10 g per litre). => Bring 4 L water to the boil (100 °C) with the salt (10 g per litre).
+@@ c7bc10e4
+- Keep cold (prevents darkening). => Keep at 0–4 °C (prevents darkening).
+- Cook the penne in salted water al dente (8–10 min); => Cook the penne in boiling salted water (100 °C) al dente (8–10 min);
+@@ 4e1d34a5
+- Blanch walnuts 1 min => Blanch walnuts in boiling water (100 °C) 1 min
+- Loosen with pasta water when tossing (do not boil). => Loosen with pasta water when tossing (sauce ≤ 70 °C, do not boil).
+@@ 9695f83c
+- Toast the cumin, pepper, coriander, cardamom and cloves in a dry pan 2–3 min => Toast the cumin, pepper, coriander, cardamom and cloves in a dry pan at ≈ 140 °C 2–3 min
+@@ bfcfef48
+- Dissolve the salt in the warm water; => Dissolve the salt in the warm water (≈ 50 °C);
+- keep at room temperature 5–7 days => keep at 18–22 °C 5–7 days
+- then refrigerate. => then refrigerate at 0–4 °C.
+@@ abfd4644
+- Cure 4 weeks at room temperature, => Cure 4 weeks at 18–22 °C,
+@@ 39dd9e14
+- Dissolve the salt completely in the vinegar. => Dissolve the salt completely in the vinegar (both at room temperature, ≈ 20 °C, for a stable emulsion).
+@@ f46d1e9e
+- Fry the paste in the oil over a medium heat 20 min, => Fry the paste in the oil over a medium heat (≈ 140 °C) 20 min,
+- Season; cool. => Season; cool below 25 °C before jarring.
+@@ a58b5264
+- pour over warm milk beaten with eggs; => pour over milk warmed to 40 °C beaten with eggs;
+- simmer in salted water 15 min. => simmer in salted water at 90–95 °C 15 min (core ≥ 75 °C).
+- braise 40 min. => braise at 90 °C 40 min.
+@@ 559f0baf
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with meat core ≤ 4 °C (max 30 min out of chill); weigh AP on a calibrated scale;
+@@ f1f5f641
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with meat core ≤ 4 °C (max 30 min out of chill); weigh AP on a calibrated scale;
+@@ bc3968a9
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with meat core ≤ 4 °C (max 30 min out of chill); weigh AP on a calibrated scale;
+@@ 82bc1339
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with meat core ≤ 4 °C (max 30 min out of chill); weigh AP on a calibrated scale;
+@@ 1e2991d5
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with meat core ≤ 4 °C (max 30 min out of chill); weigh AP on a calibrated scale;
+@@ e1757c9a
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with meat core ≤ 4 °C (max 30 min out of chill); weigh AP on a calibrated scale;

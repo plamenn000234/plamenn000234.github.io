@@ -31,6 +31,8 @@ for a in R:
             if isinstance(i[1],(int,float)) and (not math.isfinite(i[1]) or i[1]<0): bad('bad qty',rid)
         for st in s[3]:
             if not str(st).strip(): bad('empty step',rid)
+    # 06.12.2026 standard: every method states at least one temperature (cooking, core, holding, cooling or storage)
+    if not any('°C' in str(st) for s in secs for st in s[3]): bad('no °C in method',rid)
     if not a[4] or a[4]<1: bad('batch<1',rid)
     if rid not in NOT_FOOD:
         if a[5] is not None and isinstance(a[5],(int,float)) and a[5]>3000: bad('portion>3kg',rid)
@@ -47,5 +49,5 @@ ids=[a[0] for a in R];
 if max(names.values())>1: bad('duplicate name',[k for k,v in names.items() if v>1][0])
 print('recipes',len(R),'dup ids',len(ids)-len(set(ids)))
 print(dict(prob)); print(ex)
-hard = {k: v for k, v in prob.items() if k in ('no file', 'no detail', 'no sections', 'no ingredients', 'no steps', 'empty ingredient name', 'bad qty', 'empty step', 'batch<1', 'markdown escape', 'TTK abbreviation', 'per 100 g impossible', 'broken link', 'duplicate name')}
+hard = {k: v for k, v in prob.items() if k in ('no file', 'no detail', 'no sections', 'no ingredients', 'no steps', 'empty ingredient name', 'bad qty', 'empty step', 'batch<1', 'markdown escape', 'TTK abbreviation', 'per 100 g impossible', 'broken link', 'duplicate name', 'no °C in method')}
 if hard or len(ids) != len(set(ids)): raise SystemExit('FAILED: ' + str(hard))

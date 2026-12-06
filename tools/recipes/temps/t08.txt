@@ -1,0 +1,92 @@
+@@ 43cb3d19
+- Cook on a hot tawa 30 s; => Cook on a hot tawa (200–220 °C surface) 30 s;
+@@ be87ed76
+- Heat an oiled non-stick tawa; => Heat an oiled non-stick tawa to ≈ 180 °C (a drop of water sizzles);
+@@ 915d02b6
+- Mix flour, salt and soda; rub in lard; add lukewarm water => Mix flour, salt and soda; rub in lard; add lukewarm water (35 °C)
+- Cook on a very hot dry griddle or plancha (testo) 1–2 min per side => Cook on a very hot dry griddle or plancha (testo, 230–250 °C) 1–2 min per side
+@@ 7c672363
+- Cook on an oiled plancha 4 min a side until spotted. => Cook on an oiled plancha at 190–200 °C 4 min a side until spotted and the cheese is melted (core ≥ 75 °C).
+- dress with vinegar, water, oregano, chilli and salt; rest 12 h. => dress with vinegar, water, oregano, chilli and salt; rest 12 h at 0–4 °C.
+@@ cf1eccaf
+- Cook on a low griddle 5–6 min each side until golden and cooked through. => Cook on a low griddle (150–160 °C surface) 5–6 min each side until golden and cooked through (core ≥ 95 °C).
+@@ 41795344
+- cook 25 min until thick. Cool. => cook 25 min until thick. Cool below 10 °C within 90 min.
+- Cook on a hot griddle 2–3 min each side until spotted golden. => Cook on a hot griddle (200 °C surface) 2–3 min each side until spotted golden (filling core ≥ 75 °C).
+@@ 228bf72c
+- Flatten to 15 cm; cook on a griddle 3 min per side until flaky. => Flatten to 15 cm; cook on a griddle at 180–190 °C 3 min per side until flaky.
+@@ 8f61a4a4
+- Cook on a hot griddle with ghee 2 min per side until crisp and flaky; => Cook on a hot griddle (200 °C surface) with ghee 2 min per side until crisp and flaky;
+- Simmer dal with turmeric 40 min; => Simmer dal with turmeric (95 °C) 40 min;
+@@ 32b21509
+- prove 1 h until doubled. => prove 1 h at 26–28 °C until doubled.
+- Steam 15 min over a rolling boil; => Steam 15 min over a rolling boil (100 °C steam);
+@@ 4281c9d6
+- Prove 1 h 30 min. => Prove 1 h 30 min at 24–26 °C.
+- Cook on a dry griddle or heavy pan at medium heat 8–10 min each side until hollow-sounding. => Cook on a dry griddle or heavy pan at medium heat (170–180 °C surface) 8–10 min each side until hollow-sounding (core ≥ 95 °C).
+@@ 084d2931
+- Release in warm water; => Release in warm water (30–35 °C);
+@@ 5a32df07
+- Stir with cubed ice 30–40 s until well chilled (about 25 % dilution). => Stir with cubed ice 30–40 s until well chilled (≈ −2 to 0 °C, about 25 % dilution).
+@@ 485cbdc8
+- shake with ice 8–10 s. => shake with ice 8–10 s (to ≈ −3 °C).
+@@ afa84ad4
+- Add the cachaça; fill with crushed ice; churn 10 s. => Add the cachaça; fill with crushed ice; churn 10 s until the glass frosts (≈ 0 °C).
+@@ de555530
+- Shake hard with cubed ice 10–12 s; => Shake hard with cubed ice 10–12 s (to ≈ −3 °C);
+@@ 98f4607c
+- Shake hard with cubed ice 10–12 s; => Shake hard with cubed ice 10–12 s (to ≈ −3 °C);
+@@ edec901d
+- Keep the martini glass in the freezer. => Keep the martini glass in the freezer (−18 °C).
+@@ 3a68d10a
+- Shake very hard with ice 15 s to build the crema foam; => Shake very hard with ice 15 s (to ≈ −2 °C) to build the crema foam;
+@@ 94cd9b41
+- Chill the flutes and champagne; => Chill the flutes and champagne (wine 4–6 °C);
+@@ ef2d18b4
+- Shake hard with cubed ice 10–12 s; => Shake hard with cubed ice 10–12 s (to ≈ −3 °C);
+@@ 255d2630
+- Keep the coupe in the freezer. => Keep the coupe in the freezer (−18 °C).
+@@ bd1a9d60
+- Shake hard with cubed ice 10–12 s; => Shake hard with cubed ice 10–12 s (to ≈ −3 °C);
+@@ b455ae3a
+- Stir with cubed ice 30–40 s until well chilled (about 25 % dilution). => Stir with cubed ice 30–40 s until well chilled (≈ −2 to 0 °C, about 25 % dilution).
+@@ 3d20fd83
+- Stir with cubed ice 30–40 s until well chilled (about 25 % dilution). => Stir with cubed ice 30–40 s until well chilled (≈ −2 to 0 °C, about 25 % dilution).
+@@ 55365671
+- Stir with a few cubes 40 s. => Stir with a few cubes 40 s (to ≈ 0 °C).
+@@ f3328339
+- Blend with 150 g crushed ice until smooth and thick, 15 s. => Blend with 150 g crushed ice until smooth and thick, 15 s (≈ 0 °C, no ice lumps).
+@@ 478cf589
+- stir with ice 30 s. => stir with ice 30 s (to ≈ 0 °C).
+@@ 39569bfa
+- Shake hard with cubed ice 10–12 s; => Shake hard with cubed ice 10–12 s (to ≈ −3 °C);
+@@ f1dd3909
+- shake briefly with ice 5–6 s. => shake briefly with ice 5–6 s (to ≈ 0 °C).
+@@ bd4f9bfc
+- Fill with crushed ice; top with soda; stir once. => Fill with crushed ice; top with soda (kept at 0–4 °C); stir once.
+@@ e2539371
+- Add 150 g coconut water and ice; => Add 150 g coconut water (kept at 0–4 °C) and ice;
+@@ f43d5eaf
+- fill with ice; top with 150 g soda. => fill with ice; top with 150 g soda (kept at 0–4 °C).
+@@ 32d1d453
+- Bloom with 20 g just-boiled water 30 s; => Bloom with 20 g just-boiled water (92–96 °C) 30 s;
+@@ 308e9624
+- simmer 500 g pomegranate juice with 500 g sugar to 600 g; => simmer 500 g pomegranate juice with 500 g sugar (≈ 103 °C) to 600 g;
+- add 5 g lemon juice; cool; bottle; => add 5 g lemon juice; cool below 10 °C within 90 min; bottle;
+@@ 7f3abcf2
+- top with 120 g soda; => top with 120 g soda (kept at 0–4 °C);
+@@ dce94894
+- Pour liquid into the glass first; => Pour liquid (chilled drinks at 0–4 °C) into the glass first;
+@@ caa8c3b2
+- Flush the group 3 s; => Flush the group 3 s (brew water 92–94 °C);
+@@ 887387a8
+- pour 150 g cold tonic. => pour 150 g cold tonic (0–4 °C).
+@@ 97b52956
+- Boil the water; steep the hibiscus => Boil the water (100 °C); steep the hibiscus
+- Dissolve the sugar; cool; label with date. => Dissolve the sugar; cool below 10 °C within 90 min; label with date.
+@@ 671f8588
+- Dissolve the sugar in the hot water; => Dissolve the sugar in the hot water (≈ 80 °C);
+@@ 5d628e4a
+- Top with 70 g tonic and 50 g soda; => Top with 70 g tonic and 50 g soda (both 0–4 °C);
+@@ 8a634e3a
+- strain; chill; label with date. => strain; chill to 0–4 °C; label with date.
