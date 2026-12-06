@@ -1,0 +1,325 @@
+#! Gap pack 06.12.2026 · plated sorbets & modern ice creams (16).
+
+=== Green Apple Sorbet · Granny Smith, Skin-On Juice · 27 °Brix
+at Gelato & Frozen Desserts / Sorbets · N 20 · pg 50 · portions
+tag Desserts / - / French
+## SORBET
+Granny Smith apples | 950
+Lemon juice | 30
+Ascorbic acid | 1
+Caster sugar | 160
+Dextrose | 60
+Water | 150
+Sorbet stabiliser | 4
+Yield | 1000
+part Granny Smith apples 0.63
+1. Make the syrup first: water at 85 °C with sugar, dextrose and stabiliser (mixed dry); boil 1 min; cool below 10 °C.
+2. Put lemon juice and ascorbic acid in the juicer jug; wash and core the apples (skin on gives the green colour); juice them straight onto the acid: about 600 g juice. Work fast, apple juice browns in minutes.
+3. Blend the juice with the cold syrup; check with a refractometer: target 27 °Brix (± 1).
+4. Churn at once to −7 °C; harden at −18 °C 2 h.
+5. To serve: 50 g quenelle per portion at −11 to −12 °C with apple tarte fine, celeriac, pork belly (savoury starter) or as a pre-dessert with yoghurt.
+st Sorbet −18 °C 1 week (colour fades after).
+
+=== Blood Orange Sorbet · Fresh Juice · 28 °Brix
+at Gelato & Frozen Desserts / Sorbets · N 20 · pg 50 · portions
+tag Desserts / - / Mediterranean
+## SORBET
+Blood orange juice | 650
+Caster sugar | 160
+Dextrose | 50
+Water | 130
+Sorbet stabiliser | 4
+Yield | 990
+1. Squeeze the oranges (about 1.6 kg fruit for 650 g juice); pass through a fine sieve.
+2. Syrup: water at 85 °C with sugar, dextrose and stabiliser; boil 1 min; cool below 10 °C.
+3. Blend juice and syrup; target 28 °Brix (± 1): add syrup if low, juice or water if high.
+4. Rest at 0–4 °C 1 h; churn to −7 °C; harden at −18 °C 2 h.
+5. To serve: 50 g per portion with dark chocolate, olive oil cake, Campari jelly or crème caramel.
+st Mix 0–4 °C 24 h; sorbet −18 °C 2 weeks.
+
+=== Greek Yoghurt Sorbet · Lemon Zest · Clean & Tangy
+at Gelato & Frozen Desserts / Sorbets · N 20 · pg 50 · portions
+tag Desserts / - / Mediterranean
+## SORBET
+Greek yoghurt | 500
+Water | 200
+Caster sugar | 170
+Dextrose | 60
+Glucose syrup powder DE38 | 40
+Lemon juice | 20
+Lemon zest | 3
+Sorbet stabiliser | 4
+Yield | 990
+1. Syrup: water at 85 °C with the sugars and stabiliser (mixed dry); boil 1 min; cool below 10 °C.
+2. Whisk the cold syrup into the yoghurt with lemon juice and zest (never add yoghurt to hot syrup: it splits and loses its tang).
+3. Target 30 °Brix; rest at 0–4 °C 2 h.
+4. Churn to −7 °C; harden at −18 °C 2 h.
+5. To serve: 50 g per portion with honey-roasted figs, berries, baklava, rhubarb or as a pre-dessert.
+st Mix 0–4 °C 48 h; sorbet −18 °C 2 weeks.
+
+=== Cucumber, Lime & Gin Sorbet · Savoury-Sweet Intermezzo
+at Gelato & Frozen Desserts / Sorbets · N 25 · pg 40 · portions
+tag Desserts / - / Central & Northern Europe
+## SORBET
+Cucumber | 650
+Lime juice | 40
+Water | 180
+Caster sugar | 170
+Dextrose | 60
+Gin | 30
+Sorbet stabiliser | 4
+Yield | 1010
+part Cucumber 0.85
+1. Syrup: water at 85 °C with sugar, dextrose and stabiliser; boil 1 min; cool below 10 °C.
+2. Trim the cucumber ends; blend skin-on with the lime 1 min; pass through a fine sieve (about 550 g juice).
+3. Blend juice, syrup and gin (alcohol softens the sorbet: never more than 3 % of the mix or it will not freeze).
+4. Target 25 °Brix; churn to −8 °C; harden at −18 °C 3 h.
+5. To serve: 40 g quenelle per portion in a chilled glass as an intermezzo, or with smoked salmon, crab or oysters.
+st Sorbet −18 °C 1 week.
+
+=== Crème Fraîche Sorbet · Lactic, Light · for Tarts & Fruit
+at Gelato & Frozen Desserts / Sorbets · N 20 · pg 50 · portions
+tag Desserts / - / French
+## SORBET
+Crème fraîche | 400
+Water | 330
+Caster sugar | 170
+Dextrose | 50
+Glucose syrup powder DE38 | 30
+Lemon juice | 15
+Sorbet stabiliser | 4
+Yield | 1000
+1. Syrup: water at 85 °C with the sugars and stabiliser; boil 1 min; cool below 10 °C.
+2. Whisk the cold syrup into the crème fraîche with lemon.
+3. Rest at 0–4 °C 2 h; churn to −7 °C; harden at −18 °C 2 h.
+4. Check the texture at −12 °C: it should be glossy and scoopable; if icy, increase glucose powder by 10 g next batch.
+5. To serve: 50 g per portion with tarte tatin, plum tart, strawberries or dark chocolate cake.
+st Mix 0–4 °C 48 h; sorbet −18 °C 2 weeks.
+
+=== Pink Grapefruit & Campari Sorbet · Bitter-Sweet · 27 °Brix
+at Gelato & Frozen Desserts / Sorbets · N 20 · pg 50 · portions
+tag Desserts / - / Mediterranean
+## SORBET
+Pink grapefruit juice | 600
+Campari | 40
+Caster sugar | 180
+Dextrose | 50
+Water | 130
+Sorbet stabiliser | 4
+Yield | 1000
+1. Squeeze and sieve the grapefruit (about 1.4 kg fruit).
+2. Syrup: water at 85 °C with sugar, dextrose and stabiliser; boil 1 min; cool below 10 °C.
+3. Blend juice, syrup and Campari; target 27 °Brix.
+4. Rest at 0–4 °C 1 h; churn to −8 °C (the alcohol slows setting); harden at −18 °C 3 h.
+5. To serve: 50 g per portion with citrus salad, olive oil cake, panna cotta or as a palate cleanser.
+st Mix 0–4 °C 24 h; sorbet −18 °C 2 weeks.
+
+=== Beetroot & Blackcurrant Sorbet · for Goat's Cheese & Game Starters
+at Gelato & Frozen Desserts / Sorbets · N 25 · pg 40 · portions
+tag Desserts / Vegetables / Central & Northern Europe
+## SORBET
+Cooked beetroot | 350
+Blackcurrants | 250
+Water | 200
+Caster sugar | 150
+Dextrose | 50
+Lemon juice | 20
+Sorbet stabiliser | 4
+Yield | 1000
+1. Simmer the blackcurrants with the water at 90 °C 5 min.
+2. Add the sugar, dextrose and stabiliser (mixed dry); boil 1 min.
+3. Blend with the diced cooked beetroot and lemon 2 min; pass through a fine sieve; cool below 5 °C within 90 min.
+4. Target 26 °Brix; churn to −7 °C; harden at −18 °C 2 h.
+5. To serve: 40 g quenelle per portion with goat's cheese, smoked duck, venison carpaccio or dark chocolate.
+st Mix 0–4 °C 72 h; sorbet −18 °C 2 weeks.
+
+=== Tomato & Basil Sorbet · Savoury · for Burrata & Gazpacho
+at Gelato & Frozen Desserts / Sorbets · N 25 · pg 40 · portions
+tag Starters & canapés / Vegetables / Mediterranean
+## SORBET
+Ripe tomatoes | 750
+Basil | 15
+Caster sugar | 90
+Dextrose | 60
+Salt | 5
+Sherry vinegar | 10
+Water | 80
+Sorbet stabiliser | 4
+Yield | 1000
+part Ripe tomatoes 0.9
+1. Core and quarter the tomatoes; blend with the basil, salt and vinegar 2 min; pass through a fine sieve.
+2. Syrup: water at 85 °C with sugar, dextrose and stabiliser; boil 1 min; cool below 10 °C.
+3. Blend with the tomato; taste: sweet-sour-salty, like a seasoned gazpacho; target 18–20 °Brix (savoury sorbets use less sugar, so dextrose keeps them soft).
+4. Churn to −7 °C; harden at −18 °C 2 h; temper 10 min before service.
+5. To serve: 40 g quenelle per portion on burrata with heritage tomatoes, in chilled gazpacho, or with crab salad.
+st Mix 0–4 °C 24 h; sorbet −18 °C 1 week.
+
+=== Olive Oil Ice Cream · Extra Virgin · PAC ≈ 250
+at Gelato & Frozen Desserts / Milk Gelato · N 20 · pg 55 · portions
+tag Desserts / - / Mediterranean
+## BASE
+Whole milk | 600
+Double cream | 120
+Skimmed milk powder | 40
+Caster sugar | 130
+Dextrose | 45
+Egg yolks | 60
+Ice-cream stabiliser | 4
+Extra virgin olive oil | 80
+Salt | 1
+Yield | 1080
+1. Balance (per kg): fat ≈ 15 %, total solids ≈ 41 %, PAC ≈ 250, POD ≈ 155. Use a fruity, not bitter, oil.
+2. Mix the dry ingredients; whisk into the milk and cream at 45 °C; add the yolks.
+3. Pasteurise at 85 °C for 15 s, stirring.
+4. Off the heat blend in the olive oil and salt in a thin stream for 1 min to emulsify.
+5. Cool below 4 °C within 1 h; mature at 0–4 °C 12 h; blend again 30 s; churn to −6 °C; harden at −18 °C 2 h.
+6. To serve: 55 g per portion with citrus, strawberries and balsamic, chocolate cake or rosemary shortbread; finish with flaky salt.
+st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
+
+=== Burnt Honey Ice Cream · Dark Caramelised Honey · PAC ≈ 265
+at Gelato & Frozen Desserts / Milk Gelato · N 20 · pg 55 · portions
+tag Desserts / - / Central & Northern Europe
+## BASE
+Honey | 90
+Whole milk | 580
+Double cream | 200
+Skimmed milk powder | 35
+Caster sugar | 80
+Egg yolks | 60
+Ice-cream stabiliser | 4
+Salt | 1
+Yield | 1040
+1. Balance (per kg): fat ≈ 10 %, total solids ≈ 36 %, PAC ≈ 265, POD ≈ 175 (honey softens the ice cream: no dextrose needed).
+2. Cook the honey in a deep pan at medium heat to a dark amber, 175 °C, 3–4 min; stop with 100 g of the milk (it spits).
+3. Add the rest of the milk and cream; whisk in the dry mix at 45 °C; add the yolks; pasteurise at 85 °C 15 s.
+4. Cool below 4 °C within 1 h; mature at 0–4 °C 12 h.
+5. Churn to −6 °C; harden at −18 °C 2 h.
+6. To serve: 55 g per portion with poached pear, figs, apple crumble or walnut tart.
+st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
+
+=== Miso Caramel Ice Cream · White Miso · PAC ≈ 250
+at Gelato & Frozen Desserts / Milk Gelato · N 20 · pg 55 · portions
+tag Desserts / - / East & Southeast Asia
+## BASE
+Caster sugar | 130
+Whole milk | 560
+Double cream | 200
+Skimmed milk powder | 35
+Dextrose | 40
+Egg yolks | 60
+Ice-cream stabiliser | 4
+White miso paste | 35
+Yield | 1060
+1. Balance (per kg): fat ≈ 10 %, total solids ≈ 38 %, PAC ≈ 250, POD ≈ 160.
+2. Dry-caramelise the sugar to 175 °C, deep amber; stop with the warm cream (it spits), then add the milk.
+3. Whisk in milk powder, dextrose and stabiliser at 45 °C; add the yolks; pasteurise at 85 °C 15 s.
+4. Blend in the miso 1 min (it is salty: no added salt); cool below 4 °C within 1 h; mature at 0–4 °C 12 h.
+5. Churn to −6 °C; harden at −18 °C 2 h.
+6. To serve: 55 g per portion with chocolate crémeux, roasted banana, apple tart or sesame tuile.
+st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
+
+=== Tonka Bean Ice Cream · Vanilla-Almond Notes · PAC ≈ 235
+at Gelato & Frozen Desserts / Milk Gelato · N 20 · pg 55 · portions
+tag Desserts / - / French
+## BASE
+Whole milk | 560
+Double cream | 200
+Tonka beans | 2
+Skimmed milk powder | 35
+Caster sugar | 130
+Dextrose | 30
+Egg yolks | 60
+Ice-cream stabiliser | 4
+Yield | 1020
+1. Balance (per kg): fat ≈ 10.4 %, total solids ≈ 37 %, PAC ≈ 235, POD ≈ 155.
+2. Grate the tonka finely into the milk and cream (max 2 g per kg: coumarin limit); bring to 80 °C; infuse 20 min; strain.
+3. Whisk in the dry mix at 45 °C; add the yolks; pasteurise at 85 °C 15 s.
+4. Cool below 4 °C within 1 h; mature at 0–4 °C 12 h.
+5. Churn to −6 °C; harden at −18 °C 2 h.
+6. To serve: 55 g per portion with chocolate fondant, cherries, rhubarb or poached quince.
+st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
+
+=== Bay Leaf Ice Cream · Fresh Bay · Savoury-Sweet · PAC ≈ 235
+at Gelato & Frozen Desserts / Milk Gelato · N 20 · pg 55 · portions
+tag Desserts / - / Mediterranean
+## BASE
+Whole milk | 560
+Double cream | 200
+Bay leaves | 8
+Skimmed milk powder | 35
+Caster sugar | 130
+Dextrose | 30
+Egg yolks | 60
+Ice-cream stabiliser | 4
+Yield | 1020
+1. Balance (per kg): fat ≈ 10.4 %, total solids ≈ 37 %, PAC ≈ 235, POD ≈ 155.
+2. Tear the fresh bay leaves; bring milk and cream to 85 °C with the leaves; cover and infuse 30 min; strain, pressing.
+3. Whisk in the dry mix at 45 °C; add the yolks; pasteurise at 85 °C 15 s.
+4. Cool below 4 °C within 1 h; mature at 0–4 °C 12 h.
+5. Churn to −6 °C; harden at −18 °C 2 h.
+6. To serve: 55 g per portion with baked plums, rice pudding, apple tart or chocolate.
+st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
+
+=== Sweetcorn Ice Cream · Charred Kernels & Cob Stock · PAC ≈ 230
+at Gelato & Frozen Desserts / Milk Gelato · N 22 · pg 55 · portions
+tag Desserts / Vegetables / North American
+## BASE
+Sweetcorn kernels | 200
+Whole milk | 480
+Double cream | 220
+Skimmed milk powder | 35
+Caster sugar | 130
+Dextrose | 40
+Egg yolks | 60
+Ice-cream stabiliser | 4
+Salt | 1
+Yield | 1150
+1. Balance (per kg): fat ≈ 9.6 %, total solids ≈ 37 %, PAC ≈ 230, POD ≈ 150.
+2. Char a third of the kernels in a dry pan at high heat 3 min for a toasty note.
+3. Simmer all the kernels in the milk and cream at 85 °C 10 min; blend 2 min; pass through a fine sieve, pressing hard.
+4. Whisk in the dry mix at 45 °C; add the yolks; pasteurise at 85 °C 15 s.
+5. Cool below 4 °C within 1 h; mature 12 h at 0–4 °C; churn to −6 °C; harden at −18 °C 2 h.
+6. To serve: 55 g per portion with caramel popcorn, blueberries, cornbread crumb or brown butter cake.
+st Mix 0–4 °C 48 h; ice cream −18 °C 2 weeks.
+
+=== Black Sesame Ice Cream · Toasted Paste · PAC ≈ 240
+at Gelato & Frozen Desserts / Milk Gelato · N 20 · pg 55 · portions
+tag Desserts / - / East & Southeast Asia
+## BASE
+Black sesame seeds | 70
+Whole milk | 600
+Double cream | 120
+Skimmed milk powder | 35
+Caster sugar | 130
+Dextrose | 40
+Egg yolks | 60
+Ice-cream stabiliser | 4
+Yield | 1060
+1. Balance (per kg): fat ≈ 11 %, total solids ≈ 40 %, PAC ≈ 240, POD ≈ 155.
+2. Toast the seeds at 160 °C for 6 min (they burn fast, taste one); grind warm to a paste with 30 g of the milk.
+3. Whisk the dry mix into the milk and cream at 45 °C; add the yolks; pasteurise at 85 °C 15 s.
+4. Blend in the sesame paste 1 min; cool below 4 °C within 1 h; mature 12 h at 0–4 °C.
+5. Churn to −6 °C; harden at −18 °C 2 h.
+6. To serve: 55 g per portion with matcha cake, yuzu curd, mochi or chocolate.
+st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
+
+=== Earl Grey Ice Cream · Bergamot Tea · PAC ≈ 235
+at Gelato & Frozen Desserts / Milk Gelato · N 20 · pg 55 · portions
+tag Desserts / - / Central & Northern Europe
+## BASE
+Whole milk | 600
+Double cream | 200
+Earl Grey tea leaves | 15
+Skimmed milk powder | 35
+Caster sugar | 130
+Dextrose | 30
+Egg yolks | 60
+Ice-cream stabiliser | 4
+Yield | 1020
+part Earl Grey tea leaves 0.05
+1. Balance (per kg): fat ≈ 10.4 %, total solids ≈ 37 %, PAC ≈ 235, POD ≈ 155.
+2. Bring milk and cream to 85 °C; add the tea; infuse 6 min only (longer turns it bitter); strain, pressing; make up to 760 g with milk.
+3. Whisk in the dry mix at 45 °C; add the yolks; pasteurise at 85 °C 15 s.
+4. Cool below 4 °C within 1 h; mature 12 h at 0–4 °C; churn to −6 °C; harden at −18 °C 2 h.
+5. To serve: 55 g per portion with lemon tart, scones, chocolate or blackberry desserts.
+st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
