@@ -54,7 +54,7 @@
   import { track, cloud } from "./core/cloud.svelte";
   import { toast } from "./core/ui.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
-  load().then(() => { ready = true; setTimeout(autoOffline, 20e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
+  load().then(() => { ready = true; setTimeout(autoOffline, 20e3); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
   const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "review", "game", "account", "onboard", "class", "chefpage"]);
