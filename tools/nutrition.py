@@ -7,6 +7,17 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 06.12.2026 plating components, sides, petits fours & pastry bases ----
+    (r"^petits pois|^frozen peas", 5.4, 0.4, 14, [], 2),
+    (r"^sea buckthorn juice", 0.9, 2.5, 6, [], 2),
+    (r"^chestnut mushrooms", 3.1, 0.3, 3.3, [], 2),
+    (r"^gellan gum", 0, 0, 85, [], 2),
+    (r"^nasturtium leaves", 2.6, 0.5, 3.7, [], 2),
+    (r"^dried dulse", 20, 1.5, 45, [], 2),
+    (r"^malt powder|^malted milk powder", 10, 2, 78, [1], 2),
+    (r"^tapioca maltodextrin", 0, 0, 95, [], 2),
+    (r"^freeze-dried (?:raspberr|strawberr)", 8, 3, 55, [], 2),
+    (r"^bonito flakes", 75, 3, 0, [4], 0),
     # ---- 04.12.2026 drinks pack ----
     (r"^dried hibiscus|^rosehips, dried", 0, 0, 0, [], 2),
     (r"^(?:rosemary|cinnamon) syrup", 0, 0, 65, [], 2),
