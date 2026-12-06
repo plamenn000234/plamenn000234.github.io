@@ -4,7 +4,7 @@ name: Deploy
 # Why here and not in Cloudflare: the free Pages plan allows 500 builds a month per account; GitHub Actions minutes
 # are free for this public repository. Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 #
-# Roll back: Actions -> Deploy -> Run workflow, "ref" = the last good commit (or tag), "what" = all.
+# Roll back: Actions -> Deploy -> Run workflow, "ref" = the last good commit as its FULL 40-character id (or a tag), "what" = all.
 # Try a version on a test address first: "target" = preview -> https://preview.toquebook-app.pages.dev and
 # https://preview.chefsheet.pages.dev (the API is never deployed as a preview).
 on:
