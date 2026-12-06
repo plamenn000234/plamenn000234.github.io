@@ -8,6 +8,19 @@ import re
 
 T = [
     # ---- 06.12.2026 trend cuisines, breads, amuse, high-protein, pasta ----
+    (r"^kombu dashi|^kelp stock|^vegan dashi", 0.3, 0, 0.5, [], 2),
+    (r"tsukudani", 6, 1, 30, [6], 2),
+    (r"^orange blossom water|^orange flower water|^rose ?water", 0, 0, 0, [], 2),
+    (r"rose petals", 0, 0, 0, [], 2),
+    (r"^kiwi", 1, 0.5, 15, [], 2),
+    (r"tenkasu|tempura (bits|crumbs)", 6, 30, 60, [1, 3], 1),
+    (r"mahi.?mahi", 23, 1, 0, [4], 0),
+    (r"^ashta", 4, 10, 15, [7], 1),
+    (r"akkawi", 20, 22, 2, [7], 1),
+    (r"^negi\b", 1.5, 0.2, 8, [], 2),
+    (r"shacha|sha cha", 8, 40, 15, [2, 4, 11], 0),
+    (r"^yuzu juice", 0.5, 0, 7, [], 2),
+    (r"marigold", 2, 0.5, 10, [], 2),
     (r"fermented bean curd|nam yu|\bfu ?ru\b", 12, 8, 6, [6], 2),
     (r"ground bean sauce|yellow bean sauce|chu hou", 9, 5, 20, [1, 6], 2),
     (r"char siu sauce", 3, 2, 45, [1, 6], 2),
