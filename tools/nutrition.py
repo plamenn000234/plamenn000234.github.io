@@ -8,6 +8,14 @@ import re
 
 T = [
     # ---- 06.12.2026 trend cuisines, breads, amuse, high-protein, pasta ----
+    # ---- 06.12.2026 gap pack (foams, frozen, classics) ----
+    (r"foie gras", 7, 44, 4, [], 0),
+    (r"^beurre blanc", 0.6, 50, 1.5, [7, 12], 1),
+    (r"glace de viande|meat glaze", 25, 1, 5, [9], 0),
+    (r"cr[eè]me anglaise", 4.5, 10, 20, [3, 7], 1),
+    (r"transglutaminase", 0, 0, 0, [], 2),
+    (r"\btonka beans?", 0, 0, 0, [], 2),
+    (r"^dashi\b(?!maki)", 0.5, 0, 0.5, [4], 0),
     (r"^(?:fresh |sweet |acid )*whey\b(?! protein)", 0.8, 0.3, 5, [7], 1),
     (r"gum arabic", 0, 0, 85, [], 2),
     (r"kumquat", 1.9, 0.9, 16, [], 2),
@@ -521,7 +529,7 @@ T = [
     (r"\bmirin\b", 0.3, 0, 43, [], 2),
     (r"\bsake\b(?! ?(?:fillet|salmon))", 0.5, 0, 5, [], 2),
     (r"\bmiso\b", 12, 6, 26, [6], 2),
-    (r"katsuobushi|bonito flakes", 75, 3, 0, [4], 2),
+    (r"katsuobushi|bonito flakes", 75, 3, 0, [4], 0),
     (r"\bdashi\b", 0.5, 0, 0.5, [4], 2),
     (r"kombu|wakame|\bnori\b|hijiki|(?<!cooked )seaweed(?! purée)|aonori", 6, 1, 40, [], 2),
     (r"konnyaku|shirataki", 0.1, 0, 3, [], 2),
