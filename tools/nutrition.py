@@ -18,6 +18,12 @@ T = [
     (r"^tapioca maltodextrin", 0, 0, 95, [], 2),
     (r"^freeze-dried (?:raspberr|strawberr)", 8, 3, 55, [], 2),
     (r"^bonito flakes", 75, 3, 0, [4], 0),
+    (r"^oyster sauce", 1.4, 0.3, 22, [1, 6, 14], 0),
+    (r"^romanesco", 2.8, 0.3, 4, [], 2),
+    (r"^mascarpone", 4.6, 44, 4, [7], 1),
+    (r"^brillat", 17, 35, 0.5, [7], 1),
+    (r"^fregola", 12.5, 1.5, 72, [1], 2),
+    (r"^(?:black|white|summer) truffle(?! oil)", 6, 0.5, 6, [], 2),
     # ---- 04.12.2026 drinks pack ----
     (r"^dried hibiscus|^rosehips, dried", 0, 0, 0, [], 2),
     (r"^(?:rosemary|cinnamon) syrup", 0, 0, 65, [], 2),
