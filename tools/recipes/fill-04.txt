@@ -1,0 +1,428 @@
+#! Small-subsection fill pack 06.12.2026 · part 4 (Desserts → Fermentation).
+
+=== Salted Caramel Ice Cream · Dry Caramel Base · PAC-Balanced
+at Desserts / Ice Cream & Sorbets · N 18 · pg 60 · scoops
+tag Desserts / - / French
+## BASE
+Caster sugar | 180
+Whole milk | 600
+Double cream | 250
+Egg yolks | 100
+Skimmed milk powder | 30
+Dextrose | 30
+Fleur de sel | 4
+Yield | 1100
+1. Cook 150 g sugar dry to a dark amber caramel at 185 °C; deglaze with the cream heated to 80 °C (careful: steam).
+2. Add milk and milk powder; bring to 50 °C; whisk yolks with the remaining sugar and dextrose; temper in.
+3. Cook to 82–84 °C (coats a spoon); add fleur de sel; blend 1 min with a stick blender.
+4. Cool to <10 °C within 90 min over iced water; mature 12 h at 0–4 °C.
+5. Churn to −6 °C; harden at −25 °C 4 h.
+6. Check: smooth, scoopable at −14 °C, salt noticeable but not dominant.
+7. To serve: 60 g scoop at −12 to −14 °C, with a caramel shard.
+st −18 °C 2 weeks (best texture), base 0–4 °C 72 h.
+
+=== Fresh Strawberry Ice Cream · Macerated Fruit · Light Custard Base
+at Desserts / Ice Cream & Sorbets · N 20 · pg 60 · scoops
+tag Desserts / - / Central & Northern Europe
+## BASE
+Strawberries | 500
+Caster sugar | 200
+Lemon juice | 15
+Whole milk | 400
+Double cream | 250
+Egg yolks | 60
+Skimmed milk powder | 25
+Yield | 1300
+1. Hull strawberries; macerate with 80 g sugar and lemon 2 h at 0–4 °C; blend to a purée; sieve half the seeds out.
+2. Heat milk, cream and milk powder to 50 °C; whisk yolks with the rest of the sugar; temper in.
+3. Cook to 82 °C; cool to <10 °C within 90 min.
+4. Mix purée into the cold custard (never add fruit to hot custard: dull colour).
+5. Mature 6 h at 0–4 °C; churn to −6 °C; harden at −25 °C 4 h.
+6. Check colour: bright pink; taste: fresh fruit first.
+7. To serve: 60 g scoop at −12 °C with a fresh strawberry half.
+st −18 °C 2 weeks; base with fruit 0–4 °C 48 h.
+
+=== Coconut Sorbet · Lime Zest · Vegan · 28 °Brix
+at Desserts / Ice Cream & Sorbets · N 18 · pg 60 · scoops
+tag Desserts / - / Latin America & Caribbean
+## SORBET
+Coconut milk | 700
+Coconut water | 200
+Caster sugar | 160
+Dextrose | 60
+Lime zest | 4
+Lime juice | 30
+Salt | 1
+Yield | 1100
+1. Warm coconut water with sugar, dextrose and salt to 60 °C until dissolved.
+2. Whisk into the coconut milk; add lime zest and juice; blend 1 min (emulsifies the coconut fat).
+3. Check 26–28 °Brix with a refractometer; adjust with water or syrup.
+4. Cool to <10 °C within 90 min; mature 4 h at 0–4 °C.
+5. Churn to −6 °C; harden at −25 °C 3 h.
+6. Taste: rich coconut, fresh lime finish, not icy.
+7. To serve: 60 g scoop at −12 °C, with toasted coconut flakes; vegan and dairy-free.
+st −18 °C 2 weeks.
+
+=== Siu Ngo · Cantonese Roast Goose · Five-Spice Cavity · Sour Plum Sauce
+at Dim Sum & Cantonese Roast / Cantonese Roast (Siu Mei) · N 12 · pg 150 · portions
+tag Mains / Poultry / East & Southeast Asia
+## GOOSE
+Goose, whole | 4500
+Five-spice powder | 10
+Fermented bean curd | 40
+Ground bean sauce | 60
+Caster sugar | 40
+Salt | 30
+Shaoxing wine | 30
+Maltose | 120
+White vinegar | 150
+Hot water | 1000
+Yield | 2200
+part Goose, whole 0.32
+1. Mix five-spice, bean curd, bean sauce, sugar, 20 g salt and wine; rub inside the cavity; seal with a skewer.
+2. Inflate the skin from the neck (or pull it loose by hand); scald the bird with boiling water 3 × to tighten the skin.
+3. Brush with maltose dissolved in vinegar and hot water; hang to dry at 0–4 °C in moving air 12 h (skin must be parchment-dry).
+4. Roast hanging (or on a rack over water) at 200 °C 20 min, then 180 °C 50–60 min, to core ≥ 75 °C in the thigh; pour off the cavity juices.
+5. Rest 15 min; collect juices for the sauce.
+## SAUCE
+Sour plum sauce | 250
+Yield | 250
+6. Warm plum sauce with 50 g roasting juices; strain.
+7. To serve: 150 g chopped goose on the bone over rice or rice noodles, 20 g plum sauce; hold at ≥ 63 °C max 2 h.
+st Roast goose cooled <10 °C within 90 min, 0–4 °C 48 h; re-crisp at 220 °C 6 min.
+
+=== Ngau Lam · Cantonese Master-Stock Beef Brisket & Tendon · Daikon
+at Dim Sum & Cantonese Roast / Cantonese Roast (Siu Mei) · N 10 · pg 300 · portions
+tag Mains / Beef & veal / East & Southeast Asia
+## BRISKET
+Beef brisket | 1500
+Beef tendon | 500
+Daikon | 800
+Ginger | 40
+Spring onions | 50
+Chu hou paste | 60
+Oyster sauce | 40
+Rock sugar | 40
+Shaoxing wine | 60
+Dried tangerine peel | 5
+Star anise | 4
+Light soy sauce | 50
+Water | 2000
+Yield | 3000
+1. Blanch brisket and tendon from cold water to the boil 5 min; rinse; cut brisket in 4 cm pieces.
+2. Fry ginger and spring onion in a clay pot 1 min; add chu hou paste 1 min; add meat and wine.
+3. Add water, soy, oyster sauce, rock sugar, tangerine peel and star anise; simmer at 95 °C 2½ h until the tendon is translucent and soft (core ≥ 90 °C).
+4. Add daikon in 3 cm chunks for the last 40 min.
+5. Reduce the liquid to a glossy sauce; season.
+6. Hold at ≥ 63 °C in the master liquor; skim fat.
+7. To serve: 300 g brisket, tendon and daikon with sauce over rice, noodles or in soup.
+st 0–4 °C 72 h (cool <10 °C within 90 min); −18 °C 2 months.
+
+=== Mut Jup Siu Pai · Honey-Glazed Cantonese Roast Pork Ribs
+at Dim Sum & Cantonese Roast / Cantonese Roast (Siu Mei) · N 10 · pg 180 · portions
+tag Mains / Pork / East & Southeast Asia
+## RIBS
+Pork spare ribs | 2400
+Hoisin sauce | 100
+Char siu sauce | 100
+Light soy sauce | 40
+Shaoxing wine | 30
+Garlic | 20
+Five-spice powder | 4
+Honey | 80
+Maltose | 60
+Yield | 1800
+part Pork spare ribs 0.65
+1. Cut racks into 2-bone pieces; remove membrane.
+2. Marinate with hoisin, char siu sauce, soy, wine, garlic and five-spice 12 h at 0–4 °C.
+3. Roast on racks at 160 °C 50 min covered; uncover; 200 °C 15 min (core ≥ 75 °C, meat pulls from the bone).
+4. Melt honey and maltose with 30 g hot water.
+5. Glaze ribs twice, 5 min each at 220 °C, until lacquered and slightly charred at the edges.
+6. Rest 5 min; chop between bones.
+7. To serve: 180 g ribs, brushed once more with glaze, on rice or as part of a roast platter.
+st Roasted ribs 0–4 °C 72 h; re-glaze and reheat at 220 °C to ≥ 75 °C.
+
+=== Lo Bak Sou · Flaky Shredded Daikon Puffs · Dried Shrimp & Ham
+at Dim Sum & Cantonese Roast / Fried & Baked Dim Sum · N 20 · pg 60 · pieces
+tag Starters & canapés / Vegetables / East & Southeast Asia
+## FILLING
+Daikon | 1000
+Dried shrimp | 30
+Cured ham | 50
+Spring onions | 30
+Salt | 6
+White pepper | 1
+Sesame oil | 10
+Yield | 550
+1. Shred daikon; salt 20 min; squeeze dry (≈ 450 g).
+2. Soak and chop dried shrimp; dice ham; fry both 1 min; add daikon 3 min; season; cool to <10 °C.
+## PASTRY
+Plain flour | 400
+Lard | 130
+Water | 120
+Caster sugar | 10
+Eggs | 50
+Sesame seeds | 20
+Yield | 700
+3. Water dough: 250 g flour, 50 g lard, sugar, water; oil dough: 150 g flour, 80 g lard; rest 20 min.
+4. Wrap oil dough in water dough; roll and fold twice (two letter folds); roll 3 mm; cut 20 rounds.
+5. Fill each with 25 g daikon; seal into ovals; egg-wash; sesame.
+6. Bake at 190 °C 22–25 min until flaky and golden; core ≥ 75 °C.
+7. To serve: 2 puffs per order warm; contains crustaceans, pork (lard).
+st Raw −18 °C 1 month (bake from frozen +5 min).
+
+=== Jaa Wan Tan · Crispy Fried Prawn Wontons · Sweet & Sour Dip
+at Dim Sum & Cantonese Roast / Fried & Baked Dim Sum · N 10 · pg 120 · portions
+tag Starters & canapés / Seafood / East & Southeast Asia
+## WONTONS
+Prawns | 500
+Pork mince | 150
+Water chestnuts | 60
+Spring onions | 20
+Light soy sauce | 15
+Sesame oil | 8
+Cornstarch | 10
+Wonton wrappers | 300
+Sunflower oil | 1500
+Yield | 1100
+fry Sunflower oil
+1. Chop prawns coarsely; mix with pork, chopped water chestnut, spring onion, soy, sesame oil and cornstarch; slap until sticky; chill.
+2. Place 12 g filling on each wrapper; fold into a triangle then bring corners together; 6 per portion.
+3. Fry at 175 °C 3 min until golden and crisp; core ≥ 75 °C.
+## DIP
+Sweet chilli sauce | 100
+Rice vinegar | 40
+Tomato ketchup | 40
+Caster sugar | 20
+Yield | 200
+4. Simmer dip ingredients 2 min; cool.
+5. Drain wontons on a rack 30 s (not paper: they steam soft).
+6. Check filling cooked through on the first wonton of each batch.
+7. To serve: 6 wontons with 20 g dip, immediately.
+st Raw wontons −18 °C 1 month; fry from frozen +1 min.
+
+=== Chun Gyun · Cantonese Spring Rolls · Pork, Shiitake & Bean Sprouts
+at Dim Sum & Cantonese Roast / Fried & Baked Dim Sum · N 10 · pg 120 · portions
+tag Starters & canapés / Pork / East & Southeast Asia
+## ROLLS
+Pork shoulder | 300
+Dried shiitake | 20
+Bean sprouts | 200
+Carrot | 100
+Chinese chives | 50
+Oyster sauce | 30
+Light soy sauce | 15
+Cornstarch | 10
+Spring roll wrappers | 300
+Sunflower oil | 1500
+Yield | 1100
+fry Sunflower oil
+1. Soak shiitake; slice; julienne pork and marinate with soy and 5 g cornstarch 15 min.
+2. Stir-fry pork at high heat 2 min (core ≥ 75 °C); add shiitake, carrot 1 min, sprouts and chives 30 s; season with oyster sauce; drain and cool to <10 °C (wet filling bursts).
+3. Roll 40 g filling tightly in each wrapper, sealing with cornstarch paste; 20 rolls.
+4. Fry at 170 °C 4–5 min until golden and blistered.
+5. Drain on a rack.
+6. Cut on the bias.
+7. To serve: 2 rolls (≈ 120 g) with Worcestershire-style dip or sweet chilli.
+st Raw rolls −18 °C 1 month; filling 0–4 °C 24 h.
+
+=== Hung Dau Sa · Red Bean Soup · Tangerine Peel & Lotus Seeds
+at Dim Sum & Cantonese Roast / Sauces, Stocks & Sweet Dim Sum · N 10 · pg 250 · bowls
+tag Desserts / Legumes / East & Southeast Asia
+## SOUP
+Adzuki beans, dried | 300
+Dried lotus seeds | 60
+Dried tangerine peel | 5
+Rock sugar | 160
+Water | 2500
+Yield | 2500
+1. Soak beans 6 h; soak lotus seeds 2 h (remove green germs: bitter).
+2. Soak tangerine peel 20 min; scrape off pith.
+3. Simmer beans, lotus seeds and peel in the water at 95 °C 1½–2 h until the beans burst and start to melt.
+4. Add rock sugar; simmer 15 min; blend a quarter of the soup for body (sha = sandy texture).
+5. Taste: sweet, fragrant with citrus peel; adjust with water.
+6. Hold at ≥ 63 °C or cool to <10 °C within 90 min for chilled service.
+7. To serve: 250 g warm in a small bowl after dim sum; summer version chilled with coconut milk.
+st 0–4 °C 72 h.
+
+=== Jee Ma Wu · Black Sesame Paste Soup · Toasted Rice
+at Dim Sum & Cantonese Roast / Sauces, Stocks & Sweet Dim Sum · N 10 · pg 200 · bowls
+tag Desserts / - / East & Southeast Asia
+## SOUP
+Black sesame seeds | 250
+Jasmine rice | 80
+Rock sugar | 140
+Water | 1800
+Salt | 1
+Yield | 2000
+1. Toast sesame in a dry pan at medium heat 4 min until it pops and smells nutty (do not burn: bitter).
+2. Toast rice to pale golden 5 min.
+3. Soak rice 1 h; blend sesame and rice with 1 L water until very smooth; sieve.
+4. Simmer the rest of the water with sugar; whisk in the sesame liquid; cook at 90 °C, stirring, 10 min until thickened like custard.
+5. Add a pinch of salt; adjust thickness with water.
+6. Hold at ≥ 63 °C; whisk before serving.
+7. To serve: 200 g hot in a small bowl; contains sesame.
+st 0–4 °C 48 h; reheat to ≥ 75 °C whisking.
+
+=== Yeh Jap Go · Chilled Coconut Milk Jelly Squares · Osmanthus Option
+at Dim Sum & Cantonese Roast / Sauces, Stocks & Sweet Dim Sum · N 20 · pg 60 · squares
+tag Desserts / - / East & Southeast Asia
+## JELLY
+Coconut milk | 600
+Whole milk | 300
+Water | 200
+Caster sugar | 120
+Powdered gelatine | 25
+Yield | 1200
+1. Bloom gelatine in 100 g cold water 5 min.
+2. Heat the rest of the water with sugar to 70 °C; dissolve gelatine (do not boil).
+3. Whisk in coconut milk and milk; strain.
+4. Pour into a 20 × 20 cm tin; chill over ice to set evenly; 0–4 °C 4 h.
+5. Cut into 4 cm squares with a hot wet knife.
+6. For osmanthus layer: set a clear 3 mm layer of osmanthus jelly on top.
+7. To serve: 2–3 squares (60 g) chilled; contains gelatine (not vegetarian).
+st 0–4 °C 3 days covered.
+
+=== Siu Mei Plum Sauce · Cantonese Roast-Meat Dip · Sour Plum & Ginger
+at Dim Sum & Cantonese Roast / Sauces, Stocks & Sweet Dim Sum · N 50 · pg 20 · portions
+tag Sauces & dressings / - / East & Southeast Asia
+## SAUCE
+Plums | 800
+Pickled plums | 80
+Caster sugar | 220
+Rice vinegar | 120
+Ginger | 30
+Garlic | 10
+Light soy sauce | 20
+Yield | 1000
+part Plums 0.9
+1. Stone plums; chop; stone and mash pickled plums.
+2. Simmer all ingredients 25 min at 95 °C until the fruit collapses.
+3. Blend smooth; pass through a sieve.
+4. Reduce to a coating consistency (≈ 1 kg); taste: sweet-sour, fruity.
+5. Pot hot (85 °C) into sterilised jars.
+6. Cool; label.
+7. To serve: 20 g with roast goose, duck or pork.
+st Sealed ambient 3 months; opened 0–4 °C 1 month.
+
+=== Steamed Dim Sum Basket Trio · Har Gow, Siu Mai & Fun Guo · Service Spec for 10
+at Dim Sum & Cantonese Roast / Steamed Dim Sum · N 10 · pg 160 · baskets
+tag Starters & canapés / Seafood / East & Southeast Asia
+## BASKETS
+Har gow | 600
+Siu mai | 600
+Chiu chow fun guo | 400
+Napa cabbage leaves | 100
+Yield | 1600
+1. Line bamboo steamers with cabbage leaves or perforated paper (prevents sticking).
+2. Steam from frozen or chilled over rolling boiling water (100 °C): har gow 6 min, siu mai 8 min, fun guo 7 min; core ≥ 75 °C.
+3. Never stack more than 3 baskets; rotate top to bottom halfway.
+4. Check: wrappers translucent and not torn.
+5. Serve straight from the steamer in the basket.
+6. Dipping sauces on the side: red vinegar-ginger, chilli oil, soy.
+7. To serve: 1 basket per guest: 3 har gow, 3 siu mai, 2 fun guo (≈ 160 g).
+st Frozen dumplings −18 °C 1 month; cooked not held more than 20 min.
+
+=== Cucumber, Lime & Mint Agua Fresca · Alcohol-Free · Light Agave
+at Drinks / Fresh Juices & Lemonades · N 10 · pg 300 · glasses
+tag Drinks / - / Latin America & Caribbean
+## AGUA FRESCA
+Cucumber | 1200
+Lime juice | 150
+Mint | 30
+Agave syrup | 150
+Water | 1500
+Salt | 1
+Yield | 3000
+1. Wash cucumber; chop with skin.
+2. Blend cucumber, mint, half the water and salt until smooth.
+3. Strain through a fine sieve, pressing lightly.
+4. Add lime, agave and the rest of the water; taste and balance.
+5. Chill to 0–4 °C; stir before pouring (it separates).
+6. Discard after 24 h (colour and freshness drop).
+7. To serve: 300 ml over ice with a cucumber ribbon and lime wheel.
+st 0–4 °C 24 h.
+
+=== Mexican Hot Chocolate · Cinnamon, Chilli & Piloncillo · Stone-Ground Style
+at Drinks / Hot Chocolate & Cocoa · N 10 · pg 250 · mugs
+tag Drinks / - / Latin America & Caribbean
+## CHOCOLATE
+Whole milk | 2000
+Dark chocolate 70 % | 250
+Panela | 100
+Cinnamon sticks | 3
+Dried chillies | 2
+Vanilla extract | 5
+Salt | 1
+Yield | 2400
+1. Warm milk with cinnamon and split chillies to 80 °C; infuse 15 min off the heat; strain.
+2. Add chopped chocolate, panela, vanilla and salt; whisk until dissolved.
+3. Froth with a molinillo or stick blender until foamy.
+4. Hold at 70–75 °C; whisk before each pour.
+5. Taste: warm spice, gentle heat after swallowing.
+6. Vegan version with oat drink.
+7. To serve: 250 ml in a warm mug with a cinnamon stick; with churros optional.
+st 0–4 °C 48 h; reheat to 75 °C. Discard after 4 h hot hold.
+
+=== Wassail · Hot Spiced Ale & Apple Punch · Roasted Apples
+at Drinks / Mulled & Hot Punches · N 10 · pg 200 · cups
+tag Drinks / - / Central & Northern Europe
+## WASSAIL
+Ale | 1000
+Apple juice | 800
+Apples | 400
+Soft brown sugar | 100
+Fresh ginger | 15
+Cinnamon sticks | 2
+Cloves | 2
+Nutmeg | 1
+Orange | 200
+Yield | 2300
+1. Roast small apples at 180 °C 25 min until soft.
+2. Warm apple juice with sugar, sliced ginger, spices and orange slices to 75 °C; infuse 20 min.
+3. Add ale; heat to 70 °C (never boil).
+4. Float roasted apples in the bowl.
+5. Hold at 65–70 °C max 3 h.
+6. Alcohol-free version: replace ale with extra apple juice and 100 g strong tea.
+7. To serve: 200 ml ladled into cups with a piece of roasted apple; contains gluten (ale).
+st Spiced base 0–4 °C 48 h; discard punch after 3 h hot.
+
+=== Salted Lassi · Roasted Cumin, Mint & Black Salt
+at Drinks / Smoothies, Shakes & Lassi · N 10 · pg 300 · glasses
+tag Drinks / - / Indian
+## LASSI
+Natural yoghurt | 1800
+Water | 900
+Ice | 300
+Cumin seeds | 6
+Mint | 15
+Black salt | 6
+Salt | 4
+Yield | 3000
+1. Toast cumin in a dry pan 1 min until fragrant; grind.
+2. Blend yoghurt, cold water, salts, half the cumin and mint until frothy.
+3. Add ice; pulse 10 s.
+4. Taste: tangy, savoury, cooling.
+5. Keep at 0–4 °C; blend again before pouring.
+6. Discard after 24 h.
+7. To serve: 300 ml in a chilled glass, a pinch of roasted cumin and a mint leaf on top.
+st 0–4 °C 24 h.
+
+=== Jun · Honey & Green Tea Ferment · Lightly Sparkling
+at Fermentation & Pickling / Fermented Drinks · N 12 · pg 250 · glasses
+tag Drinks / - / Central & Northern Europe
+## JUN
+Water | 3000
+Green tea | 15
+Honey | 240
+Jun starter liquid | 300
+Jun SCOBY | 1
+Yield | 3200
+1. Heat water to 80 °C; steep green tea 5 min; strain.
+2. Cool to 30 °C; dissolve honey (never above 40 °C or it kills nothing but loses aroma).
+3. Cool to 22 °C; add starter liquid and SCOBY; cover with cloth.
+4. Ferment at 20–24 °C 5–7 days until pleasantly tart (pH 3.0–3.5, check with a meter).
+5. Bottle with 5 g honey per 500 ml; second ferment 2 days at room temperature; burp daily.
+6. Move to 0–4 °C to stop fermentation.
+7. To serve: 250 ml chilled; note small alcohol content (< 1 %); not for children or pregnant guests.
+st Bottled 0–4 °C 3 weeks.
