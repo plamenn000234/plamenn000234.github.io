@@ -1,7 +1,7 @@
 // Checks the Android app 3.1 (Capacitor) on an emulator: node app/tests/android.mjs <app-debug.apk>
 // Talks to the app's WebView through Chrome DevTools (debug builds allow it), with Playwright.
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
 import { _android } from "playwright-core";
@@ -138,6 +138,75 @@ await test("new tech cards from the server: downloaded in the background, used f
     await page.waitForFunction(() => document.body.innerText.includes("Fresh From Server") && document.body.innerText.includes("FRESHSTEP"), null, { timeout: 20000 });
     await page.screenshot({ path: "cap-shots/card-from-server.png" });
   } finally { srv.close(); net(true); }
+});
+
+const top = () => adb("shell dumpsys activity activities").split("\n").find((l) => /mResumedActivity|topResumedActivity/.test(l)) || "";
+const notes = () => adb("shell dumpsys notification --noredact");
+
+await test("save a file: Android's save dialog opens", async () => {
+  net(true);
+  adb(`shell appops set ${PKG} SCHEDULE_EXACT_ALARM allow`);
+  await page.evaluate(() => { location.hash = "#tools"; });
+  const r = await page.evaluate(() => (window).ChefsheetApp.saveFile("toquebook-test.csv", "text/csv", btoa("a,b\n1,2")));
+  check(r === "ok", "saveFile: " + r);
+  let t = ""; for (let i = 0; i < 20 && !/documentsui/i.test(t); i++) { await sleep(500); t = top(); }
+  check(/documentsui/i.test(t), "no save dialog: " + t.trim());
+  adb("shell input keyevent KEYCODE_BACK"); await sleep(1500);
+  check(top().includes(PKG), "the app is not back in front: " + top().trim());
+});
+
+await test("share: Android's share sheet opens", async () => {
+  await page.evaluate(() => (window).ChefsheetApp.shareText("Toquebook", "test"));
+  let t = ""; for (let i = 0; i < 20 && !/Chooser|Resolver|intentresolver/i.test(t); i++) { await sleep(500); t = top(); }
+  check(/Chooser|Resolver|intentresolver/i.test(t), "no share sheet: " + t.trim());
+  adb("shell input keyevent KEYCODE_BACK"); await sleep(1500);
+});
+
+await test("a kitchen timer rings as a notification with the app in the background", async () => {
+  await page.evaluate(() => (window).ChefsheetApp.setTimer("t-test", Date.now() + 4000, "Test timer: sauce"));
+  adb("shell input keyevent KEYCODE_HOME");
+  let n = ""; for (let i = 0; i < 30 && !n.includes("Test timer: sauce"); i++) { await sleep(1000); n = notes(); }
+  check(n.includes("Test timer: sauce"), "no timer notification");
+  await page.evaluate(() => (window).ChefsheetApp.cancelTimer("t-test"));
+});
+
+await test("a reminder is planned with Android", async () => {
+  await page.evaluate(() => (window).ChefsheetApp.setReminder("r-test", Date.now() + 3600e3, "Test reminder", "Cooling check"));
+  const a = adb("shell dumpsys alarm");
+  check(a.includes("app.chefsheet.REMINDER"), "no reminder alarm");
+  await page.evaluate(() => (window).ChefsheetApp.cancelReminder("r-test"));
+});
+
+await test("turning the phone keeps the open screen (no reload)", async () => {
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(1500);
+  await page.evaluate(() => { (window).__keep = 1; location.hash = "#tools"; });
+  adb("shell settings put system accelerometer_rotation 0"); adb("shell settings put system user_rotation 1"); await sleep(2500);
+  await page.screenshot({ path: "cap-shots/landscape.png" });
+  const k = await page.evaluate(() => [(window).__keep, location.hash, document.getElementById("app").innerText.length]);
+  adb("shell settings put system user_rotation 0"); await sleep(1500);
+  check(k[0] === 1 && k[1] === "#tools" && k[2] > 50, "after turning: " + JSON.stringify(k));
+});
+
+await test("a cook from before 2.6 (data still at the old address) gets it after the update", async () => {
+  net(true); await sleep(2000);
+  await page.evaluate(() => { location.href = "https://plamenn000234.github.io/privacy.html"; });
+  await page.waitForURL(/plamenn000234\.github\.io/, { timeout: 30000 });
+  await page.evaluate(() => { localStorage.removeItem("bb-moved"); localStorage.setItem("bb-old-address-test", "from 2.5"); });
+  await sleep(6000);
+  adb(`shell am force-stop ${PKG}`);
+  writeFileSync("cap-shots/prefs.xml", '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="moved" value="false" /></map>\n');
+  adb("push cap-shots/prefs.xml /data/local/tmp/prefs.xml"); adb(`shell run-as ${PKG} cp /data/local/tmp/prefs.xml shared_prefs/MainActivity.xml`);
+  page = await connect(start());
+  await page.waitForFunction(() => localStorage.getItem("bb-old-address-test") === "from 2.5", null, { timeout: 30000 });
+  const again = await page.evaluate(() => location.href);
+  check(!/move=/.test(again), "the hand-over link stayed in the address: " + again.slice(0, 80));
+  const p = adb(`shell run-as ${PKG} cat shared_prefs/MainActivity.xml`);
+  check(/name="moved" value="true"/.test(p), "not marked as moved: " + p);
+});
+
+await test("screenshots to look at (orange status bar, light bottom)", async () => {
+  await page.screenshot({ path: "cap-shots/final.png" });
+  adb("shell screencap -p /sdcard/full.png"); adb("pull /sdcard/full.png cap-shots/full-screen.png");
 });
 
 console.log(fails ? `\n${fails} failed` : "\nall passed");

@@ -37,6 +37,7 @@ import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.android.play.core.review.ReviewManager;
@@ -76,15 +77,20 @@ public class MainActivity extends BridgeActivity {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
-        View root = (View) web.getParent();
-        root.setBackgroundColor(Color.parseColor("#E2552B"));
+        ViewGroup root = (ViewGroup) web.getParent();
+        root.setBackgroundColor(Color.parseColor("#F3F3F1"));
         web.setBackgroundColor(Color.parseColor("#F3F3F1"));
+        // the status bar area in the brand orange (as in 2.x); the navigation bar area stays light
+        View topBar = new View(this);
+        topBar.setBackgroundColor(Color.parseColor("#E2552B"));
+        root.addView(topBar, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets i = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
-            v.setPadding(i.left, i.top, i.right, 0);
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) web.getLayoutParams();
-            lp.bottomMargin = i.bottom;
+            lp.setMargins(i.left, i.top, i.right, i.bottom);
             web.setLayoutParams(lp);
+            topBar.getLayoutParams().height = i.top;
+            topBar.requestLayout();
             return WindowInsetsCompat.CONSUMED;
         });
         WindowInsetsControllerCompat wic = WindowCompat.getInsetsController(getWindow(), root);
@@ -99,8 +105,46 @@ public class MainActivity extends BridgeActivity {
             }
         });
 
+        bridge.addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageLoaded(WebView v) {
+                String u = v.getUrl();
+                if (u != null && moving && OLD_HOST.equals(Uri.parse(u).getHost())) v.evaluateJavascript(HAND_OVER, null);
+            }
+        });
+
+        created = true;
         String start = startUrl(getIntent());
         if (state == null && start != null) web.loadUrl(start);
+        // the old address did not answer in time (bad network): open the app, try the hand-over at the next start
+        if (moving) web.postDelayed(() -> {
+            String u = web.getUrl();
+            if (moving && (u == null || !HOST.equals(Uri.parse(u).getHost()))) { moving = false; web.loadUrl(HOME); }
+        }, 20000);
+    }
+
+    /** Capacitor passes the start intent to onNewIntent during super.onCreate: links are handled once, by onCreate. */
+    boolean created;
+    /** This start opened the old address to bring the cook's saved data over (see startUrl). */
+    volatile boolean moving;
+
+    /* On the old address: pack everything saved there into the link and open the app (core/move.ts reads "#move=j…").
+       Done here, not by the page, because the page there may be an old saved copy that cannot reach the built-in app. */
+    static final String HAND_OVER = "(function(){try{var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);"
+        + "if(k!=='bb-moved'&&k!=='bb-lazy-reload')d[k]=localStorage.getItem(k)}"
+        + "var b=btoa(unescape(encodeURIComponent(JSON.stringify({h:'',d:d})))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');"
+        + "localStorage.setItem('bb-moved',String(Date.now()));location.replace('https://" + HOST + "/#move=j'+b)}"
+        + "catch(e){location.replace('https://" + HOST + "/')}})()";
+
+    boolean online() {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        android.net.NetworkInfo n = cm == null ? null : cm.getActiveNetworkInfo();
+        return n != null && n.isConnected();
+    }
+
+    boolean freshInstall() {
+        try { android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0); return pi.firstInstallTime == pi.lastUpdateTime; }
+        catch (Exception e) { return false; }
     }
 
     SharedPreferences prefs() { return getPreferences(MODE_PRIVATE); } // same file as the 2.x app ("MainActivity")
@@ -114,11 +158,11 @@ public class MainActivity extends BridgeActivity {
         Uri d = i != null ? i.getData() : null;
         String link = d == null ? null : linkUrl(d);
         SharedPreferences p = prefs();
-        if (!p.getBoolean("moved", false) && p.getBoolean("seen", false)) {
-            p.edit().putBoolean("moved", true).apply();
-            return "https://" + OLD_HOST + "/v3/";
+        if (!p.getBoolean("moved", false)) {
+            // a new install has nothing at the old address; an update from 2.x before 2.6 may (2.6+ moved by itself)
+            if (freshInstall()) p.edit().putBoolean("moved", true).apply();
+            else if (online()) { moving = true; return "https://" + OLD_HOST + "/privacy.html"; } // a light page outside the old app; offline: next start
         }
-        p.edit().putBoolean("seen", true).putBoolean("moved", true).apply();
         return link;
     }
 
@@ -140,6 +184,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (!created) return;
         Uri d = intent.getData();
         String u = d == null ? null : linkUrl(d);
         if (u != null) bridge.getWebView().loadUrl(u);
@@ -196,7 +241,10 @@ public class MainActivity extends BridgeActivity {
     class Bridge {
         /** The app calls this once it has started. The app is built in, so there is nothing to repair here. */
         @JavascriptInterface
-        public void ready() { }
+        public void ready() {
+            // the app has started on its own address: after a hand-over the old address is not needed again
+            if (moving) { moving = false; prefs().edit().putBoolean("moved", true).apply(); }
+        }
 
         @JavascriptInterface
         public void resetDone() { }
