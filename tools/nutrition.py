@@ -8,6 +8,7 @@ import re
 
 T = [
     # ---- 06.12.2026 trend cuisines, breads, amuse, high-protein, pasta ----
+    (r"\bn.?duja\b", 12, 45, 3, [], 0),
     (r"^panela\b(?! cheese)|^chancaca", 0.4, 0.1, 90, [], 2),
     (r"^pisco\b", 0, 0, 0, [], 2),
     (r"^choclo", 3.3, 1.2, 21, [], 2),
