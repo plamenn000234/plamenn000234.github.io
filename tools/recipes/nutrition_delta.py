@@ -33,7 +33,7 @@ for rid, (f, c) in cf.CARDS.items():
     if nu.get("p") and None not in nu["p"] and any(abs(v) > 0.05 for v in d):
         p = nu["p"]; q = [round(max(0, p[i] + d[i] / N), 1) for i in range(3)]; q.append(round(q[0] * 4 + q[1] * 9 + q[2] * 4))
         pg = a[5] if a[6] == "g" and a[5] else None
-        if pg and sum(q[:3]) > pg:
+        if (pg and sum(q[:3]) > pg) or (not pg and sum(q[:3]) > 100):
             print("skip (pg)", rid, a[1][:45]); continue
         c["nu"] = {"p": q, "h": ([round(v * 100 / pg, 1) for v in q[:3]] + [round(q[3] * 100 / pg)]) if pg else q}
         a[8] = q[3]; cf.DIRTY.add(f)
