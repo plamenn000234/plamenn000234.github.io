@@ -9,7 +9,7 @@ Pro recipe cards for chefs: scale any batch, build order lists, train the team.
 Toquebook is made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Every recipe is a technical card in grams with a batch yield, method with temperatures and times, storage, allergens and nutrition.
 
 SCALE ANY RECIPE
-• 6,900+ tech cards in 100+ collections: cuisines, banquet, buffet, canapés, fine dining, pastry, bakery, charcuterie, bar
+• 7,700+ tech cards in 100+ collections: cuisines, banquet, buffet, canapés, fine dining, pastry, bakery, charcuterie, bar
 • Set your portions and every component follows, in grams
 • Tick off ingredients and steps as you work
 
@@ -33,8 +33,8 @@ TRAIN YOUR BRIGADE
 • Tests with PDF certificates and ranks from Commis to Head chef
 • A first-month plan for new cooks
 
-19 KITCHEN TOOLS
-Food cost and menu price, menu engineering, yield, gross and net, brines, doneness, sous-vide by thickness, baker's percentage, gels, sugar and chocolate, pans, oven and unit converters, thawing, shelf life, par levels
+14 KITCHEN TOOLS
+Food cost and menu price, yield and trim (gross and net), salt and brines, doneness, sous-vide by thickness, baker's percentage, base ratios, gels and thickeners, sugar and chocolate, pan and GN resize, oven and unit converters, thawing, shelf life and labels
 
 FOR THE SEASON
 Holiday packs before Christmas, New Year, Easter, Ramadan, Thanksgiving and more: tech cards, a menu and a prep timeline.

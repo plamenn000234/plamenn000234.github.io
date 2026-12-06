@@ -3,7 +3,7 @@ Fichas técnicas para chefs: escala cualquier lote, pedidos y formación.
 Toquebook está hecho para profesionales de cocina: jefes de cocina, segundos, jefes de partida, pasteleros, equipos de banquetes y catering y estudiantes de cocina. Cada receta es una ficha técnica en gramos con rendimiento por tanda, elaboración con temperaturas y tiempos, conservación, alérgenos y nutrición.
 
 ESCALA CUALQUIER RECETA
-• Más de 6.900 fichas técnicas en 100+ colecciones: cocinas del mundo, banquetes, bufé, canapés, alta cocina, pastelería, panadería, charcutería, bar
+• Más de 7.700 fichas técnicas en 100+ colecciones: cocinas del mundo, banquetes, bufé, canapés, alta cocina, pastelería, panadería, charcutería, bar
 • Indica las raciones y cada componente se ajusta en gramos
 • Marca ingredientes y pasos mientras trabajas
 
@@ -27,8 +27,8 @@ FORMA A TU BRIGADA
 • Tests con certificados en PDF y rangos de commis a jefe de cocina
 • Un plan para el primer mes de los cocineros nuevos
 
-19 HERRAMIENTAS DE COCINA
-Escandallo y precio de carta, ingeniería de menús, rendimiento, bruto y neto, salmueras, puntos de cocción, sous-vide por grosor, porcentaje panadero, gelificantes, azúcar y chocolate, bandejas GN, conversores de horno y unidades, descongelación, vida útil, stock mínimo
+14 HERRAMIENTAS DE COCINA
+Escandallo y precio de carta, rendimiento y merma (bruto y neto), sal y salmueras, puntos de cocción, sous-vide por grosor, porcentaje panadero, proporciones base, gelificantes y espesantes, azúcar y chocolate, bandejas GN, conversores de horno y unidades, descongelación, vida útil y etiquetas
 
 DE TEMPORADA
 Paquetes festivos antes de Navidad, Año Nuevo, Pascua, Ramadán, Acción de Gracias y más: fichas técnicas, un menú y un plan de producción.
