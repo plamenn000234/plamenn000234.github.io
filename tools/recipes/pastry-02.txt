@@ -1,366 +1,415 @@
-#! Pastry bases pack 06.12.2026 · crémeux, ice-cream bases (PAC/POD), sorbets by Brix & glazes (20).
+#! Pastry pack 04.12.2026 · Pâtisserie Boutique: entremets & petits gâteaux (10), modern tarts (5). Batch of 20 pieces.
 
-=== Coffee Crémeux · Cold-Infused Beans · Insert or Quenelle
-at Desserts / Bases & Preparations · N 20 · pg 40 · portions
-tag Desserts / - / Mediterranean
-## CRÉMEUX
-Double cream | 400
-Whole milk | 100
-Coffee beans | 40
-Egg yolks | 100
-Caster sugar | 70
-Gelatine leaves | 4
-Milk chocolate | 120
-Yield | 800
-1. Crush the coffee beans; infuse in the cream and milk at 0–4 °C 12 h; strain, pressing; top back up to 500 g with cream.
-2. Bring to 80 °C; whisk onto yolks and sugar; cook to 82–84 °C (anglaise).
-3. Add soaked gelatine; pour over the milk chocolate; blend smooth at 40 °C; pass.
-4. Pour into moulds or a tray; set at 0–4 °C 4 h (cool below 10 °C within 90 min).
-5. To serve: 40 g per portion as an insert, piped layer or quenelle.
-st 0–4 °C 3 days; −18 °C 1 month.
-
-=== Pistachio Crémeux · 100 % Paste · Bright Green
-at Desserts / Bases & Preparations · N 20 · pg 40 · portions
-tag Desserts / - / Mediterranean
-## CRÉMEUX
-Whole milk | 150
-Double cream | 250
-Egg yolks | 80
-Caster sugar | 60
-Gelatine leaves | 3
-White chocolate | 100
-Pistachio paste | 120
-Salt | 1
-Yield | 750
-1. Bring milk and cream to 80 °C; whisk onto yolks and sugar; cook to 82–84 °C.
-2. Add soaked gelatine; pour over white chocolate, pistachio paste and salt; blend at 40 °C until glossy; pass.
-3. Set at 0–4 °C 4 h (cool below 10 °C within 90 min).
-4. To serve: 40 g per portion piped on tarts, in entremets or as a quenelle.
-st 0–4 °C 3 days; −18 °C 1 month.
-
-=== Crémeux Praliné · Hazelnut Praliné & Milk Chocolate
-at Desserts / Bases & Preparations · N 20 · pg 40 · portions
-tag Desserts / - / French
-## CRÉMEUX
-Double cream | 300
-Whole milk | 100
-Egg yolks | 80
-Caster sugar | 30
-Gelatine leaves | 3
-Milk chocolate | 100
-Hazelnut praliné 50% | 150
-Yield | 750
-1. Bring cream and milk to 80 °C; whisk onto yolks and sugar; cook to 82–84 °C.
-2. Add soaked gelatine; pour over the chocolate and praliné; blend at 40 °C; pass.
-3. Set at 0–4 °C 4 h (cool below 10 °C within 90 min).
-4. To serve: 40 g per portion in Paris-Brest, entremets, tartlets or plated desserts.
-st 0–4 °C 3 days; −18 °C 1 month.
-
-=== Zabaglione · Marsala Sabayon · Warm, Whisked to Order
-at Desserts / Bases & Preparations · N 10 · pg 50 · portions
-tag Desserts / - / Mediterranean
-## ZABAGLIONE
-Egg yolks | 160
-Caster sugar | 100
-Marsala | 160
-Yield | 500
-1. Whisk yolks and sugar in a round-bottomed copper or steel bowl until pale.
-2. Add the Marsala; whisk over a bain-marie of barely simmering water, keeping the mix moving, until it triples and reaches 75–80 °C (thick, holds a trail, eggs safe).
-3. Serve at once; it collapses within 10 min.
-4. For a cold version fold into 200 g whipped cream once cooled below 10 °C.
-5. To serve: 50 g per portion warm over berries, figs, panettone or with savoiardi, 18+ (alcohol).
-st Serve immediately; cold version 0–4 °C 24 h.
-
-=== Lime & Ginger Curd · Fresh Root · Tart Filling
-at Desserts / Bases & Preparations · N 20 · pg 35 · portions
-tag Desserts / - / East & Southeast Asia
-## CURD
-Lime juice | 150
-Lime zest | 5
-Ginger | 25
-Caster sugar | 180
-Eggs | 200
-Butter | 180
-Yield | 720
-1. Grate the ginger; squeeze its juice through muslin (about 15 g); discard the pulp.
-2. Whisk lime juice, ginger juice, zest, sugar and eggs over a bain-marie to 82–84 °C.
-3. Strain; cool to 40 °C; blend in the soft butter until silky.
-4. Chill at 0–4 °C 4 h (below 10 °C within 90 min).
-5. To serve: 35 g per portion in tarts, pavlova, choux or with coconut desserts.
-st 0–4 °C 4 days.
-
-=== Crème Bavaroise · Vanilla Base for Charlottes & Moulds
-at Desserts / Bases & Preparations · N 12 · pg 80 · portions
-tag Desserts / - / French
-## BAVAROISE
-Whole milk | 350
-Vanilla pod | 1
-Egg yolks | 100
-Caster sugar | 100
-Gelatine leaves | 8
-Double cream | 400
+=== Black Forest Entremet · Kirsch Chantilly · Griotte Compotée · Chocolate Sacher
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 110 · petits gâteaux
+tag Desserts / -
+## SACHER & COMPOTÉE
+Biscuit Sacher | 500
+Morello cherries, frozen, pitted | 400
+Sugar | 60
+Pectin NH | 6
+Kirsch | 30
 Yield | 950
-1. Boil the milk with the split vanilla; infuse 15 min; whisk onto yolks and sugar; cook to 82–84 °C.
-2. Add soaked gelatine; strain; cool over ice, stirring, to 25 °C (starting to thicken).
-3. Whip the cream to soft peaks at 0–4 °C; fold into the anglaise.
-4. Pour into lined charlotte moulds or rings at once; set at 0–4 °C 4 h.
-5. To serve: 80 g per portion with fruit coulis, in charlottes or layered desserts.
-st 0–4 °C 48 h; −18 °C 1 month (unmould frozen).
-
-=== Crème Glacée Vanille · French Ice-Cream Base · PAC ≈ 240, POD ≈ 160
-at Gelato & Frozen Desserts / Bases & Balancing · N 20 · pg 55 · portions
-tag Desserts / - / French
-## BASE
-Whole milk | 590
-Double cream | 190
-Skimmed milk powder | 35
-Caster sugar | 135
-Dextrose | 30
-Glucose syrup powder DE38 | 25
+1. Cut 20 Sacher discs Ø 6 cm (25 g).
+2. Warm the cherries to 40 °C; add sugar mixed with pectin; boil 1 min; add kirsch. Pour 20 g into 5 cm moulds; freeze at −18 °C 3 h.
+## CHOCOLATE MOUSSE
+Dark chocolate 64% | 300
+Milk 3% | 150
 Egg yolks | 60
-Ice-cream stabiliser | 4
-Vanilla pod | 2
-Yield | 1070
-1. Balance (per kg of mix): fat ≈ 9.7 %, total solids ≈ 37.6 %, PAC ≈ 240, POD ≈ 160; suits service at −11 to −12 °C.
-2. Mix the dry ingredients (sugars, milk powder, stabiliser) so the stabiliser disperses.
-3. Heat milk and cream with the split vanilla to 40 °C; whisk in the dry mix; add yolks at 45 °C.
-4. Pasteurise at 85 °C for 15 s (or 70 °C for 10 min), stirring.
-5. Cool fast over ice below 4 °C within 1 h; mature at 0–4 °C 6–12 h; remove vanilla.
-6. Blend 1 min; churn to −6 °C extraction; harden at −25 °C (blast) or −18 °C 2 h.
-7. To serve: 55 g scoop (about 1 ball) per portion at −11 to −12 °C.
-st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
-
-=== Chocolate Gelato Base · Cocoa & 70 % · PAC ≈ 260, POD ≈ 170
-at Gelato & Frozen Desserts / Bases & Balancing · N 20 · pg 55 · portions
-tag Desserts / - / Mediterranean
-## BASE
-Whole milk | 640
-Double cream | 80
-Skimmed milk powder | 30
-Caster sugar | 120
-Dextrose | 40
-Cocoa powder | 30
-Dark chocolate 70% | 60
-Ice-cream stabiliser | 4
+Sugar | 40
+Gelatine leaves | 2
+Cream 35% | 450
 Yield | 1000
-1. Balance (per kg): fat ≈ 8 %, total solids ≈ 38.5 %, PAC ≈ 260, POD ≈ 170 (cocoa solids harden the gelato, so PAC is set higher).
-2. Mix cocoa, sugars, milk powder and stabiliser.
-3. Heat milk and cream to 45 °C; whisk in the dry mix; pasteurise at 85 °C 15 s; pour over the chopped chocolate; blend.
-4. Cool below 4 °C within 1 h; mature at 0–4 °C 12 h.
-5. Blend; churn; harden at −25 °C or −18 °C 2 h.
-6. To serve: 55 g per portion at −11 to −12 °C.
-st Mix 0–4 °C 72 h; gelato −18 °C 2 weeks.
-
-=== Pistachio Gelato Base · 10 % Pure Paste · PAC ≈ 240, POD ≈ 150
-at Gelato & Frozen Desserts / Bases & Balancing · N 20 · pg 55 · portions
-tag Desserts / - / Mediterranean
-## BASE
-Whole milk | 640
-Double cream | 100
-Skimmed milk powder | 30
-Caster sugar | 120
-Dextrose | 40
-Ice-cream stabiliser | 4
-Pistachio paste | 100
-Salt | 1
-Yield | 1030
-1. Balance (per kg): fat ≈ 10.4 %, total solids ≈ 39 %, PAC ≈ 240, POD ≈ 150 (low POD keeps the nut flavour forward).
-2. Mix the sugars, milk powder and stabiliser.
-3. Heat milk and cream to 45 °C; whisk in the dry mix; pasteurise at 85 °C 15 s.
-4. Blend in the pistachio paste and salt; cool below 4 °C within 1 h; mature at 0–4 °C 12 h.
-5. Blend; churn; harden at −25 °C or −18 °C 2 h.
-6. To serve: 55 g per portion at −11 to −12 °C.
-st Mix 0–4 °C 72 h; gelato −18 °C 2 weeks.
-
-=== Crème Fraîche Ice Cream Base · Lactic, Rich · PAC ≈ 240, POD ≈ 155
-at Gelato & Frozen Desserts / Bases & Balancing · N 20 · pg 55 · portions
-tag Desserts / - / French
-## BASE
-Whole milk | 520
-Crème fraîche | 300
-Skimmed milk powder | 35
-Caster sugar | 135
-Dextrose | 35
-Egg yolks | 40
-Ice-cream stabiliser | 4
-Yield | 1070
-1. Balance (per kg): fat ≈ 11 %, total solids ≈ 37 %, PAC ≈ 240, POD ≈ 155; serve at −11 to −12 °C.
-2. Mix sugars, milk powder and stabiliser; whisk into the milk at 45 °C; add the yolks.
-3. Pasteurise at 85 °C 15 s; cool to 40 °C; blend in the crème fraîche (heating it fully dulls the lactic note, pasteurised crème fraîche only).
-4. Cool below 4 °C within 1 h; mature at 0–4 °C 12 h.
-5. Blend; churn to −6 °C; harden at −25 °C or −18 °C 2 h.
-6. To serve: 55 g per portion with tarte tatin, poached fruit, berries or chocolate.
-st Mix 0–4 °C 72 h; ice cream −18 °C 2 weeks.
-
-=== Buttermilk Sherbet · Lemon · PAC ≈ 265
-at Gelato & Frozen Desserts / Bases & Balancing · N 20 · pg 50 · portions
-tag Desserts / - / North American
-## BASE
-Buttermilk | 550
-Double cream | 150
-Skimmed milk powder | 30
-Caster sugar | 160
-Dextrose | 25
-Glucose syrup powder DE38 | 30
-Lemon juice | 30
-Ice-cream stabiliser | 4
-Yield | 980
-1. Balance (per kg): fat ≈ 6 %, total solids ≈ 37 %, PAC ≈ 265, POD ≈ 190 (sharp, light, scoops at −12 °C).
-2. Heat the cream to 85 °C 15 s with the sugars, milk powder and stabiliser; cool to 30 °C.
-3. Whisk in the cold buttermilk and lemon (adding them hot would curdle).
-4. Cool below 4 °C within 1 h; mature at 0–4 °C 6 h.
-5. Churn; harden at −18 °C 2 h.
-6. To serve: 50 g per portion with berries, rhubarb, olive oil cake or pre-desserts.
-st Mix 0–4 °C 48 h; sherbet −18 °C 2 weeks.
-
-=== Strawberry Sorbet · 28 °Brix · Balanced by Refractometer
-at Gelato & Frozen Desserts / Sorbets · N 20 · pg 50 · portions
-tag Desserts / - / French
-## SORBET
-Strawberries | 600
-Caster sugar | 180
-Dextrose | 50
-Water | 160
-Lemon juice | 10
-Sorbet stabiliser | 4
-Yield | 1000
-part Strawberries 0.92
-1. Hull the strawberries (550 g net); blend with lemon.
-2. Heat water to 85 °C; whisk in sugar, dextrose and stabiliser (mixed together); boil 1 min; cool below 10 °C.
-3. Blend the syrup with the fruit; check with a refractometer: target 28 °Brix (± 1). Below 26: add syrup; above 30: add fruit or water.
-4. Rest at 0–4 °C 2 h; churn to −7 °C; harden at −18 °C 2 h.
-5. To serve: 50 g per portion at −11 to −12 °C.
-st Mix 0–4 °C 24 h (fresh fruit); sorbet −18 °C 1 week.
-
-=== Alphonso Mango Sorbet · 26 °Brix · Lime
-at Gelato & Frozen Desserts / Sorbets · N 20 · pg 50 · portions
-tag Desserts / - / Indian
-## SORBET
-Mango purée | 600
-Caster sugar | 130
-Dextrose | 40
-Water | 220
-Lime juice | 20
-Sorbet stabiliser | 4
-Yield | 1010
-1. Make the syrup: water at 85 °C with sugar, dextrose and stabiliser; boil 1 min; cool below 10 °C.
-2. Blend with the purée and lime; target 26 °Brix (mango is sweet: check before adding all the sugar).
-3. Rest at 0–4 °C 2 h; churn; harden at −18 °C 2 h.
-4. To serve: 50 g per portion with coconut, passion fruit or lime desserts.
-st Mix 0–4 °C 48 h; sorbet −18 °C 2 weeks.
-
-=== Parfait Glacé Base · Vanilla · Pâte à Bombe & Cream
-at Gelato & Frozen Desserts / Frozen Desserts · N 12 · pg 70 · portions
-tag Desserts / - / French
-## PARFAIT
-Egg yolks | 120
-Caster sugar | 150
-Water | 50
-Vanilla pod | 1
-Double cream | 500
-Yield | 820
-1. Cook sugar, water and vanilla seeds to 118 °C.
-2. Whisk the yolks; pour on the syrup in a thin stream; whisk until cool (≈ 30 °C) and thick (pâte à bombe; the syrup takes the yolks above 70 °C).
-3. Whip the cream to soft peaks at 0–4 °C; fold into the bombe.
-4. Pipe into moulds; freeze at −18 °C at least 6 h (no churning needed).
-5. To serve: 70 g per portion, unmoulded, with fruit, nougatine or sauce; temper 5 min before service.
-st −18 °C 2 weeks.
-
-=== Caramel Mirror Glaze · Glaçage Caramel · for Entremets
-at Desserts / Bases & Preparations · N 20 · pg 35 · portions
-tag Desserts / - / French
-## GLAZE
-Caster sugar | 300
-Double cream | 250
-Water | 80
-Glucose syrup | 50
-Cornflour | 15
-Gelatine leaves | 10
-Yield | 700
-1. Soak the gelatine; mix cornflour with 30 g water.
-2. Caramelise the sugar dry to 180 °C; deglaze with the hot cream (80 °C) and the rest of the water.
-3. Add glucose and the cornflour mix; boil 1 min (100 °C); add gelatine; blend without air; pass.
-4. Cool to 30–32 °C; pour over frozen entremets (−18 °C) in one movement.
-5. To serve: 35 g per portion (glaze on one individual entremet).
-st 0–4 °C 1 week; reheat to 30–32 °C to use.
-
-=== Nappage Neutre · Clear Apricot-Free Fruit Glaze
-at Desserts / Bases & Preparations · N 50 · pg 8 · portions
-tag Desserts / - / French
-## NAPPAGE
-Water | 300
-Caster sugar | 200
-Glucose syrup | 60
-Pectin NH | 8
-Lemon juice | 10
-Yield | 520
-1. Mix pectin with 50 g of the sugar.
-2. Warm water to 45 °C; whisk in the pectin-sugar; boil (100 °C) 1 min.
-3. Add the rest of the sugar and glucose; boil 1 min; add lemon.
-4. Use warm (60–70 °C) with a brush or spray; it sets in seconds on fruit.
-5. To serve: 8 g per portion brushed over fruit tarts and tartlets to shine and protect.
-st 0–4 °C 2 weeks; reheat to 70 °C (re-boil to 100 °C if it will not set).
-
-=== Fondant Pâtissier · Glossy Éclair Glaze · Tempered Method
-at Desserts / Bases & Preparations · N 50 · pg 12 · portions
-tag Desserts / - / French
-## FONDANT
-Caster sugar | 500
-Water | 150
-Glucose syrup | 100
+1. Make a crème anglaise with milk, yolks and sugar to 84 °C; add gelatine; pour over the chocolate; emulsify. Cool to 35 °C.
+2. Fold in the cream whipped to soft peaks.
+## KIRSCH CHANTILLY & FINISH
+Cream 35% | 300
+Mascarpone | 100
+Icing sugar | 40
+Kirsch | 15
+Chocolate Velvet Spray | 160
 Yield | 600
-1. Boil sugar, water and glucose, washing the pan sides, to 116 °C.
-2. Pour onto a wet marble; cool undisturbed to 45 °C.
-3. Work with a scraper until it turns opaque and white (fondant); knead smooth; rest airtight 24 h.
-4. To glaze: warm with a little syrup or flavour (coffee, chocolate, colour) to 35–37 °C, never above 38 °C (loses its shine).
-5. Dip the tops of éclairs or choux; wipe the edges with a finger.
-6. To serve: 12 g per pastry (one éclair top).
-st Airtight at 18–20 °C 3 months.
+1. Pipe 45 g mousse into Ø 7 cm half-sphere moulds; press in a frozen compotée; close with Sacher; freeze at −18 °C 6 h.
+2. Unmould; spray with velvet mix; defrost at 0–4 °C 3 h.
+3. Whip cream, mascarpone, icing sugar and kirsch to firm peaks; pipe a 20 g rosette on top; add a cherry.
+4. To serve: 1 petit gâteau (≈ 110 g) on a gold board at 4–6 °C.
+st Frozen unfinished −18 °C 1 month. Finished 0–4 °C 48 h.
 
-=== Opéra Glaze · Pâte à Glacer · Thin Snap Coat
-at Desserts / Bases & Preparations · N 20 · pg 15 · portions
-tag Desserts / - / French
-## GLAZE
-Dark chocolate 70% | 200
-Cocoa butter | 40
-Grapeseed oil | 40
-Yield | 280
-1. Melt chocolate and cocoa butter to 45 °C; stir in the oil.
-2. Cool to 35–40 °C; pour over the chilled cake (0–4 °C) and spread in one thin pass.
-3. Set at 0–4 °C 10 min; cut with a hot knife.
-4. To serve: 15 g per portion (the top of an opéra slice or entremet).
-st Airtight 3 months; remelt to 40 °C.
+=== Hazelnut & Milk Chocolate Entremet · Praliné Feuilletine · Glaçage Rocher
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 105 · petits gâteaux
+tag Desserts / -
+## CRUNCH
+Praliné paste (50 %) | 150
+Milk chocolate | 60
+Feuilletine flakes | 90
+Yield | 300
+1. Melt the chocolate at 40 °C; mix in praliné and feuilletine; spread 4 mm; cut 20 discs Ø 6 cm; freeze.
+## MILK CHOCOLATE MOUSSE
+Milk chocolate | 400
+Milk 3% | 180
+Gelatine leaves | 4
+Cream 35% | 500
+Yield | 1080
+1. Boil the milk; add gelatine; pour over the chocolate; emulsify; cool to 32 °C; fold in soft-whipped cream.
+## HAZELNUT CRÉMEUX & GLAZE
+Cream 35% | 200
+Egg yolks | 50
+Sugar | 20
+Praliné paste (50 %) | 120
+Gelatine leaves | 1
+Glaçage rocher | 500
+Hazelnuts | 60
+Yield | 950
+1. Cook cream, yolks and sugar to 84 °C; add gelatine and praliné; blend; pour 15 g into 4 cm moulds; freeze.
+2. Pipe 50 g mousse into Ø 7 cm moulds; press in the crémeux; close with crunch; freeze −18 °C 6 h.
+3. Unmould; dip in glaçage rocher at 35 °C; top with half a toasted hazelnut. Defrost at 0–4 °C 3 h.
+4. To serve: 1 piece (≈ 105 g) at 4–6 °C.
+st Frozen −18 °C 1 month; finished 0–4 °C 48 h.
 
-=== Milk Chocolate Mirror Glaze · Condensed Milk · Gelatine
-at Desserts / Bases & Preparations · N 20 · pg 35 · portions
-tag Desserts / - / French
-## GLAZE
-Water | 75
-Caster sugar | 150
-Glucose syrup | 150
-Condensed milk | 100
-Gelatine leaves | 10
-Milk chocolate | 150
-Yield | 650
-1. Soak the gelatine; boil water, sugar and glucose to 103 °C.
-2. Pour onto the condensed milk; add gelatine; pour onto the chocolate; blend without air; pass.
-3. Cool to 28–30 °C; pour over frozen entremets (−18 °C).
-4. To serve: 35 g per portion (one individual entremet).
-st 0–4 °C 1 week; −18 °C 1 month; reheat to 28–30 °C.
-
-=== Pistachio Sablé Crumble · Baked, Crisp · Plating & Tarts
-at Desserts / Bases & Preparations · N 30 · pg 15 · portions
-tag Desserts / - / Mediterranean
-## CRUMBLE
-Butter | 100
-Light brown sugar | 80
-Plain flour | 100
-Pistachio flour | 80
+=== Lemon Meringue Petit Gâteau · Lemon Crémeux · Sablé Breton · Torched Swiss Meringue
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 90 · petits gâteaux
+tag Desserts / -
+## SABLÉ BRETON
+Butter | 120
+Sugar | 100
+Egg yolks | 50
+Plain flour | 150
+Baking powder | 6
 Salt | 2
-Yield | 360
-1. Rub cold butter (0–4 °C) into the dry ingredients to large crumbs.
-2. Spread on a silicone mat; chill 20 min.
-3. Bake at 160 °C 15–18 min, stirring once, until golden.
-4. Cool; break to size; store airtight.
-5. To serve: 15 g per portion on plated desserts, ice cream or under fruit in tarts.
-st Airtight 1 week; raw −18 °C 2 months.
+Yield | 420
+1. Beat butter, sugar and salt; add yolks; fold in flour and baking powder. Pipe 20 g into Ø 6 cm buttered rings; bake at 160 °C 15 min.
+## LEMON CRÉMEUX
+Lemon juice | 200
+Lemon zest | 10
+Eggs | 250
+Sugar | 200
+Gelatine leaves | 3
+Butter | 250
+Yield | 900
+1. Whisk juice, zest, eggs and sugar over a bain-marie to 82 °C; add gelatine; cool to 40 °C; blend in the butter.
+2. Pipe 45 g onto each warm-cooled sablé inside the ring; set at 0–4 °C 4 h; unmould.
+## SWISS MERINGUE
+Egg whites | 150
+Sugar | 250
+Yield | 400
+1. Whisk whites and sugar over a bain-marie to 70 °C; whip to a stiff cool meringue.
+2. Pipe 20 g in a flame shape; torch evenly.
+3. To serve: 1 piece (≈ 90 g) at 4–8 °C.
+st Assembled 0–4 °C 48 h. Sablés airtight 4 days.
+
+=== Mango, Passion Fruit & Coconut Entremet · Dacquoise · Exotic Insert
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 100 · petits gâteaux
+tag Desserts / -
+## COCONUT DACQUOISE
+Egg whites | 150
+Sugar | 60
+Desiccated coconut | 80
+Ground almonds | 50
+Icing sugar | 100
+Yield | 400
+1. Whip whites and sugar to firm peaks; fold in sifted coconut, almonds and icing sugar; spread 8 mm; bake at 170 °C 15 min; cut 20 discs Ø 6 cm.
+## EXOTIC INSERT
+Mango purée | 250
+Passion fruit purée | 100
+Sugar | 50
+Pectin NH | 5
+Mango | 150
+Yield | 540
+1. Boil purées with sugar and pectin 1 min; add mango 5 mm dice; pour 25 g into 4 cm moulds; freeze.
+## COCONUT MOUSSE & GLAZE
+Coconut milk | 350
+White chocolate | 200
+Gelatine leaves | 5
+Cream 35% | 400
+White mirror glaze | 500
+Yield | 1400
+1. Heat 150 g coconut milk; add gelatine; pour over the white chocolate; emulsify with the rest of the coconut milk; cool to 28 °C; fold in soft-whipped cream.
+2. Pipe 45 g mousse into Ø 7 cm moulds; insert; close with dacquoise; freeze −18 °C 6 h.
+3. Glaze with yellow-tinted white mirror glaze at 33 °C; defrost at 0–4 °C 3 h.
+4. To serve: 1 piece (≈ 100 g) at 4–6 °C, a tuile or coconut flake on top.
+st Frozen −18 °C 1 month; finished 0–4 °C 48 h.
+
+=== Raspberry & Rose Charlotte · Ladyfingers · Rose Bavarois
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 95 · petits gâteaux
+tag Desserts / -
+## LADYFINGERS
+Eggs | 200
+Sugar | 120
+Plain flour | 120
+Icing sugar | 30
+Yield | 440
+1. Separate the eggs; whip whites with sugar; fold in yolks, then flour. Pipe bands 4 cm high and 20 discs Ø 5 cm; dust icing sugar; bake at 190 °C 8–9 min.
+## ROSE BAVAROIS
+Milk 3% | 300
+Egg yolks | 80
+Sugar | 80
+Gelatine leaves | 8
+Rose water | 15
+Cream 35% | 500
+Raspberries | 300
+Yield | 1250
+1. Cook milk, yolks and sugar to 84 °C; add gelatine and rose water; cool to 25 °C over ice; fold in soft-whipped cream.
+2. Line Ø 7 cm rings with ladyfinger bands and discs; fill halfway; add 6 raspberries; fill to the top; set at 0–4 °C 4 h.
+## FINISH
+Raspberry glaze | 200
+Raspberries | 200
+Edible rose petals | 5
+Yield | 400
+1. Top with a thin layer of raspberry glaze, 3 raspberries and a petal; remove the ring.
+2. To serve: 1 charlotte (≈ 95 g) at 4–6 °C with a ribbon.
+st 0–4 °C 48 h.
+
+=== Pistachio & Apricot Petit Gâteau · Roasted Apricot · Pistachio Mousse
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 95 · petits gâteaux
+tag Desserts / -
+## BASE & APRICOT
+Pain de Gênes | 500
+Apricots | 400
+Sugar | 40
+Vanilla pod | 1
+Yield | 850
+1. Cut 20 discs Ø 6 cm from the pain de Gênes (25 g).
+2. Halve the apricots; roast with sugar and vanilla at 190 °C 12 min; dice 1 cm; fill 4 cm moulds 20 g; freeze.
+## PISTACHIO MOUSSE
+Milk 3% | 200
+Egg yolks | 60
+Sugar | 50
+Pistachio paste | 100
+Gelatine leaves | 5
+Cream 35% | 450
+Yield | 860
+1. Cook milk, yolks and sugar to 84 °C; add gelatine and pistachio paste; blend; cool to 28 °C; fold in soft-whipped cream.
+2. Pipe 40 g into Ø 7 cm moulds; insert apricot; close with sponge; freeze −18 °C 6 h.
+## FINISH
+White chocolate | 150
+Cocoa butter | 100
+Pistachios | 40
+Yield | 290
+1. Spray green-tinted white chocolate and cocoa butter (60/40) at 40 °C onto frozen pieces; chopped pistachio band. Defrost at 0–4 °C 3 h.
+2. To serve: 1 piece (≈ 95 g) at 4–6 °C.
+st Frozen −18 °C 1 month; finished 0–4 °C 48 h.
+
+=== Mont Blanc · Chestnut Cream · Meringue · Chantilly · Cassis
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 90 · petits gâteaux
+tag Desserts / -
+## MERINGUE
+Egg whites | 100
+Sugar | 100
+Icing sugar | 100
+Yield | 280
+1. Whip whites with sugar to stiff; fold in icing sugar; pipe 20 discs Ø 6 cm; dry at 90 °C 2 h.
+## CHESTNUT CREAM
+Chestnut purée, sweetened | 800
+Butter | 120
+Rum | 20
+Yield | 940
+1. Beat the purée smooth; add the soft butter and rum; pass through a sieve.
+## CHANTILLY & CASSIS
+Cream 35% | 400
+Icing sugar | 30
+Vanilla pod | 1
+Blackcurrant jam | 100
+Yield | 530
+1. Whip cream, sugar and vanilla to firm peaks.
+2. On each meringue: 5 g cassis jam, a 25 g dome of chantilly, then 45 g chestnut cream piped through a vermicelli nozzle all over; dust with icing sugar.
+3. To serve: 1 Mont Blanc (≈ 90 g) at 4–8 °C within 12 h (meringue softens).
+st Meringues airtight 1 week. Chestnut cream 0–4 °C 5 days. Assembled 0–4 °C 12 h.
+
+=== Paris-Brest Individuel · Praliné Mousseline · Craquelin Choux
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 90 · petits gâteaux
+tag Desserts / -
+## CHOUX & CRAQUELIN
+Pâte à choux | 600
+Craquelin | 150
+Almonds, flaked | 40
+Yield | 650
+1. Pipe 20 rings Ø 8 cm (30 g); top with a 2 mm craquelin ring and flaked almonds.
+2. Bake at 170 °C (fan) 30 min without opening the door; cool.
+## PRALINÉ MOUSSELINE
+Milk 3% | 400
+Egg yolks | 80
+Sugar | 80
+Corn starch | 35
+Butter | 250
+Praliné paste (50 %) | 200
+Yield | 1000
+1. Make a crème pâtissière with milk, yolks, sugar and starch; boil 1 min; add 100 g butter; cover; chill below 10 °C within 90 min.
+2. Beat the cold pâtissière smooth; add the remaining soft butter and praliné; whip 5 min until airy.
+3. Split the rings; pipe 50 g mousseline in rosettes; close; dust with icing sugar.
+4. To serve: 1 piece (≈ 90 g) at 8–12 °C.
+st Filled 0–4 °C 24 h. Shells airtight 48 h or −18 °C 1 month.
+
+=== Saint-Honoré Individuel · Puff Base · Caramelised Choux · Vanilla Chiboust
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 95 · petits gâteaux
+tag Desserts / -
+## BASE & CHOUX
+Inverted puff pastry | 400
+Pâte à choux | 400
+Sugar | 300
+Water | 80
+Yield | 1000
+1. Cut 20 discs Ø 8 cm of puff 2.5 mm; dock; pipe a choux ring on the edge; bake at 180 °C 25 min.
+2. Bake 60 small choux (Ø 2.5 cm) at 170 °C 22 min.
+3. Cook the sugar and water to a golden caramel (165 °C); dip the choux tops; set upside down on a mat.
+## CHIBOUST & FILLING
+Milk 3% | 300
+Egg yolks | 100
+Sugar | 220
+Corn starch | 25
+Vanilla pod | 2
+Gelatine leaves | 4
+Egg whites | 120
+Cream 35% | 300
+Yield | 1100
+1. Make a vanilla crème pâtissière with milk, yolks, 60 g sugar and starch; add gelatine.
+2. Cook 160 g sugar with 40 g water to 118 °C; whisk into the whites (Italian meringue); fold into the warm crème (Chiboust).
+3. Fill the small choux with 8 g chiboust; fix 3 on each base with caramel; pipe 35 g chiboust in the centre with a Saint-Honoré nozzle; top with 10 g chantilly from the whipped cream.
+4. To serve: 1 piece (≈ 95 g) at 4–8 °C within 8 h.
+st Assembled 0–4 °C 8 h (caramel softens after).
+
+=== Pear, Caramel & Vanilla Petit Gâteau · Speculoos Base
+at Pâtisserie Boutique / Entremets & Petits Gâteaux · N 20 · pg 95 · petits gâteaux
+tag Desserts / -
+## BASE & PEAR
+Speculoos biscuits | 200
+Butter | 60
+Pears | 500
+Butter, clarified | 30
+Sugar | 50
+Yield | 780
+1. Blitz the biscuits with melted butter; press 12 g into Ø 6 cm rings; chill.
+2. Cut the pears into 1 cm dice; caramelise with sugar and butter 5 min; drain; fill 4 cm moulds 20 g; freeze.
+## VANILLA MOUSSE & CARAMEL
+Milk 3% | 200
+Egg yolks | 60
+Sugar | 50
+Vanilla pod | 2
+Gelatine leaves | 5
+Cream 35% | 450
+Salted caramel crémeux | 300
+Yield | 1100
+1. Cook milk, yolks, sugar and vanilla to 84 °C; add gelatine; cool to 28 °C; fold in soft-whipped cream.
+2. Pipe 40 g mousse into Ø 7 cm moulds; add pear insert and 15 g caramel crémeux; close with base; freeze −18 °C 6 h.
+3. Unmould; glaze with 20 g white mirror glaze tinted caramel or spray; defrost at 0–4 °C 3 h.
+4. To serve: 1 piece (≈ 95 g) at 4–6 °C.
+st Frozen −18 °C 1 month; finished 0–4 °C 48 h.
+
+=== Tarte au Chocolat Noir · Sablé Cacao · Dark Ganache · Fleur de Sel
+at Pâtisserie Boutique / Modern Tarts · N 20 · pg 80 · tartlets
+tag Desserts / -
+## SABLÉ CACAO
+Plain flour | 220
+Cocoa powder | 30
+Butter | 150
+Icing sugar | 90
+Ground almonds | 30
+Eggs | 50
+Salt | 2
+Yield | 560
+1. Make a sablée by the sablage method; chill; roll 2.5 mm; line 20 rings Ø 8 cm; bake at 160 °C 16 min.
+## GANACHE
+Cream 35% | 400
+Glucose syrup | 40
+Dark chocolate 70% | 400
+Butter | 60
+Sea salt flakes | 4
+Yield | 900
+1. Boil the cream and glucose; pour over the chocolate; emulsify; add butter at 40 °C.
+2. Fill the cases at 35 °C (45 g); set at 15–18 °C 2 h.
+3. To serve: 1 tartlet (≈ 80 g) at 15–18 °C, a few salt flakes and a cocoa nib; never serve fridge-cold.
+st 15–18 °C 48 h, covered; 0–4 °C 5 days (temper 30 min).
+
+=== Boutique Tarte Fine aux Pommes · Inverted Puff · Apple Rosace · Calvados Caramel
+at Pâtisserie Boutique / Modern Tarts · N 20 · pg 90 · tartlets
+tag Desserts / -
+## BASE
+Inverted puff pastry | 600
+Apple & cinnamon compote | 300
+Yield | 880
+1. Roll the puff 2.5 mm; cut 20 discs Ø 11 cm; dock; chill. Spread 15 g compote on each.
+## APPLES & CARAMEL
+Apples | 1500
+Butter | 100
+Sugar | 120
+Cream 35% | 100
+Calvados | 20
+Yield | 1700
+1. Peel, core and slice the apples 1.5 mm on the mandoline; lay overlapping in a rosace (60 g per tart); brush with melted butter; sprinkle 4 g sugar.
+2. Bake at 200 °C 20–25 min until caramelised at the edges.
+3. Make a dry caramel with the rest of the sugar; add cream and Calvados; boil 1 min.
+4. To serve: 1 warm tart (≈ 90 g), 8 g caramel brushed on; serve at 50–60 °C with crème fraîche optional.
+st Unbaked prepared bases 0–4 °C 24 h. Baked: same day; re-warm 160 °C 4 min.
+
+=== Strawberry & Pistachio Tart · Pistachio Frangipane · Vanilla Diplomate
+at Pâtisserie Boutique / Modern Tarts · N 20 · pg 95 · tartlets
+tag Desserts / -
+## BASE & FRANGIPANE
+Pâte sucrée | 500
+Butter | 80
+Sugar | 80
+Eggs | 80
+Ground almonds | 60
+Pistachio paste | 40
+Plain flour | 15
+Yield | 850
+1. Line 20 rings Ø 8 cm with sucrée 2.5 mm; blind bake at 160 °C 12 min.
+2. Beat butter, sugar, eggs, almonds, pistachio paste and flour; pipe 15 g into each case; bake at 165 °C 12 min.
+## DIPLOMATE & FRUIT
+Crème diplomate | 500
+Strawberries | 800
+Fruit glaze gel | 80
+Pistachios | 30
+Yield | 1400
+1. Pipe 25 g diplomate in a dome; cover with halved strawberries (40 g) cut side out; brush with glaze gel; chopped pistachio.
+2. To serve: 1 tart (≈ 95 g) at 4–8 °C within 12 h.
+st Baked cases airtight 72 h. Finished tarts 0–4 °C 12 h.
+
+=== Passion Fruit & Raspberry Tart · Coconut Sablé · Passion Crémeux · Raspberry Gel
+at Pâtisserie Boutique / Modern Tarts · N 20 · pg 85 · tartlets
+tag Desserts / -
+## COCONUT SABLÉ
+Plain flour | 220
+Desiccated coconut | 50
+Butter | 140
+Icing sugar | 90
+Eggs | 50
+Yield | 550
+1. Sablage; chill; line 20 rings Ø 8 cm; bake at 160 °C 15 min.
+## FILLING
+Passion fruit crémeux | 700
+Raspberry purée | 200
+Sugar | 30
+Agar-agar | 3
+Raspberries | 300
+Yield | 1230
+1. Boil the purée with sugar and agar 1 min; set; blend to a fluid gel.
+2. Pipe 5 g gel in each case; fill with 35 g crémeux; level; chill 2 h.
+3. To serve: 1 tart (≈ 85 g) with 3 raspberries and dots of gel at 4–8 °C.
+st Cases airtight 72 h. Finished 0–4 °C 24 h.
+
+=== Pecan & Maple Tart · Brown Butter · Bourbon Cream
+at Pâtisserie Boutique / Modern Tarts · N 20 · pg 90 · tartlets
+tag Desserts / -
+## BASE
+Pâte sablée | 500
+Yield | 500
+1. Line 20 rings Ø 8 cm 2.5 mm; blind bake at 160 °C 12 min.
+## FILLING
+Butter | 120
+Maple syrup | 300
+Dark brown sugar | 150
+Eggs | 200
+Vanilla extract | 5
+Salt | 2
+Pecans | 350
+Yield | 1100
+1. Brown the butter to noisette; cool to 40 °C; whisk with syrup, sugar, eggs, vanilla and salt.
+2. Lay 17 g pecans in each case; fill with 35 g mixture; bake at 160 °C 18–20 min until set with a slight wobble (core ≥ 72 °C).
+## BOURBON CREAM
+Cream 35% | 300
+Icing sugar | 20
+Bourbon | 15
+Yield | 330
+1. Whip to soft peaks.
+2. To serve: 1 tart (≈ 90 g) at room temperature, 15 g bourbon cream quenelle.
+st Tarts airtight room temperature 48 h; 0–4 °C 5 days. Cream 0–4 °C 24 h.
