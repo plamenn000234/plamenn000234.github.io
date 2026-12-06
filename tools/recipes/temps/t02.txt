@@ -1,0 +1,122 @@
+@@ 60ce96ad
+- Blanch the broad beans 90 s; refresh; => Blanch the broad beans in boiling salted water (100 °C) 90 s; refresh in iced water;
+- Grill 10 sourdough slices of 50 g; rub with garlic. => Grill 10 sourdough slices of 50 g at 220–250 °C 1 min per side; rub with garlic.
+@@ 1007bdfb
+- Blanch in boiling salted water with 10 g oil 1–2 min; drain; plate. => Blanch in boiling salted water (100 °C) with 10 g oil 1–2 min; drain; plate.
+- fry in the remaining oil until golden; lift out. => fry in the remaining oil at 150–160 °C until golden; lift out.
+@@ 18b70631
+- prove 1 h. => prove 1 h at 28–30 °C.
+- Steam over high heat 12 min; do not open lid for 2 min after. => Steam over rapidly boiling water (100 °C) 12 min; filling core ≥ 75 °C; do not open lid for 2 min after.
+@@ 59415447
+- Dough: flour with half boiling, half cold water; => Dough: flour with half boiling (100 °C), half cold water;
+- Pan-fry in oil 3 min per side => Pan-fry in oil at 170–180 °C 3 min per side
+@@ 6903e41f
+- cook covered 12 min, rest 10 min. => cook covered 12 min (100 °C, all water absorbed), rest 10 min.
+- cool 15 min. => cool 15 min; hold at room temperature max 4 h, or below 5 °C (cooked rice must not sit at 10–50 °C).
+- Grill onigiri on medium 4–5 min per side => Grill onigiri at 200–220 °C 4–5 min per side
+@@ 037ca184
+- Grill the bread slices; rub with garlic. => Grill the bread slices at 220–250 °C 1 min per side; rub with garlic.
+@@ 737abff7
+- Pick over crab twice on a cold tray for shell. => Pick over crab twice on a cold tray (crab ≤ 4 °C) for shell.
+- Toast thin sourdough fingers; spread; cut 1 per plate. => Toast thin sourdough fingers at 180 °C 4–5 min; spread; cut 1 per plate.
+@@ 9109a586
+- Fan 40 g duck per plate; => Fan 40 g duck (kept at 0–4 °C until plating) per plate;
+- Boil juice, sugar, agar 1 min; set; => Boil juice, sugar, agar at 100 °C 1 min; set below 35 °C, then 0–4 °C;
+@@ 2a478574
+- Temper slices 10 min at room temperature (fat becomes translucent). => Temper slices 10 min at room temperature (from 0–4 °C to ≈ 16 °C; fat becomes translucent); back in the fridge if not served within 2 h.
+@@ c4c01001
+- simmer in water 30 min until soft. => simmer in water at 95 °C 30 min until soft.
+- Cook low 60–90 min, stirring, until deep amber => Cook low (mass at 103–105 °C) 60–90 min, stirring, until deep amber
+@@ 01d50cbd
+- Blanch the peas 1 min; refresh; => Blanch the peas in boiling salted water (100 °C) 1 min; refresh in iced water;
+- Toast oiled sourdough slices. => Toast oiled sourdough slices at 220 °C 1–2 min per side.
+@@ dfa7fdfa
+- Add coconut milk; boil; add mussels; cover 3–4 min until opened => Add coconut milk; boil (100 °C); add mussels; cover 3–4 min until opened (meat ≥ 75 °C)
+@@ e94d3e9b
+- Slice belly 12 g; shape nigiri (15 g shari). => Slice belly 12 g (fish from 0–2 °C; previously frozen at −20 °C 24 h for raw service); shape nigiri (15 g shari).
+@@ 79b6aa6b
+- Fill with crab bound in mayo, avocado and cucumber; => Fill with crab bound in mayo (kept at 0–4 °C), avocado and cucumber;
+@@ 84d3fd3d
+- Simmer soaked shiitake in soy, mirin and sugar; slice. => Simmer soaked shiitake in soy, mirin and sugar at 95 °C 15 min; cool below 10 °C within 90 min; slice.
+- make thin tamago batons. => make thin tamago batons (omelette cooked through, ≥ 70 °C; held at 0–4 °C).
+@@ 191d42bc
+- Fill with 15 g ikura or spicy tuna => Fill with 15 g ikura or spicy tuna (both from 0–2 °C; tuna previously frozen at −20 °C 24 h)
+@@ d19bf59a
+- Lay a single baton of tuna (with wasabi) => Lay a single baton of tuna (from 0–2 °C; with wasabi)
+@@ 92164185
+- Cook with the water (1 : 1.1); rest 10 min. => Cook with the water (1 : 1.1) covered at a simmer 12 min; rest 10 min.
+- Hold at body temperature under a damp cloth; discard 4 h after mixing. => Hold at 30–37 °C (body temperature) under a damp cloth; discard 4 h after mixing.
+@@ 60a13e8d
+- Cut saku against the grain at 45° into 10–12 g slices. => Cut saku (0–2 °C; previously frozen at −20 °C 24 h where served raw) against the grain at 45° into 10–12 g slices.
+@@ 9ffaa85e
+- Lay thin slices diagonally => Lay thin slices of fish (from 0–2 °C) diagonally
+@@ ae370095
+- Half sheet nori in the left hand; => Half sheet nori in the left hand; fish from 0–2 °C, cut to order;
+@@ af115872
+- Cook with the water (1 : 1.1); rest 10 min. => Cook with the water (1 : 1.1) covered at a simmer 12 min; rest 10 min.
+- Warm the vinegar, sugar and salt to dissolve (sushizu). => Warm the vinegar, sugar and salt to 60 °C to dissolve (sushizu); do not boil.
+@@ 0a878960
+- Spread 60 g in shallow dishes; chill. => Spread 60 g in shallow dishes; chill at 0–4 °C.
+- Heat the butter until foaming; => Heat the butter until foaming (≈ 130 °C);
+@@ b2971eb4
+- Cook onion in oil 10 min; add rice, grated tomato, nuts, currants, spices, sugar and salt; cool; add herbs. => Cook onion in oil 10 min; add rice, grated tomato, nuts, currants, spices, sugar and salt; cool below 10 °C within 90 min; add herbs.
+- simmer 30 min. Cool in the pan. => simmer at 95 °C 30 min. Cool in the pan, then below 10 °C within 90 min.
+@@ 9c7eca52
+- Boil the eggs 9 min; cool; quarter. => Boil the eggs (100 °C) 9 min; cool in iced water to below 10 °C; quarter.
+@@ 43f63027
+- boil 1 h 30 min until very soft; => boil at 100 °C 1 h 30 min until very soft;
+- Chill 4 h. => Chill 4 h at 0–4 °C (below 10 °C within 90 min).
+@@ 01b142aa
+- Blanch vine leaves 2 min; refresh; => Blanch vine leaves in boiling water (100 °C) 2 min; refresh;
+- simmer covered 45 min. Cool in the pan. => simmer covered at 95 °C 45 min. Cool in the pan, then below 10 °C within 90 min.
+@@ e0b9231c
+- lay 75 g overlapping on cold plates. => lay 75 g overlapping on plates chilled to 0–4 °C.
+@@ fe29affc
+- Chill, stirring now and then, until spreadable; label with date. => Chill to 0–4 °C (below 10 °C within 90 min), stirring now and then, until spreadable; label with date.
+- toast on the grill. => toast on the grill at 220–250 °C.
+@@ 38729d94
+- Boil potatoes in their skins; slice warm 1 cm. => Boil potatoes in their skins at 95–100 °C 20–25 min until a knife passes; slice warm 1 cm.
+- Render lardons until crisp; => Render lardons in a pan at medium heat (≈ 160 °C) until crisp;
+@@ bdd2a7b2
+- Poach eggs 3 min in acidulated water. => Poach eggs 3 min in acidulated water at 85–90 °C.
+- Render lardons until crisp; => Render lardons in a pan at medium heat (≈ 160 °C) until crisp;
+@@ d40e0923
+- salt and drain 10 min. => salt and drain 10 min at 0–4 °C.
+@@ 475f3298
+- soak in iced water for 10 min and drain well. => soak in iced water (≤ 4 °C) for 10 min and drain well.
+@@ fe0deb5f
+- soak in ice water 10 min; drain well. => soak in ice water (≤ 4 °C) 10 min; drain well.
+@@ 2a449a6c
+- Drain the mozzarella well and slice to the same thickness. => Drain the mozzarella well (from 0–4 °C; temper 20 min to ≈ 14 °C) and slice to the same thickness.
+@@ ea6f628f
+- ice water 15 min; drain well. => ice water (≤ 4 °C) 15 min; drain well.
+@@ 1cf45160
+- Boil potatoes; blanch beans, cabbage, sprouts and carrot separately; chill. => Boil potatoes (100 °C); blanch beans, cabbage, sprouts and carrot separately; chill below 10 °C within 90 min.
+- Fry tempeh and tofu slices golden. => Fry tempeh and tofu slices at 170–180 °C until golden.
+- simmer 3 min. => simmer at 90 °C 3 min.
+@@ b28b7b94
+- Boil the noodles 1–2 min; rinse under cold water; drain well. => Boil the noodles at 100 °C 1–2 min; rinse under cold water to below 10 °C; drain well.
+@@ 6110578b
+- keep on ice. => keep on ice (≤ 4 °C).
+@@ d3ddc361
+- Top the beans; blanch 3 min; => Top the beans; blanch in boiling salted water (100 °C) 3 min;
+@@ 293e628f
+- simmer covered 1 h 15 min. => simmer covered at 90–95 °C 1 h 15 min.
+- simmer 25 min until beef is tender. => simmer 25 min until beef is tender; boil before service (core ≥ 75 °C), hold ≥ 63 °C.
+@@ 67dba7fe
+- Roast the shells in oil and butter 8 min; => Roast the shells in oil and butter (pan ≈ 180 °C) 8 min;
+- simmer 40 min. => simmer at 90–95 °C 40 min.
+@@ df21b0fa
+- Simmer very gently 1 h 30. => Simmer very gently (85–90 °C) 1 h 30.
+@@ 4aedb3ae
+- simmer 25–30 min. Remove the herbs => simmer at 95 °C 25–30 min. Remove the herbs
+- Gratinate under the salamander until golden; serve at once. => Gratinate under a 250 °C salamander 2–3 min until golden (soup ≥ 75 °C); serve at once.
+@@ 11944f00
+- Open the mussels with wine and half the shallot, covered, 3 min. => Open the mussels with wine and half the shallot, covered, at full boil (100 °C) 3 min; discard any that stay closed.
+- bring back to a simmer; => bring back to a simmer (≥ 75 °C);
+@@ ae0d6289
+- Simmer shin and bones in water 2 h 30 min, skimming; => Simmer shin and bones in water at 90 °C 2 h 30 min, skimming;
+- Boil diced potatoes in the broth 15 min. => Boil diced potatoes in the broth at 100 °C 15 min.
+@@ 44911598
+- Blend prawns, egg white and salt very cold; => Blend prawns, egg white and salt very cold (mix ≤ 4 °C);
+- Boil ravioli 3 min; => Boil ravioli in salted water at 100 °C 3 min (filling core ≥ 63 °C);

@@ -1,0 +1,105 @@
+@@ 812d7ef2
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 1e155c94
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 68e37e74
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 7e603346
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ a499c95e
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 1429415f
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ e7fb6144
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ f548e769
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 1c26e22b
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 5d9e1a44
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 0093fe28
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 89723f51
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 2f3bb376
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 5e85fcf5
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 12a2ba53
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 82b90e12
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 389cc641
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 0943e80d
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ bf878e0e
+- Weigh AP on a calibrated scale; => Work in a cutting room ≤ 12 °C with product core ≤ 4 °C (fish and shellfish ≤ 2 °C), max 30 min out of chill; weigh AP on a calibrated scale;
+@@ 99f067c3
+- blanch in salted boiling water: tails 3 min, claws 5 min; ice bath. => blanch in salted boiling water (100 °C): tails 3 min, claws 5 min; ice bath to below 5 °C.
+@@ 3799965e
+- Fry the garlic, onion and carrot in the oil 3 min. => Fry the garlic, onion and carrot in the oil at ≈ 150 °C 3 min.
+- Fill sterilised jars hot; seal; cool. => Fill sterilised jars hot (≥ 85 °C); seal; cool, then 0–4 °C.
+@@ babc3d59
+- Poach the pears gently 5–8 min until just tender. => Poach the pears gently at 85–90 °C 5–8 min until just tender.
+- Reduce the liquor 5 min; pour over; seal. => Reduce the liquor 5 min; pour over at ≥ 85 °C; seal.
+@@ d43e7a08
+- Melt butter slowly over low heat; skim foam. => Melt butter slowly over low heat (≈ 90 °C); skim foam.
+- keep at a gentle simmer 20–25 min => keep at a gentle simmer (110–120 °C) 20–25 min
+- until solids are hazelnut brown and it smells nutty, 6–8 min. => until solids are hazelnut brown (≈ 150 °C) and it smells nutty, 6–8 min.
+@@ f497ffc7
+- Bring milk and cream to a full boil, stirring. => Bring milk and cream to a full boil (≈ 95–100 °C), stirring.
+- soak in ice water 30 min to firm; => soak in ice water (≤ 4 °C) 30 min to firm;
+@@ b5ab0091
+- Dry-roast each spice separately on low heat until fragrant: => Dry-roast each spice separately on low heat (pan ≈ 140 °C) until fragrant:
+@@ 0068be39
+- Thaw the spinach; squeeze very dry (220 g net). => Thaw the spinach at 0–4 °C overnight; squeeze very dry (220 g net).
+@@ 157f15d5
+- Whisk the eggs, squid ink and oil. => Whisk the eggs, squid ink and oil (eggs and ink from 0–4 °C).
+@@ 85b73f29
+- in a dry pan 2 min until fragrant. => in a dry pan at ≈ 140 °C 2 min until fragrant.
+@@ e27d5a73
+- in a dry pan 2 min until fragrant. => in a dry pan at ≈ 140 °C 2 min until fragrant.
+@@ 1564e804
+- Simmer the bottoms in the blanc 15–20 min until a knife goes in easily; cool in the liquor. => Simmer the bottoms in the blanc at 95 °C 15–20 min until a knife goes in easily; cool in the liquor below 10 °C within 90 min.
+@@ a7683166
+- Blanch from cold water, boil 1 min, drain; => Blanch from cold water, boil (100 °C) 1 min, drain;
+- Simmer in the syrup (sugar and water) 10 min until translucent. => Simmer in the syrup (sugar and water) at 103–105 °C 10 min until translucent.
+@@ dc1ad249
+- Wash the leek greens; cut into 12 cm sheets. => Wash the leek greens; cut into 12 cm sheets; keep herbs and leek at 0–4 °C until tying.
+@@ d028433d
+- Season fries within 30 s of leaving the fryer, => Season fries within 30 s of leaving the 175–180 °C fryer,
+@@ afde6856
+- Store in a labelled shaker and a sealed tub; => Store in a labelled shaker and a sealed tub, dry, at ≤ 20 °C;
+@@ 092d27e2
+- Wash; peel onion and carrot; string the celery. => Wash; peel onion and carrot; string the celery; keep cut vegetables at 0–4 °C.
+@@ cfb41fed
+- Pass through a sieve; store airtight. => Pass through a sieve; store airtight at 15–20 °C.
+@@ 766e4592
+- Bring to the boil, stirring until clear; boil 1 min; skim. => Bring to the boil (≈ 102–103 °C), stirring until clear; boil 1 min; skim.
+- Cool; bottle in a sanitised bottle. => Cool below 25 °C; bottle in a sanitised bottle; keep at 0–4 °C.
+@@ 64934d7e
+- Clean pans and utensils, fresh fryer oil; => Clean pans and utensils, fresh fryer oil (fry at 170–180 °C);
+@@ 7c70ea23
+- Test hot food at serving temperature; => Test hot food at serving temperature (≥ 63 °C) and cold food at 0–5 °C;
+@@ af146cea
+- Keep the fish on ice. => Keep the fish on ice (core ≤ 2 °C).
+@@ 78e929dd
+- Rinse the tongues in 3 % salted ice water 10 s => Rinse the tongues in 3 % salted ice water (≤ 4 °C) 10 s
+@@ 5f296d20
+- until bubbling and caramelised, 3 min. => until bubbling and caramelised (≈ 120 °C), 3 min.
+- Scoop the ice cream into cold bowls. => Scoop the ice cream (from −18 °C, tempered to −12 °C) into cold bowls.
+@@ ac99a2be
+- Steam 20 min or microwave => Steam over boiling water (100 °C) 20 min or microwave
+@@ 76df57ef
+- Steam 25 min, stirring => Steam over boiling water (100 °C) 25 min, stirring
+@@ 1e64af22
+- proof 45 min until 1.5×. => proof 45 min at 28–30 °C until 1.5×.
+- Beat in butter; chill until firm; => Beat in butter (custard ≥ 82 °C before chilling); cool below 10 °C within 90 min; chill at 0–4 °C until firm;
+- steam high 10 min; => steam over rapidly boiling water (100 °C) 10 min;
+@@ 6ed6915a
+- steam coconut with salt and water 5 min. => steam coconut with salt and water over boiling water (100 °C) 5 min.
+- Boil until floating + 1 min; => Boil (100 °C) until floating + 1 min;
+@@ 25a4dd60
+- Heat the taiyaki pan over medium heat; brush with oil. => Heat the taiyaki pan over medium heat to ≈ 180 °C; brush with oil.

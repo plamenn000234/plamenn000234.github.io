@@ -1,0 +1,134 @@
+@@ ffd8caa8
+- stew in oil, covered, 25 min until very soft. => stew in oil, covered, on low heat (≈ 100 °C in the pan) 25 min until very soft.
+- Poach 10 eggs in the simmering soup 3–4 min (or separately). => Poach 10 eggs in the soup at 85–90 °C 3–4 min (or separately) until the white is set.
+@@ 44120e89
+- Bring well-seasoned broth (Brodo di Carne) to a gentle boil. => Bring well-seasoned broth (Brodo di Carne) to a gentle boil (98–100 °C).
+@@ 75b43406
+- simmer 20 min. => simmer at 95 °C 20 min.
+- Rest 5 min: it should be thick (all'onda). => Rest 5 min: it should be thick (all'onda). Serve ≥ 63 °C; or cool below 10 °C within 90 min.
+@@ b024a700
+- Sweat onion in butter and oil 8 min without colour. => Sweat onion in butter and oil at low heat (≈ 110 °C in the pan) 8 min without colour.
+- simmer 20–25 min until soft. => simmer at 95 °C 20–25 min until soft.
+@@ 51a41d36
+- fry in butter both sides until golden. => fry in butter at 160 °C both sides until golden.
+- Ladle 300 g boiling, well-seasoned broth => Ladle 300 g boiling (100 °C), well-seasoned broth
+@@ 0d055d62
+- Add stock; simmer 35 min; => Add stock; simmer at 90–95 °C 35 min;
+- Pan-roast tails in butter 40 s per side; halve. => Pan-roast tails in butter at ≈ 180 °C 40 s per side (core 50–55 °C, just opaque); halve.
+@@ f98574e1
+- Simmer with whole garlic cloves in the water 1.5 h until very soft. => Simmer with whole garlic cloves in the water at 95 °C 1.5 h until very soft.
+- Poach the eggs 3 min in simmering water. => Poach the eggs 3 min in water at 85–90 °C.
+@@ 087acf0c
+- rolling boil 10–12 h, topping up => rolling boil (100 °C) 10–12 h, topping up
+- Marinate soft-boiled eggs (6.5 min) in chashu liquid 12 h. => Marinate soft-boiled eggs (6.5 min in boiling water, then iced water to below 10 °C) in cooled chashu liquid at 0–4 °C 12 h.
+@@ a4711f09
+- Simmer beef in water 1 h 15 min, skimming; => Simmer beef in water at 90–95 °C 1 h 15 min, skimming;
+- simmer 5 min; finish with crushed garlic; season. => simmer 5 min (≥ 75 °C); finish with crushed garlic; season. Hold ≥ 63 °C or cool below 10 °C within 90 min.
+@@ 4f582ac5
+- reduce by one third. => reduce at a simmer (95 °C) by one third.
+- Cook fuži 3–4 min; => Cook fuži in boiling salted water (100 °C) 3–4 min;
+@@ 9722180e
+- Simmer covered 50–60 min until rice is soft; cool in the liquid. => Simmer covered at 95 °C 50–60 min until rice is soft; cool in the liquid, then below 10 °C within 90 min.
+@@ 2b9a278b
+- simmer 1 h; add potato 25 min. => simmer at 90–95 °C 1 h; add potato 25 min (lamb tender, core ≥ 75 °C).
+@@ 9cd6512f
+- ferment covered at room temperature 2–3 days until sour; => ferment covered at 20–25 °C 2–3 days until sour;
+- Pour in a spiral on a hot mitad/pan; => Pour in a spiral on a mitad/pan heated to ≈ 200 °C;
+@@ 15027a58
+- heat wine and lemon until steaming. => heat wine and lemon until steaming (≈ 70 °C).
+- Keep on a burner at a gentle simmer. => Keep on a burner at a gentle simmer (≈ 70–80 °C; above 85 °C it splits).
+@@ 66bafa83
+- Boil potato slices and cabbage ribbons in salted water 5 min; => Boil potato slices and cabbage ribbons in salted water (100 °C) 5 min;
+- Brown butter with crushed garlic and sage; => Brown butter (≈ 150 °C, nutty) with crushed garlic and sage;
+@@ f8a53f78
+- Cook diced apples with sugar, water, lemon and cinnamon 15 min; => Cook diced apples with sugar, water, lemon and cinnamon at a simmer (95 °C) 15 min;
+- Cook diced potatoes and macaroni together in salted water ≈ 10 min; drain. => Cook diced potatoes and macaroni together in salted water (100 °C) ≈ 10 min; drain.
+@@ 979748e9
+- Season water with Cajun, salt, bay, lemon, garlic, onion; boil. => Season water with Cajun, salt, bay, lemon, garlic, onion; bring to a rolling boil (100 °C).
+- → prawns 3 min. => → prawns 3 min (prawns opaque, core ≥ 63 °C).
+@@ be5d7672
+- render in butter until crisp; => render in butter at medium heat (≈ 160 °C) until crisp;
+- simmer 3 min, blend smooth. => simmer at 95 °C 3 min, blend smooth.
+- To order boil penne in salted water to al dente. => To order boil penne in salted water (100 °C, 10 g/L) to al dente.
+@@ 114e5dbe
+- Sauté wild mushrooms in batches in oil until golden; => Sauté wild mushrooms in batches in oil at ≈ 200 °C pan heat until golden;
+- spread on trays, chill, finish to order. => spread 2 cm on trays, cool below 10 °C within 90 min, finish to order to ≥ 75 °C.
+@@ 3520c987
+- boil in salted water 20 min until very soft. => boil in salted water (100 °C) 20 min until very soft.
+@@ 191ac1cf
+- Freeze ≥ 4 h until hard. => Freeze at −18 °C or below ≥ 4 h until hard.
+@@ aaef98fd
+- Flake salmon into large pieces; check for bones; => Flake salmon (kept at 0–4 °C) into large pieces; check for bones;
+- Spread on rye; halve; box with leaves, slaw and salmon. => Spread on rye; halve; box with leaves, slaw and salmon; chill boxes at 0–4 °C within 30 min of assembly.
+@@ b9abdb5c
+- Blanch leaves 10 s, ice, squeeze dry. => Blanch leaves in boiling water (100 °C) 10 s, ice, squeeze dry.
+- Simmer in salted water 10 min until just tender; drain, dry. => Simmer in salted water at 95 °C 10 min until just tender; drain, dry.
+- Sear in oil 3 min per side until deep golden; season. => Sear in oil at 190–200 °C 3 min per side until deep golden; season.
+@@ 3bf4cae2
+- boil in salted water with turmeric 20 min; drain. => boil in salted water with turmeric (100 °C) 20 min; drain.
+- add jackfruit and coconut milk; simmer 20 min. => add jackfruit and coconut milk; simmer at 90–95 °C 20 min; hold ≥ 63 °C.
+@@ 1371ea55
+- Bring dashi to a simmer; add soy, mirin and sugar; simmer 2 min; keep hot. => Bring dashi to a simmer (90 °C); add soy, mirin and sugar; simmer 2 min; keep hot at ≥ 75 °C.
+- Soft-boil eggs 6.5 min; peel. => Soft-boil eggs in boiling water (100 °C) 6.5 min; chill in iced water; peel.
+@@ 2c6dc220
+- add clove-studded onion, herbs and salt; simmer 2 h. => add clove-studded onion, herbs and salt; simmer at 85–90 °C 2 h (thigh and stuffing core ≥ 75 °C).
+@@ 9950fc5f
+- slice 1 cm × 12 cm strips; chill. => slice 1 cm × 12 cm strips; chill at 0–4 °C.
+- Guests grill on a hot plate until crisp both sides; => Guests grill on a hot plate (220–250 °C) until crisp both sides and cooked through (no pink);
+@@ ef395a9a
+- heat in the nabe until just before boiling; => heat in the nabe to 90 °C, just before boiling;
+- Guests swish each slice in barely simmering broth (shabu-shabu) until just pink; => Guests swish each slice in barely simmering broth (90–95 °C) until just pink; pork always cooked until no pink remains;
+@@ 44019eeb
+- Marinate kalbi and harami in yakiniku tare (15% of weight) 30 min; => Marinate kalbi and harami in yakiniku tare (15% of weight) 30 min at 0–4 °C;
+- Grill on a charcoal or gas table grill; => Grill on a charcoal or gas table grill at 250–300 °C (grate);
+@@ 589618b4
+- simmer 20 min until tender. => simmer at 95 °C 20 min until tender.
+- simmer 15 min until red oil floats; season. => simmer at 95 °C 15 min until red oil floats; season; hold both ≥ 63 °C.
+@@ 9e3d63eb
+- Arrange tomatoes on chilled plates; => Arrange tomatoes on plates chilled to 0–4 °C;
+@@ ce088ff8
+- Melt together on low heat; balance sour-sweet-salty; cool. => Melt together on low heat (≈ 80 °C); balance sour-sweet-salty; cool below 10 °C.
+- Wok very hot: oil, => Wok very hot (≈ 250 °C): oil,
+- prawns 1 min. => prawns 1 min until opaque (core ≥ 63 °C).
+@@ 3536d035
+- Purge clams 2 h in cold salted water (35 g/L); => Purge clams 2 h in cold salted water (35 g/L, ≤ 8 °C);
+- clams and wine, lid on, 2–3 min until open; => clams and wine, lid on, at full boil (100 °C) 2–3 min until open;
+@@ 6710b7f7
+- Simmer very low 2.5–3 h, topping up with stock; season. => Simmer very low (85–90 °C) 2.5–3 h, topping up with stock; season. Cool below 10 °C within 90 min if made ahead; reheat to ≥ 75 °C.
+- Cut tagliatelle 7–8 mm; boil 2 min; => Cut tagliatelle 7–8 mm; boil in salted water (100 °C) 2 min;
+@@ 48ccacec
+- Boil potatoes in their skins; peel and mash; cool. => Boil potatoes in their skins (100 °C) until tender; peel and mash; cool below 10 °C within 90 min.
+- Cook in salted water 4 min. => Cook in salted water at a gentle boil (98–100 °C) 4 min.
+@@ c0ad6009
+- Cut fettuccine 6 mm; boil 2 min in lightly salted water. => Cut fettuccine 6 mm; boil 2 min in lightly salted water (100 °C).
+@@ e66b5ff1
+- Purge clams 1 h in salted water; open in a covered pan => Purge clams 1 h in cold salted water (≤ 8 °C); open in a covered pan at full boil (100 °C)
+@@ c633aa25
+- (blanch 1 min) => (blanch 1 min in boiling salted water, 100 °C)
+- Cook 1 min less than the pack time; => Cook in boiling salted water (100 °C) 1 min less than the pack time;
+@@ 72e0c5dd
+- tray on semolina, chill 12 h (forms a skin). => tray on semolina, chill at 0–4 °C 12 h (forms a skin).
+- Poach in gently simmering salted water 3–4 min until they float + 1 min. => Poach in gently simmering salted water (90–95 °C) 3–4 min until they float + 1 min.
+@@ 109a6856
+- Passata; simmer 40 min; basil. => Passata; simmer at 90–95 °C 40 min (sausage core ≥ 75 °C); basil.
+- Boil pasta 8–10 min; => Boil pasta in salted water (100 °C) 8–10 min;
+@@ 338c912f
+- Warm the oil with the garlic and chilli over low heat; => Warm the oil with the garlic and chilli over low heat (≈ 90 °C, garlic must not brown);
+- Cook the orecchiette in water salted at 10 g/L until al dente => Cook the orecchiette in boiling water (100 °C) salted at 10 g/L until al dente
+@@ 76024037
+- warm in the oil on low heat 2 min; => warm in the oil on low heat (≈ 90 °C) 2 min;
+- toast on medium heat 6–8 min, => toast on medium heat (≈ 160 °C pan) 6–8 min,
+@@ 1f91a0e1
+- Heat gradually over medium heat until the fat has rendered and the guanciale is golden. => Heat gradually over medium heat (to ≈ 160 °C) until the fat has rendered and the guanciale is golden.
+- Cook the pasta in water salted at 10 g/L until al dente => Cook the pasta in boiling water (100 °C) salted at 10 g/L until al dente
+@@ f94d9386
+- Blanch fennel fronds/tops 5 min in the pasta water (keep water); chop. => Blanch fennel fronds/tops 5 min in the boiling pasta water (100 °C; keep water); chop.
+- 3 min to cook through; breadcrumbs. => 3 min to cook through (fish core ≥ 63 °C); breadcrumbs.
+@@ 2555268d
+- simmer 15 min until starting to break. => simmer at 95 °C 15 min until starting to break.
+- Off the heat: diced provola and Parmesan; => Off the heat (pasta still ≥ 75 °C): diced provola and Parmesan;
+@@ 9ef75b05
+- add passata, simmer 10 min. => add passata, simmer at 95 °C 10 min.
+- Cook penne in salted water 1 min less than packet time; => Cook penne in boiling salted water (100 °C) 1 min less than packet time;
+@@ e6513110
+- Add stock gradually 10 min; => Add hot stock (90 °C) gradually 10 min;
