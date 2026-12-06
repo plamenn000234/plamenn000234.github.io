@@ -16,6 +16,9 @@ rm -rf "$tmp"
 printf 'User-agent: *\nAllow: /og/\nDisallow: /\n' > app_dist/robots.txt
 # the old address checks this before it moves anyone here
 printf '{"app":"toquebook"}\n' > app_dist/alive.json
+# the Android app 3.1 checks this list and downloads changed tech cards from toquebook-app.pages.dev
+cp drops.json app_dist/
+python3 tools/data_manifest.py app_dist
 cat > app_dist/_headers <<'H'
 /*
   Strict-Transport-Security: max-age=31536000
@@ -29,6 +32,17 @@ cat > app_dist/_headers <<'H'
 /alive.json
   Access-Control-Allow-Origin: *
   Cache-Control: no-store
+/data.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+/index.json
+  Access-Control-Allow-Origin: *
+/learn.json
+  Access-Control-Allow-Origin: *
+/drops.json
+  Access-Control-Allow-Origin: *
+/r/*
+  Access-Control-Allow-Origin: *
 /v3/sw.js
   Cache-Control: no-cache
 /v3/ok.json

@@ -3,7 +3,9 @@
 import { fold, key, splitName } from "./util";
 import { read, write, KEYS } from "./store.svelte";
 
-export const ROOT = new URL("../", location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "")).href; // site root, one level above /v3/
+import { ROOT } from "./root";
+export { ROOT };
+import { getData } from "./data";
 export type Product = [name: string, sec: number, unit: string, k: number, per: number, note: string];
 export interface Recipe {
   id: string; name: string; t: string; s: string; f: number; sub: string; N: number; pg: number; pu: string;
@@ -34,7 +36,7 @@ export const mineList = () => mine;
 export const libCollections = () => D.folders.length - (MINE_F >= 0 ? 1 : 0);
 
 export async function load() {
-  const res = await fetch(ROOT + "index.json");
+  const res = await getData("index.json");
   if (!res.ok) throw new Error("index.json " + res.status);
   const j = await res.json();
   D.v = j.v; D.sections = j.sections; D.folders = j.folders; D.products = j.products;
@@ -116,10 +118,10 @@ export async function detail(r: Recipe): Promise<Detail> {
     const u = mine.find((x) => x.id === r.id); if (!u) return { c: [] };
     return { yl: "", c: u.ing.length || u.steps.length ? [["", [], u.ing.map((x) => [x[0], x[1]] as [string, number | string]), u.steps]] : [], st: u.st || "", al: "", nu: null };
   }
-  if (!cache.has(slug)) cache.set(slug, fetch(ROOT + "r/" + slug + ".json").then((x) => { if (!x.ok) throw new Error("http"); return x.json(); }).catch((e) => { cache.delete(slug); throw e; }));
+  if (!cache.has(slug)) cache.set(slug, getData("r/" + slug + ".json").then((x) => { if (!x.ok) throw new Error("http"); return x.json(); }).catch((e) => { cache.delete(slug); throw e; }));
   const all = await cache.get(slug)!;
   if (!all[r.id]) { // a saved copy older than index.json: ask the network once
-    const x = await fetch(ROOT + "r/" + slug + ".json?fresh=1").then((y) => (y.ok ? y.json() : null)).catch(() => null);
+    const x = await getData("r/" + slug + ".json", true).then((y) => (y.ok ? y.json() : null)).catch(() => null);
     if (x) { cache.set(slug, Promise.resolve(x)); return x[r.id]; }
   }
   return all[r.id];

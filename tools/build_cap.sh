@@ -8,6 +8,7 @@ cp -r v3 r img cap_dist/
 rm -f cap_dist/v3/sw.js # the files are already on the phone: no offline worker
 cp index.json learn.json drops.json manifest.json privacy.html terms.html icon-192.png icon-512.png icon-maskable-512.png cap_dist/
 printf '{"app":"toquebook"}\n' > cap_dist/alive.json
+python3 tools/data_manifest.py cap_dist
 # Start page. Phones that had 2.x keep its offline workers and saved copies for this address: drop them once, so they
 # can never answer instead of the built-in app (saved data, bb-* in localStorage, is not touched), then open /v3/.
 cat > cap_dist/index.html <<'H'

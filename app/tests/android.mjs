@@ -1,7 +1,9 @@
 // Checks the Android app 3.1 (Capacitor) on an emulator: node app/tests/android.mjs <app-debug.apk>
 // Talks to the app's WebView through Chrome DevTools (debug builds allow it), with Playwright.
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { _android } from "playwright-core";
 
 const APK = process.argv[2];
@@ -108,6 +110,34 @@ await test("back from a card returns to the previous screen", async () => {
   adb("shell input keyevent KEYCODE_BACK");
   await page.waitForFunction(() => location.hash === "#tools", null, { timeout: 10000 });
   await page.screenshot({ path: "cap-shots/tools.png" });
+});
+
+// A stand-in for the server (toquebook-app.pages.dev): the built-in files, with one tech card changed.
+await test("new tech cards from the server: downloaded in the background, used from the next start, also offline", async () => {
+  const dist = new URL("../../cap_dist/", import.meta.url);
+  const files = {};
+  for (const p of ["index.json", "learn.json", "drops.json", ...readdirSync(new URL("r/", dist)).filter((f) => f.endsWith(".json")).map((f) => "r/" + f)]) files[p] = readFileSync(new URL(p, dist));
+  const ix = JSON.parse(files["index.json"]); const row = ix.r.find((a) => a[0] === RID); row[1] = "Fresh From Server · Test Card";
+  const slug = ix.folders[row[2]][1]; const coll = JSON.parse(files["r/" + slug + ".json"]); coll[RID].c[0][3][0] = "FRESHSTEP from the server. " + coll[RID].c[0][3][0];
+  files["index.json"] = Buffer.from(JSON.stringify(ix)); files["r/" + slug + ".json"] = Buffer.from(JSON.stringify(coll));
+  const f = {}; for (const [p, b] of Object.entries(files)) f[p] = createHash("sha1").update(b).digest("hex").slice(0, 12);
+  files["data.json"] = Buffer.from(JSON.stringify({ v: "test" + Date.now(), f }));
+  let hits = 0;
+  const srv = createServer((q, r) => { const p = decodeURIComponent(new URL(q.url, "http://x").pathname.slice(1)); const b = files[p]; if (b && p !== "data.json") hits++; r.writeHead(b ? 200 : 404, { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json" }); r.end(b || ""); }).listen(8799);
+  try {
+    adb("reverse tcp:8799 tcp:8799");
+    net(true); await sleep(3000);
+    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); location.hash = "#settings"; });
+    await page.getByText("Check for new tech cards").click();
+    await page.waitForFunction(() => /New tech cards are ready/.test(document.body.innerText), null, { timeout: 60000 });
+    check(hits === 2, "downloaded " + hits + " files, expected only the 2 that changed");
+    await sleep(3000);
+    net(false); await sleep(2000);
+    page = await connect(start());
+    await page.evaluate((id) => { location.hash = "#r-" + id; }, RID);
+    await page.waitForFunction(() => document.body.innerText.includes("Fresh From Server") && document.body.innerText.includes("FRESHSTEP"), null, { timeout: 20000 });
+    await page.screenshot({ path: "cap-shots/card-from-server.png" });
+  } finally { srv.close(); net(true); }
 });
 
 console.log(fails ? `\n${fails} failed` : "\nall passed");

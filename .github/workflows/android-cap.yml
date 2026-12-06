@@ -4,7 +4,7 @@ name: Android app 3.1 (Capacitor)
 # emulator and checks it: opens with no network, saved data survives an update, links open the right screen.
 on:
   pull_request:
-    paths: ["android-cap/**", "tools/build_cap.sh", "app/tests/android.mjs", "app/capacitor.config.json", "app/package.json", ".github/workflows/android-cap.yml"]
+    paths: ["android-cap/**", "app/src/**", "v3/**", "tools/build_cap.sh", "tools/data_manifest.py", "app/tests/android.mjs", "app/capacitor.config.json", "app/package.json", ".github/workflows/android-cap.yml"]
   workflow_dispatch:
 
 jobs:
