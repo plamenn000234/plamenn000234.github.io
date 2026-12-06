@@ -160,7 +160,7 @@ part Baby gem lettuce 0.85
 st Cook to order.
 
 === Champignons à la Forestière · Sautéed Wild Mushrooms, Lardons & Shallot
-at Sides / Mushrooms · N 10 · pg 120 · portions
+at Sides / Vegetables · N 10 · pg 120 · portions
 tag Sides / Mushrooms / French
 ## FORESTIÈRE
 Mixed wild mushrooms | 1200
