@@ -1,259 +1,389 @@
-#! Pastry pack 04.12.2026 · bases & preparations (15). Batch preps: N = yield ÷ portion.
+#! Pastry bases pack 06.12.2026 · doughs & sponges (20).
 
-=== Inverted Puff Pastry · Feuilletage Inversé · 6 Double Turns
-at Desserts / Bases & Preparations · N 40 · pg 50 · portions
-tag Desserts / -
-## BEURRE MANIÉ (OUTSIDE)
-: Butter block on the outside, dough inside: crisper, more even rise, less shrinkage
-Butter, 82% fat | 750
-Plain flour | 300
-Yield | 1050
-1. Beat the cold butter (14 °C) with the flour 1 min until smooth; shape between paper into a 30 × 30 cm square; chill at 0–4 °C 1 h (firm but pliable, 12–14 °C when rolled).
-## DÉTREMPE (INSIDE)
-Plain flour | 700
-Water | 280
-Butter, melted | 225
-Salt | 18
-White wine vinegar | 5
-Yield | 1220
-1. Mix flour, salt, water, vinegar and the melted butter (40 °C) 2 min until just smooth; flatten into a 20 × 20 cm square; film; chill 1 h.
-## LAMINATION
-Yield | 2200
-1. Lay the détrempe diagonally on the beurre manié; fold the corners over; seal.
-2. Roll to 70 × 30 cm; give a double (book) turn; chill 1 h at 0–4 °C. Repeat to 6 double turns in total over 2 days, chilling between pairs of turns; keep the dough at 12–14 °C while rolling.
-3. Rest 12 h before the final roll. Roll 2.5–3 mm for tarts and mille-feuille; dock; bake between trays at 180 °C 25–30 min.
-4. To use: 50 g per portion (mille-feuille strip, tart base, palmier); label with name, date and turn count.
-st Raw dough 0–4 °C 72 h; −18 °C 1 month (thaw at 0–4 °C 12 h). Baked sheets airtight 48 h.
-
-=== Pâte Sablée · Sablage Method · Shortbread Tart Base
-at Desserts / Bases & Preparations · N 45 · pg 25 · portions
-tag Desserts / -
-## SABLÉE
+=== Rough Puff Pastry · Feuilletage Rapide · 4 Single Turns
+at Desserts / Bases & Preparations · N 10 · pg 100 · portions
+tag Desserts / - / French
+## DOUGH
 Plain flour | 500
-Butter | 300
-Icing sugar | 180
-Ground almonds | 60
-Eggs | 100
-Salt | 4
-Vanilla pod | 1
-Yield | 1130
-1. Rub the cold diced butter into the flour, icing sugar, almonds, salt and vanilla seeds until it looks like fine sand (sablage), 2 min in a mixer with the paddle at low speed.
-2. Add the cold eggs; mix only until it comes together. Flatten between paper 3 mm; chill 2 h at 0–4 °C.
-3. Line rings (perforated mats for an even base); trim flush; chill 30 min. Bake at 160 °C (fan) 15–18 min until even golden.
-4. To use: 25 g per tartlet case (Ø 8 cm); egg-wash or cocoa-butter spray the baked case before wet fillings.
-st Raw dough 0–4 °C 5 days; −18 °C 2 months. Baked cases airtight 72 h.
+Butter | 400
+Salt | 10
+Cold water | 230
+Lemon juice | 5
+Yield | 1100
+1. Keep butter, water and flour at 0–4 °C; cut the butter into 2 cm cubes.
+2. Toss the butter with flour and salt (cubes stay whole); add water and lemon; bring together without kneading; streaks of butter must show.
+3. Rest wrapped at 0–4 °C 20 min.
+4. Roll to a 20 × 60 cm rectangle; fold in three (single turn); turn 90°; repeat; rest 20 min at 0–4 °C.
+5. Give 2 more single turns (4 in total), resting 20 min between; dough below 12 °C at all times.
+6. Roll and bake at 200–210 °C until deep golden (pies, sausage rolls, tarte fine, palmiers); core of filled items per their card.
+7. To serve: 100 g dough per portion (e.g. one 18 cm tarte fine or 2 sausage rolls).
+st 0–4 °C 3 days wrapped; −18 °C 2 months.
 
-=== Chocolate Crémeux Base · 64 % Dark · Insert or Quenelle
-at Desserts / Bases & Preparations · N 30 · pg 40 · portions
-tag Desserts / -
-## CRÉMEUX
-Milk 3% | 250
-Cream 35% | 250
-Egg yolks | 100
-Sugar | 50
-Dark chocolate 64% | 230
-Gelatine leaves | 2
-Yield | 1200
-1. Soak the gelatine in cold water 5 min. Bring the milk and cream to the boil.
-2. Pour over the whisked yolks and sugar; return to the pan; cook to 84 °C, stirring, until it coats the spatula (crème anglaise).
-3. Add the squeezed gelatine; pour over the chopped chocolate in three additions; blend with a stick blender without air, 1 min, to a glossy emulsion.
-4. Cast into inserts or a tray; cover the surface; set at 0–4 °C 6 h (or freeze inserts at −18 °C).
-5. To use: 40 g per portion: quenelle on a plated dessert or a 6 cm insert.
-st 0–4 °C 72 h; frozen inserts −18 °C 1 month.
-
-=== White Chocolate Namelaka · Vanilla
-at Desserts / Bases & Preparations · N 30 · pg 35 · portions
-tag Desserts / -
-## NAMELAKA
-Milk 3% | 200
-Glucose syrup | 10
-Gelatine leaves | 3
-White chocolate | 350
-Cream 35% | 400
-Vanilla pod | 1
-Yield | 950
-1. Bring the milk, glucose and vanilla seeds to the boil; add the soaked gelatine.
-2. Pour over the chopped white chocolate in three additions; emulsify with a stick blender.
-3. Add the cold cream; blend again 30 s without air. Cover the surface; set at 0–4 °C 12 h.
-4. To use: whisk briefly or pipe straight; 35 g per portion through a 12 mm nozzle.
-st 0–4 °C 72 h, covered.
-
-=== Glaçage Rocher · Chocolate & Almond Coating for Frozen Entremets
-at Desserts / Bases & Preparations · N 40 · pg 25 · portions
-tag Desserts / -
-## GLAÇAGE
-Dark chocolate 64% | 500
-Cocoa butter | 100
-Sunflower oil | 80
-Almonds, chopped | 150
-Yield | 830
-1. Toast the chopped almonds at 160 °C 10 min; cool.
-2. Melt the chocolate and cocoa butter at 45 °C; add the oil and almonds.
-3. Use at 35–40 °C on frozen pieces (−18 °C or colder): dip once, drain 5 s, set on a grid.
-4. To use: ≈ 25 g per petit gâteau Ø 7 cm; strain and re-use the rest once.
-st Airtight at room temperature 1 month; melt to 40 °C before use.
-
-=== White Mirror Glaze · Colourable · for Entremets
-at Desserts / Bases & Preparations · N 40 · pg 30 · portions
-tag Desserts / -
-## GLAZE
-Sugar | 300
-Glucose syrup | 300
-Water | 150
-Gelatine leaves | 20
-Condensed milk | 200
-White chocolate | 300
-White food colour | 2
-Yield | 1250
-1. Soak the gelatine. Boil the water, sugar and glucose to 103 °C.
-2. Off the heat add the condensed milk and the gelatine; pour over the white chocolate; blend without air; colour as required. Pass through a fine sieve.
-3. Cover the surface; cool to 32–35 °C to glaze frozen entremets (−18 °C).
-4. To use: ≈ 30 g per petit gâteau, 250 g per 18 cm entremet; collect the drips, strain, re-use.
-st 0–4 °C 1 week; −18 °C 2 months. Melt to 35 °C in the microwave in short bursts.
-
-=== Praliné 50/50 · Hazelnut & Almond · Caramelised
-at Desserts / Bases & Preparations · N 40 · pg 25 · portions
-tag Desserts / -
-## PRALINÉ
-Hazelnuts | 250
-Almonds | 250
-Sugar | 330
-Water | 80
-Sea salt flakes | 3
+=== Pâte à Foncer · Classic Lining Pastry · Savoury & Sweet Tarts
+at Desserts / Bases & Preparations · N 10 · pg 80 · portions
+tag Desserts / - / French
+## DOUGH
+Plain flour | 500
+Butter | 250
+Salt | 10
+Sugar | 10
+Eggs | 50
+Cold water | 100
 Yield | 900
-1. Roast the nuts at 160 °C 15 min (hazelnuts skinned after); keep warm.
-2. Cook the sugar and water to 118 °C; add the warm nuts; stir until the sugar crystallises, then keep stirring until it melts to an amber caramel around the nuts.
-3. Spread on a mat; cool completely; break.
-4. Grind in a food processor 6–10 min, pausing to keep it below 50 °C, to a smooth flowing paste; add the salt.
-5. To use: 25 g per portion in crémeux, buttercream or crunch layers.
-st Airtight at 15–18 °C 1 month; stir before use (the oil separates).
+1. Rub cold butter (0–4 °C) into flour, salt and sugar to fine crumbs (sablage).
+2. Add the egg and water; bring together; fraiser (smear with the heel of the hand) twice for a smooth, elastic dough.
+3. Flatten; wrap; rest at 0–4 °C at least 2 h (relaxes the gluten, less shrinking).
+4. Roll 3 mm; line rings; rest again 30 min at 0–4 °C; dock.
+5. Blind-bake at 180 °C 20 min with beans, then 8–10 min without until golden.
+6. To serve: 80 g pastry per portion (one 10 cm tartlet or 1/10 of a 26 cm tart).
+st 0–4 °C 3 days; −18 °C 2 months.
 
-=== Pistachio Paste · 100 % · Roasted
-at Desserts / Bases & Preparations · N 25 · pg 20 · portions
-tag Desserts / -
-## PASTE
-Pistachios | 500
-Sunflower oil | 20
-Yield | 500
-1. Roast the pistachios at 140 °C 10 min, just warm, not coloured.
-2. Grind in a food processor 8–12 min, scraping down, until smooth and runny; add the oil if needed. Keep below 50 °C.
-3. To use: 20 g per portion for gelato, crème pâtissière, ganache or financiers.
-st Airtight at 0–4 °C 1 month.
+=== Hot Water Crust Pastry · Lard & Butter · for Raised Pies
+at Desserts / Bases & Preparations · N 10 · pg 100 · portions
+tag Bread & bakery / - / Central & Northern Europe
+## DOUGH
+Plain flour | 550
+Strong flour | 100
+Salt | 10
+Water | 220
+Lard | 120
+Butter | 60
+Eggs | 50
+Yield | 1100
+1. Mix the flours and salt; make a well; add the beaten egg.
+2. Bring water, lard and butter to the boil (100 °C).
+3. Pour onto the flour; mix with a spoon, then knead briefly while warm until smooth.
+4. Use while warm (40–50 °C): raise around a pie mould or line a hinged tin; it sets hard as it cools.
+5. Fill; bake at 200 °C 30 min, then 160 °C until the filling reaches core ≥ 75 °C (pork pie 70–75 °C held 2 min); jelly after cooling.
+6. To serve: 100 g pastry per portion (1/10 of a 20 cm raised pie).
+st Use the same day; baked pies per their card.
 
-=== Vanilla Crème Brûlée Insert · Baked · for Entremets
-at Desserts / Bases & Preparations · N 20 · pg 45 · portions
-tag Desserts / -
-## INSERT
-Cream 35% | 600
-Milk 3% | 100
-Egg yolks | 140
-Sugar | 80
-Vanilla pod | 2
-Gelatine leaves | 2
-Yield | 920
-1. Infuse the cream and milk with the vanilla at 80 °C 20 min.
-2. Whisk the yolks and sugar lightly; pour on the cream; add the soaked gelatine; pass; skim.
-3. Pour 45 g into 6 cm silicone moulds or a 16 cm ring set on film; bake at 95 °C 30–40 min until set with a slight wobble (core 82 °C).
-4. Cool; freeze at −18 °C 4 h; unmould frozen.
-5. To use: 1 insert per petit gâteau.
-st Frozen inserts −18 °C 1 month, wrapped.
+=== Pâte Sucrée Noisette · Hazelnut Sweet Pastry
+at Desserts / Bases & Preparations · N 10 · pg 70 · portions
+tag Desserts / - / French
+## DOUGH
+Butter | 150
+Icing sugar | 100
+Ground hazelnuts | 60
+Salt | 1
+Eggs | 50
+Plain flour | 250
+Yield | 600
+1. Toast the ground hazelnuts at 160 °C 6 min; cool completely.
+2. Cream butter (at 18 °C), icing sugar, hazelnuts and salt until smooth, not fluffy.
+3. Add egg; mix in flour just until combined.
+4. Flatten between papers 3 mm; chill at 0–4 °C 2 h.
+5. Line rings; chill 20 min; bake at 160 °C 15–18 min (perforated rings, no beans) until evenly golden.
+6. To serve: 70 g pastry per portion (1/10 of a 24 cm tart).
+st 0–4 °C 4 days; −18 °C 2 months; baked cases airtight 4 days.
 
-=== Raspberry Compotée Insert · Pectin-Set
-at Desserts / Bases & Preparations · N 25 · pg 30 · portions
-tag Desserts / -
-## COMPOTÉE
-Raspberry purée | 500
-Raspberries | 200
-Sugar | 80
-Pectin NH | 8
-Lemon juice | 15
-Yield | 780
-1. Warm the purée and berries to 40 °C; whisk in the sugar mixed with the pectin.
-2. Boil 1 min, stirring; add the lemon juice.
-3. Pour 30 g into 5 cm moulds or a thin layer in a ring; freeze at −18 °C 3 h.
-4. To use: 1 insert per petit gâteau or 250 g per 18 cm entremet.
-st 0–4 °C 5 days; frozen inserts −18 °C 2 months.
+=== Pâte à Savarin · Enriched Yeast Batter · Babas & Savarins
+at Desserts / Bases & Preparations · N 12 · pg 60 · portions
+tag Desserts / - / French
+## DOUGH
+Strong flour | 300
+Fresh yeast | 12
+Caster sugar | 20
+Salt | 5
+Eggs | 250
+Whole milk | 40
+Butter | 90
+Yield | 720
+1. Dissolve the yeast in the milk at 30 °C.
+2. Mix flour, sugar, salt, yeast and eggs with a paddle 10 min until elastic and pulling away.
+3. Add soft butter (20 °C); mix 3 min.
+4. Pipe into buttered moulds one-third full; prove at 28 °C 40–50 min until the moulds are full.
+5. Bake at 180 °C 20–25 min (large) until deep golden; unmould; dry at 100 °C 15 min.
+6. Soak in syrup at 60 °C (soaking syrup card).
+7. To serve: 60 g dough per portion (one individual baba).
+st Baked unsoaked airtight 1 week; −18 °C 1 month.
 
-=== Pâte à Bombe · Yolk & Syrup Base for Mousses and Parfaits
-at Desserts / Bases & Preparations · N 20 · pg 25 · portions
-tag Desserts / -
-## PÂTE À BOMBE
-Egg yolks | 200
-Sugar | 250
-Water | 70
-Yield | 480
-1. Cook the sugar and water to 118 °C.
-2. Whisk the yolks at medium speed; pour the syrup down the side of the bowl in a thin stream; whisk on high until cold, thick and pale (8–10 min). The syrup brings the yolks above 75 °C.
-3. To use: 25 g per portion; fold into whipped cream and melted chocolate (mousse) or into semi-whipped cream for a frozen parfait.
-st Use at once; or 0–4 °C 24 h, covered.
-
-=== Passion Fruit Crémeux · Exotic Insert
-at Desserts / Bases & Preparations · N 25 · pg 35 · portions
-tag Desserts / -
-## CRÉMEUX
-Passion fruit purée | 250
-Eggs | 200
-Sugar | 150
-Gelatine leaves | 3
+=== Pâte à Pâté · Pâté en Croûte Pastry · Firm & Short
+at Desserts / Bases & Preparations · N 10 · pg 80 · portions
+tag Bread & bakery / - / French
+## DOUGH
+Plain flour | 500
 Butter | 200
-Yield | 790
-1. Whisk the purée, eggs and sugar; cook over a bain-marie to 82 °C until thick.
-2. Add the soaked gelatine; cool to 40 °C; blend in the soft butter in pieces.
-3. Cast into inserts and freeze at −18 °C, or set in a piping bag at 0–4 °C 4 h.
-4. To use: 35 g per portion.
-st 0–4 °C 72 h; frozen −18 °C 1 month.
+Salt | 12
+Egg yolks | 60
+Cold water | 120
+Yield | 880
+1. Rub the cold butter into flour and salt (0–4 °C).
+2. Add yolks and water; bring together; fraiser twice; wrap.
+3. Rest at 0–4 °C overnight (firm dough holds the shape in the mould).
+4. Roll 4 mm; line the pâté en croûte mould leaving an overhang; fill; close with a lid; cut chimneys.
+5. Bake at 200 °C 15 min, then 170 °C until the farce reaches core ≥ 70 °C held 2 min (or 75 °C); cool; fill with jelly at 30 °C; chill at 0–4 °C 24 h.
+6. To serve: 80 g pastry per portion (one 2 cm slice with its farce).
+st Dough 0–4 °C 3 days; −18 °C 2 months.
 
-=== Biscuit Sacher · Chocolate Almond Sponge Sheet
-at Desserts / Bases & Preparations · N 30 · pg 35 · portions
-tag Desserts / -
-## SACHER
-Almond paste (50 %) | 200
-Icing sugar | 60
-Egg yolks | 120
-Eggs | 100
-Egg whites | 180
-Sugar | 80
-Plain flour | 60
-Cocoa powder | 40
-Butter, melted | 80
-Yield | 1050
-1. Beat the almond paste with icing sugar and yolks, then the whole eggs, 8 min until pale.
-2. Whip the whites with the sugar to soft glossy peaks.
-3. Fold the meringue into the almond base with the sifted flour and cocoa; fold in the melted butter (45 °C).
-4. Spread on a 40 × 60 cm lined tray (≈ 1 kg); bake at 180 °C 10–12 min until springy. Cool on a rack.
-5. To use: 35 g per portion: discs for entremets or rectangles for slices; soak 10 g syrup.
-st Wrapped 0–4 °C 72 h; −18 °C 1 month.
+=== Strudel Dough · Hand-Stretched · Paper-Thin
+at Desserts / Bases & Preparations · N 10 · pg 40 · portions
+tag Desserts / - / Central & Northern Europe
+## DOUGH
+Strong flour | 250
+Water | 140
+Sunflower oil | 25
+Salt | 3
+Cider vinegar | 5
+Butter | 80
+Yield | 480
+1. Mix flour, warm water (35 °C), oil, salt and vinegar; knead 10 min to a very smooth, elastic dough.
+2. Brush with oil; cover; rest at 25–30 °C 1 h (relaxed dough stretches without tearing).
+3. Roll out on a floured cloth; then stretch with the backs of the hands from the centre until you can read through it (about 1 × 1.2 m).
+4. Trim the thick edge; brush with melted butter (40 °C); fill and roll with the cloth.
+5. Bake at 190 °C 30–40 min until golden (fruit filling ≥ 75 °C core).
+6. To serve: 40 g dough per portion (1/10 of a strudel).
+st Use within 1 h of stretching; dough ball 0–4 °C 24 h.
 
-=== Pain de Gênes · Almond Sponge Base
-at Desserts / Bases & Preparations · N 20 · pg 45 · portions
-tag Desserts / -
+=== Cornmeal Galette Pastry · Rustic Free-Form Tarts
+at Desserts / Bases & Preparations · N 10 · pg 60 · portions
+tag Desserts / - / North American
+## DOUGH
+Plain flour | 220
+Fine cornmeal | 80
+Caster sugar | 20
+Salt | 3
+Butter | 200
+Iced water | 90
+Yield | 600
+1. Mix flour, cornmeal, sugar and salt; add cold butter cubes (0–4 °C); flatten them with the fingertips into flakes.
+2. Add iced water; bring together; leave visible butter.
+3. Rest at 0–4 °C 1 h.
+4. Roll 4 mm; fill the centre with fruit, leaving 5 cm; pleat the border over; brush with egg; sprinkle sugar.
+5. Bake at 200 °C 35–40 min until deep golden and the fruit bubbles (≥ 90 °C).
+6. To serve: 60 g pastry per portion (1/10 of a 30 cm galette).
+st 0–4 °C 3 days; −18 °C 2 months.
+
+=== Cream Cheese Pastry · Rugelach & Hand-Pie Dough
+at Desserts / Bases & Preparations · N 10 · pg 60 · portions
+tag Desserts / - / North American
+## DOUGH
+Butter | 225
+Cream cheese | 225
+Plain flour | 280
+Caster sugar | 20
+Salt | 3
+Yield | 750
+1. Beat butter and cream cheese (both at 16–18 °C) until smooth.
+2. Mix in flour, sugar and salt just until it comes together.
+3. Divide in 4; flatten; wrap; chill at 0–4 °C 2 h.
+4. Roll 3 mm; fill (jam, nuts, chocolate) and shape; chill 20 min.
+5. Bake at 180 °C 20–25 min until golden.
+6. To serve: 60 g pastry per portion (3 rugelach or 1 hand pie).
+st 0–4 °C 4 days; −18 °C 2 months.
+
+=== Biscuit Financier Sheet · Brown Butter Almond Base · 60 × 40 cm
+at Desserts / Bases & Preparations · N 24 · pg 40 · portions
+tag Desserts / - / French
+## SHEET
+Butter | 250
+Egg whites | 300
+Icing sugar | 300
+Ground almonds | 150
+Plain flour | 90
+Salt | 1
+Yield | 1000
+1. Brown the butter to 150 °C; strain; cool to 40 °C.
+2. Sift icing sugar, almonds and flour; whisk in the whites and salt; stream in the butter.
+3. Spread 1 kg on a 60 × 40 cm silicone mat in a frame (≈ 6 mm).
+4. Bake at 180 °C 12–14 min until golden and springy (core ≈ 95 °C).
+5. Cool; cut to insert sizes; wrap.
+6. To serve: 40 g per portion as the base of entremets, tarts or plated desserts.
+st Airtight 0–4 °C 3 days; −18 °C 1 month.
+
+=== Chiffon Sponge Base · Vanilla · Oil & Meringue
+at Desserts / Bases & Preparations · N 12 · pg 50 · portions
+tag Desserts / - / East & Southeast Asia
 ## SPONGE
-Almond paste (50 %) | 400
-Eggs | 300
-Butter, melted | 100
+Egg yolks | 100
+Caster sugar | 60
+Sunflower oil | 70
+Whole milk | 90
+Vanilla extract | 4
+Cake flour | 120
+Baking powder | 4
+Egg whites | 200
+Caster sugar | 90
+Cream of tartar | 1
+Yield | 700
+1. Whisk yolks with 60 g sugar; add oil, milk and vanilla; whisk in sifted flour and baking powder.
+2. Whisk the whites with cream of tartar to soft peaks; add 90 g sugar gradually; whisk to firm, glossy peaks.
+3. Fold the meringue into the batter in 3 additions.
+4. Pour into an ungreased 22 cm tube pan (the batter climbs the sides); bake at 160 °C 45–50 min (core ≈ 96 °C).
+5. Invert immediately; cool upside down 2 h (stops collapse); release with a knife.
+6. To serve: 50 g per portion (1/12 cake) with cream and fruit, or as layers for entremets.
+st Airtight 2 days; −18 °C 1 month.
+
+=== Biscuit Chocolat Sans Farine · Flourless Chocolate Sponge
+at Desserts / Bases & Preparations · N 20 · pg 30 · portions
+tag Desserts / - / French
+## SPONGE
+Egg yolks | 120
+Caster sugar | 60
+Cocoa powder | 50
+Egg whites | 200
+Caster sugar | 100
+Yield | 520
+1. Whisk yolks with 60 g sugar until pale and thick (ribbon).
+2. Whisk whites to soft peaks; add 100 g sugar; whisk to firm peaks.
+3. Fold a third of the meringue into the yolks; sift the cocoa over; fold in with the rest of the meringue.
+4. Spread 8 mm on a lined 60 × 40 cm tray; bake at 180 °C 8–10 min until springy.
+5. Cool on a rack under a cloth; cut inserts. Gluten-free if all ingredients are certified.
+6. To serve: 30 g per portion as the base or layers of mousse cakes and roulades.
+st Airtight 0–4 °C 3 days; −18 °C 1 month.
+
+=== Biscuit Noisette · Brown Butter Hazelnut Sponge
+at Desserts / Bases & Preparations · N 20 · pg 35 · portions
+tag Desserts / - / French
+## SPONGE
+Eggs | 200
+Caster sugar | 120
+Ground hazelnuts | 120
 Plain flour | 60
 Baking powder | 3
-Orange blossom water | 5
-Yield | 860
-1. Warm the almond paste 10 s in the microwave; beat with the eggs added one at a time, 10 min on high, until it falls in a ribbon.
-2. Fold in the sifted flour and baking powder, then the warm butter and orange blossom water.
-3. Bake in a buttered 24 cm ring or 30 × 40 cm frame at 170 °C 25 min (ring) or 15 min (frame).
-4. To use: 45 g per portion as a moist base for fruit entremets and tea cakes.
-st Wrapped room temperature 48 h; −18 °C 1 month.
-
-=== Salted Caramel Crémeux · Insert or Piped Layer
-at Desserts / Bases & Preparations · N 25 · pg 35 · portions
-tag Desserts / -
-## CRÉMEUX
-Sugar | 150
-Cream 35% | 400
-Egg yolks | 100
-Gelatine leaves | 3
 Butter | 80
-Sea salt flakes | 3
-Yield | 880
-1. Warm the cream to 70 °C. Cook the sugar dry to a deep amber (180 °C); deglaze with the warm cream in three additions (it spits).
-2. Pour over the yolks; return to the pan; cook to 84 °C; add the soaked gelatine and salt.
-3. Cool to 40 °C; blend in the butter. Cast into inserts and freeze at −18 °C, or set in a piping bag at 0–4 °C 6 h.
-4. To use: 35 g per portion.
-st 0–4 °C 72 h; frozen −18 °C 1 month.
+Yield | 560
+1. Toast the ground hazelnuts at 160 °C 6 min; cool.
+2. Brown the butter to 150 °C; cool to 40 °C.
+3. Whisk eggs and sugar to the ribbon stage (about 25 °C, tripled in volume).
+4. Fold in hazelnuts, flour and baking powder; fold in the butter.
+5. Spread 1 cm on a lined tray or in rings; bake at 175 °C 12–15 min (core ≈ 95 °C).
+6. To serve: 35 g per portion as the base of hazelnut, chocolate or coffee entremets.
+st Airtight 0–4 °C 3 days; −18 °C 1 month.
+
+=== Siphon Sponge · Microwave-Aerated · Pistachio
+at Desserts / Bases & Preparations · N 20 · pg 20 · portions
+tag Desserts / - / Mediterranean
+## BATTER
+Eggs | 200
+Pistachio paste | 100
+Caster sugar | 80
+Plain flour | 40
+Salt | 1
+Yield | 420
+1. Blend all ingredients until smooth; pass through a fine sieve.
+2. Fill a 1 L siphon half full; charge with 2 N₂O cartridges; shake; rest at 0–4 °C 1 h.
+3. Pierce the bases of paper cups 3 times; fill one-third with batter.
+4. Microwave at full power (800 W) 40–45 s until risen and set (core ≥ 72 °C).
+5. Invert; cool; tear into rough pieces.
+6. To serve: 20 g per plate, torn, on plated desserts with ice cream and fruit.
+st Batter in siphon 0–4 °C 24 h; sponges airtight 6 h.
+
+=== Biscuit Moelleux Pistache · Soft Pistachio Sponge
+at Desserts / Bases & Preparations · N 20 · pg 35 · portions
+tag Desserts / - / French
+## SPONGE
+Pistachio paste | 60
+Almond paste 50% | 120
+Eggs | 150
+Egg yolks | 40
+Plain flour | 40
+Egg whites | 100
+Caster sugar | 40
+Butter | 40
+Yield | 580
+1. Warm the almond and pistachio pastes to 30 °C; beat with eggs and yolks added gradually until light (8 min).
+2. Whisk whites and sugar to soft peaks.
+3. Fold flour, then meringue, then melted butter (40 °C) into the paste mixture.
+4. Spread 1 cm in a frame on a silicone mat; bake at 180 °C 10–12 min (core ≈ 95 °C).
+5. To serve: 35 g per portion as a moist layer in entremets, tartlets or plated desserts.
+st Airtight 0–4 °C 3 days; −18 °C 1 month.
+
+=== Biscuit Coco · Coconut Dacquoise Sheet
+at Desserts / Bases & Preparations · N 20 · pg 25 · portions
+tag Desserts / - / French
+## DACQUOISE
+Egg whites | 180
+Caster sugar | 60
+Icing sugar | 120
+Desiccated coconut | 120
+Ground almonds | 40
+Yield | 450
+1. Toast half the coconut at 160 °C 5 min; cool.
+2. Whisk the whites to soft peaks; add caster sugar; whisk to firm, glossy peaks.
+3. Fold in sifted icing sugar, almonds and all the coconut.
+4. Pipe or spread 8 mm on silicone in frames or discs; dust with icing sugar.
+5. Bake at 170 °C 15–18 min until golden and dry outside, soft inside.
+6. To serve: 25 g per portion as the base of exotic, mango, passion or chocolate desserts.
+st Airtight 0–4 °C 3 days; −18 °C 1 month.
+
+=== Fudgy Brownie Insert · Thin Sheet for Entremets
+at Desserts / Bases & Preparations · N 24 · pg 30 · portions
+tag Desserts / - / North American
+## BROWNIE
+Dark chocolate 70% | 150
+Butter | 150
+Caster sugar | 200
+Eggs | 150
+Plain flour | 70
+Cocoa powder | 20
+Salt | 2
+Yield | 720
+1. Melt chocolate and butter at 45–50 °C.
+2. Whisk eggs and sugar 2 min (not to ribbon); whisk in the chocolate.
+3. Fold in flour, cocoa and salt.
+4. Spread 1 cm in a lined 40 × 30 cm frame; bake at 170 °C 12–14 min until just set (core ≥ 72 °C).
+5. Cool; freeze; cut inserts while frozen (clean edges).
+6. To serve: 30 g per portion as a dense layer under mousse, ice cream or plated desserts.
+st 0–4 °C 4 days; −18 °C 1 month.
+
+=== Carrot Cake Sponge Sheet · Spiced, Walnut
+at Desserts / Bases & Preparations · N 24 · pg 40 · portions
+tag Desserts / - / North American
+## SPONGE
+Carrots | 300
+Eggs | 200
+Light brown sugar | 200
+Sunflower oil | 160
+Plain flour | 220
+Baking powder | 6
+Bicarbonate of soda | 3
+Ground cinnamon | 5
+Salt | 2
+Walnuts | 80
+Yield | 1100
+part Carrots 0.85
+1. Grate the carrots fine; chop the walnuts.
+2. Whisk eggs and sugar 3 min; whisk in the oil.
+3. Fold in sifted dry ingredients, carrots and walnuts.
+4. Spread on a lined 60 × 40 cm tray (1 cm); bake at 175 °C 15–18 min (core ≈ 95 °C).
+5. Cool; layer with cream cheese frosting.
+6. To serve: 40 g sponge per portion in layer cakes, entremets or travel cakes.
+st Airtight 0–4 °C 3 days; −18 °C 1 month.
+
+=== Vanilla Crémeux · Anglaise-Based · Insert or Quenelle
+at Desserts / Bases & Preparations · N 20 · pg 40 · portions
+tag Desserts / - / French
+## CRÉMEUX
+Whole milk | 200
+Double cream | 300
+Vanilla pod | 2
+Egg yolks | 100
+Caster sugar | 80
+Gelatine leaves | 4
+Butter | 60
+Yield | 800
+1. Infuse the milk and cream with split vanilla at 80 °C 20 min.
+2. Whisk yolks and sugar; pour on the hot liquid; cook to 82–84 °C (anglaise, coats the spoon).
+3. Off the heat add soaked gelatine; blend in the cold butter at 40 °C; pass.
+4. Pour into insert moulds or a tray; set at 0–4 °C 4 h; cool below 10 °C within 90 min.
+5. To serve: 40 g per portion as an insert in entremets or a quenelle on plated desserts.
+st 0–4 °C 3 days; −18 °C 1 month (inserts).
+
+=== Lemon Cream · Emulsion Method · Silky, Butter-Finished
+at Desserts / Bases & Preparations · N 20 · pg 35 · portions
+tag Desserts / - / French
+## CREAM
+Lemon juice | 160
+Lemon zest | 6
+Caster sugar | 180
+Eggs | 200
+Butter | 250
+Yield | 750
+1. Rub the zest into the sugar; whisk with eggs and juice.
+2. Cook over a bain-marie, whisking, to 83–85 °C (thick; above 70 °C the eggs are safe).
+3. Strain; cool to 40 °C.
+4. Blend in the soft butter (18 °C) with a stick blender 8–10 min until very silky and pale.
+5. Chill at 0–4 °C 4 h; cool below 10 °C within 90 min.
+6. To serve: 35 g per portion in tarts, entremets, choux or plated desserts.
+st 0–4 °C 4 days; −18 °C 1 month.
