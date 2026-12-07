@@ -9,7 +9,6 @@
   const K = 1.38, AR = 1384 / 1024, CX = 520 / 1024, CY = (360 + 505) / 1384;
   let cv: HTMLCanvasElement = $state()!;
   let shown = $state(false);
-  // svelte-ignore state_referenced_locally
   const on = canRive() && !calm();
   onMount(() => {
     if (!on) return;

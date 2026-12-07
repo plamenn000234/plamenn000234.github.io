@@ -3,7 +3,6 @@
   // on the scale, the danger zone between them glows, and the display turns red when the reading is outside the limit.
   // No reading: the needle rests and the display is blank. Nothing shows without Rive (the number field says it all).
   import Rv from "./Rv.svelte";
-  import { argb } from "../core/rive";
   import { rules } from "../core/region";
   let { temp, lo, hi, ok, size = 64 }: { temp: number | null; lo: number; hi: number; ok: boolean; size?: number } = $props();
   let vm: any = $state(null);
