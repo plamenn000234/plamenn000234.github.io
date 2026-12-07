@@ -7,6 +7,11 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 07.12.2026 Irish & Jewish holiday cards ----
+    (r"carrageen", 1.5, 0.2, 12, [], 2),
+    (r"\bmatz[oa]h?\b", 10, 1.5, 78, [1], 2),
+    (r"cooking liquor", 1, 0.5, 0, [], 0),
+    (r"bacon loin|back bacon|gammon", 18, 14, 0, [], 0),
     # ---- 06.12.2026 trend cuisines, breads, amuse, high-protein, pasta ----
     # ---- 06.12.2026 gap pack (foams, frozen, classics) ----
     (r"foie gras", 7, 44, 4, [], 0),
