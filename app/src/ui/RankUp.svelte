@@ -13,15 +13,26 @@
   import { fuegoSet } from "../core/fuego.svelte";
   import { LP } from "../core/learnProgress.svelte";
   import { G, rank, RANKS, gamesOn } from "../core/game.svelte";
+  import { router } from "../core/router.svelte";
   const RK = [1, 1, 2, 3, 4]; // rank → what Fuego wears (same as Fuego.svelte)
-  let show = $state(-1);
+  let show = $state(-1), due = $state(-1);
   $effect(() => {
     const i = rank().i;
     untrack(() => {
       const g = G();
       if (g.rk === undefined || i < g.rk) { g.rk = i; LP.save(); return; }
-      if (i > g.rk) { g.rk = i; LP.save(); if (gamesOn()) show = i; }
+      if (i > g.rk) { g.rk = i; LP.save(); if (gamesOn()) due = i; }
     });
+  });
+  // never in the middle of a test, a game or cook mode: the ceremony waits for the next screen
+  const BUSY = ["quiz", "game", "review", "cook", "station", "guest"];
+  $effect(() => { if (due >= 0 && !BUSY.includes(router.route.view)) { show = due; due = -1; } });
+  // Escape, the phone's back button or any other way off the screen closes it
+  $effect(() => {
+    if (show < 0) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    addEventListener("keydown", key); addEventListener("hashchange", close);
+    return () => { removeEventListener("keydown", key); removeEventListener("hashchange", close); };
   });
   // no holiday hat here: it would hide the new toque (the rays and confetti are the party)
   // both animations start together once both are ready (or after a moment, if one never loads)

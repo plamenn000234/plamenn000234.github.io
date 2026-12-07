@@ -3,7 +3,7 @@
   // rising above the box): StationPick (the welcome tour's last card: he dresses for the station you pick) and
   // FuegoToy (Settings: turn the knob on his burner). `setup` gets the view model; `touch` lets the finger reach the file.
   import { onMount } from "svelte";
-  import { rive, rivFile, canRive, calm } from "../core/rive";
+  import { rivOwn, canRive, calm } from "../core/rive";
   import { t as tx } from "../core/i18n.svelte";
   let { artboard, sm, size = 104, touch = false, setup }: { artboard: string; sm: string; size?: number; touch?: boolean; setup?: (vm: any) => void | (() => void) } = $props();
   const K = 1.38, AR = 1384 / 1024, CX = 520 / 1024, CY = (360 + 505) / 1384;
@@ -13,10 +13,10 @@
   onMount(() => {
     if (!on) return;
     let r: any = null, dead = false, undo: (() => void) | undefined, io: IntersectionObserver | null = null;
-    Promise.all([rive(), rivFile("fuego")]).then(([m, buf]) => {
+    rivOwn("fuego").then(({ m, rf }) => {
       if (dead) return;
       r = new m.Rive({
-        buffer: buf.slice(0), canvas: cv, artboard, stateMachines: sm, autoplay: true, autoBind: true,
+        riveFile: rf, canvas: cv, artboard, stateMachine: sm, autoplay: true, autoBind: true,
         layout: new m.Layout({ fit: m.Fit.Contain, alignment: m.Alignment.Center }),
         onLoad: () => {
           if (dead) return;

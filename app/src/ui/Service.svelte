@@ -16,7 +16,7 @@
 <div class="svc" role="dialog" aria-modal="true" aria-label={tx("Service!")}>
   <div class="art">
     <Rv artboard="Service" sm="Service" w={360} h={320} setup={(vm) => { const a = vm?.color("accent"); if (a) a.value = argb("#FF7A33"); }} onevent={(n) => { if (n === "ding") ding(); }} style="width:360px;height:320px;max-width:100%">
-      <b class="word">Service<span>!</span></b>
+      <b class="word">{tx("Service!").replace(/!$/, "")}<span>!</span></b>
     </Rv>
   </div>
   <div class="sum">

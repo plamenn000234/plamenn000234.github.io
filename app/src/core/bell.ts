@@ -1,9 +1,11 @@
 // The bell on the pass: two bright partials that ring out, a little detuned, and a short buzz.
 // Made with WebAudio (no sound file). Used by "Service!" at the end of cook mode and by the rank-up ceremony.
 import { haptic } from "./ui.svelte";
+import { fuegoSet } from "./fuego.svelte";
 let actx: AudioContext | null = null;
 export function ding() {
   haptic(40);
+  if (fuegoSet.v.bell === false) return; // Settings → Look → Bell sound off: the buzz only
   try {
     actx ??= new (window.AudioContext || (window as any).webkitAudioContext)();
     const now = actx.currentTime;

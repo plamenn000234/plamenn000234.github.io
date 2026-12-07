@@ -1115,4 +1115,8 @@ export const ES: Record<string, string> = {
 "min": "min",
 "Head chef": "Jefe de cocina",
 "Turn the knob on his burner: low, full, off. Flick it fast and see what happens.": "Gira el mando de su quemador: bajo, al máximo, apagado. Gíralo rápido y verás qué pasa.",
+"Bell sound": "Sonido de campana",
+"The bell on the pass rings at Service! and at a new rank. Timer alarms always ring.": "La campana del pase suena en ¡Servicio! y con un nuevo rango. Las alarmas de los temporizadores siempre suenan.",
+"Bell sound on": "Sonido de campana activado",
+"Bell sound off": "Sonido de campana desactivado",
 };

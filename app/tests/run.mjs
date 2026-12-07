@@ -6,10 +6,13 @@ const BASE = `http://localhost:${process.env.PORT || 8765}/v3/`;
 const SHOTS = process.env.SHOTS || "";
 const results = [];
 let failed = 0;
+const opened = [];
 async function test(name, fn) {
   if (process.env.ONLY && !name.includes(process.env.ONLY)) return; // ONLY="part of a name" runs just those tests
   try { await fn(); results.push("ok   " + name); }
   catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0] + " " + ((String(e?.stack || "").match(/run\.mjs:\d+/g) || [])[0] || "") + (process.env.STACK ? "\n" + e.stack : "")); }
+  // every page a test opened is closed after it: pages left open slowed the end of the run until cold starts timed out
+  finally { for (const c of opened.splice(0)) await c.close().catch(() => {}); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
@@ -18,6 +21,7 @@ try { await fetch("http://localhost:8787/"); } catch { await (await import("../.
 const b = await chromium.launch();
 async function page(opts = {}) {
   const ctx = await b.newContext({ viewport: opts.vp || { width: 390, height: 844 }, deviceScaleFactor: process.env.SHOTS ? 2 : 1, colorScheme: opts.dark ? "dark" : "light" });
+  opened.push(ctx);
   const p = await ctx.newPage();
   await p.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com/, (r) => r.abort());
   p.errors = [];
@@ -29,7 +33,8 @@ async function page(opts = {}) {
   if (opts.init) await p.addInitScript(opts.init, opts.arg);
   return p;
 }
-const ready = (p) => p.waitForSelector("main .page:not(.boot)", { timeout: 15000 });
+// 30 s: the full run keeps many pages open and the Rive tests draw in software, so a cold start can be slow on CI
+const ready = (p) => p.waitForSelector("main .page:not(.boot)", { timeout: 30000 });
 const noHScroll = async (p) => { const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); assert(w[0] <= w[1], `horizontal scroll ${w[0]} > ${w[1]}`); };
 
 await test("cold start shows Today without errors", async () => {
@@ -1157,6 +1162,54 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   await g.waitForTimeout(2500); await g.click(".ru button:has-text('Yes, chef')"); await g.waitForSelector(".ru", { state: "detached" });
   await g.reload(); await ready(g); await g.waitForTimeout(800); assert(await g.locator(".ru").count() === 0, "ceremony twice");
   await g.goto(BASE + "#settings-look"); await g.waitForSelector(".toy");
+  assert(g.errors.length === 0, g.errors.join("; "));
+});
+
+await test("animated icons: one tab bar animates, recipe marks and tools draw, Settings turns them off at once, fallbacks stay", async () => {
+  const anim = () => { localStorage.setItem("bb-fuego", JSON.stringify({ on: false, anim: true })); };
+  for (const dark of [false, true]) {
+    const p = await page({ fuego: true, dark, init: anim });
+    await p.goto(BASE + "#tools"); await ready(p);
+    await p.waitForSelector("nav.tabs.bottom .rv.shown", { timeout: 20000 });
+    await p.waitForFunction(() => document.querySelectorAll("nav.tabs.bottom .rv.shown").length === 5, null, { timeout: 20000 });
+    assert(await p.locator("nav.tabs.top canvas").count() === 0, "the hidden top tab bar animates on a phone");
+    await p.goto(BASE + "#tool-salt"); await p.waitForSelector(".ic .rv.shown", { timeout: 20000 });
+    const id = await p.evaluate(() => fetch("../index.json").then((r) => r.json()).then((d) => d.r[0][0]));
+    await p.goto(BASE + "#r-" + id); await p.waitForSelector("ol.steps .rv.shown", { timeout: 20000 });
+    await p.waitForSelector(".rb .rv.shown", { timeout: 20000 }); // the favourite star
+    // budget: a recipe never runs more Rive animations than its steps plus the bar, the buttons and the tabs
+    const n = await p.evaluate(() => [document.querySelectorAll("canvas").length, document.querySelectorAll("ol.steps li").length]);
+    assert(n[0] <= n[1] + 12, `too many animations on a recipe: ${n[0]} for ${n[1]} steps`);
+    await p.goto(BASE + "#settings-look"); await p.uncheck("label.sw:has-text('Animated icons') input");
+    await p.waitForFunction(() => document.querySelectorAll("nav.tabs canvas").length === 0, null, { timeout: 5000 });
+    assert(await p.locator("nav.tabs.bottom svg").count() >= 5, "plain tab icons missing");
+    assert(p.errors.length === 0, p.errors.join("; "));
+    await p.context().close();
+  }
+  // Spanish: Service! is said in Spanish where it is text
+  const es = await page({ fuego: true, init: () => { localStorage.setItem("bb-fuego", JSON.stringify({ on: false, anim: false })); localStorage.setItem("cs-lang", "es"); } });
+  await es.goto(BASE + "#today"); await ready(es);
+  const rid = await es.evaluate(() => fetch("../index.json").then((r) => r.json()).then((d) => d.r[0][0]));
+  await es.goto(BASE + "#cook-" + rid); await es.waitForSelector(".cook .sh");
+  for (let k = 0; k < 60 && !(await es.locator(".svc").count()); k++) await es.keyboard.press("ArrowRight");
+  await es.waitForSelector(".svc .word:has-text('¡Servicio!')");
+  assert(es.errors.length === 0, es.errors.join("; ")); await es.context().close();
+  // no WebGL2 or "reduce motion": no canvas at all, the plain icons
+  const nogl = await page({ fuego: true, init: () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return t === "webgl2" ? null : g.call(this, t, ...a); }; } });
+  await nogl.goto(BASE + "#today"); await ready(nogl); await nogl.waitForTimeout(1500);
+  assert(await nogl.locator("nav.tabs canvas, .rv canvas").count() === 0, "Rive canvases without WebGL2");
+  assert(nogl.errors.length === 0, nogl.errors.join("; ")); await nogl.context().close();
+});
+
+await test("rank-up waits for the end of a test and closes with Escape or back", async () => {
+  const lp = (cards) => JSON.stringify({ done: {}, quiz: {}, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {}, game: { on: true, cards, rk: 0 } });
+  const g = await page({ init: (v) => { if (!localStorage.getItem("bb-learn")) localStorage.setItem("bb-learn", v); }, arg: lp(0) });
+  await g.goto(BASE + "#learn"); await ready(g);
+  await g.evaluate(() => { const v = JSON.parse(localStorage.getItem("bb-learn")); v.game.cards = 45; localStorage.setItem("bb-learn", JSON.stringify(v)); });
+  await g.goto(BASE + "#quiz-m1"); await g.reload(); await ready(g); await g.waitForTimeout(800);
+  assert(await g.locator(".ru").count() === 0, "ceremony in the middle of a test");
+  await g.goto(BASE + "#learn"); await g.waitForSelector(".ru h2", { timeout: 10000 });
+  await g.keyboard.press("Escape"); await g.waitForSelector(".ru", { state: "detached" });
   assert(g.errors.length === 0, g.errors.join("; "));
 });
 

@@ -27,7 +27,7 @@
   import { NEWS } from "../core/news.svelte";
   import { H } from "../core/haccp.svelte";
   import { seasonsOn, setSeasonsOn } from "../core/seasons";
-  import { fuegoSet } from "../core/fuego.svelte";
+  import { fuegoSet, animOn } from "../core/fuego.svelte";
   import FuegoArt from "../ui/FuegoArt.svelte";
   let seaOn = $state(seasonsOn());
   import { S } from "../core/stock.svelte";
@@ -94,8 +94,10 @@
     <label class="sw"><input type="checkbox" checked={fuegoSet.v.on} onchange={(e) => { fuegoSet.v.on = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.on ? "Fuego is back on the stove" : "Fuego is off"); }} />
       <span><b>{tx("Fuego, the kitchen flame")}</b><small>{tx("Lives on Today, on empty screens and in the welcome tour. Follows your finger, nods when you save a recipe, jumps when a timer rings.")}</small></span></label>
     {#if fuegoSet.v.on}<div class="toy"><FuegoArt artboard="FuegoToy" sm="Toy" size={96} touch /><small>{tx("Turn the knob on his burner: low, full, off. Flick it fast and see what happens.")}</small></div>{/if}
-    <label class="sw"><input type="checkbox" checked={fuegoSet.v.anim !== false} onchange={(e) => { fuegoSet.v.anim = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.anim ? "Animations are on" : "Animations are off"); }} />
+    <label class="sw"><input type="checkbox" checked={animOn()} onchange={(e) => { fuegoSet.v.anim = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.anim ? "Animations are on" : "Animations are off"); }} />
       <span><b>{tx("Animated icons")}</b><small>{tx("The burner on timers, the tab and tool icons, ticks on steps, the loader and Service! at the end of cook mode. Off: plain icons.")}</small></span></label>
+    <label class="sw"><input type="checkbox" checked={fuegoSet.v.bell !== false} onchange={(e) => { fuegoSet.v.bell = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.bell ? "Bell sound on" : "Bell sound off"); }} />
+      <span><b>{tx("Bell sound")}</b><small>{tx("The bell on the pass rings at Service! and at a new rank. Timer alarms always ring.")}</small></span></label>
   </section>{/if}
 
   {#if on("offline")}<section class="card pad st">
@@ -187,7 +189,7 @@
   <p class="note ver">{tx("Toquebook")} {VERSION} {tx("· free, no ads, account optional")}</p>
 </div>
 <style>
-  .toy { display: flex; align-items: center; gap: 18px; padding: 34px 4px 4px; } .toy small { color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .toy { display: flex; align-items: center; gap: 18px; padding: 18px 4px 4px; } .toy small { color: var(--muted); font-size: 13px; line-height: 1.45; }
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }
   .st { display: grid; gap: 14px; margin-top: 14px; max-width: 760px; }
   .st h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -334,7 +334,7 @@
   .facts h4 { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
   .big { font: 600 24px var(--f-display); }
   .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 11.5px; }
-  .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; } .disc a { text-decoration: underline; }
+  .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pad { padding: 20px 0; }
   /* phones: the dish picture and the numbers take a third of the screen, not all of it; ingredients come sooner */

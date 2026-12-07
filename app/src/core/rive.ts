@@ -21,18 +21,65 @@ export function rivFile(f: RivFile) {
     .catch((e) => { delete files[f]; throw e; }));
 }
 export const rivBytes = () => rivFile("fuego");
+
+/** The small UI file is read into Rive once per app session and shared by every small animation (earlier each one
+ *  copied and parsed the whole file: 32 copies on a recipe with 20 steps). They all draw through Rive's one
+ *  offscreen WebGL context. The app keeps its own reference, so the file stays when the last icon on screen goes. */
+const shared: Partial<Record<RivFile, Promise<{ m: typeof import("@rive-app/webgl2"); rf: any }>>> = {};
+export function rivShared(f: RivFile) {
+  return (shared[f] ??= Promise.all([rive(), rivFile(f)]).then(async ([m, buf]) => {
+    const rf = new m.RiveFile({ buffer: buf.slice(0), deferDecoding: true, enableRiveAssetCDN: false });
+    await rf.init();
+    rf.getInstance();
+    return { m, rf };
+  }).catch((e) => { delete shared[f]; throw e; }));
+}
+/** Fuego's watercolour file for one big animation (Fuego, a painted scene, the knob toy): it runs all the time, so it
+ *  keeps its own WebGL context (drawing through the shared offscreen one would copy every frame), and its pictures
+ *  live in that context, so it gets its own copy of the file. Only the artboards it shows are decoded.
+ *  The file goes with the animation (Rive releases it on cleanup). */
+export function rivOwn(f: RivFile) {
+  return Promise.all([rive(), rivFile(f)]).then(async ([m, buf]) => {
+    const rf = new m.RiveFile({ buffer: buf.slice(0), deferDecoding: true, enableRiveAssetCDN: false });
+    await rf.init();
+    return { m, rf };
+  });
+}
+
 export function rive() {
   return (p ??= idle().then(() => import("@rive-app/webgl2")).then((m) => {
     m.RuntimeLoader.setWasmUrl(WASM);
-    m.Rive.suppressDeprecationWarnings = ["state-machine-inputs"]; // Fuego's legacy state machine still uses inputs
+    // Fuego's legacy state machine still uses inputs, and Service! sends its "ding" as a Rive event. Both need a change in
+    // the Rive files (view model properties) before the runtime can be upgraded past 2.51: see docs/rive-runtime.md.
+    m.Rive.suppressDeprecationWarnings = ["state-machine-inputs", "rive-events"];
     return m;
   }).catch((e) => { p = null; throw e; }));
+}
+
+/** Remote switch: /v3/ok.json {"rive": false} turns every Rive animation off from the next start (plain icons and
+ *  pictures instead), without a new version, if one ever misbehaves on real phones. {"rive": true} or no key = on.
+ *  Read in the background at each start; the answer is kept for the next one. */
+const OFF = "cs-rive-off";
+let remoteOff = false;
+try { remoteOff = localStorage.getItem(OFF) === "1"; } catch {}
+export function checkRemoteSwitch() {
+  fetch(new URL("ok.json", document.baseURI).href + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j) return;
+    try { if (j.rive === false) localStorage.setItem(OFF, "1"); else localStorage.removeItem(OFF); } catch {}
+  }).catch(() => {});
 }
 
 /** No WebGL2 (very old phones, some locked-down browsers): the plain icons and pictures stay. */
 let gl: boolean | null = null;
 export function canRive() {
-  if (gl === null) { try { gl = !!document.createElement("canvas").getContext("webgl2"); } catch { gl = false; } }
+  if (remoteOff) return false;
+  if (gl === null) {
+    try {
+      const c = document.createElement("canvas").getContext("webgl2"); gl = !!c;
+      // phones allow only a few WebGL contexts at once: give the test one back at once
+      (c?.getExtension("WEBGL_lose_context") as any)?.loseContext();
+    } catch { gl = false; }
+  }
   return gl;
 }
 /** Animations off in the phone settings. */

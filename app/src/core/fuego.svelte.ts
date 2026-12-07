@@ -5,9 +5,12 @@
 import { Persisted, KEYS } from "./store.svelte";
 import { activeSeason } from "./seasons";
 
-// on: Fuego himself; anim: the small animations without him (timer burner, tab and tool icons, marks, loader...). Unset = on.
-export const fuegoSet = new Persisted<{ on: boolean; anim?: boolean }>(KEYS.fuego, { on: true });
-export const animOn = () => fuegoSet.v.anim !== false;
+// bell: the bell on the pass for Service! and a new rank (unset = on; timers keep their own alarm).
+// on: Fuego himself; anim: the small animations without him (timer burner, tab and tool icons, marks, loader...).
+// Unset = on, except on a weak phone (2 GB of memory or less, or data saver on): there they start off; Fuego stays.
+export const fuegoSet = new Persisted<{ on: boolean; anim?: boolean; bell?: boolean }>(KEYS.fuego, { on: true });
+export const weak = (() => { try { const n = navigator as any; return (n.deviceMemory && n.deviceMemory <= 2) || n.connection?.saveData === true; } catch { return false; } })();
+export const animOn = () => fuegoSet.v.anim ?? !weak;
 
 /** What happened in the app, as Fuego sees it. */
 export type Cue = "nod" | "alarm" | "proud" | "tap" | "angry" | "heard" | "eightysix" | "behind" | "hot" | "celebrate";

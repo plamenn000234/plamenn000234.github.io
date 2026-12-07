@@ -6,9 +6,9 @@
   // On holiday dates he wears the outfit of the holiday pack; the embers and smoke around him are drawn by a script in the file.
   // Small Fuegos (timer, toast) are FuegoMini.svelte: a vector one from the small UI file.
   import { onMount } from "svelte";
-  import { fuego, still, slang, holiday, type Cue } from "../core/fuego.svelte";
+  import { fuego, still, slang, holiday, weak, type Cue } from "../core/fuego.svelte";
   import { toast } from "../core/ui.svelte";
-  import { rive, rivBytes } from "../core/rive";
+  import { rivOwn, canRive } from "../core/rive";
   import { rank as myRank, gamesOn } from "../core/game.svelte";
   // asleep: starts dozing (the cook has been away for days) and wakes up with a nod on the first touch
   // rank: what he wears (0 nothing, 1 commis badge, 2 neckerchief, 3 toque, 4 tall toque); by default the cook's Learn rank.
@@ -36,10 +36,11 @@
     let r: any = null, dead = false, visible = true;
     const stop: Array<() => void> = [];
     const calm = still();
-    Promise.all([rive(), rivBytes()]).then(([m, buf]) => {
+    if (!canRive()) return; // no WebGL2, or Rive switched off remotely: no Fuego
+    rivOwn("fuego").then(({ m, rf }) => {
       if (dead) return;
       r = new m.Rive({
-        buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: !calm, autoBind: true,
+        riveFile: rf, canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm, autoBind: true,
         layout: new m.Layout({ fit: m.Fit.Contain, alignment: m.Alignment.Center }),
         onLoad: () => { if (dead) return; r.resizeDrawingSurfaceToCanvas(); shown = true; wire(); },
         onLoadError: () => {},
@@ -58,8 +59,9 @@
       set("mood", base); set("follow", false); set("rank", wear()); set("heat", heat); set("season", hol.season); set("particles", hol.particles);
       onHeat = (h) => set("heat", h);
       onRank = (k) => set("rank", k);
-      // the scripted embers and smoke instead of the keyframed sparks (off with "reduce motion": he stands still then)
-      if (!calm) { try { const fx = r.viewModelInstance?.boolean("fxLive"); if (fx) fx.value = true; } catch {} }
+      // the scripted embers and smoke instead of the keyframed sparks (off with "reduce motion": he stands still then;
+      // a weak phone keeps the lighter keyframed sparks)
+      if (!calm && !weak) { try { const fx = r.viewModelInstance?.boolean("fxLive"); if (fx) fx.value = true; } catch {} }
       // the resting face changes with the screen's state; a reaction or a nap finishes first
       onRest = (m) => { base = m; if (!back && mood !== 6) setMood(m); };
       ready?.({ fire, set });
