@@ -1,21 +1,61 @@
-// The Rive runtime, loaded on first use. The WASM file and the .riv ship with the app (no CDN), so Fuego works offline.
+// The Rive runtime, loaded on first use. The WASM file and the .riv files ship with the app (no CDN), so everything works offline.
+// Two files: fuego.riv = Fuego himself (watercolour, holiday outfits, empty-page scenes, the station pick, the burner knob toy);
+// ui.riv = small vector animations without the mascot (timer burner, loader, tab and tool icons, recipe marks, mini Fuego,
+// Service!, HACCP thermometer, holiday countdown, rank-up backdrop). The editor files are "Fuego" and "toquebook-ui" in Rive.
 import WASM from "@rive-app/webgl2/rive.wasm?url";
 import RIV_URL from "../assets/fuego.riv?url";
+import UI_URL from "../assets/ui.riv?url";
 
 export const RIV = RIV_URL;
+export type RivFile = "fuego" | "ui";
 let p: Promise<typeof import("@rive-app/webgl2")> | null = null;
-// Started after the page has loaded and the phone is idle, so the first screen never waits for the mascot.
+// Started after the page has loaded and the phone is idle, so the first screen never waits for an animation.
 const idle = () => new Promise<void>((ok) => {
   const go = () => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(() => ok(), { timeout: 1500 }) : setTimeout(ok, 300));
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 });
-// The .riv is fetched once per app session and shared by every Fuego on screen.
-let bytes: Promise<ArrayBuffer> | null = null;
-export const rivBytes = () => (bytes ??= fetch(RIV_URL).then((r) => { if (!r.ok) throw new Error("riv " + r.status); return r.arrayBuffer(); }).catch((e) => { bytes = null; throw e; }));
+// Each .riv is fetched once per app session and shared by every animation on screen.
+const files: Partial<Record<RivFile, Promise<ArrayBuffer>>> = {};
+export function rivFile(f: RivFile) {
+  return (files[f] ??= fetch(f === "ui" ? UI_URL : RIV_URL).then((r) => { if (!r.ok) throw new Error("riv " + r.status); return r.arrayBuffer(); })
+    .catch((e) => { delete files[f]; throw e; }));
+}
+export const rivBytes = () => rivFile("fuego");
 export function rive() {
   return (p ??= idle().then(() => import("@rive-app/webgl2")).then((m) => {
     m.RuntimeLoader.setWasmUrl(WASM);
-    m.Rive.suppressDeprecationWarnings = ["state-machine-inputs"]; // the file uses state machine inputs, not data binding
+    m.Rive.suppressDeprecationWarnings = ["state-machine-inputs"]; // Fuego's legacy state machine still uses inputs
     return m;
   }).catch((e) => { p = null; throw e; }));
+}
+
+/** No WebGL2 (very old phones, some locked-down browsers): the plain icons and pictures stay. */
+let gl: boolean | null = null;
+export function canRive() {
+  if (gl === null) { try { gl = !!document.createElement("canvas").getContext("webgl2"); } catch { gl = false; } }
+  return gl;
+}
+/** Animations off in the phone settings. */
+export const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+
+/** A CSS colour (a theme variable or any colour) as the 0xAARRGGBB number Rive's view models take. */
+let probe: CanvasRenderingContext2D | null = null;
+export function argb(css: string, el: Element = document.documentElement): number {
+  let c = css.trim();
+  if (c.startsWith("--")) c = getComputedStyle(el).getPropertyValue(c).trim() || "#000";
+  probe ??= document.createElement("canvas").getContext("2d");
+  if (!probe) return 0xff000000 | 0;
+  probe.fillStyle = "#000"; probe.fillStyle = c;   // the canvas turns any CSS colour into #rrggbb or rgba(...)
+  const s = String(probe.fillStyle);
+  if (s.startsWith("#")) return (0xff000000 | parseInt(s.slice(1, 7), 16)) | 0;
+  const m = s.match(/[\d.]+/g) || ["0", "0", "0", "1"];
+  const a = Math.round(+(m[3] ?? 1) * 255);
+  return ((a << 24) | (+m[0] << 16) | (+m[1] << 8) | +m[2]) | 0;
+}
+/** Calls f now and again whenever the theme changes (light, dark, like the phone). Returns the function that stops it. */
+export function onTheme(f: () => void) {
+  f();
+  const mo = new MutationObserver(f); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  const mq = matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener?.("change", f);
+  return () => { mo.disconnect(); mq.removeEventListener?.("change", f); };
 }

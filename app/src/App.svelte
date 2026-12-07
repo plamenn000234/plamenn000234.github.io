@@ -5,6 +5,8 @@
   import TabBar from "./ui/TabBar.svelte";
   import Toast from "./ui/Toast.svelte";
   import Fuego from "./ui/Fuego.svelte";
+  import LoadBar from "./ui/LoadBar.svelte";
+  import RankUp from "./ui/RankUp.svelte";
   import { fuegoSet } from "./core/fuego.svelte";
   import Search from "./ui/Search.svelte";
   import Today from "./screens/Today.svelte";
@@ -74,7 +76,7 @@
   {#if err}
     <div class="page boot"><h2>{tx("Could not load the recipe library")}</h2><p class="note">{tx("Check your connection and reload. (")}{err})</p></div>
   {:else if !ready && !early}
-    <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
+    <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><LoadBar w={180} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
   {:else if rt.view === "today"}<Today />
   {:else if rt.view === "tools"}<Tools />
@@ -115,6 +117,7 @@
 {#if rt.view !== "guest" && rt.view !== "station"}<TabBar place="bottom" />{/if}
 {#if rt.view !== "station"}<TimerBar />{/if}
 <Toast />
+{#if ready}<RankUp />{/if}
 <Search bind:open={searching} />
 {#if ready && tour.on && !tourHold && rt.view !== "cook" && rt.view !== "guest" && rt.view !== "station"}<Tour />{/if}
 <style>

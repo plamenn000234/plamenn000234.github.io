@@ -32,7 +32,7 @@ class Timers {
   add(sec: number, label: string, ctx = "") {
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch {}
     const t: Timer = { id: Math.random().toString(36).slice(2), label, ctx, dur: sec, end: Date.now() + sec * 1000, left: sec, run: true, fired: false };
-    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label, "nod");
+    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label, "heard");
   }
   private loop() { if (!this.iv) this.iv = setInterval(() => this.tick(), 500); }
   tick() {

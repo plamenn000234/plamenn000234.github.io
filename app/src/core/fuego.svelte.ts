@@ -1,12 +1,16 @@
 // Fuego, the kitchen flame: the setting, and app events that make him react.
-// The Rive file has one state machine "Fuego" with inputs: mood 0-6, follow, lookX/lookY -100..100,
-// triggers tap/nod/scare/wink. The flame always burns on its own; inputs move only the eyes.
+// The Rive file's state machine "Fuego" has inputs: mood 0-6, follow, lookX/lookY -100..100, heat 0-3, rank 0-4,
+// season 0-6 (holiday outfit), particles 0-9 (holiday snow, confetti...), triggers tap/nod/scare/wink, the kitchen calls
+// heard/eightysix/behind/hot/celebrate and rankUp. The flame always burns on its own.
 import { Persisted, KEYS } from "./store.svelte";
+import { activeSeason } from "./seasons";
 
-export const fuegoSet = new Persisted<{ on: boolean }>(KEYS.fuego, { on: true });
+// on: Fuego himself; anim: the small animations without him (timer burner, tab and tool icons, marks, loader...). Unset = on.
+export const fuegoSet = new Persisted<{ on: boolean; anim?: boolean }>(KEYS.fuego, { on: true });
+export const animOn = () => fuegoSet.v.anim !== false;
 
 /** What happened in the app, as Fuego sees it. */
-export type Cue = "nod" | "alarm" | "proud" | "tap" | "angry";
+export type Cue = "nod" | "alarm" | "proud" | "tap" | "angry" | "heard" | "eightysix" | "behind" | "hot" | "celebrate";
 
 type Fn = (c: Cue) => void;
 const ears = new Set<Fn>();
@@ -18,6 +22,21 @@ export const fuego = {
   get count() { return ears.size; },
   cue(c: Cue) { if (fuegoSet.v.on) for (const f of ears) f(c); },
 };
+
+/** His holiday outfit and the holiday particles around him, on the dates of the holiday pack Today shows
+ *  (the same outfits as on toquebook.app). Outfits: 1 Santa hat, 2 party hat, 3 red knot, 4 bunny ears, 5 witch hat, 6 lantern.
+ *  Particles: 1 snow, 2 confetti, 3 hearts, 4 shamrocks, 5 colours, 6 gold, 7 blue and white, 8 leaves, 9 petals. */
+const OUTFIT: Record<string, number> = { christmas: 1, "new-year": 2, "lunar-new-year": 3, easter: 4, halloween: 5, ramadan: 6, "eid-al-adha": 6 };
+const SPARKS: Record<string, number> = { xmas: 1, newyear: 2, carnival: 2, love: 3, shamrock: 4, holi: 5, lunar: 6, ramadan: 6, diwali: 6, okto: 7, hanukkah: 7, harvest: 8, spooky: 8, spring: 9 };
+export function holiday(): { season: number; particles: number } {
+  try {
+    const s = activeSeason(); if (!s) return { season: 0, particles: 0 };
+    // until the holiday itself (the last countdown day), like the site
+    const t = new Date(), day = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+    if (s.count.length && day > s.count.map((c) => c[1]).sort().slice(-1)[0]) return { season: 0, particles: 0 };
+    return { season: OUTFIT[s.id.replace(/-\d{4}$/, "")] || 0, particles: SPARKS[s.look] || 0 };
+  } catch { return { season: 0, particles: 0 }; }
+}
 
 /** Animations off in the phone settings: Fuego stands still. */
 export const still = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };

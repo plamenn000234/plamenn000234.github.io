@@ -10,7 +10,7 @@
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
-  import { fuego, fuegoSet, still } from "../core/fuego.svelte";
+  import Service from "../ui/Service.svelte";
   let { id }: { id: string } = $props();
   const r = $derived(byId.get(id));
   const p = $derived(Math.max(1, Number(router.route.q.get("p")) || r?.N || 1));
@@ -57,15 +57,17 @@
     document.documentElement.classList.add("cooking");
     return () => { wake(false); document.removeEventListener("visibilitychange", vis); removeEventListener("keydown", key); document.documentElement.classList.remove("cooking"); };
   });
-  function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) toast.show("Last step done. Service!", "proud"); }
-  // the last step: Fuego is proud of the dish, then back to the recipe
-  let leaving = false;
-  function finish() { win("cook:done"); if (leaving) return; if (!fuegoSet.v.on || still() || !fuego.count) return exit(); leaving = true; fuego.cue("proud"); setTimeout(exit, 1300); }
+  function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) finish(); }
+  // the last step: "Service!" (the bell on the pass), what was cooked, then back to the recipe
+  const t0 = Date.now();
+  let served = $state(false);
+  function finish() { if (served) return; win("cook:done"); served = true; }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
+{#if served}<Service dish={r?.t || "Recipe"} portions={por(p)} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
     <button class="ib" aria-label={tx("Exit cook mode")} onclick={exit}><Icon name="close" size={20} /></button>

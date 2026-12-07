@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
+  import ToolIcon from "../ui/ToolIcon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
   import { toolById, TS } from "../tools/registry.svelte";
@@ -30,11 +31,11 @@
   {:else}
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : "Tools"}</a>
     <header class="hd">
-      <span class="ic"><Icon name={t.icon} size={34} /></span>
+      <span class="ic"><ToolIcon {id} icon={t.icon} /></span>
       <div><p class="eyebrow">{tx(t.group)}</p><h1>{tx(t.name)}</h1><p class="note">{tx(t.desc)}</p></div>
     </header>
     <div class="acts">
-      <Button small icon="star" pressed={pinned} onclick={() => toast.show(toggleTool(id) ? "Heard. Pinned to Today" : "Unpinned")}>{pinned ? "Pinned" : "Pin to Today"}</Button>
+      <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? "Heard. Pinned to Today" : "Unpinned", on ? "heard" : undefined); }}>{pinned ? "Pinned" : "Pin to Today"}</Button>
       {#if fr}<span class="for"><Icon name="cook" size={16} />{tx("For")} {s.fromLabel || fr.t}</span>{/if}
     </div>
     {#if PAIR.includes(id)}<div class="pair"><Seg options={[tx("Raw → cooked"), tx("Gross & net")]} value={PAIR.indexOf(id)} onchange={(i) => router.go("#tool-" + PAIR[i])} /></div>{/if}

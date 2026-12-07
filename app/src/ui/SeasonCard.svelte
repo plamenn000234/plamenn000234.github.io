@@ -2,9 +2,10 @@
   import { t as tx } from "../core/i18n.svelte";
   // The holiday pack hero: warm light on graphite, countdown chips. The brand colours stay as they are.
   import Icon from "./Icon.svelte";
+  import Countdown from "./Countdown.svelte";
   import { daysTo, seasonIds, type Season } from "../core/seasons";
   let { s, link = true, onhide }: { s: Season; link?: boolean; onhide?: () => void } = $props();
-  const counts = $derived(s.count.map(([l, d]) => [l, daysTo(d)] as [string, number]).filter((c) => c[1] >= 0));
+  const counts = $derived(s.count.map(([l, d]) => [l, daysTo(d), d] as [string, number, string]).filter((c) => c[1] >= 0));
   const n = $derived(seasonIds(s).length);
 </script>
 <section class="sea {s.look}" aria-label={s.name}>
@@ -16,7 +17,8 @@
   </div>
   <div class="cnt">
     <div><b class="num">{n}</b><small>{tx("tech cards")}</small></div>
-    {#each counts as [l, d]}<div><b class="num">{d}</b><small>{d === 0 ? "today" : l}</small></div>{/each}
+    {#each counts as [l, d, date], i}{#if i === 0 && d > 0}<Countdown {date}><div><b class="num">{d}</b><small>{l}</small></div></Countdown>
+      {:else}<div><b class="num">{d}</b><small>{d === 0 ? "today" : l}</small></div>{/if}{/each}
   </div>
   {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">{tx("Open the pack")}<Icon name="fwd" size={16} /></a>
     {#if onhide}<button class="hide" onclick={onhide}>{tx("Hide")}</button>{/if}</div>{/if}
@@ -43,6 +45,7 @@
   .bl { color: #B9C0C8; font-size: 14px; margin-top: 8px; max-width: 52ch; }
   .tx, .cnt, .acts { position: relative; z-index: 1; }
   .cnt { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cnt { align-items: center; }
   .cnt div { display: grid; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); min-width: 76px; }
   .cnt b { font: 700 22px/1.1 var(--f-num); color: #FFC58F; letter-spacing: -.02em; }
   .cnt small { font-size: 11px; color: #AEB5BE; }

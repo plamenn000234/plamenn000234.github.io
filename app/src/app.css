@@ -121,3 +121,4 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 html.cooking nav.tabs, html.cooking header.top { display: none; }
 html.cooking .tbar { z-index: 55 !important; bottom: calc(var(--sab) + 96px) !important; }
 html.cooking body { overflow: hidden; }
+html.served .tbar { display: none !important; }

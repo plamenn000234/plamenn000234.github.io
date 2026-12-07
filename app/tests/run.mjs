@@ -24,8 +24,8 @@ async function page(opts = {}) {
   p.on("pageerror", (e) => p.errors.push(e.message));
   await p.addInitScript(() => { if (!localStorage.getItem("cs-api")) localStorage.setItem("cs-api", "http://localhost:8787"); });
   if (!opts.tour) await p.addInitScript(() => localStorage.setItem("bb-tour3", "1"));
-  // Fuego draws with WebGL, which is software-rendered and slow in headless CI: only his own test turns him on
-  if (!opts.fuego) await p.addInitScript(() => { if (!localStorage.getItem("bb-fuego")) localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); });
+  // Fuego and the small Rive animations draw with WebGL, which is software-rendered and slow in headless CI: only their own tests turn them on
+  if (!opts.fuego) await p.addInitScript(() => { if (!localStorage.getItem("bb-fuego")) localStorage.setItem("bb-fuego", JSON.stringify({ on: false, anim: false })); });
   if (opts.init) await p.addInitScript(opts.init, opts.arg);
   return p;
 }
@@ -584,7 +584,7 @@ await test("card version and \"checked by the chef\": stamp, PDF, own card versi
 await test("home screen: iPhone Safari gets the Share steps on the second day, once; the manifest is linked", async () => {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" });
   const p = await ctx.newPage(); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
-  await p.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); if (!localStorage.getItem("bb-first")) localStorage.setItem("bb-first", "2026-01-01");
+  await p.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-fuego", JSON.stringify({ on: false, anim: false })); if (!localStorage.getItem("bb-first")) localStorage.setItem("bb-first", "2026-01-01");
     localStorage.setItem("cs-keep", "1"); const a = JSON.parse(localStorage.getItem("cs-account") || "{}"); a.asked = true; localStorage.setItem("cs-account", JSON.stringify(a)); });
   await p.goto(BASE + "#today"); await ready(p);
   assert(await p.evaluate(() => !!document.querySelector("link[rel=manifest]") && !!document.querySelector("link[rel=apple-touch-icon]")), "manifest links");
@@ -1126,8 +1126,12 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   assert(ext.length === 0, "runtime from a CDN: " + ext[0]);
   await p.goto(BASE + "#cook-" + (await p.evaluate(() => [...document.querySelectorAll("a[href^='#r-']")].map((a) => a.getAttribute("href").slice(3))[0])));
   await p.waitForSelector(".cook .sh"); await p.waitForTimeout(500); assert(await p.locator(".cook .fuego").count() === 0, "Fuego in cook mode");
-  // empty pages: Fuego instead of the drawing
-  await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty .fuego.shown", { timeout: 20000 });
+  // the end of cook mode: "Service!" over the screen, then back to the recipe
+  for (let k = 0; k < 60 && !(await p.locator(".svc").count()); k++) await p.keyboard.press("ArrowRight");
+  await p.waitForSelector(".svc .rv.shown", { timeout: 20000 }); await p.click(".svc button:has-text('Yes, chef')"); await p.waitForSelector(".recipe, .page h1", { timeout: 5000 });
+  assert(await p.locator(".svc").count() === 0, "Service! stays");
+  // empty pages: the painted Rive scene (Fuego with the props of that page) instead of the drawing
+  await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty .scn.shown", { timeout: 20000 });
   assert(!(await p.locator(".empty svg.art").count()), "drawing shown next to Fuego");
   await p.goto(BASE + "#settings"); await p.uncheck("label.sw:has-text('Fuego') input");
   await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".fuego").count() === 0, "Fuego still shown");
@@ -1137,8 +1141,22 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   const t = await page({ fuego: true, tour: true }); await t.goto(BASE); await ready(t);
   await t.waitForSelector(".tour .fuego.shown", { timeout: 20000 });
   for (let i = 0; i < 3; i++) await t.click(".tour .nx");
+  // last card: Fuego dresses for the station picked
+  await t.waitForSelector(".tour .fa.shown", { timeout: 20000 }); await t.click(".roles button:has-text('Cook')"); await t.waitForTimeout(400);
   await t.click("text=Start cooking"); await t.waitForSelector(".tour", { state: "detached" });
   assert(t.errors.length === 0, t.errors.join("; "));
+  // a new brigade rank: the ceremony once; ranks earned before this version are only remembered
+  const lp = (cards) => JSON.stringify({ done: {}, quiz: {}, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {}, game: { on: true, cards } });
+  const g0 = await page({ fuego: true, init: (v) => { if (!localStorage.getItem("bb-learn")) localStorage.setItem("bb-learn", v); }, arg: lp(45) });
+  await g0.goto(BASE + "#learn"); await ready(g0); await g0.waitForTimeout(800); assert(await g0.locator(".ru").count() === 0, "ceremony for a rank earned before");
+  const g = await page({ fuego: true, init: (v) => { if (!localStorage.getItem("bb-learn")) localStorage.setItem("bb-learn", v); }, arg: lp(0) });
+  await g.goto(BASE + "#learn"); await ready(g); await g.waitForTimeout(800); assert(await g.locator(".ru").count() === 0, "ceremony for the first rank");
+  await g.evaluate(() => { const v = JSON.parse(localStorage.getItem("bb-learn")); v.game.cards = 45; localStorage.setItem("bb-learn", JSON.stringify(v)); });
+  await g.reload(); await ready(g); await g.waitForSelector(".ru h2:has-text('Demi chef de partie')", { timeout: 10000 });
+  await g.waitForTimeout(2500); await g.click(".ru button:has-text('Yes, chef')"); await g.waitForSelector(".ru", { state: "detached" });
+  await g.reload(); await ready(g); await g.waitForTimeout(800); assert(await g.locator(".ru").count() === 0, "ceremony twice");
+  await g.goto(BASE + "#settings"); await g.waitForSelector(".toy");
+  assert(g.errors.length === 0, g.errors.join("; "));
 });
 
 await b.close();

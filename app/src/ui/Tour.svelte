@@ -3,12 +3,16 @@
   // Welcome tour: four short cards on the first start. Swipe, arrows or the buttons move between them.
   import Icon from "./Icon.svelte";
   import Fuego from "./Fuego.svelte";
+  import FuegoArt from "./FuegoArt.svelte";
   import { tour } from "../core/tour.svelte";
   import { fuego, fuegoSet } from "../core/fuego.svelte";
   import { R, libCollections } from "../core/catalog";
   import { ROLES, setRole, role, type Role } from "../core/role";
   import { router } from "../core/router.svelte";
   let picked = $state<Role | "">(role());
+  // last card: Fuego dresses for the station picked (tall toque for the chef, neckerchief for the cook, toque for pastry, badge for a student)
+  let stVm: any = $state(null);
+  $effect(() => { const e = stVm?.enum("station"); if (e) e.value = picked || "none"; });
   async function finish() { tour.close(); if (picked) { const to = await setRole(picked); if (to !== "#today") router.go(to); } }
   const BASE = import.meta.env.BASE_URL;
   const S = [
@@ -20,14 +24,14 @@
   let i = $state(0);
   const last = $derived(i === S.length - 1);
   // Fuego greets on the first card, nods at each next one and is proud on the last
-  function go(d: number) { const n = i + d; if (n >= 0 && n < S.length) { i = n; fuego.cue(n === S.length - 1 ? "proud" : "nod"); } else if (n >= S.length) finish(); }
+  function go(d: number) { const n = i + d; if (n >= 0 && n < S.length) { i = n; fuego.cue(d < 0 ? "behind" : n === S.length - 1 ? "proud" : "nod"); } else if (n >= S.length) finish(); }
   let x0 = 0;
   const key = (e: KeyboardEvent) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") tour.close(); };
   $effect(() => { addEventListener("keydown", key); return () => removeEventListener("keydown", key); });
 </script>
 <div class="tour" role="dialog" aria-modal="true" aria-label={tx("Welcome to Toquebook")}>
   <div class="card" onpointerdown={(e) => (x0 = e.clientX)} onpointerup={(e) => { const d = e.clientX - x0; if (Math.abs(d) > 60) go(d < 0 ? 1 : -1); }} role="presentation">
-    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl">{#if i === 0}<img class="ic app" src="{BASE}../icon-192.png" alt="" width="58" height="58" />{:else}<span class="ic"><Icon name={S[i].i} size={30} /></span>{/if}{#if i === 0}<b class="brand">{tx("Toquebook")}</b>{/if}</span>{#if fuegoSet.v.on}<span class="fz"><Fuego size={104} cue="tap" mood={0} /></span>{/if}</div>
+    <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl">{#if i === 0}<img class="ic app" src="{BASE}../icon-192.png" alt="" width="58" height="58" />{:else}<span class="ic"><Icon name={S[i].i} size={30} /></span>{/if}{#if i === 0}<b class="brand">{tx("Toquebook")}</b>{/if}</span>{#if fuegoSet.v.on}<span class="fz">{#if last}<FuegoArt artboard="StationPick" sm="Station" size={104} setup={(vm) => { stVm = vm; return () => (stVm = null); }} />{:else}<Fuego size={104} cue="tap" mood={0} />{/if}</span>{/if}</div>
     <div class="body">
       {#key i}<div class="sl"><h2>{S[i].t}</h2><p>{S[i].x}</p>
         {#if last}<div class="roles" role="radiogroup" aria-label={tx("What do you do in the kitchen?")}><small>{tx("What do you do in the kitchen?")}</small>

@@ -61,7 +61,7 @@
 <div class="page">
   <a class="back" href="#account"><Icon name="back" size={16} />{tx("Account")}</a>
   {#if !cloud.signed}<Empty title={tx("Sign in first")}>{tx("Kitchens are part of the optional account.")}<div class="ea"><Button href="#account">{tx("Account")}</Button></div></Empty>
-  {:else if err}<Empty title={err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the kitchen"}>{err === "offline" ? "No connection. Try again when you are online." : ""}<div class="ea"><Button onclick={load}>{tx("Try again")}</Button></div></Empty>
+  {:else if err}<Empty art={err === "offline" ? "offline" : ""} title={err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the kitchen"}>{err === "offline" ? "No connection. Try again when you are online." : ""}<div class="ea"><Button onclick={load}>{tx("Try again")}</Button></div></Empty>
   {:else if !k}<p class="note">{tx("Loading…")}</p>
   {:else}
     <div class="head"><p class="eyebrow">{tx("Kitchen ·")} {ROLE[role]}</p><h1>{k.name}</h1></div>

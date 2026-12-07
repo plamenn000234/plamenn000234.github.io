@@ -8,6 +8,9 @@
   // The recipe as a workbench: tools sit right under the title and open with this batch filled in.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
+  import OrderMark from "../ui/OrderMark.svelte";
+  import FavStar from "../ui/FavStar.svelte";
+  import StepMark from "../ui/StepMark.svelte";
   import Dish from "../ui/Dish.svelte";
   import Button from "../ui/Button.svelte";
   import Stepper from "../ui/Stepper.svelte";
@@ -44,6 +47,7 @@
   const note = $derived.by(() => { void notes.v; return r ? noteOf(r.id) : ""; });
   function saveNote() { if (!r) return; setNote(r.id, draft); editNote = false; toast.show(draft.trim() ? "Note saved" : "Note removed"); }
   let got = $state(new Set<string>()), done = $state(new Set<string>());
+  let marks = $state(false); // the animated step ticks are drawn (else the CSS tick)
   $effect(() => {
     const rr = r; d = null; err = false; got = new Set(); done = new Set(); editNote = false;
     if (!rr) return;
@@ -54,7 +58,7 @@
   $effect(() => { if (r) scaleMem.set(r.id, p); });
   // scaled up past 300 portions: a surprised Fuego (once per session, never when the card opens already scaled)
   let p0 = -1;
-  $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "alarm"); } p0 = v; });
+  $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } p0 = v; });
   const f = $derived(r ? p / r.N : 1);
   const quick = $derived(r ? [...new Set([r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   const cost = $derived(r ? recipeCost(r) : null);
@@ -139,9 +143,9 @@
     {#if sh.txt || sh.temp}<div class="k"><dt>{tx("Keeps")}</dt><dd class="sm">{withF([sh.temp, sh.txt].filter(Boolean).join(" · "))}</dd></div>{/if}
   </dl>
   <div class="acts">
-    <Button kind={io ? "line" : "pri"} icon={io ? "check" : "plus"} onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}>{io ? "In the order" : "Add to order"}</Button>
+    <Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{io ? "In the order" : "Add to order"}</Button>
     <a class="rb cookb" aria-label={tx("Cook mode")} title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={20} /></a>
-    <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><Icon name="star" size={20} /></button>
+    <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
   {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
@@ -198,7 +202,7 @@
       </section>
       <section><h2>{tx("Method")}</h2>
         {#each d.c as c, ci}{#if c[3].length}<div class="comp">{#if d.c.length > 1}<h3>{c[0]}</h3>{/if}
-          <ol class="steps">{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
+          <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
         </div>{/if}{/each}
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
@@ -307,6 +311,10 @@
   .steps li.done { color: var(--muted); }
   .steps li.done::before { content: "✓"; background: var(--ok); color: var(--bg); box-shadow: none; }
   .steps li.done::before { animation: done .35s var(--spring); }
+  /* the animated tick (StepMark) stamps over the number: the number stays under it */
+  .steps li { position: relative; }
+  .steps li > :global(.smk) { position: absolute; left: 6px; top: 12px; width: 30px; height: 30px; z-index: 1; }
+  .steps.rvm li.done::before { content: counter(s); background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); animation: none; }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
   .facts h4 { font-family: var(--f-body); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }

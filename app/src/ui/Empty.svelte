@@ -3,12 +3,17 @@
   // With Fuego turned off: graphite line drawings with one orange accent, in the app's own style.
   import type { Snippet } from "svelte";
   import Fuego from "./Fuego.svelte";
+  import Rv from "./Rv.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
   let { art = "", title, children }: { art?: string; title: string; children?: Snippet } = $props();
+  // Painted Rive scenes (Fuego file): Fuego with the props of that empty page. The round Fuego shows first.
+  const SCENE: Record<string, string> = { fav: "EmptyFav", orders: "EmptyOrders", search: "EmptySearch", offline: "EmptyOffline", shifts: "EmptyShifts" };
+  const DRAWN = ["orders", "menu", "fav", "book", "search"];
 </script>
 <div class="empty">
-  {#if art && fuegoSet.v.on}<div class="fz"><Fuego size={112} mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div>
-  {:else if art}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
+  {#if art && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={300} h={204} vm={false} cls="scn"><div class="fz"><Fuego size={112} mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div></Rv>
+  {:else if art && fuegoSet.v.on}<div class="fz"><Fuego size={112} mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div>
+  {:else if DRAWN.includes(art)}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
     <circle cx="70" cy="70" r="62" class="bg" />
     <ellipse cx="70" cy="118" rx="34" ry="5" class="sh" />
     {#if art === "orders"}
@@ -39,6 +44,7 @@
 </div>
 <style>
   .empty { text-align: center; padding: 28px 18px; display: grid; gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
+  .empty :global(.scn) { width: 300px; height: 204px; max-width: 100%; margin: -16px 0 -6px; }
   .fz { width: 140px; height: 140px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--sunk); }
   .art { width: 140px; height: 140px; margin-bottom: 4px; animation: pop .5s var(--spring) both; }
   @keyframes pop { from { transform: scale(.9); opacity: 0; } }

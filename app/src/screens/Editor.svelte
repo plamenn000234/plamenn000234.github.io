@@ -59,7 +59,7 @@
     mineRemove(u.id);
     favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id));
     ord.v.lines = ord.v.lines.filter((l) => l.id !== u.id); ord.save();
-    toast.show(tx("Recipe deleted")); router.go("#c-" + MINE_SLUG);
+    toast.show(tx("Recipe deleted"), "eightysix"); router.go("#c-" + MINE_SLUG);
   }
   function toggleAlg(n: number) { x.algs = x.algs.includes(n) ? x.algs.filter((a) => a !== n) : [...x.algs, n]; }
 </script>
