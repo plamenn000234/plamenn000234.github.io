@@ -22,7 +22,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, webUrl, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { fmtG, por, shelf } from "../core/util";
+  import { fmtG, por } from "../core/util";
   import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
@@ -65,7 +65,6 @@
   const f = $derived(r ? p / r.N : 1);
   const quick = $derived(r ? [...new Set([r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   const cost = $derived(r ? recipeCost(r) : null);
-  const sh = $derived(shelf(d?.st));
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
   const reportHref = (rr: Recipe) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook: problem in " + rr.t) + "&body=" + encodeURIComponent("Recipe: " + rr.name + "\nCollection: " + D.folders[rr.f][0] + "\nID: " + rr.id + "\n\nWhat is wrong:\n");

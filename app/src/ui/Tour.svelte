@@ -6,7 +6,7 @@
   import FuegoArt from "./FuegoArt.svelte";
   import { tour } from "../core/tour.svelte";
   import { fuego, fuegoSet } from "../core/fuego.svelte";
-  import { R, libCollections } from "../core/catalog";
+  import { R } from "../core/catalog";
   import { ROLES, setRole, role, type Role } from "../core/role";
   import { router } from "../core/router.svelte";
   let picked = $state<Role | "">(role());
