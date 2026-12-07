@@ -1,0 +1,455 @@
+#! St Patrick's / Irish pack 07.12.2026 (17 cards).
+
+=== Bacon & Cabbage · Boiled Loin of Bacon · Parsley Sauce & Floury Potatoes
+at British & Irish Pub / Mains & Sunday Roast · N 10 · pg 450 · plates
+tag Mains / Pork / Central & Northern Europe
+## BACON
+Smoked bacon loin joint, rind on | 2000
+Onion | 150
+Carrots | 150
+Bay leaves | 2
+Black peppercorns | 3
+Water | 5000
+## CABBAGE & POTATOES
+Savoy cabbage | 1500
+Butter | 60
+Potatoes, floury | 2000
+Salt | 15
+## PARSLEY SAUCE
+Whole milk | 600
+Bacon cooking liquor | 200
+Butter | 50
+Plain flour | 50
+Flat-leaf parsley | 40
+White pepper | 1
+Yield | 4500
+part Smoked bacon loin joint 0.8
+1. Soak the bacon joint in cold water at 0–4 °C overnight to draw out salt; discard the water.
+2. Cover the joint with fresh cold water; bring slowly to a simmer; skim; add onion, carrot, bay and peppercorns; simmer gently (90–95 °C) 25 min per 500 g, about 1 h 40 min, to a core of 72 °C (HACCP: record).
+3. Lift out the joint; rest covered 20 min; keep 1 litre of the cooking liquor for the cabbage and sauce.
+4. Cut the cabbage into 8 wedges through the core; simmer in the bacon liquor 8–10 min until just tender and still green; drain; toss with butter and pepper.
+5. Peel the potatoes; cut into even 80 g pieces; start in cold salted water; simmer 18–20 min; drain and steam dry 3 min.
+6. Sauce: melt the butter; cook the flour 2 min without colour; whisk in the hot milk and 200 g liquor gradually; simmer 5 min, stirring, until it coats a spoon; add chopped parsley at the end; season with white pepper only (the liquor is salty). Hold ≥ 63 °C.
+7. Peel off the rind; slice the bacon 6 mm thick across the grain.
+8. To serve: per plate 150 g sliced bacon, 1 cabbage wedge (about 120 g), 150 g potatoes, 80 g parsley sauce over the bacon; plate at ≥ 63 °C.
+st Cooked bacon 0–4 °C 72 h; reheat sliced in liquor to core ≥ 75 °C. Sauce 0–4 °C 48 h.
+
+=== Corned Beef & Cabbage · Brisket Simmered with Spices · Mustard Cream Sauce
+at British & Irish Pub / Mains & Sunday Roast · N 12 · pg 420 · plates
+tag Mains / Beef & veal / Central & Northern Europe
+## BEEF
+Corned beef brisket, raw | 2600
+Onion | 200
+Carrots | 200
+Bay leaves | 3
+Black peppercorns | 4
+Coriander seeds | 4
+Mustard seeds | 4
+Cloves | 1
+Water | 6000
+## VEGETABLES
+White cabbage | 1500
+Carrots | 800
+Baby potatoes | 1500
+Butter | 60
+## MUSTARD CREAM
+Cream 33% | 400
+Beef cooking liquor | 200
+Dijon mustard | 60
+Wholegrain mustard | 40
+Corn starch | 10
+Yield | 5100
+part Corned beef brisket 0.65
+1. Rinse the brisket; put in a large pot with cold water to cover by 5 cm; bring slowly to a simmer; skim for 10 min.
+2. Add onion, carrot and the spices tied in muslin; cover; simmer at 90 °C for 3–3 h 30 min until a skewer slides in easily (core ≥ 75 °C; HACCP: record).
+3. Keep the brisket in its liquor off the heat 20 min to rest and stay moist.
+4. Cut the cabbage into 12 wedges; cut carrots into 6 cm batons; cook carrots and potatoes in strained liquor 15–18 min, adding the cabbage for the last 8 min; drain; brush with butter.
+5. Sauce: bring cream and liquor to a simmer; whisk in both mustards; thicken lightly with corn starch slaked in 20 g cold water; simmer 1 min; hold ≥ 63 °C.
+6. Slice the beef 8 mm thick across the grain.
+7. To serve: per plate 140 g sliced beef, 1 cabbage wedge, 70 g carrots, 125 g potatoes, 50 g mustard cream on the side; plate at ≥ 63 °C.
+st Cooked beef in liquor 0–4 °C 72 h; reheat slices in liquor to core ≥ 75 °C.
+
+=== Dublin Lawyer · Lobster in Irish Whiskey & Cream · Brown Bread
+at British & Irish Pub / Fish & Seafood · N 4 · pg 380 · plates
+tag Mains / Seafood / Central & Northern Europe
+## LOBSTER
+Live lobsters, 700 g each | 2800
+Salt | 60
+Water | 6000
+## WHISKEY CREAM
+Butter | 80
+Shallots | 40
+Irish whiskey | 80
+Cream 33% | 250
+Lemon juice | 10
+Cayenne pepper | 0.5
+Flat-leaf parsley | 10
+## TO SERVE
+Brown soda bread | 240
+Yield | 1520
+1. Chill the lobsters at 0–4 °C for 30 min to sedate; kill humanely with a knife through the head cross mark immediately before cooking.
+2. Boil in salted water (10 g/l) at a full boil 4 min; plunge into iced water 2 min; split lengthways; crack the claws; remove the meat and cut into 2 cm pieces; clean and keep the half shells.
+3. Sauté the chopped shallot in butter 2 min; add the lobster meat; toss 1 min over high heat.
+4. Add the whiskey off the flame; return and flame carefully (away from extraction filters); let the flames die.
+5. Add the cream; simmer 2 min until it coats the lobster; core of the lobster meat ≥ 63 °C; finish with lemon juice, cayenne and chopped parsley.
+6. Warm the half shells 3 min at 180 °C.
+7. To serve: per plate 2 warm half shells filled with 320 g lobster in whiskey cream, 60 g sliced buttered brown bread on the side.
+st Cook to order. Cooked picked meat 0–4 °C 24 h.
+
+=== Dublin Bay Prawns · Langoustines in Garlic & Parsley Butter · Lemon
+at British & Irish Pub / Fish & Seafood · N 6 · pg 260 · plates
+tag Starters & canapés / Seafood / Central & Northern Europe
+## PRAWNS
+Langoustines, whole, raw | 1800
+Salt | 6
+## GARLIC BUTTER
+Butter | 200
+Garlic | 30
+Flat-leaf parsley | 25
+Lemon juice | 25
+Black pepper | 1
+## TO SERVE
+Lemons | 150
+Brown soda bread | 240
+Yield | 1560
+part Langoustines, whole 0.35
+1. Keep the langoustines on ice at 0–2 °C; use the day of delivery.
+2. Split them lengthways with a heavy knife; remove the dark intestinal thread; lay cut side up on trays.
+3. Butter: beat soft butter with crushed garlic, chopped parsley, lemon juice and pepper; chill.
+4. Season the halves with salt; spread 8 g garlic butter on each half.
+5. Grill under a hot salamander 3–4 min until the flesh is opaque and the butter bubbles (core ≥ 63 °C).
+6. To serve: per plate 300 g langoustine halves (about 10 halves), the pan butter spooned over, 1 lemon wedge, 40 g brown bread.
+st Raw langoustines 0–2 °C on ice, day of delivery. Garlic butter 0–4 °C 7 days.
+
+=== Irish Nettle & Potato Soup · Spring Nettles · Buttermilk Swirl
+at British & Irish Pub / Soups & Breakfast · N 12 · pg 300 · bowls
+tag Soups / Vegetables / Central & Northern Europe
+## SOUP
+Young nettle tops | 400
+Butter | 60
+Onion | 300
+Leeks | 300
+Potatoes, floury | 800
+Vegetable stock | 2200
+Salt | 18
+White pepper | 1
+Nutmeg | 0.5
+## FINISH
+Buttermilk | 200
+Chives | 10
+Yield | 3600
+1. Wear gloves; pick only young nettle tops; wash 3 times in cold water; discard stalks.
+2. Sweat the sliced onion and leek in butter at low heat 10 min without colour.
+3. Add the peeled, diced potato and stock; simmer 15 min until the potato is soft.
+4. Add the nettles; simmer 3 min only so they stay green (the sting is destroyed at ≥ 70 °C).
+5. Blend smooth; season with salt, white pepper and nutmeg; bring back to ≥ 75 °C.
+6. Cool what is not served at once to below 10 °C within 90 min.
+7. To serve: 300 g per warm bowl at ≥ 75 °C, a swirl of 15 g buttermilk and chopped chives.
+st 0–4 °C 72 h; reheat once to ≥ 75 °C; frozen −18 °C 1 month.
+
+=== Guinness Wheaten Bread · Irish Brown Soda Loaf · Treacle & Oats
+at British & Irish Pub / Soups & Breakfast · N 2 · pg 900 · loaves
+tag Bread & bakery / - / Central & Northern Europe
+## DOUGH
+Wholemeal flour | 500
+Plain flour | 150
+Rolled oats | 80
+Bicarbonate of soda | 12
+Salt | 10
+Soft brown sugar | 40
+Black treacle | 60
+Stout | 250
+Buttermilk | 500
+Butter | 50
+Yield | 1800
+1. Heat the oven to 200 °C; butter two 900 g loaf tins and dust with oats.
+2. Mix flours, 60 g oats, bicarbonate, salt and sugar; sieve the bicarbonate in to avoid bitter spots.
+3. Whisk treacle, stout, buttermilk and melted butter; pour into the dry mix; stir just until combined into a wet, sticky batter (do not knead).
+4. Divide into the tins at once (the soda starts working on contact with the buttermilk); sprinkle with the rest of the oats.
+5. Bake at 200 °C for 15 min, then 180 °C for 35–40 min, until the base sounds hollow and the core is 96 °C.
+6. Turn out; cool on a rack under a cloth for a soft crust.
+7. To serve: cut 15 mm slices (about 45 g) and serve with salted butter; with smoked salmon, chowder or soup.
+st Room temperature, wrapped, 3 days; frozen −18 °C 1 month.
+
+=== Dingle Pie · Kerry Mutton Pies · Hot-Water Crust & Mutton Broth
+at British & Irish Pub / Pies & Savoury Puddings · N 10 · pg 300 · pies
+tag Mains / Lamb & goat / Central & Northern Europe
+## FILLING
+Mutton shoulder, boneless | 1400
+Onion | 300
+Carrots | 250
+Plain flour | 30
+Cumin seeds | 3
+Thyme | 3
+Salt | 14
+Black pepper | 3
+Lamb stock | 600
+## HOT-WATER CRUST
+Plain flour | 900
+Salt | 8
+Water | 300
+Lard | 150
+Butter | 100
+Eggs | 100
+Yield | 3200
+1. Filling (day before): cut the mutton into 1.5 cm dice; toss in seasoned flour; brown in batches.
+2. Add onion and carrot in 1 cm dice, cumin, thyme and stock; cover; braise at 150 °C for 1 h 30 min until tender; reduce the liquid to a thick gravy.
+3. Cool the filling to below 10 °C within 90 min; chill at 0–4 °C overnight (cold filling keeps the crust from slumping).
+4. Pastry: bring water, lard and butter to the boil; pour onto flour and salt; mix to a smooth dough; keep warm under a cloth.
+5. Raise 10 cases 10 cm wide by 6 cm high around a floured jar or in rings; fill each with 220 g filling; cover with pastry lids; crimp; cut a steam hole; brush with beaten egg.
+6. Bake at 200 °C for 20 min, then 180 °C for 25 min, until deep golden and the filling core is ≥ 75 °C (probe through the hole; HACCP).
+7. Rest 10 min.
+8. To serve: 1 pie per plate, hot, with 50 ml hot mutton broth poured into the steam hole just before it leaves the pass; or cold for a picnic.
+st Baked pies 0–4 °C 72 h; reheat at 170 °C to core ≥ 75 °C.
+
+=== Cork Spiced Beef · Salt-Spiced Silverside · Pressed & Sliced Cold
+at British & Irish Pub / Mains & Sunday Roast · N 20 · pg 100 · portions
+tag Mains / Beef & veal / Central & Northern Europe
+## CURE
+Beef silverside | 2500
+Salt | 75
+Soft brown sugar | 60
+Allspice berries | 8
+Juniper berries | 8
+Black peppercorns | 8
+Cloves | 2
+Ground ginger | 3
+Nutmeg | 2
+Thyme, dried | 2
+## COOKING
+Stout | 500
+Water | 3000
+Onion | 150
+Carrots | 150
+Yield | 2000
+1. Crush the spices; mix with salt, sugar and thyme (dry cure 3 % salt to meat weight).
+2. Rub the cure all over the beef; place in a tight food-grade tub; cure at 0–4 °C for 7 days, turning and rubbing with the juices every day (HACCP: label start date and weight).
+3. Rinse the beef; tie into an even roll.
+4. Put in a pot with stout, water, onion and carrot; bring slowly to a simmer; cook covered at 85–90 °C for 3 h to a core of ≥ 75 °C (record).
+5. Cool in the liquor 1 h; lift out; press between two trays with a 3 kg weight at 0–4 °C overnight.
+6. To serve: slice 3 mm thick across the grain; 100 g per portion cold with brown bread, chutney and mustard, or warm in a sandwich.
+st Cooked and pressed 0–4 °C 7 days, wrapped; frozen −18 °C 2 months.
+
+=== Steak, Guinness & Oyster Pie · Braised Chuck · Puff Lid
+at British & Irish Pub / Pies & Savoury Puddings · N 10 · pg 380 · pies
+tag Mains / Beef & veal / Central & Northern Europe
+## FILLING
+Beef chuck | 1800
+Plain flour | 40
+Sunflower oil | 40
+Onion | 400
+Smoked streaky bacon | 150
+Stout | 660
+Beef stock | 500
+Thyme | 3
+Bay leaves | 2
+Tomato paste | 30
+Salt | 14
+Black pepper | 3
+Rock oysters, shucked | 200
+## TOP
+Puff pastry, all-butter | 900
+Eggs | 60
+Yield | 4000
+1. Cut the chuck into 3 cm dice; dust with flour; brown in batches in very hot oil; set aside.
+2. Fry the bacon lardons; add sliced onion; cook 10 min until golden; add tomato paste 2 min.
+3. Return the beef; add stout, stock, thyme and bay; bring to a simmer; cover; braise at 150 °C for 2 h 30 min until tender and the sauce coats a spoon (core ≥ 75 °C).
+4. Season; cool the filling to below 10 °C within 90 min; chill.
+5. Fill 10 pie dishes with 300 g filling each; push 2 shucked oysters (20 g) into each dish just before covering (they cook under the lid).
+6. Cover with 4 mm puff pastry lids; seal; egg-wash twice; cut a steam hole.
+7. Bake at 200 °C for 25–30 min until the pastry is risen and golden and the filling core is ≥ 75 °C (HACCP: probe one pie per batch).
+8. To serve: 1 pie per plate with 150 g champ or colcannon and 60 g buttered greens; warn guests: contains oysters (molluscs).
+st Filling without oysters 0–4 °C 72 h; oysters added on assembly, live oysters 2–4 °C cup side down, 3 days.
+
+=== Irish Apple Cake · Bramley Apples · Warm Custard
+at British & Irish Pub / Puddings & Desserts · N 12 · pg 150 · slices
+tag Desserts / - / Central & Northern Europe
+## CAKE
+Butter | 200
+Caster sugar | 200
+Eggs | 200
+Self-raising flour | 300
+Whole milk | 80
+Bramley apples | 700
+Lemon juice | 20
+Ground cinnamon | 3
+Demerara sugar | 30
+## CUSTARD
+Whole milk | 500
+Egg yolks | 100
+Caster sugar | 70
+Vanilla pod | 1
+Corn starch | 15
+Yield | 2500
+part Bramley apples 0.8
+1. Heat the oven to 180 °C; butter and line a 25 cm springform tin.
+2. Peel, core and slice the apples 5 mm; toss with lemon juice and cinnamon.
+3. Cream butter and sugar 5 min until pale; add eggs one at a time; fold in flour and milk to a soft dropping batter.
+4. Spread half the batter in the tin; cover with two thirds of the apples; spread the rest of the batter; press the remaining apples on top; sprinkle with demerara.
+5. Bake 55–65 min until golden and a skewer comes out clean (core 95 °C); cool 15 min in the tin.
+6. Custard: heat milk with the vanilla; whisk yolks, sugar and corn starch; temper with the hot milk; return to the pan; stir at 82–84 °C until it coats the spoon; strain; hold ≥ 63 °C or cool to below 5 °C within 90 min.
+7. To serve: 1 warm slice (about 110 g) per plate with 40 g warm custard poured beside it.
+st Cake 0–4 °C 3 days or room temperature 24 h. Custard 0–4 °C 48 h; reheat once to ≥ 75 °C.
+
+=== Carrageen Moss Pudding · Irish Seaweed-Set Vanilla Cream · Rhubarb
+at British & Irish Pub / Puddings & Desserts · N 10 · pg 150 · glasses
+tag Desserts / - / Central & Northern Europe
+## PUDDING
+Carrageen moss, dried | 12
+Whole milk | 1000
+Caster sugar | 90
+Vanilla pod | 1
+Egg yolks | 40
+Lemon zest | 3
+## RHUBARB
+Rhubarb | 500
+Caster sugar | 100
+Orange juice | 50
+Yield | 1500
+1. Soak the carrageen in cold water 15 min; drain; pick out any grit or shell.
+2. Simmer the carrageen in the milk with the split vanilla pod and zest at 85–90 °C for 20 min, stirring, until the milk thickens slightly.
+3. Strain through a fine sieve, pressing the jelly out of the moss; whisk in sugar and yolks; heat to 82 °C, stirring (egg safety).
+4. Pour 110 g into each glass; cool, then chill at 0–4 °C for at least 3 h to set.
+5. Rhubarb: cut into 3 cm pieces; bake covered with sugar and orange juice at 160 °C for 15 min until just soft; cool.
+6. To serve: 1 set pudding per glass topped with 40 g cold rhubarb and its syrup.
+st 0–4 °C 72 h, covered.
+
+=== Irish Cream Cheesecake · Baked Vanilla Cheesecake · Irish Cream Liqueur
+at British & Irish Pub / Puddings & Desserts · N 12 · pg 130 · slices
+tag Desserts / - / Central & Northern Europe
+## BASE
+Digestive biscuits | 250
+Butter | 110
+## FILLING
+Full-fat cream cheese | 900
+Caster sugar | 180
+Eggs | 200
+Sour cream 20% | 150
+Irish cream liqueur | 120
+Plain flour | 20
+Vanilla extract | 5
+## TOP
+Cream 33% | 200
+Cocoa powder | 5
+Yield | 2000
+1. Heat the oven to 160 °C; line a 24 cm springform tin.
+2. Crush the biscuits; mix with melted butter; press into the base; bake 10 min; cool.
+3. Beat cream cheese and sugar on low speed until smooth (low speed avoids air and cracks); add eggs one at a time, then sour cream, liqueur, flour and vanilla.
+4. Pour onto the base; bake in a water bath at 150 °C for 60–70 min until set with a slight wobble in the centre (core 70 °C).
+5. Turn off the oven; leave the cake inside with the door ajar 1 h; then chill at 0–4 °C at least 6 h.
+6. To serve: cut with a hot dry knife; 1 slice (about 130 g) per plate with 15 g softly whipped cream and a dusting of cocoa; label: contains alcohol.
+st 0–4 °C 4 days; frozen −18 °C 1 month.
+
+=== Porter Cake · Stout Fruit Cake · Mixed Peel & Spice
+at British & Irish Pub / Puddings & Desserts · N 16 · pg 90 · slices
+tag Desserts / - / Central & Northern Europe
+## CAKE
+Stout | 300
+Butter | 220
+Soft brown sugar | 220
+Raisins | 250
+Sultanas | 250
+Mixed peel | 100
+Plain flour | 400
+Bicarbonate of soda | 5
+Mixed spice | 8
+Eggs | 150
+Orange zest | 5
+Yield | 1450
+1. Simmer the stout, butter, sugar, dried fruit and peel 5 min; cool to below 30 °C (soaking plumps the fruit).
+2. Heat the oven to 160 °C; line a 23 cm deep round tin.
+3. Sieve flour, bicarbonate and spice; fold into the fruit mixture with beaten eggs and zest.
+4. Pour into the tin; bake 1 h 30 min until a skewer comes out clean (core 96 °C); cover with paper after 45 min if it colours too fast.
+5. Cool in the tin; wrap; mature 2 days at room temperature before cutting.
+6. To serve: 1 slice (90 g) per plate, buttered if liked, with tea or a glass of stout.
+st Wrapped airtight, room temperature 2 weeks; frozen −18 °C 3 months.
+
+=== Ulster Potato Apple Cake · Fadge Pastry · Bramley & Brown Sugar
+at British & Irish Pub / Puddings & Desserts · N 8 · pg 150 · wedges
+tag Desserts / - / Central & Northern Europe
+## POTATO DOUGH
+Potatoes, floury | 700
+Butter | 60
+Plain flour | 180
+Salt | 3
+## FILLING
+Bramley apples | 700
+Soft brown sugar | 80
+Butter | 60
+Ground cinnamon | 2
+Yield | 1300
+part Bramley apples 0.8
+part Potatoes, floury 0.85
+1. Boil the peeled potatoes 20 min; drain; dry 3 min; mash while hot with butter and salt; work in the flour to a soft dough (work it warm, it stiffens as it cools).
+2. Divide in 2; roll each to a 25 cm round 1 cm thick on a floured board.
+3. Peel, core and slice the apples thinly; lay them on one round; cover with the second; pinch the edges to seal.
+4. Cook on a dry griddle or heavy pan at medium heat (about 180 °C surface) 10 min each side until golden and the apple core is soft (≥ 75 °C).
+5. Lift the top carefully; spread the apples with sugar, butter and cinnamon; close and give 1 more minute so the sugar melts.
+6. To serve: cut into 8 wedges; 1 hot wedge per plate (about 150 g) with a spoon of cream or custard.
+st Best served at once; cooked 0–4 °C 48 h, reheat in the pan to ≥ 75 °C.
+
+=== Irish Smoked Salmon · Wheaten Bread · Capers, Shallot & Lemon
+at British & Irish Pub / Bar Snacks & Starters · N 10 · pg 130 · plates
+tag Starters & canapés / Fish / Central & Northern Europe
+## PLATE
+Smoked salmon, sliced | 700
+Brown soda bread | 400
+Butter | 80
+Capers, drained | 40
+Shallots | 50
+Lemons | 200
+Dill | 10
+Crème fraîche | 150
+Horseradish, grated | 20
+Black pepper | 1
+Yield | 1300
+1. Keep the salmon at 0–4 °C until plating; take it out 10 min before so the fat is not waxy.
+2. Mix crème fraîche with horseradish; chill.
+3. Cut the shallot into fine brunoise; rinse in cold water; drain.
+4. Cut the bread into 10 mm slices; butter; cut into triangles.
+5. To serve: per plate 70 g salmon laid in loose folds, 40 g buttered wheaten bread, 4 g capers, 5 g shallot, 15 g horseradish cream, 1 lemon wedge, dill and black pepper; serve within 30 min of plating.
+st Smoked salmon opened pack 0–4 °C 48 h; horseradish cream 0–4 °C 72 h.
+
+=== Irish Cream Liqueur · House Batch · Irish Whiskey, Cream & Chocolate
+at British & Irish Pub / Puddings & Desserts · N 20 · pg 50 · glasses
+tag Drinks / - / Central & Northern Europe
+## LIQUEUR
+Cream 33% | 400
+Sweetened condensed milk | 400
+Irish whiskey | 300
+Dark chocolate 54% | 40
+Instant espresso powder | 5
+Vanilla extract | 5
+Yield | 1100
+1. Melt the chocolate gently at 45 °C; whisk in 50 g of the cream until smooth.
+2. Dissolve the coffee powder in the vanilla and a little whiskey.
+3. Blend all the ingredients 30 s on low speed (high speed can split the cream).
+4. Bottle in sterilised bottles; label with the date; chill at 0–4 °C at once.
+5. To serve: shake the bottle; 50 ml per glass over ice, or 25 ml in a hot coffee; label: contains alcohol and milk.
+st 0–4 °C 2 weeks (fresh cream); keep sealed and shake before use.
+
+=== Colcannon Soup · Potato, Kale & Leek · Crispy Bacon & Scallions
+at British & Irish Pub / Soups & Breakfast · N 12 · pg 300 · bowls
+tag Soups / Vegetables / Central & Northern Europe
+## SOUP
+Butter | 60
+Leeks | 400
+Onion | 200
+Potatoes, floury | 1000
+Chicken stock | 2000
+Whole milk | 300
+Curly kale | 300
+Salt | 16
+White pepper | 1
+## GARNISH
+Smoked streaky bacon | 150
+Spring onion | 60
+Yield | 3700
+1. Sweat the sliced leek and onion in butter at low heat 10 min without colour.
+2. Add the peeled, diced potatoes and stock; simmer 15 min until very soft.
+3. Blend smooth with the milk; season; bring back to ≥ 75 °C.
+4. Strip the kale from the stalks; shred finely; blanch 2 min in boiling salted water; refresh in iced water; squeeze dry.
+5. Cut the bacon into fine lardons; fry until crisp; drain on paper.
+6. Stir the kale into the soup just before service so it stays green.
+7. To serve: 300 g per warm bowl at ≥ 75 °C topped with 12 g crispy bacon and sliced spring onion.
+st Soup without kale 0–4 °C 72 h; reheat once to ≥ 75 °C; add kale on service.
