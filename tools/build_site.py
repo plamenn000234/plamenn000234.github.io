@@ -51,6 +51,10 @@ HEADERS = """/*
   Cache-Control: public, max-age=31536000, immutable
 /fuego/f.js
   Cache-Control: public, max-age=31536000, immutable
+/fuego/ui.js
+  Cache-Control: public, max-age=31536000, immutable
+/fuego/site.riv
+  Cache-Control: public, max-age=31536000, immutable
 /s.css
   Cache-Control: public, max-age=31536000, immutable
 /s.js
@@ -219,7 +223,43 @@ nav.m a{white-space:nowrap}
 .nf{display:grid;justify-items:center;text-align:center;padding:28px 0 12px}.nf .fgo{width:150px;height:150px;margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.tkt{animation:tkt .7s cubic-bezier(.34,1.4,.64,1) .15s both}}@keyframes tkt{from{transform:translateY(-18px) rotate(0);opacity:0}}
 @media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .hide{display:none}.lng{margin-left:0}}
-@media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}
+@media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}.tkr{display:none}
+.rv-tk .tkt{background:transparent;box-shadow:none;transform:none;animation:none;padding:0;height:611.5px}
+.rv-tk .tkt::after{display:none}
+.rv-tk .tkr{display:block;position:absolute;left:-26px;top:-20.5px;width:calc(100% + 52px);height:632px;opacity:0;transition:opacity .25s}
+.rv-tk.rv-on .tkr{opacity:1}
+.rv-tk .tkt .sr,.rv-tk .tkt .stamp,.rv-tk .tkt table,.rv-tk .tkt .note,.rv-tk .tkt output{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;border:0}
+.rv-tk .tkt h2{position:absolute;left:18px;top:42px;margin:0;z-index:2}
+.rv-tk .tkt h2 a{color:transparent}
+.rv-tk .tkt label{position:absolute;left:18px;right:18px;top:90.5px;height:48px;padding:0;background:none;color:transparent;z-index:2;border-radius:12px}
+.rv-tk .tkt label:has(input:focus-visible){outline:2px solid #FF7A33;outline-offset:2px}
+.rv-tk .tkt input[type=range]{position:absolute;left:89px;right:61px;top:0;width:auto;height:48px;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:none}
+.rv-tk .tkt input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px}
+.rv-tk .tkt input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0}
+.rv-tk .tkt .fgo{transition:opacity .2s,transform .5s cubic-bezier(.3,1.7,.5,1)}
+.rv-tk.rv-print .tkt .fgo{opacity:0;transform:translateY(-34px)}
+.rv-tk .tkt .fgo canvas{margin-top:28px}
+.hcd{margin:18px 0}.hcd[hidden]{display:none}
+.hcd a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 16px;background:#101317;color:#F4F5F7;border-radius:18px;padding:14px 16px 16px;text-decoration:none;position:relative;overflow:hidden}
+.hcd a::before{content:"";position:absolute;left:-10%;top:-60%;width:60%;height:160%;background:radial-gradient(closest-side,rgba(255,122,51,.22),transparent);pointer-events:none}
+.hcd a>*{position:relative}
+.hcd .fgo{width:70px;height:70px;margin:-4px 0 -6px -4px}
+.hcd .hk{display:block;font:600 11px/1.4 var(--num);letter-spacing:.06em;text-transform:uppercase;color:#9AA2AC}.hcd .hn{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}.hcd .he{display:block;color:#B9C0C8;font-size:14px}.hcd .hl{display:block;color:#FF7A33;font-weight:600;font-size:14px;margin-top:4px}
+.cdw{grid-column:1/-1;position:relative;width:100%;max-width:316px;aspect-ratio:316/138;justify-self:center}
+.cdh{position:absolute;inset:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transition:opacity .3s}.cdh span{display:grid;justify-items:center;align-content:start;gap:4px}
+.cdh b{display:grid;place-items:center;width:100%;aspect-ratio:84/88;background:#262B32;border-radius:10px;font:700 clamp(26px,8vw,40px) var(--num);color:#FF7A33;letter-spacing:-.03em}.cdh small{font:600 10px var(--num);letter-spacing:.08em;color:#9AA2AC}
+.cdr{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}.hcd.on .cdr{opacity:1}.hcd.on .cdh{opacity:0}
+@media(min-width:700px){.hcd a{grid-template-columns:auto 1fr auto;padding:14px 22px}.hcd .fgo{width:84px;height:84px}.cdw{grid-column:auto;width:280px}}
+.bq{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:28px 0}
+@media(min-width:860px){.bq{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;padding:20px}}
+.bqw{position:relative;aspect-ratio:520/380}.bqw img,.bqr{position:absolute;inset:0;width:100%;height:100%;display:block}.bqr{opacity:0;transition:opacity .4s}.bq.on .bqr{opacity:1}
+.bqs{display:flex;align-items:center;gap:12px;margin:10px 0 6px;min-width:0}.bqs .fgo{width:64px;height:64px}
+.bq label{flex:1;display:flex;align-items:center;gap:12px;background:#14171B;color:#fff;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;min-width:0}
+.bq input[type=range]{flex:1;min-width:0;accent-color:#FF7A33}.bq output{font:700 24px var(--num);color:#FF7A33;min-width:3ch;text-align:right;letter-spacing:-.03em}
+.bql{list-style:none;padding:0;margin:6px 0 0}.bql li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.bql b{font:700 16px var(--num);letter-spacing:-.02em;white-space:nowrap}
+.how{position:relative}.how>.fgo{position:absolute;left:0;top:0;width:64px;height:64px;z-index:2;pointer-events:none;transform:translate(150px,-46px)}
+.how li{transition:border-color .3s,box-shadow .3s}.how li.now{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+@media(prefers-reduced-motion:no-preference){.how>.fgo{transition:transform .7s cubic-bezier(.3,1.35,.5,1)}}
 """
 
 SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
@@ -264,6 +304,39 @@ RW = {  # tech card page words
 }
 
 
+# WebGL2, no "reduce motion", no Data Saver or 2G/3G: then <html> gets the classes and ui.js may replace the HTML parts with Rive
+RV_HEAD = """<script>(function(){try{var c=document.createElement('canvas');if(!c.getContext('webgl2')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var n=navigator.connection;if(n&&(n.saveData||/2g|3g/.test(n.effectiveType||'')))return;document.documentElement.className+=' CLS'}catch(e){}})()</script>"""
+
+# the holiday countdown (item 20 of the Rive month): names of the app's holiday packs, his outfit for each one
+HOL_NAMES = {"christmas": ("Christmas", "Navidad", "Weihnachten"), "new-year": ("New Year's Eve", "Nochevieja", "Silvester"),
+             "lunar-new-year": ("Lunar New Year", "Año Nuevo Lunar", "Mondneujahr"), "valentines": ("Valentine's Day", "San Valentín", "Valentinstag"),
+             "ramadan": ("Ramadan & Eid al-Fitr", "Ramadán y Eid al-Fitr", "Ramadan und Eid al-Fitr"), "easter": ("Easter", "Pascua", "Ostern"),
+             "mardi-gras": ("Mardi Gras & Carnival", "Carnaval", "Karneval"), "st-patricks": ("St Patrick's Day", "San Patricio", "St. Patrick's Day"),
+             "holi": ("Holi", "Holi", "Holi"), "passover": ("Passover", "Pésaj", "Pessach"), "mothers-day": ("Mother's Day", "Día de la Madre", "Muttertag"),
+             "eid-al-adha": ("Eid al-Adha", "Eid al-Adha", "Opferfest"), "summer-grill": ("Summer grill & 4th of July", "Barbacoa de verano", "Sommergrill"),
+             "mid-autumn": ("Mid-Autumn Festival", "Festival del Medio Otoño", "Mondfest"), "oktoberfest": ("Oktoberfest", "Oktoberfest", "Oktoberfest"),
+             "diwali": ("Diwali", "Diwali", "Diwali"), "halloween": ("Halloween & Día de Muertos", "Halloween y Día de Muertos", "Halloween"),
+             "hanukkah": ("Hanukkah", "Janucá", "Chanukka"), "thanksgiving": ("Thanksgiving", "Acción de Gracias", "Thanksgiving")}
+OUTFIT = {"christmas": 1, "new-year": 2, "lunar-new-year": 3, "easter": 4, "halloween": 5, "ramadan": 6, "eid-al-adha": 6}
+HCD = {"en": dict(k="Holiday countdown", lab="DAYS HOURS MIN", d="days", h="h", m="min", go="Menu and tech cards"),
+       "es": dict(k="Cuenta atrás", lab="DÍAS HORAS MIN", d="días", h="h", m="min", go="Menú y fichas técnicas (EN)"),
+       "de": dict(k="Countdown", lab="TAGE STUNDEN MIN", d="Tage", h="Std.", m="Min.", go="Menü und Rezepturen (EN)")}
+PACKS = json.load(open(os.path.join(ROOT, "tools/site-data/seasons.json"), encoding="utf-8"))
+
+
+def countdown(lang):
+    """The next holiday of the app's packs with days, hours and minutes to go. Which one is decided in the visitor's browser
+    (the site is built only when something changes); hidden until then, and when no pack is open."""
+    i = ("en", "es", "de").index(lang); T = HCD[lang]
+    data = [[k, f"/holidays/{k}/", HOL_NAMES.get(k, (s["name"],) * 3)[i], s["from"], s["to"], sorted(c[1] for c in s.get("count", []))]
+            for s in PACKS for k in [re.sub(r"-\d{4}$", "", s["id"])] if s.get("count")]
+    cards = "".join(f'<span><b>–</b><small>{x}</small></span>' for x in T["lab"].split(" "))
+    return (f'<section class="hcd" hidden data-l="{T["lab"]}" data-s="{e(json.dumps(data, ensure_ascii=False, separators=(",", ":")))}"><a href="/holidays/">'
+            f'<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>'
+            f'<span class="hct"><small class="hk">{T["k"]}</small><b class="hn"></b><span class="he"></span><span class="hl">{T["go"]} →</span></span>'
+            f'<span class="cdw"><span class="cdh">{cards}</span><canvas class="cdr" aria-hidden="true"></canvas></span></a></section>')
+
+
 def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     t = L[lang]; px = PFX[lang]
     canon = BASE + path
@@ -282,7 +355,9 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
-    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"')
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
+    if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js): decided before the first paint, so the printed ticket never flashes
+        head = head.replace('<link rel="stylesheet"', RV_HEAD.replace("CLS", "rv rv-tk rv-print" if 'class="tkt"' in body else "rv") + '<link rel="stylesheet"', 1)
     with open(fn, "w", encoding="utf-8") as f: f.write(head + body + foot)
 
 
@@ -324,6 +399,17 @@ HOME = {
                       ("Team schulen", "Kurze Lektionen vom Messer bis zum Bankett, Tests mit Zertifikat und ein Plan für die erste Woche neuer Köche."),
                       ("Kochmodus", "Große Schrift, der Bildschirm bleibt an, ein Tipp auf eine Zeit im Arbeitsschritt startet den Timer."),
                       ("Feiertagspakete", "Vor Weihnachten, Silvester, Ostern, Ramadan, Thanksgiving und anderen großen Festen: festliche Rezepturen, ein Menü und ein Produktionsplan.")]),
+}
+BQ = {  # chef services: the banquet hall (item 19 of the Rive month)
+    "en": dict(h="From 10 to 350 guests", p="Banquets for up to 350 guests were my daily work. Move the slider: the hall is laid table by table, and the order for the Bœuf bourguignon on the menu follows to the gram.",
+               g="Guests", t="Round tables of 10", ing=["Beef chuck", "Dry red wine", "Button mushrooms"], alt="A banquet hall seen from above: a head table and round tables of ten",
+               n="Grams from the {a}real tech card{b}: 10 portions of 300 g. In the app the whole menu becomes one order list."),
+    "es": dict(h="De 10 a 350 comensales", p="Los banquetes de hasta 350 comensales eran mi trabajo diario. Mueve el control: el salón se monta mesa a mesa y el pedido del Bœuf bourguignon del menú se ajusta al gramo.",
+               g="Comensales", t="Mesas redondas de 10", ing=["Aguja de ternera", "Vino tinto seco", "Champiñones"], alt="Un salón de banquetes visto desde arriba: mesa presidencial y mesas redondas de diez",
+               n="Gramos de la {a}ficha técnica real{b}: 10 raciones de 300 g. En la app todo el menú se convierte en una sola lista de pedido."),
+    "de": dict(h="Von 10 bis 350 Gästen", p="Bankette mit bis zu 350 Gästen waren mein Alltag. Schieb den Regler: der Saal wird Tisch für Tisch eingedeckt, und die Bestellung für das Bœuf bourguignon auf dem Menü folgt aufs Gramm.",
+               g="Gäste", t="Runde Tische à 10", ing=["Rinderschulter", "Trockener Rotwein", "Champignons"], alt="Ein Bankettsaal von oben: Ehrentafel und runde Tische für je zehn Gäste",
+               n="Gramm aus der {a}echten Rezeptur{b}: 10 Portionen à 300 g. In der App wird das ganze Menü zu einer Bestellliste."),
 }
 SERV = {
     "en": dict(title="Chef services: tech cards, menu development, kitchen launch | Toquebook", desc="A working chef turns your menu into professional tech cards with food cost, allergens and nutrition, develops new menus and sets up kitchens.",
@@ -401,6 +487,7 @@ def main():
     for f in os.listdir(os.path.join(ROOT, "img/dish")): shutil.copy(os.path.join(ROOT, "img/dish", f), os.path.join(OUT, "img/dish", f))
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/toquebook-tech-card-sample.pdf"), os.path.join(OUT, "img/toquebook-tech-card-sample.pdf"))
+    shutil.copy(os.path.join(ROOT, "tools/fuego/banquet-hall.webp"), os.path.join(OUT, "img/banquet-hall.webp"))  # the hall before Rive draws it
     # Android App Links: tech card pages on toquebook.app open in the app
     shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(OUT, ".well-known"), dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
@@ -430,13 +517,20 @@ def main():
         shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "fuego", dst))
     for f in os.listdir(os.path.join(ROOT, "v3/assets")):
         if re.match(r"rive-[\w-]+\.wasm$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/rive.wasm"))
-        if re.match(r"fuego-[\w-]+\.riv$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/fuego.riv"))
+    # the site has its own Fuego file: the app's one plus the holiday outfits and the scripted embers (tools/fuego/README.md)
+    shutil.copy(os.path.join(ROOT, "tools/fuego/fuego.riv"), os.path.join(OUT, "fuego/fuego.riv"))
+    shutil.copy(os.path.join(ROOT, "tools/fuego/site.riv"), os.path.join(OUT, "fuego/site.riv"))
     h = lambda b: hashlib.md5(b).hexdigest()[:8]
     fjs = open(os.path.join(ROOT, "tools/fuego/f.js"), encoding="utf-8").read()
-    for n in ("rive.js", "rive.wasm", "fuego.riv"):  # the loader asks for exactly these versions
-        fjs = fjs.replace(f'"/fuego/{n}"', f'"/fuego/{n}?v={h(open(os.path.join(OUT, "fuego", n), "rb").read())}"')
+    ujs = open(os.path.join(ROOT, "tools/fuego/ui.js"), encoding="utf-8").read()
+    for n in ("rive.js", "rive.wasm", "fuego.riv", "site.riv"):  # the loaders ask for exactly these versions
+        v = f'"/fuego/{n}?v={h(open(os.path.join(OUT, "fuego", n), "rb").read())}"'
+        fjs = fjs.replace(f'"/fuego/{n}"', v); ujs = ujs.replace(f'"/fuego/{n}"', v)
+    outfits = sorted([s["from"], s["to"], OUTFIT[k], max(c[1] for c in s["count"])] for s in PACKS for k in [re.sub(r"-\d{4}$", "", s["id"])] if k in OUTFIT and s.get("count"))
+    fjs = fjs.replace("/*SEASONS*/[]", json.dumps(outfits, separators=(",", ":")))
     open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
-    V["fuego"] = h(fjs.encode())
+    open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
+    V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
     open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     V["css"] = h((CSS.strip() + X.EXTRA_CSS).encode()); V["js"] = h(SCALE_JS.encode())
@@ -722,6 +816,10 @@ def main():
 <table><tbody>{trs}</tbody></table><p class="note">{T["demo"]}</p></div>"""
     # the home page opens with the strongest collections for a professional kitchen, not the first letters of the alphabet
     SAMPLE_ID = "d6c7599a"  # Bœuf Bourguignon: the sample card on the chef services page
+    # banquet panel: grams per guest of three lines of the sample card (beef, red wine, mushrooms)
+    _sl = {x[0]: x[1] for c in details[SAMPLE_ID]["c"] for x in c[2] if isinstance(x[1], (int, float))}
+    _sn = next((a for a in rows if a[0] == SAMPLE_ID), [0] * 5)[4] or 10
+    bq_pp = [round(_sl[k] / _sn, 2) for k in ("Beef chuck, 3–4 cm dice", "Dry red wine", "Button mushrooms, halved")]
     FEATURED = ["plated-banquet-wedding", "buffet", "canapes", "modern-fine-dining", "french", "italian", "p-tisserie-boutique", "garde-manger-charcuterie", "festive-holidays", "bakery-bread", "breakfast", "sauces"]
     def featured(cl):
         by = {re.search(r'href="(?:/es)?/c/([^/]+)/', c).group(1): c for c in cl}
@@ -734,20 +832,28 @@ def main():
         page(px + "/", T["title"], T["desc"].format(n=nr if lang == "en" else nr.replace(",", ".")),
              f"""<section class="hero"><div><h1><span class="kick">{T["h1"]}</span>{T["slogan"]}</h1><p class="lead">{T["lead"]}</p>{get_app_buttons(lang=lang)}
 <div class="proof"><span><b>{nr if lang == "en" else nr.replace(",", ".")}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>14</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T, lang)}</section>
-<div class="shots">{shots_html}</div>
+{countdown(lang)}<div class="shots">{shots_html}</div>
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
 <h2 id="tools">{T["what"]}</h2><div class="grid">{feats}</div>
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid">{"".join(featured(cards))}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p>
-<div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script>""",
+<div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
              ld_app, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
         S = SERV[lang]
+        B = BQ[lang]
+        bq_rows = "".join(f'<li><span>{B["ing"][i]}</span><b data-pp="{pp}"></b></li>' for i, pp in enumerate(bq_pp))
+        bq = (f'<section class="bq"><div class="bqw"><img src="/img/banquet-hall.webp" alt="{B["alt"]}" width="1040" height="760" loading="lazy" decoding="async"><canvas class="bqr" aria-hidden="true"></canvas></div>'
+              f'<div class="bqt"><h2 style="margin-top:0">{B["h"]}</h2><p>{B["p"]}</p>'
+              f'<div class="bqs"><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>'
+              f'<label for="bqg">{B["g"]}<input id="bqg" type="range" min="10" max="350" step="10" value="120"><output for="bqg">120</output></label></div>'
+              f'<ul class="bql"><li><span>{B["t"]}</span><b data-per="10"></b></li>{bq_rows}</ul>'
+              f'<p class="note">{B["n"].format(a=f'<a href="{recipe_url.get(SAMPLE_ID, "/recipes/")}">', b="</a>")}</p></div></section>')
         pk = "".join(f'<div class="card"><h2 style="margin-top:0">{h}</h2><div class="price">{pr}</div><ul>{"".join(f"<li>{i}</li>" for i in li)}</ul>{f"<p class=note>{n}</p>" if n else ""}</div>' for h, pr, li, n in S["pk"])
         page(px + "/services/", S["title"], S["desc"],
-             f"""<h1>{L[lang]["serv"]}</h1><p class="lead">{S["lead"]}</p><div class="pk">{pk}</div>
-<h2>{S["how_h"]}</h2><ol class="how">{"".join(f"<li><b>{h}</b><span>{x}</span></li>" for h, x in S["how"])}</ol>
+             f"""<h1>{L[lang]["serv"]}</h1><p class="lead">{S["lead"]}</p><div class="pk">{pk}</div>{bq}
+<h2>{S["how_h"]}</h2><ol class="how"><span class="fgo" data-mood="0" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>{"".join(f'<li data-cue="{c}"><b>{h}</b><span>{x}</span></li>' for (h, x), c in zip(S["how"], ("heard", "hot", "behind", "celebrate")))}</ol>
 <div class="card sam"><div><h2 style="margin-top:0">{S["sam_h"]}</h2><p>{S["sam_p"]}</p><div class="acts"><a class="btn" href="{recipe_url.get(SAMPLE_ID, "/recipes/")}">{S["sam_a"]}</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>{S["sam_pdf"]}</a></div></div></div>
 <h2>{S["faq_h"]}</h2><div class="faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in S["faq"])}</div>
-<div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p><div class="acts"><a class="btn p" href="{CONTACT}?subject=Chef%20services">{S["btn"]}</a></div></div><p class="note">{S["note"]}</p>""",
+<div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p><div class="acts"><a class="btn p" href="{CONTACT}?subject=Chef%20services">{S["btn"]}</a></div></div><p class="note">{S["note"]}</p><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
              None, lang, {k: PFX[k] + "/services/" for k in SERV})
         A = ABOUT[lang]; ap = X.sp("about", lang)
         page(ap, A["title"], A["desc"],
@@ -759,7 +865,7 @@ def main():
         if lang != "en": urls += [px + "/", px + "/services/"]
 
     names = {a[0]: a[1].split(" · ")[0] for a in rows}
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT, og_tools=OGB("tools")))
+    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")
