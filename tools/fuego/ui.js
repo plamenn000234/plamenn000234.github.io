@@ -132,11 +132,12 @@
     var b = document.querySelector(".bq");
     if (!b) return;
     var inp = b.querySelector("input"), out = b.querySelector("output"), L = H.lang || "en", r = null, vm = null;
-    function kg(g) { return g >= 1000 ? (Math.round(g / 100) / 10).toLocaleString(L) + " kg" : Math.round(g) + " g"; }
+    // liquids (wine) are weighed on the card, ~1 g = 1 ml, so the order shows them in litres like a chef would write it
+    function kg(g, l) { return g >= 1000 ? (Math.round(g / 100) / 10).toLocaleString(L) + (l ? " l" : " kg") : Math.round(g) + (l ? " ml" : " g"); }
     function go() {
       var n = +inp.value;
       out.textContent = n;
-      b.querySelectorAll("[data-pp]").forEach(function (c) { c.textContent = kg(+c.dataset.pp * n); });
+      b.querySelectorAll("[data-pp]").forEach(function (c) { c.textContent = kg(+c.dataset.pp * n, c.dataset.u == "l"); });
       b.querySelectorAll("[data-per]").forEach(function (c) { c.textContent = Math.ceil(n / +c.dataset.per); });
       vmnum(vm, "guests", n);
     }

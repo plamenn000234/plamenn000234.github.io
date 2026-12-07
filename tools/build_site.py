@@ -840,7 +840,7 @@ def main():
              ld_app, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
         S = SERV[lang]
         B = BQ[lang]
-        bq_rows = "".join(f'<li><span>{B["ing"][i]}</span><b data-pp="{pp}"></b></li>' for i, pp in enumerate(bq_pp))
+        bq_rows = "".join(f'<li><span>{B["ing"][i]}</span><b data-pp="{pp}"{' data-u="l"' if i == 1 else ''}></b></li>' for i, pp in enumerate(bq_pp))
         bq = (f'<section class="bq"><div class="bqw"><img src="/img/banquet-hall.webp" alt="{B["alt"]}" width="1040" height="760" loading="lazy" decoding="async"><canvas class="bqr" aria-hidden="true"></canvas></div>'
               f'<div class="bqt"><h2 style="margin-top:0">{B["h"]}</h2><p>{B["p"]}</p>'
               f'<div class="bqs"><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>'
