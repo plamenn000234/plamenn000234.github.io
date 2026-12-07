@@ -17,7 +17,6 @@
   let cv: HTMLCanvasElement = $state()!;
   let shown = $state(false);
   // follows Settings → Animated icons at once (the plain icon comes back, the animation goes)
-  // svelte-ignore state_referenced_locally
   const can = canRive() && !calm();
   const on = $derived(can && (file === "fuego" || animOn()));
 
