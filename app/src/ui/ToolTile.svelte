@@ -23,6 +23,8 @@
   b { font: 600 16px/1.25 var(--f-display); letter-spacing: -.005em; display: block; }
   small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
   .last { color: var(--accent); font-weight: 600; }
+  /* phones: one row per tool, icon at the side, so tiles never stretch to the height of a neighbour */
+  @media (max-width: 600px) { .tile:not(.compact) { display: flex; align-items: center; gap: 14px; min-height: 0; padding: 14px 16px; } .tile:not(.compact) .ic { flex: none; width: 44px; height: 44px; } }
   .compact { display: flex; align-items: center; gap: 12px; min-height: 0; padding: 12px; }
   .compact .ic { width: 40px; height: 40px; border-radius: 12px; flex: none; }
   .compact .tx { min-width: 0; }

@@ -77,7 +77,7 @@
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   <div class="head" class:fz={fuegoSet.v.on}><div><p class="eyebrow">{tx("Food safety")}</p><h1>{tx("Logs")}</h1></div>{#if fuegoSet.v.on}<Fuego size={56} mood={due.size ? 1 : 0} />{/if}</div>
   {#if !v.on}
-    <Empty title={tx("Food safety logs are off")}>{tx("Turn them on in Settings to record fridge temperatures, cooling and deliveries.")}<div class="ea"><Button href="#settings">{tx("Settings")}</Button></div></Empty>
+    <Empty title={tx("Food safety logs are off")}>{tx("Turn them on in Settings to record fridge temperatures, cooling and deliveries.")}<div class="ea"><Button href="#settings-sections">{tx("Settings")}</Button></div></Empty>
   {:else}
   <div class="top">
     <label class="tf by"><span>{tx("Checked by")}</span><input bind:value={H.v.by} placeholder={tx("Your name or initials")} maxlength="40" onchange={() => H.save()} /></label>

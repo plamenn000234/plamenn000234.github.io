@@ -60,7 +60,7 @@
     </section>
     <a class="card pad row" href="#chefpage"><Icon name="share" size={18} /><span><b>{tx("Your chef page")}</b><small>{tx("A public link with your tech cards and certificates, for a CV or Instagram")}</small></span><Icon name="fwd" size={16} /></a>
     {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>{tx("Admin")}</b><small>{tx("Recipe reports, app errors, usage")}</small></span><Icon name="fwd" size={16} /></a>{/if}
-    {#if !teamOn()}<a class="card pad row" href="#settings"><Icon name="kitchen" size={18} /><span><b>{tx("Shared kitchen for your team")}</b><small>{tx("Turn on in Settings → Extra sections → Shared kitchen")}</small></span><Icon name="fwd" size={16} /></a>
+    {#if !teamOn()}<a class="card pad row" href="#settings-sections"><Icon name="kitchen" size={18} /><span><b>{tx("Shared kitchen for your team")}</b><small>{tx("Turn on in Settings → Extra sections → Shared kitchen")}</small></span><Icon name="fwd" size={16} /></a>
     {:else}<section class="card pad st">
       <h2>{tx("Kitchens")}</h2>
       {#if cloud.a.kitchens.length}<div class="ks">{#each cloud.a.kitchens as k (k.id)}<a class="row" href="#team-{k.id}"><Icon name="kitchen" size={18} /><span><b>{k.name}</b><small>{ROLE[k.role]}</small></span><Icon name="fwd" size={16} /></a>{/each}</div>

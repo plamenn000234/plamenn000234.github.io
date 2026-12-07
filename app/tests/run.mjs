@@ -294,7 +294,7 @@ await test("cook mode: steps, swipe keys, ingredients, exit", async () => {
 
 await test("settings: back up everything and restore it", async () => {
   const p = await page({ init: () => { if (!localStorage.getItem("bb-favs")) localStorage.setItem("bb-favs", JSON.stringify(["43fc74fc"])); } });
-  await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("text=Your data");
+  await p.goto(BASE + "#settings-data"); await ready(p); await p.waitForSelector("text=Your data");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/settings.png" });
   const [d] = await Promise.all([p.waitForEvent("download"), p.click("text=Back up everything")]);
   assert(/^Toquebook_Backup_\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()), d.suggestedFilename());
@@ -331,7 +331,7 @@ await test("holiday pack: card on Today in the window, pack page, hide, Settings
   await p.goto(BASE); await ready(p); await p.click(".sea .hide"); await p.waitForSelector(".sea.xmas", { state: "detached" });
   // the next open pack (New Year's Eve) takes its place; Christmas stays hidden after a reload
   await p.reload(); await ready(p); await p.waitForSelector(".sea.newyear"); assert(!(await p.locator(".sea.xmas").count()), "hidden pack came back");
-  await p.goto(BASE + "#settings"); await ready(p); await p.click("text=Holiday packs");
+  await p.goto(BASE + "#settings-sections"); await ready(p); await p.click("text=Holiday packs");
   await p.goto(BASE + "#recipes"); await ready(p); await p.waitForTimeout(300); assert(!(await p.locator(".chip.sea").count()), "chip shown with packs off");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -561,7 +561,7 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
 await test("welcome tour on the first start, then never again", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p);
   await p.waitForSelector(".tour"); if (SHOTS) await p.screenshot({ path: SHOTS + "/tour.png" });
-  for (let i = 0; i < 3; i++) await p.click(".tour .nx");
+  await p.click(".tour .nx");
   await p.click("text=Start cooking"); await p.waitForSelector(".tour", { state: "detached" });
   await p.reload(); await ready(p); await p.waitForTimeout(500);
   assert(!(await p.locator(".tour").count()), "tour shown again");
@@ -591,20 +591,20 @@ await test("home screen: iPhone Safari gets the Share steps on the second day, o
   await p.waitForSelector(".inst:has-text('Add to Home Screen')");
   await p.click(".inst button:has-text('Got it')"); await p.waitForSelector(".inst", { state: "detached" });
   await p.reload(); await ready(p); await p.waitForTimeout(400); assert(await p.locator(".inst").count() === 0, "shown again");
-  await p.goto(BASE + "#settings"); await p.waitForSelector("#install:has-text('Add to Home Screen')");
+  await p.goto(BASE + "#settings-install"); await p.waitForSelector("#install:has-text('Add to Home Screen')");
   assert(p.errors.length === 0, p.errors.join("; ")); await ctx.close();
 });
 
 await test("role at the end of the tour: a student lands in Learn with the games on; a pastry cook gets pastry tools on Today", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
-  for (let i = 0; i < 3; i++) await p.click(".tour .nx");
+  await p.click(".tour .nx");
   await p.click(".roles button:has-text('Student')"); await p.click("text=Start cooking");
   await p.waitForSelector("text=Your rank"); assert(p.url().endsWith("#learn"), p.url());
   assert(await p.evaluate(() => localStorage.getItem("bb-role")) === '"student"', "role saved");
   const q = await page({ init: () => localStorage.setItem("bb-role", '"pastry"') }); await q.goto(BASE + "#today"); await ready(q);
   await q.waitForSelector(".tile.compact"); const t = await q.locator(".tools").innerText();
   assert(/Baker/.test(t) && /Sugar/.test(t), "pastry tools: " + t.replace(/\n/g, " "));
-  await q.goto(BASE + "#settings"); await q.selectOption("select[aria-label='Your work in the kitchen']", "chef");
+  await q.goto(BASE + "#settings-sections"); await q.selectOption("select[aria-label='Your work in the kitchen']", "chef");
   await q.waitForTimeout(300); assert(await q.evaluate(() => localStorage.getItem("bb-role")) === '"chef"', "role changed in Settings");
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });
@@ -615,7 +615,7 @@ await test("region: US shows °F and oz next to °C and grams and FDA cooling; E
   assert(/0–4 °C \(32–39 °F\)/.test(t), "no °F in storage: " + (t.match(/.{0,30}°C.{0,30}/) || [""])[0]);
   assert(/\d oz\)|\d lb\)/.test(t), "no oz/lb next to grams");
   assert(/FDA Food Code/.test(t), "no FDA rule note");
-  await q.goto(BASE + "#settings"); await q.selectOption("select[aria-label='Region and food safety rules']", "eu");
+  await q.goto(BASE + "#settings-sections"); await q.selectOption("select[aria-label='Region and food safety rules']", "eu");
   await q.waitForTimeout(300); assert(await q.evaluate(() => localStorage.getItem("bb-region")) === '"eu"', "region saved");
   await q.goto(BASE + "#r-428421f0"); await q.waitForSelector("text=Storage"); const e = await q.locator("main").innerText();
   assert(!/°F|\d oz\)/.test(e) && !/FDA/.test(e), "EU shows US units");
@@ -720,7 +720,7 @@ await test("what's new: card on Today for an updated app, gone after Got it; not
 
 await test("food safety logs: off by default, turn on, temperatures, cooling, delivery, PDF", async () => {
   const p = await page(); await p.goto(BASE + "#kitchen"); await ready(p); assert(await p.locator("a[href='#haccp']").count() === 0, "logs shown while off");
-  await p.goto(BASE + "#settings"); await p.waitForSelector("text=Food safety logs (HACCP)"); await p.check("label.sw:has-text('Food safety logs') input");
+  await p.goto(BASE + "#settings-sections"); await p.waitForSelector("text=Food safety logs (HACCP)"); await p.check("label.sw:has-text('Food safety logs') input");
   await p.goto(BASE + "#kitchen"); await p.waitForSelector("a.hz:has-text('2 units not checked today')");
   await p.goto(BASE + "#today"); await p.waitForSelector("text=Temperature check");
   await p.goto(BASE + "#haccp"); await p.waitForSelector(".unit");
@@ -802,7 +802,7 @@ await test("stock: off by default, turn on, add, delivered and cooked order, wri
   const { p } = await withOrder(); await p.evaluate(() => localStorage.setItem("bb-cur", JSON.stringify("EUR"))); // the default follows the phone's region
   await p.goto(BASE + "#kitchen"); await p.reload(); await ready(p);
   assert(await p.locator("a[href='#stock']").count() === 0, "stock shown while off");
-  await p.goto(BASE + "#settings"); await p.waitForSelector("text=Stock and write-offs"); await p.check(".sw:has-text('Stock and write-offs') input");
+  await p.goto(BASE + "#settings-sections"); await p.waitForSelector("text=Stock and write-offs"); await p.check(".sw:has-text('Stock and write-offs') input");
   await p.goto(BASE + "#stock"); await p.waitForSelector("text=Current order: Test banquet");
   await p.fill(".tf.wide input >> nth=0", "butter"); await p.fill(".form input[type=number] >> nth=0", "2"); await p.click(".form button:has-text('Add to stock')");
   await p.waitForSelector(".st li:has-text('Butter')");
@@ -850,7 +850,7 @@ async function signIn(p, who, name) {
   return j;
 }
 await test("account: optional, cloud copy, kitchen with code, live prep board with roles", async () => {
-  const p = await page(); await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("text=Send anonymous usage counts");
+  const p = await page(); await p.goto(BASE + "#settings-account"); await ready(p); await p.waitForSelector("text=Send anonymous usage counts");
   await p.click("a:has-text('Sign in')"); await p.waitForSelector("text=Sign in to keep your kitchen in the cloud");
   await signIn(p, "chef", "Plamen"); await p.reload(); await p.waitForSelector(".who:has-text('Plamen')");
   await p.click("button:has-text('Save now')"); await p.waitForSelector("text=Last synced");
@@ -1006,7 +1006,7 @@ await test("own cards: import from pasted Excel rows and from an .xlsx file, all
 
 await test("reminders in the Android app: planned on the phone for the next days", async () => {
   const p = await page({ init: () => { window.__rem = []; window.ChefsheetApp = { setReminder: (id, at, t, _b) => window.__rem.push([id, at, t]), cancelReminder: () => {} }; } });
-  await p.goto(BASE + "#settings"); await ready(p); await p.waitForSelector("#reminders");
+  await p.goto(BASE + "#settings-reminders"); await ready(p); await p.waitForSelector("#reminders");
   await p.check("#reminders .sw input"); await p.waitForSelector("text=Prep plan days");
   let r = await p.evaluate(() => window.__rem);
   assert(r.filter((x) => x[0].startsWith("card-")).length === 0, "card of the day without learning games " + r.length);
@@ -1105,7 +1105,7 @@ await test("launch simplicity: team and community hidden until turned on; one qu
   const a = await p.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(a.asked === true && a.stats === false, JSON.stringify(a));
   // a new cook sees lessons, tests and certificates; ranks and badges are a choice in Settings
   await p.goto(BASE + "#learn"); await p.waitForSelector("text=Your progress"); assert(await p.locator("a[href='#badges']").count() === 0, "badges shown");
-  await p.goto(BASE + "#settings"); await p.check("label.sw:has-text('Learning games') input");
+  await p.goto(BASE + "#settings-sections"); await p.check("label.sw:has-text('Learning games') input");
   await p.goto(BASE + "#learn"); await p.waitForSelector("a[href='#badges']"); await p.waitForSelector("text=Your rank");
   // fewer tools on the Tools screen: yield & trim are one, the glossary lives in Learn, menu engineering comes with Stock
   await p.goto(BASE + "#tools"); await p.waitForSelector("text=Salt & brine");
@@ -1133,14 +1133,14 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   // empty pages: the painted Rive scene (Fuego with the props of that page) instead of the drawing
   await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty .scn.shown", { timeout: 20000 });
   assert(!(await p.locator(".empty svg.art").count()), "drawing shown next to Fuego");
-  await p.goto(BASE + "#settings"); await p.uncheck("label.sw:has-text('Fuego') input");
+  await p.goto(BASE + "#settings-look"); await p.uncheck("label.sw:has-text('Fuego') input");
   await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".fuego").count() === 0, "Fuego still shown");
   await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty svg.art");
   assert(p.errors.length === 0, p.errors.join("; "));
   // the welcome tour: Fuego in the card, through to the last one
   const t = await page({ fuego: true, tour: true }); await t.goto(BASE); await ready(t);
   await t.waitForSelector(".tour .fuego.shown", { timeout: 20000 });
-  for (let i = 0; i < 3; i++) await t.click(".tour .nx");
+  await t.click(".tour .nx");
   // last card: Fuego dresses for the station picked
   await t.waitForSelector(".tour .fa.shown", { timeout: 20000 }); await t.click(".roles button:has-text('Cook')"); await t.waitForTimeout(400);
   await t.click("text=Start cooking"); await t.waitForSelector(".tour", { state: "detached" });
@@ -1155,7 +1155,7 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   await g.reload(); await ready(g); await g.waitForSelector(".ru h2:has-text('Demi chef de partie')", { timeout: 10000 });
   await g.waitForTimeout(2500); await g.click(".ru button:has-text('Yes, chef')"); await g.waitForSelector(".ru", { state: "detached" });
   await g.reload(); await ready(g); await g.waitForTimeout(800); assert(await g.locator(".ru").count() === 0, "ceremony twice");
-  await g.goto(BASE + "#settings"); await g.waitForSelector(".toy");
+  await g.goto(BASE + "#settings-look"); await g.waitForSelector(".toy");
   assert(g.errors.length === 0, g.errors.join("; "));
 });
 

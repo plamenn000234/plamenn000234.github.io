@@ -2,6 +2,7 @@
   import { t as tx } from "./core/i18n.svelte";
   import TopBar from "./ui/TopBar.svelte";
   import TimerBar from "./ui/TimerBar.svelte";
+  import PickBar from "./ui/PickBar.svelte";
   import TabBar from "./ui/TabBar.svelte";
   import Toast from "./ui/Toast.svelte";
   import Fuego from "./ui/Fuego.svelte";
@@ -95,7 +96,7 @@
   {:else if rt.view === "review"}<Lazy load={L.Review} />
   {:else if rt.view === "onboard"}<Lazy load={L.Onboard} />
   {:else if rt.view === "welcome"}<Lazy load={L.Welcome} />
-  {:else if rt.view === "settings"}<Lazy load={L.Settings} />
+  {:else if rt.view === "settings"}{#key rt.arg}<Lazy load={L.Settings} sec={rt.arg} />{/key}
   {:else if rt.view === "prep"}<Lazy load={L.Prep} />
   {:else if rt.view === "suppliers"}<Lazy load={L.Suppliers} />
   {:else if rt.view === "haccp"}<Lazy load={L.Haccp} />
@@ -116,6 +117,7 @@
 {#if cloud.fresh}<div class="fresh" role="status"><span>{tx("Changes from your other device are in.")}</span><button onclick={() => location.reload()}>{tx("Show them")}</button></div>{/if}
 {#if rt.view !== "guest" && rt.view !== "station"}<TabBar place="bottom" />{/if}
 {#if rt.view !== "station"}<TimerBar />{/if}
+<PickBar />
 <Toast />
 {#if ready}<RankUp />{/if}
 <Search bind:open={searching} />

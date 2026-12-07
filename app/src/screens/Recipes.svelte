@@ -75,17 +75,17 @@
     {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="Remove {pickName(i)}">{pickName(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
   {:else}
   <div class="sbar">
-    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish, product or collection")} autocomplete="off" aria-label={tx("Search recipes")} /></label>
+    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish or product")} autocomplete="off" aria-label={tx("Search recipes")} />{#if q}<button class="qx" aria-label={tx("Clear")} onclick={() => (q = "")}><Icon name="close" size={16} /></button>{/if}</label>
     <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button>
   </div>
-  {#if drop}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.t} · {drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
-  <div class="chips">
+  {#if drop && (coll < 0 && course < 0 && !onlyFav || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.t} · {drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
+  {#if coll < 0 && course < 0 && !onlyFav}<div class="chips">
     {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{s.name}</a>{/each}
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />{tx("Favourites")} {favs.v.length || ""}</a>
     <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>{tx("My recipes")} {folderCount[mineFolder()] || ""}</a>
     <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />{tx("What can I cook?")}</a>
     <a class="chip" href="#new"><Icon name="plus" size={14} />{tx("New recipe")}</a>
-  </div>
+  </div>{/if}
   {/if}
   {#if course >= 0}
     <div class="tags" aria-label={tx("Made of")}>
@@ -120,14 +120,14 @@
     {:else}
       <p class="count note">{haves.length.toLocaleString("en")} recipe{haves.length === 1 ? "" : "s"} {tx("use your products")}</p>
       {#if haves.length}
-        <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow r={h.r} hint={`Uses ${h.hit} of ${pantry.v.length}` + (h.miss ? ` · ${h.miss} more to get` : " · nothing else to buy")} />{/each}</div>
+        <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow dense r={h.r} hint={`Uses ${h.hit} of ${pantry.v.length}` + (h.miss ? ` · ${h.miss} more to get` : " · nothing else to buy")} />{/each}</div>
         {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{haves.length - shown})</Button></div>{/if}
       {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
   {:else if browsing}
     <p class="count note">{list.length.toLocaleString("en")} recipe{list.length === 1 ? "" : "s"}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
-      <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow {r} />{/each}</div>
+      <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
     {:else if onlyFav && !favs.v.length}
       <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
@@ -162,6 +162,7 @@
   .have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .hc { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 8px 10px 8px 14px; border-radius: 999px; background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 500; }
   .av .hc { background: var(--accent-soft); color: var(--accent); }
+  .qx { flex: none; width: 36px; height: 36px; margin-right: -10px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
   .sq.sm { height: 42px; box-shadow: none; background: var(--sunk); }
   .clr { border: 0; background: none; color: var(--muted); font-size: 13.5px; padding: 8px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--gap)) 4px; padding: 2px var(--gap) 4px; }
@@ -199,6 +200,6 @@
   .coll img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 6px; }
   .coll span { display: grid; gap: 2px; min-width: 0; } .coll b { font: 600 15px/1.25 var(--f-display); } .coll small { font-size: 12px; color: var(--muted); }
   .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
-  .drop b { color: var(--accent); font-weight: 700; } .drop span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drop b { color: var(--accent); font-weight: 700; white-space: nowrap; } .drop span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .drop.on { background: var(--accent); } .drop.on b, .drop.on span { color: #fff; }
 </style>

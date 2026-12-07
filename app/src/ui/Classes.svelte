@@ -34,7 +34,8 @@
   .group { display: grid; gap: 8px; }
   .row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); }
   .row span { flex: 1; display: grid; min-width: 0; } .row b { font-weight: 600; font-size: 15px; } .row small { font-size: 12.5px; color: var(--muted); }
-  .more { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 14px; padding: 10px 2px; }
+  .more { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 500; text-align: left; min-height: 52px; padding: 10px 16px; }
+  .more :global(svg) { flex: none; color: var(--accent); }
   .f { display: grid; gap: 12px; }
   .add { display: flex; gap: 8px; align-items: end; } .add .tf { flex: 1; }
 </style>

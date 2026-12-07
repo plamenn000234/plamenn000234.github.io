@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pickDishes } from "../core/ui.svelte";
   import { t as tx } from "../core/i18n.svelte";
   // Production: the current order, its order list by section or by supplier, files to print, saved orders and menus.
   import Icon from "../ui/Icon.svelte";
@@ -56,12 +57,12 @@
   {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? nDue + " unit" + (nDue > 1 ? "s" : "") + " not checked today" : "Temperatures checked today"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? nLow + " product" + (nLow > 1 ? "s" : "") + " running low" : Object.keys(S.v.have).length + " products on hand"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#team-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Kitchen mode ·")} {kk.name}</b><small>{tx("Prep board, house cards and team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
-  <a class="card hz press" href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
+  <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
   <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>{tx("Current order")}</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>{tx("Saved orders and menus")}</a></div>
 
   {#if tab === 0}
     {#if !o.lines.length}
-      <Empty art="orders" title={tx("The order is empty")}>{tx("Plan an event in five steps: the event, the dishes, the shopping list, the prep plan by day and the files to print. Start with a dish.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" href="#recipes" icon="tab-recipes">{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
+      <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
     {:else}
       <nav class="steps" aria-label={tx("Event steps")}>{#each STEPS as [id, name], i}<button onclick={() => goStep(id)}><i>{i + 1}</i>{tx(name)}</button>{/each}</nav>
       <div class="kcols"><div class="kl">
@@ -151,6 +152,8 @@
   {/if}
 </div>
 <style>
+  /* the wall-tablet screen: on tablets, or on a phone when the team or the food safety logs are on */
+  @media (max-width: 759px) { .stl:not(.keep) { display: none; } }
   @media (min-width: 980px) { .kcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; } .kcols > .ticket { margin-top: 0; } }
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }
   .hz { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; color: var(--ink); max-width: 760px; }

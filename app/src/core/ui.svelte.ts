@@ -74,3 +74,8 @@ export async function shareText(title: string, text: string) {
   if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e: any) { if (e?.name === "AbortError") return; } }
   copyText(text, "Copied. Paste it into any chat or email");
 }
+
+/* ---------- picking dishes for the order ---------- */
+// "Pick dishes" in Kitchen opens the library in this mode: a bar over the tabs counts the dishes and leads back to the order
+export const picking = $state({ on: false });
+export function pickDishes() { picking.on = true; location.hash = "#recipes"; }

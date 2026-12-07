@@ -125,7 +125,7 @@
   .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .gm { display: grid; gap: 10px; padding: 14px; color: var(--ink); }
   .gi { width: 56px; height: 56px; border-radius: 16px; background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
-  .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gi small { font-size: 11.5px; color: #AEB5BE; margin-top: 2px; }
+  .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gm .gi small { font-size: 12px; color: #C3C9D1; margin-top: 2px; }
   .gm > span:last-child { display: grid; gap: 2px; } .gm b { font: 600 15px var(--f-display); } .gm small { font-size: 12.5px; color: var(--muted); }
   .bdg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 10px; color: var(--ink); }
   .bdg > span:nth-child(2) { flex: 1; display: grid; } .bdg b { font-weight: 600; } .bdg small { font-size: 12.5px; color: var(--muted); }

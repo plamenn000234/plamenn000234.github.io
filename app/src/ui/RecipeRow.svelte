@@ -6,10 +6,11 @@
   import { ALG } from "../core/constants";
   import { favs } from "../core/kitchen.svelte";
   import { por } from "../core/util";
-  let { r, hint = "" }: { r: Recipe; hint?: string } = $props();
+  // dense: long lists (a collection, search results) drop the dish mark, so 7–8 cards fit on a phone screen
+  let { r, hint = "", dense = false }: { r: Recipe; hint?: string; dense?: boolean } = $props();
 </script>
-<a class="row" href="#r-{r.id}">
-  <Dish kind={r.ty[1]} size={56} />
+<a class="row" class:dense href="#r-{r.id}">
+  {#if !dense}<Dish kind={r.ty[1]} size={56} />{/if}
   <span class="tx">
     {#if hint}<small class="hint">{hint}</small>{/if}
     <b>{r.t}</b>
@@ -31,4 +32,5 @@
   .fav { color: var(--accent); }
   .fav :global(path) { fill: currentColor; }
   .chev { color: var(--line); }
+  .row.dense { padding: 10px 16px; gap: 10px; } .row.dense b { font-size: 15.5px; } .row.dense .meta { margin-top: 1px; }
 </style>

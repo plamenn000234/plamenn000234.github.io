@@ -77,7 +77,7 @@
   <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
 
   {#if sea && seaShow}{@const c0 = sea.count.map(([l, d]) => [l, daysTo(d)] as [string, number]).find((c) => c[1] >= 0)}
-    <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{sea.eyebrow}</small><b>{sea.title}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{c0[1] === 0 ? "today" : c0[1] + " " + c0[0]}{/if}</small></span><Icon name="fwd" size={16} /></a>
+    <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{sea.eyebrow}</small><b>{sea.title}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{c0[1] === 0 ? "today" : c0[1] + " " + c0[0]}{/if}</small></span></a>
       <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
   {#if news.show && !keepShow && !(day2 && !cloud.a.asked && !cloud.a.stats)}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
     <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
@@ -160,7 +160,7 @@
   .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1); overflow: hidden; }
   .nl { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border: 0; background: none; text-align: left; color: var(--ink); font-size: 14px; }
   .nl .pill { flex: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-  .nl .nt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .nl .nt { flex: 1; min-width: 0; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .nl .chev { color: var(--muted); display: grid; transition: transform .25s var(--ease); } .open .nl .chev { transform: rotate(90deg); }
   .nf { display: flex; justify-content: flex-end; padding: 0 16px 14px; }
   .ok { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 600; }

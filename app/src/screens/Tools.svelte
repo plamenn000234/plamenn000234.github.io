@@ -23,6 +23,7 @@
   {/if}
 </div>
 <style>
+  @media (max-width: 600px) { .page :global(.grid) { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
   .head { margin: 22px 0 18px; display: grid; gap: 6px; } .head .note { max-width: 52ch; font-size: 14px; }
   .sq { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); color: var(--muted); }
   .sq:focus-within { box-shadow: var(--sh-2), inset 0 0 0 2px var(--ink); color: var(--ink); }

@@ -44,6 +44,7 @@ export function parse(h: string): Route {
   // community recipes and the leaderboard were taken out (05.12.2026): old links land on Recipes and Learn
   if (h === "#community" || h.startsWith("#community-")) return { tab: "recipes", view: "recipes", arg: "", q };
   if (h === "#settings") return { tab: "app", view: "settings", arg: "", q };
+  if ((a = m("#settings-")) != null) return { tab: "app", view: "settings", arg: a, q };
   if (h === "#learn") return { tab: "learn", view: "learn", arg: "", q };
   if (h === "#onboard-new") return { tab: "learn", view: "onboard", arg: "", q };
   if (h === "#welcome") return { tab: "learn", view: "welcome", arg: "", q };

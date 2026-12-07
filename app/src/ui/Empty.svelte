@@ -43,10 +43,10 @@
   <div class="tx">{@render children?.()}</div>
 </div>
 <style>
-  .empty { text-align: center; padding: 28px 18px; display: grid; gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
-  .empty :global(.scn) { width: 300px; height: 204px; max-width: 100%; margin: -16px 0 -6px; }
-  .fz { width: 140px; height: 140px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--sunk); }
-  .art { width: 140px; height: 140px; margin-bottom: 4px; animation: pop .5s var(--spring) both; }
+  .empty { text-align: center; padding: 20px 18px; display: grid; gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
+  .empty :global(.scn) { width: 260px; height: 177px; max-width: 100%; margin: -12px 0 -6px; }
+  .fz { width: 120px; height: 120px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--sunk); }
+  .art { width: 120px; height: 120px; margin-bottom: 4px; animation: pop .5s var(--spring) both; }
   @keyframes pop { from { transform: scale(.9); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
   .bg { fill: var(--sunk); }
