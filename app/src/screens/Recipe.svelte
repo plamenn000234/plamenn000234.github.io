@@ -5,7 +5,7 @@
 <script lang="ts">
   import { lifeHit } from "../core/life";
   import { t as tx } from "../core/i18n.svelte";
-  // The recipe as a workbench: tools sit right under the title and open with this batch filled in.
+  // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
   import OrderMark from "../ui/OrderMark.svelte";
@@ -44,12 +44,15 @@
   let d = $state<Detail | null>(null), err = $state(false);
   let p = $state(1);
   let editNote = $state(false), draft = $state(""), more = $state(false);
+  // a kitchen note the chef wrote sits at the top, where the cook reads it before cooking; "add a note" waits at the bottom
+  let noteAt = $state<"top" | "bottom">("bottom");
   const note = $derived.by(() => { void notes.v; return r ? noteOf(r.id) : ""; });
   function saveNote() { if (!r) return; setNote(r.id, draft); editNote = false; toast.show(draft.trim() ? "Note saved" : "Note removed"); }
   let got = $state(new Set<string>()), done = $state(new Set<string>());
   let marks = $state(false); // the animated step ticks are drawn (else the CSS tick)
   $effect(() => {
     const rr = r; d = null; err = false; got = new Set(); done = new Set(); editNote = false;
+    noteAt = rr && untrack(() => noteOf(rr.id)) ? "top" : "bottom";
     if (!rr) return;
     p = scaleMem.get(rr.id) || rr.N; untrack(() => { seen(rr.id); lifeHit("card"); });
     detail(rr).then((x) => { if (r === rr) d = x || { c: [] }; }).catch(() => (err = true));
@@ -117,6 +120,19 @@
   const tick = (s: Set<string>, k: string) => { haptic(8); const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
+{#snippet notesBox()}
+    <section class="card notes" aria-label={tx("My notes")}>
+      {#if editNote}
+        <label class="tf"><span>{tx("My notes")}</span><!-- svelte-ignore a11y_autofocus --><textarea rows="4" bind:value={draft} maxlength="2000" autofocus placeholder={tx("e.g. We plate it on a 28 cm plate. Less salt for the banquet.")}></textarea></label>
+        <div class="na"><Button small kind="pri" icon="check" onclick={saveNote}>{tx("Save note")}</Button><Button small onclick={() => (editNote = false)}>{tx("Cancel")}</Button></div>
+      {:else if note}
+        <div class="nh"><span class="eyebrow">{tx("My notes")}</span><button class="ne" onclick={() => { draft = note; editNote = true; }}>{tx("Edit")}</button></div>
+        <p class="nt">{note}</p>
+      {:else}
+        <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx("Add a note for your kitchen")}</button>
+      {/if}
+    </section>
+{/snippet}
 {#if !r}
   <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
@@ -127,12 +143,6 @@
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
-    <div class="ver">
-      <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {STANDARD_ED}{/if}</span>
-      {#if ck}<span class="ok" class:stale={ck.stale}><Icon name="check" size={14} />{tx("Checked by")} {ck.by}, {fmtD(ck.at)}{#if ck.stale}{" · " + tx("changed since, check again")}{/if}</span><button class="lnk" onclick={() => r && unmark(r.id)}>{tx("Undo")}</button>
-      {:else if !ckOpen}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
-    </div>
-    {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}
   </header>
   <dl class="pass">
     <div><dt>{tx("Batch")}</dt><dd>{r.N}<small> {r.N === 1 ? "portion" : "portions"}</small></dd></div>
@@ -140,11 +150,10 @@
     {#if r.kcal}<div><dt>{tx("Energy")}</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
     {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
     <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("None of the 14")}{/if}</dd></div>
-    {#if sh.txt || sh.temp}<div class="k"><dt>{tx("Keeps")}</dt><dd class="sm">{withF([sh.temp, sh.txt].filter(Boolean).join(" · "))}</dd></div>{/if}
   </dl>
   <div class="acts">
     <Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{io ? "In the order" : "Add to order"}</Button>
-    <a class="rb cookb" aria-label={tx("Cook mode")} title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={20} /></a>
+    <a class="cookb" title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={18} />{tx("Cook")}</a>
     <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
@@ -157,36 +166,15 @@
     {:else}<a aria-label={tx("Make it mine")} href="#new?from={r.id}"><Icon name="edit" size={18} /><span>{tx("Make it mine: a copy you can edit")}</span></a>{/if}
   </div>{/if}
 
-  <section class="bench" aria-label={tx("Tools for this recipe")}>
-    <p class="eyebrow">{tx("Tools for this batch")}</p>
-    <div class="strip">
-      {#each front as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
-      {#if moreTools}{#each rest as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
-        <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep plan")}</span></a>
-        <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
-      {:else}<button class="more" aria-expanded="false" onclick={() => (moreTools = true)}><Icon name="plus" size={20} /><span>{tx("More tools")}</span></button>{/if}
-    </div>
-  </section>
-
   <div class="stick-s" bind:this={sent} aria-hidden="true"></div>
   <div class="scaler card" class:stuck>
     <span class="lb">{tx("Portions")}</span>
     <Stepper bind:value={p} />
     <div class="qk">{#each quick as qv}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
-    <span class="fx note">× {(Math.round(f * 100) / 100).toLocaleString("en")} {tx("of the base batch")}</span>
+    {#if p !== r.N}<span class="fx note">× {(Math.round(f * 100) / 100).toLocaleString("en")} {tx("of the base batch")}</span>{/if}
   </div>
+  {#if noteAt === "top"}{@render notesBox()}{/if}
 
-  <section class="card notes" aria-label={tx("My notes")}>
-    {#if editNote}
-      <label class="tf"><span>{tx("My notes")}</span><!-- svelte-ignore a11y_autofocus --><textarea rows="4" bind:value={draft} maxlength="2000" autofocus placeholder={tx("e.g. We plate it on a 28 cm plate. Less salt for the banquet.")}></textarea></label>
-      <div class="na"><Button small kind="pri" icon="check" onclick={saveNote}>{tx("Save note")}</Button><Button small onclick={() => (editNote = false)}>{tx("Cancel")}</Button></div>
-    {:else if note}
-      <div class="nh"><span class="eyebrow">{tx("My notes")}</span><button class="ne" onclick={() => { draft = note; editNote = true; }}>{tx("Edit")}</button></div>
-      <p class="nt">{note}</p>
-    {:else}
-      <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx("Add a note for your kitchen")}</button>
-    {/if}
-  </section>
   {#if err}<p class="note pad">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
   {:else if !d}<div class="skel"></div>
   {:else if !d.c.length}<Empty title={tx("This recipe card is not finished yet")}>{tx("Ingredients and method will be added in an update.")}</Empty>
@@ -207,6 +195,18 @@
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
     </div>
+    <section class="bench" aria-label={tx("Tools for this recipe")}>
+      <p class="eyebrow">{tx("Tools for this batch")}</p>
+      <div class="strip">
+        {#each front as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
+        {#if moreTools}{#each rest as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
+          <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep plan")}</span></a>
+          <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
+        {:else}<button class="more" aria-expanded="false" onclick={() => (moreTools = true)}><Icon name="plus" size={20} /><span>{tx("More tools")}</span></button>{/if}
+      </div>
+    </section>
+
+    {#if noteAt === "bottom"}{@render notesBox()}{/if}
     <div class="facts">
       {#if r.mine && (r.semi || r.semis?.length)}<div><h4>{tx("Semi-finished")}</h4>
         {#if r.semi}<p>{tx("Batch yield")} <b>{fmtG((r.y || 0) * f)}</b>{#if cost?.n && r.y}<br />{money((cost.sum * r.N) / r.y * 1000)} {tx("per kg")}{/if}</p>
@@ -218,10 +218,16 @@
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
       <div><h4>{tx("Storage")}</h4><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
-      <div><h4>{tx("Allergens")}</h4>{#if r.algs.length}<div class="alist">{#each r.algs as a}<span><i>{a}</i>{ALG[a]}</span>{/each}</div>{#if d.al}<p class="note">{d.al}</p>{/if}{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
+      <div><h4>{tx("Allergens")}</h4>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
       {#if d.nu?.p}<div><h4>{tx("Nutrition")}</h4><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
+    <div class="card cardinfo"><div class="ver">
+      <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {STANDARD_ED}{/if}</span>
+      {#if ck}<span class="ok" class:stale={ck.stale}><Icon name="check" size={14} />{tx("Checked by")} {ck.by}, {fmtD(ck.at)}{#if ck.stale}{" · " + tx("changed since, check again")}{/if}</span><button class="lnk" onclick={() => r && unmark(r.id)}>{tx("Undo")}</button>
+      {:else if !ckOpen}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
+    </div>
+    {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}</div>
     <p class="disc">{r.mine ? "Your own recipe, saved on this device. " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
   {/if}
 </article>
@@ -232,68 +238,77 @@
   .lnk-c a span { flex: 1; } .lnk-c a :global(.ic) { color: var(--muted); }
   .stick-s { height: 1px; margin-bottom: -1px; }
   .orig { text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .7; }
-  .notes { margin-top: 12px; padding: 12px 16px; display: grid; gap: 10px; }
+  .notes { margin: 12px 0; padding: 4px 16px; display: grid; gap: 6px; } .notes:has(.nt), .notes:has(textarea) { padding: 12px 16px; }
   .nh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .nt { white-space: pre-wrap; font-size: 15px; line-height: 1.5; color: var(--ink); }
-  .ne, .nadd { border: 0; background: transparent; color: var(--accent); font: 600 14px var(--f-body, inherit); padding: 4px 0; display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
+  .ne, .nadd { border: 0; background: transparent; color: var(--accent); font: 600 14px var(--f-body, inherit); min-height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
   .na { display: flex; gap: 8px; }
   .notes textarea { width: 100%; }
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
-  .hd { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 8px 0 4px; max-width: 680px; margin: 0 auto; }
+  /* a short header: dish mark at the side, the name, one line of numbers; the grams start on the first screen */
+  .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; padding: 4px 0 0; }
+  .hd > :not(.art) { grid-column: 2; }
+  .hd .art { grid-row: 1 / span 3; margin: 2px 0 0; }
   /* no photo of the real dish: a small mark of the dish type, the name carries the header */
-  .art { display: grid; place-items: center; margin: 6px 0 2px; }
+  .art { display: grid; place-items: center; }
+  .art :global(.dish) { width: 56px !important; height: 56px !important; }
   .art :global(.dish) { box-shadow: var(--sh-2); animation: rise .5s var(--spring) both; }
   @keyframes rise { from { transform: translateY(10px) scale(.94); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art :global(.dish) { animation: none; } }
   .hd .eyebrow a { color: inherit; }
-  h1 { font-size: clamp(28px, 7.5vw, 42px); line-height: 1.12; }
+  h1 { font-size: clamp(24px, 6.4vw, 36px); line-height: 1.15; }
+  .hd .eyebrow { margin: 0; }
   .sub { color: var(--muted); font-size: 15px; }
-  .ver { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .cardinfo { margin-top: 12px; padding: 14px 18px; }
+  .ver { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
   .ver .ok { display: inline-flex; align-items: center; gap: 4px; color: var(--ok, #2f855a); font-weight: 600; } .ver .ok.stale { color: var(--warn); }
-  .lnk { border: 0; background: none; padding: 2px 0; color: var(--accent); font-size: 12.5px; font-weight: 600; }
+  .lnk { border: 0; background: none; min-height: 44px; padding: 0; color: var(--accent); font-size: 13px; font-weight: 600; }
   .ckf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
   .ckf input { flex: 1 1 180px; min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 12px; font-size: 15px; color: var(--ink); }
-  .pass { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-auto-flow: dense; margin: 22px auto 0; max-width: 680px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); overflow: hidden; }
-  .pass div { padding: 14px 12px; text-align: center; display: grid; gap: 4px; align-content: center; }
+  .pass { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-auto-flow: dense; margin: 16px 0 0; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); overflow: hidden; }
+  .pass div { padding: 10px 12px; text-align: center; display: grid; gap: 2px; align-content: center; }
   .pass div + div { box-shadow: inset 1px 0 0 var(--hair); }
   .pass div.k { grid-column: 1 / -1; box-shadow: inset 0 1px 0 var(--hair); }
-  dt { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  dd { margin: 0; font: 700 26px/1.1 var(--f-num); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-  dd small { font: 500 12px var(--f-body); color: var(--muted); }
+  dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  dd { margin: 0; font: 700 22px/1.1 var(--f-num); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  dd small { font: 500 13px var(--f-body); color: var(--muted); margin-left: .25em; letter-spacing: 0; }
   dd.sm { font: 600 14px/1.3 var(--f-body); letter-spacing: 0; }
   .algs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
-  .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 4px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; }
+  .cookb { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); }
+  .cookb :global(svg) { color: var(--accent); } .cookb:active { transform: scale(.95); }
   .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); transition: transform .18s var(--ease); }
   .rb:active { transform: scale(.9); }
   .rb.open { background: var(--ink); color: var(--surface); box-shadow: none; }
-  .menu { max-width: 420px; margin: 12px auto 0; padding: 6px; display: grid; }
+  .menu { max-width: 420px; margin: 12px 0 0; padding: 6px; display: grid; }
   .menu button, .menu a { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 12px; border-radius: var(--r-s); font-size: 15px; color: var(--ink); text-align: left; }
   .menu button:active, .menu a:active { background: var(--hair); }
   .menu :global(.ic) { color: var(--muted); }
   .pass div.alg dd { color: var(--accent); font-weight: 600; }
   .rb.on { color: var(--accent); background: var(--accent-soft); box-shadow: none; }
   .rb.on :global(path) { fill: currentColor; }
-  .bench { margin: 30px 0 6px; }
+  .bench { margin: 8px 0 6px; }
   .bench .eyebrow { margin-bottom: 12px; }
   .strip { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 10px; }
   .strip::-webkit-scrollbar { display: none; }
   .strip { gap: 8px; }
-  .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); border-radius: 999px; color: var(--ink); font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
+  .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
   .strip > * :global(svg) { color: var(--accent); }
   @media (hover: hover) { .strip > *:hover { background: var(--sunk); } }
   .strip > *:active { transform: scale(.95); }
-  .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; margin: 18px 0 22px; border-radius: 22px;
+  .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; margin: 12px 0 16px; border-radius: 22px;
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--sh-2); }
-  .lb { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .lb { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .qk { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); }
-  .qk button { min-width: 44px; padding: 7px 10px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
+  .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
   .qk button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
   .fx { margin-left: auto; }
   @media (max-width: 560px) { .fx { margin-left: 0; width: 100%; } }
   .skel { height: 300px; border-radius: var(--r); background: linear-gradient(90deg, var(--sunk), var(--surface), var(--sunk)); background-size: 200% 100%; animation: sk 1.2s infinite; }
   @keyframes sk { to { background-position: -200% 0; } }
   .body { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
-  @media (min-width: 860px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .body > section:first-child { position: sticky; top: calc(var(--sat) + 76px); align-self: start; max-height: calc(100vh - var(--sat) - 92px); overflow-y: auto; overscroll-behavior: contain; } }
+  @media (min-width: 760px) { .pass { display: flex; } .pass div:not(.k) { flex: none; min-width: 96px; } .pass div.k { flex: 1; box-shadow: inset 1px 0 0 var(--hair); } .algs { justify-content: flex-start; } .pass div.k dt { text-align: left; } }
+  @media (min-width: 760px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .body > section:first-child { position: sticky; top: calc(var(--sat) + 76px); align-self: start; max-height: calc(100vh - var(--sat) - 92px); overflow-y: auto; overscroll-behavior: contain; } }
   .body h2 { font-size: 24px; margin-bottom: 14px; }
   .comp { margin-bottom: 22px; } .comp h3 { font-size: 13px; font-family: var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 4px 0 8px; } .comp > .note { margin-bottom: 8px; }
   .ing { list-style: none; margin: 0; padding: 0 16px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); }
@@ -317,20 +332,19 @@
   .steps.rvm li.done::before { content: counter(s); background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); animation: none; }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
-  .facts h4 { font-family: var(--f-body); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .facts h4 { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
   .big { font: 600 24px var(--f-display); }
-  .alist { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-  .alist i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--ink); font-size: 11px; font-weight: 700; margin-right: 6px; }
   .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 11.5px; }
   .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; } .disc a { text-decoration: underline; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pad { padding: 20px 0; }
   /* phones: the dish picture and the numbers take a third of the screen, not all of it; ingredients come sooner */
   @media (max-width: 600px) {
-    .art { margin: 0; } .art :global(.dish) { width: 52px !important; height: 52px !important; animation: none; }
-    .pass { margin-top: 14px; } .pass div { padding: 10px 8px; } dd { font-size: 22px; }
-    .acts { margin-top: 14px; }
-    .bench { margin-top: 18px; } .bench .eyebrow { display: none; }
+    .art :global(.dish) { width: 44px !important; height: 44px !important; animation: none; }
+    .pass { margin-top: 12px; } .pass div { padding: 8px 6px; } dd { font-size: 20px; }
+    .acts { margin-top: 12px; gap: 8px; flex-wrap: nowrap; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+    .cookb { padding: 0 14px 0 10px; } .rb { flex: none; }
+    .scaler .lb { display: none; } .scaler { gap: 8px 10px; padding: 8px 10px; } .qk button { min-width: 38px; padding: 7px 6px; }
     .scaler.stuck { padding: 6px 10px; gap: 8px; } .scaler.stuck .qk, .scaler.stuck .fx { display: none; }
   }
   .scaler.stuck .fx { display: none; }
