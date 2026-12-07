@@ -812,8 +812,11 @@ def main():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
     with open(os.path.join(OUT, "_redirects"), "w") as f:
         # link posters moved: site ones to /og-site/, tech card ones to the app project (see CARD_OG_DIR)
-        f.write("/og/home.jpg /og-site/home.jpg 301\n/og/tools.jpg /og-site/tools.jpg 301\n/og/* " + OG_HOST + "/og/:splat 301\n")
+        f.write("/og/home.jpg /og-site/home.jpg 301\n/og/tools.jpg /og-site/tools.jpg 301\n")
         f.write("".join(f"{o} {n} 301\n{o.rstrip('/')} {n} 301\n" for o, n in sorted(set(redir))))
+        # The splat rule must stay LAST: Cloudflare Pages counts every rule after the first
+        # dynamic one as dynamic (limit 100) and silently drops the rest.
+        f.write("/og/* " + OG_HOST + "/og/:splat 301\n")
     print(f"_redirects: {len(set(redir))} old addresses")
 
     # sitemap, robots, 404
