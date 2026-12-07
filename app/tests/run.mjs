@@ -1011,7 +1011,8 @@ await test("reminders in the Android app: planned on the phone for the next days
   let r = await p.evaluate(() => window.__rem);
   assert(r.filter((x) => x[0].startsWith("card-")).length === 0, "card of the day without learning games " + r.length);
   // learning games on: the card of the day comes back
-  await p.check("label.sw:has-text('Learning games') input"); await p.waitForSelector("text=Card of the day"); await p.waitForTimeout(500);
+  await p.goto(BASE + "#settings-sections"); await p.check("label.sw:has-text('Learning games') input");
+  await p.goto(BASE + "#settings-reminders"); await p.waitForSelector("text=Card of the day"); await p.waitForTimeout(500);
   r = await p.evaluate(() => window.__rem);
   assert(r.filter((x) => x[0].startsWith("card-")).length >= 6, "card reminders " + r.length);
   assert(r.every((x) => x[1] > Date.now()), "future only");
