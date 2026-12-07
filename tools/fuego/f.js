@@ -11,15 +11,28 @@
 
   function idle(f) { "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400); }
   function start() {
+    // one runtime for the page: ui.js (the hero ticket, the holiday countdown) may be loading it already
+    var w = window, q = w.__rvq = w.__rvq || [];
+    function got(R) { fetch("/fuego/fuego.riv").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (b) { els.forEach(function (el) { mount(R, el, b); }); }).catch(function () {}); }
+    if (w.__rvok) return got(w.rive);
+    q.push(got); if (q.length > 1) return;
     var s = document.createElement("script");
     s.src = "/fuego/rive.js"; s.async = true;
     s.onload = function () {
       var R = window.rive; if (!R) return;
-      R.RuntimeLoader.setWasmUrl("/fuego/rive.wasm");
-      fetch("/fuego/fuego.riv").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
-        .then(function (b) { els.forEach(function (el) { mount(R, el, b); }); }).catch(function () {});
+      R.RuntimeLoader.setWasmUrl("/fuego/rive.wasm"); w.__rvok = 1;
+      q.splice(0).forEach(function (f) { f(R); });
     };
     document.head.appendChild(s);
+  }
+  // his holiday outfit, on the same dates as the holiday packs in the app: [from, to, outfit, holiday day]
+  // outfits: 1 Santa hat, 2 party hat, 3 red knot, 4 bunny ears, 5 witch hat, 6 lantern
+  var SEASONS = /*SEASONS*/[];
+  function outfit() {
+    var d = new Date(), t = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2), best = null;
+    SEASONS.forEach(function (s) { if (s[0] <= t && t <= s[1] && s[3] >= t && (!best || s[3] < best[3])) best = s; });
+    return best ? best[2] : 0;
   }
   // only once a Fuego is on screen: a visitor who never scrolls to him never downloads the runtime (~1 MB)
   function whenSeen(f) {
@@ -39,13 +52,17 @@
     function fire(n) { if (inp[n]) inp[n].fire(); }
     function setMood(v, hold) { mood = v; set("mood", v); clearTimeout(back); back = hold ? setTimeout(function () { back = 0; setMood(base); }, hold) : 0; }
     r = new R.Rive({
-      buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: true,
+      buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: true, autoBind: true,
       layout: new R.Layout({ fit: R.Fit.Contain, alignment: R.Alignment.Center }),
       onLoad: function () {
         r.resizeDrawingSurfaceToCanvas();
         (r.stateMachineInputs("Fuego") || []).forEach(function (i) { inp[i.name] = i; });
-        set("mood", base); set("follow", false);
+        set("mood", base); set("follow", false); set("season", +(el.dataset.season || outfit()));
+        // the embers and smoke drawn by a script in the file, instead of the keyframed sparks
+        try { var vm = r.viewModelInstance, fx = vm && vm.boolean("fxLive"); if (fx) fx.value = true; } catch (e) {}
         el.classList.add("on");
+        el.fuego = { fire: fire, set: set, mood: setMood };
+        el.dispatchEvent(new CustomEvent("fuego", { bubbles: true }));
         if (el.dataset.cue === "nod") setTimeout(function () { fire("nod"); }, 500);
         wire();
       }
