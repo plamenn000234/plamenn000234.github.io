@@ -2,7 +2,7 @@
 import { Persisted, KEYS, read, write } from "./store.svelte";
 import { D, byId, type Recipe } from "./catalog";
 import { CURS, ALG } from "./constants";
-import { roundQty, fmtQ } from "./util";
+import { roundQty, fmtQU, wholeP } from "./util";
 import { lifeHit } from "./life";
 
 export interface Line { id: string; pax: number | null | ""; mode: "buffet" | "plated"; gpg: number | null; pre: string | null; k: number }
@@ -111,8 +111,8 @@ export function openSaved(id: string, menu = false) {
 export function orderText(c = compute()) {
   const o = ord.v;
   let t = `ORDER LIST${o.name ? " · " + o.name : ""}\n${o.date || "no date"} · ${o.pax} guests · reserve ${o.reserve}%\n`;
-  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${D.sections[i].toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${fmtQ(it.q)} ${it.unit}\n`)); });
-  t += `\nDishes:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${r.name} (${Math.round(portions(l) * 10) / 10} portions)` : ""; }).join("\n");
+  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${D.sections[i].toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}\n`)); });
+  t += `\nDishes:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${r.name} (${wholeP(portions(l))} portions)` : ""; }).join("\n");
   if (c.algs.length) t += `\nAllergens: ${c.algs.map((a) => a + " " + ALG[a]).join(", ")}`;
   if (c.miss.length) t += `\nNot counted (no product data yet): ${c.miss.join(", ")}`;
   if (c.cost.n) t += `\nFood cost: ${money(c.cost.sum)}${c.cost.n < c.count ? ` (prices for ${c.cost.n} of ${c.count} products)` : ""}`;
@@ -151,6 +151,6 @@ export function supGroups(c: ReturnType<typeof compute>): SupGroup[] {
 }
 export function supText(grp: SupGroup) {
   const o = ord.v; let t = `Order${grp.s ? " for " + grp.s.name : ""}${o.name ? " · " + o.name : ""}\n${o.date ? "Delivery: " + o.date + "\n" : ""}\n`;
-  grp.items.forEach((it) => (t += `${it.name} — ${fmtQ(it.q)} ${it.unit}\n`)); return t + "\nThank you!";
+  grp.items.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}\n`)); return t + "\nThank you!";
 }
 export const supPhone = (p?: string) => String(p || "").replace(/[^\d]/g, "");

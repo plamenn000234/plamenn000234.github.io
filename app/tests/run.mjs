@@ -1043,7 +1043,7 @@ await test("my shift: the prep plan and an open cooling log on Today, with work 
 
 await test("new tools: converter, pans, gross & net, ratios, par, oven, thawing, sugar, shelf life", async () => {
   const p = await page(); await p.goto(BASE + "#tools"); await ready(p);
-  const cases = [["convert", ["125", "g"]], ["pans", ["0.5", "1,153"]], ["trim", ["8.8", "1.2"]], ["ratios", ["333"]], ["par", ["6.6", "9.6"]], ["oven", ["160", "355", "4"]], ["thaw", ["2.1 days", "5 h"]], ["pastry", ["250", "1,250"]], ["shelf", ["3"]]];
+  const cases = [["convert", ["125", "g"]], ["pans", ["0.48", "1,153"]], ["trim", ["8.8", "1.2"]], ["ratios", ["333"]], ["par", ["6.6", "9.6"]], ["oven", ["160", "355", "4"]], ["thaw", ["2.1 days", "5 h"]], ["pastry", ["250", "1,250"]], ["shelf", ["3"]]];
   for (const [id, want] of cases) {
     await p.goto(BASE + "#tool-" + id); await p.waitForSelector(".outs"); await p.waitForTimeout(400);
     const t = await p.locator(".outs").first().innerText();

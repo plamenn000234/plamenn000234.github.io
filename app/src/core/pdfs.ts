@@ -2,7 +2,7 @@
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
 import { D, byId, detail, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
-import { fmtG, fmtQ, fold, por, shelf } from "./util";
+import { fmtG, fmtQ, fmtQU, wholeP, fold, por, shelf } from "./util";
 import { withF } from "./region";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
@@ -42,12 +42,12 @@ export async function orderPdf() {
     s.forEach((it) => {
       page(); doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.text(pdfSafe(it.name), M + 2, y, { maxWidth: 92 });
       if (it.note) { doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(pdfSafe(it.note), M + 96, y, { maxWidth: 58 }); doc.setTextColor(...INK); }
-      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfSafe(fmtQ(it.q) + " " + it.unit), W - M - 2, y, { align: "right" });
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfSafe(fmtQU(it.q, it.unit).join(" ")), W - M - 2, y, { align: "right" });
       doc.setDrawColor(...LINE); doc.line(M, y + 1.6, W - M, y + 1.6); y += 5.6;
     }); y += 2;
   });
   page(); y += 2; doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text("Dishes", M, y); y += 5; doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-  o.lines.forEach((l) => { const r = byId.get(l.id); if (!r) return; page(); doc.text(pdfSafe(`${r.name}  -  ${Math.round(portions(l) * 10) / 10} portions`), M + 2, y, { maxWidth: W - 2 * M - 2 }); y += 4.6; });
+  o.lines.forEach((l) => { const r = byId.get(l.id); if (!r) return; page(); doc.text(pdfSafe(`${r.name}  -  ${wholeP(portions(l))} portions`), M + 2, y, { maxWidth: W - 2 * M - 2 }); y += 4.6; });
   if (c.algs.length) { page(); y += 2; doc.text(pdfSafe("Allergens: " + c.algs.map((a) => a + " " + ALG[a]).join(", ")), M, y, { maxWidth: W - 2 * M }); y += 8; }
   if (c.miss.length) { const ls = doc.splitTextToSize(pdfSafe("Not counted (no product data yet): " + c.miss.join(", ")), W - 2 * M); page(); doc.setFontSize(9); doc.setTextColor(...WARN); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4.4 + 3; }
   page(); doc.setFontSize(8); doc.setTextColor(...MUTED);
@@ -57,7 +57,7 @@ export async function orderPdf() {
 
 export function orderCsv() {
   const c = compute(); const q = (v: unknown) => '"' + String(v).replace(/"/g, '""') + '"';
-  return "﻿Section,Item,Unit,Qty,Note\n" + c.secs.flatMap((s, i) => s.map((it) => [D.sections[i], it.name, it.unit, fmtQ(it.q).replace("–", "0"), it.note || ""].map(q).join(","))).join("\n");
+  return "﻿Section,Item,Unit,Qty,Note\n" + c.secs.flatMap((s, i) => s.map((it) => [D.sections[i], it.name, it.unit, String(Math.round(it.q * 1000) / 1000), it.note || ""].map(q).join(","))).join("\n");
 }
 
 export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
