@@ -11,8 +11,8 @@
   const DRAWN = ["orders", "menu", "fav", "book", "search"];
 </script>
 <div class="empty">
-  {#if art && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={300} h={204} vm={false} keep={false} cls="scn"><div class="fz"><Fuego size={112} mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div></Rv>
-  {:else if art && fuegoSet.v.on}<div class="fz"><Fuego size={112} mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div>
+  {#if art && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={300} h={204} vm={false} keep={false} nap cls="scn"><div class="fz"><Fuego size={112} sleepy mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div></Rv>
+  {:else if art && fuegoSet.v.on}<div class="fz"><Fuego size={112} sleepy mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div>
   {:else if DRAWN.includes(art)}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
     <circle cx="70" cy="70" r="62" class="bg" />
     <ellipse cx="70" cy="118" rx="34" ry="5" class="sh" />

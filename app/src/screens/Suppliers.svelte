@@ -41,4 +41,6 @@
   .x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
   .x.add { background: var(--pri); color: var(--pri-ink); }
   .note { margin-top: 10px; }
+  /* phone: the name gets the whole first line, so "New supplier, e.g. Metro" is not cut off */
+  @media (max-width: 480px) { .row { grid-template-columns: minmax(0, 1fr) 40px; } .row input:first-child { grid-column: 1 / -1; } }
 </style>

@@ -215,7 +215,7 @@
       {#if r.lines.length && cost}<div><h4>{tx("Food cost")}</h4>
         {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}{tx("Gross as-bought quantities.")}</p>
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
-        <p><a href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
+        <p><a class="setp" href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
       <div><h4>{tx("Storage")}</h4><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
       <div><h4>{tx("Allergens")}</h4>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
       {#if d.nu?.p}<div><h4>{tx("Nutrition")}</h4><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
@@ -347,4 +347,5 @@
     .scaler.stuck { padding: 6px 10px; gap: 8px; } .scaler.stuck .qk, .scaler.stuck .fx { display: none; }
   }
   .scaler.stuck .fx { display: none; }
+  .setp { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; }
 </style>

@@ -5,14 +5,15 @@
   // vm: bind the artboard's view model (off for artboards without one: the painted scenes).
   // box: keep the animation's size even while the fallback shows (for fallbacks smaller than the animation).
   // keep: the fallback stays (hidden) under the animation; false drops it once the animation shows (a fallback that animates itself).
+  // nap: stop drawing after 2 minutes with no touch, key or scroll (a painted scene on a phone left on the pass); the next touch wakes it.
   // `setup` gets the view model when the artboard is ready: set values, listen; return a function to clean up.
   import { untrack, type Snippet } from "svelte";
   import { rivShared, rivOwn, canRive, calm, type RivFile } from "../core/rive";
   import { animOn } from "../core/fuego.svelte";
-  let { file = "ui", artboard, sm, w, h, setup, onevent, box = false, vm = true, fit = "contain", keep = true, label = "", cls = "", style = "", children }: {
+  let { file = "ui", artboard, sm, w, h, setup, onevent, box = false, vm = true, fit = "contain", keep = true, nap = false, label = "", cls = "", style = "", children }: {
     file?: RivFile; artboard: string; sm: string; w: number; h: number;
     setup?: (vm: any, r: any) => void | (() => void); onevent?: (name: string) => void;
-    box?: boolean; vm?: boolean; fit?: "contain" | "cover"; keep?: boolean; label?: string; cls?: string; style?: string; children?: Snippet;
+    box?: boolean; vm?: boolean; fit?: "contain" | "cover"; keep?: boolean; nap?: boolean; label?: string; cls?: string; style?: string; children?: Snippet;
   } = $props();
   let cv: HTMLCanvasElement = $state()!;
   let shown = $state(false);
@@ -40,8 +41,14 @@
           if (onevent) r.on(m.EventType.RiveEvent, (e: any) => { const n = e?.data?.name; if (n) onevent(n); });
           shown = true;
           // nothing is drawn while it is off screen
-          const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) r.play(); else r.pause(); });
+          let seen = true, asleep = false, t: any = 0;
+          const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !asleep) r.play(); else r.pause(); });
           io.observe(cv); stop.push(() => io.disconnect());
+          if (nap) {
+            const wake = () => { clearTimeout(t); if (asleep) { asleep = false; if (seen) r.play(); } t = setTimeout(() => { asleep = true; r.pause(); }, 120000); };
+            for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, wake, { passive: true });
+            wake(); stop.push(() => { clearTimeout(t); for (const ev of ["pointerdown", "keydown", "scroll"]) removeEventListener(ev, wake); });
+          }
         },
         onLoadError: () => {},
       });

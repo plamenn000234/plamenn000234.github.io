@@ -69,7 +69,7 @@
   </div>
   {#if haveMode}
     <p class="note">{tx("Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.")}</p>
-    <div class="sbar"><div class="pk"><label class="sq"><Icon name="plus" size={18} /><input id="pq" type="search" bind:value={pq} placeholder={tx("Add a product, e.g. chicken")} autocomplete="off" aria-label={tx("Add a product you have")} onkeydown={(e) => { if (e.key === "Enter") { if (wordN > 1) pick(word); else if (sugg.length) pick(sugg[0]); } }} /></label>
+    <div class="sbar"><div class="pk"><label class="sq"><Icon name="plus" size={18} /><input id="pq" type="search" bind:value={pq} placeholder={tx("Add a product")} autocomplete="off" aria-label={tx("Add a product you have")} onkeydown={(e) => { if (e.key === "Enter") { if (wordN > 1) pick(word); else if (sugg.length) pick(sugg[0]); } }} /></label>
       {#if wordN > 1 || sugg.length}<ul class="sg" role="listbox">{#if wordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => pick(word)}>{tx("Any")} {word}<small>{wordN} products</small></button></li>{/if}{#each sugg as i}<li><button role="option" aria-selected="false" onclick={() => pick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div>
       <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button></div>
     {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="Remove {pickName(i)}">{pickName(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
@@ -180,6 +180,8 @@
   .ck { display: flex; gap: 6px; align-items: center; font-size: 14px; }
   .count { margin: 16px 0 10px; } .bk { color: var(--accent); font-weight: 600; }
   .list { display: grid; max-width: 760px; }
+  /* wide tablet / desktop: the list fills the page in two columns instead of leaving half the screen empty */
+  @media (min-width: 1100px) { .list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-2); } .list > :global(*) { box-shadow: none; } }
   .more { display: flex; justify-content: center; margin-top: 14px; }
   .rack { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 12px; scroll-snap-type: x mandatory; }
   .rack::-webkit-scrollbar { display: none; }
@@ -190,14 +192,14 @@
   .dish { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
   .dt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); transition: transform .15s var(--ease); }
   .dt:active { transform: scale(.97); }
-  .dt img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 4px; flex: none; }
+  .dt img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 4px; flex: none; filter: var(--dish-f); }
   .dt span { display: grid; min-width: 0; } .dt b { font: 600 14.5px/1.25 var(--f-display); } .dt small { font-size: 12px; color: var(--muted); }
   .off { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; } .off > div { flex: 1 1 240px; display: grid; gap: 4px; }
   .btnf { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 13.5px; font-weight: 500; cursor: pointer; }
   .coll { flex: none; width: 150px; display: grid; gap: 10px; padding: 16px 14px 14px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); color: var(--ink); scroll-snap-align: start; transition: transform .2s var(--ease), box-shadow .2s; }
   .coll:active { transform: scale(.97); }
   @media (hover: hover) { .coll:hover { box-shadow: var(--sh-2); transform: translateY(-2px); } }
-  .coll img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 6px; }
+  .coll img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 6px; filter: var(--dish-f); }
   .coll span { display: grid; gap: 2px; min-width: 0; } .coll b { font: 600 15px/1.25 var(--f-display); } .coll small { font-size: 12px; color: var(--muted); }
   .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
   .drop b { color: var(--accent); font-weight: 700; white-space: nowrap; } .drop span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

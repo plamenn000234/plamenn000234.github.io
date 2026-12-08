@@ -666,6 +666,7 @@ export const ES: Record<string, string> = {
 "Library": "Biblioteca",
 "Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.": "Añade los productos que tienes. Primero salen las recetas que más los usan. Sal, azúcar, pimienta y aceite se dan por disponibles.",
 "Add a product, e.g. chicken": "Añade un producto, p. ej. pollo",
+"Add a product": "Añade un producto",
 "Add a product you have": "Añade un producto que tengas",
 "Any": "Cualquiera",
 "Filters": "Filtros",

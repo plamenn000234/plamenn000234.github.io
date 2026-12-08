@@ -3,7 +3,7 @@
   // The holiday pack hero: warm light on graphite, countdown chips. The brand colours stay as they are.
   import Icon from "./Icon.svelte";
   import Countdown from "./Countdown.svelte";
-  import { daysTo, seasonIds, type Season } from "../core/seasons";
+  import { daysTo, daysLeft, seasonIds, type Season } from "../core/seasons";
   let { s, link = true, onhide }: { s: Season; link?: boolean; onhide?: () => void } = $props();
   const counts = $derived(s.count.map(([l, d]) => [l, daysTo(d), d] as [string, number, string]).filter((c) => c[1] >= 0));
   const n = $derived(seasonIds(s).length);
@@ -17,7 +17,7 @@
   </div>
   <div class="cnt">
     <div><b class="num">{n}</b><small>{tx("tech cards")}</small></div>
-    {#each counts as [l, d, date], i}{#if i === 0 && d > 0}<Countdown {date}><div><b class="num">{d}</b><small>{l}</small></div></Countdown>
+    {#each counts as [l, d, date], i}{#if i === 0 && d > 0}<Countdown {date}><div><b class="num">{daysLeft(date)}</b><small>{l}</small></div></Countdown>
       {:else}<div><b class="num">{d}</b><small>{d === 0 ? "today" : l}</small></div>{/if}{/each}
   </div>
   {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">{tx("Open the pack")}<Icon name="fwd" size={16} /></a>
