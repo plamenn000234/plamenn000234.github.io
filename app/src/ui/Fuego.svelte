@@ -1,22 +1,29 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   // Fuego, the kitchen flame (Rive). Eyes follow the finger or mouse, a tap makes him bounce,
-  // app events (fuego.cue) make him nod, jump, look proud or angry. `mood` is his resting face on this screen
-  // (0 calm, 1 unimpressed, 2 focused). Loads the runtime only when shown.
+  // app events (fuego.cue) make him nod, jump, look proud or angry, or answer a kitchen call ("Heard!", "86!").
+  // `mood` is his resting face on this screen (0 calm, 1 unimpressed, 2 focused). Loads the runtime only when shown.
+  // On holiday dates he wears the outfit of the holiday pack; the embers and smoke around him are drawn by a script in the file.
+  // Small Fuegos (timer, toast) are FuegoMini.svelte: a vector one from the small UI file.
   import { onMount } from "svelte";
-  import { fuego, still, slang, type Cue } from "../core/fuego.svelte";
+  import { fuego, still, slang, holiday, weak, type Cue } from "../core/fuego.svelte";
   import { toast } from "../core/ui.svelte";
-  import { rive, rivBytes } from "../core/rive";
+  import { rivOwn, canRive } from "../core/rive";
   import { rank as myRank, gamesOn } from "../core/game.svelte";
   // asleep: starts dozing (the cook has been away for days) and wakes up with a nod on the first touch
   // rank: what he wears (0 nothing, 1 commis badge, 2 neckerchief, 3 toque, 4 tall toque); by default the cook's Learn rank.
   // Tiny Fuegos (timer, toast) stay bare. heat: the burner (0 pilot, 1 low, 2 normal, 3 full).
-  let { size = 88, cue = undefined, sleepy = false, asleep = false, mood: rest = 0, rank = undefined, heat = 2 }:
-    { size?: number; cue?: Cue; sleepy?: boolean; asleep?: boolean; mood?: number; rank?: number; heat?: number } = $props();
+  // ready: gets fire(trigger) and set(input, value) for a screen that directs him itself (the rank-up ceremony)
+  let { size = 88, cue = undefined, sleepy = false, asleep = false, mood: rest = 0, rank = undefined, heat = 2, ready = undefined }:
+    { size?: number; cue?: Cue; sleepy?: boolean; asleep?: boolean; mood?: number; rank?: number; heat?: number;
+      ready?: (f: { fire: (n: string) => void; set: (n: string, v: number | boolean) => void }) => void } = $props();
   const RK = [1, 1, 2, 3, 4]; // Commis, Demi, Chef de partie, Sous-chef, Head chef → accessories
   const wear = () => rank ?? (size >= 48 && gamesOn() ? RK[myRank().i] ?? 1 : 0);
   let onHeat: ((h: number) => void) | null = null;
   $effect(() => { const h = heat; onHeat?.(h); });
+  // the rank-up ceremony sets the new rank, then fires rankUp: the new item lands on him
+  let onRank: ((k: number) => void) | null = null;
+  $effect(() => { const k = rank; if (k !== undefined) onRank?.(k); });
   let onRest: ((m: number) => void) | null = null;
   $effect(() => { const m = rest; onRest?.(m); });
   // The artboard is 1024 wide and 1384 tall: the old 1024 square (room for sparks and "zzz") plus 360 above it for the tall toque.
@@ -29,10 +36,11 @@
     let r: any = null, dead = false, visible = true;
     const stop: Array<() => void> = [];
     const calm = still();
-    Promise.all([rive(), rivBytes()]).then(([m, buf]) => {
+    if (!canRive()) return; // no WebGL2, or Rive switched off remotely: no Fuego
+    rivOwn("fuego").then(({ m, rf }) => {
       if (dead) return;
       r = new m.Rive({
-        buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm,
+        riveFile: rf, canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm, autoBind: true,
         layout: new m.Layout({ fit: m.Fit.Contain, alignment: m.Alignment.Center }),
         onLoad: () => { if (dead) return; r.resizeDrawingSurfaceToCanvas(); shown = true; wire(); },
         onLoadError: () => {},
@@ -47,10 +55,16 @@
       const later = (f: () => void, ms: number) => { const t = setTimeout(f, ms); stop.push(() => clearTimeout(t)); };
       let mood = rest, base = rest, back: any = 0;
       const setMood = (v: number, hold = 0) => { mood = v; set("mood", v); clearTimeout(back); back = hold ? setTimeout(() => setMood(base), hold) : 0; };
-      set("mood", base); set("follow", false); set("rank", wear()); set("heat", heat);
+      const hol = size >= 48 ? holiday() : { season: 0, particles: 0 };
+      set("mood", base); set("follow", false); set("rank", wear()); set("heat", heat); set("season", hol.season); set("particles", hol.particles);
       onHeat = (h) => set("heat", h);
+      onRank = (k) => set("rank", k);
+      // the scripted embers and smoke instead of the keyframed sparks (off with "reduce motion": he stands still then;
+      // a weak phone keeps the lighter keyframed sparks)
+      if (!calm && !weak) { try { const fx = r.viewModelInstance?.boolean("fxLive"); if (fx) fx.value = true; } catch {} }
       // the resting face changes with the screen's state; a reaction or a nap finishes first
       onRest = (m) => { base = m; if (!back && mood !== 6) setMood(m); };
+      ready?.({ fire, set });
       if (calm) return;
 
       // app events
@@ -60,6 +74,8 @@
         else if (c === "alarm") { fire("scare"); setMood(4, 4000); }
         else if (c === "proud") { setMood(5, 4500); later(() => fire("wink"), 600); }
         else if (c === "angry") setMood(3, 4000);
+        else if (c === "celebrate") { fire("celebrate"); setMood(5, 4500); }
+        else fire(c); // heard, eightysix, behind, hot: his own animations
       };
       stop.push(fuego.listen(act));
       if (cue) later(() => act(cue), 250);
@@ -114,7 +130,7 @@
       io.observe(cv); stop.push(() => io.disconnect());
     }
 
-    return () => { dead = true; onRest = null; onHeat = null; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
+    return () => { dead = true; onRest = null; onHeat = null; onRank = null; stop.forEach((f) => f()); try { r?.cleanup(); } catch {} };
   });
 </script>
 <span class="fuego" class:shown style="width:{size}px;height:{size}px" role="img" aria-label={tx("Fuego, the kitchen flame")}><canvas bind:this={cv} style="width:{size * K}px;height:{size * K * AR}px;left:{size * (0.5 - CX * K)}px;top:{size * (0.5 - CY * K * AR)}px"></canvas></span>

@@ -12,7 +12,7 @@
   --bg: #F3F4F6; --surface: #FFFFFF; --raised: #FFFFFF; --sunk: #EBEDF0; --ink: #14171B; --ink-2: #353B43; --muted: #5B636D; --line: #D9DDE2; --line-2: #E7EAED; --hair: rgba(20, 23, 27, .08);
   --accent: #C2410C; --accent-ink: #FFFFFF; --accent-soft: #FCE9DE; --ok: #2E7D4F; --ok-soft: #E2F1E7; --mark: #D98E04; --warn: #C92A2A;
   --pri: #14171B; --pri-ink: #FFFFFF; --hero: #171A1F; --hero-ink: #F4F5F7; --hero-muted: #9AA2AC;
-  --paper: #FFFFFF; --grain: transparent; --ill-bg: #F1F3F5;
+  --paper: #FFFFFF; --grain: transparent; --ill-bg: #F1F3F5; --dish-f: none;
   --f-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-num: "Toque Num", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -28,21 +28,21 @@
   --bg: #0D0F12; --surface: #16191E; --raised: #1E2228; --sunk: #08090B; --ink: #EDEFF2; --ink-2: #C8CDD4; --muted: #8A929C; --line: #2B3037; --line-2: #21252B; --hair: rgba(255, 255, 255, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EDEFF2; --pri-ink: #0D0F12; --hero: #1E2228; --hero-ink: #F4F5F7; --hero-muted: #9AA2AC;
-  --paper: #16191E; --ill-bg: #EEF0F2;
+  --paper: #16191E; --ill-bg: #EEF0F2; --dish-f: brightness(.78);
   --sh-1: 0 0 0 1px rgba(255, 255, 255, .05); --sh-2: 0 0 0 1px rgba(255, 255, 255, .06), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 255, 255, .07), 0 20px 48px rgba(0, 0, 0, .55);
   color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #0D0F12; --surface: #16191E; --raised: #1E2228; --sunk: #08090B; --ink: #EDEFF2; --ink-2: #C8CDD4; --muted: #8A929C; --line: #2B3037; --line-2: #21252B; --hair: rgba(255, 255, 255, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EDEFF2; --pri-ink: #0D0F12; --hero: #1E2228; --hero-ink: #F4F5F7; --hero-muted: #9AA2AC;
-  --paper: #16191E; --ill-bg: #EEF0F2;
+  --paper: #16191E; --ill-bg: #EEF0F2; --dish-f: brightness(.78);
   --sh-1: 0 0 0 1px rgba(255, 255, 255, .05); --sh-2: 0 0 0 1px rgba(255, 255, 255, .06), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 255, 255, .07), 0 20px 48px rgba(0, 0, 0, .55);
   color-scheme: dark; }
 :root[data-theme="night"] {
   --bg: #15110C; --surface: #201A13; --raised: #2A2219; --sunk: #0E0B08; --ink: #F2E6D2; --ink-2: #DCCDB5; --muted: #B29E86; --line: #3D3226; --line-2: #2E261D; --hair: rgba(255, 225, 180, .08);
   --accent: #E5534A; --accent-ink: #16120D; --accent-soft: #3E201A; --ok: #B5C28A; --ok-soft: #2A2C1C; --mark: #D8B06A; --warn: #F08A6E;
   --pri: #F2E6D2; --pri-ink: #16120D; --hero: #2A2219; --hero-ink: #F6EBDA; --hero-muted: #B8A68E;
-  --paper: #201A13; --ill-bg: #EDE6D6;
+  --paper: #201A13; --ill-bg: #EDE6D6; --dish-f: brightness(.8);
   --sh-1: 0 0 0 1px rgba(255, 225, 180, .05); --sh-2: 0 0 0 1px rgba(255, 225, 180, .06), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 225, 180, .07), 0 18px 48px rgba(0, 0, 0, .55);
   color-scheme: dark; }
 html.native { --sat: 0px; --sab: 0px; }
@@ -73,6 +73,7 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .sec-h h2 { font-size: 21px; }
 .sec-h a, .sec-h small { font-size: 13px; }
+.sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 @media (min-width: 981px) { .page { padding-bottom: 48px; } }
 
@@ -107,7 +108,7 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .tlist b { font-weight: 600; text-align: right; }
 
 /* shared bits for sub-screens: back pill, text fields, page head */
-.back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 12px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); max-width: 100%; }
+.back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 12px; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); max-width: 100%; }
 .sub-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 4px 0 16px; }
 .sub-h > div { display: grid; gap: 6px; min-width: 0; }
 .tf { display: grid; gap: 5px; min-width: 0; }
@@ -121,3 +122,8 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 html.cooking nav.tabs, html.cooking header.top { display: none; }
 html.cooking .tbar { z-index: 55 !important; bottom: calc(var(--sab) + 96px) !important; }
 html.cooking body { overflow: hidden; }
+html.served .tbar { display: none !important; }
+html.picking .page { padding-bottom: calc(var(--tabh) + var(--sab) + 120px); }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* phones: the page fades out under the floating tab bar instead of showing through the gap below it */
+@media (max-width: 699px) { body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 29; height: calc(var(--sab) + 40px); background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 70%); pointer-events: none; } html.cooking body::after { display: none; } }

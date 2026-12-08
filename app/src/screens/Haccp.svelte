@@ -11,6 +11,7 @@
   import { makePdf, fmtD } from "../core/files";
   import { toast, timers } from "../core/ui.svelte";
   import Fuego from "../ui/Fuego.svelte";
+  import Thermo from "../ui/Thermo.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
   import { region, rules } from "../core/region";
   let tab = $state(0);
@@ -32,6 +33,8 @@
   function addUnit() { const n = nu.trim(); if (!n) return; H.v.units.push({ id: "u" + Date.now().toString(36), name: n, kind: KINDS[nk][0] }); H.save(); nu = ""; }
   function delUnit(id: string) { H.v.units = H.v.units.filter((u) => u.id !== id); H.save(); }
   const recentT = $derived(v.temps.slice(0, 12));
+  // the thermometer's target range for each kind of unit, and for deliveries
+  const RANGE = { fridge: [-1, 5], freezer: [-30, -18], hot: [rules().hot, 110] } as Record<string, [number, number]>;
 
   /* cooling */
   let cf = $state(""), ct = $state("70"), cIn = $state<Record<string, string>>({});
@@ -74,7 +77,7 @@
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   <div class="head" class:fz={fuegoSet.v.on}><div><p class="eyebrow">{tx("Food safety")}</p><h1>{tx("Logs")}</h1></div>{#if fuegoSet.v.on}<Fuego size={56} mood={due.size ? 1 : 0} />{/if}</div>
   {#if !v.on}
-    <Empty title={tx("Food safety logs are off")}>{tx("Turn them on in Settings to record fridge temperatures, cooling and deliveries.")}<div class="ea"><Button href="#settings">{tx("Settings")}</Button></div></Empty>
+    <Empty title={tx("Food safety logs are off")}>{tx("Turn them on in Settings to record fridge temperatures, cooling and deliveries.")}<div class="ea"><Button href="#settings-sections">{tx("Settings")}</Button></div></Empty>
   {:else}
   <div class="top">
     <label class="tf by"><span>{tx("Checked by")}</span><input bind:value={H.v.by} placeholder={tx("Your name or initials")} maxlength="40" onchange={() => H.save()} /></label>
@@ -89,6 +92,7 @@
         <div class="unit">
           <div class="un"><b>{u.name}</b><small>{KINDS.find((k) => k[0] === u.kind)?.[2]}{#if last}{" · last "}{when(last.at)}: <span class:bad={!tempOk(u.kind, last.t)}>{last.t} °C</span>{/if}</small>
             {#if due.has(u.id)}<em class="due">{tx("Not checked today")}</em>{/if}</div>
+          <Thermo temp={num(tIn[u.id]) ?? last?.t ?? null} lo={RANGE[u.kind][0]} hi={RANGE[u.kind][1]} ok={tempOk(u.kind, num(tIn[u.id]) ?? last?.t ?? 0) || (num(tIn[u.id]) ?? last?.t) == null} />
           <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={tIn[u.id]} placeholder={tx("°C")} aria-label="Temperature of {u.name}" onkeydown={(e) => e.key === "Enter" && saveT(u.id)} /><Button small kind="pri" onclick={() => saveT(u.id)}>{tx("Save")}</Button></div>
           {#if editUnits}<button class="x" aria-label="Remove {u.name}" onclick={() => delUnit(u.id)}><Icon name="trash" size={16} /></button>{/if}
         </div>
@@ -123,7 +127,7 @@
       <datalist id="haccp-sup">{#each sup.v.list as s}<option value={s.name}></option>{/each}</datalist>
       <Seg options={["Chilled ≤ " + rules().chilledIn + " °C", "Frozen ≤ -15 °C", "Dry store"]} bind:value={r.kind} />
       <div class="g2">
-        {#if RK[r.kind] !== "ambient"}<label class="tf"><span>{tx("Probe temperature, °C")}</span><input type="number" inputmode="decimal" step="0.1" bind:value={r.t} class:badin={rWarn} /></label>{/if}
+        {#if RK[r.kind] !== "ambient"}<label class="tf"><span>{tx("Probe temperature, °C")}</span><input type="number" inputmode="decimal" step="0.1" bind:value={r.t} class:badin={rWarn} /></label><Thermo size={84} temp={num(r.t)} lo={RK[r.kind] === "frozen" ? -30 : 0} hi={RK[r.kind] === "frozen" ? -15 : rules().chilledIn} ok={!rWarn} />{/if}
         <label class="tf"><span>{tx("Use by")}</span><input type="date" bind:value={r.useBy} /></label>
       </div>
       <label class="ck"><input type="checkbox" bind:checked={r.pack} /> {tx("Packaging clean and not damaged")}</label>

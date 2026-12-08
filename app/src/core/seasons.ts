@@ -550,6 +550,10 @@ export const seasonHidden = (id: string) => (pref().hide || []).includes(id);
 export function daysTo(date: string, today = dayKey()) {
   return Math.round((Date.parse(date + "T12:00:00") - Date.parse(today + "T12:00:00")) / 864e5);
 }
+/** Whole days left until the holiday's midnight: the same number the split-flap countdown shows (16 calendar days at 5 pm = 15 days 7 hours). */
+export const daysLeft = (date: string) => Math.max(0, Math.floor((new Date(date + "T00:00:00").getTime() - Date.now()) / 864e5));
+/** "today", "1 day to 1.04" (the eve) or "15 days to 24.12", matching the countdown. */
+export function whenLabel(date: string, label: string) { const n = daysTo(date); return n === 0 ? "today" : n === 1 ? "1 " + label.replace(/^days\b/, "day") : daysLeft(date) + " " + label; }
 
 /** Season test results, kept with the other season settings. */
 export function seasonQuiz(id: string): number | null { const q = (read<any>(KEYS.season, {}).quiz || {})[id]; return typeof q === "number" ? q : null; }

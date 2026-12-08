@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pickDishes } from "../core/ui.svelte";
   import { t as tx } from "../core/i18n.svelte";
   // Prep list for the current order: semi-finished first, then each dish scaled, tick lines off as you go.
   import Icon from "../ui/Icon.svelte";
@@ -26,7 +27,7 @@
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   {#if !o.lines.length}
-    <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" href="#recipes">{tx("Pick dishes")}</Button></div></Empty>
+    <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" onclick={pickDishes}>{tx("Pick dishes")}</Button></div></Empty>
   {:else}
     <div class="sub-h"><div><p class="eyebrow">{o.name || "Order"} · {o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep plan")}</h1></div>
       <div class="acts"><Button icon="tool-label" onclick={() => makePdf("Labels_" + fileBase(o.name || "prep") + "_" + today() + ".pdf", labelsPdf)}>{tx("Labels")}</Button><Button kind="pri" icon="pdf" onclick={() => makePdf("Prep_List_" + base() + ".pdf", prepPdf)}>{tx("PDF")}</Button></div></div>

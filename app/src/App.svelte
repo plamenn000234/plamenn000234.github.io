@@ -2,9 +2,12 @@
   import { t as tx } from "./core/i18n.svelte";
   import TopBar from "./ui/TopBar.svelte";
   import TimerBar from "./ui/TimerBar.svelte";
+  import PickBar from "./ui/PickBar.svelte";
   import TabBar from "./ui/TabBar.svelte";
   import Toast from "./ui/Toast.svelte";
   import Fuego from "./ui/Fuego.svelte";
+  import LoadBar from "./ui/LoadBar.svelte";
+  import RankUp from "./ui/RankUp.svelte";
   import { fuegoSet } from "./core/fuego.svelte";
   import Search from "./ui/Search.svelte";
   import Today from "./screens/Today.svelte";
@@ -74,7 +77,7 @@
   {#if err}
     <div class="page boot"><h2>{tx("Could not load the recipe library")}</h2><p class="note">{tx("Check your connection and reload. (")}{err})</p></div>
   {:else if !ready && !early}
-    <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
+    <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><LoadBar w={180} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
   {:else if rt.view === "today"}<Today />
   {:else if rt.view === "tools"}<Tools />
@@ -93,7 +96,7 @@
   {:else if rt.view === "review"}<Lazy load={L.Review} />
   {:else if rt.view === "onboard"}<Lazy load={L.Onboard} />
   {:else if rt.view === "welcome"}<Lazy load={L.Welcome} />
-  {:else if rt.view === "settings"}<Lazy load={L.Settings} />
+  {:else if rt.view === "settings"}{#key rt.arg}<Lazy load={L.Settings} sec={rt.arg} />{/key}
   {:else if rt.view === "prep"}<Lazy load={L.Prep} />
   {:else if rt.view === "suppliers"}<Lazy load={L.Suppliers} />
   {:else if rt.view === "haccp"}<Lazy load={L.Haccp} />
@@ -114,7 +117,9 @@
 {#if cloud.fresh}<div class="fresh" role="status"><span>{tx("Changes from your other device are in.")}</span><button onclick={() => location.reload()}>{tx("Show them")}</button></div>{/if}
 {#if rt.view !== "guest" && rt.view !== "station"}<TabBar place="bottom" />{/if}
 {#if rt.view !== "station"}<TimerBar />{/if}
+<PickBar />
 <Toast />
+{#if ready}<RankUp />{/if}
 <Search bind:open={searching} />
 {#if ready && tour.on && !tourHold && rt.view !== "cook" && rt.view !== "guest" && rt.view !== "station"}<Tour />{/if}
 <style>

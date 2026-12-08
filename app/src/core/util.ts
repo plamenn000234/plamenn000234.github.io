@@ -3,7 +3,12 @@ export const fold = (s: unknown) => String(s).toLowerCase().normalize("NFD").rep
   .replace(/ı/g, "i").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/œ/g, "oe").replace(/ß/g, "ss");
 export const key = (s: unknown) => fold(String(s)).replace(/\s+/g, " ").trim();
 
+// A generic first part ("Canapé · Beef Tartare · Brioche…") would make 120 list rows read "Canapé": the dish leads, the kind moves to the line below.
+const KIND = /^(Canapé|Moulded Bonbon|Lunch Box)$/;
 export function splitName(n: string): [string, string] {
+  const p = n.split(" · ");
+  if (p.length > 2 && KIND.test(p[0])) return [p[1], [p[0], ...p.slice(2)].join(" · ")];
+  if (p.length === 2 && KIND.test(p[0])) return [p[1], p[0]];
   const i = n.indexOf(" · ");
   return i < 0 ? [n, ""] : [n.slice(0, i), n.slice(i + 3)];
 }

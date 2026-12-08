@@ -30,7 +30,7 @@
   <p class="note lead">{tx("One link with everything for the first weeks. The cook opens it on their phone: the tests appear as tasks from you, and they send you each certificate. No account needed.")}</p>
   <LearnLoad>
     <section class="card pad blk">
-      <div class="g3">
+      <div class="g3 ob">
         <label class="tf"><span>{tx("Your name")}</span><input bind:value={by} placeholder={tx("e.g. Chef Ivan")} maxlength="60" /></label>
         <label class="tf"><span>{tx("Section")}</span><input bind:value={st} placeholder={tx("e.g. Cold kitchen")} maxlength="60" /></label>
         <label class="tf"><span>{tx("Tests due")}</span><select bind:value={days}><option value={0}>{tx("No date")}</option><option value={7}>{tx("In a week")}</option><option value={14}>{tx("In 2 weeks")}</option><option value={30}>{tx("In a month")}</option></select></label>
@@ -57,4 +57,5 @@
   .ch button { border: 0; border-radius: 999px; padding: 8px 13px; background: var(--sunk); color: var(--ink-2); font-size: 13.5px; text-align: left; }
   .ch button[aria-pressed="true"] { background: var(--pri); color: var(--pri-ink); }
   .end { margin: 18px 0 8px; }
+  @media (max-width: 520px) { .ob { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -13,7 +13,7 @@ export const NEWS: News[] = [
   { id: "2026-11-30", date: "30 November 2026", items: [
     ["Holiday packs", "Christmas, New Year, Lunar New Year, Valentine's, Mardi Gras, St Patrick's, Holi, Ramadan & Eid, Easter, Passover, Mother's Day, Eid al-Adha, summer grill, Mid-Autumn, Oktoberfest, Diwali, Halloween, Thanksgiving and Hanukkah: tech cards, a menu for your order, a prep timeline and a short test.", "#season-new-year-2027"],
     ["Leaderboard and games", "Ranks, badges, a weekly challenge and blitz. Signed in: your kitchen's table and a public board under a nickname.", "#learn"],
-    ["Sync and reminders", "Signed in, your phone and tablet stay in sync. Reminders for the card of the day and temperature checks are in Settings.", "#settings"],
+    ["Sync and reminders", "Signed in, your phone and tablet stay in sync. Reminders for the card of the day and temperature checks are in Settings.", "#settings-reminders"],
     ["A new look", "Today shows your shift at a glance, tools show their last result, recipes show allergen icons.", "#today"],
   ] },
   { id: "2026-11-29", date: "29 November 2026", items: [
@@ -30,10 +30,10 @@ export const NEWS: News[] = [
     ["Make it mine", "Copy any library recipe and change grams, steps and serving.", "#recipes"],
     ["My notes", "Add your kitchen's notes to any recipe. They show in cook mode and in the PDF.", "#recipes"],
     ["Gels & thickeners", "Gelatin sheets or powder by bloom, agar, starch, roux and xanthan.", "#tool-gel"],
-    ["Food safety logs", "Fridge temperatures, cooling and deliveries with a monthly PDF. Turn on in Settings.", "#settings"],
+    ["Food safety logs", "Fridge temperatures, cooling and deliveries with a monthly PDF. Turn on in Settings.", "#settings-sections"],
     ["Allergens for guests", "Kitchen → Allergen matrix → QR for guests: table cards with a QR code.", "#kitchen"],
     ["Onboard a new cook", "Learn → For chefs: one link with tests, recipes and a first-week checklist.", "#onboard-new"],
-    ["Stock and write-offs", "What you have, write-offs with a reason and value, what to buy for an order. Turn on in Settings.", "#settings"],
+    ["Stock and write-offs", "What you have, write-offs with a reason and value, what to buy for an order. Turn on in Settings.", "#settings-sections"],
     ["Menu engineering", "Tools → Menu engineering: which dishes are stars and which to rework, from your sales.", "#tool-menu"],
     ["Account, if you want one", "Sign in with Google for a cloud copy, a shared kitchen with roles and a live prep board.", "#account"],
     ["Community recipes", "Recipes → Community: find recipes other cooks shared, share your own.", "#recipes"],
