@@ -221,11 +221,12 @@ nav.m a{white-space:nowrap}
 .fgo canvas{opacity:0}.fgo.on canvas{opacity:1}.fgo.on img{opacity:0}
 .tkt .fgo{position:absolute;right:64px;top:-112px;width:120px;height:120px}.hero .tkt{margin-top:96px}
 @media(min-width:860px){.tkt .fgo{right:72px;top:-142px;width:150px;height:150px}.hero .tkt{margin-top:120px}}
-.fh{display:flex;align-items:center;justify-content:space-between;gap:12px}.fh h1{margin:0}.fh .fgo{width:84px;height:84px;margin:-6px -6px -6px 0}
+.fh{display:flex;align-items:center;justify-content:space-between;gap:12px}.fh h1{margin:0}.fh .fgo{width:84px;height:84px;margin:-6px 4px -6px 0}
 .nf{display:grid;justify-items:center;text-align:center;padding:28px 0 12px}.nf .fgo{width:150px;height:150px;margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.tkt{animation:tkt .7s cubic-bezier(.34,1.4,.64,1) .15s both}}@keyframes tkt{from{transform:translateY(-18px) rotate(0);opacity:0}}
 @media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .hide{display:none}.lng{margin-left:0}}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}.tkr{display:none}
+header.top .logo,nav.m a,.lng a{min-height:40px;display:inline-flex;align-items:center}.lng a{min-width:32px;justify-content:center}
 .rv-tk .tkt{background:transparent;box-shadow:none;transform:none;animation:none;padding:0;height:611.5px}
 .rv-tk .tkt::after{display:none}
 .rv-tk .tkr{display:block;position:absolute;left:-26px;top:-20.5px;width:calc(100% + 52px);height:632px;opacity:0;transition:opacity .25s}
@@ -887,7 +888,7 @@ def main():
         first = drops[0]; n_first = drop_html(first, False)[1]
         page("/new/", f"New tech cards · {first['t']} | Toquebook", f"{n_first:,} new professional tech cards in {first['t']}. A new drop every month.",
              f"""<h1>New this month</h1><p class="note">A new drop of tech cards every month. Follow it with the <a href="/new/feed.xml">RSS feed</a> or in the app: Recipes → New this month.</p>{body}
-<style>.nl{{columns:2 260px;padding-left:18px}}.nl li{{margin:4px 0}}details{{border-top:1px solid #e5e7eb;padding:10px 0}}summary{{cursor:pointer;font-weight:600}}</style>""", None, "en")
+<style>.nl{{columns:2 260px;padding-left:18px}}.nl li{{margin:0;break-inside:avoid}}.nl li a{{display:inline-block;padding:7px 0}}details{{border-top:1px solid #e5e7eb;padding:10px 0}}summary{{cursor:pointer;font-weight:600}}</style>""", None, "en")
         urls.append("/new/")
         import datetime, email.utils
         rfc = lambda m: email.utils.format_datetime(datetime.datetime(int(m[:4]), int(m[5:7]), 1, 9, tzinfo=datetime.timezone.utc))
