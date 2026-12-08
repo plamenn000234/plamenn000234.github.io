@@ -2,7 +2,7 @@
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
 import { D, byId, detail, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
-import { fmtG, fmtQ, fmtQU, wholeP, fold, por, shelf } from "./util";
+import { fmtG, fmtQU, wholeP, fold, por, shelf } from "./util";
 import { withF } from "./region";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
