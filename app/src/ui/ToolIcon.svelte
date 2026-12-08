@@ -1,21 +1,14 @@
 <script lang="ts">
-  // The tool's header icon plays once when the tool opens (the knife trims, the dough rises, the probe reads...)
-  // and ends exactly on the plain icon, which stays without Rive and for tools without an animation.
+  // The tool's header picture: a hand-engraved illustration (Rive file "toquebook-icons", exported as WebP),
+  // the same in light and dark themes. Tools without a picture keep the line icon.
   import Icon from "./Icon.svelte";
-  import Rv from "./Rv.svelte";
-  import { argb, onTheme } from "../core/rive";
+  import { ROOT } from "../core/catalog";
   let { id, icon, size = 34 }: { id: string; icon: string; size?: number } = $props();
   const ART = new Set(["yield", "bakers", "doneness", "sousvide", "salt", "gel", "cost", "convert", "pans", "ratios", "oven", "thaw", "pastry", "shelf"]);
-  let el: HTMLElement;
-  function setup(vm: any) {
-    if (!vm) return;
-    const off = onTheme(() => { const i = vm.color("ink"), a = vm.color("accent"); if (i) i.value = argb(getComputedStyle(el).color); if (a) a.value = argb("--accent"); });
-    const t = setTimeout(() => vm.trigger("play")?.trigger(), 150);
-    return () => { off(); clearTimeout(t); };
-  }
+  const px = $derived(Math.round(size * 1.75));
 </script>
-<span class="ti" bind:this={el}>
-  {#if ART.has(id)}<Rv artboard={"Tool" + id[0].toUpperCase() + id.slice(1)} sm="Icon" w={size * 32 / 24} h={size * 32 / 24} {setup}><Icon name={icon} {size} /></Rv>
+<span class="ti">
+  {#if ART.has(id)}<img src={ROOT + "img/tool/" + id + ".webp"} alt="" width={px} height={px} decoding="async" />
   {:else}<Icon name={icon} {size} />{/if}
 </span>
-<style>.ti { display: inline-grid; color: var(--ink); }</style>
+<style>.ti { display: inline-grid; color: var(--ink); } img { display: block; }</style>
