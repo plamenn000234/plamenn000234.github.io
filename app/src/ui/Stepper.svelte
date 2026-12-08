@@ -1,10 +1,12 @@
 <script lang="ts">
   let { value = $bindable(), min = 1, max = 5000, label = "Portions" }: { value: number; min?: number; max?: number; label?: string } = $props();
   const set = (v: number) => (value = Math.max(min, Math.min(max, Math.round(v) || min)));
+  // the field always shows the number the grams are counted for (typing "-5" leaves 1, not "-5")
+  function typed(el: HTMLInputElement) { set(Number(el.value)); el.value = String(value); }
 </script>
 <div class="stp">
   <button type="button" aria-label="Fewer {label.toLowerCase()}" onclick={() => set(value - 1)}>−</button>
-  <input type="number" inputmode="numeric" aria-label={label} {min} {max} value={value} onchange={(e) => set(Number((e.target as HTMLInputElement).value))} />
+  <input type="number" inputmode="numeric" aria-label={label} {min} {max} value={value} onchange={(e) => typed(e.target as HTMLInputElement)} />
   <button type="button" aria-label="More {label.toLowerCase()}" onclick={() => set(value + 1)}>+</button>
 </div>
 <style>

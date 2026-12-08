@@ -1,7 +1,8 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   // Gastronorm and tins: scale a recipe from one pan to another by area (same depth) or by volume.
-  import { f1 } from "../core/util";
+  // the multiplier with 2 decimals: GN 1/2 of a GN 1/1 is 0.48 (inside sizes), and "0.5" made a cook multiply wrong
+  const k2 = (v: number) => (isFinite(v) && v ? (Math.round(v * 100) / 100).toLocaleString("en") : "–");
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte";
   let { s }: { s: any } = $props();
   // inner size in mm (nominal GN minus the rim)
@@ -19,6 +20,6 @@
 <Seg options={["Same depth", "Different depth"]} bind:value={s.dep} />
 <div class="g2"><div class="col">{@render pan("Recipe is for", "a", "da", "wa", "la", "ha")}</div><div class="col">{@render pan("I bake in", "b", "db", "wb", "lb", "hb")}</div></div>
 <Field label={tx("Quantity in the recipe (any unit)")} bind:value={s.q} />
-<Outs items={[["Multiply by", f1(k), "×"], ["New quantity", k ? Math.round((+s.q || 0) * k).toLocaleString("en") : "–", ""], ["Pans of the recipe for one of mine", k ? f1(k) : "–", ""]]} />
+<Outs items={[["Multiply by", k2(k), "×"], ["New quantity", k ? Math.round((+s.q || 0) * k).toLocaleString("en") : "–", ""], ["Pans of the recipe for one of mine", k ? k2(k) : "–", ""]]} />
 <p class="note">{tx("GN sizes use the inside of the pan. A thicker layer bakes longer: about +25 % time for each extra 1 cm of depth; check the core.")}</p>
 <style> .col { display: grid; gap: 10px; align-content: start; } </style>
