@@ -1165,7 +1165,7 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   assert(g.errors.length === 0, g.errors.join("; "));
 });
 
-await test("animated icons: one tab bar animates, recipe marks and tools draw, Settings turns them off at once, fallbacks stay", async () => {
+await test("animated icons: one tab bar animates, recipe marks draw, tools show their engraved picture, Settings turns them off at once, fallbacks stay", async () => {
   const anim = () => { localStorage.setItem("bb-fuego", JSON.stringify({ on: false, anim: true })); };
   for (const dark of [false, true]) {
     const p = await page({ fuego: true, dark, init: anim });
@@ -1173,7 +1173,8 @@ await test("animated icons: one tab bar animates, recipe marks and tools draw, S
     await p.waitForSelector("nav.tabs.bottom .rv.shown", { timeout: 20000 });
     await p.waitForFunction(() => document.querySelectorAll("nav.tabs.bottom .rv.shown").length === 5, null, { timeout: 20000 });
     assert(await p.locator("nav.tabs.top canvas").count() === 0, "the hidden top tab bar animates on a phone");
-    await p.goto(BASE + "#tool-salt"); await p.waitForSelector(".ic .rv.shown", { timeout: 20000 });
+    await p.goto(BASE + "#tool-salt"); await p.waitForSelector(".hd .ic img[src$='img/tool/salt.webp']", { timeout: 20000 });
+    assert(await p.locator(".hd .ic img").evaluate((i) => i.complete && i.naturalWidth === 192), "tool picture not loaded");
     const id = await p.evaluate(() => fetch("../index.json").then((r) => r.json()).then((d) => d.r[0][0]));
     await p.goto(BASE + "#r-" + id); await p.waitForSelector("ol.steps .rv.shown", { timeout: 20000 });
     await p.waitForSelector(".rb .rv.shown", { timeout: 20000 }); // the favourite star
