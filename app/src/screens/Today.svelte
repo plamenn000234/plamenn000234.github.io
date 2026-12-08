@@ -147,6 +147,8 @@
   .sealine a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 10px; color: var(--ink); border-radius: 16px; }
   .sealine { border-left: 4px solid #C2410C; }
   .sealine .st { flex: 1; min-width: 0; display: grid; gap: 1px; } .sealine .st b { font-size: 15px; line-height: 1.25; } .sealine .st small { font-size: 12.5px; color: var(--muted); } .sealine .st .eyebrow { color: var(--accent); font-size: 11px; }
+  /* the season line is a plain row, not the white hero button (.go): in dark theme the white button made its text unreadable */
+  .sealine a.go { justify-self: auto; padding: 8px 10px; border-radius: 16px; background: none; color: var(--ink); font-size: inherit; font-weight: inherit; }
   .sealine .hide { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
   .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1); }
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
