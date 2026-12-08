@@ -15,7 +15,7 @@
   import { makePdf, saveFile, fileBase } from "../core/files";
   import { byId, D } from "../core/catalog";
   import { ALG } from "../core/constants";
-  import { fmtQ } from "../core/util";
+  import { fmtQ, fmtQU, wholeP } from "../core/util";
   import { toast, copyText, shareText } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
   import { H, dueToday } from "../core/haccp.svelte";
@@ -75,7 +75,7 @@
         <AddDish />
         <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}
           <div class="ln card">
-            <div class="lt"><Dish kind={r.ty[1]} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{(Math.round(portions(l) * 10) / 10).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
+            <div class="lt"><Dish kind={r.ty[1]} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{wholeP(portions(l)).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
               <button class="x" aria-label="Remove {r.t}" onclick={() => remove(l.id)}><Icon name="close" size={16} /></button></div>
             <Seg options={["Buffet", "Plated"]} value={l.mode === "buffet" ? 0 : 1} onchange={(i) => { l.mode = i ? "plated" : "buffet"; upd(); }} />
             <div class="g3">
@@ -97,13 +97,13 @@
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
             <h3>{D.sections[i]}</h3>
-            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQ(it.q)} <i>{it.unit}</i></b></button></li>{/each}</ul>
+            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
           {#each groups as g}
             <div class="sg"><h3>{g.s ? g.s.name : "No supplier"} · {g.items.length}</h3>
               {#if g.s}<span class="sga"><a class="mini" href="https://wa.me/{supPhone(g.s.phone)}?text={encodeURIComponent(supText(g))}" target="_blank" rel="noopener">{tx("WhatsApp")}</a><a class="mini" href="viber://forward?text={encodeURIComponent(supText(g))}">{tx("Viber")}</a><button class="mini" aria-label="Share the order for {g.s.name}" onclick={() => shareText("Order for " + g.s!.name, supText(g))}><Icon name="share" size={15} /></button></span>{/if}</div>
-            <ul>{#each g.items as it}<li class="si"><span>{it.name}{#if sup.v.list.length}<select aria-label="Supplier for {it.name}" value={sup.v.map[it.name] || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">{tx("Supplier…")}</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQ(it.q)} <i>{it.unit}</i></b></li>{/each}</ul>
+            <ul>{#each g.items as it}<li class="si"><span>{it.name}{#if sup.v.list.length}<select aria-label="Supplier for {it.name}" value={sup.v.map[it.name] || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">{tx("Supplier…")}</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></li>{/each}</ul>
           {/each}
           {#if sup.v.list.length}<p class="note"><a href="#suppliers">{tx("Manage suppliers")}</a></p>
           {:else}<div class="nosup"><b>{tx("No suppliers yet")}</b><p class="note">{tx("Add your suppliers, then pick one for each product. The app remembers it for every next order.")}</p><Button small href="#suppliers" icon="plus">{tx("Add suppliers")}</Button></div>{/if}

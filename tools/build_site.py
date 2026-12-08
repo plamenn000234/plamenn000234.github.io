@@ -65,6 +65,8 @@ HEADERS = """/*
   Cache-Control: public, max-age=86400
 /og-site/*
   Cache-Control: public, max-age=604800
+/img/toquebook-tech-card-sample.pdf
+  Content-Disposition: attachment; filename="toquebook-tech-card-sample.pdf"
 """
 
 

@@ -3,7 +3,7 @@
   // Live prep board of a shared kitchen. Chefs add tasks, everyone ticks them; the screen asks the server
   // for changes every few seconds while it is open, so the whole team sees the same board.
   import Icon from "../ui/Icon.svelte";
-  import { por } from "../core/util";
+  import { por, wholeP } from "../core/util";
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -45,13 +45,13 @@
     if (await tryApi(() => api("POST", `/kitchens/${id}/board`, { day: d, ...nt }))) { nt = { text: "", qty: "", who: nt.who }; poll(true); }
   }
   async function fromOrder() {
-    const list = ord.v.lines.map((l) => { const r = byId.get(l.id); return r ? { text: r.t, qty: Math.round(portions(l)) + " portions" } : null; }).filter(Boolean);
+    const list = ord.v.lines.map((l) => { const r = byId.get(l.id); return r ? { text: r.t, qty: wholeP(portions(l)) + " portions" } : null; }).filter(Boolean);
     if (!list.length) { toast.show(tx("No tickets yet: the order is empty")); return; }
     const j = await tryApi(() => api("POST", `/kitchens/${id}/board`, { day: d, tasks: list }));
     if (j) { toast.show(j.added.length + " dishes added to the board"); poll(true); }
   }
   async function shareOrder() {
-    const o = ord.v, list = o.lines.map((l) => { const r = byId.get(l.id); return r ? { id: l.id, t: r.t, p: Math.round(portions(l)) } : null; }).filter(Boolean);
+    const o = ord.v, list = o.lines.map((l) => { const r = byId.get(l.id); return r ? { id: l.id, t: r.t, p: wholeP(portions(l)) } : null; }).filter(Boolean);
     if (!list.length) { toast.show(tx("No tickets yet: the order is empty")); return; }
     const data = { name: o.name, date: o.date, pax: o.pax, reserve: o.reserve, lines: JSON.parse(JSON.stringify(o.lines)), list };
     if (await tryApi(() => api("PUT", `/kitchens/${id}/order`, { data }))) { toast.show(tx("The brigade sees this order now")); poll(true); }

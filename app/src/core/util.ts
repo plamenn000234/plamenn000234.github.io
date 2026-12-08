@@ -30,10 +30,19 @@ function fmtG0(g: number) {
 export function roundQty(q: number, u: string) {
   if (q <= 0) return 0;
   if (u === "pcs") return Math.ceil(q - 1e-9);
+  // under 1 kg / 1 L the list shows grams / ml: 1 g steps below 100 g, then 5 g steps
+  if ((u === "kg" || u === "L") && q < 1) return q < 0.1 ? Math.ceil(q * 1000 - 1e-6) / 1000 : Math.ceil(q * 200 - 1e-6) / 200;
   if (q >= 5) return Math.ceil(q * 2 - 1e-9) / 2;
   if (q >= 0.5) return Math.ceil(q * 10 - 1e-9) / 10;
   return Math.ceil(q * 100 - 1e-9) / 100;
 }
+/** An order quantity with its unit, for people: under 1 kg / 1 L in g / ml ("0.01 kg" hid whether it was 6 or 14 g). */
+export function fmtQU(q: number, u: string): [string, string] {
+  if ((u === "kg" || u === "L") && q > 0 && q < 1) return [String(Math.round(q * 1000)), u === "kg" ? "g" : "ml"];
+  return [fmtQ(q), u];
+}
+/** Portions to cook: whole, rounded up (41.3 -> 42). */
+export const wholeP = (p: number) => Math.max(0, Math.ceil(p - 1e-6));
 export function fmtQ(q: number) {
   if (!q) return "–";
   return q < 1 ? q.toFixed(2).replace(/0+$/, "").replace(/\.$/, "") : (Math.round(q * 10) / 10).toString();
