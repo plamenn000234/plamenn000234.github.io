@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  // The 14 EU allergens as small line pictograms on a 24 px grid, same stroke as the app icons.
+  // The 14 EU allergens (numbered as ALG in constants.ts: 12 sulphites, 14 molluscs) as small line pictograms on a 24 px grid, same stroke as the app icons.
   export const AP: Record<number, string> = {
     1: "M12 21V8M12 8c-2-1-3-3-3-5 2 1 3 2 3 5zm0 0c2-1 3-3 3-5-2 1-3 2-3 5zM12 12c-2-1-3-3-3-5M12 12c2-1 3-3 3-5M12 16c-2-1-3-3-3-5M12 16c2-1 3-3 3-5", // gluten: ear of wheat
     2: "M5 13c0-4 4-7 9-7 3 0 5 2 5 4s-2 3-4 3H9M9 13l-3 5M12 13l-1 5M15 13l1 4M14 6l2-3M17 7l3-2", // crustaceans: prawn
@@ -12,9 +12,9 @@
     9: "M10 21V9M14 21V9M8 9c0-3 2-5 4-6 2 1 4 3 4 6M7 5l3 3M17 5l-3 3", // celery
     10: "M8 8h8v12H8zM9 8V5h6v3M10 12h4", // mustard jar
     11: "M8 6c1.5 0 2 2 2 3.5S9.5 13 8 13s-2-2-2-3.5S6.5 6 8 6zM16 11c1.5 0 2 2 2 3.5s-.5 3.5-2 3.5-2-2-2-3.5.5-3.5 2-3.5zM13 4c1 0 1.5 1.5 1.5 2.5S14 9 13 9s-1.5-1.5-1.5-2.5S12 4 13 4z", // sesame seeds
-    12: "M12 19c-5 0-8-4-8-8l8-6 8 6c0 4-3 8-8 8zM12 5v14M8 8l2 10M16 8l-2 10", // molluscs: scallop shell
+    12: "M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v6M9 21h6", // sulphites: wine glass
     13: "M12 21V11M12 11c-2 0-3-1-3-3s1-3 3-5c2 2 3 3 3 5s-1 3-3 3zM9 15c-2 0-3-1-4-2M15 15c2 0 3-1 4-2", // lupin
-    14: "M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v6M9 21h6", // sulphites: wine glass
+    14: "M12 19c-5 0-8-4-8-8l8-6 8 6c0 4-3 8-8 8zM12 5v14M8 8l2 10M16 8l-2 10", // molluscs: scallop shell
   };
 </script>
 <script lang="ts">
