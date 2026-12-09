@@ -810,7 +810,7 @@ def main():
     open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
     open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
-    css_all = P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS)
+    css_all = P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS + P.FD_CSS)
     open(os.path.join(OUT, "s.css"), "w").write(css_all)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS + G.OBS_JS + G.GOAL_JS); V["h"] = h((HEADER_JS + G.OBS_JS + G.GOAL_JS).encode())
@@ -1164,14 +1164,14 @@ def main():
         if lang != "es": qi = qi.replace(' autocomplete="off"', ' autocomplete="off" data-all="/search/?q=" data-allt="' + ("Alle Treffer mit Filtern →" if lang == "de" else "All results, with filters →") + '"')
         page(px + "/", H["title"], H["desc"].format(n=nrl),
              f"""<section class="hero"><div><h1><span class="kick">{H["kick"].format(n=nrl)}</span>{T["slogan"]}</h1><p class="lead">{H["lead"]}</p><div class="hq">{qi}{qr}</div>
-<div class="proof"><span><b>{nrl}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>14</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T, lang)}</section>
+</div>{ticket(T, lang)}</section>
 <div id="rg"><div class="doors">{doors}</div>
 {countdown(lang)}
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid cgrid">{"".join(featured(cards)).replace(" tech cards</small>", " " + T["cw"] + "</small>")}</div><p><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{T["all"].format(n=len(cards))} →</a></p>
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="28" height="28" loading="lazy">{e(n)}</a>' for k, (u, n) in zip(X.C_ORDER, X.calc_links(lang)))}</div><p><a href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></p>
-<div class="card" style="margin-top:28px"><h2 style="margin-top:0">{H["plan"][0]}</h2><p>{H["plan"][1]}</p><a class="btn" href="/plan/">{H["plan"][2]} →</a></div>
-<div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]} {G.KIT[lang]["hl"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div>
-<section class="card"><h2 style="margin-top:0">{H["app"][0]}</h2><p>{H["app"][1]}</p>{get_app_buttons(lang=lang)}<p><a href="{G.APP_PATH[lang]}">{H["app"][2]} →</a></p></section></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
+<section class="trio"><div><h2>{H["plan"][0]}</h2><p>{H["plan"][1]}</p><div class="acts"><a class="btn" href="/plan/">{H["plan"][2]}</a></div></div>
+<div><h2>{T["cta_h"]}</h2><p>{T["cta_p"]} {G.KIT[lang]["hl"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div>
+<div><h2>{H["app"][0]}</h2><p>{H["app"][1]}</p>{get_app_buttons(lang=lang)}<p><a href="{G.APP_PATH[lang]}">{H["app"][2]} →</a></p></div></section></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
              ld_app, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
         AP = G.APPP[lang]
         steps = "".join(f"<li>{x.format(s=G.SHARE_SVG, p=G.PLUS_SVG)}</li>" for x in AP["ios"][2])
@@ -1198,13 +1198,14 @@ def main():
         K = G.KIT[lang]
         packs = [(K["free"][0], K["free"][1], K["free"][2], K["free"][3], 0, K["free"][4]), (S["pk"][0][0], K["cards"][0], S["pk"][0][2], K["cards"][1], 1, ""),
                  (K["event"][0], K["event"][1], K["event"][2], K["event"][3], 2, ""), (S["pk"][1][0], K["menu"][0], S["pk"][1][2], K["menu"][1], 3, ""), (S["pk"][2][0], K["day"][0], S["pk"][2][2], K["day"][1], 4, "")]
-        pk = "".join(f'<div class="card{" free" if i == 0 else ""}"><h2 style="margin-top:0">{h}</h2><div class="price">{pr}</div><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul>{f"<p class=note>{n}</p>" if n else ""}<a class="btn{" p" if i == 0 else ""}" href="?k={i}#enq">{bt or S["btn"]}</a></div>' for h, pr, li, n, i, bt in packs)
+        # frontend-design 09.12: the services read like a restaurant menu (name, dotted leader, price), not a SaaS pricing grid
+        pk = "".join(f'<li{" class=free" if i == 0 else ""}><div class="mh"><h2>{h}</h2><span class="ld" aria-hidden="true"></span><b class="mp">{pr}</b></div><p class="md">{" ".join(x.rstrip(".") + "." for x in li)}</p>{f"<p class=note>{n}</p>" if n else ""}<a class="btn{" p" if i == 0 else ""}" href="?k={i}#enq">{bt or S["btn"]}</a></li>' for h, pr, li, n, i, bt in packs)
         msg = ([f'<a class="btn" href="https://wa.me/{G.WHATSAPP}" rel="noopener">WhatsApp</a>'] if G.WHATSAPP else []) + ([f'<a class="btn" href="https://t.me/{G.TELEGRAM}" rel="noopener">Telegram</a>'] if G.TELEGRAM else [])
         msg = f'<p class="msg">{K["msg"]} {"".join(msg)}</p>' if msg else ""
         std = f'<div class="card sam"><div><h2 style="margin-top:0">{K["std"][0]}</h2><p>{K["std"][1]}</p><div class="acts"><a class="btn" href="/standard/">{K["std"][2]}</a><a class="btn" href="/plan/wedding-banquet-300-guests/">{K["std"][3]}</a></div></div></div>'
         S = dict(S, faq=S["faq"] + [K["faq"]])
         page(px + "/services/", K["title"], S["desc"],
-             f"""<p class="kick">{K["kick"]}</p><h1>{K["h1"]}</h1><p class="lead">{S["lead"]}</p><div class="pk">{pk}</div>{std}{bq}
+             f"""<p class="kick">{K["kick"]}</p><h1>{K["h1"]}</h1><p class="lead">{S["lead"]}</p><ol class="menu">{pk}</ol>{std}{bq}
 <h2>{S["how_h"]}</h2><ol class="how"><span class="fgo" data-mood="0" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>{"".join(f'<li data-cue="{c}"><b>{h}</b><span>{x}</span></li>' for (h, x), c in zip(S["how"], ("heard", "hot", "behind", "celebrate")))}</ol>
 <div class="card sam"><div><h2 style="margin-top:0">{S["sam_h"]}</h2><p>{S["sam_p"]}</p><div class="acts"><a class="btn" href="{recipe_url.get(SAMPLE_ID, "/recipes/")}">{S["sam_a"]}</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>{S["sam_pdf"]}</a></div></div></div>
 <h2>{S["faq_h"]}</h2><div class="faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in S["faq"])}</div>
