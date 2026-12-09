@@ -182,7 +182,14 @@ def folder_icons():
     def pic(v):  # same aliases as the app (snow -> fondue ...); never a missing file
         v = alias.get(v, v)
         return v if v in have else "pot"
-    return {k: pic(v) for k, v in re.findall(r'"([^"]+)":\[\d+,"([a-z]+)"\]', m.group(1))} if m else {}
+    out = {k: pic(v) for k, v in re.findall(r'"([^"]+)":\[\d+,"([a-z]+)"\]', m.group(1))} if m else {}
+    # own engraving per collection (tools/site-data/eng/collections.json); used once its picture exists
+    own = os.path.join(ROOT, ENG, "collections.json")
+    if os.path.exists(own):
+        for k, v in json.load(open(own, encoding="utf-8")).items():
+            if v in have:
+                out[k] = v
+    return out
 
 
 CSS = """
