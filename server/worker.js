@@ -10,7 +10,7 @@
 // shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
 // Anonymous usage counts and error reports need no account and store no device or person id.
 
-const ORIGINS = ["https://app.toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
+const ORIGINS = ["https://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, classes: 20, students: 80 };
 const SESSION_DAYS = 180;
@@ -335,6 +335,26 @@ async function route(req, env, url) {
   if (p === "/ev" && m === "POST") {
     const b = await body(), v = str(b.v, 20) || "?", evs = Array.isArray(b.ev) ? b.ev.slice(0, 40) : [];
     for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) await run(env, "INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1", day(), ev, v); }
+    return { ok: true };
+  }
+  /* chef services enquiry from toquebook.app/services/: one email to the owner, reply goes to the sender; 40 a day in all */
+  if (p === "/enquiry" && m === "POST") {
+    const b = await body();
+    if (str(b.web, 100)) return { ok: true }; // the hidden field only bots fill in
+    const mail = str(b.email, 120), name = str(b.name, 80), kind = str(b.kind, 80), msg = str(b.msg, 3000);
+    if (!/^[^\s@<>",]+@[^\s@<>",]+\.[a-z]{2,}$/i.test(mail)) fail(400, "bad_email");
+    if (!msg && !str(b.dishes, 200)) fail(400, "empty");
+    if (!env.DIGEST || !env.DIGEST_TO) fail(503, "no_mail");
+    const k = "enq:" + day(), n = +((await one(env, "SELECT v FROM kv WHERE k = ?1", k))?.v || 0);
+    if (n >= 40) fail(429, "limit");
+    await run(env, "INSERT INTO kv(k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = ?2", k, String(n + 1));
+    const lines = [["Name", name], ["Email", mail], ["Need", kind], ["Dishes or guests", str(b.dishes, 200)], ["City / country", str(b.city, 120)], ["When", str(b.when, 120)], ["Language", str(b.lang, 5)], ["", ""], ["Message", ""], ["", msg]];
+    const text = lines.map(([h, v]) => (h ? h + ": " : "") + v).join("\n").replace(/\n{3,}/g, "\n\n") + "\n\nSent from toquebook.app/services/. Reply to this email to answer.\n";
+    const from = env.DIGEST_FROM || "chef@toquebook.app", t = now(), subj = ("Enquiry: " + (kind || "chef services") + (name ? " · " + name : "")).replace(/[\r\n]/g, " ").slice(0, 120);
+    const raw = [`From: Toquebook <${from}>`, `To: ${env.DIGEST_TO}`, `Reply-To: ${mail}`, `Subject: =?UTF-8?B?${b64(subj).replace(/\s/g, "")}?=`, `Date: ${new Date(t).toUTCString()}`, `Message-ID: <enq-${t}-${rid(6)}@toquebook.app>`, "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", b64(text)].join("\r\n");
+    const EmailMessage = env.EmailMessage || (await import("cloudflare:email")).EmailMessage;
+    await env.DIGEST.send(new EmailMessage(from, env.DIGEST_TO, raw));
     return { ok: true };
   }
   /* anonymous error reports: error text, file:line, app version and screen; no ids */

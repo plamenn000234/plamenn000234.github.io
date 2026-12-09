@@ -114,8 +114,14 @@ def mid(s):
     return round(sum(n[:2]) / len(n[:2]), 2) if n else 0
 
 
+# prep-plan lines that name a dish the set menu does not have (the app's pack text changes with its next release)
+PLAN_FIX = {"Blanch the potatoes for roasting. Assemble the Yule log and the trifles. Christmas Eve dinners: carp, julbord, fish dishes.":
+            "Blanch the potatoes for roasting. Assemble the Yule log. Christmas Eve dinners: carp, julbord, fish dishes."}
+
+
 # ---------- calculator page parts ----------
 def fld(id_, label, val, unit="", step="any"):
+    if unit == "%" and label.endswith(" %"): label = label[:-2]  # "VAT %" with a % box after the number says it twice
     return f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="number" inputmode="decimal" step="{step}" value="{val}">{f"<i>{unit}</i>" if unit else ""}</span></label>'
 
 
@@ -260,12 +266,12 @@ DONE_ROWS = {
 def calc_body(key, lang, learn, e):
     T = C_TXT[key][lang]; l = T["l"]; t = lambda s: e(tr(s, lang))
     if key == "cost":
-        return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10)}</div>{fld("fc", l[2], 30, "%")}' \
+        return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10, "%")}</div>{fld("fc", l[2], 30, "%")}' \
                f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h3>{l[6]}</h3>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
     if key == "trim":
         opts = [(p, t(n) + f" · {p} %") for n, p in TRIM] + [("", t("Custom"))]
         return f'<div class="calc" data-calc="trim">{sel("p", l[0], opts)}{fld("l", l[1], TRIM[0][1], "%")}{sel("m", l[2], [(0, l[3]), (1, l[4])])}' \
-               f'<div class="g2">{fld("w", l[5], 10, "kg")}{fld("pr", l[6], 1.2)}</div>{outs([("o1", l[7], "kg"), ("o2", l[8], "kg"), ("o3", l[9], "kg"), ("o4", l[10], ""), ("o5", l[11], "%")])}</div>'
+               f'<div class="g2">{fld("w", l[5], 10, "kg")}{fld("pr", l[6], 1.2, "/kg")}</div>{outs([("o1", l[7], "kg"), ("o2", l[8], "kg"), ("o3", l[9], "kg"), ("o4", l[10], ""), ("o5", l[11], "%")])}</div>'
     if key == "yield":
         rw = rows_of(learn, "yield-method", 0)
         data = [[mid(c) if re.search(r"\d", c) else 0 for c in r[1:5]] for r in rw]
@@ -638,7 +644,7 @@ def build(ctx):
             M = src["menu"]
             menu = f'<h2>Set menu: {e(M["name"])}</h2><p class="note">Planned for {M["pax"]} guests. In the app it loads into an order list for any number of guests.</p><div class="tw"><table class="rt"><tbody>' + \
                    "".join(f"<tr><td>{e(c)}</td><td>{rlink(i)}</td></tr>" for c, i in M["lines"]) + "</tbody></table></div>"
-        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in src["plan"]) + "</tbody></table></div>") if src.get("plan") else ""
+        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(PLAN_FIX.get(x, x))}</td></tr>" for w, x in src["plan"]) + "</tbody></table></div>") if src.get("plan") else ""
         n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
         page(u, f"{name}: tech cards, banquet menu and prep plan | Toquebook", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
              f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{('<p class="np"><button class="btn" type="button" onclick="print()">Print the menu and prep plan</button></p>') if menu or plan else ""}<div class="hsecs">{secs}</div>'

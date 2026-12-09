@@ -9,6 +9,14 @@
   // Data Saver or a slow connection: the still picture stays (the live flame costs ~1 MB)
   try { var c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ""))) return; } catch (e) {}
 
+  // on a phone the page shows the still pictures first and loads the Rive runtime (~1 MB) only after the first scroll or tap
+  function gate(f) {
+    var ph = false; try { ph = matchMedia("(max-width:700px)").matches; } catch (e) {}
+    if (!ph || window.__rvgo) return f();
+    var ev = ["scroll", "pointerdown", "keydown", "touchstart"], done = 0;
+    function g() { if (done) return; done = 1; window.__rvgo = 1; ev.forEach(function (x) { removeEventListener(x, g); }); f(); }
+    ev.forEach(function (x) { addEventListener(x, g, { passive: true }); });
+  }
   function idle(f) { "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400); }
   function start() {
     // one runtime for the page: ui.js (the hero ticket, the holiday countdown) may be loading it already
@@ -40,7 +48,7 @@
     var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); f(); } }, { rootMargin: "200px" });
     els.forEach(function (el) { io.observe(el); });
   }
-  function go() { idle(function () { whenSeen(start); }); }
+  function go() { gate(function () { idle(function () { whenSeen(start); }); }); }
   if (document.readyState === "complete") go(); else addEventListener("load", go);
 
   function mount(R, el, buf) {
