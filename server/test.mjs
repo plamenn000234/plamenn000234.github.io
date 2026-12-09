@@ -235,6 +235,14 @@ await test("delete account removes data and owned kitchens; sign out", async () 
   await api("POST", "/auth/logout", null, other.token); eq((await api("GET", "/me", null, other.token)).s, 401, "logged out");
 });
 await test("photo import is off without a key", async () => { eq((await api("POST", "/import", { image: "x" })).j.error, "not_enabled", "import"); });
+await test("Sentry tunnel only for the app project; PostHog proxy only for intake paths", async () => {
+  const st = (b) => worker.fetch(new Request("http://x/st", { method: "POST", body: b }), E).then((r) => r.status);
+  eq(await st('{"dsn":"https://e6277bfff4620a8a435db1bdc4b6e3a9@o4512571812937728.ingest.de.sentry.io/4512571847540816"}\n{}\n'), 200, "app");
+  eq(await st('{"dsn":"https://abc@o1.ingest.sentry.io/42"}\n{}\n'), 403, "other");
+  eq(await st("not json"), 400, "bad");
+  const ph = (p, m = "POST") => worker.fetch(new Request("http://x" + p, { method: m, body: m === "POST" ? "{}" : undefined }), E).then((r) => r.status);
+  eq(await ph("/ph/i/v0/e/"), 200, "intake"); eq(await ph("/ph/api/projects/1", "GET"), 404, "api closed");
+});
 await test("real Google token shape: RS256 signature, audience, expiry", async () => {
   const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
   const jwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "k1", alg: "RS256" };
