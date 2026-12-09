@@ -148,7 +148,7 @@
     <div><dt>{tx("Portion")}</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
     {#if r.kcal}<div><dt>{tx("Energy")}</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
     {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
-    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("None of the 14")}{/if}</dd></div>
+    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
   </dl>
   <div class="acts">
     <Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{io ? "In the order" : "Add to order"}</Button>
@@ -207,18 +207,18 @@
 
     {#if noteAt === "bottom"}{@render notesBox()}{/if}
     <div class="facts">
-      {#if r.mine && (r.semi || r.semis?.length)}<div><h4>{tx("Semi-finished")}</h4>
+      {#if r.mine && (r.semi || r.semis?.length)}<div><h3 class="fh">{tx("Sub-recipes")}</h3>
         {#if r.semi}<p>{tx("Batch yield")} <b>{fmtG((r.y || 0) * f)}</b>{#if cost?.n && r.y}<br />{money((cost.sum * r.N) / r.y * 1000)} {tx("per kg")}{/if}</p>
           <p class="note">{#if usedIn.length}{tx("Used in")} {#each usedIn as u, i}{i ? ", " : ""}<a href="#r-{u.id}">{u.t}</a>{/each}{:else}{tx("Type its name as an ingredient in another of your recipes to use it there.")}{/if}</p>{/if}
         {#if r.semis?.length}<p>{tx("Made with")}</p>{#each r.semis as [sid, g]}{@const s = byId.get(sid)}{#if s}<p><a href="#r-{sid}">{s.t}</a> · {fmtG(g * p)}</p>{/if}{/each}<p class="note">{tx("Its products, cost and allergens are counted in this recipe.")}</p>{/if}
       </div>{/if}
-      {#if r.lines.length && cost}<div><h4>{tx("Food cost")}</h4>
+      {#if r.lines.length && cost}<div><h3 class="fh">{tx("Food cost")}</h3>
         {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}{tx("Gross as-bought quantities.")}</p>
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a class="setp" href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
-      <div><h4>{tx("Storage")}</h4><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
-      <div><h4>{tx("Allergens")}</h4>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
-      {#if d.nu?.p}<div><h4>{tx("Nutrition")}</h4><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
+      <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
+      <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
+      {#if d.nu?.p}<div><h3 class="fh">{tx("Nutrition")}</h3><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
     <div class="card cardinfo"><div class="ver">
@@ -331,9 +331,9 @@
   .steps.rvm li.done::before { content: counter(s); background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); animation: none; }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
-  .facts h4 { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .facts .fh { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
   .big { font: 600 24px var(--f-display); }
-  .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+  .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 12px; }
   .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pad { padding: 20px 0; }

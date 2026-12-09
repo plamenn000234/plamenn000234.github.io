@@ -36,5 +36,5 @@
 <Seg wrap options={K[1].map((x) => x[0])} bind:value={s.i} />
 <Outs items={[["Pull at", r[1]], ["After rest", r[2]], ["Look", r[3]]]} />
 <p class="note">{K[2]} {tx("The core rises 2–5 °C while it rests.")}</p>
-<h3>{tx("Resting")}</h3>
+<h2 class="th">{tx("Resting")}</h2>
 <div class="tlist">{#each rs as x}<div><span>{x[0]}</span><b><Timed text={x[1]} label={x[0]} /></b></div>{/each}</div>

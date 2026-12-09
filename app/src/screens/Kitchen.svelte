@@ -186,7 +186,7 @@
   .ticket h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 16px 0 4px; font-family: var(--f-body); }
   .ticket ul { list-style: none; margin: 0; padding: 0; }
   .ticket li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; box-shadow: inset 0 -1px 0 var(--hair); background: transparent; text-align: left; font-size: 15px; }
-  .ticket li span { display: grid; } .ticket li small { font-size: 11.5px; color: var(--muted); }
+  .ticket li span { display: grid; } .ticket li small { font-size: 12px; color: var(--muted); }
   .ticket li b { font: 600 15.5px var(--f-display); white-space: nowrap; } .ticket li i { font-style: normal; font-size: 12px; color: var(--muted); }
   .ticket li small.sb { color: var(--accent); font-weight: 600; }
   .ticket li.got button { color: var(--muted); text-decoration: line-through; }
@@ -213,6 +213,6 @@
   .mx table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
   .mx th, .mx td { padding: 7px 6px; text-align: center; box-shadow: inset 0 -1px 0 var(--hair); }
   .mx th:first-child, .mx td:first-child { text-align: left; min-width: 160px; position: sticky; left: 0; background: var(--surface); }
-  .mx th { font-size: 11.5px; color: var(--muted); font-weight: 600; } .mx td.y { color: var(--accent); }
+  .mx th { font-size: 12px; color: var(--muted); font-weight: 600; } .mx td.y { color: var(--accent); }
   .sl b { font: 600 15px var(--f-display); } .sl small { font-size: 12.5px; color: var(--muted); }
 </style>

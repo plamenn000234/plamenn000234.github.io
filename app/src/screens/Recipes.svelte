@@ -78,7 +78,7 @@
     <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish or product")} autocomplete="off" aria-label={tx("Search recipes")} />{#if q}<button class="qx" aria-label={tx("Clear")} onclick={() => (q = "")}><Icon name="close" size={16} /></button>{/if}</label>
     <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button>
   </div>
-  {#if drop && (coll < 0 && course < 0 && !onlyFav || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.t} · {drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
+  {#if drop && (coll < 0 && course < 0 && !onlyFav || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
   {#if coll < 0 && course < 0 && !onlyFav}<div class="chips">
     {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{s.name}</a>{/each}
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />{tx("Favourites")} {favs.v.length || ""}</a>
@@ -162,7 +162,7 @@
   .have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .hc { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 8px 10px 8px 14px; border-radius: 999px; background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 500; }
   .av .hc { background: var(--accent-soft); color: var(--accent); }
-  .qx { flex: none; width: 36px; height: 36px; margin-right: -10px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .qx { flex: none; width: 44px; height: 44px; margin-right: -14px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
   .sq.sm { height: 42px; box-shadow: none; background: var(--sunk); }
   .clr { border: 0; background: none; color: var(--muted); font-size: 13.5px; padding: 8px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--gap)) 4px; padding: 2px var(--gap) 4px; }

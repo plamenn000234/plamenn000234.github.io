@@ -85,20 +85,6 @@
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
   </section>{/if}
-  {#if keepShow}<section class="card pad ask" aria-label={tx("Keep a copy of your work")}>
-    <p><b>{tx("Keep a copy of your work")}</b><small>{tx("Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.")}</small></p>
-    <div class="aa"><button class="ok" onclick={keepFile}>{tx("Save a backup")}</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>{tx("Sign in")}</a><button onclick={() => { kept(); keepShow = false; }}>{tx("Later")}</button></div>
-  </section>{/if}
-  {#if !keepShow && statsAsk}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
-    <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
-    <div class="aa"><button class="ok" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
-  </section>{/if}
-  {#if instShow && way && !keepShow && !statsAsk}<section class="card pad ask inst" aria-label={tx("Put Toquebook on your home screen")}>
-    <p><b>{tx("Put Toquebook on your home screen")}</b>
-      {#if way === "ios"}<small>{tx("Opens full screen like an app and works offline. In Safari tap")} <span class="shr" aria-label={tx("Share")}><Icon name="share" size={14} /></span> {tx("Share, then “Add to Home Screen”.")}</small>
-      {:else}<small>{tx("Opens full screen like an app and works offline. No store, no account.")}</small>{/if}</p>
-    <div class="aa">{#if way === "prompt"}<button class="ok" onclick={doInstall}>{tx("Install")}</button>{/if}<button onclick={() => { installDone(); instShow = false; }}>{way === "ios" ? tx("Got it") : tx("Later")}</button></div>
-  </section>{/if}
   <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label={tx("Today's shift")}>
     <div class="ht"><p class="eyebrow">{o.lines.length ? "Today's shift · current order" : "Kitchen"}</p>
       <h2>{o.lines.length ? o.name || "Order" : "Start an order"}</h2>
@@ -119,6 +105,20 @@
     <div class="hb"><a class="go press" href="#kitchen">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
   </section>
+  {#if keepShow}<section class="card pad ask" aria-label={tx("Keep a copy of your work")}>
+    <p><b>{tx("Keep a copy of your work")}</b><small>{tx("Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.")}</small></p>
+    <div class="aa"><button class="ok" onclick={keepFile}>{tx("Save a backup")}</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>{tx("Sign in")}</a><button onclick={() => { kept(); keepShow = false; }}>{tx("Later")}</button></div>
+  </section>{/if}
+  {#if !keepShow && statsAsk}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
+    <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
+    <div class="aa"><button class="ok" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
+  </section>{/if}
+  {#if instShow && way && !keepShow && !statsAsk}<section class="card pad ask inst" aria-label={tx("Put Toquebook on your home screen")}>
+    <p><b>{tx("Put Toquebook on your home screen")}</b>
+      {#if way === "ios"}<small>{tx("Opens full screen like an app and works offline. In Safari tap")} <span class="shr" aria-label={tx("Share")}><Icon name="share" size={14} /></span> {tx("Share, then “Add to Home Screen”.")}</small>
+      {:else}<small>{tx("Opens full screen like an app and works offline. No store, no account.")}</small>{/if}</p>
+    <div class="aa">{#if way === "prompt"}<button class="ok" onclick={doInstall}>{tx("Install")}</button>{/if}<button onclick={() => { installDone(); instShow = false; }}>{way === "ios" ? tx("Got it") : tx("Later")}</button></div>
+  </section>{/if}
 
   <section class="sec">
     <div class="sec-h"><h2>{toolFavs.v.length ? "Your tools" : "Tools"}</h2><a href="#tools">{tx("All tools")}</a></div>
@@ -147,20 +147,20 @@
   .sealine { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; padding: 4px 6px 4px 4px; box-shadow: var(--sh-1); }
   .sealine a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 10px; color: var(--ink); border-radius: 16px; }
   .sealine { border-left: 4px solid #C2410C; }
-  .sealine .st { flex: 1; min-width: 0; display: grid; gap: 1px; } .sealine .st b { font-size: 15px; line-height: 1.25; } .sealine .st small { font-size: 12.5px; color: var(--muted); } .sealine .st .eyebrow { color: var(--accent); font-size: 11px; }
+  .sealine .st { flex: 1; min-width: 0; display: grid; gap: 1px; } .sealine .st b { font-size: 15px; line-height: 1.25; } .sealine .st small { font-size: 12.5px; color: var(--muted); } .sealine .st .eyebrow { color: var(--accent); font-size: 12px; }
   /* the season line is a plain row, not the white hero button (.go): in dark theme the white button made its text unreadable */
   .sealine a.go { justify-self: auto; padding: 8px 10px; border-radius: 16px; background: none; color: var(--ink); font-size: inherit; font-weight: inherit; }
   .sealine .hide { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-  .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1); }
+  .ask { margin-bottom: 14px;} .hero + .ask { margin-top: 14px; } .ask { display: grid; gap: 10px; box-shadow: var(--sh-1); }
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
   .shr { display: inline-grid; place-items: center; vertical-align: -2px; color: var(--accent); }
   .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }
-  .ask button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
-  .ask .btn2 { font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); display: inline-flex; align-items: center; text-decoration: none; }
+  .ask button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+  .ask .btn2 { font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); display: inline-flex; align-items: center; text-decoration: none; }
   .ask button.ok { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
   .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1); overflow: hidden; }
   .nl { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border: 0; background: none; text-align: left; color: var(--ink); font-size: 14px; }
-  .nl .pill { flex: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .nl .pill { flex: none; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
   .nl .nt { flex: 1; min-width: 0; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .nl .chev { color: var(--muted); display: grid; transition: transform .25s var(--ease); } .open .nl .chev { transform: rotate(90deg); }
   .nf { display: flex; justify-content: flex-end; padding: 0 16px 14px; }
@@ -182,7 +182,7 @@
   .hs { color: var(--hero-muted); font-size: 14px; margin-top: 6px; max-width: 34ch; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-width: 520px; }
   .kpi { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; color: var(--hero-ink); background: color-mix(in srgb, var(--hero-ink) 8%, transparent); border: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .kpi b { font: 700 24px/1.1 var(--f-num); letter-spacing: -.04em; } .kpi small { font-size: 11.5px; color: var(--hero-muted); line-height: 1.3; }
+  .kpi b { font: 700 24px/1.1 var(--f-num); letter-spacing: -.04em; } .kpi small { font-size: 12px; color: var(--hero-muted); line-height: 1.3; }
   .kpi.hot b { color: var(--accent); }
   .hb { display: flex; gap: 8px; flex-wrap: wrap; }
   .shift { position: relative; display: grid; gap: 6px; max-width: 520px; min-width: 0; }

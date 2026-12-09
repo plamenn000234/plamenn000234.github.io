@@ -119,6 +119,6 @@
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .add { display: flex; gap: 8px; align-items: end; } .add .tf { flex: 1; }
   .secs { max-width: 760px; margin-bottom: 4px; }
-  .new { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+  .new { font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
   .rd { color: var(--ink-2) !important; }
 </style>

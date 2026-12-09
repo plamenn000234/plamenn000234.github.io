@@ -171,7 +171,7 @@ export async function prepPdf() {
   y += 4;
   const need = semiNeeds(P);
   if (need.size) {
-    page(14); doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.text("Semi-finished to make first", M, y); y += 6; doc.setFontSize(9.5);
+    page(14); doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.text("Sub-recipes to make first", M, y); y += 6; doc.setFontSize(9.5);
     need.forEach((g, id) => { const s = byId.get(id); if (!s) return; page(5); doc.setFont("helvetica", "normal"); doc.rect(M + 2, y - 3, 3, 3); doc.text(pdfSafe(s.t), M + 8, y, { maxWidth: 130 }); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(fmtG(g)), W - M - 2, y, { align: "right" }); y += 5; });
     y += 5;
   }

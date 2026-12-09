@@ -129,7 +129,7 @@
   .gm > span:last-child { display: grid; gap: 2px; } .gm b { font: 600 15px var(--f-display); } .gm small { font-size: 12.5px; color: var(--muted); }
   .bdg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 10px; color: var(--ink); }
   .bdg > span:nth-child(2) { flex: 1; display: grid; } .bdg b { font-weight: 600; } .bdg small { font-size: 12.5px; color: var(--muted); }
-  .bl { display: flex; } .bm { width: 34px; height: 34px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--f-display); font-style: normal; color: #FF8A4C; background: #1C2026; border: 2px solid #E0A84A; }
+  .bl { display: flex; } .bm { width: 34px; height: 34px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--f-display); font-style: normal; color: #FF8A4C; background: #1C2026; border: 2px solid #E0A84A; }
   .bm.off { color: var(--muted); background: var(--sunk); border-color: var(--line); }
   .bar { height: 6px; background: rgba(255, 255, 255, .14); border-radius: 999px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
@@ -171,9 +171,9 @@
   .mh { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); box-shadow: var(--sh-1); border-radius: var(--r-m); color: var(--ink); }
   .n { font: 700 20px var(--f-display); color: var(--muted); width: 26px; flex: none; }
   .cv { position: relative; width: 56px; height: 56px; flex: none; border-radius: 14px; background: var(--hero) center / cover; box-shadow: inset 0 0 0 1px var(--hair); }
-  .cv i { position: absolute; left: 4px; bottom: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px; background: rgba(20, 23, 27, .82); color: #fff; font: 700 11px/20px var(--f-display); font-style: normal; text-align: center; }
+  .cv i { position: absolute; left: 4px; bottom: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px; background: rgba(20, 23, 27, .82); color: #fff; font: 700 12px/20px var(--f-display); font-style: normal; text-align: center; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-weight: 600; font-size: 15.5px; } .t small { font-size: 12.5px; color: var(--muted); }
-  .t em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .t em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .pb { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin-top: 6px; } .pb i { display: block; height: 100%; background: var(--ok); }
   .mh :global(svg) { color: var(--muted); flex: none; }
 </style>
