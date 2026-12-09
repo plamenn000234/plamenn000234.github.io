@@ -12,6 +12,15 @@ export function splitName(n: string): [string, string] {
   const i = n.indexOf(" · ");
   return i < 0 ? [n, ""] : [n.slice(0, i), n.slice(i + 3)];
 }
+/** Eggs are counted in pieces in a kitchen: "(≈ 8 pcs)" beside the grams. Whole egg 50 g, yolk 18 g, white 32 g without
+ *  shell (the same weights the order list uses). Pasteurised / liquid / dried egg is bought by weight: no count. */
+export function eggPcs(name: string, g: number) {
+  const n = name.toLowerCase();
+  if (!isFinite(g) || g <= 0 || /pasteuri|liquid|carton|powder|dried|quail|duck|noodle|pasta|tagliatelle|pappardelle|wash|glaze/.test(n)) return "";
+  const per = /^egg yolks?\b/.test(n) ? 18 : /^egg whites?\b/.test(n) ? 32 : /^(whole )?eggs?\b(?! (yolk|white))/.test(n) ? 50 : 0;
+  if (!per) return "";
+  const k = g / per; return k < 0.75 ? "" : ` (≈ ${k < 10 ? Math.round(k * 2) / 2 : Math.round(k)} pcs)`;
+}
 /** "1 portion", "10 portions". */
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
 /** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */

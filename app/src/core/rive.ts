@@ -9,9 +9,13 @@ import UI_URL from "../assets/ui.riv?url";
 export const RIV = RIV_URL;
 export type RivFile = "fuego" | "ui";
 let p: Promise<typeof import("@rive-app/webgl2")> | null = null;
-// Started after the page has loaded and the phone is idle, so the first screen never waits for an animation.
+// Started 2.5 s after the page has loaded, when the phone is idle: the first screen draws and answers taps with its plain
+// pictures first, then the animations fade in over them (09.12: starting Rive at once kept a mid phone busy 3.6 s at start).
+// Later screens start their animations at once: the runtime is already there.
+const START = 2500;
 const idle = () => new Promise<void>((ok) => {
-  const go = () => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(() => ok(), { timeout: 1500 }) : setTimeout(ok, 300));
+  const ric = (f: () => void) => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 300));
+  const go = () => setTimeout(() => ric(ok), Math.max(0, START - performance.now()));
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 });
 // Each .riv is fetched once per app session and shared by every animation on screen.
