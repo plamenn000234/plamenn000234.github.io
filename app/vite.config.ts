@@ -104,9 +104,14 @@ function buildId() {
 export default defineConfig({
   base: "/v3/",
   define: { __BUILD__: JSON.stringify(buildId()), __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version) },
-  plugins: [svelte(), offline()],
+  plugins: [svelte(), offline(), {
+    name: "sentry-release", apply: "build",
+    generateBundle() { if (process.env.SOURCEMAP) this.emitFile({ type: "asset", fileName: "sentry-release.json", source: JSON.stringify({ release: "toquebook-app@" + JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version, dist: buildId() }) }); },
+  }],
   build: {
     outDir: "../v3", emptyOutDir: true, target: "es2020", assetsInlineLimit: 0,
+    // SOURCEMAP=1 (Deploy workflow only): hidden maps for Sentry, built to a temporary folder; the files are byte-for-byte those in v3/
+    sourcemap: process.env.SOURCEMAP ? "hidden" : false,
     // Sentry and PostHog in their own files (obs-*): loaded after start only when the cook allows them, never precached
     rollupOptions: { output: { chunkFileNames: (c) => (c.name === "sentry" ? "assets/obs-sentry-[hash].js" : c.name.startsWith("module.slim") ? "assets/obs-posthog-[hash].js" : "assets/[name]-[hash].js") } },
   },
