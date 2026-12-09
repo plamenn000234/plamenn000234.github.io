@@ -438,14 +438,38 @@ i.addEventListener('input',function(){if(i.value!=='')set(+i.value,1)});i.addEve
 document.querySelectorAll('.pm').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.k)})});pre.forEach(function(b){b.addEventListener('click',function(){set(+b.dataset.p)})});
 var q=+(new URLSearchParams(location.search).get('p')||0);if(q)set(q,0,1);else set(n,0,1)})();
 (function(){var i=document.getElementById('cf');if(!i)return;var ph=matchMedia('(max-width:600px)').matches,M=8;if(ph)document.querySelectorAll('.grp').forEach(function(g){var ls=g.querySelectorAll('li');if(ls.length<=M+2)return;for(var j=M;j<ls.length;j++)ls[j].classList.add('lx');var b=document.createElement('button');b.type='button';b.className='lmore';b.textContent=(document.documentElement.lang=='es'?'Ver las ':'Show all ')+ls.length;b.onclick=function(){g.querySelectorAll('li.lx').forEach(function(l){l.classList.remove('lx')});b.remove()};g.appendChild(b)});var t=document.createElement('button');t.type='button';t.className='totop';t.setAttribute('aria-label','Back to top');t.textContent='\u2191';t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(t);addEventListener('scroll',function(){t.classList.toggle('on',scrollY>1200)},{passive:true});i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('.grp').forEach(function(g){var k=0;g.classList.toggle('q',!!q);g.querySelectorAll('li').forEach(function(l){var s=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!s;if(s)k++});g.hidden=!k})})})();
-(function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),idx=null,xs=[],busy=0;
-function fold(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
-function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+'/';x[3]=j.c[x[3]];return[x,fold(x[0]+' '+x[1]+' '+x[3]+' '+x[5])]});xs=(j.x||[]).map(function(x){return[x,fold(x[0]+' '+x[1])]});busy=0;go()}).catch(function(){busy=0})}
+(function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),dd=!!out.closest('.hq'),idx=null,xs=[],busy=0,raf=0,lastQ=null;
+// dd = home page: the results open as a dropdown right under the field (09.12: they used to appear below the whole hero) and the page itself stays
+function fold(t){t=t.toLowerCase();return /[^\\x00-\\x7f]/.test(t)?t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,''):t}
+function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+'/';x[3]=j.c[x[3]];return[x,fold(x[0]+' '+x[1]+' '+x[3]+' '+x[5]),fold(x[0])]});xs=(j.x||[]).map(function(x){return[x,fold(x[0]+' '+x[1])]});busy=0;lastQ=null;go()}).catch(function(){busy=0})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function go(){var q=fold(i.value.trim());if(q.length<2){out.hidden=true;grid.hidden=false;return}if(!idx){load();return}var w=q.split(/\\s+/),hit=[];for(var n=0;n<idx.length&&hit.length<300;n++){var h=idx[n][1],ok=true;for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0){ok=false;break}if(ok)hit.push(idx[n][0])}function sc(x){var t=fold(x[0]);return t.indexOf(q)==0?0:t.indexOf(q)>=0?1:t.indexOf(w[0])>=0?2:3}hit=hit.map(function(x,k){return[sc(x),k,x]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).slice(0,60).map(function(z){return z[2]});
-var ex=xs.filter(function(x){for(var m=0;m<w.length;m++)if(x[1].indexOf(w[m])<0)return false;return true}).slice(0,4).map(function(x){return x[0]});
-out.innerHTML=ex.length+hit.length?ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join(''):'<li class="none">'+esc(i.dataset.none)+'</li>';out.hidden=false;grid.hidden=true}
-i.addEventListener('focus',load);i.addEventListener('input',go)})();"""
+var qt=0;function quiet(v){if(dd&&qt!=v&&(!v||innerWidth<700)){qt=v;document.dispatchEvent(new CustomEvent('tq:quiet',{detail:v}))}}  // phone: Fuego under the dropdown stops drawing
+function vh(){return window.visualViewport?visualViewport.height:innerHeight}
+function fit(){if(!dd)return;var r=i.getBoundingClientRect(),d=vh()-r.bottom<380&&r.top>100?r.top-84:0;if(d)scrollBy({top:d,behavior:'smooth'});out.style.maxHeight=Math.max(200,Math.min(560,vh()-(r.bottom-d)-16))+'px'}  // room for the list: the field moves up when it sits low
+function hide(){out.hidden=true;i.setAttribute('aria-expanded','false');if(grid)grid.hidden=false;quiet(false)}
+function show(){if(out.hidden)fit();out.hidden=false;i.setAttribute('aria-expanded','true');if(!dd&&grid)grid.hidden=true;quiet(true)}
+function go(){raf=0;var q=fold(i.value.trim());if(q.length<2){lastQ=null;hide();return}if(!idx){load();if(dd){out.innerHTML='<li class="none">…</li>';show()}return}if(q==lastQ){show();return}lastQ=q;var w=q.split(/\\s+/),lim=dd?20:60,hit=[];for(var n=0;n<idx.length&&hit.length<300;n++){var h=idx[n][1],ok=true;for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0){ok=false;break}if(ok)hit.push(idx[n])}function sc(x){var t=x[2];return t.indexOf(q)==0?0:t.indexOf(q)>=0?1:t.indexOf(w[0])>=0?2:3}var tot=hit.length;hit=hit.map(function(x,k){return[sc(x),k,x[0]]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).slice(0,lim).map(function(z){return z[2]});
+var ex=xs.filter(function(x){for(var m=0;m<w.length;m++)if(x[1].indexOf(w[m])<0)return false;return true}).slice(0,dd?3:4).map(function(x){return x[0]});
+var all=dd&&tot>lim&&i.dataset.all?'<li class="hall"><a href="'+i.dataset.all+encodeURIComponent(i.value.trim())+'">'+esc(i.dataset.allt)+'</a></li>':'';
+out.innerHTML=ex.length+hit.length?ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
+function later(){if(!raf)raf=requestAnimationFrame(go)}  // fast typing: one search per frame, not one per key
+i.addEventListener('focus',function(){load();if(dd&&i.value.trim().length>1)go();});i.addEventListener('input',later);
+if(dd){i.setAttribute('aria-controls','rr');i.setAttribute('aria-expanded','false');i.addEventListener('keydown',function(e){if(e.key=='Escape'){hide()}});document.addEventListener('pointerdown',function(e){if(!out.hidden&&!e.target.closest('.hq'))hide()})}})();"""
+
+
+# home search (09.12): results drop down right under the field, over the page, instead of below the whole hero
+HQ_CSS = """
+.hq{position:relative}
+.hq #rr{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;display:block;max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.hq #rr[hidden]{display:none}
+.hq ul#rr{gap:0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.hq ul#rr a{border:0;border-radius:0;border-top:1px solid var(--line);padding:10px 14px}
+.hq ul#rr li:first-child a{border-top:0}
+.hq ul#rr a:hover,.hq ul#rr a:focus-visible{background:var(--accs);text-decoration:none}
+.hero:has(#rr:not([hidden])){overflow:visible;z-index:5}
+.hq #rr li.hall a{font-weight:600;color:var(--acc)}
+@media (prefers-color-scheme:dark){.hq #rr{box-shadow:0 14px 40px rgba(0,0,0,.55)}}
+"""
 
 
 L = {  # interface words of the site in its three languages; tech cards themselves are in English
@@ -771,7 +795,7 @@ def main():
     open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
     open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
-    open(os.path.join(OUT, "s.css"), "w").write(P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS))
+    open(os.path.join(OUT, "s.css"), "w").write(P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS))
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS + G.OBS_JS + G.GOAL_JS); V["h"] = h((HEADER_JS + G.OBS_JS + G.GOAL_JS).encode())
     open(os.path.join(OUT, "sw.js"), "w").write(G.SW_JS)
@@ -1118,11 +1142,12 @@ def main():
         doors = "".join(f'<a class="card" href="{door_url(u)}"><img class="ico" src="/img/{ic}.webp" alt="" width="56" height="56" loading="lazy"><span><b>{h}</b><small>{x}</small></span></a>' for h, x, u, ic in H["doors"])
         qb = q_box("es" if lang == "es" else "en")
         if lang == "de": qb = re.sub(r'placeholder="[^"]*" aria-label="[^"]*"', f'placeholder="{nrl} Rezepturen durchsuchen (Englisch)" aria-label="Rezepturen durchsuchen"', qb)
-        qi, qr = qb[:qb.index('<ul id="rr"')], qb[qb.index('<ul id="rr"'):]
+        qi, qr = qb[:qb.index('<ul id="rr"')], qb[qb.index('<ul id="rr"'):].replace('class="list grid"', 'class="list"')
+        if lang != "es": qi = qi.replace(' autocomplete="off"', ' autocomplete="off" data-all="/search/?q=" data-allt="' + ("Alle Treffer mit Filtern →" if lang == "de" else "All results, with filters →") + '"')
         page(px + "/", H["title"], H["desc"].format(n=nrl),
-             f"""<section class="hero"><div><h1><span class="kick">{H["kick"].format(n=nrl)}</span>{T["slogan"]}</h1><p class="lead">{H["lead"]}</p><div class="hq">{qi}</div>
+             f"""<section class="hero"><div><h1><span class="kick">{H["kick"].format(n=nrl)}</span>{T["slogan"]}</h1><p class="lead">{H["lead"]}</p><div class="hq">{qi}{qr}</div>
 <div class="proof"><span><b>{nrl}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>14</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T, lang)}</section>
-{qr}<div id="rg"><div class="doors">{doors}</div>
+<div id="rg"><div class="doors">{doors}</div>
 {countdown(lang)}
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid cgrid">{"".join(featured(cards)).replace(" tech cards</small>", " " + T["cw"] + "</small>")}</div><p><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{T["all"].format(n=len(cards))} →</a></p>
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="28" height="28" loading="lazy">{e(n)}</a>' for k, (u, n) in zip(X.C_ORDER, X.calc_links(lang)))}</div><p><a href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></p>

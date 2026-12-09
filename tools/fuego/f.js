@@ -52,7 +52,7 @@
   if (document.readyState === "complete") go(); else addEventListener("load", go);
 
   function mount(R, el, buf) {
-    var cv = document.createElement("canvas"), r, inp = {}, base = +(el.dataset.mood || 0), mood = base, back = 0, visible = true;
+    var cv = document.createElement("canvas"), r, inp = {}, base = +(el.dataset.mood || 0), mood = base, back = 0, visible = true, quiet = false;
     // size set here too: without it a canvas the page CSS does not reach would grow with every resize
     cv.style.cssText = "position:absolute;display:block;width:138%;height:186.5%;left:-20.1%;top:-66.6%";
     el.appendChild(cv);
@@ -80,7 +80,7 @@
       // the eyes follow the mouse or finger, then look around on their own again
       var raf = 0, rest = 0, px = 0, py = 0;
       function look() {
-        raf = 0; if (!visible) return;
+        raf = 0; if (!visible || quiet) return;
         var b = cv.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.45;
         var k = function (v) { return Math.max(-100, Math.min(100, v)); };
         set("lookX", k((px - cx) / Math.max(160, b.width * 2) * 100));
@@ -116,7 +116,9 @@
       });
 
       // no drawing while he is off screen
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) r.play(); else r.pause(); }).observe(cv);
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !quiet) r.play(); else r.pause(); }).observe(cv);
+      // the home search dropdown covers him on a phone: no drawing while it is open, so typing stays smooth
+      document.addEventListener("tq:quiet", function (ev) { quiet = !!ev.detail; if (quiet) r.pause(); else if (visible) r.play(); });
     }
   }
 })();
