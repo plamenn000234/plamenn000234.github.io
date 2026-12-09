@@ -112,6 +112,8 @@ def card_dates():
     except Exception: CARD_DATE.clear()
 
 
+IMGV = {}  # /img/dish/x.webp -> content hash
+IMG_RE = re.compile(r'(/img/(?:dish|tool)/[\w-]+\.webp)(["\s)])')
 V = {}  # content hashes of s.css, s.js and fuego/f.js: ?v= in the links, so a phone never mixes a new page with an old cached file
 
 
@@ -564,7 +566,9 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js): decided before the first paint, so the printed ticket never flashes
         head = head.replace('<link rel="stylesheet"', RV_HEAD.replace("CLS", "rv rv-tk rv-print" if 'class="tkt"' in body else "rv") + '<link rel="stylesheet"', 1)
-    with open(fn, "w", encoding="utf-8") as f: f.write(head + body + foot)
+    # engraved icons carry their content hash: a phone that cached an older picture (max-age 1 day) gets the new one at once
+    html_ = IMG_RE.sub(lambda m: m.group(1) + "?v=" + IMGV[m.group(1)] + m.group(2) if m.group(1) in IMGV else m.group(0), head + body + foot)
+    with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
 def get_app_buttons(id_=None, lang="en", coll=None):
@@ -692,7 +696,9 @@ def main():
     # static assets
     for sub_ in ("dish", "tool"):
         os.makedirs(os.path.join(OUT, "img", sub_))
-        for f in os.listdir(os.path.join(ROOT, ENG, sub_)): shutil.copy(os.path.join(ROOT, ENG, sub_, f), os.path.join(OUT, "img", sub_, f))
+        for f in os.listdir(os.path.join(ROOT, ENG, sub_)):
+            shutil.copy(os.path.join(ROOT, ENG, sub_, f), os.path.join(OUT, "img", sub_, f))
+            IMGV[f"/img/{sub_}/{f}"] = hashlib.md5(open(os.path.join(ROOT, ENG, sub_, f), "rb").read()).hexdigest()[:8]
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/toquebook-tech-card-sample.pdf"), os.path.join(OUT, "img/toquebook-tech-card-sample.pdf"))
     shutil.copy(os.path.join(ROOT, "tools/fuego/banquet-hall.webp"), os.path.join(OUT, "img/banquet-hall.webp"))  # the hall before Rive draws it
