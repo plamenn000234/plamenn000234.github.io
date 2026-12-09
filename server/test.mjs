@@ -3,8 +3,8 @@ import worker, { tick, digest, watch, daily, backup, backupData, DAILY_UNTIL } f
 import { gunzipSync } from "node:zlib";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
-async function api(method, path, body, token) {
-  const r = await worker.fetch(new Request("http://x" + path, { method, headers: { "Content-Type": "application/json", Origin: "https://plamenn000234.github.io", ...(token ? { Authorization: "Bearer " + token } : {}) }, body: body ? JSON.stringify(body) : undefined }), E);
+async function api(method, path, body, token, extra = {}) {
+  const r = await worker.fetch(new Request("http://x" + path, { method, headers: { "Content-Type": "application/json", Origin: "https://plamenn000234.github.io", ...(token ? { Authorization: "Bearer " + token } : {}), ...extra }, body: body ? JSON.stringify(body) : undefined }), E);
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; } return { s: r.status, j, h: r.headers };
 }
 async function test(name, fn) { try { await fn(); out.push("ok   " + name); } catch (e) { failed++; out.push("FAIL " + name + "\n     " + e.message); } }
@@ -68,23 +68,9 @@ await test("certificates: issue, public check page", async () => {
   eq((await api("POST", "/certs", { title: "Food safety basics", score: 95, name: "Ivan Petrov" }, cook.token)).j.id, c.j.id, "same cert updated");
 });
 let cid;
-await test("community: share, list and search without account, report hides after 3, admin restores", async () => {
-  eq((await api("POST", "/community", { data: { name: "x", ing: [] } }, chef.token)).s, 400, "empty");
-  const p = await api("POST", "/community", { data: { name: "Grandma's banitsa", N: 8, ing: [["Filo pastry", 500], ["Sirene cheese", 400]], steps: ["Layer", "Bake"] } }, chef.token); cid = p.j.id;
-  eq((await api("GET", "/community")).j.list.map((x) => x.name), ["Grandma's banitsa"], "list");
-  eq((await api("GET", "/community?q=sirene")).j.list.length, 1, "search by ingredient");
-  eq((await api("GET", "/community?q=pizza")).j.list.length, 0, "no match");
-  eq((await api("GET", "/community/" + cid)).j.recipe.author, "Plamen", "open");
-  for (const t of [cook.token, other.token, other.token]) await api("POST", `/community/${cid}/report`, null, t);
-  eq((await api("GET", "/community")).j.list.length, 1, "2 distinct reports keep it");
-  const x = await login("4", "y@example.com", "Y"); await api("POST", `/community/${cid}/report`, null, x.token);
-  eq((await api("GET", "/community")).j.list.length, 0, "hidden after 3");
-  const admin = await login("9", "admin@example.com", "Admin");
-  eq((await api("GET", "/admin/community", null, admin.token)).j.list[0].status, "hidden", "admin sees");
-  eq((await api("GET", "/admin/community", null, chef.token)).s, 403, "not admin");
-  await api("PATCH", "/admin/community/" + cid, { status: "public" }, admin.token);
-  eq((await api("GET", "/community")).j.list.length, 1, "restored");
-  eq((await api("DELETE", "/community/" + cid, null, other.token)).s, 403, "not yours");
+await test("removed features: community, leaderboards and scores answer 404", async () => {
+  for (const [m, u] of [["GET", "/community"], ["POST", "/community"], ["GET", "/leaders?week=2026-W49"], ["POST", "/scores"], ["GET", "/admin/community"]])
+    eq((await api(m, u, m === "POST" ? { week: "2026-W49" } : null, chef.token)).s, 404, m + " " + u);
 });
 await test("error reports: anonymous, cleaned, admin only", async () => {
   await api("POST", "/err", { v: "3.0.0", e: [{ m: "x is undefined for maria@example.com", s: "index.js?v=2:10:5", r: "#r-abc?p=4" }, { m: "" }, "bad"] });
@@ -104,23 +90,16 @@ await test("anonymous stats: counts only, admin report", async () => {
   ok(w.some((x) => x.ev === "wau:work" && x.n === 1) && w.some((x) => x.ev === "f:install") && !w.some((x) => x.ev === "f:first_card"), JSON.stringify(w));
   eq((await api("GET", "/stats", null, chef.token)).s, 403, "not admin");
 });
-await test("leaderboards: kitchen sees members, public board only with a nickname", async () => {
-  const a = await login("20", "a@example.com", "Anna"), b = await login("21", "b@example.com", "Boris"), c = await login("22", "c@example.com", "Chen");
-  const k = (await api("POST", "/kitchens", { name: "Board kitchen" }, a.token)).j.kitchen; await api("POST", "/kitchens/join", { code: k.code }, b.token);
-  eq((await api("POST", "/scores", { week: "bad" }, a.token)).s, 400, "week");
-  await api("POST", "/scores", { week: "2026-W49", xp: 900, rank: 1, ws: 7, wn: 10, blitz: 12 }, a.token);
-  await api("POST", "/scores", { week: "2026-W49", xp: 300, rank: 0, ws: 9, wn: 10, blitz: 5 }, b.token);
-  await api("POST", "/scores", { week: "2026-W49", xp: 950, rank: 1, ws: 4, wn: 10, blitz: 3 }, a.token);
-  await api("POST", "/scores", { week: "2026-W49", xp: 5000, rank: 3, ws: 99, wn: 10 }, c.token);
-  const ks = (await api("GET", `/kitchens/${k.id}/scores?week=2026-W49`, null, b.token)).j.list;
-  eq(ks.map((x) => [x.name, x.ws, x.xp]), [["Boris", 9, 300], ["Anna", 7, 950]], "kitchen: best week score kept, latest xp");
-  eq((await api("GET", `/kitchens/${k.id}/scores?week=2026-W49`, null, c.token)).s, 404, "outsider");
-  eq((await api("GET", "/leaders?week=2026-W49")).j.week.length, 0, "nobody public yet");
+await test("anonymous counts: a flood from one address is dropped quietly", async () => {
+  const admin = await login("9", "admin@example.com", "Admin"), before = (await api("GET", "/stats", null, admin.token)).j.events.find((x) => x.ev === "flood")?.n || 0;
+  for (let i = 0; i < 70; i++) eq((await api("POST", "/ev", { v: "3.0.0", ev: ["flood"] }, null, { "CF-Connecting-IP": "203.0.113.7" })).j.ok, true, "always ok");
+  const n = (await api("GET", "/stats", null, admin.token)).j.events.find((x) => x.ev === "flood").n - before;
+  ok(n <= 60, "counted " + n);
+});
+await test("profile: nickname rules", async () => {
+  const a = await login("20", "a@example.com", "Anna");
   eq((await api("PATCH", "/me/profile", { nick: "x", pub: true }, a.token)).j.error, "nick", "short nick");
-  await api("PATCH", "/me/profile", { nick: "Anna <b>K", pub: true }, a.token); await api("PATCH", "/me/profile", { nick: "Chen", pub: true }, c.token);
-  const L = (await api("GET", "/leaders?week=2026-W49", null, a.token)).j;
-  eq(L.week.map((x) => [x.nick, x.ws]), [["Chen", 10], ["Anna bK", 7]], "public week, score capped at 10");
-  eq(L.me, { ws: 7, wn: 10, place: 2 }, "my place"); eq(L.xp[0].nick, "Chen", "xp board");
+  await api("PATCH", "/me/profile", { nick: "Anna <b>K", pub: true }, a.token);
   eq((await api("GET", "/me", null, a.token)).j.profile, { nick: "Anna bK", pub: true }, "profile in /me");
 });
 await test("shared tech card link: anyone opens it, HTML page, owner deletes", async () => {
@@ -230,7 +209,6 @@ await test("uptime watch: mail after two failed rounds, once, and again when bac
 await test("delete account removes data and owned kitchens; sign out", async () => {
   eq((await api("DELETE", "/me", null, chef.token)).j.ok, true, "delete");
   eq((await api("GET", "/me", null, chef.token)).s, 401, "session gone");
-  eq((await api("GET", "/community")).j.list.length, 0, "posts gone");
   eq((await api("POST", "/kitchens/join", { code }, other.token)).j.error, "bad_code", "kitchen gone");
   await api("POST", "/auth/logout", null, other.token); eq((await api("GET", "/me", null, other.token)).s, 401, "logged out");
 });
