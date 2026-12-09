@@ -1,0 +1,58 @@
+name: Upload to Google Play
+
+# Manual only: Actions -> "Upload to Google Play" -> Run workflow.
+# Uploads a signed bundle from release/ to a TESTING track (internal or alpha).
+# Production is never touched here; it stays a manual step in Play Console.
+# Needs the repo secret PLAY_SERVICE_ACCOUNT_JSON (a service account invited in
+# Play Console with release rights for testing tracks only).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "versionCode to upload (release/chefsheet-vN.aab). Empty = the one in android/app/build.gradle"
+        required: false
+        default: ""
+      track:
+        description: "Testing track"
+        type: choice
+        options: [alpha, internal]
+        default: alpha
+      status:
+        description: "draft = saved in Play, you press Send for review; completed = rolled out to the track"
+        type: choice
+        options: [draft, completed]
+        default: draft
+      notes:
+        description: "Release notes (en-US), optional"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Google API client
+        run: pip install --quiet "google-api-python-client==2.*" "google-auth==2.*"
+
+      - name: Upload bundle
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          VERSION_CODE: ${{ inputs.version_code }}
+          TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.status }}
+          NOTES: ${{ inputs.notes }}
+        run: python3 tools/play_upload.py
