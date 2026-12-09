@@ -408,7 +408,7 @@ async function route(req, env, url, ctx) {
     const b = await body(), v = str(b.v, 20) || "?", evs = Array.isArray(b.ev) ? b.ev.slice(0, 40) : [];
     const good = [];
     for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) { good.push(ev); await run(env, "INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1", day(), ev, v); } }
-    if (v !== "site") forwardEvents(env, ctx, v, good); // the site sends its own goals to PostHog from the page
+    if (v !== "site" && !b.ph) forwardEvents(env, ctx, v, good); // the site, and apps with PostHog on board (ph: 1), send to PostHog themselves
     return { ok: true };
   }
   /* chef services enquiry from toquebook.app/services/: one email to the owner, reply goes to the sender; 40 a day in all */
@@ -438,7 +438,7 @@ async function route(req, env, url, ctx) {
     for (const e of es) {
       if (!e || typeof e !== "object") continue;
       const msg = clean(e.m, 200), src = clean(e.s, 120), route = clean(e.r, 40).replace(/[^#a-z0-9-]/gi, "");
-      if (msg) { await run(env, "INSERT INTO errs(day, v, msg, src, route, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(day, v, msg, src, route) DO UPDATE SET n = n + 1", day(), v, msg, src, route); forwardAppError(env, ctx, v, msg, src, route); }
+      if (msg) { await run(env, "INSERT INTO errs(day, v, msg, src, route, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(day, v, msg, src, route) DO UPDATE SET n = n + 1", day(), v, msg, src, route); if (!b.s) forwardAppError(env, ctx, v, msg, src, route); } // s: 1 = the app has the Sentry SDK, which already sent it
     }
     return { ok: true };
   }
