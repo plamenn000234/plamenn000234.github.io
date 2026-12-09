@@ -429,7 +429,9 @@ if(!("serviceWorker" in navigator)||!window.caches){say(b.dataset.bad);return}na
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],t=document.title;function toast(){var d=document.createElement("div");d.className="toast";d.textContent=b.dataset.share;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(toast)}})})})();
 (function(){document.querySelectorAll(".yt").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;var d=document.createElement("div");d.className="yt";d.style.cursor="default";d.appendChild(f);b.replaceWith(d)},{once:true})})})();
 (function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
-function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
+var a=document.querySelector('.tko'),ps=[].slice.call(document.querySelectorAll('.tkp button'));
+function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)});if(a){a.href=a.dataset.h+'?p='+r.value;a.querySelector('span').textContent=r.value}ps.forEach(function(b){b.classList.toggle('on',b.dataset.p==r.value)})}r.addEventListener('input',go);
+ps.forEach(function(b){b.addEventListener('click',function(){r.value=b.dataset.p;r.dispatchEvent(new Event('input',{bubbles:true}))})});go()})();
 (function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n,p=n,L=document.documentElement.lang||'en';function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 var pre=[].slice.call(document.querySelectorAll('.pre button'));
 function set(v,typed,init){v=Math.round(v);if(!(v>=1&&v<=5000)){i.classList.add('bad');return}if(!init&&window.tq1)tq1('site:scale');i.classList.remove('bad');p=v;if(!typed)i.value=v;var k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){var g=+c.dataset.g*k,e=+c.dataset.e||0,q=e?g/e:0;c.textContent=f(g)+(q>=.75?' (≈ '+(q<10?Math.round(q*2)/2:Math.round(q))+(document.documentElement.lang=='es'?' uds.)':' pcs)'):'')});document.querySelectorAll('.pc').forEach(function(c){c.textContent=Math.max(1,Math.round(+c.dataset.n*k))});pre.forEach(function(b){b.classList.toggle('on',+b.dataset.p==p)});try{history.replaceState(null,'',p==n?location.pathname:'?p='+p)}catch(e){}}
@@ -467,6 +469,19 @@ HQ_CSS = """
 .hq ul#rr li:first-child a{border-top:0}
 .hq ul#rr a:hover,.hq ul#rr a:focus-visible{background:var(--accs);text-decoration:none}
 .hero:has(#rr:not([hidden])){overflow:visible;z-index:5}
+/* home ticket on a phone (09.12): straight, 5 lines, slider across the whole width, quick guest buttons, a way into the real card */
+.tkp,.tko{display:none}
+@media(max-width:700px){.tkt{transform:none;padding:16px 16px 18px}.tkt h2{font-size:22px;margin:10px 0}
+.tkt label{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:2px;padding:10px 14px 6px}
+.tkt input[type=range]{grid-column:1/-1;grid-row:2;width:100%;height:36px;margin:0}
+.tkt output{grid-column:2;grid-row:1}
+.tkp{display:flex;gap:8px;margin:8px 0 2px}
+.tkp button{flex:1;min-height:40px;border:1px solid #DDD;border-radius:10px;background:#fff;color:#1A1A1A;font:700 15px var(--num);cursor:pointer;touch-action:manipulation}
+.tkp button.on{background:#14171B;border-color:#14171B;color:#FF7A33}
+.tkt tr.tm,.tkt .note{display:none}
+.tkt td{padding:6px 0}.tkt table{margin-top:4px}
+.tko{display:block;margin-top:12px;padding:11px 14px;border-radius:12px;background:#C2410C;color:#fff;font-weight:700;text-align:center}
+.tko:active{transform:scale(.98)}}
 .hq #rr li.hall a{font-weight:600;color:var(--acc)}
 @media (prefers-color-scheme:dark){.hq #rr{box-shadow:0 14px 40px rgba(0,0,0,.55)}}
 """
@@ -1118,12 +1133,14 @@ def main():
     def ticket(T, lang="en"):
         tx = DEMO_TX.get(lang, {})
         def nm(x): return tx.get(x) or (ING.get(x, x) if lang == "es" else x)
-        trs = "".join(f'<tr><td>{e(nm(x[0]))}</td><td data-d="{x[1]}">{loc_g(x[1] * 80 / dN, lang)}</td></tr>' for x in dlines)
+        trs = "".join(f'<tr{" class=tm" if k >= 5 else ""}><td>{e(nm(x[0]))}</td><td data-d="{x[1]}">{loc_g(x[1] * 80 / dN, lang)}</td></tr>' for k, x in enumerate(dlines))  # tm: hidden on a phone (5 lines are enough there)
+        op = {"en": ("Full card for ", " guests →"), "es": ("Ficha completa: ", " comensales →"), "de": ("Ganze Rezeptur: ", " Gäste →")}[lang]
         fo = folders[demo[2]][0].upper(); dn = demo[1].split(" · ")[0]
         href = es_url.get(demo[0], recipe_url[demo[0]]) if lang == "es" else recipe_url[demo[0]]
         return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(tx.get(fo, fo))}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
 <h2><a href="{href}">{e(tx.get(dn, dn))}</a></h2><label for="gx">{T["guests"]}<input id="gx" type="range" min="10" max="200" step="10" value="80" data-n="{dN}"><output id="go" for="gx">80</output></label>
-<table><tbody>{trs}</tbody></table><p class="note">{T["demo"]}</p></div>"""
+<div class="tkp" role="group" aria-label="{T["guests"]}">{"".join(f'<button type="button" data-p="{v}">{v}</button>' for v in (10, 50, 100, 200))}</div>
+<table><tbody>{trs}</tbody></table><p class="note">{T["demo"]}</p><a class="tko" href="{href}?p=80" data-h="{href}">{op[0]}<span>80</span>{op[1]}</a></div>"""
     # the home page opens with the strongest collections for a professional kitchen, not the first letters of the alphabet
     SAMPLE_ID = "d6c7599a"  # Bœuf Bourguignon: the sample card on the chef services page
     # banquet panel: grams per guest of three lines of the sample card (beef, red wine, mushrooms)
