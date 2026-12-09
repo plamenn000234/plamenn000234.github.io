@@ -60,7 +60,7 @@ export function reportWorkerError(env, ctx, e, tags = {}) {
 }
 /** an error report from the app (POST /err), already cleaned: text, file:line:col, version+build, screen */
 function forwardAppError(env, ctx, v, msg, src, route) {
-  const m = msg.match(/^([A-Z][A-Za-z]*(?:Error|Exception)):\s*(.*)$/), f = src.match(/^(.*?):(\d+)(?::(\d+))?$/);
+  const m = msg.match(/^((?:[A-Z][A-Za-z]*)?(?:Error|Exception)):\s*(.*)$/), f = src.match(/^(.*?):(\d+)(?::(\d+))?$/);
   const [release, build] = v.split("+");
   return sentrySend(env, ctx, "app", { level: "error", release: "toquebook-app@" + release, dist: build || undefined, tags: { screen: route || "-", build: build || "-" },
     exception: { values: [{ type: m ? m[1] : "Error", value: m ? m[2] : msg, ...(f ? { stacktrace: { frames: [{ filename: "app:///" + f[1].replace(/^\/+/, ""), lineno: +f[2], colno: +(f[3] || 0), in_app: true }] } } : {}) }] } });
