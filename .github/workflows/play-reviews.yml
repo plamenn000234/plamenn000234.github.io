@@ -1,0 +1,49 @@
+name: Google Play reviews
+
+# Manual only (Claude runs it during launch weeks): Actions -> "Google Play reviews" -> Run workflow.
+#   list  = print reviews of the last 7 days (Play API keeps only 7 days, only reviews with text)
+#   reply = post or replace the developer reply on one review (only after Plamen approved the text)
+# Author names are never printed: this repository is public, so its logs are too.
+# Needs PLAY_SERVICE_ACCOUNT_JSON with the Play Console permission "Reply to reviews".
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "list or reply"
+        type: choice
+        options: [list, reply]
+        default: list
+      review_id:
+        description: "reply only: review id from the list"
+        required: false
+        default: ""
+      text:
+        description: "reply only: reply text (max 350 characters)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-reviews
+  cancel-in-progress: false
+
+jobs:
+  reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Google API client
+        run: pip install --quiet "google-api-python-client==2.*" "google-auth==2.*"
+      - name: Reviews
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          ACTION: ${{ inputs.action }}
+          REVIEW_ID: ${{ inputs.review_id }}
+          TEXT: ${{ inputs.text }}
+        run: python3 tools/play_reviews.py

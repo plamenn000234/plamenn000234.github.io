@@ -13,3 +13,7 @@ Use: Actions -> "Upload to Google Play" -> Run workflow (version code empty = cu
 Draft = saved in Play; send it for review in Publishing overview. A new key may take up to ~24 h before Play accepts it.
 
 Revoke: delete the key in Google Cloud (Service account -> Keys) and remove the user in Play Console.
+
+## Reviews (added 09.12.2026)
+Workflow "Google Play reviews" (tools/play_reviews.py): `list` prints the last 7 days of reviews with text, `reply` posts one reply.
+It needs one more app permission for the same service account: Play Console -> Users and permissions -> play-upload@... -> Toquebook -> **Reply to reviews**. Claude replies only with Plamen's OK on each text. Author names are never printed (public logs).
