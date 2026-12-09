@@ -6,13 +6,23 @@
   var H = document.documentElement, w = window;
   var ok = H.classList.contains("rv");   // set by the inline script in <head> (WebGL2, motion, connection)
   var file = null;
+  // on a phone the page shows the still pictures first and loads the Rive runtime (~1 MB) only after the first scroll or tap
+  function gate(f) {
+    var ph = false; try { ph = matchMedia("(max-width:700px)").matches; } catch (e) {}
+    if (!ph || window.__rvgo) return f();
+    var ev = ["scroll", "pointerdown", "keydown", "touchstart"], done = 0;
+    function g() { if (done) return; done = 1; window.__rvgo = 1; ev.forEach(function (x) { removeEventListener(x, g); }); f(); }
+    ev.forEach(function (x) { addEventListener(x, g, { passive: true }); });
+  }
   function runtime(f) {   // one runtime for the page, shared with f.js (Fuego)
     var q = w.__rvq = w.__rvq || [];
     if (w.__rvok) return f(w.rive);
     q.push(f); if (q.length > 1) return;
-    var s = document.createElement("script"); s.src = "/fuego/rive.js"; s.async = true;
-    s.onload = function () { var R = w.rive; if (!R) return; R.RuntimeLoader.setWasmUrl("/fuego/rive.wasm"); w.__rvok = 1; q.splice(0).forEach(function (g) { g(R); }); };
-    document.head.appendChild(s);
+    gate(function () {
+      var s = document.createElement("script"); s.src = "/fuego/rive.js"; s.async = true;
+      s.onload = function () { var R = w.rive; if (!R) return; R.RuntimeLoader.setWasmUrl("/fuego/rive.wasm"); w.__rvok = 1; q.splice(0).forEach(function (g) { g(R); }); };
+      document.head.appendChild(s);
+    });
   }
   function riv(f) {   // the file is fetched once, every artboard gets its own copy of the bytes
     if (!file) file = new Promise(function (res, rej) { runtime(function (R) { fetch("/fuego/site.riv").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { res([R, b]); }).catch(rej); }); });
@@ -34,7 +44,7 @@
   // 1. Home page: the ticket prints out of a thermal printer, FIRE is stamped, Fuego lands on it; the grams follow the slider.
   (function () {
     var t = document.querySelector(".tkt");
-    if (!t || !ok) return;
+    if (!t || !ok || !H.classList.contains("rv-tk")) return;   // a phone keeps the HTML ticket
     var give = setTimeout(function () { H.classList.remove("rv-tk", "rv-print"); }, 6000);
     var r, vm, inp = t.querySelector("#gx");
     function grams(s) { return s.replace(/[  ]/g, " "); }   // the ticket font has no narrow no-break space

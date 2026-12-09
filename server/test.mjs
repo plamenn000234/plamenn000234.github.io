@@ -192,6 +192,18 @@ await test("daily launch mail: 06 UTC, not Monday, once a day, stops after DAILY
   const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString();
   ok(/Toquebook day 2026-12-07/.test(sent[0].raw) && /Opens: \d+/.test(body) && /New cooks: installed/.test(body) && /ERRORS/.test(body), body);
 });
+await test("services enquiry: one mail with Reply-To, bad email refused, bots ignored", async () => {
+  const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
+  const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
+  const post = async (b, env = M) => { const r = await worker.fetch(new Request("http://x/enquiry", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://toquebook.app" }, body: JSON.stringify(b) }), env); return { s: r.status, j: await r.json(), h: r.headers }; };
+  const r = await post({ name: "Ana", email: "ana@example.com", kind: "Tech cards for my menu", dishes: "40 dishes", msg: "Hotel in Varna", lang: "en" });
+  eq([r.s, r.j.ok], [200, true], "sent"); eq(r.h.get("access-control-allow-origin"), "https://toquebook.app", "cors"); eq(sent.length, 1, "one mail");
+  ok(/Reply-To: ana@example.com/.test(sent[0].raw), "reply-to");
+  const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString(); ok(/40 dishes/.test(body) && /Hotel in Varna/.test(body), body);
+  eq((await post({ email: "nope", msg: "x" })).j.error, "bad_email", "bad email");
+  eq((await post({ email: "a@b.co", msg: "x", web: "http://spam" })).j.ok, true, "bot"); eq(sent.length, 1, "bot not mailed");
+  eq((await post({ email: "a@b.co", msg: "x" }, { ...M, DIGEST: undefined })).s, 503, "no binding");
+});
 await test("weekly backup: Sunday 03 UTC, once, gzipped JSON attachment without sessions", async () => {
   const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
   const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
