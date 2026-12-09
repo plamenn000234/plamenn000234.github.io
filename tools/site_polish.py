@@ -109,3 +109,29 @@ _MLINK = re.compile(r'<a href="([^"]+)">([^<]{1,80}?→)</a>')
 def mark_arrow_links(html):
     """Bare text links that end in an arrow ("All 102 collections →") get a 44 px tall tap area."""
     return _MLINK.sub(lambda m: f'<a class="mlink" href="{m.group(1)}">{m.group(2)}</a>', html)
+
+
+# frontend-design review 09.12.2026: services as a menu card (9), one dark block per page: the hero (10),
+# the lower home page as one row of three columns under a rule instead of three stacked boxes (12)
+FD_CSS = """
+ol.menu{list-style:none;margin:22px 0 8px;padding:6px 22px;background:#FFFDF9;border:1px solid var(--line);border-radius:6px}
+ol.menu>li{padding:20px 0;border-bottom:1px dashed var(--line)}ol.menu>li:last-child{border-bottom:0}
+ol.menu .mh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ol.menu h2{margin:0;font-size:21px;letter-spacing:-.015em}
+ol.menu .ld{flex:1 1 40px;min-width:40px;border-bottom:2px dotted #B9C0C8;transform:translateY(-5px)}
+ol.menu .mp{font:700 17px var(--num);letter-spacing:-.03em;white-space:nowrap}
+ol.menu li.free .mp{color:var(--acc)}
+ol.menu .md{margin:8px 0 0;color:var(--ink2);max-width:62ch}ol.menu .note{margin:6px 0 0}
+ol.menu .btn{margin-top:14px}
+@media(max-width:560px){ol.menu{padding:4px 16px}ol.menu .ld{display:none}ol.menu .mp{flex-basis:100%}}
+@media (prefers-color-scheme:dark){ol.menu{background:var(--surface)}ol.menu .ld{border-color:#4A515A}}
+.hcd a{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.hcd a::before{background:radial-gradient(closest-side,rgba(255,122,51,.10),transparent)}
+.hcd .hk{color:var(--muted)}.hcd .he{color:var(--ink2)}.hcd .hl{color:#C2410C}
+@media (prefers-color-scheme:dark){.hcd .hl{color:#FF7A33}}
+.hcd>a:focus-visible{outline-color:var(--acc)}
+.trio{display:grid;gap:28px;margin:44px 0 12px;grid-template-columns:1fr}
+@media(min-width:860px){.trio{grid-template-columns:repeat(3,1fr)}}
+.trio>div{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column}
+.trio h2{margin:0 0 8px;font-size:20px}.trio p{margin:0 0 4px;color:var(--ink2)}.trio .acts{margin:14px 0 0}
+"""
