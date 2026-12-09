@@ -60,7 +60,7 @@
     function fire(n) { if (inp[n]) inp[n].fire(); }
     function setMood(v, hold) { mood = v; set("mood", v); clearTimeout(back); back = hold ? setTimeout(function () { back = 0; setMood(base); }, hold) : 0; }
     r = new R.Rive({
-      buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: true, autoBind: true,
+      buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: true, autoBind: true, useOffscreenRenderer: true,
       layout: new R.Layout({ fit: R.Fit.Contain, alignment: R.Alignment.Center }),
       onLoad: function () {
         r.resizeDrawingSurfaceToCanvas();

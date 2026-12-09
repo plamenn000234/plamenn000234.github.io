@@ -81,9 +81,9 @@ IOS_LINK = {"en": "iPhone: add it to your Home Screen", "es": "iPhone: añádela
 
 # ---------- 6 + 15: tech card tools ----------
 CARD = {
-    "en": dict(app="Open in the app", off="Save offline", saved="Saved on this device: the page now opens without internet.", offbad="Offline saving does not work in this browser.",
+    "en": dict(app="Open in the free app", off="Save offline", saved="Saved on this device: the page now opens without internet.", offbad="Offline saving does not work in this browser.",
                svc="Need tech cards like this for your own menu? A chef writes them for your kitchen, from €12 a dish, and the first five are free.", svca="Toquebook for kitchens →"),
-    "es": dict(app="Abrir en la app", off="Guardar sin conexión", saved="Guardada en este dispositivo: la página se abre ahora sin internet.", offbad="Este navegador no permite guardar sin conexión.",
+    "es": dict(app="Abrir en la app gratis", off="Guardar sin conexión", saved="Guardada en este dispositivo: la página se abre ahora sin internet.", offbad="Este navegador no permite guardar sin conexión.",
                svc="¿Necesitas fichas así para tu propia carta? Un chef las escribe para tu cocina, desde 12 € por plato, y las cinco primeras son gratis.", svca="Toquebook para cocinas →"),
 }
 
