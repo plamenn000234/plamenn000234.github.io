@@ -6,7 +6,8 @@ const LIMITS = { "fuego-": 1_200_000, "ui-": 200_000, "rive-": 2_600_000 }; // .
 // everything the offline cache saves on the first start, bytes. 08.12: 10 -> 10.5 MB after main grew by 0.33 MB
 // (index.json with the new cards, the engraved icons file from #207); Rive adds 1.3 MB of that on this branch.
 // 09.12: 10.5 -> 11 MB for the own engraving of each collection (48 now + 14 to come, ~9 KB each).
-const SHELL_MAX = 11_000_000;
+// 09.12: 11 -> 7.5 MB: the Rive runtime and .riv files (4.1 MB) are no longer saved at install, only on first use.
+const SHELL_MAX = 7_500_000;
 let bad = 0;
 for (const f of readdirSync(V3 + "assets")) {
   for (const [pre, max] of Object.entries(LIMITS)) {

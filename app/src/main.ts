@@ -9,6 +9,18 @@ import { lifeStart } from "./core/life";
 import "./core/install"; // keeps the browser's install prompt for later
 import { checkRemoteSwitch } from "./core/rive";
 
+// A screen's file from an older version is gone after an update ("Unable to preload CSS", "Failed to fetch dynamically
+// imported module"): reload once into the new version instead of showing a broken screen. Once per 30 s, so a real
+// network problem never loops.
+addEventListener("vite:preloadError", (e) => {
+  try {
+    const last = +(sessionStorage.getItem("cs-reloaded") || 0);
+    if (Date.now() - last < 30000) return;
+    sessionStorage.setItem("cs-reloaded", String(Date.now()));
+  } catch { return; }
+  e.preventDefault(); location.reload();
+});
+
 // The app now lives at app.toquebook.app; the old address hands over the saved data once and then forwards.
 moveHome().then((away) => {
   if (away) return;
