@@ -34,9 +34,14 @@ jobs:
     steps:
       - id: t
         run: if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "No Cloudflare secrets yet, nothing to do"; fi
+  # A push to main goes live only after the full checks pass (type check, unit, API and browser smoke tests).
+  # A manual run (Run workflow, e.g. a rollback to a known good commit) skips them to be fast.
+  checks:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/v3.yml
   deploy:
-    needs: token
-    if: needs.token.outputs.ok == '1'
+    needs: [token, checks]
+    if: always() && needs.token.outputs.ok == '1' && (needs.checks.result == 'success' || needs.checks.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

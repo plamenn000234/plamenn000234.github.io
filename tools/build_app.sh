@@ -7,6 +7,14 @@ rm -rf app_dist && mkdir -p app_dist
 cp -r v3 r img .well-known app_dist/
 cp index.html 404.html index.json learn.json drops.json manifest.json sw.js privacy.html terms.html \
    icon-192.png icon-512.png icon-maskable-512.png app_dist/
+# Files of the two previous app builds stay online too: a phone that still has the old version open can load the
+# screen it asks for instead of failing ("Unable to preload CSS"). Hashed names, so nothing is overwritten.
+if git rev-parse --is-shallow-repository >/dev/null 2>&1 && [ "$(git rev-parse --is-shallow-repository)" = "false" ]; then
+  for c in $(git log -3 --format=%H -- v3/assets | tail -n +2); do
+    old=$(mktemp -d); git archive "$c" v3/assets | tar -x -C "$old"
+    cp -n "$old"/v3/assets/* app_dist/v3/assets/ 2>/dev/null || true; rm -rf "$old"
+  done
+fi
 # tech card link posters for the site (toquebook.app links to app.toquebook.app/og/<id>.jpg): the site project
 # stays far below the 20,000-file limit of Cloudflare Pages. The site pages built here are thrown away.
 tmp=$(mktemp -d)

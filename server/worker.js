@@ -7,7 +7,7 @@
 // Send email binding DIGEST + DIGEST_TO (text); optional CF_API_TOKEN (secret) + CF_ACCOUNT_ID for site visits.
 //
 // Accounts are optional: the app works without them. Signing in with Google gives a cloud copy,
-// shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
+// shared kitchens with roles, a live prep board and verifiable certificates.
 // Anonymous usage counts and error reports need no account and store no device or person id.
 
 const ORIGINS = ["https://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
@@ -160,6 +160,15 @@ const all = async (env, sql, ...a) => (await env.DB.prepare(sql).bind(...a).all(
 const run = (env, sql, ...a) => env.DB.prepare(sql).bind(...a).run();
 async function bump(env, key, max) { const r = await one(env, "INSERT INTO usage(device, day, n) VALUES (?1, ?2, 1) ON CONFLICT(device, day) DO UPDATE SET n = n + 1 RETURNING n", key, day()); if (r.n > max) fail(429, "limit"); return r.n; }
 
+/* Anonymous counts and error reports: at most 60 requests a minute from one address, counted in this Worker's memory
+   (no database write for the count). A real phone sends a handful a day; more is a script. */
+const HITS = new Map();
+function tooMany(req, max = 60) {
+  const ip = req.headers.get("CF-Connecting-IP"); if (!ip) return false; // Cloudflare always sets it; local tests do not
+  const k = ip + ":" + Math.floor(Date.now() / 60000), n = (HITS.get(k) || 0) + 1;
+  if (HITS.size > 5000) HITS.clear();
+  HITS.set(k, n); return n > max;
+}
 const ipKey = async (req, k) => k + ":" + (await sha(req.headers.get("CF-Connecting-IP") || "local")).slice(0, 16);
 const b64e = (a) => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
@@ -407,7 +416,10 @@ async function route(req, env, url, ctx) {
   if (p === "/ev" && m === "POST") {
     const b = await body(), v = str(b.v, 20) || "?", evs = Array.isArray(b.ev) ? b.ev.slice(0, 40) : [];
     const good = [];
-    for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) { good.push(ev); await run(env, "INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1", day(), ev, v); } }
+    if (tooMany(req)) return { ok: true }; // a flood from one address is dropped quietly: it must not use up the database's daily writes
+    for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) good.push(ev); }
+    // one round trip for the whole batch instead of one write after another
+    if (good.length) await env.DB.batch(good.map((ev) => env.DB.prepare("INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1").bind(day(), ev, v)));
     if (v !== "site" && !b.ph) forwardEvents(env, ctx, v, good); // the site, and apps with PostHog on board (ph: 1), send to PostHog themselves
     return { ok: true };
   }
@@ -434,6 +446,7 @@ async function route(req, env, url, ctx) {
   /* anonymous error reports: error text, file:line, app version and screen; no ids */
   if (p === "/err" && m === "POST") {
     const b = await body(), v = str(b.v, 20) || "?", es = Array.isArray(b.e) ? b.e.slice(0, 5) : [];
+    if (tooMany(req)) return { ok: true };
     const clean = (x, n) => str(x, n).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "<email>").replace(/\?[^\s):]*/g, "");
     for (const e of es) {
       if (!e || typeof e !== "object") continue;
@@ -475,32 +488,8 @@ async function route(req, env, url, ctx) {
   const u = await auth(req, env, false);
   if (p === "/auth/logout" && m === "POST") { const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""); if (t) await run(env, "DELETE FROM sessions WHERE h = ?1", await sha(t)); return { ok: true }; }
 
-  /* community: reading is public */
-  if (p === "/community" && m === "GET") {
-    const q = str(url.searchParams.get("q"), 60).toLowerCase(), off = Math.max(0, Number(url.searchParams.get("o")) || 0);
-    const rows = q ? await all(env, "SELECT id, author, name, at FROM community WHERE status = 'public' AND hay LIKE ?1 ORDER BY at DESC LIMIT 30 OFFSET ?2", "%" + q.replace(/[%_]/g, "") + "%", off)
-      : await all(env, "SELECT id, author, name, at FROM community WHERE status = 'public' ORDER BY at DESC LIMIT 30 OFFSET ?1", off);
-    return { list: rows };
-  }
-  if (seg[0] === "community" && seg[1] && seg.length === 2 && m === "GET") {
-    const c = await one(env, "SELECT id, uid, author, name, data, at, status FROM community WHERE id = ?1", seg[1]);
-    if (!c || (c.status !== "public" && c.uid !== u?.id && !isAdmin(u, env))) fail(404, "not_found");
-    return { recipe: { id: c.id, author: c.author, name: c.name, at: c.at, mine: c.uid === u?.id, data: JSON.parse(c.data) } };
-  }
-
-
-  /* public leaderboard: only players who chose a nickname and turned it on */
-  if (p === "/leaders" && m === "GET") {
-    const w = str(url.searchParams.get("week"), 8); if (!/^\d{4}-W\d\d$/.test(w)) fail(400, "week");
-    const week = await all(env, "SELECT p.nick, s.ws, s.wn, s.rank FROM scores s JOIN profiles p ON p.uid = s.uid WHERE s.week = ?1 AND p.pub = 1 AND p.nick != '' AND s.wn > 0 ORDER BY s.ws DESC, s.at ASC LIMIT 50", w);
-    const xp = await all(env, "SELECT p.nick, s.xp, s.rank FROM profiles p JOIN scores s ON s.uid = p.uid AND s.at = (SELECT MAX(at) FROM scores WHERE uid = p.uid) WHERE p.pub = 1 AND p.nick != '' ORDER BY s.xp DESC LIMIT 50");
-    let me = null;
-    if (u) {
-      const s = await one(env, "SELECT ws, wn, at FROM scores WHERE uid = ?1 AND week = ?2", u.id, w);
-      if (s && s.wn > 0) { const b = await one(env, "SELECT COUNT(*) AS n FROM scores s JOIN profiles p ON p.uid = s.uid WHERE s.week = ?1 AND p.pub = 1 AND p.nick != '' AND (s.ws > ?2 OR (s.ws = ?2 AND s.at < ?3))", w, s.ws, s.at); me = { ws: s.ws, wn: s.wn, place: b.n + 1 }; }
-    }
-    return { week, xp, me };
-  }
+  /* community recipes, public and kitchen leaderboards, weekly scores: taken out of the app 05.12.2026, their routes removed
+     09.12.2026 (old data stays in D1 and still goes with "delete my account") */
 
   /* a tech card shared by a private link (not listed anywhere) */
   if (p === "/share" && m === "POST") {
@@ -627,13 +616,6 @@ async function route(req, env, url, ctx) {
     return { ok: true, slug, url: "/chef/" + slug };
   }
   if (p === "/me/page" && m === "DELETE") { await run(env, "DELETE FROM chefpages WHERE uid = ?1", u.id); return { ok: true }; }
-  if (p === "/scores" && m === "POST") {
-    const b = await body(), w = str(b.week, 8); if (!/^\d{4}-W\d\d$/.test(w)) fail(400, "week");
-    const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
-    const wn = n(b.wn, 10), ws = Math.min(n(b.ws, 10), wn), xp = n(b.xp, 100000), rk = n(b.rank, 10), bl = n(b.blitz, 200);
-    await run(env, "INSERT INTO scores(uid, week, xp, rank, ws, wn, blitz, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT(uid, week) DO UPDATE SET xp = ?3, rank = ?4, blitz = MAX(blitz, ?7), ws = CASE WHEN ?5 > ws THEN ?5 ELSE ws END, wn = CASE WHEN ?5 > ws THEN ?6 ELSE MAX(wn, ?6) END, at = CASE WHEN ?5 > ws THEN ?8 ELSE at END", u.id, w, xp, rk, ws, wn, bl, now());
-    return { ok: true };
-  }
   if (p === "/me" && m === "DELETE") {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
     for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
@@ -735,12 +717,6 @@ async function route(req, env, url, ctx) {
         await touch(env, kid); return { ok: true };
       }
     }
-    /* the kitchen's leaderboard: XP and this week's challenge of every member */
-    if (seg[2] === "scores" && m === "GET") {
-      const w = str(url.searchParams.get("week"), 8);
-      return { list: await all(env, `SELECT m.uid, u.name, m.role, (SELECT xp FROM scores WHERE uid = m.uid ORDER BY at DESC LIMIT 1) AS xp, (SELECT rank FROM scores WHERE uid = m.uid ORDER BY at DESC LIMIT 1) AS rank, s.ws, s.wn, s.blitz
-        FROM members m JOIN users u ON u.id = m.uid LEFT JOIN scores s ON s.uid = m.uid AND s.week = ?2 WHERE m.kid = ?1 ORDER BY COALESCE(s.ws, -1) DESC, xp DESC`, kid, w) };
-    }
     /* the order the chef shares with the brigade (read only for cooks) */
     if (seg[2] === "order") {
       if (m === "GET") { const o = await one(env, "SELECT data, by, at FROM korder WHERE kid = ?1", kid); return o ? { order: JSON.parse(o.data), by: o.by, at: o.at } : { order: null }; }
@@ -790,38 +766,9 @@ async function route(req, env, url, ctx) {
     return { id };
   }
 
-  /* community recipes: anyone signed in can share; reports hide a recipe until the admin looks */
-  if (p === "/community" && m === "POST") {
-    const raw = await req.text(); if (raw.length > LIMITS.recipe) fail(413, "too_big");
-    let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
-    const d = b?.data, name = str(d?.name, 120); if (!name || !Array.isArray(d.ing) || !d.ing.length) fail(400, "not_recipe");
-    await bump(env, "post:" + u.id, LIMITS.posts);
-    const hay = (name + " " + d.ing.map((x) => x?.[0] || "").join(" ")).toLowerCase().slice(0, 2000);
-    const old = b.id ? await one(env, "SELECT id FROM community WHERE id = ?1 AND uid = ?2", b.id, u.id) : null;
-    const author = str(b.author, 60) || u.name;
-    if (old) { await run(env, "UPDATE community SET name = ?1, hay = ?2, data = ?3, at = ?4, author = ?5 WHERE id = ?6", name, hay, JSON.stringify(d), now(), author, old.id); return { id: old.id }; }
-    const id = rid(10); await run(env, "INSERT INTO community(id, uid, author, name, hay, data, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)", id, u.id, author, name, hay, JSON.stringify(d), now());
-    return { id };
-  }
-  if (p === "/community/mine" && m === "GET") return { list: await all(env, "SELECT id, name, at, status FROM community WHERE uid = ?1 ORDER BY at DESC", u.id) };
-  if (seg[0] === "community" && seg[1] && seg[2] === "report" && m === "POST") {
-    const c = await one(env, "SELECT id FROM community WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO reports(cid, uid) VALUES (?1, ?2)").bind(seg[1], u.id).run();
-    if (r.meta?.changes ?? 1) await run(env, "UPDATE community SET reports = reports + 1, status = CASE WHEN reports + 1 >= 3 THEN 'hidden' ELSE status END WHERE id = ?1", seg[1]);
-    return { ok: true };
-  }
-  if (seg[0] === "community" && seg[1] && seg.length === 2 && m === "DELETE") {
-    const c = await one(env, "SELECT uid FROM community WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
-    if (c.uid !== u.id && !isAdmin(u, env)) fail(403, "role"); await run(env, "DELETE FROM community WHERE id = ?1", seg[1]); return { ok: true };
-  }
   if (seg[0] === "share" && seg[1] && m === "DELETE") { const x = await one(env, "SELECT uid FROM shares WHERE id = ?1", seg[1]); if (!x) fail(404, "not_found"); if (x.uid !== u.id && !isAdmin(u, env)) fail(403, "role"); await run(env, "DELETE FROM shares WHERE id = ?1", seg[1]); return { ok: true }; }
   if (p === "/admin/fixes" && m === "GET") { if (!isAdmin(u, env)) fail(403, "admin"); const st = url.searchParams.get("status") || "new"; return { list: await all(env, "SELECT id, rid, name, kind, text, v, at, status FROM fixes WHERE status = ?1 ORDER BY at DESC LIMIT 200", st) }; }
   if (seg[0] === "admin" && seg[1] === "fixes" && seg[2] && m === "PATCH") { if (!isAdmin(u, env)) fail(403, "admin"); const b = await body(); if (!["new", "done", "no"].includes(b.status)) fail(400, "status"); await run(env, "UPDATE fixes SET status = ?1 WHERE id = ?2", b.status, seg[2]); return { ok: true }; }
-  if (p === "/admin/community" && m === "GET") { if (!isAdmin(u, env)) fail(403, "admin"); return { list: await all(env, "SELECT id, author, name, status, reports, at FROM community WHERE status != 'public' OR reports > 0 ORDER BY at DESC LIMIT 100") }; }
-  if (seg[0] === "admin" && seg[1] === "community" && seg[2] && m === "PATCH") {
-    if (!isAdmin(u, env)) fail(403, "admin"); const b = await body(); if (!["public", "hidden"].includes(b.status)) fail(400, "status");
-    await run(env, "UPDATE community SET status = ?1, reports = 0 WHERE id = ?2", b.status, seg[2]); await run(env, "DELETE FROM reports WHERE cid = ?1", seg[2]); return { ok: true };
-  }
 
   fail(404, "not_found");
 }
