@@ -200,7 +200,7 @@ OBS_JS = """(function(){if(/bot|crawl|spider|headless|lighthouse/i.test(navigato
 var d=document;function js(u,f){var s=d.createElement("script");s.src=u;s.async=true;s.crossOrigin="anonymous";if(f)s.onload=f;d.head.appendChild(s)}
 window.sentryOnLoad=function(){Sentry.init({environment:env,sendDefaultPii:false,allowUrls:[/toquebook\\.app/],ignoreErrors:[/ResizeObserver loop/,/^Script error\\.?$/,/Failed to fetch|NetworkError|Load failed/],
 beforeSend:function(e){if(e.request){if(e.request.url)e.request.url=e.request.url.split("?")[0];delete e.request.headers;delete e.request.cookies}return e}})};
-js("https://js.sentry-cdn.com/%s.min.js");
+js("https://js-de.sentry-cdn.com/%s.min.js"); // EU organisation: its loader lives on js-de
 if(navigator.doNotTrack=="1"||window.doNotTrack=="1"||navigator.globalPrivacyControl)return;
 var q=[];window.tqph=function(e,p){var ph=window.posthog;if(ph&&ph.__loaded)ph.capture(e,p);else if(q.length<20)q.push([e,p])};
 function go(){js("https://eu-assets.i.posthog.com/static/array.js",function(){if(!window.posthog||!posthog.init)return;posthog.init("%s",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",advanced_disable_flags:true,person_profiles:"identified_only",
