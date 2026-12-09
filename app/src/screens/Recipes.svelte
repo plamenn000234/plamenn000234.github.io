@@ -195,7 +195,8 @@
   .dt img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 4px; flex: none; filter: var(--dish-f); }
   .dt span { display: grid; min-width: 0; } .dt b { font: 600 14.5px/1.25 var(--f-display); } .dt small { font-size: 12px; color: var(--muted); }
   .off { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; } .off > div { flex: 1 1 240px; display: grid; gap: 4px; }
-  .btnf { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 13.5px; font-weight: 500; cursor: pointer; }
+  .btnf { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 13.5px; font-weight: 500; cursor: pointer; }
+  .btnf::after { content: ""; position: absolute; inset: -4px 0; }
   .coll { flex: none; width: 150px; display: grid; gap: 10px; padding: 16px 14px 14px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); color: var(--ink); scroll-snap-align: start; transition: transform .2s var(--ease), box-shadow .2s; }
   .coll:active { transform: scale(.97); }
   @media (hover: hover) { .coll:hover { box-shadow: var(--sh-2); transform: translateY(-2px); } }

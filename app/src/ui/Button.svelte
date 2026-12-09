@@ -19,6 +19,7 @@
   .btn.ghost { background: transparent; box-shadow: none; }
   .btn.on { color: var(--accent); background: var(--accent-soft); box-shadow: none; }
   .btn.on :global(path) { fill: currentColor; }
-  .btn.small { min-height: 36px; padding: 0 14px; font-size: 13.5px; }
+  .btn.small { min-height: 36px; padding: 0 14px; font-size: 13.5px; position: relative; }
+  .btn.small::after { content: ""; position: absolute; inset: -4px 0; } /* 44 px tap area, same look */
   .btn:disabled { opacity: .45; pointer-events: none; }
 </style>
