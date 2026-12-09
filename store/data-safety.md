@@ -11,6 +11,7 @@
   - **App info and performance → Crash logs, Diagnostics** (error text, file and line, app version, screen name; no identifiers): on by default, can be turned off in Settings; **Analytics** (to fix problems)
   - **App activity → App interactions** (screen and tool names counted per day): off unless the user turns it on; optional; **Analytics**
 - Data is not processed ephemerally; it is not sold; no tracking across apps.
+- Service providers (09.12.2026): error reports and diagnostics go to **Sentry** and usage counts to **PostHog**, both EU data centres, always through our own server (api.toquebook.app), never straight from the phone. Google Play does not count transfers to service providers that process data on our behalf as "sharing", so **"Data shared" stays No**. The app keeps no PostHog id between starts (memory only) and sends Sentry no user, so **"Device or other IDs" is not collected**. Error traces (10% of sessions, speed of screens) and warning/error logs count as **Diagnostics**, which is already declared. Re-check these answers if session replay, a persistent analytics id or ads are ever added.
 
 ## App content
 - Privacy policy: https://toquebook.app/privacy.html
