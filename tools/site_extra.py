@@ -616,13 +616,21 @@ def build(ctx):
         s = next((x for x in lst if x["to"] >= today), lst[-1])
         name = re.sub(r"\s+20\d\d$", "", s["name"])
         u = f"/holidays/{key}/"
-        secs = "".join(f'<h2>{e(t)}</h2><ul class="list grid">' + "".join(f"<li>{rlink(i)}</li>" for i in ids if i in recipe_url) + "</ul>" for t, ids in s["secs"] if any(i in recipe_url for i in ids))
+        # two cards with one name in a pack ("Roast Potatoes" twice): the collection tells them apart
+        nn = {}
+        for _, ids in s["secs"]:
+            for i in ids:
+                if i in recipe_url: nn[names[i]] = nn.get(names[i], 0) + 1
+        hlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}<small>{e(ctx["coll"].get(i, ""))}</small></a>' if nn.get(names[i], 0) > 1 else rlink(i)
+        secs = "".join(f'<h2>{e(t)}</h2><ul class="list grid">' + "".join(f"<li>{hlink(i)}</li>" for i in ids if i in recipe_url) + "</ul>" for t, ids in s["secs"] if any(i in recipe_url for i in ids))
         menu = ""
-        if s.get("menu"):
-            M = s["menu"]
+        # this year's pack may come without a set menu or a prep plan: the same holiday's next pack has them
+        src = s if s.get("menu") else next((x for x in lst if x["from"] > s["from"] and x.get("menu")), s)
+        if src.get("menu"):
+            M = src["menu"]
             menu = f'<h2>Set menu: {e(M["name"])}</h2><p class="note">Planned for {M["pax"]} guests. In the app it loads into an order list for any number of guests.</p><div class="tw"><table class="rt"><tbody>' + \
                    "".join(f"<tr><td>{e(c)}</td><td>{rlink(i)}</td></tr>" for c, i in M["lines"]) + "</tbody></table></div>"
-        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in s["plan"]) + "</tbody></table></div>") if s.get("plan") else ""
+        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in src["plan"]) + "</tbody></table></div>") if src.get("plan") else ""
         n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
         page(u, f"{name}: tech cards, banquet menu and prep plan | Toquebook", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
              f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{secs}'
