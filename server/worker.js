@@ -38,6 +38,41 @@ function cors(req) {
   };
 }
 
+/* ---------- Sentry (errors, EU) and PostHog (events, EU): sent from here, so phones never talk to them for this ----------
+   No ids, no IP, no headers, no query strings. Both keys are public by design; env.SENTRY_OFF / env.POSTHOG_OFF = "1" turn them off.
+   Off in local tests (DEV_AUTH). */
+const SENTRY = { host: "https://o4512571812937728.ingest.de.sentry.io", worker: ["4512571847868496", "a395a02fe8116b98ee2836bec02ba486"], app: ["4512571847540816", "e6277bfff4620a8a435db1bdc4b6e3a9"] };
+const POSTHOG = { host: "https://eu.i.posthog.com", key: "phc_kMQyD9siPVTtFWvyBbdLMRCyeozxnzYDjDsFP94j8KMX" };
+const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
+function later(ctx, p) { const q = p.catch(() => {}); if (ctx?.waitUntil) ctx.waitUntil(q); return q; }
+function sentrySend(env, ctx, which, event) {
+  if (env.DEV_AUTH === "1" || env.SENTRY_OFF === "1") return;
+  const [pid, key] = SENTRY[which], id = hex(16), t = Date.now() / 1000;
+  const ev = { event_id: id, timestamp: t, platform: "javascript", environment: "production", ...event };
+  const body = JSON.stringify({ event_id: id, sent_at: new Date().toISOString() }) + "\n" + JSON.stringify({ type: "event" }) + "\n" + JSON.stringify(ev) + "\n";
+  return later(ctx, (env.FETCH || fetch)(`${SENTRY.host}/api/${pid}/envelope/?sentry_key=${key}&sentry_version=7&sentry_client=toquebook-worker%2F1`, { method: "POST", headers: { "Content-Type": "application/x-sentry-envelope" }, body }));
+}
+/** an error of this Worker (500s, cron jobs) */
+export function reportWorkerError(env, ctx, e, tags = {}) {
+  const stack = String(e?.stack || "").split("\n").slice(1, 30).map((l) => l.match(/at (?:(.+?) \()?(.+?):(\d+):(\d+)\)?$/)).filter(Boolean)
+    .map((m) => ({ function: m[1] || "?", filename: m[2].replace(/^.*\//, ""), lineno: +m[3], colno: +m[4], in_app: !/node:|internal/.test(m[2]) })).reverse();
+  return sentrySend(env, ctx, "worker", { level: "error", server_name: "api.toquebook.app", tags, exception: { values: [{ type: e?.name || "Error", value: String(e?.message || e).slice(0, 500), ...(stack.length ? { stacktrace: { frames: stack } } : {}) }] } });
+}
+/** an error report from the app (POST /err), already cleaned: text, file:line:col, version+build, screen */
+function forwardAppError(env, ctx, v, msg, src, route) {
+  const m = msg.match(/^([A-Z][A-Za-z]*(?:Error|Exception)):\s*(.*)$/), f = src.match(/^(.*?):(\d+)(?::(\d+))?$/);
+  const [release, build] = v.split("+");
+  return sentrySend(env, ctx, "app", { level: "error", release: "toquebook-app@" + release, dist: build || undefined, tags: { screen: route || "-", build: build || "-" },
+    exception: { values: [{ type: m ? m[1] : "Error", value: m ? m[2] : msg, ...(f ? { stacktrace: { frames: [{ filename: "app:///" + f[1].replace(/^\/+/, ""), lineno: +f[2], colno: +(f[3] || 0), in_app: true }] } } : {}) }] } });
+}
+/** anonymous usage counts from the app (POST /ev) as PostHog events: no person, a random id per batch */
+function forwardEvents(env, ctx, v, evs) {
+  if (env.DEV_AUTH === "1" || env.POSTHOG_OFF === "1" || !evs.length) return;
+  const id = "anon-" + hex(8), ts = new Date().toISOString(), app = v === "site" ? "site" : "app";
+  const batch = evs.map((event) => ({ event, timestamp: ts, properties: { distinct_id: id, $process_person_profile: false, $geoip_disable: true, source: app, app_version: v, via: "worker" } }));
+  return later(ctx, (env.FETCH || fetch)(POSTHOG.host + "/batch/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ api_key: POSTHOG.key, batch }) }));
+}
+
 /* ---------- Google sign-in: verify the ID token (RS256) ---------- */
 let KEYS = null, KEYS_AT = 0;
 async function googleKeys(env) {
@@ -337,7 +372,7 @@ async function member(env, kid, uid, roles = ["owner", "chef", "cook"]) {
 const touch = (env, kid) => run(env, "UPDATE kitchens SET rev = rev + 1 WHERE id = ?1", kid);
 
 /* ---------- routes ---------- */
-async function route(req, env, url) {
+async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/", m = req.method, seg = p.split("/").filter(Boolean);
   const body = async () => { if (m === "GET" || m === "DELETE") return {}; try { return (await req.json()) || {}; } catch { fail(400, "bad_json"); } };
 
@@ -346,7 +381,9 @@ async function route(req, env, url) {
   /* anonymous usage counts: event names only, no ids */
   if (p === "/ev" && m === "POST") {
     const b = await body(), v = str(b.v, 20) || "?", evs = Array.isArray(b.ev) ? b.ev.slice(0, 40) : [];
-    for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) await run(env, "INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1", day(), ev, v); }
+    const good = [];
+    for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) { good.push(ev); await run(env, "INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1", day(), ev, v); } }
+    if (v !== "site") forwardEvents(env, ctx, v, good); // the site sends its own goals to PostHog from the page
     return { ok: true };
   }
   /* chef services enquiry from toquebook.app/services/: one email to the owner, reply goes to the sender; 40 a day in all */
@@ -376,7 +413,7 @@ async function route(req, env, url) {
     for (const e of es) {
       if (!e || typeof e !== "object") continue;
       const msg = clean(e.m, 200), src = clean(e.s, 120), route = clean(e.r, 40).replace(/[^#a-z0-9-]/gi, "");
-      if (msg) await run(env, "INSERT INTO errs(day, v, msg, src, route, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(day, v, msg, src, route) DO UPDATE SET n = n + 1", day(), v, msg, src, route);
+      if (msg) { await run(env, "INSERT INTO errs(day, v, msg, src, route, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(day, v, msg, src, route) DO UPDATE SET n = n + 1", day(), v, msg, src, route); forwardAppError(env, ctx, v, msg, src, route); }
     }
     return { ok: true };
   }
@@ -845,8 +882,11 @@ async function photoImport(req, env) {
 }
 
 export default {
-  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); ctx.waitUntil(digest(env).catch((e) => console.error("digest", e))); ctx.waitUntil(watch(env).catch((e) => console.error("watch", e))); ctx.waitUntil(daily(env).catch((e) => console.error("daily", e))); ctx.waitUntil(backup(env).catch((e) => console.error("backup", e))); },
-  async fetch(req, env) {
+  async scheduled(_ev, env, ctx) {
+    const job = (name, p) => ctx.waitUntil(p.catch((e) => { console.error(name, e); return reportWorkerError(env, ctx, e, { cron: name }); }));
+    job("tick", tick(env)); job("digest", digest(env)); job("watch", watch(env)); job("daily", daily(env)); job("backup", backup(env));
+  },
+  async fetch(req, env, ctx) {
     const h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     const url = new URL(req.url);
@@ -855,11 +895,11 @@ export default {
       if (url.pathname.startsWith("/c/") && req.method === "GET") return certPage(url.pathname.slice(3), env);
       if (url.pathname.startsWith("/s/") && req.method === "GET") return sharePage(url.pathname.slice(3), env);
       if (url.pathname.startsWith("/chef/") && req.method === "GET") return chefPage(decodeURIComponent(url.pathname.slice(6)).replace(/\/+$/, "").toLowerCase(), env);
-      const out = url.pathname === "/import" && req.method === "POST" ? await photoImport(req, env) : await route(req, env, url);
+      const out = url.pathname === "/import" && req.method === "POST" ? await photoImport(req, env) : await route(req, env, url, ctx);
       return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...h } });
     } catch (e) {
       const status = e instanceof E ? e.status : 500;
-      if (status === 500) console.error(e);
+      if (status === 500) { console.error(e); reportWorkerError(env, ctx, e, { path: url.pathname.replace(/\/[A-Za-z0-9_-]{6,}(?=\/|$)/g, "/:id").slice(0, 60), method: req.method }); }
       return new Response(JSON.stringify({ error: e instanceof E ? e.code : "server" }), { status, headers: { "Content-Type": "application/json", ...h } });
     }
   },

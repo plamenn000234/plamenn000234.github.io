@@ -753,7 +753,7 @@ def main():
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
     open(os.path.join(OUT, "s.css"), "w").write(P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS))
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
-    open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS + G.GOAL_JS); V["h"] = h((HEADER_JS + G.GOAL_JS).encode())
+    open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS + G.OBS_JS + G.GOAL_JS); V["h"] = h((HEADER_JS + G.OBS_JS + G.GOAL_JS).encode())
     open(os.path.join(OUT, "sw.js"), "w").write(G.SW_JS)
     V["css"] = h((CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS).encode()); V["js"] = h(SCALE_JS.encode())
 

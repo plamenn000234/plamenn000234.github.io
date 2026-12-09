@@ -181,13 +181,34 @@ e.respondWith(fetch(r).then(res=>{if(res.ok&&(r.mode==="navigate"||/\\.(css|js|w
 
 # ---------- 17: goals without cookies. One anonymous count per action, only from browsers that run JavaScript
 # (most bots do not). Lands in the stats table with v = "site" and in the daily and weekly mail. ----------
-GOAL_JS = """(function(){var A="%s/ev";function tq(e){try{var b=JSON.stringify({v:"site",ev:[e]});if(navigator.sendBeacon)navigator.sendBeacon(A,b);else fetch(A,{method:"POST",body:b,keepalive:true})}catch(x){}}window.tq=tq;var once={};window.tq1=function(e){if(!once[e]){once[e]=1;tq(e)}};
+GOAL_JS = """(function(){var A="%s/ev";function tq(e){if(!/^site:view/.test(e)&&window.tqph)tqph(e);try{var b=JSON.stringify({v:"site",ev:[e]});if(navigator.sendBeacon)navigator.sendBeacon(A,b);else fetch(A,{method:"POST",body:b,keepalive:true})}catch(x){}}window.tq=tq;var once={};window.tq1=function(e){if(!once[e]){once[e]=1;tq(e)}};
 var p=location.pathname,k=p=="/"||/^\\/(es|de)\\/$/.test(p)?"home":/\\/r\\//.test(p)?"card":/\\/c\\//.test(p)?"collection":/^\\/search\\//.test(p)?"search":/^\\/plan\\//.test(p)?"plan":/services\\//.test(p)?"kitchens":/\\/app\\/$/.test(p)?"app":/tools|herramientas|werkzeuge/.test(p)?"tools":/recipes|recetas/.test(p)?"library":/holidays/.test(p)?"holidays":"other";
 if(!/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent))tq("site:view:"+k);
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";
 if(/^https:\\/\\/app\\.toquebook\\.app/.test(h))tq("site:app:"+k);else if(/play\\.google\\.com/.test(h))tq("site:play");else if(/^\\/app\\/|^\\/(es|de)\\/app\\//.test(h))tq("site:apppage:"+k);
 else if(/services\\//.test(h))tq("site:kitlink:"+k);else if(/wa\\.me|t\\.me\\//.test(h))tq("site:messenger");else if(a.classList.contains("pr"))tq("site:pdf");else if(a.hasAttribute("data-share"))tq("site:share")},true)})();
 """ % API
+
+# ---------- Sentry (errors) + PostHog (visits, goals), both EU and without cookies ----------
+# Sentry: the Loader Script of project toquebook-site (errors only, lazy: the SDK loads on the first error;
+# no tracing, no replay; set on the key in Sentry). PostHog: project "Toquebook" on EU cloud in cookieless mode
+# (no cookies, no local storage; daily anonymous hash on PostHog's side, "Cookieless tracking" is on in the project),
+# no session replay, no surveys. Both public keys are meant to be in page code. Bots and Do Not Track get neither.
+SENTRY_SITE_KEY = "91e8fbf9a2a910416230d9baa171c25c"
+POSTHOG_KEY = "phc_kMQyD9siPVTtFWvyBbdLMRCyeozxnzYDjDsFP94j8KMX"
+OBS_JS = """(function(){if(/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)||!/toquebook\\.app$|pages\\.dev$/.test(location.hostname))return;var env=location.hostname=="toquebook.app"?"production":"preview";
+var d=document;function js(u,f){var s=d.createElement("script");s.src=u;s.async=true;s.crossOrigin="anonymous";if(f)s.onload=f;d.head.appendChild(s)}
+window.sentryOnLoad=function(){Sentry.init({environment:env,sendDefaultPii:false,allowUrls:[/toquebook\\.app/],ignoreErrors:[/ResizeObserver loop/,/^Script error\\.?$/,/Failed to fetch|NetworkError|Load failed/],
+beforeSend:function(e){if(e.request){if(e.request.url)e.request.url=e.request.url.split("?")[0];delete e.request.headers;delete e.request.cookies}return e}})};
+js("https://js.sentry-cdn.com/%s.min.js");
+if(navigator.doNotTrack=="1"||window.doNotTrack=="1"||navigator.globalPrivacyControl)return;
+var q=[];window.tqph=function(e,p){var ph=window.posthog;if(ph&&ph.__loaded)ph.capture(e,p);else if(q.length<20)q.push([e,p])};
+function go(){js("https://eu-assets.i.posthog.com/static/array.js",function(){if(!window.posthog||!posthog.init)return;posthog.init("%s",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",advanced_disable_flags:true,person_profiles:"identified_only",
+disable_session_recording:true,disable_surveys:true,enable_heatmaps:false,capture_dead_clicks:false,mask_all_text:false,mask_all_element_attributes:false,
+before_send:function(e){if(e&&e.properties){["$current_url","$referrer","$initial_referrer"].forEach(function(k){var v=e.properties[k];if(typeof v=="string"&&/[?&](email|mail|name|tel|phone)=/i.test(v))e.properties[k]=v.split("?")[0]})}return e},
+loaded:function(){posthog.register({env:env});q.splice(0).forEach(function(x){posthog.capture(x[0],x[1])})}})})}
+if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500)})();
+""" % (SENTRY_SITE_KEY, POSTHOG_KEY)
 
 # ---------- 5: /search/ with filters ----------
 COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
