@@ -1,0 +1,38 @@
+# Core temperatures for meat and poultry (analysis 09.12.2026, item 16). Raw dishes (tartare), cured and ready-cooked meats are left out on purpose.
+@@ 7bfbe051 | Burek
+- bake 220 °C 35–40 min; => bake 220 °C 35–40 min until golden and the filling reaches core ≥ 75 °C;
+@@ 9d729004 | Bakalca
+- simmer 1 h 30 min until saucy; => simmer 1 h 30 min until the lamb is tender and the sauce coats (core ≥ 75 °C);
+@@ 3956fbaa | Pašticada
+- Braise covered 160 °C 3 h until tender; => Braise covered 160 °C 3 h until tender (core ≥ 75 °C, a skewer slides in without resistance);
+@@ 4a503307 | Sarmale
+- bake covered 160 °C 3 h. => bake covered 160 °C 3 h; the filling of a centre roll must reach core ≥ 75 °C.
+@@ 4e6bbd39 | Teleća čorba
+- add okra and meat; simmer 20 min. => add okra and meat; simmer 20 min (core of the meat ≥ 75 °C).
+@@ ff1ab9a0 | Ciorbă de burtă
+- Bring the stock and tripe back to the boil. => Bring the stock and tripe back to the boil (tripe core ≥ 75 °C).
+@@ 04f34c7d | Salată de boeuf
+- Simmer beef in salted water 2 h until tender; => Simmer beef in salted water 2 h until tender (core ≥ 75 °C);
+@@ 313e8b53 | Bobotie
+- Bake 180 °C 35 min until set and golden. => Bake 180 °C 35 min until set and golden; core ≥ 75 °C in the centre of the tray.
+@@ acb562f8 | Geschnetzeltes
+- Return veal 1 min without boiling; => Return veal and heat through 1–2 min just below the boil to core ≥ 63 °C (thin strips, whole muscle);
+@@ d58946fc | Gumbo
+- tomato, Cajun spice, bay; simmer 1 h. => tomato, Cajun spice, bay; simmer 1 h (chicken core ≥ 75 °C).
+@@ 41d9face | Texas chili
+- simmer covered 2–2.5 h until tender. => simmer covered 2–2.5 h until tender (core ≥ 75 °C).
+@@ c7510a51 | Beef cheek
+- braise covered 150 °C 3½ h. => braise covered 150 °C 3½ h until a skewer slides in (core ≥ 75 °C).
+- Cool in the liquor; lift; => Cool in the liquor to below 10 °C within 90 min (blast chiller); lift;
+@@ f309da56 | Venison ragù
+- simmer covered 2½ h until tender. => simmer covered 2½ h until tender (core ≥ 75 °C).
+@@ aaab142f | Sausage gravy
+- Brown mince well; => Brown mince well, breaking it up, until no pink remains (core ≥ 75 °C);
+@@ 3b7c5cb3 | Lancashire hotpot
+- uncover 160 °C 40 min until golden. => uncover 160 °C 40 min until golden; meat core ≥ 75 °C.
+@@ 4393e524 | Pork belly
+- then 230 °C 20–30 min until skin crackles. => then 230 °C 20–30 min until skin crackles; core ≥ 75 °C (belly needs it for tender fat).
+@@ 6bec081c | Toad in the hole
+- bake 220 °C 30 min — do not open door first 20 min. => bake 220 °C 30 min — do not open door first 20 min; sausage core ≥ 75 °C.
+@@ c57c7047 | Biscuits & sausage gravy
+- brown crumbled meat; => brown crumbled meat until no pink remains (core ≥ 75 °C);

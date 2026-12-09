@@ -1,0 +1,83 @@
+@@ 6124f167
+- simmer in the milk with a little salt 20 min => simmer in the milk with 6 g salt 20 min
+@@ af55b790
+- with the parsnip crisps and a few drops of curry oil. => with 5 g parsnip crisps and 1 g curry oil in drops.
+@@ 2b4f3620
+- sweat shallots in a little butter; => sweat shallots in 20 g of the butter;
+@@ 0afed907
+- a splash of cream; season. => 10 g cream per portion; season.
+@@ d6067d03
+- Brush with a little melted butter; rest 1 min. => Brush with 4 g melted butter per portion; rest 1 min.
+@@ 45ff062b
+- Loosen the crème fraîche with a pinch of salt. => Loosen the crème fraîche with 1 g salt.
+@@ 86bf9d1f
+- bind with mustard and a little reduced braise; => bind with mustard and 80 g reduced braising liquor;
+@@ 6af1675e
+- finish with a pinch (0.3 g) of fleur de sel; => finish with 0.3 g fleur de sel;
+@@ 1da42444
+- dissolve in a little warm custard; => dissolve in 50 g of the custard warmed to 50 °C;
+@@ 01b0cd8b
+- Mix the potato flour with a little cold water. => Mix the potato flour with 60 g of the cold water.
+@@ 7bce200f
+- 25 g whipped cream and a little orange zest on top; => 25 g whipped cream and 0.3 g orange zest on top;
+@@ 42f7912a
+- at room temperature with a little extra olive oil. => at room temperature with 3 g extra olive oil.
+@@ 7a59fb7d
+- Whisk tahini with lemon, water and a pinch of salt => Whisk tahini with lemon, water and 2 g salt
+@@ c98f19b9
+- toss with chopped parsley and a pinch of salt. => toss with chopped parsley and 2 g of the salt.
+@@ f81d4eaa
+- Fry the almonds in a little oil at 160 °C until golden; => Fry the almonds in 15 g oil at 160 °C until golden;
+@@ fd7f455c
+- Mix the starch with a little cold milk; => Mix the starch with 100 g of the cold milk;
+- the mastic ground with a pinch of the sugar; => the mastic ground with 2 g of the sugar;
+@@ afc10dc4
+- Whisk the tahini with a little water and salt to a thin drizzle. => Whisk the tahini with 30 g water and 1 g of the salt to a thin drizzle.
+- 6 g tahini drizzled over and a little mint, => 6 g tahini drizzled over and 1 g mint,
+@@ 16f6a736
+- Fry the almonds in a little butter until golden; => Fry the almonds in 20 g of the butter until golden;
+@@ cf1eccaf
+- with 10 g honey and a little butter. => with 10 g honey and 5 g butter.
+@@ b0fc333e
+- cut the peel in 6 mm batons with a little pith. => cut the peel in 6 mm batons, keeping 2 mm of pith.
+@@ 9796b6cd
+- flick a little cocoa through a dry brush => flick the 2 g cocoa through a dry brush
+@@ 058e33c3
+- fry in a little oil 2 min. => fry in 20 g oil 2 min.
+@@ d5e89cdf
+- adding water as needed, to a fine paste. => adding the 80 g water 20 g at a time, to a fine paste.
+@@ c59a3970
+- with coriander and a few drops of chilli oil. => with 1.5 g coriander and 2 g chilli oil.
+@@ ee596d7b
+- Beat the eggs with a little sugar and salt; => Beat the eggs with 10 g sugar and 1 g salt;
+@@ ebe761c1
+- on top with a little broth, => on top with 20 g broth,
+@@ 6fcc262f
+- sear negi; add a little beef; pour warishita. => sear negi; add 30 g beef per guest; pour warishita.
+@@ 1007bdfb
+- thicken with the starch slaked in a little water. => thicken with the starch slaked in 20 g of the water.
+@@ 852c9548
+- Wok: a little oil, chillies and Sichuan pepper 10 s; => Wok: 15 g oil, chillies and Sichuan pepper 10 s;
+@@ 1558ea3a
+- Fry the doubanjiang, garlic and ginger in a little oil 1 min => Fry the doubanjiang, garlic and ginger in 30 g oil 1 min
+- thicken lightly with a little slaked starch. => thicken lightly with 8 g corn starch slaked in 20 g water.
+@@ 9c8d3d00
+- with a splash of water to a thin coating. => with 60 g water to a thin coating.
+@@ bb2d2be5
+- coriander and chilli; splash of soy. => coriander and chilli; 2 g soy per roll.
+@@ bdec3665
+- wipe with a little oil. => wipe with 1 g oil per batch.
+@@ 6940ad43
+- Season with fish sauce and a little palm sugar; => Season with the 100 g fish sauce and 20 g palm sugar;
+@@ 15421e0a
+- with shrimp paste and a little of the oil to a paste. => with shrimp paste and 100 g of the oil to a paste.
+@@ 7814e507
+- torn lime leaves and a splash of water; => torn lime leaves and the 100 g water;
+@@ d1269735
+- parboil with a handful of rice 20 min => parboil with the 30 g rice 20 min
+@@ bd3c730e
+- cover with a splash of water and steam 8 min => add 30 g water per pan, cover and steam 8 min
+@@ 4faf1202
+- with mitsuba and a few drops of ginger juice. => with 1.5 g mitsuba and 1 g ginger juice.
+@@ b8e59242
+- blanch 2 min with a splash of vinegar; => blanch 2 min with 20 g vinegar per 2 L water;

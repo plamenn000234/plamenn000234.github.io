@@ -1,0 +1,83 @@
+# Vague amounts in methods replaced with grams from the card's own ingredient list (analysis 09.12.2026, item 17).
+@@ 99086fbf
+- Sharpen with vinegar to taste; => Sharpen with the 40 g vinegar (start with 30 g, add the rest to a clear sour note);
+@@ 4a503307
+- pepper, little salt. => pepper and 8 g of the salt (the kraut and ribs add salt).
+@@ 08cb2fd4
+- Finish with parsley, spearmint and vinegar to taste. => Finish with 15 g parsley, 2 g spearmint and 15 g vinegar.
+@@ e58bd034
+- into the aubergine little by little with a wooden spoon, => into the aubergine in a thin stream (about 10 g at a time) with a wooden spoon,
+@@ a729c08b
+- season with a little salt; => season with 10 g of the salt;
+@@ fe57944f
+- Season the strained yoghurt with a little salt and the leftover dried mint; => Season the strained yoghurt with 2 g salt and the leftover dried mint;
+@@ 7c226fc4
+- black pepper and a dash of vinegar; => 0.3 g black pepper and 3 g vinegar;
+@@ 4aebfc0a
+- a lemon slice and a little oil. => a lemon slice and 10 g oil.
+@@ 0c2e8965
+- only as much of the water as needed to a thick, => 80–120 g of the water (add the last 40 g only if needed) to a thick,
+@@ 63eb1832
+- rub with lemon juice and a little salt. => rub with the 40 g lemon juice and 8 g of the salt.
+@@ 9cd6512f
+- Mix flours, water and a pinch of yeast; => Mix flours, water and the 2 g yeast;
+@@ 3ec0670b
+- Sprinkle a little grated nutmeg on top of each glass. => Sprinkle 0.1 g grated nutmeg on top of each glass.
+@@ e3f2df52
+- braise with a little kibbeh and water 15 min => braise with 20 g kibbeh and 100 g water 15 min
+@@ a3dd0e55
+- mixing as little as possible; => mixing only until it comes together (about 20 s);
+@@ 0b8ebb4b
+- For later service toss in a little butter; => For later service toss in 20 g of the butter;
+@@ ebe5fa50
+- add a few drops of truffle oil and the microgreens. => add 1 g truffle oil and 2 g microgreens per portion.
+@@ 21082fe1
+- ladle in a little cooking water to keep it creamy. => ladle in 100 g cooking water to keep it creamy.
+@@ bb3bb4e3
+- paprika and a pinch of salt with the milk => paprika and 3 g salt with the milk
+@@ 510c31c4
+- in a warm bowl with a little pot likker. => in a warm bowl with 30 g pot likker.
+@@ bf06c38a
+- Hold sliced turkey covered with a little stock => Hold sliced turkey covered with 150 g stock
+@@ 73736601
+- scoop out a little crumb. => scoop out about 50 g crumb from each loaf.
+@@ b175317c
+- slaked in a little cold milk; => slaked in 30 g of the cold milk;
+@@ ffce25b8
+- dice 2 cm; splash with the vinegar. => dice 2 cm; sprinkle with the 20 g vinegar.
+@@ 30d61579
+- boil the water with a little salt; => boil the water with 6 g salt;
+@@ a2878323
+- splash with wine; drizzle with honey. => spoon over the 50 g wine; drizzle with the 60 g honey.
+@@ 7619f7be
+- a handful at a time, stirring until smooth; => in 100 g additions, stirring until smooth;
+@@ cf71e1e9
+- whisk in the cheese a handful at a time until smooth; => whisk in the cheese in 80 g additions until smooth;
+@@ de18ec24
+- Crush the garlic into 40 g water with a little oil; => Crush the garlic into 40 g water with 10 g oil;
+@@ 65c010b1
+- Heat ragout with a splash of pasta water, => Heat ragout with 30 g pasta water per portion,
+@@ be5d7672
+- add penne and a splash of pasta water; => add penne and 30 g pasta water per portion;
+@@ 59417f9f
+- toss spaghetti with pesto and a splash of pasta water; => toss spaghetti with pesto and 30 g pasta water per portion;
+@@ 532a27af
+- Wrap beetroot in foil with salt and a little oil; => Wrap beetroot in foil with 4 g salt and 20 g of the oil;
+- Toss walnuts with honey and a pinch of salt; => Toss walnuts with honey and 1 g salt;
+@@ 9f093180
+- a dash of Angostura on top, => 0.6 g (1 dash) Angostura on top,
+@@ bd6ac331
+- in a warm dish with a little of the liquor. => in a warm dish with 20 g of the liquor.
+@@ cf462abe
+- vanilla ice cream and a pinch of salt flakes. => vanilla ice cream and 0.3 g salt flakes.
+@@ ee92b003
+- brush cut sides with a little melted butter. => brush cut sides with 20 g of the melted butter.
+- Taste: sweet, smoky, a little salty. => Taste: sweet, smoky and lightly salty.
+@@ 18bd2a1b
+- with a little vinegar 3 min => with 50 g vinegar per 2 L water, 3 min
+@@ f70179e1
+- Warm black beans with a little salsa; => Warm black beans with 150 g of the salsa;
+@@ b9d1428e
+- Toss the berries with a little honey. => Toss the berries with 40 g of the honey.
+@@ 5d845ee4
+- season with a pinch of salt. => season with 0.3 g salt per fritter.
