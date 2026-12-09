@@ -120,7 +120,7 @@ ENQ_OPTS = {"en": ["Free start: 5 recipes", "Tech cards for my menu", "Banquet o
             "es": ["Primer paso gratis: 5 recetas", "Fichas técnicas para mi carta", "Banquete o evento", "Una carta nueva", "Apertura o auditoría de cocina", "Otra cosa"],
             "de": ["Kostenloser Einstieg: 5 Rezepte", "Rezepturen für meine Karte", "Bankett oder Event", "Eine neue Karte", "Küchenstart oder Audit", "Etwas anderes"]}
 # 14: messengers next to the form; shown only once set (Plamen gives the work number or the Telegram name)
-WHATSAPP = ""   # digits only, with country code, e.g. "359888123456"
+WHATSAPP = "359888745995"   # digits only, with country code, e.g. "359888123456"
 TELEGRAM = ""   # user or bot name without @
 
 LIB_LINKS = [("Search with filters", "/search/"), ("Event planners", "/plan/"), ("Holiday menus", "/holidays/"), ("New this month", "/new/"), ("Tech card standard", "/standard/")]
