@@ -795,11 +795,12 @@ def main():
     open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
     open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
-    open(os.path.join(OUT, "s.css"), "w").write(P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS))
+    css_all = P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS)
+    open(os.path.join(OUT, "s.css"), "w").write(css_all)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS + G.OBS_JS + G.GOAL_JS); V["h"] = h((HEADER_JS + G.OBS_JS + G.GOAL_JS).encode())
     open(os.path.join(OUT, "sw.js"), "w").write(G.SW_JS)
-    V["css"] = h((CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS).encode()); V["js"] = h(SCALE_JS.encode())
+    V["css"] = h(css_all.encode())  # the whole written file: polish/search CSS changes used to keep the old ?v= (phones kept the old file); V["js"] = h(SCALE_JS.encode())
 
     urls, by_folder = ["/", "/recipes/", "/services/"], {}
     recipe_url = {}
