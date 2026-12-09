@@ -43,6 +43,8 @@ CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "E
 SKIP_FOLDERS = {"My recipes"}
 
 e = lambda s: html.escape(str(s), quote=True)
+sec_en = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g or "") or (g or "")  # "Mains (Plats & Hauptgerichte)" -> "Mains"
+sec_nat = lambda g: (re.search(r"\((.*)\)\s*$", g or "") or [None, ""])[1]
 
 # a generic first part ("Canapé · Brie & Cranberry Filo Parcel", "Menu I · 2 Cold · Venison Tartare · …") would make
 # 150 list rows, titles and addresses read "Canapé" / "Menu I": the dish leads, the kind becomes the line below (as in the app)
@@ -79,6 +81,8 @@ HEADERS = """/*
 /s.css
   Cache-Control: public, max-age=31536000, immutable
 /s.js
+  Cache-Control: public, max-age=31536000, immutable
+/h.js
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=2592000
@@ -163,12 +167,18 @@ def fmt_g(g):
     return f"{round(g * 10) / 10:g} g"
 
 
+ENG = "tools/site-data/eng"  # the site's engraved icons (the app gets the same set with its next release)
+# which engraving stands for each calculator and each "What it does" card
+TOOL_ICON = {"cost": "cost", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
+FEAT_ICON = ["tool/ratios", "tool/convert", "tool/shelf", "tool/bakers", "tool/oven", "dish/celebrate"]
+
+
 def folder_icons():
     src = open(os.path.join(ROOT, "app/src/core/constants.ts"), encoding="utf-8").read()
     m = re.search(r"export const FST[^=]*=\{(.*?)\};", src, re.S)
     a = re.search(r"export const DISHA[^=]*=\{(.*?)\};", src, re.S)
     alias = dict(re.findall(r'(\w+):"(\w+)"', a.group(1))) if a else {}
-    have = {f[:-5] for f in os.listdir(os.path.join(ROOT, "img/dish")) if f.endswith(".webp")}
+    have = {f[:-5] for f in os.listdir(os.path.join(ROOT, ENG, "dish")) if f.endswith(".webp")}
     def pic(v):  # same aliases as the app (snow -> fondue ...); never a missing file
         v = alias.get(v, v)
         return v if v in have else "pot"
@@ -293,7 +303,60 @@ header.top .logo,nav.m a,.lng a{min-height:40px;display:inline-flex;align-items:
 @media(prefers-reduced-motion:no-preference){.how>.fgo{transition:transform .7s cubic-bezier(.3,1.35,.5,1)}}
 """
 
-SCALE_JS = """(function(){document.querySelectorAll(".yt").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;var d=document.createElement("div");d.className="yt";d.style.cursor="default";d.appendChild(f);b.replaceWith(d)},{once:true})})})();
+NEW_CSS = r""".tl span{display:grid;gap:6px}.tl b{font-size:16px}
+@media(min-width:700px){.cgrid.big{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.scale{flex-wrap:nowrap;gap:8px}.scale .btn.pr{display:none}.scale .btn.sh{min-height:40px;padding:0 14px}.scale input{width:76px}}
+.cgrid .coll{min-width:0}.cgrid .coll b{overflow-wrap:anywhere}
+@media(max-width:600px){.cgrid.big .coll{padding:12px 10px}.cgrid.big .coll img{width:52px;height:52px}.cgrid.big .coll b{font-size:15px}.hs{width:34px;height:34px;margin:0 -4px}nav.m{gap:8px}}
+.tools{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.tl{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}.tl img{width:72px;height:72px}
+.fh .fhi{width:64px;height:64px;flex:none}.fh{justify-content:flex-start}.fh .fgo{margin-left:auto}
+.tf{margin:8px 0 4px}
+.enq{display:grid;gap:10px 14px;grid-template-columns:1fr 1fr;margin-top:14px}.enq label{display:grid;gap:4px;font-size:13px;font-weight:600;opacity:.9}.enq .wide{grid-column:1/-1}.enq input,.enq select,.enq textarea{font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid #3A4048;background:#1B1F25;color:#F4F5F7}@media(max-width:600px){.enq{grid-template-columns:1fr}}
+.cta .enq .btn:not(.p){background:transparent;color:inherit;border-color:#3A4048}
+.hs{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:transparent;color:var(--ink2);cursor:pointer;border-radius:50%}.hs:hover{background:var(--bg)}
+.hsd{position:fixed;inset:0;z-index:40;background:rgba(10,12,15,.55);display:flex;justify-content:center;align-items:flex-start;padding:70px 12px 12px}.hsd[hidden]{display:none}.hsb{width:min(640px,100%);max-height:calc(100vh - 90px);overflow:auto;background:var(--bg);border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.hsb .cf{margin:0 0 10px}.hsb ul.list a{padding:10px 14px}
+.denote{background:var(--accs);color:var(--ink);border-radius:12px;padding:10px 14px}
+
+.ico{object-fit:contain}
+@media (prefers-color-scheme:dark){.ico{background:#EDE7DD;border-radius:50%;padding:6%}}
+.cgrid .coll{padding:12px 14px}.cgrid .coll img{width:56px;height:56px}.cgrid.big .coll{padding:18px}.cgrid.big .coll img{width:84px;height:84px}.cgrid.big .coll b{font-size:17px}
+.cgh{margin-top:34px}.cgh small,.grp h2 small{font-weight:500;font-size:14px;color:var(--muted)}
+body:has(.cgrid,.list.grid,.tools) .w{max-width:1200px}
+.feat{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.feat .fi{width:72px;height:72px;display:block;margin:-4px 0 6px -4px}
+@media(min-width:900px){.feat{grid-template-columns:repeat(3,1fr)}}
+.shw{position:relative}.shots{scroll-snap-type:x mandatory;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}.shots img{scroll-snap-align:start}
+.sha{position:absolute;top:calc(50% - 26px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:26px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:none}.sha.l{left:-14px}.sha.r{right:-14px}.sha[disabled]{opacity:0;pointer-events:none}
+@media(hover:hover) and (min-width:700px){.sha{display:block}}
+.dg{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3F7D3A;background:#E6F1E2;border-radius:6px;padding:1px 6px;margin-left:4px}.dg.vg{color:#2F6B2A}
+@media (prefers-color-scheme:dark){.dg{background:#1E2E1C;color:#9ED493}}
+.rh{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0 8px}
+.rh h1{margin:6px 0 8px}.rh .lead{margin:0 0 8px;font-size:17px}.ser{margin:0;font:600 12px var(--num);letter-spacing:.06em;color:var(--muted)}
+.rhi{width:128px;height:128px}@media(max-width:600px){.rh{grid-template-columns:1fr;padding:16px}.rhi{position:absolute;opacity:0;width:0;height:0}.rh h1{font-size:30px}}
+.chip.al{background:#FFF4E5;border-color:#F3D3A6;color:#8A4B00}@media (prefers-color-scheme:dark){.chip.al{background:#2E2214;border-color:#5A4223;color:#F2C383}}
+.paper{background:#FFFDF9;color:#1A1A1A;border-color:#EAE3D8;--line:#EEE7DC;--muted:#7A7468;--ink:#1A1A1A;box-shadow:0 10px 30px rgba(0,0,0,.06)}.paper h2,.paper h3{color:#1A1A1A}
+.sact{display:inline-flex;gap:8px;margin-left:auto}.scale .btn{min-height:42px}
+.rj{display:none;gap:8px;overflow-x:auto;margin:4px 0 12px;scrollbar-width:none}.rj a{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600}
+@media(max-width:860px){.rj{display:flex}.scale{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line)}.scale .note{display:none}.sact{margin-left:auto}#ing,#met,#alg,#nut{scroll-margin-top:72px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:30}
+.calcs .btn img{width:28px;height:28px;margin-left:-8px}
+"""
+
+HEADER_JS = """(function(){var i=document.querySelector("input.tf"),w=document.querySelector("[data-tf]");if(!i||!w)return;function f(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}i.addEventListener("input",function(){var q=f(i.value.trim());w.querySelectorAll(".tfs").forEach(function(sec){var k=0;sec.querySelectorAll("tbody tr,li").forEach(function(r){var ok=!q||f(r.textContent).indexOf(q)>=0;r.hidden=!ok;if(ok)k++});sec.hidden=!k})})})();
+(function(){var b=document.querySelector(".hs");if(!b)return;var d,i,out,idx=null,busy=0;
+function fold(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function load(){if(idx||busy)return;busy=1;fetch(b.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+"/";x[3]=j.c[x[3]];return[x,fold(x[0]+" "+x[1]+" "+x[3]+" "+x[5])]});busy=0;go()}).catch(function(){busy=0})}
+function go(){var q=fold(i.value.trim());if(q.length<2){out.innerHTML="";return}if(!idx){load();return}var w=q.split(/\\s+/),hit=[];for(var n=0;n<idx.length&&hit.length<200;n++){var h=idx[n][1],ok=true;for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0){ok=false;break}if(ok)hit.push(idx[n][0])}function sc(x){var t=fold(x[0]);return t.indexOf(q)==0?0:t.indexOf(q)>=0?1:2}hit=hit.map(function(x,k){return[sc(x),k,x]}).sort(function(a,c){return a[0]-c[0]||a[1]-c[1]}).slice(0,30).map(function(z){return z[2]});
+out.innerHTML=hit.length?hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+"<small>"+esc(x[3])+(x[4]?" · "+x[4]+" kcal":"")+"</small></a></li>"}).join(""):'<li class="none">'+esc(b.dataset.none)+"</li>"}
+function close(){d.hidden=true;b.focus()}
+b.addEventListener("click",function(){if(!d){d=document.createElement("div");d.className="hsd";d.innerHTML='<div class="hsb" role="dialog" aria-modal="true" aria-label="'+esc(b.getAttribute("aria-label"))+'"><input class="cf" type="search" autocomplete="off" placeholder="'+esc(b.dataset.ph)+'" aria-label="'+esc(b.dataset.ph)+'"><ul class="list"></ul></div>';document.body.appendChild(d);i=d.querySelector("input");out=d.querySelector("ul");i.addEventListener("input",go);d.addEventListener("click",function(ev){if(ev.target==d)close()});d.addEventListener("keydown",function(ev){if(ev.key=="Escape")close()})}d.hidden=false;load();i.focus()})})();
+"""
+
+SCALE_JS = """(function(){document.querySelectorAll("form.enq").forEach(function(f){f.addEventListener("submit",function(ev){ev.preventDefault();var b=[].map.call(f.querySelectorAll("label"),function(l){var x=l.querySelector("input,select,textarea");return x.value.trim()?l.querySelector("span").textContent+": "+x.value.trim():""}).filter(Boolean).join("\\n");location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(f.dataset.subj)+"&body="+encodeURIComponent(b+"\\n")})})})();
+(function(){var d=document.querySelector(".denote");if(d&&(location.hash=="#de"||/^de/i.test(navigator.language||"")))d.hidden=false})();
+(function(){var sh=document.getElementById("shots");if(sh){var bs=document.querySelectorAll(".sha");function up(){bs[0].disabled=sh.scrollLeft<8;bs[1].disabled=sh.scrollLeft+sh.clientWidth>=sh.scrollWidth-8}bs.forEach(function(b){b.addEventListener("click",function(){sh.scrollBy({left:+b.dataset.d*sh.clientWidth*.8,behavior:"smooth"})})});sh.addEventListener("scroll",up,{passive:true});up()}
+document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],t=document.title;function toast(){var d=document.createElement("div");d.className="toast";d.textContent=b.dataset.share;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(toast)}})})})();
+(function(){document.querySelectorAll(".yt").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;var d=document.createElement("div");d.className="yt";d.style.cursor="default";d.appendChild(f);b.replaceWith(d)},{once:true})})})();
 (function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
 (function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n,L=document.documentElement.lang||'en';function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
@@ -370,7 +433,31 @@ def countdown(lang):
 
 
 # phone header: short words, so Chef services fits next to tech cards and calculators
+CGROUP = {'Breakfast': 'dish', 'Brunch & Eggs': 'dish', 'Starters': 'dish', 'Soups': 'dish', 'Salads': 'dish', 'Main Courses': 'dish', 'Vegetarian Mains': 'dish', 'Sides': 'dish', 'Sauces': 'dish', 'Stocks, Fonds & Consommés': 'dish', 'Grill & Steak': 'dish', 'BBQ & Smokehouse': 'dish', 'Game': 'dish', 'Seafood & Raw Bar': 'dish', 'Whole Fish & Shellfish': 'dish', 'Burgers': 'dish', 'Sandwiches': 'dish', 'Street Food': 'dish', 'Cheese Course & Trolley': 'dish', 'Breakfast Preserves': 'dish', 'Adriatic & Balkan': 'cuisine', 'African': 'cuisine', 'Alpine': 'cuisine', 'American Diner & Southern': 'cuisine', 'British & Irish Pub': 'cuisine', 'Caribbean': 'cuisine', 'Creole': 'cuisine', 'Eastern European': 'cuisine', 'French': 'cuisine', 'Georgian & Caucasus': 'cuisine', 'German & Austrian': 'cuisine', 'Greek': 'cuisine', 'Indian': 'cuisine', 'Italian': 'cuisine', 'Latin American': 'cuisine', 'Middle Eastern': 'cuisine', 'Nordic': 'cuisine', 'North African': 'cuisine', 'Pan-Asian': 'cuisine', 'Persian': 'cuisine', 'Portuguese': 'cuisine', 'Spanish & Tapas': 'cuisine', 'Turkish': 'cuisine', 'Dim Sum & Cantonese Roast': 'cuisine', 'Kaiseki & Izakaya': 'cuisine', 'Sushi & Japanese Counter': 'cuisine', 'Robata & Nikkei': 'cuisine', 'Ramen & Noodle Bar': 'cuisine', 'Hot Pot, Shabu-Shabu & Table Cooking': 'cuisine', 'Plated Banquet & Wedding': 'event', 'Buffet': 'event', 'Canapés': 'event', 'Bowl Food & Flying Dishes': 'event', 'Live Stations': 'event', 'Afternoon Tea': 'event', 'Coffee Breaks & Conference': 'event', 'Iftar & Halal Buffet': 'event', 'Festive & Holidays': 'event', 'Room Service & Snacks': 'event', 'Staff Canteen': 'event', 'Island Resort': 'event', 'Après-Ski': 'event', 'Ski Lunches & Mountain Picnic': 'event', 'Kids Menu': 'event', 'Meal Prep & Grab & Go': 'event', 'Bar & Lounge': 'event', 'Winter Tasting Menus': 'event', 'Modern Fine Dining': 'event', 'Modern Bistro': 'event', 'Plant-Based Tasting Menu': 'event', 'Bakery & Bread': 'pastry', 'Sourdough & Long-Fermentation Bread': 'pastry', 'Viennoiserie Lab': 'pastry', 'Pâtisserie Boutique': 'pastry', 'Asian Pâtisserie': 'pastry', 'Desserts': 'pastry', 'À la Carte Plated Desserts': 'pastry', 'Celebration & Wedding Cakes': 'pastry', 'Gelato & Frozen Desserts': 'pastry', 'Bonbons & Confectionery': 'pastry', 'Sugar & Chocolate Décor': 'pastry', 'Gluten-Free Bakery & Pastry': 'pastry', 'Prep & Mise en Place': 'craft', 'Fine Dining Components': 'craft', 'Garde Manger & Charcuterie': 'craft', 'Salumi & Dry-Curing': 'craft', 'Butchery & Yield Tests': 'craft', 'Fermentation & Pickling': 'craft', 'House Dairy & Cheese-Making': 'craft', 'Marinades': 'craft', 'Sous-Vide & Cook-Chill': 'craft', 'Zero-Waste & By-Product Kitchen': 'craft', 'Wild Mushrooms & Mountain Foraging': 'craft', 'Healthy': 'diet', 'Plant-Based & Free-From': 'diet', 'Special Diets on Request': 'diet', 'Religious & Cultural Diets': 'diet', 'Texture-Modified Meals (IDDSI)': 'diet', 'Drinks': 'drink', 'Classic Cocktails & Bar Spec': 'drink', 'Batch Cocktails & Event Punches': 'drink', 'Zero-Proof & Hot Beverages': 'drink'}
+CG_NAMES = [("dish", "By dish", "Por plato"), ("cuisine", "Cuisines of the world", "Cocinas del mundo"), ("event", "Banquets, events and service styles", "Banquetes, eventos y servicio"),
+            ("pastry", "Pastry, bakery and bread", "Pastelería, bollería y pan"), ("craft", "Kitchen craft", "Técnica de cocina"), ("diet", "Diets", "Dietas"), ("drink", "Drinks", "Bebidas"), ("more", "More", "Más")]
+FEATURED = ["plated-banquet-wedding", "buffet", "canapes", "modern-fine-dining", "french", "italian", "p-tisserie-boutique", "garde-manger-charcuterie", "festive-holidays", "bakery-bread", "breakfast", "sauces"]
+CG_TOP = {"en": "Most used", "es": "Las más usadas"}
+CARDW = {"en": ("Share", "Link copied", "Jump to"), "es": ("Compartir", "Enlace copiado", "Ir a"), "de": ("Teilen", "Link kopiert", "Springen zu")}
+DIETM = {lg: {1: f' <i class="dg">{v}</i>', 2: f' <i class="dg vg">{vg}</i>'} for lg, v, vg in (("en", "veg", "vegan"), ("es", "veg", "vegano"), ("de", "veg", "vegan"))}
 SHORT = {"en": ("Cards", "Tools", "Services"), "es": ("Fichas", "Cálculo", "Servicios"), "de": ("Rezepte", "Rechner", "Service")}
+
+
+HS = {"en": ("Search tech cards", "Search 8,500+ tech cards: dish, product, cuisine", "Nothing found. Try a product or another spelling."),
+      "es": ("Buscar fichas", "Buscar ficha: plato, producto o cocina", "Nada encontrado. Prueba un producto u otra grafía."),
+      "de": ("Rezepturen suchen", "8.500+ Rezepturen durchsuchen (Englisch)", "Nichts gefunden. Versuchen Sie ein Produkt oder eine andere Schreibweise.")}
+ENQ = {"en": ("What do you need?", ["Tech cards for my menu", "A new menu", "Kitchen launch or audit", "Something else"], "Dishes or guests", "City / country", "When", "Anything else", "Chef services enquiry"),
+       "es": ("¿Qué necesitas?", ["Fichas técnicas para mi carta", "Una carta nueva", "Apertura o auditoría de cocina", "Otra cosa"], "Platos o comensales", "Ciudad / país", "Cuándo", "Algo más", "Consulta de servicios"),
+       "de": ("Was brauchen Sie?", ["Rezepturen für meine Karte", "Eine neue Karte", "Küchenstart oder Audit", "Etwas anderes"], "Gerichte oder Gäste", "Stadt / Land", "Wann", "Sonst noch etwas", "Anfrage Chef-Service")}
+
+
+def enquiry(lang, btn):
+    # no server and nothing stored here: the form only fills in an email in the visitor's own mail app
+    q, opts, n, city, when, more, subj = ENQ[lang]
+    f = lambda i, l, t="text", x="": f'<label><span>{l}</span><input name="{i}" type="{t}"{x}></label>'
+    return (f'<form class="enq" data-to="{CONTACT[7:]}" data-subj="{e(subj)}"><label><span>{q}</span><select name="what">{"".join(f"<option>{e(o)}</option>" for o in opts)}</select></label>'
+            f'{f("n", n, "text", " inputmode=numeric")}{f("city", city)}{f("when", when)}<label class="wide"><span>{more}</span><textarea name="more" rows="3"></textarea></label>'
+            f'<div class="acts wide"><button class="btn p" type="submit">{btn}</button><a class="btn" href="{CONTACT}?subject=Chef%20services">chef@toquebook.app</a></div></form>')
 
 
 def promo(lang):
@@ -394,8 +481,9 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
 <meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
-<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}"><span class="lg">{t["cards"]}</span><span class="sh">{SHORT[lang][0]}</span></a><a href="{X.sp('tools', lang)}"><span class="lg">{X.sn('tools', lang)}</span><span class="sh">{SHORT[lang][1]}</span></a><a href="{px}/services/"><span class="lg">{t["serv"]}</span><span class="sh">{SHORT[lang][2]}</span></a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
+<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/#de" if lang == "de" else "/recipes/"}"><span class="lg">{t["cards"]}</span><span class="sh">{SHORT[lang][0]}</span></a><a href="{X.sp('tools', lang)}"><span class="lg">{X.sn('tools', lang)}</span><span class="sh">{SHORT[lang][1]}</span></a><a href="{px}/services/"><span class="lg">{t["serv"]}</span><span class="sh">{SHORT[lang][2]}</span></a><button class="hs" type="button" aria-label="{HS[lang][0]}" data-src="{"/q-es.json" if lang == "es" else "/q.json"}" data-ph="{HS[lang][1]}" data-none="{HS[lang][2]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
+    head = head.replace("</head>", f'<script src="/h.js?v={V.get("h", "")}" defer></script></head>', 1)
     fu = {k: X.sp(k, lang) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams", "about")}
     fn_ = {k: X.sn(k, lang) for k in fu}
     FH = FOOT_H[lang]
@@ -536,8 +624,9 @@ def main():
         if os.path.exists(p): details.update(json.load(open(p, encoding="utf-8")))
 
     # static assets
-    os.makedirs(os.path.join(OUT, "img", "dish"))
-    for f in os.listdir(os.path.join(ROOT, "img/dish")): shutil.copy(os.path.join(ROOT, "img/dish", f), os.path.join(OUT, "img/dish", f))
+    for sub_ in ("dish", "tool"):
+        os.makedirs(os.path.join(OUT, "img", sub_))
+        for f in os.listdir(os.path.join(ROOT, ENG, sub_)): shutil.copy(os.path.join(ROOT, ENG, sub_, f), os.path.join(OUT, "img", sub_, f))
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/toquebook-tech-card-sample.pdf"), os.path.join(OUT, "img/toquebook-tech-card-sample.pdf"))
     shutil.copy(os.path.join(ROOT, "tools/fuego/banquet-hall.webp"), os.path.join(OUT, "img/banquet-hall.webp"))  # the hall before Rive draws it
@@ -585,9 +674,10 @@ def main():
     open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
     open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
-    open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS)
+    open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS + NEW_CSS)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
-    V["css"] = h((CSS.strip() + X.EXTRA_CSS).encode()); V["js"] = h(SCALE_JS.encode())
+    open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS); V["h"] = h(HEADER_JS.encode())
+    V["css"] = h((CSS.strip() + X.EXTRA_CSS + NEW_CSS).encode()); V["js"] = h(SCALE_JS.encode())
 
     urls, by_folder = ["/", "/recipes/", "/services/"], {}
     recipe_url = {}
@@ -734,13 +824,17 @@ def main():
         # tech cards this one refers to ("see the Pâte Sucrée tech card")
         lk = [b for b in (BYID.get(x) for x in d.get("ln") or []) if b and (lang != "es" or b[0] in ES)]
         lnk = (f'<h3>{dict(en="Tech cards used here", es="Fichas técnicas que se usan aquí").get(lang, "")}</h3><ul class="list">' + "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}</a></li>' for b in lk) + "</ul>") if lk else ""
-        body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sub) if sub and lang == "en" else ''}</p>
-<h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>
+        SW = CARDW[lang]
+        algc = "".join(f'<span class="chip al">{e(x)}</span>' for x in alg_names)
+        jump = "".join(f'<a href="#{k}">{v}</a>' for k, v in (("ing", R["ing"]), ("met", R["method"]), ("alg", R["allergens"])) + ((("nut", R["nutr"]),) if nut else ()))
+        body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
+<header class="rh"><div class="rht"><p class="ser">TQ-{rid[:5].upper()} · {e(fname.upper())} · BASE {N}</p><h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>{f'<div class="meta">{algc}</div>' if algc else ''}</div><img class="ico rhi" src="/img/dish/{icons.get(folders[fi][0], 'pot')}.webp" alt="" width="128" height="128"></header>
 {f'<p class="note">{e(yl)}</p>' if yl else ''}
-<div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">{R["scale"]}</span><button class="btn pr" type="button" onclick="print()">{R["print"]}</button></div>
-<div class="two"><section class="card"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}</section><section class="card"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
+<div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><input id="px" type="number" min="1" inputmode="numeric" value="{N}" data-n="{N}"><span class="note">{R["scale"]}</span><span class="sact"><button class="btn sh" type="button" data-share="{e(SW[1])}">{SW[0]}</button><button class="btn pr" type="button" onclick="print()">{R["print"]}</button></span></div>
+<nav class="rj" aria-label="{SW[2]}">{jump}</nav>
+<div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{e(stg)}</p>' if stg else ''}</section></div>
-<h2>{R["allergens"]}</h2>{alg_html}{nut}
+<h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
 <div class="cta fz"><img class="ctaf" src="/fuego/mini.webp" alt="" width="120" height="177" loading="lazy" decoding="async"><h2>{R["cta_h"]}</h2><p>{R["cta_p"]}</p>{get_app_buttons(rid, lang)}</div>
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
 <script src="/s.js" defer></script>"""
@@ -771,14 +865,14 @@ def main():
         if a[0] in ES: recipe_page(a, "es")
 
     # collections
-    cards, cards_es = [], []
+    cards, cards_es, CARD_F = [], [], {}
     for fi, (fname, fslug) in enumerate(folders):
         for lang in ("en", "es"):
             lst = [b for b in by_folder.get(fi, []) if lang == "en" or (b[0] in ES and fslug in ESF)]
             if not lst: continue
             R = RW[lang]; fn = fname_of(fi, lang)
             lst.sort(key=lambda b: name_of(b, lang).lower())
-            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{e(b[3] or "") + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>'
+            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{e(sec_en(b[3])) + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
             groups = {}
             for b in lst: groups.setdefault(b[3] if lang == "en" and b[3] else "", []).append(b)
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
@@ -788,7 +882,7 @@ def main():
                 gn = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
                 items = (f'<input id="cf" class="cf" type="search" placeholder="{dict(en="Filter by dish or product", es="Filtrar por plato o producto")[lang]}" aria-label="Filter">'
                          + '<nav class="jump">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
-                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{e(gn(g) or other)}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
+                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
@@ -798,9 +892,19 @@ def main():
             urls.append(cpath(fi, lang))
             ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]
             if ds: LASTMOD[cpath(fi, lang)] = max(ds)
-            card = f'<a class="card coll" href="{cpath(fi, lang)}"><img src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="44" height="44"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
-            (cards if lang == "en" else cards_es).append(card)
+            card = f'<a class="card coll" href="{cpath(fi, lang)}"><img class="ico" src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="56" height="56"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
+            (cards if lang == "en" else cards_es).append(card); CARD_F[card] = fname
     n_rec = len(recipe_url)
+    def grouped(cl, lang):
+        # 102 collections A–Z gave no place to start: the most used first, then by kind
+        byc = {re.search(r'href="(?:/es)?/c/([^/]+)/', c).group(1): c for c in cl}
+        top = [byc[csl[x]] for x in FEATURED if csl.get(x) in byc][:6]
+        out_ = f'<h2 class="cgh">{CG_TOP[lang]}</h2><div class="grid cgrid big">{"".join(top)}</div>'
+        by = {}
+        for c in cl: by.setdefault(CGROUP.get(CARD_F[c], "more"), []).append(c)
+        for k, en_, es_ in CG_NAMES:
+            if by.get(k): out_ += f'<h2 class="cgh">{en_ if lang == "en" else es_} <small>{len(by[k])}</small></h2><div class="grid cgrid">{"".join(by[k])}</div>'
+        return out_
     # search across every tech card on /recipes/ (and /es/recetas/): a small index loaded when the box gets focus
     def q_index(lang):
         # {"p": address prefix, "c": collection names, "r": [name, descriptor, slug-id, collection, kcal, first ingredients]}
@@ -824,11 +928,11 @@ def main():
         ph = ph.replace("6,945", f"{n_rec:,}")
         return f'<input id="rq" class="cf" type="search" placeholder="{e(ph)}" aria-label="{e(ph)}" data-src="{src}" data-none="{e(none)}" autocomplete="off"><ul id="rr" class="list grid" hidden></ul>'
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}{q_box("en")}<div class="grid cgrid" id="rg">{"".join(cards)}</div><script src="/s.js" defer></script>',
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p>{q_box("en")}<div id="rg">{grouped(cards, "en")}</div><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
-             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p>{q_box("es")}<div class="grid cgrid" id="rg">{"".join(cards_es)}</div><script src="/s.js" defer></script>',
+             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p>{q_box("es")}<div id="rg">{grouped(cards_es, "es")}</div><script src="/s.js" defer></script>',
              None, "es", {"en": "/recipes/", "es": "/es/recetas/"})
         urls.append("/es/recetas/")
     missing = sorted({x[0] for rid in ES for c in details[rid]["c"] for x in c[2] if x[0] not in ING and not re.match(r"^(cooked |total )?yield", x[0], re.I)})
@@ -874,7 +978,6 @@ def main():
     _sl = {x[0]: x[1] for c in details[SAMPLE_ID]["c"] for x in c[2] if isinstance(x[1], (int, float))}
     _sn = next((a for a in rows if a[0] == SAMPLE_ID), [0] * 5)[4] or 10
     bq_pp = [round(_sl[k] / _sn, 2) for k in ("Beef chuck, 3–4 cm dice", "Dry red wine", "Button mushrooms, halved")]
-    FEATURED = ["plated-banquet-wedding", "buffet", "canapes", "modern-fine-dining", "french", "italian", "p-tisserie-boutique", "garde-manger-charcuterie", "festive-holidays", "bakery-bread", "breakfast", "sauces"]
     def featured(cl):
         by = {re.search(r'href="(?:/es)?/c/([^/]+)/', c).group(1): c for c in cl}
         pick = [by[csl[x]] for x in FEATURED if csl.get(x) in by]
@@ -882,13 +985,13 @@ def main():
 
     for lang, T in HOME.items():
         px = PFX[lang]
-        feats = "".join(f'<div class="card"><h3>{h}</h3><p>{x}</p></div>' for h, x in T["feats"])
+        feats = "".join(f'<div class="card"><img class="ico fi" src="/img/{FEAT_ICON[i]}.webp" alt="" width="72" height="72" loading="lazy"><h3>{h}</h3><p>{x}</p></div>' for i, (h, x) in enumerate(T["feats"]))
         page(px + "/", T["title"], T["desc"].format(n=nr if lang == "en" else nr.replace(",", ".")),
              f"""<section class="hero"><div><h1><span class="kick">{T["h1"]}</span>{T["slogan"]}</h1><p class="lead">{T["lead"]}</p>{get_app_buttons(lang=lang)}
 <div class="proof"><span><b>{nr if lang == "en" else nr.replace(",", ".")}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>14</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T, lang)}</section>
-{countdown(lang)}<div class="shots">{shots_html}</div>
+{countdown(lang)}<div class="shw"><div class="shots" id="shots">{shots_html}</div><button class="sha l" type="button" aria-label="Back" data-d="-1">‹</button><button class="sha r" type="button" aria-label="More" data-d="1">›</button></div>
 {promo(lang)}
-<h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
+<h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="28" height="28" loading="lazy">{e(n)}</a>' for k, (u, n) in zip(X.C_ORDER, X.calc_links(lang)))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
 <h2 id="tools">{T["what"]}</h2><div class="grid feat">{feats}</div>
 <div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div>
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid cgrid">{"".join(featured(cards))}</div><p><a href="/recipes/">{T["all"].format(n=len(cards))} →</a></p><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
@@ -908,7 +1011,7 @@ def main():
 <h2>{S["how_h"]}</h2><ol class="how"><span class="fgo" data-mood="0" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>{"".join(f'<li data-cue="{c}"><b>{h}</b><span>{x}</span></li>' for (h, x), c in zip(S["how"], ("heard", "hot", "behind", "celebrate")))}</ol>
 <div class="card sam"><div><h2 style="margin-top:0">{S["sam_h"]}</h2><p>{S["sam_p"]}</p><div class="acts"><a class="btn" href="{recipe_url.get(SAMPLE_ID, "/recipes/")}">{S["sam_a"]}</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>{S["sam_pdf"]}</a></div></div></div>
 <h2>{S["faq_h"]}</h2><div class="faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in S["faq"])}</div>
-<div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p><div class="acts"><a class="btn p" href="{CONTACT}?subject=Chef%20services">{S["btn"]}</a></div></div><p class="note">{S["note"]}</p><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
+<div class="cta"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p>{enquiry(lang, S["btn"])}</div><p class="note">{S["note"]}</p><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
              None, lang, {k: PFX[k] + "/services/" for k in SERV})
         A = ABOUT[lang]; ap = X.sp("about", lang)
         page(ap, A["title"], A["desc"],

@@ -244,6 +244,11 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
     },
 }
 C_ORDER = ["cost", "trim", "yield", "conv", "pans", "salt", "done"]
+TOOL_ICON = {"cost": "cost", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
+TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["trim", "yield"]), ("Cooking", ["done", "salt"]), ("Units and pans", ["conv", "pans"])],
+               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["trim", "yield"]), ("Cocción", ["done", "salt"]), ("Unidades y bandejas", ["conv", "pans"])],
+               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["trim", "yield"]), ("Garen", ["done", "salt"]), ("Einheiten und Behälter", ["conv", "pans"])]}
+FILT = {"en": ("Find a term", "Find a table"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
 
 DONE_ROWS = {
     1: [["Medium (blush pink)", "60–61 °C", "63 °C", "Pale pink, juicy"], ["Well done", "68 °C", "71 °C", "White, no pink"], ["Pork belly, shoulder (slow)", "88–90 °C", "90 °C +", "Pulls apart"]],
@@ -315,7 +320,7 @@ td.num{text-align:right;font-weight:600}
 .art{max-width:720px}.art p,.art li{font-size:17px}
 .kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
 .btn.pr{cursor:pointer;font:inherit;font-weight:700}
-@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb{display:none!important}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
+@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.rj,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
 """
 
 # ---------- glossary ES / DE (EN terms come from learn.json) ----------
@@ -528,15 +533,17 @@ def build(ctx):
             T = C_TXT[k][lang]
             others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
-            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
+            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
                    f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
                    f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
             page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None, lang, calc_url[k], ctx.get("og_tools"))
             urls.append(calc_url[k][lang])
-            cards += f'<a class="card kv" href="{calc_url[k][lang]}"><b>{T["h1"]}</b><small>{T["lead"]}</small></a>'
         h, ld = TOOL_HEAD[lang]
+        for gname, keys in TOOL_GROUPS[lang]:
+            cards += f'<h2 class="cgh">{gname}</h2><div class="grid tools">' + "".join(
+                f'<a class="card kv tl" href="{calc_url[k][lang]}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72" loading="lazy"><span><b>{C_TXT[k][lang]["h1"]}</b><small>{C_TXT[k][lang]["lead"]}</small></span></a>' for k in keys) + "</div>"
         extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
-        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p><div class="grid">{cards}</div>{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
+        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
         urls.append(sp("tools", lang))
 
     # glossary
@@ -547,8 +554,9 @@ def build(ctx):
         for g, items in learn["gloss"]:
             gname = g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi]
             trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td>{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
-            secs += f'<h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div>'
-        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p>{secs}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
+            secs += f'<section class="tfs"><h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
+        jmp = "".join(f'<a href="#{re.sub(r"[^a-z]+", "-", g.lower())}">{e(g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi])}</a>' for g, _ in learn["gloss"])
+        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p><input class="cf tf" type="search" placeholder="{FILT[lang][0]}" aria-label="{FILT[lang][0]}"><nav class="jump">{jmp}</nav><div data-tf>{secs}</div><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
         urls.append(sp("gloss", lang))
 
     # articles
@@ -600,9 +608,9 @@ def build(ctx):
                  f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
             urls.append(u)
             items += f'<li><a href="{u}">{e(x["t"])}<small>{e(caps)}</small></a></li>'
-        if items: idx += f'<h2>{e(m["t"])}</h2><ul class="list grid">{items}</ul>'
+        if items: idx += f'<section class="tfs"><h2 id="m{len(idx)}">{e(m["t"])}</h2><ul class="list grid">{items}</ul></section>'
     page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
-         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p>{idx}')
+         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><nav class="jump">{"".join(f'<a href="#{i_}">{t_}</a>' for i_, t_ in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', idx))}</nav><div data-tf>{idx}</div>')
     urls.append("/reference/")
 
     # holiday menus (English)
@@ -633,7 +641,7 @@ def build(ctx):
         plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in src["plan"]) + "</tbody></table></div>") if src.get("plan") else ""
         n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
         page(u, f"{name}: tech cards, banquet menu and prep plan | Toquebook", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
-             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{secs}'
+             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{('<p class="np"><button class="btn" type="button" onclick="print()">Print the menu and prep plan</button></p>') if menu or plan else ""}<div class="hsecs">{secs}</div>'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
         hl.append((s["from"] if s["to"] >= today else "9" + s["from"], f'<a class="card kv" href="{u}"><b>{e(name)}</b><small>{e(s["eyebrow"])} · {n_cards} tech cards</small></a>'))
