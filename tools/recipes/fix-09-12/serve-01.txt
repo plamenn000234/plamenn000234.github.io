@@ -1,0 +1,95 @@
+# Final step of every dish card is "To serve:" (analysis 09.12.2026, item 18): the serving step moves to the end of the card.
+@@ 7af757d2
+x To serve: 1 roll (≈220 g) cut on the bias, 40 g tartare sauce in a ramekin, lemon wedge and fries alongside.
++ To serve: 1 roll (≈220 g) cut on the bias, 40 g tartare sauce in a ramekin, lemon wedge and fries alongside.
+@@ 4b295af4
+x To serve: 1 schnitzel (≈220 g) on a warm plate with 40 g tartar sauce, a lemon wedge and 200 g potato salad or fries.
++ To serve: 1 schnitzel (≈220 g) on a warm plate with 40 g tartar sauce, a lemon wedge and 200 g potato salad or fries.
+@@ 0c2e8965
+x To serve: 4 fritters (≈ 90 g) on a warm plate with 33 g pepper dip in a ramekin and pap on the side.
++ To serve: 4 fritters (≈ 90 g) on a warm plate with 30 g pepper dip in a ramekin; serve hot within 5 min of frying.
+@@ 00ed8a93
+x To serve: 330 g pilau on a warm plate with 60 g kachumbari on the side.
++ To serve: 330 g pilau on a warm plate with 60 g kachumbari on the side.
+@@ 3f2abd46
+x To serve: 200 g raw cubes per guest on a chilled plate, with 4 sauces × 25 g and boiled potatoes or bread.
++ To serve: 200 g raw cubes per guest on a chilled plate, with 4 sauces × 25 g and boiled potatoes or bread.
+@@ 905767dd
+x To serve: one 220 g bone-in rib on a board with 30 g pickled red onion and white bread.
++ To serve: one 220 g bone-in rib on a board with 30 g pickled red onion and white bread.
+@@ 2a9007be
+x To serve: one 200 g wedge on a warm plate, extra chipotle butter brushed over, 20 g pickled shallot on top.
++ To serve: one 200 g wedge on a warm plate, extra chipotle butter brushed over, 20 g pickled shallot on top.
+@@ 6cd60277
+x To serve: 300 g (≈ 4 bones) on a board with extra glaze brushed on at the pass.
++ To serve: 300 g (≈ 4 bones) on a board with extra glaze brushed on at the pass.
+@@ b2bf084b
+x To serve: 110 g rice, 1 prawn, 2 mussels, squid rings, parsley and a lemon wedge, 6 g aioli on top; serve at ≥ 63 °C within 30 min.
++ To serve: 110 g rice, 1 prawn, 2 mussels, squid rings, parsley and a lemon wedge, 6 g aioli on top; serve at ≥ 63 °C within 30 min.
+@@ be9e0701
+x To serve: one toast (60 g), 125 g smash, 80 g halloumi, a poached egg and 3 g dukkah.
++ To serve: one toast (60 g), 125 g smash, 80 g halloumi, a poached egg and 3 g dukkah.
+@@ 6d9b360e
+x To serve: 4 shrimp (≈120 g) standing tail-up beside 35 g mango–chilli dip and a lime wedge.
++ To serve: 4 shrimp (≈120 g) standing tail-up beside 35 g mango–chilli dip and a lime wedge.
+@@ a116b6c5
+x To serve: 5 balls (≈90 g) hot in a basket with 20 g tamarind chutney for dipping.
++ To serve: 5 balls (≈90 g) hot in a basket with 20 g tamarind chutney for dipping.
+@@ d22c2f73
+x To serve: 300 g curry (2 pieces chicken, potato, sauce) in a warm bowl with 1 buss-up-shut roti (≈105 g) folded alongside.
++ To serve: 300 g curry (2 pieces chicken, potato, sauce) in a warm bowl with 1 buss-up-shut roti (≈105 g) folded alongside.
+@@ 47737811
+x To serve: toss 230 g vegetables and mango with 15 g dressing, top with 110 g chicken, 8 g peanuts and coriander leaves in a wide bowl.
++ To serve: toss 230 g vegetables and mango with 15 g dressing, top with 110 g chicken, 8 g peanuts and coriander leaves in a wide bowl.
+@@ 47ad6b4b
+x To serve: one parcel on a warm plate, opened at the table.
++ To serve: 1 parcel (200 g: 150 g fish, 50 g chutney) on a warm plate, opened at the table; serve at once above 63 °C.
+@@ b4caf417
+x To serve: 5 rings (≈130 g) stacked on a warm plate, 30 g salted caramel in a dip pot, a scoop of vanilla ice cream optional.
++ To serve: 5 rings (≈130 g) stacked on a warm plate, 30 g salted caramel in a dip pot, a scoop of vanilla ice cream optional.
+@@ 9054d9a8
+x To serve: 110 g per portion: 85 g salmon with crust on a warm plate, 25 g sauce alongside, lemon wedge.
++ To serve: 110 g per portion: 85 g salmon with crust on a warm plate, 25 g sauce alongside, lemon wedge.
+@@ 83f63ac6
+x To serve: 160 g salad piled in a bowl with 28 g dressing, 6 g peanuts on top.
++ To serve: 160 g salad piled in a bowl with 28 g dressing, 6 g peanuts on top.
+@@ d00f586e
+x To serve: one clay pot with 350 g boiling broth on a burner, a platter of 110 g meat and 170 g vegetables and noodles per diner.
++ To serve: one clay pot with 350 g boiling broth on a burner, a platter of 110 g meat and 170 g vegetables and noodles per diner.
+@@ 48e9de07
+x To serve: 365 g bowl with a spoon of rice offered at the end (oiimeshi) to wipe the bowl.
++ To serve: 365 g bowl with a spoon of rice offered at the end (oiimeshi) to wipe the bowl.
+@@ 9478aac7
+x To serve: 6 prawns (≈120 g) on a warm plate with 60 g kachumber, 25 g mint chutney and a lemon wedge.
++ To serve: 6 prawns (≈120 g) on a warm plate with 60 g kachumber, 25 g mint chutney and a lemon wedge.
+@@ deafd94e
+x To serve: 280 g curry beside 120 g freekeh in a warm bowl. Vegan (contains gluten from freekeh).
++ To serve: 280 g curry beside 120 g freekeh in a warm bowl. Vegan (contains gluten from freekeh).
+@@ dde7014b | rib-eye buffet plate
+- To serve: finish in batches with hot saffron stock 5–6 min, => For service: finish in batches with hot saffron stock 5–6 min,
++ To serve: 460 g per plate: 180 g risotto Milanese in the centre of a warm plate, 80 g warm caponata quenelle alongside, 1 rib-eye (200 g cooked) leaning on the risotto, 0.5 g sea salt flakes on the steak; serve above 63 °C within 2 min of plating.
+@@ a3b7e8a4 | squash risotto
+- To serve: heat par-cooked rice with stock and squash purée 5–6 min until al dente; => For service: heat par-cooked rice with stock and squash purée 5–6 min until al dente;
++ To serve: 300 g risotto in a warm shallow bowl, 30 g roast squash on top, 5 g sage brown butter spooned over with 2 crisp sage leaves; serve above 63 °C at once (hot hold max 30 min).
+@@ 47e9340f | macaron
+- Mature 24 h at 0–4 °C. To serve: 1 macaron at 15–18 °C (out 20 min before). => Mature 24 h at 0–4 °C.
++ To serve: 1 macaron (20 g) per guest on a canapé tray or petit-four stand, at 15–18 °C (out of the fridge 20 min before).
+@@ 64529c2d | gata
+- Store airtight, cool and dry, up to 7 days. To serve: 110 g wedge on a plate. => Store airtight, cool and dry, up to 7 days.
++ To serve: 1 wedge (110 g) on a plate at room temperature, with tea or coffee.
+@@ 556a609b | nazook
+- Cool on a rack; store airtight at room temperature 7 days. To serve: one 60 g piece. => Cool on a rack; store airtight at room temperature 7 days.
++ To serve: 1 piece (60 g) on a plate or petit-four stand at room temperature.
+@@ b3aa67e1 | shekerbura
+- Cool; store airtight at room temperature 10 days. To serve: one 55 g pastry. => Cool; store airtight at room temperature 10 days.
++ To serve: 1 pastry (55 g), crimped side up, on a plate or tea tray at room temperature.
+@@ 0d7eb065 | Esterházy
+- Covered 0–4 °C 72 h. To serve: one 75 g slice at room temperature. => Covered 0–4 °C 72 h.
++ To serve: 1 slice (75 g) cut 2.5 cm with a hot knife, on its side on a dessert plate so the layers show; out of the fridge 15 min, serve at 12–16 °C.
+@@ 513962cc | fårikål
+- To serve: 270 g meat and cabbage with broth in a deep plate. => Keep hot ≥ 63 °C max 2 h, or cool below 10 °C within 90 min and reheat to core ≥ 75 °C.
+- sprinkle with chopped parsley; serve 150 g alongside. => sprinkle with chopped parsley.
++ To serve: 420 g per portion: 270 g lamb and cabbage with broth in a warm deep plate, 150 g parsley potatoes alongside; serve above 63 °C.
+@@ fde61888 | kazandibi
+- Cut 10 strips; roll each with the caramel side outwards. To serve: dust with cinnamon. => Cut 10 strips; roll each with the caramel side outwards.
++ To serve: 1 roll (130 g) caramel side up on a chilled plate, dusted with 0.2 g cinnamon; serve at 4–8 °C.

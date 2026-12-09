@@ -1,0 +1,25 @@
+@@ fe0b0207 | Griot
+- Fry pork 180 °C until crisp outside. => Fry pork 180 °C 4–5 min until crisp outside; core ≥ 75 °C.
+@@ 9603a148 | Sancocho
+- add chicken 20 min. => add chicken 20 min (chicken core ≥ 75 °C, beef and pork tender).
+@@ 76c4c203 | Phoenix claws
+- Steam in small plates 10 min before service. => Steam in small plates 10 min before service, to core ≥ 75 °C.
+@@ a17492ef | Wu gok
+- Dice 5 mm; stir-fry; season; => Dice 5 mm; stir-fry 3–4 min until the pork and prawns are cooked through (core ≥ 75 °C); season;
+- chill completely. => chill completely (below 10 °C within 90 min).
+@@ 491b173e | Char siu sou
+- Bake 200 °C 20–22 min until layered and golden. => Bake 200 °C 20–22 min until layered and golden; filling core ≥ 75 °C.
+@@ af6e6618 | Kaczka z jabłkami
+- glaze with honey; 220 °C 10 min. => glaze with honey; 220 °C 10 min; core ≥ 75 °C in the thigh, juices clear.
+@@ 940620de | Pörkölt
+- Braise covered 1 h 30 on low; => Braise covered 1 h 30 on low until tender (core ≥ 75 °C);
+@@ 8c3de30e | Vepřo knedlo zelo
+- Raise to 220 °C 15 min for crackling; => Raise to 220 °C 15 min for crackling; core ≥ 75 °C (shoulder needs it to slice tender);
+@@ e8733fa1 | Olivier
+- Blanch the peas 1 min; refresh. => Blanch the peas 1 min; refresh. Poach the chicken breast in salted water at 80–85 °C 20 min to core ≥ 75 °C; cool below 10 °C within 90 min.
+@@ fb57ae4e | Blanquette
+- simmer 1 h 20 min until tender; skim. => simmer 1 h 20 min until tender (core ≥ 75 °C); skim.
+@@ f0074644 | Foie de veau
+- Sear in hot clarified butter 1–1½ min each side (pink inside); => Sear in hot clarified butter 1–1½ min each side to core 63 °C (still rosy inside), cooked to order, never held;
+@@ 2e803d49 | Poulet rôti
+- to 74 °C in the thigh; => to core ≥ 75 °C in the thigh;

@@ -1,0 +1,81 @@
+@@ 9bfd6f24
+- finished with spring onion and gochugaru to taste. => finished with 5 g spring onion and 0.4 g gochugaru.
+@@ 6e4833ae
+- as banchan with a little braising liquid, => as banchan with 10 g braising liquid,
+@@ 69b5128c
+- add fish, then a handful of dill and spring onion batons; => add fish, then 25 g dill and 20 g spring onion batons per portion;
+@@ 66d241ea
+- Blend everything to a smooth paste with a little water. => Blend everything to a smooth paste with 60 g water.
+@@ bf583da2
+- spoon over a little strong coffee; => spoon over 12 g strong coffee;
+@@ a88aa153
+- soak in a little punch 2 h until soft. => soak in 200 g of the punch 2 h until soft.
+@@ 1afb3168
+- toss with a little of the pork juice. => toss with 50 g of the pork juice.
+- (little broth, not a soup), => (a dressing, not a soup),
+@@ 97f5a0cd
+- season with a little fish sauce and pepper. => season with 10 g of the fish sauce and 1 g pepper.
+@@ 2909671e
+- 90 g fish, a few drops of sesame oil. => 90 g fish, 2 g sesame oil.
+@@ 46c83a01
+- hot with a little extra asado sauce; => hot with 10 g extra asado sauce;
+@@ 119a0da3
+- with a little fat to a coarse paste; => with 30 g of the broth fat to a coarse paste;
+@@ 3a0d8393
+- 0.5 g dried mint and a pinch of rose petals on top; => 0.5 g dried mint and 0.2 g rose petals on top;
+@@ 5dca7980
+- Fry the herbs and crushed garlic in a little oil 15 min => Fry the herbs and crushed garlic in 40 g oil 15 min
+@@ 55d5cc77
+- drain and toss with a little oil. => drain and toss with 10 g of the oil.
+@@ 0370d4d4
+- Fry curry paste in oil with a little coconut cream 3 min. => Fry curry paste in oil with 100 g of the thick coconut cream from the top of the tins 3 min.
+@@ 38776e0c
+- add maple syrup and vanilla to taste. => add 60 g maple syrup and 5 g vanilla extract per kg.
+@@ c0075f96
+- drain, keeping a little water. => drain, keeping 300 g of the cooking water.
+@@ 6e9f5fbf
+- pickle in lime juice with a little salt 30 min. => pickle in lime juice with 2 g salt 30 min.
+@@ 0bb6d82d
+- Sweat chopped shallots in a little butter; => Sweat chopped shallots in 30 g butter;
+@@ afb59f2f
+- slaked in a little vinegar; => slaked in 100 g of the vinegar;
+@@ 8233ef4a
+- sauté in butter and sugar 2 min; keep a little crunch. => sauté in butter and sugar 2 min; keep them slightly crunchy.
+@@ 29df4a6c
+- Poach the peeled prawns in a little bisque 2 min => Poach the peeled prawns in 200 g bisque 2 min
+@@ c9e8e933
+- season with a little salt as they come out. => season with 3 g salt as they come out.
+@@ 4d46a7fa
+- Roast at 220 °C 10 min with a little garlic oil => Roast at 220 °C 10 min with 40 g garlic oil
+@@ 77ecfc18
+- Warm the chickpeas in a little cooking water to ≥ 75 °C. => Warm the chickpeas in 150 g cooking water to ≥ 75 °C.
+@@ 5c7a5047
+- adjust consistency with a little cream if needed. => adjust consistency with up to 30 g extra cream if needed.
+@@ 95066f5c
+- scraping the fond with a splash of water when it darkens, => scraping the fond with 30 g water when it darkens,
+@@ 8edef79d
+- Stir-fry prawns 1 min in a little oil until opaque => Stir-fry prawns 1 min in 20 g of the oil until opaque
+@@ 4c5c8af2
+- knead to a stiff dough with a little water. => knead to a stiff dough with 60–80 g of the water.
+@@ 4ff982a0
+- taste and adjust with a little wine or cinnamon. => taste; adjust with up to 20 g more wine or 1 g cinnamon.
+@@ 65ee6914
+- if stiff, a little wine. => if stiff, up to 20 g more wine.
+@@ ffa4c681
+- brush with a few drops of lemon juice. => brush with 2 g lemon juice per skewer.
+@@ 01f0bfb1
+- spring onion and a few drops of olive oil. => spring onion and 2 g olive oil.
+@@ 6af4aa57
+- spring onion and a pinch of shichimi; => 2 g spring onion and 0.2 g shichimi;
+@@ 11c0b609
+- with a little sesame oil and salt (negi-shio). => with the 20 g sesame oil and 3 g salt (negi-shio).
+@@ 6c9c594c
+- toss with a little of the soup. => toss with 50 g of the soup.
+@@ d8c68907
+- Toss in the sauce with a splash of pasta water until glossy. => Toss in the sauce with 30 g pasta water per portion until glossy.
+@@ dd7fe6f1
+- Spoon basil oil and a few drops of aged balsamic; => Spoon 8 g basil oil and 6 g aged balsamic per plate;
+@@ 13174654
+- with a little extra cold water if needed. => with up to 20 g extra cold water if needed.
+@@ 9f2b85aa
+- loosen with the cold water a little at a time. => loosen with the cold water 20 g at a time.

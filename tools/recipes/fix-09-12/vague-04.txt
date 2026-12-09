@@ -1,0 +1,84 @@
+@@ 682376e4
+- 4 g olive oil and a pinch of oregano. => 4 g olive oil and 0.1 g oregano.
+@@ 246240fa
+- Toss with the vinegar and a little salt; => Toss with the vinegar and 6 g of the salt;
+@@ a1aea73c
+- 10 g walnuts and a pinch of the cinnamon honey; => 10 g walnuts and 0.3 g cinnamon;
+@@ 736d00b7
+- keep warm in a little broth ≥ 63 °C. => keep warm in 300 g broth ≥ 63 °C.
+@@ e609744c
+- toss with a little salt; rest 20 min; => toss with 10 g salt; rest 20 min;
+@@ a9b56265
+- a pinch of oregano on top. => 0.2 g oregano on top.
+@@ a694e672
+- until the rice is soft and still a little loose, => until the rice is soft and still slightly loose,
+- a little dill on top. => 1 g dill on top.
+@@ e787a4fa
+- Mix the yoghurt with crushed garlic and a little salt; => Mix the yoghurt with crushed garlic and 2 g salt;
+@@ 082faa2d
+- prawns alongside and a handful of rocket => prawns alongside and 20 g rocket
+@@ 5902bb9c
+- pickle in vinegar with a little salt 1 h. => pickle in vinegar with 5 g salt 1 h.
+@@ eeff6a2a
+- over the bulgur with a little salt; => over the bulgur with 4 g salt;
+- mix with the yoghurt, dill and a little crushed garlic; => mix with the yoghurt, dill and 5 g crushed garlic;
+@@ 669404a3
+- drain, keeping a little water. => drain, keeping 300 g of the cooking water.
+- in a pan with a splash of pasta water; => in a pan with 30 g pasta water;
+@@ fba1c6ed
+- salt and a splash of cooking water; => salt and 30 g cooking water per portion;
+@@ 36495a9d
+- wipe with a little oil. => wipe with 1.5 g of the oil per batch.
+@@ 7b7a1c7c
+- Mash the avocado with lemon juice and a little salt => Mash the avocado with lemon juice and 4 g salt
+- with a dash of vinegar 3 min => with 30 g of the vinegar per 2 L water, 3 min
+@@ c90f0f61
+- rinse cold; dress with a little soy. => rinse cold; dress with 20 g of the soy.
+@@ a7ed19f2
+- Scramble egg whites in a little oil until just set => Scramble egg whites in 10 g of the oil until just set
+@@ 524184f4
+- with lemon, a little oil and salt. => with 40 g lemon juice, 10 g of the oil and 2 g salt.
+@@ fdad5a05
+- Warm berries with a splash of water 5 min => Warm berries with 50 g water 5 min
+@@ d6568058
+- Warm lentils with a little stock to ≥ 75 °C; => Warm lentils with 60 g stock or water to ≥ 75 °C;
+@@ 435ada69
+- + spring onion + a splash of oyster sauce. => + spring onion + 5 g oyster sauce.
+@@ 9eab3212
+- 15 g negi, a little ginger, yuzu kosho and shichimi) => 15 g negi, 5 g ginger, 3 g yuzu kosho and 1.5 g shichimi)
+@@ 0fa3d861
+- Add chilli slices to taste. => Add the 15 g chilli slices (less for milder).
+@@ d7848315
+- 5 g olive oil, a pinch of cumin and chilli flakes on top. => 5 g olive oil, 0.3 g cumin and 0.2 g chilli flakes on top.
+@@ 31956609
+- Crush garlic to a paste with a pinch of the salt; => Crush garlic to a paste with 2 g of the salt;
+@@ b17d7242
+- Brush with a little oil. => Brush with 30 g oil (0.3 g per pastry).
+@@ 30cb912e
+- fill 1 tsp filling and a little tamarind chutney; => fill 10 g filling and 3 g tamarind chutney;
+@@ b7f6f4da
+- toast on the griddle in butter with a pinch of masala. => toast on the griddle in butter with 0.3 g masala per pav.
+@@ 755629b5
+- cook with turmeric, salt and little water until just tender. => cook with turmeric, salt and the 200 g water until just tender.
+@@ a149aa55
+- roll thinly to Ø 16 cm with a little dry flour. => roll thinly to Ø 16 cm with 2 g dry flour each.
+@@ 09f96f6a
+- using a little oil (not flour, => using 1 g oil per disc (not flour,
+@@ 8b9ce4a8
+- a little spread on a plate should peel off cleanly after 1 min. => a 5 g test spread on a plate should peel off cleanly after 1 min.
+@@ 1e518864
+- a pinch of roasted cumin and 1 g coriander; => 0.2 g roasted cumin and 1 g coriander;
+@@ c01a57e1
+- rub a little into the slashes. => rub 5 g into the slashes.
+@@ c07c8861
+- Whisk the starter with a little milk; stir in. => Whisk the starter with 100 g of the warm milk; stir in.
+@@ 67aee6e3
+- a pinch of salt and 100 g cold water => 2 g of the salt and 100 g cold water
+@@ 9e3d63eb
+- drizzle with oil and a few drops of balsamic; => drizzle with 15 g oil and 5 g balsamic per portion;
+@@ 72c68453
+- with butter and a splash of pasta water until glossy. => with butter and 30 g pasta water per portion until glossy.
+@@ ce088ff8
+- toss 2 min (splash water if dry). => toss 2 min (add 20 g water per portion if dry).
+@@ 6cc1ce5a
+- sugar and salt with a little ice; => sugar and salt with 30 g ice;

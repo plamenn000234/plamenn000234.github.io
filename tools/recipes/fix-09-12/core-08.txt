@@ -1,0 +1,10 @@
+@@ ce09ad60 | IDDSI beef cheek
+- Braise cheeks 3.5 h at 150 °C until extremely tender; => Braise cheeks 3.5 h at 150 °C until extremely tender (core ≥ 75 °C; texture-modified meals are for vulnerable guests, never pink);
+@@ 9dd5c8ca | Ali nazik
+- until browned outside and pink inside. => until browned outside and just pink inside (core 60–63 °C; whole-muscle leg cubes, cooked to order, never held).
+@@ d4e404a1 | Düğün çorbası
+- add onion; simmer 2 h. => add onion; simmer 2 h until the lamb is tender (core ≥ 75 °C).
+@@ 602685e5 | Pig's head terrine
+- Simmer with vegetables, herbs, wine and water 4 h until the meat falls from the bone; => Simmer with vegetables, herbs, wine and water 4 h until the meat falls from the bone (core ≥ 75 °C);
+@@ e7ca261b | Pig cheeks
+- braise covered at 150 °C 2 h 30 min until tender to a spoon. => braise covered at 150 °C 2 h 30 min until tender to a spoon (core ≥ 75 °C).

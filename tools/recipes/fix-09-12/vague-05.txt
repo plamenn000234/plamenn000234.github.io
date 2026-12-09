@@ -1,0 +1,83 @@
+@@ a1661b60
+- chopped mint and a pinch of the salt; => chopped mint and 1 g of the salt;
+@@ bd793bcd
+- Loosen noodles with a splash of water. => Loosen noodles with 100 g water per 2 kg.
+@@ 5aeef238
+- 7 g olive oil, a few drops of lemon and salt flakes => 7 g olive oil, 3 g lemon juice and 0.7 g salt flakes
+@@ af227ee0
+- torn basil, a little crushed garlic, => torn basil, 5 g crushed garlic,
+@@ adfbd312
+- Season the burrata with a little sea salt. => Season the burrata with 0.5 g sea salt flakes per burrata.
+@@ 823d6494
+- a little sea salt on the burrata and black pepper; => 0.5 g sea salt on the burrata and 0.3 g black pepper;
+@@ 2cec6c86
+- season; splash of wine. => season; 5 g wine per dish.
+@@ 60215c3c
+- add a splash of water if it catches. => add 30–50 g water if it catches.
+@@ ba19ec07
+- béchamel, a little vegetarian hard cheese. => béchamel, 40 g vegetarian hard cheese per layer.
+- parsley and a little extra béchamel. => parsley and 20 g extra béchamel.
+@@ 4e494931
+- parsley, lemon zest and a little raw oil. => parsley, lemon zest and 40 g raw oil.
+@@ 2c3b8315
+- courgette, a little courgette oil and 80 g pasta water; => courgette, 10 g courgette oil and 80 g pasta water;
+@@ 2555268d
+- adding stock little by little; => adding stock 150 g at a time;
+@@ 89702e67
+- Season the chicken with a little of the salt and pepper. => Season the chicken with 5 g of the salt and 1 g of the pepper.
+@@ cd5eacb8
+- season with a little of the salt. => season with 5 g of the salt.
+@@ f0ec2929
+- a little raw shredded radicchio => 5 g raw shredded radicchio
+@@ 09b60c1b
+- little salt (vegetarian hard cheese is salty). => only the 4 g salt (vegetarian hard cheese is salty).
+- with a splash of stock, beating to a smooth cream. => with 80 g stock, beating to a smooth cream.
+@@ 000e1bc2
+- Brush the octopus with a little dressing => Brush the octopus with 5 g dressing per portion
+@@ e2e013cc
+- roast the tentacles in a little of the oil => roast the tentacles in 5 g of the oil per portion
+@@ 5faabebd
+- adding cooking water as needed, => adding up to 300 g bean cooking water,
+@@ dff475ab
+- and a little pasta water, crushed pistachios on top. => and 30 g pasta water, 5 g crushed pistachios on top.
+@@ 09db1434
+- (cooked) and a little pasta water; never cooked. => (cooked) and 30 g pasta water; the pesto is never cooked.
+@@ 4e1d34a5
+- and a little pasta water, vegetarian hard cheese on top. => and 30 g pasta water, 5 g vegetarian hard cheese on top.
+@@ fd236e6e
+- Reheat portions in a little cooking liquid => Reheat portions in 20 g cooking liquid each
+@@ 4c08b2b5
+- wipe with a little butter; => wipe with 2 g butter;
+@@ 0068be39
+- cut as needed. => cut to the shape required (lasagne 10 × 20 cm, tagliatelle 6 mm).
+@@ 82396ea0
+- brush the top with a little lard. => brush the top with 20 g lard.
+@@ 2693474d
+- in salted water with a splash of vinegar => in salted water with 20 g of the vinegar
+@@ a3c2ba66
+- vegetarian hard cheese and a pinch of chilli; => vegetarian hard cheese and 0.2 g chilli flakes;
+@@ 833f9ad2
+- season with pepper and a little of the frying oil. => season with pepper and 30 g of the frying oil.
+- with a handful of crisp-fried tria scattered on top; => with 15 g crisp-fried tria scattered on top;
+@@ 0ed26b15
+- Toss with the genovese and a little cooking water; => Toss with the genovese and 30 g cooking water per portion;
+@@ 5e8ea896
+- a splash of grappa or slivovitz over at the table if wished. => 10 g grappa or slivovitz over at the table if wished.
+@@ 79166777
+- seal with a little water and press out all air. => seal with water brushed on the edges and press out all air.
+@@ 089d56b2
+- and a little reduced mushroom liquor. => and 10 g reduced mushroom liquor per portion.
+@@ 21d9dc34
+- a little more Parmigiano at the pass. => 5 g more Parmigiano at the pass.
+@@ 6def3704
+- adding water as needed; => adding 50 g water whenever it runs dry;
+@@ efa09944
+- 0.8 % salt and a few drops of usukuchi and sake; => the 8 g salt (0.5 %), 10 g usukuchi and 15 g sake;
+@@ a8a760ff
+- 1 g toasted sesame and a pinch of shichimi; => 1 g toasted sesame and 0.1 g shichimi;
+@@ 036fdd59
+- Mix the mustard powder with a little water to a paste (karashi). => Mix the mustard powder with 4 g water to a paste (karashi).
+@@ 2b7e98e6
+- a little ponzu, a lemon wedge => 15 g ponzu (soy and yuzu), a lemon wedge
+@@ d3ab3c73
+- break in half before cooking for little ones; => break in half before cooking for young children;

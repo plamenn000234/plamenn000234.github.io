@@ -1,0 +1,24 @@
+@@ 24f3e6d3 | Sukiyaki
+- beef cooked until no longer pink. => beef cooked until no longer pink (core ≥ 63 °C).
+@@ 86866f6f | Kibbeh bil sanieh
+- Bake 190 °C 35 min; cut 50 pieces. => Bake 190 °C 35 min until browned and the centre reaches core ≥ 75 °C; cut 50 pieces.
+@@ b495ea41 | Lamb ouzi
+- uncover 220 °C 20 min. => uncover 220 °C 20 min; core ≥ 75 °C, the meat pulls from the bone.
+@@ c5a74d7e | Sambousek
+- Brown lamb; add onion; cook dry; => Brown lamb until no pink remains (core ≥ 75 °C); add onion; cook dry;
+@@ 5eaf2a5f | Chettinad
+- add masala paste and water; simmer covered 20 min. => add masala paste and water; simmer covered 20 min (core ≥ 75 °C).
+@@ 3f5e6c50 | Laal maas
+- add water; braise covered 1 h 30 min. => add water; braise covered 1 h 30 min until tender (core ≥ 75 °C).
+@@ dbd21666 | Korma
+- ground spices; simmer covered 25 min. => ground spices; simmer covered 25 min (core ≥ 75 °C).
+@@ 1dd0f201 | Laksa
+- Poach chicken to 75 °C, slice; => Poach chicken to core ≥ 75 °C, slice;
+@@ a45b07bb | Hot & sour soup
+- add chicken, mushrooms, bamboo 5 min, tofu 2 min. => add chicken, mushrooms, bamboo 5 min (chicken core ≥ 75 °C), tofu 2 min.
+@@ 47d6099c | Nasi goreng
+- oil, diced chicken 3 min; => oil, diced chicken 3 min until cooked through (core ≥ 75 °C);
+@@ b2f8f8a8 | Agnolotti del plin
+- butter 170 °C 1 h; => butter 170 °C 1 h (core ≥ 75 °C);
+@@ a8f6a703 | Saltimbocca
+- turn 1 min (pink); => turn 1 min (core 60 °C, just pink; thin whole-muscle escalope cooked to order);

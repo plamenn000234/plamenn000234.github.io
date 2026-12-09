@@ -1,0 +1,25 @@
+@@ 41c9aa6a | Ash-e anar
+- Add meatballs and chopped herbs; simmer 25 min until thick. => Add meatballs and chopped herbs; simmer 25 min until thick (meatball core ≥ 75 °C).
+@@ 9469b854 | Kalam polo
+- Roll mince into 5 g balls; fry; => Roll mince into 5 g balls; fry 4–5 min until browned and cooked through (core ≥ 75 °C);
+@@ d34cb467 | Gheymeh
+- simmer 45 min until tender but whole. => simmer 45 min until the peas are tender but whole and the lamb is tender (core ≥ 75 °C).
+@@ c550c0ed | Lubia polo
+- brown beef with turmeric; => brown beef with turmeric until no pink remains (core ≥ 75 °C);
+@@ c4fb9d7e | Banquet beef fillet
+- Sous-vide 56 °C 1 h 45 min; => Sous-vide 56 °C 1 h 45 min to core 56 °C (medium-rare);
+@@ a3033bba | Banquet lamb rump
+- Sous-vide 57 °C 2 h; => Sous-vide 57 °C 2 h to core 57 °C (pink);
+@@ 10a7d762 | Banquet veal cheek
+- braise 150 °C 3 h; cool in liquor. => braise 150 °C 3 h until tender (core ≥ 75 °C); cool in liquor to below 10 °C within 90 min.
+- cook-chill cheeks in sauce. => cook-chill cheeks in sauce; regenerate to core ≥ 75 °C for service.
+@@ 04bd5098 | Francesinha
+- Grill steaks, split sausages and chouriço. => Grill steaks 1 min per side (core ≥ 63 °C); grill the split fresh sausages to core ≥ 75 °C and the chouriço until hot through.
+@@ b505c37a | Naengmyeon
+- Simmer beef with aromatics at 90 °C 1½ h; => Simmer beef with aromatics at 90 °C 1½ h (core ≥ 75 °C);
+@@ 5da01cd5 | Shio ramen
+- lay 2 slices tori chashu, => lay 2 slices tori chashu (thigh rolled and tied, simmered in tare 25 min to core ≥ 75 °C, chilled below 10 °C within 90 min, sliced 5 mm),
+@@ 9f642845 | Tsukemen
+- Serve noodles with 2 slices chashu, => Serve noodles with 2 slices chashu (belly rolled and tied, braised in soy-mirin at 95 °C 2 h 30 min to core ≥ 75 °C, chilled, sliced 5 mm and torched),
+@@ eecbc528 | Cholent
+- Cover; cook at 95–100 °C 12–16 h (overnight) without stirring; => Cover; cook at 95–100 °C 12–16 h (overnight) without stirring (core ≥ 75 °C throughout, hold ≥ 63 °C);

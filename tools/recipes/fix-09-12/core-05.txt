@@ -1,0 +1,20 @@
+@@ bfa569ae | Escondidinho
+- pressure-cook 40 min; shred. => pressure-cook 40 min (core ≥ 75 °C); shred.
+- bake 200 °C 20 min until golden. => bake 200 °C 20 min until golden and core ≥ 75 °C in the centre.
+@@ 1a677eed | Gua bao
+- aromatics, water; braise covered 150 °C 2 h. => aromatics, water; braise covered 150 °C 2 h until tender (core ≥ 75 °C).
+- Chill in liquor; slice 1 cm; glaze in reduced liquor to order. => Chill in liquor to below 10 °C within 90 min; slice 1 cm; glaze in reduced liquor to order, reheating to core ≥ 75 °C.
+@@ b8e4f5e7 | Gözleme
+- Cook onion and lamb until dry; => Cook onion and lamb until dry and no pink remains (core ≥ 75 °C);
+@@ d49fff43 | Hot pot station
+- vegetables 1–2 min, beef 20 s, prawns 2 min. => vegetables 1–2 min, beef 20 s (thin whole-muscle slices), prawns 2 min until opaque (core ≥ 63 °C).
+@@ f5e7260a | Bamia
+- add with okra; simmer 20 min; => add with okra; simmer 20 min until the lamb is tender (core ≥ 75 °C);
+@@ f0a5f9e2 | Lamb tagine
+- braise 30 min more until tender; reduce if thin. => braise 30 min more until tender (core ≥ 75 °C); reduce if thin.
+@@ c4cdc110 | Maqluba
+- Simmer chicken with aromatics 30 min; => Simmer chicken with aromatics 30 min (core ≥ 75 °C);
+@@ e126e343 | Kåldolmar
+- roast 200 °C 45 min, basting. => roast 200 °C 45 min, basting, to core ≥ 75 °C in the filling.
+@@ b44c3200 | Suan la tang
+- Simmer stock with pork and mushrooms 5 min; => Simmer stock with pork and mushrooms 5 min (pork core ≥ 75 °C);
