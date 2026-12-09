@@ -53,7 +53,7 @@
   function newOrder() { ord.set(blankOrder()); ticked = new Set(); toast.show(tx("New order")); }
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{tx("Production")}</p><h1>{tx("Kitchen")}</h1></div>
+  <div class="head"><h1>{tx("Kitchen")}</h1></div>
   {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? nDue + " unit" + (nDue > 1 ? "s" : "") + " not checked today" : "Temperatures checked today"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? nLow + " product" + (nLow > 1 ? "s" : "") + " running low" : Object.keys(S.v.have).length + " products on hand"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#team-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Kitchen mode ·")} {kk.name}</b><small>{tx("Prep board, house cards and team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
@@ -186,7 +186,7 @@
   .ticket h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 16px 0 4px; font-family: var(--f-body); }
   .ticket ul { list-style: none; margin: 0; padding: 0; }
   .ticket li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; box-shadow: inset 0 -1px 0 var(--hair); background: transparent; text-align: left; font-size: 15px; }
-  .ticket li span { display: grid; } .ticket li small { font-size: 11.5px; color: var(--muted); }
+  .ticket li span { display: grid; } .ticket li small { font-size: 12px; color: var(--muted); }
   .ticket li b { font: 600 15.5px var(--f-display); white-space: nowrap; } .ticket li i { font-style: normal; font-size: 12px; color: var(--muted); }
   .ticket li small.sb { color: var(--accent); font-weight: 600; }
   .ticket li.got button { color: var(--muted); text-decoration: line-through; }
@@ -213,6 +213,6 @@
   .mx table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
   .mx th, .mx td { padding: 7px 6px; text-align: center; box-shadow: inset 0 -1px 0 var(--hair); }
   .mx th:first-child, .mx td:first-child { text-align: left; min-width: 160px; position: sticky; left: 0; background: var(--surface); }
-  .mx th { font-size: 11.5px; color: var(--muted); font-weight: 600; } .mx td.y { color: var(--accent); }
+  .mx th { font-size: 12px; color: var(--muted); font-weight: 600; } .mx td.y { color: var(--accent); }
   .sl b { font: 600 15px var(--f-display); } .sl small { font-size: 12.5px; color: var(--muted); }
 </style>

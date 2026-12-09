@@ -13,7 +13,7 @@
 <Seg options={["Conventional °C", "Fan / combi °C", "°F"]} bind:value={s.m} />
 <Field label={tx("Recipe temperature")} bind:value={s.t} />
 <Outs items={[["Fan / combi hot air", Math.round(fan) + "", "°C"], ["Conventional", Math.round(conv) + "", "°C"], ["Fahrenheit", Math.round(fahr / 5) * 5 + "", "°F"], ["Gas mark", conv < 130 ? "<1" : gas + "", ""]]} />
-<h3>{tx("Fuller oven")}</h3>
+<h2 class="th">{tx("Fuller oven")}</h2>
 <div class="g2"><Field label={tx("Time for one tray")} unit="min" bind:value={s.min} /><Field label={tx("Trays at once")} bind:value={s.tr} /></div>
 <Outs items={[["Expect about", time + "", "min"]]} />
 <p class="note">{tx("Fan ovens run about 20 °C hotter than conventional. Every extra tray adds roughly 10 % time; rotate trays halfway and go by colour and core temperature.")}</p>

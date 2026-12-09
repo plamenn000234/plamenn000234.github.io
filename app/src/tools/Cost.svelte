@@ -26,6 +26,6 @@
 {:else}<Field label={tx("Target food cost %")} bind:value={s.fc} />{/if}
 <div class="tf"><span>{tx("Round the menu price")}</span><Seg options={RD} bind:value={s.rd} /></div>
 <Outs items={[["Menu price, with VAT", m2(gross), " " + c], ["Price, net", m2(net), " " + c], ["Gross profit", m2(net - cost), " " + c], ["Food cost", net > 0 && isFinite(net) ? f1((cost / net) * 100) : "–", " %"]]} />
-<h3>{tx("Check a menu price")}</h3>
+<h2 class="th">{tx("Check a menu price")}</h2>
 <div class="g2"><Field label={tx("Menu price with VAT")} unit={c} placeholder={tx("e.g. 18")} bind:value={s.mp} />{#if +s.mp > 0}<Outs items={[["Food cost", f1((cost / (+s.mp / vat)) * 100), " %"], ["Profit", m2(+s.mp / vat - cost), " " + c]]} />{/if}</div>
 <p class="note">{tx("Portion cost = recipe cost ÷ portions, using yield-adjusted (as-bought) prices. Rounding always goes up, so food cost stays at or under the target.")}</p>

@@ -93,7 +93,7 @@ function mineToR(u: Mine): Recipe {
   const N = Math.max(1, Number(u.N) || 1), acc = new Map<number, number>(), info = { algs: new Set(u.algs), diet: Number(u.diet) || 0, semis: [] as [string, number][] };
   mineExpand(u, 1 / N, acc, info, 0, new Set([u.id]));
   const [t, s0] = splitName(u.name);
-  const o: Recipe = { id: u.id, name: u.name, t, s: s0, f: MINE_F, sub: u.semi ? "Semi-finished" : "", N, pg: Number(u.pg) || 0, pu: "g",
+  const o: Recipe = { id: u.id, name: u.name, t, s: s0, f: MINE_F, sub: u.semi ? "Sub-recipe" : "", N, pg: Number(u.pg) || 0, pu: "g",
     algs: [...info.algs].sort((a, b) => a - b), kcal: Number(u.kcal) || 0, also: [], lines: [...acc].map(([pi, g]) => [pi, g] as [number, number]), diet: info.diet, mine: true,
     semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", ty: [0, ""], tg: [u.semi ? 7 : -1, -1, -1] };
   o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t); o.ty = dishType(o);

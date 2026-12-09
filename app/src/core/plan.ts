@@ -30,7 +30,7 @@ export function dayPlan(P: PrepItem[]): Task[] {
   const out: Task[] = [], thaw = new Map<string, number>();
   const semi = new Map<string, number>();
   P.forEach(({ r, p }) => (r.semis || []).forEach(([id, g]) => semi.set(id, (semi.get(id) || 0) + g * p)));
-  semi.forEach((g, id) => { const s = byId.get(id); if (s) out.push({ k: "s" + id, day: -1, kind: "semi", id, dish: s.t, what: "Semi-finished, make first", g, hrs: 0 }); });
+  semi.forEach((g, id) => { const s = byId.get(id); if (s) out.push({ k: "s" + id, day: -1, kind: "semi", id, dish: s.t, what: "Sub-recipe, make first", g, hrs: 0 }); });
   P.forEach(({ r, d, p }) => {
     const f = p / r.N;
     const comps = (d?.c || []).filter((c) => c[2].length || c[3].length);

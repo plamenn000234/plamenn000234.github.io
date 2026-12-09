@@ -5,7 +5,6 @@
 </script>
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
-  const BASE = import.meta.env.BASE_URL;
   import ToolTile from "../ui/ToolTile.svelte";
   import Icon from "../ui/Icon.svelte";
   import Dish from "../ui/Dish.svelte";
@@ -73,10 +72,17 @@
   const statsAsk = $derived(!cloud.a.asked && !cloud.a.stats); // asked on the first day (Plamen 09.12)
   async function doInstall() { const ok = await install(); installDone(); instShow = false; if (ok) toast.show(tx("Toquebook is on your home screen")); }
   const last = $derived(rec[0]);
+  // one line under the greeting with what matters right now (frontend-design 09.12): checks due, today's guests, running timers
+  const status = $derived([
+    nDue ? nDue + " temperature check" + (nDue > 1 ? "s" : "") + " due" : "",
+    o.lines.length && o.date === today ? (Number(o.pax) || 0) + " guests today" : "",
+    timers.list.length ? timers.list.length + " timer" + (timers.list.length > 1 ? "s" : "") + " running" : "",
+  ].filter(Boolean).join(", "));
 </script>
 <div class="page">
-  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="eyebrow">{dateStr}</p><h1>{hello}, {name || "chef"}</h1></div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
+  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="dt">{dateStr}</p><h1>{hello}, {name || "chef"}</h1>{#if status}<p class="now">{status}</p>{/if}</div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
 
+  <div class="cols"><div class="c1">
   {#if sea && seaShow}{@const c0 = sea.count.find(([, d]) => daysTo(d) >= 0)}
     <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{sea.eyebrow}</small><b>{sea.title}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
       <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
@@ -85,25 +91,11 @@
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
   </section>{/if}
-  {#if keepShow}<section class="card pad ask" aria-label={tx("Keep a copy of your work")}>
-    <p><b>{tx("Keep a copy of your work")}</b><small>{tx("Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.")}</small></p>
-    <div class="aa"><button class="ok" onclick={keepFile}>{tx("Save a backup")}</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>{tx("Sign in")}</a><button onclick={() => { kept(); keepShow = false; }}>{tx("Later")}</button></div>
-  </section>{/if}
-  {#if !keepShow && statsAsk}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
-    <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
-    <div class="aa"><button class="ok" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
-  </section>{/if}
-  {#if instShow && way && !keepShow && !statsAsk}<section class="card pad ask inst" aria-label={tx("Put Toquebook on your home screen")}>
-    <p><b>{tx("Put Toquebook on your home screen")}</b>
-      {#if way === "ios"}<small>{tx("Opens full screen like an app and works offline. In Safari tap")} <span class="shr" aria-label={tx("Share")}><Icon name="share" size={14} /></span> {tx("Share, then “Add to Home Screen”.")}</small>
-      {:else}<small>{tx("Opens full screen like an app and works offline. No store, no account.")}</small>{/if}</p>
-    <div class="aa">{#if way === "prompt"}<button class="ok" onclick={doInstall}>{tx("Install")}</button>{/if}<button onclick={() => { installDone(); instShow = false; }}>{way === "ios" ? tx("Got it") : tx("Later")}</button></div>
-  </section>{/if}
-  <section class="hero" style="--img-d:url({BASE}bg/today-dark.webp);--img-l:url({BASE}bg/today-light.webp)" aria-label={tx("Today's shift")}>
-    <div class="ht"><p class="eyebrow">{o.lines.length ? "Today's shift · current order" : "Kitchen"}</p>
+  <section class="hero" aria-label={tx("Today's shift")}>
+    <div class="ht">{#if o.lines.length}<p class="eyebrow">{tx("Current order")}</p>{/if}
       <h2>{o.lines.length ? o.name || "Order" : "Start an order"}</h2>
       {#if o.lines.length}<p class="hs">{o.pax} guests{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
-      {:else}<p class="hs">{tx("Pick dishes, set guests, get the supplier list and prep list.")}</p>{/if}</div>
+      {:else}<ol class="how"><li><b>{tx("Pick dishes")}</b><span>{tx("from the library or your own cards")}</span></li><li><b>{tx("Set guests")}</b><span>{tx("every gram follows")}</span></li><li><b>{tx("Get the lists")}</b><span>{tx("supplier list, prep plan, PDF")}</span></li></ol>{/if}</div>
     {#if o.lines.length || timers.list.length || nDue || nLow}<div class="kpis">
       {#if o.lines.length}<a class="kpi press" href="#kitchen"><b class="num">{o.lines.length}</b><small>{tx("dishes ·")} {items} products</small></a>{/if}
       {#if timers.list.length}<div class="kpi hot"><b class="num">{timers.list.length}</b><small>timer{timers.list.length > 1 ? "s" : ""} running</small></div>{/if}
@@ -119,7 +111,22 @@
     <div class="hb"><a class="go press" href="#kitchen">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
   </section>
+  {#if keepShow}<section class="card pad ask" aria-label={tx("Keep a copy of your work")}>
+    <p><b>{tx("Keep a copy of your work")}</b><small>{tx("Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.")}</small></p>
+    <div class="aa"><button class="ok" onclick={keepFile}>{tx("Save a backup")}</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>{tx("Sign in")}</a><button onclick={() => { kept(); keepShow = false; }}>{tx("Later")}</button></div>
+  </section>{/if}
+  {#if !keepShow && statsAsk}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
+    <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
+    <div class="aa"><button class="ok" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
+  </section>{/if}
+  {#if instShow && way && !keepShow && !statsAsk}<section class="card pad ask inst" aria-label={tx("Put Toquebook on your home screen")}>
+    <p><b>{tx("Put Toquebook on your home screen")}</b>
+      {#if way === "ios"}<small>{tx("Opens full screen like an app and works offline. In Safari tap")} <span class="shr" aria-label={tx("Share")}><Icon name="share" size={14} /></span> {tx("Share, then “Add to Home Screen”.")}</small>
+      {:else}<small>{tx("Opens full screen like an app and works offline. No store, no account.")}</small>{/if}</p>
+    <div class="aa">{#if way === "prompt"}<button class="ok" onclick={doInstall}>{tx("Install")}</button>{/if}<button onclick={() => { installDone(); instShow = false; }}>{way === "ios" ? tx("Got it") : tx("Later")}</button></div>
+  </section>{/if}
 
+  </div><div class="c2">
   <section class="sec">
     <div class="sec-h"><h2>{toolFavs.v.length ? "Your tools" : "Tools"}</h2><a href="#tools">{tx("All tools")}</a></div>
     <div class="grid tools">{#each pinned as t (t!.id)}<ToolTile t={t!} compact />{/each}</div>
@@ -142,25 +149,28 @@
     {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{tx("20 modules, 118 lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
+  </div></div>
 </div>
 <style>
+  /* computer and tablet landscape: the shift on the left, tools and recipes on the right (frontend-design 09.12) */
+  @media (min-width: 1000px) { .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: start; } .c2 > .sec:first-child { margin-top: 0; } .c2 .two { grid-template-columns: minmax(0, 1fr); } }
   .sealine { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; padding: 4px 6px 4px 4px; box-shadow: var(--sh-1); }
   .sealine a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 10px; color: var(--ink); border-radius: 16px; }
   .sealine { border-left: 4px solid #C2410C; }
-  .sealine .st { flex: 1; min-width: 0; display: grid; gap: 1px; } .sealine .st b { font-size: 15px; line-height: 1.25; } .sealine .st small { font-size: 12.5px; color: var(--muted); } .sealine .st .eyebrow { color: var(--accent); font-size: 11px; }
+  .sealine .st { flex: 1; min-width: 0; display: grid; gap: 1px; } .sealine .st b { font-size: 15px; line-height: 1.25; } .sealine .st small { font-size: 12.5px; color: var(--muted); } .sealine .st .eyebrow { color: var(--muted); font-size: 12px; }
   /* the season line is a plain row, not the white hero button (.go): in dark theme the white button made its text unreadable */
   .sealine a.go { justify-self: auto; padding: 8px 10px; border-radius: 16px; background: none; color: var(--ink); font-size: inherit; font-weight: inherit; }
   .sealine .hide { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-  .ask { margin-bottom: 14px; display: grid; gap: 10px; box-shadow: var(--sh-1); }
+  .ask { margin-bottom: 14px;} .hero + .ask { margin-top: 14px; } .ask { display: grid; gap: 10px; box-shadow: var(--sh-1); }
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
   .shr { display: inline-grid; place-items: center; vertical-align: -2px; color: var(--accent); }
   .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }
-  .ask button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
-  .ask .btn2 { font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); display: inline-flex; align-items: center; text-decoration: none; }
+  .ask button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+  .ask .btn2 { font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); display: inline-flex; align-items: center; text-decoration: none; }
   .ask button.ok { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
   .news { padding: 0; margin-bottom: 14px; box-shadow: var(--sh-1); overflow: hidden; }
   .nl { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border: 0; background: none; text-align: left; color: var(--ink); font-size: 14px; }
-  .nl .pill { flex: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .nl .pill { flex: none; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
   .nl .nt { flex: 1; min-width: 0; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .nl .chev { color: var(--muted); display: grid; transition: transform .25s var(--ease); } .open .nl .chev { transform: rotate(90deg); }
   .nf { display: flex; justify-content: flex-end; padding: 0 16px 14px; }
@@ -170,19 +180,26 @@
   .news b { font: 600 15px var(--f-display); } .news small { font-size: 13px; color: var(--muted); }
   .head { margin: 22px 0 20px; display: flex; align-items: center; gap: 12px; } .hl { flex: 1; min-width: 0; display: grid; gap: 6px; }
   .head.fz { margin: 10px 0 12px; }
-  h1 { font-size: 36px; }
+  h1 { font-size: 30px; }
+  .dt { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .now { font-size: 15px; color: var(--ink-2); font-weight: 500; margin-top: 2px; }
   .hero { position: relative; display: grid; gap: 18px; padding: 22px 22px 20px; border-radius: 24px; color: var(--hero-ink); overflow: hidden;
-    background: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-d) right center / auto 100% no-repeat, var(--hero); box-shadow: var(--sh-3); }
+    background: var(--hero); box-shadow: var(--sh-2); }
   /* light theme: the daylight photo and a light card */
-  :global(:root[data-theme="light"]) .hero { --hero: #EEF1F4; --hero-ink: var(--ink); --hero-muted: var(--muted); background-image: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-l); box-shadow: var(--sh-2); }
-  @media (prefers-color-scheme: light) { :global(:root:not([data-theme])) .hero { --hero: #EEF1F4; --hero-ink: var(--ink); --hero-muted: var(--muted); background-image: linear-gradient(90deg, var(--hero) 30%, color-mix(in srgb, var(--hero) 55%, transparent) 62%, transparent 100%), var(--img-l); box-shadow: var(--sh-2); } }
+  :global(:root[data-theme="light"]) .hero { --hero: var(--surface); --hero-ink: var(--ink); --hero-muted: var(--muted); box-shadow: var(--sh-1); }
+  @media (prefers-color-scheme: light) { :global(:root:not([data-theme])) .hero { --hero: var(--surface); --hero-ink: var(--ink); --hero-muted: var(--muted); box-shadow: var(--sh-1); } }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero .eyebrow { color: var(--hero-muted); }
   .hero h2 { font-size: 26px; color: var(--hero-ink); margin-top: 6px; }
+  .how { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: h; display: grid; gap: 8px; max-width: 520px; }
+  .how li { counter-increment: h; display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; align-items: baseline; font-size: 14.5px; }
+  .how li::before { content: counter(h); grid-row: span 2; font: 700 15px var(--f-num); color: var(--hero-muted); }
+  .how b { font-weight: 600; color: var(--hero-ink); } .how span { color: var(--hero-muted); font-size: 13px; }
+  @media (min-width: 700px) { .how { grid-template-columns: repeat(3, 1fr); max-width: none; } }
   .hs { color: var(--hero-muted); font-size: 14px; margin-top: 6px; max-width: 34ch; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-width: 520px; }
   .kpi { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; color: var(--hero-ink); background: color-mix(in srgb, var(--hero-ink) 8%, transparent); border: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .kpi b { font: 700 24px/1.1 var(--f-num); letter-spacing: -.04em; } .kpi small { font-size: 11.5px; color: var(--hero-muted); line-height: 1.3; }
+  .kpi b { font: 700 24px/1.1 var(--f-num); letter-spacing: -.04em; } .kpi small { font-size: 12px; color: var(--hero-muted); line-height: 1.3; }
   .kpi.hot b { color: var(--accent); }
   .hb { display: flex; gap: 8px; flex-wrap: wrap; }
   .shift { position: relative; display: grid; gap: 6px; max-width: 520px; min-width: 0; }
@@ -196,7 +213,7 @@
   .go2 { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent); color: var(--hero-ink); font-size: 14px; font-weight: 600; }
   .cont .cr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); }
   .cr > span:not(.ci) { flex: 1; min-width: 0; display: grid; } .cr b { font: 600 15px var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cr small { font-size: 12.5px; color: var(--muted); }
-  .ci { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+  .ci { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); color: var(--ink-2); flex: none; }
   .cr > :global(svg:last-child) { color: var(--muted); flex: none; }
   .go { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--hero-ink); color: var(--hero); font-size: 14px; font-weight: 600; }
   .fi { width: 72px; height: 72px; border-radius: 22px; background: var(--sunk); display: grid; place-items: center; flex: none; }

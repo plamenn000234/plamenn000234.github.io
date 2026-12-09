@@ -11,7 +11,7 @@
   const pinned = $derived(toolFavs.v.map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean));
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{tx("Kitchen tools")}</p><h1>{tx("Tools")}</h1><p class="note">{tx("Calculators that work offline. Open one from a recipe and it starts with that batch.")}</p></div>
+  <div class="head"><h1>{tx("Tools")}</h1><p class="note">{tx("Calculators that work offline. Open one from a recipe and it starts with that batch.")}</p></div>
   <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Salt, yield, sous-vide, price…")} autocomplete="off" aria-label={tx("Search tools")} /></label>
   {#if toks.length}
     <div class="grid sec">{#each hit as t (t.id)}<ToolTile {t} />{:else}<p class="note">{tx("No tool matches “")}{q}”.</p>{/each}</div>

@@ -20,7 +20,7 @@
   {#if favs.v.includes(r.id)}<span class="fav"><Icon name="star" size={16} /></span>{/if}<span class="chev"><Icon name="fwd" size={16} /></span>
 </a>
 <style>
-  .hint { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  .hint { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
 .row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--surface); color: var(--ink); transition: background .15s; }
   @media (hover: hover) { .row:hover { background: var(--raised); } }
   .row:active { background: var(--sunk); }

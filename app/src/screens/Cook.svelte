@@ -71,7 +71,7 @@
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
     <button class="ib" aria-label={tx("Exit cook mode")} onclick={exit}><Icon name="close" size={20} /></button>
-    <div class="ttl"><b>{r?.t || "Recipe"}</b><small>{por(p)} · {awake ? "screen stays on" : "larger text"}</small></div>
+    <div class="ttl"><b>{r?.t || "Recipe"}</b><small>{por(p)}{awake ? " · screen stays on" : ""}</small></div>
     <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label={tx("Ingredients")} onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
   {#if !d}<p class="wait">{tx("Loading…")}</p>
@@ -113,7 +113,7 @@
   .tx :global(button) { font-size: inherit; }
   @keyframes in { from { opacity: 0; transform: translateX(16px); } }
   .next { margin-top: 28px; padding: 14px 16px; border-radius: var(--r-m); background: var(--sunk); color: var(--ink-2); font-size: 15px; line-height: 1.45; }
-  .next span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .next span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 10px 16px 0; max-width: 760px; width: 100%; margin: 0 auto; }
   .nav button { height: 64px; border: 0; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; font-weight: 700; }
   .pv { background: var(--sunk); color: var(--ink); } .pv:disabled { opacity: .4; }
@@ -125,7 +125,7 @@
   .ing li span { display: grid; } .ing li small { font-size: 12px; color: var(--muted); } .ing li b { font-weight: 700; white-space: nowrap; }
   .back2 { margin-top: 16px; width: 100%; height: 56px; border: 0; border-radius: 16px; background: var(--pri); color: var(--pri-ink); font-size: 17px; font-weight: 700; }
   .cnote { margin-bottom: 16px; padding: 14px 16px; border-radius: var(--r-m); background: var(--sunk); font-size: 16px; line-height: 1.45; white-space: pre-wrap; }
-  .cnote span, .cn span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .cnote span, .cn span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
   .cn { white-space: pre-wrap; box-shadow: inset 3px 0 0 var(--accent); }
   .wait { padding: 40px 24px; color: var(--muted); }
 </style>

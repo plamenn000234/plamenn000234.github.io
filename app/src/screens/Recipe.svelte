@@ -148,7 +148,7 @@
     <div><dt>{tx("Portion")}</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
     {#if r.kcal}<div><dt>{tx("Energy")}</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
     {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
-    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("None of the 14")}{/if}</dd></div>
+    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
   </dl>
   <div class="acts">
     <Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{io ? "In the order" : "Add to order"}</Button>
@@ -207,18 +207,18 @@
 
     {#if noteAt === "bottom"}{@render notesBox()}{/if}
     <div class="facts">
-      {#if r.mine && (r.semi || r.semis?.length)}<div><h4>{tx("Semi-finished")}</h4>
+      {#if r.mine && (r.semi || r.semis?.length)}<div><h3 class="fh">{tx("Sub-recipes")}</h3>
         {#if r.semi}<p>{tx("Batch yield")} <b>{fmtG((r.y || 0) * f)}</b>{#if cost?.n && r.y}<br />{money((cost.sum * r.N) / r.y * 1000)} {tx("per kg")}{/if}</p>
           <p class="note">{#if usedIn.length}{tx("Used in")} {#each usedIn as u, i}{i ? ", " : ""}<a href="#r-{u.id}">{u.t}</a>{/each}{:else}{tx("Type its name as an ingredient in another of your recipes to use it there.")}{/if}</p>{/if}
         {#if r.semis?.length}<p>{tx("Made with")}</p>{#each r.semis as [sid, g]}{@const s = byId.get(sid)}{#if s}<p><a href="#r-{sid}">{s.t}</a> · {fmtG(g * p)}</p>{/if}{/each}<p class="note">{tx("Its products, cost and allergens are counted in this recipe.")}</p>{/if}
       </div>{/if}
-      {#if r.lines.length && cost}<div><h4>{tx("Food cost")}</h4>
+      {#if r.lines.length && cost}<div><h3 class="fh">{tx("Food cost")}</h3>
         {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}{tx("Gross as-bought quantities.")}</p>
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a class="setp" href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
-      <div><h4>{tx("Storage")}</h4><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
-      <div><h4>{tx("Allergens")}</h4>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
-      {#if d.nu?.p}<div><h4>{tx("Nutrition")}</h4><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
+      <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
+      <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
+      {#if d.nu?.p}<div><h3 class="fh">{tx("Nutrition")}</h3><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
     <div class="card cardinfo"><div class="ver">
@@ -264,7 +264,7 @@
   .lnk { border: 0; background: none; min-height: 44px; padding: 0; color: var(--accent); font-size: 13px; font-weight: 600; }
   .ckf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
   .ckf input { flex: 1 1 180px; min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 12px; font-size: 15px; color: var(--ink); }
-  .pass { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-auto-flow: dense; margin: 16px 0 0; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); overflow: hidden; }
+  .pass { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-auto-flow: dense; margin: 16px 0 0; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
   .pass div { padding: 10px 12px; text-align: center; display: grid; gap: 2px; align-content: center; }
   .pass div + div { box-shadow: inset 1px 0 0 var(--hair); }
   .pass div.k { grid-column: 1 / -1; box-shadow: inset 0 1px 0 var(--hair); }
@@ -274,16 +274,16 @@
   dd.sm { font: 600 14px/1.3 var(--f-body); letter-spacing: 0; }
   .algs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; }
-  .cookb { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); }
+  .cookb { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
   .cookb :global(svg) { color: var(--accent); } .cookb:active { transform: scale(.95); }
-  .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); transition: transform .18s var(--ease); }
+  .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: transform .18s var(--ease); }
   .rb:active { transform: scale(.9); }
   .rb.open { background: var(--ink); color: var(--surface); box-shadow: none; }
   .menu { max-width: 420px; margin: 12px 0 0; padding: 6px; display: grid; }
   .menu button, .menu a { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 12px; border-radius: var(--r-s); font-size: 15px; color: var(--ink); text-align: left; }
   .menu button:active, .menu a:active { background: var(--hair); }
   .menu :global(.ic) { color: var(--muted); }
-  .pass div.alg dd { color: var(--accent); font-weight: 600; }
+  .pass div.alg dd { color: var(--ink); font-weight: 600; }
   .rb.on { color: var(--accent); background: var(--accent-soft); box-shadow: none; }
   .rb.on :global(path) { fill: currentColor; }
   .bench { margin: 8px 0 6px; }
@@ -292,11 +292,13 @@
   .strip::-webkit-scrollbar { display: none; }
   .strip { gap: 8px; }
   .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
-  .strip > * :global(svg) { color: var(--accent); }
+  .strip > * :global(svg) { color: var(--muted); }
   @media (hover: hover) { .strip > *:hover { background: var(--sunk); } }
   .strip > *:active { transform: scale(.95); }
   .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; margin: 12px 0 16px; border-radius: 22px;
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--sh-2); }
+  /* not stuck: the portions row sits flat on the page; stuck under the bar it gets its frosted backing */
+  .scaler:not(.stuck) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding-left: 0; padding-right: 0; }
   .lb { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .qk { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); }
   .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
@@ -305,12 +307,14 @@
   @media (max-width: 560px) { .fx { margin-left: 0; width: 100%; } }
   .skel { height: 300px; border-radius: var(--r); background: linear-gradient(90deg, var(--sunk), var(--surface), var(--sunk)); background-size: 200% 100%; animation: sk 1.2s infinite; }
   @keyframes sk { to { background-position: -200% 0; } }
-  .body { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+  /* ingredients and method are one sheet of paper, the main object of the screen (frontend-design 09.12) */
+  .body { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); margin-top: 8px; padding: 22px 20px; background: var(--paper); border-radius: var(--r); box-shadow: var(--sh-2); }
+  @media (max-width: 600px) { .body { margin-left: calc(-1 * var(--gap) + 8px); margin-right: calc(-1 * var(--gap) + 8px); padding: 20px 16px; } }
   @media (min-width: 760px) { .pass { display: flex; } .pass div:not(.k) { flex: none; min-width: 96px; } .pass div.k { flex: 1; box-shadow: inset 1px 0 0 var(--hair); } .algs { justify-content: flex-start; } .pass div.k dt { text-align: left; } }
   @media (min-width: 760px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .body > section:first-child { position: sticky; top: calc(var(--sat) + 76px); align-self: start; max-height: calc(100vh - var(--sat) - 92px); overflow-y: auto; overscroll-behavior: contain; } }
   .body h2 { font-size: 24px; margin-bottom: 14px; }
-  .comp { margin-bottom: 22px; } .comp h3 { font-size: 13px; font-family: var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 4px 0 8px; } .comp > .note { margin-bottom: 8px; }
-  .ing { list-style: none; margin: 0; padding: 0 16px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); }
+  .comp { margin-bottom: 22px; } .comp h3 { font-size: 13px; font-family: var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 4px 0 8px; } .comp > .note { margin-bottom: 8px; }
+  .ing { list-style: none; margin: 0; padding: 0; }
   .ing li + li { box-shadow: inset 0 1px 0 var(--hair); }
   .ing button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border: 0; background: transparent; text-align: left; font-size: 15px; color: var(--ink); }
   .ing b { font: 700 15.5px var(--f-num); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -322,18 +326,19 @@
   .steps li { counter-increment: s; display: flex; gap: 16px; padding: 12px 6px; border-radius: var(--r-m); cursor: pointer; font-size: 15.5px; line-height: 1.6; transition: background .15s; }
   .steps li:active { background: var(--sunk); }
   .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); box-shadow: var(--sh-1); display: grid; place-items: center; font: 600 14px var(--f-display); margin-top: 0; transition: background .2s, color .2s; }
+  .steps li::before { background: var(--sunk); box-shadow: none; }
   .steps li.done { color: var(--muted); }
   .steps li.done::before { content: "✓"; background: var(--ok); color: var(--bg); box-shadow: none; }
   .steps li.done::before { animation: done .35s var(--spring); }
   /* the animated tick (StepMark) stamps over the number: the number stays under it */
   .steps li { position: relative; }
   .steps li > :global(.smk) { position: absolute; left: 6px; top: 12px; width: 30px; height: 30px; z-index: 1; }
-  .steps.rvm li.done::before { content: counter(s); background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); animation: none; }
+  .steps.rvm li.done::before { content: counter(s); background: var(--sunk); color: var(--ink); box-shadow: none; animation: none; }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
-  .facts h4 { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .facts .fh { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
   .big { font: 600 24px var(--f-display); }
-  .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+  .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 12px; }
   .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pad { padding: 20px 0; }

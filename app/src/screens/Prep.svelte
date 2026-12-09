@@ -43,7 +43,7 @@
       {/each}
     {:else}
       {#if need.length}
-        <section class="card pd semi"><h2>{tx("Semi-finished to make first")}</h2><small class="muted">{tx("For the dishes below. Open one to scale its batch.")}</small>
+        <section class="card pd semi"><h2>{tx("Sub-recipes to make first")}</h2><small class="muted">{tx("For the dishes below. Open one to scale its batch.")}</small>
           <ul>{#each need as [id, g]}{@const s = byId.get(id)}{#if s}<li class:got={got.has("s" + id)}><button onclick={() => tick("s" + id)}><span><a href="#r-{id}" onclick={(e) => e.stopPropagation()}>{s.t}</a></span><b class="num">{fmtG(g)}</b></button></li>{/if}{/each}</ul></section>
       {/if}
       {#each P as { r, d, p }, di}

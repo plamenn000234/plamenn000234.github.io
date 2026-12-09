@@ -30,12 +30,12 @@
 <Outs items={[["Total", tot >= 1000 ? f1(tot / 1000) : f0(tot), tot >= 1000 ? (u === "ml" ? " l" : " kg") : " " + u]]} />
 <div class="acts"><Button small icon="plus" onclick={add}>{tx("Add to the list")}</Button></div>
 {#if s.list.length}
-  <h3>{tx("Buffet list")}</h3>
+  <h2 class="th">{tx("Buffet list")}</h2>
   <div class="tlist">{#each s.list as x, j (x.n)}<div><span>{x.n}</span><b>{fmt(x.q, x.u)} <button class="x" aria-label="Remove {x.n}" onclick={() => (s.list = s.list.filter((_: any, k: number) => k !== j))}><Icon name="close" size={14} /></button></b></div>{/each}</div>
   <div class="acts"><Button small icon="share" onclick={() => shareText("Buffet list", listText())}>{tx("Share the list")}</Button><Button small kind="ghost" onclick={() => (s.list = [])}>{tx("Clear")}</Button></div>
 {/if}
 <p class="note">{tx("Raw quantity per guest. With fewer proteins on the line each one gets a bigger share. K 1 = average, 1.3 = very popular (salmon, trout), 0.7 = less popular (couscous). For a full menu use Kitchen.")}</p>
 <style>
   .x { border: 0; background: none; color: var(--muted); padding: 2px 0 2px 6px; vertical-align: middle; }
-  h3 { margin-top: 4px; }
+  .th { margin-top: 4px; }
 </style>
