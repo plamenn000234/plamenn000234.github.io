@@ -12,6 +12,7 @@ import hashlib, html, json, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_extra as X
 import site_global as G
+import site_polish as P
 import og_images
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -236,7 +237,7 @@ table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.
 .how{list-style:none;counter-reset:h;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.how li{counter-increment:h;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.how li::before{content:counter(h);font:700 13px ui-monospace,monospace;color:var(--accent,#C2410C);display:block;margin-bottom:6px}.how b{display:block;margin-bottom:4px}.how span{color:var(--muted)}
 .sam{margin-top:20px}.std{padding-left:20px}.std li{margin:6px 0}.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 0;color:var(--muted)}
 .pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
-footer{margin:56px 0 0;padding:36px 0 40px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px}footer a{color:var(--ink2)}.fg{display:grid;gap:28px 24px;grid-template-columns:1.4fr 1fr 1fr 1fr}.fg h4{margin:4px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.fg div>a{display:block;padding:5px 0}.fg .fb>a.logo{display:flex;color:var(--ink)}.fb p{margin:10px 0;max-width:300px;line-height:1.5}.soc{display:flex;flex-wrap:wrap;gap:8px}.soc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px}.soc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}.fl{display:flex;gap:6px;margin:22px 0 4px}.fl a{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:600}.fl a[aria-current]{border-color:var(--ink2);color:var(--ink)}@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+footer{margin:56px 0 0;padding:36px 0 40px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px}footer a{color:var(--ink2)}.fg{display:grid;gap:28px 24px;grid-template-columns:1.4fr 1fr 1fr 1fr}.fg h4,.fg h2.ft{margin:4px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.fg div>a{display:block;padding:5px 0}.fg .fb>a.logo{display:flex;color:var(--ink)}.fb p{margin:10px 0;max-width:300px;line-height:1.5}.soc{display:flex;flex-wrap:wrap;gap:8px}.soc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px}.soc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}.fl{display:flex;gap:6px;margin:22px 0 4px}.fl a{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:600}.fl a[aria-current]{border-color:var(--ink2);color:var(--ink)}@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
 nav.m a{white-space:nowrap}
 .calcs{display:flex;flex-wrap:wrap;gap:8px}.calcs .btn{min-height:42px;font-weight:600;font-size:15px}
 .hero{background:#101317;color:#F4F5F7;border-radius:22px;margin:20px 0 8px;padding:28px 22px 30px;position:relative;overflow:hidden;display:grid;gap:26px;grid-template-columns:1fr}
@@ -502,6 +503,9 @@ DIETM = {lg: {1: f' <i class="dg">{v}</i>', 2: f' <i class="dg vg">{vg}</i>'} fo
 SHORT = {"en": ("Cards", "Tools", "Services"), "es": ("Fichas", "Cálculo", "Servicios"), "de": ("Rezepte", "Rechner", "Service")}
 
 
+SKIP = {"en": "Skip to content", "es": "Ir al contenido", "de": "Zum Inhalt springen"}
+# Fuego's still picture is shown at ~100-150 px: a phone at 1x gets the 200 px file
+FUEGO_SRCSET = 'src="/fuego/fuego.webp" srcset="/fuego/fuego-200.webp 200w, /fuego/fuego.webp 360w" sizes="150px"'
 HS = {"en": ("Search", "Search tech cards, calculators, articles", "Nothing found. Try a product or another spelling.", "Cancel"),
       "es": ("Buscar", "Buscar fichas, calculadoras, artículos", "Nada encontrado. Prueba un producto u otra grafía.", "Cancelar"),
       "de": ("Suchen", "Rezepturen (Englisch), Rechner, Artikel suchen", "Nichts gefunden. Versuchen Sie ein Produkt oder eine andere Schreibweise.", "Abbrechen")}
@@ -546,15 +550,15 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     head = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
-<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191E"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
-<header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m">{"".join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) and u != "/" else ""}><span class="lg">{n}</span><span class="sh">{sh}</span></a>' for u, n, sh in zip(("/es/recetas/" if lang == "es" else "/recipes/#de" if lang == "de" else "/recipes/", X.sp("tools", lang), px + "/services/", G.APP_PATH[lang]), (G.NAV[lang]["lib"], G.NAV[lang]["tools"], G.NAV[lang]["kit"], G.NAV[lang]["app"]), G.NAV[lang]["s"]))}<button class="hs" type="button" aria-label="{HS[lang][0]}" data-src="{"/q-es.json" if lang == "es" else "/q.json"}" data-ph="{HS[lang][1]}" data-none="{HS[lang][2]}" data-cancel="{HS[lang][3]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
-<main class="w">"""
+<a class="skip" href="#main">{SKIP[lang]}</a><header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m">{"".join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) and u != "/" else ""}><span class="lg">{n}</span><span class="sh">{sh}</span></a>' for u, n, sh in zip(("/es/recetas/" if lang == "es" else "/recipes/#de" if lang == "de" else "/recipes/", X.sp("tools", lang), px + "/services/", G.APP_PATH[lang]), (G.NAV[lang]["lib"], G.NAV[lang]["tools"], G.NAV[lang]["kit"], G.NAV[lang]["app"]), G.NAV[lang]["s"]))}<button class="hs" type="button" aria-label="{HS[lang][0]}" data-src="{"/q-es.json" if lang == "es" else "/q.json"}" data-ph="{HS[lang][1]}" data-none="{HS[lang][2]}" data-cancel="{HS[lang][3]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
+<main class="w" id="main">"""
     head = head.replace("</head>", f'<script src="/h.js?v={V.get("h", "")}" defer></script></head>', 1)
     fu = {k: X.sp(k, lang) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams", "about")}
     fn_ = {k: X.sn(k, lang) for k in fu}
     FH = FOOT_H[lang]
-    col = lambda h, links: f'<div><h4>{h}</h4>' + "".join(f'<a href="{u}"{x}>{n}</a>' for u, n, x in links) + "</div>"
+    col = lambda h, links: f'<div><h2 class="ft">{h}</h2>' + "".join(f'<a href="{u}"{x}>{n}</a>' for u, n, x in links) + "</div>"
     foot = f"""</main><footer><div class="w"><div class="fg"><div class="fb"><a class="logo" href="{px}/"><i></i>Toquebook</a><p>{FH[3]}</p><p class="soc">{SOCIAL_HTML}</p></div>
 {col(FH[0], [("/es/recetas/" if lang == "es" else "/recipes/", t["cards"], ""), ("/search/", dict(en="Search with filters", es="Búsqueda con filtros (EN)", de="Suche mit Filtern (EN)")[lang], ""), ("/plan/", dict(en="Event planners", es="Planificadores de eventos (EN)", de="Event-Planer (EN)")[lang], ""), (fu["tools"], fn_["tools"], ""), (fu["ref"], fn_["ref"], ""), (fu["gloss"], fn_["gloss"], ""), (fu["hol"], fn_["hol"], "")] + ([("/new/", "New this month", ""), ("/standard/", "Tech card standard", "")] if lang == "en" else []))}
 {col(FH[1], [(fu["arts"], fn_["arts"], ""), (fu["schools"], fn_["schools"], ""), (fu["teams"], fn_["teams"], ""), (STICKERS, dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang], ' rel="noopener"')])}
@@ -567,6 +571,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js): decided before the first paint, so the printed ticket never flashes
         head = head.replace('<link rel="stylesheet"', RV_HEAD.replace("CLS", "rv rv-tk rv-print" if 'class="tkt"' in body else "rv") + '<link rel="stylesheet"', 1)
     # engraved icons carry their content hash: a phone that cached an older picture (max-age 1 day) gets the new one at once
+    body = P.mark_arrow_links(body).replace('src="/fuego/fuego.webp"', FUEGO_SRCSET)
     html_ = IMG_RE.sub(lambda m: m.group(1) + "?v=" + IMGV[m.group(1)] + m.group(2) if m.group(1) in IMGV else m.group(0), head + body + foot)
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
@@ -728,7 +733,7 @@ def main():
         ic.convert("RGB").resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"), optimize=True)
     # Fuego: the Rive runtime (tools/fuego/rive.min.js, MIT) and the same WASM and .riv the app ships in v3/assets
     os.makedirs(os.path.join(OUT, "fuego"))
-    for src, dst in (("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/fuego-mini.webp", "mini.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
+    for src, dst in (("tools/fuego/rive.min.js", "rive.js"), ("tools/fuego/fuego.webp", "fuego.webp"), ("tools/fuego/fuego-200.webp", "fuego-200.webp"), ("tools/fuego/fuego-mini.webp", "mini.webp"), ("tools/fuego/LICENSE.txt", "LICENSE.txt")):
         shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "fuego", dst))
     for f in os.listdir(os.path.join(ROOT, "v3/assets")):
         if re.match(r"rive-[\w-]+\.wasm$", f): shutil.copy(os.path.join(ROOT, "v3/assets", f), os.path.join(OUT, "fuego/rive.wasm"))
@@ -746,7 +751,7 @@ def main():
     open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
     open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
-    open(os.path.join(OUT, "s.css"), "w").write(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS)
+    open(os.path.join(OUT, "s.css"), "w").write(P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS))
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS + G.GOAL_JS); V["h"] = h((HEADER_JS + G.GOAL_JS).encode())
     open(os.path.join(OUT, "sw.js"), "w").write(G.SW_JS)
@@ -848,7 +853,7 @@ def main():
                     amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"
                     if not y: ing_ld.append(f"{x[1]} {iname}")
                 trs.append(f'<tr{" class=y" if y else ""}><td>{e(iname)}</td>{amt}</tr>')
-            st = "".join(f"<li>{e(z)}</li>" for z in csteps)
+            st = "".join(f"<li>{P.units_nbsp(e(z))}</li>" for z in csteps)
             many = cname and len(d["c"]) > 1
             steps_ld += [{"@type": "HowToStep", "name": step_name(z), "text": (cname + ": " if many else "") + z} for z in csteps]
             hd = f"<h3>{pcs(e(comp_name(cname)))}</h3>" if many else ""
@@ -867,7 +872,8 @@ def main():
         if kcal: chips.append(f'<span class="chip">{kcal} kcal</span>')
         if dietw: chips.append(f'<span class="chip a">{dietw}</span>')
         alg_html = (f"<p><b>{R['allergens']}:</b> " + e(", ".join(alg_names)) + "</p>") if alg_names else f"<p><b>{R['allergens']}:</b> {R['none']}</p>"
-        if al: alg_html = (f'<p>{e(al)}</p>' if alg_names else alg_html + f'<p class="note">{e(al)}</p>')  # 10: the names are already on top as chips
+        if al and not alg_names and re.match(r"(?i)(none of the 14|ninguno de los 14)", al): alg_html = f"<p><b>{R['allergens']}:</b> {e(al)}</p>"  # one line, not "none" twice
+        elif al: alg_html = (f'<p>{e(al)}</p>' if alg_names else alg_html + f'<p class="note">{e(al)}</p>')  # 10: the names are already on top as chips
         ing_col = "".join(x[0] for x in comps)
         step_col = "".join(x[1] for x in comps)
         # several cards share a short first part ("Canapé", "Menu I"): add the next part so every page has its own title
@@ -923,7 +929,7 @@ def main():
 <div class="acts cact"><a class="btn" href="{APP3}#r-{rid}">{G.CARD[lang]["app"]}</a><button class="btn" type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div>
 <nav class="rj" aria-label="{SW[2]}">{jump}</nav>
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
-{lnk}{f'<h3>{R["storage"]}</h3><p>{e(stg)}</p>' if stg else ''}</section></div>
+{lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 <h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
 <p class="svl">{G.CARD[lang]["svc"]} <a href="{PFX[lang]}/services/">{G.CARD[lang]["svca"]}</a></p>
 <div class="cta fz"><img class="ctaf" src="/fuego/mini.webp" alt="" width="120" height="177" loading="lazy" decoding="async"><h2>{R["cta_h"]}</h2><p>{R["cta_p"]}</p>{get_app_buttons(rid, lang)}</div>
@@ -1098,7 +1104,7 @@ def main():
 {qr}<div id="rg"><div class="doors">{doors}</div>
 {countdown(lang)}
 <h2>{T["bycoll"]}</h2>{'<p class="note">' + T["en_note"] + '</p>' if T.get("en_note") else ''}<div class="grid cgrid">{"".join(featured(cards)).replace(" tech cards</small>", " " + T["cw"] + "</small>")}</div><p><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{T["all"].format(n=len(cards))} →</a></p>
-<h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="28" height="28" loading="lazy">{e(n)}</a>' for k, (u, n) in zip(X.C_ORDER, X.calc_links(lang)))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
+<h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="28" height="28" loading="lazy">{e(n)}</a>' for k, (u, n) in zip(X.C_ORDER, X.calc_links(lang)))}</div><p><a href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></p>
 <div class="card" style="margin-top:28px"><h2 style="margin-top:0">{H["plan"][0]}</h2><p>{H["plan"][1]}</p><a class="btn" href="/plan/">{H["plan"][2]} →</a></div>
 <div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]} {G.KIT[lang]["hl"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div>
 <section class="card"><h2 style="margin-top:0">{H["app"][0]}</h2><p>{H["app"][1]}</p>{get_app_buttons(lang=lang)}<p><a href="{G.APP_PATH[lang]}">{H["app"][2]} →</a></p></section></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",

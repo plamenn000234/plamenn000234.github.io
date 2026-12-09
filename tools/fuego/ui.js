@@ -51,7 +51,7 @@
     var cv = document.createElement("canvas"); cv.className = "tkr"; cv.setAttribute("aria-hidden", "true"); t.appendChild(cv);
     riv(function (R, buf) {
       r = new R.Rive({
-        buffer: buf.slice(0), canvas: cv, artboard: "HeroTicket", stateMachines: "Hero", autoplay: false, autoBind: true,
+        buffer: buf.slice(0), canvas: cv, artboard: "HeroTicket", stateMachines: "Hero", autoplay: false, autoBind: true, useOffscreenRenderer: true,
         layout: new R.Layout({ fit: R.Fit.Layout, layoutScaleFactor: 1 }),
         onLoad: function () {
           vm = r.viewModelInstance; if (!vm) return;
@@ -99,7 +99,9 @@
     box.querySelector(".hn").textContent = pick[2];
     try { box.querySelector(".he").textContent = new Date(at + "T12:00:00").toLocaleDateString(H.lang || "en", { weekday: "long", day: "numeric", month: "long" }); } catch (e) {}
     box.hidden = false;
-    var cells = box.querySelectorAll(".cdh b"), cur = null, r = null, vm = null;
+    var cells = box.querySelectorAll(".cdh b"), cur = null, r = null, vm = null, flipped = 0, onScreen = false, still = 0;
+    // a flip takes about a second: after 2.5 s the cards rest on their finished picture (nothing moves for minutes)
+    function rest() { clearTimeout(still); still = setTimeout(function () { if (r) r.pause(); }, 2500); }
     function parts() {
       var m = Math.max(0, Math.floor((end - Date.now()) / 60000));
       return [String(Math.floor(m / 1440)), ("0" + Math.floor(m % 1440 / 60)).slice(-2), ("0" + m % 60).slice(-2)];
@@ -109,9 +111,11 @@
       p.forEach(function (v, i) { cells[i].textContent = v; });
       if (vm && cur) ["d", "h", "m"].forEach(function (k, i) {
         if (p[i] === cur[i]) return;
-        vmset(vm, k + "Prev", cur[i]); vmset(vm, k, p[i]); vmfire(vm, "flip" + k.toUpperCase());
+        vmset(vm, k + "Prev", cur[i]); vmset(vm, k, p[i]); vmfire(vm, "flip" + k.toUpperCase()); flipped = 1;
       });
       cur = p;
+      if (flipped && r && onScreen) { r.play(); rest(); }
+      flipped = 0;
       setTimeout(tick, 60000 - Date.now() % 60000 + 50);
     }
     tick();
@@ -120,7 +124,7 @@
       var cv = box.querySelector(".cdr");
       riv(function (R, buf) {
         r = new R.Rive({
-          buffer: buf.slice(0), canvas: cv, artboard: "Countdown", stateMachines: "Countdown", autoplay: true, autoBind: true,
+          buffer: buf.slice(0), canvas: cv, artboard: "Countdown", stateMachines: "Countdown", autoplay: true, autoBind: true, useOffscreenRenderer: true,
           layout: new R.Layout({ fit: R.Fit.Contain, alignment: R.Alignment.Center }),
           onLoad: function () {
             vm = r.viewModelInstance; if (!vm) return;
@@ -130,9 +134,12 @@
             vmset(vm, "lD", lab[0]); vmset(vm, "lH", lab[1]); vmset(vm, "lM", lab[2]);
             ["d", "h", "m"].forEach(function (k, i) { vmset(vm, k + "Prev", cur[i]); vmset(vm, k, cur[i]); });
             box.classList.add("on");
+            rest();
           }
         });
-        sizer(r, cv); pause(r, cv);
+        sizer(r, cv);
+        if ("IntersectionObserver" in w) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) { r.play(); rest(); } else { clearTimeout(still); r.pause(); } }).observe(cv);
+        else onScreen = true;
       });
     });
   })();
@@ -157,7 +164,7 @@
       var cv = b.querySelector(".bqr");
       riv(function (R, buf) {
         r = new R.Rive({
-          buffer: buf.slice(0), canvas: cv, artboard: "Banquet", stateMachines: "Banquet", autoplay: true, autoBind: true,
+          buffer: buf.slice(0), canvas: cv, artboard: "Banquet", stateMachines: "Banquet", autoplay: true, autoBind: true, useOffscreenRenderer: true,
           layout: new R.Layout({ fit: R.Fit.Contain, alignment: R.Alignment.Center }),
           onLoad: function () {
             vm = r.viewModelInstance; if (!vm) return;
