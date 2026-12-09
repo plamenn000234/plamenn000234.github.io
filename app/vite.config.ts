@@ -9,7 +9,7 @@ function offline(): Plugin {
     name: "chefsheet-sw",
     apply: "build",
     generateBundle(_, bundle) {
-      const skip = /html2canvas|purify|index\.es-/; // parts of the PDF library our PDFs never use
+      const skip = /html2canvas|purify|index\.es-|obs-/; // obs-*: Sentry/PostHog, fetched (and then kept) only when switched on // parts of the PDF library our PDFs never use
       const own = ["./", ...Object.keys(bundle).filter((f) => !skip.test(f) && !f.endsWith(".map")).sort()];
       const img = (d: string) => readdirSync(new URL("../" + d, import.meta.url)).filter((f) => /\.(webp|png)$/.test(f)).sort().map((f) => "../" + d + "/" + f);
       const shared = ["../index.json", "../learn.json", "../icon-192.png", ...img("img/dish"), ...img("img/tool"), ...img("img/empty"), "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", "fonts/jetbrains-mono-700.woff2", "fonts/inter-latin-wght-normal.woff2", "fonts/inter-latin-ext-wght-normal.woff2", "fonts/inter-vietnamese-wght-normal.woff2", "fonts/inter-cyrillic-wght-normal.woff2", "fonts/Inter-Regular-pdf.ttf", "fonts/Inter-Bold-pdf.ttf", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
@@ -105,5 +105,9 @@ export default defineConfig({
   base: "/v3/",
   define: { __BUILD__: JSON.stringify(buildId()), __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version) },
   plugins: [svelte(), offline()],
-  build: { outDir: "../v3", emptyOutDir: true, target: "es2020", assetsInlineLimit: 0 },
+  build: {
+    outDir: "../v3", emptyOutDir: true, target: "es2020", assetsInlineLimit: 0,
+    // Sentry and PostHog in their own files (obs-*): loaded after start only when the cook allows them, never precached
+    rollupOptions: { output: { chunkFileNames: (c) => (c.name === "sentry" ? "assets/obs-sentry-[hash].js" : c.name.startsWith("module.slim") ? "assets/obs-posthog-[hash].js" : "assets/[name]-[hash].js") } },
+  },
 });

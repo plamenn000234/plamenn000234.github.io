@@ -3,6 +3,7 @@
 // a live prep board, verifiable certificates and community recipes.
 // The session token is kept in its own key, outside bb-*, so it never lands in a backup file.
 import { backup, restore, mergeIn, initMt, setOnWrite, mtimes } from "./store.svelte";
+import { phCapture, obs, startObserve } from "./observe";
 import { toast } from "./ui.svelte";
 
 // own domain since 04.12.2026 (Workers custom domain); the old patient-firefly-eed2...workers.dev address keeps working
@@ -156,13 +157,13 @@ export async function sendFix(f: { rid: string; name: string; kind: string; text
 
 /* ---------- anonymous usage counts: event names only, no ids, can be turned off ---------- */
 const evq: string[] = [];
-export function track(ev: string) { if (cloud.a.stats && evq.length < 40) evq.push(ev); }
+export function track(ev: string) { if (!cloud.a.stats) return; if (evq.length < 40) evq.push(ev); phCapture(ev); }
 function flush() {
   if (!evq.length || !cloud.a.stats) return;
-  const body = JSON.stringify({ v: __APP_VERSION__, ev: evq.splice(0) });
+  const body = JSON.stringify({ v: __APP_VERSION__, ev: evq.splice(0), ...(obs.posthog ? { ph: 1 } : {}) });
   try { if (!navigator.sendBeacon?.(API + "/ev", new Blob([body], { type: "text/plain" }))) fetch(API + "/ev", { method: "POST", body, keepalive: true }).catch(() => {}); } catch {}
 }
-export function startStats() { track("open"); addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush()); addEventListener("pagehide", flush); startErrors(); }
+export function startStats() { startObserve(); track("open"); addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush()); addEventListener("pagehide", flush); startErrors(); }
 
 /* ---------- anonymous error reports: error text, file:line, version and screen; on by default, can be turned off ---------- */
 const sent = new Set<string>();
@@ -171,7 +172,7 @@ function report(m: unknown, s: string) {
   const msg = String(m || "").slice(0, 200); if (!msg || /ResizeObserver loop|Script error\.?$/i.test(msg)) return;
   const src = s.replace(/^.*\/(v3\/)?/, "").slice(0, 120), r = location.hash.split("?")[0].slice(0, 40);
   if (sent.has(msg)) return; sent.add(msg);
-  const body = JSON.stringify({ v: __APP_VERSION__ + "+" + __BUILD__, e: [{ m: msg, s: src, r }] });
+  const body = JSON.stringify({ v: __APP_VERSION__ + "+" + __BUILD__, e: [{ m: msg, s: src, r }], ...(obs.sentry ? { s: 1 } : {}) });
   try { if (!navigator.sendBeacon?.(API + "/err", new Blob([body], { type: "text/plain" }))) fetch(API + "/err", { method: "POST", body, keepalive: true }).catch(() => {}); } catch {}
 }
 function startErrors() {

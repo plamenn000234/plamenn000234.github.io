@@ -17,6 +17,7 @@
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
   import { lifeConsent } from "../core/life";
+  import { observeSync } from "../core/observe";
   import { askKeep, kept } from "../core/keep";
   import { backup } from "../core/store.svelte";
   import { saveFile, today as isoToday } from "../core/files";
@@ -69,7 +70,7 @@
   let way = $state(installWay());
   $effect(() => onInstallable(() => (way = installWay())));
   let instShow = $state(day2 && !installAsked());
-  const statsAsk = $derived(day2 && !cloud.a.asked && !cloud.a.stats);
+  const statsAsk = $derived(!cloud.a.asked && !cloud.a.stats); // asked on the first day (Plamen 09.12)
   async function doInstall() { const ok = await install(); installDone(); instShow = false; if (ok) toast.show(tx("Toquebook is on your home screen")); }
   const last = $derived(rec[0]);
 </script>
@@ -79,7 +80,7 @@
   {#if sea && seaShow}{@const c0 = sea.count.find(([, d]) => daysTo(d) >= 0)}
     <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{sea.eyebrow}</small><b>{sea.title}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
       <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
-  {#if news.show && !keepShow && !(day2 && !cloud.a.asked && !cloud.a.stats)}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
+  {#if news.show && !keepShow && !statsAsk}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
     <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
@@ -88,9 +89,9 @@
     <p><b>{tx("Keep a copy of your work")}</b><small>{tx("Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.")}</small></p>
     <div class="aa"><button class="ok" onclick={keepFile}>{tx("Save a backup")}</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>{tx("Sign in")}</a><button onclick={() => { kept(); keepShow = false; }}>{tx("Later")}</button></div>
   </section>{/if}
-  {#if !keepShow && day2 && !cloud.a.asked && !cloud.a.stats}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
+  {#if !keepShow && statsAsk}<section class="card pad ask" aria-label={tx("Help improve Toquebook")}>
     <p><b>{tx("Help make Toquebook better?")}</b><small>{tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</small></p>
-    <div class="aa"><button class="ok" onclick={() => { answerStats(true); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
+    <div class="aa"><button class="ok" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</button><button onclick={() => answerStats(false)}>{tx("No, thanks")}</button></div>
   </section>{/if}
   {#if instShow && way && !keepShow && !statsAsk}<section class="card pad ask inst" aria-label={tx("Put Toquebook on your home screen")}>
     <p><b>{tx("Put Toquebook on your home screen")}</b>

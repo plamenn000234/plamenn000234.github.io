@@ -718,7 +718,7 @@ await test("recipes without a product: no mushrooms", async () => {
 
 await test("what's new: card on Today for an updated app, gone after Got it; not on a first start", async () => {
   let p = await page({ tour: true }); await p.goto(BASE); await ready(p); assert(await p.locator(".news").count() === 0, "news on a first start");
-  p = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); } } }); await p.goto(BASE); await ready(p);
+  p = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); localStorage.setItem("cs-account", JSON.stringify({ asked: true })); } } }); await p.goto(BASE); await ready(p);
   await p.click(".news .nl"); await p.waitForSelector(".news li"); await p.click(".news button:has-text('Got it')"); await p.reload(); await ready(p);
   assert(await p.locator(".news").count() === 0, "news still shown"); assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -1085,7 +1085,7 @@ await test("simple screens: 4 recipe actions, the rest under More; allergens up 
   assert(await p.locator(".acts > *").count() === 4, "recipe actions " + await p.locator(".acts > *").count());
   await p.waitForSelector(".pass .alg:has-text('Sesame')");
   assert(await p.locator(".menu").count() === 0, "menu open"); await p.click("button[aria-label='More']"); await p.waitForSelector(".menu button:has-text('Service card')");
-  const n = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); } } }); await n.goto(BASE); await ready(n);
+  const n = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); localStorage.setItem("cs-account", JSON.stringify({ asked: true })); } } }); await n.goto(BASE); await ready(n);
   await n.click(".news .nl"); await n.waitForSelector(".news li"); assert(await n.locator(".news li").count() <= 3, "news items");
   assert(p.errors.length === 0 && n.errors.length === 0, p.errors.concat(n.errors).join("; "));
 });
@@ -1103,7 +1103,7 @@ await test("error reports: a crash is sent once with version and screen, not whe
 });
 
 await test("launch simplicity: team and community hidden until turned on; one question about usage counts", async () => {
-  const d1 = await page(); await d1.goto(BASE + "#today"); await ready(d1); await d1.waitForSelector(".hero"); assert(await d1.locator(".ask").count() === 0, "asked on the first day");
+  const d1 = await page(); await d1.goto(BASE + "#today"); await ready(d1); await d1.waitForSelector(".hero"); await d1.waitForSelector(".ask:has-text('Help make Toquebook better?')"); // asked on the first day (Plamen 09.12)
   const old = { init: () => { if (!localStorage.getItem("bb-first")) localStorage.setItem("bb-first", "2026-01-01"); } };
   const p = await page(old); await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".ask:has-text('Help make Toquebook better?')");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/ask-stats.png" });
@@ -1122,6 +1122,25 @@ await test("launch simplicity: team and community hidden until turned on; one qu
   const q = await page(old); await q.goto(BASE + "#today"); await ready(q); await q.click(".ask button:has-text('Yes, send')");
   const b2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cs-account"))); assert(b2.stats === true && b2.asked === true, JSON.stringify(b2));
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
+});
+
+await test("Sentry and PostHog: only through our API, only when allowed, no ids kept", async () => {
+  const on = { init: () => { Object.defineProperty(navigator, "userAgent", { get: () => "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36" }); localStorage.setItem("cs-observe", "1"); if (!localStorage.getItem("cs-account")) localStorage.setItem("cs-account", JSON.stringify({ asked: true, stats: true, errs: true })); } };
+  const p = await page(on), seen = [];
+  p.on("request", (r) => { const u = r.url(); if (/sentry|posthog/i.test(new URL(u).hostname)) seen.push("direct " + u); else if (/:8787\/(st|ph\/)/.test(u)) seen.push(u.replace(/^.*:8787/, "")); });
+  await p.goto(BASE + "#tools"); await ready(p);
+  await p.waitForFunction(() => performance.getEntriesByType("resource").some((x) => /obs-sentry/.test(x.name)) && performance.getEntriesByType("resource").some((x) => /obs-posthog/.test(x.name)), null, { timeout: 15000 });
+  await p.evaluate(() => setTimeout(() => { throw new Error("obs test boom"); }));
+  await p.click("a[href='#today']").catch(() => {}); await p.waitForTimeout(4000);
+  assert(seen.some((x) => x.startsWith("/st")), "no Sentry envelope via /st: " + seen.join(", "));
+  assert(seen.some((x) => x.startsWith("/ph/")), "no PostHog batch via /ph/: " + seen.join(", "));
+  assert(!seen.some((x) => x.startsWith("direct")), "talked to a service directly");
+  const kept = await p.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter((k) => /^ph_|posthog|sentry/i.test(k)).concat(document.cookie ? [document.cookie] : []));
+  assert(kept.length === 0, "ids kept: " + kept.join(", "));
+  // both off: neither file loads
+  const q = await page({ init: () => { localStorage.setItem("cs-observe", "1"); localStorage.setItem("cs-account", JSON.stringify({ asked: true, stats: false, errs: false })); } });
+  await q.goto(BASE + "#tools"); await ready(q); await q.waitForTimeout(5000);
+  assert(!(await q.evaluate(() => performance.getEntriesByType("resource").some((x) => /obs-/.test(x.name)))), "loaded while off");
 });
 
 await test("Fuego: lives on Today, not in cook mode, files load locally, can be turned off", async () => {

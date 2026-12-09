@@ -30,8 +30,10 @@
   "type": "module",
   "dependencies": {
     "@rive-app/webgl2": "2.51.0",
+    "@sentry/svelte": "11.24.0",
     "fflate": "0.4.9",
     "jspdf": "4.2.1",
+    "posthog-js": "1.458.0",
     "qrcode-generator": "^2.0.4"
   }
 }
