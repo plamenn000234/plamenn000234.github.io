@@ -709,6 +709,8 @@ def main():
     shutil.copy(os.path.join(ROOT, "tools/fuego/banquet-hall.webp"), os.path.join(OUT, "img/banquet-hall.webp"))  # the hall before Rive draws it
     # Android App Links: tech card pages on toquebook.app open in the app
     shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(OUT, ".well-known"), dirs_exist_ok=True)
+    # the Gmail signature GIF: a lasting address for it (https://toquebook.app/img/signature/...), not a raw link to a branch
+    shutil.copytree(os.path.join(ROOT, "store/signature"), os.path.join(OUT, "img", "signature"), dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/promo-poster.webp"), os.path.join(OUT, "img/promo-poster.webp"))
     os.makedirs(os.path.join(OUT, "fonts"))
