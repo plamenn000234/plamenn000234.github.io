@@ -28,12 +28,33 @@ PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = False  # set True once the app is public on Google Play (production)
 CONTACT = "mailto:chef@toquebook.app"
 STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
+# Toquebook on social networks (all @toquebook); the footer shows them on every page
+SOCIAL = [("Instagram", "https://www.instagram.com/toquebook/", '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>'),
+          ("TikTok", "https://www.tiktok.com/@toquebook", '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.3 4.4 5 4.6"/>'),
+          ("YouTube", "https://www.youtube.com/@toquebook", '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>')]
+SOCIAL_HTML = "".join(f'<a href="{u}" rel="noopener" aria-label="Toquebook on {n}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>{n}</a>' for n, u, p in SOCIAL)
+FOOT_H = {"en": ("Product", "Learn & share", "", "Tech cards and kitchen tools for professional chefs. Every gram. Every guest. Yes, chef."),
+          "es": ("Producto", "Aprender y compartir", "", "Fichas técnicas y herramientas para chefs profesionales. Cada gramo. Cada comensal. ¡Oído, chef!"),
+          "de": ("Produkt", "Lernen & teilen", "", "Rezepturen und Küchenwerkzeuge für Profiköche. Jedes Gramm. Jeder Gast. Ja, Chef!")}
+PROMO_YT = "B-JfadaXVGo"  # the 30-second promo (also the Google Play listing video)
 ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Sulphites", 13: "Lupin", 14: "Molluscs"}
 COURSES = ["Breakfast", "Starters & canapés", "Salads", "Soups", "Mains", "Sides", "Sauces & dressings", "Bases & stocks", "Desserts", "Bread & bakery", "Drinks"]
 CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "Eastern Europe & Caucasus", "Middle East & Africa", "Indian", "East & Southeast Asia", "Latin America & Caribbean", "North American"]
 SKIP_FOLDERS = {"My recipes"}
 
 e = lambda s: html.escape(str(s), quote=True)
+
+# a generic first part ("Canapé · Brie & Cranberry Filo Parcel", "Menu I · 2 Cold · Venison Tartare · …") would make
+# 150 list rows, titles and addresses read "Canapé" / "Menu I": the dish leads, the kind becomes the line below (as in the app)
+KIND = re.compile(r"^(Canapé|Moulded Bonbon|Lunch Box)$")
+MENU = re.compile(r"^(Menu I{1,3}|Plant-Based Menu)$")
+def split_name(n):
+    p = n.split(" · ")
+    if len(p) > 1 and KIND.match(p[0]): return p[1], " · ".join([p[0]] + p[2:])
+    if len(p) > 2 and MENU.match(p[0]) and re.match(r"^\d+ ", p[1]): return p[2], " · ".join(p[:2] + p[3:])
+    return p[0], " · ".join(p[1:])
+def short(n): return split_name(n)[0]
+
 LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (tech cards and collections only)
 CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (left empty in a shallow clone)
 # Cloudflare Pages headers: versioned files (?v=hash) are cached for a year, every page gets HSTS and may not be framed
@@ -155,6 +176,8 @@ def folder_icons():
 
 
 CSS = """
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Toque Num";src:url(/fonts/jetbrains-mono-700.woff2) format("woff2");font-weight:500 800;font-display:swap}
 :root{--num:"Toque Num",ui-monospace,Menlo,Consolas,monospace;--bg:#F3F4F6;--surface:#fff;--ink:#14171B;--ink2:#353B43;--muted:#5B636D;--line:#D9DDE2;--acc:#C2410C;--accs:#FFF1EA;--r:16px}
 @media (prefers-color-scheme:dark){:root{--bg:#0D0F12;--surface:#16191E;--ink:#EDEFF2;--ink2:#C8CDD4;--muted:#8A929C;--line:#2B3037;--acc:#FF7A33;--accs:#2A1A12}}
@@ -193,7 +216,7 @@ table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.
 .how{list-style:none;counter-reset:h;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.how li{counter-increment:h;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.how li::before{content:counter(h);font:700 13px ui-monospace,monospace;color:var(--accent,#C2410C);display:block;margin-bottom:6px}.how b{display:block;margin-bottom:4px}.how span{color:var(--muted)}
 .sam{margin-top:20px}.std{padding-left:20px}.std li{margin:6px 0}.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 0;color:var(--muted)}
 .pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
-footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--muted)}footer p:first-child{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer{margin:56px 0 0;padding:36px 0 40px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px}footer a{color:var(--ink2)}.fg{display:grid;gap:28px 24px;grid-template-columns:1.4fr 1fr 1fr 1fr}.fg h4{margin:4px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.fg div>a{display:block;padding:5px 0}.fg .fb>a.logo{display:flex;color:var(--ink)}.fb p{margin:10px 0;max-width:300px;line-height:1.5}.soc{display:flex;flex-wrap:wrap;gap:8px}.soc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px}.soc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}.fl{display:flex;gap:6px;margin:22px 0 4px}.fl a{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:600}.fl a[aria-current]{border-color:var(--ink2);color:var(--ink)}@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
 nav.m a{white-space:nowrap}
 .calcs{display:flex;flex-wrap:wrap;gap:8px}.calcs .btn{min-height:42px;font-weight:600;font-size:15px}
 .hero{background:#101317;color:#F4F5F7;border-radius:22px;margin:20px 0 8px;padding:28px 22px 30px;position:relative;overflow:hidden;display:grid;gap:26px;grid-template-columns:1fr}
@@ -228,7 +251,7 @@ nav.m .sh{display:none}
 .soon{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--muted)}.hero .soon{color:#aeb5be}.cta .soon{color:#aeb5be}
 @media(max-width:600px){ul.list{gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}ul.list a{border:0;border-radius:0;border-top:1px solid var(--line);padding:10px 14px}ul.list li:first-child a{border-top:0}ul.list small{font-size:13px}.grp h2{font-size:18px;margin:22px 0 8px}.lmore{display:block;width:100%;margin-top:8px;font:inherit;font-weight:600;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--accent,#E8590C)}.grp:not(.q) li.lx{display:none}.grp.q .lmore{display:none}.feat{gap:8px}.feat .card{padding:14px 16px}.feat h3{font-size:16px;margin:0 0 4px}.feat p{margin:0;font-size:14.5px;line-height:1.45}.cgrid{grid-template-columns:1fr 1fr;gap:8px}.cgrid .coll{padding:10px;gap:8px}.cgrid .coll img{width:30px;height:30px}.cgrid .coll b{font-size:14px;line-height:1.25}.cgrid .coll small{font-size:12.5px}}
 .feat h3{margin-top:0}
-.totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.totop.on{opacity:1;pointer-events:auto}
+.pv{display:grid;gap:12px 28px;align-items:center;margin:28px 0}.pv h2{margin:0 0 4px}@media(min-width:860px){.pv{grid-template-columns:1fr 2fr}}.yt{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;aspect-ratio:16/9}.yt img,.yt iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}.ytp{position:absolute;right:18px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--acc);box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .15s}.ytp::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}.yt:hover .ytp{transform:scale(1.08)}.ytl{position:absolute;right:84px;bottom:29px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600}.totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.totop.on{opacity:1;pointer-events:auto}
 @media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .lg{display:none}nav.m .sh{display:inline}.lng{margin-left:0}}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}.tkr{display:none}
 header.top .logo,nav.m a,.lng a{min-height:40px;display:inline-flex;align-items:center}.lng a{min-width:32px;justify-content:center}
@@ -270,7 +293,8 @@ header.top .logo,nav.m a,.lng a{min-height:40px;display:inline-flex;align-items:
 @media(prefers-reduced-motion:no-preference){.how>.fgo{transition:transform .7s cubic-bezier(.3,1.35,.5,1)}}
 """
 
-SCALE_JS = """(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
+SCALE_JS = """(function(){document.querySelectorAll(".yt").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;var d=document.createElement("div");d.className="yt";d.style.cursor="default";d.appendChild(f);b.replaceWith(d)},{once:true})})})();
+(function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
 (function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n,L=document.documentElement.lang||'en';function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 function go(){var p=Math.max(1,+i.value||n),k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)})}i.addEventListener('input',go)})();
@@ -349,6 +373,15 @@ def countdown(lang):
 SHORT = {"en": ("Cards", "Tools", "Services"), "es": ("Fichas", "Cálculo", "Servicios"), "de": ("Rezepte", "Rechner", "Service")}
 
 
+def promo(lang):
+    # 30-second film: a still picture first; YouTube (privacy mode) loads only after a tap
+    h, p, btn = {"en": ("Toquebook in 30 seconds", "Scale, order, cook: a quick look at the app.", "Play the film"),
+                 "es": ("Toquebook en 30 segundos", "Escalar, pedir, cocinar: un vistazo rápido a la app.", "Ver el vídeo"),
+                 "de": ("Toquebook in 30 Sekunden", "Skalieren, bestellen, kochen: ein kurzer Blick in die App.", "Film abspielen")}[lang]
+    return (f'<section class="pv"><div><h2>{h}</h2><p class="note">{p}</p></div><button class="yt" type="button" data-yt="{PROMO_YT}" aria-label="{btn}">'
+            f'<img src="/img/promo-poster.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span><span class="ytl">{btn} · 0:30</span></button></section>')
+
+
 def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     t = L[lang]; px = PFX[lang]
     canon = BASE + path
@@ -359,12 +392,19 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     head = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
-<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
+<meta name="theme-color" content="#C2410C"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
 <header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}"><span class="lg">{t["cards"]}</span><span class="sh">{SHORT[lang][0]}</span></a><a href="{X.sp('tools', lang)}"><span class="lg">{X.sn('tools', lang)}</span><span class="sh">{SHORT[lang][1]}</span></a><a href="{px}/services/"><span class="lg">{t["serv"]}</span><span class="sh">{SHORT[lang][2]}</span></a>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w">"""
-    foot = f"""</main><footer><div class="w"><p><a href="{px}/">Toquebook</a><a href="/recipes/">{t["cards"]}</a><a href="{px}/services/">{t["serv"]}</a>{"".join(f'<a href="{u}">{n}</a>' for u, n in X.footer_links(lang))}{'<a href="/new/">New this month</a>' if lang == "en" else ''}<a href="{STICKERS}" rel="noopener">{dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang]}</a><a href="/privacy">{t["priv"]}</a><a href="/terms">{t["terms"]}</a>{switch}</p>
-<p>{t["foot"]}</p></div></footer></body></html>"""
+    fu = {k: X.sp(k, lang) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams", "about")}
+    fn_ = {k: X.sn(k, lang) for k in fu}
+    FH = FOOT_H[lang]
+    col = lambda h, links: f'<div><h4>{h}</h4>' + "".join(f'<a href="{u}"{x}>{n}</a>' for u, n, x in links) + "</div>"
+    foot = f"""</main><footer><div class="w"><div class="fg"><div class="fb"><a class="logo" href="{px}/"><i></i>Toquebook</a><p>{FH[3]}</p><p class="soc">{SOCIAL_HTML}</p></div>
+{col(FH[0], [("/es/recetas/" if lang == "es" else "/recipes/", t["cards"], ""), (fu["tools"], fn_["tools"], ""), (fu["ref"], fn_["ref"], ""), (fu["gloss"], fn_["gloss"], ""), (fu["hol"], fn_["hol"], "")] + ([("/new/", "New this month", "")] if lang == "en" else []))}
+{col(FH[1], [(fu["arts"], fn_["arts"], ""), (fu["schools"], fn_["schools"], ""), (fu["teams"], fn_["teams"], ""), (STICKERS, dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang], ' rel="noopener"')])}
+{col("Toquebook", [(px + "/services/", t["serv"], ""), (fu["about"], fn_["about"], ""), (CONTACT, "chef@toquebook.app", ""), ("/privacy", t["priv"], ""), ("/terms", t["terms"], "")])}</div>
+<p class="fl">{switch}</p><p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
@@ -504,8 +544,9 @@ def main():
     # Android App Links: tech card pages on toquebook.app open in the app
     shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(OUT, ".well-known"), dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
+    shutil.copy(os.path.join(ROOT, "tools/site-data/promo-poster.webp"), os.path.join(OUT, "img/promo-poster.webp"))
     os.makedirs(os.path.join(OUT, "fonts"))
-    for f in ("jetbrains-mono-700.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
+    for f in ("jetbrains-mono-700.woff2", "inter-latin-wght-normal.woff2", "inter-latin-ext-wght-normal.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
     shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v9")))
     try: from PIL import Image  # screenshots as WebP at the size the page shows them (2x of 240 px): about a tenth of the PNG weight
     except ImportError: Image = None  # CI check without Pillow: plain copies
@@ -552,7 +593,7 @@ def main():
     recipe_url = {}
     for a in rows:
         if folders[a[2]][0] in SKIP_FOLDERS or a[0] not in details: continue
-        s = slug(a[1].split(" · ")[0]) + "-" + a[0]
+        s = slug(short(a[1])) + "-" + a[0]
         recipe_url[a[0]] = f"/r/{s}/"
         by_folder.setdefault(a[2], []).append(a)
         for x in a[9] or []: by_folder.setdefault(x, []).append(a)
@@ -566,7 +607,7 @@ def main():
             if f == "ing.json": ING = dd
             elif f == "collections.json": ESF = dd
             else: ES.update({k: v for k, v in dd.items() if k in recipe_url})
-    es_url = {rid: f"/es/r/{slug(tx['n'].split(' · ')[0])}-{rid}/" for rid, tx in ES.items()}
+    es_url = {rid: f"/es/r/{slug(short(tx['n']))}-{rid}/" for rid, tx in ES.items()}
 
     def nlab(b, lang):  # "10 portions"; a one-batch card shows its yield ("≈ 150 g", "1 drink") instead of "1 portions"
         R = RW[lang]; n = b[4] or 1
@@ -591,7 +632,7 @@ def main():
         cnt = {}
         for a_ in rows:
             if lg == "es" and a_[0] not in ES: continue
-            k = ((ES[a_[0]]["n"] if lg == "es" else a_[1])).split(" · ")[0]
+            k = short(ES[a_[0]]["n"] if lg == "es" else a_[1])
             cnt[k] = cnt.get(k, 0) + 1
         TCOUNT[lg] = cnt
     FULL = {}
@@ -608,8 +649,8 @@ def main():
         R = RW[lang]; tx = ES.get(rid) if lang == "es" else None
         tg = a[12] if len(a) > 12 else [-1, -1, -1]
         d = details[rid]
-        parts = (tx["n"] if tx else name).split(" · ")
-        t, s_ = parts[0], " · ".join(parts[1:])
+        t, s_ = split_name(tx["n"] if tx else name)
+        parts = [t] + ([s_] if s_ else [])
         fname = fname_of(fi, lang)
         N = N or 1
         course = COURSES[tg[0]] if tg and 0 <= tg[0] < len(COURSES) else ""
@@ -688,11 +729,11 @@ def main():
         ld["keywords"] = ", ".join(kw)
         if diet: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
-        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool[:8])
+        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool[:8])
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
         # tech cards this one refers to ("see the Pâte Sucrée tech card")
         lk = [b for b in (BYID.get(x) for x in d.get("ln") or []) if b and (lang != "es" or b[0] in ES)]
-        lnk = (f'<h3>{dict(en="Tech cards used here", es="Fichas técnicas que se usan aquí").get(lang, "")}</h3><ul class="list">' + "".join(f'<li><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}</a></li>' for b in lk) + "</ul>") if lk else ""
+        lnk = (f'<h3>{dict(en="Tech cards used here", es="Fichas técnicas que se usan aquí").get(lang, "")}</h3><ul class="list">' + "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}</a></li>' for b in lk) + "</ul>") if lk else ""
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sub) if sub and lang == "en" else ''}</p>
 <h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>
 {f'<p class="note">{e(yl)}</p>' if yl else ''}
@@ -737,7 +778,7 @@ def main():
             if not lst: continue
             R = RW[lang]; fn = fname_of(fi, lang)
             lst.sort(key=lambda b: name_of(b, lang).lower())
-            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(name_of(b, lang).split(" · ")[0])}<small>{e(b[3] or "") + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>'
+            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{e(b[3] or "") + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>'
             groups = {}
             for b in lst: groups.setdefault(b[3] if lang == "en" and b[3] else "", []).append(b)
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
@@ -768,7 +809,7 @@ def main():
         for a in rows:
             rid = a[0]
             if rid not in recipe_url or (lang == "es" and rid not in ES): continue
-            base, _, desc = name_of(a, lang).partition(" · ")
+            base, desc = split_name(name_of(a, lang))
             ings = " ".join(x[0].split(",")[0].split("(")[0].strip() for c in details.get(rid, {}).get("c", [])[:1] for x in c[2][:3] if not re.match(r"^(cooked |total )?yield", x[0], re.I)) if lang == "en" else ""
             cn = fname_of(a[2], lang)
             if cn not in ci: ci[cn] = len(cols); cols.append(cn)
@@ -846,6 +887,7 @@ def main():
              f"""<section class="hero"><div><h1><span class="kick">{T["h1"]}</span>{T["slogan"]}</h1><p class="lead">{T["lead"]}</p>{get_app_buttons(lang=lang)}
 <div class="proof"><span><b>{nr if lang == "en" else nr.replace(",", ".")}</b>{T["s1"]}</span><span><b>{len(cards)}</b>{T["s2"]}</span><span><b>14</b>{T["s3"]}</span><span><b>{n_mod}</b>{T["s4"]}</span></div></div>{ticket(T, lang)}</section>
 {countdown(lang)}<div class="shots">{shots_html}</div>
+{promo(lang)}
 <h2 id="calc">{X.sn("tools", lang)}</h2><div class="calcs">{"".join(f'<a class="btn" href="{u}">{e(n)}</a>' for u, n in X.calc_links(lang))}<a class="btn p" href="{X.sp("tools", lang)}">{T["all_calc"]} →</a></div>
 <h2 id="tools">{T["what"]}</h2><div class="grid feat">{feats}</div>
 <div class="cta"><h2>{T["cta_h"]}</h2><p>{T["cta_p"]}</p><div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a></div></div>
@@ -877,8 +919,8 @@ def main():
         urls.append(ap)
         if lang != "en": urls += [px + "/", px + "/services/"]
 
-    names = {a[0]: a[1].split(" · ")[0] for a in rows}
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
+    names = {a[0]: short(a[1]) for a in rows}
+    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")
@@ -912,6 +954,8 @@ def main():
         if a[0] in recipe_url:
             old = f"/r/{old_slug(a[1].split(' · ')[0])}-{a[0]}/"
             if old != recipe_url[a[0]]: redir.append((old, recipe_url[a[0]]))
+            old2 = f"/r/{slug(a[1].split(' · ')[0])}-{a[0]}/"  # before 09.12.2026 "Canapé · X" lived at /r/canape-<id>/
+            if old2 != recipe_url[a[0]] and old2 != old: redir.append((old2, recipe_url[a[0]]))
         if a[0] in ES:
             old = f"/es/r/{old_slug(ES[a[0]]['n'].split(' · ')[0])}-{a[0]}/"
             if old != es_url[a[0]]: redir.append((old, es_url[a[0]]))
