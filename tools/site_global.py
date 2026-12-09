@@ -133,7 +133,8 @@ TRAIN_BOTS = ["GPTBot", "CCBot", "Google-Extended", "Applebot-Extended", "Claude
 
 def robots(base):
     lines = ["# toquebook.app: search engines and AI search/answer assistants are welcome; crawling for AI training is not.",
-             "# Content-Signal: https://contentsignals.org/", "User-agent: *", "Content-Signal: search=yes, ai-input=yes, ai-train=no", "Allow: /", ""]
+             "# Content-Signal (https://contentsignals.org/), kept as a comment because Google and Lighthouse flag the line as an unknown directive:",
+             "# Content-Signal: search=yes, ai-input=yes, ai-train=no", "User-agent: *", "Allow: /", ""]
     for b in TRAIN_BOTS: lines += [f"User-agent: {b}", "Disallow: /", ""]
     lines.append(f"Sitemap: {base}/sitemap.xml")
     return "\n".join(lines) + "\n"
