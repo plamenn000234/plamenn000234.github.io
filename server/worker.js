@@ -73,6 +73,31 @@ function forwardEvents(env, ctx, v, evs) {
   return later(ctx, (env.FETCH || fetch)(POSTHOG.host + "/batch/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ api_key: POSTHOG.key, batch }) }));
 }
 
+/** Sentry tunnel for the app (POST /st): the phone sends its envelope here, we pass it on only for project toquebook-app,
+    so the phone never talks to Sentry and Sentry never sees the phone's IP address. */
+async function sentryTunnel(req, env, h) {
+  const text = await req.text();
+  if (text.length > 300e3) return new Response(null, { status: 413, headers: h });
+  let head; try { head = JSON.parse(text.slice(0, text.indexOf("\n"))); } catch { return new Response(null, { status: 400, headers: h }); }
+  const dsn = String(head.dsn || ""), [pid, key] = SENTRY.app;
+  if (!dsn.includes(key + "@") || !dsn.endsWith("/" + pid)) return new Response(null, { status: 403, headers: h });
+  if (env.DEV_AUTH === "1" || env.SENTRY_OFF === "1") return new Response(null, { status: 200, headers: h });
+  const r = await (env.FETCH || fetch)(`${SENTRY.host}/api/${pid}/envelope/`, { method: "POST", headers: { "Content-Type": "application/x-sentry-envelope" }, body: text });
+  return new Response(null, { status: r.status, headers: h });
+}
+/** PostHog proxy for the app (/ph/...): only event intake and remote config; no IP or headers of the phone are passed on. */
+const PH_PATH = /^\/ph\/((?:i\/v0\/e|e|batch|capture|flags|decide)\/?|array\/phc_[A-Za-z0-9]+\/config(?:\.js)?)$/;
+async function posthogProxy(req, env, url, h) {
+  const m = url.pathname.match(PH_PATH);
+  if (!m || !["GET", "POST"].includes(req.method)) return new Response(null, { status: 404, headers: h });
+  if (env.DEV_AUTH === "1" || env.POSTHOG_OFF === "1") return new Response("{}", { status: 200, headers: { "Content-Type": "application/json", ...h } });
+  const host = m[1].startsWith("array/") ? "https://eu-assets.i.posthog.com" : POSTHOG.host;
+  const body = req.method === "POST" ? await req.arrayBuffer() : undefined;
+  if (body && body.byteLength > 1e6) return new Response(null, { status: 413, headers: h });
+  const r = await (env.FETCH || fetch)(host + "/" + m[1] + url.search, { method: req.method, headers: { "Content-Type": req.headers.get("Content-Type") || "text/plain" }, body });
+  return new Response(await r.arrayBuffer(), { status: r.status, headers: { "Content-Type": r.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store", ...h } });
+}
+
 /* ---------- Google sign-in: verify the ID token (RS256) ---------- */
 let KEYS = null, KEYS_AT = 0;
 async function googleKeys(env) {
@@ -890,6 +915,8 @@ export default {
     const h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     const url = new URL(req.url);
+    if (url.pathname === "/st" && req.method === "POST") return sentryTunnel(req, env, h);
+    if (url.pathname.startsWith("/ph/")) return posthogProxy(req, env, url, h);
     try {
       await ready(env);
       if (url.pathname.startsWith("/c/") && req.method === "GET") return certPage(url.pathname.slice(3), env);
