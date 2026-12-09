@@ -6,3 +6,5 @@ inter-*-wght-normal.woff2: Inter variable font (latin, latin-ext, vietnamese, cy
 Inter, Copyright 2016 The Inter Project Authors https://github.com/rsms/inter
 Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
 Inter-Regular-pdf.ttf, Inter-Bold-pdf.ttf: Inter 4.1 (inter-ui) Regular and Bold as TrueType, subset to Latin, Latin Extended, Vietnamese, Cyrillic and kitchen symbols, for PDFs (SIL OFL 1.1).
+
+inter-display-*-wght.woff2: Inter Display, the opsz 32 instance of InterVariable.ttf from Inter 4.1 (https://github.com/rsms/inter, SIL Open Font License 1.1), weights 500-800, Latin and Latin Extended subsets.

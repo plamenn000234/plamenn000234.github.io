@@ -82,7 +82,7 @@
 </script>
 <div class="page">
   {#if cur0}<a class="back" href="#settings"><Icon name="back" size={16} />{tx("Settings")}</a><div class="head"><h1>{tx(cur0[1])}</h1></div>
-  {:else}<div class="head"><p class="eyebrow">{tx("App")}</p><h1>{tx("Settings")}</h1></div>
+  {:else}<div class="head"><h1>{tx("Settings")}</h1></div>
     <nav class="card idx" aria-label={tx("Settings")}>{#each SECS as [k, t, x, ic]}<a class="row" href="#settings-{k}"><Icon name={ic} size={18} /><span><b>{tx(t)}</b><small>{tx(x)}</small></span><Icon name="fwd" size={16} /></a>{/each}</nav>{/if}
   <div class="cols">
 

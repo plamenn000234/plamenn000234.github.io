@@ -20,7 +20,7 @@
 </script>
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
-  <div class="sub-h"><div><p class="eyebrow">{tx("Kitchen")}</p><h1>{tx("Suppliers")}</h1></div></div>
+  <div class="sub-h"><div><h1>{tx("Suppliers")}</h1></div></div>
   <p class="note">{tx("Saved on this device. Write the phone in international format, e.g. +359 88 123 4567, so WhatsApp opens the right chat. Then in the order list switch to “By supplier” and pick a supplier for each product. The app remembers it for every next order.")}</p>
   <div class="group list">
     {#each s.list as x (x.id)}

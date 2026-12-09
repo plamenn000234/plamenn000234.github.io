@@ -65,7 +65,7 @@
     {:else if course >= 0}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{COURSES[course][0]}</h1>
     {:else if onlyFav}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("Favourites")}</h1>
     {:else if haveMode}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("What can I cook?")}</h1>
-    {:else}<p class="eyebrow">{tx("Library")}</p><h1>{tx("Recipes")}</h1>{/if}
+    {:else}<h1>{tx("Recipes")}</h1>{/if}
   </div>
   {#if haveMode}
     <p class="note">{tx("Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.")}</p>

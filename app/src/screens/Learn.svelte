@@ -24,7 +24,7 @@
   function rmTask(k: string) { delete v.tasks[k]; LP.save(); toast.show(tx("Removed")); }
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{tx("Training")}</p><h1>{tx("Learn")}</h1></div>
+  <div class="head"><h1>{tx("Learn")}</h1></div>
   <LearnLoad>
     {@const all = LD.mods.reduce((a, m) => a + m.L.length, 0)}
     {@const done = LD.mods.reduce((a, m) => a + modDone(m), 0)}
@@ -36,8 +36,10 @@
     {@const dp = dailyPick()}{@const [qm, qi, qx] = dp.q}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
     {@const X = xp()}{@const rk = rank(X)}{@const gl = goalToday()}{@const ss = streakSafe()}{@const wk = G().week[isoWeek()]}{@const bg = badgesGot()}
     {@const gm = gamesOn()}
-    <section class="card pad prog" style="--img:url({BASE}bg/learn-dark.webp)">
+    <section class="card pad prog">
       {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} of {all} {tx("lessons")}</h2></div></div>
+      <!-- the 20 modules as one bar of segments, each filled by its lessons done (replaces the stock photo, frontend-design 09.12) -->
+      <div class="mbar" aria-hidden="true">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
         <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="Daily goal {gl} of {GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>today</small></span></div></div>
       <div class="xp"><b class="num">{X.toLocaleString("en")}</b> {tx("XP")}{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
@@ -113,7 +115,10 @@
 </div>
 <style>
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }
-  .prog { display: grid; gap: 14px; background: linear-gradient(90deg, var(--hero) 35%, color-mix(in srgb, var(--hero) 50%, transparent) 65%, transparent 100%), var(--img) right center / auto 100% no-repeat, var(--hero); color: var(--hero-ink); border-radius: 24px; box-shadow: var(--sh-3); }
+  .prog { display: grid; gap: 14px; background: var(--hero); color: var(--hero-ink); border-radius: 24px; box-shadow: var(--sh-3); }
+  .mbar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; max-width: 520px; }
+  .mbar i { height: 8px; border-radius: 2px; background: linear-gradient(var(--hero-ink), var(--hero-ink)) left / calc(var(--f) * 100%) 100% no-repeat, color-mix(in srgb, var(--hero-ink) 16%, transparent); }
+  .mbar i.on { background: var(--accent); }
   .prog small { color: var(--hero-muted); display: block; margin-top: 4px; font-size: 13px; }
   .rk { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .rk .eyebrow { color: var(--hero-muted); } .rk h2 { font-size: 24px; color: var(--hero-ink); margin-top: 4px; }
