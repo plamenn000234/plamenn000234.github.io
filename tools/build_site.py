@@ -163,6 +163,24 @@ def iso_dur(sec):
     return "PT" + (f"{h}H" if h else "") + (f"{m}M" if m or not h else "")
 
 
+def egg_per(name):
+    """Grams per egg without shell for whole eggs, yolks and whites (as in the app); 0 for egg bought by weight."""
+    n = name.lower()
+    if re.search(r"pasteuri|liquid|carton|powder|dried|quail|duck|noodle|pasta|tagliatelle|pappardelle|wash|glaze", n): return 0
+    if re.match(r"egg yolks?\b", n): return 18
+    if re.match(r"egg whites?\b", n): return 32
+    if re.match(r"(whole )?eggs?\b(?! (yolk|white))", n): return 50
+    return 0
+
+
+def egg_txt(g, per, lang="en"):
+    k = g / per if per else 0
+    if k < 0.75: return ""
+    v = round(k * 2) / 2 if k < 10 else round(k)
+    v = f"{v:g}" if lang == "en" else f"{v:g}".replace(".", ",")
+    return f" (≈ {v} {'pcs' if lang == 'en' else 'uds.'})"
+
+
 def fmt_g(g):
     if not g or g <= 0: return "–"
     if g >= 1000: return f"{round(g / 10) / 100:,g} kg"
@@ -414,7 +432,7 @@ document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener
 function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('[data-d]').forEach(function(c){c.textContent=f(+c.dataset.d*k)})}r.addEventListener('input',go);go()})();
 (function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n,p=n,L=document.documentElement.lang||'en';function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 var pre=[].slice.call(document.querySelectorAll('.pre button'));
-function set(v,typed,init){v=Math.round(v);if(!(v>=1&&v<=5000)){i.classList.add('bad');return}if(!init&&window.tq1)tq1('site:scale');i.classList.remove('bad');p=v;if(!typed)i.value=v;var k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){c.textContent=f(+c.dataset.g*k)});document.querySelectorAll('.pc').forEach(function(c){c.textContent=Math.max(1,Math.round(+c.dataset.n*k))});pre.forEach(function(b){b.classList.toggle('on',+b.dataset.p==p)});try{history.replaceState(null,'',p==n?location.pathname:'?p='+p)}catch(e){}}
+function set(v,typed,init){v=Math.round(v);if(!(v>=1&&v<=5000)){i.classList.add('bad');return}if(!init&&window.tq1)tq1('site:scale');i.classList.remove('bad');p=v;if(!typed)i.value=v;var k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){var g=+c.dataset.g*k,e=+c.dataset.e||0,q=e?g/e:0;c.textContent=f(g)+(q>=.75?' (≈ '+(q<10?Math.round(q*2)/2:Math.round(q))+(document.documentElement.lang=='es'?' uds.)':' pcs)'):'')});document.querySelectorAll('.pc').forEach(function(c){c.textContent=Math.max(1,Math.round(+c.dataset.n*k))});pre.forEach(function(b){b.classList.toggle('on',+b.dataset.p==p)});try{history.replaceState(null,'',p==n?location.pathname:'?p='+p)}catch(e){}}
 function step(d){var s=p<20?1:p<100?5:10;set(d>0?Math.floor(p/s)*s+s:Math.ceil(p/s)*s-s)}
 i.addEventListener('input',function(){if(i.value!=='')set(+i.value,1)});i.addEventListener('change',function(){if(!(+i.value>=1&&+i.value<=5000)){i.classList.remove('bad');i.value=p}});
 document.querySelectorAll('.pm').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.k)})});pre.forEach(function(b){b.addEventListener('click',function(){set(+b.dataset.p)})});
@@ -849,7 +867,8 @@ def main():
                 iname = (R["yield_"] if y and tx else ING.get(x[0], x[0])) if tx else x[0]
                 if isinstance(x[1], (int, float)):
                     gtxt = fmt_g(x[1]) if lang == "en" else fmt_g(x[1]).replace(".", ",")
-                    amt = f'<td data-g="{x[1]}">{gtxt}</td>'
+                    ep = egg_per(x[0])  # eggs: pieces beside the grams, kept in step when the portions change
+                    amt = f'<td data-g="{x[1]}"{f' data-e="{ep}"' if ep else ""}>{gtxt}{egg_txt(x[1], ep, lang)}</td>'
                     if not y: ing_ld.append(f"{gtxt} {iname}")
                 else:
                     amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"

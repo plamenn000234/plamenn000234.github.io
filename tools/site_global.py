@@ -4,7 +4,7 @@ Built by tools/build_site.py: texts for the new menu, home, app page, "Toquebook
 and the new pages: /search/ (filters), /standard/, /plan/ (event planners), /app/, robots.txt, llms.txt,
 the tiny offline worker /sw.js and the cookie-less goal counter (POST api.toquebook.app/ev, v = "site").
 """
-import json, math, os, re
+import hashlib, json, math, os, re
 
 API = "https://api.toquebook.app"
 
@@ -224,12 +224,12 @@ function val(n){var x=f.elements[n];return x?x.value:""}
 function state(){var s={q:fold(val("q").trim()),c:val("c"),u:val("u"),k:val("k"),d:val("d"),m:+val("m")||0,a:0};[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){s.a|=1<<+x.value});return s}
 function url(s){var p=new URLSearchParams();["q","c","u","k","d","m"].forEach(function(k){var v=f.elements[k]&&f.elements[k].value;if(v&&v!="0")p.set(k,v)});[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){p.append("a",x.value)});var q=p.toString();try{history.replaceState(null,"",q?"?"+q:location.pathname)}catch(e){}}
 function go(){if(!D)return;var s=state(),w=s.q?s.q.split(/\s+/):[];hits=[];
-for(var i=0;i<D.r.length;i++){var r=D.r[i];if(s.c!==""&&r[5]!=+s.c)continue;if(s.u!==""&&r[6]!=+s.u)continue;if(s.k&&D.k[r[3]]!=s.k)continue;if(s.d&&r[7]<+s.d)continue;if(s.a&&(r[8]&s.a))continue;if(s.m&&(!r[4]||r[4]>s.m))continue;
-if(w.length){var h=r.h||(r.h=fold(r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[9])),ok=true;for(var j=0;j<w.length;j++)if(h.indexOf(w[j])<0){ok=false;break}if(!ok)continue}hits.push(r)}
+for(var i=0;i<D.r.length;i++){var r=D.r[i];if(s.c!==""&&r[6]!=+s.c)continue;if(s.u!==""&&r[7]!=+s.u)continue;if(s.k&&D.k[r[3]]!=s.k)continue;if(s.d&&r[8]<+s.d)continue;if(s.a&&(r[9]&s.a))continue;if(s.m&&(!r[4]||r[4]>s.m))continue;
+if(w.length){var h=r.h||(r.h=fold(r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[5])),ok=true;for(var j=0;j<w.length;j++)if(h.indexOf(w[j])<0){ok=false;break}if(!ok)continue}hits.push(r)}
 if(s.q){hits.sort(function(a,b){var x=fold(a[0]).indexOf(s.q)==0?0:1,y=fold(b[0]).indexOf(s.q)==0?0:1;return x-y})}
 shown=60;draw();url(s);if(window.tq1&&(s.q||s.c||s.u||s.k||s.d||s.a||s.m))tq1("site:filter")}
 function draw(){cnt.textContent=hits.length.toLocaleString("en")+" "+(hits.length==1?"tech card":"tech cards");
-out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+esc(r[1]?r[1]+" · ":"")+esc(D.c[r[3]])+(r[4]?" · "+r[4]+" kcal":"")+(r[7]==2?" · vegan":r[7]==1?" · veg":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
+out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+esc(r[1]?r[1]+" · ":"")+esc(D.c[r[3]])+(r[4]?" · "+r[4]+" kcal":"")+(r[8]==2?" · vegan":r[8]==1?" · veg":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
 more.addEventListener("click",function(){shown+=120;draw()});
 var P=new URLSearchParams(location.search);["q","c","u","k","d","m"].forEach(function(k){if(P.get(k)!==null&&f.elements[k])f.elements[k].value=P.get(k)});P.getAll("a").forEach(function(v){var x=f.querySelector("[name=a][value='"+v+"']");if(x)x.checked=true});
 f.addEventListener("input",go);f.addEventListener("change",go);f.addEventListener("submit",function(e){e.preventDefault();go()});
@@ -274,13 +274,18 @@ def search_page(ctx):
         for x in a[7] or []:
             if 1 <= x <= 14: mask |= 1 << (x - 1)
         ings = " ".join(x[0].split(",")[0].split("(")[0].strip() for c in details.get(rid, {}).get("c", [])[:1] for x in c[2][:3] if not re.match(r"^(cooked |total )?yield", x[0], re.I))
-        out.append([base, desc, recipe_url[rid][3:].strip("/"), ci[fname], a[8] or 0, tg[0] if tg and tg[0] is not None else -1,
-                    tg[2] if tg and len(tg) > 2 and tg[2] is not None else -1, a[11] or 0, mask, ings])
-    open(os.path.join(ctx["out"], "s.json"), "w", encoding="utf-8").write(json.dumps({"p": "/r/", "c": cols, "k": kind, "r": out}, ensure_ascii=False, separators=(",", ":")))
+        out.append([base, desc, recipe_url[rid][3:].strip("/"), ci[fname], a[8] or 0, ings, tg[0] if tg and tg[0] is not None else -1,
+                    tg[2] if tg and len(tg) > 2 and tg[2] is not None else -1, a[11] or 0, mask])
+    # one index for both searches (09.12, item 8): the header search reads rows 0-5 and "x" (calculators, pages), this page
+    # also reads 6-9 and "k". Was two files of 1.2 MB each (q.json + s.json) with the same cards.
+    qp = os.path.join(ctx["out"], "q.json")
+    xs = json.load(open(qp, encoding="utf-8")).get("x", []) if os.path.exists(qp) else []
+    open(qp, "w", encoding="utf-8").write(json.dumps({"p": "/r/", "c": cols, "k": kind, "r": out, "x": xs}, ensure_ascii=False, separators=(",", ":")))
+    FJS_V = hashlib.sha1(SEARCH_JS.encode()).hexdigest()[:8]  # new file name each change, so no phone keeps the old script
     opt = lambda lst: "".join(f'<option value="{i}">{e(x)}</option>' for i, x in enumerate(lst))
     algs = "".join(f'<label><input type="checkbox" name="a" value="{i}">{x}</label>' for i, x in enumerate(ALG))
     body = f"""<p class="crumb"><a href="/recipes/">Library</a></p><h1>Search {n_rec:,} tech cards</h1><p class="lead">Every card in the library, with the filters a kitchen needs: free from an allergen, vegetarian or vegan, course, cuisine, kind of collection and calories. Share the address: it keeps your filters.</p>
-<form id="sf" class="sf" data-src="/s.json" role="search"><label class="wide">Dish, product or cuisine<input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. lamb, risotto, gluten-free bread"></label>
+<form id="sf" class="sf" data-src="/q.json" role="search"><label class="wide">Dish, product or cuisine<input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. lamb, risotto, gluten-free bread"></label>
 <label>Course<select name="c"><option value="">Any course</option>{opt(COURSES)}</select></label><label>Cuisine<select name="u"><option value="">Any cuisine</option>{opt(CUISINES)}</select></label>
 <label>Collection kind<select name="k"><option value="">Any collection</option>{"".join(f'<option value="{k}">{n}</option>' for k, n in KINDS)}</select></label>
 <label>Diet<select name="d"><option value="">Any</option><option value="1">Vegetarian or vegan</option><option value="2">Vegan</option></select></label>
@@ -289,7 +294,7 @@ def search_page(ctx):
 <div class="row"><span id="sc" role="status" aria-live="polite">…</span><button class="btn" type="reset">Clear filters</button></div></form>
 <ul id="so" class="list grid"></ul><p><button id="sm" class="btn" type="button" hidden>Show more</button></p>
 <p class="note">Allergen and nutrition data are derived from the ingredients and are estimates: always check product labels.</p>
-<script src="/f.js" defer></script>"""
+<script src="/f.js?v={FJS_V}" defer></script>"""
     page("/search/", f"Search {n_rec:,} tech cards by allergen, diet, course, cuisine | Toquebook"[:200], f"Find a professional tech card: free from any of the 14 allergens, vegetarian or vegan, by course, cuisine and calories. {n_rec:,} cards in grams that scale to your guests.",
          body, None, "en")
     open(os.path.join(ctx["out"], "f.js"), "w", encoding="utf-8").write(SEARCH_JS)
