@@ -157,6 +157,15 @@ async function siteVisits(env, from, to) {
     return g.map((x) => ({ host: x.dimensions.requestHost, visits: x.sum.visits, views: x.count }));
   } catch { return null; }
 }
+// toquebook.app counts its own goals in the same table with v = "site": site:view:<page>, site:app:<from>, site:play, site:scale,
+// site:pdf, site:share, site:offline, site:filter, site:plan, site:enq, site:kitlink:<from>, site:messenger
+export function siteGoals(ev) {
+  const s = (p) => sumOf(ev, (r) => r.ev === p || r.ev.startsWith(p + ":"));
+  if (!s("site")) return "no visits with JavaScript recorded";
+  return `Views ${s("site:view")} (home ${s("site:view:home")}, cards ${s("site:view:card")}, kitchens ${s("site:view:kitchens")}, planners ${s("site:view:plan")}) > ` +
+    `to the app ${s("site:app")}, Play ${s("site:play")}, app page ${s("site:apppage")}; scaled a card ${s("site:scale")}, PDF ${s("site:pdf")}, saved offline ${s("site:offline")}, ` +
+    `search filters ${s("site:filter")}, planner guests changed ${s("site:plan")}; to For kitchens ${s("site:kitlink")}, enquiries sent ${s("site:enq")}`;
+}
 export async function digestText(env, t = now()) {
   const to = day(t), from = day(t - 7 * 864e5), prev = day(t - 14 * 864e5);
   const ev = await all(env, "SELECT ev, SUM(n) AS n FROM stats WHERE day >= ?1 AND day < ?2 GROUP BY ev ORDER BY n DESC", from, to);
@@ -189,6 +198,8 @@ export async function digestText(env, t = now()) {
     `Mistake reports waiting: ${fixes}${fixes ? " (Admin screen in the app)" : ""}`, "",
     "ERRORS",
     ...(errs.length ? errs.map((e) => `${e.n}x ${e.msg} (v${e.v})`) : ["none"]), "",
+    "SITE GOALS (toquebook.app, browsers with JavaScript, no cookies)",
+    siteGoals(ev),
     "SITE",
     ...(site ? (site.length ? site.map((x) => `${x.host}: ${x.visits} visits, ${x.views} page views`) : ["no visits recorded"]) : ["Web Analytics: https://dash.cloudflare.com/?to=/:account/web-analytics"]),
     "", "Installs and ratings: https://play.google.com/console/u/1/developers", "",
@@ -240,6 +251,7 @@ export async function dailyText(env, t = now()) {
     `Opens: ${n("open")}, weekly-active pings: ${n("wau")}, real work: ${n("wau:work")}`,
     `New cooks: installed ${n("f:install")} > opened a tech card ${n("f:first_card")} > added to an order ${n("f:first_order")} > real work ${n("f:first_work")}`,
     `Files saved: ${sumOf(ev, (r) => r.ev.startsWith("file:"))}, cook mode finished: ${n("cook:done")}`,
+    `Site: ${siteGoals(ev)}`,
     `New accounts: ${await cnt("SELECT COUNT(*) AS n FROM users WHERE created >= ?1 AND created < ?2", ms, me)}, new mistake reports: ${await cnt("SELECT COUNT(*) AS n FROM fixes WHERE at >= ?1 AND at < ?2", ms, me)}`, "",
     "ERRORS", ...(errs.length ? errs.map((e) => `${e.n}x ${e.msg} (v${e.v})`) : ["none"]), "",
     "Installs, crashes and reviews: https://play.google.com/console/u/1/developers",
