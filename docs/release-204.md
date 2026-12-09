@@ -4,10 +4,9 @@ Merge only after the production release. Checklist, in order:
 
 1. **Files that leave the branch before merge**
    - `store/reels/yes-chef-08-new-year.mp4`: delete after the YouTube New Year Short is uploaded from its raw URL (08.12).
-   - `store/stickers-whatsapp/*.zip`: Plamen shared raw links to them. Move them to a lasting place (a GitHub release
-     asset) and update the links, then delete from the branch.
-   - `store/signature/`: the Gmail signature GIF is linked by a raw URL pinned to commit 99b22f2. Before the branch is
-     deleted, tag that commit (`git tag signature-gif 99b22f2`) so the URL keeps working.
+   - `store/stickers-whatsapp/*.zip`: DELETED 09.12 (Plamen: stickers installed, links not needed).
+   - `store/signature/`: the Gmail signature GIF is linked by a raw URL pinned to commit 99b22f2. Plamen 09.12: keep the
+     signature, so DO NOT delete this branch after the merge (or tag 99b22f2 first: `git tag signature-gif 99b22f2`).
    - `store/screenshots-v9/` STAYS: tools/build_site.py builds the site's screenshots from it.
 2. **Merge in two steps** (if something breaks, it is clear what):
    a. Deploy the branch to the test addresses first: Actions → Deploy → Run workflow, ref = branch head, target = preview
