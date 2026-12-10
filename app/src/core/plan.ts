@@ -4,7 +4,7 @@ import type { PrepItem } from "./pdfs";
 import { byId, type Detail } from "./catalog";
 
 export type Day = -2 | -1 | 0;
-export interface Task { k: string; day: Day; kind: "thaw" | "semi" | "comp" | "start" | "serve"; id: string; dish: string; what: string; g: number; hrs: number }
+export interface Task { k: string; day: Day; kind: "thaw" | "semi" | "buy" | "comp" | "start" | "serve"; id: string; dish: string; what: string; g: number; hrs: number }
 
 const isY = (n: string) => /^(cooked )?yield/i.test(n);
 const NUM = String.raw`(\d+(?:[.,]\d+)?)`;
@@ -28,6 +28,9 @@ const compDay = (h: number, steps: string[]): Day => (h >= 20 ? -2 : h >= 2 || C
 
 /** Details of the prep cards the plan links to, loaded by the screen before it builds the plan (so long preps move earlier). */
 export const prepDetail = new Map<string, Detail>();
+/** House preps the kitchen buys ready-made (make/buy, analysis 10.12 item 2): bb-buy, a list of card ids. Read raw, no store import. */
+export function bought(): Set<string> { try { const a = JSON.parse(localStorage.getItem("bb-buy") || "[]"); return new Set(Array.isArray(a) ? a : []); } catch { return new Set(); } }
+export function setBought(id: string, buy: boolean) { const s = bought(); if (buy) s.add(id); else s.delete(id); try { localStorage.setItem("bb-buy", JSON.stringify([...s])); } catch { /* full */ } }
 
 export function dayPlan(P: PrepItem[]): Task[] {
   const out: Task[] = [], thaw = new Map<string, number>();
@@ -55,9 +58,10 @@ export function dayPlan(P: PrepItem[]): Task[] {
       } else { const dd = compDay(hrs, c[3]); out.push({ k: r.id + "." + ci, day: dd, kind: "comp", id: r.id, dish: r.t, what: dd === 0 ? name + ", morning mise en place" : name, g, hrs }); }
     });
   });
-  semi.forEach((g, id) => { const s = byId.get(id); if (s) { const sd = prepDetail.get(id); const h = sd ? stepHours(sd.c.flatMap((c) => c[3])) : 0; out.push({ k: "s" + id, day: h >= 20 ? -2 : -1, kind: "semi", id, dish: s.t, what: "Sub-recipe, make first", g, hrs: h }); } });
+  const buy = bought();
+  semi.forEach((g, id) => { const s = byId.get(id); if (s && buy.has(id)) { out.push({ k: "b" + id, day: -1, kind: "buy", id, dish: s.t, what: "Bought ready-made: check the delivery", g, hrs: 0 }); return; } if (s) { const sd = prepDetail.get(id); const h = sd ? stepHours(sd.c.flatMap((c) => c[3])) : 0; out.push({ k: "s" + id, day: h >= 20 ? -2 : -1, kind: "semi", id, dish: s.t, what: "Sub-recipe, make first", g, hrs: h }); } });
   thaw.forEach((g, n) => out.push({ k: "t" + n, day: -2, kind: "thaw", id: "", dish: n, what: "Move to the chiller to thaw at 0–4 °C", g, hrs: 24 }));
-  const ord = { thaw: 0, semi: 1, start: 2, comp: 3, serve: 4 };
+  const ord = { thaw: 0, buy: 1, semi: 1, start: 2, comp: 3, serve: 4 };
   return out.sort((a, b) => a.day - b.day || ord[a.kind] - ord[b.kind]);
 }
 
