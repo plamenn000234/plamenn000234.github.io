@@ -4,6 +4,7 @@ Built by tools/build_site.py: texts for the new menu, home, app page, "Toquebook
 and the new pages: /search/ (filters), /standard/, /plan/ (event planners), /app/, robots.txt, llms.txt,
 the tiny offline worker /sw.js and the cookie-less goal counter (POST api.toquebook.app/ev, v = "site").
 """
+import site_look as K
 import hashlib, json, math, os, re
 
 API = "https://api.toquebook.app"
@@ -222,7 +223,7 @@ function fold(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function val(n){var x=f.elements[n];return x?x.value:""}
 function state(){var s={q:fold(val("q").trim()),c:val("c"),u:val("u"),k:val("k"),d:val("d"),m:+val("m")||0,a:0};[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){s.a|=1<<+x.value});return s}
-function url(s){var p=new URLSearchParams();["q","c","u","k","d","m"].forEach(function(k){var v=f.elements[k]&&f.elements[k].value;if(v&&v!="0")p.set(k,v)});[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){p.append("a",x.value)});var q=p.toString();try{history.replaceState(null,"",q?"?"+q:location.pathname)}catch(e){}}
+function url(s){var p=new URLSearchParams();["q","c","u","k","d","m"].forEach(function(k){var v=f.elements[k]&&f.elements[k].value;if(v&&!(k=="m"&&v=="0"))p.set(k,v)});[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){p.append("a",x.value)});var q=p.toString();try{history.replaceState(null,"",q?"?"+q:location.pathname)}catch(e){}}
 function go(){if(!D)return;var s=state(),w=s.q?s.q.split(/\s+/):[];hits=[];
 for(var i=0;i<D.r.length;i++){var r=D.r[i];if(s.c!==""&&r[6]!=+s.c)continue;if(s.u!==""&&r[7]!=+s.u)continue;if(s.k&&D.k[r[3]]!=s.k)continue;if(s.d&&r[8]<+s.d)continue;if(s.a&&(r[9]&s.a))continue;if(s.m&&(!r[4]||r[4]>s.m))continue;
 if(w.length){var h=r.h||(r.h=fold(r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[5])),ok=true;for(var j=0;j<w.length;j++)if(h.indexOf(w[j])<0){ok=false;break}if(!ok)continue}hits.push(r)}
@@ -282,13 +283,13 @@ def search_page(ctx):
     xs = json.load(open(qp, encoding="utf-8")).get("x", []) if os.path.exists(qp) else []
     open(qp, "w", encoding="utf-8").write(json.dumps({"p": "/r/", "c": cols, "k": kind, "r": out, "x": xs}, ensure_ascii=False, separators=(",", ":")))
     FJS_V = hashlib.sha1(SEARCH_JS.encode()).hexdigest()[:8]  # new file name each change, so no phone keeps the old script
-    opt = lambda lst: "".join(f'<option value="{i}">{e(x)}</option>' for i, x in enumerate(lst))
     algs = "".join(f'<label><input type="checkbox" name="a" value="{i}">{x}</label>' for i, x in enumerate(ALG))
     body = f"""<p class="crumb"><a href="/recipes/">Library</a></p><h1>Search {n_rec:,} tech cards</h1><p class="lead">Every card in the library, with the filters a kitchen needs: free from an allergen, vegetarian or vegan, course, cuisine, kind of collection and calories. Share the address: it keeps your filters.</p>
 <form id="sf" class="sf" data-src="/q.json" role="search"><label class="wide">Dish, product or cuisine<input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. lamb, risotto, gluten-free bread"></label>
-<label>Course<select name="c"><option value="">Any course</option>{opt(COURSES)}</select></label><label>Cuisine<select name="u"><option value="">Any cuisine</option>{opt(CUISINES)}</select></label>
-<label>Collection kind<select name="k"><option value="">Any collection</option>{"".join(f'<option value="{k}">{n}</option>' for k, n in KINDS)}</select></label>
-<label>Diet<select name="d"><option value="">Any</option><option value="1">Vegetarian or vegan</option><option value="2">Vegan</option></select></label>
+<fieldset><legend>Course</legend><div class="alg">{K.radio_chips("c", [(str(i), e(x)) for i, x in enumerate(COURSES)], "Any course")}</div></fieldset>
+<fieldset><legend>Cuisine</legend><div class="alg">{K.radio_chips("u", [(str(i), e(x)) for i, x in enumerate(CUISINES)], "Any cuisine")}</div></fieldset>
+<fieldset><legend>Collection kind</legend><div class="alg">{K.radio_chips("k", KINDS, "Any collection")}</div></fieldset>
+<fieldset><legend>Diet</legend><div class="alg">{K.radio_chips("d", [("1", "Vegetarian or vegan"), ("2", "Vegan")], "Any")}</div></fieldset>
 <label>Max kcal per portion<input type="number" name="m" min="0" step="50" inputmode="numeric" placeholder="any"></label>
 <fieldset><legend>Free from (the 14 EU allergens)</legend><div class="alg">{algs}</div></fieldset>
 <div class="row"><span id="sc" role="status" aria-live="polite">…</span><button class="btn" type="reset">Clear filters</button></div></form>
