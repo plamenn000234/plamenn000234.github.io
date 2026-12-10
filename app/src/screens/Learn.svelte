@@ -1,10 +1,8 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
-  const BASE = import.meta.env.BASE_URL;
   import Icon from "../ui/Icon.svelte";
-  // Module cover photos in public/learn/cover-<id>.webp; a module without one shows its number.
-  const COVERS = new Set<string>(Array.from({ length: 20 }, (_, i) => "m" + (i + 1)));
+  // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
   import Button from "../ui/Button.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Classes from "../ui/Classes.svelte";
@@ -36,7 +34,8 @@
     {@const dp = dailyPick()}{@const [qm, qi, qx] = dp.q}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
     {@const X = xp()}{@const rk = rank(X)}{@const gl = goalToday()}{@const ss = streakSafe()}{@const wk = G().week[isoWeek()]}{@const bg = badgesGot()}
     {@const gm = gamesOn()}
-    <section class="card pad prog">
+    <section class="ticket prog">
+      <p class="serial"><span>{tx("Training record")}</span><span>{nPass}/{LD.mods.length} {tx("tests")}</span></p>
       {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} of {all} {tx("lessons")}</h2></div></div>
       <!-- the 20 modules as one bar of segments, each filled by its lessons done (replaces the stock photo, frontend-design 09.12) -->
       <div class="mbar" aria-hidden="true">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
@@ -99,7 +98,7 @@
         {#each LD.mods as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
           <li class:here={cur === m} class:full={!!q?.pass}>
             <a class="mh press" href="#m-{m.id}">
-              {#if COVERS.has(m.id)}<span class="cv" style="background-image:url({BASE}learn/cover-{m.id}.webp)"><i>{m.n}</i></span>{:else}<span class="n">{m.n}</span>{/if}
+              <span class="n">{String(m.n).padStart(2, "0")}</span>
               <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
                 <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
               <Icon name="fwd" size={16} />
@@ -115,7 +114,8 @@
 </div>
 <style>
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }
-  .prog { display: grid; gap: 14px; background: var(--hero); color: var(--hero-ink); border-radius: 24px; box-shadow: var(--sh-3); }
+  .prog { display: grid; gap: 14px; padding: 16px 18px 20px; }
+  .prog .serial { margin-bottom: 0; }
   .mbar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; max-width: 520px; }
   .mbar i { height: 8px; border-radius: 2px; background: linear-gradient(var(--hero-ink), var(--hero-ink)) left / calc(var(--f) * 100%) 100% no-repeat, color-mix(in srgb, var(--hero-ink) 16%, transparent); }
   .mbar i.on { background: var(--accent); }
@@ -141,7 +141,7 @@
   .pa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .hb, .hb2 { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; max-width: 100%; }
   .hb { background: var(--hero-ink); color: var(--hero); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hb2 { color: var(--hero-ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+  .hb2 { color: var(--hero-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hero-ink) 30%, transparent); }
   .sec { margin-top: 24px; }
   @media (min-width: 980px) { .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; } }
   .task { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 16px; }
@@ -168,15 +168,13 @@
   .rv span:nth-child(2) { flex: 1; display: grid; } .rv b { font-weight: 600; } .rv small { font-size: 12.5px; color: var(--muted); }
   .cc { display: grid; gap: 8px; } .cc > b { font-size: 18px; }
   .cf { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .cf .tf { flex: 1 1 220px; }
-  .mods { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px solid var(--line); display: grid; gap: 10px; }
-  .mods li { position: relative; }
-  .mods li::before { content: ""; position: absolute; left: -21px; top: 26px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--muted); }
-  .mods li.full::before { background: var(--ok); border-color: var(--ok); }
-  .mods li.here::before { background: var(--accent); border-color: var(--accent); }
-  .mh { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); box-shadow: var(--sh-1); border-radius: var(--r-m); color: var(--ink); }
-  .n { font: 700 20px var(--f-display); color: var(--muted); width: 26px; flex: none; }
-  .cv { position: relative; width: 56px; height: 56px; flex: none; border-radius: 14px; background: var(--hero) center / cover; box-shadow: inset 0 0 0 1px var(--hair); }
-  .cv i { position: absolute; left: 4px; bottom: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px; background: rgba(20, 23, 27, .82); color: #fff; font: 700 12px/20px var(--f-display); font-style: normal; text-align: center; }
+  /* the modules as one ruled sheet: a number plate, the title, the progress line (deep analysis 10.12 item 11) */
+  .mods { list-style: none; margin: 0; padding: 0; display: grid; box-shadow: inset 0 1.5px 0 var(--ink); }
+  .mods li { position: relative; box-shadow: inset 0 -1px 0 var(--line); }
+  .mh { display: flex; align-items: center; gap: 14px; padding: 13px 2px; color: var(--ink); }
+  .n { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--line); font: 700 14px var(--f-num); color: var(--muted); }
+  .here .n { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+  .full .n { background: var(--ink); color: var(--bg); box-shadow: none; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-weight: 600; font-size: 15.5px; } .t small { font-size: 12.5px; color: var(--muted); }
   .t em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .pb { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin-top: 6px; } .pb i { display: block; height: 100%; background: var(--ok); }

@@ -167,10 +167,11 @@
   .clr { border: 0; background: none; color: var(--muted); font-size: 13.5px; padding: 8px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--gap)) 4px; padding: 2px var(--gap) 4px; }
   .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: transform .15s var(--ease); }
+  /* one chip for filters and labels, the same on the site: a ruled tab, filled in ink when on (deep analysis 10.12 item 8) */
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: transform .15s var(--ease), background .15s; }
   .chip:active { transform: scale(.95); }
-  .chip.on { background: var(--pri); color: var(--pri-ink); }
-  .chip.sea { background: #1B1512; color: #FFC58F; font-weight: 600; }
+  .chip.on { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .chip.sea { font-weight: 600; } .chip.sea :global(svg) { color: var(--accent); }
   .filters { display: grid; gap: 14px; margin-top: 10px; }
   .filters .eyebrow { margin-bottom: 6px; }
   .algs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -202,7 +203,7 @@
   @media (hover: hover) { .coll:hover { box-shadow: var(--sh-2); transform: translateY(-2px); } }
   .coll img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 6px; filter: var(--dish-f); }
   .coll span { display: grid; gap: 2px; min-width: 0; } .coll b { font: 600 15px/1.25 var(--f-display); } .coll small { font-size: 12px; color: var(--muted); }
-  .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
+  .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; min-height: 36px; padding: 7px 12px; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
   .drop b { color: var(--accent); font-weight: 700; white-space: nowrap; } .drop span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .drop.on { background: var(--accent); } .drop.on b, .drop.on span { color: #fff; }
+  .drop.on { background: var(--accent); box-shadow: none; } .drop.on b, .drop.on span { color: #fff; }
 </style>
