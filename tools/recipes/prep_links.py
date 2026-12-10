@@ -3,7 +3,8 @@
 
 An ingredient whose name is a preparation the library has its own card for (chicken stock,
 mayonnaise, garam masala, puff pastry, ginger-garlic paste ...) adds that card's id to the
-card's "ln" list, which the app and the site show as "Tech cards used here".
+card's "ln" list, which the app and the site show as "Tech cards used here", and the ingredient
+name to "li" ({ingredient name: card id}) so the app can open the prep card from the ingredient line.
 Existing links are kept; the run is idempotent. Bought products (Kewpie, stock cubes, panko,
 filo) are not linked.
 
@@ -216,7 +217,7 @@ def main():
         data = jsonio.load(f)
         dirty = False
         for cid, d in data.items():
-            add = []
+            add, li = [], {}
             for comp in d.get("c") or []:
                 for ing in comp[2]:
                     b = base(ing[0])
@@ -224,6 +225,8 @@ def main():
                         continue
                     for rx, t in pats:
                         if rx.search(b):
+                            if t != cid and head.get(t) != head.get(cid):
+                                li[ing[0]] = t
                             if t != cid and head.get(t) != head.get(cid) and t not in add:
                                 add.append(t)
                                 names[t][ing[0]] += 1
@@ -231,6 +234,9 @@ def main():
             old = d.get("ln") or []
             new = old + [t for t in add if t not in old]
             new = new[:max(MAXL, len(old))]
+            if li and d.get("li") != li:
+                d["li"] = li
+                dirty = True
             if new != old:
                 for t in new[len(old):]:
                     hits[t] += 1
