@@ -14,6 +14,7 @@
   import Dish from "../ui/Dish.svelte";
   import Button from "../ui/Button.svelte";
   import Stepper from "../ui/Stepper.svelte";
+  import ScaleBy from "../ui/ScaleBy.svelte";
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
   import Allergen from "../ui/Allergen.svelte";
@@ -43,6 +44,8 @@
   const r = $derived(byId.get(id));
   let d = $state<Detail | null>(null), err = $state(false);
   let p = $state(1);
+  let sbOpen = $state(false), why = $state(""), whyP = 0; // "scale by portion size / from what I have" panel and what it scaled to
+  $effect(() => { if (p !== whyP) why = ""; });
   let editNote = $state(false), draft = $state(""), more = $state(false);
   // a kitchen note the chef wrote sits at the top, where the cook reads it before cooking; "add a note" waits at the bottom
   let noteAt = $state<"top" | "bottom">("bottom");
@@ -89,12 +92,16 @@
   // tools that fit this dish, the most useful first: no sous-vide or brine under a baklava
   const strip = $derived.by(() => {
     const [course, main] = r?.tg || [-1, -1];
-    const ids = course === 10 ? ["cost"]
+    const frozen = /gelato|ice cream|sorbet|sorbetto|granita|semifreddo|kulfi/i.test(r?.t || "");
+    const cured = (d?.c || []).some((c) => c[2].some((x) => /curing salt|nitrite|prague powder/i.test(x[0])));
+    const ids0 = course === 10 ? ["bar", "cost"]
+      : frozen ? ["gelato", "cost", "pastry"]
       : course === 8 || course === 9 ? ["gel", "cost", "yield"]
       : course === 6 || course === 7 ? ["gel", "yield", "salt", "cost"]
       : main >= 0 && main <= 6 ? ["sousvide", "salt", "trim", "yield", "cost"]
       : main === 9 || main === 10 ? ["yield", "trim", "salt", "cost", "sousvide"]
       : ["yield", "cost", "trim", "salt", "gel", "sousvide"];
+    const ids = cured ? ["cure", ...ids0] : ids0;
     return ids.map((id) => TOOLS.find((t) => t.id === id && t.fromRecipe)).filter(Boolean) as typeof TOOLS;
   });
   // up front: yield & trim and food cost (drinks: cost only); everything else waits under "More tools"
@@ -173,8 +180,10 @@
     <span class="lb">{tx("Portions")}</span>
     <Stepper bind:value={p} />
     <div class="qk">{#each quick as qv}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
-    {#if p !== r.N}<span class="fx note">× {(Math.round(f * 100) / 100).toLocaleString("en")} {tx("of the base batch")}</span>{/if}
+    {#if p !== r.N}<span class="fx note">× {(Math.round(f * 100) / 100).toLocaleString("en")} {tx("of the base batch")}{#if why} · {why}{/if}</span>{/if}
+    {#if d?.c.length}<button class="sbt" aria-expanded={sbOpen} onclick={() => (sbOpen = !sbOpen)}>{tx("By weight")}</button>{/if}
   </div>
+  {#if sbOpen && d}<ScaleBy {r} {d} onpick={(n, w) => { whyP = n; p = n; why = w; sbOpen = false; }} />{/if}
   {#if noteAt === "top"}{@render notesBox()}{/if}
 
   {#if err}<p class="note pad">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
@@ -186,7 +195,7 @@
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
           {#if d.c.length > 1 || c[0]}<h3>{c[0]}</h3>{/if}
           {#if c[1]?.length}<p class="note">{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
-          <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + eggPcs(x[0], (x[1] * p) / r.N) : x[1]}</b></button></li>{/each}</ul>
+          <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + eggPcs(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + byId.get(d.li[x[0]])!.t}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
         </div>{/if}{/each}
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
@@ -322,6 +331,9 @@
   .comp { margin-bottom: 22px; } .comp h3 { font-size: 13px; font-family: var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 4px 0 8px; } .comp > .note { margin-bottom: 8px; }
   .ing { list-style: none; margin: 0; padding: 0; }
   .ing li + li { box-shadow: inset 0 1px 0 var(--hair); }
+  .ing li { display: flex; align-items: center; gap: 6px; }
+  .ing li > button { flex: 1 1 auto; min-width: 0; }
+  .ing .pl { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-right: -6px; border-radius: 999px; color: var(--accent); background: var(--accent-soft, var(--sunk)); }
   .ing button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border: 0; background: transparent; text-align: left; font-size: 15px; color: var(--ink); }
   .ing b { font: 700 15.5px var(--f-num); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ing li.yl { color: var(--muted); font-style: italic; }
@@ -358,5 +370,7 @@
     .scaler.stuck { padding: 6px 10px; gap: 8px; } .scaler.stuck .qk, .scaler.stuck .fx { display: none; }
   }
   .scaler.stuck .fx { display: none; }
+  .sbt { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--accent); font: 600 14px var(--f-body, inherit); margin-left: auto; }
+  .scaler.stuck .sbt { display: none; }
   .setp { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; }
 </style>

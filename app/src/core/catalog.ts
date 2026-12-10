@@ -11,7 +11,7 @@ export interface Recipe {
   hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number];
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
 }
-export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[] }
+export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string> }
 export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";

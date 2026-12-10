@@ -6,7 +6,7 @@ import { fmtG, fmtQU, wholeP, fold, por, shelf } from "./util";
 import { withF } from "./region";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD } from "./files";
-import { dayPlan, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
+import { dayPlan, prepDetail, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
 import { checkOf, cardVer, STANDARD_ED } from "./checks.svelte";
 
 const INK: [number, number, number] = [20, 23, 27], ACC: [number, number, number] = [217, 72, 15], BAND: [number, number, number] = [241, 243, 245];
@@ -17,6 +17,10 @@ export interface PrepItem { r: Recipe; l: any; d: Detail | null; p: number }
 export async function prepData(): Promise<PrepItem[]> {
   const out: PrepItem[] = [];
   for (const l of ord.v.lines) { const r = byId.get(l.id); if (!r) continue; let d: Detail | null = null; try { d = await detail(r); } catch {} out.push({ r, l, d, p: portions(l) }); }
+  // the house preps these dishes link to (stocks, pastry, pastes): their own steps decide how early they start
+  for (const id of new Set(out.flatMap((x) => Object.values(x.d?.li || {})))) {
+    const s = byId.get(id); if (!s || prepDetail.has(id)) continue; try { prepDetail.set(id, await detail(s)); } catch {}
+  }
   return out;
 }
 /** Semi-finished products the dishes in the order need, in grams. */

@@ -1,7 +1,7 @@
 // Prep plan by day for an event: what to start two days before, the day before and on the service day.
 // Built from the tech cards: long steps (brines, stocks, overnight sets) move earlier, the last component is finished on the day.
 import type { PrepItem } from "./pdfs";
-import { byId } from "./catalog";
+import { byId, type Detail } from "./catalog";
 
 export type Day = -2 | -1 | 0;
 export interface Task { k: string; day: Day; kind: "thaw" | "semi" | "comp" | "start" | "serve"; id: string; dish: string; what: string; g: number; hrs: number }
@@ -26,15 +26,22 @@ const COOK = /\b(roast|bake|braise|simmer|boil|fry|fried|poach|grill|sear|blanch
 /** Fresh, uncooked parts with no long wait (tartare, salsa, cut herbs) are made on the service day; cooked or long ones the day before. */
 const compDay = (h: number, steps: string[]): Day => (h >= 20 ? -2 : h >= 2 || COOK.test(steps.join(" ")) ? -1 : 0);
 
+/** Details of the prep cards the plan links to, loaded by the screen before it builds the plan (so long preps move earlier). */
+export const prepDetail = new Map<string, Detail>();
+
 export function dayPlan(P: PrepItem[]): Task[] {
   const out: Task[] = [], thaw = new Map<string, number>();
   const semi = new Map<string, number>();
   P.forEach(({ r, p }) => (r.semis || []).forEach(([id, g]) => semi.set(id, (semi.get(id) || 0) + g * p)));
-  semi.forEach((g, id) => { const s = byId.get(id); if (s) out.push({ k: "s" + id, day: -1, kind: "semi", id, dish: s.t, what: "Sub-recipe, make first", g, hrs: 0 }); });
   P.forEach(({ r, d, p }) => {
     const f = p / r.N;
     const comps = (d?.c || []).filter((c) => c[2].length || c[3].length);
-    comps.forEach((c) => c[2].forEach(([n, q]) => { if (/\bfrozen\b/i.test(n) && typeof q === "number") thaw.set(n, (thaw.get(n) || 0) + q * f); }));
+    comps.forEach((c) => c[2].forEach(([n, q]) => {
+      if (typeof q !== "number") return;
+      if (/\bfrozen\b/i.test(n)) thaw.set(n, (thaw.get(n) || 0) + q * f);
+      // a house prep the library has its own card for (chicken stock, puff pastry, curry paste): make it first
+      const id = d?.li?.[n]; if (id && byId.has(id)) semi.set(id, (semi.get(id) || 0) + q * f);
+    }));
     const withIng = comps.filter((c) => c[2].some((x) => !isY(x[0])));
     if (!withIng.length) { out.push({ k: "v" + r.id, day: 0, kind: "serve", id: r.id, dish: r.t, what: "Cook and serve", g: (r.pg || 0) * p, hrs: 0 }); return; }
     const last = withIng[withIng.length - 1];
@@ -48,6 +55,7 @@ export function dayPlan(P: PrepItem[]): Task[] {
       } else { const dd = compDay(hrs, c[3]); out.push({ k: r.id + "." + ci, day: dd, kind: "comp", id: r.id, dish: r.t, what: dd === 0 ? name + ", morning mise en place" : name, g, hrs }); }
     });
   });
+  semi.forEach((g, id) => { const s = byId.get(id); if (s) { const sd = prepDetail.get(id); const h = sd ? stepHours(sd.c.flatMap((c) => c[3])) : 0; out.push({ k: "s" + id, day: h >= 20 ? -2 : -1, kind: "semi", id, dish: s.t, what: "Sub-recipe, make first", g, hrs: h }); } });
   thaw.forEach((g, n) => out.push({ k: "t" + n, day: -2, kind: "thaw", id: "", dish: n, what: "Move to the chiller to thaw at 0–4 °C", g, hrs: 24 }));
   const ord = { thaw: 0, semi: 1, start: 2, comp: 3, serve: 4 };
   return out.sort((a, b) => a.day - b.day || ord[a.kind] - ord[b.kind]);
