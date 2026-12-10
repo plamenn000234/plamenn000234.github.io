@@ -647,6 +647,7 @@ export const ES: Record<string, string> = {
 "Method": "Elaboración",
 "Tech cards used here": "Fichas técnicas usadas aquí",
 "Open the tech card": "Abrir la ficha técnica",
+"Grab & Go labels": "Etiquetas para llevar",
 "Cure & nitrite": "Curado y nitrito",
 "Curing salt for a safe nitrite dose": "Sal de curado para una dosis segura de nitrito",
 "Gelato balance": "Equilibrio de helado",

@@ -29,7 +29,7 @@
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
   import { router } from "../core/router.svelte";
-  import { recipePdf, svcPdf } from "../core/pdfs";
+  import { recipePdf, svcPdf, ppdsPdf } from "../core/pdfs";
   import { makePdf, fileBase } from "../core/files";
   import { notes, noteOf, setNote } from "../core/notes.svelte";
   import { CK, checkOf, markChecked, unmark, cardVer, STANDARD_ED } from "../core/checks.svelte";
@@ -169,6 +169,7 @@
   {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
     <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} portions</span></button>
     <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
+    <button aria-label={tx("Grab & Go labels")} onclick={() => makePdf("Labels_" + fileBase(r.t) + "_" + p + ".pdf", () => ppdsPdf(r, d, p, { kitchen: (() => { try { return JSON.parse(localStorage.getItem("cs-book") || "{}").kitchen || ""; } catch { return ""; } })() }))}><Icon name="pdf" size={18} /><span>{tx("Grab & Go labels")} · {p}</span></button>
     <button aria-label={tx("Share")} onclick={() => shareText(r.t, text())}><Icon name="share" size={18} /><span>{tx("Share as text")}</span></button>
     <button aria-label={tx("Copy")} onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>{tx("Copy as text")}</span></button>
     {#if r.mine}<a aria-label={tx("Edit")} href="#edit-{r.id}"><Icon name="edit" size={18} /><span>{tx("Edit")}</span></a><button aria-label={tx("Send by link")} disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>{tx("Send by link: anyone can open and save it")}</span></button>

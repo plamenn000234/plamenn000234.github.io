@@ -258,3 +258,74 @@ export async function svcPdf(list: Recipe[]) {
   }
   return doc.output("arraybuffer") as ArrayBuffer;
 }
+
+// ---- Grab & Go / PPDS label (analysis 10.12 item 15) ----
+// UK "Natasha's law" style: name, every ingredient in descending weight, allergens in bold inside the list,
+// compound preps (linked prep cards) with their own ingredients in brackets.
+type Tok = { t: string; b: boolean };
+const labelName = (n: string) => n.replace(/\s*\([^)]*\)/g, "").split(",")[0].replace(/\s+/g, " ").trim();
+async function ppdsIngr(d: Detail | null, depth = 0): Promise<Tok[][]> {
+  const { guessAlgs } = await import("./importer");
+  const m = new Map<string, { n: string; g: number; raw: string }>(), order: string[] = [];
+  (d?.c || []).forEach((c) => c[2].forEach((x) => {
+    const raw = String(x[0]).trim(); if (!raw || isYield(raw) || /^total\b/i.test(raw) || /\([A-Z]\)\s*$/.test(raw)) return;
+    const n = labelName(raw); if (!n) return; const k = fold(n);
+    const g = typeof x[1] === "number" ? x[1] : 0;
+    const o = m.get(k); if (o) o.g += g; else { m.set(k, { n, g, raw }); order.push(k); }
+  }));
+  const list = order.map((k) => m.get(k)!).sort((a, b) => b.g - a.g);
+  const out: Tok[][] = [];
+  for (const it of list) {
+    const toks: Tok[] = [{ t: it.n, b: guessAlgs([it.raw]).length > 0 }];
+    const id = depth ? "" : d?.li?.[it.raw]; const pr = id ? byId.get(id) : undefined;
+    if (pr) {
+      let pd: Detail | null = null; try { pd = await detail(pr); } catch { /* offline: name only */ }
+      const sub = pd ? await ppdsIngr(pd, 1) : [];
+      if (sub.length) { toks.push({ t: " (", b: false }); sub.forEach((s, i) => { toks.push(...s); if (i < sub.length - 1) toks.push({ t: ", ", b: false }); }); toks.push({ t: ")", b: false }); }
+    }
+    out.push(toks);
+  }
+  return out;
+}
+/** Lay out mixed bold/normal words; returns lines of tokens. */
+function wrapToks(doc: any, toks: Tok[], w: number, fs: number) {
+  const words: Tok[] = []; toks.forEach((t) => t.t.split(/(?<= )/).forEach((p) => p && words.push({ t: pdfSafe(p), b: t.b })));
+  const lines: Tok[][] = [[]]; let x = 0; doc.setFontSize(fs);
+  for (const wd of words) {
+    doc.setFont("helvetica", wd.b ? "bold" : "normal"); const ww = doc.getTextWidth(wd.t);
+    if (x + ww > w && x > 0 && wd.t.trim()) { lines.push([]); x = 0; }
+    lines[lines.length - 1].push(wd); x += ww;
+  }
+  return lines;
+}
+export async function ppdsPdf(r: Recipe, d: Detail | null, n: number, o: { kitchen?: string; days?: number } = {}) {
+  const doc = await pdfDoc(); const now = Date.now();
+  const ing = await ppdsIngr(d); const toks: Tok[] = [{ t: "Ingredients: ", b: true }];
+  ing.forEach((s, i) => { toks.push(...s); toks.push({ t: i < ing.length - 1 ? ", " : ".", b: false }); });
+  const al = r.algs.length ? r.algs.map((a) => ALG[a]).join(", ") : "";
+  const sh = shelf(d?.st), useMs = o.days ? o.days * 864e5 : sh.ms;
+  const LW = 99.1, LH = 67.7, X0 = 4.65, Y0 = 13.1, W = LW - 8;
+  // shrink the list until it fits one label (two label slots if it never does)
+  let fs = 8, lines = wrapToks(doc, toks, W, fs); const room = (h: number, f: number) => Math.floor((h - 30) / (f * 0.42));
+  while (lines.length > room(LH, fs) && fs > 6.5) { fs -= 0.5; lines = wrapToks(doc, toks, W, fs); }
+  const slots = lines.length > room(LH, fs) ? 2 : 1, H = LH * slots;
+  const count = Math.max(1, Math.min(64, Math.round(n)));
+  for (let i = 0; i < count; i++) {
+    const k = (i * slots) % 8; if (i && k === 0) doc.addPage();
+    const x = X0 + (k % 2) * (LW + 2.5), y = Y0 + Math.floor(k / 2) * LH;
+    doc.setDrawColor(...LINE); doc.roundedRect(x + 1, y + 1, LW - 2, H - 2, 2, 2);
+    let ty = y + 7; doc.setTextColor(...INK); doc.setFont("helvetica", "bold"); doc.setFontSize(11);
+    const tl = doc.splitTextToSize(pdfSafe(r.t), W).slice(0, 2); doc.text(tl, x + 4, ty); ty += tl.length * 4.4;
+    const lh = fs * 0.42; doc.setFontSize(fs);
+    lines.slice(0, room(H, fs)).forEach((ln) => { let lx = x + 4; ln.forEach((wd) => { doc.setFont("helvetica", wd.b ? "bold" : "normal"); doc.text(wd.t, lx, ty); lx += doc.getTextWidth(wd.t); }); ty += lh; });
+    ty += 1; doc.setFontSize(7.5); doc.setFont("helvetica", "bold"); doc.setTextColor(...WARN);
+    const all = doc.splitTextToSize(pdfSafe(al ? "Allergens: see ingredients in bold (" + al + ")" : "No allergens from the list of 14 in the recipe"), W).slice(0, 2); doc.text(all, x + 4, ty); ty += all.length * 3.3;
+    doc.setTextColor(...INK); doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
+    const by = y + H - 11.5;
+    doc.text(pdfSafe((r.pg ? "Net " + r.pg + " " + (r.pu || "g") + "   " : "") + (r.kcal ? r.kcal + " kcal   " : "") + "Made: " + fmtD(now) + (sh.temp ? "   Keep " + sh.temp : "")), x + 4, by);
+    doc.setFont("helvetica", "bold"); doc.text(pdfSafe("Use by: " + (useMs != null && useMs > 0 ? fmtD(now + useMs, useMs < 48 * 36e5) : "______________")), x + 4, by + 3.6);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(6.5); doc.setTextColor(...MUTED);
+    doc.text(pdfSafe((o.kitchen ? o.kitchen + " · " : "") + "Made in a kitchen that handles all 14 allergens."), x + 4, by + 7);
+  }
+  return doc.output("arraybuffer") as ArrayBuffer;
+}
