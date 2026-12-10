@@ -2,7 +2,6 @@
   import { t as tx } from "../core/i18n.svelte";
   import Icon from "./Icon.svelte";
   import TabBar from "./TabBar.svelte";
-  import { nextTheme, toast } from "../core/ui.svelte";
   let { onsearch }: { onsearch: () => void } = $props();
 </script>
 <header class="top">
@@ -10,16 +9,17 @@
     <a class="logo" href="#today"><i></i><b>{tx("Toquebook")}</b></a>
     <div class="nav"><TabBar place="top" /></div>
     <button class="sbtn" onclick={onsearch} aria-label={tx("Search tools, recipes, lessons")}><Icon name="search" size={18} /><span>{tx("Search")}</span></button>
-    <button class="ib" onclick={() => toast.show("Theme: " + nextTheme())} aria-label={tx("Change theme")}><Icon name="theme" size={18} /></button>
     <a class="ib" href="#settings" aria-label={tx("Settings")}><Icon name="gear" size={18} /></a>
   </div>
 </header>
 <style>
-  .top { position: sticky; top: 0; z-index: 20; padding-top: var(--sat); background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px); box-shadow: 0 1px 0 var(--hair); }
+  .top { position: sticky; top: 0; z-index: 20; padding-top: var(--sat); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 1px 0 var(--line); }
   .in { max-width: var(--maxw); margin: 0 auto; padding: 10px var(--gap); display: flex; align-items: center; gap: 12px; }
   .logo { display: flex; align-items: center; gap: 8px; color: var(--ink); flex: none; }
-  .logo i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .logo b { font: 800 20px var(--f-display); letter-spacing: -.03em; }
+  /* the word mark: the app icon's orange dot, then the name in the heading face (theme switch lives in Settings, deep analysis 10.12 item 6) */
+  .logo { gap: 7px; }
+  .logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: -10px; }
+  .logo b { font: 800 25px/1 var(--f-head); letter-spacing: -.01em; }
   .nav { display: none; }
   .sbtn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--muted); padding: 0 14px; font-size: 14px; text-align: left; transition: box-shadow .2s; }
   .sbtn:active { box-shadow: inset 0 0 0 2px var(--ink); }

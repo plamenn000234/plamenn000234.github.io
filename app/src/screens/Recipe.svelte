@@ -137,6 +137,8 @@
 {:else}
 <article class="page sheet">
   <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a>
+  <div class="ticket rt">
+  <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">
     <div class="art"><Dish kind={r.ty[1]} size={72} /></div>
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{D.folders[r.f][0]}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
@@ -150,6 +152,7 @@
     {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
     <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
   </dl>
+  </div>
   <div class="acts">
     <Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{io ? "In the order" : "Add to order"}</Button>
     <a class="cookb" title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={18} />{tx("Cook")}</a>
@@ -245,17 +248,20 @@
   .notes textarea { width: 100%; }
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   /* a short header: dish mark at the side, the name, one line of numbers; the grams start on the first screen */
+  /* the head of the card is printed on a kitchen ticket, like the site (deep analysis 10.12 item 3) */
+  .rt { padding: 14px 16px 16px; margin: 4px 0 22px; }
+  .rt .pass { margin-bottom: 0; box-shadow: inset 0 1px 0 var(--line); }
   .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; padding: 4px 0 0; }
   .hd > :not(.art) { grid-column: 2; }
   .hd .art { grid-row: 1 / span 3; margin: 2px 0 0; }
   /* no photo of the real dish: a small mark of the dish type, the name carries the header */
   .art { display: grid; place-items: center; }
   .art :global(.dish) { width: 56px !important; height: 56px !important; }
-  .art :global(.dish) { box-shadow: var(--sh-2); animation: rise .5s var(--spring) both; }
+  .art :global(.dish) { animation: rise .5s var(--spring) both; }
   @keyframes rise { from { transform: translateY(10px) scale(.94); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art :global(.dish) { animation: none; } }
   .hd .eyebrow a { color: inherit; }
-  h1 { font-size: clamp(24px, 6.4vw, 36px); line-height: 1.15; }
+  h1 { font-size: clamp(30px, 8.4vw, 42px); line-height: 1.02; }
   .hd .eyebrow { margin: 0; }
   .sub { color: var(--muted); font-size: 15px; }
   .cardinfo { margin-top: 12px; padding: 14px 18px; }

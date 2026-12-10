@@ -1,4 +1,4 @@
-/* Toquebook 3.0 design tokens, style "pro kitchen": steel white, graphite, one ticket-orange accent. */
+/* Toquebook 3.0 design tokens, style "steel and paper" (Plamen 10.12): warm steel greys, graphite, kitchen-ticket paper, one ticket-orange accent. */
 /* Numbers read like a kitchen scale: JetBrains Mono Bold (Apache 2.0, see fonts/LICENSE.txt), cut to digits, Latin and units, 5 KB, works offline. */
 /* Inter ships with the app (no Google Fonts request: works offline from the first launch, nothing sent to Google) */
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
@@ -9,44 +9,55 @@
 @font-face { font-family: "Inter Display"; src: url("/fonts/inter-display-latin-wght.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "Inter Display"; src: url("/fonts/inter-display-latin-ext-wght.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "Toque Num"; src: url("/fonts/jetbrains-mono-700.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
+/* Headings: Archivo (SIL OFL 1.1, see fonts/LICENSE.txt) cut to its condensed width 72, weights 500-800: the narrow grotesk of kitchen labels and stencils on steel, 63 KB, offline (deep design analysis 10.12) */
+@font-face { font-family: "Toque Head"; src: url("/fonts/archivo-cond-latin-wght.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Toque Head"; src: url("/fonts/archivo-cond-latin-ext-wght.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 :root {
   --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
   /* steel and graphite */
-  --bg: #F3F4F6; --surface: #FFFFFF; --raised: #FFFFFF; --sunk: #EBEDF0; --ink: #14171B; --ink-2: #353B43; --muted: #5B636D; --line: #D9DDE2; --line-2: #E7EAED; --hair: rgba(20, 23, 27, .08);
+  --bg: #ECEAE4; --surface: #F7F6F2; --raised: #FBFAF7; --sunk: #E2DFD7; --ink: #1C1B18; --ink-2: #3A3833; --muted: #625E55; --line: #D3CFC5; --line-2: #E0DCD3; --hair: rgba(28, 27, 24, .09);
   --accent: #C2410C; --accent-ink: #FFFFFF; --accent-soft: #FDEEE5; --ok: #2E7D4F; --ok-soft: #E2F1E7; --mark: #D98E04; --warn: #C92A2A;
-  --pri: #14171B; --pri-ink: #FFFFFF; --hero: #171A1F; --hero-ink: #F4F5F7; --hero-muted: #9AA2AC;
-  --paper: #FFFFFF; --grain: transparent; --ill-bg: #F1F3F5; --dish-f: none;
+  --pri: #1C1B18; --pri-ink: #FFFFFF; --hero: #1C1B18; --hero-ink: #F4F1EA; --hero-muted: #A39E93;
+  --paper: #FBFAF7; --grain: transparent; --ill-bg: #E6E3DB; --dish-f: none;
+  /* the kitchen ticket: thermal paper that stays light in every theme, with its own dark ink */
+  --alg: #A3231B; --ticket: #FFFDF6; --t-ink: #1C1B18; --t-muted: #625E55; --t-line: #D9D4C8; --t-rule: #BDB7AA;
   --f-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --f-head: "Inter Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-head: "Toque Head", "Inter Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-num: "Toque Num", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* shape, depth, rhythm (8 pt grid) */
-  --r: 16px; --r-m: 12px; --r-s: 8px; --gap: 20px; --tabh: 64px; --maxw: 1120px;
-  --sh-1: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .04);
-  --sh-2: 0 2px 4px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .08);
-  --sh-3: 0 4px 8px rgba(16, 24, 40, .06), 0 20px 48px rgba(16, 24, 40, .16);
+  --r: 12px; --r-m: 10px; --r-s: 8px; --gap: 20px; --tabh: 64px; --maxw: 1120px;
+  /* flat surfaces drawn by a hairline, not floating on soft shadows; only the ticket and overlays cast a shadow */
+  --sh-1: 0 0 0 1px var(--line-2);
+  --sh-2: 0 0 0 1px var(--line), 0 6px 18px -10px rgba(28, 27, 24, .25);
+  --sh-3: 0 0 0 1px rgba(28, 27, 24, .06), 0 20px 48px rgba(28, 27, 24, .2);
+  --sh-t: 0 1px 0 rgba(28, 27, 24, .06), 0 12px 26px -16px rgba(28, 27, 24, .45);
   --ease: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.34, 1.4, .64, 1);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0D0F12; --surface: #16191E; --raised: #1E2228; --sunk: #08090B; --ink: #EDEFF2; --ink-2: #C8CDD4; --muted: #8A929C; --line: #2B3037; --line-2: #21252B; --hair: rgba(255, 255, 255, .08);
+  --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
-  --pri: #EDEFF2; --pri-ink: #0D0F12; --hero: #1E2228; --hero-ink: #F4F5F7; --hero-muted: #9AA2AC;
-  --paper: #16191E; --ill-bg: #EEF0F2; --dish-f: brightness(.78);
-  --sh-1: 0 0 0 1px rgba(255, 255, 255, .05); --sh-2: 0 0 0 1px rgba(255, 255, 255, .06), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 255, 255, .07), 0 20px 48px rgba(0, 0, 0, .55);
+  --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F4F1EA; --hero-muted: #A39E93;
+  /* engravings: drawn light straight on the dark, no pale discs (deep analysis 10.12 item 14) */
+  --paper: #1C1B18; --ill-bg: transparent; --dish-f: invert(.88) hue-rotate(180deg) saturate(.55);
+  --ticket: #ECE5D6; --alg: #FF8F7A;
+  --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0D0F12; --surface: #16191E; --raised: #1E2228; --sunk: #08090B; --ink: #EDEFF2; --ink-2: #C8CDD4; --muted: #8A929C; --line: #2B3037; --line-2: #21252B; --hair: rgba(255, 255, 255, .08);
+  --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
-  --pri: #EDEFF2; --pri-ink: #0D0F12; --hero: #1E2228; --hero-ink: #F4F5F7; --hero-muted: #9AA2AC;
-  --paper: #16191E; --ill-bg: #EEF0F2; --dish-f: brightness(.78);
-  --sh-1: 0 0 0 1px rgba(255, 255, 255, .05); --sh-2: 0 0 0 1px rgba(255, 255, 255, .06), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 255, 255, .07), 0 20px 48px rgba(0, 0, 0, .55);
+  --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F4F1EA; --hero-muted: #A39E93;
+  /* engravings: drawn light straight on the dark, no pale discs (deep analysis 10.12 item 14) */
+  --paper: #1C1B18; --ill-bg: transparent; --dish-f: invert(.88) hue-rotate(180deg) saturate(.55);
+  --ticket: #ECE5D6; --alg: #FF8F7A;
+  --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; }
 :root[data-theme="night"] {
   --bg: #15110C; --surface: #201A13; --raised: #2A2219; --sunk: #0E0B08; --ink: #F2E6D2; --ink-2: #DCCDB5; --muted: #B29E86; --line: #3D3226; --line-2: #2E261D; --hair: rgba(255, 225, 180, .08);
   --accent: #E5534A; --accent-ink: #16120D; --accent-soft: #3E201A; --ok: #B5C28A; --ok-soft: #2A2C1C; --mark: #D8B06A; --warn: #F08A6E;
   --pri: #F2E6D2; --pri-ink: #16120D; --hero: #2A2219; --hero-ink: #F6EBDA; --hero-muted: #B8A68E;
-  --paper: #201A13; --ill-bg: #EDE6D6; --dish-f: brightness(.8);
+  --paper: #201A13; --ill-bg: transparent; --dish-f: invert(.88) hue-rotate(180deg) saturate(.55); --ticket: #EDE3CF; --alg: #FF8F7A; --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   --sh-1: 0 0 0 1px rgba(255, 225, 180, .05); --sh-2: 0 0 0 1px rgba(255, 225, 180, .06), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 225, 180, .07), 0 18px 48px rgba(0, 0, 0, .55);
   color-scheme: dark; }
 html.native { --sat: 0px; --sab: 0px; }
@@ -56,8 +67,8 @@ html.native { --sat: 0px; --sab: 0px; }
 html, body { margin: 0; background: var(--bg); }
 body { color: var(--ink); font: 400 15px/1.5 var(--f-body); letter-spacing: -.005em; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
 h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 700; letter-spacing: -.02em; margin: 0; line-height: 1.25; }
-h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.025em; } h2 { font-size: 22px; }
-h1, h2 { font-family: var(--f-head); } h3 { font-size: 17px; } h4 { font-size: 15px; }
+h1 { font-size: 36px; line-height: 1.02; } h2 { font-size: 25px; line-height: 1.08; }
+h1, h2 { font-family: var(--f-head); font-weight: 760; letter-spacing: -.012em; } h3 { font-size: 17px; } h4 { font-size: 15px; }
 p { margin: 0; }
 a { color: var(--accent); text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -76,7 +87,7 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .stack { display: grid; gap: 14px; }
 .sec { margin-top: 36px; }
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.sec-h h2 { font-size: 21px; }
+.sec-h h2 { font-size: 24px; }
 .sec-h a, .sec-h small { font-size: 13px; }
 .sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -86,9 +97,16 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .card { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); }
 .card.pad { padding: 20px; }
 .paper { background: var(--paper); border-radius: var(--r); box-shadow: var(--sh-2); }
-/* grouped list, like system settings: rows inside one card, divided by hairlines */
-.group { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); overflow: hidden; }
-.group > * + * { box-shadow: inset 0 1px 0 var(--hair); }
+/* grouped list = one ruled sheet: a firm rule on top, a hairline under each line, no card boxes (deep analysis 10.12 item 4) */
+.group { background: transparent; border-radius: 0; box-shadow: inset 0 1.5px 0 var(--ink), inset 0 -1px 0 var(--line); overflow: hidden; padding-top: 1.5px; }
+.group > * + * { box-shadow: inset 0 1px 0 var(--line); }
+/* the kitchen ticket: thermal paper with its own ink in every theme, a serial line, a torn bottom edge (deep analysis 10.12 item 3) */
+.ticket { position: relative; background: var(--ticket); color: var(--t-ink); color-scheme: light; border-radius: 3px 3px 0 0; box-shadow: var(--sh-t); margin-bottom: 8px;
+  --ink: var(--t-ink); --ink-2: #3A3833; --muted: var(--t-muted); --line: var(--t-line); --line-2: #E6E1D6; --hair: rgba(28, 27, 24, .1); --surface: var(--ticket); --raised: #FFFFFF; --sunk: #EFEADF;
+  --pri: #1C1B18; --pri-ink: #FFFFFF; --accent: #C2410C; --accent-ink: #FFFFFF; --accent-soft: #FDEEE5; --ok: #2E7D4F; --alg: #A3231B; --ill-bg: #EFEADF; --dish-f: none; --dish-ring: transparent; --hero: var(--ticket); --hero-ink: var(--t-ink); --hero-muted: var(--t-muted); }
+.ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: radial-gradient(circle at 6px 8px, transparent 5px, var(--ticket) 5.5px) 0 0 / 12px 8px repeat-x; }
+.serial { display: flex; justify-content: space-between; gap: 10px; font: 700 11px/1.35 var(--f-num); letter-spacing: .06em; text-transform: uppercase; color: var(--t-muted); padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px dashed var(--t-rule); }
+.serial span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .press { transition: transform .18s var(--ease), box-shadow .2s var(--ease); }
 .press:active { transform: scale(.975); }
 @media (hover: hover) { .press:hover { box-shadow: var(--sh-2); } }
@@ -100,10 +118,27 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-4px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+/* deeper in: the new screen comes from the right; back: from the left */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-vt="fwd"]::view-transition-old(main) { animation: vt-out-l .16s var(--ease) both; }
+  :root[data-vt="fwd"]::view-transition-new(main) { animation: vt-in-r .26s var(--ease) both; }
+  :root[data-vt="back"]::view-transition-old(main) { animation: vt-out-r .16s var(--ease) both; }
+  :root[data-vt="back"]::view-transition-new(main) { animation: vt-in-l .26s var(--ease) both; }
+}
+@keyframes vt-out-l { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes vt-in-r { from { opacity: 0; transform: translateX(28px); } }
+@keyframes vt-out-r { to { opacity: 0; transform: translateX(18px); } }
+@keyframes vt-in-l { from { opacity: 0; transform: translateX(-28px); } }
+/* every button, chip and back pill answers the finger: a short press (deep analysis 10.12 item 20) */
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, .btn, .chip, .back, .tile, .feat, .go, .go2, .hb, .hb2):active:not(:disabled) { transform: scale(.97); transition: transform .08s var(--ease); }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
 
 /* tool bodies */
 .tool-body { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+/* computers: a tool form keeps the width of its numbers instead of stretching across the screen (deep analysis 10.12 item 13) */
+@media (min-width: 981px) { .tool-body { max-width: 760px; } }
 .tool-body h3, .tool-body .th { margin-top: 6px; } .th { font-size: 17px; }
 .g2, .g3 { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
 .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -130,5 +165,4 @@ html.cooking body { overflow: hidden; }
 html.served .tbar { display: none !important; }
 html.picking .page { padding-bottom: calc(var(--tabh) + var(--sab) + 120px); }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-/* phones: the page fades out under the floating tab bar instead of showing through the gap below it */
-@media (max-width: 699px) { body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 29; height: calc(var(--sab) + 40px); background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 70%); pointer-events: none; } html.cooking body::after { display: none; } }
+

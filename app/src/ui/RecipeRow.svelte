@@ -21,9 +21,10 @@
 </a>
 <style>
   .hint { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
-.row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--surface); color: var(--ink); transition: background .15s; }
-  @media (hover: hover) { .row:hover { background: var(--raised); } }
-  .row:active { background: var(--sunk); }
+/* a line on a ruled sheet: no box of its own, the press tints the line edge to edge */
+.row { display: flex; align-items: center; gap: 14px; padding: 12px 2px; background: transparent; color: var(--ink); transition: background .15s, box-shadow .15s; }
+  @media (hover: hover) { .row:hover b { color: var(--accent); } }
+  .row:active { background: var(--sunk); box-shadow: -10px 0 0 var(--sunk), 10px 0 0 var(--sunk); }
   .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
   b { font: 600 16px/1.3 var(--f-display); letter-spacing: .01em; }
   .s { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -32,5 +33,5 @@
   .fav { color: var(--accent); }
   .fav :global(path) { fill: currentColor; }
   .chev { color: var(--line); }
-  .row.dense { padding: 10px 16px; gap: 10px; } .row.dense b { font-size: 15.5px; } .row.dense .meta { margin-top: 1px; }
+  .row.dense { padding: 10px 2px; gap: 10px; } .row.dense b { font-size: 15.5px; } .row.dense .meta { margin-top: 1px; }
 </style>
