@@ -8,3 +8,6 @@ Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.o
 Inter-Regular-pdf.ttf, Inter-Bold-pdf.ttf: Inter 4.1 (inter-ui) Regular and Bold as TrueType, subset to Latin, Latin Extended, Vietnamese, Cyrillic and kitchen symbols, for PDFs (SIL OFL 1.1).
 
 inter-display-*-wght.woff2: Inter Display, the opsz 32 instance of InterVariable.ttf from Inter 4.1 (https://github.com/rsms/inter, SIL Open Font License 1.1), weights 500-800, Latin and Latin Extended subsets.
+
+Archivo (archivo-cond-*.woff2): Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo).
+Cut to width 72 and weights 500-800 (fontTools instancer) from the Fontsource variable build. Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org), same terms as Inter above.

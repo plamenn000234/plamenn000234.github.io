@@ -50,7 +50,8 @@
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 12px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .hd { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
   .hd div { display: grid; gap: 4px; }
-  .ic { width: 72px; height: 72px; border-radius: 22px; background: var(--surface); box-shadow: var(--sh-2); display: grid; place-items: center; flex: none; }
+  .ic { width: 72px; height: 72px; border-radius: 50%; background: var(--ill-bg); display: grid; place-items: center; flex: none; }
+  .ic :global(img) { filter: var(--dish-f); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 18px; }
   .pair { margin: -4px 0 14px; max-width: 420px; }
   .tool-body { border-radius: 24px; padding: 22px; }

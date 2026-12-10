@@ -17,29 +17,31 @@
   {/each}
 </nav>
 <style>
-  .tabs { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(10px + var(--sab)); display: grid; grid-template-columns: repeat(5, 1fr); height: var(--tabh); padding: 0 4px;
-    border-radius: 24px; background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px);
-    box-shadow: var(--sh-3), inset 0 0 0 1px var(--hair); }
+  /* docked to the edge like the shelf of the pass, the open tab marked by an orange ticket tab (deep analysis 10.12 item 5) */
+  .tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); height: calc(var(--tabh) + var(--sab)); padding: 0 4px var(--sab);
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    box-shadow: inset 0 1.5px 0 var(--ink); }
   a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; transition: color .2s; -webkit-user-select: none; user-select: none; }
   .pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background .25s var(--ease), transform .25s var(--spring); }
   a:active .pill { transform: scale(.9); }
   a[aria-current="page"] { color: var(--ink); font-weight: 700; }
-  a[aria-current="page"] .pill { background: var(--sunk); }
+  a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 3px; background: var(--accent); }
   a[aria-current="page"] .pill :global(svg) { stroke-width: 1.9; }
   .badge { position: absolute; top: 6px; left: calc(50% + 12px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 10.5px/17px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px var(--surface); }
   .top { display: none; }
   /* tablets in portrait: a rail on the left keeps the thumb zone free and gives the page its full height */
   @media (min-width: 700px) and (max-width: 980px) {
-    .tabs.bottom { left: calc(12px + env(safe-area-inset-left, 0px)); right: auto; top: calc(var(--sat) + 84px); bottom: auto; width: 80px; height: auto; grid-template-columns: 1fr; grid-auto-rows: 70px; padding: 8px 0; border-radius: 26px; }
-    :global(main) { padding-left: 92px; }
+    .tabs.bottom { left: 0; right: auto; top: calc(var(--sat) + 65px); bottom: 0; width: 80px; height: auto; grid-template-columns: 1fr; grid-auto-rows: 70px; align-content: start; padding: 8px 0 var(--sab) env(safe-area-inset-left, 0px); box-shadow: inset -1.5px 0 0 var(--ink); }
+    .tabs.bottom a[aria-current="page"]::before { top: 18%; bottom: 18%; left: 0; right: auto; width: 3px; height: auto; }
+    :global(main) { padding-left: 80px; }
     :global(.tbar) { left: 104px !important; bottom: calc(var(--sab) + 16px) !important; }
   }
   @media (min-width: 981px) {
     .bottom { display: none; }
-    .tabs.top { position: static; display: flex; height: auto; padding: 4px; gap: 2px; background: var(--sunk); backdrop-filter: none; box-shadow: none; border-radius: 999px; }
-    .top a { display: flex; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 999px; font-size: 13px; letter-spacing: 0; }
+    .tabs.top { position: static; display: flex; height: auto; padding: 0; gap: 2px; background: none; backdrop-filter: none; box-shadow: none; }
+    .top a { display: flex; gap: 6px; padding: 10px 12px 10px 8px; font-size: 13.5px; letter-spacing: 0; }
     .top .pill { width: auto; height: auto; background: none !important; }
-    .top a[aria-current="page"] { background: var(--raised); box-shadow: var(--sh-1); }
+    .top a[aria-current="page"]::before { top: auto; bottom: -11px; left: 8px; right: 8px; }
     .top .badge { position: static; margin-left: 2px; box-shadow: none; }
   }
 </style>

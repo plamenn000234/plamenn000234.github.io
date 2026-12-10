@@ -46,15 +46,16 @@
   const o = $derived(ord.v);
   const items = $derived(o.lines.length ? compute().count : 0);
   const now = new Date();
-  const hour = now.getHours();
-  const hello = hour < 5 ? "Good evening" : hour < 11 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening"; // a late shift at 00:40 is still the evening
   const dateStr = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  // the head reads like the top of a kitchen ticket: date line in mono, the day as the title (deep analysis 10.12 item 9)
+  const weekday = now.toLocaleDateString("en-GB", { weekday: "long" });
+  const week = ((d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((+t - +y0) / 864e5 + 1) / 7); })(now);
+  const dayLine = now.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + " · week " + week;
   const SKIP = ["Prep & Mise en Place", "Marinades", "Sauces", "Staff Canteen", "Fermentation & Pickling", "Drinks", "Classic Cocktails & Bar Spec", "Batch Cocktails & Event Punches", "Texture-Modified Meals (IDDSI)", "Sugar & Chocolate Décor"];
   const pool = R.filter((r) => !r.mine && r.kcal && !SKIP.includes(D.folders[r.f][0]) && r.lines.length > 4 && r.N >= 4 && r.kcal < 900);
   const fr = pool.length ? pool[(Math.floor(Date.now() / 864e5) * 7919) % pool.length] : null;
   const lp = read<any>(KEYS.learn, { done: {} });
   const lessonsDone = Object.keys(lp.done || {}).length;
-  const name = (lp.name || "").trim().split(/\s+/)[0];
   // the usage-count question waits for the second day, so the first visit shows one clear thing (local key, not synced)
   const today = now.toISOString().slice(0, 10);
   // Fuego's burner follows today's order list: a small service burns low, a big one (80+ guests) at full flame
@@ -80,7 +81,7 @@
   ].filter(Boolean).join(", "));
 </script>
 <div class="page">
-  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="dt">{dateStr}</p><h1>{hello}, {name || "chef"}</h1>{#if status}<p class="now">{status}</p>{/if}</div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
+  <div class="head" class:fz={fuegoSet.v.on}><div class="hl"><p class="dt">{dayLine}</p><h1 aria-label={dateStr}>{weekday}</h1>{#if status}<p class="now">{status}</p>{/if}</div>{#if fuegoSet.v.on}<Fuego size={84} sleepy asleep={AWAY} mood={nDue || nLow ? 1 : 0} {heat} />{/if}</div>
 
   <div class="cols"><div class="c1">
   {#if sea && seaShow}{@const c0 = sea.count.find(([, d]) => daysTo(d) >= 0)}
@@ -91,7 +92,7 @@
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
   </section>{/if}
-  <section class="hero" aria-label={tx("Today's shift")}>
+  <section class="hero ticket" aria-label={tx("Today's shift")}>
     <div class="ht">{#if o.lines.length}<p class="eyebrow">{tx("Current order")}</p>{/if}
       <h2>{o.lines.length ? o.name || "Order" : "Start an order"}</h2>
       {#if o.lines.length}<p class="hs">{o.pax} guests{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
@@ -180,14 +181,11 @@
   .news b { font: 600 15px var(--f-display); } .news small { font-size: 13px; color: var(--muted); }
   .head { margin: 22px 0 20px; display: flex; align-items: center; gap: 12px; } .hl { flex: 1; min-width: 0; display: grid; gap: 6px; }
   .head.fz { margin: 10px 0 12px; }
-  h1 { font-size: 30px; }
-  .dt { font-size: 13px; color: var(--muted); font-weight: 500; }
+  h1 { font-size: 40px; }
+  .dt { font: 700 12px/1.3 var(--f-num); letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
   .now { font-size: 15px; color: var(--ink-2); font-weight: 500; margin-top: 2px; }
-  .hero { position: relative; display: grid; gap: 18px; padding: 22px 22px 20px; border-radius: 24px; color: var(--hero-ink); overflow: hidden;
-    background: var(--hero); box-shadow: var(--sh-2); }
-  /* light theme: the daylight photo and a light card */
-  :global(:root[data-theme="light"]) .hero { --hero: var(--surface); --hero-ink: var(--ink); --hero-muted: var(--muted); box-shadow: var(--sh-1); }
-  @media (prefers-color-scheme: light) { :global(:root:not([data-theme])) .hero { --hero: var(--surface); --hero-ink: var(--ink); --hero-muted: var(--muted); box-shadow: var(--sh-1); } }
+  /* the shift is a ticket on the pass, the same paper in both themes */
+  .hero { position: relative; display: grid; gap: 18px; padding: 20px 20px 22px; color: var(--hero-ink); }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero .eyebrow { color: var(--hero-muted); }
   .hero h2 { font-size: 26px; color: var(--hero-ink); margin-top: 6px; }
