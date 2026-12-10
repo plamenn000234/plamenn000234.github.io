@@ -39,7 +39,7 @@ const noHScroll = async (p) => { const w = await p.evaluate(() => [document.docu
 
 await test("cold start shows Today without errors", async () => {
   const p = await page(); await p.goto(BASE); await ready(p);
-  assert(await p.locator("h1").first().innerText().then((t) => /Good/.test(t)), "no greeting");
+  assert(await p.locator("h1").first().innerText().then((t) => /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/.test(t.trim())), "no weekday heading");
   assert(p.errors.length === 0, p.errors.join("; ")); await noHScroll(p);
   if (SHOTS) await p.screenshot({ path: SHOTS + "/today.png" });
 });
