@@ -8,6 +8,7 @@ import re
 
 T = [
     # ---- 10.12.2026 service pack ----
+    (r"^mixed (?:wild )?mushrooms", 3, 0.4, 3.5, [], 2),
     (r"^khmeli suneli", 12, 10, 45, [], 2),
     (r"^ceylon black tea|^lightly roasted arabica|^mauby bark", 0, 0, 0, [], 2),
     (r"^mexican chocolate", 4, 15, 75, [], 2),
