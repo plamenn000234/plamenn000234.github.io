@@ -10,6 +10,7 @@
   import Dish from "../ui/Dish.svelte";
   import AddDish from "../ui/AddDish.svelte";
   import { replan } from "../core/remind";
+  import { menuBalance } from "../core/balance";
   import { ord, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supPhone } from "../core/kitchen.svelte";
   import { orderPdf, orderCsv, mxPdf, svcPdf, orderDishes } from "../core/pdfs";
   import { makePdf, saveFile, fileBase } from "../core/files";
@@ -40,6 +41,7 @@
   let by = $state(0), showMx = $state(false), arm = $state("");
   const groups = $derived.by(() => { void JSON.stringify(sup.v); return by ? supGroups(c) : []; });
   const dishes = $derived.by(() => { void JSON.stringify(o.lines); return orderDishes(); });
+  const bal = $derived.by(() => { void JSON.stringify(o); return menuBalance(o.lines.map((l) => ({ r: byId.get(l.id)!, portions: portions(l) })).filter((x) => x.r), Number(o.pax) || 0); });
   const AK = Object.keys(ALG).map(Number);
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
   function setSup(name: string, id: string) { if (id) sup.v.map[name] = id; else delete sup.v.map[name]; sup.save(); }
@@ -87,6 +89,7 @@
             </div>
           </div>
         {/if}{/each}</div>
+        {#if bal.length}<div class="card pad bal" aria-label={tx("Menu balance")}><p class="eyebrow">{tx("Menu balance")}</p><ul>{#each bal as b}<li class:warn={!b.ok}><Icon name={b.ok ? "check" : "close"} size={15} /><span>{tx(b.t)}</span></li>{/each}</ul></div>{/if}
       </section>
 
       </div>
@@ -97,7 +100,7 @@
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
             <h3>{D.sections[i]}</h3>
-            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
+            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {it.unit} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
           {#each groups as g}
@@ -110,7 +113,7 @@
         {/if}
         {#if c.algs.length}<p class="note al">{tx("Allergens:")} {c.algs.map((a) => ALG[a]).join(", ")}</p>{/if}
         {#if c.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {c.miss.join(", ")}</p>{/if}
-        {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} per guest` : ""}{c.cost.n < c.count ? ` · prices for ${c.cost.n} of ${c.count} products` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{c.cost.n ? "Edit prices" : "Add prices"}</a></p>{/if}
+        {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} per guest` : ""}{c.cost.n < c.count ? ` · prices for ${c.cost.n} of ${c.count} products` : ""}{c.buy.n ? ` · ${tx("buying whole packs")} ${money(c.buy.sum)}` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{c.cost.n ? "Edit prices" : "Add prices"}</a></p>{/if}
       </section>
       </div>
 
@@ -161,6 +164,12 @@
   .tabs2 { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); margin-bottom: 18px; width: max-content; max-width: 100%; }
   .tabs2 a { padding: 8px 14px; border-radius: 9px; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .tabs2 a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06); }
+  .bal { margin-top: 12px; }
+  .bal ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+  .bal li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .bal li.warn { color: var(--ink); }
+  .bal li :global(svg) { flex: none; margin-top: 2px; color: var(--ok, #2e7d4f); }
+  .bal li.warn :global(svg) { color: var(--accent); }
   .steps { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 16px; padding-bottom: 2px; scrollbar-width: none; }
   .steps button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 6px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 13.5px; font-weight: 500; }
   .steps i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); color: var(--accent); font: 600 12px var(--f-display); }

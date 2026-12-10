@@ -3,8 +3,10 @@
   // Product prices per kg, litre or piece. Used for food cost in recipes and orders.
   import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
+  import Button from "../ui/Button.svelte";
   import { D, byId } from "../core/catalog";
-  import { prices, cur, curSym, ord } from "../core/kitchen.svelte";
+  import { prices, packs, cur, curSym, ord } from "../core/kitchen.svelte";
+  import { toast } from "../core/ui.svelte";
   import { CURS } from "../core/constants";
   import { fold } from "../core/util";
   let { rid = "" }: { rid?: string } = $props();
@@ -27,30 +29,64 @@
     if (v.trim() === "" || !isFinite(n) || n <= 0) delete prices.v[name]; else prices.v[name] = Math.round(n * 100) / 100;
     prices.save();
   }
+  function setPack(name: string, v: string) {
+    const n = parseFloat(v.replace(",", "."));
+    if (v.trim() === "" || !isFinite(n) || n <= 0) delete packs.v[name]; else packs.v[name] = Math.round(n * 1000) / 1000;
+    packs.save();
+  }
+  // Import: one product per line, "name; price; pack" (tab, ; or , between; pack optional), e.g. pasted from a supplier's price list.
+  let imp = $state(false), txt = $state(""), miss = $state<string[]>([]);
+  const byName = new Map(D.products.map((p) => [fold(p[0]).trim(), p[0]]));
+  const num = (x: string | undefined) => { const n = parseFloat(String(x ?? "").replace(/[^\d.,-]/g, "").replace(",", ".")); return isFinite(n) && n > 0 ? n : 0; };
+  function doImport() {
+    let ok = 0; const no: string[] = [];
+    for (const line of txt.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      const c = line.includes("\t") ? line.split("\t") : line.includes(";") ? line.split(";") : line.split(/,(?=\s*[\d€$£])/);
+      const name = byName.get(fold(c[0]).trim()), pv = num(c[1]), pk = num(c[2]);
+      if (!name || !pv) { if (c[0].trim()) no.push(c[0].trim()); continue; }
+      prices.v[name] = Math.round(pv * 100) / 100; if (pk) packs.v[name] = pk; ok++;
+    }
+    prices.save(); packs.save(); miss = no;
+    toast.show(ok + " " + tx("prices imported") + (no.length ? " · " + no.length + " " + tx("not found") : ""));
+    if (!no.length) { txt = ""; imp = false; }
+  }
 </script>
 <div class="page">
   <a class="back" href={r ? "#r-" + r.id : "#kitchen"}><Icon name="back" size={16} />{r ? r.t : "Kitchen"}</a>
   <div class="sub-h"><div><p class="eyebrow">{nSet} price{nSet === 1 ? "" : "s"} set</p><h1>{tx("Product prices")}</h1></div>
     <label class="tf cur"><span>{tx("Currency")}</span><select bind:value={cur.v} onchange={() => cur.save()}>{#each CURS as c}<option value={c[0]}>{c[0]} ({c[1]})</option>{/each}</select></label></div>
   <p class="note">{tx("Price you pay per kg, litre or piece, without VAT. Saved on this device and used for food cost in recipes and orders. Changing the currency does not convert prices you already entered.")}</p>
+  <p class="note">{tx("Pack: the size you buy (e.g. 2.5 kg, 1 l, 30 pcs). Order lists then round up to whole packs.")} <button class="lnk" onclick={() => (imp = !imp)}>{tx("Import a price list")}</button></p>
+  {#if imp}<div class="card pad imp">
+    <label class="tf"><span>{tx("One product per line: name; price; pack")}</span><textarea rows="6" bind:value={txt} placeholder={"Butter; 9.80; 2.5\nWhole milk 3.5 %; 1.20; 1\nEggs; 0.25; 30"}></textarea></label>
+    <div class="ia"><Button kind="pri" small onclick={doImport} disabled={!txt.trim()}>{tx("Import")}</Button></div>
+    {#if miss.length}<p class="note">{tx("Not found (use the product name as in the app):")} {miss.slice(0, 20).join(", ")}{miss.length > 20 ? "…" : ""}</p>{/if}
+  </div>{/if}
   <div class="bar">{#if modes.length > 1}<Seg options={modes.map((m) => labels[m])} value={modes.indexOf(mode)} onchange={(i) => (mode = modes[i])} />{/if}
     <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Search products, e.g. butter")} aria-label={tx("Search products")} autocomplete="off" /></label></div>
   <div class="group">
     {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = prices.v[p[0]]}
       <label class="pr"><span><b>{p[0]}</b><small>{D.sections[p[1]]}</small></span>
-        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={typeof v === "number" ? v : ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label="Price of {p[0]} per {p[2]}" /><i>/ {p[2]}</i></span></label>
+        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={typeof v === "number" ? v : ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label="Price of {p[0]} per {p[2]}" /><i>/ {p[2]}</i>
+          <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packs.v[p[0]] ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label="Pack size of {p[0]} in {p[2]}" /></span></label>
     {:else}<p class="pr muted">{tx("No products match.")}</p>{/each}
   </div>
   {#if ids.length > 300}<p class="note" style="margin-top:10px">{tx("Showing 300 of")} {ids.length}{tx(". Search to find more.")}</p>{/if}
 </div>
 <style>
   .cur { width: 200px; }
+  .lnk { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+  .imp { margin: 10px 0 4px; } .imp textarea { width: 100%; font: 14px/1.4 var(--f-mono, monospace); border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 10px; color: var(--ink); }
+  .ia { display: flex; justify-content: flex-end; margin-top: 8px; }
+
   .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px; }
   .srch { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--muted); }
   .srch input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 11px 0; font-size: 15px; outline: none; color: var(--ink); }
   .pr { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; }
   .pr > span:first-child { display: grid; min-width: 0; } .pr b { font-weight: 500; font-size: 15px; } .pr small { font-size: 12px; color: var(--muted); }
   .in { display: flex; align-items: center; gap: 6px; flex: none; } .in i { font-style: normal; font-size: 13px; color: var(--muted); }
+  .in input.pk { width: 62px; font-size: 14px; }
   .in input { width: 88px; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 10px; font-size: 16px; text-align: right; outline: none; font-variant-numeric: tabular-nums; }
   .in input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
 </style>
