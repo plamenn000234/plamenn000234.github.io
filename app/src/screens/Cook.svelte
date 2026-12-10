@@ -109,6 +109,8 @@
   .step { flex: 1; overflow-y: auto; padding: 28px 24px 16px; max-width: 760px; width: 100%; margin: 0 auto; touch-action: pan-y; }
   .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; } .sh :global(.fuego) { margin: -14px -4px -4px 0; }
   .n { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  /* a tablet on the wall or a laptop on the pass: the step reads from a metre away (deep analysis 10.12 item 13) */
+  @media (min-width: 900px) { .step, .nav, .ing { max-width: 1000px; } .step .tx { font-size: clamp(34px, 3.4vw, 48px); line-height: 1.25; } .use li { font-size: 18px; } .next { font-size: 18px; } }
   .tx { font-size: clamp(24px, 6.4vw, 34px); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; margin-top: 14px; animation: in .25s var(--ease); }
   .tx :global(button) { font-size: inherit; }
   @keyframes in { from { opacity: 0; transform: translateX(16px); } }

@@ -118,10 +118,27 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-4px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+/* deeper in: the new screen comes from the right; back: from the left */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-vt="fwd"]::view-transition-old(main) { animation: vt-out-l .16s var(--ease) both; }
+  :root[data-vt="fwd"]::view-transition-new(main) { animation: vt-in-r .26s var(--ease) both; }
+  :root[data-vt="back"]::view-transition-old(main) { animation: vt-out-r .16s var(--ease) both; }
+  :root[data-vt="back"]::view-transition-new(main) { animation: vt-in-l .26s var(--ease) both; }
+}
+@keyframes vt-out-l { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes vt-in-r { from { opacity: 0; transform: translateX(28px); } }
+@keyframes vt-out-r { to { opacity: 0; transform: translateX(18px); } }
+@keyframes vt-in-l { from { opacity: 0; transform: translateX(-28px); } }
+/* every button, chip and back pill answers the finger: a short press (deep analysis 10.12 item 20) */
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, .btn, .chip, .back, .tile, .feat, .go, .go2, .hb, .hb2):active:not(:disabled) { transform: scale(.97); transition: transform .08s var(--ease); }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
 
 /* tool bodies */
 .tool-body { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+/* computers: a tool form keeps the width of its numbers instead of stretching across the screen (deep analysis 10.12 item 13) */
+@media (min-width: 981px) { .tool-body { max-width: 760px; } }
 .tool-body h3, .tool-body .th { margin-top: 6px; } .th { font-size: 17px; }
 .g2, .g3 { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
 .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
