@@ -744,6 +744,34 @@ ABOUT = {  # text only; testimonials will come later from app reviews
 }
 
 
+# A card listed in a collection through "also" (10.12.2026) is grouped by that collection's own sections, not by the
+# section of its home collection: 230 vegetarian mains from 60 collections would otherwise make ~170 one-card groups.
+ALSO_OTHER = "From other collections"
+VEG_GROUPS = [  # Vegetarian Mains' own sections, first match wins
+    ("Pasta, Risotto & Dumplings", r"pasta|macaroni|mac and cheese|risotto|gnocchi|gnudi|ravioli|tortell|agnolotti|noodle|dumpling|spaghetti|linguine|penne|tagliatell|tajarin|fettuccine|pappardelle|orecchiette|orzo|kasnudeln|schlutzkrapfen|pierogi|varenyky|momo|gyoza|mezzelune|mandilli|testaroli|corzetti|trofie|pici|udon|soba|ramen|kongguksu|khinkali|manti|spätzle|spaetzle|knödel|nockerl|strangolapreti|ciceri e tria"),
+    ("Bakes, Pies & Pastry", r"bake|baked|\bpie\b|pastry|wellington|\btart\b|tarte|quiche|gratin|moussaka|lasagn|cannelloni|strudel|b[oö]rek|burek|banitsa|parmigiana|pizza|galette|crumble|furna|štrukli|strukli|spanakopita|pastilla|tortilla|frittata|souffl|stuffed|gemista|dolma|sarmi"),
+    ("Stews, Curries & Grains", r"stew|curry|\bdal\b|dhal|daal|tagine|chilli|chili|masala|\bwat\b|korma|biryani|pilaf|pilau|plov|polo\b|couscous|bowl|rice|\boriz|grain|bean|lentil|chickpea|goulash|ragù|ragu|ragout|sabzi|kuzhambu|khichdi|feijoada|bourguignon|stroganoff|ladera|giouvetsi|risi|mapo|kung pao|stir-fry|bibimbap|keema|paneer|tofu|tempeh|seitan|kik|shiro|ajapsandali|türlü|turlu|undhiyu|baingan|aloo|gobi|matar|palak|kofta"),
+]
+def also_group(fname, fi, b):
+    if b[2] == fi: return b[3] or ""
+    if fname == "Vegetarian Mains":
+        n = b[1].split(" · ")[0].lower() + " " + b[1].lower()
+        for g, rx in VEG_GROUPS:
+            if re.search(rx, n): return g
+        return "Plated"
+    return ALSO_OTHER
+# dish collections hold a curated pick; the whole library of that course is one filtered search away
+DISH_SEARCH = {"Breakfast": ("0", "breakfast dishes"), "Starters": ("1", "starters"), "Salads": ("2", "salads"), "Soups": ("3", "soups"),
+               "Main Courses": ("4", "main courses"), "Vegetarian Mains": ("4&d=1", "vegetarian and vegan main courses"), "Sides": ("5", "sides"),
+               "Sauces": ("6", "sauces and dressings"), "Stocks, Fonds & Consommés": ("7", "bases and stocks"), "Desserts": ("8", "desserts"),
+               "Bakery & Bread": ("9", "bread and bakery cards"), "Drinks": ("10", "drinks")}
+LIB_N = {}  # filled in main(): search query -> number of English cards it finds
+def lib_link(fname, lang):
+    if lang != "en" or fname not in DISH_SEARCH: return ""
+    q, what = DISH_SEARCH[fname]; n = LIB_N.get(q, 0)
+    return f'<p class="note libn">This collection is a selection. All {n:,} {what} in the library: <a href="/search/?c={q}">search with filters</a> (allergens, diet, cuisine, kcal).</p>' if n else ""
+
+
 def main():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1027,6 +1055,12 @@ def main():
         if a[0] in ES: recipe_page(a, "es")
 
     # collections
+    for a in rows:
+        if a[0] not in recipe_url: continue
+        c_ = (a[12] or [-1])[0] if len(a) > 12 else -1
+        if c_ is None or c_ < 0: continue
+        LIB_N[str(c_)] = LIB_N.get(str(c_), 0) + 1
+        if c_ == 4 and (a[11] or 0) >= 1: LIB_N["4&d=1"] = LIB_N.get("4&d=1", 0) + 1
     cards, cards_es, CARD_F = [], [], {}
     for fi, (fname, fslug) in enumerate(folders):
         for lang in ("en", "es"):
@@ -1035,11 +1069,11 @@ def main():
             R = RW[lang]; fn = fname_of(fi, lang)
             lst.sort(key=lambda b: name_of(b, lang).lower())
             dn = dupnames(lst, lang)
-            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(sec_en(b[3])) + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
+            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(fname_of(b[2], lang)) + " · " if b[2] != fi else e(sec_en(b[3])) + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
             groups = {}
-            for b in lst: groups.setdefault(b[3] if lang == "en" and b[3] else "", []).append(b)
+            for b in lst: groups.setdefault(also_group(fname, fi, b) if lang == "en" else "", []).append(b)
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
-                order = sorted(groups, key=lambda g: (g == "", g.lower()))
+                order = sorted(groups, key=lambda g: (g == ALSO_OTHER, g == "", g.lower()))
                 gid = lambda g: "s-" + (slug(g) or "more")
                 other = dict(en="More", es="Más")[lang]
                 gn = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
@@ -1050,7 +1084,7 @@ def main():
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
             page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
-                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
+                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{lib_link(fname, lang)}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
             urls.append(cpath(fi, lang))
             ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]

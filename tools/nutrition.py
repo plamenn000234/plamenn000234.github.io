@@ -110,7 +110,8 @@ T = [
     (r"^vitamin c|^ascorbic acid", 0, 0, 0, [], 2),
     (r"^(?:mint|herb|chive|dill|parsley|coriander|tarragon) oil", 0.2, 90, 0.5, [], 2),
     (r"^p[aâ]te bris[ée]e", 6, 27, 50, [1, 7], 1),
-    (r"^tapioca crackers?|^prawn crackers?", 1, 20, 70, [], 2),
+    (r"^prawn crackers?|^shrimp crackers?|krupuk udang", 1, 20, 70, [2], 0),  # made with prawns (10.12: was vegan)
+    (r"^tapioca crackers?", 1, 20, 70, [], 2),
     (r"^tempura (?:flour|batter mix)", 9, 1, 77, [1], 2),
     (r"^chicken oysters?", 19, 9, 0, [], 0),
     (r"^mint jelly|^mint sauce, sweet", 0.2, 0, 65, [], 2),
@@ -552,7 +553,7 @@ T = [
     (r"yellowtail|hamachi|\bburi\b", 23, 10, 0, [4], 0),
     (r"fish cake|kamaboko|narutomaki|chikuwa|eomuk", 12, 2, 10, [4, 1, 3], 1),
     (r"dried shrimp", 60, 3, 0, [2], 2),
-    (r"belacan|shrimp paste|terasi|kapi\b", 30, 2, 4, [2], 2),
+    (r"belacan|shrimp paste|terasi|kapi\b", 30, 2, 4, [2], 0),  # fermented shrimp: not vegetarian (10.12: was vegan)
     (r"tempeh", 19, 11, 9, [6], 2),
     (r"aburaage|fried tofu|tofu puffs|atsuage", 23, 31, 3, [6], 2),
     (r"wonton wrappers|dumpling wrappers|gyoza wrappers|spring roll (?:pastry|wrappers)|mandu wrappers", 8, 1, 55, [1], 2),
