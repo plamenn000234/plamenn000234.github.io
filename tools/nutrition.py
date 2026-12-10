@@ -7,6 +7,13 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 10.12.2026 service pack ----
+    (r"stone bass", 19, 2, 0, [4], 0),
+    (r"^lychees?\b", 0.8, 0.4, 17, [], 2),
+    (r"^massaman curry paste, vegan", 2, 8, 14, [], 2),
+    (r"^hazelnut gelato", 4.5, 13, 26, [7, 8], 1),
+    (r"^kettle crisps|^potato crisps", 6.5, 30, 55, [], 2),
+    (r"^tortilla chips", 7, 24, 63, [], 2),
     # ---- 07.12.2026 Irish & Jewish holiday cards ----
     (r"carrageen", 1.5, 0.2, 12, [], 2),
     (r"\bmatz[oa]h?\b", 10, 1.5, 78, [1], 2),
