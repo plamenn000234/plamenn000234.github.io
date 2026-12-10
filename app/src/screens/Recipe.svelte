@@ -36,6 +36,8 @@
   import { LP } from "../core/learnProgress.svelte";
   import { cloud } from "../core/cloud.svelte";
   import { fmtD } from "../core/files";
+  import { cardTime, minText, equipment, station, versions, lessonsFor } from "../core/cardinfo";
+  import { LD, loadLearn } from "../core/learn";
   const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
   let ckOpen = $state(false), ckBy = $state("");
   function openCheck() { ckBy = LP.v.chef || cloud.a.user?.name || LP.v.name || ""; ckOpen = true; }
@@ -77,6 +79,13 @@
   $effect(() => { const el = sent; if (!el || !("IntersectionObserver" in window)) return; const io = new IntersectionObserver(([e]) => (stuck = !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: "-80px 0px 0px 0px" }); io.observe(el); return () => io.disconnect(); });
   // tech cards this one refers to ("see the Pâte Sucrée tech card")
   const links = $derived((d?.ln || []).map((x) => byId.get(x)).filter(Boolean) as Recipe[]);
+  // read from the card's own text (analysis 10.12 items 8, 16-18)
+  const tm = $derived(d ? cardTime(d) : null), kit = $derived(d ? equipment(d) : []);
+  const vers = $derived(r && !r.mine ? versions(r, R) : []);
+  const lesIds = $derived(r && !r.mine ? lessonsFor(r, d) : []);
+  let lrev = $state(0);
+  $effect(() => { if (lesIds.length && !LD.ready) loadLearn().then(() => lrev++).catch(() => {}); });
+  const les = $derived.by(() => { void lrev; return lesIds.map((id) => LD.byL.get(id)).filter(Boolean).map((e) => ({ id: e!.l.id, t: e!.l.t, m: e!.m.t })); });
   async function byLink(rr: Recipe) {
     const m = read<any[]>(KEYS.mine, []).find((x) => x.id === rr.id); if (!m) return;
     linkBusy = true;
@@ -201,7 +210,7 @@
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
       <section><h2>{tx("Method")}</h2>
-        {#each d.c as c, ci}{#if c[3].length}<div class="comp">{#if d.c.length > 1}<h3>{c[0]}</h3>{/if}
+        {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{c[0]}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
           <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
         </div>{/if}{/each}
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
@@ -229,6 +238,11 @@
         {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}{tx("Gross as-bought quantities.")}</p>
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a class="setp" href="#prices-{r.id}">{cost.n ? "Edit prices" : "Set prices"}</a></p></div>{/if}
+      {#if tm && (tm.total >= 10 || kit.length)}<div><h3 class="fh">{tx("Time and equipment")}</h3>
+        {#if tm.total >= 10}<p><b>≈ {minText(tm.total)}</b> {tx("in all")}{#if tm.active >= 15 && tm.active < tm.total - 10}, {tx("hands-on")} ≈ {minText(Math.max(tm.active, 5))}{/if}</p>{/if}
+        {#if kit.length}<p>{kit.map((k) => tx(k)).join(", ")}</p>{/if}<p class="note">{tx("Read from the times and tools in the method.")}</p></div>{/if}
+      {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{v.t}</a>{#if v.sub}<small class="muted"> · {v.sub}</small>{/if}</p>{/each}</div>{/if}
+      {#if les.length}<div><h3 class="fh">{tx("Learn the technique")}</h3>{#each les as x (x.id)}<p><a href="#l-{x.id}">{x.t}</a> <small class="muted">· {x.m}</small></p>{/each}</div>{/if}
       <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
       <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
       {#if d.nu?.p}<div><h3 class="fh">{tx("Nutrition")}</h3><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
@@ -353,6 +367,7 @@
   .steps li { position: relative; }
   .steps li > :global(.smk) { position: absolute; left: 6px; top: 12px; width: 30px; height: 30px; z-index: 1; }
   .steps.rvm li.done::before { content: counter(s); background: var(--sunk); color: var(--ink); box-shadow: none; animation: none; }
+  .stn { margin-left: 8px; font: 500 11px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--sunk); padding: 3px 7px; border-radius: 999px; vertical-align: middle; }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
   .facts .fh { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
