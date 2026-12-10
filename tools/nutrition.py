@@ -8,6 +8,10 @@ import re
 
 T = [
     # ---- 10.12.2026 service pack ----
+    (r"^khmeli suneli", 12, 10, 45, [], 2),
+    (r"^ceylon black tea|^lightly roasted arabica|^mauby bark", 0, 0, 0, [], 2),
+    (r"^mexican chocolate", 4, 15, 75, [], 2),
+    (r"^lime sorbet|^lemon sorbet", 0.1, 0, 30, [], 2),
     (r"stone bass", 19, 2, 0, [4], 0),
     (r"^lychees?\b", 0.8, 0.4, 17, [], 2),
     (r"^massaman curry paste, vegan", 2, 8, 14, [], 2),
