@@ -7,7 +7,7 @@ Usage: python3 tools/recipes/retag_10_12.py   (idempotent)
 import json, os, subprocess, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 os.chdir(ROOT)
-B, SAL, SOUP, SIDE, BREAD = 0, 2, 3, 5, 9
+B, SAL, SOUP, SIDE, BASE, BREAD = 0, 2, 3, 5, 7, 9
 COURSE = {
     # sides
     "1f1daae9": SIDE, "10e1d629": SIDE, "2d6c6c7e": SIDE, "bb05eb11": SIDE, "18e7c2d1": SIDE,  # Aloo Gobi, Baingan Bharta, Bhindi, Dum Aloo, Chitranna
@@ -20,6 +20,10 @@ COURSE = {
     "09f96f6a": BREAD, "73b6cdab": BREAD, "7418780d": BREAD, "cc598ed9": BREAD,  # Poori, Tortillas de Maíz, Pão de Queijo, Koledna Pitka
     # breakfast
     "ee83e499": B, "be87ed76": B, "1df31a16": B, "66bfbab3": B, "41b48687": B, "2a00972d": B, "bd36922f": B,  # dosas, tamagoyaki, banitsa x3, gibanica
+    # fine-dining components and preps that sat under Mains
+    "87b61e4b": SIDE, "1bbe6292": SIDE, "5a966cf3": SIDE, "020fac37": SIDE, "64850235": SIDE,  # purées
+    "0f7419ea": BASE, "1ff79933": BASE, "d2028024": BASE, "3e8497c4": BASE, "025e8242": BASE, "a5e41dae": BASE,  # soils, ash, crisps, pork prep
+    "14c75bd5": SIDE, "c12db6b6": SAL,  # Sandwich Side: fries, green salad
     # soup
     "b44c3200": SOUP,  # Suān Là Tāng (hot & sour soup) was tagged as a starter
 }
