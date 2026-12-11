@@ -166,7 +166,7 @@ ART["vacuum-kit"] = () => {
 
 ART["fryer-small"] = () => {
   const s = pic("fryer", 251, 254, { marks: [[98, 88, 1], [216, 44, 2], [34, 112, 3]] });
-  const k = [["Basket", "dry food, shake off ice, do not overfill."], ["Thermostat", "170–180 °C, never above 190 °C. Fries: 150–160 °C, then 180 °C."], ["Oil tank", "oil between the min and max lines; filter daily; change at 24–27 % polar compounds."]];
+  const k = [["Basket", "dry food, shake off ice, do not overfill."], ["Thermostat", "170–175 °C for most frying, never above 190 °C. Fries: 150–160 °C, then 170–175 °C."], ["Oil tank", "oil between the min and max lines; filter daily; change at 24–27 % polar compounds."]];
   return fig("Deep fryer", "Separate fryers for gluten-free and for fish.", s + keys(k), "Oil fire: switch off, lid or fire blanket, class F extinguisher. Never water.");
 };
 

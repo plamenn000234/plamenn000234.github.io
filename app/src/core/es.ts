@@ -1138,4 +1138,11 @@ export const ES: Record<string, string> = {
 "tests passed:": "tests aprobados:",
 "tick every point first": "marca primero cada punto",
 "Passed": "Aprobado",
+"Short": "Breve",
+"In depth": "A fondo",
+"Why it works": "Por qué funciona",
+"Step by step": "Paso a paso",
+"Example with numbers": "Ejemplo con números",
+"Control points": "Puntos de control",
+"Signed off": "Firmado",
 };

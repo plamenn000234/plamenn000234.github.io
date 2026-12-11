@@ -6,7 +6,9 @@ export type QItem = [string, string[], number];
 /** lq: the short check after the lesson; these questions also join the module test bank. */
 /** pr: station practice: a task, the criteria the chef checks, and hand-picked tech cards (ids) to practise on. */
 export interface Practice { t: string; c: string[]; r: string[] }
-export interface Lesson { id: string; t: string; k: string; p?: string[]; tb: Table[]; x?: string[]; q?: string; tool?: string; lq?: QItem[]; pr?: Practice }
+/** d: the "In depth" layer of a key lesson: why it works, steps, a worked example with numbers, control points. */
+export interface Depth { w: string; s: string[]; e: string; c: string[] }
+export interface Lesson { id: string; t: string; k: string; p?: string[]; tb: Table[]; x?: string[]; q?: string; tool?: string; lq?: QItem[]; pr?: Practice; d?: Depth }
 export interface Module { id: string; n: number; t: string; ic: string; free?: boolean; L: Lesson[]; quiz: QItem[] }
 /** A course level: its modules in learning order (learn.json "lv"; tools/learn_path.py keeps the module numbers in step). */
 export interface Level { id: string; t: string; k: string; m: string[] }
