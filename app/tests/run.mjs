@@ -912,7 +912,7 @@ await test("teacher mode: class with a code, modules to do, the teacher sees eac
   await s.goto(BASE + "#learn"); await s.click("button:has-text('Classes: join with a code')"); await s.fill("input[placeholder='6 letters']", code); await s.click(".cls button:has-text('Join')");
   await s.waitForSelector("h1:has-text('Group 2B')"); await s.waitForSelector(".ml li:has-text('Start Here')"); await s.waitForTimeout(800);
   await t.goto(BASE + "#class-" + cid); await t.reload(); await t.waitForSelector(".pt td:has-text('Lena Student')");
-  const row = await t.locator(".pt tbody tr").first().innerText(); assert(/1\/5 · 90% ✓/.test(row), "progress row: " + row.replace(/\s+/g, " "));
+  const row = await t.locator(".pt tbody tr").first().innerText(); assert(/1\/7 · 90% ✓/.test(row), "progress row: " + row.replace(/\s+/g, " "));
   assert(t.errors.length === 0 && s.errors.length === 0, t.errors.concat(s.errors).join("; "));
 });
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {

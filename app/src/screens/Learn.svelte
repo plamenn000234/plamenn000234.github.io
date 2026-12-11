@@ -30,7 +30,7 @@
     {@const done = LD.mods.reduce((a, m) => a + modDone(m), 0)}
     {@const nPass = LD.mods.filter((m) => passed(m.id)).length}
     {@const next = LD.mods.flatMap((m) => m.L).find((l) => !v.done[l.id])}
-    {@const cur = LD.mods.find((m) => !passed(m.id))}
+    {@const cur = LD.lv.flatMap((lv) => lv.m).map((id) => LD.mods.find((x) => x.id === id)).find((m) => m && !passed(m.id))}
     {@const nMiss = Object.keys(v.miss).length}
     {@const tks = Object.keys(v.tasks).filter((k) => taskTitle(k)).sort((a, b) => Number(taskDone(a)) - Number(taskDone(b)) || ((v.tasks[a].due || "9") < (v.tasks[b].due || "9") ? -1 : 1))}
     {@const dp = dailyPick()}{@const [qm, qi, qx] = dp.q}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
@@ -43,14 +43,15 @@
       <div class="xp"><b class="num">{X.toLocaleString("en")}</b> {tx("XP")}{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
       <div class="bar" role="progressbar" aria-label={tx("To the next rank")} aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
       <div class="ladder">{#each RANKS as r, i}<span class:on={i === rk.i}>{r[1]}</span>{/each}</div>{/if}
-      <div><small>{#if gm}{done} of {all} {tx("lessons ·")} {/if}{nPass} of {LD.mods.length} {tx("tests passed")}</small></div>
+      <div><small>{#if gm}{done} of {all} {tx("lessons ·")}{" "}{/if}{nPass} of {LD.mods.length} {tx("tests passed")}</small></div>
       <div class="pa">
         {#if next}<a class="hb" href="#l-{next.id}">{done ? "Continue" : "Start"}: {next.t}</a>{:else}<span class="hb">{tx("All lessons done")}</span>{/if}
         <a class="hb2" href="#tool-glossary">{tx("Glossary")}</a>
       </div>
     </section>
 
-    <div class="cols"><div class="main">
+    <div class="cols">
+    <div class="top">
     {#if OB.v.packs.length}{@const pk = OB.v.packs[0]}{@const pp = progress(pk)}
       <a class="sec card ob press" href="#welcome"><span class="ri"><Icon name="cap" size={22} /></span><span><b>{tx("Your first weeks")}{pk.st ? " · " + pk.st : ""}</b><small>{tx("From")} {pk.by} · {pp.done} of {pp.total} done</small></span><Icon name="fwd" size={16} /></a>
     {/if}
@@ -62,6 +63,29 @@
             <button class="x" aria-label={tx("Remove task")} onclick={() => rmTask(k)}><Icon name="close" size={16} /></button></div>
         {/each}</div></section>
     {/if}
+    </div>
+    <div class="side">
+    <section class="sec"><div class="sec-h"><h2>{tx("Course")}</h2><small class="muted">{LD.mods.length} modules</small></div>
+      {#each LD.lv as lv (lv.id)}{@const ms = lv.m.map((id) => LD.mods.find((x) => x.id === id)).filter((x) => !!x)}{@const np = ms.filter((x) => passed(x.id)).length}
+        <details class="lv" open={!lv.t || (cur ? ms.includes(cur) : lv === LD.lv[0])}>
+          {#if lv.t}<summary class="lvh press"><span><b>{lv.t}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {lv.k}</small></span><Icon name="fwd" size={16} /></summary>{/if}
+          <ol class="mods">
+            {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
+              <li class:here={cur === m} class:full={!!q?.pass}>
+                <a class="mh press" href="#m-{m.id}">
+                  {#if COVERS.has(m.id)}<span class="cv" style="background-image:url({BASE}learn/cover-{m.id}.webp)"><i>{m.n}</i></span>{:else}<span class="n">{m.n}</span>{/if}
+                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
+                    <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
+                  <Icon name="fwd" size={16} />
+                </a>
+              </li>
+            {/each}
+          </ol>
+        </details>
+      {/each}
+    </section>
+    </div>
+    <div class="main">
     <Classes />
 
     <section class="sec card pad daily" id="daily">
@@ -91,22 +115,8 @@
         <div class="cf"><label class="tf"><span>{tx("Name on the certificate")}</span><input bind:value={v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={courseCert}>{tx("Certificate PDF")}</Button></div></section>
     {/if}
 
-    </div><div class="side">
-    <section class="sec"><div class="sec-h"><h2>{tx("Modules")}</h2><small class="muted">{LD.mods.length} modules</small></div>
-      <ol class="mods">
-        {#each LD.mods as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
-          <li class:here={cur === m} class:full={!!q?.pass}>
-            <a class="mh press" href="#m-{m.id}">
-              {#if COVERS.has(m.id)}<span class="cv" style="background-image:url({BASE}learn/cover-{m.id}.webp)"><i>{m.n}</i></span>{:else}<span class="n">{m.n}</span>{/if}
-              <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
-                <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
-              <Icon name="fwd" size={16} />
-            </a>
-          </li>
-        {/each}
-      </ol>
-    </section>
-    </div></div>
+    </div>
+    </div>
     <a class="sec card rv press chefs" href="#onboard-new"><span class="ri"><Icon name="share" size={20} /></span><span><b>{tx("For chefs: onboard a new cook")}</b><small>{tx("One link with tests, recipes and a first-week checklist")}</small></span><Icon name="fwd" size={16} /></a>
     <p class="note">{tx("Progress and test results are saved on this device.")}</p>
   </LearnLoad>
@@ -138,7 +148,15 @@
   .hb { background: var(--hero-ink); color: var(--hero); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hb2 { color: var(--hero-ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
   .sec { margin-top: 24px; }
-  @media (min-width: 980px) { .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; } }
+  /* phone: your tasks, then the course, then practice; desktop: the course in the right column */
+  @media (min-width: 980px) { .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "top side" "main side"; column-gap: 24px; align-items: start; } .top { grid-area: top; } .side { grid-area: side; } .main { grid-area: main; } }
+  .lv + .lv { margin-top: 14px; }
+  .lvh { list-style: none; display: flex; align-items: center; gap: 12px; padding: 10px 2px 12px; cursor: pointer; color: var(--ink); }
+  .lvh::-webkit-details-marker { display: none; }
+  .lvh span { flex: 1; display: grid; gap: 2px; min-width: 0; } .lvh b { font: 600 16px var(--f-display); } .lvh small { font-size: 12.5px; color: var(--muted); }
+  .lvh :global(svg) { color: var(--muted); transform: rotate(90deg); transition: transform .2s; flex: none; }
+  .lv:not([open]) .lvh :global(svg) { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .lvh :global(svg) { transition: none; } }
   .task { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 16px; }
   .task a { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--ink); } .task b { font-weight: 600; } .task small { font-size: 12.5px; color: var(--muted); }
   .task .ok { color: var(--ok); } .task .late { color: var(--warn); }

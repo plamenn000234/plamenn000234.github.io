@@ -136,6 +136,9 @@ export async function certPdf(id: string) {
   doc.text(no, W - 70, 165, { align: "center" }); doc.setDrawColor(200, 200, 200); doc.line(40, 168, 100, 168); doc.line(W - 100, 168, W - 40, 168);
   // Fuego's stamp in the corner, the kitchen flame of the app (skipped if the picture can't load)
   try { const b = new Uint8Array(await (await fetch(STAMP)).arrayBuffer()); doc.addImage(b, "PNG", 24, 20, 20.25, 30); } catch {}
+  // what the certificate is and is not: a training record from the app, not a formal qualification
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(106, 114, 124);
+  doc.text("Toquebook kitchen training record. Not a formal or accredited qualification.", W / 2, 190, { align: "center" }); doc.setFont("helvetica", "bold");
   doc.setFillColor(217, 72, 15); doc.circle(W / 2, 166, 11, "F"); doc.setTextColor(255, 255, 255); doc.setFontSize(9); doc.text(all ? "COURSE" : "PASSED", W / 2, 167.2, { align: "center" });
   return doc.output("arraybuffer") as ArrayBuffer;
 }
