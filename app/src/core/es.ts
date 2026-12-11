@@ -582,7 +582,7 @@ export const ES: Record<string, string> = {
 "Invite the team": "Invitar al equipo",
 "You": "Tú",
 "60 seconds": "60 segundos",
-"Answer as many questions as you can in 60 seconds. Questions come from all 20 modules. 5 XP for each right answer in your best run.": "Responde todas las preguntas que puedas en 60 segundos. Las preguntas salen de los 20 módulos. 5 XP por cada respuesta correcta en tu mejor ronda.",
+"Answer as many questions as you can in 60 seconds. Questions come from every module. 5 XP for each right answer in your best run.": "Responde todas las preguntas que puedas en 60 segundos. Las preguntas salen de todos los módulos. 5 XP por cada respuesta correcta en tu mejor ronda.",
 "Start": "Empezar",
 "Stop": "Parar",
 "questions in 60 seconds. Best:": "preguntas en 60 segundos. Mejor:",
@@ -1099,4 +1099,8 @@ export const ES: Record<string, string> = {
 "Recipe reports, app errors, usage": "Avisos de recetas, errores de la app, uso",
 "Turn on in Settings → Extra sections → Shared kitchen": "Actívala en Ajustes → Secciones extra → Cocina compartida",
 "Not saved: this device's storage is full. Make a backup in Settings and delete old orders or logs.": "No se guardó: la memoria del dispositivo está llena. Haz una copia en Ajustes y borra pedidos o registros antiguos.",
+"Check yourself": "Compruébalo",
+"right.": "correctas.",
+"Yes, chef. Mark the lesson as done.": "Sí, chef. Marca la lección como hecha.",
+"Read the key points again. Wrong answers come back in Repeat mistakes.": "Vuelve a leer los puntos clave. Las respuestas incorrectas vuelven en Repasar errores.",
 };

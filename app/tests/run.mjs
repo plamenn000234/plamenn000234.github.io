@@ -249,11 +249,17 @@ await test("learn: lesson with diagram, mark done, test, mistakes, card of the d
   assert((await p.evaluate(() => location.hash)) === "#l-standard-cuts", "query not stripped");
   await p.waitForSelector("text=From Chef Ivan");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/lesson.png", fullPage: true });
+  // check yourself: three questions under the lesson, answered at once; a wrong one goes to Repeat mistakes
+  assert((await p.locator(".chk li").count()) === 3, "lesson check");
+  for (let i = 0; i < 3; i++) await p.locator(".chk li").nth(i).locator(".opts button").last().click();
+  await p.waitForSelector(".chk .res");
+  const lm = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-learn")).miss));
+  assert(lm.every((k) => k.startsWith("l:standard-cuts:")), "lesson misses " + lm);
   await p.click("button:has-text('Mark as done')"); await p.waitForTimeout(300);
   const lp = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")));
   assert(lp.done["standard-cuts"] > 0 && lp.tasks["l:standard-cuts"].by === "Chef Ivan", "bb-learn " + JSON.stringify(lp).slice(0, 200));
   await p.goto(BASE + "#quiz-" + mid); await p.waitForSelector(".qz li");
-  const n = await p.locator(".qz li").count();
+  const n = await p.locator(".qz li").count(); assert(n === 15, "test draws 15 from the bank, got " + n);
   for (let i = 0; i < n; i++) await p.locator(".qz li").nth(i).locator(".opts button").first().click();
   await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res");
   const q = await p.evaluate((mid) => JSON.parse(localStorage.getItem("bb-learn")).quiz[mid], mid); assert(q && typeof q.best === "number", "quiz not saved");
@@ -523,7 +529,7 @@ await test("games: rank on Learn, weekly challenge, result link to the team tabl
   await p.click("a:has-text('Weekly challenge')"); await p.waitForSelector(".qz li");
   const n = await p.locator(".qz > li").count(); assert(n === 10, "questions " + n);
   for (let i = 0; i < n; i++) await p.locator(".qz > li").nth(i).locator(".opts button").first().click();
-  await p.click("button:has-text('Finish')"); await p.waitForSelector(".res .num");
+  await p.click(".acts button:has-text('Finish')"); await p.waitForSelector(".res .num");
   const g = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).game); assert(Object.keys(g.week).length === 1 && g.goal.n >= 1, JSON.stringify(g));
   // a cook's result link adds a row to the chef's table; a forged one does not
   const w = Object.keys(g.week)[0];

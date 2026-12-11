@@ -33,7 +33,7 @@
     {@const cur = LD.lv.flatMap((lv) => lv.m).map((id) => LD.mods.find((x) => x.id === id)).find((m) => m && !passed(m.id))}
     {@const nMiss = Object.keys(v.miss).length}
     {@const tks = Object.keys(v.tasks).filter((k) => taskTitle(k)).sort((a, b) => Number(taskDone(a)) - Number(taskDone(b)) || ((v.tasks[a].due || "9") < (v.tasks[b].due || "9") ? -1 : 1))}
-    {@const dp = dailyPick()}{@const [qm, qi, qx] = dp.q}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
+    {@const dp = dailyPick()}{@const qx = dp.q.x}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
     {@const X = xp()}{@const rk = rank(X)}{@const gl = goalToday()}{@const ss = streakSafe()}{@const wk = G().week[isoWeek()]}{@const bg = badgesGot()}
     {@const gm = gamesOn()}
     <section class="card pad prog" style="--img:url({BASE}bg/learn-dark.webp)">
@@ -92,7 +92,7 @@
       <div class="dh"><p class="eyebrow">{tx("Card of the day")}</p>{#if sn && gm}<span class="st">{sn} {sn === 1 ? "day" : "days"} {tx("in a row")}</span>{/if}</div>
       <a class="fact" href="#l-{fl.id}"><span>{fl.k}</span><small>{fl.t} {tx("· Module")} {fm.n}</small></a>
       <p class="dq">{qx[0]}</p>
-      <div class="opts">{#each shuf(qx[1].length, today + qm.id + qi) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
+      <div class="opts">{#each shuf(qx[1].length, today + dp.q.k) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
       {#if d}<p class="dres" class:good={d.a === qx[2]}>{d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes."}</p>
       {:else}<p class="note">{gm ? "Answer every day to keep your streak." : "A new card every day."}</p>{/if}
     </section>

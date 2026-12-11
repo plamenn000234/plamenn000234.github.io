@@ -60,7 +60,8 @@ def main():
         f.write("// Written by tools/learn_path.py from learn.json: do not edit by hand.\n"
                 f"export const LEARN_N = {{ mods: {len(d['mods'])}, lessons: {len(ids)} }};\n")
     print(f"learn.json: {len(d['lv'])} levels, {len(d['mods'])} modules, {len(ids)} lessons, "
-          f"{sum(len(m['quiz']) for m in d['mods'])} test questions")
+          f"{sum(len(m['quiz']) for m in d['mods'])} test questions, "
+          f"{sum(len(l.get('lq') or []) for m in d['mods'] for l in m['L'])} lesson questions")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 // card of the day with a streak, and tasks a chef sends to a cook by link.
 import { APP } from "./move";
 import { Persisted, KEYS } from "./store.svelte";
-import { LD, type Module } from "./learn";
+import { LD, allQs, type Module, type Q } from "./learn";
 import { R, type Recipe } from "./catalog";
 import { fold } from "./util";
 import { pdfDoc, pdfSafe } from "./files";
@@ -29,8 +29,6 @@ export const modDone = (m: Module) => m.L.filter((l) => LP.v.done[l.id]).length;
 export const passed = (id: string) => !!LP.v.quiz[id]?.pass;
 
 /* ---------- card of the day ---------- */
-type Q = [Module, number, [string, string[], number]];
-const allQs = (): Q[] => LD.mods.flatMap((m) => ((m as any).quiz as any[]).map((x, i) => [m, i, x] as Q));
 export function dailyPick() {
   const n = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / DAY);
   const Q = allQs(), Ls = LD.mods.flatMap((m) => m.L.filter((l) => l.k).map((l) => [m, l] as const));
@@ -38,24 +36,24 @@ export function dailyPick() {
 }
 export function streakNow() { const t = dayKey(), y = dayKey(Date.now() - DAY), s = LP.v.streak; return s.last === t || s.last === y ? s.n : 0; }
 export function answerDaily(j: number) {
-  const { q: [m, i, x] } = dailyPick(), today = dayKey(), v = LP.v; if (v.daily && v.daily.d === today) return;
+  const { q }: { q: Q } = dailyPick(), today = dayKey(), v = LP.v; if (v.daily && v.daily.d === today) return;
   v.daily = { d: today, a: j }; beforeDaily();
   v.streak = { last: today, n: (v.streak.last === dayKey(Date.now() - DAY) ? v.streak.n : 0) + 1 };
-  if (j !== x[2]) addMiss(m.id, i); else delete v.miss[m.id + ":" + i];
+  if (j !== q.x[2]) addMiss(q.k); else delete v.miss[q.k];
   afterDaily();
 }
 
 /* ---------- mistakes come back after a day ---------- */
-export function addMiss(mid: string, i: number) { const k = mid + ":" + i, e = LP.v.miss[k]; LP.v.miss[k] = { due: Date.now() + DAY, n: e ? e.n + 1 : 1 }; }
+export function addMiss(k: string) { const e = LP.v.miss[k]; LP.v.miss[k] = { due: Date.now() + DAY, n: e ? e.n + 1 : 1 }; }
 export const missDue = () => Object.entries(LP.v.miss).filter(([, v]) => v.due <= Date.now()).map(([k]) => k);
 
 /* ---------- tests ---------- */
-export function submitQuiz(m: Module, answers: Record<number, number>) {
-  const quiz = (m as any).quiz as [string, string[], number][];
-  const sc = Math.round(quiz.filter((x, i) => answers[i] === x[2]).length / quiz.length * 100);
+/** Score one test attempt: qs are the questions drawn for it, answers by position in qs. */
+export function submitQuiz(m: Module, qs: Q[], answers: Record<number, number>) {
+  const sc = Math.round(qs.filter((q, i) => answers[i] === q.x[2]).length / qs.length * 100);
   const prev = LP.v.quiz[m.id] || { best: 0, pass: false, at: null };
   LP.v.quiz[m.id] = { best: Math.max(prev.best, sc), pass: prev.pass || sc >= 80, at: sc >= 80 && !prev.pass ? Date.now() : prev.at || null, last: sc };
-  quiz.forEach((x, i) => { if (answers[i] !== x[2]) addMiss(m.id, i); else delete LP.v.miss[m.id + ":" + i]; });
+  qs.forEach((q, i) => { if (answers[i] !== q.x[2]) addMiss(q.k); else delete LP.v.miss[q.k]; });
   act(); return sc;
 }
 

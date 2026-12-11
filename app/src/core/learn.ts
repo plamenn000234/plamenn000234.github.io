@@ -1,8 +1,11 @@
 // learn.json: modules, lessons, tables (several tools read their numbers from lesson tables) and the glossary.
 import { ROOT } from "./catalog";
 export interface Table { c: string; h: string[]; r: string[][] }
-export interface Lesson { id: string; t: string; k: string; p?: string[]; tb: Table[]; x?: string[]; q?: string; tool?: string }
-export interface Module { id: string; n: number; t: string; ic: string; free?: boolean; L: Lesson[]; quiz: [string, string[], number][] }
+/** A test question: text, answers, index of the right answer. */
+export type QItem = [string, string[], number];
+/** lq: the short check after the lesson; these questions also join the module test bank. */
+export interface Lesson { id: string; t: string; k: string; p?: string[]; tb: Table[]; x?: string[]; q?: string; tool?: string; lq?: QItem[] }
+export interface Module { id: string; n: number; t: string; ic: string; free?: boolean; L: Lesson[]; quiz: QItem[] }
 /** A course level: its modules in learning order (learn.json "lv"; tools/learn_path.py keeps the module numbers in step). */
 export interface Level { id: string; t: string; k: string; m: string[] }
 export const LD = { ready: false, mods: [] as Module[], lv: [] as Level[], gloss: [] as [string, string[][]][], byL: new Map<string, { m: Module; l: Lesson; li: number }>() };
@@ -14,5 +17,21 @@ export function loadLearn() {
   return p;
 }
 export const rowsOf = (lessonId: string, ti: number) => { const e = LD.byL.get(lessonId); return e && e.l.tb[ti] ? e.l.tb[ti].r : []; };
+/** One question of the bank. Keys stay stable: "m4:2" is module m4 test question 2, "l:brines:1" is lesson question 1. */
+export interface Q { k: string; m: Module; l?: Lesson; x: QItem }
+/** Every question of a module: its own test questions, then each lesson's check questions. */
+export const modQs = (m: Module): Q[] => [
+  ...m.quiz.map((x, i) => ({ k: m.id + ":" + i, m, x })),
+  ...m.L.flatMap((l) => (l.lq || []).map((x, j) => ({ k: "l:" + l.id + ":" + j, m, l, x }))),
+];
+export const allQs = (): Q[] => LD.mods.flatMap(modQs);
+/** A question by its key, or null when the course changed and it is gone. */
+export function qOf(k: string): Q | null {
+  const p = k.split(":");
+  if (p[0] === "l") { const e = LD.byL.get(p[1]); const x = e?.l.lq?.[+p[2]]; return e && x ? { k, m: e.m, l: e.l, x } : null; }
+  const m = LD.mods.find((v) => v.id === p[0]); const x = m?.quiz[+p[1]]; return m && x ? { k, m, x } : null;
+}
+/** Questions in one module test: the whole bank when it is small, otherwise this many drawn at random. */
+export const TEST_N = 15;
 /** The level a module belongs to. */
 export const levelOf = (mid: string) => LD.lv.find((v) => v.m.includes(mid));

@@ -628,7 +628,8 @@ def build(ctx):
     # the course programme (English): levels, modules, lessons; lessons with tables link to their reference page
     mods = {m["id"]: m for m in learn["mods"]}
     has_ref = {x["id"] for m in learn["mods"] for x in m["L"] if x.get("tb")}
-    n_les = sum(len(m["L"]) for m in learn["mods"]); n_q = sum(len(m["quiz"]) for m in learn["mods"])
+    n_les = sum(len(m["L"]) for m in learn["mods"]); bank = lambda m: len(m["quiz"]) + sum(len(x.get("lq") or []) for x in m["L"])
+    n_q = sum(bank(m) for m in learn["mods"])
     prog = ""
     for lv in learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]:
         ms = [mods[i] for i in lv["m"] if i in mods]
@@ -639,7 +640,7 @@ def build(ctx):
                 if x["id"] in has_ref: b = f'<a href="/reference/{x["id"]}/">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<h3>Module {m["n"]}: {e(m["t"])}</h3><ul class="list">{li}</ul><p class="note">{len(m["L"])} lessons and a {len(m["quiz"])}-question test with a certificate.</p>'
+            prog += f'<h3>Module {m["n"]}: {e(m["t"])}</h3><ul class="list">{li}</ul><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p>'
         prog += "</section>"
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
