@@ -42,7 +42,7 @@ def main():
         return f'{m["n"]} {m["t"]}'
     rows, used = [], set()
     for when, lst in WEEKS:
-        lst = [x for x in lst if x in mods]
+        lst = sorted((x for x in lst if x in mods), key=lambda x: mods[x]["n"])
         if lst:
             rows.append([when, " · ".join(name(x) for x in lst)]); used.update(lst)
     for lv in d["lv"]:
