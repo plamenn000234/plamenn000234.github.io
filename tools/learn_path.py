@@ -4,7 +4,7 @@
 Each level lists its module ids in learning order. This script
 - orders the modules array the same way and numbers them 1..N (the number is only shown, progress is kept by id),
 - rewrites the "Learning path" table of the first lesson (first-month) from the levels,
-- checks that every module is in exactly one level and that lesson ids are unique.
+- checks that every module is in exactly one level, that lesson ids are unique and that station practice cards exist.
 Run it after adding a module or a lesson:  python3 tools/learn_path.py
 """
 import json
@@ -36,6 +36,12 @@ def main():
     dl = sorted({i for i in ids if ids.count(i) > 1})
     if dl:
         sys.exit(f"lesson ids used twice: {dl}")
+    # station practice ("pr") points at tech cards by id: they must exist in the library
+    idx = json.load(open(os.path.join(ROOT, "index.json"), encoding="utf-8"))
+    have = {r[0] for r in idx["r"]} | set((idx.get("gone") or {}).keys())
+    bad = [(l["id"], r) for m in d["mods"] for l in m["L"] for r in (l.get("pr") or {}).get("r", []) if r not in have]
+    if bad:
+        sys.exit(f"station practice cards not in index.json: {bad}")
 
     def name(mid):
         m = mods[mid]
@@ -61,7 +67,8 @@ def main():
                 f"export const LEARN_N = {{ mods: {len(d['mods'])}, lessons: {len(ids)} }};\n")
     print(f"learn.json: {len(d['lv'])} levels, {len(d['mods'])} modules, {len(ids)} lessons, "
           f"{sum(len(m['quiz']) for m in d['mods'])} test questions, "
-          f"{sum(len(l.get('lq') or []) for m in d['mods'] for l in m['L'])} lesson questions")
+          f"{sum(len(l.get('lq') or []) for m in d['mods'] for l in m['L'])} lesson questions, "
+          f"{sum(1 for m in d['mods'] for l in m['L'] if l.get('pr'))} station tasks")
 
 
 if __name__ == "__main__":

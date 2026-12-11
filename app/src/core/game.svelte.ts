@@ -80,6 +80,7 @@ export function xp() {
   const v = LP.v, g = G();
   let x = Object.keys(v.done).length * 20;
   for (const r of Object.values(v.quiz)) { if (r.pass) x += 100; if (r.best === 100) x += 50; }
+  for (const r of Object.values(v.exam || {})) if (r.pass) x += 300; // a passed level exam
   x += g.cards * 10 + g.best * 5 + g.fixed * 5 + Math.min(g.blitz, 40) * 5;
   for (const w of Object.values(g.week)) x += w.s * 10;
   const sq = read<any>(KEYS.season, {}).quiz || {}; for (const p of Object.values(sq)) if ((p as number) >= 80) x += 50;

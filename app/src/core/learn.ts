@@ -4,7 +4,9 @@ export interface Table { c: string; h: string[]; r: string[][] }
 /** A test question: text, answers, index of the right answer. */
 export type QItem = [string, string[], number];
 /** lq: the short check after the lesson; these questions also join the module test bank. */
-export interface Lesson { id: string; t: string; k: string; p?: string[]; tb: Table[]; x?: string[]; q?: string; tool?: string; lq?: QItem[] }
+/** pr: station practice: a task, the criteria the chef checks, and hand-picked tech cards (ids) to practise on. */
+export interface Practice { t: string; c: string[]; r: string[] }
+export interface Lesson { id: string; t: string; k: string; p?: string[]; tb: Table[]; x?: string[]; q?: string; tool?: string; lq?: QItem[]; pr?: Practice }
 export interface Module { id: string; n: number; t: string; ic: string; free?: boolean; L: Lesson[]; quiz: QItem[] }
 /** A course level: its modules in learning order (learn.json "lv"; tools/learn_path.py keeps the module numbers in step). */
 export interface Level { id: string; t: string; k: string; m: string[] }

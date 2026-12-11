@@ -11,6 +11,7 @@
   import RecipeRow from "../ui/RecipeRow.svelte";
   import Timed from "../ui/Timed.svelte";
   import LessonCheck from "../ui/LessonCheck.svelte";
+  import StationPractice from "../ui/StationPractice.svelte";
   import { LD } from "../core/learn";
   import { LP, lessonRecipes, takeTask } from "../core/learnProgress.svelte";
   import { ART } from "../core/learnArt";
@@ -49,12 +50,12 @@
           <div class="tw"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{c}</td>{/each}</tr>{/each}</tbody></table></div>
         {/each}
         {#if l.x?.length}<div class="mist"><h3>{tx("Common mistakes")}</h3><ul>{#each l.x as x}<li>{x}</li>{/each}</ul></div>{/if}
-        {#key l.id}<LessonCheck {l} />{/key}
+        {#key l.id}<LessonCheck {l} />{#if l.pr}<StationPractice {l} />{/if}{/key}
         <div class="la">
           {#if tool}<a class="tool card press" href="#tool-{tool.id}"><span class="ti"><Icon name={tool.icon} size={22} /></span><span><b>{tx("Try it:")} {tx(tool.name)}</b><small>{tx("Interactive tool")}</small></span><Icon name="fwd" size={16} /></a>{/if}
           <Assign k={"l:" + l.id} />
         </div>
-        {#if lr.top.length}
+        {#if lr.top.length && !l.pr?.r.length}
           <h2>{tx("Recipes to practise")}</h2>
           <div class="group">{#each lr.top as r (r.id)}<RecipeRow {r} />{/each}</div>
           {#if lr.n > lr.top.length}<p class="note" style="margin-top:8px">{lr.n} {tx("recipes match “")}{lr.q}{tx("”. Search for it in Recipes.")}</p>{/if}

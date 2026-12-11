@@ -12,7 +12,7 @@
 
 const ORIGINS = ["https://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, classes: 20, students: 80 };
+const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, skills: 160, classes: 20, students: 80 };
 const SESSION_DAYS = 180;
 
 /* ---------- small helpers ---------- */
@@ -138,6 +138,7 @@ CREATE TABLE IF NOT EXISTS chefpages (uid TEXT PRIMARY KEY, slug TEXT UNIQUE NOT
 CREATE TABLE IF NOT EXISTS classes (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner TEXT NOT NULL, code TEXT UNIQUE NOT NULL, assign TEXT NOT NULL DEFAULT '[]', created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS cmembers (cid TEXT NOT NULL, uid TEXT NOT NULL, prog TEXT NOT NULL DEFAULT '{}', at INTEGER NOT NULL DEFAULT 0, joined INTEGER NOT NULL, PRIMARY KEY (cid, uid));
 CREATE INDEX IF NOT EXISTS cmembers_uid ON cmembers(uid);
+CREATE TABLE IF NOT EXISTS chefskills (uid TEXT PRIMARY KEY, skills TEXT NOT NULL DEFAULT '[]');
 CREATE TABLE IF NOT EXISTS certs (id TEXT PRIMARY KEY, uid TEXT NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, score INTEGER NOT NULL, date TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS community (id TEXT PRIMARY KEY, uid TEXT NOT NULL, author TEXT NOT NULL, name TEXT NOT NULL, hay TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'public', reports INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS community_at ON community(status, at);
@@ -613,16 +614,19 @@ async function route(req, env, url, ctx) {
     const taken = await one(env, "SELECT uid FROM chefpages WHERE slug = ?1", slug); if (taken && taken.uid !== u.id) fail(409, "slug_taken");
     await run(env, "INSERT INTO chefpages(uid, slug, name, line, bio, cards, certs, pub, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ON CONFLICT(uid) DO UPDATE SET slug = ?2, name = ?3, line = ?4, bio = ?5, cards = ?6, certs = ?7, pub = ?8, at = ?9",
       u.id, slug, name, line, bio, JSON.stringify(cards), b.certs === false ? 0 : 1, b.pub ? 1 : 0, now());
+    // skills a chef or teacher signed off in Learn (station practice); shown with the certificates
+    const skills = (Array.isArray(b.skills) ? b.skills : []).slice(0, LIMITS.skills).map((x) => ({ t: str(x?.t, 200), by: str(x?.by, 60), d: /^\d{4}-\d\d-\d\d$/.test(x?.d) ? x.d : "" })).filter((x) => x.t && x.by);
+    await run(env, "INSERT INTO chefskills(uid, skills) VALUES (?1, ?2) ON CONFLICT(uid) DO UPDATE SET skills = ?2", u.id, JSON.stringify(skills));
     return { ok: true, slug, url: "/chef/" + slug };
   }
-  if (p === "/me/page" && m === "DELETE") { await run(env, "DELETE FROM chefpages WHERE uid = ?1", u.id); return { ok: true }; }
+  if (p === "/me/page" && m === "DELETE") { await run(env, "DELETE FROM chefpages WHERE uid = ?1", u.id); await run(env, "DELETE FROM chefskills WHERE uid = ?1", u.id); return { ok: true }; }
   if (p === "/me" && m === "DELETE") {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
     for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
     for (const c of await all(env, "SELECT id FROM classes WHERE owner = ?1", u.id)) await run(env, "DELETE FROM cmembers WHERE cid = ?1", c.id);
     await run(env, "DELETE FROM classes WHERE owner = ?1", u.id);
-    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "cmembers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "chefskills", "cmembers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 
@@ -810,6 +814,7 @@ async function chefPage(slug, env) {
 .k{color:#c2410c;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0}h1{font-size:30px;margin:4px 0 2px}.ln{color:#4b525b;margin:0 0 12px;font-weight:600}.bio{white-space:pre-line;margin:0}
 h2{font-size:18px;margin:0 0 8px}details{border-top:1px solid #e5e7eb;padding:12px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:600;font-size:17px}summary small{color:#6a727c;font-weight:400}
 table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border-bottom:1px solid #eef0f2}td+td{text-align:right;white-space:nowrap;padding-left:12px}ol{padding-left:20px}
+.sk{margin:0;padding:8px 0;border-top:1px solid #eef0f2}.sk:first-of-type{border-top:0}.sk small{display:block;color:#6a727c;font-size:13px}.sk b{color:#1f7a3a}
 .ct a{display:block;padding:8px 0;color:#14171b;text-decoration:none;border-top:1px solid #eef0f2}.ct a:first-of-type{border-top:0}.ct b{color:#1f7a3a}
 .b{display:block;text-align:center;background:#c2410c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px}.f{text-align:center;color:#6a727c;font-size:13px}
 @media(prefers-color-scheme:dark){body{background:#111315;color:#eef0f2}.c{background:#1b1e21}.ln{color:#b8bec6}td,details,.ct a{border-color:#2a2e33}.ct a{color:#eef0f2}}</style></head><body><main>`;
@@ -817,6 +822,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border
   if (!pg) return res(head("Chef page · Toquebook", "This chef page is not public.") + `<div class="c"><h1>Not found</h1><p>This chef page is not public, or the link is wrong.</p></div>`, 404);
   await run(env, "UPDATE chefpages SET views = views + 1 WHERE uid = ?1", pg.uid);
   const cards = JSON.parse(pg.cards || "[]"), certs = pg.certs ? await all(env, "SELECT id, title, score, date FROM certs WHERE uid = ?1 ORDER BY date DESC LIMIT 20", pg.uid) : [];
+  const sk = pg.certs ? await one(env, "SELECT skills FROM chefskills WHERE uid = ?1", pg.uid) : null, skills = sk ? JSON.parse(sk.skills || "[]") : [];
   const q = (v) => (typeof v === "number" ? (v >= 1000 ? Math.round(v / 10) / 100 + " kg" : Math.round(v * 10) / 10 + " g") : esc(v));
   const cardHtml = cards.map((c) => `<details><summary>${esc(c.name)} <small>· ${esc(c.N)} portion${c.N > 1 ? "s" : ""}</small></summary><table>${c.ing.map((x) => `<tr><td>${esc(x[0])}</td><td>${typeof x[1] === "number" ? q(x[1]) : esc(x[1]) + (x[2] ? " " + esc(x[2]) : "")}</td></tr>`).join("")}</table>${c.steps.length ? `<ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}</details>`).join("");
   const desc = (pg.line ? pg.line + ". " : "") + (pg.bio || "Tech cards by " + pg.name + " on Toquebook.");
@@ -824,6 +830,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border
     `<div class="c"><p class="k">Chef</p><h1>${esc(pg.name)}</h1>${pg.line ? `<p class="ln">${esc(pg.line)}</p>` : ""}${pg.bio ? `<p class="bio">${esc(pg.bio)}</p>` : ""}</div>` +
     (cards.length ? `<div class="c"><h2>Tech cards · ${cards.length}</h2>${cardHtml}</div>` : "") +
     (certs.length ? `<div class="c ct"><h2>Certificates</h2>${certs.map((c) => `<a href="/c/${esc(c.id)}"><b>✓</b> ${esc(c.title)} · ${esc(c.score)} % · ${esc(c.date)}</a>`).join("")}</div>` : "") +
+    (skills.length ? `<div class="c ct"><h2>Skills signed by a chef · ${skills.length}</h2>${skills.map((x) => `<p class="sk"><b>✓</b> ${esc(x.t)}<small>Accepted by ${esc(x.by)}${x.d ? " · " + esc(x.d) : ""}</small></p>`).join("")}</div>` : "") +
     `<div class="c"><a class="b" href="https://toquebook.app/?ref=chef">Make your own chef page with Toquebook</a><p class="f">Free professional tech cards, scaling and kitchen tools.</p></div>`, 200);
 }
 

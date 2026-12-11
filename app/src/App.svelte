@@ -37,6 +37,7 @@
     Module: () => import("./screens/Module.svelte"),
     Lesson: () => import("./screens/Lesson.svelte"),
     Quiz: () => import("./screens/Quiz.svelte"),
+    Exam: () => import("./screens/Exam.svelte"),
     Review: () => import("./screens/Review.svelte"),
     Settings: () => import("./screens/Settings.svelte"),
     Guest: () => import("./screens/Guest.svelte"),
@@ -57,7 +58,7 @@
   load().then(() => { ready = true; setTimeout(autoOffline, 20e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
-  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "review", "game", "account", "onboard", "class", "chefpage"]);
+  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "exam", "review", "game", "account", "onboard", "class", "chefpage"]);
   // First start from a link (a shared tech card, a guest QR, a lesson): that page first, the welcome tour later on Today
   let tourHold = $state(router.route.view !== "today");
   $effect(() => { if (rt.view === "today") tourHold = false; });
@@ -87,6 +88,7 @@
   {:else if rt.view === "module"}{#key rt.arg}<Lazy load={L.Module} id={rt.arg} />{/key}
   {:else if rt.view === "lesson"}{#key rt.arg}<Lazy load={L.Lesson} id={rt.arg} />{/key}
   {:else if rt.view === "quiz"}{#key rt.arg}<Lazy load={L.Quiz} id={rt.arg} />{/key}
+  {:else if rt.view === "exam"}{#key rt.arg}<Lazy load={L.Exam} id={rt.arg} />{/key}
   {:else if rt.view === "season"}{#key rt.arg}<Lazy load={L.Season} id={rt.arg} />{/key}
   {:else if rt.view === "admin"}<Lazy load={L.Admin} />
   {:else if rt.view === "game"}{#key rt.arg}<Lazy load={L.Play} id={rt.arg} />{/key}

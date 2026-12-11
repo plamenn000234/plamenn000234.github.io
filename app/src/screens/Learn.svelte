@@ -10,7 +10,7 @@
   import Classes from "../ui/Classes.svelte";
   import { sendBack } from "../ui/Assign.svelte";
   import { LD } from "../core/learn";
-  import { LP, modDone, passed, dailyPick, streakNow, answerDaily, missDue, shuf, dayKey, taskTitle, taskDone, taskHref, dueTxt, certPdf } from "../core/learnProgress.svelte";
+  import { LP, modDone, passed, dailyPick, streakNow, answerDaily, missDue, shuf, dayKey, taskTitle, taskDone, taskHref, dueTxt, certPdf, examRes, EXAM_N, EXAM_MIN, skillList, passportPdf } from "../core/learnProgress.svelte";
   import { makePdf, fileBase } from "../core/files";
   import { toast } from "../core/ui.svelte";
   import { OB, progress } from "../core/onboard.svelte";
@@ -20,6 +20,11 @@
     v.name = v.name.trim(); LP.save();
     if (!v.name) { toast.show(tx("Add your name first")); return; }
     makePdf("Certificate_" + fileBase(v.name) + "_Course.pdf", () => certPdf("all"));
+  }
+  function passport() {
+    v.name = v.name.trim(); LP.save();
+    if (!v.name) { toast.show(tx("Add your name first")); return; }
+    makePdf("Skills_passport_" + fileBase(v.name) + ".pdf", () => passportPdf());
   }
   function rmTask(k: string) { delete v.tasks[k]; LP.save(); toast.show(tx("Removed")); }
 </script>
@@ -81,6 +86,9 @@
               </li>
             {/each}
           </ol>
+          {#if lv.t}{@const ex = examRes(lv.id)}
+            <a class="exm press" class:ok={!!ex?.pass} href="#exam-{lv.id}"><span class="ei"><Icon name={ex?.pass ? "check" : "timer"} size={18} /></span><span><b>{tx("Level exam")}</b><small>{ex?.pass ? "Passed · " + ex.best + "% · certificate" : EXAM_N + " questions · " + EXAM_MIN + " min · one try a day"}</small></span><Icon name="fwd" size={16} /></a>
+          {/if}
         </details>
       {/each}
     </section>
@@ -109,6 +117,12 @@
     {#if nMiss}
       <a class="sec card rv press" href="#review"><span class="ri"><Icon name="today" size={22} /></span><span><b>{tx("Repeat mistakes")}</b><small>{missDue().length} {tx("due now ·")} {nMiss} {tx("in total")}</small></span><Icon name="fwd" size={16} /></a>
     {/if}
+
+    <section class="sec card pad pp">
+      <div class="pph"><span class="ri"><Icon name="book" size={22} /></span><span><b>{tx("Skills passport")}</b><small>{tx("Skills signed:")} {skillList().length} · {tx("tests passed:")} {nPass} · {tx("levels:")} {LD.lv.filter((l) => examRes(l.id)?.pass).length}</small></span></div>
+      <p class="note">{tx("Every lesson has a station practice task. When a chef or teacher signs it off, the skill goes here. Take the PDF to a trial shift.")}</p>
+      <div class="cf"><label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button icon="pdf" onclick={passport}>{tx("Passport PDF")}</Button></div>
+    </section>
 
     {#if nPass === LD.mods.length}
       <section class="sec card pad cc"><b>{tx("Course complete")}</b><p class="note">{tx("All")} {LD.mods.length} {tx("tests passed. Download your course certificate.")}</p>
@@ -179,6 +193,7 @@
   .rv { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: var(--ink); }
   .ri { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
   .rv span:nth-child(2) { flex: 1; display: grid; } .rv b { font-weight: 600; } .rv small { font-size: 12.5px; color: var(--muted); }
+  .pp { display: grid; gap: 10px; } .pph { display: flex; align-items: center; gap: 14px; } .pph span:nth-child(2) { display: grid; } .pph b { font-weight: 600; } .pph small { font-size: 12.5px; color: var(--muted); }
   .cc { display: grid; gap: 8px; } .cc > b { font-size: 18px; }
   .cf { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .cf .tf { flex: 1 1 220px; }
   .mods { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px solid var(--line); display: grid; gap: 10px; }
@@ -194,4 +209,8 @@
   .t em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .pb { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin-top: 6px; } .pb i { display: block; height: 100%; background: var(--ok); }
   .mh :global(svg) { color: var(--muted); flex: none; }
+  .exm { display: flex; align-items: center; gap: 12px; margin: 10px 0 0 16px; padding: 12px 16px; border-radius: var(--r-m); background: var(--hero); color: var(--hero-ink); }
+  .exm > span:nth-child(2) { flex: 1; display: grid; gap: 2px; } .exm b { font-weight: 600; } .exm small { font-size: 12.5px; color: var(--hero-muted); }
+  .ei { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: #fff; flex: none; }
+  .exm.ok .ei { background: var(--ok); } .exm > :global(svg) { color: var(--hero-muted); flex: none; }
 </style>

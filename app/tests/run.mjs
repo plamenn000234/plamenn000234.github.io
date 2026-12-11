@@ -272,6 +272,27 @@ await test("learn: lesson with diagram, mark done, test, mistakes, card of the d
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("station practice, level exam and skills passport", async () => {
+  const p = await page(); await p.goto(BASE + "#l-standard-cuts"); await ready(p); await p.waitForSelector(".sp .cr li");
+  // the sign-off waits until every point is ticked; the tech cards to practise on are listed
+  assert(await p.locator(".sp button:has-text('Chef sign-off')").isDisabled(), "sign-off before ticks");
+  await p.waitForSelector(".sp .group a"); const nc = await p.locator(".sp .cr li").count();
+  for (let i = 0; i < nc; i++) await p.locator(".sp .cr li button").nth(i).click();
+  await p.click(".sp button:has-text('Chef sign-off')"); await p.fill(".sp input[placeholder^='Name and role']", "Chef Ana Ruiz"); await p.click(".sp button:has-text('Accept the work')");
+  await p.waitForSelector(".sp .sg:has-text('Accepted by Chef Ana Ruiz')");
+  const pr = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).prac["standard-cuts"]); assert(pr.by === "Chef Ana Ruiz" && pr.c.length === nc, "prac " + JSON.stringify(pr));
+  // level exam: 40 questions from the level, a timer, one attempt a day
+  await p.goto(BASE + "#exam-l3"); await p.click("button:has-text('Start the exam')"); await p.waitForSelector(".tm b");
+  const n = await p.locator(".qz li").count(); assert(n === 40, "exam has 40 questions, got " + n);
+  for (let i = 0; i < n; i++) await p.locator(".qz li").nth(i).locator(".opts button").first().click();
+  await p.click("button:has-text('Finish the exam')"); await p.waitForSelector(".res b");
+  const ex = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).exam.l3); assert(typeof ex.last === "number" && ex.day, "exam " + JSON.stringify(ex));
+  await p.reload(); await p.waitForSelector("text=Next attempt tomorrow"); assert(!(await p.locator("button:has-text('Start the exam')").count()), "second try the same day");
+  await p.goto(BASE + "#learn"); await p.waitForSelector(".exm"); await p.waitForSelector(".pp:has-text('Skills signed: 1')");
+  await p.fill(".pp input", "Lena Cook"); const f = await download(p, () => p.click(".pp button:has-text('Passport PDF')")); assert(/^Skills_passport_Lena_Cook\.pdf$/.test(f), f);
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("offline: service worker caches 3.0 and it opens without internet", async () => {
   const p = await page(); await p.goto(BASE); await ready(p);
   await p.evaluate(async () => { await navigator.serviceWorker.ready; });
@@ -892,14 +913,15 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
 });
 await test("chef page: off until public, own cards and the link; the link is unique", async () => {
   const mine = [{ id: "P" + RUN, name: "Brown butter jus " + RUN, N: 8, algs: [7], ing: [["Veal jus", 800], ["Butter", 60]], steps: ["Brown the butter", "Whisk into the jus"], updatedAt: 1 }];
-  const p = await page(); await p.addInitScript((m) => localStorage.setItem("bb-mine", m), JSON.stringify(mine));
+  const lp = { done: {}, quiz: {}, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {}, prac: { "standard-cuts": { c: [0, 1, 2, 3, 4], by: "Chef Ivan", at: 1765000000000 } } };
+  const p = await page(); await p.addInitScript(([m, l]) => { localStorage.setItem("bb-mine", m); localStorage.setItem("bb-learn", l); }, [JSON.stringify(mine), JSON.stringify(lp)]);
   await p.goto(BASE + "#account"); await ready(p); await signIn(p, "page" + RUN, "Ana Costa"); await p.reload();
   await p.click("a:has-text('Your chef page')"); await p.waitForSelector("h1:has-text('Your chef page')"); await p.waitForSelector("input[aria-label='Link']");
   const slug = "ana-costa-" + RUN; await p.fill("input[aria-label='Link']", slug);
   await p.fill("input[placeholder^='e.g. Sous-chef']", "Sous-chef · banquets");
   await p.click(`.ml label:has-text('Brown butter jus ${RUN}')`); await p.click("button:has-text('Make it public')");
   await p.waitForSelector(".live .url"); const html = await (await fetch(API + "/chef/" + slug)).text();
-  assert(/Ana Costa/.test(html) && html.includes("Brown butter jus " + RUN) && /Sous-chef · banquets/.test(html) && /Make your own chef page/.test(html), "public page content");
+  assert(/Ana Costa/.test(html) && html.includes("Brown butter jus " + RUN) && /Sous-chef · banquets/.test(html) && /Make your own chef page/.test(html) && /Accepted by Chef Ivan/.test(html), "public page content");
   const q = await page(); await q.goto(BASE + "#account"); await ready(q); await signIn(q, "page2" + RUN, "Ana Other"); await q.reload();
   await q.goto(BASE + "#chefpage"); await q.waitForSelector("input[aria-label='Link']"); await q.fill("input[aria-label='Link']", slug); await q.click("button:has-text('Make it public')");
   await q.waitForSelector("text=This link is taken");
