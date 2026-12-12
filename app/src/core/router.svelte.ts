@@ -55,6 +55,8 @@ export function parse(h: string): Route {
   if ((a = m("#m-")) != null) return { tab: "learn", view: "module", arg: a, q };
   if ((a = m("#l-")) != null) return { tab: "learn", view: "lesson", arg: a, q };
   if ((a = m("#quiz-")) != null) return { tab: "learn", view: "quiz", arg: a, q };
+  if (h === "#syllabus") return { tab: "learn", view: "syllabus", arg: "", q };
+  if ((a = m("#exam-")) != null) return { tab: "learn", view: "exam", arg: a, q };
   return { tab: "today", view: "today", arg: "", q };
 }
 

@@ -613,13 +613,13 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 <a class="skip" href="#main">{SKIP[lang]}</a><header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a><nav class="m">{"".join(f'<a href="{u}"{" aria-current=page" if path.startswith(u) and u != "/" else ""}><span class="lg">{n}</span><span class="sh">{sh}</span></a>' for u, n, sh in zip(("/es/recetas/" if lang == "es" else "/recipes/#de" if lang == "de" else "/recipes/", X.sp("tools", lang), px + "/services/", G.APP_PATH[lang]), (G.NAV[lang]["lib"], G.NAV[lang]["tools"], G.NAV[lang]["kit"], G.NAV[lang]["app"]), G.NAV[lang]["s"]))}<button class="hs" type="button" aria-label="{HS[lang][0]}" data-src="{"/q-es.json" if lang == "es" else "/q.json"}" data-ph="{HS[lang][1]}" data-none="{HS[lang][2]}" data-cancel="{HS[lang][3]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>{f'<span class="lng">{switch}</span>' if switch else ''}</nav></div></header>
 <main class="w" id="main">"""
     head = head.replace("</head>", f'<script src="/h.js?v={V.get("h", "")}" defer></script></head>', 1)
-    fu = {k: X.sp(k, lang) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams", "about")}
+    fu = {k: X.sp(k, lang) for k in ("tools", "ref", "gloss", "hol", "arts", "learn", "schools", "teams", "about")}
     fn_ = {k: X.sn(k, lang) for k in fu}
     FH = FOOT_H[lang]
     col = lambda h, links: f'<div><h2 class="ft">{h}</h2>' + "".join(f'<a href="{u}"{x}>{n}</a>' for u, n, x in links) + "</div>"
     foot = f"""</main><footer><div class="w"><div class="fg"><div class="fb"><a class="logo" href="{px}/"><i></i>Toquebook</a><p>{FH[3]}</p><p class="soc">{SOCIAL_HTML}</p></div>
 {col(FH[0], [("/es/recetas/" if lang == "es" else "/recipes/", t["cards"], ""), ("/search/", dict(en="Search with filters", es="Búsqueda con filtros (EN)", de="Suche mit Filtern (EN)")[lang], ""), ("/plan/", dict(en="Event planners", es="Planificadores de eventos (EN)", de="Event-Planer (EN)")[lang], ""), (fu["tools"], fn_["tools"], ""), (fu["ref"], fn_["ref"], ""), (fu["gloss"], fn_["gloss"], ""), (fu["hol"], fn_["hol"], "")] + ([("/new/", "New this month", ""), ("/standard/", "Tech card standard", "")] if lang == "en" else []))}
-{col(FH[1], [(fu["arts"], fn_["arts"], ""), (fu["schools"], fn_["schools"], ""), (fu["teams"], fn_["teams"], ""), (STICKERS, dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang], ' rel="noopener"')])}
+{col(FH[1], [(fu["arts"], fn_["arts"], ""), (fu["learn"], fn_["learn"], ""), (fu["schools"], fn_["schools"], ""), (fu["teams"], fn_["teams"], ""), (STICKERS, dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang], ' rel="noopener"')])}
 {col("Toquebook", [(px + "/services/", G.KIT_NAME[lang], ""), (G.APP_PATH[lang], G.NAV[lang]["app"], ""), (fu["about"], fn_["about"], ""), (CONTACT, "chef@toquebook.app", ""), ("/privacy", t["priv"], ""), ("/terms", t["terms"], "")])}</div>
 <p class="fl">{switch}</p><p>{t["foot"]}</p></div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
@@ -1146,7 +1146,8 @@ def main():
     if bad: sys.exit(f"es: component count differs from the English card: {bad[:5]}")
 
     # home and chef services, in English, Spanish and German
-    learn = json.load(open(os.path.join(ROOT, "learn.json"), encoding="utf-8"))
+    import learn_io
+    learn = learn_io.load()
     n_mod = len(learn["mods"])
     SHOT_H = 520 if not (shots and Image) else round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480)
     shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-5].replace("_", " "))}" loading="lazy" width="240" height="{SHOT_H}">' for f in shots)

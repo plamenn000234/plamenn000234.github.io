@@ -22,7 +22,7 @@ mistake reports, anonymous usage counts and the owner's weekly email.
 - Tech cards: `r/<collection>.json` (all cards of one collection, keyed by card id) + `index.json` (the list the app loads first). Spanish copies: `r/es/`.
 - Rules every card follows: `tools/recipes/STANDARD.md`. New cards: `tools/add_recipes.py` with a text file in `tools/recipes/`.
 - `tools/check_cards.py` must pass (CI runs it). Nutrition and allergens come from `tools/nutrition.py` rows, first match wins.
-- Lessons and tests: `learn.json`. Holiday packs: `app/src/core/seasons*.ts` (+ `tools/site-data/` for the site).
+- Lessons and tests: `learn.json` (course index: titles, tables, questions, glossary) + `lessons/<module>.json` (lesson text, loaded when a lesson opens). Edit both through `tools/learn_io.py` (load/save), then run `python3 tools/learn_path.py`. Holiday packs: `app/src/core/seasons*.ts` (+ `tools/site-data/` for the site).
 
 ## How a change goes live
 

@@ -9,6 +9,9 @@
   import { read, KEYS } from "../core/store.svelte";
   import type { Mine } from "../core/catalog";
   import { toast, copyText, shareText } from "../core/ui.svelte";
+  import { skillList } from "../core/learnProgress.svelte";
+  import { loadLearn } from "../core/learn";
+  loadLearn().catch(() => {});
 
   const MAX = 12;
   const mine = read<Mine[]>(KEYS.mine, []);
@@ -28,8 +31,10 @@
   async function save(pub = f.pub) {
     const slug = toSlug(f.slug); if (slug.length < 3) { toast.show(tx("The link needs at least 3 letters or numbers")); return; }
     const cards = mine.filter((m) => pick.has(m.id)).map((m) => ({ name: m.name, N: m.N, ing: m.ing, steps: m.steps }));
+    // signed skills from Learn station practice go with the certificates (same switch)
+    const skills = f.certs ? skillList().map((x) => ({ t: x.l.pr?.t || x.l.t, by: x.by, d: new Date(x.at).toISOString().slice(0, 10) })) : [];
     try {
-      await api("PUT", "/me/page", { ...f, slug, pub, cards }); f.slug = slug; f.pub = pub; saved = true;
+      await api("PUT", "/me/page", { ...f, slug, pub, cards, skills }); f.slug = slug; f.pub = pub; saved = true;
       toast.show(pub ? "Your chef page is public" : "Saved. The page is not public");
     } catch (e: any) { toast.show(e?.code === "slug_taken" ? tx("This link is taken. Try another one") : e?.code === "slug" ? tx("Use letters, numbers and dashes in the link") : tx("Could not save. Try again")); }
   }
@@ -54,7 +59,7 @@
       <label class="tf"><span>{tx("One line")}</span><input bind:value={f.line} maxlength="80" placeholder={tx("e.g. Sous-chef · banquets and pastry · Lisbon")} /></label>
       <label class="tf"><span>{tx("About you")}</span><textarea bind:value={f.bio} maxlength="600" rows="4" placeholder={tx("Where you cook, what you are good at, what you are looking for.")}></textarea></label>
       <label class="tf"><span>{tx("Link")}</span><span class="slug"><small>/chef/</small><input bind:value={f.slug} maxlength="30" aria-label={tx("Link")} onblur={() => (f.slug = toSlug(f.slug))} /></span></label>
-      <label class="sw"><input type="checkbox" bind:checked={f.certs} /><span><b>{tx("Show my certificates")}</b><small>{tx("Certificates from Learn, each with its check link.")}</small></span></label>
+      <label class="sw"><input type="checkbox" bind:checked={f.certs} /><span><b>{tx("Show my certificates and skills")}</b><small>{tx("Certificates from Learn, each with its check link, and skills a chef signed off.")}</small></span></label>
     </section>
     <section class="card pad st">
       <h2>{tx("Tech cards to show")} · {pick.size}/{MAX}</h2>

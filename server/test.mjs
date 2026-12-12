@@ -206,6 +206,37 @@ await test("uptime watch: mail after two failed rounds, once, and again when bac
   status = 200; eq((await watch(W, 1e12 + 36e5)).mailed, true, "back up: mail"); eq(sent.length, 2, "two mails");
   ok(/DOWN/.test(sent[0].raw) && /back up/.test(sent[1].raw), "subjects");
 });
+await test("classes: lessons, practice and exams; a second teacher; students join without Google", async () => {
+  const c = (await api("POST", "/classes", { name: "Group 2B" }, chef.token)).j.class;
+  const assign = [{ m: "m4", due: "2030-01-31" }, { m: "l:roux" }, { m: "p:standard-cuts", due: "bad" }, { m: "x:abc", t: "Sauces check", mods: ["m6", "m4"], n: 500, min: 1 }];
+  eq((await api("PATCH", "/classes/" + c.id, { assign }, chef.token)).j.ok, true, "assign");
+  const g = (await api("GET", "/classes/" + c.id, null, chef.token)).j;
+  eq(g.class.assign, [{ m: "m4", due: "2030-01-31" }, { m: "l:roux", due: "" }, { m: "p:standard-cuts", due: "" }, { m: "x:abc", due: "", t: "Sauces check", mods: ["m6", "m4"], n: 60, min: 5 }], "clean assign");
+  eq(g.teachers.map((x) => [x.name, x.owner]), [["Plamen", true]], "one teacher"); eq(g.class.tcode, "", "no teacher code yet");
+  // second teacher joins with the teacher code, sees the class and the students, can't delete it
+  await api("PATCH", "/classes/" + c.id, { teacherCode: true }, chef.token);
+  const tc = (await api("GET", "/classes/" + c.id, null, chef.token)).j.class.tcode; ok(/^T[A-Z0-9]{5}$/.test(tc), "teacher code " + tc);
+  eq((await api("PATCH", "/classes/" + c.id, { teacherCode: true }, cook.token)).s, 403, "outsider");
+  eq((await api("POST", "/classes/join", { code: tc }, cook.token)).j.class.role, "teacher", "joined as teacher");
+  eq((await api("GET", "/classes", null, cook.token)).j.list.map((x) => x.role), ["teacher"], "list role");
+  eq((await api("PATCH", "/classes/" + c.id, { teacherCode: true }, cook.token)).s, 403, "only the owner makes teacher codes");
+  eq((await api("DELETE", "/classes/" + c.id, null, cook.token)).s, 403, "co-teacher can't delete");
+  // a student joins with the class code and a name only
+  eq((await api("POST", "/classes/join-guest", { code: "nope", name: "Lena" })).j.error, "bad_code", "bad code");
+  eq((await api("POST", "/classes/join-guest", { code: c.code, name: " " })).j.error, "name", "name needed");
+  const st = (await api("POST", "/classes/join-guest", { code: c.code.toLowerCase(), name: "Lena Student" })).j; ok(st.token && st.user.email === "" && st.class.role === "student", "guest");
+  eq((await api("GET", "/me", null, st.token)).j.admin, false, "a student account is never admin");
+  eq((await api("PUT", "/classes/" + c.id + "/progress", { prog: { done: 3 } }, st.token)).j.ok, true, "progress");
+  const v = (await api("GET", "/classes/" + c.id, null, cook.token)).j; eq(v.students.map((x) => [x.name, x.guest, x.prog.done]), [["Lena Student", true, 3]], "co-teacher sees students");
+  eq(v.teachers.length, 2, "two teachers"); eq(v.class.tcode, "", "co-teacher doesn't see the teacher code");
+  eq((await api("GET", "/classes/" + c.id, null, st.token)).j.class.role, "student", "student view");
+  eq((await api("DELETE", "/classes/" + c.id + "/teachers/" + cook.user.id, null, st.token)).s, 403, "student can't remove a teacher");
+  eq((await api("DELETE", "/classes/" + c.id + "/teachers/" + cook.user.id, null, cook.token)).j.ok, true, "co-teacher leaves");
+  eq((await api("GET", "/classes/" + c.id, null, cook.token)).s, 403, "gone");
+  eq((await api("DELETE", "/me", null, st.token)).j.ok, true, "student deletes the account");
+  eq((await api("GET", "/classes/" + c.id, null, chef.token)).j.students.length, 0, "no students");
+  eq((await api("DELETE", "/classes/" + c.id, null, chef.token)).j.ok, true, "owner deletes");
+});
 await test("delete account removes data and owned kitchens; sign out", async () => {
   eq((await api("DELETE", "/me", null, chef.token)).j.ok, true, "delete");
   eq((await api("GET", "/me", null, chef.token)).s, 401, "session gone");
