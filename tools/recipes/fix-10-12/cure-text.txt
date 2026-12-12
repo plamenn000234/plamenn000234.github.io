@@ -1,0 +1,13 @@
+# 10.12.2026: old dose wording that contradicts the new nitrite step (safety_10_12.py, analysis item 5)
+@@ dc5cd9d9 | Salame Milano
+- mix with salt No. 2 (nitrite + nitrate, 2.5 %), dextrose => mix with the salt and curing salt No. 1 (2.5 % salt in total), dextrose
+@@ fcc80987 | House Pancetta
+- 2.8 % salt + 0.25 % curing salt + 1.2 % sugar => 2.8 % salt + 0.13 % curing salt No. 1 + 1.2 % sugar
+@@ 9722c0ae | House-Cured Beef
+- 2.5 % salt + 0.25 % curing salt + 1 % sugar => 2.5 % salt + 0.16 % curing salt No. 1 + 1 % sugar
+@@ 97922851 | Biltong
+- weigh the curing salt exactly: 5 g per kg meat => weigh the curing salt No. 1 exactly: 1.6 g per kg meat
+@@ fd08a6b4 | Pancetta Arrotolata
+- 2.8 % salt total including No. 2 => 2.8 % salt in total including the curing salt No. 1
+@@ 7d3cdf97 | Venison Pastrami
+- (2.5 % nitrite cure, weighed) => (curing salt No. 1 weighed, see the nitrite step)

@@ -7,18 +7,27 @@
 // Send email binding DIGEST + DIGEST_TO (text); optional CF_API_TOKEN (secret) + CF_ACCOUNT_ID for site visits.
 //
 // Accounts are optional: the app works without them. Signing in with Google gives a cloud copy,
-// shared kitchens with roles, a live prep board, verifiable certificates and community recipes.
+// shared kitchens with roles, a live prep board and verifiable certificates.
 // Anonymous usage counts and error reports need no account and store no device or person id.
 
-const ORIGINS = ["https://app.toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
+const ORIGINS = ["https://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, classes: 20, students: 80 };
+const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, skills: 160, classes: 20, students: 80, teachers: 5, guests: 30 };
 const SESSION_DAYS = 180;
 
 /* ---------- small helpers ---------- */
 const now = () => Date.now();
 const day = (t = now()) => new Date(t).toISOString().slice(0, 10);
 const rid = (n = 12) => { const a = crypto.getRandomValues(new Uint8Array(n)); return [...a].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join(""); };
+/* what a teacher can give a class: a module "m4", a lesson "l:<id>", a station practice "p:<id>",
+   or a class exam "x:<id>" with its modules, number of questions and minutes */
+function cleanAssign(a) {
+  const m = str(a?.m, 60), due = /^\d{4}-\d\d-\d\d$/.test(a?.due || "") ? a.due : "", o = { m, due };
+  if (m.startsWith("x:")) Object.assign(o, { t: str(a?.t, 60) || "Class exam", mods: (Array.isArray(a?.mods) ? a.mods : []).slice(0, 30).map((x) => str(x, 20)).filter(Boolean),
+    n: Math.max(5, Math.min(60, Math.round(Number(a?.n) || 20))), min: Math.max(5, Math.min(120, Math.round(Number(a?.min) || 20))) });
+  return o;
+}
+async function dropClass(env, cid) { for (const t of ["cmembers", "cteachers", "ctcodes"]) await run(env, `DELETE FROM ${t} WHERE cid = ?1`, cid); await run(env, "DELETE FROM classes WHERE id = ?1", cid); }
 const code = () => { const a = crypto.getRandomValues(new Uint8Array(6)); return [...a].map((b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join(""); };
 const str = (v, max = LIMITS.text) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 async function sha(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
@@ -36,6 +45,66 @@ function cors(req) {
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400", Vary: "Origin",
   };
+}
+
+/* ---------- Sentry (errors, EU) and PostHog (events, EU): sent from here, so phones never talk to them for this ----------
+   No ids, no IP, no headers, no query strings. Both keys are public by design; env.SENTRY_OFF / env.POSTHOG_OFF = "1" turn them off.
+   Off in local tests (DEV_AUTH). */
+const SENTRY = { host: "https://o4512571812937728.ingest.de.sentry.io", worker: ["4512571847868496", "a395a02fe8116b98ee2836bec02ba486"], app: ["4512571847540816", "e6277bfff4620a8a435db1bdc4b6e3a9"] };
+const POSTHOG = { host: "https://eu.i.posthog.com", key: "phc_kMQyD9siPVTtFWvyBbdLMRCyeozxnzYDjDsFP94j8KMX" };
+const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
+function later(ctx, p) { const q = p.catch(() => {}); if (ctx?.waitUntil) ctx.waitUntil(q); return q; }
+function sentrySend(env, ctx, which, event) {
+  if (env.DEV_AUTH === "1" || env.SENTRY_OFF === "1") return;
+  const [pid, key] = SENTRY[which], id = hex(16), t = Date.now() / 1000;
+  const ev = { event_id: id, timestamp: t, platform: "javascript", environment: "production", ...event };
+  const body = JSON.stringify({ event_id: id, sent_at: new Date().toISOString() }) + "\n" + JSON.stringify({ type: "event" }) + "\n" + JSON.stringify(ev) + "\n";
+  return later(ctx, (env.FETCH || fetch)(`${SENTRY.host}/api/${pid}/envelope/?sentry_key=${key}&sentry_version=7&sentry_client=toquebook-worker%2F1`, { method: "POST", headers: { "Content-Type": "application/x-sentry-envelope" }, body }));
+}
+/** an error of this Worker (500s, cron jobs) */
+export function reportWorkerError(env, ctx, e, tags = {}) {
+  const stack = String(e?.stack || "").split("\n").slice(1, 30).map((l) => l.match(/at (?:(.+?) \()?(.+?):(\d+):(\d+)\)?$/)).filter(Boolean)
+    .map((m) => ({ function: m[1] || "?", filename: m[2].replace(/^.*\//, ""), lineno: +m[3], colno: +m[4], in_app: !/node:|internal/.test(m[2]) })).reverse();
+  return sentrySend(env, ctx, "worker", { level: "error", server_name: "api.toquebook.app", tags, exception: { values: [{ type: e?.name || "Error", value: String(e?.message || e).slice(0, 500), ...(stack.length ? { stacktrace: { frames: stack } } : {}) }] } });
+}
+/** an error report from the app (POST /err), already cleaned: text, file:line:col, version+build, screen */
+function forwardAppError(env, ctx, v, msg, src, route) {
+  const m = msg.match(/^((?:[A-Z][A-Za-z]*)?(?:Error|Exception)):\s*(.*)$/), f = src.match(/^(.*?):(\d+)(?::(\d+))?$/);
+  const [release, build] = v.split("+");
+  return sentrySend(env, ctx, "app", { level: "error", release: "toquebook-app@" + release, dist: build || undefined, tags: { screen: route || "-", build: build || "-" },
+    exception: { values: [{ type: m ? m[1] : "Error", value: m ? m[2] : msg, ...(f ? { stacktrace: { frames: [{ filename: "app:///" + f[1].replace(/^\/+/, ""), lineno: +f[2], colno: +(f[3] || 0), in_app: true }] } } : {}) }] } });
+}
+/** anonymous usage counts from the app (POST /ev) as PostHog events: no person, a random id per batch */
+function forwardEvents(env, ctx, v, evs) {
+  if (env.DEV_AUTH === "1" || env.POSTHOG_OFF === "1" || !evs.length) return;
+  const id = "anon-" + hex(8), ts = new Date().toISOString(), app = v === "site" ? "site" : "app";
+  const batch = evs.map((event) => ({ event, timestamp: ts, properties: { distinct_id: id, $process_person_profile: false, $geoip_disable: true, source: app, app_version: v, via: "worker" } }));
+  return later(ctx, (env.FETCH || fetch)(POSTHOG.host + "/batch/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ api_key: POSTHOG.key, batch }) }));
+}
+
+/** Sentry tunnel for the app (POST /st): the phone sends its envelope here, we pass it on only for project toquebook-app,
+    so the phone never talks to Sentry and Sentry never sees the phone's IP address. */
+async function sentryTunnel(req, env, h) {
+  const text = await req.text();
+  if (text.length > 300e3) return new Response(null, { status: 413, headers: h });
+  let head; try { head = JSON.parse(text.slice(0, text.indexOf("\n"))); } catch { return new Response(null, { status: 400, headers: h }); }
+  const dsn = String(head.dsn || ""), [pid, key] = SENTRY.app;
+  if (!dsn.includes(key + "@") || !dsn.endsWith("/" + pid)) return new Response(null, { status: 403, headers: h });
+  if (env.DEV_AUTH === "1" || env.SENTRY_OFF === "1") return new Response(null, { status: 200, headers: h });
+  const r = await (env.FETCH || fetch)(`${SENTRY.host}/api/${pid}/envelope/`, { method: "POST", headers: { "Content-Type": "application/x-sentry-envelope" }, body: text });
+  return new Response(null, { status: r.status, headers: h });
+}
+/** PostHog proxy for the app (/ph/...): only event intake and remote config; no IP or headers of the phone are passed on. */
+const PH_PATH = /^\/ph\/((?:i\/v0\/e|e|batch|capture|flags|decide)\/?|array\/phc_[A-Za-z0-9]+\/config(?:\.js)?)$/;
+async function posthogProxy(req, env, url, h) {
+  const m = url.pathname.match(PH_PATH);
+  if (!m || !["GET", "POST"].includes(req.method)) return new Response(null, { status: 404, headers: h });
+  if (env.DEV_AUTH === "1" || env.POSTHOG_OFF === "1") return new Response("{}", { status: 200, headers: { "Content-Type": "application/json", ...h } });
+  const host = m[1].startsWith("array/") ? "https://eu-assets.i.posthog.com" : POSTHOG.host;
+  const body = req.method === "POST" ? await req.arrayBuffer() : undefined;
+  if (body && body.byteLength > 1e6) return new Response(null, { status: 413, headers: h });
+  const r = await (env.FETCH || fetch)(host + "/" + m[1] + url.search, { method: req.method, headers: { "Content-Type": req.headers.get("Content-Type") || "text/plain" }, body });
+  return new Response(await r.arrayBuffer(), { status: r.status, headers: { "Content-Type": r.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store", ...h } });
 }
 
 /* ---------- Google sign-in: verify the ID token (RS256) ---------- */
@@ -78,6 +147,10 @@ CREATE TABLE IF NOT EXISTS chefpages (uid TEXT PRIMARY KEY, slug TEXT UNIQUE NOT
 CREATE TABLE IF NOT EXISTS classes (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner TEXT NOT NULL, code TEXT UNIQUE NOT NULL, assign TEXT NOT NULL DEFAULT '[]', created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS cmembers (cid TEXT NOT NULL, uid TEXT NOT NULL, prog TEXT NOT NULL DEFAULT '{}', at INTEGER NOT NULL DEFAULT 0, joined INTEGER NOT NULL, PRIMARY KEY (cid, uid));
 CREATE INDEX IF NOT EXISTS cmembers_uid ON cmembers(uid);
+CREATE TABLE IF NOT EXISTS cteachers (cid TEXT NOT NULL, uid TEXT NOT NULL, joined INTEGER NOT NULL, PRIMARY KEY (cid, uid));
+CREATE INDEX IF NOT EXISTS cteachers_uid ON cteachers(uid);
+CREATE TABLE IF NOT EXISTS ctcodes (cid TEXT PRIMARY KEY, code TEXT UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS chefskills (uid TEXT PRIMARY KEY, skills TEXT NOT NULL DEFAULT '[]');
 CREATE TABLE IF NOT EXISTS certs (id TEXT PRIMARY KEY, uid TEXT NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, score INTEGER NOT NULL, date TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS community (id TEXT PRIMARY KEY, uid TEXT NOT NULL, author TEXT NOT NULL, name TEXT NOT NULL, hay TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'public', reports INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS community_at ON community(status, at);
@@ -100,6 +173,15 @@ const all = async (env, sql, ...a) => (await env.DB.prepare(sql).bind(...a).all(
 const run = (env, sql, ...a) => env.DB.prepare(sql).bind(...a).run();
 async function bump(env, key, max) { const r = await one(env, "INSERT INTO usage(device, day, n) VALUES (?1, ?2, 1) ON CONFLICT(device, day) DO UPDATE SET n = n + 1 RETURNING n", key, day()); if (r.n > max) fail(429, "limit"); return r.n; }
 
+/* Anonymous counts and error reports: at most 60 requests a minute from one address, counted in this Worker's memory
+   (no database write for the count). A real phone sends a handful a day; more is a script. */
+const HITS = new Map();
+function tooMany(req, max = 60) {
+  const ip = req.headers.get("CF-Connecting-IP"); if (!ip) return false; // Cloudflare always sets it; local tests do not
+  const k = ip + ":" + Math.floor(Date.now() / 60000), n = (HITS.get(k) || 0) + 1;
+  if (HITS.size > 5000) HITS.clear();
+  HITS.set(k, n); return n > max;
+}
 const ipKey = async (req, k) => k + ":" + (await sha(req.headers.get("CF-Connecting-IP") || "local")).slice(0, 16);
 const b64e = (a) => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
@@ -157,6 +239,15 @@ async function siteVisits(env, from, to) {
     return g.map((x) => ({ host: x.dimensions.requestHost, visits: x.sum.visits, views: x.count }));
   } catch { return null; }
 }
+// toquebook.app counts its own goals in the same table with v = "site": site:view:<page>, site:app:<from>, site:play, site:scale,
+// site:pdf, site:share, site:offline, site:filter, site:plan, site:enq, site:kitlink:<from>, site:messenger
+export function siteGoals(ev) {
+  const s = (p) => sumOf(ev, (r) => r.ev === p || r.ev.startsWith(p + ":"));
+  if (!s("site")) return "no visits with JavaScript recorded";
+  return `Views ${s("site:view")} (home ${s("site:view:home")}, cards ${s("site:view:card")}, kitchens ${s("site:view:kitchens")}, planners ${s("site:view:plan")}) > ` +
+    `to the app ${s("site:app")}, Play ${s("site:play")}, app page ${s("site:apppage")}; scaled a card ${s("site:scale")}, PDF ${s("site:pdf")}, saved offline ${s("site:offline")}, ` +
+    `search filters ${s("site:filter")}, planner guests changed ${s("site:plan")}; to For kitchens ${s("site:kitlink")}, enquiries sent ${s("site:enq")}`;
+}
 export async function digestText(env, t = now()) {
   const to = day(t), from = day(t - 7 * 864e5), prev = day(t - 14 * 864e5);
   const ev = await all(env, "SELECT ev, SUM(n) AS n FROM stats WHERE day >= ?1 AND day < ?2 GROUP BY ev ORDER BY n DESC", from, to);
@@ -189,6 +280,8 @@ export async function digestText(env, t = now()) {
     `Mistake reports waiting: ${fixes}${fixes ? " (Admin screen in the app)" : ""}`, "",
     "ERRORS",
     ...(errs.length ? errs.map((e) => `${e.n}x ${e.msg} (v${e.v})`) : ["none"]), "",
+    "SITE GOALS (toquebook.app, browsers with JavaScript, no cookies)",
+    siteGoals(ev),
     "SITE",
     ...(site ? (site.length ? site.map((x) => `${x.host}: ${x.visits} visits, ${x.views} page views`) : ["no visits recorded"]) : ["Web Analytics: https://dash.cloudflare.com/?to=/:account/web-analytics"]),
     "", "Installs and ratings: https://play.google.com/console/u/1/developers", "",
@@ -240,6 +333,7 @@ export async function dailyText(env, t = now()) {
     `Opens: ${n("open")}, weekly-active pings: ${n("wau")}, real work: ${n("wau:work")}`,
     `New cooks: installed ${n("f:install")} > opened a tech card ${n("f:first_card")} > added to an order ${n("f:first_order")} > real work ${n("f:first_work")}`,
     `Files saved: ${sumOf(ev, (r) => r.ev.startsWith("file:"))}, cook mode finished: ${n("cook:done")}`,
+    `Site: ${siteGoals(ev)}`,
     `New accounts: ${await cnt("SELECT COUNT(*) AS n FROM users WHERE created >= ?1 AND created < ?2", ms, me)}, new mistake reports: ${await cnt("SELECT COUNT(*) AS n FROM fixes WHERE at >= ?1 AND at < ?2", ms, me)}`, "",
     "ERRORS", ...(errs.length ? errs.map((e) => `${e.n}x ${e.msg} (v${e.v})`) : ["none"]), "",
     "Installs, crashes and reviews: https://play.google.com/console/u/1/developers",
@@ -317,7 +411,7 @@ async function auth(req, env, need = true) {
   const u = await one(env, "SELECT id, email, name FROM users WHERE id = ?1", s.uid); if (!u && need) fail(401, "sign_in");
   return u;
 }
-const isAdmin = (u, env) => !!u && String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).includes(u.email.toLowerCase());
+const isAdmin = (u, env) => !!u && !!u.email && String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).includes(u.email.toLowerCase());
 async function member(env, kid, uid, roles = ["owner", "chef", "cook"]) {
   const m = await one(env, "SELECT role FROM members WHERE kid = ?1 AND uid = ?2", kid, uid);
   if (!m) fail(404, "no_kitchen"); if (!roles.includes(m.role)) fail(403, "role"); return m.role;
@@ -325,7 +419,7 @@ async function member(env, kid, uid, roles = ["owner", "chef", "cook"]) {
 const touch = (env, kid) => run(env, "UPDATE kitchens SET rev = rev + 1 WHERE id = ?1", kid);
 
 /* ---------- routes ---------- */
-async function route(req, env, url) {
+async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/", m = req.method, seg = p.split("/").filter(Boolean);
   const body = async () => { if (m === "GET" || m === "DELETE") return {}; try { return (await req.json()) || {}; } catch { fail(400, "bad_json"); } };
 
@@ -334,17 +428,43 @@ async function route(req, env, url) {
   /* anonymous usage counts: event names only, no ids */
   if (p === "/ev" && m === "POST") {
     const b = await body(), v = str(b.v, 20) || "?", evs = Array.isArray(b.ev) ? b.ev.slice(0, 40) : [];
-    for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) await run(env, "INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1", day(), ev, v); }
+    const good = [];
+    if (tooMany(req)) return { ok: true }; // a flood from one address is dropped quietly: it must not use up the database's daily writes
+    for (const e of evs) { const ev = str(e, 40); if (/^[a-z0-9:_-]+$/i.test(ev)) good.push(ev); }
+    // one round trip for the whole batch instead of one write after another
+    if (good.length) await env.DB.batch(good.map((ev) => env.DB.prepare("INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1").bind(day(), ev, v)));
+    if (v !== "site" && !b.ph) forwardEvents(env, ctx, v, good); // the site, and apps with PostHog on board (ph: 1), send to PostHog themselves
+    return { ok: true };
+  }
+  /* chef services enquiry from toquebook.app/services/: one email to the owner, reply goes to the sender; 40 a day in all */
+  if (p === "/enquiry" && m === "POST") {
+    const b = await body();
+    if (str(b.web, 100)) return { ok: true }; // the hidden field only bots fill in
+    const mail = str(b.email, 120), name = str(b.name, 80), kind = str(b.kind, 80), msg = str(b.msg, 3000);
+    if (!/^[^\s@<>",]+@[^\s@<>",]+\.[a-z]{2,}$/i.test(mail)) fail(400, "bad_email");
+    if (!msg && !str(b.dishes, 200)) fail(400, "empty");
+    if (!env.DIGEST || !env.DIGEST_TO) fail(503, "no_mail");
+    const k = "enq:" + day(), n = +((await one(env, "SELECT v FROM kv WHERE k = ?1", k))?.v || 0);
+    if (n >= 40) fail(429, "limit");
+    await run(env, "INSERT INTO kv(k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = ?2", k, String(n + 1));
+    const lines = [["Name", name], ["Email", mail], ["Need", kind], ["Dishes or guests", str(b.dishes, 200)], ["City / country", str(b.city, 120)], ["When", str(b.when, 120)], ["Language", str(b.lang, 5)], ["", ""], ["Message", ""], ["", msg]];
+    const text = lines.map(([h, v]) => (h ? h + ": " : "") + v).join("\n").replace(/\n{3,}/g, "\n\n") + "\n\nSent from toquebook.app/services/. Reply to this email to answer.\n";
+    const from = env.DIGEST_FROM || "chef@toquebook.app", t = now(), subj = ("Enquiry: " + (kind || "chef services") + (name ? " · " + name : "")).replace(/[\r\n]/g, " ").slice(0, 120);
+    const raw = [`From: Toquebook <${from}>`, `To: ${env.DIGEST_TO}`, `Reply-To: ${mail}`, `Subject: =?UTF-8?B?${b64(subj).replace(/\s/g, "")}?=`, `Date: ${new Date(t).toUTCString()}`, `Message-ID: <enq-${t}-${rid(6)}@toquebook.app>`, "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64", "", b64(text)].join("\r\n");
+    const EmailMessage = env.EmailMessage || (await import("cloudflare:email")).EmailMessage;
+    await env.DIGEST.send(new EmailMessage(from, env.DIGEST_TO, raw));
     return { ok: true };
   }
   /* anonymous error reports: error text, file:line, app version and screen; no ids */
   if (p === "/err" && m === "POST") {
     const b = await body(), v = str(b.v, 20) || "?", es = Array.isArray(b.e) ? b.e.slice(0, 5) : [];
+    if (tooMany(req)) return { ok: true };
     const clean = (x, n) => str(x, n).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "<email>").replace(/\?[^\s):]*/g, "");
     for (const e of es) {
       if (!e || typeof e !== "object") continue;
       const msg = clean(e.m, 200), src = clean(e.s, 120), route = clean(e.r, 40).replace(/[^#a-z0-9-]/gi, "");
-      if (msg) await run(env, "INSERT INTO errs(day, v, msg, src, route, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(day, v, msg, src, route) DO UPDATE SET n = n + 1", day(), v, msg, src, route);
+      if (msg) { await run(env, "INSERT INTO errs(day, v, msg, src, route, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT(day, v, msg, src, route) DO UPDATE SET n = n + 1", day(), v, msg, src, route); if (!b.s) forwardAppError(env, ctx, v, msg, src, route); } // s: 1 = the app has the Sentry SDK, which already sent it
     }
     return { ok: true };
   }
@@ -381,32 +501,8 @@ async function route(req, env, url) {
   const u = await auth(req, env, false);
   if (p === "/auth/logout" && m === "POST") { const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""); if (t) await run(env, "DELETE FROM sessions WHERE h = ?1", await sha(t)); return { ok: true }; }
 
-  /* community: reading is public */
-  if (p === "/community" && m === "GET") {
-    const q = str(url.searchParams.get("q"), 60).toLowerCase(), off = Math.max(0, Number(url.searchParams.get("o")) || 0);
-    const rows = q ? await all(env, "SELECT id, author, name, at FROM community WHERE status = 'public' AND hay LIKE ?1 ORDER BY at DESC LIMIT 30 OFFSET ?2", "%" + q.replace(/[%_]/g, "") + "%", off)
-      : await all(env, "SELECT id, author, name, at FROM community WHERE status = 'public' ORDER BY at DESC LIMIT 30 OFFSET ?1", off);
-    return { list: rows };
-  }
-  if (seg[0] === "community" && seg[1] && seg.length === 2 && m === "GET") {
-    const c = await one(env, "SELECT id, uid, author, name, data, at, status FROM community WHERE id = ?1", seg[1]);
-    if (!c || (c.status !== "public" && c.uid !== u?.id && !isAdmin(u, env))) fail(404, "not_found");
-    return { recipe: { id: c.id, author: c.author, name: c.name, at: c.at, mine: c.uid === u?.id, data: JSON.parse(c.data) } };
-  }
-
-
-  /* public leaderboard: only players who chose a nickname and turned it on */
-  if (p === "/leaders" && m === "GET") {
-    const w = str(url.searchParams.get("week"), 8); if (!/^\d{4}-W\d\d$/.test(w)) fail(400, "week");
-    const week = await all(env, "SELECT p.nick, s.ws, s.wn, s.rank FROM scores s JOIN profiles p ON p.uid = s.uid WHERE s.week = ?1 AND p.pub = 1 AND p.nick != '' AND s.wn > 0 ORDER BY s.ws DESC, s.at ASC LIMIT 50", w);
-    const xp = await all(env, "SELECT p.nick, s.xp, s.rank FROM profiles p JOIN scores s ON s.uid = p.uid AND s.at = (SELECT MAX(at) FROM scores WHERE uid = p.uid) WHERE p.pub = 1 AND p.nick != '' ORDER BY s.xp DESC LIMIT 50");
-    let me = null;
-    if (u) {
-      const s = await one(env, "SELECT ws, wn, at FROM scores WHERE uid = ?1 AND week = ?2", u.id, w);
-      if (s && s.wn > 0) { const b = await one(env, "SELECT COUNT(*) AS n FROM scores s JOIN profiles p ON p.uid = s.uid WHERE s.week = ?1 AND p.pub = 1 AND p.nick != '' AND (s.ws > ?2 OR (s.ws = ?2 AND s.at < ?3))", w, s.ws, s.at); me = { ws: s.ws, wn: s.wn, place: b.n + 1 }; }
-    }
-    return { week, xp, me };
-  }
+  /* community recipes, public and kitchen leaderboards, weekly scores: taken out of the app 05.12.2026, their routes removed
+     09.12.2026 (old data stays in D1 and still goes with "delete my account") */
 
   /* a tech card shared by a private link (not listed anywhere) */
   if (p === "/share" && m === "POST") {
@@ -449,6 +545,19 @@ async function route(req, env, url) {
     return { msg: s?.msg ? JSON.parse(s.msg) : null };
   }
 
+  /* a student joins a class with the code and a name, without Google: a small account that holds only the name.
+     Its token stays on this phone; leaving the class or "delete my account" removes it. */
+  if (p === "/classes/join-guest" && m === "POST") {
+    const b = await body(), cd = str(b.code, 12).toUpperCase().replace(/[^A-Z0-9]/g, ""), name = str(b.name, 60); if (!name) fail(400, "name");
+    const c = await one(env, "SELECT id, name FROM classes WHERE code = ?1", cd); if (!c) fail(404, "bad_code");
+    const n = await one(env, "SELECT COUNT(*) AS n FROM cmembers WHERE cid = ?1", c.id); if (n.n >= LIMITS.students) fail(429, "full");
+    await bump(env, await ipKey(req, "guest"), LIMITS.guests);
+    const g = { id: rid(), email: "", name }; await run(env, "INSERT INTO users(id, sub, email, name, created) VALUES (?1, ?2, '', ?3, ?4)", g.id, "class:" + g.id, name, now());
+    const t = rid(32); await run(env, "INSERT INTO sessions(h, uid, created, seen) VALUES (?1, ?2, ?3, ?3)", await sha(t), g.id, now());
+    await run(env, "INSERT INTO cmembers(cid, uid, joined) VALUES (?1, ?2, ?3)", c.id, g.id, now());
+    return { token: t, user: g, class: { id: c.id, name: c.name, role: "student" } };
+  }
+
   /* everything below needs an account */
   if (!u) fail(401, "sign_in");
 
@@ -467,7 +576,7 @@ async function route(req, env, url) {
   }
   /* teacher mode: a class with a join code; the teacher assigns Learn modules with a due date and sees each student's progress */
   if (p === "/classes" && m === "GET") {
-    const list = await all(env, "SELECT c.id, c.name, CASE WHEN c.owner = ?1 THEN 'teacher' ELSE 'student' END AS role, c.assign FROM classes c WHERE c.owner = ?1 OR c.id IN (SELECT cid FROM cmembers WHERE uid = ?1) ORDER BY c.created DESC", u.id);
+    const list = await all(env, "SELECT c.id, c.name, CASE WHEN c.owner = ?1 OR c.id IN (SELECT cid FROM cteachers WHERE uid = ?1) THEN 'teacher' ELSE 'student' END AS role, c.assign FROM classes c WHERE c.owner = ?1 OR c.id IN (SELECT cid FROM cmembers WHERE uid = ?1) OR c.id IN (SELECT cid FROM cteachers WHERE uid = ?1) ORDER BY c.created DESC", u.id);
     return { list: list.map((c) => ({ ...c, assign: JSON.parse(c.assign) })) };
   }
   if (p === "/classes" && m === "POST") {
@@ -479,8 +588,17 @@ async function route(req, env, url) {
   }
   if (p === "/classes/join" && m === "POST") {
     const b = await body(), cd = str(b.code, 12).toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const c = await one(env, "SELECT id, name, owner FROM classes WHERE code = ?1", cd); if (!c) fail(404, "bad_code");
-    if (c.owner === u.id) return { class: { id: c.id, name: c.name, role: "teacher" } };
+    let c = await one(env, "SELECT id, name, owner FROM classes WHERE code = ?1", cd);
+    if (!c) { // a second teacher joins with the teacher code
+      const tc = await one(env, "SELECT c.id, c.name, c.owner FROM ctcodes t JOIN classes c ON c.id = t.cid WHERE t.code = ?1", cd); if (!tc) fail(404, "bad_code");
+      if (tc.owner !== u.id && !(await one(env, "SELECT 1 AS x FROM cteachers WHERE cid = ?1 AND uid = ?2", tc.id, u.id))) {
+        const n = await one(env, "SELECT COUNT(*) AS n FROM cteachers WHERE cid = ?1", tc.id); if (n.n >= LIMITS.teachers) fail(429, "full");
+        await run(env, "DELETE FROM cmembers WHERE cid = ?1 AND uid = ?2", tc.id, u.id);
+        await run(env, "INSERT INTO cteachers(cid, uid, joined) VALUES (?1, ?2, ?3)", tc.id, u.id, now());
+      }
+      return { class: { id: tc.id, name: tc.name, role: "teacher" } };
+    }
+    if (c.owner === u.id || (await one(env, "SELECT 1 AS x FROM cteachers WHERE cid = ?1 AND uid = ?2", c.id, u.id))) return { class: { id: c.id, name: c.name, role: "teacher" } };
     const have = await one(env, "SELECT 1 AS x FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
     if (!have) { const n = await one(env, "SELECT COUNT(*) AS n FROM cmembers WHERE cid = ?1", c.id); if (n.n >= LIMITS.students) fail(429, "full");
       await run(env, "INSERT INTO cmembers(cid, uid, joined) VALUES (?1, ?2, ?3)", c.id, u.id, now()); }
@@ -488,22 +606,30 @@ async function route(req, env, url) {
   }
   if (seg[0] === "classes" && seg[1]) {
     const c = await one(env, "SELECT id, name, owner, code, assign FROM classes WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
-    const teacher = c.owner === u.id, me = teacher ? null : await one(env, "SELECT prog FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
+    const owner = c.owner === u.id, teacher = owner || !!(await one(env, "SELECT 1 AS x FROM cteachers WHERE cid = ?1 AND uid = ?2", c.id, u.id));
+    const me = teacher ? null : await one(env, "SELECT prog FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
     if (!teacher && !me) fail(403, "not_member");
     if (seg.length === 2 && m === "GET") {
       const base = { id: c.id, name: c.name, assign: JSON.parse(c.assign), role: teacher ? "teacher" : "student" };
       if (!teacher) return { class: base };
-      const st = await all(env, "SELECT m.uid, u.name, m.prog, m.at FROM cmembers m JOIN users u ON u.id = m.uid WHERE m.cid = ?1 ORDER BY u.name", c.id);
-      return { class: { ...base, code: c.code }, students: st.map((x) => ({ ...x, prog: JSON.parse(x.prog) })) };
+      const st = await all(env, "SELECT m.uid, u.name, m.prog, m.at, CASE WHEN u.email = '' THEN 1 ELSE 0 END AS guest FROM cmembers m JOIN users u ON u.id = m.uid WHERE m.cid = ?1 ORDER BY u.name", c.id);
+      const ts = await all(env, "SELECT u.id AS uid, u.name FROM users u WHERE u.id = ?1 UNION ALL SELECT t.uid, u.name FROM cteachers t JOIN users u ON u.id = t.uid WHERE t.cid = ?2", c.owner, c.id);
+      const tc = owner ? await one(env, "SELECT code FROM ctcodes WHERE cid = ?1", c.id) : null;
+      return { class: { ...base, code: c.code, owner, tcode: tc?.code || "" }, teachers: ts.map((x) => ({ ...x, owner: x.uid === c.owner })), students: st.map((x) => ({ ...x, guest: !!x.guest, prog: JSON.parse(x.prog) })) };
     }
     if (seg.length === 2 && m === "PATCH") {
       if (!teacher) fail(403, "role"); const b = await body();
       if (str(b.name, 60)) await run(env, "UPDATE classes SET name = ?1 WHERE id = ?2", str(b.name, 60), c.id);
-      if (Array.isArray(b.assign)) await run(env, "UPDATE classes SET assign = ?1 WHERE id = ?2", JSON.stringify(b.assign.slice(0, 40).map((a) => ({ m: str(a?.m, 40), due: /^\d{4}-\d\d-\d\d$/.test(a?.due || "") ? a.due : "" })).filter((a) => a.m)), c.id);
+      if (Array.isArray(b.assign)) await run(env, "UPDATE classes SET assign = ?1 WHERE id = ?2", JSON.stringify(b.assign.slice(0, 80).map(cleanAssign).filter((a) => a.m)), c.id);
       if (b.newCode) await run(env, "UPDATE classes SET code = ?1 WHERE id = ?2", code(), c.id);
+      if (b.teacherCode) { if (!owner) fail(403, "role"); await run(env, "INSERT INTO ctcodes(cid, code) VALUES (?1, ?2) ON CONFLICT(cid) DO UPDATE SET code = ?2", c.id, "T" + code().slice(1)); }
       return { ok: true };
     }
-    if (seg.length === 2 && m === "DELETE") { if (!teacher) fail(403, "role"); await run(env, "DELETE FROM cmembers WHERE cid = ?1", c.id); await run(env, "DELETE FROM classes WHERE id = ?1", c.id); return { ok: true }; }
+    if (seg.length === 2 && m === "DELETE") { if (!owner) fail(403, "role"); await dropClass(env, c.id); return { ok: true }; }
+    if (seg[2] === "teachers" && seg[3] && m === "DELETE") {
+      if (!owner && seg[3] !== u.id) fail(403, "role");
+      await run(env, "DELETE FROM cteachers WHERE cid = ?1 AND uid = ?2", c.id, seg[3]); return { ok: true };
+    }
     if (seg[2] === "progress" && m === "PUT") {
       if (teacher) return { ok: true }; const raw = await req.text(); if (raw.length > 20_000) fail(413, "too_big");
       let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
@@ -530,23 +656,18 @@ async function route(req, env, url) {
     const taken = await one(env, "SELECT uid FROM chefpages WHERE slug = ?1", slug); if (taken && taken.uid !== u.id) fail(409, "slug_taken");
     await run(env, "INSERT INTO chefpages(uid, slug, name, line, bio, cards, certs, pub, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ON CONFLICT(uid) DO UPDATE SET slug = ?2, name = ?3, line = ?4, bio = ?5, cards = ?6, certs = ?7, pub = ?8, at = ?9",
       u.id, slug, name, line, bio, JSON.stringify(cards), b.certs === false ? 0 : 1, b.pub ? 1 : 0, now());
+    // skills a chef or teacher signed off in Learn (station practice); shown with the certificates
+    const skills = (Array.isArray(b.skills) ? b.skills : []).slice(0, LIMITS.skills).map((x) => ({ t: str(x?.t, 200), by: str(x?.by, 60), d: /^\d{4}-\d\d-\d\d$/.test(x?.d) ? x.d : "" })).filter((x) => x.t && x.by);
+    await run(env, "INSERT INTO chefskills(uid, skills) VALUES (?1, ?2) ON CONFLICT(uid) DO UPDATE SET skills = ?2", u.id, JSON.stringify(skills));
     return { ok: true, slug, url: "/chef/" + slug };
   }
-  if (p === "/me/page" && m === "DELETE") { await run(env, "DELETE FROM chefpages WHERE uid = ?1", u.id); return { ok: true }; }
-  if (p === "/scores" && m === "POST") {
-    const b = await body(), w = str(b.week, 8); if (!/^\d{4}-W\d\d$/.test(w)) fail(400, "week");
-    const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
-    const wn = n(b.wn, 10), ws = Math.min(n(b.ws, 10), wn), xp = n(b.xp, 100000), rk = n(b.rank, 10), bl = n(b.blitz, 200);
-    await run(env, "INSERT INTO scores(uid, week, xp, rank, ws, wn, blitz, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT(uid, week) DO UPDATE SET xp = ?3, rank = ?4, blitz = MAX(blitz, ?7), ws = CASE WHEN ?5 > ws THEN ?5 ELSE ws END, wn = CASE WHEN ?5 > ws THEN ?6 ELSE MAX(wn, ?6) END, at = CASE WHEN ?5 > ws THEN ?8 ELSE at END", u.id, w, xp, rk, ws, wn, bl, now());
-    return { ok: true };
-  }
+  if (p === "/me/page" && m === "DELETE") { await run(env, "DELETE FROM chefpages WHERE uid = ?1", u.id); await run(env, "DELETE FROM chefskills WHERE uid = ?1", u.id); return { ok: true }; }
   if (p === "/me" && m === "DELETE") {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
     for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
-    for (const c of await all(env, "SELECT id FROM classes WHERE owner = ?1", u.id)) await run(env, "DELETE FROM cmembers WHERE cid = ?1", c.id);
-    await run(env, "DELETE FROM classes WHERE owner = ?1", u.id);
-    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "cmembers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const c of await all(env, "SELECT id FROM classes WHERE owner = ?1", u.id)) await dropClass(env, c.id);
+    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "chefskills", "cmembers", "cteachers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 
@@ -641,12 +762,6 @@ async function route(req, env, url) {
         await touch(env, kid); return { ok: true };
       }
     }
-    /* the kitchen's leaderboard: XP and this week's challenge of every member */
-    if (seg[2] === "scores" && m === "GET") {
-      const w = str(url.searchParams.get("week"), 8);
-      return { list: await all(env, `SELECT m.uid, u.name, m.role, (SELECT xp FROM scores WHERE uid = m.uid ORDER BY at DESC LIMIT 1) AS xp, (SELECT rank FROM scores WHERE uid = m.uid ORDER BY at DESC LIMIT 1) AS rank, s.ws, s.wn, s.blitz
-        FROM members m JOIN users u ON u.id = m.uid LEFT JOIN scores s ON s.uid = m.uid AND s.week = ?2 WHERE m.kid = ?1 ORDER BY COALESCE(s.ws, -1) DESC, xp DESC`, kid, w) };
-    }
     /* the order the chef shares with the brigade (read only for cooks) */
     if (seg[2] === "order") {
       if (m === "GET") { const o = await one(env, "SELECT data, by, at FROM korder WHERE kid = ?1", kid); return o ? { order: JSON.parse(o.data), by: o.by, at: o.at } : { order: null }; }
@@ -696,38 +811,9 @@ async function route(req, env, url) {
     return { id };
   }
 
-  /* community recipes: anyone signed in can share; reports hide a recipe until the admin looks */
-  if (p === "/community" && m === "POST") {
-    const raw = await req.text(); if (raw.length > LIMITS.recipe) fail(413, "too_big");
-    let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
-    const d = b?.data, name = str(d?.name, 120); if (!name || !Array.isArray(d.ing) || !d.ing.length) fail(400, "not_recipe");
-    await bump(env, "post:" + u.id, LIMITS.posts);
-    const hay = (name + " " + d.ing.map((x) => x?.[0] || "").join(" ")).toLowerCase().slice(0, 2000);
-    const old = b.id ? await one(env, "SELECT id FROM community WHERE id = ?1 AND uid = ?2", b.id, u.id) : null;
-    const author = str(b.author, 60) || u.name;
-    if (old) { await run(env, "UPDATE community SET name = ?1, hay = ?2, data = ?3, at = ?4, author = ?5 WHERE id = ?6", name, hay, JSON.stringify(d), now(), author, old.id); return { id: old.id }; }
-    const id = rid(10); await run(env, "INSERT INTO community(id, uid, author, name, hay, data, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)", id, u.id, author, name, hay, JSON.stringify(d), now());
-    return { id };
-  }
-  if (p === "/community/mine" && m === "GET") return { list: await all(env, "SELECT id, name, at, status FROM community WHERE uid = ?1 ORDER BY at DESC", u.id) };
-  if (seg[0] === "community" && seg[1] && seg[2] === "report" && m === "POST") {
-    const c = await one(env, "SELECT id FROM community WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO reports(cid, uid) VALUES (?1, ?2)").bind(seg[1], u.id).run();
-    if (r.meta?.changes ?? 1) await run(env, "UPDATE community SET reports = reports + 1, status = CASE WHEN reports + 1 >= 3 THEN 'hidden' ELSE status END WHERE id = ?1", seg[1]);
-    return { ok: true };
-  }
-  if (seg[0] === "community" && seg[1] && seg.length === 2 && m === "DELETE") {
-    const c = await one(env, "SELECT uid FROM community WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
-    if (c.uid !== u.id && !isAdmin(u, env)) fail(403, "role"); await run(env, "DELETE FROM community WHERE id = ?1", seg[1]); return { ok: true };
-  }
   if (seg[0] === "share" && seg[1] && m === "DELETE") { const x = await one(env, "SELECT uid FROM shares WHERE id = ?1", seg[1]); if (!x) fail(404, "not_found"); if (x.uid !== u.id && !isAdmin(u, env)) fail(403, "role"); await run(env, "DELETE FROM shares WHERE id = ?1", seg[1]); return { ok: true }; }
   if (p === "/admin/fixes" && m === "GET") { if (!isAdmin(u, env)) fail(403, "admin"); const st = url.searchParams.get("status") || "new"; return { list: await all(env, "SELECT id, rid, name, kind, text, v, at, status FROM fixes WHERE status = ?1 ORDER BY at DESC LIMIT 200", st) }; }
   if (seg[0] === "admin" && seg[1] === "fixes" && seg[2] && m === "PATCH") { if (!isAdmin(u, env)) fail(403, "admin"); const b = await body(); if (!["new", "done", "no"].includes(b.status)) fail(400, "status"); await run(env, "UPDATE fixes SET status = ?1 WHERE id = ?2", b.status, seg[2]); return { ok: true }; }
-  if (p === "/admin/community" && m === "GET") { if (!isAdmin(u, env)) fail(403, "admin"); return { list: await all(env, "SELECT id, author, name, status, reports, at FROM community WHERE status != 'public' OR reports > 0 ORDER BY at DESC LIMIT 100") }; }
-  if (seg[0] === "admin" && seg[1] === "community" && seg[2] && m === "PATCH") {
-    if (!isAdmin(u, env)) fail(403, "admin"); const b = await body(); if (!["public", "hidden"].includes(b.status)) fail(400, "status");
-    await run(env, "UPDATE community SET status = ?1, reports = 0 WHERE id = ?2", b.status, seg[2]); await run(env, "DELETE FROM reports WHERE cid = ?1", seg[2]); return { ok: true };
-  }
 
   fail(404, "not_found");
 }
@@ -769,6 +855,7 @@ async function chefPage(slug, env) {
 .k{color:#c2410c;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0}h1{font-size:30px;margin:4px 0 2px}.ln{color:#4b525b;margin:0 0 12px;font-weight:600}.bio{white-space:pre-line;margin:0}
 h2{font-size:18px;margin:0 0 8px}details{border-top:1px solid #e5e7eb;padding:12px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:600;font-size:17px}summary small{color:#6a727c;font-weight:400}
 table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border-bottom:1px solid #eef0f2}td+td{text-align:right;white-space:nowrap;padding-left:12px}ol{padding-left:20px}
+.sk{margin:0;padding:8px 0;border-top:1px solid #eef0f2}.sk:first-of-type{border-top:0}.sk small{display:block;color:#6a727c;font-size:13px}.sk b{color:#1f7a3a}
 .ct a{display:block;padding:8px 0;color:#14171b;text-decoration:none;border-top:1px solid #eef0f2}.ct a:first-of-type{border-top:0}.ct b{color:#1f7a3a}
 .b{display:block;text-align:center;background:#c2410c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px}.f{text-align:center;color:#6a727c;font-size:13px}
 @media(prefers-color-scheme:dark){body{background:#111315;color:#eef0f2}.c{background:#1b1e21}.ln{color:#b8bec6}td,details,.ct a{border-color:#2a2e33}.ct a{color:#eef0f2}}</style></head><body><main>`;
@@ -776,6 +863,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border
   if (!pg) return res(head("Chef page · Toquebook", "This chef page is not public.") + `<div class="c"><h1>Not found</h1><p>This chef page is not public, or the link is wrong.</p></div>`, 404);
   await run(env, "UPDATE chefpages SET views = views + 1 WHERE uid = ?1", pg.uid);
   const cards = JSON.parse(pg.cards || "[]"), certs = pg.certs ? await all(env, "SELECT id, title, score, date FROM certs WHERE uid = ?1 ORDER BY date DESC LIMIT 20", pg.uid) : [];
+  const sk = pg.certs ? await one(env, "SELECT skills FROM chefskills WHERE uid = ?1", pg.uid) : null, skills = sk ? JSON.parse(sk.skills || "[]") : [];
   const q = (v) => (typeof v === "number" ? (v >= 1000 ? Math.round(v / 10) / 100 + " kg" : Math.round(v * 10) / 10 + " g") : esc(v));
   const cardHtml = cards.map((c) => `<details><summary>${esc(c.name)} <small>· ${esc(c.N)} portion${c.N > 1 ? "s" : ""}</small></summary><table>${c.ing.map((x) => `<tr><td>${esc(x[0])}</td><td>${typeof x[1] === "number" ? q(x[1]) : esc(x[1]) + (x[2] ? " " + esc(x[2]) : "")}</td></tr>`).join("")}</table>${c.steps.length ? `<ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}</details>`).join("");
   const desc = (pg.line ? pg.line + ". " : "") + (pg.bio || "Tech cards by " + pg.name + " on Toquebook.");
@@ -783,6 +871,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:6px 0;border
     `<div class="c"><p class="k">Chef</p><h1>${esc(pg.name)}</h1>${pg.line ? `<p class="ln">${esc(pg.line)}</p>` : ""}${pg.bio ? `<p class="bio">${esc(pg.bio)}</p>` : ""}</div>` +
     (cards.length ? `<div class="c"><h2>Tech cards · ${cards.length}</h2>${cardHtml}</div>` : "") +
     (certs.length ? `<div class="c ct"><h2>Certificates</h2>${certs.map((c) => `<a href="/c/${esc(c.id)}"><b>✓</b> ${esc(c.title)} · ${esc(c.score)} % · ${esc(c.date)}</a>`).join("")}</div>` : "") +
+    (skills.length ? `<div class="c ct"><h2>Skills signed by a chef · ${skills.length}</h2>${skills.map((x) => `<p class="sk"><b>✓</b> ${esc(x.t)}<small>Accepted by ${esc(x.by)}${x.d ? " · " + esc(x.d) : ""}</small></p>`).join("")}</div>` : "") +
     `<div class="c"><a class="b" href="https://toquebook.app/?ref=chef">Make your own chef page with Toquebook</a><p class="f">Free professional tech cards, scaling and kitchen tools.</p></div>`, 200);
 }
 
@@ -813,21 +902,26 @@ async function photoImport(req, env) {
 }
 
 export default {
-  async scheduled(_ev, env, ctx) { ctx.waitUntil(tick(env)); ctx.waitUntil(digest(env).catch((e) => console.error("digest", e))); ctx.waitUntil(watch(env).catch((e) => console.error("watch", e))); ctx.waitUntil(daily(env).catch((e) => console.error("daily", e))); ctx.waitUntil(backup(env).catch((e) => console.error("backup", e))); },
-  async fetch(req, env) {
+  async scheduled(_ev, env, ctx) {
+    const job = (name, p) => ctx.waitUntil(p.catch((e) => { console.error(name, e); return reportWorkerError(env, ctx, e, { cron: name }); }));
+    job("tick", tick(env)); job("digest", digest(env)); job("watch", watch(env)); job("daily", daily(env)); job("backup", backup(env));
+  },
+  async fetch(req, env, ctx) {
     const h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     const url = new URL(req.url);
+    if (url.pathname === "/st" && req.method === "POST") return sentryTunnel(req, env, h);
+    if (url.pathname.startsWith("/ph/")) return posthogProxy(req, env, url, h);
     try {
       await ready(env);
       if (url.pathname.startsWith("/c/") && req.method === "GET") return certPage(url.pathname.slice(3), env);
       if (url.pathname.startsWith("/s/") && req.method === "GET") return sharePage(url.pathname.slice(3), env);
       if (url.pathname.startsWith("/chef/") && req.method === "GET") return chefPage(decodeURIComponent(url.pathname.slice(6)).replace(/\/+$/, "").toLowerCase(), env);
-      const out = url.pathname === "/import" && req.method === "POST" ? await photoImport(req, env) : await route(req, env, url);
+      const out = url.pathname === "/import" && req.method === "POST" ? await photoImport(req, env) : await route(req, env, url, ctx);
       return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...h } });
     } catch (e) {
       const status = e instanceof E ? e.status : 500;
-      if (status === 500) console.error(e);
+      if (status === 500) { console.error(e); reportWorkerError(env, ctx, e, { path: url.pathname.replace(/\/[A-Za-z0-9_-]{6,}(?=\/|$)/g, "/:id").slice(0, 60), method: req.method }); }
       return new Response(JSON.stringify({ error: e instanceof E ? e.code : "server" }), { status, headers: { "Content-Type": "application/json", ...h } });
     }
   },

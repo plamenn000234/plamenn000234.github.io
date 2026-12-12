@@ -14,6 +14,7 @@ SEC = {  # key: {lang: (path, nav name)}
     "schools": {"en": ("/schools/", "For schools"), "es": ("/es/escuelas/", "Para escuelas"), "de": ("/de/kochschulen/", "Für Kochschulen")},
     "teams": {"en": ("/teams/", "For kitchen teams"), "es": ("/es/equipos/", "Para equipos"), "de": ("/de/kuechenteams/", "Für Küchenteams")},
     "ref": {"en": ("/reference/", "Reference tables"), "es": ("/reference/", "Tablas de referencia (EN)"), "de": ("/reference/", "Referenztabellen (EN)")},
+    "learn": {"en": ("/learn/", "Free cooking course"), "es": ("/learn/", "Curso de cocina (EN)"), "de": ("/learn/", "Kochkurs (EN)")},
     "about": {"en": ("/about/", "About the author"), "es": ("/es/sobre-el-autor/", "Sobre el autor"), "de": ("/de/ueber-den-autor/", "Über den Autor")},
     "hol": {"en": ("/holidays/", "Holiday menus"), "es": ("/holidays/", "Menús festivos (EN)"), "de": ("/holidays/", "Feiertagsmenüs (EN)")},
 }
@@ -33,7 +34,7 @@ def calc_links(lang):
 
 
 def footer_links(lang):
-    return [(sp(k, lang), sn(k, lang)) for k in ("tools", "ref", "gloss", "hol", "arts", "schools", "teams", "about")]
+    return [(sp(k, lang), sn(k, lang)) for k in ("tools", "learn", "ref", "gloss", "hol", "arts", "schools", "teams", "about")]
 
 
 W = {  # small interface words
@@ -114,8 +115,14 @@ def mid(s):
     return round(sum(n[:2]) / len(n[:2]), 2) if n else 0
 
 
+# prep-plan lines that name a dish the set menu does not have (the app's pack text changes with its next release)
+PLAN_FIX = {"Blanch the potatoes for roasting. Assemble the Yule log and the trifles. Christmas Eve dinners: carp, julbord, fish dishes.":
+            "Blanch the potatoes for roasting. Assemble the Yule log. Christmas Eve dinners: carp, julbord, fish dishes."}
+
+
 # ---------- calculator page parts ----------
 def fld(id_, label, val, unit="", step="any"):
+    if unit == "%" and label.endswith(" %"): label = label[:-2]  # "VAT %" with a % box after the number says it twice
     return f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="number" inputmode="decimal" step="{step}" value="{val}">{f"<i>{unit}</i>" if unit else ""}</span></label>'
 
 
@@ -244,6 +251,11 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
     },
 }
 C_ORDER = ["cost", "trim", "yield", "conv", "pans", "salt", "done"]
+TOOL_ICON = {"cost": "cost", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
+TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["trim", "yield"]), ("Cooking", ["done", "salt"]), ("Units and pans", ["conv", "pans"])],
+               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["trim", "yield"]), ("Cocción", ["done", "salt"]), ("Unidades y bandejas", ["conv", "pans"])],
+               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["trim", "yield"]), ("Garen", ["done", "salt"]), ("Einheiten und Behälter", ["conv", "pans"])]}
+FILT = {"en": ("Find a term", "Find a table"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
 
 DONE_ROWS = {
     1: [["Medium (blush pink)", "60–61 °C", "63 °C", "Pale pink, juicy"], ["Well done", "68 °C", "71 °C", "White, no pink"], ["Pork belly, shoulder (slow)", "88–90 °C", "90 °C +", "Pulls apart"]],
@@ -255,12 +267,12 @@ DONE_ROWS = {
 def calc_body(key, lang, learn, e):
     T = C_TXT[key][lang]; l = T["l"]; t = lambda s: e(tr(s, lang))
     if key == "cost":
-        return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10)}</div>{fld("fc", l[2], 30, "%")}' \
+        return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10, "%")}</div>{fld("fc", l[2], 30, "%")}' \
                f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h3>{l[6]}</h3>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
     if key == "trim":
         opts = [(p, t(n) + f" · {p} %") for n, p in TRIM] + [("", t("Custom"))]
         return f'<div class="calc" data-calc="trim">{sel("p", l[0], opts)}{fld("l", l[1], TRIM[0][1], "%")}{sel("m", l[2], [(0, l[3]), (1, l[4])])}' \
-               f'<div class="g2">{fld("w", l[5], 10, "kg")}{fld("pr", l[6], 1.2)}</div>{outs([("o1", l[7], "kg"), ("o2", l[8], "kg"), ("o3", l[9], "kg"), ("o4", l[10], ""), ("o5", l[11], "%")])}</div>'
+               f'<div class="g2">{fld("w", l[5], 10, "kg")}{fld("pr", l[6], 1.2, "/kg")}</div>{outs([("o1", l[7], "kg"), ("o2", l[8], "kg"), ("o3", l[9], "kg"), ("o4", l[10], ""), ("o5", l[11], "%")])}</div>'
     if key == "yield":
         rw = rows_of(learn, "yield-method", 0)
         data = [[mid(c) if re.search(r"\d", c) else 0 for c in r[1:5]] for r in rw]
@@ -315,7 +327,7 @@ td.num{text-align:right;font-weight:600}
 .art{max-width:720px}.art p,.art li{font-size:17px}
 .kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
 .btn.pr{cursor:pointer;font:inherit;font-weight:700}
-@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb{display:none!important}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
+@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.rj,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
 """
 
 # ---------- glossary ES / DE (EN terms come from learn.json) ----------
@@ -457,7 +469,9 @@ SCHOOLS = {
     "en": dict(t="Toquebook for culinary schools: lessons, tests and {n} tech cards | Toquebook", h1="For culinary schools and apprenticeships",
                lead="A free kitchen app your students keep after the course: lessons with tests and certificates, a glossary, kitchen calculators and {n} professional tech cards in grams.",
                f=[("{m} training modules", "From knife skills, food safety and allergens to sauces, butchery, pastry, bread, banquets and modern techniques. Each lesson has key points, tables and common mistakes."),
-                  ("Tests and certificates", "Every module ends with a test. Students who pass get a certificate they can show to the teacher or to their first chef."),
+                  ("Three levels, tests and certificates", "Commis, chef de partie and sous chef. Every module ends with a test; students who pass get a certificate with a QR code that anyone can check."),
+                  ("Classes for teachers", "Start a class and share a code: students join with the code and their name, no Google account needed. Give modules, single lessons, station practice and timed class exams, then see every student's progress and the questions the class gets wrong. A second teacher can join, CSV export included."),
+                  ("Print for the classroom", "Every lesson prints as an A4 handout, a worksheet with an answer key and a wall chart; every module test and class exam prints as a paper test with an answer key."),
                   ("Real tech cards", "Batch recipes in grams with yields, methods, storage, 14 allergens and nutrition. Students scale them, cost them and cook from them in class."),
                   ("Kitchen maths", "Food cost, trim loss, cooking yield, brines, baker's %, gastronorm pans and unit conversion: the numbers every cook needs at the station."),
                   ("Works offline, free", "No accounts needed, no ads. It runs on any phone or tablet and in the browser, so it works in a teaching kitchen with poor signal.")],
@@ -465,7 +479,9 @@ SCHOOLS = {
     "es": dict(t="Toquebook para escuelas de cocina: lecciones, tests y {n} fichas técnicas | Toquebook", h1="Para escuelas de cocina y formación profesional",
                lead="Una app de cocina gratuita que tus alumnos conservan después del curso: lecciones con tests y certificados, glosario, calculadoras y {n} fichas técnicas profesionales en gramos.",
                f=[("{m} módulos de formación", "De cortes, seguridad alimentaria y alérgenos a salsas, despiece, pastelería, panadería, banquetes y técnicas modernas. Cada lección tiene puntos clave, tablas y errores frecuentes."),
-                  ("Tests y certificados", "Cada módulo termina con un test. Quien lo aprueba obtiene un certificado para enseñar al profesor o a su primer chef."),
+                  ("Tres niveles, tests y certificados", "Commis, jefe de partida y segundo de cocina. Cada módulo termina con un test; quien lo aprueba obtiene un certificado con un código QR que cualquiera puede comprobar."),
+                  ("Clases para profesores", "Crea una clase y comparte un código: los alumnos se unen con el código y su nombre, sin cuenta de Google. Asigna módulos, lecciones sueltas, prácticas de partida y exámenes de clase con tiempo, y ve el progreso de cada alumno y las preguntas que más falla la clase. Puede unirse un segundo profesor; con exportación CSV."),
+                  ("Para imprimir en clase", "Cada lección se imprime como ficha A4, hoja de trabajo con soluciones y cartel de pared; cada test de módulo y examen de clase, como test en papel con hoja de respuestas."),
                   ("Fichas técnicas reales", "Recetas por lotes en gramos con rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Los alumnos las escalan, las escandallan y cocinan con ellas en clase."),
                   ("Matemáticas de cocina", "Escandallo, merma, rendimiento, salmueras, porcentaje panadero, bandejas gastronorm y conversión de medidas: los números que todo cocinero necesita en su partida."),
                   ("Sin conexión y gratis", "Sin cuentas ni anuncios. Funciona en cualquier móvil, tableta y en el navegador, también en un aula-cocina con mala cobertura.")],
@@ -473,7 +489,9 @@ SCHOOLS = {
     "de": dict(t="Toquebook für Kochschulen: Lektionen, Tests und {n} Rezepturen | Toquebook", h1="Für Kochschulen und die Ausbildung",
                lead="Eine kostenlose Küchen-App, die deine Auszubildenden nach dem Kurs behalten: Lektionen mit Tests und Zertifikaten, Glossar, Küchenrechner und {n} professionelle Rezepturen in Gramm.",
                f=[("{m} Schulungsmodule", "Von Messertechnik, Lebensmittelsicherheit und Allergenen bis zu Saucen, Zerlegen, Patisserie, Brot, Bankett und modernen Techniken. Jede Lektion hat Kernpunkte, Tabellen und typische Fehler."),
-                  ("Tests und Zertifikate", "Jedes Modul endet mit einem Test. Wer besteht, bekommt ein Zertifikat für den Lehrer oder den ersten Küchenchef."),
+                  ("Drei Stufen, Tests und Zertifikate", "Commis, Chef de Partie und Sous-Chef. Jedes Modul endet mit einem Test; wer besteht, bekommt ein Zertifikat mit QR-Code, den jeder prüfen kann."),
+                  ("Klassen für Lehrkräfte", "Klasse anlegen und Code teilen: Auszubildende treten mit Code und Namen bei, ohne Google-Konto. Module, einzelne Lektionen, Postenübungen und Klassenprüfungen mit Zeitlimit zuweisen, den Fortschritt aller sehen und die Fragen, bei denen die Klasse Fehler macht. Eine zweite Lehrkraft kann beitreten; mit CSV-Export."),
+                  ("Zum Ausdrucken", "Jede Lektion als A4-Handout, Arbeitsblatt mit Lösungen und Wandtafel; jeder Modultest und jede Klassenprüfung als Papiertest mit Lösungsschlüssel."),
                   ("Echte Rezepturen", "Chargenrezepte in Gramm mit Ausbeute, Zubereitung, Lagerung, 14 Allergenen und Nährwerten. Die Auszubildenden skalieren, kalkulieren und kochen damit im Unterricht."),
                   ("Küchenmathe", "Wareneinsatz, Putzverlust, Garausbeute, Laken, Bäckerprozent, GN-Behälter und Einheiten: die Zahlen, die jeder Koch am Posten braucht."),
                   ("Offline und kostenlos", "Keine Konten, keine Werbung. Läuft auf jedem Handy, Tablet und im Browser, auch in einer Lehrküche mit schlechtem Empfang.")],
@@ -508,6 +526,10 @@ TEAMS = {
 TOOL_HEAD = {"en": ("Free kitchen calculators for chefs", "Food cost, trim loss, cooking yield, brines, units and gastronorm pans. They work in the browser, on the phone, with no sign-up."),
              "es": ("Calculadoras de cocina gratuitas para chefs", "Escandallo, merma, rendimiento, salmueras, medidas y bandejas gastronorm. Funcionan en el navegador y en el móvil, sin registro."),
              "de": ("Kostenlose Küchenrechner für Köche", "Wareneinsatz, Putzverlust, Garausbeute, Laken, Einheiten und GN-Behälter. Im Browser und auf dem Handy, ohne Anmeldung.")}
+SYL_HEAD = {"en": ("Syllabus map", "Where the topics of each unit are taught in Toquebook. Toquebook is not accredited by City & Guilds, Skills England or the French Ministry of Education: the map is a study and planning aid and does not replace the official specification or its assessments.", "Unit", "Topic", "Toquebook modules", "Partly covered"),
+            "es": ("Mapa de programas", "Dónde se enseñan en Toquebook los temas de cada unidad (en inglés). Toquebook no está acreditado por City & Guilds, Skills England ni el Ministerio de Educación francés: el mapa es una ayuda para estudiar y planificar y no sustituye al programa oficial ni a sus evaluaciones.", "Unidad", "Tema", "Módulos de Toquebook", "Parcialmente"),
+            "de": ("Lehrplan-Abgleich", "Wo die Themen jeder Einheit in Toquebook behandelt werden (auf Englisch). Toquebook ist nicht von City & Guilds, Skills England oder dem französischen Bildungsministerium akkreditiert: der Abgleich ist eine Lern- und Planungshilfe und ersetzt nicht den offiziellen Lehrplan oder seine Prüfungen.", "Einheit", "Thema", "Toquebook-Module", "Teilweise")}
+PROG_LINK = {"en": "The full course programme →", "es": "Programa completo del curso (EN) →", "de": "Der ganze Lehrplan (EN) →"}
 TOOL_FOR_LESSON = {"cost": "cost", "yield": "yield", "salt": "salt", "doneness": "done"}
 LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt"}
 
@@ -528,15 +550,17 @@ def build(ctx):
             T = C_TXT[k][lang]
             others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
-            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
+            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
                    f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
                    f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
             page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None, lang, calc_url[k], ctx.get("og_tools"))
             urls.append(calc_url[k][lang])
-            cards += f'<a class="card kv" href="{calc_url[k][lang]}"><b>{T["h1"]}</b><small>{T["lead"]}</small></a>'
         h, ld = TOOL_HEAD[lang]
+        for gname, keys in TOOL_GROUPS[lang]:
+            cards += f'<h2 class="cgh">{gname}</h2><div class="grid tools">' + "".join(
+                f'<a class="card kv tl" href="{calc_url[k][lang]}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72" loading="lazy"><span><b>{C_TXT[k][lang]["h1"]}</b><small>{C_TXT[k][lang]["lead"]}</small></span></a>' for k in keys) + "</div>"
         extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
-        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p><div class="grid">{cards}</div>{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
+        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
         urls.append(sp("tools", lang))
 
     # glossary
@@ -547,8 +571,9 @@ def build(ctx):
         for g, items in learn["gloss"]:
             gname = g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi]
             trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td>{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
-            secs += f'<h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div>'
-        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p>{secs}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
+            secs += f'<section class="tfs"><h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
+        jmp = "".join(f'<a href="#{re.sub(r"[^a-z]+", "-", g.lower())}">{e(g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi])}</a>' for g, _ in learn["gloss"])
+        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p><input class="cf tf" type="search" placeholder="{FILT[lang][0]}" aria-label="{FILT[lang][0]}"><nav class="jump">{jmp}</nav><div data-tf>{secs}</div><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
         urls.append(sp("gloss", lang))
 
     # articles
@@ -575,7 +600,14 @@ def build(ctx):
             T = D[lang]
             fs = "".join(f'<div class="card"><h3 style="margin-top:0">{h.format(n=n_rec, m=n_mod)}</h3><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
             subj = "Toquebook%20for%20schools" if key == "schools" else "Toquebook%20kitchen%20pilot"
-            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>'
+            prog = f'<p><a class="btn" href="/learn/">{PROG_LINK[lang]}</a></p>' if key == "schools" else ""
+            if key == "schools" and learn.get("syl"):
+                sh = SYL_HEAD[lang]; mt = {m["id"]: m for m in learn["mods"]}
+                prog += f'<h2 id="syllabus">{sh[0]}</h2><p>{e(sh[1])}</p>' + "".join(
+                    f'<section class="tfs"><h3>{e(p_["t"])}</h3><p class="note">{e(p_["s"])}</p><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
+                    + "".join(f'<tr><td><b>{e(u[0])}</b></td><td>{e(u[1])}{"" if u[3] else f"<br><small>{sh[5]}: {e(u[4])}</small>"}</td><td>{"<br>".join(e(str(mt[i]["n"]) + ". " + mt[i]["t"]) for i in u[2] if i in mt)}</td></tr>' for u in p_["u"])
+                    + '</tbody></table></div></section>' for p_ in learn["syl"])
+            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>{prog}'
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))
 
@@ -600,10 +632,33 @@ def build(ctx):
                  f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
             urls.append(u)
             items += f'<li><a href="{u}">{e(x["t"])}<small>{e(caps)}</small></a></li>'
-        if items: idx += f'<h2>{e(m["t"])}</h2><ul class="list grid">{items}</ul>'
+        if items: idx += f'<section class="tfs"><h2 id="m{len(idx)}">{e(m["t"])}</h2><ul class="list grid">{items}</ul></section>'
     page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
-         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p>{idx}')
+         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><nav class="jump">{"".join(f'<a href="#{i_}">{t_}</a>' for i_, t_ in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', idx))}</nav><div data-tf>{idx}</div>')
     urls.append("/reference/")
+
+    # the course programme (English): levels, modules, lessons; lessons with tables link to their reference page
+    mods = {m["id"]: m for m in learn["mods"]}
+    has_ref = {x["id"] for m in learn["mods"] for x in m["L"] if x.get("tb")}
+    n_les = sum(len(m["L"]) for m in learn["mods"]); bank = lambda m: len(m["quiz"]) + sum(len(x.get("lq") or []) for x in m["L"])
+    n_q = sum(bank(m) for m in learn["mods"])
+    prog = ""
+    for lv in learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]:
+        ms = [mods[i] for i in lv["m"] if i in mods]
+        prog += f'<section class="tfs"><h2>{e(lv["t"])}</h2><p>{e(lv["k"])}</p>'
+        for m in ms:
+            def lesson_li(x):
+                b = f'<b>{e(x["t"])}</b>'
+                if x["id"] in has_ref: b = f'<a href="/reference/{x["id"]}/">{b}</a>'
+                return f'<li>{b}<small>{e(x["k"])}</small></li>'
+            li = "".join(lesson_li(x) for x in m["L"])
+            prog += f'<h3>Module {m["n"]}: {e(m["t"])}</h3><ul class="list">{li}</ul><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p>'
+        prog += "</section>"
+    page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
+         f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
+         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test and a certificate. Teachers can run it as a class.</p>{buttons()}'
+         f'{prog}<div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons()}</div>')
+    urls.append("/learn/")
 
     # holiday menus (English)
     packs = json.load(open(os.path.join(ctx["root"], "tools/site-data/seasons.json"), encoding="utf-8"))
@@ -616,16 +671,24 @@ def build(ctx):
         s = next((x for x in lst if x["to"] >= today), lst[-1])
         name = re.sub(r"\s+20\d\d$", "", s["name"])
         u = f"/holidays/{key}/"
-        secs = "".join(f'<h2>{e(t)}</h2><ul class="list grid">' + "".join(f"<li>{rlink(i)}</li>" for i in ids if i in recipe_url) + "</ul>" for t, ids in s["secs"] if any(i in recipe_url for i in ids))
+        # two cards with one name in a pack ("Roast Potatoes" twice): the collection tells them apart
+        nn = {}
+        for _, ids in s["secs"]:
+            for i in ids:
+                if i in recipe_url: nn[names[i]] = nn.get(names[i], 0) + 1
+        hlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}<small>{e(ctx["coll"].get(i, ""))}</small></a>' if nn.get(names[i], 0) > 1 else rlink(i)
+        secs = "".join(f'<h2>{e(t)}</h2><ul class="list grid">' + "".join(f"<li>{hlink(i)}</li>" for i in ids if i in recipe_url) + "</ul>" for t, ids in s["secs"] if any(i in recipe_url for i in ids))
         menu = ""
-        if s.get("menu"):
-            M = s["menu"]
+        # this year's pack may come without a set menu or a prep plan: the same holiday's next pack has them
+        src = s if s.get("menu") else next((x for x in lst if x["from"] > s["from"] and x.get("menu")), s)
+        if src.get("menu"):
+            M = src["menu"]
             menu = f'<h2>Set menu: {e(M["name"])}</h2><p class="note">Planned for {M["pax"]} guests. In the app it loads into an order list for any number of guests.</p><div class="tw"><table class="rt"><tbody>' + \
                    "".join(f"<tr><td>{e(c)}</td><td>{rlink(i)}</td></tr>" for c, i in M["lines"]) + "</tbody></table></div>"
-        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in s["plan"]) + "</tbody></table></div>") if s.get("plan") else ""
+        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(PLAN_FIX.get(x, x))}</td></tr>" for w, x in src["plan"]) + "</tbody></table></div>") if src.get("plan") else ""
         n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
         page(u, f"{name}: tech cards, banquet menu and prep plan | Toquebook", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
-             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{secs}'
+             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{('<p class="np"><button class="btn" type="button" onclick="print()">Print the menu and prep plan</button></p>') if menu or plan else ""}<div class="hsecs">{secs}</div>'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
         hl.append((s["from"] if s["to"] >= today else "9" + s["from"], f'<a class="card kv" href="{u}"><b>{e(name)}</b><small>{e(s["eyebrow"])} · {n_cards} tech cards</small></a>'))

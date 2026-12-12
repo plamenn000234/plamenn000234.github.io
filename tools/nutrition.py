@@ -7,6 +7,21 @@ Alcohol is counted as 7 kcal/g through the fourth column (kcal override) where i
 import re
 
 T = [
+    # ---- 10.12.2026 service pack ----
+    (r"^mixed (?:wild )?mushrooms", 3, 0.4, 3.5, [], 2),
+    (r"^khmeli suneli", 12, 10, 45, [], 2),
+    (r"^ceylon black tea|^lightly roasted arabica|^mauby bark", 0, 0, 0, [], 2),
+    (r"^mexican chocolate", 4, 15, 75, [], 2),
+    (r"^lime sorbet|^lemon sorbet", 0.1, 0, 30, [], 2),
+    (r"stone bass", 19, 2, 0, [4], 0),
+    (r"^lychees?\b", 0.8, 0.4, 17, [], 2),
+    (r"^massaman curry paste, vegan", 2, 8, 14, [], 2),
+    (r"^hazelnut gelato", 4.5, 13, 26, [7, 8], 1),
+    (r"^kettle crisps|^potato crisps", 6.5, 30, 55, [], 2),
+    (r"^tortilla chips", 7, 24, 63, [], 2),
+    (r"^hearts? of palm|^palm hearts?", 2.5, 0.6, 4, [], 2),
+    (r"^amchur", 2.5, 2, 65, [], 2),
+    (r"^whole green moong|^green moong beans", 24, 1.2, 60, [], 2),
     # ---- 07.12.2026 Irish & Jewish holiday cards ----
     (r"carrageen", 1.5, 0.2, 12, [], 2),
     (r"\bmatz[oa]h?\b", 10, 1.5, 78, [1], 2),
@@ -110,7 +125,8 @@ T = [
     (r"^vitamin c|^ascorbic acid", 0, 0, 0, [], 2),
     (r"^(?:mint|herb|chive|dill|parsley|coriander|tarragon) oil", 0.2, 90, 0.5, [], 2),
     (r"^p[aâ]te bris[ée]e", 6, 27, 50, [1, 7], 1),
-    (r"^tapioca crackers?|^prawn crackers?", 1, 20, 70, [], 2),
+    (r"^prawn crackers?|^shrimp crackers?|krupuk udang", 1, 20, 70, [2], 0),  # made with prawns (10.12: was vegan)
+    (r"^tapioca crackers?", 1, 20, 70, [], 2),
     (r"^tempura (?:flour|batter mix)", 9, 1, 77, [1], 2),
     (r"^chicken oysters?", 19, 9, 0, [], 0),
     (r"^mint jelly|^mint sauce, sweet", 0.2, 0, 65, [], 2),
@@ -377,7 +393,7 @@ T = [
     (r"^green curry paste, vegan", 2, 5, 12, [], 2),
     (r"^coconut yoghurt", 1, 13, 6, [], 2),
     (r"^puff pastry, vegan", 6, 25, 40, [1], 2),
-    (r"^goat's curd", 9, 14, 3, [7], 1),
+    (r"^goat'?s? curd", 9, 14, 3, [7], 1),
     (r"^basil pesto", 5, 45, 5, [7, 8], 1),
     (r"^basil oil", 0.2, 90, 0.5, [], 2),
     (r"^mandarin pancakes", 8, 4, 50, [1], 2),
@@ -440,7 +456,7 @@ T = [
     (r"perilla seed", 18, 40, 20, [], 2),
     (r"corn syrup|rice syrup|jocheong", 0, 0, 77, [], 2),
     (r"ginger-garlic paste|ginger garlic paste", 2, 0.5, 18, [], 2),
-    (r"\bpaneer\b|\bchhena\b", 18, 21, 3, [7], 2),
+    (r"\bpaneer\b|\bchhena\b", 18, 21, 3, [7], 1),
     (r"\bsemiya\b", 12, 1.5, 74, [1], 2),
     (r"matki sprouts|sprouted moth", 6, 0.5, 14, [], 2),
     (r"fenugreek leaves|methi leaves", 4.4, 0.9, 6, [], 2),
@@ -552,7 +568,7 @@ T = [
     (r"yellowtail|hamachi|\bburi\b", 23, 10, 0, [4], 0),
     (r"fish cake|kamaboko|narutomaki|chikuwa|eomuk", 12, 2, 10, [4, 1, 3], 1),
     (r"dried shrimp", 60, 3, 0, [2], 2),
-    (r"belacan|shrimp paste|terasi|kapi\b", 30, 2, 4, [2], 2),
+    (r"belacan|shrimp paste|terasi|kapi\b", 30, 2, 4, [2], 0),  # fermented shrimp: not vegetarian (10.12: was vegan)
     (r"tempeh", 19, 11, 9, [6], 2),
     (r"aburaage|fried tofu|tofu puffs|atsuage", 23, 31, 3, [6], 2),
     (r"wonton wrappers|dumpling wrappers|gyoza wrappers|spring roll (?:pastry|wrappers)|mandu wrappers", 8, 1, 55, [1], 2),

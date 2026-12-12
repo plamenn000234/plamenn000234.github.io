@@ -3,8 +3,8 @@ import worker, { tick, digest, watch, daily, backup, backupData, DAILY_UNTIL } f
 import { gunzipSync } from "node:zlib";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
-async function api(method, path, body, token) {
-  const r = await worker.fetch(new Request("http://x" + path, { method, headers: { "Content-Type": "application/json", Origin: "https://plamenn000234.github.io", ...(token ? { Authorization: "Bearer " + token } : {}) }, body: body ? JSON.stringify(body) : undefined }), E);
+async function api(method, path, body, token, extra = {}) {
+  const r = await worker.fetch(new Request("http://x" + path, { method, headers: { "Content-Type": "application/json", Origin: "https://plamenn000234.github.io", ...(token ? { Authorization: "Bearer " + token } : {}), ...extra }, body: body ? JSON.stringify(body) : undefined }), E);
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; } return { s: r.status, j, h: r.headers };
 }
 async function test(name, fn) { try { await fn(); out.push("ok   " + name); } catch (e) { failed++; out.push("FAIL " + name + "\n     " + e.message); } }
@@ -68,23 +68,9 @@ await test("certificates: issue, public check page", async () => {
   eq((await api("POST", "/certs", { title: "Food safety basics", score: 95, name: "Ivan Petrov" }, cook.token)).j.id, c.j.id, "same cert updated");
 });
 let cid;
-await test("community: share, list and search without account, report hides after 3, admin restores", async () => {
-  eq((await api("POST", "/community", { data: { name: "x", ing: [] } }, chef.token)).s, 400, "empty");
-  const p = await api("POST", "/community", { data: { name: "Grandma's banitsa", N: 8, ing: [["Filo pastry", 500], ["Sirene cheese", 400]], steps: ["Layer", "Bake"] } }, chef.token); cid = p.j.id;
-  eq((await api("GET", "/community")).j.list.map((x) => x.name), ["Grandma's banitsa"], "list");
-  eq((await api("GET", "/community?q=sirene")).j.list.length, 1, "search by ingredient");
-  eq((await api("GET", "/community?q=pizza")).j.list.length, 0, "no match");
-  eq((await api("GET", "/community/" + cid)).j.recipe.author, "Plamen", "open");
-  for (const t of [cook.token, other.token, other.token]) await api("POST", `/community/${cid}/report`, null, t);
-  eq((await api("GET", "/community")).j.list.length, 1, "2 distinct reports keep it");
-  const x = await login("4", "y@example.com", "Y"); await api("POST", `/community/${cid}/report`, null, x.token);
-  eq((await api("GET", "/community")).j.list.length, 0, "hidden after 3");
-  const admin = await login("9", "admin@example.com", "Admin");
-  eq((await api("GET", "/admin/community", null, admin.token)).j.list[0].status, "hidden", "admin sees");
-  eq((await api("GET", "/admin/community", null, chef.token)).s, 403, "not admin");
-  await api("PATCH", "/admin/community/" + cid, { status: "public" }, admin.token);
-  eq((await api("GET", "/community")).j.list.length, 1, "restored");
-  eq((await api("DELETE", "/community/" + cid, null, other.token)).s, 403, "not yours");
+await test("removed features: community, leaderboards and scores answer 404", async () => {
+  for (const [m, u] of [["GET", "/community"], ["POST", "/community"], ["GET", "/leaders?week=2026-W49"], ["POST", "/scores"], ["GET", "/admin/community"]])
+    eq((await api(m, u, m === "POST" ? { week: "2026-W49" } : null, chef.token)).s, 404, m + " " + u);
 });
 await test("error reports: anonymous, cleaned, admin only", async () => {
   await api("POST", "/err", { v: "3.0.0", e: [{ m: "x is undefined for maria@example.com", s: "index.js?v=2:10:5", r: "#r-abc?p=4" }, { m: "" }, "bad"] });
@@ -104,23 +90,16 @@ await test("anonymous stats: counts only, admin report", async () => {
   ok(w.some((x) => x.ev === "wau:work" && x.n === 1) && w.some((x) => x.ev === "f:install") && !w.some((x) => x.ev === "f:first_card"), JSON.stringify(w));
   eq((await api("GET", "/stats", null, chef.token)).s, 403, "not admin");
 });
-await test("leaderboards: kitchen sees members, public board only with a nickname", async () => {
-  const a = await login("20", "a@example.com", "Anna"), b = await login("21", "b@example.com", "Boris"), c = await login("22", "c@example.com", "Chen");
-  const k = (await api("POST", "/kitchens", { name: "Board kitchen" }, a.token)).j.kitchen; await api("POST", "/kitchens/join", { code: k.code }, b.token);
-  eq((await api("POST", "/scores", { week: "bad" }, a.token)).s, 400, "week");
-  await api("POST", "/scores", { week: "2026-W49", xp: 900, rank: 1, ws: 7, wn: 10, blitz: 12 }, a.token);
-  await api("POST", "/scores", { week: "2026-W49", xp: 300, rank: 0, ws: 9, wn: 10, blitz: 5 }, b.token);
-  await api("POST", "/scores", { week: "2026-W49", xp: 950, rank: 1, ws: 4, wn: 10, blitz: 3 }, a.token);
-  await api("POST", "/scores", { week: "2026-W49", xp: 5000, rank: 3, ws: 99, wn: 10 }, c.token);
-  const ks = (await api("GET", `/kitchens/${k.id}/scores?week=2026-W49`, null, b.token)).j.list;
-  eq(ks.map((x) => [x.name, x.ws, x.xp]), [["Boris", 9, 300], ["Anna", 7, 950]], "kitchen: best week score kept, latest xp");
-  eq((await api("GET", `/kitchens/${k.id}/scores?week=2026-W49`, null, c.token)).s, 404, "outsider");
-  eq((await api("GET", "/leaders?week=2026-W49")).j.week.length, 0, "nobody public yet");
+await test("anonymous counts: a flood from one address is dropped quietly", async () => {
+  const admin = await login("9", "admin@example.com", "Admin"), before = (await api("GET", "/stats", null, admin.token)).j.events.find((x) => x.ev === "flood")?.n || 0;
+  for (let i = 0; i < 70; i++) eq((await api("POST", "/ev", { v: "3.0.0", ev: ["flood"] }, null, { "CF-Connecting-IP": "203.0.113.7" })).j.ok, true, "always ok");
+  const n = (await api("GET", "/stats", null, admin.token)).j.events.find((x) => x.ev === "flood").n - before;
+  ok(n <= 60, "counted " + n);
+});
+await test("profile: nickname rules", async () => {
+  const a = await login("20", "a@example.com", "Anna");
   eq((await api("PATCH", "/me/profile", { nick: "x", pub: true }, a.token)).j.error, "nick", "short nick");
-  await api("PATCH", "/me/profile", { nick: "Anna <b>K", pub: true }, a.token); await api("PATCH", "/me/profile", { nick: "Chen", pub: true }, c.token);
-  const L = (await api("GET", "/leaders?week=2026-W49", null, a.token)).j;
-  eq(L.week.map((x) => [x.nick, x.ws]), [["Chen", 10], ["Anna bK", 7]], "public week, score capped at 10");
-  eq(L.me, { ws: 7, wn: 10, place: 2 }, "my place"); eq(L.xp[0].nick, "Chen", "xp board");
+  await api("PATCH", "/me/profile", { nick: "Anna <b>K", pub: true }, a.token);
   eq((await api("GET", "/me", null, a.token)).j.profile, { nick: "Anna bK", pub: true }, "profile in /me");
 });
 await test("shared tech card link: anyone opens it, HTML page, owner deletes", async () => {
@@ -192,6 +171,18 @@ await test("daily launch mail: 06 UTC, not Monday, once a day, stops after DAILY
   const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString();
   ok(/Toquebook day 2026-12-07/.test(sent[0].raw) && /Opens: \d+/.test(body) && /New cooks: installed/.test(body) && /ERRORS/.test(body), body);
 });
+await test("services enquiry: one mail with Reply-To, bad email refused, bots ignored", async () => {
+  const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
+  const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
+  const post = async (b, env = M) => { const r = await worker.fetch(new Request("http://x/enquiry", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://toquebook.app" }, body: JSON.stringify(b) }), env); return { s: r.status, j: await r.json(), h: r.headers }; };
+  const r = await post({ name: "Ana", email: "ana@example.com", kind: "Tech cards for my menu", dishes: "40 dishes", msg: "Hotel in Varna", lang: "en" });
+  eq([r.s, r.j.ok], [200, true], "sent"); eq(r.h.get("access-control-allow-origin"), "https://toquebook.app", "cors"); eq(sent.length, 1, "one mail");
+  ok(/Reply-To: ana@example.com/.test(sent[0].raw), "reply-to");
+  const body = Buffer.from(sent[0].raw.split("\r\n\r\n")[1].replace(/\r\n/g, ""), "base64").toString(); ok(/40 dishes/.test(body) && /Hotel in Varna/.test(body), body);
+  eq((await post({ email: "nope", msg: "x" })).j.error, "bad_email", "bad email");
+  eq((await post({ email: "a@b.co", msg: "x", web: "http://spam" })).j.ok, true, "bot"); eq(sent.length, 1, "bot not mailed");
+  eq((await post({ email: "a@b.co", msg: "x" }, { ...M, DIGEST: undefined })).s, 503, "no binding");
+});
 await test("weekly backup: Sunday 03 UTC, once, gzipped JSON attachment without sessions", async () => {
   const sent = []; class EM { constructor(f, t, raw) { this.f = f; this.t = t; this.raw = raw; } }
   const M = { ...E, DIGEST: { send: async (m) => sent.push(m) }, DIGEST_TO: "owner@example.com", EmailMessage: EM };
@@ -215,14 +206,52 @@ await test("uptime watch: mail after two failed rounds, once, and again when bac
   status = 200; eq((await watch(W, 1e12 + 36e5)).mailed, true, "back up: mail"); eq(sent.length, 2, "two mails");
   ok(/DOWN/.test(sent[0].raw) && /back up/.test(sent[1].raw), "subjects");
 });
+await test("classes: lessons, practice and exams; a second teacher; students join without Google", async () => {
+  const c = (await api("POST", "/classes", { name: "Group 2B" }, chef.token)).j.class;
+  const assign = [{ m: "m4", due: "2030-01-31" }, { m: "l:roux" }, { m: "p:standard-cuts", due: "bad" }, { m: "x:abc", t: "Sauces check", mods: ["m6", "m4"], n: 500, min: 1 }];
+  eq((await api("PATCH", "/classes/" + c.id, { assign }, chef.token)).j.ok, true, "assign");
+  const g = (await api("GET", "/classes/" + c.id, null, chef.token)).j;
+  eq(g.class.assign, [{ m: "m4", due: "2030-01-31" }, { m: "l:roux", due: "" }, { m: "p:standard-cuts", due: "" }, { m: "x:abc", due: "", t: "Sauces check", mods: ["m6", "m4"], n: 60, min: 5 }], "clean assign");
+  eq(g.teachers.map((x) => [x.name, x.owner]), [["Plamen", true]], "one teacher"); eq(g.class.tcode, "", "no teacher code yet");
+  // second teacher joins with the teacher code, sees the class and the students, can't delete it
+  await api("PATCH", "/classes/" + c.id, { teacherCode: true }, chef.token);
+  const tc = (await api("GET", "/classes/" + c.id, null, chef.token)).j.class.tcode; ok(/^T[A-Z0-9]{5}$/.test(tc), "teacher code " + tc);
+  eq((await api("PATCH", "/classes/" + c.id, { teacherCode: true }, cook.token)).s, 403, "outsider");
+  eq((await api("POST", "/classes/join", { code: tc }, cook.token)).j.class.role, "teacher", "joined as teacher");
+  eq((await api("GET", "/classes", null, cook.token)).j.list.map((x) => x.role), ["teacher"], "list role");
+  eq((await api("PATCH", "/classes/" + c.id, { teacherCode: true }, cook.token)).s, 403, "only the owner makes teacher codes");
+  eq((await api("DELETE", "/classes/" + c.id, null, cook.token)).s, 403, "co-teacher can't delete");
+  // a student joins with the class code and a name only
+  eq((await api("POST", "/classes/join-guest", { code: "nope", name: "Lena" })).j.error, "bad_code", "bad code");
+  eq((await api("POST", "/classes/join-guest", { code: c.code, name: " " })).j.error, "name", "name needed");
+  const st = (await api("POST", "/classes/join-guest", { code: c.code.toLowerCase(), name: "Lena Student" })).j; ok(st.token && st.user.email === "" && st.class.role === "student", "guest");
+  eq((await api("GET", "/me", null, st.token)).j.admin, false, "a student account is never admin");
+  eq((await api("PUT", "/classes/" + c.id + "/progress", { prog: { done: 3 } }, st.token)).j.ok, true, "progress");
+  const v = (await api("GET", "/classes/" + c.id, null, cook.token)).j; eq(v.students.map((x) => [x.name, x.guest, x.prog.done]), [["Lena Student", true, 3]], "co-teacher sees students");
+  eq(v.teachers.length, 2, "two teachers"); eq(v.class.tcode, "", "co-teacher doesn't see the teacher code");
+  eq((await api("GET", "/classes/" + c.id, null, st.token)).j.class.role, "student", "student view");
+  eq((await api("DELETE", "/classes/" + c.id + "/teachers/" + cook.user.id, null, st.token)).s, 403, "student can't remove a teacher");
+  eq((await api("DELETE", "/classes/" + c.id + "/teachers/" + cook.user.id, null, cook.token)).j.ok, true, "co-teacher leaves");
+  eq((await api("GET", "/classes/" + c.id, null, cook.token)).s, 403, "gone");
+  eq((await api("DELETE", "/me", null, st.token)).j.ok, true, "student deletes the account");
+  eq((await api("GET", "/classes/" + c.id, null, chef.token)).j.students.length, 0, "no students");
+  eq((await api("DELETE", "/classes/" + c.id, null, chef.token)).j.ok, true, "owner deletes");
+});
 await test("delete account removes data and owned kitchens; sign out", async () => {
   eq((await api("DELETE", "/me", null, chef.token)).j.ok, true, "delete");
   eq((await api("GET", "/me", null, chef.token)).s, 401, "session gone");
-  eq((await api("GET", "/community")).j.list.length, 0, "posts gone");
   eq((await api("POST", "/kitchens/join", { code }, other.token)).j.error, "bad_code", "kitchen gone");
   await api("POST", "/auth/logout", null, other.token); eq((await api("GET", "/me", null, other.token)).s, 401, "logged out");
 });
 await test("photo import is off without a key", async () => { eq((await api("POST", "/import", { image: "x" })).j.error, "not_enabled", "import"); });
+await test("Sentry tunnel only for the app project; PostHog proxy only for intake paths", async () => {
+  const st = (b) => worker.fetch(new Request("http://x/st", { method: "POST", body: b }), E).then((r) => r.status);
+  eq(await st('{"dsn":"https://e6277bfff4620a8a435db1bdc4b6e3a9@o4512571812937728.ingest.de.sentry.io/4512571847540816"}\n{}\n'), 200, "app");
+  eq(await st('{"dsn":"https://abc@o1.ingest.sentry.io/42"}\n{}\n'), 403, "other");
+  eq(await st("not json"), 400, "bad");
+  const ph = (p, m = "POST") => worker.fetch(new Request("http://x" + p, { method: m, body: m === "POST" ? "{}" : undefined }), E).then((r) => r.status);
+  eq(await ph("/ph/i/v0/e/"), 200, "intake"); eq(await ph("/ph/api/projects/1", "GET"), 404, "api closed");
+});
 await test("real Google token shape: RS256 signature, audience, expiry", async () => {
   const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
   const jwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "k1", alg: "RS256" };

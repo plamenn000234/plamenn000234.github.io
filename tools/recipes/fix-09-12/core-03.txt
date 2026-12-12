@@ -1,0 +1,32 @@
+@@ 66627882 | Venison stew
+- Braise covered 160 °C 2 h – 2 h 30 min until tender; => Braise covered 160 °C 2 h – 2 h 30 min until tender (core ≥ 75 °C);
+@@ 44b245e9 | Rabbit rillettes
+- covered at 130 °C 3 h until falling apart. => covered at 130 °C 3 h until falling apart (core ≥ 75 °C).
+@@ 23488f5f | Wild boar carnitas
+- at 140 °C covered 3 h until tender; => at 140 °C covered 3 h until tender (core ≥ 75 °C; wild boar is always cooked through);
+@@ 72eaea7c | Shah plov
+- braise 1 h; add chestnuts => braise 1 h until tender (core ≥ 75 °C); add chestnuts
+@@ 1056ab94 | Fiakergulasch
+- braise covered 2 h 30 min until tender and glossy; => braise covered 2 h 30 min until tender and glossy (core ≥ 75 °C);
+@@ a23ec957 | Königsberger Klopse
+- poach in barely simmering salted stock 12 min. => poach in barely simmering salted stock 12 min to core ≥ 75 °C.
+@@ 724447b6 | Sauerbraten
+- Braise covered 160 °C 3 h until tender; rest. => Braise covered 160 °C 3 h until tender (core ≥ 75 °C); rest.
+@@ 0fcd97ac | Rouladen
+- braise covered 160 °C 1 h 45 min. => braise covered 160 °C 1 h 45 min until tender (core ≥ 75 °C).
+@@ ae0d6289 | Gaisburger Marsch
+- add vegetables for the last hour. => add vegetables for the last hour; the shin is tender and at core ≥ 75 °C.
+@@ 79ca2b70 | Patsas
+- Return the meat to the broth; bring back to a simmer; season. => Return the meat to the broth; bring back to a simmer (core ≥ 75 °C); season.
+@@ 4ecf39f1 | Bavette
+- Grill very hot 2–3 min each side (rare to medium-rare only; overcooked bavette is tough); => Grill very hot 2–3 min each side to core 50–52 °C rare or 55–57 °C medium-rare (no further; overcooked bavette is tough);
+@@ edd56062 | Flat iron
+- Grill hot 3 min each side to medium-rare; => Grill hot 3 min each side to medium-rare (core 55–57 °C);
+@@ ef395a9a | Shabu-shabu
+- pork always cooked until no pink remains; => pork always cooked until no pink remains (1 min at 90–95 °C, core ≥ 75 °C);
+@@ ec4f4aee | Ishiyaki
+- Guests sear 20–30 s per side on the stone. => Guests sear 20–30 s per side on the stone: whole-muscle striploin, seared on every face, core 50–57 °C (rare to medium-rare).
+@@ 9950fc5f | Samgyeopsal
+- cooked through (no pink); => cooked through (no pink, core ≥ 75 °C);
+@@ 44019eeb | Yakiniku
+- plain salt-and-lemon cuts first, marinated cuts after. => plain salt-and-lemon cuts first, marinated cuts after; whole-muscle slices to at least medium-rare (core 55–57 °C), tongue and short rib cooked through.

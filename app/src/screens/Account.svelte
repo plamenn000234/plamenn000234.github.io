@@ -51,7 +51,7 @@
     </section>
   {:else}
     {@const u = cloud.a.user!}
-    <section class="card pad st who"><span class="av">{u.name.slice(0, 1).toUpperCase()}</span><span><b>{u.name}</b><small>{u.email}</small></span></section>
+    <section class="card pad st who"><span class="av">{u.name.slice(0, 1).toUpperCase()}</span><span><b>{u.name}</b><small>{u.email || tx("Student account: joined a class with a code")}</small></span></section>
     <section class="card pad st">
       <h2>{tx("Cloud copy")}</h2>
       <p class="note">{cloud.a.syncAt ? "Last synced " + fmtD(cloud.a.syncAt, true) : "Not saved yet."} {tx("The cloud copy holds the same as “Back up everything”.")}</p>

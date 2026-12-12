@@ -12,7 +12,8 @@ export function d1() {
     all: async () => ({ results: db.prepare(sql).all(...args) }),
     run: async () => { const r = db.prepare(sql).run(...args); return { meta: { changes: r.changes } }; },
   });
-  return { prepare: (sql) => stmt(sql) };
+  // D1's batch: the statements one after another (D1 runs them in one transaction)
+  return { prepare: (sql) => stmt(sql), batch: async (list) => { const out = []; for (const x of list) out.push(await x.run()); return out; } };
 }
 export function env(extra = {}) { return { DB: d1(), DEV_AUTH: "1", GOOGLE_CLIENT_ID: "dev", ADMIN_EMAILS: "admin@example.com", ...extra }; }
 

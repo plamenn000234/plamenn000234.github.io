@@ -1,10 +1,12 @@
 name: Toquebook 3.0 checks
 on:
   pull_request:
-    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "r/**", "tools/build_site.py", "tools/site_extra.py", "tools/export_site_data.mjs", "tools/site-data/**", "tools/es_*.py", ".github/workflows/v3.yml"]
+    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "lessons/**", "r/**", "tools/build_site.py", "tools/site_extra.py", "tools/export_site_data.mjs", "tools/site-data/**", "tools/es_*.py", ".github/workflows/v3.yml"]
   push:
     branches: [main]
     paths: ["app/**", "v3/**"]
+  # the Deploy workflow runs these same checks first and uploads only when they pass
+  workflow_call:
 jobs:
   check:
     runs-on: ubuntu-latest

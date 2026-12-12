@@ -9,6 +9,14 @@
   // Data Saver or a slow connection: the still picture stays (the live flame costs ~1 MB)
   try { var c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ""))) return; } catch (e) {}
 
+  // on a phone the page shows the still pictures first and loads the Rive runtime (~1 MB) only after the first scroll or tap
+  function gate(f) {
+    var ph = false; try { ph = matchMedia("(max-width:700px)").matches; } catch (e) {}
+    if (!ph || window.__rvgo) return f();
+    var ev = ["scroll", "pointerdown", "keydown", "touchstart"], done = 0;
+    function g() { if (done) return; done = 1; window.__rvgo = 1; ev.forEach(function (x) { removeEventListener(x, g); }); f(); }
+    ev.forEach(function (x) { addEventListener(x, g, { passive: true }); });
+  }
   function idle(f) { "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400); }
   function start() {
     // one runtime for the page: ui.js (the hero ticket, the holiday countdown) may be loading it already
@@ -40,11 +48,11 @@
     var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); f(); } }, { rootMargin: "200px" });
     els.forEach(function (el) { io.observe(el); });
   }
-  function go() { idle(function () { whenSeen(start); }); }
+  function go() { gate(function () { idle(function () { whenSeen(start); }); }); }
   if (document.readyState === "complete") go(); else addEventListener("load", go);
 
   function mount(R, el, buf) {
-    var cv = document.createElement("canvas"), r, inp = {}, base = +(el.dataset.mood || 0), mood = base, back = 0, visible = true;
+    var cv = document.createElement("canvas"), r, inp = {}, base = +(el.dataset.mood || 0), mood = base, back = 0, visible = true, quiet = false;
     // size set here too: without it a canvas the page CSS does not reach would grow with every resize
     cv.style.cssText = "position:absolute;display:block;width:138%;height:186.5%;left:-20.1%;top:-66.6%";
     el.appendChild(cv);
@@ -52,7 +60,7 @@
     function fire(n) { if (inp[n]) inp[n].fire(); }
     function setMood(v, hold) { mood = v; set("mood", v); clearTimeout(back); back = hold ? setTimeout(function () { back = 0; setMood(base); }, hold) : 0; }
     r = new R.Rive({
-      buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: true, autoBind: true,
+      buffer: buf.slice(0), canvas: cv, artboard: "Fuego", stateMachines: "Fuego", autoplay: true, autoBind: true, useOffscreenRenderer: true,
       layout: new R.Layout({ fit: R.Fit.Contain, alignment: R.Alignment.Center }),
       onLoad: function () {
         r.resizeDrawingSurfaceToCanvas();
@@ -72,7 +80,7 @@
       // the eyes follow the mouse or finger, then look around on their own again
       var raf = 0, rest = 0, px = 0, py = 0;
       function look() {
-        raf = 0; if (!visible) return;
+        raf = 0; if (!visible || quiet) return;
         var b = cv.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.45;
         var k = function (v) { return Math.max(-100, Math.min(100, v)); };
         set("lookX", k((px - cx) / Math.max(160, b.width * 2) * 100));
@@ -108,7 +116,9 @@
       });
 
       // no drawing while he is off screen
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) r.play(); else r.pause(); }).observe(cv);
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !quiet) r.play(); else r.pause(); }).observe(cv);
+      // the home search dropdown covers him on a phone: no drawing while it is open, so typing stays smooth
+      document.addEventListener("tq:quiet", function (ev) { quiet = !!ev.detail; if (quiet) r.pause(); else if (visible) r.play(); });
     }
   }
 })();

@@ -1,7 +1,7 @@
 // Learning games, all on the device: XP and brigade ranks, badges, the weekly challenge, 60-second blitz,
 // a streak freeze, the daily goal and team challenges by link. Stored in bb-learn under `game` (new field; 2.x ignores it).
 import { LP, dayKey, DAY, shuf, streakNow, passed, addMiss, SITE } from "./learnProgress.svelte";
-import { LD, type Module } from "./learn";
+import { LD, allQs, type Module } from "./learn";
 import { read, KEYS } from "./store.svelte";
 
 export interface WeekRes { s: number; n: number; at: number }
@@ -61,8 +61,8 @@ export function beforeDaily() {
 export function afterDaily() { const g = G(); g.best = Math.max(g.best, LP.v.streak.n); LP.save(); }
 
 /* ---------- questions from every module test ---------- */
-export type Q = { m: Module; i: number; q: string; o: string[]; a: number };
-export const allQ = (): Q[] => LD.mods.flatMap((m) => m.quiz.map((x, i) => ({ m, i, q: x[0], o: x[1], a: x[2] })));
+export type Q = { k: string; m: Module; q: string; o: string[]; a: number };
+export const allQ = (): Q[] => allQs().map(({ k, m, x }) => ({ k, m, q: x[0], o: x[1], a: x[2] }));
 /** The same 10 questions for every cook this week. */
 export function weekQs(week = isoWeek()): Q[] { const A = allQ(); return shuf(A.length, "week" + week).slice(0, 10).map((k) => A[k]); }
 export function saveWeek(week: string, s: number, n: number) {
@@ -71,7 +71,7 @@ export function saveWeek(week: string, s: number, n: number) {
   act(); LP.save();
 }
 export function saveBlitz(score: number) { const g = G(); g.blitz = Math.max(g.blitz, score); act(); LP.save(); }
-export function wrong(q: Q) { addMiss(q.m.id, q.i); }
+export function wrong(q: Q) { addMiss(q.k); }
 
 /* ---------- XP and ranks ---------- */
 export const RANKS: [name: string, short: string, xp: number][] = [
@@ -81,6 +81,7 @@ export function xp() {
   const v = LP.v, g = G();
   let x = Object.keys(v.done).length * 20;
   for (const r of Object.values(v.quiz)) { if (r.pass) x += 100; if (r.best === 100) x += 50; }
+  for (const r of Object.values(v.exam || {})) if (r.pass) x += 300; // a passed level exam
   x += g.cards * 10 + g.best * 5 + g.fixed * 5 + Math.min(g.blitz, 40) * 5;
   for (const w of Object.values(g.week)) x += w.s * 10;
   const sq = read<any>(KEYS.season, {}).quiz || {}; for (const p of Object.values(sq)) if ((p as number) >= 80) x += 50;
@@ -105,7 +106,7 @@ export const BADGES: Badge[] = [
   { id: "perfect", name: "Perfect test", how: "Score 100 % in a test", mark: "★", got: perfect },
   { id: "test5", name: "5 tests", how: "Pass 5 module tests", mark: "5", got: () => nPass() >= 5 },
   { id: "test10", name: "10 tests", how: "Pass 10 module tests", mark: "10", got: () => nPass() >= 10 },
-  { id: "course", name: "Course complete", how: "Pass all 20 tests", mark: "20", got: () => LD.mods.length > 0 && LD.mods.every((m) => passed(m.id)) },
+  { id: "course", name: "Course complete", how: "Pass every module test", mark: "All", got: () => LD.mods.length > 0 && LD.mods.every((m) => passed(m.id)) },
   { id: "s3", name: "3-day streak", how: "Card of the day 3 days running", mark: "3", got: () => G().best >= 3 },
   { id: "s7", name: "7-day streak", how: "A week without a gap", mark: "7", got: () => G().best >= 7 },
   { id: "s30", name: "30-day streak", how: "A month without a gap", mark: "30", got: () => G().best >= 30 },

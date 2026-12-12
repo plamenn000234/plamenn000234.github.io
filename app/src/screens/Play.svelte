@@ -106,13 +106,13 @@
   {:else if id === "blitz"}
     <div class="head"><p class="eyebrow">{tx("60 seconds")}</p><h1>{tx("Blitz")}</h1></div>
     {#if bState === "idle"}
-      <section class="card pad bz"><p>{tx("Answer as many questions as you can in 60 seconds. Questions come from all 20 modules. 5 XP for each right answer in your best run.")}</p>
+      <section class="card pad bz"><p>{tx("Answer as many questions as you can in 60 seconds. Questions come from every module. 5 XP for each right answer in your best run.")}</p>
         {#if G().blitz}<p class="note">{tx("Your best:")} {G().blitz}</p>{/if}<div><Button kind="pri" icon="play" onclick={startBlitz}>{tx("Start")}</Button></div></section>
     {:else if bState === "run" && cur}
       <div class="bh"><span class="t num" class:low={left <= 10}>{left}</span><span class="sc num">{score} right</span></div>
       <div class="bar"><i style="width:{(left / 60) * 100}%"></i></div>
       <section class="card pad bq {flash}"><p class="q">{cur.q}</p>
-        <div class="opts">{#each shuf(cur.o.length, cur.m.id + cur.i + seen) as j (j)}<button onclick={() => answer(j)}>{cur.o[j]}</button>{/each}</div></section>
+        <div class="opts">{#each shuf(cur.o.length, cur.k + seen) as j (j)}<button onclick={() => answer(j)}>{cur.o[j]}</button>{/each}</div></section>
       <div class="acts"><Button onclick={stopBlitz}>{tx("Stop")}</Button></div>
     {:else}
       <section class="res card"><b class="num">{score}<small> right</small></b><p>{seen} {tx("questions in 60 seconds. Best:")} {G().blitz}.</p>

@@ -7,6 +7,7 @@
   import { t as tx } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import Icon from "../ui/Icon.svelte";
+  import { LEARN_N } from "../core/learnCount";
   import Dish from "../ui/Dish.svelte";
   import { TOOLS } from "../tools/registry.svelte";
   import { toolFavs, recent, favs, ord, compute } from "../core/kitchen.svelte";
@@ -137,7 +138,7 @@
   {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>{tx("Continue")}</h2></div>
     <div class="list group cont">
       {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={last.ty[1]} size={44} /><span><b>{last.t}</b><small>{tx("Last opened ·")} {D.folders[last.f][0]}</small></span><Icon name="fwd" size={16} /></a>{/if}
-      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>{tx("Learn")}</b><small>{lessonsDone} {tx("of 118 lessons done")}</small></span><Icon name="fwd" size={16} /></a>{/if}
+      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>{tx("Learn")}</b><small>{lessonsDone} {tx("of")} {LEARN_N.lessons} {tx("lessons done")}</small></span><Icon name="fwd" size={16} /></a>{/if}
     </div></section>{/if}
 
   {#if rec.length > 1}
@@ -147,7 +148,7 @@
 
   <section class="sec two">
     {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
-    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{tx("20 modules, 118 lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
+    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
   </div></div>

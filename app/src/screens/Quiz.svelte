@@ -1,6 +1,8 @@
 <script lang="ts" module>
   // Answers stay while the app is open, like in 2.x, so leaving the test does not lose them.
-  const QA: Record<string, { a: Record<number, number>; sub: boolean; o: number[][] }> = {};
+  // Each attempt draws its questions from the module bank (test questions + lesson checks).
+  const QA: Record<string, { qs: Q[]; a: Record<number, number>; sub: boolean; o: number[][] }> = {};
+  const mix = (n: number) => { const a = [...Array(n).keys()]; for (let k = n - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [a[k], a[r]] = [a[r], a[k]]; } return a; };
 </script>
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
@@ -13,7 +15,7 @@
   import Empty from "../ui/Empty.svelte";
   import Fuego from "../ui/Fuego.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
-  import { LD, type Module } from "../core/learn";
+  import { LD, modQs, TEST_N, type Module, type Q } from "../core/learn";
   import { LP, submitQuiz, takeTask, certPdf } from "../core/learnProgress.svelte";
   import { makePdf, fileBase } from "../core/files";
   import { toast } from "../core/ui.svelte";
@@ -25,10 +27,11 @@
     untrack(() => { const by = takeTask("quiz", id, q); history.replaceState(null, "", "#quiz-" + id); router.hash = "#quiz-" + id; if (by) toast.show(by + " sent you this test"); });
   });
   function st(m: Module) {
-    return (QA[m.id] ||= { a: {}, sub: false, o: m.quiz.map((x) => { const a = [...x[1].keys()]; for (let k = a.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [a[k], a[r]] = [a[r], a[k]]; } return a; }) });
+    if (!QA[m.id]) { const B = modQs(m); const qs = mix(B.length).slice(0, TEST_N).map((i) => B[i]); QA[m.id] = { qs, a: {}, sub: false, o: qs.map((q) => mix(q.x[1].length)) }; }
+    return QA[m.id];
   }
   function pick(m: Module, i: number, j: number) { const s = st(m); if (s.sub) return; s.a[i] = j; rev++; }
-  function check(m: Module) { const s = st(m); s.sub = true; submitQuiz(m, s.a); rev++; window.scrollTo({ top: 0, behavior: "smooth" }); }
+  function check(m: Module) { const s = st(m); s.sub = true; submitQuiz(m, s.qs, s.a); rev++; window.scrollTo({ top: 0, behavior: "smooth" }); }
   function reset(m: Module) { delete QA[m.id]; rev++; window.scrollTo(0, 0); }
   function cert(m: Module) {
     LP.v.name = LP.v.name.trim(); LP.save();
@@ -41,9 +44,9 @@
   <div class="page">
     {#if !m}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty title={tx("Test not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
-      {@const s = { ...st(m), rev }}{@const n = m.quiz.length}{@const ok = m.quiz.filter((x, i) => s.a[i] === x[2]).length}{@const sc = Math.round((ok / n) * 100)}{@const pass = sc >= 80}{@const q = LP.v.quiz[m.id]}
+      {@const s = { ...st(m), rev }}{@const n = s.qs.length}{@const bank = modQs(m).length}{@const ok = s.qs.filter((x, i) => s.a[i] === x.x[2]).length}{@const sc = Math.round((ok / n) * 100)}{@const pass = sc >= 80}{@const q = LP.v.quiz[m.id]}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
-      <LearnHead crumb="Module {m.n} · Test" title={m.t} stats={[["Questions", n], ["Pass mark", "80%"], ["Best score", q ? q.best + "%" : "–"]]} />
+      <LearnHead crumb="Module {m.n} · Test" title={m.t} stats={[["Questions", bank > n ? n + " of " + bank : n], ["Pass mark", "80%"], ["Best score", q ? q.best + "%" : "–"]]} />
       <div class="qb">
         <Assign k={"q:" + m.id} mode="banner" />
         {#if s.sub}<div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={64} mood={pass ? 0 : 1} cue={pass ? "celebrate" : undefined} />{/if}<div><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes."}</p></div></div>{/if}
@@ -51,7 +54,7 @@
           <div class="cf card pad"><label class="tf"><span>{tx("Name on the certificate")}</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(m)}>{tx("Certificate PDF")}</Button></div>
         {/if}
         <ol class="qz">
-          {#each m.quiz as x, i}
+          {#each s.qs as { x }, i}
             <li class="card"><p>{x[0]}</p><div class="opts">
               {#each s.o[i] as j}<button class:sel={s.a[i] === j} class:right={s.sub && j === x[2]} class:wrong={s.sub && s.a[i] === j && j !== x[2]} aria-pressed={s.a[i] === j} disabled={s.sub} onclick={() => pick(m, i, j)}>{x[1][j]}</button>{/each}
             </div></li>

@@ -6,7 +6,7 @@
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Assign from "../ui/Assign.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { LD } from "../core/learn";
+  import { LD, levelOf, modQs, TEST_N } from "../core/learn";
   import { LP, modDone, certPdf } from "../core/learnProgress.svelte";
   import { makePdf, fileBase } from "../core/files";
   import { toast } from "../core/ui.svelte";
@@ -23,15 +23,16 @@
     {#if !m}<Empty title={tx("Module not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const d = modDone(m)}{@const q = LP.v.quiz[m.id]}{@const nx = m.L.find((l) => !LP.v.done[l.id]) || m.L[0]}
-      <LearnHead crumb="Module {m.n} · {m.L.length} lessons" title={m.t} stats={[["Lessons done", d + " of " + m.L.length], ["Test", m.quiz.length + " questions"], ["Best score", q ? q.best + "%" : "–"]]}>
+      <LearnHead ic={m.id} crumb="{levelOf(m.id)?.t ? levelOf(m.id)?.t.split(' · ')[0] + ' · ' : ''}Module {m.n} · {m.L.length} lessons" title={m.t} stats={[["Lessons done", d + " of " + m.L.length], ["Test", Math.min(TEST_N, modQs(m).length) + " questions"], ["Best score", q ? q.best + "%" : "–"]]}>
         <Button kind="pri" href="#l-{nx.id}" icon="cap">{d ? (d === m.L.length ? "Review lessons" : "Continue") : "Start module"}</Button>
         <Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Take the test")}</Button>
         {#if q?.pass}<Button icon="pdf" onclick={() => cert(m)}>{tx("Certificate")}</Button>{/if}
+        <Button icon="pdf" onclick={() => makePdf("Paper_test_Module_" + m.n + ".pdf", async () => (await import("../core/printables")).moduleTestPdf(m))}>{tx("Paper test")}</Button>
       </LearnHead>
       <div class="asg"><Assign k={"q:" + m.id} /></div>
       <ol class="ls group">
         {#each m.L as l, i}{@const ok = !!LP.v.done[l.id]}
-          <li><a href="#l-{l.id}" class:ok><span class="n">{#if ok}<Icon name="check" size={16} />{:else}{i + 1}{/if}</span><span class="t"><b>{l.t}</b><small>{l.k}</small></span>{#if l.tool}<Icon name="calc" size={18} />{/if}<Icon name="fwd" size={16} /></a></li>
+          <li><a href="#l-{l.id}" class:ok><span class="n">{#if ok}<Icon name="check" size={16} />{:else}{i + 1}{/if}</span><span class="t"><b>{l.t}</b><small>{l.k}</small>{#if l.d || l.pr && LP.v.prac?.[l.id]?.by}<span class="tg">{#if l.d}<i>{tx("In depth")}</i>{/if}{#if LP.v.prac?.[l.id]?.by}<i class="sg">{tx("Signed off")}</i>{/if}</span>{/if}</span>{#if l.tool}<Icon name="calc" size={18} />{/if}<Icon name="fwd" size={16} /></a></li>
         {/each}
       </ol>
     {/if}
@@ -44,5 +45,6 @@
   .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--sunk); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); }
   .ok .n { background: var(--ok); color: #fff; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-size: 15.5px; font-weight: 600; } .t small { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tg { display: flex; gap: 6px; margin-top: 4px; } .tg i { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 6px; } .tg i.sg { color: var(--ok); background: var(--ok-soft); }
   .ls a :global(svg) { color: var(--muted); flex: none; }
 </style>

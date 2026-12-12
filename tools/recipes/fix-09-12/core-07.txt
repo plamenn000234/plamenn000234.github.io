@@ -1,0 +1,11 @@
+@@ 3673b7e5 | Sous-vide beef cheeks
+- vacuum; cook 68 °C 24 h. => vacuum; cook 68 °C 24 h (core 68 °C, record bath temperature).
+- regenerate cheeks 60 °C 45 min; => regenerate cheeks in the bag at 68 °C 45 min to core 68 °C;
+@@ cdedcb8a | Sous-vide lamb rump
+- Cook at 56 °C 2 h (record bath temperature). => Cook at 56 °C 2 h to core 56 °C, pink (record bath temperature).
+@@ 098cbd99 | Sous-vide pork tenderloin
+- Cook at 60 °C 2 h (record bath temperature; whole muscle, pink by design). => Cook at 60 °C 2 h (record bath temperature): core 60 °C held at least 45 min pasteurises the whole-muscle tenderloin, pink by design.
+@@ ca6baa3f | Low-FODMAP bolognese
+- tomatoes, oregano; simmer 1 h. => tomatoes, oregano; simmer 1 h (core ≥ 75 °C).
+@@ b503d7df | Tortas ahogadas
+- bay 150 °C 2 h 30 min; crisp; pull. => bay 150 °C 2 h 30 min until tender (core ≥ 75 °C); crisp; pull.

@@ -254,11 +254,17 @@ await test("learn: lesson with diagram, mark done, test, mistakes, card of the d
   assert((await p.evaluate(() => location.hash)) === "#l-standard-cuts", "query not stripped");
   await p.waitForSelector("text=From Chef Ivan");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/lesson.png", fullPage: true });
+  // check yourself: three questions under the lesson, answered at once; a wrong one goes to Repeat mistakes
+  assert((await p.locator(".chk li").count()) === 3, "lesson check");
+  for (let i = 0; i < 3; i++) await p.locator(".chk li").nth(i).locator(".opts button").last().click();
+  await p.waitForSelector(".chk .res");
+  const lm = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-learn")).miss));
+  assert(lm.every((k) => k.startsWith("l:standard-cuts:")), "lesson misses " + lm);
   await p.click("button:has-text('Mark as done')"); await p.waitForTimeout(300);
   const lp = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")));
   assert(lp.done["standard-cuts"] > 0 && lp.tasks["l:standard-cuts"].by === "Chef Ivan", "bb-learn " + JSON.stringify(lp).slice(0, 200));
   await p.goto(BASE + "#quiz-" + mid); await p.waitForSelector(".qz li");
-  const n = await p.locator(".qz li").count();
+  const n = await p.locator(".qz li").count(); assert(n === 15, "test draws 15 from the bank, got " + n);
   for (let i = 0; i < n; i++) await p.locator(".qz li").nth(i).locator(".opts button").first().click();
   await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res");
   const q = await p.evaluate((mid) => JSON.parse(localStorage.getItem("bb-learn")).quiz[mid], mid); assert(q && typeof q.best === "number", "quiz not saved");
@@ -268,6 +274,27 @@ await test("learn: lesson with diagram, mark done, test, mistakes, card of the d
   if (SHOTS) await p.screenshot({ path: SHOTS + "/learn.png", fullPage: true });
   const miss = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-learn")).miss).length);
   if (miss) { await p.goto(BASE + "#review"); await p.waitForSelector(".qz li"); }
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("station practice, level exam and skills passport", async () => {
+  const p = await page(); await p.goto(BASE + "#l-standard-cuts"); await ready(p); await p.waitForSelector(".sp .cr li");
+  // the sign-off waits until every point is ticked; the tech cards to practise on are listed
+  assert(await p.locator(".sp button:has-text('Chef sign-off')").isDisabled(), "sign-off before ticks");
+  await p.waitForSelector(".sp .group a"); const nc = await p.locator(".sp .cr li").count();
+  for (let i = 0; i < nc; i++) await p.locator(".sp .cr li button").nth(i).click();
+  await p.click(".sp button:has-text('Chef sign-off')"); await p.fill(".sp input[placeholder^='Name and role']", "Chef Ana Ruiz"); await p.click(".sp button:has-text('Accept the work')");
+  await p.waitForSelector(".sp .sg:has-text('Accepted by Chef Ana Ruiz')");
+  const pr = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).prac["standard-cuts"]); assert(pr.by === "Chef Ana Ruiz" && pr.c.length === nc, "prac " + JSON.stringify(pr));
+  // level exam: 40 questions from the level, a timer, one attempt a day
+  await p.goto(BASE + "#exam-l3"); await p.click("button:has-text('Start the exam')"); await p.waitForSelector(".tm b");
+  const n = await p.locator(".qz li").count(); assert(n === 40, "exam has 40 questions, got " + n);
+  for (let i = 0; i < n; i++) await p.locator(".qz li").nth(i).locator(".opts button").first().click();
+  await p.click("button:has-text('Finish the exam')"); await p.waitForSelector(".res b");
+  const ex = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).exam.l3); assert(typeof ex.last === "number" && ex.day, "exam " + JSON.stringify(ex));
+  await p.reload(); await p.waitForSelector("text=Next attempt tomorrow"); assert(!(await p.locator("button:has-text('Start the exam')").count()), "second try the same day");
+  await p.goto(BASE + "#learn"); await p.waitForSelector(".exm"); await p.waitForSelector(".pp:has-text('Skills signed: 1')");
+  await p.fill(".pp input", "Lena Cook"); const f = await download(p, () => p.click(".pp button:has-text('Passport PDF')")); assert(/^Skills_passport_Lena_Cook\.pdf$/.test(f), f);
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
@@ -528,7 +555,7 @@ await test("games: rank on Learn, weekly challenge, result link to the team tabl
   await p.click("a:has-text('Weekly challenge')"); await p.waitForSelector(".qz li");
   const n = await p.locator(".qz > li").count(); assert(n === 10, "questions " + n);
   for (let i = 0; i < n; i++) await p.locator(".qz > li").nth(i).locator(".opts button").first().click();
-  await p.click("button:has-text('Finish')"); await p.waitForSelector(".res .num");
+  await p.click(".acts button:has-text('Finish')"); await p.waitForSelector(".res .num");
   const g = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).game); assert(Object.keys(g.week).length === 1 && g.goal.n >= 1, JSON.stringify(g));
   // a cook's result link adds a row to the chef's table; a forged one does not
   const w = Object.keys(g.week)[0];
@@ -620,10 +647,14 @@ await test("region: US shows °F and oz next to °C and grams and FDA cooling; E
   assert(/0–4 °C \(32–39 °F\)/.test(t), "no °F in storage: " + (t.match(/.{0,30}°C.{0,30}/) || [""])[0]);
   assert(/\d oz\)|\d lb\)/.test(t), "no oz/lb next to grams");
   assert(/FDA Food Code/.test(t), "no FDA rule note");
+  // Learn lessons read the same region: °F next to °C and the FDA limits on top of the lesson
+  await q.goto(BASE + "#l-five-rules"); await q.waitForSelector(".rg"); const l = await q.locator("main").innerText();
+  assert(/0–4 °C \(32–39 °F\)/.test(l) && /FDA Food Code/.test(l), "lesson not in US units");
   await q.goto(BASE + "#settings-sections"); await q.selectOption("select[aria-label='Region and food safety rules']", "eu");
   await q.waitForTimeout(300); assert(await q.evaluate(() => localStorage.getItem("bb-region")) === '"eu"', "region saved");
   await q.goto(BASE + "#r-428421f0"); await q.waitForSelector("text=Storage"); const e = await q.locator("main").innerText();
   assert(!/°F|\d oz\)/.test(e) && !/FDA/.test(e), "EU shows US units");
+  await q.goto(BASE + "#l-five-rules"); await q.waitForSelector(".key"); assert(await q.locator(".rg").count() === 0 && !/°F/.test(await q.locator("main").innerText()), "EU lesson shows US rules");
   assert(q.errors.length === 0, q.errors.join("; "));
 });
 
@@ -891,14 +922,15 @@ await test("account: optional, cloud copy, kitchen with code, live prep board wi
 });
 await test("chef page: off until public, own cards and the link; the link is unique", async () => {
   const mine = [{ id: "P" + RUN, name: "Brown butter jus " + RUN, N: 8, algs: [7], ing: [["Veal jus", 800], ["Butter", 60]], steps: ["Brown the butter", "Whisk into the jus"], updatedAt: 1 }];
-  const p = await page(); await p.addInitScript((m) => localStorage.setItem("bb-mine", m), JSON.stringify(mine));
+  const lp = { done: {}, quiz: {}, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {}, prac: { "standard-cuts": { c: [0, 1, 2, 3, 4], by: "Chef Ivan", at: 1765000000000 } } };
+  const p = await page(); await p.addInitScript(([m, l]) => { localStorage.setItem("bb-mine", m); localStorage.setItem("bb-learn", l); }, [JSON.stringify(mine), JSON.stringify(lp)]);
   await p.goto(BASE + "#account"); await ready(p); await signIn(p, "page" + RUN, "Ana Costa"); await p.reload();
   await p.click("a:has-text('Your chef page')"); await p.waitForSelector("h1:has-text('Your chef page')"); await p.waitForSelector("input[aria-label='Link']");
   const slug = "ana-costa-" + RUN; await p.fill("input[aria-label='Link']", slug);
   await p.fill("input[placeholder^='e.g. Sous-chef']", "Sous-chef · banquets");
   await p.click(`.ml label:has-text('Brown butter jus ${RUN}')`); await p.click("button:has-text('Make it public')");
   await p.waitForSelector(".live .url"); const html = await (await fetch(API + "/chef/" + slug)).text();
-  assert(/Ana Costa/.test(html) && html.includes("Brown butter jus " + RUN) && /Sous-chef · banquets/.test(html) && /Make your own chef page/.test(html), "public page content");
+  assert(/Ana Costa/.test(html) && html.includes("Brown butter jus " + RUN) && /Sous-chef · banquets/.test(html) && /Make your own chef page/.test(html) && /Accepted by Chef Ivan/.test(html), "public page content");
   const q = await page(); await q.goto(BASE + "#account"); await ready(q); await signIn(q, "page2" + RUN, "Ana Other"); await q.reload();
   await q.goto(BASE + "#chefpage"); await q.waitForSelector("input[aria-label='Link']"); await q.fill("input[aria-label='Link']", slug); await q.click("button:has-text('Make it public')");
   await q.waitForSelector("text=This link is taken");
@@ -917,8 +949,72 @@ await test("teacher mode: class with a code, modules to do, the teacher sees eac
   await s.goto(BASE + "#learn"); await s.click("button:has-text('Classes: join with a code')"); await s.fill("input[placeholder='6 letters']", code); await s.click(".cls button:has-text('Join')");
   await s.waitForSelector("h1:has-text('Group 2B')"); await s.waitForSelector(".ml li:has-text('Start Here')"); await s.waitForTimeout(800);
   await t.goto(BASE + "#class-" + cid); await t.reload(); await t.waitForSelector(".pt td:has-text('Lena Student')");
-  const row = await t.locator(".pt tbody tr").first().innerText(); assert(/1\/5 · 90% ✓/.test(row), "progress row: " + row.replace(/\s+/g, " "));
+  const row = await t.locator(".pt tbody tr").first().innerText(); assert(/1\/7 · 90% ✓/.test(row), "progress row: " + row.replace(/\s+/g, " "));
   assert(t.errors.length === 0 && s.errors.length === 0, t.errors.concat(s.errors).join("; "));
+});
+await test("classes: single lessons, a class exam, a second teacher, a student without Google, where the class goes wrong", async () => {
+  const t = await page(); await t.goto(BASE + "#account"); await ready(t); await signIn(t, "teach3", "Chef Marta"); await t.reload();
+  await t.goto(BASE + "#learn"); await t.click("button:has-text('Classes: join with a code')"); await t.fill("input[placeholder^='e.g. Culinary school']", "Group 3A"); await t.click("button:has-text('Create')");
+  await t.waitForSelector("h1:has-text('Group 3A')"); const code = (await t.locator(".code b").first().innerText()).trim(); const cid = t.url().split("#class-")[1];
+  // one lesson and its station practice, not the whole module
+  await t.click("button:has-text('Change')"); await t.click("button[aria-label='Single lessons of Sauces, Emulsions & Stocks']");
+  await t.check("input[aria-label='Lesson Roux, mirepoix & thickening']"); await t.check("input[aria-label='Practice Roux, mirepoix & thickening']"); await t.click("button:has-text('Save')");
+  await t.waitForSelector(".ml li:has-text('Lesson: Roux')"); await t.waitForSelector(".ml li:has-text('Station practice: Roux')");
+  // a class exam on the module of those lessons, 10 questions, 10 minutes
+  await t.click("button:has-text('New exam')"); await t.fill("input[placeholder^='e.g. Sauces']", "Sauce check");
+  assert(await t.locator(".chip.on").count() === 1, "exam modules preset from what the class does");
+  await t.selectOption("select:near(:text('Questions'))", "10"); await t.selectOption("select:near(:text('Minutes'))", "10");
+  await t.click("button:has-text('Give the exam')"); await t.waitForSelector(".ml li:has-text('Sauce check')");
+  // a second teacher joins with the teacher code
+  await t.click("button:has-text('Invite a second teacher')"); await t.waitForSelector(".code b >> nth=1"); const tcode = (await t.locator(".code b").nth(1).innerText()).trim();
+  const t2 = await page(); await t2.goto(BASE + "#account"); await ready(t2); await signIn(t2, "teach4", "Chef Ola"); await t2.reload();
+  await t2.goto(BASE + "#learn"); await t2.click("button:has-text('Classes: join with a code')"); await t2.fill("input[placeholder='6 letters']", tcode); await t2.click(".cls button:has-text('Join')");
+  await t2.waitForSelector("text=Class · you teach"); await t2.waitForSelector(".ml li:has-text('Chef Marta')"); assert(await t2.locator("button:has-text('Delete class')").count() === 0, "second teacher can delete");
+  // a student joins with the code and a name only, and takes the exam
+  const s = await page(); await s.goto(BASE + "#learn"); await ready(s); await s.click("button:has-text('Classes: join with a code')");
+  await s.fill("input[placeholder='6 letters']", code); await s.fill("input[placeholder='First and last name']", "Mia Guest"); await s.click(".cls button:has-text('Join')");
+  await s.waitForSelector("h1:has-text('Group 3A')"); await s.waitForSelector(".ml li:has-text('Lesson: Roux')");
+  await s.click(".ml a:has-text('Class exam: Sauce check')"); await s.click("button:has-text('Start the exam')"); await s.waitForSelector(".tm b");
+  const n = await s.locator(".qz li").count(); assert(n === 10, "exam has 10 questions, got " + n);
+  for (let i = 0; i < n; i++) await s.locator(".qz li").nth(i).locator(".opts button").first().click();
+  await s.click("button:has-text('Finish the exam')"); await s.waitForSelector(".res"); await s.waitForTimeout(1000);
+  await s.reload(); await s.waitForSelector(".res"); assert(await s.locator("button:has-text('Start the exam')").count() === 0, "one attempt only");
+  // the teacher sees the student, the score and the questions the class got wrong
+  await t.reload(); await t.waitForSelector(".pt td:has-text('Mia Guest')"); const row = await t.locator(".pt tbody tr").first().innerText();
+  assert(/\d+%/.test(row), "exam score in the row: " + row.replace(/\s+/g, " ")); await t.waitForSelector(".wk li");
+  if (process.env.SHOT) { await t.setViewportSize({ width: 420, height: 2600 }); await t.screenshot({ path: "/tmp/cls-t.png", fullPage: true }); await s.screenshot({ path: "/tmp/cls-s.png", fullPage: true }); }
+  // leaving removes the student account made with the code
+  await s.goto(BASE + "#class-" + cid); await s.click("button:has-text('Leave this class')"); await s.click("button:has-text('Tap again to leave')");
+  await s.waitForTimeout(600); assert(!(await s.evaluate(() => JSON.parse(localStorage.getItem("cs-account") || "{}").token)), "student account still on the phone");
+  assert(t.errors.length === 0 && t2.errors.length === 0 && s.errors.length === 0, t.errors.concat(t2.errors, s.errors).join("; "));
+  for (const x of [t, t2, s]) await x.context().close();
+});
+await test("printables: lesson handout, worksheet, wall chart and a paper test with an answer key", async () => {
+  const p = await page(); const got = [];
+  for (const [h, btn] of [["#l-hollandaise", "Handout"], ["#l-core-temps", "Worksheet"], ["#l-core-temps", "Wall chart"], ["#m-m6", "Paper test"]]) {
+    await p.goto(BASE + h); await ready(p); await p.waitForSelector(`button:has-text('${btn}')`);
+    const [d] = await Promise.all([p.waitForEvent("download", { timeout: 30000 }), p.click(`button:has-text('${btn}')`)]);
+    const f = d.suggestedFilename(), b = await (await import("node:fs/promises")).readFile(await d.path()); got.push(f);
+    assert(b.subarray(0, 5).toString() === "%PDF-" && b.length > 20000, f + " is not a PDF with content (" + b.length + " bytes)");
+  }
+  assert(got.join() === "Hollandaise_and_bearnaise_step_by_step_handout.pdf,Safety_core_temperatures_worksheet.pdf,Safety_core_temperatures_wall_chart.pdf,Paper_test_Module_10.pdf", got.join());
+  assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
+});
+await test("lesson text loads per module: one file for the module, the next module's file only when its lesson opens", async () => {
+  const p = await page(); const got = []; p.on("request", (r) => { const m = r.url().match(/lessons\/(m\d+)\.json/); if (m) got.push(m[1]); });
+  await p.goto(BASE + "#m-m5"); await ready(p); await p.waitForSelector("text=Mussels, clams, oysters and scallops");
+  assert(!got.length, "no lesson text before a lesson opens: " + got);
+  await p.click("a:has-text('Mussels, clams, oysters and scallops')"); await p.waitForSelector(".pts li:has-text('health-mark')");
+  await p.goto(BASE + "#l-spices"); await p.waitForSelector("h1:has-text('Buying, toasting and blooming spices')"); await p.waitForSelector(".pts li");
+  assert(got.join() === "m5,m26", "files " + got.join());
+  assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
+});
+await test("syllabus map: City & Guilds, Commis chef and CAP units link to the modules that teach them", async () => {
+  const p = await page(); await p.goto(BASE + "#learn"); await ready(p); await p.click("a:has-text('Syllabus map')");
+  await p.waitForSelector("h2:has-text('7100-12')"); assert(await p.locator(".ul li").count() === 15, "15 units in C&G level 2");
+  await p.click("button:has-text('CAP')"); await p.waitForSelector("h2:has-text('CAP Cuisine')");
+  await p.click(".ul li >> nth=0 >> .ms a >> nth=0"); await p.waitForSelector("text=Food Safety & Allergens");
+  assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
 });
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
   const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");

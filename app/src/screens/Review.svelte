@@ -6,7 +6,7 @@
   import LearnHead from "../ui/LearnHead.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { LD } from "../core/learn";
+  import { qOf } from "../core/learn";
   import { LP, missDue, shuf, addMiss } from "../core/learnProgress.svelte";
   import { G } from "../core/game.svelte";
   let round = $state<{ keys: string[]; a: Record<string, number>; early: boolean } | null>(null);
@@ -17,7 +17,7 @@
   }
   function answer(k: string, j: number, right: number) {
     if (!round || round.a[k] != null) return; round.a[k] = j;
-    const [mid, i] = k.split(":"); if (j === right) { delete LP.v.miss[k]; G().fixed++; } else addMiss(mid, +i); LP.save();
+    if (j === right) { delete LP.v.miss[k]; G().fixed++; } else addMiss(k); LP.save();
   }
   start();
 </script>
@@ -25,7 +25,7 @@
   <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
   <LearnLoad>
     {#if round}
-      {@const items = round.keys.map((k) => { const [mid, i] = k.split(":"); const m = LD.mods.find((x) => x.id === mid); return m && m.quiz[+i] ? { k, m, x: m.quiz[+i] } : null; }).filter((x) => !!x)}
+      {@const items = round.keys.map(qOf).filter((x) => !!x)}
       {@const done = Object.keys(round.a).length}{@const ok = items.filter((it) => round!.a[it.k] === it.x[2]).length}
       <LearnHead crumb="Learn · Practice" title={tx("Repeat mistakes")} stats={[["In this round", items.length], ["Answered", done], ["Right", ok]]} />
       <p class="note sub">{round.early && items.length ? "Nothing is due yet. Practise early if you like." : "Questions you got wrong come back after a day. Answer right to clear them."}</p>

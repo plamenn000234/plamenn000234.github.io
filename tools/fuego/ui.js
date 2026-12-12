@@ -6,13 +6,23 @@
   var H = document.documentElement, w = window;
   var ok = H.classList.contains("rv");   // set by the inline script in <head> (WebGL2, motion, connection)
   var file = null;
+  // on a phone the page shows the still pictures first and loads the Rive runtime (~1 MB) only after the first scroll or tap
+  function gate(f) {
+    var ph = false; try { ph = matchMedia("(max-width:700px)").matches; } catch (e) {}
+    if (!ph || window.__rvgo) return f();
+    var ev = ["scroll", "pointerdown", "keydown", "touchstart"], done = 0;
+    function g() { if (done) return; done = 1; window.__rvgo = 1; ev.forEach(function (x) { removeEventListener(x, g); }); f(); }
+    ev.forEach(function (x) { addEventListener(x, g, { passive: true }); });
+  }
   function runtime(f) {   // one runtime for the page, shared with f.js (Fuego)
     var q = w.__rvq = w.__rvq || [];
     if (w.__rvok) return f(w.rive);
     q.push(f); if (q.length > 1) return;
-    var s = document.createElement("script"); s.src = "/fuego/rive.js"; s.async = true;
-    s.onload = function () { var R = w.rive; if (!R) return; R.RuntimeLoader.setWasmUrl("/fuego/rive.wasm"); w.__rvok = 1; q.splice(0).forEach(function (g) { g(R); }); };
-    document.head.appendChild(s);
+    gate(function () {
+      var s = document.createElement("script"); s.src = "/fuego/rive.js"; s.async = true;
+      s.onload = function () { var R = w.rive; if (!R) return; R.RuntimeLoader.setWasmUrl("/fuego/rive.wasm"); w.__rvok = 1; q.splice(0).forEach(function (g) { g(R); }); };
+      document.head.appendChild(s);
+    });
   }
   function riv(f) {   // the file is fetched once, every artboard gets its own copy of the bytes
     if (!file) file = new Promise(function (res, rej) { runtime(function (R) { fetch("/fuego/site.riv").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { res([R, b]); }).catch(rej); }); });
@@ -34,14 +44,14 @@
   // 1. Home page: the ticket prints out of a thermal printer, FIRE is stamped, Fuego lands on it; the grams follow the slider.
   (function () {
     var t = document.querySelector(".tkt");
-    if (!t || !ok) return;
+    if (!t || !ok || !H.classList.contains("rv-tk")) return;   // a phone keeps the HTML ticket
     var give = setTimeout(function () { H.classList.remove("rv-tk", "rv-print"); }, 6000);
     var r, vm, inp = t.querySelector("#gx");
     function grams(s) { return s.replace(/[  ]/g, " "); }   // the ticket font has no narrow no-break space
     var cv = document.createElement("canvas"); cv.className = "tkr"; cv.setAttribute("aria-hidden", "true"); t.appendChild(cv);
     riv(function (R, buf) {
       r = new R.Rive({
-        buffer: buf.slice(0), canvas: cv, artboard: "HeroTicket", stateMachines: "Hero", autoplay: false, autoBind: true,
+        buffer: buf.slice(0), canvas: cv, artboard: "HeroTicket", stateMachines: "Hero", autoplay: false, autoBind: true, useOffscreenRenderer: true,
         layout: new R.Layout({ fit: R.Fit.Layout, layoutScaleFactor: 1 }),
         onLoad: function () {
           vm = r.viewModelInstance; if (!vm) return;
@@ -89,7 +99,9 @@
     box.querySelector(".hn").textContent = pick[2];
     try { box.querySelector(".he").textContent = new Date(at + "T12:00:00").toLocaleDateString(H.lang || "en", { weekday: "long", day: "numeric", month: "long" }); } catch (e) {}
     box.hidden = false;
-    var cells = box.querySelectorAll(".cdh b"), cur = null, r = null, vm = null;
+    var cells = box.querySelectorAll(".cdh b"), cur = null, r = null, vm = null, flipped = 0, onScreen = false, still = 0;
+    // a flip takes about a second: after 2.5 s the cards rest on their finished picture (nothing moves for minutes)
+    function rest() { clearTimeout(still); still = setTimeout(function () { if (r) r.pause(); }, 2500); }
     function parts() {
       var m = Math.max(0, Math.floor((end - Date.now()) / 60000));
       return [String(Math.floor(m / 1440)), ("0" + Math.floor(m % 1440 / 60)).slice(-2), ("0" + m % 60).slice(-2)];
@@ -99,9 +111,11 @@
       p.forEach(function (v, i) { cells[i].textContent = v; });
       if (vm && cur) ["d", "h", "m"].forEach(function (k, i) {
         if (p[i] === cur[i]) return;
-        vmset(vm, k + "Prev", cur[i]); vmset(vm, k, p[i]); vmfire(vm, "flip" + k.toUpperCase());
+        vmset(vm, k + "Prev", cur[i]); vmset(vm, k, p[i]); vmfire(vm, "flip" + k.toUpperCase()); flipped = 1;
       });
       cur = p;
+      if (flipped && r && onScreen) { r.play(); rest(); }
+      flipped = 0;
       setTimeout(tick, 60000 - Date.now() % 60000 + 50);
     }
     tick();
@@ -110,7 +124,7 @@
       var cv = box.querySelector(".cdr");
       riv(function (R, buf) {
         r = new R.Rive({
-          buffer: buf.slice(0), canvas: cv, artboard: "Countdown", stateMachines: "Countdown", autoplay: true, autoBind: true,
+          buffer: buf.slice(0), canvas: cv, artboard: "Countdown", stateMachines: "Countdown", autoplay: true, autoBind: true, useOffscreenRenderer: true,
           layout: new R.Layout({ fit: R.Fit.Contain, alignment: R.Alignment.Center }),
           onLoad: function () {
             vm = r.viewModelInstance; if (!vm) return;
@@ -120,9 +134,12 @@
             vmset(vm, "lD", lab[0]); vmset(vm, "lH", lab[1]); vmset(vm, "lM", lab[2]);
             ["d", "h", "m"].forEach(function (k, i) { vmset(vm, k + "Prev", cur[i]); vmset(vm, k, cur[i]); });
             box.classList.add("on");
+            rest();
           }
         });
-        sizer(r, cv); pause(r, cv);
+        sizer(r, cv);
+        if ("IntersectionObserver" in w) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) { r.play(); rest(); } else { clearTimeout(still); r.pause(); } }).observe(cv);
+        else onScreen = true;
       });
     });
   })();
@@ -147,7 +164,7 @@
       var cv = b.querySelector(".bqr");
       riv(function (R, buf) {
         r = new R.Rive({
-          buffer: buf.slice(0), canvas: cv, artboard: "Banquet", stateMachines: "Banquet", autoplay: true, autoBind: true,
+          buffer: buf.slice(0), canvas: cv, artboard: "Banquet", stateMachines: "Banquet", autoplay: true, autoBind: true, useOffscreenRenderer: true,
           layout: new R.Layout({ fit: R.Fit.Contain, alignment: R.Alignment.Center }),
           onLoad: function () {
             vm = r.viewModelInstance; if (!vm) return;
