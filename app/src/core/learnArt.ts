@@ -189,11 +189,8 @@ ART["shaping-baking"] = () => {
 };
 
 // ---- drawn diagrams (no picture underneath) ----
-const MEAT = "#D9A29A", MEATD = "#B9776C", CREAM = "#F3EAD7", WATER = "#CFE3F2", W1 = "#FFFFFF";
 const R = (x, y, w, h, f = G1, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r ?? 4}" fill="${f}" stroke="${o.c || INK}" stroke-width="${o.w ?? 1.5}"/>`;
 const P = (d, f = "none", o = {}) => `<path d="${d}" fill="${f}" stroke="${o.c || INK}" stroke-width="${o.w ?? 1.5}" stroke-linecap="round" stroke-linejoin="round"${o.da ? ` stroke-dasharray="${o.da}"` : ""}/>`;
-const C = (x, y, r, f = G1, o = {}) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${o.c || INK}" stroke-width="${o.w ?? 1.5}"/>`;
-const G = (t, b) => `<g transform="${t}">${b}</g>`;
 
 ART["storage"] = () => {
   // photo of a reach-in fridge (generated in the house style), numbered shelf by shelf
