@@ -4,7 +4,7 @@
 # as on plamenn000234.github.io, so every link and the saved-data hand-over keep working.
 set -euo pipefail
 rm -rf app_dist && mkdir -p app_dist
-cp -r v3 r img .well-known app_dist/
+cp -r v3 r img lessons .well-known app_dist/
 cp index.html 404.html index.json learn.json drops.json manifest.json sw.js privacy.html terms.html \
    icon-192.png icon-512.png icon-maskable-512.png app_dist/
 # Files of the two previous app builds stay online too: a phone that still has the old version open can load the

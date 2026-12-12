@@ -43,7 +43,7 @@
     if (nx) { toast.show(tx("Clean station. Lesson done")); router.go("#l-" + nx.id); } else toast.show(tx("Mise en place done. Take the test"));
   }
 </script>
-<LearnLoad>
+<LearnLoad lesson={id}>
   {@const e = LD.byL.get(id)}
   <div class="page">
     {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty title={tx("This lesson is not on the menu")}><a href="#learn">{tx("Back to Learn")}</a></Empty>

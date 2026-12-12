@@ -2,7 +2,7 @@
 // a paper test with an answer key (module test or class exam, the same questions as on the phone) and a wall chart
 // of a lesson's tables. Our own text and drawings: the SVG diagrams are drawn into the PDF as pictures.
 import { pdfDoc, pdfSafe } from "./files";
-import { LD, modQs, type Lesson, type Module, type Q, type Table } from "./learn";
+import { LD, loadLesson, modQs, type Lesson, type Module, type Q, type Table } from "./learn";
 import { ART } from "./learnArt";
 import { STEPS } from "./learnSteps";
 import { withF } from "./region";
@@ -125,6 +125,7 @@ const where = (l: Lesson) => { const e = LD.byL.get(l.id)!; return { m: e.m, n: 
 
 /** The lesson on A4: key line, points, diagrams, tables, mistakes, the In depth layer and the station task. */
 export async function handoutPdf(l: Lesson) {
+  await loadLesson(l.id);
   const w = writer(await pdfDoc()), { m, n } = where(l);
   w.band(`Toquebook · Module ${m.n} · Lesson ${n}`, l.t, l.k);
   if (l.p?.length) { w.head("Key points"); for (const p of l.p) w.bullet(p); }
@@ -143,6 +144,7 @@ export async function handoutPdf(l: Lesson) {
 
 /** A worksheet: questions with boxes, a table to complete, the station checklist with a sign-off line; answer key on the last page. */
 export async function worksheetPdf(l: Lesson) {
+  await loadLesson(l.id);
   const w = writer(await pdfDoc()), { m, n } = where(l);
   w.band(`Worksheet · Module ${m.n} · Lesson ${n}`, l.t); w.who();
   w.text(l.k, 10, false, MUT); w.y += 3;

@@ -10,6 +10,9 @@ Run it after adding a module or a lesson:  python3 tools/learn_path.py
 import json
 import os, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import learn_io  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "learn.json")
 
@@ -21,7 +24,7 @@ WEEKS = [("Day 1", ["m1", "m2", "m3"]), ("Week 1", ["m21", "m7", "m24"]), ("Week
 
 
 def main():
-    d = json.load(open(PATH, encoding="utf-8"))
+    d = learn_io.load()
     mods = {m["id"]: m for m in d["mods"]}
     order = [mid for lv in d["lv"] for mid in lv["m"]]
     missing = [m for m in mods if m not in order]
@@ -59,8 +62,7 @@ def main():
         rows.append([lv["t"], (f"modules {a}–{b}" if a != b else f"module {a}") + ": " + lv["k"]])
     fm = next(l for l in mods["m1"]["L"] if l["id"] == "first-month")
     fm["tb"] = [{"c": "Learning path", "h": ["When", "Modules"], "r": rows}]
-    with open(PATH, "w", encoding="utf-8") as f:
-        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    learn_io.save(d)
     # the counts Today shows without loading learn.json
     with open(os.path.join(os.path.dirname(PATH), "app/src/core/learnCount.ts"), "w", encoding="utf-8") as f:
         f.write("// Written by tools/learn_path.py from learn.json: do not edit by hand.\n"

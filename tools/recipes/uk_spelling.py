@@ -31,7 +31,7 @@ def walk(o):
     return o
 
 n = 0
-for f in sorted(glob.glob("r/*.json")) + ["index.json", "learn.json", "tools/site-data/es/ing.json"]:
+for f in sorted(glob.glob("r/*.json")) + ["index.json", "learn.json"] + sorted(glob.glob("lessons/*.json")) + ["tools/site-data/es/ing.json"]:
     d = jsonio.load(f); new = walk(d)
     if json.dumps(new, ensure_ascii=False) != json.dumps(d, ensure_ascii=False):
         jsonio.save(f, new); n += 1

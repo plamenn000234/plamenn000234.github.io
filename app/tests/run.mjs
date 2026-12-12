@@ -995,6 +995,15 @@ await test("printables: lesson handout, worksheet, wall chart and a paper test w
   assert(got.join() === "Hollandaise_and_bearnaise_step_by_step_handout.pdf,Safety_core_temperatures_worksheet.pdf,Safety_core_temperatures_wall_chart.pdf,Paper_test_Module_10.pdf", got.join());
   assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
 });
+await test("lesson text loads per module: one file for the module, the next module's file only when its lesson opens", async () => {
+  const p = await page(); const got = []; p.on("request", (r) => { const m = r.url().match(/lessons\/(m\d+)\.json/); if (m) got.push(m[1]); });
+  await p.goto(BASE + "#m-m5"); await ready(p); await p.waitForSelector("text=Mussels, clams, oysters and scallops");
+  assert(!got.length, "no lesson text before a lesson opens: " + got);
+  await p.click("a:has-text('Mussels, clams, oysters and scallops')"); await p.waitForSelector(".pts li:has-text('health-mark')");
+  await p.goto(BASE + "#l-spices"); await p.waitForSelector("h1:has-text('Buying, toasting and blooming spices')"); await p.waitForSelector(".pts li");
+  assert(got.join() === "m5,m26", "files " + got.join());
+  assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
+});
 await test("syllabus map: City & Guilds, Commis chef and CAP units link to the modules that teach them", async () => {
   const p = await page(); await p.goto(BASE + "#learn"); await ready(p); await p.click("a:has-text('Syllabus map')");
   await p.waitForSelector("h2:has-text('7100-12')"); assert(await p.locator(".ul li").count() === 15, "15 units in C&G level 2");

@@ -1,4 +1,6 @@
 // learn.json: modules, lessons, tables (several tools read their numbers from lesson tables) and the glossary.
+// The lesson text (key points, common mistakes, In depth) is in lessons/<module id>.json, loaded when a lesson opens
+// (tools/learn_io.py writes both).
 import { ROOT } from "./catalog";
 export interface Table { c: string; h: string[]; r: string[][] }
 /** A test question: text, answers, index of the right answer. */
@@ -22,6 +24,25 @@ export function loadLearn() {
   }).catch((e) => { p = null; throw e; });
   return p;
 }
+const bodies = new Map<string, Promise<void>>();
+/** Modules whose lesson text is in. */
+export const bodyIn = new Set<string>();
+/** The text of every lesson of a module: fetched once, then kept on the lesson objects. */
+export function loadBody(mid: string): Promise<void> {
+  let b = bodies.get(mid);
+  if (!b) {
+    const get = (fresh: boolean) => fetch(ROOT + "lessons/" + mid + ".json" + (fresh ? "?fresh" : "")).then((r) => { if (!r.ok) throw new Error("lessons " + r.status); return r.json() as Promise<Record<string, Partial<Lesson>>>; });
+    b = loadLearn().then(() => get(false)).then((j) => {
+      const m = LD.mods.find((v) => v.id === mid); if (!m) return;
+      // the offline copy can be older than learn.json (a lesson added since): then ask the network once
+      return (m.L.some((l) => !j[l.id]) ? get(true).catch(() => j) : Promise.resolve(j)).then((j) => { for (const l of m.L) Object.assign(l, j[l.id] || {}); });
+    }).then(() => { bodyIn.add(mid); }).catch((e) => { bodies.delete(mid); throw e; });
+    bodies.set(mid, b);
+  }
+  return b;
+}
+/** The text of a lesson (by its id). */
+export const loadLesson = (lid: string) => loadLearn().then(() => { const e = LD.byL.get(lid); return e ? loadBody(e.m.id) : undefined; });
 export const rowsOf = (lessonId: string, ti: number) => { const e = LD.byL.get(lessonId); return e && e.l.tb[ti] ? e.l.tb[ti].r : []; };
 /** One question of the bank. Keys stay stable: "m4:2" is module m4 test question 2, "l:brines:1" is lesson question 1. */
 export interface Q { k: string; m: Module; l?: Lesson; x: QItem }

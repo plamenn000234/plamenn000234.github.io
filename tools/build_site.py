@@ -1146,7 +1146,8 @@ def main():
     if bad: sys.exit(f"es: component count differs from the English card: {bad[:5]}")
 
     # home and chef services, in English, Spanish and German
-    learn = json.load(open(os.path.join(ROOT, "learn.json"), encoding="utf-8"))
+    import learn_io
+    learn = learn_io.load()
     n_mod = len(learn["mods"])
     SHOT_H = 520 if not (shots and Image) else round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480)
     shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-5].replace("_", " "))}" loading="lazy" width="240" height="{SHOT_H}">' for f in shots)
