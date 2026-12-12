@@ -25,7 +25,8 @@ const bubbles = (x, y, n = 4, gap = 10) => Array.from({ length: n }, (_, i) => c
 const probe = (x, y, t, len = 34) => ln(`M${x},${y} L${x},${y - len}`, { w: 2 }) + rect(x - 16, y - len - 16, 32, 15, { f: INK, r: 3, w: 1 }) + T(x, y - len - 5.5, t, { fs: 8.5, c: "#FF9A5C" });
 /** Small note inside a frame; long notes are left out (the caption under the frame says it). */
 const lab = (x, y, s, o = {}) => (s.length > 24 ? "" : T(x, y, s, { fs: 8.5, fw: 600, c: G4, ...o }));
-const strip = (t, sub, frames) => `<figure class="lart lsteps"><figcaption><b>${t}</b><small>${sub}</small></figcaption><ol class="sgr">${frames.map(([svg, c], i) => `<li><svg viewBox="0 0 120 90" role="img" aria-label="${c.replace(/"/g, "")}">${svg}</svg><span><i>${i + 1}</i>${c}</span></li>`).join("")}</ol></figure>`;
+/** A step strip: the steps as a short numbered list (no pictures). Frames keep their old drawings in the source but only the captions show. */
+const strip = (t, sub, frames, _ph = "") => `<figure class="lart lsteps ltext"><figcaption><b>${t}</b><small>${sub}</small></figcaption><ol class="sgr">${frames.map(([, c], i) => `<li><span><i>${i + 1}</i>${c}</span></li>`).join("")}</ol></figure>`;
 
 // little shapes
 const onionHalf = (x, y, s = 1) => g(`translate(${x},${y}) scale(${s})`, `<path d="M-26,0 A26,22 0 0 1 26,0 Z" fill="${W1}" stroke="${INK}" stroke-width="1.5"/>` + [16, 9].map((r) => ln(`M${-r - 4},0 A${r + 4},${r} 0 0 1 ${r + 4},0`, { c: G3, w: 1.1 })).join("") + ln("M26,0 L32,-2", { w: 1.5 }));
@@ -156,7 +157,7 @@ S["roux"] = () => strip("Roux to béchamel", "Equal weights, cook out, warm liqu
   [pan(22, 44) + flames(40, 76) + `<path d="M32,44 L82,44 L78,52 L36,52 Z" fill="#F2DFA8"/>` + lab(60, 16, "50 g butter + 50 g flour"), "Melt butter, add equal flour"],
   [pan(22, 44) + flames(40, 76) + `<path d="M32,44 L82,44 L78,52 L36,52 Z" fill="#E9CF8E"/>` + T(60, 18, "2–3 min", { fs: 11, c: AC }) + lab(60, 30, "white: no colour"), "Cook 2–3 min without colour"],
   [pot(30, 30, 60, 40, 0.5, { wf: W1 }) + whisk(60, 40, 15) + carr("M86,12 L76,28", 76, 28, 2.1) + lab(100, 12, "warm milk", { a: "end" }), "Warm milk in slowly, whisking"],
-  [pot(30, 30, 60, 40, 0.6, { wf: "#FBF6EA" }) + flames(46, 80) + T(60, 20, "15–20 min", { fs: 11, c: AC }) + lab(60, 16, "simmer, stir the bottom"), "Simmer 15–20 min, strain, cover"],
+  [pot(30, 30, 60, 40, 0.6, { wf: "#FBF6EA" }) + flames(46, 80) + T(60, 24, "15–20 min", { fs: 11, c: AC }) + lab(60, 11, "simmer, stir the bottom"), "Simmer 15–20 min, strain, cover"],
 ]);
 
 S["emulsions"] = () => strip("Mayonnaise by hand", "Oil drop by drop until it takes, then a thin stream.", [
@@ -290,6 +291,19 @@ S["terrines"] = () => strip("Terrine in a bain-marie", "Cold forcemeat, no air, 
   [rect(26, 30, 68, 32, { f: G2, r: 3 }) + `<rect x="29" y="38" width="62" height="22" fill="#D9A29A"/>` + carr("M60,14 L60,30", 60, 30, Math.PI / 2) + lab(60, 82, "press out the air, tap the mould"), "Fill the lined mould, no air pockets"],
   [rect(16, 40, 88, 30, { f: WA, r: 3 }) + rect(30, 28, 60, 30, { f: G2, r: 3 }) + probe(100, 52, "70°", 26) + T(40, 20, "150 °C", { fs: 10, c: AC }), "Bain-marie in the oven to the core °C on the card"],
   [rect(26, 42, 68, 22, { f: "#D9A29A", r: 3 }) + rect(30, 30, 60, 10, { f: G3, r: 2 }) + [40, 70].map((x) => rect(x, 14, 10, 14, { f: G4, r: 1, w: 1 })).join("") + lab(60, 82, "press and chill overnight"), "Press with weights, chill overnight"],
+]);
+
+S["molluscs"] = () => strip("Opening an oyster", "Hinge first, twist, then cut the muscle. Keep the juice and serve on ice within the hour.", [["", "In a folded cloth, cup side down, hinge towards you"], ["", "Knife tip into the hinge, between the two shells"], ["", "Twist the knife: the hinge pops open"], ["", "Lift off the top shell, cut the muscle free"]]);
+
+// carbon-steel wok on a burner: rim from x to x+w at y, handle to the right
+const wok = (x, y, w = 76, fill = "") => (fill ? `<path d="M${x + 6},${y + 6} C${x + 16},${y + 22} ${x + w - 16},${y + 22} ${x + w - 6},${y + 6} Z" fill="${fill}"/>` : "") + ln(`M${x},${y} C${x + 8},${y + 30} ${x + w - 8},${y + 30} ${x + w},${y}`, { f: "none", w: 2 }) + ln(`M${x + w - 2},${y + 2} L${x + w + 22},${y - 4}`, { w: 4 }) + flames(x + w / 2 - 14, 76);
+const smoke = (x, y) => ln(`M${x},${y} c-4,-5 4,-8 0,-13 M${x + 10},${y + 2} c-4,-5 4,-8 0,-13`, { c: G4, w: 1.2 });
+const slices = (x, y, n = 4, f = "#D9A29A") => Array.from({ length: n }, (_, i) => `<ellipse cx="${x + i * 10}" cy="${y - (i % 2) * 3}" rx="6" ry="2.6" fill="${f}" stroke="${INK}" stroke-width="1"/>`).join("");
+S["wok"] = () => strip("Stir-fry in order", "Everything cut and lined up first: the whole dish takes 3–5 minutes.", [
+  [wok(18, 42) + smoke(48, 34) + `<path d="M44,58 C52,62 64,62 72,58" fill="none" stroke="${YK}" stroke-width="2.5" stroke-linecap="round"/>` + lab(60, 14, "smoking hot, then oil"), "Wok smoking, oil in, swirl"],
+  [wok(18, 42) + [42, 50, 58, 66, 74].map((x, i) => rect(x, 54 - (i % 2) * 3, 4, 4, { f: i % 2 ? "#F2E6C2" : "#E8D29A", r: 1, w: 0.9 })).join("") + T(60, 18, "10–20 s", { fs: 11, c: AC }) + lab(60, 30, "fragrant, no colour"), "Garlic, ginger, chilli"],
+  [wok(10, 42, 66) + slices(28, 56, 3) + carr("M72,34 L98,44", 98, 44, 0.37) + `<ellipse cx="104" cy="54" rx="13" ry="4" fill="${W1}" stroke="${INK}" stroke-width="1.3"/>` + slices(98, 50, 2) + T(42, 18, "1–2 min", { fs: 11, c: AC }), "Sear the meat, take it out"],
+  [wok(18, 42, 76, "#9C5A2E") + slices(36, 56, 3) + [40, 58, 72].map((x) => `<ellipse cx="${x}" cy="50" rx="5" ry="3" fill="#7FA85A" stroke="${INK}" stroke-width="1"/>`).join("") + [50, 66].map((x) => rect(x, 52, 6, 3, { f: AC3, r: 1, w: 0.9 })).join("") + carr("M30,30 C44,18 70,18 86,28", 86, 28, 0.55) + T(60, 14, "20–30 s", { fs: 11, c: AC }), "Veg, meat back, sauce: toss to a gloss"],
 ]);
 
 const onion = S["veg-prep"];

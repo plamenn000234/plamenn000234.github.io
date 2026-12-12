@@ -188,4 +188,36 @@ ART["shaping-baking"] = () => {
   return fig("Score, steam, bake", "Tension when shaping, proof to the finger test.", s + keys(k), "Finger test: the dent springs back slowly and not completely.");
 };
 
+// ---- drawn diagrams (no picture underneath) ----
+const R = (x, y, w, h, f = G1, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r ?? 4}" fill="${f}" stroke="${o.c || INK}" stroke-width="${o.w ?? 1.5}"/>`;
+const P = (d, f = "none", o = {}) => `<path d="${d}" fill="${f}" stroke="${o.c || INK}" stroke-width="${o.w ?? 1.5}" stroke-linecap="round" stroke-linejoin="round"${o.da ? ` stroke-dasharray="${o.da}"` : ""}/>`;
+
+ART["storage"] = () => {
+  // photo of a reach-in fridge (generated in the house style), numbered shelf by shelf
+  const big = (x, y, k) => `<circle cx="${x}" cy="${y}" r="25" fill="${AC}" stroke="#fff" stroke-width="5"/>` + T(x, y + 10, k, { fs: 29, fw: 800, c: "#fff" });
+  const ys = [112, 222, 292, 402, 512, 592];
+  const s = pic("fridge", 400, 670, { over: ys.map((y, i) => big(40, y, i + 1)).join(""), width: 200 });
+  const k = [["Ready-to-eat, cooked", "desserts: nothing raw above them."], ["Dairy, eggs, sauces", ""], ["Raw fish", "on ice, in a deep tray."], ["Raw whole meat", "seared or roasted."], ["Raw mince", "cooked to 75 °C."], ["Raw poultry", "cooked to 75 °C; drips most, so it goes lowest."]];
+  return fig("Fridge order", "Top to bottom by how hot the food will be cooked.", side(s, keys(k)), "0–4 °C. Covered, labelled, dated. No more than about 75 % full: the air must move.");
+};
+
+ART["food-poisoning"] = () => {
+  // one cell doubling every 20 minutes: count after each hour, bar height on a log scale
+  const cnt = [1, 8, 64, 512, 4096, 32768, 262144, 2097152], lb = ["1", "8", "64", "512", "4,096", "32,768", "262,144", "2 million"];
+  const W = 352, B = 190, top = 34, h = (v) => (Math.log10(v) / Math.log10(2097152)) * (B - top - 18) + 4, bw = 26, gx = 40, x0 = 24;
+  let s = `<svg viewBox="0 0 ${W} 228" width="${W}" role="img" aria-label="Bacteria doubling every 20 minutes">`;
+  for (let k = 1; k <= 6; k++) { const y = B - (k / Math.log10(2097152)) * (B - top - 18) - 4; s += `<line x1="16" x2="${W - 8}" y1="${y}" y2="${y}" stroke="${G2}" stroke-width="1"/>`; }
+  cnt.forEach((v, i) => {
+    const x = x0 + i * gx, hh = h(v), last = i === cnt.length - 1;
+    s += R(x, B - hh, bw, hh, last ? AC : i >= 5 ? AC3 : AC2, { r: 3, w: 1.3 });
+    s += T(last ? x + bw : x + bw / 2, B - hh - 7, lb[i], { fs: last ? 11.5 : 10, fw: last ? 800 : 600, c: last ? AC : INK, a: last ? "end" : "middle" });
+    s += T(x + bw / 2, B + 16, i + " h", { fs: 11, c: G4 });
+  });
+  s += P(`M16,${B} L${W - 8},${B}`, "none", { w: 1.5 });
+  s += T(16, 18, "Bacteria from one cell, warm food (about 37 °C)", { a: "start", fs: 11.5, fw: 700 });
+  s += T(W / 2, 222, "Hours left in the danger zone (5–63 °C)", { fs: 11, fw: 600, c: G4 });
+  s += `</svg>`;
+  return fig("Time in the warm makes the dose", "In ideal conditions one cell divides every 10–20 minutes. Here: every 20 minutes.", s, "Each bar is 8 times the one before. Cold stops growth but does not kill; cooking to 75 °C core kills growing bacteria, not every toxin or spore.");
+};
+
 export { ART };
