@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { withF } from "../core/region";
   // Station practice under a lesson: do the task on the section, tick the criteria,
   // then the chef or teacher checks the work and signs it off on this phone (name and date).
   import { t as tx } from "../core/i18n.svelte";
@@ -33,9 +34,9 @@
 </script>
 {#key rev}{@const p = pracOf(l.id)}{@const all = p.c.length === pr.c.length}
 <section class="sp" class:ok={!!p.by}>
-  <div class="hd"><span class="ic"><Icon name="kitchen" size={20} /></span><div><p class="eyebrow">{tx("Station practice")}</p><b>{pr.t}</b></div></div>
+  <div class="hd"><span class="ic"><Icon name="kitchen" size={20} /></span><div><p class="eyebrow">{tx("Station practice")}</p><b>{withF(pr.t)}</b></div></div>
   <ul class="cr">
-    {#each pr.c as c, i}<li><button class:on={p.c.includes(i)} disabled={!!p.by} aria-pressed={p.c.includes(i)} onclick={() => tick(i)}><span class="bx">{#if p.c.includes(i)}<Icon name="check" size={14} />{/if}</span><span>{c}</span></button></li>{/each}
+    {#each pr.c as c, i}<li><button class:on={p.c.includes(i)} disabled={!!p.by} aria-pressed={p.c.includes(i)} onclick={() => tick(i)}><span class="bx">{#if p.c.includes(i)}<Icon name="check" size={14} />{/if}</span><span>{withF(c)}</span></button></li>{/each}
   </ul>
   {#if recs.length}<p class="sub">{tx("Practise on these tech cards")}</p><div class="group">{#each recs as r (r.id)}<RecipeRow {r} />{/each}</div>{/if}
   <div class="ph">

@@ -3,6 +3,7 @@
   const LA: Record<string, Record<number, number>> = {};
 </script>
 <script lang="ts">
+  import { withF } from "../core/region";
   // "Check yourself": the lesson's short questions with the answer shown at once.
   // A wrong answer goes to Repeat mistakes; the same questions also join the module test.
   import { t as tx } from "../core/i18n.svelte";
@@ -26,8 +27,8 @@
     <h2>{tx("Check yourself")}</h2>
     <ol>
       {#each qs as x, i}
-        <li><p>{x[0]}</p><div class="opts">
-          {#each shuf(x[1].length, l.id + i) as j}<button disabled={a[i] != null} class:right={a[i] != null && j === x[2]} class:wrong={a[i] === j && j !== x[2]} onclick={() => pick(i, j)}>{x[1][j]}</button>{/each}
+        <li><p>{withF(x[0])}</p><div class="opts">
+          {#each shuf(x[1].length, l.id + i) as j}<button disabled={a[i] != null} class:right={a[i] != null && j === x[2]} class:wrong={a[i] === j && j !== x[2]} onclick={() => pick(i, j)}>{withF(x[1][j])}</button>{/each}
         </div></li>
       {/each}
     </ol>

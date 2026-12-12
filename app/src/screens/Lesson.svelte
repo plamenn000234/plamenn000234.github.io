@@ -20,6 +20,9 @@
   import { toast } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
   import Seg from "../ui/Seg.svelte";
+  import { withF as rf, region, rules, REGIONS } from "../core/region";
+  // lessons where the legal limits differ by region: the reader's rules are shown on top (EU text is the base)
+  const RULED = new Set(["five-rules", "food-poisoning", "haccp-plan", "storage", "core-temps", "blast-chiller", "hold-regen", "soup-service", "rice", "starch-portions", "cleaning", "fish-receiving", "fish-parasites", "sous-vide", "cold-kitchen", "banquet-plan", "event-logistics"]);
   let { id }: { id: string } = $props();
   // key lessons have two layers: Short (the lesson as it is) and In depth; the choice is kept for the next lesson
   let deep = $state(localStorage.getItem("cs-ldepth") === "1" ? 1 : 0);
@@ -47,15 +50,16 @@
       <LearnHead crumb="Module {m.n} · Lesson {e.li + 1} of {m.L.length}" title={l.t} />
       <article class="lb">
         <Assign k={"l:" + l.id} mode="banner" />
-        <div class="key"><Icon name="today" size={22} /><p>{l.k}</p></div>
+        <div class="key"><Icon name="today" size={22} /><p>{rf(l.k)}</p></div>
+        {#if RULED.has(l.id) && region() !== "eu"}<div class="rg"><b>{REGIONS.find((r) => r[0] === region())?.[1]} · {rules().name}</b><p>{rules().note}</p><a href="#settings">{tx("Change region in Settings")}</a></div>{/if}
         {#if l.d}
           <div class="lay"><Seg options={[tx("Short"), tx("In depth")]} value={deep} onchange={setDeep} /></div>
           {#if deep}
             <section class="dp">
-              <h2>{tx("Why it works")}</h2><p>{l.d.w}</p>
+              <h2>{tx("Why it works")}</h2><p>{rf(l.d.w)}</p>
               <h2>{tx("Step by step")}</h2><ol class="st">{#each l.d.s as x}<li><Timed text={x} label={l.t} /></li>{/each}</ol>
-              <div class="ex"><b>{tx("Example with numbers")}</b><p>{l.d.e}</p></div>
-              <h2>{tx("Control points")}</h2><ul class="cp">{#each l.d.c as x}<li><Icon name="check" size={16} />{x}</li>{/each}</ul>
+              <div class="ex"><b>{tx("Example with numbers")}</b><p>{rf(l.d.e)}</p></div>
+              <h2>{tx("Control points")}</h2><ul class="cp">{#each l.d.c as x}<li><Icon name="check" size={16} />{rf(x)}</li>{/each}</ul>
             </section>
           {/if}
         {/if}
@@ -65,9 +69,9 @@
         {#if STEPS[l.id]}<div class="art">{@html STEPS[l.id]()}</div>{/if}
         {#if l.p?.length}<h2>{tx("Key points")}</h2><ul class="pts">{#each l.p as p}<li><Timed text={p} label={l.t} /></li>{/each}</ul>{/if}
         {#each l.tb || [] as tb}
-          <div class="tw"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{c}</td>{/each}</tr>{/each}</tbody></table></div>
+          <div class="tw"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{rf(c)}</td>{/each}</tr>{/each}</tbody></table></div>
         {/each}
-        {#if l.x?.length}<div class="mist"><h3>{tx("Common mistakes")}</h3><ul>{#each l.x as x}<li>{x}</li>{/each}</ul></div>{/if}
+        {#if l.x?.length}<div class="mist"><h3>{tx("Common mistakes")}</h3><ul>{#each l.x as x}<li>{rf(x)}</li>{/each}</ul></div>{/if}
         {#key l.id}<LessonCheck {l} />{#if l.pr}<StationPractice {l} />{/if}{/key}
         <div class="la">
           {#if tool}<a class="tool card press" href="#tool-{tool.id}"><span class="ti"><Icon name={tool.icon} size={22} /></span><span><b>{tx("Try it:")} {tx(tool.name)}</b><small>{tx("Interactive tool")}</small></span><Icon name="fwd" size={16} /></a>{/if}
@@ -93,6 +97,7 @@
   .key { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
   .key :global(svg) { color: var(--accent); flex: none; margin-top: 2px; } .key p { font-size: 16px; line-height: 1.5; font-weight: 500; }
   .lay { display: flex; }
+  .rg { padding: 12px 16px; border-radius: var(--r); background: var(--sunk); box-shadow: inset 3px 0 0 var(--accent); display: grid; gap: 4px; font-size: 14px; line-height: 1.5; } .rg a { font-weight: 600; font-size: 13px; }
   .dp { display: grid; gap: 10px; padding: 4px 0 8px; } .dp h2 { margin-top: 6px; } .dp > p { font-size: 15.5px; line-height: 1.6; }
   .st { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; } .st li::marker { font-weight: 700; color: var(--accent); }
   .ex { padding: 14px 18px; border-radius: var(--r); background: var(--sunk); } .ex b { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); } .ex p { margin-top: 4px; font-size: 15px; line-height: 1.55; }

@@ -7,6 +7,7 @@ export const ES: Record<string, string> = {
 "Changes from your other device are in.": "Ya están los cambios de tu otro dispositivo.",
 "Show them": "Mostrar",
 "Settings": "Ajustes",
+"Change region in Settings": "Cambia la región en Ajustes",
 "Optional": "Opcional",
 "Account": "Cuenta",
 "Sign in to keep your kitchen in the cloud": "Inicia sesión para guardar tu cocina en la nube",
