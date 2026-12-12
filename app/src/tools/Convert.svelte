@@ -18,9 +18,9 @@
 <Select label={tx("Product (for cups and spoons)")} options={P.map((p) => p[0] + " · " + p[1] + " g/ml")} bind:value={s.p} />
 <Outs items={[["Weight", grams >= 1000 ? f1(grams / 1000) : Math.round(grams).toLocaleString("en"), grams >= 1000 ? "kg" : "g"], ["Volume", to(4), "ml"], ["Cups (US)", to(8), ""], ["Tablespoons", to(7), ""]]} />
 <table class="tb"><tbody>{#each U as u, i}<tr><td>{u[0]}</td><td class="num">{to(i)}</td></tr>{/each}</tbody></table>
-<h3>{tx("Oven temperature")}</h3>
+<h2 class="th">{tx("Oven temperature")}</h2>
 <div class="g2"><Field label={tx("Temperature")} bind:value={s.t} /><Outs items={[["°C → °F", Math.round(F) + "", "°F"], ["°F → °C", Math.round(C) + "", "°C"]]} /></div>
-<h3>{tx("Eggs")}</h3>
+<h2 class="th">{tx("Eggs")}</h2>
 <div class="g2"><Field label={tx("Eggs, size L")} bind:value={s.e} /><Outs items={[["Whole, out of shell", Math.round(e * 55) + "", "g"], ["Yolks", Math.round(e * 18) + "", "g"], ["Whites", Math.round(e * 35) + "", "g"]]} /></div>
 <p class="note">{tx("Cups and spoons depend on how the product is filled; for pastry weigh, don't measure. Egg L ≈ 63 g in shell: 55 g out of shell, 18 g yolk, 35 g white.")}</p>
 <style>

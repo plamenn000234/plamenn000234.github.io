@@ -126,7 +126,8 @@
   .tool span:nth-child(2) { flex: 1; display: grid; } .tool b { font-weight: 600; } .tool small { font-size: 12.5px; color: var(--muted); }
   .foot { display: flex; justify-content: space-between; gap: 8px; margin: 24px 0 8px; flex-wrap: wrap; }
   /* lesson diagrams from learnArt.ts */
-  .art :global(.lart) { margin: 0; padding: 16px 14px 14px; border-radius: 20px; background: var(--ill-bg); color: #1A1917; }
+  /* the diagrams are drawn for light paper, so they keep the light sheet in the dark themes too */
+  .art :global(.lart) { margin: 0; padding: 16px 14px 14px; border-radius: 20px; background: #E6E3DB; color: #1A1917; color-scheme: light; }
   .art :global(.sgr) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   @media (min-width: 720px) { .art :global(.sgr) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .art :global(.sgr li) { background: #fff; border-radius: 14px; padding: 6px 8px 10px; display: grid; gap: 4px; align-content: start; }

@@ -44,7 +44,7 @@
 <Outs items={[["Bath", r[1]], ["Time", r[2]], ["Result", r[4]]]} />
 <p class="note">{tx("Start a timer:")} <Timed text={r[2]} label={r[0]} /></p>
 {#if !veg}
-  <h3>{tx("Time by thickness")}</h3>
+  <h2 class="th">{tx("Time by thickness")}</h2>
   <div class="g2"><Field label={tx("Thickness")} unit="mm" bind:value={s.mm} /><Seg options={["Slab", "Cylinder"]} bind:value={s.sh} /></div>
   <Seg options={["From the fridge", "Frozen"]} bind:value={s.fz} />
   {#if isFinite(mins)}

@@ -3,6 +3,7 @@
   // Loads learn.json once (and, for a lesson screen, that lesson's text), then shows the screen.
   import { untrack, type Snippet } from "svelte";
   import { LD, loadLearn, loadLesson, bodyIn } from "../core/learn";
+  import LoadBar from "./LoadBar.svelte";
   let { children, lesson = "" }: { children: Snippet; lesson?: string } = $props();
   // shown at once when everything is already in (the effect below checks again when the lesson changes)
   let ready = $state(untrack(() => LD.ready && (!lesson || bodyIn.has(LD.byL.get(lesson)?.m.id || "")))), err = $state(false);
@@ -16,5 +17,5 @@
   });
 </script>
 {#if err}<div class="empty"><b>{tx("Lessons did not load")}</b><p class="note">{tx("Check your connection and open Learn again.")}</p></div>
-{:else if !ready}<p class="note" style="margin-top:24px">{tx("Loading lessons…")}</p>
+{:else if !ready}<div style="margin-top:24px;display:grid;justify-items:center;gap:4px"><LoadBar /><p class="note">{tx("Loading lessons…")}</p></div>
 {:else}{@render children()}{/if}

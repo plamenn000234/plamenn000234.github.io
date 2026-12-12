@@ -13,6 +13,8 @@ export const favs = new Persisted<string[]>(KEYS.favs, []);
 export const recent = new Persisted<string[]>(KEYS.recent, []);
 export const ord = new Persisted<Order>(KEYS.order, blankOrder());
 export const prices = new Persisted<Record<string, number>>(KEYS.prices, {});
+/** Pack size per product name, in the product unit (kg, l or pcs): the order list rounds up to whole packs. */
+export const packs = new Persisted<Record<string, number>>(KEYS.packs, {});
 // first guess from the phone's region; the cook can change it in Settings
 function curGuess() {
   try { const rg = (new Intl.Locale(navigator.language).maximize().region || "").toUpperCase();
@@ -71,7 +73,7 @@ export function portions(l: Line) {
   if (l.mode === "buffet") { p *= Number(l.k) || 1; if (l.gpg && r.pg) p *= Number(l.gpg) / r.pg; }
   return p * (1 + (Number(ord.v.reserve) || 0) / 100);
 }
-export interface Item { name: string; sec: number; unit: string; note: string; q: number; cost?: number }
+export interface Item { name: string; sec: number; unit: string; note: string; q: number; cost?: number; pk?: number; pz?: number }
 export function compute() {
   const acc = new Map<string, Item>(), algs = new Set<number>();
   for (const l of ord.v.lines) {
@@ -87,8 +89,13 @@ export function compute() {
   secs.forEach((s) => s.sort((a, b) => a.name.localeCompare(b.name)));
   const miss = ord.v.lines.map((l) => byId.get(l.id)).filter((r) => r && !r.lines.length).map((r) => r!.name);
   const cost = { sum: 0, n: 0 };
-  for (const s of secs) for (const it of s) { const pv = prices.v[it.name]; if (typeof pv === "number" && pv > 0) { it.cost = it.q * pv; cost.sum += it.cost; cost.n++; } }
-  return { secs, algs: [...algs].sort((a, b) => a - b), count: secs.reduce((a, s) => a + s.length, 0), miss, cost };
+  const buy = { sum: 0, n: 0 };
+  for (const s of secs) for (const it of s) {
+    const pz = packs.v[it.name]; if (typeof pz === "number" && pz > 0) { it.pz = pz; it.pk = Math.max(1, Math.ceil(it.q / pz - 1e-9)); }
+    const pv = prices.v[it.name];
+    if (typeof pv === "number" && pv > 0) { it.cost = it.q * pv; cost.sum += it.cost; cost.n++; if (it.pk) { buy.sum += it.pk * it.pz! * pv; buy.n++; } else buy.sum += it.cost; }
+  }
+  return { secs, algs: [...algs].sort((a, b) => a - b), count: secs.reduce((a, s) => a + s.length, 0), miss, cost, buy };
 }
 export interface Saved { id: string; kind?: string; name: string; date?: string; pax: number; reserve: number; lines: Line[]; updatedAt: number; deleted?: boolean }
 export const savedOrders = () => read<Saved[]>(KEYS.saved, []).filter((x) => x && Array.isArray(x.lines) && !x.deleted);
@@ -111,11 +118,11 @@ export function openSaved(id: string, menu = false) {
 export function orderText(c = compute()) {
   const o = ord.v;
   let t = `ORDER LIST${o.name ? " · " + o.name : ""}\n${o.date || "no date"} · ${o.pax} guests · reserve ${o.reserve}%\n`;
-  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${D.sections[i].toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}\n`)); });
+  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${D.sections[i].toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); });
   t += `\nDishes:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${r.name} (${wholeP(portions(l))} portions)` : ""; }).join("\n");
   if (c.algs.length) t += `\nAllergens: ${c.algs.map((a) => a + " " + ALG[a]).join(", ")}`;
   if (c.miss.length) t += `\nNot counted (no product data yet): ${c.miss.join(", ")}`;
-  if (c.cost.n) t += `\nFood cost: ${money(c.cost.sum)}${c.cost.n < c.count ? ` (prices for ${c.cost.n} of ${c.count} products)` : ""}`;
+  if (c.cost.n) t += `\nFood cost: ${money(c.cost.sum)}${c.cost.n < c.count ? ` (prices for ${c.cost.n} of ${c.count} products)` : ""}${c.buy.n ? ` · buying whole packs ${money(c.buy.sum)}` : ""}`;
   return t;
 }
 
@@ -151,6 +158,6 @@ export function supGroups(c: ReturnType<typeof compute>): SupGroup[] {
 }
 export function supText(grp: SupGroup) {
   const o = ord.v; let t = `Order${grp.s ? " for " + grp.s.name : ""}${o.name ? " · " + o.name : ""}\n${o.date ? "Delivery: " + o.date + "\n" : ""}\n`;
-  grp.items.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}\n`)); return t + "\nThank you!";
+  grp.items.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); return t + "\nThank you!";
 }
 export const supPhone = (p?: string) => String(p || "").replace(/[^\d]/g, "");

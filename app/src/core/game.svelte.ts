@@ -15,6 +15,7 @@ export interface Game {
   goal: { d: string; n: number };    // learning actions today
   fixed: number;                     // mistakes answered right in review
   team: Record<string, TeamRes[]>;   // results cooks sent back to this chef, by week
+  rk?: number;                       // the rank the cook has already been shown (the rank-up ceremony plays once per new rank)
   on?: boolean;                      // learning games shown (ranks, XP, streak, badges); unset = on only for someone who already has XP
 }
 export function G(): Game {

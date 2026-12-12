@@ -243,7 +243,7 @@
   .tw { overflow-x: auto; margin: 0 -4px; }
   .pt { border-collapse: collapse; width: 100%; font-size: 13.5px; }
   .pt th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; white-space: nowrap; box-shadow: inset 0 -1px 0 var(--hair); }
-  .pt td { padding: 8px; box-shadow: inset 0 -1px 0 var(--hair); white-space: nowrap; } .pt td b { display: block; font-weight: 600; } .pt td small { font-size: 11.5px; color: var(--muted); }
+  .pt td { padding: 8px; box-shadow: inset 0 -1px 0 var(--hair); white-space: nowrap; } .pt td b { display: block; font-weight: 600; } .pt td small { font-size: 12px; color: var(--muted); }
   .pt td.ok { color: var(--ok); font-weight: 600; } .pt td.late { color: var(--warn); }
   .wk { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .wk li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-s); background: var(--sunk); }

@@ -3,9 +3,23 @@ export const fold = (s: unknown) => String(s).toLowerCase().normalize("NFD").rep
   .replace(/ı/g, "i").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/œ/g, "oe").replace(/ß/g, "ss");
 export const key = (s: unknown) => fold(String(s)).replace(/\s+/g, " ").trim();
 
+// A generic first part ("Canapé · Beef Tartare · Brioche…") would make 120 list rows read "Canapé": the dish leads, the kind moves to the line below.
+const KIND = /^(Canapé|Moulded Bonbon|Lunch Box)$/;
 export function splitName(n: string): [string, string] {
+  const p = n.split(" · ");
+  if (p.length > 2 && KIND.test(p[0])) return [p[1], [p[0], ...p.slice(2)].join(" · ")];
+  if (p.length === 2 && KIND.test(p[0])) return [p[1], p[0]];
   const i = n.indexOf(" · ");
   return i < 0 ? [n, ""] : [n.slice(0, i), n.slice(i + 3)];
+}
+/** Eggs are counted in pieces in a kitchen: "(≈ 8 pcs)" beside the grams. Whole egg 50 g, yolk 18 g, white 32 g without
+ *  shell (the same weights the order list uses). Pasteurised / liquid / dried egg is bought by weight: no count. */
+export function eggPcs(name: string, g: number) {
+  const n = name.toLowerCase();
+  if (!isFinite(g) || g <= 0 || /pasteuri|liquid|carton|powder|dried|quail|duck|noodle|pasta|tagliatelle|pappardelle|wash|glaze/.test(n)) return "";
+  const per = /^egg yolks?\b/.test(n) ? 18 : /^egg whites?\b/.test(n) ? 32 : /^(whole )?eggs?\b(?! (yolk|white))/.test(n) ? 50 : 0;
+  if (!per) return "";
+  const k = g / per; return k < 0.75 ? "" : ` (≈ ${k < 10 ? Math.round(k * 2) / 2 : Math.round(k)} pcs)`;
 }
 /** "1 portion", "10 portions". */
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;

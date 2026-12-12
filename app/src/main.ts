@@ -7,13 +7,26 @@ import { startReminders } from "./core/remind";
 import { moveHome } from "./core/move";
 import { lifeStart } from "./core/life";
 import "./core/install"; // keeps the browser's install prompt for later
+import { checkRemoteSwitch } from "./core/rive";
+
+// A screen's file from an older version is gone after an update ("Unable to preload CSS", "Failed to fetch dynamically
+// imported module"): reload once into the new version instead of showing a broken screen. Once per 30 s, so a real
+// network problem never loops.
+addEventListener("vite:preloadError", (e) => {
+  try {
+    const last = +(sessionStorage.getItem("cs-reloaded") || 0);
+    if (Date.now() - last < 30000) return;
+    sessionStorage.setItem("cs-reloaded", String(Date.now()));
+  } catch { return; }
+  e.preventDefault(); location.reload();
+});
 
 // The app now lives at app.toquebook.app; the old address hands over the saved data once and then forwards.
 moveHome().then((away) => {
   if (away) return;
   migrate();
   applyTheme();
-  startStats(); lifeStart(); autoCopy();
+  startStats(); lifeStart(); autoCopy(); setTimeout(checkRemoteSwitch, 3000);
   if (cloud.a.token) refresh().catch(() => {});
   // The screens load after the other devices' changes are in (at most 1.2 s; never when offline), so they show the newest data.
   bootSync().then(() => import("./App.svelte")).then(({ default: App }) => { mount(App as any, { target: document.getElementById("app")! } as any); startReminders(); });

@@ -17,7 +17,7 @@
   <Field label={tx("Target Brix")} unit="°Bx" bind:value={s.t} />
   <Outs items={[["Add sugar", Math.round(add).toLocaleString("en"), "g"], ["Total", Math.round((+s.w || 0) + add).toLocaleString("en"), "g"]]} />
   <p class="note">{tx("Sorbet 26–30 °Bx (scoops well at −12 °C), fruit coulis 20–25, sorbet syrup 1:1 = 50, stock syrup for soaking 30–35. Fruit Brix without a refractometer: berries 8–10, strawberry 7–8, mango 14–16, banana 20.")}</p>
-  <h3>{tx("Syrup")}</h3>
+  <h2 class="th">{tx("Syrup")}</h2>
   <div class="g2"><Field label={tx("Sugar")} unit="g" bind:value={s.su} /><Field label={tx("Water")} unit="g" bind:value={s.wa} /></div>
   <Outs items={[["Brix of the syrup", f1(brix), "°Bx"]]} />
 {:else if s.m === 1}

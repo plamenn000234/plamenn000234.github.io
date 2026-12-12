@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
+  import ToolIcon from "../ui/ToolIcon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
   import { toolById, TS } from "../tools/registry.svelte";
@@ -30,11 +31,11 @@
   {:else}
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : "Tools"}</a>
     <header class="hd">
-      <span class="ic"><Icon name={t.icon} size={34} /></span>
+      <span class="ic"><ToolIcon {id} icon={t.icon} /></span>
       <div><p class="eyebrow">{tx(t.group)}</p><h1>{tx(t.name)}</h1><p class="note">{tx(t.desc)}</p></div>
     </header>
     <div class="acts">
-      <Button small icon="star" pressed={pinned} onclick={() => toast.show(toggleTool(id) ? "Heard. Pinned to Today" : "Unpinned")}>{pinned ? "Pinned" : "Pin to Today"}</Button>
+      <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? "Heard. Pinned to Today" : "Unpinned", on ? "heard" : undefined); }}>{pinned ? "Pinned" : "Pin to Today"}</Button>
       {#if fr}<span class="for"><Icon name="cook" size={16} />{tx("For")} {s.fromLabel || fr.t}</span>{/if}
     </div>
     {#if PAIR.includes(id)}<div class="pair"><Seg options={[tx("Raw → cooked"), tx("Gross & net")]} value={PAIR.indexOf(id)} onchange={(i) => router.go("#tool-" + PAIR[i])} /></div>{/if}
@@ -49,7 +50,8 @@
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 12px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .hd { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
   .hd div { display: grid; gap: 4px; }
-  .ic { width: 72px; height: 72px; border-radius: 22px; background: var(--surface); box-shadow: var(--sh-2); display: grid; place-items: center; flex: none; }
+  .ic { width: 72px; height: 72px; border-radius: 50%; background: var(--ill-bg); display: grid; place-items: center; flex: none; }
+  .ic :global(img) { filter: var(--dish-f); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 18px; }
   .pair { margin: -4px 0 14px; max-width: 420px; }
   .tool-body { border-radius: 24px; padding: 22px; }

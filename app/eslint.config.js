@@ -24,8 +24,10 @@ export default ts.config(
       "svelte/no-useless-mustaches": "off",
       // byte-level text cleaning (PDF, CSV import) needs control characters on purpose
       "no-control-regex": "off",
-      // shown as warnings to fix over time: plain Map/Set/Date/URL inside components are not reactive
-      "svelte/prefer-svelte-reactivity": "warn",
+      // 09.12: all 56 hits were checked one by one: local working copies (new Set(x) -> change -> assign back, which IS
+      // reactive), date arithmetic, module caches. None was a Set/Map kept in state and changed in place. Off, and lint
+      // now fails on any warning (npm run lint = --max-warnings 0), so new warnings are real ones.
+      "svelte/prefer-svelte-reactivity": "off",
     },
   },
   {

@@ -1,11 +1,11 @@
 <script lang="ts">
   import { toast } from "../core/ui.svelte";
   import { fuego, fuegoSet } from "../core/fuego.svelte";
-  import Fuego from "./Fuego.svelte";
+  import FuegoMini from "./FuegoMini.svelte";
   // a small Fuego reacts in the toast only when no other Fuego is on screen
   const mini = $derived(!!toast.cue && fuegoSet.v.on && (toast.n, fuego.count === 0));
 </script>
-{#if toast.msg}{#key toast.n}<div class="toast" class:fz={mini} role="status">{#if mini}<Fuego size={34} cue={toast.cue} />{/if}<span>{toast.msg}</span></div>{/key}{/if}
+{#if toast.msg}{#key toast.n}<div class="toast" class:fz={mini} role="status">{#if mini}<FuegoMini size={34} cue={toast.cue} />{/if}<span>{toast.msg}</span></div>{/key}{/if}
 <style>
   .toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tabh) + var(--sab) + 84px); transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 999px;
     background: var(--hero); color: var(--hero-ink); font-size: 14px; font-weight: 500; box-shadow: var(--sh-3); animation: t .25s var(--ease); }

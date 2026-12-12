@@ -61,7 +61,7 @@
 <div class="page">
   <a class="back" href="#account"><Icon name="back" size={16} />{tx("Account")}</a>
   {#if !cloud.signed}<Empty title={tx("Sign in first")}>{tx("Kitchens are part of the optional account.")}<div class="ea"><Button href="#account">{tx("Account")}</Button></div></Empty>
-  {:else if err}<Empty title={err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the kitchen"}>{err === "offline" ? "No connection. Try again when you are online." : ""}<div class="ea"><Button onclick={load}>{tx("Try again")}</Button></div></Empty>
+  {:else if err}<Empty art={err === "offline" ? "offline" : ""} title={err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the kitchen"}>{err === "offline" ? "No connection. Try again when you are online." : ""}<div class="ea"><Button onclick={load}>{tx("Try again")}</Button></div></Empty>
   {:else if !k}<p class="note">{tx("Loading…")}</p>
   {:else}
     <div class="head"><p class="eyebrow">{tx("Kitchen ·")} {ROLE[role]}</p><h1>{k.name}</h1></div>
@@ -119,6 +119,6 @@
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .add { display: flex; gap: 8px; align-items: end; } .add .tf { flex: 1; }
   .secs { max-width: 760px; margin-bottom: 4px; }
-  .new { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+  .new { font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
   .rd { color: var(--ink-2) !important; }
 </style>

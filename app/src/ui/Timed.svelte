@@ -17,5 +17,6 @@
   .nb { white-space: nowrap; }
   /* a 44 px tap area around the time (wet hands, gloves) without changing how the text looks */
   .tm { position: relative; } .tm::after { content: ""; position: absolute; inset: -12px -6px; }
-  .tm { display: inline-flex; align-items: center; gap: 3px; border: 0; border-bottom: 1px dashed var(--accent); background: transparent; color: var(--accent); padding: 0 1px; font: inherit; font-weight: 600; }
+  .tm { position: relative; display: inline-flex; align-items: center; gap: 3px; border: 0; border-bottom: 1px dashed var(--accent); background: transparent; color: var(--accent); padding: 0 1px; font: inherit; font-weight: 600; }
+  .tm::after { content: ""; position: absolute; inset: -9px -4px; } /* bigger tap area for wet hands, same look */
 </style>

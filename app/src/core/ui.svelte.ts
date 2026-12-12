@@ -32,7 +32,7 @@ class Timers {
   add(sec: number, label: string, ctx = "") {
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch {}
     const t: Timer = { id: Math.random().toString(36).slice(2), label, ctx, dur: sec, end: Date.now() + sec * 1000, left: sec, run: true, fired: false };
-    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label, "nod");
+    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label, "heard");
   }
   private loop() { if (!this.iv) this.iv = setInterval(() => this.tick(), 500); }
   tick() {
@@ -74,3 +74,8 @@ export async function shareText(title: string, text: string) {
   if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e: any) { if (e?.name === "AbortError") return; } }
   copyText(text, "Copied. Paste it into any chat or email");
 }
+
+/* ---------- picking dishes for the order ---------- */
+// "Pick dishes" in Kitchen opens the library in this mode: a bar over the tabs counts the dishes and leads back to the order
+export const picking = $state({ on: false });
+export function pickDishes() { picking.on = true; location.hash = "#recipes"; }

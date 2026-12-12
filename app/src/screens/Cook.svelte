@@ -10,7 +10,7 @@
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
-  import { fuego, fuegoSet, still } from "../core/fuego.svelte";
+  import Service from "../ui/Service.svelte";
   let { id }: { id: string } = $props();
   const r = $derived(byId.get(id));
   const p = $derived(Math.max(1, Number(router.route.q.get("p")) || r?.N || 1));
@@ -57,19 +57,21 @@
     document.documentElement.classList.add("cooking");
     return () => { wake(false); document.removeEventListener("visibilitychange", vis); removeEventListener("keydown", key); document.documentElement.classList.remove("cooking"); };
   });
-  function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) toast.show("Last step done. Service!", "proud"); }
-  // the last step: Fuego is proud of the dish, then back to the recipe
-  let leaving = false;
-  function finish() { win("cook:done"); if (leaving) return; if (!fuegoSet.v.on || still() || !fuego.count) return exit(); leaving = true; fuego.cue("proud"); setTimeout(exit, 1300); }
+  function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) finish(); }
+  // the last step: "Service!" (the bell on the pass), what was cooked, then back to the recipe
+  const t0 = Date.now();
+  let served = $state(false);
+  function finish() { if (served) return; win("cook:done"); served = true; }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
+{#if served}<Service dish={r?.t || "Recipe"} portions={por(p)} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
     <button class="ib" aria-label={tx("Exit cook mode")} onclick={exit}><Icon name="close" size={20} /></button>
-    <div class="ttl"><b>{r?.t || "Recipe"}</b><small>{por(p)} · {awake ? "screen stays on" : "larger text"}</small></div>
+    <div class="ttl"><b>{r?.t || "Recipe"}</b><small>{por(p)}{awake ? " · screen stays on" : ""}</small></div>
     <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label={tx("Ingredients")} onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
   {#if !d}<p class="wait">{tx("Loading…")}</p>
@@ -107,11 +109,13 @@
   .step { flex: 1; overflow-y: auto; padding: 28px 24px 16px; max-width: 760px; width: 100%; margin: 0 auto; touch-action: pan-y; }
   .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; } .sh :global(.fuego) { margin: -14px -4px -4px 0; }
   .n { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  /* a tablet on the wall or a laptop on the pass: the step reads from a metre away (deep analysis 10.12 item 13) */
+  @media (min-width: 900px) { .step, .nav, .ing { max-width: 1000px; } .step .tx { font-size: clamp(34px, 3.4vw, 48px); line-height: 1.25; } .use li { font-size: 18px; } .next { font-size: 18px; } }
   .tx { font-size: clamp(24px, 6.4vw, 34px); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; margin-top: 14px; animation: in .25s var(--ease); }
   .tx :global(button) { font-size: inherit; }
   @keyframes in { from { opacity: 0; transform: translateX(16px); } }
   .next { margin-top: 28px; padding: 14px 16px; border-radius: var(--r-m); background: var(--sunk); color: var(--ink-2); font-size: 15px; line-height: 1.45; }
-  .next span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .next span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 10px 16px 0; max-width: 760px; width: 100%; margin: 0 auto; }
   .nav button { height: 64px; border: 0; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; font-weight: 700; }
   .pv { background: var(--sunk); color: var(--ink); } .pv:disabled { opacity: .4; }
@@ -123,7 +127,7 @@
   .ing li span { display: grid; } .ing li small { font-size: 12px; color: var(--muted); } .ing li b { font-weight: 700; white-space: nowrap; }
   .back2 { margin-top: 16px; width: 100%; height: 56px; border: 0; border-radius: 16px; background: var(--pri); color: var(--pri-ink); font-size: 17px; font-weight: 700; }
   .cnote { margin-bottom: 16px; padding: 14px 16px; border-radius: var(--r-m); background: var(--sunk); font-size: 16px; line-height: 1.45; white-space: pre-wrap; }
-  .cnote span, .cn span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .cnote span, .cn span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
   .cn { white-space: pre-wrap; box-shadow: inset 3px 0 0 var(--accent); }
   .wait { padding: 40px 24px; color: var(--muted); }
 </style>

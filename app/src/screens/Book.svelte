@@ -38,7 +38,7 @@
 </script>
 <div class="page">
   <a class="back" href={src === "order" ? "#kitchen" : src === "fav" ? "#recipes-fav" : fi >= 0 ? "#c-" + D.folders[fi][1] : "#recipes"}><Icon name="back" size={16} />{tx("Back")}</a>
-  <div class="head"><p class="eyebrow">{tx("PDF")}</p><h1>{tx("Card book")}</h1></div>
+  <div class="head"><h1>{tx("Card book")}</h1></div>
   {#if !list.length}<Empty art="orders" title={tx("No tech cards here yet")}>{tx("Add favourites, your own recipes or dishes to an order, then make the book.")}</Empty>
   {:else}
     <p class="lead">{tx("One PDF for the pass or the office: a cover with your logo, contents with page numbers and one tech card per page.")}</p>

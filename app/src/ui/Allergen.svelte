@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  // Graphite, not orange: orange is kept for actions and live things (frontend-design 09.12).
   // The 14 EU allergens (numbered as ALG in constants.ts: 12 sulphites, 14 molluscs) as small line pictograms on a 24 px grid, same stroke as the app icons.
   export const AP: Record<number, string> = {
     1: "M12 21V8M12 8c-2-1-3-3-3-5 2 1 3 2 3 5zm0 0c2-1 3-3 3-5-2 1-3 2-3 5zM12 12c-2-1-3-3-3-5M12 12c2-1 3-3 3-5M12 16c-2-1-3-3-3-5M12 16c2-1 3-3 3-5", // gluten: ear of wheat
@@ -22,8 +23,11 @@
   let { a, size = 18, label = true }: { a: number; size?: number; label?: boolean } = $props();
   const name = $derived((ALG as Record<number, string>)[a] || "");
 </script>
-<span class="alg" title={name}><i><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={AP[a]} /></svg></i>{#if label}<span>{name}</span>{/if}</span>
+<span class="alg" title={name}><b class="n">{a}</b><i><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={AP[a]} /></svg></i>{#if label}<span>{name}</span>{/if}</span>
 <style>
-  .alg { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 600; line-height: 1; }
-  i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); }
+  /* one allergen strip for app and site: the EU number in mono, the pictogram and the word, outlined in the allergen colour (not the action orange) (deep analysis 10.12 item 10) */
+  .alg { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 3px 9px 3px 6px; border-radius: 4px; background: transparent; color: var(--alg); box-shadow: inset 0 0 0 1.5px var(--alg); font-size: 12.5px; font-weight: 650; line-height: 1; }
+  .n { font: 700 11px var(--f-num); min-width: 13px; text-align: right; }
+  i { display: grid; place-items: center; }
+  .alg > span { color: var(--ink); }
 </style>

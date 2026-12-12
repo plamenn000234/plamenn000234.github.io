@@ -67,7 +67,7 @@
   .menu { padding: 6px 16px 16px; }
   .menu ol { list-style: none; margin: 0; padding: 0; counter-reset: c; }
   .menu li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 11px 0; box-shadow: inset 0 -1px 0 var(--hair); align-items: baseline; }
-  .menu li small { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .menu li small { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .menu li a { color: var(--ink); display: grid; } .menu li a b { font-weight: 600; } .menu li a span { font-size: 12.5px; color: var(--muted); }
   .ma { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
   .plan { list-style: none; margin: 0; padding: 6px 16px; }

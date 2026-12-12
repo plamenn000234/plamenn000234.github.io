@@ -1,10 +1,8 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
-  const BASE = import.meta.env.BASE_URL;
   import Icon from "../ui/Icon.svelte";
-  // Module cover photos in public/learn/cover-<id>.webp; a module without one shows its number.
-  const COVERS = new Set<string>([...Array.from({ length: 20 }, (_, i) => "m" + (i + 1)), "m21", "m22", "m23", "m24", "m25", "m26"]);
+  // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
   import Button from "../ui/Button.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Classes from "../ui/Classes.svelte";
@@ -29,7 +27,7 @@
   function rmTask(k: string) { delete v.tasks[k]; LP.save(); toast.show(tx("Removed")); }
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{tx("Training")}</p><h1>{tx("Learn")}</h1></div>
+  <div class="head"><h1>{tx("Learn")}</h1></div>
   <LearnLoad>
     {@const all = LD.mods.reduce((a, m) => a + m.L.length, 0)}
     {@const done = LD.mods.reduce((a, m) => a + modDone(m), 0)}
@@ -41,8 +39,11 @@
     {@const dp = dailyPick()}{@const qx = dp.q.x}{@const [fm, fl] = dp.f}{@const today = dayKey()}{@const d = v.daily && v.daily.d === today ? v.daily : null}{@const sn = streakNow()}
     {@const X = xp()}{@const rk = rank(X)}{@const gl = goalToday()}{@const ss = streakSafe()}{@const wk = G().week[isoWeek()]}{@const bg = badgesGot()}
     {@const gm = gamesOn()}
-    <section class="card pad prog" style="--img:url({BASE}bg/learn-dark.webp)">
+    <section class="ticket prog">
+      <p class="serial"><span>{tx("Training record")}</span><span>{nPass}/{LD.mods.length} {tx("tests")}</span></p>
       {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} of {all} {tx("lessons")}</h2></div></div>
+      <!-- the modules as one bar of segments, each filled by its lessons done (replaces the stock photo, frontend-design 09.12) -->
+      <div class="mbar" aria-hidden="true" style="--n:{LD.mods.length}">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
         <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="Daily goal {gl} of {GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>today</small></span></div></div>
       <div class="xp"><b class="num">{X.toLocaleString("en")}</b> {tx("XP")}{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
@@ -78,7 +79,7 @@
             {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
               <li class:here={cur === m} class:full={!!q?.pass}>
                 <a class="mh press" href="#m-{m.id}">
-                  {#if COVERS.has(m.id)}<span class="cv" style="background-image:url({BASE}learn/cover-{m.id}.webp)"><i>{m.n}</i></span>{:else}<span class="n">{m.n}</span>{/if}
+                  <span class="n">{String(m.n).padStart(2, "0")}</span>
                   <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
                     <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
                   <Icon name="fwd" size={16} />
@@ -138,7 +139,11 @@
 </div>
 <style>
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }
-  .prog { display: grid; gap: 14px; background: linear-gradient(90deg, var(--hero) 35%, color-mix(in srgb, var(--hero) 50%, transparent) 65%, transparent 100%), var(--img) right center / auto 100% no-repeat, var(--hero); color: var(--hero-ink); border-radius: 24px; box-shadow: var(--sh-3); }
+  .prog { display: grid; gap: 14px; padding: 16px 18px 20px; }
+  .prog .serial { margin-bottom: 0; }
+  .mbar { display: grid; grid-template-columns: repeat(var(--n, 20), 1fr); gap: 3px; max-width: 560px; }
+  .mbar i { height: 8px; border-radius: 2px; background: linear-gradient(var(--hero-ink), var(--hero-ink)) left / calc(var(--f) * 100%) 100% no-repeat, color-mix(in srgb, var(--hero-ink) 16%, transparent); }
+  .mbar i.on { background: var(--accent); }
   .prog small { color: var(--hero-muted); display: block; margin-top: 4px; font-size: 13px; }
   .rk { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .rk .eyebrow { color: var(--hero-muted); } .rk h2 { font-size: 24px; color: var(--hero-ink); margin-top: 4px; }
@@ -150,18 +155,18 @@
   .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .gm { display: grid; gap: 10px; padding: 14px; color: var(--ink); }
   .gi { width: 56px; height: 56px; border-radius: 16px; background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
-  .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gi small { font-size: 11.5px; color: #AEB5BE; margin-top: 2px; }
+  .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gm .gi small { font-size: 12px; color: #C3C9D1; margin-top: 2px; }
   .gm > span:last-child { display: grid; gap: 2px; } .gm b { font: 600 15px var(--f-display); } .gm small { font-size: 12.5px; color: var(--muted); }
   .bdg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 10px; color: var(--ink); }
   .bdg > span:nth-child(2) { flex: 1; display: grid; } .bdg b { font-weight: 600; } .bdg small { font-size: 12.5px; color: var(--muted); }
-  .bl { display: flex; } .bm { width: 34px; height: 34px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--f-display); font-style: normal; color: #FF8A4C; background: #1C2026; border: 2px solid #E0A84A; }
+  .bl { display: flex; } .bm { width: 34px; height: 34px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--f-display); font-style: normal; color: #FF8A4C; background: #1C2026; border: 2px solid #E0A84A; }
   .bm.off { color: var(--muted); background: var(--sunk); border-color: var(--line); }
   .bar { height: 6px; background: rgba(255, 255, 255, .14); border-radius: 999px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
   .pa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .hb, .hb2 { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; max-width: 100%; }
   .hb { background: var(--hero-ink); color: var(--hero); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hb2 { color: var(--hero-ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+  .hb2 { color: var(--hero-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hero-ink) 30%, transparent); }
   .sec { margin-top: 24px; }
   /* phone: your tasks, then the course, then practice; desktop: the course in the right column */
   @media (min-width: 980px) { .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "top side" "main side"; column-gap: 24px; align-items: start; } .top { grid-area: top; } .side { grid-area: side; } .main { grid-area: main; } }
@@ -198,20 +203,18 @@
   .syl { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); margin-top: 10px; } .syl span { flex: 1; display: grid; min-width: 0; } .syl b { font-weight: 600; font-size: 15px; } .syl small { font-size: 12.5px; color: var(--muted); }
   .cc { display: grid; gap: 8px; } .cc > b { font-size: 18px; }
   .cf { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .cf .tf { flex: 1 1 220px; }
-  .mods { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px solid var(--line); display: grid; gap: 10px; }
-  .mods li { position: relative; }
-  .mods li::before { content: ""; position: absolute; left: -21px; top: 26px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--muted); }
-  .mods li.full::before { background: var(--ok); border-color: var(--ok); }
-  .mods li.here::before { background: var(--accent); border-color: var(--accent); }
-  .mh { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); box-shadow: var(--sh-1); border-radius: var(--r-m); color: var(--ink); }
-  .n { font: 700 20px var(--f-display); color: var(--muted); width: 26px; flex: none; }
-  .cv { position: relative; width: 56px; height: 56px; flex: none; border-radius: 14px; background: var(--hero) center / cover; box-shadow: inset 0 0 0 1px var(--hair); }
-  .cv i { position: absolute; left: 4px; bottom: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px; background: rgba(20, 23, 27, .82); color: #fff; font: 700 11px/20px var(--f-display); font-style: normal; text-align: center; }
+  /* the modules as one ruled sheet: a number plate, the title, the progress line (deep analysis 10.12 item 11) */
+  .mods { list-style: none; margin: 0; padding: 0; display: grid; box-shadow: inset 0 1.5px 0 var(--ink); }
+  .mods li { position: relative; box-shadow: inset 0 -1px 0 var(--line); }
+  .mh { display: flex; align-items: center; gap: 14px; padding: 13px 2px; color: var(--ink); }
+  .n { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--line); font: 700 14px var(--f-num); color: var(--muted); }
+  .here .n { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+  .full .n { background: var(--ink); color: var(--bg); box-shadow: none; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-weight: 600; font-size: 15.5px; } .t small { font-size: 12.5px; color: var(--muted); }
-  .t em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .t em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .pb { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin-top: 6px; } .pb i { display: block; height: 100%; background: var(--ok); }
   .mh :global(svg) { color: var(--muted); flex: none; }
-  .exm { display: flex; align-items: center; gap: 12px; margin: 10px 0 0 16px; padding: 12px 16px; border-radius: var(--r-m); background: var(--hero); color: var(--hero-ink); }
+  .exm { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 12px 16px; border-radius: var(--r-m); background: var(--hero); color: var(--hero-ink); }
   .exm > span:nth-child(2) { flex: 1; display: grid; gap: 2px; } .exm b { font-weight: 600; } .exm small { font-size: 12.5px; color: var(--hero-muted); }
   .ei { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: #fff; flex: none; }
   .exm.ok .ei { background: var(--ok); } .exm > :global(svg) { color: var(--hero-muted); flex: none; }

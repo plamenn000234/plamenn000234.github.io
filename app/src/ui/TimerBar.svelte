@@ -2,7 +2,8 @@
   import Icon from "./Icon.svelte";
   import { timers } from "../core/ui.svelte";
   import { fmtT } from "../core/util";
-  import Fuego from "./Fuego.svelte";
+  import FuegoMini from "./FuegoMini.svelte";
+  import TimerIcon from "./TimerIcon.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
   import { router } from "../core/router.svelte";
   // Fuego keeps the first timer: calm, focused in the last 10 seconds, alarmed when it rings.
@@ -13,7 +14,7 @@
   <div class="tbar" role="status">
     {#each timers.list as t (t.id)}
       <div class="t" class:fired={t.fired} class:paused={!t.run && !t.fired}>
-        {#if keeper && t === timers.list[0]}<span class="fz"><Fuego size={30} mood={t.fired ? 4 : t.left <= 10 ? 2 : 0} /></span>{:else}<Icon name="timer" size={18} />{/if}
+        {#if keeper && t === timers.list[0]}<span class="fz"><FuegoMini size={30} mood={t.fired ? 4 : t.left <= 10 ? 2 : 0} /></span>{:else}<TimerIcon {t} />{/if}
         <span class="tx"><b class="num">{fmtT(t.left)}</b><small>{t.label}{t.ctx ? " · " + t.ctx : ""}</small></span>
         {#if !t.fired}<button onclick={() => timers.pause(t.id)} aria-label={t.run ? "Pause" : "Resume"}><Icon name={t.run ? "pause" : "play"} size={16} /></button>{/if}
         <button onclick={() => timers.remove(t.id)} aria-label={t.fired ? "Dismiss" : "Cancel timer"}><Icon name="close" size={16} /></button>
@@ -29,7 +30,7 @@
   .fz { margin: -4px -2px -4px -8px; }
   .tx { flex: 1; min-width: 0; display: grid; line-height: 1.2; }
   b { font: 700 17px var(--f-num); letter-spacing: -.02em; }
-  small { font-size: 11.5px; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  small { font-size: 12px; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: inherit; display: grid; place-items: center; }
   @keyframes up { from { transform: translateY(10px); opacity: 0; } }
   @keyframes pulse { 50% { filter: brightness(1.15); } }

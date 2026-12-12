@@ -11,7 +11,7 @@ export interface Recipe {
   hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number];
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
 }
-export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[] }
+export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string> }
 export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";
@@ -93,7 +93,7 @@ function mineToR(u: Mine): Recipe {
   const N = Math.max(1, Number(u.N) || 1), acc = new Map<number, number>(), info = { algs: new Set(u.algs), diet: Number(u.diet) || 0, semis: [] as [string, number][] };
   mineExpand(u, 1 / N, acc, info, 0, new Set([u.id]));
   const [t, s0] = splitName(u.name);
-  const o: Recipe = { id: u.id, name: u.name, t, s: s0, f: MINE_F, sub: u.semi ? "Semi-finished" : "", N, pg: Number(u.pg) || 0, pu: "g",
+  const o: Recipe = { id: u.id, name: u.name, t, s: s0, f: MINE_F, sub: u.semi ? "Sub-recipe" : "", N, pg: Number(u.pg) || 0, pu: "g",
     algs: [...info.algs].sort((a, b) => a - b), kcal: Number(u.kcal) || 0, also: [], lines: [...acc].map(([pi, g]) => [pi, g] as [number, number]), diet: info.diet, mine: true,
     semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", ty: [0, ""], tg: [u.semi ? 7 : -1, -1, -1] };
   o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t); o.ty = dishType(o);

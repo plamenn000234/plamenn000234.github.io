@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pickDishes } from "../core/ui.svelte";
   import { t as tx } from "../core/i18n.svelte";
   // Production: the current order, its order list by section or by supplier, files to print, saved orders and menus.
   import Icon from "../ui/Icon.svelte";
@@ -9,6 +10,7 @@
   import Dish from "../ui/Dish.svelte";
   import AddDish from "../ui/AddDish.svelte";
   import { replan } from "../core/remind";
+  import { menuBalance } from "../core/balance";
   import { ord, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supPhone } from "../core/kitchen.svelte";
   import { orderPdf, orderCsv, mxPdf, svcPdf, orderDishes } from "../core/pdfs";
   import { makePdf, saveFile, fileBase } from "../core/files";
@@ -39,29 +41,30 @@
   let by = $state(0), showMx = $state(false), arm = $state("");
   const groups = $derived.by(() => { void JSON.stringify(sup.v); return by ? supGroups(c) : []; });
   const dishes = $derived.by(() => { void JSON.stringify(o.lines); return orderDishes(); });
+  const bal = $derived.by(() => { void JSON.stringify(o); return menuBalance(o.lines.map((l) => ({ r: byId.get(l.id)!, portions: portions(l) })).filter((x) => x.r), Number(o.pax) || 0); });
   const AK = Object.keys(ALG).map(Number);
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
   function setSup(name: string, id: string) { if (id) sup.v.map[name] = id; else delete sup.v.map[name]; sup.save(); }
   function del(id: string, menu: boolean) {
     const k = (menu ? "m:" : "o:") + id;
     if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3000); return; }
-    arm = ""; deleteSaved(id, menu); rev++; toast.show(menu ? "Menu deleted" : "Order deleted");
+    arm = ""; deleteSaved(id, menu); rev++; toast.show(menu ? "Menu deleted" : "Order deleted", "eightysix");
   }
   const STEPS = [["ev", "Event"], ["dishes", "Dishes"], ["shop", "Shopping"], ["", "Prep plan"], ["files", "Files"]];
   function goStep(id: string) { if (!id) return router.go("#prep"); document.getElementById("k-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
   function newOrder() { ord.set(blankOrder()); ticked = new Set(); toast.show(tx("New order")); }
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{tx("Production")}</p><h1>{tx("Kitchen")}</h1></div>
+  <div class="head"><h1>{tx("Kitchen")}</h1></div>
   {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? nDue + " unit" + (nDue > 1 ? "s" : "") + " not checked today" : "Temperatures checked today"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? nLow + " product" + (nLow > 1 ? "s" : "") + " running low" : Object.keys(S.v.have).length + " products on hand"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#team-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Kitchen mode ·")} {kk.name}</b><small>{tx("Prep board, house cards and team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
-  <a class="card hz press" href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
+  <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
   <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>{tx("Current order")}</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>{tx("Saved orders and menus")}</a></div>
 
   {#if tab === 0}
     {#if !o.lines.length}
-      <Empty art="orders" title={tx("The order is empty")}>{tx("Plan an event in five steps: the event, the dishes, the shopping list, the prep plan by day and the files to print. Start with a dish.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" href="#recipes" icon="tab-recipes">{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
+      <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
     {:else}
       <nav class="steps" aria-label={tx("Event steps")}>{#each STEPS as [id, name], i}<button onclick={() => goStep(id)}><i>{i + 1}</i>{tx(name)}</button>{/each}</nav>
       <div class="kcols"><div class="kl">
@@ -86,6 +89,7 @@
             </div>
           </div>
         {/if}{/each}</div>
+        {#if bal.length}<div class="card pad bal" aria-label={tx("Menu balance")}><p class="eyebrow">{tx("Menu balance")}</p><ul>{#each bal as b}<li class:warn={!b.ok}><Icon name={b.ok ? "check" : "close"} size={15} /><span>{tx(b.t)}</span></li>{/each}</ul></div>{/if}
       </section>
 
       </div>
@@ -96,7 +100,7 @@
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
             <h3>{D.sections[i]}</h3>
-            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
+            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {it.unit} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
           {#each groups as g}
@@ -109,13 +113,13 @@
         {/if}
         {#if c.algs.length}<p class="note al">{tx("Allergens:")} {c.algs.map((a) => ALG[a]).join(", ")}</p>{/if}
         {#if c.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {c.miss.join(", ")}</p>{/if}
-        {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} per guest` : ""}{c.cost.n < c.count ? ` · prices for ${c.cost.n} of ${c.count} products` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{c.cost.n ? "Edit prices" : "Add prices"}</a></p>{/if}
+        {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} per guest` : ""}{c.cost.n < c.count ? ` · prices for ${c.cost.n} of ${c.count} products` : ""}{c.buy.n ? ` · ${tx("buying whole packs")} ${money(c.buy.sum)}` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{c.cost.n ? "Edit prices" : "Add prices"}</a></p>{/if}
       </section>
       </div>
 
       <a class="card hz press plan" href="#prep"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep plan by day")}</b><small>{tx("Two days before, the day before, service day: what to start when")}</small></span><Icon name="fwd" size={16} /></a>
       <div class="acts" id="k-files">
-        <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device"); } }}>{o.sid ? "Update saved order" : "Save order"}</Button>
+        <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device", "heard"); } }}>{o.sid ? "Update saved order" : "Save order"}</Button>
         <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{tx("PDF")}</Button>
         <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{tx("CSV")}</Button>
         <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>{tx("Allergen matrix")}</Button>
@@ -151,6 +155,8 @@
   {/if}
 </div>
 <style>
+  /* the wall-tablet screen: on tablets, or on a phone when the team or the food safety logs are on */
+  @media (max-width: 759px) { .stl:not(.keep) { display: none; } }
   @media (min-width: 980px) { .kcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; } .kcols > .ticket { margin-top: 0; } }
   .head { margin: 22px 0 16px; display: grid; gap: 6px; }
   .hz { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; color: var(--ink); max-width: 760px; }
@@ -158,6 +164,12 @@
   .tabs2 { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); margin-bottom: 18px; width: max-content; max-width: 100%; }
   .tabs2 a { padding: 8px 14px; border-radius: 9px; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .tabs2 a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06); }
+  .bal { margin-top: 12px; }
+  .bal ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+  .bal li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .bal li.warn { color: var(--ink); }
+  .bal li :global(svg) { flex: none; margin-top: 2px; color: var(--ok, #2e7d4f); }
+  .bal li.warn :global(svg) { color: var(--accent); }
   .steps { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 16px; padding-bottom: 2px; scrollbar-width: none; }
   .steps button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 6px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 13.5px; font-weight: 500; }
   .steps i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); color: var(--accent); font: 600 12px var(--f-display); }
@@ -183,7 +195,7 @@
   .ticket h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 16px 0 4px; font-family: var(--f-body); }
   .ticket ul { list-style: none; margin: 0; padding: 0; }
   .ticket li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; box-shadow: inset 0 -1px 0 var(--hair); background: transparent; text-align: left; font-size: 15px; }
-  .ticket li span { display: grid; } .ticket li small { font-size: 11.5px; color: var(--muted); }
+  .ticket li span { display: grid; } .ticket li small { font-size: 12px; color: var(--muted); }
   .ticket li b { font: 600 15.5px var(--f-display); white-space: nowrap; } .ticket li i { font-style: normal; font-size: 12px; color: var(--muted); }
   .ticket li small.sb { color: var(--accent); font-weight: 600; }
   .ticket li.got button { color: var(--muted); text-decoration: line-through; }
@@ -210,6 +222,6 @@
   .mx table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
   .mx th, .mx td { padding: 7px 6px; text-align: center; box-shadow: inset 0 -1px 0 var(--hair); }
   .mx th:first-child, .mx td:first-child { text-align: left; min-width: 160px; position: sticky; left: 0; background: var(--surface); }
-  .mx th { font-size: 11.5px; color: var(--muted); font-weight: 600; } .mx td.y { color: var(--accent); }
+  .mx th { font-size: 12px; color: var(--muted); font-weight: 600; } .mx td.y { color: var(--accent); }
   .sl b { font: 600 15px var(--f-display); } .sl small { font-size: 12.5px; color: var(--muted); }
 </style>

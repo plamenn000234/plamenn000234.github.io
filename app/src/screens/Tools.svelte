@@ -11,7 +11,7 @@
   const pinned = $derived(toolFavs.v.map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean));
 </script>
 <div class="page">
-  <div class="head"><p class="eyebrow">{tx("Kitchen tools")}</p><h1>{tx("Tools")}</h1><p class="note">{tx("Calculators that work offline. Open one from a recipe and it starts with that batch.")}</p></div>
+  <div class="head"><h1>{tx("Tools")}</h1><p class="note">{tx("Calculators that work offline. Open one from a recipe and it starts with that batch.")}</p></div>
   <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Salt, yield, sous-vide, price…")} autocomplete="off" aria-label={tx("Search tools")} /></label>
   {#if toks.length}
     <div class="grid sec">{#each hit as t (t.id)}<ToolTile {t} />{:else}<p class="note">{tx("No tool matches “")}{q}”.</p>{/each}</div>
@@ -23,6 +23,7 @@
   {/if}
 </div>
 <style>
+  @media (max-width: 600px) { .page :global(.grid) { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
   .head { margin: 22px 0 18px; display: grid; gap: 6px; } .head .note { max-width: 52ch; font-size: 14px; }
   .sq { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); color: var(--muted); }
   .sq:focus-within { box-shadow: var(--sh-2), inset 0 0 0 2px var(--ink); color: var(--ink); }
