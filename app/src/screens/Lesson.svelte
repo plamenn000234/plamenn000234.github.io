@@ -16,8 +16,6 @@
   import { LP, lessonRecipes, takeTask } from "../core/learnProgress.svelte";
   import { ART } from "../core/learnArt";
   import { STEPS } from "../core/learnSteps";
-  import { PHOTO } from "../core/learnPhotos";
-  const BASE = import.meta.env.BASE_URL;
   import { TOOLS } from "../tools/registry.svelte";
   import { toast } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
@@ -55,9 +53,6 @@
       <LearnHead crumb="Module {m.n} · Lesson {e.li + 1} of {m.L.length}" title={l.t} />
       <article class="lb">
         <Assign k={"l:" + l.id} mode="banner" />
-        {#if PHOTO[l.id]}{@const u = BASE + "learn/p/" + l.id + ".webp"}
-          <figure class="ph" style="--u:url({u})"><img src={u} alt="" loading="lazy" decoding="async" onerror={(ev) => ((ev.currentTarget as HTMLElement).parentElement!.hidden = true)} /><figcaption>Photo: {PHOTO[l.id]} / Unsplash</figcaption></figure>
-        {/if}
         <div class="key"><Icon name="today" size={22} /><p>{rf(l.k)}</p></div>
         {#if RULED.has(l.id) && region() !== "eu"}<div class="rg"><b>{REGIONS.find((r) => r[0] === region())?.[1]} · {rules().name}</b><p>{rules().note}</p><a href="#settings">{tx("Change region in Settings")}</a></div>{/if}
         {#if l.d}
@@ -144,11 +139,6 @@
   .art :global(.lsteps.ltext .sgr li) { padding: 9px 12px; }
   .art :global(.lsteps.ltext .sgr span) { font-size: 14px; font-weight: 500; gap: 10px; }
   .art :global(.lsteps.ltext .sgr i) { width: 22px; height: 22px; font-size: 12px; }
-  /* lesson photo: landscape fills the frame; a portrait shows whole over its own blurred copy */
-  .ph { position: relative; margin: 0 0 14px; aspect-ratio: 16 / 10; max-height: 340px; width: 100%; border-radius: 20px; overflow: hidden; background: #2A2D31; isolation: isolate; }
-  .ph::before { content: ""; position: absolute; inset: -24px; background: var(--u) center / cover; filter: blur(22px) brightness(0.75); z-index: -1; }
-  .ph img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .ph figcaption { position: absolute; right: 8px; bottom: 6px; font-size: 10.5px; line-height: 1; padding: 4px 7px; border-radius: 8px; color: #fff; background: rgba(0, 0, 0, 0.45); }
   .art :global(.lart figcaption b) { display: block; font-size: 17px; }
   .art :global(.lart figcaption small) { display: block; font-size: 12.5px; color: #5E646C; margin: 2px 0 10px; }
   .art :global(.lart svg) { display: block; max-width: 100%; height: auto; }
