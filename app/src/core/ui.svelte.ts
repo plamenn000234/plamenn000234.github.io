@@ -4,6 +4,8 @@ import { fuego, type Cue } from "./fuego.svelte";
 
 declare global { interface Window { ChefsheetApp?: any; webkitAudioContext?: any } }
 export const native = () => !!window.ChefsheetApp;
+/** The Android app 3.1+ (Capacitor): the whole app and every tech card are built in, so no offline worker is needed. */
+export const builtIn = () => !!(window as any).Capacitor?.isNativePlatform?.();
 
 /* ---------- theme ---------- */
 export const THEMES = [["auto", "Like the phone"], ["light", "Light"], ["dark", "Dark"]] as const;

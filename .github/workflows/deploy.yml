@@ -10,7 +10,7 @@ name: Deploy
 on:
   push:
     branches: [main]
-    paths-ignore: ["android/**", "release/**", "docs/**", "**.md", "app/tests/**", ".github/workflows/android.yml", ".github/workflows/v3.yml"]
+    paths-ignore: ["android/**", "android-cap/**", ".github/workflows/android-cap.yml", "release/**", "docs/**", "**.md", "app/tests/**", ".github/workflows/android.yml", ".github/workflows/v3.yml"]
   workflow_dispatch:
     inputs:
       ref: { description: "Commit, tag or branch to deploy (empty = latest main)", required: false, default: "" }

@@ -1,0 +1,15 @@
+{
+  "appId": "app.chefsheet",
+  "appName": "Toquebook",
+  "webDir": "../cap_dist",
+  "server": {
+    "hostname": "app.toquebook.app",
+    "androidScheme": "https",
+    "allowNavigation": ["plamenn000234.github.io"]
+  },
+  "android": {
+    "path": "../android-cap",
+    "appendUserAgent": "ChefsheetApp/7",
+    "backgroundColor": "#F3F3F1"
+  }
+}

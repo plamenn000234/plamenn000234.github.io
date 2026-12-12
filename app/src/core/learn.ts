@@ -1,7 +1,7 @@
 // learn.json: modules, lessons, tables (several tools read their numbers from lesson tables) and the glossary.
 // The lesson text (key points, common mistakes, In depth) is in lessons/<module id>.json, loaded when a lesson opens
 // (tools/learn_io.py writes both).
-import { ROOT } from "./catalog";
+import { getData } from "./data";
 export interface Table { c: string; h: string[]; r: string[][] }
 /** A test question: text, answers, index of the right answer. */
 export type QItem = [string, string[], number];
@@ -19,7 +19,7 @@ export interface Syl { id: string; t: string; s: string; u: [string, string, str
 export const LD = { ready: false, mods: [] as Module[], lv: [] as Level[], syl: [] as Syl[], gloss: [] as [string, string[][]][], byL: new Map<string, { m: Module; l: Lesson; li: number }>() };
 let p: Promise<typeof LD> | null = null;
 export function loadLearn() {
-  if (!p) p = fetch(ROOT + "learn.json").then((r) => { if (!r.ok) throw new Error("learn " + r.status); return r.json(); }).then((j) => {
+  if (!p) p = getData("learn.json").then((r) => { if (!r.ok) throw new Error("learn " + r.status); return r.json(); }).then((j) => {
     LD.mods = j.mods; LD.gloss = j.gloss; LD.syl = j.syl || []; LD.lv = j.lv || [{ id: "all", t: "", k: "", m: j.mods.map((m: Module) => m.id) }]; for (const m of LD.mods) m.L.forEach((l, li) => LD.byL.set(l.id, { m, l, li })); LD.ready = true; return LD;
   }).catch((e) => { p = null; throw e; });
   return p;
@@ -31,7 +31,7 @@ export const bodyIn = new Set<string>();
 export function loadBody(mid: string): Promise<void> {
   let b = bodies.get(mid);
   if (!b) {
-    const get = (fresh: boolean) => fetch(ROOT + "lessons/" + mid + ".json" + (fresh ? "?fresh" : "")).then((r) => { if (!r.ok) throw new Error("lessons " + r.status); return r.json() as Promise<Record<string, Partial<Lesson>>>; });
+    const get = (fresh: boolean) => getData("lessons/" + mid + ".json", fresh).then((r) => { if (!r.ok) throw new Error("lessons " + r.status); return r.json() as Promise<Record<string, Partial<Lesson>>>; });
     b = loadLearn().then(() => get(false)).then((j) => {
       const m = LD.mods.find((v) => v.id === mid); if (!m) return;
       // the offline copy can be older than learn.json (a lesson added since): then ask the network once
