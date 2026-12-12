@@ -95,6 +95,7 @@
     </div>
     <div class="main">
     <Classes />
+    <a class="syl press" href="#syllabus"><Icon name="book" size={18} /><span><b>{tx("Syllabus map")}</b><small>{tx("City & Guilds L2 and L3, Commis chef, CAP Cuisine: where each unit is taught")}</small></span><Icon name="fwd" size={16} /></a>
 
     <section class="sec card pad daily" id="daily">
       <div class="dh"><p class="eyebrow">{tx("Card of the day")}</p>{#if sn && gm}<span class="st">{sn} {sn === 1 ? "day" : "days"} {tx("in a row")}</span>{/if}</div>
@@ -194,6 +195,7 @@
   .ri { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
   .rv span:nth-child(2) { flex: 1; display: grid; } .rv b { font-weight: 600; } .rv small { font-size: 12.5px; color: var(--muted); }
   .pp { display: grid; gap: 10px; } .pph { display: flex; align-items: center; gap: 14px; } .pph span:nth-child(2) { display: grid; } .pph b { font-weight: 600; } .pph small { font-size: 12.5px; color: var(--muted); }
+  .syl { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); margin-top: 10px; } .syl span { flex: 1; display: grid; min-width: 0; } .syl b { font-weight: 600; font-size: 15px; } .syl small { font-size: 12.5px; color: var(--muted); }
   .cc { display: grid; gap: 8px; } .cc > b { font-size: 18px; }
   .cf { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .cf .tf { flex: 1 1 220px; }
   .mods { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px solid var(--line); display: grid; gap: 10px; }

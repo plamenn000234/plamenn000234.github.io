@@ -12,11 +12,13 @@ export interface Lesson { id: string; t: string; k: string; p?: string[]; tb: Ta
 export interface Module { id: string; n: number; t: string; ic: string; free?: boolean; L: Lesson[]; quiz: QItem[] }
 /** A course level: its modules in learning order (learn.json "lv"; tools/learn_path.py keeps the module numbers in step). */
 export interface Level { id: string; t: string; k: string; m: string[] }
-export const LD = { ready: false, mods: [] as Module[], lv: [] as Level[], gloss: [] as [string, string[][]][], byL: new Map<string, { m: Module; l: Lesson; li: number }>() };
+/** Syllabus map: a programme and its units as [code, title, module ids, 1 covered / 0 partly, what is missing]. */
+export interface Syl { id: string; t: string; s: string; u: [string, string, string[], number, string][] }
+export const LD = { ready: false, mods: [] as Module[], lv: [] as Level[], syl: [] as Syl[], gloss: [] as [string, string[][]][], byL: new Map<string, { m: Module; l: Lesson; li: number }>() };
 let p: Promise<typeof LD> | null = null;
 export function loadLearn() {
   if (!p) p = fetch(ROOT + "learn.json").then((r) => { if (!r.ok) throw new Error("learn " + r.status); return r.json(); }).then((j) => {
-    LD.mods = j.mods; LD.gloss = j.gloss; LD.lv = j.lv || [{ id: "all", t: "", k: "", m: j.mods.map((m: Module) => m.id) }]; for (const m of LD.mods) m.L.forEach((l, li) => LD.byL.set(l.id, { m, l, li })); LD.ready = true; return LD;
+    LD.mods = j.mods; LD.gloss = j.gloss; LD.syl = j.syl || []; LD.lv = j.lv || [{ id: "all", t: "", k: "", m: j.mods.map((m: Module) => m.id) }]; for (const m of LD.mods) m.L.forEach((l, li) => LD.byL.set(l.id, { m, l, li })); LD.ready = true; return LD;
   }).catch((e) => { p = null; throw e; });
   return p;
 }

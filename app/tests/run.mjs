@@ -995,6 +995,13 @@ await test("printables: lesson handout, worksheet, wall chart and a paper test w
   assert(got.join() === "Hollandaise_and_bearnaise_step_by_step_handout.pdf,Safety_core_temperatures_worksheet.pdf,Safety_core_temperatures_wall_chart.pdf,Paper_test_Module_10.pdf", got.join());
   assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
 });
+await test("syllabus map: City & Guilds, Commis chef and CAP units link to the modules that teach them", async () => {
+  const p = await page(); await p.goto(BASE + "#learn"); await ready(p); await p.click("a:has-text('Syllabus map')");
+  await p.waitForSelector("h2:has-text('7100-12')"); assert(await p.locator(".ul li").count() === 15, "15 units in C&G level 2");
+  await p.click("button:has-text('CAP')"); await p.waitForSelector("h2:has-text('CAP Cuisine')");
+  await p.click(".ul li >> nth=0 >> .ms a >> nth=0"); await p.waitForSelector("text=Food Safety & Allergens");
+  assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
+});
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
   const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");
   await p.goto(BASE + "#leaders"); await p.waitForSelector("text=Start Here");

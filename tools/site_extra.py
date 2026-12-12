@@ -470,7 +470,8 @@ SCHOOLS = {
                lead="A free kitchen app your students keep after the course: lessons with tests and certificates, a glossary, kitchen calculators and {n} professional tech cards in grams.",
                f=[("{m} training modules", "From knife skills, food safety and allergens to sauces, butchery, pastry, bread, banquets and modern techniques. Each lesson has key points, tables and common mistakes."),
                   ("Three levels, tests and certificates", "Commis, chef de partie and sous chef. Every module ends with a test; students who pass get a certificate with a QR code that anyone can check."),
-                  ("Classes for teachers", "Start a class and share a code. Give modules with due dates and see every student's lessons and test scores in one table, with a CSV export."),
+                  ("Classes for teachers", "Start a class and share a code: students join with the code and their name, no Google account needed. Give modules, single lessons, station practice and timed class exams, then see every student's progress and the questions the class gets wrong. A second teacher can join, CSV export included."),
+                  ("Print for the classroom", "Every lesson prints as an A4 handout, a worksheet with an answer key and a wall chart; every module test and class exam prints as a paper test with an answer key."),
                   ("Real tech cards", "Batch recipes in grams with yields, methods, storage, 14 allergens and nutrition. Students scale them, cost them and cook from them in class."),
                   ("Kitchen maths", "Food cost, trim loss, cooking yield, brines, baker's %, gastronorm pans and unit conversion: the numbers every cook needs at the station."),
                   ("Works offline, free", "No accounts needed, no ads. It runs on any phone or tablet and in the browser, so it works in a teaching kitchen with poor signal.")],
@@ -479,7 +480,8 @@ SCHOOLS = {
                lead="Una app de cocina gratuita que tus alumnos conservan después del curso: lecciones con tests y certificados, glosario, calculadoras y {n} fichas técnicas profesionales en gramos.",
                f=[("{m} módulos de formación", "De cortes, seguridad alimentaria y alérgenos a salsas, despiece, pastelería, panadería, banquetes y técnicas modernas. Cada lección tiene puntos clave, tablas y errores frecuentes."),
                   ("Tres niveles, tests y certificados", "Commis, jefe de partida y segundo de cocina. Cada módulo termina con un test; quien lo aprueba obtiene un certificado con un código QR que cualquiera puede comprobar."),
-                  ("Clases para profesores", "Crea una clase y comparte un código. Asigna módulos con fecha límite y ve las lecciones y notas de cada alumno en una tabla, con exportación CSV."),
+                  ("Clases para profesores", "Crea una clase y comparte un código: los alumnos se unen con el código y su nombre, sin cuenta de Google. Asigna módulos, lecciones sueltas, prácticas de partida y exámenes de clase con tiempo, y ve el progreso de cada alumno y las preguntas que más falla la clase. Puede unirse un segundo profesor; con exportación CSV."),
+                  ("Para imprimir en clase", "Cada lección se imprime como ficha A4, hoja de trabajo con soluciones y cartel de pared; cada test de módulo y examen de clase, como test en papel con hoja de respuestas."),
                   ("Fichas técnicas reales", "Recetas por lotes en gramos con rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Los alumnos las escalan, las escandallan y cocinan con ellas en clase."),
                   ("Matemáticas de cocina", "Escandallo, merma, rendimiento, salmueras, porcentaje panadero, bandejas gastronorm y conversión de medidas: los números que todo cocinero necesita en su partida."),
                   ("Sin conexión y gratis", "Sin cuentas ni anuncios. Funciona en cualquier móvil, tableta y en el navegador, también en un aula-cocina con mala cobertura.")],
@@ -488,7 +490,8 @@ SCHOOLS = {
                lead="Eine kostenlose Küchen-App, die deine Auszubildenden nach dem Kurs behalten: Lektionen mit Tests und Zertifikaten, Glossar, Küchenrechner und {n} professionelle Rezepturen in Gramm.",
                f=[("{m} Schulungsmodule", "Von Messertechnik, Lebensmittelsicherheit und Allergenen bis zu Saucen, Zerlegen, Patisserie, Brot, Bankett und modernen Techniken. Jede Lektion hat Kernpunkte, Tabellen und typische Fehler."),
                   ("Drei Stufen, Tests und Zertifikate", "Commis, Chef de Partie und Sous-Chef. Jedes Modul endet mit einem Test; wer besteht, bekommt ein Zertifikat mit QR-Code, den jeder prüfen kann."),
-                  ("Klassen für Lehrkräfte", "Klasse anlegen, Code teilen, Module mit Frist zuweisen und Lektionen und Testergebnisse aller Auszubildenden in einer Tabelle sehen, mit CSV-Export."),
+                  ("Klassen für Lehrkräfte", "Klasse anlegen und Code teilen: Auszubildende treten mit Code und Namen bei, ohne Google-Konto. Module, einzelne Lektionen, Postenübungen und Klassenprüfungen mit Zeitlimit zuweisen, den Fortschritt aller sehen und die Fragen, bei denen die Klasse Fehler macht. Eine zweite Lehrkraft kann beitreten; mit CSV-Export."),
+                  ("Zum Ausdrucken", "Jede Lektion als A4-Handout, Arbeitsblatt mit Lösungen und Wandtafel; jeder Modultest und jede Klassenprüfung als Papiertest mit Lösungsschlüssel."),
                   ("Echte Rezepturen", "Chargenrezepte in Gramm mit Ausbeute, Zubereitung, Lagerung, 14 Allergenen und Nährwerten. Die Auszubildenden skalieren, kalkulieren und kochen damit im Unterricht."),
                   ("Küchenmathe", "Wareneinsatz, Putzverlust, Garausbeute, Laken, Bäckerprozent, GN-Behälter und Einheiten: die Zahlen, die jeder Koch am Posten braucht."),
                   ("Offline und kostenlos", "Keine Konten, keine Werbung. Läuft auf jedem Handy, Tablet und im Browser, auch in einer Lehrküche mit schlechtem Empfang.")],
@@ -523,6 +526,9 @@ TEAMS = {
 TOOL_HEAD = {"en": ("Free kitchen calculators for chefs", "Food cost, trim loss, cooking yield, brines, units and gastronorm pans. They work in the browser, on the phone, with no sign-up."),
              "es": ("Calculadoras de cocina gratuitas para chefs", "Escandallo, merma, rendimiento, salmueras, medidas y bandejas gastronorm. Funcionan en el navegador y en el móvil, sin registro."),
              "de": ("Kostenlose Küchenrechner für Köche", "Wareneinsatz, Putzverlust, Garausbeute, Laken, Einheiten und GN-Behälter. Im Browser und auf dem Handy, ohne Anmeldung.")}
+SYL_HEAD = {"en": ("Syllabus map", "Where the topics of each unit are taught in Toquebook. Toquebook is not accredited by City & Guilds, Skills England or the French Ministry of Education: the map is a study and planning aid and does not replace the official specification or its assessments.", "Unit", "Topic", "Toquebook modules", "Partly covered"),
+            "es": ("Mapa de programas", "Dónde se enseñan en Toquebook los temas de cada unidad (en inglés). Toquebook no está acreditado por City & Guilds, Skills England ni el Ministerio de Educación francés: el mapa es una ayuda para estudiar y planificar y no sustituye al programa oficial ni a sus evaluaciones.", "Unidad", "Tema", "Módulos de Toquebook", "Parcialmente"),
+            "de": ("Lehrplan-Abgleich", "Wo die Themen jeder Einheit in Toquebook behandelt werden (auf Englisch). Toquebook ist nicht von City & Guilds, Skills England oder dem französischen Bildungsministerium akkreditiert: der Abgleich ist eine Lern- und Planungshilfe und ersetzt nicht den offiziellen Lehrplan oder seine Prüfungen.", "Einheit", "Thema", "Toquebook-Module", "Teilweise")}
 PROG_LINK = {"en": "The full course programme →", "es": "Programa completo del curso (EN) →", "de": "Der ganze Lehrplan (EN) →"}
 TOOL_FOR_LESSON = {"cost": "cost", "yield": "yield", "salt": "salt", "doneness": "done"}
 LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt"}
@@ -595,6 +601,12 @@ def build(ctx):
             fs = "".join(f'<div class="card"><h3 style="margin-top:0">{h.format(n=n_rec, m=n_mod)}</h3><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
             subj = "Toquebook%20for%20schools" if key == "schools" else "Toquebook%20kitchen%20pilot"
             prog = f'<p><a class="btn" href="/learn/">{PROG_LINK[lang]}</a></p>' if key == "schools" else ""
+            if key == "schools" and learn.get("syl"):
+                sh = SYL_HEAD[lang]; mt = {m["id"]: m for m in learn["mods"]}
+                prog += f'<h2 id="syllabus">{sh[0]}</h2><p>{e(sh[1])}</p>' + "".join(
+                    f'<section class="tfs"><h3>{e(p_["t"])}</h3><p class="note">{e(p_["s"])}</p><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
+                    + "".join(f'<tr><td><b>{e(u[0])}</b></td><td>{e(u[1])}{"" if u[3] else f"<br><small>{sh[5]}: {e(u[4])}</small>"}</td><td>{"<br>".join(e(str(mt[i]["n"]) + ". " + mt[i]["t"]) for i in u[2] if i in mt)}</td></tr>' for u in p_["u"])
+                    + '</tbody></table></div></section>' for p_ in learn["syl"])
             page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>{prog}'
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))

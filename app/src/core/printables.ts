@@ -60,8 +60,12 @@ function table(w: Wr, tb: Table, o: { sz?: number; blank?: boolean } = {}) {
   const { doc, X, R } = w, sz = o.sz || 9.5, lh = sz * 0.42, pad = 2;
   const rows = tb.r.map((r) => r.map((c) => pdfSafe(withF(String(c ?? ""))))), hd = (tb.h || []).some(Boolean) ? tb.h.map((h) => pdfSafe(h || "")) : null;
   const nc = Math.max(hd?.length || 0, ...rows.map((r) => r.length)); if (!nc) return;
-  const len = Array.from({ length: nc }, (_, i) => Math.max(6, ...(hd ? [hd[i]?.length || 0] : []), ...rows.map((r) => Math.min(60, r[i]?.length || 0))));
-  const tot = len.reduce((a, b) => a + b, 0), cw = len.map((l) => (l / tot) * (R - X));
+  // each column is at least as wide as its longest word; the rest of the width goes by the length of the text
+  const longest = (c: string) => Math.max(0, ...c.split("\n").map((x) => x.length));
+  const len = Array.from({ length: nc }, (_, i) => Math.max(4, ...(hd ? [hd[i]?.length || 0] : []), ...rows.map((r) => Math.min(60, longest(r[i] || "")))));
+  w.font(sz, true); const minW = Array.from({ length: nc }, (_, i) => Math.min(60, Math.max(...[hd?.[i] || "", ...rows.map((r) => r[i] || "")].flatMap((c) => c.split(/\s+/)).map((x) => doc.getTextWidth(x))) + pad * 2 + 1));
+  const free = Math.max(0, R - X - minW.reduce((a, b) => a + b, 0)), tot = len.reduce((a, b) => a + b, 0), cw = len.map((l, i) => minW[i] + (l / tot) * free);
+  const k = (R - X) / cw.reduce((a, b) => a + b, 0); for (let i = 0; i < nc; i++) cw[i] *= k;
   if (tb.c) { w.need(14); w.text(tb.c, sz + 0.5, true, MUT); w.y += 1; }
   const draw = (cells: string[], head: boolean, empty: boolean) => {
     w.font(sz, head); const lines = cells.map((c, i) => (empty && i > 0 ? [""] : (doc.splitTextToSize(c || "", cw[i] - pad * 2) as string[])));
@@ -202,5 +206,19 @@ export async function wallPdf(l: Lesson) {
   w.band(`Toquebook · Module ${m.n} · ${m.t}`, l.t, l.k);
   for (const tb of l.tb || []) table(w, tb, { sz: 12 });
   w.foot = "Toquebook · app.toquebook.app · check against your kitchen's own HACCP plan";
+  return w.finish();
+}
+
+/** The syllabus map on A4: each programme, its units and the Toquebook modules that teach their topics. */
+export async function syllabusPdf() {
+  const w = writer(await pdfDoc());
+  w.band("Toquebook · For teachers and schools", "Syllabus map", "Where the topics of each unit are taught in Toquebook: City & Guilds Level 2 and 3, the Commis chef standard and CAP Cuisine.");
+  const mod = (id: string) => LD.mods.find((m) => m.id === id);
+  LD.syl.forEach((p, i) => {
+    if (i) { w.doc.addPage(); w.y = 18; }
+    w.head(p.t); w.text(p.s, 9.5, false, MUT); w.y += 3;
+    table(w, { c: "", h: ["Unit", "Topic", "Toquebook modules", "Covered"], r: p.u.map((u) => [u[0], u[1], u[2].map((id) => { const m = mod(id); return m ? m.n + ". " + m.t : ""; }).filter(Boolean).join("\n"), u[3] ? "Yes" : "Partly: " + u[4]]) }, { sz: 8.5 });
+  });
+  w.y += 2; w.text("Toquebook is not accredited by City & Guilds, Skills England or the French Ministry of Education. The map shows where the topics of each unit are taught; it does not replace the official specification or its assessments.", 8.5, false, MUT);
   return w.finish();
 }
