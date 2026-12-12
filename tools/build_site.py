@@ -28,7 +28,7 @@ APP = "https://app.toquebook.app/"
 APP3 = APP + "v3/"  # the app itself (the root only redirects here)
 PUBLISHED = "2026-11-30"  # tech cards went public with the site
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
-PLAY_LIVE = False  # set True once the app is public on Google Play (production)
+PLAY_LIVE = True  # public on Google Play since the production launch
 CONTACT = "mailto:chef@toquebook.app"
 STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
 # Toquebook on social networks (all @toquebook); the footer shows them on every page
@@ -1151,7 +1151,7 @@ def main():
     n_mod = len(learn["mods"])
     SHOT_H = 520 if not (shots and Image) else round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480)
     shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-5].replace("_", " "))}" loading="lazy" width="240" height="{SHOT_H}">' for f in shots)
-    ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toquebook", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE}
+    ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toquebook", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE, "downloadUrl": PLAY, "installUrl": PLAY}
     nr = f"{n_rec:,}"
     # the home page ticket: a real tech card that scales while you slide the guests (Béarnaise, else the first card with grams)
     demo = next((a for a in rows if a[0] == "0c385889" and a[0] in details), None) or next(a for a in rows if a[0] in recipe_url)
