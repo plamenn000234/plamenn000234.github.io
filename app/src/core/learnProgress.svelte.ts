@@ -30,7 +30,9 @@ export const dayKey = (t?: number) => { const d = new Date(t || Date.now()); ret
 /** The same answer order every time for a given seed, so the card of the day does not reshuffle. */
 export function shuf(n: number, seed: string) {
   const a = [...Array(n).keys()]; let h = 0; for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  for (let k = n - 1; k > 0; k--) { h = (h * 1103515245 + 12345) >>> 0; const r = h % (k + 1); [a[k], a[r]] = [a[r], a[k]]; }
+  // the high bits of the generator: its low bits repeat in short cycles, which put right answers mostly in the same places
+  h = (h ^ (h >>> 16)) >>> 0; h = Math.imul(h, 0x45d9f3b) >>> 0; h = (h ^ (h >>> 16)) >>> 0;
+  for (let k = n - 1; k > 0; k--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const r = Math.floor((h / 4294967296) * (k + 1)); [a[k], a[r]] = [a[r], a[k]]; }
   return a;
 }
 export const modDone = (m: Module) => m.L.filter((l) => LP.v.done[l.id]).length;

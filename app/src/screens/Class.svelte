@@ -15,6 +15,10 @@
   import { saveFile, fileBase } from "../core/files";
   import { toast, copyText, shareText } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
+  import { makePdf } from "../core/files";
+  import { classExamQs } from "../core/learnProgress.svelte";
+  // the paper version of a class exam: the same questions as on the phones, with an answer key
+  const paper = (a: Assign) => makePdf(fileBase(a.t || "Class exam") + "_paper.pdf", async () => (await import("../core/printables")).paperTestPdf(a.t || "Class exam", "Toquebook · Class exam · " + (c?.name || ""), classExamQs(a.mods || [], a.n || 20, id + ":" + a.m.slice(2)), a.m, a.min));
   let { id: arg }: { id: string } = $props();
   // "#class-<id>" is the class, "#class-<id>.<exam id>" one of its class exams
   const id = $derived(arg.split(".")[0]), xid = $derived(arg.split(".")[1] || "");
@@ -146,6 +150,7 @@
         <div class="sh"><h2>{tx("Class exams")} · {exams.length}</h2>{#if !xOpen}<Button small icon="plus" onclick={newExam}>{tx("New exam")}</Button>{/if}</div>
         {#if exams.length}<ul class="ml">{#each exams as a (a.m)}{@const done = sts.filter((s) => s.prog.x?.[a.m.slice(2)]).length}
           <li><span><b>{a.t}</b><small>{a.n} {tx("questions")} · {a.min} min · {(a.mods || []).length} {(a.mods || []).length === 1 ? tx("module") : tx("modules")}{a.due ? " · " + tx("due") + " " + a.due : ""} · {done} {tx("of")} {sts.length} {tx("done")}</small></span>
+            <Button small icon="pdf" onclick={() => paper(a)}>{tx("Paper")}</Button>
             <button class="x" class:arm={arm === "x:" + a.m} aria-label="Remove {a.t}" onclick={() => confirm("x:" + a.m, () => delExam(a.m))}>{#if arm === "x:" + a.m}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>
         {:else if !xOpen}<p class="note">{tx("A timed test for the whole class: the same questions for everyone, one attempt. You see each score and which questions the class gets wrong.")}</p>{/if}
         {#if xOpen}<div class="xf">

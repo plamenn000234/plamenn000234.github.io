@@ -20,6 +20,9 @@
   import { toast } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
   import Seg from "../ui/Seg.svelte";
+  import { makePdf, fileBase } from "../core/files";
+  // printables load on first use (the PDF builder is not needed to read a lesson)
+  const print = (k: "handoutPdf" | "worksheetPdf" | "wallPdf", l: any, end: string) => makePdf(fileBase(l.t) + "_" + end + ".pdf", async () => (await import("../core/printables"))[k](l));
   import { withF as rf, region, rules, REGIONS } from "../core/region";
   // lessons where the legal limits differ by region: the reader's rules are shown on top (EU text is the base)
   const RULED = new Set(["five-rules", "food-poisoning", "haccp-plan", "storage", "core-temps", "blast-chiller", "hold-regen", "soup-service", "rice", "starch-portions", "cleaning", "fish-receiving", "fish-parasites", "sous-vide", "cold-kitchen", "banquet-plan", "event-logistics"]);
@@ -77,6 +80,11 @@
           {#if tool}<a class="tool card press" href="#tool-{tool.id}"><span class="ti"><Icon name={tool.icon} size={22} /></span><span><b>{tx("Try it:")} {tx(tool.name)}</b><small>{tx("Interactive tool")}</small></span><Icon name="fwd" size={16} /></a>{/if}
           <Assign k={"l:" + l.id} />
         </div>
+        <div class="prn"><span>{tx("Print for class or the station")}</span><div class="acts">
+          <Button small icon="pdf" onclick={() => print("handoutPdf", l, "handout")}>{tx("Handout")}</Button>
+          <Button small icon="pdf" onclick={() => print("worksheetPdf", l, "worksheet")}>{tx("Worksheet")}</Button>
+          {#if l.tb?.length}<Button small icon="pdf" onclick={() => print("wallPdf", l, "wall_chart")}>{tx("Wall chart")}</Button>{/if}
+        </div></div>
         {#if lr.top.length && !l.pr?.r.length}
           <h2>{tx("Recipes to practise")}</h2>
           <div class="group">{#each lr.top as r (r.id)}<RecipeRow {r} />{/each}</div>
@@ -97,6 +105,7 @@
   .key { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
   .key :global(svg) { color: var(--accent); flex: none; margin-top: 2px; } .key p { font-size: 16px; line-height: 1.5; font-weight: 500; }
   .lay { display: flex; }
+  .prn { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--r); background: var(--sunk); } .prn > span { font-size: 13px; font-weight: 600; color: var(--ink-2); } .prn .acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .rg { padding: 12px 16px; border-radius: var(--r); background: var(--sunk); box-shadow: inset 3px 0 0 var(--accent); display: grid; gap: 4px; font-size: 14px; line-height: 1.5; } .rg a { font-weight: 600; font-size: 13px; }
   .dp { display: grid; gap: 10px; padding: 4px 0 8px; } .dp h2 { margin-top: 6px; } .dp > p { font-size: 15.5px; line-height: 1.6; }
   .st { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; } .st li::marker { font-weight: 700; color: var(--accent); }

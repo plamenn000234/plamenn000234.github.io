@@ -27,6 +27,7 @@
         <Button kind="pri" href="#l-{nx.id}" icon="cap">{d ? (d === m.L.length ? "Review lessons" : "Continue") : "Start module"}</Button>
         <Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Take the test")}</Button>
         {#if q?.pass}<Button icon="pdf" onclick={() => cert(m)}>{tx("Certificate")}</Button>{/if}
+        <Button icon="pdf" onclick={() => makePdf("Paper_test_Module_" + m.n + ".pdf", async () => (await import("../core/printables")).moduleTestPdf(m))}>{tx("Paper test")}</Button>
       </LearnHead>
       <div class="asg"><Assign k={"q:" + m.id} /></div>
       <ol class="ls group">

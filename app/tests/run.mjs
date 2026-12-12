@@ -982,6 +982,18 @@ await test("classes: single lessons, a class exam, a second teacher, a student w
   await s.goto(BASE + "#class-" + cid); await s.click("button:has-text('Leave this class')"); await s.click("button:has-text('Tap again to leave')");
   await s.waitForTimeout(600); assert(!(await s.evaluate(() => JSON.parse(localStorage.getItem("cs-account") || "{}").token)), "student account still on the phone");
   assert(t.errors.length === 0 && t2.errors.length === 0 && s.errors.length === 0, t.errors.concat(t2.errors, s.errors).join("; "));
+  for (const x of [t, t2, s]) await x.context().close();
+});
+await test("printables: lesson handout, worksheet, wall chart and a paper test with an answer key", async () => {
+  const p = await page(); const got = [];
+  for (const [h, btn] of [["#l-hollandaise", "Handout"], ["#l-core-temps", "Worksheet"], ["#l-core-temps", "Wall chart"], ["#m-m6", "Paper test"]]) {
+    await p.goto(BASE + h); await ready(p); await p.waitForSelector(`button:has-text('${btn}')`);
+    const [d] = await Promise.all([p.waitForEvent("download", { timeout: 30000 }), p.click(`button:has-text('${btn}')`)]);
+    const f = d.suggestedFilename(), b = await (await import("node:fs/promises")).readFile(await d.path()); got.push(f);
+    assert(b.subarray(0, 5).toString() === "%PDF-" && b.length > 20000, f + " is not a PDF with content (" + b.length + " bytes)");
+  }
+  assert(got.join() === "Hollandaise_and_bearnaise_step_by_step_handout.pdf,Safety_core_temperatures_worksheet.pdf,Safety_core_temperatures_wall_chart.pdf,Paper_test_Module_10.pdf", got.join());
+  assert(p.errors.length === 0, p.errors.join("; ")); await p.context().close();
 });
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
   const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");
