@@ -6,6 +6,7 @@ Run by .github/workflows/play-upload.yml. Reads:
   TRACK                      internal | alpha (production is refused)
   STATUS                     draft | completed
   NOTES                      optional en-US release notes
+  AAB_PATH                   optional; a bundle file to upload instead of release/chefsheet-v<code>.aab
 """
 import json
 import os
@@ -45,8 +46,10 @@ def main() -> None:
     if not code.isdigit():
         fail(f"version_code must be a number, got '{code}'")
     aab = ROOT / f"release/chefsheet-v{code}.aab"
+    if os.environ.get("AAB_PATH", "").strip():
+        aab = ROOT / os.environ["AAB_PATH"].strip()
     if not aab.is_file():
-        fail(f"{aab.relative_to(ROOT)} not found. Run the 'Android app' workflow first.")
+        fail(f"{aab} not found. Run the 'Android app' workflow first.")
 
     from google.oauth2 import service_account
     from googleapiclient.discovery import build
