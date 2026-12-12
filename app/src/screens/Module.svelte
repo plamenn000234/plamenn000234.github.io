@@ -23,7 +23,7 @@
     {#if !m}<Empty title={tx("Module not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const d = modDone(m)}{@const q = LP.v.quiz[m.id]}{@const nx = m.L.find((l) => !LP.v.done[l.id]) || m.L[0]}
-      <LearnHead crumb="{levelOf(m.id)?.t ? levelOf(m.id)?.t.split(' · ')[0] + ' · ' : ''}Module {m.n} · {m.L.length} lessons" title={m.t} stats={[["Lessons done", d + " of " + m.L.length], ["Test", Math.min(TEST_N, modQs(m).length) + " questions"], ["Best score", q ? q.best + "%" : "–"]]}>
+      <LearnHead ic={m.id} crumb="{levelOf(m.id)?.t ? levelOf(m.id)?.t.split(' · ')[0] + ' · ' : ''}Module {m.n} · {m.L.length} lessons" title={m.t} stats={[["Lessons done", d + " of " + m.L.length], ["Test", Math.min(TEST_N, modQs(m).length) + " questions"], ["Best score", q ? q.best + "%" : "–"]]}>
         <Button kind="pri" href="#l-{nx.id}" icon="cap">{d ? (d === m.L.length ? "Review lessons" : "Continue") : "Start module"}</Button>
         <Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Take the test")}</Button>
         {#if q?.pass}<Button icon="pdf" onclick={() => cert(m)}>{tx("Certificate")}</Button>{/if}
