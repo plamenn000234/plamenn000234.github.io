@@ -85,14 +85,21 @@ async function pictures(html: string) {
   const box = document.createElement("div"); box.innerHTML = html;
   const cap = box.querySelector("figcaption"), title = cap?.querySelector("b")?.textContent || "", sub = cap?.querySelector("small")?.textContent || "";
   const steps = [...box.querySelectorAll(".sgr li")];
-  const frames = steps.length ? steps.map((li) => ({ svg: li.querySelector("svg")!, c: li.querySelector("span")?.textContent?.replace(/^\d+/, "").trim() || "" })) : [...box.querySelectorAll("svg")].map((svg) => ({ svg, c: "" }));
+  const frames = steps.length ? steps.map((li) => ({ svg: li.querySelector("svg, img") as SVGSVGElement | HTMLImageElement, c: li.querySelector("span")?.textContent?.replace(/^\d+/, "").trim() || "" })) : [...box.querySelectorAll("svg")].map((svg) => ({ svg, c: "" }));
   const out: { u: string; ar: number; c: string }[] = [];
   for (const f of frames) { const p = await png(f.svg); if (p) out.push({ ...p, c: f.c }); }
   const note = [...box.querySelectorAll(".lcap")].map((e) => e.textContent || "").join(" ");
   return { title, sub, steps: !!steps.length, out, note };
 }
-async function png(svg: SVGSVGElement | null, px = 1100) {
+async function png(svg: SVGSVGElement | HTMLImageElement | null, px = 1100) {
   if (!svg) return null;
+  if (svg instanceof HTMLImageElement) { // a photo step: drawn as it is
+    try {
+      const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = svg.src; });
+      const ar = img.naturalHeight / img.naturalWidth, cv = document.createElement("canvas"); cv.width = Math.min(px, img.naturalWidth); cv.height = Math.round(cv.width * ar);
+      cv.getContext("2d")!.drawImage(img, 0, 0, cv.width, cv.height); return { u: cv.toDataURL("image/jpeg", 0.88), ar };
+    } catch { return null; }
+  }
   const vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number), ar = vb.length === 4 && vb[2] ? vb[3] / vb[2] : 0.75;
   const c = svg.cloneNode(true) as SVGSVGElement; c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.setAttribute("width", String(px)); c.setAttribute("height", String(Math.round(px * ar)));
   c.insertAdjacentHTML("afterbegin", "<style>text{font-family:Helvetica,Arial,sans-serif}</style>");

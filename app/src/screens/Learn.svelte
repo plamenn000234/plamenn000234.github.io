@@ -4,7 +4,7 @@
   const BASE = import.meta.env.BASE_URL;
   import Icon from "../ui/Icon.svelte";
   // Module cover photos in public/learn/cover-<id>.webp; a module without one shows its number.
-  const COVERS = new Set<string>(Array.from({ length: 20 }, (_, i) => "m" + (i + 1)));
+  const COVERS = new Set<string>([...Array.from({ length: 20 }, (_, i) => "m" + (i + 1)), "m21", "m22", "m23", "m24", "m25", "m26"]);
   import Button from "../ui/Button.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Classes from "../ui/Classes.svelte";
