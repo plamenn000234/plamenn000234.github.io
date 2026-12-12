@@ -73,7 +73,7 @@
   }
   const SECS = $derived([
     ["look", "Look", "Theme, language, currency, Fuego", "theme"],
-    ["offline", "Without internet", "Keep every recipe on this device", "tab-orders"],
+    ["offline", "Without internet", builtIn() ? "Check for new tech cards" : "Keep every recipe on this device", "tab-orders"],
     ["sections", "Extra sections", "Your work, region, HACCP, stock, holiday packs, team", "kitchen"],
     ...(rs !== "no" ? [["reminders", "Reminders", "Prep days, cooling and temperature checks", "timer"]] : []),
     ...(iw ? [["install", "Home screen", "Open Toquebook like an app", "plus"]] : []),

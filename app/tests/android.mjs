@@ -116,7 +116,7 @@ await test("back from a card returns to the previous screen", async () => {
 await test("new tech cards from the server: downloaded in the background, used from the next start, also offline", async () => {
   const dist = new URL("../../cap_dist/", import.meta.url);
   const files = {};
-  for (const p of ["index.json", "learn.json", "drops.json", ...readdirSync(new URL("r/", dist)).filter((f) => f.endsWith(".json")).map((f) => "r/" + f)]) files[p] = readFileSync(new URL(p, dist));
+  for (const p of ["index.json", "learn.json", "drops.json", ...readdirSync(new URL("r/", dist)).filter((f) => f.endsWith(".json")).map((f) => "r/" + f), ...readdirSync(new URL("lessons/", dist)).filter((f) => f.endsWith(".json")).map((f) => "lessons/" + f)]) files[p] = readFileSync(new URL(p, dist));
   const ix = JSON.parse(files["index.json"]); const row = ix.r.find((a) => a[0] === RID); row[1] = "Fresh From Server · Test Card";
   const slug = ix.folders[row[2]][1]; const coll = JSON.parse(files["r/" + slug + ".json"]); coll[RID].c[0][3][0] = "FRESHSTEP from the server. " + coll[RID].c[0][3][0];
   files["index.json"] = Buffer.from(JSON.stringify(ix)); files["r/" + slug + ".json"] = Buffer.from(JSON.stringify(coll));
@@ -127,7 +127,7 @@ await test("new tech cards from the server: downloaded in the background, used f
   try {
     adb("reverse tcp:8799 tcp:8799");
     net(true); await sleep(3000);
-    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); location.hash = "#settings"; });
+    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); location.hash = "#settings-offline"; });
     await page.getByText("Check for new tech cards").click();
     await page.waitForFunction(() => /New tech cards are ready/.test(document.body.innerText), null, { timeout: 60000 });
     check(hits === 2, "downloaded " + hits + " files, expected only the 2 that changed");
