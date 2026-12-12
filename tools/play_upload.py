@@ -6,6 +6,8 @@ Run by .github/workflows/play-upload.yml. Reads:
   TRACK                      internal | alpha (production is refused)
   STATUS                     draft | completed
   NOTES                      optional en-US release notes
+  ALREADY_UPLOADED           "true": VERSION_CODE is already in Play; only put it on TRACK (no upload)
+  AAB_PATH                   optional; a bundle file to upload instead of release/chefsheet-v<code>.aab
 """
 import json
 import os
@@ -44,9 +46,14 @@ def main() -> None:
         code = m.group(1)
     if not code.isdigit():
         fail(f"version_code must be a number, got '{code}'")
-    aab = ROOT / f"release/chefsheet-v{code}.aab"
-    if not aab.is_file():
-        fail(f"{aab.relative_to(ROOT)} not found. Run the 'Android app' workflow first.")
+    reuse = os.environ.get("ALREADY_UPLOADED", "").strip().lower() == "true"
+    if reuse and not os.environ.get("VERSION_CODE", "").strip():
+        fail("already_uploaded needs version_code.")
+    aab = None if reuse else ROOT / f"release/chefsheet-v{code}.aab"
+    if not reuse and os.environ.get("AAB_PATH", "").strip():
+        aab = ROOT / os.environ["AAB_PATH"].strip()
+    if aab is not None and not aab.is_file():
+        fail(f"{aab} not found. Run the 'Android app' workflow first.")
 
     from google.oauth2 import service_account
     from googleapiclient.discovery import build
@@ -59,14 +66,18 @@ def main() -> None:
     edits = api.edits()
 
     edit_id = edits.insert(packageName=PACKAGE, body={}).execute()["id"]
-    print(f"Edit {edit_id}: uploading {aab.name} ({aab.stat().st_size // 1024} KB)")
-    bundle = edits.bundles().upload(
-        packageName=PACKAGE,
-        editId=edit_id,
-        media_body=MediaFileUpload(str(aab), mimetype="application/octet-stream", resumable=True),
-    ).execute()
-    uploaded = bundle["versionCode"]
-    print(f"Uploaded versionCode {uploaded}")
+    if aab is None:
+        uploaded = int(code)
+        print(f"Edit {edit_id}: versionCode {uploaded} is already in Play, no upload")
+    else:
+        print(f"Edit {edit_id}: uploading {aab.name} ({aab.stat().st_size // 1024} KB)")
+        bundle = edits.bundles().upload(
+            packageName=PACKAGE,
+            editId=edit_id,
+            media_body=MediaFileUpload(str(aab), mimetype="application/octet-stream", resumable=True),
+        ).execute()
+        uploaded = bundle["versionCode"]
+        print(f"Uploaded versionCode {uploaded}")
 
     release = {"versionCodes": [str(uploaded)], "status": status}
     notes = os.environ.get("NOTES", "").strip()

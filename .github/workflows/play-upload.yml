@@ -23,6 +23,14 @@ on:
         type: choice
         options: [draft, completed]
         default: draft
+      already_uploaded:
+        description: "The version_code is already in Play (e.g. on internal): only put it on this track, no upload"
+        type: boolean
+        default: false
+      run_id:
+        description: "Optional: id of an 'Android app 3.1 (Capacitor)' run; its signed bundle is uploaded instead of release/"
+        required: false
+        default: ""
       notes:
         description: "Release notes (en-US), optional"
         required: false
@@ -30,6 +38,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # to fetch the bundle of an Android 3.1 run
 
 concurrency:
   group: play-upload
@@ -48,8 +57,18 @@ jobs:
       - name: Install Google API client
         run: pip install --quiet "google-api-python-client==2.*" "google-auth==2.*"
 
+      - name: Bundle from the Android 3.1 run
+        if: inputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: toquebook-3.1-android
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: dl
       - name: Upload bundle
         env:
+          ALREADY_UPLOADED: ${{ inputs.already_uploaded }}
+          AAB_PATH: ${{ inputs.run_id != '' && 'dl/bundle/release/app-release.aab' || '' }}
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           VERSION_CODE: ${{ inputs.version_code }}
           TRACK: ${{ inputs.track }}
