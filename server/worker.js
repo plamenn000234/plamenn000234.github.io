@@ -12,13 +12,22 @@
 
 const ORIGINS = ["https://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, skills: 160, classes: 20, students: 80 };
+const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, skills: 160, classes: 20, students: 80, teachers: 5, guests: 30 };
 const SESSION_DAYS = 180;
 
 /* ---------- small helpers ---------- */
 const now = () => Date.now();
 const day = (t = now()) => new Date(t).toISOString().slice(0, 10);
 const rid = (n = 12) => { const a = crypto.getRandomValues(new Uint8Array(n)); return [...a].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join(""); };
+/* what a teacher can give a class: a module "m4", a lesson "l:<id>", a station practice "p:<id>",
+   or a class exam "x:<id>" with its modules, number of questions and minutes */
+function cleanAssign(a) {
+  const m = str(a?.m, 60), due = /^\d{4}-\d\d-\d\d$/.test(a?.due || "") ? a.due : "", o = { m, due };
+  if (m.startsWith("x:")) Object.assign(o, { t: str(a?.t, 60) || "Class exam", mods: (Array.isArray(a?.mods) ? a.mods : []).slice(0, 30).map((x) => str(x, 20)).filter(Boolean),
+    n: Math.max(5, Math.min(60, Math.round(Number(a?.n) || 20))), min: Math.max(5, Math.min(120, Math.round(Number(a?.min) || 20))) });
+  return o;
+}
+async function dropClass(env, cid) { for (const t of ["cmembers", "cteachers", "ctcodes"]) await run(env, `DELETE FROM ${t} WHERE cid = ?1`, cid); await run(env, "DELETE FROM classes WHERE id = ?1", cid); }
 const code = () => { const a = crypto.getRandomValues(new Uint8Array(6)); return [...a].map((b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join(""); };
 const str = (v, max = LIMITS.text) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 async function sha(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
@@ -138,6 +147,9 @@ CREATE TABLE IF NOT EXISTS chefpages (uid TEXT PRIMARY KEY, slug TEXT UNIQUE NOT
 CREATE TABLE IF NOT EXISTS classes (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner TEXT NOT NULL, code TEXT UNIQUE NOT NULL, assign TEXT NOT NULL DEFAULT '[]', created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS cmembers (cid TEXT NOT NULL, uid TEXT NOT NULL, prog TEXT NOT NULL DEFAULT '{}', at INTEGER NOT NULL DEFAULT 0, joined INTEGER NOT NULL, PRIMARY KEY (cid, uid));
 CREATE INDEX IF NOT EXISTS cmembers_uid ON cmembers(uid);
+CREATE TABLE IF NOT EXISTS cteachers (cid TEXT NOT NULL, uid TEXT NOT NULL, joined INTEGER NOT NULL, PRIMARY KEY (cid, uid));
+CREATE INDEX IF NOT EXISTS cteachers_uid ON cteachers(uid);
+CREATE TABLE IF NOT EXISTS ctcodes (cid TEXT PRIMARY KEY, code TEXT UNIQUE NOT NULL);
 CREATE TABLE IF NOT EXISTS chefskills (uid TEXT PRIMARY KEY, skills TEXT NOT NULL DEFAULT '[]');
 CREATE TABLE IF NOT EXISTS certs (id TEXT PRIMARY KEY, uid TEXT NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, score INTEGER NOT NULL, date TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS community (id TEXT PRIMARY KEY, uid TEXT NOT NULL, author TEXT NOT NULL, name TEXT NOT NULL, hay TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'public', reports INTEGER NOT NULL DEFAULT 0);
@@ -399,7 +411,7 @@ async function auth(req, env, need = true) {
   const u = await one(env, "SELECT id, email, name FROM users WHERE id = ?1", s.uid); if (!u && need) fail(401, "sign_in");
   return u;
 }
-const isAdmin = (u, env) => !!u && String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).includes(u.email.toLowerCase());
+const isAdmin = (u, env) => !!u && !!u.email && String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).includes(u.email.toLowerCase());
 async function member(env, kid, uid, roles = ["owner", "chef", "cook"]) {
   const m = await one(env, "SELECT role FROM members WHERE kid = ?1 AND uid = ?2", kid, uid);
   if (!m) fail(404, "no_kitchen"); if (!roles.includes(m.role)) fail(403, "role"); return m.role;
@@ -533,6 +545,19 @@ async function route(req, env, url, ctx) {
     return { msg: s?.msg ? JSON.parse(s.msg) : null };
   }
 
+  /* a student joins a class with the code and a name, without Google: a small account that holds only the name.
+     Its token stays on this phone; leaving the class or "delete my account" removes it. */
+  if (p === "/classes/join-guest" && m === "POST") {
+    const b = await body(), cd = str(b.code, 12).toUpperCase().replace(/[^A-Z0-9]/g, ""), name = str(b.name, 60); if (!name) fail(400, "name");
+    const c = await one(env, "SELECT id, name FROM classes WHERE code = ?1", cd); if (!c) fail(404, "bad_code");
+    const n = await one(env, "SELECT COUNT(*) AS n FROM cmembers WHERE cid = ?1", c.id); if (n.n >= LIMITS.students) fail(429, "full");
+    await bump(env, await ipKey(req, "guest"), LIMITS.guests);
+    const g = { id: rid(), email: "", name }; await run(env, "INSERT INTO users(id, sub, email, name, created) VALUES (?1, ?2, '', ?3, ?4)", g.id, "class:" + g.id, name, now());
+    const t = rid(32); await run(env, "INSERT INTO sessions(h, uid, created, seen) VALUES (?1, ?2, ?3, ?3)", await sha(t), g.id, now());
+    await run(env, "INSERT INTO cmembers(cid, uid, joined) VALUES (?1, ?2, ?3)", c.id, g.id, now());
+    return { token: t, user: g, class: { id: c.id, name: c.name, role: "student" } };
+  }
+
   /* everything below needs an account */
   if (!u) fail(401, "sign_in");
 
@@ -551,7 +576,7 @@ async function route(req, env, url, ctx) {
   }
   /* teacher mode: a class with a join code; the teacher assigns Learn modules with a due date and sees each student's progress */
   if (p === "/classes" && m === "GET") {
-    const list = await all(env, "SELECT c.id, c.name, CASE WHEN c.owner = ?1 THEN 'teacher' ELSE 'student' END AS role, c.assign FROM classes c WHERE c.owner = ?1 OR c.id IN (SELECT cid FROM cmembers WHERE uid = ?1) ORDER BY c.created DESC", u.id);
+    const list = await all(env, "SELECT c.id, c.name, CASE WHEN c.owner = ?1 OR c.id IN (SELECT cid FROM cteachers WHERE uid = ?1) THEN 'teacher' ELSE 'student' END AS role, c.assign FROM classes c WHERE c.owner = ?1 OR c.id IN (SELECT cid FROM cmembers WHERE uid = ?1) OR c.id IN (SELECT cid FROM cteachers WHERE uid = ?1) ORDER BY c.created DESC", u.id);
     return { list: list.map((c) => ({ ...c, assign: JSON.parse(c.assign) })) };
   }
   if (p === "/classes" && m === "POST") {
@@ -563,8 +588,17 @@ async function route(req, env, url, ctx) {
   }
   if (p === "/classes/join" && m === "POST") {
     const b = await body(), cd = str(b.code, 12).toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const c = await one(env, "SELECT id, name, owner FROM classes WHERE code = ?1", cd); if (!c) fail(404, "bad_code");
-    if (c.owner === u.id) return { class: { id: c.id, name: c.name, role: "teacher" } };
+    let c = await one(env, "SELECT id, name, owner FROM classes WHERE code = ?1", cd);
+    if (!c) { // a second teacher joins with the teacher code
+      const tc = await one(env, "SELECT c.id, c.name, c.owner FROM ctcodes t JOIN classes c ON c.id = t.cid WHERE t.code = ?1", cd); if (!tc) fail(404, "bad_code");
+      if (tc.owner !== u.id && !(await one(env, "SELECT 1 AS x FROM cteachers WHERE cid = ?1 AND uid = ?2", tc.id, u.id))) {
+        const n = await one(env, "SELECT COUNT(*) AS n FROM cteachers WHERE cid = ?1", tc.id); if (n.n >= LIMITS.teachers) fail(429, "full");
+        await run(env, "DELETE FROM cmembers WHERE cid = ?1 AND uid = ?2", tc.id, u.id);
+        await run(env, "INSERT INTO cteachers(cid, uid, joined) VALUES (?1, ?2, ?3)", tc.id, u.id, now());
+      }
+      return { class: { id: tc.id, name: tc.name, role: "teacher" } };
+    }
+    if (c.owner === u.id || (await one(env, "SELECT 1 AS x FROM cteachers WHERE cid = ?1 AND uid = ?2", c.id, u.id))) return { class: { id: c.id, name: c.name, role: "teacher" } };
     const have = await one(env, "SELECT 1 AS x FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
     if (!have) { const n = await one(env, "SELECT COUNT(*) AS n FROM cmembers WHERE cid = ?1", c.id); if (n.n >= LIMITS.students) fail(429, "full");
       await run(env, "INSERT INTO cmembers(cid, uid, joined) VALUES (?1, ?2, ?3)", c.id, u.id, now()); }
@@ -572,22 +606,30 @@ async function route(req, env, url, ctx) {
   }
   if (seg[0] === "classes" && seg[1]) {
     const c = await one(env, "SELECT id, name, owner, code, assign FROM classes WHERE id = ?1", seg[1]); if (!c) fail(404, "not_found");
-    const teacher = c.owner === u.id, me = teacher ? null : await one(env, "SELECT prog FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
+    const owner = c.owner === u.id, teacher = owner || !!(await one(env, "SELECT 1 AS x FROM cteachers WHERE cid = ?1 AND uid = ?2", c.id, u.id));
+    const me = teacher ? null : await one(env, "SELECT prog FROM cmembers WHERE cid = ?1 AND uid = ?2", c.id, u.id);
     if (!teacher && !me) fail(403, "not_member");
     if (seg.length === 2 && m === "GET") {
       const base = { id: c.id, name: c.name, assign: JSON.parse(c.assign), role: teacher ? "teacher" : "student" };
       if (!teacher) return { class: base };
-      const st = await all(env, "SELECT m.uid, u.name, m.prog, m.at FROM cmembers m JOIN users u ON u.id = m.uid WHERE m.cid = ?1 ORDER BY u.name", c.id);
-      return { class: { ...base, code: c.code }, students: st.map((x) => ({ ...x, prog: JSON.parse(x.prog) })) };
+      const st = await all(env, "SELECT m.uid, u.name, m.prog, m.at, CASE WHEN u.email = '' THEN 1 ELSE 0 END AS guest FROM cmembers m JOIN users u ON u.id = m.uid WHERE m.cid = ?1 ORDER BY u.name", c.id);
+      const ts = await all(env, "SELECT u.id AS uid, u.name FROM users u WHERE u.id = ?1 UNION ALL SELECT t.uid, u.name FROM cteachers t JOIN users u ON u.id = t.uid WHERE t.cid = ?2", c.owner, c.id);
+      const tc = owner ? await one(env, "SELECT code FROM ctcodes WHERE cid = ?1", c.id) : null;
+      return { class: { ...base, code: c.code, owner, tcode: tc?.code || "" }, teachers: ts.map((x) => ({ ...x, owner: x.uid === c.owner })), students: st.map((x) => ({ ...x, guest: !!x.guest, prog: JSON.parse(x.prog) })) };
     }
     if (seg.length === 2 && m === "PATCH") {
       if (!teacher) fail(403, "role"); const b = await body();
       if (str(b.name, 60)) await run(env, "UPDATE classes SET name = ?1 WHERE id = ?2", str(b.name, 60), c.id);
-      if (Array.isArray(b.assign)) await run(env, "UPDATE classes SET assign = ?1 WHERE id = ?2", JSON.stringify(b.assign.slice(0, 40).map((a) => ({ m: str(a?.m, 40), due: /^\d{4}-\d\d-\d\d$/.test(a?.due || "") ? a.due : "" })).filter((a) => a.m)), c.id);
+      if (Array.isArray(b.assign)) await run(env, "UPDATE classes SET assign = ?1 WHERE id = ?2", JSON.stringify(b.assign.slice(0, 80).map(cleanAssign).filter((a) => a.m)), c.id);
       if (b.newCode) await run(env, "UPDATE classes SET code = ?1 WHERE id = ?2", code(), c.id);
+      if (b.teacherCode) { if (!owner) fail(403, "role"); await run(env, "INSERT INTO ctcodes(cid, code) VALUES (?1, ?2) ON CONFLICT(cid) DO UPDATE SET code = ?2", c.id, "T" + code().slice(1)); }
       return { ok: true };
     }
-    if (seg.length === 2 && m === "DELETE") { if (!teacher) fail(403, "role"); await run(env, "DELETE FROM cmembers WHERE cid = ?1", c.id); await run(env, "DELETE FROM classes WHERE id = ?1", c.id); return { ok: true }; }
+    if (seg.length === 2 && m === "DELETE") { if (!owner) fail(403, "role"); await dropClass(env, c.id); return { ok: true }; }
+    if (seg[2] === "teachers" && seg[3] && m === "DELETE") {
+      if (!owner && seg[3] !== u.id) fail(403, "role");
+      await run(env, "DELETE FROM cteachers WHERE cid = ?1 AND uid = ?2", c.id, seg[3]); return { ok: true };
+    }
     if (seg[2] === "progress" && m === "PUT") {
       if (teacher) return { ok: true }; const raw = await req.text(); if (raw.length > 20_000) fail(413, "too_big");
       let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
@@ -624,9 +666,8 @@ async function route(req, env, url, ctx) {
     // Deletes the account and everything it owns. Kitchens it owns go with it.
     for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
-    for (const c of await all(env, "SELECT id FROM classes WHERE owner = ?1", u.id)) await run(env, "DELETE FROM cmembers WHERE cid = ?1", c.id);
-    await run(env, "DELETE FROM classes WHERE owner = ?1", u.id);
-    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "chefskills", "cmembers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const c of await all(env, "SELECT id FROM classes WHERE owner = ?1", u.id)) await dropClass(env, c.id);
+    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "chefskills", "cmembers", "cteachers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 

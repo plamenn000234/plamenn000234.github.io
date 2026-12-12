@@ -947,6 +947,42 @@ await test("teacher mode: class with a code, modules to do, the teacher sees eac
   const row = await t.locator(".pt tbody tr").first().innerText(); assert(/1\/7 · 90% ✓/.test(row), "progress row: " + row.replace(/\s+/g, " "));
   assert(t.errors.length === 0 && s.errors.length === 0, t.errors.concat(s.errors).join("; "));
 });
+await test("classes: single lessons, a class exam, a second teacher, a student without Google, where the class goes wrong", async () => {
+  const t = await page(); await t.goto(BASE + "#account"); await ready(t); await signIn(t, "teach3", "Chef Marta"); await t.reload();
+  await t.goto(BASE + "#learn"); await t.click("button:has-text('Classes: join with a code')"); await t.fill("input[placeholder^='e.g. Culinary school']", "Group 3A"); await t.click("button:has-text('Create')");
+  await t.waitForSelector("h1:has-text('Group 3A')"); const code = (await t.locator(".code b").first().innerText()).trim(); const cid = t.url().split("#class-")[1];
+  // one lesson and its station practice, not the whole module
+  await t.click("button:has-text('Change')"); await t.click("button[aria-label='Single lessons of Sauces, Emulsions & Stocks']");
+  await t.check("input[aria-label='Lesson Roux, mirepoix & thickening']"); await t.check("input[aria-label='Practice Roux, mirepoix & thickening']"); await t.click("button:has-text('Save')");
+  await t.waitForSelector(".ml li:has-text('Lesson: Roux')"); await t.waitForSelector(".ml li:has-text('Station practice: Roux')");
+  // a class exam on the module of those lessons, 10 questions, 10 minutes
+  await t.click("button:has-text('New exam')"); await t.fill("input[placeholder^='e.g. Sauces']", "Sauce check");
+  assert(await t.locator(".chip.on").count() === 1, "exam modules preset from what the class does");
+  await t.selectOption("select:near(:text('Questions'))", "10"); await t.selectOption("select:near(:text('Minutes'))", "10");
+  await t.click("button:has-text('Give the exam')"); await t.waitForSelector(".ml li:has-text('Sauce check')");
+  // a second teacher joins with the teacher code
+  await t.click("button:has-text('Invite a second teacher')"); await t.waitForSelector(".code b >> nth=1"); const tcode = (await t.locator(".code b").nth(1).innerText()).trim();
+  const t2 = await page(); await t2.goto(BASE + "#account"); await ready(t2); await signIn(t2, "teach4", "Chef Ola"); await t2.reload();
+  await t2.goto(BASE + "#learn"); await t2.click("button:has-text('Classes: join with a code')"); await t2.fill("input[placeholder='6 letters']", tcode); await t2.click(".cls button:has-text('Join')");
+  await t2.waitForSelector("text=Class · you teach"); await t2.waitForSelector(".ml li:has-text('Chef Marta')"); assert(await t2.locator("button:has-text('Delete class')").count() === 0, "second teacher can delete");
+  // a student joins with the code and a name only, and takes the exam
+  const s = await page(); await s.goto(BASE + "#learn"); await ready(s); await s.click("button:has-text('Classes: join with a code')");
+  await s.fill("input[placeholder='6 letters']", code); await s.fill("input[placeholder='First and last name']", "Mia Guest"); await s.click(".cls button:has-text('Join')");
+  await s.waitForSelector("h1:has-text('Group 3A')"); await s.waitForSelector(".ml li:has-text('Lesson: Roux')");
+  await s.click(".ml a:has-text('Class exam: Sauce check')"); await s.click("button:has-text('Start the exam')"); await s.waitForSelector(".tm b");
+  const n = await s.locator(".qz li").count(); assert(n === 10, "exam has 10 questions, got " + n);
+  for (let i = 0; i < n; i++) await s.locator(".qz li").nth(i).locator(".opts button").first().click();
+  await s.click("button:has-text('Finish the exam')"); await s.waitForSelector(".res"); await s.waitForTimeout(1000);
+  await s.reload(); await s.waitForSelector(".res"); assert(await s.locator("button:has-text('Start the exam')").count() === 0, "one attempt only");
+  // the teacher sees the student, the score and the questions the class got wrong
+  await t.reload(); await t.waitForSelector(".pt td:has-text('Mia Guest')"); const row = await t.locator(".pt tbody tr").first().innerText();
+  assert(/\d+%/.test(row), "exam score in the row: " + row.replace(/\s+/g, " ")); await t.waitForSelector(".wk li");
+  if (process.env.SHOT) { await t.setViewportSize({ width: 420, height: 2600 }); await t.screenshot({ path: "/tmp/cls-t.png", fullPage: true }); await s.screenshot({ path: "/tmp/cls-s.png", fullPage: true }); }
+  // leaving removes the student account made with the code
+  await s.goto(BASE + "#class-" + cid); await s.click("button:has-text('Leave this class')"); await s.click("button:has-text('Tap again to leave')");
+  await s.waitForTimeout(600); assert(!(await s.evaluate(() => JSON.parse(localStorage.getItem("cs-account") || "{}").token)), "student account still on the phone");
+  assert(t.errors.length === 0 && t2.errors.length === 0 && s.errors.length === 0, t.errors.concat(t2.errors, s.errors).join("; "));
+});
 await test("community recipes and the leaderboard are gone: old links land on Recipes and Learn", async () => {
   const p = await page(); await p.goto(BASE + "#community"); await ready(p); await p.waitForSelector("text=Cuisines");
   await p.goto(BASE + "#leaders"); await p.waitForSelector("text=Start Here");

@@ -18,9 +18,12 @@ export interface LearnP {
   exam?: Record<string, ExamRes>;
   /** station practice: criteria the cook ticked, and the chef's or teacher's sign-off */
   prac?: Record<string, { c: number[]; by?: string; at?: number; ph?: boolean }>;
+  /** class exams by "<class id>:<exam id>": answers so far, when time runs out, then the score and the questions missed */
+  cex?: Record<string, ClassExamRes>;
 }
+export interface ClassExamRes { a: Record<number, number>; end: number; s?: number; at?: number; w?: string[] }
 export const LP = new Persisted<LearnP>(KEYS.learn, { done: {}, quiz: {}, name: "", miss: {}, streak: { last: "", n: 0 }, tasks: {} });
-{ const v = LP.v; if (!v.done) v.done = {}; if (!v.quiz) v.quiz = {}; if (!v.miss) v.miss = {}; if (!v.streak) v.streak = { last: "", n: 0 }; if (!v.tasks) v.tasks = {}; if (v.name == null) v.name = ""; if (!v.exam) v.exam = {}; if (!v.prac) v.prac = {}; G(); }
+{ const v = LP.v; if (!v.done) v.done = {}; if (!v.quiz) v.quiz = {}; if (!v.miss) v.miss = {}; if (!v.streak) v.streak = { last: "", n: 0 }; if (!v.tasks) v.tasks = {}; if (v.name == null) v.name = ""; if (!v.exam) v.exam = {}; if (!v.prac) v.prac = {}; if (!v.cex) v.cex = {}; G(); }
 
 export const DAY = 864e5;
 export const dayKey = (t?: number) => { const d = new Date(t || Date.now()); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -85,6 +88,26 @@ export function submitExam(id: string, qs: Q[], answers: Record<number, number>)
   LP.v.exam![id] = { best: Math.max(p.best, sc), pass: p.pass || pass, at: pass && !p.pass ? Date.now() : p.at || null, day: p.day || dayKey(), last: sc };
   qs.forEach((q, i) => { if (answers[i] !== q.x[2]) addMiss(q.k); else delete LP.v.miss[q.k]; });
   act(); return sc;
+}
+
+/* ---------- class exams: the teacher picks modules, questions and minutes; one attempt.
+   Every student gets the same questions (drawn from the exam id), so the teacher can see which ones the class gets wrong. */
+const pick = <T,>(a: T[], seed: string) => shuf(a.length, seed).map((i) => a[i]);
+export function classExamQs(mods: string[], n: number, seed: string): Q[] {
+  const ms = mods.map((id) => LD.mods.find((x) => x.id === id)).filter((x): x is Module => !!x);
+  const piles = pick(ms, seed).map((m) => pick(modQs(m), seed + m.id)), out: Q[] = [];
+  for (let r = 0; out.length < n && piles.some((p) => p.length > r); r++) for (const p of piles) if (p[r] && out.length < n) out.push(p[r]);
+  return pick(out, seed + ":o");
+}
+export const cexOf = (k: string): ClassExamRes | undefined => LP.v.cex?.[k];
+export function cexStart(k: string, min: number) { if (LP.v.cex![k]) return; LP.v.cex![k] = { a: {}, end: Date.now() + min * 6e4 }; LP.save(); }
+export function cexPick(k: string, i: number, j: number) { const e = LP.v.cex![k]; if (!e || e.at || Date.now() > e.end) return; e.a = { ...e.a, [i]: j }; LP.save(); }
+export function cexSubmit(k: string, qs: Q[]) {
+  const e = LP.v.cex![k]; if (!e || e.at) return;
+  const w = qs.filter((q, i) => e.a[i] !== q.x[2]).map((q) => q.k);
+  e.s = Math.round(((qs.length - w.length) / Math.max(1, qs.length)) * 100); e.at = Date.now(); e.w = w;
+  qs.forEach((q, i) => { if (e.a[i] !== q.x[2]) addMiss(q.k); else delete LP.v.miss[q.k]; });
+  act(); LP.save();
 }
 
 /* ---------- station practice: the chef or teacher checks the work and signs it off on the cook's phone ---------- */
