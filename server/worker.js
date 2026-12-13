@@ -85,6 +85,7 @@ function forwardEvents(env, ctx, v, evs) {
 /** Sentry tunnel for the app (POST /st): the phone sends its envelope here, we pass it on only for project toquebook-app,
     so the phone never talks to Sentry and Sentry never sees the phone's IP address. */
 async function sentryTunnel(req, env, h) {
+  if (Number(req.headers.get("Content-Length") || 0) > 300e3) return new Response(null, { status: 413, headers: h });
   const text = await req.text();
   if (text.length > 300e3) return new Response(null, { status: 413, headers: h });
   let head; try { head = JSON.parse(text.slice(0, text.indexOf("\n"))); } catch { return new Response(null, { status: 400, headers: h }); }
@@ -109,8 +110,9 @@ async function posthogProxy(req, env, url, h) {
 
 /* ---------- Google sign-in: verify the ID token (RS256) ---------- */
 let KEYS = null, KEYS_AT = 0;
-async function googleKeys(env) {
-  if (KEYS && now() - KEYS_AT < 3600e3) return KEYS;
+async function googleKeys(env, kid) {
+  // Google rotates its keys: a token signed with a key newer than our copy fetches the list again (at most once a minute)
+  if (KEYS && now() - KEYS_AT < 3600e3 && (!kid || KEYS.some((k) => k.kid === kid) || now() - KEYS_AT < 60e3)) return KEYS;
   const r = await (env.FETCH || fetch)("https://www.googleapis.com/oauth2/v3/certs"); if (!r.ok) fail(502, "google_keys");
   KEYS = (await r.json()).keys; KEYS_AT = now(); return KEYS;
 }
@@ -118,7 +120,7 @@ async function verifyGoogle(token, env) {
   if (env.DEV_AUTH === "1" && token.startsWith("dev:")) { const [, sub, email, name] = token.split(":"); return { sub: "dev-" + sub, email, name: name || email }; }
   const parts = String(token).split("."); if (parts.length !== 3) fail(401, "bad_token");
   let head, pl; try { head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))); pl = JSON.parse(new TextDecoder().decode(b64u(parts[1]))); } catch { fail(401, "bad_token"); }
-  const jwk = (await googleKeys(env)).find((k) => k.kid === head.kid); if (!jwk || head.alg !== "RS256") fail(401, "bad_token");
+  const jwk = (await googleKeys(env, head.kid)).find((k) => k.kid === head.kid); if (!jwk || head.alg !== "RS256") fail(401, "bad_token");
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
   if (!ok) fail(401, "bad_token");

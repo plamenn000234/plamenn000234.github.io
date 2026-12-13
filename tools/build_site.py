@@ -67,6 +67,9 @@ HEADERS = """/*
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: frame-ancestors 'self'
   X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /fuego/*
   Cache-Control: public, max-age=86400
 /fuego/rive.js
@@ -192,7 +195,7 @@ def fmt_g(g):
 
 ENG = "tools/site-data/eng"  # the site's engraved icons (the app gets the same set with its next release)
 # which engraving stands for each calculator and each "What it does" card
-TOOL_ICON = {"cost": "cost", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
+TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
 FEAT_ICON = ["tool/ratios", "tool/convert", "tool/shelf", "tool/bakers", "tool/oven", "dish/celebrate"]
 
 
@@ -457,7 +460,7 @@ var all=dd&&tot>lim&&i.dataset.all?'<li class="hall"><a href="'+i.dataset.all+en
 out.innerHTML=ex.length+hit.length?ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
 function later(){if(!raf)raf=requestAnimationFrame(go)}  // fast typing: one search per frame, not one per key
 i.addEventListener('focus',function(){load();if(dd&&i.value.trim().length>1)go();});i.addEventListener('input',later);
-if(dd){i.setAttribute('aria-controls','rr');i.setAttribute('aria-expanded','false');i.addEventListener('keydown',function(e){if(e.key=='Escape'){hide()}});document.addEventListener('pointerdown',function(e){if(!out.hidden&&!e.target.closest('.hq'))hide()})}})();"""
+if(dd){i.setAttribute('role','combobox');i.setAttribute('aria-autocomplete','list');i.setAttribute('aria-controls','rr');i.setAttribute('aria-expanded','false');i.addEventListener('keydown',function(e){if(e.key=='Escape'){hide()}});document.addEventListener('pointerdown',function(e){if(!out.hidden&&!e.target.closest('.hq'))hide()})}})();"""
 
 
 # home search (09.12): results drop down right under the field, over the page, instead of below the whole hero
@@ -1152,6 +1155,13 @@ def main():
     SHOT_H = 520 if not (shots and Image) else round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480)
     shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-5].replace("_", " "))}" loading="lazy" width="240" height="{SHOT_H}">' for f in shots)
     ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toquebook", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE, "downloadUrl": PLAY, "installUrl": PLAY}
+    # the home page also says who publishes the site and how to search it (Organization + WebSite, for search and AI answers)
+    ld_home = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": BASE + "/#org", "name": "Toquebook", "url": BASE, "logo": BASE + "/img/icon-192.png", "email": CONTACT,
+         "sameAs": [PLAY, "https://www.instagram.com/toquebook/", "https://www.tiktok.com/@toquebook", "https://www.youtube.com/@toquebook"]},
+        {"@type": "WebSite", "@id": BASE + "/#site", "name": "Toquebook", "url": BASE, "inLanguage": ["en", "es", "de"], "publisher": {"@id": BASE + "/#org"},
+         "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}},
+        {k: v for k, v in ld_app.items() if k != "@context"} | {"publisher": {"@id": BASE + "/#org"}}]}
     nr = f"{n_rec:,}"
     # the home page ticket: a real tech card that scales while you slide the guests (Béarnaise, else the first card with grams)
     demo = next((a for a in rows if a[0] == "0c385889" and a[0] in details), None) or next(a for a in rows if a[0] in recipe_url)
@@ -1211,7 +1221,7 @@ def main():
 <section class="trio"><div><h2>{H["plan"][0]}</h2><p>{H["plan"][1]}</p><div class="acts"><a class="btn" href="/plan/">{H["plan"][2]}</a></div></div>
 <div><h2>{T["cta_h"]}</h2><p>{T["cta_p"]} {G.KIT[lang]["hl"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div>
 <div><h2>{H["app"][0]}</h2><p>{H["app"][1]}</p>{get_app_buttons(lang=lang)}<p><a href="{G.APP_PATH[lang]}">{H["app"][2]} →</a></p></div></section></div><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
-             ld_app, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
+             ld_home, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
         AP = G.APPP[lang]
         steps = "".join(f"<li>{x.format(s=G.SHARE_SVG, p=G.PLUS_SVG)}</li>" for x in AP["ios"][2])
         andr = f'<a class="btn p" href="{PLAY}">{L[lang]["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{L[lang]["soon"]}</span>'
