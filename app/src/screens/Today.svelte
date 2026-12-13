@@ -158,7 +158,7 @@
   @media (min-width: 1000px) { .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: start; } .c2 > .sec:first-child { margin-top: 0; } .c2 .two { grid-template-columns: minmax(0, 1fr); } }
   .sealine { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; padding: 4px 6px 4px 4px; box-shadow: var(--sh-1); }
   .sealine a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 10px; color: var(--ink); border-radius: 16px; }
-  .sealine { border-left: 4px solid #C2410C; }
+  .sealine { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 32%, var(--line-2)); }
   .sealine .st { flex: 1; min-width: 0; display: grid; gap: 1px; } .sealine .st b { font-size: 15px; line-height: 1.25; } .sealine .st small { font-size: 12.5px; color: var(--muted); } .sealine .st .eyebrow { color: var(--muted); font-size: 12px; }
   /* the season line is a plain row, not the white hero button (.go): in dark theme the white button made its text unreadable */
   .sealine a.go { justify-self: auto; padding: 8px 10px; border-radius: 16px; background: none; color: var(--ink); font-size: inherit; font-weight: inherit; }
@@ -207,7 +207,7 @@
   .sl { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 12px; color: var(--hero-ink); background: color-mix(in srgb, var(--hero-ink) 8%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .sl span { display: grid; min-width: 0; } .sl span b { font: 600 14.5px var(--f-display); } .sl small { font-size: 12px; color: var(--hero-muted); }
   .sl > b { font: 600 14px var(--f-num); white-space: nowrap; }
-  .sl.hot { box-shadow: inset 3px 0 0 var(--accent); } .sl.hot :global(svg) { color: var(--accent); }
+  .sl.hot { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); } .sl.hot :global(svg) { color: var(--accent); }
   .more { font-size: 13px; color: var(--hero-muted); padding: 2px 4px; }
   .go2 { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent); color: var(--hero-ink); font-size: 14px; font-weight: 600; }
   .cont .cr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); }

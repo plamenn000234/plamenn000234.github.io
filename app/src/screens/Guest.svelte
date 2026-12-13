@@ -40,7 +40,7 @@
   li { padding: 14px 16px; border-radius: var(--r-m, 16px); background: var(--surface); box-shadow: var(--sh-1); display: grid; gap: 8px; }
   li > div { display: grid; gap: 2px; } li b { font: 600 17px/1.3 var(--f-display); } li small { font-size: 13px; color: var(--muted); }
   li em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--ok); text-transform: uppercase; letter-spacing: .05em; }
-  li.bad { box-shadow: var(--sh-1), inset 4px 0 0 var(--warn); } li.bad b { color: var(--warn); }
+  li.bad { background: color-mix(in srgb, var(--warn) 6%, var(--surface)); box-shadow: 0 0 0 1.5px var(--warn); } li.bad b { color: var(--warn); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tags span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--sunk); color: var(--ink-2); }
   .tags span.hit { background: var(--warn); color: #fff; } .tags .none { color: var(--ok); }

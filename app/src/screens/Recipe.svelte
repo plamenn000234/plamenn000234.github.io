@@ -281,7 +281,7 @@
   /* no photo of the real dish: a small mark of the dish type, the name carries the header */
   .art { display: grid; place-items: center; }
   .art :global(.dish) { width: 56px !important; height: 56px !important; }
-  .art :global(.dish) { animation: rise .5s var(--spring) both; }
+  .art :global(.dish) { animation: rise .5s var(--ease-out) both; }
   @keyframes rise { from { transform: translateY(10px) scale(.94); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art :global(.dish) { animation: none; } }
   .hd .eyebrow a { color: inherit; }
@@ -353,8 +353,8 @@
   .ing b { font: 700 15.5px var(--f-num); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ing li.yl { color: var(--muted); font-style: italic; }
   .ing li.got button { color: var(--muted); text-decoration: line-through; }
-  .ing li.got b { animation: done .35s var(--spring); }
-  @keyframes done { 40% { transform: scale(1.18); color: var(--ok); } }
+  .ing li.got b { animation: done .35s var(--ease-out); }
+  @keyframes done { 40% { transform: scale(1.1); color: var(--ok); } }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2px; }
   .steps li { counter-increment: s; display: flex; gap: 16px; padding: 12px 6px; border-radius: var(--r-m); cursor: pointer; font-size: 15.5px; line-height: 1.6; transition: background .15s; }
   .steps li:active { background: var(--sunk); }
@@ -362,7 +362,7 @@
   .steps li::before { background: var(--sunk); box-shadow: none; }
   .steps li.done { color: var(--muted); }
   .steps li.done::before { content: "✓"; background: var(--ok); color: var(--bg); box-shadow: none; }
-  .steps li.done::before { animation: done .35s var(--spring); }
+  .steps li.done::before { animation: done .35s var(--ease-out); }
   /* the animated tick (StepMark) stamps over the number: the number stays under it */
   .steps li { position: relative; }
   .steps li > :global(.smk) { position: absolute; left: 6px; top: 12px; width: 30px; height: 30px; z-index: 1; }
