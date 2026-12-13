@@ -1,0 +1,30 @@
+/* Bottom-tab pictures (tabArt.ts): colours for a closed tab (quiet grey drawing) and the open one (lit by the heat lamp). */
+.ta { overflow: visible; display: block;
+  --o: #5E5A52; --f: #F7F6F2; --f2: #DCD9D1; --wh: #FFFFFF; --d: #ADA89E; --a: #DCD9D1; --nd: #5E5A52; --g: rgba(255, 255, 255, 0); --sh: rgba(0, 0, 0, 0); --steam: #C9B9A6; }
+.ta.on { --o: #9A5A2B; --f: #FFF6EA; --f2: #F0DABE; --wh: #FFFFFF; --d: #D2A37B; --a: color-mix(in srgb, var(--accent) 55%, #F7A05C); --nd: var(--accent); --g: rgba(255, 255, 255, .95); --sh: rgba(150, 86, 38, .24); }
+:root[data-theme="dark"] .ta, :root[data-theme="night"] .ta { --o: #A19C92; --f: #26241F; --f2: #36332D; --wh: #46433C; --d: #6E695F; --a: #36332D; --nd: #A19C92; --steam: #E3C6A6; }
+:root[data-theme="dark"] .ta.on, :root[data-theme="night"] .ta.on { --o: #F2BD8C; --f: #3B332A; --f2: #4E4337; --wh: #F6E3CC; --d: #B5885F; --a: var(--accent); --nd: var(--accent); --g: rgba(255, 226, 192, .4); --sh: rgba(0, 0, 0, .5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ta { --o: #A19C92; --f: #26241F; --f2: #36332D; --wh: #46433C; --d: #6E695F; --a: #36332D; --nd: #A19C92; --steam: #E3C6A6; }
+  :root:not([data-theme="light"]) .ta.on { --o: #F2BD8C; --f: #3B332A; --f2: #4E4337; --wh: #F6E3CC; --d: #B5885F; --a: var(--accent); --nd: var(--accent); --g: rgba(255, 226, 192, .4); --sh: rgba(0, 0, 0, .5); }
+}
+.ta .t-f { fill: var(--f); } .ta .t-f2 { fill: var(--f2); } .ta .t-wh { fill: var(--wh); } .ta .t-a { fill: var(--a); } .ta .t-sh { fill: var(--sh); }
+.ta .t-o { stroke: var(--o); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.ta path.t-o:not(.t-f):not(.t-f2):not(.t-a):not(.t-wh), .ta .t-hd { fill: none; }
+.ta .t-o2 { stroke-width: 1; }
+.ta .t-d { fill-opacity: 1; stroke: var(--d); stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; }
+.ta path.t-d:not(.t-wh) { fill: none; }
+.ta .t-g { fill: none; stroke: var(--g); stroke-width: 1.1; stroke-linecap: round; }
+.ta .t-num { font: 700 9.4px var(--f-body, Inter, system-ui, sans-serif); letter-spacing: -.35px; text-anchor: middle; fill: var(--o); font-variant-numeric: tabular-nums; }
+.ta .t-nd { fill: none; stroke: var(--nd); stroke-width: 1.3; stroke-linecap: round; }
+.ta .t-hub { fill: var(--o); }
+.ta .t-steam path { fill: none; stroke: var(--steam); stroke-width: 1.1; stroke-linecap: round; }
+/* what the heat lamp does to the open tab: colours ease, and one small part moves (transform/opacity only, interruptible) */
+.ta * { transition: fill .22s ease, stroke .22s ease; }
+.ta .t-curl, .ta .t-steam, .ta .t-sh, .ta .t-g { opacity: 0; transition: opacity .25s ease, transform .3s cubic-bezier(.23, 1, .32, 1); }
+.ta.on .t-curl, .ta.on .t-sh, .ta.on .t-g { opacity: 1; } .ta.on .t-steam { opacity: .9; }
+.ta .t-steam { transform: translateY(2px); } .ta.on .t-steam { transform: none; }
+.ta .t-lid { transform-origin: 22px 12.9px; transition: transform .3s cubic-bezier(.23, 1, .32, 1); } .ta.on .t-lid { transform: translateY(-.6px) rotate(-10deg); }
+.ta .t-needle { transform-origin: 14px 20px; transform: rotate(-80deg); transition: transform .55s cubic-bezier(.34, 1.56, .64, 1); } .ta.on .t-needle { transform: none; }
+.ta .t-ribbon { transform-origin: 11.2px 21.6px; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); } .ta.on .t-ribbon { transform: rotate(10deg); }
+@media (prefers-reduced-motion: reduce) { .ta .t-lid, .ta .t-needle, .ta .t-ribbon, .ta .t-steam { transition: opacity .2s ease; } }
