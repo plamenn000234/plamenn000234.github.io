@@ -67,6 +67,9 @@ HEADERS = """/*
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: frame-ancestors 'self'
   X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /fuego/*
   Cache-Control: public, max-age=86400
 /fuego/rive.js
