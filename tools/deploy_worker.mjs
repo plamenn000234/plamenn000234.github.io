@@ -15,6 +15,8 @@ const code = readFileSync("server/worker.js", "utf8");
 const meta = {
   main_module: "worker.js",
   compatibility_date: "2026-11-27",
+  // Workers Logs: console output, errors and every invocation kept 7 days (Observability in the dashboard). Few requests, so all are kept.
+  observability: { enabled: true, head_sampling_rate: 1, logs: { enabled: true, invocation_logs: true } },
   keep_bindings: ["plain_text", "secret_text", "json", "d1", "send_email", "secret_key", "kv_namespace", "r2_bucket", "queue", "durable_object_namespace", "analytics_engine", "service", "ai", "browser", "version_metadata"],
 };
 const form = new FormData();
