@@ -9,10 +9,13 @@
   import { R } from "../core/catalog";
   import { ROLES, setRole, role, type Role } from "../core/role";
   import { router } from "../core/router.svelte";
+  import { backClose } from "../core/backstack";
   let picked = $state<Role | "">(role());
   // last card: Fuego dresses for the station picked (tall toque for the chef, neckerchief for the cook, toque for pastry, badge for a student)
   let stVm: any = $state(null);
   $effect(() => { const e = stVm?.enum("station"); if (e) e.value = picked || "none"; });
+  // Back on the first start closes the tour instead of closing the app
+  $effect(() => backClose(() => tour.close()));
   async function finish() { tour.close(); if (picked) { const to = await setRole(picked); if (to !== "#today") router.go(to); } }
   const BASE = import.meta.env.BASE_URL;
   // two cards: what the app does in four lines, then the one question that sets the starting point
