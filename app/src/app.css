@@ -116,6 +116,9 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
   ::view-transition-old(main) { animation: vt-out .14s var(--ease) both; }
   ::view-transition-new(main) { animation: vt-in .22s var(--ease) both; }
 }
+/* the bottom bar stays on top and live while the screen changes, so the heat lamp is seen sliding (13.12) */
+::view-transition-old(tabbar) { display: none; }
+::view-transition-new(tabbar) { animation: none; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-4px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
 /* deeper in: the new screen comes from the right; back: from the left */

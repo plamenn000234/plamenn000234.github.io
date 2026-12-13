@@ -1289,6 +1289,10 @@ await test("animated icons: tab icons are drawn (no Rive), recipe marks draw, to
     assert(await p.locator("nav.tabs.bottom svg.ti").count() === 5, "tab icons missing");
     assert(await p.locator("nav.tabs.bottom a[aria-current=page] svg.ti.on").count() === 1, "open tab icon not filled");
     assert(await p.locator("nav.tabs canvas").count() === 0, "a tab bar still runs Rive");
+    // the heat lamp hangs over the open tab (Tools = second cell)
+    await p.waitForTimeout(400);
+    const lamp = await p.evaluate(() => { const l = document.querySelector("nav.tabs.bottom .lamp").getBoundingClientRect(); const a = document.querySelector("nav.tabs.bottom a[aria-current=page]").getBoundingClientRect(); return [l.left + l.width / 2, a.left + a.width / 2]; });
+    assert(Math.abs(lamp[0] - lamp[1]) < 2, "heat lamp not over the open tab " + JSON.stringify(lamp));
     await p.goto(BASE + "#tool-salt"); await p.waitForSelector(".hd .ic img[src$='img/tool/salt.webp']", { timeout: 20000 });
     assert(await p.locator(".hd .ic img").evaluate((i) => i.complete && i.naturalWidth === 192), "tool picture not loaded");
     const id = await p.evaluate(() => fetch("../index.json").then((r) => r.json()).then((d) => d.r[0][0]));

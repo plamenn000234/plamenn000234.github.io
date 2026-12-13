@@ -45,8 +45,8 @@
   .edge { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .acc { fill: var(--accent); }
   /* inner details are cut out of the filled shape in the bar's own colour */
-  .cut { fill: none; stroke: var(--bg); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .cut { fill: none; stroke: var(--tab-cut, var(--bg)); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
   .needle { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
   text { font: 650 7.2px var(--f-body); font-variant-numeric: tabular-nums; letter-spacing: -.2px; text-anchor: middle; fill: currentColor; }
-  .on text { font-weight: 750; font-size: 7.4px; fill: var(--bg); }
+  .on text { font-weight: 750; font-size: 7.4px; fill: var(--tab-cut, var(--bg)); }
 </style>
