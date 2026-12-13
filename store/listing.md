@@ -3,14 +3,14 @@
 **App name (max 30):** Toquebook: Pro Kitchen Recipes
 
 **Short description (max 80):**
-Pro recipe cards for chefs: scale any batch, build order lists, train the team.
+Professional recipes & food cost for chefs: scale batches, allergens, orders
 
 **Full description (max 4000):**
-Toquebook is made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Every recipe is a technical card in grams with a batch yield, method with temperatures and times, storage, allergens and nutrition.
+Toquebook is a professional recipe app made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Every recipe is a technical card in grams with a batch yield, method with temperatures and times, storage, allergens and nutrition.
 
 SCALE ANY RECIPE
-• 7,700+ tech cards in 100+ collections: cuisines, banquet, buffet, canapés, fine dining, pastry, bakery, charcuterie, bar
-• Set your portions and every component follows, in grams
+• 8,700+ tech cards in 100+ collections: cuisines, banquet, buffet, canapés, fine dining, pastry, bakery, charcuterie, bar
+• Recipe scaler: set your portions and every component follows, in grams
 • Tick off ingredients and steps as you work
 
 COOK MODE
@@ -29,12 +29,12 @@ ALLERGENS AND FOOD SAFETY
 • Temperature, cooling and delivery logs with a monthly PDF
 
 TRAIN YOUR BRIGADE
-• 20 modules, 118 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger, banquets, modern techniques, special diets and IDDSI, food cost, team management
+• 26 modules, 162 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger, banquets, modern techniques, special diets and IDDSI, food cost, team management
 • Tests with PDF certificates and ranks from Commis to Head chef
 • A first-month plan for new cooks
 
-14 KITCHEN TOOLS
-Food cost and menu price, yield and trim (gross and net), salt and brines, doneness, sous-vide by thickness, baker's percentage, base ratios, gels and thickeners, sugar and chocolate, pan and GN resize, oven and unit converters, thawing, shelf life and labels
+17 KITCHEN TOOLS
+Recipe costing: food cost and menu price, yield and trim (gross and net), salt and brines, doneness, sous-vide by thickness, baker's percentage, base ratios, gels and thickeners, sugar and chocolate, pan and GN resize, oven and unit converters, thawing, shelf life and labels, curing salt and nitrite, gelato balance, drinks ABV and batching
 
 FOR THE SEASON
 Holiday packs before Christmas, New Year, Easter, Ramadan, Thanksgiving and more: tech cards, a menu and a prep timeline.

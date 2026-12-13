@@ -26,8 +26,13 @@ async function startSentry() {
   S.init({
     dsn: DSN, tunnel: API + "/st", environment: ENV, release: "toquebook-app@" + __APP_VERSION__, dist: __BUILD__,
     dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
-    integrations: [S.browserTracingIntegration({ enableInp: true }), S.consoleLoggingIntegration({ levels: ["warn", "error"] })],
-    tracesSampleRate: 0.1, tracePropagationTargets: [], // no trace headers on calls to our API (its CORS allows none)
+    // Rive draws every frame in requestAnimationFrame: wrapping each callback costs time on every frame (and puts the
+    // drawing under Sentry's name in performance tools). Errors there still reach Sentry through the global handler.
+    integrations: [S.browserTracingIntegration({ enableInp: true }), S.browserApiErrorsIntegration({ requestAnimationFrame: false }), S.consoleLoggingIntegration({ levels: ["warn", "error"] })],
+    // Transactions, not streamed spans (the default since Sentry 11): with streamed spans beforeSendTransaction below is
+    // never called, so "Send diagnostics" off and the URL cleaning did not apply to performance data.
+    traceLifecycle: "static",
+    tracesSampler: () => (cloud.a.errs ? 0.1 : 0), tracePropagationTargets: [], // no trace headers on calls to our API (its CORS allows none)
     ignoreErrors: [/ResizeObserver loop/, /^Script error\.?$/, /Failed to fetch|NetworkError|Load failed/, /AbortError/],
     beforeSend(e) {
       if (!cloud.a.errs) return null;
