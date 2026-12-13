@@ -4,16 +4,11 @@
   import { router, type Tab } from "../core/router.svelte";
   import { ord } from "../core/kitchen.svelte";
   let { place = "bottom" }: { place?: "top" | "bottom" } = $props();
-  // the top bar shows on wide screens, the bottom one on the rest: only the visible one animates its icons
-  const mq = matchMedia("(min-width: 981px)");
-  let wide = $state(mq.matches);
-  $effect(() => { const f = () => (wide = mq.matches); mq.addEventListener?.("change", f); return () => mq.removeEventListener?.("change", f); });
-  const live = $derived(place === "top" ? wide : !wide);
-  const TABS: [Tab, string, string, string, string][] = [["today", "Today", "#today", "today", "TabToday"], ["tools", "Tools", "#tools", "calc", "TabTools"], ["kitchen", "Kitchen", "#kitchen", "kitchen", "TabKitchen"], ["recipes", "Recipes", "#recipes", "book", "TabRecipes"], ["learn", "Learn", "#learn", "cap", "TabLearn"]];
+  const TABS: [Tab, string, string][] = [["today", "Today", "#today"], ["tools", "Tools", "#tools"], ["kitchen", "Kitchen", "#kitchen"], ["recipes", "Recipes", "#recipes"], ["learn", "Learn", "#learn"]];
 </script>
 <nav class="tabs {place}" aria-label={tx("Main")}>
-  {#each TABS as [id, label, href, icon, art]}
-    <a {href} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><TabIcon {art} {icon} {live} active={router.route.tab === id} /></i><span>{tx(label)}</span>{#if id === "kitchen" && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
+  {#each TABS as [id, label, href]}
+    <a {href} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><TabIcon tab={id} active={router.route.tab === id} size={place === "top" ? 22 : 24} /></i><span>{tx(label)}</span>{#if id === "kitchen" && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
   {/each}
 </nav>
 <style>
@@ -26,7 +21,10 @@
   a:active .pill { transform: scale(.9); }
   a[aria-current="page"] { color: var(--ink); font-weight: 700; }
   a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 3px; background: var(--accent); }
-  a[aria-current="page"] .pill :global(svg) { stroke-width: 1.9; }
+  /* the icon settles in with a small pop when its tab opens */
+  a[aria-current="page"] .pill :global(svg) { animation: pop .32s var(--spring); }
+  @keyframes pop { 0% { transform: scale(.84); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { a[aria-current="page"] .pill :global(svg) { animation: none; } }
   .badge { position: absolute; top: 6px; left: calc(50% + 12px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 10.5px/17px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px var(--surface); }
   .top { display: none; }
   /* tablets in portrait: a rail on the left keeps the thumb zone free and gives the page its full height */

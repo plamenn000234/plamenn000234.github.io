@@ -1280,14 +1280,15 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   assert(g.errors.length === 0, g.errors.join("; "));
 });
 
-await test("animated icons: one tab bar animates, recipe marks draw, tools show their engraved picture, Settings turns them off at once, fallbacks stay", async () => {
+await test("animated icons: tab icons are drawn (no Rive), recipe marks draw, tools show their engraved picture, Settings turns them off at once, fallbacks stay", async () => {
   const anim = () => { localStorage.setItem("bb-fuego", JSON.stringify({ on: false, anim: true })); };
   for (const dark of [false, true]) {
     const p = await page({ fuego: true, dark, init: anim });
     await p.goto(BASE + "#tools"); await ready(p);
-    await p.waitForSelector("nav.tabs.bottom .rv.shown", { timeout: 20000 });
-    await p.waitForFunction(() => document.querySelectorAll("nav.tabs.bottom .rv.shown").length === 5, null, { timeout: 20000 });
-    assert(await p.locator("nav.tabs.top canvas").count() === 0, "the hidden top tab bar animates on a phone");
+    // the tab icons are drawn SVG (13.12): five in the bottom bar, the open tab filled, no Rive canvas in either bar
+    assert(await p.locator("nav.tabs.bottom svg.ti").count() === 5, "tab icons missing");
+    assert(await p.locator("nav.tabs.bottom a[aria-current=page] svg.ti.on").count() === 1, "open tab icon not filled");
+    assert(await p.locator("nav.tabs canvas").count() === 0, "a tab bar still runs Rive");
     await p.goto(BASE + "#tool-salt"); await p.waitForSelector(".hd .ic img[src$='img/tool/salt.webp']", { timeout: 20000 });
     assert(await p.locator(".hd .ic img").evaluate((i) => i.complete && i.naturalWidth === 192), "tool picture not loaded");
     const id = await p.evaluate(() => fetch("../index.json").then((r) => r.json()).then((d) => d.r[0][0]));
@@ -1297,8 +1298,7 @@ await test("animated icons: one tab bar animates, recipe marks draw, tools show 
     const n = await p.evaluate(() => [document.querySelectorAll("canvas").length, document.querySelectorAll("ol.steps li").length]);
     assert(n[0] <= n[1] + 12, `too many animations on a recipe: ${n[0]} for ${n[1]} steps`);
     await p.goto(BASE + "#settings-look"); await p.uncheck("label.sw:has-text('Animated icons') input");
-    await p.waitForFunction(() => document.querySelectorAll("nav.tabs canvas").length === 0, null, { timeout: 5000 });
-    assert(await p.locator("nav.tabs.bottom svg").count() >= 5, "plain tab icons missing");
+    assert(await p.locator("nav.tabs.bottom svg.ti").count() === 5, "tab icons missing with animations off");
     assert(p.errors.length === 0, p.errors.join("; "));
     await p.context().close();
   }
