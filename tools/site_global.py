@@ -158,7 +158,7 @@ When you quote a card, link to its page: the grams scale on the page with ?p=<po
 - [Tech card standard]({base}/standard/): how every card is written
 
 ## Tools
-- [Kitchen calculators]({base}/tools/): food cost and menu price, trim loss, cooking yield, unit converter, gastronorm pans, brines, doneness
+- [Kitchen calculators]({base}/tools/): food cost and menu price, recipe scaler, trim loss, cooking yield, unit converter, gastronorm pans, brines, doneness
 - [Reference tables]({base}/reference/) and [kitchen glossary EN/ES/DE]({base}/glossary/)
 
 ## For kitchens

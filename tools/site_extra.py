@@ -148,8 +148,25 @@ UNITS = [["g", 1, 0], ["kg", 1000, 0], ["oz", 28.3495, 0], ["lb", 453.592, 0], [
 PANS = [["GN 2/1 · 650×530", 630 * 510], ["GN 1/1 · 530×325", 510 * 305], ["GN 2/3 · 354×325", 335 * 305], ["GN 1/2 · 325×265", 305 * 245], ["GN 1/3 · 325×176", 305 * 158], ["GN 1/4 · 265×162", 245 * 142], ["GN 1/6 · 176×162", 158 * 142], ["GN 1/9 · 176×108", 158 * 90], ["60×40 tray", 580 * 380]]
 
 C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
+    "scale": {
+        "en": dict(slug="recipe-scaler", h1="Recipe scaler: convert a recipe to any number of portions", desc="Scale a recipe up or down: paste the ingredients with grams, set the portions you have and the portions you need. Free recipe scaler for chefs and banquet kitchens.",
+                   lead="Paste the ingredients, one per line, with the weight at the end. Set how many portions the recipe makes and how many you need.",
+                   l=["Ingredients, one per line: name and amount", "Recipe makes (portions)", "I need (portions)", "Ingredient", "Recipe", "Scaled", "Factor", "Total weight", "Portion weight"],
+                   ex="Milk 1000 g\nButter 60 g\nFlour 60 g\nSalt 6 g\nNutmeg 0.5 g",
+                   note="Salt, spices, gelatine and raising agents: scale, then taste and check; very large batches often need a little less. Cooking times do not scale with the weight: use core temperatures. Every Toquebook tech card scales the same way on its own page."),
+        "es": dict(slug="escalar-recetas", h1="Escalar recetas: convierte una receta a cualquier número de raciones", desc="Escala una receta hacia arriba o hacia abajo: pega los ingredientes con gramos, indica las raciones que tienes y las que necesitas. Calculadora gratuita para chefs y banquetes.",
+                   lead="Pega los ingredientes, uno por línea, con el peso al final. Indica cuántas raciones da la receta y cuántas necesitas.",
+                   l=["Ingredientes, uno por línea: nombre y cantidad", "La receta da (raciones)", "Necesito (raciones)", "Ingrediente", "Receta", "Escalado", "Factor", "Peso total", "Peso por ración"],
+                   ex="Leche 1000 g\nMantequilla 60 g\nHarina 60 g\nSal 6 g\nNuez moscada 0,5 g",
+                   note="Sal, especias, gelatina y gasificantes: escala, prueba y corrige; en lotes muy grandes suele hacer falta algo menos. Los tiempos de cocción no se escalan con el peso: usa la temperatura interior. Cada ficha técnica de Toquebook se escala igual en su propia página."),
+        "de": dict(slug="rezept-umrechner", h1="Rezept-Umrechner: Rezepte auf jede Portionenzahl umrechnen", desc="Rezept hoch- oder herunterrechnen: Zutaten mit Gramm einfügen, vorhandene und benötigte Portionen eingeben. Kostenloser Rezeptrechner für Köche und Bankettküchen.",
+                   lead="Füge die Zutaten ein, eine pro Zeile, mit dem Gewicht am Ende. Gib an, für wie viele Portionen das Rezept ist und wie viele du brauchst.",
+                   l=["Zutaten, eine pro Zeile: Name und Menge", "Rezept ergibt (Portionen)", "Ich brauche (Portionen)", "Zutat", "Rezept", "Umgerechnet", "Faktor", "Gesamtgewicht", "Portionsgewicht"],
+                   ex="Milch 1000 g\nButter 60 g\nMehl 60 g\nSalz 6 g\nMuskatnuss 0,5 g",
+                   note="Salz, Gewürze, Gelatine und Triebmittel: umrechnen, dann abschmecken und prüfen; sehr große Mengen brauchen oft etwas weniger. Garzeiten wachsen nicht mit dem Gewicht: nach Kerntemperatur garen. Jede Toquebook-Rezeptur lässt sich auf ihrer eigenen Seite genauso umrechnen."),
+    },
     "cost": {
-        "en": dict(slug="food-cost-calculator", h1="Food cost and menu price calculator", desc="Work out the menu price from the portion cost and your target food cost %, with VAT. Check the food cost of an existing menu price. Free calculator for chefs.",
+        "en": dict(slug="food-cost-calculator", h1="Food cost calculator: recipe costing and menu price", desc="Work out the menu price from the portion cost and your target food cost %, with VAT. Check the food cost of an existing menu price. Free calculator for chefs.",
                    lead="Portion cost and target food cost % give the menu price, with and without VAT. Type a menu price to check its food cost.",
                    l=["Portion cost", "VAT %", "Target food cost %", "Menu price with VAT", "Price, net", "Gross profit", "Check a menu price (with VAT)", "Food cost of that price", "Profit per portion"],
                    note="Portion cost = recipe cost ÷ portions, using as-bought prices adjusted for trim and cooking loss. Most restaurants aim for 25–35 % food cost; banquets and buffets for 25–30 %."),
@@ -250,11 +267,11 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
                    note="Prüfe die Vorschriften deines Landes und dein HACCP-Konzept: manche verlangen höhere Kerntemperaturen für Risikogruppen."),
     },
 }
-C_ORDER = ["cost", "trim", "yield", "conv", "pans", "salt", "done"]
-TOOL_ICON = {"cost": "cost", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
-TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["trim", "yield"]), ("Cooking", ["done", "salt"]), ("Units and pans", ["conv", "pans"])],
-               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["trim", "yield"]), ("Cocción", ["done", "salt"]), ("Unidades y bandejas", ["conv", "pans"])],
-               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["trim", "yield"]), ("Garen", ["done", "salt"]), ("Einheiten und Behälter", ["conv", "pans"])]}
+C_ORDER = ["cost", "scale", "trim", "yield", "conv", "pans", "salt", "done"]
+TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
+TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["scale", "trim", "yield"]), ("Cooking", ["done", "salt"]), ("Units and pans", ["conv", "pans"])],
+               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["scale", "trim", "yield"]), ("Cocción", ["done", "salt"]), ("Unidades y bandejas", ["conv", "pans"])],
+               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["scale", "trim", "yield"]), ("Garen", ["done", "salt"]), ("Einheiten und Behälter", ["conv", "pans"])]}
 FILT = {"en": ("Find a term", "Find a table"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
 
 DONE_ROWS = {
@@ -269,6 +286,11 @@ def calc_body(key, lang, learn, e):
     if key == "cost":
         return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10, "%")}</div>{fld("fc", l[2], 30, "%")}' \
                f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h3>{l[6]}</h3>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
+    if key == "scale":
+        return f'<div class="calc" data-calc="scale"><label class="f"><span>{l[0]}</span><textarea id="ing" rows="7" spellcheck="false">{e(T["ex"])}</textarea></label>' \
+               f'<div class="g2">{fld("n0", l[1], 10, "", "1")}{fld("n1", l[2], 80, "", "1")}</div>' \
+               f'<div class="tw"><table class="rt"><thead><tr><th>{l[3]}</th><th>{l[4]}</th><th>{l[5]}</th></tr></thead><tbody id="sc"></tbody></table></div>' \
+               f'{outs([("o1", l[6], "×"), ("o2", l[7], "g"), ("o3", l[8], "g")])}</div>'
     if key == "trim":
         opts = [(p, t(n) + f" · {p} %") for n, p in TRIM] + [("", t("Custom"))]
         return f'<div class="calc" data-calc="trim">{sel("p", l[0], opts)}{fld("l", l[1], TRIM[0][1], "%")}{sel("m", l[2], [(0, l[3]), (1, l[4])])}' \
@@ -313,6 +335,11 @@ yield:function(){var y=JSON.parse(f.dataset.y)[+$('p').value]||[],p=y[+$('k').va
 conv:function(){var u=$('u').value.split('|'),d=+$('d').value,g=v('a')*+u[0]*(u[1]==='1'?d:1);document.querySelectorAll('#u0,#u1,#u2,#u3,#u4,#u5,#u6,#u7,#u8,#u9,#u10,#u11').forEach(function(e,i){var o=$('u').options[i].value.split('|'),x=o[1]==='1'?g/d/+o[0]:g/+o[0];e.textContent=x>=100?n(x):n(x,x<10?2:1)});var t=v('t');s('f1',n(t*9/5+32));s('f2',n((t-32)*5/9));var eg=v('eg');s('e1',n(eg*55));s('e2',n(eg*18));s('e3',n(eg*35))},
 pans:function(){function a(id,dk){var x=$(id).value;$(dk).closest('label').style.display=x==='r'?'':'none';return x==='r'?Math.PI*Math.pow(v(dk)/2,2):+x}var A=a('a','da'),B=a('b','db'),m=A>0?B/A:0;s('o1',n(m,2));s('o2',m?n(v('q')*m):'–')},
 salt:function(ev){var o=$('p').value.split('|'),br=o[0]==='1';if(ev&&ev.target.id==='p')$('s').value=o[1];$('cv').closest('label').style.display=br?'':'none';var w=v('w'),p=v('s'),wa=br?w*+$('cv').value:0;s('o1',n((br?wa:w)*p/100,1));s('o2',br?n(wa):'–');s('o3',o[2])},
+scale:function(){var a=Math.max(0,v('n0')),b=Math.max(0,v('n1')),k=a>0?b/a:NaN,tot=0,rows='';
+String($('ing').value).split('\n').forEach(function(line){var t=line.trim();if(!t)return;var m=t.match(/^(.*?)[\s:–-]*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|cl|pcs|pc|szt|uds?|stk|Stk\.?)?\.?$/i);var esc=function(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+if(!m){rows+='<tr><td>'+esc(t)+'</td><td>–</td><td>–</td></tr>';return}var q=parseFloat(m[2].replace(',','.')),u=(m[3]||'').toLowerCase(),g=u==='kg'||u==='l'?q*1000:u==='cl'?q*10:(u===''||u==='g'||u==='ml')?q:0;tot+=g;var x=q*k,d=x>=100?0:x>=10?1:2,us=m[3]?' '+esc(m[3]):'',fx=isFinite(x)?x.toLocaleString(loc,{maximumFractionDigits:u&&!g?1:d}):'–';
+rows+='<tr><td>'+esc(m[1]||'')+'</td><td class="num">'+q.toLocaleString(loc,{maximumFractionDigits:3})+us+'</td><td class="num">'+fx+us+'</td></tr>'});
+$('sc').innerHTML=rows;s('o1',n(k,k<10?2:1));s('o2',n(tot*k));s('o3',b>0&&tot?n(tot*k/b):'–')},
 done:function(){}};
 f.addEventListener('input',function(ev){C[k](ev)});f.addEventListener('change',function(ev){C[k](ev)});C[k]({target:{id:'p'}})})();"""
 
@@ -320,7 +347,7 @@ EXTRA_CSS = """
 .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;max-width:720px}
 .calc h3{margin:8px 0 0}.g2{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}.g2>div{display:grid;gap:12px;align-content:start}
 label.f{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:600}label.f .in{display:flex;align-items:center;gap:8px}label.f i{font-style:normal;color:var(--muted)}
-label.f input,label.f select{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+label.f textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}label.f input,label.f select{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
 .outs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.outs div{background:var(--accs);border-radius:12px;padding:10px 12px}.outs span{display:block;font-size:13px;color:var(--muted)}.outs b{font-size:22px;font-variant-numeric:tabular-nums}.outs i{font-style:normal;margin-left:4px;color:var(--muted)}
 .tw{overflow-x:auto}table.rt{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}table.rt th,table.rt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rt th{font-size:13px;color:var(--muted);background:var(--bg)}
 td.num{text-align:right;font-weight:600}
@@ -553,7 +580,10 @@ def build(ctx):
             body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
                    f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
                    f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
-            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None, lang, calc_url[k], ctx.get("og_tools"))
+            ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["h1"].split(":")[0], "description": T["desc"], "url": "https://toquebook.app" + calc_url[k][lang],
+                  "inLanguage": lang, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Toquebook", "url": "https://toquebook.app"}}
+            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None if k == "done" else ld, lang, calc_url[k], ctx.get("og_tools"))
             urls.append(calc_url[k][lang])
         h, ld = TOOL_HEAD[lang]
         for gname, keys in TOOL_GROUPS[lang]:
