@@ -46,7 +46,7 @@
   .empty { text-align: center; padding: 20px 18px; display: grid; gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
   .empty :global(.scn) { width: 260px; height: 177px; max-width: 100%; margin: -12px 0 -6px; }
   .fz { width: 120px; height: 120px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--sunk); }
-  .art { width: 120px; height: 120px; margin-bottom: 4px; animation: pop .5s var(--spring) both; }
+  .art { width: 120px; height: 120px; margin-bottom: 4px; animation: pop .5s var(--ease-out) both; }
   @keyframes pop { from { transform: scale(.9); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
   .bg { fill: var(--sunk); }

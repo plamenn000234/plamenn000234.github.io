@@ -39,7 +39,7 @@
   .sea.spooky { background: radial-gradient(120% 90% at 88% 0%, #8A3B0B 0%, #1F1420 48%, #0E0F11 100%); }
   .sea.hanukkah { background: radial-gradient(120% 90% at 88% 0%, #1D4E9E 0%, #1A2238 48%, #111315 100%); }
   .sea.harvest { background: radial-gradient(120% 90% at 88% 0%, #6B3A12 0%, #24180F 48%, #111315 100%); }
-  .sea::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #C2410C, #E0A84A); }
+  .sea { box-shadow: var(--sh-3), inset 0 0 0 1px rgba(224, 168, 74, .28); }
   .eyebrow { color: #E0A84A; }
   h2 { font-size: 23px; line-height: 1.2; color: #fff; margin-top: 6px; max-width: 24ch; }
   .bl { color: #B9C0C8; font-size: 14px; margin-top: 8px; max-width: 52ch; }

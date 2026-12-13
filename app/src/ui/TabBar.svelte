@@ -22,7 +22,7 @@
     background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
     box-shadow: inset 0 1.5px 0 var(--ink); }
   a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; transition: color .2s; -webkit-user-select: none; user-select: none; }
-  .pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background .25s var(--ease), transform .25s var(--spring); }
+  .pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background .25s var(--ease), transform .25s var(--ease-out); }
   a:active .pill { transform: scale(.9); }
   a[aria-current="page"] { color: var(--ink); font-weight: 700; }
   a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 3px; background: var(--accent); }

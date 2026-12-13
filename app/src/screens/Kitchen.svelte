@@ -189,7 +189,6 @@
   .lt b { font: 600 15px var(--f-display); } .lt small { font-size: 12.5px; color: var(--muted); }
   .x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--sunk); display: grid; place-items: center; color: var(--muted); }
   .ticket { padding: 22px 20px 18px; position: relative; }
-  .ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: var(--r) var(--r) 0 0; background: var(--accent); }
   .th { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
   .ta { display: flex; gap: 6px; }
   .ticket h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 16px 0 4px; font-family: var(--f-body); }
