@@ -28,7 +28,7 @@
     </i>
   {/if}
   {#each TABS as [id, label, href]}
-    <a {href} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><TabIcon tab={id} active={router.route.tab === id} size={place === "top" ? 22 : 24} /></i><span>{tx(label)}</span>{#if id === "kitchen" && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
+    <a {href} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><TabIcon tab={id} active={router.route.tab === id} size={place === "top" ? 24 : 28} /></i><span>{tx(label)}</span>{#if id === "kitchen" && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
   {/each}
 </nav>
 <style>

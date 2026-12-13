@@ -1,0 +1,28 @@
+/* Bottom-tab pictures (tabArt.ts): colours for a closed tab (unlit, in the shade of the pass) and the open one (under the heat lamp). */
+.ta { overflow: visible; display: block;
+  --ln: #6F6A60; --lt: #F3F1EC; --md: #D9D5CC; --dk: #9B968C; --ac: #CBC5BA; --num: #625E55; --hl: #FFD3A8; --sh: rgba(28, 27, 24, .1); --steam: #B5ADA2; }
+.ta.on { --ln: #1C1B18; --lt: #FFF7EC; --md: #CFC0AE; --dk: #1F1D1A; --ac: var(--accent); --num: #1C1B18; --sh: rgba(110, 52, 14, .24); }
+:root[data-theme="dark"] .ta, :root[data-theme="night"] .ta { --ln: #918C82; --lt: #2A2824; --md: #3A3732; --dk: #8A857B; --ac: #4B4740; --num: #A39E94; --sh: rgba(0, 0, 0, .4); --steam: #CFC5B8; }
+:root[data-theme="dark"] .ta.on, :root[data-theme="night"] .ta.on { --ln: #16130F; --lt: #FBEBD6; --md: #CDA987; --dk: #3E362E; --ac: var(--accent); --num: #1C1B18; --sh: rgba(0, 0, 0, .5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ta { --ln: #918C82; --lt: #2A2824; --md: #3A3732; --dk: #8A857B; --ac: #4B4740; --num: #A39E94; --sh: rgba(0, 0, 0, .4); --steam: #CFC5B8; }
+  :root:not([data-theme="light"]) .ta.on { --ln: #16130F; --lt: #FBEBD6; --md: #CDA987; --dk: #3E362E; --ac: var(--accent); --num: #1C1B18; --sh: rgba(0, 0, 0, .5); }
+}
+.ta .lt { fill: var(--lt); } .ta .md { fill: var(--md); } .ta .dk { fill: var(--dk); } .ta .ac { fill: var(--ac); } .ta .sh { fill: var(--sh); }
+.ta .ln { fill: none; stroke: var(--ln); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.ta .ln.thin { stroke-width: .9; }
+.ta .dt { fill: none; stroke: var(--ln); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.ta .dt.inv { stroke: var(--lt); }
+.ta .num { font: 700 8.4px var(--f-num, ui-monospace, monospace); letter-spacing: -.4px; text-anchor: middle; fill: var(--num); }
+.ta .nd { fill: none; stroke: var(--ac); stroke-width: 1.35; stroke-linecap: round; }
+.ta .steam path { fill: none; stroke: var(--steam); stroke-width: 1.15; stroke-linecap: round; }
+/* what the heat lamp does to the open tab */
+.ta .hl, .ta .curl, .ta .steam, .ta .flour { opacity: 0; transition: opacity .25s ease, transform .3s cubic-bezier(.23, 1, .32, 1); }
+.ta.on .hl { opacity: .95; } .ta.on .curl, .ta.on .flour { opacity: 1; } .ta.on .steam { opacity: .9; }
+.ta .hl { fill: none; stroke: var(--hl); stroke-width: .9; stroke-linecap: round; }
+.ta .steam { transform: translateY(2px); } .ta.on .steam { transform: none; }
+.ta .flour { transform-origin: 14px 7.9px; transform: scale(.55); } .ta.on .flour { transform: none; }
+.ta .lid { transform-origin: 23px 12px; transition: transform .3s cubic-bezier(.23, 1, .32, 1); } .ta.on .lid { transform: translate(-.2px, -1.4px) rotate(-6deg); }
+.ta .needle { transform-origin: 14px 19px; transition: transform .55s cubic-bezier(.34, 1.56, .64, 1); } .ta.on .needle { transform: rotate(62deg); }
+.ta .ribbon { transform-origin: 16.7px 22.6px; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); } .ta.on .ribbon { transform: rotate(-9deg); }
+@media (prefers-reduced-motion: reduce) { .ta .lid, .ta .needle, .ta .ribbon, .ta .steam, .ta .flour { transition: opacity .2s ease; } }
