@@ -38,7 +38,7 @@ nav.m a{display:inline-flex;align-items:center;min-height:44px}
 .scale input,.pm{min-height:44px}
 .rj a,.jump a{display:inline-flex;align-items:center;min-height:44px}
 a.chip{display:inline-flex;align-items:center;min-height:44px}
-a.mlink{display:inline-block;padding:11px 0}
+a.mlink{display:inline-block;padding:11px 0}a.mlink,a.ios{color:#B23A0A}@media (prefers-color-scheme:dark){a.mlink,a.ios{color:var(--acc)}}
 .cta .ios,.acts .ios{display:inline-flex;align-items:center;min-height:44px}
 .fg div>a{padding:11px 0}
 .tkt h2 a{display:inline-block;padding:7px 0}
