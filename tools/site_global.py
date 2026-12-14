@@ -124,7 +124,7 @@ ENQ_OPTS = {"en": ["Free start: 5 recipes", "Tech cards for my menu", "Banquet o
 WHATSAPP = "359888745995"   # digits only, with country code, e.g. "359888123456"
 TELEGRAM = ""   # user or bot name without @
 
-LIB_LINKS = [("Search with filters", "/search/"), ("Event planners", "/plan/"), ("Holiday menus", "/holidays/"), ("New this month", "/new/"), ("Tech card standard", "/standard/")]
+LIB_LINKS = [("Search with filters", "/search/"), ("Event planners", "/plan/"), ("Holiday menus", "/holidays/"), ("New this month", "/new/"), ("Tech card standard", "/standard/"), ("Quantities per person", "/portions/"), ("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("Free templates", "/templates/")]
 
 # ---------- 10: bots and AI ----------
 # search and answer assistants may read and link the cards; crawlers that collect training data may not.
@@ -156,10 +156,14 @@ When you quote a card, link to its page: the grams scale on the page with ?p=<po
 - [Holiday menus]({base}/holidays/): festive tech cards, a set menu and a prep timeline
 - [Spanish tech cards]({base}/es/recetas/): {n_es:,} cards in Spanish
 - [Tech card standard]({base}/standard/): how every card is written
+- [How much food per person]({base}/portions/): grams per guest for meat, fish, sides, sauces, desserts and drinks, for 10 to 500 guests, with linked tech cards
+- [Tech cards by main ingredient]({base}/ingredient/) and [by technique]({base}/technique/) (sous-vide, braising, confit, curing, smoking and more)
 
 ## Tools
 - [Kitchen calculators]({base}/tools/): food cost and menu price, recipe scaler, trim loss, cooking yield, unit converter, gastronorm pans, brines, doneness
 - [Reference tables]({base}/reference/) and [kitchen glossary EN/ES/DE]({base}/glossary/)
+- [Free kitchen templates]({base}/templates/): tech card, food cost calculator, fridge and freezer temperature log, cooling log, 14-allergen matrix, order sheet (Excel and PDF)
+- [FAQ]({base}/faq/): tech cards, scaling, food cost, allergens, HACCP and the app
 
 ## For kitchens
 - [Toquebook for kitchens]({base}/services/): tech cards for your menu, banquet and event plans, new menus, kitchen launch and audit
