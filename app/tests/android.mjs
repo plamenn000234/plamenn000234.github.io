@@ -17,6 +17,8 @@ const [RID, RNAME] = idx.r[0];
 
 let fails = 0;
 async function test(name, fn) {
+  // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
+  if (page?.isClosed()) { try { await sleep(3000); page = await connect(); } catch {} }
   try { await Promise.race([fn(), sleep(150000).then(() => { throw new Error("took over 150 s"); })]); console.log("ok   " + name); }
   catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
 }
@@ -91,7 +93,11 @@ await test("saved data survives an app update", async () => {
   await sleep(8000); // the WebView writes localStorage to disk a few seconds later (a cook's data is long on disk by an update)
   adb("install -r " + APK);
   page = await connect(start());
-  const v = await page.evaluate(() => localStorage.getItem("bb-android-test"));
+  // right after an update the first WebView can be torn down and replaced within seconds (seen on the CI emulator):
+  // then read from the one that replaced it; the data must still be there
+  let v;
+  try { v = await page.evaluate(() => localStorage.getItem("bb-android-test")); }
+  catch (e) { if (!/closed/.test(String(e))) throw e; await sleep(3000); page = await connect(); v = await page.evaluate(() => localStorage.getItem("bb-android-test")); }
   check(v === "kept", "after the update: " + v);
 });
 

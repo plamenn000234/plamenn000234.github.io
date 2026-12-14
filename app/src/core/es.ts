@@ -1242,6 +1242,7 @@ export const ES: Record<string, string> = {
 "Nothing on the pass for “": "Nada en el pase para “",
 "”. Try another word.": "”. Prueba otra palabra.",
 "tech cards": "fichas técnicas",
+"Until": "Hasta",
 "Open the pack": "Abrir el pack",
 "Main": "Principal",
 "Last:": "Última:",
