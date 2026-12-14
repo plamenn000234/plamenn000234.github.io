@@ -94,7 +94,7 @@
 
       </div>
       <section class="sec ticket paper" id="k-shop">
-        <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{o.name || "Order"}</h2><p class="note">{o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} products</p></div>
+        <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{o.name || "Order"}</h2><p class="note">{o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} {tx(c.count === 1 ? "product" : "products")}</p></div>
           <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Order list", orderText(c))}>{tx("Share")}</Button></div></div>
         {#if c.count}<div class="segw"><Seg options={["By section", "By supplier"]} value={by} onchange={(i) => (by = i)} /></div>{/if}
         {#if by === 0}
@@ -147,10 +147,10 @@
     {/if}
   {:else}
     <section class="sec"><div class="sec-h"><h2>{tx("Saved orders")}</h2><small class="muted">{saved.length}</small></div>
-      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show("Opened: " + s.name); }}><b>{s.name}</b><small>{s.date || "no date"} · {s.pax} {tx("guests ·")} {s.lines.length} dishes</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label="Delete {s.name}" onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show("Opened: " + s.name); }}><b>{s.name}</b><small>{s.date || "no date"} · {s.pax} {tx("guests ·")} {s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")}</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label="Delete {s.name}" onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
       {:else}<p class="note">{tx("Save an order to keep it here.")}</p>{/if}</section>
     <section class="sec"><div class="sec-h"><h2>{tx("Menus")}</h2><small class="muted">{menus.length}</small></div>
-      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show("New order from menu: " + s.name); }}><b>{s.name}</b><small>{s.lines.length} {tx("dishes ·")} {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label="Delete menu {s.name}" onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show("New order from menu: " + s.name); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label="Delete menu {s.name}" onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
       {:else}<Empty art="menu" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
   {/if}
 </div>

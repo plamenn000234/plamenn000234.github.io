@@ -1198,6 +1198,37 @@ await test("error reports: a crash is sent once with version and screen, not whe
   assert(!r.errors.some((x) => x.msg.includes("test off " + RUN)), "sent while turned off");
 });
 
+await test("360 px phone: choices are never cut at the edge, big results stay on screen, ABV caps at 100 %", async () => {
+  const p = await page({ vp: { width: 360, height: 740 } });
+  for (const t of ["oven", "bar", "sousvide", "cost"]) {
+    await p.goto(BASE + "#tool-" + t); await ready(p); await p.waitForTimeout(400);
+    const cut = await p.evaluate(() => [...document.querySelectorAll("main .seg")].filter((e) => e.scrollWidth > e.clientWidth + 1 && !e.classList.contains("fade")).map((e) => e.textContent));
+    assert(cut.length === 0, t + ": cut choices " + cut.join(" | "));
+  }
+  await p.goto(BASE + "#tool-bar"); await ready(p);
+  const f = p.locator("main input[type=number]"); await f.nth(0).fill("99999"); await f.nth(1).fill("400");
+  const abv = await p.locator(".outs b").first().innerText();
+  assert(parseFloat(abv.replace(/,/g, "")) <= 100, "ABV over 100: " + abv);
+  await p.goto(BASE + "#tool-bakers"); await ready(p);
+  await p.locator("main input[type=number]").first().fill("25000"); await noHScroll(p);
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("phone keyboard open: bottom tabs step aside, search results keep the space; one dish is 'dish'", async () => {
+  const p = await page();
+  await p.goto(BASE + "#recipes"); await ready(p);
+  await p.locator('input[aria-label="Search recipes"]').focus(); await p.keyboard.type("Pickled gar");
+  await p.setViewportSize({ width: 390, height: 430 }); await p.waitForTimeout(600);
+  assert(await p.evaluate(() => document.documentElement.classList.contains("kb")), "tabs not hidden with the keyboard open");
+  assert(!(await p.locator("nav.tabs.bottom").isVisible()), "bottom tabs still visible");
+  await p.locator('input[aria-label="Search recipes"]').blur(); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(600);
+  assert(await p.locator("nav.tabs.bottom").isVisible(), "tabs did not come back");
+  await p.locator("main .list a").first().click(); await p.getByRole("button", { name: "Add to order" }).first().click();
+  await p.goto(BASE + "#today"); await ready(p);
+  const k = await p.locator(".kpi").first().innerText();
+  assert(/\bdish ·/.test(k) && !/dishes/.test(k), "one dish reads: " + k);
+});
+
 await test("site link: #r-id?p=80 opens the card scaled to 80 portions", async () => {
   const p = await page(); await p.goto(BASE + "#r-43fc74fc?p=80"); await p.waitForSelector(".ing li");
   assert(await p.locator(".scaler input").inputValue() === "80", "portions " + await p.locator(".scaler input").inputValue());
