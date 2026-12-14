@@ -51,7 +51,7 @@
     const r = await (await import("../core/data")).refreshData(true);
     toast.show(r.error ? tx("No connection to the server. Try again later.") : r.changed ? tx("New tech cards are ready: they open the next time you start the app.") : tx("All tech cards are up to date."));
   }
-  const VERSION = __APP_VERSION__ + " (" + __BUILD__ + (AND ? ", Android " + AND : "") + ")";
+  const VERSION = __APP_VERSION__ + " (" + __BUILD__ + (AND ? ", Android " + AND : document.documentElement.classList.contains("ios-app") ? ", iPhone app" : "") + ")";
   let ti = $state(Math.max(0, THEMES.findIndex((t) => t[0] === theme.v)));
   function setTheme(i: number) { theme.set(THEMES[i][0]); applyTheme(); }
   let li = $state(lang.v === "es" ? 1 : 0);

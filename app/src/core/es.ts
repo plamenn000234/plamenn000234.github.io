@@ -402,6 +402,7 @@ export const ES: Record<string, string> = {
 "Tasks from": "Tareas de",
 "This device's prep plan": "El plan de producción de este dispositivo",
 "Live board ·": "Tablero en vivo ·",
+"The screen stays on while this page is open. On an iPad or iPhone, turn on Guided Access (Settings → Accessibility → Guided Access) to keep the tablet on this screen.": "La pantalla se mantiene encendida mientras esta página está abierta. En un iPad o iPhone, activa Acceso Guiado (Ajustes → Accesibilidad → Acceso Guiado) para que la tableta se quede en esta pantalla.",
 "The screen stays on while this page is open. In Android, pin the app (Settings → Security → App pinning) to keep the tablet on this screen.": "La pantalla se mantiene encendida mientras esta página está abierta. En Android, fija la app (Ajustes → Seguridad → Fijar app) para que la tableta se quede en esta pantalla.",
 "of": "de",
 "left": "pendientes",

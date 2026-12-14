@@ -1,0 +1,44 @@
+name: iPhone app (Capacitor iOS)
+# The iPhone app: Toquebook built in (Capacitor, ios/) plus native iPhone parts (timers on the Lock Screen and in the
+# Dynamic Island, Spotlight, Siri, quick actions, share sheet). Builds it for the simulator, no Apple account or
+# signing needed, then starts it on an iPhone and an iPad simulator and checks it (app/tests/ios.sh).
+# Signed builds for TestFlight and the App Store come later, once the Apple Developer account exists.
+on:
+  pull_request:
+    paths: ["ios/**", "app/src/**", "v3/**", "tools/build_cap.sh", "tools/ios_project.rb", "tools/data_manifest.py", "app/tests/ios.sh", "app/capacitor.config.json", "app/package.json", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci
+        working-directory: app
+      - name: App files for the phone (v3/ as committed, tech cards, Learn)
+        run: bash tools/build_cap.sh
+      - name: Copy them into the iPhone project
+        run: npx cap sync ios
+        working-directory: app
+      - name: Xcode
+        run: xcodebuild -version && xcrun simctl list runtimes
+      - name: Build for the simulator
+        working-directory: ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee xcodebuild.log | grep -E "error:|warning: .*(Toquebook|Timer|Intents|Spotlight|DeepLinks)|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Debug-iphonesimulator/App.app || (tail -80 xcodebuild.log; exit 1)
+          ls build/Build/Products/Debug-iphonesimulator/App.app/PlugIns
+      - name: Start it on iPhone and iPad simulators and check it
+        run: pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow; bash app/tests/ios.sh ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios-simulator-screenshots, path: "ios-shots/", if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: xcodebuild-log, path: "ios/App/xcodebuild.log", if-no-files-found: ignore }

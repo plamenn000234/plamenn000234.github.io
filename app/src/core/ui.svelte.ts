@@ -6,6 +6,8 @@ declare global { interface Window { ChefsheetApp?: any; webkitAudioContext?: any
 export const native = () => !!window.ChefsheetApp;
 /** The Android app 3.1+ (Capacitor): the whole app and every tech card are built in, so no offline worker is needed. */
 export const builtIn = () => !!(window as any).Capacitor?.isNativePlatform?.();
+/** The iPhone app (Capacitor iOS, see core/ios.ts). */
+export const iosApp = () => (window as any).Capacitor?.getPlatform?.() === "ios";
 
 /* ---------- theme ---------- */
 export const THEMES = [["auto", "Like the phone"], ["light", "Light"], ["dark", "Dark"]] as const;
@@ -16,8 +18,8 @@ export function applyTheme() {
 }
 export function nextTheme() { const i = THEMES.findIndex((x) => x[0] === theme.v); theme.set(THEMES[(i + 1) % THEMES.length][0]); applyTheme(); return THEMES[(i + 1) % THEMES.length][1]; }
 
-/** A short buzz to confirm a tap (Android only; the phone setting for touch vibration still applies). */
-export function haptic(ms = 12) { try { navigator.vibrate?.(ms); } catch {} }
+/** A short buzz to confirm a tap (Android: vibration, the phone setting for touch vibration still applies; iPhone app: the Taptic Engine). */
+export function haptic(ms = 12) { try { if (window.ChefsheetApp?.haptic) window.ChefsheetApp.haptic("tap"); else navigator.vibrate?.(ms); } catch {} }
 
 /* ---------- toast ---------- */
 class Toasts { msg = $state(""); n = $state(0); cue = $state<Cue | undefined>(undefined); private t: any = 0;
@@ -58,7 +60,7 @@ class Timers {
 }
 export const timers = new Timers();
 function alarm(t: Timer) {
-  try { navigator.vibrate?.([300, 120, 300, 120, 600]); } catch {}
+  try { if (window.ChefsheetApp?.haptic) window.ChefsheetApp.haptic("alarm"); else navigator.vibrate?.([300, 120, 300, 120, 600]); } catch {}
   try {
     if (!actx) return; const now = actx.currentTime;
     for (let i = 0; i < 3; i++) { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, now + i * 0.45); g.gain.exponentialRampToValueAtTime(0.4, now + i * 0.45 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.45 + 0.35); o.connect(g).connect(actx.destination); o.start(now + i * 0.45); o.stop(now + i * 0.45 + 0.4); }

@@ -62,7 +62,7 @@
   {#if set}<section class="card pad cfg">
     <label class="tf"><span>{tx("Station name")}</span><input bind:value={cfg.name} oninput={save} maxlength="40" placeholder={tx("e.g. Sauce, Grill, Pastry")} /></label>
     <label class="tf"><span>{tx("Tasks from")}</span><select bind:value={cfg.k} onchange={save}><option value="">{tx("This device's prep plan")}</option>{#each kitchens as k (k.id)}<option value={k.id}>{tx("Live board ·")} {k.name}</option>{/each}</select></label>
-    <p class="note">{tx("The screen stays on while this page is open. In Android, pin the app (Settings → Security → App pinning) to keep the tablet on this screen.")}</p>
+    <p class="note">{document.documentElement.classList.contains("ios-app") ? tx("The screen stays on while this page is open. On an iPad or iPhone, turn on Guided Access (Settings → Accessibility → Guided Access) to keep the tablet on this screen.") : tx("The screen stays on while this page is open. In Android, pin the app (Settings → Security → App pinning) to keep the tablet on this screen.")}</p>
   </section>{/if}
   <div class="cols">
     <section class="col">
