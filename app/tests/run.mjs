@@ -1229,6 +1229,28 @@ await test("phone keyboard open: bottom tabs step aside, search results keep the
   assert(/\bdish ·/.test(k) && !/dishes/.test(k), "one dish reads: " + k);
 });
 
+await test("a running timer survives a reload; Spanish tools, toasts and counts are Spanish", async () => {
+  const p = await page(); await p.goto(BASE + "#r-43fc74fc"); await p.waitForSelector(".steps li");
+  const tm = p.locator(".steps .tm").first();
+  if (await tm.count()) {
+    await tm.click(); await p.waitForSelector(".tbar .t");
+    await p.reload(); await ready(p); await p.waitForSelector(".tbar .t", { timeout: 5000 });
+    await p.locator('.tbar button[aria-label="Cancel timer"]').first().click();
+    assert(await p.evaluate(() => !localStorage.getItem("cs-timers")), "cancelled timer still saved");
+  }
+  const q = await page({ init: () => localStorage.setItem("cs-lang", "es") });
+  const english = async (h, words) => { await q.goto(BASE + h); await ready(q); await q.waitForTimeout(500);
+    const t = await q.locator("main").innerText(); return words.filter((w) => t.includes(w)); };
+  let left = await english("#tool-trim", ["Leek, white", "Buy (gross)", "You get (net)", "I have (gross)"]); assert(!left.length, "trim: " + left);
+  left = await english("#tool-shelf", ["Cooked meat and poultry", "Use by", "same day"]); assert(!left.length, "shelf: " + left);
+  left = await english("#tool-doneness", ["Pull at", "After rest", "Beef & lamb"]); assert(!left.length, "doneness: " + left);
+  left = await english("#tool-ratios", ["From one part", "Vinaigrette ·", "Weight of it"]); assert(!left.length, "ratios: " + left);
+  left = await english("#settings", ["Optional sign-in", "Back up everything"]); assert(!left.length, "settings: " + left);
+  await q.goto(BASE + "#recipes"); await ready(q);
+  assert(!/\d recipes\b/.test(await q.locator("main").innerText()), "recipe counts in English");
+  assert(q.errors.length === 0 && p.errors.length === 0, [...p.errors, ...q.errors].join("; "));
+});
+
 await test("site link: #r-id?p=80 opens the card scaled to 80 portions", async () => {
   const p = await page(); await p.goto(BASE + "#r-43fc74fc?p=80"); await p.waitForSelector(".ing li");
   assert(await p.locator(".scaler input").inputValue() === "80", "portions " + await p.locator(".scaler input").inputValue());

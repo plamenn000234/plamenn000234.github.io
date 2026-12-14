@@ -28,11 +28,11 @@
   const best = $derived(s ? seasonQuiz(s.id) : null);
   function check(x: Season) {
     const q = x.lesson!.quiz; const ok = q.filter((it, i) => ans[i] === it[2]).length; const pct = Math.round((ok / q.length) * 100);
-    res = pct; shown = true; saveSeasonQuiz(x.id, pct); toast.show(pct >= 80 ? "Passed: " + pct + " %. Yes, chef" : pct + " %. 80 % to pass");
+    res = pct; shown = true; saveSeasonQuiz(x.id, pct); toast.show(pct >= 80 ? tx("Passed:") + " " + pct + " %. " + tx("Yes, chef") : pct + " %. " + tx("80 % to pass"));
   }
 </script>
 <div class="page">
-  <div class="head"><a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a><h1>{s ? s.name : "Holiday pack"}</h1></div>
+  <div class="head"><a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a><h1>{s ? s.name : tx("Holiday pack")}</h1></div>
   {#if !s}<Empty art="search" title={tx("This pack is not here")}>{tx("It may have ended. Holiday packs come back every season.")}</Empty>
   {:else}
     <SeasonCard {s} link={false} />
@@ -55,7 +55,7 @@
         <ol class="qz">{#each s.lesson.quiz as [q, opts, right], i}<li><b>{q}</b>
           <div class="opts">{#each opts as o, j}<button aria-pressed={ans[i] === j} class:ok={shown && j === right} class:bad={shown && ans[i] === j && j !== right} onclick={() => { ans[i] = j; shown = false; }}>{o}</button>{/each}</div></li>{/each}</ol>
         <div class="ma"><Button kind="pri" icon="check" disabled={Object.keys(ans).length < s.lesson.quiz.length} onclick={() => check(s)}>{tx("Check answers")}</Button>
-          {#if res != null}<span class="res" class:pass={res >= 80}>{res} %{res >= 80 ? " · season badge earned" : " · 80 % to pass"}</span>{/if}</div>
+          {#if res != null}<span class="res" class:pass={res >= 80}>{res} %{" · " + tx(res >= 80 ? "season badge earned" : "80 % to pass")}</span>{/if}</div>
       </div></section>{/if}
     {#if s.links?.length}<section class="sec"><div class="sec-h"><h2>{tx("More for the season")}</h2></div>
       <div class="list group">{#each s.links as [t, x, h]}<a class="lk" href={h}><span><b>{t}</b><small>{x}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}

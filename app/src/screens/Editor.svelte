@@ -64,11 +64,11 @@
   function toggleAlg(n: number) { x.algs = x.algs.includes(n) ? x.algs.filter((a) => a !== n) : [...x.algs, n]; }
 </script>
 <div class="page">
-  <a class="back" href={back}><Icon name="back" size={16} />{u ? u.name : src ? src.t : "My recipes"}</a>
+  <a class="back" href={back}><Icon name="back" size={16} />{u ? u.name : src ? src.t : tx("My recipes")}</a>
   {#if missing}
     <Empty title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
   {:else}
-    <div class="sub-h"><div><p class="eyebrow">{tx("My recipes")}</p><h1>{u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe"}</h1></div></div>
+    <div class="sub-h"><div><p class="eyebrow">{tx("My recipes")}</p><h1>{tx(u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe")}</h1></div></div>
     {#if !u && !fromName}<p class="note imp">{tx("Have your tech cards in Excel?")} <a href="#import">{tx("Import them all at once")}</a></p>{/if}
     {#if fromName}<p class="note from">{tx("A copy of")} <a href="#r-{fromId}">{fromName}</a>{tx(". Change grams, steps and serving as you work. The library recipe stays as it is.")}</p>{/if}
     <p class="note">{tx("Saved on this device only. Your recipe works with scaling, orders, prep lists, labels, allergens and food cost.")}</p>
@@ -101,7 +101,7 @@
     </section>
 
     <section class="card pad ed">
-      <label class="tf"><span>{tx("Method, one step per line")}</span><textarea rows="6" bind:value={x.steps} placeholder={"Melt the butter.\nAdd the onions and cook for 10 min."}></textarea></label>
+      <label class="tf"><span>{tx("Method, one step per line")}</span><textarea rows="6" bind:value={x.steps} placeholder={tx("Melt the butter.") + "\n" + tx("Add the onions and cook for 10 min.")}></textarea></label>
       <label class="tf"><span>{tx("Storage")}</span><input bind:value={x.st} placeholder={tx("e.g. 0–4 °C 3 days")} /></label>
       <div class="tf"><span>{tx("Diet")}</span><Seg options={["None", "Vegetarian", "Vegan"]} value={x.diet} onchange={(i) => (x.diet = i)} /></div>
       <div class="tf"><span>{tx("Allergens it contains")}</span>
@@ -111,7 +111,7 @@
     <div class="acts end">
       <Button kind="pri" icon="check" onclick={save}>{tx("Save recipe")}</Button>
       <Button href={back}>{tx("Cancel")}</Button>
-      {#if u}<button class="delb" class:arm={armDel} onclick={del}><Icon name="trash" size={17} />{armDel ? "Tap again to delete" : "Delete"}</button>{/if}
+      {#if u}<button class="delb" class:arm={armDel} onclick={del}><Icon name="trash" size={17} />{tx(armDel ? "Tap again to delete" : "Delete")}</button>{/if}
     </div>
   {/if}
 </div>

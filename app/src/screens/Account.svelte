@@ -8,7 +8,7 @@
   import { fmtD } from "../core/files";
   import { router } from "../core/router.svelte";
   let gEl = $state<HTMLElement>(), gState = $state<"wait" | "ok" | "no">("wait");
-  $effect(() => { if (!cloud.signed && gEl) googleButton(gEl, (u) => toast.show("Signed in as " + u.name)).then((ok) => (gState = ok ? "ok" : "no")); });
+  $effect(() => { if (!cloud.signed && gEl) googleButton(gEl, (u) => toast.show(tx("Signed in as") + " " + u.name)).then((ok) => (gState = ok ? "ok" : "no")); });
   $effect(() => { if (cloud.signed) refresh().catch(() => {}); });
   let kName = $state(""), kCode = $state(""), arm = $state("");
   const isNative = document.documentElement.classList.contains("native");
@@ -46,7 +46,7 @@
         <li><Icon name="learn-cert" size={16} /><span><b>{tx("Certificates with a QR")}</b> {tx("that an employer can check.")}</span></li>
       </ul>
       <div class="g" bind:this={gEl}></div>
-      {#if gState === "no"}<p class="note">{isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online."}</p>{/if}
+      {#if gState === "no"}<p class="note">{tx(isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online.")}</p>{/if}
       <p class="note">{tx("Without an account everything works as now and stays on this device. We only keep your name and email from Google.")} <a href="../privacy.html">{tx("Privacy policy")}</a></p>
     </section>
   {:else}
@@ -54,9 +54,9 @@
     <section class="card pad st who"><span class="av">{u.name.slice(0, 1).toUpperCase()}</span><span><b>{u.name}</b><small>{u.email || tx("Student account: joined a class with a code")}</small></span></section>
     <section class="card pad st">
       <h2>{tx("Cloud copy")}</h2>
-      <p class="note">{cloud.a.syncAt ? "Last synced " + fmtD(cloud.a.syncAt, true) : "Not saved yet."} {tx("The cloud copy holds the same as “Back up everything”.")}</p>
+      <p class="note">{cloud.a.syncAt ? tx("Last synced") + " " + fmtD(cloud.a.syncAt, true) : tx("Not saved yet.")} {tx("The cloud copy holds the same as “Back up everything”.")}</p>
       <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => { cloud.save(); if (cloud.a.auto) syncNow(); }} /><span><b>{tx("Sync between my devices")}</b><small>{tx("Sign in on your phone and tablet: favourites, own recipes, orders, notes and Learn progress follow you. The newest change wins.")}</small></span></label>
-      <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>{tx("Save now")}</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud"}</Button></div>
+      <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>{tx("Save now")}</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{tx(arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud")}</Button></div>
     </section>
     <a class="card pad row" href="#chefpage"><Icon name="share" size={18} /><span><b>{tx("Your chef page")}</b><small>{tx("A public link with your tech cards and certificates, for a CV or Instagram")}</small></span><Icon name="fwd" size={16} /></a>
     {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>{tx("Admin")}</b><small>{tx("Recipe reports, app errors, usage")}</small></span><Icon name="fwd" size={16} /></a>{/if}
@@ -72,7 +72,7 @@
     </section>{/if}
     <section class="card pad st">
       <div class="acts"><Button icon="back" onclick={() => signOut().then(() => toast.show("Signed out. Your data stays on this device"))}>{tx("Sign out")}</Button>
-        <Button icon="trash" onclick={() => confirm("del", () => deleteAccount().then(() => toast.show("Account and cloud data deleted")).catch((e) => toast.show(errText(e))))}>{arm === "del" ? "Tap again: delete forever" : "Delete account"}</Button></div>
+        <Button icon="trash" onclick={() => confirm("del", () => deleteAccount().then(() => toast.show("Account and cloud data deleted")).catch((e) => toast.show(errText(e))))}>{tx(arm === "del" ? "Tap again: delete forever" : "Delete account")}</Button></div>
       <p class="note">{tx("Deleting removes your account, the cloud copy, kitchens you made, your certificates and shared recipes from the server. What is on this device stays.")}</p>
     </section>
   {/if}

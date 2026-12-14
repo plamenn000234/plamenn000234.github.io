@@ -29,13 +29,13 @@
 <div class="page">
   {#if !t}<Empty title={tx("This tool is not on the line")}><a href="#tools">{tx("All tools")}</a></Empty>
   {:else}
-    <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : "Tools"}</a>
+    <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : tx("Tools")}</a>
     <header class="hd">
       <span class="ic"><ToolIcon {id} icon={t.icon} /></span>
       <div><p class="eyebrow">{tx(t.group)}</p><h1>{tx(t.name)}</h1><p class="note">{tx(t.desc)}</p></div>
     </header>
     <div class="acts">
-      <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? "Heard. Pinned to Today" : "Unpinned", on ? "heard" : undefined); }}>{pinned ? "Pinned" : "Pin to Today"}</Button>
+      <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? "Heard. Pinned to Today" : "Unpinned", on ? "heard" : undefined); }}>{tx(pinned ? "Pinned" : "Pin to Today")}</Button>
       {#if fr}<span class="for"><Icon name="cook" size={16} />{tx("For")} {s.fromLabel || fr.t}</span>{/if}
     </div>
     {#if PAIR.includes(id)}<div class="pair"><Seg options={[tx("Raw → cooked"), tx("Gross & net")]} value={PAIR.indexOf(id)} onchange={(i) => router.go("#tool-" + PAIR[i])} /></div>{/if}

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Results row of a tool: label over a big number.
   import { untrack } from "svelte";
+  import { tp } from "../core/i18n.svelte";
   import { router } from "../core/router.svelte";
   import { lastOut } from "../core/kitchen.svelte";
   let { items }: { items: [string, string, string?][] } = $props();
@@ -8,7 +9,7 @@
   $effect(() => { const rt = router.route; const it = items[0]; if (rt.view === "tool" && it && it[1] && it[1] !== "–") { const t = it[0] + " " + it[1] + (it[2] ? " " + it[2] : ""); untrack(() => lastOut.put(rt.arg, t)); } });
 </script>
 <div class="outs" class:odd={items.length > 1 && items.length % 2 === 1}>
-  {#each items as [l, v, u]}<div><small>{l}</small><b class="num" class:nw={(v.length < 7 || (v.includes("–") && v.length < 14)) && /\d/.test(v)} class:long={v.length >= 7}>{v}<span>{u || ""}</span></b></div>{/each}
+  {#each items as [l, v0, u]}{@const v = tp(v0)}<div><small>{tp(l)}</small><b class="num" class:nw={(v.length < 7 || (v.includes("–") && v.length < 14)) && /\d/.test(v)} class:long={v.length >= 7}>{v}<span>{tp(u || "")}</span></b></div>{/each}
 </div>
 <style>
 /* the result comes out like a printed ticket stub: thermal paper in every theme, mono figures, a torn edge (deep analysis 10.12 item 3) */

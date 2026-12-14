@@ -67,9 +67,9 @@ export function dayPlan(P: PrepItem[]): Task[] {
 
 export const DAY_NAME: Record<Day, string> = { [-2]: "Two days before", [-1]: "The day before", 0: "Service day" };
 /** "Thu 10 Dec" for a day relative to the event date, or "" without a date. */
-export function dayDate(date: string, day: Day) {
+export function dayDate(date: string, day: Day, loc = "en-GB") {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return "";
   const t = new Date(date + "T12:00:00"); t.setDate(t.getDate() + day);
-  return t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  return t.toLocaleDateString(loc, { weekday: "short", day: "numeric", month: "short" });
 }
 export const hrsText = (h: number) => (h >= 24 ? Math.round(h / 24) + " d" : h >= 1 ? Math.round(h) + " h" : "");

@@ -14,7 +14,7 @@
   /* steel and graphite */
   --bg: #EBEDEF; --surface: #F6F7F8; --raised: #FFFFFF; --sunk: #DFE2E5; --ink: #1A1C1F; --ink-2: #363A40; --muted: #5A5F66; --line: #CCD1D6; --line-2: #DDE0E4; --hair: rgba(26, 28, 31, .09);
   /* accent a shade darker than the logo orange #C2410C so orange text passes 4.5:1 on the page (impeccable detector 13.12) */
-  --accent: #B23A0A; --accent-ink: #FFFFFF; --accent-soft: #FDEEE5; --ok: #2E7D4F; --ok-soft: #E2F1E7; --mark: #D98E04; --warn: #C92A2A;
+  --accent: #B23A0A; --accent-ink: #FFFFFF; --accent-soft: #FDEEE5; --ok: #2A7348; --ok-soft: #E2F1E7; --mark: #D98E04; --warn: #C92A2A;
   --pri: #1A1C1F; --pri-ink: #FFFFFF; --hero: #1A1C1F; --hero-ink: #F3F4F6; --hero-muted: #A0A5AC;
   --paper: #FFFFFF; --grain: transparent; --ill-bg: #E3E6E9; --dish-f: none;
   /* the kitchen ticket: thermal paper that stays light in every theme, with its own dark ink */
@@ -72,6 +72,10 @@ h1, h2 { font-family: var(--f-head); font-stretch: var(--head-w); font-weight: 7
 p { margin: 0; text-wrap: pretty; } /* no lone word on the last line (impeccable straggler 13.12) */
 h1, h2, h3 { text-wrap: balance; }
 a { color: var(--accent); text-decoration: none; }
+/* a link inside running text is underlined, so it does not rely on colour alone (axe link-in-text-block) */
+:is(p, li) > a:not([class]) { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+/* placeholders in the theme's muted ink: the browser grey was 3.5:1 on the sunk fields */
+::placeholder { color: var(--muted); opacity: 1; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -104,7 +108,7 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 /* the kitchen ticket: thermal paper with its own ink in every theme, a serial line, a torn bottom edge (deep analysis 10.12 item 3) */
 .ticket { position: relative; background: var(--ticket); color: var(--t-ink); color-scheme: light; border-radius: 3px 3px 0 0; box-shadow: var(--sh-t); margin-bottom: 8px;
   --ink: var(--t-ink); --ink-2: #363A40; --muted: var(--t-muted); --line: var(--t-line); --line-2: #E4E6E9; --hair: rgba(26, 28, 31, .1); --surface: var(--ticket); --raised: #FFFFFF; --sunk: #EEF0F2;
-  --pri: #1A1C1F; --pri-ink: #FFFFFF; --accent: #B23A0A; --accent-ink: #FFFFFF; --accent-soft: #FDEEE5; --ok: #2E7D4F; --alg: #A3231B; --ill-bg: #EEF0F2; --dish-f: none; --dish-ring: transparent; --hero: var(--ticket); --hero-ink: var(--t-ink); --hero-muted: var(--t-muted); }
+  --pri: #1A1C1F; --pri-ink: #FFFFFF; --accent: #B23A0A; --accent-ink: #FFFFFF; --accent-soft: #FDEEE5; --ok: #2A7348; --alg: #A3231B; --ill-bg: #EEF0F2; --dish-f: none; --dish-ring: transparent; --hero: var(--ticket); --hero-ink: var(--t-ink); --hero-muted: var(--t-muted); }
 .ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: radial-gradient(circle at 6px 8px, transparent 5px, var(--ticket) 5.5px) 0 0 / 12px 8px repeat-x; }
 .serial { display: flex; justify-content: space-between; gap: 10px; font: 700 11px/1.35 var(--f-num); letter-spacing: .06em; text-transform: uppercase; color: var(--t-muted); padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px dashed var(--t-rule); }
 .serial span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -134,7 +138,8 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 @media (prefers-reduced-motion: no-preference) {
   :is(button, .btn, .chip, .back, .tile, .feat, .go, .go2, .hb, .hb2):active:not(:disabled) { transform: scale(.97); transition: transform .08s var(--ease); }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+/* reduced motion: loops stop too (an endless pulse at .001ms would still flicker every frame) */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 
 /* tool bodies */
 .tool-body { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }

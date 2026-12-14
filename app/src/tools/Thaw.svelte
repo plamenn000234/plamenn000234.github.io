@@ -18,4 +18,4 @@
 <Select label={tx("Product")} options={P.map((p) => p[0])} bind:value={s.p} />
 <Field label={tx("Weight")} unit="kg" bind:value={s.w} />
 <Outs items={[["In the fridge", nice(fr), ""], ["Cold running water", x[2] ? nice(Math.max(0.5, wa)) : "–", ""], ["Use within", x[3] + (x[3] === 1 ? " day" : " days"), ""]]} />
-<p class="note">{x[4] ? x[4] + " " : ""}{tx("Never thaw at room temperature or in warm water. Under running water: sealed bag, water ≤ 20 °C, cook at once. Microwave thawing only when you cook straight away. Do not refreeze raw food once thawed; it can be frozen again after cooking.")}</p>
+<p class="note">{x[4] ? tx(x[4]) + " " : ""}{tx("Never thaw at room temperature or in warm water. Under running water: sealed bag, water ≤ 20 °C, cook at once. Microwave thawing only when you cook straight away. Do not refreeze raw food once thawed; it can be frozen again after cooking.")}</p>
