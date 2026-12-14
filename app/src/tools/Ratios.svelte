@@ -31,5 +31,5 @@
 <Seg options={["From one part", "From the total"]} bind:value={s.by} />
 <div class="g2">{#if !s.by}<Select label={tx("I have")} options={parts.map((p) => p[0])} bind:value={s.p} />{/if}<Field label={s.by ? "Total weight" : "Weight of it"} unit="g" bind:value={s.w} /></div>
 <Outs items={parts.map((p) => [p[0], Math.round(p[1] * unit).toLocaleString("en"), "g"] as [string, string, string])} />
-{#if R[s.r][2]}<p class="note">{R[s.r][2]}</p>{/if}
+{#if R[s.r][2]}<p class="note">{tx(R[s.r][2])}</p>{/if}
 <p class="note">{tx("All ratios by weight. They are starting points that pros adjust to the flour, the eggs and the dish.")}</p>

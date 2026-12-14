@@ -68,7 +68,7 @@
       inp.value = "";
       let n = -1; try { n = restore(JSON.parse(t)); } catch {}
       if (n < 0) { toast.show(tx("This file is not a Toquebook backup")); return; }
-      toast.show(n + " parts restored. Reloading…"); setTimeout(() => location.reload(), 900);
+      toast.show(n + " " + tx("parts restored. Reloading…")); setTimeout(() => location.reload(), 900);
     });
   }
   const SECS = $derived([
@@ -144,7 +144,7 @@
     {#if rs === "update"}<p class="note">{tx("Reminders come with the next update of the Android app.")}</p>
     {:else}
       <label class="sw"><input type="checkbox" checked={cloud.a.rem.on} onchange={remOn} />
-        <span><b>{tx("Remind me")}</b><small>{rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection."}</small></span></label>
+        <span><b>{tx("Remind me")}</b><small>{tx(rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection.")}</small></span></label>
       {#if cloud.a.rem.on}
         <div class="rr"><span><b>{tx("Prep plan days")}</b><small>{tx("Two days before, the day before and on the day of an event with a date: what to start")}</small></span><input type="time" aria-label={tx("Prep plan reminder time")} value={cloud.a.rem.prep ?? "07:30"} onchange={(e) => { cloud.a.rem.prep = (e.target as HTMLInputElement).value; remSave(); }} /></div>
         {#if H.v.on}<label class="sw"><input type="checkbox" checked={cloud.a.rem.cool !== false} onchange={(e) => { cloud.a.rem.cool = (e.target as HTMLInputElement).checked; remSave(); }} /><span><b>{tx("Cooling checks")}</b><small>{tx("90 minutes and 6 hours after you start a cooling log")}</small></span></label>{/if}
@@ -176,8 +176,8 @@
 
   {#if on("data")}<section class="card pad st" id="data">
     <h2>{tx("Your data")}</h2>
-    <p class="note">{cloud.signed ? "Saved on this device, and in the cloud when you save a cloud copy." : "Everything is saved on this device only."} {tx("Back it up to a file to move to a new phone or to keep it safe.")}</p>
-    {#if counts.some(([n]) => n)}<ul class="cnt">{#each counts.filter(([n]) => n) as [n, t]}<li><b class="num">{n}</b><small>{t}</small></li>{/each}</ul>{/if}
+    <p class="note">{tx(cloud.signed ? "Saved on this device, and in the cloud when you save a cloud copy." : "Everything is saved on this device only.")} {tx("Back it up to a file to move to a new phone or to keep it safe.")}</p>
+    {#if counts.some(([n]) => n)}<ul class="cnt">{#each counts.filter(([n]) => n) as [n, t]}<li><b class="num">{n}</b><small>{tx(t)}</small></li>{/each}</ul>{/if}
     <div class="acts">
       <Button kind="pri" icon="share" onclick={backupAll}>{tx("Back up everything")}</Button>
       <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restoreAll} hidden /></label>

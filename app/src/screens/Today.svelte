@@ -4,7 +4,7 @@
   const AWAY = _ad() >= 3;
 </script>
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tp, dloc } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import Icon from "../ui/Icon.svelte";
   import { LEARN_N } from "../core/learnCount";
@@ -48,11 +48,11 @@
   const o = $derived(ord.v);
   const items = $derived(o.lines.length ? compute().count : 0);
   const now = new Date();
-  const dateStr = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const dateStr = now.toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" });
   // the head reads like the top of a kitchen ticket: date line in mono, the day as the title (deep analysis 10.12 item 9)
-  const weekday = now.toLocaleDateString("en-GB", { weekday: "long" });
+  const weekday = now.toLocaleDateString(dloc(), { weekday: "long" });
   const week = ((d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((+t - +y0) / 864e5 + 1) / 7); })(now);
-  const dayLine = now.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + " · week " + week;
+  const dayLine = now.toLocaleDateString(dloc(), { day: "numeric", month: "long" }) + " · " + tx("week") + " " + week;
   const SKIP = ["Prep & Mise en Place", "Marinades", "Sauces", "Staff Canteen", "Fermentation & Pickling", "Drinks", "Classic Cocktails & Bar Spec", "Batch Cocktails & Event Punches", "Texture-Modified Meals (IDDSI)", "Sugar & Chocolate Décor"];
   const pool = R.filter((r) => !r.mine && r.kcal && !SKIP.includes(D.folders[r.f][0]) && r.lines.length > 4 && r.N >= 4 && r.kcal < 900);
   const fr = pool.length ? pool[(Math.floor(Date.now() / 864e5) * 7919) % pool.length] : null;
@@ -79,9 +79,9 @@
   const last = $derived(rec[0]);
   // one line under the greeting with what matters right now (frontend-design 09.12): checks due, today's guests, running timers
   const status = $derived([
-    nDue ? nDue + " temperature check" + (nDue > 1 ? "s" : "") + " due" : "",
-    o.lines.length && o.date === today ? (Number(o.pax) || 0) + " guests today" : "",
-    timers.list.length ? timers.list.length + " timer" + (timers.list.length > 1 ? "s" : "") + " running" : "",
+    nDue ? nDue + " " + tx(nDue > 1 ? "temperature checks due" : "temperature check due") : "",
+    o.lines.length && o.date === today ? (Number(o.pax) || 0) + " " + tx("guests today") : "",
+    timers.list.length ? timers.list.length + " " + tx(timers.list.length > 1 ? "timers running" : "timer running") : "",
   ].filter(Boolean).join(", "));
 </script>
 <div class="page">
@@ -92,28 +92,28 @@
     <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{sea.eyebrow}</small><b>{sea.title}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
       <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
   {#if news.show && day2 && !tour.on && !keepShow && !statsAsk}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
-    <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " and " + (Math.min(3, NEWS[0].items.length) - 1) + " more" : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
+    <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " " + tx("and") + " " + (Math.min(3, NEWS[0].items.length) - 1) + " " + tx("more") : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{t}</b><small>{x}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
   </section>{/if}
   <section class="hero ticket" aria-label={tx("Today's shift")}>
     <div class="ht">{#if o.lines.length}<p class="eyebrow">{tx("Current order")}</p>{/if}
-      <h2>{o.lines.length ? o.name || "Order" : "Start an order"}</h2>
-      {#if o.lines.length}<p class="hs">{o.pax} {tx(Number(o.pax) === 1 ? "guest" : "guests")}{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
+      <h2>{o.lines.length ? tx(o.name || "Order") : tx("Start an order")}</h2>
+      {#if o.lines.length}<p class="hs">{o.pax} {tx(Number(o.pax) === 1 ? "guest" : "guests")}{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
       {:else}<ol class="how"><li><b>{tx("Pick dishes")}</b><span>{tx("from the library or your own cards")}</span></li><li><b>{tx("Set guests")}</b><span>{tx("every gram follows")}</span></li><li><b>{tx("Get the lists")}</b><span>{tx("supplier list, prep plan, PDF")}</span></li></ol>{/if}</div>
     {#if o.lines.length || timers.list.length || nDue || nLow}<div class="kpis">
       {#if o.lines.length}<a class="kpi press" href="#kitchen"><b class="num">{o.lines.length}</b><small>{tx(o.lines.length === 1 ? "dish" : "dishes")} · {items} {tx(items === 1 ? "product" : "products")}</small></a>{/if}
-      {#if timers.list.length}<div class="kpi hot"><b class="num">{timers.list.length}</b><small>timer{timers.list.length > 1 ? "s" : ""} running</small></div>{/if}
-      {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>{tx("temperature check")}{nDue > 1 ? "s" : ""} due</small></a>{/if}
+      {#if timers.list.length}<div class="kpi hot"><b class="num">{timers.list.length}</b><small>{tx(timers.list.length > 1 ? "timers running" : "timer running")}</small></div>{/if}
+      {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>{tx(nDue > 1 ? "temperature checks due" : "temperature check due")}</small></a>{/if}
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
     </div>{/if}
     {#if cools.length || shift?.tasks.length}<div class="shift">
       {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {c.max} °C</small></span><Icon name="thermo" size={18} /></a>{/each}
       {#if shift?.tasks.length}<p class="sh">{tx(DAY_NAME[shift.day])} · {shift.tasks.length} {tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
-        {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{x.dish}</b><small>{tx(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
+        {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{x.dish}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
         {#if shift.tasks.length > 5}<a class="more" href="#prep">{shift.tasks.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}
     </div>{/if}
-    <div class="hb"><a class="go press" href="#kitchen">{o.lines.length ? "Open order" : "Pick dishes"}<Icon name="fwd" size={16} /></a>
+    <div class="hb"><a class="go press" href="#kitchen">{tx(o.lines.length ? "Open order" : "Pick dishes")}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
   </section>
   {#if keepShow}<section class="card pad ask" aria-label={tx("Keep a copy of your work")}>
@@ -133,7 +133,7 @@
 
   </div><div class="c2">
   <section class="sec">
-    <div class="sec-h"><h2>{toolFavs.v.length ? "Your tools" : "Tools"}</h2><a href="#tools">{tx("All tools")}</a></div>
+    <div class="sec-h"><h2>{tx(toolFavs.v.length ? "Your tools" : "Tools")}</h2><a href="#tools">{tx("All tools")}</a></div>
     <div class="grid tools">{#each pinned as t (t!.id)}<ToolTile t={t!} compact />{/each}</div>
     {#if !toolFavs.v.length}<p class="note hint">{tx("Pin the tools you use most: open a tool and tap “Pin to Today”.")}</p>{/if}
   </section>

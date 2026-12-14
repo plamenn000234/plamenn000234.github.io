@@ -53,7 +53,7 @@
   }
 </script>
 <div class="page">
-  <a class="back" href={r ? "#r-" + r.id : "#kitchen"}><Icon name="back" size={16} />{r ? r.t : "Kitchen"}</a>
+  <a class="back" href={r ? "#r-" + r.id : "#kitchen"}><Icon name="back" size={16} />{r ? r.t : tx("Kitchen")}</a>
   <div class="sub-h"><div><p class="eyebrow">{nSet} price{nSet === 1 ? "" : "s"} set</p><h1>{tx("Product prices")}</h1></div>
     <label class="tf cur"><span>{tx("Currency")}</span><select bind:value={cur.v} onchange={() => cur.save()}>{#each CURS as c}<option value={c[0]}>{c[0]} ({c[1]})</option>{/each}</select></label></div>
   <p class="note">{tx("Price you pay per kg, litre or piece, without VAT. Saved on this device and used for food cost in recipes and orders. Changing the currency does not convert prices you already entered.")}</p>
@@ -68,8 +68,8 @@
   <div class="group">
     {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = prices.v[p[0]]}
       <label class="pr"><span><b>{p[0]}</b><small>{D.sections[p[1]]}</small></span>
-        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={typeof v === "number" ? v : ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label="Price of {p[0]} per {p[2]}" /><i>/ {p[2]}</i>
-          <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packs.v[p[0]] ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label="Pack size of {p[0]} in {p[2]}" /></span></label>
+        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={typeof v === "number" ? v : ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Price per") + " " + p[2] + ": " + p[0]} /><i>/ {p[2]}</i>
+          <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packs.v[p[0]] ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Pack size in") + " " + p[2] + ": " + p[0]} /></span></label>
     {:else}<p class="pr muted">{tx("No products match.")}</p>{/each}
   </div>
   {#if ids.length > 300}<p class="note" style="margin-top:10px">{tx("Showing 300 of")} {ids.length}{tx(". Search to find more.")}</p>{/if}

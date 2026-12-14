@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, dloc } from "../core/i18n.svelte";
   // Shelf life and FIFO: use-by date from the made / opened date, the day dot colour and the label text.
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte";
   import { copyText } from "../core/ui.svelte";
@@ -12,16 +12,16 @@
   const days = $derived(P[s.p][1] < 0 ? +s.cd || 0 : P[s.p][1]);
   const made = $derived(new Date((s.d || iso(new Date())) + "T12:00:00"));
   const use = $derived(new Date(made.getTime() + days * 864e5));
-  const fmt = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-  const label = $derived(`${s.n || P[s.p][0]}\nMade: ${fmt(made)}\nUse by: ${P[s.p][1] === 0 ? "today, within 2 h" : fmt(use)}${s.by ? "\nBy: " + s.by : ""}`);
+  const fmt = (d: Date) => d.toLocaleDateString(dloc(), { weekday: "short", day: "numeric", month: "short" });
+  const label = $derived(`${s.n || tx(P[s.p][0])}\n${tx("Made:")} ${fmt(made)}\n${tx("Use by:")} ${P[s.p][1] === 0 ? tx("today, within 2 h") : fmt(use)}${s.by ? "\n" + tx("By:") + " " + s.by : ""}`);
 </script>
 <Select label={tx("Product")} options={P.map((p) => (p[1] >= 0 ? p[0] + " · " + (p[1] === 0 ? "same day" : p[1] + (p[1] === 1 ? " day" : " days")) : p[0]))} bind:value={s.p} />
 {#if P[s.p][1] < 0}<Field label={tx("Shelf life")} unit="days" bind:value={s.cd} />{/if}
 <label class="tf"><span>{tx("Made or opened")}</span><input type="date" bind:value={s.d} /></label>
 <Outs items={[["Use by", P[s.p][1] === 0 ? "Today" : fmt(use), ""], ["Days", days + "", ""]]} />
-{#if P[s.p][2]}<p class="warn">{P[s.p][2]}</p>{/if}
-<div class="dot"><i style="background:{DOT[made.getDay()][1]}"></i><span>{tx("Day dot for")} <b>{DOT[made.getDay()][0]}</b> {tx("(made). Use the oldest dot first: first in, first out.")}</span></div>
-<div class="g2"><label class="tf"><span>{tx("Name on the label")}</span><input bind:value={s.n} placeholder={P[s.p][0]} /></label><label class="tf"><span>{tx("By")}</span><input bind:value={s.by} placeholder={tx("Initials")} /></label></div>
+{#if P[s.p][2]}<p class="warn">{tx(P[s.p][2])}</p>{/if}
+<div class="dot"><i style="background:{DOT[made.getDay()][1]}"></i><span>{tx("Day dot for")} <b>{tx(DOT[made.getDay()][0])}</b> {tx("(made). Use the oldest dot first: first in, first out.")}</span></div>
+<div class="g2"><label class="tf"><span>{tx("Name on the label")}</span><input bind:value={s.n} placeholder={tx(P[s.p][0])} /></label><label class="tf"><span>{tx("By")}</span><input bind:value={s.by} placeholder={tx("Initials")} /></label></div>
 <pre class="lab">{label}</pre>
 <div><button class="cp" onclick={() => copyText(label, "Label copied")}>{tx("Copy label text")}</button></div>
 <p class="note">{tx("Chilled 0–4 °C, day of making counts as day 0. These are common kitchen limits, not a law: your HACCP plan and the supplier's date come first, the shorter one wins.")}</p>

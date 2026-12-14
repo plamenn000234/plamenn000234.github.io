@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import Icon from "./Icon.svelte";
   import { timers } from "../core/ui.svelte";
   import { fmtT } from "../core/util";
@@ -16,8 +17,8 @@
       <div class="t" class:fired={t.fired} class:paused={!t.run && !t.fired}>
         {#if keeper && t === timers.list[0]}<span class="fz"><FuegoMini size={30} mood={t.fired ? 4 : t.left <= 10 ? 2 : 0} /></span>{:else}<TimerIcon {t} />{/if}
         <span class="tx"><b class="num">{fmtT(t.left)}</b><small>{t.label}{t.ctx ? " · " + t.ctx : ""}</small></span>
-        {#if !t.fired}<button onclick={() => timers.pause(t.id)} aria-label={t.run ? "Pause" : "Resume"}><Icon name={t.run ? "pause" : "play"} size={16} /></button>{/if}
-        <button onclick={() => timers.remove(t.id)} aria-label={t.fired ? "Dismiss" : "Cancel timer"}><Icon name="close" size={16} /></button>
+        {#if !t.fired}<button onclick={() => timers.pause(t.id)} aria-label={tx(t.run ? "Pause" : "Resume")}><Icon name={t.run ? "pause" : "play"} size={16} /></button>{/if}
+        <button onclick={() => timers.remove(t.id)} aria-label={tx(t.fired ? "Dismiss" : "Cancel timer")}><Icon name="close" size={16} /></button>
       </div>
     {/each}
   </div>

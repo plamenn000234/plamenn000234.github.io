@@ -13,3 +13,18 @@ function load() { if (lang.v === "es" && !dict.v) import("./es").then((m) => { d
 load();
 export function setLang(l: Lang) { lang.v = l; try { localStorage.setItem(K, l); } catch {} load(); }
 export function t(s: string): string { return lang.v === "es" && dict.v ? dict.v[s] ?? s : s; }
+/** t() for labels built from parts, as tools make them: "Leek, white and light green · 40 %", "3 days", "Medium (blush pink)".
+ *  The whole text first, then each " · " part, then a leading number with the words after it. */
+export function tp(s: string): string {
+  if (lang.v !== "es" || !dict.v || !s) return s;
+  const d = dict.v; if (d[s] != null) return d[s];
+  if (s.includes(" · ")) return s.split(" · ").map(tp).join(" · ");
+  const m = /^([−+-]?[\d.,]+(?:[–-][\d.,]+)?\s?(?:%|×)?\s)(.+)$/.exec(s);
+  if (m && d[m[2]] != null) return m[1] + d[m[2]];
+  // "Finish and plate: CHOUX PASTRY", "CHOUX PASTRY: start", "CHOUX PASTRY, morning mise en place"
+  const c = s.indexOf(": "); if (c > 0 && d[s.slice(0, c + 1)] != null) return d[s.slice(0, c + 1)] + s.slice(c + 1);
+  for (const sep of [": ", ", "]) { const i = s.lastIndexOf(sep); if (i > 0 && d[s.slice(i)] != null) return s.slice(0, i) + d[s.slice(i)]; }
+  return s;
+}
+/** Locale for day and month names in the interface (numbers stay in the English kitchen format). */
+export const dloc = () => (lang.v === "es" ? "es-ES" : "en-GB");

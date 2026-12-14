@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tp } from "../core/i18n.svelte";
   // Welcome tour: two cards on the first start (what it does, then your station). Swipe, arrows or the buttons move between them.
   import Icon from "./Icon.svelte";
   import Fuego from "./Fuego.svelte";
@@ -39,7 +39,7 @@
     <div class="hero" style="--img:url({BASE}bg/today-dark.webp)"><span class="hl"><img class="ic app" src="{BASE}../icon-192.png" alt="" width="58" height="58" /><b class="brand">{tx("Toquebook")}</b></span>{#if fuegoSet.v.on}<span class="fz">{#if last}<FuegoArt artboard="StationPick" sm="Station" size={104} setup={(vm) => { stVm = vm; return () => (stVm = null); }} />{:else}<Fuego size={104} cue="tap" mood={0} />{/if}</span>{/if}</div>
     <div class="body">
       {#key i}<div class="sl"><h2>{tx(S[i].t)}</h2>
-        {#if !last}<ul class="what">{#each WHAT as w}<li><span class="wi"><Icon name={w.i} size={20} /></span><span><b>{tx(w.t)}</b><small>{tx(w.x)}</small></span></li>{/each}</ul>
+        {#if !last}<ul class="what">{#each WHAT as w}<li><span class="wi"><Icon name={w.i} size={20} /></span><span><b>{tp(w.t)}</b><small>{tx(w.x)}</small></span></li>{/each}</ul>
         {:else}<div class="roles" role="radiogroup" aria-label={tx("What do you do in the kitchen?")}>
           {#each ROLES as [k, name, what]}<button role="radio" aria-checked={picked === k} onclick={() => (picked = picked === k ? "" : k)}><b>{tx(name)}</b><small>{tx(what)}</small></button>{/each}</div>
           <p class="hint">{tx("It only sets your starting tools. Change it any time in Settings.")}</p>{/if}</div>{/key}

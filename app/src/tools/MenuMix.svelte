@@ -15,7 +15,7 @@
   const M = new Persisted<{ vat: number | ""; src: string; rows: Record<string, Row> }>(KEYS.mix, { vat: 20, src: "", rows: {} });
   if (!M.v.rows) M.v.rows = {};
   const menus = savedMenus();
-  const srcs = [...(ord.v.lines.length ? [["o", "Current order: " + (ord.v.name || "Order")]] : []), ...menus.map((m) => ["m:" + m.id, "Menu: " + m.name])] as [string, string][];
+  const srcs = [...(ord.v.lines.length ? [["o", tx("Current order:") + " " + tx(ord.v.name || "Order")]] : []), ...menus.map((m) => ["m:" + m.id, tx("Menu:") + " " + m.name])] as [string, string][];
   if (!srcs.some((x) => x[0] === M.v.src)) M.v.src = srcs[0]?.[0] || "";
   const ids = $derived.by(() => {
     const src = M.v.src;
@@ -70,7 +70,7 @@
   <p class="note">{tx("For each dish: menu price with VAT and portions sold in the period (a week or a month from your till). Portion cost comes from your product prices; type it if it is missing.")}</p>
   <div class="mm">{#each ids as id (id)}{@const x = M.v.rows[id]}{@const r = res.rows.find((y) => y.id === id)}{#if x}
     <div class="dish">
-      <div class="dn"><a href="#r-{id}">{byId.get(id)!.t}</a>{#if r?.cls}<em class="cls {r.cls.toLowerCase()}">{r.cls}</em>{/if}</div>
+      <div class="dn"><a href="#r-{id}">{byId.get(id)!.t}</a>{#if r?.cls}<em class="cls {r.cls.toLowerCase()}">{tx(r.cls)}</em>{/if}</div>
       <div class="g3">
         <Field label={tx("Menu price")} unit={c} bind:value={x.p} />
         <Field label={tx("Sold")} bind:value={x.n} />
@@ -83,10 +83,10 @@
     <Outs items={[["Portions sold", String(res.total), ""], ["Average profit", m2(res.avgCm), " " + c], ["Food cost", res.fc != null ? f1(res.fc) : "–", " %"], ["Gross profit", m2(res.gp), " " + c]]} />
     <div class="quad">
       {#each [["Plowhorse", "Popular, low profit"], ["Star", "Popular, high profit"], ["Dog", "Rare, low profit"], ["Puzzle", "Rare, high profit"]] as [k, l]}
-        <div class="q {k.toLowerCase()}"><b>{k}</b><small>{l}</small><ul>{#each res.rows.filter((r) => r.cls === k) as r}<li>{r.t}</li>{:else}<li class="muted">–</li>{/each}</ul></div>
+        <div class="q {k.toLowerCase()}"><b>{tx(k)}</b><small>{tx(l)}</small><ul>{#each res.rows.filter((r) => r.cls === k) as r}<li>{r.t}</li>{:else}<li class="muted">–</li>{/each}</ul></div>
       {/each}
     </div>
-    {#each ["Star", "Plowhorse", "Puzzle", "Dog"] as k}{#if res.rows.some((r) => r.cls === k)}<p class="note"><b>{k}:</b> {ADVICE[k]}</p>{/if}{/each}
+    {#each ["Star", "Plowhorse", "Puzzle", "Dog"] as k}{#if res.rows.some((r) => r.cls === k)}<p class="note"><b>{tx(k)}:</b> {tx(ADVICE[k])}</p>{/if}{/each}
     <p class="note">{tx("Popular = at least")} {f1(res.popLim)} {tx("% of portions sold (70 % of an equal share). High profit =")} {m2(res.avgCm)} {c} {tx("per portion or more (the weighted average).")}</p>
     <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Menu engineering", text())}>{tx("Share")}</Button></div>
   {:else}<p class="note">{tx("Enter price and sold for at least two dishes to see the result.")}</p>{/if}

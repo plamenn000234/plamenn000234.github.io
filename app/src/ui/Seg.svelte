@@ -1,11 +1,14 @@
 <script lang="ts">
   import { untrack } from "svelte";
+  import { tp } from "../core/i18n.svelte";
   // Segmented choice: one of a few options.
   let { options, value = $bindable(), wrap = false, disabled = [], onchange }: { options: string[]; value: number; wrap?: boolean; disabled?: boolean[]; onchange?: (i: number) => void } = $props();
   // on a narrow phone a few options can be cut at the edge with no hint that more are there (oven, cost, bar, sous-vide at 360 px):
   // up to 6 options then fall into the even grid; a longer list keeps scrolling and fades at the edge
   let over = $state(false), fit = $state(false);
   function measure(el: HTMLElement) {
+    // read the labels here, so other options or the Spanish words arriving measure again
+    void options.map(tp).join("|");
     let lastW = -1;
     const f = () => untrack(() => { if (wrap || !el.isConnected) return; const o = el.scrollWidth > el.clientWidth + 1; over = o; fit = o && options.length <= 6; });
     // only a change of the available width re-measures (the grid changes the height, which must not start it again)
@@ -15,7 +18,7 @@
   }
 </script>
 <div class="seg" class:wrap={wrap || fit} class:fade={over && !fit} role="group" {@attach measure}>
-  {#each options as o, i}<button type="button" aria-pressed={value === i} disabled={disabled[i]} onclick={() => { value = i; onchange?.(i); }}>{o}</button>{/each}
+  {#each options as o, i}<button type="button" aria-pressed={value === i} disabled={disabled[i]} onclick={() => { value = i; onchange?.(i); }}>{tp(o)}</button>{/each}
 </div>
 <style>
 .seg { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); overflow-x: auto; scrollbar-width: none; width: max-content; max-width: 100%; }

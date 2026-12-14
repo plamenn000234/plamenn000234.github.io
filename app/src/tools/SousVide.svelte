@@ -48,7 +48,7 @@
   <div class="g2"><Field label={tx("Thickness")} unit="mm" bind:value={s.mm} /><Seg options={["Slab", "Cylinder"]} bind:value={s.sh} /></div>
   <Seg options={["From the fridge", "Frozen"]} bind:value={s.fz} />
   {#if isFinite(mins)}
-    <Outs items={needHold ? [["Core reaches bath", hm(mins)], ["Hold at " + bath + " °C", hm(hold)], ["Minimum in bath", hm(total)]] : [["Minimum in bath", hm(total)]]} />
+    <Outs items={needHold ? [["Core reaches bath", hm(mins)], [tx("Hold at") + " " + bath + " °C", hm(hold)], ["Minimum in bath", hm(total)]] : [["Minimum in bath", hm(total)]]} />
     <p class="note">{tx("Start a timer for the minimum:")} <Timed text={total + " min"} label={r[0]} />{#if total > guideMax}{" "}{tx("The piece is thicker than the guide row: go by this time, not")} {r[2]}.{/if}</p>
   {:else}<p class="note">{tx("Over")} {maxMm} {tx("mm is past the table")}{s.sh ? "" : " for a slab"}{tx(". Cut the piece thinner or check the core with a probe.")}</p>{/if}
   <p class="note">{tx("Thickness is the thinnest side of the piece. Slab: steak, breast, fillet. Cylinder: loin, tenderloin, rolled roast.")}

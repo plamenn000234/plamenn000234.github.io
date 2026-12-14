@@ -77,7 +77,7 @@
         <AddDish />
         <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}
           <div class="ln card">
-            <div class="lt"><Dish kind={r.ty[1]} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{wholeP(portions(l)).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
+            <div class="lt"><Dish kind={r.ty[1]} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{wholeP(portions(l)).toLocaleString("en")} {tx("portions")}{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
               <button class="x" aria-label="Remove {r.t}" onclick={() => remove(l.id)}><Icon name="close" size={16} /></button></div>
             <Seg options={["Buffet", "Plated"]} value={l.mode === "buffet" ? 0 : 1} onchange={(i) => { l.mode = i ? "plated" : "buffet"; upd(); }} />
             <div class="g3">
@@ -94,7 +94,7 @@
 
       </div>
       <section class="sec ticket paper" id="k-shop">
-        <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{o.name || "Order"}</h2><p class="note">{o.date || "no date"} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} {tx(c.count === 1 ? "product" : "products")}</p></div>
+        <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{tx(o.name || "Order")}</h2><p class="note">{o.date || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} {tx(c.count === 1 ? "product" : "products")}</p></div>
           <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Order list", orderText(c))}>{tx("Share")}</Button></div></div>
         {#if c.count}<div class="segw"><Seg options={["By section", "By supplier"]} value={by} onchange={(i) => (by = i)} /></div>{/if}
         {#if by === 0}
@@ -113,13 +113,13 @@
         {/if}
         {#if c.algs.length}<p class="note al">{tx("Allergens:")} {c.algs.map((a) => ALG[a]).join(", ")}</p>{/if}
         {#if c.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {c.miss.join(", ")}</p>{/if}
-        {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} per guest` : ""}{c.cost.n < c.count ? ` · prices for ${c.cost.n} of ${c.count} products` : ""}{c.buy.n ? ` · ${tx("buying whole packs")} ${money(c.buy.sum)}` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{c.cost.n ? "Edit prices" : "Add prices"}</a></p>{/if}
+        {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} ${tx("per guest")}` : ""}{c.cost.n < c.count ? ` · ${tx("prices for")} ${c.cost.n} ${tx("of")} ${c.count} ${tx("products")}` : ""}{c.buy.n ? ` · ${tx("buying whole packs")} ${money(c.buy.sum)}` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{tx(c.cost.n ? "Edit prices" : "Add prices")}</a></p>{/if}
       </section>
       </div>
 
       <a class="card hz press plan" href="#prep"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep plan by day")}</b><small>{tx("Two days before, the day before, service day: what to start when")}</small></span><Icon name="fwd" size={16} /></a>
       <div class="acts" id="k-files">
-        <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device", "heard"); } }}>{o.sid ? "Update saved order" : "Save order"}</Button>
+        <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device", "heard"); } }}>{tx(o.sid ? "Update saved order" : "Save order")}</Button>
         <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{tx("PDF")}</Button>
         <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{tx("CSV")}</Button>
         <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>{tx("Allergen matrix")}</Button>

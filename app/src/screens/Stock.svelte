@@ -140,6 +140,7 @@
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 18px 0 10px; max-width: 760px; }
   .srch { flex: 1 1 200px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--muted); }
+  .srch:focus-within { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
   .srch input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 0; font-size: 15px; outline: none; color: var(--ink); }
   .bad { color: var(--warn); }
   .log { list-style: none; margin: 14px 0 0; padding: 4px 16px; max-width: 760px; }

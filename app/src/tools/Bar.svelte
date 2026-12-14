@@ -33,7 +33,7 @@
 </div>
 <Seg options={DIL.map((x) => x[0])} bind:value={s.k} />
 <Outs items={[["ABV in the glass", f1(abv), " %"], ["Drink volume", f0(fin), " ml"], ["Alcohol", f1(units), " UK units"]]} />
-<h3 class="sh">{tx("Batch for an event")}</h3>
+<h2 class="sh">{tx("Batch for an event")}</h2>
 <div class="g2"><Field label={tx("Guests")} bind:value={s.g} /><Field label={tx("Drinks each")} bind:value={s.dr} /></div>
 {#if n && rows.length}
   <ul class="bl">{#each rows as x}<li><span>{x.n || tx("Ingredient")}</span><b>{f1(((+x.ml || 0) * n) / 1000)} L</b></li>{/each}

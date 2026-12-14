@@ -1,6 +1,7 @@
 // App-wide UI state: theme, toasts, timers, sheets.
 import { Persisted, KEYS } from "./store.svelte";
 import { fuego, type Cue } from "./fuego.svelte";
+import { t as tx } from "./i18n.svelte";
 
 declare global { interface Window { ChefsheetApp?: any; webkitAudioContext?: any } }
 export const native = () => !!window.ChefsheetApp;
@@ -22,25 +23,36 @@ export function haptic(ms = 12) { try { navigator.vibrate?.(ms); } catch {} }
 /* ---------- toast ---------- */
 class Toasts { msg = $state(""); n = $state(0); cue = $state<Cue | undefined>(undefined); private t: any = 0;
   /** cue: Fuego reacts (the one on screen, or a small one in the toast). */
-  show(m: string, cue?: Cue) { haptic(); this.msg = m; this.cue = cue; this.n++; clearTimeout(this.t); this.t = setTimeout(() => (this.msg = ""), 2600); if (cue) fuego.cue(cue); } }
+  show(m: string, cue?: Cue) { haptic(); this.msg = tx(m); this.cue = cue; this.n++; clearTimeout(this.t); this.t = setTimeout(() => (this.msg = ""), 2600); if (cue) fuego.cue(cue); } }
 export const toast = new Toasts();
 
 /* ---------- timers ---------- */
 export interface Timer { id: string; label: string; ctx: string; dur: number; end: number; left: number; run: boolean; fired: boolean }
 let actx: AudioContext | null = null;
+// Running timers survive a reload or Android closing the app in the background (the native alarm rings anyway):
+// a device key outside bb-*, so they are not part of backups or sync. A timer that ended over 15 minutes ago is dropped.
+const TK = "cs-timers";
 class Timers {
   list = $state<Timer[]>([]);
   private iv: any = null;
+  constructor() {
+    try {
+      const a: Timer[] = JSON.parse(localStorage.getItem(TK) || "[]"), now = Date.now();
+      this.list = (Array.isArray(a) ? a : []).filter((t) => t && t.id && !t.fired && !(t.run && t.end < now - 9e5));
+      if (this.list.length) this.loop();
+    } catch {}
+  }
+  private save() { try { if (this.list.length) localStorage.setItem(TK, JSON.stringify(this.list)); else localStorage.removeItem(TK); } catch {} }
   add(sec: number, label: string, ctx = "") {
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch {}
     const t: Timer = { id: Math.random().toString(36).slice(2), label, ctx, dur: sec, end: Date.now() + sec * 1000, left: sec, run: true, fired: false };
-    this.list.push(t); this.native(t, true); this.loop(); toast.show("Heard. Timer on: " + label, "heard");
+    this.list.push(t); this.save(); this.native(t, true); this.loop(); toast.show(tx("Heard. Timer on:") + " " + label, "heard");
   }
   private loop() { if (!this.iv) this.iv = setInterval(() => this.tick(), 500); }
   tick() {
     const now = Date.now(); let any = false;
     for (const t of this.list) {
-      if (t.run) { t.left = (t.end - now) / 1000; if (t.left <= 0 && !t.fired) { t.fired = true; t.run = false; t.left = 0; alarm(t); } }
+      if (t.run) { t.left = (t.end - now) / 1000; if (t.left <= 0 && !t.fired) { t.fired = true; t.run = false; t.left = 0; alarm(t); this.save(); } }
       if (t.run) any = true;
     }
     if (!any && !this.list.some((t) => t.fired)) { clearInterval(this.iv); this.iv = null; }
@@ -49,8 +61,9 @@ class Timers {
     const t = this.list.find((x) => x.id === id); if (!t || t.fired) return;
     if (t.run) { t.run = false; t.left = (t.end - Date.now()) / 1000; this.native(t, false); }
     else { t.run = true; t.end = Date.now() + t.left * 1000; this.native(t, true); this.loop(); }
+    this.save();
   }
-  remove(id: string) { const t = this.list.find((x) => x.id === id); if (t) this.native(t, false); this.list = this.list.filter((x) => x.id !== id); }
+  remove(id: string) { const t = this.list.find((x) => x.id === id); if (t) this.native(t, false); this.list = this.list.filter((x) => x.id !== id); this.save(); }
   private native(t: Timer, on: boolean) {
     const A = window.ChefsheetApp; if (!A || !A.setTimer) return;
     try { if (on) A.setTimer(t.id, t.end, t.label + (t.ctx ? " · " + t.ctx : "")); else A.cancelTimer(t.id); } catch {}
@@ -63,7 +76,7 @@ function alarm(t: Timer) {
     if (!actx) return; const now = actx.currentTime;
     for (let i = 0; i < 3; i++) { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, now + i * 0.45); g.gain.exponentialRampToValueAtTime(0.4, now + i * 0.45 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.45 + 0.35); o.connect(g).connect(actx.destination); o.start(now + i * 0.45); o.stop(now + i * 0.45 + 0.4); }
   } catch {}
-  toast.show("Pick up! " + t.label, "alarm");
+  toast.show(tx("Pick up!") + " " + t.label, "alarm");
 }
 
 /* ---------- share / copy ---------- */

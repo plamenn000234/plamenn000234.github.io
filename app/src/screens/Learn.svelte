@@ -41,15 +41,15 @@
     {@const gm = gamesOn()}
     <section class="ticket prog">
       <p class="serial"><span>{tx("Training record")}</span><span>{nPass}/{LD.mods.length} {tx("tests")}</span></p>
-      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} of {all} {tx("lessons")}</h2></div></div>
+      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} {tx("of")} {all} {tx("lessons")}</h2></div></div>
       <!-- the modules as one bar of segments, each filled by its lessons done (replaces the stock photo, frontend-design 09.12) -->
       <div class="mbar" aria-hidden="true" style="--n:{LD.mods.length}">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
-        <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="Daily goal {gl} of {GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>today</small></span></div></div>
+        <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="{tx("Daily goal")} {gl}/{GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>{tx("today")}</small></span></div></div>
       <div class="xp"><b class="num">{X.toLocaleString("en")}</b> {tx("XP")}{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
       <div class="bar" role="progressbar" aria-label={tx("To the next rank")} aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
       <div class="ladder">{#each RANKS as r, i}<span class:on={i === rk.i}>{r[1]}</span>{/each}</div>{/if}
-      <div><small>{#if gm}{done} of {all} {tx("lessons ·")}{" "}{/if}{nPass} of {LD.mods.length} {tx("tests passed")}</small></div>
+      <div><small>{#if gm}{done} {tx("of")} {all} {tx("lessons ·")}{" "}{/if}{nPass} {tx("of")} {LD.mods.length} {tx("tests passed")}</small></div>
       <div class="pa">
         {#if next}<a class="hb" href="#l-{next.id}">{done ? "Continue" : "Start"}: {next.t}</a>{:else}<span class="hb">{tx("All lessons done")}</span>{/if}
         <a class="hb2" href="#tool-glossary">{tx("Glossary")}</a>
@@ -59,7 +59,7 @@
     <div class="cols">
     <div class="top">
     {#if OB.v.packs.length}{@const pk = OB.v.packs[0]}{@const pp = progress(pk)}
-      <a class="sec card ob press" href="#welcome"><span class="ri"><Icon name="cap" size={22} /></span><span><b>{tx("Your first weeks")}{pk.st ? " · " + pk.st : ""}</b><small>{tx("From")} {pk.by} · {pp.done} of {pp.total} done</small></span><Icon name="fwd" size={16} /></a>
+      <a class="sec card ob press" href="#welcome"><span class="ri"><Icon name="cap" size={22} /></span><span><b>{tx("Your first weeks")}{pk.st ? " · " + pk.st : ""}</b><small>{tx("From")} {pk.by} · {pp.done} {tx("of")} {pp.total} {tx("done")}</small></span><Icon name="fwd" size={16} /></a>
     {/if}
     {#if tks.length}
       <section class="sec"><div class="sec-h"><h2>{tx("Assigned to you")}</h2><small class="muted">{tks.filter((k) => !taskDone(k)).length} open</small></div>
@@ -71,7 +71,7 @@
     {/if}
     </div>
     <div class="side">
-    <section class="sec"><div class="sec-h"><h2>{tx("Course")}</h2><small class="muted">{LD.mods.length} modules</small></div>
+    <section class="sec"><div class="sec-h"><h2>{tx("Course")}</h2><small class="muted">{LD.mods.length} {tx("modules")}</small></div>
       {#each LD.lv as lv (lv.id)}{@const ms = lv.m.map((id) => LD.mods.find((x) => x.id === id)).filter((x) => !!x)}{@const np = ms.filter((x) => passed(x.id)).length}
         <details class="lv" open={!lv.t || (cur ? ms.includes(cur) : lv === LD.lv[0])}>
           {#if lv.t}<summary class="lvh press"><span><b>{lv.t}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {lv.k}</small></span><Icon name="fwd" size={16} /></summary>{/if}
@@ -80,7 +80,7 @@
               <li class:here={cur === m} class:full={!!q?.pass}>
                 <a class="mh press" href="#m-{m.id}">
                   <span class="n">{String(m.n).padStart(2, "0")}</span>
-                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} of {m.L.length} lessons{q?.pass ? ` · test ${q.best}%` : ""}</small>
+                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} {tx("of")} {m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
                     <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
                   <Icon name="fwd" size={16} />
                 </a>
@@ -103,7 +103,7 @@
       <a class="fact" href="#l-{fl.id}"><span>{fl.k}</span><small>{fl.t} {tx("· Module")} {fm.n}</small></a>
       <p class="dq">{qx[0]}</p>
       <div class="opts">{#each shuf(qx[1].length, today + dp.q.k) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
-      {#if d}<p class="dres" class:good={d.a === qx[2]}>{d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes."}</p>
+      {#if d}<p class="dres" class:good={d.a === qx[2]}>{tx(d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes.")}</p>
       {:else}<p class="note">{gm ? "Answer every day to keep your streak." : "A new card every day."}</p>{/if}
     </section>
 
@@ -112,7 +112,7 @@
         <a class="gm card press" href="#challenge"><span class="gi"><b class="num">{wk ? wk.s : 10}</b><small>{wk ? "of " + wk.n : "questions"}</small></span><span><b>{tx("Weekly challenge")}</b><small>{wk ? "Done this week · try to beat it" : "Same 10 for every cook · ends " + new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long" })}</small></span></a>
         <a class="gm card press" href="#blitz"><span class="gi"><b class="num">60</b><small>sec</small></span><span><b>{tx("Blitz")}</b><small>{G().blitz ? "Best: " + G().blitz + " right" : "As many right answers as you can"}</small></span></a>
       </div>
-      {#if gm}<a class="bdg card press" href="#badges"><span class="bl">{#each bg.slice(-5) as b}<i class="bm">{b.mark}</i>{:else}<i class="bm off">★</i>{/each}</span><span><b>{tx("Badges")}</b><small>{bg.length} of {BADGES.length}</small></span><Icon name="fwd" size={16} /></a>
+      {#if gm}<a class="bdg card press" href="#badges"><span class="bl">{#each bg.slice(-5) as b}<i class="bm">{b.mark}</i>{:else}<i class="bm off">★</i>{/each}</span><span><b>{tx("Badges")}</b><small>{bg.length} {tx("of")} {BADGES.length}</small></span><Icon name="fwd" size={16} /></a>
 {/if}
     </section>
 
