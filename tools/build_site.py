@@ -807,7 +807,8 @@ def main():
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/promo-poster.webp"), os.path.join(OUT, "img/promo-poster.webp"))
     os.makedirs(os.path.join(OUT, "fonts"))
-    for f in ("jetbrains-mono-700.woff2", "inter-latin-wght-normal.woff2", "inter-latin-ext-wght-normal.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
+    for f in ("jetbrains-mono-700.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
+    for f in ("inter-latin-wght-normal.woff2", "inter-latin-ext-wght-normal.woff2"): shutil.copy(os.path.join(ROOT, "tools/site-data/fonts", f), os.path.join(OUT, "fonts", f))  # the site still reads in Inter; the app moved to IBM Plex Sans 13.12
     for f in LK.FONTS: shutil.copy(os.path.join(ROOT, "tools/site-data/fonts", f), os.path.join(OUT, "fonts", f))  # heading font of the new look
     shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v9")))
     try: from PIL import Image  # screenshots as WebP at the size the page shows them (2x of 240 px): about a tenth of the PNG weight
