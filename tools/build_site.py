@@ -601,6 +601,10 @@ def promo(lang):
             f'<img src="/img/promo-poster.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span><span class="ytl">{btn} · 0:30</span></button></section>')
 
 
+# Directory badge (Fazier free launch needs it on the home page); home pages only, lazy, no referrer
+FAZIER = '<p class="fz"><a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=neutral" width="120" height="51" alt="Fazier badge" loading="lazy" referrerpolicy="no-referrer"></a></p>'
+
+
 def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     t = L[lang]; px = PFX[lang]
     canon = BASE + path
@@ -624,7 +628,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 {col(FH[0], [("/es/recetas/" if lang == "es" else "/recipes/", t["cards"], ""), ("/search/", dict(en="Search with filters", es="Búsqueda con filtros (EN)", de="Suche mit Filtern (EN)")[lang], ""), ("/plan/", dict(en="Event planners", es="Planificadores de eventos (EN)", de="Event-Planer (EN)")[lang], ""), (fu["tools"], fn_["tools"], ""), (fu["ref"], fn_["ref"], ""), (fu["gloss"], fn_["gloss"], ""), (fu["hol"], fn_["hol"], "")] + ([("/new/", "New this month", ""), ("/standard/", "Tech card standard", "")] if lang == "en" else []))}
 {col(FH[1], [(fu["arts"], fn_["arts"], ""), (fu["learn"], fn_["learn"], ""), (fu["schools"], fn_["schools"], ""), (fu["teams"], fn_["teams"], ""), (STICKERS, dict(en="Fuego stickers", es="Stickers de Fuego", de="Fuego-Sticker")[lang], ' rel="noopener"')])}
 {col("Toquebook", [(px + "/services/", G.KIT_NAME[lang], ""), (G.APP_PATH[lang], G.NAV[lang]["app"], ""), (fu["about"], fn_["about"], ""), (CONTACT, "chef@toquebook.app", ""), ("/privacy", t["priv"], ""), ("/terms", t["terms"], "")])}</div>
-<p class="fl">{switch}</p><p>{t["foot"]}</p></div></footer></body></html>"""
+<p class="fl">{switch}</p><p>{t["foot"]}</p>{FAZIER if path in ("/", "/es/", "/de/") else ""}</div></footer></body></html>"""
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
