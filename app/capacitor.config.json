@@ -10,6 +10,6 @@
   "android": {
     "path": "../android-cap",
     "appendUserAgent": "ChefsheetApp/7",
-    "backgroundColor": "#F3F3F1"
+    "backgroundColor": "#EBEDEF"
   }
 }

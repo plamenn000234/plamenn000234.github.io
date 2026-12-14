@@ -62,10 +62,13 @@ def short(n): return split_name(n)[0]
 
 LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (tech cards and collections only)
 CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (left empty in a shallow clone)
-# Cloudflare Pages headers: versioned files (?v=hash) are cached for a year, every page gets HSTS and may not be framed
+# Cloudflare Pages headers: versioned files (?v=hash) are cached for a year, every page gets HSTS and may not be framed.
+# The full Content-Security-Policy runs in report-only mode first (from 14.12): it blocks nothing, violations go to
+# Sentry (project toquebook-site). Enforce it once a week passes with no real reports, as the app did.
 HEADERS = """/*
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: frame-ancestors 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://js-de.sentry-cdn.com https://browser.sentry-cdn.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.toquebook.app https://app.toquebook.app https://*.ingest.de.sentry.io https://eu.i.posthog.com https://eu-assets.i.posthog.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; report-uri https://o4512571812937728.ingest.de.sentry.io/api/4512571847737424/security/?sentry_key=91e8fbf9a2a910416230d9baa171c25c
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

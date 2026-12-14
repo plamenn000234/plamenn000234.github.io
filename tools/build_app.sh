@@ -29,17 +29,17 @@ printf '{"app":"toquebook"}\n' > app_dist/alive.json
 # the Android app 3.1 checks this list and downloads changed tech cards from toquebook-app.pages.dev
 cp drops.json app_dist/
 python3 tools/data_manifest.py app_dist
-# Security headers: the full Content-Security-Policy runs in report-only mode first (it blocks nothing; any
-# violation is reported to Sentry, project toquebook-app). Enforce it only after a week with no real reports.
+# Security headers. The full Content-Security-Policy ran in report-only mode from 13.12 with no reports in Sentry;
+# since 14.12 it is enforced (violations are still reported to Sentry, project toquebook-app). It covers only the
+# web app on app.toquebook.app: the Android app 3.1 serves its own built-in copy without these headers.
 cat > app_dist/_headers <<'H'
 /*
-  Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: frame-ancestors 'self'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.toquebook.app https://toquebook-app.pages.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; report-uri https://o4512571812937728.ingest.de.sentry.io/api/4512571847540816/security/?sentry_key=e6277bfff4620a8a435db1bdc4b6e3a9
+  Content-Security-Policy: frame-ancestors 'self'; default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.toquebook.app https://toquebook-app.pages.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; report-uri https://o4512571812937728.ingest.de.sentry.io/api/4512571847540816/security/?sentry_key=e6277bfff4620a8a435db1bdc4b6e3a9
 /v3/assets/*
   Cache-Control: public, max-age=31536000, immutable
 /og/*
