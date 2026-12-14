@@ -1,0 +1,182 @@
+[
+ {
+  "slug": "tech-card-template",
+  "h1": "Tech card template (Excel and PDF)",
+  "files": [
+   "toquebook-tech-card-template.xlsx",
+   "toquebook-tech-card-template.pdf"
+  ],
+  "title": "Free tech card template: Excel with scaling, printable PDF | Toquebook",
+  "desc": "A free professional tech card (technical recipe card) template: ingredients in gross and net grams, yield %, scaling to any number of portions, method with temperatures, CCP, storage and allergens.",
+  "lead": "The kitchen standard for one dish: gross and net grams, yield, a scale factor that recalculates every ingredient, numbered method with temperatures, critical control point, storage and allergens.",
+  "inside": [
+   "Ingredient table with gross (as bought) and net grams, yield % and allergens",
+   "Portions needed → every ingredient scales by itself",
+   "Ten numbered method steps with temperature, time and a check column",
+   "Critical control point, storage, plating and the 14 allergens"
+  ],
+  "columns": [
+   "Ingredient",
+   "Gross g",
+   "Net g",
+   "Yield %",
+   "Allergens",
+   "Notes",
+   "Scaled net g"
+  ],
+  "app_h": "8,700+ tech cards already written",
+  "app_p": "The free Toquebook app has 8,700+ cards written to this standard, and scales them for you."
+ },
+ {
+  "slug": "food-cost-calculator",
+  "h1": "Food cost calculator (Excel)",
+  "files": [
+   "toquebook-food-cost-calculator.xlsx"
+  ],
+  "title": "Free food cost calculator for restaurants (Excel template) | Toquebook",
+  "desc": "Free Excel food cost calculator: ingredient costs with yield, cost per portion, menu price from your target food cost % and VAT, gross profit per portion.",
+  "lead": "Enter ingredients, quantities and prices: the sheet gives the cost per portion, the menu price for your target food cost percentage with and without VAT, and the gross profit.",
+  "inside": [
+   "20 ingredient lines with price per kg or litre and yield %",
+   "Cost per portion from the number of portions",
+   "Menu price from a target food cost % (default 30 %)",
+   "Price with VAT and gross profit per portion"
+  ],
+  "columns": [
+   "Ingredient",
+   "Quantity g/ml",
+   "Price per kg/L",
+   "Yield %",
+   "Cost",
+   "Notes"
+  ],
+  "app_h": "Food cost on your phone",
+  "app_p": "The free app has a food cost and menu price calculator next to every tech card."
+ },
+ {
+  "slug": "fridge-freezer-temperature-log",
+  "h1": "Fridge and freezer temperature log (PDF and Excel)",
+  "files": [
+   "toquebook-fridge-freezer-temperature-log.pdf",
+   "toquebook-fridge-freezer-temperature-log.xlsx"
+  ],
+  "title": "Free fridge and freezer temperature log sheet (PDF, Excel) | Toquebook",
+  "desc": "Free printable HACCP temperature log for kitchen fridges and freezers: 31 days, AM and PM checks, initials and corrective action. Fridges 0 to 5 °C, freezers -18 °C.",
+  "lead": "One sheet a month for two fridges and a freezer: morning and afternoon readings, initials and the action taken when a reading is out of range.",
+  "inside": [
+   "31 days, AM and PM readings",
+   "Two fridges (0 to 5 °C) and one freezer (-18 °C or colder)",
+   "Initials and corrective action columns",
+   "Prints on one A4 page, landscape"
+  ],
+  "columns": [
+   "Day",
+   "Fridge 1 AM",
+   "Fridge 1 PM",
+   "Fridge 2 AM",
+   "Fridge 2 PM",
+   "Freezer AM",
+   "Freezer PM",
+   "Initials",
+   "Action"
+  ],
+  "app_h": "Temperature logs without paper",
+  "app_p": "The free app keeps temperature, cooling and delivery logs and prints a monthly PDF."
+ },
+ {
+  "slug": "cooling-log",
+  "h1": "Cooling log (PDF and Excel)",
+  "files": [
+   "toquebook-cooling-log.pdf",
+   "toquebook-cooling-log.xlsx"
+  ],
+  "title": "Free cooling log for cooked food (HACCP, PDF and Excel) | Toquebook",
+  "desc": "Free printable cooling log: record cooked food cooling below 10 °C within 90 minutes, core temperatures, times, initials and corrective actions.",
+  "lead": "Record every batch you cool: end of cooking, core temperature at the start and at 90 minutes, when it went into the fridge, and what you did if it was too slow.",
+  "inside": [
+   "Food and batch, cooking end time",
+   "Core temperature at start and at 90 minutes",
+   "Below 10 °C? Yes or no, time into the fridge",
+   "Initials and corrective action"
+  ],
+  "columns": [
+   "Date",
+   "Food and batch",
+   "End time",
+   "Core °C start",
+   "In chiller",
+   "Core °C 90 min",
+   "Below 10 °C?",
+   "Into fridge",
+   "Initials",
+   "Action"
+  ],
+  "app_h": "Cooling checks with timers",
+  "app_p": "In the free app every card's cooling step has a timer and the log fills itself."
+ },
+ {
+  "slug": "allergen-matrix",
+  "h1": "Allergen matrix: 14 EU allergens (Excel and PDF)",
+  "files": [
+   "toquebook-allergen-matrix.xlsx",
+   "toquebook-allergen-matrix.pdf"
+  ],
+  "title": "Free allergen matrix template: the 14 EU allergens (Excel, PDF) | Toquebook",
+  "desc": "Free allergen matrix for restaurants and caterers: 30 dishes against the 14 EU allergens, with a drop-down for 'contains' and 'may contain'. Excel and printable PDF.",
+  "lead": "Your whole menu against the 14 allergens the EU and UK require you to declare, on one sheet for the pass and front of house.",
+  "inside": [
+   "30 dish rows × 14 allergens",
+   "Drop-down: X or May contain",
+   "Checked by and date",
+   "Prints on one A4 page, landscape"
+  ],
+  "columns": [
+   "Dish",
+   "Gluten",
+   "Crustaceans",
+   "Eggs",
+   "Fish",
+   "Peanuts",
+   "Soy",
+   "Milk",
+   "Nuts",
+   "Celery",
+   "Mustard",
+   "Sesame",
+   "Sulphites",
+   "Lupin",
+   "Molluscs"
+  ],
+  "app_h": "Allergens on every card",
+  "app_p": "Every Toquebook card lists its allergens, and the free app makes an allergen matrix with a QR code for guests."
+ },
+ {
+  "slug": "order-sheet",
+  "h1": "Kitchen order sheet with par levels (Excel)",
+  "files": [
+   "toquebook-order-sheet.xlsx"
+  ],
+  "title": "Free kitchen order sheet with par levels (Excel template) | Toquebook",
+  "desc": "Free Excel order sheet for kitchens: products by section, par level, on hand, quantity to order calculated automatically, supplier and totals.",
+  "lead": "Count the stock, and the sheet tells you what to order up to your par levels, by section and supplier, with the order total.",
+  "inside": [
+   "40 product lines with a section drop-down",
+   "Par level − on hand = to order, automatically",
+   "Supplier, price per unit and line totals",
+   "Order total"
+  ],
+  "columns": [
+   "Product",
+   "Section",
+   "Unit",
+   "Par",
+   "On hand",
+   "To order",
+   "Supplier",
+   "Price",
+   "Total"
+  ],
+  "app_h": "Order lists from your menu",
+  "app_p": "The free app builds the order list for a whole menu and guest count, with trim losses, by section."
+ }
+]
