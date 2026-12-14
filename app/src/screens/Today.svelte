@@ -99,10 +99,10 @@
   <section class="hero ticket" aria-label={tx("Today's shift")}>
     <div class="ht">{#if o.lines.length}<p class="eyebrow">{tx("Current order")}</p>{/if}
       <h2>{o.lines.length ? o.name || "Order" : "Start an order"}</h2>
-      {#if o.lines.length}<p class="hs">{o.pax} guests{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
+      {#if o.lines.length}<p class="hs">{o.pax} {tx(Number(o.pax) === 1 ? "guest" : "guests")}{o.date ? " · " + new Date(o.date + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""}</p>
       {:else}<ol class="how"><li><b>{tx("Pick dishes")}</b><span>{tx("from the library or your own cards")}</span></li><li><b>{tx("Set guests")}</b><span>{tx("every gram follows")}</span></li><li><b>{tx("Get the lists")}</b><span>{tx("supplier list, prep plan, PDF")}</span></li></ol>{/if}</div>
     {#if o.lines.length || timers.list.length || nDue || nLow}<div class="kpis">
-      {#if o.lines.length}<a class="kpi press" href="#kitchen"><b class="num">{o.lines.length}</b><small>{tx("dishes ·")} {items} products</small></a>{/if}
+      {#if o.lines.length}<a class="kpi press" href="#kitchen"><b class="num">{o.lines.length}</b><small>{tx(o.lines.length === 1 ? "dish" : "dishes")} · {items} {tx(items === 1 ? "product" : "products")}</small></a>{/if}
       {#if timers.list.length}<div class="kpi hot"><b class="num">{timers.list.length}</b><small>timer{timers.list.length > 1 ? "s" : ""} running</small></div>{/if}
       {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>{tx("temperature check")}{nDue > 1 ? "s" : ""} due</small></a>{/if}
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}

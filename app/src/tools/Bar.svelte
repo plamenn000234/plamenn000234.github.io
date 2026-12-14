@@ -11,7 +11,8 @@
   s.k ??= 0; s.g ??= 100; s.dr ??= 2;
   const rows = $derived((s.rows as { n: string; ml: number | ""; a: number | "" }[]).filter((x) => +x.ml > 0));
   const vol = $derived(rows.reduce((t, x) => t + (+x.ml || 0), 0));
-  const alc = $derived(rows.reduce((t, x) => t + ((+x.ml || 0) * (+x.a || 0)) / 100, 0));
+  // ABV is a share of the volume: a typo like 400 counts as 100 %, never as more alcohol than liquid
+  const alc = $derived(rows.reduce((t, x) => t + ((+x.ml || 0) * Math.min(100, Math.max(0, +x.a || 0))) / 100, 0));
   const dil = $derived(DIL[s.k][1]);
   const water = $derived((vol * dil) / 100);
   const fin = $derived(vol + water);

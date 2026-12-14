@@ -1384,4 +1384,10 @@ export const ES: Record<string, string> = {
 "Example with numbers": "Ejemplo con números",
 "Control points": "Puntos de control",
 "Signed off": "Firmado",
+"dish": "plato",
+"dishes": "platos",
+"product": "producto",
+"products": "productos",
+"guest": "comensal",
+"guests": "comensales",
 };

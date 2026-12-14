@@ -72,6 +72,17 @@
   addEventListener("cs-save-failed", () => toast.show(tx("Not saved: this device's storage is full. Make a backup in Settings and delete old orders or logs.")));
   // the Android app (2.8+) waits for this: no call within a few seconds means a broken start, and it resets the saved copy
   try { (window as any).ChefsheetApp?.ready?.(); } catch {}
+  // phone keyboard open (the Android app shrinks the page above it): hide the bottom tabs, so search results and
+  // form fields keep the little height that is left; they come back when the keyboard closes
+  let fullH = innerHeight;
+  const kbCheck = () => {
+    const h = Math.min(innerHeight, visualViewport?.height ?? innerHeight), el = document.activeElement as HTMLElement | null;
+    const typing = !!el?.matches?.("input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=file]),textarea,[contenteditable=true]");
+    if (!typing && h > fullH * 0.85) fullH = Math.max(h, innerHeight);
+    document.documentElement.classList.toggle("kb", typing && h < fullH * 0.8 && innerWidth < 700);
+  };
+  addEventListener("resize", kbCheck); visualViewport?.addEventListener("resize", kbCheck);
+  addEventListener("focusin", () => setTimeout(kbCheck, 350)); addEventListener("focusout", () => setTimeout(kbCheck, 50));
   addEventListener("keydown", (e) => { if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !(e.target as HTMLElement)?.closest("input,textarea,select")) { e.preventDefault(); searching = true; } });
 </script>
 {#if rt.view !== "guest" && rt.view !== "station"}<TopBar onsearch={() => (searching = true)} />{/if}

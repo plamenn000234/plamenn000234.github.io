@@ -118,6 +118,28 @@ await test("back from a card returns to the previous screen", async () => {
   await page.screenshot({ path: "cap-shots/tools.png" });
 });
 
+// 3.1.1 on phones: the keyboard was taken off the page twice (Capacitor's SystemBars and our own insets), the page
+// shrank to a strip under the search field and the results seemed gone. The page must lose about one keyboard of height.
+await test("typing in search: the page shrinks once for the keyboard, results stay in view", async () => {
+  await page.evaluate(() => { location.hash = "#recipes"; });
+  const inp = page.locator('input[aria-label="Search recipes"]'); await inp.waitFor({ timeout: 20000 });
+  const h0 = await page.evaluate(() => innerHeight), dpr = await page.evaluate(() => devicePixelRatio);
+  adb("shell uiautomator dump /sdcard/ui.xml"); const ui = adb("shell cat /sdcard/ui.xml");
+  const wv = ui.match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  check(wv, "no WebView in the screen dump");
+  const box = await inp.boundingBox();
+  adb(`shell input tap ${Math.round(+wv[1] + (box.x + 40) * dpr)} ${Math.round(+wv[2] + (box.y + box.height / 2) * dpr)}`);
+  await sleep(2500);
+  await inp.pressSequentially("Pickled gar", { delay: 30 }); await sleep(1500);
+  const r = await page.evaluate(() => ({ h: innerHeight, kb: document.documentElement.classList.contains("kb"), rows: [...document.querySelectorAll("main .list > *")].filter((e) => { const b = e.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; }).length }));
+  try { adb("shell screencap -p /sdcard/k.png"); adb("pull /sdcard/k.png cap-shots/keyboard-search.png"); } catch {}
+  console.log("     page height " + h0 + " -> " + r.h + " with the keyboard, " + r.rows + " result rows in view, tabs hidden: " + r.kb);
+  adb("shell input keyevent KEYCODE_BACK"); await sleep(1000);
+  if (r.h > h0 * 0.95) { console.log("     the emulator showed no on-screen keyboard: nothing to measure"); return; }
+  check(r.h > h0 * 0.42, `the page shrank from ${h0} to ${r.h} px: the keyboard is taken off twice`);
+  check(r.rows >= 1, "no search result in view above the keyboard");
+});
+
 // A stand-in for the server (toquebook-app.pages.dev): the built-in files, with one tech card changed.
 await test("new tech cards from the server: downloaded in the background, used from the next start, also offline", async () => {
   const dist = new URL("../../cap_dist/", import.meta.url);
