@@ -376,13 +376,25 @@
   .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pad { padding: 20px 0; }
-  /* phones: the dish picture and the numbers take a third of the screen, not all of it; ingredients come sooner */
+  /* phones: grams on the first screen. Compact ticket (no serial line, the batch is in the pass anyway), one-line
+     section label, smaller title, allergens on one row; ingredients start right under the scaler */
   @media (max-width: 600px) {
-    .art :global(.dish) { width: 44px !important; height: 44px !important; animation: none; }
-    .pass { margin-top: 12px; } .pass div { padding: 8px 6px; } dd { font-size: 20px; }
-    .acts { margin-top: 12px; gap: 8px; flex-wrap: nowrap; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+    .back { margin: 6px 0 6px; }
+    .rt { padding: 12px 14px 12px; margin: 2px 0 12px; } .rt .serial { display: none; }
+    .art :global(.dish) { width: 40px !important; height: 40px !important; animation: none; }
+    .hd { column-gap: 12px; } .hd .art { grid-row: 1 / span 2; }
+    .hd .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    h1 { font-size: clamp(24px, 6.8vw, 30px); line-height: 1.04; }
+    .sub { font-size: 14px; line-height: 1.3; }
+    .pass { margin-top: 10px; } .pass div { padding: 6px 4px; } dd { font-size: 19px; }
+    .pass div.k { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 6px 4px; }
+    .pass div.k .algs { padding-top: 0; }
+    .pass div.alg:has(.algs) dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .acts { margin-top: 10px; gap: 8px; flex-wrap: nowrap; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
     .cookb { padding: 0 14px 0 10px; } .rb { flex: none; }
-    .scaler .lb { display: none; } .scaler { gap: 8px 10px; padding: 8px 10px; } .qk button { min-width: 38px; padding: 7px 6px; }
+    .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
+    .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
+    .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .comp h3 { margin: 0 0 4px; }
     .scaler.stuck { padding: 6px 10px; gap: 8px; } .scaler.stuck .qk, .scaler.stuck .fx { display: none; }
   }
   .scaler.stuck .fx { display: none; }

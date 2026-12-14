@@ -749,7 +749,7 @@ await test("recipes without a product: no mushrooms", async () => {
 
 await test("what's new: card on Today for an updated app, gone after Got it; not on a first start", async () => {
   let p = await page({ tour: true }); await p.goto(BASE); await ready(p); assert(await p.locator(".news").count() === 0, "news on a first start");
-  p = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); localStorage.setItem("cs-account", JSON.stringify({ asked: true })); } } }); await p.goto(BASE); await ready(p);
+  p = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); localStorage.setItem("bb-first", "2026-01-01"); localStorage.setItem("cs-account", JSON.stringify({ asked: true })); } } }); await p.goto(BASE); await ready(p);
   await p.click(".news .nl"); await p.waitForSelector(".news li"); await p.click(".news button:has-text('Got it')"); await p.reload(); await ready(p);
   assert(await p.locator(".news").count() === 0, "news still shown"); assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -1181,7 +1181,7 @@ await test("simple screens: 4 recipe actions, the rest under More; allergens up 
   assert(await p.locator(".acts > *").count() === 4, "recipe actions " + await p.locator(".acts > *").count());
   await p.waitForSelector(".pass .alg:has-text('Sesame')");
   assert(await p.locator(".menu").count() === 0, "menu open"); await p.click("button[aria-label='More']"); await p.waitForSelector(".menu button:has-text('Service card')");
-  const n = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); localStorage.setItem("cs-account", JSON.stringify({ asked: true })); } } }); await n.goto(BASE); await ready(n);
+  const n = await page({ init: () => { if (!sessionStorage.y) { sessionStorage.y = 1; localStorage.removeItem("bb-news3"); localStorage.setItem("bb-first", "2026-01-01"); localStorage.setItem("cs-account", JSON.stringify({ asked: true })); } } }); await n.goto(BASE); await ready(n);
   await n.click(".news .nl"); await n.waitForSelector(".news li"); assert(await n.locator(".news li").count() <= 3, "news items");
   assert(p.errors.length === 0 && n.errors.length === 0, p.errors.concat(n.errors).join("; "));
 });
@@ -1199,8 +1199,12 @@ await test("error reports: a crash is sent once with version and screen, not whe
 });
 
 await test("launch simplicity: team and community hidden until turned on; one question about usage counts", async () => {
-  const d1 = await page(); await d1.goto(BASE + "#today"); await ready(d1); await d1.waitForSelector(".hero"); await d1.waitForSelector(".ask:has-text('Help make Toquebook better?')"); // asked on the first day (Plamen 09.12)
-  const old = { init: () => { if (!localStorage.getItem("bb-first")) localStorage.setItem("bb-first", "2026-01-01"); } };
+  // asked on the first day (Plamen 09.12), after the tour and the first opened card (14.12): one thing at a time
+  const d1 = await page({ tour: true }); await d1.goto(BASE + "#today"); await ready(d1); await d1.waitForSelector(".hero");
+  assert(await d1.locator(".ask:has-text('Help make Toquebook better?')").count() === 0, "ask together with the tour");
+  await d1.evaluate(() => localStorage.setItem("bb-tour3", "1")); await d1.goto(BASE + "#r-43fc74fc"); await d1.waitForSelector(".ing li");
+  await d1.goto(BASE + "#today"); await d1.reload(); await ready(d1); await d1.waitForSelector(".ask:has-text('Help make Toquebook better?')");
+  const old = { init: () => { if (!localStorage.getItem("bb-first")) { localStorage.setItem("bb-first", "2026-01-01"); localStorage.setItem("bb-recent", JSON.stringify(["43fc74fc"])); } } };
   const p = await page(old); await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".ask:has-text('Help make Toquebook better?')");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/ask-stats.png" });
   await p.click(".ask button:has-text('No, thanks')"); assert(await p.locator(".ask").count() === 0, "ask stays");
