@@ -1198,6 +1198,12 @@ await test("error reports: a crash is sent once with version and screen, not whe
   assert(!r.errors.some((x) => x.msg.includes("test off " + RUN)), "sent while turned off");
 });
 
+await test("site link: #r-id?p=80 opens the card scaled to 80 portions", async () => {
+  const p = await page(); await p.goto(BASE + "#r-43fc74fc?p=80"); await p.waitForSelector(".ing li");
+  assert(await p.locator(".scaler input").inputValue() === "80", "portions " + await p.locator(".scaler input").inputValue());
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("launch simplicity: team and community hidden until turned on; one question about usage counts", async () => {
   // asked on the first day (Plamen 09.12), after the tour and the first opened card (14.12): one thing at a time
   const d1 = await page({ tour: true }); await d1.goto(BASE + "#today"); await ready(d1); await d1.waitForSelector(".hero");

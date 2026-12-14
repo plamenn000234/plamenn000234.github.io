@@ -59,7 +59,9 @@
     const rr = r; d = null; err = false; got = new Set(); done = new Set(); editNote = false;
     noteAt = rr && untrack(() => noteOf(rr.id)) ? "top" : "bottom";
     if (!rr) return;
-    p = scaleMem.get(rr.id) || rr.N; untrack(() => { seen(rr.id); lifeHit("card"); });
+    // a link from the site carries the portions the cook set there: #r-id?p=80
+    const qp = Math.round(Number(untrack(() => router.route.q.get("p"))));
+    p = (qp >= 1 && qp <= 5000 ? qp : 0) || scaleMem.get(rr.id) || rr.N; untrack(() => { seen(rr.id); lifeHit("card"); });
     detail(rr).then((x) => { if (r === rr) d = x || { c: [] }; }).catch(() => (err = true));
     window.scrollTo(0, 0);
   });
