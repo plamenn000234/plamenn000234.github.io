@@ -8,6 +8,7 @@ number and its unit on one line ("4 °C", "12 h") in method steps and storage li
 import re
 
 POLISH_CSS = r"""
+.ingapp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line)}.ingapp small{flex-basis:100%;color:var(--muted);font-size:13px}.ingapp .pc{font-variant-numeric:tabular-nums}@media print{.ingapp{display:none}}
 /* ---- polish 09.12: one system ---- */
 button,input,select,textarea{font-family:inherit}
 html{-webkit-tap-highlight-color:transparent}
