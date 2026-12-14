@@ -1363,6 +1363,11 @@ def main():
     with open(os.path.join(OUT, "_redirects"), "w") as f:
         # link posters moved: site ones to /og-site/, tech card ones to the app project (see CARD_OG_DIR)
         f.write("/og/home.jpg /og-site/home.jpg 301\n/og/tools.jpg /og-site/tools.jpg 301\n")
+        # short links for posts and outreach: Google Play with a UTM tag per channel (Play Console > acquisition > UTM)
+        play = "https://play.google.com/store/apps/details?id=app.chefsheet&referrer=utm_source%3D{}%26utm_medium%3D{}%26utm_campaign%3Dfree_dec26"
+        for path, src, med in (("reddit", "reddit", "post"), ("li", "linkedin", "post"), ("fb", "facebook", "group"),
+                               ("tg", "telegram", "group"), ("wa", "whatsapp", "group"), ("school", "schools", "email")):
+            f.write(f"/{path} {play.format(src, med)} 302\n")
         f.write("".join(f"{o} {n} 301\n{o.rstrip('/')} {n} 301\n" for o, n in sorted(set(redir))))
         # The splat rule must stay LAST: Cloudflare Pages counts every rule after the first
         # dynamic one as dynamic (limit 100) and silently drops the rest.
