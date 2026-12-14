@@ -5,11 +5,21 @@
   "server": {
     "hostname": "app.toquebook.app",
     "androidScheme": "https",
-    "allowNavigation": ["plamenn000234.github.io"]
+    "allowNavigation": [
+      "plamenn000234.github.io"
+    ]
   },
   "android": {
     "path": "../android-cap",
     "appendUserAgent": "ChefsheetApp/7",
     "backgroundColor": "#EBEDEF"
+  },
+  "ios": {
+    "path": "../ios",
+    "scheme": "App",
+    "appendUserAgent": "ToquebookiOS/1",
+    "backgroundColor": "#EBEDEF",
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
   }
 }

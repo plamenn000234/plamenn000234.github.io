@@ -81,7 +81,8 @@ export async function googleButton(el: HTMLElement, done: (u: User) => void) {
     b.onclick = () => { (window as any).chefsheetGoogle = (tok: string) => tok && signInWith(tok).then(done).catch((e) => toast.show(errText(e))); A.googleSignIn(id); };
     el.replaceChildren(b); return true;
   }
-  if (document.documentElement.classList.contains("native")) return false;
+  // in-app web views may not show Google's sign-in page (the iPhone app gets its own sign-in)
+  if (document.documentElement.classList.contains("native") || (window as any).Capacitor?.getPlatform?.() === "ios") return false;
   try {
     const g = await loadGis();
     g.accounts.id.initialize({ client_id: id, callback: (r: any) => signInWith(r.credential).then(done).catch((e) => toast.show(errText(e))) });

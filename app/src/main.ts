@@ -22,7 +22,9 @@ addEventListener("vite:preloadError", (e) => {
 });
 
 // The app now lives at app.toquebook.app; the old address hands over the saved data once and then forwards.
-moveHome().then((away) => {
+// The iPhone app: its native bridge first, so every screen finds it like the Android one.
+const iosReady = (window as any).Capacitor?.getPlatform?.() === "ios" ? import("./core/ios").then((m) => m.installIOS()).catch(() => {}) : Promise.resolve();
+iosReady.then(moveHome).then((away) => {
   if (away) return;
   migrate();
   applyTheme();
