@@ -19,7 +19,7 @@
   /* the word mark: the app icon's orange dot, then the name in the heading face (theme switch lives in Settings, deep analysis 10.12 item 6) */
   .logo { gap: 7px; }
   .logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: -10px; }
-  .logo b { font: 800 25px/1 var(--f-head); letter-spacing: -.01em; }
+  .logo b { font: 800 25px/1 var(--f-mark); letter-spacing: -.01em; }
   .nav { display: none; }
   .sbtn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--muted); padding: 0 14px; font-size: 14px; text-align: left; transition: box-shadow .2s; }
   .sbtn:active { box-shadow: inset 0 0 0 2px var(--ink); }
