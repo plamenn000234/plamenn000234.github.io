@@ -17,6 +17,8 @@ const [RID, RNAME] = idx.r[0];
 
 let fails = 0;
 async function test(name, fn) {
+  // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
+  if (page?.isClosed()) { try { await sleep(3000); page = await connect(); } catch {} }
   try { await Promise.race([fn(), sleep(150000).then(() => { throw new Error("took over 150 s"); })]); console.log("ok   " + name); }
   catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
 }
