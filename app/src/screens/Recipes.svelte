@@ -168,7 +168,7 @@
   .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--gap)) 4px; padding: 2px var(--gap) 4px; }
   .chips::-webkit-scrollbar { display: none; }
   /* one chip for filters and labels, the same on the site: a ruled tab, filled in ink when on (deep analysis 10.12 item 8) */
-  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: transform .15s var(--ease), background .15s; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: transform .15s var(--ease), background .15s; }
   .chip:active { transform: scale(.95); }
   .chip.on { background: var(--ink); color: var(--bg); box-shadow: none; }
   .chip.sea { font-weight: 600; } .chip.sea :global(svg) { color: var(--accent); }

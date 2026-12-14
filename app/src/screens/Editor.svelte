@@ -126,7 +126,7 @@
   .ir .q { text-align: right; font-variant-numeric: tabular-nums; }
   .x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
   .al { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; }
   .chip i { font-style: normal; font-size: 12px; color: var(--muted); }
   .chip.on { background: var(--ink); color: var(--bg); box-shadow: none; } .chip.on i { color: inherit; opacity: .7; }
   .end { margin: 18px 0 8px; align-items: center; }

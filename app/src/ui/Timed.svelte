@@ -15,8 +15,8 @@
 {#each parts as p}{#if p.sec}<span class="nb"><button type="button" class="tm" onclick={(e) => { e.stopPropagation(); timers.add(p.sec!, label ? label + " · " + p.t : p.t, ctx); }}><Icon name="timer" size={14} />{p.t}</button>{p.tail}</span>{:else}{p.t}{/if}{/each}
 <style>
   .nb { white-space: nowrap; }
-  /* a 44 px tap area around the time (wet hands, gloves) without changing how the text looks */
-  .tm { position: relative; } .tm::after { content: ""; position: absolute; inset: -12px -6px; }
   .tm { position: relative; display: inline-flex; align-items: center; gap: 3px; border: 0; border-bottom: 1px dashed var(--accent); background: transparent; color: var(--accent); padding: 0 1px; font: inherit; font-weight: 600; }
-  .tm::after { content: ""; position: absolute; inset: -9px -4px; } /* bigger tap area for wet hands, same look */
+  /* a 40 px tap area around the time (wet hands, gloves) without changing how the text looks; not 44, so it does not
+     reach into the next line of the step, where a tap ticks the step off */
+  .tm::after { content: ""; position: absolute; inset: -10px -6px; }
 </style>

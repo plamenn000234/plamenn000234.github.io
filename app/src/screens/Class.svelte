@@ -238,7 +238,7 @@
   .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
   .sub2 { font-size: 13px; font-weight: 600; color: var(--ink-2); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--surface); font-size: 13px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border-radius: 999px; background: var(--surface); font-size: 13px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
   .chip.on { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); } .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .tw { overflow-x: auto; margin: 0 -4px; }
   .pt { border-collapse: collapse; width: 100%; font-size: 13.5px; }
