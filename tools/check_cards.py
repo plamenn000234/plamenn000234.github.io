@@ -51,3 +51,31 @@ print('recipes',len(R),'dup ids',len(ids)-len(set(ids)))
 print(dict(prob)); print(ex)
 hard = {k: v for k, v in prob.items() if k in ('no file', 'no detail', 'no sections', 'no ingredients', 'no steps', 'empty ingredient name', 'bad qty', 'empty step', 'batch<1', 'markdown escape', 'TTK abbreviation', 'per 100 g impossible', 'broken link', 'duplicate name', 'no °C in method')}
 if hard or len(ids) != len(set(ids)): raise SystemExit('FAILED: ' + str(hard))
+
+# 14.12.2026 tech card standard (tools/recipes/STANDARD.md) for NEW cards: at least 4 steps, the last step says how to
+# serve, use or store it, meat and poultry state a core temperature, and no vague amounts. Cards that broke a rule on
+# 14.12 are listed in tools/card-standard-baseline.json and are rewritten in batches; a card that is not listed must pass.
+SERVE = re.compile(r'^\s*(to (serve|use|plate|finish|hold|store|send|portion|present|pass)|serve|plate|store|hold|portion|send|use|label|keep|dress|garnish|pipe|present|pass)\b', re.I)
+MEAT = re.compile(r'\b(beef|veal|lamb|mutton|pork|chicken|duck|turkey|goose|guinea fowl|quail|pigeon|venison|rabbit|mince|minced|sausage|lardons?|bacon|ham hock|oxtail|short rib|brisket|tenderloin|sirloin|ribeye|rib-eye|loin|shoulder|belly|thigh|leg of|breast of|kidney|liver|offal|goat(?!\x27?s? (?:cheese|milk|curd|yoghurt|yogurt))|boar|pheasant|partridge|grouse)\b', re.I)
+CURED = re.compile(r'\b(carpaccio|tartare|tartar|crudo|sauce|cured|prosciutto|serrano|jam[oó]n|parma|salami|chorizo|pancetta|bresaola|ham\b|smoked salmon|stock|fond|jus|consomm|demi|bone broth|glace)\b', re.I)
+NOTMEAT = re.compile(r'stock|broth|fond|\bjus\b|fat\b|dripping|gelatin|glace|bouillon|marrow|powder|seasoning|cured|smoked|ham\b|salami|chorizo|pancetta|prosciutto|bacon', re.I)  # ingredients that need no core temperature
+VAGUE = re.compile(r'\b(a pinch|pinch of|a little|to taste|a handful|handful of|a splash|a dash|a drizzle|some|as needed|q\.?s\.?)\b', re.I)
+std = collections.defaultdict(list)
+for a in R:
+    rid, f = a[0], a[2]; x = (cache.get(F[f][1]) or {}).get(rid)
+    if not x or rid in NOT_FOOD: continue
+    secs = x.get('c') or []; steps = [str(st) for s in secs for st in s[3]]
+    if len(steps) < 4: std['fewer than 4 steps'].append(rid)
+    if steps and not SERVE.search(steps[-1]): std['last step does not serve, use or store'].append(rid)
+    ings = ' '.join(str(i[0]) for s in secs for i in s[2] if not NOTMEAT.search(str(i[0])))
+    if not (a[11] if len(a) > 11 else 0) and MEAT.search(ings) and not CURED.search(a[1]) and not re.search(r'\bcore\b', ' '.join(steps), re.I): std['meat without a core temperature'].append(rid)
+    amts = ' '.join(f'{i[0]} {i[1]}' for s in secs for i in s[2] if not isinstance(i[1], (int, float)))
+    if VAGUE.search(amts): std['vague amount'].append(rid)
+BASE_F = 'tools/card-standard-baseline.json'
+if os.environ.get('CARD_BASELINE') == 'write':
+    json.dump({k: sorted(v) for k, v in sorted(std.items())}, open(BASE_F, 'w'), indent=0); print('baseline written', {k: len(v) for k, v in std.items()})
+base = json.load(open(BASE_F)) if os.path.exists(BASE_F) else {}
+new = {k: [i for i in v if i not in set(base.get(k, []))] for k, v in std.items()}
+new = {k: v for k, v in new.items() if v}
+print('standard (old cards still to rewrite):', {k: len(v) for k, v in std.items()})
+if new: raise SystemExit('FAILED card standard (new or changed cards): ' + json.dumps({k: v[:10] for k, v in new.items()}))

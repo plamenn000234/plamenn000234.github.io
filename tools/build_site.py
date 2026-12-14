@@ -143,26 +143,37 @@ def comp_name(n):  # "BEEF, SEARED → 690 g" -> "Beef, seared → 690 g"
     return (head.capitalize() if head == head.upper() else head) + sep + tail
 
 
-TM_RE = re.compile(r"(\d+(?:[.,]\d+)?|½)(?:\s*(?:–|-|to)\s*(\d+(?:[.,]\d+)?))?\s*(hours?|hrs?|h|minutes?|mins?|min|seconds?|secs?|sec|s)(?![\w])")
 SEEN = {}
 SEEN_T = set()
-
-
-def total_secs(steps):  # the times written in the method (same pattern as the app's timers), upper end of a range
-    tot = 0
-    for st in steps:
-        for m in TM_RE.finditer(st):
-            v = 0.5 if m.group(1) == "½" else float((m.group(2) or m.group(1)).replace(",", "."))
-            u = m.group(3)
-            sec = v * 3600 if u.startswith("h") else v * 60 if u.startswith("m") else v
-            if 0 < sec <= 172800: tot += sec
-    return int(tot)
 
 
 def nv(v, i):  # nutrition cell: grams with one decimal, kcal whole
     try: v = float(v)
     except (TypeError, ValueError): return e(v)
     return f"{round(v)}" if i == 3 else f"{round(v, 1):g}"
+
+
+# Total and hands-on time, the same estimate as the app's cardTime (app/src/core/cardinfo.ts): storage and safety limits
+# ("keeps 72 h", "use within 3 days") are not working time, waiting steps (rest, chill, bake, braise) are not hands-on.
+CT_NUM = r"(\d+(?:[.,]\d+)?)"
+CT_DUR = re.compile(CT_NUM + r"(?:\s*(?:–|-|to)\s*" + CT_NUM + r")?\s*(min(?:ute)?s?|h|hrs?|hours?|days?)\b", re.I)
+CT_NOT = re.compile(r"(keeps?|store[sd]?|use within|shelf life|hold(?:s|ing)?(?: hot)?|label|use[- ]by|within|no longer than|up to|at least \d+ ?(?:min|s)\b at|discard)[^.;]*", re.I)
+CT_WAIT = re.compile(r"\b(rest|marinat|chill|refrigerat|prove|proof|rise|overnight|brine|cure|set\b|sets|setting|cool|infuse|steep|soak|freeze|ferment|age|mature|drain|dry|hang|macerat|leave|stand|sous[- ]vide|bath|braise|simmer|bake|roast|oven|slow[- ]cook|confit|smok|steam|poach|regenerat|stew)", re.I)
+
+
+def card_time(steps):
+    """(total, hands-on) minutes from the times written in the method."""
+    total = wait = 0
+    for s0 in steps:
+        if re.match(r"(?i)to serve", s0): continue
+        st = CT_NOT.sub("", s0); m = 0
+        for x in CT_DUR.finditer(st):
+            v = float((x.group(2) or x.group(1)).replace(",", ".")); u = x.group(3).lower()
+            m += v if u[0] == "m" else v * 60 if u[0] == "h" else v * 1440
+        if re.search(r"(?i)overnight", st) and m < 480: m = 720
+        m = min(m, 96 * 60); total += m
+        if CT_WAIT.search(st) or m >= 120: wait += m
+    return round(total), round(total - wait)
 
 
 def iso_dur(sec):
@@ -445,7 +456,7 @@ function go(){var k=+r.value/n;o.textContent=r.value;document.querySelectorAll('
 ps.forEach(function(b){b.addEventListener('click',function(){r.value=b.dataset.p;r.dispatchEvent(new Event('input',{bubbles:true}))})});go()})();
 (function(){var i=document.getElementById('px');if(!i)return;var n=+i.dataset.n,p=n,L=document.documentElement.lang||'en';function f(g){if(!(g>0))return'–';if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
 var pre=[].slice.call(document.querySelectorAll('.pre button'));
-function set(v,typed,init){v=Math.round(v);if(!(v>=1&&v<=5000)){i.classList.add('bad');return}if(!init&&window.tq1)tq1('site:scale');i.classList.remove('bad');p=v;if(!typed)i.value=v;var k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){var g=+c.dataset.g*k,e=+c.dataset.e||0,q=e?g/e:0;c.textContent=f(g)+(q>=.75?' (≈ '+(q<10?Math.round(q*2)/2:Math.round(q))+(document.documentElement.lang=='es'?' uds.)':' pcs)'):'')});document.querySelectorAll('.pc').forEach(function(c){c.textContent=Math.max(1,Math.round(+c.dataset.n*k))});pre.forEach(function(b){b.classList.toggle('on',+b.dataset.p==p)});try{history.replaceState(null,'',p==n?location.pathname:'?p='+p)}catch(e){}}
+function set(v,typed,init){v=Math.round(v);if(!(v>=1&&v<=5000)){i.classList.add('bad');return}if(!init&&window.tq1)tq1('site:scale');i.classList.remove('bad');p=v;if(!typed)i.value=v;var k=p/n;document.querySelectorAll('[data-g]').forEach(function(c){var g=+c.dataset.g*k,e=+c.dataset.e||0,q=e?g/e:0;c.textContent=f(g)+(q>=.75?' (≈ '+(q<10?Math.round(q*2)/2:Math.round(q))+(document.documentElement.lang=='es'?' uds.)':' pcs)'):'')});document.querySelectorAll('.pc').forEach(function(c){c.textContent=Math.max(1,Math.round(+c.dataset.n*k))});document.querySelectorAll('a[data-app]').forEach(function(a){a.href=a.dataset.app+(p==n?'':'?p='+p)});pre.forEach(function(b){b.classList.toggle('on',+b.dataset.p==p)});try{history.replaceState(null,'',p==n?location.pathname:'?p='+p)}catch(e){}}
 function step(d){var s=p<20?1:p<100?5:10;set(d>0?Math.floor(p/s)*s+s:Math.ceil(p/s)*s-s)}
 i.addEventListener('input',function(){if(i.value!=='')set(+i.value,1)});i.addEventListener('change',function(){if(!(+i.value>=1&&+i.value<=5000)){i.classList.remove('bad');i.value=p}});
 document.querySelectorAll('.pm').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.k)})});pre.forEach(function(b){b.addEventListener('click',function(){set(+b.dataset.p)})});
@@ -512,15 +523,15 @@ RW = {  # tech card page words
                nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
                scale="All grams follow. In the app: order lists, cost, cook mode with timers.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
                cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
-               title="{t} — tech card for {N} portions | Toquebook", desc="{t}: professional tech card for {N} portions{g}. Grams, method, allergens{a}{k}.",
-               c_title="{f}: {n} professional tech cards | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
+               title="{t} recipe in grams, {N} portions | Toquebook", t2="{t} recipe in grams | Toquebook", desc="{t} recipe for {N} portions{g}, every ingredient in grams. Chef's method, allergens{a}{k}. Scale it to any batch.",
+               c_title="{f}: {n} professional recipes in grams | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
                c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
     "es": dict(tc="Fichas técnicas", portions="raciones", batch="1 tanda", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
                nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
                scale="Todos los gramos se ajustan. En la app: listas de pedido, escandallo, modo cocina con temporizadores.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
                cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
-               title="{t}: ficha técnica para {N} raciones | Toquebook", desc="{t}: ficha técnica profesional para {N} raciones{g}. Gramos, elaboración, alérgenos{a}{k}.",
-               c_title="{f}: {n} fichas técnicas profesionales | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
+               title="{t}: receta en gramos, {N} raciones | Toquebook", t2="{t}: receta en gramos | Toquebook", desc="Receta de {t} para {N} raciones{g}, todo en gramos. Elaboración de chef, alérgenos{a}{k}. Escálala a cualquier tanda.",
+               c_title="{f}: {n} recetas profesionales en gramos | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
                c_lead="{n} fichas técnicas en gramos con rendimientos, alérgenos y nutrición.",
                alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Sulfitos", "Altramuces", "Moluscos"]),
 }
@@ -946,6 +957,7 @@ def main():
         pic = LK.dish_kind(split_name(name)[0], folders[fi][0], lines, idx["products"], diet)  # the dish, not its collection
         dietw = R["vegan"] if diet == 2 else R["veg"] if diet == 1 else ""
         comps, ing_ld, steps_ld = [], [], []
+        page_url = BASE + url_of(rid, lang); sn = 0  # steps are numbered across components: #step-1, #step-2 … (HowToStep.url)
         for ci, c in enumerate(d.get("c", [])):
             cname, csteps = (tx["c"][ci][0], tx["c"][ci][1]) if tx else (c[0], c[3])
             trs = []
@@ -961,9 +973,10 @@ def main():
                     amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"
                     if not y: ing_ld.append(f"{x[1]} {iname}")
                 trs.append(f'<tr{" class=y" if y else ""}><td>{e(iname)}</td>{amt}</tr>')
-            st = "".join(f"<li>{P.units_nbsp(e(z))}</li>" for z in csteps)
+            st = "".join(f'<li id="step-{sn + i + 1}">{P.units_nbsp(e(z))}</li>' for i, z in enumerate(csteps))
             many = cname and len(d["c"]) > 1
-            steps_ld += [{"@type": "HowToStep", "name": step_name(z), "text": (cname + ": " if many else "") + z} for z in csteps]
+            steps_ld += [{"@type": "HowToStep", "name": step_name(z), "text": (cname + ": " if many else "") + z, "url": f"{page_url}#step-{sn + i + 1}"} for i, z in enumerate(csteps)]
+            sn += len(csteps)
             hd = f"<h3>{pcs(e(comp_name(cname)))}</h3>" if many else ""
             real = [x for x in c[2] if not re.match(r"^(cooked |total )?yield", x[0], re.I)]
             comps.append(((hd + f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>') if real else "", (hd + f'<ol class="steps">{st}</ol>') if st else ""))
@@ -990,7 +1003,9 @@ def main():
         if tt in SEEN[lang]: tt += " (" + (sub if lang == "en" and sub else rid) + ")"  # two cards with the same name in one collection
         SEEN[lang].add(tt)
         # search results show ~60 characters of a title and ~155 of a description: the facts go first, the long parts go when they do not fit
-        title = R["title"].format(t=tt, N=N)
+        tq = re.sub(r" · ([^·()]+)$", r" (\1)", tt)  # "Beurre Noisette · Brown Butter" reads as "Beurre Noisette (Brown Butter) recipe"
+        title = R["title"].format(t=tq, N=N)
+        if len(title) > 65: title = R["t2"].format(t=tq)  # 14.12 item 9: people search "… recipe", keep the word when it fits
         if len(title) > 65: title = tt + " | Toquebook"
         if len(title) > 65:  # still long: cut the name at a word, keep the brand
             cut = tt[:52].rsplit(" ", 1)[0].rstrip(" ·,(") + "…"
@@ -1004,8 +1019,10 @@ def main():
         if len(desc) > 158: desc = desc[:155].rsplit(" ", 1)[0].rstrip(" ,·:") + "…"
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": nlab(a, lang), "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{pic}.webp"}
-        secs = total_secs([z for c in d.get("c", []) for z in c[3]])
-        if secs >= 60: ld["totalTime"] = iso_dur(secs)
+        tot_m, act_m = card_time([z for c in d.get("c", []) for z in c[3]])
+        if tot_m >= 1: ld["totalTime"] = iso_dur(tot_m * 60)
+        if act_m >= 5 and tot_m - act_m >= 5:  # Google reads prep + cook as a pair; only when the method shows both clearly
+            ld["prepTime"] = iso_dur(act_m * 60); ld["cookTime"] = iso_dur((tot_m - act_m) * 60)
         ld["datePublished"] = PUBLISHED
         nup = (d.get("nu") or {}).get("p")
         if kcal:
@@ -1029,14 +1046,19 @@ def main():
         lk = [b for b in (BYID.get(x) for x in d.get("ln") or []) if b and (lang != "es" or b[0] in ES)]
         lnk = (f'<h3>{dict(en="Tech cards used here", es="Fichas técnicas que se usan aquí").get(lang, "")}</h3><ul class="list">' + "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}</a></li>' for b in lk) + "</ul>") if lk else ""
         SW = CARDW[lang]
+        # 14.12 item 14: the step from a page read on the phone to the app, at the portions the cook just set (s.js updates the link)
+        IA = dict(en=("Open in the app at {n} portions", "Grams for any batch, offline at the pass. Free, no ads."),
+                  es=("Abrir en la app con {n} raciones", "Gramos para cualquier tanda, sin conexión en la cocina. Gratis, sin anuncios."))[lang]
+        ing_app = (f'<div class="ingapp"><a class="btn p" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{IA[0].format(n=f'<span class="pc" data-n="{N}">{N}</span>')}</a>'
+                   + (f'<a class="btn" href="{PLAY}" rel="noopener">{L[lang]["play"]}</a>' if PLAY_LIVE else "") + f'<small>{IA[1]}</small></div>')
         algc = "".join(f'<span class="chip al"><b>{n_}</b>{e(x)}</span>' for n_, x in zip(alg_nums, alg_names))
         jump = "".join(f'<a href="#{k}">{v}</a>' for k, v in (("ing", R["ing"]), ("met", R["method"]), ("alg", R["allergens"])) + ((("nut", R["nutr"]),) if nut else ()))
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
 <header class="rh"><div class="rht"><p class="ser">TQ-{rid[:5].upper()} · {e(fname.upper())} · BASE {N}</p><h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>{f'<div class="meta">{algc}</div>' if algc else ''}{f'<p class="yl">{e(yl)}</p>' if yl else ''}</div><img class="ico rhi" src="/img/dish/{pic}.webp" alt="" width="128" height="128"></header>
 <div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><span class="stp"><button class="pm" type="button" data-k="-1" aria-label="{SW[3]}">−</button><input id="px" type="number" min="1" max="5000" inputmode="numeric" value="{N}" data-n="{N}"><button class="pm" type="button" data-k="1" aria-label="{SW[4]}">+</button></span><span class="pre">{"".join(f'<button type="button" data-p="{x}">{x}</button>' for x in (10, 20, 50, 100, 250))}</span><span class="note">{R["scale"]}</span><span class="sact"><button class="btn sh" type="button" data-share="{e(SW[1])}">{SW[0]}</button><button class="btn pr" type="button" onclick="print()">{R["print"]}</button></span></div>
-<div class="acts cact"><a class="btn" href="{APP3}#r-{rid}">{G.CARD[lang]["app"]}</a><button class="btn" type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div>
+<div class="acts cact"><a class="btn" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{G.CARD[lang]["app"]}</a><button class="btn" type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div>
 <nav class="rj" aria-label="{SW[2]}">{jump}</nav>
-<div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
+<div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 <h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
 <p class="svl">{G.CARD[lang]["svc"]} <a href="{PFX[lang]}/services/">{G.CARD[lang]["svca"]}</a></p>
@@ -1348,9 +1370,18 @@ def main():
     print(f"_redirects: {len(set(redir))} old addresses")
 
     # sitemap, robots, 404
+    # 14.12 item 11: a sitemap index with one file per kind of page, so Search Console shows indexing per group
+    # (pages and collections / English cards / Spanish cards) instead of one number for 10,000 addresses
+    lm = lambda u: f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
+    groups = {"pages": [], "cards-en": [], "cards-es": []}
+    for u in dict.fromkeys(urls):
+        groups["cards-en" if u.startswith("/r/") else "cards-es" if u.startswith("/es/r/") else "pages"].append(u)
+    for g, us in groups.items():
+        with open(os.path.join(OUT, f"sitemap-{g}.xml"), "w") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc>{lm(u)}</url>\n" for u in us) + "</urlset>\n")
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
-        lm = lambda u: f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc>{lm(u)}</url>\n" for u in urls) + "</urlset>\n")
+        newest = lambda us: max((LASTMOD[u] for u in us if u in LASTMOD), default="")
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<sitemap><loc>{BASE}/sitemap-{g}.xml</loc>{f'<lastmod>{newest(us)}</lastmod>' if newest(us) else ''}</sitemap>\n" for g, us in groups.items()) + "</sitemapindex>\n")
     with open(os.path.join(OUT, "_headers"), "w") as f:
         f.write(HEADERS)
     open(os.path.join(OUT, "robots.txt"), "w").write(G.robots(BASE))
