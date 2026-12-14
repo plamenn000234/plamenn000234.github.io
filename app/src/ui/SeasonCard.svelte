@@ -4,9 +4,19 @@
   import Icon from "./Icon.svelte";
   import Countdown from "./Countdown.svelte";
   import { daysTo, daysLeft, seasonIds, type Season } from "../core/seasons";
+  import { canRive, calm } from "../core/rive";
+  import { animOn } from "../core/fuego.svelte";
   let { s, link = true, onhide }: { s: Season; link?: boolean; onhide?: () => void } = $props();
   const counts = $derived(s.count.map(([l, d]) => [l, daysTo(d), d] as [string, number, string]).filter((c) => c[1] >= 0));
   const n = $derived(seasonIds(s).length);
+  // The split-flap board takes the full width of the card on its own row, its flaps lined up with the text
+  // (the artboard keeps ~2.6 % air at each side); the chips sit under it two to a row.
+  // Without Rive the countdown is a plain chip among the others.
+  const flap = canRive() && !calm();
+  const board = $derived(flap && animOn() && counts.length > 0 && counts[0][1] > 0);
+  let cw = $state(0);
+  const bw = $derived(Math.round(Math.min(cw || 306, 380) / 0.948));
+  const until = (l: string) => tx("Until") + " " + l.replace(/^days /, "").replace(/^to /, "");
 </script>
 <section class="sea {s.look}" aria-label={s.name}>
   <span class="sp a"></span><span class="sp b"></span><span class="sp c"></span><span class="sp d"></span><span class="sp e"></span>
@@ -15,10 +25,14 @@
     <h2>{s.title}</h2>
     {#if !link}<p class="bl">{s.blurb}</p>{/if}
   </div>
-  <div class="cnt">
-    <div><b class="num">{n}</b><small>{tx("tech cards")}</small></div>
-    {#each counts as [l, d, date], i}{#if i === 0 && d > 0}<Countdown {date}><div><b class="num">{daysLeft(date)}</b><small>{l}</small></div></Countdown>
-      {:else}<div><b class="num">{d}</b><small>{d === 0 ? "today" : l}</small></div>{/if}{/each}
+  <div class="cnt" bind:clientWidth={cw}>
+    {#if board}{@const [l, , date] = counts[0]}<div class="brd" style="--bw:{bw}px"><small class="cap">{until(l)}</small>
+      <Countdown {date} w={bw}><span class="stat"><b class="num">{daysLeft(date)}</b><small>{l}</small></span></Countdown></div>{/if}
+    <div class="chips">
+      <span class="stat"><b class="num">{n}</b><small>{tx("tech cards")}</small></span>
+      {#each counts as [l, d, date], i}{#if i === 0 && d > 0}{#if !board}<span class="stat"><b class="num">{daysLeft(date)}</b><small>{l}</small></span>{/if}
+        {:else}<span class="stat"><b class="num">{d}</b><small>{d === 0 ? "today" : l}</small></span>{/if}{/each}
+    </div>
   </div>
   {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">{tx("Open the pack")}<Icon name="fwd" size={16} /></a>
     {#if onhide}<button class="hide" onclick={onhide}>{tx("Hide")}</button>{/if}</div>{/if}
@@ -39,16 +53,26 @@
   .sea.spooky { background: radial-gradient(120% 90% at 88% 0%, #8A3B0B 0%, #1F1420 48%, #0E0F11 100%); }
   .sea.hanukkah { background: radial-gradient(120% 90% at 88% 0%, #1D4E9E 0%, #1A2238 48%, #111315 100%); }
   .sea.harvest { background: radial-gradient(120% 90% at 88% 0%, #6B3A12 0%, #24180F 48%, #111315 100%); }
-  .sea { box-shadow: var(--sh-3), inset 0 0 0 1px rgba(224, 168, 74, .28); }
+  .sea { box-shadow: var(--sh-3), inset 0 0 0 1px rgba(224, 168, 74, .28); container-type: inline-size; }
   .eyebrow { color: #E0A84A; }
   h2 { font-size: 23px; line-height: 1.2; color: #fff; margin-top: 6px; max-width: 24ch; }
   .bl { color: #B9C0C8; font-size: 14px; margin-top: 8px; max-width: 52ch; }
   .tx, .cnt, .acts { position: relative; z-index: 1; }
-  .cnt { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cnt { align-items: center; }
-  .cnt div { display: grid; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); min-width: 76px; }
-  .cnt b { font: 700 22px/1.1 var(--f-num); color: #FFC58F; letter-spacing: -.02em; }
-  .cnt small { font-size: 12px; color: #AEB5BE; }
+  .cnt { display: grid; gap: 12px; max-width: 400px; }
+  .brd { display: grid; gap: 2px; }
+  .cap { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #AEB5BE; }
+  /* the board's own air at the sides, so the first and last flap sit on the text edges */
+  .brd :global(.rv) { margin-inline: calc(var(--bw) * -0.026); justify-self: start; }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat { display: grid; align-content: start; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); min-width: 0; }
+  .stat b { font: 700 22px/1.1 var(--f-num); color: #FFC58F; letter-spacing: -.02em; }
+  .stat small { font-size: 12px; color: #AEB5BE; }
+  /* a wide card (tablet, desktop): the chips stand in a column beside the board */
+  @container (min-width: 640px) {
+    .cnt { grid-template-columns: max-content minmax(0, 220px); align-items: end; column-gap: 24px; max-width: none; }
+    .cnt:not(:has(.brd)) { grid-template-columns: minmax(0, 460px); }
+    .brd ~ .chips { grid-template-columns: 1fr; }
+  }
   .acts { display: flex; gap: 8px; align-items: center; }
   .go { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #fff; color: #14171B; font-size: 14px; font-weight: 600; }
   .hide { border: 1px solid rgba(255, 255, 255, .25); background: none; color: #DADFE4; border-radius: 999px; padding: 9px 14px; font-size: 13.5px; }
