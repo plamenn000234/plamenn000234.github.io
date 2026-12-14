@@ -1,5 +1,5 @@
 """New look "Steel and paper" (deep design analysis 10.12.2026, variant A chosen by Plamen): the site in the same
-system as app 3.0. Warm steel ground, paper tickets with a serial and a torn edge, condensed headings (Archivo cut to
+system as app 3.0. Neutral steel ground (no cream, 13.12), paper tickets with a serial and a torn edge, condensed headings (Archivo cut to
 width 72, OFL, files in tools/site-data/fonts), ruled lists instead of a white box per row, allergens as an outlined strip
 with the EU number, engravings without discs in the dark theme, one container width.
 
@@ -8,7 +8,7 @@ the dish (Beef Wellington: the meat engraving), not its collection's picture (a 
 import re
 import unicodedata
 
-FONTS = ("archivo-cond-latin-wght.woff2", "archivo-cond-latin-ext-wght.woff2", "LICENSE-archivo.txt")
+FONTS = ("archivo-cond-latin-wght.woff2", "LICENSE-archivo.txt")  # wordmark only; text and headings use IBM Plex Sans from app/public/fonts
 
 
 def fold(s):
@@ -63,18 +63,19 @@ def radio_chips(name, pairs, any_label):
 
 
 LOOK_CSS = r"""
-@font-face{font-family:"Toque Head";src:url(/fonts/archivo-cond-latin-wght.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Toque Head";src:url(/fonts/archivo-cond-latin-ext-wght.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-:root{--head:"Toque Head",Inter,system-ui,sans-serif;--bg:#ECEAE4;--surface:#F7F6F2;--ink:#1C1B18;--ink2:#3A3833;--muted:#625E55;--line:#D3CFC5;--acc:#C2410C;--accs:#FDEEE5;--r:12px;
---ticket:#FFFDF6;--t-rule:#BDB7AA;--alg:#A3231B;--graph:#1C1B18;--eng-f:none}
+/* wordmark: Archivo condensed, the same letters as the app, icon and store graphics (Latin only) */
+@font-face{font-family:"Toque Mark";src:url(/fonts/archivo-cond-latin-wght.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{--head:Plex,Inter,system-ui,sans-serif;--mark:"Toque Mark",Plex,system-ui,sans-serif;--bg:#EBEDEF;--surface:#F6F7F8;--ink:#1A1C1F;--ink2:#363A40;--muted:#5A5F66;--line:#CCD1D6;--acc:#B23A0A;--accs:#FDEEE5;--r:12px;
+--ticket:#FFFFFF;--t-rule:#B9BEC4;--alg:#A3231B;--graph:#1A1C1F;--eng-f:none}
 @media (prefers-color-scheme:dark){:root{--bg:#131210;--surface:#1C1B18;--ink:#EEEAE2;--ink2:#CFCAC0;--muted:#9A958B;--line:#36332D;--acc:#FF7A33;--accs:#3A2014;
---ticket:#ECE5D6;--alg:#FF8F7A;--graph:#25231F;--eng-f:invert(.88) hue-rotate(180deg) saturate(.55)}}
-/* condensed headings, Inter for reading */
-h1,h2,.logo,.cgh{font-family:var(--head);font-weight:760;letter-spacing:-.012em}
+--ticket:#E8E9EA;--alg:#FF8F7A;--graph:#25231F;--eng-f:invert(.88) hue-rotate(180deg) saturate(.55)}}
+/* condensed headings (Plex at 75% width), Plex for reading, as in the app */
+p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}::placeholder{color:var(--muted);opacity:1}
+h1,h2,.cgh{font-family:var(--head);font-stretch:75%;font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(34px,5.4vw,52px);line-height:1.02}h2{font-size:26px;line-height:1.08}.grp h2{font-size:22px}
-.hero h1{font-family:var(--head);font-size:clamp(46px,7.2vw,78px);line-height:.96;letter-spacing:-.008em}
+.hero h1{font-family:var(--head);font-stretch:75%;font-size:clamp(46px,7.2vw,78px);line-height:.96;letter-spacing:-.008em}
 .hero h1 .kick{font-family:var(--num)}
-.logo{font:800 25px/1 var(--head);letter-spacing:-.01em}.logo i{width:9px;height:9px;box-shadow:none}
+.logo{font:800 25px/1 var(--mark);letter-spacing:-.01em}.logo i{width:9px;height:9px;box-shadow:none}
 @media(max-width:600px){.logo{font-size:22px}}
 header.top{background:var(--bg);border-bottom:1px solid var(--line)}
 footer{background:transparent;border-top:1.5px solid var(--ink)}
@@ -89,13 +90,13 @@ footer{background:transparent;border-top:1.5px solid var(--ink)}
 .hero{background:var(--graph)}
 @media (prefers-color-scheme:dark){.cta{background:var(--graph)}.cta .enq input,.cta .enq select,.cta .enq textarea{background:#131210}}
 /* the card page head is a kitchen ticket: paper in both themes, serial line, torn bottom edge */
-.rh{position:relative;background:var(--ticket);color:#1C1B18;color-scheme:light;border:0;border-radius:3px 3px 0 0;margin:14px 0 22px;
+.rh{position:relative;background:var(--ticket);color:#1A1C1F;color-scheme:light;border:0;border-radius:3px 3px 0 0;margin:14px 0 22px;
 box-shadow:0 1px 0 rgba(28,27,24,.06),0 12px 26px -16px rgba(28,27,24,.45);
---ink:#1C1B18;--ink2:#3A3833;--muted:#625E55;--line:#D9D4C8;--surface:#FFFDF6;--acc:#C2410C;--accs:#FDEEE5;--alg:#A3231B;--eng-f:none}
+--ink:#1A1C1F;--ink2:#363A40;--muted:#5A5F66;--line:#D6D9DD;--surface:#FFFFFF;--acc:#B23A0A;--accs:#FDEEE5;--alg:#A3231B;--eng-f:none}
 .rh::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle at 6px 8px,transparent 5px,var(--ticket) 5.5px) 0 0/12px 8px repeat-x}
-.rh .ser{border-bottom:1px dashed var(--t-rule);padding-bottom:10px;margin-bottom:4px;color:#625E55}
+.rh .ser{border-bottom:1px dashed var(--t-rule);padding-bottom:10px;margin-bottom:4px;color:#5A5F66}
 .rh h1{font-size:clamp(34px,5vw,50px)}
-.rh .rhi{background:#EFEADF;border-radius:50%;padding:8px;filter:none}
+.rh .rhi{background:#EEF0F2;border-radius:50%;padding:8px;filter:none}
 /* allergens: one strip, the EU number and the word, a warning colour that is not the brand orange */
 span.chip.al{background:transparent;border:0;color:var(--alg);box-shadow:inset 0 0 0 1.5px var(--alg);border-radius:4px;padding:3px 10px;font-weight:600}
 span.chip.al b{font:700 12px var(--num);margin-right:6px}
