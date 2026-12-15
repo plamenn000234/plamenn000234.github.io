@@ -5,13 +5,14 @@
   import Fuego from "./Fuego.svelte";
   import Rv from "./Rv.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
+  import { REST_FUEGO } from "../core/rive";
   let { art = "", title, children }: { art?: string; title: string; children?: Snippet } = $props();
   // Painted Rive scenes (Fuego file): Fuego with the props of that empty page. The round Fuego shows first.
   const SCENE: Record<string, string> = { fav: "EmptyFav", orders: "EmptyOrders", search: "EmptySearch", offline: "EmptyOffline", shifts: "EmptyShifts" };
   const DRAWN = ["orders", "menu", "fav", "book", "search"];
 </script>
 <div class="empty">
-  {#if art && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={300} h={204} vm={false} keep={false} nap cls="scn"><div class="fz"><Fuego size={112} sleepy mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div></Rv>
+  {#if art && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={300} h={204} vm={false} keep={false} rest={REST_FUEGO} cls="scn"><div class="fz"><Fuego size={112} sleepy mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div></Rv>
   {:else if art && fuegoSet.v.on}<div class="fz"><Fuego size={112} sleepy mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div>
   {:else if DRAWN.includes(art)}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
     <circle cx="70" cy="70" r="62" class="bg" />

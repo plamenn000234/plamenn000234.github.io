@@ -77,6 +77,7 @@ function alarm(t: Timer) {
     for (let i = 0; i < 3; i++) { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, now + i * 0.45); g.gain.exponentialRampToValueAtTime(0.4, now + i * 0.45 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.45 + 0.35); o.connect(g).connect(actx.destination); o.start(now + i * 0.45); o.stop(now + i * 0.45 + 0.4); }
   } catch {}
   toast.show(tx("Pick up!") + " " + t.label, "alarm");
+  import("./review").then((m) => m.softWin()).catch(() => {}); // a timer that rang: real work for the rating ask
 }
 
 /* ---------- share / copy ---------- */

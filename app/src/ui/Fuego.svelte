@@ -8,7 +8,7 @@
   import { onMount } from "svelte";
   import { fuego, still, slang, holiday, weak, type Cue } from "../core/fuego.svelte";
   import { toast } from "../core/ui.svelte";
-  import { rivOwn, canRive } from "../core/rive";
+  import { rivOwn, canRive, rest as restAfter, REST_FUEGO } from "../core/rive";
   import { rank as myRank, gamesOn } from "../core/game.svelte";
   // asleep: starts dozing (the cook has been away for days) and wakes up with a nod on the first touch
   // rank: what he wears (0 nothing, 1 commis badge, 2 neckerchief, 3 toque, 4 tall toque); by default the cook's Learn rank.
@@ -66,9 +66,14 @@
       onRest = (m) => { base = m; if (!back && mood !== 6) setMood(m); };
       ready?.({ fire, set });
       if (calm) return;
+      // with nobody touching the phone for 20 s he stops drawing and keeps his last frame; a touch or an app cue wakes
+      // him at once (core/rive.ts rest). The rank-up ceremony directs him itself, so there he never rests.
+      const nap = ready ? null : restAfter(REST_FUEGO, () => r.pause(), () => { if (visible) r.play(); });
+      if (nap) stop.push(nap.stop);
 
       // app events
       const act = (c: Cue) => {
+        nap?.nudge();
         if (c === "nod") fire("nod");
         else if (c === "tap") fire("tap");
         else if (c === "alarm") { fire("scare"); setMood(4, 4000); }
@@ -126,7 +131,7 @@
       }
 
       // no drawing while he is off screen
-      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) r.play(); else r.pause(); });
+      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !nap?.asleep()) r.play(); else r.pause(); });
       io.observe(cv); stop.push(() => io.disconnect());
     }
 

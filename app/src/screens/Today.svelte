@@ -11,7 +11,8 @@
   import Dish from "../ui/Dish.svelte";
   import { TOOLS } from "../tools/registry.svelte";
   import { toolFavs, recent, favs, ord, compute } from "../core/kitchen.svelte";
-  import { byId, R, D } from "../core/catalog";
+  import { byId, D } from "../core/catalog";
+  import { recipeOfDay } from "../core/daypick";
   import { read, KEYS } from "../core/store.svelte";
   import { timers } from "../core/ui.svelte";
   import { news, NEWS } from "../core/news.svelte";
@@ -53,9 +54,7 @@
   const weekday = now.toLocaleDateString(dloc(), { weekday: "long" });
   const week = ((d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((+t - +y0) / 864e5 + 1) / 7); })(now);
   const dayLine = now.toLocaleDateString(dloc(), { day: "numeric", month: "long" }) + " · " + tx("week") + " " + week;
-  const SKIP = ["Prep & Mise en Place", "Marinades", "Sauces", "Staff Canteen", "Fermentation & Pickling", "Drinks", "Classic Cocktails & Bar Spec", "Batch Cocktails & Event Punches", "Texture-Modified Meals (IDDSI)", "Sugar & Chocolate Décor"];
-  const pool = R.filter((r) => !r.mine && r.kcal && !SKIP.includes(D.folders[r.f][0]) && r.lines.length > 4 && r.N >= 4 && r.kcal < 900);
-  const fr = pool.length ? pool[(Math.floor(Date.now() / 864e5) * 7919) % pool.length] : null;
+  const fr = recipeOfDay();
   const lp = read<any>(KEYS.learn, { done: {} });
   const lessonsDone = Object.keys(lp.done || {}).length;
   // the usage-count question waits for the second day, so the first visit shows one clear thing (local key, not synced)

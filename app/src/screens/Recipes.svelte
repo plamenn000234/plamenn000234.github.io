@@ -8,7 +8,8 @@
   import { R, D, filtered, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
   import { saveFile, today } from "../core/files";
   import { toast } from "../core/ui.svelte";
-  import { GROUPS, ALG, COURSES, MAINS, CUISINES } from "../core/constants";
+  import { GROUPS, ALG, COURSES, MAINS, CUISINES, REPORT_TO } from "../core/constants";
+  import { track } from "../core/cloud.svelte";
   import { favs } from "../core/kitchen.svelte";
   import { router } from "../core/router.svelte";
   import { saveOffline } from "../core/offline";
@@ -17,6 +18,8 @@
   import { latestDrop, type Drop } from "../core/drops";
   const seas = activeSeasons();
   let q = $state(router.route.q.get("q") || "");
+  const askHref = (s: string) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook: missing dish: " + s.slice(0, 60))
+    + "&body=" + encodeURIComponent("I searched for: " + s + "\n\nThe dish I need (name, cuisine, portions):\n");
   let diet = $state(0), sort = $state(0), free = $state(new Set<number>()), low = $state(false), showF = $state(false), shown = $state(40);
   const arg = $derived(router.route.arg);
   const onlyFav = $derived(arg === "fav");
@@ -133,6 +136,8 @@
       <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
     {:else}
       <Empty art="search" title={tx("Nothing found")}>{tx("Try another word or fewer filters.")}</Empty>
+      <!-- a dish the library does not have: one tap writes to the chef with the search already in the mail -->
+      {#if q.trim()}<div class="more"><a class="btn ask" href={askHref(q.trim())} onclick={() => track("ask:dish")}><Icon name="edit" size={16} /><span>{tx("Missing a dish? Ask the chef")}</span></a></div>{/if}
     {/if}
   {:else}
     <p class="count note">{R.length.toLocaleString("en")} {tx("recipes in")} {libCollections()} {tx("collections")}</p>
@@ -184,6 +189,8 @@
   /* wide tablet / desktop: the list fills the page in two columns instead of leaving half the screen empty */
   @media (min-width: 1100px) { .list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-2); } .list > :global(*) { box-shadow: none; } }
   .more { display: flex; justify-content: center; margin-top: 14px; }
+  .ask { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .ask :global(svg) { color: var(--accent); }
   .rack { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 12px; scroll-snap-type: x mandatory; }
   .rack::-webkit-scrollbar { display: none; }
   .mine { margin: 4px 0 6px; }

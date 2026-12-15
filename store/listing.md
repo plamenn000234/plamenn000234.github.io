@@ -3,7 +3,7 @@
 **App name (max 30):** Toquebook: Pro Kitchen Recipes
 
 **Short description (max 80):**
-Professional recipes & food cost for chefs: scale batches, allergens, orders
+8,700+ chef tech cards in grams. Scale any recipe for 10 or 500 guests, offline
 
 **Full description (max 4000):**
 Toquebook is a professional recipe app made for kitchen professionals: chefs, sous chefs, chefs de partie, pastry chefs, banquet and catering teams, and culinary students. Every recipe is a technical card in grams with a batch yield, method with temperatures and times, storage, allergens and nutrition.

@@ -6,6 +6,7 @@
 // - No account, person or device id: Sentry gets no user, PostHog keeps its id in memory only (a new one each start),
 //   no session replay, no autocapture of taps or text, no feature flags. Query strings are cut from every address.
 import { API, cloud } from "./cloud.svelte";
+import { lifeAge } from "./life";
 
 const DSN = "https://e6277bfff4620a8a435db1bdc4b6e3a9@o4512571812937728.ingest.de.sentry.io/4512571847540816";
 const PH_KEY = "phc_kMQyD9siPVTtFWvyBbdLMRCyeozxnzYDjDsFP94j8KMX";
@@ -77,6 +78,7 @@ async function startPostHog() {
       for (const k of ["$current_url", "$referrer", "$initial_referrer"]) if (typeof e.properties[k] === "string") e.properties[k] = cleanUrl(e.properties[k]);
       e.properties.app_version = __APP_VERSION__;
       e.properties.native = document.documentElement.classList.contains("native");
+      Object.assign(e.properties, lifeAge()); // days since first open + start number: return visits without an id
       return e;
     },
   });

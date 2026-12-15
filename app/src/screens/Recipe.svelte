@@ -4,6 +4,7 @@
 </script>
 <script lang="ts">
   import { lifeHit } from "../core/life";
+  import { softWin } from "../core/review";
   import { t as tx } from "../core/i18n.svelte";
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
@@ -68,7 +69,7 @@
   $effect(() => { if (r) scaleMem.set(r.id, p); });
   // scaled up past 300 portions: a surprised Fuego (once per session, never when the card opens already scaled)
   let p0 = -1;
-  $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } p0 = v; });
+  $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } if (p0 >= 0 && v !== p0 && r && v !== r.N) untrack(softWin); p0 = v; });
   const f = $derived(r ? p / r.N : 1);
   const quick = $derived(r ? [...new Set([r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   const cost = $derived(r ? recipeCost(r) : null);

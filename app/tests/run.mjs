@@ -1392,6 +1392,27 @@ await test("rank-up waits for the end of a test and closes with Escape or back",
   assert(g.errors.length === 0, g.errors.join("; "));
 });
 
+await test("3.2: a cook lands on the recipe of the day at 50 portions after the tour; an empty search asks the chef", async () => {
+  const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
+  await p.click(".tour .nx"); await p.click(".roles button:has-text('Cook')"); await p.click("text=Start cooking");
+  await p.waitForSelector(".ing li"); assert(/#r-[0-9a-f]{8}\?p=50$/.test(p.url()), p.url());
+  assert(await p.locator(".scaler input").inputValue() === "50", "portions " + await p.locator(".scaler input").inputValue());
+  await p.goto(BASE + "#recipes?q=zzqqxx"); await p.waitForSelector("a.ask");
+  const h = decodeURIComponent(await p.locator("a.ask").getAttribute("href"));
+  assert(h.startsWith("mailto:chef@toquebook.app") && h.includes("I searched for: zzqqxx"), h);
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("3.2: animations rest after a while with no touch and wake on the next one", async () => {
+  const p = await page({ fuego: true, init: () => { window.__f = 0; const o = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (cb) => o((t) => { window.__f++; cb(t); }); } });
+  await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".fuego.shown", { timeout: 15000 });
+  const fps = async () => { const a = await p.evaluate(() => window.__f); await p.waitForTimeout(1500); return (await p.evaluate(() => window.__f)) - a; };
+  assert(await fps() > 20, "Fuego not drawing at start");
+  await p.waitForTimeout(21000); assert(await fps() < 3, "still drawing after 20 s with no touch");
+  await p.mouse.move(80, 300); await p.mouse.move(90, 320); await p.waitForTimeout(300); assert(await fps() > 20, "did not wake on touch");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);

@@ -74,9 +74,9 @@ public class MainActivity extends BridgeActivity {
         web.addJavascriptInterface(new Bridge(), "ChefsheetApp");
 
         // edge to edge with the page kept clear of the status bar, navigation bar, cutouts and keyboard (as in 2.x)
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        // (WindowCompat.enableEdgeToEdge instead of the bar colour calls Play reports as deprecated: the framework draws no
+        // colour behind the bars, on every Android version the app supports)
+        WindowCompat.enableEdgeToEdge(getWindow());
         ViewGroup root = (ViewGroup) web.getParent();
         root.setBackgroundColor(Color.parseColor("#F3F3F1"));
         web.setBackgroundColor(Color.parseColor("#F3F3F1"));

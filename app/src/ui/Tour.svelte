@@ -10,13 +10,27 @@
   import { ROLES, setRole, role, type Role } from "../core/role";
   import { router } from "../core/router.svelte";
   import { backClose } from "../core/backstack";
+  import { recipeOfDay } from "../core/daypick";
+  import { toast } from "../core/ui.svelte";
   let picked = $state<Role | "">(role());
   // last card: Fuego dresses for the station picked (tall toque for the chef, neckerchief for the cook, toque for pastry, badge for a student)
   let stVm: any = $state(null);
   $effect(() => { const e = stVm?.enum("station"); if (e) e.value = picked || "none"; });
   // Back on the first start closes the tour instead of closing the app
   $effect(() => backClose(() => tour.close()));
-  async function finish() { tour.close(); if (picked) { const to = await setRole(picked); if (to !== "#today") router.go(to); } }
+  // a cook (or someone who picked nothing) lands on the recipe of the day at 50 portions: the grams for a real batch
+  // in the first seconds; chefs, pastry and students go to their own start (role.ts START_AT)
+  async function finish() {
+    tour.close();
+    const to = picked ? await setRole(picked) : "#today";
+    // the library may still be loading on a slow first start: wait for it (up to 15 s)
+    if (to === "#today") for (let i = 0; i < 75 && !R.length; i++) await new Promise((ok) => setTimeout(ok, 200));
+    const r = to === "#today" ? recipeOfDay() : null;
+    // after the tour's own history entry is gone (backstack.ts), or Back would undo this step
+    if (r) await new Promise((ok) => setTimeout(ok, 120));
+    if (r) { router.go("#r-" + r.id + "?p=50"); toast.show("Recipe of the day for 50 portions. Change the number at the top"); }
+    else if (to !== "#today") router.go(to);
+  }
   const BASE = import.meta.env.BASE_URL;
   // two cards: what the app does in four lines, then the one question that sets the starting point
   const WHAT = [
