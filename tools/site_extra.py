@@ -5,6 +5,7 @@ Reference tables (from the Learn lessons) and holiday menus (from the app's holi
 like the tech cards. All text is our own.
 """
 import datetime, json, os, re
+import site_tools_guide as TG
 
 # ---------- section paths and names in the three languages ----------
 SEC = {  # key: {lang: (path, nav name)}
@@ -202,7 +203,7 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
                    lead="La carne y el pescado pierden agua al cocinarse. Elige producto y método para ver el peso cocinado, o cuánto crudo comprar para el peso cocinado que necesitas.",
                    l=["Producto", "Método", "Peso crudo", "Peso cocinado necesario", "Cocinado", "Pérdida", "Comprar en crudo", "Rendimiento"],
                    note="Rendimientos medios de pruebas en cocina. Haz tus propias pruebas: el equipo, el corte y la temperatura interior cambian los números."),
-        "de": dict(slug="garausbeute-rechner", h1="Garausbeute-Rechner: von roh zu gegart", desc="Gargewicht aus Rohgewicht für Fleisch und Fisch nach Garmethode: Sous-vide, Schmoren, Braten, Grillen. Wie viel Rohware für das benötigte Gargewicht.",
+        "de": dict(slug="garausbeute-rechner", h1="Garverlust-Rechner: Garausbeute von roh zu gegart", desc="Gargewicht aus Rohgewicht für Fleisch und Fisch nach Garmethode: Sous-vide, Schmoren, Braten, Grillen. Wie viel Rohware für das benötigte Gargewicht.",
                    lead="Fleisch und Fisch verlieren beim Garen Wasser. Wähle Produkt und Methode für das Gargewicht, oder wie viel Rohware du für das benötigte Gargewicht kaufst.",
                    l=["Produkt", "Garmethode", "Rohgewicht", "Benötigtes Gargewicht", "Gegart", "Verlust", "Roh einkaufen", "Ausbeute"],
                    note="Durchschnittswerte aus Küchentests. Mach eigene Tests: Gerät, Zuschnitt und Kerntemperatur verändern die Zahlen."),
@@ -244,7 +245,7 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
                    lead="La sal en % del peso sazona igual cada vez. En seco es % del producto; la salmuera es % del agua.",
                    l=["Producto", "Salado en seco", "Salmuera (sal en agua)", "Peso del producto", "Sal %", "Recipiente", "En bolsa · 1 : 1", "En recipiente · 1,5 : 1", "Sal fina", "Agua", "Tiempo"],
                    note="Mantén las salmueras a 0–4 °C. Enjuaga y seca después. Lo salado en seco reposa sin tapar sobre rejilla en la cámara."),
-        "de": dict(slug="lake-und-salz-rechner", h1="Lake- und Salzrechner für Fleisch und Fisch", desc="Wie viel Salz zum Trockensalzen und für schnelle Laken: Prozente und Zeiten für Fisch, Meeresfrüchte, Hähnchen, Rind, Schwein und Lamm, mit dem Wasser zum Bedecken.",
+        "de": dict(slug="lake-und-salz-rechner", h1="Pökellake- und Salzrechner für Fleisch und Fisch", desc="Wie viel Salz zum Trockensalzen und für schnelle Laken: Prozente und Zeiten für Fisch, Meeresfrüchte, Hähnchen, Rind, Schwein und Lamm, mit dem Wasser zum Bedecken.",
                    lead="Salz in % vom Gewicht würzt jedes Mal gleich. Trocken: % vom Produkt; Lake: % vom Wasser.",
                    l=["Produkt", "Trockensalzen", "Lake (Salz in Wasser)", "Gewicht des Produkts", "Salz %", "Behälter", "Im Beutel · 1 : 1", "Im Behälter · 1,5 : 1", "Feines Salz", "Wasser", "Zeit"],
                    note="Laken bei 0–4 °C halten. Danach abspülen und trocken tupfen. Trocken gesalzene Produkte offen auf einem Gitter im Kühlraum ruhen lassen."),
@@ -352,6 +353,7 @@ label.f textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:va
 .tw{overflow-x:auto}table.rt{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}table.rt th,table.rt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rt th{font-size:13px;color:var(--muted);background:var(--bg)}
 td.num{text-align:right;font-weight:600}
 .art{max-width:720px}.art p,.art li{font-size:17px}
+.guide{max-width:720px;margin-top:28px}.guide p{font-size:17px}
 .kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
 .btn.pr{cursor:pointer;font:inherit;font-weight:700}
 @media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.rj,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
@@ -534,6 +536,7 @@ ARTS = [
            ("Ausbeute und Kalkulation", ["Aus 1 kg Butter werden etwa 800 g braune Butter: das Wasser geht, das Fett bleibt. Kalkuliere die Rezeptur mit den 800 g, nicht mit dem Kilo, sonst ist jede Portion, die sie verwendet, um ein Fünftel zu billig gerechnet."]),
            ("Lagerung und Service", ["Im geschlossenen Behälter auf 4 °C oder darunter kühlen, mit Name, Datum und Verbrauchsdatum beschriften, 7 Tage bei 0–4 °C oder 3 Monate bei −18 °C lagern. Für den Service flüssig erwärmen: 10 g pro Portion über Fisch, Gemüse oder Pasta. Allergen: Milch (7)."])])},
 ]
+TG.extend(ARTS)  # 15.12: longer cook-chill article, new laminated dough article
 CARD_LINK = {"en": "The tech card", "es": "La ficha técnica", "de": "Die Rezeptur"}
 ART_HEAD = {"en": ("Articles for professional cooks", "Short, practical articles on costing, ordering and food safety, written by a working chef."),
             "es": ("Artículos para cocineros profesionales", "Artículos cortos y prácticos sobre escandallos, pedidos y seguridad alimentaria, escritos por un chef en activo."),
@@ -618,6 +621,14 @@ def build(ctx):
     calc_url = {k: {l: sp("tools", l) + C_TXT[k][l]["slug"] + "/" for l in LANGS} for k in C_ORDER}
     rlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}</a>' if i in recipe_url else e(names.get(i, ""))
 
+    # 15.12: a how-to under each calculator (tools/site_tools_guide.py) and the article on the same subject
+    art_by = {a[l_]["slug"]: a for a in ARTS for l_ in ("en",)}
+    def guide_read(k, lang):
+        a = art_by.get(TG.ARTICLE.get(k, ""))
+        if not a: return ""
+        A = a[lang]
+        return f'<p class="note">{TG.READ[lang]}: <a href="{sp("arts", lang)}{A["slug"]}/">{e(A["t"])}</a></p>'
+
     # calculators
     for lang in LANGS:
         cards = ""
@@ -626,7 +637,7 @@ def build(ctx):
             others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
             body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
-                   f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
+                   f'<p class="note">{T["note"]}</p>{TG.html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
                    f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
             ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["h1"].split(":")[0], "description": T["desc"], "url": "https://toquebook.app" + calc_url[k][lang],
                   "inLanguage": lang, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,

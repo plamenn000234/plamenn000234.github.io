@@ -30,6 +30,12 @@ APP3 = APP + "v3/"  # the app itself (the root only redirects here)
 PUBLISHED = "2026-11-30"  # tech cards went public with the site
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = True  # public on Google Play since the production launch
+# 15.12: tech cards with the most Google impressions (tools/site-data/popular.json): linked first from their sibling cards
+# and listed on /recipes/, so Google crawls the pages it already likes more often
+POP = {i: n for n, i in enumerate(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/popular.json")))["ids"])}
+# 15.12: Play buttons on the site carry a referrer, so Play Console shows how many installs come from toquebook.app
+# (User acquisition -> by UTM source). medium = which kind of page: card, home, page.
+play_ref = lambda medium: PLAY + "&referrer=utm_source%3Dtoquebook.app%26utm_medium%3D" + medium + "%26utm_campaign%3Dsite"
 CONTACT = "mailto:chef@toquebook.app"
 STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
 # Toquebook on social networks (all @toquebook); the footer shows them on every page
@@ -524,14 +530,14 @@ RW = {  # tech card page words
                nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
                scale="All grams follow. In the app: order lists, cost, cook mode with timers.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
                cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
-               title="{t} recipe in grams, {N} portions | Toquebook", t2="{t} recipe in grams | Toquebook", desc="{t} recipe for {N} portions{g}, every ingredient in grams. Chef's method, allergens{a}{k}. Scale it to any batch.",
+               title="{t} recipe in grams, {N} portions | Toquebook", title_b="{t} recipe: chef's method in grams | Toquebook", t2="{t} recipe in grams | Toquebook", desc="{t} recipe for {N} portions{g}, every ingredient in grams. Chef's method, allergens{a}{k}. Scale it to any batch.",
                c_title="{f}: {n} professional recipes in grams | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
                c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
     "es": dict(tc="Fichas técnicas", portions="raciones", batch="1 tanda", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
                nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
                scale="Todos los gramos se ajustan. En la app: listas de pedido, escandallo, modo cocina con temporizadores.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
                cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
-               title="{t}: receta en gramos, {N} raciones | Toquebook", t2="{t}: receta en gramos | Toquebook", desc="Receta de {t} para {N} raciones{g}, todo en gramos. Elaboración de chef, alérgenos{a}{k}. Escálala a cualquier tanda.",
+               title="{t}: receta en gramos, {N} raciones | Toquebook", title_b="{t}: receta de chef en gramos | Toquebook", t2="{t}: receta en gramos | Toquebook", desc="Receta de {t} para {N} raciones{g}, todo en gramos. Elaboración de chef, alérgenos{a}{k}. Escálala a cualquier tanda.",
                c_title="{f}: {n} recetas profesionales en gramos | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
                c_lead="{n} fichas técnicas en gramos con rendimientos, alérgenos y nutrición.",
                alg=["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Leche", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo", "Sulfitos", "Altramuces", "Moluscos"]),
@@ -664,7 +670,7 @@ def get_app_buttons(id_=None, lang="en", coll=None):
     t = L[lang]
     tail = "#r-" + id_ if id_ else "#c-" + coll if coll else ""
     open_ = f'<a class="btn p" href="{APP3}{tail}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
-    play = f'<a class="btn" href="{PLAY}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
+    play = f'<a class="btn" href="{play_ref("card" if id_ else "page")}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}<a class="ios" href="{G.APP_PATH[lang]}#iphone">{G.IOS_LINK[lang]}</a></div>'
 
 
@@ -816,6 +822,7 @@ def main():
         for f in os.listdir(os.path.join(ROOT, ENG, sub_)):
             shutil.copy(os.path.join(ROOT, ENG, sub_, f), os.path.join(OUT, "img", sub_, f))
             IMGV[f"/img/{sub_}/{f}"] = hashlib.md5(open(os.path.join(ROOT, ENG, sub_, f), "rb").read()).hexdigest()[:8]
+    shutil.copytree(os.path.join(ROOT, "tools/site-data/rich"), os.path.join(OUT, "img", "rich"))  # Recipe JSON-LD pictures (tools/rich_images.py)
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/toquebook-tech-card-sample.pdf"), os.path.join(OUT, "img/toquebook-tech-card-sample.pdf"))
     shutil.copy(os.path.join(ROOT, "tools/fuego/banquet-hall.webp"), os.path.join(OUT, "img/banquet-hall.webp"))  # the hall before Rive draws it
@@ -1005,7 +1012,9 @@ def main():
         SEEN[lang].add(tt)
         # search results show ~60 characters of a title and ~155 of a description: the facts go first, the long parts go when they do not fit
         tq = re.sub(r" · ([^·()]+)$", r" (\1)", tt)  # "Beurre Noisette · Brown Butter" reads as "Beurre Noisette (Brown Butter) recipe"
-        title = R["title"].format(t=tq, N=N)
+        # 15.12 title test: cards whose id ends in an odd hex digit get the second pattern; Search Console CTR of the two halves
+        # is compared after 4 weeks (from 15.12) and the better pattern then goes to every card
+        title = R["title_b" if int(rid[-1], 16) % 2 and "title_b" in R else "title"].format(t=tq, N=N)
         if len(title) > 65: title = R["t2"].format(t=tq)  # 14.12 item 9: people search "… recipe", keep the word when it fits
         if len(title) > 65: title = tt + " | Toquebook"
         if len(title) > 65:  # still long: cut the name at a word, keep the brand
@@ -1039,7 +1048,7 @@ def main():
         ld["keywords"] = ", ".join(kw)
         if diet: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
-        pool.sort(key=lambda b: b[3] != sub)  # 11: a main course is followed by mains, not soups
+        pool.sort(key=lambda b: (b[3] != sub, POP.get(b[0], 9999)))  # 11: a main course is followed by mains, not soups; 15.12: the cards Google already shows first
         pool = pool[:8]; dn = dupnames(pool, lang)
         rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool)
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
@@ -1051,7 +1060,7 @@ def main():
         IA = dict(en=("Open in the app at {n} portions", "Grams for any batch, offline at the pass. Free, no ads."),
                   es=("Abrir en la app con {n} raciones", "Gramos para cualquier tanda, sin conexión en la cocina. Gratis, sin anuncios."))[lang]
         ing_app = (f'<div class="ingapp"><a class="btn p" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{IA[0].format(n=f'<span class="pc" data-n="{N}">{N}</span>')}</a>'
-                   + (f'<a class="btn" href="{PLAY}" rel="noopener">{L[lang]["play"]}</a>' if PLAY_LIVE else "") + f'<small>{IA[1]}</small></div>')
+                   + (f'<a class="btn" href="{play_ref("card")}" rel="noopener">{L[lang]["play"]}</a>' if PLAY_LIVE else "") + f'<small>{IA[1]}</small></div>')
         algc = "".join(f'<span class="chip al"><b>{n_}</b>{e(x)}</span>' for n_, x in zip(alg_nums, alg_names))
         jump = "".join(f'<a href="#{k}">{v}</a>' for k, v in (("ing", R["ing"]), ("met", R["method"]), ("alg", R["allergens"])) + ((("nut", R["nutr"]),) if nut else ()))
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
@@ -1074,8 +1083,10 @@ def main():
                 if kcal: stats.append((str(kcal), "kcal"))
                 stats.append((str(N), "portions") if N > 1 else (nlab(a, "en")[:12], "yield"))
                 if CARD_OG_DIR: OG.make(os.path.join(CARD_OG_DIR, rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_, stats, icons.get(folders[fi][0], "pot"))
-            og = f"{OG_HOST}/og/{rid}.jpg"
-            ld["image"] = [og]  # Google wants a picture at least 696 px wide: the 1200x630 card poster, not the small category icon
+            og = f"{OG_HOST}/og/{rid}.jpg"  # the link poster (with text) stays for WhatsApp, Telegram, Facebook
+        # 15.12: Google's recipe results crop the picture to 1:1, 4:3 or 16:9; the poster's text came out cut in half there.
+        # Three clean drawings of the dish, 1200 px wide (tools/rich_images.py), one per collection picture.
+        ld["image"] = [f"{BASE}/img/rich/{pic}-{k}.jpg" for k in ("1x1", "4x3", "16x9")]
         page(url_of(rid, lang), title, desc, body, ld, lang, alts, og)
         urls.append(url_of(rid, lang))
         if rid in CARD_DATE: LASTMOD[url_of(rid, lang)] = CARD_DATE[rid]
@@ -1170,8 +1181,10 @@ def main():
                     else ("Buscar ficha: plato, producto o cocina", "Nada encontrado. Prueba un producto u otra grafía."))
         ph = ph.replace("6,945", f"{n_rec:,}")
         return f'<input id="rq" class="cf" type="search" placeholder="{e(ph)}" aria-label="{e(ph)}" data-src="{src}" data-none="{e(none)}" autocomplete="off"><ul id="rr" class="list grid" hidden></ul>'
+    top = [i for i in sorted(POP, key=POP.get) if i in recipe_url][:48]
+    pop_html = ('<h2>Tech cards chefs open most</h2><ul class="list grid">' + "".join(f'<li><a href="{recipe_url[i]}">{e(short(BYID[i][1]))}</a></li>' for i in top) + "</ul>") if top else ""
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p><nav class="libl">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p>{q_box("en")}<div id="rg">{grouped(cards, "en")}</div><script src="/s.js" defer></script>',
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p><nav class="libl">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav>{pop_html}{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p>{q_box("en")}<div id="rg">{grouped(cards, "en")}</div><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
@@ -1193,7 +1206,8 @@ def main():
     # the home page also says who publishes the site and how to search it (Organization + WebSite, for search and AI answers)
     ld_home = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": BASE + "/#org", "name": "Toquebook", "url": BASE, "logo": BASE + "/img/icon-192.png", "email": CONTACT,
-         "sameAs": [PLAY, "https://www.instagram.com/toquebook/", "https://www.tiktok.com/@toquebook", "https://www.youtube.com/@toquebook"]},
+         "sameAs": [PLAY, "https://www.instagram.com/toquebook/", "https://www.tiktok.com/@toquebook", "https://www.youtube.com/@toquebook",
+                    "https://www.producthunt.com/products/toquebook", STICKERS]},
         {"@type": "WebSite", "@id": BASE + "/#site", "name": "Toquebook", "url": BASE, "inLanguage": ["en", "es", "de"], "publisher": {"@id": BASE + "/#org"},
          "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}},
         {k: v for k, v in ld_app.items() if k != "@context"} | {"publisher": {"@id": BASE + "/#org"}}]}
@@ -1259,7 +1273,7 @@ def main():
              ld_home, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
         AP = G.APPP[lang]
         steps = "".join(f"<li>{x.format(s=G.SHARE_SVG, p=G.PLUS_SVG)}</li>" for x in AP["ios"][2])
-        andr = f'<a class="btn p" href="{PLAY}">{L[lang]["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{L[lang]["soon"]}</span>'
+        andr = f'<a class="btn p" href="{play_ref("home")}">{L[lang]["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{L[lang]["soon"]}</span>'
         page(G.APP_PATH[lang], AP["title"], AP["desc"].format(n=nrl),
              f"""<h1>{AP["h1"]}</h1><p class="lead">{AP["lead"].format(n=nrl)}</p>
 <ol class="ways"><li><p class="wn">01</p><h2>{AP["web"][0]}</h2><p>{AP["web"][1]}</p><a class="btn p" href="{APP3}">{AP["open"]}</a></li>
