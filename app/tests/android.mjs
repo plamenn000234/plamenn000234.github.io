@@ -4,7 +4,7 @@ import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
-import { _android, chromium } from "playwright-core";
+import { _android } from "playwright-core";
 
 const APK = process.argv[2];
 const PKG = "app.chefsheet";
@@ -45,22 +45,6 @@ async function connect(fresh) {
     throw e;
   }
   return p;
-}
-// The new WebView after the activity was made again lives in the same process, behind the same DevTools socket:
-// Playwright sees no new WebView there, so attach to that socket directly.
-async function reattach() {
-  const pid = adb(`shell pidof ${PKG}`);
-  sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);
-  for (let i = 0; i < 30; i++) {
-    try {
-      const br = await chromium.connectOverCDP("http://127.0.0.1:9333");
-      const pg = br.contexts().flatMap((c) => c.pages()).find((x) => x.url().includes("app.toquebook.app/v3/"));
-      if (pg) return pg;
-      await br.close();
-    } catch {}
-    await sleep(1000);
-  }
-  throw new Error("no app page after the renderer came back");
 }
 function diag() {
   let out = "";
@@ -257,25 +241,28 @@ await test("minimise and come back: the app is drawn again, not a white screen",
 });
 
 await test("Android ends the page's renderer while the app is in the background: it opens again on the same screen", async () => {
-  await page.evaluate(() => { location.hash = "#tools"; }); await sleep(1500);
-  const pid = adb(`shell pidof ${PKG}`);
-  adb("shell input keyevent KEYCODE_HOME"); await sleep(2000);
-  adb("logcat -c");
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send("Page.crash").catch(() => {});
-  await sleep(3000);
-  const log = adb("logcat -d -s Toquebook:W");
-  check(/renderer gone/.test(log), "the app was not told the renderer was gone: " + log.slice(-300));
-  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(2000);
-  page = await reattach();
-  await page.waitForFunction(() => (document.getElementById("app")?.innerText || "").length > 50, null, { timeout: 30000 });
-  await sleep(2000);
-  const t = await page.evaluate(() => [location.hash, document.getElementById("app").innerText.length]), c = screenColours();
-  shot("after-renderer-gone.png");
-  let now = ""; try { now = adb(`shell pidof ${PKG}`); } catch {}
-  check(now === pid, `the app was killed and started again (pid ${pid} -> ${now || "none"})`);
-  check(t[0] === "#tools" && t[1] > 50, "not back on the same screen: " + JSON.stringify(t));
-  check(c > 20, `white screen after the renderer came back: ${c} colours`);
+  try {
+    await page.evaluate(() => { location.hash = "#tools"; }); await sleep(1500);
+    const pid = adb(`shell pidof ${PKG}`);
+    adb("shell input keyevent KEYCODE_HOME"); await sleep(2000);
+    adb("logcat -c");
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.crash").catch(() => {});
+    await sleep(3000);
+    const log = adb("logcat -d -s Toquebook:W");
+    check(/renderer gone/.test(log), "the app was not told the renderer was gone: " + log.slice(-300));
+    check(/opening again: https:\/\/app\.toquebook\.app\/v3\/#tools/.test(log), "not reopening the same screen: " + log.slice(-300));
+    adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(8000);
+    // the new WebView is in the same process behind the same DevTools socket, which Playwright does not attach to
+    // again: look at the real screen and the accessibility tree instead
+    let now = ""; try { now = adb(`shell pidof ${PKG}`); } catch {}
+    check(now === pid, `the app was killed and started again (pid ${pid} -> ${now || "none"})`);
+    adb("shell uiautomator dump /sdcard/ui2.xml"); const ui = adb("shell cat /sdcard/ui2.xml");
+    const c = screenColours(); shot("after-renderer-gone.png");
+    console.log(`     after the renderer came back: ${c} colours on the screen`);
+    check(/Salt/.test(ui), "the Tools screen is not shown again");
+    check(c > 20, `white screen after the renderer came back: ${c} colours`);
+  } finally { page = await connect(start()); } // a fresh start for the tests after this one
 });
 
 await test("a cook from before 2.6 (data still at the old address) gets it after the update", async () => {
