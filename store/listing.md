@@ -34,7 +34,7 @@ HACCP AND ALLERGENS
 • The 14 EU allergens on every card, with allergen-free, vegetarian and vegan filters
 • Allergen matrix with a QR code for guests
 • HACCP logs for temperatures, cooling and deliveries, with a monthly PDF
-• Each tech card gives the core temperature, how to cool it and how long it keeps
+• Tech cards give core temperatures, cooling and how long a dish keeps
 
 TRAIN YOUR BRIGADE
 • 26 modules, 162 short lessons: knife skills, food safety, meat and fish, butchery, sauces, bread and pastry, garde manger, banquets, modern techniques, special diets and IDDSI, food cost, team management
