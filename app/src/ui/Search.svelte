@@ -39,12 +39,15 @@
 {/if}
 <style>
   .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(20, 18, 15, .4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: f .2s; }
-  .panel { position: fixed; z-index: 41; top: calc(var(--sat) + 8px); left: 8px; right: 8px; max-width: 680px; margin: 0 auto; max-height: calc(100dvh - var(--sat) - 16px); display: flex; flex-direction: column;
+  .panel { position: fixed; z-index: 41; top: calc(var(--sat) + 8px); left: 8px; right: 8px; max-width: 680px; margin: 0 auto; max-height: calc(100vh - var(--sat) - 16px); max-height: calc(100dvh - var(--sat) - 16px); display: flex; flex-direction: column;
     background: var(--bg); border-radius: 22px; box-shadow: var(--sh-3); overflow: hidden; animation: d .25s var(--ease); }
   .bar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line-2); }
   input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 17px; padding: 8px 0; outline: none; }
   .bar button { width: 40px; height: 40px; border: 0; background: transparent; display: grid; place-items: center; }
-  .res { overflow-y: auto; padding: 6px 14px 16px; display: grid; gap: 8px; }
+  /* a column of blocks, each at its full height: in a height-limited grid the recipe list (overflow: hidden) shrank to
+     nothing on short screens (keyboard open), so there was nothing to scroll (Plamen 15.12) */
+  .res { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .res > * { flex: none; }
   h4 { margin-top: 10px; font-family: var(--f-body); }
   .tl { display: grid; gap: 2px; }
   .tl a { display: flex; align-items: center; gap: 12px; padding: 9px 6px; border-radius: 3px; color: var(--ink); }

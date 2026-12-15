@@ -73,6 +73,35 @@ export function checkRemoteSwitch() {
   }).catch(() => {});
 }
 
+/** Rest: a playing Rive canvas draws every frame even when nothing moves, which kept a mid phone's CPU busy the whole
+ *  time a screen with Fuego was open (14.12: Today 100% CPU with Rive, 0% without). So an animation stops drawing when
+ *  nobody has touched the phone for a while (a phone on the pass, a tablet in cook mode) and keeps its last frame;
+ *  the next touch, key or scroll wakes it at once. `nudge` wakes one animation when the app itself changes it (a cue for
+ *  Fuego, a flip of the countdown). Animations that only play while something runs (a timer, the loader) do not rest. */
+export const REST_ICON = 8000, REST_FUEGO = 20000;
+type Rester = { ms: number; sleep: () => void; wake: () => void; t: any; asleep: boolean };
+const resters = new Set<Rester>();
+let listening = false, lastPoke = 0;
+const arm = (x: Rester) => { clearTimeout(x.t); x.t = setTimeout(() => { x.asleep = true; x.sleep(); }, x.ms); };
+const rouse = (x: Rester) => { if (x.asleep) { x.asleep = false; x.wake(); } arm(x); };
+function poke() {
+  const now = performance.now();
+  // a moving finger fires many events: re-arm the timers at most a few times a second, but wake a sleeper at once
+  if (now - lastPoke < 400) { for (const x of resters) if (x.asleep) rouse(x); return; }
+  lastPoke = now;
+  for (const x of resters) rouse(x);
+}
+export function rest(ms: number, sleep: () => void, wake: () => void) {
+  if (!listening) {
+    listening = true;
+    // capture: scrolls inside a list do not bubble up to the window
+    for (const ev of ["pointerdown", "pointermove", "keydown", "scroll", "wheel"]) addEventListener(ev, poke, { passive: true, capture: true });
+  }
+  const x: Rester = { ms, sleep, wake, t: 0, asleep: false };
+  resters.add(x); arm(x);
+  return { stop: () => { clearTimeout(x.t); resters.delete(x); }, nudge: () => rouse(x), asleep: () => x.asleep };
+}
+
 /** No WebGL2 (very old phones, some locked-down browsers): the plain icons and pictures stay. */
 let gl: boolean | null = null;
 export function canRive() {

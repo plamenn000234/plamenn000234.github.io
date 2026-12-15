@@ -1207,6 +1207,8 @@ await test("360 px phone: choices are never cut at the edge, big results stay on
   }
   await p.goto(BASE + "#tool-bar"); await ready(p);
   const f = p.locator("main input[type=number]"); await f.nth(0).fill("99999"); await f.nth(1).fill("400");
+  // the cost tool's result ($) can still be on screen for a moment after the hash change: wait for the bar's own (%)
+  await p.waitForFunction(() => /%/.test(document.querySelector(".outs b")?.textContent || ""), null, { timeout: 10000 });
   const abv = await p.locator(".outs b").first().innerText();
   assert(parseFloat(abv.replace(/,/g, "")) <= 100, "ABV over 100: " + abv);
   await p.goto(BASE + "#tool-bakers"); await ready(p);
@@ -1390,6 +1392,40 @@ await test("rank-up waits for the end of a test and closes with Escape or back",
   await g.goto(BASE + "#learn"); await g.waitForSelector(".ru h2", { timeout: 10000 });
   await g.keyboard.press("Escape"); await g.waitForSelector(".ru", { state: "detached" });
   assert(g.errors.length === 0, g.errors.join("; "));
+});
+
+// Plamen 15.12 (3.1.4): with many results the search could not be scrolled. On a short screen (keyboard open) the recipe
+// list shrank to nothing inside the height-limited results, so there was nothing to scroll.
+await test("3.2: search with many results scrolls on a short screen, every recipe row has its height", async () => {
+  const p = await page({ vp: { width: 390, height: 420 } }); await p.goto(BASE); await ready(p);
+  await p.click(".sbtn"); await p.fill(".panel input", "chicken"); await p.waitForSelector(".panel .rl > *");
+  const m = await p.evaluate(() => { const r = document.querySelector(".panel .res"); return { ch: r.clientHeight, sh: r.scrollHeight, rows: [...document.querySelectorAll(".panel .rl > *")].map((e) => e.getBoundingClientRect().height) }; });
+  assert(m.rows.length >= 4 && m.rows.every((h) => h > 40), "recipe rows squashed: " + m.rows.join(","));
+  assert(m.sh > m.ch + 200, `results do not overflow to scroll: ${m.sh} in ${m.ch}`);
+  await p.mouse.move(195, 300); await p.mouse.wheel(0, 400); await p.waitForTimeout(300);
+  assert(await p.evaluate(() => document.querySelector(".panel .res").scrollTop) > 100, "the results did not scroll");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("3.2: a cook lands on the recipe of the day at 50 portions after the tour; an empty search asks the chef", async () => {
+  const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
+  await p.click(".tour .nx"); await p.click(".roles button:has-text('Cook')"); await p.click("text=Start cooking");
+  await p.waitForSelector(".ing li"); assert(/#r-[0-9a-f]{8}\?p=50$/.test(p.url()), p.url());
+  assert(await p.locator(".scaler input").inputValue() === "50", "portions " + await p.locator(".scaler input").inputValue());
+  await p.goto(BASE + "#recipes?q=zzqqxx"); await p.waitForSelector("a.ask");
+  const h = decodeURIComponent(await p.locator("a.ask").getAttribute("href"));
+  assert(h.startsWith("mailto:chef@toquebook.app") && h.includes("I searched for: zzqqxx"), h);
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("3.2: animations rest after a while with no touch and wake on the next one", async () => {
+  const p = await page({ fuego: true, init: () => { window.__f = 0; const o = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (cb) => o((t) => { window.__f++; cb(t); }); } });
+  await p.goto(BASE + "#today"); await ready(p); await p.waitForSelector(".fuego.shown", { timeout: 15000 });
+  const fps = async () => { const a = await p.evaluate(() => window.__f); await p.waitForTimeout(1500); return (await p.evaluate(() => window.__f)) - a; };
+  assert(await fps() > 20, "Fuego not drawing at start");
+  await p.waitForTimeout(21000); assert(await fps() < 3, "still drawing after 20 s with no touch");
+  await p.mouse.move(80, 300); await p.mouse.move(90, 320); await p.waitForTimeout(300); assert(await fps() > 20, "did not wake on touch");
+  assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await b.close();
