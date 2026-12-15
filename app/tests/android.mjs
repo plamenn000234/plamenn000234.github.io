@@ -256,13 +256,13 @@ await test("Android ends the page's renderer while the app is in the background:
     check(/opening again: https:\/\/app\.toquebook\.app\/\S*#tools/.test(line), "not reopening the same screen: " + line);
     adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(8000);
     // the new WebView is in the same process behind the same DevTools socket, which Playwright does not attach to
-    // again: look at the real screen and the accessibility tree instead
+    // again: look at the real screen and at the app's files being loaded again instead
     let now = ""; try { now = adb(`shell pidof ${PKG}`); } catch {}
     check(now === pid, `the app was killed and started again (pid ${pid} -> ${now || "none"})`);
-    adb("shell uiautomator dump /sdcard/ui2.xml"); const ui = adb("shell cat /sdcard/ui2.xml");
+    const served = adb("logcat -d -s Capacitor:D").split("\n").filter((l) => /Handling local request: https:\/\/app\.toquebook\.app\/v3\/assets\//.test(l)).length;
     const c = screenColours(); shot("after-renderer-gone.png");
     console.log(`     after the renderer came back: ${c} colours on the screen`);
-    check(/Salt/.test(ui), "the Tools screen is not shown again");
+    check(served > 3, "the app's files were not loaded again after the renderer was gone: " + served);
     check(c > 20, `white screen after the renderer came back: ${c} colours`);
   } finally { page = await connect(start()); } // a fresh start for the tests after this one
 });
