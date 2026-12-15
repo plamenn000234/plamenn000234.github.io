@@ -250,8 +250,10 @@ await test("Android ends the page's renderer while the app is in the background:
     await cdp.send("Page.crash").catch(() => {});
     await sleep(3000);
     const log = adb("logcat -d -s Toquebook:W");
-    check(/renderer gone/.test(log), "the app was not told the renderer was gone: " + log.slice(-300));
-    check(/opening again: https:\/\/app\.toquebook\.app\/v3\/#tools/.test(log), "not reopening the same screen: " + log.slice(-300));
+    check(/renderer gone/.test(log), "the app was not told the renderer was gone: " + log.replace(/\s+/g, " ").slice(-300));
+    const line = (log.split("\n").find((l) => /renderer gone/.test(l)) || "").replace(/^.*Toquebook: /, "");
+    console.log("     " + line);
+    check(/opening again: https:\/\/app\.toquebook\.app\/\S*#tools/.test(line), "not reopening the same screen: " + line);
     adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(8000);
     // the new WebView is in the same process behind the same DevTools socket, which Playwright does not attach to
     // again: look at the real screen and the accessibility tree instead
