@@ -19,7 +19,9 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.SystemBarStyle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.graphics.Insets;
@@ -74,9 +76,9 @@ public class MainActivity extends BridgeActivity {
         web.addJavascriptInterface(new Bridge(), "ChefsheetApp");
 
         // edge to edge with the page kept clear of the status bar, navigation bar, cutouts and keyboard (as in 2.x)
-        // (WindowCompat.enableEdgeToEdge instead of the bar colour calls Play reports as deprecated: the framework draws no
-        // colour behind the bars, on every Android version the app supports)
-        WindowCompat.enableEdgeToEdge(getWindow());
+        // (androidx EdgeToEdge instead of the bar colour calls Play reports as deprecated: transparent bars on every Android
+        // version the app supports; light icons on the orange status bar, dark ones on the light navigation bar)
+        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         ViewGroup root = (ViewGroup) web.getParent();
         root.setBackgroundColor(Color.parseColor("#F3F3F1"));
         web.setBackgroundColor(Color.parseColor("#F3F3F1"));
