@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 import android.widget.Toast;
 
@@ -113,11 +114,30 @@ public class MainActivity extends BridgeActivity {
                 String u = v.getUrl();
                 if (u != null && moving && OLD_HOST.equals(Uri.parse(u).getHost())) v.evaluateJavascript(HAND_OVER, null);
             }
+
+            /* Android may end the page's renderer while the app is in the background (it needs the memory), or the
+               renderer crashes. Capacitor then lets the whole app be killed and the cook comes back to a blank screen
+               (Plamen 15.12: white screen after minimising). Instead: drop the dead WebView and open the app again on
+               the screen it was showing. Three times in a minute means something is badly wrong: then let it end. */
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                long now = android.os.SystemClock.elapsedRealtime();
+                if (now - goneAt > 60000) goneCount = 0;
+                goneAt = now;
+                if (++goneCount > 3) return false;
+                String u = v.getUrl();
+                if (u != null && HOST.equals(Uri.parse(u).getHost())) reopen = u;
+                ViewGroup p = (ViewGroup) v.getParent();
+                if (p != null) p.removeView(v); // Capacitor destroys it with the activity
+                recreate();
+                return true;
+            }
         });
 
         created = true;
         String start = startUrl(getIntent());
-        if (state == null && start != null) web.loadUrl(start);
+        if (reopen != null) { web.loadUrl(reopen); reopen = null; } // back after the renderer was gone
+        else if (state == null && start != null) web.loadUrl(start);
         // the old address did not answer in time (bad network): open the app, try the hand-over at the next start
         if (moving) web.postDelayed(() -> {
             String u = web.getUrl();
@@ -127,6 +147,10 @@ public class MainActivity extends BridgeActivity {
 
     /** Capacitor passes the start intent to onNewIntent during super.onCreate: links are handled once, by onCreate. */
     boolean created;
+    /** The address to open after the page's renderer was gone (see onRenderProcessGone), and how often that happened. */
+    static String reopen;
+    static long goneAt;
+    static int goneCount;
     /** This start opened the old address to bring the cook's saved data over (see startUrl). */
     volatile boolean moving;
 

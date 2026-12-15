@@ -1392,6 +1392,19 @@ await test("rank-up waits for the end of a test and closes with Escape or back",
   assert(g.errors.length === 0, g.errors.join("; "));
 });
 
+// Plamen 15.12 (3.1.4): with many results the search could not be scrolled. On a short screen (keyboard open) the recipe
+// list shrank to nothing inside the height-limited results, so there was nothing to scroll.
+await test("3.2: search with many results scrolls on a short screen, every recipe row has its height", async () => {
+  const p = await page({ vp: { width: 390, height: 420 } }); await p.goto(BASE); await ready(p);
+  await p.click(".sbtn"); await p.fill(".panel input", "chicken"); await p.waitForSelector(".panel .rl > *");
+  const m = await p.evaluate(() => { const r = document.querySelector(".panel .res"); return { ch: r.clientHeight, sh: r.scrollHeight, rows: [...document.querySelectorAll(".panel .rl > *")].map((e) => e.getBoundingClientRect().height) }; });
+  assert(m.rows.length >= 4 && m.rows.every((h) => h > 40), "recipe rows squashed: " + m.rows.join(","));
+  assert(m.sh > m.ch + 200, `results do not overflow to scroll: ${m.sh} in ${m.ch}`);
+  await p.mouse.move(195, 300); await p.mouse.wheel(0, 400); await p.waitForTimeout(300);
+  assert(await p.evaluate(() => document.querySelector(".panel .res").scrollTop) > 100, "the results did not scroll");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("3.2: a cook lands on the recipe of the day at 50 portions after the tour; an empty search asks the chef", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
   await p.click(".tour .nx"); await p.click(".roles button:has-text('Cook')"); await p.click("text=Start cooking");

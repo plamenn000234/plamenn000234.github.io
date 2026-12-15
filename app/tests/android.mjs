@@ -215,6 +215,50 @@ await test("turning the phone keeps the open screen (no reload)", async () => {
   check(k[0] === 1 && k[1] === "#tools" && k[2] > 50, "after turning: " + JSON.stringify(k));
 });
 
+// Plamen 15.12 (3.1.4): after minimising the app and opening it again the screen was white. These look at the real
+// screen (adb screencap, not the page's own picture): the app must be drawn there, with many colours, not one flat background.
+function screenColours() {
+  const raw = execSync("adb exec-out screencap", { maxBuffer: 128e6 }); // width, height, format (+ colour space), then RGBA
+  const w = raw.readUInt32LE(0), h = raw.readUInt32LE(4), off = raw.length - w * h * 4, seen = new Set();
+  for (let y = Math.floor(h * 0.15); y < h * 0.85; y += 7) for (let x = 0; x < w; x += 7) {
+    const i = off + (y * w + x) * 4; seen.add(((raw[i] >> 4) << 8) | ((raw[i + 1] >> 4) << 4) | (raw[i + 2] >> 4));
+  }
+  return seen.size;
+}
+const shot = (n) => { try { adb("shell screencap -p /sdcard/x.png"); adb("pull /sdcard/x.png cap-shots/" + n); } catch {} };
+
+await test("minimise and come back: the app is drawn again, not a white screen", async () => {
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(1500);
+  await page.evaluate(() => { location.hash = "#today"; }); await sleep(3000);
+  const before = screenColours();
+  adb("shell input keyevent KEYCODE_HOME"); await sleep(8000);
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(3000);
+  const after = screenColours(), t = await page.evaluate(() => [document.visibilityState, document.getElementById("app").innerText.length]);
+  shot("after-minimise.png");
+  console.log(`     colours on the screen: ${before} before, ${after} after coming back`);
+  check(t[0] === "visible" && t[1] > 50, "the page after coming back: " + JSON.stringify(t));
+  check(after > 20 && after > before * 0.5, `the screen came back nearly flat: ${after} colours (was ${before})`);
+});
+
+await test("Android ends the page's renderer while the app is in the background: it opens again on the same screen", async () => {
+  await page.evaluate(() => { location.hash = "#tools"; }); await sleep(1500);
+  const pid = adb(`shell pidof ${PKG}`);
+  adb("shell input keyevent KEYCODE_HOME"); await sleep(2000);
+  const w = next();
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.crash").catch(() => {});
+  await sleep(3000);
+  adb(`shell am start -n ${PKG}/.MainActivity`);
+  page = await connect(w);
+  await sleep(2000);
+  const t = await page.evaluate(() => [location.hash, document.getElementById("app").innerText.length]), c = screenColours();
+  shot("after-renderer-gone.png");
+  let now = ""; try { now = adb(`shell pidof ${PKG}`); } catch {}
+  check(now === pid, `the app was killed and started again (pid ${pid} -> ${now || "none"})`);
+  check(t[0] === "#tools" && t[1] > 50, "not back on the same screen: " + JSON.stringify(t));
+  check(c > 20, `white screen after the renderer came back: ${c} colours`);
+});
+
 await test("a cook from before 2.6 (data still at the old address) gets it after the update", async () => {
   net(true); await sleep(2000);
   await page.evaluate(() => { location.href = "https://plamenn000234.github.io/privacy.html"; });
