@@ -1207,6 +1207,8 @@ await test("360 px phone: choices are never cut at the edge, big results stay on
   }
   await p.goto(BASE + "#tool-bar"); await ready(p);
   const f = p.locator("main input[type=number]"); await f.nth(0).fill("99999"); await f.nth(1).fill("400");
+  // the cost tool's result ($) can still be on screen for a moment after the hash change: wait for the bar's own (%)
+  await p.waitForFunction(() => /%/.test(document.querySelector(".outs b")?.textContent || ""), null, { timeout: 10000 });
   const abv = await p.locator(".outs b").first().innerText();
   assert(parseFloat(abv.replace(/,/g, "")) <= 100, "ABV over 100: " + abv);
   await p.goto(BASE + "#tool-bakers"); await ready(p);
