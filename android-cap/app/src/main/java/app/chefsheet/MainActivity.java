@@ -127,6 +127,7 @@ public class MainActivity extends BridgeActivity {
                 if (++goneCount > 3) return false;
                 String u = v.getUrl();
                 if (u != null && HOST.equals(Uri.parse(u).getHost())) reopen = u;
+                android.util.Log.w("Toquebook", "WebView renderer gone (crash " + (d != null && d.didCrash()) + "), opening again: " + reopen);
                 ViewGroup p = (ViewGroup) v.getParent();
                 if (p != null) p.removeView(v); // Capacitor destroys it with the activity
                 recreate();

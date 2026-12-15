@@ -4,7 +4,7 @@ import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
-import { _android } from "playwright-core";
+import { _android, chromium } from "playwright-core";
 
 const APK = process.argv[2];
 const PKG = "app.chefsheet";
@@ -45,6 +45,22 @@ async function connect(fresh) {
     throw e;
   }
   return p;
+}
+// The new WebView after the activity was made again lives in the same process, behind the same DevTools socket:
+// Playwright sees no new WebView there, so attach to that socket directly.
+async function reattach() {
+  const pid = adb(`shell pidof ${PKG}`);
+  sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);
+  for (let i = 0; i < 30; i++) {
+    try {
+      const br = await chromium.connectOverCDP("http://127.0.0.1:9333");
+      const pg = br.contexts().flatMap((c) => c.pages()).find((x) => x.url().includes("app.toquebook.app/v3/"));
+      if (pg) return pg;
+      await br.close();
+    } catch {}
+    await sleep(1000);
+  }
+  throw new Error("no app page after the renderer came back");
 }
 function diag() {
   let out = "";
@@ -244,12 +260,15 @@ await test("Android ends the page's renderer while the app is in the background:
   await page.evaluate(() => { location.hash = "#tools"; }); await sleep(1500);
   const pid = adb(`shell pidof ${PKG}`);
   adb("shell input keyevent KEYCODE_HOME"); await sleep(2000);
-  const w = next();
+  adb("logcat -c");
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.crash").catch(() => {});
   await sleep(3000);
-  adb(`shell am start -n ${PKG}/.MainActivity`);
-  page = await connect(w);
+  const log = adb("logcat -d -s Toquebook:W");
+  check(/renderer gone/.test(log), "the app was not told the renderer was gone: " + log.slice(-300));
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(2000);
+  page = await reattach();
+  await page.waitForFunction(() => (document.getElementById("app")?.innerText || "").length > 50, null, { timeout: 30000 });
   await sleep(2000);
   const t = await page.evaluate(() => [location.hash, document.getElementById("app").innerText.length]), c = screenColours();
   shot("after-renderer-gone.png");
