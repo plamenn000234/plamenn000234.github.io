@@ -22,14 +22,16 @@ const screen = () => location.hash.split("?")[0].replace(/^#/, "").split("/")[0]
 export const obs = { sentry: false, posthog: false };
 let S: typeof import("./sentry") | null = null;
 async function startSentry() {
-  if (S || !LIVE) return;
+  if (S) return;
   S = await import("./sentry");
   S.init({
     dsn: DSN, tunnel: API + "/st", environment: ENV, release: "toquebook-app@" + __APP_VERSION__, dist: __BUILD__,
     dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
     // Rive draws every frame in requestAnimationFrame: wrapping each callback costs time on every frame (and puts the
     // drawing under Sentry's name in performance tools). Errors there still reach Sentry through the global handler.
-    integrations: [S.browserTracingIntegration({ enableInp: true }), S.browserApiErrorsIntegration({ requestAnimationFrame: false }), S.consoleLoggingIntegration({ levels: ["warn", "error"] })],
+    // Started only to send a "Report a problem" while error reports are off: no session pings either.
+    integrations: (defs) => [...defs.filter((i) => cloud.a.errs || i.name !== "BrowserSession"),
+      S!.browserTracingIntegration({ enableInp: true }), S!.browserApiErrorsIntegration({ requestAnimationFrame: false }), S!.consoleLoggingIntegration({ levels: ["warn", "error"] })],
     // Transactions, not streamed spans (the default since Sentry 11): with streamed spans beforeSendTransaction below is
     // never called, so "Send diagnostics" off and the URL cleaning did not apply to performance data.
     traceLifecycle: "static",
@@ -59,6 +61,20 @@ async function startSentry() {
     },
   });
   obs.sentry = true;
+}
+
+/** "Report a problem" in Settings → Help. The cook writes it and presses Send, so it goes even with
+ *  "Send error reports" off (that switch is about automatic reports; error events stay blocked by beforeSend).
+ *  Feedback events skip beforeSend, so the same cleaning is done here: no user, the address without query. */
+export async function sendProblem(p: { text: string; email?: string; kind: string }) {
+  if (!navigator.onLine) throw Object.assign(new Error("offline"), { code: "offline" });
+  if (!LIVE) return; // local builds: pretend, send nothing
+  await startSentry();
+  S!.captureFeedback({
+    message: p.text.slice(0, 2000), email: p.email?.trim() || undefined, source: "settings", url: cleanUrl(location.href),
+    tags: { kind: p.kind, screen: "settings", native: document.documentElement.classList.contains("native") },
+  });
+  if (!(await S!.flush(6000))) throw Object.assign(new Error("not sent"), { code: "offline" });
 }
 
 /* ---------- PostHog ---------- */
@@ -96,7 +112,7 @@ export function phCapture(ev: string, props?: Record<string, unknown>) {
 
 /** Call after a toggle in Settings or the "Help make Toquebook better?" answer. */
 export function observeSync() {
-  if (cloud.a.errs) startSentry().catch(() => {});
+  if (cloud.a.errs && LIVE) startSentry().catch(() => {});
   if (cloud.a.stats) startPostHog().catch(() => {}); else { pq = []; P?.opt_out_capturing(); }
   if (cloud.a.stats && P?.has_opted_out_capturing()) P.opt_in_capturing();
 }
