@@ -2,7 +2,8 @@
 // Raise a limit on purpose, in the same change that needs it, and say why in the commit.
 import { readFileSync, statSync, readdirSync } from "fs";
 const V3 = new URL("../../v3/", import.meta.url).pathname;
-const LIMITS = { "fuego-": 1_200_000, "ui-": 200_000, "rive-": 2_600_000 }; // .riv files and the Rive WASM, bytes
+// 16.12: fuego- 1.2 -> 1.7 MB for the vector Fuego (1.58 MB with all its artboards; Plamen approved the model knowing its weight).
+const LIMITS = { "fuego-": 1_700_000, "ui-": 200_000, "rive-": 2_600_000 }; // .riv files and the Rive WASM, bytes
 // everything the offline cache saves on the first start, bytes. 08.12: 10 -> 10.5 MB after main grew by 0.33 MB
 // (index.json with the new cards, the engraved icons file from #207); Rive adds 1.3 MB of that on this branch.
 // 09.12: 10.5 -> 11 MB for the own engraving of each collection (48 now + 14 to come, ~9 KB each).
