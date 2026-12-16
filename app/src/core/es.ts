@@ -1965,4 +1965,6 @@ export const ES: Record<string, string> = {
 "No connection": "Sin conexión",
 "Could not send": "No se pudo enviar",
 
+"Write to the chef": "Escribir al chef",
+"Missing a dish or a tool, or found a mistake? The chef who made Toquebook reads every message.": "¿Falta un plato o una herramienta, o has visto un error? El chef que hizo Toquebook lee todos los mensajes.",
 };

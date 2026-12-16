@@ -69,6 +69,17 @@ export async function pdfDoc(landscape = false) {
   uni = !!f;
   return doc;
 }
+/** A small "Made with Toquebook" line at the foot of every page, a link to the site (PR plan item 20: a sheet that is
+ *  printed or passed to a colleague says where it came from). Below the 284 mm content limit of the A4 builders. */
+export function madeWith(doc: any) {
+  const n = doc.getNumberOfPages(), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+  const line = pdfSafe("Made with Toquebook · free tech cards and kitchen tools · toquebook.app"), url = "https://toquebook.app/?utm_source=pdf&utm_medium=print&utm_campaign=made_with";
+  for (let i = 1; i <= n; i++) {
+    doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(6.5); doc.setTextColor(150, 156, 163);
+    doc.text(line, W / 2, H - 4, { align: "center" });
+    const w = doc.getTextWidth(line); doc.link((W - w) / 2, H - 6.5, w, 3.5, { url });
+  }
+}
 /** Runs a PDF builder and saves the result, with one message for every failure. */
 export async function makePdf(name: string, build: () => Promise<ArrayBuffer | null> | ArrayBuffer | null) {
   toast.show("Making the PDF…");

@@ -6,6 +6,7 @@
 <script lang="ts">
   import { t as tx, tp, dloc } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
+  import ReportProblem from "../ui/ReportProblem.svelte";
   import Icon from "../ui/Icon.svelte";
   import { LEARN_N } from "../core/learnCount";
   import Dish from "../ui/Dish.svelte";
@@ -153,6 +154,7 @@
     {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>
+  <section class="sec"><ReportProblem from="today" card /></section>
   </div></div>
 </div>
 <style>
