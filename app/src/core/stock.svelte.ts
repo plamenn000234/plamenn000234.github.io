@@ -4,7 +4,7 @@
 import { Persisted, KEYS } from "./store.svelte";
 import { D } from "./catalog";
 import { prices, money } from "./kitchen.svelte";
-import { pdfDoc, pdfSafe, fmtD } from "./files";
+import { pdfDoc, pdfSafe, fmtD, madeWith } from "./files";
 import { fmtQ } from "./util";
 
 export type MoveKind = "in" | "use" | "waste" | "count";
@@ -134,5 +134,6 @@ export async function stockPdf(year: number, month: number) {
   }
   page(14); y += 6; doc.setFontSize(9); doc.setTextColor(...INK); doc.text("Checked by (name, signature, date): ______________________________________", M, y);
   y += 6; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text("Made with Toquebook. Values use the prices saved on this device, without VAT.", M, y);
+  madeWith(doc);
   return doc.output("arraybuffer") as ArrayBuffer;
 }

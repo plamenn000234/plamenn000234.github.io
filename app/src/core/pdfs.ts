@@ -5,7 +5,7 @@ import { ALG } from "./constants";
 import { fmtG, fmtQU, wholeP, fold, por, shelf } from "./util";
 import { withF } from "./region";
 import { ord, portions, compute } from "./kitchen.svelte";
-import { pdfDoc, pdfSafe, fmtD } from "./files";
+import { pdfDoc, pdfSafe, fmtD, madeWith } from "./files";
 import { dayPlan, prepDetail, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
 import { checkOf, cardVer, STANDARD_ED } from "./checks.svelte";
 
@@ -56,6 +56,7 @@ export async function orderPdf() {
   if (c.miss.length) { const ls = doc.splitTextToSize(pdfSafe("Not counted (no product data yet): " + c.miss.join(", ")), W - 2 * M); page(); doc.setFontSize(9); doc.setTextColor(...WARN); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4.4 + 3; }
   page(); doc.setFontSize(8); doc.setTextColor(...MUTED);
   doc.text("Gross (as-bought) quantities from recipe net weights with standard trim losses, rounded up. Deduct stock on hand. Deep-frying oil not included.", M, y, { maxWidth: W - 2 * M });
+  madeWith(doc);
   return doc.output("arraybuffer") as ArrayBuffer;
 }
 
@@ -190,6 +191,7 @@ export async function prepPdf() {
     if (d?.st) { const ls = doc.splitTextToSize(pdfSafe("Storage: " + withF(d.st)), W - 2 * M); page(ls.length * 4); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4; }
     y += 5;
   });
+  madeWith(doc);
   return doc.output("arraybuffer") as ArrayBuffer;
 }
 

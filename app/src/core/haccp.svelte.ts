@@ -1,7 +1,7 @@
 // Food safety logs (HACCP): fridge and freezer temperatures, cooling of cooked food, deliveries.
 // Off by default; turned on in Settings. Everything lives in bb-haccp on this device and goes into the full backup.
 import { Persisted, KEYS } from "./store.svelte";
-import { pdfDoc, pdfSafe, fmtD } from "./files";
+import { pdfDoc, pdfSafe, fmtD, madeWith } from "./files";
 import { rules } from "./region";
 
 export type Kind = "fridge" | "freezer" | "hot";
@@ -86,5 +86,6 @@ export async function haccpPdf(year: number, month: number, kitchen = "") {
   }
   page(14); y += 6; doc.setFontSize(9); doc.setTextColor(...INK); doc.text("Reviewed by (name, signature, date): ______________________________________", M, y);
   y += 6; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text("Made with Toquebook. Follow your own HACCP plan and local rules; these limits are common defaults.", M, y);
+  madeWith(doc);
   return doc.output("arraybuffer") as ArrayBuffer;
 }

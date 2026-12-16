@@ -66,13 +66,13 @@ async function startSentry() {
 /** "Report a problem" in Settings → Help. The cook writes it and presses Send, so it goes even with
  *  "Send error reports" off (that switch is about automatic reports; error events stay blocked by beforeSend).
  *  Feedback events skip beforeSend, so the same cleaning is done here: no user, the address without query. */
-export async function sendProblem(p: { text: string; email?: string; kind: string }) {
+export async function sendProblem(p: { text: string; email?: string; kind: string; screen?: string }) {
   if (!navigator.onLine) throw Object.assign(new Error("offline"), { code: "offline" });
   if (!LIVE) return; // local builds: pretend, send nothing
   await startSentry();
   S!.captureFeedback({
-    message: p.text.slice(0, 2000), email: p.email?.trim() || undefined, source: "settings", url: cleanUrl(location.href),
-    tags: { kind: p.kind, screen: "settings", native: document.documentElement.classList.contains("native") },
+    message: p.text.slice(0, 2000), email: p.email?.trim() || undefined, source: p.screen || "settings", url: cleanUrl(location.href),
+    tags: { kind: p.kind, screen: p.screen || "settings", native: document.documentElement.classList.contains("native") },
   });
   if (!(await S!.flush(6000))) throw Object.assign(new Error("not sent"), { code: "offline" });
 }
