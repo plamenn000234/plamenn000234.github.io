@@ -53,7 +53,8 @@
   .row { display: flex; flex-wrap: wrap; gap: 10px; }
   label { display: grid; gap: 4px; flex: 1 1 110px; min-width: 0; font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
   label.wide { flex: 2 1 200px; }
-  input, select { border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 10px 12px; font: 600 16px var(--f-body, inherit); color: var(--ink); min-height: 44px; text-transform: none; letter-spacing: 0; }
+  /* width 100%: a number field's own width made the two fields spill past a 390 px phone screen */
+  input, select { width: 100%; min-width: 0; box-sizing: border-box; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 10px 12px; font: 600 16px var(--f-body, inherit); color: var(--ink); min-height: 44px; text-transform: none; letter-spacing: 0; }
   .note { margin: 0; font-size: 14px; color: var(--ink-2); }
   .go { justify-self: start; border: 0; border-radius: 999px; min-height: 44px; padding: 0 18px; background: var(--accent); color: var(--accent-ink); font: 700 15px var(--f-body, inherit); }
   .go:disabled { opacity: .45; }
