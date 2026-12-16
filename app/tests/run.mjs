@@ -1302,6 +1302,16 @@ await test("Sentry and PostHog: only through our API, only when allowed, no ids 
   const q = await page({ init: () => { localStorage.setItem("cs-observe", "1"); localStorage.setItem("cs-account", JSON.stringify({ asked: true, stats: false, errs: false })); } });
   await q.goto(BASE + "#tools"); await ready(q); await q.waitForTimeout(5000);
   assert(!(await q.evaluate(() => performance.getEntriesByType("resource").some((x) => /obs-/.test(x.name)))), "loaded while off");
+  // "Report a problem" in Settings → Help: sent even with error reports off (the cook presses Send), as Sentry feedback only
+  const env = []; q.on("request", (r) => { if (/:8787\/st/.test(r.url())) env.push(r.postData() || ""); });
+  await q.goto(BASE + "#settings-help"); await q.click("button:has-text('Report a problem or send an idea')");
+  await q.click(".rp .ch button:has-text('Idea')"); await q.fill(".rp textarea", "Test: please add a sous-vide table for duck");
+  await q.fill(".rp input[type=email]", "chef@example.com"); await q.click(".rp button:has-text('Send')");
+  await q.waitForSelector("text=Thank you, your message was sent.", { timeout: 15000 });
+  const all = env.join("\n");
+  assert(/"type":"feedback"/.test(all) && /sous-vide table for duck/.test(all) && /chef@example\.com/.test(all) && /"kind":"idea"/.test(all), "no feedback envelope: " + all.slice(0, 300));
+  assert(!/"type":"session"|"sid":/.test(all), "session sent while error reports are off");
+  assert(!/[?&]x=|"user":\{/.test(all), "query or user in feedback");
 });
 
 await test("Fuego: lives on Today, not in cook mode, files load locally, can be turned off", async () => {

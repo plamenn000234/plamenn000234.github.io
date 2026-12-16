@@ -30,6 +30,7 @@
   import { seasonsOn, setSeasonsOn } from "../core/seasons";
   import { fuegoSet, animOn } from "../core/fuego.svelte";
   import FuegoArt from "../ui/FuegoArt.svelte";
+  import ReportProblem from "../ui/ReportProblem.svelte";
   let seaOn = $state(seasonsOn());
   import { S } from "../core/stock.svelte";
   import { cloud } from "../core/cloud.svelte";
@@ -191,7 +192,7 @@
       <button class="row" aria-expanded={showNews} onclick={() => (showNews = !showNews)}><Icon name="star" size={18} /><span>{tx("What's new")}</span><Icon name="fwd" size={16} /></button>
       {#if showNews}<div class="nw">{#each NEWS as n}<p class="eyebrow">{n.date}</p><ul>{#each n.items as [t, x]}<li><b>{t}</b> · {x}</li>{/each}</ul>{/each}</div>{/if}
       <button class="row" onclick={() => tour.open()}><Icon name="book" size={18} /><span>{tx("Show the welcome tour again")}</span><Icon name="fwd" size={16} /></button>
-      <a class="row" href={mail}><Icon name="edit" size={18} /><span>{tx("Send feedback or report a problem")}</span><Icon name="fwd" size={16} /></a>
+      <ReportProblem {mail} />
       <a class="row" href="{ROOT}privacy.html"><Icon name="check" size={18} /><span>{tx("Privacy policy")}</span><Icon name="fwd" size={16} /></a>
       <a class="row" href="{ROOT}terms.html"><Icon name="book" size={18} /><span>{tx("Terms of use")}</span><Icon name="fwd" size={16} /></a>
     </div>
