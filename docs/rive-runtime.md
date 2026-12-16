@@ -3,6 +3,12 @@
 The app uses `@rive-app/webgl2` pinned at **2.51.0** (exact version in app/package.json). Two files ship with the app:
 `app/src/assets/fuego.riv` (Fuego, watercolour, scenes, toy, station pick) and `app/src/assets/ui.riv` (small vector animations).
 
+Since 16.12.2026 `fuego.riv` holds the vector Fuego: the same watercolour look and the same state machine, inputs and view model
+as before (mood, heat, rank, season, particles, follow, lookX/lookY, all triggers, fxLive), the same artboards (Fuego, the five
+Empty scenes, StationPick, FuegoToy). 1.58 MB (was 0.92). Measured on a mid Android phone at the Today size (84): 90 of 90 fps,
+no dropped frames, like the old file; its GPU cost per frame is about 2.5x the old one. In headless Chromium (software GL) it
+draws at about 14 fps instead of 60, which is why the rest test only checks that Fuego is drawing, not how fast.
+
 ## How the files are loaded (core/rive.ts)
 - `ui.riv`: read into Rive once per session (`rivShared`), shared by every small animation, all drawn through Rive's one
   offscreen WebGL context. Before 07.12 each icon copied and parsed the whole file (32 copies on a 20-step recipe).
