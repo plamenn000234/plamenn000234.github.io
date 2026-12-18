@@ -22,6 +22,7 @@
   import { router } from "./core/router.svelte";
   const L = {
     Prep: () => import("./screens/Prep.svelte"),
+    MenuIdea: () => import("./screens/MenuIdea.svelte"),
     Suppliers: () => import("./screens/Suppliers.svelte"),
     Haccp: () => import("./screens/Haccp.svelte"),
     Stock: () => import("./screens/Stock.svelte"),
@@ -113,6 +114,7 @@
   {:else if rt.view === "welcome"}<Lazy load={L.Welcome} />
   {:else if rt.view === "settings"}{#key rt.arg}<Lazy load={L.Settings} sec={rt.arg} />{/key}
   {:else if rt.view === "prep"}<Lazy load={L.Prep} />
+  {:else if rt.view === "menuidea"}<Lazy load={L.MenuIdea} />
   {:else if rt.view === "suppliers"}<Lazy load={L.Suppliers} />
   {:else if rt.view === "haccp"}<Lazy load={L.Haccp} />
   {:else if rt.view === "stock"}<Lazy load={L.Stock} />

@@ -3,6 +3,11 @@
 import { Persisted, KEYS, read } from "./store.svelte";
 export interface News { id: string; date: string; items: [title: string, text: string, href: string][] }
 export const NEWS: News[] = [
+  { id: "2026-12-3.3", date: "December 2026", items: [
+    ["Write to the chef", "A problem, an idea or a missing dish: write from the card at the foot of Today or from Settings, Help. Your email is optional.", "#today"],
+    ["Menu ideas for events", "Kitchen, Suggest a menu: pick the format, courses and guests, and get a menu from the library to start from.", "#menu-idea"],
+    ["Made with Toquebook", "Order lists, prep lists, stock counts and HACCP logs you print or send carry a small Toquebook line at the foot of each page.", "#kitchen"],
+  ] },
   { id: "2026-12-17", date: "17 December 2026", items: [
     ["Easier on the battery", "Fuego and the animated icons stop drawing when nobody has touched the phone for a short while. The next touch wakes them.", "#today"],
     ["Missing a dish? Ask the chef", "When a search finds nothing, one tap writes to the chef with your search already in the mail.", "#recipes"],
