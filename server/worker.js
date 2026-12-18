@@ -168,8 +168,24 @@ CREATE TABLE IF NOT EXISTS korder (kid TEXT PRIMARY KEY, data TEXT NOT NULL, by 
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS pushsubs (id TEXT PRIMARY KEY, endpoint TEXT UNIQUE NOT NULL, tz INTEGER NOT NULL, rem TEXT NOT NULL, sent TEXT NOT NULL DEFAULT '{}', msg TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS errs (day TEXT NOT NULL, v TEXT NOT NULL, msg TEXT NOT NULL, src TEXT NOT NULL, route TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, v, msg, src, route));`;
-let READY = false;
-async function ready(env) { if (READY) return; for (const s of SCHEMA.split(";").map((x) => x.trim()).filter(Boolean)) await env.DB.prepare(s).run(); READY = true; }
+/* Cloudflare's own short D1 failures, which its docs say to simply try again
+   (developers.cloudflare.com/d1/observability/debug-d1/). D1 retries read-only queries itself; writes it does not. */
+const D1_BLIP = /Network connection lost|storage caused object to be reset|reset because its code was updated|Replica disconnected/i;
+export async function retryD1(fn, tries = 3) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (i >= tries || !D1_BLIP.test(String(e?.message || e))) throw e;
+      await new Promise((r) => setTimeout(r, 100 * 2 ** (i - 1) + Math.random() * 100));
+    }
+  }
+}
+/* The tables, once per Worker start: all statements in ONE round trip (was one after another, 35 trips), tried again on a blip.
+   Requests that arrive while it runs wait for the same promise; a failure lets the next request try afresh. */
+let READY = null;
+function ready(env) {
+  return READY ||= retryD1(() => env.DB.batch(SCHEMA.split(";").map((x) => x.trim()).filter(Boolean).map((s) => env.DB.prepare(s))))
+    .catch((e) => { READY = null; throw e; });
+}
 const one = (env, sql, ...a) => env.DB.prepare(sql).bind(...a).first();
 const all = async (env, sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [];
 const run = (env, sql, ...a) => env.DB.prepare(sql).bind(...a).run();

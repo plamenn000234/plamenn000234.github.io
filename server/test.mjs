@@ -1,5 +1,5 @@
 // API tests for server/worker.js on Node (no Cloudflare needed): node --no-warnings server/test.mjs
-import worker, { tick, digest, watch, daily, backup, backupData, DAILY_UNTIL } from "./worker.js";
+import worker, { retryD1, tick, digest, watch, daily, backup, backupData, DAILY_UNTIL } from "./worker.js";
 import { gunzipSync } from "node:zlib";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
@@ -264,5 +264,12 @@ await test("real Google token shape: RS256 signature, audience, expiry", async (
   eq((await call(await sign({ ...base, aud: "other" })))[1].error, "bad_audience", "aud");
   eq((await call(await sign({ ...base, exp: 1000 })))[1].error, "expired", "exp");
   const t = await sign(base); eq((await call(t.slice(0, -4) + "AAAA"))[1].error, "bad_token", "tampered");
+});
+await test("D1 blips are tried again, real errors are not", async () => {
+  let n = 0; eq(await retryD1(async () => { if (++n < 3) throw new Error("D1_ERROR: Network connection lost."); return "ok"; }), "ok", "third try"); eq(n, 3, "tries");
+  n = 0; let err = ""; try { await retryD1(async () => { n++; throw new Error("D1_ERROR: no such table: x"); }); } catch (e) { err = e.message; }
+  eq([n, err], [1, "D1_ERROR: no such table: x"], "no retry for real errors");
+  n = 0; err = ""; try { await retryD1(async () => { n++; throw new Error("D1_ERROR: Network connection lost."); }); } catch (e) { err = e.message; }
+  eq(n, 3, "gives up after 3"); ok(err.includes("Network"), "error passed on");
 });
 console.log(out.join("\n")); console.log(failed ? `\n${failed} failed` : `\nall ${out.length} passed`); process.exit(failed ? 1 : 0);
