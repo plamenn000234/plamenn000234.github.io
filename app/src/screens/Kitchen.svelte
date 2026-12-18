@@ -64,7 +64,7 @@
 
   {#if tab === 0}
     {#if !o.lines.length}
-      <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
+      <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button icon="shuffle" href="#menu-idea">{tx("Suggest a menu")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
     {:else}
       <nav class="steps" aria-label={tx("Event steps")}>{#each STEPS as [id, name], i}<button onclick={() => goStep(id)}><i>{i + 1}</i>{tx(name)}</button>{/each}</nav>
       <div class="kcols"><div class="kl">
@@ -73,7 +73,7 @@
         <label class="tf"><span>{tx("Date")}</span><input type="date" bind:value={o.date} oninput={upd} /></label>
         <Field label={tx("Guests")} bind:value={o.pax} /><Field label={tx("Reserve %")} bind:value={o.reserve} />
       </section>
-      <section class="sec" id="k-dishes"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small></div>
+      <section class="sec" id="k-dishes"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small><a class="sug" href="#menu-idea"><Icon name="shuffle" size={15} />{tx("Suggest a menu")}</a></div>
         <AddDish />
         <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}
           <div class="ln card">
@@ -165,6 +165,7 @@
   .tabs2 a { padding: 8px 14px; border-radius: 9px; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .tabs2 a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06); }
   .bal { margin-top: 12px; }
+  .sug { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 13px; font-weight: 500; }
   .bal ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
   .bal li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: var(--muted); }
   .bal li.warn { color: var(--ink); }

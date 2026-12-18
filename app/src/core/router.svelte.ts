@@ -16,6 +16,7 @@ export function parse(h: string): Route {
   if (h === "#kitchen") return { tab: "kitchen", view: "kitchen", arg: "", q };
   if ((a = m("#kitchen-")) != null) return { tab: "kitchen", view: "kitchen", arg: a, q };
   if (h === "#prep") return { tab: "kitchen", view: "prep", arg: "", q };
+  if (h === "#menu-idea") return { tab: "kitchen", view: "menuidea", arg: "", q };
   if (h === "#stock") return { tab: "kitchen", view: "stock", arg: "", q };
   if ((a = m("#book-")) != null) return { tab: "recipes", view: "book", arg: a, q };
   if (h === "#station") return { tab: "kitchen", view: "station", arg: "", q };
