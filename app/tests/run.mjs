@@ -55,6 +55,28 @@ await test("lesson diagrams: pictures load, no page errors, no sideways scroll",
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("menu idea: format, suggest, lock, shuffle, swap, add to the order", async () => {
+  const p = await page(); await p.goto(BASE + "#kitchen"); await ready(p);
+  await p.click("text=Suggest a menu"); await p.waitForSelector("h1:has-text('Suggest a menu')");
+  await p.click("button.fm:has-text('Wedding buffet')"); await noHScroll(p);
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/menu-brief.png", fullPage: true });
+  await p.click(".go button"); await p.waitForSelector("h1:has-text('Menu idea')");
+  assert(await p.locator(".it").count() === 16, "wedding buffet should give 16 dishes");
+  const first = await p.locator(".it a b").first().innerText();
+  await p.locator(".it .ib").first().click(); // lock the first dish
+  await p.click("text=Shuffle the rest");
+  assert(await p.locator(".it a b").first().innerText() === first, "the locked dish should stay");
+  const last = p.locator(".it").last(), before = await last.locator("a b").innerText();
+  await last.locator(".ib").nth(1).click();
+  assert(await p.locator(".it").last().locator("a b").innerText() !== before, "swap should change the dish");
+  await noHScroll(p);
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/menu-idea.png", fullPage: true });
+  await p.click("text=Add to the order"); await p.waitForURL(/#kitchen$/);
+  await p.waitForSelector(".ln");
+  assert(await p.locator(".ln").count() === 16, "the order should hold the 16 dishes");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 for (const [h, sel] of [["#tools", "text=Salt & brine"], ["#kitchen", "text=The order is empty"], ["#recipes", "text=Cuisines"], ["#learn", "text=Start Here"], ["#tool-salt", "text=Fine salt"], ["#tool-glossary", "text=English"]]) {
   await test(`screen ${h}`, async () => {
     for (const vp of [{ width: 390, height: 844 }, { width: 1100, height: 800 }]) for (const dark of [false, true]) {
