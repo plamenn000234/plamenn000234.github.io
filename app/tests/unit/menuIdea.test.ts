@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { suggest, swap, fits, hasPork, FORMATS, type Brief, type Lib } from "../../src/core/menuIdea";
+import { suggest, swap, fits, hasPork, meatHidden, FORMATS, type Brief, type Lib } from "../../src/core/menuIdea";
 import type { Recipe } from "../../src/core/catalog";
 
 // the real library, read the way catalog.ts reads it
@@ -61,5 +61,22 @@ describe("menu ideas from the library", () => {
     if (gel) expect(fits(gel, "dessert", wedding, lib)).toBe(false);
     const club = R.find((r) => /Club Sandwich/.test(r.t) && r.tg[0] === 4);
     if (club) expect(fits(club, "vmain", wedding, lib)).toBe(false);
+  });
+  it("vegetarian places never get meat; parts of a dish, bases and sweets stay out of savoury places (Plamen 20.12.2026)", () => {
+    const byId = (id: string) => R.find((r) => r.id === id)!;
+    expect(fits(byId("feec17da"), "vmain", wedding, lib)).toBe(false); // Tagliatelle al Ragù alla Bolognese
+    expect(fits(byId("59f017ee"), "cold", wedding, lib)).toBe(false); // Beef for Vitello Tonnato: a part, not the dish
+    expect(fits(byId("82048a0b"), "cold", wedding, lib)).toBe(true); // Vitello Tonnato itself, an antipasto
+    expect(fits(byId("a0e13745"), "cold", wedding, lib)).toBe(false); // Lemon Meringue Pot is a dessert
+    expect(R.filter((r) => r.sub === "Bases & Preparations" && fits(r, "dessert", wedding, lib)).length).toBe(0); // lemon curd, chantilly...
+    for (let seed = 1; seed <= 12; seed++) {
+      for (const cui of [-2, 1, 5]) {
+        const { picks } = suggest({ ...wedding, cui }, lib, seed);
+        for (const p of picks.filter((x) => x.slot === "vmain" || x.slot === "side")) expect(meatHidden(p.r, lib.prod), p.r.name).toBe(false);
+        expect(picks.filter((p) => p.slot === "cold").some((p) => /sweet/i.test(p.r.sub))).toBe(false);
+        const starch = picks.filter((p) => p.slot === "side" && (p.r.tg[1] === 11 || /potato|rice|risotto|pilaf|polenta|couscous|gnocchi/i.test(p.r.t)));
+        expect(starch.length, starch.map((p) => p.r.t).join(", ")).toBeLessThanOrEqual(1); // one starch, the other sides vegetables
+      }
+    }
   });
 });

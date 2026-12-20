@@ -37,7 +37,15 @@ export const FORMATS: Format[] = [
 const COURSE: Record<Slot, number> = { cold: 1, salad: 2, soup: 3, main: 4, vmain: 4, side: 5, bowl: 4, dessert: 8, bread: 9, drink: 10 };
 // collections that are not dishes for a guest's plate
 const SKIP_F = /^(Butchery & Yield Tests|Prep & Mise en Place|Texture-Modified Meals|Sugar & Chocolate Décor|Fermentation & Pickling|Breakfast Preserves|House Dairy & Cheese-Making|Salumi & Dry-Curing|Stocks, Fonds|Fine Dining Components|Zero-Waste|Butchery)/;
-const NOT_DISH = /\b(oil|sauce|dressing|vinaigrette|for \d+|by shape|gel|tuile|crumb|soil|dust|powder|glaze|coulis|syrup|ganache|garnish|decor|décor|base|dough|batter|stock|brine|cure|spice mix|seasoning|filling)\b/i;
+const NOT_DISH = /\b(oil|sauce|dressing|vinaigrette|for \d+|by shape|gel|tuile|crumb|soil|dust|powder|glaze|coulis|syrup|ganache|garnish|decor|décor|bases?(?! & sides)|doughs?|batter|stock|brine|cure|spice mix|seasoning|fillings?|specs?|breakdown|yield|undercoat|accompaniments|station)\b/i;
+// a part of another dish ("Beef for Vitello Tonnato", "Sponge for Stacking"), not "Chateaubriand for Two"
+const PART_OF = /\bfor (?!two\b|four\b|one\b|sharing\b|\d)/i;
+// meat or fish in a card that the data calls vegetarian (a sub-recipe line such as "Ragù alla Bolognese" is not counted in its diet)
+const MEAT_NAME = /\b(bolognese|carbonara|amatriciana|ragù|ragu|beef|veal|pork|lamb|chicken|duck|bacon|ham|sausage|tuna|salmon|prawns?|anchov(y|ies))\b/i;
+const NOT_MEAT_NAME = /['"‘’“”]|chickpea|lentil|mushroom|funghi|porcini|vegan|vegetable|vegetarian|soy|tempeh|seitan|tofu|jackfruit|plant|bean|aubergine|\bfor\b|-free|sin carne/i;
+const MEAT_PROD = /\b(beef|veal|pork|lamb|mutton|chicken|duck|turkey|goose|rabbit|venison|bacon|ham|pancetta|guanciale|prosciutto|chorizo|salami|sausages?|mince|anchov(y|ies)|tuna|salmon|trout|cod|hake|mackerel|sardines?|prawns?|shrimps?|crab|lobster|mussels?|clams?|squid|octopus|scallops?|fish|gelatine?|lard)\b/i;
+const NOT_MEAT_PROD = /palm scallop|vegan|vegetarian|plant|soy|agar|oyster mushroom|king oyster|crab apple|duck egg|vegetable stock|fish-free|-free/i;
+const STARCH = /\b(potato(es)?|rice|risotto|paella|biryani|jollof|tahdig|congee|pilaf|pilau|plov|polenta|couscous|bulgur|gnocchi|mash|fries|frites|chips|noodles?|pasta|orzo|quinoa|grains?|barley|farro|freekeh|kasha|buckwheat|dumplings?|spätzle|spaetzle|rösti|rosti)\b/i;
 const HANDHELD = /\b(sandwich|burger|club|toastie|wrap|panini|hot dog|sub)\b/i;
 const PORK = /\b(pork|bacon|ham|lard|lardo|pancetta|prosciutto|chorizo|salami|guanciale|speck|jam[oó]n|mortadella|nduja|coppa|sobrasada|chashu|kielbasa)\b/i;
 const NOT_PORK = /\b(chicken|turkey|beef|veal|duck) (ham|bacon)|mallard/i;
@@ -59,6 +67,11 @@ function dkey(r: Recipe, R: Recipe[]) {
 /** Name to show: a generic head ("Canapé · Smoked Trout, Horseradish") shows its second part. */
 export function shownName(r: Recipe, R: Recipe[]): string { return dkey(r, R) === r.t.toLowerCase() ? r.t : (r.s || r.name.split(" · ")[1] || r.t); }
 const isVeg = (r: Recipe) => r.diet >= 1;
+/** A vegetarian card by its data that still has meat or fish by its name or its products. */
+export function meatHidden(r: Recipe, prod: string[]) {
+  return (MEAT_NAME.test(r.t) && !NOT_MEAT_NAME.test(r.t)) || r.lines.some(([p]) => { const n = prod[p] || ""; return MEAT_PROD.test(n) && !NOT_MEAT_PROD.test(n); });
+}
+const isStarch = (r: Recipe) => r.tg[1] === 11 || STARCH.test(r.t);
 
 /** Can this card stand in this place of the menu at all (before cuisine and taste)? */
 export function fits(r: Recipe, slot: Slot, b: Brief, lib: Lib) {
@@ -67,7 +80,9 @@ export function fits(r: Recipe, slot: Slot, b: Brief, lib: Lib) {
   if (SKIP_F.test(f)) return false;
   if (r.tg[0] !== COURSE[slot]) return false;
   const canape = b.style === "canape", pg = r.pg || 0, grams = !r.pu || r.pu === "g";
-  if (slot !== "drink" && NOT_DISH.test(r.sub + " " + r.t)) return false;
+  if (slot !== "drink" && (NOT_DISH.test(r.sub + " " + r.t) || PART_OF.test(r.t))) return false;
+  if (slot !== "dessert" && /\bsweet\b/i.test(r.sub)) return false;
+  if ((slot === "vmain" || slot === "side") && meatHidden(r, lib.prod)) return false;
   if (b.need.noNuts && r.algs.some((a) => a === 8 || a === 5)) return false;
   if ((b.need.noPork || b.need.halal) && hasPork(r, lib.prod)) return false;
   if (b.need.halal && hasAlcohol(r, lib.prod)) return false;
@@ -130,6 +145,7 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
         let s = rand() * 2.2;
         if (r.tg[1] >= 0 && !usedMain.has(r.tg[1])) s += 1;
         if (mine.some((x) => x.tg[1] === r.tg[1] && r.tg[1] >= 0)) s -= 1.5;
+        if (slot === "side" && isStarch(r) && mine.some(isStarch)) s -= 6; // one starch among the sides, the rest vegetables
         if (slot === "main" && !fishYet && mainsSoFar.length && (r.tg[1] === 5 || r.tg[1] === 6)) s += 1.2;
         if (pref.size && (pref.has(r.f) || r.also.some((x) => pref.has(x)))) s += 1.3;
         if (needVeg && isVeg(r)) s += 5; else if (needVeg) s -= 5;

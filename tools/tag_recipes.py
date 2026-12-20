@@ -105,6 +105,7 @@ PRE = [  # checked first: names that the wide lists below would put in the wrong
 ]
 def course(r):
     f = F[r[2]]
+    if C_FOLDER.get(f) == 1 and re.search(r"\bsweet", r[3], re.I): return 8  # "Sweet Canapés", "Sweet Flying Bowls" are desserts, not starters
     if f in C_FOLDER: return C_FOLDER[f]
     parts = r[1].split(" · ")
     nm = parts[0].lower(); nm2 = (" ".join(parts[:2])).lower()
