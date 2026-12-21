@@ -1098,6 +1098,17 @@ def main():
         y_, m_, d_ = upd.split("-")
         byline = (f'<p class="by">{BY[lang][0]} <a href="{X.sp("about", lang)}">Plamen</a>, {BY[lang][1]} · '
                   f'<time datetime="{upd}">{BY[lang][2]} {int(d_)} {BY[lang][3][int(m_) - 1]} {y_}</time></p>')
+        # 21.12 item 8: the calculators that fit this card (the scaler and food cost always, the rest by what the card cooks)
+        txt = " ".join([name] + [x[0] for c in d.get("c", []) for x in c[2]] + [z for c in d.get("c", []) for z in c[3]]).lower()
+        meat = re.search(r"\b(beef|veal|lamb|mutton|pork|chicken|duck|turkey|goose|venison|game|rabbit|pigeon|quail|steak|fillet|loin|salmon|cod|trout|sea bass|halibut|turbot|tuna)\b", txt) and re.search(r"\bcore\b", txt)
+        ck = ["scale", "cost"] + [k for k, ok in (
+            ("salt", re.search(r"\b(brine|brined|cure|cured|curing|gravlax|dry-?age)", txt)),
+            ("done", meat),
+            ("yield", meat and re.search(r"\b(roast|braise|grill|sear|confit|smoke)", txt)),
+            ("pans", N >= 40 or re.search(r"\b(buffet|banquet|gastronorm|gn 1/1|hotel pan|tray bake|traybake)\b", txt)),
+        ) if ok][:2]
+        calc = (f'<h2>{dict(en="Kitchen calculators for this card", es="Calculadoras para esta ficha")[lang]}</h2><ul class="list">'
+                + "".join(f'<li><a href="{X.sp("tools", lang)}{X.C_TXT[k][lang]["slug"]}/">{e(X.C_TXT[k][lang]["h1"].split(":")[0])}</a></li>' for k in ck) + "</ul>")
         IA = dict(en=("Open in the app at {n} portions", "Grams for any batch, offline at the pass. Free, no ads."),
                   es=("Abrir en la app con {n} raciones", "Gramos para cualquier tanda, sin conexión en la cocina. Gratis, sin anuncios."))[lang]
         ing_app = (f'<div class="ingapp"><a class="btn p" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{IA[0].format(n=f'<span class="pc" data-n="{N}">{N}</span>')}</a>'
@@ -1113,6 +1124,7 @@ def main():
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 <h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
+{calc}
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
 <script src="/s.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
@@ -1419,6 +1431,7 @@ def main():
         if keep in recipe_url:
             for fn in (slug, old_slug):
                 redir.append((f"/r/{fn(oldn.split(' · ')[0])}-{rid}/", recipe_url[keep]))
+    redir += X.REF_REDIR  # 21.12: lesson reference pages -> their module guide
     for fslug_, clean in csl.items():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
     with open(os.path.join(OUT, "_redirects"), "w") as f:

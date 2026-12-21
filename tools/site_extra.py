@@ -612,6 +612,10 @@ TOOL_FOR_LESSON = {"cost": "cost", "yield": "yield", "salt": "salt", "doneness":
 LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt"}
 
 
+REF_KEEP = {"laminated", "spherification"}  # 21.12: reference pages with the most Google impressions keep their own address
+REF_REDIR = []  # (old lesson address, its module guide), written to _redirects by build_site.py
+
+
 def build(ctx):
     page, e, buttons, contact = ctx["page"], ctx["e"], ctx["buttons"], ctx["contact"]
     learn, recipe_url, names, out = ctx["learn"], ctx["recipe_url"], ctx["names"], ctx["out"]
@@ -701,30 +705,53 @@ def build(ctx):
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))
 
-    # reference tables (English)
+    # reference tables (English). 21.12 site cleanup (item 4): 158 short pages, one per lesson, became one guide per module
+    # (/reference/<module>/, each lesson a section); the old lesson addresses 301 to their guide. The lessons Google
+    # showed most keep their own page (REF_KEEP), and their guide links to it.
     idx = ""
+    ref_at = {}
+    def ref_tables(x, h):
+        tabs = ""
+        for tb in x["tb"]:
+            th = "".join(f"<th>{e(c)}</th>" for c in tb["h"])
+            trs = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in tb["r"])
+            tabs += f'<{h}>{e(tb["c"])}</{h}><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+        mist = (f"<{h}>Common mistakes</{h}><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
+        tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
+        tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"]}</a></p>' if tk else ""
+        return tabs + mist + tool
+    lesson_ids = {x["id"] for m in learn["mods"] for x in m["L"]}
     for m in learn["mods"]:
-        items = ""
-        for x in m["L"]:
-            if not x.get("tb"): continue
-            u = f'/reference/{x["id"]}/'
-            tabs = ""
-            for tb in x["tb"]:
-                th = "".join(f"<th>{e(c)}</th>" for c in tb["h"])
-                trs = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in tb["r"])
-                tabs += f'<h2>{e(tb["c"])}</h2><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
-            mist = ("<h2>Common mistakes</h2><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
-            tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
-            tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"]}</a></p>' if tk else ""
+        ls = [x for x in m["L"] if x.get("tb")]
+        if not ls: continue
+        gs = re.sub(r"[^a-z0-9]+", "-", m["t"].lower().replace("&", "and")).strip("-")
+        assert gs not in lesson_ids, f"guide address {gs} is also a lesson id"
+        gu = f"/reference/{gs}/"
+        secs, toc = "", ""
+        for x in ls:
             caps = ", ".join(tb["c"] for tb in x["tb"])
-            page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
-                 f'<p class="crumb"><a href="/reference/">Reference tables</a> › {e(m["t"])}</p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{tabs}{mist}{tool}'
-                 f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
-            urls.append(u)
-            items += f'<li><a href="{u}">{e(x["t"])}<small>{e(caps)}</small></a></li>'
-        if items: idx += f'<section class="tfs"><h2 id="m{len(idx)}">{e(m["t"])}</h2><ul class="list grid">{items}</ul></section>'
+            if x["id"] in REF_KEEP:
+                u = f'/reference/{x["id"]}/'
+                page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
+                     f'<p class="crumb"><a href="/reference/">Reference tables</a> › <a href="{gu}">{e(m["t"])}</a></p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h2")}'
+                     f'<p><a href="{gu}">All {e(m["t"])} tables →</a></p>'
+                     f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
+                urls.append(u); ref_at[x["id"]] = u
+                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p><a href="{u}">Tables: {e(caps)} →</a></p></section>'
+            else:
+                REF_REDIR.append((f'/reference/{x["id"]}/', gu)); ref_at[x["id"]] = f'{gu}#{x["id"]}'
+                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h3")}</section>'
+            toc += f'<a href="#{x["id"]}">{e(x["t"])}</a>'
+        t_ = f'{m["t"]}: reference tables for chefs | Toquebook'
+        d_ = (f'{m["t"]} for professional cooks: ' + "; ".join(x["t"] for x in ls) + ". Tables, numbers and common mistakes from the Toquebook course.")[:300]
+        page(gu, t_, d_, f'<p class="crumb"><a href="/reference/">Reference tables</a></p><h1>{e(m["t"])}: reference tables</h1>'
+             f'<p class="lead">The tables, numbers and common mistakes of the module “{e(m["t"])}” of the free Toquebook course: {len(ls)} lessons on one page.</p><nav class="jump">{toc}</nav>{secs}'
+             f'<div class="cta"><h2>The full lessons and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
+        urls.append(gu)
+        items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls)
+        idx += f'<section class="tfs"><h2 id="m{len(idx)}"><a href="{gu}">{e(m["t"])}</a></h2><ul class="list grid">{items}</ul></section>'
     page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
-         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><nav class="jump">{"".join(f'<a href="#{i_}">{t_}</a>' for i_, t_ in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', idx))}</nav><div data-tf>{idx}</div>')
+         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><nav class="jump">{"".join(f'<a href="#{i_}">{t_}</a>' for i_, t_ in re.findall(r'<h2 id="([^"]+)"><a [^>]+>([^<]+)</a></h2>', idx))}</nav><div data-tf>{idx}</div>')
     urls.append("/reference/")
 
     # the course programme (English): levels, modules, lessons; lessons with tables link to their reference page
@@ -739,7 +766,7 @@ def build(ctx):
         for m in ms:
             def lesson_li(x):
                 b = f'<b>{e(x["t"])}</b>'
-                if x["id"] in has_ref: b = f'<a href="/reference/{x["id"]}/">{b}</a>'
+                if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
             prog += f'<h3>Module {m["n"]}: {e(m["t"])}</h3><ul class="list">{li}</ul><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p>'
