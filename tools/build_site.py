@@ -29,6 +29,13 @@ BASE = "https://toquebook.app"
 APP = "https://app.toquebook.app/"
 APP3 = APP + "v3/"  # the app itself (the root only redirects here)
 PUBLISHED = "2026-11-30"  # tech cards went public with the site
+# 21.12 item 6 (site cleanup): the cards name the chef who writes them, not the brand (the About page tells his story)
+AUTHOR_LD = {"@type": "Person", "name": "Plamen", "jobTitle": "Chef", "url": "https://toquebook.app/about/",
+             "description": "Working chef, 10 years in professional kitchens, banquets of up to 350 guests"}
+BY = {"en": ("By", "chef: 10 years in professional kitchens, banquets of up to 350 guests", "Updated",
+             ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]),
+      "es": ("Por", "chef: 10 años en cocinas profesionales, banquetes de hasta 350 comensales", "Actualizada el",
+             ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"])}
 PLAY = "https://play.google.com/store/apps/details?id=app.chefsheet"
 PLAY_LIVE = True  # public on Google Play since the production launch
 # 15.12: tech cards with the most Google impressions (tools/site-data/popular.json): linked first from their sibling cards
@@ -70,6 +77,33 @@ def short(n): return split_name(n)[0]
 
 LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (tech cards and collections only)
 CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (left empty in a shallow clone)
+# 21.12 site cleanup (December core update): pages kept out of Google's index. They stay on the site for people and the app,
+# get <meta name="robots" content="noindex,follow"> and are left out of the sitemaps.
+NOINDEX = set()
+# parts of a whole: the courses of a tasting menu, one bonbon of a box, one lunch box of a range. Nobody searches for them alone.
+PART = re.compile(r"^((Menu I{1,3}|Plant-Based Menu) · \d|Moulded Bonbon · |Lunch Box · )")
+
+
+def noindex_cards(rows, details):
+    """Card ids to keep out of the index: parts of a menu or a range (PART), and second copies of one dish (the same short
+    name and at least 60 % of the same ingredients: "Greek Salad · Buffet batch" beside "Greek Salad · Staff canteen").
+    Of each set of copies the one Google already shows (popular.json) stays, else the one with the longest method.
+    A card in popular.json is never left out."""
+    out = {a[0] for a in rows if PART.match(a[1])}
+    ing = lambda rid: {re.sub(r"[^a-z]", "", x[0].lower()) for c in details.get(rid, {}).get("c", []) for x in c[2] if not re.match(r"(?i)^(cooked |total )?yield", x[0])}
+    words = lambda rid: sum(len(z.split()) for c in details.get(rid, {}).get("c", []) for z in c[3])
+    by = {}
+    for a in rows:
+        if a[0] not in out: by.setdefault(re.sub(r"[^a-z0-9]+", " ", short(a[1]).lower()).strip(), []).append(a[0])
+    for ks in by.values():
+        if len(ks) < 2: continue
+        S = {k: ing(k) for k in ks}
+        ks = sorted(ks, key=lambda k: (POP.get(k, 9999), -words(k)))
+        kept = []
+        for k in ks:
+            if any(S[k] and S[j] and len(S[k] & S[j]) / len(S[k] | S[j]) >= 0.6 for j in kept): out.add(k)
+            else: kept.append(k)
+    return {k for k in out if k not in POP}
 # Cloudflare Pages headers: versioned files (?v=hash) are cached for a year, every page gets HSTS and may not be framed.
 # The full Content-Security-Policy runs in report-only mode first (from 14.12): it blocks nothing, violations go to
 # Sentry (project toquebook-site). Enforce it once a week passes with no real reports, as the app did.
@@ -529,14 +563,14 @@ PFX = {"en": "", "es": "/es", "de": "/de"}
 RW = {  # tech card page words
     "en": dict(tc="Tech cards", portions="portions", batch="1 batch", per_portion="per portion", ing="Ingredients", method="Method", storage="Storage and service", allergens="Allergens", none="none of the 14 declared allergens.",
                nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
-               scale="All grams follow. In the app: order lists, cost, cook mode with timers.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
+               scale="All grams follow.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
                cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
                title="{t} recipe in grams, {N} portions | Toquebook", title_b="{t} recipe: chef's method in grams | Toquebook", t2="{t} recipe in grams | Toquebook", desc="{t} recipe for {N} portions{g}, every ingredient in grams. Chef's method, allergens{a}{k}. Scale it to any batch.",
                c_title="{f}: {n} professional recipes in grams | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
                c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
     "es": dict(tc="Fichas técnicas", portions="raciones", batch="1 tanda", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
                nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
-               scale="Todos los gramos se ajustan. En la app: listas de pedido, escandallo, modo cocina con temporizadores.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
+               scale="Todos los gramos se ajustan.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
                cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
                title="{t}: receta en gramos, {N} raciones | Toquebook", title_b="{t}: receta de chef en gramos | Toquebook", t2="{t}: receta en gramos | Toquebook", desc="Receta de {t} para {N} raciones{g}, todo en gramos. Elaboración de chef, alérgenos{a}{k}. Escálala a cualquier tanda.",
                c_title="{f}: {n} recetas profesionales en gramos | Toquebook", c_desc="{n} fichas técnicas profesionales de {f}: ingredientes en gramos, rendimientos, elaboración, alérgenos y nutrición. Escala cualquier receta a tus raciones.",
@@ -639,7 +673,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     # the same header on every page: pages in one language only switch to the home page of the other languages
     switch = "".join(f'<a href="{v}"{" aria-current=page" if k == lang else ""}>{k.upper()}</a>' for k, v in (alts or {"en": "/", "es": "/es/", "de": "/de/"}).items())
     head = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alt}
+<title>{e(title)}</title><meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex,follow">' if path in NOINDEX else ''}<link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EBEDEF"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131210"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/ibm-plex-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
 {('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
@@ -1029,12 +1063,13 @@ def main():
             if len(desc) <= 158: break
         if len(desc) > 158: desc = desc[:155].rsplit(" ", 1)[0].rstrip(" ,·:") + "…"
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": nlab(a, lang), "recipeIngredient": ing_ld[:80],
-              "recipeInstructions": steps_ld[:60], "author": {"@type": "Organization", "name": "Toquebook", "url": BASE}, "image": f"{BASE}/img/dish/{pic}.webp"}
+              "recipeInstructions": steps_ld[:60], "author": AUTHOR_LD, "image": f"{BASE}/img/dish/{pic}.webp"}
         tot_m, act_m = card_time([z for c in d.get("c", []) for z in c[3]])
         if tot_m >= 1: ld["totalTime"] = iso_dur(tot_m * 60)
         if act_m >= 5 and tot_m - act_m >= 5:  # Google reads prep + cook as a pair; only when the method shows both clearly
             ld["prepTime"] = iso_dur(act_m * 60); ld["cookTime"] = iso_dur((tot_m - act_m) * 60)
         ld["datePublished"] = PUBLISHED
+        if rid in CARD_DATE and CARD_DATE[rid] > PUBLISHED: ld["dateModified"] = CARD_DATE[rid]
         nup = (d.get("nu") or {}).get("p")
         if kcal:
             ld["nutrition"] = {"@type": "NutritionInformation", "calories": f"{kcal} kcal"}
@@ -1058,6 +1093,11 @@ def main():
         lnk = (f'<h3>{dict(en="Tech cards used here", es="Fichas técnicas que se usan aquí").get(lang, "")}</h3><ul class="list">' + "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}</a></li>' for b in lk) + "</ul>") if lk else ""
         SW = CARDW[lang]
         # 14.12 item 14: the step from a page read on the phone to the app, at the portions the cook just set (s.js updates the link)
+        # 21.12 item 6: who wrote the card and when it last changed, the same facts as in the Recipe data
+        upd = CARD_DATE.get(rid, PUBLISHED)
+        y_, m_, d_ = upd.split("-")
+        byline = (f'<p class="by">{BY[lang][0]} <a href="{X.sp("about", lang)}">Plamen</a>, {BY[lang][1]} · '
+                  f'<time datetime="{upd}">{BY[lang][2]} {int(d_)} {BY[lang][3][int(m_) - 1]} {y_}</time></p>')
         IA = dict(en=("Open in the app at {n} portions", "Grams for any batch, offline at the pass. Free, no ads."),
                   es=("Abrir en la app con {n} raciones", "Gramos para cualquier tanda, sin conexión en la cocina. Gratis, sin anuncios."))[lang]
         ing_app = (f'<div class="ingapp"><a class="btn p" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{IA[0].format(n=f'<span class="pc" data-n="{N}">{N}</span>')}</a>'
@@ -1066,14 +1106,13 @@ def main():
         jump = "".join(f'<a href="#{k}">{v}</a>' for k, v in (("ing", R["ing"]), ("met", R["method"]), ("alg", R["allergens"])) + ((("nut", R["nutr"]),) if nut else ()))
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
 <header class="rh"><div class="rht"><p class="ser">TQ-{rid[:5].upper()} · {e(fname.upper())} · BASE {N}</p><h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>{f'<div class="meta">{algc}</div>' if algc else ''}{f'<p class="yl">{e(yl)}</p>' if yl else ''}</div><img class="ico rhi" src="/img/dish/{pic}.webp" alt="" width="128" height="128"></header>
+{byline}
 <div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><span class="stp"><button class="pm" type="button" data-k="-1" aria-label="{SW[3]}">−</button><input id="px" type="number" min="1" max="5000" inputmode="numeric" value="{N}" data-n="{N}"><button class="pm" type="button" data-k="1" aria-label="{SW[4]}">+</button></span><span class="pre">{"".join(f'<button type="button" data-p="{x}">{x}</button>' for x in (10, 20, 50, 100, 250))}</span><span class="note">{R["scale"]}</span><span class="sact"><button class="btn sh" type="button" data-share="{e(SW[1])}">{SW[0]}</button><button class="btn pr" type="button" onclick="print()">{R["print"]}</button></span></div>
-<div class="acts cact"><a class="btn" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{G.CARD[lang]["app"]}</a><button class="btn" type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div>
+<div class="acts cact"><button class="btn" type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div>
 <nav class="rj" aria-label="{SW[2]}">{jump}</nav>
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 <h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
-<p class="svl">{G.CARD[lang]["svc"]} <a href="{PFX[lang]}/services/">{G.CARD[lang]["svca"]}</a></p>
-<div class="cta fz"><img class="ctaf" src="/fuego/mini.webp" alt="" width="120" height="177" loading="lazy" decoding="async"><h2>{R["cta_h"]}</h2><p>{R["cta_p"]}</p>{get_app_buttons(rid, lang)}</div>
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
 <script src="/s.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
@@ -1099,6 +1138,9 @@ def main():
         OG.brand(os.path.join(OUT, "og-site/home.jpg"), "TECH CARDS AND KITCHEN TOOLS FOR CHEFS", ["Every gram.", "Every guest."], "Yes, chef.")
         OG.brand(os.path.join(OUT, "og-site/tools.jpg"), "FREE KITCHEN CALCULATORS", ["Food cost, yield,", "brines, pans."], "Works offline.")
     OGB = (lambda n: f"{BASE}/og-site/{n}.jpg") if OG else (lambda n: None)
+    NI = noindex_cards([a for a in rows if a[0] in recipe_url], details)
+    NOINDEX.update(url_of(i, "en") for i in NI); NOINDEX.update(url_of(i, "es") for i in NI if i in ES)
+    print(f"noindex: {len(NI)} tech cards (menu courses, bonbons, lunch boxes, second copies of a dish)")
     for a in rows:
         if a[0] not in recipe_url: continue
         recipe_page(a, "en")
@@ -1133,6 +1175,7 @@ def main():
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
+            if lang == "es": NOINDEX.add(cpath(fi, lang))  # 21.12: a Spanish collection is a bare list (~90 words), out of the index until it has its own text
             page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
                  f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{lib_link(fname, lang)}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
@@ -1398,6 +1441,7 @@ def main():
     lm = lambda u: f"<lastmod>{LASTMOD[u]}</lastmod>" if u in LASTMOD else ""
     groups = {"pages": [], "cards-en": [], "cards-es": []}
     for u in dict.fromkeys(urls):
+        if u in NOINDEX: continue
         groups["cards-en" if u.startswith("/r/") else "cards-es" if u.startswith("/es/r/") else "pages"].append(u)
     for g, us in groups.items():
         with open(os.path.join(OUT, f"sitemap-{g}.xml"), "w") as f:
