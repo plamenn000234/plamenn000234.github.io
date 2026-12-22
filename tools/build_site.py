@@ -251,7 +251,7 @@ def fmt_g(g):
 
 ENG = "tools/site-data/eng"  # the site's engraved icons (the app gets the same set with its next release)
 # which engraving stands for each calculator and each "What it does" card
-TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
+TOOL_ICON = X.TOOL_ICON
 FEAT_ICON = ["tool/ratios", "tool/convert", "tool/shelf", "tool/bakers", "tool/oven", "dish/celebrate"]
 
 
@@ -1105,6 +1105,10 @@ def main():
             ("salt", re.search(r"\b(brine|brined|cure|cured|curing|gravlax|dry-?age)", txt)),
             ("done", meat),
             ("yield", meat and re.search(r"\b(roast|braise|grill|sear|confit|smoke)", txt)),
+            # 22.12 item 8: the new pastry, bread and cooling calculators
+            ("lam", re.search(r"\b(croissants?|puff pastry|pâte feuilletée|danish pastr(y|ies)|danish dough|laminat\w*|pain au chocolat|palmiers?|mille-?feuille|vol-au-vents?|single fold|book fold)\b", txt)),
+            ("bak", re.search(r"\bflour\b", txt) and re.search(r"\b(bread|loaf|loaves|dough|focaccia|brioche|baguette|sourdough|ciabatta|rolls|buns|pizza|levain|poolish|biga)\b", txt)),
+            ("cool", N >= 20 and re.search(r"\b(blast[- ]chill\w*|cook[- ]chill|(cool|chill)\w* (to|below) (below )?\d+ ?°c)", txt)),
             ("pans", N >= 40 or re.search(r"\b(buffet|banquet|gastronorm|gn 1/1|hotel pan|tray bake|traybake)\b", txt)),
         ) if ok][:2]
         calc = (f'<h2>{dict(en="Kitchen calculators for this card", es="Calculadoras para esta ficha")[lang]}</h2><ul class="list">'

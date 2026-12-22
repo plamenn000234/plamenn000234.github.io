@@ -337,6 +337,142 @@ GUIDE = {
 # the article on the same subject, by its English slug (site_extra.ARTS)
 ARTICLE = {"cost": "food-cost-menu-price", "trim": "gross-net-weight-order", "yield": "gross-net-weight-order",
            "salt": "brine-cure-salt-percentage", "done": "core-temperatures-meat-poultry-fish", "scale": "gross-net-weight-order"}
+# 22.12 cleanup item 8: guides for the three new calculators (lamination, baker's percentage, cooling check)
+GUIDE.update({
+    "lam": {
+        "en": [
+            ("How the layers multiply", [
+                "Locking the butter into the dough base gives one butter layer between two layers of dough. A single fold (letter fold) folds the sheet in three, so the butter layers triple. A double fold (book fold) folds it in four, so they multiply by four. Three single folds give 3 × 3 × 3 = 27 butter layers; one double and one single give 4 × 3 = 12.",
+                "There is always one more dough layer than butter layers. The calculator shows both, so you can write them on the production sheet next to the fold sequence.",
+            ]),
+            ("A worked example", [
+                "Croissant dough for 40 pieces: dough base 1,700 g (1,000 g flour, 500 g water and milk, 110 g sugar, 20 g salt, 40 g yeast, 30 g butter) and butter at 30 % of the base, 510 g. Laminated dough 2,210 g. After 10 % trim and offcuts there are 1,989 g, or 28 pieces of 70 g. For 40 pieces, raise the base to about 2,400 g and keep the 30 %.",
+                "Classic puff pastry with 6 single folds reaches 729 butter layers. In practice the thinnest layers merge, which is why many pastry kitchens stop at 4 double folds (256 layers) for a lighter, more even rise.",
+            ]),
+            ("What goes wrong", [
+                "Butter too cold cracks into pieces and the layers break; butter too soft melts into the dough and the pastry bakes like brioche. Aim for butter at 12–15 °C and dough at the same firmness, and rest the dough at 0–4 °C for 20–30 minutes after each fold.",
+                "More folds are not always better. Croissant needs 12–27 butter layers for a honeycomb crumb; past about 50 the layers fuse and the inside turns bready. Write the fold sequence on the tech card, so every cook laminates the same way.",
+            ]),
+        ],
+        "es": [
+            ("Cómo se multiplican las capas", [
+                "Al empastar la mantequilla queda una capa de mantequilla entre dos de masa. Una vuelta sencilla pliega la masa en tres, así que las capas de mantequilla se triplican. Una vuelta doble la pliega en cuatro y las multiplica por cuatro. Tres vueltas sencillas dan 3 × 3 × 3 = 27 capas de mantequilla; una doble y una sencilla, 4 × 3 = 12.",
+                "Siempre hay una capa de masa más que de mantequilla. La calculadora muestra las dos, para apuntarlas en la hoja de producción junto a las vueltas.",
+            ]),
+            ("Un ejemplo", [
+                "Masa de cruasán para 40 piezas: masa base de 1.700 g (1.000 g de harina, 500 g de agua y leche, 110 g de azúcar, 20 g de sal, 40 g de levadura, 30 g de mantequilla) y mantequilla al 30 % de la base, 510 g. Masa laminada: 2.210 g. Con un 10 % de recortes quedan 1.989 g, o 28 piezas de 70 g. Para 40 piezas, sube la base a unos 2.400 g y mantén el 30 %.",
+                "El hojaldre clásico con 6 vueltas sencillas llega a 729 capas de mantequilla. En la práctica las capas más finas se unen, por eso muchos obradores se quedan en 4 vueltas dobles (256 capas) para un levantado más ligero y regular.",
+            ]),
+            ("Qué sale mal", [
+                "Si la mantequilla está demasiado fría se rompe en trozos y las capas se cortan; si está demasiado blanda se mezcla con la masa y el resultado parece brioche. Busca la mantequilla a 12–15 °C con la misma firmeza que la masa, y deja reposar a 0–4 °C 20–30 minutos después de cada vuelta.",
+                "Más vueltas no siempre es mejor. El cruasán necesita 12–27 capas de mantequilla para un alveolado de panal; por encima de unas 50 las capas se funden y el interior queda como pan. Apunta las vueltas en la ficha técnica para que todos laminen igual.",
+            ]),
+        ],
+        "de": [
+            ("Wie sich die Schichten vervielfachen", [
+                "Beim Einschlagen der Butter entsteht eine Butterschicht zwischen zwei Teigschichten. Eine einfache Tour faltet den Teig in drei, die Butterschichten verdreifachen sich. Eine doppelte Tour faltet ihn in vier und vervierfacht sie. Drei einfache Touren ergeben 3 × 3 × 3 = 27 Butterschichten, eine doppelte und eine einfache 4 × 3 = 12.",
+                "Es gibt immer eine Teigschicht mehr als Butterschichten. Der Rechner zeigt beide, damit du sie neben der Tourenfolge auf den Produktionszettel schreiben kannst.",
+            ]),
+            ("Ein Rechenbeispiel", [
+                "Croissantteig für 40 Stück: Grundteig 1.700 g (1.000 g Mehl, 500 g Wasser und Milch, 110 g Zucker, 20 g Salz, 40 g Hefe, 30 g Butter) und Ziehbutter mit 30 % vom Grundteig, 510 g. Tourierter Teig 2.210 g. Nach 10 % Abschnitten bleiben 1.989 g, also 28 Stück zu 70 g. Für 40 Stück den Grundteig auf etwa 2.400 g erhöhen und bei 30 % bleiben.",
+                "Klassischer Blätterteig mit 6 einfachen Touren kommt auf 729 Butterschichten. In der Praxis verschmelzen die dünnsten Schichten, deshalb arbeiten viele Konditoreien mit 4 doppelten Touren (256 Schichten) für einen leichteren, gleichmäßigeren Trieb.",
+            ]),
+            ("Was schiefgeht", [
+                "Zu kalte Butter bricht in Stücke und die Schichten reißen, zu weiche Butter verbindet sich mit dem Teig und das Gebäck wird wie Brioche. Butter bei 12–15 °C und Teig gleich fest halten, nach jeder Tour 20–30 Minuten bei 0–4 °C ruhen lassen.",
+                "Mehr Touren sind nicht immer besser. Croissants brauchen 12–27 Butterschichten für eine wabenartige Krume, ab etwa 50 verschmelzen die Schichten und das Innere wird brotig. Schreib die Tourenfolge auf die Rezeptur, damit jeder gleich touriert.",
+            ]),
+        ],
+    },
+    "bak": {
+        "en": [
+            ("Flour is 100 %", [
+                "Baker's percentage writes every ingredient as a share of the total flour. With 1,000 g of flour, 700 g of water is 70 %, 20 g of salt 2 % and 10 g of fresh yeast 1 %. The numbers do not depend on batch size, so one line on a tech card works for 2 loaves or 200 rolls.",
+                "If a recipe uses two flours, add them up: 900 g bread flour and 100 g wholemeal make 1,000 g, and each is a share of that total (90 % and 10 %).",
+            ]),
+            ("Hydration and rescaling", [
+                "Hydration is the water as a percentage of the flour. Lean bread doughs sit at 60–68 %, ciabatta and focaccia at 75–85 %, brioche around 55–60 % counting eggs and milk. The calculator counts water in full, milk as 87 % water and whole egg as 75 %.",
+                "To make a set amount of dough, type the new dough weight, or the number of pieces and the piece weight: 60 rolls of 80 g need 4,800 g of dough. Every line is multiplied by the same factor, so the percentages and the dough stay the same.",
+            ]),
+            ("Numbers worth checking", [
+                "Salt sits at 1.8–2.2 % of the flour in most breads; above 2.5 % it slows the yeast and tastes salty. Fresh yeast for a same-day dough is 1–3 %, for an overnight cold dough 0.2–0.5 %. Instant dry yeast is about a third of the fresh yeast weight.",
+                "Pre-ferments (poolish, biga, levain) are part of the totals: add their flour and water to the flour and water lines before you read the hydration.",
+            ]),
+        ],
+        "es": [
+            ("La harina es el 100 %", [
+                "El porcentaje del panadero expresa cada ingrediente como parte de la harina total. Con 1.000 g de harina, 700 g de agua son el 70 %, 20 g de sal el 2 % y 10 g de levadura fresca el 1 %. Las cifras no dependen del tamaño del lote, así que una línea de la ficha sirve para 2 panes o para 200 bollos.",
+                "Si la receta usa dos harinas, súmalas: 900 g de harina de fuerza y 100 g de integral son 1.000 g, y cada una es una parte de ese total (90 % y 10 %).",
+            ]),
+            ("Hidratación y escalado", [
+                "La hidratación es el agua en porcentaje de la harina. Las masas de pan común están en el 60–68 %, la chapata y la focaccia en el 75–85 %, el brioche en torno al 55–60 % contando huevo y leche. La calculadora cuenta el agua entera, la leche como 87 % de agua y el huevo entero como 75 %.",
+                "Para hacer una cantidad fija de masa, escribe el nuevo peso, o el número de piezas y el peso por pieza: 60 bollos de 80 g necesitan 4.800 g de masa. Todas las líneas se multiplican por el mismo factor, así que los porcentajes y la masa no cambian.",
+            ]),
+            ("Cifras que conviene revisar", [
+                "La sal está en el 1,8–2,2 % de la harina en la mayoría de panes; por encima del 2,5 % frena la levadura y sabe salado. La levadura fresca para una masa del día va del 1 al 3 %, para una masa en frío de una noche del 0,2 al 0,5 %. La levadura seca instantánea es más o menos un tercio del peso de la fresca.",
+                "Los prefermentos (poolish, biga, masa madre) cuentan en los totales: suma su harina y su agua a las líneas de harina y agua antes de leer la hidratación.",
+            ]),
+        ],
+        "de": [
+            ("Mehl ist 100 %", [
+                "Bäckerprozente geben jede Zutat als Anteil am gesamten Mehl an. Bei 1.000 g Mehl sind 700 g Wasser 70 %, 20 g Salz 2 % und 10 g Frischhefe 1 %. Die Zahlen hängen nicht von der Teigmenge ab, eine Zeile der Rezeptur gilt also für 2 Brote oder 200 Brötchen.",
+                "Bei zwei Mehlsorten werden sie addiert: 900 g Weizenmehl und 100 g Vollkornmehl ergeben 1.000 g, jede Sorte ist ein Anteil davon (90 % und 10 %).",
+            ]),
+            ("Hydration und Umrechnen", [
+                "Die Hydration ist das Wasser in Prozent vom Mehl. Einfache Brotteige liegen bei 60–68 %, Ciabatta und Focaccia bei 75–85 %, Brioche um 55–60 % mit Ei und Milch. Der Rechner zählt Wasser voll, Milch als 87 % Wasser und Vollei als 75 %.",
+                "Für eine feste Teigmenge das neue Teiggewicht eingeben, oder Stückzahl und Stückgewicht: 60 Brötchen zu 80 g brauchen 4.800 g Teig. Jede Zeile wird mit demselben Faktor multipliziert, Prozente und Teig bleiben gleich.",
+            ]),
+            ("Zahlen, die man prüfen sollte", [
+                "Salz liegt bei den meisten Broten bei 1,8–2,2 % vom Mehl, über 2,5 % bremst es die Hefe und schmeckt salzig. Frischhefe für einen Teig am selben Tag 1–3 %, für eine kalte Übernachtgare 0,2–0,5 %. Trockenhefe ist etwa ein Drittel des Frischhefegewichts.",
+                "Vorteige (Poolish, Biga, Sauerteig) zählen zur Gesamtmenge: ihr Mehl und Wasser zu den Mehl- und Wasserzeilen addieren, bevor du die Hydration abliest.",
+            ]),
+        ],
+    },
+    "cool": {
+        "en": [
+            ("Why the clock starts at the end of cooking", [
+                "Bacteria that survive cooking as spores, such as Clostridium perfringens and Bacillus cereus, grow fastest between about 50 °C and 15 °C. Cooling limits are written as a time from the moment cooking ends, so the food spends as little time as possible in that range. Put the time on the label and in the cooling log when the pan leaves the heat.",
+                "The calculator gives the clock time for each limit. Type a probe reading and it tells you if the batch is still on time and how fast it has to cool from here, in degrees per hour.",
+            ]),
+            ("Three common limits", [
+                "US Food Code: from 57 °C to 21 °C within 2 hours, and to 5 °C within 6 hours in total. If the first stage misses its 2 hours, the food is reheated to 74 °C and cooled again, or thrown away. UK cook-chill systems chill to 0–3 °C within 90 minutes of cooking. Many EU HACCP plans use 63 °C to 10 °C within 2 hours.",
+                "These are examples, not legal advice. Your own HACCP plan and your local rules decide the limit you work to; pick the one written there.",
+            ]),
+            ("How to make the limit", [
+                "Depth matters more than anything: 8 litres of braise in one pot can take 10 hours to cool, the same in four GN 1/1 pans 5 cm deep takes under 90 minutes in a blast chiller. Portion, pan up shallow, leave uncovered in the blast chiller, and stir thick sauces once.",
+                "Ice baths and ice wands help with stocks and soups. Never put a hot batch straight into a normal fridge: it warms everything else and still cools too slowly.",
+            ]),
+        ],
+        "es": [
+            ("Por qué el reloj empieza al terminar la cocción", [
+                "Las bacterias que sobreviven a la cocción en forma de esporas, como Clostridium perfringens y Bacillus cereus, crecen más rápido entre unos 50 °C y 15 °C. Los límites de enfriamiento se cuentan desde que termina la cocción, para que el alimento pase el menor tiempo posible en ese rango. Anota la hora en la etiqueta y en el registro de enfriamiento cuando la bandeja sale del fuego.",
+                "La calculadora da la hora límite de cada fase. Escribe una lectura de sonda y te dice si el lote va a tiempo y a qué velocidad tiene que enfriar desde ahí, en grados por hora.",
+            ]),
+            ("Tres límites habituales", [
+                "Food Code de EE. UU.: de 57 °C a 21 °C en 2 horas y a 5 °C en 6 horas en total. Si la primera fase no se cumple en 2 horas, el alimento se regenera a 74 °C y se vuelve a enfriar, o se desecha. Los sistemas cook-chill del Reino Unido abaten a 0–3 °C en 90 minutos desde la cocción. Muchos planes APPCC de la UE usan de 63 °C a 10 °C en menos de 2 horas.",
+                "Son ejemplos, no asesoramiento legal. Tu propio plan APPCC y la normativa local deciden el límite con el que trabajas; elige el que esté escrito allí.",
+            ]),
+            ("Cómo cumplir el límite", [
+                "La profundidad es lo que más cuenta: 8 litros de guiso en una olla pueden tardar 10 horas en enfriar, y lo mismo en cuatro GN 1/1 de 5 cm tarda menos de 90 minutos en el abatidor. Porciona, reparte en bandejas poco profundas, sin tapar en el abatidor, y remueve una vez las salsas espesas.",
+                "Los baños de hielo y las barras de frío ayudan con fondos y sopas. Nunca metas un lote caliente directamente en una cámara normal: calienta todo lo demás y aun así enfría demasiado despacio.",
+            ]),
+        ],
+        "de": [
+            ("Warum die Uhr am Ende des Garens startet", [
+                "Bakterien, die das Garen als Sporen überleben, etwa Clostridium perfringens und Bacillus cereus, wachsen zwischen etwa 50 °C und 15 °C am schnellsten. Abkühlgrenzen zählen ab dem Ende des Garens, damit die Speise so kurz wie möglich in diesem Bereich bleibt. Die Uhrzeit aufs Etikett und ins Abkühlprotokoll schreiben, wenn der Behälter vom Herd kommt.",
+                "Der Rechner zeigt die Uhrzeit für jede Grenze. Gib einen Messwert ein, und er sagt dir, ob die Charge noch in der Zeit ist und wie schnell sie ab jetzt abkühlen muss, in Grad pro Stunde.",
+            ]),
+            ("Drei übliche Grenzwerte", [
+                "US Food Code: von 57 °C auf 21 °C in 2 Stunden und auf 5 °C in insgesamt 6 Stunden. Wird die erste Stufe nicht in 2 Stunden erreicht, wird die Speise auf 74 °C erhitzt und neu abgekühlt oder entsorgt. Cook-&-Chill-Systeme in Großbritannien kühlen in 90 Minuten nach dem Garen auf 0–3 °C. Viele HACCP-Konzepte in der EU nutzen 63 °C auf 10 °C in 2 Stunden.",
+                "Das sind Beispiele, keine Rechtsberatung. Dein HACCP-Konzept und die Vorschriften vor Ort bestimmen die Grenze, nach der du arbeitest; nimm die, die dort steht.",
+            ]),
+            ("So schaffst du die Grenze", [
+                "Die Höhe zählt am meisten: 8 Liter Schmorgericht in einem Topf brauchen bis zu 10 Stunden, dieselbe Menge in vier GN 1/1 mit 5 cm Höhe im Schockkühler unter 90 Minuten. Portionieren, flach in Behälter füllen, offen in den Schockkühler stellen und dicke Saucen einmal umrühren.",
+                "Eisbad und Kühlstäbe helfen bei Fonds und Suppen. Nie eine heiße Charge direkt in den normalen Kühlschrank stellen: sie wärmt alles andere auf und kühlt trotzdem zu langsam.",
+            ]),
+        ],
+    },
+})
+ARTICLE.update({"lam": "laminated-dough-croissant-puff-pastry", "cool": "cooling-cooked-food-safely"})
 HEAD = {"en": "How it works", "es": "Cómo funciona", "de": "So funktioniert es"}
 READ = {"en": "Read also", "es": "Lee también", "de": "Lies auch"}
 

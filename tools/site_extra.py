@@ -268,11 +268,72 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
                    note="Prüfe die Vorschriften deines Landes und dein HACCP-Konzept: manche verlangen höhere Kerntemperaturen für Risikogruppen."),
     },
 }
-C_ORDER = ["cost", "scale", "trim", "yield", "conv", "pans", "salt", "done"]
-TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
-TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["scale", "trim", "yield"]), ("Cooking", ["done", "salt"]), ("Units and pans", ["conv", "pans"])],
-               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["scale", "trim", "yield"]), ("Cocción", ["done", "salt"]), ("Unidades y bandejas", ["conv", "pans"])],
-               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["scale", "trim", "yield"]), ("Garen", ["done", "salt"]), ("Einheiten und Behälter", ["conv", "pans"])]}
+# 22.12 cleanup item 8: three calculators for searches that already reached the site before 13.12
+# ("croissant layer calculator", "laminating pastry", "cook chill process", "blast chilling", "pastry ratio", "preferment")
+C_TXT.update({
+    "lam": {
+        "en": dict(slug="lamination-calculator", h1="Lamination calculator: croissant and puff pastry layers and butter", desc="Butter weight, total dough and the number of butter layers for croissant, Danish and puff pastry from your folds. How many pieces the dough gives.",
+                   lead="Pick a dough or set your own folds. The calculator gives the butter to lock in, the layers after folding and how many pieces you cut.",
+                   l=["Dough", "Dough base (détrempe)", "Butter, % of the dough base", "Single folds (×3)", "Double folds (×4)", "Piece weight", "Trim and offcuts", "Butter to lock in", "Laminated dough", "Butter layers", "Dough layers", "Pieces"],
+                   p=["Croissant · 3 single folds", "Croissant · 1 double + 1 single", "Danish · 3 single folds", "Puff pastry · 6 single folds (classic)", "Puff pastry · 4 double folds"],
+                   note="One butter layer at the lock-in. A single (letter) fold triples the layers, a double (book) fold multiplies them by four. Keep dough and butter at the same firmness, 12–15 °C for the butter, and rest the dough cold for 20–30 minutes between folds."),
+        "es": dict(slug="calculadora-laminado-hojaldre", h1="Calculadora de laminado: capas y mantequilla para cruasán y hojaldre", desc="Peso de mantequilla, masa total y número de capas de cruasán, danesa y hojaldre según las vueltas. Cuántas piezas da la masa.",
+                   lead="Elige una masa o pon tus propias vueltas. La calculadora da la mantequilla para empastar, las capas después de plegar y cuántas piezas cortas.",
+                   l=["Masa", "Masa base (détrempe)", "Mantequilla, % de la masa base", "Vueltas sencillas (×3)", "Vueltas dobles (×4)", "Peso por pieza", "Recortes", "Mantequilla para empastar", "Masa laminada", "Capas de mantequilla", "Capas de masa", "Piezas"],
+                   p=["Cruasán · 3 vueltas sencillas", "Cruasán · 1 doble + 1 sencilla", "Danesa · 3 vueltas sencillas", "Hojaldre · 6 vueltas sencillas (clásico)", "Hojaldre · 4 vueltas dobles"],
+                   note="Una capa de mantequilla al empastar. Una vuelta sencilla triplica las capas, una doble las multiplica por cuatro. Masa y mantequilla con la misma firmeza, la mantequilla a 12–15 °C, y 20–30 minutos de reposo en frío entre vueltas."),
+        "de": dict(slug="tourieren-rechner", h1="Tourier-Rechner: Schichten und Butter für Croissant und Blätterteig", desc="Ziehbutter, Teiggewicht und Butterschichten für Croissant, Plunder und Blätterteig nach Touren. Wie viele Stücke der Teig ergibt.",
+                   lead="Wähle einen Teig oder gib deine eigenen Touren ein. Der Rechner zeigt die Ziehbutter, die Schichten nach dem Tourieren und wie viele Stücke du schneidest.",
+                   l=["Teig", "Grundteig (Vorteig)", "Ziehbutter, % vom Grundteig", "Einfache Touren (×3)", "Doppelte Touren (×4)", "Stückgewicht", "Abschnitte", "Ziehbutter", "Tourierter Teig", "Butterschichten", "Teigschichten", "Stücke"],
+                   p=["Croissant · 3 einfache Touren", "Croissant · 1 doppelte + 1 einfache", "Plunder · 3 einfache Touren", "Blätterteig · 6 einfache Touren (klassisch)", "Blätterteig · 4 doppelte Touren"],
+                   note="Eine Butterschicht beim Einschlagen. Eine einfache Tour verdreifacht die Schichten, eine doppelte vervierfacht sie. Teig und Butter gleich fest halten, Butter 12–15 °C, zwischen den Touren 20–30 Minuten kalt ruhen lassen."),
+    },
+    "cool": {
+        "en": dict(slug="cooling-time-calculator", h1="Cooling time check: cook-chill and HACCP cooling limits", desc="When cooked food must reach each cooling limit, and whether a probe reading is still on time. US Food Code two-stage cooling, UK cook-chill 90 minutes, 63 → 10 °C in 2 hours.",
+                   lead="Set the cooling limit your HACCP plan uses and the time cooking ended. Type a probe reading to see if the batch is still on time.",
+                   l=["Cooling limit", "Cooking ended at", "Stage 1: reach", "Stage 2: reach", "Deadline", "Probe reading", "Time of the reading", "Core temperature", "Status", "Needed cooling speed"],
+                   p=["US Food Code · 57 → 21 °C in 2 h, → 5 °C in 6 h", "UK cook-chill · to 3 °C within 90 min", "63 → 10 °C within 2 h (common in EU plans)"],
+                   st=["On time: reach {t} °C by {h}", "Too slow: reheat to 75 °C core and cool again, or throw away", "Cooled within the limit", "Type a probe reading"],
+                   note="Limits differ by country and by your own HACCP plan: use the one written there. Cool in shallow GN pans, 5 cm deep at most, uncovered in the blast chiller, and write every reading in the cooling log."),
+        "es": dict(slug="calculadora-enfriamiento-appcc", h1="Control de enfriamiento: abatimiento y límites APPCC", desc="A qué hora debe llegar la comida cocinada a cada límite de enfriamiento y si una lectura de sonda va a tiempo. Enfriamiento en dos fases, cook-chill de 90 minutos, de 63 a 10 °C en 2 horas.",
+                   lead="Elige el límite de enfriamiento de tu plan APPCC y la hora en que terminó la cocción. Escribe una lectura de sonda para ver si el lote va a tiempo.",
+                   l=["Límite de enfriamiento", "La cocción terminó a las", "Fase 1: llegar a", "Fase 2: llegar a", "Hora límite", "Lectura de sonda", "Hora de la lectura", "Temperatura interior", "Estado", "Velocidad de enfriamiento necesaria"],
+                   p=["Food Code de EE. UU. · 57 → 21 °C en 2 h, → 5 °C en 6 h", "Cook-chill del Reino Unido · a 3 °C en 90 min", "63 → 10 °C en menos de 2 h (habitual en planes de la UE)"],
+                   st=["A tiempo: llegar a {t} °C antes de las {h}", "Demasiado lento: regenerar a 75 °C interior y volver a enfriar, o desechar", "Enfriado dentro del límite", "Escribe una lectura de sonda"],
+                   note="Los límites cambian según el país y tu propio plan APPCC: usa el que esté escrito allí. Enfría en bandejas GN poco profundas, 5 cm como máximo, sin tapar en el abatidor, y anota cada lectura en el registro de enfriamiento."),
+        "de": dict(slug="abkuehlzeit-rechner", h1="Abkühlzeit-Rechner: Cook & Chill und HACCP-Grenzwerte", desc="Bis wann gegarte Speisen jede Abkühlgrenze erreichen müssen und ob ein Messwert noch in der Zeit liegt. Zweistufiges Abkühlen, Cook & Chill in 90 Minuten, 63 → 10 °C in 2 Stunden.",
+                   lead="Wähle die Abkühlgrenze aus deinem HACCP-Konzept und die Uhrzeit, zu der das Garen endete. Gib einen Messwert ein, um zu sehen, ob die Charge noch in der Zeit ist.",
+                   l=["Abkühlgrenze", "Garen endete um", "Stufe 1: erreichen", "Stufe 2: erreichen", "Spätestens um", "Messwert", "Uhrzeit der Messung", "Kerntemperatur", "Status", "Nötige Abkühlgeschwindigkeit"],
+                   p=["US Food Code · 57 → 21 °C in 2 h, → 5 °C in 6 h", "Cook & Chill (UK) · auf 3 °C in 90 Min.", "63 → 10 °C in 2 h (üblich in EU-Konzepten)"],
+                   st=["In der Zeit: {t} °C bis {h} erreichen", "Zu langsam: auf 75 °C Kern erhitzen und neu abkühlen oder entsorgen", "Innerhalb der Grenze abgekühlt", "Messwert eingeben"],
+                   note="Grenzwerte hängen vom Land und deinem eigenen HACCP-Konzept ab: nimm den, der dort steht. In flachen GN-Behältern abkühlen, höchstens 5 cm hoch, offen im Schockkühler, und jeden Messwert im Abkühlprotokoll eintragen."),
+    },
+    "bak": {
+        "en": dict(slug="bakers-percentage-calculator", h1="Baker's percentage calculator: hydration and dough weight", desc="Turn a bread or pastry recipe into baker's percentages, see the hydration, and rescale the dough to any total weight or number of pieces.",
+                   lead="Paste the recipe with grams. Flour is 100 % and every other ingredient is a share of it. Set a new dough weight to rescale the whole recipe.",
+                   l=["Recipe, one per line: ingredient and grams", "Ingredient", "Grams", "Baker's %", "New grams", "Pieces", "Piece weight", "Total flour", "Hydration", "Dough weight", "New dough weight", "Factor"],
+                   ex="Bread flour 900 g\nWholemeal flour 100 g\nWater 700 g\nSalt 20 g\nFresh yeast 10 g",
+                   note="Lines with flour, rye, spelt or semolina in the name count as flour; put * in front of any other line to count it too. Hydration counts water in full, milk as 87 % water and whole egg as 75 %."),
+        "es": dict(slug="calculadora-porcentaje-panadero", h1="Porcentaje del panadero: hidratación y peso de masa", desc="Convierte una receta de pan o bollería en porcentajes del panadero, mira la hidratación y escala la masa a cualquier peso total o número de piezas.",
+                   lead="Pega la receta con gramos. La harina es el 100 % y cada ingrediente es una parte de ella. Pon un nuevo peso de masa para escalar toda la receta.",
+                   l=["Receta, una línea por ingrediente: nombre y gramos", "Ingrediente", "Gramos", "% panadero", "Gramos nuevos", "Piezas", "Peso por pieza", "Harina total", "Hidratación", "Peso de la masa", "Nuevo peso de masa", "Factor"],
+                   ex="Harina de fuerza 900 g\nHarina integral 100 g\nAgua 700 g\nSal 20 g\nLevadura fresca 10 g",
+                   note="Las líneas con harina, centeno, espelta o sémola en el nombre cuentan como harina; pon * delante de cualquier otra para contarla también. La hidratación cuenta el agua entera, la leche como 87 % de agua y el huevo entero como 75 %."),
+        "de": dict(slug="baeckerprozente-rechner", h1="Bäckerprozente-Rechner: Hydration und Teiggewicht", desc="Ein Brot- oder Gebäckrezept in Bäckerprozente umrechnen, die Hydration sehen und den Teig auf jedes Gesamtgewicht oder jede Stückzahl umrechnen.",
+                   lead="Füge das Rezept mit Gramm ein. Mehl ist 100 %, jede andere Zutat ein Anteil davon. Gib ein neues Teiggewicht ein, um das ganze Rezept umzurechnen.",
+                   l=["Rezept, eine Zeile pro Zutat: Name und Gramm", "Zutat", "Gramm", "Bäckerprozent", "Neue Gramm", "Stücke", "Stückgewicht", "Mehl gesamt", "Hydration", "Teiggewicht", "Neues Teiggewicht", "Faktor"],
+                   ex="Weizenmehl 550 900 g\nVollkornmehl 100 g\nWasser 700 g\nSalz 20 g\nFrischhefe 10 g",
+                   note="Zeilen mit Mehl, Roggen, Dinkel oder Grieß im Namen zählen als Mehl; setze * vor jede andere Zeile, um sie mitzuzählen. Die Hydration zählt Wasser voll, Milch als 87 % Wasser und Vollei als 75 %."),
+    },
+})
+LAM_P = [(3, 0, 30), (1, 1, 30), (3, 0, 35), (6, 0, 60), (0, 4, 60)]  # single folds, double folds, butter % of the dough base
+COOL_P = [[[21, 120], [5, 360]], [[3, 90]], [[10, 120]]]  # [target °C, minutes after cooking ended]
+
+C_ORDER = ["cost", "scale", "trim", "yield", "conv", "pans", "salt", "done", "lam", "bak", "cool"]
+TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}
+TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["scale", "trim", "yield"]), ("Cooking", ["done", "salt"]), ("Pastry and bakery", ["lam", "bak"]), ("Food safety", ["cool"]), ("Units and pans", ["conv", "pans"])],
+               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["scale", "trim", "yield"]), ("Cocción", ["done", "salt"]), ("Pastelería y panadería", ["lam", "bak"]), ("Seguridad alimentaria", ["cool"]), ("Unidades y bandejas", ["conv", "pans"])],
+               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["scale", "trim", "yield"]), ("Garen", ["done", "salt"]), ("Patisserie und Bäckerei", ["lam", "bak"]), ("Lebensmittelsicherheit", ["cool"]), ("Einheiten und Behälter", ["conv", "pans"])]}
 FILT = {"en": ("Find a term", "Find a table"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
 
 DONE_ROWS = {
@@ -317,6 +378,24 @@ def calc_body(key, lang, learn, e):
         opts = [(f"0|{mid(r[1])}|{t(r[2])}", t(r[0]) + " · " + r[1], "") for r in dry] + [(f"1|{mid(r[1])}|{t(r[2])}", t(r[0]) + " · " + r[1] + " · " + l[2].split(" (")[0].lower(), "") for r in br]
         return f'<div class="calc" data-calc="salt">{sel("p", l[0], opts, 3)}<div class="g2">{fld("w", l[3], 1000, "g")}{fld("s", l[4], 1.0, "%")}</div>' \
                f'{sel("cv", l[5], [(1, l[6]), (1.5, l[7])])}{outs([("o1", l[8], "g"), ("o2", l[9], "g"), ("o3", l[10], "")])}</div>'
+    if key == "lam":
+        opts = [("|".join(map(str, p)), T["p"][i]) for i, p in enumerate(LAM_P)]
+        return f'<div class="calc" data-calc="lam">{sel("p", l[0], opts)}<div class="g2">{fld("d", l[1], 1700, "g")}{fld("b", l[2], LAM_P[0][2], "%")}</div>' \
+               f'<div class="g2">{fld("s1", l[3], LAM_P[0][0], "", "1")}{fld("s2", l[4], LAM_P[0][1], "", "1")}</div>' \
+               f'{outs([("o1", l[7], "g"), ("o2", l[8], "g"), ("o3", l[9], ""), ("o4", l[10], "")])}' \
+               f'<div class="g2">{fld("pw", l[5], 70, "g")}{fld("tr", l[6], 10, "%")}</div>{outs([("o5", l[11], "")])}</div>'
+    if key == "bak":
+        return f'<div class="calc" data-calc="bak"><label class="f"><span>{l[0]}</span><textarea id="ing" rows="7" spellcheck="false">{e(T["ex"])}</textarea></label>' \
+               f'<div class="g2">{fld("tw", l[10], 1730, "g")}<div class="g2">{fld("np", l[5], "", "", "1")}{fld("pw", l[6], "", "g")}</div></div>' \
+               f'<div class="tw"><table class="rt"><thead><tr><th>{l[1]}</th><th>{l[2]}</th><th>{l[3]}</th><th>{l[4]}</th></tr></thead><tbody id="sc"></tbody></table></div>' \
+               f'{outs([("o1", l[7], "g"), ("o2", l[8], "%"), ("o3", l[9], "g"), ("o4", l[11], "×")])}</div>'
+    if key == "cool":
+        opts = [(i, p) for i, p in enumerate(T["p"])]
+        tm = lambda id_, label, val: f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="time" value="{val}"></span></label>'
+        return f'<div class="calc" data-calc="cool" data-c=\'{json.dumps(COOL_P)}\' data-st=\'{json.dumps(T["st"], ensure_ascii=False)}\'>{sel("p", l[0], opts)}{tm("t0", l[1], "14:00")}' \
+               f'{outs([("o1", l[2], "°C"), ("o2", l[4], ""), ("o3", l[3], "°C"), ("o4", l[4], "")])}<h3>{l[5]}</h3>' \
+               f'<div class="g2">{tm("t1", l[6], "15:10")}{fld("c1", l[7], 38, "°C")}</div>' \
+               f'<div class="outs"><div><span>{l[8]}</span><b id="o5" style="font-size:17px">–</b></div><div><span>{l[9]}</span><b id="o6">–</b><i>°C/h</i></div></div></div>'
     if key == "done":
         beef = rows_of(learn, "grill-doneness", 0); rest = rows_of(learn, "grill-doneness", 1)
         out = ""
@@ -341,6 +420,16 @@ String($('ing').value).split('\n').forEach(function(line){var t=line.trim();if(!
 if(!m){rows+='<tr><td>'+esc(t)+'</td><td>–</td><td>–</td></tr>';return}var q=parseFloat(m[2].replace(',','.')),u=(m[3]||'').toLowerCase(),g=u==='kg'||u==='l'?q*1000:u==='cl'?q*10:(u===''||u==='g'||u==='ml')?q:0;tot+=g;var x=q*k,d=x>=100?0:x>=10?1:2,us=m[3]?' '+esc(m[3]):'',fx=isFinite(x)?x.toLocaleString(loc,{maximumFractionDigits:u&&!g?1:d}):'–';
 rows+='<tr><td>'+esc(m[1]||'')+'</td><td class="num">'+q.toLocaleString(loc,{maximumFractionDigits:3})+us+'</td><td class="num">'+fx+us+'</td></tr>'});
 $('sc').innerHTML=rows;s('o1',n(k,k<10?2:1));s('o2',n(tot*k));s('o3',b>0&&tot?n(tot*k/b):'–')},
+lam:function(ev){if(ev&&ev.target.id==='p'){var o=$('p').value.split('|');$('s1').value=o[0];$('s2').value=o[1];$('b').value=o[2]}var d=v('d'),b=d*v('b')/100,t=d+b,L=Math.pow(3,Math.max(0,Math.round(v('s1'))))*Math.pow(4,Math.max(0,Math.round(v('s2')))),pw=v('pw'),tr=Math.min(90,Math.max(0,v('tr')))/100;s('o1',n(b));s('o2',n(t));s('o3',n(L));s('o4',n(L+1));s('o5',pw>0?n(Math.floor(t*(1-tr)/pw)):'–')},
+bak:function(){var rs=[],fl=0,hy=0,tot=0,esc=function(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+String($('ing').value).split('\n').forEach(function(line){var t=line.trim();if(!t)return;var m=t.match(/^(.*?)[\s:–-]*(\d+(?:[.,]\d+)?)\s*(kg|g)?\.?$/i);if(!m){rs.push([t,NaN]);return}var q=parseFloat(m[2].replace(',','.'))*((m[3]||'').toLowerCase()==='kg'?1000:1),nm=m[1]||'',fx=/^\s*\*/.test(nm)||/flour|farine|harina|mehl|semol|sémola|grie(ß|ss)|rye|centeno|roggen|spelt|espelta|dinkel/i.test(nm);
+if(fx)fl+=q;tot+=q;hy+=q*(/water|agua|wasser|\beau\b/i.test(nm)?1:/milk|leche|milch|lait/i.test(nm)?0.87:/\beggs?\b|huevos?|\beier?\b|oeufs?|œufs?/i.test(nm)?0.75:0);rs.push([nm.replace(/^\s*\*\s*/,''),q])});
+var np=v('np'),pw=v('pw'),tw=np>0&&pw>0?np*pw:v('tw'),k=tw>0&&tot>0?tw/tot:1,h='';rs.forEach(function(r){var q=r[1],ok=isFinite(q);h+='<tr><td>'+esc(r[0])+'</td><td class="num">'+(ok?n(q,q<10?1:0):'–')+'</td><td class="num">'+(ok&&fl?n(q/fl*100,1):'–')+'</td><td class="num">'+(ok?n(q*k,q*k<10?1:0):'–')+'</td></tr>'});
+$('sc').innerHTML=h;s('o1',n(fl));s('o2',fl?n(hy/fl*100,1):'–');s('o3',n(tot));s('o4',n(k,2))},
+cool:function(){var P=JSON.parse(f.dataset.c)[+$('p').value]||[],S=JSON.parse(f.dataset.st);function mi(id){var x=String($(id).value).split(':');return x.length<2||x[0]===''?NaN:+x[0]*60+ +x[1]}function hm(m){m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+var t0=mi('t0'),two=P.length>1;s('o1',P[0]?n(P[0][0]):'–');s('o2',P[0]&&isFinite(t0)?hm(t0+P[0][1]):'–');['o3','o4'].forEach(function(i){$(i).parentNode.style.display=two?'':'none'});if(two){s('o3',n(P[1][0]));s('o4',isFinite(t0)?hm(t0+P[1][1]):'–')}
+var t1=mi('t1'),c=String($('c1').value).trim()===''?NaN:v('c1');if(!isFinite(t0)||!isFinite(t1)||!isFinite(c)){s('o5',S[3]);s('o6','–');return}var el=t1-t0;if(el<0)el+=1440;var msg=S[2],r='–';
+for(var i=0;i<P.length;i++){var T=P[i][0],L=P[i][1];if(c<=T)continue;if(el<=L){msg=S[0].replace('{t}',n(T)).replace('{h}',hm(t0+L));r=L>el?n((c-T)/((L-el)/60),1):'–'}else msg=S[1];break}s('o5',msg);s('o6',r)},
 done:function(){}};
 f.addEventListener('input',function(ev){C[k](ev)});f.addEventListener('change',function(ev){C[k](ev)});C[k]({target:{id:'p'}})})();"""
 
@@ -609,7 +698,8 @@ SYL_HEAD = {"en": ("Syllabus map", "Where the topics of each unit are taught in 
             "de": ("Lehrplan-Abgleich", "Wo die Themen jeder Einheit in Toquebook behandelt werden (auf Englisch). Toquebook ist nicht von City & Guilds, Skills England oder dem französischen Bildungsministerium akkreditiert: der Abgleich ist eine Lern- und Planungshilfe und ersetzt nicht den offiziellen Lehrplan oder seine Prüfungen.", "Einheit", "Thema", "Toquebook-Module", "Teilweise")}
 PROG_LINK = {"en": "The full course programme →", "es": "Programa completo del curso (EN) →", "de": "Der ganze Lehrplan (EN) →"}
 TOOL_FOR_LESSON = {"cost": "cost", "yield": "yield", "salt": "salt", "doneness": "done"}
-LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt"}
+LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt", "laminated": "lam", "blast-chiller": "cool", "hold-regen": "cool",
+               "bakers-percent": "bak", "preferments": "bak", "enriched-doughs": "bak", "flatbreads-pizza": "bak", "bread-faults": "bak"}
 
 
 REF_KEEP = {"laminated", "spherification"}  # 21.12: reference pages with the most Google impressions keep their own address
