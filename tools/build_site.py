@@ -49,7 +49,7 @@ _ND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/noinde
 NO_DEMAND = set(json.load(open(_ND))["ids"]) if os.path.exists(_ND) else set()
 # 15.12: Play buttons on the site carry a referrer, so Play Console shows how many installs come from toquebook.app
 # (User acquisition -> by UTM source). medium = which kind of page: card, home, page.
-play_ref = lambda medium: PLAY + "&referrer=utm_source%3Dtoquebook.app%26utm_medium%3D" + medium + "%26utm_campaign%3Dsite"
+play_ref = lambda medium, campaign="site": PLAY + "&referrer=utm_source%3Dtoquebook.app%26utm_medium%3D" + medium + "%26utm_campaign%3D" + campaign
 CONTACT = "mailto:chef@toquebook.app"
 STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
 # Toquebook on social networks (all @toquebook); the footer shows them on every page
@@ -707,11 +707,11 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
-def get_app_buttons(id_=None, lang="en", coll=None):
+def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site"):
     t = L[lang]
     tail = "#r-" + id_ if id_ else "#c-" + coll if coll else ""
     open_ = f'<a class="btn p" href="{APP3}{tail}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
-    play = f'<a class="btn" href="{play_ref("card" if id_ else "page")}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
+    play = f'<a class="btn" href="{play_ref(medium or ("card" if id_ else "page"), campaign)}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}<a class="ios" href="{G.APP_PATH[lang]}#iphone">{G.IOS_LINK[lang]}</a></div>'
 
 
@@ -1395,7 +1395,7 @@ def main():
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
     urls += PR.build(dict(gctx, root=ROOT))  # PR plan item 14: press kit
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
+    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")

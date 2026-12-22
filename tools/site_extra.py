@@ -6,6 +6,7 @@ like the tech cards. All text is our own.
 """
 import datetime, json, os, re
 import site_tools_guide as TG
+import site_tools_faq as FQ
 
 # ---------- section paths and names in the three languages ----------
 SEC = {  # key: {lang: (path, nav name)}
@@ -625,7 +626,8 @@ ARTS = [
            ("Ausbeute und Kalkulation", ["Aus 1 kg Butter werden etwa 800 g braune Butter: das Wasser geht, das Fett bleibt. Kalkuliere die Rezeptur mit den 800 g, nicht mit dem Kilo, sonst ist jede Portion, die sie verwendet, um ein Fünftel zu billig gerechnet."]),
            ("Lagerung und Service", ["Im geschlossenen Behälter auf 4 °C oder darunter kühlen, mit Name, Datum und Verbrauchsdatum beschriften, 7 Tage bei 0–4 °C oder 3 Monate bei −18 °C lagern. Für den Service flüssig erwärmen: 10 g pro Portion über Fisch, Gemüse oder Pasta. Allergen: Milch (7)."])])},
 ]
-TG.extend(ARTS)  # 15.12: longer cook-chill article, new laminated dough article
+TG.extend(ARTS)
+TG.GUIDE.update(FQ.GUIDE_ADD)  # 22.12: how-to for the unit converter and the gastronorm pans  # 15.12: longer cook-chill article, new laminated dough article
 CARD_LINK = {"en": "The tech card", "es": "La ficha técnica", "de": "Die Rezeptur"}
 ART_HEAD = {"en": ("Articles for professional cooks", "Short, practical articles on costing, ordering and food safety, written by a working chef."),
             "es": ("Artículos para cocineros profesionales", "Artículos cortos y prácticos sobre escandallos, pedidos y seguridad alimentaria, escritos por un chef en activo."),
@@ -723,6 +725,36 @@ def build(ctx):
         A = a[lang]
         return f'<p class="note">{TG.READ[lang]}: <a href="{sp("arts", lang)}{A["slug"]}/">{e(A["t"])}</a></p>'
 
+    # 22.12: a table to read without typing (from the calculator's own data where it has one) and a line to the app
+    def ref_table(k, lang):
+        t = lambda x: tr(x, lang)
+        if k in FQ.TABLE: return FQ.table_html(*FQ.TABLE[k][lang], e)
+        if k == "trim":
+            h, c = FQ.H["trim"][lang]; return FQ.table_html(h, c, [[t(n), f"{p} %", f"{100 - p} %"] for n, p in TRIM], e)
+        if k == "yield":
+            h, c = FQ.H["yield"][lang]; return FQ.table_html(h, c, [[t(r[0])] + [x.replace(".", ",") if lang != "en" else x for x in r[1:5]] for r in rows_of(learn, "yield-method", 0)], e)
+        if k == "salt":
+            out = ""
+            for n, key in ((0, "salt_dry"), (1, "salt_wet")):
+                h, c = FQ.H[key][lang]
+                rows = [[t(r[0]), r[1].replace(".", ",") if lang != "en" else r[1], t(r[2])] for r in rows_of(learn, "salt-tables", n)]
+                out += FQ.table_html(h, c, rows, e)
+            return out
+        if k == "conv":
+            h, c = FQ.H["conv"][lang]
+            num = lambda v: (f"{v:.0f}" if v >= 10 else f"{v:.1f}").replace(".", "," if lang != "en" else ".")
+            return FQ.table_html(h, c, [[t(n), num(236.59 * d) + " g", num(14.787 * d) + " g", num(4.929 * d) + " g"] for n, d in DENS], e)
+        if k == "pans":
+            h, c = FQ.H["pans"][lang]; base = 510 * 305
+            return FQ.table_html(h, c, [[n.split(" · ")[0], n.split(" · ")[1] if " · " in n else n.split(" ")[0], ("×" + f"{a / base:.2f}").replace(".", "," if lang != "en" else ".")] for n, a in PANS], e)
+        return ""
+    APP_LINE = {"en": "The same calculator is in the free Toquebook app, offline, with your own products and prices",
+                "es": "La misma calculadora está en la app gratuita Toquebook, sin conexión, con tus productos y precios",
+                "de": "Derselbe Rechner ist in der kostenlosen Toquebook-App, offline, mit deinen Produkten und Preisen"}
+    def app_link(k, lang):
+        if not ctx.get("play_ref"): return ""
+        return f'<p class="note"><a href="{ctx["play_ref"]("tool", C_TXT[k]["en"]["slug"])}" rel="noopener">{APP_LINE[lang]} →</a></p>'
+
     # calculators
     for lang in LANGS:
         cards = ""
@@ -731,12 +763,15 @@ def build(ctx):
             others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
             body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
-                   f'<p class="note">{T["note"]}</p>{TG.html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
+                   f'<p class="note">{T["note"]}</p>{app_link(k, lang)}{ref_table(k, lang)}{TG.html(k, lang, e)}{FQ.faq_html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang, medium="tool", campaign=C_TXT[k]["en"]["slug"])}</div>' \
                    f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
             ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["h1"].split(":")[0], "description": T["desc"], "url": "https://toquebook.app" + calc_url[k][lang],
                   "inLanguage": lang, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Toquebook", "url": "https://toquebook.app"}}
-            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None if k == "done" else ld, lang, calc_url[k], ctx.get("og_tools"))
+            fq = FQ.faq_ld(k, lang)
+            if k == "done": ld = None; ld = {"@context": "https://schema.org", **fq} if fq else None
+            elif fq: ld = {"@context": "https://schema.org", "@graph": [{x: y for x, y in ld.items() if x != "@context"}, fq]}
+            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, ld, lang, calc_url[k], ctx.get("og_tools"))
             urls.append(calc_url[k][lang])
         h, ld = TOOL_HEAD[lang]
         for gname, keys in TOOL_GROUPS[lang]:
