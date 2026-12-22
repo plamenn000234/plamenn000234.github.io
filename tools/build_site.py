@@ -44,6 +44,9 @@ POP = {i: n for n, i in enumerate(json.load(open(os.path.join(os.path.dirname(os
 # 22.12: "Chef's note" for the most-shown cards (cleanup item 7): the main mistake, the check point, what changes at 100+ portions
 _NP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/chef-notes.json")
 NOTES = json.load(open(_NP)) if os.path.exists(_NP) else {}
+# 22.12: cards Google never showed before the 12.12 drop (see the note in the file); kept for people, out of the index
+_ND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/noindex-no-demand.json")
+NO_DEMAND = set(json.load(open(_ND))["ids"]) if os.path.exists(_ND) else set()
 # 15.12: Play buttons on the site carry a referrer, so Play Console shows how many installs come from toquebook.app
 # (User acquisition -> by UTM source). medium = which kind of page: card, home, page.
 play_ref = lambda medium: PLAY + "&referrer=utm_source%3Dtoquebook.app%26utm_medium%3D" + medium + "%26utm_campaign%3Dsite"
@@ -1160,8 +1163,11 @@ def main():
         OG.brand(os.path.join(OUT, "og-site/tools.jpg"), "FREE KITCHEN CALCULATORS", ["Food cost, yield,", "brines, pans."], "Works offline.")
     OGB = (lambda n: f"{BASE}/og-site/{n}.jpg") if OG else (lambda n: None)
     NI = noindex_cards([a for a in rows if a[0] in recipe_url], details)
-    NOINDEX.update(url_of(i, "en") for i in NI); NOINDEX.update(url_of(i, "es") for i in NI if i in ES)
     print(f"noindex: {len(NI)} tech cards (menu courses, bonbons, lunch boxes, second copies of a dish)")
+    ND = {i for i in NO_DEMAND if i in recipe_url and i not in POP} - NI
+    print(f"noindex: {len(ND)} tech cards Google never showed (site-data/noindex-no-demand.json)")
+    NI |= ND
+    NOINDEX.update(url_of(i, "en") for i in NI); NOINDEX.update(url_of(i, "es") for i in NI if i in ES)
     for a in rows:
         if a[0] not in recipe_url: continue
         recipe_page(a, "en")
