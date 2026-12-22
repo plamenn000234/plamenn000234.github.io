@@ -41,6 +41,9 @@ PLAY_LIVE = True  # public on Google Play since the production launch
 # 15.12: tech cards with the most Google impressions (tools/site-data/popular.json): linked first from their sibling cards
 # and listed on /recipes/, so Google crawls the pages it already likes more often
 POP = {i: n for n, i in enumerate(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/popular.json")))["ids"])}
+# 22.12: "Chef's note" for the most-shown cards (cleanup item 7): the main mistake, the check point, what changes at 100+ portions
+_NP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/chef-notes.json")
+NOTES = json.load(open(_NP)) if os.path.exists(_NP) else {}
 # 15.12: Play buttons on the site carry a referrer, so Play Console shows how many installs come from toquebook.app
 # (User acquisition -> by UTM source). medium = which kind of page: card, home, page.
 play_ref = lambda medium: PLAY + "&referrer=utm_source%3Dtoquebook.app%26utm_medium%3D" + medium + "%26utm_campaign%3Dsite"
@@ -1111,6 +1114,8 @@ def main():
             ("cool", N >= 20 and re.search(r"\b(blast[- ]chill\w*|cook[- ]chill|(cool|chill)\w* (to|below) (below )?\d+ ?°c)", txt)),
             ("pans", N >= 40 or re.search(r"\b(buffet|banquet|gastronorm|gn 1/1|hotel pan|tray bake|traybake)\b", txt)),
         ) if ok][:2]
+        nt = NOTES.get(rid, {}).get(lang)
+        note_html = (f'<section class="cnote"><h2>{dict(en="Chef\'s note", es="Nota del chef")[lang]}</h2><p>{P.units_nbsp(e(nt))}</p></section>\n' if nt else "")
         calc = (f'<h2>{dict(en="Kitchen calculators for this card", es="Calculadoras para esta ficha")[lang]}</h2><ul class="list">'
                 + "".join(f'<li><a href="{X.sp("tools", lang)}{X.C_TXT[k][lang]["slug"]}/">{e(X.C_TXT[k][lang]["h1"].split(":")[0])}</a></li>' for k in ck) + "</ul>")
         IA = dict(en=("Open in the app at {n} portions", "Grams for any batch, offline at the pass. Free, no ads."),
@@ -1128,7 +1133,7 @@ def main():
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 <h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
-{calc}
+{note_html}{calc}
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
 <script src="/s.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
