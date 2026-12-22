@@ -41,9 +41,15 @@ PLAY_LIVE = True  # public on Google Play since the production launch
 # 15.12: tech cards with the most Google impressions (tools/site-data/popular.json): linked first from their sibling cards
 # and listed on /recipes/, so Google crawls the pages it already likes more often
 POP = {i: n for n, i in enumerate(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/popular.json")))["ids"])}
+# 22.12: "Chef's note" for the most-shown cards (cleanup item 7): the main mistake, the check point, what changes at 100+ portions
+_NP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/chef-notes.json")
+NOTES = json.load(open(_NP)) if os.path.exists(_NP) else {}
+# 22.12: cards Google never showed before the 12.12 drop (see the note in the file); kept for people, out of the index
+_ND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/noindex-no-demand.json")
+NO_DEMAND = set(json.load(open(_ND))["ids"]) if os.path.exists(_ND) else set()
 # 15.12: Play buttons on the site carry a referrer, so Play Console shows how many installs come from toquebook.app
 # (User acquisition -> by UTM source). medium = which kind of page: card, home, page.
-play_ref = lambda medium: PLAY + "&referrer=utm_source%3Dtoquebook.app%26utm_medium%3D" + medium + "%26utm_campaign%3Dsite"
+play_ref = lambda medium, campaign="site": PLAY + "&referrer=utm_source%3Dtoquebook.app%26utm_medium%3D" + medium + "%26utm_campaign%3D" + campaign
 CONTACT = "mailto:chef@toquebook.app"
 STICKERS = "https://t.me/addstickers/toquebook_fuego_live"  # Telegram video sticker pack with Fuego (animated)
 # Toquebook on social networks (all @toquebook); the footer shows them on every page
@@ -251,7 +257,7 @@ def fmt_g(g):
 
 ENG = "tools/site-data/eng"  # the site's engraved icons (the app gets the same set with its next release)
 # which engraving stands for each calculator and each "What it does" card
-TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
+TOOL_ICON = X.TOOL_ICON
 FEAT_ICON = ["tool/ratios", "tool/convert", "tool/shelf", "tool/bakers", "tool/oven", "dish/celebrate"]
 
 
@@ -701,11 +707,11 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
-def get_app_buttons(id_=None, lang="en", coll=None):
+def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site"):
     t = L[lang]
     tail = "#r-" + id_ if id_ else "#c-" + coll if coll else ""
     open_ = f'<a class="btn p" href="{APP3}{tail}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
-    play = f'<a class="btn" href="{play_ref("card" if id_ else "page")}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
+    play = f'<a class="btn" href="{play_ref(medium or ("card" if id_ else "page"), campaign)}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}<a class="ios" href="{G.APP_PATH[lang]}#iphone">{G.IOS_LINK[lang]}</a></div>'
 
 
@@ -1105,8 +1111,14 @@ def main():
             ("salt", re.search(r"\b(brine|brined|cure|cured|curing|gravlax|dry-?age)", txt)),
             ("done", meat),
             ("yield", meat and re.search(r"\b(roast|braise|grill|sear|confit|smoke)", txt)),
+            # 22.12 item 8: the new pastry, bread and cooling calculators
+            ("lam", re.search(r"\b(croissants?|puff pastry|pâte feuilletée|danish pastr(y|ies)|danish dough|laminat\w*|pain au chocolat|palmiers?|mille-?feuille|vol-au-vents?|single fold|book fold)\b", txt)),
+            ("bak", re.search(r"\bflour\b", txt) and re.search(r"\b(bread|loaf|loaves|dough|focaccia|brioche|baguette|sourdough|ciabatta|rolls|buns|pizza|levain|poolish|biga)\b", txt)),
+            ("cool", N >= 20 and re.search(r"\b(blast[- ]chill\w*|cook[- ]chill|(cool|chill)\w* (to|below) (below )?\d+ ?°c)", txt)),
             ("pans", N >= 40 or re.search(r"\b(buffet|banquet|gastronorm|gn 1/1|hotel pan|tray bake|traybake)\b", txt)),
         ) if ok][:2]
+        nt = NOTES.get(rid, {}).get(lang)
+        note_html = (f'<section class="cnote"><h2>{dict(en="Chef\'s note", es="Nota del chef")[lang]}</h2><p>{P.units_nbsp(e(nt))}</p></section>\n' if nt else "")
         calc = (f'<h2>{dict(en="Kitchen calculators for this card", es="Calculadoras para esta ficha")[lang]}</h2><ul class="list">'
                 + "".join(f'<li><a href="{X.sp("tools", lang)}{X.C_TXT[k][lang]["slug"]}/">{e(X.C_TXT[k][lang]["h1"].split(":")[0])}</a></li>' for k in ck) + "</ul>")
         IA = dict(en=("Open in the app at {n} portions", "Grams for any batch, offline at the pass. Free, no ads."),
@@ -1124,7 +1136,7 @@ def main():
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 <h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
-{calc}
+{note_html}{calc}
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
 <script src="/s.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
@@ -1151,8 +1163,11 @@ def main():
         OG.brand(os.path.join(OUT, "og-site/tools.jpg"), "FREE KITCHEN CALCULATORS", ["Food cost, yield,", "brines, pans."], "Works offline.")
     OGB = (lambda n: f"{BASE}/og-site/{n}.jpg") if OG else (lambda n: None)
     NI = noindex_cards([a for a in rows if a[0] in recipe_url], details)
-    NOINDEX.update(url_of(i, "en") for i in NI); NOINDEX.update(url_of(i, "es") for i in NI if i in ES)
     print(f"noindex: {len(NI)} tech cards (menu courses, bonbons, lunch boxes, second copies of a dish)")
+    ND = {i for i in NO_DEMAND if i in recipe_url and i not in POP} - NI
+    print(f"noindex: {len(ND)} tech cards Google never showed (site-data/noindex-no-demand.json)")
+    NI |= ND
+    NOINDEX.update(url_of(i, "en") for i in NI); NOINDEX.update(url_of(i, "es") for i in NI if i in ES)
     for a in rows:
         if a[0] not in recipe_url: continue
         recipe_page(a, "en")
@@ -1380,7 +1395,7 @@ def main():
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
     urls += PR.build(dict(gctx, root=ROOT))  # PR plan item 14: press kit
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
+    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")
