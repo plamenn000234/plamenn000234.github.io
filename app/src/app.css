@@ -113,8 +113,10 @@ main { overflow-x: clip; }
 @media (min-width: 981px) { .page { padding-bottom: 48px; } }
 
 /* the pass: the head of a main screen sits in the graphite band, and the steel ticket rail closes it. Tickets hang from the rail (.hang). */
-.mast { position: relative; z-index: 1; margin: -8px 0 26px; padding: 22px 0 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; color: var(--fr-ink); background: var(--fr); box-shadow: 0 0 0 100vmax var(--fr); clip-path: inset(0 -100vmax);
+.mast { position: relative; z-index: 1; margin: -8px 0 26px; padding: 22px 0 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; color: var(--fr-ink); background: var(--fr);
   --ink: var(--fr-ink); --muted: var(--fr-mute); --accent: var(--fr-acc); }
+/* the band runs to both edges of the window with a strip exactly that wide: a 100vmax shadow makes a layer several screens big, too much for a small phone */
+.mast::before, .page .back::before, .page .back + :is(.head, .hd, .sub-h)::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--fr); }
 .mast::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 9px; background: var(--rail); }
 .mast h1 { font-size: 54px; } .mast .note { font-size: 14.5px; max-width: 52ch; }
 .mast .bk { justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -12px 0 0 -4px; padding-right: 12px; color: var(--fr-mute); font-size: 14.5px; font-weight: 500; }
@@ -122,7 +124,7 @@ main { overflow-x: clip; }
 .mast label.sq { background: var(--fr-2); box-shadow: none; color: var(--fr-mute); } .mast label.sq input { color: var(--fr-ink); } .mast label.sq ::placeholder { color: var(--fr-mute); } .mast label.sq:focus-within { box-shadow: inset 0 0 0 2px var(--fr-ink); }
 .mast.slim { padding: 14px 0 24px; } .mast.slim .bk { margin-top: 0; }
 /* second-level screens: the way back and the title sit on the same band; everything inside takes the band's colours */
-.page .back, .page .back + :is(.head, .hd, .sub-h) { position: relative; z-index: 1; color: var(--fr-ink); background: var(--fr); box-shadow: 0 0 0 100vmax var(--fr); clip-path: inset(0 -100vmax);
+.page .back, .page .back + :is(.head, .hd, .sub-h) { position: relative; z-index: 1; color: var(--fr-ink); background: var(--fr);
   --ink: var(--fr-ink); --ink-2: var(--fr-ink); --muted: var(--fr-mute); --surface: var(--fr-2); --sunk: var(--fr-2); --line: var(--fr-mute); --hair: var(--fr-2); --accent: var(--fr-acc); }
 .back { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0 24px; padding: 14px 0 25px; color: var(--fr-mute); font-size: 14.5px; font-weight: 500; }
 .page .back { color: var(--fr-mute); }
@@ -207,6 +209,8 @@ html.served .tbar { display: none !important; }
 /* phone keyboard open: no bottom tabs (App.svelte kbCheck), bars that sat above them drop to the edge */
 html.kb { --tabh: 0px; }
 html.kb .tabs.bottom { display: none; }
+/* typing on a small phone: the title gives its place to the results */
+html.kb .mast > h1 { display: none; } html.kb .mast { padding: 10px 0 21px; margin-bottom: 14px; }
 html.picking .page { padding-bottom: calc(var(--tabh) + var(--sab) + 120px); }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 

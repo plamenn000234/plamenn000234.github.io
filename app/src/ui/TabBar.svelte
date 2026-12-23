@@ -35,7 +35,7 @@
   .top { display: none; }
   /* tablets in portrait: a rail on the left keeps the thumb zone free and gives the page its full height */
   @media (min-width: 700px) and (max-width: 980px) {
-    .tabs.bottom { left: 0; right: auto; top: calc(var(--sat) + 65px); bottom: 0; width: 80px; height: auto; grid-template-columns: 1fr; grid-auto-rows: 70px; align-content: start; padding: 8px 0 var(--sab) env(safe-area-inset-left, 0px); }
+    .tabs.bottom { left: 0; right: auto; top: calc(var(--sat) + 64px); bottom: 0; width: 80px; height: auto; grid-template-columns: 1fr; grid-auto-rows: 70px; align-content: start; padding: 8px 0 var(--sab) env(safe-area-inset-left, 0px); }
     .tabs.bottom a[aria-current="page"]::before { top: 18%; bottom: 18%; left: 0; right: auto; width: 3px; height: auto; }
     :global(main) { padding-left: 80px; }
     :global(.tbar) { left: 104px !important; bottom: calc(var(--sab) + 16px) !important; }
