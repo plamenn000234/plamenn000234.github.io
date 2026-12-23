@@ -78,14 +78,14 @@ public class MainActivity extends BridgeActivity {
 
         // edge to edge with the page kept clear of the status bar, navigation bar, cutouts and keyboard (as in 2.x)
         // (androidx EdgeToEdge instead of the bar colour calls Play reports as deprecated: transparent bars on every Android
-        // version the app supports; light icons on both, because the app frame is graphite at the top and at the bottom)
-        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
+        // version the app supports; light icons on the orange status bar, dark ones on the light navigation bar)
+        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         ViewGroup root = (ViewGroup) web.getParent();
-        root.setBackgroundColor(Color.parseColor("#1C1F23"));
-        web.setBackgroundColor(Color.parseColor("#1C1F23"));
-        // the status bar area in the graphite of the app frame (index.html theme-color)
+        root.setBackgroundColor(Color.parseColor("#F3F3F1"));
+        web.setBackgroundColor(Color.parseColor("#F3F3F1"));
+        // the status bar area in the brand orange (as in 2.x); the navigation bar area stays light
         View topBar = new View(this);
-        topBar.setBackgroundColor(Color.parseColor("#1C1F23"));
+        topBar.setBackgroundColor(Color.parseColor("#E2552B"));
         root.addView(topBar, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets i = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
@@ -98,7 +98,7 @@ public class MainActivity extends BridgeActivity {
         });
         WindowInsetsControllerCompat wic = WindowCompat.getInsetsController(getWindow(), root);
         wic.setAppearanceLightStatusBars(false);
-        wic.setAppearanceLightNavigationBars(false);
+        wic.setAppearanceLightNavigationBars(true);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
