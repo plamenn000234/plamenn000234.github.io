@@ -66,7 +66,9 @@ export type TaskKind = "start" | "thaw" | "ahead" | "cook" | "finish" | "warm";
 /** `day` can be -1 or -2: a brine or a soak that starts before the cooking day. `g` = portions this task makes or serves. */
 export interface WeekTask { k: string; day: number; kind: TaskKind; r: Recipe; n: number; what: string[]; min: number; box?: { fridge: number; freezer: number } }
 
-const nice = (s: string) => { const x = s.replace(/^(finish and plate: )/i, "").trim(); return x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x; };
+/** The card's own batch size in a part's name ("BRAISE · 10 PORTIONS") says nothing about this week's portions. */
+const BATCH = /\s*(?:[·,(–-]\s*|\bper\s+)(?:for |batch |makes )?\d[\d.,\s]*(?:portions?|pax|covers|guests|plates|pcs|pieces|pc)\b[^·)]*\)?/gi;
+export const nice = (s: string) => { const x = s.replace(/^(finish and plate: )/i, "").replace(BATCH, "").trim(); return x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x; };
 export function weekTasks(dishes: WeekDish[], people: number): WeekTask[] {
   const out: WeekTask[] = [];
   for (const { r, d, days } of dishes) {
