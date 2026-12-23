@@ -49,7 +49,7 @@
       <div class="dl">{#each drafts as d, i}
         <label class="card dr" class:off={!pick[i]}><input type="checkbox" bind:checked={pick[i]} aria-label="Import {d.name}" />
           <span class="dt"><b>{d.name}</b><small>{d.N} {tx("portions")} · {d.ing.length} {tx("ingredients")} · {d.steps.length} {tx("steps")}{have.has(fold(d.name)) ? " · " + tx("already in My recipes") : ""}</small>
-            <small class="al">{d.guessed ? tx("Allergens guessed from the names, check them:") : tx("Allergens:")} {d.algs.length ? d.algs.map((a) => ALG[a]).join(", ") : tx("none found")}</small>
+            <small class="al">{d.guessed ? tx("Allergens guessed from the names, check them:") : tx("Allergens:")} {d.algs.length ? d.algs.map((a) => tx(ALG[a])).join(", ") : tx("none found")}</small>
             {#if d.warn.length}<small class="w">{d.warn.map((w) => tx(w)).join(" · ")}</small>{/if}</span></label>
       {/each}</div>
       <div class="acts"><Button kind="pri" icon="check" disabled={!nPick} onclick={save}>{tx("Import")} {nPick}</Button></div>

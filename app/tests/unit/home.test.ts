@@ -13,6 +13,13 @@ describe("hard cheese", () => {
   });
 });
 
+describe("lemon and lime", () => {
+  it("are bought whole, juice and wedges on one line", () => {
+    const line = (id: string, k: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).secs.flat().filter((e) => e.k === k).map((e) => [e.en, buyText(e, "en")]);
+    expect(line("latin", "lime")).toEqual([["Lime", "2"]]); expect(line("curry", "lemon")).toEqual([["Lemon", "1"]]);
+  });
+});
+
 describe("sets.json", () => {
   it("has 8 sets of 3 dishes, all in both languages", () => {
     expect(D.sets).toHaveLength(8); expect(Object.keys(D.r)).toHaveLength(24);

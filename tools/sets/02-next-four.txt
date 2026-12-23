@@ -45,6 +45,7 @@
 > 5+0 | Divide the filling between small ovenproof dishes, two portions in each, and spread the mash on top. | Reparte el relleno en fuentes pequeñas aptas para horno, dos raciones en cada una, y extiende el puré por encima.
 > 1+15 o200 | Bake at 200 °C for 15 minutes, until hot in the middle and golden. | Hornea a 200 °C 15 minutos, hasta que esté caliente en el centro y dorado.
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. Boil the peas for 3 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos. Hierve los guisantes 3 minutos.
+! Dijon mustard often contains sulphites. Check the label. | La mostaza de Dijon suele llevar sulfitos. Revisa la etiqueta.
 
 === tomatosoup | b6c84e03 | soup | Roasted tomato and basil soup | Crema de tomate asado y albahaca
 670 | 6 | 3 | Ripe tomatoes | Tomates maduros | tomatoes
@@ -107,12 +108,12 @@
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 6 | 1 tsp p | 6 | Salt | Sal
 6 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
-> 6+12 2,12 | Slice the onions and fry them in the oil for 15 minutes, until deep golden. | Corta las cebollas en láminas y fríelas en el aceite 15 minutos, hasta que estén bien doradas.
+> 6+12 2,12 | Slice the onions and fry them in the oil in an ovenproof pot for 15 minutes, until deep golden. | Corta las cebollas en láminas y fríelas en el aceite 15 minutos en una olla apta para horno, hasta que estén bien doradas.
 > 5+0 ~ 1 | Cut the beef into 3 cm pieces. | Corta la carne en trozos de 3 cm.
-> 5+0 3,4,5,6,7,8 | Add the grated garlic, ginger and curry leaves for 2 minutes, then the ground spices for 1 minute on low heat. | Añade el ajo y el jengibre rallados y las hojas de curri 2 minutos, después las especias molidas 1 minuto a fuego bajo.
+> 5+0 3,4,5,6,7,8 | Add the grated garlic, ginger and curry leaves for 2 minutes, then the ground spices for 1 minute on low heat. For a mild curry use a third of the chilli powder. | Añade el ajo y el jengibre rallados y las hojas de curri 2 minutos, después las especias molidas 1 minuto a fuego bajo. Si lo prefieres suave, pon un tercio del chile.
 > 10+0 1 | Add the beef and turn it for 10 minutes, until brown on all sides. | Añade la carne y dale vueltas 10 minutos, hasta que se dore por todos los lados.
 > 3+120 o160 9,10,11,13 | Add the tomatoes, tamarind, stock and salt. Cover and cook in the oven at 160 °C for 2 hours, until tender. | Añade el tomate, el tamarindo, el caldo y la sal. Tapa y cocina en el horno a 160 °C 2 horas, hasta que esté tierna.
-@ Reheat until steaming all through. Coriander on top. Use a third of the chilli powder if you like it mild. | Recalienta hasta que humee por completo. Cilantro por encima. Pon un tercio del chile si lo prefieres suave.
+@ Reheat until steaming all through. Coriander on top. | Recalienta hasta que humee por completo. Cilantro por encima.
 + Rice or naan | Arroz o pan naan
 ! Some curry powders contain mustard. Naan adds gluten. | Algunos curris en polvo llevan mostaza. El pan naan añade gluten.
 
@@ -156,7 +157,7 @@
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 9 | 1½ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
-> 16+0 1,14,15,5,6,7 | Cut the beef into 5 cm pieces, season and dust with the flour. Brown it in batches in the oil and half the butter. Take it out. | Corta la carne en trozos de 5 cm, salpimienta y espolvorea con la harina. Dórala por tandas en el aceite y la mitad de la mantequilla. Retírala.
+> 16+0 1,14,15,5,6,7 | Cut the beef into 5 cm pieces, season and dust with the flour. Brown it in batches in an ovenproof pot, in the oil and half the butter. Take it out. | Corta la carne en trozos de 5 cm, salpimienta y espolvorea con la harina. Dórala por tandas en una olla apta para horno, con el aceite y la mitad de la mantequilla. Retírala.
 > 6+16 2,6,8,9 | Slice the onions. Cook them slowly in the same pot with the rest of the butter for 20 minutes, until golden. Add the sugar and vinegar. | Corta las cebollas en láminas. Cocínalas despacio en la misma olla con el resto de la mantequilla 20 minutos, hasta que se doren. Añade el azúcar y el vinagre.
 > 5+150 o150 3,4,12,13,11,10 | Return the beef. Add the beer, stock and herbs. Spread the mustard on the bread and lay it on top. Cover and cook in the oven at 150 °C for 2½ hours, until tender. | Vuelve a poner la carne. Añade la cerveza, el caldo y las hierbas. Unta la mostaza en el pan y ponlo encima. Tapa y cocina en el horno a 150 °C 2 horas y media, hasta que esté tierna.
 > 3+0 | Stir the soft bread into the sauce. Take out the bay leaf and thyme and taste. | Deshaz el pan en la salsa. Retira el laurel y el tomillo y prueba.

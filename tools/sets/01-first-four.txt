@@ -92,10 +92,10 @@
 9 | 1½ tsp p | 6 | Salt | Sal
 > 10+0 1,14 | Brown the mince in the hot oil in two batches. Pour off extra fat. | Dora la carne picada en el aceite caliente en dos tandas. Retira la grasa sobrante.
 > 6+12 2,3 | Dice the onion and pepper. Cook them with the mince for 15 minutes. | Pica la cebolla y el pimiento. Cocínalos con la carne 15 minutos.
-> 5+0 4,5,6,7,8,9 | Add the garlic and all the spices for 2 minutes, then the tomato paste for 3 minutes. | Añade el ajo y todas las especias 2 minutos, después el concentrado de tomate 3 minutos.
+> 5+0 4,5,6,7,8,9 | Add the garlic and all the spices for 2 minutes, then the tomato paste for 3 minutes. For children use half the chilli powder. | Añade el ajo y todas las especias 2 minutos, después el concentrado de tomate 3 minutos. Para niños, pon la mitad del chile.
 > 3+60 10,12,15 | Add the tomatoes, stock and salt. Simmer for 1 hour and stir now and then. | Añade el tomate, el caldo y la sal. Cuece a fuego lento 1 hora y remueve de vez en cuando.
 > 3+15 11,13 | Add the rinsed beans and the chocolate. Cook for 15 more minutes and taste. | Añade las alubias enjuagadas y el chocolate. Cocina 15 minutos más y prueba.
-@ Reheat until steaming all through. Use half the chilli powder for children. | Recalienta hasta que humee por completo. Para niños, pon la mitad del chile.
+@ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice, cooked fresh, and a spoon of sour cream | Arroz recién hecho y una cucharada de nata agria
 ! Check the chocolate and stock labels. Sour cream adds milk. | Revisa las etiquetas del chocolate y del caldo. La nata agria añade leche.
 
@@ -143,6 +143,7 @@
 > 3+15 6,7,2 | Add the passata and stock, then the chicken and chickpeas. Cover and simmer for 15 minutes, until the chicken is 75 °C inside. | Añade el tomate y el caldo, después el pollo y los garbanzos. Tapa y cuece a fuego lento 15 minutos, hasta que el pollo esté a 75 °C por dentro.
 > 4+0 8,9 | Add the lemon peel in thin strips and the olives for 3 minutes. Taste before you salt: lemon, olives and stock are salty. | Añade la piel del limón en tiras finas y las aceitunas 3 minutos. Prueba antes de salar: el limón, las aceitunas y el caldo ya llevan sal.
 @ Reheat until steaming. Pour {200 ml} boiling water over the couscous, cover for 5 minutes and fluff it with the parsley. Coriander on top. | Recalienta hasta que humee. Vierte {200 ml} de agua hirviendo sobre el cuscús, tapa 5 minutos y suéltalo con el perejil. Cilantro por encima.
+! Preserved lemon often contains sulphites. Check the label. | El limón en conserva suele llevar sulfitos. Revisa la etiqueta.
 
 %% meatfree | Meat-free | Sin carne | Chickpea curry, lentil soup and minestrone | Curri de garbanzos, sopa de lentejas y minestrone
 

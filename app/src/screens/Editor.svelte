@@ -105,7 +105,7 @@
       <label class="tf"><span>{tx("Storage")}</span><input bind:value={x.st} placeholder={tx("e.g. 0–4 °C 3 days")} /></label>
       <div class="tf"><span>{tx("Diet")}</span><Seg options={["None", "Vegetarian", "Vegan"]} value={x.diet} onchange={(i) => (x.diet = i)} /></div>
       <div class="tf"><span>{tx("Allergens it contains")}</span>
-        <div class="al">{#each Object.entries(ALG) as [n, a]}<button class="chip" class:on={x.algs.includes(+n)} aria-pressed={x.algs.includes(+n)} onclick={() => toggleAlg(+n)}><i>{n}</i>{a}</button>{/each}</div></div>
+        <div class="al">{#each Object.entries(ALG) as [n, a]}<button class="chip" class:on={x.algs.includes(+n)} aria-pressed={x.algs.includes(+n)} onclick={() => toggleAlg(+n)}><i>{n}</i>{tx(a)}</button>{/each}</div></div>
     </section>
 
     <div class="acts end">

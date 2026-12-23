@@ -48,7 +48,8 @@ export function amount(q: number, u: string, l: Lang): string {
 }
 /** Two texts for one ingredient row: the kitchen amount and the grams ("" when the first already says it). */
 export function ingAmount(x: HomeIng, f: number, l: Lang): [string, number] {
-  const [g, q, u] = x, a = amount(q * f, u, l);
+  const [g, q, u] = x; let a = amount(q * f, u, l);
+  if (l === "es" && u === "small" && /^(Cebolla|Zanahoria|Patata)/.test(x[6])) a = a.replace("pequeño", "pequeña");
   return [a, u === "ml" || u === "g" ? 0 : u === "pc" || u === "pinch" ? 0 : g * f];
 }
 /** "Brown them in {2 tbsp} oil" for these portions. */
@@ -59,10 +60,13 @@ export const fill = (s: string, f: number, l: Lang) => s.replace(/\{([\d.]*[½¼
 
 /* ---------- one shopping list ---------- */
 export interface ShopLine { k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
+/** Two spoons of lemon juice are bought as a lemon: about 30 g of juice in one. */
+const whole = (x: HomeIng): HomeIng => { const m = /^(Lemon|Lime) juice$/.exec(x[5]); return m ? [x[0], x[0] / 30, "", x[3], x[4], m[1], m[1] === "Lime" ? "Lima" : "Limón"] : x; };
 /** Adds up the ingredients of several dishes. The same product in two dishes is one line; unlike units fall back to grams. */
 export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLine[][]; home: ShopLine[] } {
   const acc = new Map<string, ShopLine>();
-  for (const { dish, p } of list) for (const [g, q, u0, fl, sec, en, es] of dish.i) {
+  for (const { dish, p } of list) for (const row of dish.i) {
+    const [g, q, u0, fl, sec, en, es] = whole(row);
     // "Onion, medium", "Onions" and "Onion, small" are one line in the shop
     const k = en.toLowerCase().replace(/,.*$/, "").replace(/\s*\(.*\)/, "").replace(/(?<=[a-z]{3})(?:oes)$/, "o").replace(/ves$/, "f").replace(/(?<=[a-z]{2}[^s])s$/, "") + (/^(mince|chicken thigh)/i.test(en) ? en.toLowerCase() : "");
     const f = p / BASE, u = u0 === "large" || u0 === "small" ? "" : u0, e = acc.get(k);
@@ -85,6 +89,7 @@ export function buyText(e: ShopLine, l: Lang): string {
   if (e.u === "ml") return e.q >= 1000 ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
   if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.u === "square" || (e.u === "cm" && e.q) ? amount(e.q, e.u, l) : up(e.g);
   const n = Math.ceil(e.q - 1e-6);
+  if (e.k === "lemon" || e.k === "lime") return String(n);
   return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : n + " (" + up(e.g) + ")";
 }
 

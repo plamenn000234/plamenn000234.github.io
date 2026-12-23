@@ -161,5 +161,5 @@
   .bd { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 16px 12px; display: grid; justify-items: center; text-align: center; gap: 4px; }
   .bd i { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; font: 800 16px var(--f-display); font-style: normal; color: #FF8A4C; background: radial-gradient(circle at 35% 30%, #2E343C, #14171B); border: 3px solid #E0A84A; }
   .bd b { font-size: 13.5px; font-weight: 600; } .bd small { font-size: 12px; color: var(--muted); line-height: 1.35; }
-  .bd.off { opacity: .55; } .bd.off i { background: var(--sunk); color: var(--muted); border-color: var(--line); }
+  .bd.off { background: transparent; box-shadow: inset 0 0 0 1px var(--line); } .bd.off b { color: var(--muted); } .bd.off i { background: var(--sunk); color: var(--muted); border-color: var(--line); }
 </style>

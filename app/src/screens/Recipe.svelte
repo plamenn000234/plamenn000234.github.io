@@ -196,7 +196,7 @@
   {#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
     {#if who.home}<button onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}><Icon name="tab-order" size={18} /><span>{tx(io ? "In the order" : "Add to order")}</span></button>{/if}
-    <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} portions</span></button>
+    <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} {tx(p === 1 ? "portion" : "portions")}</span></button>
     <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
     <button aria-label={tx("Grab & Go labels")} onclick={() => makePdf("Labels_" + fileBase(r.t) + "_" + p + ".pdf", () => ppdsPdf(r, d, p, { kitchen: (() => { try { return JSON.parse(localStorage.getItem("cs-book") || "{}").kitchen || ""; } catch { return ""; } })() }))}><Icon name="pdf" size={18} /><span>{tx("Grab & Go labels")} · {p}</span></button>
     <button aria-label={tx("Share")} onclick={() => shareText(r.t, text())}><Icon name="share" size={18} /><span>{tx("Share as text")}</span></button>
@@ -264,7 +264,7 @@
       {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{v.t}</a>{#if v.sub}<small class="muted"> · {v.sub}</small>{/if}</p>{/each}</div>{/if}
       {#if les.length}<div><h3 class="fh">{tx("Learn the technique")}</h3>{#each les as x (x.id)}<p><a href="#l-{x.id}">{x.t}</a> <small class="muted">· {x.m}</small></p>{/each}</div>{/if}
       <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
-      <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{d.al || r.algs.map((a) => ALG[a]).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
+      <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{d.al || r.algs.map((a) => tx(ALG[a])).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
       {#if d.nu?.p}<div><h3 class="fh">{tx("Nutrition")}</h3><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
@@ -323,7 +323,7 @@
   dd.sm { font: 600 14px/1.3 var(--f-body); letter-spacing: 0; }
   .algs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; }
-  .wf { margin: 8px 0 4px; font-size: 14px; }
+  .wf { margin: 8px 0 4px; font-size: 14px; } .wf a, .fh + p a, .fh ~ p a { text-decoration: underline; text-underline-offset: 3px; }
   .hv { display: flex; align-items: center; gap: 12px; max-width: 420px; padding: 10px 4px; color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); } .hv span { flex: 1; display: grid; } .hv b { font-size: 15px; font-weight: 600; } .hv small { font-size: 13px; color: var(--muted); }
   .wkl { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; max-width: 420px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); padding-right: 8px; }
   .wkl button { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border: 0; background: none; color: var(--ink); text-align: left; }
@@ -416,6 +416,7 @@
     .pass div.alg:has(.algs) dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .acts { margin-top: 10px; gap: 8px; flex-wrap: nowrap; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
     .cookb { padding: 0 12px 0 8px; font-size: 14px; } .rb { flex: none; }
+    @media (max-width: 380px) { .acts > :global(:first-child svg) { display: none; } }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
     .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
     .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .comp h3 { margin: 0 0 4px; }

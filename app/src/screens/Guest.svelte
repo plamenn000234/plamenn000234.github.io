@@ -18,11 +18,11 @@
     <p class="eyebrow">{tx("Allergens")}</p>
     <h1>{g.name || "Our menu"}</h1>
     <p class="note">{tx("Tap what you cannot eat. Dishes that contain it are marked.")}</p>
-    <div class="al">{#each AK as a}<button aria-pressed={avoid.has(a)} onclick={() => tog(a)}>{ALG[a]}</button>{/each}</div>
+    <div class="al">{#each AK as a}<button aria-pressed={avoid.has(a)} onclick={() => tog(a)}>{tx(ALG[a])}</button>{/each}</div>
     {#if avoid.size}<p class="cnt">{nOk} of {list.length} {tx("dishes are free from what you selected")}</p>{/if}
     <ul>{#each list as d}<li class:bad={d.bad}>
       <div><b>{d.t}</b>{#if d.s}<small>{d.s}</small>{/if}{#if d.diet}<em>{d.diet === 2 ? "Vegan" : "Vegetarian"}</em>{/if}</div>
-      <p class="tags">{#if d.algs.length}{#each d.algs as a}<span class:hit={avoid.has(a)}>{ALG[a]}</span>{/each}{:else}<span class="none">{tx("None of the 14 allergens")}</span>{/if}</p>
+      <p class="tags">{#if d.algs.length}{#each d.algs as a}<span class:hit={avoid.has(a)}>{tx(ALG[a])}</span>{/each}{:else}<span class="none">{tx("None of the 14 allergens")}</span>{/if}</p>
     </li>{/each}</ul>
     <p class="disc">{tx("Allergens come from the recipe ingredients (EU list of 14). Traces can be present from the kitchen. Please tell your server about any allergy before you order.")}</p>
   {/if}

@@ -80,6 +80,9 @@ export function depth(r: Route): number {
   return 1;
 }
 
+/** Height of the graphite band at the top of the screen without its rail: it stays dark behind the two screens while one fades into the other (app.css). */
+const band = () => { const m = document.querySelector("main"); if (!m) return 0; const b = [...m.querySelectorAll(".mast, .page > .back, .page > .back + :is(.head, .hd, .sub-h)")].map((e) => e.getBoundingClientRect().bottom); return b.length ? Math.max(0, Math.round(Math.max(...b) - m.getBoundingClientRect().top) - 9) : 0; };
+
 class Router {
   hash = $state(location.hash);
   route = $derived(parse(this.hash));
@@ -89,7 +92,7 @@ class Router {
       if (REDIRECT[base]) history.replaceState(null, "", REDIRECT[base] + (qi >= 0 ? h.slice(qi) : ""));
       const next = location.hash; if (next === this.hash) return;
       const d: any = document;
-      if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const t = d.startViewTransition(() => flushSync(() => (this.hash = next))); t.ready?.catch(() => {}); t.finished?.catch(() => {}); t.updateCallbackDone?.catch(() => {}); }
+      if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const old = band(); const t = d.startViewTransition(() => { flushSync(() => (this.hash = next)); const now = band(); d.documentElement.style.setProperty("--vt-h", (old && now ? Math.min(old, now) : old || now) + "px"); }); t.ready?.catch(() => {}); t.finished?.catch(() => {}); t.updateCallbackDone?.catch(() => {}); }
       else this.hash = next;
     };
     fix(false);

@@ -112,7 +112,7 @@
           {#if sup.v.list.length}<p class="note"><a href="#suppliers">{tx("Manage suppliers")}</a></p>
           {:else}<div class="nosup"><b>{tx("No suppliers yet")}</b><p class="note">{tx("Add your suppliers, then pick one for each product. The app remembers it for every next order.")}</p><Button small href="#suppliers" icon="plus">{tx("Add suppliers")}</Button></div>{/if}
         {/if}
-        {#if c.algs.length}<p class="note al">{tx("Allergens:")} {c.algs.map((a) => ALG[a]).join(", ")}</p>{/if}
+        {#if c.algs.length}<p class="note al">{tx("Allergens:")} {c.algs.map((a) => tx(ALG[a])).join(", ")}</p>{/if}
         {#if c.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {c.miss.join(", ")}</p>{/if}
         {#if c.count}<p class="cost">{#if c.cost.n}{tx("Food cost")} <b>{money(c.cost.sum)}</b>{Number(o.pax) > 0 ? ` · ${money(c.cost.sum / Number(o.pax))} ${tx("per guest")}` : ""}{c.cost.n < c.count ? ` · ${tx("prices for")} ${c.cost.n} ${tx("of")} ${c.count} ${tx("products")}` : ""}{c.buy.n ? ` · ${tx("buying whole packs")} ${money(c.buy.sum)}` : ""}{:else}{tx("No prices yet.")}{/if} <a href="#prices">{tx(c.cost.n ? "Edit prices" : "Add prices")}</a></p>{/if}
       </section>
@@ -132,9 +132,9 @@
       {#if showMx}
         <section class="card pad mx">
           <div class="th"><div><p class="eyebrow">{tx("The 14 allergens, EU 1169/2011")}</p><h2>{tx("Allergen matrix")}</h2></div><Button small icon="pdf" onclick={() => makePdf("Allergen_Matrix_" + base() + ".pdf", mxPdf)}>{tx("PDF")}</Button></div>
-          <div class="mxw"><table><thead><tr><th>{tx("Dish")}</th>{#each AK as k}<th title={ALG[k]}>{k}</th>{/each}</tr></thead>
-            <tbody>{#each dishes as r}<tr><td>{r.t}</td>{#each AK as k}<td class:y={r.algs.includes(k)} title={ALG[k]}>{r.algs.includes(k) ? "●" : ""}</td>{/each}</tr>{/each}</tbody></table></div>
-          <p class="note">{AK.map((k) => k + " " + ALG[k]).join(" · ")}{tx(". From the listed ingredients: check product labels.")}</p>
+          <div class="mxw"><table><thead><tr><th>{tx("Dish")}</th>{#each AK as k}<th title={tx(ALG[k])}>{k}</th>{/each}</tr></thead>
+            <tbody>{#each dishes as r}<tr><td>{r.t}</td>{#each AK as k}<td class:y={r.algs.includes(k)} title={tx(ALG[k])}>{r.algs.includes(k) ? "●" : ""}</td>{/each}</tr>{/each}</tbody></table></div>
+          <p class="note">{AK.map((k) => k + " " + tx(ALG[k])).join(" · ")}{tx(". From the listed ingredients: check product labels.")}</p>
           <div class="qa"><Button small icon="share" pressed={showQr} onclick={() => (showQr = !showQr)}>{tx("QR for guests")}</Button></div>
           {#if showQr}<div class="qr">
             <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own QR SVG -->

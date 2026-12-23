@@ -83,7 +83,7 @@
   {:else}
   {#if drop && (coll < 0 && course < 0 && !onlyFav && !q.trim() || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
   {#if coll < 0 && course < 0 && !onlyFav && !q.trim()}<div class="chips">
-    {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{s.name}</a>{/each}
+    {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{tx(s.name)}</a>{/each}
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />{tx("Favourites")} {favs.v.length || ""}</a>
     <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>{tx("My recipes")} {folderCount[mineFolder()] || ""}</a>
     <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />{tx("What can I cook?")}</a>
@@ -93,11 +93,11 @@
   {#if course >= 0}
     <div class="tags" aria-label={tx("Made of")}>
       <button class="chip" class:on={main < 0} onclick={() => (main = -1)}>{tx("Any")}</button>
-      {#each MAINS as m, i}{#if mainN[i]}<button class="chip" class:on={main === i} onclick={() => (main = main === i ? -1 : i)}>{m} <small>{mainN[i]}</small></button>{/if}{/each}
+      {#each MAINS as m, i}{#if mainN[i]}<button class="chip" class:on={main === i} onclick={() => (main = main === i ? -1 : i)}>{tx(m)} <small>{mainN[i]}</small></button>{/if}{/each}
     </div>
     <div class="tags" aria-label={tx("Cuisine")}>
       <button class="chip" class:on={cui < -1} onclick={() => (cui = -2)}>{tx("All cuisines")}</button>
-      {#each CUISINES as k, i}{#if cuiN[i]}<button class="chip" class:on={cui === i} onclick={() => (cui = cui === i ? -2 : i)}>{k} <small>{cuiN[i]}</small></button>{/if}{/each}
+      {#each CUISINES as k, i}{#if cuiN[i]}<button class="chip" class:on={cui === i} onclick={() => (cui = cui === i ? -2 : i)}>{tx(k)} <small>{cuiN[i]}</small></button>{/if}{/each}
       {#if cuiN[CUISINES.length]}<button class="chip" class:on={cui === -1} onclick={() => (cui = cui === -1 ? -2 : -1)}>{tx("International")} <small>{cuiN[CUISINES.length]}</small></button>{/if}
     </div>
   {/if}
@@ -111,7 +111,7 @@
   {#if showF}
     <div class="filters card pad">
       <div><p class="eyebrow">{tx("Diet")}</p><Seg options={["Any", "Vegetarian", "Vegan"]} bind:value={diet} /></div>
-      <div><p class="eyebrow">{tx("Free from")}</p><div class="algs">{#each Object.entries(ALG) as [a, n]}<button aria-pressed={free.has(+a)} onclick={() => toggleAlg(+a)}>{n}</button>{/each}</div></div>
+      <div><p class="eyebrow">{tx("Free from")}</p><div class="algs">{#each Object.entries(ALG) as [a, n]}<button aria-pressed={free.has(+a)} onclick={() => toggleAlg(+a)}>{tx(n)}</button>{/each}</div></div>
       <div><p class="eyebrow">{tx("Without")}</p>
         <div class="pk"><label class="sq sm"><Icon name="minus" size={16} /><input type="search" bind:value={aq} placeholder={tx("e.g. mushroom, pork, garlic")} autocomplete="off" aria-label={tx("Recipes without this product")} onkeydown={(e) => { if (e.key === "Enter") { if (awordN > 1) avoidPick(aword); else if (asugg.length) avoidPick(asugg[0]); } }} /></label>
           {#if awordN > 1 || asugg.length}<ul class="sg" role="listbox">{#if awordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => avoidPick(aword)}>{tx("Any")} {aword}<small>{awordN} products</small></button></li>{/if}{#each asugg as i}<li><button role="option" aria-selected="false" onclick={() => avoidPick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div></div>
@@ -142,7 +142,7 @@
   {:else}
     <p class="count note">{R.length.toLocaleString("en")} {tx("recipes in")} {libCollections()} {tx("collections")}</p>
     <section class="sec"><div class="sec-h"><h2>{tx("What dish")}</h2></div>
-      <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="88" height="88" loading="lazy" /><span><b>{COURSES[i][0]}</b><small>{n.toLocaleString("en")}</small></span></a>{/each}</div>
+      <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="88" height="88" loading="lazy" /><span><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></span></a>{/each}</div>
     </section>
     {#each groups as [g, ids]}
       <section class="sec"><div class="sec-h"><h2>{tx(g)}</h2><small class="muted">{ids.length}</small></div>
@@ -185,7 +185,7 @@
   .count { margin: 16px 0 10px; }
   .list { display: grid; max-width: 760px; }
   /* wide tablet / desktop: the list fills the page in two columns instead of leaving half the screen empty */
-  @media (min-width: 1100px) { .list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-2); } .list > :global(*) { box-shadow: none; } }
+  @media (min-width: 1100px) { .list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; } }
   .more { display: flex; justify-content: center; margin-top: 14px; }
   .ask { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-c); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; text-decoration: none; }
   .ask :global(svg) { color: var(--accent); }
@@ -211,5 +211,5 @@
   .coll span { display: grid; gap: 2px; min-width: 0; } .coll b { font: 600 15px/1.25 var(--f-display); } .coll small { font-size: 12px; color: var(--muted); }
   .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; min-height: 36px; padding: 7px 12px; border-radius: var(--r-c); background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
   .drop b { color: var(--accent); font-weight: 700; white-space: nowrap; } .drop span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .drop.on { background: var(--accent); box-shadow: none; } .drop.on b, .drop.on span { color: #fff; }
+  .drop.on { background: var(--accent); box-shadow: none; } .drop.on b, .drop.on span { color: var(--accent-ink); }
 </style>

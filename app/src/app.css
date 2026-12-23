@@ -154,7 +154,9 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .press:active { transform: scale(.975); }
 @media (hover: hover) { .press:hover { box-shadow: var(--sh-2); } }
 
-/* view transitions between screens */
+/* view transitions between screens. The bars keep their place above the moving page, and the graphite band stays dark while one screen fades into the next */
+header.top { view-transition-name: bar; } .tabs.bottom { view-transition-name: tabs; } .tbar { view-transition-name: timers; } .toast { view-transition-name: toast; }
+::view-transition-image-pair(main) { background: linear-gradient(var(--fr), var(--fr)) 0 0 / 100% var(--vt-h, 0) no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(main) { animation: vt-out .14s var(--ease) both; }
   ::view-transition-new(main) { animation: vt-in .22s var(--ease) both; }
