@@ -21,7 +21,7 @@
   --alg: #A3231B; --ticket: #FFFFFF; --t-ink: #1A1C1F; --t-muted: #5A5F66; --t-line: #D6D9DD; --t-rule: #B9BEC4;
   /* the frame: graphite steel at the top and bottom of every screen, the ticket rail under it (Plamen 23.12: not a stock look) */
   --fr: #1C1F23; --fr-2: #2B2F35; --fr-ink: #F4F5F6; --fr-mute: #A7ADB5; --fr-acc: #FF7A33;
-  --rail: linear-gradient(180deg, #FBFCFC 0, #D3D8DD 22%, #AEB6BE 55%, #8B949D 86%, #6A727B 100%);
+  --rail: #AEB6BE;
   /* day stickers of professional kitchens: Monday blue ... Sunday black (day-dot food labels) */
   --d1: #1F5FA8; --d2: #F2C230; --d3: #C4262E; --d4: #7A4B2A; --d5: #2F7D3B; --d6: #EE8A2A; --d0: #1A1C1F;
   --f-display: "Plex", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -41,7 +41,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --fr: #0C0B0A; --fr-2: #25231F; --fr-ink: #EEEAE2; --fr-mute: #9A958B; --rail: linear-gradient(180deg, #8D9092 0, #63676B 25%, #46494D 60%, #2C2E31 100%);
+  --fr: #0C0B0A; --fr-2: #25231F; --fr-ink: #EEEAE2; --fr-mute: #9A958B; --rail: #AEB6BE;
   --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F3F4F6; --hero-muted: #A0A5AC;
@@ -51,7 +51,7 @@
   --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --fr: #0C0B0A; --fr-2: #25231F; --fr-ink: #EEEAE2; --fr-mute: #9A958B; --rail: linear-gradient(180deg, #8D9092 0, #63676B 25%, #46494D 60%, #2C2E31 100%);
+  --fr: #0C0B0A; --fr-2: #25231F; --fr-ink: #EEEAE2; --fr-mute: #9A958B; --rail: #AEB6BE;
   --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F3F4F6; --hero-muted: #A0A5AC;
@@ -61,7 +61,7 @@
   --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; }
 :root[data-theme="night"] {
-  --fr: #0E0B08; --fr-2: #2A2219; --fr-ink: #F2E6D2; --fr-mute: #B29E86; --fr-acc: #E5534A; --rail: linear-gradient(180deg, #8A7C68 0, #5E5343 30%, #3D3226 100%);
+  --fr: #0E0B08; --fr-2: #2A2219; --fr-ink: #F2E6D2; --fr-mute: #B29E86; --fr-acc: #E5534A; --rail: #AEB6BE;
   --bg: #15110C; --surface: #201A13; --raised: #2A2219; --sunk: #0E0B08; --ink: #F2E6D2; --ink-2: #DCCDB5; --muted: #B29E86; --line: #3D3226; --line-2: #2E261D; --hair: rgba(255, 225, 180, .08);
   --accent: #E5534A; --accent-ink: #16120D; --accent-soft: #3E201A; --ok: #B5C28A; --ok-soft: #2A2C1C; --mark: #D8B06A; --warn: #F08A6E;
   --pri: #F2E6D2; --pri-ink: #16120D; --hero: #2A2219; --hero-ink: #F6EBDA; --hero-muted: #B8A68E;
