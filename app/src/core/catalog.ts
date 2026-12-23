@@ -1,16 +1,17 @@
 // The recipe library: index.json, the per-collection r/*.json files, and the cook's own recipes (bb-mine).
 // Logic ported from the 2.x app so numbers stay identical.
-import { fold, key, splitName } from "./util";
+import { fold, key, splitName, shelf } from "./util";
 import { read, write, KEYS } from "./store.svelte";
 
 import { ROOT } from "./root";
 export { ROOT };
 import { getData } from "./data";
+import { NO_FACTS, type WeekFacts } from "./week";
 export type Product = [name: string, sec: number, unit: string, k: number, per: number, note: string];
 export interface Recipe {
   id: string; name: string; t: string; s: string; f: number; sub: string; N: number; pg: number; pu: string;
   algs: number[]; kcal: number; also: number[]; lines: [number, number][]; diet: number;
-  hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number];
+  hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number]; w: WeekFacts;
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
 }
 export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string> }
@@ -44,7 +45,7 @@ export async function load() {
   prodHay = D.products.map((p) => fold(p[0]));
   R = j.r.map((a: any[]) => {
     const [t, s] = splitName(a[1]);
-    const o: Recipe = { id: a[0], name: a[1], t, s, f: a[2], sub: a[3], N: a[4] || 1, pg: a[5], pu: a[6], algs: a[7], kcal: a[8], also: a[9], lines: a[10], diet: a[11], hay: "", tl: "", ty: [0, ""], tg: a[12] || [-1, -1, -1] };
+    const o: Recipe = { id: a[0], name: a[1], t, s, f: a[2], sub: a[3], N: a[4] || 1, pg: a[5], pu: a[6], algs: a[7], kcal: a[8], also: a[9], lines: a[10], diet: a[11], hay: "", tl: "", ty: [0, ""], tg: a[12] || [-1, -1, -1], w: a[13] || NO_FACTS };
     o.hay = fold(a[1] + " " + a[3] + " " + D.folders[a[2]][0]); o.tl = fold(t);
     folderCount[a[2]]++; o.also.forEach((x) => folderCount[x]++); o.ty = dishType(o);
     byId.set(o.id, o); return o;
@@ -91,13 +92,18 @@ function mineExpand(u: Mine, k: number, acc: Map<number, number>, info: any, dep
     const pi = prodIndex(String(n)); if (pi < 0) continue; acc.set(pi, (acc.get(pi) || 0) + q * k);
   }
 }
+/** Own cards: the chilled time written in the storage note, 72 h at most. No note = cook it that evening. */
+function mineFacts(st?: string): WeekFacts {
+  const s = shelf(st), t = s.temp.match(/-?\d+/g)?.map(Number) || [], h = s.ms && t.length && Math.max(...t) <= 8 ? Math.min(Math.floor(s.ms / 36e5), 72) : 0;
+  return h >= 24 ? [2, h, 0, 0, 0] : NO_FACTS;
+}
 function mineToR(u: Mine): Recipe {
   const N = Math.max(1, Number(u.N) || 1), acc = new Map<number, number>(), info = { algs: new Set(u.algs), diet: Number(u.diet) || 0, semis: [] as [string, number][] };
   mineExpand(u, 1 / N, acc, info, 0, new Set([u.id]));
   const [t, s0] = splitName(u.name);
   const o: Recipe = { id: u.id, name: u.name, t, s: s0, f: MINE_F, sub: u.semi ? "Sub-recipe" : "", N, pg: Number(u.pg) || 0, pu: "g",
     algs: [...info.algs].sort((a, b) => a - b), kcal: Number(u.kcal) || 0, also: [], lines: [...acc].map(([pi, g]) => [pi, g] as [number, number]), diet: info.diet, mine: true,
-    semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", ty: [0, ""], tg: [u.semi ? 7 : -1, -1, -1] };
+    semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", ty: [0, ""], tg: [u.semi ? 7 : -1, -1, -1], w: mineFacts(u.st) };
   o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t); o.ty = dishType(o);
   return o;
 }

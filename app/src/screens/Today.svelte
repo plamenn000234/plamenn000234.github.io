@@ -34,6 +34,13 @@
   const nDue = H.v.on ? dueToday().length : 0;
   import { S, low } from "../core/stock.svelte";
   const nLow = S.v.on ? low().length : 0;
+  import { wk, weekToday } from "../core/weekState.svelte";
+  import { plainName, offset, type WeekTask } from "../core/week";
+  // My week at home: today's jobs from the plan
+  let wt = $state.raw<WeekTask[]>([]);
+  $effect(() => { void JSON.stringify(wk.v); weekToday().then((x) => (wt = x?.tasks || [])).catch(() => {}); });
+  const WK = { start: "Start early", thaw: "Move to the fridge to thaw", ahead: "Make the parts ahead", cook: "Cook", finish: "Finish and serve", warm: "Ready in the fridge" } as const;
+  const wkOn = $derived(wk.v.items.length > 0 && offset(wk.v.start) <= 6);
   import { shiftTasks, coolDue } from "../core/shift";
   import { DAY_NAME, hrsText } from "../core/plan";
   import { fmtG } from "../core/util";
@@ -116,6 +123,10 @@
     <div class="hb"><a class="go press" href="#kitchen">{tx(o.lines.length ? "Open order" : "Pick dishes")}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
   </section>
+  <a class="wkt card press" href="#week"><span class="ci"><Icon name="tool-prep" size={22} /></span><span class="wx"><b>{tx("My week")}</b>
+    {#if wt.length}{#each wt.slice(0, 3) as x (x.k)}<small><i>{plainName(x.r)[0]}</i> · {tx(WK[x.kind])}</small>{/each}{#if wt.length > 3}<small>+ {wt.length - 3}</small>{/if}
+    {:else if wkOn}<small>{wk.v.items.length} {tx(wk.v.items.length === 1 ? "dish" : "dishes")} · {tx("nothing to do today")}</small>
+    {:else}<small>{tx("Cook once, eat for days: any recipe fits the plan")}</small>{/if}</span><Icon name="fwd" size={16} /></a>
   {#if keepShow}<section class="card pad ask" aria-label={tx("Keep a copy of your work")}>
     <p><b>{tx("Keep a copy of your work")}</b><small>{tx("Your favourites, orders and recipes are saved only on this device. A new phone or a cleared browser loses them. Sign in for a cloud copy, or save a backup file.")}</small></p>
     <div class="aa"><button class="ok" onclick={keepFile}>{tx("Save a backup")}</button><a class="btn2" href="#account" onclick={() => { kept(); keepShow = false; }}>{tx("Sign in")}</a><button onclick={() => { kept(); keepShow = false; }}>{tx("Later")}</button></div>
@@ -167,7 +178,7 @@
   /* the season line is a plain row, not the white hero button (.go): in dark theme the white button made its text unreadable */
   .sealine a.go { justify-self: auto; padding: 8px 10px; border-radius: 16px; background: none; color: var(--ink); font-size: inherit; font-weight: inherit; }
   .sealine .hide { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-  .ask { margin-bottom: 14px;} .hero + .ask { margin-top: 14px; } .ask { display: grid; gap: 10px; box-shadow: var(--sh-1); }
+  .ask { margin-bottom: 14px;} .ask { display: grid; gap: 10px; box-shadow: var(--sh-1); }
   .ask p { margin: 0; display: grid; gap: 4px; } .ask small { color: var(--muted); line-height: 1.4; }
   .shr { display: inline-grid; place-items: center; vertical-align: -2px; color: var(--accent); }
   .ask .aa { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -214,6 +225,8 @@
   .sl.hot { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); } .sl.hot :global(svg) { color: var(--accent); }
   .more { font-size: 13px; color: var(--hero-muted); padding: 2px 4px; }
   .go2 { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent); color: var(--hero-ink); font-size: 14px; font-weight: 600; }
+  .wkt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 16px 0 14px; color: var(--ink); } .wkt > :global(svg:last-child) { color: var(--muted); flex: none; }
+  .wx { flex: 1; min-width: 0; display: grid; gap: 1px; } .wx b { font: 600 16px var(--f-display); } .wx small { font-size: 13px; color: var(--muted); line-height: 1.4; } .wx i { font-style: normal; color: var(--ink); }
   .cont .cr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); }
   .cr > span:not(.ci) { flex: 1; min-width: 0; display: grid; } .cr b { font: 600 15px var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cr small { font-size: 12.5px; color: var(--muted); }
   .ci { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); color: var(--ink-2); flex: none; }

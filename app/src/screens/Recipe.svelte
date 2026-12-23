@@ -5,7 +5,7 @@
 <script lang="ts">
   import { lifeHit } from "../core/life";
   import { softWin } from "../core/review";
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, spoonText } from "../core/i18n.svelte";
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -24,7 +24,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, webUrl, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { fmtG, por, eggPcs } from "../core/util";
+  import { fmtG, por, eggPcs, spoons } from "../core/util";
   import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
@@ -38,6 +38,8 @@
   import { cloud } from "../core/cloud.svelte";
   import { fmtD } from "../core/files";
   import { cardTime, minText, equipment, station, versions, lessonsFor } from "../core/cardinfo";
+  import { inWeek, toggleWeek, wk } from "../core/weekState.svelte";
+  import { keepHours } from "../core/week";
   import { LD, loadLearn } from "../core/learn";
   const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
   let ckOpen = $state(false), ckBy = $state("");
@@ -71,10 +73,15 @@
   let p0 = -1;
   $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } if (p0 >= 0 && v !== p0 && r && v !== r.N) untrack(softWin); p0 = v; });
   const f = $derived(r ? p / r.N : 1);
-  const quick = $derived(r ? [...new Set([r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
+  const quick = $derived(r ? [...new Set([2, 4, r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
+  // home batches: eggs in pieces and small amounts in spoons beside the grams
+  const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g)) : "");
   const cost = $derived(r ? recipeCost(r) : null);
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
+  const iw = $derived.by(() => { void wk.v.items.length; return r ? inWeek(r.id) : false; });
+  // what this card means for a week at home, from its storage time (tools/week_data.py)
+  const wfit = $derived.by(() => { if (!r) return ""; const h = Math.floor(keepHours(r) / 24); return r.w[0] === 2 ? tx("Cook once") + (h ? ", " + tx("keeps") + " " + h + " " + tx(h === 1 ? "day" : "days") : "") + (r.w[2] ? ", " + tx("freezes") : "") : r.w[0] === 1 ? tx("Make the parts ahead, finish that evening") : tx("Cook it that evening"); });
   const reportHref = (rr: Recipe) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook: problem in " + rr.t) + "&body=" + encodeURIComponent("Recipe: " + rr.name + "\nCollection: " + D.folders[rr.f][0] + "\nID: " + rr.id + "\n\nWhat is wrong:\n");
   let linkBusy = $state(false);
   // the portions bar shrinks to "− 6 +" once it sticks under the top bar, so the method has room on a phone
@@ -129,7 +136,7 @@
   function text() {
     if (!r || !d) return "";
     let t = `${r.name}\n${por(p)}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
-    d.c.forEach((c) => { t += `\n${c[0] ? c[0].toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${x[0]} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + eggPcs(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + c[3].map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
+    d.c.forEach((c) => { t += `\n${c[0] ? c[0].toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${x[0]} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + c[3].map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
     if (note) t += `\nNotes: ${note}`;
     if (d.st) t += `\nStorage: ${d.st}`; if (r.algs.length) t += `\nAllergens: ${r.algs.map((a) => ALG[a]).join(", ")}`;
     return t + "\n\nTech card in Toquebook: " + webUrl(r);
@@ -178,6 +185,7 @@
     <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
+  <div class="wkl"><button aria-pressed={iw} onclick={() => { const on = toggleWeek(r.id); toast.show(tx(on ? "Added to my week" : "Removed from my week")); }}><Icon name={iw ? "check" : "plus"} size={18} /><span><b>{tx(iw ? "In my week" : "Add to my week")}</b><small>{wfit}</small></span></button>{#if iw}<a href="#week">{tx("Open")}</a>{/if}</div>
   {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
     <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} portions</span></button>
     <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
@@ -208,7 +216,7 @@
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
           {#if d.c.length > 1 || c[0]}<h3>{c[0]}</h3>{/if}
           {#if c[1]?.length}<p class="note">{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
-          <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + eggPcs(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + byId.get(d.li[x[0]])!.t}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
+          <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + byId.get(d.li[x[0]])!.t}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
         </div>{/if}{/each}
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
@@ -307,6 +315,10 @@
   dd.sm { font: 600 14px/1.3 var(--f-body); letter-spacing: 0; }
   .algs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; }
+  .wkl { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; max-width: 420px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); padding-right: 8px; }
+  .wkl button { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border: 0; background: none; color: var(--ink); text-align: left; }
+  .wkl button :global(.ic) { color: var(--accent); } .wkl span { display: grid; min-width: 0; } .wkl b { font-size: 15px; font-weight: 600; } .wkl small { font-size: 13px; color: var(--muted); }
+  .wkl a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 14px; font-weight: 600; }
   .cookb { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
   .cookb :global(svg) { color: var(--accent); } .cookb:active { transform: scale(.95); }
   .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: transform .18s var(--ease); }

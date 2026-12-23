@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { t as tx, tp } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tp } from "../core/i18n.svelte";
   // Cook mode: one step at a time in large type, the screen stays on, swipe or tap to move, times start timers.
   import { untrack } from "svelte";
   import { win } from "../core/review";
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
   import { byId, detail, type Detail } from "../core/catalog";
-  import { fmtG, por } from "../core/util";
+  import { fmtG, por, spoons } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
@@ -15,6 +15,7 @@
   const r = $derived(byId.get(id));
   const p = $derived(Math.max(1, Number(router.route.q.get("p")) || r?.N || 1));
   const f = $derived(r ? p / r.N : 1);
+  const small = (n: string, g: number) => (p <= 12 ? spoonText(spoons(n, g)) : "");
   const note = $derived(noteOf(id));
   let d = $state<Detail | null>(null), i = $state(0), showIng = $state(false), awake = $state(false);
   $effect(() => { const rr = r; if (rr) detail(rr).then((x) => (d = x || { c: [] })).catch(() => (d = { c: [] })); });
@@ -77,7 +78,7 @@
   {#if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
     <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>
-      <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{x.comp}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) : x.q}</b></li>{/each}</ul>
+      <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{x.comp}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
       <button class="back2" onclick={() => (showIng = false)}>{tx("Back to the steps")}</button></section>
   {:else if !steps.length}<p class="wait">{tx("This recipe has no method yet.")}</p>
   {:else}
@@ -85,7 +86,7 @@
     <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + steps[i].comp : ""}</p></div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
-        {#if steps[i].use.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}</b></li>{/each}</ul>{/if}{/key}
+        {#if steps[i].use.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}</ul>{/if}{/key}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}
     </section>

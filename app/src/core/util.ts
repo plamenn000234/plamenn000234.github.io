@@ -21,6 +21,25 @@ export function eggPcs(name: string, g: number) {
   if (!per) return "";
   const k = g / per; return k < 0.75 ? "" : ` (≈ ${k < 10 ? Math.round(k * 2) / 2 : Math.round(k)} pcs)`;
 }
+/** Small amounts in spoons for a home kitchen: " (≈ ½ tsp)" beside the grams, when a scale cannot weigh them well.
+ *  Grams per level 5 ml teaspoon. Curing salts, gelling agents and yeast stay in grams: a spoon is not exact enough. */
+const TSP: [RegExp, number][] = [
+  [/nitrite|curing|prague|\bcure\b|agar|xanthan|gellan|alginate|pectin|gelatin|transglut|citric|lecithin|yeast|stabili|colou?r|extract of|truffle|essence/i, 0],
+  [/\b(?:fresh|leaves|sprigs?|bunch|whole|sticks?|pods?|bay|stars?|cloves? garlic|garlic cloves?|capers?|olives|flakes? of|nuts?|seeds? for)\b(?!.*(?:ground|powder))/i, 0],
+  [/(?:flaky|flake|maldon|coarse) (?:sea )?salt|salt flakes/i, 4], [/\bsalt\b(?!ed)/i, 6],
+  [/baking powder|baking soda|bicarbonate/i, 4.6], [/icing sugar|powdered sugar/i, 2.6], [/sugar/i, 4.2], [/honey|treacle|molasses|syrup/i, 7],
+  [/\boil\b/i, 4.5], [/vinegar|soy sauce|tamari|fish sauce|worcester|lemon juice|lime juice|mirin|tabasco|hot sauce|\bwater\b|vanilla extract|sherry|brandy|rum\b/i, 5],
+  [/tomato pur[eé]e|tomato paste|mustard(?! (?:seed|powder))|miso|harissa|paste/i, 5.5], [/cornflour|cornstarch|potato starch|cocoa/i, 2.7], [/\bflour\b/i, 2.6],
+  [/\bdried (?:oregano|thyme|basil|mint|dill|parsley|marjoram|sage|rosemary|tarragon|herbs?|savory)|(?:oregano|thyme|basil|mint|marjoram|savory|herbs?),? dried|herbes de provence/i, 1],
+  [/ground|powder|paprika|cumin|cinnamon|turmeric|pepper(?:corns?)?,? (?:black|white)|(?:black|white|cayenne) pepper|nutmeg|allspice|curry|garam|chilli flakes|coriander seeds?|cardamom|sumac|za.?atar|ras el hanout|five[- ]spice|seasoning|\bspice/i, 2.4],
+];
+export function spoons(name: string, g: number) {
+  const per = TSP.find(([re]) => re.test(name))?.[1]; if (!per || !isFinite(g) || g <= 0) return "";
+  const t = g / per; if (t > 9.2) return ""; // over 3 tablespoons: weigh it
+  if (t < 0.18) return " (a pinch)";
+  const fr = (x: number) => { const q = Math.max(1, Math.round(x * 4)), w = Math.floor(q / 4); return (w || "") + ["", "¼", "½", "¾"][q % 4]; };
+  return t < 2.8 ? ` (≈ ${fr(t)} tsp)` : ` (≈ ${fr(Math.round((t / 3) * 2) / 2)} tbsp)`;
+}
 /** "1 portion", "10 portions". */
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
 /** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */

@@ -74,11 +74,12 @@ export function portions(l: Line) {
   return p * (1 + (Number(ord.v.reserve) || 0) / 100);
 }
 export interface Item { name: string; sec: number; unit: string; note: string; q: number; cost?: number; pk?: number; pz?: number }
-export function compute() {
+export const compute = () => tally(ord.v.lines.map((l) => ({ r: byId.get(l.id)!, p: portions(l) })).filter((x) => x.r));
+/** The shopping list for any dishes and portions: the current order, or My week. */
+export function tally(dishes: { r: Recipe; p: number }[]) {
   const acc = new Map<string, Item>(), algs = new Set<number>();
-  for (const l of ord.v.lines) {
-    const r = byId.get(l.id); if (!r) continue;
-    const p = portions(l); r.algs.forEach((a) => algs.add(a));
+  for (const { r, p } of dishes) {
+    r.algs.forEach((a) => algs.add(a));
     for (const [pi, g] of r.lines) {
       const pr = D.products[pi], k = pr[0] + "|" + pr[2], q = (g * p * pr[3]) / pr[4];
       const e = acc.get(k) || { name: pr[0], sec: pr[1], unit: pr[2], note: pr[5], q: 0 }; e.q += q; acc.set(k, e);
@@ -87,7 +88,7 @@ export function compute() {
   const secs: Item[][] = D.sections.map(() => []);
   for (const e of acc.values()) { const q = roundQty(e.q, e.unit); if (q > 0) secs[e.sec].push({ ...e, q }); }
   secs.forEach((s) => s.sort((a, b) => a.name.localeCompare(b.name)));
-  const miss = ord.v.lines.map((l) => byId.get(l.id)).filter((r) => r && !r.lines.length).map((r) => r!.name);
+  const miss = dishes.filter((x) => !x.r.lines.length).map((x) => x.r.name);
   const cost = { sum: 0, n: 0 };
   const buy = { sum: 0, n: 0 };
   for (const s of secs) for (const it of s) {
