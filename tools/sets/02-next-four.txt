@@ -230,7 +230,7 @@
 + Corn tortillas, avocado, sour cream | Tortillas de maíz, aguacate, nata agria
 ! Check the labels of the stock and the chipotle. Sour cream adds milk. | Revisa las etiquetas del caldo y del chipotle. La nata agria añade leche.
 
-=== ropa | 7594ed8b | meat | Cuban shredded beef | Ropa vieja
+=== ropa | 7594ed8b | marinade | Cuban shredded beef | Ropa vieja
 800 | | 0 | Beef flank or skirt | Falda de ternera | beef flank steak
 600 | 600 ml | 7 | Beef stock | Caldo de carne
 160 | 1 large | 3 | Onion | Cebolla

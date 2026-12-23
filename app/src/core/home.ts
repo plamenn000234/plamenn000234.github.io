@@ -70,6 +70,9 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
     e.g += g * f; e.q = e.u === u && e.q ? e.q + q * f : 0;
     if (!fl.includes("p")) e.fl = e.fl.replace("p", "");
   }
+  // nobody buys two hard cheeses for one week: with Parmesan on the list, the vegetarian one joins it
+  const pa = acc.get("parmesan");
+  if (pa) for (const [k, e] of acc) if (e !== pa && k.includes("hard cheese")) { pa.g += e.g; pa.q = 0; acc.delete(k); }
   const secs: ShopLine[][] = Array.from({ length: 8 }, () => []), home: ShopLine[] = [];
   for (const e of acc.values()) (e.fl.includes("p") ? home : secs[e.sec]).push(e);
   const by = (a: ShopLine, b: ShopLine) => a.en.localeCompare(b.en);

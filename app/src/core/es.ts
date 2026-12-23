@@ -2102,7 +2102,7 @@ export const ES: Record<string, string> = {
 "The method uses": "El método usa",
 "Times come from the storage note on each card, with a home limit: cooked dishes 3 days, fish 2 days, dishes with rice 1 day. Keep the fridge at 5 °C or colder. If food looks or smells wrong, throw it away.": "Los tiempos salen de la nota de conservación de cada ficha, con un límite para casa: platos cocinados 3 días, pescado 2 días, platos con arroz 1 día. Mantén la nevera a 5 °C o menos. Si algo tiene mal aspecto u olor, tíralo.",
 "cook": "cocinar",
-"dinners and dishes": "cenas y platos",
+"meals": "comidas",
 "finish and serve": "terminar y servir",
 "freezes": "se congela",
 "from the freezer": "del congelador",

@@ -212,7 +212,7 @@
 
 %% italian | Italian Sunday | Domingo italiano | Meatballs, hunter's chicken and a white bean soup | Albóndigas, pollo a la cazadora y sopa de alubias
 
-=== meatballs | c96652f4 | meat | Meatballs in tomato sauce | Albóndigas en salsa de tomate
+=== meatballs | c96652f4 | marinade | Meatballs in tomato sauce | Albóndigas en salsa de tomate
 400 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
 100 | 2 | 2 | Eggs | Huevos
 60 | | 5 | Breadcrumbs | Pan rallado

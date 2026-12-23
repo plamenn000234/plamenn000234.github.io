@@ -139,7 +139,7 @@
     <p class="note">{tx("Times come from the storage note on each card, with a home limit: cooked dishes 3 days, fish 2 days, dishes with rice 1 day. Keep the fridge at 5 °C or colder. If food looks or smells wrong, throw it away.")}</p>
     {#each list as { r } (r.id)}{@const d = L?.find((x) => x.r === r)?.d}{#if d?.st}<p class="note sto"><b>{plainName(r)[0]}:</b> {withF(d.st)}</p>{/if}{/each}
   {:else}
-    <section class="ticket paper shop"><div class="th"><div><p class="eyebrow">{tx("Shopping list")}</p><h2>{tx("My week")}</h2><p class="note">{w.people} {tx(w.people === 1 ? "person" : "people")} · {list.reduce((a, x) => a + x.days.length, 0)} {tx("dinners and dishes")} · {nBuy} {tx(nBuy === 1 ? "product" : "products")}</p></div>
+    <section class="ticket paper shop"><div class="th"><div><p class="eyebrow">{tx("Shopping list")}</p><h2>{tx("My week")}</h2><p class="note">{w.people} {tx(w.people === 1 ? "person" : "people")} · {list.reduce((a, x) => a + x.days.length, 0)} {tx("meals")} · {nBuy} {tx(nBuy === 1 ? "product" : "products")}</p></div>
       <div class="ta"><Button small icon="copy" onclick={() => copyText(shopText(), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Shopping list"), shopText())}>{tx("Share")}</Button></div></div>
       {#each secs as x, i (i)}{#if x.length}<h3>{tx(D.sections[i])}</h3><ul>{#each x as it (it.k)}<li class:got={got.has(it.k)}><button aria-pressed={got.has(it.k)} onclick={() => tick(it.k)}><i class="tk" aria-hidden="true"></i><span>{it.n}</span><b class="num">{it.a}</b></button></li>{/each}</ul>{/if}{/each}
       {#if hs.home.length}<h3>{tx("Check at home")}</h3><p class="hm">{hs.home.map((e) => (lang.v === "es" ? e.es : e.en)).join(", ")}</p>{/if}

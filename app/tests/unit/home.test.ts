@@ -5,6 +5,14 @@ import { BASE, SET_DAYS, amount, buyText, clock, fill, frac, session, shopping, 
 const D = data as unknown as HomeData;
 const dishes = (id: string) => D.sets.find((s) => s.id === id)!.r.map((r) => D.r[r]);
 
+describe("hard cheese", () => {
+  it("is one line when Parmesan is on the list, and stays vegetarian when it is not", () => {
+    const list = (id: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).secs.flat().filter((e) => /parmesan|hard cheese/i.test(e.en));
+    expect(list("italian").map((e) => e.en)).toEqual(["Parmesan, grated"]);
+    expect(list("meatfree").map((e) => e.en)).toEqual(["Vegetarian hard cheese, grated"]);
+  });
+});
+
 describe("sets.json", () => {
   it("has 8 sets of 3 dishes, all in both languages", () => {
     expect(D.sets).toHaveLength(8); expect(Object.keys(D.r)).toHaveLength(24);
