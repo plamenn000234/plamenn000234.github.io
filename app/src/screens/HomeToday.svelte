@@ -30,7 +30,7 @@
   let L = $state.raw<WeekDish[]>([]);
   $effect(() => { void JSON.stringify(wk.v.items); void lang.v; let on = true; loadWeek().then((x) => { if (on) L = x; }).catch(() => {}); return () => { on = false; }; });
   const tasks = $derived(live ? weekTasks(L, w.people).filter((t) => t.day === off) : []);
-  const next = $derived.by(() => { void home.d; return live ? weekDishes().flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.day > off).map((m) => ({ r, day: m.day }))).sort((a, b) => a.day - b.day).slice(0, 5) : []; });
+  const next = $derived.by(() => { void home.d; return live ? weekDishes().flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.day > off).map((m) => ({ r, day: m.day }))).sort((a, b) => a.day - b.day).slice(0, 7) : []; });
   const sessionN = $derived(tasks.filter((t) => t.kind === "cook" && t.r.home).length);
   function what(t: WeekTask) {
     if (t.kind === "warm") return t.r.home ? withF(fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v)) : withF(tx("Ready. If you serve it hot, reheat to 75 °C all through"));
