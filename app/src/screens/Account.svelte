@@ -31,7 +31,7 @@
       toast.show(n + " parts restored. Reloading…"); setTimeout(() => location.reload(), 900);
     });
   }
-  const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Cook" };
+  const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Line cook" };
 </script>
 <div class="page">
   <a class="back" href="#settings"><Icon name="back" size={16} />{tx("Settings")}</a>
@@ -78,12 +78,11 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
   .st { display: grid; gap: 14px; margin-top: 14px; max-width: 760px; } .st h2 { font-size: 19px; }
   .ben { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
   .ben li { display: flex; gap: 10px; align-items: flex-start; } .ben :global(svg) { color: var(--accent); flex: none; margin-top: 3px; } .ben b { color: var(--ink); }
-  .g { min-height: 44px; } .g :global(.gbtn) { height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; }
+  .g { min-height: 44px; } .g :global(.gbtn) { height: 44px; padding: 0 20px; border-radius: var(--r-c); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; }
   .who { display: flex; align-items: center; gap: 14px; } .who span:last-child { display: grid; } .who b { font: 600 17px var(--f-display); } .who small { color: var(--muted); font-size: 13px; }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font: 700 20px var(--f-display); flex: none; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -38,7 +38,7 @@
     {#if onhide}<button class="hide" onclick={onhide}>{tx("Hide")}</button>{/if}</div>{/if}
 </section>
 <style>
-  .sea { position: relative; overflow: hidden; display: grid; gap: 16px; padding: 22px; border-radius: 24px; color: #F4F5F7; box-shadow: var(--sh-3); isolation: isolate;
+  .sea { position: relative; overflow: hidden; display: grid; gap: 16px; padding: 22px; border-radius: var(--r); color: #F4F5F7; box-shadow: var(--sh-3); isolation: isolate;
     background: radial-gradient(120% 90% at 88% 0%, #5A2A12 0%, #1B1512 46%, #121315 100%); }
   .sea.newyear { background: radial-gradient(120% 90% at 88% 0%, #3A3222 0%, #17171A 46%, #0F1013 100%); }
   .sea.lunar { background: radial-gradient(120% 90% at 88% 0%, #7A1712 0%, #2A1210 48%, #141213 100%); }
@@ -60,11 +60,11 @@
   .tx, .cnt, .acts { position: relative; z-index: 1; }
   .cnt { display: grid; gap: 12px; max-width: 400px; }
   .brd { display: grid; gap: 2px; }
-  .cap { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #AEB5BE; }
+  .cap { font-size: 12px; font-weight: 600; color: #AEB5BE; }
   /* the board's own air at the sides, so the first and last flap sit on the text edges */
   .brd :global(.rv) { margin-inline: calc(var(--bw) * -0.026); justify-self: start; }
   .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .stat { display: grid; align-content: start; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); min-width: 0; }
+  .stat { display: grid; align-content: start; padding: 8px 12px; border-radius: var(--r); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); min-width: 0; }
   .stat b { font: 700 22px/1.1 var(--f-num); color: #FFC58F; letter-spacing: -.02em; }
   .stat small { font-size: 12px; color: #AEB5BE; }
   /* a wide card (tablet, desktop): the chips stand in a column beside the board */
@@ -74,8 +74,8 @@
     .brd ~ .chips { grid-template-columns: 1fr; }
   }
   .acts { display: flex; gap: 8px; align-items: center; }
-  .go { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #fff; color: #14171B; font-size: 14px; font-weight: 600; }
-  .hide { border: 1px solid rgba(255, 255, 255, .25); background: none; color: #DADFE4; border-radius: 999px; padding: 9px 14px; font-size: 13.5px; }
+  .go { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: var(--r-c); background: #fff; color: #14171B; font-size: 14px; font-weight: 600; }
+  .hide { border: 1px solid rgba(255, 255, 255, .25); background: none; color: #DADFE4; border-radius: var(--r-c); padding: 9px 14px; font-size: 13.5px; }
   .sp { position: absolute; border-radius: 50%; background: #FFB36B; box-shadow: 0 0 12px 3px rgba(255, 150, 70, .55); z-index: 0; animation: tw 4s ease-in-out infinite; }
   .newyear .sp { background: #F2D58A; box-shadow: 0 0 12px 3px rgba(240, 200, 110, .5); }
   .lunar .sp { background: #F5C45E; box-shadow: 0 0 12px 3px rgba(245, 180, 70, .55); }

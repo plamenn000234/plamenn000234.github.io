@@ -31,7 +31,7 @@
   .ok { color: var(--ok); font-weight: 600; }
   .rfx { display: grid; gap: 10px; padding: 14px; margin-top: 10px; color: var(--ink); font-size: 14px; max-width: 560px; }
   .ch { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ch button { border: 0; padding: 7px 12px; border-radius: 999px; background: var(--sunk); color: var(--ink-2); font-size: 13px; font-weight: 600; }
+  .ch button { border: 0; padding: 7px 12px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink-2); font-size: 13px; font-weight: 600; }
   .ch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   textarea { width: 100%; padding: 10px 12px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); font: inherit; font-size: 15px; resize: vertical; box-sizing: border-box; }
   .ac { display: flex; gap: 8px; }

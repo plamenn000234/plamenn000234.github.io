@@ -61,7 +61,7 @@
   .head { margin: 14px 0 10px; display: grid; gap: 6px; }
   .lead { max-width: 640px; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-  .btnf { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-weight: 600; font-size: 14.5px; cursor: pointer; }
+  .btnf { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-weight: 600; font-size: 14.5px; cursor: pointer; }
   .btnf.pri { background: var(--ink); color: var(--bg, #fff); }
   .ps { display: grid; gap: 10px; max-width: 760px; }
   .tf { display: grid; gap: 6px; } .tf span { font-size: 12.5px; color: var(--muted); }

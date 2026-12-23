@@ -1,0 +1,22 @@
+<script lang="ts">
+  import { t as tx, lang } from "../core/i18n.svelte";
+  // One ready set: its three dishes drawn large, what they are, how long the cooking takes.
+  import { ROOT } from "../core/catalog";
+  import { minText } from "../core/cardinfo";
+  import { loc, session, type HomeData, type HomeSet } from "../core/home";
+  let { s, d }: { s: HomeSet; d: HomeData } = $props();
+  const dishes = $derived(s.r.map((id) => d.r[id]));
+  const S = $derived(session(dishes));
+</script>
+<a class="sc" href="#set-{s.id}">
+  <span class="im" aria-hidden="true">{#each dishes as x (x.k)}<img src="{ROOT}img/dish/{x.art}.webp" alt="" width="112" height="112" loading="lazy" decoding="async" />{/each}</span>
+  <b>{loc(s.n, lang.v)}</b>
+  <span class="ds">{dishes.map((x) => loc(x.n, lang.v)).join(", ")}</span>
+  <small>{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}</small>
+</a>
+<style>
+  .sc { display: grid; gap: 4px; align-content: start; padding: 14px 16px 16px; border-radius: var(--r); background: var(--raised); box-shadow: var(--sh-1); color: var(--ink); }
+  .im { display: flex; justify-content: space-between; max-width: 340px; margin: 0 -4px 8px; } .im img { width: 33%; max-width: 112px; height: auto; aspect-ratio: 1; object-fit: contain; filter: var(--dish-f); }
+  b { font: 800 27px/1 var(--f-mark); letter-spacing: -.01em; } .ds { font-size: 14.5px; line-height: 1.4; color: var(--ink-2); } small { margin-top: 4px; font-size: 13px; color: var(--muted); }
+  @media (hover: hover) { .sc:hover { box-shadow: var(--sh-2); } } .sc:active { transform: scale(.985); }
+</style>

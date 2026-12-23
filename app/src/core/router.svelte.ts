@@ -16,6 +16,12 @@ export function parse(h: string): Route {
   if (h === "#kitchen") return { tab: "kitchen", view: "kitchen", arg: "", q };
   if ((a = m("#kitchen-")) != null) return { tab: "kitchen", view: "kitchen", arg: a, q };
   if (h === "#prep") return { tab: "kitchen", view: "prep", arg: "", q };
+  // cooking at home: ready sets, a set, a home recipe, cooking several dishes by the minute
+  if (h === "#sets") return { tab: "kitchen", view: "sets", arg: "", q };
+  if ((a = m("#set-")) != null) return { tab: "kitchen", view: "set", arg: a, q };
+  if ((a = m("#h-")) != null) return { tab: "kitchen", view: "homedish", arg: a, q };
+  if (h === "#session") return { tab: "kitchen", view: "session", arg: "", q };
+  if ((a = m("#session-")) != null) return { tab: "kitchen", view: "session", arg: a, q };
   if (h === "#week") return { tab: "kitchen", view: "week", arg: "", q };
   if (h === "#menu-idea") return { tab: "kitchen", view: "menuidea", arg: "", q };
   if (h === "#stock") return { tab: "kitchen", view: "stock", arg: "", q };
@@ -68,8 +74,8 @@ import { flushSync } from "svelte";
 // How deep a screen sits: a tab (0), a page inside it (1), a lesson, test or cook mode (2).
 // Going deeper slides the new screen in from the right, going back from the left, like a native app (deep analysis 10.12 item 21).
 export function depth(r: Route): number {
-  if (["lesson", "quiz", "cook"].includes(r.view)) return 2;
-  if (["today", "tools", "kitchen", "recipes", "learn"].includes(r.view) && !r.arg) return 0;
+  if (["lesson", "quiz", "cook", "session", "homedish"].includes(r.view)) return 2;
+  if (["today", "tools", "kitchen", "recipes", "learn", "week"].includes(r.view) && !r.arg) return 0;
   if (r.view === "settings" && !r.arg) return 0;
   return 1;
 }

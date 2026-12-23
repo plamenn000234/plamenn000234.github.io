@@ -1,0 +1,93 @@
+<script lang="ts">
+  import { t as tx, lang, dloc } from "../core/i18n.svelte";
+  // Several dishes cooked in one go: one step at a time in the order that fills the waiting, with the minutes and the timers.
+  import Icon from "../ui/Icon.svelte";
+  import Button from "../ui/Button.svelte";
+  import Timed from "../ui/Timed.svelte";
+  import Empty from "../ui/Empty.svelte";
+  import { ROOT } from "../core/catalog";
+  import { fmtG } from "../core/util";
+  import { minText } from "../core/cardinfo";
+  import { withF } from "../core/region";
+  import { keepAwake } from "../core/awake";
+  import { haptic, timers } from "../core/ui.svelte";
+  import { Persisted, KEYS } from "../core/store.svelte";
+  import { home, weekDishes, wk } from "../core/weekState.svelte";
+  import { mealsOf } from "../core/week";
+  import { BASE, SET_DAYS, clock, fill, ingAmount, loc, session, type HomeDish } from "../core/home";
+  let { id = "" }: { id?: string } = $props();
+  home.load().catch(() => {});
+  /** Dishes and portions: a ready set for the people of the week, or everything of my week cooked on the cooking day. */
+  const list = $derived.by<{ id: string; h: HomeDish; p: number }[]>(() => {
+    const d = home.d; if (!d) return [];
+    if (id) { const s = d.sets.find((x) => x.id === id); return s ? s.r.map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
+    return weekDishes().filter((x) => x.r.home).map(({ r, days }) => ({ id: r.id, h: r.home!, p: mealsOf(r, days).filter((m) => m.made === 0).length * wk.v.people })).filter((x) => x.p > 0);
+  });
+  const S = $derived(session(list.map((x) => x.h)));
+  const key = $derived(list.map((x) => x.id).join("+"));
+  const st = new Persisted<{ k: string; i: number; t: number }>(KEYS.cooking, { k: "", i: 0, t: 0 });
+  // half a day later it is another cooking session
+  const i = $derived(st.v.k === key && Date.now() - st.v.t < 432e5 ? Math.min(st.v.i, S.jobs.length) : -1);
+  const set = (n: number) => { st.set({ k: key, i: n, t: Date.now() }); scrollTo({ top: 0 }); };
+  const cur = $derived(i >= 0 && i < S.jobs.length ? S.jobs[i] : null);
+  const step = (j: { dish: number; step: number }) => list[j.dish].h.s[j.step];
+  const txt = (j: { dish: number; step: number }) => { const s = step(j); return fill(lang.v === "es" ? s[6] : s[5], list[j.dish].p / BASE, lang.v); };
+  const name = (j: { dish: number }) => loc(list[j.dish].h.n, lang.v);
+  const heat = (n: number) => S.ovens.find((o) => S.jobs[n].at <= o.at && (n + 1 >= S.jobs.length || S.jobs[n + 1].at > o.at))?.t;
+  const free = $derived(cur && i > 0 ? cur.at - (S.jobs[i - 1].at + S.jobs[i - 1].act) : 0);
+  let now = $state(Date.now());
+  $effect(() => { const t = setInterval(() => (now = Date.now()), 30000); return () => clearInterval(t); });
+  const ready = $derived(new Date(now + (S.total - (cur?.at ?? 0)) * 6e4).toLocaleTimeString(dloc(), { hour: "2-digit", minute: "2-digit" }));
+  $effect(() => { if (i >= 0 && i < S.jobs.length) return keepAwake(); });
+  function done(timer: boolean) {
+    if (!cur) return; haptic(12);
+    if (timer) timers.add(cur.wait * 60, name(cur) + " · " + cur.wait + " min", name(cur));
+    // the last step ticks the cooking off in my week
+    if (i + 1 >= S.jobs.length && !id) { wk.v.done = [...new Set([...wk.v.done, ...list.map((x) => x.id + ".0.c")])]; wk.save(); }
+    set(i + 1);
+  }
+</script>
+<div class="page">
+  {#if home.d && !list.length}<Empty title={tx("Nothing to cook together")}><a href="#sets">{tx("Ready sets")}</a></Empty>
+  {:else if list.length}
+  <div class="mast"><a class="bk" href={id ? "#set-" + id : "#week"}><Icon name="back" size={16} />{tx(id ? "The set" : "My week")}</a>
+    {#if i < 0}<h1>{tx("Cooking plan")}</h1><p class="note">{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}. {tx("One cook, one oven, up to four pots.")}</p>
+    {:else if cur}<h1>{tx("Step")} {i + 1} <i>/ {S.jobs.length}</i></h1><p class="note">{tx("Ready around")} {ready}</p>
+    {:else}<h1>{tx("All cooked")}</h1>{/if}</div>
+
+  {#if i < 0}
+    <section class="ticket hang st0"><ul>{#each list as x (x.id)}<li><img src="{ROOT}img/dish/{x.h.art}.webp" alt="" width="64" height="64" /><span><b>{loc(x.h.n, lang.v)}</b><small>{x.p} {tx(x.p === 1 ? "portion" : "portions")}</small></span></li>{/each}</ul>
+      <Button kind="pri" icon="flame" onclick={() => set(0)}>{tx("Start cooking")}</Button></section>
+  {:else if cur}{@const s = step(cur)}
+    {#key i}<section class="ticket hang nowt">
+      {#if free > 4}<p class="free"><Icon name="timer" size={18} />{tx("Free for about")} {minText(free)}. {tx("Then:")}</p>{/if}
+      <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b></div>
+      <p class="big"><Timed text={txt(cur)} ctx={name(cur)} /></p>
+      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingAmount(x, list[cur.dish].p / BASE, lang.v)}<li><span>{lang.v === "es" ? x[6] : x[5]}</span><b>{a || fmtG(g)}{#if a && g}<small>{" "}{fmtG(g)}</small>{/if}</b></li>{/each}</ul>{/if}
+      {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withF(heat(i) + " °C")}</p>{/if}
+      <div class="ab">{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {minText(cur.wait)}</Button><Button onclick={() => done(false)}>{tx("Done, no timer")}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}
+        {#if i > 0}<button class="un" onclick={() => set(i - 1)}>{tx("Step back")}</button>{/if}</div>
+    </section>{/key}
+  {:else}
+    <section class="ticket hang st0"><p>{tx("Cool the pots within 2 hours: spread the food in shallow boxes, lids off until it stops steaming.")}</p><p>{tx("Two days go in the fridge, later evenings in the freezer. Write the day on every box.")}</p>
+      <Button kind="pri" href="#week">{tx("Boxes and labels")}</Button><button class="un" onclick={() => st.set({ k: "", i: 0, t: 0 })}>{tx("Cook it again")}</button></section>
+  {/if}
+
+  <section class="sec"><div class="sec-h"><h2>{tx(cur ? "Coming up" : "Minute by minute")}</h2></div>
+    <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div><b>{name(j)}</b><p>{withF(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {minText(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withF(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
+  </section>
+  {/if}
+</div>
+<style>
+  h1 i { font-style: normal; color: var(--fr-mute); font-size: .6em; }
+  .st0, .nowt { padding: 38px 20px 22px; display: grid; gap: 16px; max-width: 720px; } .nowt { animation: hang .28s var(--ease-out); }
+  @keyframes hang { from { transform: translateY(-26px); } }
+  ul, ol { list-style: none; margin: 0; padding: 0; } img { object-fit: contain; }
+  .st0 li { display: flex; align-items: center; gap: 12px; padding: 4px 0; box-shadow: inset 0 -1px 0 var(--line); } .st0 li span { display: grid; } .st0 li b { font: 600 17px/1.25 var(--f-display); } small { color: var(--muted); font-size: 13.5px; } .st0 :global(.btn), .ab :global(.btn) { min-height: 54px; font-size: 16.5px; }
+  .free { display: flex; align-items: center; gap: 8px; color: var(--ok); font-weight: 600; } .who { display: flex; align-items: center; gap: 10px; margin: -6px 0 -8px; } .who b { font: 800 25px/1 var(--f-mark); }
+  .big { font-size: 21px; line-height: 1.42; } .use { box-shadow: inset 0 1px 0 var(--line); } .use li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); font-size: 16px; } .use b { white-space: nowrap; } .use small { font-weight: 500; }
+  .heat { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
+  .ab { display: flex; flex-wrap: wrap; gap: 10px; } .ab :global(.btn.pri) { flex: 1 1 200px; } .un { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+  ol { max-width: 760px; } ol li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); } .t { font: 700 15px/1.5 var(--f-num); color: var(--muted); } ol b { font: 600 15.5px var(--f-display); } ol p { font-size: 15px; color: var(--ink-2); } ol small { display: block; margin-top: 2px; } .hh { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .nowt { animation: none; } }
+</style>

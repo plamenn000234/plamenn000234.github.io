@@ -100,7 +100,7 @@
   .tl button, .tl a { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 0; border: 0; background: transparent; text-align: left; color: var(--ink); min-height: 64px; }
   .tl span { flex: 1; display: grid; min-width: 0; } .tl b { font-size: 20px; font-weight: 600; } .tl small { font-size: 15px; color: var(--muted); }
   .tl em { font: 700 20px var(--f-num); font-style: normal; white-space: nowrap; }
-  .ck { width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--line); display: grid; place-items: center; color: #fff; flex: none; }
+  .ck { width: 34px; height: 34px; border-radius: var(--r-c); border: 2px solid var(--line); display: grid; place-items: center; color: #fff; flex: none; }
   .done .ck { background: var(--accent); border-color: var(--accent); } .done b { text-decoration: line-through; color: var(--muted); }
   .late em { color: var(--warn); }
   .tms { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -109,7 +109,7 @@
   @keyframes pulse { to { filter: brightness(1.15); } }
   .tt { flex: 1; display: grid; text-align: left; border: 0; background: transparent; color: inherit; padding: 0; }
   .tt b { font: 700 clamp(40px, 6vw, 60px) var(--f-num); line-height: 1.1; } .tt small { font-size: 15px; opacity: .8; }
-  .x { width: 48px; height: 48px; border: 0; border-radius: 999px; background: transparent; color: inherit; display: grid; place-items: center; }
+  .x { width: 48px; height: 48px; border: 0; border-radius: var(--r-c); background: transparent; color: inherit; display: grid; place-items: center; }
   .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .quick button { min-height: 64px; border: 0; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); font: 700 24px var(--f-num); color: var(--ink); display: grid; place-items: center; gap: 0; }
   .quick small { font: 500 12px var(--f-body, inherit); color: var(--muted); }

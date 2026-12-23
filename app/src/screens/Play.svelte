@@ -154,7 +154,7 @@
   .bz { display: grid; gap: 12px; }
   .bh { display: flex; justify-content: space-between; align-items: baseline; }
   .bh .t { font: 800 48px/1 var(--f-display); letter-spacing: -.04em; } .bh .t.low { color: var(--warn); } .bh .sc { font: 700 18px var(--f-display); color: var(--accent); }
-  .bar { height: 6px; border-radius: 6px; background: var(--sunk); overflow: hidden; margin: 10px 0 14px; } .bar i { display: block; height: 100%; background: var(--accent); transition: width .2s linear; }
+  .bar { height: 6px; border-radius: var(--r-c); background: var(--sunk); overflow: hidden; margin: 10px 0 14px; } .bar i { display: block; height: 100%; background: var(--accent); transition: width .2s linear; }
   .bq { transition: box-shadow .15s; } .bq.ok { box-shadow: inset 0 0 0 3px var(--ok); } .bq.bad { box-shadow: inset 0 0 0 3px var(--warn); }
   .bq .q { font: 600 17px/1.35 var(--f-display); }
   .bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }

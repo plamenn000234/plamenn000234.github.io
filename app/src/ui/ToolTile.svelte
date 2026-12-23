@@ -17,7 +17,7 @@
     transition: transform .2s var(--ease), box-shadow .25s var(--ease); }
   @media (hover: hover) { .tile:hover { box-shadow: var(--sh-2); transform: translateY(-2px); } }
   .tile:active { transform: scale(.97); }
-  .ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--ill-bg); color: var(--ink); overflow: hidden; }
+  .ic { width: 52px; height: 52px; display: grid; place-items: center; color: var(--ink); }
   .ic :global(img) { filter: var(--dish-f); }
   b { font: 600 16px/1.25 var(--f-display); letter-spacing: -.005em; display: block; }
   small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }

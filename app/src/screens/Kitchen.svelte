@@ -55,11 +55,11 @@
   function newOrder() { ord.set(blankOrder()); ticked = new Set(); toast.show(tx("New order")); }
 </script>
 <div class="page">
-  <div class="head"><h1>{tx("Kitchen")}</h1></div>
+  <div class="mast"><h1>{tx("Kitchen")}</h1></div>
   {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? nDue + " unit" + (nDue > 1 ? "s" : "") + " not checked today" : "Temperatures checked today"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? nLow + " product" + (nLow > 1 ? "s" : "") + " running low" : Object.keys(S.v.have).length + " products on hand"}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#team-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Kitchen mode ·")} {kk.name}</b><small>{tx("Prep board, house cards and team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
-  <a class="card hz press wkc" href="#week"><Icon name="tool-prep" size={22} /><span><b>{tx("My week")}</b><small>{tx("At home: cook once, eat for days. Any recipe fits.")}</small></span><Icon name="fwd" size={16} /></a>
+  <a class="card hz press wkc" href="#week"><Icon name="week" size={22} /><span><b>{tx("My week")}</b><small>{tx("At home: cook once, eat for days. Any recipe fits.")}</small></span><Icon name="fwd" size={16} /></a>
   <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
   <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>{tx("Current order")}</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>{tx("Saved orders and menus")}</a></div>
 
@@ -100,7 +100,7 @@
         {#if c.count}<div class="segw"><Seg options={["By section", "By supplier"]} value={by} onchange={(i) => (by = i)} /></div>{/if}
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
-            <h3>{D.sections[i]}</h3>
+            <h3>{tx(D.sections[i])}</h3>
             <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {it.unit} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
@@ -159,21 +159,20 @@
   /* the wall-tablet screen: on tablets, or on a phone when the team or the food safety logs are on */
   @media (max-width: 759px) { .stl:not(.keep) { display: none; } }
   @media (min-width: 980px) { .kcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; } .kcols > .ticket { margin-top: 0; } }
-  .head { margin: 22px 0 16px; display: grid; gap: 6px; }
-  .hz { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; color: var(--ink); max-width: 760px; }
+    .hz { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; color: var(--ink); max-width: 760px; }
   .hz span { flex: 1; display: grid; } .hz b { font: 600 15.5px var(--f-display); } .hz small { font-size: 12.5px; color: var(--muted); }
-  .tabs2 { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); margin-bottom: 18px; width: max-content; max-width: 100%; }
-  .tabs2 a { padding: 8px 14px; border-radius: 9px; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .tabs2 { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); margin-bottom: 18px; width: max-content; max-width: 100%; }
+  .tabs2 a { padding: 8px 14px; border-radius: var(--r-c); color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .tabs2 a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06); }
   .bal { margin-top: 12px; }
-  .sug { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 13px; font-weight: 500; }
+  .sug { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 13px; font-weight: 500; }
   .bal ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
   .bal li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: var(--muted); }
   .bal li.warn { color: var(--ink); }
   .bal li :global(svg) { flex: none; margin-top: 2px; color: var(--ok, #2e7d4f); }
   .bal li.warn :global(svg) { color: var(--accent); }
   .steps { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 16px; padding-bottom: 2px; scrollbar-width: none; }
-  .steps button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 6px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 13.5px; font-weight: 500; }
+  .steps button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 6px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 13.5px; font-weight: 500; }
   .steps i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); color: var(--accent); font: 600 12px var(--f-display); }
   [id^="k-"] { scroll-margin-top: 70px; }
   .plan { margin: 16px 0 0; }
@@ -189,11 +188,11 @@
   .lt { display: flex; align-items: center; gap: 10px; }
   .lt a { flex: 1; min-width: 0; display: grid; color: var(--ink); }
   .lt b { font: 600 15px var(--f-display); } .lt small { font-size: 12.5px; color: var(--muted); }
-  .x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--sunk); display: grid; place-items: center; color: var(--muted); }
+  .x { width: 34px; height: 34px; border: 0; border-radius: var(--r-c); background: var(--sunk); display: grid; place-items: center; color: var(--muted); }
   .ticket { padding: 22px 20px 18px; position: relative; }
   .th { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
   .ta { display: flex; gap: 6px; }
-  .ticket h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 16px 0 4px; font-family: var(--f-body); }
+  .ticket h3 { font-size: 13px; color: var(--accent); margin: 16px 0 4px; font-family: var(--f-body); }
   .ticket ul { list-style: none; margin: 0; padding: 0; }
   .ticket li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; box-shadow: inset 0 -1px 0 var(--hair); background: transparent; text-align: left; font-size: 15px; }
   .ticket li span { display: grid; } .ticket li small { font-size: 12px; color: var(--muted); }
@@ -205,20 +204,20 @@
   .sl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
   .sv { display: flex; align-items: center; }
   .sv .op { flex: 1; min-width: 0; display: grid; gap: 4px; text-align: left; padding: 16px 18px; border: 0; background: transparent; color: var(--ink); }
-  .dl { flex: none; margin-right: 10px; min-width: 40px; height: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .dl { flex: none; margin-right: 10px; min-width: 40px; height: 40px; padding: 0 10px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
   .dl.arm { background: var(--warn); color: #fff; }
   .segw { margin: 12px 0 4px; }
   .sg { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; } .sg h3 { margin: 0; }
   .sga { display: flex; gap: 6px; }
-  .mini { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 13px; font-weight: 500; }
+  .mini { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 13px; font-weight: 500; }
   .si { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; box-shadow: inset 0 -1px 0 var(--hair); font-size: 15px; }
-  .si span { display: grid; gap: 4px; min-width: 0; } .si select { max-width: 200px; border: 0; border-radius: 8px; background: var(--sunk); padding: 5px 8px; font-size: 13px; color: var(--ink-2); }
+  .si span { display: grid; gap: 4px; min-width: 0; } .si select { max-width: 200px; border: 0; border-radius: var(--r-c); background: var(--sunk); padding: 5px 8px; font-size: 13px; color: var(--ink-2); }
   .si b { font: 600 15.5px var(--f-display); white-space: nowrap; } .si i { font-style: normal; font-size: 12px; color: var(--muted); }
   .nosup { display: grid; gap: 6px; justify-items: start; margin-top: 12px; padding: 14px 16px; border-radius: var(--r-m); background: var(--sunk); }
   .mx { margin-top: 12px; }
   .qa { margin-top: 12px; }
   .qr { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 12px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--hair); }
-  .qimg { background: #fff; padding: 6px; border-radius: 12px; line-height: 0; } .qt { flex: 1 1 220px; display: grid; gap: 8px; } .qt b { font: 600 15.5px var(--f-display); }
+  .qimg { background: #fff; padding: 6px; border-radius: var(--r); line-height: 0; } .qt { flex: 1 1 220px; display: grid; gap: 8px; } .qt b { font: 600 15.5px var(--f-display); }
   .mxw { overflow-x: auto; margin: 10px 0; }
   .mx table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
   .mx th, .mx td { padding: 7px 6px; text-align: center; box-shadow: inset 0 -1px 0 var(--hair); }

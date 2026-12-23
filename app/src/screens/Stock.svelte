@@ -127,7 +127,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -139,7 +138,7 @@
   .un { display: grid; gap: 2px; } .un b { font: 600 16px var(--f-display); } .un small { font-size: 12.5px; color: var(--muted); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 18px 0 10px; max-width: 760px; }
-  .srch { flex: 1 1 200px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--muted); }
+  .srch { flex: 1 1 200px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: var(--r-c); background: var(--sunk); color: var(--muted); }
   .srch:focus-within { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
   .srch input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 0; font-size: 15px; outline: none; color: var(--ink); }
   .bad { color: var(--warn); }
@@ -157,7 +156,7 @@
   .in { display: flex; gap: 8px; align-items: center; }
   .in input { width: 86px; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 8px 10px; font: 600 16px var(--f-display); text-align: right; outline: none; }
   .in input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
-  .x { width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
+  .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .h2 { font-size: 17px; margin: 20px 0 8px; }
   .sum { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-width: 760px; margin-bottom: 8px; }

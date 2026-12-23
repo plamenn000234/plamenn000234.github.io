@@ -63,24 +63,24 @@
   const groups = GROUPS.filter(([g]) => g !== "Courses").map(([g, names]) => [g, names.map((n) => D.folders.findIndex((f) => f[0] === n)).filter((i) => i >= 0)] as [string, number[]]);
 </script>
 <div class="page">
-  <div class="head">
-    {#if coll >= 0}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(D.folders[coll][0])}</h1>
-    {:else if course >= 0}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(COURSES[course][0])}</h1>
-    {:else if onlyFav}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("Favourites")}</h1>
-    {:else if haveMode}<a class="back" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("What can I cook?")}</h1>
+  <div class="mast">
+    {#if coll >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(D.folders[coll][0])}</h1>
+    {:else if course >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(COURSES[course][0])}</h1>
+    {:else if onlyFav}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("Favourites")}</h1>
+    {:else if haveMode}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("What can I cook?")}</h1>
     {:else}<h1>{tx("Recipes")}</h1>{/if}
+    {#if !haveMode}<div class="sbar">
+    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish or product")} autocomplete="off" aria-label={tx("Search recipes")} />{#if q}<button class="qx" aria-label={tx("Clear")} onclick={() => (q = "")}><Icon name="close" size={16} /></button>{/if}</label>
+    <Button small icon="filter" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button>
+  </div>{/if}
   </div>
   {#if haveMode}
     <p class="note">{tx("Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.")}</p>
     <div class="sbar"><div class="pk"><label class="sq"><Icon name="plus" size={18} /><input id="pq" type="search" bind:value={pq} placeholder={tx("Add a product")} autocomplete="off" aria-label={tx("Add a product you have")} onkeydown={(e) => { if (e.key === "Enter") { if (wordN > 1) pick(word); else if (sugg.length) pick(sugg[0]); } }} /></label>
       {#if wordN > 1 || sugg.length}<ul class="sg" role="listbox">{#if wordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => pick(word)}>{tx("Any")} {word}<small>{wordN} {tx("products")}</small></button></li>{/if}{#each sugg as i}<li><button role="option" aria-selected="false" onclick={() => pick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div>
-      <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button></div>
+      <Button small icon="filter" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button></div>
     {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="Remove {pickName(i)}">{pickName(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
   {:else}
-  <div class="sbar">
-    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish or product")} autocomplete="off" aria-label={tx("Search recipes")} />{#if q}<button class="qx" aria-label={tx("Clear")} onclick={() => (q = "")}><Icon name="close" size={16} /></button>{/if}</label>
-    <Button small icon="more" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button>
-  </div>
   {#if drop && (coll < 0 && course < 0 && !onlyFav || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
   {#if coll < 0 && course < 0 && !onlyFav}<div class="chips">
     {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{s.name}</a>{/each}
@@ -142,7 +142,7 @@
   {:else}
     <p class="count note">{R.length.toLocaleString("en")} {tx("recipes in")} {libCollections()} {tx("collections")}</p>
     <section class="sec"><div class="sec-h"><h2>{tx("What dish")}</h2></div>
-      <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="44" height="44" loading="lazy" /><span><b>{COURSES[i][0]}</b><small>{n.toLocaleString("en")}</small></span></a>{/each}</div>
+      <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="88" height="88" loading="lazy" /><span><b>{COURSES[i][0]}</b><small>{n.toLocaleString("en")}</small></span></a>{/each}</div>
     </section>
     {#each groups as [g, ids]}
       <section class="sec"><div class="sec-h"><h2>{tx(g)}</h2><small class="muted">{ids.length}</small></div>
@@ -153,10 +153,8 @@
   {/if}
 </div>
 <style>
-  .head { margin: 22px 0 16px; display: grid; gap: 6px; }
-  .back { justify-self: start; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
   .sbar { display: flex; gap: 10px; align-items: center; }
-  .sq { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); color: var(--muted); transition: box-shadow .2s; }
+  .sq { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: var(--r-c); background: var(--surface); box-shadow: var(--sh-1); color: var(--muted); transition: box-shadow .2s; }
   .sq:focus-within { box-shadow: var(--sh-2), inset 0 0 0 2px var(--ink); color: var(--ink); }
   .sq input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; outline: none; color: var(--ink); }
   .pk { flex: 1; min-width: 0; position: relative; }
@@ -165,31 +163,31 @@
   .sg .any { display: flex; justify-content: space-between; font-weight: 600; } .sg .any small { color: var(--muted); font-weight: 400; }
   .sg button:hover, .sg button:focus-visible { background: var(--sunk); }
   .have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .hc { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 8px 10px 8px 14px; border-radius: 999px; background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 500; }
+  .hc { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 8px 10px 8px 14px; border-radius: var(--r-c); background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 500; }
   .av .hc { background: var(--accent-soft); color: var(--accent); }
-  .qx { flex: none; width: 44px; height: 44px; margin-right: -14px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .qx { flex: none; width: 44px; height: 44px; margin-right: -14px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; }
   .sq.sm { height: 42px; box-shadow: none; background: var(--sunk); }
   .clr { border: 0; background: none; color: var(--muted); font-size: 13.5px; padding: 8px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--gap)) 4px; padding: 2px var(--gap) 4px; }
   .chips::-webkit-scrollbar { display: none; }
   /* one chip for filters and labels, the same on the site: a ruled tab, filled in ink when on (deep analysis 10.12 item 8) */
-  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: transform .15s var(--ease), background .15s; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 0; border-radius: var(--r-c); background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; font-weight: 500; transition: transform .15s var(--ease), background .15s; }
   .chip:active { transform: scale(.95); }
   .chip.on { background: var(--ink); color: var(--bg); box-shadow: none; }
   .chip.sea { font-weight: 600; } .chip.sea :global(svg) { color: var(--accent); }
   .filters { display: grid; gap: 14px; margin-top: 10px; }
   .filters .eyebrow { margin-bottom: 6px; }
   .algs { display: flex; flex-wrap: wrap; gap: 6px; }
-  .algs button { border: 0; background: var(--sunk); border-radius: 999px; padding: 7px 12px; font-size: 13px; }
+  .algs button { border: 0; background: var(--sunk); border-radius: var(--r-c); padding: 7px 12px; font-size: 13px; }
   .algs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); text-decoration: line-through; }
   .fr { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
   .ck { display: flex; gap: 6px; align-items: center; font-size: 14px; }
-  .count { margin: 16px 0 10px; } .bk { color: var(--accent); font-weight: 600; }
+  .count { margin: 16px 0 10px; }
   .list { display: grid; max-width: 760px; }
   /* wide tablet / desktop: the list fills the page in two columns instead of leaving half the screen empty */
   @media (min-width: 1100px) { .list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-2); } .list > :global(*) { box-shadow: none; } }
   .more { display: flex; justify-content: center; margin-top: 14px; }
-  .ask { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .ask { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-c); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; text-decoration: none; }
   .ask :global(svg) { color: var(--accent); }
   .rack { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 12px; scroll-snap-type: x mandatory; }
   .rack::-webkit-scrollbar { display: none; }
@@ -197,20 +195,21 @@
   .tags { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 10px calc(-1 * var(--gap)) 0; padding: 2px var(--gap) 4px; }
   .tags::-webkit-scrollbar { display: none; }
   .tags .chip { border: 0; } .tags small { color: var(--muted); font-weight: 400; } .tags .on small { color: inherit; opacity: .75; }
-  .dish { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
-  .dt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); transition: transform .15s var(--ease); }
+  /* the dish drawings stand on the steel, no boxes */
+  .dish { display: grid; gap: 20px 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .dt { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; color: var(--ink); transition: transform .15s var(--ease); }
   .dt:active { transform: scale(.97); }
-  .dt img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 4px; flex: none; filter: var(--dish-f); }
+  .dt img { width: 88px; height: 88px; object-fit: contain;  flex: none; filter: var(--dish-f); }
   .dt span { display: grid; min-width: 0; } .dt b { font: 600 14.5px/1.25 var(--f-display); } .dt small { font-size: 12px; color: var(--muted); }
   .off { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; } .off > div { flex: 1 1 240px; display: grid; gap: 4px; }
-  .btnf { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 13.5px; font-weight: 500; cursor: pointer; }
+  .btnf { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-c); background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 13.5px; font-weight: 500; cursor: pointer; }
   .btnf::after { content: ""; position: absolute; inset: -4px 0; }
   .coll { flex: none; width: 150px; display: grid; gap: 10px; padding: 16px 14px 14px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); color: var(--ink); scroll-snap-align: start; transition: transform .2s var(--ease), box-shadow .2s; }
   .coll:active { transform: scale(.97); }
   @media (hover: hover) { .coll:hover { box-shadow: var(--sh-2); transform: translateY(-2px); } }
-  .coll img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; background: var(--ill-bg); padding: 6px; filter: var(--dish-f); }
+  .coll img { width: 72px; height: 72px; object-fit: contain;  filter: var(--dish-f); }
   .coll span { display: grid; gap: 2px; min-width: 0; } .coll b { font: 600 15px/1.25 var(--f-display); } .coll small { font-size: 12px; color: var(--muted); }
-  .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; min-height: 36px; padding: 7px 12px; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
+  .drop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; min-height: 36px; padding: 7px 12px; border-radius: var(--r-c); background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
   .drop b { color: var(--accent); font-weight: 700; white-space: nowrap; } .drop span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .drop.on { background: var(--accent); box-shadow: none; } .drop.on b, .drop.on span { color: #fff; }
 </style>

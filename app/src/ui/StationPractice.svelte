@@ -60,14 +60,14 @@
   .sp { display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1), inset 3px 0 0 var(--ink); }
   .sp.ok { box-shadow: var(--sh-1), inset 3px 0 0 var(--ok); }
   .hd { display: flex; gap: 12px; align-items: flex-start; } .hd b { display: block; font-size: 15.5px; line-height: 1.45; margin-top: 2px; }
-  .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--sunk); display: grid; place-items: center; flex: none; }
+  .ic { width: 40px; height: 40px; border-radius: var(--r); background: var(--sunk); display: grid; place-items: center; flex: none; }
   .cr { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .cr button { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 10px 12px; border: 0; border-radius: var(--r-s); background: var(--sunk); color: var(--ink); font-size: 14.5px; line-height: 1.4; }
   .cr button:disabled { cursor: default; opacity: 1; }
-  .bx { width: 22px; height: 22px; border-radius: 7px; flex: none; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--muted); background: var(--surface); }
+  .bx { width: 22px; height: 22px; border-radius: var(--r-c); flex: none; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--muted); background: var(--surface); }
   .cr button.on .bx { background: var(--ok); color: #fff; box-shadow: none; }
   .sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px; }
-  .ph { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .ph img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
+  .ph { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .ph img { width: 96px; height: 96px; object-fit: cover; border-radius: var(--r); }
   .lnk { border: 0; background: none; padding: 6px 0; color: var(--accent); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .sg { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: var(--r-s); background: var(--ok-soft); }

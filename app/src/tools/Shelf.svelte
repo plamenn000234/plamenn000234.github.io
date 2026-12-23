@@ -31,5 +31,5 @@
   .warn { margin: 0; padding: 10px 14px; border-radius: var(--r-s); background: var(--accent-soft); color: var(--ink); font-size: 14px; }
   .dot { display: flex; gap: 12px; align-items: center; font-size: 14px; } .dot i { width: 34px; height: 34px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.4); }
   .lab { margin: 0; padding: 14px 16px; border-radius: var(--r-s); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: 600 15px/1.5 var(--f-body); white-space: pre-wrap; }
-  .cp { border: 0; border-radius: 999px; padding: 10px 16px; background: var(--sunk); color: var(--ink); font-weight: 600; }
+  .cp { border: 0; border-radius: var(--r-c); padding: 10px 16px; background: var(--sunk); color: var(--ink); font-weight: 600; }
 </style>

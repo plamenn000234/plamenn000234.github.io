@@ -44,7 +44,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 12px; display: grid; gap: 6px; }
   .prog { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 10px; max-width: 760px; }
   .prog b { font: 700 34px var(--f-display); } .prog small { color: var(--muted); }

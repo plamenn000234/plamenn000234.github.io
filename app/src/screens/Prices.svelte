@@ -81,7 +81,7 @@
   .ia { display: flex; justify-content: flex-end; margin-top: 8px; }
 
   .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px; }
-  .srch { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--muted); }
+  .srch { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: var(--r-c); background: var(--sunk); color: var(--muted); }
   .srch input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 11px 0; font-size: 15px; outline: none; color: var(--ink); }
   .pr { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; }
   .pr > span:first-child { display: grid; min-width: 0; } .pr b { font-weight: 500; font-size: 15px; } .pr small { font-size: 12px; color: var(--muted); }

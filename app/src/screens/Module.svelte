@@ -45,6 +45,6 @@
   .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--sunk); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); }
   .ok .n { background: var(--ok); color: #fff; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-size: 15.5px; font-weight: 600; } .t small { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .tg { display: flex; gap: 6px; margin-top: 4px; } .tg i { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 6px; } .tg i.sg { color: var(--ok); background: var(--ok-soft); }
+  .tg { display: flex; gap: 6px; margin-top: 4px; } .tg i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: var(--r-c); } .tg i.sg { color: var(--ok); background: var(--ok-soft); }
   .ls a :global(svg) { color: var(--muted); flex: none; }
 </style>

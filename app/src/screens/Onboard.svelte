@@ -49,12 +49,11 @@
   </LearnLoad>
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 8px; display: grid; gap: 6px; }
   .lead { max-width: 640px; }
   .blk { display: grid; gap: 12px; margin-top: 14px; max-width: 860px; } .blk h2 { font-size: 18px; }
   .ch { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ch button { border: 0; border-radius: 999px; padding: 8px 13px; background: var(--sunk); color: var(--ink-2); font-size: 13.5px; text-align: left; }
+  .ch button { border: 0; border-radius: var(--r-c); padding: 8px 13px; background: var(--sunk); color: var(--ink-2); font-size: 13.5px; text-align: left; }
   .ch button[aria-pressed="true"] { background: var(--pri); color: var(--pri-ink); }
   .end { margin: 18px 0 8px; }
   @media (max-width: 520px) { .ob { grid-template-columns: minmax(0, 1fr); } }

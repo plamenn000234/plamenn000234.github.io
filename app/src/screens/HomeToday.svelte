@@ -1,0 +1,98 @@
+<script lang="ts">
+  import { cap, t as tx, lang, dloc } from "../core/i18n.svelte";
+  // The first screen at home: what is for dinner today, the ready sets, and the whole library by dish.
+  import Icon from "../ui/Icon.svelte";
+  import Button from "../ui/Button.svelte";
+  import Dish from "../ui/Dish.svelte";
+  import DayDot from "../ui/DayDot.svelte";
+  import SetCard from "../ui/SetCard.svelte";
+  import ReportProblem from "../ui/ReportProblem.svelte";
+  import { R, byId, courseCount, dishImg } from "../core/catalog";
+  import { COURSES } from "../core/constants";
+  import { recent, favs } from "../core/kitchen.svelte";
+  import { recipeOfDay } from "../core/daypick";
+  import { router } from "../core/router.svelte";
+  import { minText } from "../core/cardinfo";
+  import { withF } from "../core/region";
+  import { home, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
+  import { dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
+  import { fill, loc, BASE } from "../core/home";
+  import { news, NEWS } from "../core/news.svelte";
+  import { cloud, answerStats } from "../core/cloud.svelte";
+  import { lifeConsent } from "../core/life";
+  import { observeSync } from "../core/observe";
+  import { tour } from "../core/tour.svelte";
+  home.load().catch(() => {});
+  const now = new Date();
+  const weekday = cap(now.toLocaleDateString(dloc(), { weekday: "long" })), date = now.toLocaleDateString(dloc(), { day: "numeric", month: "long" });
+  const w = $derived(wk.v), off = $derived(offset(w.start));
+  const live = $derived(w.items.length > 0 && off <= 6);
+  let L = $state.raw<WeekDish[]>([]);
+  $effect(() => { void JSON.stringify(wk.v.items); void lang.v; let on = true; loadWeek().then((x) => { if (on) L = x; }).catch(() => {}); return () => { on = false; }; });
+  const tasks = $derived(live ? weekTasks(L, w.people).filter((t) => t.day === off) : []);
+  const next = $derived.by(() => { void home.d; return live ? weekDishes().flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.day > off).map((m) => ({ r, day: m.day }))).sort((a, b) => a.day - b.day).slice(0, 5) : []; });
+  const sessionN = $derived(tasks.filter((t) => t.kind === "cook" && t.r.home).length);
+  function what(t: WeekTask) {
+    if (t.kind === "warm") return t.r.home ? withF(fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v)) : withF(tx("Ready. If you serve it hot, reheat to 75 °C all through"));
+    if (t.kind === "thaw") return tx("Move from the freezer to the fridge to thaw");
+    if (t.kind === "cook") return tx("Cook") + (t.min >= 10 ? ", " + minText(t.min) : "");
+    return t.kind === "start" ? tx("Start early") + (t.what.length ? ": " + t.what.join(", ") : "") : t.kind === "ahead" ? tx("Make the parts ahead") : tx("Finish and serve");
+  }
+  const link = (t: WeekTask) => (t.r.home ? `#h-${t.r.home.k}?p=${t.n}` : `#r-${t.r.id}?p=${t.n}`);
+  const got = $derived(new Set(w.done));
+  function tick(k: string) { w.done = got.has(k) ? w.done.filter((x) => x !== k) : [...w.done, k]; wk.save(); }
+  let q = $state("");
+  const go = (e: Event) => { e.preventDefault(); router.go("#recipes" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "")); };
+  const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter(([i, n]) => n > 0 && i <= 9 && i !== 7).slice(0, 9);
+  const rec = $derived(recent.v.map((id) => byId.get(id)).filter((r) => !!r).slice(0, 4));
+  const day = recipeOfDay();
+  let first = ""; try { first = localStorage.getItem("bb-first") || ""; if (!first) localStorage.setItem("bb-first", now.toISOString().slice(0, 10)); } catch {}
+  const day2 = !!first && first < now.toISOString().slice(0, 10);
+  const ask = $derived(!cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
+  // two sets a day on the first screen, another two tomorrow
+  const two = $derived.by(() => { const s = home.d?.sets || [], k = Math.floor(Date.now() / 864e5); return s.length ? [s[(k * 2) % s.length], s[(k * 2 + 1) % s.length]] : []; });
+</script>
+<div class="page">
+  <div class="mast"><p class="dt">{date}</p><h1>{weekday}</h1>
+    <form onsubmit={go} role="search"><label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} enterkeyhint="search" placeholder="{tx('Search')} {R.length.toLocaleString('en')} {tx('recipes')}" autocomplete="off" aria-label={tx("Search recipes")} /></label></form></div>
+
+  <section class="ticket hang tk" aria-label={tx("Today")}>
+    {#if live && tasks.length}
+      {#if sessionN > 1}<div class="big"><b>{tx("Today you cook")}</b><p>{tasks.filter((t) => t.kind === "cook").map((t) => plainName(t.r)[0]).join(", ")}</p><Button kind="pri" icon="flame" href="#session">{tx("Cook minute by minute")}</Button></div>{/if}
+      <ul>{#each tasks as t (t.k)}{#if !(sessionN > 1 && t.kind === "cook" && t.r.home)}<li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick(t.k)}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button><a href={link(t)}><b>{plainName(t.r)[0]}</b><small>{what(t)}</small></a></li>{/if}{/each}</ul>
+    {:else if live}<div class="big"><b>{tx(off < 0 ? "Your week starts on" : "Nothing planned today")}{off < 0 ? " " + dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long" }) : ""}</b><p>{off < 0 ? tx("Buy the food before that day. The list is ready.") : tx("The next dinner is below.")}</p><Button kind="pri" href="#week?v=2">{tx("Shopping list")}</Button></div>
+    {:else}<div class="big"><b>{tx("Cook once, eat all week")}</b><p>{tx("Pick three dishes, cook them in one go and have dinner ready for five evenings.")}</p><Button kind="pri" href="#sets">{tx("Choose a set")}</Button></div>{/if}
+    {#if next.length}<div class="nx">{#each next as x (x.r.id + x.day)}<a href="#week" title={plainName(x.r)[0]}><DayDot date={dayOf(w.start, x.day)} /><span>{plainName(x.r)[0]}</span></a>{/each}</div>{/if}
+  </section>
+
+  {#if news.show && day2 && !tour.on && !ask}<section class="nw"><p><b>{tx(NEWS[0].items[0][0])}</b> {tx(NEWS[0].items[0][1])}</p><Button small onclick={() => news.done()}>{tx("Got it")}</Button></section>{/if}
+  {#if ask}<section class="nw ask"><p><b>{tx("Help make Toquebook better?")}</b> {tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</p><div class="acts"><Button small kind="pri" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</Button><Button small onclick={() => answerStats(false)}>{tx("No, thanks")}</Button></div></section>{/if}
+
+  {#if home.d && two.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each two as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
+
+  <section class="sec"><div class="sec-h"><h2>{tx("Every recipe")}</h2><a href="#recipes">{tx("All recipes")}</a></div>
+    <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></a>{/each}</div>
+    <a class="ln" href="#recipes-have"><Icon name="kitchen" size={20} /><span><b>{tx("What can I cook?")}</b><small>{tx("Name what is in the fridge and see the recipes that use it")}</small></span><Icon name="fwd" size={16} /></a>
+    {#if favs.v.length}<a class="ln" href="#recipes-fav"><Icon name="star" size={20} /><span><b>{tx("Favourites")}</b><small>{favs.v.length}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  </section>
+
+  {#if rec.length || day}<section class="sec"><div class="sec-h"><h2>{tx(rec.length ? "Recently opened" : "Recipe of the day")}</h2></div>
+    <div class="rl">{#each rec.length ? rec : [day!] as r (r.id)}<a class="ln" href="#r-{r.id}"><Dish kind={r.ty[1]} size={48} /><span><b>{plainName(r)[0]}</b><small>{r.kcal ? r.kcal + " kcal" : ""}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
+
+  <section class="sec more"><a class="ln" href="#learn"><Icon name="cap" size={20} /><span><b>{tx("Learn to cook")}</b><small>{tx("Short lessons on knives, heat, sauces and doughs")}</small></span><Icon name="fwd" size={16} /></a>
+    <a class="ln" href="#kitchen"><Icon name="tab-order" size={20} /><span><b>{tx("Cooking for a crowd")}</b><small>{tx("Guests, order list, prep plan and labels for an event")}</small></span><Icon name="fwd" size={16} /></a></section>
+  <section class="sec"><ReportProblem from="today" card /></section>
+</div>
+<style>
+  .dt { color: var(--muted); font-size: 15px; font-weight: 500; } form { margin-top: 8px; }
+  .sq { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-radius: var(--r-c); } .sq input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; outline: none; }
+  .tk { padding: 38px 20px 22px; display: grid; gap: 18px; } .big { display: grid; gap: 8px; justify-items: start; } .big b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .big p { font-size: 16px; max-width: 44ch; } .big :global(.btn) { margin-top: 6px; min-height: 50px; font-size: 16px; }
+  ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); } li a { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 12px 0; color: var(--ink); } li b { font: 600 18px/1.25 var(--f-display); } li small { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .ck { flex: none; width: 44px; min-height: 48px; margin-left: -8px; border: 0; background: none; display: grid; place-items: center; align-content: start; padding-top: 11px; } .ck i { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink); color: #fff; } .got .ck i { background: var(--ok); box-shadow: none; } .got b { color: var(--muted); text-decoration: line-through; }
+  .nx { display: grid; gap: 8px; } .nx a { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 15.5px; min-height: 36px; }
+  .nw { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; font-size: 14.5px; color: var(--ink-2); } .nw p { flex: 1 1 240px; } .nw b { color: var(--ink); }
+  .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+  .cat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; margin-bottom: 18px; } .cat a { display: grid; justify-items: center; text-align: center; color: var(--ink); } .cat img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .cat b { font: 600 14.5px/1.2 var(--f-display); } .cat small { font-size: 13px; color: var(--muted); }
+  @media (min-width: 700px) { .cat { grid-template-columns: repeat(9, minmax(0, 1fr)); } .rl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .tk { max-width: 720px; } }
+  .ln { display: flex; align-items: center; gap: 14px; padding: 12px 2px; color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); } .ln:first-child, .cat + .ln { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); } .ln span:not(:global(.dish)) { flex: 1; min-width: 0; display: grid; } .ln b { font: 600 16px/1.25 var(--f-display); } .ln small { font-size: 13.5px; color: var(--muted); } .ln > :global(svg:last-child) { color: var(--muted); }
+</style>

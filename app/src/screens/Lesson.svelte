@@ -109,7 +109,7 @@
   .rg { padding: 12px 16px; border-radius: var(--r); background: var(--sunk); box-shadow: inset 3px 0 0 var(--accent); display: grid; gap: 4px; font-size: 14px; line-height: 1.5; } .rg a { font-weight: 600; font-size: 13px; }
   .dp { display: grid; gap: 10px; padding: 4px 0 8px; } .dp h2 { margin-top: 6px; } .dp > p { font-size: 15.5px; line-height: 1.6; }
   .st { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; } .st li::marker { font-weight: 700; color: var(--accent); }
-  .ex { padding: 14px 18px; border-radius: var(--r); background: var(--sunk); } .ex b { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); } .ex p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
+  .ex { padding: 14px 18px; border-radius: var(--r); background: var(--sunk); } .ex b { font-size: 13px; color: var(--muted); } .ex p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
   .cp { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; } .cp li { display: flex; gap: 8px; align-items: flex-start; } .cp :global(svg) { color: var(--ok); flex: none; margin-top: 3px; }
   .pts { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; }
   .tw { overflow-x: auto; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); }
@@ -122,17 +122,17 @@
   .mist ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px; }
   .la { display: grid; gap: 10px; justify-items: start; }
   .tool { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--ink); width: 100%; max-width: 420px; }
-  .ti { width: 44px; height: 44px; border-radius: 12px; background: var(--sunk); display: grid; place-items: center; flex: none; }
+  .ti { width: 44px; height: 44px; border-radius: var(--r); background: var(--sunk); display: grid; place-items: center; flex: none; }
   .tool span:nth-child(2) { flex: 1; display: grid; } .tool b { font-weight: 600; } .tool small { font-size: 12.5px; color: var(--muted); }
   .foot { display: flex; justify-content: space-between; gap: 8px; margin: 24px 0 8px; flex-wrap: wrap; }
   /* lesson diagrams from learnArt.ts */
   /* the diagrams are drawn for light paper, so they keep the light sheet in the dark themes too */
-  .art :global(.lart) { margin: 0; padding: 16px 14px 14px; border-radius: 20px; background: #E3E6E9; color: #1A1917; color-scheme: light; }
+  .art :global(.lart) { margin: 0; padding: 16px 14px 14px; border-radius: var(--r); background: #E3E6E9; color: #1A1917; color-scheme: light; }
   .art :global(.sgr) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   @media (min-width: 720px) { .art :global(.sgr) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .art :global(.sgr li) { background: #fff; border-radius: 14px; padding: 6px 8px 10px; display: grid; gap: 4px; align-content: start; }
+  .art :global(.sgr li) { background: #fff; border-radius: var(--r); padding: 6px 8px 10px; display: grid; gap: 4px; align-content: start; }
   .art :global(.sgr svg) { width: 100%; height: auto; }
-  .art :global(.sgr img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; background: #2A2D31; }
+  .art :global(.sgr img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-c); display: block; background: #2A2D31; }
   .art :global(.sgr span) { display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; line-height: 1.35; font-weight: 600; }
   .art :global(.sgr i) { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: #C2410C; }
   .art :global(.lsteps + .lsteps) { margin-top: 12px; }
@@ -145,7 +145,7 @@
   .art :global(.lart svg) { display: block; max-width: 100%; height: auto; }
   .art :global(.lart svg text) { fill: currentColor; font-family: inherit; }
   .art :global(.cg) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .art :global(.ci) { background: #fff; border-radius: 14px; padding: 8px; text-align: center; min-width: 0; }
+  .art :global(.ci) { background: #fff; border-radius: var(--r); padding: 8px; text-align: center; min-width: 0; }
   .art :global(.ci .pic) { height: 84px; display: flex; align-items: flex-end; justify-content: center; }
   .art :global(.ci .pic img) { max-width: 100%; max-height: 84px; object-fit: contain; }
   .art :global(.ci b) { display: block; font-size: 14px; margin-top: 4px; }
@@ -154,20 +154,20 @@
   .art :global(.lg) { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 12px; font-weight: 700; }
   .art :global(.lg i) { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -2px; }
   .art :global(ol) { margin: 10px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
-  .art :global(.yb) { display: flex; height: 26px; border-radius: 9px; overflow: hidden; margin-top: 10px; font-size: 11.5px; font-weight: 800; }
+  .art :global(.yb) { display: flex; height: 26px; border-radius: var(--r-c); overflow: hidden; margin-top: 10px; font-size: 11.5px; font-weight: 800; }
   .art :global(.yb span) { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; }
   .art :global(.lart > svg) { margin: 0 auto; }
   .art :global(.lk) { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.4; }
   .art :global(.lk li) { display: flex; gap: 9px; align-items: flex-start; }
   .art :global(.lk i) { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: #C2410C; }
-  .art :global(.lk i.sw) { color: #1A1D21; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(26, 29, 33, .25); }
+  .art :global(.lk i.sw) { color: #1A1D21; border-radius: var(--r-c); box-shadow: inset 0 0 0 1px rgba(26, 29, 33, .25); }
   .art :global(.lk b) { font-weight: 700; }
   .art :global(.pk) { display: grid; grid-template-columns: minmax(0, 42%) 1fr; gap: 12px; align-items: center; }
   .art :global(.pc) { max-width: 240px; margin: 0 auto; }
   .art :global(.pk .lk) { margin: 0; font-size: 13px; }
   .art :global(.tg) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; font-size: 12px; line-height: 1.35; color: #5E646C; }
   .art :global(.tg.two) { grid-template-columns: 1fr 1fr; }
-  .art :global(.tg span) { background: #fff; border-radius: 12px; padding: 8px 10px; }
+  .art :global(.tg span) { background: #fff; border-radius: var(--r); padding: 8px 10px; }
   .art :global(.tg b) { display: block; font-size: 13px; color: #1A1D21; margin-bottom: 2px; }
   .art :global(.lsub) { margin: 4px 0 6px; font-size: 13px; font-weight: 700; }
   .art :global(.lsub ~ .lsub) { margin-top: 18px; }

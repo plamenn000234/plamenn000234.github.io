@@ -24,7 +24,7 @@
   .box input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 12px 0; font-size: 16px; outline: none; color: var(--ink); }
   .box:focus-within { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
   .hits { list-style: none; margin: 0; padding: 4px; }
-  .hits button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; text-align: left; color: var(--ink); }
+  .hits button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: var(--r-c); background: transparent; text-align: left; color: var(--ink); }
   .hits button:hover:not(:disabled) { background: var(--sunk); }
   .hits button:disabled { opacity: .55; }
   .hits span { flex: 1; min-width: 0; display: grid; } .hits b { font: 600 14.5px var(--f-display); } .hits small { font-size: 12px; color: var(--muted); }

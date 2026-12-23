@@ -10,9 +10,7 @@
   import { sup } from "../core/kitchen.svelte";
   import { makePdf, fmtD } from "../core/files";
   import { toast, timers } from "../core/ui.svelte";
-  import Fuego from "../ui/Fuego.svelte";
   import Thermo from "../ui/Thermo.svelte";
-  import { fuegoSet } from "../core/fuego.svelte";
   import { region, rules } from "../core/region";
   let tab = $state(0);
   const v = $derived(H.v);
@@ -75,7 +73,7 @@
 </script>
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
-  <div class="head" class:fz={fuegoSet.v.on}><div><p class="eyebrow">{tx("Food safety")}</p><h1>{tx("Logs")}</h1></div>{#if fuegoSet.v.on}<Fuego size={56} mood={due.size ? 1 : 0} />{/if}</div>
+  <div class="head"><div><p class="eyebrow">{tx("Food safety")}</p><h1>{tx("Logs")}</h1></div></div>
   {#if !v.on}
     <Empty title={tx("Food safety logs are off")}>{tx("Turn them on in Settings to record fridge temperatures, cooling and deliveries.")}<div class="ea"><Button href="#settings-sections">{tx("Settings")}</Button></div></Empty>
   {:else}
@@ -140,9 +138,7 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; } .head > div { display: grid; gap: 6px; }
-  .head.fz { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .head.fz :global(.fuego) { margin: -8px -4px -8px 0; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
   .by { flex: 1 1 200px; max-width: 320px; }
@@ -160,7 +156,7 @@
   .in { display: flex; gap: 8px; align-items: center; }
   .in input { width: 92px; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 12px; font: 600 18px var(--f-display); text-align: right; outline: none; }
   .in input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
-  .x { width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
+  .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .lnk { justify-self: start; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; padding: 2px 0; }
   .add { display: grid; gap: 10px; }

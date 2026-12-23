@@ -24,7 +24,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, webUrl, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { fmtG, por, eggPcs, spoons } from "../core/util";
+  import { part, fmtG, por, eggPcs, spoons } from "../core/util";
   import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
@@ -38,8 +38,10 @@
   import { cloud } from "../core/cloud.svelte";
   import { fmtD } from "../core/files";
   import { cardTime, minText, equipment, station, versions, lessonsFor } from "../core/cardinfo";
-  import { inWeek, toggleWeek, wk } from "../core/weekState.svelte";
+  import { home, inWeek, toggleWeek, wk } from "../core/weekState.svelte";
   import { keepHours } from "../core/week";
+  import { BASE } from "../core/home";
+  import { who } from "../core/who.svelte";
   import { LD, loadLearn } from "../core/learn";
   const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
   let ckOpen = $state(false), ckBy = $state("");
@@ -51,6 +53,7 @@
   let p = $state(1);
   let sbOpen = $state(false), why = $state(""), whyP = 0; // "scale by portion size / from what I have" panel and what it scaled to
   $effect(() => { if (p !== whyP) why = ""; });
+  function week() { if (r) toast.show(tx(toggleWeek(r.id) ? "Added to my week" : "Removed from my week")); }
   let editNote = $state(false), draft = $state(""), more = $state(false);
   // a kitchen note the chef wrote sits at the top, where the cook reads it before cooking; "add a note" waits at the bottom
   let noteAt = $state<"top" | "bottom">("bottom");
@@ -64,7 +67,7 @@
     if (!rr) return;
     // a link from the site carries the portions the cook set there: #r-id?p=80
     const qp = Math.round(Number(untrack(() => router.route.q.get("p"))));
-    p = (qp >= 1 && qp <= 5000 ? qp : 0) || scaleMem.get(rr.id) || rr.N; untrack(() => { seen(rr.id); lifeHit("card"); });
+    p = (qp >= 1 && qp <= 5000 ? qp : 0) || scaleMem.get(rr.id) || (who.home && rr.N > BASE ? BASE : rr.N); untrack(() => { seen(rr.id); lifeHit("card"); });
     detail(rr).then((x) => { if (r === rr) d = x || { c: [] }; }).catch(() => (err = true));
     window.scrollTo(0, 0);
   });
@@ -79,6 +82,8 @@
   const cost = $derived(r ? recipeCost(r) : null);
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
+  home.load().catch(() => {});
+  const hv = $derived(r ? home.d?.r[r.id] : undefined);
   const iw = $derived.by(() => { void wk.v.items.length; return r ? inWeek(r.id) : false; });
   // what this card means for a week at home, from its storage time (tools/week_data.py)
   const wfit = $derived.by(() => { if (!r) return ""; const h = Math.floor(keepHours(r) / 24); return r.w[0] === 2 ? tx("Cook once") + (h ? ", " + tx("keeps") + " " + h + " " + tx(h === 1 ? "day" : "days") : "") + (r.w[2] ? ", " + tx("freezes") : "") : r.w[0] === 1 ? tx("Make the parts ahead, finish that evening") : tx("Cook it that evening"); });
@@ -162,8 +167,8 @@
   <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
 <article class="page sheet">
-  <a class="back" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a>
-  <div class="ticket rt">
+  <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a></div>
+  <div class="ticket rt hang">
   <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">
     <div class="art"><Dish kind={r.ty[1]} size={72} /></div>
@@ -180,13 +185,17 @@
   </dl>
   </div>
   <div class="acts">
-    <Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{tx(io ? "In the order" : "Add to order")}</Button>
+    {#if who.home}<Button kind={iw ? "line" : "pri"} icon={iw ? "check" : "plus"} onclick={week}>{tx(iw ? "In my week" : "Add to my week")}</Button>
+    {:else}<Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{tx(io ? "In the order" : "Add to order")}</Button>{/if}
     <a class="cookb" title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={18} />{tx("Cook")}</a>
     <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
-  <div class="wkl"><button aria-pressed={iw} onclick={() => { const on = toggleWeek(r.id); toast.show(tx(on ? "Added to my week" : "Removed from my week")); }}><Icon name={iw ? "check" : "plus"} size={18} /><span><b>{tx(iw ? "In my week" : "Add to my week")}</b><small>{wfit}</small></span></button>{#if iw}<a href="#week">{tx("Open")}</a>{/if}</div>
+  {#if who.home}<p class="wf note">{wfit}{#if iw}. <a href="#week">{tx("Open my week")}</a>{/if}</p>
+  {:else}<div class="wkl"><button aria-pressed={iw} onclick={week}><Icon name={iw ? "check" : "plus"} size={18} /><span><b>{tx(iw ? "In my week" : "Add to my week")}</b><small>{wfit}</small></span></button>{#if iw}<a href="#week">{tx("Open")}</a>{/if}</div>{/if}
+  {#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
+    {#if who.home}<button onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}><Icon name="tab-order" size={18} /><span>{tx(io ? "In the order" : "Add to order")}</span></button>{/if}
     <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(r.t) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} portions</span></button>
     <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(r.t) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
     <button aria-label={tx("Grab & Go labels")} onclick={() => makePdf("Labels_" + fileBase(r.t) + "_" + p + ".pdf", () => ppdsPdf(r, d, p, { kitchen: (() => { try { return JSON.parse(localStorage.getItem("cs-book") || "{}").kitchen || ""; } catch { return ""; } })() }))}><Icon name="pdf" size={18} /><span>{tx("Grab & Go labels")} · {p}</span></button>
@@ -214,14 +223,14 @@
     <div class="body">
       <section><h2>{tx("Ingredients")}</h2>
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
-          {#if d.c.length > 1 || c[0]}<h3>{c[0]}</h3>{/if}
+          {#if d.c.length > 1 || c[0]}<h3>{part(c[0])}</h3>{/if}
           {#if c[1]?.length}<p class="note">{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
           <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + byId.get(d.li[x[0]])!.t}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
         </div>{/if}{/each}
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
       <section><h2>{tx("Method")}</h2>
-        {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{c[0]}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
+        {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{part(c[0])}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
           <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
         </div>{/if}{/each}
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
@@ -281,10 +290,9 @@
   .ne, .nadd { border: 0; background: transparent; color: var(--accent); font: 600 14px var(--f-body, inherit); min-height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
   .na { display: flex; gap: 8px; }
   .notes textarea { width: 100%; }
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   /* a short header: dish mark at the side, the name, one line of numbers; the grams start on the first screen */
   /* the head of the card is printed on a kitchen ticket, like the site (deep analysis 10.12 item 3) */
-  .rt { padding: 14px 16px 16px; margin: 4px 0 22px; }
+  .rt { padding: 34px 16px 16px; margin-bottom: 22px; }
   .rt .pass { margin-bottom: 0; box-shadow: inset 0 1px 0 var(--line); }
   .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; padding: 4px 0 0; }
   .hd > :not(.art) { grid-column: 2; }
@@ -309,19 +317,21 @@
   .pass div { padding: 10px 12px; text-align: center; display: grid; gap: 2px; align-content: center; }
   .pass div + div { box-shadow: inset 1px 0 0 var(--hair); }
   .pass div.k { grid-column: 1 / -1; box-shadow: inset 0 1px 0 var(--hair); }
-  dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  dt { font-size: 12px; color: var(--muted); }
   dd { margin: 0; font: 700 22px/1.1 var(--f-num); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   dd small { font: 500 13px var(--f-body); color: var(--muted); margin-left: .25em; letter-spacing: 0; }
   dd.sm { font: 600 14px/1.3 var(--f-body); letter-spacing: 0; }
   .algs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; }
+  .wf { margin: 8px 0 4px; font-size: 14px; }
+  .hv { display: flex; align-items: center; gap: 12px; max-width: 420px; padding: 10px 4px; color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); } .hv span { flex: 1; display: grid; } .hv b { font-size: 15px; font-weight: 600; } .hv small { font-size: 13px; color: var(--muted); }
   .wkl { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; max-width: 420px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); padding-right: 8px; }
   .wkl button { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border: 0; background: none; color: var(--ink); text-align: left; }
   .wkl button :global(.ic) { color: var(--accent); } .wkl span { display: grid; min-width: 0; } .wkl b { font-size: 15px; font-weight: 600; } .wkl small { font-size: 13px; color: var(--muted); }
-  .wkl a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 14px; font-weight: 600; }
-  .cookb { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+  .wkl a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14px; font-weight: 600; }
+  .cookb { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px 0 12px; border-radius: var(--r-c); background: transparent; color: var(--ink); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
   .cookb :global(svg) { color: var(--accent); } .cookb:active { transform: scale(.95); }
-  .rb { width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: transform .18s var(--ease); }
+  .rb { width: 46px; height: 46px; border: 0; border-radius: var(--r-c); display: grid; place-items: center; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: transform .18s var(--ease); }
   .rb:active { transform: scale(.9); }
   .rb.open { background: var(--ink); color: var(--surface); box-shadow: none; }
   .menu { max-width: 420px; margin: 12px 0 0; padding: 6px; display: grid; }
@@ -336,17 +346,17 @@
   .strip { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 10px; }
   .strip::-webkit-scrollbar { display: none; }
   .strip { gap: 8px; }
-  .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
+  .strip > * { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); border-radius: var(--r-c); color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .18s var(--ease), background .2s; }
   .strip > * :global(svg) { color: var(--muted); }
   @media (hover: hover) { .strip > *:hover { background: var(--sunk); } }
   .strip > *:active { transform: scale(.95); }
-  .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; margin: 12px 0 16px; border-radius: 22px;
+  .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; margin: 12px 0 16px; border-radius: var(--r);
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--sh-2); }
   /* not stuck: the portions row sits flat on the page; stuck under the bar it gets its frosted backing */
   .scaler:not(.stuck) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding-left: 0; padding-right: 0; }
-  .lb { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .qk { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sunk); }
-  .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
+  .lb { font-size: 12px; color: var(--muted); }
+  .qk { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); }
+  .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
   .qk button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
   .fx { margin-left: auto; }
   @media (max-width: 560px) { .fx { margin-left: 0; width: 100%; } }
@@ -358,12 +368,12 @@
   @media (min-width: 760px) { .pass { display: flex; } .pass div:not(.k) { flex: none; min-width: 96px; } .pass div.k { flex: 1; box-shadow: inset 1px 0 0 var(--hair); } .algs { justify-content: flex-start; } .pass div.k dt { text-align: left; } }
   @media (min-width: 760px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .body > section:first-child { position: sticky; top: calc(var(--sat) + 76px); align-self: start; max-height: calc(100vh - var(--sat) - 92px); overflow-y: auto; overscroll-behavior: contain; } }
   .body h2 { font-size: 24px; margin-bottom: 14px; }
-  .comp { margin-bottom: 22px; } .comp h3 { font-size: 13px; font-family: var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 4px 0 8px; } .comp > .note { margin-bottom: 8px; }
+  .comp { margin-bottom: 22px; } .comp h3 { font-size: 13px; font-family: var(--f-body); color: var(--ink-2); margin: 4px 0 8px; } .comp > .note { margin-bottom: 8px; }
   .ing { list-style: none; margin: 0; padding: 0; }
   .ing li + li { box-shadow: inset 0 1px 0 var(--hair); }
   .ing li { display: flex; align-items: center; gap: 6px; }
   .ing li > button { flex: 1 1 auto; min-width: 0; }
-  .ing .pl { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-right: -6px; border-radius: 999px; color: var(--accent); background: var(--accent-soft, var(--sunk)); }
+  .ing .pl { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-right: -6px; border-radius: var(--r-c); color: var(--accent); background: var(--accent-soft, var(--sunk)); }
   .ing button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border: 0; background: transparent; text-align: left; font-size: 15px; color: var(--ink); }
   .ing b { font: 700 15.5px var(--f-num); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ing li.yl { color: var(--muted); font-style: italic; }
@@ -382,10 +392,10 @@
   .steps li { position: relative; }
   .steps li > :global(.smk) { position: absolute; left: 6px; top: 12px; width: 30px; height: 30px; z-index: 1; }
   .steps.rvm li.done::before { content: counter(s); background: var(--sunk); color: var(--ink); box-shadow: none; animation: none; }
-  .stn { margin-left: 8px; font: 500 11px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--sunk); padding: 3px 7px; border-radius: 999px; vertical-align: middle; }
+  .stn { margin-left: 8px; font: 500 11px var(--f-body); color: var(--muted); background: var(--sunk); padding: 3px 7px; border-radius: var(--r-c); vertical-align: middle; }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
-  .facts .fh { font-family: var(--f-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .facts .fh { font-family: var(--f-body); font-size: 12px; color: var(--muted); font-weight: 500; }
   .big { font: 600 24px var(--f-display); }
   .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 12px; }
   .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; }
@@ -394,8 +404,7 @@
   /* phones: grams on the first screen. Compact ticket (no serial line, the batch is in the pass anyway), one-line
      section label, smaller title, allergens on one row; ingredients start right under the scaler */
   @media (max-width: 600px) {
-    .back { margin: 6px 0 6px; }
-    .rt { padding: 12px 14px 12px; margin: 2px 0 12px; } .rt .serial { display: none; }
+    .rt { padding: 32px 14px 12px; margin-bottom: 14px; } .rt .serial { display: none; }
     .art :global(.dish) { width: 40px !important; height: 40px !important; animation: none; }
     .hd { column-gap: 12px; } .hd .art { grid-row: 1 / span 2; }
     .hd .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -406,7 +415,7 @@
     .pass div.k .algs { padding-top: 0; }
     .pass div.alg:has(.algs) dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .acts { margin-top: 10px; gap: 8px; flex-wrap: nowrap; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
-    .cookb { padding: 0 14px 0 10px; } .rb { flex: none; }
+    .cookb { padding: 0 12px 0 8px; font-size: 14px; } .rb { flex: none; }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
     .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
     .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .comp h3 { margin: 0 0 4px; }

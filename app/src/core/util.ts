@@ -44,6 +44,8 @@ export function spoons(name: string, g: number) {
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
 /** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */
 import { usWeight } from "./region";
+/** The name of a part of a card for reading: many cards keep it in capitals ("GOULASH" is shown as "Goulash"). */
+export const part = (s: string) => (s && s === s.toUpperCase() ? s[0] + s.slice(1).toLowerCase() : s || "");
 export function fmtG(g: number) {
   if (!isFinite(g) || g <= 0) return "–";
   const us = usWeight(g); if (us) return fmtG0(g) + " (" + us + ")";

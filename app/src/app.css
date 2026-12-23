@@ -19,6 +19,11 @@
   --paper: #FFFFFF; --grain: transparent; --ill-bg: #E3E6E9; --dish-f: none;
   /* the kitchen ticket: thermal paper that stays light in every theme, with its own dark ink */
   --alg: #A3231B; --ticket: #FFFFFF; --t-ink: #1A1C1F; --t-muted: #5A5F66; --t-line: #D6D9DD; --t-rule: #B9BEC4;
+  /* the frame: graphite steel at the top and bottom of every screen, the ticket rail under it (Plamen 23.12: not a stock look) */
+  --fr: #1C1F23; --fr-2: #2B2F35; --fr-ink: #F4F5F6; --fr-mute: #A7ADB5; --fr-acc: #FF7A33;
+  --rail: linear-gradient(180deg, #FBFCFC 0, #D3D8DD 22%, #AEB6BE 55%, #8B949D 86%, #6A727B 100%);
+  /* day stickers of professional kitchens: Monday blue ... Sunday black (day-dot food labels) */
+  --d1: #1F5FA8; --d2: #F2C230; --d3: #C4262E; --d4: #7A4B2A; --d5: #2F7D3B; --d6: #EE8A2A; --d0: #1A1C1F;
   --f-display: "Plex", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-body: "Plex", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   /* headings: the same Plex at its condensed width (75% = IBM Plex Sans Condensed), set with font-stretch next to every use */
@@ -26,7 +31,7 @@
   --f-mark: "Toque Mark", "Plex", system-ui, sans-serif;
   --f-num: "Toque Num", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* shape, depth, rhythm (8 pt grid) */
-  --r: 12px; --r-m: 10px; --r-s: 8px; --gap: 20px; --tabh: 64px; --maxw: 1120px;
+  --r: 6px; --r-m: 6px; --r-s: 5px; --r-c: 5px; --gap: 20px; --tabh: 64px; --maxw: 1120px;
   /* flat surfaces drawn by a hairline, not floating on soft shadows; only the ticket and overlays cast a shadow */
   --sh-1: 0 0 0 1px var(--line-2);
   --sh-2: 0 0 0 1px var(--line), 0 6px 18px -10px rgba(28, 27, 24, .25);
@@ -36,6 +41,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --fr: #0C0B0A; --fr-2: #25231F; --fr-ink: #EEEAE2; --fr-mute: #9A958B; --rail: linear-gradient(180deg, #8D9092 0, #63676B 25%, #46494D 60%, #2C2E31 100%);
   --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F3F4F6; --hero-muted: #A0A5AC;
@@ -45,6 +51,7 @@
   --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; } }
 :root[data-theme="dark"] {
+  --fr: #0C0B0A; --fr-2: #25231F; --fr-ink: #EEEAE2; --fr-mute: #9A958B; --rail: linear-gradient(180deg, #8D9092 0, #63676B 25%, #46494D 60%, #2C2E31 100%);
   --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F3F4F6; --hero-muted: #A0A5AC;
@@ -54,6 +61,7 @@
   --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; }
 :root[data-theme="night"] {
+  --fr: #0E0B08; --fr-2: #2A2219; --fr-ink: #F2E6D2; --fr-mute: #B29E86; --fr-acc: #E5534A; --rail: linear-gradient(180deg, #8A7C68 0, #5E5343 30%, #3D3226 100%);
   --bg: #15110C; --surface: #201A13; --raised: #2A2219; --sunk: #0E0B08; --ink: #F2E6D2; --ink-2: #DCCDB5; --muted: #B29E86; --line: #3D3226; --line-2: #2E261D; --hair: rgba(255, 225, 180, .08);
   --accent: #E5534A; --accent-ink: #16120D; --accent-soft: #3E201A; --ok: #B5C28A; --ok-soft: #2A2C1C; --mark: #D8B06A; --warn: #F08A6E;
   --pri: #F2E6D2; --pri-ink: #16120D; --hero: #2A2219; --hero-ink: #F6EBDA; --hero-muted: #B8A68E;
@@ -67,8 +75,10 @@ html.native { --sat: 0px; --sab: 0px; }
 html, body { margin: 0; background: var(--bg); }
 body { color: var(--ink); font: 400 15px/1.5 var(--f-body); letter-spacing: -.005em; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
 h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 700; letter-spacing: -.02em; margin: 0; line-height: 1.25; }
-h1 { font-size: 36px; line-height: 1.02; } h2 { font-size: 25px; line-height: 1.08; }
-h1, h2 { font-family: var(--f-head); font-stretch: var(--head-w); font-weight: 700; letter-spacing: -.01em; } h3 { font-size: 17px; } h4 { font-size: 15px; }
+h2 { font-size: 26px; line-height: 1.08; }
+h1, h2 { font-family: var(--f-head); font-stretch: var(--head-w); font-weight: 700; letter-spacing: -.01em; }
+/* screen titles in the letters of the name on the door: Archivo condensed, big and tight */
+h1 { font: 800 46px/.98 var(--f-mark); font-stretch: var(--head-w); letter-spacing: -.015em; } h3 { font-size: 17px; } h4 { font-size: 15px; }
 p { margin: 0; text-wrap: pretty; } /* no lone word on the last line (impeccable straggler 13.12) */
 h1, h2, h3 { text-wrap: balance; }
 a { color: var(--accent); text-decoration: none; }
@@ -79,7 +89,7 @@ a { color: var(--accent); text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.eyebrow { font-size: 13px; color: var(--muted); font-weight: 600; }
 .muted { color: var(--muted); }
 .note { font-size: 13px; color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
@@ -87,8 +97,12 @@ button { cursor: pointer; }
 b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; letter-spacing: -.03em; }
 
 /* layout */
+main { overflow-x: clip; }
 .page { max-width: var(--maxw); margin: 0 auto; padding: 8px var(--gap) calc(var(--tabh) + var(--sab) + 48px); animation: enter .45s var(--ease) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+/* the graphite band stands still, only what is under it comes in */
+.page:has(> :is(.mast, .back)) { animation: none; }
+:where(.page:has(> :is(.mast, .back)) > :not(.mast, .back, .back + *)) { animation: enter .45s var(--ease); }
 .stack { display: grid; gap: 14px; }
 .sec { margin-top: 36px; }
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -97,6 +111,28 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 @media (min-width: 981px) { .page { padding-bottom: 48px; } }
+
+/* the pass: the head of a main screen sits in the graphite band, and the steel ticket rail closes it. Tickets hang from the rail (.hang). */
+.mast { position: relative; z-index: 1; margin: -8px 0 26px; padding: 22px 0 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; color: var(--fr-ink); background: var(--fr); box-shadow: 0 0 0 100vmax var(--fr); clip-path: inset(0 -100vmax);
+  --ink: var(--fr-ink); --muted: var(--fr-mute); --accent: var(--fr-acc); }
+.mast::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 9px; background: var(--rail); }
+.mast h1 { font-size: 54px; } .mast .note { font-size: 14.5px; max-width: 52ch; }
+.mast .bk { justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -12px 0 0 -4px; padding-right: 12px; color: var(--fr-mute); font-size: 14.5px; font-weight: 500; }
+/* a field on the band */
+.mast label.sq { background: var(--fr-2); box-shadow: none; color: var(--fr-mute); } .mast label.sq input { color: var(--fr-ink); } .mast label.sq ::placeholder { color: var(--fr-mute); } .mast label.sq:focus-within { box-shadow: inset 0 0 0 2px var(--fr-ink); }
+.mast.slim { padding: 14px 0 24px; } .mast.slim .bk { margin-top: 0; }
+/* second-level screens: the way back and the title sit on the same band; everything inside takes the band's colours */
+.page .back, .page .back + :is(.head, .hd, .sub-h) { position: relative; z-index: 1; color: var(--fr-ink); background: var(--fr); box-shadow: 0 0 0 100vmax var(--fr); clip-path: inset(0 -100vmax);
+  --ink: var(--fr-ink); --ink-2: var(--fr-ink); --muted: var(--fr-mute); --surface: var(--fr-2); --sunk: var(--fr-2); --line: var(--fr-mute); --hair: var(--fr-2); --accent: var(--fr-acc); }
+.back { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0 24px; padding: 14px 0 25px; color: var(--fr-mute); font-size: 14.5px; font-weight: 500; }
+.page .back { color: var(--fr-mute); }
+.page .back::after, .page .back + :is(.head, .hd, .sub-h)::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 9px; background: var(--rail); }
+.page .back:has(+ :is(.head, .hd, .sub-h)) { margin-bottom: 0; padding-bottom: 6px; } .page .back:has(+ :is(.head, .hd, .sub-h))::after { display: none; }
+.page .back + :is(.head, .hd, .sub-h) { margin: 0 0 22px; padding: 0 0 30px; max-width: none; } .page .back + .hd img { filter: invert(.88) hue-rotate(180deg) saturate(.55); }
+.page .back + .ticket { margin-top: -30px; padding-top: 34px; border-radius: 0; z-index: 0; }
+.hang { margin-top: -30px; z-index: 0; } .hang.ticket { border-radius: 0; }
+:root:has(:is(.mast, .back)) header.top { box-shadow: none; }
+@media (max-width: 360px) { .mast h1 { font-size: 46px; } }
 
 /* surfaces */
 .card { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); }
@@ -154,9 +190,8 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .tlist b { font-weight: 600; text-align: right; }
 
 /* shared bits for sub-screens: back pill, text fields, page head */
-.back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 12px; min-height: 44px; padding: 6px 14px 6px 10px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); max-width: 100%; }
 .sub-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 4px 0 16px; }
-.sub-h > div { display: grid; gap: 6px; min-width: 0; }
+.sub-h > div { display: grid; gap: 6px; min-width: 0; } .sub-h > .acts { display: flex; gap: 8px; }
 .tf { display: grid; gap: 5px; min-width: 0; }
 .tf > span { font-size: 12px; color: var(--muted); }
 .tf input, .tf select, .tf textarea { width: 100%; min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 11px 14px; font-size: 16px; outline: none; }

@@ -124,13 +124,13 @@
   .ir input { min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 11px 12px; font-size: 16px; outline: none; }
   .ir input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
   .ir .q { text-align: right; font-variant-numeric: tabular-nums; }
-  .x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .x { width: 44px; height: 44px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; }
   .al { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 0; border-radius: var(--r-c); background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; }
   .chip i { font-style: normal; font-size: 12px; color: var(--muted); }
   .chip.on { background: var(--ink); color: var(--bg); box-shadow: none; } .chip.on i { color: inherit; opacity: .7; }
   .end { margin: 18px 0 8px; align-items: center; }
-  .delb { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--warn); font-size: 14px; font-weight: 500; }
+  .delb { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--warn); font-size: 14px; font-weight: 500; }
   .delb.arm { background: var(--warn); color: #fff; }
   .imp { margin: -4px 0 12px; } .imp a { text-decoration: underline; text-underline-offset: 2px; }
 </style>
