@@ -196,19 +196,26 @@ export async function prepPdf() {
   return doc.output("arraybuffer") as ArrayBuffer;
 }
 
-/** Labels for the boxes of My week: one per dish and evening, on the same A4 sheet. */
+// the colours of kitchen day stickers, Sunday first (the same as --d0..--d6 in app.css); yellow and orange take dark letters
+const DAY_RGB: [number, number, number][] = [[26, 28, 31], [31, 95, 168], [242, 194, 48], [196, 38, 46], [122, 75, 42], [47, 125, 59], [238, 138, 42]];
+/** Labels for the boxes of My week: one per dish and evening, with the day as a coloured sticker, on the same A4 sheet. */
 export async function weekLabelsPdf(B: Box[], start: string) {
   if (!B.length) return null;
   const doc = await pdfDoc(); const LW = 99.1, LH = 38.1, X0 = 4.65, Y0 = 15.15, GX = 2.5;
   B.forEach((b, i) => {
     const k = i % 14; if (i && !k) doc.addPage(); const x = X0 + (k % 2) * (LW + GX), y = Y0 + Math.floor(k / 2) * LH;
     doc.setDrawColor(...LINE); doc.roundedRect(x + 1, y + 1, LW - 2, LH - 2, 2, 2);
-    let ty = y + 7; doc.setTextColor(...INK); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-    const tl = doc.splitTextToSize(pdfSafe(plainName(b.r)[0]), LW - 8).slice(0, 2); doc.text(tl, x + 4, ty); ty += tl.length * 4.8;
-    doc.setFontSize(10); doc.text(pdfSafe("Eat on: " + dayOf(start, b.day).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })), x + 4, ty + 0.6); ty += 5;
+    const eat = dayOf(start, b.day), wd = eat.getDay(), TW = LW - 32, sx = x + LW - 14;
+    doc.setFillColor(...DAY_RGB[wd]); doc.roundedRect(x + LW - 24, y + 4, 20, LH - 8, 1.5, 1.5, "F");
+    if (wd === 2 || wd === 6) doc.setTextColor(...INK); else doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text(eat.toLocaleDateString("en-GB", { weekday: "short" }), sx, y + 18, { align: "center" });
+    doc.setFontSize(10); doc.text(eat.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), sx, y + 25, { align: "center" });
+    let ty = y + 8; doc.setTextColor(...INK); doc.setFontSize(12);
+    const tl = doc.splitTextToSize(pdfSafe(plainName(b.r)[0]), TW).slice(0, 2); doc.text(tl, x + 4, ty); ty += tl.length * 4.8;
     doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
-    doc.text(pdfSafe(`Cooked: ${fmtD(+dayOf(start, b.made))}   ${por(b.n)}   ${b.how === "freezer" ? "Freezer -18 °C, thaw in the fridge the day before" : "Fridge 0-4 °C"}`), x + 4, ty + 0.6); ty += 4.6;
-    doc.setFontSize(7.8); doc.setTextColor(...WARN); doc.text(doc.splitTextToSize(pdfSafe("Allergens: " + (b.r.algs.length ? b.r.algs.map((a) => ALG[a]).join(", ") : "none of the 14")), LW - 8).slice(0, 2), x + 4, ty + 0.6); doc.setTextColor(...INK);
+    doc.text(pdfSafe(`Cooked: ${fmtD(+dayOf(start, b.made))}   ${por(b.n)}`), x + 4, ty + 0.6); ty += 4.4;
+    doc.text(pdfSafe(b.how === "freezer" ? "Freezer. Thaw in the fridge the day before" : "Fridge, 0-4 °C"), x + 4, ty + 0.6); ty += 4.6;
+    doc.setFontSize(7.8); doc.setTextColor(...WARN); doc.text(doc.splitTextToSize(pdfSafe("Allergens: " + (b.r.algs.length ? b.r.algs.map((a) => ALG[a]).join(", ") : "none of the 14")), TW).slice(0, 2), x + 4, ty + 0.6); doc.setTextColor(...INK);
   });
   return doc.output("arraybuffer") as ArrayBuffer;
 }

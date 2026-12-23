@@ -19,7 +19,11 @@
   let place = $state<"" | "home" | "work">(r0 === "home" ? "home" : r0 ? "work" : "");
   let picked = $state<Role | "">(r0 === "home" ? "" : r0);
   let people = $state(wk.v.people || 2);
-  async function skip() { if (!role()) await setRole("home"); tour.close(); }
+  // no answer: the link that opened the app says it. A class or a lesson is a student, an order or a prep plan is a cook, the rest cook at home
+  async function skip() {
+    const { tab, view } = router.route, work = tab === "kitchen" && !["week", "sets", "set", "homedish", "session"].includes(view);
+    if (!role()) await setRole(tab === "learn" ? "student" : work ? "cook" : "home"); tour.close();
+  }
   // last card: Fuego dresses for the station picked (tall toque for the chef, neckerchief for the cook, toque for pastry, badge for a student)
   let stVm: any = $state(null);
   $effect(() => { const e = stVm?.enum("station"); if (e) e.value = picked || "none"; });

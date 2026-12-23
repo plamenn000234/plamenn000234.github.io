@@ -11,3 +11,18 @@ const out = mod.SEASONS.map((s) => Object.fromEntries(keep.filter((k) => s[k] !=
 mkdirSync("tools/site-data", { recursive: true });
 writeFileSync("tools/site-data/seasons.json", JSON.stringify(out, null, 0).replace(/\},\{"id"/g, '},\n{"id"') + "\n");
 console.log("tools/site-data/seasons.json:", out.length, "packs");
+
+// Ready sets for a week at home: amounts, one shopping list and the order of work come from the app's own code (core/home.ts), as plain text in two languages
+const stub2 = { name: "stub2", setup(b) { b.onResolve({ filter: /\.svelte$/ }, () => ({ path: "x", namespace: "stub2" })); b.onLoad({ filter: /.*/, namespace: "stub2" }, () => ({ contents: "export const lang={v:'en'};", loader: "js" })); } };
+const h = await build({ entryPoints: ["app/src/core/home.ts"], bundle: true, write: false, format: "esm", platform: "node", plugins: [stub2], logLevel: "error" });
+const H = await import("data:text/javascript;base64," + Buffer.from(h.outputFiles[0].text).toString("base64"));
+const D = await H.loadHome(), L2 = ["en", "es"];
+const two = (f) => L2.map(f);
+const dish = (id) => { const x = D.r[id], t = H.homeTime(x); return { id, art: x.art, k: x.k, n: x.n, min: t.total, act: t.active, nu: x.nu, al: x.al, fz: x.fz,
+  i: x.i.map((i) => ({ n: [i[5], i[6]], g: i[0], a: two((l) => H.ingAmount(i, 1, l)[0]), g2: H.ingAmount(i, 1, "en")[1], home: i[3].includes("p"), eve: i[3].includes("e") })),
+  s: x.s.map((s) => two((l, k) => H.fill(s[5 + k], 1, l))), e: two((l, k) => H.fill(x.e[k], 1, l)), d: x.d }; };
+const setsOut = D.sets.map((s) => { const L = s.r.map((r) => D.r[r]), S = H.session(L), shop = H.shopping(L.map((d) => ({ dish: d, p: H.BASE })));
+  return { id: s.id, n: s.n, x: s.x, min: S.total, act: S.hands, days: H.SET_DAYS, dishes: s.r.map(dish), shop: shop.secs.map((x) => x.map((e) => ({ n: [e.en, e.es], b: two((l) => H.buyText(e, l)) }))), home: shop.home.map((e) => [e.en, e.es]),
+    plan: S.jobs.map((j) => ({ at: H.clock(j.at), d: j.dish, wait: j.wait, oven: j.oven, t: two((l, k) => H.fill(L[j.dish].s[j.step][5 + k], 1, l)) })) }; });
+writeFileSync("tools/site-data/sets.json", "[\n" + setsOut.map((s) => JSON.stringify(s)).join(",\n") + "\n]\n");
+console.log("tools/site-data/sets.json:", setsOut.length, "ready sets");

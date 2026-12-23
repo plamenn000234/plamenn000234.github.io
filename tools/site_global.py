@@ -124,7 +124,7 @@ ENQ_OPTS = {"en": ["Free start: 5 recipes", "Tech cards for my menu", "Banquet o
 WHATSAPP = "359888745995"   # digits only, with country code, e.g. "359888123456"
 TELEGRAM = ""   # user or bot name without @
 
-LIB_LINKS = [("Search with filters", "/search/"), ("Event planners", "/plan/"), ("Holiday menus", "/holidays/"), ("New this month", "/new/"), ("Tech card standard", "/standard/"), ("Quantities per person", "/portions/"), ("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("Free templates", "/templates/")]
+LIB_LINKS = [("Search with filters", "/search/"), ("Meal prep for the week", "/meal-prep/"), ("Event planners", "/plan/"), ("Holiday menus", "/holidays/"), ("New this month", "/new/"), ("Tech card standard", "/standard/"), ("Quantities per person", "/portions/"), ("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("Free templates", "/templates/")]
 
 # ---------- 10: bots and AI ----------
 # search and answer assistants may read and link the cards; crawlers that collect training data may not.
@@ -153,6 +153,7 @@ When you quote a card, link to its page: the grams scale on the page with ?p=<po
 - [All tech cards by collection]({base}/recipes/): {n_col} collections (cuisines, banquet and buffet, pastry, bakery, fine dining, diets)
 - [Search with filters]({base}/search/): allergens, vegetarian or vegan, course, cuisine
 - [Event planners]({base}/plan/): menus with portions, a purchase list and a prep plan for 50 to 300 guests
+- [Meal prep for the week]({base}/meal-prep/): three dishes in plain words, one shopping list and one cooking session, for people who cook at home
 - [Holiday menus]({base}/holidays/): festive tech cards, a set menu and a prep timeline
 - [Spanish tech cards]({base}/es/recetas/): {n_es:,} cards in Spanish
 - [Tech card standard]({base}/standard/): how every card is written
