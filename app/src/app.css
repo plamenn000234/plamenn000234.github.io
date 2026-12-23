@@ -97,7 +97,7 @@ button { cursor: pointer; }
 b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; letter-spacing: -.03em; }
 
 /* layout */
-main { overflow-x: clip; }
+@media (min-width: 700px) { main { overflow-x: clip; } } /* side menu and scrollbar: the band is wider than the column there */
 .page { max-width: var(--maxw); margin: 0 auto; padding: 8px var(--gap) calc(var(--tabh) + var(--sab) + 48px); animation: enter .45s var(--ease) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 /* a screen with the graphite band opens at once: animating every block under it gave each one its own layer on the phone */
