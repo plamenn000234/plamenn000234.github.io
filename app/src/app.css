@@ -78,7 +78,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 700; letter-spacing
 h2 { font-size: 26px; line-height: 1.08; }
 h1, h2 { font-family: var(--f-head); font-stretch: var(--head-w); font-weight: 700; letter-spacing: -.01em; }
 /* screen titles in the letters of the name on the door: Archivo condensed, big and tight */
-h1 { font-size: 36px; line-height: 1.02; } h3 { font-size: 17px; } h4 { font-size: 15px; }
+h1 { font: 800 46px/.98 var(--f-mark); font-stretch: var(--head-w); letter-spacing: -.015em; } h3 { font-size: 17px; } h4 { font-size: 15px; }
 p { margin: 0; text-wrap: pretty; } /* no lone word on the last line (impeccable straggler 13.12) */
 h1, h2, h3 { text-wrap: balance; }
 a { color: var(--accent); text-decoration: none; }

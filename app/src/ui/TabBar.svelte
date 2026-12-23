@@ -24,7 +24,7 @@
 <style>
   /* docked to the edge like the shelf of the pass, the open tab marked by an orange ticket tab (deep analysis 10.12 item 5) */
   .tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); height: calc(var(--tabh) + var(--sab)); padding: 0 4px var(--sab);
-    background: var(--fr); --ink: var(--fr-ink); --muted: var(--fr-mute); --accent: var(--fr-acc); --surface: var(--fr); }
+    background: color-mix(in srgb, var(--fr) 96%, transparent); backdrop-filter: saturate(1.4) blur(16px); --ink: var(--fr-ink); --muted: var(--fr-mute); --accent: var(--fr-acc); --surface: var(--fr); }
   a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; transition: color .2s; -webkit-user-select: none; user-select: none; }
   .pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: var(--r-c); transition: background .25s var(--ease), transform .25s var(--ease-out); }
   a:active .pill { transform: scale(.9); }
