@@ -15,7 +15,7 @@
 <style>
   .top { position: sticky; top: 0; z-index: 20; padding-top: var(--sat); background: var(--fr); --ink: var(--fr-ink); --muted: var(--fr-mute); --sunk: var(--fr-2); --accent: var(--fr-acc); }
   /* screens without a big head: the rail closes the bar itself */
-  .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: var(--rail); }
+  .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: var(--rail); box-shadow: var(--rail-e); }
   :global(:root:has(:is(.mast, .page .back))) .top::after { display: none; }
   .in { max-width: var(--maxw); margin: 0 auto; padding: 10px var(--gap); display: flex; align-items: center; gap: 12px; }
   .logo { display: flex; align-items: center; gap: 8px; color: var(--ink); flex: none; }

@@ -80,7 +80,7 @@
   .tour { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: calc(var(--sat) + 16px) 16px calc(var(--sab) + 16px); background: color-mix(in srgb, #000 55%, transparent); animation: fade .25s var(--ease); }
   @keyframes fade { from { opacity: 0; } }
   .card { width: min(440px, 100%); background: var(--surface); color: var(--ink); border-radius: var(--r); overflow: hidden; box-shadow: var(--sh-3); touch-action: pan-y; }
-  .hero { position: relative; height: 96px; background: var(--fr); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 22px 24px; } .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--rail); }
+  .hero { position: relative; height: 96px; background: var(--fr); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 22px 24px; } .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--rail); box-shadow: var(--rail-e); }
   .fz { margin: 0 -6px -8px 0; }
   .brand { color: var(--fr-ink); font: 800 44px/.9 var(--f-mark); letter-spacing: -.015em; }
   .wh { display: grid; gap: 10px; } .wh button { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px 14px 12px 10px; border: 0; border-radius: var(--r); background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); text-align: left; } .wh button:active { box-shadow: inset 0 0 0 2px var(--accent); }
