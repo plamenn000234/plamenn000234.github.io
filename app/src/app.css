@@ -102,6 +102,15 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 /* a screen with the graphite band opens at once: animating every block under it gave each one its own layer on the phone */
 .page:has(> :is(.mast, .back)) { animation: none; }
+.stack { display: grid; gap: 14px; }
+.sec { margin-top: 36px; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sec-h h2 { font-size: 24px; }
+.sec-h a, .sec-h small { font-size: 13px; }
+.sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+@media (min-width: 981px) { .page { padding-bottom: 48px; } }
+
 /* the pass: the head of a main screen sits in the graphite band, and the steel ticket rail closes it. Tickets hang from the rail (.hang). */
 .mast { position: relative; z-index: 1; margin: -8px 0 26px; padding: 22px 0 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; color: var(--fr-ink); background: var(--fr);
   --ink: var(--fr-ink); --muted: var(--fr-mute); --accent: var(--fr-acc); }
