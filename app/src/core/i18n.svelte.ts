@@ -26,5 +26,7 @@ export function tp(s: string): string {
   for (const sep of [": ", ", "]) { const i = s.lastIndexOf(sep); if (i > 0 && d[s.slice(i)] != null) return s.slice(0, i) + d[s.slice(i)]; }
   return s;
 }
+/** " (≈ ½ tsp)" from util.spoons, in the interface language. */
+export const spoonText = (s: string) => (lang.v === "es" ? s.replace("tbsp", "cda").replace("tsp", "cdta").replace("a pinch", "una pizca") : s);
 /** Locale for day and month names in the interface (numbers stay in the English kitchen format). */
 export const dloc = () => (lang.v === "es" ? "es-ES" : "en-GB");

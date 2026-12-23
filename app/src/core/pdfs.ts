@@ -7,6 +7,7 @@ import { withF } from "./region";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, madeWith } from "./files";
 import { dayPlan, prepDetail, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
+import { dayOf, plainName, type Box } from "./week";
 import { checkOf, cardVer, STANDARD_ED } from "./checks.svelte";
 
 const INK: [number, number, number] = [20, 23, 27], ACC: [number, number, number] = [217, 72, 15], BAND: [number, number, number] = [241, 243, 245];
@@ -192,6 +193,23 @@ export async function prepPdf() {
     y += 5;
   });
   madeWith(doc);
+  return doc.output("arraybuffer") as ArrayBuffer;
+}
+
+/** Labels for the boxes of My week: one per dish and evening, on the same A4 sheet. */
+export async function weekLabelsPdf(B: Box[], start: string) {
+  if (!B.length) return null;
+  const doc = await pdfDoc(); const LW = 99.1, LH = 38.1, X0 = 4.65, Y0 = 15.15, GX = 2.5;
+  B.forEach((b, i) => {
+    const k = i % 14; if (i && !k) doc.addPage(); const x = X0 + (k % 2) * (LW + GX), y = Y0 + Math.floor(k / 2) * LH;
+    doc.setDrawColor(...LINE); doc.roundedRect(x + 1, y + 1, LW - 2, LH - 2, 2, 2);
+    let ty = y + 7; doc.setTextColor(...INK); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
+    const tl = doc.splitTextToSize(pdfSafe(plainName(b.r)[0]), LW - 8).slice(0, 2); doc.text(tl, x + 4, ty); ty += tl.length * 4.8;
+    doc.setFontSize(10); doc.text(pdfSafe("Eat on: " + dayOf(start, b.day).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })), x + 4, ty + 0.6); ty += 5;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
+    doc.text(pdfSafe(`Cooked: ${fmtD(+dayOf(start, b.made))}   ${por(b.n)}   ${b.how === "freezer" ? "Freezer -18 °C, thaw in the fridge the day before" : "Fridge 0-4 °C"}`), x + 4, ty + 0.6); ty += 4.6;
+    doc.setFontSize(7.8); doc.setTextColor(...WARN); doc.text(doc.splitTextToSize(pdfSafe("Allergens: " + (b.r.algs.length ? b.r.algs.map((a) => ALG[a]).join(", ") : "none of the 14")), LW - 8).slice(0, 2), x + 4, ty + 0.6); doc.setTextColor(...INK);
+  });
   return doc.output("arraybuffer") as ArrayBuffer;
 }
 

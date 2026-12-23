@@ -55,6 +55,32 @@ await test("lesson diagrams: pictures load, no page errors, no sideways scroll",
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("my week: any recipe, cook once, freezer and fridge, plan, shopping, labels", async () => {
+  const p = await page(); await p.goto(BASE + "#week"); await ready(p); await p.waitForSelector("h1:has-text('My week')");
+  const add = async (q, name) => { await p.fill(".add input", q); await p.locator(".hits button", { hasText: name }).first().click(); await p.waitForSelector(".ln:has-text('" + name + "')"); };
+  // the plain English name leads, the French one stays under it
+  await add("joues de boeuf", "Braised Beef Cheeks"); assert((await p.locator(".ln .lt small").first().innerText()).includes("Joues de Bœuf"), "original name lost");
+  assert(await p.locator(".ln .dd button[aria-pressed=true]").count() === 2, "a dish that keeps should take two evenings");
+  await add("minute steak frites", "Minute Steak Frites");
+  const st = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).items.map((x) => x.days)); assert(JSON.stringify(st) === "[[1,2],[3]]" || JSON.stringify(st) === "[[1,2],[4]]", "days " + JSON.stringify(st));
+  await p.locator(".ln").first().locator(".dd button").nth(6).click(); assert((await p.locator(".ln .st").first().innerText()).includes("from the freezer"), "no freezer for a late evening");
+  await noHScroll(p);
+  await p.click(".seg button:has-text('Plan')"); await p.waitForSelector("text=in the freezer"); await p.waitForSelector("text=thaw");
+  await p.locator(".pd li button").first().click(); assert(await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).done.length) === 1, "tick not saved");
+  const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), p.click("text=Print labels")]); assert(/Labels/.test(dl.suggestedFilename()), "no labels file");
+  await p.click(".seg button:has-text('Shopping')"); assert(await p.locator(".shop li").count() > 10, "short shopping list"); await noHScroll(p);
+  await p.goto(BASE + "#today"); await p.waitForSelector(".wkt:has-text('My week')");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("recipe: add to my week, small batches show spoons", async () => {
+  const p = await page({ vp: { width: 360, height: 780 } }); await p.goto(BASE + "#r-6f0f657e"); await ready(p); await p.waitForSelector(".ing");
+  await p.click(".scaler .qk button:has-text('2') >> nth=0"); assert(/tsp|pinch/.test(await p.locator(".ing").first().innerText() + await p.locator(".body").innerText()), "no spoons at 2 portions");
+  await p.click(".wkl button"); await p.waitForSelector(".wkl a[href='#week']"); await noHScroll(p);
+  await p.click(".scaler .qk button:has-text('100')"); assert(!/tsp/.test(await p.locator(".body").innerText()), "spoons at 100 portions");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("menu idea: format, suggest, lock, shuffle, swap, add to the order", async () => {
   const p = await page(); await p.goto(BASE + "#kitchen"); await ready(p);
   await p.click("text=Suggest a menu"); await p.waitForSelector("h1:has-text('Suggest a menu')");
