@@ -98,7 +98,7 @@
 @ Reheat in the gravy, covered, until steaming all the way through. | Recalienta en la salsa, tapado, hasta que humee por completo.
 + Boiled or mashed potatoes | Patatas cocidas o puré
 
-=== kartoffelsuppe | c1a06fd2 | canteen | German potato soup with sausages | Sopa alemana de patata con salchichas
+=== kartoffelsuppe | c1a06fd2 | soup | German potato soup with sausages | Sopa alemana de patata con salchichas
 600 | 4 | 3 | Floury potatoes | Patatas harinosas | potato
 100 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -167,7 +167,7 @@
 @ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
 + Rice | Arroz
 
-=== ginataang | 7fb36a5e | bowlfood | Squash, green beans and prawns in coconut milk | Calabaza, judías verdes y gambas con leche de coco
+=== ginataang | 7fb36a5e | soup | Squash, green beans and prawns in coconut milk | Calabaza, judías verdes y gambas con leche de coco
 600 | 1 small | 3 | Butternut squash | Calabaza cacahuete | butternut squash
 200 | | 3 | Green beans | Judías verdes | green beans
 300 | | 1 | Raw prawns, peeled | Gambas crudas peladas | raw prawns
