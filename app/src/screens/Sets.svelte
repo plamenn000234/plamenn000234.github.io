@@ -6,7 +6,7 @@
   import EatBar from "../ui/EatBar.svelte";
   import PastWeeks from "../ui/PastWeeks.svelte";
   import { eat, home } from "../core/weekState.svelte";
-  import { eatsAll, fitSet } from "../core/eat";
+  import { eatsAll, fitSet, fitSets } from "../core/eat";
   import { R } from "../core/catalog";
   import { session, type HomeData, type HomeSet } from "../core/home";
   import { router } from "../core/router.svelte";
@@ -19,7 +19,7 @@
   let on = $state<number>(kept.on ?? 0);
   $effect(() => { kept.on = on; });
   // sets that fit as they are, then those with one dish changed; what is left needs two or three changes and opens on a tap
-  const fit = $derived.by(() => { const d = home.d; return d ? d.sets.map((s) => ({ s, f: fitSet(d, s, eat.v) })).filter((x) => x.f.ok).sort((a, b) => a.f.out.length - b.f.out.length) : []; });
+  const fit = $derived.by(() => { const d = home.d; return d ? fitSets(d, eat.v) : []; });
   const lists = $derived.by(() => { const d = home.d; return d ? SHOW.map(([, f]) => fit.filter((x) => f(d, x.s))) : []; });
   const near = $derived((lists[on] || []).filter((x) => x.f.out.length < 2)), far = $derived((lists[on] || []).filter((x) => x.f.out.length > 1));
   let more = $state<boolean>(kept.more ?? false);

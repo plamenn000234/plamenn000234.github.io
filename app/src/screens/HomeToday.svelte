@@ -13,7 +13,8 @@
   import { recipeOfDay } from "../core/daypick";
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
-  import { home, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
+  import { eat, home, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
+  import { fitSets } from "../core/eat";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
@@ -51,8 +52,8 @@
   let first = ""; try { first = localStorage.getItem("bb-first") || ""; if (!first) localStorage.setItem("bb-first", now.toISOString().slice(0, 10)); } catch {}
   const day2 = !!first && first < now.toISOString().slice(0, 10);
   const ask = $derived(!cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
-  // two sets a day on the first screen, another two tomorrow
-  const two = $derived.by(() => { const s = home.d?.sets || [], k = Math.floor(Date.now() / 864e5); return s.length ? [s[(k * 2) % s.length], s[(k * 2 + 1) % s.length]] : []; });
+  // a few sets on the first screen, others tomorrow; first those that this table eats as they are. The third fills the row on a wide screen.
+  const few = $derived.by(() => { if (!home.d) return []; const a = fitSets(home.d, eat.v), near = a.filter((x) => x.f.out.length < 2), s = near.length > 2 ? near : a, k = Math.floor(Date.now() / 864e5) * 3; return s.length > 3 ? [0, 1, 2].map((i) => s[(k + i) % s.length].s) : s.map((x) => x.s); });
 </script>
 <div class="page">
   <div class="mast"><p class="dt">{date}</p><h1>{weekday}</h1>
@@ -76,7 +77,7 @@
 
   {#if sent && guest.v}<section class="sec"><a class="ln" href="#list-{guest.v.id}"><Icon name="tab-order" size={20} /><span><b>{tx("Shared list")}</b><small>{sentLeft > 0 ? sentLeft + " " + tx("left to buy") : tx("Everything is in the basket")}</small></span><Icon name="fwd" size={16} /></a></section>{/if}
 
-  {#if home.d && two.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each two as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
+  {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 
   <section class="sec"><div class="sec-h"><h2>{tx("Every recipe")}</h2><a href="#recipes">{tx("All recipes")}</a></div>
     <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></a>{/each}</div>
@@ -99,7 +100,7 @@
   .ck { flex: none; width: 44px; min-height: 48px; margin-left: -8px; border: 0; background: none; display: grid; place-items: center; align-content: start; padding-top: 11px; } .ck i { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink); color: #fff; } .got .ck i { background: var(--ok); box-shadow: none; } .got b { color: var(--muted); text-decoration: line-through; }
   .nx { display: grid; gap: 8px; } .nx a { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 15.5px; min-height: 36px; } .nx small { margin-left: auto; color: var(--muted); font-size: 13px; }
   .nw { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; font-size: 14.5px; color: var(--ink-2); } .nw p { flex: 1 1 240px; } .nw b { color: var(--ink); }
-  .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+  .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (max-width: 1059px) { .gr > :global(:nth-child(3)) { display: none; } }
   .cat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; margin-bottom: 18px; } .cat a { display: grid; justify-items: center; text-align: center; color: var(--ink); } .cat img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .cat b { font: 600 14.5px/1.2 var(--f-display); } .cat small { font-size: 13px; color: var(--muted); }
   @media (min-width: 700px) { .cat { grid-template-columns: repeat(9, minmax(0, 1fr)); } .rl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .tk { max-width: 720px; } }
   .ln { display: flex; align-items: center; gap: 14px; padding: 12px 2px; color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); } .ln:first-child, .cat + .ln { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); } .ln span:not(:global(.dish)) { flex: 1; min-width: 0; display: grid; } .ln b { font: 600 16px/1.25 var(--f-display); } .ln small { font-size: 13.5px; color: var(--muted); } .ln > :global(svg:last-child) { color: var(--muted); }

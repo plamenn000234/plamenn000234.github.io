@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
 import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData } from "../../src/core/home";
-import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
+import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, fitSets, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
 import { setRegion, withUS } from "../../src/core/region";
 const D = data as unknown as HomeData;
 const E = (no = "", al: number[] = []): Eat => ({ no, al });
@@ -23,6 +23,12 @@ describe("sets for a table", () => {
       f.r.forEach((id, i) => { expect(fits(D.r[id], e), `${s.id} ${D.r[id].k}`).toBe(true); expect(canServe(D.r[id], SET_DAYS[i])).toBe(true); expect(D.r[id].c).toBeUndefined(); });
       expect(f.out).toHaveLength(s.r.filter((id) => !fits(D.r[id], e)).length);
     }
+  });
+  it("come in the order of fewest changes, without sets that cannot be fitted", () => {
+    expect(fitSets(D, E()).map((x) => x.s.id)).toEqual(D.sets.map((s) => s.id));
+    const v = fitSets(D, E("v")), n = v.map((x) => x.f.out.length);
+    expect(v.length).toBeGreaterThan(3); expect(n[0]).toBe(0); expect(n).toEqual([...n].sort((a, b) => a - b));
+    for (const { f } of v) for (const id of f.r) expect(D.r[id].dt).toBeGreaterThan(0);
   });
   it("stay as written when everything is eaten", () => { for (const s of D.sets) expect(fitSet(D, s, E())).toEqual({ r: s.r, out: [], ok: true }); });
   it("can always be cooked in one go, also after any first swap", () => {

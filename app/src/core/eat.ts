@@ -77,6 +77,8 @@ function work(d: HomeData, s: HomeSet, eat: Eat): Fitted {
   });
   return { r, out, ok };
 }
+/** The sets this table can eat, those with the fewest changed dishes first. */
+export const fitSets = (d: HomeData, e: Eat) => d.sets.map((s) => ({ s, f: fitSet(d, s, e) })).filter((x) => x.f.ok).sort((a, b) => a.f.out.length - b.f.out.length);
 /** The ids in the address of a set ("?d=a,b,c") when they are three known dishes that suit their evenings. */
 export function pickIds(d: HomeData, q: string | null): string[] | null {
   const a = (q || "").split(",");
