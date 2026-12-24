@@ -13,8 +13,9 @@
   import { recipeOfDay } from "../core/daypick";
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
-  import { eat, home, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
+  import { cooked as cookedWeeks, eat, home, nextStart, south, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
+  import { plusDays, yearWeeks } from "../core/year";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, dayTitle, isOver, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
@@ -45,6 +46,7 @@
   const cookDay = $derived(dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long" }));
   const cooked = $derived(tasks.some((t) => t.kind === "cook" && t.r.home) && tasks.every((t) => t.kind !== "cook" || got.has(t.k)));
   function tick(k: string) { w.done = got.has(k) ? w.done.filter((x) => x !== k) : [...w.done, k]; wk.save(); }
+  const year = $derived(home.d ? yearWeeks(home.d, plusDays(nextStart(), 1), south.v, eat.v)[0] : undefined);
   let q = $state("");
   const go = (e: Event) => { e.preventDefault(); router.go("#recipes" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "")); };
   const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter(([i, n]) => n > 0 && i <= 9 && i !== 7).slice(0, 9);
@@ -81,6 +83,8 @@
 
   {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 
+  {#if year}<section class="sec yl"><a class="ln" href="#year"><Icon name="week" size={20} /><span><b>{tx("52 weeks of dinners")}</b><small>{tx("Next week")}: {loc(year.s.n, lang.v)}</small></span><i class="num" aria-label="{cookedWeeks().n} {tx('of 52 weeks cooked')}">{cookedWeeks().n}/52</i><Icon name="fwd" size={16} /></a></section>{/if}
+
   {#if home.ready}<section class="sec"><div class="sec-h"><h2>{tx("Every recipe")}</h2><a href="#recipes">{tx("All recipes")}</a></div>
     <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></a>{/each}</div>
     <a class="ln" href="#recipes-have"><Icon name="kitchen" size={20} /><span><b>{tx("What can I cook?")}</b><small>{tx("Name what is in the fridge and see the recipes that use it")}</small></span><Icon name="fwd" size={16} /></a>
@@ -105,5 +109,6 @@
   .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (max-width: 993px) { .gr > :global(:nth-child(3)) { display: none; } }
   .cat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; margin-bottom: 18px; } .cat a { display: grid; justify-items: center; text-align: center; color: var(--ink); } .cat img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .cat b { font: 600 14.5px/1.2 var(--f-display); } .cat small { font-size: 13px; color: var(--muted); }
   @media (min-width: 700px) { .cat { grid-template-columns: repeat(9, minmax(0, 1fr)); } .rl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .tk { max-width: 720px; } } @media (min-width: 981px) { .tk.wide { max-width: none; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; } .wide .nx { gap: 4px; } }
+  .yl i { font-style: normal; font-size: 15px; font-weight: 600; }
   .ln { display: flex; align-items: center; gap: 14px; padding: 12px 2px; color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); } .ln:first-child, .cat + .ln { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); } .ln span:not(:global(.dish)) { flex: 1; min-width: 0; display: grid; } .ln b { font: 600 16px/1.25 var(--f-display); } .ln small { font-size: 13.5px; color: var(--muted); } .ln > :global(svg:last-child) { color: var(--muted); }
 </style>

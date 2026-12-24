@@ -34,7 +34,8 @@
     <div class="gr">{#each more || !near.length ? [...near, ...far] : near as { s } (s.id)}<SetCard {s} {d} />{/each}</div>
     {#if far.length && near.length && !more}<button class="far" onclick={() => (more = true)}>{tx("Sets with more changes")} <small>{far.length}</small></button>{/if}
     {#if !near.length && !far.length}<p class="note no">{tx(eatsAll(eat.v) ? "No set here yet." : "No set fits all of this. Take one answer off, or build the week yourself.")}</p>{/if}{/if}
-  {#if home.d}<a class="lib" href="#dinners"><span><b>{tx("All home dishes")}</b><small>{Object.keys(home.d.r).length} {tx("dishes one by one, with a search by product")}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  {#if home.d}<a class="lib" href="#year"><span><b>{tx("52 weeks of dinners")}</b><small>{tx("Every week of the year has its own set")}</small></span><Icon name="fwd" size={16} /></a>
+    <a class="lib l2" href="#dinners"><span><b>{tx("All home dishes")}</b><small>{Object.keys(home.d.r).length} {tx("dishes one by one, with a search by product")}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if home.ready}<a class="lib l2" href="#recipes"><span><b>{tx("Build your own week")}</b><small>{tx("Any of the")} {R.length.toLocaleString("en")} {tx("recipes can go into a week")}</small></span><Icon name="fwd" size={16} /></a>{/if}
 </div>
 <style>

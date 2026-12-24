@@ -12,7 +12,9 @@ export type HomeStep = [act: number, wait: number, oven: number, par: number, in
 export interface HomeDish { k: string; art: string; n: [string, string]; i: HomeIng[]; s: HomeStep[]; e: [string, string]; d: [string, string] | null; l: [string, string] | null; al: number[]; dt: number; /** meats and alcohol in it: p pork, b beef, l lamb, c chicken and turkey, f fish, a alcohol */ m: string; nu: [number, number, number, number]; fz: number; /** b breakfast, s something sweet: goes beside a week of dinners, not in place of one */ c?: "b" | "s"; /** hours in the fridge when the card allows more than two days */ kp?: number; /** sides that suit it, the usual one first */ sd?: string[] }
 export interface HomeSet { id: string; n: [string, string]; x: [string, string]; r: [string, string, string] }
 /** `r` by library card id, `sd` = quick sides cooked that evening, by slug. */
-export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish> }
+/** 52 weeks: which set belongs to which ISO week, north and south of the equator; `w` = the occasion of a week in the year `yr`. */
+export interface YearPlan { yr: number; n: string[]; s: string[]; w: Record<string, [string, string]> }
+export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish>; y?: YearPlan }
 
 /** The recipes are written for this many portions. */
 export const BASE = 4;

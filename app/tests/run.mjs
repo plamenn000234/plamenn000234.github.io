@@ -752,6 +752,19 @@ await test("home recipes in the US: pounds, cups, inches and °F, grams beside t
   assert(/in\)/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("at home: 52 weeks of dinners, the coming week on top, one tap puts a set into the week", async () => {
+  const p = await page({ init: () => { if (localStorage.getItem("bb-role")) return; localStorage.setItem("bb-role", '"home"'); const d = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10); localStorage.setItem("bb-weeks", JSON.stringify([14, 21, 28].map((n, i) => ({ start: d(n), people: 2, set: ["comfort", "curry", "asian"][i], items: [] })))); } });
+  await p.goto(BASE + "#today"); await ready(p); await p.click("a[href='#year']"); await p.waitForSelector(".mt li"); assert(await p.locator(".mt li").count() === 51 && await p.locator(".tk52 .on").count() === 3, "weeks"); await noHScroll(p);
+  assert(await p.locator(".mt li:has-text('Cooked on')").count() >= 3, "cooked sets are not marked");
+  const name = await p.locator(".tk .set > b").innerText(); await p.click(".tk .btn"); await p.waitForFunction(() => location.hash === "#week");
+  const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.items.length === 3 && w.set, "the set is not in the week");
+  await p.goto(BASE + "#year"); await p.waitForSelector(".tk .btn:has-text('Open my week')"); assert(await p.locator(".tk .set > b").innerText() === name, "another set on top");
+  // a week with dishes is replaced on the second tap only
+  const b = p.locator(".mt li button").nth(5); await b.click(); assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set)) === w.set, "replaced on one tap"); await p.waitForSelector(".arm button:has-text('Replace')"); await noHScroll(p); await b.click(); await p.waitForFunction((s) => JSON.parse(localStorage.getItem("bb-week")).set !== s, w.set);
+  // the other half of the world: the year starts half a year later
+  await p.goto(BASE + "#year"); await p.waitForSelector(".hs"); const a = await p.locator(".mt li b").first().innerText(); await p.click(".hs button:has-text('July')"); await p.waitForFunction((x) => document.querySelector(".mt li b").textContent !== x, a); assert(await p.evaluate(() => localStorage.getItem("bb-south")) === "true", "not kept");
+});
+
 await test("at home: the tour asks where you cook, the menu changes, every recipe stays", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.click(".tour .wh .home"); await p.click("text=Choose a set"); await p.waitForSelector("a[href='#set-comfort']");
   const tabs = (await p.locator("nav.tabs a > span:not([class])").allInnerTexts()).slice(0, 4).join(); assert(tabs === "Home,My week,Recipes,Tools", "tabs: " + tabs);
