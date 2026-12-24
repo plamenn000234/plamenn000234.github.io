@@ -1,0 +1,224 @@
+@@ 467d3f14
+r garnish per bowl. Served with it but not in this card's allergens: fried dough sticks (1 Gluten). => garnish per bowl.
+@@ 4270f805
+q Yield 500 => 400
+r 50 g per portion => 40 g per portion
+pg 40
+@@ b23ca929
+r 15 g per portion => 12 g per portion
+pg 12
+@@ f4757d7f
+r 1 egg in quarters => ½ egg
+@@ b9fd38c0
+pg 360
+@@ eb32bec1
+pg 330
+@@ ff520249
+r 60 g jicama => 35 g jicama and carrot
+@@ 2bd9f7cc
+w sesame
+@@ b7de6b9f
+r Pour 50 g hot coffee => Pour 100 g hot coffee
+@@ a5a63bb6
+w bread
+pg 300
+@@ 61b7370d
+r 4 g soft butter and 6 g finely => 2 g soft butter and 3 g finely
+@@ 45bd8923
+pg 340
+@@ b70c3db1
+r 80 g tuna over 40 g avocado, 25 g mayo => 90 g tuna over 40 g avocado, 30 g mayo
+pg 175
+@@ e3cde91b
+r 160 g picadillo => 180 g picadillo
+@@ a87f57b0
+r 220 g portion => 300 g portion
+pg 300
+@@ 58ca73ce
+r 90 g square => 120 g square
+pg 120
+@@ 8477c8cb
+pg 325
+@@ b8e439d6
+n* 20
+@@ 8849716f
+r 100 g noodles per bowl => 250 g noodles per bowl
+q Yield 1800 => 3000
+w kimchi
+pg 600
+@@ 2002b1b4
+r 100 g beef on => 110 g dressed beef on
+pg 160
+@@ c45e4e85
+r ≈ 450 g per guest => ≈ 620 g per guest
+pg 620
+@@ c93f38d5
+w kimchi
+@@ ea6a34cb
+w doenjang soup, kimchi
+@@ 97fb792f
+w pita
+@@ 1babf239
+w vermicelli rice
+@@ ec19aea7
+r Roll 10 g filling => Roll 17 g filling
+q Yield 2000 => 1900
+pg 190
+@@ 92c463e5
+r (≈ 420 g per guest) => (≈ 490 g per guest)
+w hummus
+pg 490
+@@ 538d1206
+pg 185
+@@ 322c0358
+r 2 pav per portion => 2 pav per guest
+@@ 0b4a0a97
+r 2 buns (90 g) per portion => 2 buns (90 g) per guest
+@@ c41f55be
+pg 55
+@@ 46c83a01
+r Boil eggs 10 min; cool; quarter. => Boil eggs 10 min; cool; halve.
+r Fill with 55 g pork and a quarter egg => Fill with 65 g pork and half an egg
+pg 170
+@@ c8fd8bcd
+pg 95
+@@ 842a9f14
+pg 27
+@@ bb6f9c86
+r topped with 3 g emulsion => topped with 5 g emulsion
+pg 22
+@@ 61641818
+pg 25
+@@ 4df5b103
+r with 4 g rémoulade => with 6 g rémoulade
+pg 26
+@@ f3bb606e
+pg 18
+@@ c90f0f61
+r 60 g soba, 60 g salsa => 75 g soba, 70 g salsa
+q Yield 1700 => 1450
+pg 285
+@@ 23fd0f42
+r 150 g beef on => 130 g beef on
+@@ 29178161
+r 150 g pork => 140 g pork
+@@ 076e5dc0
+r 300 g chilli => 340 g chilli
+q Yield 3800 => 3400
+pg 440
+@@ 7e483143
+pg 620
+@@ 67095004
+swap Turkey mince 1400 => Chicken mince
+@@ 6def3704
+r Place 4 g balls => Place 3 g balls
+@@ 6e44259b
+r 320 g in a warm bowl => 280 g in a warm bowl
+pg 280
+@@ 464e45f5
+r 260 g in a warm bowl => 230 g in a warm bowl
+pg 230
+@@ da46e2a0
+r fill 12 g into => fill 18 g into
+pg 28
+@@ d3dc7115
+pg 36
+@@ 21082fe1
+r 300 g in a hot pan => 230 g in a hot pan
+pg 230
+@@ ad8c057f
+r Discard after 4 h hot hold => Discard after 2 h hot hold
+w biscuit
+@@ 947ad2cd
+r Discard after 4 h hot hold => Discard after 2 h hot hold
+@@ 8d59ce1d
+r Pour 100 g pandan batter => Pour 210 g pandan batter
+r add 100 g rose => add 210 g rose
+pg 63
+@@ cf462abe
+a 0 Vanilla ice cream 480
+@@ ee92b003
+q Peaches 1000 => 1500
+q Yield 1100 => 1550
+r 15 g crumble => 25 g crumble
+pg 225
+@@ 8828a082
+r 1 slice (130 g) => 1 slice (150 g)
+pg 150
+@@ 1386e1f4
+pg 210
+@@ 645287b4
+r 300 g in a bowl => 255 g in a bowl
+pg 255
+@@ 532a27af
+r 120 g beetroot => 95 g beetroot
+pg 220
+@@ d9a205a0
+r 45 g per guest => 38 g per guest
+pg 38
+@@ 3323932d
+r with 40 g warm => with 20 g warm
+pg 200
+@@ 241e143a
+n* 14
+q Yield 8000 => 5600
+name Pork Spare Rib Yield Test · 10 kg Spare Ribs → St Louis Cut 14 × 400 g Cooked Portions
+@@ fc2e5c3a
+r 45 g buttercream per => 38 g buttercream per
+pg 38
+@@ 9103d030
+pg 68
+@@ 6df5e26f
+r 300 g box => 220 g box
+pg 220
+@@ bd136931
+r 3 falafel (75 g), 60 g hummus, 150 g tabbouleh => 3 falafel (68 g), 30 g hummus, 70 g tabbouleh
+r 290 g box => 170 g box
+q Yield 4200 => 5000
+pg 170
+@@ 7bd49ff3
+q Eggs 1500 => 2500
+@@ b72b23ae
+r (never above 40 °C or it kills nothing but loses aroma) => (never above 40 °C: it loses its aroma)
+@@ 5dda3a47
+q Curing salt No. 1 (6.25 % sodium nitrite) 2.2 => 2.1
+r 2.2 g curing salt => 2.1 g curing salt
+r = 81 mg/kg => = 77 mg/kg
+@@ 5ff32c24
+q Curing salt No. 1 (6.25 % sodium nitrite) 1.5 => 1.4
+r 1.5 g curing salt => 1.4 g curing salt
+r = 82 mg/kg => = 80 mg/kg
+@@ e7c44ec3
+r 150 g slice => 210 g slice
+pg 210
+@@ 80f05b68
+n* 10
+pg 130
+@@ a9e74c63
+r 100 g dough per portion => 88 g dough per portion
+pg 88
+@@ 0a21d650
+r 400 g bowl => 475 g bowl
+pg 475
+@@ e3dafbb6
+r 300 g with coriander => 380 g with coriander
+pg 380
+@@ 24f3e6d3
+pg 400
+@@ bf07bfae
+r 60 g portion => 46 g portion
+pg 46
+@@ c86ae3e7
+pg 185
+@@ 7d3cdf97
+q Curing salt No. 1 (6.25 % sodium nitrite) 4.9 => 4.8
+r 4.9 g curing salt => 4.8 g curing salt
+r = 81 mg/kg => = 79 mg/kg
+@@ ea57b889
+q Curing salt No. 1 (6.25 % sodium nitrite) 5.8 => 5.7
+r 5.8 g curing salt => 5.7 g curing salt
+r = 81 mg/kg => = 79 mg/kg
+@@ 7a563bbd
+q Curing salt No. 1 (6.25 % sodium nitrite) 2.6 => 2.5
+r 2.6 g curing salt => 2.5 g curing salt
+r = 81 mg/kg => = 78 mg/kg
