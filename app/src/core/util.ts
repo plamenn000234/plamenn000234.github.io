@@ -40,6 +40,19 @@ export function spoons(name: string, g: number) {
   const fr = (x: number) => { const q = Math.max(1, Math.round(x * 4)), w = Math.floor(q / 4); return (w || "") + ["", "¼", "½", "¾"][q % 4]; };
   return t < 2.8 ? ` (≈ ${fr(t)} tsp)` : ` (≈ ${fr(Math.round((t / 3) * 2) / 2)} tbsp)`;
 }
+/** Vegetables and fruit in pieces for a home kitchen: " (≈ 2)", " (≈ 3 cloves)". Grams of one medium piece, trimmed. */
+const PIECE: [RegExp, number, string?][] = [
+  [/^garlic( cloves?)?$/, 5, "clove"], [/^celery( (stalks?|sticks?))?$/, 40, "stick"], [/^(red |white |yellow )?onions?$/, 120], [/^(banana )?shallots?$/, 35], [/^spring onions?$/, 15], [/^leeks?$/, 150], [/^carrots?$/, 80], [/^parsnips?$/, 120],
+  [/^((floury|waxy) )?potato(es)?$/, 150], [/^sweet potato(es)?$/, 260], [/^(ripe )?tomato(es)?$/, 110], [/^(red|green|yellow) peppers?$/, 150], [/^courgettes?$/, 200], [/^aubergines?$/, 270], [/^cucumbers?$/, 250], [/^((green|dessert) )?apples?$/, 165], [/^(bramley|cooking) apples?$/, 200], [/^pears?$/, 170], [/^(ripe )?bananas?$/, 115], [/^avocados?$/, 150], [/^mango(es)?$/, 250], [/^beetroots?$/, 150], [/^fennel( bulbs?)?$/, 230], [/^red chill(i|ies)$/, 15],
+];
+const CUT = /,? \(?(ripe|floury|waxy|peeled|fresh|raw|medium|firm|diced|finely diced|fine dice|chopped|finely chopped|sliced|finely sliced|thinly sliced|minced|crushed|grated|brunoise|julienne|rough cut|roughly chopped|halved|quartered|unpeeled|trimmed|net)\)?$/;
+export function vegPcs(name: string, g: number) {
+  let n = name.toLowerCase(); for (let i = 0; i < 3; i++) n = n.replace(CUT, "");
+  const x = PIECE.find(([re]) => re.test(n)); if (!x || !isFinite(g) || g <= 0) return "";
+  const k = g / x[1]; if (k < 0.2 || k > 24) return "";
+  const q = x[2] || k >= 4 ? Math.max(1, Math.round(k)) : Math.max(0.25, k < 0.4 ? 0.25 : Math.round(k * 2) / 2), w = Math.floor(q), t = (w || "") + (q - w === 0.5 ? "½" : q - w === 0.25 ? "¼" : "");
+  return ` (≈ ${t}${x[2] ? " " + x[2] + (q > 1 ? "s" : "") : ""})`;
+}
 /** "1 portion", "10 portions". */
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
 /** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */

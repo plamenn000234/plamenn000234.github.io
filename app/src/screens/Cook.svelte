@@ -7,7 +7,7 @@
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
   import { byId, detail, type Detail } from "../core/catalog";
-  import { part, fmtG, por, spoons } from "../core/util";
+  import { part, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
@@ -19,7 +19,7 @@
   const r = $derived(byId.get(id));
   const p = $derived(Math.max(1, Number(router.route.q.get("p")) || r?.N || 1));
   const f = $derived(r ? p / r.N : 1);
-  const small = (n: string, g: number) => (p <= 12 ? spoonText(spoons(n, g)) : "");
+  const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g) || (who.home ? vegPcs(n, g) : "")) : "");
   const note = $derived(noteOf(id));
   let d = $state<Detail | null>(null), i = $state(0), showIng = $state(false), awake = $state(false);
   $effect(() => { const rr = r; if (rr) detail(rr).then((x) => (d = x || { c: [] })).catch(() => (d = { c: [] })); });

@@ -24,7 +24,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, webUrl, type Detail, type Recipe } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { part, fmtG, por, eggPcs, spoons } from "../core/util";
+  import { part, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
@@ -80,7 +80,7 @@
   const f = $derived(r ? p / r.N : 1);
   const quick = $derived(r ? [...new Set(who.home ? [2, 4, 6, r.N] : [2, 4, r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   // home batches: eggs in pieces and small amounts in spoons beside the grams
-  const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g)) : "");
+  const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g) || (who.home ? vegPcs(n, g) : "")) : "");
   const cost = $derived(r ? recipeCost(r) : null);
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });

@@ -27,7 +27,7 @@ export function tp(s: string): string {
   return s;
 }
 /** " (≈ ½ tsp)" from util.spoons, in the interface language. */
-export const spoonText = (s: string) => (lang.v === "es" ? s.replace("tbsp", "cda").replace("tsp", "cdta").replace("a pinch", "una pizca") : s);
+export const spoonText = (s: string) => (lang.v === "es" ? s.replace("tbsp", "cda").replace("tsp", "cdta").replace("a pinch", "una pizca").replace("clove", "diente").replace("stick", "rama") : s);
 /** Spanish writes weekdays in lower case; at the start of a line they take a capital. */
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** Locale for day and month names in the interface (numbers stay in the English kitchen format). */

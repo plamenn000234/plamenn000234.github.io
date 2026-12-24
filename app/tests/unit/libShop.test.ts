@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { buyText, shopping, type HomeData, type ShopLine } from "../../src/core/home";
 import { addLib, type LibItem } from "../../src/core/libShop";
 import { setRegion } from "../../src/core/region";
+import { vegPcs } from "../../src/core/util";
 import sets from "../../src/core/sets.json";
 
 const H = sets as unknown as HomeData;
@@ -43,4 +44,9 @@ describe("a library recipe on the home list", () => {
       }
     }
   }, 30000);
+});
+
+describe("pieces beside the grams of a library recipe", () => {
+  it.each([["Onion", 265, " (≈ 2)"], ["Onion, finely diced", 60, " (≈ ½)"], ["Garlic, peeled", 14, " (≈ 3 cloves)"], ["Garlic", 4, " (≈ 1 clove)"], ["Celery", 75, " (≈ 2 sticks)"], ["Potatoes, floury", 800, " (≈ 5)"], ["Carrot, diced", 120, " (≈ 1½)"], ["Tomatoes, ripe", 30, " (≈ ¼)"],
+    ["Garlic powder", 5, ""], ["Tomatoes, chopped, can", 400, ""], ["Red peppers, roasted", 200, ""], ["Black garlic", 20, ""], ["Onion", 5000, ""], ["Onion", 0, ""]])("%s %d g", (n, g, t) => expect(vegPcs(n, g)).toBe(t));
 });
