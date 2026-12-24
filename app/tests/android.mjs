@@ -295,7 +295,7 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
   const bad = [];
   const see = async (n, hash, sel) => {
     if (hash) await page.evaluate((h) => { location.hash = h; }, hash);
-    await page.waitForFunction((q) => !!document.querySelector(q), sel, { timeout: 20000 }); await sleep(900);
+    await page.waitForFunction((q) => !!document.querySelector(q), sel, { timeout: 20000 }).catch(() => { throw new Error(n + ": no " + sel); }); await sleep(900);
     const r = await page.evaluate(() => { const w = innerWidth, out = [...document.querySelectorAll("main *")].filter((e) => { const b = e.getBoundingClientRect(); if (!b.width || b.right <= w + 1) return false; for (let q = e.parentElement; q; q = q.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(q).overflowX)) return false; return true; }); return { w, h: innerHeight, sw: document.documentElement.scrollWidth, out: out.slice(0, 3).map((e) => e.tagName + "." + e.className) }; });
     if (r.sw > r.w || r.out.length) bad.push(n + " " + JSON.stringify(r));
     shot(`home-${name}-${n}.png`); return r;
@@ -307,7 +307,8 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
   await page.evaluate(() => { const b = [...document.querySelectorAll(".segw button")].find((x) => /^Shopping/.test(x.textContent.trim())); b.click(); });
   await see("list", "", "main input[type=checkbox], main li button");
   await see("today", "#today", ".yl");
-  await see("dish", "#" + await page.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).items[0].h), "ol");
+  await see("set", "#set-" + await page.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set), ".dl a[href^='#h-']");
+  await see("dish", await page.evaluate(() => document.querySelector(".dl a[href^='#h-']").getAttribute("href")), "ol");
   await see("dinners", "#dinners", "main li");
   check(!bad.length, "wider than the screen: " + bad.join("; ").slice(0, 400));
 });

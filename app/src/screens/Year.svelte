@@ -12,7 +12,6 @@
   import { dayOf, isOver } from "../core/week";
   import { plusDays, yearWeeks, type YearWeek } from "../core/year";
   import { router } from "../core/router.svelte";
-  import { toast } from "../core/ui.svelte";
   home.load().catch(() => {});
   const live = $derived(wk.v.items.length > 0 && !isOver(wk.v));
   // a week planned for the cooking day ahead stays on top until it is cooked
@@ -30,7 +29,7 @@
   function put(r: YearWeek) {
     if (mine(r)) { router.go("#week"); return; }
     if (live && arm !== r.mon) { arm = r.mon; setTimeout(() => { if (arm === r.mon) arm = ""; }, 4000); return; }
-    useSet(r.s, wk.v.people, r.f.r); toast.show(tx("Your week is set")); router.go("#week");
+    useSet(r.s, wk.v.people, r.f.r); router.go("#week");
   }
   const jump = (k: string) => { const e = document.getElementById("m" + k); e?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); e?.querySelector("h2")?.focus({ preventScroll: true }); };
 </script>

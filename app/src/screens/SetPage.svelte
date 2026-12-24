@@ -13,7 +13,6 @@
   import { dayOf, isOver } from "../core/week";
   import { router } from "../core/router.svelte";
   import { settled } from "../core/backstack";
-  import { toast } from "../core/ui.svelte";
   import SwapSheet from "../ui/SwapSheet.svelte";
   import { eatsAll, fitSet, pickIds, usualSide } from "../core/eat";
   let { id }: { id: string } = $props();
@@ -40,7 +39,7 @@
   function use() {
     if (!s) return;
     if (wk.v.items.length && !isOver(wk.v) && (wk.v.set !== s.id || wk.v.items.map((x) => x.id).join() !== ids.join()) && !arm) { arm = true; setTimeout(() => (arm = false), 4000); return; }
-    useSet(s, people, ids); toast.show(tx("Your week is set")); router.go("#week");
+    useSet(s, people, ids); router.go("#week");
   }
 </script>
 <div class="page">

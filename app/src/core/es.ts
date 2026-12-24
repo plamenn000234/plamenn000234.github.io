@@ -2272,7 +2272,6 @@ export const ES: Record<string, string> = {
 "then": "después",
 "in the oven": "en el horno",
 "on its own": "solo",
-"Your week is set": "Tu semana está lista",
 "This set is not here": "Este menú no está aquí",
 "of cooking on": "de cocina el",
 "lunch": "almuerzo",
