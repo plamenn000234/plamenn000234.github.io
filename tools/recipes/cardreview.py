@@ -3,13 +3,17 @@ lines, nutrition, allergens and the Spanish text (tools/site-data/es) in step.
 
 Edit file: one block per card, starting with "@@ <card id>". Operations:
     r <old> => <new>        replace in the card text (steps, storage, component titles and notes, yield line, allergen note); must be found once
+    r- <old> => <new>       the same, the Spanish text is right already
+    sub <ingredient> <g>    a component made in the same card was counted twice in the nutrition: take it out once
     q <ingredient> <g> => <g>   new amount (order line, nutrition and kcal follow); works for Yield rows too
     a <component> <ingredient> <g>   add an ingredient to component number <component> (0 = first)
     x <ingredient> <g>      remove an ingredient
     d <text>                delete the step that contains the text
     + <component>[.<position>] <text>   add a step (at the end, or before step <position>, 0 = first)
     pg <g>                  portion weight (nutrition per 100 g and the yield line follow)
+    n <N>                   number of portions; order lines per portion follow. n* also when nutrition was per old portion
     al+ <number> <source> / al- <number>    allergen
+    w <name>, <name>        served beside the dish, not weighed in the card (names in SIDES): the last step names their allergens
     e <old> => <new>        replace in the Spanish text; e+ / ed do the same as + / d for the Spanish steps
 Numbers that change inside a step are changed in the Spanish step by themselves.
 Usage from the repo root: python3 tools/recipes/cardreview.py FILE... [--dry]
@@ -17,6 +21,17 @@ Usage from the repo root: python3 tools/recipes/cardreview.py FILE... [--dry]
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import cardfix as cf, jsonio
+
+# What the serving step puts beside the dish but the card does not weigh: name -> (Spanish, allergen numbers)
+SIDES = {"bread": ("pan", 1), "toast": ("pan tostado", 1), "pita": ("pan de pita", 1), "flatbread": ("pan plano", 1), "flour tortillas": ("tortillas de trigo", 1),
+         "roti": ("roti", 1), "brioche": ("brioche", 1), "crackers": ("galletas saladas", 1), "bread dumplings": ("albóndigas de pan", 1), "burger bun": ("pan de hamburguesa", 1),
+         "yoghurt": ("yogur", 7), "sour cream": ("nata agria", 7), "crème fraîche": ("crème fraîche", 7), "butter": ("mantequilla", 7), "Parmesan": ("parmesano", 7),
+         "whipped cream": ("nata montada", 7), "milk": ("leche", 7), "labneh": ("labneh", 7), "tzatziki": ("tzatziki", 7), "white cheese": ("queso blanco", 7),
+         "custard": ("natillas", 3, 7), "eggs": ("huevos", 3), "hollandaise": ("salsa holandesa", 3, 7), "mustard": ("mostaza", 10), "mustard sauce": ("salsa de mostaza", 10),
+         "sesame": ("sésamo", 11), "soy sauce": ("salsa de soja", 1, 6), "prawn crackers": ("pan de gambas", 2), "miso soup": ("sopa de miso", 6), "pasta": ("pasta", 1),
+         "almond biscuits": ("galletas de almendra", 1, 8), "fried dough sticks": ("youtiao", 1), "walnuts": ("nueces", 8), "rye crisp": ("galleta de centeno", 1), "shortbread": ("sablé", 1, 7)}
+ALG_EN = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 6: "Soy", 7: "Milk", 8: "Nuts", 10: "Mustard", 11: "Sesame"}
+ALG_ES = {1: "Gluten", 2: "Crustáceos", 3: "Huevos", 6: "Soja", 7: "Leche", 8: "Frutos de cáscara", 10: "Mostaza", 11: "Sésamo"}
 
 ES = {f: jsonio.load(f) for f in sorted(glob.glob("tools/site-data/es/*.json")) if os.path.basename(f) not in ("ing.json", "collections.json")}
 ES_OF = {}
@@ -79,34 +94,46 @@ def same_steps(card, es):
 
 
 def main():
-    dry = "--dry" in sys.argv; bad = []; todo = []; cur = None; blocks = []
+    dry = "--dry" in sys.argv; show = {}; bad = []; todo = []; cur = None; blocks = []
     for p in [x for x in sys.argv[1:] if not x.startswith("--")]:
         for ln in open(p, encoding="utf-8"):
             ln = ln.rstrip("\n")
             if not ln.strip() or ln.startswith("#"): continue
             if ln.startswith("@@"): cur = (ln[2:].split()[0], []); blocks.append(cur)
             else: cur[1].append(ln)
-    for rid, ops in blocks:
+    merged = {}
+    for rid, ops in blocks: merged.setdefault(rid, []).extend(ops)
+    for rid, ops in merged.items():
         if rid not in cf.CARDS: bad.append(f"{rid}: no such card"); continue
         f, card = cf.CARDS[rid]; es = ES_OF.get(rid); cf.DIRTY.add(f); need = False; has_e = False
         if es: ES_DIRTY.add(es[0]); even = same_steps(card, es[1])
-        for ln in ops:
+        for ln in sorted(ops, key=lambda x: x.startswith("pg ")):   # the portion weight last: it leaves a yield line that names it alone
             op, _, arg = ln.partition(" "); old, sep, new = arg.partition(" => ")
             err = lambda m="not found once": bad.append(f"{rid}: {ln[:110]} -> {m}")
-            if op == "r":
+            if op == "r-":
+                if not (replace(card, old, new) if sep else None): err()
+            elif op == "sub":
+                m = re.match(r"(.+) ([\d.]+)$", arg); at = m and ing(card, m.group(1), float(m.group(2)))
+                if not at: err(); continue
+                cf.nu_add(rid, m.group(1), -float(m.group(2)), cf.IDX[rid][4] or 1)
+            elif op == "r":
                 pos = step(card, old); got = replace(card, old, new) if sep else None
                 if not got: err(); continue
                 if es:
-                    A, B = NUM.findall(old), NUM.findall(new); done = False
-                    if NUM.sub("#", old) == NUM.sub("#", new) and pos:
-                        ci = next(i for i, c in enumerate(card["c"]) if c[3] is pos[0]); t = es[1]["c"][ci][1]; s = t[pos[1]]; done = True
+                    A, B = NUM.findall(old), NUM.findall(new); done = False; t = None
+                    if even and pos:
+                        ci = next(i for i, c in enumerate(card["c"]) if c[3] is pos[0]); t = es[1]["c"][ci][1]; at = pos[1]
+                    elif got[0] is card and got[1] in es[1]: t, at = es[1], got[1]
+                    if t is not None and NUM.sub("#", old) == NUM.sub("#", new):
+                        s = t[at]; done = True
                         for x, y in zip(A, B):
                             if x == y: continue
                             x, y = x.replace(".", ","), y.replace(".", ",")
                             pat = r"(?<![\d,.])" + re.escape(x) + r"(?![\d]|[,.]\d)"
                             if len(re.findall(pat, s)) != 1: done = False; break
                             s = re.sub(pat, y, s)
-                        if done: t[pos[1]] = s
+                        if done: t[at] = s
+                    if not done: show.setdefault(rid, []).append(t[at] if t is not None else "? " + old)
                     need |= not done
             elif op == "q":
                 m = re.match(r"(.+) ([\d.]+)$", old); at = m and ing(card, m.group(1), float(m.group(2)))
@@ -134,18 +161,34 @@ def main():
                 if not m: err("bad line"); continue
                 l = (es[1] if op == "e+" else card)["c"][int(m.group(1))][1 if op == "e+" else 3]
                 l.insert(int(m.group(2)) if m.group(2) else len(l), m.group(3)); need |= op == "+"; has_e |= op == "e+"
+            elif op == "w":
+                names = [x.strip() for x in arg.split(",")]
+                fmt = lambda n, t, es_: (SIDES[n][0] if es_ else n) + " (" + ", ".join(f"{a} {t[a]}" for a in SIDES[n][1:]) + ")"
+                l = card["c"][-1][3]; assert l[-1].startswith("To "), rid
+                l[-1] = l[-1].rstrip() + " Served with it but not in this card's allergens: " + ", ".join(fmt(n, ALG_EN, 0) for n in names) + "."
+                if es:
+                    l = es[1]["c"][-1][1]
+                    l[-1] = l[-1].rstrip() + " Se sirve con, no incluido en los alérgenos de la ficha: " + ", ".join(fmt(n, ALG_ES, 1) for n in names) + "."
+                    ES_DIRTY.add(es[0])
             elif op == "pg": set_pg(rid, float(arg) if "." in arg else int(arg))
+            elif op in ("n", "n*"):
+                a = cf.IDX[rid]; k = (a[4] or 1) / int(arg); a[4] = int(arg)
+                for l in a[10]: l[1] = round(l[1] * k, 2)
+                if op == "n*":
+                    nu = card["nu"]; nu["p"] = [round(x * k, 1) for x in nu["p"]]; a[8] = round(nu["p"][3]); set_pg(rid, a[5])
             elif op == "al+": n, _, src = arg.partition(" "); cf.add_alg(rid, int(n), src); need = True
             elif op == "al-": cf.remove_alg(rid, int(arg)); need = True
             elif op == "e":
                 has_e = True
-                if not es or not replace(es[1], old, new, True): err()
+                if not es or not (replace(es[1], old, new, True) or any(new in o[k] for o, k in spots(es[1], True) if isinstance(o[k], str))): err()
             else: err("unknown operation")
         if es:
             if even and not same_steps(card, es[1]): todo.append(rid + " (step count)")
             elif need and not has_e: todo.append(rid)
     print(len(blocks), "cards;", len(bad), "problems"); print("\n".join(bad))
-    if todo: print("Spanish text still to change:", " ".join(todo))
+    if todo: 
+        print("Spanish text still to change:")
+        for t in todo: print("@@", t, *(["  " + ES_OF[t[:8]][1]["yl"]] + ["  " + x for x in show.get(t[:8], [])]), sep="\n")
     if bad or todo or dry: sys.exit(1 if bad or todo else 0)
     cf.save()
     for f in ES_DIRTY: jsonio.save(f, ES[f])
