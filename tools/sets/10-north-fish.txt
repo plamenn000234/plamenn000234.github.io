@@ -109,13 +109,13 @@
 700 | 700 ml | 7 | Vegetable stock | Caldo de verduras
 2 | 2 tsp p | 6 | Dried marjoram | Mejorana seca | marjoram
 60 | 60 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
-240 | 4 | 0 | Frankfurter sausages | Salchichas tipo Frankfurt | frankfurter
+240 | 4 | 0 | Frankfurter sausages | Salchichas tipo Frankfurt | frankfurter +1,9,10
 0.5 | ¼ tsp p | 6 | Nutmeg | Nuez moscada
-4 | ¾ tsp p | 6 | Salt | Sal
+2 | ¼ tsp p | 6 | Salt | Sal
 10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 > 14+0 2,3,4,5,6,7 | Cook the diced bacon in the butter for 4 minutes. Add the onion, carrot, celery and leek, all in small dice, and cook for 8 minutes. | Cocina el beicon en dados en la mantequilla 4 minutos. Añade la cebolla, la zanahoria, el apio y el puerro en dados pequeños y cocina 8 minutos.
-> 5+25 1,8,9,13 | Add the potatoes in 2 cm cubes, the stock, marjoram and salt. Simmer for 25 minutes, until the potatoes start to break. | Añade las patatas en dados de 2 cm, el caldo, la mejorana y la sal. Cuece a fuego lento 25 minutos, hasta que las patatas empiecen a deshacerse.
-> 5+5 10,11,12,14 | Blend about half of the soup and stir it back in with the cream and nutmeg. Add the sliced sausages and simmer for 5 minutes, until they are hot all the way through. Stir in the chopped parsley. | Tritura más o menos la mitad de la sopa y vuelve a mezclarla con la nata y la nuez moscada. Añade las salchichas en rodajas y cuece a fuego lento 5 minutos, hasta que estén bien calientes por dentro. Incorpora el perejil picado.
+> 5+25 1,8,9 | Add the potatoes in 2 cm cubes, the stock and marjoram. Simmer for 25 minutes, until the potatoes start to break. | Añade las patatas en dados de 2 cm, el caldo y la mejorana. Cuece a fuego lento 25 minutos, hasta que las patatas empiecen a deshacerse.
+> 5+5 10,11,12,13,14 | Blend about half of the soup and stir it back in with the cream and nutmeg. Add the sliced sausages and simmer for 5 minutes, until they are hot all the way through. Stir in the chopped parsley. Taste before you add the salt: stock, bacon and sausages are salty. | Tritura más o menos la mitad de la sopa y vuelve a mezclarla con la nata y la nuez moscada. Añade las salchichas en rodajas y cuece a fuego lento 5 minutos, hasta que estén bien calientes por dentro. Incorpora el perejil picado. Prueba antes de añadir la sal: el caldo, el beicon y las salchichas ya llevan.
 @ Reheat until it bubbles for a few minutes. Thin with a splash of water if it has set. | Recalienta hasta que hierva unos minutos. Aligera con un chorrito de agua si ha espesado.
 + Rye bread | Pan de centeno
 ! Sausages differ: check the pack for milk, mustard and gluten. | Cada marca de salchichas es distinta: mira en el envase si llevan leche, mostaza o gluten.
