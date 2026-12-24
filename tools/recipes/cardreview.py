@@ -24,8 +24,8 @@ import cardfix as cf, jsonio
 
 # What the serving step puts beside the dish but the card does not weigh: name -> (Spanish, allergen numbers)
 SIDES = {"bread": ("pan", 1), "toast": ("pan tostado", 1), "pita": ("pan de pita", 1), "flatbread": ("pan plano", 1), "flour tortillas": ("tortillas de trigo", 1),
-         "roti": ("roti", 1), "brioche": ("brioche", 1), "crackers": ("galletas saladas", 1), "bread dumplings": ("albóndigas de pan", 1), "burger bun": ("pan de hamburguesa", 1),
-         "yoghurt": ("yogur", 7), "sour cream": ("nata agria", 7), "crème fraîche": ("crème fraîche", 7), "butter": ("mantequilla", 7), "Parmesan": ("parmesano", 7),
+         "roti": ("roti", 1), "brioche": ("brioche", 1, 3, 7), "crackers": ("galletas saladas", 1), "bread dumplings": ("albóndigas de pan", 1), "burger bun": ("pan de hamburguesa", 1),
+         "yoghurt": ("yogur", 7), "sour cream": ("nata agria", 7), "crème fraîche": ("crème fraîche", 7), "butter": ("mantequilla", 7), "herb butter": ("mantequilla de hierbas", 7), "Parmesan": ("parmesano", 7),
          "whipped cream": ("nata montada", 7), "milk": ("leche", 7), "labneh": ("labneh", 7), "tzatziki": ("tzatziki", 7), "white cheese": ("queso blanco", 7),
          "custard": ("natillas", 3, 7), "eggs": ("huevos", 3), "hollandaise": ("salsa holandesa", 3, 7), "mustard": ("mostaza", 10), "mustard sauce": ("salsa de mostaza", 10),
          "sesame": ("sésamo", 11), "soy sauce": ("salsa de soja", 1, 6), "prawn crackers": ("pan de gambas", 2), "miso soup": ("sopa de miso", 6), "pasta": ("pasta", 1),
@@ -117,7 +117,8 @@ def main():
                 if not at: err(); continue
                 cf.nu_add(rid, m.group(1), -float(m.group(2)), cf.IDX[rid][4] or 1)
             elif op == "r":
-                pos = step(card, old); got = replace(card, old, new) if sep else None
+                pos = step(card, old); before = next((o[k] for o, k in spots(card) if isinstance(o[k], str) and old in o[k]), "")
+                got = replace(card, old, new) if sep else None
                 if not got: err(); continue
                 if es:
                     A, B = NUM.findall(old), NUM.findall(new); done = False; t = None
@@ -130,8 +131,12 @@ def main():
                             if x == y: continue
                             x, y = x.replace(".", ","), y.replace(".", ",")
                             pat = r"(?<![\d,.])" + re.escape(x) + r"(?![\d]|[,.]\d)"
-                            if len(re.findall(pat, s)) != 1: done = False; break
-                            s = re.sub(pat, y, s)
+                            hits = list(re.finditer(pat, s)); rank = 0
+                            if len(hits) != 1:      # said more than once: the same one in order, if both languages say it equally often
+                                en = [m.start() for m in re.finditer(r"(?<![\d,.])" + re.escape(x.replace(",", ".")) + r"(?![\d]|[,.]\d)", before)]
+                                rank = next((i for i, q in enumerate(en) if q >= before.find(old)), 0)
+                                if not hits or len(en) != len(hits): done = False; break
+                            m = hits[rank]; s = s[:m.start()] + y + s[m.end():]
                         if done: t[at] = s
                     if not done: show.setdefault(rid, []).append(t[at] if t is not None else "? " + old)
                     need |= not done
@@ -176,7 +181,7 @@ def main():
                 for l in a[10]: l[1] = round(l[1] * k, 2)
                 if op == "n*":
                     nu = card["nu"]; nu["p"] = [round(x * k, 1) for x in nu["p"]]; a[8] = round(nu["p"][3]); set_pg(rid, a[5])
-            elif op == "al+": n, _, src = arg.partition(" "); cf.add_alg(rid, int(n), src); need = True
+            elif op == "al+": n, _, src = arg.partition(" "); cf.add_alg(rid, int(n), src); need = any("lérgen" in x for c in es[1]["c"] for x in c[1]) if es else False; need and show.setdefault(rid, []).extend(x for c in es[1]["c"] for x in c[1] if "lérgen" in x)
             elif op == "al-": cf.remove_alg(rid, int(arg)); need = True
             elif op == "e":
                 has_e = True
@@ -188,7 +193,7 @@ def main():
     print(len(blocks), "cards;", len(bad), "problems"); print("\n".join(bad))
     if todo: 
         print("Spanish text still to change:")
-        for t in todo: print("@@", t, *(["  " + ES_OF[t[:8]][1]["yl"]] + ["  " + x for x in show.get(t[:8], [])]), sep="\n")
+        for t in todo: print("@@", t, *(["  " + x for x in show.get(t[:8], [])]), sep="\n")
     if bad or todo or dry: sys.exit(1 if bad or todo else 0)
     cf.save()
     for f in ES_DIRTY: jsonio.save(f, ES[f])
