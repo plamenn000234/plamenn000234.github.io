@@ -30,3 +30,8 @@ export function findHome(list: [string, HomeDish][], q: string, l: Lang): Hit[] 
     return ok ? [{ id, uses: [...uses] }] : [];
   });
 }
+/** "What can I cook?" for the home dishes, by their own products: how many of the picks each uses and how many products are still to buy (the store cupboard does not count). */
+export function homeHave(list: [string, HomeDish][], picks: ((name: string) => boolean)[]): { id: string; hit: number; miss: number }[] {
+  return list.map(([id, h]) => { const names = h.i.map((x) => x[5]); return { id, hit: picks.filter((p) => names.some(p)).length, miss: h.i.filter((x) => x[3] !== "p" && !picks.some((p) => p(x[5]))).length }; })
+    .filter((x) => x.hit).sort((a, b) => b.hit - a.hit || a.miss - b.miss);
+}

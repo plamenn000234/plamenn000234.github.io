@@ -13,6 +13,19 @@ const ES: [string, string][] = ([
   "sopas?:soup,ensaladas?:salad,guisos?:stew,estofados?:stew,cremas?:cream,caldos?:stock,salsas?:sauce,bocadillos?:sandwich,empanadas?:empanada,croquetas?:croquette,pasteles:cake,pastel:pie,tartas?:tart,bizcochos?:cake,galletas?:biscuit,magdalenas?:muffin,helados?:ice cream,flan:flan,postres?:dessert,natillas:custard,tortitas:pancake,panqueques:pancake,batidos?:smoothie,zumos?:juice,desayunos?:breakfast,meriendas?:snack,aperitivos?:canape",
   "picante:spicy,asad[oa]s?:roast,frit[oa]s?:fried,rellen[oa]s?:stuffed,ahumad[oa]s?:smoked,vegan[oa]s?:vegan,vegetarian[oa]s?:vegetarian,vinagre:vinegar,aceite:oil,azucar:sugar,miel:honey,sal:salt,pimenton:paprika,comino:cumin,canela:cinnamon,perejil:parsley,cilantro:coriander,albahaca:basil,aceitunas?:olive",
 ].join(",")).split(",").map((x) => { const i = x.lastIndexOf(":"); return [x.slice(0, i), x.slice(i + 1)] as [string, string]; });
+/** The Spanish names one by one, "pan" too: here the app is in Spanish. */
+const ES_NAMES = [...ES, ["pan", "bread"] as [string, string]].map(([a, b]) => [a.replace(/\(\?:es\)\?/g, "").replace(/\[oa\]/g, "o").replace(/s\?/g, ""), b, new RegExp(`^${a}$`)] as const);
+/** What a Spanish product is called on the cards, from its first three letters: "poll" is chicken. */
+export function esStart(t: string): string {
+  if (t.length < 3) return "";
+  const whole = ES_NAMES.find((x) => x[2].test(t)) || ES_NAMES.find((x) => x[0].startsWith(t)); if (whole) return whole[1];
+  const en = esToEn(t); return en === t ? "" : en;
+}
+const ACC = ["atún", "limón", "champiñón", "brócoli", "piña", "plátano", "maíz", "calabacín", "jamón", "melocotón", "hígado", "mejillón", "camarón", "espárrago", "arándano", "azúcar"];
+/** The Spanish name of a product word for its chip, or the word itself. */
+export function enToEs(en: string): string {
+  const n = ES_NAMES.find((x) => x[1] === en)?.[0]; return n ? ACC.find((a) => fold(a) === n) || n : en;
+}
 const ES_RE = ES.map(([a, b]) => [new RegExp(`(^| )${a}(?= |$)`, "g"), "$1" + b] as const);
 /** The folded query in English, or the same text when no word of it is Spanish. */
 export function esToEn(q: string): string {

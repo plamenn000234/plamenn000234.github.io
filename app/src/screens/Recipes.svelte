@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, lang } from "../core/i18n.svelte";
+  import { enToEs } from "../core/plainSearch";
   import RecipeRow from "../ui/RecipeRow.svelte";
   import HomeHits from "../ui/HomeHits.svelte";
   import { who } from "../core/who.svelte";
@@ -34,14 +35,17 @@
   latestDrop().then((d) => (drop = d));
   const newIds = $derived(drop ? new Set(drop.ids) : new Set<string>());
   let pq = $state("");
-  const word = $derived(completeWord(pq));
-  const wordN = $derived(word.length >= 3 && !pantry.v.includes(word) ? pickSet(word).size : 0);
-  const sugg = $derived(findProducts(pq).filter((i) => !pantry.v.includes(i)));
+  const es = $derived(lang.v === "es"), cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  /** "chicken" is Any chicken, in Spanish Pollo */
+  const label = (k: number | string) => (typeof k === "string" && es ? cap(enToEs(k)) : pickName(k));
+  const word = $derived(completeWord(pq, es));
+  const wordN = $derived(word.length >= 3 && !pantry.v.includes(word) ? pickSet(word, true).size : 0);
+  const sugg = $derived(findProducts(pq, 8, es).filter((i) => !pantry.v.includes(i)));
   // "Without": products the cook does not want (no mushrooms, no pork…).
   let aq = $state("");
-  const aword = $derived(completeWord(aq));
+  const aword = $derived(completeWord(aq, es));
   const awordN = $derived(aword.length >= 3 && !avoid.v.includes(aword) ? pickSet(aword).size : 0);
-  const asugg = $derived(findProducts(aq, 6).filter((i) => !avoid.v.includes(i)));
+  const asugg = $derived(findProducts(aq, 6, es).filter((i) => !avoid.v.includes(i)));
   const notSet = $derived.by(() => { const n = new Set<number>(); for (const k of avoid.v) pickSet(k).forEach((i) => n.add(i)); return n; });
   function avoidPick(i: number | string) { avoid.add(i); aq = ""; }
   function pick(i: number | string) { pantry.add(i); pq = ""; (document.getElementById("pq") as HTMLInputElement)?.focus(); }
@@ -83,11 +87,11 @@
   </div>{/if}
   </div>
   {#if haveMode}
-    <p class="note">{tx("Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.")}</p>
+    <p class="note loose">{tx("Add the products you have. Recipes that use the most of them come first. Salt, sugar, pepper and oil are taken as in stock.")}</p>
     <div class="sbar"><div class="pk"><label class="sq"><Icon name="plus" size={18} /><input id="pq" type="search" bind:value={pq} placeholder={tx("Add a product")} autocomplete="off" aria-label={tx("Add a product you have")} onkeydown={(e) => { if (e.key === "Enter") { if (wordN > 1) pick(word); else if (sugg.length) pick(sugg[0]); } }} /></label>
-      {#if wordN > 1 || sugg.length}<ul class="sg" role="listbox">{#if wordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => pick(word)}>{tx("Any")} {word}<small>{wordN} {tx("products")}</small></button></li>{/if}{#each sugg as i}<li><button role="option" aria-selected="false" onclick={() => pick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div>
+      {#if wordN > 1 || sugg.length}<ul class="sg" role="listbox">{#if wordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => pick(word)}>{label(word)}<small>{wordN} {tx("products")}</small></button></li>{/if}{#each sugg as i}<li><button role="option" aria-selected="false" onclick={() => pick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div>
       <Button small icon="filter" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button></div>
-    {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="Remove {pickName(i)}">{pickName(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
+    {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="{tx("Remove")} {label(i)}">{label(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
   {:else}
   {#if drop && (coll < 0 && course < 0 && !onlyFav && !q.trim() || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx(who.home ? "new recipes" : "new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>
   {:else if drop === undefined && coll < 0 && course < 0 && !onlyFav && !q.trim()}<div class="drop" aria-hidden="true" style:visibility="hidden">&nbsp;</div>{/if}
@@ -116,21 +120,21 @@
       <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
     <p class="note">{tx("Your recipes live on this device. Back them up to a file to move them to a new phone.")}</p>
   {/if}
-  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label="Allow {pickName(i)} again">{tx("Without")} {pickName(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
+  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label="Allow {pickName(i)} again">{tx("Without")} {label(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
   {#if showF}
     <div class="filters card pad">
       <div><p class="eyebrow">{tx("Diet")}</p><Seg options={["Any", "Vegetarian", "Vegan"]} bind:value={diet} /></div>
       <div><p class="eyebrow">{tx("Free from")}</p><div class="algs">{#each Object.entries(ALG) as [a, n]}<button aria-pressed={free.has(+a)} onclick={() => toggleAlg(+a)}>{tx(n)}</button>{/each}</div></div>
       <div><p class="eyebrow">{tx("Without")}</p>
         <div class="pk"><label class="sq sm"><Icon name="minus" size={16} /><input type="search" bind:value={aq} placeholder={tx("e.g. mushroom, pork, garlic")} autocomplete="off" aria-label={tx("Recipes without this product")} onkeydown={(e) => { if (e.key === "Enter") { if (awordN > 1) avoidPick(aword); else if (asugg.length) avoidPick(asugg[0]); } }} /></label>
-          {#if awordN > 1 || asugg.length}<ul class="sg" role="listbox">{#if awordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => avoidPick(aword)}>{tx("Any")} {aword}<small>{awordN} products</small></button></li>{/if}{#each asugg as i}<li><button role="option" aria-selected="false" onclick={() => avoidPick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div></div>
+          {#if awordN > 1 || asugg.length}<ul class="sg" role="listbox">{#if awordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => avoidPick(aword)}>{label(aword)}<small>{awordN} {tx("products")}</small></button></li>{/if}{#each asugg as i}<li><button role="option" aria-selected="false" onclick={() => avoidPick(i)}>{D.products[i][0]}</button></li>{/each}</ul>{/if}</div></div>
       <div class="fr"><label class="ck"><input type="checkbox" bind:checked={low} /> {tx("Up to 400 kcal")}</label><span><span class="eyebrow">{tx("Sort")}</span> <Seg options={["Best match", "A–Z", "Lightest"]} bind:value={sort} /></span></div>
     </div>
   {/if}
   {#if haveMode}
     {#if !pantry.v.length}<Empty art="search" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
     {:else}
-      {#if who.home}<HomeHits ids={haves.map((h) => h.r.id)} note={(id) => { const h = haves.find((x) => x.r.id === id); return h ? useText(h) : ""; }} />{/if}
+      {#if who.home}<HomeHits picks={pantry.v} note={useText} />{/if}
       <p class="count note">{haves.length.toLocaleString("en")} {tx(haves.length === 1 ? "recipe" : "recipes")} {tx("use your products")}</p>
       {#if haves.length}
         <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow dense r={h.r} hint={useText(h)} />{/each}</div>
@@ -174,6 +178,7 @@
   .sg button { width: 100%; text-align: left; border: 0; background: none; padding: 11px 12px; border-radius: var(--r-s); font-size: 15px; color: var(--ink); }
   .sg .any { display: flex; justify-content: space-between; font-weight: 600; } .sg .any small { color: var(--muted); font-weight: 400; }
   .sg button:hover, .sg button:focus-visible { background: var(--sunk); }
+  .loose { margin-bottom: 14px; }
   .have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .hc { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 8px 10px 8px 14px; border-radius: var(--r-c); background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 500; }
   .av .hc { background: var(--accent-soft); color: var(--accent); }

@@ -8,7 +8,7 @@ import { ROOT } from "./root";
 export { ROOT };
 import { getData } from "./data";
 import { NO_FACTS, isDinner, type WeekFacts } from "./week";
-import { esToEn, potWords, relax, wantsIdeas } from "./plainSearch";
+import { esStart, esToEn, potWords, relax, wantsIdeas } from "./plainSearch";
 export type Product = [name: string, sec: number, unit: string, k: number, per: number, note: string];
 export interface Recipe {
   id: string; name: string; t: string; s: string; f: number; sub: string; N: number; pg: number; pu: string;
@@ -210,12 +210,15 @@ function fixTypo(t: string) { // a word that appears nowhere: the closest word t
   fixCache.set(t, out); return out;
 }
 const FILLER = new Set(["and", "with", "the", "of", "con", "de", "del"]); // "chicken and rice": "and" was found in "sandwich"
+/** The folded text, in English when it is Spanish, and with US/UK names swapped. */
+function variants(q: string): string[] {
+  const base = fold(q).replace(/\s+/g, " ").trim(), strs = new Set([base]), en = esToEn(base); if (en) strs.add(en);
+  for (const [re, alts] of SYN_RE) if (re.test(base) || re.test(en)) for (const a of alts) for (const s0 of [...strs]) if (strs.size < 10) strs.add(s0.replace(re, `$1${a}`));
+  return [...strs];
+}
 /** Versions of the query to try: as typed (plurals stemmed, typos fixed) and with US/UK names swapped. */
 export function queryAlts(q: string): string[][] {
-  const base = fold(q).replace(/\s+/g, " ").trim();
-  const strs = new Set([base]), en = esToEn(base); if (en) strs.add(en);
-  for (const [re, alts] of SYN_RE) if (re.test(base) || re.test(en)) for (const a of alts) for (const s0 of [...strs]) if (strs.size < 10) strs.add(s0.replace(re, `$1${a}`));
-  return [...strs].map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t, _i, a) => (t.length > 1 || /\d/.test(t)) && !(a.length > 1 && FILLER.has(t))).map((t) => stem(fixTypo(t))));
+  return variants(q).map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t, _i, a) => (t.length > 1 || /\d/.test(t)) && !(a.length > 1 && FILLER.has(t))).map((t) => stem(fixTypo(t))));
 }
 
 const SOFT = "Texture-Modified Meals (IDDSI)"; // for people who cannot chew: "ground beef" must not start with "Minced & Moist"
@@ -277,39 +280,51 @@ export function filtered(ui: Filter): Recipe[] {
 
 /* ---------- what can I cook: search by the products you have ---------- */
 const STAPLE = new Set(["salt", "sugar", "black pepper, ground", "olive oil", "sunflower oil", "water"]);
-/** Products whose name matches the text, the most used first. */
+/** Products whose name matches the text, the most used first. In Spanish "pollo" is chicken, not pollock. */
 let use: number[] | null = null;
-export function findProducts(q: string, n = 8): number[] {
-  const t = fold(q).trim(); if (t.length < 2) return [];
+export function findProducts(q: string, n = 8, es = false): number[] {
+  const t0 = fold(q).trim(); if (t0.length < 2) return [];
   if (!use) { use = D.products.map(() => 0); for (const r of R) for (const [pi] of r.lines) use[pi] = (use[pi] || 0) + 1; }
-  const out: number[] = [];
-  prodHay.forEach((h, i) => { if ((use![i] || 0) > 0 && (h.startsWith(t) || h.includes(" " + t) || h.includes(t))) out.push(i); });
-  const st = (i: number) => (prodHay[i].startsWith(t) ? 0 : prodHay[i].includes(" " + t) ? 1 : 2);
-  return out.sort((a, b) => st(a) - st(b) || use![b] - use![a]).slice(0, n);
+  const en = es ? esStart(t0) : "", ts = en ? [en] : variants(t0), rank = new Map<number, number>();
+  prodHay.forEach((h, i) => { if ((use![i] || 0) > 0) for (const t of ts) { const st = h.startsWith(t) ? 0 : h.includes(" " + t) ? 1 : h.includes(t) || allWords(h, t) ? 2 : 3; if (st < 3) rank.set(i, Math.min(st, rank.get(i) ?? 3)); } });
+  const made = (i: number) => (MADE_OF.test(prodHay[i]) && !ts.some((t) => MADE_OF.test(t)) ? 1 : 0); // the chicken before its stock
+  return [...rank.keys()].sort((a, b) => rank.get(a)! - rank.get(b)! || made(a) - made(b) || use![b] - use![a]).slice(0, n);
 }
+const allWords = (h: string, t: string) => t.split(" ").every((w) => h.startsWith(w) || h.includes(" " + w));
 export const isStaple = (pi: number) => STAPLE.has(fold(D.products[pi]?.[0] || ""));
 export interface Have { r: Recipe; hit: number; miss: number }
 export type Pick = number | string; // one product, or a word that stands for every product with it in the name
-/** Product indexes a pick stands for. */
-export function pickSet(k: Pick): Set<number> {
+// having a chicken is not having chicken stock, and rice vinegar does not come out of a bag of rice
+const MADE_OF = /\b(stock|broth|bouillon|bones?|carcass(es)?|blood|feet|gizzards|hearts|livers?|starch|flour|syrup|vinegar|paper|powder|noodles?|pasta|pappardelle|tagliatelle|vermicelli|tarhonya|gnocchi|crisps|icing|paste|ketchup|chocolate|peelings|bars|cakes|wafers|wine|pudding|free)\b|(^|[a-z] )fat\b|\bskin\b(?!-)/;
+const OTHER: Record<string, RegExp> = { milk: /coconut|almond|oat|soy|condensed/, cream: /cheese|ice cream|coconut|tartar/, butter: /peanut|cocoa|almond|beans?|lettuce/, potato: /sweet/, egg: /garden|wash/, pepper: /black|white|sichuan|ground|cayenne/, bean: /coffee|vanilla|sprout|curd|sauce/, onion: /powder|fried/, cheese: /cake/, bread: /breadfruit|spice/, corn: /corned|corn-fed|cornflour/ };
+/** Product indexes a pick stands for; `have` = only what somebody who has it really has (for "without chicken" the stock counts too). */
+export function pickSet(k: Pick, have = false): Set<number> {
   if (typeof k === "number") return new Set([k]);
-  const t = fold(k).trim(), out = new Set<number>();
-  prodHay.forEach((h, i) => { if (h.startsWith(t) || h.includes(" " + t)) out.add(i); });
+  const t = fold(k).trim(), out = new Set<number>(), no = OTHER[t];
+  prodHay.forEach((h, i) => { if (allWords(h, t) && !(have && ((MADE_OF.test(h) && !MADE_OF.test(t)) || no?.test(h)))) out.add(i); });
   return out;
 }
-/** The whole word a typed start stands for: "chick" → "chicken", "mushr" → "mushroom". */
-export function completeWord(q: string) {
+/** Does a product name written another way ("Chicken thighs", "Beef mince, 5% fat") answer the pick? For the home recipes, which have their own names. */
+export function pickMatch(k: Pick): (name: string) => boolean {
+  const word = typeof k === "string", t = (word ? fold(k) : (prodHay[k] || "?").replace(/\(.*?\)|,.*$/g, "")).trim().split(/\s+/).map((w) => (w.length > 3 ? w.replace(/(o|ch|sh|x)es$|s$/, "$1") : w)).join(" "), no = OTHER[t];
+  return (name) => { const h = fold(name); return allWords(h, t) && !((MADE_OF.test(h) && !MADE_OF.test(t)) || no?.test(h)); };
+}
+/** The whole word a typed start stands for: "chick" → "chicken", "mushr" → "mushroom", "ground beef" → "beef mince", in Spanish "poll" → "chicken". */
+export function completeWord(q: string, es = false) {
   const t = fold(q).trim(); if (t.length < 3) return "";
-  const n = new Map<string, number>();
-  for (const h of prodHay) for (const w of h.split(/[^\p{L}]+/u)) if (w.startsWith(t)) { const b = w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w; n.set(b, (n.get(b) || 0) + 1); }
-  let best = "", bn = 0; for (const [w, c] of n) if (c > bn || (c === bn && w.length < best.length)) { best = w; bn = c; }
+  const sp = es ? esStart(t) : ""; if (sp) return sp;
+  let best = "", bn = 0;
+  if (t.includes(" ")) { for (const w of variants(t)) { const c = pickSet(w, true).size; if (c > bn) { best = w; bn = c; } } return best; }
+  const n = new Map<string, number>(), one = (w: string) => (w.length < 4 || /(ss|ies|us)$/.test(w) ? w : w.replace(/(o|ch|sh|x)es$/, "$1").replace(/s$/, ""));
+  for (const h of prodHay) for (const w of h.split(/[^\p{L}]+/u)) if (w.startsWith(t)) n.set(one(w), (n.get(one(w)) || 0) + 1);
+  for (const [w, c] of n) if (c > bn || (c === bn && w.length < best.length)) { best = w; bn = c; }
   return best;
 }
 export const pickName = (k: Pick) => (typeof k === "number" ? D.products[k]?.[0] || "" : "Any " + k);
 /** Recipes that use the picks. Most picks used first, then the fewest products still to buy (salt, sugar, pepper and oils do not count). */
 export function byProducts(picks: Pick[], base: Recipe[]): Have[] {
   if (!picks.length) return [];
-  const sets = picks.map(pickSet), all = new Set<number>(); sets.forEach((x) => x.forEach((i) => all.add(i)));
+  const sets = picks.map((k) => pickSet(k, true)), all = new Set<number>(); sets.forEach((x) => x.forEach((i) => all.add(i)));
   const out: Have[] = [];
   for (const r of base) {
     let miss = 0; const ids = new Set<number>();
