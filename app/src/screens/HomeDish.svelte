@@ -38,7 +38,7 @@
   {#if home.d && !h}<Empty art="search" title={tx("This dish is not on the menu")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if h && T}
   <div class="mast hm"><a class="bk" href="#sets" onclick={back}><Icon name="back" size={16} />{tx("Back")}</a>{#if card}<button class="fav" aria-pressed={favs.v.includes(card.id)} aria-label={tx("Favourite")} onclick={() => { haptic(8); toast.show(tx(toggleFav(card.id) ? "Added to favourites" : "Removed from favourites")); }}><Icon name="star" size={22} /></button>{/if}
-    <h1>{loc(h.n, lang.v)}</h1>
+    <h1 class:long={loc(h.n, lang.v).length > 28}>{loc(h.n, lang.v)}</h1>
     <p class="note">{minText(T.total)}, {tx("hands-on")} {minText(T.active)}. {h.nu[3]} kcal, {h.nu[0]} g {tx("protein per portion")}.</p>
     <span class="pic"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="150" height="150" /></span></div>
   <div class="bar"><div class="pp"><span>{tx("Portions")}</span><Stepper min={1} max={60} bind:value={p} /></div>{#if !side}<Button icon={on ? "check" : "plus"} kind={on ? "line" : "pri"} onclick={week}>{tx(on ? "In my week" : "Add to my week")}</Button>{/if}</div>
@@ -62,7 +62,7 @@
   {/if}
 </div>
 <style>
-  .hm { grid-template-columns: minmax(0, 1fr) auto; } .hm > * { grid-column: 1 / -1; } .hm h1 { grid-column: 1; max-width: 12ch; } .hm .note { grid-column: 1; }
+  .hm { grid-template-columns: minmax(0, 1fr) auto; } .hm > * { grid-column: 1 / -1; } .hm h1 { grid-column: 1; max-width: 12ch; } .hm h1.long { font-size: clamp(32px, 6vw, 48px); max-width: 16ch; } .hm .note { grid-column: 1; }
   .pic { grid-row: 2 / span 2; grid-column: 2 !important; align-self: end; margin: 0 -10px -6px 0; } .pic img { display: block; width: 116px; height: 116px; object-fit: contain; filter: invert(.88) hue-rotate(180deg) saturate(.55); }
   @media (max-width: 360px) { .pic img { width: 92px; height: 92px; } }
   .fav { position: absolute; top: 12px; right: 0; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--fr-2); color: var(--fr-ink); } .fav[aria-pressed="true"] :global(svg) { fill: currentColor; }
