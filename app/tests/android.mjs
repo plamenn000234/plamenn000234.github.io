@@ -301,7 +301,15 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
     shot(`home-${name}-${n}.png`); return r;
   };
   const r = await see("year", "#year", ".mt li");
-  console.log(`     page ${r.w} × ${r.h}`);
+  // the page must fill the screen between the status bar and the navigation bar, not only a part of it
+  const want = size.split("x")[1] * 160 / dpi, sees = () => adb("shell dumpsys input_method").match(/mInputShown=\w+/)?.[0];
+  console.log(`     page ${r.w} × ${r.h} on a screen ${want.toFixed(0)} high, ${sees()}`);
+  if (r.h < want * 0.85) {
+    adb("shell uiautomator dump /sdcard/ui.xml"); console.log("     WebView " + adb("shell cat /sdcard/ui.xml").match(/class="android\.webkit\.WebView"[^>]*bounds="([^"]+)"/)?.[1]);
+    console.log("     " + adb("shell dumpsys window displays").split("\n").filter((l) => /init=|cur=|mStable|type=(statusBars|navigationBars|ime|displayCutout)/i.test(l)).map((l) => l.trim().slice(0, 260)).slice(0, 14).join("\n     "));
+    await sleep(4000); const h = await page.evaluate(() => innerHeight); console.log("     four seconds later: " + h);
+    if (h < want * 0.85) bad.push(`the page is ${h} high on a screen of ${want.toFixed(0)}`);
+  }
   await page.evaluate(() => document.querySelector(".tk .btn").click()); await page.waitForFunction(() => location.hash === "#week", null, { timeout: 10000 });
   await see("week", "", ".segw");
   await page.evaluate(() => { const b = [...document.querySelectorAll(".segw button")].find((x) => /^Shopping/.test(x.textContent.trim())); b.click(); });
@@ -310,7 +318,7 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
   await see("set", "#set-" + await page.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set), ".dl a[href^='#h-']");
   await see("dish", await page.evaluate(() => document.querySelector(".dl a[href^='#h-']").getAttribute("href")), "ol");
   await see("dinners", "#dinners", "main li");
-  check(!bad.length, "wider than the screen: " + bad.join("; ").slice(0, 400));
+  check(!bad.length, "does not fit the screen: " + bad.join("; ").slice(0, 400));
 });
 adb("shell wm size reset"); adb("shell wm density reset"); adb("shell settings put system font_scale 1.0"); await sleep(2000);
 try { page = await connect(start()); } catch {}
