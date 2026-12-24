@@ -18,7 +18,7 @@
 @ Reheat until steaming all through, then add the lemon juice. | Recalienta hasta que humee por completo y añade el zumo de limón.
 + Boiled potatoes or bread | Patatas cocidas o pan
 
-=== springpeas | c94a06da | leaf | Pea stew with mint and yoghurt | Guiso de guisantes con menta y yogur
+=== springpeas | c94a06da | herb | Pea stew with mint and yoghurt | Guiso de guisantes con menta y yogur
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 120 | 1 | 3 | Onion | Cebolla
 120 | 1 large | 3 | Carrot | Zanahoria
@@ -84,7 +84,7 @@
 @ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
 + Bread for the sauce | Pan para la salsa
 
-=== polpettone | a0f29d65 | meat | Italian meatloaf with ham and cheese | Polpettone relleno de jamón y queso
+=== polpettone | a0f29d65 | terrine | Italian meatloaf with ham and cheese | Polpettone relleno de jamón y queso
 60 | 2 slice | 5 | White bread, a day old | Pan blanco del día anterior | white bread
 60 | 60 ml | 2 | Milk | Leche
 500 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
@@ -240,7 +240,7 @@
 + Couscous or flatbread | Cuscús o pan plano
 ! Preserved lemon often contains sulphites. Check the label. | El limón en conserva suele llevar sulfitos. Revisa la etiqueta.
 
-=== kaftatray | 97f2bca2 | roast | Baked kafta tray with potatoes and tomatoes | Bandeja de kafta con patatas y tomate
+=== kaftatray | 97f2bca2 | marinade | Baked kafta tray with potatoes and tomatoes | Bandeja de kafta con patatas y tomate
 600 | 4 | 3 | Waxy potatoes | Patatas de carne firme | potato
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 9 | 1½ tsp p | 6 | Salt | Sal
@@ -262,7 +262,7 @@
 
 %% thai | Thai curries at home | Curris tailandeses en casa | Massaman beef, northern pork curry with ginger and green chicken curry | Massaman de ternera, curri de cerdo del norte con jengibre y curri verde de pollo
 
-=== massaman | d4b26a7d | bowlfood | Massaman beef curry with potatoes and peanuts | Curri massaman de ternera con patatas y cacahuetes | fz60
+=== massaman | d4b26a7d | handi | Massaman beef curry with potatoes and peanuts | Curri massaman de ternera con patatas y cacahuetes | fz60
 600 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin
 400 | 1 can | 5 | Coconut milk | Leche de coco | coconut milk
 80 | 5 tbsp | 5 | Massaman curry paste | Pasta de curri massaman | massaman curry paste
@@ -282,7 +282,7 @@
 + Jasmine rice | Arroz jazmín
 ! The curry paste usually contains shrimp. | La pasta de curri suele llevar gambas.
 
-=== hunglay | 679fbfba | meat | Northern Thai pork curry with ginger | Curri de cerdo con jengibre del norte de Tailandia | fz60
+=== hunglay | 679fbfba | potjie | Northern Thai pork curry with ginger | Curri de cerdo con jengibre del norte de Tailandia | fz60
 700 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
 80 | 2 | 3 | Shallots | Chalotas | shallots
 35 | 9 clove | 3 | Garlic | Ajo
@@ -304,7 +304,7 @@
 + Rice | Arroz
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== greencurry | 484c7163 | bowlfood | Thai green chicken curry | Curri verde tailandés de pollo
+=== greencurry | 484c7163 | rice | Thai green chicken curry | Curri verde tailandés de pollo
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 60 | 4 tbsp | 5 | Green curry paste | Pasta de curri verde | green curry paste

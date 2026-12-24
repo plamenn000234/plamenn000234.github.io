@@ -99,7 +99,7 @@
 + Rice, cooked fresh, and a spoon of sour cream | Arroz recién hecho y una cucharada de nata agria
 ! Check the chocolate and stock labels. Sour cream adds milk. | Revisa las etiquetas del chocolate y del caldo. La nata agria añade leche.
 
-=== lasagne | 67095004 | pasta | Turkey and spinach lasagne | Lasaña de pavo y espinacas
+=== lasagne | 67095004 | cheese | Turkey and spinach lasagne | Lasaña de pavo y espinacas
 500 | | 0 | Turkey mince | Carne picada de pavo
 70 | 1 small | 3 | Onion | Cebolla
 50 | 1 small | 3 | Carrot | Zanahoria
@@ -169,7 +169,7 @@
 + Rice, cooked fresh | Arroz recién hecho
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== lentil | e3d51638 | jar | Greek lentil soup | Sopa griega de lentejas
+=== lentil | e3d51638 | soup | Greek lentil soup | Sopa griega de lentejas
 200 | | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
 80 | 1 small | 3 | Onion | Cebolla
 60 | 1 | 3 | Carrot | Zanahoria
@@ -189,7 +189,7 @@
 + Bread and olives | Pan y aceitunas
 ! Bread adds gluten. | El pan añade gluten.
 
-=== minestrone | ad5c5f68 | leaf | Minestrone with pesto | Minestrone con pesto
+=== minestrone | ad5c5f68 | pot | Minestrone with pesto | Minestrone con pesto
 800 | 800 ml | 7 | Vegetable stock | Caldo de verduras
 120 | 1 small | 3 | Courgette (zucchini) | Calabacín | courgette
 120 | 1 | 3 | Potato | Patata | potatoes
@@ -238,7 +238,7 @@
 @ Reheat until 75 °C inside. The rest of the parmesan goes on top. | Recalienta hasta 75 °C por dentro. El resto del parmesano va por encima.
 + Toasted ciabatta or fresh spaghetti | Chapata tostada o espaguetis recién hechos
 
-=== hunter | 7826981f | chicken | Hunter's chicken | Pollo a la cazadora
+=== hunter | 7826981f | gyuvech | Hunter's chicken | Pollo a la cazadora
 1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
 240 | 2 | 3 | Onions | Cebollas | onion
 20 | 4 clove | 3 | Garlic | Ajo

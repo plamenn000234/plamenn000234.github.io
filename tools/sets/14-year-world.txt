@@ -2,7 +2,7 @@
 
 %% japanese | Japanese home cooking | Cocina casera japonesa | Beef curry, simmered chicken with vegetables and salmon teriyaki | Curri de ternera, pollo guisado con verduras y salmón teriyaki
 
-=== japanesecurry | 31a3351c | bowlfood | Japanese beef curry | Curri japonés de ternera | fz60 | st72
+=== japanesecurry | 31a3351c | rice | Japanese beef curry | Curri japonés de ternera | fz60 | st72
 550 | | 0 | Beef chuck | Aguja de ternera
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 300 | 2 large | 3 | Onions | Cebollas
@@ -79,7 +79,7 @@
 @ Reheat with a splash of water until steaming all through. Scatter with sliced spring onions. | Recalienta con un chorrito de agua hasta que humee por completo. Esparce la cebolleta en rodajas.
 + Rice | Arroz
 
-=== galbijjim | b19d3517 | meat | Korean soy-braised beef with pear and chestnuts | Ternera guisada con soja, pera y castañas | fz60
+=== galbijjim | b19d3517 | marinade | Korean soy-braised beef with pear and chestnuts | Ternera guisada con soja, pera y castañas | fz60
 700 | | 0 | Beef chuck | Aguja de ternera
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 150 | 1 | 3 | Pear | Pera | pear
@@ -181,7 +181,7 @@
 
 %% portuguese | Portuguese table | Mesa portuguesa | Piri piri chicken, bean stew with pork and chorizo, cod with potatoes and eggs | Pollo piri piri, guiso de alubias con cerdo y chorizo, bacalao con patatas y huevo
 
-=== piripiri | 8cb6e59c | chicken | Piri piri chicken with roasted peppers | Pollo piri piri con pimientos asados
+=== piripiri | 8cb6e59c | pheasant | Piri piri chicken with roasted peppers | Pollo piri piri con pimientos asados
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 15 | 1 large | 3 | Red chilli | Guindilla roja | red chilli
 12 | 3 clove | 3 | Garlic | Ajo
@@ -199,7 +199,7 @@
 @ Cover and reheat until steaming all through. | Tapa y recalienta hasta que humee por completo.
 + Potatoes or rice | Patatas o arroz
 
-=== transmontana | 616aba24 | chili | Portuguese bean stew with pork, chorizo and cabbage | Feijoada portuguesa con cerdo, chorizo y repollo | fz60
+=== transmontana | 616aba24 | potjie | Portuguese bean stew with pork, chorizo and cabbage | Feijoada portuguesa con cerdo, chorizo y repollo | fz60
 400 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
 120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -239,7 +239,7 @@
 
 %% caribbean | Caribbean kitchen | Cocina caribeña | Brown stew chicken, lamb curry with allspice and a coconut pot with pumpkin | Pollo guisado jamaicano, curri de cordero con pimienta de Jamaica y olla de coco con calabaza
 
-=== brownstew | 4bd0338e | chicken | Jamaican brown stew chicken | Pollo guisado jamaicano | fz60
+=== brownstew | 4bd0338e | pot | Jamaican brown stew chicken | Pollo guisado jamaicano | fz60
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
 1.5 | ¾ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
@@ -284,7 +284,7 @@
 + Rice | Arroz
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== rundown | 4783cf18 | pineplate | Coconut run-down with pumpkin, sweet potato and beans | Guiso de coco con calabaza, boniato y alubias
+=== rundown | 4783cf18 | gyuvech | Coconut run-down with pumpkin, sweet potato and beans | Guiso de coco con calabaza, boniato y alubias
 400 | 1 can | 5 | Coconut milk | Leche de coco | coconut milk
 120 | 1 | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
