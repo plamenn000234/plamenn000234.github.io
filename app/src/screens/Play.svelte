@@ -19,7 +19,7 @@
   const by = (q.get("by") || "").trim().slice(0, 40);
   if (by) { v.chef = by; LP.save(); }
   const got = q.get("n") ? takeResult(q) : "";
-  if (q.get("n")) { toast.show(got ? got + "'s result is in your team table" : "This result link is not valid"); history.replaceState(null, "", "#challenge"); }
+  if (q.get("n")) { toast.show(got ? got + "'s result is in your team table" : "This result link is not valid"); history.replaceState(history.state, "", "#challenge"); }
   let wa = $state<Record<number, number>>({}), wdone = $state<number | null>(null);
   function finishWeek(qs: Q[]) {
     const s = qs.filter((x, i) => wa[i] === x.a).length; qs.forEach((x, i) => { if (wa[i] !== x.a) wrong(x); });

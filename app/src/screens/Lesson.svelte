@@ -32,7 +32,7 @@
   const setDeep = (i: number) => { deep = i; try { localStorage.setItem("cs-ldepth", String(i)); } catch {} };
   $effect(() => {
     const q = router.route.q; if (!q.get("by")) return;
-    untrack(() => { const by = takeTask("lesson", id, q); history.replaceState(null, "", "#l-" + id); router.hash = "#l-" + id; if (by) toast.show(by + " sent you this lesson"); });
+    untrack(() => { const by = takeTask("lesson", id, q); router.swap("#l-" + id); if (by) toast.show(by + " sent you this lesson"); });
   });
   function mark(lid: string) {
     const v = LP.v, e = LD.byL.get(lid); if (!e) return;

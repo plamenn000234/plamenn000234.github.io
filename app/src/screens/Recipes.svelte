@@ -17,10 +17,12 @@
   import { activeSeasons } from "../core/seasons";
   import { latestDrop, type Drop } from "../core/drops";
   const seas = activeSeasons();
-  let q = $state(router.route.q.get("q") || "");
+  // the search, the filters and the opened rows are still here after Back from a recipe
+  const kept = router.keep;
+  let q = $state(kept.q ?? router.route.q.get("q") ?? "");
   const askHref = (s: string) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook: missing dish: " + s.slice(0, 60))
     + "&body=" + encodeURIComponent("I searched for: " + s + "\n\nThe dish I need (name, cuisine, portions):\n");
-  let diet = $state(0), sort = $state(0), free = $state(new Set<number>()), low = $state(false), showF = $state(false), shown = $state(40);
+  let diet = $state(kept.diet ?? 0), sort = $state(kept.sort ?? 0), free = $state(new Set<number>(kept.free ?? [])), low = $state(kept.low ?? false), showF = $state(kept.showF ?? false), shown = $state(kept.shown ?? 40);
   const arg = $derived(router.route.arg);
   const onlyFav = $derived(arg === "fav");
   const haveMode = $derived(arg === "have");
@@ -44,7 +46,7 @@
   const coll = $derived(arg.startsWith("c:") ? D.folders.findIndex((f) => f[1] === arg.slice(2)) : -1);
   // "What dish" pages (#d-soups …): chips for what it is made of and the cuisine
   const course = $derived(arg.startsWith("d:") ? COURSES.findIndex((c) => c[1] === arg.slice(2)) : -1);
-  let main = $state(-1), cui = $state(-2);
+  let main = $state(kept.main ?? -1), cui = $state(kept.cui ?? -2);
   const inCourse = $derived(course >= 0 ? R.filter((r) => r.tg[0] === course) : []);
   const mainN = $derived(MAINS.map((_, i) => inCourse.filter((r) => r.tg[1] === i && (cui < -1 || r.tg[2] === cui)).length));
   const cuiN = $derived([...CUISINES.map((_, i) => inCourse.filter((r) => r.tg[2] === i && (main < 0 || r.tg[1] === main)).length), inCourse.filter((r) => r.tg[2] === -1 && (main < 0 || r.tg[1] === main)).length]);
@@ -56,7 +58,9 @@
     f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Toquebook backup" : n + " " + tx("recipes restored")); rev++; inp.value = ""; });
   }
   const list = $derived.by(() => { void rev; return filtered({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : null, not: notSet, course, main, cui }); });
-  $effect(() => { q; coll; course; main; cui; onlyFav; onlyNew; diet; sort; free; low; pantry.v; avoid.v; shown = 40; });
+  let first = true;
+  $effect(() => { q; coll; course; main; cui; onlyFav; onlyNew; diet; sort; free; low; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
+  $effect(() => { Object.assign(kept, { q, diet, sort, free: [...free], low, showF, main, cui, shown }); });
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
   // "Courses" collections repeat the dish types at the top of the screen: their cards stay, found by dish type and search

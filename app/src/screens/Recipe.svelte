@@ -69,7 +69,6 @@
     const qp = Math.round(Number(untrack(() => router.route.q.get("p"))));
     p = (qp >= 1 && qp <= 5000 ? qp : 0) || scaleMem.get(rr.id) || (who.home && rr.N > BASE ? BASE : rr.N); untrack(() => { seen(rr.id); lifeHit("card"); });
     detail(rr).then((x) => { if (r === rr) d = x || { c: [] }; }).catch(() => (err = true));
-    window.scrollTo(0, 0);
   });
   $effect(() => { if (r) scaleMem.set(r.id, p); });
   // scaled up past 300 portions: a surprised Fuego (once per session, never when the card opens already scaled)

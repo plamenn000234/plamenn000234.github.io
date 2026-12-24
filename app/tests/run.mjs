@@ -1508,6 +1508,39 @@ await test("3.2: animations rest after a while with no touch and wake on the nex
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+// Plamen 24.12: from the bottom of one screen the next one also opened at its bottom.
+await test("every screen opens at its top, Back returns to the same place, the open tab goes up", async () => {
+  const p = await page({ vp: { width: 390, height: 640 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#today"); await ready(p);
+  const y = () => p.evaluate(() => Math.round(scrollY)), h = () => p.evaluate(() => location.hash);
+  const down = async (n) => { await p.waitForFunction((k) => document.documentElement.scrollHeight - innerHeight > 40 || k < 0, n); await p.evaluate((k) => scrollTo({ top: k, behavior: "instant" }), n); await p.waitForTimeout(120); return y(); };
+  const settle = () => p.waitForTimeout(650);
+  await p.waitForSelector("a[href^='#set-']");
+  for (const to of ["#week", "#recipes", "#tools", "#today", "#recipes", "#week"]) {
+    assert(await down(500) > 40, "nothing to scroll on " + await h());
+    await p.click(`.tabs.bottom a[href='${to}']`); await settle();
+    assert(await h() === to && await y() === 0, `${to} opened at ${await y()}`);
+  }
+  // deeper: list, set, dish, and back the same way
+  await p.goto(BASE + "#sets"); await p.waitForSelector("a[href^='#set-']"); const a = await down(700);
+  await p.evaluate(() => [...document.querySelectorAll("a[href^='#set-']")].find((x) => x.getBoundingClientRect().top > 60).click()); await settle();
+  assert(/^#set-/.test(await h()) && await y() === 0, "the set opened at " + await y());
+  const b2 = await down(400); await p.evaluate(() => document.querySelector("main a[href^='#h-']").click()); await settle();
+  assert(await y() === 0, "the dish opened at " + await y());
+  await p.goBack(); await settle(); assert(Math.abs(await y() - b2) <= 2, `back on the set at ${await y()}, left at ${b2}`);
+  await p.goBack(); await settle(); assert(Math.abs(await y() - a) <= 2, `back on the sets at ${await y()}, left at ${a}`);
+  await p.goForward(); await settle(); assert(Math.abs(await y() - b2) <= 2, `forward on the set at ${await y()}, left at ${b2}`);
+  // a long recipe list, a recipe, back to the same row
+  await p.goto(BASE + "#recipes?q=soup"); await p.waitForSelector(".rl, .list a"); await p.locator(".more button").click(); const r = await down(4200); assert(r > 3500, "list only " + r);
+  await p.evaluate(() => [...document.querySelectorAll("main .list a[href^='#r-']")].find((x) => x.getBoundingClientRect().top > 60).click()); await settle();
+  assert(/^#r-/.test(await h()) && await y() === 0, "the recipe opened at " + await y());
+  await p.goBack(); await settle(); await settle(); assert(Math.abs(await y() - r) <= 2, `back on the list at ${await y()}, left at ${r}`);
+  // an overlay closed with Back leaves the page where it is; a tap on the open tab goes to the top
+  await p.click(".tabs.bottom a[href='#recipes']"); await settle(); const c = await down(300); await p.click(".sbtn"); await p.waitForSelector(".panel input"); await p.goBack(); await settle();
+  assert(await p.locator(".panel input").count() === 0 && Math.abs(await y() - c) <= 2, "search closed at " + await y());
+  await p.click(".tabs.bottom a[href='#recipes']"); await p.waitForFunction(() => scrollY === 0, null, { timeout: 3000 });
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);

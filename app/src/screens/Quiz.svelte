@@ -24,7 +24,7 @@
   let rev = $state(0);
   $effect(() => {
     const q = router.route.q; if (!q.get("by")) return;
-    untrack(() => { const by = takeTask("quiz", id, q); history.replaceState(null, "", "#quiz-" + id); router.hash = "#quiz-" + id; if (by) toast.show(by + " sent you this test"); });
+    untrack(() => { const by = takeTask("quiz", id, q); router.swap("#quiz-" + id); if (by) toast.show(by + " sent you this test"); });
   });
   function st(m: Module) {
     if (!QA[m.id]) { const B = modQs(m); const qs = mix(B.length).slice(0, TEST_N).map((i) => B[i]); QA[m.id] = { qs, a: {}, sub: false, o: qs.map((q) => mix(q.x[1].length)) }; }

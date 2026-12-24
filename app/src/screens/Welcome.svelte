@@ -15,7 +15,7 @@
   $effect(() => {
     if (!d) return;
     // learn.json must be in, so the tests can become tasks with titles
-    import("../core/learn").then((m) => m.loadLearn()).then(() => { const id = takePack(d); if (id) { pid = id; toast.show(tx("Welcome! Your first weeks are saved on this phone")); } history.replaceState(null, "", "#welcome"); });
+    import("../core/learn").then((m) => m.loadLearn()).then(() => { const id = takePack(d); if (id) { pid = id; toast.show(tx("Welcome! Your first weeks are saved on this phone")); } history.replaceState(history.state, "", "#welcome"); });
   });
   const p = $derived(OB.v.packs.find((x) => x.id === pid) || OB.v.packs[0]);
   const pr = $derived.by(() => { void JSON.stringify(LP.v.quiz); return p ? progress(p) : { done: 0, total: 0 }; });

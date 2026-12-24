@@ -14,11 +14,13 @@
   const WORK: [Tab, string, string, string, string][] = [["today", "Today", "#today", "today", "TabToday"], ["tools", "Tools", "#tools", "calc", "TabTools"], ["kitchen", "Kitchen", "#kitchen", "kitchen", "TabKitchen"], ["recipes", "Recipes", "#recipes", "book", "TabRecipes"], ["learn", "Learn", "#learn", "cap", "TabLearn"]];
   // at home: no Kitchen and Learn in the menu, My week in their place
   const HOME: typeof WORK = [["today", "Home", "#today", "home", ""], ["kitchen", "My week", "#week", "week", ""], ["recipes", "Recipes", "#recipes", "book", "TabRecipes"], ["tools", "Tools", "#tools", "calc", "TabTools"]];
+  // a tap on the tab that is already open goes back to its top
+  const up = (href: string) => { if (location.hash === href || (href === "#today" && !location.hash)) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); };
   const TABS = $derived(who.home ? HOME : WORK);
 </script>
 <nav class="tabs {place}" style:--n={TABS.length} aria-label={tx("Main")}>
   {#each TABS as [id, label, href, icon, art] (id)}
-    <a {href} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><TabIcon {art} {icon} {live} active={router.route.tab === id} /></i><span>{tx(label)}</span>{#if id === "kitchen" && !who.home && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
+    <a {href} onclick={() => up(href)} aria-current={router.route.tab === id ? "page" : undefined}><i class="pill"><TabIcon {art} {icon} {live} active={router.route.tab === id} /></i><span>{tx(label)}</span>{#if id === "kitchen" && !who.home && ord.v.lines.length}<i class="badge">{ord.v.lines.length}</i>{/if}</a>
   {/each}
 </nav>
 <style>
