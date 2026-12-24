@@ -31,7 +31,7 @@
 800 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
 50 | 3 tbsp | 6 | Hoisin sauce | Salsa hoisin | hoisin sauce
 35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
-25 | 2 tbsp p | 5 | Brown or white sugar | Azúcar moreno o blanco | sugar
+25 | 2 tbsp p | 5 | Sugar | Azúcar
 2 | 1 tsp | 6 | Five-spice powder | Cinco especias chinas en polvo | five-spice powder
 8 | 2 clove | 3 | Garlic | Ajo
 40 | 2 tbsp p | 5 | Honey | Miel
