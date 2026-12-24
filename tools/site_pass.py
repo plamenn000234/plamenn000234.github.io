@@ -220,9 +220,11 @@ def index_row(card):
 
 def big_pictures(root, out):
     """/img/big/<name>.webp: the engravings at 520 px, trimmed, on pure white (a ticket multiplies them onto its own paper)."""
-    try: from PIL import Image, ImageChops
-    except ImportError: return
     src, dst = os.path.join(root, "tools/site-data/rich"), os.path.join(out, "img/big"); os.makedirs(dst, exist_ok=True)
+    big = os.path.join(root, "tools/site-data/eng-big")  # the calculators' engravings, 384 px
+    for f in os.listdir(big): shutil.copy(os.path.join(big, f), os.path.join(dst, "t-" + f))
+    try: from PIL import Image, ImageChops
+    except ImportError: return  # the check of a pull request builds the site without Pillow
     for f in sorted(os.listdir(src)):
         if not f.endswith("-1x1.jpg"): continue
         p = Image.open(os.path.join(src, f)); p.draft("RGB", (600, 600)); p = p.convert("RGB").point(lambda v: min(255, round(v * 255 / 249)))
@@ -230,8 +232,6 @@ def big_pictures(root, out):
         p = p.crop(box); k = 520 / max(p.size); p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
         im = Image.new("RGB", (520, 520), (255, 255, 255)); im.paste(p, ((520 - p.width) // 2, (520 - p.height) // 2))
         im.save(os.path.join(dst, f[:-8] + ".webp"), "WEBP", quality=70, method=4)
-    big = os.path.join(root, "tools/site-data/eng-big")  # the calculators' engravings, 384 px
-    for f in os.listdir(big): shutil.copy(os.path.join(big, f), os.path.join(dst, "t-" + f))
 
 
 FOOT = {"en": ("At home", "Recipes", "Kitchen tools", "Learn", "Toquebook"), "es": ("En casa", "Fichas", "Herramientas", "Aprender", "Toquebook"), "de": ("Zu Hause", "Rezepturen", "Werkzeuge", "Lernen", "Toquebook")}
