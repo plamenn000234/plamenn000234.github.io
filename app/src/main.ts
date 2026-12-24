@@ -29,7 +29,7 @@ moveHome().then((away) => {
   startStats(); lifeStart(); autoCopy(); setTimeout(checkRemoteSwitch, 3000);
   if (cloud.a.token) refresh().catch(() => {});
   // The screens load after the other devices' changes are in (at most 1.2 s; never when offline), so they show the newest data.
-  bootSync().then(() => import("./App.svelte")).then(({ default: App }) => { document.getElementById("boot")?.remove(); mount(App as any, { target: document.getElementById("app")! } as any); startReminders(); });
+  bootSync().then(() => import("./App.svelte")).then((m) => { const App = m?.default; if (!App) return; /* the page is reloading into the new version */ document.getElementById("boot")?.remove(); mount(App as any, { target: document.getElementById("app")! } as any); startReminders(); });
 
   // Offline: the service worker for /v3/ only. The 2.x app keeps its own sw.js at the site root.
   if ("serviceWorker" in navigator && import.meta.env.PROD && !(window as any).Capacitor?.isNativePlatform?.()) {

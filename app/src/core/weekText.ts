@@ -1,0 +1,38 @@
+// Words for the jobs of a week: used on Home and in My week.
+import { cap, dloc, lang, t as tx, tp } from "./i18n.svelte";
+import { minText } from "./cardinfo";
+import { por as porEn } from "./util";
+import { withUS } from "./region";
+import { BASE, fill, loc, type HomeData } from "./home";
+import { dayOf, type WeekPlan, type WeekTask } from "./week";
+import type { Recipe } from "./catalog";
+
+export const por = (n: number) => tp(porEn(n));
+/** "Mon" or "Monday 27 December", with a capital in both languages. */
+export const dayName = (start: string, off: number, long = false) => cap(dayOf(start, off).toLocaleDateString(dloc(), long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short" }));
+export const weekday = (start: string, off: number) => dayOf(start, off).toLocaleDateString(dloc(), { weekday: "long" });
+/** What to do with one dish that day. */
+export function taskText(t: WeekTask): string {
+  const parts = t.what.join(", ");
+  switch (t.kind) {
+    case "start": return tx("Start early") + (parts ? ": " + parts : "") + " · " + minText(t.min);
+    case "thaw": return tx("Move from the freezer to the fridge to thaw");
+    case "ahead": return tx("Make ahead") + ": " + parts;
+    case "cook": return tx("Cook") + " · " + por(t.n) + (t.min >= 10 ? " · ≈ " + minText(t.min) : "");
+    case "finish": return tx("Finish and serve") + " · " + por(t.n);
+    default: return withUS(t.r.home ? fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v) : tx("Ready. If you serve it hot, reheat to 75 °C all through") + " · " + por(t.n));
+  }
+}
+/** Lunch, breakfast or something sweet; "" for a dinner. */
+export function mealWord(w: WeekPlan, t: { r: Recipe; day: number }): string {
+  const c = t.r.home?.c; if (c) return tx(c === "b" ? "breakfast" : "something sweet");
+  return w.items.find((x) => x.id === t.r.id)?.l?.includes(t.day) ? tx("lunch") : "";
+}
+export const taskHref = (t: { r: Recipe; n: number }) => (t.r.home ? `#h-${t.r.home.k}?p=${t.n}` : `#r-${t.r.id}?p=${t.n}`);
+/** The side of a dish that evening, when it has one. */
+export const sideOf = (d: HomeData | null, w: WeekPlan, id: string) => { const k = w.items.find((x) => x.id === id)?.sd; return (k && d?.sd[k]) || null; };
+/** The order of a day: early starts and cooking, breakfast, lunch, dinner, something sweet, then what to thaw for tomorrow. */
+export function byMeal(w: WeekPlan) {
+  const at = (t: WeekTask) => (t.kind === "thaw" ? 9 : t.kind !== "warm" ? (t.kind === "finish" ? 3 : 0) : t.r.home?.c === "b" ? 1 : w.items.find((x) => x.id === t.r.id)?.l?.includes(t.day) ? 2 : t.r.home?.c === "s" ? 4 : 3);
+  return (a: WeekTask, b: WeekTask) => at(a) - at(b);
+}

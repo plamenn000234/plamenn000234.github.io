@@ -23,3 +23,5 @@ export function backClose(close: () => void): () => void {
     if (history.state?.tqOverlay === id) { skip++; history.back(); }
   };
 }
+/** Waits until a closed overlay's history entry is gone: only then may the screen under it change its address. */
+export const settled = () => new Promise<void>((ok) => { const see = (n: number) => (skip && n ? setTimeout(see, 15, n - 1) : ok()); setTimeout(see, 0, 60); });

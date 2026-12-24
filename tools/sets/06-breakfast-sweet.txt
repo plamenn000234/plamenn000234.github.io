@@ -1,0 +1,151 @@
+#! Breakfasts and sweet things cooked in the same session as the dinners, 4 portions, English | Spanish. Read by tools/build_sets.py.
+
+%% @breakfast
+
+=== overnight | 489732ab | jar | Overnight oats with berries | Avena de la noche con frutos rojos
+200 | 200 g | 5 | Rolled oats | Copos de avena | oats, rolled
+32 | 3 tbsp | 5 | Chia seeds | Semillas de chía | chia seeds
+360 | 360 ml | 2 | Milk | Leche
+200 | 200 g | 2 | Skyr or Greek yoghurt | Skyr o yogur griego | yogurt, Greek
+20 | 1 tbsp p | 5 | Honey | Miel
+200 | 200 g | 3 | Frozen mixed berries | Frutos rojos congelados | berries, mixed
+> 6+10 1,2,3,4,5 | Whisk the milk, skyr and honey. Stir in the oats and chia, wait 10 minutes and stir again so the seeds do not clump. | Bate la leche, el skyr y la miel. Añade la avena y la chía, espera 10 minutos y remueve otra vez para que las semillas no se apelmacen.
+> 3+0 6 | Spoon the oats into {4} jars, put the frozen berries on top and close them. They thaw in the fridge overnight. | Reparte la avena en {4} tarros, pon encima los frutos rojos congelados y ciérralos. Se descongelan en la nevera durante la noche.
+@ Eat it cold from the jar. Loosen it with a spoon of milk if it is thick. | Se come frío, del tarro. Si está espeso, aligéralo con una cucharada de leche.
+
+=== bakedoats | 9c37c35d | semi | Baked oatmeal with banana and berries | Avena al horno con plátano y frutos rojos
+240 | 240 g | 5 | Rolled oats | Copos de avena | oats, rolled
+400 | 400 ml | 2 | Milk | Leche
+100 | 2 | 2 | Eggs | Huevos
+45 | 2 tbsp p | 5 | Honey | Miel
+4 | 1 tsp p | 5 | Baking powder | Levadura química | baking powder
+2 | 1 tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | 1 pinch p | 6 | Salt | Sal
+25 | 2 tbsp | 2 | Butter | Mantequilla
+200 | 200 g | 3 | Frozen mixed berries | Frutos rojos congelados | berries, mixed
+120 | 1 large | 3 | Ripe banana | Plátano maduro | banana
+32 | 4 tbsp | 5 | Walnuts | Nueces | walnuts
+> 6+0 1,2,3,4,5,6,7,8 | Heat the oven to 180 °C. Mix the oats, baking powder, cinnamon and salt. Whisk the milk, eggs, honey and melted butter and stir them in. | Calienta el horno a 180 °C. Mezcla la avena, la levadura, la canela y la sal. Bate la leche, los huevos, la miel y la mantequilla derretida y añádelos.
+> 4+40 o180 9,10,11 | Put the sliced banana and half the berries in a lined dish and pour the oats over. Top with the rest of the berries and the chopped walnuts. Bake for 40 minutes, until it is set in the middle. | Pon el plátano en rodajas y la mitad de los frutos rojos en una fuente con papel de horno y vierte la avena. Cubre con el resto de los frutos rojos y las nueces troceadas. Hornea 40 minutos, hasta que cuaje en el centro.
+@ Good cold. Or warm it for a minute in the microwave and add a spoon of yoghurt. | Está bueno frío. O caliéntalo un minuto en el microondas y añade una cucharada de yogur.
+
+=== eggmuffins | 586d5222 | egg | Turkey and egg muffins | Muffins de huevo y pavo
+350 | 7 | 2 | Eggs | Huevos
+180 | 180 g | 0 | Turkey breast | Pechuga de pavo | turkey breast
+70 | ½ | 3 | Red pepper | Pimiento rojo
+20 | 2 stick | 3 | Spring onions | Cebolletas | spring onion
+40 | 40 g | 2 | Feta | Queso feta | feta
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+3 | ½ tsp p | 6 | Salt | Sal
+0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
+> 10+0 2,3,4,6 | Heat the oven to 175 °C. Cut the turkey into 1 cm pieces and fry it in the oil for 4 minutes, until no pink is left. Dice the pepper and slice the spring onions. | Calienta el horno a 175 °C. Corta el pavo en trozos de 1 cm y fríelo en el aceite 4 minutos, hasta que no quede nada rosado. Corta el pimiento en dados y la cebolleta en rodajas.
+> 5+20 o175 1,5,7,8 | Share the turkey, vegetables and crumbled feta between {8} lined muffin cups. Whisk the eggs with the salt and pepper and pour them over. Bake for 20 minutes, until set. | Reparte el pavo, las verduras y el feta desmenuzado en {8} moldes de muffin con papel. Bate los huevos con la sal y la pimienta y viértelos. Hornea 20 minutos, hasta que cuajen.
+@ Two muffins for each person. Heat them until steaming all through. | Dos muffins por persona. Caliéntalos hasta que humeen por completo.
+
+=== bananabread | 2b75a44d | terrine | Banana bread | Pan de plátano
+160 | 1 large | 3 | Ripe bananas | Plátanos maduros | banana
+60 | 5 tbsp p | 5 | Sugar | Azúcar
+50 | 1 | 2 | Egg | Huevo | eggs
+40 | 3 tbsp | 2 | Butter | Mantequilla
+95 | 95 g p | 5 | Flour | Harina
+2 | ½ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+1 | 1 tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | 1 pinch p | 6 | Salt | Sal
+> 8+0 1,2,3,4 | Heat the oven to 170 °C. Mash the banana with a fork. Whisk in the sugar, egg and melted butter. | Calienta el horno a 170 °C. Aplasta el plátano con un tenedor. Añade batiendo el azúcar, el huevo y la mantequilla derretida.
+> 4+45 o170 5,6,7,8 | Fold in the flour, baking soda, cinnamon and salt, just until no dry flour is left. Bake in a lined loaf tin for 35 to 45 minutes, until a skewer comes out clean. | Incorpora la harina, el bicarbonato, la canela y la sal, solo hasta que no quede harina seca. Hornea en un molde alargado con papel de 35 a 45 minutos, hasta que un palillo salga limpio.
+@ Two slices for each person, plain or toasted with butter. | Dos rebanadas por persona, solas o tostadas con mantequilla.
+! It keeps for three days, wrapped, at room temperature. | Aguanta tres días envuelto a temperatura ambiente.
+
+=== stewedapples | 8772a05f | spa | Stewed apples with cinnamon | Compota de manzana con canela
+600 | 4 | 3 | Apples | Manzanas | apple
+40 | 3 tbsp p | 5 | Sugar | Azúcar
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+40 | 4 tbsp | 5 | Sultanas | Pasas sultanas | raisins +12
+2 | 1 | 6 | Cinnamon stick | Rama de canela | cinnamon
+> 8+13 1,2,3,4,5 | Peel and core the apples and cut them into 2 cm pieces. Cook them covered with {50 ml} water, the sugar, lemon juice, sultanas and cinnamon for 13 minutes, until soft. Take the cinnamon out. | Pela las manzanas, quítales el corazón y córtalas en trozos de 2 cm. Cuécelas tapadas con {50 ml} de agua, el azúcar, el zumo de limón, las pasas y la canela 13 minutos, hasta que estén blandas. Saca la canela.
+@ Eat it cold or warm, on porridge or yoghurt. | Se come fría o templada, con gachas de avena o yogur.
++ Yoghurt or porridge | Yogur o gachas de avena
+
+=== chiapots | 5a67951f | jar | Mango and coconut chia pots | Vasitos de chía con mango y coco
+40 | 4 tbsp | 5 | Chia seeds | Semillas de chía | chia seeds
+200 | ½ can | 5 | Coconut milk | Leche de coco | coconut milk
+120 | 120 ml | 2 | Oat milk or other plant milk | Bebida de avena u otra vegetal | oat milk
+18 | 1 tbsp p | 5 | Maple syrup or sugar | Sirope de arce o azúcar | maple syrup
+200 | 1 e | 3 | Mango | Mango | mango
+8 | 2 tsp e | 3 | Lime juice | Zumo de lima
+> 4+10 1,2,3,4 | Whisk the chia seeds with the coconut milk, plant milk and syrup. Wait 10 minutes and whisk again so the seeds do not clump. | Bate las semillas de chía con la leche de coco, la bebida vegetal y el sirope. Espera 10 minutos y bate otra vez para que no se apelmacen.
+> 2+0 | Pour it into {4} glasses or jars and close them. It sets in the fridge in 4 hours. | Repártelo en {4} vasos o tarros y tápalos. Cuaja en la nevera en 4 horas.
+@ Cut the mango into cubes, add the lime juice and spoon it on top. | Corta el mango en dados, añade el zumo de lima y ponlo por encima.
+
+%% @sweet
+
+=== energyballs | ceb45a02 | candy | Date and almond energy balls | Bolitas de dátil y almendra
+110 | 5 | 5 | Medjool dates, pitted | Dátiles medjool sin hueso | dates
+90 | 90 g | 5 | Rolled oats | Copos de avena | oats, rolled
+55 | 3 tbsp | 5 | Almond butter | Crema de almendra | almond butter
+14 | 2 tbsp p | 5 | Cocoa powder | Cacao en polvo | cocoa powder
+14 | 4 tsp | 5 | Chia seeds | Semillas de chía | chia seeds
+> 4+0 1 | Blend the dates to a paste. If they are dry, soak them in hot water for 10 minutes first and drain them. | Tritura los dátiles hasta hacer una pasta. Si están secos, déjalos antes 10 minutos en agua caliente y escúrrelos.
+> 8+0 2,3,4,5 | Add the oats, almond butter, cocoa, chia and {2 tbsp} water and pulse to a firm dough. Roll {12} balls with damp hands and chill them for an hour. | Añade la avena, la crema de almendra, el cacao, la chía y {2 tbsp} de agua y tritura a golpes hasta tener una masa firme. Forma {12} bolas con las manos húmedas y enfríalas una hora.
+@ Three balls for each person, straight from the fridge. | Tres bolitas por persona, directas de la nevera.
+
+=== brownies | ef0fefee | choco | Fudgy brownies | Brownies jugosos
+40 | 40 g | 5 | Dark chocolate | Chocolate negro | dark chocolate +6
+32 | 2 tbsp | 2 | Butter | Mantequilla
+48 | 4 tbsp p | 5 | Sugar | Azúcar
+50 | 1 | 2 | Egg | Huevo | eggs
+20 | 2 tbsp p | 5 | Flour | Harina
+5 | 2 tsp p | 5 | Cocoa powder | Cacao en polvo | cocoa powder
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 6+0 1,2,3,4 | Heat the oven to 170 °C. Melt the chocolate with the butter over a pan of hot water. Whisk the egg and sugar until glossy and stir in the chocolate. | Calienta el horno a 170 °C. Derrite el chocolate con la mantequilla al baño maría. Bate el huevo con el azúcar hasta que brille y mezcla el chocolate.
+> 3+20 o170 5,6,7 | Fold in the flour, cocoa and salt. Spread it 2 cm deep in a lined tin and bake for 18 to 22 minutes. The middle should still be soft. Let it cool before you cut it. | Incorpora la harina, el cacao y la sal. Extiende 2 cm de masa en un molde con papel y hornea de 18 a 22 minutos. El centro debe quedar blando. Deja que se enfríe antes de cortar.
+@ One piece for each person, at room temperature. | Una porción por persona, a temperatura ambiente.
+! Keep them in a closed box at room temperature, up to four days. | Guárdalos en una caja cerrada a temperatura ambiente, hasta cuatro días.
+
+=== flapjacks | 440dcfa9 | seedloaf | Oat flapjacks | Barritas de avena
+60 | 4 tbsp | 2 | Butter | Mantequilla
+48 | 2 tbsp p | 5 | Golden syrup or honey | Sirope dorado o miel | golden syrup
+36 | 3 tbsp p | 5 | Brown sugar | Azúcar moreno
+120 | 120 g | 5 | Rolled oats | Copos de avena | oats, rolled
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 4+0 1,2,3 | Heat the oven to 170 °C. Melt the butter with the syrup and sugar on low heat until the sugar dissolves. Do not boil it. | Calienta el horno a 170 °C. Derrite la mantequilla con el sirope y el azúcar a fuego bajo hasta que el azúcar se disuelva. No dejes que hierva.
+> 4+22 o170 4,5 | Stir in the oats and salt. Press the mix 2 cm deep into a lined tin and bake for 22 minutes, until golden at the edges. Mark {4} bars while it is warm and cut them when cold. | Mezcla la avena y la sal. Aprieta la masa en un molde con papel, 2 cm de alto, y hornea 22 minutos, hasta que se doren los bordes. Marca {4} barritas en caliente y córtalas en frío.
+@ One bar for each person. | Una barrita por persona.
+! Keep them in a closed box at room temperature, up to five days. | Guárdalas en una caja cerrada a temperatura ambiente, hasta cinco días.
+
+=== lemonloaf | 72f05f82 | cake | Lemon drizzle cake | Bizcocho de limón glaseado
+70 | 5 tbsp | 2 | Butter | Mantequilla
+100 | 8 tbsp p | 5 | Sugar | Azúcar
+75 | 1½ | 2 | Eggs | Huevos
+85 | 85 g p | 5 | Flour | Harina
+3 | ¾ tsp p | 5 | Baking powder | Levadura química | baking powder
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+> 8+0 1,2,3,4,5 | Heat the oven to 170 °C. Beat the soft butter with two thirds of the sugar until pale. Beat in the eggs, then fold in the flour, baking powder and some grated lemon peel. | Calienta el horno a 170 °C. Bate la mantequilla blanda con dos tercios del azúcar hasta que blanquee. Añade los huevos batiendo e incorpora la harina, la levadura y un poco de ralladura de limón.
+> 2+40 o170 | Bake in a lined loaf tin for 35 to 40 minutes, until a skewer comes out clean. | Hornea en un molde alargado con papel de 35 a 40 minutos, hasta que un palillo salga limpio.
+> 3+0 6 | Mix the lemon juice with the rest of the sugar. Prick the hot cake all over and spoon the juice on. Let it cool in the tin. | Mezcla el zumo de limón con el resto del azúcar. Pincha el bizcocho caliente por toda la superficie y échale el zumo a cucharadas. Deja que se enfríe en el molde.
+@ One slice for each person. | Una rebanada por persona.
+! It keeps for four days, wrapped, at room temperature. | Aguanta cuatro días envuelto a temperatura ambiente.
+
+=== applecrumble | 78492c15 | spa | Apple crumble without dairy | Crumble de manzana sin lácteos
+330 | 2 large | 3 | Apples | Manzanas | apple
+60 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno
+7 | 1 tsp | 3 | Lemon juice | Zumo de limón
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+67 | 67 g p | 5 | Flour | Harina
+27 | 4 tbsp | 5 | Rolled oats | Copos de avena | oats, rolled
+45 | 3 tbsp | 6 | Coconut oil | Aceite de coco | coconut oil
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 9+0 1,2,3,4 | Heat the oven to 170 °C. Peel and dice the apples. Turn them in a baking dish with a third of the sugar, the lemon juice and the cinnamon. | Calienta el horno a 170 °C. Pela las manzanas y córtalas en dados. Mézclalas en una fuente con un tercio del azúcar, el zumo de limón y la canela.
+> 5+38 o170 5,6,7,8 | Rub the cold coconut oil into the flour, oats, salt and the rest of the sugar until you have crumbs. Scatter them over the apples and bake for 38 minutes, until the juice bubbles at the edges. | Frota el aceite de coco frío con la harina, la avena, la sal y el resto del azúcar hasta tener migas. Repártelas sobre las manzanas y hornea 38 minutos, hasta que el jugo burbujee en los bordes.
+@ Warm it in the oven at 160 °C for 10 minutes, or eat it cold. | Caliéntalo en el horno a 160 °C 10 minutos, o cómelo frío.
++ Yoghurt or ice cream | Yogur o helado
+
+=== tofumousse | 0e69f729 | platedsweet | Chocolate mousse with silken tofu | Mousse de chocolate con tofu sedoso
+280 | 280 g | 2 | Silken tofu | Tofu sedoso | tofu, silken
+120 | 120 g | 5 | Dark chocolate without milk | Chocolate negro sin leche | dark chocolate 70%, dairy-free +6
+32 | 1½ tbsp p | 5 | Maple syrup or sugar | Sirope de arce o azúcar | maple syrup
+80 | 80 g | 3 | Raspberries or frozen berries | Frambuesas o frutos rojos congelados | raspberries
+> 5+0 1,2 | Melt the chocolate over a pan of hot water. Drain the tofu. | Derrite el chocolate al baño maría. Escurre el tofu.
+> 5+0 1,2,3,4 | Blend the tofu with the syrup for a minute until silky, then blend in the warm chocolate. Spoon it into {4} glasses, put the berries on top and chill for 3 hours. | Tritura el tofu con el sirope un minuto hasta que quede sedoso y añade el chocolate templado triturando. Repártelo en {4} vasos, pon la fruta encima y enfría 3 horas.
+@ Eat it cold from the glass. | Se come fría, del vaso.
+! Dark chocolate can have traces of milk: read the label if that matters to you. | El chocolate negro puede tener trazas de leche: lee la etiqueta si te importa.

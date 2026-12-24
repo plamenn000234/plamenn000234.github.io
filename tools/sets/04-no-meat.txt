@@ -1,0 +1,256 @@
+#! Home sets 19-22 (24.12.2026): fish without meat, vegetarian bakes and two vegan weeks. Differences from the cards are in NOTES.md.
+
+%% fishveg | Fish and vegetables | Pescado y verduras | Fish pie first, then baked beans and spinach cannelloni | Primero pastel de pescado, después judiones al horno y canelones de espinacas
+
+=== gigantes | d3e2394e | tapas | Greek baked butter beans with dill | Judiones al horno a la griega con eneldo
+720 | 3 can d | 5 | Butter beans (lima beans) | Judiones | butter beans, cooked
+150 | 1 | 3 | Onion | Cebolla
+80 | 1 | 3 | Carrot | Zanahoria
+55 | 1 stick | 3 | Celery | Apio
+10 | 2 clove | 3 | Garlic | Ajo
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+10 | 1 bunch | 4 | Dill, small bunch | Eneldo, manojo pequeño | dill, fresh
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
+4 | 1 tsp p | 5 | Sugar | Azúcar
+45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+7 | 1¼ tsp p | 6 | Salt | Sal
+> 8+5 2,3,4,5,11 | Dice the onion, carrot and celery small and chop the garlic. Cook them gently in {2 tbsp} of the oil for 8 minutes, until soft. | Pica fino la cebolla, la zanahoria, el apio y el ajo. Cocínalos a fuego suave en {2 tbsp} del aceite 8 minutos, hasta que estén tiernos.
+> 2+10 6,7,9,10,12 | Stir in the tomato paste, tomatoes, {100 ml} of water, oregano, sugar and salt. Simmer for 10 minutes. | Añade el concentrado, el tomate, {100 ml} de agua, el orégano, el azúcar y la sal. Cuece a fuego lento 10 minutos.
+> 4+0 1,8,11 | Rinse and drain the beans. Mix them with the sauce and the chopped dill in an ovenproof dish. Pour the rest of the oil over. | Enjuaga y escurre los judiones. Mézclalos con la salsa y el eneldo picado en una fuente apta para horno. Riega con el resto del aceite.
+> 1+45 o180 | Bake at 180 °C for 45 minutes, until the top is browned and the sauce is thick. | Hornea a 180 °C 45 minutos, hasta que la superficie esté dorada y la salsa espesa.
+@ Reheat until steaming, in a pan or covered in the oven at 180 °C. | Recalienta hasta que humee, en un cazo o tapado en el horno a 180 °C.
++ Feta and bread | Queso feta y pan
+
+=== cannelloni | 9d254926 | pasta | Spinach and ricotta cannelloni | Canelones de espinacas y ricotta
+400 | | 3 | Spinach | Espinacas
+500 | | 2 | Ricotta | Ricotta
+250 | | 5 | Dried cannelloni tubes | Canelones secos | lasagne sheets, dried +3
+40 | | 2 | Butter | Mantequilla
+40 | 5 tbsp p | 5 | Flour | Harina | wheat flour
+600 | 600 ml | 2 | Milk | Leche | milk
+60 | | 2 | Parmesan or vegetarian hard cheese, grated | Parmesano o queso curado vegetariano rallado | parmesan
+0.5 | ¼ tsp p | 6 | Nutmeg | Nuez moscada
+8 | 1¼ tsp p | 6 | Salt | Sal
+> 6+0 1 | Heat the spinach in a dry pan until it collapses. Let it cool a little, squeeze out the water and chop it. | Calienta las espinacas en una sartén seca hasta que se ablanden. Deja que se templen, escúrrelas apretando y pícalas.
+> 3+0 2,9 | Mix the spinach with the ricotta and half the salt. | Mezcla las espinacas con la ricotta y la mitad de la sal.
+> 12+0 4,5,6,8,9 | Melt the butter and stir in the flour for 2 minutes. Whisk in the milk little by little and cook for 8 minutes, until smooth. Add the nutmeg and the rest of the salt. | Derrite la mantequilla e incorpora la harina 2 minutos. Añade la leche poco a poco con unas varillas y cocina 8 minutos, hasta que quede lisa. Añade la nuez moscada y el resto de la sal.
+> 12+0 3,7 | Spread a little sauce in a 20 × 30 cm dish. Fill the tubes with a piping bag or a teaspoon and lay them side by side. Cover them completely with the rest of the sauce, dry pasta stays hard. Cheese on top. | Extiende un poco de salsa en una fuente de 20 × 30 cm. Rellena los canelones con una manga o una cucharilla y colócalos juntos. Cúbrelos del todo con el resto de la salsa, porque la pasta seca se queda dura. Queso por encima.
+> 1+35 o180 | Bake at 180 °C for 35 minutes, the first 25 under foil, until golden and 75 °C in the middle. Rest it for 10 minutes. | Hornea a 180 °C 35 minutos, los primeros 25 con papel de aluminio, hasta que estén dorados y a 75 °C en el centro. Déjalos reposar 10 minutos.
+@ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 25 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 25 minutos.
++ Tomato salad | Ensalada de tomate
+
+=== fishpie | 00169985 | fish | Fish pie with cheddar mash | Pastel de pescado con puré y cheddar
+400 | | 1 | Hake or cod fillet, skinless | Filete de merluza o bacalao sin piel | hake fillet
+300 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+500 | 500 ml | 2 | Milk | Leche | milk
+160 | 1 large | 3 | Leek, cleaned | Puerro limpio | leek
+80 | | 3 | Frozen peas | Guisantes congelados | peas
+36 | 4½ tbsp p | 5 | Flour | Harina | wheat flour
+70 | | 2 | Butter | Mantequilla
+80 | 80 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+10 | 1 bunch | 4 | Dill, small bunch | Eneldo, manojo pequeño | dill, fresh
+1000 | 5 large | 3 | Floury potatoes | Patatas harinosas | potatoes
+60 | | 2 | Mature cheddar, grated | Queso cheddar curado rallado | cheddar
+0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+11 | 1¾ tsp p | 6 | Salt | Sal
+> 7+25 10 | Peel the potatoes, cut them into pieces and boil them for about 20 minutes, until soft. | Pela las patatas, córtalas en trozos y cuécelas unos 20 minutos, hasta que estén tiernas.
+> 3+6 ~ 1,2,3 | Meanwhile heat the milk with the fish until it steams, about 80 °C. Keep it there for 6 minutes without boiling. Lift the fish out and keep the milk. | Mientras tanto, calienta la leche con el pescado hasta que humee, unos 80 °C. Mantenla así 6 minutos sin que hierva. Saca el pescado y guarda la leche.
+> 13+0 ~ 4,6,7,8,13 | Cook the sliced leek in half the butter for 5 minutes. Stir in the flour for 2 minutes. Whisk in all but {100 ml} of the milk, then the cream and half the salt. Simmer for 5 minutes. | Cocina el puerro en rodajas en la mitad de la mantequilla 5 minutos. Incorpora la harina 2 minutos. Añade con unas varillas la leche, menos {100 ml}, y después la nata y la mitad de la sal. Cuece a fuego lento 5 minutos.
+> 4+0 5,9 | Take out any bones and break the fish into large pieces. Fold it into the sauce with the peas and chopped dill. Spread it in a 20 × 25 cm dish. | Quita las espinas que queden y trocea el pescado en trozos grandes. Mézclalo con la salsa, los guisantes y el eneldo picado. Extiéndelo en una fuente de 20 × 25 cm.
+> 6+0 11,12,3,7,13 | Drain the potatoes and mash them with the rest of the milk, butter and salt and the nutmeg. Spread the mash over the fish. Cheese on top. | Escurre las patatas y haz un puré con el resto de la leche, la mantequilla y la sal y la nuez moscada. Extiéndelo sobre el pescado. Queso por encima.
+> 1+35 o180 | Bake at 180 °C for 35 minutes, until golden and 75 °C in the middle. | Hornea a 180 °C 35 minutos, hasta que esté dorado y a 75 °C en el centro.
+@ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 25 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 25 minutos.
++ Green beans or peas | Judías verdes o guisantes
+
+%% vegbakes | Meat-free bakes | Horneados sin carne | Vegetable lasagne, lentil moussaka and broccoli soup | Lasaña de verduras, musaca de lentejas y crema de brócoli
+
+=== veglasagne | 0a47d84d | pasta | Roasted vegetable lasagne | Lasaña de verduras asadas
+270 | 1 large | 3 | Courgette (zucchini) | Calabacín | courgette
+300 | 1 | 3 | Aubergine (eggplant) | Berenjena | aubergine
+200 | 1 large | 3 | Red pepper | Pimiento rojo | red pepper
+100 | 1 | 3 | Onion | Cebolla
+10 | 2 clove | 3 | Garlic | Ajo
+500 | 500 g | 5 | Tomato passata | Tomate triturado
+160 | | 3 | Frozen spinach | Espinacas congeladas | spinach
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+40 | | 2 | Butter | Mantequilla
+40 | 5 tbsp p | 5 | Flour | Harina | wheat flour
+500 | 500 ml | 2 | Milk | Leche | milk
+165 | | 5 | Dried lasagne sheets | Placas de lasaña secas | lasagne sheets, dried +3
+125 | 1 | 2 | Mozzarella | Mozzarella
+60 | | 2 | Parmesan or vegetarian hard cheese, grated | Parmesano o queso curado vegetariano rallado | parmesan
+0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+8 | 1¼ tsp p | 6 | Salt | Sal
+> 9+20 o210 1,2,3,8,16 | Cut the courgette, aubergine and pepper into 1 cm pieces. Toss them with half the oil and a third of the salt on a large tray. Roast at 210 °C for 20 minutes, until browned. | Corta el calabacín, la berenjena y el pimiento en trozos de 1 cm. Mézclalos con la mitad del aceite y un tercio de la sal en una bandeja grande. Asa a 210 °C 20 minutos, hasta que estén dorados.
+> 5+15 ~ 4,5,6,7,8,16 | Meanwhile chop the onion and garlic and cook them in the rest of the oil for 4 minutes. Add the passata, the spinach and a third of the salt. Simmer for 15 minutes. | Mientras tanto, pica la cebolla y el ajo y cocínalos en el resto del aceite 4 minutos. Añade el tomate, las espinacas y un tercio de la sal. Cuece a fuego lento 15 minutos.
+> 10+0 9,10,11,15,16 | Melt the butter and stir in the flour for 2 minutes. Whisk in the milk little by little and cook for 5 minutes, until thick. Add the nutmeg and the rest of the salt. | Derrite la mantequilla e incorpora la harina 2 minutos. Añade la leche poco a poco con unas varillas y cocina 5 minutos, hasta que espese. Añade la nuez moscada y el resto de la sal.
+> 8+0 12,13,14 | Stir the roasted vegetables into the tomato sauce. In a 20 × 25 cm dish layer white sauce, pasta, vegetables and torn mozzarella, three times. Finish with white sauce and the hard cheese. | Mezcla las verduras asadas con la salsa de tomate. En una fuente de 20 × 25 cm alterna salsa blanca, pasta, verduras y mozzarella troceada, tres veces. Termina con salsa blanca y el queso curado.
+> 1+45 o180 | Cover with foil and bake at 180 °C for 30 minutes. Take the foil off and bake for 15 more minutes, until golden and 75 °C in the middle. Rest it for 15 minutes, then cut it into portions. | Cubre con papel de aluminio y hornea a 180 °C 30 minutos. Quita el papel y hornea 15 minutos más, hasta que esté dorada y a 75 °C en el centro. Déjala reposar 15 minutos y córtala en raciones.
+@ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos.
++ Green salad | Ensalada verde
+
+=== lentilmoussaka | 77eb7972 | aubergine | Lentil moussaka with feta | Musaca de lentejas con feta
+600 | 2 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
+45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+100 | 1 | 3 | Onion | Cebolla
+80 | 1 | 3 | Carrot | Zanahoria
+5 | 1 clove | 3 | Garlic | Ajo
+240 | 1 can d | 5 | Green or brown lentils | Lentejas verdes o pardinas | green lentils, cooked
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+15 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
+30 | | 2 | Butter | Mantequilla
+30 | 4 tbsp p | 5 | Flour | Harina | wheat flour
+350 | 350 ml | 2 | Milk | Leche | milk
+100 | | 2 | Feta | Queso feta | feta
+50 | 1 | 2 | Egg | Huevo | eggs
+5 | ¾ tsp p | 6 | Salt | Sal
+> 8+20 o210 1,2,16 | Slice the aubergines 1 cm thick. Lay them on two lined trays, brush them with {2 tbsp} of the oil and sprinkle half the salt. Roast at 210 °C for 20 minutes, until soft and browned. | Corta las berenjenas en rodajas de 1 cm. Ponlas en dos bandejas con papel de horno, píntalas con {2 tbsp} del aceite y reparte la mitad de la sal. Asa a 210 °C 20 minutos, hasta que estén tiernas y doradas.
+> 8+15 ~ 3,4,5,6,7,8,9,10,2,16 | Meanwhile dice the onion, carrot and garlic small and cook them in the rest of the oil for 5 minutes. Add the tomato paste, tomatoes, rinsed lentils, cinnamon, oregano and the rest of the salt. Simmer for 15 minutes, until thick. | Mientras tanto, pica fino la cebolla, la zanahoria y el ajo y cocínalos en el resto del aceite 5 minutos. Añade el concentrado, el tomate, las lentejas enjuagadas, la canela, el orégano y el resto de la sal. Cuece a fuego lento 15 minutos, hasta que espese.
+> 10+0 11,12,13,14,15 | Melt the butter and stir in the flour for 2 minutes. Whisk in the milk little by little and cook for 5 minutes, until thick. Off the heat stir in the crumbled feta, then the egg. | Derrite la mantequilla e incorpora la harina 2 minutos. Añade la leche poco a poco con unas varillas y cocina 5 minutos, hasta que espese. Fuera del fuego, incorpora el queso feta desmenuzado y después el huevo.
+> 4+0 | In a 20 × 20 cm dish layer half the aubergine, all the lentils and the rest of the aubergine. Spread the white sauce on top. | En una fuente de 20 × 20 cm pon la mitad de la berenjena, todas las lentejas y el resto de la berenjena. Extiende la salsa blanca por encima.
+> 1+35 o180 | Bake at 180 °C for 35 minutes, until golden and 75 °C in the middle. Rest it for 15 minutes, then cut it into portions. | Hornea a 180 °C 35 minutos, hasta que esté dorada y a 75 °C en el centro. Déjala reposar 15 minutos y córtala en raciones.
+@ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 25 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 25 minutos.
++ Green salad | Ensalada verde
+
+=== broccolisoup | 04002865 | soup | Broccoli and spinach soup | Crema de brócoli y espinacas
+15 | 1 tbsp | 2 | Butter | Mantequilla
+80 | 1 small | 3 | Onion | Cebolla
+100 | 1 small | 3 | Potato | Patata | potatoes
+450 | 1 large | 3 | Broccoli | Brócoli | broccoli
+600 | 600 ml | 7 | Vegetable stock | Caldo de verduras
+60 | | 3 | Frozen spinach | Espinacas congeladas | spinach
+70 | 70 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+6 | 1 tsp p | 6 | Salt | Sal
+> 7+5 1,2,3 | Chop the onion and dice the potato small. Cook them gently in the butter for 8 minutes, without browning. | Pica la cebolla y corta la patata en dados pequeños. Cocínalos a fuego suave en la mantequilla 8 minutos, sin que se doren.
+> 4+15 4,5 | Add the broccoli in small pieces, the stem too, and the stock. Simmer for 15 minutes, until soft. | Añade el brócoli en trozos pequeños, también el tallo, y el caldo. Cuece a fuego lento 15 minutos, hasta que esté tierno.
+> 1+3 6 | Add the spinach for 3 minutes. | Añade las espinacas 3 minutos.
+> 4+0 7,8 | Blend until smooth. Stir in the cream and salt and heat it through. | Tritura hasta que quede fina. Incorpora la nata y la sal y calienta.
+@ Reheat until steaming, without a hard boil. | Recalienta hasta que humee, sin que hierva fuerte.
++ Bread | Pan
+
+%% veganpots | Vegan one-pots | Ollas veganas | Bean chilli, barley stew and peanut soup | Chili de frijoles, guiso de cebada y sopa de cacahuete
+
+=== beanchilli | e105e7bc | chili | Black bean and sweet potato chilli | Chili de frijoles negros y boniato
+150 | 1 large | 3 | Onion | Cebolla
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+10 | 2 clove | 3 | Garlic | Ajo
+4 | 2 tsp p | 6 | Ground cumin | Comino molido | ground cumin
+3 | 1½ tsp p | 6 | Smoked paprika | Pimentón ahumado
+20 | 1 tbsp | 6 | Chipotle in adobo | Chipotle en adobo
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+400 | 1 large | 3 | Sweet potato | Boniato | sweet potatoes
+480 | 2 can d | 5 | Black beans | Frijoles negros | black beans, cooked
+200 | 200 ml | 7 | Vegetable stock | Caldo de verduras
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+6 | 1 tsp p | 6 | Salt | Sal
+60 | 1 e | 3 | Lime | Lima
+8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 6+6 1,2,11 | Cut the onion and pepper into 1 cm pieces. Cook them in the oil for 10 minutes, until soft. | Corta la cebolla y el pimiento en trozos de 1 cm. Cocínalos en el aceite 10 minutos, hasta que estén tiernos.
+> 4+0 3,4,5,6 | Add the chopped garlic, cumin, smoked paprika and chopped chipotle for 1 minute. | Añade el ajo picado, el comino, el pimentón y el chipotle picado 1 minuto.
+> 5+25 7,8,10,12 | Add the sweet potato in 1.5 cm cubes, the tomatoes, stock and salt. Simmer for 25 minutes. | Añade el boniato en dados de 1,5 cm, el tomate, el caldo y la sal. Cuece a fuego lento 25 minutos.
+> 2+10 9 | Rinse and drain the beans. Add them and simmer for 10 minutes, until the sweet potato is soft. | Enjuaga y escurre los frijoles. Añádelos y cuece a fuego lento 10 minutos, hasta que el boniato esté tierno.
+@ Reheat until steaming. Lime juice and coriander on top. | Recalienta hasta que humee. Zumo de lima y cilantro por encima.
++ Rice or warm tortillas | Arroz o tortillas calientes
+
+=== barleystew | 7bb7edf9 | porcini | Mushroom and barley stew | Guiso de setas y cebada
+400 | | 3 | Mushrooms | Champiñones
+150 | 1 large | 3 | Onion | Cebolla
+160 | 2 | 3 | Carrots | Zanahorias | carrot
+80 | 2 stick | 3 | Celery | Apio
+10 | 2 clove | 3 | Garlic | Ajo
+200 | | 5 | Pearl barley | Cebada perlada | pearl barley
+30 | 1½ tbsp | 5 | Tomato paste | Concentrado de tomate
+800 | 800 ml | 7 | Vegetable stock | Caldo de verduras
+2 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
+0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
+30 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+8 | 1¼ tsp p | 6 | Salt | Sal
+> 10+0 1,11 | Quarter the mushrooms. Brown them in half the oil over high heat for 8 minutes and take them out. | Corta los champiñones en cuartos. Dóralos en la mitad del aceite a fuego fuerte 8 minutos y sácalos.
+> 7+8 2,3,4,11 | Dice the onion, carrots and celery. Cook them in the rest of the oil in the same pot for 10 minutes. | Corta en dados la cebolla, las zanahorias y el apio. Cocínalos en el resto del aceite en la misma olla 10 minutos.
+> 3+0 5,7 | Add the chopped garlic and tomato paste and stir for 2 minutes. | Añade el ajo picado y el concentrado de tomate y remueve 2 minutos.
+> 2+40 6,8,9,10,12 | Rinse the barley. Add it with the stock, thyme, bay leaf and salt. Cover and simmer for 40 minutes, until the barley is tender. | Enjuaga la cebada. Añádela con el caldo, el tomillo, el laurel y la sal. Tapa y cuece a fuego lento 40 minutos, hasta que la cebada esté tierna.
+> 1+5 | Return the mushrooms for 5 minutes. Take out the thyme and bay leaf. | Vuelve a poner los champiñones 5 minutos. Retira el tomillo y el laurel.
+@ Reheat with a splash of water until steaming, the barley drinks up the sauce. | Recalienta con un chorrito de agua hasta que humee, porque la cebada absorbe la salsa.
++ Bread | Pan
+
+=== peanutsoup | 10f896c4 | soup | West African peanut soup with sweet potato | Sopa africana de cacahuete y boniato
+320 | 1 | 3 | Sweet potato | Boniato | sweet potatoes
+80 | 1 small | 3 | Onion | Cebolla
+5 | 1 clove | 3 | Garlic | Ajo
+8 | 2 cm | 3 | Ginger | Jengibre
+4 | 1 small | 3 | Red chilli | Guindilla roja | red chilli
+200 | 2 | 3 | Tomatoes | Tomates | tomatoes
+75 | 5 tbsp | 5 | Peanut butter, 100% peanuts | Crema de cacahuete, 100 % cacahuete | peanut butter
+650 | 650 ml | 7 | Vegetable stock | Caldo de verduras
+12 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+60 | | 3 | Spinach | Espinacas
+4 | ¾ tsp p | 6 | Salt | Sal
+8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 7+3 2,3,4,5,9 | Chop the onion, garlic, ginger and chilli. Cook them gently in the oil for 6 minutes. | Pica la cebolla, el ajo, el jengibre y la guindilla. Cocínalos a fuego suave en el aceite 6 minutos.
+> 3+4 6 | Add the chopped tomatoes and cook for 5 minutes. | Añade los tomates troceados y cocina 5 minutos.
+> 4+20 1,8 | Peel the sweet potato and cut it into 2 cm cubes. Add it with the stock and simmer for 20 minutes, until soft. | Pela el boniato y córtalo en dados de 2 cm. Añádelo con el caldo y cuece a fuego lento 20 minutos, hasta que esté tierno.
+> 5+0 7,10,11 | Whisk in the peanut butter and salt. Blend half the soup and stir it back in. Add the spinach for 1 minute. | Incorpora la crema de cacahuete y la sal con unas varillas. Tritura la mitad de la sopa y vuelve a incorporarla. Añade las espinacas 1 minuto.
+@ Reheat until steaming, stirring from the bottom. Coriander on top. | Recalienta hasta que humee, removiendo desde el fondo. Cilantro por encima.
++ Bread or rice | Pan o arroz
+
+%% veganclassics | Classics without meat | Clásicos sin carne | Lentil balls with spaghetti, mushroom kavarma and corn soup, all vegan | Albóndigas de lentejas con espaguetis, kavarma de setas y crema de maíz, todo vegano
+
+=== lentilballs | 8e60ba3d | pasta | Lentil and walnut balls with spaghetti | Albóndigas de lentejas y nueces con espaguetis
+240 | 1 can d | 5 | Green or brown lentils | Lentejas verdes o pardinas | green lentils, cooked
+60 | | 5 | Walnuts | Nueces
+120 | | 3 | Mushrooms | Champiñones
+80 | 1 small | 3 | Onion | Cebolla
+20 | 4 clove | 3 | Garlic | Ajo
+60 | | 5 | Breadcrumbs | Pan rallado | breadcrumbs
+12 | 2 tbsp | 5 | Ground flaxseed | Linaza molida | ground flaxseed
+2 | 2 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
+600 | 1½ can | 5 | Chopped tomatoes | Tomate troceado
+12 | 1 bunch | 4 | Basil | Albahaca | basil, fresh
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+8 | 1¼ tsp p | 6 | Salt | Sal
+360 | e | 5 | Dried spaghetti | Espaguetis secos | durum spaghetti, dried
+> 10+0 3,4,5,11 | Chop the mushrooms, the onion and half the garlic small. Fry them in a third of the oil for 8 minutes, until dry. | Pica fino los champiñones, la cebolla y la mitad del ajo. Fríelos en un tercio del aceite 8 minutos, hasta que se sequen.
+> 10+10 1,2,6,7,8,12 | Stir the flaxseed into {3 tbsp} of water. Rinse and drain the lentils and mash them roughly. Chop the walnuts. Mix it all with the mushrooms, breadcrumbs, oregano and half the salt, and leave it for 10 minutes. | Mezcla la linaza con {3 tbsp} de agua. Enjuaga y escurre las lentejas y aplástalas un poco. Pica las nueces. Mézclalo todo con los champiñones, el pan rallado, el orégano y la mitad de la sal, y déjalo 10 minutos.
+> 8+18 o200 11 | Roll {16} balls. Lay them on a lined tray, brush them with a third of the oil and bake at 200 °C for 18 minutes, turning them once, until browned. | Forma {16} albóndigas. Ponlas en una bandeja con papel de horno, píntalas con un tercio del aceite y hornea a 200 °C 18 minutos, dándoles la vuelta una vez, hasta que estén doradas.
+> 3+20 ~ 5,9,10,11,12 | Meanwhile warm the rest of the garlic, sliced, in the rest of the oil for 1 minute. Add the tomatoes and the rest of the salt and simmer for 20 minutes. Tear in the basil. | Mientras tanto, calienta el resto del ajo, en láminas, en el resto del aceite 1 minuto. Añade el tomate y el resto de la sal y cuece a fuego lento 20 minutos. Añade la albahaca troceada.
+@ Reheat the balls in the sauce until steaming, stirring gently. Boil the spaghetti fresh, it takes about 9 minutes. | Recalienta las albóndigas en la salsa hasta que humeen, removiendo con cuidado. Cuece los espaguetis en el momento, unos 9 minutos.
++ Green salad | Ensalada verde
+
+=== vegkavarma | 9e8e509f | gyuvech | Mushroom and vegetable kavarma with potatoes | Kavarma de setas y verduras con patatas
+400 | | 3 | Mushrooms | Champiñones
+250 | 1 | 3 | Aubergine (eggplant) | Berenjena | aubergine
+180 | 1 large | 3 | Onion | Cebolla
+160 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+200 | 1 | 3 | Courgette (zucchini) | Calabacín | courgette
+15 | 3 clove | 3 | Garlic | Ajo
+60 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+7 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce | sweet paprika
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+200 | 200 ml | 7 | Vegetable stock | Caldo de verduras
+2 | 2 tsp p | 6 | Dried savory or thyme | Ajedrea o tomillo secos | dried thyme
+9 | 1½ tsp p | 6 | Salt | Sal
+700 | e | 3 | New potatoes | Patatas nuevas | new potatoes
+> 6+15 o200 2,7,12 | Cut the aubergine into 2.5 cm cubes. Toss them with a third of the oil and a third of the salt and roast at 200 °C for 15 minutes, until browned. | Corta la berenjena en dados de 2,5 cm. Mézclalos con un tercio del aceite y un tercio de la sal y asa a 200 °C 15 minutos, hasta que estén dorados.
+> 10+0 ~ 1,7 | Meanwhile quarter the mushrooms and brown them in a third of the oil over high heat for 8 minutes. Take them out. | Mientras tanto, corta los champiñones en cuartos y dóralos en un tercio del aceite a fuego fuerte 8 minutos. Sácalos.
+> 12+0 3,4,5,6,7 | Cut the onion, pepper and courgette into large pieces. Cook the onion in the rest of the oil for 5 minutes, add the pepper and courgette for 5 minutes, then the chopped garlic for 30 seconds. | Corta la cebolla, el pimiento y el calabacín en trozos grandes. Cocina la cebolla en el resto del aceite 5 minutos, añade el pimiento y el calabacín 5 minutos y después el ajo picado 30 segundos.
+> 3+15 8,9,10,11,12 | Take the pot off the heat and stir in the paprika. Add the tomatoes, stock, mushrooms, aubergine, savory and the rest of the salt. Simmer for 15 minutes. | Retira la olla del fuego e incorpora el pimentón. Añade el tomate, el caldo, los champiñones, la berenjena, la ajedrea y el resto de la sal. Cuece a fuego lento 15 minutos.
+@ Boil the potatoes fresh, 15 to 20 minutes. Reheat the kavarma until steaming and serve it over them. | Cuece las patatas en el momento, de 15 a 20 minutos. Recalienta el kavarma hasta que humee y sírvelo encima.
++ Green salad | Ensalada verde
+
+=== cornsoup | af0f68cf | soup | Sweetcorn and coconut soup | Crema de maíz y coco
+500 | | 3 | Frozen sweetcorn | Maíz dulce congelado | sweetcorn
+90 | 1 small | 3 | Onion | Cebolla
+5 | 1 clove | 3 | Garlic | Ajo
+8 | 2 cm | 3 | Ginger | Jengibre
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+450 | 450 ml | 7 | Vegetable stock | Caldo de verduras
+200 | ½ can | 5 | Coconut milk | Leche de coco | coconut milk
+6 | 1 tsp p | 6 | Salt | Sal
+> 6+0 2,3,4,5 | Chop the onion, garlic and ginger. Cook them gently in the oil for 5 minutes, without browning. | Pica la cebolla, el ajo y el jengibre. Cocínalos a fuego suave en el aceite 5 minutos, sin que se doren.
+> 2+20 1,6 | Add the sweetcorn and stock and simmer for 20 minutes. | Añade el maíz y el caldo y cuece a fuego lento 20 minutos.
+> 5+0 7,8 | Add the coconut milk and salt and blend until smooth. For a silky soup push it through a sieve. | Añade la leche de coco y la sal y tritura hasta que quede fina. Si la quieres más sedosa, pásala por un colador.
+@ Reheat until steaming, without a hard boil. | Recalienta hasta que humee, sin que hierva fuerte.
++ Bread and a squeeze of lime | Pan y unas gotas de lima

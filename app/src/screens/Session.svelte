@@ -6,21 +6,24 @@
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
   import { ROOT } from "../core/catalog";
-  import { fmtG } from "../core/util";
   import { minText } from "../core/cardinfo";
-  import { withF } from "../core/region";
+  import { withUS } from "../core/region";
   import { keepAwake } from "../core/awake";
   import { haptic, timers } from "../core/ui.svelte";
   import { Persisted, KEYS } from "../core/store.svelte";
-  import { home, weekDishes, wk } from "../core/weekState.svelte";
+  import { eat, home, weekDishes, wk } from "../core/weekState.svelte";
   import { mealsOf } from "../core/week";
-  import { BASE, SET_DAYS, clock, fill, ingAmount, loc, session, type HomeDish } from "../core/home";
+  import { BASE, SET_DAYS, clock, fill, ingText, loc, session, type HomeDish } from "../core/home";
+  import { fitSet, pickIds } from "../core/eat";
+  import { router } from "../core/router.svelte";
   let { id = "" }: { id?: string } = $props();
   home.load().catch(() => {});
+  // #session-french?d=a,b,c: a set with dishes changed on its page
+  const q = router.route.q.get("d");
   /** Dishes and portions: a ready set for the people of the week, or everything of my week cooked on the cooking day. */
   const list = $derived.by<{ id: string; h: HomeDish; p: number }[]>(() => {
     const d = home.d; if (!d) return [];
-    if (id) { const s = d.sets.find((x) => x.id === id); return s ? s.r.map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
+    if (id) { const s = d.sets.find((x) => x.id === id); return s ? (pickIds(d, q) || fitSet(d, s, eat.v).r).map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
     return weekDishes().filter((x) => x.r.home).map(({ r, days }) => ({ id: r.id, h: r.home!, p: mealsOf(r, days).filter((m) => m.made === 0).length * wk.v.people })).filter((x) => x.p > 0);
   });
   const S = $derived(session(list.map((x) => x.h)));
@@ -50,7 +53,7 @@
 <div class="page">
   {#if home.d && !list.length}<Empty title={tx("Nothing to cook together")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if list.length}
-  <div class="mast"><a class="bk" href={id ? "#set-" + id : "#week"}><Icon name="back" size={16} />{tx(id ? "The set" : "My week")}</a>
+  <div class="mast"><a class="bk" href={id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(id ? "The set" : "My week")}</a>
     {#if i < 0}<h1>{tx("Cooking plan")}</h1><p class="note">{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}. {tx("One cook, one oven, up to four pots.")}</p>
     {:else if cur}<h1>{tx("Step")} {i + 1} <i>/ {S.jobs.length}</i></h1><p class="note">{tx("Ready around")} {ready}</p>
     {:else}<h1>{tx("All cooked")}</h1>{/if}</div>
@@ -62,9 +65,9 @@
     {#key i}<section class="ticket hang nowt">
       {#if free > 4}<p class="free"><Icon name="timer" size={18} />{tx("Free for about")} {minText(free)}. {tx("Then:")}</p>{/if}
       <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b></div>
-      <p class="big"><Timed text={txt(cur)} ctx={name(cur)} /></p>
-      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingAmount(x, list[cur.dish].p / BASE, lang.v)}<li><span>{lang.v === "es" ? x[6] : x[5]}</span><b>{a || fmtG(g)}{#if a && g}<small>{" "}{fmtG(g)}</small>{/if}</b></li>{/each}</ul>{/if}
-      {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withF(heat(i) + " °C")}</p>{/if}
+      <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
+      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}<li><span>{lang.v === "es" ? x[6] : x[5]}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></li>{/each}</ul>{/if}
+      {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withUS(heat(i) + " °C")}</p>{/if}
       <div class="ab">{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {minText(cur.wait)}</Button><Button onclick={() => done(false)}>{tx("Done, no timer")}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}
         {#if i > 0}<button class="un" onclick={() => set(i - 1)}>{tx("Step back")}</button>{/if}</div>
     </section>{/key}
@@ -74,7 +77,7 @@
   {/if}
 
   <section class="sec"><div class="sec-h"><h2>{tx(cur ? "Coming up" : "Minute by minute")}</h2></div>
-    <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div><b>{name(j)}</b><p>{withF(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {minText(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withF(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
+    <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div><b>{name(j)}</b><p>{withUS(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {minText(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withUS(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
   </section>
   {/if}
 </div>

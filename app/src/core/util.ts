@@ -51,7 +51,8 @@ export function fmtG(g: number) {
   const us = usWeight(g); if (us) return fmtG0(g) + " (" + us + ")";
   return fmtG0(g);
 }
-function fmtG0(g: number) {
+/** Grams only, also in the US. */
+export function fmtG0(g: number) {
   if (g >= 1000) return (Math.round(g / 10) / 100).toLocaleString("en") + " kg";
   if (g >= 500) return Math.round(g / 5) * 5 + " g";
   if (g >= 10) return Math.round(g) + " g";

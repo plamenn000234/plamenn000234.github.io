@@ -15,6 +15,7 @@
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
+  import EatPick from "../ui/EatPick.svelte";
   import { THEMES, theme, applyTheme, toast, builtIn } from "../core/ui.svelte";
   import { cur, favs, ord } from "../core/kitchen.svelte";
   import { CURS, REPORT_TO } from "../core/constants";
@@ -125,6 +126,7 @@
     <div class="rr"><span><b>{tx("Where you cook")}</b><small>{tx("At home the menu shows My week. Kitchen and Learn stay on the Home screen.")}</small></span>
       <select aria-label={tx("Where you cook")} value={myRole} onchange={async (e) => { const v = (e.target as HTMLSelectElement).value as Role; myRole = v; await setRole(v); if (v === "student") gmOn = true; toast.show("Saved"); }}>
         <option value="" disabled>{tx("Choose")}</option><option value="home">{tx("I cook at home")}</option>{#each ROLES as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
+    {#if myRole === "home"}<div class="eat"><b>{tx("What don't you eat?")}</b><small>{tx("The sets change to fit you")}</small><EatPick /></div>{/if}
     <div class="rr"><span><b>{tx("Region and food safety rules")}</b><small>{tx(REGIONS.find((x) => x[0] === myReg)?.[2] || "")}</small></span>
       <select aria-label={tx("Region and food safety rules")} value={myReg} onchange={(e) => { const v = (e.target as HTMLSelectElement).value as Region; myReg = v; setRegion(v); toast.show("Saved"); }}>
         {#each REGIONS as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
@@ -147,6 +149,7 @@
       <label class="sw"><input type="checkbox" checked={cloud.a.rem.on} onchange={remOn} />
         <span><b>{tx("Remind me")}</b><small>{tx(rs === "app" ? "Quiet notifications on this phone. They work offline." : "Notifications from this site, also when it is closed. Needs a connection.")}</small></span></label>
       {#if cloud.a.rem.on}
+        <label class="sw"><input type="checkbox" checked={cloud.a.rem.week !== false} onchange={(e) => { cloud.a.rem.week = (e.target as HTMLInputElement).checked; remSave(); }} /><span><b>{tx("My week")}</b><small>{tx("To buy the day before, to cook, and to move the next box from the freezer to the fridge")}</small></span></label>
         <div class="rr"><span><b>{tx("Prep plan days")}</b><small>{tx("Two days before, the day before and on the day of an event with a date: what to start")}</small></span><input type="time" aria-label={tx("Prep plan reminder time")} value={cloud.a.rem.prep ?? "07:30"} onchange={(e) => { cloud.a.rem.prep = (e.target as HTMLInputElement).value; remSave(); }} /></div>
         {#if H.v.on}<label class="sw"><input type="checkbox" checked={cloud.a.rem.cool !== false} onchange={(e) => { cloud.a.rem.cool = (e.target as HTMLInputElement).checked; remSave(); }} /><span><b>{tx("Cooling checks")}</b><small>{tx("90 minutes and 6 hours after you start a cooling log")}</small></span></label>{/if}
         {#if gmOn}<div class="rr"><span><b>{tx("Card of the day")}</b><small>{tx("Keeps your Learn streak going")}</small></span><input type="time" aria-label={tx("Card of the day time")} bind:value={cloud.a.rem.card} onchange={() => remSave()} /></div>{/if}
@@ -216,6 +219,7 @@
   .row:last-child { box-shadow: none; }
   .row span { flex: 1; } .row :global(svg) { color: var(--muted); flex: none; }
   .nw { padding: 6px 2px 12px; box-shadow: inset 0 -1px 0 var(--hair); } .nw ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .eat > b { font-weight: 600; font-size: 15px; } .eat > small { display: block; margin: 2px 0 12px; font-size: 13px; color: var(--muted); }
   .rr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .rr > span { min-width: 200px; } .rr span { flex: 1; display: grid; gap: 2px; } .rr b { font-weight: 600; font-size: 15px; } .rr small { font-size: 13px; color: var(--muted); }
   .rr input, .rr select, .tc input { padding: 8px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); font-size: 15px; color: var(--ink); }
   .tc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

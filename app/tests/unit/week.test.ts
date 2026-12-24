@@ -4,6 +4,7 @@ import { readFileSync } from "fs";
 import type { Recipe, Detail } from "../../src/core/catalog";
 import { boxes, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
 import { setRegion } from "../../src/core/region";
+import { weekReminders } from "../../src/core/weekRemind";
 import { spoons } from "../../src/core/util";
 
 const R = (id: string, w: WeekFacts, o: Partial<Recipe> = {}) => ({ id, name: id, t: id, s: "", N: 4, pg: 300, algs: [], tg: [4, 0, 0], w, ...o }) as unknown as Recipe;
@@ -50,7 +51,7 @@ describe("my week: plan", () => {
     const T = weekTasks([{ r: chili, d: det, days: [1, 5] }], 2);
     expect(T.map((t) => t.day + t.kind)).toEqual(["-1start", "0cook", "1warm", "4thaw", "5warm"]);
     expect(T[1].n).toBe(4); expect(T[1].box).toEqual({ fridge: 2, freezer: 2 });
-    expect(boxes([{ r: chili, days: [1, 5] }], 2).map((b) => b.how + b.day)).toEqual(["freezer5", "fridge1"]);
+    expect(boxes([{ r: chili, days: [1, 5] }], 2).map((b) => b.how + b.day)).toEqual(["fridge1", "freezer5"]);
   });
   it("makes parts ahead and finishes in the evening", () => {
     const T = weekTasks([{ r: fish, d: { c: det.c.slice(1) }, days: [2] }], 2);
@@ -80,5 +81,19 @@ describe("spoons beside small grams", () => {
   it("never for curing salt, setting agents, big amounts or whole things", () => {
     for (const n of ["Curing salt (0.6% nitrite)", "Xanthan gum", "Agar powder", "Dried yeast", "Bay leaves", "Beef chuck"]) expect(spoons(n, 3), n).toBe("");
     expect(spoons("Sugar", 200)).toBe("");
+  });
+});
+
+describe("my week: reminders", () => {
+  const L = [{ r: chili, d: null, days: [2, 5] }], w = (done: string[] = []) => ({ start: "2027-01-10", people: 2, items: [], done });
+  const keys = (now: string, left = 3, done: string[] = []) => weekReminders(w(done), L, left, new Date(now)).map((x) => `${x.k} ${x.d} ${x.t}`);
+  it("buys the day before, cooks, and thaws the evening before a frozen box", () => {
+    expect(keys("2027-01-08T12:00")).toEqual(["week-buy 2027-01-09 10:00", "week-cook 2027-01-10 10:00", "week-thaw4 2027-01-14 20:00"]);
+  });
+  it("leaves out what is bought, done or past", () => {
+    expect(keys("2027-01-08T12:00", 0)[0]).toMatch(/^week-cook/);
+    expect(keys("2027-01-08T12:00", 3, ["chili.0.c"])).toEqual(["week-thaw4 2027-01-14 20:00"]);
+    expect(keys("2027-01-10T10:30")).toEqual(["week-thaw4 2027-01-14 20:00"]);
+    expect(keys("2027-01-14T21:00")).toEqual([]);
   });
 });

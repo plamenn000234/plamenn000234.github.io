@@ -1,42 +1,90 @@
 // The cook's week (bb-week): saved on the device and synced like orders.
 import { Persisted, KEYS } from "./store.svelte";
 import { byId, detail, type Detail, type Recipe } from "./catalog";
-import { asHome, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekPlan, type WeekTask } from "./week";
-import { SET_DAYS, loadHome, loc, type HomeData, type HomeSet } from "./home";
+import { asHome, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
+import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
+import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
+import { replan } from "./remind";
 
 export const blankWeek = (people = 2): WeekPlan => ({ start: nextSunday(), people, items: [], done: [] });
-export const wk = new Persisted<WeekPlan>(KEYS.week, blankWeek());
+/** Every change of the week plans its reminders again. */
+class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); } }
+export const wk = new Week(KEYS.week, blankWeek());
 if (!wk.v || !Array.isArray(wk.v.items) || !/^\d{4}-\d{2}-\d{2}$/.test(wk.v.start || "")) wk.set(blankWeek());
 if (!Array.isArray(wk.v.done)) wk.v.done = [];
 // an empty plan never points at a Sunday that has passed
 if (!wk.v.items.length && offset(wk.v.start) > 0) wk.v.start = nextSunday();
 
+/** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
+export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
+export const weeks = new Persisted<PastWeek[]>(KEYS.weeks, []);
+if (!Array.isArray(weeks.v)) weeks.v = [];
+/** Called before another week takes the place of this one. A week counts from the day after its cooking day. */
+function keepWeek() {
+  const { start, people, set, items } = JSON.parse(JSON.stringify(wk.v)) as WeekPlan;
+  if (items.length && offset(start) >= 1) weeks.set([{ start, people, set, items }, ...weeks.v.filter((x) => x.start !== start)].slice(0, 12));
+}
+const setWeek = (w: WeekPlan) => { keepWeek(); wk.set(w); };
+export const newWeek = () => setWeek(blankWeek(wk.v.people));
+export function cookAgain(p: PastWeek) { setWeek({ start: nextSunday(), people: p.people, done: [], set: p.set, items: JSON.parse(JSON.stringify(p.items)) }); track("week:again"); }
+/** Dishes of the last three weeks. */
+export const recentIds = () => weeks.v.slice(0, 3).flatMap((x) => x.items.map((y) => y.id));
+
+/** What nobody at this table eats (bb-eat): sets, swaps and ideas keep to it. */
+export const eat = new Persisted<Eat>(KEYS.eat, NO_EAT);
+eat.v = cleanEat(eat.v);
+
 /** The ready sets and home recipes, once a screen or the week needs them. */
-class Home { d = $state.raw<HomeData | null>(null); async load() { return (this.d ||= await loadHome()); } bySlug(k: string) { const e = Object.entries(this.d?.r || {}).find(([, x]) => x.k === k); return e ? { id: e[0], dish: e[1] } : null; } }
+class Home { d = $state.raw<HomeData | null>(null); async load() { return (this.d ||= await loadHome()); }
+  bySlug(k: string) { const e = Object.entries(this.d?.r || {}).find(([, x]) => x.k === k), s = this.d?.sd[k]; return e ? { id: e[0], dish: e[1] } : s ? { id: "", dish: s } : null; } }
 export const home = new Home();
 if (wk.v.items.some((x) => x.s)) home.load().catch(() => {});
 
+/** Every home dish and side of the week with its portions: what the shopping list adds up. */
+export const homeParts = (): { dish: HomeDish; p: number }[] => weekDishes().flatMap(({ r, days, sd }) => { const p = days.length * wk.v.people, s = sd && home.d?.sd[sd]; return [...(r.home ? [{ dish: r.home, p }] : []), ...(s ? [{ dish: s, p }] : [])]; });
+/** Grams on the shopping list per product, to see what a change adds. */
+const grams = () => { const m = new Map<string, number>(); const { secs } = shopping(homeParts()); for (const e of secs.flat()) m.set("h:" + e.k, e.g); return m; };
+/** Changes the week. A product already bought goes back on the list when the change needs more of it. */
+export function edit(f: () => void) {
+  const was = grams(); f(); const now = grams();
+  wk.v.done = wk.v.done.filter((k) => !k.startsWith("h:") || (now.get(k) || 0) <= (was.get(k) || 0) * 1.05); wk.save();
+}
+const side = (id: string) => (home.d?.r[id] && usualSide(home.d, home.d.r[id], eat.v)) || undefined;
+/** Another dish on the same evenings. What was ticked off for the old one goes. */
+export function swapDish(from: string, to: string) {
+  edit(() => { wk.v.items = wk.v.items.map((x) => (x.id === from ? { ...x, id: to, s: 1 as const, sd: side(to) } : x)); wk.v.done = wk.v.done.filter((k) => !k.startsWith(from + ".")); }); track("week:swap");
+}
+/** The side cooked with a dish that evening; "" = none. */
+export const setSide = (id: string, sd: string) => edit(() => { const it = wk.v.items.find((x) => x.id === id); if (it) it.sd = sd || undefined; });
+/** Breakfast or something sweet beside the dinners: for as many mornings as it keeps in the fridge. */
+export function toggleExtra(id: string) {
+  const h = home.d?.r[id]; if (!h) return;
+  if (inWeek(id)) { toggleWeek(id); return; }
+  if (offset(wk.v.start) > 6) newWeek();
+  const n = Math.max(1, Math.min(5, Math.floor((h.kp || 48) / 24)));
+  edit(() => { wk.v.items = [...wk.v.items, { id, days: Array.from({ length: n }, (_, i) => i + 1), s: 1 }]; }); track("week:extra");
+}
 export const inWeek = (id: string) => wk.v.items.some((x) => x.id === id);
 /** Puts a dish into the week on the evenings that suit it, or takes it out. True when it was added. */
 export function toggleWeek(id: string) {
   const r = byId.get(id); if (!r) return false;
-  if (inWeek(id)) { wk.v.items = wk.v.items.filter((x) => x.id !== id); wk.save(); return false; }
-  if (offset(wk.v.start) > 6) wk.set(blankWeek(wk.v.people)); // last week is over: start a new one
+  if (inWeek(id)) { edit(() => { wk.v.items = wk.v.items.filter((x) => x.id !== id); wk.v.done = wk.v.done.filter((k) => !k.startsWith(id + ".")); }); return false; }
+  if (offset(wk.v.start) > 6) newWeek(); // last week is over: start a new one
   wk.v.items.push({ id, days: suggestDays(r, wk.v.items, (x) => byId.get(x)) });
   wk.save(); track("week:add"); return true;
 }
 /** A dish of the week as its home version (plain words, spoons), or back to the library card. */
-export function setHome(id: string, on: boolean) { const it = wk.v.items.find((x) => x.id === id); if (!it) return; if (on) it.s = 1; else delete it.s; wk.save(); }
-/** The whole set goes into a new week: three dishes on their evenings. */
-export function useSet(s: HomeSet, people = wk.v.people) {
+export function setHome(id: string, on: boolean) { const it = wk.v.items.find((x) => x.id === id); if (!it) return; if (on) { it.s = 1; it.sd ??= side(id); } else delete it.s; wk.save(); }
+/** The whole set goes into a new week: three dishes on their evenings; `ids` when some were changed. */
+export function useSet(s: HomeSet, people = wk.v.people, ids: string[] = s.r) {
   const start = wk.v.items.length || offset(wk.v.start) > 0 ? nextSunday() : wk.v.start;
-  wk.set({ start, people, done: [], set: s.id, items: s.r.map((id, i) => ({ id, days: [...SET_DAYS[i]], s: 1 as const, ...(i === 2 ? { l: [2] } : {}) })) });
+  setWeek({ start, people, done: [], set: s.id, items: ids.map((id, i) => ({ id, days: [...SET_DAYS[i]], s: 1 as const, sd: side(id), ...(i === 2 ? { l: [2] } : {}) })) });
   track("week:set:" + s.id);
 }
 export const homeOf = (r: Recipe): Recipe => { const h = home.d?.r[r.id]; return h ? asHome(r, h, loc(h.n, lang.v)) : r; };
-export const weekDishes = () => wk.v.items.map((x) => { const r = byId.get(x.id) as Recipe; return { r: r && x.s ? homeOf(r) : r, days: x.days }; }).filter((x) => x.r);
+export const weekDishes = () => wk.v.items.map((x) => { const r = byId.get(x.id) as Recipe; return { r: r && x.s ? homeOf(r) : r, days: x.days, sd: x.sd }; }).filter((x) => x.r);
 export async function loadWeek(): Promise<WeekDish[]> {
   const out: WeekDish[] = [];
   if (wk.v.items.some((x) => x.s)) await home.load().catch(() => null);

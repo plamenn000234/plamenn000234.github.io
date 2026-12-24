@@ -1,0 +1,107 @@
+#! Quick sides for 4, cooked on the evening while the dinner warms up, English | Spanish. Read by tools/build_sets.py; sides.map says which dish takes which.
+
+%% @side
+
+=== rice | - | rice | Boiled rice | Arroz blanco
+300 | 300 g | 5 | Long-grain or basmati rice | Arroz largo o basmati | rice, dry
+5 | 1 tsp p | 6 | Salt | Sal
+> 2+12 1,2 | Rinse the rice in a sieve until the water runs clear. Put it in a pan with {450 ml} cold water and the salt, bring to the boil, cover and cook on the lowest heat for 12 minutes. | Lava el arroz en un colador hasta que el agua salga clara. Ponlo en un cazo con {450 ml} de agua fría y la sal, llévalo a ebullición, tapa y cuece al mínimo 12 minutos.
+> 1+5 | Take it off the heat and leave it covered for 5 minutes, then loosen it with a fork. Do not keep cooked rice for the next days. | Retíralo del fuego y déjalo tapado 5 minutos; luego suéltalo con un tenedor. No guardes el arroz cocido para otros días.
+
+=== mash | - | puree | Mashed potatoes | Puré de patata
+900 | 5 large | 3 | Floury potatoes | Patatas harinosas | potato
+120 | 120 ml | 2 | Milk | Leche
+40 | 3 tbsp | 2 | Butter | Mantequilla
+9 | 1½ tsp p | 6 | Salt | Sal
+> 8+15 1,4 | Peel the potatoes and cut them into 3 cm pieces. Cover them with cold water, add two thirds of the salt and boil until a knife goes in easily, about 15 minutes. | Pela las patatas y córtalas en trozos de 3 cm. Cúbrelas con agua fría, añade dos tercios de la sal y cuécelas hasta que un cuchillo entre con facilidad, unos 15 minutos.
+> 5+0 2,3,4 | Drain them and let them steam dry for a minute. Mash with the butter, then the hot milk and the rest of the salt. | Escúrrelas y deja que suelten el vapor un minuto. Aplástalas con la mantequilla y luego con la leche caliente y el resto de la sal.
+
+=== potatoes | - | herb | Boiled potatoes with parsley | Patatas cocidas con perejil
+800 | 800 g | 3 | Small potatoes | Patatas pequeñas | potato
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+9 | 1½ tsp p | 6 | Salt | Sal
+> 3+18 1,4 | Scrub the potatoes and halve the big ones. Cover them with cold water, add the salt and boil until tender, about 18 minutes. | Lava bien las patatas y parte por la mitad las grandes. Cúbrelas con agua fría, añade la sal y cuécelas hasta que estén tiernas, unos 18 minutos.
+> 2+0 2,3 | Drain them and turn them in the oil and the chopped parsley. | Escúrrelas y mézclalas con el aceite y el perejil picado.
+
+=== wedges | - | semi | Oven potato wedges | Gajos de patata al horno
+900 | 5 large | 3 | Potatoes | Patatas | potato
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+3 | 1½ tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+6 | 1 tsp p | 6 | Salt | Sal
+> 7+0 1,2,3,4 | Heat the oven to 210 °C. Cut the unpeeled potatoes into wedges and turn them on a lined tray in the oil, paprika and salt. | Calienta el horno a 210 °C. Corta las patatas sin pelar en gajos y mézclalas en una bandeja con papel de horno con el aceite, el pimentón y la sal.
+> 1+35 o210 | Bake for 35 minutes and turn them once, until brown at the edges. | Hornéalas 35 minutos y dales la vuelta una vez, hasta que se doren los bordes.
+
+=== couscous | - | hummus | Couscous with lemon | Cuscús con limón
+250 | 250 g | 5 | Couscous | Cuscús | couscous, dry
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+4 | ¾ tsp p | 6 | Salt | Sal
+> 2+5 1,2,4 | Put the couscous, oil and salt in a bowl. Pour in {320 ml} boiling water, cover with a plate and wait 5 minutes. | Pon el cuscús, el aceite y la sal en un bol. Vierte {320 ml} de agua hirviendo, tapa con un plato y espera 5 minutos.
+> 1+0 3 | Add the lemon juice and loosen the grains with a fork. | Añade el zumo de limón y suelta los granos con un tenedor.
+
+=== noodles | - | pasta | Buttered pasta | Pasta con mantequilla
+320 | 320 g | 5 | Dried tagliatelle or penne | Tallarines o macarrones secos | pasta, dry
+20 | 1½ tbsp | 2 | Butter | Mantequilla
+18 | 1 tbsp p | 6 | Salt | Sal
+> 2+10 1,3 | Bring {3 l} water to the boil with the salt. Cook the pasta for the time on the packet. | Pon a hervir {3 l} de agua con la sal. Cuece la pasta el tiempo que indica el paquete.
+> 1+0 2 | Drain it, keep a few spoons of the water, and turn the pasta in the butter with that water. | Escúrrela, guarda unas cucharadas del agua y mezcla la pasta con la mantequilla y esa agua.
+
+=== polenta | - | puree | Soft polenta | Polenta cremosa
+200 | 200 g | 5 | Quick polenta | Polenta instantánea | polenta
+30 | 2 tbsp | 2 | Butter | Mantequilla
+5 | 1 tsp p | 6 | Salt | Sal
+> 8+0 1,3 | Bring {900 ml} water to the boil with the salt. Pour in the polenta in a thin stream while you whisk, then stir on low heat for 5 minutes. | Pon a hervir {900 ml} de agua con la sal. Añade la polenta en hilo sin dejar de batir y luego remueve a fuego bajo 5 minutos.
+> 1+0 2 | Take it off the heat and stir in the butter. Serve at once, it sets as it cools. | Retírala del fuego y mezcla la mantequilla. Sírvela enseguida, se endurece al enfriarse.
+
+=== bread | - | bread | Crusty bread | Pan de corteza
+300 | 8 slice | 5 | Crusty bread | Pan de corteza | bread
+> 1+5 1 | Warm the bread in the oven at 180 °C for 5 minutes, or toast the slices. Bread bought on the cooking day keeps in the freezer, sliced. | Calienta el pan en el horno a 180 °C 5 minutos o tuesta las rebanadas. El pan comprado el día de cocinar se guarda en el congelador, en rebanadas.
+
+=== tortillas | - | taco | Warm tortillas | Tortillas calientes
+320 | 8 | 5 | Corn tortillas | Tortillas de maíz | corn tortilla
+> 5+0 1 | Warm the tortillas in a dry hot pan, 30 seconds on each side. Keep them in a clean towel. | Calienta las tortillas en una sartén seca bien caliente, 30 segundos por lado. Guárdalas en un paño limpio.
+
+=== greenbeans | - | vegplate | Green beans with garlic | Judías verdes con ajo
+500 | 500 g | 3 | Green beans | Judías verdes | green beans
+8 | 2 clove | 3 | Garlic | Ajo
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+6 | 1 tsp p | 6 | Salt | Sal
+> 4+6 1,4 | Cut off the stalk ends. Boil the beans in salted water for 6 minutes and drain them. | Corta los extremos. Cuece las judías en agua con sal 6 minutos y escúrrelas.
+> 3+0 2,3 | Warm the oil with the sliced garlic until it smells sweet, then turn the beans in it. | Calienta el aceite con el ajo laminado hasta que huela y mezcla ahí las judías.
+
+=== broccoli | - | pineplate | Broccoli with lemon | Brócoli con limón
+600 | 1 large | 3 | Broccoli | Brócoli | broccoli
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+5 | 1 tsp p | 6 | Salt | Sal
+> 4+5 1,4 | Cut the broccoli into florets and the stalk into thin slices. Boil them in salted water for 4 to 5 minutes. | Corta el brócoli en ramilletes y el tallo en láminas finas. Cuécelo en agua con sal de 4 a 5 minutos.
+> 1+0 2,3 | Drain well and dress with the oil and the lemon juice. | Escúrrelo bien y alíñalo con el aceite y el zumo de limón.
+
+=== greensalad | - | leaf | Green salad with mustard dressing | Ensalada verde con aliño de mostaza
+200 | 200 g | 3 | Mixed salad leaves | Hojas de ensalada variadas | lettuce
+100 | ½ | 3 | Cucumber | Pepino | cucumber
+42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp p | 6 | Red wine vinegar | Vinagre de vino tinto | vinegar, wine
+5 | 1 tsp p | 6 | Dijon mustard | Mostaza de Dijon | mustard, Dijon
+2 | ½ tsp p | 6 | Salt | Sal
+> 2+0 3,4,5,6 | Whisk the vinegar, mustard and salt in the salad bowl, then the oil. | Bate el vinagre, la mostaza y la sal en la ensaladera, y después el aceite.
+> 3+0 1,2 | Add the sliced cucumber and the leaves. Turn them in the dressing just before you eat. | Añade el pepino en rodajas y las hojas. Mézclalo con el aliño justo antes de comer.
+
+=== tomatosalad | - | burrata | Tomato and cucumber salad | Ensalada de tomate y pepino
+500 | 4 | 3 | Ripe tomatoes | Tomates maduros | tomato
+200 | 1 | 3 | Cucumber | Pepino | cucumber
+60 | ½ | 3 | Red onion | Cebolla morada | onion, red
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+10 | 2 tsp p | 6 | Red wine vinegar | Vinagre de vino tinto | vinegar, wine
+4 | ¾ tsp p | 6 | Salt | Sal
+> 6+0 1,2,3,4,5,6 | Cut the tomatoes and the cucumber into pieces and the onion into thin slices. Dress with the salt, vinegar and oil. | Corta los tomates y el pepino en trozos y la cebolla en láminas finas. Aliña con la sal, el vinagre y el aceite.
+
+=== slaw | - | leaf | Cabbage and carrot slaw | Ensalada de col y zanahoria
+400 | ½ | 3 | White cabbage | Col blanca | cabbage, white
+160 | 2 | 3 | Carrots | Zanahorias | carrot
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+5 | 1 tsp p | 6 | Salt | Sal
+3 | ¾ tsp p | 5 | Sugar | Azúcar
+> 7+0 1,2,3,4,5,6 | Slice the cabbage as thin as you can and grate the carrots. Rub them with the salt and sugar for a minute, then add the lemon juice and the oil. It keeps two days in the fridge. | Corta la col lo más fina que puedas y ralla las zanahorias. Frótalas con la sal y el azúcar un minuto y añade el zumo de limón y el aceite. Aguanta dos días en la nevera.

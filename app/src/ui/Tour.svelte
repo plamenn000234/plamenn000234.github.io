@@ -14,6 +14,7 @@
   import { ROOT } from "../core/catalog";
   import { wk } from "../core/weekState.svelte";
   import Stepper from "./Stepper.svelte";
+  import EatPick from "./EatPick.svelte";
   const r0 = role();
   // home until the cook says otherwise: whoever skips the questions gets the simple menu
   let place = $state<"" | "home" | "work">(r0 === "home" ? "home" : r0 ? "work" : "");
@@ -62,8 +63,8 @@
           <button class="work" onclick={() => choose("work")}><img src="{ROOT}img/dish/cloche.webp" alt="" width="84" height="84" /><span><b>{tx("At work")}</b><small>{tx("Grams for any number of guests, orders, prep plans, costs, food safety logs")}</small></span></button></div>
           <p class="hint">{R.length.toLocaleString("en")} {tx("recipes in both. You can change this in Settings.")}</p>
         {:else if place === "home"}<h2>{tx("How many people do you cook for?")}</h2>
-          <Stepper min={1} max={12} label="People" bind:value={people} />
-          <p>{tx("Next, choose three dishes that go together. The shopping list and the cooking plan follow that number.")}</p>
+          <div><Stepper min={1} max={12} label="People" bind:value={people} /></div>
+          <h2 class="q2">{tx("What don't you eat?")}</h2><EatPick />
         {:else}<h2>{tx("What do you do in the kitchen?")}</h2><div class="roles" role="radiogroup" aria-label={tx("What do you do in the kitchen?")}>
           {#each ROLES as [k, name, what] (k)}<button role="radio" aria-checked={picked === k} onclick={() => (picked = picked === k ? "" : k)}><b>{tx(name)}</b><small>{tx(what)}</small></button>{/each}</div>
           <p class="hint">{tx("It only sets your starting tools. Change it any time in Settings.")}</p>{/if}</div>{/key}
@@ -77,9 +78,9 @@
   </div>
 </div>
 <style>
-  .tour { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: calc(var(--sat) + 16px) 16px calc(var(--sab) + 16px); background: color-mix(in srgb, #000 55%, transparent); animation: fade .25s var(--ease); }
+  .tour { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: calc(var(--sat) + 16px) 16px calc(var(--sab) + 16px); background: var(--fr); animation: fade .25s var(--ease); }
   @keyframes fade { from { opacity: 0; } }
-  .card { width: min(440px, 100%); background: var(--surface); color: var(--ink); border-radius: var(--r); overflow: hidden; box-shadow: var(--sh-3); touch-action: pan-y; }
+  .card { width: min(460px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: var(--r); box-shadow: none; touch-action: pan-y; }
   .hero { position: relative; height: 96px; background: var(--fr); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 22px 24px; } .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--rail); box-shadow: var(--rail-e); }
   .fz { margin: 0 -6px -8px 0; }
   .brand { color: var(--fr-ink); font: 800 44px/.9 var(--f-mark); letter-spacing: -.015em; }
@@ -89,6 +90,7 @@
   .sl { animation: in .25s var(--ease); display: grid; gap: 12px; min-height: 236px; align-content: start; }
   @keyframes in { from { opacity: 0; transform: translateX(14px); } }
   h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+  .q2 { margin-top: 12px; }
   p { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
   .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
   .roles button { border: 0; border-radius: var(--r); padding: 12px; min-height: 76px; background: var(--sunk); color: var(--ink); text-align: left; display: grid; align-content: start; gap: 3px; transition: background .2s, color .2s; }
@@ -97,7 +99,7 @@
   .hint { font-size: 13px; color: var(--muted); }
   .dots { display: flex; gap: 6px; } .dots i { width: 7px; height: 7px; border-radius: 999px; background: var(--line); transition: width .2s var(--ease), background .2s; } .dots i.on { width: 22px; background: var(--accent); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .bt { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bt { position: sticky; bottom: 0; margin: 0 -22px -18px; padding: 10px 22px 16px; background: var(--surface); box-shadow: 0 -1px 0 var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .skip { border: 0; background: none; color: var(--muted); font-size: 15px; padding: 10px 4px; }
   .free { font-size: 12.5px; color: var(--muted); min-width: 0; }
   .nx { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 22px; border: 0; border-radius: var(--r-c); background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 600; }
