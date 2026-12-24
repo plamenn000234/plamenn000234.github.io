@@ -1,5 +1,5 @@
-// Rive on toquebook.app besides Fuego himself: the printed ticket on the home page, the holiday countdown and the
-// banquet hall on the chef services page. All three are artboards of one small file, /fuego/site.riv (~180 KB).
+// Rive on toquebook.app besides Fuego himself: the holiday countdown and the banquet hall on the chef services page.
+// Both are artboards of one small file, /fuego/site.riv (~180 KB).
 // The HTML under each one stays in the page: search engines and screen readers read it, and it is what a visitor sees
 // without WebGL2, with "reduce motion", with Data Saver or on a slow connection, or if Rive is not ready in 6 s.
 (function () {
@@ -41,46 +41,7 @@
   function sizer(r, cv) { if ("ResizeObserver" in w) new ResizeObserver(function () { if (r) r.resizeDrawingSurfaceToCanvas(); }).observe(cv); }
   function pause(r, cv) { if ("IntersectionObserver" in w) new IntersectionObserver(function (es) { if (es[0].isIntersecting) r.play(); else r.pause(); }).observe(cv); }
 
-  // 1. Home page: the ticket prints out of a thermal printer, FIRE is stamped, Fuego lands on it; the grams follow the slider.
-  (function () {
-    var t = document.querySelector(".tkt");
-    if (!t || !ok || !H.classList.contains("rv-tk")) return;   // a phone keeps the HTML ticket
-    var give = setTimeout(function () { H.classList.remove("rv-tk", "rv-print"); }, 6000);
-    var r, vm, inp = t.querySelector("#gx");
-    function grams(s) { return s.replace(/[  ]/g, " "); }   // the ticket font has no narrow no-break space
-    var cv = document.createElement("canvas"); cv.className = "tkr"; cv.setAttribute("aria-hidden", "true"); t.appendChild(cv);
-    riv(function (R, buf) {
-      r = new R.Rive({
-        buffer: buf.slice(0), canvas: cv, artboard: "HeroTicket", stateMachines: "Hero", autoplay: false, autoBind: true, useOffscreenRenderer: true,
-        layout: new R.Layout({ fit: R.Fit.Layout, layoutScaleFactor: 1 }),
-        onLoad: function () {
-          vm = r.viewModelInstance; if (!vm) return;
-          var sr = t.querySelectorAll(".sr span"), rows = t.querySelectorAll("tbody tr");
-          vmset(vm, "code", txt(sr[0])); vmset(vm, "base", txt(sr[1])); vmset(vm, "dish", txt(t.querySelector("h2")));
-          vmset(vm, "guestsLabel", txt(t.querySelector("label").firstChild)); vmset(vm, "note", txt(t.querySelector(".note")));
-          for (var i = 0; i < 9; i++) { var c = rows[i] ? rows[i].children : null; vmset(vm, "n" + (i + 1), c ? txt(c[0]) : ""); vmset(vm, "g" + (i + 1), c ? grams(txt(c[1])) : ""); }
-          vmnum(vm, "guests", +inp.value);
-          r.resizeDrawingSurfaceToCanvas();
-          clearTimeout(give);
-          H.classList.add("rv-on");
-          r.play("Hero");
-          setTimeout(function () { H.classList.remove("rv-print"); }, 1650);   // Fuego lands when the stamp hits (1.73 s)
-        }
-      });
-      sizer(r, cv);
-    });
-    inp.addEventListener("input", function () {
-      requestAnimationFrame(function () {   // s.js writes the new grams into the table first
-        if (!vm) return;
-        var rows = t.querySelectorAll("tbody tr");
-        for (var i = 0; i < 9 && i < rows.length; i++) vmset(vm, "g" + (i + 1), grams(txt(rows[i].children[1])));
-        vmnum(vm, "guests", +inp.value);
-        vmfire(vm, "scaled");
-      });
-    });
-  })();
-
-  // 2. Holiday countdown: the next holiday of the app's holiday packs, days / hours / minutes on split-flap cards.
+  // 1. Holiday countdown: the next holiday of the app's holiday packs, days / hours / minutes on split-flap cards.
   (function () {
     var box = document.querySelector(".hcd");
     if (!box) return;
@@ -144,7 +105,7 @@
     });
   })();
 
-  // 3. Chef services: a banquet hall laid table by table for 10 to 350 guests; the order for the sample dish follows.
+  // 2. Chef services: a banquet hall laid table by table for 10 to 350 guests; the order for the sample dish follows.
   (function () {
     var b = document.querySelector(".bq");
     if (!b) return;
