@@ -13,6 +13,22 @@ describe("hard cheese", () => {
   });
 });
 
+describe("what to check at home", () => {
+  it("is counted in leaves and spoons, not in grams", () => {
+    const home = (id: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).home.map((e) => [e.k, buyText(e, "en")]);
+    const all = D.sets.flatMap((s) => home(s.id));
+    expect(all.filter(([k, t]) => /bay|clove|cinnamon stick/.test(k) && /g/.test(t))).toEqual([]);
+    expect(all.filter(([k, t]) => /oil|cumin|paprika|pepper$/.test(k) && !/tbsp|tsp|pinch| g$/.test(t))).toEqual([]);
+    expect(all.filter(([, t]) => /^5 g$/.test(t))).toEqual([]);
+  });
+});
+
+describe("the oven", () => {
+  it("is never turned to another temperature under a dish that still bakes", () => {
+    for (const s of D.sets) { const S = session(dishes(s.id)); for (const o of S.ovens) for (const j of S.jobs) if (j.oven && j.oven !== o.t) expect(j.at + j.act < o.at && j.at + j.act + j.wait > o.at, s.id + " at " + o.at).toBe(false); }
+  });
+});
+
 describe("lemon and lime", () => {
   it("are bought whole, juice and wedges on one line", () => {
     const line = (id: string, k: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).secs.flat().filter((e) => e.k === k).map((e) => [e.en, buyText(e, "en")]);
