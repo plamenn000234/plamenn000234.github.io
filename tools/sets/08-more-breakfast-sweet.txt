@@ -1,0 +1,71 @@
+#! More breakfasts and sweet things (24.12.2026), two of them without gluten. Differences from the cards are in NOTES.md.
+
+%% @breakfast
+
+=== peanutbars | dc93b3bf | seedloaf | No-bake oat, date and peanut bars | Barritas de avena, dátil y cacahuete sin horno
+75 | 75 g | 5 | Rolled oats | Copos de avena | oats, rolled
+50 | 3 | 5 | Medjool dates, stoned | Dátiles Medjool sin hueso | medjool dates
+36 | 2 tbsp | 5 | Peanut butter | Crema de cacahuete | peanut butter
+15 | 1 tbsp p | 5 | Honey | Miel
+15 | 1½ tbsp | 5 | Roasted peanuts | Cacahuetes tostados | roasted peanuts
+12 | 2 square | 5 | Dark chocolate | Chocolate negro | dark chocolate 70%
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 6+0 1,2,3,4,7 | Toast the oats in a dry pan for 4 minutes and let them cool. Mash the dates with the honey, salt and peanut butter to a sticky paste. | Tuesta la avena en una sartén seca 4 minutos y deja que se enfríe. Aplasta los dátiles con la miel, la sal y la crema de cacahuete hasta hacer una pasta pegajosa.
+> 6+0 1,5,6 | Work in the oats and chopped peanuts. Press the mix 2 cm deep into a lined tin. Melt the chocolate, drizzle it over and chill for 2 hours. Cut {4} bars. | Incorpora la avena y los cacahuetes picados. Aprieta la masa en un molde con papel, 2 cm de alto. Derrite el chocolate, échalo en hilos por encima y enfría 2 horas. Corta {4} barritas.
+@ One bar for each person. | Una barrita por persona.
+! Keep them in a closed box in the fridge. | Guárdalas en una caja cerrada en la nevera.
+
+=== spinachfilo | 41b48687 | khachapuri | Spinach and feta filo pie | Pastel de filo con espinacas y feta
+250 | | 3 | Spinach | Espinacas
+150 | | 2 | Feta | Queso feta
+100 | 2 | 2 | Eggs | Huevos
+80 | 4 tbsp | 2 | Plain yoghurt | Yogur natural | yoghurt
+30 | 2 | 3 | Spring onions | Cebolletas | spring onion
+200 | 200 g | 5 | Filo pastry | Masa filo | filo pastry
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp | 2 | Butter | Mantequilla
+> 9+0 1,2,3,4,5 | Heat the oven to 190 °C. Wilt the spinach in a dry pan, cool it, squeeze it dry and chop it. Mix it with the crumbled feta, eggs, yoghurt and sliced spring onions. | Calienta el horno a 190 °C. Ablanda las espinacas en una sartén seca, deja que se enfríen, escúrrelas apretando y pícalas. Mézclalas con el feta desmenuzado, los huevos, el yogur y las cebolletas en rodajas.
+> 9+0 1,2,3,4,5,6,7 | Oil a 20 × 20 cm tin. Lay in two sheets of filo brushed with oil, then some filling. Repeat until the filling is used up and finish with three sheets. | Engrasa un molde de 20 × 20 cm. Pon dos hojas de filo pintadas con aceite y encima un poco de relleno. Repite hasta acabar el relleno y termina con tres hojas.
+> 2+40 o190 8 | Cut it into {4} pieces, brush with the melted butter and bake for 40 minutes, until crisp and 75 °C in the middle. | Córtalo en {4} trozos, píntalo con la mantequilla derretida y hornea 40 minutos, hasta que esté crujiente y a 75 °C en el centro.
+@ Reheat it in the oven at 180 °C for about 10 minutes, a microwave makes the pastry soft. | Recaliéntalo en el horno a 180 °C unos 10 minutos; en el microondas la masa se ablanda.
++ Plain yoghurt | Yogur natural
+
+%% @sweet
+
+=== oatcookies | d5b5ff96 | teastand | Chewy oat and raisin cookies | Galletas tiernas de avena y pasas
+50 | 3½ tbsp | 2 | Butter | Mantequilla
+65 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno
+18 | 1 | 2 | Egg yolk | Yema de huevo | egg yolk
+50 | 50 g p | 5 | Flour | Harina | wheat flour
+60 | 60 g | 5 | Rolled oats | Copos de avena | oats, rolled
+35 | 3½ tbsp | 5 | Raisins | Pasas | raisins +12
+1.3 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | ¼ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 8+20 1,2,3,4,5,6,7,8,9 | Beat the soft butter with the sugar for 2 minutes, then beat in the yolk. Mix in the flour, baking soda, cinnamon and salt, then the oats and raisins. Chill the dough for 20 minutes. | Bate la mantequilla blanda con el azúcar 2 minutos y añade la yema. Incorpora la harina, el bicarbonato, la canela y la sal, y después la avena y las pasas. Enfría la masa 20 minutos.
+> 4+13 o180 | Roll {8} balls and set them well apart on a lined tray. Bake at 180 °C for 13 minutes, until the edges are golden and the middle is soft. Let them cool on the tray for 5 minutes. | Forma {8} bolas y ponlas separadas en una bandeja con papel de horno. Hornea a 180 °C 13 minutos, hasta que los bordes estén dorados y el centro tierno. Déjalas en la bandeja 5 minutos.
+@ Two cookies for each person. | Dos galletas por persona.
+! Keep them in a closed box at room temperature. | Guárdalas en una caja cerrada a temperatura ambiente.
+
+=== polentacake | 8142439b | cake | Lemon, almond and polenta cake without flour | Bizcocho de limón, almendra y polenta sin harina
+85 | 6 tbsp | 2 | Butter | Mantequilla
+120 | 9½ tbsp p | 5 | Sugar | Azúcar
+75 | 1½ | 2 | Eggs | Huevos
+85 | 85 g | 5 | Ground almonds | Almendra molida | almond flour
+42 | 42 g | 5 | Fine polenta (cornmeal) | Polenta fina (harina de maíz) | polenta
+2 | ½ tsp p | 5 | Baking powder | Levadura química | baking powder
+35 | 1 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
+> 8+0 1,2,3,4,5,6,7 | Heat the oven to 170 °C. Beat the soft butter with two thirds of the sugar and the grated lemon zest until pale. Beat in the eggs. Fold in the almonds, polenta and baking powder. | Calienta el horno a 170 °C. Bate la mantequilla blanda con dos tercios del azúcar y la piel de limón rallada hasta que blanquee. Añade los huevos batiendo. Incorpora la almendra, la polenta y la levadura.
+> 2+40 o170 | Bake in a small lined tin for 40 minutes, until golden and set in the middle. | Hornea en un molde pequeño con papel 40 minutos, hasta que esté dorado y cuajado en el centro.
+> 3+0 2,7 | Warm the lemon juice with the rest of the sugar until it dissolves. Prick the hot cake all over and spoon the syrup on. Let it cool in the tin. | Calienta el zumo de limón con el resto del azúcar hasta que se disuelva. Pincha el bizcocho caliente por toda la superficie y échale el almíbar a cucharadas. Deja que se enfríe en el molde.
+@ One slice for each person, at room temperature. | Una rebanada por persona, a temperatura ambiente.
+! Keep it covered in the fridge. If gluten is a problem for you, check the polenta and baking powder labels. | Guárdalo tapado en la nevera. Si no puedes tomar gluten, comprueba las etiquetas de la polenta y la levadura.
+
+=== bakedapples | 552e814b | spa | Baked apples with walnuts | Manzanas asadas con nueces
+800 | 4 | 3 | Apples | Manzanas | apple
+32 | 4 tbsp | 5 | Walnuts | Nueces | walnuts
+1.6 | ¾ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+120 | 8 tbsp e | 2 | Greek yoghurt | Yogur griego
+> 7+0 1,2,3 | Heat the oven to 180 °C. Core the apples and score the skin round the middle. Fill them with the chopped walnuts mixed with the cinnamon. | Calienta el horno a 180 °C. Quita el corazón a las manzanas y haz un corte en la piel alrededor. Rellénalas con las nueces picadas mezcladas con la canela.
+> 1+35 o180 | Set them in a baking dish with {3 tbsp} of water. Bake for 35 minutes, until a knife goes in easily. | Ponlas en una fuente con {3 tbsp} de agua. Hornea 35 minutos, hasta que un cuchillo entre con facilidad.
+@ Eat them cold or warm them for a minute, with a spoon of yoghurt. | Tómalas frías o caliéntalas un minuto, con una cucharada de yogur.

@@ -68,3 +68,12 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - polishbeans: canned beans, water for the vegetable stock (no celery).
 - shchi: boneless beef, fresh mushrooms for dried ceps, no parsley root.
 - kedjenou: one mild red chilli for Scotch bonnets; foil under the lid instead of the flour paste, so there is no gluten.
+
+## More breakfasts and sweets (08-more-breakfast-sweet.txt), 24.12.2026
+
+- No rice puddings: the cards keep them for three or four days, but the advice for homes in the UK is to eat cooked rice within a day.
+- peanutbars: 50 g a bar, the oats are toasted in a pan.
+- spinachfilo: more spinach and feta, feta for sirene, no baking soda.
+- oatcookies: two cookies a head, one yolk for the third of an egg; 12 (sulphites) added for the raisins.
+- polentacake: a third of the card's cake, 1½ eggs; sugar instead of icing sugar in the syrup.
+- bakedapples: no vanilla in the yoghurt.
