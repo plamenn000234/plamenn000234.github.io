@@ -1240,7 +1240,7 @@ await test("my week reminders: buy, cook and thaw are planned on the phone, and 
   await p.goto(BASE + "#week"); await ready(p); await p.click("label.rm input"); await p.waitForSelector("text=Reminders are set");
   const list = () => p.evaluate(() => Object.values(window.__rem).sort((a, b) => a[0] - b[0]).map((x) => x[1] + ": " + x[2]));
   let r = await list();
-  assert(/^Buy the food today/.test(r[0]) && /^Cooking day: .*h /.test(r[1]) && r.filter((x) => x.startsWith("Move to the fridge")).length === 3 && r.length === 5, r.join(" | "));
+  assert(/^Buy the food today/.test(r[0]) && /^Cooking day: .*\. \d h\b/.test(r[1]) && r.filter((x) => x.startsWith("Move to the fridge")).length === 3 && r.length === 5, r.join(" | "));
   await p.evaluate(() => { const w = JSON.parse(localStorage.getItem("bb-week")); w.items = w.items.slice(2); localStorage.setItem("bb-week", JSON.stringify(w)); });
   await p.reload(); await ready(p); await p.waitForTimeout(3600); r = await list();
   assert(r.length === 2 && !r.some((x) => x.startsWith("Move")), "after a change " + r.join(" | "));
