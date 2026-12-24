@@ -13,10 +13,10 @@
   import { recipeOfDay } from "../core/daypick";
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
-  import { withUS } from "../core/region";
-  import { home, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
-  import { dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
-  import { fill, loc, BASE } from "../core/home";
+  import { home, homeParts, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
+  import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
+  import { dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
+  import { homeTime, loc, shopping } from "../core/home";
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
   import { lifeConsent } from "../core/life";
@@ -29,17 +29,14 @@
   const live = $derived(w.items.length > 0 && off <= 6);
   let L = $state.raw<WeekDish[]>([]);
   $effect(() => { void JSON.stringify(wk.v.items); void lang.v; let on = true; loadWeek().then((x) => { if (on) L = x; }).catch(() => {}); return () => { on = false; }; });
-  const tasks = $derived(live ? weekTasks(L, w.people).filter((t) => t.day === off) : []);
-  const next = $derived.by(() => { void home.d; return live ? weekDishes().flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.day > off).map((m) => ({ r, day: m.day }))).sort((a, b) => a.day - b.day).slice(0, 7) : []; });
+  const tasks = $derived(live ? weekTasks(L, w.people).filter((t) => t.day === off).sort(byMeal(w)) : []);
+  const next = $derived.by(() => { void home.d; return live ? weekDishes().flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.day > off).map((m) => ({ r, day: m.day, l: w.items.some((k) => k.id === r.id && k.l?.includes(m.day)) }))).filter((x) => !x.r.home?.c).sort((a, b) => a.day - b.day || Number(b.l) - Number(a.l)).slice(0, 7) : []; });
   const sessionN = $derived(tasks.filter((t) => t.kind === "cook" && t.r.home).length);
-  function what(t: WeekTask) {
-    if (t.kind === "warm") return t.r.home ? withUS(fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v)) : withUS(tx("Ready. If you serve it hot, reheat to 75 °C all through"));
-    if (t.kind === "thaw") return tx("Move from the freezer to the fridge to thaw");
-    if (t.kind === "cook") return tx("Cook") + (t.min >= 10 ? ", " + minText(t.min) : "");
-    return t.kind === "start" ? tx("Start early") + (t.what.length ? ": " + t.what.join(", ") : "") : t.kind === "ahead" ? tx("Make the parts ahead") : tx("Finish and serve");
-  }
-  const link = (t: WeekTask) => (t.r.home ? `#h-${t.r.home.k}?p=${t.n}` : `#r-${t.r.id}?p=${t.n}`);
   const got = $derived(new Set(w.done));
+  // before the cooking day: what is still to buy; after the last evening: time for the next set
+  const left = $derived.by(() => { void JSON.stringify(w.items); void home.d; return live && off <= 0 ? shopping(homeParts()).secs.flat().filter((e) => !got.has("h:" + e.k)).length : 0; });
+  const cookDay = $derived(dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long" }));
+  const cooked = $derived(tasks.some((t) => t.kind === "cook" && t.r.home) && tasks.every((t) => t.kind !== "cook" || got.has(t.k)));
   function tick(k: string) { w.done = got.has(k) ? w.done.filter((x) => x !== k) : [...w.done, k]; wk.save(); }
   let q = $state("");
   const go = (e: Event) => { e.preventDefault(); router.go("#recipes" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "")); };
@@ -58,11 +55,14 @@
 
   <section class="ticket hang tk" aria-label={tx("Today")}>
     {#if live && tasks.length}
-      {#if sessionN > 1}<div class="big"><b>{tx("Today you cook")}</b><p>{tasks.filter((t) => t.kind === "cook").map((t) => plainName(t.r)[0]).join(", ")}</p><Button kind="pri" icon="flame" href="#session">{tx("Cook minute by minute")}</Button></div>{/if}
-      <ul>{#each tasks as t (t.k)}{#if !(sessionN > 1 && t.kind === "cook" && t.r.home)}<li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick(t.k)}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button><a href={link(t)}><b>{plainName(t.r)[0]}</b><small>{what(t)}</small></a></li>{/if}{/each}</ul>
-    {:else if live}<div class="big"><b>{tx(off < 0 ? "Your week starts on" : "Nothing planned today")}{off < 0 ? " " + dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long" }) : ""}</b><p>{off < 0 ? tx("Buy the food before that day. The list is ready.") : tx("The next dinner is below.")}</p><Button kind="pri" href="#week?v=2">{tx("Shopping list")}</Button></div>
-    {:else}<div class="big"><b>{tx("Cook once, eat all week")}</b><p>{tx("Pick three dishes, cook them in one go and have dinner ready for five evenings.")}</p><Button kind="pri" href="#sets">{tx("Choose a set")}</Button></div>{/if}
-    {#if next.length}<div class="nx">{#each next as x (x.r.id + x.day)}<a href="#week" title={plainName(x.r)[0]}><DayDot date={dayOf(w.start, x.day)} /><span>{plainName(x.r)[0]}</span>{#if w.items.some((k) => k.id === x.r.id && k.l?.includes(x.day))}<small>{tx("lunch")}</small>{/if}</a>{/each}</div>{/if}
+      {#if sessionN > 1 && !cooked}<div class="big"><b>{tx("Today you cook")}</b><p>{tasks.filter((t) => t.kind === "cook").map((t) => plainName(t.r)[0]).join(", ")}</p><Button kind="pri" icon="flame" href="#session">{tx("Cook minute by minute")}</Button>{#if left}<a class="al" href="#week?v=2">{tx("Shopping list")}: {left} {tx("left to buy")}</a>{/if}</div>
+      {:else if cooked}<div class="big"><b>{tx("The week is cooked")}</b><p>{tx("Pack it, write the day on every box, and you are free until dinner.")}</p><Button href="#week">{tx("Boxes and labels")}</Button></div>{/if}
+      <ul>{#each tasks as t (t.k)}{#if !(sessionN > 1 && t.kind === "cook" && t.r.home)}{@const sd = t.kind === "warm" ? sideOf(home.d, w, t.r.id) : null}{@const mw = t.kind === "warm" ? mealWord(w, t) : ""}<li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick(t.k)}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button><div><a href={taskHref(t)}><b>{plainName(t.r)[0]}</b><small>{mw ? cap(mw) + ". " : ""}{taskText(t)}</small></a>{#if sd}<a class="sd" href="#h-{sd.k}?p={t.n}">+ {loc(sd.n, lang.v)}<small>{minText(homeTime(sd).total)}</small></a>{/if}</div></li>{/if}{/each}</ul>
+    {:else if live && off < 0 && left}<div class="big"><b>{tx("Buy the food")}</b><p>{tx("You cook on")} {cookDay}. {left} {tx("left to buy")}.</p><Button kind="pri" href="#week?v=2">{tx("Shopping list")}</Button></div>
+    {:else if live && off < 0}<div class="big"><b>{tx("Everything is bought")}</b><p>{tx("You cook on")} {cookDay}. {tx("See what goes on the stove first.")}</p><Button kind="pri" href="#session">{tx("See the cooking plan")}</Button></div>
+    {:else if live && next.length}<div class="big"><b>{tx("Nothing planned today")}</b><p>{tx("The next dinner is below.")}</p><Button href="#week">{tx("Open my week")}</Button></div>
+    {:else}<div class="big"><b>{tx(w.items.length ? "This week is over" : "Cook once, eat all week")}</b><p>{tx("Pick three dishes, cook them in one go and have dinner ready for five evenings.")}</p><Button kind="pri" href="#sets">{tx("Choose a set")}</Button></div>{/if}
+    {#if next.length}<div class="nx">{#each next as x (x.r.id + x.day)}<a href="#week" title={plainName(x.r)[0]}><DayDot date={dayOf(w.start, x.day)} /><span>{plainName(x.r)[0]}</span>{#if x.l}<small>{tx("lunch")}</small>{/if}</a>{/each}</div>{/if}
   </section>
 
   {#if news.show && !wk.v.set && day2 && !tour.on && !ask}<section class="nw"><p><b>{tx(NEWS[0].items[0][0])}</b> {tx(NEWS[0].items[0][1])}</p><Button small onclick={() => news.done()}>{tx("Got it")}</Button></section>{/if}
@@ -87,7 +87,7 @@
   .dt { color: var(--muted); font-size: 15px; font-weight: 500; } form { margin-top: 8px; }
   .sq { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-radius: var(--r-c); } .sq input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; outline: none; }
   .tk { padding: 38px 20px 22px; display: grid; gap: 18px; } .big { display: grid; gap: 8px; justify-items: start; } .big b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .big p { font-size: 16px; max-width: 44ch; } .big :global(.btn) { margin-top: 6px; min-height: 50px; font-size: 16px; }
-  ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); } li a { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 12px 0; color: var(--ink); } li b { font: 600 18px/1.25 var(--f-display); } li small { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); } li > div { flex: 1; min-width: 0; padding: 12px 0; } li a { display: grid; gap: 2px; color: inherit; } li .sd { display: inline-block; padding: 9px 0; font-size: 15.5px; line-height: 1.35; font-weight: 600; } li .sd small { display: inline; margin-left: 8px; white-space: nowrap; font-weight: 400; } .al { min-height: 40px; display: inline-flex; align-items: center; color: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } li b { font: 600 18px/1.25 var(--f-display); } li small { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
   .ck { flex: none; width: 44px; min-height: 48px; margin-left: -8px; border: 0; background: none; display: grid; place-items: center; align-content: start; padding-top: 11px; } .ck i { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink); color: #fff; } .got .ck i { background: var(--ok); box-shadow: none; } .got b { color: var(--muted); text-decoration: line-through; }
   .nx { display: grid; gap: 8px; } .nx a { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 15.5px; min-height: 36px; } .nx small { margin-left: auto; color: var(--muted); font-size: 13px; }
   .nw { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; font-size: 14.5px; color: var(--ink-2); } .nw p { flex: 1 1 240px; } .nw b { color: var(--ink); }

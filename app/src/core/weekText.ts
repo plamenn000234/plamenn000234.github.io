@@ -31,3 +31,8 @@ export function mealWord(w: WeekPlan, t: { r: Recipe; day: number }): string {
 export const taskHref = (t: { r: Recipe; n: number }) => (t.r.home ? `#h-${t.r.home.k}?p=${t.n}` : `#r-${t.r.id}?p=${t.n}`);
 /** The side of a dish that evening, when it has one. */
 export const sideOf = (d: HomeData | null, w: WeekPlan, id: string) => { const k = w.items.find((x) => x.id === id)?.sd; return (k && d?.sd[k]) || null; };
+/** The order of a day: early starts and cooking, breakfast, lunch, dinner, something sweet, then what to thaw for tomorrow. */
+export function byMeal(w: WeekPlan) {
+  const at = (t: WeekTask) => (t.kind === "thaw" ? 9 : t.kind !== "warm" ? (t.kind === "finish" ? 3 : 0) : t.r.home?.c === "b" ? 1 : w.items.find((x) => x.id === t.r.id)?.l?.includes(t.day) ? 2 : t.r.home?.c === "s" ? 4 : 3);
+  return (a: WeekTask, b: WeekTask) => at(a) - at(b);
+}

@@ -1209,6 +1209,20 @@ await test("reminders in the Android app: planned on the phone for the next days
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("my week reminders: buy, cook and thaw are planned on the phone, and follow the week", async () => {
+  const d = new Date(); d.setDate(d.getDate() + 2); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const week = { start, people: 2, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };
+  const p = await page({ init: (w) => { window.__rem = {}; window.ChefsheetApp = { setReminder: (id, at, t, b) => { window.__rem[id] = [at, t, b]; }, cancelReminder: (id) => { delete window.__rem[id]; } }; if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); } }, arg: week });
+  await p.goto(BASE + "#week"); await ready(p); await p.click("label.rm input"); await p.waitForSelector("text=Reminders are set");
+  const list = () => p.evaluate(() => Object.values(window.__rem).sort((a, b) => a[0] - b[0]).map((x) => x[1] + ": " + x[2]));
+  let r = await list();
+  assert(/^Buy the food today/.test(r[0]) && /^Cooking day: .*h /.test(r[1]) && r.filter((x) => x.startsWith("Move to the fridge")).length === 3 && r.length === 5, r.join(" | "));
+  await p.evaluate(() => { const w = JSON.parse(localStorage.getItem("bb-week")); w.items = w.items.slice(2); localStorage.setItem("bb-week", JSON.stringify(w)); });
+  await p.reload(); await ready(p); await p.waitForTimeout(3600); r = await list();
+  assert(r.length === 2 && !r.some((x) => x.startsWith("Move")), "after a change " + r.join(" | "));
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("my shift: the prep plan and an open cooling log on Today, with work reminders on the phone", async () => {
   const q = await page(); await q.goto(BASE + "#recipes"); await ready(q);
   await q.fill("input[aria-label='Search recipes']", "beef bourguignon"); await q.waitForSelector("a.row");

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, lang, dloc } from "../core/i18n.svelte";
+  import { t as tx, lang, dloc, cap } from "../core/i18n.svelte";
   // One ready set: which evening gets which dish, for how many people, what to buy, and the start of the week.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -44,7 +44,7 @@
 <div class="page">
   {#if home.d && !s}<Empty title={tx("This set is not here")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if s}
-  <div class="mast"><a class="bk" href="#sets"><Icon name="back" size={16} />{tx("Ready sets")}</a><h1>{loc(s.n, lang.v)}</h1><p class="note">{loc(s.x, lang.v)}</p></div>
+  <div class="mast"><a class="bk" href="#sets"><Icon name="back" size={16} />{tx("Ready sets")}</a><h1>{loc(s.n, lang.v)}</h1><p class="note">{own || out.length ? cap(dishes.map((x) => loc(x.n, lang.v)).join(", ")) : loc(s.x, lang.v)}</p></div>
   <section class="ticket hang tk">
     <p class="lead"><b>{minText(S.total)}</b> {tx("of cooking on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long" })}<small>{tx("hands-on")} {minText(S.hands)}</small></p>
     <ul class="days">{#each plan as { d, x, lunch } (d + (lunch ? "l" : ""))}<li><DayDot date={dayOf(start, d)} /><span><b>{loc(x.n, lang.v)}</b>{#if lunch}<small>{tx("lunch")}</small>{/if}</span></li>{/each}</ul>

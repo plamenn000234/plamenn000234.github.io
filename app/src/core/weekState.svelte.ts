@@ -6,9 +6,12 @@ import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type H
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
+import { replan } from "./remind";
 
 export const blankWeek = (people = 2): WeekPlan => ({ start: nextSunday(), people, items: [], done: [] });
-export const wk = new Persisted<WeekPlan>(KEYS.week, blankWeek());
+/** Every change of the week plans its reminders again. */
+class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); } }
+export const wk = new Week(KEYS.week, blankWeek());
 if (!wk.v || !Array.isArray(wk.v.items) || !/^\d{4}-\d{2}-\d{2}$/.test(wk.v.start || "")) wk.set(blankWeek());
 if (!Array.isArray(wk.v.done)) wk.v.done = [];
 // an empty plan never points at a Sunday that has passed
