@@ -93,3 +93,11 @@ for a in R:
     if 10 not in (a[7] or []) and any(MAYO.search(i) for i in ings) and not own: hid['mustard'].append(a[0])
     if 9 not in (a[7] or []) and any(STOCK.search(i) and i not in li for i in ings) and not own: hid['celery'].append(a[0])
 if hid: raise SystemExit('FAILED hidden allergens: ' + json.dumps(hid))
+
+# 24.12.2026 diet flag a[11] (1 vegetarian, 2 vegan): gelatine, marshmallows, rennet and cheeses that must be made with
+# animal rennet are not vegetarian. The library uses "Vegetarian hard cheese" where a dish has to stay vegetarian.
+ANIMAL = re.compile(r'^(?!.*(vegetarian|vegan|agar|-style))(gelatine?\b|marshmallow|mini marshmallow|rennet|parmigiano|parmesan$|pecorino|gruy|comt|gorgonzola|kimchi|lard\b|anchov|fish sauce|oyster sauce|chicken|beef|pork|veal|lamb\b(?!.s lettuce)|bacon|ham\b)', re.I)
+veg = [a[0] for a in R if len(a) > 11 and a[11] for x in [(cache.get(F[a[2]][1]) or {}).get(a[0]) or {}] if any(ANIMAL.search(str(i[0])) for s in x.get('c') or [] for i in s[2])]
+if veg: raise SystemExit('FAILED vegetarian flag on cards with animal products: ' + json.dumps(veg))
+vegan = [a[0] for a in R if len(a) > 11 and a[11] == 2 and set(a[7] or []) & {2, 3, 4, 7, 14}]
+if vegan: raise SystemExit('FAILED vegan flag on cards with eggs, milk or fish: ' + json.dumps(vegan))
