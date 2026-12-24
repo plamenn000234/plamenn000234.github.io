@@ -166,9 +166,6 @@ def mins(m):
 
 
 PRINT = {"en": '<button class="btn pr" type="button" onclick="print()">Print the week</button>', "es": '<button class="btn pr" type="button" onclick="print()">Imprimir la semana</button>'}
-ON_HOME = {"en": ("Cooking at home? Do it once for the week", "Pick a set of three dinners. You get one shopping list and one cooking plan by the minute, and dinner is ready for five evenings.", "All {n} meal prep sets", "{n} home recipes"),
-           "es": ("¿Cocinas en casa? Hazlo una vez para toda la semana", "Elige un menú de tres cenas. Tienes una lista de la compra, un plan de cocina minuto a minuto y la cena lista para cinco noches.", "Los {n} menús de la semana", "{n} recetas de casa")}
-
 
 YEAR = {"en": ("/52-weeks/", "52 weeks of dinners"), "es": ("/es/52-semanas/", "52 semanas de cenas")}
 
@@ -177,16 +174,6 @@ def set_card(s, lang, e):
     li, t = 0 if lang == "en" else 1, T[lang]
     return (f'<li><a href="{PATH[lang]}{s["id"]}/"><span class="di">' + "".join(f'<img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">' for d in s["dishes"])
             + f'</span><b>{e(s["n"][li])}</b><small>{e(", ".join(d["n"][li] for d in s["dishes"]))}</small><small>{mins(s["min"])}, {mins(s["act"])} {t["act"]}</small></a></li>')
-
-
-def on_home(lang, root, e):
-    """The part of the home page for people who cook at home: three sets, one with meat, one with fish, one vegan."""
-    if lang not in ON_HOME: return ""
-    load = lambda f: json.load(open(os.path.join(root, "tools/site-data", f), encoding="utf-8"))
-    sets = load("sets.json"); by = {s["id"]: s for s in sets}; h, p, a, b = ON_HOME[lang]
-    n = len({d["id"] for s in sets for d in s["dishes"]} | {d["id"] for d in load("home-more.json")})
-    return (f'<section class="athome"><h2>{h}</h2><p>{p}</p><ul class="sets">{"".join(set_card(by[k], lang, e) for k in ("comfort", "fishveg", "veganpots"))}</ul>'
-            f'<p><a href="{PATH[lang]}">{a.format(n=len(sets))} →</a> <a href="{HR.PATHS[lang]}">{b.format(n=n)} →</a></p></section>')
 
 
 EVENING = {"en": "easy quick healthy cheap simple dinner dinners lunch week weekly meals batch cooking", "es": "cena cenas facil rapida sana saludable barata comida semana menu semanal"}

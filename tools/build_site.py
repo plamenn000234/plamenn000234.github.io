@@ -558,9 +558,9 @@ L = {  # interface words of the site in its three languages; tech cards themselv
     "en": dict(cards="Tech cards", tools="Tools", serv="Chef services", priv="Privacy", terms="Terms", open="Open the free web app", play="Get it on Google Play", soon="Android app: coming to Google Play",
                foot="A free recipe and meal prep app, with a library for professional kitchens. No ads, works offline. Allergen and nutrition data are derived from ingredients and are estimates; always check product labels."),
     "es": dict(cards="Fichas técnicas", tools="Herramientas", serv="Servicios de chef", priv="Privacidad", terms="Términos", open="Abrir la app web gratis", play="Disponible en Google Play", soon="App Android: pronto en Google Play",
-               foot="App gratuita de recetas y cocina para chefs profesionales. Sin anuncios, funciona sin conexión. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones; revisa siempre las etiquetas."),
+               foot="App gratuita de recetas y menús semanales, con una biblioteca para cocinas profesionales. Sin anuncios, funciona sin conexión. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones; revisa siempre las etiquetas."),
     "de": dict(cards="Rezepturen", tools="Werkzeuge", serv="Koch-Service", priv="Datenschutz", terms="Nutzungsbedingungen", open="Kostenlose Web-App öffnen", play="Jetzt bei Google Play", soon="Android-App: bald bei Google Play",
-               foot="Kostenlose Rezept- und Küchen-App für Profiköche. Ohne Werbung, funktioniert offline. Allergen- und Nährwertangaben werden aus den Zutaten berechnet und sind Schätzwerte; bitte immer die Produktetiketten prüfen."),
+               foot="Kostenlose App mit Rezepten und Wochenplänen für zu Hause und einer Bibliothek für Profiküchen. Ohne Werbung, funktioniert offline. Allergen- und Nährwertangaben werden aus den Zutaten berechnet und sind Schätzwerte; bitte immer die Produktetiketten prüfen."),
 }
 PFX = {"en": "", "es": "/es", "de": "/de"}
 RW = {  # tech card page words
