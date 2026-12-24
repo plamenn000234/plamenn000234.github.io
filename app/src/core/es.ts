@@ -2148,6 +2148,7 @@ export const ES: Record<string, string> = {
 "It keeps": "Se conserva",
 "Keep at least one evening, or remove the dish": "Deja al menos una noche o quita el plato",
 "Make ahead": "Preparar antes",
+"mostly waiting": "casi todo espera",
 "Make the parts ahead": "Preparar las partes antes",
 "Make the parts ahead, finish that evening": "Prepara las partes antes y termina esa noche",
 "Move from the freezer to the fridge to thaw": "Pasar del congelador a la nevera para descongelar",

@@ -4,7 +4,7 @@ import { minText } from "./cardinfo";
 import { por as porEn } from "./util";
 import { withUS } from "./region";
 import { BASE, fill, loc, type HomeData, type HomeDish } from "./home";
-import { dayOf, type WeekPlan, type WeekTask } from "./week";
+import { dayOf, plainName, type WeekPlan, type WeekTask } from "./week";
 import { D, type Recipe } from "./catalog";
 import { ALG } from "./constants";
 import { EAT, cardKinds, eatsAll, fits, type Eat } from "./eat";
@@ -16,12 +16,12 @@ export const dayName = (start: string, off: number, long = false) => cap(dayOf(s
 export const weekday = (start: string, off: number) => dayOf(start, off).toLocaleDateString(dloc(), { weekday: "long" });
 /** What to do with one dish that day. */
 export function taskText(t: WeekTask): string {
-  const parts = t.what.join(", ");
+  const parts = t.what.filter((x) => x.toLowerCase() !== plainName(t.r)[0].toLowerCase() && x.toLowerCase() !== t.r.t.toLowerCase()).join(", ");
   switch (t.kind) {
     case "start": return tx("Start early") + (parts ? ": " + parts : "") + " · " + minText(t.min);
     case "thaw": return tx("Move from the freezer to the fridge to thaw");
-    case "ahead": return tx("Make ahead") + ": " + parts;
-    case "cook": return tx("Cook") + " · " + por(t.n) + (t.min >= 10 ? " · ≈ " + minText(t.min) : "");
+    case "ahead": return parts ? tx("Make ahead") + ": " + parts : tx("Make the parts ahead");
+    case "cook": return tx("Cook") + " · " + por(t.n) + (t.min >= 10 ? " · ≈ " + minText(t.min) + (t.min >= 480 ? ", " + tx("mostly waiting") : "") : "");
     case "finish": return tx("Finish and serve") + " · " + por(t.n);
     default: return withUS(t.r.home ? fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v) : tx("Ready. If you serve it hot, reheat to 75 °C all through") + " · " + por(t.n));
   }
