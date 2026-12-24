@@ -37,7 +37,7 @@
   {#if !has || view === 1}
     {#if !has && home.d}{@const d = home.d}<section class="first"><div class="sec-h"><h2>{tx("Start with a ready set")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each d.sets.slice(0, 4) as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
     <WeekDishes onfirst={() => (view = 1)} />
-    {#if has}<div class="acts nw"><Button href="#sets">{tx("Ready sets")}</Button><Button onclick={fresh}>{tx(arm ? "Tap again to clear" : "New week")}</Button></div>{/if}
+    {#if has}<div class="acts nw"><Button href="#sets">{tx("Ready sets")}</Button><Button href="#dinners">{tx("All home dishes")}</Button><Button onclick={fresh}>{tx(arm ? "Tap again to clear" : "New week")}</Button></div>{/if}
   {:else if view === 0}{#if L}<WeekPlan {L} onshop={() => show(2)} />{:else}<div class="skel"></div>{/if}
   {:else}<WeekShop />{/if}
 </div>

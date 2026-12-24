@@ -665,6 +665,19 @@ await test("what you don't eat: sets change, a dish is swapped, the side and the
   await p.goto(BASE + "#h-goulash"); await p.waitForSelector("h1:has-text('Beef goulash')"); await p.goto(BASE + "#h-mash"); await p.waitForSelector("text=You said you do not eat: milk"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("all home dishes: find by a product, filter, put into the week as a home recipe, Back keeps the search", async () => {
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); await p.click("a[href='#dinners']"); await p.waitForSelector("h1:has-text('All home dishes')"); await noHScroll(p);
+  const num = async () => Number((await p.locator(".ct").innerText()).match(/^\d+/)[0]), all = await num(); assert(all >= 90 && await p.locator(".page li").count() === all, "dinners: " + all);
+  await p.fill(".sq input", "chicken, leeks"); await p.waitForSelector(".us:has-text('Leek')"); const few = await num(); assert(few > 0 && few < 10, "chicken and leeks: " + few);
+  await p.fill(".sq input", "chicken"); await p.click(".chips button:has-text('Freezes well')"); const n = await num(); assert(n > few && Number((await p.locator(".chips button[aria-pressed='true'] small").innerText())) === n, "the number on the filter");
+  const name = await p.locator(".page li b").first().innerText(); await p.locator(".page li button").first().click(); await p.waitForSelector(".wb:has-text('1 dish')"); assert(await p.locator(".page li button").first().getAttribute("aria-pressed") === "true", "not marked as in the week");
+  const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.items.length === 1 && w.items[0].s === 1 && w.items[0].sd, "not a home recipe with a side: " + JSON.stringify(w.items));
+  await p.locator(".page li a").first().click(); await p.waitForSelector(`h1:has-text("${name}")`); await p.goBack(); await p.waitForSelector(".wb"); assert(await p.inputValue(".sq input") === "chicken" && await num() === n, "Back lost the search");
+  await p.locator(".page li button").first().click(); await p.waitForSelector(".wb", { state: "detached" }); await p.fill(".sq input", "zzxq"); await p.waitForSelector("text=No home dish has all of this"); await p.click("text=Search the whole library"); await p.waitForSelector("h1:has-text('Recipes')");
+  await p.goto(BASE + "#sets"); await p.click(".eb"); await p.click("dialog button:has-text('Milk')"); await p.click("text=Show the sets"); await p.goto(BASE + "#dinners"); await p.waitForSelector("text=without what you do not eat"); assert(await num() < all, "milk is still there");
+  await p.click(".seg button:has-text('Breakfast and sweet')"); await p.waitForSelector("li:has-text('energy balls')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("shopping list: your own lines, what has run out at home, and they stay for the next week", async () => {
   const p = await page(); await p.goto(BASE + "#set-comfort"); await ready(p); await p.click("text=Use this week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".hm button");
   const left = async () => Number((await p.locator(".shop [role=status]").innerText()).match(/^\d+/)[0]), n = await left(), home = await p.locator(".hm button").count();
