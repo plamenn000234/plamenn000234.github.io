@@ -3,6 +3,8 @@ The text comes from tools/site-data/sets.json (tools/sets/*.txt -> the app's set
 so the site, the app and the shopping list always say the same."""
 import json, os
 
+import site_home as HR
+
 APP = "https://app.toquebook.app/"
 PATH = {"en": "/meal-prep/", "es": "/es/meal-prep/"}
 WEEK_ON_PLAY = False  # the Android app on Google Play has the ready sets: turn on with the release that brings them (3.3 has none)
@@ -107,7 +109,7 @@ def hub(ctx, h, lang, sets, card):
         for d in s["dishes"]:
             if h[3](d): seen.setdefault(d["id"], (s, d))
     rows = sorted(seen.values(), key=lambda x: h[4](x[1])); u = hub_url(h, lang); fit = [s for s in sets if all(h[3](d) for d in s["dishes"])]
-    link = lambda s, d: f'{PATH[lang]}{s["id"]}/#{d["k"]}'
+    link = lambda s, d: HR.address(ctx, d, lang)
     keeps = lambda d: c["mon"].format(m=round(d["fz"] / 30)) if d["fz"] >= 45 else ("1 " + ("month" if li == 0 else "mes")) if d["fz"] else c["no"]
     tr = "".join(f'<tr><td><a href="{link(s, d)}">{e(d["n"][li])}</a><small>{c["cols"][4]}: {keeps(d)}</small></td><td>{d["nu"][0]} g</td><td>{d["nu"][3]}</td><td>{mins(d["min"])}</td><td>{keeps(d)}</td></tr>' for s, d in rows)
     n = len(rows)
@@ -129,7 +131,8 @@ def mins(m):
 def build(ctx):
     page, e, url = ctx["page"], ctx["e"], ctx["recipe_url"]
     sets = json.load(open(os.path.join(ctx["root"], "tools/site-data/sets.json"), encoding="utf-8"))
-    urls = []
+    urls = HR.build(ctx, sets)
+    urls_home = {u for u in urls if u.startswith(HR.PATHS["en"]) and u != HR.PATHS["en"]}
     for li, lang in enumerate(("en", "es")):
         t, al = T[lang], (ctx["alg"] if lang == "en" else AL_ES)
         alts = lambda tail="": {k: v + tail for k, v in PATH.items()}
@@ -139,7 +142,7 @@ def build(ctx):
         go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"]) if WEEK_ON_PLAY else f'<div class="acts"><a class="btn p" href="{APP}#set-{s["id"]}">{SOON[lang][0]}</a></div><p class="note">{SOON[lang][1]}</p>'
         n = len(sets)
         page(PATH[lang], t["title"].format(n=n), t["desc"].format(n=n),
-             f'<h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{acts(None)}{hub_links(lang)}<ul class="sets">{"".join(map(card, sets))}</ul>'
+             f'<h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{acts(None)}{hub_links(lang)}<p><a href="{HR.PATHS[lang]}">{HR.T[lang]["all"].format(n=len(urls_home))}</a></p><ul class="sets">{"".join(map(card, sets))}</ul>'
              f'<h2>{t["hw"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["hws"])}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]}</p><p>{t["lib"]}</p>' + ('<p>Coming from Mealime? <a href="/mealime-alternative/">What is the same here and what is not</a>.</p>' if lang == "en" else ""),
              {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["n"][li], "url": ctx["base"] + PATH[lang] + s["id"] + "/"} for i, s in enumerate(sets)]},
              lang, alts())
@@ -155,15 +158,12 @@ def build(ctx):
             plan = "".join(f'<li><time>{j["at"]}</time><div><b>{e(ds[j["d"]]["n"][li])}</b><br>{e(j["t"][li])}' + (f'<small>{", ".join(x for x in (t["oven"].format(t=j["oven"]) if j["oven"] else "", t["wait"].format(m=j["wait"]) if j["wait"] else "") if x)}</small>' if j["wait"] or j["oven"] else "") + "</div></li>" for j in s["plan"])
             rec, ld = "", []
             for d in ds:
-                amt = lambda x: e(x["a"][li] or f'{x["g"]} g') + (f'<small>{round(x["g2"])} g</small>' if x["a"][li] and x["g2"] else "")
-                rec += (f'<section class="hdish" id="{d["k"]}"><div class="hh"><img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h2>{e(d["n"][li])}</h2><p class="note">{mins(d["min"])}, {mins(d["act"])} {t["act"]}. {d["nu"][3]} kcal, {d["nu"][0]} g {t["prot"]} {t["per"]}.</p></div></div>'
+                amt = lambda x: e(x["a"][li] or f'{x["g"]} g') + (f'<small>{round(x["g2"])} g</small>' if x["a"][li] and x["g2"] >= 1 else "")
+                rec += (f'<section class="hdish" id="{d["k"]}"><div class="hh"><img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h2><a href="{HR.address(ctx, d, lang)}">{e(d["n"][li])}</a></h2><p class="note">{mins(d["min"])}, {mins(d["act"])} {t["act"]}. {d["nu"][3]} kcal, {d["nu"][0]} g {t["prot"]} {t["per"]}.</p></div></div>'
                         f'<div class="hcols"><div><h3>{t["ing"]}</h3><ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul></div><div><h3>{t["how"]}</h3><ol>{"".join(f"<li>{e(x[li])}</li>" for x in d["s"])}</ol>'
                         f'<h3>{t["eve"]}</h3><p>{e(d["e"][li])}{" " + t["serve"] + ": " + e(d["d"][li]) + "." if d["d"] else ""}</p><p class="note">{t["al"]}: {e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}.</p>'
                         + (f'<p><a href="{url[d["id"]]}">{t["card"]}</a></p>' if d["id"] in url else "") + "</div></div></section>")
-                ld.append({"@type": "Recipe", "name": d["n"][li], "url": ctx["base"] + u + "#" + d["k"], "image": f'{ctx["base"]}/img/dish/{d["art"]}.webp', "inLanguage": lang, "author": ctx["author"], "description": f'{d["n"][li]}. {s["n"][li]}: {t["h1"].split(":")[0]}.',
-                           "recipeYield": ["4", "4 portions" if lang == "en" else "4 raciones"], "totalTime": f'PT{d["min"]}M', "recipeCategory": "Dinner" if lang == "en" else "Cena", "keywords": "meal prep, batch cooking" if lang == "en" else "meal prep, batch cooking, menú semanal",
-                           "recipeIngredient": [f'{x["a"][li] or str(x["g"]) + " g"} {x["n"][li]}' for x in d["i"]], "recipeInstructions": [{"@type": "HowToStep", "text": x[li]} for x in d["s"]] + [{"@type": "HowToStep", "text": d["e"][li]}],
-                           "nutrition": {"@type": "NutritionInformation", "calories": f'{d["nu"][3]} calories', "proteinContent": f'{d["nu"][0]} g', "fatContent": f'{d["nu"][1]} g', "carbohydrateContent": f'{d["nu"][2]} g'}})
+                ld.append({"@type": "ListItem", "position": len(ld) + 1, "name": d["n"][li], "url": ctx["base"] + HR.address(ctx, d, lang)})
             f = dict(d=s["x"][li].rstrip("."), m=mins(s["min"]), a=mins(s["act"]), s=s["n"][li])
             page(u, t["st"].format(**f), t["sd"].format(**f),
                  f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p>{acts(s)}'
@@ -171,6 +171,6 @@ def build(ctx):
                  f'<h2>{t["plan"]}</h2><p class="note">{t["plann"]}</p><ol class="mins">{plan}</ol>{rec}<h2>{t["keep_h"]}</h2><p>{t["keep"]}</p>'
                  f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{go(s)}</div>'
                  f'<h2>{t["other"]}</h2><ul class="sets">{"".join(card(x) for x in sets if x is not s)}</ul><p class="note">{t["src"]}</p>',
-                 {"@context": "https://schema.org", "@graph": ld}, lang, alts(s["id"] + "/"))
+                 {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}, lang, alts(s["id"] + "/"))
             urls.append(u)
     return urls

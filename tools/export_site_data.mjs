@@ -20,9 +20,13 @@ const D = await H.loadHome(), L2 = ["en", "es"];
 const two = (f) => L2.map(f);
 const dish = (id) => { const x = D.r[id], t = H.homeTime(x); return { id, art: x.art, k: x.k, n: x.n, min: t.total, act: t.active, nu: x.nu, al: x.al, dt: x.dt, fz: x.fz,
   i: x.i.map((i) => ({ n: [i[5], i[6]], g: i[0], a: two((l) => H.ingAmount(i, 1, l)[0]), g2: H.ingAmount(i, 1, "en")[1], home: i[3].includes("p"), eve: i[3].includes("e") })),
-  s: x.s.map((s) => two((l, k) => H.fill(s[5 + k], 1, l))), e: two((l, k) => H.fill(x.e[k], 1, l)), d: x.d }; };
+  s: x.s.map((s) => two((l, k) => H.fill(s[5 + k], 1, l))), e: two((l, k) => H.fill(x.e[k], 1, l)), d: x.d, l: x.l }; };
 const setsOut = D.sets.map((s) => { const L = s.r.map((r) => D.r[r]), S = H.session(L), shop = H.shopping(L.map((d) => ({ dish: d, p: H.BASE })));
   return { id: s.id, n: s.n, x: s.x, min: S.total, act: S.hands, days: H.SET_DAYS, dishes: s.r.map(dish), shop: shop.secs.map((x) => x.map((e) => ({ n: [e.en, e.es], b: two((l) => H.buyText(e, l)) }))), home: shop.home.map((e) => [e.en, e.es]),
     plan: S.jobs.map((j) => ({ at: H.clock(j.at), d: j.dish, wait: j.wait, oven: j.oven, t: two((l, k) => H.fill(L[j.dish].s[j.step][5 + k], 1, l)) })) }; });
 writeFileSync("tools/site-data/sets.json", "[\n" + setsOut.map((s) => JSON.stringify(s)).join(",\n") + "\n]\n");
 console.log("tools/site-data/sets.json:", setsOut.length, "ready sets");
+// breakfasts and something sweet: they belong to no set, the site gives each its own recipe page
+const more = Object.entries(D.r).filter(([, x]) => x.c).map(([id, x]) => ({ ...dish(id), c: x.c, kp: x.kp }));
+writeFileSync("tools/site-data/home-more.json", "[\n" + more.map((s) => JSON.stringify(s)).join(",\n") + "\n]\n");
+console.log("tools/site-data/home-more.json:", more.length, "breakfasts and sweets");
