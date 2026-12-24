@@ -54,7 +54,8 @@ export function withUS(text: string, r: Region = region()) {
   if (r !== "us" || !text) return text;
   // oven dials go in steps of 25 °F; dishes are sold in whole inches
   const oven = text.replace(/\b(1[4-9]\d|2\d\d)\s*°C(?!\s*\()/g, (m, c: string) => `${m} (${Math.round(toF(Number(c)) / 25) * 25} °F)`).replace(/(\d+) × (\d+) cm\b(?!\s*\()/g, (m, a: string, b: string) => `${m} (${Math.round(Number(a) / 2.54)} × ${Math.round(Number(b) / 2.54)} in)`);
-  return withF(oven, r).replace(/(\d+(?:[.,]\d+)?)(?: (to|a) (\d+))? cm\b(?!\s*\()/g, (m, a: string, _, b?: string) => m + " (" + inches(parseFloat(a.replace(",", "."))) + (b ? "–" + inches(Number(b)) : "") + " in)");
+  return withF(oven, r).replace(/(\d+(?:[.,]\d+)?)(?: (to|a) (\d+))? cm\b(?!\s*\()/g, (m, a: string, _, b?: string) => m + " (" + inches(parseFloat(a.replace(",", "."))) + (b ? "–" + inches(Number(b)) : "") + " in)")
+    .replace(/(?:\d+–)?(\d+) mm\b(?!\s*\()/g, (m, a: string) => m + " (" + (Number(a) < 5 ? "⅛" : inches(Number(a) / 10)) + " in)");
 }
 /** Centimetres as inches in quarters: 3 -> "1¼" */
 export function inches(cm: number) { const q = Math.max(1, Math.round((cm / 2.54) * 4)), w = Math.floor(q / 4); return (w || q % 4 === 0 ? String(w) : "") + ["", "¼", "½", "¾"][q % 4]; }

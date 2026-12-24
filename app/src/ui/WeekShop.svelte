@@ -5,7 +5,7 @@
   import { D } from "../core/catalog";
   import { fmtQU } from "../core/util";
   import { copyText, shareText, haptic } from "../core/ui.svelte";
-  import { buyText, frac, leftovers, loc } from "../core/home";
+  import { buyText, frac, leftovers, loc, prodName } from "../core/home";
   import { eat, weekDishes, weekShop, wk } from "../core/weekState.svelte";
   import { useUp } from "../core/eat";
   import { plainName } from "../core/week";
@@ -18,13 +18,13 @@
   const hs = $derived(both.hs);
   const over = $derived(home.d ? leftovers(hs.secs).map((x) => ({ ...x, to: useUp(home.d!, x.e.k, x.left, w.items.map((y) => y.id), eat.v) })) : []);
   interface Buy { k: string; n: string; a: string }
-  const secs = $derived(D.sections.map((_, i): Buy[] => [...(hs.secs[i] || []).map((e) => ({ k: "h:" + e.k, n: lang.v === "es" ? e.es : e.en, a: buyText(e, lang.v) })), ...(shop.secs[i] || []).map((it) => ({ k: "b:" + it.name, n: it.name, a: fmtQU(it.q, it.unit).join(" ") }))]));
+  const secs = $derived(D.sections.map((_, i): Buy[] => [...(hs.secs[i] || []).map((e) => ({ k: "h:" + e.k, n: prodName(e, lang.v), a: buyText(e, lang.v) })), ...(shop.secs[i] || []).map((it) => ({ k: "b:" + it.name, n: it.name, a: fmtQU(it.q, it.unit).join(" ") }))]));
   const all = $derived(secs.flat()), got = $derived(new Set(w.done)), bought = $derived(all.filter((x) => got.has(x.k)));
   function tick(k: string) { haptic(8); w.done = got.has(k) ? w.done.filter((x) => x !== k) : [...w.done, k]; wk.save(); }
   function text() {
     let t = tx("Shopping list") + " · " + tx("My week") + "\n";
     secs.forEach((x, i) => { const y = x.filter((it) => !got.has(it.k)); if (y.length) t += "\n" + tx(D.sections[i]).toUpperCase() + "\n" + y.map((it) => it.n + " — " + it.a).join("\n") + "\n"; });
-    if (hs.home.length) t += "\n" + tx("Check at home") + ": " + hs.home.map((e) => (lang.v === "es" ? e.es : e.en)).join(", ") + "\n";
+    if (hs.home.length) t += "\n" + tx("Check at home") + ": " + hs.home.map((e) => prodName(e, lang.v)).join(", ") + "\n";
     return t + "\n" + list.map(({ r, days }) => "- " + plainName(r)[0] + " (" + por(days.length * w.people) + ")").join("\n");
   }
 </script>
@@ -32,13 +32,13 @@
 <section class="ticket paper shop"><div class="th"><div><h2>{tx("Shopping list")}</h2><p class="note" role="status">{all.length - bought.length ? all.length - bought.length + " " + tx("of") + " " + all.length + " " + tx("left to buy") : tx("Everything is in the basket")}</p></div>
   <div class="ta"><Button small icon="copy" onclick={() => copyText(text(), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Shopping list"), text())}>{tx("Share")}</Button></div></div>
   {#each secs as x, i (i)}{@const y = x.filter((it) => !got.has(it.k))}{#if y.length}<h3>{tx(D.sections[i])}</h3><ul>{#each y as it (it.k)}{@render row(it)}{/each}</ul>{/if}{/each}
-  {#if hs.home.length}<h3>{tx("Check at home")}</h3><p class="hm">{hs.home.map((e) => (lang.v === "es" ? e.es : e.en)).join(", ")}</p>{/if}
+  {#if hs.home.length}<h3>{tx("Check at home")}</h3><p class="hm">{hs.home.map((e) => prodName(e, lang.v)).join(", ")}</p>{/if}
   {#if bought.length}<h3 class="bk">{tx("In the basket")} <small>{bought.length}</small></h3><ul>{#each bought as it (it.k)}{@render row(it)}{/each}</ul>{/if}
   {#each list.filter((x) => x.r.home?.d && !sideOf(home.d, w, x.r.id)) as { r } (r.id)}<p class="note">{tx("To serve with")} {plainName(r)[0]}: {loc(r.home!.d, lang.v)}</p>{/each}
   {#if shop.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {shop.miss.join(", ")}</p>{/if}
 </section>
 {#if over.length}<section class="lo"><h2>{tx("What is left over")}</h2><p class="note">{tx("Move what is left of a can to a box: two days in the fridge, or freeze it. Herbs freeze well chopped.")}</p>
-  <ul>{#each over as { e, left, to } (e.k)}<li><b>{lang.v === "es" ? e.es : e.en}<small>{e.u === "can" ? frac(left) + " " + tx("can") : tx("most of a bunch")}</small></b>{#if to.length}<span>{tx("Goes into")} {#each to as h, i (h.k)}{i ? ", " : ""}<a href="#h-{h.k}">{loc(h.n, lang.v)}</a>{/each}</span>{/if}</li>{/each}</ul></section>{/if}
+  <ul>{#each over as { e, left, to } (e.k)}<li><b>{prodName(e, lang.v)}<small>{e.u === "can" ? frac(left) + " " + tx("can") : tx("most of a bunch")}</small></b>{#if to.length}<span>{tx("Goes into")} {#each to as h, i (h.k)}{i ? ", " : ""}<a href="#h-{h.k}">{loc(h.n, lang.v)}</a>{/each}</span>{/if}</li>{/each}</ul></section>{/if}
 <style>
   .shop { padding: 18px 20px 20px; max-width: 720px; } .th { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; } .ta { display: flex; gap: 8px; } h2 { font: 800 27px/1.05 var(--f-mark); }
   h3 { font-size: 16px; margin: 20px 0 0; } .bk { margin-top: 30px; } .bk small { font-weight: 500; color: var(--muted); } ul { list-style: none; margin: 6px 0 0; padding: 0; } .hm { font-size: 15px; padding: 8px 0; } p.note { margin-top: 4px; }

@@ -34,7 +34,7 @@
   const set = (n: number) => { st.set({ k: key, i: n, t: Date.now() }); scrollTo({ top: 0 }); };
   const cur = $derived(i >= 0 && i < S.jobs.length ? S.jobs[i] : null);
   const step = (j: { dish: number; step: number }) => list[j.dish].h.s[j.step];
-  const txt = (j: { dish: number; step: number }) => { const s = step(j); return fill(lang.v === "es" ? s[6] : s[5], list[j.dish].p / BASE, lang.v); };
+  const txt = (j: { dish: number; step: number }) => { const s = step(j); return fill(loc([s[5], s[6]], lang.v), list[j.dish].p / BASE, lang.v); };
   const name = (j: { dish: number }) => loc(list[j.dish].h.n, lang.v);
   const heat = (n: number) => S.ovens.find((o) => S.jobs[n].at <= o.at && (n + 1 >= S.jobs.length || S.jobs[n + 1].at > o.at))?.t;
   const free = $derived(cur && i > 0 ? cur.at - (S.jobs[i - 1].at + S.jobs[i - 1].act) : 0);
@@ -66,7 +66,7 @@
       {#if free > 4}<p class="free"><Icon name="timer" size={18} />{tx("Free for about")} {minText(free)}. {tx("Then:")}</p>{/if}
       <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b></div>
       <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
-      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}<li><span>{lang.v === "es" ? x[6] : x[5]}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></li>{/each}</ul>{/if}
+      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}<li><span>{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></li>{/each}</ul>{/if}
       {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withUS(heat(i) + " °C")}</p>{/if}
       <div class="ab">{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {minText(cur.wait)}</Button><Button onclick={() => done(false)}>{tx("Done, no timer")}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}
         {#if i > 0}<button class="un" onclick={() => set(i - 1)}>{tx("Step back")}</button>{/if}</div>
