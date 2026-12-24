@@ -63,6 +63,15 @@ describe("timers in steps", () => {
     const t = timeParts("Simmer 20 min, then rest 1 h.").filter((x) => x.sec);
     expect(t.map((x) => x.sec)).toEqual([1200, 3600]);
     expect(timeParts("Cut into 2 cm dice").some((x) => x.sec)).toBe(false);
+    // text, seconds: halves and quarters, hours with minutes as one timer, the shorter end of a range, Spanish
+    const all = (s: string) => timeParts(s).filter((x) => x.sec).map((x) => [x.t, x.sec]);
+    expect(all("Simmer for 1½ hours, then 2½ min.")).toEqual([["1½ hours", 5400], ["2½ min", 150]]);
+    expect(all("Cook ½ h; bake 1 h 30 min or 1 hour and 15 minutes")).toEqual([["½ h", 1800], ["1 h 30 min", 5400], ["1 hour and 15 minutes", 4500]]);
+    expect(all("3–3 h 30 min, 2 to 2½ hours, 8–10 min")).toEqual([["3–3 h 30 min", 10800], ["2 to 2½ hours", 7200], ["8–10 min", 480]]);
+    expect(all("Cuece 3 minutos, 30 segundos por lado, 1 hora y 15 minutos y 2 horas y media.")).toEqual([["3 minutos", 180], ["30 segundos", 30], ["1 hora y 15 minutos", 4500], ["2 horas y media", 9000]]);
+    expect(all("de 1½ a 2 horas, 2 o 3 minutos")).toEqual([["1½ a 2 horas", 5400], ["2 o 3 minutos", 120]]);
+    expect(all("Cut 4 slices, 2 sticks, 5 mm, 3 homas, 72 h")).toEqual([]);
+    expect(timeParts("Simmer for 1½ hours, stir.").map((x) => x.t).join("")).toBe("Simmer for 1½ hours, stir.");
     expect(fmtT(3725)).toBe("1:02:05");
     expect(fmtT(65)).toBe("1:05");
   });

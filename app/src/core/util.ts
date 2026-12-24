@@ -93,20 +93,17 @@ export function fmtT(s: number) {
 }
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-/** Times in recipe steps ("simmer 20 min", "2–3 h"), for tap-to-start timers. */
-export const TM_RE = /(\d+(?:[.,]\d+)?|½)(?:\s*(?:–|-|to)\s*(\d+(?:[.,]\d+)?))?\s*(hours?|hrs?|h|minutes?|mins?|min|seconds?|secs?|sec|s)(?![\w])/g;
-export function tmSec(n: string, u: string) {
-  const v = n === "½" ? 0.5 : parseFloat(String(n).replace(",", "."));
-  if (/^h/.test(u)) return v * 3600;
-  if (/^m/.test(u)) return v * 60;
-  return v;
-}
+/** Times in recipe steps ("simmer 20 min", "2–3 h", "1½ hours", "1 h 30 min", "2 horas y media"), for tap-to-start timers. */
+const TN = String.raw`\d+(?:[.,]\d+)?[½¼¾]?|[½¼¾]`, TH = "hours?|hrs?|horas?|h", TM = "minutes?|minutos?|mins?", TS = "seconds?|segundos?|secs?|s";
+const TM_RE = new RegExp(String.raw`(?<![\d.,½¼¾])(${TN})(\s*(?:–|-|to|a|o|or)\s*(?:${TN}))?\s*(?:(${TH})(?![\p{L}\d])(?:(?:\s+(?:and|y))?\s+(?:(\d+)\s*(?:${TM})|(media))(?![\p{L}\d]))?|(${TM})(?![\p{L}\d])|(?:${TS})(?![\p{L}\d]))`, "gu");
+const FRAC: Record<string, number> = { "½": 0.5, "¼": 0.25, "¾": 0.75 };
+const tnum = (n: string) => (parseFloat(n.replace(",", ".")) || 0) + (FRAC[n.slice(-1)] || 0);
 /** Splits text into plain parts and timer parts. */
 export function timeParts(s: string): Array<{ t: string; sec?: number }> {
   const out: Array<{ t: string; sec?: number }> = [];
   let last = 0;
   for (const m of s.matchAll(TM_RE)) {
-    const sec = Math.round(tmSec(m[1], m[3]));
+    const sec = Math.round(tnum(m[1]) * (m[3] ? 3600 : m[6] ? 60 : 1)) + (m[2] ? 0 : Number(m[4]) || (m[5] ? 30 : 0)) * 60; // a range counts from its shorter end
     if (!sec || sec > 172800) continue;
     if (m.index! > last) out.push({ t: s.slice(last, m.index) });
     out.push({ t: m[0], sec });

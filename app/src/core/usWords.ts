@@ -15,7 +15,7 @@ const W: [RegExp, string][] = [
   [/sweetcorn/gi, "corn"], [/floury potatoes/gi, "russet potatoes"], [/mixed salad leaves/gi, "mixed salad greens"], [/beef shin/gi, "beef shank"], [/gherkins/gi, "dill pickles"], [/\bgherkin\b/gi, "dill pickle"], [/\bprawns\b/gi, "shrimp"], [/giant couscous/gi, "pearl couscous"],
   [/flaked almonds/gi, "sliced almonds"], [/ground almonds/gi, "almond flour"], [/sultanas/gi, "golden raisins"], [/wholegrain/gi, "whole-grain"], [/\bfilo\b/gi, "phyllo"], [/, stoned/gi, ", pitted"],
   [/lasagne/gi, "lasagna"], [/oat flapjacks/gi, "chewy oat bars"], [/^chips\b/gi, "fries"], [/\bhot grill\b/gi, "hot broiler"],
-  [/\btray(s?)\b/gi, "sheet pan$1"], [/\btin\b/gi, "pan"], [/lengthways/gi, "lengthwise"], [/favourite/gi, "favorite"], [/colour/gi, "color"], [/flavour/gi, "flavor"], [/sulphite/gi, "sulfite"],
+  [/\btray(s?)\b/gi, "sheet pan$1"], [/\btin\b/gi, "pan"], [/lengthways/gi, "lengthwise"], [/favourite/gi, "favorite"], [/coeliac/gi, "celiac"], [/icing sugar/gi, "powdered sugar"], [/paper cases/gi, "paper liners"], [/desiccated coconut/gi, "unsweetened shredded coconut"], [/\bpitta\b/gi, "pita"], [/colour/gi, "color"], [/flavour/gi, "flavor"], [/sulphite/gi, "sulfite"],
 ];
 const seen = new Map<string, string>();
 /** An English home text for this kitchen: unchanged in Europe and the UK, in American words in the US. */

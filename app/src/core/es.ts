@@ -2131,6 +2131,7 @@ export const ES: Record<string, string> = {
 "Ready sets": "Menús listos",
 "protein per portion": "de proteína por ración",
 "for the evening": "para la noche",
+"when you serve it": "al servir",
 "weight after draining": "peso escurrido",
 "On the evening": "Por la noche",
 "Serve with": "Servir con",
