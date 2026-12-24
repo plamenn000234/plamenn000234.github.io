@@ -12,7 +12,7 @@ const W: [RegExp, string][] = [
   [/^chilli powder/gi, "pure chile powder"], [/\b(beef|bean|potato) chilli\b/gi, "$1 chili"], [/\bchilli\b/gi, "chile"],
   [/\b(red|green) pepper(s?)\b/gi, "$1 bell pepper$2"], [/with peppers\b/gi, "with bell peppers"], [/chile flakes/gi, "red pepper flakes"],
   [/yoghurt/gi, "yogurt"], [/soured cream/gi, "sour cream"], [/^cream, 35% fat/gi, "heavy cream"], [/mature cheddar/gi, "sharp cheddar"],
-  [/sweetcorn/gi, "corn"], [/floury potatoes/gi, "russet potatoes"], [/mixed salad leaves/gi, "mixed salad greens"], [/beef shin/gi, "beef shank"], [/giant couscous/gi, "pearl couscous"],
+  [/sweetcorn/gi, "corn"], [/floury potatoes/gi, "russet potatoes"], [/mixed salad leaves/gi, "mixed salad greens"], [/beef shin/gi, "beef shank"], [/gherkins/gi, "dill pickles"], [/giant couscous/gi, "pearl couscous"],
   [/flaked almonds/gi, "sliced almonds"], [/ground almonds/gi, "almond flour"], [/sultanas/gi, "golden raisins"], [/wholegrain/gi, "whole-grain"], [/\bfilo\b/gi, "phyllo"], [/, stoned/gi, ", pitted"],
   [/lasagne/gi, "lasagna"], [/oat flapjacks/gi, "chewy oat bars"], [/^chips\b/gi, "fries"], [/\bhot grill\b/gi, "hot broiler"],
   [/\btray(s?)\b/gi, "sheet pan$1"], [/\btin\b/gi, "pan"], [/lengthways/gi, "lengthwise"], [/favourite/gi, "favorite"], [/sulphite/gi, "sulfite"],

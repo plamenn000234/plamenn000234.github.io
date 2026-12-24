@@ -2473,4 +2473,5 @@ export const ES: Record<string, string> = {
 "The list did not open": "La lista no se abrió",
 "Its owner stopped sharing it, or nobody used it for 60 days. Ask for a new link.": "Quien la creó dejó de compartirla o nadie la usó en 60 días. Pide un enlace nuevo.",
 "Check the connection and try again.": "Comprueba la conexión y prueba otra vez.",
+"25 g of protein": "25 g de proteína",
 };

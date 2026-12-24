@@ -85,7 +85,7 @@ export function ingAmount(x: HomeIng, f: number, l: Lang): [string, number] {
 export const fill = (s: string, f: number, l: Lang) => s.replace(/\{([\d.]*[½¼¾]?)\s*([a-z]*)\}/g, (_, n: string, u: string) => {
   const m = /^([\d.]*)([½¼¾]?)$/.exec(n)!, v = (Number(m[1]) || 0) + ({ "½": 0.5, "¼": 0.25, "¾": 0.75 }[m[2]] || 0);
   return u === "ml" && v * f >= 1000 ? amount((v * f) / 1000, "l", l) : amount(v * f, u, l);
-});
+}).replace(/(\d) °C/g, "$1\u00a0°C"); // "75" and "°C" stay on one line
 
 /* ---------- one shopping list ---------- */
 export interface ShopLine { k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
