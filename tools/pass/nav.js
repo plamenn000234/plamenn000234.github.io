@@ -4,6 +4,9 @@
 (function () {
   var D = document, H = D.documentElement, lang = H.lang in MENU ? H.lang : "en", M = MENU[lang], W = WORDS[lang];
   var top = D.querySelector("header.top"), hs = D.querySelector(".hs"), mb = D.querySelector(".mb"), nav = D.querySelector("nav.m");
+  // a scrollbar with a width of its own (Windows) is not part of the page: full-width bands are centred without it
+  function vw() { H.style.removeProperty("--vw"); if (innerWidth > H.clientWidth) H.style.setProperty("--vw", H.clientWidth + "px"); }
+  vw(); addEventListener("resize", vw);
   if (!top || !hs) return;
   function el(tag, cls, html) { var n = D.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }

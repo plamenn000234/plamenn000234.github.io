@@ -449,7 +449,7 @@ NEW_CSS = r"""
 @media (prefers-color-scheme:dark){.ico{background:#E8E9EA;border-radius:50%;padding:5px}}
 .cgrid .coll{padding:12px 14px}.cgrid .coll img{width:56px;height:56px}.cgrid.big .coll{padding:18px}.cgrid.big .coll img{width:84px;height:84px}.cgrid.big .coll b{font-size:17px}
 .cgh{margin-top:34px}.cgh small,.grp h2 small{font-weight:500;font-size:14px;color:var(--muted)}
-body:has(.cgrid,.list.grid,.tools) .w{max-width:1200px}
+body:has(.cgrid,.list.grid,.tools) .w{max-width:1224px}
 .feat{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.feat .fi{width:72px;height:72px;display:block;margin:-4px 0 6px -4px}
 @media(min-width:900px){.feat{grid-template-columns:repeat(3,1fr)}}
 .shw{position:relative}.shots{scroll-snap-type:x mandatory;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}.shots img{scroll-snap-align:start}
