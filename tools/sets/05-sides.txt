@@ -83,7 +83,7 @@
 100 | ½ | 3 | Cucumber | Pepino | cucumber
 42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 15 | 1 tbsp p | 6 | Red wine vinegar | Vinagre de vino tinto | vinegar, wine
-5 | 1 tsp p | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon
+5 | 1 tsp p | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 2 | ½ tsp p | 6 | Salt | Sal
 > 2+0 3,4,5,6 | Whisk the vinegar, mustard and salt in the salad bowl, then the oil. | Bate el vinagre, la mostaza y la sal en la ensaladera, y después el aceite.
 > 3+0 1,2 | Add the sliced cucumber and the leaves. Turn them in the dressing just before you eat. | Añade el pepino en rodajas y las hojas. Mézclalo con el aliño justo antes de comer.
@@ -115,7 +115,7 @@
 
 === cucumber | - | pickle | Quick cucumber salad | Ensalada rápida de pepino
 600 | 2 | 3 | Cucumbers | Pepinos | cucumber
-30 | 2 tbsp p | 6 | Rice or white wine vinegar | Vinagre de arroz o de vino blanco | rice vinegar
+30 | 2 tbsp p | 6 | Rice or white wine vinegar | Vinagre de arroz o de vino blanco | rice vinegar +12
 8 | 2 tsp p | 5 | Sugar | Azúcar
 4 | ¾ tsp p | 6 | Salt | Sal
 > 5+10 1,2,3,4 | Slice the cucumbers thinly. Mix them with the vinegar, sugar and salt and leave them for 10 minutes. Pour off the liquid before you serve them. | Corta los pepinos en rodajas finas. Mézclalos con el vinagre, el azúcar y la sal y déjalos 10 minutos. Escurre el líquido antes de servir.

@@ -35,7 +35,7 @@
 80 | | 3 | Frozen peas | Guisantes congelados | peas
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
 200 | 200 ml | 7 | Chicken stock | Caldo de pollo
-8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire
+8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
 0.5 | ½ tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
 6 | 2 tsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
 400 | | 3 | Cauliflower | Coliflor
@@ -52,7 +52,7 @@
 > 1+25 o190 | Bake at 190 °C for 25 minutes, until golden and 75 °C in the middle. | Hornea a 190 °C 25 minutos, hasta que esté dorado y a 75 °C en el centro.
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos.
 + Green beans | Judías verdes
-! Worcestershire sauce contains fish, some brands gluten too. Check the label. | La salsa Worcestershire lleva pescado y algunas marcas también gluten. Revisa la etiqueta.
+! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
 
 === leek | 0de43491 | soup | Leek and potato soup | Crema de puerro y patata
 240 | 2 | 3 | Leeks, cleaned | Puerros limpios | leek
@@ -138,10 +138,11 @@
 10 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
 160 | e | 5 | Couscous | Cuscús
 10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+2 | ¼ tsp p | 6 | Salt | Sal
 > 8+0 1,10 | Cut the chicken into 4 cm pieces. Brown it in the hot oil for 3 minutes, then take it out. | Corta el pollo en trozos de 4 cm. Dóralo en el aceite caliente 3 minutos y retíralo.
-> 8+0 3,4,5 | Slice the onion and garlic and cook them in the same pan until soft. Add the ras el hanout for 1 minute. | Corta la cebolla y el ajo en láminas y cocínalos en la misma sartén hasta que estén tiernos. Añade el ras el hanout 1 minuto.
+> 10+0 3,4,5 | Slice the onion and garlic and cook them in the same pan for 6 minutes, until soft. Add the ras el hanout for 1 minute. | Corta la cebolla y el ajo en láminas y cocínalos en la misma sartén 6 minutos, hasta que estén tiernos. Añade el ras el hanout 1 minuto.
 > 3+15 6,7,2 | Add the passata and stock, then the chicken and chickpeas. Cover and simmer for 15 minutes, until the chicken is 75 °C inside. | Añade el tomate y el caldo, después el pollo y los garbanzos. Tapa y cuece a fuego lento 15 minutos, hasta que el pollo esté a 75 °C por dentro.
-> 4+0 8,9 | Add the lemon peel in thin strips and the olives for 3 minutes. Taste before you salt: lemon, olives and stock are salty. | Añade la piel del limón en tiras finas y las aceitunas 3 minutos. Prueba antes de salar: el limón, las aceitunas y el caldo ya llevan sal.
+> 4+0 8,9,14 | Add the lemon peel in thin strips and the olives for 3 minutes. Taste before you add the salt: lemon, olives and stock are salty. | Añade la piel del limón en tiras finas y las aceitunas 3 minutos. Prueba antes de añadir la sal: el limón, las aceitunas y el caldo ya llevan sal.
 @ Reheat until steaming. Pour {200 ml} boiling water over the couscous, cover for 5 minutes and fluff it with the parsley. Coriander on top. | Recalienta hasta que humee. Vierte {200 ml} de agua hirviendo sobre el cuscús, tapa 5 minutos y suéltalo con el perejil. Cilantro por encima.
 ! Preserved lemon often contains sulphites. Check the label. | El limón en conserva suele llevar sulfitos. Revisa la etiqueta.
 
@@ -248,12 +249,12 @@
 4 | 2 sprig | 4 | Rosemary | Romero | rosemary, fresh
 3 | 4 sprig | 4 | Thyme | Tomillo | thyme, fresh
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
-12 | 2 tsp p | 6 | Salt | Sal
+8 | 1¼ tsp p | 6 | Salt | Sal
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
 > 12+0 1,9,10,11 | Season the chicken. Brown it in the oil, skin side first, until golden. Take it out. | Salpimenta el pollo. Dóralo en el aceite, primero por el lado de la piel. Retíralo.
 > 7+3 2,3,4 | Slice the onions and garlic and soften them in the same pan. Pour in the wine and boil for 3 minutes. | Corta las cebollas y el ajo en láminas y ablándalos en la misma cazuela. Vierte el vino y hierve 3 minutos.
 > 3+45 5,7,8 | Add the tomatoes and herbs and put the chicken back. Cover and simmer on low heat for 45 minutes, until 75 °C next to the bone. | Añade el tomate y las hierbas y vuelve a poner el pollo. Tapa y cuece a fuego lento 45 minutos, hasta 75 °C junto al hueso.
-> 3+5 6 | If the sauce is thin, take the chicken out and boil the sauce for 5 minutes. Add the olives and taste. | Si la salsa está líquida, saca el pollo y hiérvela 5 minutos. Añade las aceitunas y prueba.
+> 3+5 6 | If the sauce is thin, take the chicken out and boil the sauce for 5 minutes. Take out the herb sprigs, add the olives and taste. | Si la salsa está líquida, saca el pollo y hiérvela 5 minutos. Retira las ramas de hierbas, añade las aceitunas y prueba.
 @ Reheat covered until 75 °C next to the bone. | Recalienta tapado hasta 75 °C junto al hueso.
 + Bread or polenta | Pan o polenta
 

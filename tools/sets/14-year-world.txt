@@ -102,7 +102,7 @@
 + Rice | Arroz
 
 === kimchijjigae | 83bf11ac | soup | Kimchi and pork stew with tofu | Guiso de kimchi y cerdo con tofu
-300 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
+300 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 9 | 2 tsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
 400 | 1 | 5 | Kimchi, with its juice | Kimchi con su jugo | kimchi
 8 | 2 clove | 3 | Garlic | Ajo
@@ -158,7 +158,7 @@
 > 2+0 ~ 9,10,3 | Heat the oven to 180 °C. Whisk the egg with the milk and the rest of the oil. | Calienta el horno a 180 °C. Bate el huevo con la leche y el resto del aceite.
 > 10+0 11,1,9,10,12 | Lay half the filo in an oiled 20 × 30 cm dish and brush each sheet with the egg and milk. Spread the mince, cover with the rest of the sheets, brush each one, and scatter the sesame. Cut into {8} pieces before baking. | Pon la mitad de la masa filo en una fuente engrasada de 20 × 30 cm y pinta cada hoja con la mezcla de huevo y leche. Reparte la carne, cubre con el resto de las hojas, pinta cada una y esparce el sésamo. Corta en {8} trozos antes de hornear.
 > 1+35 o180 11 | Bake for 35 minutes, until deep golden, crisp and 75 °C in the middle. | Hornea 35 minutos, hasta que esté bien dorado, crujiente y a 75 °C en el centro.
-@ Reheat at 180 °C for 15 minutes, until crisp and hot in the middle. From the freezer give it 30 minutes under foil. | Recalienta a 180 °C 15 minutos, hasta que esté crujiente y caliente en el centro. Congelado necesita 30 minutos tapado con papel de aluminio.
+@ Reheat at 180 °C for 15 minutes, until crisp and 75 °C in the middle. | Recalienta a 180 °C 15 minutos, hasta que esté crujiente y a 75 °C en el centro.
 + Tomato and cucumber salad, yoghurt | Ensalada de tomate y pepino, yogur
 
 === imambayildi | 11b32bbc | aubergine | Aubergines stuffed with onion and tomato (imam bayildi) | Berenjenas rellenas de cebolla y tomate (imam bayildi)
@@ -200,7 +200,7 @@
 + Potatoes or rice | Patatas o arroz
 
 === transmontana | 616aba24 | potjie | Portuguese bean stew with pork, chorizo and cabbage | Feijoada portuguesa con cerdo, chorizo y repollo | fz60
-400 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
+400 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 120 | 1 | 3 | Onion | Cebolla
@@ -218,6 +218,7 @@
 > 5+20 11,12,9 | Add the rinsed beans and the cabbage in wide strips. Simmer for 20 minutes. Take out the bay leaves. | Añade las alubias enjuagadas y el repollo en tiras anchas. Cuece a fuego lento 20 minutos. Saca el laurel.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice | Arroz
+! Check the chorizo label, some brands contain milk or gluten. | Revisa la etiqueta del chorizo, algunas marcas llevan leche o gluten.
 
 === gomesdesa | a8f21dd9 | fish | Portuguese cod bake with potatoes, onions and eggs | Bacalao al horno con patatas, cebolla y huevo
 700 | 4 large | 3 | Waxy potatoes | Patatas de carne firme | potato
@@ -231,8 +232,8 @@
 10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 > 5+20 1,2 | Boil the potatoes in their skins for 20 minutes. Put the eggs in for the last 10 minutes. Cool both under the tap and peel them. | Cuece las patatas con piel 20 minutos. Añade los huevos los últimos 10 minutos. Enfría todo bajo el grifo y pélalo.
 > 6+18 ~ 3,4,5 | Slice the onions and garlic. Cook them slowly in the oil for 18 minutes, until soft and sweet, without browning. | Corta las cebollas y el ajo en láminas. Cocínalos despacio en el aceite 18 minutos, hasta que estén blandos y dulces, sin que se doren.
-> 6+0 1,7,3,6 | Heat the oven to 200 °C. Slice the potatoes 1 cm thick. Cut the fish into 4 cm pieces. Layer potatoes, fish and onions with their oil in an oven dish and salt each layer. | Calienta el horno a 200 °C. Corta las patatas en rodajas de 1 cm. Corta el pescado en trozos de 4 cm. Alterna patatas, pescado y cebolla con su aceite en una fuente de horno, con sal en cada capa.
-> 1+20 o200 7 | Bake for 20 minutes, until the fish flakes and is 63 °C inside. | Hornea 20 minutos, hasta que el pescado se separe en lascas y llegue a 63 °C por dentro.
+> 6+0 1,7,3,6 | Slice the potatoes 1 cm thick. Cut the fish into 4 cm pieces. Layer potatoes, fish and onions with their oil in a 20 × 30 cm oven dish and salt each layer. | Corta las patatas en rodajas de 1 cm. Corta el pescado en trozos de 4 cm. Alterna patatas, pescado y cebolla con su aceite en una fuente de horno de 20 × 30 cm, con sal en cada capa.
+> 1+20 o200 7 | Bake at 200 °C for 20 minutes, until the fish flakes and is 63 °C inside. | Hornea a 200 °C 20 minutos, hasta que el pescado se separe en lascas y llegue a 63 °C por dentro.
 > 3+0 2,8 | Top with the sliced eggs and the olives. | Cubre con los huevos en rodajas y las aceitunas.
 @ Cover and reheat at 170 °C for 20 minutes or in the microwave until steaming all through. Scatter with chopped parsley. | Tapa y recalienta a 170 °C 20 minutos o en el microondas hasta que humee por completo. Esparce perejil picado.
 + Green salad | Ensalada verde
@@ -259,12 +260,12 @@
 > 12+0 1,5,6 | Heat the oil with the brown sugar until dark brown and just smoking. Add the chicken in two batches and turn it for 3 minutes on each side. Take it out. | Calienta el aceite con el azúcar moreno hasta que esté marrón oscuro y empiece a humear. Añade el pollo en dos tandas y dale 3 minutos por cada lado. Sácalo.
 > 7+3 7,8,9,10,11 | Add the sliced onion, chopped garlic, grated ginger, carrots in slices and pepper in strips. Cook for 3 minutes. | Añade la cebolla en láminas, el ajo picado, el jengibre rallado, las zanahorias en rodajas y el pimiento en tiras. Cocina 3 minutos.
 > 4+30 1,12,13,14,15 | Put the chicken back with the tomatoes, ketchup, thyme, {250 ml} water and the whole chilli. Do not cut it, or the stew gets very hot. Cover and simmer for 30 minutes, until the chicken is 75 °C inside. | Devuelve el pollo con el tomate, el kétchup, el tomillo, {250 ml} de agua y el chile entero. No lo cortes o picará mucho. Tapa y cuece a fuego lento 30 minutos, hasta que el pollo esté a 75 °C por dentro.
-> 1+5 15 | Take the chilli out. Simmer for 5 minutes without the lid, until the gravy coats a spoon. | Saca el chile. Cuece a fuego lento 5 minutos sin tapa, hasta que la salsa cubra una cuchara.
+> 1+5 15 | Take the chilli and thyme out. Simmer for 5 minutes without the lid, until the gravy coats a spoon. | Saca el chile y el tomillo. Cuece a fuego lento 5 minutos sin tapa, hasta que la salsa cubra una cuchara.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice | Arroz
 
 === jamaicalamb | f9557b26 | potjie | Jamaican lamb curry with potatoes | Curri jamaicano de cordero con patatas | fz60
-700 | | 0 | Boneless lamb shoulder | Paletilla de cordero sin hueso | lamb shoulder
+700 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 18 | 3 tbsp p | 6 | Curry powder | Curri en polvo
 1.5 | ¾ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
 9 | 1½ tsp p | 6 | Salt | Sal
@@ -279,7 +280,7 @@
 > 10+15 1,2,3,4,5,6,7,8,9 | Cut the lamb into 4 cm pieces. Mix it with two thirds of the curry powder, the allspice, salt, diced onion, chopped garlic, grated ginger, sliced spring onions and thyme. Leave it for 15 minutes, or overnight in the fridge. | Corta el cordero en trozos de 4 cm. Mézclalo con dos tercios del curri, la pimienta de Jamaica, la sal, la cebolla en dados, el ajo picado, el jengibre rallado, las cebolletas en rodajas y el tomillo. Déjalo 15 minutos, o toda la noche en la nevera.
 > 10+0 1,2,11 | Fry the rest of the curry powder in the oil for 30 seconds. Add the lamb in two batches and brown it. | Fríe el resto del curri en el aceite 30 segundos. Añade el cordero en dos tandas y dóralo.
 > 2+90 10 | Add {600 ml} water and the whole chilli. Do not cut it, or the curry gets very hot. Cover and simmer for 1 hour 30 minutes. | Añade {600 ml} de agua y el chile entero. No lo cortes o picará mucho. Tapa y cuece a fuego lento 1 hora y 30 minutos.
-> 6+30 12,10,1 | Take the chilli out. Add the potatoes in 2 cm dice and cook for 30 minutes, until they break up and thicken the gravy and the lamb is tender. | Saca el chile. Añade las patatas en dados de 2 cm y cocina 30 minutos, hasta que se deshagan un poco y espesen la salsa y el cordero esté tierno.
+> 6+30 12,10,1 | Take the chilli and thyme out. Add the potatoes in 2 cm dice and cook for 30 minutes, until they break up and thicken the gravy and the lamb is tender. | Saca el chile y el tomillo. Añade las patatas en dados de 2 cm y cocina 30 minutos, hasta que se deshagan un poco y espesen la salsa y el cordero esté tierno.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice | Arroz
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
@@ -301,6 +302,6 @@
 > 2+10 1 | Simmer the coconut milk in a wide pot for 10 minutes, until the oil starts to come out. This is the run-down. | Cuece la leche de coco a fuego lento en una olla ancha 10 minutos, hasta que empiece a soltar el aceite. De ahí viene el nombre: run-down.
 > 5+0 2,3,4,5,6 | Add the diced onion, chopped garlic, thyme, allspice and the whole chilli. Do not cut it, or the pot gets very hot. | Añade la cebolla en dados, el ajo picado, el tomillo, la pimienta de Jamaica y el chile entero. No lo cortes o picará mucho.
 > 9+20 7,8,9,10 | Add the pumpkin, sweet potato and potatoes in 2.5 cm cubes, the salt and {200 ml} water. Cover and simmer for 20 minutes, until soft. | Añade la calabaza, el boniato y las patatas en dados de 2,5 cm, la sal y {200 ml} de agua. Tapa y cuece a fuego lento 20 minutos, hasta que estén blandos.
-> 3+5 11,12,6 | Add the rinsed beans and spinach and cook for 5 minutes. Take the chilli out. | Añade las alubias enjuagadas y las espinacas y cocina 5 minutos. Saca el chile.
+> 3+5 11,12,6 | Add the rinsed beans and spinach and cook for 5 minutes. Take the chilli and thyme out. | Añade las alubias enjuagadas y las espinacas y cocina 5 minutos. Saca el chile y el tomillo.
 @ Reheat until steaming all through. Add the lime juice at the end. | Recalienta hasta que humee por completo. Añade el zumo de lima al final.
 + Rice or bread | Arroz o pan
