@@ -14,7 +14,7 @@
   import { Persisted, KEYS } from "../core/store.svelte";
   import { eat, home, weekDishes, wk } from "../core/weekState.svelte";
   import { mealsOf } from "../core/week";
-  import { BASE, SET_DAYS, clock, fill, ingText, loc, session, type HomeDish } from "../core/home";
+  import { BASE, SET_DAYS, clock, fill, ingText, loc, session, sizeNote, type HomeDish } from "../core/home";
   import { fitSet, pickIds } from "../core/eat";
   import { router } from "../core/router.svelte";
   let { id = "" }: { id?: string } = $props();
@@ -27,6 +27,7 @@
     if (id) { const s = d.sets.find((x) => x.id === id); return s ? (pickIds(d, q) || fitSet(d, s, eat.v).r).map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
     return weekDishes().filter((x) => x.r.home).map(({ r, days }) => ({ id: r.id, h: r.home!, p: mealsOf(r, days).filter((m) => m.made === 0).length * wk.v.people })).filter((x) => x.p > 0);
   });
+  const size = $derived(sizeNote(Math.max(0, ...list.filter((x) => !x.h.c).map((x) => x.p)) / BASE || 1));
   const S = $derived(session(list.map((x) => x.h)));
   const key = $derived(list.map((x) => x.id).join("+"));
   const st = new Persisted<{ k: string; i: number; t: number }>(KEYS.cooking, { k: "", i: 0, t: 0 });
@@ -66,6 +67,7 @@
   <div class="duo">
   {#if i < 0}
     <section class="ticket hang stay st0"><ul>{#each list as x (x.id)}<li><img src="{ROOT}img/dish/{x.h.art}.webp" alt="" width="64" height="64" /><span><b>{loc(x.h.n, lang.v)}</b><small>{x.p} {tx(x.p === 1 ? "portion" : "portions")}</small></span></li>{/each}</ul>
+      {#if size}<p class="note">{tx(size)}</p>{/if}
       <Button kind="pri" icon="flame" onclick={() => set(0)}>{tx("Start cooking")}</Button></section>
   {:else if cur}{@const s = step(cur)}
     {#key i}<section class="ticket hang stay nowt">

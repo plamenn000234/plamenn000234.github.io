@@ -1,7 +1,7 @@
 // What a table does not eat, swaps inside a week, sides and breakfasts.
 import { afterEach, describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
-import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData } from "../../src/core/home";
+import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData, type HomeIng } from "../../src/core/home";
 import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, fitSets, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
 import { setRegion, withUS } from "../../src/core/region";
 const D = data as unknown as HomeData;
@@ -76,6 +76,7 @@ describe("in the US", () => {
     expect(ingText([300, 0, "", "", 1, "Salmon", "Salmón"], 1, "en")).toEqual(["10½ oz", "300 g"]);
     for (const s of D.sets) for (const e of shopping(s.r.map((id) => ({ dish: D.r[id], p: 4 }))).secs.flat()) expect(buyText(e, "en"), e.en).not.toMatch(/\d g\b|\d kg|\d ml|NaN|undefined/);
   });
+  it("weighs what would be many spoons", () => { const s: HomeIng = [100, 8, "tbsp", "", 5, "Sugar", "Azúcar"]; expect(ingText(s, 0.5, "en")).toEqual(["4 tbsp", "50 g"]); expect(ingText(s, 3, "en")).toEqual(["300 g", ""]); setRegion("us"); expect(ingText(s, 3, "en")).toEqual(["1½ cups", "10½ oz"]); });
   it("leaves the metric kitchen as it was", () => { expect(ingText([800, 0, "", "", 0, "Beef", "Ternera"], 1, "en")).toEqual(["800 g", ""]); expect(ingText([14, 1, "tbsp", "", 6, "Oil", "Aceite"], 1, "en")).toEqual(["1 tbsp", "14 g"]); });
 });
 

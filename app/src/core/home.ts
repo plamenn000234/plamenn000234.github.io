@@ -16,6 +16,8 @@ export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Re
 
 /** The recipes are written for this many portions. */
 export const BASE = 4;
+/** The steps are written for one pot of 4 portions. What changes when the pot is twice as full or half empty (a key for tx). */
+export const sizeNote = (f: number) => f >= 2 ? "This is a big batch. Take your biggest pot or two pots, brown in more rounds and use two trays in the oven. A full pot takes longer, so go by the look and the temperature." : f <= .5 ? "This is a small batch. Take a smaller pot and start checking 5 to 10 minutes early: a small amount cooks faster and dries out sooner." : "";
 /** Evenings of the three dishes of a set, counted from the cooking day: A Tue + Thu, B Wed + Fri, C Mon + Tue lunch. */
 export const SET_DAYS: [number[], number[], number[]] = [[2, 4], [3, 5], [1, 2]];
 /** Home dishes stay in the fridge for two days at most (UK advice: eat leftovers within 48 hours); later evenings come from the freezer. */
@@ -46,7 +48,8 @@ const five = (x: number) => (x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math
 export function amount(q: number, u: string, l: Lang): string {
   if (!q) return "";
   if (region() === "us" && ["ml", "l", "g", "cm"].includes(u)) return usAmount(q, u, l);
-  if (u === "ml" || u === "g") return five(q) + " " + u;
+  if (u === "l" && q < 1) { q *= 1000; u = "ml"; }
+  if (u === "ml" || u === "g") return q >= 1000 ? Math.round(q / 10) / 100 + (u === "g" ? " kg" : " l") : five(q) + " " + u;
   if (u === "l") return Math.round(q * 10) / 10 + " l";
   if (u === "tsp" && q >= 3) { q /= 3; u = "tbsp"; }
   const n = u === "tbsp" || u === "tsp" ? frac(q, q >= 2 ? 0.5 : 0.25) : q >= 3 ? String(Math.round(q)) : u === "can" || !u || u === "large" || u === "small" ? frac(q, 0.5) : String(Math.max(1, Math.round(q)));
@@ -71,6 +74,9 @@ function usAmount(q: number, u: string, l: Lang): string {
 /** One ingredient row as two texts: what to measure, and the weight beside it ("" when the first already says it). */
 export function ingText(x: HomeIng, f: number, l: Lang): [string, string] {
   const [a, g] = ingAmount(x, f, l), us = region() === "us", lb = usWeight(x[0] * f);
+  // nobody counts out 24 spoons of sugar: over 8 it is weighed, and in the US measured in cups
+  const sp = x[1] * f / (x[2] === "tsp" ? 3 : x[2] === "tbsp" ? 1 : Infinity);
+  if (sp > 8) return us ? [usAmount(sp * 15, "ml", l), lb || fmtG0(g)] : [fmtG0(g), ""];
   if (a && us && (x[2] === "g" || x[2] === "ml")) return [a, x[2] === "g" ? fmtG0(x[0] * f) : five(x[1] * f) + " ml"];
   if (a) return [a, g ? (us && lb ? lb : fmtG0(g)) : ""];
   return us && (lb || g >= 6) ? [lb || ounces(g), fmtG0(g)] : [fmtG0(g), ""];

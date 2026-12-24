@@ -2185,6 +2185,8 @@ export const ES: Record<string, string> = {
 "The set": "El menú",
 "Cooking plan": "Plan de cocina",
 "One cook, one oven, up to four pots.": "Una persona, un horno, hasta cuatro ollas.",
+"This is a big batch. Take your biggest pot or two pots, brown in more rounds and use two trays in the oven. A full pot takes longer, so go by the look and the temperature.": "Es una tanda grande. Usa la olla más grande o dos ollas, dora en más tandas y pon dos bandejas en el horno. Una olla llena tarda más: guíate por el aspecto y la temperatura.",
+"This is a small batch. Take a smaller pot and start checking 5 to 10 minutes early: a small amount cooks faster and dries out sooner.": "Es una tanda pequeña. Usa una olla más pequeña y empieza a mirar 5 o 10 minutos antes: una cantidad pequeña se hace antes y se seca más.",
 "Ready around": "Listo hacia las",
 "All cooked": "Todo cocinado",
 "Free for about": "Libre unos",

@@ -13,7 +13,7 @@
   import { haptic, toast } from "../core/ui.svelte";
   import { notIn } from "../core/weekText";
   import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
-  import { BASE, fill, homeTime, ingText, loc } from "../core/home";
+  import { BASE, fill, homeTime, ingText, loc, sizeNote } from "../core/home";
   import { router } from "../core/router.svelte";
   import { favs, toggleFav } from "../core/kitchen.svelte";
   let { id }: { id: string } = $props();
@@ -50,6 +50,7 @@
     </section>
     <section><h2>{tx("Method")}</h2>
       <ol>{#each h.s as s, i (i)}<li class:got={got.has("s" + i)}><button class="n" aria-label="{tx('Step')} {i + 1}" aria-pressed={got.has("s" + i)} onclick={() => tick("s" + i)}>{i + 1}</button><p><Timed text={withUS(fill(loc([s[5], s[6]], lang.v), f, lang.v))} ctx={loc(h.n, lang.v)} /></p></li>{/each}</ol>
+      {#if !side && !h.c && sizeNote(f)}<p class="note sz">{tx(sizeNote(f))}</p>{/if}
       {#if h.e}<div class="eve ticket"><h3>{tx(h.c ? "To serve" : "On the evening")}</h3><p><Timed text={withUS(fill(loc(h.e, lang.v), f, lang.v))} ctx={loc(h.n, lang.v)} /></p>{#if h.d}<p class="sv">{tx("Serve with")}: {loc(h.d, lang.v)}</p>{/if}
         {#if h.sd && home.d}<p class="sds">{#each h.sd as k (k)}{#if home.d.sd[k]}<a href="#h-{k}?p={p}">{loc(home.d.sd[k].n, lang.v)}</a>{/if}{/each}</p>{/if}</div>{/if}
     </section>
@@ -62,6 +63,7 @@
   {/if}
 </div>
 <style>
+  .sz { margin-top: 12px; }
   .hm { grid-template-columns: minmax(0, 1fr) auto; } .hm > * { grid-column: 1 / -1; } .hm h1 { grid-column: 1; max-width: 12ch; } .hm h1.long { font-size: clamp(32px, 6vw, 48px); max-width: 16ch; } .hm .note { grid-column: 1; }
   .pic { grid-row: 2 / span 2; grid-column: 2 !important; align-self: end; margin: 0 -10px -6px 0; } .pic img { display: block; width: 116px; height: 116px; object-fit: contain; filter: invert(.88) hue-rotate(180deg) saturate(.55); }
   @media (max-width: 360px) { .pic img { width: 92px; height: 92px; } }
