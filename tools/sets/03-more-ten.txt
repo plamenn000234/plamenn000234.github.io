@@ -127,7 +127,7 @@
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
 > 8+10 2,3,4,7 | Dice the onion, carrot and celery small. Cook them gently in half the oil for 10 minutes. | Pica fino la cebolla, la zanahoria y el apio. Cocínalos a fuego suave en la mitad del aceite 10 minutos.
 > 3+30 1,5,6,8,9 | Stir in the tomato paste for 1 minute. Add the rinsed beans, passata, bay leaf, chilli and {750 ml} water. Simmer for 30 minutes. | Incorpora el concentrado de tomate 1 minuto. Añade las alubias enjuagadas, el tomate, el laurel, el chile y {750 ml} de agua. Cuece a fuego lento 30 minutos.
-> 4+0 7,10,11 | Crush some of the beans against the side of the pot, they thicken the soup. Add the salt, pepper and the rest of the oil. | Aplasta parte de las alubias contra la pared de la olla, así espesan la sopa. Añade la sal, la pimienta y el resto del aceite.
+> 4+0 7,10,11 | Take out the bay leaf. Crush some of the beans against the side of the pot, they thicken the soup. Add the salt, pepper and the rest of the oil. | Retira el laurel. Aplasta parte de las alubias contra la pared de la olla, así espesan la sopa. Añade la sal, la pimienta y el resto del aceite.
 @ Reheat until steaming. | Recalienta hasta que humee.
 + Bread, olives and feta | Pan, aceitunas y queso feta
 ! Feta adds milk, bread adds gluten. | El queso feta añade leche y el pan, gluten.
@@ -140,7 +140,7 @@
 10 | 2 clove | 3 | Garlic | Ajo
 120 | 120 ml | 6 | White wine | Vino blanco
 160 | 160 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
-40 | 2½ tbsp | 5 | Dijon mustard | Mostaza de Dijon
+40 | 2½ tbsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 20 | | 2 | Butter | Mantequilla
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 1 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
@@ -236,7 +236,7 @@
 > 12+0 1,10,11 | Cut the lamb into 4 cm pieces and season it with the salt. Brown it in the hot oil in two batches, then take it out. | Corta el cordero en trozos de 4 cm y sazónalo con la sal. Dóralo en el aceite caliente en dos tandas y retíralo.
 > 8+15 2,3,4 | Slice the onion and peppers and cut the ham into small pieces. Cook them in the same pot for 15 minutes, until soft. | Corta la cebolla y los pimientos en tiras y el jamón en trozos pequeños. Cocínalos en la misma olla 15 minutos, hasta que estén tiernos.
 > 3+5 5,6,7 | Stir in the chopped garlic and, off the heat, the paprika. Add the tomatoes and cook for 5 minutes. | Incorpora el ajo picado y, fuera del fuego, el pimentón. Añade el tomate y cocina 5 minutos.
-> 3+90 8,9 | Return the lamb with the wine, bay leaf and {150 ml} water. Cover and simmer for 1½ hours, until a fork goes in easily. | Vuelve a poner el cordero con el vino, el laurel y {150 ml} de agua. Tapa y cuece a fuego lento 1½ horas, hasta que un tenedor entre sin esfuerzo.
+> 3+90 8,9 | Return the lamb with the wine, bay leaf and {150 ml} water. Cover and simmer for 1½ hours, until a fork goes in easily. Take out the bay leaf. | Vuelve a poner el cordero con el vino, el laurel y {150 ml} de agua. Tapa y cuece a fuego lento 1½ horas, hasta que un tenedor entre sin esfuerzo. Retira el laurel.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Bread or boiled potatoes | Pan o patatas cocidas
 
@@ -256,7 +256,7 @@
 > 5+35 1,2,5,9 | Rinse the lentils. Put them in a pot with the whole chorizo, the sliced carrot, the bay leaf and {1100 ml} cold water. Bring to the boil and simmer for 30 minutes. | Enjuaga las lentejas. Ponlas en una olla con el chorizo entero, la zanahoria en rodajas, el laurel y {1100 ml} de agua fría. Lleva a ebullición y cuece a fuego lento 30 minutos.
 > 8+12 ~ 3,4,7,11 | Meanwhile chop the onion, pepper and garlic and cook them in the oil for 12 minutes. | Mientras tanto, pica la cebolla, el pimiento y el ajo y cocínalos en el aceite 12 minutos.
 > 1+8 ~~ 8 | Add the tomatoes to the onion and pepper and cook for 8 minutes. | Añade el tomate a la cebolla y el pimiento y cocina 8 minutos.
-> 6+20 10,6,12 | Take the vegetables off the heat and stir in the paprika. Mix them into the lentils. Add the potatoes in small pieces and the salt and simmer for 20 minutes, until soft. Slice the chorizo and put it back. | Retira las verduras del fuego e incorpora el pimentón. Mézclalas con las lentejas. Añade las patatas en trozos pequeños y la sal y cuece a fuego lento 20 minutos, hasta que estén tiernas. Corta el chorizo en rodajas y vuelve a ponerlo.
+> 6+20 10,6,12 | Take the vegetables off the heat and stir in the paprika. Mix them into the lentils. Add the potatoes in small pieces and the salt and simmer for 20 minutes, until soft. Take out the bay leaf, slice the chorizo and put it back. | Retira las verduras del fuego e incorpora el pimentón. Mézclalas con las lentejas. Añade las patatas en trozos pequeños y la sal y cuece a fuego lento 20 minutos, hasta que estén tiernas. Retira el laurel, corta el chorizo en rodajas y vuelve a ponerlo.
 @ Reheat until steaming. It thickens in the fridge, so add a little water. | Recalienta hasta que humee. Espesa en la nevera, así que añade un poco de agua.
 + Bread | Pan
 ! Check the chorizo label, some brands contain milk or gluten. | Revisa la etiqueta del chorizo, algunas marcas llevan leche o gluten.
@@ -267,17 +267,17 @@
 900 | | 0 | Beef brisket | Pecho de ternera
 350 | 3 | 3 | Onions, medium | Cebollas medianas | onion
 8 | 2 clove | 3 | Garlic | Ajo
-330 | 1 bottle | 6 | Dark beer | Cerveza negra | dark beer
+330 | 1 bottle | 6 | Dark beer | Cerveza negra | dark beer +12
 100 | 100 ml | 7 | Beef stock | Caldo de carne
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
 8 | 2 tsp p | 5 | Brown sugar | Azúcar moreno
-16 | 1 tbsp | 6 | Wholegrain mustard | Mostaza en grano
+16 | 1 tbsp | 6 | Wholegrain mustard | Mostaza en grano | wholegrain mustard +12
 0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
 1 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 10 | 1¾ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
-> 12+0 1,11,12,13 | Cut the brisket into 3 thick pieces and season them with the salt and pepper. Brown them on all sides in the hot oil in an ovenproof pot, then take them out. | Corta el pecho en 3 trozos gruesos y sazónalos con la sal y la pimienta. Dóralos por todos los lados en el aceite caliente en una olla apta para horno y retíralos.
+> 12+0 1,11,12,13 | Cut the brisket into {3} thick pieces and season them with the salt and pepper. Brown them on all sides in the hot oil in an ovenproof pot, then take them out. | Corta el pecho en {3} trozos gruesos y sazónalos con la sal y la pimienta. Dóralos por todos los lados en el aceite caliente en una olla apta para horno y retíralos.
 > 6+18 2 | Slice the onions and cook them in the same pot for 18 minutes, until golden. | Corta las cebollas en láminas y cocínalas en la misma olla 18 minutos, hasta que estén doradas.
 > 2+0 3,6 | Add the chopped garlic and tomato paste for 1 minute. | Añade el ajo picado y el concentrado de tomate 1 minuto.
 > 5+180 o160 4,5,7,9,10 | Pour in the beer and stock, add the sugar, bay leaves and thyme and bring to the boil. Return the beef, cover tightly and cook in the oven at 160 °C for 3 hours, until a fork goes in easily. | Vierte la cerveza y el caldo, añade el azúcar, el laurel y el tomillo y lleva a ebullición. Vuelve a poner la carne, tapa bien y cocina en el horno a 160 °C 3 horas, hasta que un tenedor entre sin esfuerzo.
@@ -297,7 +297,7 @@
 240 | 1 can d | 5 | Butter beans (lima beans) | Judiones | butter beans, cooked
 150 | | 3 | Frozen sweetcorn | Maíz dulce congelado | sweetcorn
 70 | 4 tbsp | 5 | BBQ sauce | Salsa barbacoa
-8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire
+8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
 8 | 1½ tsp p | 6 | Cider vinegar | Vinagre de sidra
 2 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
 3 | ½ tsp p | 6 | Salt | Sal
@@ -308,7 +308,7 @@
 > 3+15 8,9,10,11,12,14,15 | Add the rinsed beans, corn, BBQ sauce, Worcestershire sauce, vinegar, salt and pepper. Simmer for 15 minutes, until thick. The chicken must be 75 °C inside. | Añade los judiones enjuagados, el maíz, la salsa barbacoa, la salsa Worcestershire, el vinagre, la sal y la pimienta. Cuece a fuego lento 15 minutos, hasta que espese. El pollo tiene que estar a 75 °C por dentro.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Cornbread or crackers | Pan de maíz o galletas saladas
-! Worcestershire sauce contains fish. Check the labels of the BBQ sauce and stock. | La salsa Worcestershire lleva pescado. Revisa las etiquetas de la salsa barbacoa y del caldo.
+! Worcestershire sauce contains fish and often barley (gluten). Check the labels of the BBQ sauce and stock. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa las etiquetas de la salsa barbacoa y del caldo.
 
 === chowder | f09a52e4 | soup | Sweetcorn chowder with bacon | Crema de maíz y patata con beicon
 400 | | 3 | Frozen sweetcorn | Maíz dulce congelado | sweetcorn
@@ -476,7 +476,7 @@
 160 | 2 | 3 | Carrots | Zanahorias | carrot
 300 | 300 ml | 7 | Beef stock | Caldo de carne
 15 | 2 tbsp p | 5 | Rolled oats | Copos de avena | oats
-8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire
+8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
 9 | 2 tsp p | 6 | Sunflower oil | Aceite de girasol
 5 | ¾ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
@@ -486,7 +486,7 @@
 > 3+40 4,5,6,8,9 | Add the stock, oats, Worcestershire sauce, salt and pepper. Simmer for 40 minutes, until thick. Stir now and then. | Añade el caldo, la avena, la salsa Worcestershire, la sal y la pimienta. Cuece a fuego lento 40 minutos, hasta que espese. Remueve de vez en cuando.
 @ Reheat until steaming all through. Boil the peas for 3 minutes. | Recalienta hasta que humee por completo. Hierve los guisantes 3 minutos.
 + Mashed potatoes | Puré de patatas
-! Worcestershire sauce contains fish, some brands gluten too. Check the label. | La salsa Worcestershire lleva pescado y algunas marcas también gluten. Revisa la etiqueta.
+! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
 
 === irishstew | 4f5f1b98 | potjie | Irish stew | Guiso irlandés de cordero
 650 | | 0 | Lamb neck or shoulder, boneless | Cuello o paletilla de cordero sin hueso | lamb neck
