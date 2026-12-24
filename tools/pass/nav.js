@@ -16,10 +16,10 @@
   // 1. panels: open on hover with a mouse, on the small arrow with the keyboard or a finger
   var open = null, timer = 0;
   function shut(back) { if (!open) return; open.b.setAttribute("aria-expanded", "false"); open.p.hidden = true; if (back) open.b.focus(); open = null; top.classList.remove("po"); }
-  [].forEach.call(nav.querySelectorAll("a[data-g]"), function (a) {
-    var g = M[a.dataset.g]; if (!g) return;
+  [].forEach.call(nav.querySelectorAll("a[data-m]"), function (a) {
+    var g = M[a.dataset.m]; if (!g) return;
     var box = el("span", "mg"), b = el("button", "ma", '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-    var p = el("div", "mp"), id = "mp-" + a.dataset.g;
+    var p = el("div", "mp"), id = "mp-" + a.dataset.m;
     b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id); b.setAttribute("aria-label", W.more.replace("{x}", a.textContent));
     p.id = id; p.hidden = true; p.innerHTML = '<div class="w">' + cols(g) + (g.f ? '<a class="mf" href="' + g.f[2] + '"><img src="' + g.f[3] + '" alt="" width="150" height="150" loading="lazy"><b>' + esc(g.f[0]) + "</b><span>" + esc(g.f[1]) + "</span></a>" : "") + "</div>";
     a.replaceWith(box); box.append(a, b); top.appendChild(p);

@@ -88,7 +88,7 @@ def nav_js(coll):
 def header(path, lang, px, switch, skip, nav_l, hs):
     """hs: words of the search button (HS in build_site.py)."""
     here = lambda u: ' aria-current="page"' if path.startswith(u.split("#")[0]) else ""
-    links = "".join(f'<a href="{u}" data-g="{k}"{here(u)}>{n}</a>' for k, (u, n, _) in TOP[lang].items())
+    links = "".join(f'<a href="{u}" data-m="{k}"{here(u)}>{n}</a>' for k, (u, n, _) in TOP[lang].items())
     return (f'<a class="skip" href="#main">{skip}</a><header class="top"><div class="w"><a class="logo" href="{px}/"><i></i>Toquebook</a>'
             f'<nav class="m" aria-label="{nav_l}">{links}</nav>'
             f'<button class="hs" type="button" aria-label="{hs[0]}" data-src="{"/q-es.json" if lang == "es" else "/q.json"}" data-ph="{WORDS[lang]["ph"]}" data-none="{hs[2]}" data-cancel="{hs[3]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>{SEARCH_W[lang]}</span><kbd aria-hidden="true">/</kbd></button>'
