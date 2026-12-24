@@ -37,19 +37,11 @@ errs = []
 
 
 def year(ids):
-    """Which set belongs to which ISO week (tools/sets/year.json: north, south = 52 ids, why = {week: [EN, ES]}). Until the file is there, the sets go round."""
-    p = os.path.join(ROOT, "tools/sets/year.json")
-    if not os.path.exists(p):
-        row = [ids[i * 7 % len(ids)] for i in range(52)] if len(ids) % 7 else [ids[i % len(ids)] for i in range(52)]
-        return {"yr": 2027, "n": row, "s": row[26:] + row[:26], "w": {}}
-    y = json.load(open(p, encoding="utf-8"))
+    """Which set belongs to which ISO week (tools/sets/year.json: north, south = 52 ids, why = {week: [EN, ES]}, whyNorth and whySouth for one half of the world)."""
+    y = json.load(open(os.path.join(ROOT, "tools/sets/year.json"), encoding="utf-8"))
     for k in ("north", "south"):
-        if len(y[k]) != 52: errs.append(f"year.json {k}: {len(y[k])} weeks instead of 52")
-        errs.extend(f"year.json {k}, week {i + 1}: no set {x}" for i, x in enumerate(y[k]) if x not in ids)
-        if len(ids) >= 52: errs.extend(f"year.json {k}: {x} stands there twice" for x in sorted({x for x in y[k] if y[k].count(x) > 1}))
-        errs.extend(f"year.json {k}: {x} two weeks in a row" for x, z in zip(y[k], y[k][1:]) if x == z)
-    errs.extend(f"year.json why: {w}" for w, t in y.get("why", {}).items() if not (w.isdigit() and 1 <= int(w) <= 52 and len(t) == 2 and all(t)))
-    return {"yr": y.get("year", 2027), "n": y["north"], "s": y["south"], "w": y.get("why", {})}
+        if sorted(y[k]) != sorted(ids): errs.append(f"year.json {k}: every set has to stand there once (tools/year_check.py says which does not)")
+    return {"yr": y["year"], "n": y["north"], "s": y["south"], "w": y["why"], "wn": y.get("whyNorth", {}), "ws": y.get("whySouth", {})}
 
 
 def num(s):

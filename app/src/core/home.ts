@@ -13,7 +13,7 @@ export interface HomeDish { k: string; art: string; n: [string, string]; i: Home
 export interface HomeSet { id: string; n: [string, string]; x: [string, string]; r: [string, string, string] }
 /** `r` by library card id, `sd` = quick sides cooked that evening, by slug. */
 /** 52 weeks: which set belongs to which ISO week, north and south of the equator; `w` = the occasion of a week in the year `yr`. */
-export interface YearPlan { yr: number; n: string[]; s: string[]; w: Record<string, [string, string]> }
+export interface YearPlan { yr: number; n: string[]; s: string[]; w: Record<string, [string, string]>; wn?: Record<string, [string, string]>; ws?: Record<string, [string, string]> }
 export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish>; y?: YearPlan }
 
 /** The recipes are written for this many portions. */

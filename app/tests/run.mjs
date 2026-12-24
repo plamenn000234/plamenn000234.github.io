@@ -641,7 +641,7 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
 });
 
 await test("ready sets: pick one for 3 people, plan, shopping, cook by the minute", async () => {
-  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 34, "not 34 sets"); await noHScroll(p);
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 52, "not 52 sets"); await noHScroll(p);
   await p.click(".chips button:has-text('Meat-free')"); assert(await p.locator("a[href='#set-plant']").count() === 1 && await p.locator("a[href='#set-comfort']").count() === 0, "the meat-free sets"); await p.click(".chips button:has-text('All')");
   await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Use this week"); await noHScroll(p);
   await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Use this week"); await p.waitForSelector("h1:has-text('My week')");
@@ -762,7 +762,7 @@ await test("at home: 52 weeks of dinners, the coming week on top, one tap puts a
   // a week with dishes is replaced on the second tap only
   const b = p.locator(".mt li button").nth(5); await b.click(); assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set)) === w.set, "replaced on one tap"); await p.waitForSelector(".arm button:has-text('Replace')"); await noHScroll(p); await b.click(); await p.waitForFunction((s) => JSON.parse(localStorage.getItem("bb-week")).set !== s, w.set);
   // the other half of the world: the year starts half a year later
-  await p.goto(BASE + "#year"); await p.waitForSelector(".hs"); const a = await p.locator(".mt li b").first().innerText(); await p.click(".hs button:has-text('July')"); await p.waitForFunction((x) => document.querySelector(".mt li b").textContent !== x, a); assert(await p.evaluate(() => localStorage.getItem("bb-south")) === "true", "not kept");
+  await p.goto(BASE + "#year"); await p.waitForSelector(".hs"); const a = await p.locator(".mt").nth(2).innerText(); await p.click(".hs button:has-text('July')"); await p.waitForFunction((x) => document.querySelectorAll(".mt")[2].innerText !== x, a); assert(await p.evaluate(() => localStorage.getItem("bb-south")) === "true", "not kept");
 });
 
 await test("at home: the tour asks where you cook, the menu changes, every recipe stays", async () => {

@@ -18,7 +18,7 @@ export interface YearWeek { mon: string; w: number; s: HomeSet; f: Fitted; why?:
 export function yearWeeks(d: HomeData, from: string, southern: boolean, eat: Eat): YearWeek[] {
   const y = d.y; if (!y) return [];
   const order = southern ? y.s : y.n, by = new Map(d.sets.map((s) => [s.id, s])), first = mondayOf(from);
-  const rows = Array.from({ length: 52 }, (_, i) => { const mon = plusDays(first, i * 7), [yr, w] = isoWeek(mon); return { mon, w, id: order[Math.min(w, 52) - 1], why: yr === y.yr ? y.w[w] : undefined }; });
+  const rows = Array.from({ length: 52 }, (_, i) => { const mon = plusDays(first, i * 7), [yr, w] = isoWeek(mon); return { mon, w, id: order[Math.min(w, 52) - 1], why: yr === y.yr ? (southern ? y.ws : y.wn)?.[w] || y.w[w] : undefined }; });
   const ok = (id: string) => { const s = by.get(id); if (!s) return false; const f = fitSet(d, s, eat); return f.ok && f.out.length < 2; };
   let ids = rows.map((r) => r.id);
   if (!eatsAll(eat) || ids.some((x) => !by.has(x))) {

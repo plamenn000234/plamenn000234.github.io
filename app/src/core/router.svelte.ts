@@ -109,7 +109,7 @@ class Router {
       if (REDIRECT[base]) history.replaceState(null, "", REDIRECT[base] + (qi >= 0 ? h.slice(qi) : ""));
       const next = location.hash, same = next === this.#want; if (anim && same) return; this.#want = next;
       const y = this.#arrive(next); if (same) return;
-      const d: any = document, show = () => { flushSync(() => (this.hash = this.#want)); this.#scroll(y); };
+      const d: any = document, show = () => { flushSync(() => (this.hash = next)); this.#scroll(y); };
       if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const old = band(); const t = d.startViewTransition(() => { show(); const now = band(); d.documentElement.style.setProperty("--vt-h", (old && now ? Math.min(old, now) : old || now) + "px"); }); t.ready?.catch(() => {}); t.finished?.catch(() => {}); t.updateCallbackDone?.catch(() => {}); }
       else if (anim) show(); else this.hash = next;
     };

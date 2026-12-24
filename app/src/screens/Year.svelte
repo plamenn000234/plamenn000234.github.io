@@ -40,9 +40,9 @@
     <div class="yr"><div class="tk52" aria-hidden="true">{#each { length: 52 } as _, i (i)}<i class:on={i < cooked().n}></i>{/each}</div><p><b class="num">{cooked().n}</b> {tx("of 52 weeks cooked")}</p></div></div>
   {#if home.d && top}{@const d = home.d}{@const S = session(top.f.r.map((id) => d.r[id]))}
     <section class="ticket hang tk" aria-label={span(top.mon)}>
-      <p class="when"><b>{span(top.mon, "long")}</b><small>{tx("You cook on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</small></p>
+      <p class="when"><b>{span(top.mon, "long")}</b><small>{tx("You cook on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</small>{#if top.why}<small class="why">{loc(top.why, lang.v)}</small>{/if}</p>
       <a class="set" href="#set-{top.s.id}"><span class="im" aria-hidden="true">{#each top.f.r as id (id)}<img src="{ROOT}img/dish/{d.r[id].art}.webp" alt="" width="112" height="112" />{/each}</span>
-        <b>{loc(top.s.n, lang.v)}</b><span>{names(top)}</span><small>{#if top.why}{loc(top.why, lang.v)}. {/if}{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}</small></a>
+        <b>{loc(top.s.n, lang.v)}</b><span>{names(top)}</span><small>{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}</small></a>
       <Button kind="pri" onclick={() => put(top)}>{tx(mine(top) ? "Open my week" : arm === top.mon ? "Replace the week you have" : "Put into my week")}</Button>
       {#if live && !mine(top)}<p class="has">{tx("Your week has other dishes now.")} <a href="#week">{tx("Open my week")}</a></p>{/if}
     </section>
@@ -58,7 +58,7 @@
 <style>
   .yr { display: grid; gap: 8px; margin-top: 8px; max-width: 520px; } .yr p { font-size: 15px; } .yr b { font-size: 17px; }
   .tk52 { display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); gap: 2px; } .tk52 i { height: 14px; border-radius: 1px; background: var(--fr-ink); opacity: .22; } .tk52 i:nth-child(13n + 1) { height: 18px; margin-top: -4px; } .tk52 .on { opacity: 1; }
-  .tk { padding: 38px 20px 22px; display: grid; gap: 14px; max-width: 720px; } .when { display: grid; gap: 2px; } .when b { font: 600 18px/1.25 var(--f-display); } .when small { font-size: 14.5px; }
+  .tk { padding: 38px 20px 22px; display: grid; gap: 14px; max-width: 720px; } .when { display: grid; gap: 2px; } .when b { font: 600 18px/1.25 var(--f-display); } .when small { font-size: 14.5px; } .when .why { color: inherit; }
   .set { display: grid; gap: 5px; color: inherit; } .im { display: flex; gap: 8px; margin-bottom: 4px; } .im img { width: 30%; max-width: 112px; height: auto; aspect-ratio: 1; object-fit: contain; } .set > b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .set > span { font-size: 16px; line-height: 1.4; } .set small { font-size: 14.5px; }
   .tk :global(.btn) { justify-self: start; min-height: 50px; font-size: 16px; } .has { font-size: 14.5px; } .has a { display: inline-block; padding: 10px 0; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .eb { margin-top: 22px; } .mo { display: flex; gap: 6px; margin: 20px -16px 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; } .mo button { flex: none; min-width: 48px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-c); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14.5px; font-weight: 500; }
