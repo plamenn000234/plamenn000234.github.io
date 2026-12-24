@@ -151,7 +151,7 @@
 </main>
 {#if cloud.fresh}<div class="fresh" role="status"><span>{tx("Changes from your other device are in.")}</span><button onclick={() => location.reload()}>{tx("Show them")}</button></div>{/if}
 {#if rt.view !== "guest" && rt.view !== "station"}<TabBar place="bottom" />{/if}
-{#if rt.view !== "station"}<TimerBar />{/if}
+{#if rt.view !== "station" && rt.view !== "session"}<TimerBar />{/if}
 <PickBar />
 <Toast />
 {#if ready}<RankUp />{/if}

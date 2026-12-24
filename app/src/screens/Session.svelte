@@ -5,6 +5,7 @@
   import Button from "../ui/Button.svelte";
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
+  import TimerRow from "../ui/TimerRow.svelte";
   import { ROOT } from "../core/catalog";
   import { exactMin, minText } from "../core/cardinfo";
   import { withUS } from "../core/region";
@@ -36,6 +37,8 @@
   const step = (j: { dish: number; step: number }) => list[j.dish].h.s[j.step];
   const txt = (j: { dish: number; step: number }) => { const s = step(j); return fill(loc([s[5], s[6]], lang.v), list[j.dish].p / BASE, lang.v); };
   const name = (j: { dish: number }) => loc(list[j.dish].h.n, lang.v);
+  /** What is on the stove, for the timer: two pots of one dish are told apart by the product there is most of. */
+  const inPot = (j: { dish: number; step: number }) => { const h = list[j.dish].h, [x] = step(j)[4].map((k) => h.i[k]).sort((a, b) => b[0] - a[0]); return x ? loc([x[5], x[6]], lang.v).split(/, | \(/)[0] : ""; };
   const heat = (n: number) => S.ovens.find((o) => S.jobs[n].at <= o.at && (n + 1 >= S.jobs.length || S.jobs[n + 1].at > o.at))?.t;
   const free = $derived(cur && i > 0 ? cur.at - (S.jobs[i - 1].at + S.jobs[i - 1].act) : 0);
   let now = $state(Date.now());
@@ -44,7 +47,9 @@
   $effect(() => { if (i >= 0 && i < S.jobs.length) return keepAwake(); });
   function done(timer: boolean) {
     if (!cur) return; haptic(12);
-    if (timer) timers.add(cur.wait * 60, name(cur), exactMin(cur.wait), true);
+    // this dish goes on: its timer that has rung is dealt with
+    for (const t of timers.list.filter((x) => x.fired && x.label === name(cur))) timers.remove(t.id);
+    if (timer) timers.add(cur.wait * 60, name(cur), inPot(cur), true);
     // the last step ticks the cooking off in my week
     if (i + 1 >= S.jobs.length && !id) { wk.v.done = [...new Set([...wk.v.done, ...list.map((x) => x.id + ".0.c")])]; wk.save(); }
     set(i + 1);
@@ -56,7 +61,7 @@
   <div class="mast"><a class="bk" href={id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(id ? "The set" : "My week")}</a>
     {#if i < 0}<h1>{tx("Cooking plan")}</h1><p class="note">{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}. {tx("One cook, one oven, up to four pots.")}</p>
     {:else if cur}<h1>{tx("Step")} {i + 1} <i>/ {S.jobs.length}</i></h1><p class="note">{tx("Ready around")} {ready}</p>
-    {:else}<h1>{tx("All cooked")}</h1>{/if}</div>
+    {:else}<h1>{tx("All cooked")}</h1>{/if}<TimerRow /></div>
 
   {#if i < 0}
     <section class="ticket hang st0"><ul>{#each list as x (x.id)}<li><img src="{ROOT}img/dish/{x.h.art}.webp" alt="" width="64" height="64" /><span><b>{loc(x.h.n, lang.v)}</b><small>{x.p} {tx(x.p === 1 ? "portion" : "portions")}</small></span></li>{/each}</ul>

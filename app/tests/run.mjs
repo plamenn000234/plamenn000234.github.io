@@ -649,6 +649,8 @@ await test("ready sets: pick one for 3 people, plan, shopping, cook by the minut
   await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); assert(await p.locator("text=Check at home").count() === 1, "no list of what is at home"); await noHScroll(p);
   await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await noHScroll(p);
   let n = 0; while (!(await p.locator("h1:has-text('All cooked')").count()) && n++ < 40) { await p.locator(".hang .btn.pri").click(); await p.waitForTimeout(60); }
+  // the timers stand on the wall above the step; nothing floats over the next button
+  assert(await p.locator(".trow li").count() > 2 && await p.locator(".tbar").count() === 0, "the timers of the session"); await noHScroll(p);
   assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
