@@ -21,7 +21,7 @@ T = {
                st="{s}: meal prep plan and shopping list", sd="{d}. Cook once in {m}, eat for five evenings. Printable shopping list and cooking plan.",
                sl="{d}. {m} in the kitchen on Sunday, {a} of it hands-on, and dinner is ready from Monday to Friday.", all="All meal prep sets", week="The week", lunch="lunch", even="dinner", fz="from the freezer", fr="from the fridge",
                buy="Shopping list", buyn="For 4 portions of each dish. That is five dinners and a lunch for two people; the app counts it for any number.", home="Check at home", plan="Cooking plan", plann="One cook, one oven, up to four pots. The dish that needs longest starts first and the others fill its waiting time.",
-               ing="Ingredients for 4", how="Method", eve="On the evening", serve="Serve with", per="per portion", prot="protein", al="Allergens", none="none of the 14", card="The professional card with every gram", oven="oven {t} °C", wait="then {m} min on its own",
+               ing="Ingredients for 4", how="Method", eve="On the evening", serve="Serve with", per="per portion", prot="protein", al="Allergens", none="none of the 14", card="The professional card with every gram", oven="oven {t} °C", wait="then {m} on its own",
                keep_h="How it keeps", keep="Cool the food within 2 hours, in shallow boxes. Two days go into the fridge at 5 °C or colder. The portions for Wednesday to Friday go into the freezer on the cooking day and thaw in the fridge the night before. Reheat once, to 75 °C all through.",
                src="Written from Toquebook tech cards. Calories and protein are an estimate from the ingredients. Check the labels of what you buy for allergens.", open="Open this set in the free app", cta="Let the app run the cooking day", ctap="It scales the set for your household, lets two people tick the shopping list from their own phones and calls out each step with timers. Free, no account, works offline.",
                hw="How a set works", hws=["Pick a set and the number of people.", "Buy from one list, sorted by shop section.", "Cook everything in one go, step by step.", "Put the day on every box. Reheat in the evening."], act="hands-on", lib="Every other dish is in the <a href=\"/recipes/\">recipe library</a>.", other="More sets"),
@@ -31,7 +31,7 @@ T = {
                st="{s}: menú semanal y lista de la compra", sd="{d}. Cocina una vez en {m} y come cinco noches. Lista de la compra para imprimir.",
                sl="{d}. {m} en la cocina el domingo, {a} de trabajo activo, y la cena está lista de lunes a viernes.", all="Todos los menús", week="La semana", lunch="almuerzo", even="cena", fz="del congelador", fr="de la nevera",
                buy="Lista de la compra", buyn="Para 4 raciones de cada plato. Son cinco cenas y un almuerzo para dos personas; la app lo calcula para cualquier número.", home="Mira si tienes en casa", plan="Plan de cocina", plann="Una persona, un horno, hasta cuatro ollas. Empieza el plato que más tarda y los otros llenan su espera.",
-               ing="Ingredientes para 4", how="Preparación", eve="Por la noche", serve="Servir con", per="por ración", prot="proteína", al="Alérgenos", none="ninguno de los 14", card="La ficha profesional con cada gramo", oven="horno {t} °C", wait="después {m} min solo",
+               ing="Ingredientes para 4", how="Preparación", eve="Por la noche", serve="Servir con", per="por ración", prot="proteína", al="Alérgenos", none="ninguno de los 14", card="La ficha profesional con cada gramo", oven="horno {t} °C", wait="después {m} solo",
                keep_h="Cómo se conserva", keep="Enfría la comida en menos de 2 horas, en recipientes bajos. Dos días van a la nevera a 5 °C o menos. Las raciones de miércoles a viernes van al congelador el mismo día y se descongelan en la nevera la noche anterior. Recalienta una sola vez, a 75 °C en el centro.",
                src="Escrito a partir de las fichas técnicas de Toquebook. Las calorías y la proteína son una estimación según los ingredientes. Revisa los alérgenos en las etiquetas de lo que compras.", open="Abrir este menú en la app gratis", cta="Deja que la app lleve la sesión", ctap="Ajusta el menú a tu casa, deja que dos personas marquen la lista de la compra desde su móvil y canta cada paso con temporizadores. Gratis, sin cuenta, funciona sin conexión.",
                hw="Cómo funciona un menú", hws=["Elige un menú y el número de personas.", "Compra con una lista ordenada por secciones.", "Cocina todo de una vez, paso a paso.", "Pon el día en cada recipiente. Recalienta por la noche."], act="de trabajo activo", lib="Los demás platos están en la <a href=\"/es/recetas/\">biblioteca de fichas</a>.", other="Más menús"),
@@ -132,6 +132,12 @@ def hub(ctx, h, lang, sets, card):
     return u
 
 
+def exact(m):
+    """A wait as it is: nobody should set 15 minutes where the step says 13."""
+    h, r = divmod(m, 60)
+    return " ".join(x for x in (f"{h} h" if h else "", f"{r} min" if r else "") if x)
+
+
 def mins(m):
     """Rounded to 5 minutes, as in the app."""
     h, r = divmod(5 * round(m / 5), 60)
@@ -189,7 +195,7 @@ def build(ctx):
             wk = "".join(f'<li><b>{DAY[lang][d]}</b><div>{e(ds[k]["n"][li])}<small>{t["even"] if ev else t["lunch"]}, {t["fr"] if d <= 2 else t["fz"]}</small></div></li>' for d, ev, k in week)
             buy = "".join(f'<div><h3>{SEC[lang][i]}</h3><ul>' + "".join(f'<li><span>{e(x["n"][li])}</span><b>{e(x["b"][li])}</b></li>' for x in xs) + "</ul></div>" for i, xs in enumerate(s["shop"]) if xs)
             if s["home"]: buy += f'<div><h3>{t["home"]}</h3><p>{e(", ".join(x[li] for x in s["home"]))}</p></div>'
-            plan = "".join(f'<li><time>{j["at"]}</time><div><b>{e(ds[j["d"]]["n"][li])}</b><br>{e(j["t"][li])}' + (f'<small>{", ".join(x for x in (t["oven"].format(t=j["oven"]) if j["oven"] else "", t["wait"].format(m=j["wait"]) if j["wait"] else "") if x)}</small>' if j["wait"] or j["oven"] else "") + "</div></li>" for j in s["plan"])
+            plan = "".join(f'<li><time>{j["at"]}</time><div><b>{e(ds[j["d"]]["n"][li])}</b><br>{e(j["t"][li])}' + (f'<small>{", ".join(x for x in (t["oven"].format(t=j["oven"]) if j["oven"] else "", t["wait"].format(m=exact(j["wait"])) if j["wait"] else "") if x)}</small>' if j["wait"] or j["oven"] else "") + "</div></li>" for j in s["plan"])
             rec, ld = "", []
             for d in ds:
                 amt = lambda x: e(x["a"][li] or f'{x["g"]} g') + (f'<small>{round(x["g2"])} g</small>' if x["a"][li] and x["g2"] >= 1 else "")

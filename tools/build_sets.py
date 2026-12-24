@@ -11,7 +11,8 @@ Source format, " | " between English and Spanish:
   grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one; "+12" after it adds an allergen)
         amount: "2", "1 large", "2 tbsp", "1 can", "350 ml" or empty (grams only)
         flags: p = most homes have it, e = goes in on the evening, d = drained weight
-  > hands-on+waiting [~] [o180] 1,2,13 | step EN | ES     minutes; ~ = can start while the step before it waits; o = oven °C;
+  > hands-on+waiting [~] [o180] 1,2,13 | step EN | ES     minutes; ~ = can start while the step before it waits, ~~ = when that step is ready, whatever else
+        of the dish still cooks; o = oven °C;
         the numbers are the ingredients of the step; {2 tbsp} or {16} in the text is scaled with the portions
   @ on the evening EN | ES     + what to serve with it EN | ES     ! label note EN | ES
 
@@ -70,7 +71,10 @@ def parse():
                 if not m or len(t) != 2: errs.append(f"{at}: step"); continue
                 ov = next((int(x[1:]) for x in a[1:] if re.fullmatch(r"o\d+", x)), 0)
                 ing = next(([int(y) - 1 for y in x.split(",")] for x in a[1:] if re.fullmatch(r"[\d,]+", x)), [])
-                cur["s"].append([int(m[1]), int(m[2]), ov, 1 if "~" in a else 0, ing, t[0], t[1]])
+                cur["s"].append([int(m[1]), int(m[2]), ov, 2 if "~~" in a else 1 if "~" in a else 0, ing, t[0], t[1]])
+                # the timer button takes the waiting time: it must not ring before the time the step itself says
+                said = [int(x) for x in re.findall(r"(?<!to )\b(\d+)(?: more)? minutes?\b", t[0]) if int(x) >= 3]
+                if int(m[2]) >= 3 and len(said) == 1 and "hour" not in t[0] and int(m[2]) < said[0]: errs.append(f"{at}: the timer is {m[2]} min, the text says {said[0]}")
             else:
                 a = [x.strip() for x in s.split("|")]
                 if len(a) not in (5, 6): errs.append(f"{at}: cannot read: {s}"); continue

@@ -180,7 +180,8 @@
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 > 16+0 1,5,6,7,9 | Peel the squash and cut it into 2 cm cubes. Cook the sliced onion, chopped garlic and ginger in thin strips in the oil for 3 minutes, without colour. | Pela la calabaza y córtala en dados de 2 cm. Cocina la cebolla en rodajas, el ajo picado y el jengibre en tiras finas en el aceite 3 minutos, sin que cojan color.
 > 1+14 1,4 | Add the coconut milk and squash and simmer gently for 14 minutes, until the squash is just tender. | Añade la leche de coco y la calabaza y cuece a fuego suave 14 minutos, hasta que la calabaza esté apenas tierna.
-> 3+7 2,3,8,10 | Add the beans, cut in half, and simmer for 4 minutes. Add the prawns and cook for 3 minutes, until they are pink and firm all the way through. Season with the fish sauce and pepper. | Añade las judías cortadas por la mitad y cuece a fuego lento 4 minutos. Agrega las gambas y cocina 3 minutos, hasta que estén rosadas y firmes por dentro. Sazona con la salsa de pescado y la pimienta.
+> 2+4 2 | Add the beans, cut in half, and simmer for 4 minutes. | Añade las judías cortadas por la mitad y cuece a fuego lento 4 minutos.
+> 4+0 3,8,10 | Add the prawns and cook for 3 minutes, until they are pink and firm all the way through. Season with the fish sauce and pepper. | Agrega las gambas y cocina 3 minutos, hasta que estén rosadas y firmes por dentro. Sazona con la salsa de pescado y la pimienta.
 @ Reheat gently until steaming all the way through. Hard boiling splits the coconut milk. | Recalienta a fuego suave hasta que humee por completo. Si hierve fuerte, la leche de coco se corta.
 + Rice | Arroz
 
@@ -199,7 +200,8 @@
 7 | 1¼ tsp p | 6 | Salt | Sal
 > 16+0 1,7,8,10 | Slice the mushrooms. Fry them in the oil over high heat in two batches until all the water is gone and they are brown. Add the chopped garlic and half the salt for the last minute. | Corta los champiñones en láminas. Saltéalos en el aceite a fuego fuerte en dos tandas hasta que pierdan toda el agua y se doren. Añade el ajo picado y la mitad de la sal en el último minuto.
 > 10+0 3,4,5,9,10 | Melt the butter, stir in the flour and cook for 2 minutes. Whisk in the milk a little at a time and simmer for 4 minutes, until it coats a spoon. Season with the nutmeg and the rest of the salt. | Derrite la mantequilla, añade la harina y cocina 2 minutos. Incorpora la leche poco a poco con las varillas y cuece a fuego suave 4 minutos, hasta que cubra la cuchara. Sazona con la nuez moscada y el resto de la sal.
-> 8+40 o180 1,2,3,6 | Build layers in a dish: a little sauce, pasta, mushrooms, sauce and cheese, four times. Finish with sauce and cheese. Cover with foil and bake at 180 °C for 25 minutes, then uncovered for 15 minutes, until golden and bubbling. | Monta capas en una fuente: un poco de salsa, pasta, champiñones, salsa y queso, cuatro veces. Termina con salsa y queso. Tapa con papel de aluminio y hornea a 180 °C 25 minutos, y después 15 minutos destapada, hasta que esté dorada y burbujee.
+> 8+25 o180 1,2,3,6 | Build layers in a dish: a little sauce, pasta, mushrooms, sauce and cheese, four times. Finish with sauce and cheese. Cover with foil and bake at 180 °C for 25 minutes. | Monta capas en una fuente: un poco de salsa, pasta, champiñones, salsa y queso, cuatro veces. Termina con salsa y queso. Tapa con papel de aluminio y hornea a 180 °C 25 minutos.
+> 1+15 o180 | Take the foil off and bake for 15 more minutes, until golden and bubbling. | Quita el papel y hornea 15 minutos más, hasta que esté dorada y burbujee.
 @ Reheat covered at 180 °C or in the microwave until steaming all the way through. | Recalienta tapada a 180 °C o en el microondas hasta que humee por completo.
 + Green salad | Ensalada verde
 

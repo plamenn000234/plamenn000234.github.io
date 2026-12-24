@@ -68,6 +68,8 @@ describe("one cook, one oven", () => {
       const ov = S.jobs.filter((j) => j.oven).map((j) => ({ a: j.at + j.act, b: j.at + j.act + j.wait, t: j.oven }));
       for (const x of ov) for (const y of ov) if (x.t !== y.t) expect(x.b <= y.a || y.b <= x.a, s.id).toBe(true);
       expect(S.total).toBeLessThanOrEqual(240); expect(S.total).toBeGreaterThanOrEqual(S.hands);
+      // a step that waits for the one before it (~~) never starts while that one is still on the stove
+      for (const j of S.jobs) if (L[j.dish].s[j.step][3] === 2) { const b = S.jobs.find((x) => x.dish === j.dish && x.step === j.step - 1)!; expect(j.at).toBeGreaterThanOrEqual(b.at + b.act + b.wait); }
       // cooking together is faster than one dish after another
       expect(S.total).toBeLessThan(L.reduce((a, d) => a + session([d]).total, 0));
     }

@@ -6,7 +6,7 @@
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
   import { ROOT } from "../core/catalog";
-  import { minText } from "../core/cardinfo";
+  import { exactMin, minText } from "../core/cardinfo";
   import { withUS } from "../core/region";
   import { keepAwake } from "../core/awake";
   import { haptic, timers } from "../core/ui.svelte";
@@ -44,14 +44,14 @@
   $effect(() => { if (i >= 0 && i < S.jobs.length) return keepAwake(); });
   function done(timer: boolean) {
     if (!cur) return; haptic(12);
-    if (timer) timers.add(cur.wait * 60, name(cur) + " · " + cur.wait + " min", name(cur));
+    if (timer) timers.add(cur.wait * 60, name(cur), exactMin(cur.wait), true);
     // the last step ticks the cooking off in my week
     if (i + 1 >= S.jobs.length && !id) { wk.v.done = [...new Set([...wk.v.done, ...list.map((x) => x.id + ".0.c")])]; wk.save(); }
     set(i + 1);
   }
 </script>
 <div class="page">
-  {#if home.d && !list.length}<Empty title={tx("Nothing to cook together")}><a href="#sets">{tx("Ready sets")}</a></Empty>
+  {#if home.d && !list.length}<div class="mast"><h1>{tx("Cooking plan")}</h1></div><Empty title={tx("Nothing to cook together")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if list.length}
   <div class="mast"><a class="bk" href={id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(id ? "The set" : "My week")}</a>
     {#if i < 0}<h1>{tx("Cooking plan")}</h1><p class="note">{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}. {tx("One cook, one oven, up to four pots.")}</p>
@@ -68,7 +68,7 @@
       <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
       {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}<li><span>{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></li>{/each}</ul>{/if}
       {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withUS(heat(i) + " °C")}</p>{/if}
-      <div class="ab">{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {minText(cur.wait)}</Button><Button onclick={() => done(false)}>{tx("Done, no timer")}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}
+      <div class="ab">{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button><Button onclick={() => done(false)}>{tx("Done, no timer")}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}
         {#if i > 0}<button class="un" onclick={() => set(i - 1)}>{tx("Step back")}</button>{/if}</div>
     </section>{/key}
   {:else}
@@ -77,7 +77,7 @@
   {/if}
 
   <section class="sec"><div class="sec-h"><h2>{tx(cur ? "Coming up" : "Minute by minute")}</h2></div>
-    <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div><b>{name(j)}</b><p>{withUS(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {minText(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withUS(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
+    <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div><b>{name(j)}</b><p>{withUS(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {exactMin(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withUS(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
   </section>
   {/if}
 </div>

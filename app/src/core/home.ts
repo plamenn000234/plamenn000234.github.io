@@ -142,7 +142,7 @@ export interface Session { jobs: Job[]; total: number; hands: number; ovens: { a
 /** The order of work for one cook: the dish with the longest way to go starts, and its waiting time is filled with the others.
  *  One pair of hands, one oven at one temperature at a time. */
 export function session(dishes: HomeDish[]): Session {
-  const n = dishes.length, next = dishes.map(() => 0), soft = dishes.map(() => 0), hard = dishes.map(() => 0);
+  const n = dishes.length, next = dishes.map(() => 0), soft = dishes.map(() => 0), own = dishes.map(() => 0), hard = dishes.map(() => 0);
   const left = dishes.map((d) => d.s.map((_, i) => d.s.slice(i).reduce((a, x) => a + x[0] + x[1], 0)));
   const jobs: Job[] = [], oven: { a: number; b: number; t: number }[] = [];
   let now = 0;
@@ -151,7 +151,7 @@ export function session(dishes: HomeDish[]): Session {
     for (let i = 0; i < n; i++) {
       if (next[i] >= dishes[i].s.length) continue;
       const s = dishes[i].s[next[i]];
-      let at = Math.max(now, s[3] ? soft[i] : hard[i]);
+      let at = Math.max(now, s[3] === 2 ? own[i] : s[3] ? soft[i] : hard[i]);
       // the oven is busy at another temperature: this dish waits for it
       if (s[2]) for (const o of oven) if (o.t !== s[2] && at + s[0] < o.b && at + s[0] + s[1] > o.a) at = Math.max(at, o.b - s[0]);
       soon = Math.min(soon, at);
@@ -161,7 +161,7 @@ export function session(dishes: HomeDish[]): Session {
     const s = dishes[best].s[next[best]], end = bestAt + s[0];
     jobs.push({ dish: best, step: next[best], at: bestAt, act: s[0], wait: s[1], oven: s[2] });
     if (s[2]) oven.push({ a: end, b: end + s[1], t: s[2] });
-    soft[best] = end; hard[best] = Math.max(hard[best], end + s[1]); next[best]++; now = end;
+    soft[best] = end; own[best] = end + s[1]; hard[best] = Math.max(hard[best], end + s[1]); next[best]++; now = end;
   }
   const ovens: { at: number; t: number }[] = [];
   for (const j of jobs) if (j.oven && ovens[ovens.length - 1]?.t !== j.oven) ovens.push({ at: Math.max(0, j.at + j.act - 15), t: j.oven });
