@@ -4,6 +4,7 @@ so the site, the app and the shopping list always say the same."""
 import json, os
 
 import site_home as HR
+import site_keep as SK
 
 APP = "https://app.toquebook.app/"
 PATH = {"en": "/meal-prep/", "es": "/es/meal-prep/"}
@@ -146,7 +147,7 @@ def hub(ctx, h, lang, sets, card):
     ctx["page"](u, HR.brand(t["h1"].format(n=n)), t["desc"].format(n=n),
                 f'<p class="crumb"><a href="{PATH[lang]}">{T[lang]["all"]}</a></p><h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["p"]}</p>{hub_links(lang, h[0])}'
                 f'<div class="wide"><table class="nut hub"><thead><tr>{"".join(f"<th>{x}</th>" for x in c["cols"])}</tr></thead><tbody>{tr}</tbody></table></div><p class="note">{c["note"]}</p>'
-                + (f'<h2>{c["sets"]}</h2><ul class="sets">{"".join(map(card, fit))}</ul>' if fit else "") + f'<h2>{T[lang]["keep_h"]}</h2><p>{T[lang]["keep"]}</p><p class="note">{T[lang]["src"]}</p>',
+                + (f'<h2>{c["sets"]}</h2><ul class="sets">{"".join(map(card, fit))}</ul>' if fit else "") + f'<h2>{T[lang]["keep_h"]}</h2><p>{T[lang]["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><p class="note">{T[lang]["src"]}</p>',
                 {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": n, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d["n"][li], "url": ctx["base"] + link(s, d)} for i, (s, d) in enumerate(rows)]},
                 lang, {k: hub_url(h, k) for k in PATH}, ctx["og_week"](lang))
     return u
@@ -203,11 +204,13 @@ def build(ctx):
         n = len(sets)
         page(PATH[lang], t["title"].format(n=n), t["desc"].format(n=n),
              f'<h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{acts(None)}{hub_links(lang)}<p><a href="{HR.PATHS[lang]}">{HR.T[lang]["all"].format(n=len(urls_home))}</a></p><ul class="sets">{"".join(map(card, sets))}</ul>'
-             f'<h2>{t["hw"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["hws"])}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]}</p><p>{t["lib"]}</p>' + ('<p>Coming from Mealime? <a href="/mealime-alternative/">What is the same here and what is not</a>.</p>' if lang == "en" else ""),
+             f'<h2>{t["hw"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["hws"])}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><p>{t["lib"]}</p>' + ('<p>Coming from Mealime? <a href="/mealime-alternative/">What is the same here and what is not</a>.</p>' if lang == "en" else ""),
              {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["n"][li], "url": ctx["base"] + PATH[lang] + s["id"] + "/"} for i, s in enumerate(sets)]},
              lang, alts(), ctx["og_week"](lang))
         urls.append(PATH[lang])
         urls += [hub(ctx, h, lang, sets, card) for h in HUBS]
+        fz = sorted({d["id"]: d for s in sets for d in s["dishes"] if d["fz"] >= 60}.values(), key=lambda d: (-d["fz"], d["min"]))
+        urls.append(SK.build(ctx, lang, fz[:12], lambda d: HR.address(ctx, d, lang), (PATH[lang] + HUBS[-1][1 + li] + "/", len(fz)), APP, PATH[lang]))
         if lang == "en": urls.append(alternative(ctx, "".join(card(s) for s in sets if s["id"] in ("comfort", "protein", "fishveg", "vegbakes", "italian", "curry")), n))
         for s in sets:
             u = PATH[lang] + s["id"] + "/"; ds = s["dishes"]
@@ -230,7 +233,7 @@ def build(ctx):
             page(u, HR.brand(t["st"].format(**f)), t["sd"].format(**f),
                  f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><div class="wkp"><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p>{acts(s)}'
                  f'<h2>{t["week"]}</h2><ul class="wkd">{wk}</ul><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p><div class="buy">{buy}</div>'
-                 f'<h2 class="pg">{t["plan"]}</h2><p class="note">{t["plann"]}</p><ol class="mins">{plan}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]}</p><div class="pg">{rec}</div><p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div>'
+                 f'<h2 class="pg">{t["plan"]}</h2><p class="note">{t["plann"]}</p><ol class="mins">{plan}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><div class="pg">{rec}</div><p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div>'
                  f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{go(s)}</div>'
                  f'<div class="np"><h2>{t["other"]}</h2><ul class="sets">{"".join(card(x) for x in sets if x is not s)}</ul><p class="note">{t["src"]}</p></div>',
                  {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}, lang, alts(s["id"] + "/"), og and f'{ctx["base"]}/{og}')
