@@ -1566,6 +1566,14 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   assert(g.errors.length === 0, g.errors.join("; "));
 });
 
+await test("a home cook's first screen loads no animation runtime", async () => {
+  const p = await page({ fuego: true, init: () => localStorage.setItem("bb-role", '"home"') }); const heavy = [];
+  p.on("request", (r) => { if (/\.(wasm|riv)(\?|$)|\/rive-/.test(r.url())) heavy.push(r.url().split("/").pop()); });
+  await p.goto(BASE); await ready(p); await p.waitForSelector("nav.tabs.bottom a:has-text('My week')"); await p.waitForTimeout(4500);
+  assert(heavy.length === 0, "loaded for nothing: " + heavy.join(", "));
+  assert(await p.locator("nav.tabs.bottom svg").count() >= 4, "tab icons missing"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("animated icons: one tab bar animates, recipe marks draw, tools show their engraved picture, Settings turns them off at once, fallbacks stay", async () => {
   const anim = () => { localStorage.setItem("bb-fuego", JSON.stringify({ on: false, anim: true })); };
   for (const dark of [false, true]) {

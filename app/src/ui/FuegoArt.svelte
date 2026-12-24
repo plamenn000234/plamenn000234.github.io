@@ -13,7 +13,7 @@
   onMount(() => {
     if (!on) return;
     let r: any = null, dead = false, undo: (() => void) | undefined, io: IntersectionObserver | null = null, nap: ReturnType<typeof rest> | null = null;
-    rivOwn("fuego").then(({ m, rf }) => {
+    rivOwn("fuego", () => !dead).then(({ m, rf }) => {
       if (dead) return;
       r = new m.Rive({
         riveFile: rf, canvas: cv, artboard, stateMachine: sm, autoplay: true, autoBind: true,
