@@ -1,7 +1,7 @@
 // Ready sets for a week at home: library cards in plain words (tools/sets, tools/build_sets.py -> sets.json, loaded only when needed).
 // Pure helpers: amounts for any number of people, one shopping list, and the order of work when three dishes are cooked in one go.
 import type { Lang } from "./i18n.svelte";
-import { inches, region, usWeight } from "./region";
+import { inches, region } from "./region";
 import { fmtG0 } from "./util";
 
 /** [grams for 4, amount, unit, flags (p at home already, e for the evening, d drained), shop section, name, name in Spanish] */
@@ -49,6 +49,11 @@ export function amount(q: number, u: string, l: Lang): string {
   const n = u === "tbsp" || u === "tsp" ? frac(q, q >= 2 ? 0.5 : 0.25) : q >= 3 ? String(Math.round(q)) : u === "can" || !u || u === "large" || u === "small" ? frac(q, 0.5) : String(Math.max(1, Math.round(q)));
   const w = WORD[u]; if (!w) return n;
   const many = !/^(1|½|¼|¾)$/.test(n), t = w[(l === "es" ? 2 : 0) + (many ? 1 : 0)]; return t ? n + " " + t : n;
+}
+/** Pounds, and ounces in halves: "1.8 lb", "10½ oz". `up` = never less than the recipe needs. */
+function usWeight(g: number, up = false): string {
+  if (g >= 453.6) return Math.round((g / 453.592) * 10 + (up ? 0.4 : 0)) / 10 + " lb";
+  const oz = g / 28.3495; return g < 28 ? "" : frac(up ? Math.ceil(oz * 2 - 0.2) / 2 : oz, 0.5) + " oz";
 }
 /** The same amount for a kitchen in the US: cups and spoons, pounds and ounces, inches. */
 function usAmount(q: number, u: string, l: Lang): string {
@@ -104,7 +109,7 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
 }
 /** What to take from the shelf: whole cans, whole onions, else grams rounded up. */
 export function buyText(e: ShopLine, l: Lang): string {
-  const us = region() === "us", up = (g: number) => us ? usWeight(g) || Math.max(0.5, Math.round(g / 14.17) / 2) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : Math.ceil(g / 5 - 1e-6) * 5) + " g");
+  const us = region() === "us", up = (g: number) => us ? usWeight(g, true) || frac(g / 28.35, 0.5) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : Math.ceil(g / 5 - 1e-6) * 5) + " g");
   if (e.u === "bunch") return amount(Math.max(1, Math.round(e.g / 30)), "bunch", l);
   if (e.u === "ml") return e.q >= 1000 && !us ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
   if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.u === "square" || (e.u === "cm" && e.q) ? amount(e.q, e.u, l) : up(e.g);

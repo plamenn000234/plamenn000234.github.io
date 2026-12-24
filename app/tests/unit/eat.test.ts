@@ -55,7 +55,9 @@ describe("in the US", () => {
     setRegion("us");
     expect(amount(600, "ml", "en")).toBe("2½ cups"); expect(amount(240, "ml", "en")).toBe("1 cup"); expect(amount(30, "ml", "en")).toBe("2 tbsp"); expect(amount(3, "l", "en")).toBe("3 quarts"); expect(amount(240, "ml", "es")).toBe("1 taza"); expect(amount(2, "cm", "en")).toBe("¾ in");
     expect(ingText([800, 0, "", "", 0, "Beef chuck", "Aguja de ternera"], 1, "en")).toEqual(["1.8 lb", "800 g"]); expect(ingText([500, 500, "ml", "", 7, "Beef stock", "Caldo"], 1, "en")).toEqual(["2 cups", "500 ml"]);
-    expect(withUS("Cut it into 3 cm pieces and bake at 200 °C.")).toBe("Cut it into 3 cm (1¼ in) pieces and bake at 200 °C (392 °F).");
+    expect(withUS("Cut it into 3 cm pieces and bake at 200 °C.")).toBe("Cut it into 3 cm (1¼ in) pieces and bake at 200 °C (400 °F).");
+    expect(withUS("Bake in a 20 × 25 cm dish at 180 °C, to 75 °C in the middle.")).toBe("Bake in a 20 × 25 cm (8 × 10 in) dish at 180 °C (350 °F), to 75 °C (167 °F) in the middle.");
+    expect(ingText([300, 0, "", "", 1, "Salmon", "Salmón"], 1, "en")).toEqual(["10½ oz", "300 g"]);
     for (const s of D.sets) for (const e of shopping(s.r.map((id) => ({ dish: D.r[id], p: 4 }))).secs.flat()) expect(buyText(e, "en"), e.en).not.toMatch(/\d g\b|\d kg|\d ml|NaN|undefined/);
   });
   it("leaves the metric kitchen as it was", () => { expect(ingText([800, 0, "", "", 0, "Beef", "Ternera"], 1, "en")).toEqual(["800 g", ""]); expect(ingText([14, 1, "tbsp", "", 6, "Oil", "Aceite"], 1, "en")).toEqual(["1 tbsp", "14 g"]); });

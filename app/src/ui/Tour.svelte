@@ -99,7 +99,7 @@
   .hint { font-size: 13px; color: var(--muted); }
   .dots { display: flex; gap: 6px; } .dots i { width: 7px; height: 7px; border-radius: 999px; background: var(--line); transition: width .2s var(--ease), background .2s; } .dots i.on { width: 22px; background: var(--accent); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .bt { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bt { position: sticky; bottom: 0; margin: 0 -22px -18px; padding: 10px 22px 16px; background: var(--surface); box-shadow: 0 -1px 0 var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .skip { border: 0; background: none; color: var(--muted); font-size: 15px; padding: 10px 4px; }
   .free { font-size: 12.5px; color: var(--muted); min-width: 0; }
   .nx { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 22px; border: 0; border-radius: var(--r-c); background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 600; }

@@ -78,5 +78,5 @@
   .ses { padding: 16px 4px; } .ses > :global(svg:first-child) { color: var(--accent); } .ses b { font: 600 16px var(--f-display); }
   @media (min-width: 860px) { .dl { grid-template-columns: repeat(3, 1fr); } .shop { columns: 3; } }
   .shop { column-gap: 32px; } .shop > div { break-inside: avoid; margin-bottom: 20px; } .shop h3 { font-size: 15px; margin-bottom: 2px; } .shop ul { list-style: none; margin: 0; padding: 0; } .shop li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--hair); } .shop p { color: var(--ink-2); font-size: 14.5px; }
-  .shop li b { font-size: 14px; text-align: right; } .ft { margin-top: 8px; max-width: 62ch; }
+  .shop li b { font-size: 14px; text-align: right; white-space: nowrap; } .ft { margin-top: 8px; max-width: 62ch; }
 </style>
