@@ -10,8 +10,11 @@ const texts = [...all.flatMap((h) => [h.n, h.e, h.d, h.l, ...h.i.map((i) => [i[5
 describe("in the US", () => {
   beforeEach(() => setRegion("us")); afterEach(() => setRegion("eu"));
   it("no British name is left in a home recipe", () => {
-    const left = texts.map((t) => loc(t, "en")).filter((t) => /aubergine|courgette|\bmince\b|(?<!ground )coriander|spring onion|chilli|yoghurt|cornflour|sweetcorn|lasagne|sulphite|favourite|flapjack|\btins?\b|\btrays?\b|hot grill|filo\b|sultana|soured|coeliac|icing sugar|paper case|desiccated|pitta|colour|flavour|gherkin|treacle|ready-rolled|\bminces\b|to the boil|\bchips\b/i.test(t.replace(/Ground coriander/g, "")));
+    const left = texts.map((t) => loc(t, "en")).filter((t) => /aubergine|courgette|\bmince\b|(?<!ground )coriander|spring onion|chilli|yoghurt|cornflour|sweetcorn|lasagne|sulphite|favourite|flapjack|\btins?\b|\btrays?\b|hot grill|filo\b|sultana|soured|coeliac|icing sugar|paper case|desiccated|pitta|colour|flavour|gherkin|treacle|ready-rolled|\bminces\b|to the boil|litre|\bchips\b/i.test(t.replace(/Ground coriander/g, "")));
     expect(left).toEqual([]);
+  });
+  it("no ground coriander turns into fresh cilantro in the steps", () => {
+    for (const h of all) if (h.i.some((i) => i[5] === "Ground coriander") && !h.i.some((i) => /^Coriander/.test(i[5]))) expect(usWords(h.s.map((x) => x[5]).join(" ")), h.n[0]).not.toMatch(/cilantro/i);
   });
   it("keeps the amounts in the steps and the ground spice", () => {
     const slots = (s: string) => (s.match(/\{[^}]*\}/g) || []).join();
