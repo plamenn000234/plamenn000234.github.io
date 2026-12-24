@@ -22,8 +22,8 @@ describe("lemon and lime", () => {
 });
 
 describe("sets.json", () => {
-  it("has 34 sets of 3 dishes, all in both languages", () => {
-    expect(D.sets).toHaveLength(34); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(102);
+  it("has 37 sets of 3 dishes, all in both languages", () => {
+    expect(D.sets).toHaveLength(37); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(111);
     for (const s of D.sets) { expect(s.r).toHaveLength(3); for (const r of s.r) expect(D.r[r], r).toBeTruthy(); }
     for (const h of Object.values(D.r)) { expect(h.n.every(Boolean)).toBe(true); for (const s of h.s) expect(s[5] && s[6]).toBeTruthy(); for (const i of h.i) expect(i[5] && i[6]).toBeTruthy(); }
   });
@@ -58,6 +58,11 @@ describe("shopping", () => {
     }
   });
 });
+it("writes an amount for every line of the list, whatever two dishes share it", () => {
+  const all = Object.values(D.r), empty = new Set<string>();
+  for (const a of all) for (const b of all) for (const e of shopping([{ dish: a, p: 4 }, { dish: b, p: 4 }]).secs.flat()) if (!/\d/.test(buyText(e, "en"))) empty.add(e.en);
+  expect([...empty]).toEqual([]);
+});
 describe("one cook, one oven", () => {
   it("never needs four hands or two oven temperatures at once, and keeps the order of steps", () => {
     for (const s of D.sets) {
@@ -73,6 +78,19 @@ describe("one cook, one oven", () => {
       // cooking together is faster than one dish after another
       expect(S.total).toBeLessThan(L.reduce((a, d) => a + session([d]).total, 0));
     }
+  });
+  it("leaves a dish in the oven until it is done: no other temperature between baking and glazing, for any three dinners", () => {
+    const all = Object.values(D.r).filter((h) => !h.c), pick = (i: number) => all[i % all.length], bad: string[] = [];
+    for (let i = 0; i < 1500; i++) {
+      const L = [pick(i), pick(i * 7 + 3), pick(i * 13 + 5)]; if (new Set(L).size < 3) continue;
+      const J = session(L).jobs.filter((j) => j.oven).map((j) => ({ ...j, a: j.at + j.act, b: j.at + j.act + j.wait }));
+      for (const x of J) {
+        for (const y of J) if (x.oven !== y.oven && x.a < y.b && y.a < x.b) bad.push(`two temperatures: ${L.map((d) => d.n[0])}`);
+        const y = J.find((z) => z.dish === x.dish && z.step === x.step + 1); if (!y || L[x.dish].s[y.step][3]) continue;
+        if (J.some((z) => z.dish !== x.dish && z.oven !== y.oven && z.a >= x.b && z.a < y.a)) bad.push(`taken out half baked: ${L[x.dish].n[0]} with ${L.map((d) => d.n[0])}`);
+      }
+    }
+    expect(bad).toEqual([]);
   });
   it("says one stock is enough when a set asks for several, but never counts fish stock", () => {
     const many = D.sets.filter((s) => manyStocks(shopping(s.r.map((r) => ({ dish: D.r[r], p: 4 }))).secs)).map((s) => s.id);

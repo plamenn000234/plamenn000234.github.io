@@ -122,8 +122,8 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
 export function buyText(e: ShopLine, l: Lang): string {
   const us = region() === "us", up = (g: number) => us ? usWeight(g, true) || frac(g / 28.35, 0.5) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : Math.ceil(g / 5 - 1e-6) * 5) + " g");
   if (e.u === "bunch") return amount(Math.max(1, Math.round(e.g / 30)), "bunch", l);
-  if (e.u === "ml") return e.q >= 1000 && !us ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
-  if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.u === "square" || (e.u === "cm" && e.q) ? amount(e.q, e.u, l) : up(e.g);
+  if (e.u === "ml" && e.q) return e.q >= 1000 && !us ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
+  if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.q && (e.u === "square" || e.u === "cm") ? amount(e.q, e.u, l) : up(e.g);
   const n = Math.ceil(e.q - 1e-6);
   if (e.k === "lemon" || e.k === "lime" || e.k === "orange") return String(n);
   return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : /^(egg|corn tortilla)$/.test(e.k) ? String(n) : n + " (" + up(e.g) + ")";
@@ -150,7 +150,13 @@ export interface Session { jobs: Job[]; total: number; hands: number; ovens: { a
 export function session(dishes: HomeDish[]): Session {
   const n = dishes.length, next = dishes.map(() => 0), soft = dishes.map(() => 0), own = dishes.map(() => 0), hard = dishes.map(() => 0);
   const left = dishes.map((d) => d.s.map((_, i) => d.s.slice(i).reduce((a, x) => a + x[0] + x[1], 0)));
-  const jobs: Job[] = [], oven: { a: number; b: number; t: number }[] = [];
+  const jobs: Job[] = [], oven: { d: number; a: number; b: number; t: number }[] = [];
+  // a dish that goes back into the oven (glaze, lid off) keeps it until it is done: no other temperature in between
+  const bakes = (i: number, k: number, at: number) => {
+    const o: typeof oven = [];
+    for (let s = dishes[i].s[k], first = k; s?.[2] && (k === first || !s[3]); s = dishes[i].s[++k]) { at += s[0]; o.push({ d: i, a: at, b: at += s[1], t: s[2] }); }
+    return o;
+  };
   let now = 0;
   while (next.some((k, i) => k < dishes[i].s.length)) {
     let best = -1, bestAt = Infinity, soon = Infinity;
@@ -159,14 +165,17 @@ export function session(dishes: HomeDish[]): Session {
       const s = dishes[i].s[next[i]];
       let at = Math.max(now, s[3] === 2 ? own[i] : s[3] ? soft[i] : hard[i]);
       // the oven is busy at another temperature: this dish waits for it
-      if (s[2]) for (const o of oven) if (o.t !== s[2] && at + s[0] < o.b && at + s[0] + s[1] > o.a) at = Math.max(at, o.b - s[0]);
+      if (s[2]) for (const o of oven) if ((o.d !== i || s[3]) && bakes(i, next[i], at).some((x) => o.t !== x.t && x.a < o.b && x.b > o.a)) at = Math.max(at, o.b - s[0]);
       soon = Math.min(soon, at);
       if (at <= now && (best < 0 || left[i][next[i]] > left[best][next[best]])) { best = i; bestAt = at; }
     }
     if (best < 0) { now = soon; continue; }
     const s = dishes[best].s[next[best]], end = bestAt + s[0];
     jobs.push({ dish: best, step: next[best], at: bestAt, act: s[0], wait: s[1], oven: s[2] });
-    if (s[2]) oven.push({ a: end, b: end + s[1], t: s[2] });
+    if (s[2]) {
+      for (let j = oven.length; j--;) if (oven[j].d === best && oven[j].b > bestAt) oven.splice(j, 1);   // the plan made before gives way to the real time
+      oven.push(...bakes(best, next[best], bestAt));
+    }
     soft[best] = end; own[best] = end + s[1]; hard[best] = Math.max(hard[best], end + s[1]); next[best]++; now = end;
   }
   const ovens: { at: number; t: number }[] = [];

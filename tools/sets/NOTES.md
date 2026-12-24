@@ -115,3 +115,17 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - hummus: a can of chickpeas, no soaking.
 - carrotcake: a tenth of the card's cake and frosting with one whole egg, no nutmeg and vanilla. Ordinary sugar only.
 - oatballs: a quarter of the batch, two a head (the card's portion is one, 30 g).
+
+## Curry house, diner, eastern Europe (12-curry-diner-east.txt), 24.12.2026
+
+- Freezer: only the borscht and stuffed pepper cards give a freezer time (two months). `fz60` on the other six meat dishes = 2 months at −18 °C, from the cold storage chart of foodsafety.gov.
+- `st48`, `st72`: the cards of meatloaf, gumbo and stuffed peppers keep 48 or 72 hours by their own text, but the library counts one day because of the mash or rice in them. The home recipes leave these out: rice and mash are cooked that evening, and the peppers are filled with bulgur.
+- butterchicken: 150 g of chicken a head; no fenugreek and green cardamom (hard to buy), a stick of cinnamon instead. Chicken goes to 75 °C on a tray, there is no tandoor.
+- keema: 150 g of lamb mince a head, the card has 180 g.
+- chana: canned chickpeas and one tea bag; lemon juice for the amchur.
+- meatloaf: one loaf at 170 °C, 1 hour and to 75 °C (the card says 72 °C).
+- gumbo: smoked sausage for andouille, no filé; the roux takes 25 minutes because the batch is smaller.
+- maccheese: a dinner for an adult (the card is a 220 g children's portion, so 464 kcal there and about 670 here); thinner sauce, because the pasta drinks it in the fridge.
+- stroganoff: stewing beef cooked for 1 hour 15 minutes instead of sirloin fried in minutes: it can be reheated. Mustard kept, sour cream goes in on the evening. A bigger portion than the card's 180 g.
+- toltott: ordinary red peppers, sour cream beside them (7).
+- borscht: 12 (sulphites) for the cider vinegar.
