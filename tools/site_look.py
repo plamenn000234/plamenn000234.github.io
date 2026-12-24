@@ -100,7 +100,6 @@ box-shadow:0 1px 0 rgba(28,27,24,.06),0 12px 26px -16px rgba(28,27,24,.45);
 /* allergens: one strip, the EU number and the word, a warning colour that is not the brand orange */
 span.chip.al{background:transparent;border:0;color:var(--alg);box-shadow:inset 0 0 0 1.5px var(--alg);border-radius:4px;padding:3px 10px;font-weight:600}
 span.chip.al b{font:700 12px var(--num);margin-right:6px}
-span.chip.al+span.chip.al::before,span.chip+span.chip.al::before{content:none;display:none}
 /* one chip shape */
 .chip,.jump a,.gl a,.sf .alg label,.pre button{border-radius:6px}
 /* engravings: no light disc in the dark, the drawing itself turns light */

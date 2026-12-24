@@ -23,6 +23,12 @@ SEC = {  # key: {lang: (path, nav name)}
 LANGS = ("en", "es", "de")
 
 
+# the engraving over each holiday on /holidays/
+HOL_PIC = {"christmas": "roast", "new-year": "celebrate", "lunar-new-year": "dumpling", "valentines": "platedsweet", "ramadan": "dates", "easter": "egg", "mardi-gras": "crawfish",
+           "st-patricks": "beer", "holi": "punch", "passover": "soup", "mothers-day": "cake", "eid-al-adha": "tagine", "summer-grill": "grill", "mid-autumn": "teapot",
+           "oktoberfest": "pretzel", "diwali": "mochi", "halloween": "candy", "hanukkah": "choco", "thanksgiving": "pheasant"}
+
+
 def sp(key, lang): return SEC[key][lang][0]
 def sn(key, lang): return SEC[key][lang][1]
 def alts_of(key, tail=None):
@@ -894,7 +900,7 @@ def build(ctx):
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<h3>Module {m["n"]}: {e(m["t"])}</h3><ul class="list">{li}</ul><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p>'
+            prog += f'<div class="lmod"><div><h3>Module {m["n"]}: {e(m["t"])}</h3><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p></div><ul>{li}</ul></div>'
         prog += "</section>"
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
@@ -933,9 +939,10 @@ def build(ctx):
              f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{('<p class="np"><button class="btn" type="button" onclick="print()">Print the menu and prep plan</button></p>') if menu or plan else ""}<div class="hsecs">{secs}</div>'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
-        hl.append((s["from"] if s["to"] >= today else "9" + s["from"], f'<a class="card kv" href="{u}"><b>{e(name)}</b><small>{e(s["eyebrow"])} · {n_cards} tech cards</small></a>'))
+        when = re.sub(r"^\D+? · ", "", s["eyebrow"]).replace(" · ", ", ")  # the name of the holiday stands above it
+        hl.append((min([c[1] for c in s.get("count", []) if c[1] >= today] or [("" if s["to"] >= today else "9") + s["to"]]),  f'<li><a href="{u}"><img src="/img/big/{HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="520" height="520"{"" if len(hl) < 4 else ' loading="lazy"'} decoding="async"><b>{e(name)}</b><small>{e(when)}<br>{n_cards} tech cards</small></a></li>'))
     hl.sort()
     page("/holidays/", "Holiday menus for professional kitchens | Toquebook", "Tech cards, banquet menus and prep timelines for Christmas, New Year, Lunar New Year, Ramadan, Easter, Thanksgiving, Diwali and other holidays around the world.",
-         f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p>{ctx["countdown"]("en")}<div class="grid">{"".join(x[1] for x in hl)}</div><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>')
+         f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p>{ctx["countdown"]("en")}<ul class="shg hol">{"".join(x[1] for x in hl)}</ul><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>')
     urls.append("/holidays/")
     return urls

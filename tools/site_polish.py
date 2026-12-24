@@ -25,7 +25,6 @@ h2{font-size:24px}h3{font-size:16px}
 input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .cta a:not(.btn){color:#FF8A4C}
 .tkt .sr{color:#666}
-@media (prefers-color-scheme:dark){.cta{--acc:#B23A0A}.cta a:not(.btn){color:#B23A0A}.cta :focus-visible{outline-color:#14171B}}
 /* tap targets: 44 px or more on a phone */
 header.top .logo{min-height:44px}
 nav.m a{display:inline-flex;align-items:center;min-height:44px}@media (max-width:760px){nav.m a.mp{display:none}}
@@ -48,9 +47,8 @@ a.mlink{display:inline-block;padding:11px 0}a.mlink,a.ios{color:#B23A0A}@media (
 @media (prefers-color-scheme:dark){.hcd>a:focus-visible{outline-color:#FF7A33}}
 /* chips that are only facts (portions, kcal, allergens) do not look like buttons */
 span.chip{background:transparent;border-color:transparent;border-radius:6px;padding:4px 2px;color:var(--muted)}
-span.chip+span.chip::before{content:"·";margin-right:8px;color:var(--line)}
 span.chip.a{background:var(--accs);color:var(--acc);padding:4px 10px}
-span.chip.al{background:var(--bg);color:var(--ink2);padding:4px 10px}span.chip.al::before{content:none}
+span.chip.al{background:var(--bg);color:var(--ink2);padding:4px 10px}
 /* tiles (collections, calculators) are cards, not buttons */
 
 /* press feedback: the interface heard the tap */
