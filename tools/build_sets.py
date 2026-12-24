@@ -6,7 +6,7 @@ Source format, " | " between English and Spanish:
 
   %% id | Name | Nombre | what is in it EN | ES
   === slug | card id | drawing in img/dish | Name | Nombre
-  grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one)
+  grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one; "+12" after it adds an allergen)
         amount: "2", "1 large", "2 tbsp", "1 can", "350 ml" or empty (grams only)
         flags: p = most homes have it, e = goes in on the evening, d = drained weight
   > hands-on+waiting [~] [o180] 1,2,13 | step EN | ES     minutes; ~ = can start while the step before it waits; o = oven °C;
@@ -86,11 +86,12 @@ def main():
         if not c["e"]: errs.append(f"{at}: no @ line")
         tot = [0.0, 0.0, 0.0]; al = set(); diet = 2
         for x, n in zip(c["i"], c["_nu"]):
+            n, _, extra = n.partition(" +")   # "dried apricots +12": an allergen the product usually has, though the plain food has none
             v = look(n)
             if v is None: errs.append(f"{at}: add to tools/nutrition.py: {n}"); continue
             k = x[0] / 400 * (0.7 if "bone-in" in n else 0.55 if "hock" in n else 1)
             for j in range(3): tot[j] += v[j] * k
-            al |= set(v[3]); diet = min(diet, v[4])
+            al |= set(v[3]) | ({int(extra)} if extra else set()); diet = min(diet, v[4])
         c["al"] = sorted(al); c["dt"] = diet
         c["nu"] = [round(tot[0]), round(tot[1]), round(tot[2]), round(tot[0] * 4 + tot[1] * 9 + tot[2] * 4)]
         c["fz"] = r[13][2]

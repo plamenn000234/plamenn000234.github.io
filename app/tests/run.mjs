@@ -641,7 +641,8 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
 });
 
 await test("ready sets: pick one for 3 people, plan, shopping, cook by the minute", async () => {
-  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 8, "not 8 sets"); await noHScroll(p);
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 18, "not 18 sets"); await noHScroll(p);
+  await p.click(".chips button:has-text('Meat-free')"); assert(await p.locator("a[href='#set-plant']").count() === 1 && await p.locator("a[href='#set-comfort']").count() === 0, "the meat-free sets"); await p.click(".chips button:has-text('All')");
   await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Use this week"); await noHScroll(p);
   await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Use this week"); await p.waitForSelector("h1:has-text('My week')");
   const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.people === 3 && w.set === "comfort" && w.items.length === 3 && w.items.every((x) => x.s === 1), "set not in the week: " + JSON.stringify(w));
@@ -1533,6 +1534,9 @@ await test("every screen opens at its top, Back returns to the same place, the o
   await p.goto(BASE + "#recipes?q=soup"); await p.waitForSelector(".rl, .list a"); await p.locator(".more button").click(); const r = await down(4200); assert(r > 3500, "list only " + r);
   await p.evaluate(() => [...document.querySelectorAll("main .list a[href^='#r-']")].find((x) => x.getBoundingClientRect().top > 60).click()); await settle();
   assert(/^#r-/.test(await h()) && await y() === 0, "the recipe opened at " + await y());
+  // the portions bar on a recipe folds once it sticks to the top, so the page gets shorter under the reader
+  await p.waitForSelector(".scaler"); await down(900); await settle(); const e = await y(); await p.evaluate(() => { location.hash = "#tools"; }); await settle();
+  await p.goBack(); await settle(); await settle(); assert(e > 100 && Math.abs(await y() - e) <= 2, `back on the recipe at ${await y()}, left at ${e}`);
   await p.goBack(); await settle(); await settle(); assert(Math.abs(await y() - r) <= 2, `back on the list at ${await y()}, left at ${r}`);
   // an overlay closed with Back leaves the page where it is; a tap on the open tab goes to the top
   await p.click(".tabs.bottom a[href='#recipes']"); await settle(); const c = await down(300); await p.click(".sbtn"); await p.waitForSelector(".panel input"); await p.goBack(); await settle();

@@ -4,7 +4,7 @@ import { Persisted, KEYS, read } from "./store.svelte";
 export interface News { id: string; date: string; items: [title: string, text: string, href: string][] }
 export const NEWS: News[] = [
   { id: "2026-12-3.4", date: "December 2026", items: [
-    ["Ready sets for the week", "Eight sets of three dishes in plain words: a shopping list, one cooking session planned minute by minute, dinner for five evenings.", "#sets"],
+    ["Ready sets for the week", "Eighteen sets of three dishes in plain words: a shopping list, one cooking session planned minute by minute, dinner for five evenings.", "#sets"],
     ["Cooking at home?", "Settings, Where you cook: My week and the whole recipe library come to the front.", "#settings-sections"],
     ["A new look", "The pass: a graphite frame, a steel rail that holds the tickets, larger drawings.", "#today"],
   ] },

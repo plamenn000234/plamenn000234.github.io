@@ -60,8 +60,8 @@ export const fill = (s: string, f: number, l: Lang) => s.replace(/\{([\d.]*[½¼
 
 /* ---------- one shopping list ---------- */
 export interface ShopLine { k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
-/** Two spoons of lemon juice are bought as a lemon: about 30 g of juice in one. */
-const whole = (x: HomeIng): HomeIng => { const m = /^(Lemon|Lime) juice$/.exec(x[5]); return m ? [x[0], x[0] / 30, "", x[3], x[4], m[1], m[1] === "Lime" ? "Lima" : "Limón"] : x; };
+/** Two spoons of lemon juice are bought as a lemon, about 30 g of juice in one; a strip of orange peel is an orange. */
+const whole = (x: HomeIng): HomeIng => { if (x[5] === "Orange peel") return [x[0], 1, "", x[3], x[4], "Orange", "Naranja"]; const m = /^(Lemon|Lime) juice$/.exec(x[5]); return m ? [x[0], x[0] / 30, "", x[3], x[4], m[1], m[1] === "Lime" ? "Lima" : "Limón"] : x; };
 /** Adds up the ingredients of several dishes. The same product in two dishes is one line; unlike units fall back to grams. */
 export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLine[][]; home: ShopLine[] } {
   const acc = new Map<string, ShopLine>();
@@ -89,7 +89,7 @@ export function buyText(e: ShopLine, l: Lang): string {
   if (e.u === "ml") return e.q >= 1000 ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
   if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.u === "square" || (e.u === "cm" && e.q) ? amount(e.q, e.u, l) : up(e.g);
   const n = Math.ceil(e.q - 1e-6);
-  if (e.k === "lemon" || e.k === "lime") return String(n);
+  if (e.k === "lemon" || e.k === "lime" || e.k === "orange") return String(n);
   return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : n + " (" + up(e.g) + ")";
 }
 

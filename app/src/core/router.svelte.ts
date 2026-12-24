@@ -130,12 +130,14 @@ class Router {
   /** Scrolls the new screen; a place further down waits until the screen has grown that long, unless the reader scrolls first. */
   #scroll(y: number) {
     const id = ++this.#hold; jump(y); if (!y) return;
-    const until = performance.now() + 2500, stop = () => { if (this.#hold === id) this.#hold++; };
+    let until = performance.now() + 2500, there = false; const stop = () => { if (this.#hold === id) this.#hold++; };
     for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(ev, stop, { once: true, passive: true });
     const p = this.#trail[this.#at], step = () => {
       if (this.#hold !== id) return;
       if (Math.abs(scrollY - y) > 1) { jump(y); p.y = y; }
-      if (performance.now() < until && Math.abs(scrollY - y) > 1) requestAnimationFrame(step);
+      // Reached: hold it a moment longer, a bar that folds once it sticks to the top moves the page under the reader
+      if (!there && Math.abs(scrollY - y) <= 1) { there = true; until = Math.min(until, performance.now() + 400); }
+      if (performance.now() < until) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
