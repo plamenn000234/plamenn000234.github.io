@@ -271,6 +271,9 @@ TOOL_ICON = X.TOOL_ICON
 FEAT_ICON = ["tool/ratios", "tool/convert", "tool/shelf", "tool/bakers", "tool/oven", "dish/celebrate"]
 
 
+def es_n(n): return f"{n:,}".replace(",", ".")  # 1.794, as in Spanish and German
+
+
 def folder_icons():
     src = open(os.path.join(ROOT, "app/src/core/constants.ts"), encoding="utf-8").read()
     m = re.search(r"export const FST[^=]*=\{(.*?)\};", src, re.S)
@@ -1014,7 +1017,7 @@ def main():
         cuisine = CUISINES[tg[2]] if tg and len(tg) > 2 and 0 <= tg[2] < len(CUISINES) else ""
         alg_names = [R["alg"][x - 1] for x in algs if x in ALG]
         alg_nums = [x for x in algs if x in ALG]
-        pic = LK.dish_kind(split_name(name)[0], folders[fi][0], lines, idx["products"], diet)  # the dish, not its collection
+        pic = LK.dish_pic(*split_name(name), folders[fi][0], lines, idx["products"], diet, icons)  # the dish, not its collection
         dietw = R["vegan"] if diet == 2 else R["veg"] if diet == 1 else ""
         comps, ing_ld, steps_ld = [], [], []
         page_url = BASE + url_of(rid, lang); sn = 0  # steps are numbered across components: #step-1, #step-2 … (HowToStep.url)
@@ -1269,7 +1272,7 @@ def main():
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
-             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{len(ES):,} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Para cocinar en casa hay <a href="/es/meal-prep/">menús listos para la semana</a>. Seguimos traduciendo colección a colección; el resto, <a href="/recipes/">{n_rec:,} fichas, está en inglés</a>.</p>{q_box("es")}<div id="rg">{grouped(cards_es, "es")}</div><script src="/s.js" defer></script>',
+             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{es_n(len(ES))} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Para cocinar en casa hay <a href="/es/meal-prep/">menús listos para la semana</a>. Seguimos traduciendo colección a colección; <a href="/recipes/">la biblioteca completa, {es_n(n_rec)} fichas, está en inglés</a>.</p>{q_box("es")}<div id="rg">{grouped(cards_es, "es")}</div><script src="/s.js" defer></script>',
              None, "es", {"en": "/recipes/", "es": "/es/recetas/"})
         urls.append("/es/recetas/")
     missing = sorted({x[0] for rid in ES for c in details[rid]["c"] for x in c[2] if x[0] not in ING and not re.match(r"^(cooked |total )?yield", x[0], re.I)})
