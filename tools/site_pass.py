@@ -6,7 +6,7 @@ The home page asks one question, "how many are you cooking for?". 2 to 8 shows t
 decides which one is seen. Fuego lives in the professional part only.
 
 Styles and scripts are plain files in tools/pass/: pass.css goes last into s.css, nav.js into h.js, home.js and cook.js are pages' own."""
-import html, json, os, shutil
+import html, json, os, re, shutil
 
 import site_extra as X
 import site_global as G
@@ -201,6 +201,14 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
     calc = f'<section class="shf"><div class="sh"><h2>{T["calc"][1]}</h2><p>{t["calp"]}</p></div><div class="shw2"><ul>{shelf}</ul></div></section>'
     end = (f'<section class="two2"><div class="ap"><div><h2>{t["app"]}</h2><p>{t["appp"]}</p>{apps}</div><span class="ph"><img src="/img/app-week.webp" alt="{t["appi"][0]}" width="560" height="871" loading="lazy" decoding="async"><img src="/img/app-shop.webp" alt="{t["appi"][1]}" width="560" height="871" loading="lazy" decoding="async"></span></div><div><h2>{t["kit"]}</h2><p>{t["kitp"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div></section>')
     return hero + nx + lib + calc + f'<div class="cdx">{countdown}</div>' + end + '<script src="/s.js" defer></script><script src="/home.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>'
+
+
+_HOT = re.compile(r"(?:[≥≤] ?)?\d[\d½¼¾⅓⅔.,]*(?:(?: ?[–-] ?| to | a )\d[\d½¼¾⅓⅔.,]*)?[\s\u00a0](?:°C|minutes?|minutos?|min|hours?|horas?|h)(?![\wáéíóú])|[½¼¾][\s\u00a0](?:hour|hora|h)\b")
+
+
+def hot(text):
+    """Times and temperatures stand out in a step, so the cook finds them at a glance."""
+    return _HOT.sub(lambda m: f"<b>{m.group(0)}</b>", text)
 
 
 def big_pictures(root, out):

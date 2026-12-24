@@ -20,7 +20,7 @@ T = {
                ing="Ingredients for 4", how="Method", eve="On the evening", eve2="To serve", serve="Serve with", keep="How it keeps", fr="Fridge", fz="Freezer", re="Reheat", two="Two days at 5 °C or colder", days="{n} days at 5 °C or colder", mon="{m} months at −18 °C", mon1="1 month at −18 °C",
                nofz="Not this one: eat it within the days above", no2="We keep this one for the fridge only", ret="Once, to 75 °C all through", cool="Cool it within 2 hours, in shallow boxes.", store="Storage",
                nut="In one portion", nc=["Calories", "Protein", "Fat", "Carbohydrate"], nn="An estimate from the ingredients, without the side dish.", al="Allergens", none="none of the 14", lab="Check the labels of what you buy.",
-               card="The professional tech card of this dish, with every gram", week="Part of a week", like="More that uses the same food", app="Open this recipe in the free app", print="Print the recipe", appn="It counts the portions, puts the dish into your week and writes the shopping list.",
+               card="The professional tech card of this dish, with every gram", week="Part of a week", like="More that uses the same food", app="Put this dish into your week", appb="Open the recipe in the free app", cook="Cook mode", por="Portions", segn="The times in the method are for 4 portions. For 6 or 8 take a wider pot and add a few minutes.", print="Print the recipe", appn="The free app writes one shopping list for all your dinners and reminds you what to thaw.",
                src="Written from a Toquebook tech card in plain words.", cat=dict(b="Breakfast", s="Dessert", d="Dinner"), yl="4 portions", act="hands-on", pp="g of protein a portion", ff="Freezes for {f}", kw="meal prep, make ahead", qf="Keeps two days in the fridge and {f} in the freezer.", q2="Keeps two days in the fridge.", qd="Keeps {n} days.", mo="{m} months", mo1="1 month"),
     "es": dict(all="Las {n} recetas de casa", weeks="Todos los menús", h1="Recetas de meal prep: {n} platos que aguantan", title="Recetas de meal prep: {n} platos que aguantan | Toquebook",
                desc="{n} recetas para cocinar con antelación: cenas, desayunos y algo dulce, con gramos, cucharadas, proteína, calorías y cuánto aguanta cada una.",
@@ -31,7 +31,7 @@ T = {
                ing="Ingredientes para 4", how="Preparación", eve="Por la noche", eve2="Para servir", serve="Servir con", keep="Cómo se conserva", fr="Nevera", fz="Congelador", re="Recalentar", two="Dos días a 5 °C o menos", days="{n} días a 5 °C o menos", mon="{m} meses a −18 °C", mon1="1 mes a −18 °C",
                nofz="Este no: cómelo en los días de arriba", no2="Este plato lo dejamos solo para la nevera", ret="Una sola vez, a 75 °C en el centro", cool="Enfríalo en menos de 2 horas, en recipientes bajos.", store="Conservación",
                nut="En una ración", nc=["Calorías", "Proteína", "Grasa", "Hidratos de carbono"], nn="Es una estimación según los ingredientes, sin la guarnición.", al="Alérgenos", none="ninguno de los 14", lab="Revisa las etiquetas de lo que compras.",
-               card="La ficha técnica profesional de este plato, con cada gramo", week="Parte de una semana", like="Más platos con los mismos productos", app="Abrir esta receta en la app gratis", print="Imprimir la receta", appn="Calcula las raciones, pone el plato en tu semana y escribe la lista de la compra.",
+               card="La ficha técnica profesional de este plato, con cada gramo", week="Parte de una semana", like="Más platos con los mismos productos", app="Pon este plato en tu semana", appb="Abrir la receta en la app gratis", cook="Modo cocina", por="Raciones", segn="Los tiempos de la preparación son para 4 raciones. Para 6 u 8 usa una olla más ancha y añade unos minutos.", print="Imprimir la receta", appn="La app gratis escribe una sola lista de la compra para todas tus cenas y te recuerda qué descongelar.",
                src="Escrito a partir de una ficha técnica de Toquebook, en palabras sencillas.", cat=dict(b="Desayuno", s="Postre", d="Cena"), yl="4 raciones", act="de trabajo activo", pp="g de proteína por ración", ff="Aguanta {f} en el congelador", kw="meal prep, batch cooking, cocinar con antelación", qf="Aguanta dos días en la nevera y {f} en el congelador.", q2="Aguanta dos días en la nevera.", qd="Aguanta {n} días.", mo="{m} meses", mo1="1 mes"),
 }
 
@@ -94,6 +94,12 @@ def from_card(rid, lang, slug, root):
             else f'<p>¿Cocinas en casa? <a href="{u}">{n} para 4 en palabras sencillas</a>, con cucharadas y cuánto aguanta.</p>')
 
 
+def seg(base, label, people=0):
+    """The number of portions (or people) as four buttons; cook.js counts the amounts. base: what the page is written for."""
+    return (f'<div class="segr np"><span>{label}</span><div class="seg" role="group" aria-label="{label}" data-base="{base}"{" data-keep" if people else ""}>'
+            + "".join(f'<button type="button" value="{v}" aria-pressed="{"true" if v == base else "false"}">{v}</button>' for v in (2, 4, 6, 8)) + "</div></div>")
+
+
 def build(ctx, sets):
     e, page, urls = ctx["e"], ctx["page"], []
     more = json.load(open(os.path.join(ctx["root"], "tools/site-data/home-more.json"), encoding="utf-8"))
@@ -132,17 +138,19 @@ def build(ctx, sets):
             q = (t["qf"].format(f=mo) if d["fz"] else t["q2"]) if warm else t["qd"].format(n=round(d["kp"] / 24))
             f = dict(n=name, m=mins(d["min"]), a=mins(d["act"]), k=nu[3], p=nu[0], q=q); desc = describe(t, f, [x["n"][li].split(",")[0].split(" (")[0].lower() for x in d["i"] if not x["home"]])
             mine = words(d); like = sorted((x for x in alld if x is not d and bool(x.get("c")) == bool(d.get("c"))), key=lambda x: (-len(mine & words(x)) / (len(mine | words(x)) or 1), x["n"][0]))[:4]
-            weeks = "".join(f'<li><a href="{WEEK[lang]}{s["id"]}/"><b>{e(s["n"][li])}</b><small>{e(", ".join(x["n"][li] for x in s["dishes"]))}</small></a></li>' for s in ins)
+            weeks = "".join(f'<li><a href="{WEEK[lang]}{s["id"]}/"><img src="/img/dish/{next(x for x in s["dishes"] if x["id"] != d["id"])["art"]}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>{e(s["n"][li])}</b><small>{e(", ".join(x["n"][li] for x in s["dishes"]))}</small></span></a></li>' for s in ins[:4])
             side = f' {t["serve"]}: {e(d["d"][li])}.' if d["d"] else ""
-            body = (f'<p class="crumb"><a href="{PATHS[lang]}">{t["all"].format(n=n)}</a></p><div class="hhd"><div><h1>{e(name)}</h1><p class="lead">{t["lead1"].format(**f)}</p></div><img src="/img/dish/{d["art"]}.webp" alt="" width="180" height="180" decoding="async"></div>'
-                    f'<div class="hcols hone"><div><h2>{t["ing"]}</h2><ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul></div>'
-                    f'<div><h2>{t["how"]}</h2><ol>{"".join(f"<li>{e(x[li])}</li>" for x in d["s"])}</ol><h3>{t["eve"] if warm else t["eve2"]}</h3><p>{e(d["e"][li])}{side}</p></div></div>'
+            step = lambda x: ctx["hot"](e(x))
+            body = (f'<p class="crumb"><a href="{PATHS[lang]}">{t["all"].format(n=n)}</a></p><div class="hhd"><div><h1>{e(name)}</h1><p class="lead">{t["lead1"].format(**f)}</p><div class="acts"><button class="btn p" type="button" data-cook>{t["cook"]}</button><button class="btn pr" type="button" onclick="print()">{t["print"]}</button></div></div><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" fetchpriority="high" decoding="async"></div>'
+                    f'<div class="hcols hone"><div class="ingp"><h2>{t["ing"].replace("4", '<span data-x="1">4</span>')}</h2>{seg(4, t["por"])}<ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul><p class="segn" hidden>{t["segn"]}</p></div>'
+                    f'<div><h2>{t["how"]}</h2><ol>{"".join(f"<li>{step(x[li])}</li>" for x in d["s"])}</ol><h3>{t["eve"] if warm else t["eve2"]}</h3><p data-eve>{e(d["e"][li])}{side}</p>'
                     f'<h2>{t["keep"]}</h2>{"<p>" + t["cool"] + "</p>" if warm else ""}<ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b in keep)}</ul>'
                     f'<h2>{t["nut"]}</h2><ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{v}</b></li>" for a, v in zip(t["nc"], (f"{nu[3]} kcal", f"{nu[0]} g", f"{nu[1]} g", f"{nu[2]} g")))}<li><span>{t["al"]}</span><b>{e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}</b></li></ul><p class="note">{t["nn"]} {label}</p>'
-                    f'<p class="ponly">{ctx["base"].split("//")[1]}{u}</p><div class="np"><div class="acts"><a class="btn p" href="{APP}#h-{d["k"]}">{t["app"]}</a><button class="btn pr" type="button" onclick="print()">{t["print"]}</button></div><p class="note">{t["appn"]}</p>'
-                    + (f'<h2>{t["week"]}</h2><ul class="sets">{weeks}</ul>' if weeks else "")
+                    f'<p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div></div><div class="np">'
+                    + (f'<h2>{t["week"]}</h2><ul class="hl">{weeks}</ul>' if weeks else "")
                     + f'<h2>{t["like"]}</h2><ul class="hl">{"".join(map(row, like))}</ul>'
-                    + (f'<p><a href="{ctx["recipe_url"][d["id"]]}">{t["card"]}</a></p>' if d["id"] in ctx["recipe_url"] else "") + f'<p class="note">{t["src"]}</p></div>')
+                    f'<div class="cta"><h2>{t["app"]}</h2><p>{t["appn"]}</p><div class="acts"><a class="btn p" href="{APP}#h-{d["k"]}">{t["appb"]}</a></div></div>'
+                    + (f'<p class="ln"><a href="{ctx["recipe_url"][d["id"]]}">{t["card"]}</a></p>' if d["id"] in ctx["recipe_url"] else "") + f'<p class="note">{t["src"]}</p></div><script src="/cook.js" defer></script>')
             ld = {"@context": "https://schema.org", "@type": "Recipe", "name": name, "url": ctx["base"] + u, "image": [f'{ctx["base"]}/img/rich/{d["art"]}-{k}.jpg' for k in ("1x1", "4x3", "16x9")], "inLanguage": lang, "author": ctx["author"], "description": desc,
                   "recipeYield": ["4", t["yl"]], "totalTime": f'PT{d["min"]}M', "datePublished": PUBLISHED, "recipeCategory": t["cat"][d.get("c", "d")], "keywords": t["kw"],
                   "recipeIngredient": [f'{x["a"][li] or str(x["g"]) + " g"} {x["n"][li]}' for x in d["i"]], "recipeInstructions": [{"@type": "HowToStep", "text": x[li]} for x in d["s"]] + [{"@type": "HowToStep", "text": d["e"][li]}],

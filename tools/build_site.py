@@ -687,7 +687,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
-    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/home.js' in body and lang != "de": head = head.replace('<link rel="stylesheet"', PS.PRO_HEAD + '<link rel="stylesheet"', 1)
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js)
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
@@ -962,7 +962,7 @@ def main():
         fi = fidx.get(name)
         if fi is None or not by_folder.get(fi) or (lang == "es" and folders[fi][1] not in ESF): return None
         return re.sub(r"\s*\(.*\)$", "", fname_of(fi, lang)), cpath(fi, lang)
-    for f_, k_, js_ in (("h.js", "h", FIND_JS + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js"))):
+    for f_, k_, js_ in (("h.js", "h", FIND_JS + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js"))):
         open(os.path.join(OUT, f_), "w", encoding="utf-8").write(js_); V[k_] = h(js_.encode())
 
     TCOUNT = {}
@@ -1027,7 +1027,7 @@ def main():
                     amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"
                     if not y: ing_ld.append(f"{x[1]} {iname}")
                 trs.append(f'<tr{" class=y" if y else ""}><td>{e(iname)}</td>{amt}</tr>')
-            st = "".join(f'<li id="step-{sn + i + 1}">{P.units_nbsp(e(z))}</li>' for i, z in enumerate(csteps))
+            st = "".join(f'<li id="step-{sn + i + 1}">{PS.hot(P.units_nbsp(e(z)))}</li>' for i, z in enumerate(csteps))
             many = cname and len(d["c"]) > 1
             steps_ld += [{"@type": "HowToStep", "name": step_name(z), "text": (cname + ": " if many else "") + z, "url": f"{page_url}#step-{sn + i + 1}"} for i, z in enumerate(csteps)]
             sn += len(csteps)
@@ -1124,8 +1124,8 @@ def main():
         ) if ok][:2]
         nt = NOTES.get(rid, {}).get(lang)
         note_html = (f'<section class="cnote"><h2>{dict(en="Chef\'s note", es="Nota del chef")[lang]}</h2><p>{P.units_nbsp(e(nt))}</p></section>\n' if nt else "")
-        calc = (f'<h2>{dict(en="Kitchen calculators for this card", es="Calculadoras para esta ficha")[lang]}</h2><ul class="list">'
-                + "".join(f'<li><a href="{X.sp("tools", lang)}{X.C_TXT[k][lang]["slug"]}/">{e(X.C_TXT[k][lang]["h1"].split(":")[0])}</a></li>' for k in ck) + "</ul>")
+        calc = (f'<h2>{dict(en="Kitchen calculators for this card", es="Calculadoras para esta ficha")[lang]}</h2><p class="ln">'
+                + "".join(f'<a href="{X.sp("tools", lang)}{X.C_TXT[k][lang]["slug"]}/">{e(X.C_TXT[k][lang]["h1"].split(":")[0])}</a>' for k in ck) + "</p>")
         IA = dict(en=("Open in the app at {n} portions", "Grams for any batch, offline at the pass. Free, no ads."),
                   es=("Abrir en la app con {n} raciones", "Gramos para cualquier tanda, sin conexión en la cocina. Gratis, sin anuncios."))[lang]
         ing_app = (f'<div class="ingapp"><a class="btn p" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{IA[0].format(n=f'<span class="pc" data-n="{N}">{N}</span>')}</a>'
@@ -1134,16 +1134,14 @@ def main():
         jump = "".join(f'<a href="#{k}">{v}</a>' for k, v in (("ing", R["ing"]), ("met", R["method"]), ("alg", R["allergens"])) + ((("nut", R["nutr"]),) if nut else ()))
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
 <header class="rh"><div class="rht"><p class="ser">TQ-{rid[:5].upper()} · {e(fname.upper())} · BASE {N}</p><h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>{f'<div class="meta">{algc}</div>' if algc else ''}{f'<p class="yl">{e(yl)}</p>' if yl else ''}</div><img class="ico rhi" src="/img/dish/{pic}.webp" alt="" width="128" height="128"></header>
-{byline}
-<div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><span class="stp"><button class="pm" type="button" data-k="-1" aria-label="{SW[3]}">−</button><input id="px" type="number" min="1" max="5000" inputmode="numeric" value="{N}" data-n="{N}"><button class="pm" type="button" data-k="1" aria-label="{SW[4]}">+</button></span><span class="pre">{"".join(f'<button type="button" data-p="{x}">{x}</button>' for x in (10, 20, 50, 100, 250))}</span><span class="note">{R["scale"]}</span><span class="sact"><button class="btn sh" type="button" data-share="{e(SW[1])}">{SW[0]}</button><button class="btn pr" type="button" onclick="print()">{R["print"]}</button></span></div>
-<div class="acts cact"><button class="btn" type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div>
-<nav class="rj" aria-label="{SW[2]}">{jump}</nav>
+<div class="byr">{byline}<div class="qa"><button type="button" class="sh" data-share="{e(SW[1])}">{SW[0]}</button><button type="button" onclick="print()">{R["print"]}</button><button type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div></div>
+<div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><span class="stp"><button class="pm" type="button" data-k="-1" aria-label="{SW[3]}">−</button><input id="px" type="number" min="1" max="5000" inputmode="numeric" value="{N}" data-n="{N}"><button class="pm" type="button" data-k="1" aria-label="{SW[4]}">+</button></span><span class="pre">{"".join(f'<button type="button" data-p="{x}">{x}</button>' for x in (10, 20, 50, 100, 250))}</span><button class="btn p ckb" type="button" data-cook>{dict(en="Cook mode", es="Modo cocina")[lang]}</button></div>
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
-{SE.HR.from_card(rid, lang, slug, ROOT)}<h2 id="alg">{R["allergens"]}</h2>{alg_html}{nut.replace("<h2>", '<h2 id="nut">', 1)}
+{SE.HR.from_card(rid, lang, slug, ROOT)}<div class="fact"><div><h2 id="alg">{R["allergens"]}</h2>{alg_html}</div><div>{nut.replace("<h2>", '<h2 id="nut">', 1)}</div></div>
 {note_html}{calc}
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
-<script src="/s.js" defer></script>"""
+<script src="/s.js" defer></script><script src="/cook.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
         og = None
         if OG:
@@ -1397,7 +1395,7 @@ def main():
                 sample_url=recipe_url.get(SAMPLE_ID, "/recipes/"), plan_case="/plan/wedding-banquet-300-guests/", PACKS=PACKS, kit_url="/services/")
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
-    urls += SE.build(dict(page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=og_home.Poster(ROOT) if OG else None))  # ready sets for a week at home
+    urls += SE.build(dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=og_home.Poster(ROOT) if OG else None))  # ready sets for a week at home
     urls += PR.build(dict(gctx, root=ROOT))  # PR plan item 14: press kit
     urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
 

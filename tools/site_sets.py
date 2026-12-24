@@ -21,7 +21,7 @@ T = {
                title="Meal prep for the week: {n} plans with shopping lists", desc="{n} meal prep plans for home: three dishes, one printable shopping list and one cooking session planned by the minute. Dinner for five evenings.",
                st="{s}: meal prep plan and shopping list", sd="{d}. Cook once in {m}, eat for five evenings. Printable shopping list and cooking plan.",
                sl="{d}. {m} in the kitchen on Sunday, {a} of it hands-on, and dinner is ready from Monday to Friday.", all="All meal prep sets", week="The week", lunch="lunch", even="dinner", fz="from the freezer", fr="from the fridge",
-               buy="Shopping list", buyn="For 4 portions of each dish. That is five dinners and a lunch for two people; the app counts it for any number.", home="Check at home", plan="Cooking plan", plann="One cook, one oven, up to four pots. The dish that needs longest starts first and the others fill its waiting time.",
+               buy="Shopping list", buyn='For <span data-x="2">4</span> portions of each dish: five dinners and a lunch for <span data-x="1">2</span> people. Tick what is already at home.', people="People", run="Start the cooking day", ing2='Ingredients for <span data-x="2">4</span>', more="More weeks", segn="The plan is timed for 2 people. For 6 or 8 take wider pots and add about half an hour.", home="Check at home", plan="Cooking plan", plann="One cook, one oven, up to four pots. The dish that needs longest starts first and the others fill its waiting time.",
                ing="Ingredients for 4", how="Method", eve="On the evening", serve="Serve with", per="per portion", prot="protein", al="Allergens", none="none of the 14", card="The professional card with every gram", oven="oven {t} °C", wait="then {m} on its own",
                keep_h="How it keeps", keep="Cool the food within 2 hours, in shallow boxes. Two days go into the fridge at 5 °C or colder. The portions for Wednesday to Friday go into the freezer on the cooking day and thaw in the fridge the night before. Reheat once, to 75 °C all through.",
                src="Written from Toquebook tech cards. Calories and protein are an estimate from the ingredients. Check the labels of what you buy for allergens.", open="Open this set in the free app", cta="Let the app run the cooking day", ctap="It scales the set for your household, lets two people tick the shopping list from their own phones and calls out each step with timers. Free, no account, works offline.",
@@ -31,7 +31,7 @@ T = {
                title="Meal prep para la semana: {n} menús con lista de la compra", desc="{n} menús de meal prep para casa: tres platos, una lista de la compra para imprimir y una sesión de cocina planificada al minuto. Cena para cinco noches.",
                st="{s}: menú semanal y lista de la compra", sd="{d}. Cocina una vez en {m} y come cinco noches. Lista de la compra para imprimir.",
                sl="{d}. {m} en la cocina el domingo, {a} de trabajo activo, y la cena está lista de lunes a viernes.", all="Todos los menús", week="La semana", lunch="almuerzo", even="cena", fz="del congelador", fr="de la nevera",
-               buy="Lista de la compra", buyn="Para 4 raciones de cada plato. Son cinco cenas y un almuerzo para dos personas; la app lo calcula para cualquier número.", home="Mira si tienes en casa", plan="Plan de cocina", plann="Una persona, un horno, hasta cuatro ollas. Empieza el plato que más tarda y los otros llenan su espera.",
+               buy="Lista de la compra", buyn='Para <span data-x="2">4</span> raciones de cada plato: cinco cenas y un almuerzo para <span data-x="1">2</span> personas. Marca lo que ya tienes en casa.', people="Personas", run="Empezar a cocinar", ing2='Ingredientes para <span data-x="2">4</span>', more="Más semanas", segn="El plan está calculado para 2 personas. Para 6 u 8 usa ollas más anchas y suma una media hora.", home="Mira si tienes en casa", plan="Plan de cocina", plann="Una persona, un horno, hasta cuatro ollas. Empieza el plato que más tarda y los otros llenan su espera.",
                ing="Ingredientes para 4", how="Preparación", eve="Por la noche", serve="Servir con", per="por ración", prot="proteína", al="Alérgenos", none="ninguno de los 14", card="La ficha profesional con cada gramo", oven="horno {t} °C", wait="después {m} solo",
                keep_h="Cómo se conserva", keep="Enfría la comida en menos de 2 horas, en recipientes bajos. Dos días van a la nevera a 5 °C o menos. Las raciones de miércoles a viernes van al congelador el mismo día y se descongelan en la nevera la noche anterior. Recalienta una sola vez, a 75 °C en el centro.",
                src="Escrito a partir de las fichas técnicas de Toquebook. Las calorías y la proteína son una estimación según los ingredientes. Revisa los alérgenos en las etiquetas de lo que compras.", open="Abrir este menú en la app gratis", cta="Deja que la app lleve la sesión", ctap="Ajusta el menú a tu casa, deja que dos personas marquen la lista de la compra desde su móvil y canta cada paso con temporizadores. Gratis, sin cuenta, funciona sin conexión.",
@@ -170,6 +170,9 @@ ON_HOME = {"en": ("Cooking at home? Do it once for the week", "Pick a set of thr
            "es": ("¿Cocinas en casa? Hazlo una vez para toda la semana", "Elige un menú de tres cenas. Tienes una lista de la compra, un plan de cocina minuto a minuto y la cena lista para cinco noches.", "Los {n} menús de la semana", "{n} recetas de casa")}
 
 
+YEAR = {"en": ("/52-weeks/", "52 weeks of dinners"), "es": ("/es/52-semanas/", "52 semanas de cenas")}
+
+
 def set_card(s, lang, e):
     li, t = 0 if lang == "en" else 1, T[lang]
     return (f'<li><a href="{PATH[lang]}{s["id"]}/"><span class="di">' + "".join(f'<img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">' for d in s["dishes"])
@@ -219,7 +222,8 @@ def build(ctx):
         acts = lambda s: f'<div class="acts"><a class="btn p" href="{APP}#{"set-" + s["id"] if s else "sets"}">{t["open"] if s else {"en": "Choose a set in the free app", "es": "Elegir un menú en la app gratis"}[lang]}</a>{PRINT[lang] if s else ""}</div>'
         card = lambda s: set_card(s, lang, e)
         go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"]) if WEEK_ON_PLAY else f'<div class="acts"><a class="btn p" href="{APP}#set-{s["id"]}">{SOON[lang][0]}</a></div><p class="note">{SOON[lang][1]}</p>'
-        n = len(sets)
+        n = len(sets); at = {x["id"]: i for i, x in enumerate(sets)}
+        near = lambda s: [sets[(at[s["id"]] + i) % n] for i in range(1, 9)]  # the next eight: every week gets eight links, and a page is not a list of all 52
         page(PATH[lang], t["title"].format(n=n), t["desc"].format(n=n),
              f'<h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{acts(None)}{hub_links(lang)}<p><a href="{HR.PATHS[lang]}">{HR.T[lang]["all"].format(n=len(urls_home))}</a></p><ul class="sets">{"".join(map(card, sets))}</ul>'
              f'<h2>{t["hw"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["hws"])}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><p>{t["lib"]}</p>' + ('<p>Coming from Mealime? <a href="/mealime-alternative/">What is the same here and what is not</a>.</p>' if lang == "en" else ""),
@@ -233,15 +237,15 @@ def build(ctx):
         for s in sets:
             u = PATH[lang] + s["id"] + "/"; ds = s["dishes"]
             week = sorted((d, 0 if (k == 2 and d == 2) else 1, k) for k, days in enumerate(s["days"]) for d in days)
-            wk = "".join(f'<li><b>{DAY[lang][d]}</b><div>{e(ds[k]["n"][li])}<small>{t["even"] if ev else t["lunch"]}, {t["fr"] if d <= 2 else t["fz"]}</small></div></li>' for d, ev, k in week)
+            wk = "".join(f'<li><a href="#{ds[k]["k"]}"><b>{DAY[lang][d]}</b><img src="/img/dish/{ds[k]["art"]}.webp" alt="" width="128" height="128" decoding="async"><span>{e(ds[k]["n"][li])}</span><small>{t["even"] if ev else t["lunch"]}, {t["fr"] if d <= 2 else t["fz"]}</small></a></li>' for d, ev, k in week)
             buy = "".join(f'<div><h3>{SEC[lang][i]}</h3><ul>' + "".join(f'<li><span>{e(x["n"][li])}</span><b>{e(x["b"][li])}</b></li>' for x in xs) + "</ul></div>" for i, xs in enumerate(s["shop"]) if xs)
             if s["home"]: buy += f'<div><h3>{t["home"]}</h3><p>{e(", ".join(x[li] for x in s["home"]))}</p></div>'
-            plan = "".join(f'<li><time>{j["at"]}</time><div><b>{e(ds[j["d"]]["n"][li])}</b><br>{e(j["t"][li])}' + (f'<small>{", ".join(x for x in (t["oven"].format(t=j["oven"]) if j["oven"] else "", t["wait"].format(m=exact(j["wait"])) if j["wait"] else "") if x)}</small>' if j["wait"] or j["oven"] else "") + "</div></li>" for j in s["plan"])
+            plan = "".join(f'<li><time>{j["at"]}</time><div><b>{e(ds[j["d"]]["n"][li])}</b><br>{ctx["hot"](e(j["t"][li]))}' + (f'<small>{", ".join(x for x in (t["oven"].format(t=j["oven"]) if j["oven"] else "", t["wait"].format(m=exact(j["wait"])) if j["wait"] else "") if x)}</small>' if j["wait"] or j["oven"] else "") + "</div></li>" for j in s["plan"])
             rec, ld = "", []
             for d in ds:
                 amt = lambda x: e(x["a"][li] or f'{x["g"]} g') + (f'<small>{round(x["g2"])} g</small>' if x["a"][li] and x["g2"] >= 1 else "")
                 rec += (f'<section class="hdish" id="{d["k"]}"><div class="hh"><img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h2><a href="{HR.address(ctx, d, lang)}">{e(d["n"][li])}</a></h2><p class="note">{mins(d["min"])}, {mins(d["act"])} {t["act"]}. {d["nu"][3]} kcal, {d["nu"][0]} g {t["prot"]} {t["per"]}.</p></div></div>'
-                        f'<div class="hcols"><div><h3>{t["ing"]}</h3><ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul></div><div><h3>{t["how"]}</h3><ol>{"".join(f"<li>{e(x[li])}</li>" for x in d["s"])}</ol>'
+                        f'<div class="hcols"><div><h3>{t["ing2"]}</h3><ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul></div><div><h3>{t["how"]}</h3><ol>{"".join(f"<li>{ctx['hot'](e(x[li]))}</li>" for x in d["s"])}</ol>'
                         f'<h3>{t["eve"]}</h3><p>{e(d["e"][li])}{" " + t["serve"] + ": " + e(d["d"][li]) + "." if d["d"] else ""}</p><p class="note">{t["al"]}: {e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}.</p>'
                         + (f'<p class="np"><a href="{url[d["id"]]}">{t["card"]}</a></p>' if d["id"] in url else "") + "</div></div></section>")
                 ld.append({"@type": "ListItem", "position": len(ld) + 1, "name": d["n"][li], "url": ctx["base"] + HR.address(ctx, d, lang)})
@@ -249,11 +253,11 @@ def build(ctx):
             og = ctx["poster"] and f'og-site/sets/{lang}-{s["id"]}.jpg'
             if og: ctx["poster"].week(os.path.join(ctx["out"], og), s["n"][li], ONCE[lang].format(m=mins(s["min"])), [(d["n"][li], d["art"]) for d in ds])
             page(u, HR.brand(t["st"].format(**f)), t["sd"].format(**f),
-                 f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><div class="wkp"><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p>{acts(s)}'
-                 f'<h2>{t["week"]}</h2><ul class="wkd">{wk}</ul><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p><div class="buy">{buy}</div>'
-                 f'<h2 class="pg">{t["plan"]}</h2><p class="note">{t["plann"]}</p><ol class="mins">{plan}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><div class="pg">{rec}</div><p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div>'
+                 f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><div class="wkp"><div class="hhd"><div><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p><div class="acts"><button class="btn p" type="button" data-cook>{t["run"]}</button>{PRINT[lang]}</div></div></div>'
+                 f'<h2 class="vh">{t["week"]}</h2><div class="rl"></div><ul class="wkd">{wk}</ul><section class="slip"><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p>{HR.seg(2, t["people"], 1)}<div class="buy">{buy}</div></section>'
+                 f'<h2 class="pg">{t["plan"]}</h2><p class="note">{t["plann"]}</p><p class="segn np" hidden>{t["segn"]}</p><ol class="mins">{plan}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><div class="pg">{rec}</div><p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div>'
                  f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{go(s)}</div>'
-                 f'<div class="np"><h2>{t["other"]}</h2><ul class="sets">{"".join(card(x) for x in sets if x is not s)}</ul><p class="note">{t["src"]}</p></div>',
+                 f'<div class="np"><h2>{t["more"]}</h2><ul class="sets">{"".join(card(x) for x in near(s))}</ul><p class="ln"><a href="{PATH[lang]}">{t["all"]}</a><a href="{YEAR[lang][0]}">{YEAR[lang][1]}</a></p><p class="note">{t["src"]}</p></div><script src="/cook.js" defer></script>',
                  {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}, lang, alts(s["id"] + "/"), og and f'{ctx["base"]}/{og}')
             urls.append(u)
     into_search(ctx, sets)
