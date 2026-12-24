@@ -21,9 +21,9 @@ nav.m a:hover{color:var(--acc)}
 .lng{display:flex;gap:0;margin-left:4px;font-size:14px}.lng a,.lng a:not([aria-current]){display:inline-flex;color:var(--muted);font-weight:600;min-width:32px;justify-content:center}.lng a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--acc)}
 .mb{display:none;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none}
 /* panels */
-.mp{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 26px 40px -28px rgba(0,0,0,.5)}.mp[hidden]{display:none}
+header.top .mp{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 26px 40px -28px rgba(0,0,0,.5)}header.top .mp[hidden]{display:none}
 header.top .mp>.w{display:flex;gap:40px;padding-block:22px 30px;align-items:flex-start}
-.mh{margin:0 0 6px;font:600 14px/1.3 var(--sans,Plex,Inter,sans-serif);color:var(--muted)}
+.mh:where(header.top *,dialog *,.so *){margin:0 0 6px;font:600 14px/1.3 var(--sans,Plex,Inter,sans-serif);color:var(--muted)}
 .mc ul{list-style:none;margin:0;padding:0}.mc{min-width:190px}.mc.mw{flex:1}.mc.mw ul{columns:3 190px;column-gap:28px}
 .mc li{margin:0;break-inside:avoid}.mc a{display:flex;align-items:center;min-height:38px;color:var(--ink);font-weight:500;font-size:16px;line-height:1.25;text-decoration:none}.mc a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
 .mc a[aria-current]{color:var(--acc);font-weight:700}
@@ -240,3 +240,7 @@ body{overflow-x:clip}main p>a.np,main dd a,footer a[href^=mailto]{text-decoratio
 .shg.hol small{display:block}.shg.hol img{max-width:200px}
 .lmod{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 48px;padding:22px 0 26px;border-top:1px solid var(--line)}.lmod h3{margin:0;font:700 24px/1.12 var(--head);font-stretch:75%;text-wrap:balance}.lmod .note{margin:8px 0 0}.lmod ul{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}.lmod li{break-inside:avoid;margin:0;padding:0 0 16px}.lmod li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}.lmod li a:hover{color:var(--acc)}.lmod small{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
 @media(max-width:1020px){.lmod{grid-template-columns:1fr;gap:14px}}@media(max-width:620px){.lmod ul{columns:1}.lmod li a{display:block;padding:4px 0}}
+/* price list on /services/: name and price, what you get, the button. Numbers of a table stand under their heads */
+ol.menu{background:var(--ticket);color:#1A1C1F;color-scheme:light;--ink:#1A1C1F;--bg:#fff;--surface:#EEF0F2;--ink2:#363A40;--muted:#5A5F66;--line:#C9CED3;border:0;border-radius:2px;padding:4px 28px;box-shadow:0 18px 30px -22px rgba(0,0,0,.5)}ol.menu h2{font-size:26px;line-height:1.1;text-wrap:balance}ol.menu .mp{font-size:18px}ol.menu li.free .mp{color:#B23A0A}
+@media(min-width:861px){ol.menu>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;gap:0 40px;padding:26px 0}ol.menu .mh{display:block;grid-row:1/3}ol.menu .ld{display:none}ol.menu .mp{display:block;margin-top:8px}ol.menu .md{margin:0}ol.menu .btn{grid-column:3;grid-row:1/3;align-self:center;margin:0;min-width:180px;justify-content:center;text-align:center}ol.menu .note{grid-column:2}}
+table.rt th.num{text-align:right}table.rt :is(th,td).num:first-child{text-align:left}
