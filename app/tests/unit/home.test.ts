@@ -16,8 +16,8 @@ describe("hard cheese", () => {
 describe("vegetables sold in bunches", () => {
   it("are counted by their own bunch, herbs by 30 g", () => {
     for (const s of D.sets) for (const e of shopping(dishes(s.id).map((dish) => ({ dish, p: 4 }))).secs.flat()) if (e.u === "bunch") expect(Number(/^\d+/.exec(buyText(e, "en"))![0]), s.id + " " + e.en).toBeLessThanOrEqual(3);
-    const chard = D.sets.flatMap((s) => shopping(dishes(s.id).map((dish) => ({ dish, p: 4 }))).secs.flat()).find((e) => e.en === "Swiss chard")!;
-    expect(buyText(chard, "en")).toBe("1 bunch");
+    const chard = { ...dishes("easter")[0], i: [[600, 1, "bunch", "", 3, "Swiss chard", "Acelgas"], [10, 1, "bunch", "", 4, "Dill", "Eneldo"]] } as never;
+    expect(shopping([{ dish: chard, p: 4 }]).secs.flat().map((e) => buyText(e, "en"))).toEqual(["1 bunch", "1 bunch"]);
   });
 });
 

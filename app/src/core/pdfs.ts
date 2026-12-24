@@ -267,7 +267,7 @@ function svcCard(doc: any, r: Recipe, d: Detail | null, top: number) {
   if (facts) { doc.text(pdfSafe(facts), M, y + 1); y += 8; }
   const has = r.algs.length > 0, al = has ? r.algs.map((a) => ALG[a]).join(", ") : "";
   if (has) doc.setFillColor(252, 233, 222); else doc.setFillColor(226, 241, 231);
-  const al2 = doc.splitTextToSize(pdfSafe(al || "No allergens from the list of 14"), W - 2 * M - 8); const bh = 8 + al2.length * 5.6; doc.roundedRect(M, y - 2, W - 2 * M, bh, 2.5, 2.5, "F");
+  const al2 = doc.splitTextToSize(pdfSafe(al || "None of the 14 allergens in the ingredients here. Check the labels of bought products."), W - 2 * M - 8); const bh = 8 + al2.length * 5.6; doc.roundedRect(M, y - 2, W - 2 * M, bh, 2.5, 2.5, "F");
   doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); if (has) doc.setTextColor(...ACC); else doc.setTextColor(46, 125, 79); doc.text("ALLERGENS", M + 4, y + 3.4); doc.setFontSize(12.5); doc.text(al2, M + 4, y + 9.2); y += bh + 5;
   const ing = svcIngr(d);
   if (ing.length) { doc.setTextColor(...INK); doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.text("CONTAINS", M, y); y += 4.6; doc.setFont("helvetica", "normal"); doc.setFontSize(10); const il = doc.splitTextToSize(pdfSafe(ing.join(", ")), W - 2 * M); const room = Math.max(1, Math.floor((top + H - 34 - y) / 4.6)); doc.text(il.slice(0, room), M, y); y += Math.min(il.length, room) * 4.6 + 3; }
