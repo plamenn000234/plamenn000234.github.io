@@ -90,3 +90,17 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - gulyas: 1.2 times the card's 350 ml.
 - revithada: canned chickpeas, so 1 hour 15 minutes at 170 °C instead of 4 hours at 150 °C; a tenth less oil.
 - chickenbarley: a quarter more chicken than the card; bread beside it instead of rye croutons.
+
+## Nordic, German, Filipino, fish without meat (10-north-fish.txt), 24.12.2026
+
+- Freezer: the cards of karjalan, kjottkaker, kohlrouladen, caldereta and afritada say nothing about it. `fz60` = 2 months at −18 °C, from the cold storage chart of foodsafety.gov (soups and stews 2 to 3 months, cooked meat 2 to 6 months).
+- karjalan: beef and pork without the lamb, 200 g of raw meat a head (the card has 283 g, so 640 kcal there and 463 here); 3 hours for 3 cm cubes, the card bakes 4 cm cubes for 4 hours. Ground allspice and pepper instead of whole.
+- kjottkaker: no brown cheese in the gravy and no pea stew (the peas soak overnight); 150 g of mince a head, as on the card.
+- lohikeitto, haddockchowder: cooked fish keeps two days, so both sit on Monday and Tuesday lunch.
+- pfeffer: a little less onion than beef; oil for lard. The gherkin is only a serving idea.
+- kohlrouladen: the head is boiled whole for 10 minutes, eight leaves; a cocktail stick for the string.
+- caldereta: passata from one 700 g bottle shared with afritada. The pâté is taken as pork.
+- afritada: boneless thighs, only green pepper (the red one goes into caldereta), so 25 minutes and not 40.
+- ginataang: green beans for yardlong beans, 75 g of prawns a head (the card has 50 g), one can of coconut milk.
+- funghi: dried sheets and a white sauce made in the pan; garlic added.
+- enchiladas: canned tomatoes, chipotle and cumin for the ancho and guajillo salsa, feta for queso fresco. The card freezes them raw for a month; here they are baked first, the 30 days stay.

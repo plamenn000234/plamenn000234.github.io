@@ -103,6 +103,7 @@ def main():
             n, _, extra = n.partition(" +")   # "dried apricots +12": an allergen the product usually has, though the plain food has none
             v = look(n)
             if v is None: errs.append(f"{at}: add to tools/nutrition.py: {n}"); continue
+            if set(v[3]) & FISH and x[4] not in (1, 5, 7) and "sauce" not in x[5].lower(): errs.append(f"{at}: {x[5]} belongs to the fish counter, section 1")
             k = x[0] / 400 * (0.7 if "bone-in" in n else 0.55 if "hock" in n else 1)
             for j in range(3): tot[j] += v[j] * k
             al |= set(v[3]) | ({int(extra)} if extra else set()); diet = min(diet, v[4])

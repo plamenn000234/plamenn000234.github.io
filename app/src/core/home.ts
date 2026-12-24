@@ -78,7 +78,7 @@ export function ingText(x: HomeIng, f: number, l: Lang): [string, string] {
 /** The kitchen amount and the grams (0 when the amount already says them). */
 export function ingAmount(x: HomeIng, f: number, l: Lang): [string, number] {
   const [g, q, u] = x; let a = amount(q * f, u, l);
-  if (l === "es" && u === "small" && /^(Cebolla|Zanahoria|Patata)/.test(x[6])) a = a.replace("pequeño", "pequeña");
+  if (l === "es" && u === "small" && /^(Cebolla|Zanahoria|Patata|Calabaza|Guindilla)/.test(x[6])) a = a.replace("pequeño", "pequeña");
   return [a, u === "ml" || u === "g" ? 0 : u === "pc" || u === "pinch" ? 0 : g * f];
 }
 /** "Brown them in {2 tbsp} oil" for these portions. */

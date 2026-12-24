@@ -5,7 +5,7 @@ export interface News { id: string; date: string; items: [title: string, text: s
 export const NEWS: News[] = [
   { id: "2026-12-shop", date: "December 2026", items: [
     ["Shop together", "My week, Shopping: send a link and tick the list from two phones. The other person needs no account.", "#week?v=2"],
-    ["Four sets for January", "More protein, meatballs three ways, beans and lentils, three pots of soup. That makes thirty sets.", "#sets"],
+    ["Eight more sets", "Meatballs, soups, beans and more protein, then Nordic, German and Filipino cooking, and fish without meat. That makes thirty-four sets.", "#sets"],
     ["What is in the fridge?", "Type a product, such as chicken or leek, and see every home dish that uses it. One tap puts it into your week.", "#dinners"],
   ] },
   { id: "2026-12-3.4", date: "December 2026", items: [
