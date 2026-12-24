@@ -12,7 +12,9 @@ export type HomeStep = [act: number, wait: number, oven: number, par: number, in
 export interface HomeDish { k: string; art: string; n: [string, string]; i: HomeIng[]; s: HomeStep[]; e: [string, string]; d: [string, string] | null; l: [string, string] | null; al: number[]; dt: number; /** meats and alcohol in it: p pork, b beef, l lamb, c chicken and turkey, f fish, a alcohol */ m: string; nu: [number, number, number, number]; fz: number; /** b breakfast, s something sweet: goes beside a week of dinners, not in place of one */ c?: "b" | "s"; /** hours in the fridge when the card allows more than two days */ kp?: number; /** sides that suit it, the usual one first */ sd?: string[] }
 export interface HomeSet { id: string; n: [string, string]; x: [string, string]; r: [string, string, string] }
 /** `r` by library card id, `sd` = quick sides cooked that evening, by slug. */
-export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish> }
+/** 52 weeks: which set belongs to which ISO week, north and south of the equator; `w` = the occasion of a week in the year `yr`. */
+export interface YearPlan { yr: number; n: string[]; s: string[]; w: Record<string, [string, string]>; wn?: Record<string, [string, string]>; ws?: Record<string, [string, string]> }
+export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish>; y?: YearPlan }
 
 /** The recipes are written for this many portions. */
 export const BASE = 4;
@@ -44,8 +46,11 @@ const WORD: Record<string, [one: string, many: string, uno: string, muchos: stri
   cup: ["cup", "cups", "taza", "tazas"], quart: ["quart", "quarts", "cuarto de galón", "cuartos de galón"], large: ["large", "large", "grande", "grandes"], small: ["small", "small", "pequeño", "pequeños"], cm: ["cm", "cm", "cm", "cm"], pc: ["", "", "", ""],
 };
 const five = (x: number) => (x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x)));
+/** Spanish writes decimals with a comma: "1,25 kg". */
+export const comma = (s: string, l: Lang) => (l === "es" ? s.replace(/(\d)\.(?=\d)/g, "$1,") : s);
 /** An amount in kitchen words: "2 cloves", "1½ tbsp", "350 ml". Whole things are bought and cut in halves, spoons in quarters. */
-export function amount(q: number, u: string, l: Lang): string {
+export const amount = (q: number, u: string, l: Lang): string => comma(amount0(q, u, l), l);
+function amount0(q: number, u: string, l: Lang): string {
   if (!q) return "";
   if (region() === "us" && ["ml", "l", "g", "cm"].includes(u)) return usAmount(q, u, l);
   if (u === "l" && q < 1) { q *= 1000; u = "ml"; }
@@ -72,7 +77,8 @@ function usAmount(q: number, u: string, l: Lang): string {
   return n + " " + WORD[w][(l === "es" ? 2 : 0) + (/^(1|½|¼|¾)$/.test(n) ? 0 : 1)];
 }
 /** One ingredient row as two texts: what to measure, and the weight beside it ("" when the first already says it). */
-export function ingText(x: HomeIng, f: number, l: Lang): [string, string] {
+export function ingText(x: HomeIng, f: number, l: Lang): [string, string] { const [a, b] = ingText0(x, f, l); return [comma(a, l), comma(b, l)]; }
+function ingText0(x: HomeIng, f: number, l: Lang): [string, string] {
   const [a, g] = ingAmount(x, f, l), us = region() === "us", lb = usWeight(x[0] * f);
   // nobody counts out 24 spoons of sugar: over 8 it is weighed, and in the US measured in cups
   const sp = x[1] * f / (x[2] === "tsp" ? 3 : x[2] === "tbsp" ? 1 : Infinity);
@@ -120,7 +126,8 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
   secs.forEach((s) => s.sort(by)); home.sort(by); return { secs, home };
 }
 /** What to take from the shelf: whole cans, whole onions, else grams rounded up. */
-export function buyText(e: ShopLine, l: Lang): string {
+export const buyText = (e: ShopLine, l: Lang): string => comma(buyText0(e, l), l);
+function buyText0(e: ShopLine, l: Lang): string {
   const us = region() === "us", up = (g: number) => us ? usWeight(g, true) || frac(g / 28.35, 0.5) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : g < 5 && e.id ? Math.max(1, Math.round(g)) : Math.ceil(g / 5 - 1e-6) * 5) + " g");
   if (e.u === "bunch") return amount(Math.max(1, Math.round(e.g / 30)), "bunch", l);
   if (e.u === "ml" && e.q) return e.q >= 1000 && !us ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);

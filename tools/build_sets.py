@@ -36,6 +36,14 @@ FISH = {2, 4, 14}
 errs = []
 
 
+def year(ids):
+    """Which set belongs to which ISO week (tools/sets/year.json: north, south = 52 ids, why = {week: [EN, ES]}, whyNorth and whySouth for one half of the world)."""
+    y = json.load(open(os.path.join(ROOT, "tools/sets/year.json"), encoding="utf-8"))
+    for k in ("north", "south"):
+        if sorted(y[k]) != sorted(ids): errs.append(f"year.json {k}: every set has to stand there once (tools/year_check.py says which does not)")
+    return {"yr": y["year"], "n": y["north"], "s": y["south"], "w": y["why"], "wn": y.get("whyNorth", {}), "ws": y.get("whySouth", {})}
+
+
 def num(s):
     m = re.fullmatch(r"(\d+(?:\.\d+)?)?([½¼¾])?", s)
     return (float(m[1] or 0) + FR.get(m[2], 0)) if m and s else None
@@ -148,7 +156,7 @@ def main():
             if rid in recs and not recs[rid].get("fz"): errs.append(f"{s['id']}: {recs[rid]['k']} must freeze")
     if errs: raise SystemExit("\n".join(errs))
     for c in [*recs.values(), *sides.values()]: c.pop("_nu"); c.pop("_at"); c.pop("_fz"); c.pop("_kp"); c.pop("_st"); c.pop("id")
-    out = json.dumps({"sets": sets, "r": recs, "sd": sides}, ensure_ascii=False, separators=(",", ":")) + "\n"
+    out = json.dumps({"sets": sets, "r": recs, "sd": sides, "y": year([s["id"] for s in sets])}, ensure_ascii=False, separators=(",", ":")) + "\n"
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     if "--check" in sys.argv:
         if out != old: raise SystemExit("app/src/core/sets.json is out of date: run python3 tools/build_sets.py")

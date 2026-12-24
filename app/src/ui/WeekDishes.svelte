@@ -77,7 +77,7 @@
   .ln { padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
   .lt { display: flex; align-items: center; gap: 12px; min-width: 0; } .lt a { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--ink); } .lt b { font: 600 18px/1.2 var(--f-display); } small { font-size: 13.5px; color: var(--muted); }
   .x { flex: none; align-self: flex-start; width: 44px; height: 44px; margin: -6px -10px 0 0; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); display: grid; place-items: center; }
-  .dy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .lk { border: 0; background: none; min-height: 44px; padding: 0 6px; color: var(--accent); font-size: 14.5px; font-weight: 600; }
+  .dy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .lk { flex: none; border: 0; background: none; min-height: 44px; padding: 0 6px; color: var(--accent); font-size: 14.5px; font-weight: 600; }
   .pc { justify-self: start; padding: 0; } .dd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .dd button { min-height: 44px; padding: 0; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink-2); font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
   .dd button[aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); } .dd .dk[aria-pressed="true"] { color: #1A1C1F; }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, nf } from "../core/i18n.svelte";
   // Learning games: #challenge (weekly, also by link from a chef), #blitz (60 seconds) and #badges (with a shareable cook card).
   import { onDestroy } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -65,7 +65,7 @@
     g.fillStyle = "#9AA2AC"; g.font = F(600, 30); g.fillText("COOK CARD", 80, 250);
     g.fillStyle = "#FFFFFF"; g.font = F(800, 84); g.fillText(v.name || "Toquebook cook", 80, 350, 920);
     g.fillStyle = "#FF9A5C"; g.font = F(700, 54); g.fillText(rk.name, 80, 440, 920);
-    const stats: [string, string][] = [[X.toLocaleString("en"), "XP"], [String(nPass), "tests passed"], [String(Object.keys(v.done).length), "lessons"], [String(Math.max(G().best, streakSafe())), "best streak"]];
+    const stats: [string, string][] = [[nf(X), "XP"], [String(nPass), "tests passed"], [String(Object.keys(v.done).length), "lessons"], [String(Math.max(G().best, streakSafe())), "best streak"]];
     stats.forEach(([n, l], i) => { const x = 80 + (i % 2) * 470, y = 540 + Math.floor(i / 2) * 190; g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.roundRect(x, y, 450, 160, 28); g.fill(); g.fillStyle = "#FFC58F"; g.font = F(800, 70); g.fillText(n, x + 34, y + 92); g.fillStyle = "#AEB5BE"; g.font = F(500, 30); g.fillText(l, x + 34, y + 136); });
     g.fillStyle = "#9AA2AC"; g.font = F(600, 30); g.fillText(`BADGES · ${got.length} OF ${BADGES.length}`, 80, 990);
     got.slice(0, 12).forEach((b, i) => { const x = 120 + (i % 6) * 150, y = 1090 + Math.floor(i / 6) * 140; g.fillStyle = "#1C2026"; g.beginPath(); g.arc(x, y, 56, 0, 7); g.fill(); g.strokeStyle = "#E0A84A"; g.lineWidth = 5; g.stroke(); g.fillStyle = "#FF8A4C"; g.font = F(800, b.mark.length > 2 ? 30 : 40); g.textAlign = "center"; g.fillText(b.mark, x, y + 14); g.textAlign = "left"; });
@@ -120,7 +120,7 @@
     {/if}
   {:else}
     {@const X = xp()}{@const rk = rank(X)}{@const n = BADGES.filter((b) => b.got()).length}
-    <div class="head"><p class="eyebrow">{rk.name} · {X.toLocaleString("en")} {tx("XP")}</p><h1>{tx("Badges")}</h1></div>
+    <div class="head"><p class="eyebrow">{rk.name} · {nf(X)} {tx("XP")}</p><h1>{tx("Badges")}</h1></div>
     <p class="note">{n} of {BADGES.length}{tx(". They come from lessons, tests, the card of the day, the weekly challenge, blitz and holiday packs.")}</p>
     <div class="bgrid">{#each BADGES as b (b.id)}{@const ok = b.got()}<div class="bd" class:off={!ok}><i>{b.mark}</i><b>{b.name}</b><small>{b.how}</small></div>{/each}</div>
     <section class="sec card pad team"><b>{tx("Cook card")}</b><p class="note">{tx("A picture with your rank, XP, tests and badges for your CV or social media.")}</p>

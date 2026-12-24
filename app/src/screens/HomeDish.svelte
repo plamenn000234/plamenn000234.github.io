@@ -10,6 +10,7 @@
   import { ROOT, byId } from "../core/catalog";
   import { minText } from "../core/cardinfo";
   import { withUS } from "../core/region";
+  import { fits, serveFits } from "../core/eat";
   import { haptic, toast } from "../core/ui.svelte";
   import { notIn } from "../core/weekText";
   import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
@@ -51,8 +52,8 @@
     <section><h2>{tx("Method")}</h2>
       <ol>{#each h.s as s, i (i)}<li class:got={got.has("s" + i)}><button class="n" aria-label="{tx('Step')} {i + 1}" aria-pressed={got.has("s" + i)} onclick={() => tick("s" + i)}>{i + 1}</button><p><Timed text={withUS(fill(loc([s[5], s[6]], lang.v), f, lang.v))} ctx={loc(h.n, lang.v)} /></p></li>{/each}</ol>
       {#if !side && !h.c && sizeNote(f)}<p class="note sz">{tx(sizeNote(f))}</p>{/if}
-      {#if h.e}<div class="eve ticket"><h3>{tx(h.c ? "To serve" : "On the evening")}</h3><p><Timed text={withUS(fill(loc(h.e, lang.v), f, lang.v))} ctx={loc(h.n, lang.v)} /></p>{#if h.d}<p class="sv">{tx("Serve with")}: {loc(h.d, lang.v)}</p>{/if}
-        {#if h.sd && home.d}<p class="sds">{#each h.sd as k (k)}{#if home.d.sd[k]}<a href="#h-{k}?p={p}">{loc(home.d.sd[k].n, lang.v)}</a>{/if}{/each}</p>{/if}</div>{/if}
+      {#if h.e}<div class="eve ticket"><h3>{tx(h.c ? "To serve" : "On the evening")}</h3><p><Timed text={withUS(fill(loc(h.e, lang.v), f, lang.v))} ctx={loc(h.n, lang.v)} /></p>{#if h.d && serveFits(h.d[0], eat.v)}<p class="sv">{tx("Serve with")}: {loc(h.d, lang.v)}</p>{/if}
+        {#if h.sd && home.d}<p class="sds">{#each h.sd as k (k)}{#if home.d.sd[k] && fits(home.d.sd[k], eat.v)}<a href="#h-{k}?p={p}">{loc(home.d.sd[k].n, lang.v)}</a>{/if}{/each}</p>{/if}</div>{/if}
     </section>
   </div>
   <section class="keep">{#if h.c}<h2>{tx("Keeping it")}</h2><p>{tx("It keeps for")} {Math.floor((h.kp || 48) / 24)} {tx("days")}{h.l ? "" : ", " + withUS(tx("in the fridge at 5 °C or colder"))}.{#if h.fz}{" "}{tx("It freezes well: thaw it overnight in the fridge.")}{/if}</p>
