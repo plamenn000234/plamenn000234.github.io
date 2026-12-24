@@ -13,10 +13,10 @@ export async function reminderList(): Promise<Reminder[]> {
   const { coolDue, prepDays, gamesOn } = await import("./shift");
   if (r.cool !== false) for (const c of coolDue()) if (c.at > Date.now()) out.push({ k: "cool-" + c.id + (c.first ? "a" : "b"), t: hm(c.at), d: ymd(c.at), title: (c.first ? "90-minute" : "6-hour") + " cooling check", body: c.food + ": probe it now. It should be " + c.max + " °C or below.", url: "#haccp" });
   if (r.week !== false) try {
-    const { wk, loadWeek, homeParts } = await import("./weekState.svelte");
+    const { wk, loadWeek, toBuy } = await import("./weekState.svelte");
     if (wk.v.items.length) {
-      const L = await loadWeek(), got = new Set(wk.v.done), { shopping } = await import("./home"), { weekReminders } = await import("./weekRemind");
-      out.push(...weekReminders(wk.v, L, shopping(homeParts()).secs.flat().filter((e) => !got.has("h:" + e.k)).length));
+      const L = await loadWeek(), { weekReminders } = await import("./weekRemind");
+      out.push(...weekReminders(wk.v, L, toBuy().left));
     }
   } catch { /* offline before the week was ever opened: the next start plans it */ }
   out.push(...(await prepDays(r.prep)));

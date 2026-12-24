@@ -13,10 +13,10 @@
   import { recipeOfDay } from "../core/daypick";
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
-  import { home, homeParts, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
+  import { home, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
-  import { homeTime, loc, shopping } from "../core/home";
+  import { homeTime, loc } from "../core/home";
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
   import { lifeConsent } from "../core/life";
@@ -34,7 +34,8 @@
   const sessionN = $derived(tasks.filter((t) => t.kind === "cook" && t.r.home).length);
   const got = $derived(new Set(w.done));
   // before the cooking day: what is still to buy; after the last evening: time for the next set
-  const left = $derived.by(() => { void JSON.stringify(w.items); void home.d; return live && off <= 0 ? shopping(homeParts()).secs.flat().filter((e) => !got.has("h:" + e.k)).length : 0; });
+  const left = $derived.by(() => { void JSON.stringify(w.items); void home.d; return live && off <= 0 ? toBuy().left : 0; });
+  const plan = $derived.by(() => { void JSON.stringify(w.items); void home.d; return weekDishes().filter((x) => x.r.home).length > 1; });
   const cookDay = $derived(dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long" }));
   const cooked = $derived(tasks.some((t) => t.kind === "cook" && t.r.home) && tasks.every((t) => t.kind !== "cook" || got.has(t.k)));
   function tick(k: string) { w.done = got.has(k) ? w.done.filter((x) => x !== k) : [...w.done, k]; wk.save(); }
@@ -58,8 +59,9 @@
       {#if sessionN > 1 && !cooked}<div class="big"><b>{tx("Today you cook")}</b><p>{tasks.filter((t) => t.kind === "cook").map((t) => plainName(t.r)[0]).join(", ")}</p><Button kind="pri" icon="flame" href="#session">{tx("Cook minute by minute")}</Button>{#if left}<a class="al" href="#week?v=2">{tx("Shopping list")}: {left} {tx("left to buy")}</a>{/if}</div>
       {:else if cooked}<div class="big"><b>{tx("The week is cooked")}</b><p>{tx("Pack it, write the day on every box, and you are free until dinner.")}</p><Button href="#week">{tx("Boxes and labels")}</Button></div>{/if}
       <ul>{#each tasks as t (t.k)}{#if !(sessionN > 1 && t.kind === "cook" && t.r.home)}{@const sd = t.kind === "warm" ? sideOf(home.d, w, t.r.id) : null}{@const mw = t.kind === "warm" ? mealWord(w, t) : ""}<li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick(t.k)}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button><div><a href={taskHref(t)}><b>{plainName(t.r)[0]}</b><small>{mw ? cap(mw) + ". " : ""}{taskText(t)}</small></a>{#if sd}<a class="sd" href="#h-{sd.k}?p={t.n}">+ {loc(sd.n, lang.v)}<small>{minText(homeTime(sd).total)}</small></a>{/if}</div></li>{/if}{/each}</ul>
+      {#if left && !cooked && sessionN < 2 && tasks.some((t) => t.kind === "cook" && !got.has(t.k))}<a class="al" href="#week?v=2">{tx("Shopping list")}: {left} {tx("left to buy")}</a>{/if}
     {:else if live && off < 0 && left}<div class="big"><b>{tx("Buy the food")}</b><p>{tx("You cook on")} {cookDay}. {left} {tx("left to buy")}.</p><Button kind="pri" href="#week?v=2">{tx("Shopping list")}</Button></div>
-    {:else if live && off < 0}<div class="big"><b>{tx("Everything is bought")}</b><p>{tx("You cook on")} {cookDay}. {tx("See what goes on the stove first.")}</p><Button kind="pri" href="#session">{tx("See the cooking plan")}</Button></div>
+    {:else if live && off < 0}<div class="big"><b>{tx("Everything is bought")}</b><p>{tx("You cook on")} {cookDay}. {#if plan}{tx("See what goes on the stove first.")}{/if}</p><Button kind="pri" href={plan ? "#session" : "#week"}>{tx(plan ? "See the cooking plan" : "Open my week")}</Button></div>
     {:else if live && next.length}<div class="big"><b>{tx("Nothing planned today")}</b><p>{tx("The next dinner is below.")}</p><Button href="#week">{tx("Open my week")}</Button></div>
     {:else}<div class="big"><b>{tx(w.items.length ? "This week is over" : "Cook once, eat all week")}</b><p>{tx("Pick three dishes, cook them in one go and have dinner ready for five evenings.")}</p><Button kind="pri" href="#sets">{tx("Choose a set")}</Button></div>{/if}
     {#if next.length}<div class="nx">{#each next as x (x.r.id + x.day)}<a href="#week" title={plainName(x.r)[0]}><DayDot date={dayOf(w.start, x.day)} /><span>{plainName(x.r)[0]}</span>{#if x.l}<small>{tx("lunch")}</small>{/if}</a>{/each}</div>{/if}

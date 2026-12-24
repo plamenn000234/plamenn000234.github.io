@@ -51,3 +51,29 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - overnight: honey and milk as on the card, no vanilla. chiapots: mango on the day, as on the card.
 - eggmuffins: whole eggs only (the card has extra whites). Kept two days in the fridge like the dinners with meat, the rest frozen.
 - Days in the fridge come from the card (at most 5); dishes with meat keep the home limit of two days.
+
+## Asian, eastern Mediterranean, without gluten, cheaper cuts (07-asia-levant.txt), 24.12.2026
+
+- Freezer: the cards of bokho, charsiu, tavuksote and beefbeans say nothing about it. `fz60` = 2 months at −18 °C, from the cold storage chart of foodsafety.gov (soups and stews 2 to 3 months, cooked meat 2 to 6 months).
+- bokho: sweet paprika for annatto seeds, 30 minutes in the marinade instead of 2 hours. One 500 ml carton of coconut water covers this dish and gingerchicken.
+- charsiu: no Shaoxing wine (16 ml would open a bottle, so no sulphites either) and no dark soy; 30 minutes in the marinade, the card asks for 12 to 24 hours. 200 g of raw pork a head, as on the card; cooked to 75 °C, the card says 72 °C.
+- gingerchicken: 60 g of ginger, the card has 80 g for 4.
+- lambpeas: chopped tomatoes for passata, half a can, the other half goes into tavuksote.
+- tavuksote: tomato paste and sweet paprika for biber salçası.
+- maghmour: a dinner portion of about 1.3 times the card's 200 g mezze, less oil. The card keeps it for 5 days, at home it is two like every dinner.
+- tarragonchicken: thighs without skin and more sauce mustard; 12 (sulphites) is kept for the mustards, as on the card.
+- beefbeans: canned beans; 100 g of beef a head, the card has 70 g; tomato paste, paprika and chilli flakes for the pepper paste and pul biber.
+- mushroomgratin: 1.35 times the card's 180 g because it is the whole dinner; more milk, less cream; not pressed.
+- nogluten: no dish and no usual side of this set has cereals with gluten in the list. Labels still have to be checked, the app says so on every recipe.
+- polishbeans: canned beans, water for the vegetable stock (no celery).
+- shchi: boneless beef, fresh mushrooms for dried ceps, no parsley root.
+- kedjenou: one mild red chilli for Scotch bonnets; foil under the lid instead of the flour paste, so there is no gluten.
+
+## More breakfasts and sweets (08-more-breakfast-sweet.txt), 24.12.2026
+
+- No rice puddings: the cards keep them for three or four days, but the advice for homes in the UK is to eat cooked rice within a day.
+- peanutbars: 50 g a bar, the oats are toasted in a pan.
+- spinachfilo: more spinach and feta, feta for sirene, no baking soda.
+- oatcookies: two cookies a head, one yolk for the third of an egg; 12 (sulphites) added for the raisins.
+- polentacake: a third of the card's cake, 1½ eggs; sugar instead of icing sugar in the syrup.
+- bakedapples: no vanilla in the yoghurt.

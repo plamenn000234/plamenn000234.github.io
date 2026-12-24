@@ -1,0 +1,242 @@
+#! Home sets 23-26 (24.12.2026): Asian, eastern Mediterranean, without gluten, cheaper cuts. Differences from the cards are in NOTES.md.
+#! fz60 after the names: the card says nothing about the freezer, the stew or roast freezes for 2 months (foodsafety.gov, 2 to 3 months for stews).
+
+%% asian | Asian comfort | Sabores de Asia | Vietnamese beef stew, char siu pork and ginger chicken | Guiso vietnamita de ternera, cerdo char siu y pollo al jengibre
+
+=== bokho | 399e73ae | hotpot | Vietnamese beef stew with lemongrass | Guiso vietnamita de ternera con hierba limón | fz60
+800 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin
+20 | 4 tsp | 6 | Fish sauce | Salsa de pescado | fish sauce
+10 | 2 tsp p | 5 | Sugar | Azúcar
+2 | 1 tsp | 6 | Five-spice powder | Cinco especias chinas en polvo | five-spice powder
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+40 | 2 stick | 3 | Lemongrass | Hierba limón (citronela) | lemongrass
+70 | 2 large | 3 | Shallots | Chalotas | shallots
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+2 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+300 | 300 ml | 5 | Coconut water | Agua de coco | coconut water
+2 | 2 pc | 6 | Star anise | Anís estrellado | star anise
+2 | 1 pc p | 6 | Cinnamon stick | Rama de canela | cinnamon stick
+300 | 3 large | 3 | Carrots | Zanahorias | carrot
+20 | 1½ tbsp p | 6 | Sunflower oil | Aceite de girasol
+3 | ½ tsp p | 6 | Salt | Sal
+> 10+30 1,2,3,4,5,6,7 | Cut the beef into 4 cm pieces. Mix it with the fish sauce, sugar, five-spice, grated garlic and ginger and the bruised lemongrass. Leave it in the fridge for 30 minutes. | Corta la ternera en trozos de 4 cm. Mézclala con la salsa de pescado, el azúcar, las cinco especias, el ajo y el jengibre rallados y la hierba limón machacada. Déjala en la nevera 30 minutos.
+> 12+0 1,8,9,10,15 | Brown the beef in the oil in two batches. Add the sliced shallots, tomato paste and paprika and fry for 3 minutes. | Dora la ternera en el aceite en dos tandas. Añade las chalotas en rodajas, el concentrado de tomate y el pimentón y sofríe 3 minutos.
+> 2+100 7,11,12,13,16 | Pour in the coconut water and {350 ml} of water. Add the lemongrass, star anise, cinnamon and salt. Cover and simmer for 1 hour 40 minutes. | Vierte el agua de coco y {350 ml} de agua. Añade la hierba limón, el anís estrellado, la canela y la sal. Tapa y cuece a fuego lento 1 hora y 40 minutos.
+> 4+25 14 | Add the carrots in thick slices. Simmer for 25 minutes more, until the beef is tender. Take out the lemongrass, star anise and cinnamon. | Añade las zanahorias en rodajas gruesas. Cuece 25 minutos más, hasta que la ternera esté tierna. Retira la hierba limón, el anís y la canela.
+@ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
++ Rice, lime and Thai basil or coriander | Arroz, lima y albahaca tailandesa o cilantro
+
+=== charsiu | 9487ef06 | roast | Char siu, Chinese honey roast pork | Char siu, cerdo asado con miel | fz60
+800 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
+50 | 3 tbsp | 6 | Hoisin sauce | Salsa hoisin | hoisin sauce
+35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+25 | 2 tbsp p | 5 | Sugar | Azúcar
+2 | 1 tsp | 6 | Five-spice powder | Cinco especias chinas en polvo | five-spice powder
+8 | 2 clove | 3 | Garlic | Ajo
+40 | 2 tbsp p | 5 | Honey | Miel
+> 8+30 1,2,3,4,5,6 | Cut the pork into strips about 5 cm thick. Mix everything else except the honey, with the garlic grated. Coat the pork and leave it in the fridge for 30 minutes, or overnight if you can. | Corta el cerdo en tiras de unos 5 cm de grosor. Mezcla todo lo demás menos la miel, con el ajo rallado. Cubre el cerdo y déjalo en la nevera 30 minutos, o toda la noche si puedes.
+> 3+25 o200 1 | Put the pork on a rack over a tray with {200 ml} of water. Roast at 200 °C for 25 minutes. Keep the marinade that is left. | Pon el cerdo en una rejilla sobre una bandeja con {200 ml} de agua. Asa a 200 °C 25 minutos. Guarda el adobo que sobre.
+> 3+20 o200 1 | Turn the strips and brush them with the marinade, then throw the rest away. Roast for 20 minutes more at 200 °C, until the pork is 75 °C inside. | Da la vuelta a las tiras y píntalas con el adobo; tira lo que quede. Asa 20 minutos más a 200 °C, hasta que el cerdo esté a 75 °C por dentro.
+> 3+5 o230 7 | Brush the pork with the honey. Roast at 230 °C for 5 minutes, until it shines and the edges turn dark. Watch it, honey burns fast. | Pinta el cerdo con la miel. Asa a 230 °C 5 minutos, hasta que brille y los bordes se oscurezcan. Vigílalo, la miel se quema enseguida.
+> 4+10 1 | Rest it for 10 minutes, then slice it across the grain. Pour the juices from the tray over the slices. | Déjalo reposar 10 minutos y córtalo en lonchas contra la fibra. Riega las lonchas con los jugos de la bandeja.
+@ Cover the slices, add a spoon of water and reheat until steaming all through. | Tapa las lonchas, añade una cucharada de agua y recalienta hasta que humeen por completo.
++ Rice and greens | Arroz y verdura verde
+
+=== gingerchicken | aeda27af | wok | Vietnamese ginger and caramel chicken | Pollo vietnamita con jengibre y caramelo
+800 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+28 | 1½ tbsp | 6 | Fish sauce | Salsa de pescado | fish sauce
+45 | 3½ tbsp p | 5 | Sugar | Azúcar
+35 | 1 large | 3 | Shallot | Chalota | shallots
+12 | 3 clove | 3 | Garlic | Ajo
+1.5 | ½ tsp p | 6 | Black pepper | Pimienta negra
+60 | 10 cm | 3 | Ginger | Jengibre
+18 | 4 tsp p | 6 | Sunflower oil | Aceite de girasol
+200 | 200 ml | 5 | Coconut water | Agua de coco | coconut water
+30 | 2 | 3 | Spring onions | Cebolletas | spring onion
+> 10+30 1,2,3,4,5,6 | Cut the chicken into 4 cm pieces. Mix it with the fish sauce, a quarter of the sugar, the chopped shallot and garlic and the pepper. Leave it in the fridge for 30 minutes. | Corta el pollo en trozos de 4 cm. Mézclalo con la salsa de pescado, un cuarto del azúcar, la chalota y el ajo picados y la pimienta. Déjalo en la nevera 30 minutos.
+> 5+0 ~ 7,10 | Meanwhile peel the ginger and cut it into fine sticks. Slice the spring onions. | Mientras tanto, pela el jengibre y córtalo en bastones finos. Corta las cebolletas en rodajas.
+> 6+0 3,7,8 | Heat the oil and the rest of the sugar in a wide pan. Do not stir. When it is dark amber, add the ginger for 30 seconds. Take care, caramel spits. | Calienta el aceite con el resto del azúcar en una sartén ancha, sin remover. Cuando esté de color ámbar oscuro, añade el jengibre 30 segundos. Cuidado, el caramelo salpica.
+> 5+20 1,9 | Add the chicken and turn it in the caramel for 4 minutes. Pour in the coconut water and simmer uncovered for 20 minutes, until the sauce is thick and the chicken is 75 °C inside. | Añade el pollo y dale vueltas en el caramelo 4 minutos. Vierte el agua de coco y cuece destapado a fuego lento 20 minutos, hasta que la salsa espese y el pollo esté a 75 °C por dentro.
+> 1+0 10 | Stir in the spring onions. | Incorpora las cebolletas.
+@ Reheat in a covered pan with a spoon of water until steaming all through. | Recalienta en una sartén tapada con una cucharada de agua hasta que humee por completo.
++ Rice and cucumber | Arroz y pepino
+
+%% levant | Eastern Mediterranean | Mediterráneo oriental | Lamb with peas, Turkish chicken and an aubergine stew | Cordero con guisantes, pollo a la turca y guiso de berenjena
+
+=== lambpeas | d8cef849 | pot | Lamb, pea and carrot stew | Guiso de cordero con guisantes y zanahoria
+500 | | 0 | Boneless lamb shoulder | Paletilla de cordero sin hueso | lamb shoulder
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+150 | 1 large | 3 | Onion | Cebolla
+12 | 3 clove | 3 | Garlic | Ajo
+35 | 2 tbsp | 5 | Tomato paste | Concentrado de tomate
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+170 | 2 | 3 | Carrots | Zanahorias | carrot
+400 | | 3 | Frozen peas | Guisantes congelados | peas
+2 | 1 tsp | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+12 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+7 | 1¼ tsp p | 6 | Salt | Sal
+> 10+0 1,2,12 | Cut the lamb into 3 cm pieces, dry it and season with half the salt. Brown it in the oil in two batches. | Corta el cordero en trozos de 3 cm, sécalo y sálalo con la mitad de la sal. Dóralo en el aceite en dos tandas.
+> 10+0 3,4,5 | Add the chopped onion and cook for 8 minutes. Add two thirds of the chopped garlic and the tomato paste and fry for 2 minutes. | Añade la cebolla picada y cocínala 8 minutos. Añade dos tercios del ajo picado y el concentrado de tomate y sofríe 2 minutos.
+> 2+60 6,9,10,12 | Pour in the tomatoes and {330 ml} of water. Add the allspice, cinnamon and the rest of the salt. Cover and simmer for 1 hour. | Vierte el tomate y {330 ml} de agua. Añade la pimienta de Jamaica, la canela y el resto de la sal. Tapa y cuece a fuego lento 1 hora.
+> 3+15 7 | Add the carrots in 1 cm pieces and simmer for 15 minutes. | Añade las zanahorias en trozos de 1 cm y cuece 15 minutos.
+> 2+8 4,8,11 | Add the peas and simmer for 8 minutes, until the lamb is tender. Stir in the chopped coriander and the rest of the garlic. | Añade los guisantes y cuece 8 minutos, hasta que el cordero esté tierno. Incorpora el cilantro picado y el resto del ajo.
+@ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
++ Rice or bulgur | Arroz o bulgur
+
+=== tavuksote | 958a3f37 | pan | Turkish chicken with peppers and mushrooms | Pollo a la turca con pimientos y champiñones | fz60
+700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+150 | 1 large | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+160 | 1 | 3 | Green pepper | Pimiento verde | green pepper
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+200 | | 3 | Mushrooms | Champiñones | mushrooms
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+2 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
+7 | 1¼ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 12+0 1,2,12 | Cut the chicken into 3 cm pieces and season with half the salt. Brown it in the oil over high heat in two batches. | Corta el pollo en trozos de 3 cm y sálalo con la mitad de la sal. Dóralo en el aceite a fuego fuerte en dos tandas.
+> 10+0 3,4,5,6,7 | Add the sliced onion and chopped garlic for 3 minutes. Add the sliced peppers and quartered mushrooms and fry for 5 minutes. | Añade la cebolla en tiras y el ajo picado 3 minutos. Añade los pimientos en tiras y los champiñones en cuartos y saltea 5 minutos.
+> 2+15 8,9,10,11,12,13 | Stir in the tomatoes, tomato paste, paprika, thyme, pepper and the rest of the salt. Simmer for 15 minutes, until the sauce is thick and the chicken is 75 °C inside. | Incorpora el tomate, el concentrado, el pimentón, el tomillo, la pimienta y el resto de la sal. Cuece a fuego lento 15 minutos, hasta que la salsa espese y el pollo esté a 75 °C por dentro.
+@ Reheat in a pan until it bubbles all through. | Recalienta en una sartén hasta que hierva por completo.
++ Bulgur or rice, yoghurt | Bulgur o arroz, yogur
+
+=== maghmour | 1e3259ad | aubergine | Aubergine and chickpea stew with mint | Guiso de berenjena y garbanzos con menta
+750 | 3 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
+240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
+150 | 1 large | 3 | Onion | Cebolla
+16 | 4 clove | 3 | Garlic | Ajo
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+54 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+2 | 2 tsp | 6 | Dried mint | Menta seca | dried mint
+6 | 1 tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 7+25 o220 1,7,9 | Cut the aubergines into 3 cm pieces. Toss them on a large tray with half the oil and half the salt. Roast at 220 °C for 25 minutes, until golden. | Corta las berenjenas en trozos de 3 cm. Mézclalas en una bandeja grande con la mitad del aceite y la mitad de la sal. Asa a 220 °C 25 minutos, hasta que se doren.
+> 9+0 ~ 3,4,7 | Meanwhile cook the sliced onion and garlic in the rest of the oil for 8 minutes, until soft. | Mientras tanto, cocina la cebolla y el ajo en láminas en el resto del aceite 8 minutos, hasta que estén tiernos.
+> 2+10 ~ 2,5,6,9 | Add the tomatoes, tomato paste, rinsed chickpeas and the rest of the salt. Simmer for 10 minutes. | Añade el tomate, el concentrado, los garbanzos enjuagados y el resto de la sal. Cuece a fuego lento 10 minutos.
+> 2+15 1,8,10 | Fold in the aubergines. Cover and simmer for 15 minutes, until soft but whole. Stir in the mint and pepper. | Incorpora las berenjenas. Tapa y cuece a fuego lento 15 minutos, hasta que estén tiernas pero enteras. Añade la menta y la pimienta.
+@ Eat it at room temperature or reheat until steaming. It tastes better the next day. | Tómalo a temperatura ambiente o recalienta hasta que humee. Al día siguiente está más rico.
++ Bread or bulgur | Pan o bulgur
+
+%% nogluten | Without gluten | Sin gluten | Mustard chicken, beef with white beans and a mushroom gratin | Pollo a la mostaza, ternera con alubias y gratén de champiñones
+
+=== tarragonchicken | ad6b3821 | herb | Mustard chicken with tarragon | Pollo a la mostaza con estragón
+800 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+40 | 2½ tbsp | 6 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+30 | 2 tbsp | 6 | Wholegrain mustard | Mostaza en grano | wholegrain mustard +12
+8 | 2 clove | 3 | Garlic | Ajo
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+40 | 1 large | 3 | Shallot | Chalota | shallots
+5 | 3 sprig | 4 | Tarragon | Estragón | tarragon, fresh
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+5 | 2 tsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+7 | 1¼ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 6+30 1,2,4,5,10,11 | Mix half the Dijon mustard with half the oil, the grated garlic, salt and pepper. Coat the chicken and leave it in the fridge for 30 minutes. | Mezcla la mitad de la mostaza de Dijon con la mitad del aceite, el ajo rallado, la sal y la pimienta. Cubre el pollo y déjalo en la nevera 30 minutos.
+> 2+25 o200 1 | Spread the chicken on a tray. Roast at 200 °C for 25 minutes, until it is 75 °C inside. | Extiende el pollo en una bandeja. Asa a 200 °C 25 minutos, hasta que esté a 75 °C por dentro.
+> 8+0 5,6,9 | Fry the chopped shallot in the rest of the oil for 3 minutes. Add {200 ml} of water and the juices from the tray and simmer for 3 minutes. Stir the cornflour into a spoon of cold water, add it and stir until the sauce thickens. | Sofríe la chalota picada en el resto del aceite 3 minutos. Añade {200 ml} de agua y los jugos de la bandeja y cuece 3 minutos. Disuelve la maicena en una cucharada de agua fría, añádela y remueve hasta que la salsa espese.
+> 2+0 1,2,3,7,8 | Take the sauce off the heat. Stir in both mustards, the chopped tarragon and the lemon juice. Pour it over the chicken. | Retira la salsa del fuego. Incorpora las dos mostazas, el estragón picado y el zumo de limón. Viértela sobre el pollo.
+@ Cover and reheat gently until the chicken is hot all through. If the sauce is too thick, add a spoon of water. | Tapa y recalienta a fuego suave hasta que el pollo esté caliente por completo. Si la salsa está muy espesa, añade una cucharada de agua.
++ Boiled potatoes and green beans | Patatas cocidas y judías verdes
+
+=== beefbeans | a9270f16 | potjie | Turkish beef with white beans | Alubias blancas con ternera a la turca | fz60
+400 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
+480 | 2 can d | 5 | White beans | Alubias blancas | white beans, cooked
+150 | 1 large | 3 | Onion | Cebolla
+28 | 2 tbsp | 2 | Butter | Mantequilla
+35 | 2 tbsp | 5 | Tomato paste | Concentrado de tomate
+4 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+0.8 | ½ tsp p | 6 | Chilli flakes | Copos de chile
+6 | 1 tsp p | 6 | Salt | Sal
+> 10+0 1,4 | Cut the beef into 2 cm cubes and brown it in the butter in two batches. | Corta la ternera en dados de 2 cm y dórala en la mantequilla en dos tandas.
+> 10+0 3,5,6,7 | Add the chopped onion and cook for 8 minutes. Add the tomato paste, paprika and chilli flakes and fry for 1 minute. | Añade la cebolla picada y cocínala 8 minutos. Añade el concentrado de tomate, el pimentón y los copos de chile y sofríe 1 minuto.
+> 2+75 8 | Pour in {600 ml} of water and add the salt. Cover and simmer for 1 hour 15 minutes, until the beef is almost tender. | Vierte {600 ml} de agua y añade la sal. Tapa y cuece a fuego lento 1 hora y 15 minutos, hasta que la ternera esté casi tierna.
+> 3+20 2 | Rinse the beans and add them. Simmer uncovered for 20 minutes, until the sauce is thick. | Enjuaga las alubias y añádelas. Cuece destapado 20 minutos, hasta que la salsa espese.
+@ Reheat in a pan with a little water until it bubbles for a few minutes. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos.
++ Rice and pickles | Arroz y encurtidos
+
+=== mushroomgratin | dd238c34 | porcini | Potato and mushroom gratin | Gratén de patata y champiñones
+900 | 5 large | 3 | Waxy potatoes | Patatas de carne firme | potato
+250 | | 3 | Mushrooms | Champiñones | mushrooms
+80 | 1 small | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+20 | | 2 | Butter | Mantequilla
+200 | 200 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+200 | 200 ml | 2 | Milk | Leche | milk
+80 | | 2 | Gruyère or cheddar, grated | Queso gruyer o cheddar rallado | gruyere
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
+0.4 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+9 | 1½ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 10+0 2,3,4,5 | Fry the sliced mushrooms in half the butter over high heat until dry and brown. Add the sliced onion and the chopped garlic for 3 minutes. | Saltea los champiñones en láminas en la mitad de la mantequilla a fuego fuerte hasta que se sequen y se doren. Añade la cebolla en tiras y el ajo picado 3 minutos.
+> 12+0 1,6,7,9,10,11,12 | Peel the potatoes and slice them 2–3 mm thin. Do not rinse them. Heat the cream and milk with the thyme, nutmeg, salt and pepper until steaming and mix in the potatoes. | Pela las patatas y córtalas en rodajas de 2–3 mm. No las enjuagues. Calienta la nata y la leche con el tomillo, la nuez moscada, la sal y la pimienta hasta que humeen y mezcla las patatas.
+> 6+0 1,2,5,8 | Butter a 20 × 25 cm dish. Lay in half the potatoes, all the mushrooms and the rest of the potatoes. Pour over the cream and scatter the cheese on top. | Unta con mantequilla una fuente de 20 × 25 cm. Pon la mitad de las patatas, todos los champiñones y el resto de las patatas. Vierte la nata y reparte el queso por encima.
+> 1+50 o180 | Cover with foil and bake at 180 °C for 50 minutes. | Tapa con papel de aluminio y hornea a 180 °C 50 minutos.
+> 1+20 o180 | Take off the foil and bake for 20 minutes more, until golden and a knife goes in easily. Rest it for 10 minutes. | Quita el papel y hornea 20 minutos más, hasta que se dore y un cuchillo entre con facilidad. Déjalo reposar 10 minutos.
+@ Cut into squares and reheat in the oven at 170 °C for about 15 minutes, until hot in the middle. | Corta en cuadrados y recalienta en el horno a 170 °C unos 15 minutos, hasta que esté caliente en el centro.
++ Green salad | Ensalada verde
+
+%% budget | Cheaper cuts, big pots | Cortes baratos, ollas grandes | Beans with sausage, cabbage soup and chicken legs | Alubias con salchicha, sopa de col y muslos de pollo
+
+=== polishbeans | ab4a2c1a | pot | Polish baked beans with sausage | Alubias a la polaca con salchicha ahumada
+720 | 3 can d | 5 | White beans | Alubias blancas | white beans, cooked
+100 | | 0 | Smoked bacon | Beicon ahumado | smoked bacon
+250 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage
+150 | 1 large | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+5 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+0.6 | ¼ tsp | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+2 | 2 tsp p | 6 | Dried marjoram or oregano | Mejorana u orégano seco | marjoram, dried
+7 | 1½ tsp p | 5 | Sugar | Azúcar
+3 | ½ tsp p | 6 | Salt | Sal
+> 12+0 2,3,4,5 | Fry the diced bacon until the fat runs. Add the chopped onion and garlic and cook for 5 minutes. Add the sausage in half-moons and fry for 5 minutes. | Fríe el beicon en dados hasta que suelte la grasa. Añade la cebolla y el ajo picados y cocina 5 minutos. Añade la salchicha en medias lunas y dórala 5 minutos.
+> 3+10 6,7,8,9,10 | Stir in the tomato paste and paprika. Add the tomatoes, {200 ml} of water, the bay leaves and allspice. Simmer for 10 minutes. | Incorpora el concentrado y el pimentón. Añade el tomate, {200 ml} de agua, el laurel y la pimienta de Jamaica. Cuece a fuego lento 10 minutos.
+> 3+20 1,11,12,13 | Rinse the beans and add them. Simmer for 20 minutes. Season with the marjoram, sugar and salt and take out the bay leaves. | Enjuaga las alubias y añádelas. Cuece a fuego lento 20 minutos. Sazona con la mejorana, el azúcar y la sal y retira el laurel.
+@ Reheat in a pan with a little water until it bubbles for a few minutes. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos.
++ Rye bread | Pan de centeno
+
+=== shchi | b643e3b5 | soup | Sauerkraut and beef soup | Sopa de chucrut con ternera
+350 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin
+400 | 400 g | 5 | Sauerkraut, drained | Chucrut escurrido | sauerkraut
+250 | 2 large | 3 | Potatoes | Patatas | potato
+150 | | 3 | Mushrooms | Champiñones | mushrooms
+100 | 1 | 3 | Onion | Cebolla
+80 | 1 | 3 | Carrot | Zanahoria
+8 | 2 clove | 3 | Garlic | Ajo
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+4 | ¾ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 8+90 1,10,11 | Cut the beef into 2 cm cubes. Cover it with {1300 ml} of cold water, bring it to the boil and skim it. Add the bay leaves and salt, cover and simmer for 1 hour 30 minutes. | Corta la ternera en dados de 2 cm. Cúbrela con {1300 ml} de agua fría, llévala a ebullición y retira la espuma. Añade el laurel y la sal, tapa y cuece a fuego lento 1 hora y 30 minutos.
+> 5+40 ~ 2,8,9 | Meanwhile fry the sauerkraut in half the oil for 5 minutes. Stir in the tomato paste and a ladle of the beef broth, cover and cook gently for 40 minutes. | Mientras tanto, rehoga el chucrut en la mitad del aceite 5 minutos. Incorpora el concentrado de tomate y un cazo del caldo de la carne, tapa y cocina a fuego suave 40 minutos.
+> 14+0 ~ 3,4,5,6,9 | Cut the potatoes into 2 cm cubes. Fry the chopped onion, carrot and mushrooms in the rest of the oil for 8 minutes. | Corta las patatas en dados de 2 cm. Sofríe la cebolla, la zanahoria y los champiñones picados en el resto del aceite 8 minutos.
+> 2+15 3,4,5,6 | Add the potatoes and the fried vegetables to the beef and simmer for 15 minutes. | Añade las patatas y las verduras a la carne y cuece a fuego lento 15 minutos.
+> 3+15 2,7,12 | Add the sauerkraut, chopped garlic and pepper. Simmer for 15 minutes, until the beef is tender. | Añade el chucrut, el ajo picado y la pimienta. Cuece a fuego lento 15 minutos, hasta que la ternera esté tierna.
+@ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
++ Soured cream, dill and rye bread | Nata agria, eneldo y pan de centeno
+
+=== kedjenou | c6b2cb64 | potjie | Pot-steamed chicken with aubergine and tomato | Pollo en su jugo con berenjena y tomate
+1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
+150 | 1 large | 3 | Onion | Cebolla
+300 | 3 | 3 | Tomatoes | Tomates | tomato
+250 | 1 | 3 | Aubergine (eggplant) | Berenjena | aubergine
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+5 | 1 small | 3 | Red chilli | Guindilla roja | red chilli
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+9 | 1½ tsp p | 6 | Salt | Sal
+> 12+0 1,2,3,4,5,6,7,8,9,10,11 | Cut the chicken legs through the joint. Cut the vegetables into 3 cm pieces and chop the garlic, ginger and chilli. Put everything in a heavy pot with the thyme, bay leaves and salt. No water and no oil. | Corta los muslos por la articulación. Corta las verduras en trozos de 3 cm y pica el ajo, el jengibre y la guindilla. Pon todo en una olla pesada con el tomillo, el laurel y la sal. Sin agua ni aceite.
+> 3+75 1 | Cover the pot with foil and press the lid on tightly. Cook over low heat for 1 hour 15 minutes. Shake the pot every 10 minutes and do not open it, the chicken cooks in its own juice. It is ready at 75 °C inside. | Cubre la olla con papel de aluminio y aprieta bien la tapa. Cocina a fuego bajo 1 hora y 15 minutos. Agita la olla cada 10 minutos sin abrirla: el pollo se hace en su propio jugo. Está listo a 75 °C por dentro.
+@ Reheat in a covered pan until it bubbles all through. | Recalienta en una olla tapada hasta que hierva por completo.
++ Rice or couscous | Arroz o cuscús

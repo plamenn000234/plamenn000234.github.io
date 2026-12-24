@@ -8,14 +8,14 @@
   import AddDish from "./AddDish.svelte";
   import SwapSheet from "./SwapSheet.svelte";
   import PickSheet from "./PickSheet.svelte";
-  import { R, type Recipe } from "../core/catalog";
+  import { D, R, type Recipe } from "../core/catalog";
   import { toast } from "../core/ui.svelte";
   import { loc, homeTime } from "../core/home";
-  import { fits, options, sides } from "../core/eat";
+  import { cardFits, fits, options, sides } from "../core/eat";
   import { minText } from "../core/cardinfo";
   import { eat, edit, home, inWeek, setHome, setSide, swapDish, toggleExtra, toggleWeek, weekDishes, wk } from "../core/weekState.svelte";
   import { DAYS, dayOf, keepHours, mealsOf, plainName, reach, weekKit } from "../core/week";
-  import { dayName, sideOf } from "../core/weekText";
+  import { dayName, notEaten, sideOf } from "../core/weekText";
   let { onfirst }: { onfirst?: () => void } = $props();
   const w = $derived(wk.v), d = $derived(home.d);
   const list = $derived.by(() => { void JSON.stringify(w.items); return weekDishes(); });
@@ -42,7 +42,8 @@
   // ideas: home recipes that share the shopping first, then library dishes that keep, need no special equipment and use easy products
   const near = $derived(d ? options(d, w.items.map((x) => x.id), [1, 3], eat.v).slice(0, 4).map((id) => ({ id, h: d.r[id] })) : []);
   const common = (() => { const n = new Map<number, number>(); for (const r of R) for (const [pi] of r.lines) n.set(pi, (n.get(pi) || 0) + 1); return n; })();
-  const pool = $derived(R.filter((r) => r.w[0] === 2 && (r.w[1] >= 48 || r.w[2]) && !r.w[3] && (r.tg[0] === 4 || r.tg[0] === 3) && r.kcal >= 250 && r.kcal <= 900 && !r.mine && r.lines.length > 4 && !r.algs.some((a) => eat.v.al.includes(a)) && r.lines.every(([pi]) => (common.get(pi) || 0) >= 30)));
+  const names = D.products.map((x) => x[0]);
+  const pool = $derived(R.filter((r) => r.w[0] === 2 && (r.w[1] >= 48 || r.w[2]) && !r.w[3] && (r.tg[0] === 4 || r.tg[0] === 3) && r.kcal >= 250 && r.kcal <= 900 && !r.mine && r.lines.length > 4 && cardFits(r, names, eat.v) && r.lines.every(([pi]) => (common.get(pi) || 0) >= 30)));
   let seed = $state(Math.floor(Date.now() / 864e5));
   const ideas = $derived.by(() => { const n = pool.length; if (!n) return []; const s = new Set<Recipe>(); for (let i = 0; s.size < Math.min(6, n) && i < 60; i++) { const r = pool[(seed * 7919 + i * 1427) % n]; if (!inWeek(r.id)) s.add(r); } return [...s]; });
   const xs = $derived(d ? (["b", "s"] as const).map((c) => ({ t: tx(c === "b" ? "Breakfast" : "Something sweet"), rows: Object.entries(d.r).filter(([, h]) => h.c === c && fits(h, eat.v)).map(([id, h]) => ({ id, h, on: inWeek(id), good: h.kp && h.kp >= 72 ? tx("keeps") + " " + nDays(h.kp) : "" })) })) : []);
@@ -54,6 +55,7 @@
     <div class="dy">{#each days as x (x)}<DayDot date={dayOf(w.start, x)} size={30} />{/each}<button class="lk" aria-expanded={open === r.id} onclick={() => (open = open === r.id ? "" : r.id)}>{tx(open === r.id ? "Close" : "Change days")}</button></div>
     {#if open === r.id}<div class="dd" role="group" aria-label={tx("Evenings")}>{#each DAYS as x (x)}<button aria-pressed={days.includes(x)} class:dk={[2, 6].includes(dayOf(w.start, x).getDay())} style:--c="var(--d{dayOf(w.start, x).getDay()})" onclick={() => day(r.id, x)}>{dayName(w.start, x)}</button>{/each}</div>{#if d?.r[r.id]}<button class="lk pc" onclick={() => setHome(r.id, !r.home)}>{tx(r.home ? "Use the professional card" : "Use the plain home recipe")}</button>{/if}{/if}
     <p class="st">{story(r, days)}</p>
+    {#if notEaten(r)}<p class="no">{tx("You said you do not eat")}: {notEaten(r)}.</p>{/if}
     {#if twice(r, days)}<p class="note">{tx("It keeps")} {reach(r) ? nDays(keepHours(r)) : tx("only in the freezer")}: {tx("later evenings need a second batch.")}</p>{/if}
     {#if kit.length}<p class="note">{tx("The method uses")}: {kit.map((k) => tx(k)).join(", ")}</p>{/if}
     <div class="ac">{#if d && !r.home?.c}<button onclick={() => (swap = r.id)}><Icon name="shuffle" size={15} />{tx("Swap dish")}</button><button class:on={!!sd} onclick={() => (side = r.id)}><Icon name={sd ? "check" : "plus"} size={15} />{sd ? loc(sd.n, lang.v) : tx("Add a side")}</button>{/if}</div>
@@ -78,6 +80,7 @@
   .pc { justify-self: start; padding: 0; } .dd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .dd button { min-height: 44px; padding: 0; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink-2); font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
   .dd button[aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); } .dd .dk[aria-pressed="true"] { color: #1A1C1F; }
+  .no { font-size: 14px; font-weight: 600; color: var(--warn); line-height: 1.45; }
   .st { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
   .ac { display: flex; flex-wrap: wrap; gap: 8px; } .ac button:not(.lk) { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14.5px; font-weight: 600; } .ac .on > :global(svg) { color: var(--ok); }
   .ex { width: 100%; display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 16px 4px; border: 0; background: none; color: var(--ink); text-align: left; box-shadow: inset 0 1.5px 0 var(--ink), inset 0 -1px 0 var(--line); } .ex span { display: grid; gap: 2px; } .ex b { font: 600 17px var(--f-display); } .ex > :global(svg) { color: var(--accent); }

@@ -13,16 +13,15 @@
   import { makePdf } from "../core/files";
   import { weekLabelsPdf } from "../core/pdfs";
   import { homeTime, loc, session } from "../core/home";
-  import { home, homeParts, wk } from "../core/weekState.svelte";
+  import { home, toBuy, wk } from "../core/weekState.svelte";
   import { DAYS, boxes, dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
   import { byMeal, mealWord, por, sideOf, taskHref, taskText, weekday } from "../core/weekText";
-  import { shopping } from "../core/home";
   let { L, onshop }: { L: WeekDish[]; onshop: () => void } = $props();
   const w = $derived(wk.v), off = $derived(offset(w.start)), got = $derived(new Set(w.done));
   const tasks = $derived(weekTasks(L, w.people));
   const days = $derived([-2, -1, ...DAYS].map((d) => ({ d, T: tasks.filter((t) => t.day === d).sort(byMeal(w)) })).filter((x) => x.T.length));
   const past = $derived(days.filter((x) => x.d < off && x.d !== act)), ahead = $derived(days.filter((x) => x.d >= off || x.d === act));
-  const buy = $derived.by(() => { void JSON.stringify(w.items); const a = shopping(homeParts()).secs.flat(); return { n: a.length, left: a.filter((e) => !got.has("h:" + e.k)).length }; });
+  const buy = $derived.by(() => { void JSON.stringify(w.items); void home.d; return toBuy(); });
   const cooks = $derived(tasks.filter((t) => t.kind === "cook" && t.r.home && t.day === 0));
   const S = $derived(session(cooks.map((t) => t.r.home!)));
   const cooked = $derived(cooks.length > 0 && cooks.every((t) => got.has(t.k)));

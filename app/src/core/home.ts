@@ -2,6 +2,7 @@
 // Pure helpers: amounts for any number of people, one shopping list, and the order of work when three dishes are cooked in one go.
 import type { Lang } from "./i18n.svelte";
 import { inches, region } from "./region";
+import { usWords } from "./usWords";
 import { fmtG0 } from "./util";
 
 /** [grams for 4, amount, unit, flags (p at home already, e for the evening, d drained), shop section, name, name in Spanish] */
@@ -22,7 +23,9 @@ export const HOME_KEEP = 48;
 
 let data: Promise<HomeData> | null = null;
 export const loadHome = () => (data ||= import("./sets.json").then((m) => m.default as unknown as HomeData, (e) => { data = null; throw e; }));
-export const loc = (x: [string, string] | null | undefined, l: Lang) => (x ? x[l === "es" ? 1 : 0] : "");
+export const loc = (x: [string, string] | null | undefined, l: Lang) => (x ? (l === "es" ? x[1] : usWords(x[0])) : "");
+/** The name of a product on the shopping list. */
+export const prodName = (e: { en: string; es: string }, l: Lang) => (l === "es" ? e.es : usWords(e.en));
 
 /* ---------- amounts ---------- */
 const FRAC: [number, string][] = [[0, ""], [0.25, "¼"], [0.5, "½"], [0.75, "¾"], [1, ""]];
@@ -55,9 +58,11 @@ function usWeight(g: number, up = false): string {
   if (g >= 453.6) return Math.round((g / 453.592) * 10 + (up ? 0.4 : 0)) / 10 + " lb";
   const oz = g / 28.3495; return g < 28 ? "" : frac(up ? Math.ceil(oz * 2 - 0.2) / 2 : oz, 0.5) + " oz";
 }
+/** Under an ounce in quarters: "¾ oz". Under a quarter the grams stay. */
+const ounces = (g: number) => (g >= 6 ? frac(g / 28.3495) + " oz" : five(g) + " g");
 /** The same amount for a kitchen in the US: cups and spoons, pounds and ounces, inches. */
 function usAmount(q: number, u: string, l: Lang): string {
-  if (u === "g") return usWeight(q) || five(q) + " g";
+  if (u === "g") return usWeight(q) || ounces(q);
   if (u === "cm") return inches(q) + (l === "es" ? " pulg." : " in");
   const ml = u === "l" ? q * 1000 : q;
   const [n, w] = ml < 55 ? [frac(ml / 15, 0.5), "tbsp"] : ml < 1900 ? [frac(ml / 240), "cup"] : [frac(ml / 946, 0.5), "quart"];
@@ -68,7 +73,7 @@ export function ingText(x: HomeIng, f: number, l: Lang): [string, string] {
   const [a, g] = ingAmount(x, f, l), us = region() === "us", lb = usWeight(x[0] * f);
   if (a && us && (x[2] === "g" || x[2] === "ml")) return [a, x[2] === "g" ? fmtG0(x[0] * f) : five(x[1] * f) + " ml"];
   if (a) return [a, g ? (us && lb ? lb : fmtG0(g)) : ""];
-  return us && lb ? [lb, fmtG0(g)] : [fmtG0(g), ""];
+  return us && (lb || g >= 6) ? [lb || ounces(g), fmtG0(g)] : [fmtG0(g), ""];
 }
 /** The kitchen amount and the grams (0 when the amount already says them). */
 export function ingAmount(x: HomeIng, f: number, l: Lang): [string, number] {
@@ -104,7 +109,7 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
   if (pa) for (const [k, e] of acc) if (e !== pa && k.includes("hard cheese")) { pa.g += e.g; pa.q = 0; acc.delete(k); }
   const secs: ShopLine[][] = Array.from({ length: 8 }, () => []), home: ShopLine[] = [];
   for (const e of acc.values()) (e.fl.includes("p") ? home : secs[e.sec]).push(e);
-  const by = (a: ShopLine, b: ShopLine) => a.en.localeCompare(b.en);
+  const by = (a: ShopLine, b: ShopLine) => usWords(a.en).localeCompare(usWords(b.en));
   secs.forEach((s) => s.sort(by)); home.sort(by); return { secs, home };
 }
 /** What to take from the shelf: whole cans, whole onions, else grams rounded up. */
@@ -115,7 +120,7 @@ export function buyText(e: ShopLine, l: Lang): string {
   if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.u === "square" || (e.u === "cm" && e.q) ? amount(e.q, e.u, l) : up(e.g);
   const n = Math.ceil(e.q - 1e-6);
   if (e.k === "lemon" || e.k === "lime" || e.k === "orange") return String(n);
-  return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : n + " (" + up(e.g) + ")";
+  return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : /^(egg|corn tortilla)$/.test(e.k) ? String(n) : n + " (" + up(e.g) + ")";
 }
 
 /** What stays after the week: part of an opened can, or most of a bunch of herbs (a bunch is about 30 g). */

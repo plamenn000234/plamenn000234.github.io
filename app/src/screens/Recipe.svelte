@@ -39,6 +39,7 @@
   import { fmtD } from "../core/files";
   import { cardTime, minText, equipment, station, versions, lessonsFor } from "../core/cardinfo";
   import { home, inWeek, toggleWeek, wk } from "../core/weekState.svelte";
+  import { notEaten } from "../core/weekText";
   import { keepHours } from "../core/week";
   import { BASE } from "../core/home";
   import { who } from "../core/who.svelte";
@@ -183,6 +184,7 @@
     <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
   </dl>
   </div>
+  {#if who.home && notEaten(r)}<p class="noeat" role="note">{tx("You said you do not eat")}: {notEaten(r)}.</p>{/if}
   <div class="acts">
     {#if who.home}<Button kind={iw ? "line" : "pri"} icon={iw ? "check" : "plus"} onclick={week}>{tx(iw ? "In my week" : "Add to my week")}</Button>
     {:else}<Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{tx(io ? "In the order" : "Add to order")}</Button>{/if}
@@ -278,6 +280,7 @@
 </article>
 {/if}
 <style>
+  .noeat { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--warn); }
   .lnk-c { display: grid; gap: 8px; margin-top: 6px; } .lnk-c .eyebrow { margin: 0 0 2px; }
   .lnk-c a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px 8px 8px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; font-size: 15px; }
   .lnk-c a span { flex: 1; } .lnk-c a :global(.ic) { color: var(--muted); }

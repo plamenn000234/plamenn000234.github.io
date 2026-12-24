@@ -10,7 +10,7 @@
   /** "Same shopping: onion, carrot" in the words of the list. */
   function same(h: HomeDish) {
     const k = new Set(shared(h, others.map((x) => d.r[x]).filter(Boolean))), out: string[] = [];
-    for (const x of h.i) { const key = prodKey(x[5]); if (k.delete(key)) out.push((lang.v === "es" ? x[6] : x[5]).replace(/[,(].*$/, "").trim().toLowerCase()); }
+    for (const x of h.i) { const key = prodKey(x[5]); if (k.delete(key)) out.push(loc([x[5], x[6]], lang.v).replace(/[,(].*$/, "").trim().toLowerCase()); }
     return out.length ? tx("Same shopping") + ": " + out.slice(0, 4).join(", ") : "";
   }
   const rows = $derived(options(d, others, days, eat.v, was, recentIds(), favs.v).map((id) => ({ id, h: d.r[id], good: [favs.v.includes(id) ? tx("One of your favourites") : "", same(d.r[id])].filter(Boolean).join(". ") })));

@@ -105,3 +105,17 @@
 5 | 1 tsp p | 6 | Salt | Sal
 3 | ¾ tsp p | 5 | Sugar | Azúcar
 > 7+0 1,2,3,4,5,6 | Slice the cabbage as thin as you can and grate the carrots. Rub them with the salt and sugar for a minute, then add the lemon juice and the oil. It keeps two days in the fridge. | Corta la col lo más fina que puedas y ralla las zanahorias. Frótalas con la sal y el azúcar un minuto y añade el zumo de limón y el aceite. Aguanta dos días en la nevera.
+
+=== bulgur | - | hummus | Bulgur with olive oil | Bulgur con aceite de oliva
+250 | 250 g | 5 | Bulgur, medium or coarse | Bulgur medio o grueso | bulgur
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+5 | 1 tsp p | 6 | Salt | Sal
+> 2+12 1,2,3 | Warm the bulgur in the oil for a minute. Add {500 ml} of boiling water and the salt, cover and cook on the lowest heat for 12 minutes, until the water is gone. | Calienta el bulgur en el aceite un minuto. Añade {500 ml} de agua hirviendo y la sal, tapa y cuece al mínimo 12 minutos, hasta que se absorba el agua.
+> 1+5 | Take it off the heat, leave it covered for 5 minutes and loosen it with a fork. | Retíralo del fuego, déjalo tapado 5 minutos y suéltalo con un tenedor.
+
+=== cucumber | - | pickle | Quick cucumber salad | Ensalada rápida de pepino
+600 | 2 | 3 | Cucumbers | Pepinos | cucumber
+30 | 2 tbsp p | 6 | Rice or white wine vinegar | Vinagre de arroz o de vino blanco | rice vinegar
+8 | 2 tsp p | 5 | Sugar | Azúcar
+4 | ¾ tsp p | 6 | Salt | Sal
+> 5+10 1,2,3,4 | Slice the cucumbers thinly. Mix them with the vinegar, sugar and salt and leave them for 10 minutes. Pour off the liquid before you serve them. | Corta los pepinos en rodajas finas. Mézclalos con el vinagre, el azúcar y la sal y déjalos 10 minutos. Escurre el líquido antes de servir.

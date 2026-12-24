@@ -27,7 +27,7 @@
 <div class="page">
   <div class="mast"><h1>{tx("My week")}</h1>
     {#if set || !has}<div class="set"><div class="tf"><span>{tx("People")}</span><Stepper min={1} max={12} label="People" bind:value={() => w.people, (v) => edit(() => { w.people = v; })} /></div>
-      <label class="tf"><span>{tx("Cooking day")}</span><input type="date" value={w.start} onchange={(e) => { const v = (e.target as HTMLInputElement).value; if (v) { w.start = v; w.done = w.done.filter((k) => k.startsWith("h:")); wk.save(); } }} /></label></div>
+      <label class="tf"><span>{tx("Cooking day")}</span><input type="date" value={w.start} onchange={(e) => { const v = (e.target as HTMLInputElement).value; if (v) { w.start = v; w.done = w.done.filter((k) => /^[hbo]:/.test(k)); wk.save(); } }} /></label></div>
     {:else}<button class="sum" onclick={() => (set = true)}><span>{w.people} {tx(w.people === 1 ? "person" : "people")}, {tx("cooking on")} {dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</span><b>{tx("Change")}</b></button>{/if}
   </div>
   {#if has}<div class="segw"><Seg options={["Plan", "Dishes", "Shopping"]} value={view} onchange={show} /></div>{/if}

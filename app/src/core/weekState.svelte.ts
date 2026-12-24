@@ -4,6 +4,7 @@ import { byId, detail, type Detail, type Recipe } from "./catalog";
 import { asHome, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
+import { tally } from "./kitchen.svelte";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
 import { replan } from "./remind";
@@ -14,8 +15,10 @@ class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); } }
 export const wk = new Week(KEYS.week, blankWeek());
 if (!wk.v || !Array.isArray(wk.v.items) || !/^\d{4}-\d{2}-\d{2}$/.test(wk.v.start || "")) wk.set(blankWeek());
 if (!Array.isArray(wk.v.done)) wk.v.done = [];
+if (wk.v.own && !Array.isArray(wk.v.own)) delete wk.v.own;
 // an empty plan never points at a Sunday that has passed
-if (!wk.v.items.length && offset(wk.v.start) > 0) wk.v.start = nextSunday();
+export const freshStart = () => { if (!wk.v.items.length && offset(wk.v.start) > 0) wk.v.start = nextSunday(); };
+freshStart();
 
 /** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
 export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
@@ -26,9 +29,10 @@ function keepWeek() {
   const { start, people, set, items } = JSON.parse(JSON.stringify(wk.v)) as WeekPlan;
   if (items.length && offset(start) >= 1) weeks.set([{ start, people, set, items }, ...weeks.v.filter((x) => x.start !== start)].slice(0, 12));
 }
-const setWeek = (w: WeekPlan) => { keepWeek(); wk.set(w); };
+/** What was added by hand and not bought yet moves to the next week's list. */
+const setWeek = (w: WeekPlan) => { keepWeek(); const own = (wk.v.own || []).filter((n) => !wk.v.done.includes("o:" + n)); wk.set(own.length ? { ...w, own } : w); };
 export const newWeek = () => setWeek(blankWeek(wk.v.people));
-export function cookAgain(p: PastWeek) { setWeek({ start: nextSunday(), people: p.people, done: [], set: p.set, items: JSON.parse(JSON.stringify(p.items)) }); track("week:again"); }
+export function cookAgain(p: PastWeek) { setWeek({ start: nextStart(), people: p.people, done: [], set: p.set, items: JSON.parse(JSON.stringify(p.items)) }); track("week:again"); }
 /** Dishes of the last three weeks. */
 export const recentIds = () => weeks.v.slice(0, 3).flatMap((x) => x.items.map((y) => y.id));
 
@@ -44,12 +48,27 @@ if (wk.v.items.some((x) => x.s)) home.load().catch(() => {});
 
 /** Every home dish and side of the week with its portions: what the shopping list adds up. */
 export const homeParts = (): { dish: HomeDish; p: number }[] => weekDishes().flatMap(({ r, days, sd }) => { const p = days.length * wk.v.people, s = sd && home.d?.sd[sd]; return [...(r.home ? [{ dish: r.home, p }] : []), ...(s ? [{ dish: s, p }] : [])]; });
-/** Grams on the shopping list per product, to see what a change adds. */
-const grams = () => { const m = new Map<string, number>(); const { secs } = shopping(homeParts()); for (const e of secs.flat()) m.set("h:" + e.k, e.g); return m; };
+/** The shopping of the week: home recipes and sides in whole cans and onions, library cards by weight. */
+export const weekShop = () => ({ hs: shopping(homeParts()), lib: tally(weekDishes().filter((x) => !x.r.home).map(({ r, days }) => ({ r, p: days.length * wk.v.people }))) });
+/** Every line of that list with its amount, to see what a change adds. The keys are what wk.v.done keeps. */
+const amounts = () => { const m = new Map<string, number>(), { hs, lib } = weekShop(); for (const e of hs.secs.flat()) m.set("h:" + e.k, e.g); for (const e of lib.secs.flat()) m.set("b:" + e.name, e.q); for (const n of wk.v.own || []) m.set("o:" + n, 1); return m; };
+/** How many products the week needs and how many are not ticked off yet. */
+export const toBuy = () => { const ks = [...amounts().keys()], got = new Set(wk.v.done); return { n: ks.length, left: ks.filter((k) => !got.has(k)).length }; };
+/** "milk, coffee" becomes two lines of the shopping list. A line that is there already is not doubled: bought before, it goes back on the list. */
+export function addOwn(text: string | string[]) {
+  const own = [...(wk.v.own || [])];
+  for (const raw of typeof text === "string" ? text.split(/[,;\n]/) : text) {
+    const s = raw.trim().replace(/\s+/g, " ").slice(0, 60); if (!s) continue;
+    const n = s[0].toUpperCase() + s.slice(1), was = own.find((x) => x.toLowerCase() === n.toLowerCase());
+    if (was) wk.v.done = wk.v.done.filter((k) => k !== "o:" + was); else if (own.length < 60) own.push(n);
+  }
+  wk.v.own = own; wk.save(); track("week:own");
+}
+export function dropOwn(n: string) { wk.v.own = (wk.v.own || []).filter((x) => x !== n); wk.v.done = wk.v.done.filter((k) => k !== "o:" + n); wk.save(); }
 /** Changes the week. A product already bought goes back on the list when the change needs more of it. */
 export function edit(f: () => void) {
-  const was = grams(); f(); const now = grams();
-  wk.v.done = wk.v.done.filter((k) => !k.startsWith("h:") || (now.get(k) || 0) <= (was.get(k) || 0) * 1.05); wk.save();
+  const was = amounts(); f(); const now = amounts();
+  wk.v.done = wk.v.done.filter((k) => !/^[hb]:/.test(k) || (now.get(k) || 0) <= (was.get(k) || 0) * 1.05); wk.save();
 }
 const side = (id: string) => (home.d?.r[id] && usualSide(home.d, home.d.r[id], eat.v)) || undefined;
 /** Another dish on the same evenings. What was ticked off for the old one goes. */
@@ -77,10 +96,11 @@ export function toggleWeek(id: string) {
 }
 /** A dish of the week as its home version (plain words, spoons), or back to the library card. */
 export function setHome(id: string, on: boolean) { const it = wk.v.items.find((x) => x.id === id); if (!it) return; if (on) { it.s = 1; it.sd ??= side(id); } else delete it.s; wk.save(); }
+/** The cooking day of the next week. A day chosen by hand stays while it is still ahead. */
+export const nextStart = () => { const o = offset(wk.v.start); return o > 0 || (o === 0 && wk.v.items.length) ? nextSunday() : wk.v.start; };
 /** The whole set goes into a new week: three dishes on their evenings; `ids` when some were changed. */
 export function useSet(s: HomeSet, people = wk.v.people, ids: string[] = s.r) {
-  const start = wk.v.items.length || offset(wk.v.start) > 0 ? nextSunday() : wk.v.start;
-  setWeek({ start, people, done: [], set: s.id, items: ids.map((id, i) => ({ id, days: [...SET_DAYS[i]], s: 1 as const, sd: side(id), ...(i === 2 ? { l: [2] } : {}) })) });
+  setWeek({ start: nextStart(), people, done: [], set: s.id, items: ids.map((id, i) => ({ id, days: [...SET_DAYS[i]], s: 1 as const, sd: side(id), ...(i === 2 ? { l: [2] } : {}) })) });
   track("week:set:" + s.id);
 }
 export const homeOf = (r: Recipe): Recipe => { const h = home.d?.r[r.id]; return h ? asHome(r, h, loc(h.n, lang.v)) : r; };

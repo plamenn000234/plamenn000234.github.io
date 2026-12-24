@@ -8,9 +8,9 @@
   import DayDot from "../ui/DayDot.svelte";
   import { ROOT, D } from "../core/catalog";
   import { minText } from "../core/cardinfo";
-  import { eat, home, useSet, wk } from "../core/weekState.svelte";
-  import { SET_DAYS, buyText, loc, session, shopping } from "../core/home";
-  import { dayOf, nextSunday } from "../core/week";
+  import { eat, home, nextStart, useSet, wk } from "../core/weekState.svelte";
+  import { SET_DAYS, buyText, loc, session, shopping, prodName } from "../core/home";
+  import { dayOf } from "../core/week";
   import { router } from "../core/router.svelte";
   import { settled } from "../core/backstack";
   import { toast } from "../core/ui.svelte";
@@ -29,7 +29,7 @@
   async function put(x: string) { const a = [...ids]; a[swap] = x; swap = -1; await settled(); router.swap("#set-" + id + (fit && a.join() === fit.r.join() ? "" : "?d=" + a.join())); }
   const S = $derived(session(dishes));
   let people = $state(wk.v.people || 2);
-  const start = nextSunday();
+  const start = nextStart();
   const plan = $derived(dishes.length ? SET_DAYS.flatMap((dd, i) => dd.map((d) => ({ d, x: dishes[i], lunch: i === 2 && d === 2 }))).sort((a, b) => a.d - b.d || (a.lunch ? -1 : 1)) : []);
   const shop = $derived(shopping(dishes.map((dish, i) => ({ dish, p: SET_DAYS[i].length * people }))));
   const n = $derived(shop.secs.reduce((a, x) => a + x.length, 0));
@@ -61,8 +61,8 @@
   </section>
 
   <section class="sec"><div class="sec-h"><h2>{tx("What to buy")}</h2><small class="muted">{n} {tx("products")}</small></div>
-    <div class="shop">{#each shop.secs as x, i (i)}{#if x.length}<div><h3>{tx(D.sections[i])}</h3><ul>{#each x as e (e.k)}<li><span>{lang.v === "es" ? e.es : e.en}</span><b class="num">{buyText(e, lang.v)}</b></li>{/each}</ul></div>{/if}{/each}
-      {#if shop.home.length}<div><h3>{tx("Check at home")}</h3><p>{shop.home.map((e) => (lang.v === "es" ? e.es : e.en)).join(", ")}</p></div>{/if}</div>
+    <div class="shop">{#each shop.secs as x, i (i)}{#if x.length}<div><h3>{tx(D.sections[i])}</h3><ul>{#each x as e (e.k)}<li><span>{prodName(e, lang.v)}</span><b class="num">{buyText(e, lang.v)}</b></li>{/each}</ul></div>{/if}{/each}
+      {#if shop.home.length}<div><h3>{tx("Check at home")}</h3><p>{shop.home.map((e) => prodName(e, lang.v)).join(", ")}</p></div>{/if}</div>
   </section>
   <p class="note ft">{tx("Written from our tech cards in plain words, for 4 portions. Calories are an estimate from the ingredients. Check the labels of what you buy for allergens.")}</p>
   {#if swap >= 0 && home.d}<SwapSheet d={home.d} was={ids[swap]} others={ids.filter((_, i) => i !== swap)} days={SET_DAYS[swap]} onpick={put} onclose={() => (swap = -1)} />{/if}

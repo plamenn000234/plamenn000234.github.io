@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
 import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData } from "../../src/core/home";
-import { NO_EAT, canServe, cleanEat, fits, fitSet, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
+import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
 import { setRegion, withUS } from "../../src/core/region";
 const D = data as unknown as HomeData;
 const E = (no = "", al: number[] = []): Eat => ({ no, al });
@@ -27,6 +27,16 @@ describe("sets for a table", () => {
   it("stay as written when everything is eaten", () => { for (const s of D.sets) expect(fitSet(D, s, E())).toEqual({ r: s.r, out: [], ok: true }); });
   it("can always be cooked in one go, also after any first swap", () => {
     for (const s of D.sets) s.r.forEach((id, i) => { for (const x of options(D, s.r.filter((y) => y !== id), SET_DAYS[i], E(), id).slice(0, 6)) { const r = s.r.map((y) => D.r[y === id ? x : y]); expect(session(r).total, `${s.id} ${D.r[x].k}`).toBeLessThanOrEqual(270); } });
+  });
+});
+describe("library cards", () => {
+  const P = ["Pork belly", "Chicken stock", "Chicken of the woods mushrooms", "Red wine, dry", "Red wine vinegar", "Beef shin", "Cod fillet", "Duck eggs"];
+  const card = (i: number[], diet = 0, algs: number[] = []) => ({ lines: i.map((p) => [p, 10]), diet, algs, tg: [4, 0] }) as any;
+  it("say which meat and drink they have", () => {
+    expect(cardKinds(card([0, 1, 3]), P)).toBe("pca"); expect(cardKinds(card([5, 4]), P)).toBe("b"); expect(cardKinds(card([6], 0, [4]), P)).toBe("f"); expect(cardKinds(card([2, 7], 1, [3]), P)).toBe("");
+  });
+  it("follow what the table eats", () => {
+    expect(cardFits(card([0]), P, E("v"))).toBe(false); expect(cardFits(card([0]), P, E("b"))).toBe(true); expect(cardFits(card([2], 1, [7]), P, E("w"))).toBe(false); expect(cardFits(card([5], 0, [7]), P, E("", [7]))).toBe(false); expect(cardFits(card([5]), P, E())).toBe(true);
   });
 });
 describe("swaps", () => {

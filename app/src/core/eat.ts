@@ -1,5 +1,7 @@
 // What people at the table do not eat, and swapping dishes inside a week: which home dishes fit an evening, best ones first.
 // Pure (no stores), so it is unit-tested. The answer itself is kept in bb-eat (weekState.svelte.ts).
+import type { Recipe } from "./catalog";
+import { hasAlcohol, hasPork } from "./menuIdea";
 import { SET_DAYS, prodKey, session, type HomeData, type HomeDish, type HomeSet } from "./home";
 
 /** `no`: letters of EAT; `al`: EU allergen numbers (constants.ts ALG). */
@@ -12,10 +14,19 @@ export const EAT_AL = [7, 1, 3, 8, 5, 6, 9, 10, 11, 4, 2, 14, 12, 13];
 
 export const cleanEat = (x: any): Eat => ({ no: [...new Set(String(x?.no || ""))].filter((c) => EAT.some((e) => e[0] === c)).join(""), al: (Array.isArray(x?.al) ? x.al : []).filter((n: unknown) => EAT_AL.includes(n as number)) });
 export const eatsAll = (e: Eat) => !e.no && !e.al.length;
-export function fits(h: HomeDish, e: Eat) {
+export function fits(h: Pick<HomeDish, "dt" | "m" | "al">, e: Eat) {
   if (e.no.includes("w") ? h.dt < 2 : e.no.includes("v") && h.dt < 1) return false;
   return ![...h.m].some((c) => e.no.includes(c)) && !h.al.some((a) => e.al.includes(a));
 }
+const KIND: [string, RegExp][] = [["b", /\b(beef|veal|calf|sujuk|oxtail|bresaola|bison|(?:beef|sirloin|rib-?eye|flank|hanger|rump) steak)\b/i], ["l", /\b(lamb|mutton|kid goat)\b/i], ["c", /\b(chicken|turkey|duck|goose|poultry|poussin|capon|quail|guinea fowl|foie gras)\b(?! of the woods)/i]];
+/** The same letters for a library card, read from its products (names in English). */
+export function cardKinds(r: Recipe, prod: string[]): string {
+  const n = r.lines.map(([p]) => prod[p] || "");
+  const drink = hasAlcohol(r, prod) ? "a" : ""; if (r.diet > 0) return drink; // the vegetarian mark is checked by hand: "Pork Brine" has no pork
+  return (hasPork(r, prod) ? "p" : "") + KIND.filter(([, x]) => n.some((y) => x.test(y))).map((x) => x[0]).join("") + (r.algs.some((a) => a === 2 || a === 4 || a === 14) ? "f" : "") + drink;
+}
+export const cardFits = (r: Recipe, prod: string[], e: Eat) => eatsAll(e) || fits({ dt: r.diet, al: r.algs, m: cardKinds(r, prod) }, e);
+
 /** An evening after the second day comes from the freezer, so the dish has to freeze. */
 export const canServe = (h: HomeDish, days: number[]) => h.fz > 0 || Math.max(0, ...days) <= 2;
 

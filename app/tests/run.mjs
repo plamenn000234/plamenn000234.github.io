@@ -641,7 +641,7 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
 });
 
 await test("ready sets: pick one for 3 people, plan, shopping, cook by the minute", async () => {
-  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 22, "not 22 sets"); await noHScroll(p);
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 26, "not 26 sets"); await noHScroll(p);
   await p.click(".chips button:has-text('Meat-free')"); assert(await p.locator("a[href='#set-plant']").count() === 1 && await p.locator("a[href='#set-comfort']").count() === 0, "the meat-free sets"); await p.click(".chips button:has-text('All')");
   await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Use this week"); await noHScroll(p);
   await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Use this week"); await p.waitForSelector("h1:has-text('My week')");
@@ -663,6 +663,19 @@ await test("what you don't eat: sets change, a dish is swapped, the side and the
   await p.click(".ex"); await p.click("dialog li button:has-text('energy balls')"); await p.click("dialog button:has-text('Done')"); await p.waitForSelector(".ln:has-text('energy balls')"); assert(await p.locator(".ln").count() === 4, "no breakfast in the week");
   await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".shop li:has-text('Medjool')"); await noHScroll(p);
   await p.goto(BASE + "#h-goulash"); await p.waitForSelector("h1:has-text('Beef goulash')"); await p.goto(BASE + "#h-mash"); await p.waitForSelector("text=You said you do not eat: milk"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("shopping list: your own lines, what has run out at home, and they stay for the next week", async () => {
+  const p = await page(); await p.goto(BASE + "#set-comfort"); await ready(p); await p.click("text=Use this week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".hm button");
+  const left = async () => Number((await p.locator(".shop [role=status]").innerText()).match(/^\d+/)[0]), n = await left(), home = await p.locator(".hm button").count();
+  await p.fill(".add input", "milk,  coffee"); await p.press(".add input", "Enter"); await p.waitForSelector(".shop li:has-text('Coffee')"); assert(await left() === n + 2 && await p.locator(".add input").inputValue() === "", "two lines are not counted");
+  await p.fill(".add input", "MILK"); await p.click(".add button"); assert(await left() === n + 2, "milk is on the list twice");
+  await p.locator(".hm button").first().click(); assert(await left() === n + 3 && await p.locator(".hm button").count() === home - 1, "what has run out did not move to the list"); await noHScroll(p);
+  await p.click(".shop li:has-text('Coffee') button >> nth=0"); await p.waitForSelector(".got:has-text('Coffee')"); assert(await left() === n + 2, "bought coffee still counts");
+  // another cooking day: what is bought stays bought
+  await p.locator(".shop li button").first().click(); const l = await left(); await p.click(".sum"); await p.fill("input[type=date]", new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10)); await p.press("input[type=date]", "Tab"); assert(await left() === l, "the new cooking day cleared the basket");
+  await p.goto(BASE + "#set-curry"); await p.click("text=Use this week"); await p.click("text=Replace the week you have"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".shop li:has-text('Milk')");
+  assert(await p.locator(".shop li:has-text('Coffee')").count() === 0, "bought coffee came back"); const all = await p.locator(".rm").count(); await p.locator(".shop li:has-text('Milk') .rm").click(); assert(await p.locator(".rm").count() === all - 1, "a line cannot be removed"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("home recipes in the US: pounds, cups, inches and °F, grams beside them", async () => {
@@ -1223,6 +1236,16 @@ await test("the week after: a cooked week is kept, dishes get a star, the same w
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a week from library cards: what to buy is counted, a food you do not eat is marked, a new day turns the page", async () => {
+  const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); localStorage.setItem("bb-eat", '{"no":"p","al":[]}'); } }, arg: { start: "2026-12-27", people: 2, set: "", done: [], items: [{ id: "59279cc7", days: [1, 2] }, { id: "293e628f", days: [3] }] } });
+  await p.clock.install({ time: new Date("2026-12-26T10:00:00") }); await p.clock.resume();
+  await p.goto(BASE + "#week"); await ready(p); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Dishes')");
+  assert(await p.locator(".ln .no").count() === 1 && /You said you do not eat: pork/.test(await p.locator(".ln .no").innerText()), "the pork dish is not marked"); assert(!/pork|bacon|\bham\b/i.test(await p.locator(".nr").last().innerText()), "pork among the ideas"); await noHScroll(p);
+  await p.goto(BASE + "#today"); await p.waitForSelector("h1:has-text('Saturday')"); await p.clock.setSystemTime(new Date("2026-12-27T08:00:00")); await p.evaluate(() => dispatchEvent(new Event("focus")));
+  await p.waitForSelector("h1:has-text('Sunday')"); assert(/left to buy/.test(await p.locator(".tk").first().innerText()), "nothing to buy: " + await p.locator(".tk").first().innerText());
+  await p.goto(BASE + "#r-59279cc7"); await p.waitForSelector(".noeat:has-text('pork')"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("my week reminders: buy, cook and thaw are planned on the phone, and follow the week", async () => {
   const d = new Date(); d.setDate(d.getDate() + 2); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const week = { start, people: 2, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };
@@ -1230,7 +1253,7 @@ await test("my week reminders: buy, cook and thaw are planned on the phone, and 
   await p.goto(BASE + "#week"); await ready(p); await p.click("label.rm input"); await p.waitForSelector("text=Reminders are set");
   const list = () => p.evaluate(() => Object.values(window.__rem).sort((a, b) => a[0] - b[0]).map((x) => x[1] + ": " + x[2]));
   let r = await list();
-  assert(/^Buy the food today/.test(r[0]) && /^Cooking day: .*h /.test(r[1]) && r.filter((x) => x.startsWith("Move to the fridge")).length === 3 && r.length === 5, r.join(" | "));
+  assert(/^Buy the food today/.test(r[0]) && /^Cooking day: .*\. \d h\b/.test(r[1]) && r.filter((x) => x.startsWith("Move to the fridge")).length === 3 && r.length === 5, r.join(" | "));
   await p.evaluate(() => { const w = JSON.parse(localStorage.getItem("bb-week")); w.items = w.items.slice(2); localStorage.setItem("bb-week", JSON.stringify(w)); });
   await p.reload(); await ready(p); await p.waitForTimeout(3600); r = await list();
   assert(r.length === 2 && !r.some((x) => x.startsWith("Move")), "after a change " + r.join(" | "));
