@@ -43,6 +43,8 @@
   import { keepHours } from "../core/week";
   import { BASE } from "../core/home";
   import { who } from "../core/who.svelte";
+  import { plainWords } from "../core/plain";
+  import Plain from "../ui/Plain.svelte";
   import { LD, loadLearn } from "../core/learn";
   const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
   let ckOpen = $state(false), ckBy = $state("");
@@ -76,7 +78,7 @@
   let p0 = -1;
   $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } if (p0 >= 0 && v !== p0 && r && v !== r.N) untrack(softWin); p0 = v; });
   const f = $derived(r ? p / r.N : 1);
-  const quick = $derived(r ? [...new Set([2, 4, r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
+  const quick = $derived(r ? [...new Set(who.home ? [2, 4, 6, r.N] : [2, 4, r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   // home batches: eggs in pieces and small amounts in spoons beside the grams
   const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g)) : "");
   const cost = $derived(r ? recipeCost(r) : null);
@@ -93,6 +95,7 @@
   let sent = $state<HTMLElement>(), stuck = $state(false);
   $effect(() => { const el = sent; if (!el || !("IntersectionObserver" in window)) return; const io = new IntersectionObserver(([e]) => (stuck = !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: "-80px 0px 0px 0px" }); io.observe(el); return () => io.disconnect(); });
   // tech cards this one refers to ("see the Pâte Sucrée tech card")
+  const words = $derived(who.home && d ? plainWords(d.c.flatMap((c) => c[3])) : []);
   const links = $derived((d?.ln || []).map((x) => byId.get(x)).filter(Boolean) as Recipe[]);
   // read from the card's own text (analysis 10.12 items 8, 16-18)
   const tm = $derived(d ? cardTime(d) : null), kit = $derived(d ? equipment(d) : []);
@@ -159,7 +162,7 @@
         <div class="nh"><span class="eyebrow">{tx("My notes")}</span><button class="ne" onclick={() => { draft = note; editNote = true; }}>{tx("Edit")}</button></div>
         <p class="nt">{note}</p>
       {:else}
-        <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx("Add a note for your kitchen")}</button>
+        <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx(who.home ? "Add a note" : "Add a note for your kitchen")}</button>
       {/if}
     </section>
 {/snippet}
@@ -231,6 +234,7 @@
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
       <section><h2>{tx("Method")}</h2>
+        {#if words.length}<details class="kw"><summary>{tx("Kitchen words here")}: <span>{words.map((w) => w.w).join(", ")}</span></summary><Plain {words} /></details>{/if}
         {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{part(c[0])}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
           <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
         </div>{/if}{/each}
@@ -272,7 +276,7 @@
     <div class="card cardinfo"><div class="ver">
       <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {STANDARD_ED}{/if}</span>
       {#if ck}<span class="ok" class:stale={ck.stale}><Icon name="check" size={14} />{tx("Checked by")} {ck.by}, {fmtD(ck.at)}{#if ck.stale}{" · " + tx("changed since, check again")}{/if}</span><button class="lnk" onclick={() => r && unmark(r.id)}>{tx("Undo")}</button>
-      {:else if !ckOpen}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
+      {:else if !ckOpen && !who.home}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
     </div>
     {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}</div>
     <p class="disc">{r.mine ? tx("Your own recipe, saved on this device.") + " " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
@@ -382,6 +386,9 @@
   .ing li.got button { color: var(--muted); text-decoration: line-through; }
   .ing li.got b { animation: done .35s var(--ease-out); }
   @keyframes done { 40% { transform: scale(1.1); color: var(--ok); } }
+  .kw { margin: 0 0 14px; border-radius: var(--r-m); background: var(--sunk); }
+  .kw summary { padding: 12px 14px; font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer; } .kw summary span { font-weight: 400; color: var(--ink-2); }
+  .kw > :global(dl) { padding: 0 14px 14px; }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2px; }
   .steps li { counter-increment: s; display: flex; gap: 16px; padding: 12px 6px; border-radius: var(--r-m); cursor: pointer; font-size: 15.5px; line-height: 1.6; transition: background .15s; }
   .steps li:active { background: var(--sunk); }

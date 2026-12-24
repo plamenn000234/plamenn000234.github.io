@@ -1354,6 +1354,17 @@ await test("my shift: the prep plan and an open cooling log on Today, with work 
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a kitchen recipe at home explains its words, on the card and in the step being cooked; kitchens see no notes", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#r-cf087f6d"); await p.waitForSelector(".kw");
+  assert(!(await p.locator(".kw dl").isVisible()), "the words are open before a tap"); await p.click(".kw summary");
+  assert(/fan oven at the same temperature/.test(await p.locator(".kw dl").innerText()), "no word for the combi oven");
+  assert(await p.locator(".qk button:has-text('100')").count() === 0 && await p.locator("text=Mark as checked by the chef").count() === 0, "kitchen buttons at home"); await noHScroll(p);
+  await p.goto(BASE + "#cook-cf087f6d?p=4"); await p.waitForSelector(".nx"); for (let i = 0; i < 3; i++) await p.click(".nx");
+  await p.waitForSelector(".cook dt:has-text('Combi')");
+  const k = await page(); await k.goto(BASE + "#r-cf087f6d"); await k.waitForSelector(".steps"); assert(await k.locator(".kw").count() === 0, "a kitchen gets the notes");
+  assert(p.errors.length + k.errors.length === 0, p.errors.concat(k.errors).join("; "));
+});
+
 await test("tools for a home cook: cups, oven and steak first, a tin in cm or inches, no kitchen words", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#tools"); await ready(p);
   assert((await p.locator("section h2").first().innerText()) === "For a home kitchen", "home tools are not first");
