@@ -29,7 +29,10 @@ export async function load({ lang, only }) {
   };
   const az = (a) => a.sort((x, y) => x.name.localeCompare(y.name, l));
   // a bunch of chard or spring onions is not the 30 g bunch of herbs that buyText() counts with
-  const row = (e) => ({ name: H.prodName(e, l), buy: nb(H.buyText(e, l)) });
+  const row = (from) => (e) => {
+    const R = e.u === "bunch" ? from.flatMap((d) => d.i).filter((i) => H.prodKey(i[5]) === e.k && i[2] === "bunch") : [], one = R.reduce((a, i) => a + i[0], 0) / R.reduce((a, i) => a + i[1], 0);
+    return { name: H.prodName(e, l), buy: nb(one > 40 ? H.amount(Math.max(1, Math.ceil(e.g / one - 0.25)), "bunch", l) : H.buyText(e, l)) };
+  };
   // the cupboard in kitchen words: spoons of several dishes added up, never "5 g" for one bay leaf
   const spoons = (x, raw) => {
     const R = raw.flatMap((d) => d.i).filter((i) => H.prodKey(i[5]) === x.k), tsp = R.reduce((a, i) => a + i[1] * ({ tsp: 1, tbsp: 3, pinch: 0.125 }[i[2]] ?? NaN), 0);
@@ -40,7 +43,7 @@ export async function load({ lang, only }) {
     const s = byId.get(id), raw = s.r.map((r) => D.r[r]), S = H.session(raw), shop = H.shopping(raw.map((d) => ({ dish: d, p: P })));
     const sides = raw.flatMap((d) => (d.sd?.length ? [D.sd[d.sd[0]]] : [])), table = H.shopping(sides.map((d) => ({ dish: d, p: P })));
     return { w: n + 1, date: sunday(year, n + 1), id, name: H.loc(s.n, l), what: H.loc(s.x, l), why: [Y?.whyNorth, Y?.why].map((x) => x?.[n + 1]?.[li]).filter(Boolean).join(". "), total: S.total, hands: S.hands, dishes: s.r.map(dish),
-      shop: shop.secs.map((x) => az(x.map(row))), home: az(shop.home.map((x) => spoons(x, raw))), table: az(table.secs.flat().map(row)), tableFor: [...new Set(sides.map((d) => H.loc(d.n, l)))],
+      shop: shop.secs.map((x) => az(x.map(row(raw)))), home: az(shop.home.map((x) => spoons(x, raw))), table: az(table.secs.flat().map(row(sides))), tableFor: [...new Set(sides.map((d) => H.loc(d.n, l)))],
       left: H.leftovers(shop.secs).map((x) => ({ name: H.prodName(x.e, l), u: x.e.u, left: x.left })), stocks: H.manyStocks(shop.secs),
       jobs: S.jobs.map((j) => ({ ...j, text: H.fill(H.loc([raw[j.dish].s[j.step][5], raw[j.dish].s[j.step][6]], l), 1, l) })) };
   });
