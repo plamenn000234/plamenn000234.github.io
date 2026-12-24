@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, lang } from "../core/i18n.svelte";
+  import { t as tx, lang, nf } from "../core/i18n.svelte";
   import { enToEs } from "../core/plainSearch";
   import RecipeRow from "../ui/RecipeRow.svelte";
   import HomeHits from "../ui/HomeHits.svelte";
@@ -135,7 +135,7 @@
     {#if !pantry.v.length}<Empty art="search" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
     {:else}
       {#if who.home}<HomeHits picks={pantry.v} note={useText} />{/if}
-      <p class="count note">{haves.length.toLocaleString("en")} {tx(haves.length === 1 ? "recipe" : "recipes")} {tx("use your products")}</p>
+      <p class="count note">{nf(haves.length)} {tx(haves.length === 1 ? "recipe" : "recipes")} {tx("use your products")}</p>
       {#if haves.length}
         <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow dense r={h.r} hint={useText(h)} />{/each}</div>
         {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{haves.length - shown})</Button></div>{/if}
@@ -144,7 +144,7 @@
   {:else if browsing}
     {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} alt={res.q} />{/if}
     {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
-    <p class="count note">{list.length.toLocaleString("en")} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
+    <p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
@@ -156,9 +156,9 @@
       {#if q.trim()}<div class="more"><a class="btn ask" href={askHref(q.trim())} onclick={() => track("ask:dish")}><Icon name="edit" size={16} /><span>{tx("Missing a dish? Ask the chef")}</span></a></div>{/if}
     {/if}
   {:else}
-    <p class="count note">{R.length.toLocaleString("en")} {tx("recipes in")} {libCollections()} {tx("collections")}</p>
+    <p class="count note">{nf(R.length)} {tx("recipes in")} {libCollections()} {tx("collections")}</p>
     <section class="sec"><div class="sec-h"><h2>{tx("What dish")}</h2></div>
-      <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="88" height="88" loading="lazy" /><span><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></span></a>{/each}</div>
+      <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="88" height="88" loading="lazy" /><span><b>{tx(COURSES[i][0])}</b><small>{nf(n)}</small></span></a>{/each}</div>
     </section>
     {#each groups as [g, ids]}
       <section class="sec"><div class="sec-h"><h2>{tx(g)}</h2><small class="muted">{ids.length}</small></div>

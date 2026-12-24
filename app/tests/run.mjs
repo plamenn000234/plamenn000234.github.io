@@ -749,7 +749,7 @@ await test("shopping list for two: a link without an account, ticks from both ph
 
 await test("home recipes in the US: pounds, cups, inches and °F, grams beside them", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-region", '"us"') }); await p.goto(BASE + "#h-goulash?p=4"); await ready(p); await p.waitForSelector(".ing li"); const t = await p.locator(".ing").innerText(); assert(/\d lb/.test(t) && /cups/.test(t) && /\d g/.test(t), t.slice(0, 200));
-  assert(/in\)/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+  assert(/in \(\d/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("at home: 52 weeks of dinners, the coming week on top, one tap puts a set into the week", async () => {

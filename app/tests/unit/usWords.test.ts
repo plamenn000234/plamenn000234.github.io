@@ -26,7 +26,7 @@ describe("in the US", () => {
   it("writes small weights in ounces and thin slices in inches", () => {
     expect(ingText([40, 0, "", "", 1, "Butter", "Mantequilla"], 0.5, "en")).toEqual(["¾ oz", "20 g"]);
     expect(ingText([4, 0, "", "", 1, "Orange peel", ""], 0.5, "en")).toEqual(["2 g", ""]);
-    expect(withUS("Slice them 2–3 mm thin")).toBe("Slice them 2–3 mm (⅛ in) thin"); expect(withUS("Cut it 7 mm thick")).toBe("Cut it 7 mm (¼ in) thick");
+    expect(withUS("Slice them 2–3 mm thin")).toBe("Slice them ⅛ in (2–3 mm) thin"); expect(withUS("Cut it 7 mm thick")).toBe("Cut it ¼ in (7 mm) thick");
   });
   it("the shopping list changes its words, not its keys", () => {
     const list = () => shopping([{ dish: all.find((h) => h.n[0] === "Beef chilli")!, p: 4 }]).secs.flat(), us = list();

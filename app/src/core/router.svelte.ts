@@ -97,6 +97,7 @@ class Router {
   route = $derived(parse(this.hash));
   #trail: Place[] = [];
   #at = 0;
+  #want = location.hash; // the last address asked for: the screen follows a moment later, when its transition starts
   #hold = 0; // the last request to hold a scroll place, so an older one stops
   constructor() {
     // The page scrolls as a whole, so without this every screen would open as far down as the last one was left.
@@ -106,9 +107,9 @@ class Router {
     const fix = (anim: boolean) => {
       const h = location.hash, qi = h.indexOf("?"), base = qi >= 0 ? h.slice(0, qi) : h;
       if (REDIRECT[base]) history.replaceState(null, "", REDIRECT[base] + (qi >= 0 ? h.slice(qi) : ""));
-      const next = location.hash, same = next === this.hash; if (anim && same) return;
+      const next = location.hash, same = next === this.#want; if (anim && same) return; this.#want = next;
       const y = this.#arrive(next); if (same) return;
-      const d: any = document, show = () => { flushSync(() => (this.hash = next)); this.#scroll(y); };
+      const d: any = document, show = () => { flushSync(() => (this.hash = this.#want)); this.#scroll(y); };
       if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const old = band(); const t = d.startViewTransition(() => { show(); const now = band(); d.documentElement.style.setProperty("--vt-h", (old && now ? Math.min(old, now) : old || now) + "px"); }); t.ready?.catch(() => {}); t.finished?.catch(() => {}); t.updateCallbackDone?.catch(() => {}); }
       else if (anim) show(); else this.hash = next;
     };
@@ -147,7 +148,7 @@ class Router {
   /** What this screen keeps for the way back to it: lives as long as its place in the history. */
   get keep(): Record<string, any> { return this.#trail[this.#at]?.keep ?? {}; }
   /** Changes the address of the open screen without a new entry in the history. */
-  swap(h: string) { history.replaceState(history.state, "", h); const t = this.#trail[this.#at]; if (t) t.h = h; this.hash = h; }
-  go(h: string) { if (location.hash === h) this.hash = h; else location.hash = h; }
+  swap(h: string) { history.replaceState(history.state, "", h); const t = this.#trail[this.#at]; if (t) t.h = h; this.#want = h; this.hash = h; }
+  go(h: string) { if (location.hash === h) { this.#want = h; this.hash = h; } else location.hash = h; }
 }
 export const router = new Router();

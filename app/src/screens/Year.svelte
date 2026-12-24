@@ -21,7 +21,8 @@
   const top = $derived(rows[0]);
   const months = $derived.by(() => { const m: { k: string; name: string; rows: YearWeek[] }[] = []; for (const r of rows.slice(1)) { const k = r.mon.slice(0, 7); if (m[m.length - 1]?.k !== k) m.push({ k, name: cap(dayOf(r.mon, 0).toLocaleDateString(dloc(), { month: "long" })) + (k.endsWith("-01") ? " " + k.slice(0, 4) : ""), rows: [] }); m[m.length - 1].rows.push(r); } return m; });
   const day = (d: string, n: number, month: "short" | "long" = "short") => dayOf(d, n).toLocaleDateString(dloc(), { day: "numeric", month }).replace(".", "");
-  const span = (d: string) => (d.slice(5, 7) === plusDays(d, 6).slice(5, 7) ? `${dayOf(d, 0).getDate()}–${dayOf(d, 6).getDate()} ${dayOf(d, 0).toLocaleDateString(dloc(), { month: "short" }).replace(".", "")}` : `${day(d, 0)} – ${day(d, 6)}`);
+  // "4–10 Jan", "28 Dec – 3 Jan", in the US "Jan 4 – 10"
+  const span = (d: string, month: "short" | "long" = "short") => { const f = new Intl.DateTimeFormat(dloc(), { day: "numeric", month }) as Intl.DateTimeFormat & { formatRange?: (a: Date, b: Date) => string }; return f.formatRange && d.slice(0, 4) === plusDays(d, 6).slice(0, 4) ? f.formatRange(dayOf(d, 0), dayOf(d, 6)).replace(/\./g, "") : `${day(d, 0, month)} – ${day(d, 6, month)}`; };
   const mine = (r: YearWeek) => live && wk.v.set === r.s.id;
   const names = (r: YearWeek) => cap(r.f.r.map((id) => loc(home.d!.r[id].n, lang.v)).join(", "));
   // a week with dishes in it is not thrown away on one tap
@@ -39,7 +40,7 @@
     <div class="yr"><div class="tk52" aria-hidden="true">{#each { length: 52 } as _, i (i)}<i class:on={i < cooked().n}></i>{/each}</div><p><b class="num">{cooked().n}</b> {tx("of 52 weeks cooked")}</p></div></div>
   {#if home.d && top}{@const d = home.d}{@const S = session(top.f.r.map((id) => d.r[id]))}
     <section class="ticket hang tk" aria-label={span(top.mon)}>
-      <p class="when"><b>{day(top.mon, 0, "long")} – {day(top.mon, 6, "long")}</b><small>{tx("You cook on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</small></p>
+      <p class="when"><b>{span(top.mon, "long")}</b><small>{tx("You cook on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</small></p>
       <a class="set" href="#set-{top.s.id}"><span class="im" aria-hidden="true">{#each top.f.r as id (id)}<img src="{ROOT}img/dish/{d.r[id].art}.webp" alt="" width="112" height="112" />{/each}</span>
         <b>{loc(top.s.n, lang.v)}</b><span>{names(top)}</span><small>{#if top.why}{loc(top.why, lang.v)}. {/if}{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}</small></a>
       <Button kind="pri" onclick={() => put(top)}>{tx(mine(top) ? "Open my week" : arm === top.mon ? "Replace the week you have" : "Put into my week")}</Button>

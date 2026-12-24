@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cap, t as tx, lang, dloc } from "../core/i18n.svelte";
+  import { cap, t as tx, lang, dloc, nf } from "../core/i18n.svelte";
   // The first screen at home: what is for dinner today, the ready sets, and the whole library by dish.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -60,7 +60,7 @@
 </script>
 <div class="page">
   <div class="mast"><p class="dt">{date}</p><h1>{weekday}</h1>
-    <form onsubmit={go} role="search"><label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} enterkeyhint="search" placeholder="{tx('Search')} {R.length.toLocaleString('en')} {tx('recipes')}" autocomplete="off" aria-label={tx("Search recipes")} /></label></form></div>
+    <form onsubmit={go} role="search"><label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} enterkeyhint="search" placeholder="{tx('Search')} {nf(R.length)} {tx('recipes')}" autocomplete="off" aria-label={tx("Search recipes")} /></label></form></div>
 
   <section class="ticket hang tk" class:wide={next.length > 0} aria-label={tx("Today")}><div class="mn">
     {#if live && tasks.length}
@@ -86,7 +86,7 @@
   {#if year}<section class="sec yl"><a class="ln" href="#year"><Icon name="week" size={20} /><span><b>{tx("52 weeks of dinners")}</b><small>{tx("Next week")}: {loc(year.s.n, lang.v)}</small></span><i class="num" aria-label="{cookedWeeks().n} {tx('of 52 weeks cooked')}">{cookedWeeks().n}/52</i><Icon name="fwd" size={16} /></a></section>{/if}
 
   {#if home.ready}<section class="sec"><div class="sec-h"><h2>{tx("Every recipe")}</h2><a href="#recipes">{tx("All recipes")}</a></div>
-    <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></a>{/each}</div>
+    <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{nf(n)}</small></a>{/each}</div>
     <a class="ln" href="#recipes-have"><Icon name="kitchen" size={20} /><span><b>{tx("What can I cook?")}</b><small>{tx("Name what is in the fridge and see the recipes that use it")}</small></span><Icon name="fwd" size={16} /></a>
     {#if favs.v.length}<a class="ln" href="#recipes-fav"><Icon name="star" size={20} /><span><b>{tx("Favourites")}</b><small>{favs.v.length}</small></span><Icon name="fwd" size={16} /></a>{/if}
   </section>
@@ -101,7 +101,7 @@
 <style>
   .dt { color: var(--muted); font-size: 15px; font-weight: 500; } form { margin-top: 8px; }
   .sq { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-radius: var(--r-c); } .sq input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; outline: none; }
-  .tk { padding: 38px 20px 22px; } .tk, .mn { display: grid; gap: 18px; } .big { display: grid; gap: 8px; justify-items: start; } .big b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .big p { font-size: 16px; max-width: 44ch; } .big :global(.btn) { margin-top: 6px; min-height: 50px; font-size: 16px; }
+  .tk { padding: 38px 20px 22px; } .tk, .mn { display: grid; gap: 18px; } .big { display: grid; gap: 8px; justify-items: start; } .big b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .big p { font-size: 16px; max-width: 44ch; } .big :global(.btn) { margin-top: 6px; max-width: 100%; min-height: 50px; font-size: 16px; }
   ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); } li > div { flex: 1; min-width: 0; padding: 12px 0; } li a { display: grid; gap: 2px; color: inherit; } li .sd { display: inline-block; padding: 9px 0; font-size: 15.5px; line-height: 1.35; font-weight: 600; } li .sd small { display: inline; margin-left: 8px; white-space: nowrap; font-weight: 400; } .al { min-height: 40px; display: inline-flex; align-items: center; color: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } li b { font: 600 18px/1.25 var(--f-display); } li small { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
   .ck { flex: none; width: 44px; min-height: 48px; margin-left: -8px; border: 0; background: none; display: grid; place-items: center; align-content: start; padding-top: 11px; } .ck i { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink); color: #fff; } .got .ck i { background: var(--ok); box-shadow: none; } .got b { color: var(--muted); text-decoration: line-through; }
   .nx { display: grid; gap: 8px; } .nx a { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 15.5px; min-height: 36px; } .nx small { margin-left: auto; color: var(--muted); font-size: 13px; }

@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
 import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData, type HomeIng } from "../../src/core/home";
-import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, fitSets, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
+import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, fitSets, options, pickIds, sides, useUp, usualSide, type Eat, serveFits } from "../../src/core/eat";
 import { setRegion, withUS } from "../../src/core/region";
 const D = data as unknown as HomeData;
 const E = (no = "", al: number[] = []): Eat => ({ no, al });
@@ -71,8 +71,8 @@ describe("in the US", () => {
     setRegion("us");
     expect(amount(600, "ml", "en")).toBe("2½ cups"); expect(amount(240, "ml", "en")).toBe("1 cup"); expect(amount(30, "ml", "en")).toBe("2 tbsp"); expect(amount(3, "l", "en")).toBe("3 quarts"); expect(amount(240, "ml", "es")).toBe("1 taza"); expect(amount(2, "cm", "en")).toBe("¾ in");
     expect(ingText([800, 0, "", "", 0, "Beef chuck", "Aguja de ternera"], 1, "en")).toEqual(["1.8 lb", "800 g"]); expect(ingText([500, 500, "ml", "", 7, "Beef stock", "Caldo"], 1, "en")).toEqual(["2 cups", "500 ml"]);
-    expect(withUS("Cut it into 3 cm pieces and bake at 200 °C.")).toBe("Cut it into 3 cm (1¼ in) pieces and bake at 200 °C (400 °F).");
-    expect(withUS("Bake in a 20 × 25 cm dish at 180 °C, to 75 °C in the middle.")).toBe("Bake in a 20 × 25 cm (8 × 10 in) dish at 180 °C (350 °F), to 75 °C (167 °F) in the middle.");
+    expect(withUS("Cut it into 3 cm pieces and bake at 200 °C.")).toBe("Cut it into 1¼ in (3 cm) pieces and bake at 400 °F (200 °C).");
+    expect(withUS("Bake in a 20 × 25 cm dish at 180 °C, to 75 °C in the middle.")).toBe("Bake in an 8 × 10 in (20 × 25 cm) dish at 350 °F (180 °C), to 167 °F (75 °C) in the middle.");
     expect(ingText([300, 0, "", "", 1, "Salmon", "Salmón"], 1, "en")).toEqual(["10½ oz", "300 g"]);
     for (const s of D.sets) for (const e of shopping(s.r.map((id) => ({ dish: D.r[id], p: 4 }))).secs.flat()) expect(buyText(e, "en"), e.en).not.toMatch(/\d g\b|\d kg|\d ml|NaN|undefined/);
   });
@@ -93,5 +93,10 @@ describe("after the week: leftovers, stars and dishes cooked lately", () => {
     const o = D.sets[0].r.slice(1), base = options(D, o, [2, 4], NO_EAT, D.sets[0].r[0]), x = base[8];
     expect(options(D, o, [2, 4], NO_EAT, D.sets[0].r[0], [], [x]).indexOf(x)).toBeLessThan(8);
     expect(options(D, o, [2, 4], NO_EAT, D.sets[0].r[0], [base[0]]).indexOf(base[0])).toBeGreaterThan(0);
+  });
+  it("does not serve cheese to a vegan or bread to a table without gluten", () => {
+    const w = { no: "w", al: [] }, g = { no: "", al: [1] };
+    expect(serveFits("Feta and bread", w)).toBe(false); expect(serveFits("Feta and bread", g)).toBe(false); expect(serveFits("Feta and bread", NO_EAT)).toBe(true);
+    expect(serveFits("Mashed potatoes or soft rolls", g)).toBe(false); expect(serveFits("Rice or mashed potatoes", g)).toBe(true); expect(serveFits("Corn tortillas, avocado, sour cream", { no: "", al: [7] })).toBe(false);
   });
 });
