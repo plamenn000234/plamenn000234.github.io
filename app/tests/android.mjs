@@ -284,9 +284,11 @@ await test("a cook from before 2.6 (data still at the old address) gets it after
   check(/name="moved" value="true"/.test(p), "not marked as moved: " + p);
 });
 
-// The home role on four devices: real Android font, bars and WebView, one start per size. Every screen is measured
+// The home role on five screens: real Android font, bars and WebView, one start per size. Every screen is measured
 // (nothing wider than the screen, nothing under the bottom menu's edge) and photographed for a look.
-const DEVICES = [["small", "720x1280", 320, "1.3"], ["phone", "1080x2340", 420, "1.0"], ["large", "1440x3120", 560, "1.0"], ["tablet", "1600x2560", 320, "1.0"]];
+// The emulator caps a side at 1920 px (three times its own screen), so big screens are given in fewer pixels at a lower
+// density: 360 × 640, 411 × 890, 448 × 960, 800 × 1280 and 1280 × 800 in the app's own units.
+const DEVICES = [["small", "720x1280", 320, "1.3"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
 for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} device (${size}, letters ×${font}): the year, a set in the week, the list, a dish`, async () => {
   adb(`shell wm size ${size}`); adb(`shell wm density ${dpi}`); adb(`shell settings put system font_scale ${font}`); await sleep(2500);
   page = await connect(start()); await sleep(1000);
@@ -304,12 +306,7 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
   // the page must fill the screen between the status bar and the navigation bar, not only a part of it
   const want = size.split("x")[1] * 160 / dpi, sees = () => adb("shell dumpsys input_method").match(/mInputShown=\w+/)?.[0];
   console.log(`     page ${r.w} × ${r.h} on a screen ${want.toFixed(0)} high, ${sees()}`);
-  if (r.h < want * 0.85) {
-    adb("shell uiautomator dump /sdcard/ui.xml"); console.log("     WebView " + adb("shell cat /sdcard/ui.xml").match(/class="android\.webkit\.WebView"[^>]*bounds="([^"]+)"/)?.[1]);
-    console.log("     " + adb("shell dumpsys window displays").split("\n").filter((l) => /init=|cur=|mStable|type=(statusBars|navigationBars|ime|displayCutout)/i.test(l)).map((l) => l.trim().slice(0, 260)).slice(0, 14).join("\n     "));
-    await sleep(4000); const h = await page.evaluate(() => innerHeight); console.log("     four seconds later: " + h);
-    if (h < want * 0.85) bad.push(`the page is ${h} high on a screen of ${want.toFixed(0)}`);
-  }
+  if (r.h < want * 0.85) { console.log("     " + adb("shell dumpsys window displays").match(/init=.*cur=\S+.*/)?.[0]); bad.push(`the page is ${r.h} high on a screen of ${want.toFixed(0)}`); }
   await page.evaluate(() => document.querySelector(".tk .btn").click()); await page.waitForFunction(() => location.hash === "#week", null, { timeout: 10000 });
   await see("week", "", ".segw");
   await page.evaluate(() => { const b = [...document.querySelectorAll(".segw button")].find((x) => /^Shopping/.test(x.textContent.trim())); b.click(); });
