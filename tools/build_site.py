@@ -479,14 +479,27 @@ body:has(.cgrid,.list.grid,.tools) .w{max-width:1200px}
 
 NEW_CSS += CSS2
 
-HEADER_JS = """(function(){var i=document.querySelector("input.tf"),w=document.querySelector("[data-tf]");if(!i||!w)return;function f(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}i.addEventListener("input",function(){var q=f(i.value.trim());w.querySelectorAll(".tfs").forEach(function(sec){var k=0;sec.querySelectorAll("tbody tr,li").forEach(function(r){var ok=!q||f(r.textContent).indexOf(q)>=0;r.hidden=!ok;if(ok)k++});sec.hidden=!k})})})();
+FIND_JS = """// one matcher for the two search boxes (the header, the big one on the home page): rows are [card, its text, its name], folded
+window.tqFind=function(q,idx,xs,nx,nr){
+// no card has "easy" or "air fryer" in it: with no answer the search is done again without such words
+var FILL=/(^| )(air ?fryer|slow ?cooker|crock ?pot|instant ?pot|sheet ?pan|one ?pot|one ?pan|easy|quick|fast|simple|healthy|cheap|best|homemade|leftovers?|recipes?|dinners?|lunch(es)?|meals?|weeknight|for two|freidora( de aire)?|olla lenta|al horno|facil(es)?|rapid[oa]s?|san[oa]s?|saludables?|barat[oa]s?|caser[oa]s?|recetas?|cenas?|comidas?)(?= |$)/g;
+function words(t){var a=t.split(/\\s+/),b=a.filter(function(x){return!/^(and|with|the|of|con|de|del|la|el|y|&)$/.test(x)});return b.length?b:a}
+function all(h,w){for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0)return false;return true}
+function find(list,w){var o=[];for(var n=0;n<list.length&&o.length<300;n++)if(all(list[n][1],w))o.push(list[n]);return o}
+function best(l,rank,n){return l.map(function(x,k){return[rank(x),k,x[0]]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).slice(0,n).map(function(z){return z[2]})}
+var w=words(q),hit=find(idx,w),ex=find(xs,w),said="";
+if(!hit.length){var less=q.replace(FILL,"$1").replace(/ +/g," ").trim();if(less.length>1&&less!=q){var w2=words(less),h2=find(idx,w2);if(!ex.length){ex=find(xs,w2);if(ex.length+h2.length)said=(document.documentElement.lang=="es"?"Ninguna ficha tiene todas estas palabras. Resultados para":"Nothing has all of these words. Results for")+" \\u201c"+less+"\\u201d"}
+if(h2.length){hit=h2;w=w2;q=less}else if(said)w=w2}}
+return{ex:best(ex,function(x){return all(x[2],w)?0:1},nx),hit:best(hit,function(x){var i=x[2].indexOf(q);return i==0?0:i>0?1:all(x[2],w)?2:x[2].indexOf(w[0])>=0?3:4},nr),tot:hit.length,said:said}};
+"""
+
+HEADER_JS = FIND_JS + """(function(){var i=document.querySelector("input.tf"),w=document.querySelector("[data-tf]");if(!i||!w)return;function f(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}i.addEventListener("input",function(){var q=f(i.value.trim());w.querySelectorAll(".tfs").forEach(function(sec){var k=0;sec.querySelectorAll("tbody tr,li").forEach(function(r){var ok=!q||f(r.textContent).indexOf(q)>=0;r.hidden=!ok;if(ok)k++});sec.hidden=!k})})})();
 (function(){var b=document.querySelector(".hs");if(!b)return;var d,i,out,idx=null,xs=[],busy=0;
 function fold(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function load(){if(idx||busy)return;busy=1;fetch(b.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+"/";x[3]=j.c[x[3]];return[x,fold(x[0]+" "+x[1]+" "+x[3]+" "+x[5])]});xs=(j.x||[]).map(function(x){return[x,fold(x[0]+" "+x[1])]});busy=0;go()}).catch(function(){busy=0})}
-function go(){var q=fold(i.value.trim());if(q.length<2){out.innerHTML="";return}if(!idx){load();return}var w=q.split(/\\s+/);function has(h){for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0)return false;return true}
-var ex=xs.filter(function(x){return has(x[1])}).slice(0,5).map(function(x){return x[0]}),hit=[];for(var n=0;n<idx.length&&hit.length<200;n++)if(has(idx[n][1]))hit.push(idx[n][0]);function sc(x){var t=fold(x[0]);return t.indexOf(q)==0?0:t.indexOf(q)>=0?1:2}hit=hit.map(function(x,k){return[sc(x),k,x]}).sort(function(a,c){return a[0]-c[0]||a[1]-c[1]}).slice(0,30).map(function(z){return z[2]});
-out.innerHTML=ex.length+hit.length?ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+"</span>"+esc(x[0])+"</a></li>"}).join("")+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+"<small>"+esc(x[3])+(x[4]?" · "+x[4]+" kcal":"")+"</small></a></li>"}).join(""):'<li class="none">'+esc(b.dataset.none)+"</li>"}
+function load(){if(idx||busy)return;busy=1;fetch(b.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+"/";x[3]=j.c[x[3]];return[x,fold(x[0]+" "+x[1]+" "+x[3]+" "+x[5]),fold(x[0])]});xs=(j.x||[]).map(function(x){return[x,fold(x[0]+" "+x[1]+" "+(x[3]||"")),fold(x[0])]});busy=0;go()}).catch(function(){busy=0})}
+function go(){var q=fold(i.value.trim());if(q.length<2){out.innerHTML="";return}if(!idx){load();return}var z=tqFind(q,idx,xs,5,30),ex=z.ex,hit=z.hit;
+out.innerHTML=ex.length+hit.length?(z.said?'<li class="none">'+esc(z.said)+"</li>":"")+ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+"</span>"+esc(x[0])+"</a></li>"}).join("")+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+"<small>"+esc(x[3])+(x[4]?" · "+x[4]+" kcal":"")+"</small></a></li>"}).join(""):'<li class="none">'+esc(b.dataset.none)+"</li>"}
 function close(){d.hidden=true;b.focus()}
 b.addEventListener("click",function(){if(!d){d=document.createElement("div");d.className="hsd";d.innerHTML='<div class="hsb" role="dialog" aria-modal="true" aria-label="'+esc(b.getAttribute("aria-label"))+'"><div class="hsr"><input class="cf" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(b.dataset.ph)+'" aria-label="'+esc(b.dataset.ph)+'"><button class="hsx" type="button">'+esc(b.dataset.cancel||"Cancel")+'</button></div><ul class="list"></ul></div>';document.body.appendChild(d);i=d.querySelector("input");out=d.querySelector("ul");i.addEventListener("input",go);d.querySelector(".hsx").addEventListener("click",close);d.addEventListener("click",function(ev){if(ev.target==d)close()});d.addEventListener("keydown",function(ev){if(ev.key=="Escape")close()})}d.hidden=false;load();i.focus()})})();
 """
@@ -516,17 +529,16 @@ var q=+(new URLSearchParams(location.search).get('p')||0);if(q)set(q,0,1);else s
 (function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),dd=!!out.closest('.hq'),idx=null,xs=[],busy=0,raf=0,lastQ=null;
 // dd = home page: the results open as a dropdown right under the field (09.12: they used to appear below the whole hero) and the page itself stays
 function fold(t){t=t.toLowerCase();return /[^\\x00-\\x7f]/.test(t)?t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,''):t}
-function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+'/';x[3]=j.c[x[3]];return[x,fold(x[0]+' '+x[1]+' '+x[3]+' '+x[5]),fold(x[0])]});xs=(j.x||[]).map(function(x){return[x,fold(x[0]+' '+x[1])]});busy=0;lastQ=null;go()}).catch(function(){busy=0})}
+function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+'/';x[3]=j.c[x[3]];return[x,fold(x[0]+' '+x[1]+' '+x[3]+' '+x[5]),fold(x[0])]});xs=(j.x||[]).map(function(x){return[x,fold(x[0]+' '+x[1]+' '+(x[3]||'')),fold(x[0])]});busy=0;lastQ=null;go()}).catch(function(){busy=0})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var qt=0;function quiet(v){if(dd&&qt!=v&&(!v||innerWidth<700)){qt=v;document.dispatchEvent(new CustomEvent('tq:quiet',{detail:v}))}}  // phone: Fuego under the dropdown stops drawing
 function vh(){return window.visualViewport?visualViewport.height:innerHeight}
 function fit(){if(!dd)return;var r=i.getBoundingClientRect(),d=vh()-r.bottom<380&&r.top>100?r.top-84:0;if(d)scrollBy({top:d,behavior:'smooth'});out.style.maxHeight=Math.max(200,Math.min(560,vh()-(r.bottom-d)-16))+'px'}  // room for the list: the field moves up when it sits low
 function hide(){out.hidden=true;i.setAttribute('aria-expanded','false');if(grid)grid.hidden=false;quiet(false)}
 function show(){if(out.hidden)fit();out.hidden=false;i.setAttribute('aria-expanded','true');if(!dd&&grid)grid.hidden=true;quiet(true)}
-function go(){raf=0;var q=fold(i.value.trim());if(q.length<2){lastQ=null;hide();return}if(!idx){load();if(dd){out.innerHTML='<li class="none">…</li>';show()}return}if(q==lastQ){show();return}lastQ=q;var w=q.split(/\\s+/),lim=dd?20:60,hit=[];for(var n=0;n<idx.length&&hit.length<300;n++){var h=idx[n][1],ok=true;for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0){ok=false;break}if(ok)hit.push(idx[n])}function sc(x){var t=x[2];return t.indexOf(q)==0?0:t.indexOf(q)>=0?1:t.indexOf(w[0])>=0?2:3}var tot=hit.length;hit=hit.map(function(x,k){return[sc(x),k,x[0]]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).slice(0,lim).map(function(z){return z[2]});
-var ex=xs.filter(function(x){for(var m=0;m<w.length;m++)if(x[1].indexOf(w[m])<0)return false;return true}).slice(0,dd?3:4).map(function(x){return x[0]});
+function go(){raf=0;var q=fold(i.value.trim());if(q.length<2){lastQ=null;hide();return}if(!idx){load();if(dd){out.innerHTML='<li class="none">…</li>';show()}return}if(q==lastQ){show();return}lastQ=q;var lim=dd?20:60,z=tqFind(q,idx,xs,dd?3:4,lim),ex=z.ex,hit=z.hit,tot=z.tot;
 var all=dd&&tot>lim&&i.dataset.all?'<li class="hall"><a href="'+i.dataset.all+encodeURIComponent(i.value.trim())+'">'+esc(i.dataset.allt)+'</a></li>':'';
-out.innerHTML=ex.length+hit.length?ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
+out.innerHTML=ex.length+hit.length?(z.said?'<li class="none">'+esc(z.said)+'</li>':'')+ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
 function later(){if(!raf)raf=requestAnimationFrame(go)}  // fast typing: one search per frame, not one per key
 i.addEventListener('focus',function(){load();if(dd&&i.value.trim().length>1)go();});i.addEventListener('input',later);
 if(dd){i.setAttribute('role','combobox');i.setAttribute('aria-autocomplete','list');i.setAttribute('aria-controls','rr');i.setAttribute('aria-expanded','false');i.addEventListener('keydown',function(e){if(e.key=='Escape'){hide()}});document.addEventListener('pointerdown',function(e){if(!out.hidden&&!e.target.closest('.hq'))hide()})}})();"""
@@ -556,6 +568,7 @@ HQ_CSS = """
 .tko{display:block;margin-top:12px;padding:11px 14px;border-radius:12px;background:#B23A0A;color:#fff;font-weight:700;text-align:center}
 .tko:active{transform:scale(.98)}}
 .hq #rr li.hall a{font-weight:600;color:var(--acc)}
+@media not all and (prefers-color-scheme:dark){.hq #rr .hsk,.hq #rr li.hall a{color:#B23A0A}}  /* the hero sets a light orange for its dark ground, the list is white */
 @media (prefers-color-scheme:dark){.hq #rr{box-shadow:0 14px 40px rgba(0,0,0,.55)}}
 """
 

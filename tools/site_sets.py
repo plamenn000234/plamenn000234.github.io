@@ -186,6 +186,24 @@ def on_home(lang, root, e):
             f'<p><a href="{PATH[lang]}">{a.format(n=len(sets))} →</a> <a href="{HR.PATHS[lang]}">{b.format(n=n)} →</a></p></section>')
 
 
+EVENING = {"en": "easy quick healthy cheap simple dinner dinners lunch week weekly meals batch cooking", "es": "cena cenas facil rapida sana saludable barata comida semana menu semanal"}
+SWEET = {"en": {"b": " breakfast", "s": " dessert snack"}, "es": {"b": " desayuno", "s": " postre merienda"}}
+
+
+def into_search(ctx, sets):
+    """The search boxes of the site knew only the tech cards: home recipes, weeks and lists stand first in the answers."""
+    more = json.load(open(os.path.join(ctx["root"], "tools/site-data/home-more.json"), encoding="utf-8"))
+    dishes = {d["id"]: d for d in [d for s in sets for d in s["dishes"]] + more}
+    for li, (lang, fn, dish, week, lists) in enumerate((("en", "q.json", "Home recipe", "Week of dinners", "Meal prep"), ("es", "q-es.json", "Receta para casa", "Cenas de la semana", "Batch cooking"))):
+        p = os.path.join(ctx["out"], fn); j = json.load(open(p, encoding="utf-8"))
+        x = [[T[lang]["h1"].format(n=len(sets)), lists, PATH[lang], "meal prep " + EVENING[lang]]]
+        x += [[HT[lang][h[0]]["link"] + ", " + {"en": "home dinners", "es": "cenas para casa"}[lang], lists, hub_url(h, lang), "meal prep " + (EVENING[lang] if h[0] in ("quick", "light") else "")] for h in HUBS]
+        x += [[SK.T[lang]["title"], lists, SK.URL[lang], "meal prep"]]
+        x += [[s["n"][li], week, PATH[lang] + s["id"] + "/", ", ".join(d["n"][li] for d in s["dishes"])] for s in sets]
+        x += [[d["n"][li], dish, HR.address(ctx, d, lang), ", ".join([y["n"][li].split(",")[0] for y in d["i"] if not y["home"]][:6]) + SWEET[lang].get(d.get("c"), "")] for d in dishes.values()]
+        j["x"] = x + j["x"]; open(p, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+
+
 def build(ctx):
     page, e, url = ctx["page"], ctx["e"], ctx["recipe_url"]
     sets = json.load(open(os.path.join(ctx["root"], "tools/site-data/sets.json"), encoding="utf-8"))
@@ -238,4 +256,5 @@ def build(ctx):
                  f'<div class="np"><h2>{t["other"]}</h2><ul class="sets">{"".join(card(x) for x in sets if x is not s)}</ul><p class="note">{t["src"]}</p></div>',
                  {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}, lang, alts(s["id"] + "/"), og and f'{ctx["base"]}/{og}')
             urls.append(u)
+    into_search(ctx, sets)
     return urls
