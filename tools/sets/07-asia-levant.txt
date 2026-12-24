@@ -28,7 +28,7 @@
 + Rice, lime and Thai basil or coriander | Arroz, lima y albahaca tailandesa o cilantro
 
 === charsiu | 9487ef06 | roast | Char siu, Chinese honey roast pork | Char siu, cerdo asado con miel | fz60
-800 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
+800 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 50 | 3 tbsp | 6 | Hoisin sauce | Salsa hoisin | hoisin sauce
 35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
 25 | 2 tbsp p | 5 | Sugar | Azúcar
@@ -65,7 +65,7 @@
 %% levant | Eastern Mediterranean | Mediterráneo oriental | Lamb with peas, Turkish chicken and an aubergine stew | Cordero con guisantes, pollo a la turca y guiso de berenjena
 
 === lambpeas | d8cef849 | pot | Lamb, pea and carrot stew | Guiso de cordero con guisantes y zanahoria
-500 | | 0 | Boneless lamb shoulder | Paletilla de cordero sin hueso | lamb shoulder
+500 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
 150 | 1 large | 3 | Onion | Cebolla
 12 | 3 clove | 3 | Garlic | Ajo
@@ -141,7 +141,7 @@
 > 2+25 o200 1 | Spread the chicken on a tray. Roast at 200 °C for 25 minutes, until it is 75 °C inside. | Extiende el pollo en una bandeja. Asa a 200 °C 25 minutos, hasta que esté a 75 °C por dentro.
 > 8+0 5,6,9 | Fry the chopped shallot in the rest of the oil for 3 minutes. Add {200 ml} of water and the juices from the tray and simmer for 3 minutes. Stir the cornflour into a spoon of cold water, add it and stir until the sauce thickens. | Sofríe la chalota picada en el resto del aceite 3 minutos. Añade {200 ml} de agua y los jugos de la bandeja y cuece 3 minutos. Disuelve la maicena en una cucharada de agua fría, añádela y remueve hasta que la salsa espese.
 > 2+0 1,2,3,7,8 | Take the sauce off the heat. Stir in both mustards, the chopped tarragon and the lemon juice. Pour it over the chicken. | Retira la salsa del fuego. Incorpora las dos mostazas, el estragón picado y el zumo de limón. Viértela sobre el pollo.
-@ Cover and reheat gently until the chicken is hot all through. If the sauce is too thick, add a spoon of water. | Tapa y recalienta a fuego suave hasta que el pollo esté caliente por completo. Si la salsa está muy espesa, añade una cucharada de agua.
+@ Cover and reheat gently until the chicken is steaming all through. If the sauce is too thick, add a spoon of water. | Tapa y recalienta a fuego suave hasta que el pollo humee por completo. Si la salsa está muy espesa, añade una cucharada de agua.
 + Boiled potatoes and green beans | Patatas cocidas y judías verdes
 
 === beefbeans | a9270f16 | potjie | Turkish beef with white beans | Alubias blancas con ternera a la turca | fz60
@@ -178,7 +178,7 @@
 > 6+0 1,2,5,8 | Butter a 20 × 25 cm dish. Lay in half the potatoes, all the mushrooms and the rest of the potatoes. Pour over the cream and scatter the cheese on top. | Unta con mantequilla una fuente de 20 × 25 cm. Pon la mitad de las patatas, todos los champiñones y el resto de las patatas. Vierte la nata y reparte el queso por encima.
 > 1+50 o180 | Cover with foil and bake at 180 °C for 50 minutes. | Tapa con papel de aluminio y hornea a 180 °C 50 minutos.
 > 1+20 o180 | Take off the foil and bake for 20 minutes more, until golden and a knife goes in easily. Rest it for 10 minutes. | Quita el papel y hornea 20 minutos más, hasta que se dore y un cuchillo entre con facilidad. Déjalo reposar 10 minutos.
-@ Cut into squares and reheat in the oven at 170 °C for about 15 minutes, until hot in the middle. | Corta en cuadrados y recalienta en el horno a 170 °C unos 15 minutos, hasta que esté caliente en el centro.
+@ Cut into squares, cover and reheat in the oven at 170 °C for about 30 minutes, until 75 °C in the middle. | Corta en cuadrados, tapa y recalienta en el horno a 170 °C unos 30 minutos, hasta que llegue a 75 °C en el centro.
 + Green salad | Ensalada verde
 ! Gruyère is made with animal rennet. For vegetarians use a cheddar marked vegetarian. | El gruyer se elabora con cuajo animal. Para vegetarianos, usa un cheddar que lo indique en la etiqueta.
 
@@ -187,7 +187,7 @@
 === polishbeans | ab4a2c1a | pot | Polish baked beans with sausage | Alubias a la polaca con salchicha ahumada
 720 | 3 can d | 5 | White beans | Alubias blancas | white beans, cooked
 100 | | 0 | Smoked bacon | Beicon ahumado | smoked bacon
-250 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage
+250 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage +1,9,10
 150 | 1 large | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
 400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
@@ -222,7 +222,7 @@
 > 5+40 ~ 2,8,9 | Meanwhile fry the sauerkraut in half the oil for 5 minutes. Stir in the tomato paste and a ladle of the beef broth, cover and cook gently for 40 minutes. | Mientras tanto, rehoga el chucrut en la mitad del aceite 5 minutos. Incorpora el concentrado de tomate y un cazo del caldo de la carne, tapa y cocina a fuego suave 40 minutos.
 > 14+0 ~ 3,4,5,6,9 | Cut the potatoes into 2 cm cubes. Fry the chopped onion, carrot and mushrooms in the rest of the oil for 8 minutes. | Corta las patatas en dados de 2 cm. Sofríe la cebolla, la zanahoria y los champiñones picados en el resto del aceite 8 minutos.
 > 2+15 3,4,5,6 | Add the potatoes and the fried vegetables to the beef and simmer for 15 minutes. | Añade las patatas y las verduras a la carne y cuece a fuego lento 15 minutos.
-> 3+15 2,7,12 | Add the sauerkraut, chopped garlic and pepper. Simmer for 15 minutes, until the beef is tender. | Añade el chucrut, el ajo picado y la pimienta. Cuece a fuego lento 15 minutos, hasta que la ternera esté tierna.
+> 3+15 2,7,12 | Add the sauerkraut, chopped garlic and pepper. Simmer for 15 minutes, until the beef is tender. Take out the bay leaves. | Añade el chucrut, el ajo picado y la pimienta. Cuece a fuego lento 15 minutos, hasta que la ternera esté tierna. Retira el laurel.
 @ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
 + Soured cream, dill and rye bread | Nata agria, eneldo y pan de centeno
 
@@ -239,6 +239,6 @@
 0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
 9 | 1½ tsp p | 6 | Salt | Sal
 > 12+0 1,2,3,4,5,6,7,8,9,10,11 | Cut the chicken legs through the joint. Cut the vegetables into 3 cm pieces and chop the garlic, ginger and chilli. Put everything in a heavy pot with the thyme, bay leaves and salt. No water and no oil. | Corta los muslos por la articulación. Corta las verduras en trozos de 3 cm y pica el ajo, el jengibre y la guindilla. Pon todo en una olla pesada con el tomillo, el laurel y la sal. Sin agua ni aceite.
-> 3+75 1 | Cover the pot with foil and press the lid on tightly. Cook over low heat for 1 hour 15 minutes. Shake the pot every 10 minutes and do not open it, the chicken cooks in its own juice. It is ready at 75 °C inside. | Cubre la olla con papel de aluminio y aprieta bien la tapa. Cocina a fuego bajo 1 hora y 15 minutos. Agita la olla cada 10 minutos sin abrirla: el pollo se hace en su propio jugo. Está listo a 75 °C por dentro.
+> 8+75 1 | Cover the pot with foil and press the lid on tightly. Cook over low heat for 1 hour 15 minutes. Shake the pot every 10 minutes and do not open it, the chicken cooks in its own juice. It is ready at 75 °C inside. Take out the bay leaves. | Cubre la olla con papel de aluminio y aprieta bien la tapa. Cocina a fuego bajo 1 hora y 15 minutos. Agita la olla cada 10 minutos sin abrirla: el pollo se hace en su propio jugo. Está listo a 75 °C por dentro. Retira el laurel.
 @ Reheat in a covered pan until it bubbles all through. | Recalienta en una olla tapada hasta que hierva por completo.
 + Rice or couscous | Arroz o cuscús
