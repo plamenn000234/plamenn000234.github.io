@@ -13,6 +13,37 @@ describe("hard cheese", () => {
   });
 });
 
+describe("vegetables sold in bunches", () => {
+  it("are counted by their own bunch, herbs by 30 g", () => {
+    for (const s of D.sets) for (const e of shopping(dishes(s.id).map((dish) => ({ dish, p: 4 }))).secs.flat()) if (e.u === "bunch") expect(Number(/^\d+/.exec(buyText(e, "en"))![0]), s.id + " " + e.en).toBeLessThanOrEqual(3);
+    const chard = { ...dishes("easter")[0], i: [[600, 1, "bunch", "", 3, "Swiss chard", "Acelgas"], [10, 1, "bunch", "", 4, "Dill", "Eneldo"]] } as never;
+    expect(shopping([{ dish: chard, p: 4 }]).secs.flat().map((e) => buyText(e, "en"))).toEqual(["1 bunch", "1 bunch"]);
+  });
+});
+
+describe("what to check at home", () => {
+  it("is counted in leaves and spoons, not in grams", () => {
+    const home = (id: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).home.map((e) => [e.k, buyText(e, "en")]);
+    const all = D.sets.flatMap((s) => home(s.id));
+    expect(all.filter(([k, t]) => /bay|clove|cinnamon stick/.test(k) && /g/.test(t))).toEqual([]);
+    expect(all.filter(([k, t]) => /oil|cumin|paprika|pepper$/.test(k) && !/tbsp|tsp|pinch| g$/.test(t))).toEqual([]);
+    expect(all.filter(([, t]) => /^5 g$/.test(t))).toEqual([]);
+  });
+});
+
+describe("jars and sauces to buy", () => {
+  it("say the spoons first, the weight beside them, and a tea bag weighs nothing", () => {
+    const line = (k: string) => D.sets.flatMap((s) => shopping(dishes(s.id).map((dish) => ({ dish, p: 4 }))).secs.flat()).filter((e) => e.k === k).map((e) => buyText(e, "en"));
+    expect(line("fish sauce")[0]).toMatch(/^3 tbsp \(\d+ g\)$/); expect(line("star anise")[0]).toBe("2"); expect(line("black tea bag")[0]).toBe("1");
+  });
+});
+
+describe("the oven", () => {
+  it("is never turned to another temperature under a dish that still bakes", () => {
+    for (const s of D.sets) { const S = session(dishes(s.id)); for (const o of S.ovens) for (const j of S.jobs) if (j.oven && j.oven !== o.t) expect(j.at + j.act < o.at && j.at + j.act + j.wait > o.at, s.id + " at " + o.at).toBe(false); }
+  });
+});
+
 describe("lemon and lime", () => {
   it("are bought whole, juice and wedges on one line", () => {
     const line = (id: string, k: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).secs.flat().filter((e) => e.k === k).map((e) => [e.en, buyText(e, "en")]);
@@ -60,7 +91,7 @@ describe("shopping", () => {
 });
 it("writes an amount for every line of the list, whatever two dishes share it", () => {
   const all = Object.values(D.r), empty = new Set<string>();
-  for (const a of all) for (const b of all) for (const e of shopping([{ dish: a, p: 4 }, { dish: b, p: 4 }]).secs.flat()) if (!/\d/.test(buyText(e, "en"))) empty.add(e.en);
+  for (const a of all) for (const b of all) for (const e of shopping([{ dish: a, p: 4 }, { dish: b, p: 4 }]).secs.flat()) if (!/[\d¼½¾]/.test(buyText(e, "en"))) empty.add(e.en);
   expect([...empty]).toEqual([]);
 });
 describe("one cook, one oven", () => {

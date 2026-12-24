@@ -1,6 +1,6 @@
 #! Nordic, German and Filipino sets and a set with fish but no meat. What differs from the cards: NOTES.md
 
-%% nordic | Nordic winter | Invierno nórdico | Finnish oven stew, Norwegian beef patties, salmon soup with dill | Guiso finlandés al horno, filetes rusos noruegos y sopa de salmón con eneldo
+%% nordic | Nordic kitchen | Cocina nórdica | Finnish oven stew, Norwegian beef patties, salmon soup with dill | Guiso finlandés al horno, filetes rusos noruegos y sopa de salmón con eneldo
 
 === karjalan | 5fecb624 | potjie | Finnish oven stew with beef and pork | Guiso finlandés de ternera y cerdo al horno | fz60
 400 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
@@ -81,7 +81,7 @@
 60 | 60 ml | 2 | Milk | Leche
 50 | 1 | 2 | Egg | Huevo | eggs
 200 | 2 | 3 | Onions | Cebollas
-10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 2 | 2 tsp p | 6 | Dried marjoram | Mejorana seca | marjoram
 60 | | 0 | Smoked bacon | Beicon ahumado | smoked bacon
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
@@ -89,7 +89,7 @@
 16 | 2 tbsp p | 5 | Flour | Harina | flour
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 6 | 1 tsp p | 6 | Salt | Sal
-> 8+10 1 | Cut out the core of the cabbage and boil the head for 10 minutes. Peel off {8} large leaves and shave the thick ribs flat. Slice a handful of the rest for the pot. | Quita el tronco del repollo y cuece la pieza entera 10 minutos. Separa {8} hojas grandes y rebaja los nervios gruesos. Corta en tiras un puñado del resto para la olla.
+> 8+10 1 | Cut out the core of the cabbage and boil the head for 10 minutes. Peel off {8} large leaves and shave the thick ribs flat. Slice a handful of the rest for the pot. Eat what is left within two days, fried in butter or in a soup. | Quita el tronco del repollo y cuece la pieza entera 10 minutos. Separa {8} hojas grandes y rebaja los nervios gruesos. Corta en tiras un puñado del resto para la olla. Come lo que sobre en dos días, salteado con mantequilla o en una sopa.
 > 10+0 2,3,4,5,6,7,8,13,14 | Soak the bread in the milk and squeeze it. Mix with the mince, egg, one grated onion, mustard, marjoram, pepper and salt. | Remoja el pan en la leche y escúrrelo. Mézclalo con la carne, el huevo, una cebolla rallada, la mostaza, la mejorana, la pimienta y la sal.
 > 8+0 1,2 | Divide the filling between the leaves, fold in the sides and roll up tightly. Fix each roll with a cocktail stick. | Reparte el relleno entre las hojas, dobla los lados hacia dentro y enrolla bien apretado. Sujeta cada rollito con un palillo.
 > 14+0 1,6,9,10 | Fry the diced bacon until the fat runs. Brown the rolls in it on all sides and lift them out. Cook the other onion, chopped, with the sliced cabbage and tomato paste for 4 minutes. | Fríe el beicon en dados hasta que suelte la grasa. Dora los rollitos por todos lados y sácalos. Cocina la otra cebolla picada con las tiras de repollo y el concentrado de tomate 4 minutos.
@@ -98,7 +98,7 @@
 @ Reheat in the gravy, covered, until steaming all the way through. | Recalienta en la salsa, tapado, hasta que humee por completo.
 + Boiled or mashed potatoes | Patatas cocidas o puré
 
-=== kartoffelsuppe | c1a06fd2 | canteen | German potato soup with sausages | Sopa alemana de patata con salchichas
+=== kartoffelsuppe | c1a06fd2 | soup | German potato soup with sausages | Sopa alemana de patata con salchichas
 600 | 4 | 3 | Floury potatoes | Patatas harinosas | potato
 100 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -109,13 +109,13 @@
 700 | 700 ml | 7 | Vegetable stock | Caldo de verduras
 2 | 2 tsp p | 6 | Dried marjoram | Mejorana seca | marjoram
 60 | 60 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
-240 | 4 | 0 | Frankfurter sausages | Salchichas tipo Frankfurt | frankfurter
+240 | 4 | 0 | Frankfurter sausages | Salchichas tipo Frankfurt | frankfurter +1,9,10
 0.5 | ¼ tsp p | 6 | Nutmeg | Nuez moscada
-4 | ¾ tsp p | 6 | Salt | Sal
+2 | ¼ tsp p | 6 | Salt | Sal
 10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 > 14+0 2,3,4,5,6,7 | Cook the diced bacon in the butter for 4 minutes. Add the onion, carrot, celery and leek, all in small dice, and cook for 8 minutes. | Cocina el beicon en dados en la mantequilla 4 minutos. Añade la cebolla, la zanahoria, el apio y el puerro en dados pequeños y cocina 8 minutos.
-> 5+25 1,8,9,13 | Add the potatoes in 2 cm cubes, the stock, marjoram and salt. Simmer for 25 minutes, until the potatoes start to break. | Añade las patatas en dados de 2 cm, el caldo, la mejorana y la sal. Cuece a fuego lento 25 minutos, hasta que las patatas empiecen a deshacerse.
-> 5+5 10,11,12,14 | Blend about half of the soup and stir it back in with the cream and nutmeg. Add the sliced sausages and simmer for 5 minutes, until they are hot all the way through. Stir in the chopped parsley. | Tritura más o menos la mitad de la sopa y vuelve a mezclarla con la nata y la nuez moscada. Añade las salchichas en rodajas y cuece a fuego lento 5 minutos, hasta que estén bien calientes por dentro. Incorpora el perejil picado.
+> 5+25 1,8,9 | Add the potatoes in 2 cm cubes, the stock and marjoram. Simmer for 25 minutes, until the potatoes start to break. | Añade las patatas en dados de 2 cm, el caldo y la mejorana. Cuece a fuego lento 25 minutos, hasta que las patatas empiecen a deshacerse.
+> 5+5 10,11,12,13,14 | Blend about half of the soup and stir it back in with the cream and nutmeg. Add the sliced sausages and simmer for 5 minutes, until they are hot all the way through. Stir in the chopped parsley. Taste before you add the salt: stock, bacon and sausages are salty. | Tritura más o menos la mitad de la sopa y vuelve a mezclarla con la nata y la nuez moscada. Añade las salchichas en rodajas y cuece a fuego lento 5 minutos, hasta que estén bien calientes por dentro. Incorpora el perejil picado. Prueba antes de añadir la sal: el caldo, el beicon y las salchichas ya llevan.
 @ Reheat until it bubbles for a few minutes. Thin with a splash of water if it has set. | Recalienta hasta que hierva unos minutos. Aligera con un chorrito de agua si ha espesado.
 + Rye bread | Pan de centeno
 ! Sausages differ: check the pack for milk, mustard and gluten. | Cada marca de salchichas es distinta: mira en el envase si llevan leche, mostaza o gluten.
@@ -145,6 +145,7 @@
 > 5+6 7,10,11,12,13 | Add the pepper in squares and the olives and simmer for 6 minutes. Stir in the pâté, cheese and fish sauce until the sauce is thick and glossy. Take out the bay leaves. | Añade el pimiento en cuadrados y las aceitunas y cuece a fuego lento 6 minutos. Incorpora el paté, el queso y la salsa de pescado hasta que la salsa quede espesa y brillante. Retira el laurel.
 @ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
 + Rice | Arroz
+! Pâté often contains gluten, egg or milk. Check the label. | El paté suele llevar gluten, huevo o leche. Revisa la etiqueta.
 
 === afritada | 8a7f2894 | wok | Filipino chicken with tomato, potatoes and peas | Pollo filipino con tomate, patatas y guisantes | fz60
 650 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh
@@ -167,7 +168,7 @@
 @ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
 + Rice | Arroz
 
-=== ginataang | 7fb36a5e | bowlfood | Squash, green beans and prawns in coconut milk | Calabaza, judías verdes y gambas con leche de coco
+=== ginataang | 7fb36a5e | soup | Squash, green beans and prawns in coconut milk | Calabaza, judías verdes y gambas con leche de coco
 600 | 1 small | 3 | Butternut squash | Calabaza cacahuete | butternut squash
 200 | | 3 | Green beans | Judías verdes | green beans
 300 | | 1 | Raw prawns, peeled | Gambas crudas peladas | raw prawns
@@ -184,6 +185,7 @@
 > 4+0 3,8,10 | Add the prawns and cook for 3 minutes, until they are pink and firm all the way through. Season with the fish sauce and pepper. | Agrega las gambas y cocina 3 minutos, hasta que estén rosadas y firmes por dentro. Sazona con la salsa de pescado y la pimienta.
 @ Reheat gently until steaming all the way through. Hard boiling splits the coconut milk. | Recalienta a fuego suave hasta que humee por completo. Si hierve fuerte, la leche de coco se corta.
 + Rice | Arroz
+! Raw prawns are often treated with sulphites. Check the label. | Las gambas crudas suelen llevar sulfitos. Revisa la etiqueta.
 
 %% fishmonday | Fish on Monday, no meat | Pescado el lunes, sin carne | Smoked haddock chowder, mushroom lasagne, bean and squash enchiladas | Sopa de abadejo ahumado, lasaña de setas y enchiladas de alubias y calabaza
 
@@ -200,8 +202,8 @@
 7 | 1¼ tsp p | 6 | Salt | Sal
 > 16+0 1,7,8,10 | Slice the mushrooms. Fry them in the oil over high heat in two batches until all the water is gone and they are brown. Add the chopped garlic and half the salt for the last minute. | Corta los champiñones en láminas. Saltéalos en el aceite a fuego fuerte en dos tandas hasta que pierdan toda el agua y se doren. Añade el ajo picado y la mitad de la sal en el último minuto.
 > 10+0 3,4,5,9,10 | Melt the butter, stir in the flour and cook for 2 minutes. Whisk in the milk a little at a time and simmer for 4 minutes, until it coats a spoon. Season with the nutmeg and the rest of the salt. | Derrite la mantequilla, añade la harina y cocina 2 minutos. Incorpora la leche poco a poco con las varillas y cuece a fuego suave 4 minutos, hasta que cubra la cuchara. Sazona con la nuez moscada y el resto de la sal.
-> 8+25 o180 1,2,3,6 | Build layers in a dish: a little sauce, pasta, mushrooms, sauce and cheese, four times. Finish with sauce and cheese. Cover with foil and bake at 180 °C for 25 minutes. | Monta capas en una fuente: un poco de salsa, pasta, champiñones, salsa y queso, cuatro veces. Termina con salsa y queso. Tapa con papel de aluminio y hornea a 180 °C 25 minutos.
-> 1+15 o180 | Take the foil off and bake for 15 more minutes, until golden and bubbling. | Quita el papel y hornea 15 minutos más, hasta que esté dorada y burbujee.
+> 8+25 o180 1,2,3,6 | Build layers in a 20 × 25 cm dish: a little sauce, pasta, mushrooms, sauce and cheese, four times. Finish with sauce and cheese. Cover with foil and bake at 180 °C for 25 minutes. | Monta capas en una fuente de 20 × 25 cm: un poco de salsa, pasta, champiñones, salsa y queso, cuatro veces. Termina con salsa y queso. Tapa con papel de aluminio y hornea a 180 °C 25 minutos.
+> 1+15 o180 | Take the foil off and bake for 15 more minutes, until golden and 75 °C in the middle. Let it rest for 10 minutes. | Quita el papel y hornea 15 minutos más, hasta que esté dorada y llegue a 75 °C en el centro. Déjala reposar 10 minutos.
 @ Reheat covered at 180 °C or in the microwave until steaming all the way through. | Recalienta tapada a 180 °C o en el microondas hasta que humee por completo.
 + Green salad | Ensalada verde
 
@@ -225,8 +227,8 @@
 > 10+20 o210 1,9,11,12 | Peel the squash and cut it into 1.5 cm dice. Toss with half the oil, half the cumin and a third of the salt and roast at 210 °C for 20 minutes. | Pela la calabaza y córtala en dados de 1,5 cm. Mézclala con la mitad del aceite, la mitad del comino y un tercio de la sal y asa a 210 °C 20 minutos.
 > 6+10 ~ 4,5,7,8,9,10,11,12 | Meanwhile blend the tomatoes, stock, garlic, chipotle, oregano and the rest of the cumin and salt. Boil down in half of the remaining oil for 10 minutes, until the salsa is like thin ketchup. | Mientras tanto, tritura el tomate, el caldo, el ajo, el chipotle, el orégano y el resto del comino y de la sal. Reduce en la mitad del aceite restante 10 minutos, hasta que la salsa quede como un kétchup ligero.
 > 7+0 1,2,6,11 | Fry the sliced red onion in the last of the oil for 5 minutes. Stir in the drained beans and the squash and crush a few of them. | Fríe la cebolla morada en rodajas en el resto del aceite 5 minutos. Incorpora las alubias escurridas y la calabaza y aplasta una parte.
-> 12+15 o190 2,3,4,13 | Warm the tortillas in a dry pan, dip each one in the salsa, fill and roll. Lay them in a dish, pour the rest of the salsa over and crumble the feta on top. Bake at 190 °C for 15 minutes. | Calienta las tortillas en una sartén seca, pasa cada una por la salsa, rellena y enrolla. Colócalas en una fuente, vierte el resto de la salsa y desmenuza el feta por encima. Hornea a 190 °C 15 minutos.
-@ Reheat covered at 180 °C until steaming all the way through. Serve with the sour cream, sliced avocado and lime. | Recalienta tapadas a 180 °C hasta que humeen por completo. Sirve con la nata agria, el aguacate en láminas y la lima.
+> 12+15 o190 2,3,4,13 | Warm the tortillas in a dry pan, dip each one in the salsa, fill and roll. Lay them in a 20 × 30 cm dish, pour the rest of the salsa over and crumble the feta on top. Bake at 190 °C for 15 minutes. | Calienta las tortillas en una sartén seca, pasa cada una por la salsa, rellena y enrolla. Colócalas en una fuente de 20 × 30 cm, vierte el resto de la salsa y desmenuza el feta por encima. Hornea a 190 °C 15 minutos.
+@ Reheat covered at 180 °C until steaming all the way through. Serve with the sour cream, sliced avocado and lime. Keep the other half of the avocado with its stone, wrapped, with lime on it. | Recalienta tapadas a 180 °C hasta que humeen por completo. Sirve con la nata agria, el aguacate en láminas y la lima. Guarda la otra mitad del aguacate con el hueso, con lima y bien envuelta.
 
 === haddockchowder | 7582ab64 | fish | Smoked haddock and sweetcorn chowder | Sopa cremosa de abadejo ahumado y maíz
 320 | | 1 | Smoked haddock, skinless | Abadejo ahumado sin piel | smoked haddock

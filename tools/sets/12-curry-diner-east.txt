@@ -49,7 +49,7 @@
 > 12+0 1 | Turn the heat up, add the mince and break it up. Fry for 10 minutes, until brown and dry. Pour off extra fat. | Sube el fuego, añade la carne y desmenúzala. Fríe 10 minutos, hasta que esté dorada y seca. Retira la grasa que sobre.
 > 3+20 9,10,11,12,13,16 | Add the tomatoes, ground coriander, chilli powder, turmeric, yoghurt, salt and {100 ml} water. Cover and simmer for 20 minutes. | Añade el tomate, el cilantro molido, el chile, la cúrcuma, el yogur, la sal y {100 ml} de agua. Tapa y cuece a fuego lento 20 minutos.
 > 1+8 14 | Add the peas and cook for 8 minutes. | Añade los guisantes y cocina 8 minutos.
-> 2+0 15,17 | Stir in the garam masala and the chopped coriander. | Incorpora el garam masala y el cilantro picado.
+> 2+0 15,17 | Take out the bay leaf and stir in the garam masala and the chopped coriander. | Retira el laurel e incorpora el garam masala y el cilantro picado.
 @ Reheat with a splash of water until steaming all through. | Recalienta con un chorrito de agua hasta que humee por completo.
 + Rice, flatbread or toasted buns | Arroz, pan plano o panecillos tostados
 
@@ -90,7 +90,7 @@
 60 | | 5 | Breadcrumbs | Pan rallado
 60 | 60 ml | 2 | Milk | Leche
 55 | 1 | 2 | Egg | Huevo | eggs
-10 | 2 tsp p | 6 | Worcestershire sauce | Salsa Worcestershire
+10 | 2 tsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
 1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
 7 | 1¼ tsp p | 6 | Salt | Sal
 80 | 5 tbsp | 5 | Tomato ketchup | Kétchup | tomato ketchup
@@ -104,11 +104,11 @@
 > 2+10 | Let it rest for 10 minutes, then cut it into {8} slices. | Déjalo reposar 10 minutos y córtalo en {8} lonchas.
 @ Reheat the slices covered, with a spoon of water, until 75 °C inside. | Recalienta las lonchas tapadas, con una cucharada de agua, hasta 75 °C por dentro.
 + Mash and green beans | Puré de patata y judías verdes
-! Worcestershire sauce contains fish, some brands gluten too. Check the label. | La salsa Worcestershire lleva pescado y algunas marcas también gluten. Revisa la etiqueta.
+! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
 
 === gumbo | d58946fc | crawfish | Chicken and sausage gumbo | Gumbo de pollo y salchicha | fz60 | st48
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
-200 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage
+200 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage +1,9,10
 54 | 4 tbsp p | 6 | Sunflower oil | Aceite de girasol
 56 | 7 tbsp p | 5 | Flour | Harina | wheat flour
 160 | 1 large | 3 | Onion | Cebolla
@@ -120,14 +120,14 @@
 10 | 4 tsp p | 6 | Cajun seasoning | Condimento cajún | cajun seasoning
 0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
 120 | | 3 | Okra, fresh or frozen | Okra fresca o congelada | okra
-4 | ¾ tsp p | 6 | Salt | Sal
+2 | ¼ tsp p | 6 | Salt | Sal
 30 | 2 | 3 | Spring onions | Cebolletas | spring onion
 > 10+0 1,2,3 | Cut the chicken into 3 cm pieces and slice the sausage. Brown both in a quarter of the oil and take them out. | Corta el pollo en trozos de 3 cm y la salchicha en rodajas. Dora las dos cosas en una cuarta parte del aceite y sácalas.
 > 25+0 3,4 | Stir the flour into the rest of the oil in the same pot. Cook over a medium to low heat for 25 minutes and keep stirring, until it is the colour of dark chocolate. If black specks show, start again: a burnt roux stays bitter. | Mezcla la harina con el resto del aceite en la misma olla. Cocina a fuego medio-bajo 25 minutos sin dejar de remover, hasta que tenga el color del chocolate negro. Si salen puntos negros, empieza de nuevo: un roux quemado amarga.
 > 10+0 5,6,7,8 | Add the diced onion, pepper and celery and the chopped garlic. Cook for 8 minutes. | Añade la cebolla, el pimiento y el apio en dados y el ajo picado. Cocina 8 minutos.
-> 5+40 1,2,9,10,11,12,14 | Pour in the stock a little at a time and stir until smooth. Add the chicken, sausage, tomatoes, Cajun seasoning, bay leaves and salt. Simmer for 40 minutes. | Vierte el caldo poco a poco y remueve hasta que quede liso. Añade el pollo, la salchicha, el tomate, el condimento cajún, el laurel y la sal. Cuece a fuego lento 40 minutos.
+> 5+40 1,2,9,10,11,12 | Pour in the stock a little at a time and stir until smooth. Add the chicken, sausage, tomatoes, Cajun seasoning and bay leaves. Simmer for 40 minutes. | Vierte el caldo poco a poco y remueve hasta que quede liso. Añade el pollo, la salchicha, el tomate, el condimento cajún y el laurel. Cuece a fuego lento 40 minutos.
 > 3+15 13 | Add the sliced okra and simmer for 15 minutes. Skim off the fat on top. | Añade la okra en rodajas y cuece a fuego lento 15 minutos. Retira la grasa de la superficie.
-> 1+0 12,15 | Take the bay leaves out and add the sliced spring onions. | Saca el laurel y añade las cebolletas en rodajas.
+> 1+0 12,14,15 | Take the bay leaves out and add the sliced spring onions. Taste before you add the salt: the stock and sausage are salty. | Saca el laurel y añade las cebolletas en rodajas. Prueba antes de añadir la sal: el caldo y la salchicha ya llevan.
 @ Reheat until steaming all through. Put a scoop of rice in the middle of each bowl. | Recalienta hasta que humee por completo. Pon una bola de arroz en el centro de cada plato.
 + Rice, cooked fresh | Arroz recién hecho
 ! Cajun seasoning, stock and sausage can contain celery, mustard or milk. Check the labels. | El condimento cajún, el caldo y la salchicha pueden llevar apio, mostaza o leche. Revisa las etiquetas.
@@ -144,7 +144,7 @@
 > 3+7 1 | Boil the macaroni in salted water for 7 minutes, or 2 minutes less than the pack says. Drain it. | Cuece los macarrones en agua con sal 7 minutos, o 2 minutos menos de lo que dice el paquete. Escúrrelos.
 > 11+0 ~ 2,3,4 | Melt the butter, stir in the flour and cook for 2 minutes. Whisk in the milk a little at a time and simmer for 5 minutes, stirring. | Derrite la mantequilla, añade la harina y cocina 2 minutos. Incorpora la leche poco a poco con las varillas y cuece a fuego suave 5 minutos, sin dejar de remover.
 > 4+0 1,5,6,7 | Take the pot off the heat. Stir in the cheddar, nutmeg and salt until smooth, then the macaroni. The sauce should look too thin: the pasta drinks it in the fridge. | Aparta la olla del fuego. Añade el cheddar, la nuez moscada y la sal, remueve hasta que quede liso e incorpora los macarrones. La salsa tiene que parecer demasiado clara: la pasta la absorbe en la nevera.
-> 2+15 o200 8 | Tip it into a baking dish, scatter the breadcrumbs on top and bake at 200 °C for 15 minutes, until golden and bubbling. | Pásalo a una fuente, reparte el pan rallado por encima y hornea a 200 °C 15 minutos, hasta que esté dorado y burbujee.
+> 2+15 o200 8 | Tip it into a 20 × 25 cm baking dish, scatter the breadcrumbs on top and bake at 200 °C for 15 minutes, until golden and bubbling. | Pásalo a una fuente de 20 × 25 cm, reparte el pan rallado por encima y hornea a 200 °C 15 minutos, hasta que esté dorado y burbujee.
 @ Reheat with a splash of milk, covered, until steaming all through. | Recalienta con un chorrito de leche, tapado, hasta que humee por completo.
 + Broccoli or a green salad | Brócoli o ensalada verde
 
@@ -158,7 +158,7 @@
 16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
 5 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
 350 | 350 ml | 7 | Beef stock | Caldo de carne
-10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 7 | 1¼ tsp p | 6 | Salt | Sal
 0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
 120 | 120 ml e | 2 | Sour cream | Nata agria | sour cream
@@ -216,5 +216,5 @@
 > 5+10 1,4 | Take the beef out and cut it into 1.5 cm dice. Boil the diced potato in the broth for 10 minutes. | Saca la carne y córtala en dados de 1,5 cm. Cuece la patata en dados en el caldo 10 minutos.
 > 3+8 3 | Add the shredded cabbage and cook for 8 minutes. | Añade el repollo en tiras y cocina 8 minutos.
 > 3+5 1,2,11 | Add the beetroot, the beef and the crushed garlic. Simmer for 5 minutes, take the bay leaf out and taste. | Añade la remolacha, la carne y el ajo machacado. Cuece a fuego lento 5 minutos, saca el laurel y prueba.
-@ Reheat without boiling hard, so it stays red. Serve with the sour cream and chopped dill. It is better on the second day. | Recalienta sin que hierva fuerte, así sigue rojo. Sirve con la nata agria y el eneldo picado. El segundo día está mejor.
+@ Reheat until steaming all through, but do not let it boil hard, so it stays red. Serve with the sour cream and chopped dill. It is better on the second day. | Recalienta hasta que humee por completo, pero sin que hierva fuerte, así sigue rojo. Sirve con la nata agria y el eneldo picado. El segundo día está mejor.
 + Rye bread | Pan de centeno
