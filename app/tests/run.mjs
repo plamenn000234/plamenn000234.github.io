@@ -665,6 +665,19 @@ await test("what you don't eat: sets change, a dish is swapped, the side and the
   await p.goto(BASE + "#h-goulash"); await p.waitForSelector("h1:has-text('Beef goulash')"); await p.goto(BASE + "#h-mash"); await p.waitForSelector("text=You said you do not eat: milk"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("shopping list: your own lines, what has run out at home, and they stay for the next week", async () => {
+  const p = await page(); await p.goto(BASE + "#set-comfort"); await ready(p); await p.click("text=Use this week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".hm button");
+  const left = async () => Number((await p.locator(".shop [role=status]").innerText()).match(/^\d+/)[0]), n = await left(), home = await p.locator(".hm button").count();
+  await p.fill(".add input", "milk,  coffee"); await p.press(".add input", "Enter"); await p.waitForSelector(".shop li:has-text('Coffee')"); assert(await left() === n + 2 && await p.locator(".add input").inputValue() === "", "two lines are not counted");
+  await p.fill(".add input", "MILK"); await p.click(".add button"); assert(await left() === n + 2, "milk is on the list twice");
+  await p.locator(".hm button").first().click(); assert(await left() === n + 3 && await p.locator(".hm button").count() === home - 1, "what has run out did not move to the list"); await noHScroll(p);
+  await p.click(".shop li:has-text('Coffee') button >> nth=0"); await p.waitForSelector(".got:has-text('Coffee')"); assert(await left() === n + 2, "bought coffee still counts");
+  // another cooking day: what is bought stays bought
+  await p.locator(".shop li button").first().click(); const l = await left(); await p.click(".sum"); await p.fill("input[type=date]", new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10)); await p.press("input[type=date]", "Tab"); assert(await left() === l, "the new cooking day cleared the basket");
+  await p.goto(BASE + "#set-curry"); await p.click("text=Use this week"); await p.click("text=Replace the week you have"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".shop li:has-text('Milk')");
+  assert(await p.locator(".shop li:has-text('Coffee')").count() === 0, "bought coffee came back"); const all = await p.locator(".rm").count(); await p.locator(".shop li:has-text('Milk') .rm").click(); assert(await p.locator(".rm").count() === all - 1, "a line cannot be removed"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("home recipes in the US: pounds, cups, inches and °F, grams beside them", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-region", '"us"') }); await p.goto(BASE + "#h-goulash?p=4"); await ready(p); await p.waitForSelector(".ing li"); const t = await p.locator(".ing").innerText(); assert(/\d lb/.test(t) && /cups/.test(t) && /\d g/.test(t), t.slice(0, 200));
   assert(/in\)/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
