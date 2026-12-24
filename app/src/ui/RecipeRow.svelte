@@ -15,12 +15,12 @@
     {#if hint}<small class="hint">{hint}</small>{/if}
     <b>{r.t}</b>
     {#if r.s}<small class="s">{r.s}</small>{/if}
-    <small class="meta"><span>{tx(D.folders[r.f][0])}</span><span>{tp(por(r.N))}</span>{#if r.kcal}<span>{r.kcal} kcal</span>{/if}{#if r.diet === 2}<span class="veg">{tx("Vegan")}</span>{:else if r.diet === 1}<span class="veg">{tx("Vegetarian")}</span>{/if}{#if r.algs.length}<span title={r.algs.map((a) => ALG[a]).join(", ")}>{r.algs.length} allergen{r.algs.length > 1 ? "s" : ""}</span>{/if}</small>
+    <small class="meta"><span>{tx(D.folders[r.f][0])}</span><span>{tp(por(r.N))}</span>{#if r.kcal}<span>{r.kcal} kcal</span>{/if}{#if r.diet === 2}<span class="veg">{tx("Vegan")}</span>{:else if r.diet === 1}<span class="veg">{tx("Vegetarian")}</span>{/if}{#if r.algs.length}<span title={r.algs.map((a) => tx(ALG[a])).join(", ")}>{r.algs.length} {tx(r.algs.length > 1 ? "allergens" : "allergen")}</span>{/if}</small>
   </span>
   {#if favs.v.includes(r.id)}<span class="fav"><Icon name="star" size={16} /></span>{/if}<span class="chev"><Icon name="fwd" size={16} /></span>
 </a>
 <style>
-  .hint { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  .hint { font-size: 12px; font-weight: 700; color: var(--accent); }
 /* a line on a ruled sheet: no box of its own, the press tints the line edge to edge */
 .row { display: flex; align-items: center; gap: 14px; padding: 12px 2px; background: transparent; color: var(--ink); transition: background .15s, box-shadow .15s; }
   @media (hover: hover) { .row:hover b { color: var(--accent); } }

@@ -19,7 +19,7 @@
   const by = (q.get("by") || "").trim().slice(0, 40);
   if (by) { v.chef = by; LP.save(); }
   const got = q.get("n") ? takeResult(q) : "";
-  if (q.get("n")) { toast.show(got ? got + "'s result is in your team table" : "This result link is not valid"); history.replaceState(null, "", "#challenge"); }
+  if (q.get("n")) { toast.show(got ? got + "'s result is in your team table" : "This result link is not valid"); history.replaceState(history.state, "", "#challenge"); }
   let wa = $state<Record<number, number>>({}), wdone = $state<number | null>(null);
   function finishWeek(qs: Q[]) {
     const s = qs.filter((x, i) => wa[i] === x.a).length; qs.forEach((x, i) => { if (wa[i] !== x.a) wrong(x); });
@@ -154,12 +154,12 @@
   .bz { display: grid; gap: 12px; }
   .bh { display: flex; justify-content: space-between; align-items: baseline; }
   .bh .t { font: 800 48px/1 var(--f-display); letter-spacing: -.04em; } .bh .t.low { color: var(--warn); } .bh .sc { font: 700 18px var(--f-display); color: var(--accent); }
-  .bar { height: 6px; border-radius: 6px; background: var(--sunk); overflow: hidden; margin: 10px 0 14px; } .bar i { display: block; height: 100%; background: var(--accent); transition: width .2s linear; }
+  .bar { height: 6px; border-radius: var(--r-c); background: var(--sunk); overflow: hidden; margin: 10px 0 14px; } .bar i { display: block; height: 100%; background: var(--accent); transition: width .2s linear; }
   .bq { transition: box-shadow .15s; } .bq.ok { box-shadow: inset 0 0 0 3px var(--ok); } .bq.bad { box-shadow: inset 0 0 0 3px var(--warn); }
   .bq .q { font: 600 17px/1.35 var(--f-display); }
   .bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
   .bd { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 16px 12px; display: grid; justify-items: center; text-align: center; gap: 4px; }
   .bd i { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; font: 800 16px var(--f-display); font-style: normal; color: #FF8A4C; background: radial-gradient(circle at 35% 30%, #2E343C, #14171B); border: 3px solid #E0A84A; }
   .bd b { font-size: 13.5px; font-weight: 600; } .bd small { font-size: 12px; color: var(--muted); line-height: 1.35; }
-  .bd.off { opacity: .55; } .bd.off i { background: var(--sunk); color: var(--muted); border-color: var(--line); }
+  .bd.off { background: transparent; box-shadow: inset 0 0 0 1px var(--line); } .bd.off b { color: var(--muted); } .bd.off i { background: var(--sunk); color: var(--muted); border-color: var(--line); }
 </style>

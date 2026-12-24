@@ -34,7 +34,6 @@
   </div>
 </LearnLoad>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .lead { margin: 14px 0 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 760px; }
   .sg { display: flex; overflow-x: auto; }
   .st { display: grid; gap: 8px; margin-top: 14px; max-width: 900px; } .st h2 { font-size: 18px; }
@@ -42,7 +41,7 @@
   .ul li { display: flex; gap: 12px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--hair); } .ul li:last-child { box-shadow: none; }
   .code { flex: none; min-width: 64px; font-weight: 700; font-size: 13px; color: var(--accent); padding-top: 2px; }
   .ul li > div { display: grid; gap: 6px; min-width: 0; } .ul b { font-weight: 600; font-size: 15px; line-height: 1.4; }
-  .ms { display: flex; flex-wrap: wrap; gap: 6px; } .ms a { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--sunk); color: var(--ink); }
+  .ms { display: flex; flex-wrap: wrap; gap: 6px; } .ms a { font-size: 12.5px; padding: 4px 10px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); }
   .gap { font-size: 12.5px; color: var(--warn); }
   .acts { display: flex; gap: 8px; margin-top: 14px; }
   .dis { margin: 12px 0 24px; max-width: 760px; }

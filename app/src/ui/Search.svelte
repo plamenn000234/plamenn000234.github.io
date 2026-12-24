@@ -40,7 +40,7 @@
 <style>
   .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(20, 18, 15, .4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: f .2s; }
   .panel { position: fixed; z-index: 41; top: calc(var(--sat) + 8px); left: 8px; right: 8px; max-width: 680px; margin: 0 auto; max-height: calc(100vh - var(--sat) - 16px); max-height: calc(100dvh - var(--sat) - 16px); display: flex; flex-direction: column;
-    background: var(--bg); border-radius: 22px; box-shadow: var(--sh-3); overflow: hidden; animation: d .25s var(--ease); }
+    background: var(--bg); border-radius: var(--r); box-shadow: var(--sh-3); overflow: hidden; animation: d .25s var(--ease); }
   .bar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line-2); }
   input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 17px; padding: 8px 0; outline: none; }
   .bar button { width: 40px; height: 40px; border: 0; background: transparent; display: grid; place-items: center; }

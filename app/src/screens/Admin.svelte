@@ -53,10 +53,9 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
   .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
-  .tabs button { flex: none; border: 0; padding: 9px 16px; border-radius: 999px; background: var(--sunk); color: var(--ink-2); font-weight: 600; font-size: 14px; }
+  .tabs button { flex: none; border: 0; padding: 9px 16px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink-2); font-weight: 600; font-size: 14px; }
   .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
   .it { display: grid; gap: 6px; margin-bottom: 10px; max-width: 760px; } .it small { color: var(--muted); font-size: 12.5px; } .it p { margin: 0; font-size: 14.5px; }
   .h { display: grid; gap: 2px; } .h a { color: var(--ink); }

@@ -75,7 +75,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 10px; display: grid; gap: 6px; }
   .lead { max-width: 760px; color: var(--ink-2); margin: 0 0 4px; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }

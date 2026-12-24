@@ -38,7 +38,7 @@
   .row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 40px; gap: 8px; padding: 10px 12px; align-items: center; }
   .row input { min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 10px 12px; font-size: 15px; outline: none; }
   .row input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
-  .x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .x { width: 40px; height: 40px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; }
   .x.add { background: var(--pri); color: var(--pri-ink); }
   .note { margin-top: 10px; }
   /* phone: the name gets the whole first line, so "New supplier, e.g. Metro" is not cut off */

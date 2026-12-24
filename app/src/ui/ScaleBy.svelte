@@ -47,15 +47,15 @@
 
 <style>
   .sb { padding: 12px 14px; margin: -6px 0 16px; display: grid; gap: 10px; }
-  .seg { display: flex; gap: 4px; background: var(--sunk); border-radius: 999px; padding: 3px; }
-  .seg button { flex: 1; border: 0; border-radius: 999px; min-height: 38px; background: transparent; color: var(--ink-2); font: 600 14px var(--f-body, inherit); }
+  .seg { display: flex; gap: 4px; background: var(--sunk); border-radius: var(--r-c); padding: 3px; }
+  .seg button { flex: 1; border: 0; border-radius: var(--r-c); min-height: 38px; background: transparent; color: var(--ink-2); font: 600 14px var(--f-body, inherit); }
   .seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
   .row { display: flex; flex-wrap: wrap; gap: 10px; }
-  label { display: grid; gap: 4px; flex: 1 1 110px; min-width: 0; font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  label { display: grid; gap: 4px; flex: 1 1 110px; min-width: 0; font-size: 12px; color: var(--muted); }
   label.wide { flex: 2 1 200px; }
   /* width 100%: a number field's own width made the two fields spill past a 390 px phone screen */
   input, select { width: 100%; min-width: 0; box-sizing: border-box; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 10px 12px; font: 600 16px var(--f-body, inherit); color: var(--ink); min-height: 44px; text-transform: none; letter-spacing: 0; }
   .note { margin: 0; font-size: 14px; color: var(--ink-2); }
-  .go { justify-self: start; border: 0; border-radius: 999px; min-height: 44px; padding: 0 18px; background: var(--accent); color: var(--accent-ink); font: 700 15px var(--f-body, inherit); }
+  .go { justify-self: start; border: 0; border-radius: var(--r-c); min-height: 44px; padding: 0 18px; background: var(--accent); color: var(--accent-ink); font: 700 15px var(--f-body, inherit); }
   .go:disabled { opacity: .45; }
 </style>

@@ -6,8 +6,8 @@
   import { argb, onTheme, REST_ICON } from "../core/rive";
   let { art, icon, active, live = true, size = 22 }: { art: string; icon: string; active: boolean; live?: boolean; size?: number } = $props();
   let vm: any = $state(null), wake = () => {};
-  const ink = () => { wake(); const c = vm?.color("ink"); if (c) c.value = argb(active ? "--ink" : "--muted"); };
+  const ink = () => { wake(); const c = vm?.color("ink"); if (c) c.value = argb(active ? "--fr-ink" : "--fr-mute"); };
   $effect(() => { wake(); const a = vm?.boolean("active"); if (a) a.value = active; ink(); });
   function setup(v: any, _r: any, n: () => void) { wake = n; vm = v; const off = onTheme(ink); return () => { off(); vm = null; }; }
 </script>
-{#if live}<Rv artboard={art} sm="Tab" w={size * 32 / 24} h={size * 32 / 24} {setup} rest={REST_ICON}><Icon name={icon} {size} /></Rv>{:else}<Icon name={icon} {size} />{/if}
+{#if live && art}<Rv artboard={art} sm="Tab" w={size * 32 / 24} h={size * 32 / 24} {setup} rest={REST_ICON}><Icon name={icon} {size} /></Rv>{:else}<Icon name={icon} {size} />{/if}

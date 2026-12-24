@@ -5,6 +5,7 @@ import type { Detail, Recipe } from "./catalog";
 import { dayPlan } from "./plan";
 import { cardTime } from "./cardinfo";
 import { region } from "./region";
+import { HOME_KEEP, homeTime, type HomeDish } from "./home";
 
 /** [mode 2 whole ahead / 1 parts ahead / 0 that evening, chilled hours, freezer days, equipment bits, 1 = plain English name is second]. */
 export type WeekFacts = [mode: number, hours: number, freeze: number, kit: number, plain: number];
@@ -15,8 +16,9 @@ export const weekKit = (r: Recipe) => WEEK_KIT.filter((_, i) => (r.w[3] >> i) & 
 
 /** The evenings a week covers: the cooking day itself (0) and the six days after it. */
 export const DAYS = [0, 1, 2, 3, 4, 5, 6];
-export interface WeekItem { id: string; days: number[] }
-export interface WeekPlan { start: string; people: number; items: WeekItem[]; done: string[] }
+/** `s: 1` = cook the plain home version of the card (core/home.ts); `l` = the days eaten at lunch, not in the evening. */
+export interface WeekItem { id: string; days: number[]; s?: 1; l?: number[] }
+export interface WeekPlan { start: string; people: number; items: WeekItem[]; done: string[]; set?: string }
 
 /** The plain name first for a home cook: "Braised Beef Cheeks", with "Joues de Bœuf au Vin Rouge" under it. */
 export function plainName(r: Recipe): [string, string] {
@@ -28,6 +30,9 @@ export function plainName(r: Recipe): [string, string] {
 export function keepHours(r: Recipe) { const h = r.w[1]; return region() === "uk" && r.tg[0] <= 5 ? Math.min(h, 48) : h; }
 /** Whole evenings after the cooking day that the chilled dish (or its parts) still covers. */
 export const reach = (r: Recipe) => Math.floor(keepHours(r) / 24);
+
+/** The library card as its home version: plain name, two days in the fridge, later evenings from the freezer when the card allows it. */
+export const asHome = (r: Recipe, h: HomeDish, name: string): Recipe => ({ ...r, t: name, s: "", w: [2, HOME_KEEP, h.fz, 0, 0], algs: h.al, diet: h.dt, kcal: h.nu[3], home: h });
 
 export type How = "cook" | "fridge" | "freezer" | "finish";
 /** One evening of one dish: how it gets to the table and the day it (or its parts) was made. */
@@ -72,11 +77,11 @@ export const nice = (s: string) => { const x = s.replace(/^(finish and plate: )/
 export function weekTasks(dishes: WeekDish[], people: number): WeekTask[] {
   const out: WeekTask[] = [];
   for (const { r, d, days } of dishes) {
-    const meals = mealsOf(r, days), T = cardTime(d);
+    const meals = mealsOf(r, days), T = r.home ? homeTime(r.home) : cardTime(d);
     for (const made of new Set(meals.map((m) => m.made))) {
       const mine = meals.filter((m) => m.made === made), n = mine.length * people, k = r.id + "." + made;
       // stocks, jams and pastes with a card of their own are bought ready at home: they are on the shopping list. Own sub-recipes are made.
-      const plan = dayPlan([{ r, d, l: null, p: n }]).filter((t) => r.mine || (t.kind !== "semi" && t.kind !== "buy"));
+      const plan = (r.home ? [] : dayPlan([{ r, d, l: null, p: n }])).filter((t) => r.mine || (t.kind !== "semi" && t.kind !== "buy"));
       // brines, soaks and overnight sets start one or two days before the day they are needed
       const early = plan.filter((t) => t.kind !== "thaw" && t.hrs >= 12);
       if (r.w[0] === 2 || mine.every((m) => m.how === "cook")) {

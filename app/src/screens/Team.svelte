@@ -17,7 +17,7 @@
   type KR = { id: string; name: string; data: Mine; at: number; ver: number; note: string; by: string; read: boolean; readBy?: string[] };
   let sec = $state(0), picked = false;
   let k = $state<{ id: string; name: string; code: string | null } | null>(null), role = $state(""), me = $state(""), members = $state<Member[]>([]), recs = $state<KR[]>([]), err = $state("");
-  const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Cook" };
+  const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Line cook" };
   async function load() {
     try {
       const j = await api("GET", "/kitchens/" + id); k = j.kitchen; role = j.role; me = j.me; members = j.members;
@@ -102,7 +102,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .st { display: grid; gap: 12px; margin-top: 14px; max-width: 760px; } .st h2 { font-size: 18px; }
@@ -114,11 +113,11 @@
   .ms li:last-child { box-shadow: none; }
   .nm { flex: 1; display: grid; min-width: 0; } .nm b { font-weight: 600; font-size: 15px; } .nm small { font-size: 12.5px; color: var(--muted); }
   .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); font: 700 15px var(--f-display); flex: none; }
-  .ms select { border: 0; border-radius: 8px; background: var(--sunk); padding: 7px 8px; font-size: 13px; max-width: 150px; }
-  .x { width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
+  .ms select { border: 0; border-radius: var(--r-c); background: var(--sunk); padding: 7px 8px; font-size: 13px; max-width: 150px; }
+  .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .add { display: flex; gap: 8px; align-items: end; } .add .tf { flex: 1; }
   .secs { max-width: 760px; margin-bottom: 4px; }
-  .new { font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+  .new { font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: var(--r-c); padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
   .rd { color: var(--ink-2) !important; }
 </style>

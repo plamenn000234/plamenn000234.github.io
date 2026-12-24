@@ -7,7 +7,7 @@
   import Empty from "../ui/Empty.svelte";
   import { ord } from "../core/kitchen.svelte";
   import { byId, D } from "../core/catalog";
-  import { fmtG } from "../core/util";
+  import { part, fmtG } from "../core/util";
   import { prepData, semiNeeds, prepPdf, labelsPdf, type PrepItem } from "../core/pdfs";
   import { makePdf, fileBase, today } from "../core/files";
   import Seg from "../ui/Seg.svelte";
@@ -40,7 +40,7 @@
     {:else if view === 0}
       {#each days as { d, tasks } (d)}
         <section class="card pd day" class:svc={d === 0}><h2>{tx(DAY_NAME[d])}{#if dayDate(o.date, d)}<span class="dd">{" · " + dayDate(o.date, d, dloc())}</span>{/if}</h2><small class="muted">{tasks.length} {tx(tasks.length === 1 ? "task" : "tasks")}</small>
-          <ul>{#each tasks as x (x.k)}<li class:got={got.has("d" + x.k)}><button onclick={() => tick("d" + x.k)}><span><b class="dn">{x.dish}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></button>{#if x.kind === "semi" || x.kind === "buy"}<button class="mb" onclick={() => mb(x.id, x.kind === "semi")}>{x.kind === "semi" ? tx("Buy ready") : tx("Make it")}</button>{/if}</li>{/each}</ul>
+          <ul>{#each tasks as x (x.k)}<li class:got={got.has("d" + x.k)}><button onclick={() => tick("d" + x.k)}><span><b class="dn">{x.dish}</b><small>{tp(part(x.what))}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></button>{#if x.kind === "semi" || x.kind === "buy"}<button class="mb" onclick={() => mb(x.id, x.kind === "semi")}>{x.kind === "semi" ? tx("Buy ready") : tx("Make it")}</button>{/if}</li>{/each}</ul>
         </section>
       {/each}
     {:else}
@@ -56,7 +56,7 @@
           {#if !d || !d.c.length}<p class="note">{tx("No recipe card yet.")}</p>
           {:else}{#each d.c as c, ci}
             {@const yl = c[2].find((x) => isY(x[0]))}
-            <h3>{c[0] || "Ingredients"}</h3>
+            <h3>{part(c[0]) || "Ingredients"}</h3>
             <ul>{#each c[2].filter((x) => !isY(x[0])) as x, i}{@const k = di + "." + ci + "." + i}<li class:got={got.has(k)}><button onclick={() => tick(k)}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}</b></button></li>{/each}</ul>
             {#if yl && typeof yl[1] === "number"}<p class="yl">{tx("Yield ≈")} {fmtG(yl[1] * f)}</p>{/if}
           {/each}{/if}
@@ -68,12 +68,12 @@
 </div>
 <style>
   .day ul { min-width: 0; } .day li { display: flex; align-items: center; gap: 8px; min-width: 0; } .day li > button:first-child { flex: 1 1 0; width: auto; min-width: 0; }
-  .day li .mb { flex: none; width: auto; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 12.5px; padding: 6px 11px; box-shadow: none; text-decoration: none; }
+  .day li .mb { flex: none; width: auto; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 12.5px; padding: 6px 11px; box-shadow: none; text-decoration: none; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .pd { padding: 18px 20px 14px; margin-top: 14px; display: grid; }
   .pd h2 { font-size: 19px; } .pd h2 a { color: var(--ink); }
   .semi { box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
-  h3 { font: 600 12px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 16px 0 2px; }
+  h3 { font: 600 12px var(--f-body); color: var(--accent); margin: 16px 0 2px; }
   ul { list-style: none; margin: 6px 0 0; padding: 0; }
   li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--hair); text-align: left; font-size: 15px; }
   li b { font-weight: 600; white-space: nowrap; }

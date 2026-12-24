@@ -49,7 +49,7 @@
       <div class="dl">{#each drafts as d, i}
         <label class="card dr" class:off={!pick[i]}><input type="checkbox" bind:checked={pick[i]} aria-label="Import {d.name}" />
           <span class="dt"><b>{d.name}</b><small>{d.N} {tx("portions")} · {d.ing.length} {tx("ingredients")} · {d.steps.length} {tx("steps")}{have.has(fold(d.name)) ? " · " + tx("already in My recipes") : ""}</small>
-            <small class="al">{d.guessed ? tx("Allergens guessed from the names, check them:") : tx("Allergens:")} {d.algs.length ? d.algs.map((a) => ALG[a]).join(", ") : tx("none found")}</small>
+            <small class="al">{d.guessed ? tx("Allergens guessed from the names, check them:") : tx("Allergens:")} {d.algs.length ? d.algs.map((a) => tx(ALG[a])).join(", ") : tx("none found")}</small>
             {#if d.warn.length}<small class="w">{d.warn.map((w) => tx(w)).join(" · ")}</small>{/if}</span></label>
       {/each}</div>
       <div class="acts"><Button kind="pri" icon="check" disabled={!nPick} onclick={save}>{tx("Import")} {nPick}</Button></div>
@@ -61,7 +61,7 @@
   .head { margin: 14px 0 10px; display: grid; gap: 6px; }
   .lead { max-width: 640px; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-  .btnf { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-weight: 600; font-size: 14.5px; cursor: pointer; }
+  .btnf { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-weight: 600; font-size: 14.5px; cursor: pointer; }
   .btnf.pri { background: var(--ink); color: var(--bg, #fff); }
   .ps { display: grid; gap: 10px; max-width: 760px; }
   .tf { display: grid; gap: 6px; } .tf span { font-size: 12.5px; color: var(--muted); }

@@ -122,7 +122,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 16px; display: grid; gap: 6px; max-width: 640px; }
   .fmts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; margin-bottom: 16px; }
   .fm { display: grid; gap: 4px; align-content: start; text-align: left; padding: 12px 14px; border: 0; border-radius: var(--r); background: var(--raised); box-shadow: var(--sh-1); color: var(--ink); min-height: 96px; transition: transform .15s var(--ease); }
@@ -139,14 +138,14 @@
   .cnt { padding: 4px 16px; max-width: 640px; }
   .cr { display: flex; align-items: center; gap: 10px; min-height: 56px; box-shadow: inset 0 -1px 0 var(--hair); }
   .cr > span:first-child { flex: 1; min-width: 0; display: grid; } .cr b { font-size: 15px; font-weight: 600; } .cr small { font-size: 12.5px; color: var(--muted); }
-  .st { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--sunk); }
-  .st button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--raised); box-shadow: var(--sh-1); display: grid; place-items: center; color: var(--ink); }
+  .st { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: var(--r-c); background: var(--sunk); }
+  .st button { width: 38px; height: 38px; border: 0; border-radius: var(--r-c); background: var(--raised); box-shadow: var(--sh-1); display: grid; place-items: center; color: var(--ink); }
   .st button:disabled { opacity: .4; }
   .st b { width: 30px; text-align: center; font: 700 17px var(--f-num); }
   .mo { width: 100%; min-height: 48px; border: 0; background: transparent; color: var(--accent); font-size: 14px; font-weight: 600; text-align: left; }
   .nd { margin: 16px 0; max-width: 640px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14px; }
   .chip[aria-pressed="true"] { background: var(--pri); color: var(--pri-ink); }
   .go { position: sticky; bottom: calc(var(--tabh) + var(--sab) + 12px); z-index: 2; max-width: 640px; }
   .go :global(.btn) { width: 100%; min-height: 52px; font-size: 16px; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
@@ -159,7 +158,7 @@
   .it { display: flex; align-items: center; gap: 10px; min-height: 58px; box-shadow: inset 0 1px 0 var(--hair); }
   .it a { flex: 1; min-width: 0; display: grid; color: var(--ink); }
   .it a b { font: 600 15px/1.25 var(--f-display); } .it a small { font-size: 12.5px; color: var(--muted); }
-  .ib { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .ib { flex: none; width: 44px; height: 44px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; }
   .ib.on { background: var(--accent-soft); color: var(--accent); }
   .ib:disabled { opacity: .35; }
   .bal { margin-top: 12px; max-width: 760px; }

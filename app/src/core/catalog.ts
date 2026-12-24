@@ -1,5 +1,6 @@
 // The recipe library: index.json, the per-collection r/*.json files, and the cook's own recipes (bb-mine).
 // Logic ported from the 2.x app so numbers stay identical.
+import type { HomeDish } from "./home";
 import { fold, key, splitName, shelf } from "./util";
 import { read, write, KEYS } from "./store.svelte";
 
@@ -13,6 +14,8 @@ export interface Recipe {
   algs: number[]; kcal: number; also: number[]; lines: [number, number][]; diet: number;
   hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number]; w: WeekFacts;
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
+  /** set only on the copy My week uses for a home version of the card (core/home.ts) */
+  home?: HomeDish;
 }
 export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string> }
 export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number }

@@ -45,12 +45,12 @@
   .wc { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
   .wt { flex: 1; display: grid; gap: 2px; min-width: 0; }
   .wt small { color: var(--ink-2); font-size: 13px; line-height: 1.35; }
-  .wi { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--sunk); flex: none; }
+  .wi { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r); background: var(--sunk); flex: none; }
   .wc > :global(svg) { color: var(--muted); flex: none; }
   .ok { color: var(--ok); font-weight: 600; margin: 12px 0; }
   .rp { display: grid; gap: 10px; padding: 14px; margin: 8px 0; color: var(--ink); font-size: 14px; }
   .ch { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ch button { border: 0; padding: 0 14px; min-height: 36px; border-radius: 999px; background: var(--sunk); color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .ch button { border: 0; padding: 0 14px; min-height: 36px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
   .ch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .f { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
   textarea, input { width: 100%; padding: 10px 12px; min-height: 44px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; box-sizing: border-box; }

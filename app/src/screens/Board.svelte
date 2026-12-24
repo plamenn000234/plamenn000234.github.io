@@ -98,7 +98,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; } .off { color: var(--warn); }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; max-width: 760px; }
@@ -106,11 +105,11 @@
   .tl { list-style: none; margin: 14px 0 0; padding: 4px 16px; max-width: 760px; }
   .tl li { display: flex; align-items: center; gap: 12px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--hair); }
   .tl li:last-child { box-shadow: none; }
-  .ck { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; color: #fff; flex: none; padding: 0; }
+  .ck { width: 28px; height: 28px; border-radius: var(--r-c); border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; color: #fff; flex: none; padding: 0; }
   .done .ck { background: var(--accent); border-color: var(--accent); }
   .tx { flex: 1; display: grid; min-width: 0; } .tx b { font-weight: 600; font-size: 15.5px; } .tx small { font-size: 12.5px; color: var(--muted); }
   .done .tx b { text-decoration: line-through; color: var(--muted); }
-  .x { width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
+  .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .so { display: grid; gap: 10px; margin-top: 14px; max-width: 760px; } .soh { display: grid; gap: 2px; } .soh small { font-size: 12.5px; color: var(--muted); }
   .ol { list-style: none; margin: 0; padding: 0; } .ol li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; box-shadow: inset 0 -1px 0 var(--hair); font-size: 14.5px; } .ol a { color: var(--ink); font-weight: 600; } .ol b { white-space: nowrap; }

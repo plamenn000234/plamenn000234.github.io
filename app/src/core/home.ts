@@ -1,0 +1,130 @@
+// Ready sets for a week at home: library cards in plain words (tools/sets, tools/build_sets.py -> sets.json, loaded only when needed).
+// Pure helpers: amounts for any number of people, one shopping list, and the order of work when three dishes are cooked in one go.
+import type { Lang } from "./i18n.svelte";
+
+/** [grams for 4, amount, unit, flags (p at home already, e for the evening, d drained), shop section, name, name in Spanish] */
+export type HomeIng = [g: number, q: number, u: string, fl: string, sec: number, en: string, es: string];
+/** [hands-on minutes, waiting minutes, oven °C or 0, 1 = can start while the step before waits, ingredients used, text, text in Spanish] */
+export type HomeStep = [act: number, wait: number, oven: number, par: number, ing: number[], en: string, es: string];
+export interface HomeDish { k: string; art: string; n: [string, string]; i: HomeIng[]; s: HomeStep[]; e: [string, string]; d: [string, string] | null; l: [string, string] | null; al: number[]; dt: number; nu: [number, number, number, number]; fz: number }
+export interface HomeSet { id: string; n: [string, string]; x: [string, string]; r: [string, string, string] }
+export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish> }
+
+/** The recipes are written for this many portions. */
+export const BASE = 4;
+/** Evenings of the three dishes of a set, counted from the cooking day: A Tue + Thu, B Wed + Fri, C Mon + Tue lunch. */
+export const SET_DAYS: [number[], number[], number[]] = [[2, 4], [3, 5], [1, 2]];
+/** Home dishes stay in the fridge for two days at most (UK advice: eat leftovers within 48 hours); later evenings come from the freezer. */
+export const HOME_KEEP = 48;
+
+let data: Promise<HomeData> | null = null;
+export const loadHome = () => (data ||= import("./sets.json").then((m) => m.default as unknown as HomeData, (e) => { data = null; throw e; }));
+export const loc = (x: [string, string] | null | undefined, l: Lang) => (x ? x[l === "es" ? 1 : 0] : "");
+
+/* ---------- amounts ---------- */
+const FRAC: [number, string][] = [[0, ""], [0.25, "¼"], [0.5, "½"], [0.75, "¾"], [1, ""]];
+/** 1.5 -> "1½", 0.25 -> "¼", 3 -> "3" */
+export function frac(x: number, step = 0.25) {
+  const v = Math.max(step, Math.round(x / step) * step), w = Math.floor(v + 1e-6);
+  const f = FRAC.reduce((a, b) => (Math.abs(b[0] - (v - w)) < Math.abs(a[0] - (v - w)) ? b : a));
+  const n = f[0] === 1 ? w + 1 : w; return (n || !f[1] ? String(n) : "") + f[1];
+}
+const WORD: Record<string, [one: string, many: string, uno: string, muchos: string]> = {
+  tbsp: ["tbsp", "tbsp", "cda", "cdas"], tsp: ["tsp", "tsp", "cdta", "cdtas"], clove: ["clove", "cloves", "diente", "dientes"], stick: ["stick", "sticks", "rama", "ramas"],
+  can: ["can", "cans", "lata", "latas"], sprig: ["sprig", "sprigs", "ramita", "ramitas"], bunch: ["bunch", "bunches", "manojo", "manojos"], pinch: ["pinch", "pinches", "pizca", "pizcas"],
+  leaf: ["leaf", "leaves", "hoja", "hojas"], square: ["small square", "small squares", "onza", "onzas"], slice: ["slice", "slices", "rebanada", "rebanadas"], bottle: ["bottle", "bottles", "botella", "botellas"],
+  large: ["large", "large", "grande", "grandes"], small: ["small", "small", "pequeño", "pequeños"], cm: ["cm", "cm", "cm", "cm"], pc: ["", "", "", ""],
+};
+const five = (x: number) => (x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x)));
+/** An amount in kitchen words: "2 cloves", "1½ tbsp", "350 ml". Whole things are bought and cut in halves, spoons in quarters. */
+export function amount(q: number, u: string, l: Lang): string {
+  if (!q) return "";
+  if (u === "ml" || u === "g") return five(q) + " " + u;
+  if (u === "l") return Math.round(q * 10) / 10 + " l";
+  if (u === "tsp" && q >= 3) { q /= 3; u = "tbsp"; }
+  const n = u === "tbsp" || u === "tsp" ? frac(q, q >= 2 ? 0.5 : 0.25) : q >= 3 ? String(Math.round(q)) : u === "can" || !u || u === "large" || u === "small" ? frac(q, 0.5) : String(Math.max(1, Math.round(q)));
+  const w = WORD[u]; if (!w) return n;
+  const many = !/^(1|½|¼|¾)$/.test(n), t = w[(l === "es" ? 2 : 0) + (many ? 1 : 0)]; return t ? n + " " + t : n;
+}
+/** Two texts for one ingredient row: the kitchen amount and the grams ("" when the first already says it). */
+export function ingAmount(x: HomeIng, f: number, l: Lang): [string, number] {
+  const [g, q, u] = x; let a = amount(q * f, u, l);
+  if (l === "es" && u === "small" && /^(Cebolla|Zanahoria|Patata)/.test(x[6])) a = a.replace("pequeño", "pequeña");
+  return [a, u === "ml" || u === "g" ? 0 : u === "pc" || u === "pinch" ? 0 : g * f];
+}
+/** "Brown them in {2 tbsp} oil" for these portions. */
+export const fill = (s: string, f: number, l: Lang) => s.replace(/\{([\d.]*[½¼¾]?)\s*([a-z]*)\}/g, (_, n: string, u: string) => {
+  const m = /^([\d.]*)([½¼¾]?)$/.exec(n)!, v = (Number(m[1]) || 0) + ({ "½": 0.5, "¼": 0.25, "¾": 0.75 }[m[2]] || 0);
+  return u === "ml" && v * f >= 1000 ? amount((v * f) / 1000, "l", l) : amount(v * f, u, l);
+});
+
+/* ---------- one shopping list ---------- */
+export interface ShopLine { k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
+/** Two spoons of lemon juice are bought as a lemon, about 30 g of juice in one; a strip of orange peel is an orange. */
+const whole = (x: HomeIng): HomeIng => { if (x[5] === "Orange peel") return [x[0], 1, "", x[3], x[4], "Orange", "Naranja"]; const m = /^(Lemon|Lime) juice$/.exec(x[5]); return m ? [x[0], x[0] / 30, "", x[3], x[4], m[1], m[1] === "Lime" ? "Lima" : "Limón"] : x; };
+/** Adds up the ingredients of several dishes. The same product in two dishes is one line; unlike units fall back to grams. */
+export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLine[][]; home: ShopLine[] } {
+  const acc = new Map<string, ShopLine>();
+  for (const { dish, p } of list) for (const row of dish.i) {
+    const [g, q, u0, fl, sec, en, es] = whole(row);
+    // "Onion, medium", "Onions" and "Onion, small" are one line in the shop
+    const k = en.toLowerCase().replace(/,.*$/, "").replace(/\s*\(.*\)/, "").replace(/(?<=[a-z]{3})(?:oes)$/, "o").replace(/ves$/, "f").replace(/(?<=[a-z]{2}[^s])s$/, "") + (/^(mince|chicken thigh)/i.test(en) ? en.toLowerCase() : "");
+    const f = p / BASE, u = u0 === "large" || u0 === "small" ? "" : u0, e = acc.get(k);
+    if (!e) { acc.set(k, { k, sec, en: en.replace(/, (medium|small bunch|cleaned)$/, ""), es: es.replace(/ (medianas?)$|, manojo pequeño$/, ""), g: g * f, q: q * f, u, fl }); continue; }
+    e.g += g * f; e.q = e.u === u && e.q ? e.q + q * f : 0;
+    if (!fl.includes("p")) e.fl = e.fl.replace("p", "");
+  }
+  // nobody buys two hard cheeses for one week: with Parmesan on the list, the vegetarian one joins it
+  const pa = acc.get("parmesan");
+  if (pa) for (const [k, e] of acc) if (e !== pa && k.includes("hard cheese")) { pa.g += e.g; pa.q = 0; acc.delete(k); }
+  const secs: ShopLine[][] = Array.from({ length: 8 }, () => []), home: ShopLine[] = [];
+  for (const e of acc.values()) (e.fl.includes("p") ? home : secs[e.sec]).push(e);
+  const by = (a: ShopLine, b: ShopLine) => a.en.localeCompare(b.en);
+  secs.forEach((s) => s.sort(by)); home.sort(by); return { secs, home };
+}
+/** What to take from the shelf: whole cans, whole onions, else grams rounded up. */
+export function buyText(e: ShopLine, l: Lang): string {
+  const up = (g: number) => (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : Math.ceil(g / 5 - 1e-6) * 5) + " g");
+  if (e.u === "bunch") return amount(Math.max(1, Math.round(e.g / 30)), "bunch", l);
+  if (e.u === "ml") return e.q >= 1000 ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
+  if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.u === "square" || (e.u === "cm" && e.q) ? amount(e.q, e.u, l) : up(e.g);
+  const n = Math.ceil(e.q - 1e-6);
+  if (e.k === "lemon" || e.k === "lime" || e.k === "orange") return String(n);
+  return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : n + " (" + up(e.g) + ")";
+}
+
+/** Hands-on minutes and the whole time of one dish. */
+export const homeTime = (h: HomeDish) => ({ active: h.s.reduce((a, s) => a + s[0], 0), total: session([h]).total });
+
+/* ---------- cook several dishes in one go ---------- */
+export interface Job { dish: number; step: number; at: number; act: number; wait: number; oven: number }
+export interface Session { jobs: Job[]; total: number; hands: number; ovens: { at: number; t: number }[] }
+/** The order of work for one cook: the dish with the longest way to go starts, and its waiting time is filled with the others.
+ *  One pair of hands, one oven at one temperature at a time. */
+export function session(dishes: HomeDish[]): Session {
+  const n = dishes.length, next = dishes.map(() => 0), soft = dishes.map(() => 0), hard = dishes.map(() => 0);
+  const left = dishes.map((d) => d.s.map((_, i) => d.s.slice(i).reduce((a, x) => a + x[0] + x[1], 0)));
+  const jobs: Job[] = [], oven: { a: number; b: number; t: number }[] = [];
+  let now = 0;
+  while (next.some((k, i) => k < dishes[i].s.length)) {
+    let best = -1, bestAt = Infinity, soon = Infinity;
+    for (let i = 0; i < n; i++) {
+      if (next[i] >= dishes[i].s.length) continue;
+      const s = dishes[i].s[next[i]];
+      let at = Math.max(now, s[3] ? soft[i] : hard[i]);
+      // the oven is busy at another temperature: this dish waits for it
+      if (s[2]) for (const o of oven) if (o.t !== s[2] && at + s[0] < o.b && at + s[0] + s[1] > o.a) at = Math.max(at, o.b - s[0]);
+      soon = Math.min(soon, at);
+      if (at <= now && (best < 0 || left[i][next[i]] > left[best][next[best]])) { best = i; bestAt = at; }
+    }
+    if (best < 0) { now = soon; continue; }
+    const s = dishes[best].s[next[best]], end = bestAt + s[0];
+    jobs.push({ dish: best, step: next[best], at: bestAt, act: s[0], wait: s[1], oven: s[2] });
+    if (s[2]) oven.push({ a: end, b: end + s[1], t: s[2] });
+    soft[best] = end; hard[best] = Math.max(hard[best], end + s[1]); next[best]++; now = end;
+  }
+  const ovens: { at: number; t: number }[] = [];
+  for (const j of jobs) if (j.oven && ovens[ovens.length - 1]?.t !== j.oven) ovens.push({ at: Math.max(0, j.at + j.act - 15), t: j.oven });
+  return { jobs, total: Math.max(0, ...hard), hands: jobs.reduce((a, j) => a + j.act, 0), ovens };
+}
+export const clock = (m: number) => Math.floor(m / 60) + ":" + String(Math.round(m % 60)).padStart(2, "0");

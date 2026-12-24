@@ -75,7 +75,7 @@
   const SECS = $derived([
     ["look", "Look", "Theme, language, currency, Fuego", "theme"],
     ["offline", "Without internet", builtIn() ? "Check for new tech cards" : "Keep every recipe on this device", "tab-orders"],
-    ["sections", "Extra sections", "Your work, region, HACCP, stock, holiday packs, team", "kitchen"],
+    ["sections", "Extra sections", "Home or work, region, HACCP, stock, holiday packs, team", "kitchen"],
     ...(rs !== "no" ? [["reminders", "Reminders", "Prep days, cooling and temperature checks", "timer"]] : []),
     ...(iw ? [["install", "Home screen", "Open Toquebook like an app", "plus"]] : []),
     ["account", "Account", "Optional sign-in, usage counts and error reports", "gear"],
@@ -88,7 +88,7 @@
 </script>
 <div class="page">
   {#if cur0}<a class="back" href="#settings"><Icon name="back" size={16} />{tx("Settings")}</a><div class="head"><h1>{tx(cur0[1])}</h1></div>
-  {:else}<div class="head"><h1>{tx("Settings")}</h1></div>
+  {:else}<div class="mast"><h1>{tx("Settings")}</h1></div>
     <nav class="card idx" aria-label={tx("Settings")}>{#each SECS as [k, t, x, ic]}<a class="row" href="#settings-{k}"><Icon name={ic} size={18} /><span><b>{tx(t)}</b><small>{tx(x)}</small></span><Icon name="fwd" size={16} /></a>{/each}</nav>{/if}
   <div class="cols">
 
@@ -100,7 +100,7 @@
       <select bind:value={cur.v}>{#each CURS as [c, s]}<option value={c}>{c} · {s}</option>{/each}</select></label>
     <label class="sw"><input type="checkbox" checked={fuegoSet.v.on} onchange={(e) => { fuegoSet.v.on = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.on ? "Fuego is back on the stove" : "Fuego is off"); }} />
       <span><b>{tx("Fuego, the kitchen flame")}</b><small>{tx("Lives on Today, on empty screens and in the welcome tour. Follows your finger, nods when you save a recipe, jumps when a timer rings.")}</small></span></label>
-    {#if fuegoSet.v.on}<div class="toy"><FuegoArt artboard="FuegoToy" sm="Toy" size={96} touch /><small>{tx("Turn the knob on his burner: low, full, off. Flick it fast and see what happens.")}</small></div>{/if}
+    {#if fuegoSet.v.on}<div class="toy"><FuegoArt artboard="FuegoToy" sm="Toy" size={72} touch /><small>{tx("Turn the knob on his burner: low, full, off. Flick it fast and see what happens.")}</small></div>{/if}
     <label class="sw"><input type="checkbox" checked={animOn()} onchange={(e) => { fuegoSet.v.anim = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.anim ? "Animations are on" : "Animations are off"); }} />
       <span><b>{tx("Animated icons")}</b><small>{tx("The burner on timers, the tab and tool icons, ticks on steps, the loader and Service! at the end of cook mode. Off: plain icons.")}</small></span></label>
     <label class="sw"><input type="checkbox" checked={fuegoSet.v.bell !== false} onchange={(e) => { fuegoSet.v.bell = (e.target as HTMLInputElement).checked; fuegoSet.save(); toast.show(fuegoSet.v.bell ? "Bell sound on" : "Bell sound off"); }} />
@@ -122,9 +122,9 @@
 
   {#if on("sections")}<section class="card pad st">
     <h2>{tx("Extra sections")}</h2>
-    <div class="rr"><span><b>{tx("Your work in the kitchen")}</b><small>{tx("Sets the tools on Today. Nothing is hidden.")}</small></span>
-      <select aria-label={tx("Your work in the kitchen")} value={myRole} onchange={async (e) => { const v = (e.target as HTMLSelectElement).value as Role; myRole = v; await setRole(v); if (v === "student") gmOn = true; toast.show("Saved"); }}>
-        <option value="" disabled>{tx("Choose")}</option>{#each ROLES as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
+    <div class="rr"><span><b>{tx("Where you cook")}</b><small>{tx("At home the menu shows My week. Kitchen and Learn stay on the Home screen.")}</small></span>
+      <select aria-label={tx("Where you cook")} value={myRole} onchange={async (e) => { const v = (e.target as HTMLSelectElement).value as Role; myRole = v; await setRole(v); if (v === "student") gmOn = true; toast.show("Saved"); }}>
+        <option value="" disabled>{tx("Choose")}</option><option value="home">{tx("I cook at home")}</option>{#each ROLES as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
     <div class="rr"><span><b>{tx("Region and food safety rules")}</b><small>{tx(REGIONS.find((x) => x[0] === myReg)?.[2] || "")}</small></span>
       <select aria-label={tx("Region and food safety rules")} value={myReg} onchange={(e) => { const v = (e.target as HTMLSelectElement).value as Region; myReg = v; setRegion(v); toast.show("Saved"); }}>
         {#each REGIONS as [k, name]}<option value={k}>{tx(name)}</option>{/each}</select></div>
@@ -190,7 +190,7 @@
     <h2>{tx("Help")}</h2>
     <div class="links">
       <button class="row" aria-expanded={showNews} onclick={() => (showNews = !showNews)}><Icon name="star" size={18} /><span>{tx("What's new")}</span><Icon name="fwd" size={16} /></button>
-      {#if showNews}<div class="nw">{#each NEWS as n}<p class="eyebrow">{n.date}</p><ul>{#each n.items as [t, x]}<li><b>{t}</b> · {x}</li>{/each}</ul>{/each}</div>{/if}
+      {#if showNews}<div class="nw">{#each NEWS as n}<p class="eyebrow">{n.date}</p><ul>{#each n.items as [t, x]}<li><b>{tx(t)}</b> · {tx(x)}</li>{/each}</ul>{/each}</div>{/if}
       <button class="row" onclick={() => tour.open()}><Icon name="book" size={18} /><span>{tx("Show the welcome tour again")}</span><Icon name="fwd" size={16} /></button>
       <ReportProblem {mail} />
       <a class="row" href="{ROOT}privacy.html"><Icon name="check" size={18} /><span>{tx("Privacy policy")}</span><Icon name="fwd" size={16} /></a>
@@ -206,12 +206,11 @@
   .st { display: grid; gap: 14px; margin-top: 14px; max-width: 760px; }
   .st h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .idx { padding: 4px 16px; margin-top: 6px; max-width: 760px; } .idx .row span { display: grid; gap: 1px; } .idx .row b { font-weight: 600; } .idx .row small { font-size: 13px; color: var(--muted); }
-  .back { margin-bottom: 0; }
 
   .cnt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
   .cnt li { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-s); background: var(--sunk); }
   .cnt b { font: 700 20px var(--f-display); } .cnt small { font-size: 12px; color: var(--muted); }
-  .btnf { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 14px; font-weight: 500; cursor: pointer; }
+  .btnf { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: var(--r-c); background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 14px; font-weight: 500; cursor: pointer; }
   .links { display: grid; }
   .row { display: flex; align-items: center; gap: 12px; padding: 13px 2px; border: 0; background: none; color: var(--ink); font-size: 15px; text-align: left; box-shadow: inset 0 -1px 0 var(--hair); }
   .row:last-child { box-shadow: none; }
@@ -220,7 +219,7 @@
   .rr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .rr > span { min-width: 200px; } .rr span { flex: 1; display: grid; gap: 2px; } .rr b { font-weight: 600; font-size: 15px; } .rr small { font-size: 13px; color: var(--muted); }
   .rr input, .rr select, .tc input { padding: 8px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); font-size: 15px; color: var(--ink); }
   .tc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .tc .chip { border: 0; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; }
+  .tc .chip { border: 0; padding: 8px 12px; border-radius: var(--r-c); background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; }
   .sw { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; cursor: pointer; } .sw input { width: 24px; height: 24px; margin-top: 1px; accent-color: var(--accent); flex: none; }
   .sw span { display: grid; gap: 2px; } .sw b { font-weight: 600; font-size: 15px; } .sw small { font-size: 13px; color: var(--muted); }
   .ver { margin: 18px 0 8px; text-align: center; }

@@ -15,7 +15,7 @@
   $effect(() => {
     if (!d) return;
     // learn.json must be in, so the tests can become tasks with titles
-    import("../core/learn").then((m) => m.loadLearn()).then(() => { const id = takePack(d); if (id) { pid = id; toast.show(tx("Welcome! Your first weeks are saved on this phone")); } history.replaceState(null, "", "#welcome"); });
+    import("../core/learn").then((m) => m.loadLearn()).then(() => { const id = takePack(d); if (id) { pid = id; toast.show(tx("Welcome! Your first weeks are saved on this phone")); } history.replaceState(history.state, "", "#welcome"); });
   });
   const p = $derived(OB.v.packs.find((x) => x.id === pid) || OB.v.packs[0]);
   const pr = $derived.by(() => { void JSON.stringify(LP.v.quiz); return p ? progress(p) : { done: 0, total: 0 }; });
@@ -44,7 +44,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 12px; display: grid; gap: 6px; }
   .prog { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 10px; max-width: 760px; }
   .prog b { font: 700 34px var(--f-display); } .prog small { color: var(--muted); }

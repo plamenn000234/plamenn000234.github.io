@@ -16,6 +16,12 @@ export function parse(h: string): Route {
   if (h === "#kitchen") return { tab: "kitchen", view: "kitchen", arg: "", q };
   if ((a = m("#kitchen-")) != null) return { tab: "kitchen", view: "kitchen", arg: a, q };
   if (h === "#prep") return { tab: "kitchen", view: "prep", arg: "", q };
+  // cooking at home: ready sets, a set, a home recipe, cooking several dishes by the minute
+  if (h === "#sets") return { tab: "kitchen", view: "sets", arg: "", q };
+  if ((a = m("#set-")) != null) return { tab: "kitchen", view: "set", arg: a, q };
+  if ((a = m("#h-")) != null) return { tab: "kitchen", view: "homedish", arg: a, q };
+  if (h === "#session") return { tab: "kitchen", view: "session", arg: "", q };
+  if ((a = m("#session-")) != null) return { tab: "kitchen", view: "session", arg: a, q };
   if (h === "#week") return { tab: "kitchen", view: "week", arg: "", q };
   if (h === "#menu-idea") return { tab: "kitchen", view: "menuidea", arg: "", q };
   if (h === "#stock") return { tab: "kitchen", view: "stock", arg: "", q };
@@ -68,27 +74,77 @@ import { flushSync } from "svelte";
 // How deep a screen sits: a tab (0), a page inside it (1), a lesson, test or cook mode (2).
 // Going deeper slides the new screen in from the right, going back from the left, like a native app (deep analysis 10.12 item 21).
 export function depth(r: Route): number {
-  if (["lesson", "quiz", "cook"].includes(r.view)) return 2;
-  if (["today", "tools", "kitchen", "recipes", "learn"].includes(r.view) && !r.arg) return 0;
+  if (["lesson", "quiz", "cook", "session", "homedish"].includes(r.view)) return 2;
+  if (["today", "tools", "kitchen", "recipes", "learn", "week"].includes(r.view) && !r.arg) return 0;
   if (r.view === "settings" && !r.arg) return 0;
   return 1;
 }
 
+/** Height of the graphite band at the top of the screen without its rail: it stays dark behind the two screens while one fades into the other (app.css). */
+const band = () => { const m = document.querySelector("main"); if (!m) return 0; const b = [...m.querySelectorAll(".mast, .page > .back, .page > .back + :is(.head, .hd, .sub-h)")].map((e) => e.getBoundingClientRect().bottom); return b.length ? Math.max(0, Math.round(Math.max(...b) - m.getBoundingClientRect().top) - 9) : 0; };
+
+/** One place in the history: its address, how far down it was read, and what the screen wants to find again on Back (a search, open rows). */
+interface Place { k: string; h: string; y: number; keep: Record<string, any> }
+let seq = 0;
+const place = (h: string): Place => ({ k: Date.now().toString(36) + "-" + ++seq, h, y: 0, keep: {} });
+const jump = (y: number) => scrollTo({ top: y, behavior: "instant" });
+
 class Router {
   hash = $state(location.hash);
   route = $derived(parse(this.hash));
+  #trail: Place[] = [];
+  #at = 0;
+  #hold = 0; // the last request to hold a scroll place, so an older one stops
   constructor() {
+    // The page scrolls as a whole, so without this every screen would open as far down as the last one was left.
+    // The app does it by itself: a new screen starts at its top, Back and Forward return to the same line.
+    try { history.scrollRestoration = "manual"; } catch {}
+    addEventListener("scroll", () => { const t = this.#trail[this.#at]; if (t && t.h === location.hash) t.y = scrollY; }, { passive: true });
     const fix = (anim: boolean) => {
       const h = location.hash, qi = h.indexOf("?"), base = qi >= 0 ? h.slice(0, qi) : h;
       if (REDIRECT[base]) history.replaceState(null, "", REDIRECT[base] + (qi >= 0 ? h.slice(qi) : ""));
-      const next = location.hash; if (next === this.hash) return;
-      const d: any = document;
-      if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const t = d.startViewTransition(() => flushSync(() => (this.hash = next))); t.ready?.catch(() => {}); t.finished?.catch(() => {}); t.updateCallbackDone?.catch(() => {}); }
-      else this.hash = next;
+      const next = location.hash, same = next === this.hash; if (anim && same) return;
+      const y = this.#arrive(next); if (same) return;
+      const d: any = document, show = () => { flushSync(() => (this.hash = next)); this.#scroll(y); };
+      if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const old = band(); const t = d.startViewTransition(() => { show(); const now = band(); d.documentElement.style.setProperty("--vt-h", (old && now ? Math.min(old, now) : old || now) + "px"); }); t.ready?.catch(() => {}); t.finished?.catch(() => {}); t.updateCallbackDone?.catch(() => {}); }
+      else if (anim) show(); else this.hash = next;
     };
     fix(false);
     addEventListener("hashchange", () => fix(true));
+    // "Back" at the top of a screen, when it leads where the reader came from: the real Back, so the place is kept
+    document.addEventListener("click", (e) => {
+      const a = (e.target as Element | null)?.closest?.("a.bk") as HTMLAnchorElement | null, prev = this.#trail[this.#at - 1];
+      if (a && prev && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && a.hash === prev.h.split("?")[0]) { e.preventDefault(); history.back(); }
+    });
   }
+  /** Notes the new address in the trail; returns the place to scroll to. */
+  #arrive(h: string): number {
+    const k = history.state?.tqK, i = k ? this.#trail.findIndex((t) => t.k === k) : -1;
+    if (i >= 0) { this.#at = i; this.#trail[i].h = h; return this.#trail[i].y; }
+    const p = place(h);
+    if (k) { p.k = k; this.#trail = [p]; this.#at = 0; return 0; } // an entry from before a reload
+    this.#trail = [...this.#trail.slice(0, this.#at + 1), p]; this.#at = this.#trail.length - 1;
+    history.replaceState({ ...(history.state || {}), tqK: p.k }, "");
+    return 0;
+  }
+  /** Scrolls the new screen; a place further down waits until the screen has grown that long, unless the reader scrolls first. */
+  #scroll(y: number) {
+    const id = ++this.#hold; jump(y); if (!y) return;
+    let until = performance.now() + 2500, there = false; const stop = () => { if (this.#hold === id) this.#hold++; };
+    for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(ev, stop, { once: true, passive: true });
+    const p = this.#trail[this.#at], step = () => {
+      if (this.#hold !== id) return;
+      if (Math.abs(scrollY - y) > 1) { jump(y); p.y = y; }
+      // Reached: hold it a moment longer, a bar that folds once it sticks to the top moves the page under the reader
+      if (!there && Math.abs(scrollY - y) <= 1) { there = true; until = Math.min(until, performance.now() + 400); }
+      if (performance.now() < until) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  /** What this screen keeps for the way back to it: lives as long as its place in the history. */
+  get keep(): Record<string, any> { return this.#trail[this.#at]?.keep ?? {}; }
+  /** Changes the address of the open screen without a new entry in the history. */
+  swap(h: string) { history.replaceState(history.state, "", h); const t = this.#trail[this.#at]; if (t) t.h = h; this.hash = h; }
   go(h: string) { if (location.hash === h) this.hash = h; else location.hash = h; }
 }
 export const router = new Router();

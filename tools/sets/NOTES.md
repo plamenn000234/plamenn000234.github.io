@@ -1,0 +1,30 @@
+# Home sets: where a recipe leaves its library card
+
+Every recipe here is a library card for 4 portions in plain words. Nobody has cooked from these numbers yet, so no recipe
+may say "checked by a chef" until Plamen has checked it. Differences from the cards:
+
+| Home recipe | Difference | Why |
+|---|---|---|
+| Hunter's chicken | 27 g oil for 4, the card has 120 g for 4; 60 g black olives added | the card's oil gives 752 kcal; its name promises olives but the list has none |
+| Turkey and spinach lasagne | named after the mince in the list | the card is called "Chicken Lasagne" and lists turkey mince |
+| Turkey cottage pie | ½ tsp salt goes into the filling | the card salts only the mash |
+| Chilli, chickpea curry, white bean, black bean and pork stew | canned beans, rounded to whole cans | dry beans need an overnight soak |
+| Chicken tinga | a dinner portion is twice the card's 150 g; the chicken is poached here | the card starts from boiled chicken |
+| Beef and ale stew | one 330 ml bottle of beer, the rest is stock | the card needs 400 ml |
+| Yellow dal | 1.25 times the card, no asafoetida | a dinner, not a side; asafoetida often contains gluten |
+| Tomatoes in curry, madras, lentil soup, pork stew | 200 g = half a can | two recipes of one set share a can where they can |
+| Lentil stew with chorizo, lamb with peppers, lamb tagine, smoky chickpea stew | 200 g of canned tomatoes in each | two recipes of one set share a can |
+| Greek bean soup, butter bean soup, Brunswick stew | canned beans | dry beans need an overnight soak |
+| Brunswick stew | smoked bacon and more chicken instead of pulled pork, a dinner portion of 400 g | nobody has smoked pulled pork at home; the card's 300 g is a side |
+| Pork kavarma | 1.4 times the card | the card's 150 g is a buffet portion |
+| Beef in onion and red wine sauce, Scottish mince | the mash is a side, not in the recipe or the kcal | the card counts it on the plate |
+| Spaghetti with lentil ragù | the spaghetti is counted | the card is the ragù alone |
+| Chicken in mustard sauce | boneless thighs instead of breast, less cream and butter | breast dries out when it is reheated |
+| Chicken and vegetable stew | no butter, rosemary or lemon peel | fewer things to buy |
+| Beef in red wine with olives | no overnight marinade, 4 cm pieces | everything is cooked in one go |
+| Beer-braised brisket | three thick pieces, 3 hours at 160 °C | the card braises it whole for up to 4 hours |
+| Harissa chicken | the chicken roasts on the vegetables, 30 minutes in the marinade; plain yoghurt | one tray; the card marinates for 4 hours |
+| Red lentil soup with lemon | no coconut milk | it would open a can for 65 ml |
+| Lamb with red peppers | sweet paprika instead of dried choricero peppers | hard to find outside Spain |
+| Greek baked pasta | penne, whole egg, Parmesan | special bucatini and kefalotyri are hard to find |
+| Allergens | stock is counted as celery, beer and wine as sulphites | shop stock usually has celery; wine and beer may have sulphites |

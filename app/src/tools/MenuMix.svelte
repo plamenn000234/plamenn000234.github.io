@@ -96,7 +96,7 @@
   .dish { display: grid; gap: 8px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--hair); }
   .dn { display: flex; align-items: center; gap: 10px; justify-content: space-between; } .dn a { font: 600 15px var(--f-display); color: var(--ink); }
   .g3 { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cls { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--sunk); flex: none; }
+  .cls { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: var(--r-c); background: var(--sunk); flex: none; }
   .cls.star, .q.star b { color: light-dark(#1f7a3a, #6fd08c); } .cls.plowhorse, .q.plowhorse b { color: light-dark(#8a5200, #f0b45a); } .cls.puzzle, .q.puzzle b { color: light-dark(#2b5cab, #8fb4ff); } .cls.dog, .q.dog b { color: var(--warn); }
   .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
   .q { padding: 12px 14px; border-radius: var(--r-s); background: var(--sunk); display: grid; gap: 2px; align-content: start; }

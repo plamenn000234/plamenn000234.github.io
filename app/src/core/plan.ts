@@ -1,5 +1,6 @@
 // Prep plan by day for an event: what to start two days before, the day before and on the service day.
 // Built from the tech cards: long steps (brines, stocks, overnight sets) move earlier, the last component is finished on the day.
+import { part } from "./util";
 import type { PrepItem } from "./pdfs";
 import { byId, type Detail } from "./catalog";
 
@@ -51,7 +52,7 @@ export function dayPlan(P: PrepItem[]): Task[] {
     withIng.forEach((c, ci) => {
       const yl = c[2].find((x) => isY(x[0]));
       const g = yl && typeof yl[1] === "number" ? yl[1] * f : c[2].reduce((a, x) => a + (!isY(x[0]) && typeof x[1] === "number" ? x[1] : 0), 0) * f;
-      const hrs = stepHours(c[3]), name = c[0] || "Ingredients";
+      const hrs = stepHours(c[3]), name = part(c[0]) || "Ingredients";
       if (c === last) {
         if (hrs >= 12) out.push({ k: r.id + ".a" + ci, day: hrs >= 36 ? -2 : -1, kind: "start", id: r.id, dish: r.t, what: name + ": start", g, hrs });
         out.push({ k: r.id + "." + ci, day: 0, kind: "serve", id: r.id, dish: r.t, what: withIng.length > 1 ? "Finish and plate: " + name : "Cook and serve", g: (r.pg || 0) * p || g, hrs: hrs >= 12 ? 0 : hrs });

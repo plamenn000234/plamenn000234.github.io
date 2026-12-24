@@ -20,9 +20,15 @@
   import { tour } from "./core/tour.svelte";
   import Lazy from "./ui/Lazy.svelte";
   import { router } from "./core/router.svelte";
+  import { who } from "./core/who.svelte";
   const L = {
     Prep: () => import("./screens/Prep.svelte"),
     Week: () => import("./screens/Week.svelte"),
+    Sets: () => import("./screens/Sets.svelte"),
+    SetPage: () => import("./screens/SetPage.svelte"),
+    HomeDish: () => import("./screens/HomeDish.svelte"),
+    Session: () => import("./screens/Session.svelte"),
+    HomeToday: () => import("./screens/HomeToday.svelte"),
     MenuIdea: () => import("./screens/MenuIdea.svelte"),
     Suppliers: () => import("./screens/Suppliers.svelte"),
     Haccp: () => import("./screens/Haccp.svelte"),
@@ -64,7 +70,7 @@
   load().then(() => { ready = true; setTimeout(autoOffline, 20e3); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
-  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "exam", "syllabus", "review", "game", "account", "onboard", "class", "chefpage"]);
+  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "exam", "syllabus", "review", "game", "account", "class", "chefpage"]);
   // First start from a link (a shared tech card, a guest QR, a lesson): that page first, the welcome tour later on Today
   let tourHold = $state(router.route.view !== "today");
   $effect(() => { if (rt.view === "today") tourHold = false; });
@@ -92,9 +98,9 @@
   {#if err}
     <div class="page boot"><h2>{tx("Could not load the recipe library")}</h2><p class="note">{tx("Check your connection and reload. (")}{err})</p></div>
   {:else if !ready && !early}
-    <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={110} /><LoadBar w={180} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
+    <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={56} /><LoadBar w={180} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
-  {:else if rt.view === "today"}<Today />
+  {:else if rt.view === "today"}{#if who.home}<Lazy load={L.HomeToday} />{:else}<Today />{/if}
   {:else if rt.view === "tools"}<Tools />
   {:else if rt.view === "tool"}{#key rt.arg}<Tool id={rt.arg} />{/key}
   {:else if rt.view === "kitchen"}<Kitchen />
@@ -116,6 +122,10 @@
   {:else if rt.view === "settings"}{#key rt.arg}<Lazy load={L.Settings} sec={rt.arg} />{/key}
   {:else if rt.view === "prep"}<Lazy load={L.Prep} />
   {:else if rt.view === "week"}<Lazy load={L.Week} />
+  {:else if rt.view === "sets"}<Lazy load={L.Sets} />
+  {:else if rt.view === "set"}{#key rt.arg}<Lazy load={L.SetPage} id={rt.arg} />{/key}
+  {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}
+  {:else if rt.view === "session"}{#key rt.arg}<Lazy load={L.Session} id={rt.arg} />{/key}
   {:else if rt.view === "menuidea"}<Lazy load={L.MenuIdea} />
   {:else if rt.view === "suppliers"}<Lazy load={L.Suppliers} />
   {:else if rt.view === "haccp"}<Lazy load={L.Haccp} />
@@ -142,15 +152,15 @@
 <Search bind:open={searching} />
 {#if ready && tour.on && !tourHold && rt.view !== "cook" && rt.view !== "guest" && rt.view !== "station"}<Tour />{/if}
 <style>
-  .fresh { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: var(--sh-3, 0 8px 24px rgba(0,0,0,.25)); max-width: calc(100vw - 32px); }
-  .fresh button { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }
+  .fresh { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; border-radius: var(--r-c); background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: var(--sh-3, 0 8px 24px rgba(0,0,0,.25)); max-width: calc(100vw - 32px); }
+  .fresh button { border: 0; border-radius: var(--r-c); padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }
   .boot { display: grid; justify-items: center; gap: 14px; padding-top: 30vh; text-align: center; }
   .boot.sk { justify-items: stretch; padding-top: 30px; gap: 12px; text-align: left; }
-  .sk i { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--sunk) 0%, var(--surface) 50%, var(--sunk) 100%); background-size: 200% 100%; animation: sk 1.3s ease-in-out infinite; }
+  .sk i { display: block; border-radius: var(--r-c); background: linear-gradient(90deg, var(--sunk) 0%, var(--surface) 50%, var(--sunk) 100%); background-size: 200% 100%; animation: sk 1.3s ease-in-out infinite; }
   .sk .b { height: 12px; } .sk .w30 { width: 30%; } .sk .w60 { width: 62%; } .sk .h { height: 34px; margin-bottom: 8px; }
-  .sk .blk { height: 64px; border-radius: var(--r); } .sk .hero { height: 200px; border-radius: 24px; } .sk .tall { height: 150px; }
+  .sk .blk { height: 64px; border-radius: var(--r); } .sk .hero { height: 200px; border-radius: var(--r); } .sk .tall { height: 150px; }
   /* first start: Fuego lights up while the recipe library loads (shown only if it takes a moment) */
-  .bf { height: 200px; display: grid; place-items: center; align-content: center; gap: 4px; border-radius: 24px; background: var(--sunk); animation: bfin .4s .6s both; }
+  .bf { height: 200px; display: grid; place-items: center; align-content: center; gap: 4px; border-radius: var(--r); background: var(--sunk); animation: bfin .4s .6s both; }
   .bf span { font-size: 13px; color: var(--muted); }
   @keyframes bfin { from { opacity: 0; } }
   .sk .g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

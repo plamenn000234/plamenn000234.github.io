@@ -5,10 +5,12 @@ const { chromium } = createRequire(import.meta.url)("playwright"); // global ins
 const BASE = `http://localhost:${process.env.PORT || 8765}/v3/`;
 const SHOTS = process.env.SHOTS || "";
 const results = [];
-let failed = 0;
+let failed = 0, seen = 0;
+const [SH, SHN] = (process.env.SHARD || "1/1").split("/").map(Number); // SHARD="2/4" runs every 4th test from the 2nd: parts can run side by side
 const opened = [];
 async function test(name, fn) {
   if (process.env.ONLY && !name.includes(process.env.ONLY)) return; // ONLY="part of a name" runs just those tests
+  if (seen++ % SHN !== SH - 1) return;
   try { await fn(); results.push("ok   " + name); }
   catch (e) { failed++; results.push("FAIL " + name + "\n     " + String(e?.message || e).split("\n")[0] + " " + ((String(e?.stack || "").match(/run\.mjs:\d+/g) || [])[0] || "") + (process.env.STACK ? "\n" + e.stack : "")); }
   // every page a test opened is closed after it: pages left open slowed the end of the run until cold starts timed out
@@ -121,7 +123,7 @@ await test("tools compute: salt 1000 g at 2 % = 20 g", async () => {
   const v = await p.locator(".outs b").first().innerText(); assert(/^20\b/.test(v), "got " + v);
 });
 
-let rid = "";
+let rid = "43fc74fc"; // so a part of the run (ONLY, SHARD) has a card too
 await test("recipe workbench: scale, add to order, supplier list", async () => {
   const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
   await p.fill("input[aria-label='Search recipes']", "risotto"); await p.waitForSelector("a.row");
@@ -638,10 +640,31 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
   const v = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn"))); assert(v.streak.n === 7 && v.game.freeze && v.game.cards === 1, JSON.stringify(v.streak) + JSON.stringify(v.game));
 });
 
+await test("ready sets: pick one for 3 people, plan, shopping, cook by the minute", async () => {
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 18, "not 18 sets"); await noHScroll(p);
+  await p.click(".chips button:has-text('Meat-free')"); assert(await p.locator("a[href='#set-plant']").count() === 1 && await p.locator("a[href='#set-comfort']").count() === 0, "the meat-free sets"); await p.click(".chips button:has-text('All')");
+  await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Use this week"); await noHScroll(p);
+  await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Use this week"); await p.waitForSelector("h1:has-text('My week')");
+  const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.people === 3 && w.set === "comfort" && w.items.length === 3 && w.items.every((x) => x.s === 1), "set not in the week: " + JSON.stringify(w));
+  await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); assert(await p.locator("text=Check at home").count() === 1, "no list of what is at home"); await noHScroll(p);
+  await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await noHScroll(p);
+  let n = 0; while (!(await p.locator("h1:has-text('All cooked')").count()) && n++ < 40) { await p.locator(".hang .btn.pri").click(); await p.waitForTimeout(60); }
+  assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: the tour asks where you cook, the menu changes, every recipe stays", async () => {
+  const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.click(".tour .wh .home"); await p.click("text=Choose a set"); await p.waitForSelector("a[href='#set-comfort']");
+  const tabs = (await p.locator("nav.tabs a > span:not([class])").allInnerTexts()).slice(0, 4).join(); assert(tabs === "Home,My week,Recipes,Tools", "tabs: " + tabs);
+  await p.goto(BASE + "#today"); await p.waitForSelector("text=Cook once, eat all week"); await noHScroll(p);
+  await p.goto(BASE + "#recipes"); await p.waitForSelector("text=/8,7\\d\\d recipes/");
+  await p.goto(BASE + "#r-7d679b2b"); await p.waitForSelector(".ing li"); await p.click(".acts >> text=Add to my week"); await p.waitForSelector("text=Open my week"); await p.click("text=Home version"); await p.waitForSelector("h1:has-text('Beef goulash')"); await noHScroll(p);
+  await p.goto(BASE + "#settings-sections"); await p.locator("select").first().selectOption("cook"); await p.waitForSelector("nav.tabs a:has-text('Kitchen'):visible"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("welcome tour on the first start, then never again", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p);
   await p.waitForSelector(".tour"); if (SHOTS) await p.screenshot({ path: SHOTS + "/tour.png" });
-  await p.click(".tour .nx");
+  await p.click(".tour .wh .work");
   await p.click("text=Start cooking"); await p.waitForSelector(".tour", { state: "detached" });
   await p.reload(); await ready(p); await p.waitForTimeout(500);
   assert(!(await p.locator(".tour").count()), "tour shown again");
@@ -677,14 +700,14 @@ await test("home screen: iPhone Safari gets the Share steps on the second day, o
 
 await test("role at the end of the tour: a student lands in Learn with the games on; a pastry cook gets pastry tools on Today", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
-  await p.click(".tour .nx");
+  await p.click(".tour .wh .work");
   await p.click(".roles button:has-text('Student')"); await p.click("text=Start cooking");
   await p.waitForSelector("text=Your rank"); assert(p.url().endsWith("#learn"), p.url());
   assert(await p.evaluate(() => localStorage.getItem("bb-role")) === '"student"', "role saved");
   const q = await page({ init: () => localStorage.setItem("bb-role", '"pastry"') }); await q.goto(BASE + "#today"); await ready(q);
   await q.waitForSelector(".tile.compact"); const t = await q.locator(".tools").innerText();
   assert(/Baker/.test(t) && /Sugar/.test(t), "pastry tools: " + t.replace(/\n/g, " "));
-  await q.goto(BASE + "#settings-sections"); await q.selectOption("select[aria-label='Your work in the kitchen']", "chef");
+  await q.goto(BASE + "#settings-sections"); await q.selectOption("select[aria-label='Where you cook']", "chef");
   await q.waitForTimeout(300); assert(await q.evaluate(() => localStorage.getItem("bb-role")) === '"chef"', "role changed in Settings");
   assert(p.errors.length === 0 && q.errors.length === 0, p.errors.concat(q.errors).join("; "));
 });
@@ -1365,7 +1388,7 @@ await test("Sentry and PostHog: only through our API, only when allowed, no ids 
 await test("Fuego: lives on Today, not in cook mode, files load locally, can be turned off", async () => {
   const p = await page({ fuego: true }); const ext = [];
   p.on("request", (r) => { if (/unpkg|jsdelivr|rive\.app/.test(r.url())) ext.push(r.url()); });
-  await p.goto(BASE); await ready(p); await p.waitForSelector(".head .fuego.shown", { timeout: 20000 });
+  await p.goto(BASE); await ready(p); await p.waitForSelector(".mast .fuego.shown", { timeout: 20000 });
   await p.mouse.move(20, 700); await p.waitForTimeout(300);
   assert(ext.length === 0, "runtime from a CDN: " + ext[0]);
   await p.goto(BASE + "#cook-" + (await p.evaluate(() => [...document.querySelectorAll("a[href^='#r-']")].map((a) => a.getAttribute("href").slice(3))[0])));
@@ -1384,9 +1407,9 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   // the welcome tour: Fuego in the card, through to the last one
   const t = await page({ fuego: true, tour: true }); await t.goto(BASE); await ready(t);
   await t.waitForSelector(".tour .fuego.shown", { timeout: 20000 });
-  await t.click(".tour .nx");
+  await t.click(".tour .wh .work");
   // last card: Fuego dresses for the station picked
-  await t.waitForSelector(".tour .fa.shown", { timeout: 20000 }); await t.click(".roles button:has-text('Cook')"); await t.waitForTimeout(400);
+  await t.waitForSelector(".tour .fa.shown", { timeout: 20000 }); await t.click(".roles button:has-text('Line cook')"); await t.waitForTimeout(400);
   await t.click("text=Start cooking"); await t.waitForSelector(".tour", { state: "detached" });
   assert(t.errors.length === 0, t.errors.join("; "));
   // a new brigade rank: the ceremony once; ranks earned before this version are only remembered
@@ -1467,7 +1490,7 @@ await test("3.2: search with many results scrolls on a short screen, every recip
 
 await test("3.2: a cook lands on the recipe of the day at 50 portions after the tour; an empty search asks the chef", async () => {
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.waitForSelector(".tour");
-  await p.click(".tour .nx"); await p.click(".roles button:has-text('Cook')"); await p.click("text=Start cooking");
+  await p.click(".tour .wh .work"); await p.click(".roles button:has-text('Line cook')"); await p.click("text=Start cooking");
   await p.waitForSelector(".ing li"); assert(/#r-[0-9a-f]{8}\?p=50$/.test(p.url()), p.url());
   assert(await p.locator(".scaler input").inputValue() === "50", "portions " + await p.locator(".scaler input").inputValue());
   await p.goto(BASE + "#recipes?q=zzqqxx"); await p.waitForSelector("a.ask");
@@ -1483,6 +1506,42 @@ await test("3.2: animations rest after a while with no touch and wake on the nex
   assert(await fps() > 20, "Fuego not drawing at start");
   await p.waitForTimeout(21000); assert(await fps() < 3, "still drawing after 20 s with no touch");
   await p.mouse.move(80, 300); await p.mouse.move(90, 320); await p.waitForTimeout(300); assert(await fps() > 20, "did not wake on touch");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+// Plamen 24.12: from the bottom of one screen the next one also opened at its bottom.
+await test("every screen opens at its top, Back returns to the same place, the open tab goes up", async () => {
+  const p = await page({ vp: { width: 390, height: 640 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#today"); await ready(p);
+  const y = () => p.evaluate(() => Math.round(scrollY)), h = () => p.evaluate(() => location.hash);
+  const down = async (n) => { await p.waitForFunction((k) => document.documentElement.scrollHeight - innerHeight > 40 || k < 0, n); await p.evaluate((k) => scrollTo({ top: k, behavior: "instant" }), n); await p.waitForTimeout(120); return y(); };
+  const settle = () => p.waitForTimeout(650);
+  await p.waitForSelector("a[href^='#set-']");
+  for (const to of ["#week", "#recipes", "#tools", "#today", "#recipes", "#week"]) {
+    assert(await down(500) > 40, "nothing to scroll on " + await h());
+    await p.click(`.tabs.bottom a[href='${to}']`); await settle();
+    assert(await h() === to && await y() === 0, `${to} opened at ${await y()}`);
+  }
+  // deeper: list, set, dish, and back the same way
+  await p.goto(BASE + "#sets"); await p.waitForSelector("a[href^='#set-']"); const a = await down(700);
+  await p.evaluate(() => [...document.querySelectorAll("a[href^='#set-']")].find((x) => x.getBoundingClientRect().top > 60).click()); await settle();
+  assert(/^#set-/.test(await h()) && await y() === 0, "the set opened at " + await y());
+  const b2 = await down(400); await p.evaluate(() => document.querySelector("main a[href^='#h-']").click()); await settle();
+  assert(await y() === 0, "the dish opened at " + await y());
+  await p.goBack(); await settle(); assert(Math.abs(await y() - b2) <= 2, `back on the set at ${await y()}, left at ${b2}`);
+  await p.goBack(); await settle(); assert(Math.abs(await y() - a) <= 2, `back on the sets at ${await y()}, left at ${a}`);
+  await p.goForward(); await settle(); assert(Math.abs(await y() - b2) <= 2, `forward on the set at ${await y()}, left at ${b2}`);
+  // a long recipe list, a recipe, back to the same row
+  await p.goto(BASE + "#recipes?q=soup"); await p.waitForSelector(".rl, .list a"); await p.locator(".more button").click(); const r = await down(4200); assert(r > 3500, "list only " + r);
+  await p.evaluate(() => [...document.querySelectorAll("main .list a[href^='#r-']")].find((x) => x.getBoundingClientRect().top > 60).click()); await settle();
+  assert(/^#r-/.test(await h()) && await y() === 0, "the recipe opened at " + await y());
+  // the portions bar on a recipe folds once it sticks to the top, so the page gets shorter under the reader
+  await p.waitForSelector(".scaler"); await down(900); await settle(); const e = await y(); await p.evaluate(() => { location.hash = "#tools"; }); await settle();
+  await p.goBack(); await settle(); await settle(); assert(e > 100 && Math.abs(await y() - e) <= 2, `back on the recipe at ${await y()}, left at ${e}`);
+  await p.goBack(); await settle(); await settle(); assert(Math.abs(await y() - r) <= 2, `back on the list at ${await y()}, left at ${r}`);
+  // an overlay closed with Back leaves the page where it is; a tap on the open tab goes to the top
+  await p.click(".tabs.bottom a[href='#recipes']"); await settle(); const c = await down(300); await p.click(".sbtn"); await p.waitForSelector(".panel input"); await p.goBack(); await settle();
+  assert(await p.locator(".panel input").count() === 0 && Math.abs(await y() - c) <= 2, "search closed at " + await y());
+  await p.click(".tabs.bottom a[href='#recipes']"); await p.waitForFunction(() => scrollY === 0, null, { timeout: 3000 });
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 

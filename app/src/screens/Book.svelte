@@ -62,14 +62,13 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 10px; display: grid; gap: 6px; }
   .lead { max-width: 760px; color: var(--ink-2); margin: 0 0 6px; }
   .cols { display: grid; gap: 14px; } @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
   .st { display: grid; gap: 12px; } .st h2 { font-size: 18px; }
   .lg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .lbl { font-size: 13px; color: var(--muted); width: 100%; }
-  .lg img { max-height: 56px; max-width: 160px; border-radius: 6px; background: #fff; box-shadow: var(--sh-1); }
-  .up { position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; font-weight: 600; } .up input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .lg img { max-height: 56px; max-width: 160px; border-radius: var(--r-c); background: #fff; box-shadow: var(--sh-1); }
+  .up { position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-c); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; font-weight: 600; } .up input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .sw { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; cursor: pointer; } .sw input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
   .sw span { display: grid; gap: 2px; } .sw b { font-weight: 600; font-size: 15px; } .sw small { font-size: 13px; color: var(--muted); }
   .ml { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow: auto; }
