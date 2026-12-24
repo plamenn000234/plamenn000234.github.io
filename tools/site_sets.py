@@ -5,6 +5,9 @@ import json, os
 
 APP = "https://app.toquebook.app/"
 PATH = {"en": "/meal-prep/", "es": "/es/meal-prep/"}
+WEEK_ON_PLAY = False  # the Android app on Google Play has the ready sets: turn on with the release that brings them (3.3 has none)
+SOON = {"en": ("Open the free web app", "It runs in the browser on Android, iPhone and computers. The Android app on Google Play gets the weekly plans with its next update."),
+        "es": ("Abrir la app web gratis", "Funciona en el navegador, en Android, iPhone y ordenador. La app de Android en Google Play tendrá los menús semanales en su próxima actualización.")}
 SEC = {"en": ["Meat and poultry", "Fish and seafood", "Dairy and eggs", "Vegetables and fruit", "Fresh herbs", "Dry store, cans and pasta", "Oils, spices and sauces", "Stocks"],
        "es": ["Carnes y aves", "Pescados y mariscos", "Lácteos y huevos", "Verduras y frutas", "Hierbas frescas", "Despensa, latas y pasta", "Aceites, especias y salsas", "Caldos"]}
 DAY = {"en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "es": ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]}
@@ -17,7 +20,7 @@ T = {
                buy="Shopping list", buyn="For 4 portions of each dish. That is five dinners and a lunch for two people; the app counts it for any number.", home="Check at home", plan="Cooking plan", plann="One cook, one oven, up to four pots. The dish that needs longest starts first and the others fill its waiting time.",
                ing="Ingredients for 4", how="Method", eve="On the evening", serve="Serve with", per="per portion", prot="protein", al="Allergens", none="none of the 14", card="The professional card with every gram", oven="oven {t} °C", wait="then {m} min on its own",
                keep_h="How it keeps", keep="Cool the food within 2 hours, in shallow boxes. Two days go into the fridge at 5 °C or colder. The portions for Wednesday to Friday go into the freezer on the cooking day and thaw in the fridge the night before. Reheat once, to 75 °C all through.",
-               src="Written from Toquebook tech cards. Calories and protein are an estimate from the ingredients. Check the labels of what you buy for allergens.", open="Open this set in the free app", cta="Let the app run the evening", ctap="It scales the set for your household, ticks off the shopping list and calls out each step with timers. Free, no account, works offline.",
+               src="Written from Toquebook tech cards. Calories and protein are an estimate from the ingredients. Check the labels of what you buy for allergens.", open="Open this set in the free app", cta="Let the app run the cooking day", ctap="It scales the set for your household, ticks off the shopping list and calls out each step with timers. Free, no account, works offline.",
                hw="How a set works", hws=["Pick a set and the number of people.", "Buy from one list, sorted by shop section.", "Cook everything in one go, step by step.", "Put the day on every box. Reheat in the evening."], act="hands-on", lib="Every other dish is in the <a href=\"/recipes/\">recipe library</a>.", other="More sets"),
     "es": dict(h1="Meal prep para la semana: {n} menús de tres cenas", lead="Cocina tres platos de una vez y ten la cena lista para cinco noches, más un almuerzo. Cada menú trae la lista de la compra, el plan de cocina minuto a minuto y tres recetas en palabras sencillas.",
                title="Meal prep para la semana: {n} menús con lista de la compra | Toquebook", desc="{n} menús de meal prep para casa: tres platos, una lista de la compra y una sesión de cocina planificada minuto a minuto. Cena para cinco noches, con raciones para el congelador.",
@@ -32,12 +35,36 @@ T = {
 CSS = """
 .sets{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:0;list-style:none}.sets a{display:grid;gap:6px;height:100%;align-content:start;padding:16px 18px 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}.sets .di{display:flex;gap:4px}.sets .di img{width:33%;height:auto;max-width:96px}.sets b{font-size:20px;line-height:1.15}.sets small{color:var(--muted);font-size:14px;line-height:1.4}
 .wkd{list-style:none;padding:0;margin:0;max-width:560px}.wkd li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.wkd span{color:var(--muted)}.wkd small{display:block;color:var(--muted)}
-.buy{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.buy h3{margin:14px 0 2px;font-size:16px}.buy ul{list-style:none;margin:0;padding:0}.buy li,.hi li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}.buy li b,.hi li b{white-space:nowrap}.hi li small{color:var(--muted);font-weight:400;margin-left:6px}
+.buy{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.buy h3{margin:14px 0 2px;font-size:16px}.buy ul{list-style:none;margin:0;padding:0}.buy li,.hi li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}.buy li b,.hi li b{white-space:nowrap}.hi.alt li{display:grid;grid-template-columns:clamp(104px,22vw,220px) 1fr;align-items:baseline}.hi.alt li b{white-space:normal;font-weight:400}.cta .note{color:inherit;opacity:.8}.hi li small{color:var(--muted);font-weight:400;margin-left:6px}
 .mins{list-style:none;padding:0;margin:0;max-width:760px}.mins li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.mins time{font-weight:600}.mins small{display:block;color:var(--muted)}
 .hdish{margin-top:36px;padding-top:20px;border-top:2px solid var(--ink)}.hdish .hh{display:flex;gap:16px;align-items:center}.hdish .hh h2{margin:0}.hdish .hh p{margin:4px 0 0}.hcols{display:grid;gap:8px 40px}.hi{list-style:none;margin:0;padding:0}.hdish ol{padding-left:22px}.hdish ol li{margin:0 0 10px;line-height:1.5}
 @media(min-width:760px){.hcols{grid-template-columns:minmax(240px,340px) 1fr}}
 @media(prefers-color-scheme:dark){.sets .di img,.hdish .hh img{filter:invert(.88) hue-rotate(180deg) saturate(.55)}}
 """
+
+
+def alternative(ctx, cards, n):
+    """/mealime-alternative/ (English only): for people whose planner closed. Facts from mealime.com/closing, read 24.12.2026; what we lack is said as plainly as what we have."""
+    rows = [("Weekly plan", f"{n} ready weeks of three dishes. Swap any dish and the shopping list follows."),
+            ("Food you avoid", "Mark allergens, pork, beef, fish, all meat or everything from animals. The plans change to fit."),
+            ("Portions", "1 to 12 people."),
+            ("Shopping list", "One list by shop section, in grams or in cups, ounces and pounds. It also tells you what will be left in the can."),
+            ("Cooking", "Steps in order with timers, for all three dishes at once."),
+            ("Price", "Free, with no ads and no account.")]
+    lacks = ["It is built for cooking once and eating all week. If you liked a fresh 30-minute dinner every evening, this is a different habit.",
+             "It cannot bring over recipes you saved in Mealime.", "It does not order groceries from a store.",
+             "There is no App Store version yet. On an iPhone it runs in Safari."]
+    body = (f'<h1>A Mealime alternative for cooking once a week</h1><p class="lead">Mealime set October 21, 2026 as its last day. If you want a weekly dinner plan with a shopping list and you do not mind cooking on one day, Toquebook does that for free.</p>'
+            f'<div class="acts"><a class="btn p" href="{APP}#sets">Choose a week in the free app</a></div>'
+            '<h2>What happened to Mealime</h2><p>Its owner, Albertsons Companies, moved people to Meals Hub, the recipe section inside its store apps such as Safeway, Albertsons and Vons. Mealime says all of its recipes are there and that Pro recipes became free. It also says personal data is deleted when the app shuts down, so diets and other settings have to be entered again. The details are on <a href="https://www.mealime.com/closing" rel="noopener">Mealime\'s closing page</a>. If the recipes are what you miss, start there.</p>'
+            f'<h2>What you get here</h2><ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b in rows)}</ul>'
+            f'<h2>What it does not do</h2><ul>{"".join(f"<li>{x}</li>" for x in lacks)}</ul>'
+            f'<h2>Weeks to start with</h2><ul class="sets">{cards}</ul><p><a href="{PATH["en"]}">All {n} meal prep sets</a></p>'
+            f'<h2>How the food keeps</h2><p>{T["en"]["keep"].replace("5 °C", "5 °C (40 °F)").replace("75 °C", "75 °C (165 °F)")}</p>'
+            '<p class="note">Mealime and Meals Hub belong to Albertsons Companies. Toquebook has no connection with them. Checked on December 24, 2026.</p>')
+    ctx["page"]("/mealime-alternative/", "Mealime alternative: free weekly dinner plans with a shopping list | Toquebook",
+                f"Mealime closed in October 2026. Toquebook has {n} free weekly dinner plans with one shopping list and one cooking session. What it does, what it does not, and where Mealime's own recipes went.", body, None, "en")
+    return "/mealime-alternative/"
 
 
 def mins(m):
@@ -56,13 +83,15 @@ def build(ctx):
         acts = lambda s: f'<div class="acts"><a class="btn p" href="{APP}#{"set-" + s["id"] if s else "sets"}">{t["open"] if s else {"en": "Choose a set in the free app", "es": "Elegir un menú en la app gratis"}[lang]}</a></div>'
         card = lambda s: (f'<li><a href="{PATH[lang]}{s["id"]}/"><span class="di">' + "".join(f'<img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">' for d in s["dishes"])
                           + f'</span><b>{e(s["n"][li])}</b><small>{e(", ".join(d["n"][li] for d in s["dishes"]))}</small><small>{mins(s["min"])}, {mins(s["act"])} {t["act"]}</small></a></li>')
+        go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"]) if WEEK_ON_PLAY else f'<div class="acts"><a class="btn p" href="{APP}#set-{s["id"]}">{SOON[lang][0]}</a></div><p class="note">{SOON[lang][1]}</p>'
         n = len(sets)
         page(PATH[lang], t["title"].format(n=n), t["desc"].format(n=n),
              f'<h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{acts(None)}<ul class="sets">{"".join(map(card, sets))}</ul>'
-             f'<h2>{t["hw"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["hws"])}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]}</p><p>{t["lib"]}</p>',
+             f'<h2>{t["hw"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["hws"])}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]}</p><p>{t["lib"]}</p>' + ('<p>Coming from Mealime? <a href="/mealime-alternative/">What is the same here and what is not</a>.</p>' if lang == "en" else ""),
              {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["n"][li], "url": ctx["base"] + PATH[lang] + s["id"] + "/"} for i, s in enumerate(sets)]},
              lang, alts())
         urls.append(PATH[lang])
+        if lang == "en": urls.append(alternative(ctx, "".join(card(s) for s in sets if s["id"] in ("comfort", "protein", "fishveg", "vegbakes", "italian", "curry")), n))
         for s in sets:
             u = PATH[lang] + s["id"] + "/"; ds = s["dishes"]
             week = sorted((d, 0 if (k == 2 and d == 2) else 1, k) for k, days in enumerate(s["days"]) for d in days)
@@ -86,7 +115,7 @@ def build(ctx):
                  f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p>{acts(s)}'
                  f'<h2>{t["week"]}</h2><ul class="wkd">{wk}</ul><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p><div class="buy">{buy}</div>'
                  f'<h2>{t["plan"]}</h2><p class="note">{t["plann"]}</p><ol class="mins">{plan}</ol>{rec}<h2>{t["keep_h"]}</h2><p>{t["keep"]}</p>'
-                 f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{ctx["buttons"](lang=lang, medium="set", campaign=s["id"])}</div>'
+                 f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{go(s)}</div>'
                  f'<h2>{t["other"]}</h2><ul class="sets">{"".join(card(x) for x in sets if x is not s)}</ul><p class="note">{t["src"]}</p>',
                  {"@context": "https://schema.org", "@graph": ld}, lang, alts(s["id"] + "/"))
             urls.append(u)
