@@ -28,3 +28,13 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 | Lamb with red peppers | sweet paprika instead of dried choricero peppers | hard to find outside Spain |
 | Greek baked pasta | penne, whole egg, Parmesan | special bucatini and kefalotyri are hard to find |
 | Allergens | stock is counted as celery, beer and wine as sulphites | shop stock usually has celery; wine and beer may have sulphites |
+
+## Sides (05-sides.txt) and breakfasts, sweets (06-breakfast-sweet.txt), 24.12.2026
+
+- The 14 sides have no library card: plain side dishes for 4, cooked on the evening. `sides.map` says which dish takes which; the first one is put on the shopping list when a set is chosen.
+- energyballs: no whey powder (few homes have it), so no milk and 8 g protein, not the card's 25 g of balls with whey.
+- flapjacks, brownies, bananabread, lemonloaf: the card's batch cut down to 4 portions, same proportions, a shallow layer in any lined tin.
+- stewedapples: 12 (sulphites) added for the sultanas, as with the dried apricots.
+- overnight: honey and milk as on the card, no vanilla. chiapots: mango on the day, as on the card.
+- eggmuffins: whole eggs only (the card has extra whites). Kept two days in the fridge like the dinners with meat, the rest frozen.
+- Days in the fridge come from the card (at most 5); dishes with meat keep the home limit of two days.

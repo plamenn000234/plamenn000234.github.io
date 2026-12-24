@@ -13,7 +13,7 @@ writeFileSync("tools/site-data/seasons.json", JSON.stringify(out, null, 0).repla
 console.log("tools/site-data/seasons.json:", out.length, "packs");
 
 // Ready sets for a week at home: amounts, one shopping list and the order of work come from the app's own code (core/home.ts), as plain text in two languages
-const stub2 = { name: "stub2", setup(b) { b.onResolve({ filter: /\.svelte$/ }, () => ({ path: "x", namespace: "stub2" })); b.onLoad({ filter: /.*/, namespace: "stub2" }, () => ({ contents: "export const lang={v:'en'};", loader: "js" })); } };
+const stub2 = { name: "stub2", setup(b) { b.onResolve({ filter: /\.svelte$/ }, () => ({ path: "x", namespace: "stub2" })); b.onLoad({ filter: /.*/, namespace: "stub2" }, () => ({ contents: "export const lang={v:'en'}, t=(s)=>s, read=()=>'eu', write=()=>{}, KEYS={region:'r'};", loader: "js" })); } };
 const h = await build({ entryPoints: ["app/src/core/home.ts"], bundle: true, write: false, format: "esm", platform: "node", plugins: [stub2], logLevel: "error" });
 const H = await import("data:text/javascript;base64," + Buffer.from(h.outputFiles[0].text).toString("base64"));
 const D = await H.loadHome(), L2 = ["en", "es"];

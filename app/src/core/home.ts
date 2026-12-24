@@ -1,14 +1,17 @@
 // Ready sets for a week at home: library cards in plain words (tools/sets, tools/build_sets.py -> sets.json, loaded only when needed).
 // Pure helpers: amounts for any number of people, one shopping list, and the order of work when three dishes are cooked in one go.
 import type { Lang } from "./i18n.svelte";
+import { inches, region, usWeight } from "./region";
+import { fmtG0 } from "./util";
 
 /** [grams for 4, amount, unit, flags (p at home already, e for the evening, d drained), shop section, name, name in Spanish] */
 export type HomeIng = [g: number, q: number, u: string, fl: string, sec: number, en: string, es: string];
 /** [hands-on minutes, waiting minutes, oven °C or 0, 1 = can start while the step before waits, ingredients used, text, text in Spanish] */
 export type HomeStep = [act: number, wait: number, oven: number, par: number, ing: number[], en: string, es: string];
-export interface HomeDish { k: string; art: string; n: [string, string]; i: HomeIng[]; s: HomeStep[]; e: [string, string]; d: [string, string] | null; l: [string, string] | null; al: number[]; dt: number; nu: [number, number, number, number]; fz: number }
+export interface HomeDish { k: string; art: string; n: [string, string]; i: HomeIng[]; s: HomeStep[]; e: [string, string]; d: [string, string] | null; l: [string, string] | null; al: number[]; dt: number; /** meats and alcohol in it: p pork, b beef, l lamb, c chicken and turkey, f fish, a alcohol */ m: string; nu: [number, number, number, number]; fz: number; /** b breakfast, s something sweet: goes beside a week of dinners, not in place of one */ c?: "b" | "s"; /** hours in the fridge when the card allows more than two days */ kp?: number; /** sides that suit it, the usual one first */ sd?: string[] }
 export interface HomeSet { id: string; n: [string, string]; x: [string, string]; r: [string, string, string] }
-export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish> }
+/** `r` by library card id, `sd` = quick sides cooked that evening, by slug. */
+export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish> }
 
 /** The recipes are written for this many portions. */
 export const BASE = 4;
@@ -33,12 +36,13 @@ const WORD: Record<string, [one: string, many: string, uno: string, muchos: stri
   tbsp: ["tbsp", "tbsp", "cda", "cdas"], tsp: ["tsp", "tsp", "cdta", "cdtas"], clove: ["clove", "cloves", "diente", "dientes"], stick: ["stick", "sticks", "rama", "ramas"],
   can: ["can", "cans", "lata", "latas"], sprig: ["sprig", "sprigs", "ramita", "ramitas"], bunch: ["bunch", "bunches", "manojo", "manojos"], pinch: ["pinch", "pinches", "pizca", "pizcas"],
   leaf: ["leaf", "leaves", "hoja", "hojas"], square: ["small square", "small squares", "onza", "onzas"], slice: ["slice", "slices", "rebanada", "rebanadas"], bottle: ["bottle", "bottles", "botella", "botellas"],
-  large: ["large", "large", "grande", "grandes"], small: ["small", "small", "pequeño", "pequeños"], cm: ["cm", "cm", "cm", "cm"], pc: ["", "", "", ""],
+  cup: ["cup", "cups", "taza", "tazas"], quart: ["quart", "quarts", "cuarto de galón", "cuartos de galón"], large: ["large", "large", "grande", "grandes"], small: ["small", "small", "pequeño", "pequeños"], cm: ["cm", "cm", "cm", "cm"], pc: ["", "", "", ""],
 };
 const five = (x: number) => (x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x)));
 /** An amount in kitchen words: "2 cloves", "1½ tbsp", "350 ml". Whole things are bought and cut in halves, spoons in quarters. */
 export function amount(q: number, u: string, l: Lang): string {
   if (!q) return "";
+  if (region() === "us" && ["ml", "l", "g", "cm"].includes(u)) return usAmount(q, u, l);
   if (u === "ml" || u === "g") return five(q) + " " + u;
   if (u === "l") return Math.round(q * 10) / 10 + " l";
   if (u === "tsp" && q >= 3) { q /= 3; u = "tbsp"; }
@@ -46,7 +50,22 @@ export function amount(q: number, u: string, l: Lang): string {
   const w = WORD[u]; if (!w) return n;
   const many = !/^(1|½|¼|¾)$/.test(n), t = w[(l === "es" ? 2 : 0) + (many ? 1 : 0)]; return t ? n + " " + t : n;
 }
-/** Two texts for one ingredient row: the kitchen amount and the grams ("" when the first already says it). */
+/** The same amount for a kitchen in the US: cups and spoons, pounds and ounces, inches. */
+function usAmount(q: number, u: string, l: Lang): string {
+  if (u === "g") return usWeight(q) || five(q) + " g";
+  if (u === "cm") return inches(q) + (l === "es" ? " pulg." : " in");
+  const ml = u === "l" ? q * 1000 : q;
+  const [n, w] = ml < 55 ? [frac(ml / 15, 0.5), "tbsp"] : ml < 1900 ? [frac(ml / 240), "cup"] : [frac(ml / 946, 0.5), "quart"];
+  return n + " " + WORD[w][(l === "es" ? 2 : 0) + (/^(1|½|¼|¾)$/.test(n) ? 0 : 1)];
+}
+/** One ingredient row as two texts: what to measure, and the weight beside it ("" when the first already says it). */
+export function ingText(x: HomeIng, f: number, l: Lang): [string, string] {
+  const [a, g] = ingAmount(x, f, l), us = region() === "us", lb = usWeight(x[0] * f);
+  if (a && us && (x[2] === "g" || x[2] === "ml")) return [a, x[2] === "g" ? fmtG0(x[0] * f) : five(x[1] * f) + " ml"];
+  if (a) return [a, g ? (us && lb ? lb : fmtG0(g)) : ""];
+  return us && lb ? [lb, fmtG0(g)] : [fmtG0(g), ""];
+}
+/** The kitchen amount and the grams (0 when the amount already says them). */
 export function ingAmount(x: HomeIng, f: number, l: Lang): [string, number] {
   const [g, q, u] = x; let a = amount(q * f, u, l);
   if (l === "es" && u === "small" && /^(Cebolla|Zanahoria|Patata)/.test(x[6])) a = a.replace("pequeño", "pequeña");
@@ -62,13 +81,14 @@ export const fill = (s: string, f: number, l: Lang) => s.replace(/\{([\d.]*[½¼
 export interface ShopLine { k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
 /** Two spoons of lemon juice are bought as a lemon, about 30 g of juice in one; a strip of orange peel is an orange. */
 const whole = (x: HomeIng): HomeIng => { if (x[5] === "Orange peel") return [x[0], 1, "", x[3], x[4], "Orange", "Naranja"]; const m = /^(Lemon|Lime) juice$/.exec(x[5]); return m ? [x[0], x[0] / 30, "", x[3], x[4], m[1], m[1] === "Lime" ? "Lima" : "Limón"] : x; };
+/** "Onion, medium", "Onions" and "Onion, small" are one line in the shop. */
+export const prodKey = (en: string) => en.toLowerCase().replace(/,.*$/, "").replace(/\s*\(.*\)/, "").replace(/(?<=[a-z]{3})(?:oes)$/, "o").replace(/ves$/, "f").replace(/(?<=[a-z]{2}[^s])s$/, "") + (/^(mince|chicken thigh)/i.test(en) ? en.toLowerCase() : "");
 /** Adds up the ingredients of several dishes. The same product in two dishes is one line; unlike units fall back to grams. */
 export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLine[][]; home: ShopLine[] } {
   const acc = new Map<string, ShopLine>();
   for (const { dish, p } of list) for (const row of dish.i) {
     const [g, q, u0, fl, sec, en, es] = whole(row);
-    // "Onion, medium", "Onions" and "Onion, small" are one line in the shop
-    const k = en.toLowerCase().replace(/,.*$/, "").replace(/\s*\(.*\)/, "").replace(/(?<=[a-z]{3})(?:oes)$/, "o").replace(/ves$/, "f").replace(/(?<=[a-z]{2}[^s])s$/, "") + (/^(mince|chicken thigh)/i.test(en) ? en.toLowerCase() : "");
+    const k = prodKey(en);
     const f = p / BASE, u = u0 === "large" || u0 === "small" ? "" : u0, e = acc.get(k);
     if (!e) { acc.set(k, { k, sec, en: en.replace(/, (medium|small bunch|cleaned)$/, ""), es: es.replace(/ (medianas?)$|, manojo pequeño$/, ""), g: g * f, q: q * f, u, fl }); continue; }
     e.g += g * f; e.q = e.u === u && e.q ? e.q + q * f : 0;
@@ -84,9 +104,9 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
 }
 /** What to take from the shelf: whole cans, whole onions, else grams rounded up. */
 export function buyText(e: ShopLine, l: Lang): string {
-  const up = (g: number) => (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : Math.ceil(g / 5 - 1e-6) * 5) + " g");
+  const us = region() === "us", up = (g: number) => us ? usWeight(g) || Math.max(0.5, Math.round(g / 14.17) / 2) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : Math.ceil(g / 5 - 1e-6) * 5) + " g");
   if (e.u === "bunch") return amount(Math.max(1, Math.round(e.g / 30)), "bunch", l);
-  if (e.u === "ml") return e.q >= 1000 ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
+  if (e.u === "ml") return e.q >= 1000 && !us ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
   if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.u === "square" || (e.u === "cm" && e.q) ? amount(e.q, e.u, l) : up(e.g);
   const n = Math.ceil(e.q - 1e-6);
   if (e.k === "lemon" || e.k === "lime" || e.k === "orange") return String(n);

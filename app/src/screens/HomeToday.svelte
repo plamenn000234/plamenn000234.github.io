@@ -13,7 +13,7 @@
   import { recipeOfDay } from "../core/daypick";
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
-  import { withF } from "../core/region";
+  import { withUS } from "../core/region";
   import { home, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
   import { dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
   import { fill, loc, BASE } from "../core/home";
@@ -33,7 +33,7 @@
   const next = $derived.by(() => { void home.d; return live ? weekDishes().flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.day > off).map((m) => ({ r, day: m.day }))).sort((a, b) => a.day - b.day).slice(0, 7) : []; });
   const sessionN = $derived(tasks.filter((t) => t.kind === "cook" && t.r.home).length);
   function what(t: WeekTask) {
-    if (t.kind === "warm") return t.r.home ? withF(fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v)) : withF(tx("Ready. If you serve it hot, reheat to 75 °C all through"));
+    if (t.kind === "warm") return t.r.home ? withUS(fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v)) : withUS(tx("Ready. If you serve it hot, reheat to 75 °C all through"));
     if (t.kind === "thaw") return tx("Move from the freezer to the fridge to thaw");
     if (t.kind === "cook") return tx("Cook") + (t.min >= 10 ? ", " + minText(t.min) : "");
     return t.kind === "start" ? tx("Start early") + (t.what.length ? ": " + t.what.join(", ") : "") : t.kind === "ahead" ? tx("Make the parts ahead") : tx("Finish and serve");

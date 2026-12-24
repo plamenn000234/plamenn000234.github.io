@@ -16,8 +16,8 @@ export const weekKit = (r: Recipe) => WEEK_KIT.filter((_, i) => (r.w[3] >> i) & 
 
 /** The evenings a week covers: the cooking day itself (0) and the six days after it. */
 export const DAYS = [0, 1, 2, 3, 4, 5, 6];
-/** `s: 1` = cook the plain home version of the card (core/home.ts); `l` = the days eaten at lunch, not in the evening. */
-export interface WeekItem { id: string; days: number[]; s?: 1; l?: number[] }
+/** `s: 1` = cook the plain home version of the card (core/home.ts); `l` = the days eaten at lunch, not in the evening; `sd` = the side cooked with it (home.ts sd). */
+export interface WeekItem { id: string; days: number[]; s?: 1; l?: number[]; sd?: string }
 export interface WeekPlan { start: string; people: number; items: WeekItem[]; done: string[]; set?: string }
 
 /** The plain name first for a home cook: "Braised Beef Cheeks", with "Joues de Bœuf au Vin Rouge" under it. */
@@ -32,7 +32,7 @@ export function keepHours(r: Recipe) { const h = r.w[1]; return region() === "uk
 export const reach = (r: Recipe) => Math.floor(keepHours(r) / 24);
 
 /** The library card as its home version: plain name, two days in the fridge, later evenings from the freezer when the card allows it. */
-export const asHome = (r: Recipe, h: HomeDish, name: string): Recipe => ({ ...r, t: name, s: "", w: [2, HOME_KEEP, h.fz, 0, 0], algs: h.al, diet: h.dt, kcal: h.nu[3], home: h });
+export const asHome = (r: Recipe, h: HomeDish, name: string): Recipe => ({ ...r, t: name, s: "", w: [2, h.kp || HOME_KEEP, h.fz, 0, 0], algs: h.al, diet: h.dt, kcal: h.nu[3], home: h });
 
 export type How = "cook" | "fridge" | "freezer" | "finish";
 /** One evening of one dish: how it gets to the table and the day it (or its parts) was made. */

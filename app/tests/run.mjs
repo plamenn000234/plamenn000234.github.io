@@ -62,13 +62,13 @@ await test("my week: any recipe, cook once, freezer and fridge, plan, shopping, 
   const add = async (q, name) => { await p.fill(".add input", q); await p.locator(".hits button", { hasText: name }).first().click(); await p.waitForSelector(".ln:has-text('" + name + "')"); };
   // the plain English name leads, the French one stays under it
   await add("joues de boeuf", "Braised Beef Cheeks"); assert((await p.locator(".ln .lt small").first().innerText()).includes("Joues de Bœuf"), "original name lost");
-  assert(await p.locator(".ln .dd button[aria-pressed=true]").count() === 2, "a dish that keeps should take two evenings");
+  assert(await p.locator(".ln .dy .dd").count() === 2, "a dish that keeps should take two evenings");
   await add("minute steak frites", "Minute Steak Frites");
   const st = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).items.map((x) => x.days)); assert(JSON.stringify(st) === "[[1,2],[3]]" || JSON.stringify(st) === "[[1,2],[4]]", "days " + JSON.stringify(st));
-  await p.locator(".ln").first().locator(".dd button").nth(6).click(); assert((await p.locator(".ln .st").first().innerText()).includes("from the freezer"), "no freezer for a late evening");
+  await p.locator(".ln").first().locator("text=Change").click(); await p.locator(".ln").first().locator(".dd button").nth(6).click(); assert((await p.locator(".ln .st").first().innerText()).includes("from the freezer"), "no freezer for a late evening");
   await noHScroll(p);
   await p.click(".seg button:has-text('Plan')"); await p.waitForSelector("text=in the freezer"); await p.waitForSelector("text=thaw");
-  await p.locator(".pd li button").first().click(); assert(await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).done.length) === 1, "tick not saved");
+  await p.locator(".pd li .ck").first().click(); assert(await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).done.length) === 1, "tick not saved");
   const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), p.click("text=Print labels")]); assert(/Labels/.test(dl.suggestedFilename()), "no labels file");
   await p.click(".seg button:has-text('Shopping')"); assert(await p.locator(".shop li").count() > 10, "short shopping list"); await noHScroll(p);
   await p.goto(BASE + "#today"); await p.waitForSelector(".wkt:has-text('My week')");
@@ -650,6 +650,24 @@ await test("ready sets: pick one for 3 people, plan, shopping, cook by the minut
   await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await noHScroll(p);
   let n = 0; while (!(await p.locator("h1:has-text('All cooked')").count()) && n++ < 40) { await p.locator(".hang .btn.pri").click(); await p.waitForTimeout(60); }
   assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("what you don't eat: sets change, a dish is swapped, the side and the breakfast are on the list", async () => {
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); await p.click(".eb"); await p.click("dialog button:has-text('Pork')"); await p.click("dialog button:has-text('Milk')"); await p.click("text=Show the sets"); await p.waitForSelector(".eb:has-text('Without: pork, milk')");
+  await p.goto(BASE + "#set-winter"); await p.waitForSelector("text=Changed for you"); assert(!(await p.locator(".dl").innerText()).match(/pork|ham|chorizo/i), "pork is still in the set"); await noHScroll(p);
+  const before = await p.locator(".dl b").first().innerText(); await p.locator(".dl button").first().click(); await p.waitForSelector("dialog li"); const name = await p.locator("dialog li b").first().innerText(); await p.locator("dialog li button").first().click();
+  await p.waitForSelector(`.dl b:has-text("${name}")`); assert(before !== name && /\?d=/.test(p.url()), "the swap is not in the address: " + p.url());
+  await p.click(".ses"); await p.waitForSelector(".st0"); assert((await p.locator(".st0").innerText()).includes(name), "the cooking plan has the old dish"); await p.goBack(); await p.waitForSelector(`.dl b:has-text("${name}")`);
+  await p.click("text=Use this week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); const n = await p.locator(".shop li").count(); await p.locator(".shop li button").first().click(); await p.waitForSelector("text=In the basket"); assert(await p.locator(".shop li").count() === n, "a bought product left the list");
+  await p.click(".seg button:has-text('Dishes')"); await p.locator(".ac button:has-text('Swap')").first().click(); await p.waitForSelector("dialog li"); const two = await p.locator("dialog li b").nth(1).innerText(); await p.locator("dialog li button").nth(1).click(); await p.waitForSelector(`.ln:has-text("${two}")`);
+  await p.click(".ex"); await p.click("dialog li button:has-text('energy balls')"); await p.click("dialog button:has-text('Done')"); await p.waitForSelector(".ln:has-text('energy balls')"); assert(await p.locator(".ln").count() === 4, "no breakfast in the week");
+  await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".shop li:has-text('Medjool')"); await noHScroll(p);
+  await p.goto(BASE + "#h-goulash"); await p.waitForSelector("h1:has-text('Beef goulash')"); await p.goto(BASE + "#h-mash"); await p.waitForSelector("text=You said you do not eat: milk"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("home recipes in the US: pounds, cups, inches and °F, grams beside them", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-region", '"us"') }); await p.goto(BASE + "#h-goulash?p=4"); await ready(p); await p.waitForSelector(".ing li"); const t = await p.locator(".ing").innerText(); assert(/\d lb/.test(t) && /cups/.test(t) && /\d g/.test(t), t.slice(0, 200));
+  assert(/in\)/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("at home: the tour asks where you cook, the menu changes, every recipe stays", async () => {

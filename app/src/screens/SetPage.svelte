@@ -8,15 +8,25 @@
   import DayDot from "../ui/DayDot.svelte";
   import { ROOT, D } from "../core/catalog";
   import { minText } from "../core/cardinfo";
-  import { home, useSet, wk } from "../core/weekState.svelte";
+  import { eat, home, useSet, wk } from "../core/weekState.svelte";
   import { SET_DAYS, buyText, loc, session, shopping } from "../core/home";
   import { dayOf, nextSunday } from "../core/week";
   import { router } from "../core/router.svelte";
+  import { settled } from "../core/backstack";
   import { toast } from "../core/ui.svelte";
+  import SwapSheet from "../ui/SwapSheet.svelte";
+  import { eatsAll, fitSet, pickIds } from "../core/eat";
   let { id }: { id: string } = $props();
   home.load().catch(() => {});
   const s = $derived(home.d?.sets.find((x) => x.id === id));
-  const dishes = $derived(s && home.d ? s.r.map((x) => home.d!.r[x]) : []);
+  // the set as written, changed for what this table does not eat, or changed by hand (kept in the address: ?d=a,b,c)
+  const fit = $derived(s && home.d ? fitSet(home.d, s, eat.v) : null);
+  const ids = $derived((home.d && pickIds(home.d, router.route.q.get("d"))) || fit?.r || []);
+  const own = $derived(!!fit && ids.join() !== fit.r.join());
+  const out = $derived(own || !fit ? [] : fit.out);
+  const dishes = $derived(home.d ? ids.map((x) => home.d!.r[x]) : []);
+  let swap = $state(-1);
+  async function put(x: string) { const a = [...ids]; a[swap] = x; swap = -1; await settled(); router.swap("#set-" + id + (fit && a.join() === fit.r.join() ? "" : "?d=" + a.join())); }
   const S = $derived(session(dishes));
   let people = $state(wk.v.people || 2);
   const start = nextSunday();
@@ -27,8 +37,8 @@
   let arm = $state(false);
   function use() {
     if (!s) return;
-    if (wk.v.items.length && wk.v.set !== s.id && !arm) { arm = true; setTimeout(() => (arm = false), 4000); return; }
-    useSet(s, people); toast.show(tx("Your week is set")); router.go("#week");
+    if (wk.v.items.length && (wk.v.set !== s.id || wk.v.items.map((x) => x.id).join() !== ids.join()) && !arm) { arm = true; setTimeout(() => (arm = false), 4000); return; }
+    useSet(s, people, ids); toast.show(tx("Your week is set")); router.go("#week");
   }
 </script>
 <div class="page">
@@ -43,8 +53,11 @@
   </section>
 
   <section class="sec"><div class="sec-h"><h2>{tx("The dishes")}</h2></div>
-    <div class="dl">{#each dishes as x, i (x.k)}<a href="#h-{x.k}?p={SET_DAYS[i].length * people}"><img src="{ROOT}img/dish/{x.art}.webp" alt="" width="112" height="112" /><span><b>{loc(x.n, lang.v)}</b><small>{x.nu[3]} kcal, {x.nu[0]} g {tx("protein")}</small><small>{tx(x.fz ? "Freezes well" : "Two days in the fridge")}</small></span><Icon name="fwd" size={16} /></a>{/each}</div>
-    <a class="ses" href="#session-{s.id}"><Icon name="timer" size={20} /><span><b>{tx("See the cooking plan")}</b><small>{tx("Who goes on the stove first, minute by minute")}</small></span><Icon name="fwd" size={16} /></a>
+    {#if out.length}<p class="chg">{tx("Changed for you")}: {#each out as [a, b], i (a)}{i ? "; " : ""}{loc(home.d!.r[b].n, lang.v)} {tx("in place of")} {loc(home.d!.r[a].n, lang.v)}{/each}.</p>{/if}
+    {#if fit && !fit.ok && !eatsAll(eat.v)}<p class="chg bad">{tx("One of these dishes has something you do not eat, and we have nothing to put in its place yet.")}</p>{/if}
+    <div class="dl">{#each dishes as x, i (x.k)}<div><a href="#h-{x.k}?p={SET_DAYS[i].length * people}"><img src="{ROOT}img/dish/{x.art}.webp" alt="" width="112" height="112" /><span><b>{loc(x.n, lang.v)}</b><small>{x.nu[3]} kcal, {x.nu[0]} g {tx("protein")}</small><small>{tx(x.fz ? "Freezes well" : "Two days in the fridge")}</small></span></a><button aria-label="{tx('Swap')}: {loc(x.n, lang.v)}" onclick={() => (swap = i)}>{tx("Swap")}</button></div>{/each}</div>
+    {#if own}<button class="undo" onclick={() => router.swap("#set-" + id)}>{tx("Back to the set as it was")}</button>{/if}
+    <a class="ses" href="#session-{s.id}{own ? "?d=" + ids.join() : ""}"><Icon name="timer" size={20} /><span><b>{tx("See the cooking plan")}</b><small>{tx("Who goes on the stove first, minute by minute")}</small></span><Icon name="fwd" size={16} /></a>
   </section>
 
   <section class="sec"><div class="sec-h"><h2>{tx("What to buy")}</h2><small class="muted">{n} {tx("products")}</small></div>
@@ -52,6 +65,7 @@
       {#if shop.home.length}<div><h3>{tx("Check at home")}</h3><p>{shop.home.map((e) => (lang.v === "es" ? e.es : e.en)).join(", ")}</p></div>{/if}</div>
   </section>
   <p class="note ft">{tx("Written from our tech cards in plain words, for 4 portions. Calories are an estimate from the ingredients. Check the labels of what you buy for allergens.")}</p>
+  {#if swap >= 0 && home.d}<SwapSheet d={home.d} was={ids[swap]} others={ids.filter((_, i) => i !== swap)} days={SET_DAYS[swap]} onpick={put} onclose={() => (swap = -1)} />{/if}
   {/if}
 </div>
 <style>
@@ -59,7 +73,8 @@
   .lead { font-size: 16px; } .lead small { display: block; margin-top: 2px; } .lead b { font: 800 24px/1 var(--f-mark); }
   .days { list-style: none; margin: 0; padding: 0; } .days li { display: flex; align-items: center; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); } .days span:last-child { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .days b { font-weight: 600; font-size: 16px; line-height: 1.25; } .days small { color: var(--muted); font-size: 13.5px; }
   .go { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; } .go :global(.btn) { flex: 1 1 130px; min-height: 48px; padding: 0 12px; font-size: 16px; } .pp { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
-  .dl { display: grid; gap: 0 24px; } .dl a, .ses { display: flex; align-items: center; gap: 14px; padding: 8px 0; color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); } .dl span, .ses span { flex: 1; min-width: 0; display: grid; gap: 2px; } .dl img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .dl b { font: 600 18px/1.2 var(--f-display); } small { color: var(--muted); font-size: 13.5px; }
+  .dl { display: grid; gap: 0 24px; } .dl > div { display: flex; align-items: center; gap: 8px; box-shadow: inset 0 -1px 0 var(--line); } .dl a, .ses { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 8px 0; color: var(--ink); } .ses { box-shadow: inset 0 -1px 0 var(--line); }
+  .dl button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14.5px; font-weight: 600; } .undo { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14.5px; font-weight: 600; } .chg { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; color: var(--ok); } .bad { color: var(--warn); } .dl span, .ses span { flex: 1; min-width: 0; display: grid; gap: 2px; } .dl img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .dl b { font: 600 18px/1.2 var(--f-display); } small { color: var(--muted); font-size: 13.5px; }
   .ses { padding: 16px 4px; } .ses > :global(svg:first-child) { color: var(--accent); } .ses b { font: 600 16px var(--f-display); }
   @media (min-width: 860px) { .dl { grid-template-columns: repeat(3, 1fr); } .shop { columns: 3; } }
   .shop { column-gap: 32px; } .shop > div { break-inside: avoid; margin-bottom: 20px; } .shop h3 { font-size: 15px; margin-bottom: 2px; } .shop ul { list-style: none; margin: 0; padding: 0; } .shop li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--hair); } .shop p { color: var(--ink-2); font-size: 14.5px; }

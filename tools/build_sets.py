@@ -5,6 +5,7 @@ Each set is three library cards rewritten in plain words for 4 portions (A Tue +
 Source format, " | " between English and Spanish:
 
   %% id | Name | Nombre | what is in it EN | ES
+  %% @breakfast, %% @sweet, %% @side: the recipes after it belong to no set; a side has "-" for the card id (cooked that evening, tools/sets/sides.map says with what)
   === slug | card id | drawing in img/dish | Name | Nombre
   grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one; "+12" after it adds an allergen)
         amount: "2", "1 large", "2 tbsp", "1 can", "350 ml" or empty (grams only)
@@ -26,6 +27,9 @@ from nutrition import look
 OUT = os.path.join(ROOT, "app/src/core/sets.json")
 UNITS = {"", "large", "small", "tbsp", "tsp", "clove", "stick", "can", "sprig", "bunch", "pinch", "leaf", "square", "slice", "bottle", "cm", "ml", "g", "pc"}
 FR = {"½": 0.5, "¼": 0.25, "¾": 0.75}
+# what people do not eat, read from the ingredient names (English): p pork, b beef, l lamb, c chicken and turkey, a alcohol; f fish and seafood comes from the allergens
+KINDS = [("p", r"\b(pork|bacon|ham|chorizo|pancetta|prosciutto|sausages?)\b"), ("b", r"\b(beef|veal)\b"), ("l", r"\blamb\b"), ("c", r"\b(chicken|turkey|duck)\b"), ("a", r"\b(red|white|dry) wine\b(?! vinegar)|\b(beer|ale|stout|brandy|sherry|port|rum|marsala)\b")]
+FISH = {2, 4, 14}
 errs = []
 
 
@@ -41,17 +45,22 @@ def two(s, at):
 
 
 def parse():
-    sets, recs, cur, st = [], {}, None, None
+    sets, recs, sides, cur, st, grp = [], {}, {}, None, None, ""
     for f in sorted(glob.glob(os.path.join(ROOT, "tools/sets/*.txt"))):
         for n, raw in enumerate(open(f, encoding="utf-8"), 1):
             s = raw.strip(); at = f"{os.path.basename(f)}:{n}"
             if not s or s.startswith("#!"): continue
             if s.startswith("%% "):
-                a = [x.strip() for x in s[3:].split(" | ")]; st = {"id": a[0], "n": a[1:3], "x": a[3:5], "r": []}; sets.append(st)
+                a = [x.strip() for x in s[3:].split(" | ")]; grp = a[0][1:] if a[0][0] == "@" else ""
+                if not grp: st = {"id": a[0], "n": a[1:3], "x": a[3:5], "r": []}; sets.append(st)
             elif s.startswith("=== "):
                 a = [x.strip() for x in s[4:].split(" | ")]
                 cur = {"id": a[1], "k": a[0], "art": a[2], "n": a[3:5], "i": [], "s": [], "e": None, "d": None, "l": None, "_nu": [], "_at": at}
-                recs[a[1]] = cur; st["r"].append(a[1])
+                if grp == "side": sides[a[0]] = cur
+                else:
+                    recs[a[1]] = cur
+                    if grp: cur["c"] = {"breakfast": "b", "sweet": "s"}[grp]
+                    else: st["r"].append(a[1])
                 if not os.path.exists(os.path.join(ROOT, "img/dish", a[2] + ".webp")): errs.append(f"{at}: no drawing {a[2]}")
             elif s[0] in "@+!" and s[1] == " ": cur[{"@": "e", "+": "d", "!": "l"}[s[0]]] = two(s[2:], at)
             elif s.startswith("> "):
@@ -69,21 +78,26 @@ def parse():
                 if q is None or u not in UNITS or len(w) > 2: errs.append(f"{at}: amount {a[1]!r}")
                 cur["i"].append([float(a[0]) if "." in a[0] else int(a[0]), q if q is None or q % 1 else int(q), u, fl, int(a[2]), a[3], a[4]])
                 cur["_nu"].append(a[5] if len(a) > 5 else a[3])
-    return sets, recs
+    return sets, recs, sides
 
 
 def main():
     D = json.load(open(os.path.join(ROOT, "index.json"), encoding="utf-8")); R = {r[0]: r for r in D["r"]}
-    sets, recs = parse()
-    for c in recs.values():
-        at, r = c["_at"], R.get(c["id"])
-        if not r: errs.append(f"{at}: no card {c['id']}"); continue
+    sets, recs, sides = parse()
+    usual = {}   # dish slug -> its sides, the usual one first (tools/sets/sides.map)
+    for ln in open(os.path.join(ROOT, "tools/sets/sides.map"), encoding="utf-8"):
+        if ":" in ln and ln[0] != "#": k, v = ln.split(":"); usual[k.strip()] = v.split()
+    for k, v in usual.items():
+        if k not in {c["k"] for c in recs.values()} or any(x not in sides for x in v): errs.append(f"sides.map: {k}: {v}")
+    for c in [*recs.values(), *sides.values()]:
+        at, r = c["_at"], R.get(c["id"]); side = c["id"] == "-"
+        if not r and not side: errs.append(f"{at}: no card {c['id']}"); continue
         used = {i for s in c["s"] for i in s[4]}
         for i in used:
             if i >= len(c["i"]): errs.append(f"{at}: step uses ingredient {i + 1}, there are {len(c['i'])}")
         for i, x in enumerate(c["i"]):
             if "e" not in x[3] and i not in used: errs.append(f"{at}: {x[5]} is in no step")
-        if not c["e"]: errs.append(f"{at}: no @ line")
+        if not c["e"] and not side: errs.append(f"{at}: no @ line")
         tot = [0.0, 0.0, 0.0]; al = set(); diet = 2
         for x, n in zip(c["i"], c["_nu"]):
             n, _, extra = n.partition(" +")   # "dried apricots +12": an allergen the product usually has, though the plain food has none
@@ -93,23 +107,29 @@ def main():
             for j in range(3): tot[j] += v[j] * k
             al |= set(v[3]) | ({int(extra)} if extra else set()); diet = min(diet, v[4])
         c["al"] = sorted(al); c["dt"] = diet
+        names = " / ".join(x[5] for x in c["i"]).lower()
+        c["m"] = "".join(k for k, rx in KINDS if re.search(rx, names)) + ("f" if al & FISH else "")
+        if (diet == 0) != bool(set(c["m"]) - {"a"}): errs.append(f"{at}: diet {diet}, but kinds {c['m']!r}: a meat or fish is missing in KINDS or in tools/nutrition.py")
         c["nu"] = [round(tot[0]), round(tot[1]), round(tot[2]), round(tot[0] * 4 + tot[1] * 9 + tot[2] * 4)]
+        if side: c["fz"] = 0; continue
         c["fz"] = r[13][2]
+        if c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1], 120)   # with meat in it: two days, like the dinners
+        elif c["k"] in usual: c["sd"] = usual[c["k"]]
         if r[13][0] != 2 or r[13][1] < 48: errs.append(f"{at}: the card does not keep 48 h")
-        if set(r[7]) ^ al: print(f"  {c['k']}: allergens card {r[7]} home {sorted(al)}")
-        if r[8] and not 0.75 < c["nu"][3] / r[8] < 1.33: print(f"  {c['k']}: kcal card {r[8]} home {c['nu'][3]}")
+        if r and set(r[7]) ^ al: print(f"  {c['k']}: allergens card {r[7]} home {sorted(al)}")
+        if r and r[8] and not 0.75 < c["nu"][3] / r[8] < 1.33: print(f"  {c['k']}: kcal card {r[8]} home {c['nu'][3]}")
     for s in sets:
         if len(s["r"]) != 3: errs.append(f"{s['id']}: a set is three dishes")
         for rid in s["r"][:2]:
             if rid in recs and not recs[rid].get("fz"): errs.append(f"{s['id']}: {recs[rid]['k']} must freeze")
     if errs: raise SystemExit("\n".join(errs))
-    for c in recs.values(): c.pop("_nu"); c.pop("_at"); c.pop("id")
-    out = json.dumps({"sets": sets, "r": recs}, ensure_ascii=False, separators=(",", ":")) + "\n"
+    for c in [*recs.values(), *sides.values()]: c.pop("_nu"); c.pop("_at"); c.pop("id")
+    out = json.dumps({"sets": sets, "r": recs, "sd": sides}, ensure_ascii=False, separators=(",", ":")) + "\n"
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     if "--check" in sys.argv:
         if out != old: raise SystemExit("app/src/core/sets.json is out of date: run python3 tools/build_sets.py")
     elif out != old: open(OUT, "w", encoding="utf-8").write(out)
-    print(f"{len(sets)} sets, {len(recs)} home recipes, {len(out) // 1024} KB")
+    print(f"{len(sets)} sets, {len(recs)} home recipes, {len(sides)} sides, {len(out) // 1024} KB")
 
 
 main()
