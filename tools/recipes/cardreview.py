@@ -15,6 +15,7 @@ Edit file: one block per card, starting with "@@ <card id>". Operations:
     al+ <number> <source> / al- <number>    allergen
     name <new> / ename <new>    English / Spanish card name (keep the part before the first " · ")
     w <name>, <name>        served beside the dish, not weighed in the card (names in SIDES): the last step names their allergens
+    swap <ingr> <g> => <ingr>   another product in place of one, same grams
     e <old> => <new>        replace in the Spanish text; e+ / ed do the same as + / d for the Spanish steps
 Numbers that change inside a step are changed in the Spanish step by themselves.
 Usage from the repo root: python3 tools/recipes/cardreview.py FILE... [--dry]
@@ -30,9 +31,13 @@ SIDES = {"shito": ("shito", 2, 4), "bread": ("pan", 1), "toast": ("pan tostado",
          "whipped cream": ("nata montada", 7), "milk": ("leche", 7), "labneh": ("labneh", 7), "tzatziki": ("tzatziki", 7), "white cheese": ("queso blanco", 7),
          "custard": ("natillas", 3, 7), "eggs": ("huevos", 3), "hollandaise": ("salsa holandesa", 3, 7), "mustard": ("mostaza", 10), "mustard sauce": ("salsa de mostaza", 10),
          "sesame": ("sésamo", 11), "soy sauce": ("salsa de soja", 1, 6), "prawn crackers": ("pan de gambas", 2), "miso soup": ("sopa de miso", 6), "pasta": ("pasta", 1),
-         "almond biscuits": ("galletas de almendra", 1, 8), "fried dough sticks": ("youtiao", 1), "walnuts": ("nueces", 8), "rye crisp": ("galleta de centeno", 1), "shortbread": ("sablé", 1, 7)}
-ALG_EN = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 6: "Soy", 7: "Milk", 8: "Nuts", 10: "Mustard", 11: "Sesame"}
-ALG_ES = {1: "Gluten", 2: "Crustáceos", 3: "Huevos", 4: "Pescado", 6: "Soja", 7: "Leche", 8: "Frutos de cáscara", 10: "Mostaza", 11: "Sésamo"}
+         "almond biscuits": ("galletas de almendra", 1, 8), "fried dough sticks": ("youtiao", 1), "walnuts": ("nueces", 8), "rye crisp": ("galleta de centeno", 1), "shortbread": ("sablé", 1, 7),
+         "naan": ("naan", 1, 7), "feta": ("feta", 7), "Cheddar": ("cheddar", 7), "cashews": ("anacardos", 8), "almonds": ("almendras", 8), "pistachios": ("pistachos", 8),
+         "hazelnut crisps": ("crujientes de avellana", 1, 8), "oyster sauce": ("salsa de ostras", 1, 6, 14), "honey-mustard dip": ("salsa de miel y mostaza", 3, 10),
+         "sesame-soy dressing": ("aliño de sésamo y soja", 1, 6, 11), "celery leaf": ("hoja de apio", 9), "peanut-yoghurt chutney": ("chutney de cacahuete y yogur", 5, 7), "peanuts": ("cacahuetes", 5),
+         "kimchi": ("kimchi", 2, 4), "doenjang soup": ("sopa de doenjang", 1, 6), "vermicelli rice": ("arroz con fideos", 1), "hummus": ("hummus", 11), "biscuit": ("galleta", 1)}
+ALG_EN = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 14: "Molluscs"}
+ALG_ES = {1: "Gluten", 2: "Crustáceos", 3: "Huevos", 4: "Pescado", 5: "Cacahuetes", 6: "Soja", 7: "Leche", 8: "Frutos de cáscara", 9: "Apio", 10: "Mostaza", 11: "Sésamo", 14: "Moluscos"}
 
 ES = {f: jsonio.load(f) for f in sorted(glob.glob("tools/site-data/es/*.json")) if os.path.basename(f) not in ("ing.json", "collections.json")}
 ES_OF = {}
@@ -158,6 +163,12 @@ def main():
                 if not at: err(); continue
                 cf.set_qty(rid, *at, 0); del card["c"][at[0]][2][at[1]]
                 a = cf.IDX[rid]; a[10] = [l for l in a[10] if l[1] > 0.001]
+            elif op == "swap":      # another product, same grams
+                m = re.match(r"(.+) ([\d.]+)$", old); at = m and ing(card, m.group(1), float(m.group(2)))
+                if not at: err(); continue
+                if cf.fold(new) not in cf.PN: err("no such product"); continue
+                g = float(m.group(2)); cf.set_qty(rid, *at, 0); a = cf.IDX[rid]; a[10] = [l for l in a[10] if l[1] > 0.001]
+                card["c"][at[0]][2][at[1]][0] = new; cf.set_qty(rid, *at, int(g) if g == int(g) else g)
             elif op in ("d", "ed"):
                 t = es[1] if op == "ed" else card; h = step(t, arg, op == "ed")
                 if not h: err(); continue
