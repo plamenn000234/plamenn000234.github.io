@@ -6,7 +6,7 @@
   import ShareList from "./ShareList.svelte";
   import { D } from "../core/catalog";
   import { copyText, shareText, haptic } from "../core/ui.svelte";
-  import { frac, leftovers, loc, prodName } from "../core/home";
+  import { manyStocks, frac, leftovers, loc, prodName } from "../core/home";
   import { addOwn, dropOwn, eat, home, weekDishes, weekShop, wk } from "../core/weekState.svelte";
   import { listNet, watchList, weekLines } from "../core/slist.svelte";
   import { useUp } from "../core/eat";
@@ -36,7 +36,7 @@
 </script>
 {#snippet head()}<div class="ta"><Button small icon="copy" onclick={() => copyText(text(), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Shopping list"), text())}>{tx("Share")}</Button></div>
   <button class="two" onclick={() => (sheet = true)}><b>{tx(w.sh ? "Shared list" : "Shop together")}</b><span>{tx(!w.sh ? "Send a link and tick the list from two phones" : listNet.s === "off" ? "No connection. Your ticks are kept and sent later" : "Ticks from the other phone appear here")}</span></button>{/snippet}
-{#snippet pantry()}{#if staples.length}<h3>{tx("Check at home")}</h3><p class="note">{tx("Tap what has run out. It goes on the list.")}</p><div class="hm">{#each staples as n (n)}<button aria-label="{tx('Add to the list')}: {n}" onclick={() => { haptic(8); addOwn([n]); }}>{n}</button>{/each}</div>{/if}
+{#snippet pantry()}{#if manyStocks(hs.secs)}<p class="note">{tx("There is more than one kind of stock here. Vegetable stock alone is enough for all the dishes.")}</p>{/if}{#if staples.length}<h3>{tx("Check at home")}</h3><p class="note">{tx("Tap what has run out. It goes on the list.")}</p><div class="hm">{#each staples as n (n)}<button aria-label="{tx('Add to the list')}: {n}" onclick={() => { haptic(8); addOwn([n]); }}>{n}</button>{/each}</div>{/if}
   {#each list.filter((x) => x.r.home?.d && !sideOf(home.d, w, x.r.id)) as { r } (r.id)}<p class="note">{tx("To serve with")} {plainName(r)[0]}: {loc(r.home!.d, lang.v)}</p>{/each}
   {#if shop.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {shop.miss.join(", ")}</p>{/if}{/snippet}
 <BuyList {secs} {own} {got} {head} home={pantry} ontick={tick} onadd={addOwn} ondrop={dropOwn} />

@@ -123,6 +123,9 @@ export function buyText(e: ShopLine, l: Lang): string {
   return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : /^(egg|corn tortilla)$/.test(e.k) ? String(n) : n + " (" + up(e.g) + ")";
 }
 
+/** Beef, chicken and vegetable stock in one week: nobody needs three boxes. (Fish stock stays: it is another taste and another allergen.) */
+export const manyStocks = (secs: ShopLine[][]) => secs.flat().filter((e) => /(?<!fish) stock$/.test(e.k)).length > 1;
+
 /** What stays after the week: part of an opened can, or most of a bunch of herbs (a bunch is about 30 g). */
 export interface Leftover { e: ShopLine; left: number }
 export const leftovers = (secs: ShopLine[][]): Leftover[] => secs.flat().flatMap((e) => {

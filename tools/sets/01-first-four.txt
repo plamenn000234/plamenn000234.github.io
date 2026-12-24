@@ -105,7 +105,7 @@
 50 | 1 small | 3 | Carrot | Zanahoria
 35 | 1 stick | 3 | Celery | Apio
 10 | 2 clove | 3 | Garlic | Ajo
-350 | 350 g | 5 | Tomato passata | Tomate triturado
+350 | 350 g | 5 | Tomato passata | Tomate triturado (passata)
 1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
 350 | | 2 | Low-fat quark | Queso quark desnatado | quark
 50 | 1 | 2 | Egg | Huevo | eggs
@@ -130,7 +130,7 @@
 120 | 1 | 3 | Onion | Cebolla
 10 | 2 clove | 3 | Garlic | Ajo
 5 | 2 tsp p | 6 | Ras el hanout | Ras el hanout
-160 | 160 g | 5 | Tomato passata | Tomate triturado
+160 | 160 g | 5 | Tomato passata | Tomate triturado (passata)
 240 | 240 ml | 7 | Chicken stock | Caldo de pollo
 25 | ½ | 5 | Preserved lemon | Limón en conserva
 30 | | 5 | Green olives | Aceitunas verdes
@@ -221,7 +221,7 @@
 12 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 15 | 3 clove | 3 | Garlic | Ajo
 60 | ½ | 3 | Onion | Cebolla
-400 | 400 g | 5 | Tomato passata | Tomate triturado
+400 | 400 g | 5 | Tomato passata | Tomate triturado (passata)
 120 | | 3 | Cherry tomatoes | Tomates cherry
 3 | ¾ tsp p | 5 | Sugar | Azúcar
 4 | 8 leaf | 4 | Basil | Albahaca | basil, fresh

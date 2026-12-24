@@ -129,6 +129,11 @@ def main():
         if not c["_kp"] and (r[13][0] != 2 or r[13][1] < 48): errs.append(f"{at}: the card does not keep 48 h")
         if r and set(r[7]) ^ al: print(f"  {c['k']}: allergens card {r[7]} home {sorted(al)}")
         if r and r[8] and not 0.75 < c["nu"][3] / r[8] < 1.33: print(f"  {c['k']}: kcal card {r[8]} home {c['nu'][3]}")
+    one = {}   # the same product stands in one section of the shopping list and has one Spanish name
+    for c in [*recs.values(), *sides.values()]:
+        for x in c["i"]:
+            a = one.setdefault(x[5], (x[4], x[6], c["_at"]))
+            if a[:2] != (x[4], x[6]): errs.append(f"{c['_at']}: {x[5]}: section {x[4]}, {x[6]!r}, but at {a[2]} section {a[0]}, {a[1]!r}")
     for s in sets:
         if len(s["r"]) != 3: errs.append(f"{s['id']}: a set is three dishes")
         for rid in s["r"][:2]:

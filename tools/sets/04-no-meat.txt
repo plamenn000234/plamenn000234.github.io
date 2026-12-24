@@ -71,7 +71,7 @@
 200 | 1 large | 3 | Red pepper | Pimiento rojo | red pepper
 100 | 1 | 3 | Onion | Cebolla
 10 | 2 clove | 3 | Garlic | Ajo
-500 | 500 g | 5 | Tomato passata | Tomate triturado
+500 | 500 g | 5 | Tomato passata | Tomate triturado (passata)
 160 | | 3 | Frozen spinach | Espinacas congeladas | spinach
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 40 | | 2 | Butter | Mantequilla
@@ -139,10 +139,10 @@
 10 | 2 clove | 3 | Garlic | Ajo
 4 | 2 tsp p | 6 | Ground cumin | Comino molido | ground cumin
 3 | 1½ tsp p | 6 | Smoked paprika | Pimentón ahumado
-20 | 1 tbsp | 6 | Chipotle in adobo | Chipotle en adobo
+20 | 1 tbsp | 5 | Chipotle in adobo | Chipotle en adobo
 400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
 400 | 1 large | 3 | Sweet potato | Boniato | sweet potatoes
-480 | 2 can d | 5 | Black beans | Frijoles negros | black beans, cooked
+480 | 2 can d | 5 | Black beans | Alubias negras (frijoles) | black beans, cooked
 200 | 200 ml | 7 | Vegetable stock | Caldo de verduras
 20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
 6 | 1 tsp p | 6 | Salt | Sal
@@ -230,7 +230,7 @@
 7 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce | sweet paprika
 200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
 200 | 200 ml | 7 | Vegetable stock | Caldo de verduras
-2 | 2 tsp p | 6 | Dried savory or thyme | Ajedrea o tomillo secos | dried thyme
+2 | 2 tsp p | 6 | Dried savory or thyme | Ajedrea o tomillo seco | dried thyme
 9 | 1½ tsp p | 6 | Salt | Sal
 700 | e | 3 | New potatoes | Patatas nuevas | new potatoes
 > 6+15 o200 2,7,12 | Cut the aubergine into 2.5 cm cubes. Toss them with a third of the oil and a third of the salt and roast at 200 °C for 15 minutes, until browned. | Corta la berenjena en dados de 2,5 cm. Mézclalos con un tercio del aceite y un tercio de la sal y asa a 200 °C 15 minutos, hasta que estén dorados.

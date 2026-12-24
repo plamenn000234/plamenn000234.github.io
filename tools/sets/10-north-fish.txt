@@ -22,7 +22,7 @@
 100 | 100 ml | 2 | Milk | Leche
 16 | 2 tbsp | 5 | Cornflour (cornstarch) | Maicena | cornflour
 60 | | 2 | Butter | Mantequilla
-32 | 4 tbsp p | 6 | Flour | Harina | flour
+32 | 4 tbsp p | 5 | Flour | Harina | flour
 500 | 500 ml | 7 | Beef stock | Caldo de carne
 1 | ½ tsp p | 6 | Ground ginger | Jengibre molido | ground ginger
 0.5 | ¼ tsp p | 6 | Nutmeg | Nuez moscada
@@ -86,7 +86,7 @@
 60 | | 0 | Smoked bacon | Beicon ahumado | smoked bacon
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
 400 | 400 ml | 7 | Beef stock | Caldo de carne
-16 | 2 tbsp p | 6 | Flour | Harina | flour
+16 | 2 tbsp p | 5 | Flour | Harina | flour
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 6 | 1 tsp p | 6 | Salt | Sal
 > 8+10 1 | Cut out the core of the cabbage and boil the head for 10 minutes. Peel off {8} large leaves and shave the thick ribs flat. Slice a handful of the rest for the pot. | Quita el tronco del repollo y cuece la pieza entera 10 minutos. Separa {8} hojas grandes y rebaja los nervios gruesos. Corta en tiras un puñado del resto para la olla.
@@ -191,7 +191,7 @@
 200 | | 5 | Dried lasagne sheets | Placas de lasaña secas | lasagne sheets, dried +3
 700 | 700 ml | 2 | Milk | Leche
 50 | | 2 | Butter | Mantequilla
-48 | 6 tbsp p | 6 | Flour | Harina | flour
+48 | 6 tbsp p | 5 | Flour | Harina | flour
 100 | | 2 | Parmesan or vegetarian hard cheese, grated | Parmesano o queso curado vegetariano rallado | parmesan
 12 | 3 clove | 3 | Garlic | Ajo
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -205,7 +205,7 @@
 
 === enchiladas | a2201988 | taco | Black bean and squash enchiladas | Enchiladas de alubias negras y calabaza
 600 | 1 small | 3 | Butternut squash | Calabaza cacahuete | butternut squash
-240 | 1 can d | 5 | Black beans | Alubias negras | black beans, canned
+240 | 1 can d | 5 | Black beans | Alubias negras (frijoles) | black beans, canned
 320 | 8 | 5 | Corn tortillas | Tortillas de maíz | corn tortilla
 400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
 200 | 200 ml | 7 | Vegetable stock | Caldo de verduras

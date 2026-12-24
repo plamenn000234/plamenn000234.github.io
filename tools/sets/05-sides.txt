@@ -83,7 +83,7 @@
 100 | ½ | 3 | Cucumber | Pepino | cucumber
 42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 15 | 1 tbsp p | 6 | Red wine vinegar | Vinagre de vino tinto | vinegar, wine
-5 | 1 tsp p | 6 | Dijon mustard | Mostaza de Dijon | mustard, Dijon
+5 | 1 tsp p | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon
 2 | ½ tsp p | 6 | Salt | Sal
 > 2+0 3,4,5,6 | Whisk the vinegar, mustard and salt in the salad bowl, then the oil. | Bate el vinagre, la mostaza y la sal en la ensaladera, y después el aceite.
 > 3+0 1,2 | Add the sliced cucumber and the leaves. Turn them in the dressing just before you eat. | Añade el pepino en rodajas y las hojas. Mézclalo con el aliño justo antes de comer.
@@ -98,7 +98,7 @@
 > 6+0 1,2,3,4,5,6 | Cut the tomatoes and the cucumber into pieces and the onion into thin slices. Dress with the salt, vinegar and oil. | Corta los tomates y el pepino en trozos y la cebolla en láminas finas. Aliña con la sal, el vinagre y el aceite.
 
 === slaw | - | leaf | Cabbage and carrot slaw | Ensalada de col y zanahoria
-400 | ½ | 3 | White cabbage | Col blanca | cabbage, white
+400 | ½ | 3 | White cabbage | Repollo blanco | cabbage, white
 160 | 2 | 3 | Carrots | Zanahorias | carrot
 30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
 28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
