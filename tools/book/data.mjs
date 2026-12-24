@@ -17,7 +17,7 @@ export async function load({ lang, only }) {
   const H = await core("app/src/core/home.ts"), D = await H.loadHome(), l = lang, li = l === "es" ? 1 : 0, P = H.BASE;
   const file = "tools/sets/year.json", Y = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
   const byId = new Map(D.sets.map((s) => [s.id, s])), north = Y ? Y.north : D.sets.map((s) => s.id), south = Y ? Y.south : [], year = Y?.year || 2027;
-  for (const id of [...north, ...south]) if (!byId.has(id)) throw new Error(`year.json: no set ${id}`);
+  for (const id of [...north, ...south]) if (!byId.has(id)) throw new Error(`year.json: no set ${id} in sets.json, run python3 tools/build_sets.py first`);
   if (Y && (north.length !== 52 || new Set(north).size !== 52)) throw new Error(`year.json: ${new Set(north).size} different sets in the north, the book needs 52`);
   const dish = (id, i) => {
     const x = D.r[id], T = H.homeTime(x), days = H.SET_DAYS[i];
