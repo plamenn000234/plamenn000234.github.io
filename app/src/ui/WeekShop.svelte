@@ -3,20 +3,19 @@
   // One shopping list for the week, by shop section. What is in the basket moves to the end, so the top is always what is left to find.
   import Button from "./Button.svelte";
   import { D } from "../core/catalog";
-  import { tally } from "../core/kitchen.svelte";
   import { fmtQU } from "../core/util";
   import { copyText, shareText, haptic } from "../core/ui.svelte";
-  import { buyText, frac, leftovers, loc, shopping } from "../core/home";
-  import { eat, homeParts, weekDishes, wk } from "../core/weekState.svelte";
+  import { buyText, frac, leftovers, loc } from "../core/home";
+  import { eat, weekDishes, weekShop, wk } from "../core/weekState.svelte";
   import { useUp } from "../core/eat";
   import { plainName } from "../core/week";
   import { por, sideOf } from "../core/weekText";
   import { home } from "../core/weekState.svelte";
   const w = $derived(wk.v);
   const list = $derived.by(() => { void JSON.stringify(w.items); return weekDishes(); });
-  const shop = $derived(tally(list.filter((x) => !x.r.home).map(({ r, days }) => ({ r, p: days.length * w.people }))));
+  const both = $derived.by(() => { void JSON.stringify(w.items); void home.d; return weekShop(); }), shop = $derived(both.lib);
   // home recipes and sides: their own shopping lines (whole cans and onions), in the same shop sections
-  const hs = $derived.by(() => { void JSON.stringify(w.items); return shopping(homeParts()); });
+  const hs = $derived(both.hs);
   const over = $derived(home.d ? leftovers(hs.secs).map((x) => ({ ...x, to: useUp(home.d!, x.e.k, x.left, w.items.map((y) => y.id), eat.v) })) : []);
   interface Buy { k: string; n: string; a: string }
   const secs = $derived(D.sections.map((_, i): Buy[] => [...(hs.secs[i] || []).map((e) => ({ k: "h:" + e.k, n: lang.v === "es" ? e.es : e.en, a: buyText(e, lang.v) })), ...(shop.secs[i] || []).map((it) => ({ k: "b:" + it.name, n: it.name, a: fmtQU(it.q, it.unit).join(" ") }))]));

@@ -1223,6 +1223,16 @@ await test("the week after: a cooked week is kept, dishes get a star, the same w
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a week from library cards: what to buy is counted, a food you do not eat is marked, a new day turns the page", async () => {
+  const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); localStorage.setItem("bb-eat", '{"no":"p","al":[]}'); } }, arg: { start: "2026-12-27", people: 2, set: "", done: [], items: [{ id: "59279cc7", days: [1, 2] }, { id: "293e628f", days: [3] }] } });
+  await p.clock.install({ time: new Date("2026-12-26T10:00:00") }); await p.clock.resume();
+  await p.goto(BASE + "#week"); await ready(p); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Dishes')");
+  assert(await p.locator(".ln .no").count() === 1 && /You said you do not eat: pork/.test(await p.locator(".ln .no").innerText()), "the pork dish is not marked"); assert(!/pork|bacon|\bham\b/i.test(await p.locator(".nr").last().innerText()), "pork among the ideas"); await noHScroll(p);
+  await p.goto(BASE + "#today"); await p.waitForSelector("h1:has-text('Saturday')"); await p.clock.setSystemTime(new Date("2026-12-27T08:00:00")); await p.evaluate(() => dispatchEvent(new Event("focus")));
+  await p.waitForSelector("h1:has-text('Sunday')"); assert(/left to buy/.test(await p.locator(".tk").first().innerText()), "nothing to buy: " + await p.locator(".tk").first().innerText());
+  await p.goto(BASE + "#r-59279cc7"); await p.waitForSelector(".noeat:has-text('pork')"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("my week reminders: buy, cook and thaw are planned on the phone, and follow the week", async () => {
   const d = new Date(); d.setDate(d.getDate() + 2); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const week = { start, people: 2, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };

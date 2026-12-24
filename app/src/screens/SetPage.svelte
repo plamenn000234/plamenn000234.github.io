@@ -8,9 +8,9 @@
   import DayDot from "../ui/DayDot.svelte";
   import { ROOT, D } from "../core/catalog";
   import { minText } from "../core/cardinfo";
-  import { eat, home, useSet, wk } from "../core/weekState.svelte";
+  import { eat, home, nextStart, useSet, wk } from "../core/weekState.svelte";
   import { SET_DAYS, buyText, loc, session, shopping } from "../core/home";
-  import { dayOf, nextSunday } from "../core/week";
+  import { dayOf } from "../core/week";
   import { router } from "../core/router.svelte";
   import { settled } from "../core/backstack";
   import { toast } from "../core/ui.svelte";
@@ -29,7 +29,7 @@
   async function put(x: string) { const a = [...ids]; a[swap] = x; swap = -1; await settled(); router.swap("#set-" + id + (fit && a.join() === fit.r.join() ? "" : "?d=" + a.join())); }
   const S = $derived(session(dishes));
   let people = $state(wk.v.people || 2);
-  const start = nextSunday();
+  const start = nextStart();
   const plan = $derived(dishes.length ? SET_DAYS.flatMap((dd, i) => dd.map((d) => ({ d, x: dishes[i], lunch: i === 2 && d === 2 }))).sort((a, b) => a.d - b.d || (a.lunch ? -1 : 1)) : []);
   const shop = $derived(shopping(dishes.map((dish, i) => ({ dish, p: SET_DAYS[i].length * people }))));
   const n = $derived(shop.secs.reduce((a, x) => a + x.length, 0));

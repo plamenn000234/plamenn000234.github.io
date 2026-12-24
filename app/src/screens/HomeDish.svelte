@@ -11,8 +11,7 @@
   import { minText } from "../core/cardinfo";
   import { withUS } from "../core/region";
   import { haptic, toast } from "../core/ui.svelte";
-  import { ALG } from "../core/constants";
-  import { EAT, fits } from "../core/eat";
+  import { notIn } from "../core/weekText";
   import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
   import { BASE, fill, homeTime, ingText, loc } from "../core/home";
   import { router } from "../core/router.svelte";
@@ -30,7 +29,7 @@
   // a side has no library card of its own: it is chosen on the dish it goes with
   const side = $derived(!!hit && !hit.id);
   /** What of this dish the table does not eat: "pork, milk". */
-  const no = $derived(!h || fits(h, eat.v) ? "" : [...EAT.filter(([k]) => eat.v.no.includes(k) && (k === "w" ? h.dt < 2 : k === "v" ? h.dt < 1 : h.m.includes(k))).map((x) => (x[0] === "w" || x[0] === "v" ? tx("meat, fish or something from animals") : tx(x[1]).toLowerCase())), ...eat.v.al.filter((a) => h.al.includes(a)).map((a) => tx((ALG as Record<number, string>)[a]).toLowerCase())].join(", "));
+  const no = $derived(h ? notIn(h, eat.v) : "");
   function week() { if (!hit) return; if (h?.c) { toggleExtra(hit.id); toast.show(tx(inWeek(hit.id) ? "Added to my week" : "Removed from my week")); return; } const a = toggleWeek(hit.id); if (a) setHome(hit.id, true); toast.show(tx(a ? "Added to my week" : "Removed from my week")); }
   const main = $derived(h ? h.i.map((x, i) => ({ x, i })) : []);
   const back = (e: Event) => { if (history.length > 1) { e.preventDefault(); history.back(); } };

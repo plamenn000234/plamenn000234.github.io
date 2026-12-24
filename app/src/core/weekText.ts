@@ -3,9 +3,12 @@ import { cap, dloc, lang, t as tx, tp } from "./i18n.svelte";
 import { minText } from "./cardinfo";
 import { por as porEn } from "./util";
 import { withUS } from "./region";
-import { BASE, fill, loc, type HomeData } from "./home";
+import { BASE, fill, loc, type HomeData, type HomeDish } from "./home";
 import { dayOf, type WeekPlan, type WeekTask } from "./week";
-import type { Recipe } from "./catalog";
+import { D, type Recipe } from "./catalog";
+import { ALG } from "./constants";
+import { EAT, cardKinds, eatsAll, fits, type Eat } from "./eat";
+import { eat } from "./weekState.svelte";
 
 export const por = (n: number) => tp(porEn(n));
 /** "Mon" or "Monday 27 December", with a capital in both languages. */
@@ -28,6 +31,13 @@ export function mealWord(w: WeekPlan, t: { r: Recipe; day: number }): string {
   const c = t.r.home?.c; if (c) return tx(c === "b" ? "breakfast" : "something sweet");
   return w.items.find((x) => x.id === t.r.id)?.l?.includes(t.day) ? tx("lunch") : "";
 }
+/** What of a dish this table said it does not eat: "pork, milk"; "" when it fits. */
+export function notIn(h: Pick<HomeDish, "dt" | "m" | "al">, e: Eat): string {
+  if (fits(h, e)) return "";
+  const food = EAT.filter(([k]) => e.no.includes(k) && (k === "w" ? h.dt < 2 : k === "v" ? h.dt < 1 : h.m.includes(k))).map(([k, n]) => (k === "w" || k === "v" ? tx("meat, fish or something from animals") : tx(n).toLowerCase()));
+  return [...new Set([...food, ...e.al.filter((a) => h.al.includes(a)).map((a) => tx((ALG as Record<number, string>)[a]).toLowerCase())])].join(", ");
+}
+export const notEaten = (r: Recipe) => (eatsAll(eat.v) ? "" : notIn(r.home || { dt: r.diet, al: r.algs, m: cardKinds(r, D.products.map((x) => x[0])) }, eat.v));
 export const taskHref = (t: { r: Recipe; n: number }) => (t.r.home ? `#h-${t.r.home.k}?p=${t.n}` : `#r-${t.r.id}?p=${t.n}`);
 /** The side of a dish that evening, when it has one. */
 export const sideOf = (d: HomeData | null, w: WeekPlan, id: string) => { const k = w.items.find((x) => x.id === id)?.sd; return (k && d?.sd[k]) || null; };

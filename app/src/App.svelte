@@ -61,6 +61,7 @@
     Admin: () => import("./screens/Admin.svelte"),
   };
   import { load } from "./core/catalog";
+  import { day, watchDay } from "./core/day.svelte";
   import { autoOffline } from "./core/offline";
   import { maybeAskReview } from "./core/review";
   import { keepStorage } from "./core/keep";
@@ -69,6 +70,7 @@
   let ready = $state(false), err = $state(""), searching = $state(false);
   load().then(() => { ready = true; setTimeout(autoOffline, 20e3); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
+  watchDay();
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
   const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "exam", "syllabus", "review", "game", "account", "class", "chefpage"]);
   // First start from a link (a shared tech card, a guest QR, a lesson): that page first, the welcome tour later on Today
@@ -100,7 +102,7 @@
   {:else if !ready && !early}
     <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={56} /><LoadBar w={180} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
   {:else if rt.view === "guest"}<Lazy load={L.Guest} />
-  {:else if rt.view === "today"}{#if who.home}<Lazy load={L.HomeToday} />{:else}<Today />{/if}
+  {:else if rt.view === "today"}{#key day.v}{#if who.home}<Lazy load={L.HomeToday} />{:else}<Today />{/if}{/key}
   {:else if rt.view === "tools"}<Tools />
   {:else if rt.view === "tool"}{#key rt.arg}<Tool id={rt.arg} />{/key}
   {:else if rt.view === "kitchen"}<Kitchen />
@@ -121,9 +123,9 @@
   {:else if rt.view === "welcome"}<Lazy load={L.Welcome} />
   {:else if rt.view === "settings"}{#key rt.arg}<Lazy load={L.Settings} sec={rt.arg} />{/key}
   {:else if rt.view === "prep"}<Lazy load={L.Prep} />
-  {:else if rt.view === "week"}<Lazy load={L.Week} />
+  {:else if rt.view === "week"}{#key day.v}<Lazy load={L.Week} />{/key}
   {:else if rt.view === "sets"}<Lazy load={L.Sets} />
-  {:else if rt.view === "set"}{#key rt.arg}<Lazy load={L.SetPage} id={rt.arg} />{/key}
+  {:else if rt.view === "set"}{#key rt.arg + day.v}<Lazy load={L.SetPage} id={rt.arg} />{/key}
   {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}
   {:else if rt.view === "session"}{#key rt.arg}<Lazy load={L.Session} id={rt.arg} />{/key}
   {:else if rt.view === "menuidea"}<Lazy load={L.MenuIdea} />
