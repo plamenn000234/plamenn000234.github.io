@@ -143,7 +143,9 @@ function html(B, lang) {
   }
   function products() {
     const M = new Map(); for (const { d, p } of all()) for (const x of d.ing) { if (x.home || x.sec > (cut ? 3 : 5)) continue; const k = x.key, o = M.get(k) || M.set(k, { name: x.name.replace(/, .*$| \(.*\)$/, ""), at: new Map() }).get(k); if (x.name.length < o.name.length) o.name = x.name.replace(/, .*$| \(.*\)$/, ""); o.at.set(d.id, [d.name, p]); }
-    return [...M.values()].filter((o) => o.at.size <= (cut ? 5 : 24)).sort((a, b) => a.name.localeCompare(b.name, lang)).map((o) => `<section><h3>${e(o.name)}</h3>${[...o.at.values()].map(([a, p]) => `<p><span>${go(p, e(a))}</span><b>${p}</b></p>`).join("")}</section>`);
+    // two products can share one name in Spanish: one heading, dishes in the order of the book
+    const N = new Map(); for (const o of M.values()) { const n = N.get(o.name); if (n) n.at = new Map([...n.at, ...o.at].sort((x, y) => x[1][1] - y[1][1])); else N.set(o.name, o); }
+    return [...N.values()].filter((o) => o.at.size <= (cut ? 5 : 24)).sort((a, b) => a.name.localeCompare(b.name, lang)).map((o) => `<section><h3>${e(o.name)}</h3>${[...o.at.values()].map(([a, p]) => `<p><span>${go(p, e(a))}</span><b>${p}</b></p>`).join("")}</section>`);
   }
   /** Lists longer than a page: the browser moves what does not fit to the next one (see fit()). */
   function flow(cls, h, p, items) { page("flow", `<h1>${h}</h1><p class="lead">${p}</p><div class="${cls}">${items.join("")}</div>`, h); }
