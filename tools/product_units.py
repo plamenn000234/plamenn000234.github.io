@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Solid products are bought by weight, not in litres, and each product stands in the section where it is sold.
+"""Solid products are bought by weight, not in litres, each product stands in the section where it is sold,
+and water from the tap, ice and the cooking liquid of the dish itself are on no order list.
 
 The keyword rules of build_order_lines.py read "linGUIne"-like names, "bones for broth" or "tea leaves" as drinks.
 SOLID is the guard for new products, FIX the list of names that went wrong before. check_cards.py calls problems().
@@ -21,6 +22,8 @@ FIX = {
 SECTION = {n: s for s, names in FIX.items() for n in names.split("|")}
 WEIGHT = {"Tomatoes in juice", "Cultured cream starter", "Chestnut cream, sweetened"}
 
+NOT_BOUGHT = re.compile(r"^((hot|warm|cold|boiling|ice|iced|lukewarm|salted) )?water( ?\(.*\)|,.*)?$|^(pasta|pasta cooking|bean cooking|soaking) (water|liquid)$|^(poaching|cooking) liquid, |^(bacon|beef) cooking liquor$|^(crushed ice|ice, (crushed|shaved))$|^dough yield$", re.I)
+
 
 def wanted(name, sec, unit):
     """(section, unit) as they should be."""
@@ -31,17 +34,24 @@ def wanted(name, sec, unit):
     return sec, "kg" if unit == "L" and (SOLID.search(name) or name in WEIGHT) else unit
 
 
-def problems(products):
-    return [f"{p[0]}: {p[1]} {p[2]} should be {' '.join(map(str, w))}" for p in products if (w := wanted(p[0], p[1], p[2])) != (p[1], p[2])]
+def bought(products, lines):
+    """The product lines of one recipe without what nobody buys."""
+    return [x for x in lines if not NOT_BOUGHT.search(products[x[0]][0])]
+
+
+def problems(products, recipes=()):
+    return [f"{a[1]}: water or ice on the order list" for a in recipes if len(bought(products, a[10])) < len(a[10])] + [f"{p[0]}: {p[1]} {p[2]} should be {' '.join(map(str, w))}" for p in products if (w := wanted(p[0], p[1], p[2])) != (p[1], p[2])]
 
 
 if __name__ == "__main__":
     D = json.load(open("index.json", encoding="utf-8"))
-    bad = problems(D["products"])
-    print("\n".join(bad), f"\n{len(bad)} products")
+    bad = problems(D["products"], D["r"])
+    print("\n".join(bad), f"\n{len(bad)} to correct")
     if "--check" in sys.argv:
         sys.exit(bool(bad))
     for p in D["products"]:
         p[1], p[2] = wanted(p[0], p[1], p[2])
+    for a in D["r"]:
+        a[10] = bought(D["products"], a[10])
     with open("index.json", "w", encoding="utf-8") as f:
         json.dump(D, f, ensure_ascii=False, separators=(",", ":"))

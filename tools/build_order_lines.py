@@ -12,7 +12,7 @@ the name. Water, ice and "Yield" rows are skipped; sub-recipe rows such as
 Usage: python3 tools/build_order_lines.py [--dry]
 """
 import json, glob, re, sys, unicodedata, collections
-from product_units import wanted
+from product_units import NOT_BOUGHT, wanted
 
 DRY = "--dry" in sys.argv
 D = json.load(open("index.json", encoding="utf-8"))
@@ -151,7 +151,7 @@ for a in D["r"]:
             name, q = x[0], x[1]
             if not isinstance(q, (int, float)) or q <= 0 or YIELD.match(name) or SUBREC.search(name):
                 continue
-            if SKIP.match(fold(name)):
+            if SKIP.match(fold(name)) or NOT_BOUGHT.search(name):
                 stats["skipped water/ice"] += 1
                 continue
             pi = match(name)
