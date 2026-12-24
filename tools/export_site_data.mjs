@@ -30,3 +30,9 @@ console.log("tools/site-data/sets.json:", setsOut.length, "ready sets");
 const more = Object.entries(D.r).filter(([, x]) => x.c).map(([id, x]) => ({ ...dish(id), c: x.c, kp: x.kp }));
 writeFileSync("tools/site-data/home-more.json", "[\n" + more.map((s) => JSON.stringify(s)).join(",\n") + "\n]\n");
 console.log("tools/site-data/home-more.json:", more.length, "breakfasts and sweets");
+
+// Kitchen words in plain words (GN, combi, deglaze): the same list the app shows to home cooks (core/plain.ts)
+const pw = await build({ stdin: { contents: 'export { PLAIN } from "./app/src/core/plain.ts"; export { ES } from "./app/src/core/es.ts";', resolveDir: "." }, bundle: true, write: false, format: "esm", platform: "node", plugins: [stub2], logLevel: "error" });
+const PW = await import("data:text/javascript;base64," + Buffer.from(pw.outputFiles[0].text).toString("base64"));
+writeFileSync("tools/site-data/plain.json", "[\n" + PW.PLAIN.map(([w, re, t]) => JSON.stringify({ w, re: re.source, i: re.flags.includes("i"), en: t, es: PW.ES[t] })).join(",\n") + "\n]\n");
+console.log("tools/site-data/plain.json:", PW.PLAIN.length, "kitchen words");

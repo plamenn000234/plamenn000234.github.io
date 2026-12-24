@@ -17,6 +17,7 @@ import site_press as PR
 import site_polish as P
 import site_look as LK
 import site_sets as SE
+import site_words as KW
 import og_images
 import og_home
 
@@ -918,7 +919,7 @@ def main():
     open(os.path.join(OUT, "fuego/f.js"), "w", encoding="utf-8").write(fjs)
     open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
-    css_all = P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS + P.FD_CSS + LK.LOOK_CSS + SE.CSS + SE.HR.CSS)
+    css_all = P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS + P.FD_CSS + LK.LOOK_CSS + SE.CSS + SE.HR.CSS + KW.CSS)
     open(os.path.join(OUT, "s.css"), "w").write(css_all)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     open(os.path.join(OUT, "h.js"), "w").write(HEADER_JS + G.OBS_JS + G.GOAL_JS); V["h"] = h((HEADER_JS + G.OBS_JS + G.GOAL_JS).encode())
@@ -1048,7 +1049,7 @@ def main():
         if al and not alg_names and re.match(r"(?i)(none of the 14|ninguno de los 14)", al): alg_html = f"<p><b>{R['allergens']}:</b> {e(al)}</p>"  # one line, not "none" twice
         elif al: alg_html = (f'<p>{e(al)}</p>' if alg_names else alg_html + f'<p class="note">{e(al)}</p>')  # 10: the names are already on top as chips
         ing_col = "".join(x[0] for x in comps)
-        step_col = "".join(x[1] for x in comps)
+        step_col = KW.block([z for i, c in enumerate(d.get("c", [])) for z in (tx["c"][i][1] if tx else c[3])], lang) + "".join(x[1] for x in comps)
         # several cards share a short first part ("Canapé", "Menu I"): add the next part so every page has its own title
         tt = t + " · " + parts[1] if len(parts) > 1 and TCOUNT[lang].get(t, 0) > 1 else t
         if FULL.get(name, 0) > 1: tt += " (" + fname + ")"  # the same dish in two collections

@@ -12,8 +12,9 @@ test("a word that means two things is told apart", () => {
   expect(w("Serve at room temperature with the chocolate.")).toEqual([]);
   expect(w("Bloom the gelatine in cold water 5 min.")).toEqual(["Bloom the gelatine"]);
   expect(w("Bloom whole spices in ghee.")).toEqual(["Bloom the spices"]);
-  expect(w("Core the apples; slice. Leave the plate at the pass. Reduce the heat.")).toEqual([]);
+  expect(w("Bake to 75 °C core.")).toEqual(["Core"]);
+  expect(w("Core and slice the pears, bake at 180 °C. Core the apples; slice. Leave the plate at the pass. Reduce the heat.")).toEqual([]);
 });
 test("every meaning is translated", () => {
-  expect(PLAIN.filter(([, t]) => !(ES as Record<string, string>)[t]).map(([k]) => k)).toEqual([]);
+  expect(PLAIN.filter(([, , t]) => !(ES as Record<string, string>)[t]).map(([k]) => k)).toEqual([]);
 });

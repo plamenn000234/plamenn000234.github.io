@@ -7,7 +7,7 @@ const W: [string, RegExp, string][] = [
   ["GN", /\bGN\b/, "A steel container from a professional kitchen. At home use a roasting tin or an oven dish where the food lies as deep as the recipe says."],
   ["Combi", /\bcombi\b/i, "A professional oven that also steams. At home use the fan oven at the same temperature. For steam alone, use a steamer basket over boiling water."],
   ["Convection", /\bconvection\b/i, "A fan oven. Without a fan, set the oven 20 °C higher."],
-  ["Core", /\bcore\b[^.;]{0,24}\d|≥ ?\d+ ?°C core/i, "The temperature in the middle of the thickest part. Check it with a probe thermometer."],
+  ["Core", /\bcore\b(?! ?(and|the|them|out|each|or)\b)[^.;]{0,30}°C|°C (at the |in the )?core\b/i, "The temperature in the middle of the thickest part. Check it with a probe thermometer."],
   ["(record)", /\(record\)/, "A professional kitchen writes this temperature down. At home it is enough to check it."],
   ["Hold hot", /\bhold\b[^.;]{0,24}(≥|above|at) ?6[035]/i, "Keep the food hot for a buffet. At home serve it at once, or cool it and put it in the fridge."],
   ["Blast-chill", /blast[- ]chill|cook-chill|chill (it )?to below 10|below 10 °C within/i, "Cool cooked food fast. At home spread it in shallow boxes and put it in the fridge as soon as it stops steaming, within 2 hours."],
@@ -60,4 +60,5 @@ export function plainWords(steps: string[]): { w: string; t: string }[] {
 }
 /** What a word means, in the reader's language and region. */
 export const plainText = (t: string) => { const s = usWords(tx(t)); return region() === "us" ? s.replace("20 °C", "35 °F") : s; };
-export const PLAIN = W.map(([w, , t]) => [w, t] as const);
+/** The whole list, for the tests and the website (tools/export_site_data.mjs). */
+export const PLAIN = W;
