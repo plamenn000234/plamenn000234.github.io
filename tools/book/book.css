@@ -1,0 +1,82 @@
+/* Page 8 x 10 in: prints at full size on A4 and on US Letter. Tokens from app/src/app.css (steel and paper, one orange, day stickers of professional kitchens). */
+@page { size: 8in 10in; margin: 0; }
+:root { --ink: #1A1C1F; --ink-2: #363A40; --muted: #565B62; --line: #C6CBD1; --line-2: #DDE0E4; --steel: #E6E9EC; --steel-2: #D5DADF; --accent: #B23A0A; --hot: #F47A3C; --hot-soft: #FBD9C5; --gra: #1C1F23; --d0: #1A1C1F; --d1: #1F5FA8; --d2: #F2C230; --d3: #C4262E; --d4: #7A4B2A; --d5: #2F7D3B; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 10.4pt/1.42 "Plex", sans-serif; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; hyphens: manual; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+.pg { position: relative; width: 8in; height: 10in; overflow: hidden; break-after: page; padding: 15mm 15mm 18mm 20mm; background: #fff; }
+.pg.l { padding: 15mm 20mm 18mm 15mm; }
+.in { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+h1, h2, h3, .cond { font-stretch: 75%; }
+h1 { font-size: 30pt; line-height: 1.02; font-weight: 700; letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: 15pt; line-height: 1.12; font-weight: 700; }
+h3 { font-size: 11.5pt; line-height: 1.2; font-weight: 700; }
+.lead { font-size: 11.6pt; line-height: 1.42; color: var(--ink-2); margin-top: 2.5mm; text-wrap: pretty; }
+.small { font-size: 9.2pt; line-height: 1.4; color: var(--muted); }
+.foot { position: absolute; left: 20mm; right: 15mm; bottom: 8.5mm; display: flex; justify-content: space-between; font-size: 8.6pt; color: var(--muted); } .l .foot { left: 15mm; right: 20mm; flex-direction: row-reverse; }
+.foot b { color: var(--ink); font-size: 10pt; font-weight: 600; }
+/* day stickers: the coloured dots professional kitchens put on boxes; the letter keeps them readable in black and white */
+.dot { display: inline-flex; align-items: center; justify-content: center; width: 8.6mm; height: 8.6mm; border-radius: 50%; background: var(--c); color: #fff; font: 700 9.6pt/1 "Plex"; font-stretch: 75%; flex: none; } .dot.d2 { color: var(--ink); }
+.d0 { --c: var(--d0); } .d1 { --c: var(--d1); } .d2 { --c: var(--d2); } .d3 { --c: var(--d3); } .d4 { --c: var(--d4); } .d5 { --c: var(--d5); }
+
+/* ---- week, page 1: three tickets on the rail ---- */
+.wk .pass { position: absolute; left: 0; right: 0; top: 0; height: 139mm; background: var(--steel); }
+.wk .in { position: relative; }
+.wtop { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; height: 37mm; }
+.wtop h1 { font-size: 35pt; } .wtop .cook { text-wrap: balance; font-size: 11.6pt; margin-top: 2mm; color: var(--ink-2); } .wtop .why { font-weight: 600; color: var(--accent); }
+.wno { text-align: right; font-stretch: 75%; line-height: .8; } .wno small { display: block; font-size: 12pt; font-weight: 600; line-height: 1; margin-bottom: 2.6mm; } .wno b { font-size: 74pt; font-weight: 700; letter-spacing: -.03em; }
+.rail { position: relative; height: 5mm; margin: 6mm -20mm 0; background: linear-gradient(#EDF0F2, #A3ABB3); border-top: .25mm solid #fff; border-bottom: .3mm solid #6F7780; z-index: 2; } .l .rail { margin-left: -15mm; }
+.tks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; margin-top: -1.6mm; }
+.tk { position: relative; display: flex; flex-direction: column; background: #fff; padding: 4mm 4mm 2.6mm; height: 73mm; }
+.tk svg.z { position: absolute; left: 0; right: 0; top: calc(100% - .2mm); width: 100%; height: 2.2mm; }
+.tk img { width: 33mm; height: 33mm; margin: 0 auto 1.2mm; object-fit: contain; }
+.tk h2 { font-size: 13.2pt; line-height: 1.08; text-wrap: balance; } .tk .t { margin-top: auto; padding-top: 1.5mm; border-top: .25mm dashed var(--line); font-size: 9pt; line-height: 1.38; color: var(--ink-2); }
+.even { margin-top: 14mm; } .even h2, .aft h2 { margin-bottom: 2.6mm; }
+.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.4mm; }
+.days li { border-top: .5mm solid var(--c); padding-top: 2.2mm; font-size: 9.6pt; line-height: 1.32; } .days .dh { display: flex; align-items: center; gap: 1.8mm; font-weight: 600; margin-bottom: 1.6mm; font-size: 10pt; } .days b { font-weight: 600; display: block; } .days small { display: block; font-size: 8.8pt; color: var(--muted); } .days .lu { margin-top: 1.6mm; }
+.aft { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 7mm; } .aft h2 { grid-column: 1 / -1; margin: 0; } .aft p { font-size: 9.8pt; line-height: 1.4; }
+
+/* ---- week, page 2: shopping list ---- */
+.lst { flex: 1; min-height: 0; columns: 2; column-gap: 9mm; column-fill: balance; margin-top: 4.5mm; font-size: var(--fs, 10.6pt); line-height: 1.28; }
+.lst section { break-inside: avoid; margin-bottom: 3.6mm; } .lst h3 { padding-bottom: .9mm; border-bottom: .45mm solid var(--ink); font-size: 1.1em; }
+.lst li { display: flex; gap: 2.4mm; align-items: baseline; padding: .32em 0 .3em; border-bottom: .2mm solid var(--line); } .lst li::before { content: ""; flex: none; width: 3.3mm; height: 3.3mm; border: .3mm solid var(--ink); border-radius: .5mm; align-self: flex-start; margin-top: .12em; } .lst li b { margin-left: auto; text-align: right; font-weight: 600; white-space: nowrap; }
+.hm { margin-top: 3mm; border-top: .45mm solid var(--ink); padding-top: 2mm; font-size: calc(var(--fs, 10.6pt) * .94); line-height: 1.26; } .hm h3 { display: inline; margin-right: 2mm; font-size: 1.16em; } .hm .p { display: inline; font-size: .92em; color: var(--muted); } .hm ul { columns: 3; column-gap: 7mm; margin-top: 1mm; } .hm li { break-inside: avoid; display: flex; gap: 2mm; padding: .26em 0; border-bottom: .2mm solid var(--line); align-items: baseline; } .hm li b { margin-left: auto; font-weight: 400; color: var(--muted); white-space: nowrap; } .lst .p { font-size: .86em; line-height: 1.36; color: var(--muted); margin: 1.2mm 0 .8mm; }
+.pl .lead { font-size: 10.6pt; margin-top: 1.6mm; } .pl .gan { margin: 3mm 0 2.6mm; }
+.leftn { margin-top: 3mm; font-size: 9.6pt; } .leftn b { font-weight: 600; }
+
+/* ---- week, page 3: the plan ---- */
+.gan { margin: 4mm 0 3mm; } .gan svg { display: block; width: 100%; height: auto; }
+.leg { display: flex; gap: 6mm; font-size: 8.8pt; color: var(--muted); margin-top: 1.5mm; } .leg i { display: inline-block; width: 6mm; height: 3mm; margin-right: 1.6mm; vertical-align: -.3mm; } .leg .a { background: var(--gra); } .leg .w { background: var(--steel-2); } .leg .o { background: var(--hot-soft); border-bottom: .5mm solid var(--hot); }
+.mins { flex: 1; min-height: 0; font-size: var(--fs, 9.8pt); line-height: 1.3; }
+.mins li { display: grid; grid-template-columns: 9mm 5mm var(--dn, 42mm) 1fr 12.5mm 16.5mm; gap: 2mm; padding: .33em 0; border-bottom: .2mm solid var(--line); align-items: baseline; } .mins time { font-weight: 700; } .mins i { font: 700 .92em/1.42 "Plex"; background: var(--gra); color: #fff; text-align: center; } .mins .dn, .mins .q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mins .dn { font-stretch: 75%; font-weight: 600; font-size: 1.06em; line-height: 1.18; } .mins small { font-size: .9em; color: var(--muted); text-align: right; line-height: 1.25; } .mins li b { text-align: right; font-weight: 600; } .mins li.hd { padding: 0 0 .8mm; border-bottom: .45mm solid var(--ink); font-size: .9em; white-space: nowrap; } .mins li.hd small { font-size: 1em; font-weight: 600; color: var(--ink); } .mins li.ov { grid-template-columns: 9mm 1fr; color: var(--accent); font-weight: 600; } .mins li.end { grid-template-columns: 9mm 1fr; border: 0; font-weight: 600; }
+
+/* ---- week, pages 4-6: a recipe ---- */
+.rh { display: grid; grid-template-columns: 1fr 44mm; gap: 6mm; align-items: center; min-height: 40mm; } .rh img { width: 44mm; height: 44mm; object-fit: contain; margin: -4mm 0 -2mm; } .rh .m { font-size: 10.6pt; color: var(--ink-2); margin-top: 2.6mm; line-height: 1.45; }
+.rb { flex: 1; min-height: 0; display: grid; grid-template-columns: 60mm 1fr; gap: 7mm; border-top: .5mm solid var(--ink); padding-top: 3.4mm; margin-top: 3mm; font-size: var(--fs, 10.6pt); line-height: 1.44; align-content: start; }
+.rb h2 { font-size: 1.22em; margin-bottom: 1.6mm; }
+.ing { font-size: var(--fi, 1em); } .ing ul { display: grid; grid-template-columns: minmax(16mm, auto) 1fr; column-gap: 2.6mm; } .ing li { grid-column: 1 / -1; padding: .3em 0; border-bottom: .2mm solid var(--line-2); display: grid; grid-template-columns: subgrid; line-height: 1.28; } .ing b { font-weight: 600; white-space: nowrap; } .ing small { font-size: .86em; color: var(--muted); font-weight: 400; } .ing i { font-style: normal; display: block; font-size: .86em; color: var(--accent); }
+.met li { display: grid; grid-template-columns: 7mm 1fr; margin-bottom: .66em; } .met li > b { font-stretch: 75%; font-weight: 700; font-size: 1.28em; line-height: 1.12; } .met p { text-wrap: pretty; }
+.eve { display: grid; grid-template-columns: 60mm 1fr; gap: 7mm; border-top: .5mm solid var(--ink); padding-top: 3mm; margin-top: 4mm; font-size: calc(var(--fs, 10.6pt) * .95); line-height: 1.42; } .eve h2 { font-size: 1.24em; margin-bottom: 1.2mm; } .eve p + p { margin-top: 1.4mm; } .eve .bx { display: grid; gap: 1.8mm; margin-bottom: 2mm; } .eve .bx li { display: flex; gap: 2.4mm; align-items: center; line-height: 1.22; } .eve .bx small { display: block; color: var(--muted); font-size: .9em; }
+.eve b { font-weight: 600; }
+
+/* ---- the other pages ---- */
+.steps { display: grid; gap: 3.2mm; margin-top: 6mm; } .steps li { display: grid; grid-template-columns: 13mm 1fr; border-top: .3mm solid var(--line); padding-top: 2.6mm; } .steps li > b { font-stretch: 75%; font-weight: 700; font-size: 25pt; line-height: .9; } .steps p { font-size: 10.6pt; margin-top: .6mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; margin-top: auto; border-top: .5mm solid var(--ink); padding-top: 3.4mm; } .two h2 { margin-bottom: 1.6mm; } .two li, .two p { font-size: 9.9pt; line-height: 1.4; margin-bottom: 1.4mm; } .two li { padding-left: 4mm; position: relative; } .two li::before { content: ""; position: absolute; left: 0; top: .62em; width: 1.6mm; height: .4mm; background: var(--ink); }
+table { width: 100%; border-collapse: collapse; } th { text-align: left; font-weight: 600; } td, th { padding: 1.35mm 2mm 1.35mm 0; border-bottom: .2mm solid var(--line); vertical-align: baseline; font-size: 9.8pt; } thead th { border-bottom: .45mm solid var(--ink); font-size: 9.2pt; }
+.yr { margin-top: 3mm; } .yrp .lead { font-size: 10.4pt; margin-top: 1.4mm; } .yr td { padding: 0 2mm 0 0; height: 7.02mm; font-size: 9pt; line-height: 1.1; vertical-align: middle; } .yr td:nth-child(1) { white-space: nowrap; width: 20mm; } .yr td:nth-child(2) { width: 13mm; font-weight: 700; } .yr td:nth-child(4), .yr td:nth-child(5), .yr th:nth-child(4), .yr th:nth-child(5) { text-align: right; width: 13mm; padding-right: 0; } .yr b { font-weight: 600; } .yr small { font-stretch: 85%; color: var(--muted); font-size: 8.1pt; display: block; } .yr tr.q td { border-top: .45mm solid var(--ink); }
+.krow { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 8mm; margin-top: 5mm; } .krow h2 { font-size: 12.6pt; margin-bottom: .8mm; } .krow li { border-top: .3mm solid var(--line); padding-top: 2.2mm; font-size: 10pt; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; margin-top: 6mm; } .cols2 h2 { margin-bottom: 1.5mm; }
+.sd { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; flex: 1; align-content: start; } .sd > li { border-top: .5mm solid var(--ink); padding: 3mm 0 5mm; font-size: 9.9pt; line-height: 1.38; } .sd .sh { display: grid; grid-template-columns: 1fr 20mm; gap: 3mm; align-items: center; min-height: 18mm; } .sd img { width: 20mm; height: 20mm; object-fit: contain; } .sd .i { margin: 1.4mm 0; font-weight: 600; } .sd ol { counter-reset: s; } .sd ol li { margin-bottom: 1mm; } .sd .small { margin-top: .4mm; }
+.idx { columns: 3; column-gap: 7mm; column-fill: auto; font-size: 8.9pt; line-height: 1.32; flex: 1; min-height: 0; margin-top: 4mm; } .idx section { margin-bottom: 2mm; } .idx h3 { font-size: 10.4pt; break-after: avoid; } .idx p { display: flex; gap: 1.6mm; justify-content: space-between; break-inside: avoid; } .idx p span { padding-left: 2.4mm; text-indent: -2.4mm; } .idx p b { font-weight: 600; } .idx .k { color: var(--muted); font-size: 8pt; }
+.imp { justify-content: flex-end; } .imp p { max-width: 118mm; margin-top: 3mm; font-size: 9.6pt; } .imp p:first-child { font-weight: 700; font-size: 13pt; font-stretch: 75%; } .imp .dr { color: var(--accent); font-weight: 600; }
+
+/* ---- covers: the page is 80 squares of one inch, 52 of them are the weeks ---- */
+.pg.cov { padding: 0; background: var(--gra); display: grid; grid-template-columns: repeat(8, 1in); grid-template-rows: repeat(10, 1in); }
+.cov .c { position: relative; background: #F4F6F7; } .cov .c.x { background: #DEE3E7; } .cov .c img { position: absolute; inset: 1.6mm; width: calc(100% - 3.2mm); height: calc(100% - 3.2mm); object-fit: contain; }
+.cov .ti { background: var(--gra); color: #fff; padding: 7mm 6mm 6mm 7mm; display: flex; flex-direction: column; } .cov .ti h1 { font-size: 98pt; line-height: .84; letter-spacing: -.025em; } .cov .ti p { font-size: 12.4pt; line-height: 1.36; margin-top: 6mm; max-width: 128mm; color: #E4E7EA; } .cov .ti .mk { margin-top: auto; } .mk { font: 800 15pt/1 "Mark"; letter-spacing: -.005em; } .mk span { color: #FF7A33; }
+.cov img, .end img { mix-blend-mode: multiply; }
+.pg.end { background: var(--gra); color: #fff; } .end .lead { color: #D8DCE0; max-width: 128mm; } .end h1 { font-size: 40pt; max-width: 140mm; } .end .u { font-size: 20pt; font-weight: 700; font-stretch: 75%; margin-top: 9mm; color: #FF7A33; } .end .mk { margin-top: auto; } .end .g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 12mm 0 0; } .end .g div { background: #F4F6F7; aspect-ratio: 1; padding: 3mm; } .end .g div:nth-child(even) { background: #DEE3E7; } .end .g img { width: 100%; height: 100%; object-fit: contain; }
+.four section { display: grid; grid-template-columns: 17mm 1fr; border-top: .3mm solid var(--ink); padding-top: 3mm; margin-top: 5mm; flex: 1; } .four .n { font: 700 38pt/.86 "Plex"; font-stretch: 75%; } .four ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 1.5mm; } .four li { font-size: 9.8pt; line-height: 1.25; font-weight: 600; } .four img { display: block; width: 19mm; height: 19mm; margin-bottom: 1mm; }
+.nt { flex: 1; margin-top: 6mm; background: repeating-linear-gradient(#fff 0 8.8mm, var(--line) 8.8mm 9mm); }
