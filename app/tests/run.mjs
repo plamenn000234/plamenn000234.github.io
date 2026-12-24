@@ -641,7 +641,7 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
 });
 
 await test("ready sets: pick one for 3 people, plan, shopping, cook by the minute", async () => {
-  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 22, "not 22 sets"); await noHScroll(p);
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 26, "not 26 sets"); await noHScroll(p);
   await p.click(".chips button:has-text('Meat-free')"); assert(await p.locator("a[href='#set-plant']").count() === 1 && await p.locator("a[href='#set-comfort']").count() === 0, "the meat-free sets"); await p.click(".chips button:has-text('All')");
   await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Use this week"); await noHScroll(p);
   await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Use this week"); await p.waitForSelector("h1:has-text('My week')");

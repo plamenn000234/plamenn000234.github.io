@@ -2211,7 +2211,7 @@ export const ES: Record<string, string> = {
 "Written from our tech cards in plain words, for 4 portions. Calories are an estimate from the ingredients. Check the labels of what you buy for allergens.": "Escrito a partir de nuestras fichas técnicas en palabras sencillas, para 4 raciones. Las calorías son una estimación según los ingredientes. Revisa los alérgenos en las etiquetas de lo que compras.",
 "Home": "Inicio",
 "Ready sets for the week": "Menús listos para la semana",
-"Twenty-two sets of three dishes in plain words: a shopping list, one cooking session planned minute by minute, dinner for five evenings.": "Veintidós menús de tres platos en palabras sencillas: lista de la compra, una sesión de cocina planificada minuto a minuto y cena para cinco noches.",
+"Twenty-six sets of three dishes in plain words: a shopping list, one cooking session planned minute by minute, dinner for five evenings.": "Veintiséis menús de tres platos en palabras sencillas: lista de la compra, una sesión de cocina planificada minuto a minuto y cena para cinco noches.",
 "Cooking at home?": "¿Cocinas en casa?",
 "Settings, Where you cook: My week and the whole recipe library come to the front.": "Ajustes, Dónde cocinas: Mi semana y toda la biblioteca de recetas pasan al frente.",
 "Mark allergens, meat or fish once and the sets change to fit. Any dish can be swapped, and the shopping list follows.": "Marca una vez alérgenos, carne o pescado y los menús se adaptan. Puedes cambiar cualquier plato y la lista de la compra se ajusta.",

@@ -6,7 +6,7 @@ Source format, " | " between English and Spanish:
 
   %% id | Name | Nombre | what is in it EN | ES
   %% @breakfast, %% @sweet, %% @side: the recipes after it belong to no set; a side has "-" for the card id (cooked that evening, tools/sets/sides.map says with what)
-  === slug | card id | drawing in img/dish | Name | Nombre
+  === slug | card id | drawing in img/dish | Name | Nombre | fz60   (fz60: freezer days when the card gives none; say why in NOTES.md)
   grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one; "+12" after it adds an allergen)
         amount: "2", "1 large", "2 tbsp", "1 can", "350 ml" or empty (grams only)
         flags: p = most homes have it, e = goes in on the evening, d = drained weight
@@ -55,7 +55,7 @@ def parse():
                 if not grp: st = {"id": a[0], "n": a[1:3], "x": a[3:5], "r": []}; sets.append(st)
             elif s.startswith("=== "):
                 a = [x.strip() for x in s[4:].split(" | ")]
-                cur = {"id": a[1], "k": a[0], "art": a[2], "n": a[3:5], "i": [], "s": [], "e": None, "d": None, "l": None, "_nu": [], "_at": at}
+                cur = {"id": a[1], "k": a[0], "art": a[2], "n": a[3:5], "i": [], "s": [], "e": None, "d": None, "l": None, "_nu": [], "_at": at, "_fz": int(a[5][2:]) if len(a) > 5 else 0}
                 if grp == "side": sides[a[0]] = cur
                 else:
                     recs[a[1]] = cur
@@ -112,7 +112,8 @@ def main():
         if (diet == 0) != bool(set(c["m"]) - {"a"}): errs.append(f"{at}: diet {diet}, but kinds {c['m']!r}: a meat or fish is missing in KINDS or in tools/nutrition.py")
         c["nu"] = [round(tot[0]), round(tot[1]), round(tot[2]), round(tot[0] * 4 + tot[1] * 9 + tot[2] * 4)]
         if side: c["fz"] = 0; continue
-        c["fz"] = r[13][2]
+        c["fz"] = r[13][2] or c["_fz"]
+        if r[13][2] and c["_fz"]: errs.append(f"{at}: the card has its own freezer time")
         if c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1], 120)   # with meat in it: two days, like the dinners
         elif c["k"] in usual: c["sd"] = usual[c["k"]]
         if r[13][0] != 2 or r[13][1] < 48: errs.append(f"{at}: the card does not keep 48 h")
@@ -123,7 +124,7 @@ def main():
         for rid in s["r"][:2]:
             if rid in recs and not recs[rid].get("fz"): errs.append(f"{s['id']}: {recs[rid]['k']} must freeze")
     if errs: raise SystemExit("\n".join(errs))
-    for c in [*recs.values(), *sides.values()]: c.pop("_nu"); c.pop("_at"); c.pop("id")
+    for c in [*recs.values(), *sides.values()]: c.pop("_nu"); c.pop("_at"); c.pop("_fz"); c.pop("id")
     out = json.dumps({"sets": sets, "r": recs, "sd": sides}, ensure_ascii=False, separators=(",", ":")) + "\n"
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     if "--check" in sys.argv:
