@@ -63,11 +63,12 @@
     {:else if cur}<h1>{tx("Step")} {i + 1} <i>/ {S.jobs.length}</i></h1><p class="note">{tx("Ready around")} {ready}</p>
     {:else}<h1>{tx("All cooked")}</h1>{/if}<TimerRow /></div>
 
+  <div class="duo">
   {#if i < 0}
-    <section class="ticket hang st0"><ul>{#each list as x (x.id)}<li><img src="{ROOT}img/dish/{x.h.art}.webp" alt="" width="64" height="64" /><span><b>{loc(x.h.n, lang.v)}</b><small>{x.p} {tx(x.p === 1 ? "portion" : "portions")}</small></span></li>{/each}</ul>
+    <section class="ticket hang stay st0"><ul>{#each list as x (x.id)}<li><img src="{ROOT}img/dish/{x.h.art}.webp" alt="" width="64" height="64" /><span><b>{loc(x.h.n, lang.v)}</b><small>{x.p} {tx(x.p === 1 ? "portion" : "portions")}</small></span></li>{/each}</ul>
       <Button kind="pri" icon="flame" onclick={() => set(0)}>{tx("Start cooking")}</Button></section>
   {:else if cur}{@const s = step(cur)}
-    {#key i}<section class="ticket hang nowt">
+    {#key i}<section class="ticket hang stay nowt">
       {#if free > 4}<p class="free"><Icon name="timer" size={18} />{tx("Free for about")} {minText(free)}. {tx("Then:")}</p>{/if}
       <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b></div>
       <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
@@ -84,6 +85,7 @@
   <section class="sec"><div class="sec-h"><h2>{tx(cur ? "Coming up" : "Minute by minute")}</h2></div>
     <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div><b>{name(j)}</b><p>{withUS(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {exactMin(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withUS(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
   </section>
+  </div>
   {/if}
 </div>
 <style>

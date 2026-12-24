@@ -7,7 +7,7 @@
 </script>
 {#if toast.msg}{#key toast.n}<div class="toast" class:fz={mini} role="status">{#if mini}<FuegoMini size={26} cue={toast.cue} />{/if}<span>{toast.msg}</span></div>{/key}{/if}
 <style>
-  .toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tabh) + var(--sab) + 16px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: var(--r-c);
+  .toast { position: fixed; z-index: 60; left: calc(50% + var(--rl) / 2); bottom: calc(var(--tabh) + var(--sab) + 16px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: var(--r-c);
     background: var(--hero); color: var(--hero-ink); font-size: 14px; font-weight: 500; box-shadow: var(--sh-3); animation: t .25s var(--ease); }
   /* a timer, the picked dishes or a sticky button already sit there: the message goes above them */
   :global(body:has(.tbar, .pk, .cook, .fmts)) .toast { bottom: calc(var(--tabh) + var(--sab) + 84px); }

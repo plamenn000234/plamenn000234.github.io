@@ -45,6 +45,7 @@
   {#if home.d && !s}<Empty title={tx("This set is not here")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if s}
   <div class="mast"><a class="bk" href="#sets"><Icon name="back" size={16} />{tx("Ready sets")}</a><h1>{loc(s.n, lang.v)}</h1><p class="note">{own || out.length ? cap(dishes.map((x) => loc(x.n, lang.v)).join(", ")) : loc(s.x, lang.v)}</p></div>
+  <div class="duo">
   <section class="ticket hang tk">
     <p class="lead"><b>{minText(S.total)}</b> {tx("of cooking on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long" })}<small>{tx("hands-on")} {minText(S.hands)}</small></p>
     <ul class="days">{#each plan as { d, x, lunch } (d + (lunch ? "l" : ""))}<li><DayDot date={dayOf(start, d)} /><span><b>{loc(x.n, lang.v)}</b>{#if lunch}<small>{tx("lunch")}</small>{/if}</span></li>{/each}</ul>
@@ -59,6 +60,7 @@
     {#if own}<button class="undo" onclick={() => router.swap("#set-" + id)}>{tx("Back to the set as it was")}</button>{/if}
     <a class="ses" href="#session-{s.id}{own ? "?d=" + ids.join() : ""}"><Icon name="timer" size={20} /><span><b>{tx("See the cooking plan")}</b><small>{tx("Who goes on the stove first, minute by minute")}</small></span><Icon name="fwd" size={16} /></a>
   </section>
+  </div>
 
   <section class="sec"><div class="sec-h"><h2>{tx("What to buy")}</h2><small class="muted">{n} {tx("products")}</small></div>
     <div class="shop">{#each shop.secs as x, i (i)}{#if x.length}<div><h3>{tx(D.sections[i])}</h3><ul>{#each x as e (e.k)}<li><span>{prodName(e, lang.v)}</span><b class="num">{buyText(e, lang.v)}</b></li>{/each}</ul></div>{/if}{/each}
@@ -77,7 +79,7 @@
   .dl { display: grid; gap: 0 24px; } .dl > div { display: flex; align-items: center; gap: 8px; box-shadow: inset 0 -1px 0 var(--line); } .dl a, .ses { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 8px 0; color: var(--ink); } .ses { box-shadow: inset 0 -1px 0 var(--line); }
   .dl button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14.5px; font-weight: 600; } .undo { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14.5px; font-weight: 600; } .chg { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; color: var(--ok); } .bad { color: var(--warn); } .dl span, .ses span { flex: 1; min-width: 0; display: grid; gap: 2px; } .dl img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .dl b { font: 600 18px/1.2 var(--f-display); } small { color: var(--muted); font-size: 13.5px; }
   .ses { padding: 16px 4px; } .ses > :global(svg:first-child) { color: var(--accent); } .ses b { font: 600 16px var(--f-display); }
-  @media (min-width: 860px) { .dl { grid-template-columns: repeat(3, 1fr); } .shop { columns: 3; } }
+  @media (min-width: 860px) { .dl { grid-template-columns: repeat(3, 1fr); } .shop { columns: 3; } } @media (min-width: 981px) { .dl { grid-template-columns: 1fr; } }
   .shop { column-gap: 32px; } .shop > div { break-inside: avoid; margin-bottom: 20px; } .shop h3 { font-size: 15px; margin-bottom: 2px; } .shop ul { list-style: none; margin: 0; padding: 0; } .shop li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--hair); } .shop p { color: var(--ink-2); font-size: 14.5px; }
   .shop li b { font-size: 14px; text-align: right; white-space: nowrap; } .ft { margin-top: 8px; max-width: 62ch; }
 </style>

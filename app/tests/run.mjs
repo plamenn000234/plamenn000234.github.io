@@ -654,6 +654,19 @@ await test("ready sets: pick one for 3 people, plan, shopping, cook by the minut
   assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("wide window: the set, the list and the step stand in two columns, the bar stays on the page", async () => {
+  for (const vp of [{ width: 1024, height: 768 }, { width: 1280, height: 800 }]) {
+    const p = await page({ vp, init: () => localStorage.setItem("bb-role", '"home"') });
+    const two = async (l, r, what) => { const [a, b] = [await p.locator(l).first().boundingBox(), await p.locator(r).first().boundingBox()]; assert(b.x >= a.x + a.width && b.y < a.y + a.height, what + " is not in two columns at " + vp.width); await noHScroll(p); };
+    await p.goto(BASE + "#set-comfort"); await p.waitForSelector("text=Use this week"); await two(".tk", ".dl", "the set");
+    await p.click("text=Use this week"); await p.waitForSelector(".bxs"); await two(".pd.ticket", ".bxs", "the week");
+    await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); await two(".shop ul", ".shop .add", "the list");
+    await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await two(".nowt", "ol", "the step");
+    assert(p.errors.length === 0, p.errors.join("; "));
+  }
+  const p = await page({ vp: { width: 768, height: 1024 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#dinners"); await p.waitForSelector("main li button"); await p.locator("main li button").first().click();
+  const [bar, main] = [await p.locator(".wb").boundingBox(), await p.locator(".page").boundingBox()]; assert(Math.abs(bar.x + bar.width / 2 - main.x - main.width / 2) < 2 && bar.y + bar.height > 990, "the bar is off the page: " + JSON.stringify(bar));
+});
 await test("what you don't eat: sets change, a dish is swapped, the side and the breakfast are on the list", async () => {
   const p = await page(); await p.goto(BASE + "#sets"); await ready(p); await p.click(".eb"); await p.click("dialog button:has-text('Pork')"); await p.click("dialog button:has-text('Milk')"); await p.click("text=Show the sets"); await p.waitForSelector(".eb:has-text('Without: pork, milk')");
   await p.goto(BASE + "#set-winter"); await p.waitForSelector("text=Changed for you"); assert(!(await p.locator(".dl").innerText()).match(/pork|ham|chorizo/i), "pork is still in the set"); await noHScroll(p);
