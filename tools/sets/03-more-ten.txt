@@ -67,7 +67,7 @@
 
 %% greek | Greek table | Mesa griega | Cumin meatballs, beef stifado and white bean soup | Albóndigas con comino, stifado de ternera y sopa de alubias
 
-=== soutzoukakia | 9ac35287 | tapas | Greek cumin meatballs in tomato sauce | Albóndigas griegas con comino en salsa de tomate
+=== soutzoukakia | 9ac35287 | marinade | Greek cumin meatballs in tomato sauce | Albóndigas griegas con comino en salsa de tomate
 480 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
 40 | 1 slice | 5 | White bread | Pan blanco
 40 | 40 ml | 6 | Red wine | Vino tinto
@@ -197,7 +197,7 @@
 
 %% spanish | Spanish home cooking | Cocina casera española | Meatballs in almond sauce, lamb with peppers and lentils with chorizo | Albóndigas en salsa de almendras, cordero al chilindrón y lentejas con chorizo
 
-=== albondigas | 491f2cad | tapas | Meatballs in almond sauce | Albóndigas en salsa de almendras
+=== albondigas | 491f2cad | marinade | Meatballs in almond sauce | Albóndigas en salsa de almendras
 480 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
 50 | 1 | 2 | Egg | Huevo | eggs
 40 | 4 tbsp p | 5 | Breadcrumbs | Pan rallado
@@ -263,7 +263,7 @@
 
 %% american | American comfort | Clásicos americanos | Beer-braised brisket, Brunswick stew and corn chowder | Pecho de ternera a la cerveza, guiso Brunswick y crema de maíz
 
-=== brisket | c9f6252e | meat | Beer-braised brisket with onions | Pecho de ternera a la cerveza con cebolla
+=== brisket | c9f6252e | marinade | Beer-braised brisket with onions | Pecho de ternera a la cerveza con cebolla
 900 | | 0 | Beef brisket | Pecho de ternera
 350 | 3 | 3 | Onions, medium | Cebollas medianas | onion
 8 | 2 clove | 3 | Garlic | Ajo
@@ -286,7 +286,7 @@
 + Mashed potatoes or soft rolls | Puré de patatas o panecillos
 ! Mustard and beer often contain sulphites. Check the labels. | La mostaza y la cerveza suelen llevar sulfitos. Revisa las etiquetas.
 
-=== brunswick | feb161b4 | hotpot | Brunswick stew with chicken and corn | Guiso Brunswick de pollo y maíz
+=== brunswick | feb161b4 | pot | Brunswick stew with chicken and corn | Guiso Brunswick de pollo y maíz
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 120 | | 0 | Smoked bacon | Beicon ahumado
 100 | 1 | 3 | Onion | Cebolla
@@ -423,7 +423,7 @@
 @ Reheat until steaming all through. Pour {300 ml} boiling water over the couscous, cover for 5 minutes and fluff it with a fork. Almonds and coriander on top. | Recalienta hasta que humee por completo. Vierte {300 ml} de agua hirviendo sobre el cuscús, tapa 5 minutos y suéltalo con un tenedor. Almendras y cilantro por encima.
 ! Most dried apricots contain sulphites. Check the label. | La mayoría de los orejones llevan sulfitos. Revisa la etiqueta.
 
-=== harissachicken | 52f4fbab | chicken | Harissa chicken with peppers and chickpeas | Pollo con harissa, pimientos y garbanzos
+=== harissachicken | 52f4fbab | pheasant | Harissa chicken with peppers and chickpeas | Pollo con harissa, pimientos y garbanzos
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 30 | 2 tbsp | 5 | Harissa paste | Pasta de harissa | harissa
 10 | 2 tsp | 3 | Lemon juice | Zumo de limón

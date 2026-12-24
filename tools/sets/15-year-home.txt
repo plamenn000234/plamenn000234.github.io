@@ -276,7 +276,7 @@
 + Rice | Arroz
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== turkeypie | ea42ae87 | roast | Turkey, ham and leek pie | Pastel de pavo, jamón y puerro | fz60 | st48
+=== turkeypie | ea42ae87 | pheasant | Turkey, ham and leek pie | Pastel de pavo, jamón y puerro | fz60 | st48
 400 | 2 large | 3 | Leeks, cleaned | Puerros limpios | leek
 40 | 3 tbsp | 2 | Butter | Mantequilla
 40 | 5 tbsp p | 5 | Flour | Harina

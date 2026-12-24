@@ -2,7 +2,7 @@
 
 %% fishveg | Fish and vegetables | Pescado y verduras | Fish pie first, then baked beans and spinach cannelloni | Primero pastel de pescado, después judiones al horno y canelones de espinacas
 
-=== gigantes | d3e2394e | tapas | Greek baked butter beans with dill | Judiones al horno a la griega con eneldo
+=== gigantes | d3e2394e | gyuvech | Greek baked butter beans with dill | Judiones al horno a la griega con eneldo
 720 | 3 can d | 5 | Butter beans (lima beans) | Judiones | butter beans, cooked
 150 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -22,7 +22,7 @@
 @ Reheat until steaming, in a pan or covered in the oven at 180 °C. | Recalienta hasta que humee, en un cazo o tapado en el horno a 180 °C.
 + Feta and bread | Queso feta y pan
 
-=== cannelloni | 9d254926 | pasta | Spinach and ricotta cannelloni | Canelones de espinacas y ricotta
+=== cannelloni | 9d254926 | cheese | Spinach and ricotta cannelloni | Canelones de espinacas y ricotta
 400 | | 3 | Spinach | Espinacas
 500 | | 2 | Ricotta | Ricotta
 250 | | 5 | Dried cannelloni tubes | Canelones secos | lasagne sheets, dried +3
@@ -66,7 +66,7 @@
 
 %% vegbakes | Meat-free bakes | Horneados sin carne | Vegetable lasagne, lentil moussaka and broccoli soup | Lasaña de verduras, musaca de lentejas y crema de brócoli
 
-=== veglasagne | 0a47d84d | pasta | Roasted vegetable lasagne | Lasaña de verduras asadas
+=== veglasagne | 0a47d84d | cheese | Roasted vegetable lasagne | Lasaña de verduras asadas
 270 | 1 large | 3 | Courgette (zucchini) | Calabacín | courgette
 300 | 1 | 3 | Aubergine (eggplant) | Berenjena | aubergine
 200 | 1 large | 3 | Red pepper | Pimiento rojo | red pepper
