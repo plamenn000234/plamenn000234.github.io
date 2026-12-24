@@ -3,15 +3,15 @@
 %% barbecue | Barbecue from the oven | Barbacoa en el horno | Pulled pork, sticky BBQ chicken and Boston baked beans | Cerdo desmigado, pollo glaseado con barbacoa y alubias al estilo de Boston
 
 === pulledpork | 6ba7bca0 | smoker | Pulled pork with vinegar sauce | Cerdo desmigado con salsa de vinagre | fz60
-1000 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
-16 | 1 tbsp | 5 | Dijon mustard | Mostaza de Dijon
+1000 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
+16 | 1 tbsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 25 | 2 tbsp p | 5 | Brown sugar | Azúcar moreno
 8 | 1 tbsp p | 6 | Smoked paprika | Pimentón ahumado
 9 | 1½ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 60 | 4 tbsp p | 6 | Cider vinegar | Vinagre de sidra
 0.5 | 1 pinch p | 6 | Chilli flakes | Copos de chile
-> 8+0 1,2,3,4,5,6 | Heat the oven to 160 °C. Cut the pork into 8 pieces. Brush with the mustard and rub with half the sugar, the smoked paprika, three quarters of the salt and the pepper. | Calienta el horno a 160 °C. Corta el cerdo en 8 trozos. Píntalo con la mostaza y frótalo con la mitad del azúcar, el pimentón ahumado, tres cuartos de la sal y la pimienta.
+> 8+0 1,2,3,4,5,6 | Heat the oven to 160 °C. Cut the pork into {8} pieces. Brush with the mustard and rub with half the sugar, the smoked paprika, three quarters of the salt and the pepper. | Calienta el horno a 160 °C. Corta el cerdo en {8} trozos. Píntalo con la mostaza y frótalo con la mitad del azúcar, el pimentón ahumado, tres cuartos de la sal y la pimienta.
 > 2+150 o160 1 | Put the pork in an oven dish with {150 ml} water and seal it with foil. Bake for 2 hours 30 minutes, until a fork turns in it without force. | Pon el cerdo en una fuente de horno con {150 ml} de agua y tapa bien con papel de aluminio. Hornea 2 horas y 30 minutos, hasta que un tenedor gire dentro sin esfuerzo.
 > 1+15 1 | Let the pork rest in the dish for 15 minutes, still covered. | Deja reposar el cerdo en la fuente 15 minutos, sin destaparlo.
 > 2+0 7,3,5,8 | Warm the vinegar with the rest of the sugar and salt and the chilli flakes until they melt. | Calienta el vinagre con el resto del azúcar y de la sal y los copos de chile hasta que se deshagan.
@@ -29,11 +29,11 @@
 140 | 8 tbsp | 5 | BBQ sauce | Salsa barbacoa
 14 | 2 tsp p | 5 | Honey | Miel
 25 | 2 tbsp | 2 | Butter | Mantequilla
-> 7+0 1,2,3,4,5,6 | Heat the oven to 180 °C. Cut each leg through the joint into thigh and drumstick. Rub with the oil, paprika, salt, pepper and grated garlic. | Calienta el horno a 180 °C. Corta cada pieza por la articulación en muslo y contramuslo. Frota con el aceite, el pimentón, la sal, la pimienta y el ajo rallado.
-> 2+45 o180 1 | Lay the chicken skin side up on a lined tray and roast for 45 minutes. | Pon el pollo con la piel hacia arriba en una bandeja con papel y ásalo 45 minutos.
+> 7+0 1,2,3,4,5,6 | Cut each leg through the joint into thigh and drumstick. Rub with the oil, paprika, salt, pepper and grated garlic. Keep it in the fridge until the oven is free. | Corta cada pieza por la articulación en muslo y contramuslo. Frota con el aceite, el pimentón, la sal, la pimienta y el ajo rallado. Guárdalo en la nevera hasta que el horno esté libre.
+> 2+45 o180 1 | Heat the oven to 180 °C. Lay the chicken skin side up on a lined tray and roast for 45 minutes. | Calienta el horno a 180 °C. Pon el pollo con la piel hacia arriba en una bandeja con papel y ásalo 45 minutos.
 > 2+2 ~ 7,8,9 | Melt the butter with the BBQ sauce and honey and let it bubble for 2 minutes. | Derrite la mantequilla con la salsa barbacoa y la miel y deja que burbujee 2 minutos.
 > 3+15 o200 1,7 | Turn the oven up to 200 °C. Brush the chicken all over with the sauce and roast for 15 minutes more, until sticky and at least 75 °C at the bone. | Sube el horno a 200 °C. Pinta el pollo por todos lados con la salsa y ásalo 15 minutos más, hasta que quede pegajoso y llegue al menos a 75 °C junto al hueso.
-@ Cover and reheat at 170 °C for 20 minutes, until hot at the bone. | Tapa y recalienta a 170 °C 20 minutos, hasta que esté caliente junto al hueso.
+@ Cover and reheat at 170 °C for 20 minutes, until 75 °C at the bone. | Tapa y recalienta a 170 °C 20 minutos, hasta que llegue a 75 °C junto al hueso.
 + Potato wedges or slaw | Gajos de patata o ensalada de col
 ! BBQ sauces often contain mustard, celery or fish. Check the label. | Las salsas barbacoa suelen llevar mostaza, apio o pescado. Revisa la etiqueta.
 
@@ -44,11 +44,11 @@
 30 | 2 tbsp | 5 | Tomato paste | Concentrado de tomate
 40 | 2 tbsp | 5 | Black treacle or molasses | Melaza | black treacle
 16 | 4 tsp p | 5 | Brown sugar | Azúcar moreno
-10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 15 | 1 tbsp p | 6 | Cider vinegar | Vinagre de sidra
 4 | ¾ tsp p | 6 | Salt | Sal
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
-> 8+0 1,2 | Heat the oven to 160 °C. Cut the bacon into strips and fry it in a dry ovenproof pot until the fat comes out. Add the diced onion and cook until soft. | Calienta el horno a 160 °C. Corta el beicon en tiras y fríelo en una cazuela apta para horno, sin aceite, hasta que suelte la grasa. Añade la cebolla en dados y cocina hasta que esté blanda.
+> 14+0 1,2 | Heat the oven to 160 °C. Cut the bacon into strips and fry it in a dry ovenproof pot for 5 minutes, until the fat comes out. Add the diced onion and cook for 6 minutes, until soft. | Calienta el horno a 160 °C. Corta el beicon en tiras y fríelo en una cazuela apta para horno, sin aceite, 5 minutos, hasta que suelte la grasa. Añade la cebolla en dados y cocina 6 minutos, hasta que esté blanda.
 > 4+0 3,4,5,6,7,8,9,10 | Stir in the tomato paste, treacle, sugar, mustard, vinegar, salt, pepper and {300 ml} water. Add the rinsed beans. | Incorpora el concentrado de tomate, la melaza, el azúcar, la mostaza, el vinagre, la sal, la pimienta y {300 ml} de agua. Añade las alubias enjuagadas.
 > 1+60 o160 3 | Cover and bake the beans for 1 hour. | Tapa y hornea las alubias 1 hora.
 > 1+20 o160 3 | Take the lid off and bake for 20 minutes, until the sauce is dark and thick. | Destapa y hornea 20 minutos, hasta que la salsa quede oscura y espesa.
@@ -67,12 +67,12 @@
 150 | | 3 | Green beans | Judías verdes | green beans
 200 | 2 | 3 | Tomatoes | Tomates | tomatoes
 480 | 2 can d | 5 | White beans | Alubias blancas | white beans, cooked
-6 | 1 tsp p | 6 | Salt | Sal
+3 | ½ tsp p | 6 | Salt | Sal
 80 | 80 g e | 5 | Small dried pasta | Pasta pequeña seca | durum pasta spaghetti, dried
 80 | 5 tbsp e | 5 | Basil pesto | Pesto de albahaca | basil pesto
 > 4+5 1,2 | Slice the leek and cook it gently in the oil for 5 minutes. | Corta el puerro en rodajas y cocínalo en el aceite a fuego suave 5 minutos.
 > 7+10 3,4,5 | Add the carrots and potatoes in 1 cm dice and the stock. Simmer for 10 minutes. | Añade las zanahorias y las patatas en dados de 1 cm y el caldo. Cuece a fuego lento 10 minutos.
-> 7+10 6,7,8,9,10 | Add the diced courgette, green beans in 2 cm lengths, diced tomatoes, rinsed white beans and the salt. Simmer for 10 minutes, until all is just tender. | Añade el calabacín en dados, las judías verdes en trozos de 2 cm, los tomates en dados, las alubias enjuagadas y la sal. Cuece a fuego lento 10 minutos, hasta que todo esté tierno.
+> 7+10 6,7,8,9,10 | Add the diced courgette, green beans in 2 cm lengths, diced tomatoes, rinsed white beans and the salt. Simmer for 10 minutes, until all is just tender. Taste before you add all the salt: the stock and the pesto are salty. | Añade el calabacín en dados, las judías verdes en trozos de 2 cm, los tomates en dados, las alubias enjuagadas y la sal. Cuece a fuego lento 10 minutos, hasta que todo esté tierno. Prueba antes de poner toda la sal: el caldo y el pesto ya llevan.
 @ Bring the soup to the boil with a splash of water, add the pasta and cook until tender. Stir a big spoon of pesto into each bowl. | Lleva la sopa a ebullición con un chorrito de agua, añade la pasta y cuécela hasta que esté tierna. Incorpora una buena cucharada de pesto en cada plato.
 + Bread | Pan
 ! Pesto often contains cashews or pine nuts, and most jars are made with Parmesan, which vegetarians avoid. Check the label. | El pesto suele llevar anacardos o piñones, y casi siempre parmesano, que los vegetarianos evitan. Revisa la etiqueta.
@@ -94,15 +94,15 @@
 > 1+10 5,6 | Add the tomatoes and sugar and simmer for 10 minutes, until thick. | Añade el tomate y el azúcar y cuece a fuego lento 10 minutos, hasta que espese.
 > 3+4 7,8,9,10 | Add the vinegar, halved olives, capers and the rest of the salt and let it bubble for 4 minutes. | Añade el vinagre, las aceitunas partidas, las alcaparras y el resto de la sal y deja que burbujee 4 minutos.
 > 2+0 1 | Fold the aubergines in. It tastes best the next day. | Incorpora las berenjenas. Está mejor al día siguiente.
-@ Take it out of the fridge half an hour ahead and eat it at room temperature with the torn mozzarella. | Sácala de la nevera media hora antes y cómela a temperatura ambiente con la mozzarella en trozos.
+@ Reheat until steaming all through, then let it cool a little. Serve it warm with the torn mozzarella. | Recalienta hasta que humee por completo y deja que se temple un poco. Sírvela tibia con la mozzarella en trozos.
 + Toasted bread | Pan tostado
 ! Olives and capers can contain sulphites. Check the label. | Las aceitunas y las alcaparras pueden llevar sulfitos. Revisa la etiqueta.
 
 === peanutnoodles | e5ea12b0 | noodle | Cold peanut chicken noodles | Fideos fríos con pollo y cacahuete
 450 | | 0 | Chicken breast | Pechuga de pollo
 5 | ¾ tsp p | 6 | Salt | Sal
-200 | | 5 | Flat rice noodles | Fideos de arroz planos | rice noodles
-9 | 2 tsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
+200 | e | 5 | Flat rice noodles | Fideos de arroz planos | rice noodles
+9 | 2 tsp e | 6 | Toasted sesame oil | Aceite de sésamo tostado
 90 | 6 tbsp | 5 | Peanut butter | Crema de cacahuete
 35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
 30 | 2 tbsp | 3 | Lime juice | Zumo de lima
@@ -115,17 +115,16 @@
 8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
 30 | 3 tbsp e | 5 | Roasted peanuts | Cacahuetes tostados | roasted peanuts
 > 3+20 1,2 | Cover the chicken with cold water, add the salt and bring it just to a simmer. Cook gently for 20 minutes, until 75 °C inside. | Cubre el pollo con agua fría, añade la sal y calienta hasta que empiece a hervir. Cocina a fuego suave 20 minutos, hasta que llegue a 75 °C por dentro.
-> 2+6 ~ 3,4 | Cook the noodles as the packet says, about 6 minutes. Rinse them cold, drain well and toss with the sesame oil, so they do not stick. | Cuece los fideos como indica el paquete, unos 6 minutos. Enjuágalos con agua fría, escúrrelos bien y mézclalos con el aceite de sésamo para que no se peguen.
-> 6+0 5,6,7,8,9,10 | Whisk the peanut butter with the soy sauce, lime juice, honey, grated ginger, chilli flakes and {6 tbsp} hot water until smooth. | Bate la crema de cacahuete con la salsa de soja, el zumo de lima, la miel, el jengibre rallado, los copos de chile y {6 tbsp} de agua caliente hasta que no tenga grumos.
+> 6+0 ~ 5,6,7,8,9,10 | Whisk the peanut butter with the soy sauce, lime juice, honey, grated ginger, chilli flakes and {6 tbsp} hot water until smooth. | Bate la crema de cacahuete con la salsa de soja, el zumo de lima, la miel, el jengibre rallado, los copos de chile y {6 tbsp} de agua caliente hasta que no tenga grumos.
 > 10+0 11,12,13 | Shred the cabbage finely, grate the carrots coarsely and cut the pepper into thin strips. | Corta la col muy fina, ralla las zanahorias con el rallador grueso y corta el pimiento en tiras finas.
-> 6+0 1,3,5,11 | Take the chicken out, let it cool and tear it into strips. Toss the noodles and vegetables with two thirds of the peanut sauce and lay the chicken on top. Keep the rest of the sauce in a jar. | Saca el pollo, deja que se enfríe y desmenúzalo en tiras. Mezcla los fideos y las verduras con dos tercios de la salsa de cacahuete y pon el pollo encima. Guarda el resto de la salsa en un tarro.
-@ Eat it cold. Loosen with the rest of the sauce and scatter with coriander and chopped peanuts. | Se come frío. Mezcla con el resto de la salsa y esparce cilantro y cacahuetes picados.
+> 6+0 1,5,11,12,13 | Take the chicken out, let it cool and tear it into strips. Toss the vegetables with two thirds of the peanut sauce and lay the chicken on top. Keep the rest of the sauce in a jar. | Saca el pollo, deja que se enfríe y desmenúzalo en tiras. Mezcla las verduras con dos tercios de la salsa de cacahuete y pon el pollo encima. Guarda el resto de la salsa en un tarro.
+@ Cook the noodles as the packet says, about 6 minutes. Rinse them cold, drain and toss with the sesame oil. Mix in the vegetables, chicken and the rest of the sauce and scatter with coriander and chopped peanuts. Eat it cold. Noodles for the next day go straight into the fridge. | Cuece los fideos como indica el paquete, unos 6 minutos. Enjuágalos con agua fría, escúrrelos y mézclalos con el aceite de sésamo. Añade las verduras, el pollo y el resto de la salsa y esparce cilantro y cacahuetes picados. Se come frío. Los fideos para el día siguiente van enseguida a la nevera.
 + Lime wedges | Gajos de lima
 
 %% school | Back to school | Vuelta al cole | Sausage and bean pot, penne bake with hidden vegetables and a cod tray with red pepper sauce | Salchichas con judiones, macarrones al horno con verduras escondidas y bandeja de bacalao con salsa de pimiento
 
 === sausagebeans | 23ad90b2 | pan | Sausage and butter bean pot | Salchichas con judiones y tomate | fz60
-480 | 8 | 0 | Pork sausages | Salchichas frescas de cerdo | pork sausages
+480 | 8 | 0 | Pork sausages | Salchichas frescas de cerdo | pork sausages +1,12
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 160 | 1 large | 3 | Onion | Cebolla
 150 | 1 | 3 | Red pepper | Pimiento rojo
@@ -140,7 +139,7 @@
 > 3+25 7,8,9,10,1 | Add the tomatoes, {200 ml} water, thyme, salt, rinsed beans and the sausages. Cover and simmer for 25 minutes. The sausages must be 75 °C inside. | Añade el tomate, {200 ml} de agua, el tomillo, la sal, los judiones enjuagados y las salchichas. Tapa y cuece a fuego lento 25 minutos. Las salchichas tienen que estar a 75 °C por dentro.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Mash or bread | Puré de patatas o pan
-! Many sausages contain gluten or sulphites. Check the label. | Muchas salchichas llevan gluten o sulfitos. Revisa la etiqueta.
+! Most sausages contain wheat and sulphites, some contain milk or mustard. Check the label. | Casi todas las salchichas llevan trigo y sulfitos, y algunas leche o mostaza. Revisa la etiqueta.
 
 === pennebake | 14aae4ba | pasta | Penne bake with beef and hidden vegetables | Macarrones al horno con carne y verduras escondidas
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -158,8 +157,8 @@
 > 9+0 1,2 | Fry the mince in the oil over high heat, until well browned. | Fríe la carne en el aceite a fuego fuerte, hasta que esté bien dorada.
 > 8+5 3,4,5,6 | Grate the onion, carrot, courgette and garlic on the fine side. Add them and cook for 5 minutes, until the water is gone. | Ralla fino la cebolla, la zanahoria, el calabacín y el ajo. Añádelos y cocina 5 minutos, hasta que se evapore el agua.
 > 2+30 7,8,9,10 | Add the tomato paste, tomatoes, {150 ml} water, oregano and salt. Simmer for 30 minutes. | Añade el concentrado de tomate, el tomate troceado, {150 ml} de agua, el orégano y la sal. Cuece a fuego lento 30 minutos.
-> 2+8 ~ 11 | Heat the oven to 200 °C. Boil the penne in salted water 2 minutes less than the packet says and drain. | Calienta el horno a 200 °C. Cuece los macarrones en agua con sal 2 minutos menos de lo que indica el paquete y escúrrelos.
-> 3+20 o200 11,2,12 | Mix the penne with the sauce in an oven dish, tear the mozzarella over and bake for 20 minutes, until golden and 75 °C in the middle. | Mezcla los macarrones con la salsa en una fuente de horno, reparte la mozzarella en trozos y hornea 20 minutos, hasta que se dore y llegue a 75 °C en el centro.
+> 2+8 ~ 11 | Boil the penne in salted water 2 minutes less than the packet says and drain. | Cuece los macarrones en agua con sal 2 minutos menos de lo que indica el paquete y escúrrelos.
+> 3+20 o200 11,2,12 | Mix the penne with the sauce in a 20 × 30 cm oven dish, tear the mozzarella over and bake at 200 °C for 20 minutes, until golden and 75 °C in the middle. | Mezcla los macarrones con la salsa en una fuente de horno de 20 × 30 cm, reparte la mozzarella en trozos y hornea a 200 °C 20 minutos, hasta que se dore y llegue a 75 °C en el centro.
 @ Cover and reheat with a spoon of water until steaming all through. | Tapa y recalienta con una cucharada de agua hasta que humee por completo.
 + Green salad | Ensalada verde
 
@@ -195,12 +194,12 @@
 4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
 2 | 1 tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
 2 | 1 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
-600 | | 0 | Boneless lamb shoulder | Paletilla de cordero sin hueso | lamb shoulder
+600 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 9 | 1½ tsp p | 6 | Salt | Sal
 18 | 1 tbsp | 6 | Tamarind paste | Pasta de tamarindo
 8 | 2 tsp p | 5 | Brown sugar | Azúcar moreno
 > 8+25 1,2,3,4 | Simmer the rinsed lentils, diced pumpkin, tomatoes and half the sliced onions in {900 ml} water for 25 minutes, until soft. Blend until smooth. | Cuece a fuego lento las lentejas enjuagadas, la calabaza en dados, el tomate y la mitad de las cebollas en láminas en {900 ml} de agua 25 minutos, hasta que estén blandas. Tritura hasta que quede fino.
-> 14+0 ~ 4,5,6,7,8,9,10,11 | Fry the rest of the onions in the ghee for 10 minutes, until brown. Add the grated garlic and ginger, the garam masala, coriander, turmeric and chilli powder for 1 minute. | Fríe el resto de las cebollas en el ghee 10 minutos, hasta que estén doradas. Añade el ajo y el jengibre rallados, el garam masala, el cilantro, la cúrcuma y el chile 1 minuto.
+> 14+0 ~ 4,5,6,7,8,9,10,11 | Fry the rest of the onions in the ghee for 10 minutes, until brown. Add the grated garlic and ginger, the garam masala, ground coriander, turmeric and chilli powder for 1 minute. | Fríe el resto de las cebollas en el ghee 10 minutos, hasta que estén doradas. Añade el ajo y el jengibre rallados, el garam masala, el cilantro molido, la cúrcuma y el chile 1 minuto.
 > 8+0 12 | Cut the lamb into 3 cm cubes and brown it with the spices for 6 minutes. | Corta el cordero en dados de 3 cm y dóralo con las especias 6 minutos.
 > 2+75 1,12,13 | Pour in the blended lentils and add the salt. Cover and simmer gently for 1 hour 15 minutes, until the lamb is tender. Stir now and then, lentils stick. | Vierte las lentejas trituradas y añade la sal. Tapa y cuece a fuego suave 1 hora y 15 minutos, hasta que el cordero esté tierno. Remueve de vez en cuando, porque las lentejas se pegan.
 > 1+0 14,15 | Stir in the tamarind and sugar. | Incorpora el tamarindo y el azúcar.
@@ -227,7 +226,7 @@
 > 9+8 4,5,3 | Brown the peeled whole shallots and thickly sliced carrots in the rest of the oil for 8 minutes. | Dora las chalotas peladas enteras y las zanahorias en rodajas gruesas en el resto del aceite 8 minutos.
 > 6+0 6,7,8,9 | Add the chopped garlic, tomato paste and flour for 2 minutes. Pour in the wine and boil until half is left. | Añade el ajo picado, el concentrado de tomate y la harina 2 minutos. Vierte el vino y hierve hasta que quede la mitad.
 > 4+25 1,10,11,12,13 | Add the chopped porcini and their water without the grit, the thyme, bay leaves, soy sauce and salt. Cover and simmer for 25 minutes, until the shallots are soft. | Añade los boletus picados y su agua sin los posos, el tomillo, el laurel, la salsa de soja y la sal. Tapa y cuece a fuego lento 25 minutos, hasta que las chalotas estén blandas.
-> 2+10 2,14,11 | Add the mushrooms and rinsed lentils and simmer for 10 minutes without the lid. Take out the bay leaves. | Añade los champiñones y las lentejas enjuagadas y cuece a fuego lento 10 minutos sin tapa. Saca el laurel.
+> 2+10 2,14,11 | Add the mushrooms and rinsed lentils and simmer for 10 minutes without the lid. Take out the thyme and bay leaves. | Añade los champiñones y las lentejas enjuagadas y cuece a fuego lento 10 minutos sin tapa. Saca el tomillo y el laurel.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Mash or bread | Puré de patatas o pan
 
@@ -243,7 +242,7 @@
 700 | 700 ml | 2 | Milk | Leche
 0.5 | 1 pinch p | 6 | Nutmeg | Nuez moscada
 80 | | 2 | Parmesan, grated | Parmesano rallado | parmesan
-180 | 9 | 5 | Dried lasagne sheets | Placas de lasaña secas | lasagne sheets, dried
+180 | 9 | 5 | Dried lasagne sheets | Placas de lasaña secas | lasagne sheets, dried +3
 > 10+30 o200 1,2,3,4 | Heat the oven to 200 °C. Peel the squash and cut it into 2 cm dice. Toss with the oil, chopped sage and half the salt and roast for 30 minutes. Crush half of it with a fork. | Calienta el horno a 200 °C. Pela la calabaza y córtala en dados de 2 cm. Mézclala con el aceite, la salvia picada y la mitad de la sal y ásala 30 minutos. Aplasta la mitad con un tenedor.
 > 5+0 ~ 5,6 | Warm the spinach in a pan until thawed, squeeze it dry and mix it with the ricotta. | Calienta las espinacas en una sartén hasta que se descongelen, escúrrelas apretando y mézclalas con la ricotta.
 > 9+0 7,8,9,10,11,4 | Melt the butter and let it turn nut brown. Stir in the flour for 1 minute, whisk in the milk and boil until it thickens. Add the nutmeg, half the Parmesan and the rest of the salt. | Derrite la mantequilla y deja que tome color avellana. Incorpora la harina 1 minuto, añade la leche batiendo y hierve hasta que espese. Añade la nuez moscada, la mitad del parmesano y el resto de la sal.
@@ -254,6 +253,49 @@
 ! Parmesan is made with animal rennet. Vegetarians take a hard cheese marked as vegetarian. | El parmesano se hace con cuajo animal. Los vegetarianos pueden usar un queso curado apto para ellos.
 
 %% leftturkey | After the big turkey | Después del pavo | Turkey curry and turkey pie from the leftovers, and a chestnut nut roast | Curri y pastel con el pavo que sobró, y asado de castañas y nueces
+
+=== nutroast | c8a1a5c8 | terrine | Chestnut, mushroom and cranberry nut roast | Asado de castañas, champiñones, nueces y arándanos | fz60
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+160 | 1 large | 3 | Onion | Cebolla
+80 | 2 stick | 3 | Celery | Apio
+8 | 2 clove | 3 | Garlic | Ajo
+250 | | 3 | Mushrooms | Champiñones
+180 | | 5 | Cooked chestnuts, peeled | Castañas cocidas y peladas | chestnuts, cooked
+100 | | 5 | Walnuts | Nueces
+90 | | 5 | Breadcrumbs | Pan rallado
+80 | | 3 | Frozen cranberries | Arándanos rojos congelados | cranberries
+100 | 2 | 2 | Eggs | Huevos
+4 | 8 leaf | 4 | Sage | Salvia | sage
+7 | 1¼ tsp p | 6 | Salt | Sal
+> 14+0 1,2,3,4 | Heat the oven to 180 °C. Chop the onion, celery and garlic very finely and cook them in the oil for 8 minutes, until soft. | Calienta el horno a 180 °C. Pica muy fino la cebolla, el apio y el ajo y cocínalos en el aceite 8 minutos, hasta que estén blandos.
+> 4+10 5 | Chop the mushrooms finely, add them and cook for 10 minutes, until the pan is dry. | Pica fino los champiñones, añádelos y cocina 10 minutos, hasta que no quede líquido.
+> 8+0 6,7,8,9,10,11,12 | Chop the chestnuts and walnuts coarsely. Mix them with the pan, the crumbs, cranberries, beaten eggs, chopped sage and salt. | Pica en trozos gruesos las castañas y las nueces. Mézclalas con lo de la sartén, el pan rallado, los arándanos, los huevos batidos, la salvia picada y la sal.
+> 3+30 o180 6 | Press firmly into a lined 1-litre loaf tin and cover with foil. Bake for 30 minutes. | Aprieta bien la mezcla en un molde de cake de 1 litro con papel y tapa con papel de aluminio. Hornea 30 minutos.
+> 1+20 o180 6 | Uncover and bake for 20 minutes, until firm and 75 °C in the middle. Let it cool before you slice it. | Destapa y hornea 20 minutos, hasta que esté firme y llegue a 75 °C en el centro. Deja que se enfríe antes de cortarlo.
+@ Reheat the slices at 180 °C for 10 minutes, until steaming, or fry them gently in a little butter. | Recalienta las lonchas a 180 °C 10 minutos, hasta que humeen, o dóralas a fuego suave con un poco de mantequilla.
++ Roast potatoes and cranberry sauce | Patatas asadas y salsa de arándanos rojos
+
+=== turkeypie | ea42ae87 | pheasant | Turkey, ham and leek pie | Pastel de pavo, jamón y puerro | fz60 | st48
+400 | 2 large | 3 | Leeks, cleaned | Puerros limpios | leek
+40 | 3 tbsp | 2 | Butter | Mantequilla
+40 | 5 tbsp p | 5 | Flour | Harina
+400 | 400 ml | 7 | Chicken stock | Caldo de pollo
+100 | 100 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+4 | ¾ tsp p | 6 | Salt | Sal
+2 | 4 sprig | 4 | Thyme | Tomillo | thyme, fresh
+400 | | 0 | Leftover roast turkey, no bones | Pavo asado del día anterior, sin hueso | turkey, cooked
+120 | 6 slice | 0 | Cooked ham, sliced | Jamón cocido en lonchas | ham, cooked
+230 | 1 pc | 5 | Puff pastry, ready-rolled | Hojaldre extendido | puff pastry
+50 | 1 | 2 | Egg | Huevo | eggs
+> 5+10 1,2 | Slice the leeks and cook them gently in the butter for 10 minutes, until soft. | Corta los puerros en rodajas y cocínalos en la mantequilla a fuego suave 10 minutos, hasta que estén blandos.
+> 7+0 3,4,5,6,7,8 | Stir in the flour for 1 minute. Pour in the stock, stirring, and boil until thick. Add the cream, mustard, salt and thyme leaves. | Incorpora la harina 1 minuto. Vierte el caldo sin dejar de remover y hierve hasta que espese. Añade la nata, la mostaza, la sal y las hojas de tomillo.
+> 5+15 9,10 | Cut the turkey and ham into 2 cm pieces and stir them in. Spread the filling in a 24 cm pie dish and let it cool for 15 minutes. Use turkey you roasted yesterday. Or freeze it the day you roast it, thaw it overnight in the fridge and use it the next day. | Corta el pavo y el jamón en trozos de 2 cm e incorpóralos. Extiende el relleno en una fuente redonda de 24 cm y deja templar 15 minutos. Usa pavo asado ayer. O congélalo el día que lo ases, descongélalo en la nevera durante la noche y úsalo al día siguiente.
+> 5+0 11,12 | Lay the pastry over the dish, press the edge down, cut two slits in the middle and brush with the beaten egg. | Cubre la fuente con el hojaldre, aprieta el borde, haz dos cortes en el centro y pinta con el huevo batido.
+> 1+35 o200 11 | Bake at 200 °C for 35 minutes, until the pastry is deep golden and the filling is 75 °C. | Hornea a 200 °C 35 minutos, hasta que el hojaldre esté bien dorado y el relleno llegue a 75 °C.
+@ Reheat at 180 °C for 20 minutes, until the pastry is crisp and the filling is steaming. | Recalienta a 180 °C 20 minutos, hasta que el hojaldre esté crujiente y el relleno humee.
++ Green beans | Judías verdes
+! Dijon mustard often contains sulphites. Check the label. | La mostaza de Dijon suele llevar sulfitos. Revisa la etiqueta.
 
 === turkeycurry | afce46de | handi | Leftover turkey curry with apple and cabbage | Curri de pavo asado con manzana y repollo
 30 | 2 tbsp | 2 | Butter | Mantequilla
@@ -271,50 +313,7 @@
 > 6+8 1,2,3,4,5 | Cook the diced onion, grated apple, garlic and ginger in the butter for 8 minutes, until soft. | Cocina la cebolla en dados, la manzana, el ajo y el jengibre rallados en la mantequilla 8 minutos, hasta que estén blandos.
 > 2+0 6,7 | Stir in the curry powder and flour for 2 minutes. | Incorpora el curri y la harina y remueve 2 minutos.
 > 5+20 8,9,10 | Pour in the stock, stirring. Add the salt and the finely shredded cabbage, cover and simmer for 20 minutes. | Vierte el caldo sin dejar de remover. Añade la sal y el repollo cortado muy fino, tapa y cuece a fuego lento 20 minutos.
-> 4+8 11,12 | Cut the turkey into 2 cm pieces and add it with the cream. Simmer for 8 minutes, until the meat is 75 °C inside. Use turkey roasted no more than 2 days ago, or freeze it that day and thaw it overnight in the fridge. | Corta el pavo en trozos de 2 cm y añádelo con la nata. Cuece a fuego lento 8 minutos, hasta que la carne esté a 75 °C por dentro. Usa pavo asado hace 2 días como máximo, o congélalo ese mismo día y descongélalo en la nevera durante la noche.
+> 4+8 11,12 | Cut the turkey into 2 cm pieces and add it with the cream. Simmer for 8 minutes, until the meat is 75 °C inside. Use turkey you roasted yesterday. Or freeze it the day you roast it, thaw it overnight in the fridge and use it the next day. | Corta el pavo en trozos de 2 cm y añádelo con la nata. Cuece a fuego lento 8 minutos, hasta que la carne esté a 75 °C por dentro. Usa pavo asado ayer. O congélalo el día que lo ases, descongélalo en la nevera durante la noche y úsalo al día siguiente.
 @ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
 + Rice | Arroz
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
-
-=== turkeypie | ea42ae87 | roast | Turkey, ham and leek pie | Pastel de pavo, jamón y puerro | fz60 | st48
-400 | 2 large | 3 | Leeks, cleaned | Puerros limpios | leek
-40 | 3 tbsp | 2 | Butter | Mantequilla
-40 | 5 tbsp p | 5 | Flour | Harina
-400 | 400 ml | 7 | Chicken stock | Caldo de pollo
-100 | 100 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
-10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon
-4 | ¾ tsp p | 6 | Salt | Sal
-2 | 4 sprig | 4 | Thyme | Tomillo | thyme, fresh
-400 | | 0 | Leftover roast turkey, no bones | Pavo asado del día anterior, sin hueso | turkey, cooked
-120 | 6 slice | 0 | Cooked ham, sliced | Jamón cocido en lonchas | ham, cooked
-230 | 1 pc | 5 | Puff pastry, ready-rolled | Hojaldre extendido | puff pastry
-50 | 1 | 2 | Egg | Huevo | eggs
-> 5+10 1,2 | Slice the leeks and cook them gently in the butter for 10 minutes, until soft. | Corta los puerros en rodajas y cocínalos en la mantequilla a fuego suave 10 minutos, hasta que estén blandos.
-> 7+0 3,4,5,6,7,8 | Stir in the flour for 1 minute. Pour in the stock, stirring, and boil until thick. Add the cream, mustard, salt and thyme leaves. | Incorpora la harina 1 minuto. Vierte el caldo sin dejar de remover y hierve hasta que espese. Añade la nata, la mostaza, la sal y las hojas de tomillo.
-> 5+15 9,10 | Cut the turkey and ham into 2 cm pieces and stir them in. Spread the filling in a pie dish and let it cool for 15 minutes. Use turkey roasted no more than 2 days ago, or freeze it that day and thaw it overnight in the fridge. | Corta el pavo y el jamón en trozos de 2 cm e incorpóralos. Extiende el relleno en una fuente y deja templar 15 minutos. Usa pavo asado hace 2 días como máximo, o congélalo ese mismo día y descongélalo en la nevera durante la noche.
-> 5+0 11,12 | Heat the oven to 200 °C. Lay the pastry over the dish, press the edge down, cut two slits in the middle and brush with the beaten egg. | Calienta el horno a 200 °C. Cubre la fuente con el hojaldre, aprieta el borde, haz dos cortes en el centro y pinta con el huevo batido.
-> 1+35 o200 11 | Bake for 35 minutes, until the pastry is deep golden and the filling is 75 °C. | Hornea 35 minutos, hasta que el hojaldre esté bien dorado y el relleno llegue a 75 °C.
-@ Reheat at 180 °C for 20 minutes, until the pastry is crisp and the filling is steaming. | Recalienta a 180 °C 20 minutos, hasta que el hojaldre esté crujiente y el relleno humee.
-+ Green beans | Judías verdes
-! Dijon mustard often contains sulphites. Check the label. | La mostaza de Dijon suele llevar sulfitos. Revisa la etiqueta.
-
-=== nutroast | c8a1a5c8 | terrine | Chestnut, mushroom and cranberry nut roast | Asado de castañas, champiñones, nueces y arándanos
-27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
-160 | 1 large | 3 | Onion | Cebolla
-80 | 2 stick | 3 | Celery | Apio
-8 | 2 clove | 3 | Garlic | Ajo
-250 | | 3 | Mushrooms | Champiñones
-180 | | 5 | Cooked chestnuts, peeled | Castañas cocidas y peladas | chestnuts, cooked
-100 | | 5 | Walnuts | Nueces
-90 | | 5 | Breadcrumbs | Pan rallado
-80 | | 3 | Frozen cranberries | Arándanos rojos congelados | cranberries
-100 | 2 | 2 | Eggs | Huevos
-4 | 8 leaf | 4 | Sage | Salvia | sage
-7 | 1¼ tsp p | 6 | Salt | Sal
-> 10+0 1,2,3,4 | Heat the oven to 180 °C. Chop the onion, celery and garlic very finely and cook them in the oil until soft. | Calienta el horno a 180 °C. Pica muy fino la cebolla, el apio y el ajo y cocínalos en el aceite hasta que estén blandos.
-> 4+10 5 | Chop the mushrooms finely, add them and cook for 10 minutes, until the pan is dry. | Pica fino los champiñones, añádelos y cocina 10 minutos, hasta que no quede líquido.
-> 8+0 6,7,8,9,10,11,12 | Chop the chestnuts and walnuts coarsely. Mix them with the pan, the crumbs, cranberries, beaten eggs, chopped sage and salt. | Pica en trozos gruesos las castañas y las nueces. Mézclalas con lo de la sartén, el pan rallado, los arándanos, los huevos batidos, la salvia picada y la sal.
-> 3+30 o180 6 | Press firmly into a lined 1-litre loaf tin and cover with foil. Bake for 30 minutes. | Aprieta bien la mezcla en un molde de cake de 1 litro con papel y tapa con papel de aluminio. Hornea 30 minutos.
-> 1+20 o180 6 | Uncover and bake for 20 minutes, until firm and 75 °C in the middle. Let it cool before you slice it. | Destapa y hornea 20 minutos, hasta que esté firme y llegue a 75 °C en el centro. Deja que se enfríe antes de cortarlo.
-@ Reheat the slices at 180 °C for 10 minutes, until steaming, or fry them gently in a little butter. | Recalienta las lonchas a 180 °C 10 minutos, hasta que humeen, o dóralas a fuego suave con un poco de mantequilla.
-+ Roast potatoes and cranberry sauce | Patatas asadas y salsa de arándanos rojos

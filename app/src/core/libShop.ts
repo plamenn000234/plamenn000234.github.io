@@ -55,7 +55,7 @@ export function addLib(list: { secs: ShopLine[][]; home: ShopLine[] }, items: Li
     if (at >= 0) { home.splice(at, 1); to = undefined; }
     if (!to) { (pantry ? home : secs[e.sec]).push(e); return; }
     const i = to.findIndex((x) => x.k === e.k), o = to[i], herb = e.u === "bunch";
-    to[i] = { ...o, g: o.g + e.g, u: herb ? "bunch" : o.u, q: herb ? 1 : o.u === e.u && o.q && e.q ? o.q + e.q : 0 };
+    to[i] = { ...o, g: o.g + e.g, u: herb ? "bunch" : o.u, q: herb ? 1 : o.u === e.u && o.q && e.q ? o.q + e.q : 0, sp: 0 };
   };
   for (const it of items) {
     const g = it.unit === "pcs" ? 0 : it.q * 1000, fr = /^(lemon|lime|orange)s?(?: \((for juice|for zest|wedges)\))?$/i.exec(it.name);

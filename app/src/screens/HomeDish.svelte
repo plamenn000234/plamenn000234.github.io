@@ -58,7 +58,7 @@
   </div>
   <section class="keep">{#if h.c}<h2>{tx("Keeping it")}</h2><p>{tx("It keeps for")} {Math.floor((h.kp || 48) / 24)} {tx("days")}{h.l ? "" : ", " + withUS(tx("in the fridge at 5 °C or colder"))}.{#if h.fz}{" "}{tx("It freezes well: thaw it overnight in the fridge.")}{/if}</p>
     {:else if !side}<h2>{tx("Keeping it")}</h2><p>{withUS(tx("Cool it within 2 hours and pack it in portions. Two days in the fridge at 5 °C or colder."))} {tx(h.fz ? "For later evenings freeze it on the cooking day and thaw it overnight in the fridge." : "We keep this one for the fridge only.")} {withUS(tx("Reheat to 75 °C all through, once."))}</p>{/if}
-    <h3>{tx("Allergens")}</h3>{#if h.al.length}<div class="al">{#each h.al as a (a)}<Allergen {a} />{/each}</div>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}
+    <h3>{tx("Allergens")}</h3>{#if h.al.length}<div class="al">{#each h.al as a (a)}<Allergen {a} />{/each}</div>{:else}<p>{tx("None of the 14 allergens is in the ingredients here. Check the labels of what you buy.")}</p>{/if}
     <p class="note">{tx("Allergens and calories come from the listed ingredients. Always check the labels of what you buy.")}</p>
     {#if card}<a class="pro" href="#r-{card.id}?p={p}"><span><b>{tx("The professional card")}</b><small>{tx("Every gram, temperature and storage note for any number of portions")}</small></span><Icon name="fwd" size={16} /></a>{/if}</section>
   {/if}

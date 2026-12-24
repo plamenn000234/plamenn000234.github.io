@@ -12,7 +12,6 @@
   import { dayOf, isOver } from "../core/week";
   import { plusDays, yearWeeks, type YearWeek } from "../core/year";
   import { router } from "../core/router.svelte";
-  import { toast } from "../core/ui.svelte";
   home.load().catch(() => {});
   const live = $derived(wk.v.items.length > 0 && !isOver(wk.v));
   // a week planned for the cooking day ahead stays on top until it is cooked
@@ -30,7 +29,7 @@
   function put(r: YearWeek) {
     if (mine(r)) { router.go("#week"); return; }
     if (live && arm !== r.mon) { arm = r.mon; setTimeout(() => { if (arm === r.mon) arm = ""; }, 4000); return; }
-    useSet(r.s, wk.v.people, r.f.r); toast.show(tx("Your week is set")); router.go("#week");
+    useSet(r.s, wk.v.people, r.f.r); router.go("#week");
   }
   const jump = (k: string) => { const e = document.getElementById("m" + k); e?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); e?.querySelector("h2")?.focus({ preventScroll: true }); };
 </script>
@@ -58,8 +57,8 @@
 <style>
   .yr { display: grid; gap: 8px; margin-top: 8px; max-width: 520px; } .yr p { font-size: 15px; } .yr b { font-size: 17px; }
   .tk52 { display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); gap: 2px; } .tk52 i { height: 14px; border-radius: 1px; background: var(--fr-ink); opacity: .22; } .tk52 i:nth-child(13n + 1) { height: 18px; margin-top: -4px; } .tk52 .on { opacity: 1; }
-  .tk { padding: 38px 20px 22px; display: grid; gap: 14px; max-width: 720px; } .when { display: grid; gap: 2px; } .when b { font: 600 18px/1.25 var(--f-display); } .when small { font-size: 14.5px; } .when .why { color: inherit; }
-  .set { display: grid; gap: 5px; color: inherit; } .im { display: flex; gap: 8px; margin-bottom: 4px; } .im img { width: 30%; max-width: 112px; height: auto; aspect-ratio: 1; object-fit: contain; } .set > b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .set > span { font-size: 16px; line-height: 1.4; } .set small { font-size: 14.5px; }
+  .tk { padding: 28px 20px 22px; display: grid; gap: 12px; max-width: 720px; } .when { display: grid; gap: 2px; } .when b { font: 600 18px/1.25 var(--f-display); } .when small { font-size: 14.5px; } .when .why { color: inherit; }
+  .set { display: grid; gap: 5px; color: inherit; } .im { display: flex; gap: 8px; margin-bottom: 4px; } .im img { width: 26%; max-width: 104px; height: auto; aspect-ratio: 1; object-fit: contain; } .set > b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .set > span { font-size: 16px; line-height: 1.4; } .set small { font-size: 14.5px; }
   .tk :global(.btn) { justify-self: start; min-height: 50px; font-size: 16px; } .has { font-size: 14.5px; } .has a { display: inline-block; padding: 10px 0; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .eb { margin-top: 22px; } .mo { display: flex; gap: 6px; margin: 20px -16px 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; } .mo button { flex: none; min-width: 48px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-c); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14.5px; font-weight: 500; }
   .mt { padding-top: 22px; scroll-margin-top: 56px; } h2 { font-size: 24px; outline: none; margin-bottom: 4px; } ul { list-style: none; margin: 0; padding: 0; }

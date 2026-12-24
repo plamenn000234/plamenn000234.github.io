@@ -9,7 +9,7 @@ Source format, " | " between English and Spanish:
   === slug | card id | drawing in img/dish | Name | Nombre | fz60   (fz60: freezer days when the card gives none; say why in NOTES.md;
       kp72: hours it keeps, for a dry thing whose card gives a time that is not a fridge time; the card's own text must say it;
       st48: the card's text keeps the dish so long, but its list time is short because of rice or mash cooked with it, and the home recipe leaves that out)
-  grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one; "+12" after it adds an allergen)
+  grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one; "+12" or "+1,12" after it adds allergens)
         amount: "2", "1 large", "2 tbsp", "1 can", "350 ml" or empty (grams only)
         flags: p = most homes have it, e = goes in on the evening, d = drained weight
   > hands-on+waiting [~] [o180] 1,2,13 | step EN | ES     minutes; ~ = can start while the step before it waits, ~~ = when that step is ready, whatever else
@@ -31,7 +31,7 @@ OUT = os.path.join(ROOT, "app/src/core/sets.json")
 UNITS = {"", "large", "small", "tbsp", "tsp", "clove", "stick", "can", "sprig", "bunch", "pinch", "leaf", "square", "slice", "bottle", "cm", "ml", "g", "pc"}
 FR = {"½": 0.5, "¼": 0.25, "¾": 0.75}
 # what people do not eat, read from the ingredient names (English): p pork, b beef, l lamb, c chicken and turkey, a alcohol; f fish and seafood comes from the allergens
-KINDS = [("p", r"\b(pork|bacon|ham|chorizo|pancetta|prosciutto|sausages?)\b"), ("b", r"\b(beef|veal)\b"), ("l", r"\blamb\b"), ("c", r"\b(chicken|turkey|duck)\b"), ("a", r"\b(red|white|dry) wine\b(?! vinegar)|\b(beer|ale|stout|brandy|sherry|port|rum|marsala)\b")]
+KINDS = [("p", r"\b(pork|bacon|ham|chorizo|pancetta|prosciutto|sausages?)\b"), ("b", r"\b(beef|veal)\b"), ("l", r"\blamb\b"), ("c", r"\b(chicken|turkey|duck)\b"), ("a", r"\b(red|white|dry) wine\b(?! vinegar)|\b(beer|ale|stout|brandy|sherry|port|rum|marsala|mirin)\b")]
 FISH = {2, 4, 14}
 errs = []
 
@@ -124,7 +124,7 @@ def main():
             if set(v[3]) & FISH and x[4] not in (1, 5, 7) and "sauce" not in x[5].lower(): errs.append(f"{at}: {x[5]} belongs to the fish counter, section 1")
             k = x[0] / 400 * (0.7 if "bone-in" in n else 0.55 if "hock" in n else 1)
             for j in range(3): tot[j] += v[j] * k
-            al |= set(v[3]) | ({int(extra)} if extra else set()); diet = min(diet, v[4])
+            al |= set(v[3]) | ({int(y) for y in extra.split(",")} if extra else set()); diet = min(diet, v[4])
         c["al"] = sorted(al); c["dt"] = diet
         names = " / ".join(x[5] for x in c["i"]).lower()
         c["m"] = "".join(k for k, rx in KINDS if re.search(rx, names)) + ("f" if al & FISH else "")
