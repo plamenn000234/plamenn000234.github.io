@@ -450,7 +450,7 @@ label.f textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:va
 td.num{text-align:right;font-weight:600}
 .art{max-width:720px}.art p,.art li{font-size:17px}
 .guide{max-width:720px;margin-top:28px}.guide p{font-size:17px}
-.kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
+
 .btn.pr{cursor:pointer;font:inherit;font-weight:700}
 @media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
 """
@@ -814,7 +814,7 @@ def build(ctx):
                  f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
-            lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])} · {max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
+            lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])}<br>{max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
         h, d = ART_HEAD[lang]
         page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list">{lst}</ul>', None, lang, alts_of("arts"))
         urls.append(sp("arts", lang))

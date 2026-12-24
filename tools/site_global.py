@@ -241,7 +241,7 @@ if(w.length){var h=r.h||(r.h=fold(r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[5])),ok=true
 if(s.q){hits.sort(function(a,b){var x=fold(a[0]).indexOf(s.q)==0?0:1,y=fold(b[0]).indexOf(s.q)==0?0:1;return x-y})}
 shown=60;draw();url(s);if(window.tq1&&(s.q||s.c||s.u||s.k||s.d||s.a||s.m))tq1("site:filter")}
 function draw(){cnt.textContent=hits.length.toLocaleString("en")+" "+(hits.length==1?"tech card":"tech cards");
-out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+esc(r[1]?r[1]+" · ":"")+esc(D.c[r[3]])+(r[4]?" · "+r[4]+" kcal":"")+(r[8]==2?" · vegan":r[8]==1?" · veg":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
+out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+(r[1]?esc(r[1].replace(/ · /g,", "))+"<br>":"")+esc(D.c[r[3]])+(r[4]?", "+r[4]+" kcal":"")+(r[8]==2?", vegan":r[8]==1?", vegetarian":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
 more.addEventListener("click",function(){shown+=120;draw()});
 var P=new URLSearchParams(location.search);["q","c","u","k","d","m"].forEach(function(k){if(P.get(k)!==null&&f.elements[k])f.elements[k].value=P.get(k)});P.getAll("a").forEach(function(v){var x=f.querySelector("[name=a][value='"+v+"']");if(x)x.checked=true});
 f.addEventListener("input",go);f.addEventListener("change",go);f.addEventListener("submit",function(e){e.preventDefault();go()});
@@ -471,7 +471,7 @@ def planners(ctx):
             if len(title) > 70: title = f'{P["name"]} for {G} guests: quantities | Toquebook'
             page(u, title, f'{P["name"]} for {G} guests: a menu from real tech cards with portions and kilos per dish, a purchase list and a prep plan by day. Change the guest count and everything follows.', body, None, "en")
             urls.append(u)
-        index.append(f'<div class="card"><h2 style="margin-top:0">{e(P["name"])}</h2><p class="note">{e(P["kind"])} · {len(lines)} dishes</p><p>{e(P["intro"])}</p><div class="gl">{"".join(f"<a href=/plan/{P[chr(115)+chr(108)+chr(117)+chr(103)]}-{g}-guests/>{g} guests</a>" for g in P["guests"])}</div></div>')
+        index.append(f'<div class="card"><h2 style="margin-top:0">{e(P["name"])}</h2><p class="note">{e(P["kind"])}, {len(lines)} dishes</p><p>{e(P["intro"])}</p><div class="gl">{"".join(f"<a href=/plan/{P[chr(115)+chr(108)+chr(117)+chr(103)]}-{g}-guests/>{g} guests</a>" for g in P["guests"])}</div></div>')
     page("/plan/", "Event planners: menus with quantities for 50 to 300 guests | Toquebook", "Banquet, buffet, canapé, conference and holiday menus from real tech cards, with portions, a purchase list and a prep plan for 50 to 300 guests.",
          f'<p class="crumb"><a href="/recipes/">Library</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, kilos, a purchase list and a prep plan by day. Type your own guest count on any plan and every number follows.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{"".join(index)}</div>'
          f'<div class="cta"><h2>Your own event</h2><p>Your menu and guest count, planned by a chef: from €290 an event.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a></div></div>', None, "en")

@@ -192,7 +192,7 @@ def build(ctx):
         h = ""
         for fi in sorted(byf, key=lambda k: (-len(byf[k]), folders[k][0])):
             cs = sorted(byf[fi], key=lambda a: a[1])
-            h += f'<details open><summary>{e(folders[fi][0])} · {len(cs)}</summary>{card_list(cs)}</details>'
+            h += f'<details open><summary>{e(folders[fi][0])} ({len(cs)})</summary>{card_list(cs)}</details>'
         return f'<div class="hub">{h}</div>'
 
     # ---------- item 5: ingredient and technique hubs ----------
@@ -252,7 +252,7 @@ def build(ctx):
         body = (f'<p class="crumb"><a href="/plan/">Event planners</a> › <a href="/portions/">Quantities per person</a></p><h1>How much {e(name.lower())} per person</h1>'
                 f'<p class="lead">{e(lead)}</p>{guest_box()}'
                 f'<div class="card"><p style="margin:0"><b>For <span class="pgn">100</span> guests:</b> <span data-pp="{va}" data-u="{unit}">{fmt(100 * va, unit)}</span> ({e(la.lower())}) or <span data-pp="{vb}" data-u="{unit}">{fmt(100 * vb, unit)}</span> ({e(lb[0].lower() + lb[1:])}).</p></div>'
-                f'<h2>Quantities for 10 to 500 guests</h2><div class="tw"><table class="rt"><thead><tr><th class="num">Guests</th><th class="num">{e(la)} · {per(va, unit)}</th><th class="num">{e(lb)} · {per(vb, unit)}</th></tr></thead><tbody>{trows}</tbody></table></div>'
+                f'<h2>Quantities for 10 to 500 guests</h2><div class="tw"><table class="rt"><thead><tr><th class="num">Guests</th><th class="num">{e(la)}, {per(va, unit)}</th><th class="num">{e(lb)}, {per(vb, unit)}</th></tr></thead><tbody>{trows}</tbody></table></div>'
                 f'<h2>Chef notes</h2><ul class="std">{"".join(f"<li>{e(x)}</li>" for x in notes)}</ul>'
                 f'<p class="note">Rule-of-thumb weights from professional catering, as bought unless the note says cooked. Add 3 to 5 % for the pass and replacements; add about 10 % for guests doing physical work and take 10 % off for a light lunch.</p>{cl}'
                 f'<div class="cta"><h2>Plan the whole menu</h2><p>The <a href="/plan/">event planners</a> turn a full menu into portions, kilos, one purchase list and a prep plan. The free app does it for your own dishes.</p><div class="acts"><a class="btn p" href="/plan/">Event planners</a><a class="btn" href="/app/">Get the app</a></div></div>'

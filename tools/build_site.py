@@ -455,7 +455,7 @@ body:has(.cgrid,.list.grid,.tools) .w{max-width:1224px}
 .shw{position:relative}.shots{scroll-snap-type:x mandatory;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}.shots img{scroll-snap-align:start}
 .sha{position:absolute;top:calc(50% - 26px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:26px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:none;font-family:inherit;padding:0 0 3px}.sha.l{left:-14px}.sha.r{right:-14px}.sha[disabled]{opacity:0;pointer-events:none}
 @media(hover:hover) and (min-width:700px){.sha{display:block}}
-.dg{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#37702F;background:#E6F1E2;border-radius:6px;padding:1px 6px;margin-left:4px}.dg.vg{color:#2F6B2A}
+.dg{font-style:normal;font-size:13px;font-weight:600;color:#37702F;background:#E6F1E2;border-radius:6px;padding:1px 6px;margin-left:4px}.dg.vg{color:#2F6B2A}
 @media (prefers-color-scheme:dark){.dg{background:#1E2E1C;color:#9ED493}}
 .rh{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0 8px}
 .rh h1{margin:6px 0 8px}.rh .lead{margin:0 0 8px;font-size:17px}.ser{margin:0;font:600 12px var(--num);letter-spacing:.06em;color:var(--muted)}
@@ -519,7 +519,7 @@ function hide(){out.hidden=true;i.setAttribute('aria-expanded','false');if(grid)
 function show(){if(out.hidden)fit();out.hidden=false;i.setAttribute('aria-expanded','true');if(!dd&&grid)grid.hidden=true;quiet(true)}
 function go(){raf=0;var q=fold(i.value.trim());if(q.length<2){lastQ=null;hide();return}if(!idx){load();if(dd){out.innerHTML='<li class="none">…</li>';show()}return}if(q==lastQ){show();return}lastQ=q;var lim=dd?20:60,z=tqFind(q,idx,xs,dd?3:4,lim),ex=z.ex,hit=z.hit,tot=z.tot;
 var all=dd&&tot>lim&&i.dataset.all?'<li class="hall"><a href="'+i.dataset.all+encodeURIComponent(i.value.trim())+'">'+esc(i.dataset.allt)+'</a></li>':'';
-out.innerHTML=ex.length+hit.length?(z.said?'<li class="none">'+esc(z.said)+'</li>':'')+ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?' · '+x[4]+' kcal':'')+'</small></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
+out.innerHTML=ex.length+hit.length?(z.said?'<li class="none">'+esc(z.said)+'</li>':'')+ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?', '+x[4]+' kcal':'')+'</small></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
 function later(){if(!raf)raf=requestAnimationFrame(go)}  // fast typing: one search per frame, not one per key
 i.addEventListener('focus',function(){load();if(dd&&i.value.trim().length>1)go();});i.addEventListener('input',later);
 if(dd){i.setAttribute('role','combobox');i.setAttribute('aria-autocomplete','list');i.setAttribute('aria-controls','rr');i.setAttribute('aria-expanded','false');i.addEventListener('keydown',function(e){if(e.key=='Escape'){hide()}});document.addEventListener('pointerdown',function(e){if(!out.hidden&&!e.target.closest('.hq'))hide()})}})();"""
@@ -996,7 +996,7 @@ def main():
     def dsub(b, lang, dn):  # "Burrata · Heirloom Tomatoes, Basil Oil · 10 portions": the descriptor tells two cards apart
         if short(name_of(b, lang)).lower() not in dn: return ""
         d_ = split_name(name_of(b, lang))[1]
-        return (e(d_[:48].rsplit(" ", 1)[0] + "…" if len(d_) > 50 else d_) + " · ") if d_ else ""
+        return (e(d_[:48].rsplit(" ", 1)[0] + "…" if len(d_) > 50 else d_).replace(" · ", ", ") + "<br>") if d_ else ""
 
     def pcs(h):  # "Magronen · 10 portions": the number is a span the portions field updates
         return re.sub(r"\b(\d+)(\s+(?:portions?|raciones|ración))\b", r'<span class="pc" data-n="\1">\1</span>\2', h)
@@ -1103,7 +1103,7 @@ def main():
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
         pool.sort(key=lambda b: (b[3] != sub, POP.get(b[0], 9999)))  # 11: a main course is followed by mains, not soups; 15.12: the cards Google already shows first
         pool = pool[:8]; dn = dupnames(pool, lang)
-        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool)
+        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(nlab(b, lang))}{", " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool)
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
         # tech cards this one refers to ("see the Pâte Sucrée tech card")
         lk = [b for b in (BYID.get(x) for x in d.get("ln") or []) if b and (lang != "es" or b[0] in ES)]
@@ -1198,7 +1198,7 @@ def main():
             R = RW[lang]; fn = fname_of(fi, lang)
             lst.sort(key=lambda b: name_of(b, lang).lower())
             dn = dupnames(lst, lang)
-            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(fname_of(b[2], lang)) + " · " if b[2] != fi else e(sec_en(b[3])) + " · " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{" · " + str(b[8]) + " kcal" if b[8] else ""}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
+            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(fname_of(b[2], lang)) + ", " if b[2] != fi else e(sec_en(b[3])) + ", " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{", " + str(b[8]) + " kcal" if b[8] else ""}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
             groups = {}
             for b in lst: groups.setdefault(also_group(fname, fi, b) if lang == "en" else "", []).append(b)
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
@@ -1416,13 +1416,13 @@ def main():
         drops, rowmap = json.load(open(dp, encoding="utf-8")), {a[0]: a for a in rows}
         def drop_html(d, full):
             got = [rowmap[i] for i in d["ids"] if i in rowmap and i in recipe_url]
-            hi = "".join(f"<li><b>{e(h)}</b> {e(x)}</li>" for h, x in d.get("hi", []))
-            out = f'<h2 id="{e(d["m"])}">{e(d["t"])} · {len(got):,} new tech cards</h2><p class="lead">{e(d.get("intro", ""))}</p>{"<ul class=std>" + hi + "</ul>" if hi else ""}'
+            hi = "".join(f"<li><b>{e(h)}:</b> {e(x)}</li>" for h, x in d.get("hi", []))
+            out = f'<h2 id="{e(d["m"])}">{e(d["t"])}: {len(got):,} new tech cards</h2><p class="lead">{e(d.get("intro", ""))}</p>{"<ul class=std>" + hi + "</ul>" if hi else ""}'
             if full:
                 byf = {}
                 for a in got: byf.setdefault(a[2], []).append(a)
                 for fi in sorted(byf, key=lambda k: -len(byf[k])):
-                    out += f'<details><summary>{e(folders[fi][0])} · {len(byf[fi])}</summary><ul class="nl">{"".join(f"<li><a href={chr(34)}{recipe_url[a[0]]}{chr(34)}>{e(a[1])}</a></li>" for a in byf[fi])}</ul></details>'
+                    out += f'<details><summary>{e(folders[fi][0])} ({len(byf[fi])})</summary><ul class="nl">{"".join(f"<li><a href={chr(34)}{recipe_url[a[0]]}{chr(34)}>{e(a[1])}</a></li>" for a in byf[fi])}</ul></details>'
             return out, len(got)
         body = "".join(drop_html(d, i == 0)[0] for i, d in enumerate(drops))
         first = drops[0]; n_first = drop_html(first, False)[1]
