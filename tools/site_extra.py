@@ -775,9 +775,9 @@ def build(ctx):
             urls.append(calc_url[k][lang])
         h, ld = TOOL_HEAD[lang]
         for gname, keys in TOOL_GROUPS[lang]:
-            cards += f'<h2 class="cgh">{gname}</h2><div class="grid tools">' + "".join(
-                f'<a class="card kv tl" href="{calc_url[k][lang]}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72" loading="lazy"><span><b>{C_TXT[k][lang]["h1"]}</b><small>{C_TXT[k][lang]["lead"]}</small></span></a>' for k in keys) + "</div>"
-        extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
+            cards += "".join(f'<li><a href="{calc_url[k][lang]}"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async"><b>{C_TXT[k][lang]["h1"]}</b><small>{C_TXT[k][lang]["lead"]}</small></a></li>' for k in keys)
+        cards = f'<ul class="shg">{cards}</ul>'
+        extra = f'<p class="ln"><a href="/reference/">{sn("ref", lang)}</a><a href="{sp("gloss", lang)}">{sn("gloss", lang)}</a></p>'
         page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
         urls.append(sp("tools", lang))
 

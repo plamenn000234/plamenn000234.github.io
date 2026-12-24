@@ -94,6 +94,31 @@ def from_card(rid, lang, slug, root):
             else f'<p>¿Cocinas en casa? <a href="{u}">{n} para 4 en palabras sencillas</a>, con cucharadas y cuánto aguanta.</p>')
 
 
+FT = {"en": dict(ph="What is in the fridge? Chicken, lentils…", lab="Search by food", st="{n} of {a}", no="Nothing fits all of that. Take one filter off.", clr="Clear",
+                 k=dict(m45="Up to 45 min", m60="Up to an hour", m90="Up to 1½ hours", veg="Meat-free", vegan="Vegan", fish="With fish", gf="Without gluten", df="Without dairy", p25="25 g of protein or more", fz="Can be frozen")),
+      "es": dict(ph="¿Qué hay en la nevera? Pollo, lentejas…", lab="Buscar por producto", st="{n} de {a}", no="Nada cumple todo eso. Quita un filtro.", clr="Borrar",
+                 k=dict(m45="Hasta 45 min", m60="Hasta una hora", m90="Hasta 1 h 30 min", veg="Sin carne", vegan="Vegano", fish="Con pescado", gf="Sin gluten", df="Sin lácteos", p25="25 g de proteína o más", fz="Se puede congelar"))}
+
+
+def filters(lang, keys):
+    """A search field and buttons over a list; pass/list.js hides what does not fit, so no new pages are needed."""
+    t = FT[lang]
+    return (f'<div class="flt np" role="search"><input type="search" class="cf" placeholder="{t["ph"]}" aria-label="{t["lab"]}" autocomplete="off"><div class="flk">'
+            + "".join(f'<button type="button" value="{k}" aria-pressed="false">{t["k"][k]}</button>' for k in keys)
+            + f'<span role="status" data-t="{t["st"]}"></span><button type="button" class="flx">{t["clr"]}</button></div><p class="fl0" hidden>{t["no"]}</p></div>')
+
+
+def marks(ds, m):
+    """What a dish (or all dishes of a week) can be filtered by."""
+    al = lambda n: all(n not in d["al"] for d in ds)
+    return " ".join(k for k, on in (("m45", m <= 45), ("m60", m <= 60), ("m90", m <= 90), ("veg", all(d["dt"] >= 1 for d in ds)), ("vegan", all(d["dt"] == 2 for d in ds)), ("fish", any({4, 2, 14} & set(d["al"]) and re.search(MEAT[3][1], " ".join(x["n"][0].lower() for x in d["i"])) for d in ds)),
+                                    ("gf", al(1)), ("df", al(7)), ("p25", sum(d["nu"][0] for d in ds) / len(ds) >= 25), ("fz", all(d["fz"] for d in ds))) if on)
+
+
+def food(ds, li):
+    return html.escape(" ".join(dict.fromkeys(x["n"][li].split(",")[0].split(" (")[0].lower() for d in ds for x in d["i"] if not x["home"])))
+
+
 def seg(base, label, people=0):
     """The number of portions (or people) as four buttons; cook.js counts the amounts. base: what the page is written for."""
     return (f'<div class="segr np"><span>{label}</span><div class="seg" role="group" aria-label="{label}" data-base="{base}"{" data-keep" if people else ""}>'
@@ -117,12 +142,12 @@ def build(ctx, sets):
             seen[u] = d["k"]
         row = lambda d: (f'<li><a href="{address(ctx, d, lang)}"><img src="/img/dish/{d["art"]}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>{e(d["n"][li])}</b><small>{mins(d["min"])}, {d["nu"][3]} kcal, {d["nu"][0]} g {"protein" if li == 0 else "proteína"}</small></span></a></li>')
         # the list of all of them
-        blocks = ""
+        blocks = ""; full = lambda d: row(d).replace("<li>", f'<li data-f="{marks([d], d["min"])}" data-q="{food([d], li)}">', 1)
         for k in GROUPS:
             here = [d for d in alld if not d.get("c") and group(d) == k]
-            blocks += f'<h2>{t["g"][k]}</h2><ul class="hl">{"".join(map(row, sorted(here, key=lambda d: d["n"][li])))}</ul>'
-        for k in "bs": blocks += f'<h2>{t["g"][k]}</h2><ul class="hl">{"".join(row(d) for d in more if d["c"] == k)}</ul>'
-        page(PATHS[lang], t["title"].format(n=n), t["desc"].format(n=n), f'<p class="crumb"><a href="{WEEK[lang]}">{t["weeks"]}</a></p><h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{blocks}<p class="note">{t["nn"]} {t["src"]}</p>',
+            blocks += f'<section data-grp><h2>{t["g"][k]}</h2><ul class="hl">{"".join(map(full, sorted(here, key=lambda d: d["n"][li])))}</ul></section>'
+        for k in "bs": blocks += f'<section data-grp><h2>{t["g"][k]}</h2><ul class="hl">{"".join(full(d) for d in more if d["c"] == k)}</ul></section>'
+        page(PATHS[lang], t["title"].format(n=n), t["desc"].format(n=n), f'<p class="crumb"><a href="{WEEK[lang]}">{t["weeks"]}</a></p><h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{filters(lang, ("m45", "m60", "veg", "vegan", "gf", "df", "p25", "fz"))}{blocks}<p class="note">{t["nn"]} {t["src"]}</p><script src="/list.js" defer></script>',
              {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": n, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d["n"][li], "url": ctx["base"] + address(ctx, d, lang)} for i, d in enumerate(alld)]},
              lang, PATHS, ctx["og_week"](lang))
         urls.append(PATHS[lang])

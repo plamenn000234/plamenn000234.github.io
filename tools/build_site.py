@@ -556,7 +556,7 @@ HQ_CSS = """
 
 L = {  # interface words of the site in its three languages; tech cards themselves are in English
     "en": dict(cards="Tech cards", tools="Tools", serv="Chef services", priv="Privacy", terms="Terms", open="Open the free web app", play="Get it on Google Play", soon="Android app: coming to Google Play",
-               foot="Free recipe and kitchen app for professional chefs. No ads, works offline. Allergen and nutrition data are derived from ingredients and are estimates; always check product labels."),
+               foot="A free recipe and meal prep app, with a library for professional kitchens. No ads, works offline. Allergen and nutrition data are derived from ingredients and are estimates; always check product labels."),
     "es": dict(cards="Fichas técnicas", tools="Herramientas", serv="Servicios de chef", priv="Privacidad", terms="Términos", open="Abrir la app web gratis", play="Disponible en Google Play", soon="App Android: pronto en Google Play",
                foot="App gratuita de recetas y cocina para chefs profesionales. Sin anuncios, funciona sin conexión. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones; revisa siempre las etiquetas."),
     "de": dict(cards="Rezepturen", tools="Werkzeuge", serv="Koch-Service", priv="Datenschutz", terms="Nutzungsbedingungen", open="Kostenlose Web-App öffnen", play="Jetzt bei Google Play", soon="Android-App: bald bei Google Play",
@@ -693,7 +693,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
-    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/home.js' in body and lang != "de": head = head.replace('<link rel="stylesheet"', PS.PRO_HEAD + '<link rel="stylesheet"', 1)
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js)
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
@@ -968,7 +968,7 @@ def main():
         fi = fidx.get(name)
         if fi is None or not by_folder.get(fi) or (lang == "es" and folders[fi][1] not in ESF): return None
         return re.sub(r"\s*\(.*\)$", "", fname_of(fi, lang)), cpath(fi, lang)
-    for f_, k_, js_ in (("h.js", "h", FIND_JS + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js")), ("year.js", "year", PS.read("year.js"))):
+    for f_, k_, js_ in (("h.js", "h", FIND_JS + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js")), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
         open(os.path.join(OUT, f_), "w", encoding="utf-8").write(js_); V[k_] = h(js_.encode())
 
     TCOUNT = {}
@@ -1226,12 +1226,12 @@ def main():
         # 102 collections A–Z gave no place to start: the most used first, then by kind
         byc = {re.search(r'href="(?:/es)?/c/([^/]+)/', c).group(1): c for c in cl}
         top = [byc[csl[x]] for x in FEATURED if csl.get(x) in byc][:6]
-        out_ = f'<h2 class="cgh">{CG_TOP[lang]}</h2><div class="grid cgrid big">{"".join(top)}</div>'
         by = {}
         for c in cl: by.setdefault(CGROUP.get(CARD_F[c], "more"), []).append(c)
+        out_ = f'<h2 class="cgh">{CG_TOP[lang]}</h2><div class="grid cgrid big">{"".join(top)}</div><nav class="jump ixj">' + "".join(f'<a href="#g-{k}">{en_ if lang == "en" else es_}</a>' for k, en_, es_ in CG_NAMES if by.get(k)) + '</nav><div class="lbc ix">'
         for k, en_, es_ in CG_NAMES:
-            if by.get(k): out_ += f'<h2 class="cgh">{en_ if lang == "en" else es_} <small>{len(by[k])}</small></h2><div class="grid cgrid">{"".join(by[k])}</div>'
-        return out_
+            if by.get(k): out_ += f'<section id="g-{k}"><h2>{en_ if lang == "en" else es_}</h2><ul>{"".join(map(PS.index_row, by[k]))}</ul></section>'
+        return out_ + "</div>"
     # search across every tech card on /recipes/ (and /es/recetas/): a small index loaded when the box gets focus
     def q_index(lang):
         # {"p": address prefix, "c": collection names, "r": [name, descriptor, slug-id, collection, kcal, first ingredients]}
@@ -1265,7 +1265,7 @@ def main():
     top = [i for i in sorted(POP, key=POP.get) if i in recipe_url][:48]
     pop_html = ('<h2>Tech cards chefs open most</h2><ul class="list grid">' + "".join(f'<li><a href="{recipe_url[i]}">{e(short(BYID[i][1]))}</a></li>' for i in top) + "</ul>") if top else ""
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p><nav class="libl">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav>{pop_html}{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p>{q_box("en")}<div id="rg">{grouped(cards, "en")}</div><script src="/s.js" defer></script>',
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{q_box("en")}<nav class="ln">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav><div id="rg">{grouped(cards, "en")}{pop_html}</div>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
@@ -1404,7 +1404,7 @@ def main():
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
     home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=og_home.Poster(ROOT) if OG else None)
     urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
-    urls += PR.build(dict(gctx, root=ROOT))  # PR plan item 14: press kit
+    urls += PR.build(dict(gctx, root=ROOT, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
     urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed

@@ -211,6 +211,12 @@ def hot(text):
     return _HOT.sub(lambda m: f"<b>{m.group(0)}</b>", text)
 
 
+def index_row(card):
+    """A collection tile as a line of the index: the name and the number of cards."""
+    u, n = re.search(r'href="([^"]+)"', card).group(1), re.search(r"<small>([\d,.]+)", card).group(1)
+    return f'<li><a href="{u}">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
+
+
 def big_pictures(root, out):
     """/img/big/<name>.webp: the engravings at 520 px, trimmed, on pure white (a ticket multiplies them onto its own paper)."""
     try: from PIL import Image, ImageChops
