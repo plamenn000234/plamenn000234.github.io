@@ -81,7 +81,7 @@
 
   {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 
-  <section class="sec"><div class="sec-h"><h2>{tx("Every recipe")}</h2><a href="#recipes">{tx("All recipes")}</a></div>
+  {#if home.ready}<section class="sec"><div class="sec-h"><h2>{tx("Every recipe")}</h2><a href="#recipes">{tx("All recipes")}</a></div>
     <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></a>{/each}</div>
     <a class="ln" href="#recipes-have"><Icon name="kitchen" size={20} /><span><b>{tx("What can I cook?")}</b><small>{tx("Name what is in the fridge and see the recipes that use it")}</small></span><Icon name="fwd" size={16} /></a>
     {#if favs.v.length}<a class="ln" href="#recipes-fav"><Icon name="star" size={20} /><span><b>{tx("Favourites")}</b><small>{favs.v.length}</small></span><Icon name="fwd" size={16} /></a>{/if}
@@ -92,7 +92,7 @@
 
   <section class="sec more"><a class="ln" href="#learn"><Icon name="cap" size={20} /><span><b>{tx("Learn to cook")}</b><small>{tx("Short lessons on knives, heat, sauces and doughs")}</small></span><Icon name="fwd" size={16} /></a>
     <a class="ln" href="#kitchen"><Icon name="tab-order" size={20} /><span><b>{tx("Cooking for a crowd")}</b><small>{tx("Guests, order list, prep plan and labels for an event")}</small></span><Icon name="fwd" size={16} /></a></section>
-  <section class="sec"><ReportProblem from="today" card /></section>
+  <section class="sec"><ReportProblem from="today" card /></section>{/if}
 </div>
 <style>
   .dt { color: var(--muted); font-size: 15px; font-weight: 500; } form { margin-top: 8px; }

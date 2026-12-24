@@ -35,7 +35,7 @@
     {#if far.length && near.length && !more}<button class="far" onclick={() => (more = true)}>{tx("Sets with more changes")} <small>{far.length}</small></button>{/if}
     {#if !near.length && !far.length}<p class="note no">{tx(eatsAll(eat.v) ? "No set here yet." : "No set fits all of this. Take one answer off, or build the week yourself.")}</p>{/if}{/if}
   {#if home.d}<a class="lib" href="#dinners"><span><b>{tx("All home dishes")}</b><small>{Object.keys(home.d.r).length} {tx("dishes one by one, with a search by product")}</small></span><Icon name="fwd" size={16} /></a>{/if}
-  <a class="lib l2" href="#recipes"><span><b>{tx("Build your own week")}</b><small>{tx("Any of the")} {R.length.toLocaleString("en")} {tx("recipes can go into a week")}</small></span><Icon name="fwd" size={16} /></a>
+  {#if home.ready}<a class="lib l2" href="#recipes"><span><b>{tx("Build your own week")}</b><small>{tx("Any of the")} {R.length.toLocaleString("en")} {tx("recipes can go into a week")}</small></span><Icon name="fwd" size={16} /></a>{/if}
 </div>
 <style>
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
