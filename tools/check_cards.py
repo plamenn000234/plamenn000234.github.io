@@ -79,3 +79,17 @@ new = {k: [i for i in v if i not in set(base.get(k, []))] for k, v in std.items(
 new = {k: v for k, v in new.items() if v}
 print('standard (old cards still to rewrite):', {k: len(v) for k, v in std.items()})
 if new: raise SystemExit('FAILED card standard (new or changed cards): ' + json.dumps({k: v[:10] for k, v in new.items()}))
+
+# 24.12.2026 mustard and celery: bought mayonnaise nearly always has mustard, bought stock nearly always has celery.
+# The "without" filters read a[7], so a card with either product must carry the number. Written without it on purpose:
+# "no mustard" / "no celery" in the ingredient name, or a stock or mayonnaise made on the card itself.
+MAYO = re.compile(r'^(?!.*no mustard)[^(]*mayonnaise', re.I)
+STOCK = re.compile(r'^(?!.*(no celery|celery-free|no onion|bones|above))(vegetable|chicken|brown chicken|beef|veal|fish|prawn|veal or chicken) (stock|broth|demi-glace)\b', re.I)
+hid = collections.defaultdict(list)
+for a in R:
+    x = (cache.get(F[a[2]][1]) or {}).get(a[0]) or {}; secs = x.get('c') or []; li = x.get('li') or {}
+    ings = [str(i[0]) for s in secs for i in s[2]]
+    own = any('mayo' in s[0].lower() and any('yolk' in str(i[0]).lower() for i in s[2]) for s in secs) or any('bones' in i.lower() for i in ings)
+    if 10 not in (a[7] or []) and any(MAYO.search(i) for i in ings) and not own: hid['mustard'].append(a[0])
+    if 9 not in (a[7] or []) and any(STOCK.search(i) and i not in li for i in ings) and not own: hid['celery'].append(a[0])
+if hid: raise SystemExit('FAILED hidden allergens: ' + json.dumps(hid))
