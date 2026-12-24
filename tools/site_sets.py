@@ -17,8 +17,8 @@ AL_ES = ["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja", "Le
 T = {
     "en": dict(h1="Meal prep for the week: {n} sets of three dinners", lead="Cook three dishes in one go and dinner is ready for five evenings, with one lunch on top. Every set has a shopping list, a cooking plan by the minute and three recipes in plain words.",
                ogt="Meal prep for the week", ogs="{n} sets of three dinners with a shopping list",
-               title="Meal prep for the week: {n} plans with shopping lists", desc="{n} meal prep plans for home: three dishes, one shopping list and one cooking session planned by the minute. Dinner for five evenings.",
-               st="{s}: meal prep plan and shopping list", sd="{d}. Cook once in {m}, eat for five evenings. Shopping list and a plan by the minute.",
+               title="Meal prep for the week: {n} plans with shopping lists", desc="{n} meal prep plans for home: three dishes, one printable shopping list and one cooking session planned by the minute. Dinner for five evenings.",
+               st="{s}: meal prep plan and shopping list", sd="{d}. Cook once in {m}, eat for five evenings. Printable shopping list and cooking plan.",
                sl="{d}. {m} in the kitchen on Sunday, {a} of it hands-on, and dinner is ready from Monday to Friday.", all="All meal prep sets", week="The week", lunch="lunch", even="dinner", fz="from the freezer", fr="from the fridge",
                buy="Shopping list", buyn="For 4 portions of each dish. That is five dinners and a lunch for two people; the app counts it for any number.", home="Check at home", plan="Cooking plan", plann="One cook, one oven, up to four pots. The dish that needs longest starts first and the others fill its waiting time.",
                ing="Ingredients for 4", how="Method", eve="On the evening", serve="Serve with", per="per portion", prot="protein", al="Allergens", none="none of the 14", card="The professional card with every gram", oven="oven {t} °C", wait="then {m} min on its own",
@@ -27,8 +27,8 @@ T = {
                hw="How a set works", hws=["Pick a set and the number of people.", "Buy from one list, sorted by shop section.", "Cook everything in one go, step by step.", "Put the day on every box. Reheat in the evening."], act="hands-on", lib="Every other dish is in the <a href=\"/recipes/\">recipe library</a>.", other="More sets"),
     "es": dict(h1="Meal prep para la semana: {n} menús de tres cenas", lead="Cocina tres platos de una vez y ten la cena lista para cinco noches, más un almuerzo. Cada menú trae la lista de la compra, el plan de cocina minuto a minuto y tres recetas en palabras sencillas.",
                ogt="Meal prep para la semana", ogs="{n} menús de tres cenas con lista de la compra",
-               title="Meal prep para la semana: {n} menús con lista de la compra", desc="{n} menús de meal prep para casa: tres platos, una lista de la compra y una sesión de cocina planificada al minuto. Cena para cinco noches.",
-               st="{s}: menú semanal y lista de la compra", sd="{d}. Cocina una vez en {m} y come cinco noches. Con lista de la compra.",
+               title="Meal prep para la semana: {n} menús con lista de la compra", desc="{n} menús de meal prep para casa: tres platos, una lista de la compra para imprimir y una sesión de cocina planificada al minuto. Cena para cinco noches.",
+               st="{s}: menú semanal y lista de la compra", sd="{d}. Cocina una vez en {m} y come cinco noches. Lista de la compra para imprimir.",
                sl="{d}. {m} en la cocina el domingo, {a} de trabajo activo, y la cena está lista de lunes a viernes.", all="Todos los menús", week="La semana", lunch="almuerzo", even="cena", fz="del congelador", fr="de la nevera",
                buy="Lista de la compra", buyn="Para 4 raciones de cada plato. Son cinco cenas y un almuerzo para dos personas; la app lo calcula para cualquier número.", home="Mira si tienes en casa", plan="Plan de cocina", plann="Una persona, un horno, hasta cuatro ollas. Empieza el plato que más tarda y los otros llenan su espera.",
                ing="Ingredientes para 4", how="Preparación", eve="Por la noche", serve="Servir con", per="por ración", prot="proteína", al="Alérgenos", none="ninguno de los 14", card="La ficha profesional con cada gramo", oven="horno {t} °C", wait="después {m} min solo",
@@ -43,6 +43,12 @@ CSS = """
 .mins{list-style:none;padding:0;margin:0;max-width:760px}.mins li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.mins time{font-weight:600}.mins small{display:block;color:var(--muted)}
 .hdish{margin-top:36px;padding-top:20px;border-top:2px solid var(--ink)}.hdish .hh{display:flex;gap:16px;align-items:center}.hdish .hh h2{margin:0}.hdish .hh p{margin:4px 0 0}.hcols{display:grid;gap:8px 40px}.hi{list-style:none;margin:0;padding:0}.hdish ol{padding-left:22px}.hdish ol li{margin:0 0 10px;line-height:1.5}
 .athome{margin:34px 0 26px}.athome>p{max-width:70ch}.athome>p a{margin-right:18px;white-space:nowrap}.athome .sets{margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.ponly{display:none}
+@media print{.ponly{display:block;font-size:10pt;margin:0 0 4mm}.wkp h1,.hhd h1{font-size:22pt;margin:0 0 2mm}.wkp .lead,.hhd .lead{font-size:11pt;margin:0 0 3mm}.wkp h2,.hhd~h2{font-size:14pt;margin:5mm 0 2mm;break-after:avoid}.wkp .note,.hhd~.note{font-size:9.5pt;margin:0 0 2mm}
+.wkp .wkd{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}.wkp .wkd li{padding:1.4mm 0;grid-template-columns:24mm 1fr;font-size:10.5pt}.wkp .wkd small{font-size:9pt}
+.wkp .buy{display:block;columns:2;column-gap:10mm}.wkp .buy div{break-inside:avoid-column;margin-bottom:3mm}.wkp .buy h3{font-size:11pt;margin:0}.wkp .buy li{padding:1.1mm 0;font-size:10.5pt;justify-content:flex-start;gap:2.5mm;border-color:#ccc}.wkp .buy li b{margin-left:auto}.wkp .buy li::before{content:"";flex:none;width:3.2mm;height:3.2mm;border:.3mm solid #000;border-radius:.6mm;margin-top:.8mm}
+.wkp .pg{break-before:page}.wkp .mins{max-width:none;columns:2;column-gap:10mm}.wkp>p:not(.lead){font-size:9.5pt;line-height:1.4;margin:0}.wkp .mins li{break-inside:avoid;padding:1.1mm 0;grid-template-columns:11mm 1fr;gap:2.5mm;font-size:9.5pt;line-height:1.33;border-color:#ccc}.wkp .mins small{font-size:9pt}
+.wkp .hdish{break-inside:avoid;margin-top:0;padding:4mm 0 3mm;border-top:.4mm solid #000}.wkp .hdish .hh img,.hhd img{width:16mm;height:16mm}.wkp .hdish .hh h2{font-size:15pt;margin:0}.wkp .hcols,.hhd~.hcols{grid-template-columns:62mm 1fr;gap:4mm 8mm}.wkp .hi li,.hone .hi li{padding:.7mm 0;font-size:9.5pt;border-color:#ccc}.wkp .hcols h3,.hhd~.hcols h3{font-size:11pt;margin:0 0 1.5mm}.wkp .hdish ol li,.hhd~.hcols ol li{font-size:9.5pt;line-height:1.38;margin:0 0 1mm}.wkp .hdish p,.wkp .buy p{font-size:9.5pt;line-height:1.4;margin:0 0 1.5mm}body .hhd img{margin:0;width:22mm;height:22mm}main{padding-top:0!important;padding-bottom:0!important}.hhd~.hcols h2{font-size:14pt;margin:3mm 0 2mm}.hhd~.hcols ol li,.hone .hi li,.hhd~.hcols p,.hhd~p{font-size:10.5pt;margin-bottom:1mm}.hhd~.hi.alt li{font-size:10pt;padding:.9mm 0;grid-template-columns:24mm 1fr;gap:3mm;border-color:#ccc;break-inside:avoid}.hhd~.hi.alt{columns:2;column-gap:10mm}.hhd~.ponly{margin:3mm 0 0}}
 @media(min-width:760px){.hcols{grid-template-columns:minmax(240px,340px) 1fr}}
 @media(prefers-color-scheme:dark){.sets .di img,.hdish .hh img{filter:invert(.88) hue-rotate(180deg) saturate(.55)}}
 """
@@ -132,6 +138,7 @@ def mins(m):
     return " ".join(x for x in (f"{h} h" if h else "", f"{r} min" if r else "") if x)
 
 
+PRINT = {"en": '<button class="btn pr" type="button" onclick="print()">Print the week</button>', "es": '<button class="btn pr" type="button" onclick="print()">Imprimir la semana</button>'}
 ON_HOME = {"en": ("Cooking at home? Do it once for the week", "Pick a set of three dinners. You get one shopping list and one cooking plan by the minute, and dinner is ready for five evenings.", "All {n} meal prep sets", "{n} home recipes"),
            "es": ("¿Cocinas en casa? Hazlo una vez para toda la semana", "Elige un menú de tres cenas. Tienes una lista de la compra, un plan de cocina minuto a minuto y la cena lista para cinco noches.", "Los {n} menús de la semana", "{n} recetas de casa")}
 
@@ -164,7 +171,7 @@ def build(ctx):
     for li, lang in enumerate(("en", "es")):
         t, al = T[lang], (ctx["alg"] if lang == "en" else AL_ES)
         alts = lambda tail="": {k: v + tail for k, v in PATH.items()}
-        acts = lambda s: f'<div class="acts"><a class="btn p" href="{APP}#{"set-" + s["id"] if s else "sets"}">{t["open"] if s else {"en": "Choose a set in the free app", "es": "Elegir un menú en la app gratis"}[lang]}</a></div>'
+        acts = lambda s: f'<div class="acts"><a class="btn p" href="{APP}#{"set-" + s["id"] if s else "sets"}">{t["open"] if s else {"en": "Choose a set in the free app", "es": "Elegir un menú en la app gratis"}[lang]}</a>{PRINT[lang] if s else ""}</div>'
         card = lambda s: set_card(s, lang, e)
         go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"]) if WEEK_ON_PLAY else f'<div class="acts"><a class="btn p" href="{APP}#set-{s["id"]}">{SOON[lang][0]}</a></div><p class="note">{SOON[lang][1]}</p>'
         n = len(sets)
@@ -189,17 +196,17 @@ def build(ctx):
                 rec += (f'<section class="hdish" id="{d["k"]}"><div class="hh"><img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h2><a href="{HR.address(ctx, d, lang)}">{e(d["n"][li])}</a></h2><p class="note">{mins(d["min"])}, {mins(d["act"])} {t["act"]}. {d["nu"][3]} kcal, {d["nu"][0]} g {t["prot"]} {t["per"]}.</p></div></div>'
                         f'<div class="hcols"><div><h3>{t["ing"]}</h3><ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul></div><div><h3>{t["how"]}</h3><ol>{"".join(f"<li>{e(x[li])}</li>" for x in d["s"])}</ol>'
                         f'<h3>{t["eve"]}</h3><p>{e(d["e"][li])}{" " + t["serve"] + ": " + e(d["d"][li]) + "." if d["d"] else ""}</p><p class="note">{t["al"]}: {e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}.</p>'
-                        + (f'<p><a href="{url[d["id"]]}">{t["card"]}</a></p>' if d["id"] in url else "") + "</div></div></section>")
+                        + (f'<p class="np"><a href="{url[d["id"]]}">{t["card"]}</a></p>' if d["id"] in url else "") + "</div></div></section>")
                 ld.append({"@type": "ListItem", "position": len(ld) + 1, "name": d["n"][li], "url": ctx["base"] + HR.address(ctx, d, lang)})
             f = dict(d=s["x"][li].rstrip("."), m=mins(s["min"]), a=mins(s["act"]), s=s["n"][li])
             og = ctx["poster"] and f'og-site/sets/{lang}-{s["id"]}.jpg'
             if og: ctx["poster"].week(os.path.join(ctx["out"], og), s["n"][li], ONCE[lang].format(m=mins(s["min"])), [(d["n"][li], d["art"]) for d in ds])
             page(u, HR.brand(t["st"].format(**f)), t["sd"].format(**f),
-                 f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p>{acts(s)}'
+                 f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><div class="wkp"><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p>{acts(s)}'
                  f'<h2>{t["week"]}</h2><ul class="wkd">{wk}</ul><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p><div class="buy">{buy}</div>'
-                 f'<h2>{t["plan"]}</h2><p class="note">{t["plann"]}</p><ol class="mins">{plan}</ol>{rec}<h2>{t["keep_h"]}</h2><p>{t["keep"]}</p>'
+                 f'<h2 class="pg">{t["plan"]}</h2><p class="note">{t["plann"]}</p><ol class="mins">{plan}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]}</p><div class="pg">{rec}</div><p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div>'
                  f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{go(s)}</div>'
-                 f'<h2>{t["other"]}</h2><ul class="sets">{"".join(card(x) for x in sets if x is not s)}</ul><p class="note">{t["src"]}</p>',
+                 f'<div class="np"><h2>{t["other"]}</h2><ul class="sets">{"".join(card(x) for x in sets if x is not s)}</ul><p class="note">{t["src"]}</p></div>',
                  {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}, lang, alts(s["id"] + "/"), og and f'{ctx["base"]}/{og}')
             urls.append(u)
     return urls
