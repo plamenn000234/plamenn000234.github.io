@@ -100,7 +100,7 @@ HT = {
     "en": dict(h1="Recipes in grams, for four at home or eighty at the pass", q="How many are you cooking for?", at="At home", pro="In a professional kitchen",
                week="Week {w}: {n}", wp="Cook three dishes in one go on Sunday, {m} in all, and dinner is ready from Monday to Friday.", open="Open this week", all="See all 52 weeks",
                ph="{n} tech cards that follow your guests", pp="Grams, temperatures, HACCP points and 14 allergens on every card. Move the number and every line moves with it.", browse="Browse tech cards", event="Plan an event",
-               eat="{a} and {b}", days=["Sunday", "Mon", "Tue", "Wed", "Thu", "Fri"], buy="To buy for <span class=\"np\">2</span>", rest="and {n} more lines", shop="Whole shopping list", kcal="{k} kcal and {p} g of protein",
+               eat="{a} and {b}", days=["Sunday", "Mon", "Tue", "Wed", "Thu", "Fri"], buy="To buy for <span class=\"np\">4</span>", rest="and {n} more lines", shop="Whole shopping list", kcal="{k} kcal and {p} g of protein",
                nx="The next four weeks", nxp="Every week has three dinners, one shopping list and a cooking plan by the minute.", more="All ready weeks", single="{n} single recipes for home",
                ban="An event for <span class=\"np2\">80</span>", banp="Menus with quantities, an order list and a prep plan by the day.", bl=[("Wedding banquet", "/plan/wedding-banquet-120-guests/"), ("Buffet dinner", "/plan/buffet-dinner-100-guests/"), ("Canapé reception", "/plan/canape-reception-100-guests/"), ("All event planners", "/plan/")],
                cal="Work it out", calp="Kitchen calculators that open at once, no sign-up.",
@@ -110,7 +110,7 @@ HT = {
     "es": dict(h1="Recetas en gramos, para cuatro en casa u ochenta en el pase", q="¿Para cuántos cocinas?", at="En casa", pro="En una cocina profesional",
                week="Semana {w}: {n}", wp="Cocina tres platos de una vez el domingo, {m} en total, y la cena está lista de lunes a viernes.", open="Abrir esta semana", all="Ver las 52 semanas",
                ph="{n} fichas técnicas que siguen a tus comensales", pp="Gramos, temperaturas, puntos APPCC y 14 alérgenos en cada ficha. Cambia el número y cambia cada línea.", browse="Ver las fichas", event="Planificar un evento",
-               eat="{a} y {b}", days=["domingo", "lunes", "martes", "miércoles", "jueves", "viernes"], buy="Comprar para <span class=\"np\">2</span>", rest="y {n} líneas más", shop="Lista de la compra entera", kcal="{k} kcal y {p} g de proteína",
+               eat="{a} y {b}", days=["domingo", "lunes", "martes", "miércoles", "jueves", "viernes"], buy="Comprar para <span class=\"np\">4</span>", rest="y {n} líneas más", shop="Lista de la compra entera", kcal="{k} kcal y {p} g de proteína",
                nx="Las próximas cuatro semanas", nxp="Cada semana trae tres cenas, una lista de la compra y un plan de cocina minuto a minuto.", more="Todos los menús", single="{n} recetas sueltas para casa",
                ban="Un evento para <span class=\"np2\">80</span>", banp="Menús con cantidades, lista de pedido y plan de producción por días (en inglés).", bl=[("Banquete de boda", "/plan/wedding-banquet-120-guests/"), ("Cena bufé", "/plan/buffet-dinner-100-guests/"), ("Recepción con canapés", "/plan/canape-reception-100-guests/"), ("Todos los planificadores", "/plan/")],
                cal="Calcular", calp="Calculadoras de cocina que se abren al momento, sin registro.",
@@ -137,8 +137,9 @@ PRO_HEAD = '<script>try{if(+localStorage.getItem("tq-n")>12)document.documentEle
 dur = HR.mins
 
 
-def grams(g):
-    return f"{round(g / 10) / 100:g} kg" if g >= 1000 else f"{round(g / 5) * 5} g" if g >= 100 else f"{round(g)} g"
+def grams(g, lang="en"):
+    t = f"{round(g / 10) / 100:g} kg" if g >= 1000 else f"{round(g / 5) * 5} g" if g >= 100 else f"{round(g)} g"
+    return t.replace(".", ",") if lang != "en" else t
 
 
 def to_buy(s, li, n=6):
@@ -162,7 +163,7 @@ def stage(w, s, lang, ctx, first=True):
         tick += (f'<li class="tk"><p class="tks">{t["eat"].format(a=t["days"][a], b=t["days"][b])}</p><a href="{HR.address(ctx, d, lang)}"><img src="/img/big/{d["art"]}.webp" alt="" width="420" height="420" {h} decoding="async"><b>{e(d["n"][li])}</b></a>'
                  f'<p class="tkm">{dur(d["min"])}<span>{t["kcal"].format(k=d["nu"][3], p=d["nu"][0])}</span></p></li>')
     top, rest = to_buy(s, li)
-    lines = "".join(f'<li><span>{e(k)}</span><b data-h="{g:g}">{grams(g)}</b></li>' for k, g in top)
+    lines = "".join(f'<li><span>{e(k)}</span><b data-h="{g:g}">{grams(2 * g, lang)}</b></li>' for k, g in top)
     return (f'<div class="hm" data-week="{w}" data-src="/52-weeks/home-{lang}.json"><div class="hsay"><h2>{t["week"].format(w=w, n=e(s["n"][li]))}</h2><p>{t["wp"].format(m=dur(s["min"]))}</p><div class="acts"><a class="btn p" href="{url}">{t["open"]}</a><a class="btn" href="{Y.PATH[lang]}">{t["all"]}</a></div></div>'
             f'<ul class="tks4">{tick}<li class="tk buyt"><p class="tks">{t["buy"]}</p><ul class="bl">{lines}</ul><p class="tkm"><a href="{url}">{t["shop"]}</a><span>{t["rest"].format(n=rest)}</span></p></li></ul></div>')
 
