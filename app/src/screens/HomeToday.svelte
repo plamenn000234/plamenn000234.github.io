@@ -16,7 +16,7 @@
   import { eat, home, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
-  import { dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
+  import { dayOf, dayTitle, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
@@ -30,11 +30,12 @@
   const sentLeft = $derived(guest.v ? guest.v.l.length + guest.v.own.length - guest.v.done.length : 0);
   const now = new Date();
   const weekday = cap(now.toLocaleDateString(dloc(), { weekday: "long" })), date = now.toLocaleDateString(dloc(), { day: "numeric", month: "long" });
+  const late = now.getHours() >= 15;
   const w = $derived(wk.v), off = $derived(offset(w.start));
   const live = $derived(w.items.length > 0 && off <= 6);
   let L = $state.raw<WeekDish[]>([]);
   $effect(() => { void JSON.stringify(wk.v.items); void lang.v; let on = true; loadWeek().then((x) => { if (on) L = x; }).catch(() => {}); return () => { on = false; }; });
-  const tasks = $derived(live ? weekTasks(L, w.people).filter((t) => t.day === off).sort(byMeal(w)) : []);
+  const tasks = $derived(live ? weekTasks(L, w.people).filter((t) => t.day === off).sort(byMeal(w, late)) : []);
   const next = $derived.by(() => { void home.d; return live ? weekDishes().flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.day > off).map((m) => ({ r, day: m.day, l: w.items.some((k) => k.id === r.id && k.l?.includes(m.day)) }))).filter((x) => !x.r.home?.c).sort((a, b) => a.day - b.day || Number(b.l) - Number(a.l)).slice(0, 7) : []; });
   const sessionN = $derived(tasks.filter((t) => t.kind === "cook" && t.r.home).length);
   const got = $derived(new Set(w.done));
@@ -62,7 +63,8 @@
   <section class="ticket hang tk" aria-label={tx("Today")}>
     {#if live && tasks.length}
       {#if sessionN > 1 && !cooked}<div class="big"><b>{tx("Today you cook")}</b><p>{tasks.filter((t) => t.kind === "cook").map((t) => plainName(t.r)[0]).join(", ")}</p><Button kind="pri" icon="flame" href="#session">{tx("Cook minute by minute")}</Button>{#if left}<a class="al" href="#week?v=2">{tx("Shopping list")}: {left} {tx("left to buy")}</a>{/if}</div>
-      {:else if cooked}<div class="big"><b>{tx("The week is cooked")}</b><p>{tx("Pack it, write the day on every box, and you are free until dinner.")}</p><Button href="#week">{tx("Boxes and labels")}</Button></div>{/if}
+      {:else if cooked}<div class="big"><b>{tx("The week is cooked")}</b><p>{tx("Pack it, write the day on every box, and you are free until dinner.")}</p><Button href="#week">{tx("Boxes and labels")}</Button></div>
+      {:else if tasks.every((t) => t.kind === "warm" || t.kind === "thaw")}<div class="big"><b>{tx(dayTitle(tasks, got, late))}</b></div>{/if}
       <ul>{#each tasks as t (t.k)}{#if !(sessionN > 1 && t.kind === "cook" && t.r.home)}{@const sd = t.kind === "warm" ? sideOf(home.d, w, t.r.id) : null}{@const mw = t.kind === "warm" ? mealWord(w, t) : ""}<li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick(t.k)}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button><div><a href={taskHref(t)}><b>{plainName(t.r)[0]}</b><small>{mw ? cap(mw) + ". " : ""}{taskText(t)}</small></a>{#if sd}<a class="sd" href="#h-{sd.k}?p={t.n}">+ {loc(sd.n, lang.v)}<small>{minText(homeTime(sd).total)}</small></a>{/if}</div></li>{/if}{/each}</ul>
       {#if left && !cooked && sessionN < 2 && tasks.some((t) => t.kind === "cook" && !got.has(t.k))}<a class="al" href="#week?v=2">{tx("Shopping list")}: {left} {tx("left to buy")}</a>{/if}
     {:else if live && off < 0 && left}<div class="big"><b>{tx("Buy the food")}</b><p>{tx("You cook on")} {cookDay}. {left} {tx("left to buy")}.</p><Button kind="pri" href="#week?v=2">{tx("Shopping list")}</Button></div>
