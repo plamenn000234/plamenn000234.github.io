@@ -50,7 +50,13 @@ export function useUp(d: HomeData, key: string, left: number, have: string[], ea
 
 /** A set for this table: dishes that do not fit are replaced. `out` = [taken out, put in]; `ok` = false when nothing fits an evening. */
 export interface Fitted { r: string[]; out: [string, string][]; ok: boolean }
+let seen = new Map<string, Fitted>(), seenFor = "";
+/** The list, its filters and every card ask for the same set: worked out once for one answer. */
 export function fitSet(d: HomeData, s: HomeSet, eat: Eat): Fitted {
+  const k = eat.no + "|" + eat.al.join(); if (k !== seenFor) { seen = new Map(); seenFor = k; }
+  let f = seen.get(s.id); if (!f) seen.set(s.id, (f = work(d, s, eat))); return f;
+}
+function work(d: HomeData, s: HomeSet, eat: Eat): Fitted {
   const r: string[] = [...s.r], out: [string, string][] = []; let ok = true;
   if (eatsAll(eat)) return { r, out, ok };
   s.r.forEach((id, i) => {
