@@ -49,7 +49,7 @@
 45 | 3½ tbsp p | 5 | Sugar | Azúcar
 35 | 1 large | 3 | Shallot | Chalota | shallots
 12 | 3 clove | 3 | Garlic | Ajo
-1.5 | ½ tsp p | 6 | Black pepper | Pimienta negra
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 60 | 10 cm | 3 | Ginger | Jengibre
 18 | 4 tsp p | 6 | Sunflower oil | Aceite de girasol
 200 | 200 ml | 5 | Coconut water | Agua de coco | coconut water
@@ -202,6 +202,7 @@
 > 3+20 1,11,12,13 | Rinse the beans and add them. Simmer for 20 minutes. Season with the marjoram, sugar and salt and take out the bay leaves. | Enjuaga las alubias y añádelas. Cuece a fuego lento 20 minutos. Sazona con la mejorana, el azúcar y la sal y retira el laurel.
 @ Reheat in a pan with a little water until it bubbles for a few minutes. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos.
 + Rye bread | Pan de centeno
+! Sausages differ: check the pack for gluten, milk, mustard and celery. | Cada marca de salchichas es distinta: mira en el envase si llevan gluten, leche, mostaza o apio.
 
 === shchi | b643e3b5 | soup | Sauerkraut and beef soup | Sopa de chucrut con ternera
 350 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin

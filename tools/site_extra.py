@@ -348,7 +348,7 @@ def calc_body(key, lang, learn, e):
     T = C_TXT[key][lang]; l = T["l"]; t = lambda s: e(tr(s, lang))
     if key == "cost":
         return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10, "%")}</div>{fld("fc", l[2], 30, "%")}' \
-               f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h3>{l[6]}</h3>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
+               f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h2>{l[6]}</h2>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
     if key == "scale":
         return f'<div class="calc" data-calc="scale"><label class="f"><span>{l[0]}</span><textarea id="ing" rows="7" spellcheck="false">{e(T["ex"])}</textarea></label>' \
                f'<div class="g2">{fld("n0", l[1], 10, "", "1")}{fld("n1", l[2], 80, "", "1")}</div>' \
@@ -368,8 +368,8 @@ def calc_body(key, lang, learn, e):
         uo = [(f"{k}|{v}", t(n)) for n, k, v in UNITS]
         tbl = "".join(f'<tr><td>{t(n)}</td><td class="num" id="u{i}">–</td></tr>' for i, (n, _, _) in enumerate(UNITS))
         return f'<div class="calc" data-calc="conv"><div class="g2">{fld("a", l[0], 1)}{sel("u", l[1], uo, 8)}</div>{sel("d", l[2], [(d, t(n) + f" · {d:g} g/ml") for n, d in DENS], 6)}' \
-               f'<table class="ing"><tbody>{tbl}</tbody></table><h3>{l[3]}</h3>{fld("t", l[3], 180)}{outs([("f1", l[4], "°F"), ("f2", l[5], "°C")])}' \
-               f'<h3>{l[6]}</h3>{fld("eg", l[6], 6)}{outs([("e1", l[7], "g"), ("e2", l[8], "g"), ("e3", l[9], "g")])}</div>'
+               f'<table class="ing"><tbody>{tbl}</tbody></table><h2>{l[3]}</h2>{fld("t", l[3], 180)}{outs([("f1", l[4], "°F"), ("f2", l[5], "°C")])}' \
+               f'<h2>{l[6]}</h2>{fld("eg", l[6], 6)}{outs([("e1", l[7], "g"), ("e2", l[8], "g"), ("e3", l[9], "g")])}</div>'
     if key == "pans":
         po = [(a, n) for n, a in PANS] + [("r", l[6])]
         return f'<div class="calc" data-calc="pans"><div class="g2"><div>{sel("a", l[0], po, 1)}{fld("da", l[2], 240, "mm")}</div><div>{sel("b", l[1], po, 3)}{fld("db", l[2], 260, "mm")}</div></div>' \
@@ -394,7 +394,7 @@ def calc_body(key, lang, learn, e):
         opts = [(i, p) for i, p in enumerate(T["p"])]
         tm = lambda id_, label, val: f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="time" value="{val}"></span></label>'
         return f'<div class="calc" data-calc="cool" data-c=\'{json.dumps(COOL_P)}\' data-st=\'{json.dumps(T["st"], ensure_ascii=False)}\'>{sel("p", l[0], opts)}{tm("t0", l[1], "14:00")}' \
-               f'{outs([("o1", l[2], "°C"), ("o2", l[4], ""), ("o3", l[3], "°C"), ("o4", l[4], "")])}<h3>{l[5]}</h3>' \
+               f'{outs([("o1", l[2], "°C"), ("o2", l[4], ""), ("o3", l[3], "°C"), ("o4", l[4], "")])}<h2>{l[5]}</h2>' \
                f'<div class="g2">{tm("t1", l[6], "15:10")}{fld("c1", l[7], 38, "°C")}</div>' \
                f'<div class="outs"><div><span>{l[8]}</span><b id="o5" style="font-size:17px">–</b></div><div><span>{l[9]}</span><b id="o6">–</b><i>°C/h</i></div></div></div>'
     if key == "done":
@@ -436,7 +436,7 @@ f.addEventListener('input',function(ev){C[k](ev)});f.addEventListener('change',f
 
 EXTRA_CSS = """
 .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;max-width:720px}
-.calc h3{margin:8px 0 0}.g2{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}.g2>div{display:grid;gap:12px;align-content:start}
+.calc h2{font-size:17px;margin:8px 0 0}.g2{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}.g2>div{display:grid;gap:12px;align-content:start}
 label.f{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:600}label.f .in{display:flex;align-items:center;gap:8px}label.f i{font-style:normal;color:var(--muted)}
 label.f textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}label.f input,label.f select{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
 .outs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.outs div{background:var(--accs);border-radius:12px;padding:10px 12px}.outs span{display:block;font-size:13px;color:var(--muted)}.outs b{font-size:22px;font-variant-numeric:tabular-nums}.outs i{font-style:normal;margin-left:4px;color:var(--muted)}
@@ -817,7 +817,7 @@ def build(ctx):
     for key, D in (("schools", SCHOOLS), ("teams", TEAMS)):
         for lang in LANGS:
             T = D[lang]
-            fs = "".join(f'<div class="card"><h3 style="margin-top:0">{h.format(n=n_rec, m=n_mod)}</h3><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
+            fs = "".join(f'<div class="card"><h2 style="margin-top:0;font-size:17px">{h.format(n=n_rec, m=n_mod)}</h2><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
             subj = "Toquebook%20for%20schools" if key == "schools" else "Toquebook%20kitchen%20pilot"
             prog = f'<p><a class="btn" href="/learn/">{PROG_LINK[lang]}</a></p>' if key == "schools" else ""
             if key == "schools" and learn.get("syl"):

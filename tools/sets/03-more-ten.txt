@@ -282,7 +282,7 @@
 > 10+0 8 | Take the beef out and slice it across the grain. Take out the thyme and bay leaves, stir in the mustard and boil the sauce for 5 minutes. Put the slices back. | Saca la carne y córtala en lonchas a contrafibra. Retira el tomillo y el laurel, incorpora la mostaza y deja que la salsa hierva 5 minutos. Vuelve a poner las lonchas.
 @ Reheat the slices covered in their sauce until steaming all through. | Recalienta las lonchas tapadas en su salsa hasta que humeen por completo.
 + Mashed potatoes or soft rolls | Puré de patatas o panecillos
-! Mustard often contains sulphites. Check the label. | La mostaza suele llevar sulfitos. Revisa la etiqueta.
+! Mustard and beer often contain sulphites. Check the labels. | La mostaza y la cerveza suelen llevar sulfitos. Revisa las etiquetas.
 
 === brunswick | feb161b4 | hotpot | Brunswick stew with chicken and corn | Guiso Brunswick de pollo y maíz
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
@@ -402,7 +402,7 @@
 8 | 2 clove | 3 | Garlic | Ajo
 8 | 2 cm | 3 | Ginger | Jengibre
 2.5 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
-1.5 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
 1.5 | ½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
 2.3 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce
 200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
