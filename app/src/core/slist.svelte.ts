@@ -4,7 +4,7 @@
 import { Persisted, KEYS } from "./store.svelte";
 import { api, ApiError, track } from "./cloud.svelte";
 import { byId } from "./catalog";
-import { fmtQU } from "./util";
+import { appBase, fmtQU } from "./util";
 import { toast } from "./ui.svelte";
 import { lang, t as tx } from "./i18n.svelte";
 import { buyText, prodName } from "./home";
@@ -20,7 +20,7 @@ if (guest.v && (!guest.v.id || !Array.isArray(guest.v.l) || !Array.isArray(guest
 
 /** What the screens say about the link: ok, off = no connection, gone = closed by its owner or two months without a change. */
 export const listNet = $state<{ s: "" | "ok" | "off" | "gone" }>({ s: "" });
-export const listUrl = (id: string) => location.origin + location.pathname + "#list-" + id;
+export const listUrl = (id: string) => appBase() + "#list-" + id;
 
 /** The lines of this week as the other phone shows them: names and amounts in the language and measures of this one. */
 export function weekLines(): Line[] {

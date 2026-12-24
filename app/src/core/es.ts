@@ -2211,7 +2211,7 @@ export const ES: Record<string, string> = {
 "Written from our tech cards in plain words, for 4 portions. Calories are an estimate from the ingredients. Check the labels of what you buy for allergens.": "Escrito a partir de nuestras fichas técnicas en palabras sencillas, para 4 raciones. Las calorías son una estimación según los ingredientes. Revisa los alérgenos en las etiquetas de lo que compras.",
 "Home": "Inicio",
 "Ready sets for the week": "Menús listos para la semana",
-"Twenty-six sets of three dishes in plain words: a shopping list, one cooking session planned minute by minute, dinner for five evenings.": "Veintiséis menús de tres platos en palabras sencillas: lista de la compra, una sesión de cocina planificada minuto a minuto y cena para cinco noches.",
+"Ready sets of three dishes in plain words: a shopping list, one cooking session planned minute by minute, dinner for five evenings.": "Menús listos de tres platos en palabras sencillas: lista de la compra, una sesión de cocina planificada minuto a minuto y cena para cinco noches.",
 "Cooking at home?": "¿Cocinas en casa?",
 "Settings, Where you cook: My week and the whole recipe library come to the front.": "Ajustes, Dónde cocinas: Mi semana y toda la biblioteca de recetas pasan al frente.",
 "Mark allergens, meat or fish once and the sets change to fit. Any dish can be swapped, and the shopping list follows.": "Marca una vez alérgenos, carne o pescado y los menús se adaptan. Puedes cambiar cualquier plato y la lista de la compra se ajusta.",
@@ -2474,4 +2474,7 @@ export const ES: Record<string, string> = {
 "Its owner stopped sharing it, or nobody used it for 60 days. Ask for a new link.": "Quien la creó dejó de compartirla o nadie la usó en 60 días. Pide un enlace nuevo.",
 "Check the connection and try again.": "Comprueba la conexión y prueba otra vez.",
 "25 g of protein": "25 g de proteína",
+"My week, Shopping: send a link and tick the list from two phones. The other person needs no account.": "Mi semana, Compras: envía un enlace y marcad la lista desde dos móviles. La otra persona no necesita cuenta.",
+"Four sets for January": "Cuatro menús para enero",
+"More protein, meatballs three ways, beans and lentils, three pots of soup. That makes thirty sets.": "Más proteína, albóndigas de tres maneras, alubias y lentejas, tres ollas de sopa. Ya son treinta menús.",
 };
