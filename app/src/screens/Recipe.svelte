@@ -423,9 +423,11 @@
     .pass div.k { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 6px 4px; }
     .pass div.k .algs { padding-top: 0; }
     .pass div.alg:has(.algs) dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .acts { margin-top: 10px; gap: 8px; flex-wrap: nowrap; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+    /* a long label or a large phone font moves the last buttons to a second row instead of running out of the button */
+    .acts { margin-top: 10px; gap: 8px; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: max-content; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
     .cookb { padding: 0 12px 0 8px; font-size: 14px; } .rb { flex: none; }
-    @media (max-width: 380px) { .acts > :global(:first-child svg) { display: none; } }
+    @media (max-width: 400px) { .acts > :global(:first-child svg) { display: none; } }
+    @media (max-width: 380px) { .acts { gap: 6px; } .acts > :global(:first-child) { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
     .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
     .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .comp h3 { margin: 0 0 4px; }
