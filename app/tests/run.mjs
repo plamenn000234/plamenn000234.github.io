@@ -1354,6 +1354,21 @@ await test("my shift: the prep plan and an open cooling log on Today, with work 
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("tools for a home cook: cups, oven and steak first, a tin in cm or inches, no kitchen words", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#tools"); await ready(p);
+  assert((await p.locator("section h2").first().innerText()) === "For a home kitchen", "home tools are not first");
+  assert(await p.locator("a.tile[href='#tool-pans']").count() === 1, "a tool shows twice");
+  await p.click("a.tile[href='#tool-pans']"); await p.waitForSelector("h1:has-text('Change the tin size')");
+  const body = p.locator(".tool-body"); await body.locator("select").first().waitFor();
+  assert(/1\.32/.test(await body.innerText()) && /661/.test(await body.innerText()), "20 to 23 cm is 1.32"); assert(!/GN/.test(await body.innerText()), "gastronorm at home");
+  await body.locator("select").nth(1).selectOption({ label: "Square or rectangle, my size" }); await body.locator("input").nth(0).fill("20"); await body.locator("input").nth(1).fill("20");
+  assert(/1\.27/.test(await body.innerText()), "a 20 cm square for a 20 cm round tin is 1.27");
+  await p.click("button:has-text('Pin to the top')"); await p.goto(BASE + "#tools"); await p.waitForSelector("section h2:has-text('Pinned')");
+  const u = await page({ init: () => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-region", '"us"'); } }); await u.goto(BASE + "#tool-pans"); await u.waitForSelector("h1:has-text('Change the pan size')");
+  await u.waitForFunction(() => /1\.27/.test(document.querySelector(".tool-body").innerText)); // 8 to 9 inches
+  assert(p.errors.length + u.errors.length === 0, p.errors.concat(u.errors).join("; ")); await noHScroll(p);
+});
+
 await test("new tools: converter, pans, gross & net, ratios, par, oven, thawing, sugar, shelf life", async () => {
   const p = await page(); await p.goto(BASE + "#tools"); await ready(p);
   const cases = [["convert", ["125", "g"]], ["pans", ["0.48", "1,153"]], ["trim", ["8.8", "1.2"]], ["ratios", ["333"]], ["par", ["6.6", "9.6"]], ["oven", ["160", "355", "4"]], ["thaw", ["2.1 days", "5 h"]], ["pastry", ["250", "1,250"]], ["shelf", ["3"]]];
