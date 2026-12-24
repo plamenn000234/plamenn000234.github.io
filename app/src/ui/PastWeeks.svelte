@@ -4,13 +4,13 @@
   import { home, cookAgain, weeks, wk, type PastWeek } from "../core/weekState.svelte";
   import { byId } from "../core/catalog";
   import { loc } from "../core/home";
-  import { dayOf, offset, plainName } from "../core/week";
+  import { dayOf, isOver, plainName } from "../core/week";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   let all = $state(false), arm = $state("");
   const names = (p: PastWeek) => p.items.map((x) => { const h = x.s && home.d?.r[x.id], r = byId.get(x.id); return h ? loc(h.n, lang.v) : r ? plainName(r)[0] : ""; }).filter(Boolean).join(", ");
   function again(p: PastWeek) {
-    if (wk.v.items.length && offset(wk.v.start) <= 6 && arm !== p.start) { arm = p.start; setTimeout(() => (arm = ""), 4000); return; }
+    if (wk.v.items.length && !isOver(wk.v) && arm !== p.start) { arm = p.start; setTimeout(() => (arm = ""), 4000); return; }
     cookAgain(p); toast.show(tx("Your week is set")); router.go("#week");
   }
 </script>

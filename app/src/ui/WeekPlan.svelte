@@ -14,7 +14,7 @@
   import { weekLabelsPdf } from "../core/pdfs";
   import { homeTime, loc, session } from "../core/home";
   import { home, toBuy, wk } from "../core/weekState.svelte";
-  import { DAYS, boxes, dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
+  import { DAYS, boxes, dayOf, isOver, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
   import { byMeal, mealWord, por, sideOf, taskHref, taskText, weekday } from "../core/weekText";
   let { L, onshop }: { L: WeekDish[]; onshop: () => void } = $props();
   const w = $derived(wk.v), off = $derived(offset(w.start)), got = $derived(new Set(w.done));
@@ -54,8 +54,8 @@
 {#if buy.n && !cooked && off <= 0}<section class="pd" class:ticket={act === "shop"} class:done={!buy.left}><div class="h"><span class="ic"><Icon name={buy.left ? "tab-order" : "check"} size={20} /></span><h2>{tx("Buy the food")}<small>{buy.left ? tx("before") + " " + weekday(w.start, 0) + ", " + buy.left + " " + tx(buy.left === 1 ? "product" : "products") : tx("everything is bought")}</small></h2>{#if act !== "shop"}<button class="mini" onclick={onshop}>{tx("List")}</button>{/if}</div>
   {#if act === "shop"}<Button kind="pri" onclick={onshop}>{tx("Shopping list")}</Button>{/if}</section>{/if}
 {#each ahead as x (x.d)}{@render one(x)}{/each}
-{#if off <= 6 && (sup === "app" || sup === "push")}<label class="rm"><span><b>{tx("Remind me")}</b><small>{tx("To buy the day before, to cook, and to move the next box from the freezer to the fridge")}</small></span><input type="checkbox" role="switch" checked={cloud.a.rem.on && cloud.a.rem.week !== false} onchange={remind} /></label>{/if}
-{#if box.length && off <= 6}<section class="card bxs"><h2>{tx("Boxes to label")}</h2><p class="note">{tx("Cool within 2 hours, then pack")}.</p>
+{#if !isOver(w) && (sup === "app" || sup === "push")}<label class="rm"><span><b>{tx("Remind me")}</b><small>{tx("To buy the day before, to cook, and to move the next box from the freezer to the fridge")}</small></span><input type="checkbox" role="switch" checked={cloud.a.rem.on && cloud.a.rem.week !== false} onchange={remind} /></label>{/if}
+{#if box.length && !isOver(w)}<section class="card bxs"><h2>{tx("Boxes to label")}</h2><p class="note">{tx("Cool within 2 hours, then pack")}.</p>
   <ul class="bx">{#each box as b (b.r.id + b.day)}<li><DayDot date={dayOf(w.start, b.day)} /><span><b>{plainName(b.r)[0]}</b><small>{tx(b.how === "fridge" ? "Fridge" : "Freezer")}, {por(b.n)}</small></span></li>{/each}</ul>
   <Button icon="tool-label" onclick={() => makePdf("Labels_My_week.pdf", () => weekLabelsPdf(box, w.start))}>{tx("Print labels")}</Button></section>{/if}
 <p class="note">{tx("Times come from the storage note on each card, with a home limit: cooked dishes 3 days, fish 2 days, dishes with rice 1 day. Keep the fridge at 5 °C or colder. If food looks or smells wrong, throw it away.")}</p>

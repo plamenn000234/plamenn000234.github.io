@@ -10,7 +10,7 @@
   import { minText } from "../core/cardinfo";
   import { eat, home, nextStart, useSet, wk } from "../core/weekState.svelte";
   import { manyStocks, SET_DAYS, buyText, loc, session, shopping, prodName } from "../core/home";
-  import { dayOf } from "../core/week";
+  import { dayOf, isOver } from "../core/week";
   import { router } from "../core/router.svelte";
   import { settled } from "../core/backstack";
   import { toast } from "../core/ui.svelte";
@@ -37,7 +37,7 @@
   let arm = $state(false);
   function use() {
     if (!s) return;
-    if (wk.v.items.length && (wk.v.set !== s.id || wk.v.items.map((x) => x.id).join() !== ids.join()) && !arm) { arm = true; setTimeout(() => (arm = false), 4000); return; }
+    if (wk.v.items.length && !isOver(wk.v) && (wk.v.set !== s.id || wk.v.items.map((x) => x.id).join() !== ids.join()) && !arm) { arm = true; setTimeout(() => (arm = false), 4000); return; }
     useSet(s, people, ids); toast.show(tx("Your week is set")); router.go("#week");
   }
 </script>

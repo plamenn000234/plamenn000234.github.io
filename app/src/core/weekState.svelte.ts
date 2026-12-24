@@ -1,7 +1,7 @@
 // The cook's week (bb-week): saved on the device and synced like orders.
 import { Persisted, KEYS } from "./store.svelte";
 import { byId, detail, type Detail, type Recipe } from "./catalog";
-import { asHome, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
+import { asHome, isOver, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
 import { tally } from "./kitchen.svelte";
@@ -88,16 +88,17 @@ export const setSide = (id: string, sd: string) => edit(() => { const it = wk.v.
 export function toggleExtra(id: string) {
   const h = home.d?.r[id]; if (!h) return;
   if (inWeek(id)) { toggleWeek(id); return; }
-  if (offset(wk.v.start) > 6) newWeek();
+  if (isOver(wk.v)) newWeek();
   const n = Math.max(1, Math.min(5, Math.floor((h.kp || 48) / 24)));
   edit(() => { wk.v.items = [...wk.v.items, { id, days: Array.from({ length: n }, (_, i) => i + 1), s: 1 }]; }); track("week:extra");
 }
-export const inWeek = (id: string) => wk.v.items.some((x) => x.id === id);
+export const inWeek = (id: string) => !isOver(wk.v) && wk.v.items.some((x) => x.id === id);
+export const dropDish = (id: string) => edit(() => { wk.v.items = wk.v.items.filter((x) => x.id !== id); wk.v.done = wk.v.done.filter((k) => !k.startsWith(id + ".")); });
 /** Puts a dish into the week on the evenings that suit it, or takes it out. True when it was added. */
 export function toggleWeek(id: string) {
   const r = byId.get(id); if (!r) return false;
-  if (inWeek(id)) { edit(() => { wk.v.items = wk.v.items.filter((x) => x.id !== id); wk.v.done = wk.v.done.filter((k) => !k.startsWith(id + ".")); }); return false; }
-  if (offset(wk.v.start) > 6) newWeek(); // last week is over: start a new one
+  if (inWeek(id)) { dropDish(id); return false; }
+  if (isOver(wk.v)) newWeek(); // last week is over: start a new one
   wk.v.items.push({ id, days: suggestDays(r, wk.v.items, (x) => byId.get(x)) });
   wk.save(); track("week:add"); return true;
 }

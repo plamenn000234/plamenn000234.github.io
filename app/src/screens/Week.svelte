@@ -13,14 +13,14 @@
   import { router } from "../core/router.svelte";
   import { wk, edit, loadWeek, newWeek, cookAgain, eat, home } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
-  import { dayOf, offset, plainName, type WeekDish } from "../core/week";
+  import { dayOf, isOver, plainName, type WeekDish } from "../core/week";
   const w = $derived(wk.v);
   home.load().catch(() => {});
   // #week?v=1 opens the dishes, v=2 the shopping list; the tabs change it from there
   let view = $derived(Math.min(2, Number(router.route.q.get("v")) || 0));
   let L = $state.raw<WeekDish[] | null>(null);
   $effect(() => { void JSON.stringify(wk.v.items); void lang.v; let live = true; loadWeek().then((x) => { if (live) L = x; }); return () => { live = false; }; });
-  const has = $derived(w.items.length > 0), over = $derived(has && offset(w.start) > 6);
+  const has = $derived(w.items.length > 0), over = $derived(has && isOver(w));
   const show = (i: number) => { view = i; scrollTo({ top: 0, behavior: "instant" }); };
   let set = $state(false), arm = $state(false);
   function fresh() { if (!arm) { arm = true; setTimeout(() => (arm = false), 3000); return; } arm = false; newWeek(); view = 0; }

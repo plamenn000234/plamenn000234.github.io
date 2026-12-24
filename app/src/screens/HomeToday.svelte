@@ -16,7 +16,7 @@
   import { eat, home, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
-  import { dayOf, dayTitle, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
+  import { dayOf, dayTitle, isOver, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
@@ -32,7 +32,7 @@
   const weekday = cap(now.toLocaleDateString(dloc(), { weekday: "long" })), date = now.toLocaleDateString(dloc(), { day: "numeric", month: "long" });
   const late = now.getHours() >= 15;
   const w = $derived(wk.v), off = $derived(offset(w.start));
-  const live = $derived(w.items.length > 0 && off <= 6);
+  const live = $derived(w.items.length > 0 && !isOver(w));
   let L = $state.raw<WeekDish[]>([]);
   $effect(() => { void JSON.stringify(wk.v.items); void lang.v; let on = true; loadWeek().then((x) => { if (on) L = x; }).catch(() => {}); return () => { on = false; }; });
   const tasks = $derived(live ? weekTasks(L, w.people).filter((t) => t.day === off).sort(byMeal(w, late)) : []);

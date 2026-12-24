@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 vi.hoisted(() => { (globalThis as any).location ??= { href: "http://localhost/v3/", hash: "" }; });
 import { readFileSync } from "fs";
 import type { Recipe, Detail } from "../../src/core/catalog";
-import { boxes, dayTitle, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
+import { boxes, dayTitle, isOver, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
 import { setRegion } from "../../src/core/region";
 import { weekReminders } from "../../src/core/weekRemind";
 import { spoons } from "../../src/core/util";
@@ -104,5 +104,15 @@ describe("the heading of a day", () => {
     const day = [t("a", "warm"), t("b", "warm"), t("c", "thaw")];
     expect(dayTitle(day, new Set(), false)).toBe("Eat today"); expect(dayTitle(day, new Set(["a"]), true)).toBe("Tonight");
     expect(dayTitle(day, new Set(["a", "b"]), true)).toBe("For tomorrow"); expect(dayTitle(day, new Set(["a", "b", "c"]), true)).toBe("Done for today");
+  });
+});
+
+describe("the week is over", () => {
+  const w = (...d: number[][]) => ({ start: "2027-01-03", items: d.map((days) => ({ days })) }), at = (d: string) => new Date(d + "T12:00");
+  it("the day after its last evening, not a week later", () => {
+    expect(isOver(w([2, 4], [3, 5], [1, 2]), at("2027-01-08"))).toBe(false); // Friday, the last dinner
+    expect(isOver(w([2, 4], [3, 5], [1, 2]), at("2027-01-09"))).toBe(true); // Saturday: time to choose the next one
+    expect(isOver(w([6]), at("2027-01-09"))).toBe(false);
+    expect(isOver(w(), at("2027-01-03"))).toBe(false); expect(isOver(w(), at("2027-01-04"))).toBe(true);
   });
 });

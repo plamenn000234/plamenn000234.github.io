@@ -122,3 +122,5 @@ export const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).p
 export function nextSunday(now = new Date()) { const t = new Date(now); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return iso(t); }
 /** Days from the cooking day to a date (today): -1 = tomorrow is the cooking day. */
 export const offset = (start: string, now = new Date()) => Math.round((+new Date(iso(now) + "T12:00:00") - +new Date(start + "T12:00:00")) / 864e5);
+/** The last evening of the week is behind: what comes now belongs to the next one. */
+export const isOver = (w: { start: string; items: { days: number[] }[] }, now = new Date()) => offset(w.start, now) > Math.max(0, ...w.items.flatMap((x) => x.days));
