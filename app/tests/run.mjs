@@ -678,6 +678,13 @@ await test("all home dishes: find by a product, filter, put into the week as a h
   await p.click(".seg button:has-text('Breakfast and sweet')"); await p.waitForSelector("li:has-text('energy balls')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("at home: home dishes come first in every search, at work the library stays as it was", async () => {
+  const p = await page(); await p.goto(BASE + "#recipes?q=leek"); await ready(p); await p.waitForSelector(".list .row"); assert(await p.locator(".hh").count() === 0, "home dishes at work");
+  await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.goto(BASE + "#today"); await p.reload(); await p.goto(BASE + "#recipes?q=leek"); await p.waitForSelector(".hh"); assert(await p.locator(".hh").count() <= 3 && await p.locator(".list .row").count() > 20, "home dishes and the library"); await noHScroll(p);
+  await p.goto(BASE + "#recipes-have"); await p.fill("#pq", "chicken"); await p.click(".any"); await p.waitForSelector(".hh:has-text('Uses 1 of 1')"); await p.locator(".hh").first().click(); await p.waitForSelector("ol"); assert(p.url().includes("#h-"), p.url());
+  await p.goto(BASE + "#week"); await p.click(".al"); await p.waitForSelector("h1:has-text('All home dishes')"); await p.goto(BASE + "#today"); await p.goto(BASE + "#dinners?q=oats"); await p.waitForSelector(".seg button[aria-pressed='true']:has-text('Breakfast'), .seg [aria-checked='true']:has-text('Breakfast'), .page li:has-text('oats')"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("shopping list: your own lines, what has run out at home, and they stay for the next week", async () => {
   const p = await page(); await p.goto(BASE + "#set-comfort"); await ready(p); await p.click("text=Use this week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".hm button");
   const left = async () => Number((await p.locator(".shop [role=status]").innerText()).match(/^\d+/)[0]), n = await left(), home = await p.locator(".hm button").count();

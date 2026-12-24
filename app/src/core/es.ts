@@ -2490,4 +2490,5 @@ export const ES: Record<string, string> = {
 "Dinners": "Cenas",
 "What is in the fridge?": "¿Qué hay en la nevera?",
 "Type a product, such as chicken or leek, and see every home dish that uses it. One tap puts it into your week.": "Escribe un producto, como pollo o puerro, y verás todos los platos de casa que lo llevan. Un toque lo añade a tu semana.",
+"Home dishes": "Platos de casa",
 };

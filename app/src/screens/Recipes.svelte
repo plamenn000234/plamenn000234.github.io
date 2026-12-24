@@ -1,6 +1,8 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   import RecipeRow from "../ui/RecipeRow.svelte";
+  import HomeHits from "../ui/HomeHits.svelte";
+  import { who } from "../core/who.svelte";
   import Seg from "../ui/Seg.svelte";
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -26,6 +28,7 @@
   const arg = $derived(router.route.arg);
   const onlyFav = $derived(arg === "fav");
   const haveMode = $derived(arg === "have");
+  const useText = (h: { hit: number; miss: number }) => `${tx("Uses")} ${h.hit} ${tx("of")} ${pantry.v.length}` + (h.miss ? ` · ${h.miss} ${tx("more to get")}` : " · " + tx("nothing else to buy"));
   const onlyNew = $derived(arg === "new");
   let drop = $state<Drop | null>(null);
   latestDrop().then((d) => (drop = d));
@@ -125,13 +128,15 @@
   {#if haveMode}
     {#if !pantry.v.length}<Empty art="search" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
     {:else}
+      {#if who.home}<HomeHits ids={haves.map((h) => h.r.id)} note={(id) => { const h = haves.find((x) => x.r.id === id); return h ? useText(h) : ""; }} />{/if}
       <p class="count note">{haves.length.toLocaleString("en")} {tx(haves.length === 1 ? "recipe" : "recipes")} {tx("use your products")}</p>
       {#if haves.length}
-        <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow dense r={h.r} hint={`${tx("Uses")} ${h.hit} ${tx("of")} ${pantry.v.length}` + (h.miss ? ` · ${h.miss} ${tx("more to get")}` : " · " + tx("nothing else to buy"))} />{/each}</div>
+        <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow dense r={h.r} hint={useText(h)} />{/each}</div>
         {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{haves.length - shown})</Button></div>{/if}
       {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
   {:else if browsing}
+    {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} />{/if}
     <p class="count note">{list.length.toLocaleString("en")} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} />{/each}</div>

@@ -18,6 +18,8 @@
   $effect(() => { kept.q = q; kept.on = [...on]; kept.part = part; });
   const mine = $derived(Object.entries(home.d?.r || {}).filter(([, h]) => !!h.c === (part === 1) && fits(h, eat.v)));
   const found = $derived.by(() => { const d = home.d; return d ? findHome(mine, q, lang.v).map((x) => ({ ...x, h: d.r[x.id], min: homeTime(d.r[x.id]).total })) : []; });
+  // a search that came with the address and has no dinner in it: show the breakfasts and sweets at once
+  home.load().then((d) => { if (!q || part) return; const hit = findHome(Object.entries(d.r), q, lang.v); if (hit.length && hit.every((x) => d.r[x.id].c)) part = 1; }).catch(() => {});
   const pass = (x: (typeof found)[number], f: number[]) => f.every((i) => SHOW[i][1](x.h, x.min));
   const rows = $derived(found.filter((x) => pass(x, on)).sort((a, b) => (on.includes(0) ? b.h.nu[0] - a.h.nu[0] : 0) || a.min - b.min));
   const n = $derived(wk.v.items.length);
