@@ -22,7 +22,11 @@
   import { lifeConsent } from "../core/life";
   import { observeSync } from "../core/observe";
   import { tour } from "../core/tour.svelte";
+  import { guest, syncList } from "../core/slist.svelte";
   home.load().catch(() => {});
+  // a list ticked from two phones: ask what the other one bought, so "left to buy" is true
+  if (wk.v.sh) syncList("week"); const sent = guest.v && guest.v.id !== wk.v.sh?.id && Date.now() - guest.v.at < 14 * 864e5; if (sent) syncList("guest");
+  const sentLeft = $derived(guest.v ? guest.v.l.length + guest.v.own.length - guest.v.done.length : 0);
   const now = new Date();
   const weekday = cap(now.toLocaleDateString(dloc(), { weekday: "long" })), date = now.toLocaleDateString(dloc(), { day: "numeric", month: "long" });
   const w = $derived(wk.v), off = $derived(offset(w.start));
@@ -69,6 +73,8 @@
 
   {#if news.show && !wk.v.set && day2 && !tour.on && !ask}<section class="nw"><p><b>{tx(NEWS[0].items[0][0])}</b> {tx(NEWS[0].items[0][1])}</p><Button small onclick={() => news.done()}>{tx("Got it")}</Button></section>{/if}
   {#if ask}<section class="nw ask"><p><b>{tx("Help make Toquebook better?")}</b> {tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</p><div class="acts"><Button small kind="pri" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</Button><Button small onclick={() => answerStats(false)}>{tx("No, thanks")}</Button></div></section>{/if}
+
+  {#if sent && guest.v}<section class="sec"><a class="ln" href="#list-{guest.v.id}"><Icon name="tab-order" size={20} /><span><b>{tx("Shared list")}</b><small>{sentLeft > 0 ? sentLeft + " " + tx("left to buy") : tx("Everything is in the basket")}</small></span><Icon name="fwd" size={16} /></a></section>{/if}
 
   {#if home.d && two.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each two as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 

@@ -678,6 +678,32 @@ await test("shopping list: your own lines, what has run out at home, and they st
   assert(await p.locator(".shop li:has-text('Coffee')").count() === 0, "bought coffee came back"); const all = await p.locator(".rm").count(); await p.locator(".shop li:has-text('Milk') .rm").click(); assert(await p.locator(".rm").count() === all - 1, "a line cannot be removed"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("shopping list for two: a link without an account, ticks from both phones, offline, closed by its owner", async () => {
+  const a = await page(); await a.goto(BASE + "#set-comfort"); await ready(a); await a.click("text=Use this week"); await a.waitForSelector("text=Buy the food"); await a.click(".seg button:has-text('Shopping')"); await a.waitForSelector(".hm button");
+  await a.fill(".add input", "Coffee"); await a.press(".add input", "Enter"); await a.locator(".shop li button").first().click();
+  const count = async (p) => (await p.locator(".shop [role=status]").first().innerText()).trim();
+  const li = (p, n) => p.locator(".shop li").filter({ has: p.locator("span", { hasText: new RegExp("^" + n + "$") }) }), names = (p) => p.locator(".shop li:not(.got) span").allInnerTexts();
+  await a.click(".two"); await a.click("text=Create the link"); await a.waitForSelector("dialog .u"); const url = "http://" + (await a.locator("dialog .u").innerText()).trim(); assert(/#list-[\w-]{16}$/.test(url), "link: " + url);
+  if (SHOTS) await a.screenshot({ path: SHOTS + "/list-share.png" }); await a.click("dialog .x"); await a.waitForSelector("text=Shared list");
+  // the second phone: no account, no tour, the same list with the same ticks
+  const b2 = await page({ tour: true }); await b2.goto(url); await b2.waitForSelector(".shop li"); assert(await b2.locator(".tour").count() === 0, "the tour covers the list"); await noHScroll(b2);
+  assert(await count(a) === await count(b2), "counts differ: " + await count(a) + " / " + await count(b2)); assert(String(await names(a)) === String(await names(b2)), "lines differ");
+  if (SHOTS) await b2.screenshot({ path: SHOTS + "/list-guest.png", fullPage: true });
+  const [one, two] = await names(b2);
+  await li(b2, one).locator("button").first().click(); await b2.fill(".add input", "Tea"); await b2.press(".add input", "Enter");
+  await a.waitForSelector(`.got:has-text('${one}')`, { timeout: 12000 }); await li(a, "Tea").waitFor({ timeout: 12000 });
+  // no connection on the second phone: it goes on, and both sets of ticks are there afterwards
+  await b2.context().setOffline(true); await li(b2, two).locator("button").first().click(); await b2.waitForSelector("text=No connection. Your ticks are kept"); await li(a, "Tea").locator("button").first().click(); await a.waitForSelector(".got:has-text('Tea')");
+  await b2.context().setOffline(false); await b2.waitForSelector(".got:has-text('Tea')", { timeout: 15000 }); await a.waitForSelector(`.got:has-text('${two}')`, { timeout: 15000 }); await a.waitForTimeout(500);
+  assert(await count(a) === await count(b2), "counts differ after offline"); assert((await b2.locator(".got span").allInnerTexts()).sort().join() === (await a.locator(".got span").allInnerTexts()).sort().join(), "baskets differ");
+  // the owner's own link opens the week; the next week keeps the link and what was not bought
+  await a.goto(url); await a.waitForSelector(".two:has-text('Shared list')");
+  await a.goto(BASE + "#set-curry"); await a.click("text=Use this week"); await a.click("text=Replace the week you have"); await a.waitForSelector("text=Buy the food"); await a.click(".seg button:has-text('Shopping')"); await a.waitForSelector(".two:has-text('Shared list')");
+  const fresh = (await names(a)).join(); await b2.waitForFunction((x) => [...document.querySelectorAll(".shop li:not(.got) span")].map((e) => e.textContent).join() === x, fresh, { timeout: 15000 });
+  await a.click(".two"); await a.click("text=Stop sharing"); await a.click("text=Tap again to stop"); await a.waitForSelector(".two:has-text('Shop together')"); await b2.waitForSelector("text=This list is closed", { timeout: 15000 });
+  assert(await a.locator(".shop li").count() > 5, "the owner lost the list"); assert(a.errors.length + b2.errors.length === 0, a.errors.concat(b2.errors).join("; "));
+});
+
 await test("home recipes in the US: pounds, cups, inches and °F, grams beside them", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-region", '"us"') }); await p.goto(BASE + "#h-goulash?p=4"); await ready(p); await p.waitForSelector(".ing li"); const t = await p.locator(".ing").innerText(); assert(/\d lb/.test(t) && /cups/.test(t) && /\d g/.test(t), t.slice(0, 200));
   assert(/in\)/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
