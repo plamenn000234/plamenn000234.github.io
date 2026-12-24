@@ -16,7 +16,8 @@ export const wk = new Week(KEYS.week, blankWeek());
 if (!wk.v || !Array.isArray(wk.v.items) || !/^\d{4}-\d{2}-\d{2}$/.test(wk.v.start || "")) wk.set(blankWeek());
 if (!Array.isArray(wk.v.done)) wk.v.done = [];
 // an empty plan never points at a Sunday that has passed
-if (!wk.v.items.length && offset(wk.v.start) > 0) wk.v.start = nextSunday();
+export const freshStart = () => { if (!wk.v.items.length && offset(wk.v.start) > 0) wk.v.start = nextSunday(); };
+freshStart();
 
 /** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
 export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
