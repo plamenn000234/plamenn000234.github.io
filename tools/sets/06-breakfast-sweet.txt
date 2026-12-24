@@ -33,7 +33,7 @@
 350 | 7 | 2 | Eggs | Huevos
 180 | 180 g | 0 | Turkey breast | Pechuga de pavo | turkey breast
 70 | ½ | 3 | Red pepper | Pimiento rojo
-20 | 2 stick | 3 | Spring onions | Cebolletas | spring onion
+20 | 2 | 3 | Spring onions | Cebolletas | spring onion
 40 | 40 g | 2 | Feta | Queso feta | feta
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 3 | ½ tsp p | 6 | Salt | Sal

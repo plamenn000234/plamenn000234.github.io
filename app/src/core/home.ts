@@ -94,7 +94,8 @@ export const fill = (s: string, f: number, l: Lang) => s.replace(/\{([\d.]*[½¼
 }).replace(/(\d) °C/g, "$1\u00a0°C"); // "75" and "°C" stay on one line
 
 /* ---------- one shopping list ---------- */
-export interface ShopLine { k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
+/** `id` = the line comes from library cards only and is ticked under this key. */
+export interface ShopLine { id?: string; k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
 /** Two spoons of lemon juice are bought as a lemon, about 30 g of juice in one; a strip of orange peel is an orange. */
 const whole = (x: HomeIng): HomeIng => { if (x[5] === "Orange peel") return [x[0], 1, "", x[3], x[4], "Orange", "Naranja"]; const m = /^(Lemon|Lime) juice$/.exec(x[5]); return m ? [x[0], x[0] / 30, "", x[3], x[4], m[1], m[1] === "Lime" ? "Lima" : "Limón"] : x; };
 /** "Onion, medium", "Onions" and "Onion, small" are one line in the shop. */
@@ -120,13 +121,13 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
 }
 /** What to take from the shelf: whole cans, whole onions, else grams rounded up. */
 export function buyText(e: ShopLine, l: Lang): string {
-  const us = region() === "us", up = (g: number) => us ? usWeight(g, true) || frac(g / 28.35, 0.5) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : Math.ceil(g / 5 - 1e-6) * 5) + " g");
+  const us = region() === "us", up = (g: number) => us ? usWeight(g, true) || frac(g / 28.35, 0.5) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : g < 5 && e.id ? Math.max(1, Math.round(g)) : Math.ceil(g / 5 - 1e-6) * 5) + " g");
   if (e.u === "bunch") return amount(Math.max(1, Math.round(e.g / 30)), "bunch", l);
   if (e.u === "ml" && e.q) return e.q >= 1000 && !us ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
   if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.q && (e.u === "square" || e.u === "cm") ? amount(e.q, e.u, l) : up(e.g);
   const n = Math.ceil(e.q - 1e-6);
   if (e.k === "lemon" || e.k === "lime" || e.k === "orange") return String(n);
-  return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : /^(egg|corn tortilla)$/.test(e.k) ? String(n) : n + " (" + up(e.g) + ")";
+  return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : /^(egg|egg yolk|egg white|corn tortilla)$/.test(e.k) || !e.g ? String(n) : n + " (" + up(e.g) + ")";
 }
 
 /** Beef, chicken and vegetable stock in one week: nobody needs three boxes. (Fish stock stays: it is another taste and another allergen.) */

@@ -3,6 +3,7 @@ import { Persisted, KEYS } from "./store.svelte";
 import { byId, detail, type Detail, type Recipe } from "./catalog";
 import { asHome, isOver, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
+import { addLib } from "./libShop";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
 import { tally } from "./kitchen.svelte";
 import { lang } from "./i18n.svelte";
@@ -50,14 +51,18 @@ class Home { d = $state.raw<HomeData | null>(null); failed = $state(false); asyn
   get ready() { return !!this.d || this.failed; }
   bySlug(k: string) { const e = Object.entries(this.d?.r || {}).find(([, x]) => x.k === k), s = this.d?.sd[k]; return e ? { id: e[0], dish: e[1] } : s ? { id: "", dish: s } : null; } }
 export const home = new Home();
-if (wk.v.items.some((x) => x.s)) home.load().catch(() => {});
+if (wk.v.items.length) home.load().catch(() => {});
 
 /** Every home dish and side of the week with its portions: what the shopping list adds up. */
 export const homeParts = (): { dish: HomeDish; p: number }[] => weekDishes().flatMap(({ r, days, sd }) => { const p = days.length * wk.v.people, s = sd && home.d?.sd[sd]; return [...(r.home ? [{ dish: r.home, p }] : []), ...(s ? [{ dish: s, p }] : [])]; });
-/** The shopping of the week: home recipes and sides in whole cans and onions, library cards by weight. */
-export const weekShop = () => ({ hs: shopping(homeParts()), lib: tally(weekDishes().filter((x) => !x.r.home).map(({ r, days }) => ({ r, p: days.length * wk.v.people }))) });
+/** The shopping of the week in one list: whole cans and onions, library cards counted the same way. `miss` = cards without product data. */
+export const weekShop = () => {
+  const hs = shopping(homeParts()), lib = tally(weekDishes().filter((x) => !x.r.home).map(({ r, days }) => ({ r, p: days.length * wk.v.people }))), items = lib.secs.flat();
+  return { hs: items.length ? addLib(hs, items, home.d || { sets: [], r: {}, sd: {} }) : hs, miss: lib.miss };
+};
+export const lineKey = (e: { id?: string; k: string }) => e.id || "h:" + e.k;
 /** Every line of that list with its amount, to see what a change adds. The keys are what wk.v.done keeps. */
-const amounts = () => { const m = new Map<string, number>(), { hs, lib } = weekShop(); for (const e of hs.secs.flat()) m.set("h:" + e.k, e.g); for (const e of lib.secs.flat()) m.set("b:" + e.name, e.q); for (const n of wk.v.own || []) m.set("o:" + n, 1); return m; };
+const amounts = () => { const m = new Map<string, number>(), { hs } = weekShop(); for (const e of hs.secs.flat()) m.set(lineKey(e), e.g || e.q); for (const n of wk.v.own || []) m.set("o:" + n, 1); return m; };
 /** How many products the week needs and how many are not ticked off yet. */
 export const toBuy = () => { const ks = [...amounts().keys()], got = new Set(wk.v.done); return { n: ks.length, left: ks.filter((k) => !got.has(k)).length }; };
 /** "milk, coffee" becomes two lines of the shopping list. A line that is there already is not doubled: bought before, it goes `back` on the list. */

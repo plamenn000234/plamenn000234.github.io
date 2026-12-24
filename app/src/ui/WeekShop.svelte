@@ -14,7 +14,7 @@
   import { por, sideOf } from "../core/weekText";
   const w = $derived(wk.v);
   const list = $derived.by(() => { void JSON.stringify(w.items); return weekDishes(); });
-  const both = $derived.by(() => { void JSON.stringify(w.items); void home.d; return weekShop(); }), shop = $derived(both.lib);
+  const both = $derived.by(() => { void JSON.stringify(w.items); void home.d; return weekShop(); });
   // home recipes and sides: their own shopping lines (whole cans and onions), in the same shop sections
   const hs = $derived(both.hs);
   const over = $derived(home.d ? leftovers(hs.secs).map((x) => ({ ...x, to: useUp(home.d!, x.e.k, x.left, w.items.map((y) => y.id), eat.v) })) : []);
@@ -38,7 +38,7 @@
   <button class="two" onclick={() => (sheet = true)}><b>{tx(w.sh ? "Shared list" : "Shop together")}</b><span>{tx(!w.sh ? "Send a link and tick the list from two phones" : listNet.s === "off" ? "No connection. Your ticks are kept and sent later" : "Ticks from the other phone appear here")}</span></button>{/snippet}
 {#snippet pantry()}{#if manyStocks(hs.secs)}<p class="note">{tx("There is more than one kind of stock here. Vegetable stock alone is enough for all the dishes.")}</p>{/if}{#if staples.length}<h3>{tx("Check at home")}</h3><p class="note">{tx("Tap what has run out. It goes on the list.")}</p><div class="hm">{#each staples as n (n)}<button aria-label="{tx('Add to the list')}: {n}" onclick={() => { haptic(8); addOwn([n]); }}>{n}</button>{/each}</div>{/if}
   {#each list.filter((x) => x.r.home?.d && !sideOf(home.d, w, x.r.id)) as { r } (r.id)}<p class="note">{tx("To serve with")} {plainName(r)[0]}: {loc(r.home!.d, lang.v)}</p>{/each}
-  {#if shop.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {shop.miss.join(", ")}</p>{/if}{/snippet}
+  {#if both.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {both.miss.join(", ")}</p>{/if}{/snippet}
 <BuyList {secs} {own} {got} {head} home={pantry} ontick={tick} onadd={addOwn} ondrop={dropOwn} />
 {#if sheet}<ShareList onclose={() => (sheet = false)} />{/if}
 {#if over.length}<section class="lo"><h2>{tx("What is left over")}</h2><p class="note">{tx("Move what is left of a can to a box: two days in the fridge, or freeze it. Herbs freeze well chopped.")}</p>
