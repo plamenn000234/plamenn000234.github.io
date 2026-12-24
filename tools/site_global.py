@@ -321,7 +321,7 @@ STANDARD = [
     ("Method", ["Short numbered steps, one action each, with cut sizes, pan and oven temperatures (combi mode and humidity where it matters), minutes and the visual cue.",
                 "Core temperatures for meat, poultry, fish, eggs and reheating: poultry and minced meat at least 75 °C, pork loin 63–65 °C plus a 5-minute rest, whole beef and lamb cuts to the stated doneness, reheating to at least 75 °C.",
                 "Duck breast, pigeon, quail and game-bird breasts may be served pink (52–57 °C) as whole muscle cooked to order, never minced and never held; the step says so.",
-                "How to hold each component until the pass, and a last step that starts with <i>To serve:</i>: grams per component, plate, position, garnish, temperature at the pass."]),
+                "How to hold each component until the pass, and a last step that starts with <i>To serve:</i> grams per component, plate, position, garnish, temperature at the pass."]),
     ("HACCP points", ["Cooling from 60 °C to below 10 °C within 90 minutes (blast chiller), hot holding at 63 °C or hotter for at most 2 hours, raw and cooked kept apart, everything labelled and dated."]),
     ("Storage", ["The real shelf life first, with temperature and hours or days, for example <i>0–4 °C, 72 h</i>; then cook-chill, freezing and reheating. Herb oils, raw fish and dressed salads get short lives (24–96 h)."]),
     ("Allergens and nutrition", ["The 14 EU allergens with the ingredient that carries each one: <i>7 Milk (butter)</i>.", "Nutrition per portion and per 100 g is calculated from the ingredients. Both are estimates: kitchens check their own product labels."]),
