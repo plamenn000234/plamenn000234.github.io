@@ -13,6 +13,7 @@ Edit file: one block per card, starting with "@@ <card id>". Operations:
     pg <g>                  portion weight (nutrition per 100 g and the yield line follow)
     n <N>                   number of portions; order lines per portion follow. n* also when nutrition was per old portion
     al+ <number> <source> / al- <number>    allergen
+    name <new> / ename <new>    English / Spanish card name (keep the part before the first " · ")
     w <name>, <name>        served beside the dish, not weighed in the card (names in SIDES): the last step names their allergens
     e <old> => <new>        replace in the Spanish text; e+ / ed do the same as + / d for the Spanish steps
 Numbers that change inside a step are changed in the Spanish step by themselves.
@@ -23,15 +24,15 @@ sys.path.insert(0, os.path.dirname(__file__))
 import cardfix as cf, jsonio
 
 # What the serving step puts beside the dish but the card does not weigh: name -> (Spanish, allergen numbers)
-SIDES = {"bread": ("pan", 1), "toast": ("pan tostado", 1), "pita": ("pan de pita", 1), "flatbread": ("pan plano", 1), "flour tortillas": ("tortillas de trigo", 1),
+SIDES = {"shito": ("shito", 2, 4), "bread": ("pan", 1), "toast": ("pan tostado", 1), "pita": ("pan de pita", 1), "flatbread": ("pan plano", 1), "flour tortillas": ("tortillas de trigo", 1),
          "roti": ("roti", 1), "brioche": ("brioche", 1, 3, 7), "crackers": ("galletas saladas", 1), "bread dumplings": ("albóndigas de pan", 1), "burger bun": ("pan de hamburguesa", 1),
          "yoghurt": ("yogur", 7), "sour cream": ("nata agria", 7), "crème fraîche": ("crème fraîche", 7), "butter": ("mantequilla", 7), "herb butter": ("mantequilla de hierbas", 7), "Parmesan": ("parmesano", 7),
          "whipped cream": ("nata montada", 7), "milk": ("leche", 7), "labneh": ("labneh", 7), "tzatziki": ("tzatziki", 7), "white cheese": ("queso blanco", 7),
          "custard": ("natillas", 3, 7), "eggs": ("huevos", 3), "hollandaise": ("salsa holandesa", 3, 7), "mustard": ("mostaza", 10), "mustard sauce": ("salsa de mostaza", 10),
          "sesame": ("sésamo", 11), "soy sauce": ("salsa de soja", 1, 6), "prawn crackers": ("pan de gambas", 2), "miso soup": ("sopa de miso", 6), "pasta": ("pasta", 1),
          "almond biscuits": ("galletas de almendra", 1, 8), "fried dough sticks": ("youtiao", 1), "walnuts": ("nueces", 8), "rye crisp": ("galleta de centeno", 1), "shortbread": ("sablé", 1, 7)}
-ALG_EN = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 6: "Soy", 7: "Milk", 8: "Nuts", 10: "Mustard", 11: "Sesame"}
-ALG_ES = {1: "Gluten", 2: "Crustáceos", 3: "Huevos", 6: "Soja", 7: "Leche", 8: "Frutos de cáscara", 10: "Mostaza", 11: "Sésamo"}
+ALG_EN = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 6: "Soy", 7: "Milk", 8: "Nuts", 10: "Mustard", 11: "Sesame"}
+ALG_ES = {1: "Gluten", 2: "Crustáceos", 3: "Huevos", 4: "Pescado", 6: "Soja", 7: "Leche", 8: "Frutos de cáscara", 10: "Mostaza", 11: "Sésamo"}
 
 ES = {f: jsonio.load(f) for f in sorted(glob.glob("tools/site-data/es/*.json")) if os.path.basename(f) not in ("ing.json", "collections.json")}
 ES_OF = {}
@@ -175,6 +176,10 @@ def main():
                     l = es[1]["c"][-1][1]
                     l[-1] = l[-1].rstrip() + " Se sirve con, no incluido en los alérgenos de la ficha: " + ", ".join(fmt(n, ALG_ES, 1) for n in names) + "."
                     ES_DIRTY.add(es[0])
+            elif op == "name": cf.IDX[rid][1] = arg   # the part before the first " · " makes the page address: do not change that part
+            elif op == "ename":
+                if es: es[1]["n"] = arg
+                else: err("no Spanish text")
             elif op == "pg": set_pg(rid, float(arg) if "." in arg else int(arg))
             elif op in ("n", "n*"):
                 a = cf.IDX[rid]; k = (a[4] or 1) / int(arg); a[4] = int(arg)
