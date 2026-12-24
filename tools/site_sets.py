@@ -37,11 +37,12 @@ T = {
                hw="Cómo funciona un menú", hws=["Elige un menú y el número de personas.", "Compra con una lista ordenada por secciones.", "Cocina todo de una vez, paso a paso.", "Pon el día en cada recipiente. Recalienta por la noche."], act="de trabajo activo", lib="Los demás platos están en la <a href=\"/es/recetas/\">biblioteca de fichas</a>.", other="Más menús"),
 }
 CSS = """
-.sets{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:0;list-style:none}.sets a{display:grid;gap:6px;height:100%;align-content:start;padding:16px 18px 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}.sets .di{display:flex;gap:4px}.sets .di img{width:33%;height:auto;max-width:96px}.sets b{font-size:20px;line-height:1.15}.sets small{color:var(--muted);font-size:14px;line-height:1.4}
+.sets{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:0;list-style:none}.sets a{display:grid;gap:6px;height:100%;align-content:start;padding:16px 18px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);text-decoration:none}.sets .di{display:flex;gap:4px}.sets .di img{width:33%;height:auto;max-width:96px}.sets b{font-size:20px;line-height:1.15}.sets small{color:var(--muted);font-size:14px;line-height:1.4}
 .wkd{list-style:none;padding:0;margin:0;max-width:560px}.wkd li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.wkd span{color:var(--muted)}.wkd small{display:block;color:var(--muted)}
 .buy{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.buy h3{margin:14px 0 2px;font-size:16px}.buy ul{list-style:none;margin:0;padding:0}.buy li,.hi li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}.buy li b,.hi li b{white-space:nowrap}.hi.alt li{display:grid;grid-template-columns:clamp(104px,22vw,220px) 1fr;align-items:baseline}.hi.alt li b{white-space:normal;font-weight:400}.cta .note{color:inherit;opacity:.8}.hi li small{color:var(--muted);font-weight:400;margin-left:6px}
 .mins{list-style:none;padding:0;margin:0;max-width:760px}.mins li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.mins time{font-weight:600}.mins small{display:block;color:var(--muted)}
 .hdish{margin-top:36px;padding-top:20px;border-top:2px solid var(--ink)}.hdish .hh{display:flex;gap:16px;align-items:center}.hdish .hh h2{margin:0}.hdish .hh p{margin:4px 0 0}.hcols{display:grid;gap:8px 40px}.hi{list-style:none;margin:0;padding:0}.hdish ol{padding-left:22px}.hdish ol li{margin:0 0 10px;line-height:1.5}
+.athome{margin:34px 0 26px}.athome>p{max-width:70ch}.athome>p a{margin-right:18px;white-space:nowrap}.athome .sets{margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 @media(min-width:760px){.hcols{grid-template-columns:minmax(240px,340px) 1fr}}
 @media(prefers-color-scheme:dark){.sets .di img,.hdish .hh img{filter:invert(.88) hue-rotate(180deg) saturate(.55)}}
 """
@@ -131,6 +132,26 @@ def mins(m):
     return " ".join(x for x in (f"{h} h" if h else "", f"{r} min" if r else "") if x)
 
 
+ON_HOME = {"en": ("Cooking at home? Do it once for the week", "Pick a set of three dinners. You get one shopping list and one cooking plan by the minute, and dinner is ready for five evenings.", "All {n} meal prep sets", "{n} home recipes"),
+           "es": ("¿Cocinas en casa? Hazlo una vez para toda la semana", "Elige un menú de tres cenas. Tienes una lista de la compra, un plan de cocina minuto a minuto y la cena lista para cinco noches.", "Los {n} menús de la semana", "{n} recetas de casa")}
+
+
+def set_card(s, lang, e):
+    li, t = 0 if lang == "en" else 1, T[lang]
+    return (f'<li><a href="{PATH[lang]}{s["id"]}/"><span class="di">' + "".join(f'<img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">' for d in s["dishes"])
+            + f'</span><b>{e(s["n"][li])}</b><small>{e(", ".join(d["n"][li] for d in s["dishes"]))}</small><small>{mins(s["min"])}, {mins(s["act"])} {t["act"]}</small></a></li>')
+
+
+def on_home(lang, root, e):
+    """The part of the home page for people who cook at home: three sets, one with meat, one with fish, one vegan."""
+    if lang not in ON_HOME: return ""
+    load = lambda f: json.load(open(os.path.join(root, "tools/site-data", f), encoding="utf-8"))
+    sets = load("sets.json"); by = {s["id"]: s for s in sets}; h, p, a, b = ON_HOME[lang]
+    n = len({d["id"] for s in sets for d in s["dishes"]} | {d["id"] for d in load("home-more.json")})
+    return (f'<section class="athome"><h2>{h}</h2><p>{p}</p><ul class="sets">{"".join(set_card(by[k], lang, e) for k in ("comfort", "fishveg", "veganpots"))}</ul>'
+            f'<p><a href="{PATH[lang]}">{a.format(n=len(sets))} →</a> <a href="{HR.PATHS[lang]}">{b.format(n=n)} →</a></p></section>')
+
+
 def build(ctx):
     page, e, url = ctx["page"], ctx["e"], ctx["recipe_url"]
     sets = json.load(open(os.path.join(ctx["root"], "tools/site-data/sets.json"), encoding="utf-8"))
@@ -144,8 +165,7 @@ def build(ctx):
         t, al = T[lang], (ctx["alg"] if lang == "en" else AL_ES)
         alts = lambda tail="": {k: v + tail for k, v in PATH.items()}
         acts = lambda s: f'<div class="acts"><a class="btn p" href="{APP}#{"set-" + s["id"] if s else "sets"}">{t["open"] if s else {"en": "Choose a set in the free app", "es": "Elegir un menú en la app gratis"}[lang]}</a></div>'
-        card = lambda s: (f'<li><a href="{PATH[lang]}{s["id"]}/"><span class="di">' + "".join(f'<img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">' for d in s["dishes"])
-                          + f'</span><b>{e(s["n"][li])}</b><small>{e(", ".join(d["n"][li] for d in s["dishes"]))}</small><small>{mins(s["min"])}, {mins(s["act"])} {t["act"]}</small></a></li>')
+        card = lambda s: set_card(s, lang, e)
         go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"]) if WEEK_ON_PLAY else f'<div class="acts"><a class="btn p" href="{APP}#set-{s["id"]}">{SOON[lang][0]}</a></div><p class="note">{SOON[lang][1]}</p>'
         n = len(sets)
         page(PATH[lang], t["title"].format(n=n), t["desc"].format(n=n),
