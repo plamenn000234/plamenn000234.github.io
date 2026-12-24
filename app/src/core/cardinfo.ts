@@ -27,7 +27,7 @@ export function cardTime(d: Detail | null) {
 export function minText(m: number) {
   if (m < 60) return Math.max(5, Math.round(m / 5) * 5) + " min";
   if (m >= 48 * 60) return Math.round(m / 1440) + " days";
-  const h = Math.floor(m / 60), r = Math.round((m % 60) / 5) * 5; return h + " h" + (r ? " " + r + " min" : "");
+  const n = Math.round(m / 5) * 5, h = Math.floor(n / 60), r = n % 60; return h + " h" + (r ? " " + r + " min" : "");
 }
 
 const KIT: [string, RegExp][] = [

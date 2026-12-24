@@ -1,8 +1,8 @@
 // What a table does not eat, swaps inside a week, sides and breakfasts.
 import { afterEach, describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
-import { SET_DAYS, amount, buyText, fill, ingText, session, shopping, type HomeData } from "../../src/core/home";
-import { canServe, cleanEat, fits, fitSet, options, pickIds, sides, usualSide, type Eat } from "../../src/core/eat";
+import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData } from "../../src/core/home";
+import { NO_EAT, canServe, cleanEat, fits, fitSet, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
 import { setRegion, withUS } from "../../src/core/region";
 const D = data as unknown as HomeData;
 const E = (no = "", al: number[] = []): Eat => ({ no, al });
@@ -59,4 +59,20 @@ describe("in the US", () => {
     for (const s of D.sets) for (const e of shopping(s.r.map((id) => ({ dish: D.r[id], p: 4 }))).secs.flat()) expect(buyText(e, "en"), e.en).not.toMatch(/\d g\b|\d kg|\d ml|NaN|undefined/);
   });
   it("leaves the metric kitchen as it was", () => { expect(ingText([800, 0, "", "", 0, "Beef", "Ternera"], 1, "en")).toEqual(["800 g", ""]); expect(ingText([14, 1, "tbsp", "", 6, "Oil", "Aceite"], 1, "en")).toEqual(["1 tbsp", "14 g"]); });
+});
+
+describe("after the week: leftovers, stars and dishes cooked lately", () => {
+  const id = (k: string) => Object.keys(D.r).find((x) => D.r[x].k === k)!;
+  it("finds half a can of coconut milk and a dish that takes it", () => {
+    const secs = shopping([{ dish: D.r[id("cornsoup")], p: 4 }]).secs, coco = leftovers(secs).find((x) => x.e.k === "coconut milk")!;
+    expect(coco.left).toBeCloseTo(0.5);
+    const to = useUp(D, "coconut milk", coco.left, [id("cornsoup")], NO_EAT);
+    expect(to.length).toBeGreaterThan(0); expect(to.every((h) => h.k !== "cornsoup" && h.i.some((x) => /^Coconut milk/.test(x[5])))).toBe(true);
+  });
+  it("whole cans leave nothing", () => { expect(leftovers(shopping([{ dish: D.r[id("beanchilli")], p: 4 }]).secs).filter((x) => x.e.u === "can")).toEqual([]); });
+  it("offers a starred dish earlier and last week's dishes later", () => {
+    const o = D.sets[0].r.slice(1), base = options(D, o, [2, 4], NO_EAT, D.sets[0].r[0]), x = base[8];
+    expect(options(D, o, [2, 4], NO_EAT, D.sets[0].r[0], [], [x]).indexOf(x)).toBeLessThan(8);
+    expect(options(D, o, [2, 4], NO_EAT, D.sets[0].r[0], [base[0]]).indexOf(base[0])).toBeGreaterThan(0);
+  });
 });

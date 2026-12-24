@@ -113,6 +113,13 @@ export function buyText(e: ShopLine, l: Lang): string {
   return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : n + " (" + up(e.g) + ")";
 }
 
+/** What stays after the week: part of an opened can, or most of a bunch of herbs (a bunch is about 30 g). */
+export interface Leftover { e: ShopLine; left: number }
+export const leftovers = (secs: ShopLine[][]): Leftover[] => secs.flat().flatMap((e) => {
+  const left = e.u === "can" && e.q ? Math.ceil(e.q - 1e-6) - e.q : e.u === "bunch" ? Math.max(1, Math.round(e.g / 30)) - e.g / 30 : 0;
+  return left >= (e.u === "bunch" ? 0.5 : 0.2) ? [{ e, left }] : [];
+});
+
 /** Hands-on minutes and the whole time of one dish. */
 export const homeTime = (h: HomeDish) => ({ active: h.s.reduce((a, s) => a + s[0], 0), total: session([h]).total });
 

@@ -4,7 +4,8 @@
   import PickSheet from "./PickSheet.svelte";
   import { loc, prodKey, type HomeData, type HomeDish } from "../core/home";
   import { options, shared } from "../core/eat";
-  import { eat } from "../core/weekState.svelte";
+  import { eat, recentIds } from "../core/weekState.svelte";
+  import { favs } from "../core/kitchen.svelte";
   let { d, was, others, days, onpick, onclose }: { d: HomeData; was: string; others: string[]; days: number[]; onpick: (id: string) => void; onclose: () => void } = $props();
   /** "Same shopping: onion, carrot" in the words of the list. */
   function same(h: HomeDish) {
@@ -12,6 +13,6 @@
     for (const x of h.i) { const key = prodKey(x[5]); if (k.delete(key)) out.push((lang.v === "es" ? x[6] : x[5]).replace(/[,(].*$/, "").trim().toLowerCase()); }
     return out.length ? tx("Same shopping") + ": " + out.slice(0, 4).join(", ") : "";
   }
-  const rows = $derived(options(d, others, days, eat.v, was).map((id) => ({ id, h: d.r[id], good: same(d.r[id]) })));
+  const rows = $derived(options(d, others, days, eat.v, was, recentIds(), favs.v).map((id) => ({ id, h: d.r[id], good: [favs.v.includes(id) ? tx("One of your favourites") : "", same(d.r[id])].filter(Boolean).join(". ") })));
 </script>
 <PickSheet title={tx("Choose another dish")} note={d.r[was] ? tx("In place of") + " " + loc(d.r[was].n, lang.v) : ""} groups={[{ rows }]} empty={tx("Nothing else fits what you do not eat on these evenings.")} {onpick} {onclose} />

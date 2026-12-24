@@ -29,16 +29,23 @@ export function shared(h: HomeDish, others: HomeDish[]): string[] {
 const meat = (h: HomeDish) => [...h.m].filter((c) => "pblcf".includes(c));
 
 /** Dishes for these days, best first: shared products, another meat than the rest of the week (none in a week without meat), a soup for a soup. */
-export function options(d: HomeData, others: string[], days: number[], eat: Eat, was = "", hist: string[] = []): string[] {
+export function options(d: HomeData, others: string[], days: number[], eat: Eat, was = "", hist: string[] = [], liked: string[] = []): string[] {
   const rest = others.map((x) => d.r[x]).filter(Boolean), light = new Set(d.sets.map((s) => s.r[2])), soup = was ? light.has(was) : Math.max(0, ...days) <= 2;
   const busy = new Set(rest.flatMap(meat));
   const mark = (id: string) => {
     const h = d.r[id], m = meat(h);
-    return shared(h, rest).length * 2 + (light.has(id) === soup ? 6 : 0) + (m.length ? (!busy.size && rest.length > 1 ? -12 : m.some((c) => busy.has(c)) ? -3 : 1) : 1) - (hist.includes(id) ? 3 : 0)
+    return shared(h, rest).length * 2 + (light.has(id) === soup ? 6 : 0) + (m.length ? (!busy.size && rest.length > 1 ? -12 : m.some((c) => busy.has(c)) ? -3 : 1) : 1) - (hist.includes(id) ? 3 : 0) + (liked.includes(id) ? 5 : 0)
       - Math.max(0, session([...rest, h]).total - 200) / 8; // two ovens at different temperatures would take the whole Sunday
   };
   return Object.keys(d.r).filter((id) => !d.r[id].c && id !== was && !others.includes(id) && canServe(d.r[id], days) && fits(d.r[id], eat))
     .map((id) => [id, mark(id)] as const).sort((a, b) => b[1] - a[1] || d.r[a[0]].n[0].localeCompare(d.r[b[0]].n[0])).map((x) => x[0]);
+}
+
+/** Dishes and sides that use up a product, the closest amount first; not the ones already in the week. */
+export function useUp(d: HomeData, key: string, left: number, have: string[], eat: Eat): HomeDish[] {
+  const all = [...Object.entries(d.r).filter(([id]) => !have.includes(id)).map((x) => x[1]), ...Object.values(d.sd)];
+  return all.flatMap((h) => { const x = h.i.find((y) => prodKey(y[5]) === key && !y[3].includes("p")); return x && fits(h, eat) ? [{ h, off: Math.abs((x[2] === "can" ? x[1] % 1 || 1 : x[0] / 30) - left) }] : []; })
+    .sort((a, b) => a.off - b.off).slice(0, 2).map((x) => x.h);
 }
 
 /** A set for this table: dishes that do not fit are replaced. `out` = [taken out, put in]; `ok` = false when nothing fits an evening. */

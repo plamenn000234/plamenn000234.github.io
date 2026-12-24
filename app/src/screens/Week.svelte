@@ -2,15 +2,17 @@
   import { t as tx, dloc, lang } from "../core/i18n.svelte";
   // My week: cook once, eat for days. The plan from the shopping to the last evening, the dishes to change, one shopping list.
   import Button from "../ui/Button.svelte";
+  import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
+  import { favs, toggleFav } from "../core/kitchen.svelte";
   import Stepper from "../ui/Stepper.svelte";
   import SetCard from "../ui/SetCard.svelte";
   import WeekPlan from "../ui/WeekPlan.svelte";
   import WeekDishes from "../ui/WeekDishes.svelte";
   import WeekShop from "../ui/WeekShop.svelte";
   import { router } from "../core/router.svelte";
-  import { wk, edit, loadWeek, blankWeek, home } from "../core/weekState.svelte";
-  import { dayOf, offset, type WeekDish } from "../core/week";
+  import { wk, edit, loadWeek, newWeek, cookAgain, home } from "../core/weekState.svelte";
+  import { dayOf, offset, plainName, type WeekDish } from "../core/week";
   const w = $derived(wk.v);
   home.load().catch(() => {});
   // #week?v=1 opens the dishes, v=2 the shopping list; the tabs change it from there
@@ -20,7 +22,7 @@
   const has = $derived(w.items.length > 0), over = $derived(has && offset(w.start) > 6);
   const show = (i: number) => { view = i; scrollTo({ top: 0, behavior: "instant" }); };
   let set = $state(false), arm = $state(false);
-  function fresh() { if (!arm) { arm = true; setTimeout(() => (arm = false), 3000); return; } arm = false; wk.set(blankWeek(w.people)); view = 0; }
+  function fresh() { if (!arm) { arm = true; setTimeout(() => (arm = false), 3000); return; } arm = false; newWeek(); view = 0; }
 </script>
 <div class="page">
   <div class="mast"><h1>{tx("My week")}</h1>
@@ -29,7 +31,8 @@
     {:else}<button class="sum" onclick={() => (set = true)}><span>{w.people} {tx(w.people === 1 ? "person" : "people")}, {tx("cooking on")} {dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</span><b>{tx("Change")}</b></button>{/if}
   </div>
   {#if has}<div class="segw"><Seg options={["Plan", "Dishes", "Shopping"]} value={view} onchange={show} /></div>{/if}
-  {#if over}<section class="ticket ov"><h2>{tx("This week is over")}</h2><p>{tx("Choose three dishes for the next one. The shopping list starts again.")}</p><Button kind="pri" href="#sets">{tx("Choose a set")}</Button></section>{/if}
+  {#if over && view === 0}<section class="ticket ov"><h2>{tx("This week is over")}</h2><p>{tx("Choose three dishes for the next one. The shopping list starts again.")}</p><div class="ovb"><Button kind="pri" href="#sets">{tx("Choose a set")}</Button><Button onclick={() => { cookAgain({ ...w }); view = 0; }}>{tx("Cook this week again")}</Button></div>
+    {#if L?.length}<div class="lk"><p class="note">{tx("Star what you would cook again. It comes first when you swap a dish.")}</p>{#each L as { r } (r.id)}<button aria-pressed={favs.v.includes(r.id)} onclick={() => toggleFav(r.id)}><span>{plainName(r)[0]}</span><Icon name="star" size={22} /></button>{/each}</div>{/if}</section>{/if}
 
   {#if !has || view === 1}
     {#if !has && home.d}{@const d = home.d}<section class="first"><div class="sec-h"><h2>{tx("Start with a ready set")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each d.sets.slice(0, 4) as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
@@ -43,5 +46,6 @@
   .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--fr-ink); font-size: 15.5px; text-align: left; } .sum b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .first { margin-bottom: 14px; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
   .nw { margin-top: 24px; } .segw { margin: 0 0 12px; } .ov { display: grid; gap: 10px; justify-items: start; padding: 18px 20px 20px; margin-bottom: 20px; max-width: 720px; } .ov h2 { font: 800 26px/1 var(--f-mark); }
+  .ovb { display: flex; flex-wrap: wrap; gap: 10px; } .lk { justify-self: stretch; margin-top: 8px; } .lk button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 8px 0; border: 0; background: none; box-shadow: inset 0 1px 0 var(--hair); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; } .lk button :global(svg) { flex: none; color: var(--muted); } .lk [aria-pressed="true"] :global(svg) { color: var(--ink); fill: currentColor; }
   .skel { height: 240px; border-radius: var(--r); background: var(--sunk); }
 </style>

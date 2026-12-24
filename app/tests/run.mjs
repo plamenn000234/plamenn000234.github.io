@@ -641,7 +641,7 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
 });
 
 await test("ready sets: pick one for 3 people, plan, shopping, cook by the minute", async () => {
-  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 18, "not 18 sets"); await noHScroll(p);
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 22, "not 22 sets"); await noHScroll(p);
   await p.click(".chips button:has-text('Meat-free')"); assert(await p.locator("a[href='#set-plant']").count() === 1 && await p.locator("a[href='#set-comfort']").count() === 0, "the meat-free sets"); await p.click(".chips button:has-text('All')");
   await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Use this week"); await noHScroll(p);
   await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Use this week"); await p.waitForSelector("h1:has-text('My week')");
@@ -1206,6 +1206,20 @@ await test("reminders in the Android app: planned on the phone for the next days
   r = await p.evaluate(() => window.__rem);
   assert(r.filter((x) => x[0].startsWith("card-")).length >= 6, "card reminders " + r.length);
   assert(r.every((x) => x[1] > Date.now()), "future only");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("the week after: a cooked week is kept, dishes get a star, the same week goes on the next Sunday", async () => {
+  const d = new Date(); d.setDate(d.getDate() - 8); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const week = { start, people: 3, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };
+  const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); } }, arg: week });
+  await p.goto(BASE + "#week"); await ready(p); await p.click(".lk button:has-text('Beef goulash')");
+  assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-favs")))).includes("7d679b2b"), "no star");
+  await p.click("text=Cook this week again"); await p.waitForSelector(".ov", { state: "detached" });
+  const r = await p.evaluate(() => [JSON.parse(localStorage.getItem("bb-week")), JSON.parse(localStorage.getItem("bb-weeks"))]);
+  assert(r[0].start > start && r[0].people === 3 && r[0].items.length === 3 && r[1].length === 1 && r[1][0].start === start, JSON.stringify(r));
+  await p.goto(BASE + "#sets"); await p.waitForSelector(".pw li"); await p.waitForSelector("a[href='#set-comfort'] .wa"); await noHScroll(p);
+  await p.click(".pw button:has-text('Cook again')"); await p.click(".pw button:has-text('Replace the week')"); await p.waitForSelector("h1:has-text('My week')");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 

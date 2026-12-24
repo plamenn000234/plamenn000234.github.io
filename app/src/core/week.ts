@@ -110,7 +110,7 @@ export function weekTasks(dishes: WeekDish[], people: number): WeekTask[] {
 export interface Box { r: Recipe; made: number; day: number; how: "fridge" | "freezer"; n: number }
 export function boxes(dishes: { r: Recipe; days: number[] }[], people: number): Box[] {
   return dishes.flatMap(({ r, days }) => mealsOf(r, days).filter((m) => m.how === "fridge" || m.how === "freezer").map((m) => ({ r, made: m.made, day: m.day, how: m.how as Box["how"], n: people })))
-    .sort((a, b) => a.made - b.made || a.how.localeCompare(b.how) || a.day - b.day);
+    .sort((a, b) => a.made - b.made || b.how.localeCompare(a.how) || a.day - b.day);
 }
 
 /** Calendar date of a week day; `off` can be negative. */

@@ -4,6 +4,7 @@
   import Icon from "../ui/Icon.svelte";
   import SetCard from "../ui/SetCard.svelte";
   import EatBar from "../ui/EatBar.svelte";
+  import PastWeeks from "../ui/PastWeeks.svelte";
   import { eat, home } from "../core/weekState.svelte";
   import { eatsAll, fitSet } from "../core/eat";
   import { R } from "../core/catalog";
@@ -28,6 +29,7 @@
   <div class="mast"><a class="bk" href="#week"><Icon name="back" size={16} />{tx("My week")}</a><h1>{tx("Ready sets")}</h1>
     <p class="note">{tx("Three dishes, one shopping list, one cooking session. Dinner is ready for five evenings and one lunch.")}</p></div>
   <EatBar />
+  <PastWeeks />
   {#if home.d}{@const d = home.d}<div class="chips" role="group" aria-label={tx("Show")}>{#each SHOW as [name], i (name)}<button aria-pressed={on === i} onclick={() => (on = i)}>{tx(name)} <small>{lists[i].length}</small></button>{/each}</div>
     <div class="gr">{#each more || !near.length ? [...near, ...far] : near as { s } (s.id)}<SetCard {s} {d} />{/each}</div>
     {#if far.length && near.length && !more}<button class="far" onclick={() => (more = true)}>{tx("Sets with more changes")} <small>{far.length}</small></button>{/if}

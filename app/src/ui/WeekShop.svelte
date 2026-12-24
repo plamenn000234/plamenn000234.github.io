@@ -6,8 +6,9 @@
   import { tally } from "../core/kitchen.svelte";
   import { fmtQU } from "../core/util";
   import { copyText, shareText, haptic } from "../core/ui.svelte";
-  import { buyText, loc, shopping } from "../core/home";
-  import { homeParts, weekDishes, wk } from "../core/weekState.svelte";
+  import { buyText, frac, leftovers, loc, shopping } from "../core/home";
+  import { eat, homeParts, weekDishes, wk } from "../core/weekState.svelte";
+  import { useUp } from "../core/eat";
   import { plainName } from "../core/week";
   import { por, sideOf } from "../core/weekText";
   import { home } from "../core/weekState.svelte";
@@ -16,6 +17,7 @@
   const shop = $derived(tally(list.filter((x) => !x.r.home).map(({ r, days }) => ({ r, p: days.length * w.people }))));
   // home recipes and sides: their own shopping lines (whole cans and onions), in the same shop sections
   const hs = $derived.by(() => { void JSON.stringify(w.items); return shopping(homeParts()); });
+  const over = $derived(home.d ? leftovers(hs.secs).map((x) => ({ ...x, to: useUp(home.d!, x.e.k, x.left, w.items.map((y) => y.id), eat.v) })) : []);
   interface Buy { k: string; n: string; a: string }
   const secs = $derived(D.sections.map((_, i): Buy[] => [...(hs.secs[i] || []).map((e) => ({ k: "h:" + e.k, n: lang.v === "es" ? e.es : e.en, a: buyText(e, lang.v) })), ...(shop.secs[i] || []).map((it) => ({ k: "b:" + it.name, n: it.name, a: fmtQU(it.q, it.unit).join(" ") }))]));
   const all = $derived(secs.flat()), got = $derived(new Set(w.done)), bought = $derived(all.filter((x) => got.has(x.k)));
@@ -36,9 +38,12 @@
   {#each list.filter((x) => x.r.home?.d && !sideOf(home.d, w, x.r.id)) as { r } (r.id)}<p class="note">{tx("To serve with")} {plainName(r)[0]}: {loc(r.home!.d, lang.v)}</p>{/each}
   {#if shop.miss.length}<p class="note">{tx("Not counted (no product data yet):")} {shop.miss.join(", ")}</p>{/if}
 </section>
+{#if over.length}<section class="lo"><h2>{tx("What is left over")}</h2><p class="note">{tx("Move what is left of a can to a box: two days in the fridge, or freeze it. Herbs freeze well chopped.")}</p>
+  <ul>{#each over as { e, left, to } (e.k)}<li><b>{lang.v === "es" ? e.es : e.en}<small>{e.u === "can" ? frac(left) + " " + tx("can") : tx("most of a bunch")}</small></b>{#if to.length}<span>{tx("Goes into")} {#each to as h, i (h.k)}{i ? ", " : ""}<a href="#h-{h.k}">{loc(h.n, lang.v)}</a>{/each}</span>{/if}</li>{/each}</ul></section>{/if}
 <style>
   .shop { padding: 18px 20px 20px; max-width: 720px; } .th { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; } .ta { display: flex; gap: 8px; } h2 { font: 800 27px/1.05 var(--f-mark); }
   h3 { font-size: 16px; margin: 20px 0 0; } .bk { margin-top: 30px; } .bk small { font-weight: 500; color: var(--muted); } ul { list-style: none; margin: 6px 0 0; padding: 0; } .hm { font-size: 15px; padding: 8px 0; } p.note { margin-top: 4px; }
   li { box-shadow: inset 0 -1px 0 var(--hair); } li button { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 0; border: 0; background: none; text-align: left; font-size: 16px; color: inherit; } li span { flex: 1; min-width: 0; } li b { font-weight: 600; font-size: 14.5px; text-align: right; }
+  .lo { max-width: 720px; margin-top: 28px; } .lo h2 { font: 600 20px var(--f-display); } .lo li { padding: 12px 0; font-size: 15px; line-height: 1.45; } .lo li b { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; text-align: left; } .lo small { font-size: 14px; font-weight: 400; color: var(--muted); } .lo a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .tk { flex: none; width: 24px; height: 24px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--muted); } .got .tk { background: var(--ok); box-shadow: none; } .got button { color: var(--muted); } .got span { text-decoration: line-through; }
 </style>

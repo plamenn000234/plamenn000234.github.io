@@ -16,6 +16,7 @@
   import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
   import { BASE, fill, homeTime, ingText, loc } from "../core/home";
   import { router } from "../core/router.svelte";
+  import { favs, toggleFav } from "../core/kitchen.svelte";
   let { id }: { id: string } = $props();
   home.load().catch(() => {});
   const hit = $derived.by(() => { void home.d; return home.bySlug(id); });
@@ -37,7 +38,7 @@
 <div class="page">
   {#if home.d && !h}<Empty art="search" title={tx("This dish is not on the menu")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if h && T}
-  <div class="mast hm"><a class="bk" href="#sets" onclick={back}><Icon name="back" size={16} />{tx("Back")}</a>
+  <div class="mast hm"><a class="bk" href="#sets" onclick={back}><Icon name="back" size={16} />{tx("Back")}</a>{#if card}<button class="fav" aria-pressed={favs.v.includes(card.id)} aria-label={tx("Favourite")} onclick={() => { haptic(8); toast.show(tx(toggleFav(card.id) ? "Added to favourites" : "Removed from favourites")); }}><Icon name="star" size={22} /></button>{/if}
     <h1>{loc(h.n, lang.v)}</h1>
     <p class="note">{minText(T.total)}, {tx("hands-on")} {minText(T.active)}. {h.nu[3]} kcal, {h.nu[0]} g {tx("protein per portion")}.</p>
     <span class="pic"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="150" height="150" /></span></div>
@@ -55,7 +56,7 @@
     </section>
   </div>
   <section class="keep">{#if h.c}<h2>{tx("Keeping it")}</h2><p>{tx("It keeps for")} {Math.floor((h.kp || 48) / 24)} {tx("days")}{h.l ? "" : ", " + tx("in the fridge at 5 °C or colder")}.{#if h.fz}{" "}{tx("It freezes well: thaw it overnight in the fridge.")}{/if}</p>
-    {:else if !side}<h2>{tx("Keeping it")}</h2><p>{withUS(tx("Cool it within 2 hours and pack it in portions. Two days in the fridge at 5 °C or colder."))} {tx(h.fz ? "For later evenings freeze it on the cooking day and thaw it overnight in the fridge." : "This one does not freeze well.")} {withUS(tx("Reheat to 75 °C all through, once."))}</p>{/if}
+    {:else if !side}<h2>{tx("Keeping it")}</h2><p>{withUS(tx("Cool it within 2 hours and pack it in portions. Two days in the fridge at 5 °C or colder."))} {tx(h.fz ? "For later evenings freeze it on the cooking day and thaw it overnight in the fridge." : "We keep this one for the fridge only.")} {withUS(tx("Reheat to 75 °C all through, once."))}</p>{/if}
     <h3>{tx("Allergens")}</h3>{#if h.al.length}<div class="al">{#each h.al as a (a)}<Allergen {a} />{/each}</div>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}
     <p class="note">{tx("Allergens and calories come from the listed ingredients. Always check the labels of what you buy.")}</p>
     {#if card}<a class="pro" href="#r-{card.id}?p={p}"><span><b>{tx("The professional card")}</b><small>{tx("Every gram, temperature and storage note for any number of portions")}</small></span><Icon name="fwd" size={16} /></a>{/if}</section>
@@ -65,6 +66,7 @@
   .hm { grid-template-columns: minmax(0, 1fr) auto; } .hm > * { grid-column: 1 / -1; } .hm h1 { grid-column: 1; max-width: 12ch; } .hm .note { grid-column: 1; }
   .pic { grid-row: 2 / span 2; grid-column: 2 !important; align-self: end; margin: 0 -10px -6px 0; } .pic img { display: block; width: 116px; height: 116px; object-fit: contain; filter: invert(.88) hue-rotate(180deg) saturate(.55); }
   @media (max-width: 360px) { .pic img { width: 92px; height: 92px; } }
+  .fav { position: absolute; top: 12px; right: 0; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--fr-2); color: var(--fr-ink); } .fav[aria-pressed="true"] :global(svg) { fill: currentColor; }
   .bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; } .pp { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
   .body { display: grid; gap: 32px; } @media (min-width: 860px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; } }
   h2 { margin-bottom: 8px; } ul, ol { list-style: none; margin: 0; padding: 0; }

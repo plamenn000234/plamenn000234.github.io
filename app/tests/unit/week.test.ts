@@ -51,7 +51,7 @@ describe("my week: plan", () => {
     const T = weekTasks([{ r: chili, d: det, days: [1, 5] }], 2);
     expect(T.map((t) => t.day + t.kind)).toEqual(["-1start", "0cook", "1warm", "4thaw", "5warm"]);
     expect(T[1].n).toBe(4); expect(T[1].box).toEqual({ fridge: 2, freezer: 2 });
-    expect(boxes([{ r: chili, days: [1, 5] }], 2).map((b) => b.how + b.day)).toEqual(["freezer5", "fridge1"]);
+    expect(boxes([{ r: chili, days: [1, 5] }], 2).map((b) => b.how + b.day)).toEqual(["fridge1", "freezer5"]);
   });
   it("makes parts ahead and finishes in the evening", () => {
     const T = weekTasks([{ r: fish, d: { c: det.c.slice(1) }, days: [2] }], 2);
