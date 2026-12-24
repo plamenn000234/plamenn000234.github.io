@@ -523,6 +523,8 @@ export const ES: Record<string, string> = {
 "Add a dish: type a name": "Añadir un plato: escribe el nombre",
 "In the order": "En el pedido",
 "portions on the card": "raciones en la ficha",
+"No recipe has all of these words. This is what we have for": "Ninguna receta tiene todas estas palabras. Esto es lo que hay para",
+"These dinners can be cooked ahead and keep for days.": "Estas cenas se cocinan antes y aguantan varios días.",
 "Nothing found.": "No se encontró nada.",
 "Event steps": "Pasos del evento",
 "Event": "Evento",

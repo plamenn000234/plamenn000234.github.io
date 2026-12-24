@@ -8,16 +8,18 @@
   import { findHome, queryWords } from "../core/homeFind";
   import { fits } from "../core/eat";
   import { eat, home } from "../core/weekState.svelte";
-  let { q = "", ids, note, small = false }: { q?: string; ids?: string[]; note?: (id: string) => string; small?: boolean } = $props();
+  let { q = "", alt = null, ids, note, small = false }: { q?: string; /** the words the library was searched with when nothing had all of them; "" = any dinner */ alt?: string | null; ids?: string[]; note?: (id: string) => string; small?: boolean } = $props();
   home.load().catch(() => {});
   const hits = $derived.by(() => {
     const d = home.d; if (!d) return [];
     if (ids) return ids.filter((id) => d.r[id] && fits(d.r[id], eat.v)).map((id) => ({ id, uses: [] as string[] }));
-    return queryWords(q).length ? findHome(Object.entries(d.r).filter(([, h]) => fits(h, eat.v)), q, lang.v) : [];
+    const mine = Object.entries(d.r).filter(([, h]) => fits(h, eat.v)), hits = queryWords(q).length ? findHome(mine, q, lang.v) : [];
+    if (hits.length || alt === null) return hits;
+    return alt ? findHome(mine, alt, lang.v) : d.sets.flatMap((s) => s.r.filter((id) => d.r[id] && fits(d.r[id], eat.v))).map((id) => ({ id, uses: [] }));
   });
   const N = 3;
 </script>
-{#if home.d && hits.length}{@const d = home.d}<section class:small><div class="hd"><h4>{tx("Home dishes")}</h4>{#if !ids && hits.length > N}<a href="#dinners?q={encodeURIComponent(q)}">{tx("Show all")}</a>{:else}<a href="#dinners">{tx("All home dishes")}</a>{/if}</div>
+{#if home.d && hits.length}{@const d = home.d}<section class:small><div class="hd"><h4>{tx("Home dishes")}</h4>{#if !ids && hits.length > N && alt !== ""}<a href="#dinners?q={encodeURIComponent(alt || q)}">{tx("Show all")}</a>{:else}<a href="#dinners">{tx("All home dishes")}</a>{/if}</div>
   {#each hits.slice(0, N) as { id, uses } (id)}{@const h = d.r[id]}<a class="hh" href="#h-{h.k}"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="56" height="56" loading="lazy" decoding="async" /><span><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}, {h.nu[3]} kcal, {h.nu[0]} g {tx("protein")}</small>{#if note || uses.length}<small class="us">{note ? note(id) : tx("Uses") + ": " + uses.join(", ")}</small>{/if}</span><Icon name="fwd" size={16} /></a>{/each}</section>{/if}
 <style>
   section { margin: 4px 0 18px; } .small { margin: 0; } .hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; } h4 { margin: 0; font: 600 17px var(--f-display); } .small h4 { font-size: 15px; } .hd a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); font-size: 14.5px; }

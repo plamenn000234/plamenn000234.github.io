@@ -3,13 +3,14 @@
   // Search the library and add a dish to the current order without leaving the Kitchen; My week passes its own add and texts.
   import Icon from "./Icon.svelte";
   import Dish from "./Dish.svelte";
-  import { filtered, type Recipe } from "../core/catalog";
+  import { search, type Recipe } from "../core/catalog";
   import { addLine, inOrder } from "../core/kitchen.svelte";
   import { replan } from "../core/remind";
+  import { who } from "../core/who.svelte";
   interface To { add: (r: Recipe) => void; has: (id: string) => boolean; title: (r: Recipe) => string; note: (r: Recipe) => string; ph: string }
   let { onadd, to }: { onadd?: () => void; to?: To } = $props();
   let q = $state("");
-  const hits = $derived<Recipe[]>(q.trim().length < 2 ? [] : filtered({ q, coll: -1, diet: 0, free: new Set(), low: false, sort: "rel" }).slice(0, 6));
+  const hits = $derived<Recipe[]>(q.trim().length < 2 ? [] : search({ q, coll: -1, diet: 0, free: new Set(), low: false, sort: "rel", home: who.home }).list.slice(0, 6));
   const has = (id: string) => (to ? to.has(id) : inOrder(id));
   function add(r: Recipe) { if (to) { to.add(r); q = ""; return; } if (!inOrder(r.id)) addLine(r.id); replan(); q = ""; onadd?.(); }
 </script>

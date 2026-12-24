@@ -11,18 +11,18 @@ const cache = new WeakMap<HomeDish, Record<string, Hay>>();
 function hay(h: HomeDish, l: Lang): Hay {
   const c = cache.get(h) || {}; cache.set(h, c);
   return (c[l] ||= {
-    name: text(h.n, l),
+    name: text(h.n, l) + (h.c === "b" ? " breakfast brunch snack desayuno" : h.c === "s" ? " dessert sweet snack postre dulce merienda" : ""),
     // chicken stock is not chicken, and nobody looks for a dinner by its black pepper: these count only when nothing fresh answers
     ...h.i.reduce((a, x) => { const n: [string, string] = [x[5], x[6]]; a[x[3] === "p" || x[4] === 6 || /\bstock\b/i.test(x[5]) ? "dry" : "fresh"].push([shown(n, l), text(n, l)]); return a; }, { fresh: [] as [string, string][], dry: [] as [string, string][] }),
   });
 }
 /** "onions" also finds onion, "tomates" tomate, "potatoes" potato. */
 const stem = (w: string) => (w.length > 3 ? w.replace(/(?<=o)es$|s$/, "") : w);
-export const queryWords = (q: string) => fold(q).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !/^(and|with|or|con|de|la|el|los|las)$/.test(w)).map(stem);
+export const queryWords = (q: string) => fold(q).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !/^(and|with|or|con|de|la|el|los|las|al|del|en)$/.test(w)).map(stem);
 /** Dishes that have every word of the query, with the products that answered it. */
 export function findHome(list: [string, HomeDish][], q: string, l: Lang): Hit[] {
   const ws = queryWords(q); if (!ws.length) return list.map(([id]) => ({ id, uses: [] }));
-  const H = list.map(([id, h]) => ({ id, y: hay(h, l) })), has = (t: string, w: string) => t.includes(" " + w);
+  const H = list.map(([id, h]) => ({ id, y: hay(h, l) })), has = (t: string, w: string) => (w === "chop" ? / chops? /.test(t + " ") : t.includes(" " + w)); // pork chops are not chopped tomatoes
   const wide = ws.map((w) => !H.some(({ y }) => y.fresh.some((x) => has(x[1], w))));
   return H.flatMap(({ id, y }) => {
     const uses = new Set<string>();

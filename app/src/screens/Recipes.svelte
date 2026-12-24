@@ -7,7 +7,7 @@
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
   import Button from "../ui/Button.svelte";
-  import { R, D, filtered, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
+  import { R, D, filtered, search, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
   import { saveFile, today } from "../core/files";
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES, REPORT_TO } from "../core/constants";
@@ -60,7 +60,8 @@
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
     f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Toquebook backup" : n + " " + tx("recipes restored")); rev++; inp.value = ""; });
   }
-  const list = $derived.by(() => { void rev; return filtered({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : null, not: notSet, course, main, cui }); });
+  const res = $derived.by(() => { void rev; return search({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : null, not: notSet, course, main, cui, home: who.home }); });
+  const list = $derived(res.list);
   let first = true;
   $effect(() => { q; coll; course; main; cui; onlyFav; onlyNew; diet; sort; free; low; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
   $effect(() => { Object.assign(kept, { q, diet, sort, free: [...free], low, showF, main, cui, shown }); });
@@ -137,7 +138,8 @@
       {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
   {:else if browsing}
-    {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} />{/if}
+    {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} alt={res.q} />{/if}
+    {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
     <p class="count note">{list.length.toLocaleString("en")} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} />{/each}</div>

@@ -57,7 +57,7 @@ export function mealsOf(r: Recipe, days: number[]): Meal[] {
 
 /** Takes an evening: a main, soup, salad, starter, a side as big as a meal, a pie or a pizza. Breakfast, sauces, desserts, bread and drinks go beside a dinner. */
 const PIE = /\b(pies?|quiche|pizza|calzone|pide|khachapuri|burek|byrek|börek|lahmacun|lahmajo|empanadas?)\b(?!.*\b(dough|bases?|crust pastry)\b)/i;
-const isDinner = (r: Recipe) => [-1, 1, 2, 3, 4].includes(r.tg[0]) || (r.kcal >= 350 && (r.tg[0] === 5 || (r.tg[0] === 9 && PIE.test(r.name))));
+export const isDinner = (r: Recipe) => [-1, 1, 2, 3, 4].includes(r.tg[0]) || (r.kcal >= 350 && (r.tg[0] === 5 || (r.tg[0] === 9 && PIE.test(r.name))));
 /** The evenings a new dish takes: free ones it can cover without cooking twice; two evenings when it keeps, else one. */
 export function suggestDays(r: Recipe, items: WeekItem[], find: (id: string) => Recipe | undefined): number[] {
   const busy = new Set(isDinner(r) ? items.filter((x) => { const y = find(x.id); return !!y && isDinner(y); }).flatMap((x) => x.days) : []);
