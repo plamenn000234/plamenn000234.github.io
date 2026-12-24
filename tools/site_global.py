@@ -54,7 +54,9 @@ SHARE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke=
 PLUS_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'
 APPP = {
     "en": dict(title="The Toquebook app: free, offline, for Android, iPhone and web", desc="The free Toquebook app for chefs: {n} tech cards that scale to your guests, one order list for the whole menu, cook mode with timers, HACCP logs. No ads, works offline.",
-               h1="Take every tech card to the kitchen", lead="The same {n} tech cards in a free app: scale them to your guests, make one order list for the whole menu, cook with timers on every step, keep the HACCP logs. No ads, no account needed, works offline.",
+               h1="One free app for home dinners and for work", lead="At home it plans a week of dinners cooked in one go. In a professional kitchen it scales {n} tech cards to your guests. No ads, no account needed, works offline.",
+               home=("At home", "Pick a set of three dinners or put your own together. You get one shopping list, one cooking plan with timers, and a note of what to thaw and when.", "See all 52 weeks of dinners", "The Android app gets the weeks of dinners with its January update. In the browser they are ready now."),
+               pro=("In a professional kitchen", "Set the guest count and every gram follows, from one card to the order list for the whole menu."), get="Put it on your phone or computer",
                android=("Android", "From Google Play. Tech card links from this site open straight in the app."),
                ios=("iPhone and iPad", "There is no App Store version yet. The web app does the same and stays on your phone, offline:",
                     ["Open <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tap Share {s}, then <b>Add to Home Screen</b> {p}.", "Open Toquebook from the Home Screen: it starts full screen and works without internet."]),
@@ -62,7 +64,9 @@ APPP = {
                bridge=("From this site to the app", "Every tech card and collection here has an Open in the app button: it opens that card or collection in the app, ready to scale for your guests."),
                what="What it does"),
     "es": dict(title="La app Toquebook: gratis, sin conexión, para Android, iPhone y web", desc="La app gratuita Toquebook para chefs: {n} fichas técnicas que se escalan a tus comensales, una lista de pedido para todo el menú, modo cocina con temporizadores y registros APPCC. Sin anuncios, sin conexión.",
-               h1="Lleva cada ficha técnica a la cocina", lead="Las mismas {n} fichas técnicas en una app gratuita: escálalas a tus comensales, haz una lista de pedido para todo el menú, cocina con temporizadores en cada paso y lleva los registros APPCC. Sin anuncios, sin cuenta, funciona sin conexión.",
+               h1="Una app gratis para las cenas de casa y para el trabajo", lead="En casa organiza las cenas de la semana en una sola sesión de cocina. En una cocina profesional escala {n} fichas técnicas a tus comensales. Sin anuncios, sin cuenta, funciona sin conexión.",
+               home=("En casa", "Elige un menú de tres cenas o monta el tuyo. Tienes una lista de la compra, un plan de cocina con temporizadores y un aviso de qué descongelar y cuándo.", "Ver las 52 semanas de cenas", "La app de Android recibe las semanas de cenas con la actualización de enero. En el navegador ya están."),
+               pro=("En una cocina profesional", "Pon los comensales y cada gramo se ajusta, desde una ficha hasta la lista de pedido de todo el menú."), get="Ponla en tu teléfono o en tu ordenador",
                android=("Android", "Desde Google Play. Los enlaces a fichas de esta web se abren directamente en la app."),
                ios=("iPhone y iPad", "Todavía no hay versión en App Store. La app web hace lo mismo y se queda en tu teléfono, sin conexión:",
                     ["Abre <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> en Safari.", "Toca Compartir {s} y después <b>Añadir a pantalla de inicio</b> {p}.", "Abre Toquebook desde la pantalla de inicio: se abre a pantalla completa y funciona sin internet."]),
@@ -70,7 +74,9 @@ APPP = {
                bridge=("De esta web a la app", "Cada ficha y colección tiene el botón Abrir en la app: abre esa ficha o colección en la app, lista para escalar a tus comensales."),
                what="Qué hace"),
     "de": dict(title="Die Toquebook-App: kostenlos, offline, für Android, iPhone und Web", desc="Die kostenlose Toquebook-App für Köche: {n} Rezepturen, die sich auf deine Gäste skalieren, eine Bestellliste für das ganze Menü, Kochmodus mit Timern, HACCP-Protokolle. Ohne Werbung, offline.",
-               h1="Jede Rezeptur mit in die Küche", lead="Dieselben {n} Rezepturen in einer kostenlosen App: auf deine Gäste skalieren, eine Bestellliste für das ganze Menü, Kochmodus mit Timern bei jedem Schritt, HACCP-Protokolle. Ohne Werbung, ohne Konto, funktioniert offline.",
+               h1="Eine kostenlose App für zu Hause und für die Arbeit", lead="Zu Hause plant sie die Abendessen einer Woche, gekocht an einem Tag. In der Profiküche skaliert sie {n} Rezepturen auf deine Gäste. Ohne Werbung, ohne Konto, funktioniert offline. Die App ist auf Englisch und Spanisch.",
+               home=("Zu Hause", "Wähle ein Set aus drei Abendessen oder stelle dein eigenes zusammen. Dazu gibt es eine Einkaufsliste, einen Kochplan mit Timern und einen Hinweis, was wann aufgetaut wird.", "Alle 52 Wochen ansehen (EN)", "Die Android-App bekommt die Wochen mit dem Update im Januar. Im Browser sind sie schon da."),
+               pro=("In der Profiküche", "Gästezahl eingeben und jedes Gramm passt sich an, von einer Rezeptur bis zur Bestellliste für das ganze Menü."), get="Auf Telefon oder Computer einrichten",
                android=("Android", "Über Google Play. Links zu Rezepturen auf dieser Website öffnen sich direkt in der App."),
                ios=("iPhone und iPad", "Eine App-Store-Version gibt es noch nicht. Die Web-App kann dasselbe und bleibt offline auf deinem Telefon:",
                     ["Öffne <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tippe auf Teilen {s} und dann auf <b>Zum Home-Bildschirm</b> {p}.", "Öffne Toquebook vom Home-Bildschirm: es startet im Vollbild und funktioniert ohne Internet."]),
@@ -248,12 +254,12 @@ SEARCH_CSS = """.sf{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,
 .sf .alg{display:flex;flex-wrap:wrap;gap:6px}.sf .alg label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:500;color:var(--ink2);cursor:pointer}
 .sf .alg input{accent-color:var(--acc)}.sf .alg label:has(input:checked){border-color:var(--acc);background:var(--accs);color:var(--ink)}
 .sf .row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}#sc{font-weight:700}
-.doors{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0}.doors a{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}.doors a:hover{text-decoration:none;border-color:var(--acc)}
-.doors b{display:block;font-size:17px}.doors small{display:block;color:var(--muted);font-size:14px;margin-top:2px}.doors img{flex:none}
-.hq{margin:14px 0 4px}.hq .cf{width:100%}.libl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.libl a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:14px}
-.svl{margin:18px 0;padding:14px 16px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--surface));border-radius:12px}.ios{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
-.offm{font-size:14px;color:var(--muted);margin:6px 0 0}.by{font-size:14px;color:var(--muted);margin:4px 0 12px}.cact{margin:10px 0 0}.cact .btn{min-height:40px;font-size:14px;padding:0 16px}@media print{.cact,.svl{display:none}}.steps-i{counter-reset:s;list-style:none;padding:0}.steps-i li{position:relative;padding:8px 0 8px 40px}.steps-i li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
-.steps-i svg{vertical-align:-5px}.pk .free{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.msg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+
+.hq{margin:14px 0 4px}.hq .cf{width:100%}
+.ios{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.offm{font-size:14px;color:var(--muted);margin:6px 0 0}.by{font-size:14px;color:var(--muted);margin:4px 0 12px}@media print{}.steps-i{counter-reset:s;list-style:none;padding:0}.steps-i li{position:relative;padding:8px 0 8px 40px}.steps-i li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps-i svg{vertical-align:-5px}.msg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .plq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:14px 0;position:sticky;top:0;z-index:5}
 .plq input{width:110px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:700 18px var(--num);color:var(--ink);background:var(--bg)}.plq .pre button{min-height:40px}
 .num{font-family:var(--num);white-space:nowrap;text-align:right}.rt td.num{text-align:right}.gl{display:flex;flex-wrap:wrap;gap:6px}.gl a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px}

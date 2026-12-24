@@ -446,7 +446,7 @@ td.num{text-align:right;font-weight:600}
 .guide{max-width:720px;margin-top:28px}.guide p{font-size:17px}
 .kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
 .btn.pr{cursor:pointer;font:inherit;font-weight:700}
-@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.rj,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
+@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
 """
 
 # ---------- glossary ES / DE (EN terms come from learn.json) ----------
@@ -762,9 +762,9 @@ def build(ctx):
             T = C_TXT[k][lang]
             others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
-            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
-                   f'<p class="note">{T["note"]}</p>{app_link(k, lang)}{ref_table(k, lang)}{TG.html(k, lang, e)}{FQ.faq_html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang, medium="tool", campaign=C_TXT[k]["en"]["slug"])}</div>' \
-                   f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
+            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="ch"><div><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p></div><div class="chs"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async">{fz}</div></div><div class="cl"><div class="clm">{calc_body(k, lang, learn, e)}' \
+                   f'<p class="note">{T["note"]}</p>{app_link(k, lang)}{ref_table(k, lang)}{TG.html(k, lang, e)}{FQ.faq_html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang, medium="tool", campaign=C_TXT[k]["en"]["slug"])}</div></div>' \
+                   f'<aside class="cla"><h2>{W[lang]["more_tools"]}</h2><ul>{others}</ul></aside></div>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
             ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["h1"].split(":")[0], "description": T["desc"], "url": "https://toquebook.app" + calc_url[k][lang],
                   "inLanguage": lang, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Toquebook", "url": "https://toquebook.app"}}

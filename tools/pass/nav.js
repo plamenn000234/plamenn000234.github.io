@@ -131,6 +131,9 @@
     put(SEEN, [me].concat((get(SEEN) || []).filter(function (x) { return x && x[1] != me[1]; })).slice(0, 12));
   }
 
+  // a row of pictures or a wide table that scrolls sideways can be reached and moved with the keyboard
+  D.querySelectorAll(".shots,.tw,.sf .alg,.jump").forEach(function (x) { if (x.scrollWidth > x.clientWidth + 2 && !x.querySelector("a,button,input")) x.tabIndex = 0; });
+
   // a table or list with a filter field above it (glossary, reference tables)
   var tf = D.querySelector("input.tf"), tw = D.querySelector("[data-tf]");
   if (tf && tw) tf.addEventListener("input", function () {

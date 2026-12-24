@@ -102,7 +102,7 @@ span.chip.al{background:transparent;border:0;color:var(--alg);box-shadow:inset 0
 span.chip.al b{font:700 12px var(--num);margin-right:6px}
 span.chip.al+span.chip.al::before,span.chip+span.chip.al::before{content:none;display:none}
 /* one chip shape */
-.chip,.rj a,.jump a,.libl a,.gl a,.sf .alg label,.pre button{border-radius:6px}
+.chip,.jump a,.gl a,.sf .alg label,.pre button{border-radius:6px}
 /* engravings: no light disc in the dark, the drawing itself turns light */
 @media (prefers-color-scheme:dark){.ico{background:transparent;padding:0;border-radius:0;filter:var(--eng-f)}}
 /* lists are ruled sheets: a firm rule on top, a hairline under each line */
@@ -129,5 +129,5 @@ ol.ways h2{margin:6px 0 8px;font-size:28px}ol.ways p{margin:0 0 14px;color:var(-
 .sf .alg label:has(input[type=radio]:checked){background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sf .alg input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 .sf .alg label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
-.sf .two-in{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
 """

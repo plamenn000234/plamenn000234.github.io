@@ -35,9 +35,9 @@ nav.m a{display:inline-flex;align-items:center;min-height:44px}@media (max-width
 .lng a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px}
 .fl{gap:10px}.fl a{display:inline-flex;align-items:center;min-height:44px;min-width:48px;justify-content:center;padding:0 12px;border-radius:999px}
 .soc a{min-height:44px}
-.btn,.cact .btn,.calcs .btn{min-height:44px}
+.btn{min-height:44px}
 .scale input,.pm{min-height:44px}
-.rj a,.jump a{display:inline-flex;align-items:center;min-height:44px}
+.jump a{display:inline-flex;align-items:center;min-height:44px}
 a.chip{display:inline-flex;align-items:center;min-height:44px}
 a.mlink{display:inline-block;padding:11px 0}a.mlink,a.ios{color:#B23A0A}@media (prefers-color-scheme:dark){a.mlink,a.ios{color:var(--acc)}}
 .cta .ios,.acts .ios{display:inline-flex;align-items:center;min-height:44px}
@@ -52,12 +52,12 @@ span.chip+span.chip::before{content:"·";margin-right:8px;color:var(--line)}
 span.chip.a{background:var(--accs);color:var(--acc);padding:4px 10px}
 span.chip.al{background:var(--bg);color:var(--ink2);padding:4px 10px}span.chip.al::before{content:none}
 /* tiles (collections, calculators) are cards, not buttons */
-.calcs .btn{border-radius:14px;font-weight:600;max-width:100%;min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+
 /* press feedback: the interface heard the tap */
 .btn,.card a,a.card,ul.list a,a.coll,a.chip,.pm,.hs,.soc a,.fl a{transition:transform 140ms cubic-bezier(.23,1,.32,1)}
 .btn:active,a.card:active,ul.list a:active,a.coll:active,a.chip:active,.pm:active,.hs:active,.soc a:active,.fl a:active{transform:scale(.97)}
 /* the search overlay follows the phone's real height */
-.hsb{max-height:calc(100dvh - 90px)}
+
 /* the enquiry form: 16 px, so iPhone does not zoom into the field */
 .enq input,.enq select,.enq textarea,label.f input,label.f select{font-size:16px}
 /* "reduce motion": things appear, nothing travels or bounces */
@@ -131,8 +131,8 @@ ol.menu .btn{margin-top:14px}
 .hcd .hk{color:var(--muted)}.hcd .he{color:var(--ink2)}.hcd .hl{color:#B23A0A}
 @media (prefers-color-scheme:dark){.hcd .hl{color:#FF7A33}}
 .hcd>a:focus-visible{outline-color:var(--acc)}
-.trio{display:grid;gap:28px;margin:44px 0 12px;grid-template-columns:1fr}
-@media(min-width:860px){.trio{grid-template-columns:repeat(3,1fr)}}
-.trio>div{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column}
-.trio h2{margin:0 0 8px;font-size:20px}.trio p{margin:0 0 4px;color:var(--ink2)}.trio .acts{margin:14px 0 0}
+
+@media(min-width:860px){}
+
+
 """

@@ -31,6 +31,14 @@ CONTACT = "chef@toquebook.app"
 WEB = '<a href="https://app.toquebook.app/">app.toquebook.app</a>'
 
 
+def row(lang):
+    """The home screens of the app as one row of pictures, for the app page."""
+    alt = {"en": [x[2] for x in HOME], "es": ["Cenas para cada semana", "Un menú: tres cenas", "La lista de la compra", "El plan de cocina", "La semana, día a día", "Una receta para casa"],
+           "de": ["Abendessen für jede Woche", "Ein Set: drei Abendessen", "Die Einkaufsliste", "Der Kochplan", "Die Woche, Tag für Tag", "Ein Rezept für zu Hause"]}[lang]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return "".join(f'<img src="/press/{n[:-4]}.webp" alt="{a}" loading="lazy" width="440" height="782">' for (fs, n, _), a in zip(HOME, alt) if any(os.path.exists(os.path.join(root, f)) for f in fs))
+
+
 def texts(n, sets, home):
     """Every word a journalist may copy, so the page and the text file in the zip can not differ."""
     d, r, r_es = 3 * sets, f"{n // 100 * 100:,}+", f"{n // 100 * 100:,}".replace(",", ".")
@@ -116,7 +124,8 @@ def build(ctx):
         for src, name, _ in home + brand[:1]:
             im = Image.open(src).convert("RGB"); w = 440 if (src, name, _) in home else 1024
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS); small[name] = (name[:-4] + ".webp", *im.size); im.save(os.path.join(d, small[name][0]), quality=82, method=6)
-    except ImportError: pass
+    except ImportError:  # CI check without Pillow: plain copies under the same names
+        for src, name, _ in home: shutil.copy(src, os.path.join(d, name[:-4] + ".webp"))
     img = lambda name, alt, lazy=' loading="lazy"': f'<img src="/press/{small[name][0]}" alt="{alt}" width="{small[name][1]}" height="{small[name][2]}"{lazy} decoding="async">' if name in small else ""
     facts = lambda t: '<dl class="pf">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["facts"]) + f'</dl><p class="note">{t["est"]}</p>'
     cp = lambda ps, b, ok: '<div class="cpy">' + "".join(f"<p>{e(p)}</p>" for p in ps) + f'<button class="btn" type="button" data-ok="{ok}">{b}</button></div>'

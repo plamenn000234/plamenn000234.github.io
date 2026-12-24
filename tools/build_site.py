@@ -317,7 +317,7 @@ h2{font-size:22px;margin:32px 0 12px}h3{font-size:17px;margin:20px 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .note{color:var(--muted);font-size:14px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}.stats b{display:block;font:700 30px var(--num);letter-spacing:-.04em}
+
 .shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,240px);gap:14px;overflow-x:auto;padding:4px 0 12px}.shots img{width:100%;border-radius:20px;border:1px solid var(--line)}
 .coll{display:flex;align-items:center;gap:12px;color:var(--ink)}.coll img{width:44px;height:44px}.coll small{display:block;color:var(--muted)}
 .jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin:8px 0 4px;scrollbar-width:none}.jump a{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--ink);background:var(--surface);font-size:14px;white-space:nowrap}.jump small{color:var(--muted);margin-left:5px}
@@ -330,14 +330,14 @@ table.ing{width:100%;border-collapse:collapse}table.ing td{padding:7px 0;border-
 ol.steps{padding-left:22px;margin:0}ol.steps li{margin:0 0 10px}
 .scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.scale input{width:90px;min-height:42px;font:700 18px var(--num);padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 table.nut{border-collapse:collapse;width:100%;font-size:15px}table.nut th,table.nut td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}table.nut th:first-child,table.nut td:first-child{text-align:left}.wide{overflow-x:auto}table.hub td{white-space:nowrap}table.hub td:first-child{white-space:normal;min-width:170px;line-height:1.35;padding:10px 12px 10px 0}table.hub small{display:none;color:var(--muted);font-size:13.5px;margin-top:2px}@media(max-width:600px){table.hub small{display:block}table.hub th:last-child,table.hub td:last-child{display:none}}.pills a,.pills b{display:inline-block;padding:9px 12px;margin:4px 4px 4px 0;border-radius:4px}.pills a{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:inherit}.pills b{box-shadow:inset 0 0 0 1.5px currentColor}
-.cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px;margin:28px 0;position:relative}.cta .ctaf{position:absolute;right:14px;top:-34px;width:60px;height:auto;pointer-events:none}.cta.fz{padding-right:88px}@media(min-width:700px){.cta .ctaf{width:84px;top:-46px;right:22px}.cta.fz{padding-right:120px}}.cta h2{margin:0 0 6px}.cta p{margin:0;color:inherit;opacity:.8}.cta .btn{border-color:transparent}
+.cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px;margin:28px 0;position:relative}.cta.fz{padding-right:88px}@media(min-width:700px){.cta.fz{padding-right:120px}}.cta h2{margin:0 0 6px}.cta p{margin:0;color:inherit;opacity:.8}.cta .btn{border-color:transparent}
 .lng{display:flex;gap:6px;margin-left:6px}.lng a{color:var(--muted);font-size:13px}.lng a[aria-current]{color:var(--ink)}
-.how{list-style:none;counter-reset:h;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.how li{counter-increment:h;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.how li::before{content:counter(h);font:700 13px ui-monospace,monospace;color:var(--accent,#B23A0A);display:block;margin-bottom:6px}.how b{display:block;margin-bottom:4px}.how span{color:var(--muted)}
+.how>ol{list-style:none;margin:0;counter-reset:h;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.how li{counter-increment:h;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.how li::before{content:counter(h);font:700 13px ui-monospace,monospace;color:var(--accent,#B23A0A);display:block;margin-bottom:6px}.how b{display:block;margin-bottom:4px}.how span{color:var(--muted)}
 .sam{margin-top:20px}.std{padding-left:20px}.std li{margin:6px 0}.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 0;color:var(--muted)}
-.pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pk .price{font-size:24px;font-weight:800;margin:6px 0}.pk ul{padding-left:18px;margin:8px 0}
-footer{margin:56px 0 0;padding:36px 0 40px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px}footer a{color:var(--ink2)}.fg{display:grid;gap:28px 24px;grid-template-columns:1.4fr 1fr 1fr 1fr}.fg h4,.fg h2.ft{margin:4px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.fg div>a{display:block;padding:5px 0}.fg .fb>a.logo{display:flex;color:var(--ink)}.fb p{margin:10px 0;max-width:300px;line-height:1.5}.soc{display:flex;flex-wrap:wrap;gap:8px}.soc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px}.soc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}.fl{display:flex;gap:6px;margin:22px 0 4px}.fl a{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:600}.fl a[aria-current]{border-color:var(--ink2);color:var(--ink)}@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+
+footer{margin:56px 0 0;padding:36px 0 40px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px}footer a{color:var(--ink2)}.fg{display:grid;gap:28px 24px;grid-template-columns:1.4fr 1fr 1fr 1fr}.fg h4,.fg h2.ft{margin:4px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.fg div>a{display:block;padding:5px 0}.soc{display:flex;flex-wrap:wrap;gap:8px}.soc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px}.soc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}.fl{display:flex;gap:6px;margin:22px 0 4px}.fl a{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:600}.fl a[aria-current]{border-color:var(--ink2);color:var(--ink)}@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}}
 nav.m a{white-space:nowrap}
-.calcs{display:flex;flex-wrap:wrap;gap:8px}.calcs .btn{min-height:42px;font-weight:600;font-size:15px}
+
 .hero{background:#101317;color:#F4F5F7;border-radius:22px;margin:20px 0 8px;padding:28px 22px 30px;position:relative;overflow:hidden;display:grid;gap:26px;grid-template-columns:1fr}
 .hero::before{content:"";position:absolute;top:-30%;left:35%;right:-10%;height:85%;background:radial-gradient(closest-side,rgba(255,122,51,.32),transparent);pointer-events:none}
 .hero>*{position:relative;min-width:0}
@@ -347,7 +347,7 @@ nav.m a{white-space:nowrap}
 .hero h1 em{font-style:normal;color:#FF7A33}
 .hero .lead{color:#B9C0C8;margin-top:16px}
 .hero .btn{background:transparent;color:#F4F5F7;border-color:#2B3037}.hero .btn.p{background:#FF7A33;border-color:#FF7A33;color:#1A0C04}
-.proof{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:6px;color:#9AA2AC;font-size:13px}.proof b{display:block;font:700 24px var(--num);letter-spacing:-.04em;color:#F4F5F7}
+
 .tkt{background:#FFFFFF;color:#1A1A1A;border-radius:6px;padding:18px 18px 22px;position:relative;box-shadow:0 22px 44px rgba(0,0,0,.45);transform:rotate(1deg)}
 .tkt::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:radial-gradient(circle at 6px -1px,transparent 6px,#FFFFFF 6.5px) 0 0/12px 7px repeat-x}
 .tkt .sr{font:600 11px var(--num);color:#777;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ccc;padding-bottom:8px}
@@ -363,7 +363,7 @@ nav.m a{white-space:nowrap}
 .fgo canvas{opacity:0}.fgo.on canvas{opacity:1}.fgo.on img{opacity:0}
 .tkt .fgo{position:absolute;right:64px;top:-112px;width:120px;height:120px}.hero .tkt{margin-top:96px}
 @media(min-width:860px){.tkt .fgo{right:72px;top:-142px;width:150px;height:150px}.hero .tkt{margin-top:120px}}
-.fh{display:flex;align-items:center;justify-content:space-between;gap:12px}.fh h1{margin:0}.fh .fgo{width:84px;height:84px;margin:-6px 4px -6px 0}
+
 .nf{display:grid;justify-items:center;text-align:center;padding:28px 0 12px}.nf .fgo{width:150px;height:150px;margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.tkt{animation:tkt .7s cubic-bezier(.16,1,.3,1) .15s both}}@keyframes tkt{from{transform:translateY(-18px) rotate(0);opacity:0}}
 nav.m .sh{display:none}
@@ -371,7 +371,7 @@ nav.m .sh{display:none}
 @media(max-width:600px){ul.list{gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}ul.list a{border:0;border-radius:0;border-top:1px solid var(--line);padding:10px 14px}ul.list li:first-child a{border-top:0}ul.list small{font-size:13px}.grp h2{font-size:18px;margin:22px 0 8px}.lmore{display:block;width:100%;margin-top:8px;font:inherit;font-weight:600;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--accent,#E8590C)}.grp:not(.q) li.lx{display:none}.grp.q .lmore{display:none}.feat{gap:8px}.feat .card{padding:14px 16px}.feat h3{font-size:16px;margin:0 0 4px}.feat p{margin:0;font-size:14.5px;line-height:1.45}.cgrid{grid-template-columns:1fr 1fr;gap:8px}.cgrid .coll{padding:10px;gap:8px}.cgrid .coll img{width:30px;height:30px}.cgrid .coll b{font-size:14px;line-height:1.25}.cgrid .coll small{font-size:12.5px}}
 .feat h3{margin-top:0}
 .pv{display:grid;gap:12px 28px;align-items:center;margin:28px 0}.pv h2{margin:0 0 4px}@media(min-width:860px){.pv{grid-template-columns:1fr 2fr}}.yt{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;aspect-ratio:16/9}.yt img,.yt iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}.ytp{position:absolute;right:18px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--acc);box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .15s}.ytp::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}.yt:hover .ytp{transform:scale(1.08)}.ytl{position:absolute;right:84px;bottom:29px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600}.totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.totop.on{opacity:1;pointer-events:auto}
-@media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .lg{display:none}nav.m .sh{display:inline}.lng{margin-left:0}}
+@media(max-width:600px){header.top .w{gap:10px}.logo{font-size:18px}nav.m{gap:10px;font-size:13.5px}nav.m .sh{display:inline}.lng{margin-left:0}}
 @media(max-width:400px){.lng a:not([aria-current]){display:none}header.top .w{gap:8px}.logo{font-size:17px}nav.m{gap:9px;font-size:13px}}
 header.top .logo,nav.m a,.lng a{min-height:40px;display:inline-flex;align-items:center}.lng a{min-width:32px;justify-content:center}
 .hcd{margin:18px 0}.hcd[hidden]{display:none}
@@ -408,7 +408,7 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 .cta .btn.p{background:#FF7A33;border-color:#FF7A33;color:#1A0C04}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .enqm{margin:14px 0 0;font-weight:600}.enqm.ok{font-size:18px;margin:16px 0 4px}.enq .note{margin:0;color:inherit;opacity:.7}
-.hsr{display:flex;gap:6px;align-items:center;margin-bottom:10px}.hsb .hsr .cf{margin:0;flex:1;min-width:0}.hsx{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;padding:0 6px;min-height:44px;cursor:pointer}
+
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;cursor:pointer;background:var(--muted) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5l5 5M7.5 2.5l-5 5' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/10px no-repeat}
 .list li.none{padding:12px 14px;color:var(--muted)}
 .hsk{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-right:8px;vertical-align:1px}
@@ -418,31 +418,31 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .pre{display:inline-flex;gap:6px}.pre button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--num);cursor:pointer}.pre button.on{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 @media(max-width:860px){.pre{display:none}}
 .yl{margin:10px 0 0;color:var(--muted);font-size:14px}
-@media(max-width:600px){.fh .fgo{display:none}.fh .fhi{width:52px;height:52px}.fh h1{font-size:28px}}
+@media(max-width:600px){}
 details>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 0;flex:none;transition:transform .2s}details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .rt td a{display:inline-block;padding:4px 0}
 @media(max-width:600px){.fg div>a{padding:10px 0}.chip{padding:7px 12px}.soc a{min-height:44px}}
 @media (prefers-color-scheme:dark){.paper{background:#1C1D1F;color:#ECEDEE;border-color:#34373B;--line:#34373B;--muted:#A0A5AC;--ink:#ECEDEE;box-shadow:none}.paper h2,.paper h3{color:#ECEDEE}}
-.calcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:900px){.calcs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.calcs .btn{border-radius:14px;min-height:58px;justify-content:flex-start;padding:8px 14px 8px 10px;font-size:14px;line-height:1.25;gap:10px}.calcs .btn img{width:38px;height:38px;margin:0;flex:none}.calcs .btn.p{justify-content:center}
+@media(min-width:900px){}
+
 @media(max-width:600px){.feat .card{display:grid;grid-template-columns:56px 1fr;gap:2px 14px;padding:16px}.feat .fi{width:56px;height:56px;margin:0;grid-row:span 2}.feat h3{margin:4px 0 0}.feat p{margin:0;font-size:15px}}
 @media(min-width:860px){.pv{grid-template-columns:5fr 7fr;gap:12px 36px}.pv h2{font-size:28px;margin-bottom:8px}}
 .pvl{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}.pvl li{position:relative;padding-left:22px;font-weight:600;color:var(--ink2)}.pvl li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
 '''
 
-NEW_CSS = r""".tl span{display:grid;gap:6px}.tl b{font-size:16px}
+NEW_CSS = r"""
 @media(min-width:700px){.cgrid.big{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.scale{flex-wrap:nowrap;gap:8px}.scale .btn.pr{display:none}.scale .btn.sh{min-height:40px;padding:0 14px}.scale input{width:76px}}
 .cgrid .coll{min-width:0}.cgrid .coll b{overflow-wrap:anywhere}
 @media(max-width:600px){.cgrid.big .coll{padding:12px 10px}.cgrid.big .coll img{width:52px;height:52px}.cgrid.big .coll b{font-size:15px}.hs{width:34px;height:34px;margin:0 -4px}nav.m{gap:8px}}
-.tools{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.tl{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}.tl img{width:72px;height:72px}
-.fh .fhi{width:64px;height:64px;flex:none}.fh{justify-content:flex-start}.fh .fgo{margin-left:auto}
+.tools{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
 .tf{margin:8px 0 4px}
 .enq{display:grid;gap:10px 14px;grid-template-columns:1fr 1fr;margin-top:14px}.enq label{display:grid;gap:4px;font-size:13px;font-weight:600;opacity:.9}.enq .wide{grid-column:1/-1}.enq input,.enq select,.enq textarea{font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid #3A4048;background:#1B1F25;color:#F4F5F7}@media(max-width:600px){.enq{grid-template-columns:1fr}}
 .cta .enq .btn:not(.p){background:transparent;color:inherit;border-color:#3A4048}
 .hs{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:transparent;color:var(--ink2);cursor:pointer;border-radius:50%}.hs:hover{background:var(--bg)}
-.hsd{position:fixed;inset:0;z-index:40;background:rgba(10,12,15,.55);display:flex;justify-content:center;align-items:flex-start;padding:70px 12px 12px}.hsd[hidden]{display:none}.hsb{width:min(640px,100%);max-height:calc(100vh - 90px);overflow:auto;background:var(--bg);border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.hsb .cf{margin:0 0 10px}.hsb ul.list a{padding:10px 14px}
+
 .denote{background:var(--accs);color:var(--ink);border-radius:12px;padding:10px 14px}
 
 .ico{object-fit:contain}
@@ -462,11 +462,11 @@ body:has(.cgrid,.list.grid,.tools) .w{max-width:1200px}
 .rhi{width:128px;height:128px}@media(max-width:600px){.rh{grid-template-columns:1fr;padding:16px}.rhi{position:absolute;opacity:0;width:0;height:0}.rh h1{font-size:30px}}
 .chip.al{background:#FFF4E5;border-color:#F3D3A6;color:#8A4B00}@media (prefers-color-scheme:dark){.chip.al{background:#2E2214;border-color:#5A4223;color:#F2C383}}
 .paper{background:#FFFFFF;color:#1A1A1A;border-color:#DDE0E4;--line:#E4E6E9;--muted:#5A5F66;--ink:#1A1A1A;box-shadow:0 10px 30px rgba(0,0,0,.06)}.paper h2,.paper h3{color:#1A1A1A}
-.sact{display:inline-flex;gap:8px;margin-left:auto}.scale .btn{min-height:42px}
-.rj{display:none;gap:8px;overflow-x:auto;margin:4px 0 12px;scrollbar-width:none}.rj a{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600}
-@media(max-width:860px){.rj{display:flex}.scale{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line)}.scale .note{display:none}.sact{margin-left:auto}#ing,#met,#alg,#nut{scroll-margin-top:72px}}
+.scale .btn{min-height:42px}
+
+@media(max-width:860px){.scale{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line)}.scale .note{display:none}#ing,#met,#alg,#nut{scroll-margin-top:72px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:30}
-.calcs .btn img{width:28px;height:28px;margin-left:-8px}
+
 """
 
 NEW_CSS += CSS2
@@ -661,7 +661,7 @@ def promo(lang):
     h, p, btn, pts = {"en": ("Toquebook in 30 seconds", "Scale, order, cook: a quick look at the app.", "Play the film", ["Slide the guests: every gram follows", "One order list for the whole menu", "Cook mode with timers on every step"]),
                       "es": ("Toquebook en 30 segundos", "Escalar, pedir, cocinar: un vistazo rápido a la app.", "Ver el vídeo", ["Mueve los comensales: todos los gramos se ajustan", "Una lista de pedido para todo el menú", "Modo cocina con temporizadores en cada paso"]),
                       "de": ("Toquebook in 30 Sekunden", "Skalieren, bestellen, kochen: ein kurzer Blick in die App.", "Film abspielen", ["Gäste schieben: jedes Gramm passt sich an", "Eine Bestellliste für das ganze Menü", "Kochmodus mit Timern bei jedem Schritt"])}[lang]
-    return (f'<section class="pv"><div><h2>{h}</h2><p class="note">{p}</p><ul class="pvl">{"".join(f"<li>{x}</li>" for x in pts)}</ul></div><button class="yt" type="button" data-yt="{PROMO_YT}" aria-label="{btn}">'
+    return (f'<section class="pv"><div><h2>{h}</h2><p class="note">{p}</p><ul class="pvl">{"".join(f"<li>{x}</li>" for x in pts)}</ul></div><button class="yt" type="button" data-yt="{PROMO_YT}">'
             f'<img src="/img/promo-poster.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span><span class="ytl">{btn} · 0:30</span></button></section>')
 
 
@@ -1141,7 +1141,7 @@ def main():
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
 <header class="rh"><div class="rht"><p class="ser">TQ-{rid[:5].upper()} · {e(fname.upper())} · BASE {N}</p><h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>{f'<div class="meta">{algc}</div>' if algc else ''}{f'<p class="yl">{e(yl)}</p>' if yl else ''}</div><img class="ico rhi" src="/img/dish/{pic}.webp" alt="" width="128" height="128"></header>
 <div class="byr">{byline}<div class="qa"><button type="button" class="sh" data-share="{e(SW[1])}">{SW[0]}</button><button type="button" onclick="print()">{R["print"]}</button><button type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div></div>
-<div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><span class="stp"><button class="pm" type="button" data-k="-1" aria-label="{SW[3]}">−</button><input id="px" type="number" min="1" max="5000" inputmode="numeric" value="{N}" data-n="{N}"><button class="pm" type="button" data-k="1" aria-label="{SW[4]}">+</button></span><span class="pre">{"".join(f'<button type="button" data-p="{x}">{x}</button>' for x in (10, 20, 50, 100, 250))}</span><button class="btn p ckb" type="button" data-cook>{dict(en="Cook mode", es="Modo cocina")[lang]}</button></div>
+<div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><span class="stp"><button class="pm" type="button" data-k="-1" aria-label="{SW[3]}">−</button><input id="px" type="number" aria-label="{R["portions"].capitalize()}" min="1" max="5000" inputmode="numeric" value="{N}" data-n="{N}"><button class="pm" type="button" data-k="1" aria-label="{SW[4]}">+</button></span><span class="pre">{"".join(f'<button type="button" data-p="{x}">{x}</button>' for x in (10, 20, 50, 100, 250))}</span><button class="btn p ckb" type="button" data-cook>{dict(en="Cook mode", es="Modo cocina")[lang]}</button></div>
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 {SE.HR.from_card(rid, lang, slug, ROOT)}<div class="fact"><div><h2 id="alg">{R["allergens"]}</h2>{alg_html}</div><div>{nut.replace("<h2>", '<h2 id="nut">', 1)}</div></div>
@@ -1228,7 +1228,7 @@ def main():
         top = [byc[csl[x]] for x in FEATURED if csl.get(x) in byc][:6]
         by = {}
         for c in cl: by.setdefault(CGROUP.get(CARD_F[c], "more"), []).append(c)
-        out_ = f'<h2 class="cgh">{CG_TOP[lang]}</h2><div class="grid cgrid big">{"".join(top)}</div><nav class="jump ixj">' + "".join(f'<a href="#g-{k}">{en_ if lang == "en" else es_}</a>' for k, en_, es_ in CG_NAMES if by.get(k)) + '</nav><div class="lbc ix">'
+        out_ = f'<h2 class="cgh">{CG_TOP[lang]}</h2><div class="grid cgrid big">{"".join(top)}</div><nav class="jump ixj" aria-label="{CG_TOP[lang]}">' + "".join(f'<a href="#g-{k}">{en_ if lang == "en" else es_}</a>' for k, en_, es_ in CG_NAMES if by.get(k)) + '</nav><div class="lbc ix">'
         for k, en_, es_ in CG_NAMES:
             if by.get(k): out_ += f'<section id="g-{k}"><h2>{en_ if lang == "en" else es_}</h2><ul>{"".join(map(PS.index_row, by[k]))}</ul></section>'
         return out_ + "</div>"
@@ -1265,7 +1265,7 @@ def main():
     top = [i for i in sorted(POP, key=POP.get) if i in recipe_url][:48]
     pop_html = ('<h2>Tech cards chefs open most</h2><ul class="list grid">' + "".join(f'<li><a href="{recipe_url[i]}">{e(short(BYID[i][1]))}</a></li>' for i in top) + "</ul>") if top else ""
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{q_box("en")}<nav class="ln">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav><div id="rg">{grouped(cards, "en")}{pop_html}</div>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p><script src="/s.js" defer></script>',
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{q_box("en")}<nav class="ln" aria-label="More ways into the library">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav><div id="rg">{grouped(cards, "en")}{pop_html}</div>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español →</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
@@ -1354,13 +1354,16 @@ def main():
         steps = "".join(f"<li>{x.format(s=G.SHARE_SVG, p=G.PLUS_SVG)}</li>" for x in AP["ios"][2])
         andr = f'<a class="btn p" href="{play_ref("home")}">{L[lang]["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{L[lang]["soon"]}</span>'
         page(G.APP_PATH[lang], AP["title"], AP["desc"].format(n=nrl),
-             f"""<h1>{AP["h1"]}</h1><p class="lead">{AP["lead"].format(n=nrl)}</p>
-<ol class="ways"><li><p class="wn">01</p><h2>{AP["web"][0]}</h2><p>{AP["web"][1]}</p><a class="btn p" href="{APP3}">{AP["open"]}</a></li>
-<li><p class="wn">02</p><h2>{AP["android"][0]}</h2><p>{AP["android"][1]}</p>{andr}</li>
-<li id="iphone"><p class="wn">03</p><h2>{AP["ios"][0]}</h2><p>{AP["ios"][1]}</p><ol class="steps-i">{steps}</ol></li></ol>
-<div class="shw"><div class="shots" id="shots">{shots_html}</div><button class="sha l" type="button" aria-label="{T["sh_back"]}" data-dir="-1">‹</button><button class="sha r" type="button" aria-label="{T["sh_more"]}" data-dir="1">›</button></div>
+             f"""<div class="aph"><div><h1>{AP["h1"]}</h1><p class="lead">{AP["lead"].format(n=nrl)}</p>{get_app_buttons(lang=lang)}</div>
+<span class="ph"><img src="/img/app-week.webp" alt="" width="560" height="901" decoding="async"><img src="/img/app-shop.webp" alt="" width="560" height="901" decoding="async"></span></div>
+<h2>{AP["home"][0]}</h2><p class="apl">{AP["home"][1]}</p><div class="shw"><div class="shots">{PR.row(lang)}</div></div>
+<p class="ln"><a href="{"/es/52-semanas/" if lang == "es" else "/52-weeks/"}">{AP["home"][2]}</a></p>{"" if SE.WEEK_ON_PLAY else f'<p class="note">{AP["home"][3]}</p>'}
+<h2>{AP["get"]}</h2><ol class="ways"><li><h3>{AP["web"][0]}</h3><p>{AP["web"][1]}</p><a class="btn p" href="{APP3}">{AP["open"]}</a></li>
+<li><h3>{AP["android"][0]}</h3><p>{AP["android"][1]}</p>{andr}</li>
+<li id="iphone"><h3>{AP["ios"][0]}</h3><p>{AP["ios"][1]}</p><ol class="steps-i">{steps}</ol></li></ol>
+<h2>{AP["pro"][0]}</h2><p class="apl">{AP["pro"][1]}</p><div class="shw"><div class="shots" id="shots">{shots_html}</div><button class="sha l" type="button" aria-label="{T["sh_back"]}" data-dir="-1">‹</button><button class="sha r" type="button" aria-label="{T["sh_more"]}" data-dir="1">›</button></div>
 {promo(lang)}<h2>{AP["what"]}</h2><div class="grid feat">{feats}</div>
-<div class="card" style="margin-top:24px"><h2 style="margin-top:0">{AP["bridge"][0]}</h2><p>{AP["bridge"][1]}</p></div><script src="/s.js" defer></script>""",
+<h2>{AP["bridge"][0]}</h2><p class="apl">{AP["bridge"][1]}</p><script src="/s.js" defer></script>""",
              ld_app, lang, dict(G.APP_PATH))
         urls.append(G.APP_PATH[lang])
         S = SERV[lang]
@@ -1383,7 +1386,7 @@ def main():
         S = dict(S, faq=S["faq"] + [K["faq"]])
         page(px + "/services/", K["title"], S["desc"],
              f"""<p class="kick">{K["kick"]}</p><h1>{K["h1"]}</h1><p class="lead">{S["lead"]}</p><ol class="menu">{pk}</ol>{std}{bq}
-<h2>{S["how_h"]}</h2><ol class="how"><span class="fgo" data-mood="0" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>{"".join(f'<li data-cue="{c}"><b>{h}</b><span>{x}</span></li>' for (h, x), c in zip(S["how"], ("heard", "hot", "behind", "celebrate")))}</ol>
+<h2>{S["how_h"]}</h2><div class="how"><span class="fgo" data-mood="0" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><ol>{"".join(f'<li data-cue="{c}"><b>{h}</b><span>{x}</span></li>' for (h, x), c in zip(S["how"], ("heard", "hot", "behind", "celebrate")))}</ol></div>
 <div class="card sam"><div><h2 style="margin-top:0">{S["sam_h"]}</h2><p>{S["sam_p"]}</p><div class="acts"><a class="btn" href="{recipe_url.get(SAMPLE_ID, "/recipes/")}">{S["sam_a"]}</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>{S["sam_pdf"]}</a></div></div></div>
 <h2>{S["faq_h"]}</h2><div class="faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in S["faq"])}</div>
 <div class="cta" id="enq"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p>{enquiry(lang, S["btn"])}{msg}</div><p class="note">{S["note"]}</p><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
