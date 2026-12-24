@@ -29,7 +29,7 @@ function keepWeek() {
 }
 const setWeek = (w: WeekPlan) => { keepWeek(); wk.set(w); };
 export const newWeek = () => setWeek(blankWeek(wk.v.people));
-export function cookAgain(p: PastWeek) { setWeek({ start: nextSunday(), people: p.people, done: [], set: p.set, items: JSON.parse(JSON.stringify(p.items)) }); track("week:again"); }
+export function cookAgain(p: PastWeek) { setWeek({ start: nextStart(), people: p.people, done: [], set: p.set, items: JSON.parse(JSON.stringify(p.items)) }); track("week:again"); }
 /** Dishes of the last three weeks. */
 export const recentIds = () => weeks.v.slice(0, 3).flatMap((x) => x.items.map((y) => y.id));
 
