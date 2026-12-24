@@ -125,6 +125,12 @@ HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+/52-weeks/*.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600
+/es/52-semanas/*.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600
 /fuego/*
   Cache-Control: public, max-age=86400
 /fuego/rive.js
@@ -687,7 +693,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
-    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/home.js' in body and lang != "de": head = head.replace('<link rel="stylesheet"', PS.PRO_HEAD + '<link rel="stylesheet"', 1)
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js)
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
@@ -962,7 +968,7 @@ def main():
         fi = fidx.get(name)
         if fi is None or not by_folder.get(fi) or (lang == "es" and folders[fi][1] not in ESF): return None
         return re.sub(r"\s*\(.*\)$", "", fname_of(fi, lang)), cpath(fi, lang)
-    for f_, k_, js_ in (("h.js", "h", FIND_JS + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js"))):
+    for f_, k_, js_ in (("h.js", "h", FIND_JS + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js")), ("year.js", "year", PS.read("year.js"))):
         open(os.path.join(OUT, f_), "w", encoding="utf-8").write(js_); V[k_] = h(js_.encode())
 
     TCOUNT = {}
@@ -1139,8 +1145,8 @@ def main():
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 {SE.HR.from_card(rid, lang, slug, ROOT)}<div class="fact"><div><h2 id="alg">{R["allergens"]}</h2>{alg_html}</div><div>{nut.replace("<h2>", '<h2 id="nut">', 1)}</div></div>
-{note_html}{calc}
-{f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}
+{note_html}<div class="np">{calc}
+{f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}</div>
 <script src="/s.js" defer></script><script src="/cook.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
         og = None
@@ -1323,12 +1329,13 @@ def main():
     # the home page: this week's dinners and the biggest collections of every kind
     hsets = json.load(open(os.path.join(ROOT, "tools/site-data/sets.json"), encoding="utf-8"))
     hmore = json.load(open(os.path.join(ROOT, "tools/site-data/home-more.json"), encoding="utf-8"))
-    hctx = dict(slug=slug, by={s_["id"]: s_ for s_ in hsets}, order=PS.Y.load(ROOT, hsets)["north"], n_home=len({d_["id"] for s_ in hsets for d_ in s_["dishes"]} | {d_["id"] for d_ in hmore}))
+    hyear = PS.Y.load(ROOT, hsets)
+    hctx = dict(slug=slug, by={s_["id"]: s_ for s_ in hsets}, order=hyear["north"], n_home=len({d_["id"] for s_ in hsets for d_ in s_["dishes"]} | {d_["id"] for d_ in hmore}))
     os.makedirs(os.path.join(OUT, "52-weeks"), exist_ok=True)
-    for lg in ("en", "es"):  # the home page is built for today: its script reads the other weeks from here
-        o_ = hctx["order"]
+    for lg, half in ((a_, b_) for a_ in ("en", "es") for b_ in ("north", "south")):  # the home page is built for today: its script reads the other weeks from here
+        o_ = hyear[half]
         j_ = dict(stage=[img_v(PS.stage(w_, hctx["by"][o_[w_ - 1]], lg, hctx, False)) for w_ in range(1, 53)], next=[img_v(PS.next_four(w_, o_, hctx["by"], lg)) for w_ in range(1, 53)])
-        open(os.path.join(OUT, f"52-weeks/home-{lg}.json"), "w", encoding="utf-8").write(json.dumps(j_, ensure_ascii=False, separators=(",", ":")))
+        open(os.path.join(OUT, f"52-weeks/home-{lg}{'-south' if half == 'south' else ''}.json"), "w", encoding="utf-8").write(json.dumps(j_, ensure_ascii=False, separators=(",", ":")))
 
     def hgroups(lang):
         lg, out_ = "es" if lang == "es" else "en", {}
@@ -1395,7 +1402,8 @@ def main():
                 sample_url=recipe_url.get(SAMPLE_ID, "/recipes/"), plan_case="/plan/wedding-banquet-300-guests/", PACKS=PACKS, kit_url="/services/")
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
-    urls += SE.build(dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=og_home.Poster(ROOT) if OG else None))  # ready sets for a week at home
+    home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=og_home.Poster(ROOT) if OG else None)
+    urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
     urls += PR.build(dict(gctx, root=ROOT))  # PR plan item 14: press kit
     urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
 
@@ -1448,6 +1456,7 @@ def main():
         if keep in recipe_url:
             for fn in (slug, old_slug):
                 redir.append((f"/r/{fn(oldn.split(' · ')[0])}-{rid}/", recipe_url[keep]))
+    redir += [("/es/52-weeks/", "/es/52-semanas/"), ("/52-semanas/", "/es/52-semanas/")]
     redir += X.REF_REDIR  # 21.12: lesson reference pages -> their module guide
     for fslug_, clean in csl.items():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]

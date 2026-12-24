@@ -138,3 +138,11 @@
     tw.querySelectorAll(".tfs").forEach(function (sec) { var k = 0; sec.querySelectorAll("tbody tr,li").forEach(function (r) { var ok = !q || fold(r.textContent).indexOf(q) >= 0; r.hidden = !ok; if (ok) k++; }); sec.hidden = !k; });
   });
 })();
+
+// the southern half of the world has its own order of weeks: the reader's choice, or the time zone
+window.tqSouth = function () {
+  var h = ""; try { h = localStorage.getItem("tq-half"); } catch (e) {}
+  if (h) return h == "south";
+  var z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  return /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham|Fiji|Noumea|Tongatapu|Apia)|^America\/(Argentina|Buenos_Aires|Sao_Paulo|Santiago|Montevideo|Asuncion|La_Paz|Lima|Bahia|Campo_Grande|Cuiaba|Punta_Arenas)|^Africa\/(Johannesburg|Harare|Windhoek|Maputo|Gaborone|Lusaka|Maseru|Mbabane)|^Indian\/(Mauritius|Reunion|Antananarivo)/.test(z);
+};

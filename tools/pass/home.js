@@ -27,8 +27,9 @@
   var wk = box.querySelector("[data-week]"); if (!wk) return;
   function iso(d) { d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); }
   var now = iso(new Date()); if (now > 52) now = 1;
-  if (now == +wk.dataset.week) return;
-  fetch(wk.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
+  var south = window.tqSouth && tqSouth();
+  if (now == +wk.dataset.week && !south) return;
+  fetch(south ? wk.dataset.src.replace(".json", "-south.json") : wk.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
     var hold = D.createElement("div"); hold.innerHTML = j.stage[now - 1]; wk.replaceWith(hold.firstElementChild);
     var nx = D.querySelector("[data-next]"); if (nx) nx.innerHTML = j.next[now - 1];
     if (!H.classList.contains("pro")) grams(); else box.querySelectorAll("[data-h]").forEach(function (b) { b.textContent = amount(+b.dataset.h * 2); });
