@@ -171,6 +171,11 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - codromesco: roasted peppers from a jar, almonds only, no bread (1).
 - dhansak: red lentils only, no aubergine, garam masala for dhansak masala.
 - mushroombourguignon: lentils for protein, no butter (7) and stock (9): the porcini water is the stock.
-- squashlasagne: dried sheets without egg (3), baked on Sunday.
-- turkeycurry, turkeypie: made from roast turkey. The Food Standards Agency (food.gov.uk) says: eat or freeze leftovers within 2 days, use them within 24 hours after thawing, and a new cooked dish made of thawed meat may be frozen again. The steps say so, and the set stands in the week after Christmas (cooked on 26 December 2027).
+- squashlasagne: dried sheets, egg (3) listed because many packs have it; baked on Sunday.
+- turkeycurry, turkeypie: made from roast turkey. The Food Standards Agency (food.gov.uk) says: eat or freeze leftovers within 2 days, use them within 24 hours after thawing, and a new cooked dish made of thawed meat may be frozen again. The steps say so (cook with turkey roasted the day before, or frozen that day), and the set stands in the week after Christmas (cooked on 26 December 2027). The curry is dish C, so its last portion is Tuesday lunch; the nut roast is dish A.
+- nutroast: `fz60`, the card says nothing about the freezer. 2 months is cautious for a baked loaf of nuts, chestnuts and egg.
+- pistou, barleystew, lentilpie, hunter, gumbo: less salt than the cards, because shop stock and sausage are salty; the steps say to taste first.
+- caponata: warm, not at room temperature, because both evenings come out of the freezer.
+- peanutnoodles: the rice noodles are cooked on the evening, not on Sunday.
+- Labels: allergens a product usually has are counted, not only mentioned: Dijon and wholegrain mustard (12), beer (12), Worcestershire sauce (1, barley vinegar), fresh sausages (1, 12), smoked sausage (1, 9, 10). A product that only sometimes has one gets a `!` line.
 - `year.json` = the order of the 52 sets in 2027, checked by `tools/year_check.py`. Dates: Lunar New Year 6 February, Ramadan about 8 February, Easter 28 March, Orthodox Easter 2 May, Diwali about 29 October, Thanksgiving 25 November.

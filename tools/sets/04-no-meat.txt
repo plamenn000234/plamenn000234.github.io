@@ -169,12 +169,12 @@
 2 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 30 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
-8 | 1¼ tsp p | 6 | Salt | Sal
+4 | ¾ tsp p | 6 | Salt | Sal
 > 10+0 1,11 | Quarter the mushrooms. Brown them in half the oil over high heat for 8 minutes and take them out. | Corta los champiñones en cuartos. Dóralos en la mitad del aceite a fuego fuerte 8 minutos y sácalos.
 > 7+10 2,3,4,11 | Dice the onion, carrots and celery. Cook them in the rest of the oil in the same pot for 10 minutes. | Corta en dados la cebolla, las zanahorias y el apio. Cocínalos en el resto del aceite en la misma olla 10 minutos.
 > 3+0 5,7 | Add the chopped garlic and tomato paste and stir for 2 minutes. | Añade el ajo picado y el concentrado de tomate y remueve 2 minutos.
-> 2+40 6,8,9,10,12 | Rinse the barley. Add it with the stock, thyme, bay leaf and salt. Cover and simmer for 40 minutes, until the barley is tender. | Enjuaga la cebada. Añádela con el caldo, el tomillo, el laurel y la sal. Tapa y cuece a fuego lento 40 minutos, hasta que la cebada esté tierna.
-> 1+5 | Return the mushrooms for 5 minutes. Take out the thyme and bay leaf. | Vuelve a poner los champiñones 5 minutos. Retira el tomillo y el laurel.
+> 2+40 6,8,9,10 | Rinse the barley. Add it with the stock, thyme and bay leaf. Cover and simmer for 40 minutes, until the barley is tender. | Enjuaga la cebada. Añádela con el caldo, el tomillo y el laurel. Tapa y cuece a fuego lento 40 minutos, hasta que la cebada esté tierna.
+> 1+5 1,12 | Return the mushrooms for 5 minutes. Take out the thyme and bay leaf. Taste before you add the salt: the stock is salty. | Vuelve a poner los champiñones 5 minutos. Retira el tomillo y el laurel. Prueba antes de añadir la sal: el caldo ya lleva.
 @ Reheat with a splash of water until steaming, the barley drinks up the sauce. | Recalienta con un chorrito de agua hasta que humee, porque la cebada absorbe la salsa.
 + Bread | Pan
 

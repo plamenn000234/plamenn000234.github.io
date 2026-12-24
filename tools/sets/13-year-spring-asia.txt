@@ -3,11 +3,11 @@
 %% spring | Spring greens | Verde de primavera | Lamb with lettuce and dill, pea stew with mint and asparagus quiche | Cordero con lechuga y eneldo, guiso de guisantes con menta y quiche de espárragos
 
 === springlamb | c82cf10f | pot | Turkish lamb with lettuce, spring onions and dill | Cordero turco con lechuga, cebolletas y eneldo | fz60
-650 | | 0 | Boneless lamb shoulder | Paletilla de cordero sin hueso | lamb shoulder
+650 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 25 | 2 tbsp | 2 | Butter | Mantequilla
 9 | 1½ tsp p | 6 | Salt | Sal
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
-200 | 2 bunch | 3 | Spring onions | Cebolletas | spring onion
+200 | 12 | 3 | Spring onions | Cebolletas | spring onion
 350 | 1 large | 3 | Romaine lettuce | Lechuga romana | lettuce
 20 | 1 bunch | 4 | Dill, small bunch | Eneldo, manojo pequeño | dill, fresh
 20 | 4 tsp e | 3 | Lemon juice | Zumo de limón
@@ -53,14 +53,14 @@
 > 1+5 o190 1 | Take the paper and beans out and bake the pastry for 5 minutes more, until it looks dry. | Retira el papel y las legumbres y hornea la masa 5 minutos más, hasta que se vea seca.
 > 5+0 3,4,5,6,7,8,9 | Turn the oven down to 170 °C. Whisk the eggs with the cream, milk, salt and nutmeg. Stir in the sliced spring onions and the cheese. | Baja el horno a 170 °C. Bate los huevos con la nata, la leche, la sal y la nuez moscada. Incorpora las cebolletas en rodajas y el queso.
 > 2+35 o170 2,3 | Spread the asparagus in the pastry and pour the egg mix over. Bake for 35 minutes, until just set and 75 °C in the middle. | Reparte los espárragos en la masa y vierte la mezcla de huevo. Hornea 35 minutos, hasta que cuaje y llegue a 75 °C en el centro.
-@ Good cold. Or warm it for 12 minutes at 170 °C, until hot in the middle. | Está buena fría. O caliéntala 12 minutos a 170 °C, hasta que esté caliente en el centro.
+@ Good cold. Or warm it for 20 minutes at 170 °C, until 75 °C in the middle. | Está buena fría. O caliéntala 20 minutos a 170 °C, hasta que llegue a 75 °C en el centro.
 + Green salad | Ensalada verde
 ! Gruyère is made with animal rennet. Vegetarians take a hard cheese marked as vegetarian. | El gruyer se hace con cuajo animal. Los vegetarianos pueden usar un queso curado apto para ellos.
 
 %% easter | Easter week | Semana de Pascua | Lamb navarin, Italian stuffed meatloaf and Ligurian Easter pie | Navarin de cordero, polpettone relleno y torta pascualina
 
 === navarin | cbb83ac2 | pot | Lamb navarin with spring vegetables | Navarin de cordero con verduras de primavera | fz60
-650 | | 0 | Boneless lamb shoulder | Paletilla de cordero sin hueso | lamb shoulder
+650 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 18 | 4 tsp p | 6 | Sunflower oil | Aceite de girasol
 120 | 1 | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
@@ -80,7 +80,7 @@
 > 6+0 3,4,5,6 | Add the diced onion and chopped garlic for 3 minutes. Sprinkle the sugar over and let it colour lightly, then stir in the flour. | Añade la cebolla en dados y el ajo picado 3 minutos. Espolvorea el azúcar, deja que tome un poco de color e incorpora la harina.
 > 3+60 7,8,9,10,11 | Add the tomato paste, stock, thyme, bay leaf and salt. Cover and simmer gently for 1 hour. | Añade el concentrado de tomate, el caldo, el tomillo, el laurel y la sal. Tapa y cuece a fuego suave 1 hora.
 > 8+30 12,13,14 | Add the carrots and turnip in 3 cm pieces and the potatoes, halved if large. Cover and simmer for 30 minutes, until the lamb is tender. | Añade las zanahorias y el nabo en trozos de 3 cm y las patatas, partidas si son grandes. Tapa y cuece a fuego lento 30 minutos, hasta que el cordero esté tierno.
-> 2+6 15,16 | Add the green beans, cut in half, and the peas. Cook for 6 minutes. Take out the bay leaf and spoon off the fat. | Añade las judías verdes partidas por la mitad y los guisantes. Cocina 6 minutos. Saca el laurel y retira la grasa con una cuchara.
+> 2+6 15,16 | Add the green beans, cut in half, and the peas. Cook for 6 minutes. Take out the thyme and bay leaf and spoon off the fat. | Añade las judías verdes partidas por la mitad y los guisantes. Cocina 6 minutos. Saca el tomillo y el laurel y retira la grasa con una cuchara.
 @ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
 + Bread for the sauce | Pan para la salsa
 
@@ -102,13 +102,13 @@
 > 5+0 3,1,4,5,6,7,8 | Mix the mince with the bread, egg, Parmesan, chopped parsley, half the grated garlic and three quarters of the salt, just until it holds together. | Mezcla la carne con el pan, el huevo, el parmesano, el perejil picado, la mitad del ajo rallado y tres cuartos de la sal, solo hasta que se una.
 > 6+0 3,9,10 | Press the meat into a 2 cm thick rectangle on baking paper. Lay the ham and sliced mozzarella on it, roll it up with the help of the paper and close the ends. | Extiende la carne sobre papel de horno en un rectángulo de 2 cm de grosor. Cubre con el jamón y la mozzarella en lonchas, enrolla con ayuda del papel y cierra los extremos.
 > 1+50 o180 3 | Bake it on the paper for 50 minutes, until 75 °C in the middle. | Hornéalo sobre el papel 50 minutos, hasta que llegue a 75 °C en el centro.
-> 4+20 ~ 11,12,7,13,8 | Cook the diced onion in the oil until soft. Add the rest of the garlic, the passata and the rest of the salt and simmer for 20 minutes. | Cocina la cebolla en dados en el aceite hasta que esté blanda. Añade el resto del ajo, el tomate y el resto de la sal y cuece a fuego lento 20 minutos.
-> 4+15 3,13 | Let the meatloaf rest for 15 minutes. Cut it into 8 slices and lay them in the sauce. | Deja reposar el polpettone 15 minutos. Córtalo en 8 lonchas y ponlas en la salsa.
+> 10+20 ~ 11,12,7,13,8 | Cook the diced onion in the oil for 8 minutes, until soft. Add the rest of the garlic, the passata and the rest of the salt and simmer for 20 minutes. | Cocina la cebolla en dados en el aceite 8 minutos, hasta que esté blanda. Añade el resto del ajo, el tomate y el resto de la sal y cuece a fuego lento 20 minutos.
+> 4+15 3,13 | Let the meatloaf rest for 15 minutes. Cut it into {8} slices and lay them in the sauce. | Deja reposar el polpettone 15 minutos. Córtalo en {8} lonchas y ponlas en la salsa.
 @ Cover and reheat the slices in the sauce until steaming all through. | Tapa y recalienta las lonchas en la salsa hasta que humeen por completo.
 + Mash or green beans | Puré de patatas o judías verdes
 
 === pasqualina | 267f3e69 | egg | Ligurian Easter pie with chard, ricotta and whole eggs | Torta pascualina de acelgas, ricotta y huevos enteros
-600 | 1 bunch | 3 | Swiss chard | Acelgas | swiss chard
+600 | | 3 | Swiss chard | Acelgas | swiss chard
 120 | 1 | 3 | Onion | Cebolla
 45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 250 | 1 | 2 | Ricotta | Ricotta
@@ -172,7 +172,7 @@
 > 2+30 8,9,10,11,12 | Add the tomatoes, {100 ml} water, cinnamon, allspice, bay leaves and salt. Cover and simmer for 30 minutes, until the shallots are soft. | Añade el tomate, {100 ml} de agua, la canela, la pimienta de Jamaica, el laurel y la sal. Tapa y cuece a fuego lento 30 minutos, hasta que las chalotas estén blandas.
 > 3+10 1,13,14,9,11 | Add the mushrooms and rinsed beans and simmer for 10 minutes without the lid. Take out the cinnamon and bay and stir in the chopped parsley. | Añade los champiñones y los judiones enjuagados y cuece a fuego lento 10 minutos sin tapa. Saca la canela y el laurel e incorpora el perejil picado.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
-+ Bread, polenta or orzo | Pan, polenta u orzo
++ Bread, couscous or orzo | Pan, cuscús u orzo
 
 === artichokes | cf77789b | olive | Artichokes with potatoes, carrots and dill | Alcachofas con patatas, zanahorias y eneldo
 120 | 1 | 3 | Onion | Cebolla
@@ -196,7 +196,7 @@
 %% iftar | Iftar table | Mesa de iftar | Harira with lamb, chicken with preserved lemon and a kafta tray | Harira con cordero, pollo con limón en conserva y bandeja de kafta
 
 === harira | 3c824548 | soup | Harira, Moroccan soup with lamb, lentils and chickpeas | Harira, sopa marroquí de cordero, lentejas y garbanzos | fz60
-300 | | 0 | Boneless lamb shoulder | Paletilla de cordero sin hueso | lamb shoulder
+300 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 18 | 4 tsp p | 6 | Olive oil | Aceite de oliva
 160 | 1 large | 3 | Onion | Cebolla
 80 | 2 stick | 3 | Celery | Apio
@@ -254,11 +254,12 @@
 120 | 1 | 3 | Green pepper | Pimiento verde | green pepper
 250 | 250 ml | 5 | Tomato passata | Tomate triturado (passata) | tomato passata
 > 6+20 o220 1,2,3 | Heat the oven to 220 °C. Cut the potatoes into 5 mm slices, toss with the oil and a quarter of the salt and roast on a lined tray for 20 minutes. | Calienta el horno a 220 °C. Corta las patatas en rodajas de 5 mm, mézclalas con el aceite y un cuarto de la sal y ásalas en una bandeja con papel 20 minutos.
-> 8+0 ~ 4,5,6,7,8,9,3 | Grate one of the onions and squeeze out the juice. Knead it with both minces, the chopped parsley, allspice, cinnamon and half the salt. Press the meat 1.5 cm thick into an oven dish. | Ralla una de las cebollas y escurre el jugo. Amásala con las dos carnes, el perejil picado, la pimienta de Jamaica, la canela y la mitad de la sal. Extiende la carne en una fuente de horno con 1,5 cm de grosor.
+> 8+0 ~ 4,5,6,7,8,9,3 | Grate one of the onions and squeeze out the juice. Knead it with both minces, the chopped parsley, allspice, cinnamon and half the salt. Press the meat in an even layer into a 20 × 25 cm oven dish. | Ralla una de las cebollas y escurre el jugo. Amásala con las dos carnes, el perejil picado, la pimienta de Jamaica, la canela y la mitad de la sal. Extiende la carne en una capa pareja en una fuente de horno de 20 × 25 cm.
 > 6+0 1,4,10,11,12,3 | Lay the potatoes, sliced tomatoes, green pepper and the other onion over the meat. Mix the passata with {80 ml} water and the rest of the salt and pour it over. | Coloca sobre la carne las patatas, los tomates, el pimiento verde y la otra cebolla en rodajas. Mezcla el tomate triturado con {80 ml} de agua y el resto de la sal y viértelo por encima.
 > 1+45 o190 5,6 | Cover with foil and bake at 190 °C for 30 minutes. Uncover and bake 15 minutes more, until the meat is 75 °C inside. | Tapa con papel de aluminio y hornea a 190 °C 30 minutos. Destapa y hornea 15 minutos más, hasta que la carne esté a 75 °C por dentro.
 @ Cover and reheat at 170 °C for 20 minutes or in the microwave until steaming all through. | Tapa y recalienta a 170 °C 20 minutos o en el microondas hasta que humee por completo.
 + Cucumber salad with yoghurt | Ensalada de pepino con yogur
+! Yoghurt in the salad adds milk. | El yogur de la ensalada añade leche.
 
 %% thai | Thai curries at home | Curris tailandeses en casa | Massaman beef, northern pork curry with ginger and green chicken curry | Massaman de ternera, curri de cerdo del norte con jengibre y curri verde de pollo
 
@@ -277,13 +278,13 @@
 > 6+0 1 | Cut the beef into 4 cm cubes and turn them in the paste for 4 minutes. | Corta la ternera en dados de 4 cm y dales vueltas en la pasta 4 minutos.
 > 2+120 2,4 | Add the rest of the coconut milk, {250 ml} water and the bay leaves. Cover and simmer gently for 2 hours, until the beef is tender. | Añade el resto de la leche de coco, {250 ml} de agua y el laurel. Tapa y cuece a fuego suave 2 horas, hasta que la ternera esté tierna.
 > 6+25 5,6,7 | Add the potatoes in 3 cm chunks, the peeled shallots and the peanuts. Simmer for 25 minutes. | Añade las patatas en trozos de 3 cm, las chalotas peladas y los cacahuetes. Cuece a fuego lento 25 minutos.
-> 2+0 8,9,10 | Stir in the tamarind, sugar and fish sauce. Taste: it should be sour, sweet and salty at once. | Incorpora el tamarindo, el azúcar y la salsa de pescado. Prueba: tiene que ser ácido, dulce y salado a la vez.
+> 2+0 8,9,10 | Take out the bay leaves. Stir in the tamarind, sugar and fish sauce. Taste: it should be sour, sweet and salty at once. | Retira el laurel. Incorpora el tamarindo, el azúcar y la salsa de pescado. Prueba: tiene que ser ácido, dulce y salado a la vez.
 @ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
 + Jasmine rice | Arroz jazmín
 ! The curry paste usually contains shrimp. | La pasta de curri suele llevar gambas.
 
 === hunglay | 679fbfba | potjie | Northern Thai pork curry with ginger | Curri de cerdo con jengibre del norte de Tailandia | fz60
-700 | | 0 | Boneless pork shoulder | Aguja o paleta de cerdo sin hueso | pork shoulder
+700 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 80 | 2 | 3 | Shallots | Chalotas | shallots
 35 | 9 clove | 3 | Garlic | Ajo
 50 | 12 cm | 3 | Ginger | Jengibre
