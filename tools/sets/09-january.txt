@@ -1,0 +1,259 @@
+#! January sets: high protein, meatballs, beans and lentils, soups. What differs from the cards: NOTES.md
+
+%% proteintwo | Protein every evening | Proteína cada noche | Turkey stew, Georgian beef and turkey koftas with bulgur | Guiso de pavo, ternera a la georgiana y koftas de pavo con bulgur
+
+=== turkeystew | 104c2dc0 | gyuvech | Turkey stew with peas and potatoes | Guiso de pavo con guisantes y patatas
+650 | | 0 | Turkey thigh, boneless | Contramuslo de pavo deshuesado | turkey thigh
+350 | 3 | 3 | Waxy potatoes | Patatas de carne firme | potato
+200 | | 3 | Frozen peas | Guisantes congelados | peas
+100 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+300 | 300 ml | 7 | Chicken stock | Caldo de pollo
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+4 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
+6 | 1 tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 12+0 1,9,13,14 | Cut the turkey into 3 cm pieces and season with the pepper and half the salt. Brown it in half the oil over high heat in two batches. | Corta el pavo en trozos de 3 cm y sazónalo con la pimienta y la mitad de la sal. Dóralo en la mitad del aceite a fuego fuerte en dos tandas.
+> 10+0 4,5,8,9,10 | Cook the chopped onion in the rest of the oil for 7 minutes. Add the chopped garlic and tomato paste for 2 minutes, then stir in the paprika. | Cocina la cebolla picada en el resto del aceite 7 minutos. Añade el ajo picado y el concentrado 2 minutos, y después incorpora el pimentón.
+> 2+30 1,6,7,11,12 | Add the tomatoes, stock, bay leaves, thyme and turkey. Cover and simmer for 30 minutes. | Añade el tomate, el caldo, el laurel, el tomillo y el pavo. Tapa y cuece a fuego lento 30 minutos.
+> 5+15 2,13 | Add the potatoes in 2 cm cubes and the rest of the salt. Simmer for 15 minutes. | Añade las patatas en dados de 2 cm y el resto de la sal. Cuece a fuego lento 15 minutos.
+> 1+6 3 | Add the peas and cook for 6 minutes, until the potatoes are tender and the turkey is 75 °C inside. Take out the bay leaves. | Añade los guisantes y cocina 6 minutos, hasta que las patatas estén tiernas y el pavo esté a 75 °C por dentro. Retira el laurel.
+@ Reheat in a pan with a little water until it bubbles for a few minutes. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos.
++ Bread | Pan
+
+=== ostri | 29b2a740 | chili | Georgian beef stew with tomato and gherkins | Ternera a la georgiana con tomate y pepinillos
+750 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
+250 | 2 large | 3 | Onions | Cebollas
+16 | 4 clove | 3 | Garlic | Ajo
+40 | 2 tbsp | 5 | Tomato paste | Concentrado de tomate
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+120 | 4 | 5 | Gherkins | Pepinillos en vinagre | gherkins +12
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+15 | 1 | 3 | Red chilli | Guindilla roja | red chilli
+2 | 1 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+2 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+6 | 1 tsp p | 6 | Salt | Sal
+10 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 12+0 1,7 | Cut the beef into 2.5 cm cubes and brown it in half the oil in two batches. | Corta la ternera en dados de 2,5 cm y dórala en la mitad del aceite en dos tandas.
+> 12+0 2,4,7,8,9,10 | Cook the chopped onions in the rest of the oil for 8 minutes. Add the tomato paste, chopped chilli, ground coriander and paprika and fry for 2 minutes. | Cocina las cebollas picadas en el resto del aceite 8 minutos. Añade el concentrado de tomate, la guindilla picada, el cilantro molido y el pimentón y sofríe 2 minutos.
+> 2+90 1,5,11,12 | Add the beef, tomatoes, bay leaves, salt and {350 ml} of water. Cover and simmer for 1 hour 30 minutes, until the beef is tender. | Añade la ternera, el tomate, el laurel, la sal y {350 ml} de agua. Tapa y cuece a fuego lento 1 hora y 30 minutos, hasta que la ternera esté tierna.
+> 4+10 3,6 | Stir in the diced gherkins and chopped garlic. Simmer uncovered for 10 minutes, until the sauce is thick. Take out the bay leaves. | Incorpora los pepinillos en dados y el ajo picado. Cuece destapado 10 minutos, hasta que la salsa espese. Retira el laurel.
+@ Reheat in a pan until it bubbles for a few minutes. Scatter chopped coriander on top. | Recalienta en un cazo hasta que hierva unos minutos. Reparte cilantro picado por encima.
++ Bread or oven potatoes | Pan o patatas al horno
+
+=== turkeykofta | 6b8c0d34 | skewer | Turkey koftas with bulgur and roast peppers | Koftas de pavo con bulgur y pimientos asados
+600 | | 0 | Turkey mince | Carne picada de pavo
+100 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+2 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
+2 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+450 | 3 | 3 | Red peppers | Pimientos rojos | red pepper
+160 | | 5 | Bulgur, medium or coarse | Bulgur medio o grueso | bulgur
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+7 | 1¼ tsp p | 6 | Salt | Sal
+200 | 200 g e | 2 | Greek yoghurt | Yogur griego
+150 | ½ e | 3 | Cucumber | Pepino | cucumber
+> 12+0 1,2,3,4,5,6,11 | Grate the onion and squeeze out the juice. Mix the onion, grated garlic, half the chopped parsley, cumin, paprika and two thirds of the salt into the mince. Shape {12} short sausages with wet hands. | Ralla la cebolla y escúrrela bien. Mezcla la carne con la cebolla, el ajo rallado, la mitad del perejil picado, el comino, el pimentón y dos tercios de la sal. Forma {12} rollitos cortos con las manos mojadas.
+> 5+20 o220 1,7,9 | Cut the peppers into strips, toss with half the oil on a large tray and lay the koftas between them. Roast at 220 °C for 20 minutes, until the koftas are brown and 75 °C inside. | Corta los pimientos en tiras, mézclalos con la mitad del aceite en una bandeja grande y pon las koftas entre ellos. Asa a 220 °C 20 minutos, hasta que las koftas estén doradas y a 75 °C por dentro.
+> 2+15 ~ 8,11 | Meanwhile pour {320 ml} of boiling water over the bulgur and the rest of the salt. Cover and leave for 15 minutes. | Mientras tanto, vierte {320 ml} de agua hirviendo sobre el bulgur y el resto de la sal. Tapa y deja reposar 15 minutos.
+> 2+0 4,8,9,10 | Fluff the bulgur with a fork and stir in the lemon juice, the rest of the oil and the rest of the parsley. | Suelta el bulgur con un tenedor e incorpora el zumo de limón, el resto del aceite y el resto del perejil.
+@ Reheat the koftas, peppers and bulgur until steaming. Grate the cucumber, squeeze it and stir it into the yoghurt with a pinch of salt. | Recalienta las koftas, los pimientos y el bulgur hasta que humeen. Ralla el pepino, escúrrelo y mézclalo con el yogur y una pizca de sal.
+
+%% balls | Meatballs three ways | Albóndigas de tres maneras | Swedish with cream gravy, Lebanese in tomato, Balkan with potatoes | Suecas con salsa de nata, libanesas con tomate y balcánicas con patatas
+
+=== kottbullar | 4556eb30 | pan | Swedish meatballs with cream gravy | Albóndigas suecas con salsa de nata
+400 | | 0 | Beef mince | Carne picada de ternera
+200 | | 0 | Pork mince | Carne picada de cerdo | pork mince
+35 | 4 tbsp | 5 | Breadcrumbs | Pan rallado | breadcrumbs
+60 | 60 ml | 2 | Milk | Leche | milk
+50 | 1 | 2 | Eggs | Huevos
+80 | 1 small | 3 | Onion | Cebolla
+1 | ½ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+20 | | 2 | Butter | Mantequilla
+250 | 250 ml | 7 | Beef stock | Caldo de carne
+80 | 80 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+6 | 1 tsp | 6 | Soy sauce | Salsa de soja | soy sauce
+8 | 1 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+7 | 1¼ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+80 | 4 tbsp e | 5 | Lingonberry or cranberry jam | Mermelada de arándano rojo | lingonberry jam
+> 8+0 1,2,3,4,5,6,7,13,14 | Soak the breadcrumbs in the milk for 5 minutes. Grate the onion. Mix both kinds of mince with the crumbs, onion, egg, allspice, salt and pepper until sticky. | Remoja el pan rallado en la leche 5 minutos. Ralla la cebolla. Mezcla las dos carnes con el pan, la cebolla, el huevo, la pimienta de Jamaica, la sal y la pimienta hasta que la masa esté pegajosa.
+> 10+13 o200 1,2 | Roll {28} balls with wet hands and set them on a lined tray. Bake at 200 °C for 13 minutes, until they are 75 °C inside. | Forma {28} bolas con las manos mojadas y ponlas en una bandeja con papel de horno. Hornea a 200 °C 13 minutos, hasta que estén a 75 °C por dentro.
+> 6+0 8,9,10,11,12 | Melt the butter in a wide pan. Add the stock, cream and soy sauce and bring to a simmer. Stir the cornflour into a spoon of cold water, add it and stir for 2 minutes, until the gravy thickens. | Derrite la mantequilla en una sartén ancha. Añade el caldo, la nata y la salsa de soja y lleva a hervor suave. Disuelve la maicena en una cucharada de agua fría, añádela y remueve 2 minutos, hasta que la salsa espese.
+> 1+3 1,2 | Add the meatballs with their juices and simmer for 3 minutes. | Añade las albóndigas con sus jugos y cuece a fuego lento 3 minutos.
+@ Reheat gently in a covered pan until the meatballs are hot all through. Add a spoon of water if the gravy is too thick. Serve with the jam. | Recalienta a fuego suave en una sartén tapada hasta que las albóndigas estén calientes por completo. Añade una cucharada de agua si la salsa está muy espesa. Sirve con la mermelada.
++ Mashed or boiled potatoes | Puré de patata o patatas cocidas
+
+=== dawoodbasha | 82dc2ada | tagine | Lebanese lamb meatballs with onions and pine nuts | Albóndigas libanesas de cordero con cebolla y piñones
+500 | | 0 | Lamb mince | Carne picada de cordero | lamb mince
+350 | 3 | 3 | Onions | Cebollas
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+2 | 1 tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+1.5 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+25 | | 5 | Pine nuts | Piñones
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+4 | 1 tsp p | 5 | Sugar | Azúcar
+13 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+7 | 1¼ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 14+0 1,2,3,4,5,12,13 | Grate half an onion and squeeze out the juice. Mix it into the mince with the chopped parsley, allspice, half the cinnamon, pepper and two thirds of the salt. Roll {24} balls with wet hands. | Ralla media cebolla y escúrrela bien. Mézclala con la carne, el perejil picado, la pimienta de Jamaica, la mitad de la canela, la pimienta y dos tercios de la sal. Forma {24} bolas con las manos mojadas.
+> 9+0 1,6,11 | Toast the pine nuts in the oil for 1 minute, until golden, and lift them out. Brown the meatballs in the same pan in two batches and set them aside. | Tuesta los piñones en el aceite 1 minuto, hasta que se doren, y retíralos. Dora las albóndigas en la misma sartén en dos tandas y resérvalas.
+> 11+0 2,8 | Cut the rest of the onions into thick wedges and cook them in the pan for 9 minutes, until soft. Add the tomato paste for 1 minute. | Corta el resto de las cebollas en gajos gruesos y cocínalos en la sartén 9 minutos, hasta que estén tiernos. Añade el concentrado de tomate 1 minuto.
+> 3+25 1,5,6,7,9,10,12 | Add the tomatoes, {150 ml} of water, the lemon juice, sugar and the rest of the cinnamon and salt. Put the meatballs back and simmer for 25 minutes, until they are 75 °C inside. Scatter the pine nuts on top. | Añade el tomate, {150 ml} de agua, el zumo de limón, el azúcar y el resto de la canela y la sal. Devuelve las albóndigas y cuece a fuego lento 25 minutos, hasta que estén a 75 °C por dentro. Reparte los piñones por encima.
+@ Reheat in a covered pan until it bubbles all through. | Recalienta en una sartén tapada hasta que hierva por completo.
++ Rice | Arroz
+
+=== kufteta | 26fd534e | roast | Balkan meatballs baked with potatoes | Albóndigas balcánicas al horno con patatas
+400 | | 0 | Beef mince | Carne picada de ternera
+200 | | 0 | Pork mince | Carne picada de cerdo | pork mince
+50 | 2 slice | 5 | White bread, a day old | Pan blanco del día anterior | white bread
+50 | 1 | 2 | Eggs | Huevos
+100 | 1 | 3 | Onion | Cebolla
+3 | 1½ tsp p | 6 | Ground cumin | Comino molido | cumin
+2 | 2 tsp p | 6 | Dried savory or thyme | Ajedrea o tomillo seco | dried thyme
+800 | 5 | 3 | Waxy potatoes | Patatas de carne firme | potato
+250 | 2 large | 3 | Tomatoes | Tomates | tomato
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+4 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+10 | 1¾ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 12+0 1,2,3,4,5,6,7,12,13 | Soak the bread in water and squeeze it out. Mix both kinds of mince with the bread, grated onion, egg, cumin, savory, pepper and half the salt for 3 minutes. Shape {12} ovals. | Remoja el pan en agua y escúrrelo. Mezcla las dos carnes con el pan, la cebolla rallada, el huevo, el comino, la ajedrea, la pimienta y la mitad de la sal 3 minutos. Forma {12} óvalos.
+> 8+20 o200 8,9,10,11,12 | Cut the potatoes into thin wedges and toss them in a deep tray with the oil, paprika and the rest of the salt. Add the sliced tomatoes and {120 ml} of water. Bake at 200 °C for 20 minutes. | Corta las patatas en gajos finos y mézclalas en una fuente honda con el aceite, el pimentón y el resto de la sal. Añade los tomates en rodajas y {120 ml} de agua. Hornea a 200 °C 20 minutos.
+> 2+30 o200 1,2 | Lay the meatballs on top and bake for 30 minutes more, turning them once, until they are 75 °C inside and the potatoes are soft. | Pon las albóndigas encima y hornea 30 minutos más, dándoles la vuelta una vez, hasta que estén a 75 °C por dentro y las patatas tiernas.
+@ Cover and reheat in the oven at 180 °C for about 15 minutes, until hot in the middle. | Tapa y recalienta en el horno a 180 °C unos 15 minutos, hasta que estén calientes en el centro.
++ Yoghurt and a tomato salad | Yogur y ensalada de tomate
+
+%% pulses | Beans and lentils | Alubias y lentejas | Kidney bean curry, Tuscan bread soup and lentil shepherd's pie | Curri de alubias rojas, sopa toscana de pan y pastel de lentejas
+
+=== rajma | 1b5078b9 | handi | Kidney bean curry | Curri de alubias rojas | fz60
+720 | 3 can d | 5 | Kidney beans | Alubias rojas | kidney beans, cooked
+200 | 2 | 3 | Onions | Cebollas
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+5 | 1 | 3 | Green chilli | Chile verde
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+2 | 1 tsp p | 6 | Cumin seeds | Semillas de comino | cumin
+4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+2 | 1 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+1 | ½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+2 | 1 tsp p | 6 | Garam masala | Garam masala
+6 | 1 tsp p | 6 | Salt | Sal
+10 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 14+0 2,3,4,5,7,8 | Fry the cumin seeds in the oil for 30 seconds. Add the finely chopped onions and cook for 9 minutes, until golden. Add the grated garlic and ginger and the chopped chilli for 2 minutes. | Fríe las semillas de comino en el aceite 30 segundos. Añade las cebollas muy picadas y cocínalas 9 minutos, hasta que se doren. Añade el ajo y el jengibre rallados y el chile picado 2 minutos.
+> 2+10 6,9,10,11 | Add the tomatoes, ground coriander, chilli powder and turmeric. Cook for 10 minutes, until the oil shows at the edges. | Añade el tomate, el cilantro molido, el chile en polvo y la cúrcuma. Cocina 10 minutos, hasta que el aceite asome por los bordes.
+> 4+20 1,12,13 | Rinse the beans and add them with {350 ml} of water and the salt. Crush a few against the side of the pan. Simmer for 20 minutes, until thick, and stir in the garam masala. | Enjuaga las alubias y añádelas con {350 ml} de agua y la sal. Aplasta unas pocas contra la pared de la olla. Cuece a fuego lento 20 minutos, hasta que espese, e incorpora el garam masala.
+@ Reheat in a pan with a little water until it bubbles for a few minutes. Scatter chopped coriander on top. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos. Reparte cilantro picado por encima.
++ Rice | Arroz
+
+=== ribollita | eabfd89b | soup | Tuscan bean, kale and bread soup | Sopa toscana de alubias, col negra y pan
+480 | 2 can d | 5 | White beans | Alubias blancas | white beans, cooked
+250 | | 3 | Kale or cavolo nero | Kale o col negra | kale
+150 | 4 slice | 5 | Stale crusty bread | Pan de corteza del día anterior | bread
+100 | 1 | 3 | Onion | Cebolla
+80 | 1 | 3 | Carrot | Zanahoria
+80 | 2 stick | 3 | Celery | Apio
+200 | 2 | 3 | Tomatoes | Tomates | tomato
+800 | 800 ml | 7 | Vegetable stock | Caldo de verduras
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+5 | ¾ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 14+0 4,5,6,9 | Dice the onion, carrot and celery small and cook them in the oil over medium heat for 10 minutes, until soft. | Corta la cebolla, la zanahoria y el apio en dados pequeños y cocínalos en el aceite a fuego medio 10 minutos, hasta que estén tiernos.
+> 5+0 1,7 | Rinse the beans and mash a third of them with a fork. Add the mash and the chopped tomatoes to the pan for 3 minutes. | Enjuaga las alubias y aplasta un tercio con un tenedor. Añade el puré y los tomates picados a la olla 3 minutos.
+> 4+30 1,2,8,10,11 | Add the stock, the kale in strips without its stalks, the rest of the beans, salt and pepper. Simmer for 30 minutes. | Añade el caldo, la col en tiras sin los tallos, el resto de las alubias, la sal y la pimienta. Cuece a fuego lento 30 minutos.
+> 2+5 3 | Tear in the bread and simmer for 5 minutes, until the soup is thick. | Añade el pan en trozos y cuece 5 minutos, hasta que la sopa espese.
+@ Bring it back to the boil with a little water. Pour a thread of olive oil on top. | Vuelve a llevarla a ebullición con un poco de agua. Echa un hilo de aceite de oliva por encima.
+
+=== lentilpie | ecef8cee | puree | Lentil shepherd's pie | Pastel de lentejas con puré
+220 | | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
+200 | | 3 | Mushrooms | Champiñones | mushrooms
+100 | 1 | 3 | Onion | Cebolla
+160 | 2 | 3 | Carrots | Zanahorias
+40 | 1 stick | 3 | Celery | Apio
+12 | 3 clove | 3 | Garlic | Ajo
+35 | 2 tbsp | 5 | Tomato paste | Concentrado de tomate
+650 | 650 ml | 7 | Vegetable stock | Caldo de verduras
+18 | 1 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
+700 | 4 | 3 | Floury potatoes | Patatas harinosas | potato
+250 | 1 | 3 | Sweet potato | Boniato | sweet potato
+54 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+0.4 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+7 | 1¼ tsp p | 6 | Salt | Sal
+> 14+0 2,3,4,5,6,13 | Dice the onion, carrots and celery small and cook them with the chopped garlic in half the oil for 6 minutes. Add the chopped mushrooms and cook for 5 minutes, until dry. | Corta la cebolla, las zanahorias y el apio en dados pequeños y cocínalos con el ajo picado en la mitad del aceite 6 minutos. Añade los champiñones picados y cocina 5 minutos, hasta que se sequen.
+> 3+35 1,7,8,9,10,15 | Stir in the tomato paste, then the rinsed lentils, stock and thyme. Simmer for 35 minutes, until soft and thick. Season with the soy sauce and a third of the salt. | Incorpora el concentrado de tomate y después las lentejas enjuagadas, el caldo y el tomillo. Cuece a fuego lento 35 minutos, hasta que estén tiernas y espesas. Sazona con la salsa de soja y un tercio de la sal.
+> 8+20 ~ 11,12 | Meanwhile peel the potatoes and the sweet potato, cut them into 3 cm pieces and boil for 20 minutes, until soft. | Mientras tanto, pela las patatas y el boniato, córtalos en trozos de 3 cm y cuécelos 20 minutos, hasta que estén tiernos.
+> 6+0 11,12,13,14,15 | Drain, keeping a cup of the water. Mash with the rest of the oil, the nutmeg, the rest of the salt and a splash of the water. | Escúrrelos y guarda una taza del agua. Haz un puré con el resto del aceite, la nuez moscada, el resto de la sal y un chorrito del agua.
+> 3+25 o200 1,11 | Spread the lentils in a 20 × 25 cm dish, cover with the mash and mark it with a fork. Bake at 200 °C for 25 minutes, until golden. | Extiende las lentejas en una fuente de 20 × 25 cm, cúbrelas con el puré y márcalo con un tenedor. Hornea a 200 °C 25 minutos, hasta que se dore.
+@ Cover and reheat in the oven at 180 °C for about 20 minutes, until hot in the middle. | Tapa y recalienta en el horno a 180 °C unos 20 minutos, hasta que esté caliente en el centro.
++ Green beans or a green salad | Judías verdes o ensalada verde
+
+%% soups | Three pots of soup | Tres ollas de sopa | Goulash soup, lemony chickpeas and chicken with barley | Sopa gulash, garbanzos con limón y pollo con cebada
+
+=== gulyas | 293e628f | pot | Hungarian goulash soup | Sopa gulash húngara
+500 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
+250 | 2 large | 3 | Onions | Cebollas
+8 | 2 clove | 3 | Garlic | Ajo
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+300 | 2 large | 3 | Waxy potatoes | Patatas de carne firme | potato
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+14 | 2 tbsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+1 | ½ tsp p | 6 | Ground caraway | Alcaravea molida | caraway
+1.5 | 1½ tsp p | 6 | Dried marjoram or oregano | Mejorana u orégano seco | marjoram, dried
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+5 | 1 tsp p | 6 | Red wine vinegar | Vinagre de vino tinto | vinegar, wine
+9 | 1½ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 15+0 2,10 | Chop the onions and cook them in the oil over medium heat for 12 minutes, until golden. | Pica las cebollas y cocínalas en el aceite a fuego medio 12 minutos, hasta que se doren.
+> 10+0 1,3,6,7,8 | Cut the beef into 1.5 cm cubes. Take the pan off the heat and stir in the paprika and caraway, which burn easily. Add the beef, chopped garlic and tomato paste and cook for 5 minutes. | Corta la ternera en dados de 1,5 cm. Retira la olla del fuego e incorpora el pimentón y la alcaravea, que se queman con facilidad. Añade la ternera, el ajo picado y el concentrado de tomate y cocina 5 minutos.
+> 2+75 11,13 | Pour in {1200 ml} of water, add the bay leaves and salt, cover and simmer for 1 hour 15 minutes. | Vierte {1200 ml} de agua, añade el laurel y la sal, tapa y cuece a fuego lento 1 hora y 15 minutos.
+> 6+25 4,5 | Add the potatoes and the pepper in 1.5 cm cubes and simmer for 25 minutes, until the beef is tender. | Añade las patatas y el pimiento en dados de 1,5 cm y cuece a fuego lento 25 minutos, hasta que la ternera esté tierna.
+> 1+0 9,12,14 | Take out the bay leaves. Stir in the marjoram, vinegar and pepper. | Retira el laurel. Incorpora la mejorana, el vinagre y la pimienta.
+@ Bring to the boil and simmer for a few minutes. It tastes better the next day. | Llévala a ebullición y cuece unos minutos. Al día siguiente está más rica.
++ Bread and soured cream | Pan y nata agria
+
+=== revithada | 8b92453e | chickpea | Greek baked chickpeas with lemon and rosemary | Garbanzos griegos al horno con limón y romero
+720 | 3 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
+300 | 2 large | 3 | Onions | Cebollas
+54 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+2 | 1 sprig | 4 | Rosemary | Romero | rosemary, fresh
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+25 | 1½ tbsp | 3 | Lemon juice | Zumo de limón
+6 | 1 tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 8+0 1,2,3,4,5,7 | Rinse the chickpeas. Slice the onions thinly. Put both in an ovenproof pot with the oil, rosemary, bay leaves, salt and {700 ml} of hot water. | Enjuaga los garbanzos. Corta las cebollas en láminas finas. Ponlo todo en una olla apta para horno con el aceite, el romero, el laurel, la sal y {700 ml} de agua caliente.
+> 1+75 o170 1 | Cover tightly and bake at 170 °C for 1 hour 15 minutes, until the onions melt and the broth is creamy. | Tapa bien y hornea a 170 °C 1 hora y 15 minutos, hasta que la cebolla se deshaga y el caldo quede cremoso.
+> 3+0 1,4,5,6,8 | Take out the rosemary and bay leaves. Crush a few chickpeas against the side and stir in the lemon juice and pepper. | Retira el romero y el laurel. Aplasta unos garbanzos contra la pared de la olla e incorpora el zumo de limón y la pimienta.
+@ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
++ Bread and olives | Pan y aceitunas
+
+=== chickenbarley | 2d3e4d07 | porcini | Chicken, mushroom and barley soup | Sopa de pollo, setas y cebada
+400 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+15 | 15 g | 5 | Dried porcini | Boletus secos | dried porcini
+200 | | 3 | Mushrooms | Champiñones | mushrooms
+80 | | 5 | Pearl barley | Cebada perlada | pearl barley
+100 | 1 | 3 | Onion | Cebolla
+80 | 1 | 3 | Carrot | Zanahoria
+80 | 2 stick | 3 | Celery | Apio
+8 | 2 clove | 3 | Garlic | Ajo
+25 | | 2 | Butter | Mantequilla
+1000 | 1000 ml | 7 | Chicken stock | Caldo de pollo
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
+5 | ¾ tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+> 2+20 2 | Pour {200 ml} of hot water over the porcini and leave them for 20 minutes. Lift them out, chop them and keep the water without the grit at the bottom. | Vierte {200 ml} de agua caliente sobre los boletus y déjalos 20 minutos. Sácalos, pícalos y guarda el agua sin la arenilla del fondo.
+> 14+0 ~ 3,5,6,7,8,9 | Meanwhile dice the onion, carrot and celery and cook them with the chopped garlic in the butter for 5 minutes. Add the sliced mushrooms for 5 minutes. | Mientras tanto, corta en dados la cebolla, la zanahoria y el apio y cocínalos con el ajo picado en la mantequilla 5 minutos. Añade los champiñones en láminas 5 minutos.
+> 6+40 1,2,4,10,11,12,13,14 | Cut the chicken into 2 cm pieces. Add it with the rinsed barley, porcini and their water, stock, bay leaves, thyme, salt and pepper. Simmer for 40 minutes, until the barley is soft and the chicken is 75 °C inside. | Corta el pollo en trozos de 2 cm. Añádelo con la cebada enjuagada, los boletus y su agua, el caldo, el laurel, el tomillo, la sal y la pimienta. Cuece a fuego lento 40 minutos, hasta que la cebada esté tierna y el pollo a 75 °C por dentro.
+@ Take out the bay leaves. Bring it to the boil with a little water, the barley soaks up the broth overnight. | Retira el laurel. Llévala a ebullición con un poco de agua: la cebada absorbe el caldo durante la noche.
++ Rye bread | Pan de centeno

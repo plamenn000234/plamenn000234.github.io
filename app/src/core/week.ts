@@ -18,7 +18,7 @@ export const weekKit = (r: Recipe) => WEEK_KIT.filter((_, i) => (r.w[3] >> i) & 
 export const DAYS = [0, 1, 2, 3, 4, 5, 6];
 /** `s: 1` = cook the plain home version of the card (core/home.ts); `l` = the days eaten at lunch, not in the evening; `sd` = the side cooked with it (home.ts sd). */
 export interface WeekItem { id: string; days: number[]; s?: 1; l?: number[]; sd?: string }
-export interface WeekPlan { start: string; people: number; items: WeekItem[]; done: string[]; set?: string; /** lines added to the shopping list by hand */ own?: string[] }
+export interface WeekPlan { start: string; people: number; items: WeekItem[]; done: string[]; set?: string; /** lines added to the shopping list by hand */ own?: string[]; /** the link of the list ticked from two phones: its id, the key that closes it, what the server had last */ sh?: { id: string; w: string; rev: number; h: string; b: { own: string[]; done: string[] } } }
 
 /** The plain name first for a home cook: "Braised Beef Cheeks", with "Joues de Bœuf au Vin Rouge" under it. */
 export function plainName(r: Recipe): [string, string] {

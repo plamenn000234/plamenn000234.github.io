@@ -77,3 +77,16 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - oatcookies: two cookies a head, one yolk for the third of an egg; 12 (sulphites) added for the raisins.
 - polentacake: a third of the card's cake, 1½ eggs; sugar instead of icing sugar in the syrup.
 - bakedapples: no vanilla in the yoghurt.
+
+## January sets (09-january.txt), 24.12.2026
+
+- ostri: a fresh red chilli and ground coriander for adjika and blue fenugreek (hard to find outside Georgia), half a can of tomatoes for fresh ones: turkeystew takes the other half. 12 (sulphites) added for the gherkins.
+- turkeykofta: 40 g of dry bulgur a head, the card has 30 g; baked on the tray with the peppers instead of the grill. The cucumber yoghurt is mixed on the evening.
+- kottbullar and kufteta share one 800 g pack of beef mince and one 400 g pack of pork mince. kottbullar is baked at 200 °C, the second way on the card.
+- dawoodbasha: allspice and cinnamon for baharat, lemon juice and sugar for pomegranate molasses.
+- rajma: canned beans; oil only, so it is vegan (the card finishes with butter and cream) and no fenugreek leaves. The card gives no freezer time: `fz60` from the cold storage chart of foodsafety.gov (soups and stews 2 to 3 months).
+- ribollita: a dinner portion, about a third more than the card's 300 g, with canned beans.
+- lentilpie: a tenth less potato than the card.
+- gulyas: 1.2 times the card's 350 ml.
+- revithada: canned chickpeas, so 1 hour 15 minutes at 170 °C instead of 4 hours at 150 °C; a tenth less oil.
+- chickenbarley: a quarter more chicken than the card; bread beside it instead of rye croutons.

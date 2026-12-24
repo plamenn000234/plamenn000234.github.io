@@ -20,7 +20,7 @@ T = {
                buy="Shopping list", buyn="For 4 portions of each dish. That is five dinners and a lunch for two people; the app counts it for any number.", home="Check at home", plan="Cooking plan", plann="One cook, one oven, up to four pots. The dish that needs longest starts first and the others fill its waiting time.",
                ing="Ingredients for 4", how="Method", eve="On the evening", serve="Serve with", per="per portion", prot="protein", al="Allergens", none="none of the 14", card="The professional card with every gram", oven="oven {t} °C", wait="then {m} min on its own",
                keep_h="How it keeps", keep="Cool the food within 2 hours, in shallow boxes. Two days go into the fridge at 5 °C or colder. The portions for Wednesday to Friday go into the freezer on the cooking day and thaw in the fridge the night before. Reheat once, to 75 °C all through.",
-               src="Written from Toquebook tech cards. Calories and protein are an estimate from the ingredients. Check the labels of what you buy for allergens.", open="Open this set in the free app", cta="Let the app run the cooking day", ctap="It scales the set for your household, ticks off the shopping list and calls out each step with timers. Free, no account, works offline.",
+               src="Written from Toquebook tech cards. Calories and protein are an estimate from the ingredients. Check the labels of what you buy for allergens.", open="Open this set in the free app", cta="Let the app run the cooking day", ctap="It scales the set for your household, lets two people tick the shopping list from their own phones and calls out each step with timers. Free, no account, works offline.",
                hw="How a set works", hws=["Pick a set and the number of people.", "Buy from one list, sorted by shop section.", "Cook everything in one go, step by step.", "Put the day on every box. Reheat in the evening."], act="hands-on", lib="Every other dish is in the <a href=\"/recipes/\">recipe library</a>.", other="More sets"),
     "es": dict(h1="Meal prep para la semana: {n} menús de tres cenas", lead="Cocina tres platos de una vez y ten la cena lista para cinco noches, más un almuerzo. Cada menú trae la lista de la compra, el plan de cocina minuto a minuto y tres recetas en palabras sencillas.",
                title="Meal prep para la semana: {n} menús con lista de la compra | Toquebook", desc="{n} menús de meal prep para casa: tres platos, una lista de la compra y una sesión de cocina planificada minuto a minuto. Cena para cinco noches, con raciones para el congelador.",
@@ -29,7 +29,7 @@ T = {
                buy="Lista de la compra", buyn="Para 4 raciones de cada plato. Son cinco cenas y un almuerzo para dos personas; la app lo calcula para cualquier número.", home="Mira si tienes en casa", plan="Plan de cocina", plann="Una persona, un horno, hasta cuatro ollas. Empieza el plato que más tarda y los otros llenan su espera.",
                ing="Ingredientes para 4", how="Preparación", eve="Por la noche", serve="Servir con", per="por ración", prot="proteína", al="Alérgenos", none="ninguno de los 14", card="La ficha profesional con cada gramo", oven="horno {t} °C", wait="después {m} min solo",
                keep_h="Cómo se conserva", keep="Enfría la comida en menos de 2 horas, en recipientes bajos. Dos días van a la nevera a 5 °C o menos. Las raciones de miércoles a viernes van al congelador el mismo día y se descongelan en la nevera la noche anterior. Recalienta una sola vez, a 75 °C en el centro.",
-               src="Escrito a partir de las fichas técnicas de Toquebook. Las calorías y la proteína son una estimación según los ingredientes. Revisa los alérgenos en las etiquetas de lo que compras.", open="Abrir este menú en la app gratis", cta="Deja que la app lleve la sesión", ctap="Ajusta el menú a tu casa, marca la lista de la compra y canta cada paso con temporizadores. Gratis, sin cuenta, funciona sin conexión.",
+               src="Escrito a partir de las fichas técnicas de Toquebook. Las calorías y la proteína son una estimación según los ingredientes. Revisa los alérgenos en las etiquetas de lo que compras.", open="Abrir este menú en la app gratis", cta="Deja que la app lleve la sesión", ctap="Ajusta el menú a tu casa, deja que dos personas marquen la lista de la compra desde su móvil y canta cada paso con temporizadores. Gratis, sin cuenta, funciona sin conexión.",
                hw="Cómo funciona un menú", hws=["Elige un menú y el número de personas.", "Compra con una lista ordenada por secciones.", "Cocina todo de una vez, paso a paso.", "Pon el día en cada recipiente. Recalienta por la noche."], act="de trabajo activo", lib="Los demás platos están en la <a href=\"/es/recetas/\">biblioteca de fichas</a>.", other="Más menús"),
 }
 CSS = """
@@ -49,6 +49,7 @@ def alternative(ctx, cards, n):
             ("Food you avoid", "Mark allergens, pork, beef, fish, all meat or everything from animals. The plans change to fit."),
             ("Portions", "1 to 12 people."),
             ("Shopping list", "One list by shop section, in grams or in cups, ounces and pounds. It also tells you what will be left in the can."),
+            ("Shopping together", "Send a link and tick the list from two phones. The other person needs no account."),
             ("Cooking", "Steps in order with timers, for all three dishes at once."),
             ("Price", "Free, with no ads and no account.")]
     lacks = ["It is built for cooking once and eating all week. If you liked a fresh 30-minute dinner every evening, this is a different habit.",
@@ -65,6 +66,58 @@ def alternative(ctx, cards, n):
     ctx["page"]("/mealime-alternative/", "Mealime alternative: free weekly dinner plans with a shopping list | Toquebook",
                 f"Mealime closed in October 2026. Toquebook has {n} free weekly dinner plans with one shopping list and one cooking session. What it does, what it does not, and where Mealime's own recipes went.", body, None, "en")
     return "/mealime-alternative/"
+
+
+# Pages that answer one question over all sets: which dinners have a lot of protein, no animal products, no gluten, or keep in the freezer.
+# (id, address EN, address ES, who belongs, order). The rows link to the recipe inside its set.
+HUBS = [("protein", "high-protein", "alto-en-proteina", lambda d: d["nu"][0] >= 30, lambda d: -d["nu"][0]),
+        ("vegan", "vegan", "vegano", lambda d: d["dt"] == 2, lambda d: -d["nu"][0]),
+        ("gluten", "gluten-free", "sin-gluten", lambda d: 1 not in d["al"], lambda d: d["min"]),
+        ("freezer", "freezer-meals", "para-congelar", lambda d: d["fz"] >= 60, lambda d: (-d["fz"], d["min"]))]
+HT = {
+    "en": {"protein": dict(link="High protein", h1="High-protein meal prep: {n} dinners with 30 g or more", desc="{n} dinners for meal prep with 30 g of protein or more in a portion, sorted by protein, with calories, cooking time and freezer time.",
+                           p="Every dinner here has at least 30 g of protein in one portion, counted from the ingredients of the recipe without the side dish. The list starts with the most. Meat stews and minced meat keep their texture when they are frozen and reheated; roast chicken breast gets drier, so eat it in the first two days."),
+           "vegan": dict(link="Vegan", h1="Vegan meal prep: {n} dinners without animal products", desc="{n} vegan dinners for meal prep with protein, calories, cooking time and freezer time. Beans, lentils and vegetables, cooked once for the week.",
+                         p="No meat, fish, dairy, eggs or honey in the ingredients. The list starts with the most protein, which here comes from beans, lentils and chickpeas. Bean stews and lentil soups freeze well; potatoes in a soup go a little grainy, so mash a few before you reheat it. Check the labels of stock, bread and pasta, some have milk or egg in them."),
+           "gluten": dict(link="Without gluten", h1="Gluten-free meal prep: {n} dinners", desc="{n} dinners for meal prep with no gluten in the ingredients, shortest cooking time first, with protein, calories and freezer time.",
+                          p="None of the ingredients in these dinners contains gluten. The list starts with the quickest. Products with several ingredients can still have it: check the labels of stock, sausages, spice mixes and baking powder. What we suggest to serve beside a dish may be bread or couscous, so take rice or potatoes instead."),
+           "freezer": dict(link="For the freezer", h1="Freezer meal prep: {n} dinners that keep for two months or more", desc="{n} dinners you can cook now and freeze for two or three months, with cooking time, calories and protein.",
+                           p="These dinners keep their taste and texture for at least two months at −18 °C. Cool the food within 2 hours, fill shallow boxes with one or two portions, leave 2 cm free for soup and write the dish and the day on the lid. Thaw overnight in the fridge and reheat once, to 75 °C all through.")},
+    "es": {"protein": dict(link="Alto en proteína", h1="Meal prep alto en proteína: {n} cenas con 30 g o más", desc="{n} cenas de meal prep con 30 g de proteína o más por ración, ordenadas por proteína, con calorías, tiempo de cocina y de congelador.",
+                           p="Cada cena tiene al menos 30 g de proteína por ración, contados con los ingredientes de la receta y sin la guarnición. La lista empieza por la que más tiene. Los guisos y la carne picada conservan su textura al congelar y recalentar; la pechuga de pollo asada se seca más, así que cómela los dos primeros días."),
+           "vegan": dict(link="Vegano", h1="Meal prep vegano: {n} cenas sin productos animales", desc="{n} cenas veganas de meal prep con proteína, calorías, tiempo de cocina y de congelador. Legumbres y verduras cocinadas una vez para toda la semana.",
+                         p="Sin carne, pescado, lácteos, huevos ni miel en los ingredientes. La lista empieza por la que más proteína tiene, que aquí viene de alubias, lentejas y garbanzos. Los guisos de legumbres y las sopas de lentejas se congelan bien; la patata de una sopa queda algo granulosa, así que aplasta un poco antes de recalentar. Mira las etiquetas del caldo, el pan y la pasta: algunos llevan leche o huevo."),
+           "gluten": dict(link="Sin gluten", h1="Meal prep sin gluten: {n} cenas", desc="{n} cenas de meal prep sin gluten en los ingredientes, primero las más rápidas, con proteína, calorías y tiempo de congelador.",
+                          p="Ningún ingrediente de estas cenas contiene gluten. La lista empieza por las más rápidas. Los productos con varios ingredientes pueden llevarlo: mira las etiquetas del caldo, las salchichas, las mezclas de especias y la levadura. La guarnición que proponemos puede ser pan o cuscús; en ese caso toma arroz o patatas."),
+           "freezer": dict(link="Para congelar", h1="Meal prep para congelar: {n} cenas que aguantan dos meses o más", desc="{n} cenas para cocinar hoy y congelar dos o tres meses, con tiempo de cocina, calorías y proteína.",
+                           p="Estas cenas conservan el sabor y la textura al menos dos meses a −18 °C. Enfría la comida en menos de 2 horas, llena recipientes bajos con una o dos raciones, deja 2 cm libres en las sopas y escribe el plato y el día en la tapa. Descongela en la nevera la noche anterior y recalienta una sola vez, a 75 °C en el centro.")}}
+HC = {"en": dict(cols=["Dinner", "Protein", "kcal", "Cooking", "Freezer"], mon="{m} months", no="no", by="Choose by", sets="Weeks where all three dinners fit", note="Protein and calories are an estimate from the ingredients for one of 4 portions. The time is for this dish alone; in a set three dishes cook side by side."),
+      "es": dict(cols=["Cena", "Proteína", "kcal", "Cocina", "Congelador"], mon="{m} meses", no="no", by="Elegir por", sets="Semanas en las que encajan las tres cenas", note="La proteína y las calorías son una estimación según los ingredientes para una de 4 raciones. El tiempo es el de este plato solo; en un menú los tres platos se hacen a la vez.")}
+hub_url = lambda h, lang: PATH[lang] + h[1 if lang == "en" else 2] + "/"
+
+
+def hub_links(lang, now=None):
+    return f'<p class="pills">{HC[lang]["by"]}: ' + " ".join(f'<b>{HT[lang][h[0]]["link"]}</b>' if h[0] == now else f'<a href="{hub_url(h, lang)}">{HT[lang][h[0]]["link"]}</a>' for h in HUBS) + "</p>"
+
+
+def hub(ctx, h, lang, sets, card):
+    li, t, c, e = 0 if lang == "en" else 1, HT[lang][h[0]], HC[lang], ctx["e"]
+    seen = {}
+    for s in sets:
+        for d in s["dishes"]:
+            if h[3](d): seen.setdefault(d["id"], (s, d))
+    rows = sorted(seen.values(), key=lambda x: h[4](x[1])); u = hub_url(h, lang); fit = [s for s in sets if all(h[3](d) for d in s["dishes"])]
+    link = lambda s, d: f'{PATH[lang]}{s["id"]}/#{d["k"]}'
+    keeps = lambda d: c["mon"].format(m=round(d["fz"] / 30)) if d["fz"] >= 45 else ("1 " + ("month" if li == 0 else "mes")) if d["fz"] else c["no"]
+    tr = "".join(f'<tr><td><a href="{link(s, d)}">{e(d["n"][li])}</a><small>{c["cols"][4]}: {keeps(d)}</small></td><td>{d["nu"][0]} g</td><td>{d["nu"][3]}</td><td>{mins(d["min"])}</td><td>{keeps(d)}</td></tr>' for s, d in rows)
+    n = len(rows)
+    ctx["page"](u, t["h1"].format(n=n).split(":")[0] + ": " + t["h1"].format(n=n).split(": ", 1)[1] + " | Toquebook", t["desc"].format(n=n),
+                f'<p class="crumb"><a href="{PATH[lang]}">{T[lang]["all"]}</a></p><h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["p"]}</p>{hub_links(lang, h[0])}'
+                f'<div class="wide"><table class="nut hub"><thead><tr>{"".join(f"<th>{x}</th>" for x in c["cols"])}</tr></thead><tbody>{tr}</tbody></table></div><p class="note">{c["note"]}</p>'
+                + (f'<h2>{c["sets"]}</h2><ul class="sets">{"".join(map(card, fit))}</ul>' if fit else "") + f'<h2>{T[lang]["keep_h"]}</h2><p>{T[lang]["keep"]}</p><p class="note">{T[lang]["src"]}</p>',
+                {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": n, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d["n"][li], "url": ctx["base"] + link(s, d)} for i, (s, d) in enumerate(rows)]},
+                lang, {k: hub_url(h, k) for k in PATH})
+    return u
 
 
 def mins(m):
@@ -86,11 +139,12 @@ def build(ctx):
         go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"]) if WEEK_ON_PLAY else f'<div class="acts"><a class="btn p" href="{APP}#set-{s["id"]}">{SOON[lang][0]}</a></div><p class="note">{SOON[lang][1]}</p>'
         n = len(sets)
         page(PATH[lang], t["title"].format(n=n), t["desc"].format(n=n),
-             f'<h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{acts(None)}<ul class="sets">{"".join(map(card, sets))}</ul>'
+             f'<h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{acts(None)}{hub_links(lang)}<ul class="sets">{"".join(map(card, sets))}</ul>'
              f'<h2>{t["hw"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["hws"])}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]}</p><p>{t["lib"]}</p>' + ('<p>Coming from Mealime? <a href="/mealime-alternative/">What is the same here and what is not</a>.</p>' if lang == "en" else ""),
              {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["n"][li], "url": ctx["base"] + PATH[lang] + s["id"] + "/"} for i, s in enumerate(sets)]},
              lang, alts())
         urls.append(PATH[lang])
+        urls += [hub(ctx, h, lang, sets, card) for h in HUBS]
         if lang == "en": urls.append(alternative(ctx, "".join(card(s) for s in sets if s["id"] in ("comfort", "protein", "fishveg", "vegbakes", "italian", "curry")), n))
         for s in sets:
             u = PATH[lang] + s["id"] + "/"; ds = s["dishes"]

@@ -18,7 +18,7 @@ const h = await build({ entryPoints: ["app/src/core/home.ts"], bundle: true, wri
 const H = await import("data:text/javascript;base64," + Buffer.from(h.outputFiles[0].text).toString("base64"));
 const D = await H.loadHome(), L2 = ["en", "es"];
 const two = (f) => L2.map(f);
-const dish = (id) => { const x = D.r[id], t = H.homeTime(x); return { id, art: x.art, k: x.k, n: x.n, min: t.total, act: t.active, nu: x.nu, al: x.al, fz: x.fz,
+const dish = (id) => { const x = D.r[id], t = H.homeTime(x); return { id, art: x.art, k: x.k, n: x.n, min: t.total, act: t.active, nu: x.nu, al: x.al, dt: x.dt, fz: x.fz,
   i: x.i.map((i) => ({ n: [i[5], i[6]], g: i[0], a: two((l) => H.ingAmount(i, 1, l)[0]), g2: H.ingAmount(i, 1, "en")[1], home: i[3].includes("p"), eve: i[3].includes("e") })),
   s: x.s.map((s) => two((l, k) => H.fill(s[5 + k], 1, l))), e: two((l, k) => H.fill(x.e[k], 1, l)), d: x.d }; };
 const setsOut = D.sets.map((s) => { const L = s.r.map((r) => D.r[r]), S = H.session(L), shop = H.shopping(L.map((d) => ({ dish: d, p: H.BASE })));

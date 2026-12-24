@@ -29,6 +29,7 @@
     HomeDish: () => import("./screens/HomeDish.svelte"),
     Session: () => import("./screens/Session.svelte"),
     HomeToday: () => import("./screens/HomeToday.svelte"),
+    SharedList: () => import("./screens/SharedList.svelte"),
     MenuIdea: () => import("./screens/MenuIdea.svelte"),
     Suppliers: () => import("./screens/Suppliers.svelte"),
     Haccp: () => import("./screens/Haccp.svelte"),
@@ -72,7 +73,7 @@
   const rt = $derived(router.route);
   watchDay();
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
-  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "exam", "syllabus", "review", "game", "account", "class", "chefpage"]);
+  const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "exam", "syllabus", "review", "game", "account", "class", "chefpage", "slist"]);
   // First start from a link (a shared tech card, a guest QR, a lesson): that page first, the welcome tour later on Today
   let tourHold = $state(router.route.view !== "today");
   $effect(() => { if (rt.view === "today") tourHold = false; });
@@ -124,6 +125,7 @@
   {:else if rt.view === "settings"}{#key rt.arg}<Lazy load={L.Settings} sec={rt.arg} />{/key}
   {:else if rt.view === "prep"}<Lazy load={L.Prep} />
   {:else if rt.view === "week"}{#key day.v}<Lazy load={L.Week} />{/key}
+  {:else if rt.view === "slist"}{#key rt.arg}<Lazy load={L.SharedList} id={rt.arg} />{/key}
   {:else if rt.view === "sets"}<Lazy load={L.Sets} />
   {:else if rt.view === "set"}{#key rt.arg + day.v}<Lazy load={L.SetPage} id={rt.arg} />{/key}
   {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}

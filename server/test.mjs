@@ -1,5 +1,5 @@
 // API tests for server/worker.js on Node (no Cloudflare needed): node --no-warnings server/test.mjs
-import worker, { retryD1, tick, digest, watch, daily, backup, backupData, DAILY_UNTIL } from "./worker.js";
+import worker, { retryD1, tick, digest, watch, daily, backup, backupData, DAILY_UNTIL, listApply, tidyLists, LIST_DAYS } from "./worker.js";
 import { gunzipSync } from "node:zlib";
 import { env } from "./dev.mjs";
 const E = env(); let failed = 0; const out = [];
@@ -264,6 +264,25 @@ await test("real Google token shape: RS256 signature, audience, expiry", async (
   eq((await call(await sign({ ...base, aud: "other" })))[1].error, "bad_audience", "aud");
   eq((await call(await sign({ ...base, exp: 1000 })))[1].error, "expired", "exp");
   const t = await sign(base); eq((await call(t.slice(0, -4) + "AAAA"))[1].error, "bad_token", "tampered");
+});
+await test("shopping list for two: no account, ticks from both phones, only the owner changes the recipes' lines", async () => {
+  eq((await api("POST", "/list", { l: [], ops: [] })).s, 400, "empty");
+  const L = [["h:onion", 3, "Onions", "3 (450 g)"], ["h:beef", 0, "Beef chuck", "650 g"]], A = (await api("POST", "/list", { l: L, ops: [["a", "Milk"], ["+", "h:onion"]] })).j;
+  ok(A.id.length === 16 && A.w.length === 20, "id and key"); eq([A.own, A.done, A.rev], [["Milk"], ["h:onion"], 1], "start"); const u = "/list/" + A.id;
+  const g = (await api("GET", u)).j; eq([g.l, g.w], [L, undefined], "the reader sees the lines, not the key"); eq((await api("GET", u + "?rev=1")).j, { id: A.id, rev: 1, same: true }, "nothing new");
+  // both phones answer from the same state: both ticks stay
+  const two = await Promise.all([api("POST", u, { ops: [["+", "h:beef"]] }), api("POST", u, { ops: [["a", "Coffee"], ["+", "o:Coffee"]] })]); eq(two.map((r) => r.s), [200, 200], "together");
+  const s = (await api("GET", u)).j; eq([s.done.sort(), s.own], [["h:beef", "h:onion", "o:Coffee"], ["Milk", "Coffee"]], "merged"); eq(s.rev, 3, "two changes");
+  eq((await api("POST", u, { ops: [["+", "h:beef"]] })).j.rev, 3, "the same tick again changes nothing");
+  // a guest cannot rewrite the recipes' lines; the owner can, and a tick without its line goes
+  eq((await api("POST", u, { l: [["h:x", 0, "X", ""]], ops: [] })).j.l, L, "guest lines ignored"); eq((await api("POST", u, { l: [["h:x", 0, "X", ""]], w: "wrong", ops: [] })).j.l, L, "wrong key");
+  const o = (await api("POST", u, { l: [L[1]], w: A.w, ops: [["r", "Coffee"]] })).j; eq([o.l, o.done, o.own], [[L[1]], ["h:beef"], ["Milk"]], "owner");
+  eq((await api("DELETE", u + "?w=no")).s, 403, "guest cannot close it"); eq((await api("DELETE", u + "?w=" + A.w)).j.ok, true, "closed"); eq([(await api("GET", u)).s, (await api("POST", u, { ops: [] })).s], [404, 404], "gone");
+});
+await test("shopping list: limits, rubbish in, old lists go", async () => {
+  const d = listApply({ l: [["h:a", 0, "A", ""]], own: [], done: [] }, [null, 5, ["+"], ["+", "h:none"], ["zz", "h:a"], ...Array.from({ length: 90 }, (_, i) => ["a", "x" + i])]); eq([d.own.length, d.done], [60, []], "own lines are capped, unknown ticks dropped");
+  const big = (await api("POST", "/list", { l: [...Array.from({ length: 300 }, (_, i) => ["h:" + i, i, "n".repeat(500), "a".repeat(500)]), "no", [1, 2]], ops: "no" })).j; ok(big.l.length === 200 && big.l[0][2].length === 90 && big.l[30][1] === 20, "lines are cut");
+  const night = new Date(); night.setUTCHours(3, 5, 0, 0); eq(await tidyLists(E, +night), 0, "fresh lists stay"); eq(await tidyLists(E, +night + (LIST_DAYS + 2) * 864e5 + 36e5), 0, "not at this hour"); eq(await tidyLists(E, +night + (LIST_DAYS + 2) * 864e5), 1, "an old list goes");
 });
 await test("D1 blips are tried again, real errors are not", async () => {
   let n = 0; eq(await retryD1(async () => { if (++n < 3) throw new Error("D1_ERROR: Network connection lost."); return "ok"; }), "ok", "third try"); eq(n, 3, "tries");

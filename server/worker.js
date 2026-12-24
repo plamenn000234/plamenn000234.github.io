@@ -12,7 +12,7 @@
 
 const ORIGINS = ["https://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, skills: 160, classes: 20, students: 80, teachers: 5, guests: 30 };
+const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, skills: 160, classes: 20, students: 80, teachers: 5, guests: 30, lists: 20, listSize: 60_000 };
 const SESSION_DAYS = 180;
 
 /* ---------- small helpers ---------- */
@@ -165,6 +165,7 @@ CREATE TABLE IF NOT EXISTS shares (id TEXT PRIMARY KEY, uid TEXT NOT NULL DEFAUL
 CREATE TABLE IF NOT EXISTS fixes (id TEXT PRIMARY KEY, rid TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL, v TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'new');
 CREATE TABLE IF NOT EXISTS syncmeta (uid TEXT PRIMARY KEY, device TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS korder (kid TEXT PRIMARY KEY, data TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS slists (id TEXT PRIMARY KEY, w TEXT NOT NULL, data TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS pushsubs (id TEXT PRIMARY KEY, endpoint TEXT UNIQUE NOT NULL, tz INTEGER NOT NULL, rem TEXT NOT NULL, sent TEXT NOT NULL DEFAULT '{}', msg TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS errs (day TEXT NOT NULL, v TEXT NOT NULL, msg TEXT NOT NULL, src TEXT NOT NULL, route TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, v, msg, src, route));`;
@@ -202,6 +203,54 @@ function tooMany(req, max = 60) {
 }
 const ipKey = async (req, k) => k + ":" + (await sha(req.headers.get("CF-Connecting-IP") || "local")).slice(0, 16);
 const b64e = (a) => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+/* ---------- a shopping list for two (no account: whoever has the link sees and ticks it) ----------
+   data = { l: lines [key, section, name, amount], own: names added by hand, done: keys that are in the basket }.
+   The phones send what changed, not the whole list, so two people in one shop never undo each other's ticks. */
+export const LIST_DAYS = 60; // a list nobody has touched for that long is deleted
+const listLines = (a) => (Array.isArray(a) ? a.slice(0, 200) : []).map((x) => (Array.isArray(x) ? [str(x[0], 90), Math.max(0, Math.min(20, Math.floor(Number(x[1]) || 0))), str(x[2], 90), str(x[3], 40)] : [])).filter((x) => x[0] && x[2]);
+export function listApply(d, ops) {
+  let own = [...d.own]; const done = new Set(d.done);
+  for (const o of (Array.isArray(ops) ? ops : []).slice(0, 400)) {
+    const op = o?.[0], v = str(o?.[1], 90); if (!v) continue;
+    if (op === "a" && !own.includes(v) && own.length < 60) own.push(v);
+    else if (op === "r") { own = own.filter((x) => x !== v); done.delete("o:" + v); }
+    else if (op === "+") done.add(v);
+    else if (op === "-") done.delete(v);
+  }
+  const keys = new Set([...d.l.map((x) => x[0]), ...own.map((x) => "o:" + x)]); // a tick without its line goes
+  return { l: d.l, own, done: [...done].filter((k) => keys.has(k)) };
+}
+const listOut = (id, r, d) => ({ id, rev: r, ...d });
+async function listRoute(req, env, url, seg, m, body) {
+  if (tooMany(req, 120)) fail(429, "limit");
+  if (!seg[1] && m === "POST") {
+    const b = await body(), d = listApply({ l: listLines(b.l), own: [], done: [] }, b.ops); if (!d.l.length && !d.own.length) fail(400, "empty");
+    const data = JSON.stringify(d); if (data.length > LIMITS.listSize) fail(413, "too_big");
+    await bump(env, await ipKey(req, "list"), LIMITS.lists);
+    const id = rid(16), w = rid(20); await run(env, "INSERT INTO slists(id, w, data, rev, at) VALUES (?1, ?2, ?3, 1, ?4)", id, await sha(w), data, now());
+    return { ...listOut(id, 1, d), w };
+  }
+  if (!seg[1]) fail(404, "not_found");
+  const get = () => one(env, "SELECT w, data, rev FROM slists WHERE id = ?1", seg[1]);
+  let x = await get(); if (!x) fail(404, "not_found");
+  if (m === "GET") return Number(url.searchParams.get("rev")) === x.rev ? { id: seg[1], rev: x.rev, same: true } : listOut(seg[1], x.rev, JSON.parse(x.data));
+  if (m === "DELETE") { if ((await sha(url.searchParams.get("w") || "")) !== x.w) fail(403, "role"); await run(env, "DELETE FROM slists WHERE id = ?1", seg[1]); return { ok: true }; }
+  if (m === "POST") {
+    const b = await body(), mine = b.l && typeof b.w === "string" && (await sha(b.w)) === x.w; // only the phone that made the list changes what the recipes need
+    for (let i = 0; i < 5; i++) { // two phones at the same moment: the second one reads again and adds its change
+      const was = JSON.parse(x.data), d = listApply({ ...was, l: mine ? listLines(b.l) : was.l }, b.ops), data = JSON.stringify(d); if (data.length > LIMITS.listSize) fail(413, "too_big");
+      if (data === x.data) return listOut(seg[1], x.rev, d);
+      const r = await run(env, "UPDATE slists SET data = ?1, rev = rev + 1, at = ?2 WHERE id = ?3 AND rev = ?4", data, now(), seg[1], x.rev);
+      if (r.meta.changes) return listOut(seg[1], x.rev + 1, d);
+      x = await get(); if (!x) fail(404, "not_found");
+    }
+    fail(409, "changed");
+  }
+  fail(405, "method");
+}
+/** Once a night: lists nobody has touched for two months. */
+export async function tidyLists(env, t = now()) { const d = new Date(t); if (d.getUTCHours() !== 3 || d.getUTCMinutes() >= 15) return 0; return (await run(env, "DELETE FROM slists WHERE at < ?1", t - LIST_DAYS * 864e5)).meta.changes; }
 
 /* ---------- web push (VAPID, empty message: the app asks the server what to show) ---------- */
 const PUSH_HOSTS = /(^|\.)(fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com|push\.apple\.com)$/;
@@ -370,7 +419,7 @@ export async function daily(env, t = now()) {
 /* ---------- weekly backup of the database to the owner's mailbox (Sunday 03:00 UTC) ---------- */
 // A copy outside Cloudflare: every table as JSON, gzipped, attached to one email. Session tokens are left out
 // (everyone simply signs in again after a restore). Restore: docs/HOW-IT-WORKS.md.
-const BACKUP_SKIP = new Set(["sessions"]);
+const BACKUP_SKIP = new Set(["sessions", "slists"]);
 const BACKUP_MAX = 20_000_000; // bytes of gzip; mail limit is about 25 MB
 export async function backupData(env) {
   const tables = (await all(env, "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")).map((r) => r.name)
@@ -536,6 +585,8 @@ async function route(req, env, url, ctx) {
     await run(env, "UPDATE shares SET views = views + 1 WHERE id = ?1", seg[1]);
     return { recipe: { name: s.name, at: s.at, data: JSON.parse(s.data) } };
   }
+
+  if (seg[0] === "list") return listRoute(req, env, url, seg, m, body);
 
   /* "Report a mistake" in a recipe: no account needed */
   if (p === "/fix" && m === "POST") {
@@ -922,7 +973,7 @@ async function photoImport(req, env) {
 export default {
   async scheduled(_ev, env, ctx) {
     const job = (name, p) => ctx.waitUntil(p.catch((e) => { console.error(name, e); return reportWorkerError(env, ctx, e, { cron: name }); }));
-    job("tick", tick(env)); job("digest", digest(env)); job("watch", watch(env)); job("daily", daily(env)); job("backup", backup(env));
+    job("tick", tick(env)); job("digest", digest(env)); job("watch", watch(env)); job("daily", daily(env)); job("backup", backup(env)); job("lists", tidyLists(env));
   },
   async fetch(req, env, ctx) {
     const h = cors(req);

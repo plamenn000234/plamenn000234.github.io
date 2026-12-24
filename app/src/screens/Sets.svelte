@@ -13,7 +13,7 @@
   home.load().catch(() => {});
   // what decides the choice at home: no meat, how long the Sunday takes, whether there is an oven
   const dishes = (d: HomeData, s: HomeSet) => fitSet(d, s, eat.v).r.map((id) => d.r[id]);
-  const SHOW: [string, (d: HomeData, s: HomeSet) => boolean][] = [["All", () => true], ["Up to 2 hours", (d, s) => session(dishes(d, s)).total <= 120], ["Meat-free", (d, s) => dishes(d, s).every((x) => x.dt > 0)],
+  const SHOW: [string, (d: HomeData, s: HomeSet) => boolean][] = [["All", () => true], ["Up to 2 hours", (d, s) => session(dishes(d, s)).total <= 120], ["25 g of protein", (d, s) => dishes(d, s).every((x) => x.nu[0] >= 25)], ["Meat-free", (d, s) => dishes(d, s).every((x) => x.dt > 0)],
     ["No oven", (d, s) => dishes(d, s).every((x) => !x.s.some((y) => y[2]) && !/oven|grill/.test(x.e[0]))]];
   const kept = router.keep;
   let on = $state<number>(kept.on ?? 0);
