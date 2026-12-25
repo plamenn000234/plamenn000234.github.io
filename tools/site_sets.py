@@ -51,7 +51,7 @@ CSS = """
 .wkp .pg{break-before:page}.wkp .mins{max-width:none;columns:2;column-gap:10mm}.wkp>p:not(.lead){font-size:9.5pt;line-height:1.4;margin:0}.wkp .mins li{break-inside:avoid;padding:1.1mm 0;grid-template-columns:11mm 1fr;gap:2.5mm;font-size:9.5pt;line-height:1.33;border-color:#ccc}.wkp .mins small{font-size:9pt}
 .wkp .hdish{break-inside:avoid;margin-top:0;padding:4mm 0 3mm;border-top:.4mm solid #000}.wkp .hdish .hh img,.hhd img{width:16mm;height:16mm}.wkp .hdish .hh h2{font-size:15pt;margin:0}.wkp .hcols,.hhd~.hcols{grid-template-columns:62mm 1fr;gap:4mm 8mm}.wkp .hi li,.hone .hi li{padding:.7mm 0;font-size:9.5pt;border-color:#ccc}.wkp .hcols h3,.hhd~.hcols h3{font-size:11pt;margin:0 0 1.5mm}.wkp .hdish ol li,.hhd~.hcols ol li{font-size:9.5pt;line-height:1.38;margin:0 0 1mm}.wkp .hdish p,.wkp .buy p{font-size:9.5pt;line-height:1.4;margin:0 0 1.5mm}body .hhd img{margin:0;width:22mm;height:22mm}main{padding-top:0!important;padding-bottom:0!important}.hhd~.hcols h2{font-size:14pt;margin:3mm 0 2mm}.hhd~.hcols ol li,.hone .hi li,.hhd~.hcols p,.hhd~p{font-size:10.5pt;margin-bottom:1mm}.hhd~.hi.alt li{font-size:10pt;padding:.9mm 0;grid-template-columns:24mm 1fr;gap:3mm;border-color:#ccc;break-inside:avoid}.hhd~.hi.alt{columns:2;column-gap:10mm}.hhd~.ponly{margin:3mm 0 0}}
 @media(min-width:760px){.hcols{grid-template-columns:minmax(240px,340px) 1fr}}
-@media(prefers-color-scheme:dark){.sets .di img,.hdish .hh img{filter:invert(.88) hue-rotate(180deg) saturate(.55)}}
+@media(prefers-color-scheme:dark){.sets .di img,.hdish .hh img{filter:brightness(.92)}}
 """
 
 
