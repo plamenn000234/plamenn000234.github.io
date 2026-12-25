@@ -291,12 +291,12 @@
     </div>
     {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}</div>
     <p class="disc">{r.mine ? tx("Your own recipe, saved on this device.") + " " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
-    {#if near.length}<section class="near"><h2 class="th">{tx("More like this")}</h2><div class="list group">{#each near as x (x.id)}<RecipeRow dense r={x} />{/each}</div></section>{/if}
   {/if}
 </article>
+{#if near.length}<section class="page near"><h2 class="th">{tx("More like this")}</h2><div class="list group">{#each near as x (x.id)}<RecipeRow dense r={x} />{/each}</div></section>{/if}
 {/if}
 <style>
-  .near { margin-top: 28px; }
+  .sheet:has(+ .near) { padding-bottom: 0; min-height: 0; } .near { padding-top: 32px; }
   .noeat { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--warn); }
   .lnk-c { display: grid; gap: 8px; margin-top: 6px; } .lnk-c .eyebrow { margin: 0 0 2px; }
   .lnk-c a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px 8px 8px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; font-size: 15px; }
@@ -371,8 +371,8 @@
   .strip > *:active { transform: scale(.95); }
   .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; margin: 12px 0 16px; border-radius: var(--r);
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--sh-2); }
-  /* not stuck: the portions row sits flat on the page; stuck under the bar it gets its frosted backing */
-  .scaler:not(.stuck) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding-left: 0; padding-right: 0; }
+  /* not stuck: the portions row sits flat on the page; stuck under the bar it is solid: letters passing under frosted glass read as dirt */
+  .scaler:not(.stuck) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding-left: 0; padding-right: 0; } .scaler.stuck { background: var(--surface); }
   .lb { font-size: 12px; color: var(--muted); }
   .qk { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); }
   .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
