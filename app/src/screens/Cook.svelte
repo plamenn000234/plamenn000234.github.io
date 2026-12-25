@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { t as tx, spoonText, tp, pn } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tp, pn, rt } from "../core/i18n.svelte";
   // Cook mode: one step at a time in large type, the screen stays on, swipe or tap to move, times start timers.
   import { untrack } from "svelte";
   import { win } from "../core/review";
   import { awakeHeld, wake } from "../core/awake";
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
-  import { byId, detail, type Detail } from "../core/catalog";
-  import { stepPieces, partOf, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
+  import { byId, detail, headIn, isEs, piecesIn, stepsIn, type Detail } from "../core/catalog";
+  import { partOf, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
@@ -39,8 +39,8 @@
     }
     return out.slice(0, 6);
   }
-  const steps = $derived(d ? d.c.flatMap((c) => c[3].map((s) => ({ comp: d!.c.length > 1 ? c[0] : "", s, use: named(s, c[2]) }))) : []);
-  const ings = $derived(d ? d.c.flatMap((c) => c[2].map((x) => ({ comp: d!.c.length > 1 ? c[0] : "", n: x[0], q: x[1] }))) : []);
+  const steps = $derived(d ? d.c.flatMap((c) => stepsIn(d, c).map((s, k) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", s, use: named(c[3][k], c[2]), c, k }))) : []);
+  const ings = $derived(d ? d.c.flatMap((c) => c[2].map((x) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", n: x[0], q: x[1] }))) : []);
 
   $effect(() => {
     untrack(() => wake(true).then((ok) => { awake = ok; if (!ok) { try { if (!sessionStorage.getItem("bb-wake-told")) { sessionStorage.setItem("bb-wake-told", "1"); toast.show(tx("This browser can't keep the screen on")); } } catch {} } }));
@@ -72,11 +72,11 @@
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
-{#if served}<Service dish={r?.t || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
+{#if served}<Service dish={(r && rt(r)) || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
     <button class="ib" aria-label={tx("Exit cook mode")} onclick={exit}><Icon name="close" size={20} /></button>
-    <div class="ttl"><b>{r?.t || tx("Recipe")}</b><small>{tp(por(p))}{awake ? " · " + tx("screen stays on") : ""}</small></div>
+    <div class="ttl"><b>{(r && rt(r)) || tx("Recipe")}</b><small>{tp(por(p))}{awake ? " · " + tx("screen stays on") : ""}</small></div>
     <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label={tx("Ingredients")} onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
   {#if !d}<p class="wait">{tx("Loading…")}</p>
@@ -89,9 +89,9 @@
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + partOf(steps[i].comp, p !== r.N) : ""}</p></div>
-      {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
-        {@const pcs = stepPieces(steps[i].s, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{pn(u.full) === u.full ? u.n : pn(u.full).split(/[,(]/)[0].trim()}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}{/key}
-      {#if who.home}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
+      {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r ? rt(r) : ""} /></p>
+        {@const pcs = piecesIn(d, steps[i].c, steps[i].k, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{pn(u.full) === u.full ? u.n : pn(u.full).split(/[,(]/)[0].trim()}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}{/key}
+      {#if who.home && !isEs(d)}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}
     </section>

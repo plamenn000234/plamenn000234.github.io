@@ -947,6 +947,17 @@ await test("spanish product names: the order, a card, prices and stock say Mante
   assert(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-stock")).have).join() === "Butter"), "the stock is not saved under Butter");
   assert(!p.errors.length, p.errors.join());
 });
+await test("cards in Spanish: the app in Spanish shows the Spanish text, finds it by its name and lists such cards", async () => {
+  const p = await page({ init: () => localStorage.setItem("cs-lang", "es") });
+  await p.goto(BASE + "#r-245c2b81?p=30"); await p.waitForSelector("ol.steps li:has-text('mantequilla')");
+  assert(/Pechuga de pavo/.test(await p.locator(".hd .sub").innerText()), "no Spanish name"); assert(/recalentar/.test(await p.locator(".facts").innerText()), "no Spanish storage");
+  await p.goto(BASE + "#cook-245c2b81"); await p.waitForSelector(".step .tx:has-text('pechuga')");
+  await p.goto(BASE + "#recipes"); await ready(p); await p.locator(".chip:has-text('En español')").click(); await p.waitForSelector(".list .row, .list a");
+  assert(/^1[.,]?\d{3} recetas/.test((await p.locator(".count").innerText()).trim()), "wrong number: " + (await p.locator(".count").innerText()));
+  await p.fill(".sbar input[type=search]", "pechuga de pavo"); await p.waitForSelector("a[href*='245c2b81']");
+  assert(!p.errors.length, p.errors.join());
+  const e = await page(); await e.goto(BASE + "#r-245c2b81"); await e.waitForSelector("ol.steps li:has-text('butter')"); assert(!e.errors.length, e.errors.join());
+});
 await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
   const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
   const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });

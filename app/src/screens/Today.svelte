@@ -4,7 +4,7 @@
   const AWAY = _ad() >= 3;
 </script>
 <script lang="ts">
-  import { cap, t as tx, tp, pn, dloc } from "../core/i18n.svelte";
+  import { cap, t as tx, tp, pn, dloc, rt } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import ReportProblem from "../ui/ReportProblem.svelte";
   import Icon from "../ui/Icon.svelte";
@@ -158,7 +158,7 @@
 
   {#if rec.length > 1}
     <section class="sec"><div class="sec-h"><h2>{tx("Recently opened")}</h2><a href="#recipes">{tx("Recipes")}</a></div>
-      <div class="car">{#each rec as r (r!.id)}<a class="rc card press" href="#r-{r!.id}"><Dish kind={dishPic(r!)} size={88} /><b>{r!.t}</b><small>{tx(D.folders[r!.f][0])}</small></a>{/each}</div></section>
+      <div class="car">{#each rec as r (r!.id)}<a class="rc card press" href="#r-{r!.id}"><Dish kind={dishPic(r!)} size={88} /><b>{rt(r!)}</b><small>{tx(D.folders[r!.f][0])}</small></a>{/each}</div></section>
   {/if}
 
   <section class="sec two">

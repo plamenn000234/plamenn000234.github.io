@@ -1,6 +1,6 @@
 <script lang="ts">
   import { pickDishes } from "../core/ui.svelte";
-  import { t as tx, nf, tf, pn } from "../core/i18n.svelte";
+  import { t as tx, nf, tf, pn, rt } from "../core/i18n.svelte";
   // Production: the current order, its order list by section or by supplier, files to print, saved orders and menus.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -79,9 +79,9 @@
         <AddDish />
         <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}{@const shut = o.lines.length > 3 && !opened.includes(l.id)}
           <div class="ln card" class:shut>
-            <div class="lt"><Dish kind={dishPic(r)} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{shut && l.mode === "buffet" && l.gpg ? nf(l.gpg) + " " + tx("g per guest") + " · " : ""}{nf(wholeP(portions(l)))} {tx("portions")}{!shut && r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
-              {#if o.lines.length > 3}<button class="x ed" aria-expanded={!shut} aria-label={tf("Portions of {0}", r.t)} onclick={() => (opened = shut ? [...opened, l.id] : opened.filter((x) => x !== l.id))}><Icon name={shut ? "edit" : "check"} size={16} /></button>{/if}
-              <button class="x" aria-label={tf("Remove {0}", r.t)} onclick={() => remove(l.id)}><Icon name="close" size={16} /></button></div>
+            <div class="lt"><Dish kind={dishPic(r)} size={40} /><a href="#r-{r.id}"><b>{rt(r)}</b><small>{shut && l.mode === "buffet" && l.gpg ? nf(l.gpg) + " " + tx("g per guest") + " · " : ""}{nf(wholeP(portions(l)))} {tx("portions")}{!shut && r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
+              {#if o.lines.length > 3}<button class="x ed" aria-expanded={!shut} aria-label={tf("Portions of {0}", rt(r))} onclick={() => (opened = shut ? [...opened, l.id] : opened.filter((x) => x !== l.id))}><Icon name={shut ? "edit" : "check"} size={16} /></button>{/if}
+              <button class="x" aria-label={tf("Remove {0}", rt(r))} onclick={() => remove(l.id)}><Icon name="close" size={16} /></button></div>
             {#if !shut}
             <Seg options={["Buffet", "Plated"]} value={l.mode === "buffet" ? 0 : 1} onchange={(i) => { l.mode = i ? "plated" : "buffet"; upd(); }} />
             <div class="g3">
@@ -137,7 +137,7 @@
         <section class="card pad mx">
           <div class="th"><div><p class="eyebrow">{tx("The 14 allergens, EU 1169/2011")}</p><h2>{tx("Allergen matrix")}</h2></div><Button small icon="pdf" onclick={() => makePdf("Allergen_Matrix_" + base() + ".pdf", mxPdf)}>{tx("PDF")}</Button></div>
           <div class="mxw"><table><thead><tr><th>{tx("Dish")}</th>{#each AK as k}<th title={tx(ALG[k])}>{k}</th>{/each}</tr></thead>
-            <tbody>{#each dishes as r}<tr><td>{r.t}</td>{#each AK as k}<td class:y={r.algs.includes(k)} title={tx(ALG[k])}>{r.algs.includes(k) ? "●" : ""}</td>{/each}</tr>{/each}</tbody></table></div>
+            <tbody>{#each dishes as r}<tr><td>{rt(r)}</td>{#each AK as k}<td class:y={r.algs.includes(k)} title={tx(ALG[k])}>{r.algs.includes(k) ? "●" : ""}</td>{/each}</tr>{/each}</tbody></table></div>
           <p class="note">{AK.map((k) => k + " " + tx(ALG[k])).join(" · ")}{tx(". From the listed ingredients: check product labels.")}</p>
           <div class="qa"><Button small icon="share" pressed={showQr} onclick={() => (showQr = !showQr)}>{tx("QR for guests")}</Button></div>
           {#if showQr}<div class="qr">

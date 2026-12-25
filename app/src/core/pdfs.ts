@@ -1,12 +1,12 @@
 // Printable files: order list, recipe card, prep list, labels, service cards, allergen matrix, and the CSV.
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
-import { D, byId, detail, subOf, webUrl, type Recipe, type Detail } from "./catalog";
+import { D, byId, detail, headIn, stepsIn, storeIn, subOf, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
 import { fmtG, headOf, wholeP, fold, shelf } from "./util";
 import { withF } from "./region";
 import { ord, portions, compute, qtyText } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, fmtDay, madeWith } from "./files";
-import { lang, t as tx, tf, tp, dloc, pn } from "./i18n.svelte";
+import { lang, t as tx, tf, tp, dloc, pn, rt, rs } from "./i18n.svelte";
 import { dec } from "./dec";
 import { dayPlan, prepDetail, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
 import { dayOf, plainName, type Box } from "./week";
@@ -85,20 +85,20 @@ function drawCard(doc: any, r: Recipe, d: Detail, n: number, note = "", bottom =
   const W = 210, M = 14, f = n / r.N; let y = 16;
   const page = (h = 0) => { if (y + h > bottom) { doc.addPage(); y = 16; } };
   doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text(folderText(r), M, y); y += 7;
-  doc.setTextColor(...INK); doc.setFontSize(18); const tl = doc.splitTextToSize(pdfSafe(r.t), W - 2 * M); doc.text(tl, M, y); y += tl.length * 7;
-  if (r.s) { doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(...MUTED); const sl = doc.splitTextToSize(pdfSafe(r.s), W - 2 * M); doc.text(sl, M, y); y += sl.length * 5 + 1; }
+  doc.setTextColor(...INK); doc.setFontSize(18); const tl = doc.splitTextToSize(pdfSafe(rt(r)), W - 2 * M); doc.text(tl, M, y); y += tl.length * 7;
+  if (r.s) { doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(...MUTED); const sl = doc.splitTextToSize(pdfSafe(rs(r)), W - 2 * M); doc.text(sl, M, y); y += sl.length * 5 + 1; }
   doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...INK);
   { const ls = doc.splitTextToSize(pdfSafe([por(n) + (r.pg ? " x " + r.pg + " " + (r.pu || "g") : ""), r.kcal ? r.kcal + " " + tx("kcal per portion") : "", tx("Allergens:") + " " + algText(r.algs, "none", true)].filter(Boolean).join("   |   ")), W - 2 * M); doc.text(ls, M, y + 2); y += 6 + ls.length * 4; }
   d.c.forEach((c) => {
-    page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(c[0], Math.abs(f - 1) > 1e-6) || tx("Ingredients")), M + 2, y); doc.setTextColor(...INK); y += 6.5;
+    page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(headIn(d, c), Math.abs(f - 1) > 1e-6) || tx("Ingredients")), M + 2, y); doc.setTextColor(...INK); y += 6.5;
     doc.setFontSize(10);
     c[2].forEach((x) => { doc.setFont("helvetica", "normal"); const nm = doc.splitTextToSize(pdfSafe(isYield(x[0]) ? tp(x[0]) : pn(x[0])), 140); page(1.6 + nm.length * 4.4); doc.text(nm, M + 2, y); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += (nm.length - 1) * 4.4; doc.setDrawColor(...LINE); doc.line(M, y + 1.6, W - M, y + 1.6); y += 5.6; });
     y += 2; doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
-    c[3].forEach((s, i) => { const ls = doc.splitTextToSize(pdfSafe(withF(s)), W - 2 * M - 8); page(ls.length * 4.4 + 1); doc.setFont("helvetica", "bold"); doc.text(String(i + 1) + ".", M + 2, y); doc.setFont("helvetica", "normal"); doc.text(ls, M + 8, y); y += ls.length * 4.4 + 1.4; });
+    stepsIn(d, c).forEach((s, i) => { const ls = doc.splitTextToSize(pdfSafe(withF(s)), W - 2 * M - 8); page(ls.length * 4.4 + 1); doc.setFont("helvetica", "bold"); doc.text(String(i + 1) + ".", M + 2, y); doc.setFont("helvetica", "normal"); doc.text(ls, M + 8, y); y += ls.length * 4.4 + 1.4; });
     y += 4;
   });
   if (note) { const ls = doc.splitTextToSize(pdfSafe(tx("Notes") + ": " + note), W - 2 * M); page(ls.length * 4.4); doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.text(ls, M, y); doc.setFont("helvetica", "normal"); y += ls.length * 4.4 + 2; }
-  if (d.st) { const ls = doc.splitTextToSize(pdfSafe(tx("Storage") + ": " + withF(d.st)), W - 2 * M); page(ls.length * 4.4); doc.setFontSize(9.5); doc.text(ls, M, y); y += ls.length * 4.4 + 2; }
+  if (d.st) { const ls = doc.splitTextToSize(pdfSafe(tx("Storage") + ": " + withF(storeIn(d))), W - 2 * M); page(ls.length * 4.4); doc.setFontSize(9.5); doc.text(ls, M, y); y += ls.length * 4.4 + 2; }
   if (d.nu?.p) { page(6); doc.text(pdfSafe(dec(tf("Nutrition per portion: protein {0} g, fat {1} g, carbs {2} g, {3} kcal", ...d.nu.p.slice(0, 4)))), M, y); y += 6; }
   { const ck = checkOf(r), v = cardVer(r);
     const line = (r.mine ? tx("Version") + " " + v.ver + (v.at ? ", " + tx("saved") + " " + fmtD(v.at) : "") : tx("Toquebook tech-card standard") + ", " + tx(STANDARD_ED)) + "   |   " + tx("Checked by") + (ck ? " " + ck.by + ", " + fmtD(ck.at) + (ck.stale ? " (" + tx("changed since, check again") + ")" : "") : ": ____________   " + tx("Date") + ": ________");
@@ -129,7 +129,7 @@ export async function bookPdf(list: Recipe[], o: BookOpts, onProgress?: (i: numb
     const r = list[i]; let d: Detail | null = null; try { d = await detail(r); } catch {}
     doc.addPage(); at.push(doc.getNumberOfPages());
     if (d) drawCard(doc, r, d, o.n || r.N, "", 278);
-    else { doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text(pdfSafe(r.t), M, 24); doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.text(pdfSafe(tx("This card did not load (no connection). Open it once in the app and make the book again.")), M, 34); }
+    else { doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text(pdfSafe(rt(r)), M, 24); doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.text(pdfSafe(tx("This card did not load (no connection). Open it once in the app and make the book again.")), M, 34); }
     onProgress?.(i + 1);
   }
   for (let t = 0; t < tocN; t++) {
@@ -137,7 +137,7 @@ export async function bookPdf(list: Recipe[], o: BookOpts, onProgress?: (i: numb
     doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(...INK); doc.text(pdfSafe(tx(t ? "Contents (continued)" : "Contents")), M, yy); yy += 10; doc.setFontSize(10);
     list.slice(t * PER, (t + 1) * PER).forEach((r, k) => {
       const i = t * PER + k; doc.setFont("helvetica", "normal"); doc.setTextColor(...INK);
-      { let ln = i + 1 + ".  " + r.t + (r.s ? " · " + r.s : ""); while (doc.getTextWidth(pdfSafe(ln)) > W - 2 * M - 16 && ln.length > 20) ln = ln.slice(0, -2).trimEnd() + "…"; doc.text(pdfSafe(ln.replace(/……$/, "…")), M, yy); } doc.setFont("helvetica", "bold"); doc.text(String(at[i]), W - M, yy, { align: "right" });
+      { let ln = i + 1 + ".  " + rt(r) + (r.s ? " · " + rs(r) : ""); while (doc.getTextWidth(pdfSafe(ln)) > W - 2 * M - 16 && ln.length > 20) ln = ln.slice(0, -2).trimEnd() + "…"; doc.text(pdfSafe(ln.replace(/……$/, "…")), M, yy); } doc.setFont("helvetica", "bold"); doc.text(String(at[i]), W - M, yy, { align: "right" });
       doc.setDrawColor(...LINE); doc.line(M, yy + 1.8, W - M, yy + 1.8); yy += 6.6;
     });
   }
@@ -158,7 +158,7 @@ export async function mxPdf() {
   };
   head();
   ds.forEach((r, ri) => {
-    const ls = doc.splitTextToSize(pdfSafe(r.t), dw - 4), rh = Math.max(7, ls.length * 4 + 3); if (y + rh > 200) { doc.addPage(); y = 16; head(); }
+    const ls = doc.splitTextToSize(pdfSafe(rt(r)), dw - 4), rh = Math.max(7, ls.length * 4 + 3); if (y + rh > 200) { doc.addPage(); y = 16; head(); }
     if (ri % 2) { doc.setFillColor(248, 249, 250); doc.rect(M, y - 4.5, W - 2 * M, rh, "F"); }
     doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.text(ls, M + 2, y);
     doc.setFont("helvetica", "bold"); doc.setTextColor(...ACC); K.forEach((k, i) => { if (r.algs.includes(k)) doc.text("X", M + dw + i * cw + cw / 2, y, { align: "center" }); }); doc.setTextColor(...INK);
@@ -188,19 +188,19 @@ export async function prepPdf() {
   const need = semiNeeds(P);
   if (need.size) {
     page(14); doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.text(pdfSafe(tx("Sub-recipes to make first")), M, y); y += 6; doc.setFontSize(9.5);
-    need.forEach((g, id) => { const s = byId.get(id); if (!s) return; page(5); doc.setFont("helvetica", "normal"); doc.rect(M + 2, y - 3, 3, 3); doc.text(pdfSafe(s.t), M + 8, y, { maxWidth: 130 }); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(fmtG(g)), W - M - 2, y, { align: "right" }); y += 5; });
+    need.forEach((g, id) => { const s = byId.get(id); if (!s) return; page(5); doc.setFont("helvetica", "normal"); doc.rect(M + 2, y - 3, 3, 3); doc.text(pdfSafe(rt(s)), M + 8, y, { maxWidth: 130 }); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(fmtG(g)), W - M - 2, y, { align: "right" }); y += 5; });
     y += 5;
   }
   P.forEach(({ r, d, p }) => {
-    const f = p / r.N, C = weighed(d); doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); const nm = doc.splitTextToSize(pdfSafe(r.t), W - 2 * M);
+    const f = p / r.N, C = weighed(d); doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); const nm = doc.splitTextToSize(pdfSafe(rt(r)), W - 2 * M);
     page(16 + nm.length * 5 + Math.min(4, C[0]?.[2].length || 0) * 5); doc.text(nm, M, y); y += nm.length * 5;
     doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...MUTED); doc.text(pdfSafe(por(Math.round(p * 10) / 10) + (r.pg ? " x " + r.pg + " " + (r.pu || "g") : "")), M, y); doc.setTextColor(...INK); y += 5;
     C.forEach((c) => {
-      page(12); doc.setFillColor(...BAND); doc.rect(M, y - 4, W - 2 * M, 5.6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(c[0], Math.abs(f - 1) > 1e-6) || tx("Ingredients")), M + 2, y); doc.setTextColor(...INK); y += 5.5;
+      page(12); doc.setFillColor(...BAND); doc.rect(M, y - 4, W - 2 * M, 5.6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(headIn(d, c), Math.abs(f - 1) > 1e-6) || tx("Ingredients")), M + 2, y); doc.setTextColor(...INK); y += 5.5;
       c[2].forEach((x) => { const yl = isYield(x[0]); doc.setFont("helvetica", yl ? "italic" : "normal"); doc.setFontSize(9.5); const nm = doc.splitTextToSize(pdfSafe(yl ? tp(x[0]) : pn(x[0])), 130); page(1 + nm.length * 4); if (!yl) doc.rect(M + 2, y - 3, 3, 3); doc.text(nm, M + (yl ? 2 : 8), y); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += 1 + nm.length * 4; });
       y += 1.5;
     });
-    if (d?.st) { const ls = doc.splitTextToSize(pdfSafe(tx("Storage") + ": " + withF(d.st)), W - 2 * M); page(ls.length * 4); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4; }
+    if (d?.st) { const ls = doc.splitTextToSize(pdfSafe(tx("Storage") + ": " + withF(storeIn(d))), W - 2 * M); page(ls.length * 4); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4; }
     y += 5;
   });
   madeWith(doc);
@@ -241,7 +241,7 @@ export async function labelsPdf() {
     comps.forEach((c) => {
       const yl = c[2].find((x) => isYield(x[0])); let tot = 0; c[2].forEach((x) => { if (typeof x[1] === "number" && !isYield(x[0])) tot += x[1]; });
       const q = yl && typeof yl[1] === "number" ? yl[1] * f : tot * f;
-      L.push({ t: r.t, c: comps.length > 1 ? headOf(c[0], Math.abs(f - 1) > 1e-6) : "", q, sh, al });
+      L.push({ t: rt(r), c: comps.length > 1 ? headOf(headIn(d, c), Math.abs(f - 1) > 1e-6) : "", q, sh, al });
     });
   });
   const LW = 99.1, LH = 38.1, X0 = 4.65, Y0 = 15.15, GX = 2.5;
@@ -271,8 +271,8 @@ function svcIngr(d: Detail | null) {
 function svcCard(doc: any, r: Recipe, d: Detail | null, top: number) {
   const W = 210, M = 16, H = 148.5; let y = top + 16;
   doc.setTextColor(...ACC); doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.text(folderText(r), M, y); y += 8;
-  doc.setTextColor(...INK); doc.setFontSize(20); const tl = doc.splitTextToSize(pdfSafe(r.t), W - 2 * M).slice(0, 2); doc.text(tl, M, y); y += tl.length * 7.5;
-  if (r.s) { doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(...MUTED); const sl = doc.splitTextToSize(pdfSafe(r.s), W - 2 * M).slice(0, 2); doc.text(sl, M, y); y += sl.length * 5 + 1; }
+  doc.setTextColor(...INK); doc.setFontSize(20); const tl = doc.splitTextToSize(pdfSafe(rt(r)), W - 2 * M).slice(0, 2); doc.text(tl, M, y); y += tl.length * 7.5;
+  if (r.s) { doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(...MUTED); const sl = doc.splitTextToSize(pdfSafe(rs(r)), W - 2 * M).slice(0, 2); doc.text(sl, M, y); y += sl.length * 5 + 1; }
   doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(...INK);
   const facts = [r.diet === 2 ? tx("Vegan") : r.diet === 1 ? tx("Vegetarian") : "", r.pg ? tx("Portion") + " " + r.pg + " " + (r.pu || "g") : "", r.kcal ? r.kcal + " " + tx("kcal per portion") : ""].filter(Boolean).join("   |   ");
   if (facts) { doc.text(pdfSafe(facts), M, y + 1); y += 8; }
@@ -353,7 +353,7 @@ export async function ppdsPdf(r: Recipe, d: Detail | null, n: number, o: { kitch
     const x = X0 + (k % 2) * (LW + 2.5), y = Y0 + Math.floor(k / 2) * LH;
     doc.setDrawColor(...LINE); doc.roundedRect(x + 1, y + 1, LW - 2, H - 2, 2, 2);
     let ty = y + 7; doc.setTextColor(...INK); doc.setFont("helvetica", "bold"); doc.setFontSize(11);
-    const tl = doc.splitTextToSize(pdfSafe(r.t), W).slice(0, 2); doc.text(tl, x + 4, ty); ty += tl.length * 4.4;
+    const tl = doc.splitTextToSize(pdfSafe(rt(r)), W).slice(0, 2); doc.text(tl, x + 4, ty); ty += tl.length * 4.4;
     const lh = fs * 0.42; doc.setFontSize(fs);
     lines.slice(0, room(H, fs)).forEach((ln) => { let lx = x + 4; ln.forEach((wd) => { doc.setFont("helvetica", wd.b ? "bold" : "normal"); doc.text(wd.t, lx, ty); lx += doc.getTextWidth(wd.t); }); ty += lh; });
     ty += 1; doc.setFontSize(7.5); doc.setFont("helvetica", "bold"); doc.setTextColor(...WARN);

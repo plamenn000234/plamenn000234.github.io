@@ -3,7 +3,7 @@
 // one cuisine, different main ingredients, vegetarian sides, a vegetarian and a gluten-free choice where asked.
 // Pure (no stores), so it is unit-tested; the screen is screens/MenuIdea.svelte.
 import type { Recipe } from "./catalog";
-import { t, tf } from "./i18n.svelte";
+import { t, tf, rt } from "./i18n.svelte";
 
 export type Slot = "cold" | "salad" | "soup" | "main" | "vmain" | "side" | "bowl" | "dessert" | "bread" | "drink";
 export type Style = "buffet" | "plated" | "canape";
@@ -69,7 +69,7 @@ function dkey(r: Recipe, R: Recipe[]) {
   const t = r.t.toLowerCase(); return GEN.s.has(t) ? r.name.toLowerCase() : t;
 }
 /** Name to show: a generic head ("Canapé · Smoked Trout, Horseradish") shows its second part. */
-export function shownName(r: Recipe, R: Recipe[]): string { return dkey(r, R) === r.t.toLowerCase() ? r.t : (r.s || r.name.split(" · ")[1] || r.t); }
+export function shownName(r: Recipe, R: Recipe[]): string { return rt(r) !== r.t || dkey(r, R) === r.t.toLowerCase() ? rt(r) : (r.s || r.name.split(" · ")[1] || r.t); }
 const isVeg = (r: Recipe) => r.diet >= 1;
 
 // What a buffet guest takes in all, by part of the table (Learn, "Buffet sizing": salads 200 g, soup 110 ml, desserts 132 g, bread 84 g)

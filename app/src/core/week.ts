@@ -2,6 +2,7 @@
 // whether it is cooked ahead, half made ahead or cooked that evening (index.json r[13], see tools/week_data.py).
 // Pure (no stores), so it is unit-tested; the screen is screens/Week.svelte.
 import type { Detail, Recipe } from "./catalog";
+import { rt, rs } from "./i18n.svelte";
 import { dayPlan } from "./plan";
 import { cardTime } from "./cardinfo";
 import { region } from "./region";
@@ -22,7 +23,7 @@ export interface WeekPlan { start: string; people: number; items: WeekItem[]; do
 
 /** The plain name first for a home cook: "Braised Beef Cheeks", with "Joues de Bœuf au Vin Rouge" under it. */
 export function plainName(r: Recipe): [string, string] {
-  if (!r.w[4]) return [r.t, r.s];
+  if (!r.w[4] || rt(r) !== r.t) return [rt(r), rs(r)];
   const [first, ...rest] = r.s.split(" · ");
   return [first, [r.t, ...rest].join(" · ")];
 }

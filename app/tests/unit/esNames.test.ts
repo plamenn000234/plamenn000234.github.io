@@ -9,7 +9,7 @@ import { namesReady, pn, setLang } from "../../src/core/i18n.svelte";
 import { SAME } from "../../src/core/sameProduct";
 
 beforeAll(async () => {
-  vi.stubGlobal("fetch", async () => new Response(readFileSync("../index.json", "utf8")));
+  vi.stubGlobal("fetch", async (u: string) => { const p = /(?:es|r)\/[^/?]+\.json|index\.json/.exec(String(u)); return p ? new Response(readFileSync("../" + p[0], "utf8")) : new Response("", { status: 404 }); });
   setLang("es"); await load();
 });
 

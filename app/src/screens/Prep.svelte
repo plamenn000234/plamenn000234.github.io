@@ -1,6 +1,6 @@
 <script lang="ts">
   import { pickDishes } from "../core/ui.svelte";
-  import { t as tx, tp, dloc, pn } from "../core/i18n.svelte";
+  import { t as tx, tp, dloc, pn, rt } from "../core/i18n.svelte";
   import { dec } from "../core/dec";
   // Prep list for the current order: semi-finished first, then each dish scaled, tick lines off as you go.
   import Icon from "../ui/Icon.svelte";
@@ -47,12 +47,12 @@
     {:else}
       {#if need.length}
         <section class="card pd semi"><h2>{tx("Sub-recipes to make first")}</h2><small class="muted">{tx("For the dishes below. Open one to scale its batch.")}</small>
-          <ul>{#each need as [id, g]}{@const s = byId.get(id)}{#if s}<li class:got={got.has("s" + id)}><button onclick={() => tick("s" + id)}><span><a href="#r-{id}" onclick={(e) => e.stopPropagation()}>{s.t}</a></span><b class="num">{fmtG(g)}</b></button></li>{/if}{/each}</ul></section>
+          <ul>{#each need as [id, g]}{@const s = byId.get(id)}{#if s}<li class:got={got.has("s" + id)}><button onclick={() => tick("s" + id)}><span><a href="#r-{id}" onclick={(e) => e.stopPropagation()}>{rt(s)}</a></span><b class="num">{fmtG(g)}</b></button></li>{/if}{/each}</ul></section>
       {/if}
       {#each P as { r, d, p }, di}
         {@const f = p / r.N}
         <section class="card pd">
-          <h2><a href="#r-{r.id}">{r.t}</a></h2>
+          <h2><a href="#r-{r.id}">{rt(r)}</a></h2>
           <small class="muted">{dec((Math.round(p * 10) / 10).toLocaleString("en"))} {tx("portions")}{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""} · {D.folders[r.f][0]}</small>
           {#if !d || !d.c.length}<p class="note">{tx("No recipe card yet.")}</p>
           {:else}{#each d.c as c, ci}

@@ -3709,4 +3709,7 @@ export const ES: Record<string, string> = {
 "≈ 1 kg each": "≈ 1 kg la unidad",
 "≈ 120 g each": "≈ 120 g la unidad",
 "≈ 230 g each": "≈ 230 g la unidad",
+"Tech card in Toquebook:": "Ficha técnica en Toquebook:",
+"In Spanish": "En español",
+"Only cards in Spanish": "Solo fichas en español",
 };

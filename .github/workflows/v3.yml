@@ -1,7 +1,7 @@
 name: Toquebook 3.0 checks
 on:
   pull_request:
-    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "lessons/**", "r/**", "tools/build_site.py", "tools/site_extra.py", "tools/export_site_data.mjs", "tools/site-data/**", "tools/es_*.py", "tools/build_es_names.py", "tools/es_names.txt", "tools/check_cards.py", "tools/card-standard-baseline.json", "tools/week_*.py", ".github/workflows/v3.yml"]
+    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "lessons/**", "r/**", "tools/build_site.py", "tools/site_extra.py", "tools/export_site_data.mjs", "tools/site-data/**", "tools/es_*.py", "tools/build_es_names.py", "tools/es_names.txt", "tools/es_notes.txt", "tools/build_app.sh", "tools/data_manifest.py", "tools/check_cards.py", "tools/card-standard-baseline.json", "tools/week_*.py", ".github/workflows/v3.yml"]
   push:
     branches: [main]
     paths: ["app/**", "v3/**"]

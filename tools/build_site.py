@@ -956,6 +956,7 @@ def main():
     ES, ING, ESF = {}, {}, {}
     if os.path.isdir(esd):
         for f in sorted(os.listdir(esd)):
+            if f in ("titles.json", "notes.json"): continue  # made for the app by tools/build_es_names.py
             dd = json.load(open(os.path.join(esd, f), encoding="utf-8"))
             if f == "ing.json": ING = dd
             elif f == "collections.json": ESF = dd

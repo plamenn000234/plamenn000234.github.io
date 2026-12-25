@@ -1,7 +1,7 @@
 // Unit tests for the kitchen math: rounding, weights, °F, timers in steps, prep plan by day.
 // The browser tests (tests/run.mjs) check the screens; these check the numbers. Run: npm run unit
 import { describe, it, expect, vi, beforeEach } from "vitest";
-vi.mock("../../src/core/catalog", () => ({ byId: new Map([["s1", { t: "Chicken stock" }]]) }));
+vi.mock("../../src/core/catalog", () => ({ headIn: (_d: unknown, c: any) => c[0], byId: new Map([["s1", { t: "Chicken stock" }]]) }));
 import { fmtG, roundQty, fmtQ, num, fmtT, timeParts } from "../../src/core/util";
 import { withF, toF, usWeight, setRegion, RULES } from "../../src/core/region";
 import { stepHours, dayPlan } from "../../src/core/plan";
