@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fmtDay } from "../core/files";
   import { t as tx, tf } from "../core/i18n.svelte";
   // Live prep board of a shared kitchen. Chefs add tasks, everyone ticks them; the screen asks the server
   // for changes every few seconds while it is open, so the whole team sees the same board.
@@ -84,7 +85,7 @@
         {#if canEdit}<button class="x" class:arm={arm === t.id} aria-label={tf("Delete {0}", t.text)} onclick={() => del(t)}>{#if arm === t.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}
       </li>{/each}</ul>{/if}
     <section class="card pad so">
-      <div class="soh"><b>{tx("Order for the brigade")}</b>{#if shared.order}<small>{shared.order.name || "Order"}{shared.order.date ? " · " + shared.order.date : ""} {tx("· from")} {shared.by}</small>{/if}</div>
+      <div class="soh"><b>{tx("Order for the brigade")}</b>{#if shared.order}<small>{shared.order.name || "Order"}{shared.order.date ? " · " + fmtDay(shared.order.date) : ""} {tx("· from")} {shared.by}</small>{/if}</div>
       {#if shared.order}<ul class="ol">{#each shared.order.list as x (x.id)}<li><a href="#r-{x.id}">{x.t}</a><b class="num">{por(x.p)}</b></li>{/each}</ul>
         <div class="acts"><Button onclick={useOrder}>{tx(armO ? "Tap again: replace my order" : "Use as my order")}</Button>{#if canEdit && ord.v.lines.length}<Button icon="share" onclick={shareOrder}>{tx("Share my current order instead")}</Button>{/if}</div>
       {:else}<p class="note">{tx(canEdit ? "Share your current order and every cook sees the dishes and portions." : "Your chef has not shared an order yet.")}</p>

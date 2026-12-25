@@ -13,7 +13,7 @@
   import { menuBalance } from "../core/balance";
   import { ord, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supPhone } from "../core/kitchen.svelte";
   import { orderPdf, orderCsv, mxPdf, svcPdf, orderDishes } from "../core/pdfs";
-  import { makePdf, saveFile, fileBase } from "../core/files";
+  import { makePdf, saveFile, fileBase, fmtDay } from "../core/files";
   import { byId, D, dishPic } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { fmtQ, fmtQU, wholeP } from "../core/util";
@@ -100,7 +100,7 @@
 
       </div>
       <section class="sec ticket paper" id="k-shop">
-        <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{tx(o.name || "Order")}</h2><p class="note">{o.date || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} {tx(c.count === 1 ? "product" : "products")}</p></div>
+        <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{tx(o.name || "Order")}</h2><p class="note">{fmtDay(o.date) || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} {tx(c.count === 1 ? "product" : "products")}</p></div>
           <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Order list", orderText(c))}>{tx("Share")}</Button></div></div>
         {#if c.count}<div class="segw"><Seg options={["By section", "By supplier"]} value={by} onchange={(i) => (by = i)} /></div>{/if}
         {#if by === 0}
@@ -111,7 +111,7 @@
         {:else}
           {#each groups as g}
             <div class="sg"><h3>{g.s ? g.s.name : tx("No supplier")} · {g.items.length}</h3>
-              {#if g.s}<span class="sga"><a class="mini" href="https://wa.me/{supPhone(g.s.phone)}?text={encodeURIComponent(supText(g))}" target="_blank" rel="noopener">{tx("WhatsApp")}</a><a class="mini" href="viber://forward?text={encodeURIComponent(supText(g))}">{tx("Viber")}</a><button class="mini" aria-label={tf("Share the order for {0}", g.s.name)} onclick={() => shareText("Order for " + g.s!.name, supText(g))}><Icon name="share" size={15} /></button></span>{/if}</div>
+              {#if g.s}<span class="sga"><a class="mini" href="https://wa.me/{supPhone(g.s.phone)}?text={encodeURIComponent(supText(g))}" target="_blank" rel="noopener">{tx("WhatsApp")}</a><a class="mini" href="viber://forward?text={encodeURIComponent(supText(g))}">{tx("Viber")}</a><button class="mini" aria-label={tf("Share the order for {0}", g.s.name)} onclick={() => shareText(tf("Order for {0}", g.s!.name), supText(g))}><Icon name="share" size={15} /></button></span>{/if}</div>
             <ul>{#each g.items as it}<li class="si"><span>{it.name}{#if sup.v.list.length}<select aria-label={tf("Supplier for {0}", it.name)} value={sup.v.map[it.name] || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">{tx("Supplier…")}</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></li>{/each}</ul>
           {/each}
           {#if sup.v.list.length}<p class="note"><a href="#suppliers">{tx("Manage suppliers")}</a></p>
@@ -153,7 +153,7 @@
     {/if}
   {:else}
     <section class="sec"><div class="sec-h"><h2>{tx("Saved orders")}</h2><small class="muted">{saved.length}</small></div>
-      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show(tf("Opened: {0}", s.name)); }}><b>{s.name}</b><small>{s.date || tx("no date")} · {s.pax} {tx("guests ·")} {s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")}</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label={tf("Delete {0}", s.name)} onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show(tf("Opened: {0}", s.name)); }}><b>{s.name}</b><small>{fmtDay(s.date || "") || tx("no date")} · {s.pax} {tx("guests ·")} {s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")}</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label={tf("Delete {0}", s.name)} onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
       {:else}<p class="note">{tx("Save an order to keep it here.")}</p>{/if}</section>
     <section class="sec"><div class="sec-h"><h2>{tx("Menus")}</h2><small class="muted">{menus.length}</small></div>
       {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show(tf("New order from menu: {0}", s.name)); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label={tf("Delete menu {0}", s.name)} onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>

@@ -27,11 +27,11 @@
   }
   function sendResult(n: number) {
     v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show(tx("Add your name first")); return; }
-    shareText("Toquebook challenge", `${v.name}: ${wdone} of ${n} in the Toquebook challenge ${week}.\nOpen to add it to your team table:\n${resultLink(v.name, week, wdone!, n)}`);
+    shareText(tx("Toquebook challenge"), `${tf("{0}: {1} of {2} in the Toquebook challenge {3}.", v.name, wdone, n, week)}\n${tx("Open to add it to your team table:")}\n${resultLink(v.name, week, wdone!, n)}`);
   }
   function invite() {
     v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show(tx("Add your name first")); return; }
-    shareText("Toquebook challenge", teamLink(v.name));
+    shareText(tx("Toquebook challenge"), teamLink(v.name));
   }
   const ends = new Date(weekEnds() - 1).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "short" });
 

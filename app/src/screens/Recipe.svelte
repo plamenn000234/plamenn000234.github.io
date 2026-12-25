@@ -118,7 +118,7 @@
   async function byLink(rr: Recipe) {
     const m = read<any[]>(KEYS.mine, []).find((x) => x.id === rr.id); if (!m) return;
     linkBusy = true;
-    try { const { from: _f, ...data } = m; const id = await shareLink(data); shareText(rr.t, rr.t + " · tech card\n" + shareUrl(id)); }
+    try { const { from: _f, ...data } = m; const id = await shareLink(data); shareText(rr.t, rr.t + " · " + tx("tech card") + "\n" + shareUrl(id)); }
     catch (e) { toast.show(errText(e)); }
     linkBusy = false;
   }

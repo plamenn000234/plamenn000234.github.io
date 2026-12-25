@@ -1,6 +1,6 @@
 // Training progress in bb-learn (same shape as 2.x): lessons done, test results, mistakes to repeat,
 // card of the day with a streak, and tasks a chef sends to a cook by link.
-import { dloc } from "./i18n.svelte";
+import { dloc, t as tx, tf } from "./i18n.svelte";
 import { APP } from "./move";
 import { Persisted, KEYS } from "./store.svelte";
 import { LD, allQs, modQs, type Module, type Q, type Level, type Lesson } from "./learn";
@@ -150,7 +150,7 @@ export function taskLink(k: string, by: string, days: number) {
   const due = days ? dayKey(Date.now() + days * DAY) : "", t = taskTitle(k) || "";
   const link = SITE + taskHref(k) + "?by=" + encodeURIComponent(by) + (due ? "&due=" + due : "");
   const q = k[0] === "q";
-  return `${by} asks you to ${q ? "pass the test" : "read the lesson"} “${t.replace(/^\w+ · /, "")}” in Toquebook${due ? " by " + dueTxt(due) : ""}.\n${q ? "When you pass, tap “Send certificate” and send it back." : "When you finish, tap “Tell " + by + "” and send it back."}\n${link}`;
+  return tf(q ? "{0} asks you to pass the test “{1}” in Toquebook." : "{0} asks you to read the lesson “{1}” in Toquebook.", by, t.replace(/^\w+ · /, "")) + (due ? " " + tf("Due: {0}.", dueTxt(due)) : "") + "\n" + (q ? tx("When you pass, tap “Send certificate” and send it back.") : tf("When you finish, tap “Tell {0}” and send it back.", by)) + "\n" + link;
 }
 
 /* ---------- recipes to practise after a lesson ---------- */

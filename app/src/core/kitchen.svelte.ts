@@ -5,6 +5,8 @@ import { CURS, ALG } from "./constants";
 import { roundQty, fmtQU, wholeP } from "./util";
 import { dec } from "./dec";
 import { lifeHit } from "./life";
+import { fmtDay } from "./files";
+import { t as tx, tf } from "./i18n.svelte";
 
 export interface Line { id: string; pax: number | null | ""; mode: "buffet" | "plated"; gpg: number | null; pre: string | null; k: number }
 export interface Order { name: string; date: string; pax: number; reserve: number; lines: Line[]; sid: string | null }
@@ -122,12 +124,12 @@ export function openSaved(id: string, menu = false) {
 }
 export function orderText(c = compute()) {
   const o = ord.v;
-  let t = `ORDER LIST${o.name ? " · " + o.name : ""}\n${o.date || "no date"} · ${o.pax} guests · reserve ${o.reserve}%\n`;
-  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${D.sections[i].toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); });
-  t += `\nDishes:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${r.name} (${wholeP(portions(l))} portions)` : ""; }).join("\n");
-  if (c.algs.length) t += `\nAllergens: ${c.algs.map((a) => a + " " + ALG[a]).join(", ")}`;
-  if (c.miss.length) t += `\nNot counted (no product data yet): ${c.miss.join(", ")}`;
-  if (c.cost.n) t += `\nFood cost: ${money(c.cost.sum)}${c.cost.n < c.count ? ` (prices for ${c.cost.n} of ${c.count} products)` : ""}${c.buy.n ? ` · buying whole packs ${money(c.buy.sum)}` : ""}`;
+  let t = `${tx("Order list").toUpperCase()}${o.name ? " · " + o.name : ""}\n${fmtDay(o.date) || tx("no date")} · ${o.pax} ${tx("guests · reserve")} ${o.reserve}%\n`;
+  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${tx(D.sections[i]).toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); });
+  t += `\n${tx("Dishes")}:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${r.name} (${wholeP(portions(l))} ${tx("portions")})` : ""; }).join("\n");
+  if (c.algs.length) t += `\n${tx("Allergens:")} ${c.algs.map((a) => a + " " + tx(ALG[a])).join(", ")}`;
+  if (c.miss.length) t += `\n${tx("Not counted (no product data yet):")} ${c.miss.join(", ")}`;
+  if (c.cost.n) t += `\n${tx("Food cost")}: ${money(c.cost.sum)}${c.cost.n < c.count ? ` (${tf("prices for {0} of {1}", c.cost.n, c.count)} ${tx("products")})` : ""}${c.buy.n ? ` · ${tx("buying whole packs")} ${money(c.buy.sum)}` : ""}`;
   return t;
 }
 
@@ -162,7 +164,7 @@ export function supGroups(c: ReturnType<typeof compute>): SupGroup[] {
   out.forEach((x) => x.items.sort((a, b) => a.name.localeCompare(b.name))); return out;
 }
 export function supText(grp: SupGroup) {
-  const o = ord.v; let t = `Order${grp.s ? " for " + grp.s.name : ""}${o.name ? " · " + o.name : ""}\n${o.date ? "Delivery: " + o.date + "\n" : ""}\n`;
-  grp.items.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); return t + "\nThank you!";
+  const o = ord.v; let t = `${grp.s ? tf("Order for {0}", grp.s.name) : tx("Order")}${o.name ? " · " + o.name : ""}\n${o.date ? tf("Delivery: {0}", fmtDay(o.date)) + "\n" : ""}\n`;
+  grp.items.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); return t + "\n" + tx("Thank you!");
 }
 export const supPhone = (p?: string) => String(p || "").replace(/[^\d]/g, "");

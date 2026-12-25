@@ -109,7 +109,7 @@
       {#if wCost != null}<p class="note">{tx("Value")} {money(wCost)}</p>{/if}
       <div><Button kind="pri" icon="trash" onclick={saveW}>{tx("Write off")}</Button></div>
     </section>
-    <h2 class="h2">{months[mi].toLocaleDateString(dloc(), { month: "long" })}: {rep.rows.length} {tx("write-off")}{rep.rows.length === 1 ? "" : "s"}{rep.priced ? " · " + money(rep.cost) : ""}</h2>
+    <h2 class="h2">{months[mi].toLocaleDateString(dloc(), { month: "long" })}: {rep.rows.length} {tx(rep.rows.length === 1 ? "write-off" : "write-offs")}{rep.priced ? " · " + money(rep.cost) : ""}</h2>
     {#if rep.rows.length}
       <div class="sum">{#each rep.byWhy as [k, x]}<div class="card"><small>{k}</small><b>{x.cost ? money(x.cost) : x.n + "×"}</b></div>{/each}</div>
       {#if rep.byP.length > 1}<p class="note">{tx("Most lost:")} {rep.byP.slice(0, 3).map(([n, x]) => n + " " + fmtQ(x.q) + " " + x.u).join(", ")}</p>{/if}
