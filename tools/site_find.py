@@ -114,7 +114,11 @@ vegetariano|vegetariana:vegetarian
 personas?|invitados?|comensales?|raciones|racion:persona|racion
 navideno|navidena:navidad
 coste|costo|precio:escandallo|precio
-temperatura:temperatura"""
+temperatura:temperatura
+hongo|seta|champinon(?:es)?:seta|champinon|hongo
+al horno:horno|asad
+haccp|appcc:haccp|appcc
+boda|banquete:boda|banquete"""
 
 DE = """r(?:u|ue)hrei(?:er)?:=scrambled egg
 spiegelei(?:er)?:=fried egg
@@ -234,13 +238,14 @@ KEYS = {
     "/tools/cooling-time-calculator/": "blast chiller haccp cool fridge safe rice soup hours",
     "/articles/food-cost-menu-price/": "margin percentage profit pricing",
     "/articles/core-temperatures-meat-poultry-fish/": "internal temperature thermometer steak beef lamb pork chicken turkey duck salmon rare medium well done",
-    "/articles/cooling-cooked-food-safely/": "haccp fridge rice leftovers bacteria hours",
+    "/articles/cooling-cooked-food-safely/": "haccp fridge rice leftovers bacteria hours danger zone food safety",
     "/articles/brine-cure-salt-percentage/": "salmon gravlax ham pickle",
     "/meal-prep/how-long-it-keeps/": "keep keeps store storage shelf life days leftovers chicken rice soup cooked freeze freezer fridge refrigerator expire",
     "/glossary/": "terms words meaning what is dictionary french translation",
     "/search/": "allergen allergens allergy vegan vegetarian gluten free dairy nut calories kcal",
     "/plan/": "event party catering wedding menu quantities people guests",
     "/holidays/": "christmas easter new year festive menu",
+    "/portions/beef-per-person/": "meat steak", "/portions/pork-per-person/": "meat", "/portions/lamb-per-person/": "meat", "/portions/chicken-per-person/": "meat",
     "/portions/": "how much people guests grams quantity catering",
     "/templates/allergen-matrix/": "allergy chart allergens sheet",
     "/templates/fridge-freezer-temperature-log/": "haccp sheet record",
@@ -249,6 +254,7 @@ KEYS = {
     "/templates/tech-card-template/": "recipe card spec sheet standard recipe",
     "/templates/": "excel pdf download free sheet",
     "/learn/": "course training lessons culinary school commis certificate test",
+    "/about/": "contact email write chef author", "/services/": "contact email write hire consultant menu cost",
     "/faq/": "questions free offline price app help",
     "/holidays/christmas/": "xmas turkey roast banquet menu festive", "/holidays/lunar-new-year/": "chinese new year", "/holidays/new-year/": "new years eve gala party",
     "/holidays/ramadan/": "ramadan iftar eid al fitr", "/holidays/easter/": "lamb spring", "/holidays/mardi-gras/": "mardi gras carnival", "/holidays/summer-grill/": "bbq barbecue 4th of july",
@@ -287,7 +293,8 @@ def build(out, weeks, lessons):
         for u in under(d):
             name = u.split("/")[2].replace("-", " ")
             en.append([h1(u), kind, u, name + (" menu event party catering quantities how much people" if d == "plan" else "")])
-    en += [["Cooking course: modules and lessons", "Page", "/learn/"], ["Questions chefs ask", "Page", "/faq/"]]
+    en += [["Cooking course: modules and lessons", "Page", "/learn/"], ["Questions chefs ask", "Page", "/faq/"], [h1("/mealime-alternative/"), "Page", "/mealime-alternative/", "mealime meal planner app"],
+           ["Privacy policy", "Page", "/privacy", "data account delete gdpr cookies"], ["Terms of use", "Page", "/terms", "conditions legal"]]
     en += [[t, "Lesson table", u, k] for t, u, k in lessons]
     de = []
     for d, kind in (("werkzeuge", "Rechner"), ("artikel", "Artikel")): de += [[h1(u).split(": ")[0] if d == "werkzeuge" else h1(u), kind, u] for u in under("de/" + d)]

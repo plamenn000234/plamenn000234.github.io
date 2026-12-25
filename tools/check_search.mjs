@@ -14,6 +14,7 @@ const ASK = [
   ["en", "tiramusu", /tiramis/i], ["en", "spagetti carbonara", /carbonara/i], ["en", "air fryer chicken", /chicken/i], ["en", "ham", /^ham\b/i],
   ["en", "convert cups to grams", /unit-converter/], ["en", "salmon temperature", /doneness/], ["en", "how long does chicken keep", /how-long-it-keeps/], ["en", "how much rice per person", /rice-per-person/],
   ["en", "menu for 100 people", /-100-guests/], ["en", "christmas", /holidays\/christmas/], ["en", "allergen", /allergen-matrix/], ["en", "calculator", /tools\//],
+  ["en", "privacy", /privacy/], ["en", "contact", /about|services/], ["en", "mealime", /mealime/], ["en", "how much meat per person", /per-person/], ["en", "danger zone", /cooling/], ["es", "hongos", /seta|champi/i], ["es", "pollo al horno", /pollo/i],
   ["es", "camarones", /camaron|gamba/i], ["es", "navidad", /holidays\/christmas/], ["es", "cuanto dura el pollo", /cuanto-dura/], ["es", "convertir tazas a gramos", /conversor/],
   ["de", "Hähnchen", /chicken/i], ["de", "Tomatensuppe", /tomato/i], ["de", "Rechner", /werkzeuge/], ["de", "Kerntemperatur", /kerntemperatur/], ["de", "Weihnachten", /christmas/i],
 ];
