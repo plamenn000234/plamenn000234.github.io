@@ -26,10 +26,11 @@ const setsOut = D.sets.map((s) => { const L = s.r.map((r) => D.r[r]), S = H.sess
     plan: S.jobs.map((j) => ({ at: H.clock(j.at), d: j.dish, wait: j.wait, oven: j.oven, t: two((l, k) => H.fill(L[j.dish].s[j.step][5 + k], 1, l)) })) }; });
 writeFileSync("tools/site-data/sets.json", "[\n" + setsOut.map((s) => JSON.stringify(s)).join(",\n") + "\n]\n");
 console.log("tools/site-data/sets.json:", setsOut.length, "ready sets");
-// breakfasts and something sweet: they belong to no set, the site gives each its own recipe page
-const more = Object.entries(D.r).filter(([, x]) => x.c).map(([id, x]) => ({ ...dish(id), c: x.c, kp: x.kp }));
+// breakfasts, something sweet and single dinners: they belong to no set, the site gives each its own recipe page
+const inSet = new Set(D.sets.flatMap((s) => s.r));
+const more = Object.entries(D.r).filter(([id]) => !inSet.has(id)).map(([id, x]) => ({ ...dish(id), c: x.c, kp: x.kp }));
 writeFileSync("tools/site-data/home-more.json", "[\n" + more.map((s) => JSON.stringify(s)).join(",\n") + "\n]\n");
-console.log("tools/site-data/home-more.json:", more.length, "breakfasts and sweets");
+console.log("tools/site-data/home-more.json:", more.length, "dishes outside the sets");
 
 // Kitchen words in plain words (GN, combi, deglaze): the same list the app shows to home cooks (core/plain.ts)
 const pw = await build({ stdin: { contents: 'export { PLAIN } from "./app/src/core/plain.ts"; export { ES } from "./app/src/core/es.ts";', resolveDir: "." }, bundle: true, write: false, format: "esm", platform: "node", plugins: [stub2], logLevel: "error" });

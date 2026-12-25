@@ -54,7 +54,7 @@ describe("lemon and lime", () => {
 
 describe("sets.json", () => {
   it("has 52 sets of 3 dishes, all in both languages", () => {
-    expect(D.sets).toHaveLength(52); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(156);
+    expect(D.sets).toHaveLength(52); expect(new Set(D.sets.flatMap((s) => s.r)).size).toBe(156);
     for (const s of D.sets) { expect(s.r).toHaveLength(3); for (const r of s.r) expect(D.r[r], r).toBeTruthy(); }
     for (const h of Object.values(D.r)) { expect(h.n.every(Boolean)).toBe(true); for (const s of h.s) expect(s[5] && s[6]).toBeTruthy(); for (const i of h.i) expect(i[5] && i[6]).toBeTruthy(); }
   });

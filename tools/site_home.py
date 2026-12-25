@@ -146,7 +146,7 @@ def build(ctx, sets):
         for k in GROUPS:
             here = [d for d in alld if not d.get("c") and group(d) == k]
             blocks += f'<section data-grp><h2>{t["g"][k]}</h2><ul class="hl">{"".join(map(full, sorted(here, key=lambda d: d["n"][li])))}</ul></section>'
-        for k in "bs": blocks += f'<section data-grp><h2>{t["g"][k]}</h2><ul class="hl">{"".join(full(d) for d in more if d["c"] == k)}</ul></section>'
+        for k in "bs": blocks += f'<section data-grp><h2>{t["g"][k]}</h2><ul class="hl">{"".join(full(d) for d in more if d.get("c") == k)}</ul></section>'
         page(PATHS[lang], t["title"].format(n=n), t["desc"].format(n=n), f'<p class="crumb"><a href="{WEEK[lang]}">{t["weeks"]}</a></p><h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["lead"]}</p>{filters(lang, ("m45", "m60", "veg", "vegan", "gf", "df", "p25", "fz"))}{blocks}<p class="note">{t["nn"]} {t["src"]}</p><script src="/list.js" defer></script>',
              {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": n, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d["n"][li], "url": ctx["base"] + address(ctx, d, lang)} for i, d in enumerate(alld)]},
              lang, PATHS, ctx["og_week"](lang))

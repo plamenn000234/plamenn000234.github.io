@@ -658,6 +658,7 @@ T = [
     (r"salmon|trout|\bcarp\b|catfish|\bsom\b|\bpike\b|zander|perch|sturgeon|\beel\b", 20, 9, 0, [4], 0),
     (r"smoked fish|smoked mackerel", 19, 15, 0, [4], 0),
     (r"caviar|roe|tarama|ikra", 25, 15, 2, [4], 0),
+    (r"\btuna steaks?\b", 24, 2, 0, [4], 0),
     (r"\btuna\b", 25, 8, 0, [4], 0),
     (r"bluefish|lufer|turbot|kalkan|sea bass|seabass|bream|dentex|grouper|hake|haddock|tilapia|cod\b|monkfish|gurnard|scorpion|rockfish|mullet|barbun|bonito|palamud|sole|plaice|(?<!cray|craw)(?<!cuttle)fish", 19, 3, 0, [4], 0),
     (r"fish sauce", 5, 0, 4, [4], 0),
