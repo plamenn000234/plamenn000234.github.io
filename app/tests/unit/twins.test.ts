@@ -18,6 +18,10 @@ describe("one product under two names", () => {
     expect(namesOf("Red chilli")).toContain("Red chillies");
     expect(namesOf("Something of mine")).toEqual(["Something of mine"]);
   });
+  it("loses the same weight to peel and trim under either name (tools/product_trim.txt)", () => {
+    const odd = D.products.map((p, i) => [p[0], p[3], D.products[leadOf(i)]] as const).filter(([, k, l]) => k !== l[3]).map(([n, k, l]) => `${n} ${k}, ${l[0]} ${l[3]}`);
+    expect(odd).toEqual([]);
+  });
   it("keeps different products apart", () => {
     const apart = [["Beef bone marrow", "Beef marrow bones"], ["Almonds, flaked", "Almonds, blanched"], ["Tofu, firm", "Tofu, silken"], ["Dark chocolate 55%", "Dark chocolate 70%"], ["Orange juice, fresh", "Oranges"]];
     for (const [a, b] of apart) if (pi(a) >= 0 && pi(b) >= 0) expect(leadOf(pi(a)), a).not.toBe(leadOf(pi(b)));
