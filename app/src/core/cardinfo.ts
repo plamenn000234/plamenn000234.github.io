@@ -90,6 +90,7 @@ const LES: [string, RegExp, RegExp?][] = [
   ["stocks", /\bstock\b|^fond |fumet|consomm|\bbroth\b|^dashi/i], ["roux", /béchamel|bechamel|velouté sauce|sauce velouté|\broux\b|espagnole|mornay/i],
   ["emulsions", /mayonnaise|hollandaise|béarnaise|bearnaise|aioli|beurre blanc|vinaigrette|emulsion|toum/i],
   ["reductions", /\bjus\b|demi-glace|glace de viande|bordelaise|sauce (?:au vin|robert|chasseur|diane)|red wine sauce|port sauce/i],
+  ["filled-pasta", /ravioli|tortell(?:i|ini|oni)\b|agnolotti|cappellacci|cappelletti|anolini/i],
   ["pasta-dough", /fresh pasta|pasta dough|tagliatelle|ravioli|tortellini|agnolotti|pappardelle|tortelloni|cappelletti|pici|orecchiette/i],
   ["risotto", /risotto|arancini/i], ["laminated", /croissant|puff pastry|pain au chocolat|pain aux raisins|danish pastr|laminat|kouign/i],
   ["ice-cream", /gelato|ice cream|sorbet|semifreddo|kulfi|granita/i],
@@ -110,6 +111,11 @@ const LES: [string, RegExp, RegExp?][] = [
   ["eggs", /omelette|scrambled eggs|poached eggs?|frittata|soufflé|souffle|eggs benedict|oeufs?|œufs?|shakshuka|tortilla española/i],
   ["batch-cocktails", /batch|punch|pitcher|bottled/i, /cocktail|punch|spritz|negroni|martini|drink|bar/i],
   ["coffee-tea", /espresso|\blatte\b|cappuccino|\bchai\b|\btea\b(?! loaf| cake| sandwich| bread| smoked)|matcha|cold brew|coffee\b(?! cake)/i],
+  ["noodles-dumplings", /\b(?:noodles?|ramen|udon|soba|yakisoba|pad thai|chow mein|lo mein|gyoza|mandu|jiaozi|wontons?|siu mai|har gow|dumplings?|bao)\b/i, /asian|japan|chin|korea|thai|viet|noodle|gyoza|mandu|jiaozi|wonton|bao\b/i],
+  ["barbecue", /brisket|pulled pork|burnt ends|spare ribs|baby back|short ribs/i, /smok|bbq|barbecue|dry[- ]rub/i],
+  ["mushrooms", /mushroom|duxelles|porcini|chanterelle|\bmorels?\b/i], ["petits-fours", /petits? fours?|financier|madeleine|macaron(?!i)|pâte de fruit/i],
+  ["sandwiches", /sandwich|\bwrap\b|bánh mì|\bsando\b|tramezzini/i], ["fruit-prep", /fruit salad|fruit skewer|fruit platter|poached pears?/i],
+  ["salad-leaves", /leaf salad|green salad|caesar salad|mixed leaves/i], ["zero-proof", /alcohol-free|zero-proof|\bzero\b|\bshrub\b|mocktail/i],
   ["iddsi", /iddsi|level [3-7]\b|puréed diet|minced & moist|soft & bite-sized/i], ["hold-regen", /cook-chill|regenerat|banquet/i],
 ];
 const SELF = new Set(["sous-vide", "spherification", "hydrocolloids", "foams-siphon", "iddsi", "brining"]);
