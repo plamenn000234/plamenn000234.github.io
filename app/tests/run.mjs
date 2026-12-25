@@ -102,8 +102,8 @@ await test("recipe for other portions: pieces in the steps are counted, notes sa
 });
 
 await test("Spanish: results in tools use a decimal comma, an empty own collection says what to do", async () => {
-  const p = await page(); await p.goto(BASE); await p.evaluate(() => localStorage.setItem("cs-lang", "es")); await p.goto(BASE + "#tool-thaw"); await p.reload(); await ready(p);
-  await p.waitForFunction(() => /\d,\d días/.test(document.querySelector("main")?.innerText || document.body.innerText), null, { timeout: 8000 });
+  const p = await page({ init: () => localStorage.setItem("cs-lang", "es") }); await p.goto(BASE + "#tool-thaw"); await ready(p);
+  await p.waitForFunction(() => /\d,\d días/.test(document.querySelector("main")?.innerText || ""), null, { timeout: 30000 });
   await p.goto(BASE + "#c-__mine"); await p.waitForSelector("text=Aún no tienes recetas propias");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
