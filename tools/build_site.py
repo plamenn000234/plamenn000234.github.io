@@ -941,6 +941,7 @@ def main():
     open(os.path.join(OUT, "fuego/ui.js"), "w", encoding="utf-8").write(ujs)
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
     css_all = P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS + P.FD_CSS + LK.LOOK_CSS + SE.CSS + SE.HR.CSS + SE.SK.CSS + KW.CSS) + PS.read("pass.css")
+    css_all = re.sub(r"\bPlex,(?=Inter|sans-serif|system-ui)", "Plex,PlexF,PlexG,", css_all)  # the stand-in for Plex, see the end of pass.css
     open(os.path.join(OUT, "s.css"), "w").write(css_all)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     open(os.path.join(OUT, "sw.js"), "w").write(G.SW_JS)
