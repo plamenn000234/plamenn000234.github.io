@@ -74,6 +74,18 @@ export function stepPieces(s: string, N: number, p: number): [number, string][] 
   for (const m of s.matchAll(PCS)) { const k = +m[1] / N, q = Math.round(k * p); if (k >= 1 && Number.isInteger(k) && q > 0 && m[2] !== "portions" && !out.some((o) => o[1] === m[2])) out.push([q, m[2]]); }
   return out;
 }
+/** Whole amounts of an ingredient a step repeats ("Pour 700 g boiling water"), for f batches: [2100, "Water"]. */
+export function stepWeights(s: string, ings: [string, unknown, ...unknown[]][], f: number): [number, string][] {
+  if (Math.abs(f - 1) < 1e-6 || /\bper (?:portion|guest|person|plate|kg|l|litre|piece)\b|each plate|plates only|^to serve|^plate|\bserve \d/i.test(s)) return [];
+  const out: [number, string][] = [];
+  for (const m of s.matchAll(/(?<![\d–.,×x≈-]|[×x≈] )\b(\d[\d.,]*) ?(g|kg|ml|l|L)\b(?: of)?(?: the)?((?: [a-z-]+){1,3})/g)) {
+    const q = parseFloat(m[1].replace(/,/g, "")) * (m[2] === "kg" || m[2].toLowerCase() === "l" ? 1000 : 1);
+    if (/^ (?:each|a|per|on|in|at|for|and|or|balls?|pieces?|portions?)\b/.test(m[3])) continue;
+    const x = ings.find((x) => x[1] === q && m[3].split(/ (?:with|and|or|in|per)\b/)[0].split(" ").some((w) => w.length > 2 && fold(x[0]).split(/[^a-z]+/)[0] === fold(w)));
+    if (x && !out.some((o) => o[1] === x[0])) out.push([q * f, x[0]]);
+  }
+  return out;
+}
 /** Does the small note of a part tell amounts of the full batch ("Raw 1800 g → ≈ 1300 g", "30 patties × 70 g raw")? */
 export const batchNote = (s: string) => /^(batch|yield|raw|dry|dough|≈|[\d.,]+ (?!%|cm|mm|h\b|min|°))|→|yield|reduces? to/i.test(s) && /\d/.test(s) && !/\bper\b/i.test(s);
 export function fmtG(g: number) {

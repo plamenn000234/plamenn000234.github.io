@@ -25,7 +25,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, webUrl, type Detail, type Recipe, dishPic } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { stepPieces, headOf, partOf, batchNote, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
+  import { stepPieces, stepWeights, headOf, partOf, batchNote, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
@@ -237,7 +237,7 @@
       <section><h2>{tx("Method")}</h2>
         {#if words.length}<details class="kw"><summary>{tx("Kitchen words here")}: <span>{words.map((w) => w.w).join(", ")}</span></summary><Plain {words} /></details>{/if}
         {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{partOf(c[0], p !== r.N)}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
-          <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} />{#each stepPieces(s, r.N, p) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, nf(q) + " " + w)}</small>{/each}</span></li>{/each}</ol>
+          <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} />{#each stepPieces(s, r.N, p) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, nf(q) + " " + w)}</small>{/each}{#each stepWeights(s, c[2], p / r.N) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, fmtG(q) + " " + w)}</small>{/each}</span></li>{/each}</ol>
         </div>{/if}{/each}
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={dishPic(x)} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>

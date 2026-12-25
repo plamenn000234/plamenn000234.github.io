@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dec, setDec } from "../../src/core/dec";
-import { batchNote, fmtG0, fmtQ, partOf, stepPieces } from "../../src/core/util";
+import { batchNote, fmtG0, fmtQ, partOf, stepPieces, stepWeights } from "../../src/core/util";
 
 afterEach(() => setDec(false));
 describe("numbers in the reader's language", () => {
@@ -46,5 +46,16 @@ describe("pieces in the steps of a scaled card", () => {
   });
   it("leaves times, sizes, weights and amounts per plate alone", () => {
     for (const s of ["Bake 20 minutes", "Rest 10–12 pieces apart", "Lay 3 slices on the plate", "Cut 2 × 20 strips", "≈ 20 leaves", "10 g herbs", "20 pieces per plate", "fold 10 times"]) expect(stepPieces(s, 10, 30), s).toEqual([]);
+  });
+});
+describe("whole amounts repeated in a step", () => {
+  const ings: [string, number][] = [["Water", 700], ["Butter, soft", 150], ["Rice", 200]];
+  it("are counted for the new batch when the step names the ingredient", () => {
+    expect(stepWeights("Pour 700 g boiling water over the bulgur", ings, 3)).toEqual([[2100, "Water"]]);
+    expect(stepWeights("Brush both with 150 g butter, season", ings, 0.5)).toEqual([[75, "Butter, soft"]]);
+  });
+  it("amounts on the plate and other amounts stay", () => {
+    for (const s of ["To serve: 200 g rice on one side", "200 g rice per portion", "Mix 100 g water", "Shape balls of 150 g each"]) expect(stepWeights(s, ings, 3), s).toEqual([]);
+    expect(stepWeights("Pour 700 g boiling water", ings, 1)).toEqual([]);
   });
 });
