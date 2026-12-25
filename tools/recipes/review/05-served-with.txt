@@ -1,0 +1,260 @@
+@@ b3f924bd
+w toast
+@@ 9c052537
+w bread
+@@ 3b64697d
+w bread
+@@ cb22daf3
+w eggs, sour cream
+@@ e0e4f8fe
+w brioche
+@@ 46167829
+w pita
+@@ 033875aa
+w flour tortillas
+@@ 6e483c3e
+w bread
+@@ ffe953c1
+w pita
+@@ b79cafa9
+w pita
+@@ fbebcf31
+w soy sauce
+@@ c6e33f15
+w flatbread
+@@ db990c56
+w toast
+@@ 3cbf2bfe
+w yoghurt
+@@ cbb3b532
+w bread
+@@ 4895528e
+w bread, white cheese
+@@ c8f5521f
+w burger bun
+@@ 8d1881c7
+w burger bun
+@@ f4992705
+w burger bun
+@@ 28a95a62
+w burger bun
+@@ 1c50e3a7
+w yoghurt, milk
+@@ b808906c
+w bread
+@@ 21268bd9
+w brioche
+@@ b65b1257
+w bread
+@@ ae466e6c
+w bread
+@@ 4d339609
+w brioche
+@@ c17b5ee1
+w rye crisp, mustard sauce
+@@ 83bb4715
+w bread
+@@ 16a49a4e
+w pita, tzatziki
+@@ 96f4a6e2
+w bread
+@@ 2a0e8332
+w bread
+@@ 123a974b
+w bread
+@@ f7ade855
+w bread
+@@ faa694ba
+w bread
+@@ d73c148f
+w bread
+@@ 7cf87819
+w toast
+@@ 61fd1d21
+w bread
+@@ 0c9d8fad
+w bread
+@@ 22db1790
+w bread
+@@ 296ed7c4
+w pasta, Parmesan
+@@ dd136be2
+w sour cream
+@@ 19bf9881
+w yoghurt
+@@ 44105bd6
+w bread
+@@ b6c84e03
+w bread
+@@ 7149f546
+w bread
+@@ 21ca1ad1
+w bread
+@@ b006d072
+w yoghurt
+@@ b3ebd757
+w roti
+@@ 3ec73246
+w yoghurt
+@@ 154c14ed
+w pita
+@@ 1c4ea894
+w bread, mustard
+@@ 08e9cb08
+w butter
+@@ b11ce239
+w whipped cream, almond biscuits
+@@ e9851c77
+w flatbread, sour cream
+@@ a0f87c40
+w mustard
+@@ 2a478574
+w bread
+@@ 7bb4effd
+w bread
+@@ 3c891ad6
+w Parmesan
+@@ f40d1d35
+w bread
+@@ aaeaaaff
+w mustard
+@@ b039edde
+w butter
+@@ 06f0573d
+w butter
+@@ 103799c9
+w butter
+@@ 15fc9328
+w bread
+@@ 8dcaba5d
+w bread
+@@ bd6d5312
+w bread
+@@ 46b699b2
+w toast
+@@ 031f359e
+w bread
+@@ ab34f169
+w bread
+@@ a8bcf635
+w crackers
+@@ b3f3d006
+w bread
+@@ ce59ff05
+w bread
+@@ 6dbe6065
+w toast
+@@ 55c6047b
+w bread
+@@ f244d5d4
+w yoghurt
+@@ 23ad90b2
+w bread
+@@ 59a76157
+w bread
+@@ c96451f6
+w bread
+@@ 988c61fd
+w bread
+@@ da1fe636
+w bread
+@@ d0873858
+w yoghurt
+@@ 04756733
+w bread
+@@ 01a7b36e
+w mustard
+@@ f720ee69
+w bread
+@@ 1b45a033
+w bread
+@@ 467d3f14
+w fried dough sticks
+@@ ced6d356
+w soy sauce
+@@ cf30bd56
+w crackers
+@@ c5f38d44
+w eggs
+@@ d32730b5
+w eggs
+@@ c3e454fe
+w bread dumplings
+@@ d63226a4
+w bread
+@@ 77f79d58
+w bread
+@@ 19d976dd
+w yoghurt, milk
+@@ 3c92ada1
+w prawn crackers
+@@ 45bd8923
+w sesame
+@@ 82bc7803
+w bread
+@@ 0991d17d
+w eggs
+@@ 630348fc
+w bread
+@@ 67573ec2
+w sesame
+@@ 3d90fd40
+w mustard
+@@ 0eaa841c
+w sesame
+@@ 8b162b8d
+w pita
+@@ c869b8b2
+w pita
+@@ 3ca2f4da
+w bread, labneh
+@@ 1e3259ad
+w pita
+@@ a7888bb7
+w flatbread
+@@ 538d1206
+w bread
+@@ 7f7b05e2
+w bread
+@@ eb782db2
+w toast
+@@ 17303e77
+w bread
+@@ 5dda3a47
+w bread
+@@ 5ff32c24
+w brioche
+@@ e9ad4723
+w soy sauce
+@@ 24f3e6d3
+w eggs
+@@ bcee0137
+w yoghurt
+@@ 2d8a5749
+w toast
+@@ 581da79f
+w miso soup
+@@ 1cce80c4
+w miso soup
+@@ e033319f
+w eggs, bread
+@@ 744eab5c
+w shortbread, crème fraîche
+@@ c898c9bc
+w custard, yoghurt
+@@ bea75058
+w hollandaise
+@@ a6c5fb91
+w toast
+@@ d2c9cc2a
+w miso soup
+@@ c4bd7035
+w bread
+@@ bc1f74a7
+w crackers
+@@ 807062ce
+w toast
+@@ feb63fb0
+w mustard
+@@ 5c0f26eb
+w yoghurt

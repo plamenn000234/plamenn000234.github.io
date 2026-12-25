@@ -1,0 +1,9 @@
+# Spanish allergen lines after 13.txt
+@@ 6fa16fff
+e 7 Leche (nata 35 %, gruyère) => 1 Gluten (morcilla: avena o cebada) · 7 Leche (nata 35 %, gruyère)
+e Contiene leche, apio y mostaza => Contiene gluten, leche, apio y mostaza
+@@ edc3c4fe
+e  · 12 Sulfitos =>  · 9 Apio (fondo de venado) · 12 Sulfitos
+e Contiene leche y sulfitos => Contiene leche, apio y sulfitos
+@@ 4544caf4
+r 15 g per 300 g ribs or pork => 15 g per 500 g ribs or pork

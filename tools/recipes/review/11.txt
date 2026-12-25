@@ -1,0 +1,309 @@
+@@ a829d70b
+pg 105
+@@ 1363e6a0
+r reheat in butter to order => reheat in olive oil to order
+@@ 8233ef4a
+pg 220
+@@ db210cb0
+r 30 g hollandaise, 50 g boiled new potatoes; => 30 g hollandaise, boiled new potatoes alongside;
+pg 280
+@@ 6a7c1e61
+r To serve: 250 g Wellington slice => To serve: 300 g Wellington slice
+pg 410
+@@ 1363e6a0
+e saltear en mantequilla al momento => saltear en aceite de oliva al momento
+@@ db210cb0
+e 30 g de holandesa y 50 g de patatas nuevas hervidas; => 30 g de holandesa y patatas nuevas hervidas aparte;
+@@ 2fc4e4ba
+r , 50 g sauce, 35 g glazed carrots; => , 50 g sauce;
+pg 345
+@@ 00366233
+r , 10 g pickled walnut, 60 g crushed potatoes; => , 10 g pickled walnut;
+pg 240
+@@ 8e779140
+r (gluten, milk; soya if in the chocolate) => (gluten, egg, milk; soya if in the chocolate)
+@@ 1885268e
+pg 150
+@@ 81259277
+pg 130
+@@ 431cb992
+r 2 mini éclairs (≈ 35 g) => 2 mini éclairs (≈ 55 g)
+pg 55
+@@ 879adf88
+r (40 + trims) => (70 + trims)
+@@ b9fa52e0
+r cut 2 × 2 cm => cut 80 pieces of 2 × 2.5 cm
+r 2 chocolates (≈ 24 g) => 2 chocolates (≈ 20 g)
+pg 20
+@@ 2fc4e4ba
+e , 50 g de salsa y 35 g de zanahorias glaseadas; => y 50 g de salsa;
+@@ 00366233
+e , 10 g de nuez encurtida y 60 g de patatas chafadas; => y 10 g de nuez encurtida;
+@@ 8e779140
+e (gluten, leche; soja => (gluten, huevo, leche; soja
+@@ b9fa52e0
+e cortar de 2 × 2 cm => cortar 80 piezas de 2 × 2,5 cm
+@@ eed7595a
+a 1 Eggs 60
+al+ 3 eggs
+r give one double turn and one single turn (27 layers) => give three single turns (27 layers)
+@@ b5b78357
+r Divide 50 g => Divide 60 g
+r (≈ 45 g baked) => (≈ 50 g baked)
+@@ c46356b4
+r Soak the rice 4 h => Soak the rice 6 h
+@@ 9b81e3af
+r (about 110 g) => (about 130 g)
+pg 130
+# allergens of what is served beside the dish
+@@ 798b4594
+w yoghurt
+@@ 037115b9
+w yoghurt
+@@ 5082f639
+w cashews
+@@ b1d74048
+w hazelnut crisps
+@@ 9722c0ae
+w Parmesan
+@@ 80de3346
+w almonds
+@@ 65403c37
+w mustard
+@@ 489c1778
+w sesame
+@@ e507bad1
+w celery leaf
+@@ 34b9278b
+w sesame-soy dressing
+@@ 9bd05d1e
+w sesame
+@@ 214ac6f0
+w oyster sauce
+@@ 042fb562
+w butter, sour cream
+@@ 39874c7e
+w mustard, bread
+@@ 7bfbe051
+w yoghurt
+@@ adad06d1
+w yoghurt
+@@ f339787c
+w yoghurt
+@@ dde3a25e
+w mustard
+@@ 67252421
+w mustard
+@@ 62572bd2
+w yoghurt
+@@ c94a06da
+w yoghurt
+@@ c64fd656
+w butter
+@@ 72ca08fd
+w butter
+@@ ffa898ad
+w butter
+@@ 59c86020
+w toast, butter
+@@ 4c0cf5f2
+w honey-mustard dip
+@@ e3dd5437
+w sesame
+@@ abcde034
+w naan
+@@ 2fec40aa
+w naan
+@@ 698bad09
+w naan
+@@ b84c0c7b
+w naan
+@@ c6395ea4
+w naan
+@@ 2d272b6f
+w cashews
+@@ 4b90c866
+w pistachios
+@@ b2971eb4
+w yoghurt
+@@ a1d0b3ac
+w peanut-yoghurt chutney
+@@ 41d9face
+w Cheddar, crackers
+@@ 702d5c7a
+w butter
+@@ f4f3a827
+w feta, walnuts
+@@ 78002992
+w yoghurt
+@@ a80a713f
+w naan
+@@ b76b2c12
+w yoghurt
+@@ c8a27898
+w almonds, bread
+@@ 90071b1b
+w pita
+@@ dbe6d2b4
+w mustard
+@@ a3b66271
+w Parmesan
+@@ 98d16ecf
+w Parmesan
+@@ 657ebb01
+w Parmesan
+@@ e41d63ef
+w naan
+@@ 1677a75f
+w sesame
+@@ 87cefa97
+w mustard, flatbread
+@@ 838d1cd4
+w feta, bread
+@@ 6a02c52f
+w feta, bread
+@@ fd36ac6a
+w feta, bread
+@@ d3e2394e
+w feta
+@@ 6e1b61fe
+w feta
+@@ 7024ba3b
+w feta, bread
+@@ 9cef332c
+w feta
+@@ 6d2481d2
+w pita
+@@ 1ec47ead
+w yoghurt
+@@ aac673b3
+w Cheddar
+@@ 1956a8f1
+w mustard
+@@ 57cdd3e4
+w mustard
+@@ debf914b
+w sesame
+@@ 9f2d18be
+w mustard
+@@ 493b24ef
+al+ 10 mustard greens
+@@ fc30840a
+al+ 10 mustard greens
+@@ d131b096
+al+ 10 mustard greens
+@@ 0b874869
+al+ 10 pickled mustard greens
+@@ 4af96893
+al+ 10 pickled mustard greens
+@@ 5cf25035
+al+ 10 pickled mustard greens
+@@ aabe6895
+al+ 10 pickled mustard greens
+@@ ea0ee93b
+al+ 10 pickled mustard greens
+@@ 852c9548
+al+ 10 pickled mustard greens
+@@ 449e96c3
+al+ 10 pickled mustard greens
+@@ 7335896e
+al+ 10 pickled mustard greens
+@@ fa97f684
+a 0 Eggs 30
+al+ 3 eggs
+@@ 1451506a
+r Butter and flour the rings => Oil and flour the rings
+@@ 14448dcf
+a 1 Eggs 50
+al+ 3 eggs
+@@ 9fed30aa
+a 1 Eggs 50
+al+ 3 eggs
+@@ 592dcfe2
+al+ 1 malt vinegar
+@@ 776ab794
+al+ 1 malt vinegar
+@@ 6af4aa57
+al+ 11 shichimi togarashi
+@@ 1f1b5e76
+al+ 11 shichimi togarashi
+@@ 30bbeed7
+al+ 11 shichimi togarashi
+@@ 16070ba4
+al+ 11 shichimi togarashi
+@@ 75c21c0c
+al+ 11 shichimi togarashi
+@@ 44e07c04
+al+ 11 shichimi togarashi
+@@ a44155be
+al+ 10 pickled mustard greens
+@@ f831e7ac
+al+ 10 pickled mustard greens
+@@ 81585b64
+al+ 11 sesame oil
+@@ 630af2b8
+al+ 8 amaretto
+@@ 915b9226
+r golden and 72 °C core => golden and 75 °C core
+@@ f8ffa2b5
+r core ≥ 72 °C => core ≥ 75 °C
+@@ 5ada2c90
+r 1 rouille toast (15 g) => 1 rouille toast (45 g)
+r Rouille 0–4 °C 48 h => Rouille 0–4 °C 24 h
+pg 450
+@@ fe29affc
+r Dripping-jus spread 0–4 °C 14 days => Dripping-jus spread 0–4 °C 5 days
+@@ 5ada2c90
+al+ 2 shellfish stock
+@@ af146cea
+r → 2 kg fillets; trim to 10 × 120 g portions) => → 2 kg fillets, 200 g per portion)
+r To use: 120 g (4 fillets) => To use: 200 g (4 fillets)
+q Yield 1200 => 2000
+pg 200
+@@ 467d3f14
+@@ 956ece96
+q Yield 2000 => 1800
+r To use: 100 g => To use: 90 g
+pg 90
+@@ 3c280598
+r mix with chard, ricotta, Parmigiano, 3 beaten eggs, nutmeg and salt => mix with chard, ricotta, Parmigiano, the 300 g beaten eggs, nutmeg and salt
+e la ricotta, el parmigiano, 3 huevos batidos, => la ricotta, el parmigiano, los 300 g de huevos batidos,
+@@ 861236c4
+r 250 g prawns (as served) => 160 g prawns (as served)
+@@ cf30bd56
+r with rice, crackers and finger bowls. Served with it but not in this card's allergens: crackers (1 Gluten). => with rice, crab crackers and finger bowls.
+@@ a6713a7a
+r Pipe 40 g into each flower => Pipe 15 g into each flower
+@@ 77f79d58
+r crack 2 eggs (≈ 112 g) into each portion well => crack 1 egg (≈ 56 g) into each well, 2 per portion
+@@ e3a9f9f5
+n* 24
+@@ 91363984
+n* 34
+@@ 60884240
+n* 33
+@@ bf74059a
+n* 35
+@@ 98823572
+n* 35
+@@ 59b07870
+r To serve: 70 g pastry => To serve: 60 g pastry
+pg 60
+@@ 49ede34d
+r To serve: 30 g per portion => To serve: 26 g per portion
+pg 26
+@@ e9ef47f3
+r To serve: 35 g per portion => To serve: 28 g per portion
+pg 28
+@@ 2fba837c
+r To serve: 35 g per portion => To serve: 29 g per portion
+pg 29
+@@ f23051ca
+r To serve: 60 g pastry => To serve: 75 g pastry
+pg 75
+@@ 2473e8f9
+r To serve: 120 g per plate => To serve: 95 g per plate
+pg 95
+@@ 4762a07d
+r To serve: 120 g leeks per plate with 30 g romesco => To serve: 100 g leeks per plate with 40 g romesco
+pg 140
