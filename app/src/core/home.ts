@@ -168,24 +168,33 @@ export interface Session { jobs: Job[]; total: number; hands: number; ovens: { a
 export function session(dishes: HomeDish[]): Session {
   const n = dishes.length, next = dishes.map(() => 0), soft = dishes.map(() => 0), own = dishes.map(() => 0), hard = dishes.map(() => 0);
   const left = dishes.map((d) => d.s.map((_, i) => d.s.slice(i).reduce((a, x) => a + x[0] + x[1], 0)));
-  const jobs: Job[] = [], oven: { d: number; a: number; b: number; t: number }[] = [];
+  const jobs: Job[] = [], oven: { d: number; a: number; b: number; t: number; late?: boolean }[] = [];
   // a dish that goes back into the oven (glaze, lid off) keeps it until it is done: no other temperature in between
   const bakes = (i: number, k: number, at: number) => {
     const o: typeof oven = [];
     for (let s = dishes[i].s[k], first = k; s?.[2] && (k === first || !s[3]); s = dishes[i].s[++k]) { at += s[0]; o.push({ d: i, a: at, b: at += s[1], t: s[2] }); }
     return o;
   };
+  // taken out only for a moment: the next step puts it straight back
+  const midBake = (i: number) => { const s = dishes[i].s, k = next[i]; return k > 0 && k < s.length && !!s[k - 1][2] && !!s[k][2] && !s[k][3]; };
   let now = 0;
   while (next.some((k, i) => k < dishes[i].s.length)) {
+    // the hands were busy and the glazing is late: the oven is kept for it all the same
+    for (let i = 0; i < n; i++) if (midBake(i) && now > hard[i]) {
+      for (let j = oven.length; j--;) if (oven[j].d === i && oven[j].a >= hard[i]) oven.splice(j, 1);
+      oven.push(...bakes(i, next[i], now).map((o) => ({ ...o, late: true })));
+    }
     let best = -1, bestAt = Infinity, soon = Infinity;
     for (let i = 0; i < n; i++) {
       if (next[i] >= dishes[i].s.length) continue;
       const s = dishes[i].s[next[i]];
       let at = Math.max(now, s[3] === 2 ? own[i] : s[3] ? soft[i] : hard[i]);
       // the oven is busy at another temperature: this dish waits for it
-      if (s[2]) for (const o of oven) if ((o.d !== i || s[3]) && bakes(i, next[i], at).some((x) => o.t !== x.t && x.a < o.b && x.b > o.a)) at = Math.max(at, o.b - s[0]);
+      if (s[2]) for (const o of oven) if ((o.d !== i || s[3]) && !(o.late && midBake(i)) && bakes(i, next[i], at).some((x) => o.t !== x.t && x.a < o.b && x.b > o.a)) at = Math.max(at, o.b - s[0]);
+      // no work for another oven temperature in the minutes when a glazing is due: the same hands do both
+      if (s[2] && !midBake(i)) for (let d = 0; d < n; d++) if (midBake(d) && dishes[d].s[next[d]][2] !== s[2] && hard[d] < at + s[0]) at = Math.max(at, Math.max(now, hard[d]) + dishes[d].s[next[d]][0]);
       soon = Math.min(soon, at);
-      if (at <= now && (best < 0 || left[i][next[i]] > left[best][next[best]])) { best = i; bestAt = at; }
+      if (at <= now && (best < 0 || (midBake(i) !== midBake(best) ? midBake(i) : left[i][next[i]] > left[best][next[best]]))) { best = i; bestAt = at; }
     }
     if (best < 0) { now = soon; continue; }
     const s = dishes[best].s[next[best]], end = bestAt + s[0];
