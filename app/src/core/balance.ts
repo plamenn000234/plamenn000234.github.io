@@ -36,7 +36,7 @@ export function menuBalance(list: { r: Recipe; portions: number }[], pax: number
   // energy per guest
   if (pax > 0) {
     const k = dishes.reduce((t, x) => t + (x.r.kcal || 0) * x.portions, 0) / pax;
-    if (k > 0) out.push({ ok: k <= 1800, t: tf(k > 1800 ? "About {0} kcal per guest: a heavy menu, check portions" : "About {0} kcal per guest", Math.round(k / 10) * 10) });
+    if (k > 0) out.push({ ok: k < 2000, t: tf(k >= 2000 ? "About {0} kcal per guest, as much as a whole day: check portions" : "About {0} kcal per guest", Math.round(k / 10) * 10) });
   }
   return out;
 }

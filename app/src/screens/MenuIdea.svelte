@@ -119,7 +119,7 @@
     </div>
     {#if mi.notes.length || bal.length}
       <section class="card pad bal" aria-label={tx("Menu balance")}><p class="eyebrow">{tx("Menu balance")}</p>
-        <ul>{#each mi.notes as n}<li class="warn"><Icon name="close" size={15} /><span>{n}</span></li>{/each}{#each bal as x}<li class:warn={!x.ok}><Icon name={x.ok ? "check" : "close"} size={15} /><span>{x.t}</span></li>{/each}</ul>
+        <ul>{#each mi.notes as n}<li class="warn"><Icon name="info" size={15} /><span>{n}</span></li>{/each}{#each bal as x}<li class:warn={!x.ok}><Icon name={x.ok ? "check" : "close"} size={15} /><span>{x.t}</span></li>{/each}</ul>
       </section>
     {/if}
     {#if confirm}

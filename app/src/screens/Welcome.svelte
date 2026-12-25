@@ -28,7 +28,7 @@
     <Empty title={tx("No onboarding yet")}>{tx("Your chef sends you a link. Open it on this phone and your first weeks appear here.")}</Empty>
   {:else}
     <div class="head"><p class="eyebrow">{tx("From")} {p.by}{p.due ? " · " + tf("tests due {0}", dueTxt(p.due)) : ""}</p><h1>{p.st ? tf("Welcome to {0}", p.st) : tx("Welcome")}</h1></div>
-    <section class="card pad prog"><b class="num">{pr.done}</b><small>of {pr.total} done</small>
+    <section class="card pad prog"><b class="num">{pr.done}</b><small>{tf("of {0} done", pr.total)}</small>
       <div class="bar"><i style="width:{pr.total ? (pr.done / pr.total) * 100 : 0}%"></i></div></section>
     <LearnLoad>
       {#if p.mods.length}<section class="blk"><h2>{tx("Tests to pass")}</h2><div class="group">
