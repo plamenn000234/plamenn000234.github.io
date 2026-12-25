@@ -126,6 +126,20 @@
     up(md);
   });
 
+  // 404: the words of the address go through the search, so an old or mistyped link still leads to the dish
+  var nf = D.querySelector(".nf");
+  if (nf) {
+    var seg = location.pathname.split("/").filter(Boolean), es = seg[0] == "es", say = nf.querySelector(".nfs");
+    var slug = seg[seg.length - 1] || ""; try { slug = decodeURIComponent(slug); } catch (e) {}
+    var words = fold(slug.replace(/\.html?$/, "").replace(/-[0-9a-f]{8}$/, "").replace(/[-_+]/g, " "));
+    if (es) { nf.lang = "es"; nf.querySelector("h1").textContent = "Esta página no existe"; nf.querySelector(".lead").innerHTML = 'Prueba con las <a href="/es/recetas/">fichas técnicas</a>, las <a href="/es/herramientas/">calculadoras</a> o el <a href="/es/">inicio</a>.'; }
+    if (words.length > 2) fetch(es ? hs.dataset.src.replace("/q.json", "/q-es.json").replace(/\?.*/, "") : hs.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
+      var z = tqFind.load(j); z = tqFind(words, z[0], z[1], 3, 6);
+      var l = z.ex.map(function (x) { return row(x[2], x[0], "", x[1]); }).concat(z.hit.map(function (x) { return row(x[2], x[0], x[3]); })).slice(0, 6);
+      if (l.length) { say.innerHTML = "<h2>" + (es ? "Quizá buscabas" : "Were you looking for") + "</h2><ul>" + l.join("") + "</ul>"; say.hidden = false; }
+    }).catch(function () {});
+  }
+
   // 5. the last recipes opened on this phone or computer: kept in the browser only, shown in the empty search
   var h1 = D.querySelector("main h1");
   if (h1 && /\/(r|recipes|recetas|meal-prep|52-weeks|52-semanas)\/[^/]+\/$/.test(location.pathname)) {

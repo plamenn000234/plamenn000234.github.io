@@ -1524,7 +1524,7 @@ def main():
         page("/" + f, meta(r"<title>(.*?)</title>"), meta(r'<meta name="description" content="(.*?)"'), f'<article class="art legal">{body}</article>')
         fn = os.path.join(OUT, f); out = open(fn, encoding="utf-8").read().replace(f"{BASE}/{f}", f"{BASE}/{f[:-5]}")  # Pages serves /privacy, .html redirects there
         open(fn, "w", encoding="utf-8").write(out)
-    page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<section class="nf"><span class="fgo" data-mood="1" role="img" aria-label="Fuego, unimpressed"><img src="/fuego/fuego.webp" alt="" width="180" height="180"></span><h1>86\'d. Not on the menu.</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a>, the <a href="/tools/">calculators</a> or the <a href="/">home page</a>.</p></section><script src="/fuego/f.js" defer></script>')
+    page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<section class="nf"><span class="fgo" data-mood="1" role="img" aria-label="Fuego, unimpressed"><img src="/fuego/fuego.webp" alt="" width="180" height="180"></span><h1>86\'d. Not on the menu.</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a>, the <a href="/tools/">calculators</a> or the <a href="/">home page</a>.</p><div class="nfs so" hidden></div><p><button class="btn" type="button" data-search="">Search the site</button></p></section><script src="/fuego/f.js" defer></script>')
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")
     if n_files > 19000: sys.exit("too many files for Cloudflare Pages (20,000)")
