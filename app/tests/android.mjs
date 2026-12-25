@@ -56,6 +56,11 @@ const next = () => device.waitForEvent("webview", { predicate: (w) => w.pkg() ==
 const start = () => { const w = next(); adb(`shell am force-stop ${PKG}`); adb(`shell am start -W -n ${PKG}/.MainActivity`); return w; };
 const net = (on) => { adb(`shell svc wifi ${on ? "enable" : "disable"}`); adb(`shell svc data ${on ? "enable" : "disable"}`); };
 
+// At every start the WebView itself (in every app that has one) reads its spare fonts from Google Play Services inside the app's
+// process. On a fresh emulator Play Services updates itself and restarts, and Android then ends whoever is reading from it.
+// The app can't change that, so the walk turns this one reading off; debug system images take WebView flags from this file.
+adb(`shell "echo '_ --disable-features=AndroidDownloadableFontsMatching,GMSCoreEmoji' > /data/local/tmp/webview-command-line"`);
+adb("shell chmod 644 /data/local/tmp/webview-command-line");
 adb("install -r " + APK);
 adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
 
