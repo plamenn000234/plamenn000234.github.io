@@ -76,6 +76,24 @@ describe("menu ideas from the library", () => {
     for (const n of ["Pommes Anna", "Ulster Champ", "Bajan Macaroni Pie", "Kartofi na Furna s Kashkaval", "Mangú"]) expect(isStarch(R.find((r) => r.t === n)!, lib.prod), n).toBe(true);
     for (const n of ["Celeriac Purée", "Buttered Green Beans", "Carrot & Swede Mash"]) expect(isStarch(R.find((r) => r.t === n)!, lib.prod), n).toBe(false);
   });
+  it("dishes cooked to order stay off a buffet, thick curries are not a soup, an iftar keeps to its own region", () => {
+    const by = (n: string) => R.find((r) => r.name.startsWith(n))!;
+    const plated: Brief = { ...wedding, style: "plated" };
+    for (const n of ["Toshikoshi Soba", "Katsudon", "Fish and Chips"]) expect(fits(by(n), "main", wedding, lib), n).toBe(false);
+    expect(fits(by("Katsudon"), "main", plated, lib)).toBe(true);
+    for (const n of ["Rajma Masala", "Mazesoba"]) expect(fits(by(n), "soup", wedding, lib), n).toBe(false);
+    expect(fits(by("Shari"), "vmain", wedding, lib)).toBe(false);
+    expect(fits(by("Plumcake allo Yoghurt"), "dessert", wedding, lib)).toBe(false);
+    const f = FORMATS.find((x) => x.id === "iftar")!;
+    const veg = new Set<string>();
+    for (let seed = 1; seed <= 12; seed++) {
+      const { picks } = suggest({ style: f.style, fmt: f.id, pax: 80, cui: f.cui ?? -2, counts: f.counts, need: { ...need, ...f.need } } as Brief, lib, seed, [], f.prefer);
+      expect(picks.filter((p) => lib.folders[p.r.f] === "African").map((p) => p.r.name)).toEqual([]);
+      picks.filter((p) => p.slot === "side" && !isStarch(p.r, lib.prod)).forEach((p) => veg.add(p.r.name));
+      expect(picks.filter((p) => p.slot === "side" && isStarch(p.r, lib.prod)).length).toBe(1);
+    }
+    expect(veg.size).toBeGreaterThan(5); // was the same carrots every time
+  });
   it("reads pork and alcohol from the product names", () => {
     const one = (n: string) => ({ tg: [4, -1, -1], lines: [[lib.prod.indexOf(n), 100]] }) as unknown as Recipe;
     for (const n of ["Andouille", "Frankfurters, 45 g", "Bratwurst", "Morcilla", "Suckling pig", "Wild boar shoulder", "Liver pâté", "Kiełbasa"]) { expect(lib.prod, n).toContain(n); expect(hasPork(one(n), lib.prod), n).toBe(true); }

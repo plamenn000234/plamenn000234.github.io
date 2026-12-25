@@ -40,11 +40,13 @@ const COURSE: Record<Slot, number> = { cold: 1, salad: 2, soup: 3, main: 4, vmai
 const SKIP_F = /^(Butchery & Yield Tests|Prep & Mise en Place|Texture-Modified Meals|Sugar & Chocolate Décor|Fermentation & Pickling|Breakfast Preserves|House Dairy & Cheese-Making|Salumi & Dry-Curing|Stocks, Fonds|Fine Dining Components|Zero-Waste|Butchery|Kids Menu|Meal Prep & Grab|Room Service|Ski Lunches|Hot Pot)/;
 // the same for subsections: pickles, noodles for a bowl, syrups for the bar, setup sheets, children's parties
 const SKIP_SUB = /^(Pickles, Chutneys|Vinegar Pickles|House Noodles|House Syrups|Shrubs|Broths & Tare|Hot Pot Broths|Service & Specs|Accompaniments|Halloween|Bases |Flour Blends|Techniques & Components|Components|Condiments, Sides & Counter|Fish Prep|Stocks|Working Lunch Boxes|Cheese & Stations)/;
-const NOT_COURSE = /^(Batch|Staff Meal|Sandwich Side|Anko)\b|\b(pickles?|pickled|chutney|relish|piccalilli|kimchi|set-?up|break station|plan|scratchings?)\b/i;
+const NOT_COURSE = /^(Batch|Staff Meal|Sandwich Side|Anko|Shari)\b|\b(pickles?|pickled|chutney|relish|piccalilli|kimchi|set-?up|break station|plan|scratchings?)\b/i;
 // a rice, pasta or dumpling dish is a course of its own, not something beside the meat
 const OWN_COURSE = /\b(risott[oi]|gnocchi|paellas?|arroces|pasta|lasagn[ea]|pierogi|dumplings?|pancakes?)\b/i;
 // one starch beside the mains, the other sides are vegetables. Its name says so, or rice, grain and potatoes are two fifths of the plate
-const STARCH = /\b(potato(es)?|rice|biryani|jollof|tahdig|congee|pilaf|pilau|pilav|pulao|plov|polenta|couscous|bulgur|noodles?|orzo|fregola|quinoa|grains?|barley|farro|freekeh|kasha|buckwheat|spätzle|rösti)\b/i;
+const STARCH = /\b(potato(es)?|rice|biryani|jollof|tahdig|congee|pilaf|pilau|pilav|pulao|plov|polenta|couscous|bulgur|noodles?|orzo|fregola|quinoa|grains?|barley|farro|freekeh|kasha|buckwheat|spätzle|rösti|elarji)\b/i;
+const PICKLE = /\b(pickles?|kimchi|relish|fermented)\b|^Đồ Chua/i; // stands beside a dish, not a side of its own
+const FRENCH_WAY = /pur[ée]e|gratin|béchamel|cream|cheese|butter|sous-vide|stew|chipotle|parmesan|banquet/i;
 const DRY = /\b(rice|bulgur|couscous|polenta|corn ?meal|quinoa|barley|farro|freekeh|buckwheat|millet|orzo|macaroni|noodles?|vermicelli|spaghetti|pasta|penne|semolina|flour|grits|teff|sorghum|fonio)\b/i; // swells when cooked
 const TUBER = /\b(potato(es)?|plantains?|cassava|yuca|yams?|taro|gnocchi|cooked rice|breadfruit|fries)\b/i;
 const NOT_STARCH = /vinegar|rice wine|starch|leaves|rice paper/i;
@@ -53,9 +55,14 @@ export function isStarch(r: Recipe, prod: string[]) {
   const g = r.lines.reduce((t, [p, w]) => { const n = prod[p] || ""; return NOT_STARCH.test(n) ? t : TUBER.test(n) ? t + w : DRY.test(n) ? t + 2.3 * w : t; }, 0);
   return g >= 0.4 * (r.pg || 150);
 }
+const VEG = /\b(carrot|pumpkin|squash|cauliflower|broccoli|spinach|mushroom|cabbage|aubergine|beetroot|asparagus|bean|lentil|chickpea|corn|tomato|cucumber|potato)(?=e?s?\b)/gi;
+const vegOf = (r: Recipe) => new Set((r.t.toLowerCase().match(VEG) || []));
 // brains, tripe, kidneys, snails: for guests who ask for them, so they come up last
 const OFFAL = /\b(brains?|sweetbreads?|tripe|intestines?|offal|kidneys?(?! bean)|tongue|(chicken|duck|lamb|ox|beef|veal) hearts?|hearts? (&|ragout)|lung|gizzards?|snails?|trotters?|pig's (ear|head|trotter)s?|calf's head|head cheese|blood sausage|jellied eels)\b/i;
 const NOT_DISH = /\b(oil|sauce|dressing|vinaigrette|for \d+|by shape|gel|tuile|crumb|soil|dust|powder|glaze|coulis|syrup|ganache|garnish|decor|décor|base|dough|batter|stock|brine|cure|spice mix|seasoning|filling)\b/i;
+// plates and bowls cooked to order: noodles in broth, rice bowls, chips. They spoil on a buffet
+const TO_ORDER = /\b(ramen|soba|udon|naengmyeon|laksa|noodle soup|(rice|noodle) bowl|donburi|katsudon|tendon|oyakodon|gyūdon|poutine|chips|fries|hot pot|table-cooked)\b/i;
+const THICK = /\bbrothless\b|\bcurry$|\bmasala\b.*\bcurry\b/i; // filed with the soups, eaten with rice
 const HANDHELD = /\b(sandwich|burger|club|toastie|wrap|panini|hot dog|sub)\b/i;
 // Names of products (English). A sausage is pork unless its name says otherwise.
 const PORK = /\b(pork|bacon|ham|gammon|black pudding|lard|lardo|pancetta|prosciutto|chorizo|salami|guanciale|speck|jam[oó]n|mortadella|nduja|coppa|sobrasada|chashu|kie[lł]basa|klobasa|sausages?|saucisson|frankfurters?|chipolatas?|bratwurst|bockwurst|blutwurst|andouill\w*|chouri[cç]o|lingui[cç]a|calabresa|alheira|morcilla|karvavitsa|kaszanka|lukanka|kulen|pepperoni|soppressata|cotechino|leberk[äa]se|lomo|pigs?|boar|hog casings?|caul fat)\b|^liver p[âa]t/i;
@@ -106,16 +113,18 @@ export function fits(r: Recipe, slot: Slot, b: Brief, lib: Lib) {
   if ((b.need.noPork || b.need.halal) && hasPork(r, lib.prod)) return false;
   if (b.need.halal && hasAlcohol(r, lib.prod)) return false;
   switch (slot) {
-    case "main": if (isVeg(r) || /Starters/.test(r.sub) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
-    case "vmain": if (!isVeg(r) || /Starters/.test(r.sub) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
-    case "side": if (!isVeg(r) || OWN_COURSE.test(r.sub + " " + r.t)) return false; break;
+    case "main": if (isVeg(r) || (b.style === "buffet" && TO_ORDER.test(r.name + " " + r.sub)) || /Starters/.test(r.sub) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
+    case "vmain": if (!isVeg(r) || (b.style === "buffet" && TO_ORDER.test(r.name + " " + r.sub)) || /Starters/.test(r.sub) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
+    case "side": if (!isVeg(r) || OWN_COURSE.test(r.sub + " " + r.t) || PICKLE.test(r.name)) return false; break;
     case "bowl": if (grams && pg > 160) return false; break;
     case "cold": if (canape ? (grams && pg > 45) || /^Cheese Course/.test(f) : grams && (pg > 200 || (pg > 0 && pg < (b.style === "plated" ? 70 : 40)))) return false; break;
-    case "soup": if (grams && (pg > 450 || (!canape && pg > 0 && pg < 150))) return false; break;
-    case "dessert": if (canape ? (grams && pg > 70) || /ice cream|sorbet|gelato|frozen/i.test(f + r.sub + r.t) : grams && pg > 0 && pg < 40) return false; break;
+    case "soup": if (THICK.test(r.name)) return false; if (grams && (pg > 450 || (!canape && pg > 0 && pg < 150))) return false; break;
+    case "dessert": if (canape ? (grams && pg > 70) || /ice cream|sorbet|gelato|frozen/i.test(f + r.sub + r.t) : (b.fmt !== "coffee" && /Breakfast/.test(r.sub)) || (grams && pg > 0 && pg < 40)) return false; break;
     case "drink": if (pg > 500 || /Scones|Savoury|Amuse|Foraging/.test(r.sub)) return false; break; // a plan for the whole day, not a drink
   }
   if (b.style === "plated" && /^(Live Stations|Street Food|Staff Canteen)/.test(f)) return false;
+  if (b.fmt === "wedding" && /^(Street Food|Staff Canteen)/.test(f)) return false;
+  if (b.fmt === "iftar" && f === "African") return false; // the cuisine tag joins the Middle East and all of Africa
   if (b.fmt === "coffee" && (slot === "drink" ? hasAlcohol(r, lib.prod) : slot === "bread" && /Loaves|Pizza|Flatbreads|Rice &|Sides|Breads & Savoury/.test(r.sub))) return false;
   if (slot === "bread" && !canape && (HANDHELD.test(r.t) || /Sandwich|Pastr(y|ies)|Viennois|Croissant|Breakfast|Scones|Sweet|Dessert|Postres/.test(r.sub))) return false;
   if (slot === "bowl" && !/^(Canap|Bowl Food)/.test(f) && !r.also.some((x) => /^(Canap|Bowl Food)/.test(lib.folders[x] || ""))) return false;
@@ -155,6 +164,8 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
       inCui = [...inCui, ...extra];
       if (inCui.length < want - have) inCui = [...inCui, ...pool.filter((r) => r.tg[2] !== cui && r.tg[2] !== -1)];
     }
+    // some cuisines have hardly a vegetable side of their own (the Middle East: one). Plain roasted or grilled vegetables go with all of them
+    if (slot === "side" && cui >= 0 && inCui.filter((r) => !isStarch(r, lib.prod)).length < 8) inCui = [...new Set([...inCui, ...pool.filter((r) => r.tg[2] === -1 && r.tg[1] === 9 && /^(Buffet|Sides)/.test(lib.folders[r.f]) && !FRENCH_WAY.test(r.name) && !isStarch(r, lib.prod))])];
     const starch = new Set(slot === "side" ? inCui.filter((r) => isStarch(r, lib.prod)) : []);
     while (have < want && inCui.length) {
       const mine = picks.filter((p) => p.slot === slot).map((p) => p.r);
@@ -174,6 +185,7 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
         if (pref.size && (pref.has(r.f) || r.also.some((x) => pref.has(x)))) s += b.style === "canape" || b.fmt === "iftar" ? 2 : 1.3;
         if (needVeg && isVeg(r)) s += 5; else if (needVeg) s -= 5;
         if ((needGF || mainGF) && isGF(r)) s += 4; else if (needGF) s -= 4;
+        if (slot === "side" || slot === "salad") { const v = vegOf(r); if (v.size && mine.some((x) => [...vegOf(x)].some((w) => v.has(w)))) s -= 3; } // no carrots twice
         if (OFFAL.test(r.name)) s -= 4;
         if (slot === "side" && starchYet !== null) s -= starch.has(r) ? (starchYet ? 6 : 0) : !starchYet && want - have <= 1 ? 3 : 0;
         if (b.style !== "canape" && slot !== "drink" && !r.kcal) s -= 1; // showpieces and cards without data last
