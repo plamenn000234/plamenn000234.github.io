@@ -4,8 +4,8 @@
   import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
   import Button from "../ui/Button.svelte";
-  import { D, byId } from "../core/catalog";
-  import { prices, packs, cur, curSym, ord } from "../core/kitchen.svelte";
+  import { D, byId, leadOf, namesOf } from "../core/catalog";
+  import { prices, packs, cur, curSym, ord, priceNamed, packNamed, setNamed } from "../core/kitchen.svelte";
   import { toast } from "../core/ui.svelte";
   import { CURS } from "../core/constants";
   import { fold } from "../core/util";
@@ -15,23 +15,23 @@
   const modes = [...(r ? ["r"] : []), ...(ord.v.lines.length ? ["o"] : []), "all"];
   const labels: Record<string, string> = { r: "This recipe", o: "This order", all: "All products" };
   let mode = $state(modes[0]), q = $state("");
-  const hay = D.products.map((p) => fold(p[0] + " " + D.sections[p[1]]));
+  const hay = D.products.map((p) => fold(namesOf(p[0]).join(" ") + " " + D.sections[p[1]]));
   const ids = $derived.by(() => {
     let a: number[];
     if (mode === "r" && r) a = [...new Set(r.lines.map((l) => l[0]))];
     else if (mode === "o") { const s = new Set<number>(); ord.v.lines.forEach((l) => byId.get(l.id)?.lines.forEach((y) => s.add(y[0]))); a = [...s]; }
     else a = D.products.map((_, i) => i);
-    const f = fold(q.trim()); return a.filter((i) => !f || hay[i].includes(f)).sort((x, y) => D.products[x][0].localeCompare(D.products[y][0]));
+    a = [...new Set(a.map(leadOf))]; const f = fold(q.trim()); return a.filter((i) => !f || hay[i].includes(f)).sort((x, y) => D.products[x][0].localeCompare(D.products[y][0]));
   });
   const nSet = $derived(Object.keys(prices.v).length);
   function setPrice(name: string, v: string) {
     const n = parseFloat(v.replace(",", "."));
-    if (v.trim() === "" || !isFinite(n) || n <= 0) delete prices.v[name]; else prices.v[name] = Math.round(n * 100) / 100;
+    setNamed(prices.v, name, isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null);
     prices.save();
   }
   function setPack(name: string, v: string) {
     const n = parseFloat(v.replace(",", "."));
-    if (v.trim() === "" || !isFinite(n) || n <= 0) delete packs.v[name]; else packs.v[name] = Math.round(n * 1000) / 1000;
+    setNamed(packs.v, name, isFinite(n) && n > 0 ? Math.round(n * 1000) / 1000 : null);
     packs.save();
   }
   // Import: one product per line, "name; price; pack" (tab, ; or , between; pack optional), e.g. pasted from a supplier's price list.
@@ -45,7 +45,7 @@
       const c = line.includes("\t") ? line.split("\t") : line.includes(";") ? line.split(";") : line.split(/,(?=\s*[\d€$£])/);
       const name = byName.get(fold(c[0]).trim()), pv = num(c[1]), pk = num(c[2]);
       if (!name || !pv) { if (c[0].trim()) no.push(c[0].trim()); continue; }
-      prices.v[name] = Math.round(pv * 100) / 100; if (pk) packs.v[name] = pk; ok++;
+      setNamed(prices.v, name, Math.round(pv * 100) / 100); if (pk) setNamed(packs.v, name, pk); ok++;
     }
     prices.save(); packs.save(); miss = no;
     toast.show(ok + " " + tx("prices imported") + (no.length ? " · " + no.length + " " + tx("not found") : ""));
@@ -66,10 +66,10 @@
   <div class="bar">{#if modes.length > 1}<Seg options={modes.map((m) => labels[m])} value={modes.indexOf(mode)} onchange={(i) => (mode = modes[i])} />{/if}
     <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Search products, e.g. butter")} aria-label={tx("Search products")} autocomplete="off" /></label></div>
   <div class="group">
-    {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = prices.v[p[0]]}
+    {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = priceNamed(p[0])}
       <label class="pr"><span><b>{p[0]}</b><small>{tx(D.sections[p[1]])}</small></span>
-        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={typeof v === "number" ? v : ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Price per") + " " + p[2] + ": " + p[0]} /><i>/ {p[2]}</i>
-          <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packs.v[p[0]] ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Pack size in") + " " + p[2] + ": " + p[0]} /></span></label>
+        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={v ?? ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Price per") + " " + tx(p[2]) + ": " + p[0]} /><i>/ {tx(p[2])}</i>
+          <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packNamed(p[0]) ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Pack size in") + " " + tx(p[2]) + ": " + p[0]} /></span></label>
     {:else}<p class="pr muted">{tx("No products match.")}</p>{/each}
   </div>
   {#if ids.length > 300}<p class="note" style="margin-top:10px">{tx("Showing 300 of")} {ids.length}{tx(". Search to find more.")}</p>{/if}

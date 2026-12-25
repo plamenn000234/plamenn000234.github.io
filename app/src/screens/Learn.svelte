@@ -74,7 +74,7 @@
     <section class="sec"><div class="sec-h"><h2>{tx("Course")}</h2><small class="muted">{LD.mods.length} {tx("modules")}</small></div>
       {#each LD.lv as lv (lv.id)}{@const ms = lv.m.map((id) => LD.mods.find((x) => x.id === id)).filter((x) => !!x)}{@const np = ms.filter((x) => passed(x.id)).length}
         <details class="lv" open={!lv.t || (cur ? ms.includes(cur) : lv === LD.lv[0])}>
-          {#if lv.t}<summary class="lvh press"><span><b>{tp(lv.t)}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {lv.k}</small></span><Icon name="fwd" size={16} /></summary>{/if}
+          {#if lv.t}<summary class="lvh press"><span><b>{tp(lv.t)}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {tx(lv.k)}</small></span><Icon name="fwd" size={16} /></summary>{/if}
           <ol class="mods">
             {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
               <li class:here={cur === m} class:full={!!q?.pass}>
@@ -104,7 +104,7 @@
       <p class="dq">{qx[0]}</p>
       <div class="opts">{#each shuf(qx[1].length, today + dp.q.k) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
       {#if d}<p class="dres" class:good={d.a === qx[2]}>{tx(d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes.")}</p>
-      {:else}<p class="note">{gm ? "Answer every day to keep your streak." : "A new card every day."}</p>{/if}
+      {:else}<p class="note">{tx(gm ? "Answer every day to keep your streak." : "A new card every day.")}</p>{/if}
     </section>
 
     <section class="sec"><div class="sec-h"><h2>{tx("Practice")}</h2></div>

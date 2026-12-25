@@ -30,10 +30,10 @@
     const n = aIn.trim(), x = num(aQ); if (!n) { toast.show(tx("Type the product")); return; }
     if (x == null || x < 0) { toast.show(tx("Type how much you have")); return; }
     const c = canon(n); if (v.have[c]) receive(c, x); else count(c, x);
-    toast.show(tx("In stock:") + " " + c + " " + fmtQ(S.v.have[c].q) + " " + S.v.have[c].u); aIn = ""; aQ = "";
+    toast.show(tx("In stock:") + " " + c + " " + fmtQ(S.v.have[c].q) + " " + tx(S.v.have[c].u)); aIn = ""; aQ = "";
   }
-  function doIn(n: string) { const x = num(rIn[n]); if (x == null || x <= 0) { toast.show(tx("Type the quantity received")); return; } receive(n, x); rIn[n] = ""; toast.show(tx("Received") + " " + fmtQ(x) + " " + v.have[n].u); }
-  function doCount(n: string) { const x = num(cIn[n]); if (x == null || x < 0) { toast.show(tx("Type the counted quantity")); return; } count(n, x); cIn[n] = ""; toast.show(tx("Counted") + " " + fmtQ(x) + " " + v.have[n].u); }
+  function doIn(n: string) { const x = num(rIn[n]); if (x == null || x <= 0) { toast.show(tx("Type the quantity received")); return; } receive(n, x); rIn[n] = ""; toast.show(tx("Received") + " " + fmtQ(x) + " " + tx(v.have[n].u)); }
+  function doCount(n: string) { const x = num(cIn[n]); if (x == null || x < 0) { toast.show(tx("Type the counted quantity")); return; } count(n, x); cIn[n] = ""; toast.show(tx("Counted") + " " + fmtQ(x) + " " + tx(v.have[n].u)); }
   function doMin(n: string) { setMin(n, num(mIn[n])); toast.show(v.have[n].min ? "Minimum set" : "Minimum removed"); }
   let arm = $state("");
   function confirm(k: string, f: () => void) { if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3000); return; } arm = ""; f(); }
@@ -53,7 +53,7 @@
     const n = w.p.trim(), x = num(w.q); if (!n) { toast.show(tx("Type the product")); return; }
     if (x == null || x <= 0) { toast.show(tx("Type the quantity")); return; }
     take(n, x, "waste", { why: WHY[w.why], ...(w.note.trim() ? { note: w.note.trim() } : {}) });
-    toast.show(tx("Written off:") + " " + canon(n) + " " + fmtQ(x) + " " + unitOf(canon(n))); w = { ...w, p: "", q: "", note: "" };
+    toast.show(tx("Written off:") + " " + canon(n) + " " + fmtQ(x) + " " + tx(unitOf(canon(n)))); w = { ...w, p: "", q: "", note: "" };
   }
   const d0 = new Date(); let mi = $state(0);
   const months = [0, 1, 2].map((k) => new Date(d0.getFullYear(), d0.getMonth() - k, 1));
@@ -89,10 +89,10 @@
         <span class="note">{tf(items().length === 1 ? "1 product" : "{0} products", items().length)}{value.n ? " · " + tf("value {0}", money(value.s)) : ""}{lows.size ? " · " : ""}{#if lows.size}<b class="bad">{lows.size} {tx("running low")}</b>{/if}</span></div>
       <ul class="log card st">{#each list as [n, it] (n)}
         <li class:lowi={lows.has(n)}>
-          <button class="row" aria-expanded={open === n} onclick={() => (open = open === n ? "" : n)}><span>{n}<small>{it.min ? tf("min {0}", fmtQ(it.min) + " " + it.u) : ""}{lows.has(n) ? (it.min ? " · " : "") + tx("running low") : ""}</small></span><b class="num">{fmtQ(it.q) === "–" ? "0" : fmtQ(it.q)} <i>{it.u}</i></b></button>
+          <button class="row" aria-expanded={open === n} onclick={() => (open = open === n ? "" : n)}><span>{n}<small>{it.min ? tf("min {0}", fmtQ(it.min) + " " + it.u) : ""}{lows.has(n) ? (it.min ? " · " : "") + tx("running low") : ""}</small></span><b class="num">{fmtQ(it.q) === "–" ? "0" : fmtQ(it.q)} <i>{tx(it.u)}</i></b></button>
           {#if open === n}<div class="ed">
-            <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={rIn[n]} placeholder={it.u} aria-label={tf("Received {0}", n)} /><Button small onclick={() => doIn(n)}>{tx("Received")}</Button></div>
-            <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={cIn[n]} placeholder={it.u} aria-label={tf("Counted {0}", n)} /><Button small onclick={() => doCount(n)}>{tx("Counted")}</Button></div>
+            <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={rIn[n]} placeholder={tx(it.u)} aria-label={tf("Received {0}", n)} /><Button small onclick={() => doIn(n)}>{tx("Received")}</Button></div>
+            <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={cIn[n]} placeholder={tx(it.u)} aria-label={tf("Counted {0}", n)} /><Button small onclick={() => doCount(n)}>{tx("Counted")}</Button></div>
             <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={mIn[n]} placeholder={it.min ? String(it.min) : "min"} aria-label={tf("Minimum of {0}", n)} /><Button small onclick={() => doMin(n)}>{tx("Set minimum")}</Button></div>
             <div class="in"><Button small onclick={() => { w = { ...w, p: n }; tab = 1; }}>{tx("Write off")}</Button><button class="x" class:arm={arm === "d:" + n} aria-label={tf("Remove {0} from stock", n)} onclick={() => confirm("d:" + n, () => { drop(n); open = ""; })}>{#if arm === "d:" + n}{tx("Remove?")}{:else}<Icon name="trash" size={16} />{/if}</button></div>
           </div>{/if}
@@ -119,7 +119,7 @@
   {:else}
     {#if v.log.length}<ul class="log card">{#each v.log.slice(0, 60) as m (m.id)}
       <li class:bad={m.k === "waste"}><span>{m.p}<small>{when(m.at)} · {tx(KIND_LABEL[m.k])}{m.why ? ": " + tx(m.why) : ""}{m.note ? " · " + m.note : ""}{m.ref ? " · " + m.ref : ""}{m.by ? " · " + m.by : ""}</small></span>
-        <b class="num">{sign(m.k)}{fmtQ(m.q) === "–" ? "0" : fmtQ(m.q)} {m.u}</b>
+        <b class="num">{sign(m.k)}{fmtQ(m.q) === "–" ? "0" : fmtQ(m.q)} {tx(m.u)}</b>
         <button class="x" class:arm={arm === m.id} aria-label={tx("Undo this change")} onclick={() => confirm(m.id, () => { undo(m.id); toast.show("Undone"); })}>{#if arm === m.id}{tx("Undo?")}{:else}<Icon name="close" size={14} />{/if}</button></li>
     {/each}</ul>{:else}<p class="note">{tx("No changes yet.")}</p>{/if}
   {/if}

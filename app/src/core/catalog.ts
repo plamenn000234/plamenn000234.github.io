@@ -311,6 +311,23 @@ export function findProducts(q: string, n = 8, es = false): number[] {
   const made = (i: number) => (MADE_OF.test(prodHay[i]) && !ts.some((t) => MADE_OF.test(t)) ? 1 : 0); // the chicken before its stock
   return [...rank.keys()].sort((a, b) => rank.get(a)! - rank.get(b)! || made(a) - made(b) || use![b] - use![a]).slice(0, n);
 }
+/* ---------- one product under two names ---------- */
+/** "Flaked almonds" and "Almonds, flaked" are one thing to buy: the same words in another order, or one of many. */
+const sameKey = (p: Product) => (fold(p[0]).match(/[a-z0-9]+/g) || []).filter((w) => !/^(and|or|the|of)$/.test(w)).map((w) => w.replace(/(es|s)$/, "")).sort().join(" ") + "|" + p[2];
+let TW: { of: Product[]; lead: number[]; all: Map<number, number[]>; at: Map<string, number> } | null = null;
+function twinTable() {
+  if (TW && TW.of === D.products) return TW;
+  const n = D.products.map(() => 0); for (const r of R) for (const [pi] of r.lines) n[pi] = (n[pi] || 0) + 1;
+  const by = new Map<string, number[]>(), lead: number[] = [], all = new Map<number, number[]>(), at = new Map<string, number>();
+  D.products.forEach((p, i) => { if (p[5] === "My product") return; const k = sameKey(p); by.set(k, [...(by.get(k) || []), i]); });
+  for (const g of by.values()) { g.sort((a, b) => n[b] - n[a] || a - b); all.set(g[0], g); for (const i of g) lead[i] = g[0]; }
+  D.products.forEach((p, i) => { const j = lead[i] ?? i; if (!at.has(p[0])) at.set(p[0], j); });
+  return (TW = { of: D.products, lead, all, at });
+}
+/** The product that stands for all its twins: the name most cards use. */
+export const leadOf = (pi: number) => twinTable().lead[pi] ?? pi;
+/** Every name of a product, the leading one first. A name outside the library is alone. */
+export function namesOf(name: string): string[] { const t = twinTable(), i = t.at.get(name), g = i == null ? null : t.all.get(i); return g ? [...new Set(g.map((x) => D.products[x][0]))] : [name]; }
 const allWords = (h: string, t: string) => t.split(" ").every((w) => h.startsWith(w) || h.includes(" " + w));
 export const isStaple = (pi: number) => STAPLE.has(fold(D.products[pi]?.[0] || ""));
 export interface Have { r: Recipe; hit: number; miss: number }

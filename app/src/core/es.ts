@@ -3637,4 +3637,12 @@ export const ES: Record<string, string> = {
 "{0}, I have read the lesson “{1}” (Module {2}) in Toquebook on {3}.": "{0}, he leído la lección «{1}» (módulo {2}) en Toquebook el {3}.",
 "{0}, I passed the test “Module {1}: {2}” in Toquebook with {3}%.": "{0}, he aprobado la prueba «Módulo {1}: {2}» en Toquebook con un {3} %.",
 "The certificate PDF is attached.": "Adjunto el certificado en PDF.",
+"Safety, knife skills, cooking methods and the core of the kitchen: vegetables, potatoes, eggs and grains, meat, fish, sauces, soups and pastry basics. Start here.": "Seguridad, cuchillo, métodos de cocción y la base de la cocina: verduras, patatas, huevos y cereales, carne, pescado, salsas, sopas y repostería básica. Empieza aquí.",
+"Run a section: butchery, cold kitchen, pastry, bread, ferments, diets, bar and modern technique.": "Lleva una partida: carnicería, cuarto frío, pastelería, pan, fermentos, dietas, bar y técnica moderna.",
+"Run the kitchen: cost, team and events.": "Dirige la cocina: costes, equipo y eventos.",
+"Fruit preparation is short.": "La preparación de la fruta es breve.",
+"Food history is short.": "La historia de la gastronomía es breve.",
+"No lesson on petits fours as a set.": "No hay una lección sobre los petits fours como conjunto.",
+"General health and environment topics are not covered.": "No se tratan los temas generales de salud y medio ambiente.",
+"pcs": "uds.",
 };

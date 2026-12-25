@@ -1,6 +1,6 @@
 // The cook's working data: favourites, recent, the current order, prices, pinned tools.
 import { Persisted, KEYS, read, write } from "./store.svelte";
-import { D, byId, type Recipe } from "./catalog";
+import { D, byId, leadOf, namesOf, type Recipe } from "./catalog";
 import { CURS, ALG } from "./constants";
 import { roundQty, fmtQU, wholeP } from "./util";
 import { dec } from "./dec";
@@ -45,7 +45,12 @@ export function toggleTool(id: string) {
 }
 
 /* ---------- cost ---------- */
-export function priceOf(pi: number) { const v = prices.v[D.products[pi][0]]; return typeof v === "number" && v > 0 ? v : null; }
+/** A price or a pack size, saved under any name of the product. */
+const named = (o: Record<string, unknown>, name: string) => { for (const n of namesOf(name)) { const v = o[n]; if (typeof v === "number" && v > 0) return v; } return null; };
+export const priceNamed = (name: string) => named(prices.v, name), packNamed = (name: string) => named(packs.v, name);
+/** Saves a price or a pack size under the leading name; null takes it away. */
+export function setNamed(o: Record<string, number>, name: string, v: number | null) { const l = namesOf(name); for (const n of l) delete o[n]; if (v) o[l[0]] = v; }
+export const priceOf = (pi: number) => priceNamed(D.products[pi][0]);
 export function recipeCost(r: Recipe) {
   let sum = 0, n = 0;
   for (const [pi, g] of r.lines) { const pr = D.products[pi], pv = priceOf(pi); if (pv != null) { sum += (g * pr[3]) / pr[4] * pv; n++; } }
@@ -87,8 +92,8 @@ export function tally(dishes: { r: Recipe; p: number }[]) {
   for (const { r, p } of dishes) {
     r.algs.forEach((a) => algs.add(a));
     for (const [pi, g] of r.lines) {
-      const pr = D.products[pi], k = pr[0] + "|" + pr[2], q = (g * p * pr[3]) / pr[4];
-      const e = acc.get(k) || { name: pr[0], sec: pr[1], unit: pr[2], note: pr[5], q: 0 }; e.q += q; acc.set(k, e);
+      const pr = D.products[pi], ld = D.products[leadOf(pi)], k = ld[0] + "|" + pr[2], q = (g * p * pr[3]) / pr[4];
+      const e = acc.get(k) || { name: ld[0], sec: ld[1], unit: ld[2], note: ld[5], q: 0 }; e.q += q; acc.set(k, e);
     }
   }
   const secs: Item[][] = D.sections.map(() => []);
@@ -98,9 +103,9 @@ export function tally(dishes: { r: Recipe; p: number }[]) {
   const cost = { sum: 0, n: 0 };
   const buy = { sum: 0, n: 0 };
   for (const s of secs) for (const it of s) {
-    const pz = packs.v[it.name]; if (typeof pz === "number" && pz > 0) { it.pz = pz; it.pk = Math.max(1, Math.ceil(it.q / pz - 1e-9)); }
-    const pv = prices.v[it.name];
-    if (typeof pv === "number" && pv > 0) { it.cost = it.q * pv; cost.sum += it.cost; cost.n++; if (it.pk) { buy.sum += it.pk * it.pz! * pv; buy.n++; } else buy.sum += it.cost; }
+    const pz = packNamed(it.name); if (pz) { it.pz = pz; it.pk = Math.max(1, Math.ceil(it.q / pz - 1e-9)); }
+    const pv = priceNamed(it.name);
+    if (pv) { it.cost = it.q * pv; cost.sum += it.cost; cost.n++; if (it.pk) { buy.sum += it.pk * it.pz! * pv; buy.n++; } else buy.sum += it.cost; }
   }
   return { secs, algs: [...algs].sort((a, b) => a - b), count: secs.reduce((a, s) => a + s.length, 0), miss, cost, buy };
 }
@@ -122,10 +127,12 @@ export function openSaved(id: string, menu = false) {
     lines: (o.lines || []).filter((l) => byId.has(l.id)).map((l) => ({ ...l })), sid: menu ? null : id });
   return true;
 }
+/** "1.2 kg", "24 pcs" in the language of the app. */
+export const qtyText = (q: number, u: string) => { const [n, w] = fmtQU(q, u); return n + " " + tx(w); };
 export function orderText(c = compute()) {
   const o = ord.v;
   let t = `${tx("Order list").toUpperCase()}${o.name ? " · " + o.name : ""}\n${fmtDay(o.date) || tx("no date")} · ${o.pax} ${tx("guests · reserve")} ${o.reserve}%\n`;
-  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${tx(D.sections[i]).toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); });
+  c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${tx(D.sections[i]).toUpperCase()}\n`; s.forEach((it) => (t += `${it.name} — ${qtyText(it.q, it.unit)}${it.pk ? ` (${it.pk} × ${it.pz} ${tx(it.unit)})` : ""}\n`)); });
   t += `\n${tx("Dishes")}:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${r.name} (${wholeP(portions(l))} ${tx("portions")})` : ""; }).join("\n");
   if (c.algs.length) t += `\n${tx("Allergens:")} ${c.algs.map((a) => a + " " + tx(ALG[a])).join(", ")}`;
   if (c.miss.length) t += `\n${tx("Not counted (no product data yet):")} ${c.miss.join(", ")}`;
@@ -154,7 +161,8 @@ export interface Supplier { id: string; name: string; phone?: string }
 export const sup = new Persisted<{ list: Supplier[]; map: Record<string, string> }>(KEYS.sup, { list: [], map: {} });
 if (!sup.v || !Array.isArray(sup.v.list)) sup.set({ list: [], map: {} });
 if (!sup.v.map) sup.v.map = {};
-export const supOf = (name: string) => sup.v.list.find((x) => x.id === sup.v.map[name]) || null;
+export const supOf = (name: string) => { const id = namesOf(name).map((n) => sup.v.map[n]).find(Boolean); return sup.v.list.find((x) => x.id === id) || null; };
+export function setSup(name: string, id: string) { const l = namesOf(name); for (const n of l) delete sup.v.map[n]; if (id) sup.v.map[l[0]] = id; sup.save(); }
 export interface SupGroup { s: Supplier | null; items: Item[] }
 export function supGroups(c: ReturnType<typeof compute>): SupGroup[] {
   const g = new Map<string, SupGroup>(); sup.v.list.forEach((x) => g.set(x.id, { s: x, items: [] }));
@@ -165,6 +173,6 @@ export function supGroups(c: ReturnType<typeof compute>): SupGroup[] {
 }
 export function supText(grp: SupGroup) {
   const o = ord.v; let t = `${grp.s ? tf("Order for {0}", grp.s.name) : tx("Order")}${o.name ? " · " + o.name : ""}\n${o.date ? tf("Delivery: {0}", fmtDay(o.date)) + "\n" : ""}\n`;
-  grp.items.forEach((it) => (t += `${it.name} — ${fmtQU(it.q, it.unit).join(" ")}${it.pk ? ` (${it.pk} × ${it.pz} ${it.unit})` : ""}\n`)); return t + "\n" + tx("Thank you!");
+  grp.items.forEach((it) => (t += `${it.name} — ${qtyText(it.q, it.unit)}${it.pk ? ` (${it.pk} × ${it.pz} ${tx(it.unit)})` : ""}\n`)); return t + "\n" + tx("Thank you!");
 }
 export const supPhone = (p?: string) => String(p || "").replace(/[^\d]/g, "");

@@ -2,9 +2,9 @@
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
 import { D, byId, detail, subOf, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
-import { fmtG, headOf, fmtQU, wholeP, fold, shelf } from "./util";
+import { fmtG, headOf, wholeP, fold, shelf } from "./util";
 import { withF } from "./region";
-import { ord, portions, compute } from "./kitchen.svelte";
+import { ord, portions, compute, qtyText } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, fmtDay, madeWith } from "./files";
 import { t as tx, tf, tp, dloc } from "./i18n.svelte";
 import { dec } from "./dec";
@@ -57,7 +57,7 @@ export async function orderPdf() {
       doc.setFont("helvetica", "normal"); doc.setFontSize(8); const nt = it.note ? doc.splitTextToSize(pdfSafe(it.note), 54) : []; doc.setFontSize(10); const nm = doc.splitTextToSize(pdfSafe(it.name), 92);
       const more = Math.max(nm.length * 4.4, nt.length * 3.5, 4.4) - 4.4; page(more); doc.text(nm, M + 2, y);
       if (nt.length) { doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(nt, M + 96, y); doc.setTextColor(...INK); }
-      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfSafe(fmtQU(it.q, it.unit).join(" ")), W - M - 2, y, { align: "right" });
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfSafe(qtyText(it.q, it.unit)), W - M - 2, y, { align: "right" });
       doc.setDrawColor(...LINE); doc.line(M, y + more + 1.6, W - M, y + more + 1.6); y += more + 5.6;
     }); y += 2;
   });
