@@ -228,3 +228,31 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - kladdkaka: the middle stays soft, so there is a line for pregnant women, children and older people.
 - fulmedames: the line about favism must stay.
 - raisins carry 12 (sulphites), as everywhere at home.
+
+## 19-classics.txt, 25.12.2026
+
+24 well-known dishes that people look for by name and that were only tech cards: 16 dinners outside the sets (`%% @dinner`), 3 for the lunch box, 5 sweets. Nobody has cooked them yet. Differences from the cards:
+
+- Freezer time where the index has none: 60 days for braises in a sauce (coqauvin, roganjosh, rendang, vindaloo, korma, beefbarley), cooked chicken (shawarma) and shepherdspie, as for the like dishes above.
+- ratatouille, babaganoush, muhammara, souvlaki, beefbarley, chickennoodle, bulgurpilaf, aloogobi, cauliflowercheese: a full plate, the card counts a side, a dip or a small bowl. Hence the higher kcal.
+- ratatouille: the aubergine is roasted on its own, so it takes less oil. One herb, canned tomatoes.
+- coqauvin: 500 ml of wine for 4 legs, boiled for 5 minutes before the stock. Alcohol stays in the sauce, the `!` line says so.
+- roganjosh: no asafoetida (wheat), green cardamom only, no garlic, as in the Kashmiri version.
+- moussaka: slices are roasted, not fried, no courgette, no red wine (12).
+- rendang: no galangal and kaffir lime leaves (lime zest instead), desiccated coconut toasted and crushed for kerisik. More beef and coconut than the card's portion.
+- chickennoodle: noodles are cooked on the evening, the soup is kept without them.
+- vindaloo: no mustard seeds (10), ground spices for whole. Cider vinegar carries 12 here.
+- korma: no saffron and rose water.
+- shawarma: Greek yoghurt with garlic and lemon for the mayonnaise sauce (3, 10). Only the chicken is frozen.
+- souvlaki: raw chicken in the marinade overnight at most, the card allows 24 h.
+- shepherdspie: vegetable stock for lamb stock.
+- aloogobi: a can of chickpeas for protein, lemon juice for amchur.
+- cauliflowercheese: Dijon for English mustard, so 12.
+- giouvetsi: Parmesan for kefalotyri.
+- gnocchibake: shop gnocchi, 3 stands in the allergens because many brands have egg.
+- muhammara: peppers from a jar, a little cumin.
+- bulgurpilaf: olive oil only and vegetable stock, so it is vegan; chickpeas for protein, no pepper paste.
+- cremecaramel: vanilla extract for pods.
+- lemontart, pumpkinpie: shop pastry (no 8), an 18 cm tin; cream for evaporated milk in the pumpkin pie. The lemon filling is cooked to 82 °C over water and not baked.
+- cantucci: no butter and honey (7), lemon zest for orange. Kept at room temperature; whole nuts are a choking hazard under five, the `!` line says so.
+- flourlesscake: a 16 cm tin, at least 75 °C in the middle.

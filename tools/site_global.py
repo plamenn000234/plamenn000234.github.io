@@ -242,9 +242,10 @@ function go(){if(!D)return;var s=state(),l=[];hits=[];said="";
 for(var i=0;i<D.r.length;i++){var r=D.r[i];if(s.c!==""&&r[6]!=+s.c)continue;if(s.u!==""&&r[7]!=+s.u)continue;if(s.k&&D.k[r[3]]!=s.k)continue;if(s.d&&r[8]<+s.d)continue;if(s.a&&(r[9]&s.a))continue;if(s.m&&(!r[4]||r[4]>s.m))continue;
 if(!r.f)r.f=tqFind.row(r,r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[5],r[0]);l.push(r.f)}
 if(s.q){var z=tqFind(s.q,l,[],0,l.length);hits=z.hit;said=z.said}else hits=l.map(function(x){return x[0]});
+var n=["c","u","k","d","m"].filter(function(k){return s[k]}).length+f.querySelectorAll("[name=a]:checked").length;document.getElementById("sfn").textContent="Filters"+(n?", "+n+" on":"");
 shown=60;draw();url(s);if(window.tq1&&(s.q||s.c||s.u||s.k||s.d||s.a||s.m))tq1("site:filter")}
 function draw(){cnt.textContent=hits.length.toLocaleString("en")+" "+(hits.length==1?"tech card":"tech cards")+(said?". "+said:"");
-out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+(r[1]?esc(r[1].replace(/ · /g,", "))+"<br>":"")+esc(D.c[r[3]])+(r[4]?", "+r[4]+" kcal":"")+(r[8]==2?", vegan":r[8]==1?", vegetarian":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
+out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+(r[1]?esc(r[1].replace(/ · /g,", "))+"<br>":"")+esc(D.c[r[3]])+(r[4]?", "+r[4]+" kcal":"")+(r[8]==2?", vegan":r[8]==1?", vegetarian":"")+"</small></a></li>"}).join("")||'<li class="sn">No card fits all of this. '+(document.getElementById("sfn").textContent=="Filters"?"Try one product or a shorter word.":"Clear a filter or try a shorter word.")+"</li>";more.hidden=hits.length<=shown}
 more.addEventListener("click",function(){shown+=120;draw()});
 var P=new URLSearchParams(location.search);["q","c","u","k","d","m"].forEach(function(k){if(P.get(k)!==null&&f.elements[k])f.elements[k].value=P.get(k)});P.getAll("a").forEach(function(v){var x=f.querySelector("[name=a][value='"+v+"']");if(x)x.checked=true});
 f.addEventListener("input",go);f.addEventListener("change",go);f.addEventListener("submit",function(e){e.preventDefault();go()});
@@ -256,7 +257,7 @@ SEARCH_CSS = """.sf{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,
 .sf .wide{grid-column:1/-1}.sf fieldset{grid-column:1/-1;border:0;padding:0;margin:0}.sf legend{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .sf .alg{display:flex;flex-wrap:wrap;gap:6px}.sf .alg label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:500;color:var(--ink2);cursor:pointer}
 .sf .alg input{accent-color:var(--acc)}.sf .alg label:has(input:checked){border-color:var(--acc);background:var(--accs);color:var(--ink)}
-.sf .row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}#sc{font-weight:700}
+.sf .row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}#sc{font-weight:700}.sfm{grid-column:1/-1}.sfi{display:grid;gap:10px}
 
 
 .hq{margin:14px 0 4px}.hq .cf{width:100%}
@@ -299,16 +300,17 @@ def search_page(ctx):
     FJS_V = hashlib.sha1(SEARCH_JS.encode()).hexdigest()[:8]  # new file name each change, so no phone keeps the old script
     algs = "".join(f'<label><input type="checkbox" name="a" value="{i}">{x}</label>' for i, x in enumerate(ALG))
     body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Search {n_rec:,} tech cards</h1><p class="lead">Every card in the library, with the filters a kitchen needs: free from an allergen, vegetarian or vegan, course, cuisine, kind of collection and calories. Share the address: it keeps your filters.</p>
-<form id="sf" class="sf" data-src="/q.json" role="search"><label class="wide">Dish, product or cuisine<input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. lamb, risotto, gluten-free bread"></label>
+<div class="sg"><form id="sf" class="sf" data-src="/q.json" role="search"><label class="wide">Dish, product or cuisine<input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. lamb, risotto, gluten-free bread"></label>
+<details class="sfm" open><summary><span id="sfn">Filters</span></summary><div class="sfi">
 <fieldset><legend>Course</legend><div class="alg">{K.radio_chips("c", [(str(i), e(x)) for i, x in enumerate(COURSES)], "Any course")}</div></fieldset>
 <fieldset><legend>Cuisine</legend><div class="alg">{K.radio_chips("u", [(str(i), e(x)) for i, x in enumerate(CUISINES)], "Any cuisine")}</div></fieldset>
 <fieldset><legend>Collection kind</legend><div class="alg">{K.radio_chips("k", KINDS, "Any collection")}</div></fieldset>
 <fieldset><legend>Diet</legend><div class="alg">{K.radio_chips("d", [("1", "Vegetarian or vegan"), ("2", "Vegan")], "Any")}</div></fieldset>
 <label>Max kcal per portion<input type="number" name="m" min="0" step="50" inputmode="numeric" placeholder="any"></label>
-<fieldset><legend>Free from (the 14 EU allergens)</legend><div class="alg">{algs}</div></fieldset>
+<fieldset><legend>Free from (the 14 EU allergens)</legend><div class="alg">{algs}</div></fieldset></div></details>
+<script>(function(){{var d=document.querySelector(".sfm"),m=matchMedia("(max-width:1019px)");function s(){{d.open=!m.matches}}s();if(m.addEventListener)m.addEventListener("change",s)}})()</script>
 <div class="row"><span id="sc" role="status" aria-live="polite">…</span><button class="btn" type="reset">Clear filters</button></div></form>
-<ul id="so" class="list grid"></ul><p><button id="sm" class="btn" type="button" hidden>Show more</button></p>
-<p class="note">Allergen and nutrition data are derived from the ingredients and are estimates: always check product labels.</p>
+<ul id="so" class="list grid"></ul><div class="se"><button id="sm" class="btn" type="button" hidden>Show more</button><p class="note">Allergen and nutrition data are derived from the ingredients and are estimates: always check product labels.</p></div></div>
 <script src="/f.js?v={FJS_V}" defer></script>"""
     page("/search/", f"Search {n_rec:,} tech cards by allergen, diet, course, cuisine | Toquebook"[:200], f"Find a professional tech card: free from any of the 14 allergens, vegetarian or vegan, by course, cuisine and calories. {n_rec:,} cards in grams that scale to your guests.",
          body, None, "en")
@@ -419,7 +421,7 @@ function set(v){v=Math.round(v);if(!(v>=10&&v<=2000))return;i.value=v;document.q
 document.querySelectorAll("[data-href]").forEach(function(a){a.href=a.dataset.href+"?p="+Math.ceil(v*+a.dataset.s*1.03)});
 document.querySelectorAll("[data-k]").forEach(function(c){c.textContent=f(v*+c.dataset.k,c.dataset.u)});document.querySelectorAll(".pgn").forEach(function(c){c.textContent=v});
 gl.forEach(function(a){if(parseInt(a.textContent,10)==v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(window.tq1)tq1("site:plan")}
-i.addEventListener("input",function(){set(+i.value)})})();"""
+var g0=+i.value;i.addEventListener("input",function(){set(+i.value)});i.addEventListener("change",function(){set(Math.min(2000,Math.max(10,+i.value||g0)))})})();"""
 
 
 def planners(ctx):

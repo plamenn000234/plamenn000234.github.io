@@ -129,9 +129,15 @@ PLAN_FIX = {"Blanch the potatoes for roasting. Assemble the Yule log and the tri
 
 
 # ---------- calculator page parts ----------
+FLD_MAX = {"s1": 6, "s2": 6, "l": 99, "tr": 90, "eg": 10000}  # folds, trim loss, offcuts, eggs; a % field stops at 100
+
+
 def fld(id_, label, val, unit="", step="any"):
+    lo = "" if id_ in ("t", "c1") else ' min="0"'  # only a temperature can be below zero
+    hi = FLD_MAX.get(id_) or (100 if unit == "%" else 0)
+    lim = lo + (f' max="{hi}"' if hi else "")
     if unit == "%" and label.endswith(" %"): label = label[:-2]  # "VAT %" with a % box after the number says it twice
-    return f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="number" inputmode="decimal" step="{step}" value="{val}">{f"<i>{unit}</i>" if unit else ""}</span></label>'
+    return f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="number" inputmode="decimal" step="{step}"{lim} value="{val}">{f"<i>{unit}</i>" if unit else ""}</span></label>'
 
 
 def sel(id_, label, opts, cur=0):
@@ -415,7 +421,9 @@ def calc_body(key, lang, learn, e):
 
 
 CALC_JS = r"""(function(){var f=document.querySelector('[data-calc]');if(!f)return;var k=f.dataset.calc,loc=document.documentElement.lang;
-function $(i){return document.getElementById(i)}function v(i){var e=$(i);if(!e)return 0;var x=parseFloat(String(e.value).replace(',','.'));return isFinite(x)?x:0}
+function $(i){return document.getElementById(i)}function v(i){var e=$(i);if(!e)return 0;var x=lim(e,parseFloat(String(e.value).replace(',','.')));return isFinite(x)?x:0}
+function lim(e,x){if(e.min!==''&&e.min!==undefined&&x<+e.min)x=+e.min;if(e.max&&x>+e.max)x=+e.max;return x}
+f.addEventListener('change',function(ev){var e=ev.target;if(e.type==='number'&&e.value!==''&&lim(e,+e.value)!==+e.value){e.value=lim(e,+e.value);e.dispatchEvent(new Event('input',{bubbles:true}))}});
 function n(x,d){return isFinite(x)&&x!==null?x.toLocaleString(loc,{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'–'}function s(i,t){var e=$(i);if(e)e.textContent=t}
 var C={cost:function(){var c=v('c'),vat=1+v('v')/100,fc=v('fc')/100,net=fc>0?c/fc:NaN;s('o1',n(net*vat,2));s('o2',n(net,2));s('o3',n(net-c,2));s('o0',n(fc*100,0));var mp=v('mp')/vat;s('o4',mp>0?n(c/mp*100,1):'–');s('o5',mp>0?n(mp-c,2):'–')},
 trim:function(ev){if(ev&&ev.target.id==='p'&&$('p').value!=='')$('l').value=$('p').value;var l=Math.min(99,Math.max(0,v('l')))/100,w=v('w'),need=$('m').value==='1',g=need?w/(1-l):w,nt=need?w:w*(1-l);s('o1',n(g,2));s('o2',n(nt,2));s('o3',n(g-nt,2));s('o4',n(v('pr')/(1-l),2));s('o5',n((1-l)*100,0))},
@@ -906,11 +914,11 @@ def build(ctx):
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary><h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</span></summary><ul>{li}</ul></details>'
+            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary><h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul></details>'
         prog += "</section>"
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
-         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test and a certificate. Teachers can run it as a class.</p>{buttons()}'
+         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test of 15 questions and a certificate. Teachers can run it as a class.</p>{buttons()}'
          f'<input class="cf tf" type="search" placeholder="{FILT["en"][2]}" aria-label="{FILT["en"][2]}"><div data-tf>{prog}</div><div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons()}</div>')
     urls.append("/learn/")
 

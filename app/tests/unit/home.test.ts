@@ -123,6 +123,13 @@ describe("one cook, one oven", () => {
     }
     expect(bad).toEqual([]);
   });
+  it("keeps the oven for a glazing that is late because the hands were busy", () => {
+    const by = (k: string) => Object.values(D.r).find((h) => h.k === k)!;
+    for (const [glazed, ...rest] of [["charsiu", "enchiladas", "imambayildi"], ["charsiu", "parmigiana", "shepherdspie"], ["cannelloni", "shepherdspie", "enchiladas"]]) {
+      const L = [glazed, ...rest].map(by), J = session(L).jobs.filter((j) => j.oven), mine = J.filter((j) => j.dish === 0), last = mine[mine.length - 1], before = mine[mine.length - 2];
+      expect(J.filter((j) => j.dish && j.oven !== last.oven && j.at > before.at && j.at < last.at), glazed).toEqual([]);
+    }
+  });
   it("says one stock is enough when a set asks for several, but never counts fish stock", () => {
     const many = D.sets.filter((s) => manyStocks(shopping(s.r.map((r) => ({ dish: D.r[r], p: 4 }))).secs)).map((s) => s.id);
     expect(many).toContain("comfort"); expect(many).not.toContain("fishmonday"); expect(many).not.toContain("vegbakes");
