@@ -1,0 +1,140 @@
+@@ f2e6b686
+pg 135
+q Yield 1600 => 2700
+r Serve 80 g with pickled cherries => Serve 80 g rillettes with pickled cherries
+r 40 g rillettes per guest => 80 g rillettes per guest
+@@ 6ff1a500
+pg 390
+q Yield 6000 => 7800
+r with 120 g sauce => with 220 g sauce
+r 300 g per guest => 390 g per guest
+@@ fe78c907
+r Firm, medium tomatoes (~180 g) => Firm, medium tomatoes (~110 g)
+r 3 stuffed tomatoes (300 g) => 2 stuffed tomatoes (300 g with juices and yoghurt)
+@@ 8680e4d3
+n* 12
+pg 395
+r 340 g per portion => 395 g per portion
+@@ f4861e1d
+w bread
+@@ fe57944f
+r 50 qofte × 30 g => 60 qofte × 30 g
+@@ 26fd534e
+r 30 kufteta × 50 g raw => 40 kufteta × 50 g raw
+@@ 8fa90710
+r 350 g per portion: 200 g chicken kebap beside 150 g rice => 350 g per portion: 260 g chicken kebap beside 90 g rice
+@@ 19a6c8c2
+r 2 bitki (350 g with sauce) on a warm plate: mushroom sauce over, 150 g mashed potato or kasha, 50 g beetroot salad => 350 g per portion on a warm plate: 2 bitki with mushroom sauce over, 120 g buckwheat kasha, beetroot salad alongside
+@@ aaa47e7c
+w pita
+@@ 706d6b98
+pg 520
+q Yield 3500 => 5200
+r 350 g per portion => 520 g per portion
+@@ 30d2e533
+pg 430
+q Yield 3500 => 4300
+r 350 g in a warm bowl => 430 g in a warm bowl
+@@ 11fde455
+pg 600
+q Yield 4000 => 6000
+r 400 g cassoeula => 600 g cassoeula
+@@ 271cfb50
+pg 460
+q Yield 3800 => 4600
+r 380 g mixed meats => 410 g mixed meats
+@@ 75621967
+pg 460
+q Yield 4600 => 5500
+r 380 g paprikás krumpli => 460 g paprikás krumpli
+w bread
+@@ ab4a2c1a
+w bread
+@@ bb917f36
+r 2 pirozhki (75 g) => 1 pirozhok (75 g)
+@@ a93af4af
+w bread
+@@ 6b8b7264
+w bread
+@@ 8295f324
+pg 265
+r 250 g per portion (217 g => 265 g per portion (217 g
+@@ a335d237
+pg 150
+r 140 g per portion => 150 g per portion
+@@ eca4bb48
+al+ 10 mild curry powder
+@@ 5cf25035
+sub Plain flour 1500
+@@ 214ac6f0
+r core ≥ 72 °C => core ≥ 75 °C
+@@ 91eb4afc
+w soy sauce
+@@ 70c0ec29
+r seal with water; cut in half => seal with water
+@@ f2e6b686
+e Servir 80 g con cerezas => Servir 80 g de rillettes con cerezas
+@@ 8735cb35
+r 4 logs × 450 g => 3 logs × 600 g
+@@ 0c7116b3
+pg 170
+q Yield 1300 => 1450
+r Fill 120 g => Fill 155 g
+r 1 bibingka (150 g) => 1 bibingka (170 g)
+@@ c8104798
+pg 580
+q Yield 5000 => 5800
+r 450 g per portion => 580 g per portion
+@@ c6395ea4
+r 1 kebab (220 g) => 2 kebabs (220 g)
+@@ a6423fd4
+al+ 10 curry powder
+@@ 31616ab6
+al+ 10 curry powder
+@@ bac39f85
+r salt 2.5 %, 24–36 h at 20–24 °C until pH ≤ 5.0 => salt 2.2 %, 24–48 h at 25–28 °C until pH ≤ 5.0
+r until pH ≤ 5.3 (record) => until pH ≤ 5.0 (record)
+r 200 g sausage on a plate => 150 g sausage on a plate
+@@ 5082f639
+pg 570
+q Yield 2700 => 3400
+r 450 g zurbian => 570 g zurbian
+@@ e720db30
+w sour cream
+@@ fc7a1181
+r 280 g ragout in a warm dish or vol-au-vent case with 150 g rice => 260 g ragout in a warm vol-au-vent case, rice alongside
+@@ 08f5f099
+r Put 250 g rice => Put 200 g rice
+@@ ac2bd147
+w sour cream
+@@ 5984d63c
+w egg noodles
+@@ c7244107
+w bread
+@@ ed11fa4d
+w bread
+@@ 59392742
+pg 95
+@@ 2dc407be
+pg 100
+@@ 593bce1b
+pg 300
+r 40 g sauce, 60 g Savoy cabbage or greens => 40 g sauce, Savoy cabbage or greens alongside
+@@ 81ad4409
+pg 420
+@@ a001df2d
+w soy sauce
+@@ feb0c918
+w bread stuffing
+@@ 64ff0b26
+al+ 10 curry powder
+@@ 35c9e2c8
+w pasta
+@@ b7e46bd0
+w bread
+@@ c8104798
+e 450 g por ración en un bol => 580 g por ración en un bol
+@@ 08f5f099
+e Colocar el arroz sobre dos hojas => Colocar 200 g de arroz sobre dos hojas
+@@ 593bce1b
+e 40 g de salsa y 60 g de col de Milán o verdura => 40 g de salsa; col de Milán o verdura al lado

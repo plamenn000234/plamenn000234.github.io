@@ -1,0 +1,57 @@
+@@ 305d1062
+r 1 merveilleux (80 g) => 1 merveilleux (100 g)
+q Yield 960 => 1200
+pg 100
+@@ c025fb95
+r 1 muffin (90 g) => 1 muffin (75 g)
+q Yield 2160 => 1800
+pg 75
+@@ af938d6f
+r Scoop 55 g balls => Scoop 65 g balls
+r 2 cookies (50 g) => 1 cookie (57 g)
+q Yield 1500 => 1710
+pg 57
+@@ 6bbcf160
+r 140 g pie wedge => 175 g pie wedge
+q Yield 2800 => 3500
+pg 175
+@@ 947c5b6a
+r 1 slice (90 g) => 1 slice (105 g)
+q Yield 1800 => 2100
+pg 105
+@@ fc55a0b1
+r 100 g mousse in a glass => 85 g mousse in a glass
+r 1 biscotti (10 g) => 1 biscotti (20 g)
+al+ 1 almond biscotti
+q Yield 2000 => 2140
+pg 107
+@@ 9d71f537
+r 3 drop scones (80 g) on a warm plate: 10 g butter, 15 g jam or syrup => 2 drop scones (75 g) on a warm plate: 5 g butter, 10 g golden syrup
+q Yield 2400 => 2700
+pg 90
+@@ e84252bb
+r 2 farls (75 g) => 1 farl (75 g)
+@@ 043cc552
+r 3 croquettes (80 g) => 3 croquettes (100 g)
+q Yield 2400 => 3000
+pg 100
+@@ 7e94ec10
+r 1 sponge (150 g) => 1 sponge (100 g)
+r 60 g crème anglaise around => 50 g crème anglaise around
+@@ a819408a
+w custard
+@@ 983b2a72
+r 230 g stew on 120 g mash => 180 g stew on 120 g mash
+r 150 g stew beside 150 g mash => 180 g stew beside 120 g mash
+@@ 4b3dc01c
+r 250 g lamb with 150 g stuffing => 220 g lamb with 180 g stuffing
+@@ cecd5f6c
+r 2 medenki (40 g) => 1 medenka (40 g)
+@@ dc04d1c4
+q Yield 1800 => 2280
+pg 190
+@@ 7031f672
+r 2 skewers (300 g) per portion on a warm plate with lepinja => 2 skewers (170 g) per portion on a warm plate with 60 g lepinja, 20 g kajmak
+pg 290
+@@ 377f567c
+r Hot hold ≥ 63 °C 3 h => Hot hold ≥ 63 °C max 2 h
