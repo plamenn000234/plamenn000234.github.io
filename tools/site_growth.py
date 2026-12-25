@@ -139,9 +139,9 @@ CSS = """<style>.ptq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;mar
 PT_JS = r"""(function(){var i=document.getElementById("pg");if(!i)return;var L="en";
 function f(x,u){if(!(x>0))return"–";if(u=="pcs")return Math.ceil(x).toLocaleString(L)+" pcs";if(u=="ml")return x>=1000?(Math.round(x/100)/10).toLocaleString(L)+" L":Math.round(x).toLocaleString(L)+" ml";if(x>=100000)return Math.round(x/1000).toLocaleString(L)+" kg";if(x>=1000)return(Math.round(x/100)/10).toLocaleString(L)+" kg";return Math.round(x).toLocaleString(L)+" g"}
 var pre=[].slice.call(document.querySelectorAll(".ptq .pre button"));
-function set(v){v=Math.round(v);if(!(v>=1&&v<=5000))return;i.value=v;document.querySelectorAll("[data-pp]").forEach(function(c){c.textContent=f(v*+c.dataset.pp,c.dataset.u)});document.querySelectorAll(".pgn").forEach(function(c){c.textContent=v});
+function set(v){v=Math.round(v);if(!(v>=1&&v<=5000))return;i.value=v;document.querySelectorAll("[data-pp]").forEach(function(c){c.textContent=f(v*+c.dataset.pp,c.dataset.u)});document.querySelectorAll(".pgn").forEach(function(c){c.textContent=v;var t=c.nextSibling;if(t&&t.data)t.data=t.data.replace(/^ guests?\b/,v==1?" guest":" guests")});
 document.querySelectorAll("[data-href]").forEach(function(a){a.href=a.dataset.href+"?p="+v});pre.forEach(function(b){b.classList.toggle("on",+b.dataset.p==v)});if(window.tq1)tq1("site:portions")}
-i.addEventListener("input",function(){set(+i.value)});pre.forEach(function(b){b.addEventListener("click",function(){set(+b.dataset.p)})})})();"""
+i.addEventListener("input",function(){set(+i.value)});i.addEventListener("change",function(){set(Math.min(5000,Math.max(1,+i.value||100)))});pre.forEach(function(b){b.addEventListener("click",function(){set(+b.dataset.p)})})})();"""
 
 
 def fmt(x, u):

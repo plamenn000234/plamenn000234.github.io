@@ -419,7 +419,7 @@ function set(v){v=Math.round(v);if(!(v>=10&&v<=2000))return;i.value=v;document.q
 document.querySelectorAll("[data-href]").forEach(function(a){a.href=a.dataset.href+"?p="+Math.ceil(v*+a.dataset.s*1.03)});
 document.querySelectorAll("[data-k]").forEach(function(c){c.textContent=f(v*+c.dataset.k,c.dataset.u)});document.querySelectorAll(".pgn").forEach(function(c){c.textContent=v});
 gl.forEach(function(a){if(parseInt(a.textContent,10)==v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(window.tq1)tq1("site:plan")}
-i.addEventListener("input",function(){set(+i.value)})})();"""
+var g0=+i.value;i.addEventListener("input",function(){set(+i.value)});i.addEventListener("change",function(){set(Math.min(2000,Math.max(10,+i.value||g0)))})})();"""
 
 
 def planners(ctx):
