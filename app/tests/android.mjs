@@ -125,7 +125,9 @@ await test("typing in search: the page shrinks once for the keyboard, results st
   await page.evaluate(() => { location.hash = "#recipes"; });
   const inp = page.locator('input[aria-label="Search recipes"]'); await inp.waitFor({ timeout: 20000 });
   const h0 = await page.evaluate(() => innerHeight), dpr = await page.evaluate(() => devicePixelRatio);
-  adb("shell uiautomator dump /sdcard/ui.xml"); const ui = adb("shell cat /sdcard/ui.xml");
+  // the dump waits for a still screen; a moving Fuego or a slow emulator can refuse it once
+  for (let i = 0; ; i++) { try { adb("shell uiautomator dump /sdcard/ui.xml"); break; } catch (e) { if (i > 3) throw e; await sleep(3000); } }
+  const ui = adb("shell cat /sdcard/ui.xml");
   const wv = ui.match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
   check(wv, "no WebView in the screen dump");
   const box = await inp.boundingBox();
