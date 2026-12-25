@@ -182,7 +182,7 @@ const SYN: string[][] = [
 const SYN_MAP = new Map<string, string[]>();
 for (const g of SYN) for (const w of g) SYN_MAP.set(fold(w), g.map(fold).filter((x) => x !== fold(w)));
 const SYN_RE: [RegExp, string[]][] = [...SYN_MAP].filter(([k]) => k.length > 2).map(([k, a]) => [new RegExp(`(^|[^\\p{L}])${k}(?=[^\\p{L}]|$)`, "u"), a]);
-const stem = (t: string) => t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
+const stem = (t: string) => /^(tomat|potat)oe$/.test(t) ? t.slice(0, -1) : t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
 let VOCAB: Set<string> | null = null;
 function vocab() {
   if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); }
@@ -258,8 +258,7 @@ export function filtered(ui: Filter): Recipe[] {
         let sc = 0, ok = toks.length > 0;
         for (const [k, t] of toks.entries()) {
           const o = t.includes("|") ? t.split("|") : [t], has = (h: string) => o.some((x) => h.includes(x)); // "cookies": cookie or cooky
-          const whole = words[n][k].test(r.tl) ? 0 : 2;
-          if (o.some((x) => r.tl.startsWith(x))) sc += 6 - whole; else if (has(r.tl)) sc += 4 - whole; else if (has(r.hay)) sc += 2;
+          if (has(r.tl)) sc += (o.some((x) => r.tl.startsWith(x)) ? 6 : 4) - (words[n][k].test(r.tl) ? 0 : 2); else if (has(r.hay)) sc += 2;
           else if (r.lines.some((l) => has(prodHay[l[0]]))) sc += 1; else { ok = false; break; }
         }
         const both = near2[n];

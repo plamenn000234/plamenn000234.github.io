@@ -211,6 +211,8 @@ header.top { view-transition-name: bar; } .tabs.bottom { view-transition-name: t
 html.cooking nav.tabs, html.cooking header.top { display: none; }
 html.cooking .tbar { z-index: 55 !important; bottom: calc(var(--sab) + 96px) !important; }
 html.cooking body { overflow: hidden; }
+/* cooking a set step by step on a phone: the step has the whole screen, the way back is on the band and "Done" stays under the thumb */
+@media (max-width: 699px) { html.stepping nav.tabs, html.stepping header.top { display: none; } html.stepping .mast { padding-top: calc(var(--sat) + 14px); } }
 html.served .tbar { display: none !important; }
 /* phone keyboard open: no bottom tabs (App.svelte kbCheck), bars that sat above them drop to the edge */
 html.kb { --tabh: 0px; }

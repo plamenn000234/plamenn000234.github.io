@@ -18,6 +18,10 @@ describe("search synonyms", () => {
   it("keeps the query as typed first", () => {
     expect(queryAlts("parmesan foam")[0]).toEqual(["parmesan", "foam"]);
   });
+  it("reads tomatoe and potatoe as one tomato, one potato", () => {
+    expect(queryAlts("tomatoe soup")[0]).toEqual(["tomato", "soup"]);
+    expect(queryAlts("potatoes")[0]).toEqual(["potato"]);
+  });
 });
 
 describe("how people at home type", () => {

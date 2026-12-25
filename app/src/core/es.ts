@@ -2264,6 +2264,7 @@ export const ES: Record<string, string> = {
 "Done, start": "Hecho, poner",
 "Done, no timer": "Hecho, sin temporizador",
 "Step back": "Paso anterior",
+"You stopped at this step": "Lo dejaste en este paso",
 "Cool the pots within 2 hours: spread the food in shallow boxes, lids off until it stops steaming.": "Enfría las ollas en menos de 2 horas: reparte la comida en recipientes bajos, sin tapa hasta que deje de humear.",
 "Two days go in the fridge, later evenings in the freezer. Write the day on every box.": "Dos días van a la nevera, las noches siguientes al congelador. Escribe el día en cada recipiente.",
 "Boxes and labels": "Recipientes y etiquetas",

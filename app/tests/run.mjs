@@ -123,6 +123,14 @@ await test("tools compute: salt 1000 g at 2 % = 20 g", async () => {
   const v = await p.locator(".outs b").first().innerText(); assert(/^20\b/.test(v), "got " + v);
 });
 
+await test("search: one letter is not a search, the words are searched after a short stop, Clear brings the page back", async () => {
+  const p = await page(); await p.goto(BASE + "#recipes"); await ready(p); const f = p.locator("input[aria-label='Search recipes']");
+  await f.pressSequentially("b"); await p.waitForTimeout(400); assert(await p.locator(".empty").count() === 0 && /collections/.test(await p.locator(".count.note").innerText()), "one letter opened a list");
+  await f.pressSequentially("eef stew", { delay: 30 }); await p.waitForSelector("a.row"); assert(/beef|stew/i.test(await p.locator("a.row").first().innerText()), "wrong first card");
+  await f.fill("tomatoe soup"); await f.press("Enter"); await p.waitForFunction(() => /tomato/i.test(document.querySelector("a.row")?.innerText ?? ""));
+  await p.click("button[aria-label='Clear']"); assert(await f.inputValue() === "", "text stays"); await p.waitForFunction(() => /collections/.test(document.querySelector(".count.note")?.innerText ?? "")); await p.close();
+});
+
 let rid = "43fc74fc"; // so a part of the run (ONLY, SHARD) has a card too
 await test("recipe workbench: scale, add to order, supplier list", async () => {
   const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
@@ -370,6 +378,8 @@ await test("cook mode: steps, swipe keys, ingredients, exit", async () => {
   await p.keyboard.press("ArrowRight"); await p.waitForSelector("text=/Step 2 of/i");
   await p.click("button[aria-label='Ingredients']"); await p.waitForSelector(".cook .ing li");
   await p.click("text=Back to the steps"); await p.keyboard.press("Escape"); await p.waitForSelector(".ing li");
+  // a call in the middle: the step is still there, also after the app was closed; a finished dish starts from the top
+  await p.goto(BASE + "#cook-" + id); await p.reload(); await p.waitForSelector("text=/Step 2 of/i"); await p.keyboard.press("ArrowLeft"); await p.waitForSelector("text=/Step 1 of/i"); await p.goto(BASE + "#r-" + id); await p.goto(BASE + "#cook-" + id); await p.waitForSelector("text=/Step 1 of/i"); await p.keyboard.press("Escape"); await p.waitForSelector(".ing li");
   assert(!(await p.evaluate(() => document.documentElement.classList.contains("cooking"))), "cooking class left");
   assert(p.errors.length === 0, p.errors.join("; ")); if (SHOTS) await p.screenshot({ path: SHOTS + "/cook.png" });
 });
@@ -658,10 +668,12 @@ await test("ready sets: pick one for 3 people, plan, shopping, cook by the minut
   const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.people === 3 && w.set === "comfort" && w.items.length === 3 && w.items.every((x) => x.s === 1), "set not in the week: " + JSON.stringify(w));
   await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); assert(await p.locator("text=Check at home").count() === 1, "no list of what is at home"); await noHScroll(p);
   await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await noHScroll(p);
+  // on a phone the step has the whole screen, and "Done" is in sight without scrolling
+  const seen = () => p.evaluate(() => { const r = document.querySelector(".ab .btn").getBoundingClientRect(); return scrollY === 0 && r.bottom <= innerHeight && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest(".ab .btn") !== null; }); await p.setViewportSize({ width: 360, height: 600 }); await p.waitForTimeout(350); assert(await seen() && !(await p.locator("nav.tabs.bottom").isVisible()), "Done is out of sight"); await p.setViewportSize({ width: 390, height: 844 });
   let n = 0; while (!(await p.locator("h1:has-text('All cooked')").count()) && n++ < 40) { await p.locator(".hang .btn.pri").click(); await p.waitForTimeout(60); }
   // the timers stand on the wall above the step; nothing floats over the next button
   assert(await p.locator(".trow li").count() > 2 && await p.locator(".tbar").count() === 0, "the timers of the session"); await noHScroll(p);
-  assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(p.errors.length === 0, p.errors.join("; "));
+  assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(await p.locator("nav.tabs.bottom").isVisible(), "the tabs do not come back"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("wide window: the set, the list and the step stand in two columns, the bar stays on the page", async () => {
