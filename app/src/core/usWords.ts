@@ -16,6 +16,7 @@ const W: [RegExp, string][] = [
   [/flaked almonds/gi, "sliced almonds"], [/ground almonds/gi, "almond flour"], [/sultanas/gi, "golden raisins"], [/wholegrain/gi, "whole-grain"], [/\bfilo\b/gi, "phyllo"], [/, stoned/gi, ", pitted"],
   [/lasagne/gi, "lasagna"], [/oat flapjacks/gi, "chewy oat bars"], [/^chips\b/gi, "fries"], [/\bhot grill\b/gi, "hot broiler"],
   [/\btray(s?)\b/gi, "sheet pan$1"], [/\btin\b/gi, "pan"], [/lengthways/gi, "lengthwise"], [/favourite/gi, "favorite"], [/coeliac/gi, "celiac"], [/icing sugar/gi, "powdered sugar"], [/paper cases/gi, "paper liners"], [/desiccated coconut/gi, "unsweetened shredded coconut"], [/\bpitta\b/gi, "pita"], [/colour/gi, "color"], [/flavour/gi, "flavor"], [/sulphite/gi, "sulfite"],
+  [/\b1-litre\b/gi, "1-quart"], [/\bboth minces\b/gi, "both ground meats"], [/\bto the boil\b/gi, "to a boil"], [/black treacle or molasses/gi, "molasses"], [/\b(black )?treacle\b/gi, "molasses"], [/shortcrust pastry, ready-rolled/gi, "pie crust, store-bought"], [/shortcrust pastry/gi, "pie crust"], [/puff pastry, ready-rolled/gi, "puff pastry, store-bought sheet"], [/ready-rolled/gi, "store-bought"],
 ];
 const seen = new Map<string, string>();
 /** An English home text for this kitchen: unchanged in Europe and the UK, in American words in the US. */

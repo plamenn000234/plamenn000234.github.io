@@ -6,12 +6,11 @@
   import { loc } from "../core/home";
   import { dayOf, isOver, plainName } from "../core/week";
   import { router } from "../core/router.svelte";
-  import { toast } from "../core/ui.svelte";
   let all = $state(false), arm = $state("");
   const names = (p: PastWeek) => p.items.map((x) => { const h = x.s && home.d?.r[x.id], r = byId.get(x.id); return h ? loc(h.n, lang.v) : r ? plainName(r)[0] : ""; }).filter(Boolean).join(", ");
   function again(p: PastWeek) {
     if (wk.v.items.length && !isOver(wk.v) && arm !== p.start) { arm = p.start; setTimeout(() => (arm = ""), 4000); return; }
-    cookAgain(p); toast.show(tx("Your week is set")); router.go("#week");
+    cookAgain(p); router.go("#week");
   }
 </script>
 {#if weeks.v.length}<section class="pw"><h2>{tx("Cooked before")}</h2>

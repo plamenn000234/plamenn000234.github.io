@@ -12,7 +12,9 @@ export type HomeStep = [act: number, wait: number, oven: number, par: number, in
 export interface HomeDish { k: string; art: string; n: [string, string]; i: HomeIng[]; s: HomeStep[]; e: [string, string]; d: [string, string] | null; l: [string, string] | null; al: number[]; dt: number; /** meats and alcohol in it: p pork, b beef, l lamb, c chicken and turkey, f fish, a alcohol */ m: string; nu: [number, number, number, number]; fz: number; /** b breakfast, s something sweet: goes beside a week of dinners, not in place of one */ c?: "b" | "s"; /** hours in the fridge when the card allows more than two days */ kp?: number; /** sides that suit it, the usual one first */ sd?: string[] }
 export interface HomeSet { id: string; n: [string, string]; x: [string, string]; r: [string, string, string] }
 /** `r` by library card id, `sd` = quick sides cooked that evening, by slug. */
-export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish> }
+/** 52 weeks: which set belongs to which ISO week, north and south of the equator; `w` = the occasion of a week in the year `yr`. */
+export interface YearPlan { yr: number; n: string[]; s: string[]; w: Record<string, [string, string]>; wn?: Record<string, [string, string]>; ws?: Record<string, [string, string]> }
+export interface HomeData { sets: HomeSet[]; r: Record<string, HomeDish>; sd: Record<string, HomeDish>; y?: YearPlan }
 
 /** The recipes are written for this many portions. */
 export const BASE = 4;
@@ -44,8 +46,11 @@ const WORD: Record<string, [one: string, many: string, uno: string, muchos: stri
   cup: ["cup", "cups", "taza", "tazas"], quart: ["quart", "quarts", "cuarto de galón", "cuartos de galón"], large: ["large", "large", "grande", "grandes"], small: ["small", "small", "pequeño", "pequeños"], cm: ["cm", "cm", "cm", "cm"], pc: ["", "", "", ""],
 };
 const five = (x: number) => (x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x)));
+/** Spanish writes decimals with a comma: "1,25 kg". */
+export const comma = (s: string, l: Lang) => (l === "es" ? s.replace(/(\d)\.(?=\d)/g, "$1,") : s);
 /** An amount in kitchen words: "2 cloves", "1½ tbsp", "350 ml". Whole things are bought and cut in halves, spoons in quarters. */
-export function amount(q: number, u: string, l: Lang): string {
+export const amount = (q: number, u: string, l: Lang): string => comma(amount0(q, u, l), l);
+function amount0(q: number, u: string, l: Lang): string {
   if (!q) return "";
   if (region() === "us" && ["ml", "l", "g", "cm"].includes(u)) return usAmount(q, u, l);
   if (u === "l" && q < 1) { q *= 1000; u = "ml"; }
@@ -72,7 +77,8 @@ function usAmount(q: number, u: string, l: Lang): string {
   return n + " " + WORD[w][(l === "es" ? 2 : 0) + (/^(1|½|¼|¾)$/.test(n) ? 0 : 1)];
 }
 /** One ingredient row as two texts: what to measure, and the weight beside it ("" when the first already says it). */
-export function ingText(x: HomeIng, f: number, l: Lang): [string, string] {
+export function ingText(x: HomeIng, f: number, l: Lang): [string, string] { const [a, b] = ingText0(x, f, l); return [comma(a, l), comma(b, l)]; }
+function ingText0(x: HomeIng, f: number, l: Lang): [string, string] {
   const [a, g] = ingAmount(x, f, l), us = region() === "us", lb = usWeight(x[0] * f);
   // nobody counts out 24 spoons of sugar: over 8 it is weighed, and in the US measured in cups
   const sp = x[1] * f / (x[2] === "tsp" ? 3 : x[2] === "tbsp" ? 1 : Infinity);
@@ -95,7 +101,9 @@ export const fill = (s: string, f: number, l: Lang) => s.replace(/\{([\d.]*[½¼
 
 /* ---------- one shopping list ---------- */
 /** `id` = the line comes from library cards only and is ticked under this key. */
-export interface ShopLine { id?: string; k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string }
+export interface ShopLine { id?: string; k: string; sec: number; en: string; es: string; g: number; q: number; u: string; fl: string; /** the same in teaspoons, when every dish measures it with a spoon */ sp?: number; /** the weight of one bunch, for vegetables sold that way: chard, spring onions (herbs: 30 g) */ bw?: number }
+const bunches = (e: ShopLine) => (e.bw ? Math.ceil(e.g / e.bw - 0.1) : Math.max(1, Math.round(e.g / 30)));
+const TSP: Record<string, number> = { tsp: 1, tbsp: 3, pinch: 1 / 16 };
 /** Two spoons of lemon juice are bought as a lemon, about 30 g of juice in one; a strip of orange peel is an orange. */
 const whole = (x: HomeIng): HomeIng => { if (x[5] === "Orange peel") return [x[0], 1, "", x[3], x[4], "Orange", "Naranja"]; const m = /^(Lemon|Lime) juice$/.exec(x[5]); return m ? [x[0], x[0] / 30, "", x[3], x[4], m[1], m[1] === "Lime" ? "Lima" : "Limón"] : x; };
 /** "Onion, medium", "Onions" and "Onion, small" are one line in the shop. */
@@ -106,9 +114,9 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
   for (const { dish, p } of list) for (const row of dish.i) {
     const [g, q, u0, fl, sec, en, es] = whole(row);
     const k = prodKey(en);
-    const f = p / BASE, u = u0 === "large" || u0 === "small" ? "" : u0, e = acc.get(k);
-    if (!e) { acc.set(k, { k, sec, en: en.replace(/, (medium|small bunch|cleaned)$/, ""), es: es.replace(/ (medianas?)$|, manojo pequeño$/, ""), g: g * f, q: q * f, u, fl }); continue; }
-    e.g += g * f; e.q = e.u === u && e.q ? e.q + q * f : 0;
+    const f = p / BASE, u = u0 === "large" || u0 === "small" ? "" : u0, e = acc.get(k), sp = q * f * (TSP[u] || 0), bw = u === "bunch" && g / q > 40 ? g / q : 0;
+    if (!e) { acc.set(k, { sp, bw, k, sec, en: en.replace(/, (medium|small bunch|cleaned)$/, ""), es: es.replace(/ (medianas?)$|, manojo pequeño$/, ""), g: g * f, q: q * f, u, fl }); continue; }
+    e.sp = e.sp && sp ? e.sp + sp : 0; e.g += g * f; e.q = e.u === u && e.q ? e.q + q * f : 0;
     if (!fl.includes("p")) e.fl = e.fl.replace("p", "");
   }
   // nobody buys two hard cheeses for one week: with Parmesan on the list, the vegetarian one joins it
@@ -120,14 +128,23 @@ export function shopping(list: { dish: HomeDish; p: number }[]): { secs: ShopLin
   secs.forEach((s) => s.sort(by)); home.sort(by); return { secs, home };
 }
 /** What to take from the shelf: whole cans, whole onions, else grams rounded up. */
-export function buyText(e: ShopLine, l: Lang): string {
+export const buyText = (e: ShopLine, l: Lang): string => comma(buyText0(e, l), l);
+const spoons = (t: number, l: Lang) => t < 0.2 ? amount(1, "pinch", l) : t <= 2.5 ? amount(Math.ceil(t * 4 - 0.01) / 4, "tsp", l) : amount(Math.ceil(t / 1.5 - 0.01) / 2, "tbsp", l);
+function buyText0(e: ShopLine, l: Lang): string {
   const us = region() === "us", up = (g: number) => us ? usWeight(g, true) || frac(g / 28.35, 0.5) + " oz" : (g >= 1000 ? (Math.ceil(g / 50) / 20).toLocaleString("en") + " kg" : (g >= 100 ? Math.ceil(g / 10 - 1e-6) * 10 : g < 5 && e.id ? Math.max(1, Math.round(g)) : Math.ceil(g / 5 - 1e-6) * 5) + " g");
-  if (e.u === "bunch") return amount(Math.max(1, Math.round(e.g / 30)), "bunch", l);
+  // at home nobody weighs a bay leaf or two spoons of oil: the cook looks whether that much is left in the jar
+  if (e.fl.includes("p")) {
+    if (e.u === "pc" && e.q) return String(Math.ceil(e.q - 1e-6));
+    if (e.sp && e.sp <= 24) return spoons(e.sp, l);
+  }
+  if (e.u === "bunch") return amount(bunches(e), "bunch", l);
   if (e.u === "ml" && e.q) return e.q >= 1000 && !us ? Math.round(e.q / 100) / 10 + " l" : amount(e.q, "ml", l);
+  // a jar at home may still have three spoons of soy sauce in it: the spoons first, the weight for choosing a jar
+  if ((e.sec === 5 || e.sec === 6) && e.sp && e.sp <= 24) return spoons(e.sp, l) + (e.g < 10 ? "" : " (" + up(e.g) + ")");
   if (!e.q || ["tbsp", "tsp", "cm", "pinch", "g", "square"].includes(e.u)) return e.q && (e.u === "square" || e.u === "cm") ? amount(e.q, e.u, l) : up(e.g);
   const n = Math.ceil(e.q - 1e-6);
   if (e.k === "lemon" || e.k === "lime" || e.k === "orange") return String(n);
-  return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : /^(egg|egg yolk|egg white|corn tortilla)$/.test(e.k) || !e.g ? String(n) : n + " (" + up(e.g) + ")";
+  return ["can", "bunch", "sprig", "bottle", "stick", "clove", "leaf", "slice"].includes(e.u) ? amount(n, e.u, l) : /^(egg|egg yolk|egg white|corn tortilla)$/.test(e.k) || e.g < n * 7 ? String(n) : n + " (" + up(e.g) + ")";
 }
 
 /** Beef, chicken and vegetable stock in one week: nobody needs three boxes. (Fish stock stays: it is another taste and another allergen.) */
@@ -136,7 +153,7 @@ export const manyStocks = (secs: ShopLine[][]) => secs.flat().filter((e) => /(?<
 /** What stays after the week: part of an opened can, or most of a bunch of herbs (a bunch is about 30 g). */
 export interface Leftover { e: ShopLine; left: number }
 export const leftovers = (secs: ShopLine[][]): Leftover[] => secs.flat().flatMap((e) => {
-  const left = e.u === "can" && e.q ? Math.ceil(e.q - 1e-6) - e.q : e.u === "bunch" ? Math.max(1, Math.round(e.g / 30)) - e.g / 30 : 0;
+  const left = e.u === "can" && e.q ? Math.ceil(e.q - 1e-6) - e.q : e.u === "bunch" ? bunches(e) - e.g / (e.bw || 30) : 0;
   return left >= (e.u === "bunch" ? 0.5 : 0.2) ? [{ e, left }] : [];
 });
 
@@ -179,8 +196,12 @@ export function session(dishes: HomeDish[]): Session {
     }
     soft[best] = end; own[best] = end + s[1]; hard[best] = Math.max(hard[best], end + s[1]); next[best]++; now = end;
   }
-  const ovens: { at: number; t: number }[] = [];
-  for (const j of jobs) if (j.oven && ovens[ovens.length - 1]?.t !== j.oven) ovens.push({ at: Math.max(0, j.at + j.act - 15), t: j.oven });
+  // the oven is turned a quarter of an hour ahead, but never under a dish that still bakes at the temperature before
+  const ovens: { at: number; t: number }[] = []; let free = 0;
+  for (const j of jobs) if (j.oven) {
+    if (ovens[ovens.length - 1]?.t !== j.oven) ovens.push({ at: Math.max(0, free, j.at + j.act - 15), t: j.oven });
+    free = Math.max(free, j.at + j.act + j.wait);
+  }
   return { jobs, total: Math.max(0, ...hard), hands: jobs.reduce((a, j) => a + j.act, 0), ovens };
 }
 export const clock = (m: number) => Math.floor(m / 60) + ":" + String(Math.round(m % 60)).padStart(2, "0");

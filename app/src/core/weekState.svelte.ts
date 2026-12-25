@@ -1,10 +1,11 @@
 // The cook's week (bb-week): saved on the device and synced like orders.
 import { Persisted, KEYS } from "./store.svelte";
 import { byId, detail, type Detail, type Recipe } from "./catalog";
-import { asHome, isOver, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
+import { asHome, iso, isOver, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
 import { addLib } from "./libShop";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
+import { cookedYear, isSouth } from "./year";
 import { tally } from "./kitchen.svelte";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
@@ -29,10 +30,12 @@ freshStart();
 export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
 export const weeks = new Persisted<PastWeek[]>(KEYS.weeks, []);
 if (!Array.isArray(weeks.v)) weeks.v = [];
+/** The year so far: weeks cooked before and the one on the table now. */
+export const cooked = () => cookedYear([...(wk.v.items.length && offset(wk.v.start) >= 1 ? [wk.v] : []), ...weeks.v], iso(new Date()));
 /** Called before another week takes the place of this one. A week counts from the day after its cooking day. */
 function keepWeek() {
   const { start, people, set, items } = JSON.parse(JSON.stringify(wk.v)) as WeekPlan;
-  if (items.length && offset(start) >= 1) weeks.set([{ start, people, set, items }, ...weeks.v.filter((x) => x.start !== start)].slice(0, 12));
+  if (items.length && offset(start) >= 1) weeks.set([{ start, people, set, items }, ...weeks.v.filter((x) => x.start !== start)].slice(0, 60)); // a year of weeks, for "12 of 52 cooked"
 }
 /** What was added by hand and not bought yet moves to the next week's list, and so does the link of a shared one. */
 const setWeek = (w: WeekPlan) => { keepWeek(); const own = (wk.v.own || []).filter((n) => !wk.v.done.includes("o:" + n)); wk.set({ ...w, ...(own.length ? { own } : {}), ...(wk.v.sh ? { sh: JSON.parse(JSON.stringify(wk.v.sh)) } : {}) }); };
@@ -44,6 +47,9 @@ export const recentIds = () => weeks.v.slice(0, 3).flatMap((x) => x.items.map((y
 /** What nobody at this table eats (bb-eat): sets, swaps and ideas keep to it. */
 export const eat = new Persisted<Eat>(KEYS.eat, NO_EAT);
 eat.v = cleanEat(eat.v);
+
+/** Winter in July: the year of dinners starts half a year later there (bb-south). Guessed from the time zone until somebody says otherwise. */
+export const south = new Persisted<boolean>(KEYS.south, isSouth());
 
 /** The ready sets and home recipes, once a screen or the week needs them. */
 class Home { d = $state.raw<HomeData | null>(null); failed = $state(false); async load() { try { return (this.d ||= await loadHome()); } catch (e) { this.failed = true; throw e; } }

@@ -1,6 +1,7 @@
 // Interface language: English (default) or Spanish. The Spanish words live in es.ts, loaded only when needed.
 // t("English text") returns the Spanish text when the app is in Spanish and a translation exists, else the English.
 // A device setting (cs-lang, outside bb-*): it is not part of backups or sync.
+import { region } from "./region";
 const K = "cs-lang";
 export type Lang = "en" | "es";
 function first(): Lang {
@@ -30,5 +31,7 @@ export function tp(s: string): string {
 export const spoonText = (s: string) => (lang.v === "es" ? s.replace("tbsp", "cda").replace("tsp", "cdta").replace("a pinch", "una pizca").replace("clove", "diente").replace("stick", "rama") : s);
 /** Spanish writes weekdays in lower case; at the start of a line they take a capital. */
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-/** Locale for day and month names in the interface (numbers stay in the English kitchen format). */
-export const dloc = () => (lang.v === "es" ? "es-ES" : "en-GB");
+/** Locale for dates and hours in the interface: "24 December, 20:51", in the US "December 24, 8:51 PM". */
+export const dloc = () => (lang.v === "es" ? "es-ES" : region() === "us" ? "en-US" : "en-GB");
+/** A count for people: 8,734, in Spanish 8734 (a comma would read as a decimal there). The tools keep the English kitchen format. */
+export const nf = (n: number) => n.toLocaleString(dloc());

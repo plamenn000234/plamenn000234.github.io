@@ -292,6 +292,42 @@ await test("a cook from before 2.6 (data still at the old address) gets it after
   check(/name="moved" value="true"/.test(p), "not marked as moved: " + p);
 });
 
+// The home role on five screens: real Android font, bars and WebView, one start per size. Every screen is measured
+// (nothing wider than the screen, nothing under the bottom menu's edge) and photographed for a look.
+// The emulator caps a side at 1920 px (three times its own screen), so big screens are given in fewer pixels at a lower
+// density: 360 × 640, 411 × 890, 448 × 960, 800 × 1280 and 1280 × 800 in the app's own units.
+const DEVICES = [["small", "720x1280", 320, "1.3"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
+for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} device (${size}, letters ×${font}): the year, a set in the week, the list, a dish`, async () => {
+  adb(`shell wm size ${size}`); adb(`shell wm density ${dpi}`); adb(`shell settings put system font_scale ${font}`); await sleep(2500);
+  page = await connect(start()); await sleep(1000);
+  await page.evaluate(() => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-tour3", "1"); localStorage.removeItem("bb-week"); location.hash = "#tools"; location.reload(); });
+  await sleep(4000);
+  const bad = [];
+  const see = async (n, hash, sel) => {
+    if (hash) await page.evaluate((h) => { location.hash = h; }, hash);
+    await page.waitForFunction((q) => !!document.querySelector(q), sel, { timeout: 20000 }).catch(() => { throw new Error(n + ": no " + sel); }); await sleep(900);
+    const r = await page.evaluate(() => { const w = innerWidth, out = [...document.querySelectorAll("main *")].filter((e) => { const b = e.getBoundingClientRect(); if (!b.width || b.right <= w + 1) return false; for (let q = e.parentElement; q; q = q.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(q).overflowX)) return false; return true; }); return { w, h: innerHeight, sw: document.documentElement.scrollWidth, out: out.slice(0, 3).map((e) => e.tagName + "." + e.className) }; });
+    if (r.sw > r.w || r.out.length) bad.push(n + " " + JSON.stringify(r));
+    shot(`home-${name}-${n}.png`); return r;
+  };
+  const r = await see("year", "#year", ".mt li");
+  // the page must fill the screen between the status bar and the navigation bar, not only a part of it
+  const want = size.split("x")[1] * 160 / dpi, sees = () => adb("shell dumpsys input_method").match(/mInputShown=\w+/)?.[0];
+  console.log(`     page ${r.w} × ${r.h} on a screen ${want.toFixed(0)} high, ${sees()}`);
+  if (r.h < want * 0.85) { console.log("     " + adb("shell dumpsys window displays").match(/init=.*cur=\S+.*/)?.[0]); bad.push(`the page is ${r.h} high on a screen of ${want.toFixed(0)}`); }
+  await page.evaluate(() => document.querySelector(".tk .btn").click()); await page.waitForFunction(() => location.hash === "#week", null, { timeout: 10000 });
+  await see("week", "", ".segw");
+  await page.evaluate(() => { const b = [...document.querySelectorAll(".segw button")].find((x) => /^Shopping/.test(x.textContent.trim())); b.click(); });
+  await see("list", "", "main input[type=checkbox], main li button");
+  await see("today", "#today", ".yl");
+  await see("set", "#set-" + await page.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set), ".dl a[href^='#h-']");
+  await see("dish", await page.evaluate(() => document.querySelector(".dl a[href^='#h-']").getAttribute("href")), "ol");
+  await see("dinners", "#dinners", "main li");
+  check(!bad.length, "does not fit the screen: " + bad.join("; ").slice(0, 400));
+});
+adb("shell wm size reset"); adb("shell wm density reset"); adb("shell settings put system font_scale 1.0"); await sleep(2000);
+try { page = await connect(start()); } catch {}
+
 await test("screenshots to look at (orange status bar, light bottom)", async () => {
   await page.screenshot({ path: "cap-shots/final.png" });
   adb("shell screencap -p /sdcard/full.png"); adb("pull /sdcard/full.png cap-shots/full-screen.png");

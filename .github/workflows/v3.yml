@@ -34,7 +34,7 @@ jobs:
       - name: Week-planning data of the cards is up to date
         run: python3 ../tools/week_data.py --check
       - name: Ready sets match their source texts
-        run: python3 ../tools/build_sets.py --check
+        run: python3 ../tools/build_sets.py --check && python3 ../tools/year_check.py
       - name: Holiday data for the website is up to date
         run: (cd .. && node tools/export_site_data.mjs) && git diff --stat --exit-code -- ../tools/site-data || (echo "Run 'node tools/export_site_data.mjs' and commit tools/site-data." && exit 1)
       - name: Website for toquebook.app builds

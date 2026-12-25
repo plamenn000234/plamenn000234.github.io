@@ -49,13 +49,15 @@ export function usWeight(g: number, r: Region = region()) {
   if (r !== "us" || !isFinite(g) || g < 28) return "";
   return g >= 453.6 ? n1(g / 453.592) + " lb" : n1(g / 28.3495) + " oz";
 }
-/** Home texts in the US: °F beside °C and inches beside centimetres ("3 cm (1¼ in)"). */
+/** Home texts in the US: °F with °C beside it, inches with centimetres beside them. */
 export function withUS(text: string, r: Region = region()) {
   if (r !== "us" || !text) return text;
   // oven dials go in steps of 25 °F; dishes are sold in whole inches
   const oven = text.replace(/\b(1[4-9]\d|2\d\d)\s*°C(?!\s*\()/g, (m, c: string) => `${m} (${Math.round(toF(Number(c)) / 25) * 25} °F)`).replace(/(\d+) × (\d+) cm\b(?!\s*\()/g, (m, a: string, b: string) => `${m} (${Math.round(Number(a) / 2.54)} × ${Math.round(Number(b) / 2.54)} in)`);
-  return withF(oven, r).replace(/(\d+(?:[.,]\d+)?)(?: (to|a) (\d+))? cm\b(?!\s*\()/g, (m, a: string, _, b?: string) => m + " (" + inches(parseFloat(a.replace(",", "."))) + (b ? "–" + inches(Number(b)) : "") + " in)")
+  const both = withF(oven, r).replace(/(\d+(?:[.,]\d+)?)(?: (to|a) (\d+))? cm\b(?!\s*\()/g, (m, a: string, _, b?: string) => m + " (" + inches(parseFloat(a.replace(",", "."))) + (b ? "–" + inches(Number(b)) : "") + " in)")
     .replace(/(?:\d+–)?(\d+) mm\b(?!\s*\()/g, (m, a: string) => m + " (" + (Number(a) < 5 ? "⅛" : inches(Number(a) / 10)) + " in)");
+  // the dial and the ruler of an American kitchen come first: "350 °F (180 °C)", "1¼ in (3 cm)"
+  return both.replace(/(-?\d[\d.,–×-]*(?: (?:to|a|×) [\d.,]+)?\s*(?:°C|cm|mm)) \(([^()]*(?:°F|in))\)/g, "$2 ($1)").replace(/\b([Aa]) (?=(?:8|11|18)\b)/g, "$1n ");
 }
 /** Centimetres as inches in quarters: 3 -> "1¼" */
 export function inches(cm: number) { const q = Math.max(1, Math.round((cm / 2.54) * 4)), w = Math.floor(q / 4); return (w || q % 4 === 0 ? String(w) : "") + ["", "¼", "½", "¾"][q % 4]; }

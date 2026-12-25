@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, nf } from "../core/i18n.svelte";
   // Welcome tour: two questions on the first start. Where do you cook? Then the people at home, or your station at work. Swipe, arrows or the buttons move between them.
   import Fuego from "./Fuego.svelte";
   import FuegoArt from "./FuegoArt.svelte";
@@ -61,7 +61,7 @@
         {#if !last}<h2>{tx("Where do you cook?")}</h2>
           <div class="wh"><button class="home" onclick={() => choose("home")}><img src="{ROOT}img/dish/potjie.webp" alt="" width="84" height="84" /><span><b>{tx("At home")}</b><small>{tx("Dinners for the week: one shopping list, one cooking session, boxes with the day on them")}</small></span></button>
           <button class="work" onclick={() => choose("work")}><img src="{ROOT}img/dish/cloche.webp" alt="" width="84" height="84" /><span><b>{tx("At work")}</b><small>{tx("Grams for any number of guests, orders, prep plans, costs, food safety logs")}</small></span></button></div>
-          <p class="hint">{R.length.toLocaleString("en")} {tx("recipes in both. You can change this in Settings.")}</p>
+          <p class="hint">{nf(R.length)} {tx("recipes in both. You can change this in Settings.")}</p>
         {:else if place === "home"}<h2>{tx("How many people do you cook for?")}</h2>
           <div><Stepper min={1} max={12} label="People" bind:value={people} /></div>
           <h2 class="q2">{tx("What don't you eat?")}</h2><EatPick />

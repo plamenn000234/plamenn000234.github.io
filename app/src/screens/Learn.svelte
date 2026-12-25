@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, nf } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
   import Icon from "../ui/Icon.svelte";
   // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
@@ -46,7 +46,7 @@
       <div class="mbar" aria-hidden="true" style="--n:{LD.mods.length}">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
         <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="{tx("Daily goal")} {gl}/{GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>{tx("today")}</small></span></div></div>
-      <div class="xp"><b class="num">{X.toLocaleString("en")}</b> {tx("XP")}{#if rk.next}<span>{" · " + rk.toNext.toLocaleString("en") + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
+      <div class="xp"><b class="num">{nf(X)}</b> {tx("XP")}{#if rk.next}<span>{" · " + nf(rk.toNext) + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
       <div class="bar" role="progressbar" aria-label={tx("To the next rank")} aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
       <div class="ladder">{#each RANKS as r, i}<span class:on={i === rk.i}>{r[1]}</span>{/each}</div>{/if}
       <div><small>{#if gm}{done} {tx("of")} {all} {tx("lessons ·")}{" "}{/if}{nPass} {tx("of")} {LD.mods.length} {tx("tests passed")}</small></div>

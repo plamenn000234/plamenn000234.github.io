@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cap, t as tx, lang, dloc } from "../core/i18n.svelte";
+  import { cap, t as tx, lang, dloc, nf } from "../core/i18n.svelte";
   // The first screen at home: what is for dinner today, the ready sets, and the whole library by dish.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -13,8 +13,9 @@
   import { recipeOfDay } from "../core/daypick";
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
-  import { eat, home, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
+  import { cooked as cookedWeeks, eat, home, nextStart, south, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
+  import { plusDays, yearWeeks } from "../core/year";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, dayTitle, isOver, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
@@ -45,6 +46,7 @@
   const cookDay = $derived(dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long" }));
   const cooked = $derived(tasks.some((t) => t.kind === "cook" && t.r.home) && tasks.every((t) => t.kind !== "cook" || got.has(t.k)));
   function tick(k: string) { w.done = got.has(k) ? w.done.filter((x) => x !== k) : [...w.done, k]; wk.save(); }
+  const year = $derived(home.d ? yearWeeks(home.d, plusDays(nextStart(), 1), south.v, eat.v)[0] : undefined);
   let q = $state("");
   const go = (e: Event) => { e.preventDefault(); router.go("#recipes" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "")); };
   const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter(([i, n]) => n > 0 && i <= 9 && i !== 7).slice(0, 9);
@@ -58,7 +60,7 @@
 </script>
 <div class="page">
   <div class="mast"><p class="dt">{date}</p><h1>{weekday}</h1>
-    <form onsubmit={go} role="search"><label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} enterkeyhint="search" placeholder="{tx('Search')} {R.length.toLocaleString('en')} {tx('recipes')}" autocomplete="off" aria-label={tx("Search recipes")} /></label></form></div>
+    <form onsubmit={go} role="search"><label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} enterkeyhint="search" placeholder="{tx('Search')} {nf(R.length)} {tx('recipes')}" autocomplete="off" aria-label={tx("Search recipes")} /></label></form></div>
 
   <section class="ticket hang tk" class:wide={next.length > 0} aria-label={tx("Today")}><div class="mn">
     {#if live && tasks.length}
@@ -81,8 +83,10 @@
 
   {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 
+  {#if year}<section class="sec yl"><a class="ln" href="#year"><Icon name="week" size={20} /><span><b>{tx("52 weeks of dinners")}</b><small>{tx("Next week")}: {loc(year.s.n, lang.v)}</small></span><i class="num" aria-label="{cookedWeeks().n} {tx('of 52 weeks cooked')}">{cookedWeeks().n}/52</i><Icon name="fwd" size={16} /></a></section>{/if}
+
   {#if home.ready}<section class="sec"><div class="sec-h"><h2>{tx("Every recipe")}</h2><a href="#recipes">{tx("All recipes")}</a></div>
-    <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{n.toLocaleString("en")}</small></a>{/each}</div>
+    <div class="cat">{#each tiles as [i, n] (i)}<a href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="96" height="96" loading="lazy" /><b>{tx(COURSES[i][0])}</b><small>{nf(n)}</small></a>{/each}</div>
     <a class="ln" href="#recipes-have"><Icon name="kitchen" size={20} /><span><b>{tx("What can I cook?")}</b><small>{tx("Name what is in the fridge and see the recipes that use it")}</small></span><Icon name="fwd" size={16} /></a>
     {#if favs.v.length}<a class="ln" href="#recipes-fav"><Icon name="star" size={20} /><span><b>{tx("Favourites")}</b><small>{favs.v.length}</small></span><Icon name="fwd" size={16} /></a>{/if}
   </section>
@@ -97,7 +101,7 @@
 <style>
   .dt { color: var(--muted); font-size: 15px; font-weight: 500; } form { margin-top: 8px; }
   .sq { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-radius: var(--r-c); } .sq input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; outline: none; }
-  .tk { padding: 38px 20px 22px; } .tk, .mn { display: grid; gap: 18px; } .big { display: grid; gap: 8px; justify-items: start; } .big b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .big p { font-size: 16px; max-width: 44ch; } .big :global(.btn) { margin-top: 6px; min-height: 50px; font-size: 16px; }
+  .tk { padding: 38px 20px 22px; } .tk, .mn { display: grid; gap: 18px; } .big { display: grid; gap: 8px; justify-items: start; } .big b { font: 800 30px/1 var(--f-mark); letter-spacing: -.01em; } .big p { font-size: 16px; max-width: 44ch; } .big :global(.btn) { margin-top: 6px; max-width: 100%; min-height: 50px; font-size: 16px; }
   ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); } li > div { flex: 1; min-width: 0; padding: 12px 0; } li a { display: grid; gap: 2px; color: inherit; } li .sd { display: inline-block; padding: 9px 0; font-size: 15.5px; line-height: 1.35; font-weight: 600; } li .sd small { display: inline; margin-left: 8px; white-space: nowrap; font-weight: 400; } .al { min-height: 40px; display: inline-flex; align-items: center; color: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } li b { font: 600 18px/1.25 var(--f-display); } li small { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
   .ck { flex: none; width: 44px; min-height: 48px; margin-left: -8px; border: 0; background: none; display: grid; place-items: center; align-content: start; padding-top: 11px; } .ck i { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink); color: #fff; } .got .ck i { background: var(--ok); box-shadow: none; } .got b { color: var(--muted); text-decoration: line-through; }
   .nx { display: grid; gap: 8px; } .nx a { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 15.5px; min-height: 36px; } .nx small { margin-left: auto; color: var(--muted); font-size: 13px; }
@@ -105,5 +109,6 @@
   .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (max-width: 993px) { .gr > :global(:nth-child(3)) { display: none; } }
   .cat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; margin-bottom: 18px; } .cat a { display: grid; justify-items: center; text-align: center; color: var(--ink); } .cat img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .cat b { font: 600 14.5px/1.2 var(--f-display); } .cat small { font-size: 13px; color: var(--muted); }
   @media (min-width: 700px) { .cat { grid-template-columns: repeat(9, minmax(0, 1fr)); } .rl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .tk { max-width: 720px; } } @media (min-width: 981px) { .tk.wide { max-width: none; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; } .wide .nx { gap: 4px; } }
+  .yl i { font-style: normal; font-size: 15px; font-weight: 600; }
   .ln { display: flex; align-items: center; gap: 14px; padding: 12px 2px; color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); } .ln:first-child, .cat + .ln { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); } .ln span:not(:global(.dish)) { flex: 1; min-width: 0; display: grid; } .ln b { font: 600 16px/1.25 var(--f-display); } .ln small { font-size: 13.5px; color: var(--muted); } .ln > :global(svg:last-child) { color: var(--muted); }
 </style>

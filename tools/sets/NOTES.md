@@ -129,3 +129,53 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - stroganoff: stewing beef cooked for 1 hour 15 minutes instead of sirloin fried in minutes: it can be reheated. Mustard kept, sour cream goes in on the evening. A bigger portion than the card's 180 g.
 - toltott: ordinary red peppers, sour cream beside them (7).
 - borscht: 12 (sulphites) for the cider vinegar.
+
+## The year of dinners (13-year-spring-asia.txt, 14-year-world.txt, 15-year-home.txt), 25.12.2026
+
+- Freezer: `fz60` = 2 months at −18 °C, from the cold storage chart of foodsafety.gov (soups and stews 2 to 3 months, cooked meat 2 to 6 months), on the first two dishes of a set whose card says nothing. `st72` on japanesecurry (the card counts one day because of its rice, its own text gives 72 hours) and `st48` on turkeypie (the card's filling keeps 48 hours).
+- Portions are a dinner for an adult. Cards for a buffet, a soup cup or a tapa are smaller: asparagusquiche, minceborek, harira, pulledpork, bostonbeans, pistou, nutroast, turkeycurry, jamaicalamb (boneless lamb, no bone in the weight). Starch that the card plates with the dish (couscous, orzo, mash, rice) is cooked that evening, so squashtagine, mushroomstifado and mushroombourguignon have fewer kcal here.
+- springlamb: boneless shoulder, 160 g a head; more spring onions and lettuce, lemon on the evening.
+- springpeas: twice the potatoes, yoghurt beside it (7).
+- asparagusquiche: ready-rolled pastry, one 24 cm tart for four. 170 °C and 75 °C in the middle (the card bakes at 150 °C to 72 °C).
+- navarin: beef stock for veal stock, all vegetables cooked in the pot, so no butter (7).
+- polpettone: one roll for four, mozzarella for smoked provola, to 75 °C (the card says 72 °C).
+- pasqualina: filo for hand-stretched dough, 45 minutes and to 75 °C.
+- mushroomstifado, artichokes: butter beans added, otherwise a dinner has 7 g of protein. No butter and feta: the set is for Lent.
+- harira: 75 g of lamb a head (the card has 40 g), pasta left out because it goes soft in the freezer, bread beside it.
+- lemonchicken: boneless thighs, 40 minutes, no marinating, no butter (7).
+- kaftatray: allspice and cinnamon for baharat.
+- massaman, greencurry: curry paste from a jar. It has shrimp in it (2). greencurry has no stock (9).
+- hunglay: shoulder only, no belly; no shrimp paste (2).
+- chikuzenni: carrots and parsnips for burdock, lotus and taro, no konnyaku; the soaking water of the shiitake instead of dashi (4).
+- teriyaki: salmon to 63 °C, because it is reheated (the card serves it at 50 to 52 °C).
+- dakbokkeum: boneless thighs, sweet paprika for gochugaru.
+- galbijjim: chuck for short ribs, so 548 kcal and not 864; turnip works like daikon.
+- kimchijjigae: shoulder for belly, water for anchovy stock. Kimchi counts as fish and shrimp (2, 4).
+- testikebab: an ordinary pot with a lid; tomato paste and paprika for pepper paste.
+- minceborek: filo for yufka, two pieces a head.
+- imambayildi: aubergines roasted, not fried; feta on top makes it a dinner (7).
+- piripiri: 30 minutes in the marinade is enough, overnight is better.
+- transmontana: canned beans, shoulder instead of ribs and belly, so 563 kcal and not 830.
+- gomesdesa: fresh or frozen cod for salt cod, no milk (7), so nothing soaks for two days. To 63 °C.
+- brownstew: sugar is browned in the pot, no bought browning sauce.
+- jamaicalamb: the card itself allows lamb for goat. Mustard (10) stands in the label note, as with the other curry powders.
+- rundown: potatoes for yam and a little salt. Ital cooking has none, so the name does not say Ital.
+- pulledpork: an oven and smoked paprika, no smoker; 8 pieces need 2½ hours. The mustard brings sulphites (12).
+- stickychicken: legs roasted at 180 °C, no smoker and no butter bath.
+- bostonbeans: canned beans and bacon, 80 minutes, not 5 hours; tomato paste helps the short cooking.
+- pistou: pesto from a jar (8), the pasta goes in on the evening as the card advises.
+- caponata: mozzarella beside it (7), fried in a pan, no oven.
+- peanutnoodles: no fish sauce (4) and edamame.
+- sausagebeans: no stock (9) and Worcestershire sauce (4).
+- pennebake: no celery (9), ordinary pasta.
+- codromesco: roasted peppers from a jar, almonds only, no bread (1).
+- dhansak: red lentils only, no aubergine, garam masala for dhansak masala.
+- mushroombourguignon: lentils for protein, no butter (7) and stock (9): the porcini water is the stock.
+- squashlasagne: dried sheets, egg (3) listed because many packs have it; baked on Sunday.
+- turkeycurry, turkeypie: made from roast turkey. The Food Standards Agency (food.gov.uk) says: eat or freeze leftovers within 2 days, use them within 24 hours after thawing, and a new cooked dish made of thawed meat may be frozen again. The steps say so (cook with turkey roasted the day before, or frozen that day), and the set stands in the week after Christmas (cooked on 26 December 2027). The curry is dish C, so its last portion is Tuesday lunch; the nut roast is dish A.
+- nutroast: `fz60`, the card says nothing about the freezer. 2 months is cautious for a baked loaf of nuts, chestnuts and egg.
+- pistou, barleystew, lentilpie, hunter, gumbo, kartoffelsuppe: less salt than the cards, because shop stock and sausage are salty; the steps say to taste first.
+- caponata: warm, not at room temperature, because both evenings come out of the freezer.
+- peanutnoodles: the rice noodles are cooked on the evening, not on Sunday.
+- Labels: allergens a product usually has are counted, not only mentioned: Dijon and wholegrain mustard (12), beer (12), Worcestershire sauce (1, barley vinegar), fresh sausages (1, 12), smoked sausage and frankfurters (1, 9, 10). A product that only sometimes has one gets a `!` line.
+- `year.json` = the order of the 52 sets in 2027, checked by `tools/year_check.py`. Dates: Lunar New Year 6 February, Ramadan about 8 February, Easter 28 March, Orthodox Easter 2 May, Diwali about 29 October, Thanksgiving 25 November.
