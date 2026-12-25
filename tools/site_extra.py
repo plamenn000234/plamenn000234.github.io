@@ -893,7 +893,7 @@ def build(ctx):
     prog = ""
     for lv in learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]:
         ms = [mods[i] for i in lv["m"] if i in mods]
-        prog += f'<section class="tfs"><h2>{e(lv["t"])}</h2><p>{e(lv["k"])}</p>'
+        prog += f'<section class="tfs"><h2>{e(lv["t"].replace(" · ", ": "))}</h2><p>{e(lv["k"])}</p>'
         for m in ms:
             def lesson_li(x):
                 b = f'<b>{e(x["t"])}</b>'

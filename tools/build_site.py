@@ -84,6 +84,10 @@ def split_name(n):
     if len(p) > 2 and MENU.match(p[0]) and re.match(r"^\d+ ", p[1]): return p[2], " · ".join(p[:2] + p[3:])
     return p[0], " · ".join(p[1:])
 def short(n): return split_name(n)[0]
+def two_lines(n):
+    """Card name for a plain list: the dish, and what is in it on a line of its own."""
+    a, b = split_name(n)
+    return html.escape(a) + (f"<small>{html.escape(b.replace(' · ', ', '))}</small>" if b else "")
 
 LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (tech cards and collections only)
 CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (left empty in a shallow clone)
@@ -1404,7 +1408,7 @@ def main():
         if lang != "en": urls += [px + "/", px + "/services/"]
 
     names = {a[0]: short(a[1]) for a in rows}
-    gctx = dict(rows=rows, recipe_url=recipe_url, details=details, folders=folders, CGROUP=CGROUP, page=page, e=e, split_name=split_name, short=short, n_rec=n_rec, out=OUT,
+    gctx = dict(rows=rows, recipe_url=recipe_url, details=details, folders=folders, CGROUP=CGROUP, page=page, e=e, split_name=split_name, short=short, two_lines=two_lines, n_rec=n_rec, out=OUT,
                 sample_url=recipe_url.get(SAMPLE_ID, "/recipes/"), plan_case="/plan/wedding-banquet-300-guests/", PACKS=PACKS, kit_url="/services/")
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
@@ -1425,7 +1429,7 @@ def main():
                 byf = {}
                 for a in got: byf.setdefault(a[2], []).append(a)
                 for fi in sorted(byf, key=lambda k: -len(byf[k])):
-                    out += f'<details><summary>{e(folders[fi][0])} ({len(byf[fi])})</summary><ul class="nl">{"".join(f"<li><a href={chr(34)}{recipe_url[a[0]]}{chr(34)}>{e(a[1])}</a></li>" for a in byf[fi])}</ul></details>'
+                    out += f'<details><summary>{e(folders[fi][0])} ({len(byf[fi])})</summary><ul class="nl">{"".join(f"<li><a href={chr(34)}{recipe_url[a[0]]}{chr(34)}>{two_lines(a[1])}</a></li>" for a in byf[fi])}</ul></details>'
             return out, len(got)
         body = "".join(drop_html(d, i == 0)[0] for i, d in enumerate(drops))
         first = drops[0]; n_first = drop_html(first, False)[1]

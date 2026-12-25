@@ -184,7 +184,7 @@ def build(ctx):
 
     def card_list(cards, scaled=None, limit=None):
         cs = cards[:limit] if limit else cards
-        return '<ul class="hl">' + "".join(f'<li><a href="{recipe_url[a[0]]}{f"?p={scaled}" if scaled else ""}"{f" data-href={chr(34)}{recipe_url[a[0]]}{chr(34)}" if scaled else ""}>{e(a[1])}</a></li>' for a in cs) + "</ul>"
+        return '<ul class="hl">' + "".join(f'<li><a href="{recipe_url[a[0]]}{f"?p={scaled}" if scaled else ""}"{f" data-href={chr(34)}{recipe_url[a[0]]}{chr(34)}" if scaled else ""}>{ctx["two_lines"](a[1])}</a></li>' for a in cs) + "</ul>"
 
     def grouped(cards):
         byf = {}
@@ -282,13 +282,13 @@ def build(ctx):
         dl = "".join(f'<a class="btn{" p" if i == 0 else ""}" href="/templates/files/{fn}" download>{"Excel" if fn.endswith(".xlsx") else "PDF"} ({os.path.getsize(os.path.join(tdir, fn)) // 1024 + 1} KB)</a>' for i, fn in enumerate(T["files"]))
         body = (f'<p class="crumb"><a href="/templates/">Free kitchen templates</a></p><h1>{e(T["h1"])}</h1><p class="lead">{e(T["lead"])}</p><div class="acts">{dl}</div>'
                 f'<h2>What is inside</h2><ul class="std">{"".join(f"<li>{e(x)}</li>" for x in T["inside"])}</ul>'
-                f'<h2>Columns</h2><p>{" · ".join(e(c) for c in T["columns"])}</p>'
+                f'<h2>Columns</h2><p>{", ".join(e(c) for c in T["columns"])}</p>'
                 f'<p class="note">Free to use, change and print in your kitchen. No sign-up.</p>'
                 f'<div class="cta"><h2>{e(T["app_h"])}</h2><p>{e(T["app_p"])}</p><div class="acts"><a class="btn p" href="/app/">Get the free app</a></div></div>'
                 f'<h2>Other templates</h2><ul class="list">{"".join(f"<li><a href=/templates/{o[chr(115) + chr(108) + chr(117) + chr(103)]}/>{e(o[chr(104) + chr(49)])}</a></li>" for o in meta if o is not T)}</ul>')
         page(u, T["title"], T["desc"], body + CSS, {"@context": "https://schema.org", "@type": "DigitalDocument", "name": T["h1"], "description": T["desc"], "isAccessibleForFree": True, "url": "https://toquebook.app" + u, "publisher": {"@type": "Organization", "name": "Toquebook"}}, "en")
         urls.append(u)
-        tcards += f'<div class="card"><h2><a href="{u}">{e(T["h1"])}</a></h2><p>{e(T["lead"])}</p><p class="note">{" · ".join("Excel" if f.endswith(".xlsx") else "PDF" for f in T["files"])}</p></div>'
+        tcards += f'<div class="card"><h2><a href="{u}">{e(T["h1"])}</a></h2><p>{e(T["lead"])}</p><p class="note">{" and ".join("Excel" if f.endswith(".xlsx") else "PDF" for f in T["files"])}</p></div>'
     page("/templates/", "Free kitchen templates: tech card, food cost, HACCP logs, allergen matrix | Toquebook",
          "Free Excel and PDF templates for professional kitchens: tech card with scaling, food cost calculator, fridge and freezer temperature log, cooling log, 14-allergen matrix and an order sheet.",
          f'<h1>Free kitchen templates</h1><p class="lead">Excel and PDF files a kitchen uses every day. Download, print, change them: no sign-up.</p><div class="tq">{tcards}</div>' + CSS, None, "en")
