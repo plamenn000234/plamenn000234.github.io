@@ -460,7 +460,7 @@ def planners(ctx):
             plan_rows = "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in P["plan"])
             others = "".join(f'<a href="/plan/{P["slug"]}-{g}-guests/"{" aria-current=page" if g == G else ""}>{g} guests</a>' for g in P["guests"])
             u = f'/plan/{P["slug"]}-{G}-guests/'
-            hol = f'<p>More festive cards: <a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0])} tech cards →</a></p>' if P.get("hol") else ""
+            hol = f'<p>More festive cards: <a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0])} tech cards</a></p>' if P.get("hol") else ""
             body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
 <p class="lead">{e(P["intro"])} Below: portions and kilos of every dish, one purchase list and the prep plan by day, all from real tech cards.</p><nav class="gl" aria-label="Guest count">{others}</nav>
 <div class="plq"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>

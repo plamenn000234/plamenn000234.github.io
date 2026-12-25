@@ -207,7 +207,7 @@ def build(ctx):
     for slug, title, rx, min_g in HUBS:
         if slug not in hub_cards: continue
         cs = hub_cards[slug]; u = hub_url[slug]
-        pq = next((f'<p>How much to buy per guest: <a href="/portions/{s}-per-person/">{e(n.lower())} per person, for 10 to 500 guests →</a></p>' for s, n, *_r in PORTIONS if _r[5] == slug), "")
+        pq = next((f'<p>How much to buy per guest: <a href="/portions/{s}-per-person/">{e(n.lower())} per person, for 10 to 500 guests</a></p>' for s, n, *_r in PORTIONS if _r[5] == slug), "")
         body = (f'<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/ingredient/">By ingredient</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
                 f'<p class="lead">Professional tech cards where {e(title.lower())} is a main ingredient: grams, batch yield, method with temperatures and core temperatures, storage and the 14 allergens. Every card scales to your number of portions.</p>{pq}'
                 f'{grouped(cs)}<div class="cta"><h2>Take them to the kitchen</h2><p>The same cards in the free Toquebook app: scale, order list for the whole menu, cook mode. Works offline.</p><div class="acts"><a class="btn p" href="/app/">Get the app</a></div></div>')
@@ -216,7 +216,7 @@ def build(ctx):
     page("/ingredient/", "Tech cards by main ingredient | Toquebook", "Find professional tech cards by main ingredient: beef, chicken, fish, shellfish, vegetables, rice, pasta, cheese, chocolate and more.",
          '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by main ingredient</h1><p class="lead">Every card where the ingredient carries the dish, grouped by collection.</p>'
          + '<div class="tq">' + "".join(f'<a class="card" href="{hub_url[s]}"><b>{e(t)}</b><br><small class="note">{len(hub_cards[s]):,} cards</small></a>' for s, t, *_x in HUBS if s in hub_cards) + "</div>"
-         + '<p><a href="/technique/">Tech cards by technique →</a></p>' + CSS, None, "en")
+         + '<p><a href="/technique/">Tech cards by technique</a></p>' + CSS, None, "en")
     urls.append("/ingredient/")
 
     def method_text(rid):
@@ -236,7 +236,7 @@ def build(ctx):
     page("/technique/", "Tech cards by technique | Toquebook", "Professional tech cards by cooking technique: sous-vide, braising, confit, smoking, curing, fermentation, pickling, poaching, frying, grilling and bread.",
          '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by technique</h1><p class="lead">Cards grouped by the technique in their method.</p>'
          + '<div class="tq">' + "".join(f'<a class="card" href="/technique/{s}/"><b>{e(t)}</b><br><small class="note">{tech_n[s]:,} cards</small></a>' for s, t, *_x in TECHNIQUES if s in tech_n) + "</div>"
-         + '<p><a href="/ingredient/">Tech cards by main ingredient →</a></p>' + CSS, None, "en")
+         + '<p><a href="/ingredient/">Tech cards by main ingredient</a></p>' + CSS, None, "en")
     urls.append("/technique/")
 
     # ---------- item 2: portions per person ----------
@@ -246,7 +246,7 @@ def build(ctx):
         trows = "".join(f'<tr><td class="num">{g:,}</td><td class="num">{fmt(g * va, unit)}</td><td class="num">{fmt(g * vb, unit)}</td></tr>' for g in GUESTS)
         cards = sorted(hub_cards.get(hub, []), key=lambda a: -(a[8] or 0))[:12] if hub else []
         cl = (f'<h2>Tech cards to cook it</h2><p class="note">Each card opens scaled to <span class="pgn">100</span> portions.</p>{card_list(cards, 100)}'
-              f'<p><a href="{hub_url[hub]}">All {len(hub_cards[hub]):,} {e(name.lower())} tech cards →</a></p>') if cards else ""
+              f'<p><a href="{hub_url[hub]}">All {len(hub_cards[hub]):,} {e(name.lower())} tech cards</a></p>') if cards else ""
         how = "How many" if slug in ("prawns", "potatoes", "vegetables", "canapes") else "How much"
         q1, q2 = f"{how} {name.lower()} per person?", f"{how} {name.lower()} for 100 guests?"
         a2 = f"{fmt(100 * va, unit)} for a {la.lower()} and {fmt(100 * vb, unit)} for {lb[0].lower() + lb[1:]}."

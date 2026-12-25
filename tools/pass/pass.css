@@ -240,7 +240,7 @@ body{overflow-x:clip}main p>a.np,main dd a,footer a[href^=mailto]{text-decoratio
 @media (prefers-color-scheme:dark){.cta a.ios{color:var(--hot,#FF7A33)!important}.ingapp .btn.p{color:#fff}}
 /* /holidays/ and /learn/ */
 .shg.hol small{display:block}.shg.hol img{max-width:200px}
-.lmod{border-top:1px solid var(--line)}.lmod summary{min-height:64px;padding:12px 0;cursor:pointer;flex-wrap:wrap;gap:2px 12px}.lmod h3{margin:0;flex:1 1 0;min-width:0;font:700 24px/1.12 var(--head);font-stretch:75%;text-wrap:balance}.lmod .note{order:2;flex:1 0 100%;margin:0}.lmod ul{list-style:none;margin:8px 0 20px;padding:0;columns:2;column-gap:48px}.lmod li{break-inside:avoid;margin:0;padding:0 0 16px}.lmod li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}.lmod li a:hover{color:var(--acc)}.lmod small{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.lmod{border-top:1px solid var(--line)}.lmod summary{min-height:64px;padding:12px 0;cursor:pointer;flex-wrap:wrap;gap:2px 12px}.lmod h2,.lmod h3{margin:0;flex:1 1 0;min-width:0;font:700 24px/1.12 var(--head);font-stretch:75%;text-wrap:balance}.lmod .note{order:2;flex:1 0 100%;margin:0}.lmod ul{list-style:none;margin:8px 0 20px;padding:0;columns:2;column-gap:48px}.lmod li{break-inside:avoid;margin:0;padding:0 0 16px}.lmod li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}.lmod li a:hover{color:var(--acc)}.lmod small{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
 @media(min-width:1021px){.lmod ul{columns:3}}@media(max-width:620px){.lmod ul{columns:1}.lmod li a{display:block;padding:4px 0}}
 /* price list on /services/: name and price, what you get, the button. Numbers of a table stand under their heads */
 ol.menu{background:var(--ticket);color:#1A1C1F;color-scheme:light;--ink:#1A1C1F;--bg:#fff;--surface:#EEF0F2;--ink2:#363A40;--muted:#5A5F66;--line:#C9CED3;border:0;border-radius:2px;padding:4px 28px;box-shadow:0 18px 30px -22px rgba(0,0,0,.5)}ol.menu h2{font-size:26px;line-height:1.1;text-wrap:balance}ol.menu .mp{font-size:18px}ol.menu li.free .mp{color:#B23A0A}
@@ -280,3 +280,4 @@ tr.y [data-oz]::after{opacity:1}
 @font-face{font-family:PlexG;src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 700;font-stretch:100%;unicode-range:U+0-24F,U+2000-206F}
 @font-face{font-family:PlexG;src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 700;font-stretch:75%;size-adjust:93%;unicode-range:U+0-24F,U+2000-206F}
 aside.cla{top:88px}
+.hsecs .cf{margin:22px 0 18px}.hsecs .hl li{padding:0}.hsecs .hl a{display:block;padding:12px 0;text-decoration:none}

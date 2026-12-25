@@ -761,7 +761,7 @@ def build(ctx):
                 "de": "Derselbe Rechner ist in der kostenlosen Toquebook-App, offline, mit deinen Produkten und Preisen"}
     def app_link(k, lang):
         if not ctx.get("play_ref"): return ""
-        return f'<p class="note"><a href="{ctx["play_ref"]("tool", C_TXT[k]["en"]["slug"])}" rel="noopener">{APP_LINE[lang]} →</a></p>'
+        return f'<p class="note"><a href="{ctx["play_ref"]("tool", C_TXT[k]["en"]["slug"])}" rel="noopener">{APP_LINE[lang]}</a></p>'
 
     # calculators
     for lang in LANGS:
@@ -869,10 +869,10 @@ def build(ctx):
                 u = f'/reference/{x["id"]}/'
                 page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
                      f'<p class="crumb"><a href="/reference/">Reference tables</a> › <a href="{gu}">{e(m["t"])}</a></p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h2")}'
-                     f'<p><a href="{gu}">All {e(m["t"])} tables →</a></p>'
+                     f'<p><a href="{gu}">All {e(m["t"])} tables</a></p>'
                      f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
                 urls.append(u); ref_at[x["id"]] = u
-                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p><a href="{u}">Tables: {e(caps)} →</a></p></section>'
+                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p><a href="{u}">Tables: {e(caps)}</a></p></section>'
             else:
                 REF_REDIR.append((f'/reference/{x["id"]}/', gu)); ref_at[x["id"]] = f'{gu}#{x["id"]}'
                 secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h3")}</section>'
@@ -931,7 +931,10 @@ def build(ctx):
             for i in ids:
                 if i in recipe_url: nn[names[i]] = nn.get(names[i], 0) + 1
         hlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}<small>{e(ctx["coll"].get(i, ""))}</small></a>' if nn.get(names[i], 0) > 1 else rlink(i)
-        secs = "".join(f'<h2>{e(t)}</h2><ul class="list grid">' + "".join(f"<li>{hlink(i)}</li>" for i in ids if i in recipe_url) + "</ul>" for t, ids in s["secs"] if any(i in recipe_url for i in ids))
+        # a Christmas of 150 dishes was fifteen phone screens: the first list is open, the field opens the rest
+        kept = [(t, [i for i in ids if i in recipe_url]) for t, ids in s["secs"]]; kept = [x for x in kept if x[1]]
+        secs = "".join(f'<section class="tfs"><details class="lmod"{" open" if k == 0 or len(kept) < 3 else ""}><summary><h2>{e(t)}</h2><span class="note">{len(ids)} tech card{"" if len(ids) == 1 else "s"}</span></summary><ul class="hl">' + "".join(f"<li>{hlink(i)}</li>" for i in ids) + "</ul></details></section>" for k, (t, ids) in enumerate(kept))
+        if len(kept) > 2: secs = f'<input class="cf tf" type="search" placeholder="Find a dish on this page" aria-label="Find a dish on this page"><div data-tf>{secs}</div>'
         menu = ""
         # this year's pack may come without a set menu or a prep plan: the same holiday's next pack has them
         src = s if s.get("menu") else next((x for x in lst if x["from"] > s["from"] and x.get("menu")), s)
