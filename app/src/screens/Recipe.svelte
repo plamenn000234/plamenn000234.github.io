@@ -186,7 +186,7 @@
   <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">
     <div class="art"><Dish kind={dishPic(r)} size={72} /></div>
-    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{tx(D.folders[r.f][0])}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
+    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{tx(D.folders[r.f][0])}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + tx(m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
   </header>

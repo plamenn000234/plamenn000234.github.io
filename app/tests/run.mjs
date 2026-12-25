@@ -93,8 +93,22 @@ await test("recipe: add to my week, small batches show spoons", async () => {
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a collection opens by subsections: chips, the row says the subsection, Back keeps the choice, Spanish", async () => {
+  const p = await page({ vp: { width: 390, height: 800 } }); await p.goto(BASE + "#c-french"); await ready(p); await p.waitForSelector(".tags .chip");
+  const n = async () => parseInt((await p.locator(".count").innerText()).replace(/\D/g, " ")), all = await n();
+  assert((await p.locator(".tags .chip").count()) > 8 && all > 300, "no subsections in French");
+  assert(!/^French$/m.test(await p.locator(".row .meta").first().innerText()), "the row repeats the name of the collection");
+  await p.click(".tags .chip:has-text('Soups')"); await p.waitForFunction((a) => parseInt(document.querySelector(".count").innerText) < a / 5, all); const soups = await n();
+  await p.locator(".row").first().click(); await p.waitForSelector(".steps"); await p.goBack(); await p.waitForSelector(".tags .chip.on:has-text('Soups')");
+  assert((await n()) === soups, "Back lost the subsection");
+  await p.click(".count a[href^='#book-']"); await p.waitForSelector("h1:has-text('Card book')"); assert((await p.inputValue("input[type=text], input:not([type])")) === "French: Soups", "the card book is not of the subsection");
+  await p.goto(BASE + "#c-italian"); await p.waitForSelector("h1:has-text('Italian')"); assert((await p.locator(".tags .chip.on").innerText()).trim() === "All", "the choice of French went over to Italian");
+  await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+  const e = await page({ init: () => localStorage.setItem("cs-lang", "es") }); await e.goto(BASE + "#c-french"); await ready(e); await e.waitForSelector(".tags .chip:has-text('Sopas')"); assert(e.errors.length === 0, e.errors.join("; "));
+});
+
 await test("recipe: at the end four dishes like this one, a tap opens the next card from its top", async () => {
-  const p = await page({ lang: "en", vp: { width: 390, height: 800 } }); await p.goto(BASE + "#r-cf920c6f"); await ready(p);
+  const p = await page({ vp: { width: 390, height: 800 } }); await p.goto(BASE + "#r-cf920c6f"); await ready(p);
   await p.waitForSelector(".near .row"); assert((await p.locator(".near .row").count()) === 4, "not four dishes");
   const to = await p.locator(".near .row").first().getAttribute("href"), name = (await p.locator(".near .row b").first().innerText()).trim();
   await p.locator(".near .row").first().click(); await p.waitForSelector(`h1:has-text("${name}")`);
@@ -1074,7 +1088,7 @@ await test("tool upgrades: doneness kinds, price rounding, brine to cover, dough
   const has = async (re) => { for (let k = 0; k < 30; k++) { if (re.test(await out())) return true; await p.waitForTimeout(100); } return false; };
   const open = async (t) => { await p.goto(BASE + "#tool-" + t); await p.reload(); await ready(p); await p.waitForSelector(".tool-body .outs"); };
   await open("doneness"); await p.click(".tool-body .seg button:has-text('Poultry')");
-  assert(await has(/PULL AT 70 °C.*AFTER REST 74 °C/i), "poultry " + await out());
+  assert(await has(/PULL AT 71 °C.*AFTER REST 75 °C/i), "poultry " + await out());
   await p.click(".tool-body .seg button:has-text('Fish')"); await p.waitForSelector("text=against parasites");
   await open("cost"); await p.click(".tool-body .seg button:has-text('.90')");
   assert(await has(/MENU PRICE, WITH VAT 12.90/i), "round " + await out());

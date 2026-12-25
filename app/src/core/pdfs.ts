@@ -1,6 +1,6 @@
 // Printable files: order list, recipe card, prep list, labels, service cards, allergen matrix, and the CSV.
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
-import { D, byId, detail, webUrl, type Recipe, type Detail } from "./catalog";
+import { D, byId, detail, subOf, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
 import { fmtG, headOf, fmtQU, wholeP, fold, shelf } from "./util";
 import { withF } from "./region";
@@ -17,7 +17,7 @@ const LINE: [number, number, number] = [217, 221, 226], MUTED: [number, number, 
 /** The labels on paper follow the language of the app; the text of a tech card stays as it is written. */
 const por = (n: number) => dec(String(n)) + " " + tx(n === 1 ? "portion" : "portions");
 const algText = (a: number[], none: string, num = false) => (a.length ? a.map((x) => (num ? x + " " : "") + tx(ALG[x])).join(", ") : tx(none));
-const folderText = (r: Recipe) => pdfSafe((tx(D.folders[r.f][0]) + (r.sub ? " / " + tx(r.sub) : "")).toUpperCase());
+const folderText = (r: Recipe) => pdfSafe((tx(D.folders[r.f][0]) + (r.sub ? " / " + tx(subOf(r)) + r.sub.slice(subOf(r).length) : "")).toUpperCase());
 /** Parts with nothing to weigh ("Combi oven method", "Variation") have no list and need no label. */
 const weighed = (d: Detail | null | undefined) => (d?.c || []).filter((c) => c[2].length);
 const isYield = (n: string) => /^(cooked )?yield/i.test(n);
