@@ -197,3 +197,34 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - parkin: rolled oats ground in a blender for oatmeal.
 - barabrith: two tea bags for loose tea, cinnamon for mixed spice.
 - Rice pudding was left out: cooked rice is for the next day only, and here a dish must keep 48 hours.
+
+## 17-fish-plants.txt (25.12.2026)
+20 dinners that belong to no set (`%% @dinner`): the app offers them when a dish of a set is swapped and under "All home dishes". Counted before: of 156 dinners one fish dish could be frozen, three vegan dishes had 20 g of protein. Nobody has cooked them yet.
+- Freezer time where the index has none: 30 days for cooked fish in a sauce or a bake (chraime, bengalifish, fishgratin, potajecod; fish and potato lose texture sooner than safety), 60 to 90 days for beans, lentils and paneer, as for the like dishes above. The fish is cooked before it is frozen, to 63 °C, in a bake to 75 °C.
+- codolives, potajecod: fresh or frozen cod for salt cod, so nothing soaks for two days; less salt than the card for the olives.
+- chraime: a can of chickpeas added, otherwise a dinner has 240 kcal.
+- bengalifish: sunflower oil for mustard oil (10), cumin seeds alone for the five-spice mix panch phoron.
+- marmitako: sweet paprika for choricero pepper; the tuna stays in the freezer and goes in on the evening, so there is no freezer time and it is never reheated.
+- fishgratin: the fish goes in raw and bakes through, no poaching.
+- laxpudding: fresh salmon only, no smoked salmon and no cream.
+- tempehragu: soy sauce for red wine (12) and no vegan Parmesan (8).
+- tofucannelloni: no nutritional yeast, canned tomatoes; the label line says to look for tubes without egg.
+- prebranac, githeri, porotos, peanutbeans: canned beans, so 45 minutes in the oven and not a night of soaking; frozen sweetcorn for dried maize or cobs; peanut butter without additives for ground peanuts.
+- sayurlodeh: no candlenuts and galangal, no aubergine; ginger and more shallot instead.
+- matarpaneer: no cream.
+- quinoapeppers: quinoa is not rice, 72 hours stand on the card.
+
+## 18-bakes-lunch-sides.txt, 25.12.2026
+
+8 breakfasts and lunch-box dishes, 9 sweets and 6 more sides (flatbreads, roast carrots, cauliflower, quinoa, cabbage, raita). The sides have no card. Differences from the cards:
+
+- Small tins for four people everywhere: 16 cm round or an 18 × 9 cm loaf. Amounts are cut down from the card, the ratio stays.
+- cornbread: the card's mealie bread, baked in a loaf tin with frozen sweetcorn, not steamed. Two days at room temperature, no more: it is moist.
+- pasties: turnip for swede, easier to buy; shop pastry.
+- sausagerolls: no sesame, breadcrumbs instead of panko. Three pieces make a portion, the card counts more.
+- halloumicouscous: no salt in the list, the stock, harissa and halloumi bring enough. The halloumi is fried on the day.
+- tofuscramble: no almonds on top. Soya milk, not oat milk: with "oat" in the list the search for "oats" opened the dinners.
+- basquecheesecake: at least 75 °C in the middle. The top must be dark.
+- kladdkaka: the middle stays soft, so there is a line for pregnant women, children and older people.
+- fulmedames: the line about favism must stay.
+- raisins carry 12 (sulphites), as everywhere at home.

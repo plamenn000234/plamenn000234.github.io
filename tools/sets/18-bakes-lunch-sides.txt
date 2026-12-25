@@ -1,0 +1,316 @@
+#! Breakfasts, lunch-box food, cakes and six more sides, 25.12.2026. Differences from the cards: NOTES.md
+%% @breakfast
+
+=== tofuscramble | 477de689 | pan | Tofu scramble with peppers and spinach | Revuelto de tofu con pimiento y espinacas
+80 | 1 small | 3 | Onion | Cebolla
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+4 | 1 clove | 3 | Garlic | Ajo
+2 | 1 tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+1.2 | ½ tsp p | 6 | Smoked paprika | Pimentón ahumado
+400 | 1 | 5 | Firm tofu | Tofu firme | tofu, firm
+45 | 3 tbsp | 2 | Soya milk, unsweetened | Bebida de soja sin azúcar | soya milk
+100 | 100 g | 3 | Spinach | Espinacas
+4 | ¾ tsp p | 6 | Salt | Sal
+> 9+0 1,2,3 | Dice the onion and pepper small and cook them in the oil for 6 minutes, until soft. | Corta la cebolla y el pimiento en dados pequeños y cocínalos en el aceite 6 minutos, hasta que estén blandos.
+> 7+0 4,5,6,7,8,9,10 | Stir in the crushed garlic, turmeric and paprika for half a minute. Crumble in the tofu, add the soya milk and salt and cook for 4 minutes. Fold in the spinach until it wilts. | Añade el ajo majado, la cúrcuma y el pimentón y remueve medio minuto. Desmenuza el tofu encima, añade la bebida de soja y la sal y cocina 4 minutos. Incorpora las espinacas hasta que se ablanden.
+@ Reheat in a pan with a spoon of water until steaming all through. | Recalienta en una sartén con una cucharada de agua hasta que humee por completo.
++ Toast, tomatoes | Tostadas, tomates
+
+=== fulmedames | 3a40f8e2 | bowlfood | Ful medames, Egyptian beans with lemon and cumin | Ful medames, habas egipcias con limón y comino
+480 | 2 can d | 5 | Fava beans (ful) | Habas secas cocidas (ful) | fava beans, cooked
+8 | 2 clove | 3 | Garlic | Ajo
+2 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+3 | ½ tsp p | 6 | Salt | Sal
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp e | 5 | Tahini | Tahini
+100 | 1 e | 3 | Tomato | Tomate | tomato
+10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 3+12 1 | Rinse the beans and simmer them with {150 ml} water for 12 minutes. | Lava las habas y cuécelas a fuego suave con {150 ml} de agua 12 minutos.
+> 4+0 2,3,4,5,6 | Crush about half of them with a fork or a potato masher. Stir in the crushed garlic, cumin, lemon juice, salt and oil and let it bubble for a minute. | Aplasta más o menos la mitad con un tenedor o un pasapurés. Añade el ajo majado, el comino, el zumo de limón, la sal y el aceite y deja que hierva un minuto.
+@ Reheat with a spoon of water until steaming all through. Put the diced tomato, the chopped parsley and the tahini on top. | Recalienta con una cucharada de agua hasta que humee por completo. Pon encima el tomate en dados, el perejil picado y el tahini.
++ Warm pitta, boiled eggs | Pan de pita templado, huevos cocidos
+! People with favism (G6PD deficiency) must not eat fava beans. Use chickpeas for them. | Las personas con favismo (déficit de G6PD) no pueden comer habas. Usa garbanzos en su lugar.
+
+=== gfbananaloaf | 3eb15a30 | bread | Banana and walnut loaf without gluten | Pan de plátano y nueces sin gluten
+200 | 2 | 3 | Ripe bananas | Plátanos maduros | banana
+50 | 4 tbsp p | 5 | Sugar | Azúcar
+50 | 1 | 2 | Egg | Huevo | eggs
+40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+100 | 100 g | 5 | Gluten-free flour mix | Mezcla de harina sin gluten | gluten-free flour blend
+4 | 1 tsp p | 5 | Baking powder | Levadura química | baking powder
+1 | ¼ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+0.5 | 1 pinch p | 6 | Salt | Sal
+30 | 4 tbsp | 5 | Walnuts | Nueces | walnuts
+> 6+0 1,2,3,4 | Heat the oven to 165 °C. Mash the bananas with a fork and whisk in the sugar, egg and oil. | Calienta el horno a 165 °C. Aplasta los plátanos con un tenedor y bate con el azúcar, el huevo y el aceite.
+> 4+45 o165 5,6,7,8,9 | Fold in the flour mix, baking powder, baking soda and salt, then the chopped walnuts. Pour into a small lined loaf tin, 18 × 9 cm for 4 portions, and bake for 45 minutes, until a skewer comes out clean. | Incorpora la mezcla de harina, la levadura, el bicarbonato y la sal, y luego las nueces picadas. Vierte la masa en un molde pequeño forrado, de 18 × 9 cm para 4 raciones, y hornea 45 minutos, hasta que un palillo salga limpio.
+> 0+20 | Leave it in the tin for 20 minutes. Without gluten it breaks easily while it is hot. | Déjalo en el molde 20 minutos. Sin gluten se rompe con facilidad cuando está caliente.
+@ Two slices for each person, plain or with butter. | Dos rebanadas por persona, solas o con mantequilla.
+! For someone with coeliac disease check that the flour mix and the baking powder say gluten-free. It keeps wrapped at room temperature. | Para una persona celíaca, comprueba que la mezcla de harina y la levadura digan «sin gluten». Se conserva envuelto a temperatura ambiente.
+
+=== pasties | 3e426c4a | empanada | Beef and potato pasties | Empanadas inglesas de ternera y patata (pasties)
+250 | 250 g | 0 | Beef flank or skirt | Falda de ternera | beef skirt
+180 | 1 large | 3 | Potato | Patata | potatoes
+150 | 1 | 3 | Turnip | Nabo | turnip
+80 | 1 small | 3 | Onion | Cebolla
+5 | 1 tsp p | 6 | Salt | Sal
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+460 | 2 pc | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
+20 | 4 tsp | 2 | Butter | Mantequilla
+50 | 1 | 2 | Egg | Huevo | eggs
+> 14+0 1,2,3,4,5,6 | Heat the oven to 200 °C. Cut the beef into 1 cm cubes. Slice the potato and turnip into thin flakes and chop the onion. Mix everything with the salt and pepper. | Calienta el horno a 200 °C. Corta la ternera en dados de 1 cm. Corta la patata y el nabo en láminas finas y pica la cebolla. Mézclalo todo con la sal y la pimienta.
+> 12+0 7,8,9 | Cut {4} rounds of 20 cm from the pastry, rolling the trimmings out again. Heap the filling on one half of each, put a piece of butter on top, brush the edge with beaten egg, fold and crimp it tight. Brush with egg and prick a hole. | Corta {4} discos de 20 cm de la masa y vuelve a extender los recortes. Pon el relleno en una mitad de cada uno, añade un trozo de mantequilla, pinta el borde con huevo batido, dobla y ciérralo bien con un repulgue. Pinta con huevo y haz un agujero.
+> 1+20 o200 | Bake for 20 minutes, until the pastry takes colour. | Hornea 20 minutos, hasta que la masa coja color.
+> 1+30 o170 | Turn the oven down to 170 °C and bake for 30 minutes more, until the beef is tender and the middle is 75 °C. | Baja el horno a 170 °C y hornea 30 minutos más, hasta que la carne esté tierna y el centro a 75 °C.
+@ One for each person. Eat it cold from the lunch box, kept with an ice pack, or reheat it in the oven at 170 °C for about 20 minutes, until 75 °C in the middle. | Una por persona. Cómela fría de la fiambrera, llevada con un acumulador de frío, o recaliéntala en el horno a 170 °C unos 20 minutos, hasta 75 °C en el centro.
+
+=== sausagerolls | f7d68ead | picnic | Pork and apple sausage rolls | Rollitos de hojaldre con cerdo y manzana | fz30
+60 | 1 small | 3 | Onion | Cebolla
+7 | ½ tbsp p | 6 | Olive oil | Aceite de oliva
+80 | 1 small | 3 | Apple | Manzana | apple
+300 | 300 g | 0 | Pork mince | Carne picada de cerdo
+20 | 2 tbsp p | 5 | Breadcrumbs | Pan rallado
+2 | 1 tsp p | 6 | Fennel seeds | Semillas de hinojo | fennel seeds
+4 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+230 | 1 pc | 5 | Puff pastry, ready-rolled | Hojaldre extendido | puff pastry
+50 | 1 | 2 | Egg | Huevo | eggs
+> 6+0 1,2 | Chop the onion very fine and cook it in the oil for 4 minutes. Let it cool. | Pica la cebolla muy fina y cocínala en el aceite 4 minutos. Deja que se enfríe.
+> 5+0 3,4,5,6,7,8 | Heat the oven to 200 °C. Grate the apple and mix it with the pork, breadcrumbs, fennel seeds, salt, pepper and the onion. | Calienta el horno a 200 °C. Ralla la manzana y mézclala con la carne, el pan rallado, las semillas de hinojo, la sal, la pimienta y la cebolla.
+> 10+0 9,10 | Cut the pastry lengthwise into two strips. Lay a roll of filling along each, brush one edge with beaten egg, roll it up with the seam below and cut each into 6 pieces. Brush with egg. | Corta la masa a lo largo en dos tiras. Pon un rollo de relleno en cada una, pinta un borde con huevo batido, enróllala con la unión hacia abajo y corta cada una en 6 trozos. Pinta con huevo.
+> 1+25 o200 | Bake for 25 minutes, until deep golden and 75 °C in the middle. | Hornea 25 minutos, hasta que estén bien dorados y a 75 °C en el centro.
+@ Three for each person, cold from the fridge or warmed in the oven at 180 °C for about 12 minutes, until 75 °C in the middle. | Tres por persona, fríos de la nevera o calentados en el horno a 180 °C unos 12 minutos, hasta 75 °C en el centro.
++ Mustard, apple slices | Mostaza, manzana en láminas
+
+=== halloumicouscous | 39464eda | bento | Harissa couscous with roast peppers and halloumi | Cuscús con harissa, pimientos asados y halloumi
+300 | 2 | 3 | Red peppers | Pimientos rojos | red pepper
+100 | 1 | 3 | Red onion | Cebolla morada
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+250 | 250 g | 5 | Couscous | Cuscús | couscous, dry
+320 | 320 ml | 7 | Vegetable stock | Caldo de verduras
+30 | 2 tbsp | 5 | Harissa paste | Pasta de harissa | harissa
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+225 | 1 e | 2 | Halloumi | Queso halloumi
+120 | 8 tbsp e | 2 | Greek yoghurt | Yogur griego
+0.5 | ½ tsp p e | 6 | Dried mint | Menta seca
+> 6+20 o200 1,2,3 | Heat the oven to 200 °C. Cut the peppers and onion into strips, toss them with the oil and roast for 20 minutes, until the edges are brown. | Calienta el horno a 200 °C. Corta los pimientos y la cebolla en tiras, mézclalos con el aceite y ásalos 20 minutos, hasta que los bordes estén dorados.
+> 2+5 ~ 4,5,6 | Boil the stock with the harissa, pour it over the couscous and cover it for 5 minutes. | Hierve el caldo con la harissa, viértelo sobre el cuscús y tápalo 5 minutos.
+> 2+0 ~~ 7 | Loosen the couscous with a fork and fold in the lemon juice and the vegetables. | Suelta el cuscús con un tenedor y mézclalo con el zumo de limón y las verduras.
+@ Slice the halloumi 1 cm thick and fry it in a dry pan for a minute on each side. Eat the couscous cold or steaming hot. Yoghurt with the mint on top. | Corta el halloumi en lonchas de 1 cm y dóralo en una sartén seca un minuto por cada lado. Come el cuscús frío o bien caliente. Yogur con la menta por encima.
+
+=== cornbread | 2dc01c31 | bread | Sweetcorn and cheddar bread | Pan de maíz dulce y cheddar
+200 | 200 g | 3 | Frozen sweetcorn | Maíz dulce congelado | sweetcorn
+60 | 60 ml | 2 | Milk | Leche | milk
+50 | 1 | 2 | Egg | Huevo | eggs
+25 | 2 tbsp | 2 | Butter | Mantequilla
+130 | 130 g p | 5 | Flour | Harina | wheat flour
+6 | 1½ tsp p | 5 | Baking powder | Levadura química | baking powder
+12 | 1 tbsp p | 5 | Sugar | Azúcar
+3 | ½ tsp p | 6 | Salt | Sal
+40 | 40 g | 2 | Cheddar, grated | Queso cheddar rallado | cheddar
+> 6+0 1,2,3,4 | Heat the oven to 180 °C. Pour boiling water over the sweetcorn, drain it and blend it with the milk, not too fine. Whisk in the egg and the melted butter. | Calienta el horno a 180 °C. Cubre el maíz con agua hirviendo, escúrrelo y tritúralo con la leche, no demasiado fino. Incorpora el huevo y la mantequilla derretida.
+> 4+45 o180 5,6,7,8,9 | Mix the flour, baking powder, sugar and salt and fold them in with the cheddar. Bake in a small lined loaf tin, 18 × 9 cm for 4 portions, for 45 minutes, until a skewer comes out clean. | Mezcla la harina, la levadura, el azúcar y la sal e incorpóralas con el cheddar. Hornea en un molde pequeño forrado, de 18 × 9 cm para 4 raciones, 45 minutos, hasta que un palillo salga limpio.
+@ Two slices for each person, toasted, with butter. Good beside soup and chilli. | Dos rebanadas por persona, tostadas, con mantequilla. Va bien con sopa y chili.
+! It keeps two days at room temperature, wrapped. Freeze the rest in slices. | Aguanta dos días a temperatura ambiente, envuelto. Congela el resto en rebanadas.
+
+=== leektart | a09f1ff4 | cheese | Leek and cheddar tart | Tarta de puerros y cheddar
+230 | 1 pc | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
+400 | 2 large | 3 | Leeks, cleaned | Puerros limpios | leek
+25 | 2 tbsp | 2 | Butter | Mantequilla
+150 | 3 | 2 | Eggs | Huevos
+100 | 100 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+120 | 120 ml | 2 | Milk | Leche | milk
+3 | ½ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Nutmeg | Nuez moscada
+70 | 70 g | 2 | Cheddar, grated | Queso cheddar rallado | cheddar
+> 6+20 o190 1 | Heat the oven to 190 °C. Line a 24 cm tin with the pastry and prick it. Cover with baking paper and dry beans, bake for 15 minutes, take them off and bake for 5 minutes more. | Calienta el horno a 190 °C. Forra un molde de 24 cm con la masa y pínchala. Cubre con papel de horno y legumbres secas, hornea 15 minutos, quítalos y hornea 5 minutos más.
+> 14+0 ~ 2,3,7 | Slice the leeks and cook them with the butter and salt over low heat for 12 minutes, until soft and dry. They must not brown. | Corta los puerros en rodajas y cocínalos con la mantequilla y la sal a fuego bajo 12 minutos, hasta que estén blandos y sin líquido. No deben dorarse.
+> 5+35 ~~ o170 4,5,6,8,9 | Turn the oven down to 170 °C. Whisk the eggs, cream, milk and nutmeg. Spread the leeks in the case, pour the eggs over, scatter the cheddar on top and bake for 35 minutes, until just set and 75 °C in the middle. | Baja el horno a 170 °C. Bate los huevos, la nata, la leche y la nuez moscada. Reparte los puerros en la base, vierte los huevos, pon el cheddar por encima y hornea 35 minutos, hasta que cuaje justo y esté a 75 °C en el centro.
+@ Eat it cold, or warm it in the oven at 160 °C for about 15 minutes. | Cómela fría o caliéntala en el horno a 160 °C unos 15 minutos.
++ Green salad | Ensalada verde
+
+%% @sweet
+
+=== applecake | 6af3a07e | cake | Italian apple cake | Tarta italiana de manzana
+300 | 2 | 3 | Apples | Manzanas | apple
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+100 | 2 | 2 | Eggs | Huevos
+75 | 6 tbsp p | 5 | Sugar | Azúcar
+40 | 3 tbsp | 2 | Butter | Mantequilla
+40 | 40 ml | 2 | Milk | Leche | milk
+105 | 105 g p | 5 | Flour | Harina | wheat flour
+5 | 1¼ tsp p | 5 | Baking powder | Levadura química | baking powder
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+> 7+0 1,2 | Heat the oven to 175 °C. Peel and core the apples, slice them thin and turn them in the lemon juice. | Calienta el horno a 175 °C. Pela las manzanas, quítales el corazón, córtalas en láminas finas y mézclalas con el zumo de limón.
+> 7+0 3,4,5,6,7,8,9 | Beat the eggs and sugar for 4 minutes, until pale and thick. Pour in the melted butter and the milk, then fold in the flour, baking powder and cinnamon. | Bate los huevos y el azúcar 4 minutos, hasta que estén pálidos y espesos. Vierte la mantequilla derretida y la leche, e incorpora la harina, la levadura y la canela.
+> 3+40 o175 | Fold in two thirds of the apples. Pour into a small lined tin, 16 cm across for 4 portions, and lay the rest on top. Bake for 40 minutes, until a skewer comes out clean. | Incorpora dos tercios de la manzana. Vierte la masa en un molde pequeño forrado, de 16 cm para 4 raciones, y coloca el resto encima. Hornea 40 minutos, hasta que un palillo salga limpio.
+@ One big slice for each person, cold or a little warm. | Una buena porción por persona, fría o un poco templada.
+! It keeps two days at room temperature, after that in the fridge, up to four days in all. | Aguanta dos días a temperatura ambiente y después en la nevera, hasta cuatro días en total.
+
+=== santiago | 2c5a0a35 | cake | Almond cake from Santiago | Tarta de Santiago
+100 | 2 | 2 | Eggs | Huevos
+100 | 8 tbsp p | 5 | Sugar | Azúcar
+125 | 125 g | 5 | Ground almonds | Almendra molida | almond flour
+2 | 1 tsp | 3 | Lemon zest | Ralladura de limón | lemon zest
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+10 | 1 tbsp | 5 | Icing sugar | Azúcar glas | icing sugar
+> 7+0 1,2 | Heat the oven to 170 °C. Whisk the eggs and sugar for 5 minutes, until pale, thick and three times as much. | Calienta el horno a 170 °C. Bate los huevos y el azúcar 5 minutos, hasta que estén pálidos, espesos y con el triple de volumen.
+> 4+30 o170 3,4,5 | Fold in the almonds, lemon zest and cinnamon with a spatula. Pour into a small lined tin, 16 cm across for 4 portions, and bake for 30 minutes, until a skewer comes out clean. | Incorpora la almendra, la ralladura de limón y la canela con una espátula. Vierte la masa en un molde pequeño forrado, de 16 cm para 4 raciones, y hornea 30 minutos, hasta que un palillo salga limpio.
+> 2+0 6 | Let it cool in the tin and dust it with icing sugar. | Deja que se enfríe en el molde y espolvorea con azúcar glas.
+@ One slice for each person, with coffee. | Una porción por persona, con café.
+! It has no flour in it. It keeps for five days in a closed box at room temperature. | No lleva harina. Aguanta cinco días en una caja cerrada a temperatura ambiente.
+
+=== orangecake | cda9fa61 | cake | Whole orange and almond cake | Pastel de naranja entera y almendra
+200 | 1 large | 3 | Orange | Naranja | orange
+150 | 3 | 2 | Eggs | Huevos
+110 | 9 tbsp p | 5 | Sugar | Azúcar
+125 | 125 g | 5 | Ground almonds | Almendra molida | almond flour
+0.5 | 1 pinch p | 6 | Salt | Sal
+15 | 2 tbsp | 5 | Flaked almonds | Almendras laminadas | almonds
+> 2+90 1 | Cover the whole orange with water and simmer it for 1½ hours, until a knife goes in without effort. Top up the water when needed. | Cubre la naranja entera con agua y cuécela a fuego suave 1½ horas, hasta que un cuchillo entre sin esfuerzo. Añade agua si hace falta.
+> 5+0 | Heat the oven to 170 °C. Cut the orange open, take out the pips and blend all of it, peel too, until smooth. | Calienta el horno a 170 °C. Abre la naranja, quita las pepitas y tritúrala entera, con la piel, hasta que quede fina.
+> 7+0 2,3,4,5 | Whisk the eggs and sugar for 5 minutes, until pale and thick. Fold in the ground almonds, the salt and the orange. | Bate los huevos y el azúcar 5 minutos, hasta que estén pálidos y espesos. Incorpora la almendra molida, la sal y la naranja.
+> 2+45 o170 6 | Pour into a small lined tin, 16 cm across for 4 portions, and scatter the flaked almonds on top. Bake for 45 minutes, with foil over it as soon as the top is brown, until a skewer comes out clean. | Vierte la masa en un molde pequeño forrado, de 16 cm para 4 raciones, y reparte las almendras laminadas por encima. Hornea 45 minutos, con papel de aluminio encima en cuanto se dore, hasta que un palillo salga limpio.
+@ One slice for each person. It is moist and dense, that is how it should be. | Una porción por persona. Es húmedo y denso, así tiene que ser.
+! It has no flour, butter or milk in it. It keeps for three days at room temperature, five in the fridge. | No lleva harina, mantequilla ni leche. Aguanta tres días a temperatura ambiente y cinco en la nevera.
+
+=== basquecheesecake | 0bdacb52 | cake | Basque burnt cheesecake | Tarta de queso vasca
+300 | 300 g | 2 | Cream cheese | Queso crema | cream cheese
+85 | 7 tbsp p | 5 | Sugar | Azúcar
+100 | 2 | 2 | Eggs | Huevos
+120 | 120 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+8 | 1 tbsp p | 5 | Flour | Harina | wheat flour
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 8+0 1,2,3,4,5,6 | Heat the oven to 220 °C. Beat the cream cheese and sugar until smooth. Beat in the eggs one at a time, then the cream, and sift in the flour and salt. Mix only until even, no air should go in. | Calienta el horno a 220 °C. Bate el queso crema y el azúcar hasta que quede liso. Añade los huevos de uno en uno, luego la nata, y tamiza dentro la harina y la sal. Mezcla solo lo justo, sin meter aire.
+> 3+30 o220 | Line a tin, 16 cm across for 4 portions, with two crumpled sheets of baking paper that stand above the rim. Pour in the mixture and bake for 30 minutes, until the top is dark brown, the middle wobbles and is at least 75 °C. | Forra un molde, de 16 cm para 4 raciones, con dos hojas de papel de horno arrugadas que sobresalgan del borde. Vierte la mezcla y hornea 30 minutos, hasta que la superficie esté muy tostada y el centro tiemble y llegue al menos a 75 °C.
+> 1+0 | Let it cool, then leave it in the fridge for at least 4 hours before you cut it. | Deja que se enfríe y guárdala en la nevera al menos 4 horas antes de cortarla.
+@ One slice for each person. Take it out of the fridge half an hour before, it is creamier then. | Una porción por persona. Sácala de la nevera media hora antes: así está más cremosa.
+
+=== plumcrumble | a819408a | bowlfood | Plum crumble with oats and almonds | Crumble de ciruelas con avena y almendra
+600 | 8 | 3 | Plums | Ciruelas | plums
+100 | 8 tbsp p | 5 | Brown sugar | Azúcar moreno
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+8 | 1 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+75 | 75 g p | 5 | Flour | Harina | wheat flour
+40 | 40 g | 5 | Rolled oats | Copos de avena | oats, rolled
+60 | 4 tbsp | 2 | Butter | Mantequilla
+25 | 3 tbsp | 5 | Flaked almonds | Almendras laminadas | almonds
+> 8+0 1,2,3,4 | Heat the oven to 180 °C. Stone and quarter the plums and mix them in a baking dish with a third of the sugar, the cinnamon and the cornflour. | Calienta el horno a 180 °C. Deshuesa las ciruelas, córtalas en cuartos y mézclalas en una fuente con un tercio del azúcar, la canela y la maicena.
+> 6+38 o180 5,6,7,8 | Rub the cold butter into the flour until you have crumbs. Stir in the oats, almonds and the rest of the sugar and scatter it over the plums. Bake for 38 minutes, until golden and the juice bubbles at the sides. | Deshaz la mantequilla fría en la harina con los dedos hasta tener migas. Añade la avena, las almendras y el resto del azúcar y repártelo sobre las ciruelas. Hornea 38 minutos, hasta que esté dorado y el jugo burbujee por los lados.
+@ Warm it in the oven at 170 °C for about 15 minutes, or eat it cold. | Caliéntalo en el horno a 170 °C unos 15 minutos, o cómelo frío.
++ Yoghurt, custard or ice cream | Yogur, natillas o helado
+
+=== breadpudding | 67face91 | bread | Bread and butter pudding | Pudin inglés de pan y mantequilla
+240 | 6 slice | 5 | White bread, a day old | Pan blanco del día anterior | white bread
+40 | 3 tbsp | 2 | Butter | Mantequilla
+40 | 4 tbsp p | 5 | Raisins | Pasas | raisins +12
+400 | 400 ml | 2 | Milk | Leche | milk
+150 | 3 | 2 | Eggs | Huevos
+60 | 5 tbsp p | 5 | Sugar | Azúcar
+4 | 1 tsp p | 5 | Vanilla extract | Extracto de vainilla | vanilla extract
+0.5 | ¼ tsp p | 6 | Nutmeg | Nuez moscada
+> 7+0 1,2,3 | Butter the bread on one side and cut it into triangles. Lay them in a 20 × 20 cm dish so they overlap, with the raisins between them. | Unta el pan con mantequilla por un lado y córtalo en triángulos. Colócalos en una fuente de 20 × 20 cm, montados unos sobre otros, con las pasas en medio.
+> 4+20 4,5,6,7,8 | Whisk the milk, eggs, vanilla and most of the sugar and pour it over. Press the bread down and leave it in the fridge for 20 minutes. Scatter the rest of the sugar and the nutmeg on top. | Bate la leche, los huevos, la vainilla y casi todo el azúcar y viértelo por encima. Aprieta el pan y déjalo en la nevera 20 minutos. Espolvorea con el resto del azúcar y la nuez moscada.
+> 1+40 o170 | Bake at 170 °C for 40 minutes, until golden, puffed and 75 °C in the middle. | Hornea a 170 °C 40 minutos, hasta que esté dorado, hinchado y a 75 °C en el centro.
+@ Reheat it covered in the oven at 170 °C for about 15 minutes, until steaming all through. | Recaliéntalo tapado en el horno a 170 °C unos 15 minutos, hasta que humee por completo.
++ Custard or cream | Natillas o nata
+
+=== orangespicecake | 15803514 | cake | Greek orange and spice cake without eggs or milk | Bizcocho griego de naranja y especias sin huevo ni leche
+65 | 5 tbsp p | 6 | Sunflower oil | Aceite de girasol
+75 | 6 tbsp p | 5 | Sugar | Azúcar
+110 | 1 large | 3 | Orange, zest and juice | Naranja, piel y zumo | orange juice
+160 | 160 g p | 5 | Flour | Harina | wheat flour
+5 | 1¼ tsp p | 5 | Baking powder | Levadura química | baking powder
+2 | 1 tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+30 | 4 tbsp | 5 | Walnuts | Nueces | walnuts
+30 | 3 tbsp p | 5 | Raisins | Pasas | raisins +12
+> 5+0 1,2,3 | Heat the oven to 170 °C. Grate the orange zest and press out the juice, you need {100 ml}. Whisk both with the oil and sugar until the sugar dissolves. | Calienta el horno a 170 °C. Ralla la piel de la naranja y exprímela: necesitas {100 ml} de zumo. Bátelo con la ralladura, el aceite y el azúcar hasta que el azúcar se disuelva.
+> 4+40 o170 4,5,6,7,8 | Fold in the flour, baking powder and cinnamon, then the chopped walnuts and the raisins. Bake in a small lined loaf tin, 18 × 9 cm for 4 portions, for 40 minutes, until a skewer comes out clean. | Incorpora la harina, la levadura y la canela, y luego las nueces picadas y las pasas. Hornea en un molde pequeño forrado, de 18 × 9 cm para 4 raciones, 40 minutos, hasta que un palillo salga limpio.
+@ Two thin slices for each person. It is better on the second day. | Dos rebanadas finas por persona. Está mejor al segundo día.
+! It keeps for five days, wrapped, at room temperature. | Aguanta cinco días, envuelto, a temperatura ambiente.
+
+=== kladdkaka | 7c3c2db1 | choco | Swedish sticky chocolate cake (kladdkaka) | Tarta sueca de chocolate, tierna por dentro (kladdkaka)
+70 | 5 tbsp | 2 | Butter | Mantequilla
+30 | 30 g | 5 | Dark chocolate | Chocolate negro | dark chocolate +6
+100 | 8 tbsp p | 5 | Sugar | Azúcar
+2 | ½ tsp p | 5 | Vanilla extract | Extracto de vainilla | vanilla extract
+60 | 1 large | 2 | Egg | Huevo | eggs
+40 | 5 tbsp p | 5 | Flour | Harina | wheat flour
+18 | 2½ tbsp | 5 | Cocoa powder | Cacao en polvo | cocoa powder
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 7+0 1,2,3,4,5 | Heat the oven to 175 °C. Melt the butter and chocolate in a pan. Off the heat stir in the sugar and vanilla, then the egg, without whisking air into it. | Calienta el horno a 175 °C. Derrite la mantequilla y el chocolate en un cazo. Fuera del fuego añade el azúcar y la vainilla, y luego el huevo, sin meter aire.
+> 3+16 o175 6,7,8 | Fold in the flour, cocoa and salt. Pour into a small lined tin, 16 cm across for 4 portions, and bake for 16 minutes: the edge is set, the middle is still soft. | Incorpora la harina, el cacao y la sal. Vierte la masa en un molde pequeño forrado, de 16 cm para 4 raciones, y hornea 16 minutos: el borde está cuajado y el centro sigue tierno.
+> 1+0 | Let it cool and leave it in the fridge for 2 hours, then cut it into {4} pieces. | Deja que se enfríe, métela en la nevera 2 horas y córtala en {4} trozos.
+@ Straight from the fridge or at room temperature. | Recién sacada de la nevera o a temperatura ambiente.
++ Whipped cream, raspberries | Nata montada, frambuesas
+! The middle stays soft. For pregnant women, small children and older people bake it for 25 minutes, until a skewer comes out clean. | El centro queda tierno. Para embarazadas, niños pequeños y personas mayores, hornéala 25 minutos, hasta que un palillo salga limpio.
+
+=== peachcobbler | 0a0fbd39 | bowlfood | Peach cobbler | Cobbler de melocotón
+500 | 500 g | 3 | Peaches, fresh or canned (drained) | Melocotones frescos o en conserva (escurridos) | peaches
+60 | 5 tbsp p | 5 | Sugar | Azúcar
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+10 | 4 tsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+110 | 110 g p | 5 | Flour | Harina | wheat flour
+6 | 1½ tsp p | 5 | Baking powder | Levadura química | baking powder
+0.5 | 1 pinch p | 6 | Salt | Sal
+45 | 3 tbsp | 2 | Butter | Mantequilla
+80 | 80 g | 2 | Plain yoghurt | Yogur natural | yoghurt
+> 8+0 1,2,3,4,5 | Heat the oven to 190 °C. Slice the peaches and mix them in a baking dish with half the sugar, the lemon juice, cornflour and cinnamon. | Calienta el horno a 190 °C. Corta los melocotones en gajos y mézclalos en una fuente con la mitad del azúcar, el zumo de limón, la maicena y la canela.
+> 7+40 o190 6,7,8,9,10 | Rub the cold butter into the flour, baking powder, salt and the rest of the sugar. Stir in the yoghurt, only until it holds together. Drop it in spoonfuls on the fruit and bake for 40 minutes, until golden and bubbling. | Deshaz la mantequilla fría en la harina, la levadura, la sal y el resto del azúcar. Añade el yogur, solo hasta que se una. Repártelo a cucharadas sobre la fruta y hornea 40 minutos, hasta que esté dorado y burbujee.
+@ Warm it in the oven at 160 °C for about 15 minutes, or eat it cold. | Caliéntalo en el horno a 160 °C unos 15 minutos, o cómelo frío.
++ Vanilla ice cream or yoghurt | Helado de vainilla o yogur
+
+%% @side
+
+=== flatbreads | - | bread | Quick yoghurt flatbreads | Panes planos rápidos de yogur
+250 | 250 g p | 5 | Flour | Harina | wheat flour
+6 | 1½ tsp p | 5 | Baking powder | Levadura química | baking powder
+4 | ¾ tsp p | 6 | Salt | Sal
+200 | 200 g | 2 | Plain yoghurt | Yogur natural | yoghurt
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+> 6+10 1,2,3,4,5 | Mix everything to a soft dough and knead it for 2 minutes. Cover it and leave it for 10 minutes. | Mezcla todo hasta tener una masa blanda y amásala 2 minutos. Tápala y déjala 10 minutos.
+> 12+0 | Divide it into {4} pieces and roll them out 5 mm thick. Bake each in a hot dry pan for about 2 minutes on each side, until brown spots appear. | Divídela en {4} trozos y extiéndelos a 5 mm de grosor. Hazlos de uno en uno en una sartén seca bien caliente, unos 2 minutos por cada lado, hasta que salgan manchas doradas.
+
+=== roastcarrots | - | vegplate | Roast carrots with honey and cumin | Zanahorias asadas con miel y comino
+600 | 600 g | 3 | Carrots | Zanahorias | carrot
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+2 | 1 tsp p | 6 | Cumin seeds | Comino en grano | cumin
+4 | ¾ tsp p | 6 | Salt | Sal
+15 | 1 tbsp p | 5 | Honey | Miel
+> 6+25 o200 1,2,3,4 | Heat the oven to 200 °C. Quarter the carrots lengthwise and toss them on a tray with the oil, cumin and salt. Roast for 25 minutes. | Calienta el horno a 200 °C. Corta las zanahorias en cuartos a lo largo y mézclalas en una bandeja con el aceite, el comino y la sal. Asa 25 minutos.
+> 1+5 o200 5 | Turn them in the honey and roast for 5 minutes more, until the edges are brown. | Mézclalas con la miel y asa 5 minutos más, hasta que los bordes estén dorados.
+
+=== cauliflower | - | vegplate | Roast cauliflower with paprika and lemon | Coliflor asada con pimentón y limón
+800 | 1 | 3 | Cauliflower | Coliflor | cauliflower
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+2.5 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
+5 | 1 tsp p | 6 | Salt | Sal
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+> 6+25 o210 1,2,3,4 | Heat the oven to 210 °C. Cut the cauliflower into small florets and the stalk into slices. Toss with the oil, paprika and salt and roast for 25 minutes, turning once. | Calienta el horno a 210 °C. Corta la coliflor en ramilletes pequeños y el tallo en láminas. Mézclala con el aceite, el pimentón y la sal y asa 25 minutos, dándole una vuelta.
+> 1+0 5 | Lemon juice over it while it is hot. | Zumo de limón por encima en caliente.
+
+=== quinoa | - | rice | Quinoa with lemon | Quinoa con limón
+250 | 250 g | 5 | Quinoa | Quinoa
+5 | 1 tsp p | 6 | Salt | Sal
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+> 3+15 1,2 | Rinse the quinoa well in a sieve, otherwise it is bitter. Simmer it with {500 ml} water and the salt, covered, for 15 minutes. | Lava bien la quinoa en un colador; si no, amarga. Cuécela tapada a fuego suave con {500 ml} de agua y la sal 15 minutos.
+> 1+5 3,4 | Leave it covered off the heat for 5 minutes. Loosen it with a fork and stir in the oil and lemon juice. | Déjala tapada fuera del fuego 5 minutos. Suéltala con un tenedor y añade el aceite y el zumo de limón.
+
+=== greens | - | leaf | Cabbage with garlic and olive oil | Repollo salteado con ajo y aceite de oliva
+600 | 1 small | 3 | Savoy cabbage | Repollo rizado | cabbage, savoy
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+8 | 2 clove | 3 | Garlic | Ajo
+4 | ¾ tsp p | 6 | Salt | Sal
+> 5+0 1 | Quarter the cabbage, cut out the core and slice the leaves 1 cm wide. | Corta el repollo en cuartos, quita el tronco y corta las hojas en tiras de 1 cm.
+> 7+0 2,3,4 | Warm the sliced garlic in the oil for a minute. Add the cabbage, the salt and {3 tbsp} water and cook over high heat for 5 minutes, stirring, until soft but still green. | Calienta el ajo en láminas en el aceite un minuto. Añade el repollo, la sal y {3 tbsp} de agua y cocina a fuego fuerte 5 minutos, removiendo, hasta que esté tierno pero aún verde.
+
+=== raita | - | sauce | Cucumber yoghurt (raita) | Yogur con pepino (raita)
+300 | 300 g | 2 | Plain yoghurt | Yogur natural | yoghurt
+200 | 1 | 3 | Cucumber | Pepino | cucumber
+1 | ½ tsp p | 6 | Ground cumin | Comino molido | cumin
+0.5 | ½ tsp p | 6 | Dried mint | Menta seca
+3 | ½ tsp p | 6 | Salt | Sal
+> 5+0 1,2,3,4,5 | Grate the cucumber and squeeze out the water with your hands. Stir it into the yoghurt with the cumin, mint and salt. | Ralla el pepino y escurre el agua con las manos. Mézclalo con el yogur, el comino, la menta y la sal.
