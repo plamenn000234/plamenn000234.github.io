@@ -159,7 +159,7 @@ def build(ctx, sets):
         for d, ins in home.values():
             u, name, nu = address(ctx, d, lang), d["n"][li], d["nu"]
             room = d["l"] and re.search(r"room temperature", d["l"][0]); warm = not d.get("c"); fm = round(d["fz"] / 30)
-            amt = lambda x: e(x["a"][li] or f'{x["g"]} g') + (f'<small>{round(x["g2"])} g</small>' if x["a"][li] and x["g2"] >= 1 else "")
+            amt = lambda x: e(x["a"][li] or f'{x["g"]} g') + (f' <small>({round(x["g2"])} g)</small>' if x["a"][li] and x["g2"] >= 1 else "")
             keep = [(t["store"], e(d["l"][li]))] if room else [(t["fr"], fridge(d, t))]
             keep.append((t["fz"], (t["mon"].format(m=fm) if fm > 1 else t["mon1"]) if d["fz"] else t["no2"] if warm else t["nofz"]))
             if warm: keep.append((t["re"], t["ret"]))
@@ -172,10 +172,10 @@ def build(ctx, sets):
             side = f' {t["serve"]}: {e(d["d"][li])}.' if d["d"] else ""
             step = lambda x: ctx["hot"](e(x))
             body = (f'<p class="crumb"><a href="{PATHS[lang]}">{t["all"].format(n=n)}</a></p><div class="hhd"><div><h1>{e(name)}</h1><p class="lead">{t["lead1"].format(**f)}</p><div class="acts"><button class="btn p" type="button" data-cook>{t["cook"]}</button><button class="btn pr" type="button" onclick="print()">{t["print"]}</button></div></div><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" fetchpriority="high" decoding="async"></div>'
-                    f'<div class="hcols hone"><div class="ingp"><h2>{t["ing"].replace("4", '<span data-x="1">4</span>')}</h2>{seg(4, t["por"])}{MEASURES if lang == "en" else ""}<ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul><p class="segn" hidden>{t["segn"]}</p></div>'
+                    f'<div class="hcols hone"><div class="ingp"><h2>{t["ing"].replace("4", '<span data-x="1">4</span>')}</h2>{seg(4, t["por"])}{MEASURES if lang == "en" else ""}<ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span> <b>{amt(x)}</b></li>" for x in d["i"])}</ul><p class="segn" hidden>{t["segn"]}</p></div>'
                     f'<div><h2>{t["how"]}</h2><ol>{"".join(f"<li>{step(x[li])}</li>" for x in d["s"])}</ol><h3>{t["eve"] if warm else t["eve2"]}</h3><p data-eve>{e(d["e"][li])}{side}</p>'
-                    f'<h2>{t["keep"]}</h2>{"<p>" + t["cool"] + "</p>" if warm else ""}<ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b in keep)}</ul>'
-                    f'<h2>{t["nut"]}</h2><ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{v}</b></li>" for a, v in zip(t["nc"], (f"{nu[3]} kcal", f"{nu[0]} g", f"{nu[1]} g", f"{nu[2]} g")))}<li><span>{t["al"]}</span><b>{e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}</b></li></ul><p class="note">{t["nn"]} {label}</p>'
+                    f'<h2>{t["keep"]}</h2>{"<p>" + t["cool"] + "</p>" if warm else ""}<ul class="hi alt">{"".join(f"<li><span>{a}</span> <b>{b}</b></li>" for a, b in keep)}</ul>'
+                    f'<h2>{t["nut"]}</h2><ul class="hi alt">{"".join(f"<li><span>{a}</span> <b>{v}</b></li>" for a, v in zip(t["nc"], (f"{nu[3]} kcal", f"{nu[0]} g", f"{nu[1]} g", f"{nu[2]} g")))}<li><span>{t["al"]}</span> <b>{e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}</b></li></ul><p class="note">{t["nn"]} {label}</p>'
                     f'<p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div></div><div class="np">'
                     + (f'<h2>{t["week"]}</h2><ul class="hl">{weeks}</ul>' if weeks else "")
                     + f'<h2>{t["like"]}</h2><ul class="hl">{"".join(map(row, like))}</ul>'

@@ -232,7 +232,7 @@ box-shadow:0 1px 0 rgba(28,27,24,.06),0 12px 26px -16px rgba(28,27,24,.45);
 .rh .rhi{background:#EEF0F2;border-radius:50%;padding:8px;filter:none}
 /* allergens: one strip, the EU number and the word, a warning colour that is not the brand orange */
 span.chip.al{background:transparent;border:0;color:var(--alg);box-shadow:inset 0 0 0 1.5px var(--alg);border-radius:4px;padding:3px 10px;font-weight:600}
-span.chip.al b{font:700 12px var(--num);margin-right:6px}
+span.chip.al b{font:700 12px var(--num);margin-right:3px}
 /* one chip shape */
 .chip,.jump a,.gl a,.sf .alg label,.pre button{border-radius:6px}
 /* engravings: no light disc in the dark, the same picture a touch dimmer (never inverted) */
