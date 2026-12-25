@@ -22,6 +22,7 @@ import site_pass as PS
 import site_words as KW
 import og_images
 import og_home
+import og_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get("SITE_OUT") or os.path.join(ROOT, "site")
@@ -700,9 +701,18 @@ def crumbs_ld(path, body):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": its}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
+# a card for one portion, a collection with one card
+ONE = {"portions": "portion", "tech cards": "tech card", "raciones": "ración", "fichas técnicas profesionales": "ficha técnica profesional", "fichas técnicas": "ficha técnica", "recetas profesionales": "receta profesional", "Portionen": "Portion"}
+ONE_RE = re.compile(r"(?<![\d.,/–-])(?<!\d )\b1 (" + "|".join(ONE) + r")\b")
+PAGE_OG = {}  # "make": the link poster of a page (og_pages.py), set once Pillow is known to be there
+
+
 def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     t = L[lang]; px = PFX[lang]
     canon = BASE + path
+    if not og and "make" in PAGE_OG:
+        f_ = PAGE_OG["make"](path, (alts or {}).get("en", path), body, desc, lang)
+        og = f_ and BASE + f_
     alt = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{v}">' for k, v in (alts or {}).items())
     if alts: alt += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts["en"]}">'
     # the same header on every page: pages in one language only switch to the home page of the other languages
@@ -726,7 +736,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     # engraved icons carry their content hash: a phone that cached an older picture (max-age 1 day) gets the new one at once
     body = P.mark_arrow_links(body).replace('src="/fuego/fuego.webp"', FUEGO_SRCSET)
     if "/r/" not in path: body = P.stack_tables(P.units_page(body))  # a tech card does it for its steps and storage
-    html_ = img_v(head + body + foot)
+    html_ = ONE_RE.sub(lambda m: "1 " + ONE[m.group(1)], img_v(head + body + foot))
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
@@ -1102,7 +1112,8 @@ def main():
         if title in SEEN_T: title = title.replace(" | Toquebook", " · " + fname + " | Toquebook")
         SEEN_T.add(title)
         g_ = f" × {pg:g} {pu or 'g'}" if pg else ""
-        for a_, k_ in ((alg_names[:3], kcal), (alg_names[:2], kcal), (alg_names[:2], 0), ([], 0)):
+        # all allergens of the card or none of them: a cut list in a search result reads as the whole list
+        for a_, k_ in ((alg_names, kcal), (alg_names, 0), ([], kcal), ([], 0)):
             desc = R["desc"].format(t=t, N=N, g=g_, a=(": " + ", ".join(a_)) if a_ else "", k=(", " + str(k_) + R["kcal"]) if k_ else "")
             if len(desc) <= 158: break
         if len(desc) > 158: desc = desc[:155].rsplit(" ", 1)[0].rstrip(" ,·:") + "…"
@@ -1194,10 +1205,10 @@ def main():
     OG = og_images.Maker(ROOT) if og_images.available() and os.environ.get("NO_OG") != "1" else None
     if not OG: print("og: Pillow not installed or NO_OG=1, tech card pages use the store graphic")
     if CARD_OG_DIR and not OG: sys.exit("CARD_OG_DIR needs Pillow (pip install -r requirements.txt)")
-    if OG:  # link previews of the home page and the calculators: Fuego on his burner
-        OG.brand(os.path.join(OUT, "og-site/home.jpg"), "TECH CARDS AND KITCHEN TOOLS FOR CHEFS", ["Every gram.", "Every guest."], "Yes, chef.")
-        OG.brand(os.path.join(OUT, "og-site/tools.jpg"), "FREE KITCHEN CALCULATORS", ["Food cost, yield,", "brines, pans."], "Works offline.")
-    OGB = (lambda n: f"{BASE}/og-site/{n}.jpg") if OG else (lambda n: None)
+    poster = og_home.Poster(ROOT) if OG else None
+    if poster:  # every page that brings no picture of its own gets a ticket with its heading
+        by_slug = {fs: icons.get(fn, "cloche") for fn, fs in folders}
+        PAGE_OG["make"] = lambda path, en, body, desc, lang: og_pages.make(poster, OUT, path, en, ONE_RE.sub(lambda m: "1 " + ONE[m.group(1)], body), desc, lang, by_slug)
     NI = noindex_cards([a for a in rows if a[0] in recipe_url], details)
     print(f"noindex: {len(NI)} tech cards (menu courses, bonbons, lunch boxes, second copies of a dish)")
     ND = {i for i in NO_DEMAND if i in recipe_url and i not in POP} - NI
@@ -1375,7 +1386,7 @@ def main():
         feats = "".join(f'<div class="card"><img class="ico fi" src="/img/{FEAT_ICON[i]}.webp" alt="" width="72" height="72" loading="lazy"><h3>{h}</h3><p>{x}</p></div>' for i, (h, x) in enumerate(T["feats"]))
         H = G.HOME[lang]; nrl = nr if lang == "en" else nr.replace(",", ".")
         page(px + "/", H["title"], H["desc"].format(n=nrl), PS.home_body(lang, hctx, ticket(T, lang), hgroups(lang), f"{len(ES):,}".replace(",", ".") if lang == "es" else nrl, len(cards), get_app_buttons(lang=lang), countdown(lang)),
-             ld_home, lang, {k: PFX[k] + "/" for k in HOME}, OGB("home"))
+             ld_home, lang, {k: PFX[k] + "/" for k in HOME})
         AP = G.APPP[lang]
         steps = "".join(f"<li>{x.format(s=G.SHARE_SVG, p=G.PLUS_SVG)}</li>" for x in AP["ios"][2])
         andr = f'<a class="btn p" href="{play_ref("home")}">{L[lang]["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{L[lang]["soon"]}</span>'
@@ -1431,10 +1442,10 @@ def main():
                 sample_url=recipe_url.get(SAMPLE_ID, "/recipes/"), plan_case="/plan/wedding-banquet-300-guests/", PACKS=PACKS, kit_url="/services/")
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
-    home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=og_home.Poster(ROOT) if OG else None)
+    home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=poster)
     urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
     urls += PR.build(dict(gctx, root=ROOT, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, og_tools=OGB("tools"), countdown=countdown))
+    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")
@@ -1496,7 +1507,7 @@ def main():
         if clean != fslug_: redir += [(f"/c/{fslug_}/", f"/c/{clean}/"), (f"/es/c/{fslug_}/", f"/es/c/{clean}/")]
     with open(os.path.join(OUT, "_redirects"), "w") as f:
         # link posters moved: site ones to /og-site/, tech card ones to the app project (see CARD_OG_DIR)
-        f.write("/og/home.jpg /og-site/home.jpg 301\n/og/tools.jpg /og-site/tools.jpg 301\n")
+        f.write("".join(f"{a} /og-site/p/{b}.jpg 301\n" for a, b in (("/og/home.jpg", "home"), ("/og/tools.jpg", "tools"), ("/og-site/home.jpg", "home"), ("/og-site/tools.jpg", "tools"))))
         # short links for posts and outreach: Google Play with a UTM tag per channel (Play Console > acquisition > UTM)
         play = "https://play.google.com/store/apps/details?id=app.chefsheet&referrer=utm_source%3D{}%26utm_medium%3D{}%26utm_campaign%3Dfree_dec26"
         for path, src, med in (("reddit", "reddit", "post"), ("li", "linkedin", "post"), ("fb", "facebook", "group"),

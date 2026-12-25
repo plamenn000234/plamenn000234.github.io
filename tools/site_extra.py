@@ -779,7 +779,7 @@ def build(ctx):
             fq = FQ.faq_ld(k, lang)
             if k == "done": ld = None; ld = {"@context": "https://schema.org", **fq} if fq else None
             elif fq: ld = {"@context": "https://schema.org", "@graph": [{x: y for x, y in ld.items() if x != "@context"}, fq]}
-            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, ld, lang, calc_url[k], ctx.get("og_tools"))
+            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, ld, lang, calc_url[k])
             urls.append(calc_url[k][lang])
         h, ld = TOOL_HEAD[lang]
         def two(t):  # "Food cost calculator: recipe costing and menu price": the name, and on a phone the rest under it
@@ -789,7 +789,7 @@ def build(ctx):
             cards += "".join(f'<li><a href="{calc_url[k][lang]}"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async">{two(C_TXT[k][lang]["h1"])}<small>{C_TXT[k][lang]["lead"]}</small></a></li>' for k in keys)
         cards = f'<ul class="shg">{cards}</ul>'
         extra = f'<p class="ln"><a href="/reference/">{sn("ref", lang)}</a><a href="{sp("gloss", lang)}">{sn("gloss", lang)}</a></p>'
-        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
+        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"))
         urls.append(sp("tools", lang))
 
     # glossary
