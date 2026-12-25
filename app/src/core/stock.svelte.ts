@@ -5,6 +5,8 @@ import { Persisted, KEYS } from "./store.svelte";
 import { D } from "./catalog";
 import { prices, money } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, madeWith } from "./files";
+import { logSheet, INK, MUTED } from "./pdfTable";
+import { t as tx, tf, dloc } from "./i18n.svelte";
 import { fmtQ } from "./util";
 
 export type MoveKind = "in" | "use" | "waste" | "count";
@@ -94,46 +96,35 @@ export function wasteOf(year: number, month: number) {
   return { rows, cost, priced, byWhy: [...byWhy].sort((a, b) => b[1].cost - a[1].cost || b[1].n - a[1].n), byP: [...byP].sort((a, b) => b[1].cost - a[1].cost || b[1].q - a[1].q) };
 }
 
-const INK: [number, number, number] = [20, 23, 27], ACC: [number, number, number] = [194, 65, 12], BAND: [number, number, number] = [241, 243, 245], LINE: [number, number, number] = [217, 221, 226], MUTED: [number, number, number] = [106, 114, 124];
 export async function stockPdf(year: number, month: number) {
   const from = new Date(year, month, 1).getTime(), to = new Date(year, month + 1, 1).getTime();
   const moves = S.v.log.filter((m) => m.at >= from && m.at < to).sort((a, b) => a.at - b.at);
   const w = wasteOf(year, month), list = items();
   if (!moves.length && !list.length) return null;
-  const doc = await pdfDoc(); const W = 210, M = 14; let y = 16;
-  const title = new Date(year, month, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-  const page = (h = 6) => { if (y + h > 284) { doc.addPage(); y = 16; } };
-  const head = (t: string, cols: [string, number][]) => {
-    page(16); y += 3; doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(...ACC); doc.text(pdfSafe(t), M, y); y += 6;
-    doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFontSize(8.5); doc.setTextColor(...INK);
-    cols.forEach(([c, x]) => doc.text(pdfSafe(c), M + x, y)); y += 6;
-  };
-  const row = (cells: [string, number][]) => {
-    page(); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...INK);
-    cells.forEach(([c, x]) => doc.text(pdfSafe(c), M + x, y, { maxWidth: 62 })); doc.setDrawColor(...LINE); doc.line(M, y + 1.6, W - M, y + 1.6); y += 5.4;
-  };
-  doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.setTextColor(...INK); doc.text(pdfSafe("Stock and write-offs - " + title), M, y); y += 6;
-  doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...MUTED);
-  doc.text(pdfSafe("Write-offs this month: " + w.rows.length + (w.priced ? "   |   value " + money(w.cost) + (w.priced < w.rows.length ? " (prices for " + w.priced + " of " + w.rows.length + ")" : "") : "")), M, y); y += 6;
+  const doc = await pdfDoc(), s = logSheet(doc, pdfSafe), q = (n: number) => (n ? fmtQ(n) : "0");
+  s.text(tx("Stock and write-offs") + " - " + new Date(year, month, 1).toLocaleDateString(dloc(), { month: "long", year: "numeric" }), 17, INK, true, 0);
+  s.text(tx("Write-offs this month:") + " " + w.rows.length + (w.priced ? "   |   " + tx("Value") + ": " + money(w.cost) + (w.priced < w.rows.length ? " (" + tf("prices for {0} of {1}", w.priced, w.rows.length) + ")" : "") : ""), 9, MUTED);
   if (w.byWhy.length) {
-    head("Write-offs by reason", [["Reason", 2], ["Records", 90], ["Value", 130]]);
-    w.byWhy.forEach(([k, v]) => row([[k, 2], [String(v.n), 90], [v.cost ? money(v.cost) : "-", 130]]));
+    s.table("Write-offs by reason", [["Reason", 2], ["Records", 90], ["Value", 130]]);
+    for (const [k, v] of w.byWhy) s.row([tx(k), v.n, v.cost ? money(v.cost) : "-"]);
   }
   if (w.rows.length) {
-    head("Write-offs", [["Date", 2], ["Product", 26], ["Qty", 92], ["Reason", 116], ["Value", 156], ["By", 178]]);
-    w.rows.slice().reverse().forEach((m) => { const pv = priceFor(m.p); row([[fmtD(m.at), 2], [m.p, 26], [fmtQ(m.q) + " " + m.u, 92], [(m.why || "Other") + (m.note ? ": " + m.note : ""), 116], [pv != null ? money(pv * m.q) : "-", 156], [m.by || "-", 178]]); });
+    s.table("Write-offs", [["Date", 2], ["Product", 26], ["Qty", 72], ["Reason", 92], ["Value", 136], ["By", 156]]);
+    for (const m of w.rows.slice().reverse()) { const pv = priceFor(m.p); s.row([fmtD(m.at), m.p, q(m.q) + " " + m.u, tx(m.why || "Other") + (m.note ? ": " + m.note : ""), pv != null ? money(pv * m.q) : "-", m.by || "-"]); }
   }
   if (list.length) {
-    head("On hand now", [["Product", 2], ["Qty", 92], ["Min", 120], ["Value", 150]]);
-    list.forEach(([n, it]) => { const pv = priceFor(n); row([[n, 2], [fmtQ(it.q) + " " + it.u, 92], [it.min ? fmtQ(it.min) + " " + it.u : "-", 120], [pv != null ? money(pv * it.q) : "-", 150]]); });
+    s.table("On hand now", [["Product", 2], ["Qty", 92], ["Min", 120], ["Value", 150]]);
+    for (const [n, it] of list) { const pv = priceFor(n); s.row([n, q(it.q) + " " + it.u, it.min ? fmtQ(it.min) + " " + it.u : "-", pv != null ? money(pv * it.q) : "-"]); }
   }
   if (moves.length) {
-    head("All changes", [["Date", 2], ["Product", 26], ["Change", 92], ["Level", 124], ["Note", 150]]);
-    moves.forEach((m) => { const nw = m.k === "count" ? m.q : m.k === "in" ? m.was + m.q : Math.max(0, m.was - m.q);
-      row([[fmtD(m.at), 2], [m.p, 26], [KIND_LABEL[m.k] + " " + (m.k === "count" ? "" : m.k === "in" ? "+" : "-") + fmtQ(m.q), 92], [fmtQ(m.was) + " -> " + fmtQ(nw) + " " + m.u, 124], [m.ref || m.why || "", 150]]); });
+    s.table("All changes", [["Date", 2], ["Product", 26], ["Movement", 82], ["Level", 118], ["Note", 150]]);
+    for (const m of moves) {
+      const nw = m.k === "count" ? m.q : m.k === "in" ? m.was + m.q : Math.max(0, m.was - m.q);
+      s.row([fmtD(m.at), m.p, tx(KIND_LABEL[m.k]) + " " + (m.k === "count" ? "" : m.k === "in" ? "+" : "-") + q(m.q), q(m.was) + " → " + q(nw) + " " + m.u, m.ref || tx(m.why || "")]);
+    }
   }
-  page(14); y += 6; doc.setFontSize(9); doc.setTextColor(...INK); doc.text("Checked by (name, signature, date): ______________________________________", M, y);
-  y += 6; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text("Made with Toquebook. Values use the prices saved on this device, without VAT.", M, y);
+  s.space(6); s.text(tx("Checked by (name, signature, date):") + " ______________________________________", 9);
+  s.text(tx("Values use the prices saved on this device, without VAT."), 7.5, MUTED);
   madeWith(doc);
   return doc.output("arraybuffer") as ArrayBuffer;
 }

@@ -31,7 +31,7 @@
   import { activeSeason, hideSeason } from "../core/seasons";
   const sea = activeSeason();
   let seaShow = $state(!!sea);
-  import { H, dueToday } from "../core/haccp.svelte";
+  import { H, dueToday, lim } from "../core/haccp.svelte";
   const nDue = H.v.on ? dueToday().length : 0;
   import { S, low } from "../core/stock.svelte";
   const nLow = S.v.on ? low().length : 0;
@@ -108,7 +108,7 @@
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
     </div>{/if}
     {#if cools.length || shift?.tasks.length}<div class="shift">
-      {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {c.max} °C</small></span><Icon name="thermo" size={18} /></a>{/each}
+      {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {lim(c.max)}</small></span><Icon name="thermo" size={18} /></a>{/each}
       {#if shift?.tasks.length}<p class="sh">{tx(DAY_NAME[shift.day])} · {shift.tasks.length} {tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
         {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{x.dish}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
         {#if shift.tasks.length > 5}<a class="more" href="#prep">{shift.tasks.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}

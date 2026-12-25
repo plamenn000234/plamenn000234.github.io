@@ -275,7 +275,7 @@
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
     <div class="card cardinfo"><div class="ver">
-      <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {STANDARD_ED}{/if}</span>
+      <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {tx(STANDARD_ED)}{/if}</span>
       {#if ck}<span class="ok" class:stale={ck.stale}><Icon name="check" size={14} />{tx("Checked by")} {ck.by}, {fmtD(ck.at)}{#if ck.stale}{" · " + tx("changed since, check again")}{/if}</span><button class="lnk" onclick={() => r && unmark(r.id)}>{tx("Undo")}</button>
       {:else if !ckOpen && !who.home}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
     </div>

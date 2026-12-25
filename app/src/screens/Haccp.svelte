@@ -6,17 +6,21 @@
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
   import { replan } from "../core/remind";
-  import { H, KINDS, tempOk, coolState, recvOk, addTemp, startCool, checkCool, addRecv, removeRec, dueToday, unitOf, haccpPdf, COOL1, COOL2 } from "../core/haccp.svelte";
+  import { H, KINDS, kindLimit, deg, lim, typed, tUnit, tempOk, coolState, recvOk, addTemp, startCool, checkCool, addRecv, removeRec, dueToday, unitOf, haccpPdf, COOL1, COOL2 } from "../core/haccp.svelte";
   import { sup } from "../core/kitchen.svelte";
   import { makePdf, fmtD } from "../core/files";
   import { toast, timers } from "../core/ui.svelte";
   import Thermo from "../ui/Thermo.svelte";
   import { region, rules } from "../core/region";
+  import { dec } from "../core/dec";
+  // the dial is drawn in °C; a US kitchen reads its number in °F and the colour of the limit
+  const dial = tUnit() === "°C";
   let tab = $state(0);
   const v = $derived(H.v);
   const hm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const when = (t: number) => (new Date(t).toDateString() === new Date().toDateString() ? tx("Today") + " " : fmtD(t) + " ") + hm(t);
-  const num = (s: unknown) => { const n = parseFloat(String(s ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
+  /** A typed temperature in °C; a kitchen in the US types °F. */
+  const num = (s: unknown) => { const n = parseFloat(String(s ?? "").replace(",", ".")); return isFinite(n) ? typed(n) : null; };
   let now = $state(Date.now()); $effect(() => { const iv = setInterval(() => (now = Date.now()), 30000); return () => clearInterval(iv); });
 
   /* temperatures */
@@ -25,7 +29,7 @@
   function saveT(uid: string) {
     const t = num(tIn[uid]); if (t == null) { toast.show(tx("Type the temperature")); return; }
     const u = unitOf(uid)!; addTemp(uid, t); tIn[uid] = "";
-    toast.show(tempOk(u.kind, t) ? tx("Saved:") + " " + tx(u.name) + " " + t + " °C" : tf("Saved. {0} is outside the limit: act and write what you did", tx(u.name)), tempOk(u.kind, t) ? "nod" : "angry");
+    toast.show(tempOk(u.kind, t) ? tx("Saved:") + " " + tx(u.name) + " " + deg(t) : tf("Saved. {0} is outside the limit: act and write what you did", tx(u.name)), tempOk(u.kind, t) ? "nod" : "angry");
   }
   let nu = $state(""), nk = $state(0), editUnits = $state(false);
   function addUnit() { const n = nu.trim(); if (!n) return; H.v.units.push({ id: "u" + Date.now().toString(36), name: n, kind: KINDS[nk][0] }); H.save(); nu = ""; }
@@ -35,7 +39,7 @@
   const RANGE = { fridge: [-1, 5], freezer: [-30, -18], hot: [rules().hot, 110] } as Record<string, [number, number]>;
 
   /* cooling */
-  let cf = $state(""), ct = $state("70"), cIn = $state<Record<string, string>>({});
+  let cf = $state(""), ct = $state(tUnit() === "°F" ? "158" : "70"), cIn = $state<Record<string, string>>({});
   function start() {
     const f = cf.trim(), t = num(ct); if (!f || t == null) { toast.show(tx("Type the food and its temperature")); return; }
     startCool(f, t); cf = ""; timers.add(COOL1.h * 3600, "Cooling check", f); replan();
@@ -45,7 +49,7 @@
     checkCool(id, t); cIn[id] = ""; replan();
     const c = H.v.cool.find((x) => x.id === id)!;
     if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), "Cooling final check", food); toast.show(tx("Stage 1 OK. Final check timer started")); }
-    else toast.show(coolState(c) === "ok" ? "Cooling done in time" : "Outside the limit: reheat to 75 °C or throw away, and note it", coolState(c) === "ok" ? "nod" : "angry");
+    else toast.show(coolState(c) === "ok" ? "Cooling done in time" : tf("Outside the limit: reheat to {0} or throw away, and note it", region() === "us" ? "165 °F" : "75 °C"), coolState(c) === "ok" ? "nod" : "angry");
   }
   const active = $derived.by(() => { void now; return v.cool.filter((c) => !c.done); });
   const doneCool = $derived(v.cool.filter((c) => c.done).slice(0, 12));
@@ -88,33 +92,33 @@
       {#if !v.units.length}<p class="note">{tx("Add your fridges and freezers below.")}</p>{/if}
       {#each v.units as u (u.id)}{@const last = v.temps.find((x) => x.u === u.id)}
         <div class="unit">
-          <div class="un"><b>{tx(u.name)}</b><small>{tx(KINDS.find((k) => k[0] === u.kind)?.[2] || "")}{#if last}{" · " + tx("last reading") + " "}{when(last.at).replace(/^Hoy/, "hoy")}: <span class:bad={!tempOk(u.kind, last.t)}>{last.t} °C</span>{/if}</small>
+          <div class="un"><b>{tx(u.name)}</b><small>{kindLimit(u.kind)}{#if last}{" · " + tx("last reading") + " "}{when(last.at).replace(/^(Hoy|Today)/, (m) => m.toLowerCase())}: <span class:bad={!tempOk(u.kind, last.t)}>{deg(last.t)}</span>{/if}</small>
             {#if due.has(u.id)}<em class="due">{tx("Not checked today")}</em>{/if}</div>
-          <Thermo temp={num(tIn[u.id]) ?? last?.t ?? null} lo={RANGE[u.kind][0]} hi={RANGE[u.kind][1]} ok={tempOk(u.kind, num(tIn[u.id]) ?? last?.t ?? 0) || (num(tIn[u.id]) ?? last?.t) == null} />
-          <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={tIn[u.id]} placeholder={tx("°C")} aria-label={tf("Temperature of {0}", u.name)} onkeydown={(e) => e.key === "Enter" && saveT(u.id)} /><Button small kind="pri" onclick={() => saveT(u.id)}>{tx("Save")}</Button></div>
+          {#if dial}<Thermo temp={num(tIn[u.id]) ?? last?.t ?? null} lo={RANGE[u.kind][0]} hi={RANGE[u.kind][1]} ok={tempOk(u.kind, num(tIn[u.id]) ?? last?.t ?? 0) || (num(tIn[u.id]) ?? last?.t) == null} />{/if}
+          <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={tIn[u.id]} placeholder={tUnit()} aria-label={tf("Temperature of {0}", u.name)} onkeydown={(e) => e.key === "Enter" && saveT(u.id)} /><Button small kind="pri" onclick={() => saveT(u.id)}>{tx("Save")}</Button></div>
           {#if editUnits}<button class="x" aria-label={tf("Remove {0}", u.name)} onclick={() => delUnit(u.id)}><Icon name="trash" size={16} /></button>{/if}
         </div>
       {/each}
       <button class="lnk" onclick={() => (editUnits = !editUnits)}>{tx(editUnits ? "Done" : "Add or remove units")}</button>
       {#if editUnits}<div class="add"><input bind:value={nu} placeholder={tx("e.g. Pastry fridge")} aria-label={tx("New unit name")} /><Seg options={KINDS.map((k) => k[1])} bind:value={nk} /><Button small icon="plus" onclick={addUnit}>{tx("Add")}</Button></div>{/if}
     </section>
-    {#if recentT.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each recentT as x (x.id)}{@const u = unitOf(x.u)}<li class:bad={!!u && !tempOk(u.kind, x.t)}><span>{u ? tx(u.name) : tx("Removed unit")}<small>{when(x.at)}{x.by ? " · " + x.by : ""}</small></span><b class="num">{x.t} °C</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete reading")} onclick={() => del("temps", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if recentT.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each recentT as x (x.id)}{@const u = unitOf(x.u)}<li class:bad={!!u && !tempOk(u.kind, x.t)}><span>{u ? tx(u.name) : tx("Removed unit")}<small>{when(x.at)}{x.by ? " · " + x.by : ""}</small></span><b class="num">{deg(x.t)}</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete reading")} onclick={() => del("temps", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
 
   {:else if tab === 1}
     <section class="card pad form">
-      <p class="note">{tx("Cool cooked food from")} {rules().cool0} {tx("°C to")} {COOL1.t} {tx("°C within")} {COOL1.h} {tx("hours, then to")} {COOL2.t} {tx("°C within")} {COOL2.h} {tx("hours from the start. Timers remind you to probe.")}</p>
+      <p class="note">{tf("Cooling from {0}: {1} within {2} h, {3} within {4} h from the start.", lim(rules().cool0), lim(COOL1.t), dec(String(COOL1.h)), lim(COOL2.t), COOL2.h)} {tx("Timers remind you to probe.")}</p>
       {#if region() !== "eu"}<p class="note">{tx(rules().note)}</p>{/if}
-      <div class="g2"><label class="tf"><span>{tx("Food")}</span><input bind:value={cf} placeholder={tx("e.g. Beef stock 20 L")} /></label><label class="tf"><span>{tx("Start temperature, °C")}</span><input type="number" inputmode="decimal" bind:value={ct} /></label></div>
+      <div class="g2"><label class="tf"><span>{tx("Food")}</span><input bind:value={cf} placeholder={tx("e.g. Beef stock 20 L")} /></label><label class="tf"><span>{tx("Start temperature")}, {tUnit()}</span><input type="number" inputmode="decimal" bind:value={ct} /></label></div>
       <div><Button kind="pri" icon="timer" onclick={start}>{tx("Start cooling")}</Button></div>
     </section>
     {#each active as c (c.id)}{@const st = coolState(c)}
       <section class="card pad cool" class:late={st === "late"}>
-        <div class="un"><b>{c.food}</b><small>{tx("Started")} {hm(c.at)} at {c.t0} °C{c.t1 != null ? ` · ${hm(c.at1!)} ${c.t1} °C` : ""}</small>
-          <em class:due={st === "late"}>{c.t1 == null ? `${tf("Below {0} °C", COOL1.t)}: ${left(c, COOL1.h)}` : `${tf("Below {0} °C", COOL2.t)}: ${left(c, COOL2.h)}`}</em></div>
-        <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tx("°C")} aria-label={tf("Core temperature of {0}", c.food)} /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? (COOL1.h === 1.5 ? tx("90 min check") : tf("{0} h check", COOL1.h)) : tx("Final check")}</Button></div>
+        <div class="un"><b>{c.food}</b><small>{tx("Started")} {hm(c.at)}, {deg(c.t0)}{c.t1 != null ? ` · ${hm(c.at1!)} ${deg(c.t1)}` : ""}</small>
+          <em class:due={st === "late"}>{c.t1 == null ? `${tf("{0} or colder", lim(COOL1.t))}: ${left(c, COOL1.h)}` : `${tf("{0} or colder", lim(COOL2.t))}: ${left(c, COOL2.h)}`}</em></div>
+        <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tUnit()} aria-label={tf("Core temperature of {0}", c.food)} /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? (COOL1.h === 1.5 ? tx("90 min check") : tf("{0} h check", COOL1.h)) : tx("Final check")}</Button></div>
       </section>
     {/each}
-    {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {c.t0} → {c.t1 ?? "–"}{c.t2 != null ? " → " + c.t2 : ""} °C{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : "Failed"}</b><button class="x" class:arm={arm === c.id} aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}>{#if arm === c.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {[c.t0, c.t1, c.t2].filter((x) => x != null).map((x) => deg(x!)).join(" → ")}{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : tx("Failed")}</b><button class="x" class:arm={arm === c.id} aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}>{#if arm === c.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
 
   {:else}
     <section class="card pad form">
@@ -123,16 +127,16 @@
         <label class="tf"><span>{tx("Product")}</span><input bind:value={r.prod} placeholder={tx("e.g. Chicken breast 10 kg")} /></label>
       </div>
       <datalist id="haccp-sup">{#each sup.v.list as s}<option value={s.name}></option>{/each}</datalist>
-      <Seg options={[tf("Chilled ≤ {0} °C", rules().chilledIn), "Frozen ≤ -15 °C", "Dry store"]} bind:value={r.kind} />
+      <Seg options={[tf("Chilled ≤ {0}", lim(rules().chilledIn)), tf("Frozen ≤ {0}", lim(-15)), "Dry store"]} bind:value={r.kind} />
       <div class="g2">
-        {#if RK[r.kind] !== "ambient"}<label class="tf"><span>{tx("Probe temperature, °C")}</span><input type="number" inputmode="decimal" step="0.1" bind:value={r.t} class:badin={rWarn} /></label><Thermo size={84} temp={num(r.t)} lo={RK[r.kind] === "frozen" ? -30 : 0} hi={RK[r.kind] === "frozen" ? -15 : rules().chilledIn} ok={!rWarn} />{/if}
+        {#if RK[r.kind] !== "ambient"}<label class="tf"><span>{tx("Probe temperature")}, {tUnit()}</span><input type="number" inputmode="decimal" step="0.1" bind:value={r.t} class:badin={rWarn} /></label>{#if dial}<Thermo size={84} temp={num(r.t)} lo={RK[r.kind] === "frozen" ? -30 : 0} hi={RK[r.kind] === "frozen" ? -15 : rules().chilledIn} ok={!rWarn} />{/if}{/if}
         <label class="tf"><span>{tx("Use by")}</span><input type="date" bind:value={r.useBy} /></label>
       </div>
       <label class="ck"><input type="checkbox" bind:checked={r.pack} /> {tx("Packaging clean and not damaged")}</label>
       {#if rWarn}<p class="warn">{tx("Too warm: reject it or tell the supplier.")}</p>{/if}
       <div><Button kind="pri" icon="check" onclick={saveR}>{tx("Save delivery")}</Button></div>
     </section>
-    {#if v.recv.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each v.recv.slice(0, 15) as x (x.id)}<li class:bad={!x.ok}><span>{x.prod}<small>{when(x.at)}{x.sup ? " · " + x.sup : ""}{x.useBy ? " · " + tx("use by") + " " + fmtD(new Date(x.useBy + "T12:00").getTime()) : ""}{x.by ? " · " + x.by : ""}</small></span><b>{x.t != null ? x.t + " °C · " : ""}{tx(x.ok ? "Accepted" : "Rejected")}</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete record")} onclick={() => del("recv", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if v.recv.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each v.recv.slice(0, 15) as x (x.id)}<li class:bad={!x.ok}><span>{x.prod}<small>{when(x.at)}{x.sup ? " · " + x.sup : ""}{x.useBy ? " · " + tx("use by") + " " + fmtD(new Date(x.useBy + "T12:00").getTime()) : ""}{x.by ? " · " + x.by : ""}</small></span><b>{x.t != null ? deg(x.t) + " · " : ""}{tx(x.ok ? "Accepted" : "Rejected")}</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete record")} onclick={() => del("recv", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
   {/if}
   <p class="note foot">{tx("Saved on this device only. Make the PDF each month and keep it with your HACCP file. These limits are common defaults: follow your own plan and local rules.")}</p>
   {/if}

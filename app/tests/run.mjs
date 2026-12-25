@@ -988,6 +988,17 @@ await test("what's new: card on Today for an updated app, gone after Got it; not
   assert(await p.locator(".news").count() === 0, "news still shown"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("food safety logs in the US: °F typed, °F shown, judged by the Food Code", async () => {
+  const p = await page(); await p.addInitScript(() => { localStorage.setItem("bb-region", '"us"'); if (!localStorage.getItem("bb-haccp")) localStorage.setItem("bb-haccp", '{"on":true}'); });
+  await p.goto(BASE + "#haccp"); await p.waitForSelector(".unit:has-text('41 °F or colder')");
+  const put = async (u, t) => { await p.fill(`input[aria-label='Temperature of ${u}']`, t); await p.click(`.unit:has-text('${u}') button:has-text('Save')`); };
+  await put("Fridge 1", "41"); await put("Freezer 1", "5"); await p.waitForSelector(".log li.bad:has-text('Freezer 1'):has-text('5 °F')");
+  assert(await p.locator(".log li:not(.bad):has-text('Fridge 1')").count() === 1, "41 °F is within the limit");
+  const h = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-haccp"))); assert(h.temps[1].t === 5 && h.temps[0].t === -15, "kept in °C: " + JSON.stringify(h.temps));
+  await p.click(".seg button:has-text('Cooling')"); await p.waitForSelector("text=70 °F within 2 h, 41 °F within 6 h"); await p.waitForSelector("button:has-text('Start cooling')");
+  assert(!/\d °C(?! *\))/.test((await p.locator(".form .g2").innerText())), "°C asked in the US"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("food safety logs: off by default, turn on, temperatures, cooling, delivery, PDF", async () => {
   const p = await page(); await p.goto(BASE + "#kitchen"); await ready(p); assert(await p.locator("a[href='#haccp']").count() === 0, "logs shown while off");
   await p.goto(BASE + "#settings-sections"); await p.waitForSelector("text=Food safety logs (HACCP)"); await p.check("label.sw:has-text('Food safety logs') input");
