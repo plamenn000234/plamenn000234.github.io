@@ -219,19 +219,37 @@ def index_row(card):
 
 
 def big_pictures(root, out):
-    """/img/big/<name>.webp: the engravings at 520 px, trimmed, on pure white (a ticket multiplies them onto its own paper)."""
+    """/img/big/<name>.webp: the engravings at 520 px (the calculators' ones, t-<name>, at 384 px), trimmed and cut out.
+
+    The outline comes from the small drawing of the same name in img/dish or img/tool. A white rim shows on the dark
+    theme only, so that a black pot does not melt into the page: on paper the pictures are multiplied and white is nothing."""
     src, dst = os.path.join(root, "tools/site-data/rich"), os.path.join(out, "img/big"); os.makedirs(dst, exist_ok=True)
-    big = os.path.join(root, "tools/site-data/eng-big")  # the calculators' engravings, 384 px
-    for f in os.listdir(big): shutil.copy(os.path.join(big, f), os.path.join(dst, "t-" + f))
-    try: from PIL import Image, ImageChops
-    except ImportError: return  # the check of a pull request builds the site without Pillow
+    big = os.path.join(root, "tools/site-data/eng-big")
+    try: from PIL import Image, ImageChops, ImageFilter
+    except ImportError:  # the check of a pull request builds the site without Pillow
+        for f in os.listdir(big): shutil.copy(os.path.join(big, f), os.path.join(dst, "t-" + f))
+        return
+    white = lambda size: Image.new("RGB", size, (255, 255, 255))
+    ink = lambda p: ImageChops.difference(p, white(p.size)).convert("L").point(lambda v: 255 if v > 14 else 0).getbbox()
+
+    def cut_out(p, small):
+        x0, y0, x1, y1 = ink(p); m = Image.open(small).convert("RGBA").getchannel("A")
+        m = m.crop(m.point(lambda v: 255 if v > 24 else 0).getbbox()).resize((x1 - x0, y1 - y0), Image.BICUBIC)
+        inside = Image.new("L", p.size, 0); inside.paste(m, (x0, y0))
+        inside = inside.point(lambda v: 255 if v > 200 else 0).filter(ImageFilter.MinFilter(5))
+        a = ImageChops.lighter(p.convert("L").point(lambda v: max(0, min(255, round((252 - v) * 255 / 70)))), inside)  # outside the shape: as solid as its ink
+        rim = a.point(lambda v: 255 if v > 110 else 0).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1)).point(lambda v: round(v * .7))
+        under = white(p.size).convert("RGBA"); under.putalpha(rim); top = p.convert("RGBA"); top.putalpha(a)
+        return Image.alpha_composite(under, top)
+
+    for f in sorted(os.listdir(big)):
+        cut_out(Image.open(os.path.join(big, f)).convert("RGB"), os.path.join(root, "img/tool", f)).save(os.path.join(dst, "t-" + f), "WEBP", quality=72, method=4)
     for f in sorted(os.listdir(src)):
         if not f.endswith("-1x1.jpg"): continue
         p = Image.open(os.path.join(src, f)); p.draft("RGB", (600, 600)); p = p.convert("RGB").point(lambda v: min(255, round(v * 255 / 249)))
-        box = ImageChops.difference(p, Image.new("RGB", p.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 14 else 0).getbbox()
-        p = p.crop(box); k = 520 / max(p.size); p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
-        im = Image.new("RGB", (520, 520), (255, 255, 255)); im.paste(p, ((520 - p.width) // 2, (520 - p.height) // 2))
-        im.save(os.path.join(dst, f[:-8] + ".webp"), "WEBP", quality=70, method=4)
+        p = p.crop(ink(p)); k = 520 / max(p.size); p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
+        im = white((520, 520)); im.paste(p, ((520 - p.width) // 2, (520 - p.height) // 2))
+        cut_out(im, os.path.join(root, "img/dish", f[:-8] + ".webp")).save(os.path.join(dst, f[:-8] + ".webp"), "WEBP", quality=70, method=4)
 
 
 FOOT = {"en": ("At home", "Recipes", "Kitchen tools", "Learn", "Toquebook"), "es": ("En casa", "Fichas", "Herramientas", "Aprender", "Toquebook"), "de": ("Zu Hause", "Rezepturen", "Werkzeuge", "Lernen", "Toquebook")}

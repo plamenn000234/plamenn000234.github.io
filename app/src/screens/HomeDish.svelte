@@ -66,7 +66,7 @@
 <style>
   .sz { margin-top: 12px; }
   .hm { grid-template-columns: minmax(0, 1fr) auto; } .hm > * { grid-column: 1 / -1; } .hm h1 { grid-column: 1; max-width: 12ch; } .hm h1.long { font-size: clamp(32px, 6vw, 48px); max-width: 16ch; } .hm .note { grid-column: 1; }
-  .pic { grid-row: 2 / span 2; grid-column: 2 !important; align-self: end; margin: 0 -10px -6px 0; } .pic img { display: block; width: 116px; height: 116px; object-fit: contain; filter: invert(.88) hue-rotate(180deg) saturate(.55); }
+  .pic { grid-row: 2 / span 2; grid-column: 2 !important; align-self: end; margin: 0 -10px -6px 0; } .pic img { display: block; width: 116px; height: 116px; object-fit: contain; filter: var(--dish-f); }
   @media (max-width: 360px) { .pic img { width: 92px; height: 92px; } }
   .fav { position: absolute; top: 12px; right: 0; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--fr-2); color: var(--fr-ink); } .fav[aria-pressed="true"] :global(svg) { fill: currentColor; }
   .bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; } .pp { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }

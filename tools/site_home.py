@@ -192,5 +192,5 @@ CSS = """
 .hhd{display:flex;gap:24px;align-items:center;justify-content:space-between}.hhd img{flex:none;width:clamp(96px,22vw,180px);height:auto}.hone{margin-top:8px}.hone ol{padding-left:22px}.hone ol li{margin:0 0 10px;line-height:1.55}.hone h2{margin-top:20px}
 .hl{list-style:none;margin:0;padding:0;display:grid;column-gap:40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.hl a{display:flex;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.hl img{flex:none}.hl span{display:grid;gap:2px}.hl b{font-size:17px;line-height:1.25}.hl small{color:var(--muted);font-size:14px}.hl a:hover b{text-decoration:underline;text-underline-offset:3px}
 .hdish .hh h2 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
-@media(prefers-color-scheme:dark){.hhd img,.hl img{filter:invert(.88) hue-rotate(180deg) saturate(.55)}}
+@media(prefers-color-scheme:dark){.hhd img,.hl img{filter:brightness(.92)}}
 """

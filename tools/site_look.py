@@ -196,7 +196,7 @@ LOOK_CSS = r"""
 :root{--head:Plex,Inter,system-ui,sans-serif;--mark:"Toque Mark",Plex,system-ui,sans-serif;--bg:#EBEDEF;--surface:#F6F7F8;--ink:#1A1C1F;--ink2:#363A40;--muted:#5A5F66;--line:#CCD1D6;--acc:#B23A0A;--accs:#FDEEE5;--r:12px;
 --ticket:#FFFFFF;--t-rule:#B9BEC4;--alg:#A3231B;--graph:#1A1C1F;--eng-f:none}
 @media (prefers-color-scheme:dark){:root{--bg:#131210;--surface:#1C1B18;--ink:#EEEAE2;--ink2:#CFCAC0;--muted:#9A958B;--line:#36332D;--acc:#FF7A33;--accs:#3A2014;
---ticket:#E8E9EA;--alg:#FF8F7A;--graph:#25231F;--eng-f:invert(.88) hue-rotate(180deg) saturate(.55)}}
+--ticket:#E8E9EA;--alg:#FF8F7A;--graph:#25231F;--eng-f:brightness(.92)}}
 /* condensed headings (Plex at 75% width), Plex for reading, as in the app */
 p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}::placeholder{color:var(--muted);opacity:1}
 h1,h2,.cgh{font-family:var(--head);font-stretch:75%;font-weight:700;letter-spacing:-.01em}
@@ -230,7 +230,7 @@ span.chip.al{background:transparent;border:0;color:var(--alg);box-shadow:inset 0
 span.chip.al b{font:700 12px var(--num);margin-right:6px}
 /* one chip shape */
 .chip,.jump a,.gl a,.sf .alg label,.pre button{border-radius:6px}
-/* engravings: no light disc in the dark, the drawing itself turns light */
+/* engravings: no light disc in the dark, the same picture a touch dimmer (never inverted) */
 @media (prefers-color-scheme:dark){.ico{background:transparent;padding:0;border-radius:0;filter:var(--eng-f)}}
 /* lists are ruled sheets: a firm rule on top, a hairline under each line */
 ul.list{gap:0 28px;border-top:1.5px solid var(--ink)}
