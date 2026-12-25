@@ -1227,14 +1227,14 @@ def main():
             dn = dupnames(lst, lang)
             li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(fname_of(b[2], lang)) + ", " if b[2] != fi else e(sec_en(b[3])) + ", " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{", " + str(b[8]) + " kcal" if b[8] else ""}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
             groups = {}
-            for b in lst: groups.setdefault(also_group(fname, fi, b) if lang == "en" else "", []).append(b)
+            for b in lst: groups.setdefault(re.sub(r"^(.+?) \(\1\)$", r"\1", also_group(fname, fi, b)) if lang == "en" else "", []).append(b)
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
                 order = sorted(groups, key=lambda g: (g == ALSO_OTHER, g == "", g.lower()))
                 gid = lambda g: "s-" + (slug(g) or "more")
                 other = dict(en="More", es="Más")[lang]
                 gn = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
                 items = (f'<input id="cf" class="cf" type="search" placeholder="{dict(en="Filter by dish or product", es="Filtrar por plato o producto")[lang]}" aria-label="Filter">'
-                         + '<nav class="jump">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
+                         + '<nav class="wbar np" aria-label="On this page">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
                          + "".join(f'<section class="grp" id="{gid(g)}"><h2>{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
