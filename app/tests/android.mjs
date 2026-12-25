@@ -65,6 +65,7 @@ await test("first start with no internet at all: Today opens from the files insi
   page = await connect(start());
   const t = await page.evaluate(() => document.getElementById("app").innerText);
   check(/tools/i.test(t), "Today has no tools: " + t.slice(0, 120));
+  await page.evaluate(() => localStorage.setItem("cs-data-check", String(Date.now()))); // no background check of the real server 15 s after a start: it met the check in the test below
   await page.screenshot({ path: "cap-shots/today-offline.png" });
 });
 
