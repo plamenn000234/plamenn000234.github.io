@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tp } from "../core/i18n.svelte";
   import { rowsOf } from "../core/learn";
   import { num, f0, f1 } from "../core/util";
   import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte"; import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte";
@@ -28,7 +28,7 @@
   <div class="g2"><div class="tf" style:grid-column="1 / -1"><span>{tx("Type")}</span><Seg options={["None", "Poolish", "Biga"]} bind:value={s.pf} /></div>{#if s.pf}<Field label={tx("Flour in it, % of all flour")} bind:value={s.pp} />{/if}</div>
   {#if s.pf}
     <Outs items={[["Pre: flour", f0(pfl), " g"], ["Pre: water", f0(pwa), " g"], ["Pre: fresh yeast", f1(pfl * 0.002), " g"], ["Final: flour", f0(fl - pfl), " g"], ["Final: water", f0(Math.max(0, wa - pwa)), " g"], ["Final: yeast", f1(Math.max(0, ye - pfl * 0.002)), " g"]]} />
-    <p class="note">{s.pf === 1 ? "Poolish: equal flour and water, 12–16 h at 18–20 °C." : "Biga: 50 % water, 16–24 h at 16–18 °C."} {tx("Salt goes in the final dough.")}</p>
+    <p class="note">{tx(s.pf === 1 ? "Poolish: equal flour and water, 12–16 h at 18–20 °C." : "Biga: 50 % water, 16–24 h at 16–18 °C.")} {tx("Salt goes in the final dough.")}</p>
   {/if}
   <h2 class="th">{tx("Water temperature")}</h2>
   <div class="g2"><Field label={tx("Dough should be")} unit="°C" bind:value={s.dt} /><Field label={tx("Room")} unit="°C" bind:value={s.rt} /></div>
@@ -36,4 +36,4 @@
   <Outs items={[["Water at", f0(wt), " °C"]]} />
   <p class="note">{tx("Water = dough × 3 − room − flour − mixer heat. Mixer heat: about 14 °C for a spiral mixer, 4 °C by hand. Below 4 °C use ice in the water.")}</p>
 {/if}
-<p class="note">{tx("All % are of flour weight. Rest:")} {r[2]}.{isP ? " About 1 egg (55 g) per 100 g flour." : " Dry yeast = fresh ÷ 3."}</p>
+<p class="note">{tx("All % are of flour weight. Rest:")} {tp(r[2])}. {isP ? tx("About 1 egg (55 g) per 100 g flour.") : tx("Dry yeast = fresh ÷ 3.")}</p>

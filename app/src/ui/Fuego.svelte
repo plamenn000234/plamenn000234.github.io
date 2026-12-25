@@ -40,13 +40,16 @@
     rivOwn("fuego", () => !dead).then(({ m, rf }) => {
       if (dead) return;
       r = new m.Rive({
-        riveFile: rf, canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm, autoBind: true,
+        riveFile: rf, canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: true, autoBind: true,
         layout: new m.Layout({ fit: m.Fit.Contain, alignment: m.Alignment.Center }),
-        onLoad: () => { if (dead) return; r.resizeDrawingSurfaceToCanvas(); shown = true; wire(); },
+        onLoad: () => { if (dead) return; r.resizeDrawingSurfaceToCanvas(); wire(); if (calm) pose(); else shown = true; },
         onLoadError: () => {},
       });
     }).catch(() => {});
 
+    // "reduce motion": the first frame of the file has eyes and no flame yet, so he burns up unseen for a moment and is
+    // then shown standing still
+    function pose() { const t = setTimeout(() => { r.pause(); shown = true; }, 900); stop.push(() => clearTimeout(t)); }
     function wire() {
       const inp: Record<string, any> = {};
       for (const i of r.stateMachineInputs("Fuego") || []) inp[i.name] = i;

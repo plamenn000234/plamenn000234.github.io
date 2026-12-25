@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, nf, tf, dloc } from "../core/i18n.svelte";
+  import { t as tx, tp, nf, tf, dloc } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
   import Icon from "../ui/Icon.svelte";
   // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
@@ -64,8 +64,8 @@
     {#if tks.length}
       <section class="sec"><div class="sec-h"><h2>{tx("Assigned to you")}</h2><small class="muted">{tks.filter((k) => !taskDone(k)).length} {tx("open")}</small></div>
         <div class="group">{#each tks as k (k)}{@const tk = v.tasks[k]}{@const dn = taskDone(k)}{@const late = !dn && tk.due && tk.due < dayKey()}
-          <div class="task"><a href={taskHref(k)}><b>{taskTitle(k)}</b><small>{tx("From")} {tk.by}{tk.due ? " · due " + dueTxt(tk.due) : ""}</small>{#if dn}<small class="ok">{tx("Done")}{tk.sent ? " · sent" : ""}</small>{:else if late}<small class="late">{tx("Overdue")}</small>{/if}</a>
-            {#if dn}<Button small kind={tk.sent ? "line" : "pri"} icon="share" onclick={() => sendBack(k)}>{tk.sent ? "Again" : "Send"}</Button>{/if}
+          <div class="task"><a href={taskHref(k)}><b>{taskTitle(k)}</b><small>{tx("From")} {tk.by}{tk.due ? " · " + tx("due") + " " + dueTxt(tk.due) : ""}</small>{#if dn}<small class="ok">{tx("Done")}{tk.sent ? " · sent" : ""}</small>{:else if late}<small class="late">{tx("Overdue")}</small>{/if}</a>
+            {#if dn}<Button small kind={tk.sent ? "line" : "pri"} icon="share" onclick={() => sendBack(k)}>{tx(tk.sent ? "Again" : "Send")}</Button>{/if}
             <button class="x" aria-label={tx("Remove task")} onclick={() => rmTask(k)}><Icon name="close" size={16} /></button></div>
         {/each}</div></section>
     {/if}
@@ -74,7 +74,7 @@
     <section class="sec"><div class="sec-h"><h2>{tx("Course")}</h2><small class="muted">{LD.mods.length} {tx("modules")}</small></div>
       {#each LD.lv as lv (lv.id)}{@const ms = lv.m.map((id) => LD.mods.find((x) => x.id === id)).filter((x) => !!x)}{@const np = ms.filter((x) => passed(x.id)).length}
         <details class="lv" open={!lv.t || (cur ? ms.includes(cur) : lv === LD.lv[0])}>
-          {#if lv.t}<summary class="lvh press"><span><b>{lv.t}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {lv.k}</small></span><Icon name="fwd" size={16} /></summary>{/if}
+          {#if lv.t}<summary class="lvh press"><span><b>{tp(lv.t)}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {lv.k}</small></span><Icon name="fwd" size={16} /></summary>{/if}
           <ol class="mods">
             {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
               <li class:here={cur === m} class:full={!!q?.pass}>

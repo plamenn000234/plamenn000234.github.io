@@ -1,6 +1,6 @@
 // Words of the holiday cards in the interface language. The packs (seasons.ts) are written in English; dates in them
 // follow a few patterns, so Spanish is built from the pattern instead of one string for every year.
-import { lang, t } from "./i18n.svelte";
+import { cap, lang, t } from "./i18n.svelte";
 import { daysLeft, daysTo } from "./seasons";
 const MON: Record<string, string> = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
 const DAY: Record<string, string> = { Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado", Sunday: "domingo" };
@@ -23,6 +23,8 @@ export function countWords(l: string): string {
   const m = /^(.*?)((?: ≈)? [\d.]+)?$/.exec(l)!;
   return t(m[1]) + (m[2] || "");
 }
+/** On the day itself: "Christmas Day", "31.12". */
+export const dayWords = (l: string) => cap(countWords(l).replace(/^(days|días) /, "").replace(/^(to|para) /, "").replace(/^(the|el|la) /, ""));
 /** "Until 24.12" over the split-flap board. */
 export const untilWords = (l: string) => t("Until") + " " + countWords(l).replace(/^(days|días) /, "").replace(/^(to|para) /, "");
 /** "today", "1 day to 1.04" (the eve) or "15 days to 24.12", matching the countdown. */

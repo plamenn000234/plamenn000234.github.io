@@ -4,7 +4,7 @@
   const EX: Record<string, { qs: Q[]; a: Record<number, number>; o: number[][]; end: number; sub: boolean }> = {};
 </script>
 <script lang="ts">
-  import { t as tx, tf } from "../core/i18n.svelte";
+  import { t as tx, tf, tp } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
@@ -43,7 +43,7 @@
     {:else}
       {@const ms = levelMods(lv)}{@const np = ms.filter((m) => passed(m.id)).length}{@const r = examRes(lv.id)}{@const s = rev >= 0 && EX[lv.id] ? { ...EX[lv.id], rev } : undefined}
       <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
-      <LearnHead crumb={tx("Level exam")} title={lv.t} stats={[["Questions", EXAM_N], ["Time", EXAM_MIN + " min"], ["Pass mark", EXAM_PASS + "%"], ["Best score", r && (r.best || r.pass) ? r.best + "%" : "–"]]} />
+      <LearnHead crumb={tx("Level exam")} title={tp(lv.t)} stats={[[tx("Questions"), EXAM_N], [tx("Time"), EXAM_MIN + " min"], [tx("Pass mark"), EXAM_PASS + "%"], [tx("Best score"), r && (r.best || r.pass) ? r.best + "%" : "–"]]} />
       <div class="xb">
         {#if !s}
           <section class="card pad intro">
@@ -59,7 +59,7 @@
           {#if s.sub}
             <div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={52} mood={pass ? 0 : 1} cue={pass ? "proud" : undefined} rank={pass ? WEAR[lv.id] ?? 1 : 0} />{/if}<div><b>{sc}% · {tf("{0} of {1} correct", ok, n)}</b><p>{pass ? tx("Level passed. Yes, chef! Add your name for the level certificate.") : tf("Below {0}%. Repeat the mistakes and the weak modules, then try again tomorrow.", EXAM_PASS)}</p></div></div>
           {:else}
-            <div class="tm" class:low={left < 5 * 6e4} role="timer" aria-label={tx("Time left")}><b class="num">{mmss(left)}</b><span>{na} of {n} answered</span><i style="width:{Math.max(0, left / (EXAM_MIN * 6e4)) * 100}%"></i></div>
+            <div class="tm" class:low={left < 5 * 6e4} role="timer" aria-label={tx("Time left")}><b class="num">{mmss(left)}</b><span>{tf("{0} of {1} answered", na, n)}</span><i style="width:{Math.max(0, left / (EXAM_MIN * 6e4)) * 100}%"></i></div>
           {/if}
           {#if s.sub && pass}
             <div class="cf card pad"><label class="tf"><span>{tx("Name on the certificate")}</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(lv)}>{tx("Certificate PDF")}</Button></div>

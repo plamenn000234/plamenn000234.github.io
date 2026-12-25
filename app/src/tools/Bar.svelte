@@ -32,13 +32,13 @@
   <button class="add" onclick={() => s.rows.push({ n: "", ml: "", a: "" })}>+ {tx("Add a line")}</button>
 </div>
 <Seg options={DIL.map((x) => x[0])} bind:value={s.k} />
-<Outs items={[["ABV in the glass", f1(abv), " %"], ["Drink volume", f0(fin), " ml"], ["Alcohol", f1(units), " UK units"]]} />
+<Outs items={[["ABV in the glass", f1(abv), " %"], ["Drink volume", f0(fin), " ml"], ["Alcohol", f1(units), " " + tx("UK units")]]} />
 <h2 class="sh">{tx("Batch for an event")}</h2>
 <div class="g2"><Field label={tx("Guests")} bind:value={s.g} /><Field label={tx("Drinks each")} bind:value={s.dr} /></div>
 {#if n && rows.length}
-  <ul class="bl">{#each rows as x}<li><span>{x.n || tx("Ingredient")}</span><b>{f1(((+x.ml || 0) * n) / 1000)} L</b></li>{/each}
-    {#if water}<li><span>{tx("Water, chilled (the dilution the ice would add)")}</span><b>{f1((water * n) / 1000)} L</b></li>{/if}
-    <li class="tot"><span>{n} {tx("drinks")}</span><b>{f1((fin * n) / 1000)} L</b></li></ul>
+  <ul class="bl">{#each rows as x}<li><span>{x.n || tx("Ingredient")}</span><b>{f1(((+x.ml || 0) * n) / 1000)}&nbsp;L</b></li>{/each}
+    {#if water}<li><span>{tx("Water, chilled (the dilution the ice would add)")}</span><b>{f1((water * n) / 1000)}&nbsp;L</b></li>{/if}
+    <li class="tot"><span>{n} {tx("drinks")}</span><b>{f1((fin * n) / 1000)}&nbsp;L</b></li></ul>
   <p class="note">{tx("Pre-diluted batches keep in sealed bottles at 0–4 °C (or the freezer for spirit-forward drinks); add fresh citrus juice on the day. Serve over fresh ice without shaking again, or the drink dilutes twice.")}</p>
 {/if}
 <style>

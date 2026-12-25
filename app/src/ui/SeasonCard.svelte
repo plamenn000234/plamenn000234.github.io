@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, cap } from "../core/i18n.svelte";
   // The holiday pack hero: warm light on graphite, countdown chips. The brand colours stay as they are.
   import Icon from "./Icon.svelte";
   import Countdown from "./Countdown.svelte";
   import { daysTo, daysLeft, seasonIds, type Season } from "../core/seasons";
-  import { seasonWhen, countWords, untilWords } from "../core/seasonText";
+  import { seasonWhen, countWords, dayWords, untilWords } from "../core/seasonText";
   import { canRive, calm } from "../core/rive";
   import { animOn } from "../core/fuego.svelte";
   let { s, link = true, onhide }: { s: Season; link?: boolean; onhide?: () => void } = $props();
@@ -31,7 +31,7 @@
     <div class="chips">
       <span class="stat"><b class="num">{n}</b><small>{tx("tech cards")}</small></span>
       {#each counts as [l, d, date], i}{#if i === 0 && d > 0}{#if !board}<span class="stat"><b class="num">{daysLeft(date)}</b><small>{countWords(l)}</small></span>{/if}
-        {:else}<span class="stat"><b class="num">{d}</b><small>{d === 0 ? tx("today") : countWords(l)}</small></span>{/if}{/each}
+        {:else}<span class="stat"><b class="num">{d || cap(tx("today"))}</b><small>{d ? countWords(l) : dayWords(l)}</small></span>{/if}{/each}
     </div>
   </div>
   {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">{tx("Open the pack")}<Icon name="fwd" size={16} /></a>

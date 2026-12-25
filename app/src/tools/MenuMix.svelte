@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dec } from "../core/dec";
   import { t as tx, tf } from "../core/i18n.svelte";
   // Menu engineering: each dish by popularity (how many sold) and by profit per portion.
   // Star = popular and profitable, Plowhorse = popular but low profit, Puzzle = profitable but rarely ordered, Dog = neither.
@@ -52,7 +53,7 @@
     Puzzle: "It earns well but sells little. Move it to a better place on the menu, rename or describe it better, let the staff recommend it.",
     Dog: "Low sales and low profit. Replace it or rework it, unless it must stay (a guest favourite, kids menu).",
   };
-  const c = curSym(), m2 = (v: number | null) => (v == null || !isFinite(v) ? "–" : (Math.round(v * 100) / 100).toFixed(2));
+  const c = curSym(), m2 = (v: number | null) => (v == null || !isFinite(v) ? "–" : dec((Math.round(v * 100) / 100).toFixed(2)));
   function text() {
     let t = "MENU ENGINEERING · " + (srcs.find((x) => x[0] === M.v.src)?.[1] || "") + "\n" + res.total + " sold · average profit " + money(res.avgCm) + " per portion\n";
     for (const k of ["Star", "Plowhorse", "Puzzle", "Dog"]) { const a = res.rows.filter((r) => r.cls === k); if (a.length) t += "\n" + k.toUpperCase() + "\n" + a.map((r) => "- " + r.t + ": " + r.sold + " sold, profit " + money(r.cm!) + ", food cost " + f1(r.fc!) + " %").join("\n") + "\n" + ADVICE[k] + "\n"; }

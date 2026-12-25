@@ -1,5 +1,6 @@
 // Training progress in bb-learn (same shape as 2.x): lessons done, test results, mistakes to repeat,
 // card of the day with a streak, and tasks a chef sends to a cook by link.
+import { dloc } from "./i18n.svelte";
 import { APP } from "./move";
 import { Persisted, KEYS } from "./store.svelte";
 import { LD, allQs, modQs, type Module, type Q, type Level, type Lesson } from "./learn";
@@ -139,7 +140,7 @@ export function taskTitle(k: string) {
 }
 export const taskDone = (k: string) => { const [ty, id] = tParts(k); return ty === "q" ? passed(id) : !!LP.v.done[id]; };
 export const taskHref = (k: string) => { const [ty, id] = tParts(k); return ty === "q" ? "#quiz-" + id : "#l-" + id; };
-export const dueTxt = (d: string) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+export const dueTxt = (d: string) => d ? new Date(d + "T12:00:00").toLocaleDateString(dloc(), { day: "numeric", month: "short" }) : "";
 /** Stores a task from the link and returns who sent it. */
 export function takeTask(view: "lesson" | "quiz", id: string, q: URLSearchParams) {
   const by = (q.get("by") || "").trim().slice(0, 60), due = (q.get("due") || "").slice(0, 10); if (!by) return "";

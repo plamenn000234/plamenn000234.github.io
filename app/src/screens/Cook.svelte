@@ -7,7 +7,7 @@
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
   import { byId, detail, type Detail } from "../core/catalog";
-  import { part, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
+  import { stepPieces, partOf, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
@@ -82,15 +82,15 @@
   {#if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
     <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>
-      <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{part(x.comp)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
+      <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{partOf(x.comp, p !== r.N)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
       <button class="back2" onclick={() => (showIng = false)}>{tx("Back to the steps")}</button></section>
   {:else if !steps.length}<p class="wait">{tx("This recipe has no method yet.")}</p>
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
-      <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + part(steps[i].comp) : ""}</p></div>
+      <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + partOf(steps[i].comp, p !== r.N) : ""}</p></div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
-        {#if steps[i].use.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}</ul>{/if}{/key}
+        {@const pcs = stepPieces(steps[i].s, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}{/key}
       {#if who.home}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}

@@ -74,7 +74,7 @@
   {#if !cloud.signed}<Empty title={tx("Sign in first")}>{tx("The prep board is part of a shared kitchen.")}<div class="ea"><Button href="#account">{tx("Account")}</Button></div></Empty>
   {:else if err}<Empty title={tx(err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the board")}><div class="ea"><Button onclick={() => { err = ""; meta(); poll(true); }}>{tx("Try again")}</Button></div></Empty>
   {:else}
-    {#if !embed}<div class="head"><p class="eyebrow">{name} · <span class:off={!live}>{live ? "live" : "offline, showing the last state"}</span></p><h1>{tx("Prep board")}</h1></div>{:else if !live}<p class="note off">{tx("Offline, showing the last state")}</p>{/if}
+    {#if !embed}<div class="head"><p class="eyebrow">{name} · <span class:off={!live}>{tx(live ? "live" : "offline, showing the last state")}</span></p><h1>{tx("Prep board")}</h1></div>{:else if !live}<p class="note off">{tx("Offline, showing the last state")}</p>{/if}
     <div class="bar"><Seg options={["Today", "Tomorrow"]} bind:value={di} /><span class="note">{loaded ? (tasks.length ? left + " of " + tasks.length + " left" : "") : "Loading…"}</span></div>
     {#if loaded && !tasks.length}<p class="note emp">{tx(canEdit ? "No tasks yet. Add them below, or take the dishes from the current order." : "No tasks yet. Your chef adds them here.")}</p>{/if}
     {#if tasks.length}<ul class="tl card">{#each tasks as t (t.id)}

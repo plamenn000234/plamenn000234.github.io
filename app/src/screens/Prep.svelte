@@ -1,13 +1,14 @@
 <script lang="ts">
   import { pickDishes } from "../core/ui.svelte";
   import { t as tx, tp, dloc } from "../core/i18n.svelte";
+  import { dec } from "../core/dec";
   // Prep list for the current order: semi-finished first, then each dish scaled, tick lines off as you go.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
   import { ord } from "../core/kitchen.svelte";
   import { byId, D } from "../core/catalog";
-  import { part, fmtG } from "../core/util";
+  import { part, partOf, fmtG } from "../core/util";
   import { prepData, semiNeeds, prepPdf, labelsPdf, type PrepItem } from "../core/pdfs";
   import { makePdf, fileBase, today } from "../core/files";
   import Seg from "../ui/Seg.svelte";
@@ -52,11 +53,11 @@
         {@const f = p / r.N}
         <section class="card pd">
           <h2><a href="#r-{r.id}">{r.t}</a></h2>
-          <small class="muted">{(Math.round(p * 10) / 10).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""} · {D.folders[r.f][0]}</small>
+          <small class="muted">{dec((Math.round(p * 10) / 10).toLocaleString("en"))} {tx("portions")}{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""} · {D.folders[r.f][0]}</small>
           {#if !d || !d.c.length}<p class="note">{tx("No recipe card yet.")}</p>
           {:else}{#each d.c as c, ci}
             {@const yl = c[2].find((x) => isY(x[0]))}
-            <h3>{part(c[0]) || "Ingredients"}</h3>
+            <h3>{partOf(c[0], Math.abs(f - 1) > 0.01) || tx("Ingredients")}</h3>
             <ul>{#each c[2].filter((x) => !isY(x[0])) as x, i}{@const k = di + "." + ci + "." + i}<li class:got={got.has(k)}><button onclick={() => tick(k)}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}</b></button></li>{/each}</ul>
             {#if yl && typeof yl[1] === "number"}<p class="yl">{tx("Yield ≈")} {fmtG(yl[1] * f)}</p>{/if}
           {/each}{/if}

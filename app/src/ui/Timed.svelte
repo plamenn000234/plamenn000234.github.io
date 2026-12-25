@@ -1,6 +1,7 @@
 <script lang="ts">
   // Text where every time ("20 min", "2–3 h") is a button that starts a timer.
   import { timeParts } from "../core/util";
+  import { dec } from "../core/dec";
   import { withF } from "../core/region";
   import { timers } from "../core/ui.svelte";
   import Icon from "./Icon.svelte";
@@ -14,7 +15,7 @@
     return ps;
   });
 </script>
-{#each parts as p}{#if p.sec}<span class="nb"><button type="button" class="tm" onclick={(e) => { e.stopPropagation(); timers.add(p.sec!, label ? label + " · " + p.t : p.t, ctx); }}><Icon name="timer" size={14} />{p.t}</button>{p.tail}</span>{:else}{glue(p.t)}{/if}{/each}
+{#each parts as p}{#if p.sec}<span class="nb"><button type="button" class="tm" onclick={(e) => { e.stopPropagation(); timers.add(p.sec!, label ? label + " · " + p.t : p.t, ctx); }}><Icon name="timer" size={14} />{parts.length === 1 ? dec(p.t) : p.t}</button>{p.tail}</span>{:else}{glue(p.t)}{/if}{/each}
 <style>
   .nb { white-space: nowrap; }
   .tm { position: relative; display: inline-flex; align-items: center; gap: 3px; border: 0; border-bottom: 1px dashed var(--accent); background: transparent; color: var(--accent); padding: 0 1px; font: inherit; font-weight: 600; }
