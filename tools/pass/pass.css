@@ -258,3 +258,4 @@ main>p:not([class]),main>p.note,main>ul:not([class]),main>details>p,.faq p{max-w
 
 /* glossary: the three languages stand in the same columns from table to table */
 @media(min-width:701px){.tfs .rt{table-layout:fixed}}
+.rt td.nw{white-space:nowrap}

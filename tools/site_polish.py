@@ -94,7 +94,7 @@ def gate_hover(css):
     return "".join(out)
 
 
-_SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=\d)")
+_SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=[−-]?\d)")
 _UNIT = re.compile(r"(\d)[ ](°C|°F|°|h|min|sec|s|g|kg|ml|l|cl|dl|cm|mm|%|pcs|portions?)(?![\w])")
 
 
@@ -106,9 +106,12 @@ def units_nbsp(text):
 _TEXT = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>|[^<]*\d [^<]*", re.S)
 
 
+_SHORT = re.compile(r"<td>(?=[^<]{1,9}</td>)(?=[−-]?\d)")
+
+
 def units_page(html):
-    """units_nbsp() for the text of a whole page: tables, notes and leads."""
-    return _TEXT.sub(lambda m: m.group(0) if m.group(0)[0] == "<" else units_nbsp(m.group(0)), html)
+    """units_nbsp() for the text of a whole page: tables, notes and leads. A short number cell ("48–50 °C") stays on one line."""
+    return _TEXT.sub(lambda m: m.group(0) if m.group(0)[0] == "<" else units_nbsp(m.group(0)), _SHORT.sub('<td class="nw">', html))
 
 
 _MLINK = re.compile(r'<a href="([^"]+)">([^<]{1,80}?→)</a>')

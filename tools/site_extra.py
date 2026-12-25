@@ -261,17 +261,17 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
         "en": dict(slug="meat-doneness-temperatures", h1="Meat and fish doneness: core temperatures", desc="Core temperatures for beef, lamb, pork, poultry and fish: when to pull, the temperature after resting, how it looks, and resting times.",
                    lead="Pull the meat a few degrees before the target: the core rises 2–5 °C while it rests.",
                    l=["Beef & lamb", "Pork", "Poultry", "Fish", "Doneness", "Pull at", "After rest", "Look", "Resting", "Cut", "Rest"],
-                   notes=["Probe the thickest part, away from the bone.", "Whole cuts are safe at 63 °C core after 3 min rest. Minced pork: 72 °C.", "Chicken and turkey 74 °C core, or 65 °C held 10 min. Duck breast is served pink.", "Fish served below 60 °C must be frozen first (−20 °C for 24 h) against parasites."],
+                   notes=["Probe the thickest part, away from the bone.", "Whole cuts are safe at 63 °C core after 5 min rest. Minced pork and sausages: 75 °C.", "Chicken and turkey 75 °C core, or 65 °C held 10 min. Duck breast is served pink.", "Fish served below 60 °C must be frozen first (−20 °C for 24 h) against parasites."],
                    note="Check the rules for your country and your HACCP plan: some require higher core temperatures for guests at risk."),
         "es": dict(slug="temperaturas-punto-coccion-carne", h1="Puntos de cocción de carne y pescado: temperaturas interiores", desc="Temperaturas interiores para ternera, cordero, cerdo, aves y pescado: cuándo sacar, la temperatura tras el reposo, el aspecto y los tiempos de reposo.",
                    lead="Saca la carne unos grados antes: el interior sube 2–5 °C durante el reposo.",
                    l=["Ternera y cordero", "Cerdo", "Aves", "Pescado", "Punto", "Sacar a", "Tras reposo", "Aspecto", "Reposo", "Pieza", "Reposo"],
-                   notes=["Pincha la parte más gruesa, lejos del hueso.", "Las piezas enteras son seguras a 63 °C interior tras 3 min de reposo. Cerdo picado: 72 °C.", "Pollo y pavo 74 °C interior, o 65 °C mantenidos 10 min. El magret se sirve rosado.", "El pescado servido por debajo de 60 °C debe congelarse antes (−20 °C durante 24 h) por los parásitos."],
+                   notes=["Pincha la parte más gruesa, lejos del hueso.", "Las piezas enteras son seguras a 63 °C interior tras 5 min de reposo. Cerdo picado y salchichas: 75 °C.", "Pollo y pavo 75 °C interior, o 65 °C mantenidos 10 min. El magret se sirve rosado.", "El pescado servido por debajo de 60 °C debe congelarse antes (−20 °C durante 24 h) por los parásitos."],
                    note="Consulta la normativa de tu país y tu plan APPCC: algunas exigen temperaturas más altas para clientes de riesgo."),
         "de": dict(slug="garstufen-kerntemperaturen", h1="Garstufen von Fleisch und Fisch: Kerntemperaturen", desc="Kerntemperaturen für Rind, Lamm, Schwein, Geflügel und Fisch: wann herausnehmen, die Temperatur nach dem Ruhen, das Aussehen und die Ruhezeiten.",
                    lead="Nimm das Fleisch einige Grad vorher heraus: der Kern steigt beim Ruhen um 2–5 °C.",
                    l=["Rind & Lamm", "Schwein", "Geflügel", "Fisch", "Garstufe", "Herausnehmen bei", "Nach dem Ruhen", "Aussehen", "Ruhezeit", "Stück", "Ruhen"],
-                   notes=["Am dicksten Teil messen, nicht am Knochen.", "Ganze Stücke sind bei 63 °C Kerntemperatur nach 3 Min. Ruhe sicher. Schweinehack: 72 °C.", "Hähnchen und Pute 74 °C Kern, oder 65 °C für 10 Min. Entenbrust wird rosa serviert.", "Fisch, der unter 60 °C serviert wird, muss vorher gefroren werden (−20 °C für 24 h), gegen Parasiten."],
+                   notes=["Am dicksten Teil messen, nicht am Knochen.", "Ganze Stücke sind bei 63 °C Kerntemperatur nach 5 Min. Ruhe sicher. Schweinehack und Würste: 75 °C.", "Hähnchen und Pute 75 °C Kern, oder 65 °C für 10 Min. Entenbrust wird rosa serviert.", "Fisch, der unter 60 °C serviert wird, muss vorher gefroren werden (−20 °C für 24 h), gegen Parasiten."],
                    note="Prüfe die Vorschriften deines Landes und dein HACCP-Konzept: manche verlangen höhere Kerntemperaturen für Risikogruppen."),
     },
 }
@@ -345,7 +345,7 @@ FILT = {"en": ("Find a term", "Find a table", "Find a lesson"), "es": ("Buscar u
 
 DONE_ROWS = {
     1: [["Medium (blush pink)", "60–61 °C", "63 °C", "Pale pink, juicy"], ["Well done", "68 °C", "71 °C", "White, no pink"], ["Pork belly, shoulder (slow)", "88–90 °C", "90 °C +", "Pulls apart"]],
-    2: [["Chicken breast", "70 °C", "74 °C", "White, juices clear"], ["Chicken thigh, leg", "78 °C", "82 °C", "Tender, falls off the bone"], ["Whole chicken (thigh)", "72 °C", "75 °C +", "Juices clear at the joint"], ["Duck breast (pink)", "54 °C", "57 °C", "Rosy, fat rendered"]],
+    2: [["Chicken breast", "71 °C", "75 °C", "White, juices clear"], ["Chicken thigh, leg", "78 °C", "82 °C", "Tender, falls off the bone"], ["Whole chicken (thigh)", "72 °C", "75 °C +", "Juices clear at the joint"], ["Duck breast (pink)", "54 °C", "57 °C", "Rosy, fat rendered"]],
     3: [["Tuna, rare", "40 °C", "42 °C", "Seared outside, raw centre"], ["Salmon, medium", "46 °C", "48 °C", "Translucent, flakes slightly"], ["Salmon, cooked through", "52 °C", "54 °C", "Opaque, flakes"], ["White fish (cod, sea bass)", "55 °C", "57 °C", "Opaque, flakes easily"]],
 }
 
@@ -809,7 +809,7 @@ def build(ctx):
             words = sum(len(p.split()) for _, ps in A["b"] for p in ps)
             body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in A["b"])
             ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Toquebook"}}
-            if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"]}</a>'
+            if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"].split(":")[0]}</a>'
             else: link = f'<a class="btn p" href="{recipe_url[a["card"]]}">{CARD_LINK[lang]}: {e(names[a["card"]])}</a>'
             page(u, A.get("st", A["t"]) + " | Toquebook", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
                  f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div>',
@@ -850,7 +850,7 @@ def build(ctx):
             tabs += f'<{h}>{e(tb["c"])}</{h}><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
         mist = (f"<{h}>Common mistakes</{h}><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
         tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
-        tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"]}</a></p>' if tk else ""
+        tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"].split(":")[0]}</a></p>' if tk else ""
         return tabs + mist + tool
     lesson_ids = {x["id"] for m in learn["mods"] for x in m["L"]}
     for m in learn["mods"]:
