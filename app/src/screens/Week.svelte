@@ -13,14 +13,14 @@
   import { router } from "../core/router.svelte";
   import { wk, edit, loadWeek, newWeek, cookAgain, eat, home } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
-  import { dayOf, offset, plainName, type WeekDish } from "../core/week";
+  import { dayOf, isOver, plainName, type WeekDish } from "../core/week";
   const w = $derived(wk.v);
   home.load().catch(() => {});
   // #week?v=1 opens the dishes, v=2 the shopping list; the tabs change it from there
   let view = $derived(Math.min(2, Number(router.route.q.get("v")) || 0));
   let L = $state.raw<WeekDish[] | null>(null);
   $effect(() => { void JSON.stringify(wk.v.items); void lang.v; let live = true; loadWeek().then((x) => { if (live) L = x; }); return () => { live = false; }; });
-  const has = $derived(w.items.length > 0), over = $derived(has && offset(w.start) > 6);
+  const has = $derived(w.items.length > 0), over = $derived(has && isOver(w));
   const show = (i: number) => { view = i; scrollTo({ top: 0, behavior: "instant" }); };
   let set = $state(false), arm = $state(false);
   function fresh() { if (!arm) { arm = true; setTimeout(() => (arm = false), 3000); return; } arm = false; newWeek(); view = 0; }
@@ -45,7 +45,7 @@
 <style>
   .set { display: grid; grid-template-columns: auto minmax(0, 190px); gap: 16px; align-items: end; justify-content: start; margin-top: 8px; --sunk: var(--fr-2); --raised: var(--fr); --sh-1: 0 0 0 0; color-scheme: dark; }
   .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--fr-ink); font-size: 15.5px; text-align: left; } .sum b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .first { margin-bottom: 14px; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (min-width: 1060px) { .gr > :global(:nth-child(4)) { display: none; } }
+  .first { margin-bottom: 14px; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (min-width: 994px) { .gr > :global(:nth-child(4)) { display: none; } }
   .nw { margin-top: 24px; } .segw { margin: 0 0 12px; } .ov { display: grid; gap: 10px; justify-items: start; padding: 18px 20px 20px; margin-bottom: 20px; max-width: 720px; } .ov h2 { font: 800 26px/1 var(--f-mark); }
   .ovb { display: flex; flex-wrap: wrap; gap: 10px; } .lk { justify-self: stretch; margin-top: 8px; } .lk button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 8px 0; border: 0; background: none; box-shadow: inset 0 1px 0 var(--hair); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; } .lk button :global(svg) { flex: none; color: var(--muted); } .lk [aria-pressed="true"] :global(svg) { color: var(--ink); fill: currentColor; }
   .skel { height: 240px; border-radius: var(--r); background: var(--sunk); }

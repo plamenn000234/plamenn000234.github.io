@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 vi.hoisted(() => { (globalThis as any).location ??= { href: "http://localhost/v3/", hash: "" }; });
 import { readFileSync } from "fs";
 import type { Recipe, Detail } from "../../src/core/catalog";
-import { boxes, dayTitle, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
+import { boxes, dayTitle, isOver, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
 import { setRegion } from "../../src/core/region";
 import { weekReminders } from "../../src/core/weekRemind";
 import { spoons } from "../../src/core/util";
@@ -59,11 +59,16 @@ describe("my week: plan", () => {
   });
   it("works without the card text (offline)", () => { expect(weekTasks([{ r: stew, d: null, days: [1, 2] }], 2).map((t) => t.kind)).toEqual(["cook", "warm", "warm"]); });
   it("suggests free evenings the dish can cover", () => {
+    const pie = { ...stew, id: "pie", name: "Spinach & Feta Filo Pie", kcal: 450, tg: [9, -1, 1] } as Recipe, bun = { ...pie, name: "Sweet Buns" } as Recipe;
+    expect(suggestDays(pie, [{ id: "stew", days: [1, 2] }], (id) => ({ stew })[id] as Recipe)).toEqual([3]); expect(suggestDays(bun, [{ id: "stew", days: [1, 2] }], (id) => ({ stew })[id] as Recipe)).toEqual([1, 2]);
     const f = (id: string) => ({ stew, chili, fish, steak })[id] as Recipe;
     expect(suggestDays(stew, [], f)).toEqual([1, 2]);
     expect(suggestDays(fish, [{ id: "stew", days: [1] }], f)).toEqual([2]);
     expect(suggestDays(stew, [{ id: "steak", days: [1, 2, 3] }], f)).toEqual([4]);
     expect(suggestDays(chili, [{ id: "steak", days: [1, 2, 3] }], f)).toEqual([4, 5]);
+  });
+  it("names a part without the size of the card's batch", () => {
+    for (const [a, b] of [["Adana kebab · 10 skewers", "Adana kebab"], ["Brioche · ø 24 cm", "Brioche"], ["BUTTER (≈ 900 g) + BUTTERMILK (≈ 1 L)", "Butter + buttermilk"], ["MARINADE (3 days)", "Marinade (3 days)"], ["BRINE · 7 days", "Brine · 7 days"], ["Dough · 80 % hydration", "Dough · 80 % hydration"], ["DOUGH · DAY 1", "Dough · day 1"]]) expect(nice(a)).toBe(b);
   });
   it("plain names and dates", () => {
     expect(nice("BEEF CHEEKS · 10 PORTIONS")).toBe("Beef cheeks"); expect(nice("FINISHING · 10 PORTIONS (À LA MINUTE)")).toBe("Finishing"); expect(nice("FOR COOKING (20 PCS)")).toBe("For cooking"); expect(nice("Finish per 10 portions")).toBe("Finish"); expect(nice("Soupe à l’oignon")).toBe("Soupe à l’oignon");
@@ -104,5 +109,15 @@ describe("the heading of a day", () => {
     const day = [t("a", "warm"), t("b", "warm"), t("c", "thaw")];
     expect(dayTitle(day, new Set(), false)).toBe("Eat today"); expect(dayTitle(day, new Set(["a"]), true)).toBe("Tonight");
     expect(dayTitle(day, new Set(["a", "b"]), true)).toBe("For tomorrow"); expect(dayTitle(day, new Set(["a", "b", "c"]), true)).toBe("Done for today");
+  });
+});
+
+describe("the week is over", () => {
+  const w = (...d: number[][]) => ({ start: "2027-01-03", items: d.map((days) => ({ days })) }), at = (d: string) => new Date(d + "T12:00");
+  it("the day after its last evening, not a week later", () => {
+    expect(isOver(w([2, 4], [3, 5], [1, 2]), at("2027-01-08"))).toBe(false); // Friday, the last dinner
+    expect(isOver(w([2, 4], [3, 5], [1, 2]), at("2027-01-09"))).toBe(true); // Saturday: time to choose the next one
+    expect(isOver(w([6]), at("2027-01-09"))).toBe(false);
+    expect(isOver(w(), at("2027-01-03"))).toBe(false); expect(isOver(w(), at("2027-01-04"))).toBe(true);
   });
 });

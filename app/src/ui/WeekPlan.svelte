@@ -14,7 +14,7 @@
   import { weekLabelsPdf } from "../core/pdfs";
   import { homeTime, loc, session } from "../core/home";
   import { home, toBuy, wk } from "../core/weekState.svelte";
-  import { DAYS, boxes, dayOf, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
+  import { DAYS, boxes, dayOf, isOver, mealsOf, offset, plainName, weekTasks, type WeekDish, type WeekTask } from "../core/week";
   import { byMeal, mealWord, por, sideOf, taskHref, taskText, weekday } from "../core/weekText";
   let { L, onshop }: { L: WeekDish[]; onshop: () => void } = $props();
   const w = $derived(wk.v), off = $derived(offset(w.start)), got = $derived(new Set(w.done));
@@ -50,16 +50,19 @@
         {#if t.r.home && t.kind !== "thaw"}<img src="{ROOT}img/dish/{t.r.home.art}.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />{:else if t.kind === "thaw"}<span class="ic"><Icon name="snow" size={20} /></span>{/if}</li>{/each}</ul>
   </section>
 {/snippet}
+<div class="duo"><div>
 {#if past.length}<details class="old"><summary>{tx("Earlier this week")}<Icon name="fwd" size={16} /></summary>{#each past as x (x.d)}{@render one(x)}{/each}</details>{/if}
-{#if buy.n && !cooked && off <= 0}<section class="pd" class:ticket={act === "shop"} class:done={!buy.left}><div class="h"><span class="ic"><Icon name={buy.left ? "tab-order" : "check"} size={20} /></span><h2>{tx("Buy the food")}<small>{buy.left ? tx("before") + " " + weekday(w.start, 0) + ", " + buy.left + " " + tx(buy.left === 1 ? "product" : "products") : tx("everything is bought")}</small></h2>{#if act !== "shop"}<button class="mini" onclick={onshop}>{tx("List")}</button>{/if}</div>
+{#if buy.n && !cooked && off <= 0}<section class="pd" class:ticket={act === "shop"} class:done={!buy.left}><div class="h"><span class="ic"><Icon name={buy.left ? "tab-order" : "check"} size={20} /></span><h2>{tx("Buy the food")}<small>{buy.left ? (off < 0 ? tx("before") + " " + weekday(w.start, 0) : tx("today")) + ", " + buy.left + " " + tx(buy.left === 1 ? "product" : "products") : tx("everything is bought")}</small></h2>{#if act !== "shop"}<button class="mini" onclick={onshop}>{tx("List")}</button>{/if}</div>
   {#if act === "shop"}<Button kind="pri" onclick={onshop}>{tx("Shopping list")}</Button>{/if}</section>{/if}
 {#each ahead as x (x.d)}{@render one(x)}{/each}
-{#if off <= 6 && (sup === "app" || sup === "push")}<label class="rm"><span><b>{tx("Remind me")}</b><small>{tx("To buy the day before, to cook, and to move the next box from the freezer to the fridge")}</small></span><input type="checkbox" role="switch" checked={cloud.a.rem.on && cloud.a.rem.week !== false} onchange={remind} /></label>{/if}
-{#if box.length && off <= 6}<section class="card bxs"><h2>{tx("Boxes to label")}</h2><p class="note">{tx("Cool within 2 hours, then pack")}.</p>
+</div><div>
+{#if !isOver(w) && (sup === "app" || sup === "push")}<label class="rm"><span><b>{tx("Remind me")}</b><small>{tx("To buy the day before, to cook, and to move the next box from the freezer to the fridge")}</small></span><input type="checkbox" role="switch" checked={cloud.a.rem.on && cloud.a.rem.week !== false} onchange={remind} /></label>{/if}
+{#if box.length && !isOver(w)}<section class="card bxs"><h2>{tx("Boxes to label")}</h2><p class="note">{tx("Cool within 2 hours, then pack")}.</p>
   <ul class="bx">{#each box as b (b.r.id + b.day)}<li><DayDot date={dayOf(w.start, b.day)} /><span><b>{plainName(b.r)[0]}</b><small>{tx(b.how === "fridge" ? "Fridge" : "Freezer")}, {por(b.n)}</small></span></li>{/each}</ul>
   <Button icon="tool-label" onclick={() => makePdf("Labels_My_week.pdf", () => weekLabelsPdf(box, w.start))}>{tx("Print labels")}</Button></section>{/if}
 <p class="note">{tx("Times come from the storage note on each card, with a home limit: cooked dishes 3 days, fish 2 days, dishes with rice 1 day. Keep the fridge at 5 °C or colder. If food looks or smells wrong, throw it away.")}</p>
 {#each L as { r, d } (r.id)}{#if d?.st}<p class="note sto"><b>{plainName(r)[0]}:</b> {withF(d.st)}</p>{/if}{/each}
+</div></div>
 <style>
   .pd { padding: 14px 4px 10px; max-width: 720px; box-shadow: inset 0 -1px 0 var(--line); } .pd.ticket { margin: 6px 0 18px; padding: 18px 18px 14px; box-shadow: var(--sh-t); } .old { max-width: 720px; box-shadow: inset 0 -1px 0 var(--line); } summary { display: flex; align-items: center; min-height: 48px; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; justify-content: space-between; list-style: none; } summary :global(svg) { transform: rotate(90deg); } .old[open] summary :global(svg) { transform: rotate(-90deg); }
   .h { display: flex; align-items: center; gap: 12px; } h2 { flex: 1; font: 700 19px/1.15 var(--f-display); } h2 small { display: block; margin-top: 2px; font: 500 13.5px/1.3 var(--f-body); color: var(--muted); } .ticket h2 { font: 800 26px/1 var(--f-mark); }
@@ -70,5 +73,5 @@
   .sd { display: inline-block; padding: 9px 0; font-size: 15px; line-height: 1.35; font-weight: 600; } .sd small { display: inline; margin-left: 8px; font-weight: 400; white-space: nowrap; }
   .rm { display: flex; align-items: center; gap: 16px; max-width: 720px; margin: 22px 0; padding: 0 4px; } .rm span { flex: 1; } .rm b { font-size: 16px; } .rm small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--muted); } .rm input { width: 24px; height: 24px; accent-color: var(--ink); }
   .mini { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14.5px; font-weight: 600; }
-  .bxs { padding: 18px 20px; margin: 28px 0 18px; max-width: 720px; } .bxs h2 { font-size: 21px; } .bx { margin: 8px 0 14px; } .bx li { gap: 12px; padding: 9px 0; } .bx span { min-width: 0; display: grid; } .sto { margin-top: 6px; }
+  .bxs { padding: 18px 20px; margin: 28px 0 18px; max-width: 720px; } .bxs h2 { font-size: 21px; } .bx { margin: 8px 0 14px; } .bx li { gap: 12px; padding: 9px 0; } .bx span { min-width: 0; display: grid; } .sto { margin-top: 6px; } @media (min-width: 981px) { .rm { margin-top: 14px; } .bxs { margin-top: 0; } }
 </style>

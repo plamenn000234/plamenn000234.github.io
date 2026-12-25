@@ -649,9 +649,24 @@ await test("ready sets: pick one for 3 people, plan, shopping, cook by the minut
   await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); assert(await p.locator("text=Check at home").count() === 1, "no list of what is at home"); await noHScroll(p);
   await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await noHScroll(p);
   let n = 0; while (!(await p.locator("h1:has-text('All cooked')").count()) && n++ < 40) { await p.locator(".hang .btn.pri").click(); await p.waitForTimeout(60); }
+  // the timers stand on the wall above the step; nothing floats over the next button
+  assert(await p.locator(".trow li").count() > 2 && await p.locator(".tbar").count() === 0, "the timers of the session"); await noHScroll(p);
   assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("wide window: the set, the list and the step stand in two columns, the bar stays on the page", async () => {
+  for (const vp of [{ width: 1024, height: 768 }, { width: 1280, height: 800 }]) {
+    const p = await page({ vp, init: () => localStorage.setItem("bb-role", '"home"') });
+    const two = async (l, r, what) => { const [a, b] = [await p.locator(l).first().boundingBox(), await p.locator(r).first().boundingBox()]; assert(b.x >= a.x + a.width && b.y < a.y + a.height, what + " is not in two columns at " + vp.width); await noHScroll(p); };
+    await p.goto(BASE + "#set-comfort"); await p.waitForSelector("text=Use this week"); await two(".tk", ".dl", "the set");
+    await p.click("text=Use this week"); await p.waitForSelector(".bxs"); await two(".pd.ticket", ".bxs", "the week");
+    await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); await two(".shop ul", ".shop .add", "the list");
+    await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await two(".nowt", "ol", "the step");
+    assert(p.errors.length === 0, p.errors.join("; "));
+  }
+  const p = await page({ vp: { width: 768, height: 1024 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#dinners"); await p.waitForSelector("main li button"); await p.locator("main li button").first().click();
+  const [bar, main] = [await p.locator(".wb").boundingBox(), await p.locator(".page").boundingBox()]; assert(Math.abs(bar.x + bar.width / 2 - main.x - main.width / 2) < 2 && bar.y + bar.height > 990, "the bar is off the page: " + JSON.stringify(bar));
+});
 await test("what you don't eat: sets change, a dish is swapped, the side and the breakfast are on the list", async () => {
   const p = await page(); await p.goto(BASE + "#sets"); await ready(p); await p.click(".eb"); await p.click("dialog button:has-text('Pork')"); await p.click("dialog button:has-text('Milk')"); await p.click("text=Show the sets"); await p.waitForSelector(".eb:has-text('Without: pork, milk')");
   await p.goto(BASE + "#set-winter"); await p.waitForSelector("text=Changed for you"); assert(!(await p.locator(".dl").innerText()).match(/pork|ham|chorizo/i), "pork is still in the set"); await noHScroll(p);
@@ -683,6 +698,14 @@ await test("at home: home dishes come first in every search, at work the library
   await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.goto(BASE + "#today"); await p.reload(); await p.goto(BASE + "#recipes?q=leek"); await p.waitForSelector(".hh"); assert(await p.locator(".hh").count() <= 3 && await p.locator(".list .row").count() > 20, "home dishes and the library"); await noHScroll(p);
   await p.goto(BASE + "#recipes-have"); await p.fill("#pq", "chicken"); await p.click(".any"); await p.waitForSelector(".hh:has-text('Uses 1 of 1')"); await p.locator(".hh").first().click(); await p.waitForSelector("ol"); assert(p.url().includes("#h-"), p.url());
   await p.goto(BASE + "#week"); await p.click(".al"); await p.waitForSelector("h1:has-text('All home dishes')"); await p.goto(BASE + "#today"); await p.goto(BASE + "#dinners?q=oats"); await p.waitForSelector(".seg button[aria-pressed='true']:has-text('Breakfast'), .seg [aria-checked='true']:has-text('Breakfast'), .page li:has-text('oats')"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: a search in everyday words, in English and in Spanish", async () => {
+  const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.reload(); await ready(p);
+  await p.goto(BASE + "#recipes?q=air%20fryer%20chicken"); await p.waitForSelector(".hh:has-text('chicken')"); await p.waitForSelector("text=No recipe has all of these words"); assert(await p.locator(".list .row").count() > 10, "air fryer chicken");
+  await p.fill(".sq input", "easy dinner"); await p.waitForSelector("text=These dinners can be cooked ahead"); await p.waitForSelector(".hh"); assert(await p.locator(".list .row").count() > 10, "easy dinner");
+  await p.fill(".sq input", "fried rice"); await p.waitForFunction(() => /fried rice/i.test(document.querySelector(".list .row")?.textContent || "")); assert(await p.locator("text=No recipe has all").count() === 0, "a note on a plain search");
+  await p.fill(".sq input", "arroz con pollo"); await p.waitForFunction(() => /chicken/i.test(document.querySelector(".list .row")?.textContent || "")); await noHScroll(p);
 });
 
 await test("shopping list: your own lines, what has run out at home, and they stay for the next week", async () => {
@@ -1282,6 +1305,16 @@ await test("the week after: a cooked week is kept, dishes get a star, the same w
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("the Saturday after: the week is over at once, a dish added now goes into the next week", async () => {
+  const d = new Date(); d.setDate(d.getDate() - 6); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const week = { start, people: 2, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };
+  const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); } }, arg: week });
+  await p.goto(BASE + "#week"); await ready(p); await p.waitForSelector(".ov:has-text('This week is over')"); assert(await p.locator("text=Boxes to label").count() === 0, "labels of a week that is over");
+  await p.goto(BASE + "#dinners"); await p.locator("button[aria-label*='Beef goulash']").first().click();
+  const r = await p.evaluate(() => [JSON.parse(localStorage.getItem("bb-week")), JSON.parse(localStorage.getItem("bb-weeks"))]);
+  assert(r[0].start > start && r[0].items.length === 1 && r[0].items[0].id === "7d679b2b" && r[1][0].items.length === 3, JSON.stringify(r)); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("a week from library cards: what to buy is counted, a food you do not eat is marked, a new day turns the page", async () => {
   const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); localStorage.setItem("bb-eat", '{"no":"p","al":[]}'); } }, arg: { start: "2026-12-27", people: 2, set: "", done: [], items: [{ id: "59279cc7", days: [1, 2] }, { id: "293e628f", days: [3] }] } });
   await p.clock.install({ time: new Date("2026-12-26T10:00:00") }); await p.clock.resume();
@@ -1327,6 +1360,32 @@ await test("my shift: the prep plan and an open cooling log on Today, with work 
   assert(r.some((x) => x.startsWith("cool-c1a")), "cooling reminder " + r.join(","));
   assert(r.some((x) => x.startsWith("prep-1") || x.startsWith("prep0")), "prep reminder " + r.join(","));
   assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a kitchen recipe at home explains its words, on the card and in the step being cooked; kitchens see no notes", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#r-cf087f6d"); await p.waitForSelector(".kw");
+  assert(!(await p.locator(".kw dl").isVisible()), "the words are open before a tap"); await p.click(".kw summary");
+  assert(/fan oven at the same temperature/.test(await p.locator(".kw dl").innerText()), "no word for the combi oven");
+  assert(await p.locator(".qk button:has-text('100')").count() === 0 && await p.locator("text=Mark as checked by the chef").count() === 0, "kitchen buttons at home"); await noHScroll(p);
+  await p.goto(BASE + "#cook-cf087f6d?p=4"); await p.waitForSelector(".nx"); for (let i = 0; i < 3; i++) await p.click(".nx");
+  await p.waitForSelector(".cook dt:has-text('Combi')");
+  const k = await page(); await k.goto(BASE + "#r-cf087f6d"); await k.waitForSelector(".steps"); assert(await k.locator(".kw").count() === 0, "a kitchen gets the notes");
+  assert(p.errors.length + k.errors.length === 0, p.errors.concat(k.errors).join("; "));
+});
+
+await test("tools for a home cook: cups, oven and steak first, a tin in cm or inches, no kitchen words", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#tools"); await ready(p);
+  assert((await p.locator("section h2").first().innerText()) === "For a home kitchen", "home tools are not first");
+  assert(await p.locator("a.tile[href='#tool-pans']").count() === 1, "a tool shows twice");
+  await p.click("a.tile[href='#tool-pans']"); await p.waitForSelector("h1:has-text('Change the tin size')");
+  const body = p.locator(".tool-body"); await body.locator("select").first().waitFor();
+  assert(/1\.32/.test(await body.innerText()) && /661/.test(await body.innerText()), "20 to 23 cm is 1.32"); assert(!/GN/.test(await body.innerText()), "gastronorm at home");
+  await body.locator("select").nth(1).selectOption({ label: "Square or rectangle, my size" }); await body.locator("input").nth(0).fill("20"); await body.locator("input").nth(1).fill("20");
+  assert(/1\.27/.test(await body.innerText()), "a 20 cm square for a 20 cm round tin is 1.27");
+  await p.click("button:has-text('Pin to the top')"); await p.goto(BASE + "#tools"); await p.waitForSelector("section h2:has-text('Pinned')");
+  const u = await page({ init: () => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-region", '"us"'); } }); await u.goto(BASE + "#tool-pans"); await u.waitForSelector("h1:has-text('Change the pan size')");
+  await u.waitForFunction(() => /1\.27/.test(document.querySelector(".tool-body").innerText)); // 8 to 9 inches
+  assert(p.errors.length + u.errors.length === 0, p.errors.concat(u.errors).join("; ")); await noHScroll(p);
 });
 
 await test("new tools: converter, pans, gross & net, ratios, par, oven, thawing, sugar, shelf life", async () => {
@@ -1539,6 +1598,14 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   await g.reload(); await ready(g); await g.waitForTimeout(800); assert(await g.locator(".ru").count() === 0, "ceremony twice");
   await g.goto(BASE + "#settings-look"); await g.waitForSelector(".toy");
   assert(g.errors.length === 0, g.errors.join("; "));
+});
+
+await test("a home cook's first screen loads no animation runtime", async () => {
+  const p = await page({ fuego: true, init: () => localStorage.setItem("bb-role", '"home"') }); const heavy = [];
+  p.on("request", (r) => { if (/\.(wasm|riv)(\?|$)|\/rive-/.test(r.url())) heavy.push(r.url().split("/").pop()); });
+  await p.goto(BASE); await ready(p); await p.waitForSelector("nav.tabs.bottom a:has-text('My week')"); await p.waitForTimeout(4500);
+  assert(heavy.length === 0, "loaded for nothing: " + heavy.join(", "));
+  assert(await p.locator("nav.tabs.bottom svg").count() >= 4, "tab icons missing"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("animated icons: one tab bar animates, recipe marks draw, tools show their engraved picture, Settings turns them off at once, fallbacks stay", async () => {

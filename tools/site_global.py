@@ -9,10 +9,10 @@ import hashlib, json, math, os, re
 
 API = "https://api.toquebook.app"
 
-# ---------- 4: the menu: Library / Tools / For kitchens / App ----------
+# ---------- 4: the menu: Library / Tools / Meal prep (not on a phone: no room, the home page has it) / For kitchens / App ----------
 NAV = {
-    "en": dict(lib="Library", tools="Tools", kit="For kitchens", app="App", s=("Library", "Tools", "Kitchens", "App")),
-    "es": dict(lib="Biblioteca", tools="Herramientas", kit="Para cocinas", app="App", s=("Fichas", "Cálculo", "Cocinas", "App")),
+    "en": dict(lib="Library", tools="Tools", kit="For kitchens", app="App", home=("Meal prep",), s=("Library", "Tools", "Kitchens", "App")),
+    "es": dict(lib="Biblioteca", tools="Herramientas", kit="Para cocinas", app="App", home=("Meal prep",), s=("Fichas", "Cálculo", "Cocinas", "App")),
     "de": dict(lib="Bibliothek", tools="Werkzeuge", kit="Für Küchen", app="App", s=("Rezepte", "Rechner", "Küchen", "App")),
 }
 APP_PATH = {"en": "/app/", "es": "/es/app/", "de": "/de/app/"}

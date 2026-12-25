@@ -2,7 +2,8 @@
 import { describe, it, expect, vi } from "vitest";
 vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, KEYS: {} }));
 (globalThis as any).location = { href: "https://app.toquebook.app/v3/" };
-const { queryAlts } = await import("../../src/core/catalog");
+const { queryAlts, pickMatch } = await import("../../src/core/catalog");
+const { esStart, enToEs, esToEn, relax, wantsIdeas, potWords } = await import("../../src/core/plainSearch");
 const has = (q: string, alt: string) => queryAlts(q).some((toks) => toks.join(" ") === alt);
 
 describe("search synonyms", () => {
@@ -16,5 +17,43 @@ describe("search synonyms", () => {
   });
   it("keeps the query as typed first", () => {
     expect(queryAlts("parmesan foam")[0]).toEqual(["parmesan", "foam"]);
+  });
+});
+
+describe("how people at home type", () => {
+  it("leaves out the evening, the pot and the wallet", () => {
+    expect(relax("Air fryer chicken")).toBe("chicken");
+    expect(relax("one pot pasta")).toBe("pasta");
+    expect(relax("healthy lunch")).toBe("");
+    expect(relax("cena rápida")).toBe("");
+    expect(relax("chicken")).toBeNull();
+  });
+  it("knows when any dinner will do", () => {
+    for (const q of ["easy dinner", "meal prep", "30 minute meals", "cena para dos"]) expect(wantsIdeas(q)).toBe(true);
+    for (const q of ["chicken dinner", "quick", "dinner rolls"]) expect(wantsIdeas(q)).toBe(false);
+    expect(potWords("sheet pan chicken")).toBe(true);
+    expect(potWords("pan-roasted cod")).toBe(false);
+  });
+  it("reads Spanish food words and leaves the rest alone", () => {
+    expect(esToEn("arroz con pollo")).toBe("rice chicken");
+    expect(esToEn("tortilla de patatas")).toBe("spanish omelette");
+    expect(esToEn("camarones")).toBe("prawn");
+    for (const q of ["gazpacho", "pan", "chicken with rice", "crème brûlée"]) expect(esToEn(q)).toBe(q);
+    expect(has("ensalada", "ensalada")).toBe(true); expect(has("ensalada", "salad")).toBe(true);
+  });
+  it("does not look for 'and' in sandwich", () => expect(has("chicken and rice", "chicken rice")).toBe(true));
+});
+
+describe("what is in the fridge", () => {
+  it("reads Spanish from the first letters", () => {
+    expect(esStart("poll")).toBe("chicken"); expect(esStart("pan")).toBe("bread"); expect(esStart("carne picada")).toBe("mince"); expect(esStart("xyz")).toBe("");
+    expect(enToEs("chicken")).toBe("pollo"); expect(enToEs("tuna")).toBe("atún"); expect(enToEs("miso")).toBe("miso");
+  });
+  it("chicken is not its stock, potatoes are not sweet potatoes", () => {
+    const chicken = pickMatch("chicken"), rice = pickMatch("rice"), potato = pickMatch("potato"), mince = pickMatch("beef mince");
+    expect(chicken("Chicken thighs")).toBe(true); expect(chicken("Chicken stock")).toBe(false); expect(chicken("Chicken legs, skin-on")).toBe(true);
+    expect(rice("Basmati rice")).toBe(true); expect(rice("Rice vinegar")).toBe(false); expect(rice("Licorice")).toBe(false);
+    expect(potato("Floury potatoes")).toBe(true); expect(potato("Sweet potatoes")).toBe(false);
+    expect(mince("Beef mince, 5% fat")).toBe(true); expect(mince("Minced beef")).toBe(true); expect(mince("Beef chuck")).toBe(false);
   });
 });

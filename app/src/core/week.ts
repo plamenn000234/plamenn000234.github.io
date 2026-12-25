@@ -55,8 +55,9 @@ export function mealsOf(r: Recipe, days: number[]): Meal[] {
   return out;
 }
 
-/** Takes an evening: a main, soup, salad, starter, or a side as big as a meal. Breakfast, sauces, desserts, bread and drinks go beside a dinner. */
-const isDinner = (r: Recipe) => [-1, 1, 2, 3, 4].includes(r.tg[0]) || (r.tg[0] === 5 && r.kcal >= 350);
+/** Takes an evening: a main, soup, salad, starter, a side as big as a meal, a pie or a pizza. Breakfast, sauces, desserts, bread and drinks go beside a dinner. */
+const PIE = /\b(pies?|quiche|pizza|calzone|pide|khachapuri|burek|byrek|börek|lahmacun|lahmajo|empanadas?)\b(?!.*\b(dough|bases?|crust pastry)\b)/i;
+export const isDinner = (r: Recipe) => [-1, 1, 2, 3, 4].includes(r.tg[0]) || (r.kcal >= 350 && (r.tg[0] === 5 || (r.tg[0] === 9 && PIE.test(r.name))));
 /** The evenings a new dish takes: free ones it can cover without cooking twice; two evenings when it keeps, else one. */
 export function suggestDays(r: Recipe, items: WeekItem[], find: (id: string) => Recipe | undefined): number[] {
   const busy = new Set(isDinner(r) ? items.filter((x) => { const y = find(x.id); return !!y && isDinner(y); }).flatMap((x) => x.days) : []);
@@ -75,7 +76,8 @@ export interface WeekTask { k: string; day: number; kind: TaskKind; r: Recipe; n
 
 /** The card's own batch size in a part's name ("BRAISE · 10 PORTIONS") says nothing about this week's portions. */
 const BATCH = /\s*(?:[·,(–-]\s*|\bper\s+)(?:for |batch |makes )?\d[\d.,\s]*(?:portions?|pax|covers|guests|plates|pcs|pieces|pc)\b[^·)]*\)?/gi;
-export const nice = (s: string) => { const x = s.replace(/^(finish and plate: )/i, "").replace(BATCH, "").trim(); return x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x; };
+const MADE = /\s*· (?:ø ?)?(?:per )?\d[\d.,\s]*(?!\d|[.,:]|\s*(?:%|h\b|hours?|days?|min|°))(?:\s?[^·]*)?$|\s*\((?:≈|about) ?\d[^)]*\)/gi;
+export const nice = (s: string) => s.replace(/^(finish and plate: )/i, "").replace(BATCH, "").replace(MADE, "").trim().split(" · ").map((x, i) => { const b = x.replace(/\([^)]*\)/g, ""); return b !== b.toUpperCase() || (i && !/\p{Lu}{3}/u.test(b)) ? x : (i ? x.charAt(0).toLowerCase() : x.charAt(0)) + x.slice(1).toLowerCase(); }).join(" · ");
 export function weekTasks(dishes: WeekDish[], people: number): WeekTask[] {
   const out: WeekTask[] = [];
   for (const { r, d, days } of dishes) {
@@ -122,3 +124,5 @@ export const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).p
 export function nextSunday(now = new Date()) { const t = new Date(now); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return iso(t); }
 /** Days from the cooking day to a date (today): -1 = tomorrow is the cooking day. */
 export const offset = (start: string, now = new Date()) => Math.round((+new Date(iso(now) + "T12:00:00") - +new Date(start + "T12:00:00")) / 864e5);
+/** The last evening of the week is behind: what comes now belongs to the next one. */
+export const isOver = (w: { start: string; items: { days: number[] }[] }, now = new Date()) => offset(w.start, now) > Math.max(0, ...w.items.flatMap((x) => x.days));

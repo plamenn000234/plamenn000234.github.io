@@ -19,20 +19,12 @@ Masters with an alpha channel, at least 384 px (the engraved set is drawn as SVG
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools/site-data/rich")  # the site build copies it to /img/rich/
-PAPER = (241, 237, 229)  # the site's paper tone
-WARM = (255, 196, 150)    # a faint heat-lamp glow from the top right, as on the link posters
+PAPER = (250, 251, 252)  # the white ticket; tools/og_home.py cuts the drawings for its posters out of these pictures
 SIZES = {"1x1": (1200, 1200), "4x3": (1200, 900), "16x9": (1200, 675)}
-
-
-def ground(w, h):
-    g = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(g).ellipse((int(w * .45), int(-h * .55), int(w * 1.25), int(h * .55)), fill=90)
-    g = g.filter(ImageFilter.GaussianBlur(min(w, h) // 5))
-    return Image.composite(Image.new("RGB", (w, h), WARM), Image.new("RGB", (w, h), PAPER), g)
 
 
 def place(art, w, h):
@@ -43,7 +35,7 @@ def place(art, w, h):
     # a 384 px master is not blown up past 1.9x (it goes soft); the SVG renders are 1000 px and never need it
     k = min(k, 1.9 * 384 / max(art.size)) if max(art.size) <= 400 else k
     art = art.resize((max(1, round(art.width * k)), max(1, round(art.height * k))), Image.LANCZOS)
-    im = ground(w, h).convert("RGBA")
+    im = Image.new("RGBA", (w, h), PAPER)
     im.alpha_composite(art, ((w - art.width) // 2, (h - art.height) // 2))
     return im.convert("RGB")
 
@@ -57,7 +49,7 @@ def main(src):
     for n in want:
         art = Image.open(os.path.join(src, n + ".png")).convert("RGBA")
         for k, (w, h) in SIZES.items():
-            place(art, w, h).save(os.path.join(OUT, f"{n}-{k}.jpg"), quality=84, progressive=True)
+            place(art, w, h).save(os.path.join(OUT, f"{n}-{k}.jpg"), quality=78, optimize=True, progressive=True)
     print(f"{len(want) * 3} pictures in tools/site-data/rich/")
 
 

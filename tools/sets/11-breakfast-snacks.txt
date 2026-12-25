@@ -44,7 +44,7 @@
 15 | 1 tbsp | 2 | Butter | Mantequilla
 125 | 125 g | 3 | Mushrooms | Champiñones
 80 | 80 g | 3 | Spinach | Espinacas
-20 | 2 stick | 3 | Spring onions | Cebolletas | spring onion
+20 | 2 | 3 | Spring onions | Cebolletas | spring onion
 60 | 60 g | 2 | Mature cheddar | Cheddar curado | cheddar
 2.5 | ½ tsp p | 6 | Salt | Sal
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
@@ -110,7 +110,7 @@
 15 | 1 tbsp | 2 | Butter | Mantequilla
 25 | 3 tbsp | 5 | Icing sugar | Azúcar glas | icing sugar
 > 10+0 1,2,3,4,5,6,7,8,9,10 | Heat the oven to 170 °C. Beat the egg and sugar for 3 minutes, then pour in the oil in a thin stream. Fold in the flour, baking powder, baking soda, cinnamon and salt, then the grated carrot and chopped walnuts. | Calienta el horno a 170 °C. Bate el huevo con el azúcar 3 minutos y añade el aceite en un hilo fino. Incorpora la harina, la levadura, el bicarbonato, la canela y la sal, y después la zanahoria rallada y las nueces troceadas.
-> 2+28 o170 | Pour it 3 cm deep into a small lined tin and bake for 28 minutes, until a skewer comes out clean. Let it cool completely, or the frosting melts. | Viértela en un molde pequeño con papel, con 3 cm de altura, y hornea 28 minutos, hasta que un palillo salga limpio. Deja que se enfríe del todo, o la crema se derretirá.
+> 2+28 o170 | Pour it into a small lined loaf tin, 18 × 9 cm for 4 portions, and bake for 28 minutes, until a skewer comes out clean. Let it cool completely, or the frosting melts. | Viértela en un molde alargado pequeño con papel, de 18 × 9 cm para 4 raciones, y hornea 28 minutos, hasta que un palillo salga limpio. Deja que se enfríe del todo, o la crema se derretirá.
 > 6+0 11,12,13 | Beat the soft butter with the icing sugar until pale. Beat in the cold cream cheese, only until smooth, and spread it over the cake. Cut it into {4} pieces. | Bate la mantequilla blanda con el azúcar glas hasta que blanquee. Añade el queso crema frío, bate solo hasta que quede liso y extiéndelo sobre la tarta. Córtala en {4} trozos.
 @ Take it out of the fridge 20 minutes before, so the cake is soft. | Sácala de la nevera 20 minutos antes, para que el bizcocho esté tierno.
 

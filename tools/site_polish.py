@@ -28,10 +28,10 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media (prefers-color-scheme:dark){.cta{--acc:#B23A0A}.cta a:not(.btn){color:#B23A0A}.cta :focus-visible{outline-color:#14171B}}
 /* tap targets: 44 px or more on a phone */
 header.top .logo{min-height:44px}
-nav.m a{display:inline-flex;align-items:center;min-height:44px}
+nav.m a{display:inline-flex;align-items:center;min-height:44px}@media (max-width:760px){nav.m a.mp{display:none}}
 .hs{width:44px;height:44px}
 .btn.sh{min-height:44px}
-@media (max-width:360px){nav.m{gap:6px;font-size:12.5px}nav.m a:nth-of-type(4){display:none}header.top .w{gap:4px}.logo{font-size:15px;gap:6px}.hs{width:40px;margin:0}html[lang=de] nav.m{font-size:12px;gap:5px}}
+@media (max-width:360px){nav.m{gap:6px;font-size:12.5px}nav.m a:last-of-type{display:none}header.top .w{gap:4px}.logo{font-size:15px;gap:6px}.hs{width:40px;margin:0}html[lang=de] nav.m{font-size:12px;gap:5px}}
 .lng a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px}
 .fl{gap:10px}.fl a{display:inline-flex;align-items:center;min-height:44px;min-width:48px;justify-content:center;padding:0 12px;border-radius:999px}
 .soc a{min-height:44px}

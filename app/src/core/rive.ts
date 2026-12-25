@@ -25,13 +25,18 @@ export function rivFile(f: RivFile) {
     .catch((e) => { delete files[f]; throw e; }));
 }
 export const rivBytes = () => rivFile("fuego");
+/** The quiet moment after the start. Whoever is off screen again by then (the loading page, most of the time) asks for
+ *  nothing: no 3.7 MB of runtime and drawings, and no second of work on a mid phone, for a picture nobody sees. */
+let quiet: Promise<void> | null = null;
+const wanted = (alive: () => boolean) => (quiet ??= idle()).then(() => { if (!alive()) throw new Error("gone"); });
 
 /** The small UI file is read into Rive once per app session and shared by every small animation (earlier each one
  *  copied and parsed the whole file: 32 copies on a recipe with 20 steps). They all draw through Rive's one
  *  offscreen WebGL context. The app keeps its own reference, so the file stays when the last icon on screen goes. */
 const shared: Partial<Record<RivFile, Promise<{ m: typeof import("@rive-app/webgl2"); rf: any }>>> = {};
-export function rivShared(f: RivFile) {
-  return (shared[f] ??= Promise.all([rive(), rivFile(f)]).then(async ([m, buf]) => {
+// `alive`: is the animation still on screen when the quiet moment comes
+export function rivShared(f: RivFile, alive = () => true) {
+  return wanted(alive).then(() => shared[f] ??= Promise.all([rive(), rivFile(f)]).then(async ([m, buf]) => {
     const rf = new m.RiveFile({ buffer: buf.slice(0), deferDecoding: true, enableRiveAssetCDN: false });
     await rf.init();
     rf.getInstance();
@@ -42,16 +47,16 @@ export function rivShared(f: RivFile) {
  *  keeps its own WebGL context (drawing through the shared offscreen one would copy every frame), and its pictures
  *  live in that context, so it gets its own copy of the file. Only the artboards it shows are decoded.
  *  The file goes with the animation (Rive releases it on cleanup). */
-export function rivOwn(f: RivFile) {
-  return Promise.all([rive(), rivFile(f)]).then(async ([m, buf]) => {
+export function rivOwn(f: RivFile, alive = () => true) {
+  return wanted(alive).then(() => Promise.all([rive(), rivFile(f)]).then(async ([m, buf]) => {
     const rf = new m.RiveFile({ buffer: buf.slice(0), deferDecoding: true, enableRiveAssetCDN: false });
     await rf.init();
     return { m, rf };
-  });
+  }));
 }
 
 export function rive() {
-  return (p ??= idle().then(() => import("@rive-app/webgl2")).then((m) => {
+  return (p ??= (quiet ??= idle()).then(() => import("@rive-app/webgl2")).then((m) => {
     m.RuntimeLoader.setWasmUrl(WASM);
     // Fuego's legacy state machine still uses inputs, and Service! sends its "ding" as a Rive event. Both need a change in
     // the Rive files (view model properties) before the runtime can be upgraded past 2.51: see docs/rive-runtime.md.

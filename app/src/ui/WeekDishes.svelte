@@ -13,7 +13,7 @@
   import { loc, homeTime } from "../core/home";
   import { cardFits, fits, options, sides } from "../core/eat";
   import { minText } from "../core/cardinfo";
-  import { eat, edit, home, inWeek, setHome, setSide, swapDish, toggleExtra, toggleWeek, weekDishes, wk } from "../core/weekState.svelte";
+  import { dropDish, eat, edit, home, inWeek, setHome, setSide, swapDish, toggleExtra, toggleWeek, weekDishes, wk } from "../core/weekState.svelte";
   import { DAYS, dayOf, keepHours, mealsOf, plainName, reach, weekKit } from "../core/week";
   import { dayName, notEaten, sideOf } from "../core/weekText";
   let { onfirst }: { onfirst?: () => void } = $props();
@@ -25,7 +25,7 @@
     if (it.days.includes(n) && it.days.length === 1) { toast.show(tx("Keep at least one evening, or remove the dish")); return; }
     edit(() => { it.days = it.days.includes(n) ? it.days.filter((x) => x !== n) : [...it.days, n].sort((a, b) => a - b); });
   }
-  function remove(r: Recipe) { toggleWeek(r.id); toast.show(tx("Removed from my week")); }
+  function remove(r: Recipe) { dropDish(r.id); toast.show(tx("Removed from my week")); }
   function add(r: Recipe) { if (inWeek(r.id)) return; const first = !w.items.length; toggleWeek(r.id); if (first) onfirst?.(); if (d?.r[r.id]) setHome(r.id, true); toast.show(tx("Added to my week")); }
   const nDays = (h: number) => { const n = Math.floor(h / 24); return n + " " + tx(n === 1 ? "day" : "days"); };
   /** One line under a recipe: what it means for the week. */
