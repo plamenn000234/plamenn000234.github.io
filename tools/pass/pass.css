@@ -99,7 +99,7 @@ main:has(>.pass){padding-top:0}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:52px 0 24px}.two2>div{border-top:1.5px solid var(--ink);padding-top:16px}.two2 h2{margin:0 0 8px;font-size:32px}.two2 p{margin:0;max-width:52ch}.two2 .acts{margin-top:18px}
 @media(max-width:1020px){.rail>.w{flex-direction:column;align-items:flex-start;padding-block:12px!important}.sc{width:100%;gap:0}.sc>div{flex:1;grid-template-columns:repeat(4,1fr)}.sc>div+div{padding-left:10px;margin-left:10px}.sc button{min-width:0}
 .hsay{grid-template-columns:1fr}.hsay .acts{grid-column:1;grid-row:auto;margin-top:12px}
-.pass .tks4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 26px;scroll-padding-inline:16px;scrollbar-width:none;gap:14px}.pass .tks4::-webkit-scrollbar{display:none}.pass .tks4>*{flex:0 0 min(78vw,300px);scroll-snap-align:start}.pass .tkp3>.tkt{flex-basis:min(88vw,460px)}
+.pass .tks4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 26px;scroll-padding-inline:16px;scrollbar-width:none;gap:14px}.pass .tks4::-webkit-scrollbar{display:none}.pass .tkp3{align-items:flex-start}.pass .tks4>*{flex:0 0 min(78vw,300px);scroll-snap-align:start}.pass .tkp3>.tkt{flex-basis:min(88vw,460px)}
 .wk4{grid-template-columns:1fr 1fr}.lb .sh{grid-template-columns:1fr}.lb .ms{grid-column:1;grid-row:auto;margin-top:12px}.lbc{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.sc button{font-size:20px;height:48px;letter-spacing:-.05em}.sc span{font-size:13px;white-space:nowrap}.sc>div+div{padding-left:6px;margin-left:6px}.rail>.w{gap:8px}
 .pass{background:linear-gradient(180deg,var(--wall) 0,var(--wall) calc(100% - 150px),transparent calc(100% - 150px));margin-bottom:34px}
@@ -255,3 +255,6 @@ main>p:not([class]),main>p.note,main>ul:not([class]),main>details>p,.faq p{max-w
 .hl li>a:not(:has(img)){flex-direction:column;align-items:flex-start;gap:0;height:100%}.hl li>a:not(:has(img))>small,.nl a>small{display:block;margin-top:1px;font-size:14px;line-height:1.35;color:var(--muted)}
 @media(max-width:480px){:lang(de) :is(main h1,.shg b){hyphens:auto;hyphenate-limit-chars:12 5 5;overflow-wrap:break-word}}
 @media(min-width:701px){.yh{flex-direction:column;align-items:flex-start;gap:0}}
+
+/* glossary: the three languages stand in the same columns from table to table */
+@media(min-width:701px){.tfs .rt{table-layout:fixed}}

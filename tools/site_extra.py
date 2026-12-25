@@ -46,11 +46,11 @@ def footer_links(lang):
 
 
 W = {  # small interface words
-    "en": dict(in_app="Open the free app", more_tools="All calculators", result="Result", read="Read", min="min read", app_line="These calculators are also in the free Toquebook app, with your own products and prices, offline.",
+    "en": dict(in_app="Open the free app", more_tools="All calculators", result="Result", read="Read", min="min read", app_line="These calculators are also in the free Toquebook app, with your own products and prices, offline.", app_read="The free Toquebook app holds the tech cards, a recipe scaler and the calculators. It works offline.",
                en_only="", tool_link="Calculator"),
-    "es": dict(in_app="Abrir la app gratis", more_tools="Todas las calculadoras", result="Resultado", read="Leer", min="min de lectura", app_line="Estas calculadoras también están en la app gratuita Toquebook, con tus productos y precios, sin conexión.",
+    "es": dict(in_app="Abrir la app gratis", more_tools="Todas las calculadoras", result="Resultado", read="Leer", min="min de lectura", app_line="Estas calculadoras también están en la app gratuita Toquebook, con tus productos y precios, sin conexión.", app_read="La app gratuita Toquebook tiene las fichas técnicas, un escalador de recetas y las calculadoras. Funciona sin conexión.",
                en_only="El contenido de esta sección está en inglés.", tool_link="Calculadora"),
-    "de": dict(in_app="Kostenlose App öffnen", more_tools="Alle Rechner", result="Ergebnis", read="Lesen", min="Min. Lesezeit", app_line="Diese Rechner gibt es auch in der kostenlosen Toquebook-App, mit deinen eigenen Produkten und Preisen, offline.",
+    "de": dict(in_app="Kostenlose App öffnen", more_tools="Alle Rechner", result="Ergebnis", read="Lesen", min="Min. Lesezeit", app_line="Diese Rechner gibt es auch in der kostenlosen Toquebook-App, mit deinen eigenen Produkten und Preisen, offline.", app_read="Die kostenlose Toquebook-App enthält die Rezepturen, einen Portionsrechner und die Küchenrechner. Sie funktioniert offline.",
                en_only="Die Inhalte dieses Bereichs sind auf Englisch.", tool_link="Rechner"),
 }
 
@@ -811,7 +811,7 @@ def build(ctx):
             if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"]}</a>'
             else: link = f'<a class="btn p" href="{recipe_url[a["card"]]}">{CARD_LINK[lang]}: {e(names[a["card"]])}</a>'
             page(u, A.get("st", A["t"]) + " | Toquebook", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
-                 f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>',
+                 f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
             lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])}<br>{max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'

@@ -630,7 +630,18 @@ CG_NAMES = [("dish", "By dish", "Por plato"), ("cuisine", "Cuisines of the world
 FEATURED = ["plated-banquet-wedding", "buffet", "canapes", "modern-fine-dining", "french", "italian", "p-tisserie-boutique", "garde-manger-charcuterie", "festive-holidays", "bakery-bread", "breakfast", "sauces"]
 CG_TOP = {"en": "Most used", "es": "Las más usadas"}
 CARDW = {"en": ("Share", "Link copied", "Jump to", "Fewer portions", "More portions"), "es": ("Compartir", "Enlace copiado", "Ir a", "Menos raciones", "Más raciones"), "de": ("Teilen", "Link kopiert", "Springen zu", "Weniger Portionen", "Mehr Portionen")}
-DIETM = {lg: {1: f' <i class="dg">{v}</i>', 2: f' <i class="dg vg">{vg}</i>'} for lg, v, vg in (("en", "veg", "vegan"), ("es", "veg", "vegano"), ("de", "veg", "vegan"))}
+def lean_yield(yl, n):
+    """Drop "10 plates", "10 × 400 g" and "× 400 g = 4000 g" from the front of "Portion: 400 g": the card already says 10 portions."""
+    m = re.match(r"^((?:Yield|Rendimiento): )?(.*?) · ((?:Portion|Ración): (.+))$", yl)
+    if not m: return yl
+    lab, head, tail, por = m[1] or "", m[2], m[3], m[4]
+    if n and re.fullmatch(rf"{n:g} (plates|bowls|glasses|servings|platos|cuencos|vasos)", head): return tail
+    w = re.fullmatch(rf"(?:{n:g} )?× ([\d.,]+ (?:g|ml))(?: = [\d.,]+ (?:g|ml))?", head) if n else None
+    if w and por == w[1]: return tail
+    return f"{lab}{re.sub(r'^[(]([^()]+)[)]$', r'\1', head)} · {tail}"
+
+
+DIETM = {lg: {1: f' <i class="dg">{v}</i>', 2: f' <i class="dg vg">{vg}</i>'} for lg, v, vg in (("en", "vegetarian", "vegan"), ("es", "vegetariano", "vegano"), ("de", "vegetarisch", "vegan"))}
 SHORT = {"en": ("Cards", "Tools", "Services"), "es": ("Fichas", "Cálculo", "Servicios"), "de": ("Rezepte", "Rechner", "Service")}
 
 
@@ -1046,7 +1057,9 @@ def main():
             sn += len(csteps)
             hd = f"<h3>{pcs(e(comp_name(cname)))}</h3>" if many else ""
             real = [x for x in c[2] if not re.match(r"^(cooked |total )?yield", x[0], re.I)]
-            comps.append(((hd + f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>') if real else "", (hd + f'<ol class="steps">{st}</ol>') if st else ""))
+            hs = "" if many and comp_name(cname).strip().lower() == R["method"].lower() else hd  # the section above has the same heading
+            hd = "" if many and comp_name(cname).strip().lower() == R["ing"].lower() else hd
+            comps.append(((hd + f'<table class="ing"><tbody>{"".join(trs)}</tbody></table>') if real else "", (hs + f'<ol class="steps">{st}</ol>') if st else ""))
         nu = d.get("nu") or {}
         nut = ""
         if nu.get("p"):
@@ -1056,11 +1069,12 @@ def main():
         al, yl, stg = (tx.get("al"), tx.get("yl"), tx.get("st")) if tx else (d.get("al"), d.get("yl"), d.get("st"))
         # 10: the yield line repeats the chips; keep only what it adds ("Portion: ≈ 350 g + 60 g apple sauce")
         if yl: yl = re.sub(r"^\s*(Yield|Rendimiento)\s*:\s*\d+\s+(portions?|raciones)\s*(·\s*)?", "", yl).strip()
+        if yl: yl = lean_yield(yl, a[4])
         if pg and not (yl and re.search(r"(?i)portion|ración", yl)): chips.append(f'<span class="chip">{pg:g} {e(pu or "g")} {R["per_portion"]}</span>')
         if kcal: chips.append(f'<span class="chip">{kcal} kcal</span>')
         if dietw: chips.append(f'<span class="chip a">{dietw}</span>')
-        alg_html = (f"<p><b>{R['allergens']}:</b> " + e(", ".join(alg_names)) + "</p>") if alg_names else f"<p><b>{R['allergens']}:</b> {R['none']}</p>"
-        if al and not alg_names and re.match(r"(?i)(none of the 14|ninguno de los 14)", al): alg_html = f"<p><b>{R['allergens']}:</b> {e(al)}</p>"  # one line, not "none" twice
+        alg_html = f"<p>{e(', '.join(alg_names))}</p>" if alg_names else f"<p>{R['none'][0].upper() + R['none'][1:]}</p>"
+        if al and not alg_names and re.match(r"(?i)(none of the 14|ninguno de los 14)", al): alg_html = f"<p>{e(al)}</p>"  # one line, not "none" twice
         elif al: alg_html = (f'<p>{e(al)}</p>' if alg_names else alg_html + f'<p class="note">{e(al)}</p>')  # 10: the names are already on top as chips
         ing_col = "".join(x[0] for x in comps)
         step_col = KW.block([z for i, c in enumerate(d.get("c", [])) for z in (tx["c"][i][1] if tx else c[3])], lang) + "".join(x[1] for x in comps)

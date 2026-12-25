@@ -6,6 +6,7 @@ the tiny offline worker /sw.js and the cookie-less goal counter (POST api.toqueb
 """
 import site_look as K
 import hashlib, json, math, os, re
+from product_units import NOT_BOUGHT
 
 API = "https://api.toquebook.app"
 
@@ -411,12 +412,12 @@ def _fmt(g, unit="g"):
 
 
 PLAN_JS = r"""(function(){var i=document.getElementById("pg");if(!i)return;var L="en";function f(g,u){if(!(g>0))return"–";if(u=="ml")return g>=1000?(Math.round(g/100)/10).toLocaleString(L)+" L":Math.round(g).toLocaleString(L)+" ml";if(g>=100000)return Math.round(g/1000).toLocaleString(L)+" kg";if(g>=1000)return(Math.round(g/100)/10).toLocaleString(L)+" kg";return g>=10?Math.round(g).toLocaleString(L)+" g":(Math.round(g*10)/10)+" g"}
-var pre=[].slice.call(document.querySelectorAll(".plq .pre button"));
+var gl=[].slice.call(document.querySelectorAll(".gl a[href*='-guests/']"));
 function set(v){v=Math.round(v);if(!(v>=10&&v<=2000))return;i.value=v;document.querySelectorAll("[data-sh]").forEach(function(c){var p=Math.ceil(v*+c.dataset.sh*1.03);c.textContent=p.toLocaleString(L);var w=c.parentNode.querySelector("[data-pw]");if(w)w.textContent=f(p*+w.dataset.pw,w.dataset.u)});
 document.querySelectorAll("[data-href]").forEach(function(a){a.href=a.dataset.href+"?p="+Math.ceil(v*+a.dataset.s*1.03)});
 document.querySelectorAll("[data-k]").forEach(function(c){c.textContent=f(v*+c.dataset.k,c.dataset.u)});document.querySelectorAll(".pgn").forEach(function(c){c.textContent=v});
-pre.forEach(function(b){b.classList.toggle("on",+b.dataset.p==v)});if(window.tq1)tq1("site:plan")}
-i.addEventListener("input",function(){set(+i.value)});pre.forEach(function(b){b.addEventListener("click",function(){set(+b.dataset.p)})})})();"""
+gl.forEach(function(a){if(parseInt(a.textContent,10)==v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(window.tq1)tq1("site:plan")}
+i.addEventListener("input",function(){set(+i.value)})})();"""
 
 
 def planners(ctx):
@@ -446,12 +447,13 @@ def planners(ctx):
                     for x in comp[2]:
                         if not isinstance(x[1], (int, float)) or re.match(r"^(cooked |total )?yield", x[0], re.I): continue
                         nm = re.sub(r"\s+", " ", x[0]).strip()
+                        if NOT_BOUGHT.search(nm): continue  # water and ice are not ordered
                         key = nm.lower()
                         if key not in buy: buy[key] = [nm, 0.0, "g", set()]
                         buy[key][1] += x[1] * sh * RESERVE / N  # per guest
                         buy[key][3].add(short(a[1]))
             items = sorted(buy.values(), key=lambda v: -v[1])
-            buy_rows = "".join(f'<tr><td>{e(v[0])}<br><small class="note">{e(", ".join(sorted(v[3]))[:140])}</small></td><td class="num" data-k="{v[1]:.4f}" data-u="g">{_fmt(v[1] * G)}</td></tr>' for v in items[:30])
+            buy_rows = "".join(f'<tr><td>{e(v[0])}<br><small class="note">{e("; ".join(sorted(v[3])) if len(v[3]) < 5 else f"in {len(v[3])} dishes")}</small></td><td class="num" data-k="{v[1]:.4f}" data-u="g">{_fmt(v[1] * G)}</td></tr>' for v in items[:30])
             rest = "".join(f'<tr><td>{e(v[0])}</td><td class="num" data-k="{v[1]:.4f}" data-u="g">{_fmt(v[1] * G)}</td></tr>' for v in items[30:])
             plan_rows = "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in P["plan"])
             others = "".join(f'<a href="/plan/{P["slug"]}-{g}-guests/"{" aria-current=page" if g == G else ""}>{g} guests</a>' for g in P["guests"])
@@ -459,7 +461,7 @@ def planners(ctx):
             hol = f'<p>More festive cards: <a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0])} tech cards →</a></p>' if P.get("hol") else ""
             body = f"""<p class="crumb"><a href="/recipes/">Library</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
 <p class="lead">{e(P["intro"])} Below: portions and kilos of every dish, one purchase list and the prep plan by day, all from real tech cards.</p><nav class="gl" aria-label="Guest count">{others}</nav>
-<div class="plq"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><span class="pre">{"".join(f'<button type="button" data-p="{x}"{" class=on" if x == G else ""}>{x}</button>' for x in (50, 100, 150, 200, 300))}</span><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>
+<div class="plq"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>
 <h2>Menu and portions</h2><div class="tw"><table class="rt mt"><thead><tr><th>Course</th><th>Dish (opens the card scaled)</th><th class="num">Portion</th><th class="num">Portions</th><th class="num">Total</th></tr></thead><tbody>{menu_rows}</tbody></table></div>
 <p class="note">Portions include a 3 % reserve for the pass and replacements, rounded up. Canapés count in pieces. Each dish name opens its tech card already scaled to these portions.</p>
 <h2>Purchase list</h2><p class="note">Net weights from the cards, before trim losses (liquids: 1 kg is about 1 L): add the trim of whole vegetables, fish and meat (the <a href="/tools/trim-loss-calculator/">trim calculator</a> does it).</p>
