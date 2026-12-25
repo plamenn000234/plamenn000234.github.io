@@ -90,7 +90,7 @@
     while ((m = RT.exec(t)) && out.length < 3) {
       if (/(within|under|up to|less than|every|en menos de|hasta|menos de|cada)\s*$/i.test(t.slice(0, m.index))) continue;
       var u = m[3][0].toLowerCase(), s = val(m[1]) * (u == "h" ? 3600 : u == "m" ? 60 : 1) + (m[4] ? m[4] * 60 : 0);
-      if (s >= 20 && s <= 43200 && !out.some(function (x) { return x.s == s; })) out.push({ s: s, l: (m[1] + " " + (u == "h" ? "h" : u == "m" ? "min" : "s") + (m[4] ? " " + m[4] + " min" : "")).replace(/\s([½¼¾⅓⅔])/, "$1") });
+      if (s >= 20 && s <= 43200 && !out.some(function (x) { return x.s == s; })) out.push({ s: s, l: (m[1].trim() + " " + (u == "h" ? "h" : u == "m" ? "min" : "s") + (m[4] ? " " + m[4] + " min" : "")).replace(/\s([½¼¾⅓⅔])/, "$1") });
     }
     return out;
   }
