@@ -23,6 +23,12 @@ SEC = {  # key: {lang: (path, nav name)}
 LANGS = ("en", "es", "de")
 
 
+# the engraving over each holiday on /holidays/
+HOL_PIC = {"christmas": "roast", "new-year": "celebrate", "lunar-new-year": "dumpling", "valentines": "platedsweet", "ramadan": "dates", "easter": "egg", "mardi-gras": "crawfish",
+           "st-patricks": "beer", "holi": "punch", "passover": "soup", "mothers-day": "cake", "eid-al-adha": "tagine", "summer-grill": "grill", "mid-autumn": "teapot",
+           "oktoberfest": "pretzel", "diwali": "mochi", "halloween": "candy", "hanukkah": "choco", "thanksgiving": "pheasant"}
+
+
 def sp(key, lang): return SEC[key][lang][0]
 def sn(key, lang): return SEC[key][lang][1]
 def alts_of(key, tail=None):
@@ -444,9 +450,9 @@ label.f textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:va
 td.num{text-align:right;font-weight:600}
 .art{max-width:720px}.art p,.art li{font-size:17px}
 .guide{max-width:720px;margin-top:28px}.guide p{font-size:17px}
-.kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
+
 .btn.pr{cursor:pointer;font:inherit;font-weight:700}
-@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.rj,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
+@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
 """
 
 # ---------- glossary ES / DE (EN terms come from learn.json) ----------
@@ -762,9 +768,9 @@ def build(ctx):
             T = C_TXT[k][lang]
             others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
-            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
-                   f'<p class="note">{T["note"]}</p>{app_link(k, lang)}{ref_table(k, lang)}{TG.html(k, lang, e)}{FQ.faq_html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang, medium="tool", campaign=C_TXT[k]["en"]["slug"])}</div>' \
-                   f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
+            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="ch"><div><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p></div><div class="chs"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async">{fz}</div></div><div class="cl"><div class="clm">{calc_body(k, lang, learn, e)}' \
+                   f'<p class="note">{T["note"]}</p>{app_link(k, lang)}{ref_table(k, lang)}{TG.html(k, lang, e)}{FQ.faq_html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang, medium="tool", campaign=C_TXT[k]["en"]["slug"])}</div></div>' \
+                   f'<aside class="cla"><h2>{W[lang]["more_tools"]}</h2><ul>{others}</ul></aside></div>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
             ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["h1"].split(":")[0], "description": T["desc"], "url": "https://toquebook.app" + calc_url[k][lang],
                   "inLanguage": lang, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Toquebook", "url": "https://toquebook.app"}}
@@ -775,9 +781,9 @@ def build(ctx):
             urls.append(calc_url[k][lang])
         h, ld = TOOL_HEAD[lang]
         for gname, keys in TOOL_GROUPS[lang]:
-            cards += f'<h2 class="cgh">{gname}</h2><div class="grid tools">' + "".join(
-                f'<a class="card kv tl" href="{calc_url[k][lang]}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72" loading="lazy"><span><b>{C_TXT[k][lang]["h1"]}</b><small>{C_TXT[k][lang]["lead"]}</small></span></a>' for k in keys) + "</div>"
-        extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
+            cards += "".join(f'<li><a href="{calc_url[k][lang]}"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async"><b>{C_TXT[k][lang]["h1"]}</b><small>{C_TXT[k][lang]["lead"]}</small></a></li>' for k in keys)
+        cards = f'<ul class="shg">{cards}</ul>'
+        extra = f'<p class="ln"><a href="/reference/">{sn("ref", lang)}</a><a href="{sp("gloss", lang)}">{sn("gloss", lang)}</a></p>'
         page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
         urls.append(sp("tools", lang))
 
@@ -808,7 +814,7 @@ def build(ctx):
                  f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
-            lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])} · {max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
+            lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])}<br>{max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
         h, d = ART_HEAD[lang]
         page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list">{lst}</ul>', None, lang, alts_of("arts"))
         urls.append(sp("arts", lang))
@@ -887,14 +893,14 @@ def build(ctx):
     prog = ""
     for lv in learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]:
         ms = [mods[i] for i in lv["m"] if i in mods]
-        prog += f'<section class="tfs"><h2>{e(lv["t"])}</h2><p>{e(lv["k"])}</p>'
+        prog += f'<section class="tfs"><h2>{e(lv["t"].replace(" · ", ": "))}</h2><p>{e(lv["k"])}</p>'
         for m in ms:
             def lesson_li(x):
                 b = f'<b>{e(x["t"])}</b>'
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<h3>Module {m["n"]}: {e(m["t"])}</h3><ul class="list">{li}</ul><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p>'
+            prog += f'<div class="lmod"><div><h3>Module {m["n"]}: {e(m["t"])}</h3><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p></div><ul>{li}</ul></div>'
         prog += "</section>"
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
@@ -933,9 +939,10 @@ def build(ctx):
              f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{('<p class="np"><button class="btn" type="button" onclick="print()">Print the menu and prep plan</button></p>') if menu or plan else ""}<div class="hsecs">{secs}</div>'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
-        hl.append((s["from"] if s["to"] >= today else "9" + s["from"], f'<a class="card kv" href="{u}"><b>{e(name)}</b><small>{e(s["eyebrow"])} · {n_cards} tech cards</small></a>'))
+        when = re.sub(r"^\D+? · ", "", s["eyebrow"]).replace(" · ", ", ")  # the name of the holiday stands above it
+        hl.append((min([c[1] for c in s.get("count", []) if c[1] >= today] or [("" if s["to"] >= today else "9") + s["to"]]),  f'<li><a href="{u}"><img src="/img/big/{HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="520" height="520"{"" if len(hl) < 4 else ' loading="lazy"'} decoding="async"><b>{e(name)}</b><small>{e(when)}<br>{n_cards} tech cards</small></a></li>'))
     hl.sort()
     page("/holidays/", "Holiday menus for professional kitchens | Toquebook", "Tech cards, banquet menus and prep timelines for Christmas, New Year, Lunar New Year, Ramadan, Easter, Thanksgiving, Diwali and other holidays around the world.",
-         f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p>{ctx["countdown"]("en")}<div class="grid">{"".join(x[1] for x in hl)}</div><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>')
+         f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p>{ctx["countdown"]("en")}<ul class="shg hol">{"".join(x[1] for x in hl)}</ul><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>')
     urls.append("/holidays/")
     return urls
