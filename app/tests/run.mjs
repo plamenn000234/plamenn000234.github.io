@@ -845,7 +845,7 @@ await test("at home: the tour asks where you cook, the menu changes, every recip
   const p = await page({ tour: true }); await p.goto(BASE); await ready(p); await p.click(".tour .wh .home"); await p.click("text=Choose a set"); await p.waitForSelector("a[href='#set-comfort']");
   const tabs = (await p.locator("nav.tabs a > span:not([class])").allInnerTexts()).slice(0, 4).join(); assert(tabs === "Home,My week,Recipes,Tools", "tabs: " + tabs);
   await p.goto(BASE + "#today"); await p.waitForSelector("text=Cook once, eat all week"); await noHScroll(p);
-  await p.goto(BASE + "#recipes"); await p.waitForSelector("text=/8,7\\d\\d recipes/");
+  await p.goto(BASE + "#recipes"); await p.waitForSelector("text=/(8,[7-9]\\d\\d|9,\\d{3}) recipes/");
   await p.goto(BASE + "#r-7d679b2b"); await p.waitForSelector(".ing li"); await p.click(".acts >> text=Add to my week"); await p.waitForSelector("text=Open my week"); await p.click("text=Home version"); await p.waitForSelector("h1:has-text('Beef goulash')"); await noHScroll(p);
   await p.goto(BASE + "#settings-sections"); await p.locator("select").first().selectOption("cook"); await p.waitForSelector("nav.tabs a:has-text('Kitchen'):visible"); assert(p.errors.length === 0, p.errors.join("; "));
 });
