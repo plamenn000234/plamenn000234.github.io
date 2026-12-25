@@ -227,34 +227,6 @@ def nv(v, i):  # nutrition cell: grams with one decimal, kcal whole
     return f"{round(v)}" if i == 3 else f"{round(v, 1):g}"
 
 
-# Total and hands-on time, the same estimate as the app's cardTime (app/src/core/cardinfo.ts): storage and safety limits
-# ("keeps 72 h", "use within 3 days") are not working time, waiting steps (rest, chill, bake, braise) are not hands-on.
-CT_NUM = r"(\d+(?:[.,]\d+)?)"
-CT_DUR = re.compile(CT_NUM + r"(?:\s*(?:–|-|to)\s*" + CT_NUM + r")?\s*(min(?:ute)?s?|h|hrs?|hours?|days?)\b", re.I)
-CT_NOT = re.compile(r"(keeps?|store[sd]?|use within|shelf life|hold(?:s|ing)?(?: hot)?|label|use[- ]by|within|no longer than|up to|at least \d+ ?(?:min|s)\b at|discard)[^.;]*", re.I)
-CT_WAIT = re.compile(r"\b(rest|marinat|chill|refrigerat|prove|proof|rise|overnight|brine|cure|set\b|sets|setting|cool|infuse|steep|soak|freeze|ferment|age|mature|drain|dry|hang|macerat|leave|stand|sous[- ]vide|bath|braise|simmer|bake|roast|oven|slow[- ]cook|confit|smok|steam|poach|regenerat|stew)", re.I)
-
-
-def card_time(steps):
-    """(total, hands-on) minutes from the times written in the method."""
-    total = wait = 0
-    for s0 in steps:
-        if re.match(r"(?i)to serve", s0): continue
-        st = CT_NOT.sub("", s0); m = 0
-        for x in CT_DUR.finditer(st):
-            v = float((x.group(2) or x.group(1)).replace(",", ".")); u = x.group(3).lower()
-            m += v if u[0] == "m" else v * 60 if u[0] == "h" else v * 1440
-        if re.search(r"(?i)overnight", st) and m < 480: m = 720
-        m = min(m, 96 * 60); total += m
-        if CT_WAIT.search(st) or m >= 120: wait += m
-    return round(total), round(total - wait)
-
-
-def iso_dur(sec):
-    h, m = divmod(round(sec / 60), 60)
-    return "PT" + (f"{h}H" if h else "") + (f"{m}M" if m or not h else "")
-
-
 def portions_word(n, lang):
     """The unit beside a portion count; the portions field on the page keeps the same rule."""
     one = int(n) <= 1
@@ -1127,10 +1099,7 @@ def main():
         if len(desc) > 158: desc = desc[:155].rsplit(" ", 1)[0].rstrip(" ,·:") + "…"
         ld = {"@context": "https://schema.org", "@type": "Recipe", "name": t, "description": desc, "inLanguage": lang, "recipeYield": nlab(a, lang), "recipeIngredient": ing_ld[:80],
               "recipeInstructions": steps_ld[:60], "author": AUTHOR_LD, "image": f"{BASE}/img/dish/{pic}.webp"}
-        tot_m, act_m = card_time([z for c in d.get("c", []) for z in c[3]])
-        if tot_m >= 1: ld["totalTime"] = iso_dur(tot_m * 60)
-        if act_m >= 5 and tot_m - act_m >= 5:  # Google reads prep + cook as a pair; only when the method shows both clearly
-            ld["prepTime"] = iso_dur(act_m * 60); ld["cookTime"] = iso_dur((tot_m - act_m) * 60)
+        # no prepTime, cookTime or totalTime: a tech card states cooking and waiting times only, the hands-on work is not written
         ld["datePublished"] = PUBLISHED
         if rid in CARD_DATE and CARD_DATE[rid] > PUBLISHED: ld["dateModified"] = CARD_DATE[rid]
         nup = (d.get("nu") or {}).get("p")
