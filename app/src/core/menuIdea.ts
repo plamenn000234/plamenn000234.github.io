@@ -43,6 +43,16 @@ const SKIP_SUB = /^(Pickles, Chutneys|Vinegar Pickles|House Noodles|House Syrups
 const NOT_COURSE = /^(Batch|Staff Meal|Sandwich Side|Anko)\b|\b(pickles?|pickled|chutney|relish|piccalilli|kimchi|set-?up|break station|plan|scratchings?)\b/i;
 // a rice, pasta or dumpling dish is a course of its own, not something beside the meat
 const OWN_COURSE = /\b(risott[oi]|gnocchi|paellas?|arroces|pasta|lasagn[ea]|pierogi|dumplings?|pancakes?)\b/i;
+// one starch beside the mains, the other sides are vegetables. Its name says so, or rice, grain and potatoes are two fifths of the plate
+const STARCH = /\b(potato(es)?|rice|biryani|jollof|tahdig|congee|pilaf|pilau|pilav|pulao|plov|polenta|couscous|bulgur|noodles?|orzo|fregola|quinoa|grains?|barley|farro|freekeh|kasha|buckwheat|spätzle|rösti)\b/i;
+const DRY = /\b(rice|bulgur|couscous|polenta|corn ?meal|quinoa|barley|farro|freekeh|buckwheat|millet|orzo|macaroni|noodles?|vermicelli|spaghetti|pasta|penne|semolina|flour|grits|teff|sorghum|fonio)\b/i; // swells when cooked
+const TUBER = /\b(potato(es)?|plantains?|cassava|yuca|yams?|taro|gnocchi|cooked rice|breadfruit|fries)\b/i;
+const NOT_STARCH = /vinegar|rice wine|starch|leaves|rice paper/i;
+export function isStarch(r: Recipe, prod: string[]) {
+  if (r.tg[1] === 11 || STARCH.test(r.t)) return true;
+  const g = r.lines.reduce((t, [p, w]) => { const n = prod[p] || ""; return NOT_STARCH.test(n) ? t : TUBER.test(n) ? t + w : DRY.test(n) ? t + 2.3 * w : t; }, 0);
+  return g >= 0.4 * (r.pg || 150);
+}
 // brains, tripe, kidneys, snails: for guests who ask for them, so they come up last
 const OFFAL = /\b(brains?|sweetbreads?|tripe|intestines?|offal|kidneys?(?! bean)|tongue|(chicken|duck|lamb|ox|beef|veal) hearts?|hearts? (&|ragout)|lung|gizzards?|snails?|trotters?|pig's (ear|head|trotter)s?|calf's head|head cheese|blood sausage|jellied eels)\b/i;
 const NOT_DISH = /\b(oil|sauce|dressing|vinaigrette|for \d+|by shape|gel|tuile|crumb|soil|dust|powder|glaze|coulis|syrup|ganache|garnish|decor|décor|base|dough|batter|stock|brine|cure|spice mix|seasoning|filling)\b/i;
@@ -145,6 +155,7 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
       inCui = [...inCui, ...extra];
       if (inCui.length < want - have) inCui = [...inCui, ...pool.filter((r) => r.tg[2] !== cui && r.tg[2] !== -1)];
     }
+    const starch = new Set(slot === "side" ? inCui.filter((r) => isStarch(r, lib.prod)) : []);
     while (have < want && inCui.length) {
       const mine = picks.filter((p) => p.slot === slot).map((p) => p.r);
       const mainsSoFar = picks.filter((p) => p.slot === "main").map((p) => p.r);
@@ -153,6 +164,7 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
       const needGF = b.need.gf && want - have <= 1 && want >= 2 && !mine.some(isGF);
       const mainGF = b.need.gf && slot === "main" && !mainsSoFar.some(isGF);
       const fishYet = mainsSoFar.some((r) => r.tg[1] === 5 || r.tg[1] === 6);
+      const starchYet = slot === "side" && want >= 2 ? mine.some((r) => isStarch(r, lib.prod)) : null;
       let best: Recipe | null = null, bs = -1e9;
       for (const r of inCui) {
         let s = rand() * 2.2;
@@ -163,6 +175,7 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
         if (needVeg && isVeg(r)) s += 5; else if (needVeg) s -= 5;
         if ((needGF || mainGF) && isGF(r)) s += 4; else if (needGF) s -= 4;
         if (OFFAL.test(r.name)) s -= 4;
+        if (slot === "side" && starchYet !== null) s -= starch.has(r) ? (starchYet ? 6 : 0) : !starchYet && want - have <= 1 ? 3 : 0;
         if (b.style !== "canape" && slot !== "drink" && !r.kcal) s -= 1; // showpieces and cards without data last
         if (s > bs) { bs = s; best = r; }
       }

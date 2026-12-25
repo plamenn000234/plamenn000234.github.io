@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { suggest, swap, fits, buffetGrams, hasPork, hasAlcohol, FORMATS, type Brief, type Lib } from "../../src/core/menuIdea";
+import { suggest, swap, fits, buffetGrams, hasPork, hasAlcohol, isStarch, FORMATS, type Brief, type Lib } from "../../src/core/menuIdea";
 import type { Recipe } from "../../src/core/catalog";
 
 // the real library, read the way catalog.ts reads it
@@ -61,6 +61,20 @@ describe("menu ideas from the library", () => {
     if (gel) expect(fits(gel, "dessert", wedding, lib)).toBe(false);
     const club = R.find((r) => /Club Sandwich/.test(r.t) && r.tg[0] === 4);
     if (club) expect(fits(club, "vmain", wedding, lib)).toBe(false);
+  });
+  it("a part of a dish is not the dish, sweets stay out of savoury places, one starch among the sides (Plamen 20.12.2026)", () => {
+    const byId = (id: string) => R.find((r) => r.id === id)!;
+    expect(fits(byId("feec17da"), "vmain", wedding, lib)).toBe(false); // Tagliatelle al Ragù alla Bolognese
+    expect(fits(byId("59f017ee"), "cold", wedding, lib)).toBe(false); // Beef for Vitello Tonnato: a part
+    expect(fits(byId("a0e13745"), "cold", wedding, lib)).toBe(false); // Lemon Meringue Pot is a dessert
+    for (let seed = 1; seed <= 12; seed++) for (const cui of [-2, -1, 1, 5]) {
+      const { picks } = suggest({ ...wedding, cui }, lib, seed);
+      expect(picks.filter((p) => p.slot === "cold").some((p) => /sweet/i.test(p.r.sub))).toBe(false);
+      const starch = picks.filter((p) => p.slot === "side" && isStarch(p.r, lib.prod)).map((p) => p.r.t);
+      expect(starch.length, starch.join(", ")).toBe(1);
+    }
+    for (const n of ["Pommes Anna", "Ulster Champ", "Bajan Macaroni Pie", "Kartofi na Furna s Kashkaval", "Mangú"]) expect(isStarch(R.find((r) => r.t === n)!, lib.prod), n).toBe(true);
+    for (const n of ["Celeriac Purée", "Buttered Green Beans", "Carrot & Swede Mash"]) expect(isStarch(R.find((r) => r.t === n)!, lib.prod), n).toBe(false);
   });
   it("reads pork and alcohol from the product names", () => {
     const one = (n: string) => ({ tg: [4, -1, -1], lines: [[lib.prod.indexOf(n), 100]] }) as unknown as Recipe;
