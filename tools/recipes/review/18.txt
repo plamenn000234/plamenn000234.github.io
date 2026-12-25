@@ -1,0 +1,133 @@
+@@ b9807f52
+pg 510
+q Yield 4200 => 5100
+r Ladle 250 g gravy => Ladle 330 g gravy
+r 400 g per portion => 510 g per portion
+@@ 818b31e5
+pg 510
+q Yield 4000 => 5100
+r place 200 g rice => place 330 g rice
+r 400 g per portion => 510 g per portion
+@@ ffd220b3
+pg 480
+q Yield 3800 => 4800
+r 380 g per portion => 480 g per portion
+@@ 3682e390
+r Shape into 150 g flat ovals => Shape into 190 g flat ovals
+@@ c44d5f1c
+al+ 10 curry powder
+@@ 29b3b510
+al+ 10 curry powder
+@@ d0e8c8ad
+w bread
+@@ ff855336
+w naan
+@@ 1ef6bc8e
+w flatbread
+@@ 52993d01
+pg 430
+r 300 g per portion (4 meatballs with 150 g caldillo) => 430 g per portion (4 meatballs with 270 g caldillo)
+@@ 933c32f4
+pg 190
+q Yield 1900 => 2300
+r 150 g per portion => 190 g per portion
+@@ ae52b99c
+pg 415
+r 350 g per portion => 415 g per portion
+@@ 29b1453c
+pg 750
+r 380 g per portion in a warm deep plate, angu or rice alongside => 750 g per portion in a warm deep plate: 510 g chicken with okra and sauce (bone in), 240 g angu
+@@ 9f2d18be
+pg 790
+r 500 g per portion => 790 g per portion
+al+ 1 morcilla
+@@ 69fbe834
+q Yield 5500 => 4500
+@@ 94dc1804
+pg 310
+r 1 empanada (220 g) => 1 empanada (310 g)
+@@ 8c7c22d7
+pg 580
+r 380 g per portion => 580 g per portion
+@@ 93bd1a37
+pg 750
+r 450 g per portion => 750 g per portion
+@@ fa326acc
+pg 400
+q Yield 9800 => 8000
+r spread 120 g masa thin; add 100 g guiso => spread 180 g masa thin; add 180 g guiso
+r 1 hallaca (280 g) => 1 hallaca (400 g)
+w bread
+@@ 7eec5fce
+pg 420
+r 1 hot brown (380 g) => 1 hot brown (420 g)
+@@ 0bf01ae9
+q Beef frankfurters 12 => 720
+q Hot dog buns 12 => 600
+q Yield 3600 => 3200
+r 70 g sauce => 120 g sauce
+r 40 g coney sauce, 5 g yellow mustard, 10 g diced onion => 120 g coney sauce, 10 g yellow mustard, 15 g diced onion
+@@ 5075dd5c
+pg 580
+r 380 g sauce piquante => 430 g sauce piquante
+@@ 13840cc6
+pg 400
+q Puff pastry vol-au-vent cases 10 => 300
+r fill with 380 g => fill with 370 g
+r 360 g à la king => 400 g à la king
+@@ edb5df3a
+pg 510
+q Yield 7000 => 6100
+r 200 g cooked spaghetti, 180 g chilli => 215 g cooked spaghetti, 225 g chilli
+r 400 g 'three-way': spaghetti, chili, 30 g => 510 g 'three-way': spaghetti, chili, 50 g
+w crackers
+@@ 2b394855
+pg 540
+r 380 g King Ranch => 540 g King Ranch
+@@ e041366c
+q Yield 6200 => 4700
+@@ ce8c7d1e
+pg 515
+r 380 g chicken spaghetti => 515 g chicken spaghetti
+@@ 6be4be79
+w crackers
+@@ 8360001e
+pg 265
+r 200 g dressing => 265 g dressing
+@@ f1c1fa24
+q Yield 5000 => 4200
+@@ 825d24ea
+pg 240
+q White bread rolls 16 => 800
+@@ feb161b4
+pg 415
+r 300 g in a warm cup => 415 g in a warm bowl
+w crackers
+@@ d2db99b4
+pg 300
+r 250 g in a warm bowl => 300 g in a warm bowl
+@@ e2618386
+pg 450
+q Yield 5000 => 4500
+r 380 g per portion: 150 g sausage on 200 g purée with 30 g onion gravy => 450 g per portion: 130 g sausage on 240 g purée with 80 g onion gravy
+@@ 42f520f3
+pg 215
+r 150 g per portion => 215 g per portion
+@@ 155b81ad
+r 1 slice (180 g) per portion, 3 cm thick, => 2 slices (180 g) per portion
+@@ a1823dd6
+pg 560
+q Yield 4200 => 6700
+r 350 g per portion => 560 g per portion
+w bread
+@@ 94766b95
+w bread
+@@ 52993d01
+e 300 g por ración. Servir => 430 g por ración. Servir
+@@ 933c32f4
+e 150 g por ración => 190 g por ración
+@@ 29b1453c
+e 380 g por ración en un plato hondo caliente, angu o arroz al lado => 750 g por ración en un plato hondo caliente: 510 g de pollo con quiabo y salsa (con hueso), 240 g de angu
+@@ 9f2d18be
+e 500 g por ración. Servir => 790 g por ración. Servir
+e 9 Apio (apio). Contiene apio. => 1 Gluten (morcilla) · 9 Apio (apio). Contiene gluten y apio.

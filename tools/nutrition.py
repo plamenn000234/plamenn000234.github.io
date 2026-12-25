@@ -682,7 +682,7 @@ T = [
     (r"beef tongue|veal tongue|tongue", 15, 16, 0, [], 0),
     (r"tripe|shkembe|škembe|pork stomach|saumagen", 12, 4, 0, [], 0),
     (r"beef liver|veal liver|calf'?s liver|liver", 20, 4, 4, [], 0),
-    (r"kidney(?! beans)|sweetbread|(?<!artichoke )heart|offal|lamb pluck|drob", 17, 5, 1, [], 0),
+    (r"kidney(?! beans)|sweetbread|(?<!artichoke )(?<!sweet)heart|offal|lamb pluck|drob", 17, 5, 1, [], 0),
     (r"beef|veal|steak|sirloin|rump|topside|silverside", 21, 6, 0, [], 0),
     (r"lamb mince|minced lamb", 17, 23, 0, [], 0),
     (r"lamb|mutton|goat|kid\b|jare", 18, 16, 0, [], 0),
