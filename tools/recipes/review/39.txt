@@ -1,0 +1,252 @@
+@@ 07db004d
+r wedges at 4, 8 and 12 o'clock => wedges at 10, 2 and 6 o'clock
+w crackers
+@@ 56921f93
+r display max 4 h => display max 2 h
+w bread
+@@ 21a8f6f2
+w hazelnut crisps, rye thins
+@@ 41cda2f9
+r 50 g vegetarian Alpine-style cheese in 2 thin wedges, 30 g quince paste, 10 g toasted hazelnuts on a plate => 45 g vegetarian Alpine-style cheese in 2 thin batons, 60 g quince paste, 6 g toasted hazelnuts and rye thins on a plate
+w rye thins
+@@ d053eb7d
+r hard (vegetarian Alpine-style cheese, vegetarian Alpine-style cheese, Manchego) => hard (vegetarian Alpine-style cheeses, Manchego)
+@@ b1fcbcf9
+r freezer −18 °C up to 4 weeks (no citrus); citrus batches 0–4 °C 24 h only. => 0–4 °C up to 2 months, once clarified and crystal clear.
+r 108 g per portion (84 g punch, 24 g clarification) => 108 g clarified punch per portion over a large ice cube, lemon peel on top
+@@ c3b861fa
+r keep 0–4 °C 5 days => keep 0–4 °C 72 h
+@@ 9523fb38
+r freeze −18 °C 2 months => freeze −18 °C 3 months
+@@ 27f5b885
+w tortellini
+@@ 1284fb5e
+r 20 × 30 g portions => 20 × 39 g portions
+@@ 92164185
+r 3 inari (115 g) => 2 inari (115 g)
+@@ 427b1243
+r frozen 6 months => frozen 3 months
+@@ 44019eeb
+name Yakiniku Table Set · Kalbi Short Rib, Harami Skirt, Beef Ribeye & Vegetables · Tare & Salt-Lemon
+r tongue and short rib cooked through => short rib cooked through
+@@ 7c18d892
+r arrange 250 g fresh mushrooms => arrange 275 g fresh mushrooms
+@@ b43aaf7d
+name Yakiniku Tare · Marinade & Dipping Sauce · Soy, Pear, Garlic & Sesame
+@@ 6a7b08c6
+r silica gel, max 7 days, never => silica gel, max 48 h, never
+@@ dd15abc1
+r 50 × 11 g pieces => 50 × 12 g pieces
+r Add sesame or nibs => Add cocoa nibs
+@@ d4d8bfc1
+w butter
+@@ 3aa73768
+r divide 6 × 150 g => divide 6 × 210 g
+@@ ce6e4ffc
+r allergen labels (nuts, milk) => allergen labels (soy, milk, nuts)
+@@ 1a0d385f
+al- 12
+@@ e2daf64d
+name Hot Chocolate Bombs · Milk Chocolate Spheres · Cocoa Mix & Freeze-Dried Raspberries
+r fill each half with 12 g => fill one half of each sphere with 12 g
+@@ cfeb559d
+r keeps 2 weeks airtight after 2 days rest => keeps 7 days airtight after 2 days rest
+@@ 2f29ef20
+r To use: portion 205 g; label with name, date and use-by. => To serve: 200 g consommé per portion in a cup or bowl at 60 °C or chilled, a few drops of basil oil on top.
+@@ 3b116baa
+r hold at 60–65 °C in a bain-marie => hold at 55–60 °C in a bain-marie
+@@ 83a9dc20
+r 1.2 cm slices of 60 g · 2 per portion => 1.5 cm slabs of 120 g · 1 per portion
+r into 150 g slabs 1.5 cm thick => into 120 g slabs 1.5 cm thick
+@@ a360f747
+r 10 ćevapi inside => 6 ćevapi inside
+r 10 ćevapi (165 g) per portion in a warm split lepinja, 30 g kajmak => 6 ćevapi (150 g) per portion in a warm split lepinja, 40 g kajmak
+@@ 2915e4dc
+r 1 clay dish (200 g) per portion => 1 clay dish (180 g) per portion
+pg 180
+@@ c3bf1d86
+r flatten 130 g polenta, put 30 g cheese => flatten 110 g polenta, put 20 g cheese
+r 2 bulz (300 g) per portion on a warm plate, sour cream alongside => 2 bulz (290 g) per portion on a warm plate, 1 fried egg on top, 50 g sour cream alongside
+pg 390
+@@ 2c0b8566
+r 1 piece (120 g) per portion => 1 piece (160 g) per portion
+pg 160
+@@ 7660dfcf
+r 1 square (140 g) per portion => 1 square (120 g) per portion
+pg 120
+@@ ab863736
+r 3 hurmašice (60 g) => 2 hurmašice (60 g)
+@@ 2cdb70dd
+pg 250
+@@ 279d924f
+r 350 g khorovats on lavash on a warm board: 30 g onion, 30 g grilled vegetable salad => 150 g khorovats on 50 g lavash on a warm board: 30 g onion, 120 g grilled vegetable salad
+@@ b643e3b5
+w smetana
+@@ 3fdbcd47
+r 5 knedle (250 g) on a warm plate: 15 g buttered breadcrumbs, 5 g sugar, 0.5 g cinnamon, 20 g sour cream => 4 knedle (300 g) on a warm plate: 35 g buttered breadcrumbs, 5 g sugar, 0.5 g cinnamon, 30 g sour cream
+pg 370
+@@ ddf509df
+r 30 g grated horseradish, 30 g mustard, 150 g braised sauerkraut => 15 g grated horseradish, 30 g mustard, 100 g braised sauerkraut
+@@ 1b5010d8
+w knedlíky
+@@ d5d6f18b
+r 2 egg bites (70 g) => 1 egg bite (70 g)
+@@ 3d7554ff
+r 1 quesadilla (200 g), cut in 4: => 1 quesadilla (190 g), cut in 3:
+pg 240
+@@ 971fabf7
+r 120 g slice with clotted cream => 180 g slice with clotted cream
+r 1 wedge (120 g) => 1 wedge (180 g)
+pg 180
+@@ c84229fd
+r 150 g pudding in a warm bowl => 145 g pudding in a warm bowl
+pg 175
+@@ 3c88470e
+r 1 charlotte (140 g) => 1 charlotte (200 g)
+pg 250
+@@ e986a9c2
+r Warm, 130 g. => Warm, 165 g.
+r 130 g pudding spooned => 165 g pudding spooned
+pg 165
+@@ 36d98b5d
+pg 120
+@@ be136d2b
+r 150 g warm with 20 g salted caramel and vanilla ice cream. => 185 g warm with 20 g salted caramel.
+r 150 g pudding, cut or spooned: on a warm plate, 30 g crème anglaise around, 40 g vanilla ice cream => 185 g pudding, cut or spooned: on a warm plate, 20 g warm salted caramel around
+pg 205
+@@ daaa5067
+r 380 g soup in a warm clay bowl => 350 g soup in a warm clay bowl
+pg 460
+@@ ad996280
+r 250 g espetada hung => 200 g espetada hung
+r with bolo do caco with garlic butter and => with 100 g bolo do caco with garlic butter and
+pg 310
+@@ dbcfb877
+r 200 g pork per portion on a warm plate with 40 g juices and 150 g roast potatoes => 165 g pork per portion on a warm plate with 20 g juices and 130 g roast potatoes
+pg 315
+@@ 4281c9d6
+r 1 bolo do caco (100 g), split warm, with 10 g garlic butter => 1 bolo do caco (125 g), split warm, with 15 g garlic butter
+pg 140
+@@ 0ead769e
+r allergens (egg; gluten from wafers) => allergens (egg; check the wafer pack for gluten)
+@@ 0296b86f
+r warm or cold, with plums in syrup => warm or cold, with 35 g plums in syrup
+pg 155
+@@ b7f2f894
+r 12 portions (3 crêpes) => 12 portions (2 crêpes)
+@@ 88631ac4
+r 20 portions (3 pieces) => 20 portions (2 pieces)
+@@ 53574ee1
+r 4 croquettes (90 g) => 3 croquettes (90 g)
+@@ 0809b788
+r 80 g per portion with 4 g chopped pistachios => 100 g per portion with 4 g chopped pistachios
+pg 105
+@@ 427b91a0
+r 2 ricciarelli (30 g) => 1 ricciarello (30 g)
+@@ e855740a
+r to core 70 °C held 2 min (about => to core ≥ 75 °C (about
+@@ e9d6738e
+r 40 pieces => 40 portions (2 squares)
+r 2 squares (15 g) => 2 squares (22 g)
+pg 22
+@@ 523ffa53
+r 1 slice (80 g) => 1 slice (100 g)
+pg 100
+@@ 1aa7affc
+r 160 g per portion. Serve two per portion in their water with sweet mustard and pretzels. => 2 sausages (160 g) per portion in their hot water, 20 g sweet mustard and 1 pretzel (50 g) alongside.
+pg 230
+@@ ad996280
+e en la mesa, con bolo do caco => en la mesa, con 100 g de bolo do caco
+@@ 0ead769e
+e (huevo; gluten de las obleas) => (huevo; comprobar si las obleas llevan gluten)
+@@ 0296b86f
+e con ciruelas en almíbar => con 35 g de ciruelas en almíbar
+@@ 93aa301c
+r 1 slice (120 g) => 1 slice (145 g)
+pg 145
+@@ 6be0ec1e
+r 1 slice (110 g) => 1 slice (140 g)
+pg 140
+@@ 8427cb77
+r 2 Topfenknödel (180 g) on a plate: 10 g buttered breadcrumbs, 40 g Zwetschgenröster => 2 Topfenknödel (140 g) on a plate: 40 g buttered breadcrumbs, 70 g Zwetschgenröster
+pg 250
+@@ 983324b8
+w bread, butter
+@@ 8bb0f888
+pg 220
+@@ f958afa1
+r 450 g pinnekjøtt on a warm plate: 150 g kålrabistappe (swede mash) => 200 g pinnekjøtt, bone in, on a warm plate: 250 g kålrabistappe (swede mash)
+@@ fc8f664c
+r 2 kroppkakor (280 g) on a warm plate: 15 g melted butter, 20 g lingonberries, 15 g cream => 3 kroppkakor (320 g) on a warm plate: 12 g melted butter, 30 g lingonberries, 12 g cream
+pg 375
+@@ e36592e7
+r 380 g moose, sliced, on a warm plate: 80 ml cream sauce, 100 g potatoes, 30 g lingonberries => 130 g moose, sliced, on a warm plate: 70 ml cream sauce, 155 g potatoes, 25 g lingonberries
+@@ 46bdcf67
+r divide into 50 g balls => divide into 60 g balls
+@@ 0232a2bd
+r 50 g kransekake (2–3 rings broken) => 60 g kransekake (2–3 pieces)
+pg 60
+@@ 15503955
+r 1 slice (50 g) => 1 slice (65 g)
+pg 65
+@@ e66efab7
+r 2 krumkaker (40 g), filled with 15 g cloudberry cream => 1 krumkake (60 g), filled with 30 g cloudberry cream
+pg 60
+@@ ee0cef73
+r 220 g per portion with grilled bacon, sour cream and chives => 200 g boxty per portion with 40 g grilled bacon, 25 g sour cream and chives
+pg 265
+@@ 4ae24c0f
+pg 440
+@@ e4d1d510
+pg 280
+@@ 7b8b60e8
+r 2 Welsh cakes (35 g) => 1 Welsh cake (35 g)
+@@ 94a9d7e5
+q Yield 1600 => 1260
+r 1 square (70 g) => 1 square (52 g)
+pg 52
+@@ 01b142aa
+r 6 sarma (100 g) => 6 sarma (150 g)
+pg 150
+@@ 43f63027
+r 1 topik (90 g) => 1 topik (112 g)
+pg 112
+@@ a900e494
+r 4 çiğ köfte (80 g), shaped by hand: on lettuce leaves => 4 çiğ köfte (85 g), shaped by hand: on 30 g lettuce leaves
+pg 120
+@@ 610ec512
+r 150 g at room temperature with 30 g garlic yoghurt => 170 g at room temperature with 35 g garlic yoghurt
+pg 205
+@@ 4c52f5cc
+r Pull 45 g pieces => Pull 36 g pieces
+r 2 pişi (90 g) per portion => 2 pişi (80 g) per portion
+pg 110
+@@ 2552f50f
+r Shape 120 g onto => Shape 160 g onto
+@@ df3556f4
+r in 1/4 bread or => in 80 g bread or
+pg 260
+@@ c4e3733c
+r 150 g liver on sumac onions with parsley => 105 g liver on 45 g sumac onions with parsley
+@@ b2971eb4
+r 4 flowers (120 g) => 4 flowers (150 g)
+pg 150
+@@ d4e42e40
+r 1 slice (150 g) => 1 slice (175 g)
+pg 175
+@@ ab412817
+r 1 katmer (120 g) => 1 katmer (150 g)
+pg 150
+@@ 6cb98076
+r 1 slice (120 g) => 1 slice (165 g)
+pg 165
+@@ 51c1f1a9
+r 1 poussin (400 g) => ½ poussin (400 g)
+@@ d8cef849
+w vermicelli rice
+@@ 5385fd70
+r lamb on top of rice, 5 g fried nuts, 30 g => lamb on top of rice, 30 g
+@@ e7cf2907
+r 110 g mafroukeh on a plate: 20 g ashta, 3 g pistachio, 5 g syrup => 75 g semolina slab on a plate with 55 g ashta and 8 g pistachios and almonds on top
+@@ e3f2df52
+pg 300

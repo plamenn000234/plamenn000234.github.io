@@ -25,17 +25,17 @@ sys.path.insert(0, os.path.dirname(__file__))
 import cardfix as cf, jsonio
 
 # What the serving step puts beside the dish but the card does not weigh: name -> (Spanish, allergen numbers)
-SIDES = {"shito": ("shito", 2, 4), "bread": ("pan", 1), "toast": ("pan tostado", 1), "pita": ("pan de pita", 1), "flatbread": ("pan plano", 1), "flour tortillas": ("tortillas de trigo", 1),
+SIDES = {"smetana": ("smetana", 7), "rye thins": ("rye thins", 1), "tortellini": ("tortellini", 1, 3), "savoiardi": ("savoiardi", 1, 3), "injera": ("injera", 1), "knedlíky": ("knedlíky", 1, 3, 7), "mashed potato": ("puré de patata", 7), "wafers": ("barquillos", 1), "Semmelknödel": ("Semmelknödel", 1, 3, 7), "pide": ("pide", 1), "nokedli": ("nokedli", 1, 3), "tarator": ("tarator", 7, 8), "pretzel": ("brezel", 1), "challah": ("jalá", 1, 3), "shito": ("shito", 2, 4), "bread": ("pan", 1), "toast": ("pan tostado", 1), "pita": ("pan de pita", 1), "flatbread": ("pan plano", 1), "flour tortillas": ("tortillas de trigo", 1),
          "roti": ("roti", 1), "brioche": ("brioche", 1, 3, 7), "crackers": ("galletas saladas", 1), "bread dumplings": ("albóndigas de pan", 1), "burger bun": ("pan de hamburguesa", 1),
-         "yoghurt": ("yogur", 7), "sour cream": ("nata agria", 7), "crème fraîche": ("crème fraîche", 7), "butter": ("mantequilla", 7), "herb butter": ("mantequilla de hierbas", 7), "Parmesan": ("parmesano", 7),
+         "skyr": ("skyr", 7), "mojo picón": ("mojo picón", 1), "oatcakes": ("oatcakes", 1), "yoghurt": ("yogur", 7), "sour cream": ("nata agria", 7), "crème fraîche": ("crème fraîche", 7), "butter": ("mantequilla", 7), "herb butter": ("mantequilla de hierbas", 7), "Parmesan": ("parmesano", 7),
          "whipped cream": ("nata montada", 7), "milk": ("leche", 7), "labneh": ("labneh", 7), "tzatziki": ("tzatziki", 7), "white cheese": ("queso blanco", 7),
          "custard": ("natillas", 3, 7), "eggs": ("huevos", 3), "hollandaise": ("salsa holandesa", 3, 7), "mustard": ("mostaza", 10), "mustard sauce": ("salsa de mostaza", 10),
          "sesame": ("sésamo", 11), "soy sauce": ("salsa de soja", 1, 6), "prawn crackers": ("pan de gambas", 2), "miso soup": ("sopa de miso", 6), "pasta": ("pasta", 1),
          "almond biscuits": ("galletas de almendra", 1, 8), "fried dough sticks": ("youtiao", 1), "walnuts": ("nueces", 8), "rye crisp": ("galleta de centeno", 1), "shortbread": ("sablé", 1, 7),
          "naan": ("naan", 1, 7), "feta": ("feta", 7), "Cheddar": ("cheddar", 7), "cashews": ("anacardos", 8), "almonds": ("almendras", 8), "pistachios": ("pistachos", 8),
-         "hazelnut crisps": ("crujientes de avellana", 1, 8), "oyster sauce": ("salsa de ostras", 1, 6, 14), "honey-mustard dip": ("salsa de miel y mostaza", 3, 10),
+         "hazelnut crisps": ("crujientes de avellana", 1, 8), "oyster sauce": ("salsa de ostras", 1, 6, 14), "shichimi": ("shichimi", 11), "croutons": ("picatostes", 1), "lavash": ("lavash", 1), "bulgur": ("bulgur", 1), "focaccia": ("focaccia", 1), "grissini": ("grisines", 1), "paratha": ("paratha", 1), "mash": ("puré de patata", 7), "cream cheese": ("queso crema", 7), "spätzle": ("spätzle", 1, 3), "piccalilli": ("piccalilli", 10), "soy milk": ("leche de soja", 6), "tahini": ("tahini", 11), "pesto": ("pesto", 7, 8), "fried dumplings": ("buñuelos de harina", 1), "gratin": ("gratén", 7), "horseradish cream": ("crema de rábano picante", 7), "honey-mustard dip": ("salsa de miel y mostaza", 3, 10),
          "sesame-soy dressing": ("aliño de sésamo y soja", 1, 6, 11), "celery leaf": ("hoja de apio", 9), "peanut-yoghurt chutney": ("chutney de cacahuete y yogur", 5, 7), "peanuts": ("cacahuetes", 5),
-         "kimchi": ("kimchi", 2, 4), "doenjang soup": ("sopa de doenjang", 1, 6), "vermicelli rice": ("arroz con fideos", 1), "hummus": ("hummus", 11), "biscuit": ("galleta", 1)}
+         "kimchi": ("kimchi", 2, 4), "doenjang soup": ("sopa de doenjang", 1, 6), "vermicelli rice": ("arroz con fideos", 1), "hummus": ("hummus", 11), "biscuit": ("galleta", 1), "mostarda": ("mostarda", 10), "couscous": ("cuscús", 1), "blue cheese dip": ("salsa de queso azul", 3, 7), "Worcestershire sauce": ("salsa Worcestershire", 4), "XO sauce": ("salsa XO", 1, 2, 6, 14), "egg noodles": ("fideos al huevo", 1, 3), "bread stuffing": ("relleno de pan", 1), "ayran": ("ayran", 7), "tentsuyu": ("tentsuyu", 1, 4, 6), "coleslaw": ("ensalada de col", 3, 10), "aioli": ("alioli", 3, 10)}
 ALG_EN = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soy", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 14: "Molluscs"}
 ALG_ES = {1: "Gluten", 2: "Crustáceos", 3: "Huevos", 4: "Pescado", 5: "Cacahuetes", 6: "Soja", 7: "Leche", 8: "Frutos de cáscara", 9: "Apio", 10: "Mostaza", 11: "Sésamo", 14: "Moluscos"}
 
@@ -84,6 +84,8 @@ def set_pg(rid, new):
     pat = re.compile(r"(?<![\d.,])" + re.escape(o) + r"(?= g)")
     done = re.compile(r"(?<![\d.,])" + re.escape(n) + r" g")   # the line already names the new weight: leave it
     if not done.search(c.get("yl", "")): c["yl"] = pat.sub(n, c.get("yl", ""), count=1)
+    last = c["c"][-1][3][-1] if c["c"] and c["c"][-1][3] else ""
+    if pat.search(last) and not done.search(last): print(f"note {rid}: the last step still says {o} g (the portion is now {n} g): {last[:120]}")
     if rid in ES_OF:
         g, e = ES_OF[rid]; ES_DIRTY.add(g)
         if not done.search(e.get("yl", "")): e["yl"] = pat.sub(n, e.get("yl", ""), count=1)

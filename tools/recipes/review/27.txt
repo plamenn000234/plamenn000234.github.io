@@ -1,0 +1,115 @@
+@@ 3b71504a
+r on a warm plate: 5 g pomegranate seeds, 1 lemon wedge; serve at once => on a warm plate; serve at once
+@@ 00521a76
+r dill sauce alongside; hold above 63 °C, max 1 h => dill sauce alongside; serve at once after carving
+@@ c027b905
+r on a chilled plate with 1 olive slice and 0.5 g paprika; => on a chilled plate;
+@@ 26c4646d
+pg 180
+r 150 g per portion: 25 g anchoïade in a bowl, 100 g crudités => 180 g per portion: 30 g anchoïade in a bowl, 125 g crudités
+@@ 110435fe
+pg 380
+r 1 stuffed mirliton half (320 g) => 2 stuffed mirliton halves (380 g)
+@@ c1dd050d
+r 450 g Swiss steak on a warm plate: tomato gravy over, 150 g mashed => 400 g Swiss steak on a warm plate: tomato gravy over, 200 g mashed
+@@ b04cc849
+pg 500
+r Serve 250 g beef and gravy over 170 g rice => Serve 320 g beef and gravy over 180 g rice
+r 420 g plate: beef tips and onion gravy over 150 g rice => 500 g plate: beef tips and onion gravy over 180 g rice
+@@ 40f6ac25
+r 3 croquettes (240 g with garnish) on a warm plate: 30 g remoulade => 2 croquettes (240 g with sauce) on a warm plate: 40 g lemon-dill sauce
+@@ eb51ec33
+pg 440
+r 300 g tri-tip, sliced against the grain: on a warm board, 40 g pinquito beans, 30 g salsa => 440 g per portion: 220 g tri-tip sliced against the grain on a warm board, 140 g beans, 80 g salsa
+@@ adc305ed
+q Lemons 1 => 100
+@@ da0b1a96
+pg 600
+r 400 g per portion: broth => 600 g per portion: broth
+@@ 143fd25d
+pg 340
+r 280 g per portion => 340 g per portion
+@@ 52660fe5
+w bread, butter
+@@ 773d5c7e
+r 10 clams (120 g) => 8 clams (120 g)
+@@ 4a0ad869
+q Yield 2800 => 2300
+pg 230
+r 280 g per portion: 160 g crusted pollack with 50 g beurre blanc and 70 g steamed potatoes => 230 g per portion: 180 g crusted pollack with 50 g beurre blanc
+@@ cc1f86f3
+q Yield 2400 => 3200
+pg 160
+r 2 toast soldiers => 40 g toast soldiers
+@@ 6d545e7c
+q Yield 2400 => 3000
+pg 150
+r 120 g per portion => 150 g per portion
+@@ 5711698b
+r Serve 120 g goujons with 25 g sauce => Serve 170 g goujons with 30 g sauce
+@@ b8e094a2
+r 2 fishcakes (200 g) => 1 fishcake (200 g)
+@@ 5e91b2cf
+r with dressing, lemon and boiled potatoes => with dressing and lemon
+@@ a729c08b
+w tarator
+@@ 03121544
+r yolks (pasteurised for buffet) => pasteurised yolks
+@@ 796f4cc4
+w bread
+@@ ebbc5b4d
+r (2 pieces) => (3 pieces)
+@@ dc65414e
+r Swipe 40 g purée; 90 g cod cheeks => Swipe 50 g purée; 75 g cod cheeks
+r 60 g pea purée => 50 g pea purée
+@@ 1f5bead2
+w bread
+@@ 8e027d95
+r 20 g pickled beetroot => 40 g pickled beetroot
+@@ 578d8e01
+r 10 g dashi-soy => 15 g dashi-soy
+@@ 8343f7e0
+r 120 g noodles in a warm bowl, 360 g broth over => 120 g noodles in a warm bowl, 460 g broth over
+@@ db6dff67
+w eggs
+@@ 38e91e67
+pg 255
+r 35 g sauce, 65 g buttered spinach or seasonal greens; => 35 g sauce;
+@@ fa264e3b
+r (100 g with topping) => (150 g with shell and topping)
+@@ e58c2917
+r Alioli 0–4 °C 48 h => Alioli 0–4 °C 24 h
+@@ 52660fe5
+r mayonnaise 0–4 °C 72 h => mayonnaise 0–4 °C 24 h
+@@ d4eea9b6
+al+ 6 hot pot base
+@@ 2737ac29
+r 140 g beef + sauce, bread & garnish => 300 g
+r 140 g per portion. Serve beef on warm pita with tarator => 300 g per portion. Serve 140 g beef on 80 g warm pita with 30 g tarator
+pg 300
+@@ c051ca13
+r 20 portions per batch of ≈ 1300 g => 20 portions per batch of ≈ 2000 g
+@@ 7e92b710
+r 180 g beef + sauces + vegetables => 370 g
+r 180 g Tafelspitz, sliced, in a warm copper pot with its broth: 30 g apple horseradish, 30 g chive sauce, 120 g Rösti, 60 g spinach; => 370 g per portion: 180 g Tafelspitz, sliced, in a warm copper pot with 100 g vegetables and broth, 40 g apple horseradish, 50 g chive sauce; Rösti and spinach alongside;
+pg 370
+@@ acb562f8
+r 341 g ragout + 180 g rösti => 400 g
+r 341 g per portion: 220 g Geschnetzeltes on a warm plate: 120 g crisp Rösti beside => 400 g per portion: 220 g Geschnetzeltes on a warm plate: 180 g crisp Rösti beside
+pg 400
+@@ 3f2abd46
+r 200 g beef + 100 g sauces => 300 g
+pg 300
+@@ 642f448e
+pg 85
+r 1 slice (60 g) => 1 slice (85 g)
+@@ 00521a76
+e mantener por encima de 63 °C, máximo 1 h => servir al momento después de cortar
+@@ c027b905
+e en plato frío: 5 g de mayonesa con manga, 1 rodaja de aceituna, 0.5 g de pimentón; servir => en plato frío; servir
+@@ 6d545e7c
+e 120 g por ración. Servir => 150 g por ración. Servir
+@@ b8e094a2
+e 2 croquetas de pescado (200 g) => 1 croqueta de pescado (200 g)
+@@ 38e91e67
+e 35 g de salsa y 65 g de espinacas a la mantequilla o verdura de temporada; => 35 g de salsa;

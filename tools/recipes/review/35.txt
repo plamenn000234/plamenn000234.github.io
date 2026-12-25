@@ -1,0 +1,151 @@
+# Cards 2966-3137 and the number of pieces across the library
+@@ 3b4ef664
+r 5 fritters (145 g) => 4 fritters (145 g)
+@@ c5558d6c
+r 5 fritters (120 g) => 4 fritters (120 g)
+@@ c53907e8
+r 1 aubergine (270 g) => ½ large aubergine with topping (270 g)
+@@ 8a4a65c6
+r 2 diples (38 g) => 1 diple (38 g)
+@@ 0b7ca98c
+r 2 amygdalota (22 g) => 1 amygdaloto (22 g)
+@@ fbcef37d
+r 2 cookies (23 g) => 1 cookie (23 g)
+@@ 96fc55bf
+r 8 loukoumades (160 g) => 6 loukoumades (160 g)
+@@ db7c359e
+r Butter and flour a 26 cm tin => Butter and flour a 28 cm tin
+@@ 3b14c8c7
+r 2 skewers (110 g) => 3 skewers (110 g)
+@@ b1d2dd0c
+r 8 culurgiones (≈210 g) => 10 culurgiones (≈210 g)
+@@ d6f8b8eb
+r 2 hotteok (100 g) => 1 hotteok (100 g)
+@@ 2d055d27
+r 1 skewer set (180 g paneer and peppers) => 2 skewers (180 g paneer and peppers)
+@@ 33879513
+r 2 fingers (35 g) => 1 finger (35 g)
+@@ b52a65d0
+r 2 fingers (35 g) => 1 finger (35 g)
+@@ ea50427b
+r 2 fingers (38 g) => 1 finger (38 g)
+@@ fc8af81e
+r 2 palmiers (22 g) => 1 palmier (22 g)
+@@ 24443547
+r 1 Yorkshire pudding (70 g), puffed => 2 Yorkshire puddings (70 g), puffed
+@@ 9908bd65
+r 60 g béarnaise in a warm sauceboat => 45 g béarnaise per guest in a warm sauceboat
+@@ c49dc73d
+r 5 g nuts on top => 10 g nuts on top
+@@ 3030eae7
+w skyr
+@@ 0a1aff46
+r 140 g (about 5 mushrooms) => 140 g (4 mushrooms)
+@@ 2a449a6c
+al+ 8 basil pesto
+@@ 59f7cceb
+r 50 g blue-cheese dressing => 65 g blue-cheese dressing
+pg 265
+@@ 68c30fa3
+r Bring 4 L water => Bring 12 L water
+@@ c64e6101
+r Bring 4 L water => Bring 12 L water
+@@ bb93c649
+r Bring 3 L water => Bring 10 L water
+q Salt (pasta water) 150 => 100
+@@ d78b4803
+al+ 8 basil pesto
+@@ 71907ab2
+r Bring 4 L water => Bring 12 L water
+@@ d2058bdb
+r Bring 4 L water => Bring 12 L water
+@@ d9cd0ae3
+r 1 pan Ø 20–22 cm => 3 pans Ø 20–22 cm
+r then cut into 4 => then cut each into 4
+@@ 7bf4c0cf
+r Cooked weight ≈ 650 g => Cooked weight ≈ 1950 g
+@@ bee1b81e
+r 2–3 amaretti (40 g) => 2 amaretti (40 g)
+@@ 8de1d55c
+r Oil a 30 × 25 cm tray => Oil a 30 × 20 cm tray
+@@ 575d6f83
+r 1 cornetto (55 g) => 1 cornetto (52 g)
+@@ 247fc812
+r 2 sfogliatine (35 g) => 1 sfogliatina (35 g)
+@@ 0819a80b
+r a 24 cm ring mould => a 26 cm ring mould
+@@ 09db1434
+r (milk; pine nuts declared on request) => (milk, nuts)
+@@ b487bc29
+r 120 g ragù in a warm bowl, then 180 g of the braised meats => 180 g ragù in a warm bowl, then 120 g of the braised meats
+@@ ee4f1c8d
+r (gluten, milk, nuts, sulphites from the raisins) => (gluten, milk, nuts)
+@@ 8de1d55c
+r (nuts, sulphites from the raisins) => (nuts)
+@@ 73253a90
+r (gluten, milk, nuts, sulphites from the raisins) => (gluten, milk, nuts)
+@@ a88317d3
+r- (milk, sulphites from the raisins) => (milk)
+@@ aa3832e2
+r (gluten, milk, sulphites from Calvados) => (gluten, eggs, milk)
+@@ 5cf6f95b
+r (gluten, milk, nuts, sulphites from cognac; soya if in the chocolate) => (gluten, eggs, soya, milk, nuts)
+@@ 15803514
+r (gluten, nuts, sulphites from brandy and raisins) => (gluten, nuts)
+@@ 5d4a0476
+r (gluten, egg, milk, nuts, sulphites if the rum contains them) => (gluten, soya, milk, nuts)
+e (gluten, huevo, leche, frutos de cáscara, sulfitos si el ron los contiene) => (gluten, soja, leche, frutos de cáscara)
+@@ d20a0dd3
+r (egg, milk; soya if in the chocolate) => (egg, soya)
+@@ b681e2b6
+al+ 1 oatcakes served with it
+@@ 912d0bcb
+name Arrosto di Maiale · Roast Pork Collar · Herbs & Garlic
+@@ 3b14c8c7
+w mojo picón
+@@ 6d20b186
+r To serve: 1 muffin (60 g) => To serve: 2 muffins (120 g)
+pg 120
+@@ c4c01001
+r with 40 g membrillo => with 30 g membrillo
+@@ 3da67afb
+w mash
+@@ 05644f05
+r ≈ 1500 g cooked + 400 g sauce => ≈ 4500 g cooked + 1200 g sauce
+@@ 196c0232
+r 30 g lemon-tahini dressing => 20 g lemon-tahini dressing
+@@ a06347e2
+r coats about 800 g fish => coats about 1 kg fish
+@@ 409cf68d
+r 6 eggs (M, 60 g in shell) · Yield ≈ 318 g peeled => 12 eggs (M, 60 g in shell) · Yield ≈ 636 g peeled
+r 1 egg (110 g) => 1 egg (55 g)
+r use within 3 days => use within 48 h
+@@ 5a7ba839
+r 3 slices (60 g) => 2 slices (60 g)
+@@ 9b2e0e83
+r To serve: 150 g pork with 60 g pak choi => To serve: 90 g pork with 60 g pak choi
+@@ b19d3517
+r , sauce over, egg garnish => , sauce over
+@@ 852c9548
+r Label with allergens (gluten, soya) => Label with allergens (gluten, soya, mustard)
+@@ 24c6ccc4
+r To serve: 320 g per portion => To serve: 245 g per portion
+pg 245
+@@ 0370d4d4
+r beside 150 g jasmine rice => beside 130 g jasmine rice
+@@ 3b14c8c7
+e 2 pinchos (110 g) => 3 pinchos (110 g)
+@@ eb7d40cf
+r Portion: ≈ 160 g => Portion: 190 g (160 g poppers + 30 g dip)
+r 160 g poppers (5 pieces) on a plate with 20 g => 160 g poppers (4 pieces) on a plate with 30 g
+pg 190
+@@ 487bd3b2
+r 180 g halloumi fries on a warm plate with 30 g za'atar yoghurt => 130 g halloumi fries on a warm plate with 45 g za'atar yoghurt
+@@ da6a8475
+r Yield after grilling ≈150 g => Yield after grilling ≈ 1500 g
+@@ 858aeff3
+r with 15 g vinaigrette => with 25 g vinaigrette
+@@ 3e0a874f
+r Yield: 400 g => Yield: 360 g
+@@ 72e0d2ae
+n* 20
