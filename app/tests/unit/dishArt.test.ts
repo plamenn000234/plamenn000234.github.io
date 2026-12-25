@@ -1,0 +1,43 @@
+import { describe, it, expect } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { dishArt } from "../../src/core/dishArt";
+import { fold, splitName } from "../../src/core/util";
+
+const j = JSON.parse(readFileSync(new URL("../../../index.json", import.meta.url), "utf8"));
+const art = (a: any[]) => {
+  const [t, s] = splitName(a[1]); let meat = 0, fish = 0;
+  for (const [pi, g] of a[10]) { const p = j.products[pi]; if (p[2] === "pcs") continue; if (p[1] === 0) meat += g; else if (p[1] === 1) fish += g; }
+  return dishArt({ t: fold(t), s: fold(s), folder: j.folders[a[2]][0], tg: a[12] || [-1, -1, -1], meat, fish });
+};
+const own = (t: string, s = "", tg: [number, number, number] = [4, 9, 0], folder = "Main Courses") => dishArt({ t: fold(t), s: fold(s), folder, tg, meat: 0, fish: 0 });
+
+describe("drawing of a dish", () => {
+  it("every card gets a drawing that exists", () => {
+    const pics = new Set<string>(j.r.map(art));
+    expect([...pics].filter((p) => !existsSync(new URL(`../../../img/dish/${p}.webp`, import.meta.url)))).toEqual([]);
+    // the library is not one lettuce and one pot: most drawings are in use
+    expect(pics.size).toBeGreaterThan(70);
+  });
+  it("only salads and greens show lettuce", () => {
+    const wrong = j.r.filter((a: any[]) => art(a) === "leaf" && a[12][0] !== 2).map((a: any[]) => a[1]);
+    expect(wrong).toEqual([]);
+  });
+  it("the name of the dish decides, its garnish does not", () => {
+    expect(own("Dark Chocolate Crémeux", "", [8, -1, 2], "Desserts")).toBe("platedsweet");
+    expect(own("Avocado Toast with Poached Egg", "", [0, 9, 1], "Breakfast")).toBe("toast");
+    expect(own("Salmon Trout Fish Cakes with Tartare Sauce", "", [4, 5, 3])).toBe("fish");
+    expect(own("Tochitură", "Pork & Sausage Stew · Fried Egg", [4, 1, 0])).toBe("gyuvech");
+    expect(own("Tamarind Okra", "Okra in Tomato & Olive Oil", [4, 9, 5])).toBe("vegplate");
+    expect(own("Char Siu Sou", "Barbecued Pork Puffs", [1, 1, 7])).not.toBe("fish");
+    expect(own("Dry Martini", "Gin, Dry Vermouth", [10, -1, -1], "Drinks")).toBe("glass");
+    expect(own("Peach Iced Tea", "", [10, -1, -1], "Drinks")).toBe("teapot");
+    expect(own("Tempeh Mendoan", "Javanese Battered Tempeh", [1, 12, 7])).toBe("chickpea");
+  });
+  it("a cook's own card without a course is read from its words", () => {
+    const mine = (t: string) => own(t, "", [-1, -1, -1], "My recipes");
+    expect(mine("Grandma's apple cake")).toBe("cake");
+    expect(mine("Tomato soup")).toBe("soup");
+    expect(mine("Family secret")).toBe("pot");
+    expect(dishArt({ t: "demi", s: "", folder: "My recipes", tg: [-1, -1, -1], semi: true, meat: 0, fish: 0 })).toBe("semi");
+  });
+});

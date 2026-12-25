@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, lang, nf } from "../core/i18n.svelte";
+  import { t as tx, lang, nf, tf } from "../core/i18n.svelte";
   import { enToEs } from "../core/plainSearch";
   import RecipeRow from "../ui/RecipeRow.svelte";
   import HomeHits from "../ui/HomeHits.svelte";
@@ -120,7 +120,7 @@
       <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
     <p class="note">{tx("Your recipes live on this device. Back them up to a file to move them to a new phone.")}</p>
   {/if}
-  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label="Allow {pickName(i)} again">{tx("Without")} {label(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
+  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label={tf("Allow {0} again", pickName(i))}>{tx("Without")} {label(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
   {#if showF}
     <div class="filters card pad">
       <div><p class="eyebrow">{tx("Diet")}</p><Seg options={["Any", "Vegetarian", "Vegan"]} bind:value={diet} /></div>

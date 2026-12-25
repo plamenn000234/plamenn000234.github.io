@@ -41,7 +41,7 @@
     <section class="ticket hang tk" aria-label={span(top.mon)}>
       <p class="when"><b>{span(top.mon, "long")}</b><small>{tx("You cook on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</small>{#if top.why}<small class="why">{loc(top.why, lang.v)}</small>{/if}</p>
       <a class="set" href="#set-{top.s.id}"><span class="im" aria-hidden="true">{#each top.f.r as id (id)}<img src="{ROOT}img/dish/{d.r[id].art}.webp" alt="" width="112" height="112" />{/each}</span>
-        <b>{loc(top.s.n, lang.v)}</b><span>{names(top)}</span><small>{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}</small></a>
+        <b>{loc(top.s.n, lang.v)}</b><span>{names(top)}</span><small><span class="nobr">{minText(S.total)}</span>, {tx("hands-on")} <span class="nobr">{minText(S.hands)}</span></small></a>
       <Button kind="pri" onclick={() => put(top)}>{tx(mine(top) ? "Open my week" : arm === top.mon ? "Replace the week you have" : "Put into my week")}</Button>
       {#if live && !mine(top)}<p class="has">{tx("Your week has other dishes now.")} <a href="#week">{tx("Open my week")}</a></p>{/if}
     </section>

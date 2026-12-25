@@ -4,6 +4,7 @@ import type { HomeDish } from "./home";
 import { fold, key, splitName, shelf } from "./util";
 import { read, write, KEYS } from "./store.svelte";
 
+import { dishArt } from "./dishArt";
 import { ROOT } from "./root";
 export { ROOT };
 import { getData } from "./data";
@@ -13,7 +14,7 @@ export type Product = [name: string, sec: number, unit: string, k: number, per: 
 export interface Recipe {
   id: string; name: string; t: string; s: string; f: number; sub: string; N: number; pg: number; pu: string;
   algs: number[]; kcal: number; also: number[]; lines: [number, number][]; diet: number;
-  hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number]; w: WeekFacts;
+  hay: string; tl: string; tg: [course: number, main: number, cuisine: number]; w: WeekFacts;
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
   /** set only on the copy My week uses for a home version of the card (core/home.ts) */
   home?: HomeDish;
@@ -49,9 +50,9 @@ export async function load() {
   prodHay = D.products.map((p) => fold(p[0]));
   R = j.r.map((a: any[]) => {
     const [t, s] = splitName(a[1]);
-    const o: Recipe = { id: a[0], name: a[1], t, s, f: a[2], sub: a[3], N: a[4] || 1, pg: a[5], pu: a[6], algs: a[7], kcal: a[8], also: a[9], lines: a[10], diet: a[11], hay: "", tl: "", ty: [0, ""], tg: a[12] || [-1, -1, -1], w: a[13] || NO_FACTS };
+    const o: Recipe = { id: a[0], name: a[1], t, s, f: a[2], sub: a[3], N: a[4] || 1, pg: a[5], pu: a[6], algs: a[7], kcal: a[8], also: a[9], lines: a[10], diet: a[11], hay: "", tl: "", tg: a[12] || [-1, -1, -1], w: a[13] || NO_FACTS };
     o.hay = fold(a[1] + " " + a[3] + " " + D.folders[a[2]][0]); o.tl = fold(t);
-    folderCount[a[2]]++; o.also.forEach((x) => folderCount[x]++); o.ty = dishType(o);
+    folderCount[a[2]]++; o.also.forEach((x) => folderCount[x]++);
     byId.set(o.id, o); return o;
   });
   // cards merged into another card keep working for favourites, notes, plans and old links
@@ -107,8 +108,8 @@ function mineToR(u: Mine): Recipe {
   const [t, s0] = splitName(u.name);
   const o: Recipe = { id: u.id, name: u.name, t, s: s0, f: MINE_F, sub: u.semi ? "Sub-recipe" : "", N, pg: Number(u.pg) || 0, pu: "g",
     algs: [...info.algs].sort((a, b) => a - b), kcal: Number(u.kcal) || 0, also: [], lines: [...acc].map(([pi, g]) => [pi, g] as [number, number]), diet: info.diet, mine: true,
-    semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", ty: [0, ""], tg: [u.semi ? 7 : -1, -1, -1], w: mineFacts(u.st) };
-  o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t); o.ty = dishType(o);
+    semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", tg: [u.semi ? 7 : -1, -1, -1], w: mineFacts(u.st) };
+  o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t);
   return o;
 }
 export function mineSync() {
@@ -336,35 +337,14 @@ export function byProducts(picks: Pick[], base: Recipe[]): Have[] {
 }
 
 /* ---------- dish picture ---------- */
-export function dishType(r: Recipe): [number, string] {
-  if(r.semi)return [30,"semi"];
-  const f=D.folders[r.f][0], t=" "+fold(r.t)+" ";
-  const sec=[0,0,0,0,0,0,0,0];for(const [pi,g] of r.lines){const p=D.products[pi];if(p[2]!=="pcs")sec[p[1]]+=g}
-  const W=(re: string)=>new RegExp("\\b("+re+")","i").test(t);
-  if(f==="Drinks"||f==="Bar & Lounge"||/Cocktail|Punch|Mocktail|Bar Spec/.test(f)||W("cocktail|smoothie|lemonade|spritz|mocktail|punch|juice|negroni|martini|mojito|sangria|liqueur"))return W("coffee|espresso|latte|chai|tea|cocoa|chocolate|lassi|ayran")?[28,"coffee"]:[265,"glass"];
-  if(f==="Desserts")return W("ice cream|gelato|sorbet|semifreddo|granita|affogato|popsicle|kulfi")?[300,"ice"]:[335,"cake"];
-  if(f==="Soups"||W("soup|chorba|veloute|bisque|shorba|ramen|pho|chowder|gazpacho|consomme|minestrone|borscht|tarator"))return [36,"soup"];
-  if(W("burger|slider"))return [26,"burger"];
-  if(W("taco|burrito|quesadilla|nacho|enchilada|tostada|fajita"))return [48,"taco"];
-  if(W("risotto|pilaf|paella|biryani|fried rice|rice|pulao|jollof|congee|arancini"))return [44,"rice"];
-  if(W("noodle|udon|soba|pad thai|chow mein|lo mein|japchae"))return [0,"noodle"];
-  if(W("pizza|calzone|pinsa|pide|lahmacun"))return [8,"pizza"];
-  if(W("pasta|tagliolini|taglierini|bucatini|trofie|orecchiette|pici|paccheri|ziti|farfalle|conchiglie|fusilli|cannelloni|spaghetti|penne|tagliatelle|linguine|lasagn|ravioli|tortellini|gnocchi|risotto|noodle|orzo|macaroni|fettuccine|pappardelle|rigatoni|carbonara"))return [44,"pasta"];
-  if(W("skewer|kebab|souvlaki|yakitori|satay|brochette|shish"))return [16,"skewer"];
-  if(W("canape|crostini|bruschetta|tapas|pintxo|mezze"))return [285,"tapas"];
-  if(f==="Sauces"||f==="Marinades"||f==="Fermentation & Pickling")return [f==="Fermentation & Pickling"?95:18,"jar"];
-  if(sec[1]>=sec[0]&&sec[1]>15)return [W("shrimp|prawn|lobster|crab|mussel|clam|oyster|squid|octopus|scallop|calamari")?14:205,"fish"];
-  if(sec[0]>15)return [W("chicken|duck|turkey|poultry|quail|goose|pheasant")?30:8,"meat"];
-  if(W("sauce|dressing|marinade|vinaigrette|pesto|salsa|chutney|relish|aioli|mayonnaise|jus|gravy|coulis|stock|pickle|pickled|ferment|kimchi|sauerkraut|brine|rub"))return [W("pickle|pickled|ferment|kimchi|sauerkraut|brine")||f==="Fermentation & Pickling"?95:18,"jar"];
-  if(/(\b(cake|tart|tarte|mousse|ice cream|gelato|sorbet|cookies?|biscuits?|pudding|panna cotta|tiramisu|brownies?|meringue|macarons?|cheesecake|baklava|praline|ganache|caramel|truffles?|eclairs?|profiteroles?|churros|donuts?|doughnuts?|halva|fudge|parfait|creme brulee|crepes?|compote|jam|tres leches|dacquoise|sponge)\b)|torte\b|kaka\b/.test(t))return [335,"cake"];
-  if(f==="Bakery & Bread"||W("bread|focaccia|brioche|baguette|loaf|sourdough|dough|buns?|rolls?|pita|naan|flatbread|croissant|bagel|muffin|scone|pretzel|banitsa|pie|tortilla|pizza|toast|sandwich|crostini|bruschetta"))return [32,"bread"];
-  if(f==="Breakfast"||W("uova|huevos|oeufs|omelette|omelet|benedict|shakshuka|frittata|scrambled|eggs?|pancake|waffle|porridge|granola|oats"))return [46,"egg"];
-  if(W("cheese|burrata|halloumi|feta|camembert|brie|fondue|raclette|mozzarella|labneh"))return [50,"cheese"];
-  if(f==="Salads"||W("salad|slaw|tabbouleh|ceviche|carpaccio"))return [108,"leaf"];
-  if(W("curry|stew|tagine|ragout|ragu|goulash|chili|casserole|braise|kapama|moussaka|dal|daal"))return [22,"pot"];
-  // meat cut by name when the bird or joint is counted in pieces (goose, capon, whole turkey)
-  if(r.diet===0&&W("goose|turkey|capon|duck|chicken|poussin|guinea fowl|pheasant|quail|lamb|beef|pork|veal|venison|steak|ham|ribs|brisket|shank|loin|wellington|roast"))return [W("goose|turkey|capon|duck|chicken|poussin|guinea fowl|pheasant|quail")?30:8,"meat"];
-  return [r.diet===2?140:120,"leaf"];
+/** The drawing of a card, worked out when it is first shown (rules in dishArt.ts). Kept beside the card, not on it:
+ *  a screen may hold the card in its own state, which must not change while it is drawn. */
+const pics = new WeakMap<Recipe, string>();
+export function dishPic(r: Recipe): string {
+  const seen = pics.get(r); if (seen) return seen;
+  let meat = 0, fish = 0; for (const [pi, g] of r.lines) { const p = D.products[pi]; if (p[2] === "pcs") continue; if (p[1] === 0) meat += g; else if (p[1] === 1) fish += g; }
+  const pic = dishArt({ t: r.tl, s: fold(r.s), folder: D.folders[r.f][0], tg: r.tg, semi: r.semi, meat, fish });
+  pics.set(r, pic); return pic;
 }
 import { DISH, DISHA, FST, ALG } from "./constants";
 export const dishImg = (k: string) => { const d = DISH.includes(k) ? k : DISHA[k] || null; return d ? ROOT + "img/dish/" + d + ".webp" : ROOT + "img/dish/pot.webp"; };

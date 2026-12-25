@@ -219,4 +219,5 @@ html.kb .tabs.bottom { display: none; }
 html.kb .mast > h1 { display: none; } html.kb .mast { padding: 10px 0 21px; margin-bottom: 14px; }
 html.picking .page { padding-bottom: calc(var(--tabh) + var(--sab) + 120px); }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-
+/* a time or a weight that must not break in the middle: "1 h 30 min" */
+.nobr { white-space: nowrap; }

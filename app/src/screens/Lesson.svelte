@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   import { untrack } from "svelte";
   import { act } from "../core/game.svelte";
   import Icon from "../ui/Icon.svelte";
@@ -32,13 +32,13 @@
   const setDeep = (i: number) => { deep = i; try { localStorage.setItem("cs-ldepth", String(i)); } catch {} };
   $effect(() => {
     const q = router.route.q; if (!q.get("by")) return;
-    untrack(() => { const by = takeTask("lesson", id, q); router.swap("#l-" + id); if (by) toast.show(by + " sent you this lesson"); });
+    untrack(() => { const by = takeTask("lesson", id, q); router.swap("#l-" + id); if (by) toast.show(tf("{0} sent you this lesson", by)); });
   });
   function mark(lid: string) {
     const v = LP.v, e = LD.byL.get(lid); if (!e) return;
     if (v.done[lid]) { delete v.done[lid]; LP.save(); return; }
     v.done[lid] = Date.now(); act();
-    if (v.tasks["l:" + lid]) { toast.show("Done. Now tell " + v.tasks["l:" + lid].by); return; }
+    if (v.tasks["l:" + lid]) { toast.show(tf("Done. Now tell {0}", v.tasks["l:" + lid].by)); return; }
     const nx = e.m.L[e.li + 1];
     if (nx) { toast.show(tx("Clean station. Lesson done")); router.go("#l-" + nx.id); } else toast.show(tx("Mise en place done. Take the test"));
   }
@@ -93,7 +93,7 @@
       </article>
       <div class="foot">
         {#if pv}<Button href="#l-{pv.id}" icon="back">{tx("Previous")}</Button>{:else}<span></span>{/if}
-        <Button kind={dn ? "line" : "pri"} icon={dn ? "check" : undefined} pressed={dn} onclick={() => mark(l.id)}>{dn ? "Done" : "Mark as done"}</Button>
+        <Button kind={dn ? "line" : "pri"} icon={dn ? "check" : undefined} pressed={dn} onclick={() => mark(l.id)}>{tx(dn ? "Done" : "Mark as done")}</Button>
         {#if nx}<Button href="#l-{nx.id}">{tx("Next")}</Button>{:else}<Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Test")}</Button>{/if}
       </div>
     {/if}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf, dloc } from "../core/i18n.svelte";
   // A class (teacher mode). Teacher: join code, what the class should do (modules, single lessons, station practice,
   // class exams) with due dates, a progress table of every student, where the class goes wrong, a second teacher, CSV.
   // Student: what the teacher gave, with their own progress, class exams, and leave the class.
@@ -132,13 +132,13 @@
           <p class="note">{tx("Give whole modules, or open a module to give single lessons and station practice. A due date is optional.")}</p>
           <ul class="ml">{#each LD.mods as m (m.id)}
             <li><label><input type="checkbox" checked={m.id in pick} onchange={() => toggle(m.id)} /><span><b>{m.n}. {m.t}</b><small>{m.L.length} {tx("lessons")}</small></span></label>
-              {#if m.id in pick}<input type="date" aria-label="Due date for {m.t}" value={pick[m.id] || ""} onchange={(e) => (pick = { ...pick, [m.id]: (e.target as HTMLInputElement).value })} />{/if}
-              <button class="ex" aria-expanded={!!openM[m.id]} aria-label="Single lessons of {m.t}" onclick={() => (openM = { ...openM, [m.id]: !openM[m.id] })}><Icon name={openM[m.id] ? "close" : "plus"} size={14} /></button></li>
+              {#if m.id in pick}<input type="date" aria-label={tf("Due date for {0}", m.t)} value={pick[m.id] || ""} onchange={(e) => (pick = { ...pick, [m.id]: (e.target as HTMLInputElement).value })} />{/if}
+              <button class="ex" aria-expanded={!!openM[m.id]} aria-label={tf("Single lessons of {0}", m.t)} onclick={() => (openM = { ...openM, [m.id]: !openM[m.id] })}><Icon name={openM[m.id] ? "close" : "plus"} size={14} /></button></li>
             {#if openM[m.id]}{#each m.L as l (l.id)}
               <li class="sub"><span class="lt2">{l.t}</span>
-                <label class="ck"><input type="checkbox" checked={"l:" + l.id in pick} onchange={() => toggle("l:" + l.id)} aria-label="Lesson {l.t}" />{tx("Lesson")}</label>
-                {#if l.pr}<label class="ck"><input type="checkbox" checked={"p:" + l.id in pick} onchange={() => toggle("p:" + l.id)} aria-label="Practice {l.t}" />{tx("Practice")}</label>{/if}
-                {#each ["l:", "p:"] as p}{#if p + l.id in pick}<input type="date" aria-label="Due date for {p === 'l:' ? 'lesson' : 'practice'} {l.t}" value={pick[p + l.id] || ""} onchange={(e) => (pick = { ...pick, [p + l.id]: (e.target as HTMLInputElement).value })} />{/if}{/each}
+                <label class="ck"><input type="checkbox" checked={"l:" + l.id in pick} onchange={() => toggle("l:" + l.id)} aria-label={tf("Lesson {0}", l.t)} />{tx("Lesson")}</label>
+                {#if l.pr}<label class="ck"><input type="checkbox" checked={"p:" + l.id in pick} onchange={() => toggle("p:" + l.id)} aria-label={tf("Practice {0}", l.t)} />{tx("Practice")}</label>{/if}
+                {#each ["l:", "p:"] as p}{#if p + l.id in pick}<input type="date" aria-label={tf("Due date for {0}", l.t)} value={pick[p + l.id] || ""} onchange={(e) => (pick = { ...pick, [p + l.id]: (e.target as HTMLInputElement).value })} />{/if}{/each}
               </li>
             {/each}{/if}
           {/each}</ul>
@@ -170,7 +170,7 @@
         {#if !sts.length}<p class="note">{tx("No students yet. Share the code.")}</p>
         {:else}<div class="tw"><table class="pt">
           <thead><tr><th>{tx("Student")}</th><th>{tx("Lessons")}</th>{#each c.assign as a (a.m)}<th title={full(a)}>{head(a)}{a.due ? " · " + a.due.slice(5) : ""}</th>{/each}<th></th></tr></thead>
-          <tbody>{#each sts as s (s.uid)}<tr><td><b>{s.name}</b>{#if s.at}<small>{tx("seen")} {new Date(s.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small>{/if}</td><td class="num">{s.prog.done || 0}/{s.prog.all || "–"}</td>
+          <tbody>{#each sts as s (s.uid)}<tr><td><b>{s.name}</b>{#if s.at}<small>{tx("seen")} {new Date(s.at).toLocaleDateString(dloc(), { day: "numeric", month: "short" })}</small>{/if}</td><td class="num">{s.prog.done || 0}/{s.prog.all || "–"}</td>
             {#each c.assign as a (a.m)}{@const r = res(s, a)}<td class="num" class:ok={r[1]} class:late={r[2]} title={kind(a) === "p" && s.prog.a?.[a.m] ? tx("Accepted by") + " " + s.prog.a[a.m] : undefined}>{r[0]}</td>{/each}
             <td><button class="x" class:arm={arm === "s:" + s.uid} aria-label="Remove {s.name}" onclick={() => confirm("s:" + s.uid, () => removeSt(s.uid))}>{#if arm === "s:" + s.uid}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button></td></tr>{/each}</tbody>
         </table></div>

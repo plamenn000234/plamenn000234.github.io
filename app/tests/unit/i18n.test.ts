@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { setLang, t, tp } from "../../src/core/i18n.svelte";
+import { setLang, t, tf, tp } from "../../src/core/i18n.svelte";
+import { countWords, esWhen, seasonWhen, untilWords } from "../../src/core/seasonText";
 
 describe("Spanish labels built from parts", () => {
   it("translates whole labels, ' · ' parts, counts, prefixes and suffixes", async () => {
@@ -17,5 +18,19 @@ describe("Spanish labels built from parts", () => {
     expect(tp("52–54 °C")).toBe("52–54 °C");
     setLang("en");
     expect(tp("70 portions")).toBe("70 portions");
+  });
+  it("puts values into whole sentences and writes the holiday dates in Spanish", async () => {
+    expect(tf("{0} products", 12)).toBe("12 products");
+    expect(seasonWhen("Christmas · until 26 December")).toBe("Christmas · until 26 December");
+    setLang("es");
+    for (let i = 0; i < 50 && t("Settings") === "Settings"; i++) await new Promise((r) => setTimeout(r, 10));
+    expect(tf("{0} products", 12)).toBe("12 productos");
+    expect(tp("Stock / broth base · 0–0.3 % of water")).toBe("Fondo o caldo base · 0–0.3 % del agua");
+    expect(esWhen("until 26 December")).toBe("hasta el 26 de diciembre");
+    expect(esWhen("Tuesday 9 February")).toBe("martes 9 de febrero");
+    expect(seasonWhen("Christmas · until 26 December")).toBe("Navidad · hasta el 26 de diciembre");
+    expect(countWords("days to 24.12")).toMatch(/^días .*24\.12$/);
+    expect(untilWords("days to 24.12")).toBe("Hasta el 24.12");
+    setLang("en");
   });
 });

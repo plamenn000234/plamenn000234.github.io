@@ -7,7 +7,7 @@
   import DayDot from "../ui/DayDot.svelte";
   import SetCard from "../ui/SetCard.svelte";
   import ReportProblem from "../ui/ReportProblem.svelte";
-  import { R, byId, courseCount, dishImg } from "../core/catalog";
+  import { R, byId, courseCount, dishImg, dishPic } from "../core/catalog";
   import { COURSES } from "../core/constants";
   import { recent, favs } from "../core/kitchen.svelte";
   import { recipeOfDay } from "../core/daypick";
@@ -92,7 +92,7 @@
   </section>
 
   {#if rec.length || day}<section class="sec"><div class="sec-h"><h2>{tx(rec.length ? "Recently opened" : "Recipe of the day")}</h2></div>
-    <div class="rl">{#each rec.length ? rec : [day!] as r (r.id)}<a class="ln" href="#r-{r.id}"><Dish kind={r.ty[1]} size={48} /><span><b>{plainName(r)[0]}</b><small>{r.kcal ? r.kcal + " kcal" : ""}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
+    <div class="rl">{#each rec.length ? rec : [day!] as r (r.id)}<a class="ln" href="#r-{r.id}"><Dish kind={dishPic(r)} size={48} /><span><b>{plainName(r)[0]}</b><small>{r.kcal ? r.kcal + " kcal" : ""}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
 
   <section class="sec more"><a class="ln" href="#learn"><Icon name="cap" size={20} /><span><b>{tx("Learn to cook")}</b><small>{tx("Short lessons on knives, heat, sauces and doughs")}</small></span><Icon name="fwd" size={16} /></a>
     <a class="ln" href="#kitchen"><Icon name="tab-order" size={20} /><span><b>{tx("Cooking for a crowd")}</b><small>{tx("Guests, order list, prep plan and labels for an event")}</small></span><Icon name="fwd" size={16} /></a></section>
