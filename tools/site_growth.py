@@ -134,7 +134,7 @@ TECHNIQUES = [
 ]
 
 CSS = """<style>.ptq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.ptq input{width:110px;font:inherit;padding:8px 10px;border:1px solid currentColor;border-radius:8px}.ptq .pre button{margin:2px}.ptq .pre button.on{font-weight:700;text-decoration:underline}
-.hl{columns:2 280px;list-style:none;padding-left:0}.hl li{break-inside:avoid;margin:0;padding:5px 0}.hub details{border-top:1px solid rgba(127,127,127,.3);padding:8px 0}.hub summary{cursor:pointer;font-weight:600}.tq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.tq .card h2{margin-top:0;font-size:1.1rem}</style>"""
+.hl{columns:2 280px;list-style:none;padding-left:0}.hl li{break-inside:avoid;margin:0;padding:5px 0}.hub details{border-top:1px solid rgba(127,127,127,.3);padding:8px 0}.hub{margin-top:14px}.hub summary{cursor:pointer;font-weight:600}.tq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.tq .card h2{margin-top:0;font-size:1.1rem}</style>"""
 
 PT_JS = r"""(function(){var i=document.getElementById("pg");if(!i)return;var L="en";
 function f(x,u){if(!(x>0))return"–";if(u=="pcs")return Math.ceil(x).toLocaleString(L)+" pcs";if(u=="ml")return x>=1000?(Math.round(x/100)/10).toLocaleString(L)+" L":Math.round(x).toLocaleString(L)+" ml";if(x>=100000)return Math.round(x/1000).toLocaleString(L)+" kg";if(x>=1000)return(Math.round(x/100)/10).toLocaleString(L)+" kg";return Math.round(x).toLocaleString(L)+" g"}
@@ -189,11 +189,14 @@ def build(ctx):
     def grouped(cards):
         byf = {}
         for a in cards: byf.setdefault(a[2], []).append(a)
-        h = ""
+        h, n_open = "", 0
         for fi in sorted(byf, key=lambda k: (-len(byf[k]), folders[k][0])):
             cs = sorted(byf[fi], key=lambda a: a[1])
-            h += f'<details open><summary>{e(folders[fi][0])} ({len(cs)})</summary>{card_list(cs)}</details>'
-        return f'<div class="hub">{h}</div>'
+            h += f'<details{" open" if n_open < 12 or len(byf) < 4 else ""}><summary>{e(folders[fi][0])} ({len(cs)})</summary>{card_list(cs)}</details>'
+            n_open += len(cs)
+        # 400 cards were a page of 40 phone screens: the first collections stay open, the field opens the rest
+        find = '<input class="cf tf" type="search" placeholder="Find a dish on this page" aria-label="Find a dish on this page">' if len(cards) > 30 else ""
+        return f'{find}<div class="hub" data-tf><div class="tfs">{h}</div></div>'
 
     # ---------- item 5: ingredient and technique hubs ----------
     hub_cards, hub_url = {}, {}
@@ -204,16 +207,16 @@ def build(ctx):
     for slug, title, rx, min_g in HUBS:
         if slug not in hub_cards: continue
         cs = hub_cards[slug]; u = hub_url[slug]
-        pq = next((f'<p>How much to buy per guest: <a href="/portions/{s}-per-person/">{e(n.lower())} per person, for 10 to 500 guests →</a></p>' for s, n, *_r in PORTIONS if _r[5] == slug), "")
-        body = (f'<p class="crumb"><a href="/recipes/">Library</a> › <a href="/ingredient/">By ingredient</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
+        pq = next((f'<p>How much to buy per guest: <a href="/portions/{s}-per-person/">{e(n.lower())} per person, for 10 to 500 guests</a></p>' for s, n, *_r in PORTIONS if _r[5] == slug), "")
+        body = (f'<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/ingredient/">By ingredient</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
                 f'<p class="lead">Professional tech cards where {e(title.lower())} is a main ingredient: grams, batch yield, method with temperatures and core temperatures, storage and the 14 allergens. Every card scales to your number of portions.</p>{pq}'
                 f'{grouped(cs)}<div class="cta"><h2>Take them to the kitchen</h2><p>The same cards in the free Toquebook app: scale, order list for the whole menu, cook mode. Works offline.</p><div class="acts"><a class="btn p" href="/app/">Get the app</a></div></div>')
         page(u, f"{title} recipes for chefs: {len(cs):,} tech cards in grams | Toquebook"[:200], f"{len(cs):,} professional {title.lower()} tech cards in grams with yields, method, core temperatures, storage and allergens. Scale any card to your guests.", body + CSS, None, "en")
         urls.append(u)
     page("/ingredient/", "Tech cards by main ingredient | Toquebook", "Find professional tech cards by main ingredient: beef, chicken, fish, shellfish, vegetables, rice, pasta, cheese, chocolate and more.",
-         '<p class="crumb"><a href="/recipes/">Library</a></p><h1>Tech cards by main ingredient</h1><p class="lead">Every card where the ingredient carries the dish, grouped by collection.</p>'
+         '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by main ingredient</h1><p class="lead">Every card where the ingredient carries the dish, grouped by collection.</p>'
          + '<div class="tq">' + "".join(f'<a class="card" href="{hub_url[s]}"><b>{e(t)}</b><br><small class="note">{len(hub_cards[s]):,} cards</small></a>' for s, t, *_x in HUBS if s in hub_cards) + "</div>"
-         + '<p><a href="/technique/">Tech cards by technique →</a></p>' + CSS, None, "en")
+         + '<p><a href="/technique/">Tech cards by technique</a></p>' + CSS, None, "en")
     urls.append("/ingredient/")
 
     def method_text(rid):
@@ -226,14 +229,14 @@ def build(ctx):
         if len(cs) < 8: continue
         tech_n[slug] = len(cs)
         u = f"/technique/{slug}/"
-        body = (f'<p class="crumb"><a href="/recipes/">Library</a> › <a href="/technique/">By technique</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
+        body = (f'<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/technique/">By technique</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
                 f'<p class="lead">{e(lead)} Every card is in grams with temperatures, core temperatures, HACCP points and storage.</p>{grouped(cs)}')
         page(u, f"{title} recipes for chefs: {len(cs):,} tech cards | Toquebook"[:200], f"{len(cs):,} professional tech cards that use {title.lower()}: grams, temperatures, core temperatures, storage and allergens.", body + CSS, None, "en")
         urls.append(u)
     page("/technique/", "Tech cards by technique | Toquebook", "Professional tech cards by cooking technique: sous-vide, braising, confit, smoking, curing, fermentation, pickling, poaching, frying, grilling and bread.",
-         '<p class="crumb"><a href="/recipes/">Library</a></p><h1>Tech cards by technique</h1><p class="lead">Cards grouped by the technique in their method.</p>'
+         '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by technique</h1><p class="lead">Cards grouped by the technique in their method.</p>'
          + '<div class="tq">' + "".join(f'<a class="card" href="/technique/{s}/"><b>{e(t)}</b><br><small class="note">{tech_n[s]:,} cards</small></a>' for s, t, *_x in TECHNIQUES if s in tech_n) + "</div>"
-         + '<p><a href="/ingredient/">Tech cards by main ingredient →</a></p>' + CSS, None, "en")
+         + '<p><a href="/ingredient/">Tech cards by main ingredient</a></p>' + CSS, None, "en")
     urls.append("/technique/")
 
     # ---------- item 2: portions per person ----------
@@ -243,13 +246,14 @@ def build(ctx):
         trows = "".join(f'<tr><td class="num">{g:,}</td><td class="num">{fmt(g * va, unit)}</td><td class="num">{fmt(g * vb, unit)}</td></tr>' for g in GUESTS)
         cards = sorted(hub_cards.get(hub, []), key=lambda a: -(a[8] or 0))[:12] if hub else []
         cl = (f'<h2>Tech cards to cook it</h2><p class="note">Each card opens scaled to <span class="pgn">100</span> portions.</p>{card_list(cards, 100)}'
-              f'<p><a href="{hub_url[hub]}">All {len(hub_cards[hub]):,} {e(name.lower())} tech cards →</a></p>') if cards else ""
-        q1, q2 = f"How much {name.lower()} per person?", f"How much {name.lower()} for 100 guests?"
+              f'<p><a href="{hub_url[hub]}">All {len(hub_cards[hub]):,} {e(name.lower())} tech cards</a></p>') if cards else ""
+        how = "How many" if slug in ("prawns", "potatoes", "vegetables", "canapes") else "How much"
+        q1, q2 = f"{how} {name.lower()} per person?", f"{how} {name.lower()} for 100 guests?"
         a2 = f"{fmt(100 * va, unit)} for a {la.lower()} and {fmt(100 * vb, unit)} for {lb[0].lower() + lb[1:]}."
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q1, "acceptedAnswer": {"@type": "Answer", "text": lead}},
             {"@type": "Question", "name": q2, "acceptedAnswer": {"@type": "Answer", "text": a2}}]}
-        body = (f'<p class="crumb"><a href="/plan/">Event planners</a> › <a href="/portions/">Quantities per person</a></p><h1>How much {e(name.lower())} per person</h1>'
+        body = (f'<p class="crumb"><a href="/plan/">Event planners</a> › <a href="/portions/">Quantities per person</a></p><h1>{how} {e(name.lower())} per person</h1>'
                 f'<p class="lead">{e(lead)}</p>{guest_box()}'
                 f'<div class="card"><p style="margin:0"><b>For <span class="pgn">100</span> guests:</b> <span data-pp="{va}" data-u="{unit}">{fmt(100 * va, unit)}</span> ({e(la.lower())}) or <span data-pp="{vb}" data-u="{unit}">{fmt(100 * vb, unit)}</span> ({e(lb[0].lower() + lb[1:])}).</p></div>'
                 f'<h2>Quantities for 10 to 500 guests</h2><div class="tw"><table class="rt"><thead><tr><th class="num">Guests</th><th class="num">{e(la)}, {per(va, unit)}</th><th class="num">{e(lb)}, {per(vb, unit)}</th></tr></thead><tbody>{trows}</tbody></table></div>'
@@ -257,7 +261,7 @@ def build(ctx):
                 f'<p class="note">Rule-of-thumb weights from professional catering, as bought unless the note says cooked. Add 3 to 5 % for the pass and replacements; add about 10 % for guests doing physical work and take 10 % off for a light lunch.</p>{cl}'
                 f'<div class="cta"><h2>Plan the whole menu</h2><p>The <a href="/plan/">event planners</a> turn a full menu into portions, kilos, one purchase list and a prep plan. The free app does it for your own dishes.</p><div class="acts"><a class="btn p" href="/plan/">Event planners</a><a class="btn" href="/app/">Get the app</a></div></div>'
                 f'<h2>Other quantities</h2><p class="gl">{" ".join(f"<a href=/portions/{s}-per-person/>{e(n)}</a>" for s, n, *_x in PORTIONS if s != slug)}</p><script src="/pt.js" defer></script>')
-        page(u, f"How much {name.lower()} per person: chart for 10 to 500 guests | Toquebook", f"{lead} Quantities for 10 to 500 guests, chef notes and tech cards that scale to your number.", body + CSS, ld, "en")
+        page(u, f"{how} {name.lower()} per person: chart for 10 to 500 guests | Toquebook", f"{lead} Quantities for 10 to 500 guests, chef notes and tech cards that scale to your number.", body + CSS, ld, "en")
         urls.append(u)
         all_rows += (f'<tr><td><a href="{u}">{e(name)}</a></td><td class="num">{per(va, unit)}<br><small class="note">{e(la)}</small></td><td class="num">{per(vb, unit)}<br><small class="note">{e(lb)}</small></td>'
                      f'<td class="num"><span data-pp="{va}" data-u="{unit}">{fmt(100 * va, unit)}</span></td><td class="num"><span data-pp="{vb}" data-u="{unit}">{fmt(100 * vb, unit)}</span></td></tr>')
@@ -317,5 +321,7 @@ def FAQ(hub_url):
         ("What are the 14 allergens in the EU?", 'Cereals containing gluten, crustaceans, eggs, fish, peanuts, soybeans, milk, nuts, celery, mustard, sesame, sulphites (above 10 mg per kg or litre), lupin and molluscs. Every Toquebook card lists them, and the <a href="/templates/allergen-matrix/">allergen matrix template</a> covers a whole menu.'),
         ("What is the difference between gross and net weight?", 'Gross (as-bought) weight is what you order; net weight is what is left after peeling, trimming and boning. Yield % = net ÷ gross × 100. Carrots yield about 85 %, a whole salmon about 60 % as skinless fillet. Order by gross weight: the <a href="/tools/">trim calculator</a> converts.'),
         ("What temperature should a kitchen fridge and freezer be?", 'Fridges at 0 to 5 °C (legal maximum 8 °C in the UK), freezers at −18 °C or colder. Check and record them at least twice a day in a <a href="/templates/fridge-freezer-temperature-log/">temperature log</a>.'),
+        ("Does Toquebook show cups, ounces and °F?", 'Yes. Home recipes and weeks have a switch between grams and US cups, with ounces, pounds, inches and °F. Tech cards stay in grams, because a kitchen weighs, and show ounces and °F beside them to readers in the US. The <a href="/tools/kitchen-unit-converter/">unit converter</a> turns cups into grams for butter, flour, sugar and more.'),
+        ("Is there something for cooking at home?", 'Yes. <a href="/52-weeks/">52 weeks of dinners</a> has three dishes for each week, one shopping list and one cooking session. Every dish also has <a href="/meal-prep/recipes/">its own page</a> for 2 to 8 portions, in spoons and grams, with how long it keeps.'),
         ("Is Toquebook free?", 'Yes. The library of tech cards, the calculators, the templates and the Android app are free, with no ads and no account needed. The app also works offline. A chef can write tech cards for your own menu as a paid service.'),
     ]

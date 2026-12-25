@@ -125,7 +125,7 @@ html:not(.pro) .pass:not(.only)~.cdx{display:none}
 /* footer: five short columns */
 footer{margin-top:64px;padding:34px 0 30px;font-size:15px}.fg{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 24px}.fg h2.ft{margin:0 0 4px;font:700 20px/1.2 var(--head);font-stretch:75%;letter-spacing:0;text-transform:none;color:var(--ink)}.fg div>a{display:flex;align-items:center;min-height:36px;padding:4px 0;line-height:1.3}
 .fz2{display:flex;justify-content:space-between;align-items:center;gap:16px 40px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.fz2 .logo{display:inline-flex;color:var(--ink)}.fz2 p{margin:4px 0}.soc{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}.fg div>a{min-height:44px}}
+@media(max-width:860px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg a,.fg h2.ft{overflow-wrap:break-word;hyphens:auto;min-width:0}.fg div>a{min-height:44px}}
 /* recipe pages: ticket, one toolbar, ingredients beside the method */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .rh .meta a.chip,.rh .meta .chip:not(.al):not(.a){border:0;background:none;padding:0;font-size:16px;min-height:0;color:#363A40}.rh .meta a.chip{color:#B23A0A;text-decoration:underline;text-underline-offset:4px}.rh .meta{gap:6px 18px;align-items:center}.rh .meta .al{margin-right:-10px}
@@ -134,7 +134,8 @@ footer{margin-top:64px;padding:34px 0 30px;font-size:15px}.fg{grid-template-colu
 .offm{flex-basis:100%}
 .scale{padding:14px 0;margin:10px 0 18px;border-block:1.5px solid var(--ink);gap:12px 18px}.scale .ckb,.hhd .ckb{margin-left:auto}.scale .pre button,.seg button{min-height:44px;min-width:52px;padding:0 10px;border:0;border-radius:6px;background:none;font:700 18px var(--num);letter-spacing:-.03em;color:var(--ink);cursor:pointer}.scale .pre button:hover,.seg button:hover{background:var(--surface)}
 .scale .pre button.on,.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
-.seg{display:inline-flex;gap:2px}.segr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0 0 8px}.segr>span{font-weight:600}
+.seg{display:inline-flex;gap:2px}
+.nu button{font:600 16px Plex,Inter,sans-serif;letter-spacing:0;padding:0 14px}.segr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0 0 8px}.segr>span{font-weight:600}
 .two{gap:0 48px;align-items:start}@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.hcols.hone{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 48px;align-items:start}.two>#ing,.hone>.ingp{position:sticky;top:var(--st,80px)}}
 .two>#ing,.ingp{border:0;border-radius:2px;background:var(--ticket);color:#1A1C1F;padding:20px 24px 26px;box-shadow:0 18px 30px -22px rgba(0,0,0,.5);--ink:#1A1C1F;--bg:#fff;--surface:#EEF0F2;--muted:#5A5F66;--line:#D6D9DD;--acc:#B23A0A;color-scheme:light}
 .two>#ing h2,.two>#ing h3,.ingp h2{color:#1A1C1F}.two>#met{background:none;border:0;padding:20px 0 0}.ingp h2{margin:0 0 6px!important}
@@ -239,8 +240,8 @@ body{overflow-x:clip}main p>a.np,main dd a,footer a[href^=mailto]{text-decoratio
 @media (prefers-color-scheme:dark){.cta a.ios{color:var(--hot,#FF7A33)!important}.ingapp .btn.p{color:#fff}}
 /* /holidays/ and /learn/ */
 .shg.hol small{display:block}.shg.hol img{max-width:200px}
-.lmod{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 48px;padding:22px 0 26px;border-top:1px solid var(--line)}.lmod h3{margin:0;font:700 24px/1.12 var(--head);font-stretch:75%;text-wrap:balance}.lmod .note{margin:8px 0 0}.lmod ul{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}.lmod li{break-inside:avoid;margin:0;padding:0 0 16px}.lmod li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}.lmod li a:hover{color:var(--acc)}.lmod small{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
-@media(max-width:1020px){.lmod{grid-template-columns:1fr;gap:14px}}@media(max-width:620px){.lmod ul{columns:1}.lmod li a{display:block;padding:4px 0}}
+.lmod{border-top:1px solid var(--line)}.lmod summary{min-height:64px;padding:12px 0;cursor:pointer;flex-wrap:wrap;gap:2px 12px}.lmod h2,.lmod h3{margin:0;flex:1 1 0;min-width:0;font:700 24px/1.12 var(--head);font-stretch:75%;text-wrap:balance}.lmod .note{order:2;flex:1 0 100%;margin:0}.lmod ul{list-style:none;margin:8px 0 20px;padding:0;columns:2;column-gap:48px}.lmod li{break-inside:avoid;margin:0;padding:0 0 16px}.lmod li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}.lmod li a:hover{color:var(--acc)}.lmod small{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+@media(min-width:1021px){.lmod ul{columns:3}}@media(max-width:620px){.lmod ul{columns:1}.lmod li a{display:block;padding:4px 0}}
 /* price list on /services/: name and price, what you get, the button. Numbers of a table stand under their heads */
 ol.menu{background:var(--ticket);color:#1A1C1F;color-scheme:light;--ink:#1A1C1F;--bg:#fff;--surface:#EEF0F2;--ink2:#363A40;--muted:#5A5F66;--line:#C9CED3;border:0;border-radius:2px;padding:4px 28px;box-shadow:0 18px 30px -22px rgba(0,0,0,.5)}ol.menu h2{font-size:26px;line-height:1.1;text-wrap:balance}ol.menu .mp{font-size:18px}ol.menu li.free .mp{color:#B23A0A}
 @media(min-width:861px){ol.menu>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;gap:0 40px;padding:26px 0}ol.menu .mh{display:block;grid-row:1/3}ol.menu .ld{display:none}ol.menu .mp{display:block;margin-top:8px}ol.menu .md{margin:0}ol.menu .btn{grid-column:3;grid-row:1/3;align-self:center;margin:0;min-width:180px;justify-content:center;text-align:center}ol.menu .note{grid-column:2}}
@@ -258,3 +259,29 @@ main>p:not([class]),main>p.note,main>ul:not([class]),main>details>p,.faq p{max-w
 
 /* glossary: the three languages stand in the same columns from table to table */
 @media(min-width:701px){.tfs .rt{table-layout:fixed}}
+.rt td.nw{white-space:nowrap}
+/* /articles/: the title carries the row */
+ul.arl li a{display:block;padding:18px 0}ul.arl b{display:block;font:700 22px/1.18 var(--head);font-stretch:75%;text-wrap:balance}ul.arl small{display:block;margin-top:6px;font-size:16px;line-height:1.5;max-width:68ch}
+@media(min-width:900px){ul.arl li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 48px;align-items:baseline}ul.arl b{font-size:25px}ul.arl small{margin:0}}
+@media(max-width:560px){.rt.stk,.rt.stk tbody{display:block}.rt.stk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rt.stk tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.rt.stk tr:last-child{border:0}.rt.stk td{display:flow-root;border:0;padding:3px 0 3px 116px!important;background:none;white-space:normal;hyphens:manual!important}.rt.stk td:not(:first-child)::before{content:attr(data-l);float:left;width:108px;margin:1px 8px 0 -116px;color:var(--muted);font:400 14px/1.4 Plex,Inter,sans-serif}.rt.stk td:first-child{display:block;font-weight:600;font-size:17px;padding:0 0 4px!important}.rt.stk td.cd:before{content:attr(data-l) ' ';font-weight:400;color:var(--muted)}.rt.stk td:empty{display:none}.rt.g3{table-layout:fixed;width:100%}.rt.g3 td{hyphenate-limit-chars:10 4 4;overflow-wrap:break-word}}
+.nf .nfs{width:min(560px,100%);max-height:none;text-align:left;margin:4px 0 14px;padding:12px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.nfs h2{margin:2px 10px 8px;font-size:20px}.nfs li a:hover{background:var(--bg)}
+.shg small.s1{display:none}@media(max-width:620px){.shg small.s1{display:block;padding:4px 8px 0 14px;font-size:14px;line-height:1.35}.shg li:nth-child(odd) small.s1{padding-left:0}.shg li:nth-child(even) small.s1{padding-left:10px}}
+/* the answer of a calculator: the display of a kitchen scale, the same dark block as the guests slider */
+.outs{display:flex;flex-wrap:wrap;gap:1px;padding:0;overflow:hidden;border-radius:10px;background:#33363B;border:1px solid #33363B;margin:14px 0}.outs div{flex:1 1 140px;background:#1A1C1F;border-radius:0;padding:12px 14px 13px}.outs span{color:#B9BDC3;font-size:14px}.outs b{font-family:"Toque Num",ui-monospace,monospace;font-size:26px;line-height:1.25;color:#FF7A33}.outs i{color:#B9BDC3}
+/* high-contrast mode paints every background alike: what is chosen keeps its colour */
+@media (forced-colors:active){[aria-pressed=true],[aria-current]:not(a[href="/"]),.on{forced-color-adjust:none;background:Highlight;color:HighlightText}.tick input:checked,input[type=radio]:checked{forced-color-adjust:none;background-color:Highlight}.btn,.seg button{border:1px solid ButtonText}}
+.usn{margin:14px 0 0}[data-oz]:not([data-oz=""])::after{content:attr(data-oz);display:block;font-weight:500;font-size:.88em;opacity:.78}
+tr.y [data-oz]::after{opacity:1}
+@media(max-width:380px){.two>*{min-width:0}table.ing td[data-g]{white-space:normal}table.ing td:first-child{overflow-wrap:anywhere}}
+/* the phone's own font until Plex arrives, set to the width of Plex, so no heading changes its number of lines */
+@font-face{font-family:PlexF;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");font-weight:100 500;unicode-range:U+0-24F,U+2000-206F}
+@font-face{font-family:PlexF;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 700;font-stretch:100%;size-adjust:96%;unicode-range:U+0-24F,U+2000-206F}
+@font-face{font-family:PlexF;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 700;font-stretch:75%;size-adjust:88%;unicode-range:U+0-24F,U+2000-206F}
+@font-face{font-family:PlexG;src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 700;font-stretch:100%;unicode-range:U+0-24F,U+2000-206F}
+@font-face{font-family:PlexG;src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 700;font-stretch:75%;size-adjust:93%;unicode-range:U+0-24F,U+2000-206F}
+aside.cla{top:88px}
+.hsecs .cf{margin:22px 0 18px}.hsecs .hl li{padding:0}.hsecs .hl a{display:block;padding:12px 0;text-decoration:none}
+.lmod li a small{display:inline-block;width:100%}.lmod .tw{margin-bottom:24px}
+.wbar{position:sticky;top:0;z-index:8;display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none;margin:28px 0 8px;background:var(--bg);border-bottom:1px solid var(--ink);transition:top .22s cubic-bezier(.2,.8,.2,1)}.wbar::-webkit-scrollbar{display:none}header.top:not(.up)~main .wbar{top:calc(var(--hh) - 1px)}.wbar a{flex:none;display:flex;align-items:center;min-height:48px;color:var(--ink2);font-weight:600;font-size:16px;text-decoration:none;box-shadow:inset 0 -3px transparent}.wbar small{margin-left:6px;color:var(--muted);font-weight:400;font-size:14px}.wbar a[hidden]{display:none}.wbar a:hover{color:var(--ink)}.wbar a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--acc)}.wbar a:focus-visible{outline-offset:-3px}#buy,#plan,.hdish,main:has(.wbar) :is(h2,section)[id]{scroll-margin-top:calc(var(--hh) + 64px)}
+@media(max-width:620px){.wbar{margin-inline:-16px;padding-inline:16px}}
+.tq>a.card{color:var(--ink);text-decoration:none}.tq>a.card:hover b{color:var(--acc)}@media(max-width:620px){.tq{gap:0!important}.tq>a.card{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:0;border-top:1px solid var(--line)}.tq>a.card br{display:none}.tq>a.card .note{margin:0;white-space:nowrap}}
