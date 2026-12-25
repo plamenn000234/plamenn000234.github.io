@@ -94,9 +94,9 @@ def from_card(rid, lang, slug, root):
             else f'<p>¿Cocinas en casa? <a href="{u}">{n} para 4 en palabras sencillas</a>, con cucharadas y cuánto aguanta.</p>')
 
 
-FT = {"en": dict(ph="What is in the fridge? Chicken, lentils…", lab="Search by food", st="{n} of {a}", no="Nothing fits all of that. Take one filter off.", clr="Clear",
+FT = {"en": dict(ph="What is in the fridge?", lab="Search by food", st="{n} of {a}", no="Nothing fits all of that. Take one filter off.", clr="Clear",
                  k=dict(m45="Up to 45 min", m60="Up to an hour", m90="Up to 1½ hours", veg="Meat-free", vegan="Vegan", fish="With fish", gf="Without gluten", df="Without dairy", p25="25 g of protein or more", fz="Can be frozen")),
-      "es": dict(ph="¿Qué hay en la nevera? Pollo, lentejas…", lab="Buscar por producto", st="{n} de {a}", no="Nada cumple todo eso. Quita un filtro.", clr="Borrar",
+      "es": dict(ph="¿Qué hay en la nevera?", lab="Buscar por producto", st="{n} de {a}", no="Nada cumple todo eso. Quita un filtro.", clr="Borrar",
                  k=dict(m45="Hasta 45 min", m60="Hasta una hora", m90="Hasta 1 h 30 min", veg="Sin carne", vegan="Vegano", fish="Con pescado", gf="Sin gluten", df="Sin lácteos", p25="25 g de proteína o más", fz="Se puede congelar"))}
 
 

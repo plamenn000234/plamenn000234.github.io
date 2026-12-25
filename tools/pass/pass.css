@@ -259,3 +259,6 @@ main>p:not([class]),main>p.note,main>ul:not([class]),main>details>p,.faq p{max-w
 /* glossary: the three languages stand in the same columns from table to table */
 @media(min-width:701px){.tfs .rt{table-layout:fixed}}
 .rt td.nw{white-space:nowrap}
+/* /articles/: the title carries the row */
+ul.arl li a{display:block;padding:18px 0}ul.arl b{display:block;font:700 22px/1.18 var(--head);font-stretch:75%;text-wrap:balance}ul.arl small{display:block;margin-top:6px;font-size:16px;line-height:1.5;max-width:68ch}
+@media(min-width:900px){ul.arl li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 48px;align-items:baseline}ul.arl b{font-size:25px}ul.arl small{margin:0}}

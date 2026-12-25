@@ -806,7 +806,6 @@ def build(ctx):
         lst = ""
         for a in ARTS:
             A = a[lang]; u = sp("arts", lang) + A["slug"] + "/"
-            words = sum(len(p.split()) for _, ps in A["b"] for p in ps)
             body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in A["b"])
             ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Toquebook"}}
             if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"].split(":")[0]}</a>'
@@ -815,9 +814,9 @@ def build(ctx):
                  f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
-            lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])}<br>{max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
+            lst += f'<li><a href="{u}"><b>{e(A["t"])}</b><small>{e(A["d"])}</small></a></li>'
         h, d = ART_HEAD[lang]
-        page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list">{lst}</ul>', None, lang, alts_of("arts"))
+        page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list arl">{lst}</ul>', None, lang, alts_of("arts"))
         urls.append(sp("arts", lang))
 
     # schools and teams
