@@ -1,5 +1,5 @@
 """Spanish names of products and ingredients for the app: tools/site-data/es/ing.json (names the Spanish cards use) and
-tools/site-data/es/names.txt ("English name | Nombre en español", a line for each) make app/src/core/esNames.json.
+tools/es_names.txt ("English name | Nombre en español", a line for each) make app/src/core/esNames.json.
 Only names in use go in. The app loads the file only when it speaks Spanish (core/i18n.svelte.ts, pn()).
 Run after a change of either file or of the recipes: python3 tools/build_es_names.py. With --check it only compares (CI)."""
 import collections, glob, json, os, sys
@@ -10,14 +10,14 @@ ES = os.path.join(ROOT, "tools/site-data/es")
 
 
 def names():
-    """English -> Spanish for every translated name. names.txt wins over ing.json."""
+    """English -> Spanish for every translated name. es_names.txt wins over ing.json."""
     d = json.load(open(os.path.join(ES, "ing.json"), encoding="utf-8"))
-    for n, line in enumerate(open(os.path.join(ES, "names.txt"), encoding="utf-8"), 1):
+    for n, line in enumerate(open(os.path.join(ROOT, "tools/es_names.txt"), encoding="utf-8"), 1):
         if not line.strip() or line.startswith("#"):
             continue
         en, sep, es = line.partition(" | ")
         if not sep or not en.strip() or not es.strip():
-            sys.exit(f"names.txt:{n}: expected 'English | Español': {line.strip()}")
+            sys.exit(f"tools/es_names.txt:{n}: expected 'English | Español': {line.strip()}")
         d[en.strip()] = es.strip()
     return d
 
