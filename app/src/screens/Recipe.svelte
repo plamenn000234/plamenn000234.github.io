@@ -271,12 +271,12 @@
         {#if r.semis?.length}<p>{tx("Made with")}</p>{#each r.semis as [sid, g]}{@const s = byId.get(sid)}{#if s}<p><a href="#r-{sid}">{rt(s)}</a> · {fmtG(g * p)}</p>{/if}{/each}<p class="note">{tx("Its products, cost and allergens are counted in this recipe.")}</p>{/if}
       </div>{/if}
       {#if r.lines.length && cost}<div><h3 class="fh">{tx("Food cost")}</h3>
-        {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? tf("Prices set for {0} of {1} products, so the real cost is higher.", cost.n, cost.of) + " " : ""}{tx("Gross as-bought quantities.")}</p>
+        {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {tf("{0} for {1}", money(cost.sum * p), p)}</p><p class="note">{cost.n < cost.of ? tf("Prices set for {0} of {1} products, so the real cost is higher.", cost.n, cost.of) + " " : ""}{tx("Gross as-bought quantities.")}</p>
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a class="setp" href="#prices-{r.id}">{tx(cost.n ? "Edit prices" : "Set prices")}</a></p></div>{/if}
       {#if tm && (tm.total >= 10 || kit.length)}<div><h3 class="fh">{tx("Time and equipment")}</h3>
-        {#if tm.total >= 10}<p><b>≈ {minText(tm.total)}</b> {tx("in all")}{#if tm.active >= 15 && tm.active < tm.total - 10}, {tx("hands-on")} ≈ {minText(Math.max(tm.active, 5))}{/if}</p>{/if}
-        {#if kit.length}<p>{kit.map((k) => tx(k)).join(", ")}</p>{/if}<p class="note">{tx("Read from the times and tools in the method.")}</p></div>{/if}
+        {#if tm.total >= 10}<p><b>≈ {minText(tm.total)}</b> {tx("of cooking and waiting")}</p>{/if}
+        {#if kit.length}<p>{kit.map((k) => tx(k)).join(", ")}</p>{/if}<p class="note">{tx(tm.total >= 10 ? "Read from the method. Cutting and cleaning come on top." : "Read from the method.")}</p></div>{/if}
       {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{rt(v)}</a>{#if v.sub}<small class="muted"> · {v.sub}</small>{/if}</p>{/each}</div>{/if}
       {#if les.length}<div><h3 class="fh">{tx("Learn the technique")}</h3>{#each les as x (x.id)}<p><a href="#l-{x.id}">{x.t}</a> <small class="muted">· {x.m}</small></p>{/each}</div>{/if}
       <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(storeIn(d)) || tx("Not stated.")}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
