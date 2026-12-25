@@ -679,6 +679,17 @@ def img_v(t):
     return IMG_RE.sub(lambda m: m.group(1) + "?v=" + IMGV[m.group(1)] + m.group(2) if m.group(1) in IMGV else m.group(0), t)
 
 
+def crumbs_ld(path, body):
+    """The visible trail above the heading ("Tech cards › French") as a BreadcrumbList: Google shows names instead of the address."""
+    m = re.search(r'<p class="crumb">(.*?)</p>', body, re.S); h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    if not m or not h1 or path in NOINDEX: return ""
+    text = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+    its = [{"@type": "ListItem", "position": i + 1, "name": text(n), "item": BASE + u} for i, (u, n) in enumerate(re.findall(r'<a href="(/[^"#]*)"[^>]*>(.*?)</a>', m.group(1), re.S))]
+    if not its: return ""
+    its.append({"@type": "ListItem", "position": len(its) + 1, "name": text(h1.group(1))})
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": its}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+
+
 def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     t = L[lang]; px = PFX[lang]
     canon = BASE + path
@@ -690,7 +701,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex,follow">' if path in NOINDEX else ''}<link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og or BASE + '/img/feature.png'}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EBEDEF"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131210"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/ibm-plex-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/s.css?v={V.get('css', '')}">
-{('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}</head><body>
+{('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>') if ld else ''}{crumbs_ld(path, body)}</head><body>
 {PS.header(path, lang, px, switch, SKIP[lang], NAV_L[lang], HS[lang])}
 <main class="w" id="main">"""
     head = head.replace("</head>", f'<script src="/h.js?v={V.get("h", "")}" defer></script></head>', 1)
@@ -1263,10 +1274,9 @@ def main():
         return "/" + fn_
     def q_box(lang):
         src = q_index(lang)
-        ph, none = (("Search 6,945 tech cards: dish, product or cuisine", "Nothing found. Try a product or another spelling.") if lang == "en"
-                    else ("Buscar ficha: plato, producto o cocina", "Nada encontrado. Prueba un producto u otra grafía."))
-        ph = ph.replace("6,945", f"{n_rec:,}")
-        return f'<input id="rq" class="cf" type="search" placeholder="{e(ph)}" aria-label="{e(ph)}" data-src="{src}" data-none="{e(none)}" autocomplete="off"><ul id="rr" class="list grid" hidden></ul>'
+        ph, none = (("Dish, product or cuisine", "Nothing found. Try a product or another spelling.") if lang == "en"
+                    else ("Plato, producto o cocina", "Nada encontrado. Prueba un producto u otra grafía."))
+        return f'<input id="rq" class="cf" type="search" placeholder="{e(ph)}" aria-label="{e("Search tech cards" if lang == "en" else "Buscar fichas")}" data-src="{src}" data-none="{e(none)}" autocomplete="off"><ul id="rr" class="list grid" hidden></ul>'
     top = [i for i in sorted(POP, key=POP.get) if i in recipe_url][:48]
     pop_html = ('<h2>Tech cards chefs open most</h2><ul class="list grid">' + "".join(f'<li><a href="{recipe_url[i]}">{e(short(BYID[i][1]))}</a></li>' for i in top) + "</ul>") if top else ""
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",

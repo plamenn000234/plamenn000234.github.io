@@ -208,13 +208,13 @@ def build(ctx):
         if slug not in hub_cards: continue
         cs = hub_cards[slug]; u = hub_url[slug]
         pq = next((f'<p>How much to buy per guest: <a href="/portions/{s}-per-person/">{e(n.lower())} per person, for 10 to 500 guests →</a></p>' for s, n, *_r in PORTIONS if _r[5] == slug), "")
-        body = (f'<p class="crumb"><a href="/recipes/">Library</a> › <a href="/ingredient/">By ingredient</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
+        body = (f'<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/ingredient/">By ingredient</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
                 f'<p class="lead">Professional tech cards where {e(title.lower())} is a main ingredient: grams, batch yield, method with temperatures and core temperatures, storage and the 14 allergens. Every card scales to your number of portions.</p>{pq}'
                 f'{grouped(cs)}<div class="cta"><h2>Take them to the kitchen</h2><p>The same cards in the free Toquebook app: scale, order list for the whole menu, cook mode. Works offline.</p><div class="acts"><a class="btn p" href="/app/">Get the app</a></div></div>')
         page(u, f"{title} recipes for chefs: {len(cs):,} tech cards in grams | Toquebook"[:200], f"{len(cs):,} professional {title.lower()} tech cards in grams with yields, method, core temperatures, storage and allergens. Scale any card to your guests.", body + CSS, None, "en")
         urls.append(u)
     page("/ingredient/", "Tech cards by main ingredient | Toquebook", "Find professional tech cards by main ingredient: beef, chicken, fish, shellfish, vegetables, rice, pasta, cheese, chocolate and more.",
-         '<p class="crumb"><a href="/recipes/">Library</a></p><h1>Tech cards by main ingredient</h1><p class="lead">Every card where the ingredient carries the dish, grouped by collection.</p>'
+         '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by main ingredient</h1><p class="lead">Every card where the ingredient carries the dish, grouped by collection.</p>'
          + '<div class="tq">' + "".join(f'<a class="card" href="{hub_url[s]}"><b>{e(t)}</b><br><small class="note">{len(hub_cards[s]):,} cards</small></a>' for s, t, *_x in HUBS if s in hub_cards) + "</div>"
          + '<p><a href="/technique/">Tech cards by technique →</a></p>' + CSS, None, "en")
     urls.append("/ingredient/")
@@ -229,12 +229,12 @@ def build(ctx):
         if len(cs) < 8: continue
         tech_n[slug] = len(cs)
         u = f"/technique/{slug}/"
-        body = (f'<p class="crumb"><a href="/recipes/">Library</a> › <a href="/technique/">By technique</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
+        body = (f'<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/technique/">By technique</a></p><h1>{e(title)}: {len(cs):,} tech cards</h1>'
                 f'<p class="lead">{e(lead)} Every card is in grams with temperatures, core temperatures, HACCP points and storage.</p>{grouped(cs)}')
         page(u, f"{title} recipes for chefs: {len(cs):,} tech cards | Toquebook"[:200], f"{len(cs):,} professional tech cards that use {title.lower()}: grams, temperatures, core temperatures, storage and allergens.", body + CSS, None, "en")
         urls.append(u)
     page("/technique/", "Tech cards by technique | Toquebook", "Professional tech cards by cooking technique: sous-vide, braising, confit, smoking, curing, fermentation, pickling, poaching, frying, grilling and bread.",
-         '<p class="crumb"><a href="/recipes/">Library</a></p><h1>Tech cards by technique</h1><p class="lead">Cards grouped by the technique in their method.</p>'
+         '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by technique</h1><p class="lead">Cards grouped by the technique in their method.</p>'
          + '<div class="tq">' + "".join(f'<a class="card" href="/technique/{s}/"><b>{e(t)}</b><br><small class="note">{tech_n[s]:,} cards</small></a>' for s, t, *_x in TECHNIQUES if s in tech_n) + "</div>"
          + '<p><a href="/ingredient/">Tech cards by main ingredient →</a></p>' + CSS, None, "en")
     urls.append("/technique/")

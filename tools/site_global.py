@@ -295,7 +295,7 @@ def search_page(ctx):
     open(qp, "w", encoding="utf-8").write(json.dumps({"p": "/r/", "c": cols, "k": kind, "r": out, "x": xs}, ensure_ascii=False, separators=(",", ":")))
     FJS_V = hashlib.sha1(SEARCH_JS.encode()).hexdigest()[:8]  # new file name each change, so no phone keeps the old script
     algs = "".join(f'<label><input type="checkbox" name="a" value="{i}">{x}</label>' for i, x in enumerate(ALG))
-    body = f"""<p class="crumb"><a href="/recipes/">Library</a></p><h1>Search {n_rec:,} tech cards</h1><p class="lead">Every card in the library, with the filters a kitchen needs: free from an allergen, vegetarian or vegan, course, cuisine, kind of collection and calories. Share the address: it keeps your filters.</p>
+    body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Search {n_rec:,} tech cards</h1><p class="lead">Every card in the library, with the filters a kitchen needs: free from an allergen, vegetarian or vegan, course, cuisine, kind of collection and calories. Share the address: it keeps your filters.</p>
 <form id="sf" class="sf" data-src="/q.json" role="search"><label class="wide">Dish, product or cuisine<input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. lamb, risotto, gluten-free bread"></label>
 <fieldset><legend>Course</legend><div class="alg">{K.radio_chips("c", [(str(i), e(x)) for i, x in enumerate(COURSES)], "Any course")}</div></fieldset>
 <fieldset><legend>Cuisine</legend><div class="alg">{K.radio_chips("u", [(str(i), e(x)) for i, x in enumerate(CUISINES)], "Any cuisine")}</div></fieldset>
@@ -332,7 +332,7 @@ STANDARD = [
 def standard_page(ctx):
     page, e, sample_url, plan_url = ctx["page"], ctx["e"], ctx["sample_url"], ctx["plan_case"]
     secs = "".join(f'<h2>{h}</h2><ul class="std">{"".join(f"<li>{x}</li>" for x in li)}</ul>' for h, li in STANDARD)
-    body = f"""<p class="crumb"><a href="/recipes/">Library</a></p><h1>The Toquebook tech card standard</h1><p class="lead">A tech card is a kitchen document, not a home recipe. Every card in the library, and every card written for a kitchen, follows the same rules: here they are.</p>
+    body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>The Toquebook tech card standard</h1><p class="lead">A tech card is a kitchen document, not a home recipe. Every card in the library, and every card written for a kitchen, follows the same rules: here they are.</p>
 <div class="acts"><a class="btn" href="{sample_url}">Open a sample card</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>Download a PDF sample</a><a class="btn" href="{plan_url}">Worked example: wedding banquet for 300 guests</a></div>{secs}
 <div class="cta"><h2>Cards like these for your own menu</h2><p>Send five of your recipes: they come back as tech cards of this standard, free, once per kitchen.</p><div class="acts"><a class="btn p" href="/services/?k=0#enq">Send my 5 recipes</a><a class="btn" href="/services/">Toquebook for kitchens</a></div></div>"""
     page("/standard/", "Tech card standard: how professional recipes are written | Toquebook", "The rules behind every Toquebook tech card: names, yields, grams, method with core temperatures, HACCP points, storage, allergens and nutrition. Written by a working chef.", body, None, "en")
@@ -458,7 +458,7 @@ def planners(ctx):
             others = "".join(f'<a href="/plan/{P["slug"]}-{g}-guests/"{" aria-current=page" if g == G else ""}>{g} guests</a>' for g in P["guests"])
             u = f'/plan/{P["slug"]}-{G}-guests/'
             hol = f'<p>More festive cards: <a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0])} tech cards →</a></p>' if P.get("hol") else ""
-            body = f"""<p class="crumb"><a href="/recipes/">Library</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
+            body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
 <p class="lead">{e(P["intro"])} Below: portions and kilos of every dish, one purchase list and the prep plan by day, all from real tech cards.</p><nav class="gl" aria-label="Guest count">{others}</nav>
 <div class="plq"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>
 <h2>Menu and portions</h2><div class="tw"><table class="rt mt"><thead><tr><th>Course</th><th>Dish (opens the card scaled)</th><th class="num">Portion</th><th class="num">Portions</th><th class="num">Total</th></tr></thead><tbody>{menu_rows}</tbody></table></div>
@@ -474,6 +474,6 @@ def planners(ctx):
             urls.append(u)
         index.append(f'<div class="card"><h2 style="margin-top:0">{e(P["name"])}</h2><p class="note">{e(P["kind"])}, {len(lines)} dishes</p><p>{e(P["intro"])}</p><div class="gl">{"".join(f"<a href=/plan/{P[chr(115)+chr(108)+chr(117)+chr(103)]}-{g}-guests/>{g} guests</a>" for g in P["guests"])}</div></div>')
     page("/plan/", "Event planners: menus with quantities for 50 to 300 guests | Toquebook", "Banquet, buffet, canapé, conference and holiday menus from real tech cards, with portions, a purchase list and a prep plan for 50 to 300 guests.",
-         f'<p class="crumb"><a href="/recipes/">Library</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, kilos, a purchase list and a prep plan by day. Type your own guest count on any plan and every number follows.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{"".join(index)}</div>'
+         f'<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, kilos, a purchase list and a prep plan by day. Type your own guest count on any plan and every number follows.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{"".join(index)}</div>'
          f'<div class="cta"><h2>Your own event</h2><p>Your menu and guest count, planned by a chef: from €290 an event.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a></div></div>', None, "en")
     return ["/plan/"] + urls
