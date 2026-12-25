@@ -3024,7 +3024,7 @@ export const ES: Record<string, string> = {
 "1 dish without gluten": "1 plato sin gluten",
 "{0} dishes without gluten": "{0} platos sin gluten",
 "About {0} kcal per guest": "Unas {0} kcal por comensal",
-"About {0} kcal per guest: a heavy menu, check portions": "Unas {0} kcal por comensal: es un menú pesado, revisa las raciones",
+"About {0} kcal per guest, as much as a whole day: check portions": "Unas {0} kcal por comensal, tanto como en un día entero: revisa las raciones",
 "Few {0} in this cuisine: added dishes from other cuisines": "Pocos platos en esta cocina ({0}): se han añadido de otras cocinas",
 "Only {0} of {1} found ({2}): loosen the needs or pick another cuisine": "Solo hay {0} de {1} ({2}): quita alguna condición o elige otra cocina",
 "no gluten": "sin gluten",

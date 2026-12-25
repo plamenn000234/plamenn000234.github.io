@@ -124,7 +124,7 @@ export function fits(r: Recipe, slot: Slot, b: Brief, lib: Lib) {
   }
   if (b.style === "plated" && /^(Live Stations|Street Food|Staff Canteen)/.test(f)) return false;
   if (b.fmt === "wedding" && /^(Street Food|Staff Canteen)/.test(f)) return false;
-  if (b.fmt === "iftar" && f === "African") return false; // the cuisine tag joins the Middle East and all of Africa
+  if (b.fmt === "iftar" && (f === "African" || /jewish|sabbath|shabbat|lenten|christmas|easter/i.test(r.name))) return false; // the cuisine tag joins the Middle East and all of Africa
   if (b.fmt === "coffee" && (slot === "drink" ? hasAlcohol(r, lib.prod) : slot === "bread" && /Loaves|Pizza|Flatbreads|Rice &|Sides|Breads & Savoury/.test(r.sub))) return false;
   if (slot === "bread" && !canape && (HANDHELD.test(r.t) || /Sandwich|Pastr(y|ies)|Viennois|Croissant|Breakfast|Scones|Sweet|Dessert|Postres/.test(r.sub))) return false;
   if (slot === "bowl" && !/^(Canap|Bowl Food)/.test(f) && !r.also.some((x) => /^(Canap|Bowl Food)/.test(lib.folders[x] || ""))) return false;
