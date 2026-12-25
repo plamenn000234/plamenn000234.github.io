@@ -1,0 +1,4 @@
+@@ feec17da
+swap Vegetarian hard cheese (Parmesan-style), grated 200 => Parmesan
+r Add 150 g vegetarian hard cheese and toss => Add 150 g grated Parmesan and toss
+r remaining 50 g vegetarian hard cheese => remaining 50 g Parmesan

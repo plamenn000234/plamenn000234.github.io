@@ -1,0 +1,151 @@
+@@ 93742aa3
+r 360 g per portion => 415 g per portion
+@@ 7ab543a6
+r 320 g per portion => 260 g per portion
+@@ ec19aea7
+r 150 g (8 rolls) => 190 g (8 rolls)
+@@ 538d1206
+r 150 g per portion => 185 g per portion
+@@ 1371ea55
+r 450 g toshikoshi => 600 g toshikoshi
+@@ 95a01de4
+r 1 slice (120 g) => 1 slice (200 g)
+@@ 46c83a01
+r 1 siopao (130 g) => 1 siopao (170 g)
+@@ d4a4ccab
+r 1 slice (110 g) => 1 slice (150 g)
+@@ 0fccc12e
+r 1 slice (110 g), 2 cm thick => 2 slices (190 g), 2 cm thick,
+@@ 4a3bb1ad
+r 1 stick (200 g) => 1 stick (150 g)
+@@ 73e81ac9
+r 65 g per portion => 82 g per portion
+@@ cae0e732
+r 280 g per portion => 310 g per portion
+@@ 082faa2d
+r 380 g per portion => 300 g per portion
+@@ 9cd174e3
+r 380 g poke bowl => 430 g poke bowl
+@@ be95b20a
+r (50 g) => (64 g)
+@@ 1907010f
+r (55 g) => (65 g)
+@@ ccda2a97
+r (50 g) => (66 g)
+@@ 3e2202bb
+r (50 g) => (64 g)
+@@ 6f326b7d
+r (45 g) => (57 g)
+@@ 3d6a9990
+r (50 g) => (73 g)
+@@ c8fd8bcd
+r 1 anpan (80 g) => 1 anpan (95 g)
+@@ c0012873
+r 1 square (150 g) => 1 square (190 g)
+@@ 5dafc840
+r 400 g portion => 480 g portion
+@@ 7e483143
+r 550 g bowl => 620 g bowl
+@@ 8e568158
+r 1 slice (90 g) => 1 slice (105 g)
+@@ 595f91e9
+r (about 150 g) => (about 185 g)
+@@ 8f16e536
+r 1 pot (220 g) => 1 pot (205 g)
+@@ 448c97b3
+r 1 box (380 g) => 1 box (330 g)
+@@ ea76648c
+r 1 box (400 g) => 1 box (350 g)
+@@ dcfd8f84
+r 1 jar (320 g) => 1 jar (240 g)
+@@ 4d8a7a16
+r 1 jar (280 g) => 1 jar (180 g)
+@@ 13fddace
+r 475 g per portion topped with => 530 g per portion: 475 g topped with
+@@ e912c418
+r- d; vacuum 72 h Opened ly => d; vacuum 72 h. Opened ly
+@@ 8e6d244e
+r- onth at −18 °C Caramelis => onth at −18 °C. Caramelis
+@@ 65c010b1
+r- 18 °C 3 months Grated pa => 18 °C 3 months. Grated pa
+@@ 1c4f9d71
+r- –4 °C, covered Black gar => –4 °C, covered. Black gar
+@@ 1c4f9d71
+r- days at 0–4 °C Raw peele => days at 0–4 °C. Raw peele
+@@ f3770ea6
+r- 72 h at 0–4 °C Marinated => 72 h at 0–4 °C. Marinated
+@@ f3770ea6
+r- 24 h at 0–4 °C Croutons: => 24 h at 0–4 °C. Croutons:
+@@ 438e7d76
+r- 48 h at 0–4 °C Sliced to => 48 h at 0–4 °C. Sliced to
+@@ 2d3e4d07
+r- onth at −18 °C Croutons: => onth at −18 °C. Croutons:
+@@ be5d7672
+r- –4 °C, covered Crisp pan => –4 °C, covered. Crisp pan
+@@ 98e01005
+r- 24 h at 0–4 °C Sour crea => 24 h at 0–4 °C. Sour crea
+@@ 55abd8d3
+r- onth at −18 °C Caesar dr => onth at −18 °C. Caesar dr
+@@ b61eb5d5
+r- ry from frozen Cranberry => ry from frozen. Cranberry
+@@ 59417f9f
+r- −18 °C 1 month Burrata:  => −18 °C 1 month. Burrata: 
+@@ 090d3882
+r- –4 °C, covered Dressing: => –4 °C, covered. Dressing:
+@@ f9a484bd
+r- ilm on surface Raw shrim => ilm on surface. Raw shrim
+@@ f9a484bd
+r- 18 °C 3 months Bread sti => 18 °C 3 months. Bread sti
+@@ a62f15eb
+r- –4 °C, covered Dressing: => –4 °C, covered. Dressing:
+@@ f565e391
+r- –4 °C, covered Opened sm => –4 °C, covered. Opened sm
+@@ 93bef588
+r- onth at −18 °C Croutons: => onth at −18 °C. Croutons:
+@@ 609069a4
+r- 72 h at 0–4 °C Baked las => 72 h at 0–4 °C. Baked las
+@@ 479ce272
+r- 4 °C, unsalted Roasted p => 4 °C, unsalted. Roasted p
+@@ a202ea2d
+r- –4 °C, covered Truffle m => –4 °C, covered. Truffle m
+@@ ae39aa90
+r- o ≥ 75 °C core Sauce: 72 => o ≥ 75 °C core. Sauce: 72
+@@ ae39aa90
+r- 72 h at 0–4 °C Raw porti => 72 h at 0–4 °C. Raw porti
+@@ 7d3d38ac
+r (pink centre) => (pink centre, core 48–50 °C)
+@@ 538b4296
+r 20 g allioli => 25 g allioli
+@@ 12fa4592
+r Portion: 180 g fish + clams + 80 ml sauce => Portion: 270 g (180 g fish + clams + 80 ml sauce)
+pg 270
+r 180 g per portion. Finish => 270 g per portion: hake skin up, clams and 80 ml sauce in a warm deep plate. Finish
+@@ 4fe4b645
+r (tuna stays pink; core => (tuna just opaque; core
+@@ cb053f76
+r 180 g fillet on a warm plate: 15 g beurre noisette => 150 g fillet on a warm plate: 30 g beurre noisette
+@@ 156f470d
+r 360 g bulgogi on a sizzling plate => 360 g per portion: 180 g bulgogi on a sizzling plate
+@@ df77a6e1
+r 5 skewers (150 g) => 3 skewers (150 g)
+@@ d5e89cdf
+r RED CURRY PASTE · 500 G => RED CURRY PASTE · 1000 G
+r Yield: ≈ 500 g · Portion: 50 g (for 10 portions of curry) => Yield: ≈ 1000 g · 20 portions · Portion: 50 g (for 5 portions of curry)
+n 20
+@@ 21be9b0d
+r 5 fish cakes (140 g) => 4 fish cakes (140 g)
+@@ 467fd9e9
+r Yield: ≈ 1000 g => Yield: ≈ 900 g
+@@ 18b70631
+pg 160
+r 2 buns (140 g) => 2 buns (160 g)
+@@ cae0e732
+e 280 g de pollo al ajillo => 310 g de pollo al ajillo
+@@ 13fddace
+e 475 g por ración. Servir con un huevo frito encima => 530 g por ración: 475 g con un huevo frito encima
+@@ 12fa4592
+e Ración: 180 g de pescado + almejas => Ración: 270 g (180 g de pescado + almejas
+e + 80 ml de salsa => + 80 ml de salsa)
+e 180 g por ración. Terminar => 270 g por ración: merluza con la piel hacia arriba, almejas y 80 ml de salsa en un plato hondo caliente. Terminar
+@@ 4fe4b645
+e (el bonito queda rosado) => (el bonito queda apenas hecho; centro ≥ 63 °C)

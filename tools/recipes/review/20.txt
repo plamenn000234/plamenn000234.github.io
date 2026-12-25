@@ -1,0 +1,60 @@
+@@ d9477dd6
+pg 490
+@@ 4f86f4b1
+r 5 gulha (150 g) => 6 gulha (150 g)
+@@ 517bf093
+r Portion: 130 g fish + 90 g sauce => Portion: 220 g (130 g fish + 90 g sauce)
+pg 220
+@@ 7c3da7e0
+w roti
+@@ a0e2b911
+r Portion: 220 g fried + 35 g aioli => Portion: 255 g (220 g fried + 35 g aioli)
+pg 255
+@@ 3536d035
+pg 380
+@@ 60922276
+pg 420
+q Yield 3200 => 4200
+r 320 g massaman => 420 g massaman
+@@ 0d64fef5
+r warm bowl: 3 prawns => warm bowl: 4–5 prawns
+@@ 0b8bf6a1
+r Portion: 200 g dhal + 30 g sambol => Portion: 230 g (200 g dhal + 30 g sambol)
+pg 230
+@@ 5308c539
+pg 195
+@@ 5a17f339
+al+ 10 curry powder
+@@ 15a41ef1
+pg 160
+r 205 g per portion: 160 g ceviche in a chilled coupe: 40 g coconut tiger's milk poured at the table => 160 g ceviche in a chilled coupe, 40 g of it coconut tiger's milk poured at the table
+@@ 80de3346
+al+ 10 curry powder
+r 60 g cauliflower purée swipe, 3 g curry oil => 40 g cauliflower purée swipe, 13 g curry brown butter
+@@ d47f23cb
+r 120 g crushed potatoes, 20 g salsa verde => 85 g crushed potatoes, 40 g salsa verde
+@@ 2b63dc2a
+w bread
+@@ 571b69cb
+w horseradish cream
+@@ 64dc1a72
+w bread
+@@ f2e65dfe
+r Portion: 130 g fish => Portion: 190 g (160 g pakora + 30 g chutney)
+pg 190
+r 130 g pakora, drained => 160 g pakora, drained
+@@ 222f870d
+r Portion: 130 g prawns + 120 g sauce => Portion: 250 g (130 g prawns + 120 g sauce)
+pg 250
+@@ efdb602b
+r Portion: 140 g fish + 150 g sauce => Portion: 290 g (140 g fish + 150 g sauce)
+pg 290
+@@ 8525bd61
+r Portion: 140 g fish + 160 g curry => Portion: 300 g (140 g fish + 160 g curry)
+pg 300
+@@ 5bf6386b
+r 1 halved egg => ½ boiled egg
+@@ 24a908f6
+r  °C Raw trout: 0–2 °C, use within 24 h Same menu Sat 10, Sun 11 and Mon 12.10. No butter or dairy. Keep the group's food separate from other orders. =>  °C. Raw trout: 0–2 °C, use within 24 h. No butter or dairy.
+@@ 24a908f6
+e  Mismo menú el sábado 10, domingo 11 y lunes 12.10. Sin mantequilla ni lácteos. Mantener la comida del grupo separada de otros pedidos. =>  Sin mantequilla ni lácteos.
