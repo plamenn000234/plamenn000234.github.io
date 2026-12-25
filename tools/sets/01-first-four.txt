@@ -105,7 +105,7 @@
 50 | 1 small | 3 | Carrot | Zanahoria
 35 | 1 stick | 3 | Celery | Apio
 10 | 2 clove | 3 | Garlic | Ajo
-350 | 350 g | 5 | Tomato passata | Tomate triturado
+350 | 350 g | 5 | Tomato passata | Tomate triturado (passata)
 1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
 350 | | 2 | Low-fat quark | Queso quark desnatado | quark
 50 | 1 | 2 | Egg | Huevo | eggs
@@ -130,7 +130,7 @@
 120 | 1 | 3 | Onion | Cebolla
 10 | 2 clove | 3 | Garlic | Ajo
 5 | 2 tsp p | 6 | Ras el hanout | Ras el hanout
-160 | 160 g | 5 | Tomato passata | Tomate triturado
+160 | 160 g | 5 | Tomato passata | Tomate triturado (passata)
 240 | 240 ml | 7 | Chicken stock | Caldo de pollo
 25 | ½ | 5 | Preserved lemon | Limón en conserva
 30 | | 5 | Green olives | Aceitunas verdes
@@ -209,7 +209,7 @@
 > 2+15 3,4,1 | Add the potato, tomato and stock. Simmer for 15 minutes. | Añade la patata, el tomate y el caldo. Cuece a fuego lento 15 minutos.
 > 2+10 2,9,5,15 | Add the courgette, kale and rinsed beans. Cook for 10 minutes. Taste before you salt: pesto and cheese are salty. | Añade el calabacín, el kale y las alubias enjuagadas. Cocina 10 minutos. Prueba antes de salar: el pesto y el queso ya llevan sal.
 @ Boil the pasta separately and add it to the hot soup. In the fridge it would swell and drink the broth. Pesto and cheese go on in the bowl. | Cuece la pasta aparte y añádela a la sopa caliente. En la nevera se hincharía y absorbería el caldo. El pesto y el queso se ponen en el plato.
-! Pesto often contains cashews or pine nuts. Check the label. | El pesto suele llevar anacardos o piñones. Revisa la etiqueta.
+! Pesto often contains cashews or pine nuts, and most jars are made with Parmesan, which vegetarians avoid. Check the label. | El pesto suele llevar anacardos o piñones, y casi siempre parmesano, que los vegetarianos evitan. Revisa la etiqueta.
 
 %% italian | Italian Sunday | Domingo italiano | Meatballs, hunter's chicken and a white bean soup | Albóndigas, pollo a la cazadora y sopa de alubias
 
@@ -221,7 +221,7 @@
 12 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 15 | 3 clove | 3 | Garlic | Ajo
 60 | ½ | 3 | Onion | Cebolla
-400 | 400 g | 5 | Tomato passata | Tomate triturado
+400 | 400 g | 5 | Tomato passata | Tomate triturado (passata)
 120 | | 3 | Cherry tomatoes | Tomates cherry
 3 | ¾ tsp p | 5 | Sugar | Azúcar
 4 | 8 leaf | 4 | Basil | Albahaca | basil, fresh

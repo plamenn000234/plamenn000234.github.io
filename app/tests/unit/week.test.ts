@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 vi.hoisted(() => { (globalThis as any).location ??= { href: "http://localhost/v3/", hash: "" }; });
 import { readFileSync } from "fs";
 import type { Recipe, Detail } from "../../src/core/catalog";
-import { boxes, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
+import { boxes, dayTitle, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
 import { setRegion } from "../../src/core/region";
 import { weekReminders } from "../../src/core/weekRemind";
 import { spoons } from "../../src/core/util";
@@ -95,5 +95,14 @@ describe("my week: reminders", () => {
     expect(keys("2027-01-08T12:00", 3, ["chili.0.c"])).toEqual(["week-thaw4 2027-01-14 20:00"]);
     expect(keys("2027-01-10T10:30")).toEqual(["week-thaw4 2027-01-14 20:00"]);
     expect(keys("2027-01-14T21:00")).toEqual([]);
+  });
+});
+
+describe("the heading of a day", () => {
+  const t = (k: string, kind: "warm" | "thaw") => ({ k, kind });
+  it("says what is left to do", () => {
+    const day = [t("a", "warm"), t("b", "warm"), t("c", "thaw")];
+    expect(dayTitle(day, new Set(), false)).toBe("Eat today"); expect(dayTitle(day, new Set(["a"]), true)).toBe("Tonight");
+    expect(dayTitle(day, new Set(["a", "b"]), true)).toBe("For tomorrow"); expect(dayTitle(day, new Set(["a", "b", "c"]), true)).toBe("Done for today");
   });
 });

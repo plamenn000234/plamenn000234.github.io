@@ -63,7 +63,7 @@
 {#if d}<button class="ex" onclick={() => (extra = true)}><Icon name="plus" size={20} /><span><b>{tx("Breakfast or something sweet")}</b><small>{tx("Cooked in the same session, on the same shopping list")}</small></span></button>{/if}
 <section class="sec"><div class="sec-h"><h2>{tx("Add any recipe")}</h2></div>
   <AddDish to={{ add, has: inWeek, title: (r) => plainName(r)[0], note: fit, ph: "Any recipe: type a name" }} />
-  {#if near.length}<ul class="nr">{#each near as { id, h } (id)}<li><a href="#h-{h.k}"><Dish kind="" art={h.art} size={56} /><span><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}, {h.nu[3]} kcal</small></span></a><button aria-label="{tx('Add')} {loc(h.n, lang.v)}" onclick={() => { const r = R.find((x) => x.id === id); if (r) add(r); }}><Icon name="plus" size={18} /></button></li>{/each}</ul>{/if}
+  {#if near.length}<ul class="nr">{#each near as { id, h } (id)}<li><a href="#h-{h.k}"><Dish kind="" art={h.art} size={56} /><span><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}, {h.nu[3]} kcal</small></span></a><button aria-label="{tx('Add')} {loc(h.n, lang.v)}" onclick={() => { const r = R.find((x) => x.id === id); if (r) add(r); }}><Icon name="plus" size={18} /></button></li>{/each}</ul><a class="al" href="#dinners">{tx("All home dishes")} <small>{Object.keys(d?.r || {}).length}</small><Icon name="fwd" size={16} /></a>{/if}
   <div class="sec-h sm"><h3>{tx("From the whole library")}</h3><button class="lk" onclick={() => (seed += 1)}>{tx("More ideas")}</button></div>
   <ul class="nr">{#each ideas as r (r.id)}<li><a href="#r-{r.id}"><span><b>{plainName(r)[0]}</b><small>{fit(r)}</small></span></a><button aria-label="{tx('Add')} {plainName(r)[0]}" onclick={() => add(r)}><Icon name="plus" size={18} /></button></li>{/each}</ul>
 </section>
@@ -72,6 +72,7 @@
   {#snippet foot()}{#if cur}<Button onclick={() => { setSide(side, ""); side = ""; }}>{tx("No side")}</Button>{/if}{/snippet}</PickSheet>{/if}
 {#if extra}<PickSheet title={tx("Breakfast or something sweet")} note={tx("Tap to put it into the week or take it out")} multi groups={xs} empty={tx("Nothing here fits what you do not eat.")} onpick={(id) => { const first = !w.items.length; toggleExtra(id); if (first) onfirst?.(); }} onclose={() => (extra = false)}>{#snippet foot()}<Button kind="pri" onclick={() => (extra = false)}>{tx("Done")}</Button>{/snippet}</PickSheet>{/if}
 <style>
+  .al { display: flex; align-items: center; gap: 6px; min-height: 48px; color: var(--ink); font-size: 15px; font-weight: 600; } .al small { flex: 1; font-size: 13px; font-weight: 500; color: var(--muted); }
   .lines { display: grid; gap: 12px; } @media (min-width: 800px) { .lines { grid-template-columns: 1fr 1fr; align-items: start; } }
   .ln { padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
   .lt { display: flex; align-items: center; gap: 12px; min-width: 0; } .lt a { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--ink); } .lt b { font: 600 18px/1.2 var(--f-display); } small { font-size: 13.5px; color: var(--muted); }

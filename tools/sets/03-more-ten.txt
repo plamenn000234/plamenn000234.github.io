@@ -9,7 +9,7 @@
 40 | 4 tbsp p | 5 | Breadcrumbs | Pan rallado
 50 | 1 | 2 | Egg | Huevo | eggs
 10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
-500 | 500 g | 5 | Tomato passata | Tomate triturado
+500 | 500 g | 5 | Tomato passata | Tomate triturado (passata)
 3 | ¾ tsp p | 5 | Sugar | Azúcar
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 4 | 8 leaf | 4 | Basil | Albahaca | basil, fresh
@@ -31,7 +31,7 @@
 150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
 10 | 2 clove | 3 | Garlic | Ajo
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
-200 | 200 g | 5 | Tomato passata | Tomate triturado
+200 | 200 g | 5 | Tomato passata | Tomate triturado (passata)
 120 | 120 ml | 6 | White wine | Vino blanco
 160 | 160 ml | 7 | Chicken stock | Caldo de pollo
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -76,7 +76,7 @@
 10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
 35 | 2½ tbsp p | 6 | Olive oil | Aceite de oliva
-320 | 320 g | 5 | Tomato passata | Tomate triturado
+320 | 320 g | 5 | Tomato passata | Tomate triturado (passata)
 3 | 1 pc p | 6 | Cinnamon stick | Rama de canela
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 3 | ¾ tsp p | 5 | Sugar | Azúcar
@@ -95,7 +95,7 @@
 10 | 2 clove | 3 | Garlic | Ajo
 120 | 120 ml | 6 | Red wine | Vino tinto
 22 | 1½ tbsp p | 6 | Red wine vinegar | Vinagre de vino tinto
-160 | 160 g | 5 | Tomato passata | Tomate triturado
+160 | 160 g | 5 | Tomato passata | Tomate triturado (passata)
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
 3 | 1 pc p | 6 | Cinnamon stick | Rama de canela
 0.3 | 3 pc p | 6 | Cloves | Clavos de olor | cloves
@@ -118,7 +118,7 @@
 120 | 1 large | 3 | Carrot | Zanahoria
 65 | 2 stick | 3 | Celery | Apio
 25 | 1½ tbsp | 5 | Tomato paste | Concentrado de tomate
-160 | 160 g | 5 | Tomato passata | Tomate triturado
+160 | 160 g | 5 | Tomato passata | Tomate triturado (passata)
 55 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 0.4 | 1 pinch p | 6 | Chilli flakes | Copos de chile
@@ -139,7 +139,7 @@
 10 | 2 clove | 3 | Garlic | Ajo
 120 | 120 ml | 6 | White wine | Vino blanco
 160 | 160 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
-40 | 2½ tbsp | 6 | Dijon mustard | Mostaza de Dijon
+40 | 2½ tbsp | 5 | Dijon mustard | Mostaza de Dijon
 20 | | 2 | Butter | Mantequilla
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 1 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
@@ -282,7 +282,7 @@
 > 10+0 8 | Take the beef out and slice it across the grain. Take out the thyme and bay leaves, stir in the mustard and boil the sauce for 5 minutes. Put the slices back. | Saca la carne y córtala en lonchas a contrafibra. Retira el tomillo y el laurel, incorpora la mostaza y deja que la salsa hierva 5 minutos. Vuelve a poner las lonchas.
 @ Reheat the slices covered in their sauce until steaming all through. | Recalienta las lonchas tapadas en su salsa hasta que humeen por completo.
 + Mashed potatoes or soft rolls | Puré de patatas o panecillos
-! Mustard often contains sulphites. Check the label. | La mostaza suele llevar sulfitos. Revisa la etiqueta.
+! Mustard and beer often contain sulphites. Check the labels. | La mostaza y la cerveza suelen llevar sulfitos. Revisa las etiquetas.
 
 === brunswick | feb161b4 | hotpot | Brunswick stew with chicken and corn | Guiso Brunswick de pollo y maíz
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
@@ -402,7 +402,7 @@
 8 | 2 clove | 3 | Garlic | Ajo
 8 | 2 cm | 3 | Ginger | Jengibre
 2.5 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
-1.5 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
 1.5 | ½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
 2.3 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce
 200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
@@ -431,7 +431,7 @@
 8 | 1¼ tsp p | 6 | Salt | Sal
 300 | 2 | 3 | Red peppers | Pimientos rojos | red pepper
 200 | 1 | 3 | Courgette (zucchini) | Calabacín | courgette
-100 | 1 | 3 | Red onion | Cebolla roja
+100 | 1 | 3 | Red onion | Cebolla morada
 200 | | 5 | Giant couscous or small pasta | Cuscús perla o pasta pequeña | giant couscous
 120 | ½ can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
 400 | 400 ml | 7 | Chicken stock | Caldo de pollo
@@ -596,7 +596,7 @@
 80 | 1 small | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
 60 | 60 ml | 6 | Red wine | Vino tinto
-200 | 200 g | 5 | Tomato passata | Tomate triturado
+200 | 200 g | 5 | Tomato passata | Tomate triturado (passata)
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
 1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -627,7 +627,7 @@
 12 | 1 bunch | 4 | Basil | Albahaca | basil, fresh
 0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
 8 | 2 clove | 3 | Garlic | Ajo
-500 | 500 g | 5 | Tomato passata | Tomate triturado
+500 | 500 g | 5 | Tomato passata | Tomate triturado (passata)
 3 | ¾ tsp p | 5 | Sugar | Azúcar
 55 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
 8 | 1¼ tsp p | 6 | Salt | Sal

@@ -1,7 +1,7 @@
 // Ready sets for a week at home: the content file, amounts for any number of people, the shopping list, one cook at one stove.
 import { describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
-import { BASE, SET_DAYS, amount, buyText, clock, fill, frac, session, shopping, type HomeData } from "../../src/core/home";
+import { manyStocks, BASE, SET_DAYS, amount, buyText, clock, fill, frac, session, shopping, type HomeData } from "../../src/core/home";
 const D = data as unknown as HomeData;
 const dishes = (id: string) => D.sets.find((s) => s.id === id)!.r.map((r) => D.r[r]);
 
@@ -22,8 +22,8 @@ describe("lemon and lime", () => {
 });
 
 describe("sets.json", () => {
-  it("has 30 sets of 3 dishes, all in both languages", () => {
-    expect(D.sets).toHaveLength(30); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(90);
+  it("has 34 sets of 3 dishes, all in both languages", () => {
+    expect(D.sets).toHaveLength(34); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(102);
     for (const s of D.sets) { expect(s.r).toHaveLength(3); for (const r of s.r) expect(D.r[r], r).toBeTruthy(); }
     for (const h of Object.values(D.r)) { expect(h.n.every(Boolean)).toBe(true); for (const s of h.s) expect(s[5] && s[6]).toBeTruthy(); for (const i of h.i) expect(i[5] && i[6]).toBeTruthy(); }
   });
@@ -71,6 +71,10 @@ describe("one cook, one oven", () => {
       // cooking together is faster than one dish after another
       expect(S.total).toBeLessThan(L.reduce((a, d) => a + session([d]).total, 0));
     }
+  });
+  it("says one stock is enough when a set asks for several, but never counts fish stock", () => {
+    const many = D.sets.filter((s) => manyStocks(shopping(s.r.map((r) => ({ dish: D.r[r], p: 4 }))).secs)).map((s) => s.id);
+    expect(many).toContain("comfort"); expect(many).not.toContain("fishmonday"); expect(many).not.toContain("vegbakes");
   });
   it("writes the clock", () => expect(clock(75)).toBe("1:15"));
 });

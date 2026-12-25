@@ -1,6 +1,8 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   import RecipeRow from "../ui/RecipeRow.svelte";
+  import HomeHits from "../ui/HomeHits.svelte";
+  import { who } from "../core/who.svelte";
   import Seg from "../ui/Seg.svelte";
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -26,8 +28,9 @@
   const arg = $derived(router.route.arg);
   const onlyFav = $derived(arg === "fav");
   const haveMode = $derived(arg === "have");
+  const useText = (h: { hit: number; miss: number }) => `${tx("Uses")} ${h.hit} ${tx("of")} ${pantry.v.length}` + (h.miss ? ` · ${h.miss} ${tx("more to get")}` : " · " + tx("nothing else to buy"));
   const onlyNew = $derived(arg === "new");
-  let drop = $state<Drop | null>(null);
+  let drop = $state<Drop | null>(); // undefined while it loads: its line is kept free
   latestDrop().then((d) => (drop = d));
   const newIds = $derived(drop ? new Set(drop.ids) : new Set<string>());
   let pq = $state("");
@@ -85,7 +88,8 @@
       <Button small icon="filter" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button></div>
     {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="Remove {pickName(i)}">{pickName(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
   {:else}
-  {#if drop && (coll < 0 && course < 0 && !onlyFav && !q.trim() || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>{/if}
+  {#if drop && (coll < 0 && course < 0 && !onlyFav && !q.trim() || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx("new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>
+  {:else if drop === undefined && coll < 0 && course < 0 && !onlyFav && !q.trim()}<div class="drop" aria-hidden="true" style:visibility="hidden">&nbsp;</div>{/if}
   {#if coll < 0 && course < 0 && !onlyFav && !q.trim()}<div class="chips">
     {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{tx(s.name)}</a>{/each}
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />{tx("Favourites")} {favs.v.length || ""}</a>
@@ -125,13 +129,15 @@
   {#if haveMode}
     {#if !pantry.v.length}<Empty art="search" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
     {:else}
+      {#if who.home}<HomeHits ids={haves.map((h) => h.r.id)} note={(id) => { const h = haves.find((x) => x.r.id === id); return h ? useText(h) : ""; }} />{/if}
       <p class="count note">{haves.length.toLocaleString("en")} {tx(haves.length === 1 ? "recipe" : "recipes")} {tx("use your products")}</p>
       {#if haves.length}
-        <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow dense r={h.r} hint={`${tx("Uses")} ${h.hit} ${tx("of")} ${pantry.v.length}` + (h.miss ? ` · ${h.miss} ${tx("more to get")}` : " · " + tx("nothing else to buy"))} />{/each}</div>
+        <div class="list group">{#each haves.slice(0, shown) as h (h.r.id)}<RecipeRow dense r={h.r} hint={useText(h)} />{/each}</div>
         {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{haves.length - shown})</Button></div>{/if}
       {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
   {:else if browsing}
+    {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} />{/if}
     <p class="count note">{list.length.toLocaleString("en")} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} />{/each}</div>

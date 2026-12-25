@@ -13,7 +13,7 @@
 > 6+0 1,2,3,4,7 | Toast the oats in a dry pan for 4 minutes and let them cool. Mash the dates with the honey, salt and peanut butter to a sticky paste. | Tuesta la avena en una sartén seca 4 minutos y deja que se enfríe. Aplasta los dátiles con la miel, la sal y la crema de cacahuete hasta hacer una pasta pegajosa.
 > 6+0 1,5,6 | Work in the oats and chopped peanuts. Press the mix 2 cm deep into a lined tin. Melt the chocolate, drizzle it over and chill for 2 hours. Cut {4} bars. | Incorpora la avena y los cacahuetes picados. Aprieta la masa en un molde con papel, 2 cm de alto. Derrite el chocolate, échalo en hilos por encima y enfría 2 horas. Corta {4} barritas.
 @ One bar for each person. | Una barrita por persona.
-! Keep them in a closed box in the fridge. | Guárdalas en una caja cerrada en la nevera.
+! Keep them in a closed box in the fridge. Dark chocolate often contains soy: check the label. | Guárdalas en una caja cerrada en la nevera. El chocolate negro suele llevar soja: revisa la etiqueta.
 
 === spinachfilo | 41b48687 | khachapuri | Spinach and feta filo pie | Pastel de filo con espinacas y feta
 250 | | 3 | Spinach | Espinacas

@@ -6,7 +6,8 @@ Source format, " | " between English and Spanish:
 
   %% id | Name | Nombre | what is in it EN | ES
   %% @breakfast, %% @sweet, %% @side: the recipes after it belong to no set; a side has "-" for the card id (cooked that evening, tools/sets/sides.map says with what)
-  === slug | card id | drawing in img/dish | Name | Nombre | fz60   (fz60: freezer days when the card gives none; say why in NOTES.md)
+  === slug | card id | drawing in img/dish | Name | Nombre | fz60   (fz60: freezer days when the card gives none; say why in NOTES.md;
+      kp72: hours it keeps, for a dry thing whose card gives a time that is not a fridge time; the card's own text must say it)
   grams | amount flags | shop section 0-7 | Ingredient | Ingrediente | name for tools/nutrition.py (if not the English one; "+12" after it adds an allergen)
         amount: "2", "1 large", "2 tbsp", "1 can", "350 ml" or empty (grams only)
         flags: p = most homes have it, e = goes in on the evening, d = drained weight
@@ -55,7 +56,7 @@ def parse():
                 if not grp: st = {"id": a[0], "n": a[1:3], "x": a[3:5], "r": []}; sets.append(st)
             elif s.startswith("=== "):
                 a = [x.strip() for x in s[4:].split(" | ")]
-                cur = {"id": a[1], "k": a[0], "art": a[2], "n": a[3:5], "i": [], "s": [], "e": None, "d": None, "l": None, "_nu": [], "_at": at, "_fz": int(a[5][2:]) if len(a) > 5 else 0}
+                cur = {"id": a[1], "k": a[0], "art": a[2], "n": a[3:5], "i": [], "s": [], "e": None, "d": None, "l": None, "_nu": [], "_at": at, "_fz": next((int(x[2:]) for x in a[5:] if x.startswith("fz")), 0), "_kp": next((int(x[2:]) for x in a[5:] if x.startswith("kp")), 0)}
                 if grp == "side": sides[a[0]] = cur
                 else:
                     recs[a[1]] = cur
@@ -84,6 +85,10 @@ def parse():
 def main():
     D = json.load(open(os.path.join(ROOT, "index.json"), encoding="utf-8")); R = {r[0]: r for r in D["r"]}
     sets, recs, sides = parse()
+    STORE = {}   # what the card itself says about keeping, only for the recipes with kp
+    want = {c["id"] for c in recs.values() if c["_kp"]}
+    for f in glob.glob(os.path.join(ROOT, "r/*.json")) if want else []:
+        j = json.load(open(f, encoding="utf-8")); STORE.update({k: j[k].get("st", "") for k in want & set(j)})
     usual = {}   # dish slug -> its sides, the usual one first (tools/sets/sides.map)
     for ln in open(os.path.join(ROOT, "tools/sets/sides.map"), encoding="utf-8"):
         if ":" in ln and ln[0] != "#": k, v = ln.split(":"); usual[k.strip()] = v.split()
@@ -103,6 +108,7 @@ def main():
             n, _, extra = n.partition(" +")   # "dried apricots +12": an allergen the product usually has, though the plain food has none
             v = look(n)
             if v is None: errs.append(f"{at}: add to tools/nutrition.py: {n}"); continue
+            if set(v[3]) & FISH and x[4] not in (1, 5, 7) and "sauce" not in x[5].lower(): errs.append(f"{at}: {x[5]} belongs to the fish counter, section 1")
             k = x[0] / 400 * (0.7 if "bone-in" in n else 0.55 if "hock" in n else 1)
             for j in range(3): tot[j] += v[j] * k
             al |= set(v[3]) | ({int(extra)} if extra else set()); diet = min(diet, v[4])
@@ -114,17 +120,26 @@ def main():
         if side: c["fz"] = 0; continue
         c["fz"] = r[13][2] or c["_fz"]
         if r[13][2] and c["_fz"]: errs.append(f"{at}: the card has its own freezer time")
-        if c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1], 120)   # with meat in it: two days, like the dinners
+        if c["_kp"]:
+            m = re.search(r"(\d+) (h|days?|weeks?)\b", STORE.get(c["id"], "")); says = int(m[1]) * {"h": 1, "d": 24, "w": 168}[m[2][0]] if m else 0
+            if says != c["_kp"] or not c.get("c") or not c["l"]: errs.append(f"{at}: kp{c['_kp']}, but the card says {STORE.get(c['id'])!r}, or there is no ! line")
+            c["kp"] = c["_kp"]
+        elif c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1], 120)   # with meat in it: two days, like the dinners
         elif c["k"] in usual: c["sd"] = usual[c["k"]]
-        if r[13][0] != 2 or r[13][1] < 48: errs.append(f"{at}: the card does not keep 48 h")
+        if not c["_kp"] and (r[13][0] != 2 or r[13][1] < 48): errs.append(f"{at}: the card does not keep 48 h")
         if r and set(r[7]) ^ al: print(f"  {c['k']}: allergens card {r[7]} home {sorted(al)}")
         if r and r[8] and not 0.75 < c["nu"][3] / r[8] < 1.33: print(f"  {c['k']}: kcal card {r[8]} home {c['nu'][3]}")
+    one = {}   # the same product stands in one section of the shopping list and has one Spanish name
+    for c in [*recs.values(), *sides.values()]:
+        for x in c["i"]:
+            a = one.setdefault(x[5], (x[4], x[6], c["_at"]))
+            if a[:2] != (x[4], x[6]): errs.append(f"{c['_at']}: {x[5]}: section {x[4]}, {x[6]!r}, but at {a[2]} section {a[0]}, {a[1]!r}")
     for s in sets:
         if len(s["r"]) != 3: errs.append(f"{s['id']}: a set is three dishes")
         for rid in s["r"][:2]:
             if rid in recs and not recs[rid].get("fz"): errs.append(f"{s['id']}: {recs[rid]['k']} must freeze")
     if errs: raise SystemExit("\n".join(errs))
-    for c in [*recs.values(), *sides.values()]: c.pop("_nu"); c.pop("_at"); c.pop("_fz"); c.pop("id")
+    for c in [*recs.values(), *sides.values()]: c.pop("_nu"); c.pop("_at"); c.pop("_fz"); c.pop("_kp"); c.pop("id")
     out = json.dumps({"sets": sets, "r": recs, "sd": sides}, ensure_ascii=False, separators=(",", ":")) + "\n"
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     if "--check" in sys.argv:

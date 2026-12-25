@@ -45,7 +45,9 @@ export const eat = new Persisted<Eat>(KEYS.eat, NO_EAT);
 eat.v = cleanEat(eat.v);
 
 /** The ready sets and home recipes, once a screen or the week needs them. */
-class Home { d = $state.raw<HomeData | null>(null); async load() { return (this.d ||= await loadHome()); }
+class Home { d = $state.raw<HomeData | null>(null); failed = $state(false); async load() { try { return (this.d ||= await loadHome()); } catch (e) { this.failed = true; throw e; } }
+  /** The dishes are here, or will not come: what stands under them can be drawn without jumping down later. */
+  get ready() { return !!this.d || this.failed; }
   bySlug(k: string) { const e = Object.entries(this.d?.r || {}).find(([, x]) => x.k === k), s = this.d?.sd[k]; return e ? { id: e[0], dish: e[1] } : s ? { id: "", dish: s } : null; } }
 export const home = new Home();
 if (wk.v.items.some((x) => x.s)) home.load().catch(() => {});

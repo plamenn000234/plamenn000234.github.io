@@ -5,7 +5,7 @@
 
 === bokho | 399e73ae | hotpot | Vietnamese beef stew with lemongrass | Guiso vietnamita de ternera con hierba limón | fz60
 800 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin
-20 | 4 tsp | 6 | Fish sauce | Salsa de pescado | fish sauce
+20 | 4 tsp | 5 | Fish sauce | Salsa de pescado | fish sauce
 10 | 2 tsp p | 5 | Sugar | Azúcar
 2 | 1 tsp | 6 | Five-spice powder | Cinco especias chinas en polvo | five-spice powder
 12 | 3 clove | 3 | Garlic | Ajo
@@ -45,11 +45,11 @@
 
 === gingerchicken | aeda27af | wok | Vietnamese ginger and caramel chicken | Pollo vietnamita con jengibre y caramelo
 800 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
-28 | 1½ tbsp | 6 | Fish sauce | Salsa de pescado | fish sauce
+28 | 1½ tbsp | 5 | Fish sauce | Salsa de pescado | fish sauce
 45 | 3½ tbsp p | 5 | Sugar | Azúcar
 35 | 1 large | 3 | Shallot | Chalota | shallots
 12 | 3 clove | 3 | Garlic | Ajo
-1.5 | ½ tsp p | 6 | Black pepper | Pimienta negra
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 60 | 10 cm | 3 | Ginger | Jengibre
 18 | 4 tsp p | 6 | Sunflower oil | Aceite de girasol
 200 | 200 ml | 5 | Coconut water | Agua de coco | coconut water
@@ -127,7 +127,7 @@
 
 === tarragonchicken | ad6b3821 | herb | Mustard chicken with tarragon | Pollo a la mostaza con estragón
 800 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
-40 | 2½ tbsp | 6 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+40 | 2½ tbsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 30 | 2 tbsp | 6 | Wholegrain mustard | Mostaza en grano | wholegrain mustard +12
 8 | 2 clove | 3 | Garlic | Ajo
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -180,6 +180,7 @@
 > 1+20 o180 | Take off the foil and bake for 20 minutes more, until golden and a knife goes in easily. Rest it for 10 minutes. | Quita el papel y hornea 20 minutos más, hasta que se dore y un cuchillo entre con facilidad. Déjalo reposar 10 minutos.
 @ Cut into squares and reheat in the oven at 170 °C for about 15 minutes, until hot in the middle. | Corta en cuadrados y recalienta en el horno a 170 °C unos 15 minutos, hasta que esté caliente en el centro.
 + Green salad | Ensalada verde
+! Gruyère is made with animal rennet. For vegetarians use a cheddar marked vegetarian. | El gruyer se elabora con cuajo animal. Para vegetarianos, usa un cheddar que lo indique en la etiqueta.
 
 %% budget | Cheaper cuts, big pots | Cortes baratos, ollas grandes | Beans with sausage, cabbage soup and chicken legs | Alubias con salchicha, sopa de col y muslos de pollo
 
@@ -202,6 +203,7 @@
 > 3+20 1,11,12,13 | Rinse the beans and add them. Simmer for 20 minutes. Season with the marjoram, sugar and salt and take out the bay leaves. | Enjuaga las alubias y añádelas. Cuece a fuego lento 20 minutos. Sazona con la mejorana, el azúcar y la sal y retira el laurel.
 @ Reheat in a pan with a little water until it bubbles for a few minutes. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos.
 + Rye bread | Pan de centeno
+! Sausages differ: check the pack for gluten, milk, mustard and celery. | Cada marca de salchichas es distinta: mira en el envase si llevan gluten, leche, mostaza o apio.
 
 === shchi | b643e3b5 | soup | Sauerkraut and beef soup | Sopa de chucrut con ternera
 350 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin

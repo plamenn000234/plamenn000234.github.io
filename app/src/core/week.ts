@@ -69,6 +69,8 @@ export function suggestDays(r: Recipe, items: WeekItem[], find: (id: string) => 
 export interface WeekDish { r: Recipe; d: Detail | null; days: number[] }
 export type TaskKind = "start" | "thaw" | "ahead" | "cook" | "finish" | "warm";
 /** `day` can be -1 or -2: a brine or a soak that starts before the cooking day. `g` = portions this task makes or serves. */
+/** The heading over the jobs of an ordinary day: what is on the plate, or what is left to do for tomorrow. */
+export const dayTitle = (t: Pick<WeekTask, "k" | "kind">[], done: Set<string>, late: boolean) => { const l = t.filter((x) => !done.has(x.k)); return !l.length ? "Done for today" : l.every((x) => x.kind === "thaw") ? "For tomorrow" : late ? "Tonight" : "Eat today"; };
 export interface WeekTask { k: string; day: number; kind: TaskKind; r: Recipe; n: number; what: string[]; min: number; box?: { fridge: number; freezer: number } }
 
 /** The card's own batch size in a part's name ("BRAISE · 10 PORTIONS") says nothing about this week's portions. */

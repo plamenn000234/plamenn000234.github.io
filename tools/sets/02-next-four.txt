@@ -30,7 +30,7 @@
 160 | | 3 | Mushrooms | Champiñones
 28 | 3½ tbsp p | 5 | Flour | Harina | wheat flour
 120 | 120 ml | 2 | Milk | Leche | milk
-8 | 1½ tsp | 6 | Dijon mustard | Mostaza de Dijon
+8 | 1½ tsp | 5 | Dijon mustard | Mostaza de Dijon
 6 | 1 bunch | 4 | Tarragon, small bunch | Estragón, manojo pequeño | tarragon, fresh
 600 | 2 large | 3 | Sweet potatoes | Boniatos | sweet potatoes
 0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
@@ -151,7 +151,7 @@
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 16 | 4 tsp p | 5 | Brown sugar | Azúcar moreno
 15 | 1 tbsp p | 6 | Cider vinegar | Vinagre de sidra
-20 | 3½ tsp | 6 | Dijon mustard | Mostaza de Dijon
+20 | 3½ tsp | 5 | Dijon mustard | Mostaza de Dijon
 50 | 2 slice | 5 | Gingerbread loaf or rye bread | Pan de especias o pan de centeno | gingerbread
 1 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
@@ -213,7 +213,7 @@
 500 | 5 | 3 | Ripe tomatoes | Tomates maduros | tomatoes
 300 | 2 large | 3 | Onions | Cebollas | onion
 15 | 3 clove | 3 | Garlic | Ajo
-40 | 2 tbsp | 6 | Chipotle in adobo | Chipotle en adobo
+40 | 2 tbsp | 5 | Chipotle in adobo | Chipotle en adobo
 400 | 400 ml | 7 | Chicken stock | Caldo de pollo
 20 | 1½ tbsp p | 6 | Sunflower oil | Aceite de girasol
 1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
@@ -238,7 +238,7 @@
 120 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
 120 | 1 | 3 | Green pepper | Pimiento verde | green pepper
 10 | 2 clove | 3 | Garlic | Ajo
-200 | 200 g | 5 | Tomato passata | Tomate triturado
+200 | 200 g | 5 | Tomato passata | Tomate triturado (passata)
 60 | 60 ml | 6 | White wine | Vino blanco
 40 | | 5 | Green olives, pitted | Aceitunas verdes sin hueso | green olives
 12 | 1 tbsp | 5 | Capers | Alcaparras
@@ -256,7 +256,7 @@
 + White rice and black beans | Arroz blanco y frijoles negros
 
 === blackbean | 7dbff2f0 | bowlfood | Black bean soup with lime | Sopa de frijoles negros con lima
-480 | 2 can d | 5 | Black beans | Frijoles negros | black beans, cooked
+480 | 2 can d | 5 | Black beans | Alubias negras (frijoles) | black beans, cooked
 100 | 1 | 3 | Onion | Cebolla
 80 | 1 small | 3 | Green pepper | Pimiento verde | green pepper
 8 | 2 clove | 3 | Garlic | Ajo

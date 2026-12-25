@@ -90,3 +90,28 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - gulyas: 1.2 times the card's 350 ml.
 - revithada: canned chickpeas, so 1 hour 15 minutes at 170 °C instead of 4 hours at 150 °C; a tenth less oil.
 - chickenbarley: a quarter more chicken than the card; bread beside it instead of rye croutons.
+
+## Nordic, German, Filipino, fish without meat (10-north-fish.txt), 24.12.2026
+
+- Freezer: the cards of karjalan, kjottkaker, kohlrouladen, caldereta and afritada say nothing about it. `fz60` = 2 months at −18 °C, from the cold storage chart of foodsafety.gov (soups and stews 2 to 3 months, cooked meat 2 to 6 months).
+- karjalan: beef and pork without the lamb, 200 g of raw meat a head (the card has 283 g, so 640 kcal there and 463 here); 3 hours for 3 cm cubes, the card bakes 4 cm cubes for 4 hours. Ground allspice and pepper instead of whole.
+- kjottkaker: no brown cheese in the gravy and no pea stew (the peas soak overnight); 150 g of mince a head, as on the card.
+- lohikeitto, haddockchowder: cooked fish keeps two days, so both sit on Monday and Tuesday lunch.
+- pfeffer: a little less onion than beef; oil for lard. The gherkin is only a serving idea.
+- kohlrouladen: the head is boiled whole for 10 minutes, eight leaves; a cocktail stick for the string.
+- caldereta: passata from one 700 g bottle shared with afritada. The pâté is taken as pork.
+- afritada: boneless thighs, only green pepper (the red one goes into caldereta), so 25 minutes and not 40.
+- ginataang: green beans for yardlong beans, 75 g of prawns a head (the card has 50 g), one can of coconut milk.
+- funghi: dried sheets and a white sauce made in the pan; garlic added.
+- enchiladas: canned tomatoes, chipotle and cumin for the ancho and guajillo salsa, feta for queso fresco. The card freezes them raw for a month; here they are baked first, the 30 days stay.
+
+## Breakfasts, a snack and two sweet things (11-breakfast-snacks.txt), 24.12.2026
+
+- granola: 57 g a portion (the card has 40 g), no vanilla. `kp504` = the three weeks on the card, dry in a closed jar. 12 (sulphites) added for the raisins.
+- carrotmuffins: a quarter of the card's batch in 8 small cases instead of 5 big ones, so 20 minutes; no vanilla. `kp72` = the card's 72 hours in a closed box.
+- eggbake: baked in a dish at 170 °C, the card uses a combi oven at 160 °C; same 75 °C in the middle.
+- gfmuffins: 8 small cases; no xanthan gum, because flour mixes from the shop usually have it. One temperature instead of two.
+- quinoaporridge: berries and seeds go on when it is eaten.
+- hummus: a can of chickpeas, no soaking.
+- carrotcake: a tenth of the card's cake and frosting with one whole egg, no nutmeg and vanilla. Ordinary sugar only.
+- oatballs: a quarter of the batch, two a head (the card's portion is one, 30 g).

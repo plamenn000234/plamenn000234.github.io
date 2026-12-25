@@ -11,7 +11,8 @@
   import WeekDishes from "../ui/WeekDishes.svelte";
   import WeekShop from "../ui/WeekShop.svelte";
   import { router } from "../core/router.svelte";
-  import { wk, edit, loadWeek, newWeek, cookAgain, home } from "../core/weekState.svelte";
+  import { wk, edit, loadWeek, newWeek, cookAgain, eat, home } from "../core/weekState.svelte";
+  import { fitSets } from "../core/eat";
   import { dayOf, offset, plainName, type WeekDish } from "../core/week";
   const w = $derived(wk.v);
   home.load().catch(() => {});
@@ -35,8 +36,8 @@
     {#if L?.length}<div class="lk"><p class="note">{tx("Star what you would cook again. It comes first when you swap a dish.")}</p>{#each L as { r } (r.id)}<button aria-pressed={favs.v.includes(r.id)} onclick={() => toggleFav(r.id)}><span>{plainName(r)[0]}</span><Icon name="star" size={22} /></button>{/each}</div>{/if}</section>{/if}
 
   {#if !has || view === 1}
-    {#if !has && home.d}{@const d = home.d}<section class="first"><div class="sec-h"><h2>{tx("Start with a ready set")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each d.sets.slice(0, 4) as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
-    <WeekDishes onfirst={() => (view = 1)} />
+    {#if !has && home.d}{@const d = home.d}{@const S = fitSets(d, eat.v).slice(0, 4)}{#if S.length}<section class="first"><div class="sec-h"><h2>{tx("Start with a ready set")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each S as { s } (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}{/if}
+    {#if has || home.ready}<WeekDishes onfirst={() => (view = 1)} />{/if}
     {#if has}<div class="acts nw"><Button href="#sets">{tx("Ready sets")}</Button><Button onclick={fresh}>{tx(arm ? "Tap again to clear" : "New week")}</Button></div>{/if}
   {:else if view === 0}{#if L}<WeekPlan {L} onshop={() => show(2)} />{:else}<div class="skel"></div>{/if}
   {:else}<WeekShop />{/if}
@@ -44,7 +45,7 @@
 <style>
   .set { display: grid; grid-template-columns: auto minmax(0, 190px); gap: 16px; align-items: end; justify-content: start; margin-top: 8px; --sunk: var(--fr-2); --raised: var(--fr); --sh-1: 0 0 0 0; color-scheme: dark; }
   .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--fr-ink); font-size: 15.5px; text-align: left; } .sum b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .first { margin-bottom: 14px; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+  .first { margin-bottom: 14px; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (min-width: 1060px) { .gr > :global(:nth-child(4)) { display: none; } }
   .nw { margin-top: 24px; } .segw { margin: 0 0 12px; } .ov { display: grid; gap: 10px; justify-items: start; padding: 18px 20px 20px; margin-bottom: 20px; max-width: 720px; } .ov h2 { font: 800 26px/1 var(--f-mark); }
   .ovb { display: flex; flex-wrap: wrap; gap: 10px; } .lk { justify-self: stretch; margin-top: 8px; } .lk button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 8px 0; border: 0; background: none; box-shadow: inset 0 1px 0 var(--hair); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; } .lk button :global(svg) { flex: none; color: var(--muted); } .lk [aria-pressed="true"] :global(svg) { color: var(--ink); fill: currentColor; }
   .skel { height: 240px; border-radius: var(--r); background: var(--sunk); }

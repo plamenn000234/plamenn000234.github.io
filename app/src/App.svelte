@@ -25,6 +25,7 @@
     Prep: () => import("./screens/Prep.svelte"),
     Week: () => import("./screens/Week.svelte"),
     Sets: () => import("./screens/Sets.svelte"),
+    Dinners: () => import("./screens/Dinners.svelte"),
     SetPage: () => import("./screens/SetPage.svelte"),
     HomeDish: () => import("./screens/HomeDish.svelte"),
     Session: () => import("./screens/Session.svelte"),
@@ -127,6 +128,7 @@
   {:else if rt.view === "week"}{#key day.v}<Lazy load={L.Week} />{/key}
   {:else if rt.view === "slist"}{#key rt.arg}<Lazy load={L.SharedList} id={rt.arg} />{/key}
   {:else if rt.view === "sets"}<Lazy load={L.Sets} />
+  {:else if rt.view === "dinners"}<Lazy load={L.Dinners} />
   {:else if rt.view === "set"}{#key rt.arg + day.v}<Lazy load={L.SetPage} id={rt.arg} />{/key}
   {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}
   {:else if rt.view === "session"}{#key rt.arg}<Lazy load={L.Session} id={rt.arg} />{/key}
