@@ -28,28 +28,39 @@ export interface Format { id: string; name: string; line: string; style: Style; 
 export const FORMATS: Format[] = [
   { id: "wedding", name: "Wedding buffet", line: "Starters, salads, 3 mains, sides, sweet table", style: "buffet", counts: { cold: 4, salad: 2, main: 3, vmain: 1, side: 3, dessert: 3 }, prefer: ["Buffet", "Plated Banquet & Wedding"] },
   { id: "plated", name: "Plated dinner", line: "Starter, soup, choice of 2 mains, dessert", style: "plated", counts: { cold: 1, soup: 1, main: 2, vmain: 1, side: 2, dessert: 1 }, prefer: ["Plated Banquet & Wedding", "Modern Fine Dining", "Modern Bistro"] },
-  { id: "canape", name: "Canapé reception", line: "Cold, hot and sweet bites", style: "canape", counts: { cold: 8, bowl: 4, dessert: 2 }, prefer: ["Canapés", "Bowl Food & Flying Dishes"] },
+  { id: "canape", name: "Canapé reception", line: "Cold, hot and sweet bites", style: "canape", counts: { cold: 8, bowl: 4, dessert: 2 }, cui: -1, prefer: ["Canapés", "Bowl Food & Flying Dishes"] },
   { id: "lunch", name: "Business lunch", line: "Soup, salads, 2 mains, sides", style: "buffet", counts: { soup: 1, salad: 2, main: 2, vmain: 1, side: 2, dessert: 2 }, prefer: ["Buffet", "Coffee Breaks & Conference"] },
-  { id: "coffee", name: "Coffee break", line: "Savoury, sweet, drinks", style: "canape", counts: { bread: 2, dessert: 3, drink: 2 }, prefer: ["Coffee Breaks & Conference", "Afternoon Tea", "Pâtisserie Boutique"] },
+  { id: "coffee", name: "Coffee break", line: "Savoury, sweet, drinks", style: "canape", counts: { bread: 2, dessert: 3, drink: 2 }, cui: -1, prefer: ["Coffee Breaks & Conference", "Afternoon Tea", "Pâtisserie Boutique"] },
   { id: "iftar", name: "Iftar buffet", line: "Soup, mezze, mains, sides, sweets", style: "buffet", counts: { soup: 1, cold: 4, main: 3, vmain: 1, side: 3, dessert: 3 }, need: { halal: true, noPork: true }, cui: 5, prefer: ["Iftar & Halal Buffet", "Middle Eastern"] },
 ];
 
 // course tags (constants.ts COURSES): 0 breakfast, 1 starters, 2 salads, 3 soups, 4 mains, 5 sides, 6 sauces, 7 bases, 8 desserts, 9 bread, 10 drinks
 const COURSE: Record<Slot, number> = { cold: 1, salad: 2, soup: 3, main: 4, vmain: 4, side: 5, bowl: 4, dessert: 8, bread: 9, drink: 10 };
 // collections that are not dishes for a guest's plate
-const SKIP_F = /^(Butchery & Yield Tests|Prep & Mise en Place|Texture-Modified Meals|Sugar & Chocolate Décor|Fermentation & Pickling|Breakfast Preserves|House Dairy & Cheese-Making|Salumi & Dry-Curing|Stocks, Fonds|Fine Dining Components|Zero-Waste|Butchery)/;
+const SKIP_F = /^(Butchery & Yield Tests|Prep & Mise en Place|Texture-Modified Meals|Sugar & Chocolate Décor|Fermentation & Pickling|Breakfast Preserves|House Dairy & Cheese-Making|Salumi & Dry-Curing|Stocks, Fonds|Fine Dining Components|Zero-Waste|Butchery|Kids Menu|Meal Prep & Grab|Room Service|Ski Lunches|Hot Pot)/;
+// the same for subsections: pickles, noodles for a bowl, syrups for the bar, setup sheets, children's parties
+const SKIP_SUB = /^(Pickles, Chutneys|Vinegar Pickles|House Noodles|House Syrups|Shrubs|Broths & Tare|Hot Pot Broths|Service & Specs|Accompaniments|Halloween|Bases |Flour Blends|Techniques & Components|Components|Condiments, Sides & Counter|Fish Prep|Stocks|Working Lunch Boxes|Cheese & Stations)/;
+const NOT_COURSE = /^(Batch|Staff Meal|Sandwich Side|Anko)\b|\b(pickles?|pickled|chutney|relish|piccalilli|kimchi|set-?up|break station|plan|scratchings?)\b/i;
+// a rice, pasta or dumpling dish is a course of its own, not something beside the meat
+const OWN_COURSE = /\b(risott[oi]|gnocchi|paellas?|arroces|pasta|lasagn[ea]|pierogi|dumplings?|pancakes?)\b/i;
+// brains, tripe, kidneys, snails: for guests who ask for them, so they come up last
+const OFFAL = /\b(brains?|sweetbreads?|tripe|intestines?|offal|kidneys?(?! bean)|tongue|(chicken|duck|lamb|ox|beef|veal) hearts?|hearts? (&|ragout)|lung|gizzards?|snails?|trotters?|pig's (ear|head|trotter)s?|calf's head|head cheese|blood sausage|jellied eels)\b/i;
 const NOT_DISH = /\b(oil|sauce|dressing|vinaigrette|for \d+|by shape|gel|tuile|crumb|soil|dust|powder|glaze|coulis|syrup|ganache|garnish|decor|décor|base|dough|batter|stock|brine|cure|spice mix|seasoning|filling)\b/i;
 const HANDHELD = /\b(sandwich|burger|club|toastie|wrap|panini|hot dog|sub)\b/i;
-const PORK = /\b(pork|bacon|ham|gammon|black pudding|lard|lardo|pancetta|prosciutto|chorizo|salami|guanciale|speck|jam[oó]n|mortadella|nduja|coppa|sobrasada|chashu|kielbasa)\b/i;
-const NOT_PORK = /\b(chicken|turkey|beef|veal|duck) (ham|bacon)|mallard/i;
-const ALCOHOL = /\b(wine|beer|brandy|rum|vodka|whisk(e)?y|cognac|liqueur|sherry|marsala|calvados|grappa|sake|mirin|kirsch|gin|madeira|vermouth|cider|rakia|ouzo|tequila|amaretto|champagne|prosecco|armagnac|stout|ale|lager|shaoxing|limoncello|campari|aperol|chartreuse|pisco|absinthe|prošek|punsch|alchermes|cointreau|grand marnier|bourbon whiskey)\b/i;
-const NOT_ALCOHOL = /vinegar|non-alcoholic|ginger (ale|beer)|bourbon vanilla|flavouring/i;
+// Names of products (English). A sausage is pork unless its name says otherwise.
+const PORK = /\b(pork|bacon|ham|gammon|black pudding|lard|lardo|pancetta|prosciutto|chorizo|salami|guanciale|speck|jam[oó]n|mortadella|nduja|coppa|sobrasada|chashu|kie[lł]basa|klobasa|sausages?|saucisson|frankfurters?|chipolatas?|bratwurst|bockwurst|blutwurst|andouill\w*|chouri[cç]o|lingui[cç]a|calabresa|alheira|morcilla|karvavitsa|kaszanka|lukanka|kulen|pepperoni|soppressata|cotechino|leberk[äa]se|lomo|pigs?|boar|hog casings?|caul fat)\b|^liver p[âa]t/i;
+const NOT_PORK = /\b(chicken|turkey|beef|veal|duck|lamb|venison|vegan|vegetarian|merguez|sujuk|sudzhuk)\b.*\b(ham|bacon|sausages?|frankfurters?|caul fat)\b|mallard/i;
+const ALCOHOL = /\b(wine|beer|brandy|rum|vodka|whisk(e)?y|cognac|liqueur|sherry|marsala|calvados|grappa|sake|mirin|kirsch|gin|madeira|vermouth|cider|rakia|ouzo|tequila|mezcal|amaretto|champagne|prosecco|cava|armagnac|stout|ale|lager|shaoxing|limoncello|campari|aperol|chartreuse|pisco|absinthe|pro[sš]ek|punsch|alchermes|cointreau|triple sec|grand marnier|bourbon|port|bitters|bitter orange aperitif|advocaat|pernod|pastis|cacha[cç]a|cr[eè]me de cassis|falernum|aquavit|soju)\b/i;
+const NOT_ALCOHOL = /vinegar|non-alcoholic|alcohol-free|ginger (ale|beer)|bourbon vanilla|flavouring/i;
+const GELATINE = /\bgelatine?\b/i;
 
 /** Seeded random numbers, so "Shuffle" gives a new menu and the same seed gives the same menu (tests). */
 export function rng(seed: number) { let a = seed >>> 0 || 1; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 export function hasPork(r: Recipe, prod: string[]) { return r.tg[1] === 1 || r.lines.some(([p]) => PORK.test(prod[p] || "") && !NOT_PORK.test(prod[p] || "")); }
 export function hasAlcohol(r: Recipe, prod: string[]) { return r.lines.some(([p]) => { const n = prod[p] || ""; return ALCOHOL.test(n) && !NOT_ALCOHOL.test(n); }); }
+/** Most gelatine is made from pork; the pack says which. */
+export function hasGelatine(r: Recipe, prod: string[]) { return r.lines.some(([p]) => GELATINE.test(prod[p] || "")); }
 const isGF = (r: Recipe) => !r.algs.includes(1);
 // the same dish twice is two cards with one head name ("Shopska Salad"); a generic head ("Canapé") counts by its full name
 let GEN: { R: Recipe[]; s: Set<string> } | null = null;
@@ -61,26 +72,42 @@ function dkey(r: Recipe, R: Recipe[]) {
 export function shownName(r: Recipe, R: Recipe[]): string { return dkey(r, R) === r.t.toLowerCase() ? r.t : (r.s || r.name.split(" · ")[1] || r.t); }
 const isVeg = (r: Recipe) => r.diet >= 1;
 
+// What a buffet guest takes in all, by part of the table (Learn, "Buffet sizing": salads 200 g, soup 110 ml, desserts 132 g, bread 84 g)
+const TABLE: [Slot[], number, number][] = [[["cold", "salad"], 200, 40], [["main", "vmain"], 360, 70], [["side"], 180, 50], [["soup"], 110, 60], [["bowl"], 160, 50], [["dessert"], 132, 40], [["bread"], 84, 30], [["drink"], 400, 150]];
+/** Grams per guest of one dish on a buffet: the more dishes stand beside it, the less of each one. Never more than a portion. */
+export function buffetGrams(p: Pick, menu: Pick[]): number {
+  const [slots, all, least] = TABLE.find((x) => x[0].includes(p.slot))!;
+  const g = Math.max(least, Math.min(p.slot === "drink" ? 250 : 180, all / Math.max(1, menu.filter((x) => slots.includes(x.slot)).length)));
+  return Math.min(p.r.pg || 1e9, Math.round(g / 5) * 5);
+}
+
 /** Can this card stand in this place of the menu at all (before cuisine and taste)? */
 export function fits(r: Recipe, slot: Slot, b: Brief, lib: Lib) {
   if (r.mine || r.semi) return false;
   const f = lib.folders[r.f] || "";
   if (SKIP_F.test(f)) return false;
-  if (r.tg[0] !== COURSE[slot]) return false;
+  // small bowls are served as hot bites whatever their course tag says, never as a cold starter
+  const bowl = /^Bowl Food/.test(f) && (r.tg[0] === 1 || r.tg[0] === 4);
+  if (slot === "bowl" ? !bowl && r.tg[0] !== COURSE.bowl : r.tg[0] !== COURSE[slot] || (bowl && slot === "cold")) return false;
+  if (SKIP_SUB.test(r.sub) || (slot !== "drink" && NOT_COURSE.test(r.t))) return false;
   const canape = b.style === "canape", pg = r.pg || 0, grams = !r.pu || r.pu === "g";
   if (slot !== "drink" && NOT_DISH.test(r.sub + " " + r.t)) return false;
   if (b.need.noNuts && r.algs.some((a) => a === 8 || a === 5)) return false;
   if ((b.need.noPork || b.need.halal) && hasPork(r, lib.prod)) return false;
   if (b.need.halal && hasAlcohol(r, lib.prod)) return false;
   switch (slot) {
-    case "main": if (isVeg(r) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
-    case "vmain": if (!isVeg(r) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
-    case "side": if (!isVeg(r)) return false; break;
+    case "main": if (isVeg(r) || /Starters/.test(r.sub) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
+    case "vmain": if (!isVeg(r) || /Starters/.test(r.sub) || HANDHELD.test(r.t + " " + r.sub) || (grams && pg > 0 && pg < 110)) return false; break;
+    case "side": if (!isVeg(r) || OWN_COURSE.test(r.sub + " " + r.t)) return false; break;
     case "bowl": if (grams && pg > 160) return false; break;
-    case "cold": if (canape ? (grams && pg > 45) || /^Cheese Course/.test(f) : grams && (pg > 200 || (pg > 0 && pg < 40))) return false; break;
-    case "soup": if (grams && pg > 450) return false; break;
-    case "dessert": if (canape ? grams && pg > 70 : grams && pg > 0 && pg < 40) return false; break;
+    case "cold": if (canape ? (grams && pg > 45) || /^Cheese Course/.test(f) : grams && (pg > 200 || (pg > 0 && pg < (b.style === "plated" ? 70 : 40)))) return false; break;
+    case "soup": if (grams && (pg > 450 || (!canape && pg > 0 && pg < 150))) return false; break;
+    case "dessert": if (canape ? (grams && pg > 70) || /ice cream|sorbet|gelato|frozen/i.test(f + r.sub + r.t) : grams && pg > 0 && pg < 40) return false; break;
+    case "drink": if (pg > 500 || /Scones|Savoury|Amuse|Foraging/.test(r.sub)) return false; break; // a plan for the whole day, not a drink
   }
+  if (b.style === "plated" && /^(Live Stations|Street Food|Staff Canteen)/.test(f)) return false;
+  if (b.fmt === "coffee" && (slot === "drink" ? hasAlcohol(r, lib.prod) : slot === "bread" && /Loaves|Pizza|Flatbreads|Rice &|Sides|Breads & Savoury/.test(r.sub))) return false;
+  if (slot === "bread" && !canape && (HANDHELD.test(r.t) || /Sandwich|Pastr(y|ies)|Viennois|Croissant|Breakfast|Scones|Sweet|Dessert|Postres/.test(r.sub))) return false;
   if (slot === "bowl" && !/^(Canap|Bowl Food)/.test(f) && !r.also.some((x) => /^(Canap|Bowl Food)/.test(lib.folders[x] || ""))) return false;
   return true;
 }
@@ -132,9 +159,10 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
         if (r.tg[1] >= 0 && !usedMain.has(r.tg[1])) s += 1;
         if (mine.some((x) => x.tg[1] === r.tg[1] && r.tg[1] >= 0)) s -= 1.5;
         if (slot === "main" && !fishYet && mainsSoFar.length && (r.tg[1] === 5 || r.tg[1] === 6)) s += 1.2;
-        if (pref.size && (pref.has(r.f) || r.also.some((x) => pref.has(x)))) s += 1.3;
+        if (pref.size && (pref.has(r.f) || r.also.some((x) => pref.has(x)))) s += b.style === "canape" || b.fmt === "iftar" ? 2 : 1.3;
         if (needVeg && isVeg(r)) s += 5; else if (needVeg) s -= 5;
         if ((needGF || mainGF) && isGF(r)) s += 4; else if (needGF) s -= 4;
+        if (OFFAL.test(r.name)) s -= 4;
         if (b.style !== "canape" && slot !== "drink" && !r.kcal) s -= 1; // showpieces and cards without data last
         if (s > bs) { bs = s; best = r; }
       }
@@ -146,6 +174,7 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
     if (have < want) notes.push(tf("Only {0} of {1} found ({2}): loosen the needs or pick another cuisine", have, want, t(SLOT_NAME[slot]).toLowerCase()));
   }
   if (b.need.halal) notes.push(t("Halal: no pork and no alcohol in the cards. Buy halal meat and check gelatine and stock labels"));
+  else if (b.need.noPork && picks.some((p) => hasGelatine(p.r, lib.prod))) notes.push(t("No pork: some desserts use gelatine, and most gelatine is made from pork. Buy beef or fish gelatine"));
   const rank = new Map(SLOTS.map((s, i) => [s[0], i]));
   picks.sort((x, y) => rank.get(x.slot)! - rank.get(y.slot)!);
   return { picks, notes: [...new Set(notes)] };

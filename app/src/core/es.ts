@@ -3613,4 +3613,5 @@ export const ES: Record<string, string> = {
 "World Noodles & Bar Service": "Fideos del mundo y servicio de barra",
 "Zero-Proof Signature Serves": "Combinados de autor sin alcohol",
 "Sections": "Secciones",
+"No pork: some desserts use gelatine, and most gelatine is made from pork. Buy beef or fish gelatine": "Sin cerdo: algunos postres llevan gelatina, y casi toda la gelatina es de cerdo. Compra gelatina de vacuno o de pescado",
 };

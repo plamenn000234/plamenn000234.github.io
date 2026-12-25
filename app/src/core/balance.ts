@@ -7,8 +7,8 @@ export interface Note { ok: boolean; t: string }
 const SAUCE = new Set([6, 7]); // sauces and bases are parts, not dishes on the menu
 const vegs = (n: number) => tf(n === 1 ? "1 vegetarian dish" : "{0} vegetarian dishes", n);
 
-/** Notes on what the menu offers; kcal = average per guest when portions are known. */
-export function menuBalance(list: { r: Recipe; portions: number }[], pax: number): Note[] {
+/** Notes on what the menu offers; kcal = average per guest when portions are known. `asked` = courses the event wants (a coffee break has no mains). */
+export function menuBalance(list: { r: Recipe; portions: number }[], pax: number, asked = { main: true, dessert: true }): Note[] {
   const dishes = list.filter((x) => !SAUCE.has(x.r.tg[0]));
   const out: Note[] = []; if (dishes.length < 2) return out;
   const n = dishes.length;
@@ -17,8 +17,8 @@ export function menuBalance(list: { r: Recipe; portions: number }[], pax: number
   const by = new Map<number, number>(); dishes.forEach((x) => by.set(x.r.tg[0], (by.get(x.r.tg[0]) || 0) + 1));
   const parts = [...by].filter(([c]) => c >= 0).sort((a, b) => a[0] - b[0]).map(([c, k]) => tx(COURSES[c][0]) + " " + k);
   if (parts.length) out.push({ ok: true, t: tf("Courses: {0}", parts.join(", ")) });
-  if (n >= 3 && !has(4)) out.push({ ok: false, t: tx("No main course on the menu") });
-  if (n >= 4 && !has(8)) out.push({ ok: false, t: tx("No dessert yet") });
+  if (asked.main && n >= 3 && !has(4)) out.push({ ok: false, t: tx("No main course on the menu") });
+  if (asked.dessert && n >= 4 && !has(8)) out.push({ ok: false, t: tx("No dessert yet") });
   // vegetarian and vegan choices
   const veg = dishes.filter((x) => x.r.diet >= 1).length, vegan = dishes.filter((x) => x.r.diet === 2).length;
   const mains = dishes.filter((x) => x.r.tg[0] === 4), vegMain = mains.some((x) => x.r.diet >= 1);

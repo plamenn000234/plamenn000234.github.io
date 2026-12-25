@@ -51,7 +51,10 @@ export function recipeCost(r: Recipe) {
 }
 
 /* ---------- order ---------- */
+/** Buffet course and grams a guest takes of one dish. The card's course tag decides; the name is read only for the cook's own cards. */
+const BY_TAG: Record<number, [string, number]> = { 1: ["Cold", 50], 2: ["Cold", 50], 3: ["Soup", 100], 5: ["Garnish", 50], 8: ["Dessert", 60], 9: ["Bread", 50], 10: ["Drink", 200] };
 export function course(r: Recipe): [string, number] {
+  const tag = BY_TAG[r.tg?.[0]]; if (tag) return tag;
   const f = D.folders[r.f][0], s = (r.sub || "").toLowerCase(), n = r.name.toLowerCase();
   if (f === "Soups" || /soup/.test(s) || /\bsoup\b|chorba|broth|velout|shorba/.test(n)) return ["Soup", 100];
   if (/pasta|spaghetti|penne|tagliatelle|lasagne|risotto|gnocchi/.test(s + " " + n)) return ["Pasta", 50];

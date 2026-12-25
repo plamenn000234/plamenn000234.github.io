@@ -16,12 +16,15 @@ export const mi = $state({ brief: s0.brief, fmt: s0.fmt, more: s0.more, seed: 1,
 export function saveBrief() { try { localStorage.setItem(K, JSON.stringify({ brief: mi.brief, fmt: mi.fmt, more: mi.more })); } catch {} }
 
 const lib = (): Lib => ({ R, folders: D.folders.map((f) => f[0]), prod: D.products.map((p) => p[0]) });
+const brief = (): Brief => ({ ...mi.brief, fmt: mi.fmt });
 export const prefer = () => FORMATS.find((f) => f.id === mi.fmt)?.prefer || [];
 export function picks(): Pick[] { return (mi.picks || []).map((p) => ({ slot: p.slot, r: byId.get(p.id)! })).filter((p) => p.r); }
 const put = (ps: Pick[]) => { mi.picks = ps.map((p) => ({ slot: p.slot, id: p.r.id })); };
 
 export function useFormat(id: string) {
   const f = FORMATS.find((x) => x.id === id); if (!f) return;
+  const was = FORMATS.find((x) => x.id === mi.fmt)?.cui;
+  if (was != null && was === mi.brief.cui) mi.brief.cui = -2; // the cuisine came with the last format, not from the cook
   mi.fmt = id; mi.brief.style = f.style; mi.brief.counts = { ...f.counts };
   mi.brief.need = { ...mi.brief.need, halal: false, noPork: false, ...f.need };
   if (f.cui != null) mi.brief.cui = f.cui;
@@ -32,13 +35,13 @@ export function useFormat(id: string) {
 export function make() {
   mi.seed = (mi.seed * 7919 + 13) % 2147483647 || 1;
   const keep = picks().filter((p) => mi.locked.includes(p.r.id));
-  const idea = suggest(mi.brief, lib(), mi.seed, keep, prefer());
+  const idea = suggest(brief(), lib(), mi.seed, keep, prefer());
   put(idea.picks); mi.notes = idea.notes; saveBrief();
   return idea.picks.length;
 }
 export function swapAt(i: number) {
   const ps = picks(); mi.seed = (mi.seed * 48271) % 2147483647 || 1;
-  const n = swap(mi.brief, lib(), ps, i, mi.seed, prefer());
+  const n = swap(brief(), lib(), ps, i, mi.seed, prefer());
   if (!n) return false;
   ps[i] = n; put(ps); return true;
 }
