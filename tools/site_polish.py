@@ -94,12 +94,13 @@ def gate_hover(css):
     return "".join(out)
 
 
+_SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=\d)")
 _UNIT = re.compile(r"(\d)[ ](°C|°F|°|h|min|sec|s|g|kg|ml|l|cl|dl|cm|mm|%|pcs|portions?)(?![\w])")
 
 
 def units_nbsp(text):
-    """'4 °C' -> '4 °C': the number and its unit never break across lines."""
-    return _UNIT.sub(lambda m: m.group(1) + " " + m.group(2), text)
+    """'4 °C' -> '4 °C': the number, its unit and a "<" or "≥" in front never break across lines."""
+    return _SIGN.sub(lambda m: m.group(1) + " ", _UNIT.sub(lambda m: m.group(1) + " " + m.group(2), text))
 
 
 _MLINK = re.compile(r'<a href="([^"]+)">([^<]{1,80}?→)</a>')
