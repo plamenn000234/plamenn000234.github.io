@@ -243,10 +243,10 @@ def build(ctx):
             if og: ctx["poster"].week(os.path.join(ctx["out"], og), s["n"][li], ONCE[lang].format(m=mins(s["min"])), [(d["n"][li], d["art"]) for d in ds])
             page(u, HR.brand(t["st"].format(**f)), t["sd"].format(**f),
                  f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><div class="wkp"><div class="hhd"><div><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p><div class="acts"><button class="btn p" type="button" data-cook>{t["run"]}</button>{PRINT[lang]}</div></div></div>'
-                 f'<h2 class="vh">{t["week"]}</h2><div class="rl"></div><ul class="wkd">{wk}</ul><section class="slip"><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p>{HR.seg(2, t["people"], 1)}<div class="buy">{buy}</div></section>'
+                 f'<h2 class="vh">{t["week"]}</h2><div class="rl"></div><ul class="wkd">{wk}</ul><section class="slip"><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p>{HR.seg(2, t["people"], 1)}{HR.MEASURES if lang == "en" else ""}<div class="buy">{buy}</div></section>'
                  f'<h2 class="pg">{t["plan"]}</h2><p class="note">{t["plann"]}</p><p class="segn np" hidden>{t["segn"]}</p><ol class="mins">{plan}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><div class="pg">{rec}</div><p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div>'
                  f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{go(s)}</div>'
-                 f'<div class="np"><h2>{t["more"]}</h2><ul class="sets">{"".join(card(x) for x in near(s))}</ul><p class="ln"><a href="{PATH[lang]}">{t["all"]}</a><a href="{YEAR[lang][0]}">{YEAR[lang][1]}</a></p><p class="note">{t["src"]}</p></div><script src="/cook.js" defer></script>',
+                 f'<div class="np"><h2>{t["more"]}</h2><ul class="sets">{"".join(card(x) for x in near(s))}</ul><p class="ln"><a href="{PATH[lang]}">{t["all"]}</a><a href="{YEAR[lang][0]}">{YEAR[lang][1]}</a></p><p class="note">{t["src"]}</p></div>{'<script src="/us.js" defer></script>' if lang == "en" else ""}<script src="/cook.js" defer></script>',
                  {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}, lang, alts(s["id"] + "/"), og and f'{ctx["base"]}/{og}')
             urls.append(u)
     into_search(ctx, sets)

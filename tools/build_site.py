@@ -709,7 +709,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
-    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/us.js"', f'src="/us.js?v={V.get("us", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/home.js' in body and lang != "de": head = head.replace('<link rel="stylesheet"', PS.PRO_HEAD + '<link rel="stylesheet"', 1)
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js)
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
@@ -981,7 +981,7 @@ def main():
         fi = fidx.get(name)
         if fi is None or not by_folder.get(fi) or (lang == "es" and folders[fi][1] not in ESF): return None
         return re.sub(r"\s*\(.*\)$", "", fname_of(fi, lang)), cpath(fi, lang)
-    for f_, k_, js_ in (("h.js", "h", PS.read("find.js") + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js")), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
+    for f_, k_, js_ in (("h.js", "h", PS.read("find.js") + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js")), ("us.js", "us", PS.us_js()), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
         open(os.path.join(OUT, f_), "w", encoding="utf-8").write(js_); V[k_] = h(js_.encode())
 
     TCOUNT = {}

@@ -125,6 +125,11 @@ def seg(base, label, people=0):
             + "".join(f'<button type="button" value="{v}" aria-pressed="{"true" if v == base else "false"}">{v}</button>' for v in (2, 4, 6, 8)) + "</div></div>")
 
 
+# grams or cups, ounces and °F: only on the English pages, us.js does the counting
+MEASURES = ('<div class="segr np nu"><span>Measures</span><div class="seg" role="group" aria-label="Measures"><button type="button" value="g" aria-pressed="true">Grams</button>'
+            '<button type="button" value="us" aria-pressed="false">US cups</button></div></div>')
+
+
 def build(ctx, sets):
     e, page, urls = ctx["e"], ctx["page"], []
     more = json.load(open(os.path.join(ctx["root"], "tools/site-data/home-more.json"), encoding="utf-8"))
@@ -167,7 +172,7 @@ def build(ctx, sets):
             side = f' {t["serve"]}: {e(d["d"][li])}.' if d["d"] else ""
             step = lambda x: ctx["hot"](e(x))
             body = (f'<p class="crumb"><a href="{PATHS[lang]}">{t["all"].format(n=n)}</a></p><div class="hhd"><div><h1>{e(name)}</h1><p class="lead">{t["lead1"].format(**f)}</p><div class="acts"><button class="btn p" type="button" data-cook>{t["cook"]}</button><button class="btn pr" type="button" onclick="print()">{t["print"]}</button></div></div><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" fetchpriority="high" decoding="async"></div>'
-                    f'<div class="hcols hone"><div class="ingp"><h2>{t["ing"].replace("4", '<span data-x="1">4</span>')}</h2>{seg(4, t["por"])}<ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul><p class="segn" hidden>{t["segn"]}</p></div>'
+                    f'<div class="hcols hone"><div class="ingp"><h2>{t["ing"].replace("4", '<span data-x="1">4</span>')}</h2>{seg(4, t["por"])}{MEASURES if lang == "en" else ""}<ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span><b>{amt(x)}</b></li>" for x in d["i"])}</ul><p class="segn" hidden>{t["segn"]}</p></div>'
                     f'<div><h2>{t["how"]}</h2><ol>{"".join(f"<li>{step(x[li])}</li>" for x in d["s"])}</ol><h3>{t["eve"] if warm else t["eve2"]}</h3><p data-eve>{e(d["e"][li])}{side}</p>'
                     f'<h2>{t["keep"]}</h2>{"<p>" + t["cool"] + "</p>" if warm else ""}<ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b in keep)}</ul>'
                     f'<h2>{t["nut"]}</h2><ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{v}</b></li>" for a, v in zip(t["nc"], (f"{nu[3]} kcal", f"{nu[0]} g", f"{nu[1]} g", f"{nu[2]} g")))}<li><span>{t["al"]}</span><b>{e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}</b></li></ul><p class="note">{t["nn"]} {label}</p>'
@@ -175,7 +180,7 @@ def build(ctx, sets):
                     + (f'<h2>{t["week"]}</h2><ul class="hl">{weeks}</ul>' if weeks else "")
                     + f'<h2>{t["like"]}</h2><ul class="hl">{"".join(map(row, like))}</ul>'
                     f'<div class="cta"><h2>{t["app"]}</h2><p>{t["appn"]}</p><div class="acts"><a class="btn p" href="{APP}#h-{d["k"]}">{t["appb"]}</a></div></div>'
-                    + (f'<p class="ln"><a href="{ctx["recipe_url"][d["id"]]}">{t["card"]}</a></p>' if d["id"] in ctx["recipe_url"] else "") + f'<p class="note">{t["src"]}</p></div><script src="/cook.js" defer></script>')
+                    + (f'<p class="ln"><a href="{ctx["recipe_url"][d["id"]]}">{t["card"]}</a></p>' if d["id"] in ctx["recipe_url"] else "") + f'<p class="note">{t["src"]}</p></div>{'<script src="/us.js" defer></script>' if lang == "en" else ""}<script src="/cook.js" defer></script>')
             ld = {"@context": "https://schema.org", "@type": "Recipe", "name": name, "url": ctx["base"] + u, "image": [f'{ctx["base"]}/img/rich/{d["art"]}-{k}.jpg' for k in ("1x1", "4x3", "16x9")], "inLanguage": lang, "author": ctx["author"], "description": desc,
                   "recipeYield": ["4", t["yl"]], "totalTime": f'PT{d["min"]}M', "datePublished": PUBLISHED, "recipeCategory": t["cat"][d.get("c", "d")], "keywords": t["kw"],
                   "recipeIngredient": [f'{x["a"][li] or str(x["g"]) + " g"} {x["n"][li]}' for x in d["i"]], "recipeInstructions": [{"@type": "HowToStep", "text": x[li]} for x in d["s"]] + [{"@type": "HowToStep", "text": d["e"][li]}],

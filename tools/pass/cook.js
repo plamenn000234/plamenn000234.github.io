@@ -50,12 +50,22 @@
     u = v > 1 ? MANY[u] || u : ONE[u] || u;
     return frac(v) + (u ? " " + u : "") + b;
   }
-  var bs = all(".hi:not(.alt) li b, .buy li b").map(function (b) { var s = b.querySelector("small"); return { b: b, s: s, t: b.firstChild ? b.firstChild.nodeValue || "" : "", w: s ? parseFloat(s.textContent) : 0, whole: /bay lea|laurel|^eggs?\b|^huevos?\b/i.test(b.parentNode.textContent) }; });
+  var bs = all(".hi:not(.alt) li b, .buy li b").map(function (b) { var s = b.querySelector("small"); return { b: b, s: s, t: b.firstChild ? b.firstChild.nodeValue || "" : "", w: s ? parseFloat(s.textContent) * (/kg/.test(s.textContent) ? 1000 : 1) : 0, buy: !!b.closest(".buy"), whole: /bay lea|laurel|^eggs?\b|^huevos?\b/i.test(b.parentNode.textContent) }; });
+  var US = window.tqUS, K = 1;  // us.js, only on the English home pages
+  function paint() {
+    bs.forEach(function (x) {
+      if (!x.b.firstChild) return;
+      var m = amount(x.t, K, x.whole), g = x.w ? weigh(x.w * K, "g") : "";
+      if (US && US.on()) { var r = US.amt(m, g, x.buy); m = r[0]; g = r[1]; }
+      if (g && !x.s) x.b.appendChild(x.s = el("small"));
+      x.b.firstChild.nodeValue = m; if (x.s) { x.s.textContent = g; x.s.hidden = !g; }
+    });
+  }
+  if (US && US.start) { US.paint = paint; US.start(); }
   all(".seg[data-base]").forEach(function (g) {
     var base = +g.dataset.base, btn = all("button", g), keep = g.hasAttribute("data-keep");
     function set(v, quiet) {
-      var k = v / base;
-      bs.forEach(function (x) { x.b.firstChild.nodeValue = amount(x.t, k, x.whole); if (x.s) x.s.textContent = weigh(x.w * k, "g"); });
+      K = v / base; paint();
       btn.forEach(function (b) { b.setAttribute("aria-pressed", +b.value == v); });
       all("[data-x]").forEach(function (x) { x.textContent = v * +x.dataset.x; });
       all(".segn").forEach(function (x) { x.hidden = v < 6; });
@@ -75,13 +85,15 @@
   var steps = [], lists = [], at = 0, timers = [], wake = null, ac = null, tick = 0, dlg, U = {};
   function rows(box) { return all("tr:not(.y),li", box).map(function (r) { var n = r.querySelector(".tick span"), b = r.lastElementChild; return { r: r, n: n ? n.textContent : r.firstElementChild.textContent, b: b }; }); }
   function head(x) { var p = x.previousElementSibling; return p && /^H[23]$/.test(p.tagName) ? p.textContent : ""; }
-  (function read() {
+  function read() {
+    steps = []; lists = [];
     all("#ing table.ing, .hone .hi:not(.alt)").forEach(function (t) { lists.push({ h: t.tagName == "TABLE" ? head(t) : "", x: rows(t) }); });
     all("#met ol.steps, .hone ol").forEach(function (o) { var h = o.closest("#met") ? head(o) : ""; all("li", o).forEach(function (l) { steps.push({ h: h, t: l.textContent }); }); });
     all(".mins li").forEach(function (l) { var d = l.lastElementChild, h = d.querySelector("b"), n = d.querySelector("small"); steps.push({ h: h.textContent, t: d.textContent.replace(h.textContent, "").replace(n ? n.textContent : "", "").trim() }); });
     all(".hdish").forEach(function (x) { lists.push({ h: x.querySelector("h2").textContent, x: rows(x.querySelector(".hi")) }); });
     all(".hone [data-eve]").forEach(function (p) { steps.push({ h: head(p), t: p.textContent }); });
-  })();
+  }
+  read();
   // "2½–3 h", "8 to 10 minutes", "1 h 30 min": the shorter time, so the cook looks in early. "within 2 hours" is a limit, not a timer
   var N = "(\\d+(?:[.,]\\d+)?\\s?[½¼¾⅓⅔]?|[½¼¾⅓⅔])", RT = new RegExp(N + "(?:\\s?(?:–|-|to|a|or|o)\\s?" + N + ")?\\s?(hours?|horas?|h|minutes?|minutos?|mins?|seconds?|segundos?|s)(?![\\wáéíóú])(?:\\s(\\d+)\\s?min)?", "gi");
   function val(s) { var m = s.match(/^(\d+(?:[.,]\d+)?)?\s?([½¼¾⅓⅔])?$/); return (m[1] ? +m[1].replace(",", ".") : 0) + (m[2] ? FR[m[2]] : 0); }
@@ -124,7 +136,7 @@
     U.go.replaceChildren(); if (s) times(s.t).forEach(function (x) { var b = el("button", "", say("start", { t: x.l })); b.type = "button"; b.onclick = function () { start(x.s, at + 1); }; U.go.appendChild(b); });
     U.back.disabled = !at; U.next.textContent = end ? W.back2 : at == steps.length - 1 ? W.end : W.next;
     var L = lists.filter(function (l) { return s && s.h && l.h == s.h; }); if (!L.length) L = lists;
-    U.li.replaceChildren(); L.forEach(function (l) { l.x.forEach(function (r) { var o = el("li", r.r.classList.contains("got") ? "got" : ""); o.append(el("span", "", r.n), el("b", "", (function (s) { return s ? r.b.firstChild.nodeValue + " (" + s.textContent + ")" : r.b.textContent; })(r.b.querySelector("small")))); U.li.appendChild(o); }); });
+    U.li.replaceChildren(); L.forEach(function (l) { l.x.forEach(function (r) { var o = el("li", r.r.classList.contains("got") ? "got" : ""); o.append(el("span", "", r.n), el("b", "", (function (s) { return s ? r.b.firstChild.nodeValue + " (" + s.textContent + ")" : r.b.textContent; })(r.b.querySelector("small:not([hidden])")))); U.li.appendChild(o); }); });
     U.main.scrollTop = 0; if (dir && U.t.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) U.t.animate([{ opacity: 0, transform: "translateX(" + dir * 28 + "px)" }, { opacity: 1, transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" });
   }
   function move(d) { if (d > 0 && at >= steps.length) { shut(); return; } show(at + d, d); }
@@ -147,7 +159,7 @@
     dlg.addEventListener("close", function () { H.classList.remove("dl"); if (wake) { wake.release().catch(function () {}); wake = null; } if (history.state && history.state.cook) history.back(); open.forEach(function (o) { o.textContent = at && at < steps.length ? say("again", { n: at + 1 }) : W.cook; }); if (at >= steps.length) at = 0; chip(); });
     addEventListener("popstate", shut); D.addEventListener("visibilitychange", awake);
   }
-  function enter() { if (!dlg) build(); show(at); dlg.showModal(); H.classList.add("dl"); history.pushState({ cook: 1 }, ""); U.next.focus({ preventScroll: true }); awake(); chip(); if (window.tq1) tq1("site:cook"); }
+  function enter() { if (US) read(); if (!dlg) build(); show(at); dlg.showModal(); H.classList.add("dl"); history.pushState({ cook: 1 }, ""); U.next.focus({ preventScroll: true }); awake(); chip(); if (window.tq1) tq1("site:cook"); }
   if (!steps.length) open.forEach(function (b) { b.hidden = true; });
   open.forEach(function (b) { b.addEventListener("click", enter); });
 })();
