@@ -1,7 +1,7 @@
 """Ready sets for a week at home on the website: /meal-prep/ and one page per set, in English and Spanish.
 The text comes from tools/site-data/sets.json (tools/sets/*.txt -> the app's sets.json -> tools/export_site_data.mjs),
 so the site, the app and the shopping list always say the same."""
-import json, os
+import json, os, re
 
 import site_home as HR
 import site_keep as SK
@@ -73,7 +73,7 @@ def alternative(ctx, cards, n):
             f'<h2>What you get here</h2><ul class="hi alt">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b in rows)}</ul>'
             f'<h2>What it does not do</h2><ul>{"".join(f"<li>{x}</li>" for x in lacks)}</ul>'
             f'<h2>Weeks to start with</h2><ul class="sets">{cards}</ul><p><a href="{PATH["en"]}">All {n} meal prep sets</a></p>'
-            f'<h2>How the food keeps</h2><p>{T["en"]["keep"].replace("5 °C", "5 °C (40 °F)").replace("75 °C", "75 °C (165 °F)")}</p>'
+            f'<h2>How the food keeps</h2><p>{re.sub(r"\b(5|75) °C", lambda m: m[0] + {"5": " (40 °F)", "75": " (165 °F)"}[m[1]], T["en"]["keep"])}</p>'
             '<p class="note">Mealime and Meals Hub belong to Albertsons Companies. Toquebook has no connection with them. Checked on December 24, 2026.</p>')
     ctx["page"]("/mealime-alternative/", "Mealime alternative: free weekly dinner plans with a shopping list",
                 f"Mealime closed in October 2026. Toquebook has {n} free weekly dinner plans, each with a shopping list. What it does, what it does not, where Mealime's recipes went.", body, None, "en")

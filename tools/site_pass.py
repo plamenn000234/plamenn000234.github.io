@@ -204,7 +204,7 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
     return hero + nx + lib + calc + f'<div class="cdx">{countdown}</div>' + end + '<script src="/s.js" defer></script><script src="/home.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>'
 
 
-_HOT = re.compile(r"(?:[≥≤] ?)?\d[\d½¼¾⅓⅔.,]*(?:(?: ?[–-] ?| to | a )\d[\d½¼¾⅓⅔.,]*)?[\s\u00a0](?:°C|minutes?|minutos?|min|hours?|horas?|h)(?![\wáéíóú])|[½¼¾][\s\u00a0](?:hour|hora|h)\b")
+_HOT = re.compile(r"(?:(?:[≥≤]|&[lg]t;)[\s\u00a0]?)?\d[\d½¼¾⅓⅔.,]*(?:(?: ?[–-] ?| to | a )\d[\d½¼¾⅓⅔.,]*)?[\s\u00a0](?:°C|minutes?|minutos?|min|hours?|horas?|h)(?![\wáéíóú])|[½¼¾][\s\u00a0](?:hour|hora|h)\b")
 
 
 def hot(text):
