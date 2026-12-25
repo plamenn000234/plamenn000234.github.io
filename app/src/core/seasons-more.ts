@@ -179,7 +179,7 @@ export const PESACH: Season = {
     ["3 days before", "Braise the brisket: it slices better cold and reheats in its sauce. Cool within 90 minutes, chill, label with date and allergens."],
     ["2 days before", "Chicken stock for the soup. Gefilte fish terrine and horseradish-beet chrain. Coconut macaroons and the olive oil cake (with kosher-for-Passover baking powder)."],
     ["Day before", "Matzo ball mix rests overnight in the fridge. Chopped liver and the salads. Potato kugel prepped. Seder plate items: roasted shank bone, egg, bitter herbs, parsley, salt water and charoset."],
-    ["Seder day, 15:00", "Matzo balls simmered gently, covered, 30–40 minutes. Kugel in the oven. Chickens roasted to 74 °C in the thigh."],
+    ["Seder day, 15:00", "Matzo balls simmered gently, covered, 30–40 minutes. Kugel in the oven. Chickens roasted to 75 °C in the thigh."],
     ["Seder day, 19:00", "The Seder ritual comes before the meal and can last an hour or more: hold hot food at 63 °C or hotter, and plan the soup to go out when the host calls for it."],
     ["The week after", "Passover lasts 8 days (7 in Israel): no leavened bread or baking. Cool and label the leftovers within 90 minutes and close the HACCP logs."],
   ],
