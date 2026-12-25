@@ -833,9 +833,9 @@ def build(ctx):
             if key == "schools" and learn.get("syl"):
                 sh = SYL_HEAD[lang]; mt = {m["id"]: m for m in learn["mods"]}
                 prog += f'<h2 id="syllabus">{sh[0]}</h2><p>{e(sh[1])}</p>' + "".join(
-                    f'<section class="tfs"><h3>{e(p_["t"])}</h3><p class="note">{e(p_["s"])}</p><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
+                    f'<details class="lmod"><summary><h3>{e(p_["t"])}</h3><span class="note">{e(p_["s"])}</span></summary><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><b>{e(u[0])}</b></td><td>{e(u[1])}{"" if u[3] else f"<br><small>{sh[5]}: {e(u[4])}</small>"}</td><td>{"<br>".join(e(str(mt[i]["n"]) + ". " + mt[i]["t"]) for i in u[2] if i in mt)}</td></tr>' for u in p_["u"])
-                    + '</tbody></table></div></section>' for p_ in learn["syl"])
+                    + '</tbody></table></div></details>' for p_ in learn["syl"])
             page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>{prog}'
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))
@@ -885,9 +885,9 @@ def build(ctx):
              f'<div class="cta"><h2>The full lessons and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
         urls.append(gu)
         items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls)
-        idx += f'<section class="tfs"><h2 id="m{len(idx)}"><a href="{gu}">{e(m["t"])}</a></h2><ul class="list grid">{items}</ul></section>'
+        idx += f'<section class="tfs"><details class="lmod"{"" if idx else " open"}><summary><h2>{e(m["t"])}</h2><span class="note">{len(ls)} table{"" if len(ls) == 1 else "s"}</span></summary><ul><li><a href="{gu}"><b>All on one page</b><small>{e(m["t"])}: every table, to read or print</small></a></li>{items}</ul></details></section>'
     page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
-         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><nav class="jump">{"".join(f'<a href="#{i_}">{t_}</a>' for i_, t_ in re.findall(r'<h2 id="([^"]+)"><a [^>]+>([^<]+)</a></h2>', idx))}</nav><div data-tf>{idx}</div>')
+         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><div data-tf>{idx}</div>')
     urls.append("/reference/")
 
     # the course programme (English): levels, modules, lessons; lessons with tables link to their reference page
