@@ -16,7 +16,7 @@
   async function open(sid: string) {
     one = null; loading = true;
     try { const r = (await api("GET", "/share/" + sid)).recipe; one = { id: sid, name: r.name, at: r.at, data: r.data }; err = ""; }
-    catch (e) { err = errText(e); }
+    catch (e) { err = tx(errText(e)).replace(/[^.]$/, "$&."); }
     loading = false;
   }
   $effect(() => { if (id) open(id); });

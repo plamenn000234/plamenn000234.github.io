@@ -1,7 +1,7 @@
 // What people at the table do not eat, and swapping dishes inside a week: which home dishes fit an evening, best ones first.
 // Pure (no stores), so it is unit-tested. The answer itself is kept in bb-eat (weekState.svelte.ts).
 import type { Recipe } from "./catalog";
-import { hasAlcohol, hasPork } from "./menuIdea";
+import { hasAlcohol, hasGelatine, hasPork } from "./menuIdea";
 import { SET_DAYS, prodKey, session, type HomeData, type HomeDish, type HomeSet } from "./home";
 
 /** `no`: letters of EAT; `al`: EU allergen numbers (constants.ts ALG). */
@@ -23,7 +23,7 @@ const KIND: [string, RegExp][] = [["b", /\b(beef|veal|calf|sujuk|oxtail|bresaola
 export function cardKinds(r: Recipe, prod: string[]): string {
   const n = r.lines.map(([p]) => prod[p] || "");
   const drink = hasAlcohol(r, prod) ? "a" : ""; if (r.diet > 0) return drink; // the vegetarian mark is checked by hand: "Pork Brine" has no pork
-  return (hasPork(r, prod) ? "p" : "") + KIND.filter(([, x]) => n.some((y) => x.test(y))).map((x) => x[0]).join("") + (r.algs.some((a) => a === 2 || a === 4 || a === 14) ? "f" : "") + drink;
+  return (hasPork(r, prod) || hasGelatine(r, prod) ? "p" : "") + KIND.filter(([, x]) => n.some((y) => x.test(y))).map((x) => x[0]).join("") + (r.algs.some((a) => a === 2 || a === 4 || a === 14) ? "f" : "") + drink;
 }
 export const cardFits = (r: Recipe, prod: string[], e: Eat) => eatsAll(e) || fits({ dt: r.diet, al: r.algs, m: cardKinds(r, prod) }, e);
 

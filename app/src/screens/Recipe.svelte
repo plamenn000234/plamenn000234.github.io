@@ -5,7 +5,7 @@
 <script lang="ts">
   import { lifeHit } from "../core/life";
   import { softWin } from "../core/review";
-  import { t as tx, spoonText, tf, nf } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tf, nf, pn } from "../core/i18n.svelte";
   import { dec } from "../core/dec";
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
@@ -118,7 +118,7 @@
   async function byLink(rr: Recipe) {
     const m = read<any[]>(KEYS.mine, []).find((x) => x.id === rr.id); if (!m) return;
     linkBusy = true;
-    try { const { from: _f, ...data } = m; const id = await shareLink(data); shareText(rr.t, rr.t + " · tech card\n" + shareUrl(id)); }
+    try { const { from: _f, ...data } = m; const id = await shareLink(data); shareText(rr.t, rr.t + " · " + tx("tech card") + "\n" + shareUrl(id)); }
     catch (e) { toast.show(errText(e)); }
     linkBusy = false;
   }
@@ -155,7 +155,7 @@
   function text() {
     if (!r || !d) return "";
     let t = `${r.name}\n${por(p)}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
-    d.c.forEach((c) => { t += `\n${c[0] ? headOf(c[0], p !== r!.N).toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${x[0]} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + c[3].map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
+    d.c.forEach((c) => { t += `\n${c[0] ? headOf(c[0], p !== r!.N).toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${pn(x[0])} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + c[3].map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
     if (note) t += `\nNotes: ${note}`;
     if (d.st) t += `\nStorage: ${d.st}`; if (r.algs.length) t += `\nAllergens: ${r.algs.map((a) => ALG[a]).join(", ")}`;
     return t + "\n\nTech card in Toquebook: " + webUrl(r);
@@ -240,14 +240,14 @@
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
           {#if d.c.length > 1 || c[0]}<h3>{partOf(c[0], p !== r.N)}</h3>{/if}
           {#if c[1]?.length}<p class="note">{p !== r.N && c[1].some(batchNote) ? tf("Full batch of {0}:", r.N) + " " : ""}{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
-          <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + byId.get(d.li[x[0]])!.t}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
+          <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{pn(x[0])}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + byId.get(d.li[x[0]])!.t}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
         </div>{/if}{/each}
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
       <section><h2>{tx("Method")}</h2>
         {#if words.length}<details class="kw"><summary>{tx("Kitchen words here")}: <span>{words.map((w) => w.w).join(", ")}</span></summary><Plain {words} /></details>{/if}
         {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{partOf(c[0], p !== r.N)}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
-          <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} />{#each stepPieces(s, r.N, p) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, nf(q) + " " + w)}</small>{/each}{#each stepWeights(s, c[2], p / r.N) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, fmtG(q) + " " + w)}</small>{/each}</span></li>{/each}</ol>
+          <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} />{#each stepPieces(s, r.N, p) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, nf(q) + " " + w)}</small>{/each}{#each stepWeights(s, c[2], p / r.N) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, fmtG(q) + " " + pn(w))}</small>{/each}</span></li>{/each}</ol>
         </div>{/if}{/each}
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={dishPic(x)} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>

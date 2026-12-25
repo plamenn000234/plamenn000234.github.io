@@ -153,6 +153,9 @@ await test("menu idea: format, suggest, lock, shuffle, swap, add to the order", 
   await p.click("text=Add to the order"); await p.waitForURL(/#kitchen$/);
   await p.waitForSelector(".ln");
   assert(await p.locator(".ln").count() === 16, "the order should hold the 16 dishes");
+  assert(await p.locator(".ln input").count() === 0, "a long order should show short rows");
+  await p.locator(".ln .ed").first().click(); await p.locator(".ln input").first().fill("50");
+  await p.locator(".ln .ed").first().click(); assert(await p.locator(".ln input").count() === 0, "the row should close again");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
@@ -918,6 +921,32 @@ await test("region: US shows °F and oz next to °C and grams and FDA cooling; E
   assert(q.errors.length === 0, q.errors.join("; "));
 });
 
+await test("overnight: a shelf-life label starts the new day with today's date, a date set by hand stays", async () => {
+  const p = await page(); await p.clock.install({ time: new Date("2026-12-26T22:00:00") }); await p.clock.resume();
+  await p.goto(BASE + "#tool-shelf"); await p.waitForSelector("input[type=date]");
+  assert((await p.inputValue("input[type=date]")) === "2026-12-26", "the label does not start today");
+  await p.clock.setSystemTime(new Date("2026-12-27T07:00:00")); await p.evaluate(() => dispatchEvent(new Event("focus")));
+  await p.waitForFunction(() => document.querySelector("input[type=date]").value === "2026-12-27");
+  await p.fill("input[type=date]", "2026-12-25"); await p.clock.setSystemTime(new Date("2026-12-28T07:00:00")); await p.evaluate(() => dispatchEvent(new Event("focus"))); await p.waitForTimeout(400);
+  assert((await p.inputValue("input[type=date]")) === "2026-12-25", "a date set by hand was changed");
+  assert(!p.errors.length, p.errors.join());
+});
+await test("a minus typed by mistake is dropped: guests and amounts are never below zero", async () => {
+  const p = await page(); await p.goto(BASE + "#tool-buffet"); const f = p.locator(".page input[type=number]").first(); await f.waitFor();
+  await f.fill("-60"); assert((await f.inputValue()) === "60", "the minus stayed"); assert(!/[-−]\d/.test(await p.locator(".page .outs, .page").last().innerText()), "a negative amount");
+  assert(!p.errors.length, p.errors.join());
+});
+await test("spanish product names: the order, a card, prices and stock say Mantequilla, the saved data says Butter", async () => {
+  const p = await page({ init: () => { localStorage.setItem("cs-lang", "es"); if (!localStorage.getItem("bb-stock")) localStorage.setItem("bb-stock", JSON.stringify({ on: true, by: "", have: {}, log: [] })); } });
+  await p.goto(BASE + "#prices"); await p.fill(".srch input", "mantequilla"); await p.waitForSelector(".pr:has(b:text-is('Mantequilla'))");
+  await p.locator(".pr:has(b:text-is('Mantequilla')) input").first().fill("9.5"); await p.keyboard.press("Tab");
+  assert(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("bb-prices")); return Object.keys(o).join() === "Butter"; }), "the price is not saved under Butter");
+  await p.goto(BASE + "#stock");
+  await p.waitForSelector("input[list=stock-p]"); await p.fill("input[list=stock-p]", "mantequilla"); await p.locator(".g3 input[type=number]").first().fill("3"); await p.keyboard.press("Enter");
+  await p.waitForSelector(".log .row:has-text('Mantequilla')");
+  assert(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-stock")).have).join() === "Butter"), "the stock is not saved under Butter");
+  assert(!p.errors.length, p.errors.join());
+});
 await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
   const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
   const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });

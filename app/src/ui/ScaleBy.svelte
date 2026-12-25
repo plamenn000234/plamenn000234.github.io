@@ -2,7 +2,7 @@
   // Two more ways to scale a card (analysis 10.12, item 9):
   // by portion size ("80 guests × 120 g instead of 160 g") and from an ingredient on hand ("I have 2.4 kg of lamb").
   // Both end in a number of portions at the card's own size, so the rest of the screen (PDF, order, cook mode) stays the same.
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, pn } from "../core/i18n.svelte";
   import { fmtG } from "../core/util";
   import type { Detail, Recipe } from "../core/catalog";
   import { untrack } from "svelte";
@@ -36,11 +36,11 @@
   {:else}
     {#if ings.length}
       <div class="row">
-        <label class="wide"><span>{tx("Ingredient")}</span><select bind:value={ing} onchange={() => (have = Math.round(ings[ing][1] * 10) / 10)}>{#each ings as x, i}<option value={i}>{x[0]}</option>{/each}</select></label>
+        <label class="wide"><span>{tx("Ingredient")}</span><select bind:value={ing} onchange={() => (have = Math.round(ings[ing][1] * 10) / 10)}>{#each ings as x, i}<option value={i}>{pn(x[0])}</option>{/each}</select></label>
         <label><span>{tx("I have")}, g</span><input type="number" inputmode="decimal" min="1" bind:value={have} /></label>
       </div>
       <p class="note">{tx("The base batch uses")} {fmtG(ings[ing][1])} {tx("for")} {r.N}. {#if byHave}{tx("Enough for")} <b>{byHave}</b> {tx("portions (rounded down, so nothing runs short)")}.{/if}</p>
-      <button class="go" disabled={!byHave} onclick={() => onpick(byHave, fmtG(have) + " " + ings[ing][0])}>{tx("Scale to")} {byHave || "—"}</button>
+      <button class="go" disabled={!byHave} onclick={() => onpick(byHave, fmtG(have) + " " + pn(ings[ing][0]))}>{tx("Scale to")} {byHave || "—"}</button>
     {:else}<p class="note">{tx("No weighed ingredients on this card.")}</p>{/if}
   {/if}
 </div>

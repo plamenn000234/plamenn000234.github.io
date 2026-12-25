@@ -2,11 +2,11 @@
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
 import { D, byId, detail, subOf, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
-import { fmtG, headOf, fmtQU, wholeP, fold, shelf } from "./util";
+import { fmtG, headOf, wholeP, fold, shelf } from "./util";
 import { withF } from "./region";
-import { ord, portions, compute } from "./kitchen.svelte";
+import { ord, portions, compute, qtyText } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, fmtDay, madeWith } from "./files";
-import { t as tx, tf, tp, dloc } from "./i18n.svelte";
+import { lang, t as tx, tf, tp, dloc, pn } from "./i18n.svelte";
 import { dec } from "./dec";
 import { dayPlan, prepDetail, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
 import { dayOf, plainName, type Box } from "./week";
@@ -54,10 +54,10 @@ export async function orderPdf() {
     doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...ACC);
     doc.text(pdfSafe(tx(D.sections[i]).toUpperCase()), M + 2, y); doc.setTextColor(...INK); y += 6.5;
     s.forEach((it) => {
-      doc.setFont("helvetica", "normal"); doc.setFontSize(8); const nt = it.note ? doc.splitTextToSize(pdfSafe(it.note), 54) : []; doc.setFontSize(10); const nm = doc.splitTextToSize(pdfSafe(it.name), 92);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); const nt = it.note ? doc.splitTextToSize(pdfSafe(tx(it.note)), 54) : []; doc.setFontSize(10); const nm = doc.splitTextToSize(pdfSafe(pn(it.name)), 92);
       const more = Math.max(nm.length * 4.4, nt.length * 3.5, 4.4) - 4.4; page(more); doc.text(nm, M + 2, y);
       if (nt.length) { doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(nt, M + 96, y); doc.setTextColor(...INK); }
-      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfSafe(fmtQU(it.q, it.unit).join(" ")), W - M - 2, y, { align: "right" });
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfSafe(qtyText(it.q, it.unit)), W - M - 2, y, { align: "right" });
       doc.setDrawColor(...LINE); doc.line(M, y + more + 1.6, W - M, y + more + 1.6); y += more + 5.6;
     }); y += 2;
   });
@@ -73,7 +73,7 @@ export async function orderPdf() {
 
 export function orderCsv() {
   const c = compute(); const q = (v: unknown) => '"' + String(v).replace(/"/g, '""') + '"';
-  return "﻿Section,Item,Unit,Qty,Note\n" + c.secs.flatMap((s, i) => s.map((it) => [D.sections[i], it.name, it.unit, String(Math.round(it.q * 1000) / 1000), it.note || ""].map(q).join(","))).join("\n");
+  return "﻿" + [lang.v === "es" ? "Sección" : "Section", ...["Item", "Unit", "Qty", "Note"].map((x) => tx(x))].join(",") + "\n" + c.secs.flatMap((s, i) => s.map((it) => [tx(D.sections[i]), pn(it.name), tx(it.unit), String(Math.round(it.q * 1000) / 1000), tx(it.note || "")].map(q).join(","))).join("\n");
 }
 
 export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
@@ -92,7 +92,7 @@ function drawCard(doc: any, r: Recipe, d: Detail, n: number, note = "", bottom =
   d.c.forEach((c) => {
     page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(c[0], Math.abs(f - 1) > 1e-6) || tx("Ingredients")), M + 2, y); doc.setTextColor(...INK); y += 6.5;
     doc.setFontSize(10);
-    c[2].forEach((x) => { doc.setFont("helvetica", "normal"); const nm = doc.splitTextToSize(pdfSafe(isYield(x[0]) ? tp(x[0]) : x[0]), 140); page(1.6 + nm.length * 4.4); doc.text(nm, M + 2, y); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += (nm.length - 1) * 4.4; doc.setDrawColor(...LINE); doc.line(M, y + 1.6, W - M, y + 1.6); y += 5.6; });
+    c[2].forEach((x) => { doc.setFont("helvetica", "normal"); const nm = doc.splitTextToSize(pdfSafe(isYield(x[0]) ? tp(x[0]) : pn(x[0])), 140); page(1.6 + nm.length * 4.4); doc.text(nm, M + 2, y); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += (nm.length - 1) * 4.4; doc.setDrawColor(...LINE); doc.line(M, y + 1.6, W - M, y + 1.6); y += 5.6; });
     y += 2; doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
     c[3].forEach((s, i) => { const ls = doc.splitTextToSize(pdfSafe(withF(s)), W - 2 * M - 8); page(ls.length * 4.4 + 1); doc.setFont("helvetica", "bold"); doc.text(String(i + 1) + ".", M + 2, y); doc.setFont("helvetica", "normal"); doc.text(ls, M + 8, y); y += ls.length * 4.4 + 1.4; });
     y += 4;
@@ -180,7 +180,7 @@ export async function prepPdf() {
     page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.5, W - 2 * M, 6.5, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(...ACC);
     doc.text(pdfSafe(tx(DAY_NAME[dd]) + (dayDate(o.date, dd) ? "  |  " + dayDate(o.date, dd, dloc()) : "")), M + 2, y); doc.setTextColor(...INK); y += 7;
     T.forEach((x) => { doc.setFontSize(9.5); doc.setFont("helvetica", "normal");
-      const ls = doc.splitTextToSize(pdfSafe(x.dish + " - " + tp(x.what) + (hrsText(x.hrs) ? " (" + tx("needs") + " " + hrsText(x.hrs) + ")" : "")), 150); page(1 + ls.length * 4); doc.rect(M + 2, y - 3, 3, 3); doc.text(ls, M + 8, y);
+      const ls = doc.splitTextToSize(pdfSafe(pn(x.dish) + " - " + tp(x.what) + (hrsText(x.hrs) ? " (" + tx("needs") + " " + hrsText(x.hrs) + ")" : "")), 150); page(1 + ls.length * 4); doc.rect(M + 2, y - 3, 3, 3); doc.text(ls, M + 8, y);
       doc.setFont("helvetica", "bold"); doc.text(pdfSafe(fmtG(x.g)), W - M - 2, y, { align: "right" }); y += 1 + ls.length * 4; });
     y += 4;
   });
@@ -197,7 +197,7 @@ export async function prepPdf() {
     doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...MUTED); doc.text(pdfSafe(por(Math.round(p * 10) / 10) + (r.pg ? " x " + r.pg + " " + (r.pu || "g") : "")), M, y); doc.setTextColor(...INK); y += 5;
     C.forEach((c) => {
       page(12); doc.setFillColor(...BAND); doc.rect(M, y - 4, W - 2 * M, 5.6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(c[0], Math.abs(f - 1) > 1e-6) || tx("Ingredients")), M + 2, y); doc.setTextColor(...INK); y += 5.5;
-      c[2].forEach((x) => { const yl = isYield(x[0]); doc.setFont("helvetica", yl ? "italic" : "normal"); doc.setFontSize(9.5); const nm = doc.splitTextToSize(pdfSafe(yl ? tp(x[0]) : x[0]), 130); page(1 + nm.length * 4); if (!yl) doc.rect(M + 2, y - 3, 3, 3); doc.text(nm, M + (yl ? 2 : 8), y); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += 1 + nm.length * 4; });
+      c[2].forEach((x) => { const yl = isYield(x[0]); doc.setFont("helvetica", yl ? "italic" : "normal"); doc.setFontSize(9.5); const nm = doc.splitTextToSize(pdfSafe(yl ? tp(x[0]) : pn(x[0])), 130); page(1 + nm.length * 4); if (!yl) doc.rect(M + 2, y - 3, 3, 3); doc.text(nm, M + (yl ? 2 : 8), y); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += 1 + nm.length * 4; });
       y += 1.5;
     });
     if (d?.st) { const ls = doc.splitTextToSize(pdfSafe(tx("Storage") + ": " + withF(d.st)), W - 2 * M); page(ls.length * 4); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4; }
@@ -264,7 +264,7 @@ function svcIngr(d: Detail | null) {
   const seen = new Set<string>(), out: string[] = [];
   (d?.c || []).forEach((c) => c[2].forEach((x) => {
     const n = String(x[0]).trim(); if (!n || /^(cooked |total )?yield/i.test(n) || /\([A-Z]\)\s*$/.test(n) || /^(water|ice|salt)\b/i.test(n)) return;
-    const base = n.replace(/\s*\([^)]*\)/g, "").split(",")[0]; const k = fold(base); if (seen.has(k)) return; seen.add(k); out.push(base.trim());
+    const base = pn(n).replace(/\s*\([^)]*\)/g, "").split(",")[0]; const k = fold(base); if (seen.has(k)) return; seen.add(k); out.push(base.trim());
   }));
   return out;
 }
@@ -307,7 +307,7 @@ async function ppdsIngr(d: Detail | null, depth = 0): Promise<Tok[][]> {
   const m = new Map<string, { n: string; g: number; raw: string }>(), order: string[] = [];
   (d?.c || []).forEach((c) => c[2].forEach((x) => {
     const raw = String(x[0]).trim(); if (!raw || isYield(raw) || /^total\b/i.test(raw) || /\([A-Z]\)\s*$/.test(raw)) return;
-    const n = labelName(raw); if (!n) return; const k = fold(n);
+    const n = labelName(pn(raw)); if (!n) return; const k = fold(n);
     const g = typeof x[1] === "number" ? x[1] : 0;
     const o = m.get(k); if (o) o.g += g; else { m.set(k, { n, g, raw }); order.push(k); }
   }));

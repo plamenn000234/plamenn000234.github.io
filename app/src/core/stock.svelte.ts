@@ -2,11 +2,11 @@
 // Quantities are in the product's own unit (kg, l, pcs), the same unit the order list uses.
 // Everything lives in bb-stock on this device and goes into the full backup.
 import { Persisted, KEYS } from "./store.svelte";
-import { D } from "./catalog";
-import { prices, money } from "./kitchen.svelte";
+import { D, libName, namesOf } from "./catalog";
+import { priceNamed, money } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, madeWith } from "./files";
 import { logSheet, INK, MUTED } from "./pdfTable";
-import { t as tx, tf, dloc } from "./i18n.svelte";
+import { t as tx, tf, dloc, pn } from "./i18n.svelte";
 import { fmtQ } from "./util";
 
 export type MoveKind = "in" | "use" | "waste" | "count";
@@ -35,10 +35,12 @@ export function unitOf(name: string) {
 export function canon(name: string) {
   const n = name.trim(), lo = n.toLowerCase();
   const k = Object.keys(S.v.have).find((x) => x.toLowerCase() === lo); if (k) return k;
-  const p = D.products.find((x) => x[0].toLowerCase() === lo); return p ? p[0] : n;
+  const p = D.products.find((x) => x[0].toLowerCase() === lo); const l = p ? p[0] : libName(n); return l ? stockKey(l) : n;
 }
-export const level = (name: string) => S.v.have[name]?.q ?? 0;
-export const priceFor = (name: string) => { const v = prices.v[name]; return typeof v === "number" && v > 0 ? v : null; };
+/** Under which name the stock keeps a product: "Flaked almonds" are on the shelf as "Almonds, flaked". */
+function stockKey(name: string) { if (S.v.have[name]) return name; const l = namesOf(name); return l.find((x) => S.v.have[x]) || l[0]; }
+export const level = (name: string) => S.v.have[stockKey(name)]?.q ?? 0;
+export const priceFor = priceNamed;
 
 function log(k: MoveKind, p: string, u: string, q: number, was: number, extra: Partial<Move> = {}) {
   S.v.log.unshift({ id: id(), at: Date.now(), k, p, u, q: r3(q), was: r3(was), by: S.v.by.trim(), ...extra });
@@ -74,10 +76,10 @@ export function undo(mid: string) {
   S.v.log = S.v.log.filter((x) => x.id !== mid); S.save(); return true;
 }
 export const low = () => Object.entries(S.v.have).filter(([, it]) => it.min != null && it.q < it.min).map(([n]) => n).sort();
-export const items = () => Object.entries(S.v.have).sort((a, b) => a[0].localeCompare(b[0]));
+export const items = () => Object.entries(S.v.have).sort((a, b) => pn(a[0]).localeCompare(pn(b[0])));
 
 /** Order list items with stock on hand and what is left to buy. */
-export function toBuy(name: string, need: number) { const h = level(name); return { have: h, buy: Math.max(0, need - h), tracked: !!S.v.have[name] }; }
+export function toBuy(name: string, need: number) { const h = level(name); return { have: h, buy: Math.max(0, need - h), tracked: !!S.v.have[stockKey(name)] }; }
 type OItem = { name: string; unit: string; q: number };
 export function receiveAll(list: OItem[], ref: string) { let n = 0; for (const it of list) if (receive(it.name, it.q, ref)) n++; return n; }
 export function useAll(list: OItem[], ref: string) { let n = 0; for (const it of list) if (take(it.name, it.q, "use", { ref }) > 0) n++; return n; }
@@ -110,17 +112,17 @@ export async function stockPdf(year: number, month: number) {
   }
   if (w.rows.length) {
     s.table("Write-offs", [["Date", 2], ["Product", 26], ["Qty", 72], ["Reason", 92], ["Value", 136], ["By", 156]]);
-    for (const m of w.rows.slice().reverse()) { const pv = priceFor(m.p); s.row([fmtD(m.at), m.p, q(m.q) + " " + m.u, tx(m.why || "Other") + (m.note ? ": " + m.note : ""), pv != null ? money(pv * m.q) : "-", m.by || "-"]); }
+    for (const m of w.rows.slice().reverse()) { const pv = priceFor(m.p); s.row([fmtD(m.at), pn(m.p), q(m.q) + " " + tx(m.u), tx(m.why || "Other") + (m.note ? ": " + m.note : ""), pv != null ? money(pv * m.q) : "-", m.by || "-"]); }
   }
   if (list.length) {
     s.table("On hand now", [["Product", 2], ["Qty", 92], ["Min", 120], ["Value", 150]]);
-    for (const [n, it] of list) { const pv = priceFor(n); s.row([n, q(it.q) + " " + it.u, it.min ? fmtQ(it.min) + " " + it.u : "-", pv != null ? money(pv * it.q) : "-"]); }
+    for (const [n, it] of list) { const pv = priceFor(n); s.row([pn(n), q(it.q) + " " + tx(it.u), it.min ? fmtQ(it.min) + " " + tx(it.u) : "-", pv != null ? money(pv * it.q) : "-"]); }
   }
   if (moves.length) {
     s.table("All changes", [["Date", 2], ["Product", 26], ["Movement", 82], ["Level", 118], ["Note", 150]]);
     for (const m of moves) {
       const nw = m.k === "count" ? m.q : m.k === "in" ? m.was + m.q : Math.max(0, m.was - m.q);
-      s.row([fmtD(m.at), m.p, tx(KIND_LABEL[m.k]) + " " + (m.k === "count" ? "" : m.k === "in" ? "+" : "-") + q(m.q), q(m.was) + " → " + q(nw) + " " + m.u, m.ref || tx(m.why || "")]);
+      s.row([fmtD(m.at), pn(m.p), tx(KIND_LABEL[m.k]) + " " + (m.k === "count" ? "" : m.k === "in" ? "+" : "-") + q(m.q), q(m.was) + " → " + q(nw) + " " + tx(m.u), m.ref || tx(m.why || "")]);
     }
   }
   s.space(6); s.text(tx("Checked by (name, signature, date):") + " ______________________________________", 9);

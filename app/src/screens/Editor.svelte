@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, tf } from "../core/i18n.svelte";
+  import { t as tx, tf, pn } from "../core/i18n.svelte";
   // Own recipe or semi-finished product, saved in bb-mine (same format as 2.x).
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -22,7 +22,7 @@
   const x = $state({
     name: u?.name || "", N: u?.N || 10, pg: u?.pg || "", kcal: u?.kcal || "", diet: Number(u?.diet) || 0, algs: [...(u?.algs || [])] as number[],
     semi: u ? !!u.semi : semi, y: u?.y || "", st: u?.st || "", steps: (u?.steps || []).join("\n"),
-    ing: (u?.ing.length ? u.ing.map((i) => ({ n: String(i[0]), q: i[1] })) : [{ n: "", q: "" }, { n: "", q: "" }, { n: "", q: "" }]) as Row[],
+    ing: (u?.ing.length ? u.ing.map((i) => ({ n: pn(String(i[0])), q: i[1] })) : [{ n: "", q: "" }, { n: "", q: "" }, { n: "", q: "" }]) as Row[],
   });
   // "Make it mine": #new?from=<library recipe id> starts from a copy of that recipe.
   // svelte-ignore state_referenced_locally
@@ -31,13 +31,13 @@
   if (src && !src.mine) detail(src).then((dd) => {
     if (!dd?.c?.length) return; const m = mineDraft(src, dd);
     Object.assign(x, { name: m.name, N: m.N, pg: m.pg || "", kcal: m.kcal || "", diet: m.diet || 0, algs: m.algs, st: m.st || "", steps: m.steps.join("\n"),
-      ing: m.ing.length ? m.ing.map((i) => ({ n: String(i[0]), q: i[1] })) : x.ing });
+      ing: m.ing.length ? m.ing.map((i) => ({ n: pn(String(i[0])), q: i[1] })) : x.ing });
     fromName = src.t; fromId = src.id;
   }).catch(() => toast.show(tx("Could not load the recipe to copy")));
   const k = (s: string) => fold(s).replace(/\s+/g, " ").trim();
   const usedIn = u ? mineList().filter((v) => v.id !== u.id && v.ing.some((i) => k(String(i[0])) === k(u.name))).length : 0;
   const semis = mineList().filter((v) => v.semi && v.id !== id);
-  const prods = D.products.filter((p) => p[5] !== "My product");
+  const prods = [...new Set(D.products.filter((p) => p[5] !== "My product").map((p) => pn(p[0])))];
   const back = u ? "#r-" + u.id : src ? "#r-" + src.id : "#c-" + MINE_SLUG;
   let armDel = $state(false);
 
@@ -97,7 +97,7 @@
       </div>
       <div><Button small icon="plus" onclick={() => x.ing.push({ n: "", q: "" })}>{tx("Add ingredient")}</Button></div>
       <p class="note">{tx("Pick a name from the list to link it to the product catalogue and its prices. Your semi-finished recipes are in the list too. A new name goes to “")}{OTHER_SEC}{tx("” in the order list.")}</p>
-      <datalist id="prodlist">{#each semis as v}<option value={v.name} label={tx("Sub-recipe")}></option>{/each}{#each prods as p}<option value={p[0]}></option>{/each}</datalist>
+      <datalist id="prodlist">{#each semis as v}<option value={v.name} label={tx("Sub-recipe")}></option>{/each}{#each prods as p}<option value={p}></option>{/each}</datalist>
     </section>
 
     <section class="card pad ed">

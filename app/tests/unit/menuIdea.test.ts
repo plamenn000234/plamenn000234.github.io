@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { suggest, swap, fits, hasPork, FORMATS, type Brief, type Lib } from "../../src/core/menuIdea";
+import { suggest, swap, fits, buffetGrams, hasPork, hasAlcohol, FORMATS, type Brief, type Lib } from "../../src/core/menuIdea";
 import type { Recipe } from "../../src/core/catalog";
 
 // the real library, read the way catalog.ts reads it
@@ -61,5 +61,31 @@ describe("menu ideas from the library", () => {
     if (gel) expect(fits(gel, "dessert", wedding, lib)).toBe(false);
     const club = R.find((r) => /Club Sandwich/.test(r.t) && r.tg[0] === 4);
     if (club) expect(fits(club, "vmain", wedding, lib)).toBe(false);
+  });
+  it("reads pork and alcohol from the product names", () => {
+    const one = (n: string) => ({ tg: [4, -1, -1], lines: [[lib.prod.indexOf(n), 100]] }) as unknown as Recipe;
+    for (const n of ["Andouille", "Frankfurters, 45 g", "Bratwurst", "Morcilla", "Suckling pig", "Wild boar shoulder", "Liver pâté", "Kiełbasa"]) { expect(lib.prod, n).toContain(n); expect(hasPork(one(n), lib.prod), n).toBe(true); }
+    for (const n of ["Beef frankfurter", "Vegan sausage", "Merguez sausages", "Lamb caul fat", "Chicken liver pâté", "Squab pigeons", "Turkey ham"]) { expect(lib.prod, n).toContain(n); expect(hasPork(one(n), lib.prod), n).toBe(false); }
+    for (const n of ["Port", "Ruby port", "Bourbon", "Angostura bitters", "Pastis", "Cachaça", "Crème de cassis"]) { expect(lib.prod, n).toContain(n); expect(hasAlcohol(one(n), lib.prod), n).toBe(true); }
+    for (const n of ["Bourbon vanilla pod", "Apple cider vinegar", "Ginger ale", "Pickled sport peppers", "Spirit vinegar 9%"]) { expect(lib.prod, n).toContain(n); expect(hasAlcohol(one(n), lib.prod), n).toBe(false); }
+  });
+  it("components, party food and setup sheets are not courses; a coffee break has no alcohol", () => {
+    const odd = /House Noodles|Pickles, Chutneys|Halloween|House Syrups|Service & Specs/, away = /^(Kids Menu|Meal Prep|Room Service|Ski Lunches)/;
+    for (const f of FORMATS) for (const seed of [3, 4, 5]) {
+      const b: Brief = { style: f.style, fmt: f.id, pax: 80, cui: f.cui ?? -2, counts: f.counts, need: { ...need, ...f.need } };
+      for (const { r, slot } of suggest(b, lib, seed, [], f.prefer).picks) {
+        expect(r.sub, r.name).not.toMatch(odd); expect(lib.folders[r.f], r.name).not.toMatch(away);
+        if (f.id === "coffee" && slot === "drink") expect(hasAlcohol(r, lib.prod), r.name).toBe(false);
+        if (slot === "side") expect(r.name).not.toMatch(/risotto|gnocchi/i);
+      }
+    }
+  });
+  it("a buffet guest takes less of each dish when there are more of them", () => {
+    const { picks } = suggest(wedding, lib, 7);
+    const all = (s: string[]) => picks.filter((p) => s.includes(p.slot)).reduce((t, p) => t + buffetGrams(p, picks), 0);
+    expect(all(["cold", "salad"])).toBeLessThanOrEqual(215); expect(all(["main", "vmain"])).toBeLessThanOrEqual(370); expect(all(["dessert"])).toBeLessThanOrEqual(140);
+    const one = picks.filter((p) => p.slot === "main").slice(0, 1);
+    expect(buffetGrams(one[0], one)).toBeGreaterThan(buffetGrams(one[0], picks));
+    for (const p of picks) if (p.r.pg) expect(buffetGrams(p, picks)).toBeLessThanOrEqual(p.r.pg);
   });
 });

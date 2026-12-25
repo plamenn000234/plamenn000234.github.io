@@ -25,7 +25,7 @@
         <ol class="ul">{#each p.u as u}
           <li class:part={!u[3]}><span class="code num">{u[0]}</span><div><b>{u[1]}</b>
             <div class="ms">{#each u[2] as id}{@const m = mod(id)}{#if m}<a href="#m-{m.id}">{m.n}. {m.t}</a>{/if}{/each}</div>
-            {#if !u[3]}<small class="gap">{tx("Partly covered.")} {u[4]}</small>{/if}</div></li>
+            {#if !u[3]}<small class="gap">{tx("Partly covered.")} {tx(u[4])}</small>{/if}</div></li>
         {/each}</ol>
       </section>
       <div class="acts"><Button kind="pri" icon="pdf" onclick={() => makePdf("Toquebook_syllabus_map.pdf", async () => (await import("../core/printables")).syllabusPdf())}>{tx("Syllabus map PDF")}</Button></div>
