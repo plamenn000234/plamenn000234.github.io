@@ -50,6 +50,9 @@
     if (step) s = s.replace(/(\d+(?:[.,]\d+)?)(?:–(\d+(?:[.,]\d+)?))? (g|kg|ml|l)\b(?! (?:of )?(?:protein|fat|carb))/g, function (m, a, b, u) { var y = conv(num(b || a), u), x = b && conv(num(a), u); return y ? (x && x != y ? x + " to " : "") + y + " (" + m + ")" : m; });
     return s.replace(/\b([Aa]) (?=(?:8|11|18)\b)/g, "$1n ").replace(/-(?=\d+ ?°)/g, "−").replace(/([\d¼½¾⅓⅔⅛]) (?=°[CF]|(?:g|kg|ml|cm|mm|in|oz|lb|cups?|tbsp|tsp|min|h)\b)/g, "$1\u00a0");
   }
+  function beside(t) {  // "75 °C" becomes "75 °C (165 °F)", "0–4 °C" "0–4 °C (32–39 °F)"
+    return t.replace(/([-−]?\d+(?:[.,]\d+)?)(?:(\s*(?:–|to)\s*)([-−]?\d+(?:[.,]\d+)?))?\s*°C(?!\s*\(\s*[-−]?\d+[^)]*°F)/g, function (m, a, j, b) { return m + " (" + (f(a) + (b ? (/to/.test(j) ? " to " : "–") + f(b) : "") + " °F)").replace(/-(?=\d)/g, "−"); });
+  }
   function nodes() {
     var main = D.querySelector("main"), w = D.createTreeWalker(main, 4), n;
     while ((n = w.nextNode())) {
@@ -61,13 +64,29 @@
   }
   function show() { kept.forEach(function (k) { k[0].nodeValue = k[on ? 2 : 1]; }); if (U.paint) U.paint(); all(function (b) { b.setAttribute("aria-pressed", (b.value == "us") == on); }); }
   function all(fn) { [].forEach.call(D.querySelectorAll(".nu button"), fn); }
-  function guess() {
-    var z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    return /-US$/i.test(navigator.language || "") && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent) && /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat)|Pacific\/Honolulu)/.test(z);
-  }
+  /*ISUS*/
   var U = window.tqUS = { amt: amt, text: text, on: function () { return on; }, paint: null };
+  // a tech card stays in grams: ounces and °F stand beside them. cook.js loads this file there only for a reader in the US
+  var card = D.querySelector("#ing table.ing");
+  if (card) {
+    var px = D.getElementById("px"), note = D.createElement("p"), btn = D.createElement("button"), lines = [];
+    var w = D.createTreeWalker(D.getElementById("met"), 4), n;
+    while ((n = w.nextNode())) if (/°C/.test(n.nodeValue)) lines.push([n, n.nodeValue, beside(n.nodeValue)]);
+    var oz = function (g) { return g < 28 ? "" : (g >= 453.6 ? (Math.round(g / 45.3592) / 10).toLocaleString("en") + " lb" : Math.round(g / 2.83495) / 10 + " oz"); };
+    var put = function () {
+      window.tqOz = on ? oz : null;
+      lines.forEach(function (l) { l[0].nodeValue = l[on ? 2 : 1]; });
+      [].forEach.call(D.querySelectorAll("[data-g]"), function (c) { if (on) c.dataset.oz = oz(+c.dataset.g * px.value / px.dataset.n); else delete c.dataset.oz; });
+      btn.textContent = on ? "Show grams and °C only" : "Show ounces and °F too";
+    };
+    note.className = "np usn"; btn.type = "button"; btn.className = "btn"; note.appendChild(btn);
+    [].slice.call(D.querySelectorAll("#ing table.ing")).pop().after(note);
+    btn.addEventListener("click", function () { on = !on; try { localStorage.setItem(KEY, on ? 1 : 0); } catch (e) {} put(); if (window.tq1) tq1("site:us"); });
+    on = true; try { on = localStorage.getItem(KEY) != "0"; } catch (e) {}
+    put(); return;
+  }
   if (!D.querySelector(".nu")) return;
   all(function (b) { b.addEventListener("click", function () { on = b.value == "us"; try { localStorage.setItem(KEY, on ? 1 : 0); } catch (e) {} show(); if (window.tq1) tq1("site:us"); }); });
   var was = null; try { was = localStorage.getItem(KEY); } catch (e) {}
-  on = was == null ? guess() : was == "1"; nodes(); U.start = show;
+  on = was == null ? isUS() : was == "1"; nodes(); U.start = show;
 })();

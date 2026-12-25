@@ -270,3 +270,6 @@ ul.arl li a{display:block;padding:18px 0}ul.arl b{display:block;font:700 22px/1.
 .outs{display:flex;flex-wrap:wrap;gap:1px;padding:0;overflow:hidden;border-radius:10px;background:#33363B;border:1px solid #33363B;margin:14px 0}.outs div{flex:1 1 140px;background:#1A1C1F;border-radius:0;padding:12px 14px 13px}.outs span{color:#B9BDC3;font-size:14px}.outs b{font-family:"Toque Num",ui-monospace,monospace;font-size:26px;line-height:1.25;color:#FF7A33}.outs i{color:#B9BDC3}
 /* high-contrast mode paints every background alike: what is chosen keeps its colour */
 @media (forced-colors:active){[aria-pressed=true],[aria-current]:not(a[href="/"]),.on{forced-color-adjust:none;background:Highlight;color:HighlightText}.tick input:checked,input[type=radio]:checked{forced-color-adjust:none;background-color:Highlight}.btn,.seg button{border:1px solid ButtonText}}
+.usn{margin:14px 0 0}[data-oz]:not([data-oz=""])::after{content:attr(data-oz);display:block;font-weight:500;font-size:.88em;opacity:.78}
+tr.y [data-oz]::after{opacity:1}
+@media(max-width:380px){.two>*{min-width:0}table.ing td[data-g]{white-space:normal}table.ing td:first-child{overflow-wrap:anywhere}}

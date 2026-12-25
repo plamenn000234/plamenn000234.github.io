@@ -51,7 +51,7 @@
     return frac(v) + (u ? " " + u : "") + b;
   }
   var bs = all(".hi:not(.alt) li b, .buy li b").map(function (b) { var s = b.querySelector("small"); return { b: b, s: s, t: b.firstChild ? b.firstChild.nodeValue || "" : "", w: s ? parseFloat(s.textContent) * (/kg/.test(s.textContent) ? 1000 : 1) : 0, buy: !!b.closest(".buy"), whole: /bay lea|laurel|^eggs?\b|^huevos?\b/i.test(b.parentNode.textContent) }; });
-  var US = window.tqUS, K = 1;  // us.js, only on the English home pages
+  var US = window.tqUS, K = 1;  // us.js on the English home pages
   function paint() {
     bs.forEach(function (x) {
       if (!x.b.firstChild) return;
@@ -79,6 +79,13 @@
   /* 3. the ingredients stay beside the method; a list longer than the screen sticks by its lower edge */
   var side = D.querySelector(".two>#ing,.hone>.ingp");
   if (side) { var place = function () { side.style.setProperty("--st", Math.min(80, innerHeight - side.offsetHeight - 16) + "px"); }; place(); addEventListener("resize", place); if (window.ResizeObserver) new ResizeObserver(place).observe(side); }
+
+  /* on a tech card a reader in the US gets ounces and °F beside the grams */
+  /*ISUS*/
+  if (!US && !es && D.querySelector("#ing table.ing") && D.getElementById("px")) {
+    var asked = null; try { asked = localStorage.getItem("tq-us"); } catch (e) {}
+    if (asked || isUS()) { var sc = el("script"); sc.src = "/us.js?v=/*US*/"; D.head.appendChild(sc); }
+  }
 
   /* 4. cook mode */
   var open = all("[data-cook]"); if (!open.length || !window.HTMLDialogElement) { open.forEach(function (b) { b.hidden = true; }); return; }
@@ -136,7 +143,7 @@
     U.go.replaceChildren(); if (s) times(s.t).forEach(function (x) { var b = el("button", "", say("start", { t: x.l })); b.type = "button"; b.onclick = function () { start(x.s, at + 1); }; U.go.appendChild(b); });
     U.back.disabled = !at; U.next.textContent = end ? W.back2 : at == steps.length - 1 ? W.end : W.next;
     var L = lists.filter(function (l) { return s && s.h && l.h == s.h; }); if (!L.length) L = lists;
-    U.li.replaceChildren(); L.forEach(function (l) { l.x.forEach(function (r) { var o = el("li", r.r.classList.contains("got") ? "got" : ""); o.append(el("span", "", r.n), el("b", "", (function (s) { return s ? r.b.firstChild.nodeValue + " (" + s.textContent + ")" : r.b.textContent; })(r.b.querySelector("small:not([hidden])")))); U.li.appendChild(o); }); });
+    U.li.replaceChildren(); L.forEach(function (l) { l.x.forEach(function (r) { var o = el("li", r.r.classList.contains("got") ? "got" : ""); o.append(el("span", "", r.n), el("b", "", (function (s) { return s ? r.b.firstChild.nodeValue + " (" + s.textContent + ")" : r.b.textContent + (r.b.dataset.oz ? " / " + r.b.dataset.oz : ""); })(r.b.querySelector("small:not([hidden])")))); U.li.appendChild(o); }); });
     U.main.scrollTop = 0; if (dir && U.t.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) U.t.animate([{ opacity: 0, transform: "translateX(" + dir * 28 + "px)" }, { opacity: 1, transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" });
   }
   function move(d) { if (d > 0 && at >= steps.length) { shut(); return; } show(at + d, d); }
@@ -159,7 +166,7 @@
     dlg.addEventListener("close", function () { H.classList.remove("dl"); if (wake) { wake.release().catch(function () {}); wake = null; } if (history.state && history.state.cook) history.back(); open.forEach(function (o) { o.textContent = at && at < steps.length ? say("again", { n: at + 1 }) : W.cook; }); if (at >= steps.length) at = 0; chip(); });
     addEventListener("popstate", shut); D.addEventListener("visibilitychange", awake);
   }
-  function enter() { if (US) read(); if (!dlg) build(); show(at); dlg.showModal(); H.classList.add("dl"); history.pushState({ cook: 1 }, ""); U.next.focus({ preventScroll: true }); awake(); chip(); if (window.tq1) tq1("site:cook"); }
+  function enter() { if (window.tqUS) read(); if (!dlg) build(); show(at); dlg.showModal(); H.classList.add("dl"); history.pushState({ cook: 1 }, ""); U.next.focus({ preventScroll: true }); awake(); chip(); if (window.tq1) tq1("site:cook"); }
   if (!steps.length) open.forEach(function (b) { b.hidden = true; });
   open.forEach(function (b) { b.addEventListener("click", enter); });
 })();

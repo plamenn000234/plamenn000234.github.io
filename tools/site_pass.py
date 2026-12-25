@@ -24,7 +24,14 @@ def us_js():
     if not m: raise SystemExit("tools/site_pass.py: the word table in app/src/core/usWords.ts has moved, us_js() can't find it")
     js = open(os.path.join(HERE, "us.js"), encoding="utf-8").read()
     if "/*WORDS*/[]" not in js: raise SystemExit("tools/pass/us.js: no place for the words")
-    return js.replace("/*WORDS*/[]", m[1])
+    return js.replace("/*WORDS*/[]", m[1]).replace("  /*ISUS*/\n", read("isus.js"))
+
+
+def cook_js(us):
+    """us = the version of us.js, which a tech card loads only for a reader in the US."""
+    return read("cook.js").replace("  /*ISUS*/\n", read("isus.js")).replace("/*US*/", us)
+
+
 read = lambda f: open(os.path.join(HERE, f), encoding="utf-8").read()
 e = html.escape
 APP = "https://app.toquebook.app/"
