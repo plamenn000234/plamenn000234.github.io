@@ -543,3 +543,6 @@ cook to # °C | cocer hasta # °C
 thick, smooth | espesa y lisa
 Pearl barley # g → cooked ≈ # g | Cebada perlada # g → cocida ≈ # g
 Mushrooms # g → sautéed ≈ # g | Setas # g → salteadas ≈ # g
+# ramekins | # ramequines
+# crêpes Ø # cm × # g | # crepes Ø # cm × # g
+# crêpes | # crepes

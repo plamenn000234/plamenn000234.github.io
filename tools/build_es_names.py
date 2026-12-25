@@ -63,6 +63,19 @@ def cards():
     return titles, notes, left
 
 
+def move(check):
+    """A card that went to another collection takes its Spanish text along (the app looks for it in the file of the collection)."""
+    home = {rid: os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "r/*.json")) for rid in json.load(open(f, encoding="utf-8"))}
+    files = {f: json.load(open(os.path.join(ES, f), encoding="utf-8")) for f in os.listdir(ES) if os.path.exists(os.path.join(ROOT, "r", f))}
+    for f, rid in [(f, rid) for f, cards_ in files.items() for rid in cards_ if home.get(rid, f) != f]:
+        if check:
+            sys.exit(f"{rid} went from {f} to {home[rid]}: run python3 tools/build_es_names.py")
+        files.setdefault(home[rid], {}).setdefault(rid, files[f].pop(rid))
+        for x in (f, home[rid]):
+            open(os.path.join(ES, x), "w", encoding="utf-8").write(json.dumps(files[x], ensure_ascii=False, separators=(",", ":")) + "\n")
+        print(f"{rid}: {f} -> {home[rid]}")
+
+
 def write(path, data, check):
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     if check:
@@ -80,6 +93,7 @@ def main():
     out = {k: d[k] for k in sorted(use) if d.get(k) and d[k] != k}
     have = sum(n for k, n in use.items() if k in d)
     print(f"{len(out)} Spanish names, {100 * have / sum(use.values()):.1f}% of all lines, {write(OUT, out, check):.0f} KB")
+    move(check)
     titles, notes, left = cards()
     kb = write(os.path.join(ES, "titles.json"), titles, check) + write(os.path.join(ES, "notes.json"), notes, check)
     print(f"{len(titles)} Spanish cards, {len(notes)} notes, {len(left)} note parts without Spanish, {kb:.0f} KB")
