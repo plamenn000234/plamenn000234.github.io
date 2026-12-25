@@ -3615,4 +3615,13 @@ export const ES: Record<string, string> = {
 "World Noodles & Bar Service": "Fideos del mundo y servicio de barra",
 "Zero-Proof Signature Serves": "Combinados de autor sin alcohol",
 "Sections": "Secciones",
+"Bread & Sweets": "Pan y dulces",
+"Cambodian": "Camboyana",
+"Lao": "Laosiana",
+"Canadian": "Canadiense",
+"Maltese": "Maltesa",
+"Pakistani": "Pakistaní",
+"Taiwanese": "Taiwanesa",
+"Réunion & Mauritius": "Reunión y Mauricio",
+"Luxembourg": "Luxemburgo",
 };
