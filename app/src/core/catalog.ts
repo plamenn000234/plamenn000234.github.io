@@ -1,6 +1,7 @@
 // The recipe library: index.json, the per-collection r/*.json files, and the cook's own recipes (bb-mine).
 // Logic ported from the 2.x app so numbers stay identical.
 import type { HomeDish } from "./home";
+import { SAME } from "./sameProduct";
 import { fold, key, splitName, shelf } from "./util";
 import { read, write, KEYS } from "./store.svelte";
 
@@ -10,6 +11,7 @@ export { ROOT };
 import { getData } from "./data";
 import { NO_FACTS, isDinner, type WeekFacts } from "./week";
 import { findHome, queryWords, type Hit } from "./homeFind";
+import { names, namesReady } from "./i18n.svelte";
 import { esStart, esToEn, potWords, relax, wantsIdeas } from "./plainSearch";
 export type Product = [name: string, sec: number, unit: string, k: number, per: number, note: string];
 export interface Recipe {
@@ -47,7 +49,7 @@ export function subsOf(f: number): [string, number][] { const m = new Map<string
 export const libCollections = () => D.folders.length - (MINE_F >= 0 ? 1 : 0);
 
 export async function load() {
-  const res = await getData("index.json");
+  const [res] = await Promise.all([getData("index.json"), namesReady()]);
   if (!res.ok) throw new Error("index.json " + res.status);
   const j = await res.json();
   D.v = j.v; D.sections = j.sections; D.folders = j.folders; D.products = j.products;
@@ -306,14 +308,22 @@ let use: number[] | null = null;
 export function findProducts(q: string, n = 8, es = false): number[] {
   const t0 = fold(q).trim(); if (t0.length < 2) return [];
   if (!use) { use = D.products.map(() => 0); for (const r of R) for (const [pi] of r.lines) use[pi] = (use[pi] || 0) + 1; }
+  const sp = es && names.v ? names.v : null; // in Spanish the Spanish names answer too
   const en = es ? esStart(t0) : "", ts = en ? [en] : variants(t0), rank = new Map<number, number>();
-  prodHay.forEach((h, i) => { if ((use![i] || 0) > 0) for (const t of ts) { const st = h.startsWith(t) ? 0 : h.includes(" " + t) ? 1 : h.includes(t) || allWords(h, t) ? 2 : 3; if (st < 3) rank.set(i, Math.min(st, rank.get(i) ?? 3)); } });
+  const see = (i: number, h: string, t: string) => { const st = h.startsWith(t) ? 0 : h.includes(" " + t) ? 1 : h.includes(t) || allWords(h, t) ? 2 : 3; if (st < 3) rank.set(i, Math.min(st, rank.get(i) ?? 3)); };
+  prodHay.forEach((h, i) => { if ((use![i] || 0) > 0) { for (const t of ts) see(i, h, t); const n = sp?.[D.products[i][0]]; if (n) see(i, fold(n), t0); } });
   const made = (i: number) => (MADE_OF.test(prodHay[i]) && !ts.some((t) => MADE_OF.test(t)) ? 1 : 0); // the chicken before its stock
-  return [...rank.keys()].sort((a, b) => rank.get(a)! - rank.get(b)! || made(a) - made(b) || use![b] - use![a]).slice(0, n);
+  const list = [...rank.keys()].sort((a, b) => rank.get(a)! - rank.get(b)! || made(a) - made(b) || use![b] - use![a]);
+  return [...new Set(list.map(leadOf))].slice(0, n); // one product once, not under each of its names
 }
 /* ---------- one product under two names ---------- */
 /** "Flaked almonds" and "Almonds, flaked" are one thing to buy: the same words in another order, or one of many. */
-const sameKey = (p: Product) => (fold(p[0]).match(/[a-z0-9]+/g) || []).filter((w) => !/^(and|or|the|of)$/.test(w)).map((w) => w.replace(/(es|s)$/, "")).sort().join(" ") + "|" + p[2];
+const wordKey = (n: string) => (fold(n).match(/[a-z0-9]+/g) || []).filter((w) => !/^(and|or|the|of)$/.test(w)).map((w) => w.replace(/(es|s)$/, "")).sort().join(" ");
+let ALSO: Map<string, string> | null = null; // "minced beef" -> "beef mince": two names for one product, listed in sameProduct.ts
+const also = (k: string) => (ALSO ??= new Map(SAME.flatMap((g) => g.map((n): [string, string] => [wordKey(n), wordKey(g[0])])))).get(k) ?? k;
+/** Kilograms and litres of one product add up (the library counts 1 L as 1 kg); pieces do not. */
+const unitKey = (p: Product) => ((p[2] === "kg" || p[2] === "L") && p[4] === 1000 ? "kg" : p[2]);
+const sameKey = (p: Product) => also(wordKey(p[0])) + "|" + unitKey(p);
 let TW: { of: Product[]; lead: number[]; all: Map<number, number[]>; at: Map<string, number> } | null = null;
 function twinTable() {
   if (TW && TW.of === D.products) return TW;
@@ -323,6 +333,17 @@ function twinTable() {
   for (const g of by.values()) { g.sort((a, b) => n[b] - n[a] || a - b); all.set(g[0], g); for (const i of g) lead[i] = g[0]; }
   D.products.forEach((p, i) => { const j = lead[i] ?? i; if (!at.has(p[0])) at.set(p[0], j); });
   return (TW = { of: D.products, lead, all, at });
+}
+let LOC: { of: unknown; at: Map<string, string> } | null = null;
+/** The library product a cook means by a name typed in Spanish: "mantequilla" is Butter. Of several, the one most cards use. */
+export function libName(name: string): string | null {
+  const t = twinTable(), d = names.v;
+  if (!LOC || LOC.of !== (d || t)) {
+    const n = new Map<string, number>(), at = new Map<string, string>(); for (const r of R) for (const [pi] of r.lines) { const k = D.products[pi][0]; n.set(k, (n.get(k) || 0) + 1); }
+    for (const p of D.products) { const es = d?.[p[0]]; if (!es) continue; const k = fold(es), was = at.get(k); if (!was || (n.get(p[0]) || 0) > (n.get(was) || 0)) at.set(k, p[0]); }
+    LOC = { of: d || t, at };
+  }
+  return LOC.at.get(fold(name).trim()) ?? null;
 }
 /** The product that stands for all its twins: the name most cards use. */
 export const leadOf = (pi: number) => twinTable().lead[pi] ?? pi;
@@ -398,6 +419,8 @@ export function euAlgs<T extends { algs?: number[]; av?: number }>(u: T): T {
 }
 export function mineSave(u: Mine) {
   u.av ??= ALG_V;
+  // "Mantequilla" from the list is saved as Butter, so its price, allergens and order line work in both languages; a sub-recipe of the cook keeps its name
+  u.ing = u.ing.map(([n, q]) => [SEMI.has(key(String(n))) ? n : libName(String(n)) ?? n, q]);
   const a = read<Mine[]>(KEYS.mine, []); const i = a.findIndex((x) => x.id === u.id); u.up = Date.now(); u.updatedAt = u.up;
   u.ver = (i >= 0 ? Number(a[i].ver) || 1 : 0) + 1;
   if (i >= 0) a[i] = u; else a.unshift(u); write(KEYS.mine, a); mineSync();

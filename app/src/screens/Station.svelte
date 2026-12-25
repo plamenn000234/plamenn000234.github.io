@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, pn } from "../core/i18n.svelte";
   // Station screen: a tablet on the wall of one station. Big type, no tabs, the screen stays on.
   // Today's tasks (the kitchen's live board when signed in, else this device's prep plan), timers with big digits, cooling checks due.
   // The station name and source stay on this device only (cs-station): each tablet is its own station.
@@ -72,7 +72,7 @@
       {#if kid}<Board id={kid} embed />
       {:else if tasks === null}<p class="note">{tx("Loading…")}</p>
       {:else if !tasks.length}<p class="note big">{#if ord.v.lines.length && !ord.v.date}{tx("The order in Kitchen has no date yet. Set it and the prep tasks of the day show here.")} <a href="#kitchen">{tx("Open order")}</a>{:else}{tx("No prep tasks for today. Plan an event in Kitchen and its prep plan shows here by day.")}{/if}</p>
-      {:else}<ul class="tl card">{#each tasks as x (x.k)}<li class:done={done.has(x.k)}><button onclick={() => tick(x.k)}><i class="ck">{#if done.has(x.k)}<Icon name="check" size={20} />{/if}</i><span><b>{x.dish}</b><small>{withF(tx(x.what))}</small></span><em class="num">{fmtG(x.g)}</em></button></li>{/each}</ul>{/if}
+      {:else}<ul class="tl card">{#each tasks as x (x.k)}<li class:done={done.has(x.k)}><button onclick={() => tick(x.k)}><i class="ck">{#if done.has(x.k)}<Icon name="check" size={20} />{/if}</i><span><b>{pn(x.dish)}</b><small>{withF(tx(x.what))}</small></span><em class="num">{fmtG(x.g)}</em></button></li>{/each}</ul>{/if}
     </section>
     <section class="col side">
       <h2>{tx("Timers")}</h2>

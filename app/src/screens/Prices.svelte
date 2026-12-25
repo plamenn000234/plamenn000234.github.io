@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, pn } from "../core/i18n.svelte";
   // Product prices per kg, litre or piece. Used for food cost in recipes and orders.
   import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
   import Button from "../ui/Button.svelte";
-  import { D, byId, leadOf, namesOf } from "../core/catalog";
+  import { D, byId, leadOf, libName, namesOf } from "../core/catalog";
   import { prices, packs, cur, curSym, ord, priceNamed, packNamed, setNamed } from "../core/kitchen.svelte";
   import { toast } from "../core/ui.svelte";
   import { CURS } from "../core/constants";
@@ -15,13 +15,13 @@
   const modes = [...(r ? ["r"] : []), ...(ord.v.lines.length ? ["o"] : []), "all"];
   const labels: Record<string, string> = { r: "This recipe", o: "This order", all: "All products" };
   let mode = $state(modes[0]), q = $state("");
-  const hay = D.products.map((p) => fold(namesOf(p[0]).join(" ") + " " + D.sections[p[1]]));
+  const hay = D.products.map((p) => fold(namesOf(p[0]).flatMap((n) => [n, pn(n)]).join(" ") + " " + tx(D.sections[p[1]]) + " " + D.sections[p[1]]));
   const ids = $derived.by(() => {
     let a: number[];
     if (mode === "r" && r) a = [...new Set(r.lines.map((l) => l[0]))];
     else if (mode === "o") { const s = new Set<number>(); ord.v.lines.forEach((l) => byId.get(l.id)?.lines.forEach((y) => s.add(y[0]))); a = [...s]; }
     else a = D.products.map((_, i) => i);
-    a = [...new Set(a.map(leadOf))]; const f = fold(q.trim()); return a.filter((i) => !f || hay[i].includes(f)).sort((x, y) => D.products[x][0].localeCompare(D.products[y][0]));
+    a = [...new Set(a.map(leadOf))]; const f = fold(q.trim()); return a.filter((i) => !f || hay[i].includes(f)).sort((x, y) => pn(D.products[x][0]).localeCompare(pn(D.products[y][0])));
   });
   const nSet = $derived(Object.keys(prices.v).length);
   function setPrice(name: string, v: string) {
@@ -43,7 +43,7 @@
     for (const line of txt.split(/\r?\n/)) {
       if (!line.trim()) continue;
       const c = line.includes("\t") ? line.split("\t") : line.includes(";") ? line.split(";") : line.split(/,(?=\s*[\d€$£])/);
-      const name = byName.get(fold(c[0]).trim()), pv = num(c[1]), pk = num(c[2]);
+      const name = byName.get(fold(c[0]).trim()) ?? libName(c[0]), pv = num(c[1]), pk = num(c[2]);
       if (!name || !pv) { if (c[0].trim()) no.push(c[0].trim()); continue; }
       setNamed(prices.v, name, Math.round(pv * 100) / 100); if (pk) setNamed(packs.v, name, pk); ok++;
     }
@@ -67,9 +67,9 @@
     <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Search products, e.g. butter")} aria-label={tx("Search products")} autocomplete="off" /></label></div>
   <div class="group">
     {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = priceNamed(p[0])}
-      <label class="pr"><span><b>{p[0]}</b><small>{tx(D.sections[p[1]])}</small></span>
-        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={v ?? ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Price per") + " " + tx(p[2]) + ": " + p[0]} /><i>/ {tx(p[2])}</i>
-          <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packNamed(p[0]) ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Pack size in") + " " + tx(p[2]) + ": " + p[0]} /></span></label>
+      <label class="pr"><span><b>{pn(p[0])}</b><small>{tx(D.sections[p[1]])}</small></span>
+        <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={v ?? ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Price per") + " " + tx(p[2]) + ": " + pn(p[0])} /><i>/ {tx(p[2])}</i>
+          <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packNamed(p[0]) ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Pack size in") + " " + tx(p[2]) + ": " + pn(p[0])} /></span></label>
     {:else}<p class="pr muted">{tx("No products match.")}</p>{/each}
   </div>
   {#if ids.length > 300}<p class="note" style="margin-top:10px">{tx("Showing 300 of")} {ids.length}{tx(". Search to find more.")}</p>{/if}

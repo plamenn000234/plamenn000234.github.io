@@ -1,6 +1,6 @@
 <script lang="ts">
   import { pickDishes } from "../core/ui.svelte";
-  import { t as tx, nf, tf } from "../core/i18n.svelte";
+  import { t as tx, nf, tf, pn } from "../core/i18n.svelte";
   // Production: the current order, its order list by section or by supplier, files to print, saved orders and menus.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -105,13 +105,13 @@
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
             <h3>{tx(D.sections[i])}</h3>
-            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {tx(it.unit)} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? tf("buy {0}", fmtQ(sb.buy)) : tx("enough")}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{tx(fmtQU(it.q, it.unit)[1])}</i></b></button></li>{/each}</ul>
+            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{pn(it.name)}{#if it.note}<small>{tx(it.note)}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {tx(it.unit)} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? tf("buy {0}", fmtQ(sb.buy)) : tx("enough")}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{tx(fmtQU(it.q, it.unit)[1])}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
           {#each groups as g}
             <div class="sg"><h3>{g.s ? g.s.name : tx("No supplier")} · {g.items.length}</h3>
               {#if g.s}<span class="sga"><a class="mini" href="https://wa.me/{supPhone(g.s.phone)}?text={encodeURIComponent(supText(g))}" target="_blank" rel="noopener">{tx("WhatsApp")}</a><a class="mini" href="viber://forward?text={encodeURIComponent(supText(g))}">{tx("Viber")}</a><button class="mini" aria-label={tf("Share the order for {0}", g.s.name)} onclick={() => shareText(tf("Order for {0}", g.s!.name), supText(g))}><Icon name="share" size={15} /></button></span>{/if}</div>
-            <ul>{#each g.items as it}<li class="si"><span>{it.name}{#if sup.v.list.length}<select aria-label={tf("Supplier for {0}", it.name)} value={supOf(it.name)?.id || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">{tx("Supplier…")}</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{tx(fmtQU(it.q, it.unit)[1])}</i></b></li>{/each}</ul>
+            <ul>{#each g.items as it}<li class="si"><span>{pn(it.name)}{#if sup.v.list.length}<select aria-label={tf("Supplier for {0}", pn(it.name))} value={supOf(it.name)?.id || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">{tx("Supplier…")}</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{tx(fmtQU(it.q, it.unit)[1])}</i></b></li>{/each}</ul>
           {/each}
           {#if sup.v.list.length}<p class="note"><a href="#suppliers">{tx("Manage suppliers")}</a></p>
           {:else}<div class="nosup"><b>{tx("No suppliers yet")}</b><p class="note">{tx("Add your suppliers, then pick one for each product. The app remembers it for every next order.")}</p><Button small href="#suppliers" icon="plus">{tx("Add suppliers")}</Button></div>{/if}

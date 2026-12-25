@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, spoonText, tp } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tp, pn } from "../core/i18n.svelte";
   // Cook mode: one step at a time in large type, the screen stays on, swipe or tap to move, times start timers.
   import { untrack } from "svelte";
   import { win } from "../core/review";
@@ -27,7 +27,7 @@
   const SKIP = new Set(["fresh", "ground", "whole", "chopped", "sliced", "diced", "peeled", "dried", "unsalted", "salted", "minced", "grated", "crushed", "large", "small", "medium", "white", "black", "green", "plain", "light", "dark", "extra", "virgin", "cold", "warm", "soft", "hard", "with", "without", "cooked", "raw", "house", "dice", "cubes", "leaves", "sprigs", "juice", "pieces"]);
   function named(text: string, list: Detail["c"][number][2]) {
     const t = " " + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
-    const out: { n: string; q: number }[] = []; const taken = new Set<string>();
+    const out: { n: string; full: string; q: number }[] = []; const taken = new Set<string>();
     for (const x of list) {
       if (typeof x[1] !== "number" || /^(cooked |total )?yield/i.test(x[0])) continue;
       const base = x[0].split(/[,(;]/)[0].toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").trim();
@@ -35,7 +35,7 @@
       // a word shared by two ingredients ("beef" in Beef chuck and Beef stock) goes to the first one unless the step names the other in full
       const full = t.includes(" " + base + " ");
       const w = words.find((w) => !taken.has(w) && (t.includes(" " + w + " ") || t.includes(" " + w + "s ") || (w.endsWith("s") && t.includes(" " + w.slice(0, -1) + " "))));
-      if (full || w) { out.push({ n: x[0].split(/[,(]/)[0].trim(), q: x[1] }); if (w) taken.add(w); }
+      if (full || w) { out.push({ n: x[0].split(/[,(]/)[0].trim(), full: x[0], q: x[1] }); if (w) taken.add(w); }
     }
     return out.slice(0, 6);
   }
@@ -82,7 +82,7 @@
   {#if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
     <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>
-      <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{partOf(x.comp, p !== r.N)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
+      <ul>{#each ings as x}<li><span>{pn(x.n)}{#if x.comp}<small>{partOf(x.comp, p !== r.N)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
       <button class="back2" onclick={() => (showIng = false)}>{tx("Back to the steps")}</button></section>
   {:else if !steps.length}<p class="wait">{tx("This recipe has no method yet.")}</p>
   {:else}
@@ -90,7 +90,7 @@
     <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + partOf(steps[i].comp, p !== r.N) : ""}</p></div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
-        {@const pcs = stepPieces(steps[i].s, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}{/key}
+        {@const pcs = stepPieces(steps[i].s, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{pn(u.full) === u.full ? u.n : pn(u.full).split(/[,(]/)[0].trim()}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}{/key}
       {#if who.home}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}

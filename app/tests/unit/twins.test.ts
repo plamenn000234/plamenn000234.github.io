@@ -21,7 +21,8 @@ describe("one product under two names", () => {
   it("keeps different products apart", () => {
     const apart = [["Beef bone marrow", "Beef marrow bones"], ["Almonds, flaked", "Almonds, blanched"], ["Tofu, firm", "Tofu, silken"], ["Dark chocolate 55%", "Dark chocolate 70%"], ["Orange juice, fresh", "Oranges"]];
     for (const [a, b] of apart) if (pi(a) >= 0 && pi(b) >= 0) expect(leadOf(pi(a)), a).not.toBe(leadOf(pi(b)));
-    for (let i = 0; i < D.products.length; i++) expect(D.products[leadOf(i)][2]).toBe(D.products[i][2]);
+    const u = (i: number) => D.products[i][2].replace("L", "kg"); // litres and kilograms of one product add up, pieces never do
+    for (let i = 0; i < D.products.length; i++) expect(u(leadOf(i))).toBe(u(i));
   });
   it("puts them on one line of the order", () => {
     const a = pi("Almonds, flaked"), b = pi("Flaked almonds"), one = (i: number) => R.find((r) => r.lines.some((l) => l[0] === i))!;

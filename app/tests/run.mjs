@@ -936,6 +936,17 @@ await test("a minus typed by mistake is dropped: guests and amounts are never be
   await f.fill("-60"); assert((await f.inputValue()) === "60", "the minus stayed"); assert(!/[-−]\d/.test(await p.locator(".page .outs, .page").last().innerText()), "a negative amount");
   assert(!p.errors.length, p.errors.join());
 });
+await test("spanish product names: the order, a card, prices and stock say Mantequilla, the saved data says Butter", async () => {
+  const p = await page({ init: () => { localStorage.setItem("cs-lang", "es"); if (!localStorage.getItem("bb-stock")) localStorage.setItem("bb-stock", JSON.stringify({ on: true, by: "", have: {}, log: [] })); } });
+  await p.goto(BASE + "#prices"); await p.fill(".srch input", "mantequilla"); await p.waitForSelector(".pr:has(b:text-is('Mantequilla'))");
+  await p.locator(".pr:has(b:text-is('Mantequilla')) input").first().fill("9.5"); await p.keyboard.press("Tab");
+  assert(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("bb-prices")); return Object.keys(o).join() === "Butter"; }), "the price is not saved under Butter");
+  await p.goto(BASE + "#stock");
+  await p.waitForSelector("input[list=stock-p]"); await p.fill("input[list=stock-p]", "mantequilla"); await p.locator(".g3 input[type=number]").first().fill("3"); await p.keyboard.press("Enter");
+  await p.waitForSelector(".log .row:has-text('Mantequilla')");
+  assert(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-stock")).have).join() === "Butter"), "the stock is not saved under Butter");
+  assert(!p.errors.length, p.errors.join());
+});
 await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
   const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
   const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });
