@@ -3202,4 +3202,5 @@ export const ES: Record<string, string> = {
 "{0} pack is open": "Ya está abierta la selección de {0}",
 "Read at": "Hora",
 "At start": "Al inicio",
+"More like this": "Recetas parecidas",
 };

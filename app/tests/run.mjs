@@ -93,6 +93,18 @@ await test("recipe: add to my week, small batches show spoons", async () => {
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("recipe: at the end four dishes like this one, a tap opens the next card from its top", async () => {
+  const p = await page({ lang: "en", vp: { width: 390, height: 800 } }); await p.goto(BASE + "#r-cf920c6f"); await ready(p);
+  await p.waitForSelector(".near .row"); assert((await p.locator(".near .row").count()) === 4, "not four dishes");
+  const to = await p.locator(".near .row").first().getAttribute("href"), name = (await p.locator(".near .row b").first().innerText()).trim();
+  await p.locator(".near .row").first().click(); await p.waitForSelector(`h1:has-text("${name}")`);
+  assert((await p.evaluate(() => location.hash)) === to && (await p.evaluate(() => scrollY)) < 5, "the next card does not open from its top");
+  // the mark in the order button keeps its place beside the letters (it used to lie on them on phones up to 400 px)
+  const gap = await p.evaluate(() => { const b = document.querySelector(".acts .btn"), m = b.querySelector(".om").getBoundingClientRect(), r = document.createRange(); r.selectNodeContents([...b.childNodes].filter((n) => n.nodeType === 3 && n.data.trim()).pop()); return r.getBoundingClientRect().left - m.right; });
+  assert(gap >= 6, "order mark on the letters: " + gap);
+  await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("recipe for other portions: pieces in the steps are counted, notes say they are for the full batch", async () => {
   const p = await page(); await p.goto(BASE + "#r-cf920c6f?p=30"); await ready(p); await p.waitForSelector(".steps");
   assert(/For 30 portions: 60 patties/.test(await p.locator(".steps").first().innerText()), "patties of a 30-portion batch not counted");

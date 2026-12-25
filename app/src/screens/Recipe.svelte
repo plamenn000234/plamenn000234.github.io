@@ -47,6 +47,8 @@
   import { plainWords } from "../core/plain";
   import Plain from "../ui/Plain.svelte";
   import { LD, loadLearn } from "../core/learn";
+  import { similar } from "../core/similar";
+  import RecipeRow from "../ui/RecipeRow.svelte";
   const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
   let ckOpen = $state(false), ckBy = $state("");
   function openCheck() { ckBy = LP.v.chef || cloud.a.user?.name || LP.v.name || ""; ckOpen = true; }
@@ -101,6 +103,14 @@
   // read from the card's own text (analysis 10.12 items 8, 16-18)
   const tm = $derived(d ? cardTime(d) : null), kit = $derived(d ? equipment(d) : []);
   const vers = $derived(r && !r.mine ? versions(r, R) : []);
+  // what to open next, counted once the card is on the screen
+  let near = $state.raw<Recipe[]>([]);
+  $effect(() => {
+    const rr = r; near = []; if (!rr || !d) return;
+    const shown = new Set(untrack(() => vers.map((v) => v.id)));
+    const t = setTimeout(() => { const l = similar(rr, R, 4, (x) => shown.has(x.id) || (who.home && !!notEaten(x))); near = l.length > 1 ? l : []; }, 250);
+    return () => clearTimeout(t);
+  });
   const lesIds = $derived(r && !r.mine ? lessonsFor(r, d) : []);
   let lrev = $state(0);
   $effect(() => { if (lesIds.length && !LD.ready) loadLearn().then(() => lrev++).catch(() => {}); });
@@ -150,7 +160,7 @@
     if (d.st) t += `\nStorage: ${d.st}`; if (r.algs.length) t += `\nAllergens: ${r.algs.map((a) => ALG[a]).join(", ")}`;
     return t + "\n\nTech card in Toquebook: " + webUrl(r);
   }
-  const nv = (v: number, i: number) => (typeof v === "number" ? (i === 3 ? Math.round(v) : Math.round(v * 10) / 10) : v);
+  const nv = (v: number, i: number) => (typeof v === "number" ? (i === 3 ? Math.round(v) : dec(String(Math.round(v * 10) / 10))) : v);
   const tick = (s: Set<string>, k: string) => { haptic(8); const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
@@ -281,10 +291,12 @@
     </div>
     {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}</div>
     <p class="disc">{r.mine ? tx("Your own recipe, saved on this device.") + " " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
+    {#if near.length}<section class="near"><h2 class="th">{tx("More like this")}</h2><div class="list group">{#each near as x (x.id)}<RecipeRow dense r={x} />{/each}</div></section>{/if}
   {/if}
 </article>
 {/if}
 <style>
+  .near { margin-top: 28px; }
   .noeat { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--warn); }
   .lnk-c { display: grid; gap: 8px; margin-top: 6px; } .lnk-c .eyebrow { margin: 0 0 2px; }
   .lnk-c a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px 8px 8px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; font-size: 15px; }
@@ -428,7 +440,8 @@
     /* a long label or a large phone font moves the last buttons to a second row instead of running out of the button */
     .acts { margin-top: 10px; gap: 8px; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: max-content; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
     .cookb { padding: 0 12px 0 8px; font-size: 14px; } .rb { flex: none; }
-    @media (max-width: 400px) { .acts > :global(:first-child svg) { display: none; } }
+    @media (max-width: 400px) { .acts > :global(:first-child > svg) { display: none; } }
+    @media (max-width: 385px) { .acts > :global(:first-child .om) { display: none; } } /* the whole mark: its canvas would stay on the letters */
     @media (max-width: 380px) { .acts { gap: 6px; } .acts > :global(:first-child) { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
     .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
