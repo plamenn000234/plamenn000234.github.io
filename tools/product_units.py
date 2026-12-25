@@ -3,11 +3,12 @@
 and water from the tap, ice and the cooking liquid of the dish itself are on no order list.
 
 The keyword rules of build_order_lines.py read "linGUIne"-like names, "bones for broth" or "tea leaves" as drinks.
-SOLID is the guard for new products, FIX the list of names that went wrong before. check_cards.py calls problems().
+SOLID is the guard for new products, FIX the list of names that went wrong before,
+product_shelf.txt the rest of them by section. check_cards.py calls problems().
 
 Usage: python3 tools/product_units.py [--check]   (writes index.json; can be run again after a merge)
 """
-import json, re, sys
+import json, os, re, sys
 
 M, F, DA, V, H, DR, O, ST = range(8)
 SOLID = re.compile(r"\b(durum|pasta (shells|\()|linguine|spaghetti|rigatoni|farfalle|semolina|bread(?! sauce)|biscuits?|sponge|cheese|ricotta|bones?(?! broth)|fillets?|anchovies|tuna|tea leaves|(milk|syrup) powder|milk chocolate|instant coffee|ground coffee|stock cubes|cream of tartar|bicarbonate of soda|kefir grains|(halves|cherries|plums|peaches|jackfruit|ginger) in syrup|in vinegar)\b|extra-fine ground", re.I)
@@ -20,6 +21,13 @@ FIX = {
     O: "Umeboshi plum vinegar|Chilli vinegar|Garlic oil|Garlic-infused oil|Chicken fat or sesame oil|Lemon-lime soda|Liqueur, banana|Rosemary syrup|Balsamic cream|Irish cream liqueur",
 }
 SECTION = {n: s for s, names in FIX.items() for n in names.split("|")}
+sec = None
+for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "product_shelf.txt"), encoding="utf-8"):
+    if m := re.match(r"# (\d) ", line):
+        sec = int(m[1])
+    elif line.strip() and not line.startswith("#"):
+        for n in line.strip().split("|"):
+            SECTION.setdefault(n, sec)
 WEIGHT = {"Tomatoes in juice", "Cultured cream starter", "Chestnut cream, sweetened"}
 
 NOT_BOUGHT = re.compile(r"^((hot|warm|cold|boiling|ice|iced|lukewarm|salted) )?water( ?\(.*\)|,.*)?$|^(pasta|pasta cooking|bean cooking|soaking) (water|liquid)$|^(poaching|cooking) liquid, |^(bacon|beef) cooking liquor$|^(crushed ice|ice, (crushed|shaved))$|^dough yield$", re.I)
