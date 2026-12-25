@@ -255,3 +255,6 @@ main>p:not([class]),main>p.note,main>ul:not([class]),main>details>p,.faq p{max-w
 .hl li>a:not(:has(img)){flex-direction:column;align-items:flex-start;gap:0;height:100%}.hl li>a:not(:has(img))>small,.nl a>small{display:block;margin-top:1px;font-size:14px;line-height:1.35;color:var(--muted)}
 @media(max-width:480px){:lang(de) :is(main h1,.shg b){hyphens:auto;hyphenate-limit-chars:12 5 5;overflow-wrap:break-word}}
 @media(min-width:701px){.yh{flex-direction:column;align-items:flex-start;gap:0}}
+
+/* glossary: the three languages stand in the same columns from table to table */
+@media(min-width:701px){.tfs .rt{table-layout:fixed}}

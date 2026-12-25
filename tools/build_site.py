@@ -1059,8 +1059,8 @@ def main():
         if pg and not (yl and re.search(r"(?i)portion|ración", yl)): chips.append(f'<span class="chip">{pg:g} {e(pu or "g")} {R["per_portion"]}</span>')
         if kcal: chips.append(f'<span class="chip">{kcal} kcal</span>')
         if dietw: chips.append(f'<span class="chip a">{dietw}</span>')
-        alg_html = (f"<p><b>{R['allergens']}:</b> " + e(", ".join(alg_names)) + "</p>") if alg_names else f"<p><b>{R['allergens']}:</b> {R['none']}</p>"
-        if al and not alg_names and re.match(r"(?i)(none of the 14|ninguno de los 14)", al): alg_html = f"<p><b>{R['allergens']}:</b> {e(al)}</p>"  # one line, not "none" twice
+        alg_html = f"<p>{e(', '.join(alg_names))}</p>" if alg_names else f"<p>{R['none'][0].upper() + R['none'][1:]}</p>"
+        if al and not alg_names and re.match(r"(?i)(none of the 14|ninguno de los 14)", al): alg_html = f"<p>{e(al)}</p>"  # one line, not "none" twice
         elif al: alg_html = (f'<p>{e(al)}</p>' if alg_names else alg_html + f'<p class="note">{e(al)}</p>')  # 10: the names are already on top as chips
         ing_col = "".join(x[0] for x in comps)
         step_col = KW.block([z for i, c in enumerate(d.get("c", [])) for z in (tx["c"][i][1] if tx else c[3])], lang) + "".join(x[1] for x in comps)
