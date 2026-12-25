@@ -323,6 +323,19 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
 adb("shell wm size reset"); adb("shell wm density reset"); adb("shell settings put system font_scale 1.0"); await sleep(2000);
 try { page = await connect(start()); } catch {}
 
+// Play Services restarts by itself (an update, low memory). Android then ends every app that holds one of its providers at that
+// moment: ours asked it for an emoji font in the first seconds after a start and was closed in front of the cook.
+await test("Google Play Services restarts while the app opens: the app stays", async () => {
+  page = await connect(start()); const pid = () => { try { return adb(`shell pidof ${PKG}`).trim(); } catch { return "gone"; } };
+  for (let round = 0; round < 4; round++) {
+    adb(`shell am force-stop ${PKG}`); adb("logcat -c"); adb(`shell am start -W -n ${PKG}/.MainActivity`); const was = pid();
+    for (let i = 0; i < 8; i++) { adb("shell am force-stop com.google.android.gms"); await sleep(400); }
+    const why = adb("logcat -d -s ActivityManager:I").split("\n").filter((l) => l.includes("Killing") && l.includes(PKG)).join(" ");
+    check(pid() === was, `round ${round + 1}: the app was closed. ${why.slice(0, 300)}`);
+  }
+  page = await connect(start());
+});
+
 await test("screenshots to look at (orange status bar, light bottom)", async () => {
   await page.screenshot({ path: "cap-shots/final.png" });
   adb("shell screencap -p /sdcard/full.png"); adb("pull /sdcard/full.png cap-shots/full-screen.png");
