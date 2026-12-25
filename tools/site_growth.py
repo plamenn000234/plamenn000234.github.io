@@ -134,7 +134,7 @@ TECHNIQUES = [
 ]
 
 CSS = """<style>.ptq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.ptq input{width:110px;font:inherit;padding:8px 10px;border:1px solid currentColor;border-radius:8px}.ptq .pre button{margin:2px}.ptq .pre button.on{font-weight:700;text-decoration:underline}
-.hl{columns:2 280px;list-style:none;padding-left:0}.hl li{break-inside:avoid;margin:0;padding:5px 0}.hub details{border-top:1px solid rgba(127,127,127,.3);padding:8px 0}.hub summary{cursor:pointer;font-weight:600}.tq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.tq .card h2{margin-top:0;font-size:1.1rem}</style>"""
+.hl{columns:2 280px;list-style:none;padding-left:0}.hl li{break-inside:avoid;margin:0;padding:5px 0}.hub details{border-top:1px solid rgba(127,127,127,.3);padding:8px 0}.hub{margin-top:14px}.hub summary{cursor:pointer;font-weight:600}.tq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.tq .card h2{margin-top:0;font-size:1.1rem}</style>"""
 
 PT_JS = r"""(function(){var i=document.getElementById("pg");if(!i)return;var L="en";
 function f(x,u){if(!(x>0))return"–";if(u=="pcs")return Math.ceil(x).toLocaleString(L)+" pcs";if(u=="ml")return x>=1000?(Math.round(x/100)/10).toLocaleString(L)+" L":Math.round(x).toLocaleString(L)+" ml";if(x>=100000)return Math.round(x/1000).toLocaleString(L)+" kg";if(x>=1000)return(Math.round(x/100)/10).toLocaleString(L)+" kg";return Math.round(x).toLocaleString(L)+" g"}
@@ -189,11 +189,14 @@ def build(ctx):
     def grouped(cards):
         byf = {}
         for a in cards: byf.setdefault(a[2], []).append(a)
-        h = ""
+        h, n_open = "", 0
         for fi in sorted(byf, key=lambda k: (-len(byf[k]), folders[k][0])):
             cs = sorted(byf[fi], key=lambda a: a[1])
-            h += f'<details open><summary>{e(folders[fi][0])} ({len(cs)})</summary>{card_list(cs)}</details>'
-        return f'<div class="hub">{h}</div>'
+            h += f'<details{" open" if n_open < 12 or len(byf) < 4 else ""}><summary>{e(folders[fi][0])} ({len(cs)})</summary>{card_list(cs)}</details>'
+            n_open += len(cs)
+        # 400 cards were a page of 40 phone screens: the first collections stay open, the field opens the rest
+        find = '<input class="cf tf" type="search" placeholder="Find a dish on this page" aria-label="Find a dish on this page">' if len(cards) > 30 else ""
+        return f'{find}<div class="hub" data-tf><div class="tfs">{h}</div></div>'
 
     # ---------- item 5: ingredient and technique hubs ----------
     hub_cards, hub_url = {}, {}
