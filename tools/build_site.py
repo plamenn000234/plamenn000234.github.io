@@ -704,7 +704,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
     # engraved icons carry their content hash: a phone that cached an older picture (max-age 1 day) gets the new one at once
     body = P.mark_arrow_links(body).replace('src="/fuego/fuego.webp"', FUEGO_SRCSET)
-    if "/r/" not in path: body = P.units_page(body)  # a tech card does it for its steps and storage
+    if "/r/" not in path: body = P.stack_tables(P.units_page(body))  # a tech card does it for its steps and storage
     html_ = img_v(head + body + foot)
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
@@ -894,10 +894,6 @@ def main():
             im.save(os.path.join(OUT, "img", f[:-4] + ".webp"), "WEBP", quality=82, method=6)
         else: shutil.copy(os.path.join(ROOT, "store/screenshots-v9", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
     shots = [f[:-4] + ".webp" for f in shots]
-    for f in ("privacy.html", "terms.html"):  # legal pages on our own domain too (the site keeps its icon in /img/)
-        html = open(os.path.join(ROOT, f), encoding="utf-8").read().replace('href="/icon-192.png"', 'href="/img/icon-192.png"')
-        html = html.replace(f'<link rel="canonical" href="{BASE}/{f}">', f'<link rel="canonical" href="{BASE}/{f[:-5]}">')  # Pages serves /privacy, .html redirects there
-        open(os.path.join(OUT, f), "w", encoding="utf-8").write(html)
     # favicon.ico and apple-touch-icon.png at the root, where browsers and iOS look for them without asking
     if Image:
         ic = Image.open(os.path.join(ROOT, "icon-512.png")).convert("RGBA")
@@ -1510,6 +1506,14 @@ def main():
     open(os.path.join(OUT, "robots.txt"), "w").write(G.robots(BASE))
     sample = [(short(a[1]), recipe_url[a[0]]) for a in rows if a[0] in (SAMPLE_ID, "0c385889", "c4fb9d7e", "a6f447b8", "c1de4cb5") and a[0] in recipe_url]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(G.llms(BASE, n_rec, len(cards), len(ES), sample))
+    # legal pages: the text of the app's own files (privacy.html, terms.html in the root) in the frame of the site
+    for f in ("privacy.html", "terms.html"):
+        src = open(os.path.join(ROOT, f), encoding="utf-8").read()
+        meta = lambda rx: html.unescape(re.search(rx, src).group(1))
+        body = re.search(r"<main>(.*)</main>", src, re.S).group(1).replace('<p class="muted">', '<p class="sm">')
+        page("/" + f, meta(r"<title>(.*?)</title>"), meta(r'<meta name="description" content="(.*?)"'), f'<article class="art legal">{body}</article>')
+        fn = os.path.join(OUT, f); out = open(fn, encoding="utf-8").read().replace(f"{BASE}/{f}", f"{BASE}/{f[:-5]}")  # Pages serves /privacy, .html redirects there
+        open(fn, "w", encoding="utf-8").write(out)
     page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<section class="nf"><span class="fgo" data-mood="1" role="img" aria-label="Fuego, unimpressed"><img src="/fuego/fuego.webp" alt="" width="180" height="180"></span><h1>86\'d. Not on the menu.</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a>, the <a href="/tools/">calculators</a> or the <a href="/">home page</a>.</p></section><script src="/fuego/f.js" defer></script>')
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")

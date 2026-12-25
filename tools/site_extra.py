@@ -795,8 +795,8 @@ def build(ctx):
         secs = ""
         for g, items in learn["gloss"]:
             gname = g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi]
-            trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td>{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
-            secs += f'<section class="tfs"><h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
+            trs = "".join(f'<tr><td lang="en"><b>{e(x[0])}</b></td><td lang="es">{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td lang="de">{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
+            secs += f'<section class="tfs"><h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt g3"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
         jmp = "".join(f'<a href="#{re.sub(r"[^a-z]+", "-", g.lower())}">{e(g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi])}</a>' for g, _ in learn["gloss"])
         page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p><input class="cf tf" type="search" placeholder="{FILT[lang][0]}" aria-label="{FILT[lang][0]}"><nav class="jump">{jmp}</nav><div data-tf>{secs}</div><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
         urls.append(sp("gloss", lang))
