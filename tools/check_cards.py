@@ -5,6 +5,8 @@ import json,os,math,collections,re,glob
 d=json.load(open('index.json')); F=d['folders']; R=d['r']
 ids_all={a[0] for a in R}
 names=collections.Counter(a[1].lower() for a in R)
+import sys; sys.path.insert(0,'tools'); import product_units
+if (_u := product_units.problems(d['products'], d['r'])): raise SystemExit('FAILED product units (python3 tools/product_units.py fixes them): ' + '; '.join(_u[:10]))
 cache={}; prob=collections.Counter(); ex={}
 def bad(k,id): prob[k]+=1; ex.setdefault(k,id)
 # Cards that are not eaten (reference sheets, curing/testing protocols, sugar and chocolate showpieces):

@@ -24,6 +24,8 @@ export function cardTime(d: Detail | null) {
   }
   return { total: Math.round(total), active: Math.round(total - wait) };
 }
+/** The minutes as they are: for a timer or a wait, where minText's rounding to 5 would show 15 min and ring at 13. */
+export const exactMin = (m: number) => (m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""));
 export function minText(m: number) {
   if (m < 60) return Math.max(5, Math.round(m / 5) * 5) + " min";
   if (m >= 48 * 60) return Math.round(m / 1440) + " days";

@@ -17,7 +17,7 @@
 360 | e | 5 | Dried spaghetti | Espaguetis secos | durum spaghetti, dried
 40 | e | 2 | Parmesan or vegetarian hard cheese, grated | Parmesano o queso curado vegetariano rallado | parmesan
 > 8+0 1 | Brown the mince in a dry non-stick pot in two batches. Pour off extra fat and take the meat out. | Dora la carne picada en una olla antiadherente seca, en dos tandas. Retira la grasa sobrante y saca la carne.
-> 8+8 2,3,4,10 | Dice the onion, carrot and celery small. Cook them in the oil for 12 minutes, until soft. | Pica fino la cebolla, la zanahoria y el apio. Cocínalos en el aceite 12 minutos, hasta que estén tiernos.
+> 8+12 2,3,4,10 | Dice the onion, carrot and celery small. Cook them in the oil for 12 minutes, until soft. | Pica fino la cebolla, la zanahoria y el apio. Cocínalos en el aceite 12 minutos, hasta que estén tiernos.
 > 4+0 5,6 | Add the chopped garlic for 1 minute, then the tomato paste for 3 minutes. | Añade el ajo picado 1 minuto, después el concentrado de tomate 3 minutos.
 > 3+75 7,8,9,11 | Return the meat. Add the tomatoes, stock, oregano and salt. Simmer for 1 hour 15 minutes, until thick. Stir now and then. | Vuelve a poner la carne. Añade el tomate, el caldo, el orégano y la sal. Cuece a fuego lento 1 hora y 15 minutos, hasta que espese. Remueve de vez en cuando.
 @ Reheat the sauce until steaming. Boil the spaghetti fresh, it takes about 9 minutes. Cheese on top. | Recalienta la salsa hasta que humee. Cuece los espaguetis en el momento, unos 9 minutos. Queso por encima.
@@ -30,7 +30,7 @@
 160 | | 3 | Mushrooms | Champiñones
 28 | 3½ tbsp p | 5 | Flour | Harina | wheat flour
 120 | 120 ml | 2 | Milk | Leche | milk
-8 | 1½ tsp | 6 | Dijon mustard | Mostaza de Dijon
+8 | 1½ tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 6 | 1 bunch | 4 | Tarragon, small bunch | Estragón, manojo pequeño | tarragon, fresh
 600 | 2 large | 3 | Sweet potatoes | Boniatos | sweet potatoes
 0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
@@ -38,8 +38,8 @@
 200 | e | 3 | Frozen peas | Guisantes congelados | peas
 > 2+25 1,2 | Simmer the chicken in the stock for 25 minutes, until 75 °C inside. Take it out and keep the stock. | Cuece el pollo en el caldo a fuego lento 25 minutos, hasta 75 °C por dentro. Sácalo y guarda el caldo.
 > 6+20 ~ 10 | Peel the sweet potatoes, cut them into pieces and steam them for 20 minutes, until soft. | Pela los boniatos, córtalos en trozos y cuécelos al vapor 20 minutos, hasta que estén tiernos.
-> 9+4 ~ 3,4,5 | Slice the leeks and mushrooms. Cook them in half the butter for 10 minutes. | Corta los puerros y los champiñones en láminas. Cocínalos en la mitad de la mantequilla 10 minutos.
-> 6+8 6,7,2 | Stir the flour into the leeks for 1 minute. Pour in the stock and milk little by little and simmer for 10 minutes, until thick. | Incorpora la harina a los puerros 1 minuto. Vierte el caldo y la leche poco a poco y cuece a fuego lento 10 minutos, hasta que espese.
+> 9+10 ~ 3,4,5 | Slice the leeks and mushrooms. Cook them in half the butter for 10 minutes. | Corta los puerros y los champiñones en láminas. Cocínalos en la mitad de la mantequilla 10 minutos.
+> 6+10 6,7,2 | Stir the flour into the leeks for 1 minute. Pour in the stock and milk little by little and simmer for 10 minutes, until thick. | Incorpora la harina a los puerros 1 minuto. Vierte el caldo y la leche poco a poco y cuece a fuego lento 10 minutos, hasta que espese.
 > 6+0 1,8,9,12 | Dice the chicken. Stir it into the sauce with the mustard, chopped tarragon and two thirds of the salt. | Corta el pollo en dados. Mézclalo con la salsa, la mostaza, el estragón picado y dos tercios de la sal.
 > 4+0 3,11,12 | Mash the sweet potatoes with the rest of the butter, the nutmeg and the rest of the salt. | Haz un puré con los boniatos, el resto de la mantequilla, la nuez moscada y el resto de la sal.
 > 5+0 | Divide the filling between small ovenproof dishes, two portions in each, and spread the mash on top. | Reparte el relleno en fuentes pequeñas aptas para horno, dos raciones en cada una, y extiende el puré por encima.
@@ -60,8 +60,8 @@
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 12 | 1 bunch e | 4 | Basil | Albahaca | basil, fresh
 > 5+25 o200 1,5,9,10 | Halve the tomatoes and toss them with two thirds of the oil, half the salt and the pepper. Roast at 200 °C for 25 minutes, until the edges brown. | Parte los tomates por la mitad y mézclalos con dos tercios del aceite, la mitad de la sal y la pimienta. Ásalos a 200 °C 25 minutos, hasta que se doren los bordes.
-> 8+4 ~ 2,3,4,5,6 | Dice the onion and carrot and slice the garlic. Cook them in the rest of the oil for 8 minutes. Add the tomato paste for 2 minutes. | Pica la cebolla y la zanahoria y lamina el ajo. Cocínalos en el resto del aceite 8 minutos. Añade el concentrado de tomate 2 minutos.
-> 2+20 7 | Add the roasted tomatoes with all their juice and the stock. Simmer for 20 minutes. | Añade los tomates asados con todo su jugo y el caldo. Cuece a fuego lento 20 minutos.
+> 8+8 ~ 2,3,4,5 | Dice the onion and carrot and slice the garlic. Cook them in the rest of the oil for 8 minutes. | Pica la cebolla y la zanahoria y lamina el ajo. Cocínalos en el resto del aceite 8 minutos.
+> 4+20 6,7 | Stir the tomato paste into the vegetables for 2 minutes. Add the roasted tomatoes with all their juice and the stock. Simmer for 20 minutes. | Incorpora el concentrado de tomate a las verduras y cocina 2 minutos. Añade los tomates asados con todo su jugo y el caldo. Cuece a fuego lento 20 minutos.
 > 4+0 8,9 | Blend until smooth. Season with the sugar and the rest of the salt. | Tritura hasta que quede fina. Ajusta con el azúcar y el resto de la sal.
 @ Reheat until steaming. Tear the basil over the bowl. | Recalienta hasta que humee. Trocea la albahaca sobre el plato.
 + Grilled cheese sandwiches or bread | Sándwiches de queso a la plancha o pan
@@ -82,7 +82,7 @@
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 10 | 1¾ tsp p | 6 | Salt | Sal
 12 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
-> 7+20 2,10 | Dice the onions 1 cm and fry them in the oil for 25 minutes, until golden. | Corta las cebollas en dados de 1 cm y fríelas en el aceite 25 minutos, hasta que estén doradas.
+> 7+25 2,10 | Dice the onions 1 cm and fry them in the oil for 25 minutes, until golden. | Corta las cebollas en dados de 1 cm y fríelas en el aceite 25 minutos, hasta que estén doradas.
 > 5+0 ~ 1 | Cut the chicken into 3 cm pieces. Wash the board and your hands after it. | Corta el pollo en trozos de 3 cm. Después lava la tabla y las manos.
 > 5+0 3,4,5,6,7 | Add the grated garlic and ginger for 3 minutes, then the spices for 1 minute. | Añade el ajo y el jengibre rallados 3 minutos, después las especias 1 minuto.
 > 1+10 8 | Add the tomatoes and cook for 10 minutes, until thick. | Añade el tomate y cocina 10 minutos, hasta que espese.
@@ -93,7 +93,7 @@
 + Rice, cooked fresh | Arroz recién hecho
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== madras | e41d63ef | hotpot | Beef madras | Ternera madrás
+=== madras | e41d63ef | potjie | Beef madras | Ternera madrás
 700 | | 0 | Beef chuck | Aguja de ternera
 200 | 2 small | 3 | Onions | Cebollas | onion
 12 | 2 clove | 3 | Garlic | Ajo
@@ -108,7 +108,7 @@
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 6 | 1 tsp p | 6 | Salt | Sal
 6 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
-> 6+12 2,12 | Slice the onions and fry them in the oil in an ovenproof pot for 15 minutes, until deep golden. | Corta las cebollas en láminas y fríelas en el aceite 15 minutos en una olla apta para horno, hasta que estén bien doradas.
+> 6+15 2,12 | Slice the onions and fry them in the oil in an ovenproof pot for 15 minutes, until deep golden. | Corta las cebollas en láminas y fríelas en el aceite 15 minutos en una olla apta para horno, hasta que estén bien doradas.
 > 5+0 ~ 1 | Cut the beef into 3 cm pieces. | Corta la carne en trozos de 3 cm.
 > 5+0 3,4,5,6,7,8 | Add the grated garlic, ginger and curry leaves for 2 minutes, then the ground spices for 1 minute on low heat. For a mild curry use a third of the chilli powder. | Añade el ajo y el jengibre rallados y las hojas de curri 2 minutos, después las especias molidas 1 minuto a fuego bajo. Si lo prefieres suave, pon un tercio del chile.
 > 10+0 1 | Add the beef and turn it for 10 minutes, until brown on all sides. | Añade la carne y dale vueltas 10 minutos, hasta que se dore por todos los lados.
@@ -144,25 +144,26 @@
 === ale | 249b669f | potjie | Beef and ale stew | Guiso de ternera a la cerveza
 880 | | 0 | Beef chuck | Aguja de ternera
 400 | 3 | 3 | Onions, medium | Cebollas medianas | onion
-330 | 1 bottle | 6 | Dark beer | Cerveza negra | dark beer
+330 | 1 bottle | 6 | Dark beer | Cerveza negra | dark beer +12
 190 | 190 ml | 7 | Beef stock | Caldo de carne
 16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
 24 | | 2 | Butter | Mantequilla
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 16 | 4 tsp p | 5 | Brown sugar | Azúcar moreno
 15 | 1 tbsp p | 6 | Cider vinegar | Vinagre de sidra
-20 | 3½ tsp | 6 | Dijon mustard | Mostaza de Dijon
+20 | 3½ tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 50 | 2 slice | 5 | Gingerbread loaf or rye bread | Pan de especias o pan de centeno | gingerbread
 1 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 9 | 1½ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 > 16+0 1,14,15,5,6,7 | Cut the beef into 5 cm pieces, season and dust with the flour. Brown it in batches in an ovenproof pot, in the oil and half the butter. Take it out. | Corta la carne en trozos de 5 cm, salpimienta y espolvorea con la harina. Dórala por tandas en una olla apta para horno, con el aceite y la mitad de la mantequilla. Retírala.
-> 6+16 2,6,8,9 | Slice the onions. Cook them slowly in the same pot with the rest of the butter for 20 minutes, until golden. Add the sugar and vinegar. | Corta las cebollas en láminas. Cocínalas despacio en la misma olla con el resto de la mantequilla 20 minutos, hasta que se doren. Añade el azúcar y el vinagre.
+> 6+20 2,6,8,9 | Slice the onions. Cook them slowly in the same pot with the rest of the butter for 20 minutes, until golden. Add the sugar and vinegar. | Corta las cebollas en láminas. Cocínalas despacio en la misma olla con el resto de la mantequilla 20 minutos, hasta que se doren. Añade el azúcar y el vinagre.
 > 5+150 o150 3,4,12,13,11,10 | Return the beef. Add the beer, stock and herbs. Spread the mustard on the bread and lay it on top. Cover and cook in the oven at 150 °C for 2½ hours, until tender. | Vuelve a poner la carne. Añade la cerveza, el caldo y las hierbas. Unta la mostaza en el pan y ponlo encima. Tapa y cocina en el horno a 150 °C 2 horas y media, hasta que esté tierna.
 > 3+0 | Stir the soft bread into the sauce. Take out the bay leaf and thyme and taste. | Deshaz el pan en la salsa. Retira el laurel y el tomillo y prueba.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Chips or boiled potatoes | Patatas fritas o cocidas
+! Gingerbread loaf can contain egg, milk or nuts. Check the label. | El pan de especias puede llevar huevo, leche o frutos secos. Revisa la etiqueta.
 
 === porkbeans | d63226a4 | gyuvech | Spanish pork, chorizo and bean stew | Guiso de cerdo, chorizo y alubias
 320 | | 0 | Pork shoulder | Paleta de cerdo
@@ -179,10 +180,10 @@
 6 | 1 tsp p | 6 | Salt | Sal
 > 10+0 1,11 | Cut the pork into 3 cm pieces. Brown it in the oil in two batches and take it out. | Corta el cerdo en trozos de 3 cm. Dóralo en el aceite en dos tandas y retíralo.
 > 3+0 2 | Slice the chorizo 5 mm thick and fry it until it gives off its oil. | Corta el chorizo en rodajas de 5 mm y fríelo hasta que suelte su grasa.
-> 6+12 3,4 | Slice the onion and pepper and cook them with the chorizo for 15 minutes. | Corta la cebolla y el pimiento en tiras y cocínalos con el chorizo 15 minutos.
+> 6+15 3,4 | Slice the onion and pepper and cook them with the chorizo for 15 minutes. | Corta la cebolla y el pimiento en tiras y cocínalos con el chorizo 15 minutos.
 > 3+0 5,6 | Add the chopped garlic and the paprika for 2 minutes on low heat. | Añade el ajo picado y el pimentón 2 minutos a fuego bajo.
 > 3+75 7,9,10 | Add the tomatoes, stock, bay leaves and the pork. Cover and simmer for 1 hour 15 minutes, until tender. | Añade el tomate, el caldo, el laurel y el cerdo. Tapa y cuece a fuego lento 1 hora y 15 minutos, hasta que esté tierno.
-> 2+15 8,12 | Add the rinsed beans for 15 minutes. Taste before you add all the salt: chorizo is salty. | Añade las alubias enjuagadas 15 minutos. Prueba antes de poner toda la sal: el chorizo ya lleva.
+> 2+15 8,12 | Add the rinsed beans for 15 minutes. Taste before you add all the salt: chorizo is salty. Take out the bay leaves. | Añade las alubias enjuagadas 15 minutos. Prueba antes de poner toda la sal: el chorizo ya lleva. Retira el laurel.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Crusty bread | Pan crujiente
 ! Check the chorizo label, some brands contain milk or gluten. | Revisa la etiqueta del chorizo, algunas marcas llevan leche o gluten.
@@ -213,7 +214,7 @@
 500 | 5 | 3 | Ripe tomatoes | Tomates maduros | tomatoes
 300 | 2 large | 3 | Onions | Cebollas | onion
 15 | 3 clove | 3 | Garlic | Ajo
-40 | 2 tbsp | 6 | Chipotle in adobo | Chipotle en adobo
+40 | 2 tbsp | 5 | Chipotle in adobo | Chipotle en adobo
 400 | 400 ml | 7 | Chicken stock | Caldo de pollo
 20 | 1½ tbsp p | 6 | Sunflower oil | Aceite de girasol
 1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
@@ -224,8 +225,9 @@
 > 2+20 1,6 | Simmer the chicken in the stock for 20 minutes, until 75 °C inside. Take it out and keep the stock. | Cuece el pollo en el caldo a fuego lento 20 minutos, hasta 75 °C por dentro. Sácalo y guarda el caldo.
 > 9+0 ~ 2,4 | Char the whole tomatoes and unpeeled garlic in a dry heavy pan until blistered. Peel the garlic. | Tuesta los tomates enteros y el ajo sin pelar en una sartén gruesa y seca hasta que se ampollen. Pela el ajo.
 > 4+0 5,6 | Blend the tomatoes, garlic and chipotle with half of the stock you kept. | Tritura los tomates, el ajo y el chipotle con la mitad del caldo reservado.
-> 5+6 3,7 | Slice the onions and cook them in the oil for 10 minutes, until lightly golden. | Corta las cebollas en láminas y cocínalas en el aceite 10 minutos, hasta que se doren un poco.
-> 6+12 8,9,10,11 | Pour the sauce into the hot onions and fry for 5 minutes, until darker. Add the oregano, bay leaf, salt, sugar and a splash of stock and simmer for 10 minutes. | Vierte la salsa sobre la cebolla caliente y fríe 5 minutos, hasta que oscurezca. Añade el orégano, el laurel, la sal, el azúcar y un chorrito de caldo y cuece a fuego lento 10 minutos.
+> 5+10 3,7 | Slice the onions and cook them in the oil for 10 minutes, until lightly golden. | Corta las cebollas en láminas y cocínalas en el aceite 10 minutos, hasta que se doren un poco.
+> 6+0 | Pour the sauce into the hot onions and fry for 5 minutes, until darker. | Vierte la salsa sobre la cebolla caliente y fríe 5 minutos, hasta que oscurezca.
+> 2+10 8,9,10,11 | Add the oregano, bay leaf, salt, sugar and a splash of stock. Simmer for 10 minutes. | Añade el orégano, el laurel, la sal, el azúcar y un chorrito de caldo. Cuece a fuego lento 10 minutos.
 > 6+5 1,12 | Shred the chicken with two forks. Stir it into the sauce for 5 minutes. Add the lime juice and take out the bay leaf. | Deshebra el pollo con dos tenedores. Mézclalo con la salsa 5 minutos. Añade el zumo de lima y retira el laurel.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Corn tortillas, avocado, sour cream | Tortillas de maíz, aguacate, nata agria
@@ -238,7 +240,7 @@
 120 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
 120 | 1 | 3 | Green pepper | Pimiento verde | green pepper
 10 | 2 clove | 3 | Garlic | Ajo
-200 | 200 g | 5 | Tomato passata | Tomate triturado
+200 | 200 g | 5 | Tomato passata | Tomate triturado (passata)
 60 | 60 ml | 6 | White wine | Vino blanco
 40 | | 5 | Green olives, pitted | Aceitunas verdes sin hueso | green olives
 12 | 1 tbsp | 5 | Capers | Alcaparras
@@ -248,15 +250,15 @@
 24 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 6 | 1 tsp p | 6 | Salt | Sal
 > 3+120 1,2,13 | Put the beef in the stock with the bay leaf. Cover and simmer very gently for 2 hours, until it pulls apart. | Pon la carne en el caldo con el laurel. Tapa y cuece a fuego muy suave 2 horas, hasta que se deshaga.
-> 8+4 ~ 3,4,5,6,14 | Slice the onion, both peppers and the garlic. Cook them in the oil for 8 minutes, without browning. | Corta en tiras la cebolla y los dos pimientos y lamina el ajo. Cocínalos en el aceite 8 minutos, sin que se doren.
-> 7+0 1 | Take the beef out and pull it into thin strands with two forks. Keep the stock. | Saca la carne y deshébrala en tiras finas con dos tenedores. Guarda el caldo.
+> 8+8 ~ 3,4,5,6,14 | Slice the onion, both peppers and the garlic. Cook them in the oil for 8 minutes, without browning. | Corta en tiras la cebolla y los dos pimientos y lamina el ajo. Cocínalos en el aceite 8 minutos, sin que se doren.
+> 7+0 1 | Take out the beef and the bay leaf and pull the meat into thin strands with two forks. Keep the stock. | Saca la carne y el laurel y deshebra la carne en tiras finas con dos tenedores. Guarda el caldo.
 > 4+15 8,7,11,12 | Pour the wine over the vegetables and boil it down by half. Add the passata, cumin, oregano and {120 ml} of the stock. Simmer for 15 minutes. | Vierte el vino sobre las verduras y deja que se reduzca a la mitad. Añade el tomate, el comino, el orégano y {120 ml} del caldo. Cuece a fuego lento 15 minutos.
 > 2+15 9,10,15 | Add the beef, olives and capers and simmer for 15 minutes. Taste before you add all the salt. | Añade la carne, las aceitunas y las alcaparras y cuece a fuego lento 15 minutos. Prueba antes de poner toda la sal.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + White rice and black beans | Arroz blanco y frijoles negros
 
-=== blackbean | 7dbff2f0 | bowlfood | Black bean soup with lime | Sopa de frijoles negros con lima
-480 | 2 can d | 5 | Black beans | Frijoles negros | black beans, cooked
+=== blackbean | 7dbff2f0 | soup | Black bean soup with lime | Sopa de frijoles negros con lima
+480 | 2 can d | 5 | Black beans | Alubias negras (frijoles) | black beans, cooked
 100 | 1 | 3 | Onion | Cebolla
 80 | 1 small | 3 | Green pepper | Pimiento verde | green pepper
 8 | 2 clove | 3 | Garlic | Ajo
@@ -269,7 +271,7 @@
 60 | 4 tbsp e | 2 | Sour cream | Nata agria
 60 | 1 e | 3 | Lime | Lima
 8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
-> 7+5 2,3,4,5,6,7 | Chop the onion, pepper and garlic. Cook them in the oil with the cumin and oregano for 10 minutes. | Pica la cebolla, el pimiento y el ajo. Cocínalos en el aceite con el comino y el orégano 10 minutos.
+> 7+10 2,3,4,5,6,7 | Chop the onion, pepper and garlic. Cook them in the oil with the cumin and oregano for 10 minutes. | Pica la cebolla, el pimiento y el ajo. Cocínalos en el aceite con el comino y el orégano 10 minutos.
 > 3+20 1,8 | Add the rinsed beans, {700 ml} water and the bay leaf. Simmer for 20 minutes. | Añade los frijoles enjuagados, {700 ml} de agua y el laurel. Cuece a fuego lento 20 minutos.
 > 4+0 9,10 | Take out the bay leaf. Blend half the soup and stir it back in. Add the vinegar and salt and taste. | Retira el laurel. Tritura la mitad de la sopa y vuelve a mezclarla. Añade el vinagre y la sal y prueba.
 @ Reheat until steaming. A spoon of sour cream, lime and coriander go on in the bowl. | Recalienta hasta que humee. Una cucharada de nata agria, lima y cilantro se ponen en el plato.

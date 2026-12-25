@@ -27,6 +27,12 @@ export function cardKinds(r: Recipe, prod: string[]): string {
 }
 export const cardFits = (r: Recipe, prod: string[], e: Eat) => eatsAll(e) || fits({ dt: r.diet, al: r.algs, m: cardKinds(r, prod) }, e);
 
+const SERVE: [RegExp, (e: Eat) => boolean][] = [
+  [/yog|cream|feta|cheese|butter|\bmilk|naan|porridge/i, (e) => e.no.includes("w") || e.al.includes(7)],
+  [/bread|toast|pasta|spaghetti|tagliatelle|orzo|bulgur|couscous|naan|\brolls?\b|buns|crackers|pitta|porridge/i, (e) => e.al.includes(1)]];
+/** "Serve with: bread and feta" is not for a table without milk. Read from the English text. */
+export const serveFits = (text: string, e: Eat) => !SERVE.some(([re, no]) => no(e) && re.test(text));
+
 /** An evening after the second day comes from the freezer, so the dish has to freeze. */
 export const canServe = (h: HomeDish, days: number[]) => h.fz > 0 || Math.max(0, ...days) <= 2;
 
@@ -77,6 +83,8 @@ function work(d: HomeData, s: HomeSet, eat: Eat): Fitted {
   });
   return { r, out, ok };
 }
+/** The sets this table can eat, those with the fewest changed dishes first. */
+export const fitSets = (d: HomeData, e: Eat) => d.sets.map((s) => ({ s, f: fitSet(d, s, e) })).filter((x) => x.f.ok).sort((a, b) => a.f.out.length - b.f.out.length);
 /** The ids in the address of a set ("?d=a,b,c") when they are three known dishes that suit their evenings. */
 export function pickIds(d: HomeData, q: string | null): string[] | null {
   const a = (q || "").split(",");

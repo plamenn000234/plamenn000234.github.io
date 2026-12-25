@@ -123,6 +123,15 @@ await test("tools compute: salt 1000 g at 2 % = 20 g", async () => {
   const v = await p.locator(".outs b").first().innerText(); assert(/^20\b/.test(v), "got " + v);
 });
 
+await test("search: one letter is not a search, the words are searched after a short stop, Clear brings the page back", async () => {
+  const p = await page(); await p.goto(BASE + "#recipes"); await ready(p); const f = p.locator("input[aria-label='Search recipes']");
+  await f.pressSequentially("b"); await p.waitForTimeout(400); assert(await p.locator(".empty").count() === 0 && /collections/.test(await p.locator(".count.note").innerText()), "one letter opened a list");
+  await f.pressSequentially("eef stew", { delay: 30 }); await p.waitForSelector("a.row"); assert(/beef|stew/i.test(await p.locator("a.row").first().innerText()), "wrong first card");
+  await f.fill("tomatoe soup"); await f.press("Enter"); await p.waitForFunction(() => /tomato/i.test(document.querySelector("a.row")?.innerText ?? ""));
+  for (const [q, card] of [["zuchini", /courgette|zucchini/i], ["lasange", /lasagne/i], ["gravy", /gravy/i]]) { await f.fill(q); await f.press("Enter"); await p.waitForFunction(([x, i]) => new RegExp(x, i).test(document.querySelector("a.row")?.innerText ?? ""), [card.source, card.flags]); }
+  await p.click("button[aria-label='Clear']"); assert(await f.inputValue() === "", "text stays"); await p.waitForFunction(() => /collections/.test(document.querySelector(".count.note")?.innerText ?? "")); await p.close();
+});
+
 let rid = "43fc74fc"; // so a part of the run (ONLY, SHARD) has a card too
 await test("recipe workbench: scale, add to order, supplier list", async () => {
   const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
@@ -370,6 +379,8 @@ await test("cook mode: steps, swipe keys, ingredients, exit", async () => {
   await p.keyboard.press("ArrowRight"); await p.waitForSelector("text=/Step 2 of/i");
   await p.click("button[aria-label='Ingredients']"); await p.waitForSelector(".cook .ing li");
   await p.click("text=Back to the steps"); await p.keyboard.press("Escape"); await p.waitForSelector(".ing li");
+  // a call in the middle: the step is still there, also after the app was closed; a finished dish starts from the top
+  await p.goto(BASE + "#cook-" + id); await p.reload(); await p.waitForSelector("text=/Step 2 of/i"); await p.keyboard.press("ArrowLeft"); await p.waitForSelector("text=/Step 1 of/i"); await p.goto(BASE + "#r-" + id); await p.goto(BASE + "#cook-" + id); await p.waitForSelector("text=/Step 1 of/i"); await p.keyboard.press("Escape"); await p.waitForSelector(".ing li");
   assert(!(await p.evaluate(() => document.documentElement.classList.contains("cooking"))), "cooking class left");
   assert(p.errors.length === 0, p.errors.join("; ")); if (SHOTS) await p.screenshot({ path: SHOTS + "/cook.png" });
 });
@@ -640,33 +651,88 @@ await test("games: one missed day is bridged by the weekly streak freeze", async
   const v = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn"))); assert(v.streak.n === 7 && v.game.freeze && v.game.cards === 1, JSON.stringify(v.streak) + JSON.stringify(v.game));
 });
 
+await test("the cooking day: today instead of Sunday, on the set and in the year", async () => {
+  const p = await page({ vp: { width: 320, height: 640 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  await p.goto(BASE + "#set-comfort"); await ready(p); await p.waitForSelector(".cd button"); assert(await p.locator(".cd button").count() === 7 && await p.locator(".cd [aria-pressed='true']").count() === 1, "seven days, one chosen"); await noHScroll(p);
+  await p.locator(".cd button").first().click(); await p.click(".go .btn"); await p.waitForSelector("text=Buy the food");
+  assert(await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).start) === day(0), "does not start today");
+  await p.evaluate(() => localStorage.removeItem("bb-week")); await p.goto(BASE + "#year"); await p.reload(); await p.waitForSelector(".tk .cd"); await p.locator(".cd button").nth(2).click(); await p.click(".tk .btn.pri"); await p.waitForSelector("text=Buy the food");
+  assert(await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).start) === day(2), "the year does not keep the chosen day"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("ready sets: pick one for 3 people, plan, shopping, cook by the minute", async () => {
-  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 30, "not 30 sets"); await noHScroll(p);
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); assert(await p.locator(".page a.set, .page .sc").count() >= 8 || await p.locator("a[href^='#set-']").count() === 52, "not 52 sets"); await noHScroll(p);
   await p.click(".chips button:has-text('Meat-free')"); assert(await p.locator("a[href='#set-plant']").count() === 1 && await p.locator("a[href='#set-comfort']").count() === 0, "the meat-free sets"); await p.click(".chips button:has-text('All')");
-  await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Use this week"); await noHScroll(p);
-  await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Use this week"); await p.waitForSelector("h1:has-text('My week')");
+  await p.click("a[href='#set-comfort']"); await p.waitForSelector("h1:has-text('Comfort classics')"); await p.waitForSelector("text=Put into my week"); await noHScroll(p);
+  await p.locator(".ticket button[aria-label^='More']").click(); await p.click("text=Put into my week"); await p.waitForSelector("h1:has-text('My week')");
   const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.people === 3 && w.set === "comfort" && w.items.length === 3 && w.items.every((x) => x.s === 1), "set not in the week: " + JSON.stringify(w));
   await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); assert(await p.locator("text=Check at home").count() === 1, "no list of what is at home"); await noHScroll(p);
   await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await noHScroll(p);
+  // on a phone the step has the whole screen, and "Done" is in sight without scrolling
+  const seen = () => p.evaluate(() => { const r = document.querySelector(".ab .btn").getBoundingClientRect(); return scrollY === 0 && r.bottom <= innerHeight && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest(".ab .btn") !== null; }); await p.setViewportSize({ width: 360, height: 600 }); await p.waitForTimeout(350); assert(await seen() && !(await p.locator("nav.tabs.bottom").isVisible()), "Done is out of sight"); await p.setViewportSize({ width: 390, height: 844 });
   let n = 0; while (!(await p.locator("h1:has-text('All cooked')").count()) && n++ < 40) { await p.locator(".hang .btn.pri").click(); await p.waitForTimeout(60); }
-  assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(p.errors.length === 0, p.errors.join("; "));
+  // the timers stand on the wall above the step; nothing floats over the next button
+  assert(await p.locator(".trow li").count() > 2 && await p.locator(".tbar").count() === 0, "the timers of the session"); await noHScroll(p);
+  assert(await p.locator("h1:has-text('All cooked')").count() === 1, "session does not end after " + n); assert(await p.locator("nav.tabs.bottom").isVisible(), "the tabs do not come back"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("wide window: the set, the list and the step stand in two columns, the bar stays on the page", async () => {
+  for (const vp of [{ width: 1024, height: 768 }, { width: 1280, height: 800 }]) {
+    const p = await page({ vp, init: () => localStorage.setItem("bb-role", '"home"') });
+    const two = async (l, r, what) => { const [a, b] = [await p.locator(l).first().boundingBox(), await p.locator(r).first().boundingBox()]; assert(b.x >= a.x + a.width && b.y < a.y + a.height, what + " is not in two columns at " + vp.width); await noHScroll(p); };
+    await p.goto(BASE + "#set-comfort"); await p.waitForSelector("text=Put into my week"); await two(".tk", ".dl", "the set");
+    await p.click("text=Put into my week"); await p.waitForSelector(".bxs"); await two(".pd.ticket", ".bxs", "the week");
+    await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); await two(".shop ul", ".shop .add", "the list");
+    await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await two(".nowt", "ol", "the step");
+    assert(p.errors.length === 0, p.errors.join("; "));
+  }
+  const p = await page({ vp: { width: 768, height: 1024 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#dinners"); await p.waitForSelector("main li button"); await p.locator("main li button").first().click();
+  const [bar, main] = [await p.locator(".wb").boundingBox(), await p.locator(".page").boundingBox()]; assert(Math.abs(bar.x + bar.width / 2 - main.x - main.width / 2) < 2 && bar.y + bar.height > 990, "the bar is off the page: " + JSON.stringify(bar));
+});
 await test("what you don't eat: sets change, a dish is swapped, the side and the breakfast are on the list", async () => {
   const p = await page(); await p.goto(BASE + "#sets"); await ready(p); await p.click(".eb"); await p.click("dialog button:has-text('Pork')"); await p.click("dialog button:has-text('Milk')"); await p.click("text=Show the sets"); await p.waitForSelector(".eb:has-text('Without: pork, milk')");
   await p.goto(BASE + "#set-winter"); await p.waitForSelector("text=Changed for you"); assert(!(await p.locator(".dl").innerText()).match(/pork|ham|chorizo/i), "pork is still in the set"); await noHScroll(p);
   const before = await p.locator(".dl b").first().innerText(); await p.locator(".dl button").first().click(); await p.waitForSelector("dialog li"); const name = await p.locator("dialog li b").first().innerText(); await p.locator("dialog li button").first().click();
   await p.waitForSelector(`.dl b:has-text("${name}")`); assert(before !== name && /\?d=/.test(p.url()), "the swap is not in the address: " + p.url());
   await p.click(".ses"); await p.waitForSelector(".st0"); assert((await p.locator(".st0").innerText()).includes(name), "the cooking plan has the old dish"); await p.goBack(); await p.waitForSelector(`.dl b:has-text("${name}")`);
-  await p.click("text=Use this week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); const n = await p.locator(".shop li").count(); await p.locator(".shop li button").first().click(); await p.waitForSelector("text=In the basket"); assert(await p.locator(".shop li").count() === n, "a bought product left the list");
+  await p.click("text=Put into my week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); const n = await p.locator(".shop li").count(); await p.locator(".shop li button").first().click(); await p.waitForSelector("text=In the basket"); assert(await p.locator(".shop li").count() === n, "a bought product left the list");
   await p.click(".seg button:has-text('Dishes')"); await p.locator(".ac button:has-text('Swap')").first().click(); await p.waitForSelector("dialog li"); const two = await p.locator("dialog li b").nth(1).innerText(); await p.locator("dialog li button").nth(1).click(); await p.waitForSelector(`.ln:has-text("${two}")`);
   await p.click(".ex"); await p.click("dialog li button:has-text('energy balls')"); await p.click("dialog button:has-text('Done')"); await p.waitForSelector(".ln:has-text('energy balls')"); assert(await p.locator(".ln").count() === 4, "no breakfast in the week");
   await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".shop li:has-text('Medjool')"); await noHScroll(p);
   await p.goto(BASE + "#h-goulash"); await p.waitForSelector("h1:has-text('Beef goulash')"); await p.goto(BASE + "#h-mash"); await p.waitForSelector("text=You said you do not eat: milk"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("all home dishes: find by a product, filter, put into the week as a home recipe, Back keeps the search", async () => {
+  const p = await page(); await p.goto(BASE + "#sets"); await ready(p); await p.click("a[href='#dinners']"); await p.waitForSelector("h1:has-text('All home dishes')"); await noHScroll(p);
+  const num = async () => Number((await p.locator(".ct").innerText()).match(/^\d+/)[0]), all = await num(); assert(all >= 90 && await p.locator(".page li").count() === all, "dinners: " + all);
+  await p.fill(".sq input", "chicken, leeks"); await p.waitForSelector(".us:has-text('Leek')"); const few = await num(); assert(few > 0 && few < 10, "chicken and leeks: " + few);
+  await p.fill(".sq input", "chicken"); await p.click(".chips button:has-text('Freezes well')"); const n = await num(); assert(n > few && Number((await p.locator(".chips button[aria-pressed='true'] small").innerText())) === n, "the number on the filter");
+  const name = await p.locator(".page li b").first().innerText(); await p.locator(".page li button").first().click(); await p.waitForSelector(".wb:has-text('1 dish')"); assert(await p.locator(".page li button").first().getAttribute("aria-pressed") === "true", "not marked as in the week");
+  const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.items.length === 1 && w.items[0].s === 1 && w.items[0].sd, "not a home recipe with a side: " + JSON.stringify(w.items));
+  await p.locator(".page li a").first().click(); await p.waitForSelector(`h1:has-text("${name}")`); await p.goBack(); await p.waitForSelector(".wb"); assert(await p.inputValue(".sq input") === "chicken" && await num() === n, "Back lost the search");
+  await p.locator(".page li button").first().click(); await p.waitForSelector(".wb", { state: "detached" }); await p.fill(".sq input", "zzxq"); await p.waitForSelector("text=No home dish has all of this"); await p.click("text=Search the whole library"); await p.waitForSelector("h1:has-text('Recipes')");
+  await p.goto(BASE + "#sets"); await p.click(".eb"); await p.click("dialog button:has-text('Milk')"); await p.click("text=Show the sets"); await p.goto(BASE + "#dinners"); await p.waitForSelector("text=without what you do not eat"); assert(await num() < all, "milk is still there");
+  await p.click(".seg button:has-text('Breakfast and sweet')"); await p.waitForSelector("li:has-text('energy balls')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: home dishes come first in every search, at work the library stays as it was", async () => {
+  const p = await page(); await p.goto(BASE + "#recipes?q=leek"); await ready(p); await p.waitForSelector(".list .row"); assert(await p.locator(".hh").count() === 0, "home dishes at work");
+  await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.goto(BASE + "#today"); await p.reload(); await p.goto(BASE + "#recipes?q=leek"); await p.waitForSelector(".hh"); assert(await p.locator(".hh").count() <= 3 && await p.locator(".list .row").count() > 20, "home dishes and the library"); await noHScroll(p);
+  await p.goto(BASE + "#recipes-have"); await p.fill("#pq", "chicken"); await p.click(".any"); await p.waitForSelector(".hh:has-text('Uses 1 of 1')"); await p.locator(".hh").first().click(); await p.waitForSelector("ol"); assert(p.url().includes("#h-"), p.url());
+  await p.goto(BASE + "#week"); await p.click(".al"); await p.waitForSelector("h1:has-text('All home dishes')"); await p.goto(BASE + "#today"); await p.goto(BASE + "#dinners?q=oats"); await p.waitForSelector(".seg button[aria-pressed='true']:has-text('Breakfast'), .seg [aria-checked='true']:has-text('Breakfast'), .page li:has-text('oats')"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: a search in everyday words, in English and in Spanish", async () => {
+  const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.reload(); await ready(p);
+  await p.goto(BASE + "#recipes?q=air%20fryer%20chicken"); await p.waitForSelector(".hh:has-text('chicken')"); await p.waitForSelector("text=No recipe has all of these words"); assert(await p.locator(".list .row").count() > 10, "air fryer chicken");
+  await p.fill(".sq input", "easy dinner"); await p.waitForSelector("text=These dinners can be cooked ahead"); await p.waitForSelector(".hh"); assert(await p.locator(".list .row").count() > 10, "easy dinner");
+  await p.fill(".sq input", "fried rice"); await p.waitForFunction(() => /fried rice/i.test(document.querySelector(".list .row")?.textContent || "")); assert(await p.locator("text=No recipe has all").count() === 0, "a note on a plain search");
+  await p.fill(".sq input", "arroz con pollo"); await p.waitForFunction(() => /chicken/i.test(document.querySelector(".list .row")?.textContent || "")); await noHScroll(p);
+});
+
 await test("shopping list: your own lines, what has run out at home, and they stay for the next week", async () => {
-  const p = await page(); await p.goto(BASE + "#set-comfort"); await ready(p); await p.click("text=Use this week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".hm button");
+  const p = await page(); await p.goto(BASE + "#set-comfort"); await ready(p); await p.click("text=Put into my week"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".hm button");
   const left = async () => Number((await p.locator(".shop [role=status]").innerText()).match(/^\d+/)[0]), n = await left(), home = await p.locator(".hm button").count();
   await p.fill(".add input", "milk,  coffee"); await p.press(".add input", "Enter"); await p.waitForSelector(".shop li:has-text('Coffee')"); assert(await left() === n + 2 && await p.locator(".add input").inputValue() === "", "two lines are not counted");
   await p.fill(".add input", "MILK"); await p.click(".add button"); assert(await left() === n + 2, "milk is on the list twice");
@@ -674,12 +740,12 @@ await test("shopping list: your own lines, what has run out at home, and they st
   await p.click(".shop li:has-text('Coffee') button >> nth=0"); await p.waitForSelector(".got:has-text('Coffee')"); assert(await left() === n + 2, "bought coffee still counts");
   // another cooking day: what is bought stays bought
   await p.locator(".shop li button").first().click(); const l = await left(); await p.click(".sum"); await p.fill("input[type=date]", new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10)); await p.press("input[type=date]", "Tab"); assert(await left() === l, "the new cooking day cleared the basket");
-  await p.goto(BASE + "#set-curry"); await p.click("text=Use this week"); await p.click("text=Replace the week you have"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".shop li:has-text('Milk')");
+  await p.goto(BASE + "#set-curry"); await p.click("text=Put into my week"); await p.click("text=Replace the week you have"); await p.waitForSelector("text=Buy the food"); await p.click(".seg button:has-text('Shopping')"); await p.waitForSelector(".shop li:has-text('Milk')");
   assert(await p.locator(".shop li:has-text('Coffee')").count() === 0, "bought coffee came back"); const all = await p.locator(".rm").count(); await p.locator(".shop li:has-text('Milk') .rm").click(); assert(await p.locator(".rm").count() === all - 1, "a line cannot be removed"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("shopping list for two: a link without an account, ticks from both phones, offline, closed by its owner", async () => {
-  const a = await page(); await a.goto(BASE + "#set-comfort"); await ready(a); await a.click("text=Use this week"); await a.waitForSelector("text=Buy the food"); await a.click(".seg button:has-text('Shopping')"); await a.waitForSelector(".hm button");
+  const a = await page(); await a.goto(BASE + "#set-comfort"); await ready(a); await a.click("text=Put into my week"); await a.waitForSelector("text=Buy the food"); await a.click(".seg button:has-text('Shopping')"); await a.waitForSelector(".hm button");
   await a.fill(".add input", "Coffee"); await a.press(".add input", "Enter"); await a.locator(".shop li button").first().click();
   const count = async (p) => (await p.locator(".shop [role=status]").first().innerText()).trim();
   const li = (p, n) => p.locator(".shop li").filter({ has: p.locator("span", { hasText: new RegExp("^" + n + "$") }) }), names = (p) => p.locator(".shop li:not(.got) span").allInnerTexts();
@@ -698,7 +764,7 @@ await test("shopping list for two: a link without an account, ticks from both ph
   assert(await count(a) === await count(b2), "counts differ after offline"); assert((await b2.locator(".got span").allInnerTexts()).sort().join() === (await a.locator(".got span").allInnerTexts()).sort().join(), "baskets differ");
   // the owner's own link opens the week; the next week keeps the link and what was not bought
   await a.goto(url); await a.waitForSelector(".two:has-text('Shared list')");
-  await a.goto(BASE + "#set-curry"); await a.click("text=Use this week"); await a.click("text=Replace the week you have"); await a.waitForSelector("text=Buy the food"); await a.click(".seg button:has-text('Shopping')"); await a.waitForSelector(".two:has-text('Shared list')");
+  await a.goto(BASE + "#set-curry"); await a.click("text=Put into my week"); await a.click("text=Replace the week you have"); await a.waitForSelector("text=Buy the food"); await a.click(".seg button:has-text('Shopping')"); await a.waitForSelector(".two:has-text('Shared list')");
   const fresh = (await names(a)).join(); await b2.waitForFunction((x) => [...document.querySelectorAll(".shop li:not(.got) span")].map((e) => e.textContent).join() === x, fresh, { timeout: 15000 });
   await a.click(".two"); await a.click("text=Stop sharing"); await a.click("text=Tap again to stop"); await a.waitForSelector(".two:has-text('Shop together')"); await b2.waitForSelector("text=This list is closed", { timeout: 15000 });
   assert(await a.locator(".shop li").count() > 5, "the owner lost the list"); assert(a.errors.length + b2.errors.length === 0, a.errors.concat(b2.errors).join("; "));
@@ -706,7 +772,20 @@ await test("shopping list for two: a link without an account, ticks from both ph
 
 await test("home recipes in the US: pounds, cups, inches and °F, grams beside them", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-region", '"us"') }); await p.goto(BASE + "#h-goulash?p=4"); await ready(p); await p.waitForSelector(".ing li"); const t = await p.locator(".ing").innerText(); assert(/\d lb/.test(t) && /cups/.test(t) && /\d g/.test(t), t.slice(0, 200));
-  assert(/in\)/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+  assert(/in \(\d/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: 52 weeks of dinners, the coming week on top, one tap puts a set into the week", async () => {
+  const p = await page({ init: () => { if (localStorage.getItem("bb-role")) return; localStorage.setItem("bb-role", '"home"'); const d = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10); localStorage.setItem("bb-weeks", JSON.stringify([14, 21, 28].map((n, i) => ({ start: d(n), people: 2, set: ["comfort", "curry", "asian"][i], items: [] })))); } });
+  await p.goto(BASE + "#today"); await ready(p); await p.click("a[href='#year']"); await p.waitForSelector(".mt li"); assert(await p.locator(".mt li").count() === 51 && await p.locator(".tk52 .on").count() === 3, "weeks"); await noHScroll(p);
+  assert(await p.locator(".mt li:has-text('Cooked on')").count() >= 3, "cooked sets are not marked");
+  const name = await p.locator(".tk .set > b").innerText(); await p.click(".tk .btn"); await p.waitForFunction(() => location.hash === "#week");
+  const w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week"))); assert(w.items.length === 3 && w.set, "the set is not in the week");
+  await p.goto(BASE + "#year"); await p.waitForSelector(".tk .btn:has-text('Open my week')"); assert(await p.locator(".tk .set > b").innerText() === name, "another set on top");
+  // a week with dishes is replaced on the second tap only
+  const b = p.locator(".mt li button").nth(5); await b.click(); assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set)) === w.set, "replaced on one tap"); await p.waitForSelector(".arm button:has-text('Replace')"); await noHScroll(p); await b.click(); await p.waitForFunction((s) => JSON.parse(localStorage.getItem("bb-week")).set !== s, w.set);
+  // the other half of the world: the year starts half a year later
+  await p.goto(BASE + "#year"); await p.waitForSelector(".hs"); const a = await p.locator(".mt").nth(2).innerText(); await p.click(".hs button:has-text('July')"); await p.waitForFunction((x) => document.querySelectorAll(".mt")[2].innerText !== x, a); assert(await p.evaluate(() => localStorage.getItem("bb-south")) === "true", "not kept");
 });
 
 await test("at home: the tour asks where you cook, the menu changes, every recipe stays", async () => {
@@ -1262,6 +1341,18 @@ await test("the week after: a cooked week is kept, dishes get a star, the same w
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("the Saturday after: the week is over at once, a dish added now goes into the next week", async () => {
+  const d = new Date(); d.setDate(d.getDate() - 6); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const week = { start, people: 2, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };
+  const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); } }, arg: week });
+  await p.goto(BASE + "#week"); await ready(p); await p.waitForSelector(".ov:has-text('This week is over')"); assert(await p.locator("text=Boxes to label").count() === 0, "labels of a week that is over");
+  // the next step is the set of the coming week, on both screens
+  const nx = await p.getAttribute(".ov .btn.pri", "href"); assert(/^#set-/.test(nx), "no next set: " + nx); await p.goto(BASE + "#today"); await p.waitForSelector(".tk:has-text('This week is over')"); assert(await p.getAttribute(".tk .btn.pri", "href") === nx, "another next set on Home");
+  await p.goto(BASE + "#dinners"); await p.locator("button[aria-label*='Beef goulash']").first().click();
+  const r = await p.evaluate(() => [JSON.parse(localStorage.getItem("bb-week")), JSON.parse(localStorage.getItem("bb-weeks"))]);
+  assert(r[0].start > start && r[0].items.length === 1 && r[0].items[0].id === "7d679b2b" && r[1][0].items.length === 3, JSON.stringify(r)); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("a week from library cards: what to buy is counted, a food you do not eat is marked, a new day turns the page", async () => {
   const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); localStorage.setItem("bb-eat", '{"no":"p","al":[]}'); } }, arg: { start: "2026-12-27", people: 2, set: "", done: [], items: [{ id: "59279cc7", days: [1, 2] }, { id: "293e628f", days: [3] }] } });
   await p.clock.install({ time: new Date("2026-12-26T10:00:00") }); await p.clock.resume();
@@ -1307,6 +1398,32 @@ await test("my shift: the prep plan and an open cooling log on Today, with work 
   assert(r.some((x) => x.startsWith("cool-c1a")), "cooling reminder " + r.join(","));
   assert(r.some((x) => x.startsWith("prep-1") || x.startsWith("prep0")), "prep reminder " + r.join(","));
   assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a kitchen recipe at home explains its words, on the card and in the step being cooked; kitchens see no notes", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#r-cf087f6d"); await p.waitForSelector(".kw");
+  assert(!(await p.locator(".kw dl").isVisible()), "the words are open before a tap"); await p.click(".kw summary");
+  assert(/fan oven at the same temperature/.test(await p.locator(".kw dl").innerText()), "no word for the combi oven");
+  assert(await p.locator(".qk button:has-text('100')").count() === 0 && await p.locator("text=Mark as checked by the chef").count() === 0, "kitchen buttons at home"); await noHScroll(p);
+  await p.goto(BASE + "#cook-cf087f6d?p=4"); await p.waitForSelector(".nx"); for (let i = 0; i < 3; i++) await p.click(".nx");
+  await p.waitForSelector(".cook dt:has-text('Combi')");
+  const k = await page(); await k.goto(BASE + "#r-cf087f6d"); await k.waitForSelector(".steps"); assert(await k.locator(".kw").count() === 0, "a kitchen gets the notes");
+  assert(p.errors.length + k.errors.length === 0, p.errors.concat(k.errors).join("; "));
+});
+
+await test("tools for a home cook: cups, oven and steak first, a tin in cm or inches, no kitchen words", async () => {
+  const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#tools"); await ready(p);
+  assert((await p.locator("section h2").first().innerText()) === "For a home kitchen", "home tools are not first");
+  assert(await p.locator("a.tile[href='#tool-pans']").count() === 1, "a tool shows twice");
+  await p.click("a.tile[href='#tool-pans']"); await p.waitForSelector("h1:has-text('Change the tin size')");
+  const body = p.locator(".tool-body"); await body.locator("select").first().waitFor();
+  assert(/1\.32/.test(await body.innerText()) && /661/.test(await body.innerText()), "20 to 23 cm is 1.32"); assert(!/GN/.test(await body.innerText()), "gastronorm at home");
+  await body.locator("select").nth(1).selectOption({ label: "Square or rectangle, my size" }); await body.locator("input").nth(0).fill("20"); await body.locator("input").nth(1).fill("20");
+  assert(/1\.27/.test(await body.innerText()), "a 20 cm square for a 20 cm round tin is 1.27");
+  await p.click("button:has-text('Pin to the top')"); await p.goto(BASE + "#tools"); await p.waitForSelector("section h2:has-text('Pinned')");
+  const u = await page({ init: () => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-region", '"us"'); } }); await u.goto(BASE + "#tool-pans"); await u.waitForSelector("h1:has-text('Change the pan size')");
+  await u.waitForFunction(() => /1\.27/.test(document.querySelector(".tool-body").innerText)); // 8 to 9 inches
+  assert(p.errors.length + u.errors.length === 0, p.errors.concat(u.errors).join("; ")); await noHScroll(p);
 });
 
 await test("new tools: converter, pans, gross & net, ratios, par, oven, thawing, sugar, shelf life", async () => {
@@ -1519,6 +1636,14 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   await g.reload(); await ready(g); await g.waitForTimeout(800); assert(await g.locator(".ru").count() === 0, "ceremony twice");
   await g.goto(BASE + "#settings-look"); await g.waitForSelector(".toy");
   assert(g.errors.length === 0, g.errors.join("; "));
+});
+
+await test("a home cook's first screen loads no animation runtime", async () => {
+  const p = await page({ fuego: true, init: () => localStorage.setItem("bb-role", '"home"') }); const heavy = [];
+  p.on("request", (r) => { if (/\.(wasm|riv)(\?|$)|\/rive-/.test(r.url())) heavy.push(r.url().split("/").pop()); });
+  await p.goto(BASE); await ready(p); await p.waitForSelector("nav.tabs.bottom a:has-text('My week')"); await p.waitForTimeout(4500);
+  assert(heavy.length === 0, "loaded for nothing: " + heavy.join(", "));
+  assert(await p.locator("nav.tabs.bottom svg").count() >= 4, "tab icons missing"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("animated icons: one tab bar animates, recipe marks draw, tools show their engraved picture, Settings turns them off at once, fallbacks stay", async () => {

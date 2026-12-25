@@ -12,8 +12,9 @@
   const live = $derived(place === "top" ? wide : !wide);
   // [tab it lights up for, name, link, plain icon, moving icon]
   const WORK: [Tab, string, string, string, string][] = [["today", "Today", "#today", "today", "TabToday"], ["tools", "Tools", "#tools", "calc", "TabTools"], ["kitchen", "Kitchen", "#kitchen", "kitchen", "TabKitchen"], ["recipes", "Recipes", "#recipes", "book", "TabRecipes"], ["learn", "Learn", "#learn", "cap", "TabLearn"]];
-  // at home: no Kitchen and Learn in the menu, My week in their place
-  const HOME: typeof WORK = [["today", "Home", "#today", "home", ""], ["kitchen", "My week", "#week", "week", ""], ["recipes", "Recipes", "#recipes", "book", "TabRecipes"], ["tools", "Tools", "#tools", "calc", "TabTools"]];
+  // at home: no Kitchen and Learn in the menu, My week in their place. All four icons stand still: two of them have no moving
+  // drawing, and the first screen does not load the animation runtime (2.8 MB) for the other two
+  const HOME: typeof WORK = [["today", "Home", "#today", "home", ""], ["kitchen", "My week", "#week", "week", ""], ["recipes", "Recipes", "#recipes", "book", ""], ["tools", "Tools", "#tools", "calc", ""]];
   // a tap on the tab that is already open goes back to its top
   const up = (href: string) => { if (location.hash === href || (href === "#today" && !location.hash)) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); };
   const TABS = $derived(who.home ? HOME : WORK);

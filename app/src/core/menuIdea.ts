@@ -3,6 +3,7 @@
 // one cuisine, different main ingredients, vegetarian sides, a vegetarian and a gluten-free choice where asked.
 // Pure (no stores), so it is unit-tested; the screen is screens/MenuIdea.svelte.
 import type { Recipe } from "./catalog";
+import { t, tf } from "./i18n.svelte";
 
 export type Slot = "cold" | "salad" | "soup" | "main" | "vmain" | "side" | "bowl" | "dessert" | "bread" | "drink";
 export type Style = "buffet" | "plated" | "canape";
@@ -113,7 +114,7 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
     let inCui = cui >= 0 ? pool.filter((r) => r.tg[2] === cui) : pool;
     if (cui >= 0 && inCui.length < want - have) {
       const extra = pool.filter((r) => r.tg[2] === -1);
-      notes.push(`Few ${SLOT_NAME[slot].toLowerCase()} in this cuisine: added dishes from other cuisines`);
+      notes.push(tf("Few {0} in this cuisine: added dishes from other cuisines", t(SLOT_NAME[slot]).toLowerCase()));
       inCui = [...inCui, ...extra];
       if (inCui.length < want - have) inCui = [...inCui, ...pool.filter((r) => r.tg[2] !== cui && r.tg[2] !== -1)];
     }
@@ -142,9 +143,9 @@ export function suggest(b: Brief, lib: Lib, seed = 1, keep: Pick[] = [], prefer:
       inCui = inCui.filter((r) => r.id !== best!.id && dk(r) !== bk);
       have++;
     }
-    if (have < want) notes.push(`Only ${have} of ${want} ${SLOT_NAME[slot].toLowerCase()} found: loosen the needs or pick another cuisine`);
+    if (have < want) notes.push(tf("Only {0} of {1} found ({2}): loosen the needs or pick another cuisine", have, want, t(SLOT_NAME[slot]).toLowerCase()));
   }
-  if (b.need.halal) notes.push("Halal: no pork and no alcohol in the cards. Buy halal meat and check gelatine and stock labels");
+  if (b.need.halal) notes.push(t("Halal: no pork and no alcohol in the cards. Buy halal meat and check gelatine and stock labels"));
   const rank = new Map(SLOTS.map((s, i) => [s[0], i]));
   picks.sort((x, y) => rank.get(x.slot)! - rank.get(y.slot)!);
   return { picks, notes: [...new Set(notes)] };

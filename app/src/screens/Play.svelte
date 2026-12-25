@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, nf, tf, dloc } from "../core/i18n.svelte";
   // Learning games: #challenge (weekly, also by link from a chef), #blitz (60 seconds) and #badges (with a shareable cook card).
   import { onDestroy } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -19,7 +19,7 @@
   const by = (q.get("by") || "").trim().slice(0, 40);
   if (by) { v.chef = by; LP.save(); }
   const got = q.get("n") ? takeResult(q) : "";
-  if (q.get("n")) { toast.show(got ? got + "'s result is in your team table" : "This result link is not valid"); history.replaceState(history.state, "", "#challenge"); }
+  if (q.get("n")) { toast.show(got ? tf("{0}: the result is in your team table", got) : "This result link is not valid"); history.replaceState(history.state, "", "#challenge"); }
   let wa = $state<Record<number, number>>({}), wdone = $state<number | null>(null);
   function finishWeek(qs: Q[]) {
     const s = qs.filter((x, i) => wa[i] === x.a).length; qs.forEach((x, i) => { if (wa[i] !== x.a) wrong(x); });
@@ -33,7 +33,7 @@
     v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show(tx("Add your name first")); return; }
     shareText("Toquebook challenge", teamLink(v.name));
   }
-  const ends = new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+  const ends = new Date(weekEnds() - 1).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "short" });
 
   /* ---------- blitz ---------- */
   let bState = $state<"idle" | "run" | "end">("idle"), left = $state(60), score = $state(0), seen = $state(0), cur = $state<Q | null>(null), order = $state<number[]>([]), flash = $state("");
@@ -49,7 +49,7 @@
     setTimeout(() => (flash = ""), 180);
     seen++; cur = A[order[seen % order.length]];
   }
-  function stopBlitz() { clearInterval(tick); if (bState !== "run") return; bState = "end"; const prev = G().blitz; saveBlitz(score); if (score > prev) toast.show("New best: " + score); }
+  function stopBlitz() { clearInterval(tick); if (bState !== "run") return; bState = "end"; const prev = G().blitz; saveBlitz(score); if (score > prev) toast.show(tf("New best: {0}", score)); }
   onDestroy(() => clearInterval(tick));
 
   /* ---------- cook card (PNG) ---------- */
@@ -65,7 +65,7 @@
     g.fillStyle = "#9AA2AC"; g.font = F(600, 30); g.fillText("COOK CARD", 80, 250);
     g.fillStyle = "#FFFFFF"; g.font = F(800, 84); g.fillText(v.name || "Toquebook cook", 80, 350, 920);
     g.fillStyle = "#FF9A5C"; g.font = F(700, 54); g.fillText(rk.name, 80, 440, 920);
-    const stats: [string, string][] = [[X.toLocaleString("en"), "XP"], [String(nPass), "tests passed"], [String(Object.keys(v.done).length), "lessons"], [String(Math.max(G().best, streakSafe())), "best streak"]];
+    const stats: [string, string][] = [[nf(X), "XP"], [String(nPass), "tests passed"], [String(Object.keys(v.done).length), "lessons"], [String(Math.max(G().best, streakSafe())), "best streak"]];
     stats.forEach(([n, l], i) => { const x = 80 + (i % 2) * 470, y = 540 + Math.floor(i / 2) * 190; g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.roundRect(x, y, 450, 160, 28); g.fill(); g.fillStyle = "#FFC58F"; g.font = F(800, 70); g.fillText(n, x + 34, y + 92); g.fillStyle = "#AEB5BE"; g.font = F(500, 30); g.fillText(l, x + 34, y + 136); });
     g.fillStyle = "#9AA2AC"; g.font = F(600, 30); g.fillText(`BADGES · ${got.length} OF ${BADGES.length}`, 80, 990);
     got.slice(0, 12).forEach((b, i) => { const x = 120 + (i % 6) * 150, y = 1090 + Math.floor(i / 6) * 140; g.fillStyle = "#1C2026"; g.beginPath(); g.arc(x, y, 56, 0, 7); g.fill(); g.strokeStyle = "#E0A84A"; g.lineWidth = 5; g.stroke(); g.fillStyle = "#FF8A4C"; g.font = F(800, b.mark.length > 2 ? 30 : 40); g.textAlign = "center"; g.fillText(b.mark, x, y + 14); g.textAlign = "left"; });
@@ -82,12 +82,12 @@
     <div class="head"><p class="eyebrow">{tx("Week")} {week.slice(6)} {tx("· ends")} {ends}</p><h1>{tx("Weekly challenge")}</h1></div>
     {#if by || v.chef}<p class="inv card"><Icon name="cap" size={18} /><span><b>{by || v.chef}</b> {tx("invited you. Finish and send your result back.")}</span></p>{/if}
     {#if wdone == null}
-      <p class="note">{tx("The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.")}{#if mine} {tx("Your best:")} {mine.s} of {mine.n}.{/if}</p>
+      <p class="note">{tx("The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.")}{#if mine} {tx("Your best:")} {mine.s} {tx("of")} {mine.n}.{/if}</p>
       <ol class="qz">{#each qs as x, i}<li><b>{x.q}</b><small>{tx("Module")} {x.m.n} · {x.m.t}</small>
         <div class="opts">{#each shuf(x.o.length, week + i) as j}<button aria-pressed={wa[i] === j} onclick={() => (wa[i] = j)}>{x.o[j]}</button>{/each}</div></li>{/each}</ol>
       <div class="acts"><Button kind="pri" icon="check" disabled={Object.keys(wa).length < qs.length} onclick={() => finishWeek(qs)}>{tx("Finish ·")} {Object.keys(wa).length} of {qs.length}</Button></div>
     {:else}
-      <section class="res card"><b class="num">{wdone}<small> / {qs.length}</small></b><p>{wdone === qs.length ? "Perfect week." : wdone >= 8 ? "Strong result." : "Wrong answers go to Repeat mistakes."}</p>
+      <section class="res card"><b class="num">{wdone}<small> / {qs.length}</small></b><p>{tx(wdone === qs.length ? "Perfect week." : wdone >= 8 ? "Strong result." : "Wrong answers go to Repeat mistakes.")}</p>
         <ol class="rev">{#each qs as x, i}<li class:bad={wa[i] !== x.a}><span>{x.q}</span><small>{x.o[x.a]}</small></li>{/each}</ol>
         {#if by || v.chef}<label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} placeholder={tx("Name for the team table")} autocomplete="name" /></label>
           <Button kind="pri" icon="share" onclick={() => sendResult(qs.length)}>{tx("Send to")} {by || v.chef}</Button>{/if}
@@ -109,20 +109,20 @@
       <section class="card pad bz"><p>{tx("Answer as many questions as you can in 60 seconds. Questions come from every module. 5 XP for each right answer in your best run.")}</p>
         {#if G().blitz}<p class="note">{tx("Your best:")} {G().blitz}</p>{/if}<div><Button kind="pri" icon="play" onclick={startBlitz}>{tx("Start")}</Button></div></section>
     {:else if bState === "run" && cur}
-      <div class="bh"><span class="t num" class:low={left <= 10}>{left}</span><span class="sc num">{score} right</span></div>
+      <div class="bh"><span class="t num" class:low={left <= 10}>{left}</span><span class="sc num">{score} {tx("right")}</span></div>
       <div class="bar"><i style="width:{(left / 60) * 100}%"></i></div>
       <section class="card pad bq {flash}"><p class="q">{cur.q}</p>
         <div class="opts">{#each shuf(cur.o.length, cur.k + seen) as j (j)}<button onclick={() => answer(j)}>{cur.o[j]}</button>{/each}</div></section>
       <div class="acts"><Button onclick={stopBlitz}>{tx("Stop")}</Button></div>
     {:else}
-      <section class="res card"><b class="num">{score}<small> right</small></b><p>{seen} {tx("questions in 60 seconds. Best:")} {G().blitz}.</p>
+      <section class="res card"><b class="num">{score}<small> {tx("right")}</small></b><p>{seen} {tx("questions in 60 seconds. Best:")} {G().blitz}.</p>
         <div class="acts"><Button kind="pri" icon="play" onclick={startBlitz}>{tx("Again")}</Button><Button href="#review">{tx("Repeat mistakes")}</Button></div></section>
     {/if}
   {:else}
     {@const X = xp()}{@const rk = rank(X)}{@const n = BADGES.filter((b) => b.got()).length}
-    <div class="head"><p class="eyebrow">{rk.name} · {X.toLocaleString("en")} {tx("XP")}</p><h1>{tx("Badges")}</h1></div>
+    <div class="head"><p class="eyebrow">{rk.name} · {nf(X)} {tx("XP")}</p><h1>{tx("Badges")}</h1></div>
     <p class="note">{n} of {BADGES.length}{tx(". They come from lessons, tests, the card of the day, the weekly challenge, blitz and holiday packs.")}</p>
-    <div class="bgrid">{#each BADGES as b (b.id)}{@const ok = b.got()}<div class="bd" class:off={!ok}><i>{b.mark}</i><b>{b.name}</b><small>{b.how}</small></div>{/each}</div>
+    <div class="bgrid">{#each BADGES as b (b.id)}{@const ok = b.got()}<div class="bd" class:off={!ok}><i>{tx(b.mark)}</i><b>{tx(b.name)}</b><small>{tx(b.how)}</small></div>{/each}</div>
     <section class="sec card pad team"><b>{tx("Cook card")}</b><p class="note">{tx("A picture with your rank, XP, tests and badges for your CV or social media.")}</p>
       <label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} placeholder={tx("Your full name")} autocomplete="name" /></label>
       <div><Button kind="pri" icon="share" onclick={card}>{tx("Save my cook card")}</Button></div></section>

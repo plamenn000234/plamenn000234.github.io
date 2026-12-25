@@ -17,7 +17,7 @@
   <span class="im" aria-hidden="true">{#each dishes as x (x.k)}<img src="{ROOT}img/dish/{x.art}.webp" alt="" width="112" height="112" loading="lazy" decoding="async" />{/each}</span>
   <b>{loc(s.n, lang.v)}</b>
   <span class="ds">{dishes.map((x) => loc(x.n, lang.v)).join(", ")}</span>
-  <small>{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}</small>
+  <small><span class="nobr">{minText(S.total)}</span>, {tx("hands-on")} <span class="nobr">{minText(S.hands)}</span></small>
   {#if was}<small class="wa">{tx("Cooked on")} {dayOf(was, 0).toLocaleDateString(dloc(), { day: "numeric", month: "long" })}</small>{/if}
   {#if fit.out.length}<small class="ch">{tx("Changed for you")}: {fit.out.map(([, b]) => loc(d.r[b].n, lang.v)).join(", ")}</small>{/if}
 </a>

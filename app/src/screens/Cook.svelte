@@ -7,16 +7,19 @@
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
   import { byId, detail, type Detail } from "../core/catalog";
-  import { part, fmtG, por, spoons } from "../core/util";
+  import { part, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
+  import { who } from "../core/who.svelte";
+  import { plainWords } from "../core/plain";
+  import Plain from "../ui/Plain.svelte";
   import Service from "../ui/Service.svelte";
   let { id }: { id: string } = $props();
   const r = $derived(byId.get(id));
   const p = $derived(Math.max(1, Number(router.route.q.get("p")) || r?.N || 1));
   const f = $derived(r ? p / r.N : 1);
-  const small = (n: string, g: number) => (p <= 12 ? spoonText(spoons(n, g)) : "");
+  const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g) || (who.home ? vegPcs(n, g) : "")) : "");
   const note = $derived(noteOf(id));
   let d = $state<Detail | null>(null), i = $state(0), showIng = $state(false), awake = $state(false);
   $effect(() => { const rr = r; if (rr) detail(rr).then((x) => (d = x || { c: [] })).catch(() => (d = { c: [] })); });
@@ -47,11 +50,23 @@
     document.documentElement.classList.add("cooking");
     return () => { wake(false); document.removeEventListener("visibilitychange", vis); removeEventListener("keydown", key); document.documentElement.classList.remove("cooking"); };
   });
+  // a call or a closed app does not lose the place: the step is kept on this device for six hours
+  const PLACE = "cs-cook";
+  let back = false;
+  $effect(() => {
+    const n = steps.length, at = i; if (!n) return;
+    untrack(() => {
+      if (!back) { back = true; try { const k = JSON.parse(localStorage.getItem(PLACE) || "null"); if (k?.id === id && k.i > 0 && k.i < n && Date.now() - k.t < 216e5) { i = k.i; toast.show(tx("You stopped at this step")); return; } } catch {} }
+      try { if (at && !served) localStorage.setItem(PLACE, JSON.stringify({ id, i: at, t: Date.now() })); else localStorage.removeItem(PLACE); } catch {}
+    });
+  });
+  let box = $state<HTMLElement>();
+  $effect(() => { void i; box?.scrollTo(0, 0); });
   function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) finish(); }
   // the last step: "Service!" (the bell on the pass), what was cooked, then back to the recipe
   const t0 = Date.now();
   let served = $state(false);
-  function finish() { if (served) return; win("cook:done"); served = true; }
+  function finish() { if (served) return; win("cook:done"); served = true; try { localStorage.removeItem(PLACE); } catch {} }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
@@ -72,10 +87,11 @@
   {:else if !steps.length}<p class="wait">{tx("This recipe has no method yet.")}</p>
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
-    <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
+    <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + part(steps[i].comp) : ""}</p></div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
         {#if steps[i].use.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}</ul>{/if}{/key}
+      {#if who.home}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}
     </section>

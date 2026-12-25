@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx,  } from "../core/i18n.svelte";
   // Repeat mistakes: wrong answers come back after a day. A right answer clears one.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -27,8 +27,8 @@
     {#if round}
       {@const items = round.keys.map(qOf).filter((x) => !!x)}
       {@const done = Object.keys(round.a).length}{@const ok = items.filter((it) => round!.a[it.k] === it.x[2]).length}
-      <LearnHead crumb="Learn · Practice" title={tx("Repeat mistakes")} stats={[["In this round", items.length], ["Answered", done], ["Right", ok]]} />
-      <p class="note sub">{round.early && items.length ? "Nothing is due yet. Practise early if you like." : "Questions you got wrong come back after a day. Answer right to clear them."}</p>
+      <LearnHead crumb={tx("Learn") + " · " + tx("Practice")} title={tx("Repeat mistakes")} stats={[[tx("In this round"), items.length], [tx("Answered"), done], [tx("Right"), ok]]} />
+      <p class="note sub">{tx(round.early && items.length ? "Nothing is due yet. Practise early if you like." : "Questions you got wrong come back after a day. Answer right to clear them.")}</p>
       {#if items.length}
         <ol class="qz">{#each items as it (it.k)}{@const a = round.a[it.k]}
           <li class="card"><p>{it.x[0]}<small>{tx("Module")} {it.m.n} · {it.m.t}</small></p><div class="opts">

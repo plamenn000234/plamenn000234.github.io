@@ -1,0 +1,220 @@
+#! Curry house, diner and eastern European sets, 24.12.2026. Format: see tools/build_sets.py. Differences from the cards: NOTES.md.
+
+%% curryhouse | Curry house at home | Curris de restaurante en casa | Butter chicken, lamb keema with peas and chana masala | Butter chicken, keema de cordero con guisantes y chana masala
+
+=== butterchicken | 34032119 | handi | Butter chicken | Butter chicken (pollo a la mantequilla) | fz60
+600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+80 | 5 tbsp | 2 | Greek yoghurt | Yogur griego
+25 | 5 clove | 3 | Garlic | Ajo
+24 | 6 cm | 3 | Ginger | Jengibre
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+8 | 1 tbsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+5 | 2½ tsp p | 6 | Garam masala | Garam masala
+10 | 1¾ tsp p | 6 | Salt | Sal
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+30 | | 5 | Cashew nuts, unsalted | Anacardos sin sal | cashew nuts
+2 | 1 pc p | 6 | Cinnamon stick | Rama de canela
+50 | | 2 | Butter | Mantequilla
+14 | 2 tsp p | 5 | Honey | Miel
+120 | 120 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+> 10+30 1,2,3,4,5,6,7,8,9 | Cut the chicken into 4 cm pieces. Mix with the yoghurt, half of the grated garlic and ginger, the lemon juice, oil, half the chilli powder, half the garam masala and half the salt. Leave it in the fridge for 30 minutes. | Corta el pollo en trozos de 4 cm. Mézclalo con el yogur, la mitad del ajo y del jengibre rallados, el zumo de limón, el aceite, la mitad del chile, la mitad del garam masala y la mitad de la sal. Déjalo en la nevera 30 minutos.
+> 4+20 ~ 10,11,12,3,4,7,9 | Put the tomatoes, cashews, cinnamon, {150 ml} water and the rest of the garlic, ginger, chilli powder and salt in a pot. Simmer for 20 minutes, until the nuts are soft. | Pon en una olla el tomate, los anacardos, la canela, {150 ml} de agua y el resto del ajo, del jengibre, del chile y de la sal. Cuece a fuego lento 20 minutos, hasta que los frutos secos estén blandos.
+> 3+15 o240 1 | Spread the chicken on a lined tray and roast at 240 °C for 15 minutes, until dark at the edges and 75 °C inside. | Reparte el pollo en una bandeja con papel y ásalo a 240 °C 15 minutos, hasta que se tueste por los bordes y llegue a 75 °C por dentro.
+> 5+5 ~ 12,13,14,8 | Take the cinnamon out and blend the sauce until very smooth. Add the butter, honey and the rest of the garam masala and simmer for 5 minutes. | Saca la canela y tritura la salsa hasta que quede muy fina. Añade la mantequilla, la miel y el resto del garam masala y cuece a fuego lento 5 minutos.
+> 2+5 1,15 | Add the chicken with the juices from the tray and the cream. Simmer gently for 5 minutes. | Añade el pollo con los jugos de la bandeja y la nata. Cuece a fuego suave 5 minutos.
+@ Reheat gently until steaming all through. A spoon of water loosens the sauce. | Recalienta a fuego suave hasta que humee por completo. Una cucharada de agua aligera la salsa.
++ Rice or naan | Arroz o naan
+
+=== keema | 5e79dec7 | pan | Lamb keema with peas | Keema de cordero con guisantes | fz60
+600 | | 0 | Lamb mince | Carne picada de cordero | lamb mince
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+2 | 1 tsp p | 6 | Cumin seeds | Comino en grano | cumin
+0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
+160 | 1 large | 3 | Onion | Cebolla
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+5 | 1 | 3 | Green chilli | Chile verde
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+2 | 1 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+1 | ½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+60 | 4 tbsp | 2 | Greek yoghurt | Yogur griego
+160 | | 3 | Frozen peas | Guisantes congelados | peas
+2 | 1 tsp p | 6 | Garam masala | Garam masala
+8 | 1¼ tsp p | 6 | Salt | Sal
+12 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 5+10 2,3,4,5 | Let the cumin seeds and bay leaf sizzle in the oil for a few seconds. Add the diced onion and fry for 10 minutes, until golden. | Deja que el comino y el laurel chisporroteen en el aceite unos segundos. Añade la cebolla en dados y fríe 10 minutos, hasta que se dore.
+> 4+0 6,7,8 | Add the grated garlic and ginger and the chopped chilli for 2 minutes. | Añade el ajo y el jengibre rallados y el chile picado 2 minutos.
+> 12+0 1 | Turn the heat up, add the mince and break it up. Fry for 10 minutes, until brown and dry. Pour off extra fat. | Sube el fuego, añade la carne y desmenúzala. Fríe 10 minutos, hasta que esté dorada y seca. Retira la grasa que sobre.
+> 3+20 9,10,11,12,13,16 | Add the tomatoes, ground coriander, chilli powder, turmeric, yoghurt, salt and {100 ml} water. Cover and simmer for 20 minutes. | Añade el tomate, el cilantro molido, el chile, la cúrcuma, el yogur, la sal y {100 ml} de agua. Tapa y cuece a fuego lento 20 minutos.
+> 1+8 14 | Add the peas and cook for 8 minutes. | Añade los guisantes y cocina 8 minutos.
+> 2+0 15,17 | Take out the bay leaf and stir in the garam masala and the chopped coriander. | Retira el laurel e incorpora el garam masala y el cilantro picado.
+@ Reheat with a splash of water until steaming all through. | Recalienta con un chorrito de agua hasta que humee por completo.
++ Rice, flatbread or toasted buns | Arroz, pan plano o panecillos tostados
+
+=== chana | 17683484 | chickpea | Chana masala | Chana masala
+480 | 2 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
+2 | 1 pc | 5 | Black tea bag | Bolsita de té negro | black tea
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+2 | 1 tsp p | 6 | Cumin seeds | Comino en grano | cumin
+240 | 2 | 3 | Onions | Cebollas | onion
+12 | 3 clove | 3 | Garlic | Ajo
+16 | 4 cm | 3 | Ginger | Jengibre
+5 | 1 | 3 | Green chilli | Chile verde
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+2 | 1 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+1 | ½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+2 | 1 tsp p | 6 | Garam masala | Garam masala
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+6 | 1 tsp p | 6 | Salt | Sal
+12 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 5+12 3,4,5 | Let the cumin seeds sizzle in the oil, add the sliced onions and fry for 12 minutes, until deep golden. | Deja que el comino chisporrotee en el aceite, añade las cebollas en láminas y fríe 12 minutos, hasta que estén bien doradas.
+> 1+5 ~ 2 | Pour {300 ml} boiling water over the tea bag and leave it for 5 minutes. Tea makes the chickpeas dark, you do not taste it. | Vierte {300 ml} de agua hirviendo sobre la bolsita de té y déjala 5 minutos. El té oscurece los garbanzos y no se nota en el sabor.
+> 4+0 6,7,8 | Add the grated garlic, three quarters of the grated ginger and the chopped chilli to the onions for 2 minutes. | Añade a la cebolla el ajo rallado, tres cuartos del jengibre rallado y el chile picado 2 minutos.
+> 2+10 9,10,11,12 | Add the tomatoes, ground coriander, chilli powder and turmeric. Cook for 10 minutes, until thick and the oil shows at the edges. | Añade el tomate, el cilantro molido, el chile y la cúrcuma. Cocina 10 minutos, hasta que espese y se vea el aceite en los bordes.
+> 3+15 1,2,15 | Add the drained chickpeas, the tea without the bag and the salt. Crush a few chickpeas against the pot and simmer for 15 minutes. | Añade los garbanzos escurridos, el té sin la bolsita y la sal. Aplasta unos garbanzos contra la olla y cuece a fuego lento 15 minutos.
+> 3+0 7,13,14,16 | Finish with the garam masala, lemon juice, the rest of the ginger in thin strips and the chopped coriander. | Termina con el garam masala, el zumo de limón, el resto del jengibre en tiras finas y el cilantro picado.
+@ Reheat with a splash of water until steaming all through. | Recalienta con un chorrito de agua hasta que humee por completo.
++ Rice or flatbread | Arroz o pan plano
+
+%% diner | Diner classics | Clásicos de diner | Glazed meatloaf, chicken gumbo, mac and cheese | Pastel de carne glaseado, gumbo de pollo y macarrones con queso
+
+=== meatloaf | b83eba67 | terrine | Meatloaf with tomato glaze | Pastel de carne con glaseado de tomate | fz60 | st48
+500 | | 0 | Beef mince | Carne picada de ternera
+250 | | 0 | Pork mince | Carne picada de cerdo | pork mince
+120 | 1 | 3 | Onion | Cebolla
+5 | 1 clove | 3 | Garlic | Ajo
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+60 | | 5 | Breadcrumbs | Pan rallado
+60 | 60 ml | 2 | Milk | Leche
+55 | 1 | 2 | Egg | Huevo | eggs
+10 | 2 tsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
+7 | 1¼ tsp p | 6 | Salt | Sal
+80 | 5 tbsp | 5 | Tomato ketchup | Kétchup | tomato ketchup
+20 | 1½ tbsp p | 5 | Brown sugar | Azúcar moreno
+10 | 2 tsp p | 6 | Cider vinegar | Vinagre de sidra
+> 6+5 3,4,5 | Dice the onion small and chop the garlic. Cook them in the oil for 5 minutes, until soft, and let them cool. | Pica la cebolla y el ajo. Cocínalos en el aceite 5 minutos, hasta que estén blandos, y deja que se enfríen.
+> 1+5 ~ 6,7 | Soak the breadcrumbs in the milk for 5 minutes. | Remoja el pan rallado en la leche 5 minutos.
+> 8+0 1,2,8,9,10,11 | Mix both minces with the crumbs, onion, egg, Worcestershire sauce, thyme and salt. Stop as soon as it holds together, or the loaf turns tough. | Mezcla las dos carnes con el pan remojado, la cebolla, el huevo, la salsa Worcestershire, el tomillo y la sal. Para en cuanto la masa se una, o quedará dura.
+> 4+40 o170 | Shape a loaf about 22 cm long on a lined tray. Bake at 170 °C for 40 minutes. | Forma un pan de unos 22 cm de largo en una bandeja con papel. Hornea a 170 °C 40 minutos.
+> 3+20 o170 12,13,14 | Stir the ketchup, sugar and vinegar together and brush it thickly over the loaf. Bake for 20 more minutes, until 75 °C in the middle. | Mezcla el kétchup, el azúcar y el vinagre y pinta el pan con una capa gruesa. Hornea 20 minutos más, hasta 75 °C en el centro.
+> 2+10 | Let it rest for 10 minutes, then cut it into {8} slices. | Déjalo reposar 10 minutos y córtalo en {8} lonchas.
+@ Reheat the slices covered, with a spoon of water, until 75 °C inside. | Recalienta las lonchas tapadas, con una cucharada de agua, hasta 75 °C por dentro.
++ Mash and green beans | Puré de patata y judías verdes
+! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
+
+=== gumbo | d58946fc | crawfish | Chicken and sausage gumbo | Gumbo de pollo y salchicha | fz60 | st48
+500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+200 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage +1,9,10
+54 | 4 tbsp p | 6 | Sunflower oil | Aceite de girasol
+56 | 7 tbsp p | 5 | Flour | Harina | wheat flour
+160 | 1 large | 3 | Onion | Cebolla
+150 | 1 | 3 | Green pepper | Pimiento verde | green pepper
+110 | 2 stick | 3 | Celery | Apio
+10 | 2 clove | 3 | Garlic | Ajo
+900 | 900 ml | 7 | Chicken stock | Caldo de pollo
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+10 | 4 tsp p | 6 | Cajun seasoning | Condimento cajún | cajun seasoning
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
+120 | | 3 | Okra, fresh or frozen | Okra fresca o congelada | okra
+2 | ¼ tsp p | 6 | Salt | Sal
+30 | 2 | 3 | Spring onions | Cebolletas | spring onion
+> 10+0 1,2,3 | Cut the chicken into 3 cm pieces and slice the sausage. Brown both in a quarter of the oil and take them out. | Corta el pollo en trozos de 3 cm y la salchicha en rodajas. Dora las dos cosas en una cuarta parte del aceite y sácalas.
+> 25+0 3,4 | Stir the flour into the rest of the oil in the same pot. Cook over a medium to low heat for 25 minutes and keep stirring, until it is the colour of dark chocolate. If black specks show, start again: a burnt roux stays bitter. | Mezcla la harina con el resto del aceite en la misma olla. Cocina a fuego medio-bajo 25 minutos sin dejar de remover, hasta que tenga el color del chocolate negro. Si salen puntos negros, empieza de nuevo: un roux quemado amarga.
+> 10+0 5,6,7,8 | Add the diced onion, pepper and celery and the chopped garlic. Cook for 8 minutes. | Añade la cebolla, el pimiento y el apio en dados y el ajo picado. Cocina 8 minutos.
+> 5+40 1,2,9,10,11,12 | Pour in the stock a little at a time and stir until smooth. Add the chicken, sausage, tomatoes, Cajun seasoning and bay leaves. Simmer for 40 minutes. | Vierte el caldo poco a poco y remueve hasta que quede liso. Añade el pollo, la salchicha, el tomate, el condimento cajún y el laurel. Cuece a fuego lento 40 minutos.
+> 3+15 13 | Add the sliced okra and simmer for 15 minutes. Skim off the fat on top. | Añade la okra en rodajas y cuece a fuego lento 15 minutos. Retira la grasa de la superficie.
+> 1+0 12,14,15 | Take the bay leaves out and add the sliced spring onions. Taste before you add the salt: the stock and sausage are salty. | Saca el laurel y añade las cebolletas en rodajas. Prueba antes de añadir la sal: el caldo y la salchicha ya llevan.
+@ Reheat until steaming all through. Put a scoop of rice in the middle of each bowl. | Recalienta hasta que humee por completo. Pon una bola de arroz en el centro de cada plato.
++ Rice, cooked fresh | Arroz recién hecho
+! Cajun seasoning, stock and sausage can contain celery, mustard or milk. Check the labels. | El condimento cajún, el caldo y la salchicha pueden llevar apio, mostaza o leche. Revisa las etiquetas.
+
+=== maccheese | e44619d8 | cheese | Mac and cheese | Macarrones con queso
+320 | 320 g | 5 | Dried macaroni | Macarrones secos | durum spaghetti, dried
+35 | | 2 | Butter | Mantequilla
+32 | 4 tbsp p | 5 | Flour | Harina | wheat flour
+600 | 600 ml | 2 | Milk | Leche
+200 | | 2 | Mature cheddar, grated | Queso cheddar curado rallado | cheddar
+0.5 | ¼ tsp p | 6 | Nutmeg | Nuez moscada
+6 | 1 tsp p | 6 | Salt | Sal
+20 | 2 tbsp | 5 | Breadcrumbs | Pan rallado
+> 3+7 1 | Boil the macaroni in salted water for 7 minutes, or 2 minutes less than the pack says. Drain it. | Cuece los macarrones en agua con sal 7 minutos, o 2 minutos menos de lo que dice el paquete. Escúrrelos.
+> 11+0 ~ 2,3,4 | Melt the butter, stir in the flour and cook for 2 minutes. Whisk in the milk a little at a time and simmer for 5 minutes, stirring. | Derrite la mantequilla, añade la harina y cocina 2 minutos. Incorpora la leche poco a poco con las varillas y cuece a fuego suave 5 minutos, sin dejar de remover.
+> 4+0 1,5,6,7 | Take the pot off the heat. Stir in the cheddar, nutmeg and salt until smooth, then the macaroni. The sauce should look too thin: the pasta drinks it in the fridge. | Aparta la olla del fuego. Añade el cheddar, la nuez moscada y la sal, remueve hasta que quede liso e incorpora los macarrones. La salsa tiene que parecer demasiado clara: la pasta la absorbe en la nevera.
+> 2+15 o200 8 | Tip it into a 20 × 25 cm baking dish, scatter the breadcrumbs on top and bake at 200 °C for 15 minutes, until golden and bubbling. | Pásalo a una fuente de 20 × 25 cm, reparte el pan rallado por encima y hornea a 200 °C 15 minutos, hasta que esté dorado y burbujee.
+@ Reheat with a splash of milk, covered, until steaming all through. | Recalienta con un chorrito de leche, tapado, hasta que humee por completo.
++ Broccoli or a green salad | Brócoli o ensalada verde
+
+%% eastern | Eastern European kitchen | Cocina de Europa del Este | Beef stroganoff, stuffed peppers and borscht | Ternera Stroganoff, pimientos rellenos y borsch
+
+=== stroganoff | c5994d62 | marinade | Beef stroganoff | Ternera Stroganoff | fz60
+600 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+240 | 2 | 3 | Onions | Cebollas | onion
+250 | | 3 | Mushrooms | Champiñones | mushrooms
+16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
+5 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+350 | 350 ml | 7 | Beef stock | Caldo de carne
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+7 | 1¼ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+120 | 120 ml e | 2 | Sour cream | Nata agria | sour cream
+10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 12+0 1,2,9,10 | Cut the beef across the grain into strips 1 cm thick. Season with the salt and pepper and brown them in the oil in two batches. Take them out. | Corta la carne a contrafibra en tiras de 1 cm de grosor. Salpimienta y dóralas en el aceite en dos tandas. Sácalas.
+> 5+10 3,4 | In the same pot cook the sliced onions and mushrooms for 10 minutes, until the water is gone and they take colour. | En la misma olla cocina las cebollas y los champiñones en láminas 10 minutos, hasta que pierdan el agua y tomen color.
+> 4+0 5,6,7,8 | Stir in the flour and paprika for 1 minute. Add the stock a little at a time, then the mustard. | Incorpora la harina y el pimentón 1 minuto. Añade el caldo poco a poco y después la mostaza.
+> 1+75 1 | Put the beef back with its juices, cover and simmer very gently for 1 hour 15 minutes, until a fork goes in easily. | Vuelve a poner la carne con sus jugos, tapa y cuece a fuego muy suave 1 hora 15 minutos, hasta que un tenedor entre con facilidad.
+@ Reheat until steaming all through. Take it off the heat, stir in the sour cream and scatter the chopped parsley. Boiling splits the cream. | Recalienta hasta que humee por completo. Aparta del fuego, incorpora la nata agria y reparte el perejil picado. Si hierve, la nata se corta.
++ Pasta or mash, and a gherkin | Pasta o puré de patata, y un pepinillo
+! Dijon mustard often contains sulphites. Check the label. | La mostaza de Dijon suele llevar sulfitos. Revisa la etiqueta.
+
+=== toltott | 6ccddb5c | pot | Stuffed peppers in tomato sauce | Pimientos rellenos en salsa de tomate | st72
+500 | | 0 | Pork mince | Carne picada de cerdo | pork mince
+80 | | 5 | Bulgur, medium or coarse | Bulgur medio o grueso | bulgur
+120 | 1 | 3 | Onion | Cebolla
+55 | 1 | 2 | Egg | Huevo | eggs
+5 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce | paprika
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+10 | 1¾ tsp p | 6 | Salt | Sal
+760 | 4 large | 3 | Red peppers | Pimientos rojos | red pepper
+600 | 600 ml | 5 | Tomato passata | Tomate triturado (passata)
+18 | 1½ tbsp p | 5 | Sugar | Azúcar
+16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+80 | 80 ml e | 2 | Sour cream | Nata agria | sour cream
+> 1+5 2 | Boil the bulgur for 5 minutes and drain it well. It finishes cooking in the peppers. | Cuece el bulgur 5 minutos y escúrrelo bien. Termina de hacerse dentro de los pimientos.
+> 9+0 ~ 3,12 | Cook the finely diced onion in half the oil for 5 minutes, until soft. Let it cool a little. | Cocina la cebolla muy picada en la mitad del aceite 5 minutos, hasta que esté blanda. Deja que se temple.
+> 10+0 1,2,4,5,6,7,8 | Mix the mince with the bulgur, onion, egg, paprika, pepper and two thirds of the salt. Cut the tops off the peppers, take the seeds out and fill them loosely. | Mezcla la carne con el bulgur, la cebolla, el huevo, el pimentón, la pimienta y dos tercios de la sal. Corta la tapa de los pimientos, quita las semillas y rellénalos sin apretar.
+> 6+0 9,10,11,12,7 | In a wide pot stir the flour into the rest of the oil for 1 minute. Whisk in the passata, {200 ml} water, the sugar and the rest of the salt and bring to the boil. | En una olla ancha remueve la harina en el resto del aceite 1 minuto. Incorpora el tomate triturado, {200 ml} de agua, el azúcar y el resto de la sal con las varillas y lleva a ebullición.
+> 2+60 8 | Stand the peppers in the sauce, cover and simmer on a low heat for 1 hour, until the middle of the filling is 75 °C. | Pon los pimientos de pie en la salsa, tapa y cuece a fuego lento 1 hora, hasta que el centro del relleno llegue a 75 °C.
+@ Reheat covered in the sauce until 75 °C in the middle. Halve the peppers first, they heat faster. Serve with the sour cream. | Recalienta tapado en la salsa hasta 75 °C en el centro. Corta antes los pimientos por la mitad, se calientan más rápido. Sirve con la nata agria.
++ Bread | Pan
+
+=== borscht | a4711f09 | soup | Borscht with beef | Borsch con ternera
+250 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
+300 | 2 | 3 | Beetroot, raw | Remolacha cruda | beetroot
+160 | ¼ small | 3 | White cabbage | Repollo blanco | white cabbage
+200 | 1 large | 3 | Potato | Patata | potatoes
+80 | 1 | 3 | Carrot | Zanahoria
+120 | 1 | 3 | Onion | Cebolla
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+10 | 2 tsp p | 6 | Cider vinegar | Vinagre de sidra
+6 | 1½ tsp p | 5 | Sugar | Azúcar
+8 | 2 clove | 3 | Garlic | Ajo
+0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+9 | 1½ tsp p | 6 | Salt | Sal
+80 | 80 ml e | 2 | Sour cream | Nata agria | sour cream
+10 | 1 bunch e | 4 | Dill, small bunch | Eneldo, manojo pequeño | dill, fresh
+> 4+75 1,12,13,14 | Put the beef in one piece in {1.3 l} cold water with the bay leaf, pepper and salt. Simmer for 1 hour 15 minutes and skim off the foam. | Pon la carne en una pieza en {1.3 l} de agua fría con el laurel, la pimienta y la sal. Cuece a fuego lento 1 hora 15 minutos y retira la espuma.
+> 9+0 ~ 5,6,7 | Cook the diced onion and grated carrot in the oil for 6 minutes. | Cocina la cebolla en dados y la zanahoria rallada en el aceite 6 minutos.
+> 8+15 ~ 2,8,9,10 | Peel the beetroot and grate it or cut it into matchsticks. Add it to the onion with the tomato paste, vinegar, sugar and a ladle of the broth. Cover and cook gently for 15 minutes. The vinegar keeps the colour red. | Pela la remolacha y rállala o córtala en bastones finos. Añádela a la cebolla con el concentrado de tomate, el vinagre, el azúcar y un cazo de caldo. Tapa y cocina a fuego suave 15 minutos. El vinagre mantiene el color rojo.
+> 5+10 1,4 | Take the beef out and cut it into 1.5 cm dice. Boil the diced potato in the broth for 10 minutes. | Saca la carne y córtala en dados de 1,5 cm. Cuece la patata en dados en el caldo 10 minutos.
+> 3+8 3 | Add the shredded cabbage and cook for 8 minutes. | Añade el repollo en tiras y cocina 8 minutos.
+> 3+5 1,2,11 | Add the beetroot, the beef and the crushed garlic. Simmer for 5 minutes, take the bay leaf out and taste. | Añade la remolacha, la carne y el ajo machacado. Cuece a fuego lento 5 minutos, saca el laurel y prueba.
+@ Reheat until steaming all through, but do not let it boil hard, so it stays red. Serve with the sour cream and chopped dill. It is better on the second day. | Recalienta hasta que humee por completo, pero sin que hierva fuerte, así sigue rojo. Sirve con la nata agria y el eneldo picado. El segundo día está mejor.
++ Rye bread | Pan de centeno

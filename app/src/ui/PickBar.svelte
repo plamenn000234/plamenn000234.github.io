@@ -18,7 +18,7 @@
   </div>
 {/if}
 <style>
-  .pk { position: fixed; z-index: 24; left: 12px; right: 12px; bottom: calc(var(--tabh) + var(--sab) + 20px); max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 6px; border-radius: var(--r-c); background: var(--ink); color: var(--surface); box-shadow: var(--sh-3, var(--sh-2)); animation: up .3s var(--ease-out) both; }
+  .pk { position: fixed; z-index: 24; left: calc(var(--rl) + 12px); right: 12px; bottom: calc(var(--tabh) + var(--sab) + 20px); max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 6px; border-radius: var(--r-c); background: var(--ink); color: var(--surface); box-shadow: var(--sh-3, var(--sh-2)); animation: up .3s var(--ease-out) both; }
   @keyframes up { from { transform: translateY(16px); opacity: 0; } }
   .t { flex: 1; font-size: 15px; } .t b { font-weight: 700; }
   .x, .go { border: 0; min-height: 44px; border-radius: var(--r-c); display: inline-flex; align-items: center; justify-content: center; gap: 4px; font: 600 15px var(--f-body, inherit); }

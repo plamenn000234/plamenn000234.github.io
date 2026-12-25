@@ -1,6 +1,7 @@
 // Files: safe names, saving through the Android bridge or a download, and the PDF library (loaded on first use).
 import { toast } from "./ui.svelte";
 import { win } from "./review";
+import { iso } from "./week";
 
 const CYR: Record<string, string> = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sht", "ъ": "a", "ы": "y", "ь": "y", "э": "e", "ю": "yu", "я": "ya" };
 const EXTRA: Record<string, string> = { "ı": "i", "ł": "l", "ő": "o", "ű": "u", "œ": "oe", "Œ": "OE" };
@@ -86,7 +87,7 @@ export async function makePdf(name: string, build: () => Promise<ArrayBuffer | n
   try { const b = await build(); if (!b) { toast.show("Nothing to put in the PDF"); return; } await saveFile(name, b); }
   catch { toast.show("The PDF tool did not load. Check the connection and try again."); }
 }
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () => iso(new Date()); // the date on the wall, not the one in Greenwich
 export function fmtD(t: number, withTime = false) {
   const d = new Date(t), p = (n: number) => String(n).padStart(2, "0");
   return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + (withTime ? " " + p(d.getHours()) + ":" + p(d.getMinutes()) : "");

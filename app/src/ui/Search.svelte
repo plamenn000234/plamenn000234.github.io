@@ -3,32 +3,37 @@
   // One search for everything: tools, recipes, lessons, glossary.
   import Icon from "./Icon.svelte";
   import RecipeRow from "./RecipeRow.svelte";
+  import HomeHits from "./HomeHits.svelte";
+  import { who } from "../core/who.svelte";
   import { TOOLS } from "../tools/registry.svelte";
-  import { filtered } from "../core/catalog";
+  import { search } from "../core/catalog";
   import { LD, loadLearn } from "../core/learn";
   import { fold } from "../core/util";
   import { router } from "../core/router.svelte";
+  import { Typed } from "../core/typed.svelte";
   import { backClose } from "../core/backstack";
   let { open = $bindable() }: { open: boolean } = $props();
-  let q = $state(""), el: HTMLInputElement | undefined = $state();
+  const find = new Typed(), q = $derived(find.q);
+  let el: HTMLInputElement | undefined = $state();
   let learnReady = $state(LD.ready);
   $effect(() => { if (open) { setTimeout(() => el?.focus(), 30); if (!LD.ready) loadLearn().then(() => (learnReady = true)).catch(() => {}); } });
   const toks = $derived(fold(q).split(/\s+/).filter((t) => t.length > 1));
   const tools = $derived(toks.length ? TOOLS.filter((t) => toks.every((k) => fold(t.name + " " + t.desc + " " + t.kw + " " + t.group).includes(k))) : TOOLS.filter((t) => !t.hide?.()).slice(0, 4));
-  const recipes = $derived(toks.length ? filtered({ q, coll: -1, diet: 0, free: new Set(), low: false, sort: "rel" }).slice(0, 8) : []);
+  const res = $derived(toks.length ? search({ q, coll: -1, diet: 0, free: new Set(), low: false, sort: "rel", home: who.home }) : { list: [], q: null }), recipes = $derived(res.list.slice(0, 8));
   const lessons = $derived.by(() => { learnReady; if (!toks.length || !LD.ready) return []; const out: { id: string; t: string; m: string }[] = [];
     for (const m of LD.mods) for (const l of m.L) if (toks.every((k) => fold(l.t + " " + l.k + " " + m.t).includes(k))) out.push({ id: l.id, t: l.t, m: m.t });
     return out.slice(0, 5); });
   const gloss = $derived.by(() => { learnReady; if (!toks.length || !LD.ready) return []; return LD.gloss.flatMap(([, rows]) => rows).filter((r) => toks.every((k) => r.some((c) => fold(c).includes(k)))).slice(0, 4); });
-  function close() { open = false; q = ""; }
+  function close() { open = false; find.clear(); }
   $effect(() => { router.hash; close(); });
   $effect(() => { if (open) return backClose(close); });
 </script>
 {#if open}
   <div class="scrim" onclick={close} role="presentation"></div>
   <div class="panel" role="dialog" aria-label={tx("Search")}>
-    <div class="bar"><Icon name="search" size={18} /><input bind:this={el} bind:value={q} type="search" placeholder={tx("Salt, brine, risotto, braise…")} autocomplete="off" onkeydown={(e) => e.key === "Escape" && close()} /><button onclick={close} aria-label={tx("Close search")}><Icon name="close" /></button></div>
+    <div class="bar"><Icon name="search" size={18} /><input bind:this={el} bind:value={find.text} oninput={find.type} onchange={find.now} type="search" placeholder={tx("Salt, brine, risotto, braise…")} autocomplete="off" onkeydown={(e) => e.key === "Escape" && close()} /><button onclick={close} aria-label={tx("Close search")}><Icon name="close" /></button></div>
     <div class="res">
+      {#if who.home && toks.length}<HomeHits {q} alt={res.q} small />{/if}
       {#if tools.length}<h4 class="eyebrow">{tx("Tools")}</h4><div class="tl">{#each tools as t}<a href="#tool-{t.id}"><Icon name={t.icon} size={22} /><span><b>{tx(t.name)}</b><small>{tx(t.desc)}</small></span></a>{/each}</div>{/if}
       {#if recipes.length}<h4 class="eyebrow">{tx("Recipes")}</h4><div class="rl">{#each recipes as r (r.id)}<RecipeRow {r} />{/each}</div><a class="more" href="#recipes?q={encodeURIComponent(q)}">{tx("All recipes for “")}{q}”</a>{/if}
       {#if lessons.length}<h4 class="eyebrow">{tx("Lessons")}</h4><div class="tl">{#each lessons as l}<a href="#l-{l.id}"><Icon name="learn-module" size={22} /><span><b>{l.t}</b><small>{l.m}</small></span></a>{/each}</div>{/if}

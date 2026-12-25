@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // Own recipe or semi-finished product, saved in bb-mine (same format as 2.x).
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -77,7 +77,7 @@
       <label class="tf"><span>{tx("Dish name")}</span><input id="ed-name" bind:value={x.name} placeholder={tx("e.g. Chicken liver pâté")} maxlength="120" /></label>
       <div class="tf"><span>{tx("Type")}</span><Seg options={["Dish", "Sub-recipe"]} value={x.semi ? 1 : 0} onchange={(i) => (x.semi = !!i)} /></div>
       {#if x.semi}
-        <p class="note">{tx("A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Toquebook counts its products, cost and allergens there.")}{usedIn ? ` Used in ${usedIn} of your recipes, so keep the name.` : ""}</p>
+        <p class="note">{tx("A sauce, stock, dough or marinade you make in a batch. Type its name as an ingredient in another recipe and Toquebook counts its products, cost and allergens there.")}{usedIn ? " " + tf("Used in {0} of your recipes, so keep the name.", usedIn) : ""}</p>
         <label class="tf"><span>{tx("Batch yield, g or ml")}</span><input type="number" inputmode="decimal" min="0" step="any" bind:value={x.y} placeholder={tx("empty = sum of the ingredients")} /></label>
       {/if}
       <div class="g3">
@@ -91,8 +91,8 @@
       <h2>{tx("Ingredients")}</h2><p class="note">{tx("For the whole batch, net, in g or ml.")}</p>
       <div class="ing">
         {#each x.ing as row, i}
-          <div class="ir"><input class="n" list="prodlist" bind:value={row.n} placeholder={tx("Ingredient, e.g. Butter")} autocomplete="off" aria-label="Ingredient {i + 1}" /><input class="q" type="number" inputmode="decimal" step="any" min="0" bind:value={row.q} placeholder={tx("g / ml")} aria-label="Amount {i + 1}" />
-            <button class="x" aria-label="Remove ingredient {i + 1}" onclick={() => x.ing.splice(i, 1)}><Icon name="close" size={16} /></button></div>
+          <div class="ir"><input class="n" list="prodlist" bind:value={row.n} placeholder={tx("Ingredient, e.g. Butter")} autocomplete="off" aria-label={tf("Ingredient {0}", i + 1)} /><input class="q" type="number" inputmode="decimal" step="any" min="0" bind:value={row.q} placeholder={tx("g / ml")} aria-label={tf("Amount {0}", i + 1)} />
+            <button class="x" aria-label={tf("Remove ingredient {0}", i + 1)} onclick={() => x.ing.splice(i, 1)}><Icon name="close" size={16} /></button></div>
         {/each}
       </div>
       <div><Button small icon="plus" onclick={() => x.ing.push({ n: "", q: "" })}>{tx("Add ingredient")}</Button></div>

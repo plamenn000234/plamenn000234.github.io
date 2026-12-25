@@ -4,11 +4,13 @@
   import ToolIcon from "../ui/ToolIcon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { toolById, TS } from "../tools/registry.svelte";
+  import { toolById, toolName, TS } from "../tools/registry.svelte";
   import { loadLearn } from "../core/learn";
   import { byId } from "../core/catalog";
   import { toolFavs, toggleTool } from "../core/kitchen.svelte";
   import { toast } from "../core/ui.svelte";
+  import { usWords } from "../core/usWords";
+  import { who } from "../core/who.svelte";
   import { router } from "../core/router.svelte";
   import Seg from "../ui/Seg.svelte";
   // Yield (raw to cooked) and Gross & net (trim) are one tool on the screen: two views of the same question.
@@ -32,10 +34,10 @@
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : tx("Tools")}</a>
     <header class="hd">
       <span class="ic"><ToolIcon {id} icon={t.icon} /></span>
-      <div><p class="eyebrow">{tx(t.group)}</p><h1>{tx(t.name)}</h1><p class="note">{tx(t.desc)}</p></div>
+      <div><p class="eyebrow">{tx(t.group)}</p><h1>{usWords(tx(toolName(t)))}</h1><p class="note">{tx(t.desc)}</p></div>
     </header>
     <div class="acts">
-      <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? "Heard. Pinned to Today" : "Unpinned", on ? "heard" : undefined); }}>{tx(pinned ? "Pinned" : "Pin to Today")}</Button>
+      <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? (who.home ? "Pinned" : "Heard. Pinned to Today") : "Unpinned", on ? "heard" : undefined); }}>{tx(pinned ? "Pinned" : who.home ? "Pin to the top" : "Pin to Today")}</Button>
       {#if fr}<span class="for"><Icon name="cook" size={16} />{tx("For")} {s.fromLabel || fr.t}</span>{/if}
     </div>
     {#if PAIR.includes(id)}<div class="pair"><Seg options={[tx("Raw → cooked"), tx("Gross & net")]} value={PAIR.indexOf(id)} onchange={(i) => router.go("#tool-" + PAIR[i])} /></div>{/if}
@@ -48,7 +50,9 @@
 </div>
 <style>
   .hd { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
-  .hd div { display: grid; gap: 4px; }
+  .hd div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; flex: 1; }
+  .hd h1 { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 380px) { .hd { gap: 12px; } .hd .ic { width: 52px; height: 52px; } .hd .ic :global(img) { max-width: 52px; max-height: 52px; } .hd h1 { font-size: 24px; } }
   .ic { width: 72px; height: 72px; display: grid; place-items: center; flex: none; }
   .ic :global(img) { filter: var(--dish-f); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 18px; }

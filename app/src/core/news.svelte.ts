@@ -3,9 +3,10 @@
 import { Persisted, KEYS, read } from "./store.svelte";
 export interface News { id: string; date: string; items: [title: string, text: string, href: string][] }
 export const NEWS: News[] = [
-  { id: "2026-12-shop", date: "December 2026", items: [
+  { id: "2026-12-year", date: "December 2026", items: [
     ["Shop together", "My week, Shopping: send a link and tick the list from two phones. The other person needs no account.", "#week?v=2"],
-    ["Four sets for January", "More protein, meatballs three ways, beans and lentils, three pots of soup. That makes thirty sets.", "#sets"],
+    ["52 weeks of dinners", "Every week of the year has its own set of three dinners. One tap puts it into your week, and the app counts the weeks you have cooked.", "#year"],
+    ["What is in the fridge?", "Type a product, such as chicken or leek, and see every home dish that uses it. One tap puts it into your week.", "#dinners"],
   ] },
   { id: "2026-12-3.4", date: "December 2026", items: [
     ["Ready sets for the week", "Ready sets of three dishes in plain words: a shopping list, one cooking session planned minute by minute, dinner for five evenings.", "#sets"],

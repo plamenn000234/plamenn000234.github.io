@@ -2,7 +2,7 @@
 
 %% fishveg | Fish and vegetables | Pescado y verduras | Fish pie first, then baked beans and spinach cannelloni | Primero pastel de pescado, después judiones al horno y canelones de espinacas
 
-=== gigantes | d3e2394e | tapas | Greek baked butter beans with dill | Judiones al horno a la griega con eneldo
+=== gigantes | d3e2394e | gyuvech | Greek baked butter beans with dill | Judiones al horno a la griega con eneldo
 720 | 3 can d | 5 | Butter beans (lima beans) | Judiones | butter beans, cooked
 150 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -15,14 +15,14 @@
 4 | 1 tsp p | 5 | Sugar | Azúcar
 45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 7 | 1¼ tsp p | 6 | Salt | Sal
-> 8+5 2,3,4,5,11 | Dice the onion, carrot and celery small and chop the garlic. Cook them gently in {2 tbsp} of the oil for 8 minutes, until soft. | Pica fino la cebolla, la zanahoria, el apio y el ajo. Cocínalos a fuego suave en {2 tbsp} del aceite 8 minutos, hasta que estén tiernos.
+> 8+8 2,3,4,5,11 | Dice the onion, carrot and celery small and chop the garlic. Cook them gently in {2 tbsp} of the oil for 8 minutes, until soft. | Pica fino la cebolla, la zanahoria, el apio y el ajo. Cocínalos a fuego suave en {2 tbsp} del aceite 8 minutos, hasta que estén tiernos.
 > 2+10 6,7,9,10,12 | Stir in the tomato paste, tomatoes, {100 ml} of water, oregano, sugar and salt. Simmer for 10 minutes. | Añade el concentrado, el tomate, {100 ml} de agua, el orégano, el azúcar y la sal. Cuece a fuego lento 10 minutos.
 > 4+0 1,8,11 | Rinse and drain the beans. Mix them with the sauce and the chopped dill in an ovenproof dish. Pour the rest of the oil over. | Enjuaga y escurre los judiones. Mézclalos con la salsa y el eneldo picado en una fuente apta para horno. Riega con el resto del aceite.
 > 1+45 o180 | Bake at 180 °C for 45 minutes, until the top is browned and the sauce is thick. | Hornea a 180 °C 45 minutos, hasta que la superficie esté dorada y la salsa espesa.
 @ Reheat until steaming, in a pan or covered in the oven at 180 °C. | Recalienta hasta que humee, en un cazo o tapado en el horno a 180 °C.
 + Feta and bread | Queso feta y pan
 
-=== cannelloni | 9d254926 | pasta | Spinach and ricotta cannelloni | Canelones de espinacas y ricotta
+=== cannelloni | 9d254926 | cheese | Spinach and ricotta cannelloni | Canelones de espinacas y ricotta
 400 | | 3 | Spinach | Espinacas
 500 | | 2 | Ricotta | Ricotta
 250 | | 5 | Dried cannelloni tubes | Canelones secos | lasagne sheets, dried +3
@@ -36,7 +36,8 @@
 > 3+0 2,9 | Mix the spinach with the ricotta and half the salt. | Mezcla las espinacas con la ricotta y la mitad de la sal.
 > 12+0 4,5,6,8,9 | Melt the butter and stir in the flour for 2 minutes. Whisk in the milk little by little and cook for 8 minutes, until smooth. Add the nutmeg and the rest of the salt. | Derrite la mantequilla e incorpora la harina 2 minutos. Añade la leche poco a poco con unas varillas y cocina 8 minutos, hasta que quede lisa. Añade la nuez moscada y el resto de la sal.
 > 12+0 3,7 | Spread a little sauce in a 20 × 30 cm dish. Fill the tubes with a piping bag or a teaspoon and lay them side by side. Cover them completely with the rest of the sauce, dry pasta stays hard. Cheese on top. | Extiende un poco de salsa en una fuente de 20 × 30 cm. Rellena los canelones con una manga o una cucharilla y colócalos juntos. Cúbrelos del todo con el resto de la salsa, porque la pasta seca se queda dura. Queso por encima.
-> 1+35 o180 | Bake at 180 °C for 35 minutes, the first 25 under foil, until golden and 75 °C in the middle. Rest it for 10 minutes. | Hornea a 180 °C 35 minutos, los primeros 25 con papel de aluminio, hasta que estén dorados y a 75 °C en el centro. Déjalos reposar 10 minutos.
+> 1+25 o180 | Cover with foil and bake at 180 °C for 25 minutes. | Cubre con papel de aluminio y hornea a 180 °C 25 minutos.
+> 1+10 o180 | Take the foil off and bake for 10 more minutes, until golden and 75 °C in the middle. Rest it for 10 minutes. | Quita el papel y hornea 10 minutos más, hasta que estén dorados y a 75 °C en el centro. Déjalos reposar 10 minutos.
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 25 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 25 minutos.
 + Tomato salad | Ensalada de tomate
 
@@ -65,13 +66,13 @@
 
 %% vegbakes | Meat-free bakes | Horneados sin carne | Vegetable lasagne, lentil moussaka and broccoli soup | Lasaña de verduras, musaca de lentejas y crema de brócoli
 
-=== veglasagne | 0a47d84d | pasta | Roasted vegetable lasagne | Lasaña de verduras asadas
+=== veglasagne | 0a47d84d | cheese | Roasted vegetable lasagne | Lasaña de verduras asadas
 270 | 1 large | 3 | Courgette (zucchini) | Calabacín | courgette
 300 | 1 | 3 | Aubergine (eggplant) | Berenjena | aubergine
 200 | 1 large | 3 | Red pepper | Pimiento rojo | red pepper
 100 | 1 | 3 | Onion | Cebolla
 10 | 2 clove | 3 | Garlic | Ajo
-500 | 500 g | 5 | Tomato passata | Tomate triturado
+500 | 500 g | 5 | Tomato passata | Tomate triturado (passata)
 160 | | 3 | Frozen spinach | Espinacas congeladas | spinach
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 40 | | 2 | Butter | Mantequilla
@@ -86,7 +87,8 @@
 > 5+15 ~ 4,5,6,7,8,16 | Meanwhile chop the onion and garlic and cook them in the rest of the oil for 4 minutes. Add the passata, the spinach and a third of the salt. Simmer for 15 minutes. | Mientras tanto, pica la cebolla y el ajo y cocínalos en el resto del aceite 4 minutos. Añade el tomate, las espinacas y un tercio de la sal. Cuece a fuego lento 15 minutos.
 > 10+0 9,10,11,15,16 | Melt the butter and stir in the flour for 2 minutes. Whisk in the milk little by little and cook for 5 minutes, until thick. Add the nutmeg and the rest of the salt. | Derrite la mantequilla e incorpora la harina 2 minutos. Añade la leche poco a poco con unas varillas y cocina 5 minutos, hasta que espese. Añade la nuez moscada y el resto de la sal.
 > 8+0 12,13,14 | Stir the roasted vegetables into the tomato sauce. In a 20 × 25 cm dish layer white sauce, pasta, vegetables and torn mozzarella, three times. Finish with white sauce and the hard cheese. | Mezcla las verduras asadas con la salsa de tomate. En una fuente de 20 × 25 cm alterna salsa blanca, pasta, verduras y mozzarella troceada, tres veces. Termina con salsa blanca y el queso curado.
-> 1+45 o180 | Cover with foil and bake at 180 °C for 30 minutes. Take the foil off and bake for 15 more minutes, until golden and 75 °C in the middle. Rest it for 15 minutes, then cut it into portions. | Cubre con papel de aluminio y hornea a 180 °C 30 minutos. Quita el papel y hornea 15 minutos más, hasta que esté dorada y a 75 °C en el centro. Déjala reposar 15 minutos y córtala en raciones.
+> 1+30 o180 | Cover with foil and bake at 180 °C for 30 minutes. | Cubre con papel de aluminio y hornea a 180 °C 30 minutos.
+> 1+15 o180 | Take the foil off and bake for 15 more minutes, until golden and 75 °C in the middle. Rest it for 15 minutes, then cut it into portions. | Quita el papel y hornea 15 minutos más, hasta que esté dorada y a 75 °C en el centro. Déjala reposar 15 minutos y córtala en raciones.
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos.
 + Green salad | Ensalada verde
 
@@ -124,7 +126,7 @@
 60 | | 3 | Frozen spinach | Espinacas congeladas | spinach
 70 | 70 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
 6 | 1 tsp p | 6 | Salt | Sal
-> 7+5 1,2,3 | Chop the onion and dice the potato small. Cook them gently in the butter for 8 minutes, without browning. | Pica la cebolla y corta la patata en dados pequeños. Cocínalos a fuego suave en la mantequilla 8 minutos, sin que se doren.
+> 7+8 1,2,3 | Chop the onion and dice the potato small. Cook them gently in the butter for 8 minutes, without browning. | Pica la cebolla y corta la patata en dados pequeños. Cocínalos a fuego suave en la mantequilla 8 minutos, sin que se doren.
 > 4+15 4,5 | Add the broccoli in small pieces, the stem too, and the stock. Simmer for 15 minutes, until soft. | Añade el brócoli en trozos pequeños, también el tallo, y el caldo. Cuece a fuego lento 15 minutos, hasta que esté tierno.
 > 1+3 6 | Add the spinach for 3 minutes. | Añade las espinacas 3 minutos.
 > 4+0 7,8 | Blend until smooth. Stir in the cream and salt and heat it through. | Tritura hasta que quede fina. Incorpora la nata y la sal y calienta.
@@ -139,16 +141,16 @@
 10 | 2 clove | 3 | Garlic | Ajo
 4 | 2 tsp p | 6 | Ground cumin | Comino molido | ground cumin
 3 | 1½ tsp p | 6 | Smoked paprika | Pimentón ahumado
-20 | 1 tbsp | 6 | Chipotle in adobo | Chipotle en adobo
+20 | 1 tbsp | 5 | Chipotle in adobo | Chipotle en adobo
 400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
 400 | 1 large | 3 | Sweet potato | Boniato | sweet potatoes
-480 | 2 can d | 5 | Black beans | Frijoles negros | black beans, cooked
+480 | 2 can d | 5 | Black beans | Alubias negras (frijoles) | black beans, cooked
 200 | 200 ml | 7 | Vegetable stock | Caldo de verduras
 20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
 6 | 1 tsp p | 6 | Salt | Sal
 60 | 1 e | 3 | Lime | Lima
 8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
-> 6+6 1,2,11 | Cut the onion and pepper into 1 cm pieces. Cook them in the oil for 10 minutes, until soft. | Corta la cebolla y el pimiento en trozos de 1 cm. Cocínalos en el aceite 10 minutos, hasta que estén tiernos.
+> 6+10 1,2,11 | Cut the onion and pepper into 1 cm pieces. Cook them in the oil for 10 minutes, until soft. | Corta la cebolla y el pimiento en trozos de 1 cm. Cocínalos en el aceite 10 minutos, hasta que estén tiernos.
 > 4+0 3,4,5,6 | Add the chopped garlic, cumin, smoked paprika and chopped chipotle for 1 minute. | Añade el ajo picado, el comino, el pimentón y el chipotle picado 1 minuto.
 > 5+25 7,8,10,12 | Add the sweet potato in 1.5 cm cubes, the tomatoes, stock and salt. Simmer for 25 minutes. | Añade el boniato en dados de 1,5 cm, el tomate, el caldo y la sal. Cuece a fuego lento 25 minutos.
 > 2+10 9 | Rinse and drain the beans. Add them and simmer for 10 minutes, until the sweet potato is soft. | Enjuaga y escurre los frijoles. Añádelos y cuece a fuego lento 10 minutos, hasta que el boniato esté tierno.
@@ -167,12 +169,12 @@
 2 | 3 sprig | 4 | Thyme | Tomillo | thyme, fresh
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 30 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
-8 | 1¼ tsp p | 6 | Salt | Sal
+4 | ¾ tsp p | 6 | Salt | Sal
 > 10+0 1,11 | Quarter the mushrooms. Brown them in half the oil over high heat for 8 minutes and take them out. | Corta los champiñones en cuartos. Dóralos en la mitad del aceite a fuego fuerte 8 minutos y sácalos.
-> 7+8 2,3,4,11 | Dice the onion, carrots and celery. Cook them in the rest of the oil in the same pot for 10 minutes. | Corta en dados la cebolla, las zanahorias y el apio. Cocínalos en el resto del aceite en la misma olla 10 minutos.
+> 7+10 2,3,4,11 | Dice the onion, carrots and celery. Cook them in the rest of the oil in the same pot for 10 minutes. | Corta en dados la cebolla, las zanahorias y el apio. Cocínalos en el resto del aceite en la misma olla 10 minutos.
 > 3+0 5,7 | Add the chopped garlic and tomato paste and stir for 2 minutes. | Añade el ajo picado y el concentrado de tomate y remueve 2 minutos.
-> 2+40 6,8,9,10,12 | Rinse the barley. Add it with the stock, thyme, bay leaf and salt. Cover and simmer for 40 minutes, until the barley is tender. | Enjuaga la cebada. Añádela con el caldo, el tomillo, el laurel y la sal. Tapa y cuece a fuego lento 40 minutos, hasta que la cebada esté tierna.
-> 1+5 | Return the mushrooms for 5 minutes. Take out the thyme and bay leaf. | Vuelve a poner los champiñones 5 minutos. Retira el tomillo y el laurel.
+> 2+40 6,8,9,10 | Rinse the barley. Add it with the stock, thyme and bay leaf. Cover and simmer for 40 minutes, until the barley is tender. | Enjuaga la cebada. Añádela con el caldo, el tomillo y el laurel. Tapa y cuece a fuego lento 40 minutos, hasta que la cebada esté tierna.
+> 1+5 1,12 | Return the mushrooms for 5 minutes. Take out the thyme and bay leaf. Taste before you add the salt: the stock is salty. | Vuelve a poner los champiñones 5 minutos. Retira el tomillo y el laurel. Prueba antes de añadir la sal: el caldo ya lleva.
 @ Reheat with a splash of water until steaming, the barley drinks up the sauce. | Recalienta con un chorrito de agua hasta que humee, porque la cebada absorbe la salsa.
 + Bread | Pan
 
@@ -189,8 +191,8 @@
 60 | | 3 | Spinach | Espinacas
 4 | ¾ tsp p | 6 | Salt | Sal
 8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
-> 7+3 2,3,4,5,9 | Chop the onion, garlic, ginger and chilli. Cook them gently in the oil for 6 minutes. | Pica la cebolla, el ajo, el jengibre y la guindilla. Cocínalos a fuego suave en el aceite 6 minutos.
-> 3+4 6 | Add the chopped tomatoes and cook for 5 minutes. | Añade los tomates troceados y cocina 5 minutos.
+> 7+6 2,3,4,5,9 | Chop the onion, garlic, ginger and chilli. Cook them gently in the oil for 6 minutes. | Pica la cebolla, el ajo, el jengibre y la guindilla. Cocínalos a fuego suave en el aceite 6 minutos.
+> 3+5 6 | Add the chopped tomatoes and cook for 5 minutes. | Añade los tomates troceados y cocina 5 minutos.
 > 4+20 1,8 | Peel the sweet potato and cut it into 2 cm cubes. Add it with the stock and simmer for 20 minutes, until soft. | Pela el boniato y córtalo en dados de 2 cm. Añádelo con el caldo y cuece a fuego lento 20 minutos, hasta que esté tierno.
 > 5+0 7,10,11 | Whisk in the peanut butter and salt. Blend half the soup and stir it back in. Add the spinach for 1 minute. | Incorpora la crema de cacahuete y la sal con unas varillas. Tritura la mitad de la sopa y vuelve a incorporarla. Añade las espinacas 1 minuto.
 @ Reheat until steaming, stirring from the bottom. Coriander on top. | Recalienta hasta que humee, removiendo desde el fondo. Cilantro por encima.
@@ -230,7 +232,7 @@
 7 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce | sweet paprika
 200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
 200 | 200 ml | 7 | Vegetable stock | Caldo de verduras
-2 | 2 tsp p | 6 | Dried savory or thyme | Ajedrea o tomillo secos | dried thyme
+2 | 2 tsp p | 6 | Dried savory or thyme | Ajedrea o tomillo seco | dried thyme
 9 | 1½ tsp p | 6 | Salt | Sal
 700 | e | 3 | New potatoes | Patatas nuevas | new potatoes
 > 6+15 o200 2,7,12 | Cut the aubergine into 2.5 cm cubes. Toss them with a third of the oil and a third of the salt and roast at 200 °C for 15 minutes, until browned. | Corta la berenjena en dados de 2,5 cm. Mézclalos con un tercio del aceite y un tercio de la sal y asa a 200 °C 15 minutos, hasta que estén dorados.

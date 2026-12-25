@@ -1,7 +1,7 @@
 // Ready sets for a week at home: the content file, amounts for any number of people, the shopping list, one cook at one stove.
 import { describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
-import { BASE, SET_DAYS, amount, buyText, clock, fill, frac, session, shopping, type HomeData } from "../../src/core/home";
+import { manyStocks, BASE, SET_DAYS, amount, buyText, clock, fill, frac, session, shopping, type HomeData } from "../../src/core/home";
 const D = data as unknown as HomeData;
 const dishes = (id: string) => D.sets.find((s) => s.id === id)!.r.map((r) => D.r[r]);
 
@@ -10,6 +10,37 @@ describe("hard cheese", () => {
     const list = (id: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).secs.flat().filter((e) => /parmesan|hard cheese/i.test(e.en));
     expect(list("italian").map((e) => e.en)).toEqual(["Parmesan, grated"]);
     expect(list("meatfree").map((e) => e.en)).toEqual(["Vegetarian hard cheese, grated"]);
+  });
+});
+
+describe("vegetables sold in bunches", () => {
+  it("are counted by their own bunch, herbs by 30 g", () => {
+    for (const s of D.sets) for (const e of shopping(dishes(s.id).map((dish) => ({ dish, p: 4 }))).secs.flat()) if (e.u === "bunch") expect(Number(/^\d+/.exec(buyText(e, "en"))![0]), s.id + " " + e.en).toBeLessThanOrEqual(3);
+    const chard = { ...dishes("easter")[0], i: [[600, 1, "bunch", "", 3, "Swiss chard", "Acelgas"], [10, 1, "bunch", "", 4, "Dill", "Eneldo"]] } as never;
+    expect(shopping([{ dish: chard, p: 4 }]).secs.flat().map((e) => buyText(e, "en"))).toEqual(["1 bunch", "1 bunch"]);
+  });
+});
+
+describe("what to check at home", () => {
+  it("is counted in leaves and spoons, not in grams", () => {
+    const home = (id: string) => shopping(dishes(id).map((dish) => ({ dish, p: 4 }))).home.map((e) => [e.k, buyText(e, "en")]);
+    const all = D.sets.flatMap((s) => home(s.id));
+    expect(all.filter(([k, t]) => /bay|clove|cinnamon stick/.test(k) && /g/.test(t))).toEqual([]);
+    expect(all.filter(([k, t]) => /oil|cumin|paprika|pepper$/.test(k) && !/tbsp|tsp|pinch| g$/.test(t))).toEqual([]);
+    expect(all.filter(([, t]) => /^5 g$/.test(t))).toEqual([]);
+  });
+});
+
+describe("jars and sauces to buy", () => {
+  it("say the spoons first, the weight beside them, and a tea bag weighs nothing", () => {
+    const line = (k: string) => D.sets.flatMap((s) => shopping(dishes(s.id).map((dish) => ({ dish, p: 4 }))).secs.flat()).filter((e) => e.k === k).map((e) => buyText(e, "en"));
+    expect(line("fish sauce")[0]).toMatch(/^3 tbsp \(\d+ g\)$/); expect(line("star anise")[0]).toBe("2"); expect(line("black tea bag")[0]).toBe("1");
+  });
+});
+
+describe("the oven", () => {
+  it("is never turned to another temperature under a dish that still bakes", () => {
+    for (const s of D.sets) { const S = session(dishes(s.id)); for (const o of S.ovens) for (const j of S.jobs) if (j.oven && j.oven !== o.t) expect(j.at + j.act < o.at && j.at + j.act + j.wait > o.at, s.id + " at " + o.at).toBe(false); }
   });
 });
 
@@ -22,8 +53,8 @@ describe("lemon and lime", () => {
 });
 
 describe("sets.json", () => {
-  it("has 30 sets of 3 dishes, all in both languages", () => {
-    expect(D.sets).toHaveLength(30); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(90);
+  it("has 52 sets of 3 dishes, all in both languages", () => {
+    expect(D.sets).toHaveLength(52); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(156);
     for (const s of D.sets) { expect(s.r).toHaveLength(3); for (const r of s.r) expect(D.r[r], r).toBeTruthy(); }
     for (const h of Object.values(D.r)) { expect(h.n.every(Boolean)).toBe(true); for (const s of h.s) expect(s[5] && s[6]).toBeTruthy(); for (const i of h.i) expect(i[5] && i[6]).toBeTruthy(); }
   });
@@ -58,6 +89,11 @@ describe("shopping", () => {
     }
   });
 });
+it("writes an amount for every line of the list, whatever two dishes share it", () => {
+  const all = Object.values(D.r), empty = new Set<string>();
+  for (const a of all) for (const b of all) for (const e of shopping([{ dish: a, p: 4 }, { dish: b, p: 4 }]).secs.flat()) if (!/[\d¼½¾]/.test(buyText(e, "en"))) empty.add(e.en);
+  expect([...empty]).toEqual([]);
+});
 describe("one cook, one oven", () => {
   it("never needs four hands or two oven temperatures at once, and keeps the order of steps", () => {
     for (const s of D.sets) {
@@ -68,9 +104,28 @@ describe("one cook, one oven", () => {
       const ov = S.jobs.filter((j) => j.oven).map((j) => ({ a: j.at + j.act, b: j.at + j.act + j.wait, t: j.oven }));
       for (const x of ov) for (const y of ov) if (x.t !== y.t) expect(x.b <= y.a || y.b <= x.a, s.id).toBe(true);
       expect(S.total).toBeLessThanOrEqual(240); expect(S.total).toBeGreaterThanOrEqual(S.hands);
+      // a step that waits for the one before it (~~) never starts while that one is still on the stove
+      for (const j of S.jobs) if (L[j.dish].s[j.step][3] === 2) { const b = S.jobs.find((x) => x.dish === j.dish && x.step === j.step - 1)!; expect(j.at).toBeGreaterThanOrEqual(b.at + b.act + b.wait); }
       // cooking together is faster than one dish after another
       expect(S.total).toBeLessThan(L.reduce((a, d) => a + session([d]).total, 0));
     }
+  });
+  it("leaves a dish in the oven until it is done: no other temperature between baking and glazing, for any three dinners", () => {
+    const all = Object.values(D.r).filter((h) => !h.c), pick = (i: number) => all[i % all.length], bad: string[] = [];
+    for (let i = 0; i < 1500; i++) {
+      const L = [pick(i), pick(i * 7 + 3), pick(i * 13 + 5)]; if (new Set(L).size < 3) continue;
+      const J = session(L).jobs.filter((j) => j.oven).map((j) => ({ ...j, a: j.at + j.act, b: j.at + j.act + j.wait }));
+      for (const x of J) {
+        for (const y of J) if (x.oven !== y.oven && x.a < y.b && y.a < x.b) bad.push(`two temperatures: ${L.map((d) => d.n[0])}`);
+        const y = J.find((z) => z.dish === x.dish && z.step === x.step + 1); if (!y || L[x.dish].s[y.step][3]) continue;
+        if (J.some((z) => z.dish !== x.dish && z.oven !== y.oven && z.a >= x.b && z.a < y.a)) bad.push(`taken out half baked: ${L[x.dish].n[0]} with ${L.map((d) => d.n[0])}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+  it("says one stock is enough when a set asks for several, but never counts fish stock", () => {
+    const many = D.sets.filter((s) => manyStocks(shopping(s.r.map((r) => ({ dish: D.r[r], p: 4 }))).secs)).map((s) => s.id);
+    expect(many).toContain("comfort"); expect(many).not.toContain("fishmonday"); expect(many).not.toContain("vegbakes");
   });
   it("writes the clock", () => expect(clock(75)).toBe("1:15"));
 });

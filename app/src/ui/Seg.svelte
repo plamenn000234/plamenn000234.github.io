@@ -21,11 +21,12 @@
   {#each options as o, i}<button type="button" aria-pressed={value === i} disabled={disabled[i]} onclick={() => { value = i; onchange?.(i); }}>{tp(o)}</button>{/each}
 </div>
 <style>
-.seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); overflow-x: auto; scrollbar-width: none; width: max-content; max-width: 100%; }
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); overflow-x: auto; scrollbar-width: none; width: fit-content; min-width: 0; max-width: 100%; }
   /* many options (the cooking methods of a tool): an even grid instead of a ragged wrap (deep analysis 10.12 item 12) */
   .seg.wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); width: auto; }
-  .seg.wrap:has(button:nth-child(3):last-child) { grid-template-columns: auto auto auto; } .seg.wrap:has(button:nth-child(3):last-child) button { padding-inline: 8px; }
-  .seg.wrap button { min-height: 40px; white-space: normal; line-height: 1.2; }
+  .seg.wrap:has(button:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, auto)); } .seg.wrap:has(button:nth-child(3):last-child) button { padding-inline: 8px; }
+  .seg.wrap button { min-height: 40px; min-width: 0; white-space: normal; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 380px) { .seg.wrap:has(button:nth-child(3):last-child) button { padding-inline: 4px; font-size: 12.5px; } }
   .seg.fade { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .seg::-webkit-scrollbar { display: none; }
   button { flex: none; border: 0; background: transparent; border-radius: var(--r-c); padding: 8px 14px; font-size: 13.5px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: background .2s var(--ease), color .2s, box-shadow .2s; }
