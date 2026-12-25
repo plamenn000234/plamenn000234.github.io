@@ -1151,7 +1151,7 @@ def main():
                   es=("Abrir en la app con {n} {u}", "Gramos para cualquier tanda, sin conexión en la cocina. Gratis, sin anuncios."))[lang]
         ing_app = (f'<div class="ingapp"><a class="btn p" data-app="{APP3}#r-{rid}" href="{APP3}#r-{rid}">{IA[0].format(n=f'<span class="pc" data-n="{N}">{N}</span>', u=portions_word(N, lang))}</a>'
                    + (f'<a class="btn" href="{play_ref("card")}" rel="noopener">{L[lang]["play"]}</a>' if PLAY_LIVE else "") + f'<small>{IA[1]}</small></div>')
-        algc = "".join(f'<span class="chip al"><b>{n_}</b>{e(x)}</span>' for n_, x in zip(alg_nums, alg_names))
+        algc = "".join(f'<span class="chip al"><b>{n_}</b> {e(x)}</span>' for n_, x in zip(alg_nums, alg_names))
         jump = "".join(f'<a href="#{k}">{v}</a>' for k, v in (("ing", R["ing"]), ("met", R["method"]), ("alg", R["allergens"])) + ((("nut", R["nutr"]),) if nut else ()))
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
 <header class="rh"><div class="rht"><p class="ser">TQ-{rid[:5].upper()} · {e(fname.upper())} · BASE {N}</p><h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>{f'<div class="meta">{algc}</div>' if algc else ''}{f'<p class="yl">{e(yl)}</p>' if yl else ''}</div><img class="ico rhi" src="/img/dish/{pic}.webp" alt="" width="128" height="128"></header>
