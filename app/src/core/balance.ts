@@ -1,7 +1,7 @@
 // Menu balance check for an event (analysis 10.12 item 11): pure, so it is unit-tested.
 import { ALG, COURSES, MAINS } from "./constants";
 import type { Recipe } from "./catalog";
-import { t as tx, tf } from "./i18n.svelte";
+import { t as tx, tf, rt } from "./i18n.svelte";
 
 export interface Note { ok: boolean; t: string }
 const SAUCE = new Set([6, 7]); // sauces and bases are parts, not dishes on the menu
@@ -26,7 +26,7 @@ export function menuBalance(list: { r: Recipe; portions: number }[], pax: number
   else if (mains.length && !vegMain) out.push({ ok: false, t: tf("No vegetarian main course: {0} in other courses", vegs(veg)) });
   else out.push({ ok: true, t: vegs(veg) + ", " + (vegan ? tf("{0} vegan", vegan) : tx("none vegan")) });
   // the same main ingredient again and again
-  const mi = new Map<number, string[]>(); dishes.forEach((x) => { const m = x.r.tg[1]; if (m >= 0 && m !== 9 && m !== 11) mi.set(m, [...(mi.get(m) || []), x.r.t]); });
+  const mi = new Map<number, string[]>(); dishes.forEach((x) => { const m = x.r.tg[1]; if (m >= 0 && m !== 9 && m !== 11) mi.set(m, [...(mi.get(m) || []), rt(x.r)]); });
   for (const [m, ts] of mi) if (ts.length >= 3 || (ts.length === 2 && n <= 5)) out.push({ ok: false, t: tf("{0} in {1} dishes: {2}", tx(MAINS[m]), ts.length, ts.join(", ")) });
   // an allergen in every dish leaves no choice for that guest
   const every = Object.keys(ALG).map(Number).filter((a) => dishes.every((x) => x.r.algs.includes(a)));

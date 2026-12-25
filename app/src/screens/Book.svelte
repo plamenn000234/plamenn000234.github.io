@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, rt } from "../core/i18n.svelte";
   import { untrack } from "svelte";
   // The kitchen's card book (global plan item 11): one PDF with a cover (title, kitchen, logo), contents and one card per page.
   // Sources: favourites, my recipes, the current order's dishes, or a collection (#book-fav, #book-mine, #book-order, #book-c-<slug>).
@@ -58,7 +58,7 @@
       </section>
       <section class="card pad st">
         <h2>{srcName} · {chosen.length}/{list.length}</h2>
-        <ul class="ml">{#each list as r (r.id)}<li><label><input type="checkbox" checked={!skip.has(r.id)} onchange={() => toggle(r.id)} /><span>{r.t}</span></label></li>{/each}</ul>
+        <ul class="ml">{#each list as r (r.id)}<li><label><input type="checkbox" checked={!skip.has(r.id)} onchange={() => toggle(r.id)} /><span>{rt(r)}</span></label></li>{/each}</ul>
       </section>
     </div>
   {/if}

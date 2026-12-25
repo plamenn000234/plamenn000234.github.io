@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, tf } from "../core/i18n.svelte";
+  import { t as tx, tf, rt } from "../core/i18n.svelte";
   // The new cook's first weeks: tests from the chef, recipes to learn, a checklist. Opened from the chef's link.
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -36,7 +36,7 @@
       </div></section>{/if}
     </LearnLoad>
     {#if p.recs.length}<section class="blk"><h2>{tx("Recipes to learn")}</h2><div class="group">
-      {#each p.recs as rid}{@const r = byId.get(rid)}{#if r}<div class="it"><button class="ck" class:on={p.known.includes(rid)} aria-pressed={p.known.includes(rid)} aria-label={tf("I know {0}", r.t)} onclick={() => know(rid)}><Icon name="check" size={14} /></button><a href="#r-{rid}"><b>{r.t}</b><small>{tx(p.known.includes(rid) ? "I know it" : "Open, cook it with the team, then tick it")}</small></a></div>{/if}{/each}
+      {#each p.recs as rid}{@const r = byId.get(rid)}{#if r}<div class="it"><button class="ck" class:on={p.known.includes(rid)} aria-pressed={p.known.includes(rid)} aria-label={tf("I know {0}", rt(r))} onclick={() => know(rid)}><Icon name="check" size={14} /></button><a href="#r-{rid}"><b>{rt(r)}</b><small>{tx(p.known.includes(rid) ? "I know it" : "Open, cook it with the team, then tick it")}</small></a></div>{/if}{/each}
     </div></section>{/if}
     {#if p.check.length}<section class="blk"><h2>{tx("First week")}</h2><div class="group">
       {#each p.check as c, i}<button class="it ckl" aria-pressed={p.ticks.includes(i)} onclick={() => tick(i)}><span class="ck" class:on={p.ticks.includes(i)}><Icon name="check" size={14} /></span><span><b>{c}</b></span></button>{/each}

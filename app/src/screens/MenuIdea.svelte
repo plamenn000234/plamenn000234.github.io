@@ -2,7 +2,7 @@
   // Menu ideas for an event (Plamen 17.12.2026, interface option A with the ready formats of B):
   // the brief (format, service, guests, cuisine, dishes per course, who needs what) -> a menu from the library,
   // with lock, swap and shuffle, the menu balance, and one tap into the Kitchen order.
-  import { t as tx, lang } from "../core/i18n.svelte";
+  import { t as tx, lang, rt, rs } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
@@ -109,9 +109,9 @@
           {#each g.items as p (p.r.id)}{@const lk = mi.locked.includes(p.r.id)}{@const name = shownName(p.r, R)}
             <div class="it">
               <Dish kind={dishPic(p.r)} size={36} />
-              <a href="#r-{p.r.id}"><b>{name}</b>{#if name === p.r.t && p.r.s}<small class="s">{p.r.s}</small>{/if}<small>{tags(p)}</small></a>
-              <button class="ib" class:on={lk} aria-pressed={lk} aria-label={tx(lk ? "Unlock" : "Lock") + " " + p.r.t} onclick={() => toggleLock(p.r.id)}><Icon name="lock" size={18} /></button>
-              <button class="ib" aria-label={tx("Swap") + " " + p.r.t} disabled={lk} onclick={() => swapOne(p.i)}><Icon name="swap" size={18} /></button>
+              <a href="#r-{p.r.id}"><b>{name}</b>{#if name === rt(p.r) && p.r.s}<small class="s">{rs(p.r)}</small>{/if}<small>{tags(p)}</small></a>
+              <button class="ib" class:on={lk} aria-pressed={lk} aria-label={tx(lk ? "Unlock" : "Lock") + " " + rt(p.r)} onclick={() => toggleLock(p.r.id)}><Icon name="lock" size={18} /></button>
+              <button class="ib" aria-label={tx("Swap") + " " + rt(p.r)} disabled={lk} onclick={() => swapOne(p.i)}><Icon name="swap" size={18} /></button>
             </div>
           {/each}
         </section>

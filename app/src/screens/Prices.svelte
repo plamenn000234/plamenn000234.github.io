@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, pn } from "../core/i18n.svelte";
+  import { t as tx, pn, rt } from "../core/i18n.svelte";
   // Product prices per kg, litre or piece. Used for food cost in recipes and orders.
   import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
@@ -53,7 +53,7 @@
   }
 </script>
 <div class="page">
-  <a class="back" href={r ? "#r-" + r.id : "#kitchen"}><Icon name="back" size={16} />{r ? r.t : tx("Kitchen")}</a>
+  <a class="back" href={r ? "#r-" + r.id : "#kitchen"}><Icon name="back" size={16} />{r ? rt(r) : tx("Kitchen")}</a>
   <div class="sub-h"><div><p class="eyebrow">{nSet} {tx(nSet === 1 ? "price set" : "prices set")}</p><h1>{tx("Product prices")}</h1></div>
     <label class="tf cur"><span>{tx("Currency")}</span><select bind:value={cur.v} onchange={() => cur.save()}>{#each CURS as c}<option value={c[0]}>{c[0]} ({c[1]})</option>{/each}</select></label></div>
   <p class="note">{tx("Price you pay per kg, litre or piece, without VAT. Saved on this device and used for food cost in recipes and orders. Changing the currency does not convert prices you already entered.")}</p>

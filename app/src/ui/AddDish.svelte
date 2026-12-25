@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, rt } from "../core/i18n.svelte";
   // Search the library and add a dish to the current order without leaving the Kitchen; My week passes its own add and texts.
   import Icon from "./Icon.svelte";
   import Dish from "./Dish.svelte";
@@ -16,7 +16,7 @@
 </script>
 <div class="add">
   <label class="box"><Icon name="search" size={17} /><input bind:value={q} aria-label={tx("Add a dish")} placeholder={tx(to?.ph ?? "Add a dish: type a name")} autocomplete="off" /></label>
-  {#if hits.length}<ul class="hits card">{#each hits as r (r.id)}<li><button onclick={() => add(r)} disabled={has(r.id)}><Dish kind={dishPic(r)} size={32} /><span><b>{to ? to.title(r) : r.t}</b><small>{to ? to.note(r) : inOrder(r.id) ? tx("In the order") : r.N + " " + tx("portions on the card")}</small></span><Icon name={has(r.id) ? "check" : "plus"} size={17} /></button></li>{/each}</ul>
+  {#if hits.length}<ul class="hits card">{#each hits as r (r.id)}<li><button onclick={() => add(r)} disabled={has(r.id)}><Dish kind={dishPic(r)} size={32} /><span><b>{to ? to.title(r) : rt(r)}</b><small>{to ? to.note(r) : inOrder(r.id) ? tx("In the order") : r.N + " " + tx("portions on the card")}</small></span><Icon name={has(r.id) ? "check" : "plus"} size={17} /></button></li>{/each}</ul>
   {:else if q.trim().length >= 2}<p class="note">{tx("Nothing found.")}</p>{/if}
 </div>
 <style>

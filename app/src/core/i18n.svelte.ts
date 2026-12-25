@@ -3,6 +3,7 @@
 // A device setting (cs-lang, outside bb-*): it is not part of backups or sync.
 import { region } from "./region";
 import { dec, setDec } from "./dec";
+import { splitName } from "./util";
 const K = "cs-lang";
 export type Lang = "en" | "es";
 function first(): Lang {
@@ -16,7 +17,19 @@ export const names = $state.raw<{ v: Record<string, string> | null }>({ v: null 
 let naming: Promise<void> | null = null;
 /** Ready when the Spanish names are loaded; at once in English. Never fails: without the file the English names stay. */
 export function namesReady(): Promise<void> { return lang.v !== "es" || names.v ? Promise.resolve() : (naming ??= import("./esNames.json").then((m) => { names.v = m.default as Record<string, string>; }).catch(() => { naming = null; })); }
-function load() { setDec(lang.v === "es"); if (lang.v === "es" && !dict.v) import("./es").then((m) => { dict.v = m.ES; }).catch(() => {}); namesReady(); try { document.documentElement.lang = lang.v; } catch {} }
+/** Spanish names of the tech cards that have a Spanish version: id -> name (es/titles.json, made by tools/build_es_names.py). */
+export const titles = $state.raw<{ v: Record<string, string> | null }>({ v: null });
+let titling: Promise<void> | null = null, getTitles: (() => Promise<Record<string, string>>) | null = null, onTitles = (_: Record<string, string>) => {};
+/** Ready when the Spanish card names are loaded; at once in English. Without the file the English names stay. */
+export function titlesReady(): Promise<void> { return lang.v !== "es" || titles.v || !getTitles ? Promise.resolve() : (titling ??= getTitles().then((j) => { titles.v = j; onTitles(j); }).catch(() => { titling = null; })); }
+/** Set by core/catalog.ts: how the names are loaded, and what else reads them once they are there (the search). */
+export function titlesFrom(get: () => Promise<Record<string, string>>, then: (t: Record<string, string>) => void) { getTitles = get; onTitles = then; }
+type Named = { id: string; t: string; s: string; home?: unknown };
+const esName = (r: Named) => (lang.v === "es" && titles.v && !r.home ? titles.v[r.id] : undefined);
+/** The short name of a tech card in the language of the app, and the line under it. */
+export const rt = (r: Named): string => { const n = esName(r); return n ? splitName(n)[0] : r.t; };
+export const rs = (r: Named): string => { const n = esName(r); return n ? splitName(n)[1] : r.s; };
+function load() { setDec(lang.v === "es"); if (lang.v === "es" && !dict.v) import("./es").then((m) => { dict.v = m.ES; }).catch(() => {}); namesReady(); titlesReady(); try { document.documentElement.lang = lang.v; } catch {} }
 load();
 export function setLang(l: Lang) { lang.v = l; try { localStorage.setItem(K, l); } catch {} load(); }
 export function t(s: string): string { return lang.v === "es" && dict.v ? dict.v[s] ?? s : s; }

@@ -4,7 +4,7 @@
 import qrcode from "qrcode-generator";
 import { byId, swapOld, type Recipe } from "./catalog";
 import { pdfDoc, pdfSafe } from "./files";
-import { t as tx } from "./i18n.svelte";
+import { t as tx, rt, rs } from "./i18n.svelte";
 
 export interface GuestDish { t: string; s: string; algs: number[]; diet: number }
 import { b64u as b64, unb64u as unb64, appBase } from "./util";
@@ -19,7 +19,7 @@ export function readGuest(q: string | null): { name: string; dishes: GuestDish[]
     const o = JSON.parse(unb64(q)); if (!o || !Array.isArray(o.d)) return null;
     const dishes: GuestDish[] = [];
     for (const x of o.d) {
-      if (typeof x === "string") { const r = byId.get(x); if (r) dishes.push({ t: r.t, s: r.s, algs: r.algs, diet: r.diet }); }
+      if (typeof x === "string") { const r = byId.get(x); if (r) dishes.push({ t: rt(r), s: rs(r), algs: r.algs, diet: r.diet }); }
       else if (Array.isArray(x) && typeof x[0] === "string") dishes.push({ t: String(x[0]).slice(0, 120), s: "", algs: (Array.isArray(x[1]) ? x[1] : []).map(Number).map((a: number) => (o.v === 2 ? a : swapOld(a))).filter((a: number) => a >= 1 && a <= 14), diet: Number(x[2]) || 0 });
     }
     return { name: String(o.n || "").slice(0, 60), dishes };
