@@ -222,7 +222,7 @@ function variants(q: string): string[] {
 }
 /** Versions of the query to try: as typed (plurals stemmed, typos fixed) and with US/UK names swapped. */
 export function queryAlts(q: string): string[][] {
-  return variants(q).map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t, _i, a) => (t.length > 1 || /\d/.test(t)) && !(a.length > 1 && FILLER.has(t))).map((t) => stem(fixTypo(t))));
+  return variants(q).map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t, _i, a) => (t.length > 1 || /\d/.test(t)) && !(a.length > 1 && FILLER.has(t))).map(stem));
 }
 
 const DIET: [RegExp, (h: HomeDish) => boolean][] = [

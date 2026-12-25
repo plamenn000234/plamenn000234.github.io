@@ -18,6 +18,7 @@ describe("search synonyms", () => {
   it("keeps the query as typed first", () => {
     expect(queryAlts("parmesan foam")[0]).toEqual(["parmesan", "foam"]);
   });
+  it("a Spanish word is not a slip of an English one", () => { for (const q of ["lasaña", "macarrones", "galletas"]) expect(queryAlts(q)[0][0]).toMatch(/^(lasana|macarrone|galleta)/); expect(has("ternera guisada", "beef stew")).toBe(true); });
   it("reads tomatoe and potatoe as one tomato, one potato", () => {
     expect(queryAlts("tomatoe soup")[0]).toEqual(["tomato", "soup"]);
     expect(queryAlts("potatoes")[0]).toEqual(["potato"]);
@@ -65,7 +66,7 @@ describe("what is in the fridge", () => {
 describe("home dishes for a search", async () => {
   const { homeHits } = await import("../../src/core/catalog"), d = (await import("../../src/core/sets.json")).default as any, all = Object.entries(d.r) as any;
   const names = (q: string, l: "en" | "es" = "en") => homeHits(all, q, l).map((x) => d.r[x.id]);
-  it("another name or a slip", () => { expect(names("lasagna")[0].n[0]).toMatch(/lasagne/i); expect(names("lasange")[0].n[0]).toMatch(/lasagne/i); expect(names("shrimp").length).toBe(names("prawn").length); });
+  it("another name or a slip", () => { expect(names("ternera guisada", "es").length).toBeGreaterThan(0); expect(names("lasagna")[0].n[0]).toMatch(/lasagne/i); expect(names("lasange")[0].n[0]).toMatch(/lasagne/i); expect(names("shrimp").length).toBe(names("prawn").length); });
   it("vegan, vegetarian, without gluten", () => {
     const v = names("vegan dinner"); expect(v.length).toBeGreaterThan(5); expect(v.every((h: any) => h.dt > 1)).toBe(true);
     expect(names("vegetarian lasagne").every((h: any) => h.dt > 0)).toBe(true); expect(names("gluten free dinner").every((h: any) => !h.al.includes(1))).toBe(true);
