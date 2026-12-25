@@ -159,6 +159,18 @@
       sec.querySelectorAll("details").forEach(function (d) { if (d.dataset.o == null) d.dataset.o = d.open ? 1 : ""; d.hidden = !d.querySelector("li:not([hidden])"); d.open = q ? true : !!d.dataset.o; });
     });
   });
+
+  // a long page: the bar with its parts stays under the header and marks the part on screen
+  var bar = D.querySelector(".wbar"), raf = 0, on = null; if (!bar) return;
+  var parts = [].map.call(bar.children, function (a) { return { a: a, x: D.getElementById(a.hash.slice(1)) }; });
+  function mark() {
+    raf = 0; var k = null; parts.forEach(function (p) { if (!p.x) return; var r = p.x.getBoundingClientRect(); p.a.hidden = !r.height; if (r.height && r.top < 170) k = p; });
+    if (k == on) return; on = k;
+    parts.forEach(function (p) { if (p == k) p.a.setAttribute("aria-current", "true"); else p.a.removeAttribute("aria-current"); });
+    if (k) bar.scrollTo({ left: k.a.offsetLeft - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  function soon() { if (!raf) raf = requestAnimationFrame(mark); }
+  addEventListener("scroll", soon, { passive: true }); D.addEventListener("input", soon); D.addEventListener("click", soon); mark();
 })();
 
 // the southern half of the world has its own order of weeks: the reader's choice, or the time zone

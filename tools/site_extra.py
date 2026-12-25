@@ -802,7 +802,7 @@ def build(ctx):
             trs = "".join(f'<tr><td lang="en"><b>{e(x[0])}</b></td><td lang="es">{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td lang="de">{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
             secs += f'<section class="tfs"><h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt g3"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
         jmp = "".join(f'<a href="#{re.sub(r"[^a-z]+", "-", g.lower())}">{e(g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi])}</a>' for g, _ in learn["gloss"])
-        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p><input class="cf tf" type="search" placeholder="{FILT[lang][0]}" aria-label="{FILT[lang][0]}"><nav class="jump">{jmp}</nav><div data-tf>{secs}</div><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
+        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p><input class="cf tf" type="search" placeholder="{FILT[lang][0]}" aria-label="{FILT[lang][0]}"><nav class="wbar np" aria-label="{dict(en="On this page", es="En esta página", de="Auf dieser Seite")[lang]}">{jmp}</nav><div data-tf>{secs}</div><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
         urls.append(sp("gloss", lang))
 
     # articles
@@ -881,7 +881,7 @@ def build(ctx):
         t_ = f'{m["t"]}: reference tables for chefs | Toquebook'
         d_ = (f'{m["t"]} for professional cooks: ' + "; ".join(x["t"] for x in ls) + ". Tables, numbers and common mistakes from the Toquebook course.")[:300]
         page(gu, t_, d_, f'<p class="crumb"><a href="/reference/">Reference tables</a></p><h1>{e(m["t"])}: reference tables</h1>'
-             f'<p class="lead">The tables, numbers and common mistakes of the module “{e(m["t"])}” of the free Toquebook course: {len(ls)} lessons on one page.</p><nav class="jump">{toc}</nav>{secs}'
+             f'<p class="lead">The tables, numbers and common mistakes of the module “{e(m["t"])}” of the free Toquebook course: {len(ls)} lessons on one page.</p><nav class="wbar np" aria-label="On this page">{toc}</nav>{secs}'
              f'<div class="cta"><h2>The full lessons and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
         urls.append(gu)
         items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls)

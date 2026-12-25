@@ -169,15 +169,4 @@
   function enter() { if (window.tqUS) read(); if (!dlg) build(); show(at); dlg.showModal(); H.classList.add("dl"); history.pushState({ cook: 1 }, ""); U.next.focus({ preventScroll: true }); awake(); chip(); if (window.tq1) tq1("site:cook"); }
   if (!steps.length) open.forEach(function (b) { b.hidden = true; });
   open.forEach(function (b) { b.addEventListener("click", enter); });
-
-  // a week is long: the bar with its parts stays under the header and marks the part on screen
-  var bar = D.querySelector(".wbar"), raf = 0, on = null; if (!bar) return;
-  var parts = [].map.call(bar.children, function (a) { return { a: a, x: D.getElementById(a.hash.slice(1)) }; });
-  function mark() {
-    raf = 0; var k = null; parts.forEach(function (p) { if (p.x && p.x.getBoundingClientRect().top < 170) k = p; });
-    if (k == on) return; on = k;
-    parts.forEach(function (p) { if (p == k) p.a.setAttribute("aria-current", "true"); else p.a.removeAttribute("aria-current"); });
-    if (k) bar.scrollTo({ left: k.a.offsetLeft - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }
-  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true }); mark();
 })();
