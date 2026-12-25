@@ -18,7 +18,7 @@
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 9 | 1½ tsp p | 6 | Salt | Sal
 > 15+0 1,13 | Cut the beef into 3 cm pieces. Brown it in the hot oil in two batches, then take it out. | Corta la carne en trozos de 3 cm. Dórala en el aceite caliente en dos tandas y retírala.
-> 5+15 2 | Slice the onions. Cook them slowly in the same pot for 20 minutes, until golden. They thicken the sauce. | Corta las cebollas en láminas. Cocínalas despacio en la misma olla 20 minutos, hasta que estén doradas. Espesan la salsa.
+> 5+20 2 | Slice the onions. Cook them slowly in the same pot for 20 minutes, until golden. They thicken the sauce. | Corta las cebollas en láminas. Cocínalas despacio en la misma olla 20 minutos, hasta que estén doradas. Espesan la salsa.
 > 3+0 4,7,5,6 | Add the chopped garlic and the caraway. Take the pot off the heat and stir in both paprikas. On high heat paprika burns and turns bitter. | Añade el ajo picado y la alcaravea. Aparta la olla del fuego e incorpora los dos pimentones. A fuego fuerte el pimentón se quema y amarga.
 > 3+0 8,9 | Back on low heat, stir in the tomato paste and flour for 2 minutes. | De nuevo a fuego bajo, incorpora el concentrado de tomate y la harina y remueve 2 minutos.
 > 4+105 10,12,14 | Return the beef. Add the stock, hot, with the bay leaf and salt. Cover and simmer for 1½ to 2 hours, until a fork goes in easily. | Vuelve a poner la carne. Añade el caldo caliente, el laurel y la sal. Tapa y cuece a fuego lento de 1½ a 2 horas, hasta que un tenedor entre sin esfuerzo.
@@ -35,7 +35,7 @@
 80 | | 3 | Frozen peas | Guisantes congelados | peas
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
 200 | 200 ml | 7 | Chicken stock | Caldo de pollo
-8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire
+8 | 1½ tsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
 0.5 | ½ tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
 6 | 2 tsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
 400 | | 3 | Cauliflower | Coliflor
@@ -43,8 +43,8 @@
 60 | 60 ml | 2 | Milk | Leche | milk
 6 | 1 tsp p | 6 | Salt | Sal
 > 8+0 1 | Heat a non-stick pan and brown the mince without oil. | Calienta una sartén antiadherente y dora la carne picada sin aceite.
-> 8+4 2,3,4,6 | Dice the onion, carrot and celery. Add them and cook for 8 minutes. Add the tomato paste and cook for 2 minutes. | Pica la cebolla, la zanahoria y el apio. Añádelos y cocina 8 minutos. Añade el concentrado de tomate y cocina 2 minutos.
-> 2+20 7,8,9,14 | Add the stock, Worcestershire sauce, thyme and half the salt. Simmer for 20 minutes. | Añade el caldo, la salsa Worcestershire, el tomillo y la mitad de la sal. Cuece a fuego lento 20 minutos.
+> 8+8 2,3,4 | Dice the onion, carrot and celery. Add them and cook for 8 minutes. | Pica la cebolla, la zanahoria y el apio. Añádelos y cocina 8 minutos.
+> 4+20 6,7,8,9,14 | Stir in the tomato paste for 2 minutes. Add the stock, Worcestershire sauce, thyme and half the salt. Simmer for 20 minutes. | Incorpora el concentrado de tomate y cocina 2 minutos. Añade el caldo, la salsa Worcestershire, el tomillo y la mitad de la sal. Cuece a fuego lento 20 minutos.
 > 6+20 ~ 11,12 | Meanwhile cut the cauliflower and potatoes into pieces and steam them for 20 minutes, until soft. | Mientras tanto, corta la coliflor y las patatas en trozos y cuécelas al vapor 20 minutos, hasta que estén tiernas.
 > 3+0 10,5 | Mix the cornflour with {1 tbsp} cold water, stir it into the filling and let it boil until thick. Add the peas. | Mezcla la maicena con {1 tbsp} de agua fría, incorpórala al relleno y deja que hierva hasta que espese. Añade los guisantes.
 > 5+0 13,14 | Mash the cauliflower and potatoes with the milk and the other half of the salt. | Haz un puré con la coliflor, las patatas, la leche y la otra mitad de la sal.
@@ -52,7 +52,7 @@
 > 1+25 o190 | Bake at 190 °C for 25 minutes, until golden and 75 °C in the middle. | Hornea a 190 °C 25 minutos, hasta que esté dorado y a 75 °C en el centro.
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos.
 + Green beans | Judías verdes
-! Worcestershire sauce contains fish, some brands gluten too. Check the label. | La salsa Worcestershire lleva pescado y algunas marcas también gluten. Revisa la etiqueta.
+! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
 
 === leek | 0de43491 | soup | Leek and potato soup | Crema de puerro y patata
 240 | 2 | 3 | Leeks, cleaned | Puerros limpios | leek
@@ -66,7 +66,7 @@
 10 | 1 bunch e | 4 | Chives | Cebollino
 60 | | 5 | Baguette | Baguette
 9 | 2 tsp p | 6 | Olive oil | Aceite de oliva
-> 8+6 1,2,4 | Slice the leeks and onion. Cook them gently in the butter for 10 minutes, without browning. | Corta los puerros y la cebolla en láminas. Cocínalos a fuego suave en la mantequilla 10 minutos, sin que se doren.
+> 8+10 1,2,4 | Slice the leeks and onion. Cook them gently in the butter for 10 minutes, without browning. | Corta los puerros y la cebolla en láminas. Cocínalos a fuego suave en la mantequilla 10 minutos, sin que se doren.
 > 5+20 3,5 | Dice the potatoes. Add them with the stock and simmer for 20 minutes, until soft. | Corta las patatas en dados. Añádelas con el caldo y cuece a fuego lento 20 minutos, hasta que estén tiernas.
 > 3+9 ~ o170 10,11 | Dice the bread 1 cm, toss it with the oil and bake at 170 °C for 8 to 10 minutes. Keep the croutons in a dry closed box, outside the fridge. | Corta el pan en dados de 1 cm, mézclalo con el aceite y hornéalo a 170 °C de 8 a 10 minutos. Guarda los picatostes en un recipiente seco y cerrado, fuera de la nevera.
 > 5+0 6,7,8 | Blend the soup until smooth. Stir in the cream, bring it back to a simmer, taste for salt and add the pepper. | Tritura la crema hasta que quede fina. Incorpora la nata, vuelve a llevarla a ebullición suave, prueba de sal y añade la pimienta.
@@ -91,7 +91,7 @@
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 9 | 1½ tsp p | 6 | Salt | Sal
 > 10+0 1,14 | Brown the mince in the hot oil in two batches. Pour off extra fat. | Dora la carne picada en el aceite caliente en dos tandas. Retira la grasa sobrante.
-> 6+12 2,3 | Dice the onion and pepper. Cook them with the mince for 15 minutes. | Pica la cebolla y el pimiento. Cocínalos con la carne 15 minutos.
+> 6+15 2,3 | Dice the onion and pepper. Cook them with the mince for 15 minutes. | Pica la cebolla y el pimiento. Cocínalos con la carne 15 minutos.
 > 5+0 4,5,6,7,8,9 | Add the garlic and all the spices for 2 minutes, then the tomato paste for 3 minutes. For children use half the chilli powder. | Añade el ajo y todas las especias 2 minutos, después el concentrado de tomate 3 minutos. Para niños, pon la mitad del chile.
 > 3+60 10,12,15 | Add the tomatoes, stock and salt. Simmer for 1 hour and stir now and then. | Añade el tomate, el caldo y la sal. Cuece a fuego lento 1 hora y remueve de vez en cuando.
 > 3+15 11,13 | Add the rinsed beans and the chocolate. Cook for 15 more minutes and taste. | Añade las alubias enjuagadas y el chocolate. Cocina 15 minutos más y prueba.
@@ -99,13 +99,13 @@
 + Rice, cooked fresh, and a spoon of sour cream | Arroz recién hecho y una cucharada de nata agria
 ! Check the chocolate and stock labels. Sour cream adds milk. | Revisa las etiquetas del chocolate y del caldo. La nata agria añade leche.
 
-=== lasagne | 67095004 | pasta | Turkey and spinach lasagne | Lasaña de pavo y espinacas
+=== lasagne | 67095004 | cheese | Turkey and spinach lasagne | Lasaña de pavo y espinacas
 500 | | 0 | Turkey mince | Carne picada de pavo
 70 | 1 small | 3 | Onion | Cebolla
 50 | 1 small | 3 | Carrot | Zanahoria
 35 | 1 stick | 3 | Celery | Apio
 10 | 2 clove | 3 | Garlic | Ajo
-350 | 350 g | 5 | Tomato passata | Tomate triturado
+350 | 350 g | 5 | Tomato passata | Tomate triturado (passata)
 1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
 350 | | 2 | Low-fat quark | Queso quark desnatado | quark
 50 | 1 | 2 | Egg | Huevo | eggs
@@ -115,7 +115,7 @@
 100 | | 5 | Dried lasagne sheets | Placas de lasaña secas | lasagne sheets, dried
 6 | 1 tsp p | 6 | Salt | Sal
 > 8+0 1 | Brown the mince in a non-stick pan without oil. | Dora la carne picada en una sartén antiadherente sin aceite.
-> 7+4 2,3,4,5 | Dice the onion, carrot, celery and garlic small. Add them and cook for 6 minutes. | Pica fino la cebolla, la zanahoria, el apio y el ajo. Añádelos y cocina 6 minutos.
+> 7+6 2,3,4,5 | Dice the onion, carrot, celery and garlic small. Add them and cook for 6 minutes. | Pica fino la cebolla, la zanahoria, el apio y el ajo. Añádelos y cocina 6 minutos.
 > 2+30 6,7,14 | Add the passata, oregano and ¾ of the salt. Simmer for 30 minutes, until thick. | Añade el tomate triturado, el orégano y ¾ de la sal. Cuece a fuego lento 30 minutos, hasta que espese.
 > 4+0 ~ 8,9,10,11,14 | Mix the quark, egg, half the parmesan, the nutmeg and the rest of the salt. | Mezcla el queso quark, el huevo, la mitad del parmesano, la nuez moscada y el resto de la sal.
 > 5+0 ~ 12 | Heat the spinach in a dry pan until it collapses. Let it cool a little and squeeze out the water. | Calienta las espinacas en una sartén seca hasta que se ablanden. Deja que se templen y escúrrelas apretando.
@@ -130,7 +130,7 @@
 120 | 1 | 3 | Onion | Cebolla
 10 | 2 clove | 3 | Garlic | Ajo
 5 | 2 tsp p | 6 | Ras el hanout | Ras el hanout
-160 | 160 g | 5 | Tomato passata | Tomate triturado
+160 | 160 g | 5 | Tomato passata | Tomate triturado (passata)
 240 | 240 ml | 7 | Chicken stock | Caldo de pollo
 25 | ½ | 5 | Preserved lemon | Limón en conserva
 30 | | 5 | Green olives | Aceitunas verdes
@@ -138,10 +138,11 @@
 10 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
 160 | e | 5 | Couscous | Cuscús
 10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+2 | ¼ tsp p | 6 | Salt | Sal
 > 8+0 1,10 | Cut the chicken into 4 cm pieces. Brown it in the hot oil for 3 minutes, then take it out. | Corta el pollo en trozos de 4 cm. Dóralo en el aceite caliente 3 minutos y retíralo.
-> 8+0 3,4,5 | Slice the onion and garlic and cook them in the same pan until soft. Add the ras el hanout for 1 minute. | Corta la cebolla y el ajo en láminas y cocínalos en la misma sartén hasta que estén tiernos. Añade el ras el hanout 1 minuto.
+> 10+0 3,4,5 | Slice the onion and garlic and cook them in the same pan for 6 minutes, until soft. Add the ras el hanout for 1 minute. | Corta la cebolla y el ajo en láminas y cocínalos en la misma sartén 6 minutos, hasta que estén tiernos. Añade el ras el hanout 1 minuto.
 > 3+15 6,7,2 | Add the passata and stock, then the chicken and chickpeas. Cover and simmer for 15 minutes, until the chicken is 75 °C inside. | Añade el tomate y el caldo, después el pollo y los garbanzos. Tapa y cuece a fuego lento 15 minutos, hasta que el pollo esté a 75 °C por dentro.
-> 4+0 8,9 | Add the lemon peel in thin strips and the olives for 3 minutes. Taste before you salt: lemon, olives and stock are salty. | Añade la piel del limón en tiras finas y las aceitunas 3 minutos. Prueba antes de salar: el limón, las aceitunas y el caldo ya llevan sal.
+> 4+0 8,9,14 | Add the lemon peel in thin strips and the olives for 3 minutes. Taste before you add the salt: lemon, olives and stock are salty. | Añade la piel del limón en tiras finas y las aceitunas 3 minutos. Prueba antes de añadir la sal: el limón, las aceitunas y el caldo ya llevan sal.
 @ Reheat until steaming. Pour {200 ml} boiling water over the couscous, cover for 5 minutes and fluff it with the parsley. Coriander on top. | Recalienta hasta que humee. Vierte {200 ml} de agua hirviendo sobre el cuscús, tapa 5 minutos y suéltalo con el perejil. Cilantro por encima.
 ! Preserved lemon often contains sulphites. Check the label. | El limón en conserva suele llevar sulfitos. Revisa la etiqueta.
 
@@ -159,16 +160,17 @@
 100 | | 3 | Spinach | Espinacas
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 9 | 1½ tsp p | 6 | Salt | Sal
-> 6+15 3,10 | Slice the onion and fry it in the oil for 20 minutes, until golden. | Corta la cebolla en láminas y fríela en el aceite 20 minutos, hasta que esté dorada.
+> 6+20 3,10 | Slice the onion and fry it in the oil for 20 minutes, until golden. | Corta la cebolla en láminas y fríela en el aceite 20 minutos, hasta que esté dorada.
 > 4+0 4,5,6 | Add the grated garlic and ginger and the curry powder for 2 minutes. | Añade el ajo y el jengibre rallados y el curri en polvo 2 minutos.
 > 1+10 7 | Add the tomatoes and cook for 10 minutes, until thick. | Añade el tomate y cocina 10 minutos, hasta que espese.
 > 5+20 2,8,11 | Peel the sweet potato and cut it into 2 cm cubes. Add it with the coconut milk, {100 ml} water and two thirds of the salt. Simmer for 20 minutes, until just soft. | Pela el boniato y córtalo en dados de 2 cm. Añádelo con la leche de coco, {100 ml} de agua y dos tercios de la sal. Cuece a fuego lento 20 minutos, hasta que esté tierno.
-> 3+13 1,9 | Add the rinsed chickpeas for 10 minutes, then the spinach for 3 minutes. Taste and add the rest of the salt if it needs it. | Añade los garbanzos enjuagados 10 minutos, después las espinacas 3 minutos. Prueba y añade el resto de la sal si hace falta.
+> 2+10 1 | Add the rinsed chickpeas and simmer for 10 minutes. | Añade los garbanzos enjuagados y cuece a fuego lento 10 minutos.
+> 4+0 9 | Stir in the spinach for 3 minutes. Taste and add the rest of the salt if it needs it. | Incorpora las espinacas y cocina 3 minutos. Prueba y añade el resto de la sal si hace falta.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice, cooked fresh | Arroz recién hecho
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== lentil | e3d51638 | jar | Greek lentil soup | Sopa griega de lentejas
+=== lentil | e3d51638 | soup | Greek lentil soup | Sopa griega de lentejas
 200 | | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
 80 | 1 small | 3 | Onion | Cebolla
 60 | 1 | 3 | Carrot | Zanahoria
@@ -188,7 +190,7 @@
 + Bread and olives | Pan y aceitunas
 ! Bread adds gluten. | El pan añade gluten.
 
-=== minestrone | ad5c5f68 | leaf | Minestrone with pesto | Minestrone con pesto
+=== minestrone | ad5c5f68 | pot | Minestrone with pesto | Minestrone con pesto
 800 | 800 ml | 7 | Vegetable stock | Caldo de verduras
 120 | 1 small | 3 | Courgette (zucchini) | Calabacín | courgette
 120 | 1 | 3 | Potato | Patata | potatoes
@@ -205,11 +207,11 @@
 10 | 2 clove | 3 | Garlic | Ajo
 6 | 1 tsp p | 6 | Salt | Sal
 > 12+0 2,3,4,6,7,8,9 | Cut all the vegetables into 1 cm dice. Shred the kale. | Corta todas las verduras en dados de 1 cm. Corta el kale en tiras.
-> 3+8 6,7,8,14,13 | Cook the onion, carrot, celery and garlic in the oil for 10 minutes. | Cocina la cebolla, la zanahoria, el apio y el ajo en el aceite 10 minutos.
+> 3+10 6,7,8,14,13 | Cook the onion, carrot, celery and garlic in the oil for 10 minutes. | Cocina la cebolla, la zanahoria, el apio y el ajo en el aceite 10 minutos.
 > 2+15 3,4,1 | Add the potato, tomato and stock. Simmer for 15 minutes. | Añade la patata, el tomate y el caldo. Cuece a fuego lento 15 minutos.
 > 2+10 2,9,5,15 | Add the courgette, kale and rinsed beans. Cook for 10 minutes. Taste before you salt: pesto and cheese are salty. | Añade el calabacín, el kale y las alubias enjuagadas. Cocina 10 minutos. Prueba antes de salar: el pesto y el queso ya llevan sal.
 @ Boil the pasta separately and add it to the hot soup. In the fridge it would swell and drink the broth. Pesto and cheese go on in the bowl. | Cuece la pasta aparte y añádela a la sopa caliente. En la nevera se hincharía y absorbería el caldo. El pesto y el queso se ponen en el plato.
-! Pesto often contains cashews or pine nuts. Check the label. | El pesto suele llevar anacardos o piñones. Revisa la etiqueta.
+! Pesto often contains cashews or pine nuts, and most jars are made with Parmesan, which vegetarians avoid. Check the label. | El pesto suele llevar anacardos o piñones, y casi siempre parmesano, que los vegetarianos evitan. Revisa la etiqueta.
 
 %% italian | Italian Sunday | Domingo italiano | Meatballs, hunter's chicken and a white bean soup | Albóndigas, pollo a la cazadora y sopa de alubias
 
@@ -221,7 +223,7 @@
 12 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 15 | 3 clove | 3 | Garlic | Ajo
 60 | ½ | 3 | Onion | Cebolla
-400 | 400 g | 5 | Tomato passata | Tomate triturado
+400 | 400 g | 5 | Tomato passata | Tomate triturado (passata)
 120 | | 3 | Cherry tomatoes | Tomates cherry
 3 | ¾ tsp p | 5 | Sugar | Azúcar
 4 | 8 leaf | 4 | Basil | Albahaca | basil, fresh
@@ -237,7 +239,7 @@
 @ Reheat until 75 °C inside. The rest of the parmesan goes on top. | Recalienta hasta 75 °C por dentro. El resto del parmesano va por encima.
 + Toasted ciabatta or fresh spaghetti | Chapata tostada o espaguetis recién hechos
 
-=== hunter | 7826981f | chicken | Hunter's chicken | Pollo a la cazadora
+=== hunter | 7826981f | gyuvech | Hunter's chicken | Pollo a la cazadora
 1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
 240 | 2 | 3 | Onions | Cebollas | onion
 20 | 4 clove | 3 | Garlic | Ajo
@@ -247,12 +249,12 @@
 4 | 2 sprig | 4 | Rosemary | Romero | rosemary, fresh
 3 | 4 sprig | 4 | Thyme | Tomillo | thyme, fresh
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
-12 | 2 tsp p | 6 | Salt | Sal
+8 | 1¼ tsp p | 6 | Salt | Sal
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
 > 12+0 1,9,10,11 | Season the chicken. Brown it in the oil, skin side first, until golden. Take it out. | Salpimenta el pollo. Dóralo en el aceite, primero por el lado de la piel. Retíralo.
 > 7+3 2,3,4 | Slice the onions and garlic and soften them in the same pan. Pour in the wine and boil for 3 minutes. | Corta las cebollas y el ajo en láminas y ablándalos en la misma cazuela. Vierte el vino y hierve 3 minutos.
 > 3+45 5,7,8 | Add the tomatoes and herbs and put the chicken back. Cover and simmer on low heat for 45 minutes, until 75 °C next to the bone. | Añade el tomate y las hierbas y vuelve a poner el pollo. Tapa y cuece a fuego lento 45 minutos, hasta 75 °C junto al hueso.
-> 3+5 6 | If the sauce is thin, take the chicken out and boil the sauce for 5 minutes. Add the olives and taste. | Si la salsa está líquida, saca el pollo y hiérvela 5 minutos. Añade las aceitunas y prueba.
+> 3+5 6 | If the sauce is thin, take the chicken out and boil the sauce for 5 minutes. Take out the herb sprigs, add the olives and taste. | Si la salsa está líquida, saca el pollo y hiérvela 5 minutos. Retira las ramas de hierbas, añade las aceitunas y prueba.
 @ Reheat covered until 75 °C next to the bone. | Recalienta tapado hasta 75 °C junto al hueso.
 + Bread or polenta | Pan o polenta
 
@@ -268,7 +270,7 @@
 80 | | 5 | Sourdough bread | Pan de masa madre
 15 | e | 2 | Vegetarian hard cheese | Queso curado vegetariano | Vegetarian hard cheese (Parmesan-style)
 3 | ½ tsp p | 6 | Salt | Sal
-> 6+7 2,3,4,5,8 | Dice the onion, carrot and celery small and slice the garlic. Cook them in half the oil for 10 minutes. | Pica fino la cebolla, la zanahoria y el apio y lamina el ajo. Cocínalos en la mitad del aceite 10 minutos.
+> 6+10 2,3,4,5,8 | Dice the onion, carrot and celery small and slice the garlic. Cook them in half the oil for 10 minutes. | Pica fino la cebolla, la zanahoria y el apio y lamina el ajo. Cocínalos en la mitad del aceite 10 minutos.
 > 2+20 1,6,7 | Add the rinsed beans, half the rosemary and the stock. Simmer for 20 minutes. Take out the rosemary. | Añade las alubias enjuagadas, la mitad del romero y el caldo. Cuece a fuego lento 20 minutos. Retira el romero.
 > 4+10 ~ o180 9,8,6 | Dice the bread. Toss it with most of the oil that is left and the rest of the rosemary, chopped. Bake at 180 °C for 10 minutes. Keep the croutons in a dry closed box. | Corta el pan en dados. Mézclalo con casi todo el aceite que queda y el resto del romero picado. Hornéalo a 180 °C 10 minutos. Guarda los picatostes en un recipiente seco y cerrado.
 > 4+0 11 | Blend two thirds of the soup and stir it back in. Taste for salt. | Tritura dos tercios de la sopa y vuelve a mezclarla. Prueba de sal.

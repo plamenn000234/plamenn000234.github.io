@@ -10,8 +10,11 @@ const texts = [...all.flatMap((h) => [h.n, h.e, h.d, h.l, ...h.i.map((i) => [i[5
 describe("in the US", () => {
   beforeEach(() => setRegion("us")); afterEach(() => setRegion("eu"));
   it("no British name is left in a home recipe", () => {
-    const left = texts.map((t) => loc(t, "en")).filter((t) => /aubergine|courgette|\bmince\b|(?<!ground )coriander|spring onion|chilli|yoghurt|cornflour|sweetcorn|lasagne|sulphite|favourite|flapjack|\btins?\b|\btrays?\b|hot grill|filo\b|sultana|soured|gherkin|\bchips\b/i.test(t.replace(/Ground coriander/g, "")));
+    const left = texts.map((t) => loc(t, "en")).filter((t) => /aubergine|courgette|\bmince\b|(?<!ground )coriander|spring onion|chilli|yoghurt|cornflour|sweetcorn|lasagne|sulphite|favourite|flapjack|\btins?\b|\btrays?\b|hot grill|filo\b|sultana|soured|coeliac|icing sugar|paper case|desiccated|pitta|colour|flavour|gherkin|treacle|ready-rolled|\bminces\b|to the boil|litre|\bchips\b/i.test(t.replace(/Ground coriander/g, "")));
     expect(left).toEqual([]);
+  });
+  it("no ground coriander turns into fresh cilantro in the steps", () => {
+    for (const h of all) if (h.i.some((i) => i[5] === "Ground coriander") && !h.i.some((i) => /^Coriander/.test(i[5]))) expect(usWords(h.s.map((x) => x[5]).join(" ")), h.n[0]).not.toMatch(/cilantro/i);
   });
   it("keeps the amounts in the steps and the ground spice", () => {
     const slots = (s: string) => (s.match(/\{[^}]*\}/g) || []).join();
@@ -26,7 +29,7 @@ describe("in the US", () => {
   it("writes small weights in ounces and thin slices in inches", () => {
     expect(ingText([40, 0, "", "", 1, "Butter", "Mantequilla"], 0.5, "en")).toEqual(["¾ oz", "20 g"]);
     expect(ingText([4, 0, "", "", 1, "Orange peel", ""], 0.5, "en")).toEqual(["2 g", ""]);
-    expect(withUS("Slice them 2–3 mm thin")).toBe("Slice them 2–3 mm (⅛ in) thin"); expect(withUS("Cut it 7 mm thick")).toBe("Cut it 7 mm (¼ in) thick");
+    expect(withUS("Slice them 2–3 mm thin")).toBe("Slice them ⅛ in (2–3 mm) thin"); expect(withUS("Cut it 7 mm thick")).toBe("Cut it ¼ in (7 mm) thick");
   });
   it("the shopping list changes its words, not its keys", () => {
     const list = () => shopping([{ dish: all.find((h) => h.n[0] === "Beef chilli")!, p: 4 }]).secs.flat(), us = list();

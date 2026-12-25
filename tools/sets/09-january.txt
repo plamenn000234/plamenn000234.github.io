@@ -25,7 +25,7 @@
 @ Reheat in a pan with a little water until it bubbles for a few minutes. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos.
 + Bread | Pan
 
-=== ostri | 29b2a740 | chili | Georgian beef stew with tomato and gherkins | Ternera a la georgiana con tomate y pepinillos
+=== ostri | 29b2a740 | potjie | Georgian beef stew with tomato and gherkins | Ternera a la georgiana con tomate y pepinillos
 750 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
 250 | 2 large | 3 | Onions | Cebollas
 16 | 4 clove | 3 | Garlic | Ajo
@@ -88,7 +88,7 @@
 > 10+13 o200 1,2 | Roll {28} balls with wet hands and set them on a lined tray. Bake at 200 °C for 13 minutes, until they are 75 °C inside. | Forma {28} bolas con las manos mojadas y ponlas en una bandeja con papel de horno. Hornea a 200 °C 13 minutos, hasta que estén a 75 °C por dentro.
 > 6+0 8,9,10,11,12 | Melt the butter in a wide pan. Add the stock, cream and soy sauce and bring to a simmer. Stir the cornflour into a spoon of cold water, add it and stir for 2 minutes, until the gravy thickens. | Derrite la mantequilla en una sartén ancha. Añade el caldo, la nata y la salsa de soja y lleva a hervor suave. Disuelve la maicena en una cucharada de agua fría, añádela y remueve 2 minutos, hasta que la salsa espese.
 > 1+3 1,2 | Add the meatballs with their juices and simmer for 3 minutes. | Añade las albóndigas con sus jugos y cuece a fuego lento 3 minutos.
-@ Reheat gently in a covered pan until the meatballs are hot all through. Add a spoon of water if the gravy is too thick. Serve with the jam. | Recalienta a fuego suave en una sartén tapada hasta que las albóndigas estén calientes por completo. Añade una cucharada de agua si la salsa está muy espesa. Sirve con la mermelada.
+@ Reheat gently in a covered pan until the meatballs are steaming all through. Add a spoon of water if the gravy is too thick. Serve with the jam. | Recalienta a fuego suave en una sartén tapada hasta que las albóndigas humeen por completo. Añade una cucharada de agua si la salsa está muy espesa. Sirve con la mermelada.
 + Mashed or boiled potatoes | Puré de patata o patatas cocidas
 
 === dawoodbasha | 82dc2ada | tagine | Lebanese lamb meatballs with onions and pine nuts | Albóndigas libanesas de cordero con cebolla y piñones
@@ -96,7 +96,7 @@
 350 | 3 | 3 | Onions | Cebollas
 10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
 2 | 1 tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
-1.5 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
 25 | | 5 | Pine nuts | Piñones
 400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
 20 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
@@ -112,7 +112,7 @@
 @ Reheat in a covered pan until it bubbles all through. | Recalienta en una sartén tapada hasta que hierva por completo.
 + Rice | Arroz
 
-=== kufteta | 26fd534e | roast | Balkan meatballs baked with potatoes | Albóndigas balcánicas al horno con patatas
+=== kufteta | 26fd534e | marinade | Balkan meatballs baked with potatoes | Albóndigas balcánicas al horno con patatas
 400 | | 0 | Beef mince | Carne picada de ternera
 200 | | 0 | Pork mince | Carne picada de cerdo | pork mince
 50 | 2 slice | 5 | White bread, a day old | Pan blanco del día anterior | white bread
@@ -129,7 +129,7 @@
 > 12+0 1,2,3,4,5,6,7,12,13 | Soak the bread in water and squeeze it out. Mix both kinds of mince with the bread, grated onion, egg, cumin, savory, pepper and half the salt for 3 minutes. Shape {12} ovals. | Remoja el pan en agua y escúrrelo. Mezcla las dos carnes con el pan, la cebolla rallada, el huevo, el comino, la ajedrea, la pimienta y la mitad de la sal 3 minutos. Forma {12} óvalos.
 > 8+20 o200 8,9,10,11,12 | Cut the potatoes into thin wedges and toss them in a deep tray with the oil, paprika and the rest of the salt. Add the sliced tomatoes and {120 ml} of water. Bake at 200 °C for 20 minutes. | Corta las patatas en gajos finos y mézclalas en una fuente honda con el aceite, el pimentón y el resto de la sal. Añade los tomates en rodajas y {120 ml} de agua. Hornea a 200 °C 20 minutos.
 > 2+30 o200 1,2 | Lay the meatballs on top and bake for 30 minutes more, turning them once, until they are 75 °C inside and the potatoes are soft. | Pon las albóndigas encima y hornea 30 minutos más, dándoles la vuelta una vez, hasta que estén a 75 °C por dentro y las patatas tiernas.
-@ Cover and reheat in the oven at 180 °C for about 15 minutes, until hot in the middle. | Tapa y recalienta en el horno a 180 °C unos 15 minutos, hasta que estén calientes en el centro.
+@ Cover and reheat in the oven at 180 °C for about 30 minutes, until 75 °C in the middle. | Tapa y recalienta en el horno a 180 °C unos 30 minutos, hasta que lleguen a 75 °C en el centro.
 + Yoghurt and a tomato salad | Yogur y ensalada de tomate
 
 %% pulses | Beans and lentils | Alubias y lentejas | Kidney bean curry, Tuscan bread soup and lentil shepherd's pie | Curri de alubias rojas, sopa toscana de pan y pastel de lentejas
@@ -142,7 +142,7 @@
 5 | 1 | 3 | Green chilli | Chile verde
 400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
 40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
-2 | 1 tsp p | 6 | Cumin seeds | Semillas de comino | cumin
+2 | 1 tsp p | 6 | Cumin seeds | Comino en grano | cumin
 4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
 2 | 1 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
 1 | ½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
@@ -173,7 +173,7 @@
 > 2+5 3 | Tear in the bread and simmer for 5 minutes, until the soup is thick. | Añade el pan en trozos y cuece 5 minutos, hasta que la sopa espese.
 @ Bring it back to the boil with a little water. Pour a thread of olive oil on top. | Vuelve a llevarla a ebullición con un poco de agua. Echa un hilo de aceite de oliva por encima.
 
-=== lentilpie | ecef8cee | puree | Lentil shepherd's pie | Pastel de lentejas con puré
+=== lentilpie | ecef8cee | pan | Lentil shepherd's pie | Pastel de lentejas con puré
 220 | | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
 200 | | 3 | Mushrooms | Champiñones | mushrooms
 100 | 1 | 3 | Onion | Cebolla
@@ -188,13 +188,13 @@
 250 | 1 | 3 | Sweet potato | Boniato | sweet potato
 54 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
 0.4 | 1 pinch p | 6 | Nutmeg | Nuez moscada
-7 | 1¼ tsp p | 6 | Salt | Sal
+4 | ¾ tsp p | 6 | Salt | Sal
 > 14+0 2,3,4,5,6,13 | Dice the onion, carrots and celery small and cook them with the chopped garlic in half the oil for 6 minutes. Add the chopped mushrooms and cook for 5 minutes, until dry. | Corta la cebolla, las zanahorias y el apio en dados pequeños y cocínalos con el ajo picado en la mitad del aceite 6 minutos. Añade los champiñones picados y cocina 5 minutos, hasta que se sequen.
-> 3+35 1,7,8,9,10,15 | Stir in the tomato paste, then the rinsed lentils, stock and thyme. Simmer for 35 minutes, until soft and thick. Season with the soy sauce and a third of the salt. | Incorpora el concentrado de tomate y después las lentejas enjuagadas, el caldo y el tomillo. Cuece a fuego lento 35 minutos, hasta que estén tiernas y espesas. Sazona con la salsa de soja y un tercio de la sal.
+> 3+35 1,7,8,9,10 | Stir in the tomato paste, then the rinsed lentils, stock and thyme. Simmer for 35 minutes, until soft and thick. Season with the soy sauce. Taste before you salt: the stock is salty. | Incorpora el concentrado de tomate y después las lentejas enjuagadas, el caldo y el tomillo. Cuece a fuego lento 35 minutos, hasta que estén tiernas y espesas. Sazona con la salsa de soja. Prueba antes de salar: el caldo ya lleva sal.
 > 8+20 ~ 11,12 | Meanwhile peel the potatoes and the sweet potato, cut them into 3 cm pieces and boil for 20 minutes, until soft. | Mientras tanto, pela las patatas y el boniato, córtalos en trozos de 3 cm y cuécelos 20 minutos, hasta que estén tiernos.
-> 6+0 11,12,13,14,15 | Drain, keeping a cup of the water. Mash with the rest of the oil, the nutmeg, the rest of the salt and a splash of the water. | Escúrrelos y guarda una taza del agua. Haz un puré con el resto del aceite, la nuez moscada, el resto de la sal y un chorrito del agua.
+> 6+0 11,12,13,14,15 | Drain, keeping a cup of the water. Mash with the rest of the oil, the nutmeg, the salt and a splash of the water. | Escúrrelos y guarda una taza del agua. Haz un puré con el resto del aceite, la nuez moscada, la sal y un chorrito del agua.
 > 3+25 o200 1,11 | Spread the lentils in a 20 × 25 cm dish, cover with the mash and mark it with a fork. Bake at 200 °C for 25 minutes, until golden. | Extiende las lentejas en una fuente de 20 × 25 cm, cúbrelas con el puré y márcalo con un tenedor. Hornea a 200 °C 25 minutos, hasta que se dore.
-@ Cover and reheat in the oven at 180 °C for about 20 minutes, until hot in the middle. | Tapa y recalienta en el horno a 180 °C unos 20 minutos, hasta que esté caliente en el centro.
+@ Cover and reheat in the oven at 180 °C for about 30 minutes, until 75 °C in the middle. | Tapa y recalienta en el horno a 180 °C unos 30 minutos, hasta que llegue a 75 °C en el centro.
 + Green beans or a green salad | Judías verdes o ensalada verde
 
 %% soups | Three pots of soup | Tres ollas de sopa | Goulash soup, lemony chickpeas and chicken with barley | Sopa gulash, garbanzos con limón y pollo con cebada

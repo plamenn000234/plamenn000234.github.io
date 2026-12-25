@@ -5,7 +5,7 @@
 <script lang="ts">
   import { lifeHit } from "../core/life";
   import { softWin } from "../core/review";
-  import { t as tx, spoonText } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tf } from "../core/i18n.svelte";
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -22,9 +22,9 @@
   import ReportFix from "../ui/ReportFix.svelte";
   import { shareLink, shareUrl, errText } from "../core/cloud.svelte";
   import { read, KEYS } from "../core/store.svelte";
-  import { byId, detail, D, R, webUrl, type Detail, type Recipe } from "../core/catalog";
+  import { byId, detail, D, R, webUrl, type Detail, type Recipe, dishPic } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { part, fmtG, por, eggPcs, spoons } from "../core/util";
+  import { part, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
@@ -43,6 +43,8 @@
   import { keepHours } from "../core/week";
   import { BASE } from "../core/home";
   import { who } from "../core/who.svelte";
+  import { plainWords } from "../core/plain";
+  import Plain from "../ui/Plain.svelte";
   import { LD, loadLearn } from "../core/learn";
   const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
   let ckOpen = $state(false), ckBy = $state("");
@@ -76,9 +78,9 @@
   let p0 = -1;
   $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } if (p0 >= 0 && v !== p0 && r && v !== r.N) untrack(softWin); p0 = v; });
   const f = $derived(r ? p / r.N : 1);
-  const quick = $derived(r ? [...new Set([2, 4, r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
+  const quick = $derived(r ? [...new Set(who.home ? [2, 4, 6, r.N] : [2, 4, r.N, 10, 25, 50, 100])].sort((a, b) => a - b) : []);
   // home batches: eggs in pieces and small amounts in spoons beside the grams
-  const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g)) : "");
+  const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g) || (who.home ? vegPcs(n, g) : "")) : "");
   const cost = $derived(r ? recipeCost(r) : null);
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
@@ -93,6 +95,7 @@
   let sent = $state<HTMLElement>(), stuck = $state(false);
   $effect(() => { const el = sent; if (!el || !("IntersectionObserver" in window)) return; const io = new IntersectionObserver(([e]) => (stuck = !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: "-80px 0px 0px 0px" }); io.observe(el); return () => io.disconnect(); });
   // tech cards this one refers to ("see the Pâte Sucrée tech card")
+  const words = $derived(who.home && d ? plainWords(d.c.flatMap((c) => c[3])) : []);
   const links = $derived((d?.ln || []).map((x) => byId.get(x)).filter(Boolean) as Recipe[]);
   // read from the card's own text (analysis 10.12 items 8, 16-18)
   const tm = $derived(d ? cardTime(d) : null), kit = $derived(d ? equipment(d) : []);
@@ -159,7 +162,7 @@
         <div class="nh"><span class="eyebrow">{tx("My notes")}</span><button class="ne" onclick={() => { draft = note; editNote = true; }}>{tx("Edit")}</button></div>
         <p class="nt">{note}</p>
       {:else}
-        <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx("Add a note for your kitchen")}</button>
+        <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx(who.home ? "Add a note" : "Add a note for your kitchen")}</button>
       {/if}
     </section>
 {/snippet}
@@ -171,7 +174,7 @@
   <div class="ticket rt hang">
   <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">
-    <div class="art"><Dish kind={r.ty[1]} size={72} /></div>
+    <div class="art"><Dish kind={dishPic(r)} size={72} /></div>
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{tx(D.folders[r.f][0])}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
@@ -231,10 +234,11 @@
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
       <section><h2>{tx("Method")}</h2>
+        {#if words.length}<details class="kw"><summary>{tx("Kitchen words here")}: <span>{words.map((w) => w.w).join(", ")}</span></summary><Plain {words} /></details>{/if}
         {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{part(c[0])}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
           <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
         </div>{/if}{/each}
-        {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={x.ty[1]} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
+        {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={dishPic(x)} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
     </div>
     <section class="bench" aria-label={tx("Tools for this recipe")}>
@@ -256,7 +260,7 @@
         {#if r.semis?.length}<p>{tx("Made with")}</p>{#each r.semis as [sid, g]}{@const s = byId.get(sid)}{#if s}<p><a href="#r-{sid}">{s.t}</a> · {fmtG(g * p)}</p>{/if}{/each}<p class="note">{tx("Its products, cost and allergens are counted in this recipe.")}</p>{/if}
       </div>{/if}
       {#if r.lines.length && cost}<div><h3 class="fh">{tx("Food cost")}</h3>
-        {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? `Prices set for ${cost.n} of ${cost.of} products, so the real cost is higher. ` : ""}{tx("Gross as-bought quantities.")}</p>
+        {#if cost.n}<p><b class="big">{money(cost.sum)}</b> {tx("per portion ·")} {money(cost.sum * p)} for {p}</p><p class="note">{cost.n < cost.of ? tf("Prices set for {0} of {1} products, so the real cost is higher.", cost.n, cost.of) + " " : ""}{tx("Gross as-bought quantities.")}</p>
         {:else}<p class="note">{tx("Add your product prices to see the cost per portion.")}</p>{/if}
         <p><a class="setp" href="#prices-{r.id}">{tx(cost.n ? "Edit prices" : "Set prices")}</a></p></div>{/if}
       {#if tm && (tm.total >= 10 || kit.length)}<div><h3 class="fh">{tx("Time and equipment")}</h3>
@@ -265,14 +269,14 @@
       {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{v.t}</a>{#if v.sub}<small class="muted"> · {v.sub}</small>{/if}</p>{/each}</div>{/if}
       {#if les.length}<div><h3 class="fh">{tx("Learn the technique")}</h3>{#each les as x (x.id)}<p><a href="#l-{x.id}">{x.t}</a> <small class="muted">· {x.m}</small></p>{/each}</div>{/if}
       <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(d.st) || "Not stated."}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
-      <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{d.al || r.algs.map((a) => tx(ALG[a])).join(", ")}</p>{:else}<p>{tx("No allergens from the list of 14.")}</p>{/if}</div>
+      <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{d.al || r.algs.map((a) => tx(ALG[a])).join(", ")}</p>{:else}<p>{tx("None of the 14 allergens is in the ingredients here. Check the labels of what you buy.")}</p>{/if}</div>
       {#if d.nu?.p}<div><h3 class="fh">{tx("Nutrition")}</h3><table class="nut"><thead><tr><th><span class="sr">{tx("Per")}</span></th><th>{tx("Protein")}</th><th>{tx("Fat")}</th><th>{tx("Carbs")}</th><th>kcal</th></tr></thead><tbody>
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
     <div class="card cardinfo"><div class="ver">
       <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {STANDARD_ED}{/if}</span>
       {#if ck}<span class="ok" class:stale={ck.stale}><Icon name="check" size={14} />{tx("Checked by")} {ck.by}, {fmtD(ck.at)}{#if ck.stale}{" · " + tx("changed since, check again")}{/if}</span><button class="lnk" onclick={() => r && unmark(r.id)}>{tx("Undo")}</button>
-      {:else if !ckOpen}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
+      {:else if !ckOpen && !who.home}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
     </div>
     {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}</div>
     <p class="disc">{r.mine ? tx("Your own recipe, saved on this device.") + " " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
@@ -382,6 +386,9 @@
   .ing li.got button { color: var(--muted); text-decoration: line-through; }
   .ing li.got b { animation: done .35s var(--ease-out); }
   @keyframes done { 40% { transform: scale(1.1); color: var(--ok); } }
+  .kw { margin: 0 0 14px; border-radius: var(--r-m); background: var(--sunk); }
+  .kw summary { padding: 12px 14px; font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer; } .kw summary span { font-weight: 400; color: var(--ink-2); }
+  .kw > :global(dl) { padding: 0 14px 14px; }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2px; }
   .steps li { counter-increment: s; display: flex; gap: 16px; padding: 12px 6px; border-radius: var(--r-m); cursor: pointer; font-size: 15.5px; line-height: 1.6; transition: background .15s; }
   .steps li:active { background: var(--sunk); }
@@ -416,9 +423,11 @@
     .pass div.k { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 6px 4px; }
     .pass div.k .algs { padding-top: 0; }
     .pass div.alg:has(.algs) dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .acts { margin-top: 10px; gap: 8px; flex-wrap: nowrap; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: 0; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+    /* a long label or a large phone font moves the last buttons to a second row instead of running out of the button */
+    .acts { margin-top: 10px; gap: 8px; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: max-content; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
     .cookb { padding: 0 12px 0 8px; font-size: 14px; } .rb { flex: none; }
-    @media (max-width: 380px) { .acts > :global(:first-child svg) { display: none; } }
+    @media (max-width: 400px) { .acts > :global(:first-child svg) { display: none; } }
+    @media (max-width: 380px) { .acts { gap: 6px; } .acts > :global(:first-child) { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
     .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
     .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .comp h3 { margin: 0 0 4px; }

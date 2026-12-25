@@ -55,8 +55,9 @@ export function mealsOf(r: Recipe, days: number[]): Meal[] {
   return out;
 }
 
-/** Takes an evening: a main, soup, salad, starter, or a side as big as a meal. Breakfast, sauces, desserts, bread and drinks go beside a dinner. */
-const isDinner = (r: Recipe) => [-1, 1, 2, 3, 4].includes(r.tg[0]) || (r.tg[0] === 5 && r.kcal >= 350);
+/** Takes an evening: a main, soup, salad, starter, a side as big as a meal, a pie or a pizza. Breakfast, sauces, desserts, bread and drinks go beside a dinner. */
+const PIE = /\b(pies?|quiche|pizza|calzone|pide|khachapuri|burek|byrek|börek|lahmacun|lahmajo|empanadas?)\b(?!.*\b(dough|bases?|crust pastry)\b)/i;
+export const isDinner = (r: Recipe) => [-1, 1, 2, 3, 4].includes(r.tg[0]) || (r.kcal >= 350 && (r.tg[0] === 5 || (r.tg[0] === 9 && PIE.test(r.name))));
 /** The evenings a new dish takes: free ones it can cover without cooking twice; two evenings when it keeps, else one. */
 export function suggestDays(r: Recipe, items: WeekItem[], find: (id: string) => Recipe | undefined): number[] {
   const busy = new Set(isDinner(r) ? items.filter((x) => { const y = find(x.id); return !!y && isDinner(y); }).flatMap((x) => x.days) : []);
@@ -69,11 +70,14 @@ export function suggestDays(r: Recipe, items: WeekItem[], find: (id: string) => 
 export interface WeekDish { r: Recipe; d: Detail | null; days: number[] }
 export type TaskKind = "start" | "thaw" | "ahead" | "cook" | "finish" | "warm";
 /** `day` can be -1 or -2: a brine or a soak that starts before the cooking day. `g` = portions this task makes or serves. */
+/** The heading over the jobs of an ordinary day: what is on the plate, or what is left to do for tomorrow. */
+export const dayTitle = (t: Pick<WeekTask, "k" | "kind">[], done: Set<string>, late: boolean) => { const l = t.filter((x) => !done.has(x.k)); return !l.length ? "Done for today" : l.every((x) => x.kind === "thaw") ? "For tomorrow" : late ? "Tonight" : "Eat today"; };
 export interface WeekTask { k: string; day: number; kind: TaskKind; r: Recipe; n: number; what: string[]; min: number; box?: { fridge: number; freezer: number } }
 
 /** The card's own batch size in a part's name ("BRAISE · 10 PORTIONS") says nothing about this week's portions. */
 const BATCH = /\s*(?:[·,(–-]\s*|\bper\s+)(?:for |batch |makes )?\d[\d.,\s]*(?:portions?|pax|covers|guests|plates|pcs|pieces|pc)\b[^·)]*\)?/gi;
-export const nice = (s: string) => { const x = s.replace(/^(finish and plate: )/i, "").replace(BATCH, "").trim(); return x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x; };
+const MADE = /\s*· (?:ø ?)?(?:per )?\d[\d.,\s]*(?!\d|[.,:]|\s*(?:%|h\b|hours?|days?|min|°))(?:\s?[^·]*)?$|\s*\((?:≈|about) ?\d[^)]*\)/gi;
+export const nice = (s: string) => s.replace(/^(finish and plate: )/i, "").replace(BATCH, "").replace(MADE, "").trim().split(" · ").map((x, i) => { const b = x.replace(/\([^)]*\)/g, ""); return b !== b.toUpperCase() || (i && !/\p{Lu}{3}/u.test(b)) ? x : (i ? x.charAt(0).toLowerCase() : x.charAt(0)) + x.slice(1).toLowerCase(); }).join(" · ");
 export function weekTasks(dishes: WeekDish[], people: number): WeekTask[] {
   const out: WeekTask[] = [];
   for (const { r, d, days } of dishes) {
@@ -118,5 +122,9 @@ export function dayOf(start: string, off: number) { const t = new Date(start + "
 export const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** The next Sunday, today included: the day most people have time to cook. */
 export function nextSunday(now = new Date()) { const t = new Date(now); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return iso(t); }
+/** Today and the six days after it, to choose the cooking day from. A day chosen further ahead stays in the row as the last one. */
+export function cookDays(start: string, now = new Date()): string[] { const t = iso(now), d = [0, 1, 2, 3, 4, 5, 6].map((n) => iso(dayOf(t, n))); return d.includes(start) || start < t ? d : [...d.slice(0, 6), start]; }
 /** Days from the cooking day to a date (today): -1 = tomorrow is the cooking day. */
 export const offset = (start: string, now = new Date()) => Math.round((+new Date(iso(now) + "T12:00:00") - +new Date(start + "T12:00:00")) / 864e5);
+/** The last evening of the week is behind: what comes now belongs to the next one. */
+export const isOver = (w: { start: string; items: { days: number[] }[] }, now = new Date()) => offset(w.start, now) > Math.max(0, ...w.items.flatMap((x) => x.days));

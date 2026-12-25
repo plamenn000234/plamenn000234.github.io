@@ -8,12 +8,12 @@
   import AddDish from "./AddDish.svelte";
   import SwapSheet from "./SwapSheet.svelte";
   import PickSheet from "./PickSheet.svelte";
-  import { D, R, type Recipe } from "../core/catalog";
+  import { D, R, type Recipe, dishPic } from "../core/catalog";
   import { toast } from "../core/ui.svelte";
   import { loc, homeTime } from "../core/home";
   import { cardFits, fits, options, sides } from "../core/eat";
   import { minText } from "../core/cardinfo";
-  import { eat, edit, home, inWeek, setHome, setSide, swapDish, toggleExtra, toggleWeek, weekDishes, wk } from "../core/weekState.svelte";
+  import { dropDish, eat, edit, home, inWeek, setHome, setSide, swapDish, toggleExtra, toggleWeek, weekDishes, wk } from "../core/weekState.svelte";
   import { DAYS, dayOf, keepHours, mealsOf, plainName, reach, weekKit } from "../core/week";
   import { dayName, notEaten, sideOf } from "../core/weekText";
   let { onfirst }: { onfirst?: () => void } = $props();
@@ -25,7 +25,7 @@
     if (it.days.includes(n) && it.days.length === 1) { toast.show(tx("Keep at least one evening, or remove the dish")); return; }
     edit(() => { it.days = it.days.includes(n) ? it.days.filter((x) => x !== n) : [...it.days, n].sort((a, b) => a - b); });
   }
-  function remove(r: Recipe) { toggleWeek(r.id); toast.show(tx("Removed from my week")); }
+  function remove(r: Recipe) { dropDish(r.id); toast.show(tx("Removed from my week")); }
   function add(r: Recipe) { if (inWeek(r.id)) return; const first = !w.items.length; toggleWeek(r.id); if (first) onfirst?.(); if (d?.r[r.id]) setHome(r.id, true); toast.show(tx("Added to my week")); }
   const nDays = (h: number) => { const n = Math.floor(h / 24); return n + " " + tx(n === 1 ? "day" : "days"); };
   /** One line under a recipe: what it means for the week. */
@@ -50,7 +50,7 @@
 </script>
 {#if list.length}<div class="lines">{#each list as { r, days } (r.id)}{@const [n1, n2] = plainName(r)}{@const kit = weekKit(r)}{@const sd = sideOf(d, w, r.id)}
   <div class="ln card">
-    <div class="lt"><Dish kind={r.ty[1]} art={r.home?.art} size={64} /><a href={r.home ? `#h-${r.home.k}?p=${days.length * w.people}` : `#r-${r.id}?p=${days.length * w.people}`}><b>{n1}</b>{#if n2}<small>{n2}</small>{/if}</a>
+    <div class="lt"><Dish kind={dishPic(r)} art={r.home?.art} size={64} /><a href={r.home ? `#h-${r.home.k}?p=${days.length * w.people}` : `#r-${r.id}?p=${days.length * w.people}`}><b>{n1}</b>{#if n2}<small>{n2}</small>{/if}</a>
       <button class="x" aria-label="{tx('Remove')} {n1}" onclick={() => remove(r)}><Icon name="close" size={16} /></button></div>
     <div class="dy">{#each days as x (x)}<DayDot date={dayOf(w.start, x)} size={30} />{/each}<button class="lk" aria-expanded={open === r.id} onclick={() => (open = open === r.id ? "" : r.id)}>{tx(open === r.id ? "Close" : "Change days")}</button></div>
     {#if open === r.id}<div class="dd" role="group" aria-label={tx("Evenings")}>{#each DAYS as x (x)}<button aria-pressed={days.includes(x)} class:dk={[2, 6].includes(dayOf(w.start, x).getDay())} style:--c="var(--d{dayOf(w.start, x).getDay()})" onclick={() => day(r.id, x)}>{dayName(w.start, x)}</button>{/each}</div>{#if d?.r[r.id]}<button class="lk pc" onclick={() => setHome(r.id, !r.home)}>{tx(r.home ? "Use the professional card" : "Use the plain home recipe")}</button>{/if}{/if}
@@ -63,7 +63,7 @@
 {#if d}<button class="ex" onclick={() => (extra = true)}><Icon name="plus" size={20} /><span><b>{tx("Breakfast or something sweet")}</b><small>{tx("Cooked in the same session, on the same shopping list")}</small></span></button>{/if}
 <section class="sec"><div class="sec-h"><h2>{tx("Add any recipe")}</h2></div>
   <AddDish to={{ add, has: inWeek, title: (r) => plainName(r)[0], note: fit, ph: "Any recipe: type a name" }} />
-  {#if near.length}<ul class="nr">{#each near as { id, h } (id)}<li><a href="#h-{h.k}"><Dish kind="" art={h.art} size={56} /><span><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}, {h.nu[3]} kcal</small></span></a><button aria-label="{tx('Add')} {loc(h.n, lang.v)}" onclick={() => { const r = R.find((x) => x.id === id); if (r) add(r); }}><Icon name="plus" size={18} /></button></li>{/each}</ul>{/if}
+  {#if near.length}<ul class="nr">{#each near as { id, h } (id)}<li><a href="#h-{h.k}"><Dish kind="" art={h.art} size={56} /><span><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}, {h.nu[3]} kcal</small></span></a><button aria-label="{tx('Add')} {loc(h.n, lang.v)}" onclick={() => { const r = R.find((x) => x.id === id); if (r) add(r); }}><Icon name="plus" size={18} /></button></li>{/each}</ul><a class="al" href="#dinners">{tx("All home dishes")} <small>{Object.keys(d?.r || {}).length}</small><Icon name="fwd" size={16} /></a>{/if}
   <div class="sec-h sm"><h3>{tx("From the whole library")}</h3><button class="lk" onclick={() => (seed += 1)}>{tx("More ideas")}</button></div>
   <ul class="nr">{#each ideas as r (r.id)}<li><a href="#r-{r.id}"><span><b>{plainName(r)[0]}</b><small>{fit(r)}</small></span></a><button aria-label="{tx('Add')} {plainName(r)[0]}" onclick={() => add(r)}><Icon name="plus" size={18} /></button></li>{/each}</ul>
 </section>
@@ -72,11 +72,12 @@
   {#snippet foot()}{#if cur}<Button onclick={() => { setSide(side, ""); side = ""; }}>{tx("No side")}</Button>{/if}{/snippet}</PickSheet>{/if}
 {#if extra}<PickSheet title={tx("Breakfast or something sweet")} note={tx("Tap to put it into the week or take it out")} multi groups={xs} empty={tx("Nothing here fits what you do not eat.")} onpick={(id) => { const first = !w.items.length; toggleExtra(id); if (first) onfirst?.(); }} onclose={() => (extra = false)}>{#snippet foot()}<Button kind="pri" onclick={() => (extra = false)}>{tx("Done")}</Button>{/snippet}</PickSheet>{/if}
 <style>
+  .al { display: flex; align-items: center; gap: 6px; min-height: 48px; color: var(--ink); font-size: 15px; font-weight: 600; } .al small { flex: 1; font-size: 13px; font-weight: 500; color: var(--muted); }
   .lines { display: grid; gap: 12px; } @media (min-width: 800px) { .lines { grid-template-columns: 1fr 1fr; align-items: start; } }
   .ln { padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
   .lt { display: flex; align-items: center; gap: 12px; min-width: 0; } .lt a { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--ink); } .lt b { font: 600 18px/1.2 var(--f-display); } small { font-size: 13.5px; color: var(--muted); }
   .x { flex: none; align-self: flex-start; width: 44px; height: 44px; margin: -6px -10px 0 0; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); display: grid; place-items: center; }
-  .dy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .lk { border: 0; background: none; min-height: 44px; padding: 0 6px; color: var(--accent); font-size: 14.5px; font-weight: 600; }
+  .dy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .lk { flex: none; border: 0; background: none; min-height: 44px; padding: 0 6px; color: var(--accent); font-size: 14.5px; font-weight: 600; }
   .pc { justify-self: start; padding: 0; } .dd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .dd button { min-height: 44px; padding: 0; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink-2); font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
   .dd button[aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); } .dd .dk[aria-pressed="true"] { color: #1A1C1F; }

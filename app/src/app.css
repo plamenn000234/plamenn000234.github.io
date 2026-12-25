@@ -110,6 +110,10 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 @media (min-width: 981px) { .page { padding-bottom: 48px; } }
+/* the menu is a rail on the left: nothing to clear at the bottom, and whatever floats there is centred on the page, not on the window */
+:root { --rl: 0px; } @media (min-width: 700px) and (max-width: 980px) { :root { --tabh: 0px; --rl: 80px; } .page { padding-bottom: calc(var(--sab) + 96px); } }
+/* a wide window: the ticket on the left, what belongs to it on the right */
+@media (min-width: 981px) { .duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 40px; align-items: start; } .duo > .sec { margin-top: 0; } .duo > .stay { position: sticky; top: calc(var(--sat) + 80px); } }
 
 /* --rail has two colours on purpose: with five the graphics of the Android emulator crashed in every run (23.12) */
 /* the pass: the head of a main screen sits in the graphite band, and the steel ticket rail closes it. Tickets hang from the rail (.hang). */
@@ -207,6 +211,8 @@ header.top { view-transition-name: bar; } .tabs.bottom { view-transition-name: t
 html.cooking nav.tabs, html.cooking header.top { display: none; }
 html.cooking .tbar { z-index: 55 !important; bottom: calc(var(--sab) + 96px) !important; }
 html.cooking body { overflow: hidden; }
+/* cooking a set step by step on a phone: the step has the whole screen, the way back is on the band and "Done" stays under the thumb */
+@media (max-width: 699px) { html.stepping nav.tabs, html.stepping header.top { display: none; } html.stepping .mast { padding-top: calc(var(--sat) + 14px); } }
 html.served .tbar { display: none !important; }
 /* phone keyboard open: no bottom tabs (App.svelte kbCheck), bars that sat above them drop to the edge */
 html.kb { --tabh: 0px; }
@@ -215,4 +221,5 @@ html.kb .tabs.bottom { display: none; }
 html.kb .mast > h1 { display: none; } html.kb .mast { padding: 10px 0 21px; margin-bottom: 14px; }
 html.picking .page { padding-bottom: calc(var(--tabh) + var(--sab) + 120px); }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-
+/* a time or a weight that must not break in the middle: "1 h 30 min" */
+.nobr { white-space: nowrap; }

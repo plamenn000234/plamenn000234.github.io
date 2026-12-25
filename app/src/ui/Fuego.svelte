@@ -37,7 +37,7 @@
     const stop: Array<() => void> = [];
     const calm = still();
     if (!canRive()) return; // no WebGL2, or Rive switched off remotely: no Fuego
-    rivOwn("fuego").then(({ m, rf }) => {
+    rivOwn("fuego", () => !dead).then(({ m, rf }) => {
       if (dead) return;
       r = new m.Rive({
         riveFile: rf, canvas: cv, artboard: "Fuego", stateMachine: "Fuego", autoplay: !calm, autoBind: true,

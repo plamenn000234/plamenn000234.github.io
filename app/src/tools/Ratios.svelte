@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   // Base ratios by weight: give one part (or the total) and get every part.
+  import { who } from "../core/who.svelte";
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte";
   let { s }: { s: any } = $props();
   const R: [string, [string, number][], string][] = [
@@ -23,7 +24,7 @@
     ["Polenta, soft", [["Water or stock", 5], ["Polenta", 1]], "4:1 for firm polenta to set and grill."],
     ["Gremolata / dry rub base", [["Salt", 1], ["Sugar", 1], ["Spices", 1]], ""],
   ];
-  s.r ??= 0; s.by ??= 0; s.p ??= 0; s.w ??= 1000;
+  s.r ??= 0; s.by ??= 0; s.p ??= 0; s.w ??= who.home ? 100 : 1000;
   const parts = $derived(R[s.r][1]), sum = $derived(parts.reduce((a, p) => a + p[1], 0));
   const unit = $derived(s.by ? (+s.w || 0) / sum : (+s.w || 0) / (parts[Math.min(s.p, parts.length - 1)]?.[1] || 1));
 </script>

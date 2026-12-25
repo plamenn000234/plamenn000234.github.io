@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // Kitchen mode: one screen for a shared kitchen. Prep board (live), house cards (versions, "read" by each cook), team and invite code.
   import Icon from "../ui/Icon.svelte";
   import { por } from "../core/util";
@@ -47,7 +47,7 @@
   async function share() {
     const r = mine.find((x) => x.id === pick); if (!r) { toast.show(tx("Pick one of your recipes")); return; }
     const j = await tryApi(() => api("PUT", `/kitchens/${id}/recipes/${r.id}`, { data: r, note: note.trim() }));
-    if (j) { toast.show((j.ver > 1 ? "New version " + j.ver + ": " : "Shared with the kitchen: ") + r.name); pick = ""; note = ""; load(); }
+    if (j) { toast.show(j.ver > 1 ? tf("New version {0}: {1}", j.ver, r.name) : tf("Shared with the kitchen: {0}", r.name)); pick = ""; note = ""; load(); }
   }
   /** Opens a house card: it is saved to my recipes (works offline on the line) and counted as read in this version. */
   async function open(r: KR) {
@@ -61,7 +61,7 @@
 <div class="page">
   <a class="back" href="#account"><Icon name="back" size={16} />{tx("Account")}</a>
   {#if !cloud.signed}<Empty title={tx("Sign in first")}>{tx("Kitchens are part of the optional account.")}<div class="ea"><Button href="#account">{tx("Account")}</Button></div></Empty>
-  {:else if err}<Empty art={err === "offline" ? "offline" : ""} title={err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the kitchen"}>{err === "offline" ? "No connection. Try again when you are online." : ""}<div class="ea"><Button onclick={load}>{tx("Try again")}</Button></div></Empty>
+  {:else if err}<Empty art={err === "offline" ? "offline" : ""} title={tx(err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the kitchen")}>{err === "offline" ? tx("No connection. Try again when you are online.") : ""}<div class="ea"><Button onclick={load}>{tx("Try again")}</Button></div></Empty>
   {:else if !k}<p class="note">{tx("Loading…")}</p>
   {:else}
     <div class="head"><p class="eyebrow">{tx("Kitchen ·")} {ROLE[role]}</p><h1>{k.name}</h1></div>
@@ -73,7 +73,7 @@
       {#if recs.length}<ul class="ms">{#each recs as r (r.id)}<li><span class="nm"><b>{r.name}{#if !r.read}<em class="new">{tx("New")}</em>{/if}</b><small>v{r.ver}{r.note ? " · " + r.note : ""}{r.by ? " · " + r.by : ""} · {por(r.data.N)}</small>
           {#if r.readBy}<small class="rd">{tx("Read")} {r.readBy.length}/{members.length}{r.readBy.length ? ": " + r.readBy.join(", ") : ""}</small>{/if}</span>
         <Button small kind={r.read ? undefined : "pri"} onclick={() => open(r)}>{r.read ? tx("Open") : tx("Read")}</Button>
-        {#if canEdit}<button class="x" class:arm={arm === "r:" + r.id} aria-label="Stop sharing {r.name}" onclick={() => confirm("r:" + r.id, () => unshare(r.id))}>{#if arm === "r:" + r.id}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}</li>{/each}</ul>
+        {#if canEdit}<button class="x" class:arm={arm === "r:" + r.id} aria-label={tf("Stop sharing {0}", r.name)} onclick={() => confirm("r:" + r.id, () => unshare(r.id))}>{#if arm === "r:" + r.id}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}</li>{/each}</ul>
       {:else}<p class="note">{canEdit ? tx("Share your own tech cards so the whole team cooks them the same way. Every change makes a new version and each cook confirms reading it.") : tx("Your chef has not shared house cards yet.")}</p>{/if}
       {#if canEdit}{#if mine.length}<div class="add"><label class="tf"><span>{tx("Share or update one of my recipes")}</span><select bind:value={pick}><option value="">{tx("Pick a recipe…")}</option>{#each mine as r}<option value={r.id}>{r.name}</option>{/each}</select></label></div>
         <div class="add"><label class="tf"><span>{tx("What changed (optional)")}</span><input bind:value={note} maxlength="140" placeholder={tx("e.g. less salt, new plating")} /></label><Button icon="share" onclick={share}>{tx("Share")}</Button></div>
@@ -88,15 +88,15 @@
     <section class="card pad st">
       <h2>{tx("Team ·")} {members.length}</h2>
       <ul class="ms">{#each members as m (m.uid)}<li><span class="av">{m.name.slice(0, 1).toUpperCase()}</span><span class="nm"><b>{m.name}{m.uid === me ? " (you)" : ""}</b><small>{ROLE[m.role]}</small></span>
-        {#if role === "owner" && m.uid !== me}<select aria-label="Role of {m.name}" value={m.role} onchange={(e) => setRole(m.uid, (e.target as HTMLSelectElement).value)}><option value="cook">{tx("Cook")}</option><option value="chef">{tx("Chef")}</option><option value="owner">{tx("Head chef (hand over)")}</option></select>
-          <button class="x" class:arm={arm === "m:" + m.uid} aria-label="Remove {m.name}" onclick={() => confirm("m:" + m.uid, () => remove(m.uid))}>{#if arm === "m:" + m.uid}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}
+        {#if role === "owner" && m.uid !== me}<select aria-label={tf("Role of {0}", m.name)} value={m.role} onchange={(e) => setRole(m.uid, (e.target as HTMLSelectElement).value)}><option value="cook">{tx("Cook")}</option><option value="chef">{tx("Chef")}</option><option value="owner">{tx("Head chef (hand over)")}</option></select>
+          <button class="x" class:arm={arm === "m:" + m.uid} aria-label={tf("Remove {0}", m.name)} onclick={() => confirm("m:" + m.uid, () => remove(m.uid))}>{#if arm === "m:" + m.uid}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}
       </li>{/each}</ul>
     </section>
     <section class="card pad st">
       {#if role === "owner"}
         <div class="add"><label class="tf"><span>{tx("Rename the kitchen")}</span><input bind:value={rename} placeholder={k.name} maxlength="60" /></label><Button onclick={doRename}>{tx("Save")}</Button></div>
-        <div class="acts"><Button icon="tools" onclick={newCode}>{tx("New invite code")}</Button><Button icon="trash" onclick={() => confirm("del", delKitchen)}>{arm === "del" ? "Tap again: delete for everyone" : "Delete kitchen"}</Button></div>
-      {:else}<div class="acts"><Button icon="back" onclick={() => confirm("leave", () => remove(me))}>{arm === "leave" ? "Tap again to leave" : "Leave this kitchen"}</Button></div>{/if}
+        <div class="acts"><Button icon="tools" onclick={newCode}>{tx("New invite code")}</Button><Button icon="trash" onclick={() => confirm("del", delKitchen)}>{tx(arm === "del" ? "Tap again: delete for everyone" : "Delete kitchen")}</Button></div>
+      {:else}<div class="acts"><Button icon="back" onclick={() => confirm("leave", () => remove(me))}>{tx(arm === "leave" ? "Tap again to leave" : "Leave this kitchen")}</Button></div>{/if}
     </section>
     {/if}
   {/if}

@@ -31,7 +31,7 @@
     shown = false;
     let r: any = null, dead = false, undo: (() => void) | undefined;
     const stop: Array<() => void> = [];
-    (file === "fuego" ? rivOwn(file) : rivShared(file)).then(({ m, rf }) => {
+    (file === "fuego" ? rivOwn : rivShared)(file, () => !dead).then(({ m, rf }) => {
       if (dead) return;
       r = new m.Rive({
         riveFile: rf, canvas: cv, artboard, stateMachine: sm, autoplay: true, autoBind: vm, useOffscreenRenderer: file !== "fuego",

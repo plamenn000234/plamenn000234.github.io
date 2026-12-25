@@ -1,8 +1,8 @@
 // What a table does not eat, swaps inside a week, sides and breakfasts.
 import { afterEach, describe, expect, it } from "vitest";
 import data from "../../src/core/sets.json";
-import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData } from "../../src/core/home";
-import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, options, pickIds, sides, useUp, usualSide, type Eat } from "../../src/core/eat";
+import { SET_DAYS, amount, buyText, fill, ingText, leftovers, session, shopping, type HomeData, type HomeIng } from "../../src/core/home";
+import { NO_EAT, cardFits, cardKinds, canServe, cleanEat, fits, fitSet, fitSets, options, pickIds, sides, useUp, usualSide, type Eat, serveFits } from "../../src/core/eat";
 import { setRegion, withUS } from "../../src/core/region";
 const D = data as unknown as HomeData;
 const E = (no = "", al: number[] = []): Eat => ({ no, al });
@@ -23,6 +23,12 @@ describe("sets for a table", () => {
       f.r.forEach((id, i) => { expect(fits(D.r[id], e), `${s.id} ${D.r[id].k}`).toBe(true); expect(canServe(D.r[id], SET_DAYS[i])).toBe(true); expect(D.r[id].c).toBeUndefined(); });
       expect(f.out).toHaveLength(s.r.filter((id) => !fits(D.r[id], e)).length);
     }
+  });
+  it("come in the order of fewest changes, without sets that cannot be fitted", () => {
+    expect(fitSets(D, E()).map((x) => x.s.id)).toEqual(D.sets.map((s) => s.id));
+    const v = fitSets(D, E("v")), n = v.map((x) => x.f.out.length);
+    expect(v.length).toBeGreaterThan(3); expect(n[0]).toBe(0); expect(n).toEqual([...n].sort((a, b) => a - b));
+    for (const { f } of v) for (const id of f.r) expect(D.r[id].dt).toBeGreaterThan(0);
   });
   it("stay as written when everything is eaten", () => { for (const s of D.sets) expect(fitSet(D, s, E())).toEqual({ r: s.r, out: [], ok: true }); });
   it("can always be cooked in one go, also after any first swap", () => {
@@ -65,11 +71,12 @@ describe("in the US", () => {
     setRegion("us");
     expect(amount(600, "ml", "en")).toBe("2½ cups"); expect(amount(240, "ml", "en")).toBe("1 cup"); expect(amount(30, "ml", "en")).toBe("2 tbsp"); expect(amount(3, "l", "en")).toBe("3 quarts"); expect(amount(240, "ml", "es")).toBe("1 taza"); expect(amount(2, "cm", "en")).toBe("¾ in");
     expect(ingText([800, 0, "", "", 0, "Beef chuck", "Aguja de ternera"], 1, "en")).toEqual(["1.8 lb", "800 g"]); expect(ingText([500, 500, "ml", "", 7, "Beef stock", "Caldo"], 1, "en")).toEqual(["2 cups", "500 ml"]);
-    expect(withUS("Cut it into 3 cm pieces and bake at 200 °C.")).toBe("Cut it into 3 cm (1¼ in) pieces and bake at 200 °C (400 °F).");
-    expect(withUS("Bake in a 20 × 25 cm dish at 180 °C, to 75 °C in the middle.")).toBe("Bake in a 20 × 25 cm (8 × 10 in) dish at 180 °C (350 °F), to 75 °C (167 °F) in the middle.");
+    expect(withUS("Cut it into 3 cm pieces and bake at 200 °C.")).toBe("Cut it into 1¼ in (3 cm) pieces and bake at 400 °F (200 °C).");
+    expect(withUS("Bake in a 20 × 25 cm dish at 180 °C, to 75 °C in the middle.")).toBe("Bake in an 8 × 10 in (20 × 25 cm) dish at 350 °F (180 °C), to 167 °F (75 °C) in the middle.");
     expect(ingText([300, 0, "", "", 1, "Salmon", "Salmón"], 1, "en")).toEqual(["10½ oz", "300 g"]);
     for (const s of D.sets) for (const e of shopping(s.r.map((id) => ({ dish: D.r[id], p: 4 }))).secs.flat()) expect(buyText(e, "en"), e.en).not.toMatch(/\d g\b|\d kg|\d ml|NaN|undefined/);
   });
+  it("weighs what would be many spoons", () => { const s: HomeIng = [100, 8, "tbsp", "", 5, "Sugar", "Azúcar"]; expect(ingText(s, 0.5, "en")).toEqual(["4 tbsp", "50 g"]); expect(ingText(s, 3, "en")).toEqual(["300 g", ""]); setRegion("us"); expect(ingText(s, 3, "en")).toEqual(["1½ cups", "10½ oz"]); });
   it("leaves the metric kitchen as it was", () => { expect(ingText([800, 0, "", "", 0, "Beef", "Ternera"], 1, "en")).toEqual(["800 g", ""]); expect(ingText([14, 1, "tbsp", "", 6, "Oil", "Aceite"], 1, "en")).toEqual(["1 tbsp", "14 g"]); });
 });
 
@@ -86,5 +93,10 @@ describe("after the week: leftovers, stars and dishes cooked lately", () => {
     const o = D.sets[0].r.slice(1), base = options(D, o, [2, 4], NO_EAT, D.sets[0].r[0]), x = base[8];
     expect(options(D, o, [2, 4], NO_EAT, D.sets[0].r[0], [], [x]).indexOf(x)).toBeLessThan(8);
     expect(options(D, o, [2, 4], NO_EAT, D.sets[0].r[0], [base[0]]).indexOf(base[0])).toBeGreaterThan(0);
+  });
+  it("does not serve cheese to a vegan or bread to a table without gluten", () => {
+    const w = { no: "w", al: [] }, g = { no: "", al: [1] };
+    expect(serveFits("Feta and bread", w)).toBe(false); expect(serveFits("Feta and bread", g)).toBe(false); expect(serveFits("Feta and bread", NO_EAT)).toBe(true);
+    expect(serveFits("Mashed potatoes or soft rolls", g)).toBe(false); expect(serveFits("Rice or mashed potatoes", g)).toBe(true); expect(serveFits("Corn tortillas, avocado, sour cream", { no: "", al: [7] })).toBe(false);
   });
 });

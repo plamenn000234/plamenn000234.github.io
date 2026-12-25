@@ -18,10 +18,11 @@ const [RID, RNAME] = idx.r[0];
 let fails = 0;
 async function test(name, fn) {
   // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
-  if (page?.isClosed()) { try { await sleep(3000); page = await connect(); } catch {} }
+  if (page?.isClosed()) { try { await sleep(3000); page = await connect(running() ? undefined : start()); } catch {} }
   try { await Promise.race([fn(), sleep(150000).then(() => { throw new Error("took over 150 s"); })]); console.log("ok   " + name); }
-  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
+  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); if (/closed/.test(String(e))) console.log(diag()); }
 }
+const running = () => { try { return !!adb(`shell pidof ${PKG}`).trim(); } catch { return false; } };
 function check(ok, msg) { if (!ok) throw new Error(msg); }
 
 // Playwright's Android support talks to the app's WebView over adb (debug builds allow it)
@@ -49,6 +50,7 @@ async function connect(fresh) {
 function diag() {
   let out = "";
   try { out += "pid: " + adb(`shell pidof ${PKG}`) + "\n"; } catch { out += "app not running\n"; }
+  try { out += adb("logcat -b crash -d -t 60"); } catch {}
   try { out += adb("logcat -d -t 400").split("\n").filter((l) => /AndroidRuntime|Capacitor|chromium|FATAL|chefsheet/i.test(l)).slice(-40).join("\n"); } catch {}
   return out;
 }
@@ -56,6 +58,11 @@ const next = () => device.waitForEvent("webview", { predicate: (w) => w.pkg() ==
 const start = () => { const w = next(); adb(`shell am force-stop ${PKG}`); adb(`shell am start -W -n ${PKG}/.MainActivity`); return w; };
 const net = (on) => { adb(`shell svc wifi ${on ? "enable" : "disable"}`); adb(`shell svc data ${on ? "enable" : "disable"}`); };
 
+// At every start the WebView itself (in every app that has one) reads its spare fonts from Google Play Services inside the app's
+// process. On a fresh emulator Play Services updates itself and restarts, and Android then ends whoever is reading from it.
+// The app can't change that, so the walk turns this one reading off; debug system images take WebView flags from this file.
+adb(`shell "echo '_ --disable-features=AndroidDownloadableFontsMatching,GMSCoreEmoji' > /data/local/tmp/webview-command-line"`);
+adb("shell chmod 644 /data/local/tmp/webview-command-line");
 adb("install -r " + APK);
 adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
 
@@ -65,6 +72,7 @@ await test("first start with no internet at all: Today opens from the files insi
   page = await connect(start());
   const t = await page.evaluate(() => document.getElementById("app").innerText);
   check(/tools/i.test(t), "Today has no tools: " + t.slice(0, 120));
+  await page.evaluate(() => localStorage.setItem("cs-data-check", String(Date.now()))); // no background check of the real server 15 s after a start: it met the check in the test below
   await page.screenshot({ path: "cap-shots/today-offline.png" });
 });
 
@@ -124,7 +132,9 @@ await test("typing in search: the page shrinks once for the keyboard, results st
   await page.evaluate(() => { location.hash = "#recipes"; });
   const inp = page.locator('input[aria-label="Search recipes"]'); await inp.waitFor({ timeout: 20000 });
   const h0 = await page.evaluate(() => innerHeight), dpr = await page.evaluate(() => devicePixelRatio);
-  adb("shell uiautomator dump /sdcard/ui.xml"); const ui = adb("shell cat /sdcard/ui.xml");
+  // the dump waits for a still screen; a moving Fuego or a slow emulator can refuse it once
+  for (let i = 0; ; i++) { try { adb("shell uiautomator dump /sdcard/ui.xml"); break; } catch (e) { if (i > 3) throw e; await sleep(3000); } }
+  const ui = adb("shell cat /sdcard/ui.xml");
   const wv = ui.match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
   check(wv, "no WebView in the screen dump");
   const box = await inp.boundingBox();
@@ -155,7 +165,7 @@ await test("new tech cards from the server: downloaded in the background, used f
   try {
     adb("reverse tcp:8799 tcp:8799");
     net(true); await sleep(3000);
-    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); location.hash = "#settings-offline"; });
+    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); localStorage.setItem("cs-data-check", String(Date.now())); location.hash = "#settings-offline"; });
     await page.getByText("Check for new tech cards").click();
     await page.waitForFunction(() => /New tech cards are ready/.test(document.body.innerText), null, { timeout: 60000 });
     check(hits === 2, "downloaded " + hits + " files, expected only the 2 that changed");
@@ -282,6 +292,56 @@ await test("a cook from before 2.6 (data still at the old address) gets it after
   check(!/move=/.test(again), "the hand-over link stayed in the address: " + again.slice(0, 80));
   const p = adb(`shell run-as ${PKG} cat shared_prefs/MainActivity.xml`);
   check(/name="moved" value="true"/.test(p), "not marked as moved: " + p);
+});
+
+// The home role on five screens: real Android font, bars and WebView, one start per size. Every screen is measured
+// (nothing wider than the screen, nothing under the bottom menu's edge) and photographed for a look.
+// The emulator caps a side at 1920 px (three times its own screen), so big screens are given in fewer pixels at a lower
+// density: 360 × 640, 411 × 890, 448 × 960, 800 × 1280 and 1280 × 800 in the app's own units.
+const DEVICES = [["small", "720x1280", 320, "1.3"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
+for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} device (${size}, letters ×${font}): the year, a set in the week, the list, a dish`, async () => {
+  adb(`shell wm size ${size}`); adb(`shell wm density ${dpi}`); adb(`shell settings put system font_scale ${font}`); await sleep(2500);
+  page = await connect(start()); await sleep(1000);
+  await page.evaluate(() => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-tour3", "1"); localStorage.removeItem("bb-week"); location.hash = "#tools"; location.reload(); });
+  await sleep(4000);
+  const bad = [];
+  const see = async (n, hash, sel) => {
+    if (hash) await page.evaluate((h) => { location.hash = h; }, hash);
+    await page.waitForFunction((q) => !!document.querySelector(q), sel, { timeout: 20000 }).catch(() => { throw new Error(n + ": no " + sel); }); await sleep(900);
+    const r = await page.evaluate(() => { const w = innerWidth, out = [...document.querySelectorAll("main *")].filter((e) => { const b = e.getBoundingClientRect(); if (!b.width || b.right <= w + 1) return false; for (let q = e.parentElement; q; q = q.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(q).overflowX)) return false; return true; }); return { w, h: innerHeight, sw: document.documentElement.scrollWidth, out: out.slice(0, 3).map((e) => e.tagName + "." + e.className) }; });
+    if (r.sw > r.w || r.out.length) bad.push(n + " " + JSON.stringify(r));
+    shot(`home-${name}-${n}.png`); return r;
+  };
+  const r = await see("year", "#year", ".mt li");
+  // the page must fill the screen between the status bar and the navigation bar, not only a part of it
+  const want = size.split("x")[1] * 160 / dpi, sees = () => adb("shell dumpsys input_method").match(/mInputShown=\w+/)?.[0];
+  console.log(`     page ${r.w} × ${r.h} on a screen ${want.toFixed(0)} high, ${sees()}`);
+  if (r.h < want * 0.85) { console.log("     " + adb("shell dumpsys window displays").match(/init=.*cur=\S+.*/)?.[0]); bad.push(`the page is ${r.h} high on a screen of ${want.toFixed(0)}`); }
+  await page.evaluate(() => document.querySelector(".tk .btn").click()); await page.waitForFunction(() => location.hash === "#week", null, { timeout: 10000 });
+  await see("week", "", ".segw");
+  await page.evaluate(() => { const b = [...document.querySelectorAll(".segw button")].find((x) => /^Shopping/.test(x.textContent.trim())); b.click(); });
+  await see("list", "", "main input[type=checkbox], main li button");
+  await see("today", "#today", ".yl");
+  await see("set", "#set-" + await page.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set), ".dl a[href^='#h-']");
+  await see("dish", await page.evaluate(() => document.querySelector(".dl a[href^='#h-']").getAttribute("href")), "ol");
+  await see("dinners", "#dinners", "main li");
+  check(!bad.length, "does not fit the screen: " + bad.join("; ").slice(0, 400));
+});
+adb("shell wm size reset"); adb("shell wm density reset"); adb("shell settings put system font_scale 1.0"); await sleep(2000);
+try { page = await connect(start()); } catch {}
+
+// Play Services restarts by itself (an update, low memory). Android then ends every app that is reading from one of its providers
+// at that moment. The WebView's own reading is off here (see the top), so this shows whether our side of the app reads anything.
+await test("Google Play Services restarts while the app opens: the app stays", async () => {
+  page = await connect(start()); const pid = () => { try { return adb(`shell pidof ${PKG}`).trim(); } catch { return "gone"; } };
+  for (let round = 0; round < 4; round++) {
+    adb(`shell am force-stop ${PKG}`); adb("logcat -c"); adb(`shell am start -W -n ${PKG}/.MainActivity`); const was = pid();
+    if (!round) { await sleep(1500); check(adb("logcat -d").includes("COMMAND-LINE FLAGS"), "the WebView did not read its flags"); }
+    for (let i = 0; i < 8; i++) { adb("shell am force-stop com.google.android.gms"); await sleep(400); }
+    const why = adb("logcat -d -s ActivityManager:I").split("\n").filter((l) => l.includes("Killing") && l.includes(PKG)).join(" ");
+    check(pid() === was, `round ${round + 1}: the app was closed. ${why.slice(0, 300)}`);
+  }
+  page = await connect(start());
 });
 
 await test("screenshots to look at (orange status bar, light bottom)", async () => {

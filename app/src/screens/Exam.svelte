@@ -4,7 +4,7 @@
   const EX: Record<string, { qs: Q[]; a: Record<number, number>; o: number[][]; end: number; sub: boolean }> = {};
 </script>
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
@@ -57,7 +57,7 @@
         {:else}
           {@const n = s.qs.length}{@const ok = s.qs.filter((x, i) => s.a[i] === x.x[2]).length}{@const sc = Math.round((ok / n) * 100)}{@const pass = sc >= EXAM_PASS}{@const left = s.end - now}{@const na = Object.keys(s.a).length}
           {#if s.sub}
-            <div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={52} mood={pass ? 0 : 1} cue={pass ? "proud" : undefined} rank={pass ? WEAR[lv.id] ?? 1 : 0} />{/if}<div><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Level passed. Yes, chef! Add your name for the level certificate." : "Below " + EXAM_PASS + "%. Repeat the mistakes and the weak modules, then try again tomorrow."}</p></div></div>
+            <div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={52} mood={pass ? 0 : 1} cue={pass ? "proud" : undefined} rank={pass ? WEAR[lv.id] ?? 1 : 0} />{/if}<div><b>{sc}% · {tf("{0} of {1} correct", ok, n)}</b><p>{pass ? tx("Level passed. Yes, chef! Add your name for the level certificate.") : tf("Below {0}%. Repeat the mistakes and the weak modules, then try again tomorrow.", EXAM_PASS)}</p></div></div>
           {:else}
             <div class="tm" class:low={left < 5 * 6e4} role="timer" aria-label={tx("Time left")}><b class="num">{mmss(left)}</b><span>{na} of {n} answered</span><i style="width:{Math.max(0, left / (EXAM_MIN * 6e4)) * 100}%"></i></div>
           {/if}
@@ -73,7 +73,7 @@
           </ol>
           <div class="foot">
             {#if s.sub}<Button kind="pri" href="#learn">{tx("Back to Learn")}</Button>
-            {:else}<span class="note">{na < n ? n - na + " unanswered count as wrong" : "All answered"}</span><Button kind="pri" onclick={finish}>{tx("Finish the exam")}</Button>{/if}
+            {:else}<span class="note">{na < n ? tf("{0} unanswered count as wrong", n - na) : tx("All answered")}</span><Button kind="pri" onclick={finish}>{tx("Finish the exam")}</Button>{/if}
           </div>
         {/if}
         {#if !s && r?.pass}

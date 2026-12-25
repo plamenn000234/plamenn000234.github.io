@@ -40,6 +40,19 @@ export function spoons(name: string, g: number) {
   const fr = (x: number) => { const q = Math.max(1, Math.round(x * 4)), w = Math.floor(q / 4); return (w || "") + ["", "¼", "½", "¾"][q % 4]; };
   return t < 2.8 ? ` (≈ ${fr(t)} tsp)` : ` (≈ ${fr(Math.round((t / 3) * 2) / 2)} tbsp)`;
 }
+/** Vegetables and fruit in pieces for a home kitchen: " (≈ 2)", " (≈ 3 cloves)". Grams of one medium piece, trimmed. */
+const PIECE: [RegExp, number, string?][] = [
+  [/^garlic( cloves?)?$/, 5, "clove"], [/^celery( (stalks?|sticks?))?$/, 40, "stick"], [/^(red |white |yellow )?onions?$/, 120], [/^(banana )?shallots?$/, 35], [/^spring onions?$/, 15], [/^leeks?$/, 150], [/^carrots?$/, 80], [/^parsnips?$/, 120],
+  [/^((floury|waxy) )?potato(es)?$/, 150], [/^sweet potato(es)?$/, 260], [/^(ripe )?tomato(es)?$/, 110], [/^(red|green|yellow) peppers?$/, 150], [/^courgettes?$/, 200], [/^aubergines?$/, 270], [/^cucumbers?$/, 250], [/^((green|dessert) )?apples?$/, 165], [/^(bramley|cooking) apples?$/, 200], [/^pears?$/, 170], [/^(ripe )?bananas?$/, 115], [/^avocados?$/, 150], [/^mango(es)?$/, 250], [/^beetroots?$/, 150], [/^fennel( bulbs?)?$/, 230], [/^red chill(i|ies)$/, 15],
+];
+const CUT = /,? \(?(ripe|floury|waxy|peeled|fresh|raw|medium|firm|diced|finely diced|fine dice|chopped|finely chopped|sliced|finely sliced|thinly sliced|minced|crushed|grated|brunoise|julienne|rough cut|roughly chopped|halved|quartered|unpeeled|trimmed|net)\)?$/;
+export function vegPcs(name: string, g: number) {
+  let n = name.toLowerCase(); for (let i = 0; i < 3; i++) n = n.replace(CUT, "");
+  const x = PIECE.find(([re]) => re.test(n)); if (!x || !isFinite(g) || g <= 0) return "";
+  const k = g / x[1]; if (k < 0.2 || k > 24) return "";
+  const q = x[2] || k >= 4 ? Math.max(1, Math.round(k)) : Math.max(0.25, k < 0.4 ? 0.25 : Math.round(k * 2) / 2), w = Math.floor(q), t = (w || "") + (q - w === 0.5 ? "½" : q - w === 0.25 ? "¼" : "");
+  return ` (≈ ${t}${x[2] ? " " + x[2] + (q > 1 ? "s" : "") : ""})`;
+}
 /** "1 portion", "10 portions". */
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
 /** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */
@@ -93,20 +106,17 @@ export function fmtT(s: number) {
 }
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-/** Times in recipe steps ("simmer 20 min", "2–3 h"), for tap-to-start timers. */
-export const TM_RE = /(\d+(?:[.,]\d+)?|½)(?:\s*(?:–|-|to)\s*(\d+(?:[.,]\d+)?))?\s*(hours?|hrs?|h|minutes?|mins?|min|seconds?|secs?|sec|s)(?![\w])/g;
-export function tmSec(n: string, u: string) {
-  const v = n === "½" ? 0.5 : parseFloat(String(n).replace(",", "."));
-  if (/^h/.test(u)) return v * 3600;
-  if (/^m/.test(u)) return v * 60;
-  return v;
-}
+/** Times in recipe steps ("simmer 20 min", "2–3 h", "1½ hours", "1 h 30 min", "2 horas y media"), for tap-to-start timers. */
+const TN = String.raw`\d+(?:[.,]\d+)?[½¼¾]?|[½¼¾]`, TH = "hours?|hrs?|horas?|h", TM = "minutes?|minutos?|mins?", TS = "seconds?|segundos?|secs?|s";
+const TM_RE = new RegExp(String.raw`(?<![\d.,½¼¾])(${TN})(\s*(?:–|-|to|a|o|or)\s*(?:${TN}))?\s*(?:(${TH})(?![\p{L}\d])(?:(?:\s+(?:and|y))?\s+(?:(\d+)\s*(?:${TM})|(media))(?![\p{L}\d]))?|(${TM})(?![\p{L}\d])|(?:${TS})(?![\p{L}\d]))`, "gu");
+const FRAC: Record<string, number> = { "½": 0.5, "¼": 0.25, "¾": 0.75 };
+const tnum = (n: string) => (parseFloat(n.replace(",", ".")) || 0) + (FRAC[n.slice(-1)] || 0);
 /** Splits text into plain parts and timer parts. */
 export function timeParts(s: string): Array<{ t: string; sec?: number }> {
   const out: Array<{ t: string; sec?: number }> = [];
   let last = 0;
   for (const m of s.matchAll(TM_RE)) {
-    const sec = Math.round(tmSec(m[1], m[3]));
+    const sec = Math.round(tnum(m[1]) * (m[3] ? 3600 : m[6] ? 60 : 1)) + (m[2] ? 0 : Number(m[4]) || (m[5] ? 30 : 0)) * 60; // a range counts from its shorter end
     if (!sec || sec > 172800) continue;
     if (m.index! > last) out.push({ t: s.slice(last, m.index) });
     out.push({ t: m[0], sec });

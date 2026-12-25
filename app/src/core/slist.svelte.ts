@@ -4,12 +4,12 @@
 import { Persisted, KEYS } from "./store.svelte";
 import { api, ApiError, track } from "./cloud.svelte";
 import { byId } from "./catalog";
-import { appBase, fmtQU } from "./util";
+import { appBase } from "./util";
 import { toast } from "./ui.svelte";
 import { lang, t as tx } from "./i18n.svelte";
 import { buyText, prodName } from "./home";
 import { listDiff, listMerge, type ListState } from "./listdiff";
-import { home, onWeek, weekShop, wk } from "./weekState.svelte";
+import { home, onWeek, lineKey, weekShop, wk } from "./weekState.svelte";
 
 export type Line = [key: string, sec: number, name: string, amount: string];
 interface Answer { id: string; rev: number; same?: true; l: Line[]; own: string[]; done: string[]; w?: string }
@@ -24,15 +24,14 @@ export const listUrl = (id: string) => appBase() + "#list-" + id;
 
 /** The lines of this week as the other phone shows them: names and amounts in the language and measures of this one. */
 export function weekLines(): Line[] {
-  const { hs, lib } = weekShop(), out: Line[] = [];
-  hs.secs.forEach((x, i) => { for (const e of x) out.push(["h:" + e.k, i, prodName(e, lang.v), buyText(e, lang.v)]); });
-  lib.secs.forEach((x, i) => { for (const e of x) out.push(["b:" + e.name, i, e.name, fmtQU(e.q, e.unit).join(" ")]); });
+  const { hs } = weekShop(), out: Line[] = [];
+  hs.secs.forEach((x, i) => { for (const e of x) out.push([lineKey(e), i, prodName(e, lang.v), buyText(e, lang.v)]); });
   return out;
 }
 const mine = (l: Line[]): ListState => { const own = wk.v.own || [], ks = new Set([...l.map((x) => x[0]), ...own.map((n) => "o:" + n)]); return { own: [...own], done: wk.v.done.filter((k) => ks.has(k)) }; };
 const snap = (s: ListState): ListState => ({ own: [...s.own], done: [...s.done] });
 /** The week can be counted: the library is loaded and so are the home recipes. Half a list must never replace a whole one. */
-async function weekReady() { if (!wk.v.items.length) return true; if (!byId.size) return false; if (wk.v.items.some((x) => x.s) && !home.d) await home.load(); return true; }
+async function weekReady() { if (!wk.v.items.length) return true; if (!byId.size) return false; if (!home.d) await home.load(); return true; }
 
 /** Makes the link. Null when there is no connection. */
 export async function shareWeek(): Promise<string | null> {

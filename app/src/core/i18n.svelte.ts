@@ -1,6 +1,7 @@
 // Interface language: English (default) or Spanish. The Spanish words live in es.ts, loaded only when needed.
 // t("English text") returns the Spanish text when the app is in Spanish and a translation exists, else the English.
 // A device setting (cs-lang, outside bb-*): it is not part of backups or sync.
+import { region } from "./region";
 const K = "cs-lang";
 export type Lang = "en" | "es";
 function first(): Lang {
@@ -13,6 +14,8 @@ function load() { if (lang.v === "es" && !dict.v) import("./es").then((m) => { d
 load();
 export function setLang(l: Lang) { lang.v = l; try { localStorage.setItem(K, l); } catch {} load(); }
 export function t(s: string): string { return lang.v === "es" && dict.v ? dict.v[s] ?? s : s; }
+/** t() with values: tf("Temperature of {0}", name). The words around a name change their order in Spanish. */
+export const tf = (s: string, ...v: (string | number)[]) => t(s).replace(/\{(\d)\}/g, (_, i) => String(v[+i] ?? ""));
 /** t() for labels built from parts, as tools make them: "Leek, white and light green · 40 %", "3 days", "Medium (blush pink)".
  *  The whole text first, then each " · " part, then a leading number with the words after it. */
 export function tp(s: string): string {
@@ -27,8 +30,10 @@ export function tp(s: string): string {
   return s;
 }
 /** " (≈ ½ tsp)" from util.spoons, in the interface language. */
-export const spoonText = (s: string) => (lang.v === "es" ? s.replace("tbsp", "cda").replace("tsp", "cdta").replace("a pinch", "una pizca") : s);
+export const spoonText = (s: string) => (lang.v === "es" ? s.replace("tbsp", "cda").replace("tsp", "cdta").replace("a pinch", "una pizca").replace("clove", "diente").replace("stick", "rama") : s);
 /** Spanish writes weekdays in lower case; at the start of a line they take a capital. */
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-/** Locale for day and month names in the interface (numbers stay in the English kitchen format). */
-export const dloc = () => (lang.v === "es" ? "es-ES" : "en-GB");
+/** Locale for dates and hours in the interface: "24 December, 20:51", in the US "December 24, 8:51 PM". */
+export const dloc = () => (lang.v === "es" ? "es-ES" : region() === "us" ? "en-US" : "en-GB");
+/** A count for people: 8,734, in Spanish 8734 (a comma would read as a decimal there). The tools keep the English kitchen format. */
+export const nf = (n: number) => n.toLocaleString(dloc());
