@@ -43,7 +43,7 @@
   let by = $state(0), showMx = $state(false), arm = $state("");
   const groups = $derived.by(() => { void JSON.stringify(sup.v); return by ? supGroups(c) : []; });
   const dishes = $derived.by(() => { void JSON.stringify(o.lines); return orderDishes(); });
-  const bal = $derived.by(() => { void JSON.stringify(o); return menuBalance(o.lines.map((l) => ({ r: byId.get(l.id)!, portions: portions(l) })).filter((x) => x.r), Number(o.pax) || 0); });
+  const bal = $derived.by(() => { void JSON.stringify(o); return menuBalance(o.lines.map((l) => ({ r: byId.get(l.id)!, portions: portions(l) / (1 + (Number(o.reserve) || 0) / 100) })).filter((x) => x.r), Number(o.pax) || 0); });
   const AK = Object.keys(ALG).map(Number);
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
   function del(id: string, menu: boolean) {

@@ -7,6 +7,7 @@
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Board from "./Board.svelte";
+  import { ord } from "../core/kitchen.svelte";
   import { timers } from "../core/ui.svelte";
   import { cloud } from "../core/cloud.svelte";
   import { router } from "../core/router.svelte";
@@ -23,11 +24,12 @@
   const kid = $derived(kitchens.some((k) => k.id === cfg.k) ? cfg.k : "");
 
   /* this device's prep plan for today */
-  const today = new Date().toDateString();
+  let today = new Date().toDateString();
   let tasks = $state<Task[] | null>(null), cool = $state<{ id: string; food: string; at: number; first: boolean; max: number }[]>([]);
   let done = $state<Set<string>>((() => { try { const j = JSON.parse(localStorage.getItem(DONE) || "{}"); return new Set(j.d === today ? j.k : []); } catch { return new Set<string>(); } })());
   function tick(k: string) { const n = new Set(done); n.has(k) ? n.delete(k) : n.add(k); done = n; try { localStorage.setItem(DONE, JSON.stringify({ d: today, k: [...n] })); } catch {} }
   async function refresh() {
+    const d = new Date().toDateString(); if (d !== today) { today = d; done = new Set(); } // the tablet hangs on the wall all night: a new day starts with no ticks
     const S = await import("../core/shift");
     try { tasks = (await S.shiftTasks())?.tasks || []; } catch { tasks = []; }
     cool = S.coolDue();
@@ -69,7 +71,7 @@
       <h2>{tx("Today")}{#if !kid && tasks?.length}<small>{left} {tx("of")} {tasks.length} {tx("left")}</small>{/if}</h2>
       {#if kid}<Board id={kid} embed />
       {:else if tasks === null}<p class="note">{tx("Loading…")}</p>
-      {:else if !tasks.length}<p class="note big">{tx("No prep tasks for today. Plan an event in Kitchen and its prep plan shows here by day.")}</p>
+      {:else if !tasks.length}<p class="note big">{#if ord.v.lines.length && !ord.v.date}{tx("The order in Kitchen has no date yet. Set it and the prep tasks of the day show here.")} <a href="#kitchen">{tx("Open order")}</a>{:else}{tx("No prep tasks for today. Plan an event in Kitchen and its prep plan shows here by day.")}{/if}</p>
       {:else}<ul class="tl card">{#each tasks as x (x.k)}<li class:done={done.has(x.k)}><button onclick={() => tick(x.k)}><i class="ck">{#if done.has(x.k)}<Icon name="check" size={20} />{/if}</i><span><b>{x.dish}</b><small>{withF(tx(x.what))}</small></span><em class="num">{fmtG(x.g)}</em></button></li>{/each}</ul>{/if}
     </section>
     <section class="col side">

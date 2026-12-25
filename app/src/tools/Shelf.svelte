@@ -3,12 +3,15 @@
   // Shelf life and FIFO: use-by date from the made / opened date, the day dot colour and the label text.
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte";
   import { copyText } from "../core/ui.svelte";
+  import { day } from "../core/day.svelte"; import { untrack } from "svelte";
   let { s }: { s: any } = $props();
   // [name, days at 0–4 °C, note]: common kitchen practice; your HACCP plan decides
   const P: [string, number, string][] = [["Cooked meat and poultry", 3, ""], ["Cooked rice, grains, pasta", 1, "Cool fast: rice spores (B. cereus)"], ["Raw minced meat", 1, ""], ["Raw poultry", 2, ""], ["Raw red meat, whole cuts", 3, ""], ["Raw fish and seafood", 1, ""], ["Smoked or cured fish, opened", 3, ""], ["Stocks, soups, sauces", 3, ""], ["Hollandaise, béarnaise (warm)", 0, "Keep at 60 °C or use within 2 hours"], ["Mayonnaise and aioli, house made", 2, "Pasteurised yolks only"], ["Dressings, vinaigrette", 5, ""], ["Cut fruit and vegetables", 2, ""], ["Washed salad leaves", 1, ""], ["Desserts with cream or custard", 2, ""], ["Doughs, raw", 2, ""], ["Sous-vide, cooked and chilled in the bag", 5, "Chill to ≤ 3 °C within 90 min"], ["Defrosted raw meat or fish", 1, "Never refreeze raw"], ["Frozen (−18 °C) prepared food", 90, ""], ["Custom", -1, ""]];
   const DOT = [["Sunday", "#1B1F24"], ["Monday", "#2F6FEB"], ["Tuesday", "#F2C200"], ["Wednesday", "#D92D20"], ["Thursday", "#2F9E44"], ["Friday", "#8B5A2B"], ["Saturday", "#F76707"]];
   const iso = (t: Date) => t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
-  s.p ??= 0; s.d ??= iso(new Date()); s.cd ??= 3; s.n ??= ""; s.by ??= "";
+  s.p ??= 0; s.d ??= day.v; s.d0 ??= day.v; s.cd ??= 3; s.n ??= ""; s.by ??= "";
+  // The app stays open overnight: a label made this morning must not carry yesterday's date, unless the cook set the date by hand.
+  $effect(() => { const d = day.v; untrack(() => { if (s.d === s.d0) s.d = d; s.d0 = d; }); });
   const days = $derived(P[s.p][1] < 0 ? +s.cd || 0 : P[s.p][1]);
   const made = $derived(new Date((s.d || iso(new Date())) + "T12:00:00"));
   const use = $derived(new Date(made.getTime() + days * 864e5));

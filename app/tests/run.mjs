@@ -921,6 +921,16 @@ await test("region: US shows °F and oz next to °C and grams and FDA cooling; E
   assert(q.errors.length === 0, q.errors.join("; "));
 });
 
+await test("overnight: a shelf-life label starts the new day with today's date, a date set by hand stays", async () => {
+  const p = await page(); await p.clock.install({ time: new Date("2026-12-26T22:00:00") }); await p.clock.resume();
+  await p.goto(BASE + "#tool-shelf"); await p.waitForSelector("input[type=date]");
+  assert((await p.inputValue("input[type=date]")) === "2026-12-26", "the label does not start today");
+  await p.clock.setSystemTime(new Date("2026-12-27T07:00:00")); await p.evaluate(() => dispatchEvent(new Event("focus")));
+  await p.waitForFunction(() => document.querySelector("input[type=date]").value === "2026-12-27");
+  await p.fill("input[type=date]", "2026-12-25"); await p.clock.setSystemTime(new Date("2026-12-28T07:00:00")); await p.evaluate(() => dispatchEvent(new Event("focus"))); await p.waitForTimeout(400);
+  assert((await p.inputValue("input[type=date]")) === "2026-12-25", "a date set by hand was changed");
+  assert(!p.errors.length, p.errors.join());
+});
 await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
   const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
   const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });

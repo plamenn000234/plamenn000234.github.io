@@ -3645,4 +3645,5 @@ export const ES: Record<string, string> = {
 "No lesson on petits fours as a set.": "No hay una lección sobre los petits fours como conjunto.",
 "General health and environment topics are not covered.": "No se tratan los temas generales de salud y medio ambiente.",
 "pcs": "uds.",
+"The order in Kitchen has no date yet. Set it and the prep tasks of the day show here.": "El pedido de Cocina aún no tiene fecha. Ponla y aquí verás las tareas del día.",
 };
