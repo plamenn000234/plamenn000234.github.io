@@ -93,6 +93,21 @@ await test("recipe: add to my week, small batches show spoons", async () => {
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("recipe for other portions: pieces in the steps are counted, notes say they are for the full batch", async () => {
+  const p = await page(); await p.goto(BASE + "#r-cf920c6f?p=30"); await ready(p); await p.waitForSelector(".steps");
+  assert(/For 30 portions: 60 patties/.test(await p.locator(".steps").first().innerText()), "patties of a 30-portion batch not counted");
+  assert(/Full batch of 10:/.test(await p.locator(".body").innerText()), "batch note does not say what it is for");
+  await p.click(".scaler .qk button:has-text('10') >> nth=0"); assert(!/Full batch of|For \d+ portions:/.test(await p.locator(".body").innerText()), "notes left on the full batch");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("Spanish: results in tools use a decimal comma, an empty own collection says what to do", async () => {
+  const p = await page(); await p.goto(BASE); await p.evaluate(() => localStorage.setItem("cs-lang", "es")); await p.goto(BASE + "#tool-thaw"); await p.reload(); await ready(p);
+  await p.waitForFunction(() => /\d,\d días/.test(document.querySelector("main")?.innerText || document.body.innerText), null, { timeout: 8000 });
+  await p.goto(BASE + "#c-__mine"); await p.waitForSelector("text=Aún no tienes recetas propias");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("menu idea: format, suggest, lock, shuffle, swap, add to the order", async () => {
   const p = await page(); await p.goto(BASE + "#kitchen"); await ready(p);
   await p.click("text=Suggest a menu"); await p.waitForSelector("h1:has-text('Suggest a menu')");

@@ -85,7 +85,7 @@
       <p class="note">{tx("The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.")}{#if mine} {tx("Your best:")} {mine.s} {tx("of")} {mine.n}.{/if}</p>
       <ol class="qz">{#each qs as x, i}<li><b>{x.q}</b><small>{tx("Module")} {x.m.n} · {x.m.t}</small>
         <div class="opts">{#each shuf(x.o.length, week + i) as j}<button aria-pressed={wa[i] === j} onclick={() => (wa[i] = j)}>{x.o[j]}</button>{/each}</div></li>{/each}</ol>
-      <div class="acts"><Button kind="pri" icon="check" disabled={Object.keys(wa).length < qs.length} onclick={() => finishWeek(qs)}>{tx("Finish ·")} {Object.keys(wa).length} of {qs.length}</Button></div>
+      <div class="acts"><Button kind="pri" icon="check" disabled={Object.keys(wa).length < qs.length} onclick={() => finishWeek(qs)}>{tx("Finish ·")} {Object.keys(wa).length} {tx("of")} {qs.length}</Button></div>
     {:else}
       <section class="res card"><b class="num">{wdone}<small> / {qs.length}</small></b><p>{tx(wdone === qs.length ? "Perfect week." : wdone >= 8 ? "Strong result." : "Wrong answers go to Repeat mistakes.")}</p>
         <ol class="rev">{#each qs as x, i}<li class:bad={wa[i] !== x.a}><span>{x.q}</span><small>{x.o[x.a]}</small></li>{/each}</ol>
@@ -121,7 +121,7 @@
   {:else}
     {@const X = xp()}{@const rk = rank(X)}{@const n = BADGES.filter((b) => b.got()).length}
     <div class="head"><p class="eyebrow">{rk.name} · {nf(X)} {tx("XP")}</p><h1>{tx("Badges")}</h1></div>
-    <p class="note">{n} of {BADGES.length}{tx(". They come from lessons, tests, the card of the day, the weekly challenge, blitz and holiday packs.")}</p>
+    <p class="note">{n} {tx("of")} {BADGES.length}{tx(". They come from lessons, tests, the card of the day, the weekly challenge, blitz and holiday packs.")}</p>
     <div class="bgrid">{#each BADGES as b (b.id)}{@const ok = b.got()}<div class="bd" class:off={!ok}><i>{tx(b.mark)}</i><b>{tx(b.name)}</b><small>{tx(b.how)}</small></div>{/each}</div>
     <section class="sec card pad team"><b>{tx("Cook card")}</b><p class="note">{tx("A picture with your rank, XP, tests and badges for your CV or social media.")}</p>
       <label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} placeholder={tx("Your full name")} autocomplete="name" /></label>

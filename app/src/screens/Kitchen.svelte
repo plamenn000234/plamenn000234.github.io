@@ -105,7 +105,7 @@
           {/if}{/each}
         {:else}
           {#each groups as g}
-            <div class="sg"><h3>{g.s ? g.s.name : "No supplier"} · {g.items.length}</h3>
+            <div class="sg"><h3>{g.s ? g.s.name : tx("No supplier")} · {g.items.length}</h3>
               {#if g.s}<span class="sga"><a class="mini" href="https://wa.me/{supPhone(g.s.phone)}?text={encodeURIComponent(supText(g))}" target="_blank" rel="noopener">{tx("WhatsApp")}</a><a class="mini" href="viber://forward?text={encodeURIComponent(supText(g))}">{tx("Viber")}</a><button class="mini" aria-label={tf("Share the order for {0}", g.s.name)} onclick={() => shareText("Order for " + g.s!.name, supText(g))}><Icon name="share" size={15} /></button></span>{/if}</div>
             <ul>{#each g.items as it}<li class="si"><span>{it.name}{#if sup.v.list.length}<select aria-label={tf("Supplier for {0}", it.name)} value={sup.v.map[it.name] || ""} onchange={(e) => setSup(it.name, (e.target as HTMLSelectElement).value)}><option value="">{tx("Supplier…")}</option>{#each sup.v.list as x}<option value={x.id}>{x.name}</option>{/each}</select>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></li>{/each}</ul>
           {/each}

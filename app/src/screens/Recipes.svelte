@@ -152,6 +152,9 @@
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
     {:else if onlyFav && !favs.v.length}
       <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
+    {:else if arg === "c:__mine" && !q.trim() && !R.some((r) => r.f === mineFolder())}
+      <Empty art="fav" title={tx("No recipes of your own yet")}>{tx("Write your first tech card, or bring your cards from Excel.")}</Empty>
+      <div class="more"><a class="btn pri" href="#new"><Icon name="plus" size={16} /><span>{tx("New recipe")}</span></a></div>
     {:else}
       <Empty art="search" title={tx("Nothing found")}>{tx("Try another word or fewer filters.")}</Empty>
       <!-- a dish the library does not have: one tap writes to the chef with the search already in the mail -->

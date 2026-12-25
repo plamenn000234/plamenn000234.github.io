@@ -36,7 +36,7 @@
   {:else}
     <div class="af card pad">
       <b>{tx("Send to a cook")}</b>
-      <p class="note">{tx("The cook opens the link,")} {k[0] === "q" ? "takes the test and sends you the certificate" : "reads the lesson and tells you when it is done"}{tx(". No account needed.")}</p>
+      <p class="note">{tx("The cook opens the link,")} {tx(k[0] === "q" ? "takes the test and sends you the certificate" : "reads the lesson and tells you when it is done")}{tx(". No account needed.")}</p>
       <div class="g2">
         <label class="tf"><span>{tx("Your name")}</span><input bind:value={by} placeholder={tx("e.g. Chef Ivan")} autocomplete="name" maxlength="60" /></label>
         <label class="tf"><span>{tx("Due")}</span><select bind:value={days}><option value={0}>{tx("No date")}</option><option value={1}>{tx("Tomorrow")}</option><option value={3}>{tx("In 3 days")}</option><option value={7}>{tx("In a week")}</option><option value={14}>{tx("In 2 weeks")}</option></select></label>
@@ -45,7 +45,7 @@
     </div>
   {/if}
 {:else if tk}
-  <div class="ban"><span>{tx("From")} <b>{tk.by}</b>{tk.due ? " · due " + dueTxt(tk.due) : ""}</span>
+  <div class="ban"><span>{tx("From")} <b>{tk.by}</b>{tk.due ? " · " + tx("due") + " " + dueTxt(tk.due) : ""}</span>
     {#if done}<Button small kind="pri" icon="share" onclick={() => sendBack(k)}>{k[0] === "q" ? "Send certificate" : "Tell " + tk.by}</Button>{/if}</div>
 {/if}
 <style>

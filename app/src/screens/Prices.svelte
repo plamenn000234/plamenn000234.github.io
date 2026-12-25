@@ -67,7 +67,7 @@
     <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Search products, e.g. butter")} aria-label={tx("Search products")} autocomplete="off" /></label></div>
   <div class="group">
     {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = prices.v[p[0]]}
-      <label class="pr"><span><b>{p[0]}</b><small>{D.sections[p[1]]}</small></span>
+      <label class="pr"><span><b>{p[0]}</b><small>{tx(D.sections[p[1]])}</small></span>
         <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={typeof v === "number" ? v : ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Price per") + " " + p[2] + ": " + p[0]} /><i>/ {p[2]}</i>
           <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packs.v[p[0]] ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Pack size in") + " " + p[2] + ": " + p[0]} /></span></label>
     {:else}<p class="pr muted">{tx("No products match.")}</p>{/each}
@@ -86,7 +86,8 @@
   .pr { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; }
   .pr > span:first-child { display: grid; min-width: 0; } .pr b { font-weight: 500; font-size: 15px; } .pr small { font-size: 12px; color: var(--muted); }
   .in { display: flex; align-items: center; gap: 6px; flex: none; } .in i { font-style: normal; font-size: 13px; color: var(--muted); }
-  .in input.pk { width: 62px; font-size: 14px; }
+  .in input.pk { width: 64px; padding: 9px 8px; font-size: 14px; appearance: textfield; }
+  .in input.pk::-webkit-inner-spin-button { display: none; }
   .in input { width: 88px; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 10px; font-size: 16px; text-align: right; outline: none; font-variant-numeric: tabular-nums; }
   .in input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
 </style>
