@@ -2,12 +2,12 @@
   // Menu ideas for an event (Plamen 17.12.2026, interface option A with the ready formats of B):
   // the brief (format, service, guests, cuisine, dishes per course, who needs what) -> a menu from the library,
   // with lock, swap and shuffle, the menu balance, and one tap into the Kitchen order.
-  import { t as tx, tp } from "../core/i18n.svelte";
+  import { t as tx, lang } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
   import Dish from "../ui/Dish.svelte";
-  import { R } from "../core/catalog";
+  import { R, dishPic } from "../core/catalog";
   import { CUISINES } from "../core/constants";
   import { FORMATS, SLOTS, SLOT_NAME, shownName, type Slot, type Need } from "../core/menuIdea";
   import { mi, saveBrief, useFormat, make, swapAt, toggleLock, clearIdea, picks } from "../core/menuState.svelte";
@@ -38,7 +38,8 @@
   const fmt = $derived(FORMATS.find((f) => f.id === mi.fmt));
   const cuiName = (c: number) => (c === -2 ? "Chef's pick" : c === -1 ? "International mix" : CUISINES[c]);
   const ideaCui = $derived.by(() => { if (b.cui !== -2) return b.cui; const c = new Map<number, number>(); for (const p of P) if (p.r.tg[2] >= 0) c.set(p.r.tg[2], (c.get(p.r.tg[2]) || 0) + 1); return [...c].sort((x, y) => y[1] - x[1])[0]?.[0] ?? -1; });
-  const title = $derived((ideaCui >= 0 ? CUISINES[ideaCui] + " " : "") + (fmt ? fmt.name.charAt(0).toLowerCase() + fmt.name.slice(1) : b.style === "plated" ? "plated menu" : b.style === "canape" ? "reception" : "buffet"));
+  const kind = $derived(tx(fmt ? fmt.name : b.style === "plated" ? "Plated menu" : b.style === "canape" ? "Reception" : "Buffet"));
+  const title = $derived(ideaCui < 0 ? kind : lang.v === "es" ? kind + ": " + tx(CUISINES[ideaCui]) : CUISINES[ideaCui] + " " + kind.charAt(0).toLowerCase() + kind.slice(1));
   let confirm = $state(false);
 
   function setCount(s: Slot, d: number) { b.counts[s] = Math.max(0, Math.min(12, (b.counts[s] || 0) + d)); mi.fmt = ""; saveBrief(); }
@@ -61,7 +62,7 @@
     toast.show(tx("Heard. Menu added to the order"), "heard");
     router.go("#kitchen");
   }
-  const tags = (r: (typeof P)[number]["r"]) => [r.diet === 2 ? "VG" : r.diet === 1 ? "V" : "", r.algs.includes(1) ? "" : "no gluten", r.pg ? r.pg + " " + (r.pu || "g") : ""].filter(Boolean).join(" · ");
+  const tags = (r: (typeof P)[number]["r"]) => [r.diet === 2 ? "VG" : r.diet === 1 ? "V" : "", r.algs.includes(1) ? "" : tx("no gluten"), r.pg ? r.pg + " " + (r.pu || "g") : ""].filter(Boolean).join(" · ");
 </script>
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
@@ -89,14 +90,14 @@
     </div>
     <div class="go"><Button kind="pri" disabled={!total} onclick={go}>{tx("Suggest a menu")} · <span class="num">{total}</span> {tx(total === 1 ? "dish" : "dishes")}</Button></div>
   {:else}
-    <div class="head"><h1>{tx("Menu idea")}</h1><p class="note">{tp(title.charAt(0).toUpperCase() + title.slice(1))} · <b class="num">{b.pax}</b> {tx("guests")} · <b class="num">{P.length}</b> {tx(P.length === 1 ? "dish" : "dishes")}</p></div>
+    <div class="head"><h1>{tx("Menu idea")}</h1><p class="note">{(title.charAt(0).toUpperCase() + title.slice(1))} · <b class="num">{b.pax}</b> {tx("guests")} · <b class="num">{P.length}</b> {tx(P.length === 1 ? "dish" : "dishes")}</p></div>
     <div class="tb"><Button small icon="shuffle" onclick={reshuffle}>{tx("Shuffle the rest")}</Button><small class="muted">{mi.locked.length ? tx("Locked dishes stay") : tx("Lock the dishes you want to keep")}</small></div>
     <div class="grps">
       {#each groups as g (g.s)}
         <section class="card grp"><h2>{tx(SLOT_NAME[g.s])}<small class="num">{g.items.length}</small></h2>
           {#each g.items as p (p.r.id)}{@const lk = mi.locked.includes(p.r.id)}
             <div class="it">
-              <Dish kind={p.r.ty[1]} size={36} />
+              <Dish kind={dishPic(p.r)} size={36} />
               <a href="#r-{p.r.id}"><b>{shownName(p.r, R)}</b><small>{tags(p.r)}</small></a>
               <button class="ib" class:on={lk} aria-pressed={lk} aria-label={tx(lk ? "Unlock" : "Lock") + " " + p.r.t} onclick={() => toggleLock(p.r.id)}><Icon name="lock" size={18} /></button>
               <button class="ib" aria-label={tx("Swap") + " " + p.r.t} disabled={lk} onclick={() => swapOne(p.i)}><Icon name="swap" size={18} /></button>
@@ -107,7 +108,7 @@
     </div>
     {#if mi.notes.length || bal.length}
       <section class="card pad bal" aria-label={tx("Menu balance")}><p class="eyebrow">{tx("Menu balance")}</p>
-        <ul>{#each mi.notes as n}<li class="warn"><Icon name="close" size={15} /><span>{tp(n)}</span></li>{/each}{#each bal as x}<li class:warn={!x.ok}><Icon name={x.ok ? "check" : "close"} size={15} /><span>{tx(x.t)}</span></li>{/each}</ul>
+        <ul>{#each mi.notes as n}<li class="warn"><Icon name="close" size={15} /><span>{n}</span></li>{/each}{#each bal as x}<li class:warn={!x.ok}><Icon name={x.ok ? "check" : "close"} size={15} /><span>{x.t}</span></li>{/each}</ul>
       </section>
     {/if}
     {#if confirm}

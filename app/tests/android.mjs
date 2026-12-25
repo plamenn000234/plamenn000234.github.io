@@ -18,10 +18,11 @@ const [RID, RNAME] = idx.r[0];
 let fails = 0;
 async function test(name, fn) {
   // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
-  if (page?.isClosed()) { try { await sleep(3000); page = await connect(); } catch {} }
+  if (page?.isClosed()) { try { await sleep(3000); page = await connect(running() ? undefined : start()); } catch {} }
   try { await Promise.race([fn(), sleep(150000).then(() => { throw new Error("took over 150 s"); })]); console.log("ok   " + name); }
-  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
+  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); if (/closed/.test(String(e))) console.log(diag()); }
 }
+const running = () => { try { return !!adb(`shell pidof ${PKG}`).trim(); } catch { return false; } };
 function check(ok, msg) { if (!ok) throw new Error(msg); }
 
 // Playwright's Android support talks to the app's WebView over adb (debug builds allow it)
@@ -49,6 +50,7 @@ async function connect(fresh) {
 function diag() {
   let out = "";
   try { out += "pid: " + adb(`shell pidof ${PKG}`) + "\n"; } catch { out += "app not running\n"; }
+  try { out += adb("logcat -b crash -d -t 60"); } catch {}
   try { out += adb("logcat -d -t 400").split("\n").filter((l) => /AndroidRuntime|Capacitor|chromium|FATAL|chefsheet/i.test(l)).slice(-40).join("\n"); } catch {}
   return out;
 }
@@ -163,7 +165,7 @@ await test("new tech cards from the server: downloaded in the background, used f
   try {
     adb("reverse tcp:8799 tcp:8799");
     net(true); await sleep(3000);
-    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); location.hash = "#settings-offline"; });
+    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); localStorage.setItem("cs-data-check", String(Date.now())); location.hash = "#settings-offline"; });
     await page.getByText("Check for new tech cards").click();
     await page.waitForFunction(() => /New tech cards are ready/.test(document.body.innerText), null, { timeout: 60000 });
     check(hits === 2, "downloaded " + hits + " files, expected only the 2 that changed");
@@ -327,6 +329,20 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
 });
 adb("shell wm size reset"); adb("shell wm density reset"); adb("shell settings put system font_scale 1.0"); await sleep(2000);
 try { page = await connect(start()); } catch {}
+
+// Play Services restarts by itself (an update, low memory). Android then ends every app that is reading from one of its providers
+// at that moment. The WebView's own reading is off here (see the top), so this shows whether our side of the app reads anything.
+await test("Google Play Services restarts while the app opens: the app stays", async () => {
+  page = await connect(start()); const pid = () => { try { return adb(`shell pidof ${PKG}`).trim(); } catch { return "gone"; } };
+  for (let round = 0; round < 4; round++) {
+    adb(`shell am force-stop ${PKG}`); adb("logcat -c"); adb(`shell am start -W -n ${PKG}/.MainActivity`); const was = pid();
+    if (!round) { await sleep(1500); check(adb("logcat -d").includes("COMMAND-LINE FLAGS"), "the WebView did not read its flags"); }
+    for (let i = 0; i < 8; i++) { adb("shell am force-stop com.google.android.gms"); await sleep(400); }
+    const why = adb("logcat -d -s ActivityManager:I").split("\n").filter((l) => l.includes("Killing") && l.includes(PKG)).join(" ");
+    check(pid() === was, `round ${round + 1}: the app was closed. ${why.slice(0, 300)}`);
+  }
+  page = await connect(start());
+});
 
 await test("screenshots to look at (orange status bar, light bottom)", async () => {
   await page.screenshot({ path: "cap-shots/final.png" });

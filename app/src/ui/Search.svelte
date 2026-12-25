@@ -10,9 +10,11 @@
   import { LD, loadLearn } from "../core/learn";
   import { fold } from "../core/util";
   import { router } from "../core/router.svelte";
+  import { Typed } from "../core/typed.svelte";
   import { backClose } from "../core/backstack";
   let { open = $bindable() }: { open: boolean } = $props();
-  let q = $state(""), el: HTMLInputElement | undefined = $state();
+  const find = new Typed(), q = $derived(find.q);
+  let el: HTMLInputElement | undefined = $state();
   let learnReady = $state(LD.ready);
   $effect(() => { if (open) { setTimeout(() => el?.focus(), 30); if (!LD.ready) loadLearn().then(() => (learnReady = true)).catch(() => {}); } });
   const toks = $derived(fold(q).split(/\s+/).filter((t) => t.length > 1));
@@ -22,14 +24,14 @@
     for (const m of LD.mods) for (const l of m.L) if (toks.every((k) => fold(l.t + " " + l.k + " " + m.t).includes(k))) out.push({ id: l.id, t: l.t, m: m.t });
     return out.slice(0, 5); });
   const gloss = $derived.by(() => { learnReady; if (!toks.length || !LD.ready) return []; return LD.gloss.flatMap(([, rows]) => rows).filter((r) => toks.every((k) => r.some((c) => fold(c).includes(k)))).slice(0, 4); });
-  function close() { open = false; q = ""; }
+  function close() { open = false; find.clear(); }
   $effect(() => { router.hash; close(); });
   $effect(() => { if (open) return backClose(close); });
 </script>
 {#if open}
   <div class="scrim" onclick={close} role="presentation"></div>
   <div class="panel" role="dialog" aria-label={tx("Search")}>
-    <div class="bar"><Icon name="search" size={18} /><input bind:this={el} bind:value={q} type="search" placeholder={tx("Salt, brine, risotto, braise…")} autocomplete="off" onkeydown={(e) => e.key === "Escape" && close()} /><button onclick={close} aria-label={tx("Close search")}><Icon name="close" /></button></div>
+    <div class="bar"><Icon name="search" size={18} /><input bind:this={el} bind:value={find.text} oninput={find.type} onchange={find.now} type="search" placeholder={tx("Salt, brine, risotto, braise…")} autocomplete="off" onkeydown={(e) => e.key === "Escape" && close()} /><button onclick={close} aria-label={tx("Close search")}><Icon name="close" /></button></div>
     <div class="res">
       {#if who.home && toks.length}<HomeHits {q} alt={res.q} small />{/if}
       {#if tools.length}<h4 class="eyebrow">{tx("Tools")}</h4><div class="tl">{#each tools as t}<a href="#tool-{t.id}"><Icon name={t.icon} size={22} /><span><b>{tx(t.name)}</b><small>{tx(t.desc)}</small></span></a>{/each}</div>{/if}

@@ -2,10 +2,10 @@
   import { t as tx, lang } from "../core/i18n.svelte";
   // For someone cooking at home: the plain-word home dishes come before the tech cards, in a search and in "What can I cook?".
   import Icon from "./Icon.svelte";
-  import { ROOT, pickMatch, type Pick } from "../core/catalog";
+  import { ROOT, homeHits, pickMatch, type Pick } from "../core/catalog";
   import { minText } from "../core/cardinfo";
   import { homeTime, loc } from "../core/home";
-  import { findHome, homeHave, queryWords } from "../core/homeFind";
+  import { homeHave, queryWords } from "../core/homeFind";
   import { fits } from "../core/eat";
   import { eat, home } from "../core/weekState.svelte";
   let { q = "", alt = null, picks, note, small = false }: { q?: string; /** the words the library was searched with when nothing had all of them; "" = any dinner */ alt?: string | null; /** what is in the fridge, for "What can I cook?" */ picks?: Pick[]; note?: (h: { hit: number; miss: number }) => string; small?: boolean } = $props();
@@ -13,9 +13,9 @@
   const hits = $derived.by(() => {
     const d = home.d; if (!d) return [];
     const mine = Object.entries(d.r).filter(([, h]) => fits(h, eat.v)); if (picks) return homeHave(mine, picks.map(pickMatch)).map((x) => ({ id: x.id, uses: [note!(x)] }));
-    const hits = queryWords(q).length ? findHome(mine, q, lang.v) : [];
+    const hits = queryWords(q).length ? homeHits(mine, q, lang.v) : [];
     if (hits.length || alt === null) return hits;
-    return alt ? findHome(mine, alt, lang.v) : d.sets.flatMap((s) => s.r.filter((id) => d.r[id] && fits(d.r[id], eat.v))).map((id) => ({ id, uses: [] }));
+    return alt ? homeHits(mine, alt, lang.v) : d.sets.flatMap((s) => s.r.filter((id) => d.r[id] && fits(d.r[id], eat.v))).map((id) => ({ id, uses: [] }));
   });
   const N = 3;
 </script>

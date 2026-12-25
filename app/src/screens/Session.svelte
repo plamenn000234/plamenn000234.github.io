@@ -45,7 +45,8 @@
   let now = $state(Date.now());
   $effect(() => { const t = setInterval(() => (now = Date.now()), 30000); return () => clearInterval(t); });
   const ready = $derived(new Date(now + (S.total - (cur?.at ?? 0)) * 6e4).toLocaleTimeString(dloc(), { hour: "2-digit", minute: "2-digit" }));
-  $effect(() => { if (i >= 0 && i < S.jobs.length) return keepAwake(); });
+  const cooking = $derived(i >= 0 && i < S.jobs.length);
+  $effect(() => { if (!cooking) return; const off = keepAwake(); document.documentElement.classList.add("stepping"); return () => { off(); document.documentElement.classList.remove("stepping"); }; });
   function done(timer: boolean) {
     if (!cur) return; haptic(12);
     // this dish goes on: its timer that has rung is dealt with
@@ -61,7 +62,7 @@
   {:else if list.length}
   <div class="mast"><a class="bk" href={id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(id ? "The set" : "My week")}</a>
     {#if i < 0}<h1>{tx("Cooking plan")}</h1><p class="note">{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}. {tx("One cook, one oven, up to four pots.")}</p>
-    {:else if cur}<h1>{tx("Step")} {i + 1} <i>/ {S.jobs.length}</i></h1><p class="note">{tx("Ready around")} {ready}</p>
+    {:else if cur}<div class="hd1"><h1>{tx("Step")} {i + 1} <i>/ {S.jobs.length}</i></h1><p class="note">{tx("Ready around")} {ready}</p></div>
     {:else}<h1>{tx("All cooked")}</h1>{/if}<TimerRow /></div>
 
   <div class="duo">
@@ -76,8 +77,8 @@
       <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
       {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}<li><span>{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></li>{/each}</ul>{/if}
       {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withUS(heat(i) + " °C")}</p>{/if}
-      <div class="ab">{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button><Button onclick={() => done(false)}>{tx("Done, no timer")}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}
-        {#if i > 0}<button class="un" onclick={() => set(i - 1)}>{tx("Step back")}</button>{/if}</div>
+      {#if cur.wait >= 3}<button class="un nt" onclick={() => done(false)}>{tx("Done, no timer")}</button>{/if}
+      <div class="ab">{#if i > 0}<button class="bs" aria-label={tx("Step back")} onclick={() => set(i - 1)}><Icon name="back" size={22} /></button>{/if}{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}</div>
     </section>{/key}
   {:else}
     <section class="ticket hang st0"><p>{tx("Cool the pots within 2 hours: spread the food in shallow boxes, lids off until it stops steaming.")}</p><p>{tx("Two days go in the fridge, later evenings in the freezer. Write the day on every box.")}</p>
@@ -99,7 +100,9 @@
   .free { display: flex; align-items: center; gap: 8px; color: var(--ok); font-weight: 600; } .who { display: flex; align-items: center; gap: 10px; margin: -6px 0 -8px; } .who b { font: 800 25px/1 var(--f-mark); }
   .big { font-size: 21px; line-height: 1.42; } .use { box-shadow: inset 0 1px 0 var(--line); } .use li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); font-size: 16px; } .use b { white-space: nowrap; } .use small { font-weight: 500; }
   .heat { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
-  .ab { display: flex; flex-wrap: wrap; gap: 10px; } .ab :global(.btn.pri) { flex: 1 1 200px; } .un { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+  /* the next step is always in reach: the row sticks to the bottom of the screen while the ticket is longer than it */
+  .ab { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; margin: -6px -20px -22px; padding: 10px 20px calc(var(--sab) + 14px); background: var(--surface); box-shadow: 0 -1px 0 var(--line); } .ab :global(.btn.pri) { flex: 1 1 auto; min-width: 0; } .bs { flex: none; width: 54px; min-height: 54px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); }
+  .hd1 { display: grid; gap: 8px; } @media (max-width: 699px) { .hd1 { grid-template-columns: minmax(0, auto) auto; align-items: baseline; justify-content: space-between; } .hd1 h1 { font-size: 40px; } .hd1 .note { text-align: right; } } .un { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; justify-self: start; } .nt { margin: -8px 0; }
   ol { max-width: 760px; } ol li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); } .t { font: 700 15px/1.5 var(--f-num); color: var(--muted); } ol b { font: 600 15.5px var(--f-display); } ol p { font-size: 15px; color: var(--ink-2); } ol small { display: block; margin-top: 2px; } .hh { color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { .nowt { animation: none; } }
 </style>

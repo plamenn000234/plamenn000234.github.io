@@ -69,6 +69,12 @@
 <style>
   .day ul { min-width: 0; } .day li { display: flex; align-items: center; gap: 8px; min-width: 0; } .day li > button:first-child { flex: 1 1 0; width: auto; min-width: 0; }
   .day li .mb { flex: none; width: auto; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 12.5px; padding: 6px 11px; box-shadow: none; text-decoration: none; }
+  /* on a phone the switch goes under the task, so the task keeps the whole width */
+  @media (max-width: 480px) {
+    .day li:has(.mb) { flex-wrap: wrap; gap: 0; box-shadow: inset 0 -1px 0 var(--hair); padding-bottom: 10px; }
+    .day li:has(.mb) > button:first-child { flex: 1 1 100%; box-shadow: none; padding-bottom: 6px; }
+    .day li .mb { min-height: 36px; }
+  }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .pd { padding: 18px 20px 14px; margin-top: 14px; display: grid; }
   .pd h2 { font-size: 19px; } .pd h2 a { color: var(--ink); }

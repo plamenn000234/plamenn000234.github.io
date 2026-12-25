@@ -21,10 +21,10 @@
   <div class="g2"><Field label={tx("Sugar")} unit="g" bind:value={s.su} /><Field label={tx("Water")} unit="g" bind:value={s.wa} /></div>
   <Outs items={[["Brix of the syrup", f1(brix), "°Bx"]]} />
 {:else if s.m === 1}
-  <table class="tb"><thead><tr><th>{tx("Stage")}</th><th>°C</th><th>{tx("Use")}</th></tr></thead><tbody>{#each STAGES as [n, t, u]}<tr><td><b>{n}</b></td><td class="num">{t}</td><td>{u}</td></tr>{/each}</tbody></table>
+  <table class="tb"><thead><tr><th>{tx("Stage")}</th><th>°C</th><th>{tx("Use")}</th></tr></thead><tbody>{#each STAGES as [n, t, u]}<tr><td><b>{tx(n)}</b></td><td class="num">{t}</td><td>{tx(u)}</td></tr>{/each}</tbody></table>
   <p class="note">{tx("Wash the sides of the pan with a wet brush to stop crystals; stop stirring once it boils. Use a calibrated probe; at altitude subtract 1 °C per 300 m.")}</p>
 {:else}
-  <table class="tb"><thead><tr><th>{tx("Chocolate")}</th><th>{tx("Melt °C")}</th><th>{tx("Cool to °C")}</th><th>{tx("Work at °C")}</th></tr></thead><tbody>{#each CH as [n, a, b, c]}<tr><td><b>{n}</b></td><td class="num">{a}</td><td class="num">{b}</td><td class="num">{c}</td></tr>{/each}</tbody></table>
+  <table class="tb"><thead><tr><th>{tx("Chocolate")}</th><th>{tx("Melt °C")}</th><th>{tx("Cool to °C")}</th><th>{tx("Work at °C")}</th></tr></thead><tbody>{#each CH as [n, a, b, c]}<tr><td><b>{tx(n + " chocolate")}</b></td><td class="num">{a}</td><td class="num">{b}</td><td class="num">{c}</td></tr>{/each}</tbody></table>
   <p class="note">{tx("Seeding: melt ⅔, add ⅓ finely chopped tempered chocolate and stir down to working temperature. Test on a knife tip: glossy and set in 3–5 minutes at 20 °C. Follow the curve on the pack when it differs.")}</p>
 {/if}
 <style> .tb { width: 100%; border-collapse: collapse; } .tb th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 4px; } .tb td { padding: 9px 4px; box-shadow: inset 0 -1px 0 var(--hair); font-size: 14.5px; } .tb .num { white-space: nowrap; font-weight: 600; } </style>

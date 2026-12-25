@@ -8,7 +8,7 @@
   import AddDish from "./AddDish.svelte";
   import SwapSheet from "./SwapSheet.svelte";
   import PickSheet from "./PickSheet.svelte";
-  import { D, R, type Recipe } from "../core/catalog";
+  import { D, R, type Recipe, dishPic } from "../core/catalog";
   import { toast } from "../core/ui.svelte";
   import { loc, homeTime } from "../core/home";
   import { cardFits, fits, options, sides } from "../core/eat";
@@ -50,7 +50,7 @@
 </script>
 {#if list.length}<div class="lines">{#each list as { r, days } (r.id)}{@const [n1, n2] = plainName(r)}{@const kit = weekKit(r)}{@const sd = sideOf(d, w, r.id)}
   <div class="ln card">
-    <div class="lt"><Dish kind={r.ty[1]} art={r.home?.art} size={64} /><a href={r.home ? `#h-${r.home.k}?p=${days.length * w.people}` : `#r-${r.id}?p=${days.length * w.people}`}><b>{n1}</b>{#if n2}<small>{n2}</small>{/if}</a>
+    <div class="lt"><Dish kind={dishPic(r)} art={r.home?.art} size={64} /><a href={r.home ? `#h-${r.home.k}?p=${days.length * w.people}` : `#r-${r.id}?p=${days.length * w.people}`}><b>{n1}</b>{#if n2}<small>{n2}</small>{/if}</a>
       <button class="x" aria-label="{tx('Remove')} {n1}" onclick={() => remove(r)}><Icon name="close" size={16} /></button></div>
     <div class="dy">{#each days as x (x)}<DayDot date={dayOf(w.start, x)} size={30} />{/each}<button class="lk" aria-expanded={open === r.id} onclick={() => (open = open === r.id ? "" : r.id)}>{tx(open === r.id ? "Close" : "Change days")}</button></div>
     {#if open === r.id}<div class="dd" role="group" aria-label={tx("Evenings")}>{#each DAYS as x (x)}<button aria-pressed={days.includes(x)} class:dk={[2, 6].includes(dayOf(w.start, x).getDay())} style:--c="var(--d{dayOf(w.start, x).getDay()})" onclick={() => day(r.id, x)}>{dayName(w.start, x)}</button>{/each}</div>{#if d?.r[r.id]}<button class="lk pc" onclick={() => setHome(r.id, !r.home)}>{tx(r.home ? "Use the professional card" : "Use the plain home recipe")}</button>{/if}{/if}

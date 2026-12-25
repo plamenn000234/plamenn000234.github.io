@@ -39,7 +39,14 @@ export async function getData(path: string, fresh = false): Promise<Response> {
 
 export interface Refresh { checked: boolean; v?: string; changed?: number; error?: string }
 /** In the background, at most every 6 hours, not on mobile data or Data Saver: download changed files for the next start. */
+let going: Promise<Refresh> | null = null;
+/** One check at a time: a tap on "Check for new tech cards" during the background check waits for it, nothing is downloaded twice. */
 export async function refreshData(force = false): Promise<Refresh> {
+  if (going) { const r = await going; if (r.checked || !force) return r; }
+  const run = check(force); going = run;
+  try { return await run; } finally { if (going === run) going = null; }
+}
+async function check(force: boolean): Promise<Refresh> {
   if (!builtIn()) return { checked: false };
   try {
     const c: any = (navigator as any).connection;

@@ -2,15 +2,17 @@
   import { t as tx, tp } from "../core/i18n.svelte";
   import Dish from "./Dish.svelte";
   import Icon from "./Icon.svelte";
-  import { D, type Recipe } from "../core/catalog";
+  import { D, type Recipe, dishPic } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { favs } from "../core/kitchen.svelte";
+  import { who } from "../core/who.svelte";
   import { por } from "../core/util";
-  // dense: long lists (a collection, search results) drop the dish mark, so 7–8 cards fit on a phone screen
+  // dense: long lists (a collection, search results) drop the dish mark, so 7–8 cards fit on a phone screen;
+  // home cooks choose by eye and keep a small one
   let { r, hint = "", dense = false }: { r: Recipe; hint?: string; dense?: boolean } = $props();
 </script>
 <a class="row" class:dense href="#r-{r.id}">
-  {#if !dense}<Dish kind={r.ty[1]} size={56} />{/if}
+  {#if !dense || who.home}<Dish kind={dishPic(r)} size={dense ? 44 : 56} />{/if}
   <span class="tx">
     {#if hint}<small class="hint">{hint}</small>{/if}
     <b>{r.t}</b>

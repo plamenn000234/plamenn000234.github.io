@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // One holiday pack: the hero, then its recipes by course, then links to the related collections.
   import SeasonCard from "../ui/SeasonCard.svelte";
   import RecipeRow from "../ui/RecipeRow.svelte";
@@ -33,19 +33,19 @@
 </script>
 <div class="page">
   <a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a>
-  <div class="head"><h1>{s ? s.name : tx("Holiday pack")}</h1></div>
+  <div class="head"><h1>{s ? tx(s.name) : tx("Holiday pack")}</h1></div>
   {#if !s}<Empty art="search" title={tx("This pack is not here")}>{tx("It may have ended. Holiday packs come back every season.")}</Empty>
   {:else}
     <SeasonCard {s} link={false} />
     {#each s.secs as [t, ids]}
       {@const rs = ids.map((x) => byId.get(x)).filter(Boolean)}
-      {#if rs.length}<section class="sec"><div class="sec-h"><h2>{t}</h2><span class="note">{rs.length}</span></div>
+      {#if rs.length}<section class="sec"><div class="sec-h"><h2>{tx(t)}</h2><span class="note">{rs.length}</span></div>
         <div class="list group">{#each rs as r (r!.id)}<RecipeRow r={r!} />{/each}</div></section>{/if}
     {/each}
-    {#if s.menu}<section class="sec"><div class="sec-h"><h2>{tx("Gala menu")}</h2><span class="note">{s.menu.lines.length} courses</span></div>
+    {#if s.menu}<section class="sec"><div class="sec-h"><h2>{tx("Gala menu")}</h2><span class="note">{tf("{0} courses", s.menu.lines.length)}</span></div>
       <div class="card menu">
         <ol>{#each s.menu.lines as [c, rid]}{@const r = byId.get(rid)}{#if r}<li><small>{c}</small><a href="#r-{r.id}"><b>{generic(r.t) && r.s ? r.s.replace(/^\d+ [A-Za-z-]+ · /, "") : r.t}</b>{#if r.s && !generic(r.t)}<span>{r.s}</span>{/if}</a></li>{/if}{/each}</ol>
-        <div class="ma"><Button kind="pri" icon="plus" onclick={() => useMenu(s)}>{arm ? "Tap again to replace the order" : "Use as my order"}</Button><span class="note">{tx("Then set the guests: grams and the shopping list follow.")}</span></div>
+        <div class="ma"><Button kind="pri" icon="plus" onclick={() => useMenu(s)}>{tx(arm ? "Tap again to replace the order" : "Use as my order")}</Button><span class="note">{tx("Then set the guests: grams and the shopping list follow.")}</span></div>
       </div></section>{/if}
     {#if s.plan?.length}<section class="sec"><div class="sec-h"><h2>{tx("Prep timeline")}</h2></div>
       <ol class="plan card">{#each s.plan as [w, t]}<li><b>{w}</b><span>{t}</span></li>{/each}</ol></section>{/if}
@@ -59,7 +59,7 @@
           {#if res != null}<span class="res" class:pass={res >= 80}>{res} %{" · " + tx(res >= 80 ? "season badge earned" : "80 % to pass")}</span>{/if}</div>
       </div></section>{/if}
     {#if s.links?.length}<section class="sec"><div class="sec-h"><h2>{tx("More for the season")}</h2></div>
-      <div class="list group">{#each s.links as [t, x, h]}<a class="lk" href={h}><span><b>{t}</b><small>{x}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
+      <div class="list group">{#each s.links as [t, x, h]}<a class="lk" href={h}><span><b>{tx(t)}</b><small>{tx(x)}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
   {/if}
 </div>
 <style>

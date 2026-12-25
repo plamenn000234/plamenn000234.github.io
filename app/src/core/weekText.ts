@@ -21,7 +21,7 @@ export function taskText(t: WeekTask): string {
     case "start": return tx("Start early") + (parts ? ": " + parts : "") + " · " + minText(t.min);
     case "thaw": return tx("Move from the freezer to the fridge to thaw");
     case "ahead": return parts ? tx("Make ahead") + ": " + parts : tx("Make the parts ahead");
-    case "cook": return tx("Cook") + " · " + por(t.n) + (t.min >= 10 ? " · ≈ " + minText(t.min) + (t.min >= 480 ? ", " + tx("mostly waiting") : "") : "");
+    case "cook": return tx("Cook") + " · " + por(t.n) + (t.min >= 10 ? " · " + ("≈ " + minText(t.min)).replace(/ /g, "\u00a0") + (t.min >= 480 ? ", " + tx("mostly waiting") : "") : "");
     case "finish": return tx("Finish and serve") + " · " + por(t.n);
     default: return withUS(t.r.home ? fill(loc(t.r.home.e, lang.v), t.n / BASE, lang.v) : tx("Ready. If you serve it hot, reheat to 75 °C all through") + " · " + por(t.n));
   }
