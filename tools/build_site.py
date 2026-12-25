@@ -12,6 +12,7 @@ import hashlib, html, json, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_extra as X
 import site_global as G
+import site_find
 import site_growth as GR
 import site_press as PR
 import site_polish as P
@@ -478,20 +479,6 @@ body:has(.cgrid,.list.grid,.tools) .w{max-width:1224px}
 
 NEW_CSS += CSS2
 
-FIND_JS = """// one matcher for the two search boxes (the header, the big one on the home page): rows are [card, its text, its name], folded
-window.tqFind=function(q,idx,xs,nx,nr){
-// no card has "easy" or "air fryer" in it: with no answer the search is done again without such words
-var FILL=/(^| )(air ?fryer|slow ?cooker|crock ?pot|instant ?pot|sheet ?pan|one ?pot|one ?pan|easy|quick|fast|simple|healthy|cheap|best|homemade|leftovers?|recipes?|dinners?|lunch(es)?|meals?|weeknight|for two|freidora( de aire)?|olla lenta|al horno|facil(es)?|rapid[oa]s?|san[oa]s?|saludables?|barat[oa]s?|caser[oa]s?|recetas?|cenas?|comidas?)(?= |$)/g;
-function words(t){var a=t.split(/\\s+/),b=a.filter(function(x){return!/^(and|with|the|of|con|de|del|la|el|y|&)$/.test(x)});return b.length?b:a}
-function all(h,w){for(var m=0;m<w.length;m++)if(h.indexOf(w[m])<0)return false;return true}
-function find(list,w){var o=[];for(var n=0;n<list.length&&o.length<300;n++)if(all(list[n][1],w))o.push(list[n]);return o}
-function best(l,rank,n){return l.map(function(x,k){return[rank(x),k,x[0]]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).slice(0,n).map(function(z){return z[2]})}
-var w=words(q),hit=find(idx,w),ex=find(xs,w),said="";
-if(!hit.length){var less=q.replace(FILL,"$1").replace(/ +/g," ").trim();if(less.length>1&&less!=q){var w2=words(less),h2=find(idx,w2);if(!ex.length){ex=find(xs,w2);if(ex.length+h2.length)said=(document.documentElement.lang=="es"?"Ninguna ficha tiene todas estas palabras. Resultados para":"Nothing has all of these words. Results for")+" \\u201c"+less+"\\u201d"}
-if(h2.length){hit=h2;w=w2;q=less}else if(said)w=w2}}
-return{ex:best(ex,function(x){return all(x[2],w)?0:1},nx),hit:best(hit,function(x){var i=x[2].indexOf(q);return i==0?0:i>0?1:all(x[2],w)?2:x[2].indexOf(w[0])>=0?3:4},nr),tot:hit.length,said:said}};
-"""
-
 SCALE_JS = """(function(){document.querySelectorAll("form.enq").forEach(function(f){f.addEventListener("submit",function(ev){ev.preventDefault();var o={},t=[];[].forEach.call(f.querySelectorAll("label:not(.hp)"),function(l){var x=l.querySelector("input,select,textarea");o[x.name]=x.value.trim();if(o[x.name])t.push(l.querySelector("span").textContent+": "+o[x.name])});o.web=f.querySelector("[name=web]").value;o.lang=f.dataset.lang;var b=f.querySelector("button[type=submit]");b.disabled=true;
 function mail(){var p=document.createElement("p");p.className="enqm";p.textContent=f.dataset.bad;f.appendChild(p);location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(f.dataset.subj)+"&body="+encodeURIComponent(t.join("\\n")+"\\n");b.disabled=false}
 fetch(f.dataset.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){if(r.ok&&j.ok){if(window.tq)tq("site:enq");var d=document.createElement("p");d.className="enqm ok";d.setAttribute("role","status");d.textContent=f.dataset.ok;f.replaceWith(d)}else if(j.error=="bad_email"){b.disabled=false;f.querySelector("[name=email]").focus()}else mail()})}).catch(mail)})})})();
@@ -517,7 +504,7 @@ var q=+(new URLSearchParams(location.search).get('p')||0);if(q)set(q,0,1);else s
 (function(){var i=document.getElementById('rq');if(!i)return;var out=document.getElementById('rr'),grid=document.getElementById('rg'),dd=!!out.closest('.hq'),idx=null,xs=[],busy=0,raf=0,lastQ=null;
 // dd = home page: the results open as a dropdown right under the field (09.12: they used to appear below the whole hero) and the page itself stays
 function fold(t){t=t.toLowerCase();return /[^\\x00-\\x7f]/.test(t)?t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,''):t}
-function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){idx=j.r.map(function(x){x[2]=j.p+x[2]+'/';x[3]=j.c[x[3]];return[x,fold(x[0]+' '+x[1]+' '+x[3]+' '+x[5]),fold(x[0])]});xs=(j.x||[]).map(function(x){return[x,fold(x[0]+' '+x[1]+' '+(x[3]||'')),fold(x[0])]});busy=0;lastQ=null;go()}).catch(function(){busy=0})}
+function load(){if(idx||busy)return;busy=1;fetch(i.dataset.src).then(function(r){return r.json()}).then(function(j){var z=tqFind.load(j);idx=z[0];xs=z[1];busy=0;lastQ=null;go()}).catch(function(){busy=0})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var qt=0;function quiet(v){if(dd&&qt!=v&&(!v||innerWidth<700)){qt=v;document.dispatchEvent(new CustomEvent('tq:quiet',{detail:v}))}}  // phone: Fuego under the dropdown stops drawing
 function vh(){return window.visualViewport?visualViewport.height:innerHeight}
@@ -717,6 +704,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
     # engraved icons carry their content hash: a phone that cached an older picture (max-age 1 day) gets the new one at once
     body = P.mark_arrow_links(body).replace('src="/fuego/fuego.webp"', FUEGO_SRCSET)
+    if "/r/" not in path: body = P.units_page(body)  # a tech card does it for its steps and storage
     html_ = img_v(head + body + foot)
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
@@ -986,7 +974,7 @@ def main():
         fi = fidx.get(name)
         if fi is None or not by_folder.get(fi) or (lang == "es" and folders[fi][1] not in ESF): return None
         return re.sub(r"\s*\(.*\)$", "", fname_of(fi, lang)), cpath(fi, lang)
-    for f_, k_, js_ in (("h.js", "h", FIND_JS + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js")), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
+    for f_, k_, js_ in (("h.js", "h", PS.read("find.js") + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("cook.js", "cook", PS.read("cook.js")), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
         open(os.path.join(OUT, f_), "w", encoding="utf-8").write(js_); V[k_] = h(js_.encode())
 
     TCOUNT = {}
@@ -1456,6 +1444,11 @@ def main():
         items = "".join(f"<item><title>{e(d['t'])}: {len([i for i in d['ids'] if i in recipe_url]):,} new tech cards</title><link>{BASE}/new/#{e(d['m'])}</link><guid isPermaLink=\"false\">toquebook-drop-{e(d['m'])}</guid><pubDate>{rfc(d['m'])}</pubDate><description>{e(d.get('intro', ''))}</description></item>" for d in drops)
         with open(os.path.join(OUT, "new", "feed.xml"), "w", encoding="utf-8") as f:
             f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Toquebook · new tech cards</title><link>{BASE}/new/</link><description>A monthly drop of professional tech cards.</description>{items}</channel></rss>\n')
+
+    yr, wk = PS.Y.load(ROOT, hsets)["north"], {}
+    for i_, sid in enumerate(yr):
+        for lg in ("en", "es"): wk.setdefault(SE.PATH[lg] + sid + "/", []).append(i_ + 1)
+    site_find.build(OUT, wk, X.LESSONS)
 
     # 301s from addresses that changed on 04.12.2026 (letters like œ, æ, ß, â used to be dropped)
     redir = []

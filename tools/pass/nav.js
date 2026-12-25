@@ -10,7 +10,7 @@
   if (!top || !hs) return;
   function el(tag, cls, html) { var n = D.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function fold(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function fold(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " "); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var link = function (x) { return '<li><a href="' + x[1] + '"' + (x[1] == location.pathname ? ' aria-current="page"' : "") + ">" + esc(x[0]) + "</a></li>"; };
@@ -68,8 +68,7 @@
   function load() {
     if (idx || busy) return; busy = 1;
     fetch(hs.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
-      idx = j.r.map(function (x) { x[2] = j.p + x[2] + "/"; x[3] = j.c[x[3]]; return [x, fold(x[0] + " " + x[1] + " " + x[3] + " " + x[5]), fold(x[0])]; });
-      xs = (j.x || []).map(function (x) { return [x, fold(x[0] + " " + x[1] + " " + (x[3] || "")), fold(x[0])]; });
+      var z = tqFind.load(j); idx = z[0]; xs = z[1];
       busy = 0; find();
     }).catch(function () { busy = 0; });
   }
@@ -78,9 +77,9 @@
     if (q.length < 2) { so.innerHTML = idle(); return; }
     if (!idx) { so.innerHTML = '<p class="none">…</p>'; load(); return; }
     var z = tqFind(q, idx, xs, 6, 30);
-    if (!z.ex.length && !z.hit.length) { so.innerHTML = '<p class="none">' + esc(hs.dataset.none) + "</p>"; return; }
+    if (!z.ex.length && !z.hit.length) { so.innerHTML = '<p class="none">' + esc(hs.dataset.none) + '</p><p class="mh">' + W.go + "</p><ul>" + W.links.map(function (x) { return row(x[1], x[0], x[2]); }).join("") + "</ul>"; return; }
     so.innerHTML = (z.said ? '<p class="none">' + esc(z.said) + "</p>" : "") + "<ul>" + z.ex.map(function (x) { return row(x[2], x[0], "", x[1]); }).join("") + z.hit.map(function (x) { return row(x[2], x[0], x[3] + (x[4] ? ", " + x[4] + " kcal" : "")); }).join("") + "</ul>" +
-      (z.tot > 30 && W.all ? '<p class="sa"><a href="/search/?q=' + encodeURIComponent(si.value.trim()) + '">' + W.all.replace("{n}", z.tot >= 300 ? "300+" : z.tot) + "</a></p>" : "");
+      (z.tot > 30 && W.all ? '<p class="sa"><a href="/search/?q=' + encodeURIComponent(si.value.trim()) + '">' + W.all.replace("{n}", z.tot.toLocaleString(lang)) + "</a></p>" : "");
     so.scrollTop = 0;
   }
   function search(q) {
@@ -141,7 +140,10 @@
   var tf = D.querySelector("input.tf"), tw = D.querySelector("[data-tf]");
   if (tf && tw) tf.addEventListener("input", function () {
     var q = fold(tf.value.trim());
-    tw.querySelectorAll(".tfs").forEach(function (sec) { var k = 0; sec.querySelectorAll("tbody tr,li").forEach(function (r) { var ok = !q || fold(r.textContent).indexOf(q) >= 0; r.hidden = !ok; if (ok) k++; }); sec.hidden = !k; });
+    tw.querySelectorAll(".tfs").forEach(function (sec) { var k = 0; sec.querySelectorAll("tbody tr,li").forEach(function (r) { var ok = !q || fold(r.textContent).indexOf(q) >= 0; r.hidden = !ok; if (ok) k++; }); sec.hidden = !k;
+      // a folded module opens while it holds a match, and folds again with an empty field
+      sec.querySelectorAll("details").forEach(function (d) { if (d.dataset.o == null) d.dataset.o = d.open ? 1 : ""; d.hidden = !d.querySelector("li:not([hidden])"); d.open = q ? true : !!d.dataset.o; });
+    });
   });
 })();
 

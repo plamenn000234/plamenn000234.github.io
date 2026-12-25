@@ -341,7 +341,7 @@ TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven"
 TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["scale", "trim", "yield"]), ("Cooking", ["done", "salt"]), ("Pastry and bakery", ["lam", "bak"]), ("Food safety", ["cool"]), ("Units and pans", ["conv", "pans"])],
                "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["scale", "trim", "yield"]), ("Cocción", ["done", "salt"]), ("Pastelería y panadería", ["lam", "bak"]), ("Seguridad alimentaria", ["cool"]), ("Unidades y bandejas", ["conv", "pans"])],
                "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["scale", "trim", "yield"]), ("Garen", ["done", "salt"]), ("Patisserie und Bäckerei", ["lam", "bak"]), ("Lebensmittelsicherheit", ["cool"]), ("Einheiten und Behälter", ["conv", "pans"])]}
-FILT = {"en": ("Find a term", "Find a table"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
+FILT = {"en": ("Find a term", "Find a table", "Find a lesson"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
 
 DONE_ROWS = {
     1: [["Medium (blush pink)", "60–61 °C", "63 °C", "Pale pink, juicy"], ["Well done", "68 °C", "71 °C", "White, no pink"], ["Pork belly, shoulder (slow)", "88–90 °C", "90 °C +", "Pulls apart"]],
@@ -711,6 +711,7 @@ LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness":
 
 
 REF_KEEP = {"laminated", "spherification"}  # 21.12: reference pages with the most Google impressions keep their own address
+LESSONS = []  # (title, address, words) of every lesson with tables, for the search
 REF_REDIR = []  # (old lesson address, its module guide), written to _redirects by build_site.py
 
 
@@ -872,6 +873,7 @@ def build(ctx):
             else:
                 REF_REDIR.append((f'/reference/{x["id"]}/', gu)); ref_at[x["id"]] = f'{gu}#{x["id"]}'
                 secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h3")}</section>'
+            LESSONS.append((x["t"], ref_at[x["id"]], f'{x["k"]} {caps}'))
             toc += f'<a href="#{x["id"]}">{e(x["t"])}</a>'
         t_ = f'{m["t"]}: reference tables for chefs | Toquebook'
         d_ = (f'{m["t"]} for professional cooks: ' + "; ".join(x["t"] for x in ls) + ". Tables, numbers and common mistakes from the Toquebook course.")[:300]
@@ -891,7 +893,8 @@ def build(ctx):
     n_les = sum(len(m["L"]) for m in learn["mods"]); bank = lambda m: len(m["quiz"]) + sum(len(x.get("lq") or []) for x in m["L"])
     n_q = sum(bank(m) for m in learn["mods"])
     prog = ""
-    for lv in learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]:
+    levels = learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]
+    for lv in levels:
         ms = [mods[i] for i in lv["m"] if i in mods]
         prog += f'<section class="tfs"><h2>{e(lv["t"].replace(" · ", ": "))}</h2><p>{e(lv["k"])}</p>'
         for m in ms:
@@ -900,12 +903,12 @@ def build(ctx):
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<div class="lmod"><div><h3>Module {m["n"]}: {e(m["t"])}</h3><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p></div><ul>{li}</ul></div>'
+            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary><h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</span></summary><ul>{li}</ul></details>'
         prog += "</section>"
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
          f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test and a certificate. Teachers can run it as a class.</p>{buttons()}'
-         f'{prog}<div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons()}</div>')
+         f'<input class="cf tf" type="search" placeholder="{FILT["en"][2]}" aria-label="{FILT["en"][2]}"><div data-tf>{prog}</div><div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons()}</div>')
     urls.append("/learn/")
 
     # holiday menus (English)

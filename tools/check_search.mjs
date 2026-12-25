@@ -1,0 +1,26 @@
+// The site's search answers the way people type: node tools/check_search.mjs <built site folder>. Runs in CI after the site build.
+import fs from "fs";
+const dir = process.argv[2] || "site", src = fs.readFileSync(new URL("./pass/find.js", import.meta.url), "utf8");
+const boxes = {};
+function box(lang) {
+  if (boxes[lang]) return boxes[lang];
+  globalThis.window = {}; globalThis.document = { documentElement: { lang } }; (0, eval)(src);
+  const F = window.tqFind, [idx, xs] = F.load(JSON.parse(fs.readFileSync(`${dir}/${lang === "es" ? "q-es.json" : "q.json"}`, "utf8")));
+  return (boxes[lang] = (q) => F(q, idx, xs, 6, 30));
+}
+// [language, typed, a name or address that must be among the first six pages or the first five cards]
+const ASK = [
+  ["en", "lasagna", /lasagne/i], ["en", "ground beef", /minced? /i], ["en", "eggplant", /aubergine/i], ["en", "zuchini", /courgette/i], ["en", "shrimp", /prawn|shrimp/i],
+  ["en", "tiramusu", /tiramis/i], ["en", "spagetti carbonara", /carbonara/i], ["en", "air fryer chicken", /chicken/i], ["en", "ham", /^ham\b/i],
+  ["en", "convert cups to grams", /unit-converter/], ["en", "salmon temperature", /doneness/], ["en", "how long does chicken keep", /how-long-it-keeps/], ["en", "how much rice per person", /rice-per-person/],
+  ["en", "menu for 100 people", /-100-guests/], ["en", "christmas", /holidays\/christmas/], ["en", "allergen", /allergen-matrix/], ["en", "calculator", /tools\//],
+  ["es", "camarones", /camaron|gamba/i], ["es", "navidad", /holidays\/christmas/], ["es", "cuanto dura el pollo", /cuanto-dura/], ["es", "convertir tazas a gramos", /conversor/],
+  ["de", "Hähnchen", /chicken/i], ["de", "Tomatensuppe", /tomato/i], ["de", "Rechner", /werkzeuge/], ["de", "Kerntemperatur", /kerntemperatur/], ["de", "Weihnachten", /christmas/i],
+];
+let bad = 0;
+for (const [lang, q, want] of ASK) {
+  const z = box(lang)(q), got = [...z.ex, ...z.hit.slice(0, 5)];
+  if (!got.some((x) => want.test(x[0]) || want.test(x[2]))) { bad++; console.log(`FAIL ${lang} "${q}": wanted ${want}, got ${got.map((x) => x[0]).join(" | ") || "nothing"}`); }
+}
+if (box("en")("xyzzy qwrtp").tot) { bad++; console.log("FAIL a nonsense query finds something"); }
+console.log(bad ? `${bad} searches failed` : `search: ${ASK.length + 1} queries answer`); process.exit(bad ? 1 : 0);

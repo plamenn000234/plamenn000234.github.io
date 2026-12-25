@@ -244,12 +244,13 @@ def build(ctx):
         cards = sorted(hub_cards.get(hub, []), key=lambda a: -(a[8] or 0))[:12] if hub else []
         cl = (f'<h2>Tech cards to cook it</h2><p class="note">Each card opens scaled to <span class="pgn">100</span> portions.</p>{card_list(cards, 100)}'
               f'<p><a href="{hub_url[hub]}">All {len(hub_cards[hub]):,} {e(name.lower())} tech cards →</a></p>') if cards else ""
-        q1, q2 = f"How much {name.lower()} per person?", f"How much {name.lower()} for 100 guests?"
+        how = "How many" if slug in ("prawns", "potatoes", "vegetables", "canapes") else "How much"
+        q1, q2 = f"{how} {name.lower()} per person?", f"{how} {name.lower()} for 100 guests?"
         a2 = f"{fmt(100 * va, unit)} for a {la.lower()} and {fmt(100 * vb, unit)} for {lb[0].lower() + lb[1:]}."
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q1, "acceptedAnswer": {"@type": "Answer", "text": lead}},
             {"@type": "Question", "name": q2, "acceptedAnswer": {"@type": "Answer", "text": a2}}]}
-        body = (f'<p class="crumb"><a href="/plan/">Event planners</a> › <a href="/portions/">Quantities per person</a></p><h1>How much {e(name.lower())} per person</h1>'
+        body = (f'<p class="crumb"><a href="/plan/">Event planners</a> › <a href="/portions/">Quantities per person</a></p><h1>{how} {e(name.lower())} per person</h1>'
                 f'<p class="lead">{e(lead)}</p>{guest_box()}'
                 f'<div class="card"><p style="margin:0"><b>For <span class="pgn">100</span> guests:</b> <span data-pp="{va}" data-u="{unit}">{fmt(100 * va, unit)}</span> ({e(la.lower())}) or <span data-pp="{vb}" data-u="{unit}">{fmt(100 * vb, unit)}</span> ({e(lb[0].lower() + lb[1:])}).</p></div>'
                 f'<h2>Quantities for 10 to 500 guests</h2><div class="tw"><table class="rt"><thead><tr><th class="num">Guests</th><th class="num">{e(la)}, {per(va, unit)}</th><th class="num">{e(lb)}, {per(vb, unit)}</th></tr></thead><tbody>{trows}</tbody></table></div>'
@@ -257,7 +258,7 @@ def build(ctx):
                 f'<p class="note">Rule-of-thumb weights from professional catering, as bought unless the note says cooked. Add 3 to 5 % for the pass and replacements; add about 10 % for guests doing physical work and take 10 % off for a light lunch.</p>{cl}'
                 f'<div class="cta"><h2>Plan the whole menu</h2><p>The <a href="/plan/">event planners</a> turn a full menu into portions, kilos, one purchase list and a prep plan. The free app does it for your own dishes.</p><div class="acts"><a class="btn p" href="/plan/">Event planners</a><a class="btn" href="/app/">Get the app</a></div></div>'
                 f'<h2>Other quantities</h2><p class="gl">{" ".join(f"<a href=/portions/{s}-per-person/>{e(n)}</a>" for s, n, *_x in PORTIONS if s != slug)}</p><script src="/pt.js" defer></script>')
-        page(u, f"How much {name.lower()} per person: chart for 10 to 500 guests | Toquebook", f"{lead} Quantities for 10 to 500 guests, chef notes and tech cards that scale to your number.", body + CSS, ld, "en")
+        page(u, f"{how} {name.lower()} per person: chart for 10 to 500 guests | Toquebook", f"{lead} Quantities for 10 to 500 guests, chef notes and tech cards that scale to your number.", body + CSS, ld, "en")
         urls.append(u)
         all_rows += (f'<tr><td><a href="{u}">{e(name)}</a></td><td class="num">{per(va, unit)}<br><small class="note">{e(la)}</small></td><td class="num">{per(vb, unit)}<br><small class="note">{e(lb)}</small></td>'
                      f'<td class="num"><span data-pp="{va}" data-u="{unit}">{fmt(100 * va, unit)}</span></td><td class="num"><span data-pp="{vb}" data-u="{unit}">{fmt(100 * vb, unit)}</span></td></tr>')

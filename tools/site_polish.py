@@ -103,6 +103,14 @@ def units_nbsp(text):
     return _SIGN.sub(lambda m: m.group(1) + " ", _UNIT.sub(lambda m: m.group(1) + " " + m.group(2), text))
 
 
+_TEXT = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>|[^<]*\d [^<]*", re.S)
+
+
+def units_page(html):
+    """units_nbsp() for the text of a whole page: tables, notes and leads."""
+    return _TEXT.sub(lambda m: m.group(0) if m.group(0)[0] == "<" else units_nbsp(m.group(0)), html)
+
+
 _MLINK = re.compile(r'<a href="([^"]+)">([^<]{1,80}?→)</a>')
 
 
