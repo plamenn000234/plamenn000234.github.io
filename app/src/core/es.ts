@@ -2354,6 +2354,8 @@ export const ES: Record<string, string> = {
 "North African": "Norte de África",
 "Pan-Asian": "Panasiática",
 "Persian": "Persa",
+"Dutch & Belgian": "Holandesa y belga",
+"Australian & New Zealand": "Australiana y neozelandesa",
 "Plant-Based & Free-From": "Vegetal y sin alérgenos",
 "Plated Banquet & Wedding": "Banquete emplatado y bodas",
 "Portuguese": "Portuguesa",

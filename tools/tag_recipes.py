@@ -34,7 +34,7 @@ REGION = {
     0: ["Adriatic & Balkan"],
     1: ["Italian", "Spanish & Tapas", "Portuguese", "Greek", "Salumi & Dry-Curing"],
     2: ["French", "Viennoiserie Lab", "Pâtisserie Boutique"],
-    3: ["Alpine", "Nordic", "German & Austrian", "British & Irish Pub", "Après-Ski", "Ski Lunches & Mountain Picnic", "Afternoon Tea"],
+    3: ["Alpine", "Nordic", "German & Austrian", "Dutch & Belgian", "British & Irish Pub", "Après-Ski", "Ski Lunches & Mountain Picnic", "Afternoon Tea"],
     4: ["Eastern European", "Georgian & Caucasus"],
     5: ["Middle Eastern", "Persian", "North African", "African", "Turkish", "Iftar & Halal Buffet"],
     6: ["Indian"],

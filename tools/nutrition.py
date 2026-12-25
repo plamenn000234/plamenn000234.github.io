@@ -8,6 +8,10 @@ import re
 
 T = [
     # ---- 10.12.2026 service pack ----
+    (r"^salt pork", 9, 53, 0, [], 0),
+    (r"sirop de liège", 0.5, 0, 68, [], 2),
+    (r"^cooked jasmine rice", 2.7, 0.3, 28, [], 2),
+    (r"^dark chocolate 55", 7, 40, 45, [6, 7], 1),
     (r"^mixed (?:wild )?mushrooms", 3, 0.4, 3.5, [], 2),
     (r"^khmeli suneli", 12, 10, 45, [], 2),
     (r"^ceylon black tea|^lightly roasted arabica|^mauby bark", 0, 0, 0, [], 2),
@@ -467,7 +471,9 @@ T = [
     (r"\byam\b", 1.5, 0.2, 27, [], 2),
     (r"\bkokum\b|edible rose petals|silver leaf|\bvark\b|tartaric acid", 0, 0, 0, [], 2),
     (r"corn husks|avocado leaves|cooking liquid|poaching liquid", 0, 0, 0, [], 2),
-    (r"cornflakes", 7, 1, 84, [], 2),
+    (r"cornflakes", 7, 1, 84, [1], 2),
+    (r"\bbarramundi\b", 19, 3, 0, [4], 0),
+    (r"manuka wood chips", 0, 0, 0, [], 2),
     (r"cajun seasoning|creole seasoning", 10, 5, 50, [], 2),
     (r"old bay", 8, 4, 45, [9], 2),
     (r"dried currants|dried apricots", 4, 0.3, 70, [], 2),
