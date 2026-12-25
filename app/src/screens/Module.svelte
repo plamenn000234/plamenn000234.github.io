@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tp } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
@@ -23,7 +23,7 @@
     {#if !m}<Empty title={tx("Module not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const d = modDone(m)}{@const q = LP.v.quiz[m.id]}{@const nx = m.L.find((l) => !LP.v.done[l.id]) || m.L[0]}
-      <LearnHead ic={m.id} crumb="{levelOf(m.id)?.t ? levelOf(m.id)?.t.split(' · ')[0] + ' · ' : ''}{tx("Module")} {m.n} · {m.L.length} {tx("lessons")}" title={m.t} stats={[[tx("Lessons done"), d + " " + tx("of") + " " + m.L.length], [tx("Test"), Math.min(TEST_N, modQs(m).length) + " " + tx("questions")], [tx("Best score"), q ? q.best + "%" : "–"]]}>
+      <LearnHead ic={m.id} crumb="{levelOf(m.id)?.t ? tp(levelOf(m.id)?.t || '').split(' · ')[0] + ' · ' : ''}{tx("Module")} {m.n} · {m.L.length} {tx("lessons")}" title={m.t} stats={[[tx("Lessons done"), d + " " + tx("of") + " " + m.L.length], [tx("Test"), Math.min(TEST_N, modQs(m).length) + " " + tx("questions")], [tx("Best score"), q ? q.best + "%" : "–"]]}>
         <Button kind="pri" href="#l-{nx.id}" icon="cap">{tx(d ? (d === m.L.length ? "Review lessons" : "Continue") : "Start module")}</Button>
         <Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Take the test")}</Button>
         {#if q?.pass}<Button icon="pdf" onclick={() => cert(m)}>{tx("Certificate")}</Button>{/if}

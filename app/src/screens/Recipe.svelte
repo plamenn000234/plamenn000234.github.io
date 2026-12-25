@@ -5,7 +5,8 @@
 <script lang="ts">
   import { lifeHit } from "../core/life";
   import { softWin } from "../core/review";
-  import { t as tx, spoonText, tf } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tf, nf } from "../core/i18n.svelte";
+  import { dec } from "../core/dec";
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
@@ -24,7 +25,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import { byId, detail, D, R, webUrl, type Detail, type Recipe, dishPic } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
-  import { part, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
+  import { stepPieces, stepWeights, headOf, partOf, batchNote, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { withF, region, rules } from "../core/region";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
@@ -144,7 +145,7 @@
   function text() {
     if (!r || !d) return "";
     let t = `${r.name}\n${por(p)}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
-    d.c.forEach((c) => { t += `\n${c[0] ? c[0].toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${x[0]} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + c[3].map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
+    d.c.forEach((c) => { t += `\n${c[0] ? headOf(c[0], p !== r!.N).toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${x[0]} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + c[3].map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
     if (note) t += `\nNotes: ${note}`;
     if (d.st) t += `\nStorage: ${d.st}`; if (r.algs.length) t += `\nAllergens: ${r.algs.map((a) => ALG[a]).join(", ")}`;
     return t + "\n\nTech card in Toquebook: " + webUrl(r);
@@ -214,7 +215,7 @@
     <span class="lb">{tx("Portions")}</span>
     <Stepper bind:value={p} />
     <div class="qk">{#each quick as qv}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
-    {#if p !== r.N}<span class="fx note">× {(Math.round(f * 100) / 100).toLocaleString("en")} {tx("of the base batch")}{#if why} · {why}{/if}</span>{/if}
+    {#if p !== r.N}<span class="fx note">× {dec((Math.round(f * 100) / 100).toLocaleString("en"))} {tx("of the base batch")}{#if why} · {why}{/if}</span>{/if}
     {#if d?.c.length}<button class="sbt" aria-expanded={sbOpen} onclick={() => (sbOpen = !sbOpen)}>{tx("By weight")}</button>{/if}
   </div>
   {#if sbOpen && d}<ScaleBy {r} {d} onpick={(n, w) => { whyP = n; p = n; why = w; sbOpen = false; }} />{/if}
@@ -227,16 +228,16 @@
     <div class="body">
       <section><h2>{tx("Ingredients")}</h2>
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
-          {#if d.c.length > 1 || c[0]}<h3>{part(c[0])}</h3>{/if}
-          {#if c[1]?.length}<p class="note">{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
+          {#if d.c.length > 1 || c[0]}<h3>{partOf(c[0], p !== r.N)}</h3>{/if}
+          {#if c[1]?.length}<p class="note">{p !== r.N && c[1].some(batchNote) ? tf("Full batch of {0}:", r.N) + " " : ""}{c[1].join(" · ").replace(/Batch · /g, "")}</p>{/if}
           <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + byId.get(d.li[x[0]])!.t}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
         </div>{/if}{/each}
         <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
       </section>
       <section><h2>{tx("Method")}</h2>
         {#if words.length}<details class="kw"><summary>{tx("Kitchen words here")}: <span>{words.map((w) => w.w).join(", ")}</span></summary><Plain {words} /></details>{/if}
-        {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{part(c[0])}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
-          <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} /></span></li>{/each}</ol>
+        {#each d.c as c, ci}{#if c[3].length}{@const stn = d.c.length > 1 && r ? station(c[0], c[3], r.tg) : ""}<div class="comp">{#if d.c.length > 1}<h3>{partOf(c[0], p !== r.N)}{#if stn}<small class="stn">{tx(stn)}</small>{/if}</h3>{/if}
+          <ol class="steps" class:rvm={marks}>{#each c[3] as s, i}{@const k = ci + ":" + i}<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events --><li class:done={done.has(k)} onclick={() => (done = tick(done, k))}><StepMark done={done.has(k)} onshown={() => (marks = true)} /><span><Timed text={s} ctx={r.t} />{#each stepPieces(s, r.N, p) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, nf(q) + " " + w)}</small>{/each}{#each stepWeights(s, c[2], p / r.N) as [q, w] (w)}<small class="pcs">{tf("For {0} portions: {1}", p, fmtG(q) + " " + w)}</small>{/each}</span></li>{/each}</ol>
         </div>{/if}{/each}
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={dishPic(x)} size={36} /><span>{x.t}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
@@ -399,6 +400,7 @@
   .steps li.done::before { animation: done .35s var(--ease-out); }
   /* the animated tick (StepMark) stamps over the number: the number stays under it */
   .steps li { position: relative; }
+  .pcs { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
   .steps li > :global(.smk) { position: absolute; left: 6px; top: 12px; width: 30px; height: 30px; z-index: 1; }
   .steps.rvm li.done::before { content: counter(s); background: var(--sunk); color: var(--ink); box-shadow: none; animation: none; }
   .stn { margin-left: 8px; font: 500 11px var(--f-body); color: var(--muted); background: var(--sunk); padding: 3px 7px; border-radius: var(--r-c); vertical-align: middle; }

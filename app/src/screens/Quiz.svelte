@@ -46,7 +46,7 @@
     {:else}
       {@const s = { ...st(m), rev }}{@const n = s.qs.length}{@const bank = modQs(m).length}{@const ok = s.qs.filter((x, i) => s.a[i] === x.x[2]).length}{@const sc = Math.round((ok / n) * 100)}{@const pass = sc >= 80}{@const q = LP.v.quiz[m.id]}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
-      <LearnHead crumb="Module {m.n} · Test" title={m.t} stats={[["Questions", bank > n ? n + " of " + bank : n], ["Pass mark", "80%"], ["Best score", q ? q.best + "%" : "–"]]} />
+      <LearnHead crumb="{tx("Module")} {m.n} · {tx("Test")}" title={m.t} stats={[[tx("Questions"), bank > n ? n + " " + tx("of") + " " + bank : n], [tx("Pass mark"), "80%"], [tx("Best score"), q ? q.best + "%" : "–"]]} />
       <div class="qb">
         <Assign k={"q:" + m.id} mode="banner" />
         {#if s.sub}<div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={48} mood={pass ? 0 : 1} cue={pass ? "celebrate" : undefined} />{/if}<div><b>{sc}% · {tf("{0} of {1} correct", ok, n)}</b><p>{tx(pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes.")}</p></div></div>{/if}
@@ -62,7 +62,7 @@
         </ol>
         <div class="foot">
           {#if s.sub}<Button icon="today" onclick={() => reset(m)}>{tx("Try again")}</Button><Button kind="pri" href="#learn">{tx("Back to Learn")}</Button>
-          {:else}<span class="note">{Object.keys(s.a).length} of {n} answered</span><Button kind="pri" disabled={Object.keys(s.a).length < n} onclick={() => check(m)}>{tx("Check answers")}</Button>{/if}
+          {:else}<span class="note">{tf("{0} of {1} answered", Object.keys(s.a).length, n)}</span><Button kind="pri" disabled={Object.keys(s.a).length < n} onclick={() => check(m)}>{tx("Check answers")}</Button>{/if}
         </div>
       </div>
     {/if}

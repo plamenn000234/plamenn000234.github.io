@@ -16,7 +16,7 @@
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } })();
   const fi = src.startsWith("c-") ? D.folders.findIndex((f) => f[1] === src.slice(2)) : -1;
   const list: Recipe[] = (src === "fav" ? favs.v.map((id) => byId.get(id)) : src === "mine" ? R.filter((r) => r.f === mineFolder()) : src === "order" ? ord.v.lines.map((l) => byId.get(l.id)) : fi >= 0 ? R.filter((r) => inColl(r, fi)) : []).filter(Boolean) as Recipe[];
-  const srcName = src === "fav" ? "Favourites" : src === "mine" ? "My recipes" : src === "order" ? ord.v.name || "Event menu" : fi >= 0 ? D.folders[fi][0] : "";
+  const srcName = src === "fav" ? tx("Favourites") : src === "mine" ? tx("My recipes") : src === "order" ? ord.v.name || tx("Event menu") : fi >= 0 ? tx(D.folders[fi][0]) : "";
   let title = $state(srcName), kitchen = $state<string>(saved.kitchen || ""), logo = $state<string>(saved.logo || ""), scaled = $state(src === "order"), n = $state<number>(src === "order" ? ord.v.pax || 10 : 10), busy = $state(0);
   let skip = $state<Set<string>>(new Set());
   const chosen = $derived(list.filter((r) => !skip.has(r.id)).slice(0, MAX));

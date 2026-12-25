@@ -2,7 +2,7 @@
   import { withF } from "../core/region";
   // Station practice under a lesson: do the task on the section, tick the criteria,
   // then the chef or teacher checks the work and signs it off on this phone (name and date).
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, dloc } from "../core/i18n.svelte";
   import Icon from "./Icon.svelte";
   import Button from "./Button.svelte";
   import RecipeRow from "./RecipeRow.svelte";
@@ -44,7 +44,7 @@
     {:else}<label class="lnk add"><input type="file" accept="image/*" capture="environment" onchange={pick} /><Icon name="plus" size={16} />{tx("Add a photo of your work")}</label>{/if}
   </div>
   {#if p.by}
-    <div class="sg"><Icon name="check" size={18} /><span><b>{tx("Accepted by")} {p.by}</b><small>{new Date(p.at || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · {tx("in your skills passport")}</small></span><button class="lnk" onclick={undo}>{tx("Undo")}</button></div>
+    <div class="sg"><Icon name="check" size={18} /><span><b>{tx("Accepted by")} {p.by}</b><small>{new Date(p.at || Date.now()).toLocaleDateString(dloc(), { day: "numeric", month: "long", year: "numeric" })} · {tx("in your skills passport")}</small></span><button class="lnk" onclick={undo}>{tx("Undo")}</button></div>
   {:else if open}
     <div class="so card pad">
       <p class="note">{tx("Chef or teacher: check the work against every point above, then sign with your name.")}</p>

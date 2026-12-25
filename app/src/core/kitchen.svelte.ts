@@ -3,6 +3,7 @@ import { Persisted, KEYS, read, write } from "./store.svelte";
 import { D, byId, type Recipe } from "./catalog";
 import { CURS, ALG } from "./constants";
 import { roundQty, fmtQU, wholeP } from "./util";
+import { dec } from "./dec";
 import { lifeHit } from "./life";
 
 export interface Line { id: string; pax: number | null | ""; mode: "buffet" | "plated"; gpg: number | null; pre: string | null; k: number }
@@ -29,7 +30,7 @@ export const lastOut = new LastOut();
 if (!ord.v || !Array.isArray(ord.v.lines)) ord.set(blankOrder());
 
 export const curSym = () => (CURS.find((c) => c[0] === cur.v) || CURS[0])[1];
-export const money = (v: number) => curSym() + " " + (Math.round(v * 100) / 100).toFixed(2);
+export const money = (v: number) => curSym() + " " + dec((Math.round(v * 100) / 100).toFixed(2));
 
 export function toggleFav(id: string) {
   favs.set(favs.v.includes(id) ? favs.v.filter((x) => x !== id) : [id, ...favs.v]);

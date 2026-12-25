@@ -2,7 +2,7 @@
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
 import { D, byId, detail, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
-import { fmtG, fmtQU, wholeP, fold, por, shelf } from "./util";
+import { fmtG, headOf, fmtQU, wholeP, fold, por, shelf } from "./util";
 import { withF } from "./region";
 import { ord, portions, compute } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, madeWith } from "./files";
@@ -80,7 +80,7 @@ function drawCard(doc: any, r: Recipe, d: Detail, n: number, note = "", bottom =
   doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...INK);
   doc.text(pdfSafe(`${por(n)}${r.pg ? " x " + r.pg + " " + (r.pu || "g") : ""}   |   ${r.kcal ? r.kcal + " kcal / portion   |   " : ""}Allergens: ${r.algs.length ? r.algs.map((a) => a + " " + ALG[a]).join(", ") : "none"}`), M, y + 2, { maxWidth: W - 2 * M }); y += 10;
   d.c.forEach((c) => {
-    page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...ACC); doc.text(pdfSafe(c[0] || "Ingredients"), M + 2, y); doc.setTextColor(...INK); y += 6.5;
+    page(14); doc.setFillColor(...BAND); doc.rect(M, y - 4.2, W - 2 * M, 6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(c[0], Math.abs(f - 1) > 1e-6) || "Ingredients"), M + 2, y); doc.setTextColor(...INK); y += 6.5;
     doc.setFontSize(10);
     c[2].forEach((x) => { page(6); doc.setFont("helvetica", "normal"); doc.text(pdfSafe(x[0]), M + 2, y, { maxWidth: 140 }); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); doc.setDrawColor(...LINE); doc.line(M, y + 1.6, W - M, y + 1.6); y += 5.6; });
     y += 2; doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
@@ -185,7 +185,7 @@ export async function prepPdf() {
     const f = p / r.N; page(16); doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.text(pdfSafe(r.t), M, y, { maxWidth: W - 2 * M }); y += 5;
     doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...MUTED); doc.text(pdfSafe(`${Math.round(p * 10) / 10} portions${r.pg ? " x " + r.pg + " " + (r.pu || "g") : ""}`), M, y); doc.setTextColor(...INK); y += 5;
     (d?.c || []).forEach((c) => {
-      page(12); doc.setFillColor(...BAND); doc.rect(M, y - 4, W - 2 * M, 5.6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text(pdfSafe(c[0] || "Ingredients"), M + 2, y); doc.setTextColor(...INK); y += 5.5;
+      page(12); doc.setFillColor(...BAND); doc.rect(M, y - 4, W - 2 * M, 5.6, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...ACC); doc.text(pdfSafe(headOf(c[0], Math.abs(f - 1) > 1e-6) || "Ingredients"), M + 2, y); doc.setTextColor(...INK); y += 5.5;
       c[2].forEach((x) => { const yl = isYield(x[0]); page(5); doc.setFont("helvetica", yl ? "italic" : "normal"); doc.setFontSize(9.5); if (!yl) doc.rect(M + 2, y - 3, 3, 3); doc.text(pdfSafe(x[0]), M + (yl ? 2 : 8), y, { maxWidth: 130 }); doc.setFont("helvetica", "bold"); doc.text(pdfSafe(typeof x[1] === "number" ? fmtG(x[1] * f) : String(x[1])), W - M - 2, y, { align: "right" }); y += 5; });
       y += 1.5;
     });

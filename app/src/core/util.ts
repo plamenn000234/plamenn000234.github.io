@@ -57,8 +57,37 @@ export function vegPcs(name: string, g: number) {
 export const por = (n: number) => `${n} portion${n === 1 ? "" : "s"}`;
 /** Kitchen rounding: 0.1 g below 10 g, whole grams to 500 g, 5 g steps to 1 kg, then kg with 2 decimals. */
 import { usWeight } from "./region";
+import { dec } from "./dec";
 /** The name of a part of a card for reading: many cards keep it in capitals ("GOULASH" is shown as "Goulash"). */
-export const part = (s: string) => (s && s === s.toUpperCase() ? s[0] + s.slice(1).toLowerCase() : s || "");
+export const part = (s: string) => { const h = s && headOf(s, true); return h && h === h.toUpperCase() ? s[0] + s.slice(1).toLowerCase() : s || ""; };
+/** The same for a batch of another size: "Assembly · 10 portions" and "Tomato sauce → 760 g" tell the full batch, so the amount goes. */
+export const headOf = (s: string, scaled: boolean) => (scaled ? (s || "").replace(/\s*[·→]\s*≈?\s*\d[\d.,]*(?:\s?[\p{L}/]+(?:\s\d\/\d)?){0,3}$/u, "") : s);
+export const partOf = (s: string, scaled: boolean) => part(headOf(s, scaled));
+// Words after a number that are not things to count: times, sizes, weights, small words.
+const NOT_PCS = "min|mins|minutes|hours?|days?|weeks|months|seconds|sec|times|sides|layers|stages|parts|turns|folds|passes|batches|additions|cm|mm|g|kg|ml|l|L|cl|dl|degrees|rounds|coats|pulses|steps|spoons|tbsp|tsp|equal|more|thin|per|bars?|is|as|guests|persons|changes|strokes|holes|declared|and|or|to|into|for|from|in|at|on|with|the|of|x|major|allergens";
+const PCS = new RegExp(`(?<![\\d–.,×x°/≈~-]|[×x≈~] )\\b([4-9]|[1-9]\\d{1,2}) (?!(?:${NOT_PCS})\\b)((?:(?!(?:${NOT_PCS})\\b)[a-z-]+ ){0,2}?(?!(?:${NOT_PCS})\\b)[a-z-]{2,}[a-rt-z]s)\\b(?! (?:per|each|a|on each)\\b)`, "g");
+/** Pieces a step tells for the full batch, counted for p portions: "Shape 20 patties" on a card for 10 gives 60 for 30.
+ *  Only whole multiples of the batch are taken: "3 slices on each plate" stays 3 for everybody. */
+export function stepPieces(s: string, N: number, p: number): [number, string][] {
+  if (p === N || !(N >= 4)) return [];
+  const out: [number, string][] = [];
+  for (const m of s.matchAll(PCS)) { const k = +m[1] / N, q = Math.round(k * p); if (k >= 1 && Number.isInteger(k) && q > 0 && m[2] !== "portions" && !out.some((o) => o[1] === m[2])) out.push([q, m[2]]); }
+  return out;
+}
+/** Whole amounts of an ingredient a step repeats ("Pour 700 g boiling water"), for f batches: [2100, "Water"]. */
+export function stepWeights(s: string, ings: [string, unknown, ...unknown[]][], f: number): [number, string][] {
+  if (Math.abs(f - 1) < 1e-6 || /\bper (?:portion|guest|person|plate|kg|l|litre|piece)\b|each plate|plates only|^to serve|^plate|\bserve \d/i.test(s)) return [];
+  const out: [number, string][] = [];
+  for (const m of s.matchAll(/(?<![\d–.,×x≈-]|[×x≈] )\b(\d[\d.,]*) ?(g|kg|ml|l|L)\b(?: of)?(?: the)?((?: [a-z-]+){1,3})/g)) {
+    const q = parseFloat(m[1].replace(/,/g, "")) * (m[2] === "kg" || m[2].toLowerCase() === "l" ? 1000 : 1);
+    if (/^ (?:each|a|per|on|in|at|for|and|or|balls?|pieces?|portions?)\b/.test(m[3])) continue;
+    const x = ings.find((x) => x[1] === q && m[3].split(/ (?:with|and|or|in|per)\b/)[0].split(" ").some((w) => w.length > 2 && fold(x[0]).split(/[^a-z]+/)[0] === fold(w)));
+    if (x && !out.some((o) => o[1] === x[0])) out.push([q * f, x[0]]);
+  }
+  return out;
+}
+/** Does the small note of a part tell amounts of the full batch ("Raw 1800 g → ≈ 1300 g", "30 patties × 70 g raw")? */
+export const batchNote = (s: string) => /^(batch|yield|raw|dry|dough|≈|[\d.,]+ (?!%|cm|mm|h\b|min|°))|→|yield|reduces? to/i.test(s) && /\d/.test(s) && !/\bper\b/i.test(s);
 export function fmtG(g: number) {
   if (!isFinite(g) || g <= 0) return "–";
   const us = usWeight(g); if (us) return fmtG0(g) + " (" + us + ")";
@@ -66,10 +95,10 @@ export function fmtG(g: number) {
 }
 /** Grams only, also in the US. */
 export function fmtG0(g: number) {
-  if (g >= 1000) return (Math.round(g / 10) / 100).toLocaleString("en") + " kg";
+  if (g >= 1000) return dec((Math.round(g / 10) / 100).toLocaleString("en")) + " kg";
   if (g >= 500) return Math.round(g / 5) * 5 + " g";
   if (g >= 10) return Math.round(g) + " g";
-  return Math.round(g * 10) / 10 + " g";
+  return dec(String(Math.round(g * 10) / 10)) + " g";
 }
 export function roundQty(q: number, u: string) {
   if (q <= 0) return 0;
@@ -89,7 +118,7 @@ export function fmtQU(q: number, u: string): [string, string] {
 export const wholeP = (p: number) => Math.max(0, Math.ceil(p - 1e-6));
 export function fmtQ(q: number) {
   if (!q) return "–";
-  return q < 1 ? q.toFixed(2).replace(/0+$/, "").replace(/\.$/, "") : (Math.round(q * 10) / 10).toString();
+  return dec(q < 1 ? q.toFixed(2).replace(/0+$/, "").replace(/\.$/, "") : (Math.round(q * 10) / 10).toString());
 }
 /** First number in a table cell; a range "60–65" gives its middle. */
 export const num = (s: unknown) => {
@@ -97,8 +126,8 @@ export const num = (s: unknown) => {
   if (!m) return NaN;
   return m.length > 1 && /[–-]/.test(String(s)) ? (parseFloat(m[0]) + parseFloat(m[1])) / 2 : parseFloat(m[0]);
 };
-export const f1 = (v: number) => (isFinite(v) ? (Math.round(v * 10) / 10).toLocaleString("en") : "–");
-export const f0 = (v: number) => (isFinite(v) ? Math.round(v).toLocaleString("en") : "–");
+export const f1 = (v: number) => (isFinite(v) ? dec((Math.round(v * 10) / 10).toLocaleString("en")) : "–");
+export const f0 = (v: number) => (isFinite(v) ? dec(Math.round(v).toLocaleString("en")) : "–");
 export function fmtT(s: number) {
   s = Math.max(0, Math.ceil(s));
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;

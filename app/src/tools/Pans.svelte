@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { dec } from "../core/dec";
   import { t as tx } from "../core/i18n.svelte";
   // Gastronorm and tins: scale a recipe from one pan to another by area (same depth) or by volume.
   // the multiplier with 2 decimals: GN 1/2 of a GN 1/1 is 0.48 (inside sizes), and "0.5" made a cook multiply wrong
-  const k2 = (v: number) => (isFinite(v) && v ? (Math.round(v * 100) / 100).toLocaleString("en") : "–");
+  const k2 = (v: number) => (isFinite(v) && v ? dec((Math.round(v * 100) / 100).toLocaleString("en")) : "–");
   import { who } from "../core/who.svelte"; import { region } from "../core/region"; import { usWords } from "../core/usWords";
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte";
   let { s }: { s: any } = $props();

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // The optional account: sign in with Google, cloud copy, kitchens, sign out, delete.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -21,14 +21,14 @@
   async function join() {
     const c = kCode.trim(); if (!c) { toast.show(tx("Type the code from your chef")); return; }
     const j = await tryApi(() => api("POST", "/kitchens/join", { code: c })); if (!j) return;
-    kCode = ""; await refresh(); toast.show("You joined " + j.kitchen.name); router.go("#team-" + j.kitchen.id);
+    kCode = ""; await refresh(); toast.show(tf("You joined {0}", j.kitchen.name)); router.go("#team-" + j.kitchen.id);
   }
   async function save() { cloud.busy = true; const at = await tryApi(pushCopy); cloud.busy = false; if (at) toast.show(tx("Saved to the cloud")); }
   function restoreCloud() {
     confirm("pull", async () => {
       cloud.busy = true; const n = await tryApi(pullCopy); cloud.busy = false;
       if (n == null) return; if (n < 0) { toast.show(tx("No cloud copy yet. Save one first")); return; }
-      toast.show(n + " parts restored. Reloading…"); setTimeout(() => location.reload(), 900);
+      toast.show(n + " " + tx("parts restored. Reloading…")); setTimeout(() => location.reload(), 900);
     });
   }
   const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Line cook" };

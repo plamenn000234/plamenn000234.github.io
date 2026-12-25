@@ -50,7 +50,7 @@
     {:else}
       {@const m = e.m}{@const l = e.l}{@const nx = m.L[e.li + 1]}{@const pv = m.L[e.li - 1]}{@const dn = !!LP.v.done[l.id]}{@const lr = lessonRecipes(l)}{@const tool = l.tool ? TOOLS.find((t) => t.id === l.tool) : null}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
-      <LearnHead ic={m.id} crumb="Module {m.n} · Lesson {e.li + 1} of {m.L.length}" title={l.t} />
+      <LearnHead ic={m.id} crumb="{tx("Module")} {m.n} · {tx("Lesson")} {e.li + 1} {tx("of")} {m.L.length}" title={l.t} />
       <article class="lb">
         <Assign k={"l:" + l.id} mode="banner" />
         <div class="key"><Icon name="today" size={22} /><p>{rf(l.k)}</p></div>
@@ -72,7 +72,7 @@
         {#if STEPS[l.id]}<div class="art">{@html STEPS[l.id]()}</div>{/if}
         {#if l.p?.length}<h2>{tx("Key points")}</h2><ul class="pts">{#each l.p as p}<li><Timed text={p} label={l.t} /></li>{/each}</ul>{/if}
         {#each l.tb || [] as tb}
-          <div class="tw"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{rf(c)}</td>{/each}</tr>{/each}</tbody></table></div>
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="tw" role="region" aria-label={tb.c || l.t} tabindex="0"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{rf(c)}</td>{/each}</tr>{/each}</tbody></table></div>
         {/each}
         {#if l.x?.length}<div class="mist"><h3>{tx("Common mistakes")}</h3><ul>{#each l.x as x}<li>{rf(x)}</li>{/each}</ul></div>{/if}
         {#key l.id}<LessonCheck {l} />{#if l.pr}<StationPractice {l} />{/if}{/key}
