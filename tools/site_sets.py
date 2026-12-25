@@ -39,7 +39,7 @@ CSS = """
 .mins{list-style:none;padding:0;margin:0;max-width:760px}.mins li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.mins time{font-weight:600}.mins small{display:block;color:var(--muted)}
 .hdish{margin-top:36px;padding-top:20px;border-top:2px solid var(--ink)}.hdish .hh{display:flex;gap:16px;align-items:center}.hdish .hh h2{margin:0}.hdish .hh p{margin:4px 0 0}.hcols{display:grid;gap:8px 40px}.hi{list-style:none;margin:0;padding:0}.hdish ol{padding-left:22px}.hdish ol li{margin:0 0 10px;line-height:1.5}
 @media(min-width:760px){.hcols{grid-template-columns:minmax(240px,340px) 1fr}}
-@media(prefers-color-scheme:dark){.sets .di img,.hdish .hh img{filter:invert(.88) hue-rotate(180deg) saturate(.55)}}
+@media(prefers-color-scheme:dark){.sets .di img,.hdish .hh img{filter:brightness(.92)}}
 """
 
 
