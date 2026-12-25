@@ -161,6 +161,9 @@ When you quote a card, link to its page: the grams scale on the page with ?p=<po
 - [Search with filters]({base}/search/): allergens, vegetarian or vegan, course, cuisine
 - [Event planners]({base}/plan/): menus with portions, a purchase list and a prep plan for 50 to 300 guests
 - [Meal prep for the week]({base}/meal-prep/): three dishes in plain words, one shopping list and one cooking session, for people who cook at home
+- [52 weeks of dinners]({base}/52-weeks/): one set of three dinners for every week of the year, by season, with a calendar file
+- [Home recipes]({base}/meal-prep/recipes/): dinners, breakfasts and something sweet for 2 to 8 portions, in spoons, cups and grams, with storage and reheating
+- [How long cooked food keeps]({base}/meal-prep/how-long-it-keeps/): fridge and freezer days by food, with sources
 - [Holiday menus]({base}/holidays/): festive tech cards, a set menu and a prep timeline
 - [Spanish tech cards]({base}/es/recetas/): {n_es:,} cards in Spanish
 - [Tech card standard]({base}/standard/): how every card is written
