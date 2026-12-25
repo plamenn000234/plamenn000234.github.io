@@ -8,6 +8,9 @@ import re
 
 T = [
     # ---- 10.12.2026 service pack ----
+    (r"^dried broad beans", 26, 1.5, 58, [], 2),
+    (r"^broad beans, shelled", 6, 0.6, 12, [], 2),
+    (r"^curry powder", 12, 10, 45, [10], 2),
     (r"^salt pork", 9, 53, 0, [], 0),
     (r"sirop de liège", 0.5, 0, 68, [], 2),
     (r"^cooked jasmine rice", 2.7, 0.3, 28, [], 2),
