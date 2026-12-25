@@ -33,17 +33,18 @@ export function minText(m: number) {
 }
 
 const KIT: [string, RegExp][] = [
-  ["Combi oven", /\bcombi\b|steam oven|combi-steam/i], ["Oven", /\boven\b|\broast\b|\bbake\b|°C fan/i], ["Water bath (sous-vide)", /sous[- ]vide|water bath|circulator|bath temperature|vacuum[^.]*\d+ ?°C/i],
-  ["Vacuum packer", /\bvacuum/i], ["Blast chiller", /blast[- ]chill/i], ["Deep fryer", /deep[- ]?fr|\bfryer\b/i],
-  ["Grill / plancha", /\bgrill|plancha|chargrill|griddle|salamander/i], ["Smoker", /\bsmok(er|e it|ed over|ing)|cold[- ]smoke/i],
+  ["Combi oven", /\bcombi\b|steam oven|combi-steam/i], ["Oven", /\boven\b|\broast\b|\bbake\b|°C fan/i], ["Water bath (sous-vide)", /sous[- ]vide|(?<!over an? (?:hot |simmering )?)water bath|circulator|bath temperature|vacuum(?! food)[^.]*\b[4-9]\d ?°C/i],
+  ["Vacuum packer", /\bvacuum(?! (?:food|flask))/i], ["Blast chiller", /blast[- ]chill/i], ["Deep fryer", /deep[- ]?fr|\bfryer\b|(?<!shallow[- ])(?<!stir-)\bfry\b(?![^.;]{0,30}(?:per side|\bpan\b|cm oil|onions?\b))[^.;]{0,40}?\b1[6-9]\d(?:[–-]1[6-9]\d)? ?°C(?![^.;]{0,20}per side)/i],
+  ["Grill / plancha", /\bgrill|plancha|chargrill|griddle|salamander/i], ["Smoker", /\bsmoker\b|\bsmoke (?:it|for|over|at|the|to|until|\d)|smoked? over|(?:cold|hot)[- ]smok(?:e|ing)|smoking (?:wood|chips|gun|tray)|\bsmoke[,;] /i],
   ["Blender", /\bblend|liquidis|vitamix|thermomix/i], ["Food processor", /food processor|robot coupe|pulse in/i],
-  ["Stand mixer", /stand mixer|\bmixer\b|whisk attachment|paddle|dough hook/i], ["Ice-cream machine", /churn|ice[- ]cream machine|pacojet/i],
-  ["Dehydrator", /dehydrat/i], ["Siphon", /siphon|n2o|cream whipper/i], ["Pasta machine", /pasta machine|sheet(er)?\b.*setting|roller/i],
+  ["Stand mixer", /stand mixer|\bmixer\b|whisk attachment|paddle|dough hook|\b(?:mix|beat|whip|whisk|knead|cream)\b[^.;]{0,70}\bon (?:low|medium|high) speed/i], ["Ice-cream machine", /churn|ice[- ]cream machine|pacojet/i],
+  ["Dehydrator", /dehydrat/i], ["Siphon", /siphon|n2o|cream whipper/i], ["Pasta machine", /pasta machine|(?:sheet|roll)[^.;]{0,30}\bsetting|roller/i],
   ["Mincer", /\bmincer\b|meat grinder|through the (?:mincer|grinder)/i], ["Pressure cooker", /pressure cook/i],
   ["Wok", /\bwok\b/i], ["Tandoor", /tandoor/i], ["Fine sieve", /chinois|fine sieve|muslin|superbag/i],
 ];
 export function equipment(d: Detail | null) {
-  const t = (d?.c || []).map((c) => c[3].join(" ")).join(" ");
+  // "To serve: 30 g beside grilled fish" names another dish, not the tools of this one
+  const t = (d?.c || []).map((c) => c[3].map((s) => (/^to serve/i.test(s) ? s.replace(/\b(grilled|roast(ed)?|baked|smoked|tandoori)\b/gi, "") : s)).join(" ")).join(" ");
   const out = KIT.filter(([, re]) => re.test(t)).map(([n]) => n);
   return out.includes("Combi oven") ? out.filter((x) => x !== "Oven") : out;
 }
