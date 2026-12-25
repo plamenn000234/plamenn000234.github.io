@@ -184,7 +184,7 @@ def build(ctx):
 
     def card_list(cards, scaled=None, limit=None):
         cs = cards[:limit] if limit else cards
-        return '<ul class="hl">' + "".join(f'<li><a href="{recipe_url[a[0]]}{f"?p={scaled}" if scaled else ""}"{f" data-href={chr(34)}{recipe_url[a[0]]}{chr(34)}" if scaled else ""}>{e(a[1])}</a></li>' for a in cs) + "</ul>"
+        return '<ul class="hl">' + "".join(f'<li><a href="{recipe_url[a[0]]}{f"?p={scaled}" if scaled else ""}"{f" data-href={chr(34)}{recipe_url[a[0]]}{chr(34)}" if scaled else ""}>{ctx["two_lines"](a[1])}</a></li>' for a in cs) + "</ul>"
 
     def grouped(cards):
         byf = {}
@@ -192,7 +192,7 @@ def build(ctx):
         h = ""
         for fi in sorted(byf, key=lambda k: (-len(byf[k]), folders[k][0])):
             cs = sorted(byf[fi], key=lambda a: a[1])
-            h += f'<details open><summary>{e(folders[fi][0])} · {len(cs)}</summary>{card_list(cs)}</details>'
+            h += f'<details open><summary>{e(folders[fi][0])} ({len(cs)})</summary>{card_list(cs)}</details>'
         return f'<div class="hub">{h}</div>'
 
     # ---------- item 5: ingredient and technique hubs ----------
@@ -252,7 +252,7 @@ def build(ctx):
         body = (f'<p class="crumb"><a href="/plan/">Event planners</a> › <a href="/portions/">Quantities per person</a></p><h1>How much {e(name.lower())} per person</h1>'
                 f'<p class="lead">{e(lead)}</p>{guest_box()}'
                 f'<div class="card"><p style="margin:0"><b>For <span class="pgn">100</span> guests:</b> <span data-pp="{va}" data-u="{unit}">{fmt(100 * va, unit)}</span> ({e(la.lower())}) or <span data-pp="{vb}" data-u="{unit}">{fmt(100 * vb, unit)}</span> ({e(lb[0].lower() + lb[1:])}).</p></div>'
-                f'<h2>Quantities for 10 to 500 guests</h2><div class="tw"><table class="rt"><thead><tr><th class="num">Guests</th><th class="num">{e(la)} · {per(va, unit)}</th><th class="num">{e(lb)} · {per(vb, unit)}</th></tr></thead><tbody>{trows}</tbody></table></div>'
+                f'<h2>Quantities for 10 to 500 guests</h2><div class="tw"><table class="rt"><thead><tr><th class="num">Guests</th><th class="num">{e(la)}, {per(va, unit)}</th><th class="num">{e(lb)}, {per(vb, unit)}</th></tr></thead><tbody>{trows}</tbody></table></div>'
                 f'<h2>Chef notes</h2><ul class="std">{"".join(f"<li>{e(x)}</li>" for x in notes)}</ul>'
                 f'<p class="note">Rule-of-thumb weights from professional catering, as bought unless the note says cooked. Add 3 to 5 % for the pass and replacements; add about 10 % for guests doing physical work and take 10 % off for a light lunch.</p>{cl}'
                 f'<div class="cta"><h2>Plan the whole menu</h2><p>The <a href="/plan/">event planners</a> turn a full menu into portions, kilos, one purchase list and a prep plan. The free app does it for your own dishes.</p><div class="acts"><a class="btn p" href="/plan/">Event planners</a><a class="btn" href="/app/">Get the app</a></div></div>'
@@ -264,7 +264,7 @@ def build(ctx):
     page("/portions/", "Food quantities per person: catering chart for 10 to 500 guests | Toquebook",
          "How much meat, fish, potatoes, rice, pasta, vegetables, sauce, bread, dessert, canapés, coffee and wine per guest, plated and buffet. Type your guest count and every number follows.",
          f'<p class="crumb"><a href="/plan/">Event planners</a></p><h1>Food quantities per person</h1><p class="lead">How much to buy and cook per guest, the way banquet kitchens plan it. Type your guest count: the last two columns follow.</p>{guest_box()}'
-         f'<div class="tw"><table class="rt"><thead><tr><th>Food</th><th class="num">Per guest</th><th class="num">Per guest</th><th class="num">For <span class="pgn">100</span> guests</th><th class="num">For <span class="pgn">100</span> guests</th></tr></thead><tbody>{all_rows}</tbody></table></div>'
+         f'<div class="tw"><table class="rt qt"><thead><tr><th>Food</th><th class="num">Per guest</th><th class="num">Per guest</th><th class="num">For <span class="pgn">100</span> guests</th><th class="num">For <span class="pgn">100</span> guests</th></tr></thead><tbody>{all_rows}</tbody></table></div>'
          '<p class="note">Meat and fish as bought, raw and boneless unless the note says otherwise; rice and pasta dry. Add 3 to 5 % for the pass and replacements.</p>'
          '<div class="cta"><h2>A whole menu, planned</h2><p>Ready menus for 50 to 300 guests with a purchase list and a prep plan: the <a href="/plan/">event planners</a>.</p></div><script src="/pt.js" defer></script>' + CSS,
          {"@context": "https://schema.org", "@type": "Dataset", "name": "Food quantities per person for catering", "description": "Per-guest quantities for plated and buffet service, from a professional banquet kitchen.", "creator": {"@type": "Organization", "name": "Toquebook", "url": "https://toquebook.app"}, "isAccessibleForFree": True}, "en")
@@ -282,13 +282,13 @@ def build(ctx):
         dl = "".join(f'<a class="btn{" p" if i == 0 else ""}" href="/templates/files/{fn}" download>{"Excel" if fn.endswith(".xlsx") else "PDF"} ({os.path.getsize(os.path.join(tdir, fn)) // 1024 + 1} KB)</a>' for i, fn in enumerate(T["files"]))
         body = (f'<p class="crumb"><a href="/templates/">Free kitchen templates</a></p><h1>{e(T["h1"])}</h1><p class="lead">{e(T["lead"])}</p><div class="acts">{dl}</div>'
                 f'<h2>What is inside</h2><ul class="std">{"".join(f"<li>{e(x)}</li>" for x in T["inside"])}</ul>'
-                f'<h2>Columns</h2><p>{" · ".join(e(c) for c in T["columns"])}</p>'
+                f'<h2>Columns</h2><p>{", ".join(e(c) for c in T["columns"])}</p>'
                 f'<p class="note">Free to use, change and print in your kitchen. No sign-up.</p>'
                 f'<div class="cta"><h2>{e(T["app_h"])}</h2><p>{e(T["app_p"])}</p><div class="acts"><a class="btn p" href="/app/">Get the free app</a></div></div>'
                 f'<h2>Other templates</h2><ul class="list">{"".join(f"<li><a href=/templates/{o[chr(115) + chr(108) + chr(117) + chr(103)]}/>{e(o[chr(104) + chr(49)])}</a></li>" for o in meta if o is not T)}</ul>')
         page(u, T["title"], T["desc"], body + CSS, {"@context": "https://schema.org", "@type": "DigitalDocument", "name": T["h1"], "description": T["desc"], "isAccessibleForFree": True, "url": "https://toquebook.app" + u, "publisher": {"@type": "Organization", "name": "Toquebook"}}, "en")
         urls.append(u)
-        tcards += f'<div class="card"><h2><a href="{u}">{e(T["h1"])}</a></h2><p>{e(T["lead"])}</p><p class="note">{" · ".join("Excel" if f.endswith(".xlsx") else "PDF" for f in T["files"])}</p></div>'
+        tcards += f'<div class="card"><h2><a href="{u}">{e(T["h1"])}</a></h2><p>{e(T["lead"])}</p><p class="note">{" and ".join("Excel" if f.endswith(".xlsx") else "PDF" for f in T["files"])}</p></div>'
     page("/templates/", "Free kitchen templates: tech card, food cost, HACCP logs, allergen matrix | Toquebook",
          "Free Excel and PDF templates for professional kitchens: tech card with scaling, food cost calculator, fridge and freezer temperature log, cooling log, 14-allergen matrix and an order sheet.",
          f'<h1>Free kitchen templates</h1><p class="lead">Excel and PDF files a kitchen uses every day. Download, print, change them: no sign-up.</p><div class="tq">{tcards}</div>' + CSS, None, "en")
