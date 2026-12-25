@@ -1,0 +1,127 @@
+@@ 93781d02
+r (110 g fruit) => (190 g fruit)
+pg 230
+@@ 1549af50
+pg 80
+@@ 29d7d1a7
+pg 480
+@@ 10632ca6
+r with 120 g mole and 150 g rice => with 140 g mole and 170 g rice
+pg 460
+@@ 373f866d
+pg 480
+@@ 8f16e536
+r 40 g compote, 120 g yoghurt, 20 g compote => 25 g compote, 125 g yoghurt, 15 g compote
+pg 205
+@@ 448c97b3
+pg 330
+@@ ea76648c
+q Yield 4000 => 5000
+pg 350
+@@ dcfd8f84
+r 30 g dressing, 40 g cabbage, 30 g carrot, 30 g edamame, 60 g soba, 70 g chicken => 30 g dressing, 25 g cabbage, 25 g carrot, 30 g edamame, 65 g soba, 55 g chicken
+q Yield 6200 => 4800
+pg 240
+@@ 4d8a7a16
+r 80 g chicken, 10 g shaved Parmesan, 70 g chopped romaine => 60 g chicken, 10 g shaved Parmesan, 60 g chopped romaine
+q Yield 4000 => 3600
+pg 180
+@@ 0bba49ae
+r Spread 30 g cream cheese on each half => Spread 15 g cream cheese on each half
+@@ a825b7be
+r HAKE & BROTH => GURNARD & BROTH
+@@ f16e08c2
+al+ 1 black pudding: oatmeal or barley
+@@ 6fa16fff
+al+ 1 black pudding: oatmeal or barley
+@@ 8209cdd8
+pg 290
+@@ 9d210ac4
+r (60 g per bowl) => (45 g per bowl)
+r put 60 g tare => put 45 g tare
+r top with 70 g pork => top with 50 g pork
+@@ 003e6d83
+al- 8
+@@ ffabfa3e
+al- 8
+@@ a1d0b3ac
+r Shape 50 g flat patties => Shape 70 g flat patties
+@@ b41e8060
+r label eggs, milk, mustard, sulphites => label eggs, milk, mustard
+@@ c0012873
+pg 190
+@@ 28619916
+pg 570
+@@ be95b20a
+pg 64
+@@ 1907010f
+pg 65
+@@ ccda2a97
+pg 66
+@@ 3e2202bb
+pg 64
+@@ 3d6a9990
+pg 73
+@@ 6f326b7d
+pg 57
+@@ 5a1207a5
+pg 260
+@@ 2551a507
+r pour 150 ml warm tomato sauce => pour 100 ml warm tomato sauce
+r 40 g árbol sauce => 20 g árbol sauce
+pg 400
+@@ 4a3bb1ad
+pg 150
+@@ 3c4e4a28
+r Each glass ≈ 400 kcal and 14 g protein => Each glass ≈ 310 kcal and 12 g protein
+@@ c4bd7035
+name Mouclade · Charentes Mussels in Curry-Saffron Cream · White Wine & Egg Yolk
+@@ bc1f74a7
+r with seasoned butter, crackers and bibs => with seasoned butter, crab crackers and bibs
+r  Served with it but not in this card's allergens: crackers (1 Gluten). => 
+@@ c8076353
+al+ 1 kombu tsukudani: soy sauce
+@@ 99e99b32
+r add 10 g butter on each => add 8 g butter on each
+@@ c3162965
+r to a core of 72 °C (HACCP: minced pork ≥ 72 °C => to a core of 75 °C (HACCP: minced pork ≥ 75 °C
+@@ 43f0bc01
+r (330 g filling each) => (280 g filling each)
+@@ 95a01de4
+pg 200
+@@ d4a4ccab
+pg 150
+@@ 65444d74
+pg 280
+@@ 3fa9a287
+q Yield 5100 => 5950
+pg 495
+@@ e57c840a
+r spread 8 g garlic butter => spread 4 g garlic butter
+@@ bed8c2c4
+q Yield 1800 => 1450
+n* 32
+pg 45
+@@ c5411843
+r (about 110 g) per plate with 40 g warm custard => (about 130 g) per plate with 60 g warm custard
+pg 190
+@@ 1061dc1d
+n* 21
+@@ 3a0c91fc
+n* 33
+@@ a51a41bd
+r 1 slice (about 130 g) => 1 slice (about 150 g)
+pg 165
+@@ 8e568158
+q Yield 1450 => 1700
+pg 105
+@@ 595f91e9
+q Yield 1300 => 1500
+pg 185
+@@ 09337879
+r drop 22 g pieces => drop 16 g pieces
+@@ edc3c4fe
+al+ 9 venison stock
+pg 310
+@@ 73845219
+pg 290
