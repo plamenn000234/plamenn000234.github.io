@@ -88,7 +88,7 @@ Avocado, ripe = Avocado flesh, ripe
 Bananas, ripe = Bananas
 White cabbage = Cabbage
 Red chilli = Chilli, fresh red
-Dried red chillies = Chilli, dried
+Dried red chillies = Dried red chilli = Chilli, dried
 Edamame, shelled = Edamame, shelled, frozen = Edamame beans
 Figs = Fresh figs
 French fries = French fries, frozen
@@ -126,7 +126,10 @@ Utskho suneli = Blue fenugreek (utskho suneli) = Blue fenugreek
 Bourbon = Bourbon whiskey
 Caraway seeds = Caraway
 Cardamom pods = Green cardamom = Green cardamom pods
-Chilli flakes = Dried chilli flakes = Red pepper flakes
+Chilli flakes = Dried chilli flakes = Red pepper flakes = Red chilli flakes
+Kaffir lime leaves = Makrut lime leaves = Lime leaves
+Fresh turmeric = Turmeric root, fresh
+Chana dal = Split chickpeas (chana dal)
 Chinkiang vinegar = Chinkiang black vinegar = Chinese black vinegar
 Ground cinnamon = Cinnamon
 White vinegar = Distilled white vinegar
