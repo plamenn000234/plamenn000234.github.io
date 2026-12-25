@@ -42,7 +42,7 @@ for a in R:
     if re.search(r'\\\\[<>*_#\[\]]',txt): bad('markdown escape',rid)
     if re.search(r'\bTTKs?\b',txt): bad('TTK abbreviation',rid)
     h=(x.get('nu') or {}).get('h')
-    if h and (h[0]+h[1]+h[2]>100.5 or h[3]>905 or h[1]>100): bad('per 100 g impossible',rid)
+    if h and (min(h)<0 or h[0]+h[1]+h[2]>100.5 or h[3]>905 or h[1]>100): bad('per 100 g impossible',rid)
     for l in x.get('ln') or []:
         if l not in ids_all: bad('broken link',rid)
 ids=[a[0] for a in R]; 

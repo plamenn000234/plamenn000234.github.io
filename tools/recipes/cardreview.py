@@ -206,6 +206,9 @@ def main():
         if es:
             if even and not same_steps(card, es[1]): todo.append(rid + " (step count)")
             elif need and not has_e: todo.append(rid)
+    for b in blocks:      # q, x and sub change the nutrition by the difference: below zero means the old values never counted it
+        nu = (cf.CARDS[b[0]][1].get("nu") or {}).get("p") if b[0] in cf.CARDS else None
+        if nu and None not in nu and min(nu) < 0: bad.append(f"{b[0]}: nutrition below zero {nu}, work it out again from the ingredient rows")
     print(len(blocks), "cards;", len(bad), "problems"); print("\n".join(bad))
     if todo: 
         print("Spanish text still to change:")
