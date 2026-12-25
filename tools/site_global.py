@@ -161,6 +161,9 @@ When you quote a card, link to its page: the grams scale on the page with ?p=<po
 - [Search with filters]({base}/search/): allergens, vegetarian or vegan, course, cuisine
 - [Event planners]({base}/plan/): menus with portions, a purchase list and a prep plan for 50 to 300 guests
 - [Meal prep for the week]({base}/meal-prep/): three dishes in plain words, one shopping list and one cooking session, for people who cook at home
+- [52 weeks of dinners]({base}/52-weeks/): one set of three dinners for every week of the year, by season, with a calendar file
+- [Home recipes]({base}/meal-prep/recipes/): dinners, breakfasts and something sweet for 2 to 8 portions, in spoons, cups and grams, with storage and reheating
+- [How long cooked food keeps]({base}/meal-prep/how-long-it-keeps/): fridge and freezer days by food, with sources
 - [Holiday menus]({base}/holidays/): festive tech cards, a set menu and a prep timeline
 - [Spanish tech cards]({base}/es/recetas/): {n_es:,} cards in Spanish
 - [Tech card standard]({base}/standard/): how every card is written
@@ -230,24 +233,23 @@ CUISINES = ["Balkan", "Mediterranean", "French", "Central & Northern Europe", "E
 ALG = ["Gluten", "Crustaceans", "Eggs", "Fish", "Peanuts", "Soy", "Milk", "Nuts", "Celery", "Mustard", "Sesame", "Sulphites", "Lupin", "Molluscs"]
 KINDS = [("dish", "By dish"), ("cuisine", "Cuisines of the world"), ("event", "Banquets and events"), ("pastry", "Pastry and bakery"), ("craft", "Kitchen craft"), ("diet", "Diets"), ("drink", "Drinks")]
 
-SEARCH_JS = r"""(function(){var f=document.getElementById("sf");if(!f)return;var out=document.getElementById("so"),cnt=document.getElementById("sc"),more=document.getElementById("sm"),D=null,shown=60,hits=[];
-function fold(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+SEARCH_JS = r"""(function(){var f=document.getElementById("sf");if(!f)return;var out=document.getElementById("so"),cnt=document.getElementById("sc"),more=document.getElementById("sm"),D=null,shown=60,hits=[],said="";
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function val(n){var x=f.elements[n];return x?x.value:""}
-function state(){var s={q:fold(val("q").trim()),c:val("c"),u:val("u"),k:val("k"),d:val("d"),m:+val("m")||0,a:0};[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){s.a|=1<<+x.value});return s}
+function state(){var s={q:val("q").trim(),c:val("c"),u:val("u"),k:val("k"),d:val("d"),m:+val("m")||0,a:0};[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){s.a|=1<<+x.value});return s}
 function url(s){var p=new URLSearchParams();["q","c","u","k","d","m"].forEach(function(k){var v=f.elements[k]&&f.elements[k].value;if(v&&!(k=="m"&&v=="0"))p.set(k,v)});[].forEach.call(f.querySelectorAll("[name=a]:checked"),function(x){p.append("a",x.value)});var q=p.toString();try{history.replaceState(null,"",q?"?"+q:location.pathname)}catch(e){}}
-function go(){if(!D)return;var s=state(),w=s.q?s.q.split(/\s+/):[];hits=[];
+function go(){if(!D)return;var s=state(),l=[];hits=[];said="";
 for(var i=0;i<D.r.length;i++){var r=D.r[i];if(s.c!==""&&r[6]!=+s.c)continue;if(s.u!==""&&r[7]!=+s.u)continue;if(s.k&&D.k[r[3]]!=s.k)continue;if(s.d&&r[8]<+s.d)continue;if(s.a&&(r[9]&s.a))continue;if(s.m&&(!r[4]||r[4]>s.m))continue;
-if(w.length){var h=r.h||(r.h=fold(r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[5])),ok=true;for(var j=0;j<w.length;j++)if(h.indexOf(w[j])<0){ok=false;break}if(!ok)continue}hits.push(r)}
-if(s.q){hits.sort(function(a,b){var x=fold(a[0]).indexOf(s.q)==0?0:1,y=fold(b[0]).indexOf(s.q)==0?0:1;return x-y})}
+if(!r.f)r.f=tqFind.row(r,r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[5],r[0]);l.push(r.f)}
+if(s.q){var z=tqFind(s.q,l,[],0,l.length);hits=z.hit;said=z.said}else hits=l.map(function(x){return x[0]});
 shown=60;draw();url(s);if(window.tq1&&(s.q||s.c||s.u||s.k||s.d||s.a||s.m))tq1("site:filter")}
-function draw(){cnt.textContent=hits.length.toLocaleString("en")+" "+(hits.length==1?"tech card":"tech cards");
+function draw(){cnt.textContent=hits.length.toLocaleString("en")+" "+(hits.length==1?"tech card":"tech cards")+(said?". "+said:"");
 out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+(r[1]?esc(r[1].replace(/ · /g,", "))+"<br>":"")+esc(D.c[r[3]])+(r[4]?", "+r[4]+" kcal":"")+(r[8]==2?", vegan":r[8]==1?", vegetarian":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
 more.addEventListener("click",function(){shown+=120;draw()});
 var P=new URLSearchParams(location.search);["q","c","u","k","d","m"].forEach(function(k){if(P.get(k)!==null&&f.elements[k])f.elements[k].value=P.get(k)});P.getAll("a").forEach(function(v){var x=f.querySelector("[name=a][value='"+v+"']");if(x)x.checked=true});
 f.addEventListener("input",go);f.addEventListener("change",go);f.addEventListener("submit",function(e){e.preventDefault();go()});
 f.addEventListener("reset",function(){setTimeout(go,0)});
-fetch(f.dataset.src).then(function(r){return r.json()}).then(function(j){D=j;go()})})();"""
+fetch(f.dataset.src).then(function(r){return r.json()}).then(function(j){D=j;tqFind.table(j);go()})})();"""
 
 SEARCH_CSS = """.sf{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:16px 0}
 .sf label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}.sf select,.sf input[type=search],.sf input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;color:var(--ink);background:var(--bg)}
@@ -296,7 +298,7 @@ def search_page(ctx):
     open(qp, "w", encoding="utf-8").write(json.dumps({"p": "/r/", "c": cols, "k": kind, "r": out, "x": xs}, ensure_ascii=False, separators=(",", ":")))
     FJS_V = hashlib.sha1(SEARCH_JS.encode()).hexdigest()[:8]  # new file name each change, so no phone keeps the old script
     algs = "".join(f'<label><input type="checkbox" name="a" value="{i}">{x}</label>' for i, x in enumerate(ALG))
-    body = f"""<p class="crumb"><a href="/recipes/">Library</a></p><h1>Search {n_rec:,} tech cards</h1><p class="lead">Every card in the library, with the filters a kitchen needs: free from an allergen, vegetarian or vegan, course, cuisine, kind of collection and calories. Share the address: it keeps your filters.</p>
+    body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Search {n_rec:,} tech cards</h1><p class="lead">Every card in the library, with the filters a kitchen needs: free from an allergen, vegetarian or vegan, course, cuisine, kind of collection and calories. Share the address: it keeps your filters.</p>
 <form id="sf" class="sf" data-src="/q.json" role="search"><label class="wide">Dish, product or cuisine<input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. lamb, risotto, gluten-free bread"></label>
 <fieldset><legend>Course</legend><div class="alg">{K.radio_chips("c", [(str(i), e(x)) for i, x in enumerate(COURSES)], "Any course")}</div></fieldset>
 <fieldset><legend>Cuisine</legend><div class="alg">{K.radio_chips("u", [(str(i), e(x)) for i, x in enumerate(CUISINES)], "Any cuisine")}</div></fieldset>
@@ -333,7 +335,7 @@ STANDARD = [
 def standard_page(ctx):
     page, e, sample_url, plan_url = ctx["page"], ctx["e"], ctx["sample_url"], ctx["plan_case"]
     secs = "".join(f'<h2>{h}</h2><ul class="std">{"".join(f"<li>{x}</li>" for x in li)}</ul>' for h, li in STANDARD)
-    body = f"""<p class="crumb"><a href="/recipes/">Library</a></p><h1>The Toquebook tech card standard</h1><p class="lead">A tech card is a kitchen document, not a home recipe. Every card in the library, and every card written for a kitchen, follows the same rules: here they are.</p>
+    body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>The Toquebook tech card standard</h1><p class="lead">A tech card is a kitchen document, not a home recipe. Every card in the library, and every card written for a kitchen, follows the same rules: here they are.</p>
 <div class="acts"><a class="btn" href="{sample_url}">Open a sample card</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>Download a PDF sample</a><a class="btn" href="{plan_url}">Worked example: wedding banquet for 300 guests</a></div>{secs}
 <div class="cta"><h2>Cards like these for your own menu</h2><p>Send five of your recipes: they come back as tech cards of this standard, free, once per kitchen.</p><div class="acts"><a class="btn p" href="/services/?k=0#enq">Send my 5 recipes</a><a class="btn" href="/services/">Toquebook for kitchens</a></div></div>"""
     page("/standard/", "Tech card standard: how professional recipes are written | Toquebook", "The rules behind every Toquebook tech card: names, yields, grams, method with core temperatures, HACCP points, storage, allergens and nutrition. Written by a working chef.", body, None, "en")
@@ -458,8 +460,8 @@ def planners(ctx):
             plan_rows = "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in P["plan"])
             others = "".join(f'<a href="/plan/{P["slug"]}-{g}-guests/"{" aria-current=page" if g == G else ""}>{g} guests</a>' for g in P["guests"])
             u = f'/plan/{P["slug"]}-{G}-guests/'
-            hol = f'<p>More festive cards: <a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0])} tech cards →</a></p>' if P.get("hol") else ""
-            body = f"""<p class="crumb"><a href="/recipes/">Library</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
+            hol = f'<p>More festive cards: <a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0])} tech cards</a></p>' if P.get("hol") else ""
+            body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
 <p class="lead">{e(P["intro"])} Below: portions and kilos of every dish, one purchase list and the prep plan by day, all from real tech cards.</p><nav class="gl" aria-label="Guest count">{others}</nav>
 <div class="plq"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>
 <h2>Menu and portions</h2><div class="tw"><table class="rt mt"><thead><tr><th>Course</th><th>Dish (opens the card scaled)</th><th class="num">Portion</th><th class="num">Portions</th><th class="num">Total</th></tr></thead><tbody>{menu_rows}</tbody></table></div>
@@ -475,6 +477,6 @@ def planners(ctx):
             urls.append(u)
         index.append(f'<div class="card"><h2 style="margin-top:0">{e(P["name"])}</h2><p class="note">{e(P["kind"])}, {len(lines)} dishes</p><p>{e(P["intro"])}</p><div class="gl">{"".join(f"<a href=/plan/{P[chr(115)+chr(108)+chr(117)+chr(103)]}-{g}-guests/>{g} guests</a>" for g in P["guests"])}</div></div>')
     page("/plan/", "Event planners: menus with quantities for 50 to 300 guests | Toquebook", "Banquet, buffet, canapé, conference and holiday menus from real tech cards, with portions, a purchase list and a prep plan for 50 to 300 guests.",
-         f'<p class="crumb"><a href="/recipes/">Library</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, kilos, a purchase list and a prep plan by day. Type your own guest count on any plan and every number follows.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{"".join(index)}</div>'
+         f'<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, kilos, a purchase list and a prep plan by day. Type your own guest count on any plan and every number follows.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{"".join(index)}</div>'
          f'<div class="cta"><h2>Your own event</h2><p>Your menu and guest count, planned by a chef: from €290 an event.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a></div></div>', None, "en")
     return ["/plan/"] + urls

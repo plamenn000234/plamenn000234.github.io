@@ -1,7 +1,7 @@
 name: Toquebook 3.0 checks
 on:
   pull_request:
-    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "lessons/**", "r/**", "tools/build_site.py", "tools/site_extra.py", "tools/export_site_data.mjs", "tools/site-data/**", "tools/es_*.py", "tools/build_es_names.py", "tools/es_names.txt", "tools/es_notes.txt", "tools/build_app.sh", "tools/data_manifest.py", "tools/check_cards.py", "tools/card-standard-baseline.json", "tools/week_*.py", ".github/workflows/v3.yml"]
+    paths: ["app/**", "v3/**", "server/**", "index.json", "learn.json", "lessons/**", "r/**", "tools/build_site.py", "tools/site_*.py", "tools/pass/**", "tools/check_search.mjs", "tools/export_site_data.mjs", "tools/site-data/**", "tools/es_*.py", "tools/check_cards.py", "tools/card-standard-baseline.json", "tools/week_*.py", "tools/build_es_names.py", "tools/es_names.txt", "tools/es_notes.txt", "tools/build_app.sh", "tools/data_manifest.py", ".github/workflows/v3.yml"]
   push:
     branches: [main]
     paths: ["app/**", "v3/**"]
@@ -39,6 +39,8 @@ jobs:
         run: (cd .. && node tools/export_site_data.mjs) && git diff --stat --exit-code -- ../tools/site-data || (echo "Run 'node tools/export_site_data.mjs' and commit tools/site-data." && exit 1)
       - name: Website for toquebook.app builds
         run: python3 ../tools/build_site.py
+      - name: The site's search answers everyday words, typos and three languages
+        run: node ../tools/check_search.mjs ../site
       - name: API tests (server/worker.js on Node with SQLite)
         run: node --no-warnings ../server/test.mjs
       - name: Install browser
