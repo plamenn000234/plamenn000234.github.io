@@ -113,3 +113,15 @@ for p in sorted(glob.glob('tools/site-data/es/*.json')):
         a = IDX_BY_ID.get(rid); x = (cache.get(F[a[2]][1]) or {}).get(rid) if a else None
         if x and isinstance(e, dict) and 'al' in e and NUMS(e['al']) != NUMS(x.get('al')): diff.append(rid)
 if diff: raise SystemExit('FAILED Spanish allergens differ from the English card: ' + json.dumps(diff))
+
+# 25.12.2026 the Spanish card follows the English one: 410 cards had steps that were changed in English only. Same number
+# of components and steps, and the same numbers in the yield and storage lines ("2,5" = "2.5").
+FIGS = lambda s: sorted(x.rstrip('.') for x in re.findall(r'\d+(?:\.\d+)?', re.sub(r'(\d),(\d)', r'\1.\2', s or '')))
+late = []
+for p in sorted(glob.glob('tools/site-data/es/*.json')):
+    d = json.load(open(p, encoding='utf-8'))
+    for rid, e in d.items() if isinstance(d, dict) else []:
+        a = IDX_BY_ID.get(rid); x = (cache.get(F[a[2]][1]) or {}).get(rid) if a else None
+        if not x or not isinstance(e, dict) or 'c' not in e: continue
+        if [len(c[1]) for c in e['c']] != [len(c[3]) for c in x['c']] or any(FIGS(e.get(k)) != FIGS(x.get(k)) for k in ('yl', 'st')): late.append(rid)
+if late: raise SystemExit('FAILED Spanish card is behind the English one (tools/site-data/es): ' + json.dumps(late))

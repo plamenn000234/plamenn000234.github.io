@@ -179,3 +179,21 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - peanutnoodles: the rice noodles are cooked on the evening, not on Sunday.
 - Labels: allergens a product usually has are counted, not only mentioned: Dijon and wholegrain mustard (12), beer (12), Worcestershire sauce (1, barley vinegar), fresh sausages (1, 12), smoked sausage and frankfurters (1, 9, 10). A product that only sometimes has one gets a `!` line.
 - `year.json` = the order of the 52 sets in 2027, checked by `tools/year_check.py`. Dates: Lunar New Year 6 February, Ramadan about 8 February, Easter 28 March, Orthodox Easter 2 May, Diwali about 29 October, Thanksgiving 25 November.
+
+## 16-breakfast-lunch-sweet.txt (25.12.2026)
+23 breakfasts, lunch-box dishes and sweets, so that the home cook has more than dinners. Portions are a home helping, not a buffet piece, so kcal is above the card in most lines. Nobody has cooked them yet.
+- Freezer time from the storage line of the card, where the index has none: burritos, falafel, shakshuka (the sauce only, the eggs go in on the evening).
+- burritos: potatoes boiled, then fried; no green chilli sauce. The eggs are cooked until set, because they are reheated.
+- shakshuka: 2 eggs a head, a `!` line about runny yolks.
+- strata: 50 minutes, first covered, to 75 °C; 20 minutes of soaking are enough for bread in cubes.
+- lentilsalad, barleysalad: shop-size amounts and less salt, the steps are the same as on the card.
+- eggsalad, tortilla: eggs cooked through, 48 hours.
+- quiche: bought pastry, the filling to 75 °C.
+- falafel: baked, not fried; dry chickpeas soaked overnight in the fridge. Kept raw, baked on the day.
+- crunchychickpeas, parkin, barabrith, choccookies: kept at room temperature, the `!` line says so. crunchychickpeas: whole, hard pulses are a choking hazard under five.
+- pannacotta: gelatine is meat for the filters (diet 0, kind p), so it is never offered to vegetarians or to people who do not eat pork.
+- tiramisu: whipped cream for raw eggs, no Marsala (12).
+- cheesecake: no gelatine, whipped cream holds it, so it is vegetarian and softer.
+- parkin: rolled oats ground in a blender for oatmeal.
+- barabrith: two tea bags for loose tea, cinnamon for mixed spice.
+- Rice pudding was left out: cooked rice is for the next day only, and here a dish must keep 48 hours.
