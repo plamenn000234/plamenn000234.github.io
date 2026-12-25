@@ -9,10 +9,10 @@ function offline(): Plugin {
     name: "chefsheet-sw",
     apply: "build",
     generateBundle(_, bundle) {
-      const skip = /html2canvas|purify|index\.es-|obs-|^assets\/(rive-|fuego-[A-Za-z0-9_-]+\.riv|ui-[A-Za-z0-9_-]+\.riv)/; // rive-*, *.riv: the animations (3.5 MB) are saved on first use, not at install (weak phones and "animations off" never need them) // obs-*: Sentry/PostHog, fetched (and then kept) only when switched on // parts of the PDF library our PDFs never use
+      const skip = /obs-|^assets\/(rive-|fuego-[A-Za-z0-9_-]+\.riv|ui-[A-Za-z0-9_-]+\.riv)/; // rive-*, *.riv: the animations (3.5 MB) are saved on first use, not at install (weak phones and "animations off" never need them) // obs-*: Sentry/PostHog, fetched (and then kept) only when switched on // parts of the PDF library our PDFs never use
       const own = ["./", ...Object.keys(bundle).filter((f) => !skip.test(f) && !f.endsWith(".map")).sort()];
       const img = (d: string) => readdirSync(new URL("../" + d, import.meta.url)).filter((f) => /\.(webp|png)$/.test(f)).sort().map((f) => "../" + d + "/" + f);
-      const shared = ["../index.json", "../learn.json", ...readdirSync(new URL("../lessons", import.meta.url)).filter((f) => f.endsWith(".json")).sort().map((f) => "../lessons/" + f), "../icon-192.png", ...img("img/dish"), ...img("img/tool"), ...img("img/empty"), "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", "fonts/jetbrains-mono-700.woff2", "fonts/archivo-cond-latin-wght.woff2", "fonts/ibm-plex-sans-latin-wdth.woff2", "fonts/ibm-plex-sans-latin-ext-wdth.woff2", "fonts/ibm-plex-sans-cyrillic-wdth.woff2", "fonts/inter-vietnamese-wght-normal.woff2", "fonts/Inter-Regular-pdf.ttf", "fonts/Inter-Bold-pdf.ttf", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
+      const shared = ["../index.json", "../learn.json", ...readdirSync(new URL("../lessons", import.meta.url)).filter((f) => f.endsWith(".json")).sort().map((f) => "../lessons/" + f), "../icon-192.png", ...img("img/dish"), ...img("img/tool"), ...img("img/empty"), "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", "fonts/jetbrains-mono-700.woff2", "fonts/archivo-cond-latin-wght.woff2", "fonts/ibm-plex-sans-latin-wdth.woff2", "fonts/ibm-plex-sans-latin-ext-wdth.woff2", "fonts/inter-vietnamese-wght-normal.woff2", "fonts/Inter-Regular-pdf.ttf", "fonts/Inter-Bold-pdf.ttf", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
       const list = [...own, ...shared];
       const h = createHash("sha1").update(list.join("|"));
       for (const f of shared) if (/\.(webp|png)$/.test(f)) h.update(readFileSync(new URL(f.startsWith("../") ? f : "public/" + f, import.meta.url))); // a new picture under the same name refreshes the cache too
@@ -108,6 +108,8 @@ export default defineConfig({
     name: "sentry-release", apply: "build",
     generateBundle() { if (process.env.SOURCEMAP) this.emitFile({ type: "asset", fileName: "sentry-release.json", source: JSON.stringify({ release: "toquebook-app@" + JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version, dist: buildId() }) }); },
   }],
+  // jsPDF brings these three (395 KB) only for turning HTML and SVG into a PDF; our sheets are drawn line by line and never ask for them
+  resolve: { alias: Object.fromEntries(["html2canvas", "dompurify", "canvg"].map((k) => [k, new URL("./src/core/none.ts", import.meta.url).pathname])) },
   build: {
     outDir: "../v3", emptyOutDir: true, target: "es2020", assetsInlineLimit: 0,
     // SOURCEMAP=1 (Deploy workflow only): hidden maps for Sentry, built to a temporary folder; the files are byte-for-byte those in v3/

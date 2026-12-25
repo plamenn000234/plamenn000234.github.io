@@ -47,6 +47,8 @@
   import { plainWords } from "../core/plain";
   import Plain from "../ui/Plain.svelte";
   import { LD, loadLearn } from "../core/learn";
+  import { similar } from "../core/similar";
+  import RecipeRow from "../ui/RecipeRow.svelte";
   const ck = $derived.by(() => { void CK.v; return r ? checkOf(r) : null; });
   let ckOpen = $state(false), ckBy = $state("");
   function openCheck() { ckBy = LP.v.chef || cloud.a.user?.name || LP.v.name || ""; ckOpen = true; }
@@ -101,6 +103,14 @@
   // read from the card's own text (analysis 10.12 items 8, 16-18)
   const tm = $derived(d ? cardTime(d) : null), kit = $derived(d ? equipment(d) : []);
   const vers = $derived(r && !r.mine ? versions(r, R) : []);
+  // what to open next, counted once the card is on the screen
+  let near = $state.raw<Recipe[]>([]);
+  $effect(() => {
+    const rr = r; near = []; if (!rr || !d) return;
+    const shown = new Set(untrack(() => vers.map((v) => v.id)));
+    const t = setTimeout(() => { const l = similar(rr, R, 4, (x) => shown.has(x.id) || (who.home && !!notEaten(x))); near = l.length > 1 ? l : []; }, 250);
+    return () => clearTimeout(t);
+  });
   const lesIds = $derived(r && !r.mine ? lessonsFor(r, d) : []);
   let lrev = $state(0);
   $effect(() => { if (lesIds.length && !LD.ready) loadLearn().then(() => lrev++).catch(() => {}); });
@@ -150,7 +160,7 @@
     if (d.st) t += `\nStorage: ${d.st}`; if (r.algs.length) t += `\nAllergens: ${r.algs.map((a) => ALG[a]).join(", ")}`;
     return t + "\n\nTech card in Toquebook: " + webUrl(r);
   }
-  const nv = (v: number, i: number) => (typeof v === "number" ? (i === 3 ? Math.round(v) : Math.round(v * 10) / 10) : v);
+  const nv = (v: number, i: number) => (typeof v === "number" ? (i === 3 ? Math.round(v) : dec(String(Math.round(v * 10) / 10))) : v);
   const tick = (s: Set<string>, k: string) => { haptic(8); const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
@@ -176,7 +186,7 @@
   <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">
     <div class="art"><Dish kind={dishPic(r)} size={72} /></div>
-    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{tx(D.folders[r.f][0])}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + (m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
+    <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{tx(D.folders[r.f][0])}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + tx(m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{r.t}</h1>
     {#if r.s}<p class="sub">{r.s}</p>{/if}
   </header>
@@ -275,7 +285,7 @@
         <tr><td>{tx("Portion")}</td>{#each d.nu.p as v, i}<td>{nv(v, i)}</td>{/each}</tr>{#if d.nu.h}<tr><td>100 g</td>{#each d.nu.h as v, i}<td>{nv(v, i)}</td>{/each}</tr>{/if}</tbody></table></div>{/if}
     </div>
     <div class="card cardinfo"><div class="ver">
-      <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {STANDARD_ED}{/if}</span>
+      <span>{#if r.mine}{@const v = cardVer(r)}{tx("Version")} {v.ver}{#if v.at}{" · " + tx("saved") + " " + fmtD(v.at)}{/if}{:else}{tx("Toquebook tech-card standard")}, {tx(STANDARD_ED)}{/if}</span>
       {#if ck}<span class="ok" class:stale={ck.stale}><Icon name="check" size={14} />{tx("Checked by")} {ck.by}, {fmtD(ck.at)}{#if ck.stale}{" · " + tx("changed since, check again")}{/if}</span><button class="lnk" onclick={() => r && unmark(r.id)}>{tx("Undo")}</button>
       {:else if !ckOpen && !who.home}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
     </div>
@@ -283,8 +293,10 @@
     <p class="disc">{r.mine ? tx("Your own recipe, saved on this device.") + " " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={r.t} mail={reportHref(r)} /></div>{/if}
   {/if}
 </article>
+{#if near.length}<section class="page near"><h2 class="th">{tx("More like this")}</h2><div class="list group">{#each near as x (x.id)}<RecipeRow dense r={x} />{/each}</div></section>{/if}
 {/if}
 <style>
+  .sheet:has(+ .near) { padding-bottom: 0; min-height: 0; } .near { padding-top: 32px; }
   .noeat { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--warn); }
   .lnk-c { display: grid; gap: 8px; margin-top: 6px; } .lnk-c .eyebrow { margin: 0 0 2px; }
   .lnk-c a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px 8px 8px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; font-size: 15px; }
@@ -359,8 +371,8 @@
   .strip > *:active { transform: scale(.95); }
   .scaler { position: sticky; top: calc(var(--sat) + 64px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; margin: 12px 0 16px; border-radius: var(--r);
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--sh-2); }
-  /* not stuck: the portions row sits flat on the page; stuck under the bar it gets its frosted backing */
-  .scaler:not(.stuck) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding-left: 0; padding-right: 0; }
+  /* not stuck: the portions row sits flat on the page; stuck under the bar it is solid: letters passing under frosted glass read as dirt */
+  .scaler:not(.stuck) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding-left: 0; padding-right: 0; } .scaler.stuck { background: var(--surface); }
   .lb { font-size: 12px; color: var(--muted); }
   .qk { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); }
   .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
@@ -428,7 +440,8 @@
     /* a long label or a large phone font moves the last buttons to a second row instead of running out of the button */
     .acts { margin-top: 10px; gap: 8px; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: max-content; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
     .cookb { padding: 0 12px 0 8px; font-size: 14px; } .rb { flex: none; }
-    @media (max-width: 400px) { .acts > :global(:first-child svg) { display: none; } }
+    @media (max-width: 400px) { .acts > :global(:first-child > svg) { display: none; } }
+    @media (max-width: 385px) { .acts > :global(:first-child .om) { display: none; } } /* the whole mark: its canvas would stay on the letters */
     @media (max-width: 380px) { .acts { gap: 6px; } .acts > :global(:first-child) { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
     .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }

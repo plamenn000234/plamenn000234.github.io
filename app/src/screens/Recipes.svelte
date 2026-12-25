@@ -8,7 +8,7 @@
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
   import Button from "../ui/Button.svelte";
-  import { R, D, filtered, search, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
+  import { R, D, filtered, search, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, subsOf, subOf, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
   import { saveFile, today } from "../core/files";
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES, REPORT_TO } from "../core/constants";
@@ -59,6 +59,12 @@
   const inCourse = $derived(course >= 0 ? R.filter((r) => r.tg[0] === course) : []);
   const mainN = $derived(MAINS.map((_, i) => inCourse.filter((r) => r.tg[1] === i && (cui < -1 || r.tg[2] === cui)).length));
   const cuiN = $derived([...CUISINES.map((_, i) => inCourse.filter((r) => r.tg[2] === i && (main < 0 || r.tg[1] === main)).length), inCourse.filter((r) => r.tg[2] === -1 && (main < 0 || r.tg[1] === main)).length]);
+  // inside a collection: its subsections as chips ("Soups" of French); the choice belongs to that collection only
+  const subs = $derived.by(() => { void rev; const l = coll >= 0 && coll !== mineFolder() ? subsOf(coll) : []; return l.length > 1 ? l : []; });
+  let subAt = $state<string>(kept.sub ?? "");
+  const sub = $derived(subs.find(([n]) => coll + ":" + n === subAt)?.[0] ?? "");
+  /** in a collection the row says the subsection: the name of the collection is the title above */
+  const place = (r: (typeof R)[number]) => (coll < 0 || r.f !== coll || !r.sub ? undefined : sub ? "" : subOf(r));
   const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter((x) => x[1] > 0);
   const browsing = $derived(!!q.trim() || coll >= 0 || course >= 0 || onlyFav || onlyNew || diet > 0 || free.size > 0 || low || avoid.v.length > 0);
   let rev = $state(0);
@@ -66,11 +72,11 @@
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
     f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Toquebook backup" : n + " " + tx("recipes restored")); rev++; inp.value = ""; });
   }
-  const res = $derived.by(() => { void rev; return search({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : null, not: notSet, course, main, cui, home: who.home }); });
+  const res = $derived.by(() => { void rev; return search({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : null, not: notSet, course, main, cui, sub, home: who.home }); });
   const list = $derived(res.list);
   let first = true;
-  $effect(() => { q; coll; course; main; cui; onlyFav; onlyNew; diet; sort; free; low; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
-  $effect(() => { Object.assign(kept, { q: find.text, diet, sort, free: [...free], low, showF, main, cui, shown }); });
+  $effect(() => { q; coll; course; main; cui; sub; onlyFav; onlyNew; diet; sort; free; low; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
+  $effect(() => { Object.assign(kept, { q: find.text, diet, sort, free: [...free], low, showF, main, cui, sub: subAt, shown }); });
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
   // "Courses" collections repeat the dish types at the top of the screen: their cards stay, found by dish type and search
@@ -116,6 +122,12 @@
       {#if cuiN[CUISINES.length]}<button class="chip" class:on={cui === -1} onclick={() => (cui = cui === -1 ? -2 : -1)}>{tx("International")} <small>{cuiN[CUISINES.length]}</small></button>{/if}
     </div>
   {/if}
+  {#if subs.length}
+    <div class="tags" aria-label={tx("Sections")}>
+      <button class="chip" class:on={!sub} aria-pressed={!sub} onclick={() => (subAt = "")}>{tx("All")}</button>
+      {#each subs as [n, c] (n)}<button class="chip" class:on={sub === n} aria-pressed={sub === n} onclick={() => (subAt = sub === n ? "" : coll + ":" + n)}>{tx(n)} <small>{c}</small></button>{/each}
+    </div>
+  {/if}
   {#if coll === mineFolder()}
     <div class="acts mine"><Button small icon="share" onclick={() => saveFile("Toquebook_My_Recipes_" + today() + ".json", mineBackup())}>{tx("Back up my recipes")}</Button>
       <Button small icon="plus" href="#import">{tx("Import from Excel or CSV")}</Button>
@@ -146,9 +158,9 @@
   {:else if browsing}
     {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} alt={res.q} />{/if}
     {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
-    <p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1])}>{tx("Card book PDF")}</a>{/if}</p>
+    <p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1] + (sub ? "?s=" + encodeURIComponent(sub) : ""))}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
-      <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} />{/each}</div>
+      <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} place={place(r)} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
     {:else if onlyFav && !favs.v.length}
       <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>

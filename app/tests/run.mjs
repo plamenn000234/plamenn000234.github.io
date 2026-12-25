@@ -93,6 +93,32 @@ await test("recipe: add to my week, small batches show spoons", async () => {
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a collection opens by subsections: chips, the row says the subsection, Back keeps the choice, Spanish", async () => {
+  const p = await page({ vp: { width: 390, height: 800 } }); await p.goto(BASE + "#c-french"); await ready(p); await p.waitForSelector(".tags .chip");
+  const n = async () => parseInt((await p.locator(".count").innerText()).replace(/\D/g, " ")), all = await n();
+  assert((await p.locator(".tags .chip").count()) > 8 && all > 300, "no subsections in French");
+  assert(!/^French$/m.test(await p.locator(".row .meta").first().innerText()), "the row repeats the name of the collection");
+  await p.click(".tags .chip:has-text('Soups')"); await p.waitForFunction((a) => parseInt(document.querySelector(".count").innerText) < a / 5, all); const soups = await n();
+  await p.locator(".row").first().click(); await p.waitForSelector(".steps"); await p.goBack(); await p.waitForSelector(".tags .chip.on:has-text('Soups')");
+  assert((await n()) === soups, "Back lost the subsection");
+  await p.click(".count a[href^='#book-']"); await p.waitForSelector("h1:has-text('Card book')"); assert((await p.inputValue("input[type=text], input:not([type])")) === "French: Soups", "the card book is not of the subsection");
+  await p.goto(BASE + "#c-italian"); await p.waitForSelector("h1:has-text('Italian')"); assert((await p.locator(".tags .chip.on").innerText()).trim() === "All", "the choice of French went over to Italian");
+  await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+  const e = await page({ init: () => localStorage.setItem("cs-lang", "es") }); await e.goto(BASE + "#c-french"); await ready(e); await e.waitForSelector(".tags .chip:has-text('Sopas')"); assert(e.errors.length === 0, e.errors.join("; "));
+});
+
+await test("recipe: at the end four dishes like this one, a tap opens the next card from its top", async () => {
+  const p = await page({ vp: { width: 390, height: 800 } }); await p.goto(BASE + "#r-cf920c6f"); await ready(p);
+  await p.waitForSelector(".near .row"); assert((await p.locator(".near .row").count()) === 4, "not four dishes");
+  const to = await p.locator(".near .row").first().getAttribute("href"), name = (await p.locator(".near .row b").first().innerText()).trim();
+  await p.locator(".near .row").first().click(); await p.waitForSelector(`h1:has-text("${name}")`);
+  assert((await p.evaluate(() => location.hash)) === to && (await p.evaluate(() => scrollY)) < 5, "the next card does not open from its top");
+  // the mark in the order button keeps its place beside the letters (it used to lie on them on phones up to 400 px)
+  const gap = await p.evaluate(() => { const b = document.querySelector(".acts .btn"), m = b.querySelector(".om").getBoundingClientRect(), r = document.createRange(); r.selectNodeContents([...b.childNodes].filter((n) => n.nodeType === 3 && n.data.trim()).pop()); return r.getBoundingClientRect().left - m.right; });
+  assert(gap >= 6, "order mark on the letters: " + gap);
+  await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("recipe for other portions: pieces in the steps are counted, notes say they are for the full batch", async () => {
   const p = await page(); await p.goto(BASE + "#r-cf920c6f?p=30"); await ready(p); await p.waitForSelector(".steps");
   assert(/For 30 portions: 60 patties/.test(await p.locator(".steps").first().innerText()), "patties of a 30-portion batch not counted");
@@ -988,6 +1014,17 @@ await test("what's new: card on Today for an updated app, gone after Got it; not
   assert(await p.locator(".news").count() === 0, "news still shown"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("food safety logs in the US: °F typed, °F shown, judged by the Food Code", async () => {
+  const p = await page(); await p.addInitScript(() => { localStorage.setItem("bb-region", '"us"'); if (!localStorage.getItem("bb-haccp")) localStorage.setItem("bb-haccp", '{"on":true}'); });
+  await p.goto(BASE + "#haccp"); await p.waitForSelector(".unit:has-text('41 °F or colder')");
+  const put = async (u, t) => { await p.fill(`input[aria-label='Temperature of ${u}']`, t); await p.click(`.unit:has-text('${u}') button:has-text('Save')`); };
+  await put("Fridge 1", "41"); await put("Freezer 1", "5"); await p.waitForSelector(".log li.bad:has-text('Freezer 1'):has-text('5 °F')");
+  assert(await p.locator(".log li:not(.bad):has-text('Fridge 1')").count() === 1, "41 °F is within the limit");
+  const h = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-haccp"))); assert(h.temps[1].t === 5 && h.temps[0].t === -15, "kept in °C: " + JSON.stringify(h.temps));
+  await p.click(".seg button:has-text('Cooling')"); await p.waitForSelector("text=70 °F within 2 h, 41 °F within 6 h"); await p.waitForSelector("button:has-text('Start cooling')");
+  assert(!/\d °C(?! *\))/.test((await p.locator(".form .g2").innerText())), "°C asked in the US"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("food safety logs: off by default, turn on, temperatures, cooling, delivery, PDF", async () => {
   const p = await page(); await p.goto(BASE + "#kitchen"); await ready(p); assert(await p.locator("a[href='#haccp']").count() === 0, "logs shown while off");
   await p.goto(BASE + "#settings-sections"); await p.waitForSelector("text=Food safety logs (HACCP)"); await p.check("label.sw:has-text('Food safety logs') input");
@@ -1051,7 +1088,7 @@ await test("tool upgrades: doneness kinds, price rounding, brine to cover, dough
   const has = async (re) => { for (let k = 0; k < 30; k++) { if (re.test(await out())) return true; await p.waitForTimeout(100); } return false; };
   const open = async (t) => { await p.goto(BASE + "#tool-" + t); await p.reload(); await ready(p); await p.waitForSelector(".tool-body .outs"); };
   await open("doneness"); await p.click(".tool-body .seg button:has-text('Poultry')");
-  assert(await has(/PULL AT 70 °C.*AFTER REST 74 °C/i), "poultry " + await out());
+  assert(await has(/PULL AT 71 °C.*AFTER REST 75 °C/i), "poultry " + await out());
   await p.click(".tool-body .seg button:has-text('Fish')"); await p.waitForSelector("text=against parasites");
   await open("cost"); await p.click(".tool-body .seg button:has-text('.90')");
   assert(await has(/MENU PRICE, WITH VAT 12.90/i), "round " + await out());

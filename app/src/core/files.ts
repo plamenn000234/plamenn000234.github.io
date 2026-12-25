@@ -2,6 +2,7 @@
 import { toast } from "./ui.svelte";
 import { win } from "./review";
 import { iso } from "./week";
+import { t as tx, dloc } from "./i18n.svelte";
 
 const CYR: Record<string, string> = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sht", "ъ": "a", "ы": "y", "ь": "y", "э": "e", "ю": "yu", "я": "ya" };
 const EXTRA: Record<string, string> = { "ı": "i", "ł": "l", "ő": "o", "ű": "u", "œ": "oe", "Œ": "OE" };
@@ -42,7 +43,7 @@ export async function saveFile(filename: string, data: ArrayBuffer | string) {
   try {
     const u = URL.createObjectURL(new Blob([data], { type: typeOf(filename) }));
     const a = document.createElement("a"); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 4000); toast.show("Saved " + filename); win(kindOf(filename)); return true;
+    setTimeout(() => URL.revokeObjectURL(u), 4000); toast.show(tx("Saved") + " " + filename); win(kindOf(filename)); return true;
   } catch { toast.show("Could not save the file. Use Copy."); return false; }
 }
 
@@ -74,11 +75,12 @@ export async function pdfDoc(landscape = false) {
  *  printed or passed to a colleague says where it came from). Below the 284 mm content limit of the A4 builders. */
 export function madeWith(doc: any) {
   const n = doc.getNumberOfPages(), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
-  const line = pdfSafe("Made with Toquebook · free tech cards and kitchen tools · toquebook.app"), url = "https://toquebook.app/?utm_source=pdf&utm_medium=print&utm_campaign=made_with";
+  const line = pdfSafe(tx("Made with Toquebook · free tech cards and kitchen tools · toquebook.app")), url = "https://toquebook.app/?utm_source=pdf&utm_medium=print&utm_campaign=made_with";
   for (let i = 1; i <= n; i++) {
     doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(6.5); doc.setTextColor(150, 156, 163);
     doc.text(line, W / 2, H - 4, { align: "center" });
     const w = doc.getTextWidth(line); doc.link((W - w) / 2, H - 6.5, w, 3.5, { url });
+    if (n > 1) doc.text(i + " / " + n, W - 14, H - 4, { align: "right" });
   }
 }
 /** Runs a PDF builder and saves the result, with one message for every failure. */
@@ -88,7 +90,10 @@ export async function makePdf(name: string, build: () => Promise<ArrayBuffer | n
   catch { toast.show("The PDF tool did not load. Check the connection and try again."); }
 }
 export const today = () => iso(new Date()); // the date on the wall, not the one in Greenwich
+/** A date nobody can read the wrong way round, on labels above all: "26 Dec 2026", "26 dic 2026", in the US "Dec 26, 2026". */
 export function fmtD(t: number, withTime = false) {
-  const d = new Date(t), p = (n: number) => String(n).padStart(2, "0");
-  return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + (withTime ? " " + p(d.getHours()) + ":" + p(d.getMinutes()) : "");
+  return new Date(t).toLocaleDateString(dloc(), { day: "numeric", month: "short", year: "numeric" }) + (withTime ? " " + fmtHM(t) : "");
 }
+export const fmtHM = (t: number) => new Date(t).toLocaleTimeString(dloc(), { hour: "2-digit", minute: "2-digit" });
+/** The date field of an event ("2026-12-28") for paper; other text stays as it is. */
+export const fmtDay = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s || "") ? fmtD(new Date(s + "T12:00:00").getTime()) : s || "");

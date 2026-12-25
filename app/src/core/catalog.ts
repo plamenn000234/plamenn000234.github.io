@@ -39,6 +39,10 @@ const cache = new Map<string, Promise<Record<string, Detail>>>();
 
 export const mineFolder = () => MINE_F;
 export const mineList = () => mine;
+/** The subsection of a card without its original name: "Soups (Zuppe)" → "Soups". */
+export const subOf = (r: Recipe) => r.sub.replace(/ \(.+\)$/, "");
+/** Subsections of a collection in the order of the library, with their number of cards. Cards borrowed from other collections have none here. */
+export function subsOf(f: number): [string, number][] { const m = new Map<string, number>(); for (const r of R) if (r.f === f && r.sub) m.set(subOf(r), (m.get(subOf(r)) || 0) + 1); return [...m]; }
 /** Library collections, without the cook's own "My recipes" (same number as the website). */
 export const libCollections = () => D.folders.length - (MINE_F >= 0 ? 1 : 0);
 
@@ -141,7 +145,7 @@ export async function detail(r: Recipe): Promise<Detail> {
 
 /* ---------- search ---------- */
 export const inColl = (r: Recipe, c: number) => r.f === c || r.also.includes(c);
-export interface Filter { q: string; coll: number; diet: number; free: Set<number>; low: boolean; sort: "rel" | "az" | "kcal"; only?: Set<string> | null; not?: Set<number> | null; course?: number; main?: number; cui?: number; home?: boolean }
+export interface Filter { q: string; coll: number; diet: number; free: Set<number>; low: boolean; sort: "rel" | "az" | "kcal"; only?: Set<string> | null; not?: Set<number> | null; course?: number; main?: number; cui?: number; sub?: string; home?: boolean }
 // Search that understands cooks from everywhere: US and UK names, plurals and one typo.
 // Each group lists names of the same thing; the first is the one used in the tech cards.
 const SYN: string[][] = [
@@ -260,6 +264,7 @@ export function filtered(ui: Filter): Recipe[] {
   for (const r of R) {
     if (ui.only && !ui.only.has(r.id)) continue;
     if (ui.coll >= 0 && !inColl(r, ui.coll)) continue;
+    if (ui.sub && (r.f !== ui.coll || subOf(r) !== ui.sub)) continue;
     if (ui.course != null && ui.course >= 0 && r.tg[0] !== ui.course) continue;
     if (ui.main != null && ui.main >= 0 && r.tg[1] !== ui.main) continue;
     if (ui.cui != null && ui.cui > -2 && r.tg[2] !== ui.cui) continue; // -2 any cuisine, -1 international
