@@ -1,7 +1,7 @@
 # Checks every tech card in index.json has its detail in r/<collection>.json with ingredients and steps.
 # Run from the repo root: python3 tools/check_cards.py  (fails on missing files, details, ingredients or steps)
 import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import json,os,math,collections,re
+import json,os,math,collections,re,glob
 d=json.load(open('index.json')); F=d['folders']; R=d['r']
 ids_all={a[0] for a in R}
 names=collections.Counter(a[1].lower() for a in R)
@@ -42,7 +42,7 @@ for a in R:
     if re.search(r'\\\\[<>*_#\[\]]',txt): bad('markdown escape',rid)
     if re.search(r'\bTTKs?\b',txt): bad('TTK abbreviation',rid)
     h=(x.get('nu') or {}).get('h')
-    if h and (h[0]+h[1]+h[2]>100.5 or h[3]>905 or h[1]>100): bad('per 100 g impossible',rid)
+    if h and (min(h)<0 or h[0]+h[1]+h[2]>100.5 or h[3]>905 or h[1]>100): bad('per 100 g impossible',rid)
     for l in x.get('ln') or []:
         if l not in ids_all: bad('broken link',rid)
 ids=[a[0] for a in R]; 
@@ -101,3 +101,13 @@ veg = [a[0] for a in R if len(a) > 11 and a[11] for x in [(cache.get(F[a[2]][1])
 if veg: raise SystemExit('FAILED vegetarian flag on cards with animal products: ' + json.dumps(veg))
 vegan = [a[0] for a in R if len(a) > 11 and a[11] == 2 and set(a[7] or []) & {2, 3, 4, 7, 14}]
 if vegan: raise SystemExit('FAILED vegan flag on cards with eggs, milk or fish: ' + json.dumps(vegan))
+
+# 25.12.2026 the Spanish allergen line must name the same allergen numbers as the English one: 19 cards did not
+NUMS = lambda s: sorted({int(n) for n in re.findall(r'(?:^|[·.;] )(\d+) [A-ZÁ]', s or '')})
+diff = []; IDX_BY_ID = {a[0]: a for a in R}
+for p in sorted(glob.glob('tools/site-data/es/*.json')):
+    d = json.load(open(p, encoding='utf-8'))
+    for rid, e in d.items() if isinstance(d, dict) else []:
+        a = IDX_BY_ID.get(rid); x = (cache.get(F[a[2]][1]) or {}).get(rid) if a else None
+        if x and isinstance(e, dict) and 'al' in e and NUMS(e['al']) != NUMS(x.get('al')): diff.append(rid)
+if diff: raise SystemExit('FAILED Spanish allergens differ from the English card: ' + json.dumps(diff))
