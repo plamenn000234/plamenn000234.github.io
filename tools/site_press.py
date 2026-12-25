@@ -50,7 +50,7 @@ def texts(n, sets, home):
                ("In total", f"{sets} sets, {d} dinners, {home} home recipes"),
                ("Diets", "Mark what you don't eat (meat, pork, fish, dairy, gluten or any of the 14 EU allergens) and the sets change to fit"),
                ("Units", "Grams, or US cups, ounces, pounds and °F"),
-               ("Library", f"{r} recipes written for professional kitchens, 17 kitchen tools, 162 short lessons"),
+               ("Library", f"{r} recipes written for professional kitchens, 17 kitchen tools, 176 short lessons"),
                ("Price", "Free. No ads, no subscription, no account needed"),
                ("Works on", f'Any browser at {WEB} and Android (<a href="{PLAY}">Google Play</a>). ' + ("" if on_play else "The weeks of dinners reach the Android app with its January update. ") + "No iPhone app yet"),
                ("Offline", "Yes, after the first start"),
