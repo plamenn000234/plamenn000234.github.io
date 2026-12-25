@@ -64,7 +64,8 @@ _PICS = [(p, re.compile(r"(?<![a-z])(?:" + w + r")(?:e?s)?(?![a-z])"), set(k.spl
     ("bread", r"yorkshire puddings?", ""),
     ("cake", r"(?:banana|cream|chess|sweet potato|pecan|key lime|apple|cherry|pumpkin|lemon|berry|blackberry|walnut|mississippi mud|shoofly|buttermilk)[a-z &]* pie|swiss roll", ""),
     ("pasta", r"mac (?:&|and|n) cheese", ""),
-    ("sauce", r"^sauce .*|.*\b(?:sauce|jus|gravy|mayonnaise|vinaigrette|dressing|beurre blanc|coulis|aioli|emulsion|ketchup|mustard)$", ""),
+    ("sauce", r"^sauce .*|.*\b(?:sauce|jus|gravy|mayonnaise|vinaigrette|dressing|beurre blanc|coulis|aioli|emulsion|ketchup|mustard|hollandaise|bearnaise|bechamel|nage|demi[- ]glace|remoulade|creme anglaise)$", ""),
+    ("jar", r".*\b(?:relish|chutney|salsa|paste|jam|marmalade|pesto|curd|sambal)$", "leaf jar cake pot"),
     ("quenelle", r".*\b(?:gel|foam|espuma|air|tuiles?|crisps?|crumb|soil|pearls?|fluid gel|shards?)$", "leaf jar pot cake cheese bread fish meat"),
     ("olive", r".*\boil$", "leaf jar pot"), ("herb", r".*\b(?:salt|spice mix|spice blend|spices?|seasoning|powder|dust|rub|crust)$", "leaf jar pot"),
     ("leaf", r".*\b(?:salad|slaw)$", "meat fish cheese egg bread cake jar"),
@@ -82,28 +83,27 @@ _PICS = [(p, re.compile(r"(?<![a-z])(?:" + w + r")(?:e?s)?(?![a-z])"), set(k.spl
     ("nigiri", r"sushi|nigiri|[a-z]*maki|sashimi|temaki|chirashi", ""),
     ("tagine", r"tagine|tajine", ""),
     ("tahdig", r"tahdig|tahchin", ""),
-    ("terrine", r"terrine|pate en croute|pate(?! de fruit| a |s? sucree| sablee| feuill| brisee| levee)|galantine|ballotine|rillettes?|wellington|meat ?loaf|pithivier|brawn|[a-z &]+ pie", _MAIN),
+    ("terrine", r"terrine|pate en croute|pate(?!s? de fruit|s? a |s? sucree|s? sablee|s? feuill|s? brisee| levee)|galantine|ballotine|rillettes?|wellington|meat ?loaf|pithivier|brawn|[a-z &]+ pie", _MAIN),
     ("fondue", r"fondue", ""), ("raclette", r"raclette|tartiflette", ""),
     ("hotpot", r"hot ?pot|shabu[- ]shabu|sukiyaki|steamboat", ""),
     ("benedict", r"benedict|florentine eggs|eggs florentine|eggs royale|poached eggs?|turkish eggs|cilbir", ""),
     ("hummus", r"hummus|hommus|baba ghanoush|baba ganoush|moutabal|mutabbal|muhammara|labneh|tzatziki|fava|skordalia|taramasalata|tirokafteri|dip", _PLAIN),
     ("soup", r"soup|soupa|sopa|supa|supe|[a-z]*suppe|[a-z]*suppen|soupe|zuppa|corba|corbasi|ciorba|chorba|[a-z]*leves|solyanka|borscht?|rasam|laksa|tom yum|tom kha|[a-z]*jjigae|chowder|bisque|veloute|consomme|gazpacho|salmorejo|ajoblanco|harira|broth|brodo|caldo|caldo verde|zupa|zurek|shchi|tarator|avgolemono|fasolada", _MAIN + " glass skewer pasta"),
-    ("noodle", r"noodle|ramen|udon|soba|pancit|mie goreng|mee|bihon|chow mein|lo mein|hor fun|chow fun|pho|bun cha|somen|japchae|lamian|glass noodles?|vermicelli", _MAIN),
+    ("noodle", r"noodle|yaki ?soba|ramen|udon|soba|pancit|mie goreng|mee|bihon|chow mein|lo mein|hor fun|chow fun|pho|bun cha|somen|japchae|lamian|glass noodles?|vermicelli", _MAIN),
     ("rice", r"pilaf|pilav|pilavi|pilau|pulao|plov|arroz|nasi|onigiri|donburi|bibimbap|kichdi|khichdi|kedgeree|jollof|biryani|congee|fried rice|rice|risotto|paella|dolmas?|dolmades?|dolmadakia|sarmale?|sarmi", _MAIN),
-    ("pasta", r"[a-z]*makaronada|pastitsio|maccheroni|bigoli|cavatelli|strozzapreti|malloreddus|fregola|spatzle|kasespatzle|lasagn[ae]|cannelloni|agnolotti|cappelletti|tortelli|casarecce|mafaldine|lumache|vongole|puttanesca|cacio e pepe|schinkenfleckerl|giouvetsi|yiouvetsi", _MAIN),
+    ("pasta", r"pasta|[a-z]*makaronada|pastitsio|maccheroni|bigoli|cavatelli|strozzapreti|malloreddus|fregola|spatzle|kasespatzle|lasagn[ae]|cannelloni|agnolotti|cappelletti|tortelli|casarecce|mafaldine|lumache|vongole|puttanesca|cacio e pepe|schinkenfleckerl|giouvetsi|yiouvetsi", _MAIN + " jar"),
     ("wok", r"stir[- ]fr(?:y|ied)[a-z ]*|wok[a-z -]*|kung pao|mapo tofu|chop suey|szechuan|sichuan|teriyaki", _MAIN),
     ("skewer", r"skewer|skewered|anticucho|espetad[a-z]*|brochette|spiedini|shashlik|shishlik|sate|satay|kabab|kebabi", _MAIN),
     ("cevapi", r"cevap[a-z]+|kebapche[a-z]*|kebapcheta|mici|mititei|kofta|kofte[a-z]*|kufte[a-z]*|kefta|doner|gyros?|shawarma|kebab halabi", _MAIN + " skewer"),
-    ("toast", r"toast|french toast|rarebit|croque[- ][a-z]+|toastie|pan con tomate|pa amb tomaquet", ""),
+    ("toast", r"toast|french toast|pain perdu[a-z ]*|rarebit|croque[- ][a-z]+|toastie|pan con tomate|pa amb tomaquet", ""),
     ("picnic", r"sandwich|sandwiches|panini|panino|club sandwich[a-z ]*|cubano|ciabatta|baguette|focaccia sandwich|wrap|sub|hoagie|bagel|banh mi|tramezzin[oi]|po'? ?boy|reuben|smorrebrod|lunch box|torta ahogada|bocadillo|bifana|francesinha", "leaf pot meat fish cheese egg tapas jar"),
     ("room", r"pancake|crepe|blini|bliny|oladyi|syrniki|waffle|porridge|granola|muesli|bircher|oats|oatmeal|overnight oats|crumpet|hotcake|farls?|congee breakfast", "leaf egg bread cake cheese meat fish"),
     ("egg", r"omelette|omelet|frittata|scrambled eggs?|scramble|shakshuka|menemen|deviled eggs?|devilled eggs?|scotch egg|boiled eggs?|fried eggs?|huevos[a-z ]*|oeufs?[a-z ]*|uova[a-z ]*|kuku[a-z ]*|tortilla espanola|egg", _MAIN),
     ("handi", r"curry|masala|korma|vindaloo|madras|rogan josh|dal|daal|dhal|makhani|jalfrezi|saag|palak|paneer|karahi|sambar|rendang|massaman|bhuna|dopiaza|balti|kari", _MAIN),
-    ("gravlax", r"gravlax|gravad[a-z ]*|smoked salmon|cured salmon|salmon gravadlax|smoked trout|lox", _MAIN),
+    ("gravlax", r"ceviche|tiradito|aguachile|crudo|carpaccio|tartare?|poke|gravlax|gravad[a-z ]*|smoked salmon|cured salmon|salmon gravadlax|smoked trout|lox", _MAIN),
     ("oyster", r"oysters?(?! mushroom| sauce)|clams?|mussels?|moules[a-z ]*|vongole|scallops?", _MAIN),
     ("sardines", r"sardin[a-z]+|sardinhas?|anchov(?:y|ies)|boquerones|acciughe|mackerel|herring|sill|sprats?|whitebait", _MAIN),
     ("crawfish", r"lobster|crayfish|crawfish|langoustines?|gumbo|crab boil|seafood boil|prawns?|shrimps?|gambas|bouillabaisse|zarzuela[a-z ]*|cioppino", _MAIN),
-    ("sauce", r"sauce|gravy|jus|hollandaise|bearnaise|bechamel|beurre blanc|coulis|dressing|vinaigrette|nage|demi[- ]glace|mayonnaise|aioli|remoulade|emulsion|creme anglaise|custard sauce", "leaf jar pot cheese cake"),
     ("bones", r"stock|fond|fumet|dashi|glace de viande|bouillon|court[- ]bouillon", ""),
     ("pickle", r"pickle|pickled|kimchi|sauerkraut|ferment|fermented|lacto-[a-z-]*|encurtid[a-z]*|escabeche|tsukemono|giardiniera|turshia|torshi|achaar|achar|cornichon|chowchow|curtido|quick[- ]pickle", "leaf jar"),
     ("marinade", r"marinade|brine|glaze|cure|rub", "jar leaf"),
@@ -111,11 +111,11 @@ _PICS = [(p, re.compile(r"(?<![a-z])(?:" + w + r")(?:e?s)?(?![a-z])"), set(k.spl
     ("herb", r"dukkah|za'?atar|garam masala|furikake|gremolata|persillade|picada[a-z ]*|bouquet garni", "leaf jar pot"),
     ("puree", r"puree|mash|mashed[a-z ]*|mousseline|aligot|purees?|pure|skordalia", "leaf pot"),
     ("quenelle", r"spherification|caviar|tartare", "leaf jar pot"),
-    ("aubergine", r"aubergine|eggplant|melanzane|patlican|berenjena[a-z]*|imam bay[a-z]+|brinjal|moussaka|parmigiana|badrijani[a-z ]*", "leaf pot cheese tapas"),
+    ("aubergine", r"aubergine|eggplant|melanzane|patlican|berenjena[a-z]*|imam bay[a-z]+|brinjal|moussaka|parmigiana|badrijani[a-z ]*", "leaf pot cheese tapas meat"),
     ("porcini", r"mushroom|porcini|funghi|ceps?|cepes?|chanterelle|morel|girolles?|champignons?|setas|lion's mane|shiitake|king oyster", "leaf pot tapas bread egg cake"),
     ("burrata", r"burrata|mozzarella|caprese|stracciatella", "leaf cheese jar"),
     ("cheese", r"cheese|halloumi|camembert|brie|sirene|cheddar|gouda", "leaf"),
-    ("chicken", r"fried chicken|chicken wings?|wings|karaage|nuggets?|chicken tenders?|goujons?|schnitzel|tonkatsu|katsu|cutlets?|fritters?|bhaji|pakora|tempura|croquettes?|croquetas?|kroketten|arancini", _MAIN),
+    ("chicken", r"fried chicken|chicken wings?|wings|karaage|nuggets?|chicken tenders?|goujons?|schnitzel|tonkatsu|katsu|kiev|escalopes?|cotoletta|cutlets?|fritters?|bhaji|pakora|tempura|croquettes?|croquetas?|kroketten|arancini", _MAIN),
     ("gyuvech", r"stew|goulash|gulyas|porkolt|ragout|ragu|casserole|cassoulet|bourguignon|blanquette|navarin|daube|carbonnade|kapama|gyuvech|guvec|stifado|kavarma|fricassee|adobo|estofado|chilli con carne|chili con carne|chilli|chili|braised [a-z ]*|braise|hash|tzimmes|feijoada|pozole|cholent|coq au vin|osso ?buco|yahni[a-z]*|kokkinisto|rag[u]", "meat fish pot"),
     ("pheasant", r"chicken|poulet|pollo|kotopoulo|tavuk|turkey|duck|goose|quail|pheasant|partridge|guinea fowl|poussin|capon|pigeon|squab|grouse|confit|coronet|tori[a-z ]*|gai|ayam|hahnchen|huhn|csirke|pile|pui", "meat"),
     ("roast", r"roast|roasted[a-z ]*|rack of [a-z]+|lamb rack|leg of [a-z]+|lamb leg|lamb shoulder|porchetta|pork belly|prime rib|loin|crown|gammon|lechon|abbacchio|arni[a-z ]*|kleftiko|schweinebraten|[a-z]*braten", "meat"),
@@ -129,11 +129,11 @@ _PICS = [(p, re.compile(r"(?<![a-z])(?:" + w + r")(?:e?s)?(?![a-z])"), set(k.spl
     ("cake", r"cake|[a-z]*torte|torta|[a-z]*kuchen|gateau|tarte?|tartlet|strudel|baklava|kunefe|kanafeh|knafeh|kadaif|galaktoboureko|portokalopita|karidopita|revani|basbousa|stollen|panettone|pandoro|babka|brownie|blondie|roulade|swiss roll|genoise|dacquoise|frangipane|streusel|kringle|lamington|pastel de nata|cassata|cannoli|zeppole|sfogliatell[ae]|crostata|kozunak|loukoumades|churro|doughnut|donut|beignet|sweet pastry|puff pastry|filo pastry|pate sucree|bakewell", "leaf"),
     ("churn", r".*\b(?:yogh?urt|ricotta|butter|creme fraiche|kefir|buttermilk|cottage cheese|quark|cream cheese|mascarpone|beurre [a-z]+)$", "leaf cheese jar"),
     ("taco", r"taco|burrito|quesadilla|nacho|enchilada|tostada|fajita|tamale[s]?|arepa|pupusa|sope|tlayuda|elote[a-z ]*|esquites|chilaquiles|guacamole|pico de gallo", _MAIN),
-    ("bread", r"bread|breads|[a-z]*brot|brotchen|roti|naan|chapati|paratha|puri|poori|focaccia|ladenia|lagana|pita|lavash|bun|roll|brioche|ciabatta|cracker|grissini|crispbread|knackebrod|flatbread|pogacha|gevrek|simit|acma|pogaca|borek|boregi|burek|banitsa|byrek|tiropita|spanakopita|[a-z]*pita|gozleme|manakish|manaqish|farinata|socca|johnny ?cakes?|cornbread|bammy|festival|doubles", "leaf"),
+    ("bread", r"bread|loaf|loaves|[a-z]*brot|brotchen|roti|naan|chapati|paratha|puri|poori|focaccia|ladenia|lagana|pita|lavash|bun|roll|brioche|ciabatta|cracker|grissini|crispbread|knackebrod|flatbread|pogacha|gevrek|simit|acma|pogaca|borek|boregi|burek|banitsa|byrek|tiropita|spanakopita|[a-z]*pita|gozleme|manakish|manaqish|farinata|socca|johnny ?cakes?|cornbread|bammy|festival|doubles", "leaf"),
     ("chickpea", r"falafel|chickpea|chick pea|revithia|revithosalata|channa|chana|quinoa|buddha|poke|grain bowl|bulgur|freekeh|couscous|tofu|tempeh|edamame", "leaf pot"),
     ("potjie", r"lentil|lentejas|linsen|beans?(?! sprout)|lobio|fasolia|gigantes|fagioli|frijoles|pulses?|peas|polenta|mamaliga|grits|ugali|pap|kacamak|foul|ful medames|feijao|stewed[a-z ]*|okra|bamya|ratatouille|caponata|peperonata|briam|imam|lecso|succotash|collard[a-z ]*|callaloo", "leaf pot"),
-    ("leaf", r"salad|salade|salat|salata|salatasi|salatas|[a-z]*salat|[a-z]*salata|insalata|ensalada|slaw|coleslaw|tabbouleh|tabouli|fattoush|caesar|som tam|raita|sallad|[a-z]*sallad|leaves|lettuce|rocket|watercress|kachumber|cabbage|kale|spinach|chard|greens|lahanosalata|gem hearts?|chicory|endives?|radicchio|savoy|pak choi|bok choy|gai lan", "leaf"),
-    ("vegplate", r"carrots?|potato(?:es)?|patatas?|patates|patate|papas?|pommes?[a-z ]*|kartoffel[a-z]*|rosti|vegetables?|veg|courgettes?|zucchini|squash|pumpkin|cauliflower|broccoli|tenderstem|asparagus|beetroots?|beets?|celeriac|parsnips?|turnips?|swede|salsify|leeks?|onions?|shallots?|tomato(?:es)?|peppers?|fennel|artichokes?|corn|sweetcorn|yams?|plantains?|cassava|tostones|daikon|radish(?:es)?|sprouts|jerusalem artichokes?|chips|fries|wedges|gratin|dauphinois[e]?|boulangere|crudites?|garlic|kolokithoanthoi[a-z ]*|briam", "leaf pot"),
+    ("leaf", r"salad|salade|salat|salata|salatasi|salatas|[a-z]*salat|[a-z]*salata|insalata|ensalada|slaw|coleslaw|tabbouleh|tabouli|fattoush|caesar|som tam|raita|sallad|[a-z]*sallad|lettuce|rocket|watercress|kachumber|cabbage|kale|spinach|chard|greens|lahanosalata|gem hearts?|chicory|endives?|radicchio|savoy|pak choi|bok choy|gai lan", "leaf"),
+    ("vegplate", r"carrots?|potato(?:es)?|patatas?|patates|patate|papas?|(?<!aux )pommes?[a-z ]*|kartoffel[a-z]*|rosti|vegetables?|veg|courgettes?|zucchini|squash|pumpkin|cauliflower|broccoli|tenderstem|asparagus|beetroots?|beets?|celeriac|parsnips?|turnips?|swede|salsify|leeks?|onions?|shallots?|tomato(?:es)?|peppers?|fennel|artichokes?|corn|sweetcorn|yams?|plantains?|cassava|tostones|daikon|radish(?:es)?|sprouts|jerusalem artichokes?|chips|fries|wedges|gratin|dauphinois[e]?|boulangere|crudites?|garlic|kolokithoanthoi[a-z ]*|briam", "leaf pot"),
     ("potjie", r"stew|stewed|yahni[a-z]*|braised[a-z ]*|barley|buckwheat|kasha|bulgur", "leaf"),
     ("cake", r"[a-z]*sponge|syrup-soaked[a-z ]*|swirls?|pinwheels?|spoon sweet|semolina|kataifi|dough balls|sweet[a-z ]* pastr(?:y|ies)|pastr(?:y|ies)|[a-z ]*sweet|jell(?:y|ies)|jelly roll|sugar[a-z ]*|bars?|honey cake|krumble|icing|frosting|glacage|glaze|chantilly|creme|crema|cream", "leaf"),
     ("sun", r"melon|watermelon|fruit salad|fruit platter|fruits?|mango|pineapple|berries|papaya|citrus", "leaf"),
@@ -144,7 +144,7 @@ _DRINKS = [(p, re.compile(r"(?<![a-z])(?:" + w + r")(?:e?s)?(?![a-z])")) for p, 
     ("jug", r"iced tea|lemonade|cooler|agua fresca|agua de [a-z]+|juice|smoothie|water|cordial|shikanji|lassi|ayran|kompot|horchata|limonana|sharbat|jallab|squash|shrub|kvass|frappe|milkshake|shake"),
     ("teapot", r"tea|chai|tisane|infusion|toddy|matcha|rooibos"), ("punch", r"punch|bowl|ponche|eggnog"))]
 _HEAD = re.compile(r"(?: with | in | on | for | · |,|\(|: | from | over | under )")
-_ENGLISH = re.compile(r"\b(?:with|and|roast|roasted|grilled|seared|smoked|braised|baked|poached|glazed|cured|stuffed|whole|pan|slow|crispy?|beef|pork|lamb|veal|venison|chicken|duck|turkey|goose|rabbit|quail|salmon|cod|tuna|bass|sole|turbot|halibut|hake|trout|dory|mackerel|monkfish|plaice|grouper|snapper|eel|lobster|langoustines?|scallops?|oysters?|crab|prawns?|squid|octopus|fish|fillet|loin|steak|shoulder|belly|sausages?|bowl|station|platter|menu|kids|staff|live|yield)\b")
+_ENGLISH = re.compile(r"\b(?:with|and|roast|roasted|grilled|seared|smoked|braised|baked|poached|glazed|cured|stuffed|whole|pan|slow|crispy?|beef|pork|lamb|veal|venison|chicken|duck|turkey|goose|rabbit|quail|salmon|cod|tuna|bass|sole|turbot|halibut|hake|trout|dory|mackerel|monkfish|plaice|grouper|snapper|eel|lobster|langoustines?|scallops?|oysters?|crab|prawns?|squid|octopus|fish|fillet|loin|steak|shoulder|belly|sausages?|bowl|station|platter|menu|kids|staff|live|yield|warm|salad|pie|soup|cake|sauce)\b|&")
 _FOOD_AT_BAR = re.compile(r"soup|salad|quiche|toast|burger|sandwich|fries|wings|chicken|beef|pork|lamb|duck|salmon|tuna|prawn|fish|cheese|olives|nuts|cake|tart|bread|focaccia|bruschetta|croquette|arancini|slider|board|platter|risotto|pasta|egg|calamari|skewer|hummus|dip|taco|nacho")
 _FISH = re.compile(r"\b(?:fish|salmon|cod|tuna|sole|bass|turbot|halibut|hake|trout|eel|roe|squid|octopus|crab|saltfish|bacalao|bacalhau)\b")
 _MEAT = re.compile(r"\b(?:beef|pork|lamb|veal|venison|mutton|goat|steak|sausages?|liver|tripe|oxtail)\b")
@@ -159,17 +159,17 @@ def dish_pic(title, desc, folder, lines, products, diet, icons):
     k = dish_kind(title, folder, lines, products, diet)
     t, d = fold(title).replace("’", "'"), fold(desc).replace("’", "'")
     if k in ("coffee", "glass") or folder == "Zero-Proof & Hot Beverages":
-        if folder == "Bar & Lounge" and _FOOD_AT_BAR.search(t):
-            k = dish_kind(title, "", lines, products, diet)
+        if not re.search("Drinks|Cocktail|Beverages", folder) and _FOOD_AT_BAR.search(t):
+            k = dish_kind(re.sub("(?i)cocktail|punch", "", title), "", lines, products, diet)
         else:
             for s in (t, d):
                 for p, r in _DRINKS:
                     if r.search(s): return p
             return "shaker" if folder in ("Batch Cocktails & Event Punches", "Bar & Lounge") else "jug" if k == "leaf" else k
-    if k in ("cheese", "egg") and re.search(r"\b(?:salad|slaw)\b", t): return "leaf"
+    if folder == "Salads" and k in ("meat", "fish", "jar") or k in ("cheese", "egg") and re.search(r"\b(?:salad|slaw)\b", t): return "leaf"
     head = lambda x: _HEAD.split(x, maxsplit=1)[0].strip()
     # the descriptor translates a foreign title ("Fårikål · Norwegian Lamb & Cabbage Stew"); after an English one it lists garnishes
-    says = [head(t)] + ([t] if k == "leaf" else []) + ([head(d)] if k == "leaf" or k in ("meat", "fish", "pot", "jar") and not _ENGLISH.search(t) else [])
+    says = [head(t)] + ([t] if k == "leaf" else []) + ([head(d), d.split(" · ")[0]] if k == "leaf" or k in ("meat", "fish", "pot", "jar") and not _ENGLISH.search(t) else [])
     for s in says:
         for p, r, kinds in _PICS:
             if (not kinds or k in kinds) and r.search(s): return p
@@ -178,7 +178,7 @@ def dish_pic(title, desc, folder, lines, products, diet, icons):
     if diet == 0 and _MEAT.search(t + " | " + head(d)): return "meat"
     for s in (head(t), head(d)):
         for p, r in _DRINKS:
-            if r.search(s): return p
+            if re.search(r"\b(?:tea|coffee|drink|cocktail|punch|cooler|lemonade|infusion|latte|beer|cordial|espresso)$", s) and r.search(s): return p
     pic = icons.get(folder, "cloche")
     return pic if pic in _BROAD else "cloche"
 
