@@ -5,10 +5,15 @@ with the EU number, engravings without discs in the dark theme, one container wi
 
 LOOK_CSS goes last in s.css. dish_pic() is the picture of a card page; dish_kind() is the app's dishType (app/src/core/catalog.ts) in Python, so a card page shows
 the dish (Beef Wellington: the meat engraving), not its collection's picture (a champagne bottle for Festive & Holidays)."""
+import base64
+import os
 import re
 import unicodedata
 
-FONTS = ("archivo-cond-latin-wght.woff2", "LICENSE-archivo.txt")  # wordmark only; text and headings use IBM Plex Sans from app/public/fonts
+FONTS = ("LICENSE-archivo.txt",)  # Archivo is the wordmark only; text and headings use IBM Plex Sans from app/public/fonts
+# nine letters, 2 KB, inside the CSS: the logo needs no request and does not change shape while a page loads.
+# Made from app/public/fonts/archivo-cond-latin-wght.woff2: pyftsubset <file> --text=Toquebook --flavor=woff2 --layout-features=kern
+_MARK = "data:font/woff2;base64," + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/fonts/archivo-cond-wordmark.woff2"), "rb").read()).decode()
 
 
 def fold(s):
@@ -191,8 +196,8 @@ def radio_chips(name, pairs, any_label):
 
 
 LOOK_CSS = r"""
-/* wordmark: Archivo condensed, the same letters as the app, icon and store graphics (Latin only) */
-@font-face{font-family:"Toque Mark";src:url(/fonts/archivo-cond-latin-wght.woff2) format("woff2");font-weight:500 800;font-display:swap}
+/* wordmark: Archivo condensed, the same letters as the app, icon and store graphics */
+@font-face{font-family:"Toque Mark";src:url(MARK_FONT) format("woff2");font-weight:500 800;font-display:swap}
 :root{--head:Plex,Inter,system-ui,sans-serif;--mark:"Toque Mark",Plex,system-ui,sans-serif;--bg:#EBEDEF;--surface:#F6F7F8;--ink:#1A1C1F;--ink2:#363A40;--muted:#5A5F66;--line:#CCD1D6;--acc:#B23A0A;--accs:#FDEEE5;--r:12px;
 --ticket:#FFFFFF;--t-rule:#B9BEC4;--alg:#A3231B;--graph:#1A1C1F;--eng-f:none}
 @media (prefers-color-scheme:dark){:root{--bg:#131210;--surface:#1C1B18;--ink:#EEEAE2;--ink2:#CFCAC0;--muted:#9A958B;--line:#36332D;--acc:#FF7A33;--accs:#3A2014;
@@ -257,4 +262,4 @@ ol.ways h2{margin:6px 0 8px;font-size:28px}ol.ways p{margin:0 0 14px;color:var(-
 .sf .alg input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 .sf .alg label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 
-"""
+""".replace("MARK_FONT", _MARK)

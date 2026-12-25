@@ -94,13 +94,49 @@ def gate_hover(css):
     return "".join(out)
 
 
-_SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=\d)")
+_SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=[−-]?\d)")
 _UNIT = re.compile(r"(\d)[ ](°C|°F|°|h|min|sec|s|g|kg|ml|l|cl|dl|cm|mm|%|pcs|portions?)(?![\w])")
 
 
 def units_nbsp(text):
     """'4 °C' -> '4 °C': the number, its unit and a "<" or "≥" in front never break across lines."""
     return _SIGN.sub(lambda m: m.group(1) + " ", _UNIT.sub(lambda m: m.group(1) + " " + m.group(2), text))
+
+
+_TEXT = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>|[^<]*\d [^<]*", re.S)
+
+
+_SHORT = re.compile(r"<td>(?=[^<]{1,9}</td>)(?=[−-]?\d)")
+
+
+def units_page(html):
+    """units_nbsp() for the text of a whole page: tables, notes and leads. A short number cell ("48–50 °C") stays on one line."""
+    return _TEXT.sub(lambda m: m.group(0) if m.group(0)[0] == "<" else units_nbsp(m.group(0)), _SHORT.sub('<td class="nw">', html))
+
+
+_RT = re.compile(r'<table class="rt"><thead><tr>(.*?)</tr></thead><tbody>(.*?)</tbody></table>', re.S)
+_CELL = re.compile(r"<td( class=\"[^\"]*\")?>(.*?)</td>", re.S)
+
+
+def stack_tables(html):
+    """A table of sentences in three or more columns becomes one block per row on a phone: the first cell is its heading,
+    the others carry their column name (data-l). Tables of short values stay tables."""
+    def one(m):
+        heads = [re.sub("<[^>]+>", "", h) for h in re.findall(r"<th[^>]*>(.*?)</th>", m.group(1), re.S)]
+        rows = [r for r in m.group(2).split("</tr>") if "<td" in r]
+        if len(heads) < 3 or not rows or "colspan" in m.group(2):
+            return m.group(0)
+        text = sum(len(re.sub("<[^>]+>", "", r)) for r in rows) / len(rows)
+        if text < (60 if len(heads) > 3 else 72):
+            return m.group(0)
+        out = []
+        for r in rows:
+            k = iter(heads)
+            r = _CELL.sub(lambda c: f'<td{c.group(1) or ""} data-l="{next(k, "")}">{c.group(2)}</td>', r) + "</tr>"
+            # "202" alone says nothing as a heading: a code keeps its column name in front ("Unit 202")
+            out.append(re.sub(r'<td( data-l="[^"]*">(?:<b>)?[A-Z]{0,3}\d)', r'<td class="cd"\1', r, count=1) if re.match(r'<tr><td data-l="[^"]*">(?:<b>)?[A-Z]{0,3}\d', r) else r)
+        return f'<table class="rt stk"><thead><tr>{m.group(1)}</tr></thead><tbody>{"".join(out)}</tbody></table>'
+    return _RT.sub(one, html)
 
 
 _MLINK = re.compile(r'<a href="([^"]+)">([^<]{1,80}?→)</a>')

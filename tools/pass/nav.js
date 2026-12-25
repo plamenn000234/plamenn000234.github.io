@@ -10,7 +10,7 @@
   if (!top || !hs) return;
   function el(tag, cls, html) { var n = D.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function fold(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function fold(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " "); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var link = function (x) { return '<li><a href="' + x[1] + '"' + (x[1] == location.pathname ? ' aria-current="page"' : "") + ">" + esc(x[0]) + "</a></li>"; };
@@ -68,8 +68,7 @@
   function load() {
     if (idx || busy) return; busy = 1;
     fetch(hs.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
-      idx = j.r.map(function (x) { x[2] = j.p + x[2] + "/"; x[3] = j.c[x[3]]; return [x, fold(x[0] + " " + x[1] + " " + x[3] + " " + x[5]), fold(x[0])]; });
-      xs = (j.x || []).map(function (x) { return [x, fold(x[0] + " " + x[1] + " " + (x[3] || "")), fold(x[0])]; });
+      var z = tqFind.load(j); idx = z[0]; xs = z[1];
       busy = 0; find();
     }).catch(function () { busy = 0; });
   }
@@ -78,9 +77,9 @@
     if (q.length < 2) { so.innerHTML = idle(); return; }
     if (!idx) { so.innerHTML = '<p class="none">…</p>'; load(); return; }
     var z = tqFind(q, idx, xs, 6, 30);
-    if (!z.ex.length && !z.hit.length) { so.innerHTML = '<p class="none">' + esc(hs.dataset.none) + "</p>"; return; }
+    if (!z.ex.length && !z.hit.length) { so.innerHTML = '<p class="none">' + esc(hs.dataset.none) + '</p><p class="mh">' + W.go + "</p><ul>" + W.links.map(function (x) { return row(x[1], x[0], x[2]); }).join("") + "</ul>"; return; }
     so.innerHTML = (z.said ? '<p class="none">' + esc(z.said) + "</p>" : "") + "<ul>" + z.ex.map(function (x) { return row(x[2], x[0], "", x[1]); }).join("") + z.hit.map(function (x) { return row(x[2], x[0], x[3] + (x[4] ? ", " + x[4] + " kcal" : "")); }).join("") + "</ul>" +
-      (z.tot > 30 && W.all ? '<p class="sa"><a href="/search/?q=' + encodeURIComponent(si.value.trim()) + '">' + W.all.replace("{n}", z.tot >= 300 ? "300+" : z.tot) + "</a></p>" : "");
+      (z.tot > 30 && W.all ? '<p class="sa"><a href="/search/?q=' + encodeURIComponent(si.value.trim()) + '">' + W.all.replace("{n}", z.tot.toLocaleString(lang)) + "</a></p>" : "");
     so.scrollTop = 0;
   }
   function search(q) {
@@ -127,6 +126,20 @@
     up(md);
   });
 
+  // 404: the words of the address go through the search, so an old or mistyped link still leads to the dish
+  var nf = D.querySelector(".nf");
+  if (nf) {
+    var seg = location.pathname.split("/").filter(Boolean), es = seg[0] == "es", say = nf.querySelector(".nfs");
+    var slug = seg[seg.length - 1] || ""; try { slug = decodeURIComponent(slug); } catch (e) {}
+    var words = fold(slug.replace(/\.html?$/, "").replace(/-[0-9a-f]{8}$/, "").replace(/[-_+]/g, " "));
+    if (es) { nf.lang = "es"; nf.querySelector("h1").textContent = "Esta página no existe"; nf.querySelector(".lead").innerHTML = 'Prueba con las <a href="/es/recetas/">fichas técnicas</a>, las <a href="/es/herramientas/">calculadoras</a> o el <a href="/es/">inicio</a>.'; }
+    if (words.length > 2) fetch(es ? hs.dataset.src.replace("/q.json", "/q-es.json").replace(/\?.*/, "") : hs.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
+      var z = tqFind.load(j); z = tqFind(words, z[0], z[1], 3, 6);
+      var l = z.ex.map(function (x) { return row(x[2], x[0], "", x[1]); }).concat(z.hit.map(function (x) { return row(x[2], x[0], x[3]); })).slice(0, 6);
+      if (l.length) { say.innerHTML = "<h2>" + (es ? "Quizá buscabas" : "Were you looking for") + "</h2><ul>" + l.join("") + "</ul>"; say.hidden = false; }
+    }).catch(function () {});
+  }
+
   // 5. the last recipes opened on this phone or computer: kept in the browser only, shown in the empty search
   var h1 = D.querySelector("main h1");
   if (h1 && /\/(r|recipes|recetas|meal-prep|52-weeks|52-semanas)\/[^/]+\/$/.test(location.pathname)) {
@@ -141,8 +154,23 @@
   var tf = D.querySelector("input.tf"), tw = D.querySelector("[data-tf]");
   if (tf && tw) tf.addEventListener("input", function () {
     var q = fold(tf.value.trim());
-    tw.querySelectorAll(".tfs").forEach(function (sec) { var k = 0; sec.querySelectorAll("tbody tr,li").forEach(function (r) { var ok = !q || fold(r.textContent).indexOf(q) >= 0; r.hidden = !ok; if (ok) k++; }); sec.hidden = !k; });
+    tw.querySelectorAll(".tfs").forEach(function (sec) { var k = 0; sec.querySelectorAll("tbody tr,li").forEach(function (r) { var ok = !q || fold(r.textContent).indexOf(q) >= 0; r.hidden = !ok; if (ok) k++; }); sec.hidden = !k;
+      // a folded module opens while it holds a match, and folds again with an empty field
+      sec.querySelectorAll("details").forEach(function (d) { if (d.dataset.o == null) d.dataset.o = d.open ? 1 : ""; d.hidden = !d.querySelector("li:not([hidden])"); d.open = q ? true : !!d.dataset.o; });
+    });
   });
+
+  // a long page: the bar with its parts stays under the header and marks the part on screen
+  var bar = D.querySelector(".wbar"), raf = 0, on = null; if (!bar) return;
+  var parts = [].map.call(bar.children, function (a) { return { a: a, x: D.getElementById(a.hash.slice(1)) }; });
+  function mark() {
+    raf = 0; var k = null; parts.forEach(function (p) { if (!p.x) return; var r = p.x.getBoundingClientRect(); p.a.hidden = !r.height; if (r.height && r.top < 170) k = p; });
+    if (k == on) return; on = k;
+    parts.forEach(function (p) { if (p == k) p.a.setAttribute("aria-current", "true"); else p.a.removeAttribute("aria-current"); });
+    if (k) bar.scrollTo({ left: k.a.offsetLeft - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  function soon() { if (!raf) raf = requestAnimationFrame(mark); }
+  addEventListener("scroll", soon, { passive: true }); D.addEventListener("input", soon); D.addEventListener("click", soon); mark();
 })();
 
 // the southern half of the world has its own order of weeks: the reader's choice, or the time zone
