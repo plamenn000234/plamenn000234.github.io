@@ -50,7 +50,9 @@
 </div>
 <style>
   .hd { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
-  .hd div { display: grid; gap: 4px; }
+  .hd div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; flex: 1; }
+  .hd h1 { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 380px) { .hd { gap: 12px; } .hd .ic { width: 52px; height: 52px; } .hd .ic :global(img) { max-width: 52px; max-height: 52px; } .hd h1 { font-size: 24px; } }
   .ic { width: 72px; height: 72px; display: grid; place-items: center; flex: none; }
   .ic :global(img) { filter: var(--dish-f); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 18px; }

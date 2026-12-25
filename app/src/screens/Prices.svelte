@@ -54,7 +54,7 @@
 </script>
 <div class="page">
   <a class="back" href={r ? "#r-" + r.id : "#kitchen"}><Icon name="back" size={16} />{r ? r.t : tx("Kitchen")}</a>
-  <div class="sub-h"><div><p class="eyebrow">{nSet} price{nSet === 1 ? "" : "s"} set</p><h1>{tx("Product prices")}</h1></div>
+  <div class="sub-h"><div><p class="eyebrow">{nSet} {tx(nSet === 1 ? "price set" : "prices set")}</p><h1>{tx("Product prices")}</h1></div>
     <label class="tf cur"><span>{tx("Currency")}</span><select bind:value={cur.v} onchange={() => cur.save()}>{#each CURS as c}<option value={c[0]}>{c[0]} ({c[1]})</option>{/each}</select></label></div>
   <p class="note">{tx("Price you pay per kg, litre or piece, without VAT. Saved on this device and used for food cost in recipes and orders. Changing the currency does not convert prices you already entered.")}</p>
   <p class="note">{tx("Pack: the size you buy (e.g. 2.5 kg, 1 l, 30 pcs). Order lists then round up to whole packs.")} <button class="lnk" onclick={() => (imp = !imp)}>{tx("Import a price list")}</button></p>

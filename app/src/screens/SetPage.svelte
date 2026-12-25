@@ -5,6 +5,7 @@
   import Button from "../ui/Button.svelte";
   import Stepper from "../ui/Stepper.svelte";
   import Empty from "../ui/Empty.svelte";
+  import CookDay from "../ui/CookDay.svelte";
   import DayDot from "../ui/DayDot.svelte";
   import { ROOT, D } from "../core/catalog";
   import { minText } from "../core/cardinfo";
@@ -28,7 +29,7 @@
   async function put(x: string) { const a = [...ids]; a[swap] = x; swap = -1; await settled(); router.swap("#set-" + id + (fit && a.join() === fit.r.join() ? "" : "?d=" + a.join())); }
   const S = $derived(session(dishes));
   let people = $state(wk.v.people || 2);
-  const start = nextStart();
+  let start = $state(nextStart());
   const plan = $derived(dishes.length ? SET_DAYS.flatMap((dd, i) => dd.map((d) => ({ d, x: dishes[i], lunch: i === 2 && d === 2 }))).sort((a, b) => a.d - b.d || (a.lunch ? -1 : 1)) : []);
   // the usual side is on the list too, as it will be in the week
   const sds = $derived(dishes.map((x) => home.d?.sd[usualSide(home.d, x, eat.v)]));
@@ -39,7 +40,7 @@
   function use() {
     if (!s) return;
     if (wk.v.items.length && !isOver(wk.v) && (wk.v.set !== s.id || wk.v.items.map((x) => x.id).join() !== ids.join()) && !arm) { arm = true; setTimeout(() => (arm = false), 4000); return; }
-    useSet(s, people, ids); router.go("#week");
+    useSet(s, people, ids, start); router.go("#week");
   }
 </script>
 <div class="page">
@@ -50,8 +51,9 @@
   <section class="ticket hang tk">
     <p class="lead"><b>{minText(S.total)}</b> {tx("of cooking on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long" })}<small>{tx("hands-on")} {minText(S.hands)}</small></p>
     <ul class="days">{#each plan as { d, x, lunch } (d + (lunch ? "l" : ""))}<li><DayDot date={dayOf(start, d)} /><span><b>{loc(x.n, lang.v)}</b>{#if lunch}<small>{tx("lunch")}</small>{/if}</span></li>{/each}</ul>
+    <CookDay bind:start />
     <div class="go"><label class="pp"><span>{tx("People")}</span><Stepper min={1} max={12} label="People" bind:value={people} /></label>
-      <Button kind="pri" onclick={use}>{tx(arm ? "Replace the week you have" : "Use this week")}</Button></div>
+      <Button kind="pri" onclick={use}>{tx(arm ? "Replace the week you have" : "Put into my week")}</Button></div>
   </section>
 
   <section class="sec"><div class="sec-h"><h2>{tx("The dishes")}</h2></div>

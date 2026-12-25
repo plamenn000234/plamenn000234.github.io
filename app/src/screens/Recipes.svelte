@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, lang, nf } from "../core/i18n.svelte";
+  import { t as tx, lang, nf, tf } from "../core/i18n.svelte";
   import { enToEs } from "../core/plainSearch";
   import RecipeRow from "../ui/RecipeRow.svelte";
   import HomeHits from "../ui/HomeHits.svelte";
@@ -15,6 +15,7 @@
   import { track } from "../core/cloud.svelte";
   import { favs } from "../core/kitchen.svelte";
   import { router } from "../core/router.svelte";
+  import { Typed } from "../core/typed.svelte";
   import { saveOffline } from "../core/offline";
   import { pantry, avoid } from "../core/have.svelte";
   import { activeSeasons } from "../core/seasons";
@@ -22,7 +23,8 @@
   const seas = activeSeasons();
   // the search, the filters and the opened rows are still here after Back from a recipe
   const kept = router.keep;
-  let q = $state(kept.q ?? router.route.q.get("q") ?? "");
+  const find = new Typed(kept.q ?? router.route.q.get("q") ?? "");
+  const q = $derived(find.q);
   const askHref = (s: string) => "mailto:" + REPORT_TO + "?subject=" + encodeURIComponent("Toquebook: missing dish: " + s.slice(0, 60))
     + "&body=" + encodeURIComponent("I searched for: " + s + "\n\nThe dish I need (name, cuisine, portions):\n");
   let diet = $state(kept.diet ?? 0), sort = $state(kept.sort ?? 0), free = $state(new Set<number>(kept.free ?? [])), low = $state(kept.low ?? false), showF = $state(kept.showF ?? false), shown = $state(kept.shown ?? 40);
@@ -68,7 +70,7 @@
   const list = $derived(res.list);
   let first = true;
   $effect(() => { q; coll; course; main; cui; onlyFav; onlyNew; diet; sort; free; low; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
-  $effect(() => { Object.assign(kept, { q, diet, sort, free: [...free], low, showF, main, cui, shown }); });
+  $effect(() => { Object.assign(kept, { q: find.text, diet, sort, free: [...free], low, showF, main, cui, shown }); });
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
   // "Courses" collections repeat the dish types at the top of the screen: their cards stay, found by dish type and search
@@ -82,7 +84,7 @@
     {:else if haveMode}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("What can I cook?")}</h1>
     {:else}<h1>{tx("Recipes")}</h1>{/if}
     {#if !haveMode}<div class="sbar">
-    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Dish or product")} autocomplete="off" aria-label={tx("Search recipes")} />{#if q}<button class="qx" aria-label={tx("Clear")} onclick={() => (q = "")}><Icon name="close" size={16} /></button>{/if}</label>
+    <label class="sq"><Icon name="search" size={18} /><input type="search" bind:value={find.text} oninput={find.type} onchange={find.now} placeholder={tx("Dish or product")} autocomplete="off" aria-label={tx("Search recipes")} />{#if find.text}<button class="qx" aria-label={tx("Clear")} onclick={find.clear}><Icon name="close" size={16} /></button>{/if}</label>
     <Button small icon="filter" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button>
   </div>{/if}
   </div>
@@ -120,7 +122,7 @@
       <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
     <p class="note">{tx("Your recipes live on this device. Back them up to a file to move them to a new phone.")}</p>
   {/if}
-  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label="Allow {pickName(i)} again">{tx("Without")} {label(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
+  {#if avoid.v.length}<div class="have av">{#each avoid.v as i}<button class="hc" onclick={() => avoid.del(i)} aria-label={tf("Allow {0} again", pickName(i))}>{tx("Without")} {label(i).replace(/^Any /, "")}<Icon name="close" size={14} /></button>{/each}</div>{/if}
   {#if showF}
     <div class="filters card pad">
       <div><p class="eyebrow">{tx("Diet")}</p><Seg options={["Any", "Vegetarian", "Vegan"]} bind:value={diet} /></div>

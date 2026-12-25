@@ -5,7 +5,7 @@
   const mix = (n: number) => { const a = [...Array(n).keys()]; for (let k = n - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [a[k], a[r]] = [a[r], a[k]]; } return a; };
 </script>
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -24,7 +24,7 @@
   let rev = $state(0);
   $effect(() => {
     const q = router.route.q; if (!q.get("by")) return;
-    untrack(() => { const by = takeTask("quiz", id, q); router.swap("#quiz-" + id); if (by) toast.show(by + " sent you this test"); });
+    untrack(() => { const by = takeTask("quiz", id, q); router.swap("#quiz-" + id); if (by) toast.show(tf("{0} sent you this test", by)); });
   });
   function st(m: Module) {
     if (!QA[m.id]) { const B = modQs(m); const qs = mix(B.length).slice(0, TEST_N).map((i) => B[i]); QA[m.id] = { qs, a: {}, sub: false, o: qs.map((q) => mix(q.x[1].length)) }; }
@@ -49,7 +49,7 @@
       <LearnHead crumb="Module {m.n} · Test" title={m.t} stats={[["Questions", bank > n ? n + " of " + bank : n], ["Pass mark", "80%"], ["Best score", q ? q.best + "%" : "–"]]} />
       <div class="qb">
         <Assign k={"q:" + m.id} mode="banner" />
-        {#if s.sub}<div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={48} mood={pass ? 0 : 1} cue={pass ? "celebrate" : undefined} />{/if}<div><b>{sc}% · {ok} of {n} correct</b><p>{pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes."}</p></div></div>{/if}
+        {#if s.sub}<div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={48} mood={pass ? 0 : 1} cue={pass ? "celebrate" : undefined} />{/if}<div><b>{sc}% · {tf("{0} of {1} correct", ok, n)}</b><p>{tx(pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes.")}</p></div></div>{/if}
         {#if s.sub ? pass : q?.pass}
           <div class="cf card pad"><label class="tf"><span>{tx("Name on the certificate")}</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(m)}>{tx("Certificate PDF")}</Button></div>
         {/if}

@@ -14,6 +14,8 @@ function load() { if (lang.v === "es" && !dict.v) import("./es").then((m) => { d
 load();
 export function setLang(l: Lang) { lang.v = l; try { localStorage.setItem(K, l); } catch {} load(); }
 export function t(s: string): string { return lang.v === "es" && dict.v ? dict.v[s] ?? s : s; }
+/** t() with values: tf("Temperature of {0}", name). The words around a name change their order in Spanish. */
+export const tf = (s: string, ...v: (string | number)[]) => t(s).replace(/\{(\d)\}/g, (_, i) => String(v[+i] ?? ""));
 /** t() for labels built from parts, as tools make them: "Leek, white and light green · 40 %", "3 days", "Medium (blush pink)".
  *  The whole text first, then each " · " part, then a leading number with the words after it. */
 export function tp(s: string): string {
