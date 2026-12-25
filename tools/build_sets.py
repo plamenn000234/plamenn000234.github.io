@@ -31,7 +31,7 @@ OUT = os.path.join(ROOT, "app/src/core/sets.json")
 UNITS = {"", "large", "small", "tbsp", "tsp", "clove", "stick", "can", "sprig", "bunch", "pinch", "leaf", "square", "slice", "bottle", "cm", "ml", "g", "pc"}
 FR = {"½": 0.5, "¼": 0.25, "¾": 0.75}
 # what people do not eat, read from the ingredient names (English): p pork, b beef, l lamb, c chicken and turkey, a alcohol; f fish and seafood comes from the allergens
-KINDS = [("p", r"\b(pork|bacon|ham|chorizo|pancetta|prosciutto|sausages?)\b"), ("b", r"\b(beef|veal)\b"), ("l", r"\blamb\b"), ("c", r"\b(chicken|turkey|duck)\b"), ("a", r"\b(red|white|dry) wine\b(?! vinegar)|\b(beer|ale|stout|brandy|sherry|port|rum|marsala|mirin)\b")]
+KINDS = [("p", r"\b(pork|bacon|ham|chorizo|pancetta|prosciutto|sausages?|gelatine)\b"), ("b", r"\b(beef|veal)\b"), ("l", r"\blamb\b"), ("c", r"\b(chicken|turkey|duck)\b"), ("a", r"\b(red|white|dry) wine\b(?! vinegar)|\b(beer|ale|stout|brandy|sherry|port|rum|marsala|mirin)\b")]
 FISH = {2, 4, 14}
 errs = []
 
@@ -137,7 +137,7 @@ def main():
             m = re.search(r"(\d+) (h|days?|weeks?)\b", STORE.get(c["id"], "")); says = int(m[1]) * {"h": 1, "d": 24, "w": 168}[m[2][0]] if m else 0
             if says != c["_kp"] or not c.get("c") or not c["l"]: errs.append(f"{at}: kp{c['_kp']}, but the card says {STORE.get(c['id'])!r}, or there is no ! line")
             c["kp"] = c["_kp"]
-        elif c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1], 120)   # with meat in it: two days, like the dinners
+        elif c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1] or c["_st"], 120)   # with meat in it: two days, like the dinners
         elif c["k"] in usual: c["sd"] = usual[c["k"]]
         if c["_st"]:
             says = [int(x) for x in re.findall(r"(\d+) h\b", STORE.get(c["id"], ""))]

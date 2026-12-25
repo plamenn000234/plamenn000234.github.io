@@ -723,7 +723,9 @@ await test("all home dishes: find by a product, filter, put into the week as a h
   await p.locator(".page li a").first().click(); await p.waitForSelector(`h1:has-text("${name}")`); await p.goBack(); await p.waitForSelector(".wb"); assert(await p.inputValue(".sq input") === "chicken" && await num() === n, "Back lost the search");
   await p.locator(".page li button").first().click(); await p.waitForSelector(".wb", { state: "detached" }); await p.fill(".sq input", "zzxq"); await p.waitForSelector("text=No home dish has all of this"); await p.click("text=Search the whole library"); await p.waitForSelector("h1:has-text('Recipes')");
   await p.goto(BASE + "#sets"); await p.click(".eb"); await p.click("dialog button:has-text('Milk')"); await p.click("text=Show the sets"); await p.goto(BASE + "#dinners"); await p.waitForSelector("text=without what you do not eat"); assert(await num() < all, "milk is still there");
-  await p.click(".seg button:has-text('Breakfast and sweet')"); await p.waitForSelector("li:has-text('energy balls')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+  // a dish of the other tab: the empty list says where it is
+  await p.fill(".sq input", "falafel"); await p.click(".no button"); await p.waitForSelector("li:has-text('falafel')"); await p.fill(".sq input", "");
+  await p.click(".seg button:has-text('Breakfast, lunch, sweet')"); await p.waitForSelector("li:has-text('energy balls')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("at home: home dishes come first in every search, at work the library stays as it was", async () => {

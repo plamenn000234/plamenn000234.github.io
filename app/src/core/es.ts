@@ -2556,7 +2556,7 @@ export const ES: Record<string, string> = {
 "dishes one by one, with a search by product": "platos uno a uno, con búsqueda por producto",
 "Pick your own three. The shopping list and the cooking plan follow.": "Elige tus tres platos. La lista de la compra y el plan de cocina salen solos.",
 "Chicken, beans, leek": "Pollo, alubias, puerro",
-"Breakfast and sweet": "Desayuno y dulce",
+"Breakfast, lunch, sweet": "Desayuno, almuerzo, dulce",
 "30 g of protein": "30 g de proteína",
 "Up to 1 hour": "Hasta 1 hora",
 "without what you do not eat": "sin lo que no comes",
