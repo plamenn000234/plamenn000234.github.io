@@ -128,6 +128,7 @@ await test("search: one letter is not a search, the words are searched after a s
   await f.pressSequentially("b"); await p.waitForTimeout(400); assert(await p.locator(".empty").count() === 0 && /collections/.test(await p.locator(".count.note").innerText()), "one letter opened a list");
   await f.pressSequentially("eef stew", { delay: 30 }); await p.waitForSelector("a.row"); assert(/beef|stew/i.test(await p.locator("a.row").first().innerText()), "wrong first card");
   await f.fill("tomatoe soup"); await f.press("Enter"); await p.waitForFunction(() => /tomato/i.test(document.querySelector("a.row")?.innerText ?? ""));
+  for (const [q, card] of [["zuchini", /courgette|zucchini/i], ["lasange", /lasagne/i], ["gravy", /gravy/i]]) { await f.fill(q); await f.press("Enter"); await p.waitForFunction(([x, i]) => new RegExp(x, i).test(document.querySelector("a.row")?.innerText ?? ""), [card.source, card.flags]); }
   await p.click("button[aria-label='Clear']"); assert(await f.inputValue() === "", "text stays"); await p.waitForFunction(() => /collections/.test(document.querySelector(".count.note")?.innerText ?? "")); await p.close();
 });
 

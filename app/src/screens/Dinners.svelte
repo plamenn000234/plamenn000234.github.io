@@ -3,11 +3,10 @@
   // Every home dinner in one list: by a product in the fridge, by protein, by time. A tap on plus puts it into the week.
   import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
-  import { ROOT } from "../core/catalog";
+  import { ROOT, homeHits } from "../core/catalog";
   import { minText } from "../core/cardinfo";
   import { haptic, toast } from "../core/ui.svelte";
   import { homeTime, loc, type HomeDish } from "../core/home";
-  import { findHome } from "../core/homeFind";
   import { eatsAll, fits } from "../core/eat";
   import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
   import { router } from "../core/router.svelte";
@@ -17,9 +16,9 @@
   let q = $state<string>(kept.q ?? router.route.q.get("q") ?? ""), on = $state<number[]>(kept.on ?? []), part = $state<number>(kept.part ?? 0);
   $effect(() => { kept.q = q; kept.on = [...on]; kept.part = part; });
   const mine = $derived(Object.entries(home.d?.r || {}).filter(([, h]) => !!h.c === (part === 1) && fits(h, eat.v)));
-  const found = $derived.by(() => { const d = home.d; return d ? findHome(mine, q, lang.v).map((x) => ({ ...x, h: d.r[x.id], min: homeTime(d.r[x.id]).total })) : []; });
+  const found = $derived.by(() => { const d = home.d; return d ? homeHits(mine, q, lang.v).map((x) => ({ ...x, h: d.r[x.id], min: homeTime(d.r[x.id]).total })) : []; });
   // a search that came with the address and has no dinner in it: show the breakfasts and sweets at once
-  home.load().then((d) => { if (!q || part) return; const hit = findHome(Object.entries(d.r), q, lang.v); if (hit.length && hit.every((x) => d.r[x.id].c)) part = 1; }).catch(() => {});
+  home.load().then((d) => { if (!q || part) return; const hit = homeHits(Object.entries(d.r), q, lang.v); if (hit.length && hit.every((x) => d.r[x.id].c)) part = 1; }).catch(() => {});
   const pass = (x: (typeof found)[number], f: number[]) => f.every((i) => SHOW[i][1](x.h, x.min));
   const rows = $derived(found.filter((x) => pass(x, on)).sort((a, b) => (on.includes(0) ? b.h.nu[0] - a.h.nu[0] : 0) || a.min - b.min));
   const n = $derived(wk.v.items.length);

@@ -61,3 +61,14 @@ describe("what is in the fridge", () => {
     expect(mince("Beef mince, 5% fat")).toBe(true); expect(mince("Minced beef")).toBe(true); expect(mince("Beef chuck")).toBe(false);
   });
 });
+
+describe("home dishes for a search", async () => {
+  const { homeHits } = await import("../../src/core/catalog"), d = (await import("../../src/core/sets.json")).default as any, all = Object.entries(d.r) as any;
+  const names = (q: string, l: "en" | "es" = "en") => homeHits(all, q, l).map((x) => d.r[x.id]);
+  it("another name or a slip", () => { expect(names("lasagna")[0].n[0]).toMatch(/lasagne/i); expect(names("lasange")[0].n[0]).toMatch(/lasagne/i); expect(names("shrimp").length).toBe(names("prawn").length); });
+  it("vegan, vegetarian, without gluten", () => {
+    const v = names("vegan dinner"); expect(v.length).toBeGreaterThan(5); expect(v.every((h: any) => h.dt > 1)).toBe(true);
+    expect(names("vegetarian lasagne").every((h: any) => h.dt > 0)).toBe(true); expect(names("gluten free dinner").every((h: any) => !h.al.includes(1))).toBe(true);
+  });
+  it("an empty search gives everything", () => expect(names("").length).toBe(all.length));
+});

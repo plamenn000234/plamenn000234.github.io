@@ -34,7 +34,7 @@ export function esToEn(q: string): string {
 }
 
 /** Words about the evening, the pot or the wallet: no card has them. */
-const DINNER = "dinners?|suppers?|weeknight|tonight|meal ?prep|meals?|cenas?|comidas?";
+const DINNER = "dinners?|lunch(?:es)?|almuerzos?|suppers?|weeknight|tonight|meal ?prep|meals?|cenas?|comidas?";
 const POTS = "air ?fryer|slow ?cooker|crock ?pot|instant ?pot|pressure cooker|sheet ?pan|traybake|one ?pot|one ?pan|dutch oven|freidora( de aire)?|olla (lenta|rapida|express|a presion)";
 const STYLE = new RegExp(`(^| )(${DINNER}|${POTS}|oven|skillet|stovetop|microwave|easy|easiest|quick|quickest|fast|simple|healthy|cheap|budget|best|perfect|homemade|leftovers?|recipes?|lunch(es)?|ideas?|how to (make|cook)|for (two|one|kids|a crowd|the week|beginners)|kids|family|\\d+ minutes?|with|and|the|a|of|in|for|al horno|a la plancha|horno|sarten|microondas|facil(es)?|rapid[oa]s?|san[oa]s?|saludables?|barat[oa]s?|economic[oa]s?|caser[oa]s?|sobras|recetas?|almuerzos?|para (dos|uno|ninos|la semana)|esta noche|de|del|con|la|el|los|las|y|en)(?= |$)`, "g");
 /** What is left of a query without those words: "air fryer chicken" is "chicken", "easy dinner" is "" (any dinner). Null when there is nothing to leave out. */

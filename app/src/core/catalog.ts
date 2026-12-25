@@ -9,6 +9,7 @@ import { ROOT } from "./root";
 export { ROOT };
 import { getData } from "./data";
 import { NO_FACTS, isDinner, type WeekFacts } from "./week";
+import { findHome, queryWords, type Hit } from "./homeFind";
 import { esStart, esToEn, potWords, relax, wantsIdeas } from "./plainSearch";
 export type Product = [name: string, sec: number, unit: string, k: number, per: number, note: string];
 export interface Recipe {
@@ -149,7 +150,7 @@ const SYN: string[][] = [
   ["single cream", "light cream"], ["icing sugar", "powdered sugar", "confectioners sugar", "confectioners"], ["caster sugar", "superfine sugar"],
   ["minced", "ground"], ["mince", "ground meat"], ["chickpea", "garbanzo"], ["cornflour", "cornstarch", "corn starch"], ["plain flour", "all-purpose flour", "all purpose flour", "ap flour"],
   ["strong flour", "bread flour"], ["beetroot", "beet"], ["swede", "rutabaga"], ["mangetout", "snow pea"], ["broad bean", "fava"], ["butter bean", "lima bean"],
-  ["romaine", "cos"], ["biscuit", "cookie"], ["savoiardi", "ladyfinger"], ["fillet", "filet"], ["yoghurt", "yogurt"], ["chilli", "chili"],
+  ["romaine", "cos"], ["lasagne", "lasagna"], ["biscuit", "cookie"], ["savoiardi", "ladyfinger"], ["fillet", "filet"], ["yoghurt", "yogurt"], ["chilli", "chili"],
   ["pepper", "capsicum", "bell pepper"], ["grill", "broil"], ["crisps", "potato chips"], ["chips", "fries"], ["tomato puree", "tomato paste"], ["passata", "tomato sauce"],
   ["bicarbonate of soda", "baking soda"], ["dark chocolate", "bittersweet chocolate", "semisweet chocolate"], ["treacle", "molasses"], ["golden syrup", "light corn syrup"],
   ["stock", "broth"], ["beef mince", "ground beef", "minced beef", "hamburger meat"], ["pork mince", "ground pork", "minced pork"], ["turkey mince", "ground turkey", "minced turkey"], ["chicken mince", "ground chicken", "minced chicken"], ["lamb mince", "ground lamb", "minced lamb"], ["clingfilm", "plastic wrap"], ["greaseproof paper", "parchment"], ["porridge", "oatmeal"],
@@ -185,7 +186,8 @@ const SYN_RE: [RegExp, string[]][] = [...SYN_MAP].filter(([k]) => k.length > 2).
 const stem = (t: string) => /^(tomat|potat)oe$/.test(t) ? t.slice(0, -1) : t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
 let VOCAB: Set<string> | null = null;
 function vocab() {
-  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); }
+  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w);
+    for (const k of SYN_MAP.keys()) for (const w of k.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); }
   return VOCAB;
 }
 function near(a: string, b: string, max: number) { // edit distance <= max (insert, delete, change, swap)
@@ -207,19 +209,32 @@ function fixTypo(t: string) { // a word that appears nowhere: the closest word t
   if (t.length < 5 || /\d/.test(t)) return t;
   if (fixCache.has(t)) return fixCache.get(t)!;
   const V = vocab(); let out = t;
-  if (![...V].some((w) => w.includes(t))) { const max = t.length >= 8 ? 2 : 1; for (const w of V) if (near(t, w, max)) { out = w; break; } }
+  if (![...V].some((w) => w.includes(t))) for (const max of t.length >= 8 ? [1, 2] : [1]) { const w = [...V].find((x) => near(t, x, max)); if (w) { out = w; break; } } // one slip before two
   fixCache.set(t, out); return out;
 }
 const FILLER = new Set(["and", "with", "the", "of", "con", "de", "del"]); // "chicken and rice": "and" was found in "sandwich"
 /** The folded text, in English when it is Spanish, and with US/UK names swapped. */
 function variants(q: string): string[] {
-  const base = fold(q).replace(/\s+/g, " ").trim(), strs = new Set([base]), en = esToEn(base); if (en) strs.add(en);
+  // a slip is put right first, so that "zuchini" is courgette too; a Spanish word is not a slip
+  const base = fold(q).trim().split(/\s+/).map((w) => (esToEn(w) === w && /^\p{L}+$/u.test(w) ? fixTypo(w) : w)).join(" "), strs = new Set([base]), en = esToEn(base); if (en) strs.add(en);
   for (const [re, alts] of SYN_RE) if (re.test(base) || re.test(en)) for (const a of alts) for (const s0 of [...strs]) if (strs.size < 10) strs.add(s0.replace(re, `$1${a}`));
   return [...strs];
 }
 /** Versions of the query to try: as typed (plurals stemmed, typos fixed) and with US/UK names swapped. */
 export function queryAlts(q: string): string[][] {
   return variants(q).map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t, _i, a) => (t.length > 1 || /\d/.test(t)) && !(a.length > 1 && FILLER.has(t))).map((t) => stem(fixTypo(t))));
+}
+
+const DIET: [RegExp, (h: HomeDish) => boolean][] = [
+  [/(^| )(vegan[oa]?s?|plant[ -]based)(?= |$)/, (h) => h.dt > 1], [/(^| )(vegetarian[oa]?s?|veggie|meatless|meat[ -]free|sin carne)(?= |$)/, (h) => h.dt > 0],
+  [/(^| )(gluten[ -]free|sin gluten)(?= |$)/, (h) => !h.al.includes(1)], [/(^| )(dairy[ -]free|lactose[ -]free|sin lactosa)(?= |$)/, (h) => !h.al.includes(7)]];
+/** Home dishes for a search: a slip in a word, the US, UK or Spanish name, and "vegan dinner" as any vegan dish. */
+export function homeHits(list: [string, HomeDish][], q: string, l: "en" | "es"): Hit[] {
+  let t = fold(q).replace(/\s+/g, " ").trim();
+  for (const [re, ok] of DIET) if (re.test(t)) { list = list.filter(([, h]) => ok(h)); t = t.replace(re, "$1").replace(/ +/g, " ").trim(); t = relax(t) ?? t; }
+  if (!queryWords(t).length) return findHome(list, "", l);
+  for (const v of variants(t)) { const h = findHome(list, v, l); if (h.length) return h; }
+  return [];
 }
 
 const SOFT = "Texture-Modified Meals (IDDSI)"; // for people who cannot chew: "ground beef" must not start with "Minced & Moist"
@@ -263,6 +278,7 @@ export function filtered(ui: Filter): Recipe[] {
         }
         const both = near2[n];
         if (ok && both) { if (both.test(r.tl)) sc += 4; else if (both.test(r.hay)) sc += 2; else if (r.lines.some((l) => both.test(prodHay[l[0]]))) sc += 3; }
+        if (ok && n) sc = Math.max(0, sc - 2.5); // another name of the same thing: "gravy" is gravy before jus
         if (ok && sc > score) score = sc;
       }
       if (score < 0) continue;

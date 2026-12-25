@@ -18,10 +18,11 @@ const [RID, RNAME] = idx.r[0];
 let fails = 0;
 async function test(name, fn) {
   // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
-  if (page?.isClosed()) { try { await sleep(3000); page = await connect(); } catch {} }
+  if (page?.isClosed()) { try { await sleep(3000); page = await connect(running() ? undefined : start()); } catch {} }
   try { await Promise.race([fn(), sleep(150000).then(() => { throw new Error("took over 150 s"); })]); console.log("ok   " + name); }
-  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
+  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); if (/closed/.test(String(e))) console.log(diag()); }
 }
+const running = () => { try { return !!adb(`shell pidof ${PKG}`).trim(); } catch { return false; } };
 function check(ok, msg) { if (!ok) throw new Error(msg); }
 
 // Playwright's Android support talks to the app's WebView over adb (debug builds allow it)
@@ -49,6 +50,7 @@ async function connect(fresh) {
 function diag() {
   let out = "";
   try { out += "pid: " + adb(`shell pidof ${PKG}`) + "\n"; } catch { out += "app not running\n"; }
+  try { out += adb("logcat -b crash -d -t 60"); } catch {}
   try { out += adb("logcat -d -t 400").split("\n").filter((l) => /AndroidRuntime|Capacitor|chromium|FATAL|chefsheet/i.test(l)).slice(-40).join("\n"); } catch {}
   return out;
 }
@@ -65,6 +67,7 @@ await test("first start with no internet at all: Today opens from the files insi
   page = await connect(start());
   const t = await page.evaluate(() => document.getElementById("app").innerText);
   check(/tools/i.test(t), "Today has no tools: " + t.slice(0, 120));
+  await page.evaluate(() => localStorage.setItem("cs-data-check", String(Date.now()))); // no background check of the real server 15 s after a start: it met the check in the test below
   await page.screenshot({ path: "cap-shots/today-offline.png" });
 });
 
@@ -155,7 +158,7 @@ await test("new tech cards from the server: downloaded in the background, used f
   try {
     adb("reverse tcp:8799 tcp:8799");
     net(true); await sleep(3000);
-    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); location.hash = "#settings-offline"; });
+    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); localStorage.setItem("cs-data-check", String(Date.now())); location.hash = "#settings-offline"; });
     await page.getByText("Check for new tech cards").click();
     await page.waitForFunction(() => /New tech cards are ready/.test(document.body.innerText), null, { timeout: 60000 });
     check(hits === 2, "downloaded " + hits + " files, expected only the 2 that changed");
