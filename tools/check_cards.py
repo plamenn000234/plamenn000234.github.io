@@ -79,3 +79,25 @@ new = {k: [i for i in v if i not in set(base.get(k, []))] for k, v in std.items(
 new = {k: v for k, v in new.items() if v}
 print('standard (old cards still to rewrite):', {k: len(v) for k, v in std.items()})
 if new: raise SystemExit('FAILED card standard (new or changed cards): ' + json.dumps({k: v[:10] for k, v in new.items()}))
+
+# 24.12.2026 mustard and celery: bought mayonnaise nearly always has mustard, bought stock nearly always has celery.
+# The "without" filters read a[7], so a card with either product must carry the number. Written without it on purpose:
+# "no mustard" / "no celery" in the ingredient name, or a stock or mayonnaise made on the card itself.
+MAYO = re.compile(r'^(?!.*no mustard)[^(]*mayonnaise', re.I)
+STOCK = re.compile(r'^(?!.*(no celery|celery-free|no onion|bones|above))(vegetable|chicken|brown chicken|beef|veal|fish|prawn|veal or chicken) (stock|broth|demi-glace)\b', re.I)
+hid = collections.defaultdict(list)
+for a in R:
+    x = (cache.get(F[a[2]][1]) or {}).get(a[0]) or {}; secs = x.get('c') or []; li = x.get('li') or {}
+    ings = [str(i[0]) for s in secs for i in s[2]]
+    own = any('mayo' in s[0].lower() and any('yolk' in str(i[0]).lower() for i in s[2]) for s in secs) or any('bones' in i.lower() for i in ings)
+    if 10 not in (a[7] or []) and any(MAYO.search(i) for i in ings) and not own: hid['mustard'].append(a[0])
+    if 9 not in (a[7] or []) and any(STOCK.search(i) and i not in li for i in ings) and not own: hid['celery'].append(a[0])
+if hid: raise SystemExit('FAILED hidden allergens: ' + json.dumps(hid))
+
+# 24.12.2026 diet flag a[11] (1 vegetarian, 2 vegan): gelatine, marshmallows, rennet and cheeses that must be made with
+# animal rennet are not vegetarian. The library uses "Vegetarian hard cheese" where a dish has to stay vegetarian.
+ANIMAL = re.compile(r'^(?!.*(vegetarian|vegan|agar|-style))(gelatine?\b|marshmallow|mini marshmallow|rennet|parmigiano|parmesan$|pecorino|gruy|comt|gorgonzola|kimchi|lard\b|anchov|fish sauce|oyster sauce|chicken|beef|pork|veal|lamb\b(?!.s lettuce)|bacon|ham\b)', re.I)
+veg = [a[0] for a in R if len(a) > 11 and a[11] for x in [(cache.get(F[a[2]][1]) or {}).get(a[0]) or {}] if any(ANIMAL.search(str(i[0])) for s in x.get('c') or [] for i in s[2])]
+if veg: raise SystemExit('FAILED vegetarian flag on cards with animal products: ' + json.dumps(veg))
+vegan = [a[0] for a in R if len(a) > 11 and a[11] == 2 and set(a[7] or []) & {2, 3, 4, 7, 14}]
+if vegan: raise SystemExit('FAILED vegan flag on cards with eggs, milk or fish: ' + json.dumps(vegan))
