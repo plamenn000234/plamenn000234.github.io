@@ -5,7 +5,7 @@ Each set is three library cards rewritten in plain words for 4 portions (A Tue +
 Source format, " | " between English and Spanish:
 
   %% id | Name | Nombre | what is in it EN | ES
-  %% @breakfast, %% @sweet, %% @side: the recipes after it belong to no set; a side has "-" for the card id (cooked that evening, tools/sets/sides.map says with what)
+  %% @breakfast, %% @sweet, %% @dinner, %% @side: the recipes after it belong to no set (a dinner is offered when a dish of a set is swapped); a side has "-" for the card id (cooked that evening, tools/sets/sides.map says with what)
   === slug | card id | drawing in img/dish | Name | Nombre | fz60   (fz60: freezer days when the card gives none; say why in NOTES.md;
       kp72: hours it keeps, for a dry thing whose card gives a time that is not a fridge time; the card's own text must say it;
       st48: the card's text keeps the dish so long, but its list time is short because of rice or mash cooked with it, and the home recipe leaves that out)
@@ -70,8 +70,8 @@ def parse():
                 if grp == "side": sides[a[0]] = cur
                 else:
                     recs[a[1]] = cur
-                    if grp: cur["c"] = {"breakfast": "b", "sweet": "s"}[grp]
-                    else: st["r"].append(a[1])
+                    if grp in ("breakfast", "sweet"): cur["c"] = grp[0]
+                    elif not grp: st["r"].append(a[1])
                 if not os.path.exists(os.path.join(ROOT, "img/dish", a[2] + ".webp")): errs.append(f"{at}: no drawing {a[2]}")
             elif s[0] in "@+!" and s[1] == " ": cur[{"@": "e", "+": "d", "!": "l"}[s[0]]] = two(s[2:], at)
             elif s.startswith("> "):
