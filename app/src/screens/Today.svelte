@@ -36,7 +36,7 @@
   import { S, low } from "../core/stock.svelte";
   const nLow = S.v.on ? low().length : 0;
   import { wk, weekToday } from "../core/weekState.svelte";
-  import { plainName, offset, type WeekTask } from "../core/week";
+  import { iso, plainName, offset, type WeekTask } from "../core/week";
   // My week at home: today's jobs from the plan
   let wt = $state.raw<WeekTask[]>([]);
   $effect(() => { void JSON.stringify(wk.v); weekToday().then((x) => (wt = x?.tasks || [])).catch(() => {}); });
@@ -67,7 +67,7 @@
   const lp = read<any>(KEYS.learn, { done: {} });
   const lessonsDone = Object.keys(lp.done || {}).length;
   // the usage-count question waits for the second day, so the first visit shows one clear thing (local key, not synced)
-  const today = now.toISOString().slice(0, 10);
+  const today = iso(now);
   // Fuego's burner follows today's order list: a small service burns low, a big one (80+ guests) at full flame
   const heat = $derived(o.lines.length && o.date === today ? ((p) => (p < 30 ? 1 : p < 80 ? 2 : 3))(Number(o.pax) || 0) : 2);
   let first = today; try { first = localStorage.getItem("bb-first") || ""; if (!first) { localStorage.setItem("bb-first", today); first = today; } } catch {}

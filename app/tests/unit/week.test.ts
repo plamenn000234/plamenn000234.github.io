@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 vi.hoisted(() => { (globalThis as any).location ??= { href: "http://localhost/v3/", hash: "" }; });
 import { readFileSync } from "fs";
 import type { Recipe, Detail } from "../../src/core/catalog";
-import { boxes, dayTitle, isOver, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, type WeekFacts } from "../../src/core/week";
+import { boxes, dayTitle, isOver, mealsOf, nice, plainName, reach, suggestDays, weekTasks, offset, nextSunday, cookDays, type WeekFacts } from "../../src/core/week";
 import { setRegion } from "../../src/core/region";
 import { weekReminders } from "../../src/core/weekRemind";
 import { spoons } from "../../src/core/util";
@@ -74,6 +74,8 @@ describe("my week: plan", () => {
     expect(nice("BEEF CHEEKS · 10 PORTIONS")).toBe("Beef cheeks"); expect(nice("FINISHING · 10 PORTIONS (À LA MINUTE)")).toBe("Finishing"); expect(nice("FOR COOKING (20 PCS)")).toBe("For cooking"); expect(nice("Finish per 10 portions")).toBe("Finish"); expect(nice("Soupe à l’oignon")).toBe("Soupe à l’oignon");
     expect(plainName(R("a", [0, 0, 0, 0, 1], { t: "Joues de Bœuf", s: "Braised Beef Cheeks · Mash" }))).toEqual(["Braised Beef Cheeks", "Joues de Bœuf · Mash"]);
     expect(nextSunday(new Date("2026-12-23T18:00"))).toBe("2026-12-27"); expect(nextSunday(new Date("2026-12-27T18:00"))).toBe("2026-12-27");
+    // the cooking day: seven days from today, over the turn of the year; a day further ahead stays in the row
+    const now = new Date("2026-12-29T22:00"); expect(cookDays("2027-01-03", now)).toEqual(["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04"]); expect(cookDays("2027-01-20", now).slice(-2)).toEqual(["2027-01-03", "2027-01-20"]);
     expect(offset("2026-12-27", new Date("2026-12-26T23:30"))).toBe(-1);
   });
 });

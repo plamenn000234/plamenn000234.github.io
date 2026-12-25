@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t as tx, tf, dloc } from "../core/i18n.svelte";
+  import { iso } from "../core/week";
   // A class (teacher mode). Teacher: join code, what the class should do (modules, single lessons, station practice,
   // class exams) with due dates, a progress table of every student, where the class goes wrong, a second teacher, CSV.
   // Student: what the teacher gave, with their own progress, class exams, and leave the class.
@@ -71,7 +72,7 @@
   }
   const delExam = (m: string) => saveAll(c!.assign.filter((a) => a.m !== m));
   const cell = (p: Partial<Prog>, mid: string) => p.mods?.[mid];
-  const late = (due: string) => !!due && due < new Date().toISOString().slice(0, 10);
+  const late = (due: string) => !!due && due < iso(new Date());
   /** What one student did with one thing given: [text, done, late]. */
   function res(s: St, a: Assign): [string, boolean, boolean] {
     const k = kind(a), p = s.prog;

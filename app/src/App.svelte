@@ -129,7 +129,7 @@
   {:else if rt.view === "week"}{#key day.v}<Lazy load={L.Week} />{/key}
   {:else if rt.view === "slist"}{#key rt.arg}<Lazy load={L.SharedList} id={rt.arg} />{/key}
   {:else if rt.view === "sets"}<Lazy load={L.Sets} />
-  {:else if rt.view === "year"}<Lazy load={L.Year} />
+  {:else if rt.view === "year"}{#key day.v}<Lazy load={L.Year} />{/key}
   {:else if rt.view === "dinners"}<Lazy load={L.Dinners} />
   {:else if rt.view === "set"}{#key rt.arg + day.v}<Lazy load={L.SetPage} id={rt.arg} />{/key}
   {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}

@@ -2570,6 +2570,8 @@ export const ES: Record<string, string> = {
 "Every week of the year has its own set": "Cada semana del año tiene su menú",
 "of 52 weeks cooked": "de 52 semanas cocinadas",
 "Put into my week": "Añadir a mi semana",
+"Open the set": "Ver el menú",
+"Another set": "Otro menú",
 "Your week has other dishes now.": "Tu semana tiene ahora otros platos.",
 "Months": "Meses",
 "Where you live, winter is in": "Donde vives, el invierno cae en",

@@ -33,6 +33,16 @@ describe("drawing of a dish", () => {
     expect(own("Peach Iced Tea", "", [10, -1, -1], "Drinks")).toBe("teapot");
     expect(own("Tempeh Mendoan", "Javanese Battered Tempeh", [1, 12, 7])).toBe("chickpea");
   });
+  it("a wrong course or a side in the name does not win", () => {
+    expect(own("Pierogi z Mięsem", "Braised Pork & Beef Pierogi · Bacon Crackling", [8, -1, 4], "Eastern European")).toBe("dumpling");
+    expect(own("Room Service Cheese Plate", "3 Cheeses × 30 g", [8, 8, 2], "Cheese Course & Trolley")).toBe("cheese");
+    expect(own("Roast Pheasant", "Bread Sauce, Game Chips", [10, -1, -1], "Game")).toBe("pheasant");
+    expect(own("Gaska s Kiselo Zele", "Roast Goose with Sauerkraut", [4, 3, 0], "Adriatic & Balkan")).toBe("roast");
+    expect(own("Steamed Salmon Trout, Cauliflower", "", [4, -1, -1], "Buffet")).toBe("fish");
+    expect(own("Steamed Pork Buns", "", [1, 1, 7], "Pan-Asian")).toBe("steamer");
+    expect(own("Cornetto Integrale al Miele", "Wholemeal Honey Croissant", [0, 11, 1], "Italian")).toBe("croissant");
+    expect(own("Lahanodolmades", "Cabbage Rolls with Pork, Beef & Rice", [1, 1, 1], "Greek")).toBe("gyuvech");
+  });
   it("a cook's own card without a course is read from its words", () => {
     const mine = (t: string) => own(t, "", [-1, -1, -1], "My recipes");
     expect(mine("Grandma's apple cake")).toBe("cake");
