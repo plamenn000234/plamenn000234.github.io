@@ -624,7 +624,7 @@ def countdown(lang):
     cards = "".join(f'<span><b>–</b><small>{x}</small></span>' for x in T["lab"].split(" "))
     return (f'<section class="hcd" hidden data-l="{T["lab"]}" data-s="{e(json.dumps(data, ensure_ascii=False, separators=(",", ":")))}"><a href="/holidays/">'
             f'<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span>'
-            f'<span class="hct"><small class="hk">{T["k"]}</small><b class="hn"></b><span class="he"></span><span class="hl">{T["go"]} →</span></span>'
+            f'<span class="hct"><small class="hk">{T["k"]}</small><b class="hn"></b><span class="he"></span><span class="hl">{T["go"]}</span></span>'
             f'<span class="cdw"><span class="cdh">{cards}</span><canvas class="cdr" aria-hidden="true"></canvas></span></a></section>')
 
 
@@ -1357,7 +1357,7 @@ def main():
         tx = DEMO_TX.get(lang, {})
         def nm(x): return tx.get(x) or (ING.get(x, x) if lang == "es" else x)
         trs = "".join(f'<tr{" class=tm" if k >= 5 else ""}><td>{e(nm(x[0]))}</td><td data-d="{x[1]}">{loc_g(x[1] * 80 / dN, lang)}</td></tr>' for k, x in enumerate(dlines))  # tm: hidden on a phone (5 lines are enough there)
-        op = {"en": ("Full card for ", " guests →"), "es": ("Ficha completa: ", " comensales →"), "de": ("Ganze Rezeptur: ", " Gäste →")}[lang]
+        op = {"en": ("Full card for ", " guests"), "es": ("Ficha completa: ", " comensales"), "de": ("Ganze Rezeptur: ", " Gäste")}[lang]
         fo = folders[demo[2]][0].upper(); dn = demo[1].split(" · ")[0]
         href = es_url.get(demo[0], recipe_url[demo[0]]) if lang == "es" else recipe_url[demo[0]]
         return f"""<div class="tkt"><div class="sr"><span>TQ-{demo[0][:5].upper()} · {e(tx.get(fo, fo))}</span><span>BASE {dN}</span></div><span class="stamp" aria-hidden="true">FIRE</span><span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>
