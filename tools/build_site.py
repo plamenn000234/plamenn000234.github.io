@@ -156,6 +156,16 @@ HEADERS = """/*
   Cache-Control: public, max-age=31536000, immutable
 /h.js
   Cache-Control: public, max-age=31536000, immutable
+/cook.js
+  Cache-Control: public, max-age=31536000, immutable
+/us.js
+  Cache-Control: public, max-age=31536000, immutable
+/home.js
+  Cache-Control: public, max-age=31536000, immutable
+/year.js
+  Cache-Control: public, max-age=31536000, immutable
+/list.js
+  Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=2592000
 /img/*

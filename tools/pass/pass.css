@@ -125,7 +125,7 @@ html:not(.pro) .pass:not(.only)~.cdx{display:none}
 /* footer: five short columns */
 footer{margin-top:64px;padding:34px 0 30px;font-size:15px}.fg{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 24px}.fg h2.ft{margin:0 0 4px;font:700 20px/1.2 var(--head);font-stretch:75%;letter-spacing:0;text-transform:none;color:var(--ink)}.fg div>a{display:flex;align-items:center;min-height:36px;padding:4px 0;line-height:1.3}
 .fz2{display:flex;justify-content:space-between;align-items:center;gap:16px 40px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.fz2 .logo{display:inline-flex;color:var(--ink)}.fz2 p{margin:4px 0}.soc{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}.fg div>a{min-height:44px}}
+@media(max-width:860px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg a,.fg h2.ft{overflow-wrap:break-word;hyphens:auto;min-width:0}.fg div>a{min-height:44px}}
 /* recipe pages: ticket, one toolbar, ingredients beside the method */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .rh .meta a.chip,.rh .meta .chip:not(.al):not(.a){border:0;background:none;padding:0;font-size:16px;min-height:0;color:#363A40}.rh .meta a.chip{color:#B23A0A;text-decoration:underline;text-underline-offset:4px}.rh .meta{gap:6px 18px;align-items:center}.rh .meta .al{margin-right:-10px}
@@ -268,3 +268,5 @@ ul.arl li a{display:block;padding:18px 0}ul.arl b{display:block;font:700 22px/1.
 .shg small.s1{display:none}@media(max-width:620px){.shg small.s1{display:block;padding:4px 8px 0 14px;font-size:14px;line-height:1.35}.shg li:nth-child(odd) small.s1{padding-left:0}.shg li:nth-child(even) small.s1{padding-left:10px}}
 /* the answer of a calculator: the display of a kitchen scale, the same dark block as the guests slider */
 .outs{display:flex;flex-wrap:wrap;gap:1px;padding:0;overflow:hidden;border-radius:10px;background:#33363B;border:1px solid #33363B;margin:14px 0}.outs div{flex:1 1 140px;background:#1A1C1F;border-radius:0;padding:12px 14px 13px}.outs span{color:#B9BDC3;font-size:14px}.outs b{font-family:"Toque Num",ui-monospace,monospace;font-size:26px;line-height:1.25;color:#FF7A33}.outs i{color:#B9BDC3}
+/* high-contrast mode paints every background alike: what is chosen keeps its colour */
+@media (forced-colors:active){[aria-pressed=true],[aria-current]:not(a[href="/"]),.on{forced-color-adjust:none;background:Highlight;color:HighlightText}.tick input:checked,input[type=radio]:checked{forced-color-adjust:none;background-color:Highlight}.btn,.seg button{border:1px solid ButtonText}}

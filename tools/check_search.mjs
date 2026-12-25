@@ -19,6 +19,12 @@ const ASK = [
   ["de", "Hähnchen", /chicken/i], ["de", "Tomatensuppe", /tomato/i], ["de", "Rechner", /werkzeuge/], ["de", "Kerntemperatur", /kerntemperatur/], ["de", "Weihnachten", /christmas/i],
 ];
 let bad = 0;
+// every address the index gives has its page (find.js builds most of them from the name)
+for (const f of ["q.json", "q-es.json"]) {
+  const j = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8")); globalThis.window = {}; globalThis.document = { documentElement: { lang: "en" } }; (0, eval)(src); window.tqFind.table(j);
+  const lost = j.r.filter((x) => !fs.existsSync(`${dir}${j.p}${x[2]}/index.html`));
+  if (lost.length) { bad++; console.log(`FAIL ${f}: ${lost.length} addresses without a page, ${lost.slice(0, 3).map((x) => x[2])}`); }
+}
 for (const [lang, q, want] of ASK) {
   const z = box(lang)(q), got = [...z.ex, ...z.hit.slice(0, 5)];
   if (!got.some((x) => want.test(x[0]) || want.test(x[2]))) { bad++; console.log(`FAIL ${lang} "${q}": wanted ${want}, got ${got.map((x) => x[0]).join(" | ") || "nothing"}`); }

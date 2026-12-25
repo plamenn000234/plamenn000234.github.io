@@ -2,7 +2,7 @@
 
 q.json gets s = {lang: [[words typed, words on the cards], ...]}, more rows in x, and de = rows of the German pages. tools/pass/find.js reads them.
 """
-import html, json, os, re
+import html, json, os, re, unicodedata
 
 # typed (regular expression, plain letters, a final s is allowed) : what the cards say; with = the typed words are replaced and read again
 EN = """lasagna:lasagne
@@ -280,6 +280,11 @@ def table(text):
     return [list(r.rsplit(":", 1)) for r in text.strip().split("\n")]
 
 
+def plain(name):  # the same as F.slug in tools/pass/find.js
+    t = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", name.lower()))
+    return re.sub("[^a-z0-9]+", "-", t).strip("-")
+
+
 def build(out, weeks, lessons):
     """Runs after all pages are written. weeks = {set address: [week numbers]}, lessons = [(title, address, words)]."""
     def h1(u):
@@ -305,6 +310,10 @@ def build(out, weeks, lessons):
         p = os.path.join(out, fn); j = json.load(open(p, encoding="utf-8"))
         j["x"] += more; j["s"] = tabs
         if fn == "q.json": j["de"] = de
+        # nine addresses out of ten are the name and eight letters: only the letters travel, find.js puts the name back (a sixth of the file)
+        for x in j["r"]:
+            head, _, tail = x[2].rpartition("-")
+            if re.fullmatch("[0-9a-f]{8}", tail) and head == plain(x[0]): x[2] = "-" + tail
         for x in j["x"] + j.get("de", []):
             extra = [KEYS.get(x[2], "")] + [f"week {w} semana {w}" for w in weeks.get(x[2], [])]
             used.add(x[2]); extra = " ".join(filter(None, extra))
