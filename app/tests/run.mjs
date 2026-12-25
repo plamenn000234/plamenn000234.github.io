@@ -153,6 +153,9 @@ await test("menu idea: format, suggest, lock, shuffle, swap, add to the order", 
   await p.click("text=Add to the order"); await p.waitForURL(/#kitchen$/);
   await p.waitForSelector(".ln");
   assert(await p.locator(".ln").count() === 16, "the order should hold the 16 dishes");
+  assert(await p.locator(".ln input").count() === 0, "a long order should show short rows");
+  await p.locator(".ln .ed").first().click(); await p.locator(".ln input").first().fill("50");
+  await p.locator(".ln .ed").first().click(); assert(await p.locator(".ln input").count() === 0, "the row should close again");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 

@@ -36,6 +36,8 @@
   const menus = $derived.by(() => { void rev; return savedMenus(); });
   const KS = ["0.5", "0.7", "0.8", "1", "1.2", "1.3", "1.5"];
   function upd() { ord.save(); replan(); }
+  // a long order shows its dishes as short rows; the pencil opens guests, grams and popularity of one dish
+  let opened = $state<string[]>([]);
   function remove(id: string) { o.lines = o.lines.filter((l) => l.id !== id); upd(); }
   function tick(k: string) { const n = new Set(ticked); n.has(k) ? n.delete(k) : n.add(k); ticked = n; }
   let by = $state(0), showMx = $state(false), arm = $state("");
@@ -76,10 +78,12 @@
       </section>
       <section class="sec" id="k-dishes"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small><a class="sug" href="#menu-idea"><Icon name="shuffle" size={15} />{tx("Suggest a menu")}</a></div>
         <AddDish />
-        <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}
-          <div class="ln card">
-            <div class="lt"><Dish kind={dishPic(r)} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{nf(wholeP(portions(l)))} {tx("portions")}{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
+        <div class="lines">{#each o.lines as l (l.id)}{@const r = byId.get(l.id)}{#if r}{@const shut = o.lines.length > 3 && !opened.includes(l.id)}
+          <div class="ln card" class:shut>
+            <div class="lt"><Dish kind={dishPic(r)} size={40} /><a href="#r-{r.id}"><b>{r.t}</b><small>{shut && l.mode === "buffet" && l.gpg ? nf(l.gpg) + " " + tx("g per guest") + " · " : ""}{nf(wholeP(portions(l)))} {tx("portions")}{!shut && r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}</small></a>
+              {#if o.lines.length > 3}<button class="x ed" aria-expanded={!shut} aria-label={tf("Portions of {0}", r.t)} onclick={() => (opened = shut ? [...opened, l.id] : opened.filter((x) => x !== l.id))}><Icon name={shut ? "edit" : "check"} size={16} /></button>{/if}
               <button class="x" aria-label={tf("Remove {0}", r.t)} onclick={() => remove(l.id)}><Icon name="close" size={16} /></button></div>
+            {#if !shut}
             <Seg options={["Buffet", "Plated"]} value={l.mode === "buffet" ? 0 : 1} onchange={(i) => { l.mode = i ? "plated" : "buffet"; upd(); }} />
             <div class="g3">
               <label class="tf"><span>{tx("Guests")}</span><input type="number" inputmode="numeric" min="0" value={l.pax ?? ""} placeholder={String(o.pax)} oninput={(e) => { const v = (e.target as HTMLInputElement).value; l.pax = v === "" ? null : Number(v); upd(); }} /></label>
@@ -88,6 +92,7 @@
                 <label class="tf"><span>{tx("K popularity")}</span><select value={String(l.k)} onchange={(e) => { l.k = Number((e.target as HTMLSelectElement).value); upd(); }}>{#each KS as k}<option value={k}>{k}</option>{/each}</select></label>
               {/if}
             </div>
+            {/if}
           </div>
         {/if}{/each}</div>
         {#if bal.length}<div class="card pad bal" aria-label={tx("Menu balance")}><p class="eyebrow">{tx("Menu balance")}</p><ul>{#each bal as b}<li class:warn={!b.ok}><Icon name={b.ok ? "check" : "close"} size={15} /><span>{tx(b.t)}</span></li>{/each}</ul></div>{/if}
@@ -101,7 +106,7 @@
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
             <h3>{tx(D.sections[i])}</h3>
-            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {it.unit} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? "buy " + fmtQ(sb.buy) : "enough"}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
+            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{it.name}{#if it.note}<small>{it.note}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {it.unit} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? tf("buy {0}", fmtQ(sb.buy)) : tx("enough")}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{fmtQU(it.q, it.unit)[1]}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
           {#each groups as g}
@@ -185,10 +190,11 @@
   .tf input:focus, .tf select:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
   .lines { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
   .ln { padding: 16px; display: grid; gap: 14px; }
+  .ln.shut { padding: 8px 8px 8px 16px; } .ln.shut .x:not(:hover) { background: transparent; }
   .lt { display: flex; align-items: center; gap: 10px; }
   .lt a { flex: 1; min-width: 0; display: grid; color: var(--ink); }
   .lt b { font: 600 15px var(--f-display); } .lt small { font-size: 12.5px; color: var(--muted); }
-  .x { width: 34px; height: 34px; border: 0; border-radius: var(--r-c); background: var(--sunk); display: grid; place-items: center; color: var(--muted); }
+  .x { flex: none; width: 44px; height: 44px; border: 0; border-radius: var(--r-c); background: var(--sunk); display: grid; place-items: center; color: var(--muted); }
   .ticket { padding: 22px 20px 18px; position: relative; }
   .th { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
   .ta { display: flex; gap: 6px; }

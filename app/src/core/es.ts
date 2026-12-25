@@ -3614,4 +3614,7 @@ export const ES: Record<string, string> = {
 "Zero-Proof Signature Serves": "Combinados de autor sin alcohol",
 "Sections": "Secciones",
 "No pork: some desserts use gelatine, and most gelatine is made from pork. Buy beef or fish gelatine": "Sin cerdo: algunos postres llevan gelatina, y casi toda la gelatina es de cerdo. Compra gelatina de vacuno o de pescado",
+"buy {0}": "comprar {0}",
+"enough": "suficiente",
+"Portions of {0}": "Raciones de {0}",
 };
