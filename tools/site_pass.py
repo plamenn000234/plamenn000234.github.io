@@ -15,6 +15,23 @@ import site_sets as SE
 import site_year as Y
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pass")
+
+
+def us_js():
+    """The words a US shop uses come from the app's own table (app/src/core/usWords.ts), so the two never differ."""
+    ts = open(os.path.join(HERE, "..", "..", "app", "src", "core", "usWords.ts"), encoding="utf-8").read()
+    m = re.search(r"const W: \[RegExp, string\]\[\] = (\[.*?\n\]);", ts, re.S)
+    if not m: raise SystemExit("tools/site_pass.py: the word table in app/src/core/usWords.ts has moved, us_js() can't find it")
+    js = open(os.path.join(HERE, "us.js"), encoding="utf-8").read()
+    if "/*WORDS*/[]" not in js: raise SystemExit("tools/pass/us.js: no place for the words")
+    return js.replace("/*WORDS*/[]", m[1]).replace("  /*ISUS*/\n", read("isus.js"))
+
+
+def cook_js(us):
+    """us = the version of us.js, which a tech card loads only for a reader in the US."""
+    return read("cook.js").replace("  /*ISUS*/\n", read("isus.js")).replace("/*US*/", us)
+
+
 read = lambda f: open(os.path.join(HERE, f), encoding="utf-8").read()
 e = html.escape
 APP = "https://app.toquebook.app/"
