@@ -56,6 +56,11 @@ const next = () => device.waitForEvent("webview", { predicate: (w) => w.pkg() ==
 const start = () => { const w = next(); adb(`shell am force-stop ${PKG}`); adb(`shell am start -W -n ${PKG}/.MainActivity`); return w; };
 const net = (on) => { adb(`shell svc wifi ${on ? "enable" : "disable"}`); adb(`shell svc data ${on ? "enable" : "disable"}`); };
 
+// At every start the WebView itself (in every app that has one) reads its spare fonts from Google Play Services inside the app's
+// process. On a fresh emulator Play Services updates itself and restarts, and Android then ends whoever is reading from it.
+// The app can't change that, so the walk turns this one reading off; debug system images take WebView flags from this file.
+adb(`shell "echo '_ --disable-features=AndroidDownloadableFontsMatching,GMSCoreEmoji' > /data/local/tmp/webview-command-line"`);
+adb("shell chmod 644 /data/local/tmp/webview-command-line");
 adb("install -r " + APK);
 adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
 
@@ -125,7 +130,9 @@ await test("typing in search: the page shrinks once for the keyboard, results st
   await page.evaluate(() => { location.hash = "#recipes"; });
   const inp = page.locator('input[aria-label="Search recipes"]'); await inp.waitFor({ timeout: 20000 });
   const h0 = await page.evaluate(() => innerHeight), dpr = await page.evaluate(() => devicePixelRatio);
-  adb("shell uiautomator dump /sdcard/ui.xml"); const ui = adb("shell cat /sdcard/ui.xml");
+  // the dump waits for a still screen; a moving Fuego or a slow emulator can refuse it once
+  for (let i = 0; ; i++) { try { adb("shell uiautomator dump /sdcard/ui.xml"); break; } catch (e) { if (i > 3) throw e; await sleep(3000); } }
+  const ui = adb("shell cat /sdcard/ui.xml");
   const wv = ui.match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
   check(wv, "no WebView in the screen dump");
   const box = await inp.boundingBox();
