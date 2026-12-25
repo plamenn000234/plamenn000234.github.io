@@ -931,6 +931,11 @@ await test("overnight: a shelf-life label starts the new day with today's date, 
   assert((await p.inputValue("input[type=date]")) === "2026-12-25", "a date set by hand was changed");
   assert(!p.errors.length, p.errors.join());
 });
+await test("a minus typed by mistake is dropped: guests and amounts are never below zero", async () => {
+  const p = await page(); await p.goto(BASE + "#tool-buffet"); const f = p.locator(".page input[type=number]").first(); await f.waitFor();
+  await f.fill("-60"); assert((await f.inputValue()) === "60", "the minus stayed"); assert(!/[-−]\d/.test(await p.locator(".page .outs, .page").last().innerText()), "a negative amount");
+  assert(!p.errors.length, p.errors.join());
+});
 await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
   const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
   const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });

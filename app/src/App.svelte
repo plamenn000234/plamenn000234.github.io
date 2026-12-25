@@ -97,7 +97,10 @@
   addEventListener("resize", kbCheck); visualViewport?.addEventListener("resize", kbCheck);
   addEventListener("focusin", () => setTimeout(kbCheck, 350)); addEventListener("focusout", () => setTimeout(kbCheck, 50));
   addEventListener("keydown", (e) => { if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !(e.target as HTMLElement)?.closest("input,textarea,select")) { e.preventDefault(); searching = true; } });
+  /** Amounts, guests and prices are never below zero: a minus typed by mistake is dropped before any screen counts with it. HACCP temperatures have no min and keep theirs. */
+  function noMinus(e: Event) { const t = e.target; if (t instanceof HTMLInputElement && t.type === "number" && t.min !== "" && +t.min >= 0 && t.value.startsWith("-")) t.value = t.value.slice(1); }
 </script>
+<svelte:window oninputcapture={noMinus} />
 {#if rt.view !== "guest" && rt.view !== "station"}<TopBar onsearch={() => (searching = true)} />{/if}
 <main style="view-transition-name: main">
   {#if err}
