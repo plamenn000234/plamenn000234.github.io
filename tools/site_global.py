@@ -54,7 +54,9 @@ SHARE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke=
 PLUS_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'
 APPP = {
     "en": dict(title="The Toquebook app: free, offline, for Android, iPhone and web", desc="The free Toquebook app for chefs: {n} tech cards that scale to your guests, one order list for the whole menu, cook mode with timers, HACCP logs. No ads, works offline.",
-               h1="Take every tech card to the kitchen", lead="The same {n} tech cards in a free app: scale them to your guests, make one order list for the whole menu, cook with timers on every step, keep the HACCP logs. No ads, no account needed, works offline.",
+               h1="One free app for home dinners and for work", lead="At home it plans a week of dinners cooked in one go. In a professional kitchen it scales {n} tech cards to your guests. No ads, no account needed, works offline.",
+               home=("At home", "Pick a set of three dinners or put your own together. You get one shopping list, one cooking plan with timers, and a note of what to thaw and when.", "See all 52 weeks of dinners", "The Android app gets the weeks of dinners with its January update. In the browser they are ready now."),
+               pro=("In a professional kitchen", "Set the guest count and every gram follows, from one card to the order list for the whole menu."), get="Put it on your phone or computer",
                android=("Android", "From Google Play. Tech card links from this site open straight in the app."),
                ios=("iPhone and iPad", "There is no App Store version yet. The web app does the same and stays on your phone, offline:",
                     ["Open <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tap Share {s}, then <b>Add to Home Screen</b> {p}.", "Open Toquebook from the Home Screen: it starts full screen and works without internet."]),
@@ -62,7 +64,9 @@ APPP = {
                bridge=("From this site to the app", "Every tech card and collection here has an Open in the app button: it opens that card or collection in the app, ready to scale for your guests."),
                what="What it does"),
     "es": dict(title="La app Toquebook: gratis, sin conexión, para Android, iPhone y web", desc="La app gratuita Toquebook para chefs: {n} fichas técnicas que se escalan a tus comensales, una lista de pedido para todo el menú, modo cocina con temporizadores y registros APPCC. Sin anuncios, sin conexión.",
-               h1="Lleva cada ficha técnica a la cocina", lead="Las mismas {n} fichas técnicas en una app gratuita: escálalas a tus comensales, haz una lista de pedido para todo el menú, cocina con temporizadores en cada paso y lleva los registros APPCC. Sin anuncios, sin cuenta, funciona sin conexión.",
+               h1="Una app gratis para las cenas de casa y para el trabajo", lead="En casa organiza las cenas de la semana en una sola sesión de cocina. En una cocina profesional escala {n} fichas técnicas a tus comensales. Sin anuncios, sin cuenta, funciona sin conexión.",
+               home=("En casa", "Elige un menú de tres cenas o monta el tuyo. Tienes una lista de la compra, un plan de cocina con temporizadores y un aviso de qué descongelar y cuándo.", "Ver las 52 semanas de cenas", "La app de Android recibe las semanas de cenas con la actualización de enero. En el navegador ya están."),
+               pro=("En una cocina profesional", "Pon los comensales y cada gramo se ajusta, desde una ficha hasta la lista de pedido de todo el menú."), get="Ponla en tu teléfono o en tu ordenador",
                android=("Android", "Desde Google Play. Los enlaces a fichas de esta web se abren directamente en la app."),
                ios=("iPhone y iPad", "Todavía no hay versión en App Store. La app web hace lo mismo y se queda en tu teléfono, sin conexión:",
                     ["Abre <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> en Safari.", "Toca Compartir {s} y después <b>Añadir a pantalla de inicio</b> {p}.", "Abre Toquebook desde la pantalla de inicio: se abre a pantalla completa y funciona sin internet."]),
@@ -70,7 +74,9 @@ APPP = {
                bridge=("De esta web a la app", "Cada ficha y colección tiene el botón Abrir en la app: abre esa ficha o colección en la app, lista para escalar a tus comensales."),
                what="Qué hace"),
     "de": dict(title="Die Toquebook-App: kostenlos, offline, für Android, iPhone und Web", desc="Die kostenlose Toquebook-App für Köche: {n} Rezepturen, die sich auf deine Gäste skalieren, eine Bestellliste für das ganze Menü, Kochmodus mit Timern, HACCP-Protokolle. Ohne Werbung, offline.",
-               h1="Jede Rezeptur mit in die Küche", lead="Dieselben {n} Rezepturen in einer kostenlosen App: auf deine Gäste skalieren, eine Bestellliste für das ganze Menü, Kochmodus mit Timern bei jedem Schritt, HACCP-Protokolle. Ohne Werbung, ohne Konto, funktioniert offline.",
+               h1="Eine kostenlose App für zu Hause und für die Arbeit", lead="Zu Hause plant sie die Abendessen einer Woche, gekocht an einem Tag. In der Profiküche skaliert sie {n} Rezepturen auf deine Gäste. Ohne Werbung, ohne Konto, funktioniert offline. Die App ist auf Englisch und Spanisch.",
+               home=("Zu Hause", "Wähle ein Set aus drei Abendessen oder stelle dein eigenes zusammen. Dazu gibt es eine Einkaufsliste, einen Kochplan mit Timern und einen Hinweis, was wann aufgetaut wird.", "Alle 52 Wochen ansehen (EN)", "Die Android-App bekommt die Wochen mit dem Update im Januar. Im Browser sind sie schon da."),
+               pro=("In der Profiküche", "Gästezahl eingeben und jedes Gramm passt sich an, von einer Rezeptur bis zur Bestellliste für das ganze Menü."), get="Auf Telefon oder Computer einrichten",
                android=("Android", "Über Google Play. Links zu Rezepturen auf dieser Website öffnen sich direkt in der App."),
                ios=("iPhone und iPad", "Eine App-Store-Version gibt es noch nicht. Die Web-App kann dasselbe und bleibt offline auf deinem Telefon:",
                     ["Öffne <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tippe auf Teilen {s} und dann auf <b>Zum Home-Bildschirm</b> {p}.", "Öffne Toquebook vom Home-Bildschirm: es startet im Vollbild und funktioniert ohne Internet."]),
@@ -235,7 +241,7 @@ if(w.length){var h=r.h||(r.h=fold(r[0]+" "+r[1]+" "+D.c[r[3]]+" "+r[5])),ok=true
 if(s.q){hits.sort(function(a,b){var x=fold(a[0]).indexOf(s.q)==0?0:1,y=fold(b[0]).indexOf(s.q)==0?0:1;return x-y})}
 shown=60;draw();url(s);if(window.tq1&&(s.q||s.c||s.u||s.k||s.d||s.a||s.m))tq1("site:filter")}
 function draw(){cnt.textContent=hits.length.toLocaleString("en")+" "+(hits.length==1?"tech card":"tech cards");
-out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+esc(r[1]?r[1]+" · ":"")+esc(D.c[r[3]])+(r[4]?" · "+r[4]+" kcal":"")+(r[8]==2?" · vegan":r[8]==1?" · veg":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
+out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+(r[1]?esc(r[1].replace(/ · /g,", "))+"<br>":"")+esc(D.c[r[3]])+(r[4]?", "+r[4]+" kcal":"")+(r[8]==2?", vegan":r[8]==1?", vegetarian":"")+"</small></a></li>"}).join("");more.hidden=hits.length<=shown}
 more.addEventListener("click",function(){shown+=120;draw()});
 var P=new URLSearchParams(location.search);["q","c","u","k","d","m"].forEach(function(k){if(P.get(k)!==null&&f.elements[k])f.elements[k].value=P.get(k)});P.getAll("a").forEach(function(v){var x=f.querySelector("[name=a][value='"+v+"']");if(x)x.checked=true});
 f.addEventListener("input",go);f.addEventListener("change",go);f.addEventListener("submit",function(e){e.preventDefault();go()});
@@ -248,12 +254,12 @@ SEARCH_CSS = """.sf{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,
 .sf .alg{display:flex;flex-wrap:wrap;gap:6px}.sf .alg label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:500;color:var(--ink2);cursor:pointer}
 .sf .alg input{accent-color:var(--acc)}.sf .alg label:has(input:checked){border-color:var(--acc);background:var(--accs);color:var(--ink)}
 .sf .row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}#sc{font-weight:700}
-.doors{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0}.doors a{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}.doors a:hover{text-decoration:none;border-color:var(--acc)}
-.doors b{display:block;font-size:17px}.doors small{display:block;color:var(--muted);font-size:14px;margin-top:2px}.doors img{flex:none}
-.hq{margin:14px 0 4px}.hq .cf{width:100%}.libl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.libl a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:14px}
-.svl{margin:18px 0;padding:14px 16px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--surface));border-radius:12px}.ios{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
-.offm{font-size:14px;color:var(--muted);margin:6px 0 0}.by{font-size:14px;color:var(--muted);margin:4px 0 12px}.cact{margin:10px 0 0}.cact .btn{min-height:40px;font-size:14px;padding:0 16px}@media print{.cact,.svl{display:none}}.steps-i{counter-reset:s;list-style:none;padding:0}.steps-i li{position:relative;padding:8px 0 8px 40px}.steps-i li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
-.steps-i svg{vertical-align:-5px}.pk .free{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.msg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+
+.hq{margin:14px 0 4px}.hq .cf{width:100%}
+.ios{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.offm{font-size:14px;color:var(--muted);margin:6px 0 0}.by{font-size:14px;color:var(--muted);margin:4px 0 12px}@media print{}.steps-i{counter-reset:s;list-style:none;padding:0}.steps-i li{position:relative;padding:8px 0 8px 40px}.steps-i li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps-i svg{vertical-align:-5px}.msg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .plq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:14px 0;position:sticky;top:0;z-index:5}
 .plq input{width:110px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:700 18px var(--num);color:var(--ink);background:var(--bg)}.plq .pre button{min-height:40px}
 .num{font-family:var(--num);white-space:nowrap;text-align:right}.rt td.num{text-align:right}.gl{display:flex;flex-wrap:wrap;gap:6px}.gl a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px}
@@ -315,7 +321,7 @@ STANDARD = [
     ("Method", ["Short numbered steps, one action each, with cut sizes, pan and oven temperatures (combi mode and humidity where it matters), minutes and the visual cue.",
                 "Core temperatures for meat, poultry, fish, eggs and reheating: poultry and minced meat at least 75 °C, pork loin 63–65 °C plus a 5-minute rest, whole beef and lamb cuts to the stated doneness, reheating to at least 75 °C.",
                 "Duck breast, pigeon, quail and game-bird breasts may be served pink (52–57 °C) as whole muscle cooked to order, never minced and never held; the step says so.",
-                "How to hold each component until the pass, and a last step that starts with <i>To serve:</i>: grams per component, plate, position, garnish, temperature at the pass."]),
+                "How to hold each component until the pass, and a last step that starts with <i>To serve:</i> grams per component, plate, position, garnish, temperature at the pass."]),
     ("HACCP points", ["Cooling from 60 °C to below 10 °C within 90 minutes (blast chiller), hot holding at 63 °C or hotter for at most 2 hours, raw and cooked kept apart, everything labelled and dated."]),
     ("Storage", ["The real shelf life first, with temperature and hours or days, for example <i>0–4 °C, 72 h</i>; then cook-chill, freezing and reheating. Herb oils, raw fish and dressed salads get short lives (24–96 h)."]),
     ("Allergens and nutrition", ["The 14 EU allergens with the ingredient that carries each one: <i>7 Milk (butter)</i>.", "Nutrition per portion and per 100 g is calculated from the ingredients. Both are estimates: kitchens check their own product labels."]),
@@ -454,9 +460,9 @@ def planners(ctx):
             body = f"""<p class="crumb"><a href="/recipes/">Library</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
 <p class="lead">{e(P["intro"])} Below: portions and kilos of every dish, one purchase list and the prep plan by day, all from real tech cards.</p><nav class="gl" aria-label="Guest count">{others}</nav>
 <div class="plq"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><span class="pre">{"".join(f'<button type="button" data-p="{x}"{" class=on" if x == G else ""}>{x}</button>' for x in (50, 100, 150, 200, 300))}</span><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>
-<h2>Menu and portions</h2><div class="tw"><table class="rt"><thead><tr><th>Course</th><th>Dish (opens the card scaled)</th><th class="num">Portion</th><th class="num">Portions</th><th class="num">Total</th></tr></thead><tbody>{menu_rows}</tbody></table></div>
+<h2>Menu and portions</h2><div class="tw"><table class="rt mt"><thead><tr><th>Course</th><th>Dish (opens the card scaled)</th><th class="num">Portion</th><th class="num">Portions</th><th class="num">Total</th></tr></thead><tbody>{menu_rows}</tbody></table></div>
 <p class="note">Portions include a 3 % reserve for the pass and replacements, rounded up. Canapés count in pieces. Each dish name opens its tech card already scaled to these portions.</p>
-<h2>Purchase list</h2><p class="note">Net weights from the cards, before trim losses (liquids: 1 kg is about 1 L): add the trim of whole vegetables, fish and meat (the <a href="/tools/trim-loss-calculator/">trim calculator</a> does it). About.</p>
+<h2>Purchase list</h2><p class="note">Net weights from the cards, before trim losses (liquids: 1 kg is about 1 L): add the trim of whole vegetables, fish and meat (the <a href="/tools/trim-loss-calculator/">trim calculator</a> does it).</p>
 <div class="tw"><table class="rt"><thead><tr><th>Product</th><th class="num">Quantity</th></tr></thead><tbody>{buy_rows}</tbody></table></div>{f'<details><summary>{len(items) - 30} more products</summary><div class="tw"><table class="rt"><tbody>{rest}</tbody></table></div></details>' if rest else ""}
 <h2>Prep plan</h2><div class="tw"><table class="rt"><tbody>{plan_rows}</tbody></table></div>{hol}
 <div class="cta"><h2>Want this planned for your own event?</h2><p>Your menu, your guest count and budget: portion weights, one purchase list, a prep plan by day and station, and a tech card for every dish. From €290 an event, ready in 5 working days.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a><a class="btn" href="https://app.toquebook.app/v3/">Build it in the free app</a></div></div>
@@ -465,7 +471,7 @@ def planners(ctx):
             if len(title) > 70: title = f'{P["name"]} for {G} guests: quantities | Toquebook'
             page(u, title, f'{P["name"]} for {G} guests: a menu from real tech cards with portions and kilos per dish, a purchase list and a prep plan by day. Change the guest count and everything follows.', body, None, "en")
             urls.append(u)
-        index.append(f'<div class="card"><h2 style="margin-top:0">{e(P["name"])}</h2><p class="note">{e(P["kind"])} · {len(lines)} dishes</p><p>{e(P["intro"])}</p><div class="gl">{"".join(f"<a href=/plan/{P[chr(115)+chr(108)+chr(117)+chr(103)]}-{g}-guests/>{g} guests</a>" for g in P["guests"])}</div></div>')
+        index.append(f'<div class="card"><h2 style="margin-top:0">{e(P["name"])}</h2><p class="note">{e(P["kind"])}, {len(lines)} dishes</p><p>{e(P["intro"])}</p><div class="gl">{"".join(f"<a href=/plan/{P[chr(115)+chr(108)+chr(117)+chr(103)]}-{g}-guests/>{g} guests</a>" for g in P["guests"])}</div></div>')
     page("/plan/", "Event planners: menus with quantities for 50 to 300 guests | Toquebook", "Banquet, buffet, canapé, conference and holiday menus from real tech cards, with portions, a purchase list and a prep plan for 50 to 300 guests.",
          f'<p class="crumb"><a href="/recipes/">Library</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, kilos, a purchase list and a prep plan by day. Type your own guest count on any plan and every number follows.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{"".join(index)}</div>'
          f'<div class="cta"><h2>Your own event</h2><p>Your menu and guest count, planned by a chef: from €290 an event.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a></div></div>', None, "en")
