@@ -21,7 +21,7 @@ await Promise.all(jobs.map(async ([shot, secs, date, planned, look, from]) => {
   const c = await b.newContext({ viewport: { width: 1920, height: 1080 }, serviceWorkers: "block", reducedMotion: "reduce" });
   await c.addInitScript(() => { const s = (k, v) => localStorage.getItem(k) ?? localStorage.setItem(k, v); s("bb-tour3", "1"); s("bb-role", '"home"'); s("bb-news3", '"2027-01-01"'); s("bb-first", "2027-01-01"); s("bb-season", '{"off":true}'); });
   const p = await c.newPage(); await p.route(/fonts\.gstatic\.com|accounts\.google\.com/, (r) => r.abort());
-  if (planned) { await p.clock.setFixedTime(new Date("2027-01-02T09:30:00")); await p.goto(BASE + "/v3/#set-" + SET); await p.click("text=Use this week"); await p.waitForTimeout(800); }
+  if (planned) { await p.clock.setFixedTime(new Date("2027-01-02T09:30:00")); await p.goto(BASE + "/v3/#set-" + SET); await p.click("text=Put into my week"); await p.waitForTimeout(800); }
   await p.clock.setFixedTime(new Date(date)); await p.goto(BASE + "/tools/store-home/promo.html?shot=" + shot); await p.waitForLoadState("networkidle"); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1500);
   const frame = async (t, path) => { await p.evaluate((x) => new Promise((ok) => { window.seek(x); requestAnimationFrame(() => requestAnimationFrame(ok)); }), t); await p.screenshot({ path, type: "jpeg", quality: 93 }); };
   if (mode === "stills") for (const t of look) await frame(t, `${OUT}/${shot}_${t}.jpg`);
