@@ -179,7 +179,7 @@ def build(ctx, sets):
                     f'<p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div></div><div class="np">'
                     + (f'<h2>{t["week"]}</h2><ul class="hl">{weeks}</ul>' if weeks else "")
                     + f'<h2>{t["like"]}</h2><ul class="hl">{"".join(map(row, like))}</ul>'
-                    f'<div class="cta"><h2>{t["app"]}</h2><p>{t["appn"]}</p><div class="acts"><a class="btn p" href="{APP}#h-{d["k"]}">{t["appb"]}</a></div></div>'
+                    f'<div class="cta"><h2>{t["app"]}</h2><p>{t["appn"]}</p>{ctx["buttons"](lang=lang, medium="recipe", campaign=d["k"], tail="#h-" + d["k"], text=t["appb"])}</div>'
                     + (f'<p class="ln"><a href="{ctx["recipe_url"][d["id"]]}">{t["card"]}</a></p>' if d["id"] in ctx["recipe_url"] else "") + f'<p class="note">{t["src"]}</p></div>{'<script src="/us.js" defer></script>' if lang == "en" else ""}<script src="/cook.js" defer></script>')
             ld = {"@context": "https://schema.org", "@type": "Recipe", "name": name, "url": ctx["base"] + u, "image": [f'{ctx["base"]}/img/rich/{d["art"]}-{k}.jpg' for k in ("1x1", "4x3", "16x9")], "inLanguage": lang, "author": ctx["author"], "description": desc,
                   "recipeYield": ["4", t["yl"]], "totalTime": f'PT{d["min"]}M', "datePublished": PUBLISHED, "recipeCategory": t["cat"][d.get("c", "d")], "keywords": t["kw"],

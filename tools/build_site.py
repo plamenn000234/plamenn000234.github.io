@@ -719,10 +719,10 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
-def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site"):
+def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site", tail="", text=""):
     t = L[lang]
-    tail = "#r-" + id_ if id_ else "#c-" + coll if coll else ""
-    open_ = f'<a class="btn p" href="{APP3}{tail}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
+    tail = "#r-" + id_ if id_ else "#c-" + coll if coll else tail
+    open_ = f'<a class="btn p" href="{APP3}{tail}">{text or ({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
     play = f'<a class="btn" href="{play_ref(medium or ("card" if id_ else "page"), campaign)}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}<a class="ios" href="{G.APP_PATH[lang]}#iphone">{G.IOS_LINK[lang]}</a></div>'
 
@@ -1371,7 +1371,7 @@ def main():
              f"""<div class="aph"><div><h1>{AP["h1"]}</h1><p class="lead">{AP["lead"].format(n=nrl)}</p>{get_app_buttons(lang=lang)}</div>
 <span class="ph"><img src="/img/app-week.webp" alt="" width="560" height="901" decoding="async"><img src="/img/app-shop.webp" alt="" width="560" height="901" decoding="async"></span></div>
 <h2>{AP["home"][0]}</h2><p class="apl">{AP["home"][1]}</p><div class="shw"><div class="shots">{PR.row(lang)}</div></div>
-<p class="ln"><a href="{"/es/52-semanas/" if lang == "es" else "/52-weeks/"}">{AP["home"][2]}</a></p>{"" if SE.WEEK_ON_PLAY else f'<p class="note">{AP["home"][3]}</p>'}
+<p class="ln"><a href="{"/es/52-semanas/" if lang == "es" else "/52-weeks/"}">{AP["home"][2]}</a></p>
 <h2>{AP["get"]}</h2><ol class="ways"><li><h3>{AP["web"][0]}</h3><p>{AP["web"][1]}</p><a class="btn p" href="{APP3}">{AP["open"]}</a></li>
 <li><h3>{AP["android"][0]}</h3><p>{AP["android"][1]}</p>{andr}</li>
 <li id="iphone"><h3>{AP["ios"][0]}</h3><p>{AP["ios"][1]}</p><ol class="steps-i">{steps}</ol></li></ol>

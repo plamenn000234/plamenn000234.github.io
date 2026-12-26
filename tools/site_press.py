@@ -5,7 +5,6 @@ Spanish on one page. Numbers come from the build (sets, dinners, home recipes, t
 matches the About page and store/listing-home.md. Pictures are copied from store/ and tools/ into /press/.
 """
 import os, shutil, zipfile
-import site_sets as ST
 
 # (files in the repo, first that exists wins; name in /press/; what it is; English text of the picture)
 S = "store/screenshots-v11/"
@@ -42,7 +41,6 @@ def row(lang):
 def texts(n, sets, home):
     """Every word a journalist may copy, so the page and the text file in the zip can not differ."""
     d, r, r_es = 3 * sets, f"{n // 100 * 100:,}+", f"{n // 100 * 100:,}".replace(",", ".")
-    on_play = ST.WEEK_ON_PLAY
     en = dict(
         facts=[("What", "A free app that plans a week of dinners cooked in one session"),
                ("New in January 2027", f'<a href="/52-weeks/">{sets} weeks of dinners</a>: a set for every week of the year, with a separate order for the southern hemisphere'),
@@ -52,7 +50,7 @@ def texts(n, sets, home):
                ("Units", "Grams, or US cups, ounces, pounds and °F"),
                ("Library", f"{r} recipes written for professional kitchens, 17 kitchen tools, 176 short lessons"),
                ("Price", "Free. No ads, no subscription, no account needed"),
-               ("Works on", f'Any browser at {WEB} and Android (<a href="{PLAY}">Google Play</a>). ' + ("" if on_play else "The weeks of dinners reach the Android app with its January update. ") + "No iPhone app yet"),
+               ("Works on", f'Any browser at {WEB} and Android (<a href="{PLAY}">Google Play</a>). ' + "No iPhone app yet"),
                ("Offline", "Yes, after the first start"),
                ("Languages", "English and Spanish"),
                ("Made by", 'Plamen, a chef with ten years in hotel and banquet kitchens, events up to 350 guests. <a href="/about/">About the author</a>'),
@@ -75,7 +73,7 @@ def texts(n, sets, home):
                ("Dietas", "Marca lo que no comes (carne, cerdo, pescado, lácteos, gluten o cualquiera de los 14 alérgenos de la UE) y los menús se adaptan"),
                ("Biblioteca", f"Más de {r_es} recetas de cocina profesional, 17 herramientas de cocina, 162 lecciones cortas"),
                ("Precio", "Gratis. Sin anuncios, sin suscripción, sin cuenta"),
-               ("Dónde", f'Cualquier navegador en {WEB} y Android (<a href="{PLAY}">Google Play</a>). ' + ("" if on_play else "Las semanas de cenas llegan a la app de Android con la actualización de enero. ") + "Aún no hay app para iPhone"),
+               ("Dónde", f'Cualquier navegador en {WEB} y Android (<a href="{PLAY}">Google Play</a>). ' + "Aún no hay app para iPhone"),
                ("Sin conexión", "Sí, después del primer inicio"),
                ("Idiomas", "Español e inglés"),
                ("Quién la hace", "Plamen, cocinero con diez años en cocinas de hotel y banquetes de hasta 350 personas"),

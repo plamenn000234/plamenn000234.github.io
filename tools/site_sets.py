@@ -8,9 +8,6 @@ import site_keep as SK
 
 APP = "https://app.toquebook.app/"
 PATH = {"en": "/meal-prep/", "es": "/es/meal-prep/"}
-WEEK_ON_PLAY = False  # the Android app on Google Play has the ready sets: turn on with the release that brings them (3.3 has none)
-SOON = {"en": ("Open the free web app", "It runs in the browser on Android, iPhone and computers. The Android app on Google Play gets the weekly plans with its next update."),
-        "es": ("Abrir la app web gratis", "Funciona en el navegador, en Android, iPhone y ordenador. La app de Android en Google Play tendrá los menús semanales en su próxima actualización.")}
 SEC = {"en": ["Meat and poultry", "Fish and seafood", "Dairy and eggs", "Vegetables and fruit", "Fresh herbs", "Dry store, cans and pasta", "Oils, spices and sauces", "Stocks"],
        "es": ["Carnes y aves", "Pescados y mariscos", "Lácteos y huevos", "Verduras y frutas", "Hierbas frescas", "Despensa, latas y pasta", "Aceites, especias y salsas", "Caldos"]}
 DAY = {"en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "es": ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]}
@@ -207,9 +204,8 @@ def build(ctx):
     for li, lang in enumerate(("en", "es")):
         t, al = T[lang], (ctx["alg"] if lang == "en" else AL_ES)
         alts = lambda tail="": {k: v + tail for k, v in PATH.items()}
-        acts = lambda s: f'<div class="acts"><a class="btn p" href="{APP}#{"set-" + s["id"] if s else "sets"}">{t["open"] if s else {"en": "Choose a set in the free app", "es": "Elegir un menú en la app gratis"}[lang]}</a>{PRINT[lang] if s else ""}</div>'
         card = lambda s: set_card(s, lang, e)
-        go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"]) if WEEK_ON_PLAY else f'<div class="acts"><a class="btn p" href="{APP}#set-{s["id"]}">{SOON[lang][0]}</a></div><p class="note">{SOON[lang][1]}</p>'
+        go = lambda s: ctx["buttons"](lang=lang, medium="set", campaign=s["id"], tail="#set-" + s["id"], text=t["open"])
         n = len(sets); at = {x["id"]: i for i, x in enumerate(sets)}
         near = lambda s: [sets[(at[s["id"]] + i) % n] for i in range(1, 9)]  # the next eight: every week gets eight links, and a page is not a list of all 52
         page(PATH[lang], t["title"].format(n=n), t["desc"].format(n=n),
