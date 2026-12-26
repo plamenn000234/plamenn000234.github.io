@@ -38,7 +38,7 @@ def row(lang):
     return "".join(f'<img src="/press/{n[:-4]}.webp" alt="{a}" loading="lazy" width="440" height="782">' for (fs, n, _), a in zip(HOME, alt) if any(os.path.exists(os.path.join(root, f)) for f in fs))
 
 
-def texts(n, sets, home):
+def texts(n, sets, home, lessons):
     """Every word a journalist may copy, so the page and the text file in the zip can not differ."""
     d, r, r_es = 3 * sets, f"{n // 100 * 100:,}+", f"{n // 100 * 100:,}".replace(",", ".")
     en = dict(
@@ -48,7 +48,7 @@ def texts(n, sets, home):
                ("In total", f"{sets} sets, {d} dinners, {home} home recipes"),
                ("Diets", "Mark what you don't eat (meat, pork, fish, dairy, gluten or any of the 14 EU allergens) and the sets change to fit"),
                ("Units", "Grams, or US cups, ounces, pounds and °F"),
-               ("Library", f"{r} recipes written for professional kitchens, 17 kitchen tools, 176 short lessons"),
+               ("Library", f"{r} recipes written for professional kitchens, 17 kitchen tools, {lessons} short lessons"),
                ("Price", "Free. No ads, no subscription, no account needed"),
                ("Works on", f'Any browser at {WEB} and Android (<a href="{PLAY}">Google Play</a>). ' + "No iPhone app yet"),
                ("Offline", "Yes, after the first start"),
@@ -71,7 +71,7 @@ def texts(n, sets, home):
                ("Cada menú", "3 cenas, 1 lista de la compra, 1 plan de cocina con temporizadores"),
                ("En total", f"{sets} menús, {d} cenas, {home} recetas para casa"),
                ("Dietas", "Marca lo que no comes (carne, cerdo, pescado, lácteos, gluten o cualquiera de los 14 alérgenos de la UE) y los menús se adaptan"),
-               ("Biblioteca", f"Más de {r_es} recetas de cocina profesional, 17 herramientas de cocina, 162 lecciones cortas"),
+               ("Biblioteca", f"Más de {r_es} recetas de cocina profesional, 17 herramientas de cocina, {lessons} lecciones cortas en inglés"),
                ("Precio", "Gratis. Sin anuncios, sin suscripción, sin cuenta"),
                ("Dónde", f'Cualquier navegador en {WEB} y Android (<a href="{PLAY}">Google Play</a>). ' + "Aún no hay app para iPhone"),
                ("Sin conexión", "Sí, después del primer inicio"),
@@ -103,7 +103,7 @@ JS = """<script>document.querySelectorAll(".cpy .btn").forEach(function(b){b.hid
 
 def build(ctx):
     page, e, out, root, n = (ctx[k] for k in ("page", "e", "out", "root", "n_rec"))
-    en, es = texts(n, ctx["n_sets"], ctx["n_home"])
+    en, es = texts(n, ctx["n_sets"], ctx["n_home"], sum(len(m["L"]) for m in ctx["learn"]["mods"]))
     plain = lambda t: __import__("re").sub(r"<[^>]+>", "", t)
     d = os.path.join(out, "press"); os.makedirs(d, exist_ok=True)
     find = lambda L: [(next(os.path.join(root, f) for f in fs if os.path.exists(os.path.join(root, f))), name, what) for fs, name, what in L if any(os.path.exists(os.path.join(root, f)) for f in fs)]

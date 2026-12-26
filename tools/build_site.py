@@ -1421,7 +1421,7 @@ def main():
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
     home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=poster)
     urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
-    urls += PR.build(dict(gctx, root=ROOT, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
+    urls += PR.build(dict(gctx, root=ROOT, learn=learn, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
     urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
