@@ -125,7 +125,7 @@ Meal Prep für 52 Wochen: 3 Gerichte, eine Einkaufsliste, ein Kochplan
 Sonntags einmal kochen und fünf Abende fertiges Essen haben. Toquebook ist eine kostenlose App für Meal Prep und Rezepte: Du wählst ein Set aus drei Gerichten, kaufst alles mit einer Liste ein und kochst es in einem Durchgang.
 
 SO LÄUFT EINE WOCHE
-• Nimm das Set dieser Woche, eines der 52 anderen oder drei eigene Gerichte
+• Nimm das Set dieser Woche, ein anderes der 52 oder drei eigene Gerichte
 • Eine Einkaufsliste, nach Abteilungen sortiert und auf deine Personenzahl gerechnet
 • Ein Kochplan: die Schritte aller drei Gerichte in der richtigen Reihenfolge, mit Minuten und Timern
 • Für jeden Tag steht da, was es gibt, was in den Kühlschrank kommt, was eingefroren wird und wann es auftauen muss
