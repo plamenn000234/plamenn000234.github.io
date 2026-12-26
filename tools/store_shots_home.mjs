@@ -31,7 +31,7 @@ async function yearPage() { const y = await (await phone()).newPage(); await y.c
 let p = await app.newPage(); const page = p;
 await p.clock.setFixedTime(new Date("2027-01-09T09:30:00"));
 await p.route(/fonts\.gstatic\.com|accounts\.google\.com/, (r) => r.abort());
-await p.goto(BASE + "#set-" + SET); await p.click("text=Use this week"); await p.waitForTimeout(800);
+await p.goto(BASE + "#set-" + SET); await p.click("text=Put into my week"); await p.waitForTimeout(800);
 const frame = await (await b.newContext({ viewport: { width: 1080, height: 1920 } })).newPage();
 for (const [name, hash, h, sub, prep, art] of SHOTS) {
   if (process.env.ONLY && !name.includes(process.env.ONLY)) continue;

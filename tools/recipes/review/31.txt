@@ -1,0 +1,194 @@
+@@ 9d06de4a
+q Yield 2400 => 2160
+r Portion: 60 g => Portion: 72 g
+r 1 poğaça (60 g) => 1 poğaça (72 g)
+pg 72
+@@ c1b2099d
+r 80 g per portion (2 dumplings) with 10 g kaymak => 115 g per portion: 2 dumplings with syrup, 10 g kaymak
+pg 115
+@@ ad6a840f
+r 2 kleicha (35 g) => 1 kleicha (35 g)
+@@ 42dc3260
+r 150 g assida in a glass or bowl: 10 g cream topping, 3 g nuts => 250 g assida in a glass or bowl: 170 g zgougou cream, 70 g custard, 10 g nuts
+pg 250
+@@ d586aad7
+r 1 square (110 g) => 1 square (125 g)
+pg 125
+@@ 0dfa3646
+pg 175
+r 150 g fried okra => 175 g per portion: 150 g fried okra
+@@ 45c6e53b
+q Yield 2200 => 2000
+r 1 slice (180 g) => 1 slice (200 g)
+pg 200
+@@ 6854a4a8
+q Yield 3200 => 2640
+r 1 slice (140 g) => 1 slice (165 g)
+pg 165
+@@ 044d0447
+q Yield 1500 => 1400
+r 1 slice (100 g) => 1 slice (117 g)
+pg 117
+@@ e61ff856
+q Yield 2200 => 2600
+r 1 mousse (110 g) => 1 mousse (130 g)
+pg 130
+@@ 9be7a3cf
+q Yield 6000 => 7200
+r 300 g per guest => 360 g per guest
+pg 360
+@@ 2d9234ae
+r per guest 200 g tagine => per guest 250 g tagine
+r 150 g couscous in the next pan => 100 g couscous in the next pan
+@@ f68fcc78
+q Yield 2080 => 2350
+r Portion: 130 g => Portion: 147 g
+r 1 slice (130 g) => 1 slice (147 g)
+pg 147
+@@ 123bcc07
+r Flourless walnut meringue sponge => Walnut meringue sponge with very little flour
+@@ fdb7ded1
+r 2 kiflice per breakfast portion => 1 kiflica per breakfast portion
+r 2 kiflice (50 g) => 1 kiflica (50 g)
+@@ af16eff1
+r 2 biscuits (25 g) => 1 biscuit (25 g)
+@@ aad4f548
+r Yield: 20 slices => Yield: 20 portions (2 slices)
+@@ c416c616
+r Yield: 40 pieces => Yield: 40 portions (2 sticks)
+r 3 sticks (25 g) => 2 sticks (25 g)
+@@ 8f6023af
+r Shape 25 g balls => Shape 30 g balls
+r 2 tatlii (40 g) => 1 cookie (40 g)
+@@ 5cf6f95b
+r 2 bites (30 g) => 1 bite (30 g)
+@@ 2098c4cf
+r 2 pastéis (60 g) => 1 pastel (60 g)
+@@ 77eb5e97
+q Yield 1300 => 1600
+r Portion: 80 g => Portion: 100 g
+r 1 slice (80 g) => 1 slice (100 g)
+pg 100
+@@ 77c6bc5f
+r 2 pieces (120 g) => 1 piece (120 g)
+@@ f3a1d4a5
+w nokedli
+@@ f89e8793
+r- (gluten, egg, milk, nuts) => (gluten, egg, soy, milk, nuts)
+@@ 044fa0a9
+r- (milk, sesame) => (soy, milk, sesame)
+@@ 9f463d6b
+r allergens (milk) => allergens (soy, milk)
+@@ 3c34f032
+r (gluten, egg, milk, nuts) => (gluten, egg, soy, milk, nuts)
+@@ 3c0a35e0
+r (gluten, milk, nuts) => (gluten, soy, milk, nuts)
+@@ 2d6f1352
+r (gluten, milk, nuts) => (gluten, soy, milk, nuts)
+@@ a4d84613
+r (gluten, milk, nuts in biscuits => (gluten, soy, milk, nuts in biscuits
+@@ 2098c4cf
+e 2 pastéis (60 g) => 1 pastel (60 g)
+@@ ec8ee42a
+r 110 g roast potatoes, 50 g seasonal vegetables, 40 g gravy, 10 g horseradish cream; serve at ≥ 60 °C. => 40 g gravy, 10 g horseradish cream; roast potatoes and seasonal vegetables alongside; serve at ≥ 63 °C.
+pg 240
+@@ 4be9bade
+q Yield 12000 => 14000
+r with 10 g filling each => with 8 g filling each
+r 8 ravioli (≈ 220 g) => 8 ravioli (≈ 140 g)
+pg 170
+@@ 11693a2d
+r 3 cannelloni (250 g) with sugo => 250 g per portion: 3 cannelloni with sugo
+pg 250
+@@ f89e8793
+r on 10 g crushed pistachio => on 2 g crushed pistachio
+@@ bd38de42
+q Yield 1050 => 870
+r (≈ 1 kg) => (≈ 900 g)
+r 35 g per portion => 29 g per portion
+pg 29
+@@ adc95c25
+r 1 tart (≈ 95 g) => 1 tart (≈ 110 g)
+pg 110
+@@ de18f845
+q Yield 600 => 950
+r 2 slices (140 g), 20 g yoghurt, 30 g banana => 235 g per plate: 2 slices (140 g), 20 g yoghurt, 30 g banana
+pg 235
+@@ 042771a4
+al- 9
+@@ a781489f
+w pide
+@@ 5e4b17fc
+r 2 portions => 10 portions · 2 eggs each
+swap Eggs, shelled (4 pcs) 1000 => Eggs
+r Make four wells in the sauce and crack an egg into each => Make 2 wells per portion in the sauce and crack an egg into each
+@@ 4fabad4f
+r 4 rolls (100 g) => 3 rolls (100 g)
+@@ ed9d5991
+r Portion: 260 g meat + bread, sauce & yoghurt => Portion: 330 g (130 g doner, bread, sauce & yoghurt)
+r 260 g per portion: 130 g sliced doner over 60 g => 330 g per portion: 130 g sliced doner over 70 g
+pg 330
+@@ b75a3f7a
+r Portion: 3 cutlets ≈ 150 g cooked + 40 g yoghurt => Portion: 190 g (3 cutlets ≈ 150 g + 40 g yoghurt)
+r 30 g garlic yoghurt, 20 g pomegranate-parsley salad => 40 g mint yoghurt, a little pomegranate and parsley
+pg 190
+@@ c4d9a1f3
+r Portion: 1 skewer ≈ 140 g cooked + vegetables => Portion: 200 g (1 skewer ≈ 140 g + vegetables)
+pg 200
+@@ a34704c1
+r Portion: ≈ 450 g => Portion: ≈ 620 g
+r 450 g couscous plate => 620 g couscous plate
+r 150 g couscous mounded => 120 g couscous mounded
+r 20 g tfaya => 40 g tfaya
+pg 620
+@@ 2675baf0
+r Portion: 150 g lamb + 150 g aubergine cream => Portion: 300 g (150 g lamb + 150 g aubergine cream)
+pg 300
+@@ ec8ee42a
+e 110 g de patatas asadas, 50 g de verduras de temporada, 40 g de gravy y 10 g de crema de rábano picante; servir a ≥ 60 °C. => 40 g de gravy y 10 g de crema de rábano picante; patatas asadas y verduras de temporada aparte; servir a ≥ 63 °C.
+@@ 11693a2d
+e 3 canelones (250 g) con sugo => 250 g por ración: 3 canelones con sugo
+@@ 874c3c74
+r 4 atayef (120 g) => 3 atayef (120 g)
+@@ fbbfe54f
+r 2 pieces (120 g) => 1 piece (120 g)
+@@ 12c20866
+r Portion: 220 g pork + 80 g gravy => Portion: 300 g (220 g pork + 80 g gravy)
+w Semmelknödel
+pg 300
+@@ f8a53f78
+r Portion: ≈ 350 g + 60 g apple sauce => Portion: ≈ 410 g (350 g + 60 g apple sauce)
+r 350 g per portion. => 410 g per portion (350 g magronen, 60 g apple sauce).
+pg 410
+@@ 15027a58
+r Portion: 352 g fondue + 150 g bread + garnish => Portion: 460 g (200 g fondue, 150 g bread, 80 g potatoes, 30 g pickles)
+r 352 g per portion: => 460 g per portion:
+r 150 g bread cubes, 2 g pepper; => 150 g bread cubes, 80 g baby potatoes, 30 g pickles;
+pg 460
+@@ e5c297f2
+r 1 pc ≈ 170 g => 1 pc ≈ 148 g
+r 1 Germknödel (170 g) => 148 g per portion: 1 Germknödel
+r 10 g poppy-seed sugar => 18 g poppy-seed sugar
+pg 148
+@@ 983d9d9d
+r Portion: ≈ 200 g => Portion: ≈ 253 g with compote
+@@ 734e31a9
+q Yield 3300 => 4200
+r 10 portions × 330 g => 10 portions × 420 g
+r 1 square (330 g) => 1 square (420 g)
+pg 420
+@@ ce2f97e3
+r Portion: 100 g dry pasta ≈ 320 g plated => Portion: ≈ 320 g plated (100 g dry pasta)
+pg 320
+@@ fa95db61
+r Portion: 180 g raw fillet ≈ 400 g plated => Portion: ≈ 400 g plated (180 g raw fillet)
+r 180 g fillet on a warm plate: 120 g soft polenta, 40 g sautéed porcini => 400 g per portion: 150 g cooked fillet on a warm plate, 150 g soft polenta, 60 g sautéed porcini
+pg 400
+@@ b21f5c0b
+r Portion: 120 g cooked lamb ≈ 300 g plated => Portion: ≈ 300 g plated (120 g cooked lamb)
+r 50 g pea-mint purée, 30 g broad beans => 80 g pea-mint purée, 40 g broad beans
+pg 300
+@@ 1b40a069
+r 2 crumpets (50 g) => 2 crumpets (100 g)
+@@ 042771a4
+e 7 Leche (nata para montar, dulce de leche) · 9 Apio (almíbar). Contiene gluten, huevos, leche y apio. => 7 Leche (nata para montar, dulce de leche). Contiene gluten, huevos y leche.

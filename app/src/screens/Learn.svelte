@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, nf } from "../core/i18n.svelte";
+  import { t as tx, tp, nf, tf, dloc } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
   import Icon from "../ui/Icon.svelte";
   // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
@@ -46,12 +46,12 @@
       <div class="mbar" aria-hidden="true" style="--n:{LD.mods.length}">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
         <div class="ring" style="--p:{gl / GOAL}" role="img" aria-label="{tx("Daily goal")} {gl}/{GOAL}"><span><b class="num">{gl}/{GOAL}</b><small>{tx("today")}</small></span></div></div>
-      <div class="xp"><b class="num">{nf(X)}</b> {tx("XP")}{#if rk.next}<span>{" · " + nf(rk.toNext) + " to " + rk.next}</span>{/if}{#if ss}<span class="fire">{" · " + ss + "-day streak" + (freezeLeft() ? "" : " · freeze used")}</span>{/if}</div>
+      <div class="xp"><b class="num">{nf(X)}</b> {tx("XP")}{#if rk.next}<span>{" · " + tf("{0} to {1}", nf(rk.toNext), rk.next)}</span>{/if}{#if ss}<span class="fire">{" · " + tf("{0}-day streak", ss) + (freezeLeft() ? "" : " · " + tx("freeze used"))}</span>{/if}</div>
       <div class="bar" role="progressbar" aria-label={tx("To the next rank")} aria-valuenow={Math.round(rk.pct * 100)} aria-valuemin="0" aria-valuemax="100"><i style="width:{rk.pct * 100}%"></i></div>
       <div class="ladder">{#each RANKS as r, i}<span class:on={i === rk.i}>{r[1]}</span>{/each}</div>{/if}
       <div><small>{#if gm}{done} {tx("of")} {all} {tx("lessons ·")}{" "}{/if}{nPass} {tx("of")} {LD.mods.length} {tx("tests passed")}</small></div>
       <div class="pa">
-        {#if next}<a class="hb" href="#l-{next.id}">{done ? "Continue" : "Start"}: {next.t}</a>{:else}<span class="hb">{tx("All lessons done")}</span>{/if}
+        {#if next}<a class="hb" href="#l-{next.id}">{tx(done ? "Continue" : "Start")}: {next.t}</a>{:else}<span class="hb">{tx("All lessons done")}</span>{/if}
         <a class="hb2" href="#tool-glossary">{tx("Glossary")}</a>
       </div>
     </section>
@@ -62,10 +62,10 @@
       <a class="sec card ob press" href="#welcome"><span class="ri"><Icon name="cap" size={22} /></span><span><b>{tx("Your first weeks")}{pk.st ? " · " + pk.st : ""}</b><small>{tx("From")} {pk.by} · {pp.done} {tx("of")} {pp.total} {tx("done")}</small></span><Icon name="fwd" size={16} /></a>
     {/if}
     {#if tks.length}
-      <section class="sec"><div class="sec-h"><h2>{tx("Assigned to you")}</h2><small class="muted">{tks.filter((k) => !taskDone(k)).length} open</small></div>
+      <section class="sec"><div class="sec-h"><h2>{tx("Assigned to you")}</h2><small class="muted">{tks.filter((k) => !taskDone(k)).length} {tx("open")}</small></div>
         <div class="group">{#each tks as k (k)}{@const tk = v.tasks[k]}{@const dn = taskDone(k)}{@const late = !dn && tk.due && tk.due < dayKey()}
-          <div class="task"><a href={taskHref(k)}><b>{taskTitle(k)}</b><small>{tx("From")} {tk.by}{tk.due ? " · due " + dueTxt(tk.due) : ""}</small>{#if dn}<small class="ok">{tx("Done")}{tk.sent ? " · sent" : ""}</small>{:else if late}<small class="late">{tx("Overdue")}</small>{/if}</a>
-            {#if dn}<Button small kind={tk.sent ? "line" : "pri"} icon="share" onclick={() => sendBack(k)}>{tk.sent ? "Again" : "Send"}</Button>{/if}
+          <div class="task"><a href={taskHref(k)}><b>{taskTitle(k)}</b><small>{tx("From")} {tk.by}{tk.due ? " · " + tx("due") + " " + dueTxt(tk.due) : ""}</small>{#if dn}<small class="ok">{tx("Done")}{tk.sent ? " · sent" : ""}</small>{:else if late}<small class="late">{tx("Overdue")}</small>{/if}</a>
+            {#if dn}<Button small kind={tk.sent ? "line" : "pri"} icon="share" onclick={() => sendBack(k)}>{tx(tk.sent ? "Again" : "Send")}</Button>{/if}
             <button class="x" aria-label={tx("Remove task")} onclick={() => rmTask(k)}><Icon name="close" size={16} /></button></div>
         {/each}</div></section>
     {/if}
@@ -74,7 +74,7 @@
     <section class="sec"><div class="sec-h"><h2>{tx("Course")}</h2><small class="muted">{LD.mods.length} {tx("modules")}</small></div>
       {#each LD.lv as lv (lv.id)}{@const ms = lv.m.map((id) => LD.mods.find((x) => x.id === id)).filter((x) => !!x)}{@const np = ms.filter((x) => passed(x.id)).length}
         <details class="lv" open={!lv.t || (cur ? ms.includes(cur) : lv === LD.lv[0])}>
-          {#if lv.t}<summary class="lvh press"><span><b>{lv.t}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {lv.k}</small></span><Icon name="fwd" size={16} /></summary>{/if}
+          {#if lv.t}<summary class="lvh press"><span><b>{tp(lv.t)}</b><small>{np} {tx("of")} {ms.length} {tx("tests passed")} · {tx(lv.k)}</small></span><Icon name="fwd" size={16} /></summary>{/if}
           <ol class="mods">
             {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
               <li class:here={cur === m} class:full={!!q?.pass}>
@@ -88,7 +88,7 @@
             {/each}
           </ol>
           {#if lv.t}{@const ex = examRes(lv.id)}
-            <a class="exm press" class:ok={!!ex?.pass} href="#exam-{lv.id}"><span class="ei"><Icon name={ex?.pass ? "check" : "timer"} size={18} /></span><span><b>{tx("Level exam")}</b><small>{ex?.pass ? "Passed · " + ex.best + "% · certificate" : EXAM_N + " questions · " + EXAM_MIN + " min · one try a day"}</small></span><Icon name="fwd" size={16} /></a>
+            <a class="exm press" class:ok={!!ex?.pass} href="#exam-{lv.id}"><span class="ei"><Icon name={ex?.pass ? "check" : "timer"} size={18} /></span><span><b>{tx("Level exam")}</b><small>{ex?.pass ? tf("Passed · {0}% · certificate", ex.best) : tf("{0} questions · {1} min · one try a day", EXAM_N, EXAM_MIN)}</small></span><Icon name="fwd" size={16} /></a>
           {/if}
         </details>
       {/each}
@@ -104,13 +104,13 @@
       <p class="dq">{qx[0]}</p>
       <div class="opts">{#each shuf(qx[1].length, today + dp.q.k) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
       {#if d}<p class="dres" class:good={d.a === qx[2]}>{tx(d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes.")}</p>
-      {:else}<p class="note">{gm ? "Answer every day to keep your streak." : "A new card every day."}</p>{/if}
+      {:else}<p class="note">{tx(gm ? "Answer every day to keep your streak." : "A new card every day.")}</p>{/if}
     </section>
 
     <section class="sec"><div class="sec-h"><h2>{tx("Practice")}</h2></div>
       <div class="games">
-        <a class="gm card press" href="#challenge"><span class="gi"><b class="num">{wk ? wk.s : 10}</b><small>{wk ? "of " + wk.n : "questions"}</small></span><span><b>{tx("Weekly challenge")}</b><small>{wk ? "Done this week · try to beat it" : "Same 10 for every cook · ends " + new Date(weekEnds() - 1).toLocaleDateString("en-GB", { weekday: "long" })}</small></span></a>
-        <a class="gm card press" href="#blitz"><span class="gi"><b class="num">60</b><small>sec</small></span><span><b>{tx("Blitz")}</b><small>{G().blitz ? "Best: " + G().blitz + " right" : "As many right answers as you can"}</small></span></a>
+        <a class="gm card press" href="#challenge"><span class="gi"><b class="num">{wk ? wk.s : 10}</b><small>{wk ? tx("of") + " " + wk.n : tx("questions")}</small></span><span><b>{tx("Weekly challenge")}</b><small>{wk ? tx("Done this week · try to beat it") : tf("Same 10 for every cook · ends {0}", new Date(weekEnds() - 1).toLocaleDateString(dloc(), { weekday: "long" }))}</small></span></a>
+        <a class="gm card press" href="#blitz"><span class="gi"><b class="num">60</b><small>{tx("sec")}</small></span><span><b>{tx("Blitz")}</b><small>{G().blitz ? tf("Best: {0} right", G().blitz) : tx("As many right answers as you can")}</small></span></a>
       </div>
       {#if gm}<a class="bdg card press" href="#badges"><span class="bl">{#each bg.slice(-5) as b}<i class="bm">{b.mark}</i>{:else}<i class="bm off">★</i>{/each}</span><span><b>{tx("Badges")}</b><small>{bg.length} {tx("of")} {BADGES.length}</small></span><Icon name="fwd" size={16} /></a>
 {/if}
@@ -163,8 +163,8 @@
   .bar { height: 6px; background: rgba(255, 255, 255, .14); border-radius: 999px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--accent); border-radius: var(--r-c); }
   .pa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .hb, .hb2 { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--r-c); font-size: 14px; font-weight: 600; max-width: 100%; }
-  .hb { background: var(--hero-ink); color: var(--hero); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hb, .hb2 { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: var(--r-c); font-size: 14px; font-weight: 600; max-width: 100%; }
+  .hb { background: var(--hero-ink); color: var(--hero); line-height: 1.25; }
   .hb2 { color: var(--hero-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hero-ink) 30%, transparent); }
   .sec { margin-top: 24px; }
   /* phone: your tasks, then the course, then practice; desktop: the course in the right column */

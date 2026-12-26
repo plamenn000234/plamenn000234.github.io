@@ -33,17 +33,18 @@ export function minText(m: number) {
 }
 
 const KIT: [string, RegExp][] = [
-  ["Combi oven", /\bcombi\b|steam oven|combi-steam/i], ["Oven", /\boven\b|\broast\b|\bbake\b|°C fan/i], ["Water bath (sous-vide)", /sous[- ]vide|water bath|circulator|bath temperature|vacuum[^.]*\d+ ?°C/i],
-  ["Vacuum packer", /\bvacuum/i], ["Blast chiller", /blast[- ]chill/i], ["Deep fryer", /deep[- ]?fr|\bfryer\b/i],
-  ["Grill / plancha", /\bgrill|plancha|chargrill|griddle|salamander/i], ["Smoker", /\bsmok(er|e it|ed over|ing)|cold[- ]smoke/i],
+  ["Combi oven", /\bcombi\b|steam oven|combi-steam/i], ["Oven", /\boven\b|\broast\b|\bbake\b|°C fan/i], ["Water bath (sous-vide)", /sous[- ]vide|(?<!over an? (?:hot |simmering )?)water bath|circulator|bath temperature|vacuum(?! food)[^.]*\b[4-9]\d ?°C/i],
+  ["Vacuum packer", /\bvacuum(?! (?:food|flask))/i], ["Blast chiller", /blast[- ]chill/i], ["Deep fryer", /deep[- ]?fr|\bfryer\b|(?<!shallow[- ])(?<!stir-)\bfry\b(?![^.;]{0,30}(?:per side|\bpan\b|cm oil|onions?\b))[^.;]{0,40}?\b1[6-9]\d(?:[–-]1[6-9]\d)? ?°C(?![^.;]{0,20}per side)/i],
+  ["Grill / plancha", /\bgrill|plancha|chargrill|griddle|salamander/i], ["Smoker", /\bsmoker\b|\bsmoke (?:it|for|over|at|the|to|until|\d)|smoked? over|(?:cold|hot)[- ]smok(?:e|ing)|smoking (?:wood|chips|gun|tray)|\bsmoke[,;] /i],
   ["Blender", /\bblend|liquidis|vitamix|thermomix/i], ["Food processor", /food processor|robot coupe|pulse in/i],
-  ["Stand mixer", /stand mixer|\bmixer\b|whisk attachment|paddle|dough hook/i], ["Ice-cream machine", /churn|ice[- ]cream machine|pacojet/i],
-  ["Dehydrator", /dehydrat/i], ["Siphon", /siphon|n2o|cream whipper/i], ["Pasta machine", /pasta machine|sheet(er)?\b.*setting|roller/i],
+  ["Stand mixer", /stand mixer|\bmixer\b|whisk attachment|paddle|dough hook|\b(?:mix|beat|whip|whisk|knead|cream)\b[^.;]{0,70}\bon (?:low|medium|high) speed/i], ["Ice-cream machine", /churn|ice[- ]cream machine|pacojet/i],
+  ["Dehydrator", /dehydrat/i], ["Siphon", /siphon|n2o|cream whipper/i], ["Pasta machine", /pasta machine|(?:sheet|roll)[^.;]{0,30}\bsetting|roller/i],
   ["Mincer", /\bmincer\b|meat grinder|through the (?:mincer|grinder)/i], ["Pressure cooker", /pressure cook/i],
   ["Wok", /\bwok\b/i], ["Tandoor", /tandoor/i], ["Fine sieve", /chinois|fine sieve|muslin|superbag/i],
 ];
 export function equipment(d: Detail | null) {
-  const t = (d?.c || []).map((c) => c[3].join(" ")).join(" ");
+  // "To serve: 30 g beside grilled fish" names another dish, not the tools of this one
+  const t = (d?.c || []).map((c) => c[3].map((s) => (/^to serve/i.test(s) ? s.replace(/\b(grilled|roast(ed)?|baked|smoked|tandoori)\b/gi, "") : s)).join(" ")).join(" ");
   const out = KIT.filter(([, re]) => re.test(t)).map(([n]) => n);
   return out.includes("Combi oven") ? out.filter((x) => x !== "Oven") : out;
 }
@@ -90,6 +91,7 @@ const LES: [string, RegExp, RegExp?][] = [
   ["stocks", /\bstock\b|^fond |fumet|consomm|\bbroth\b|^dashi/i], ["roux", /béchamel|bechamel|velouté sauce|sauce velouté|\broux\b|espagnole|mornay/i],
   ["emulsions", /mayonnaise|hollandaise|béarnaise|bearnaise|aioli|beurre blanc|vinaigrette|emulsion|toum/i],
   ["reductions", /\bjus\b|demi-glace|glace de viande|bordelaise|sauce (?:au vin|robert|chasseur|diane)|red wine sauce|port sauce/i],
+  ["filled-pasta", /ravioli|tortell(?:i|ini|oni)\b|agnolotti|cappellacci|cappelletti|anolini/i],
   ["pasta-dough", /fresh pasta|pasta dough|tagliatelle|ravioli|tortellini|agnolotti|pappardelle|tortelloni|cappelletti|pici|orecchiette/i],
   ["risotto", /risotto|arancini/i], ["laminated", /croissant|puff pastry|pain au chocolat|pain aux raisins|danish pastr|laminat|kouign/i],
   ["ice-cream", /gelato|ice cream|sorbet|semifreddo|kulfi|granita/i],
@@ -110,6 +112,11 @@ const LES: [string, RegExp, RegExp?][] = [
   ["eggs", /omelette|scrambled eggs|poached eggs?|frittata|soufflé|souffle|eggs benedict|oeufs?|œufs?|shakshuka|tortilla española/i],
   ["batch-cocktails", /batch|punch|pitcher|bottled/i, /cocktail|punch|spritz|negroni|martini|drink|bar/i],
   ["coffee-tea", /espresso|\blatte\b|cappuccino|\bchai\b|\btea\b(?! loaf| cake| sandwich| bread| smoked)|matcha|cold brew|coffee\b(?! cake)/i],
+  ["noodles-dumplings", /\b(?:noodles?|ramen|udon|soba|yakisoba|pad thai|chow mein|lo mein|gyoza|mandu|jiaozi|wontons?|siu mai|har gow|dumplings?|bao)\b/i, /asian|japan|chin|korea|thai|viet|noodle|gyoza|mandu|jiaozi|wonton|bao\b/i],
+  ["barbecue", /brisket|pulled pork|burnt ends|spare ribs|baby back|short ribs/i, /smok|bbq|barbecue|dry[- ]rub/i],
+  ["mushrooms", /mushroom|duxelles|porcini|chanterelle|\bmorels?\b/i], ["petits-fours", /petits? fours?|financier|madeleine|macaron(?!i)|pâte de fruit/i],
+  ["sandwiches", /sandwich|\bwrap\b|bánh mì|\bsando\b|tramezzini/i], ["fruit-prep", /fruit salad|fruit skewer|fruit platter|poached pears?/i],
+  ["salad-leaves", /leaf salad|green salad|caesar salad|mixed leaves/i], ["zero-proof", /alcohol-free|zero-proof|\bzero\b|\bshrub\b|mocktail/i],
   ["iddsi", /iddsi|level [3-7]\b|puréed diet|minced & moist|soft & bite-sized/i], ["hold-regen", /cook-chill|regenerat|banquet/i],
 ];
 const SELF = new Set(["sous-vide", "spherification", "hydrocolloids", "foams-siphon", "iddsi", "brining"]);

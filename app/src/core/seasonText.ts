@@ -1,0 +1,34 @@
+// Words of the holiday cards in the interface language. The packs (seasons.ts) are written in English; dates in them
+// follow a few patterns, so Spanish is built from the pattern instead of one string for every year.
+import { cap, lang, t } from "./i18n.svelte";
+import { daysLeft, daysTo } from "./seasons";
+const MON: Record<string, string> = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
+const DAY: Record<string, string> = { Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado", Sunday: "domingo" };
+/** "until 26 December" -> "hasta el 26 de diciembre", "Tuesday 9 February" -> "martes 9 de febrero". */
+export function esWhen(s: string): string {
+  return s.replace(/\b4th of July\b/, "4 de julio")
+    .replace(new RegExp(`(\\d+(?:–\\d+)?) (${Object.keys(MON).join("|")})`, "g"), (_, d, m) => `${d} de ${MON[m]}`)
+    .replace(new RegExp(`\\b(${Object.keys(DAY).join("|")})\\b`, "g"), (d) => DAY[d])
+    .replace(/^until /, "hasta el ").replace(/^about /, "hacia el ").replace(/^from the evening of /, "desde la noche del ")
+    .replace(/ and Orthodox (.+)$/, " y la ortodoxa, $1").replace(", East and West", ", Oriente y Occidente");
+}
+/** The line over the title of a pack: "Christmas · until 26 December". */
+export function seasonWhen(s: string): string {
+  if (lang.v !== "es") return s;
+  return s.split(" · ").map((x) => (t(x) !== x ? t(x) : esWhen(x).replace(/^Halloween /, "Halloween, "))).join(" · ");
+}
+/** The words beside a countdown: "days to Easter 28.03", "to Christmas Day". */
+export function countWords(l: string): string {
+  if (lang.v !== "es") return l;
+  const m = /^(.*?)((?: ≈)? [\d.]+)?$/.exec(l)!;
+  return t(m[1]) + (m[2] || "");
+}
+/** On the day itself: "Christmas Day", "31.12". */
+export const dayWords = (l: string) => cap(countWords(l).replace(/^(days|días) /, "").replace(/^(to|para) /, "").replace(/^(the|el|la) /, ""));
+/** "Until 24.12" over the split-flap board. */
+export const untilWords = (l: string) => t("Until") + " " + countWords(l).replace(/^(days|días) /, "").replace(/^(to|para) /, "");
+/** "today", "1 day to 1.04" (the eve) or "15 days to 24.12", matching the countdown. */
+export function whenLabel(date: string, label: string) {
+  const n = daysTo(date), w = countWords(label);
+  return n === 0 ? t("today") : n === 1 ? "1 " + w.replace(/^days\b/, "day").replace(/^días(?=\s)/, "día") : daysLeft(date) + " " + w;
+}

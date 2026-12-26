@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { dec } from "../core/dec";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // Menu engineering: each dish by popularity (how many sold) and by profit per portion.
   // Star = popular and profitable, Plowhorse = popular but low profit, Puzzle = profitable but rarely ordered, Dog = neither.
   // Popular = at least 70 % of an equal share of the sales (Kasavana & Smith). Profitable = profit per portion at or above the menu's weighted average.
@@ -52,7 +53,7 @@
     Puzzle: "It earns well but sells little. Move it to a better place on the menu, rename or describe it better, let the staff recommend it.",
     Dog: "Low sales and low profit. Replace it or rework it, unless it must stay (a guest favourite, kids menu).",
   };
-  const c = curSym(), m2 = (v: number | null) => (v == null || !isFinite(v) ? "–" : (Math.round(v * 100) / 100).toFixed(2));
+  const c = curSym(), m2 = (v: number | null) => (v == null || !isFinite(v) ? "–" : dec((Math.round(v * 100) / 100).toFixed(2)));
   function text() {
     let t = "MENU ENGINEERING · " + (srcs.find((x) => x[0] === M.v.src)?.[1] || "") + "\n" + res.total + " sold · average profit " + money(res.avgCm) + " per portion\n";
     for (const k of ["Star", "Plowhorse", "Puzzle", "Dog"]) { const a = res.rows.filter((r) => r.cls === k); if (a.length) t += "\n" + k.toUpperCase() + "\n" + a.map((r) => "- " + r.t + ": " + r.sold + " sold, profit " + money(r.cm!) + ", food cost " + f1(r.fc!) + " %").join("\n") + "\n" + ADVICE[k] + "\n"; }
@@ -74,9 +75,9 @@
       <div class="g3">
         <Field label={tx("Menu price")} unit={c} bind:value={x.p} />
         <Field label={tx("Sold")} bind:value={x.n} />
-        <Field label={tx("Portion cost")} unit={c} placeholder={r?.ac != null ? m2(r.ac) : "type it"} bind:value={x.c} />
+        <Field label={tx("Portion cost")} unit={c} placeholder={r?.ac != null ? m2(r.ac) : tx("type it")} bind:value={x.c} />
       </div>
-      {#if r?.cm != null}<small class="muted">{tx("Profit")} {m2(r.cm)} {c} {tx("· food cost")} {f1(r.fc!)} %{r.mix != null ? " · " + f1(r.mix) + " % of sales" : ""}</small>{/if}
+      {#if r?.cm != null}<small class="muted">{tx("Profit")} {m2(r.cm)} {c} {tx("· food cost")} {f1(r.fc!)} %{r.mix != null ? " · " + tf("{0} % of sales", f1(r.mix)) : ""}</small>{/if}
     </div>
   {/if}{/each}</div>
   {#if res.n >= 2}
@@ -88,7 +89,7 @@
     </div>
     {#each ["Star", "Plowhorse", "Puzzle", "Dog"] as k}{#if res.rows.some((r) => r.cls === k)}<p class="note"><b>{tx(k)}:</b> {tx(ADVICE[k])}</p>{/if}{/each}
     <p class="note">{tx("Popular = at least")} {f1(res.popLim)} {tx("% of portions sold (70 % of an equal share). High profit =")} {m2(res.avgCm)} {c} {tx("per portion or more (the weighted average).")}</p>
-    <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Menu engineering", text())}>{tx("Share")}</Button></div>
+    <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Menu engineering"), text())}>{tx("Share")}</Button></div>
   {:else}<p class="note">{tx("Enter price and sold for at least two dishes to see the result.")}</p>{/if}
 {/if}
 <style>

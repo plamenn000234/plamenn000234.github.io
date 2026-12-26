@@ -13,6 +13,11 @@ describe("facts read from the card text", () => {
   });
   it("equipment and station", () => {
     expect(equipment(D(["Cook sous vide at 63 °C.", "Roast in the oven at 180 °C.", "Blend smooth."]))).toEqual(["Oven", "Water bath (sous-vide)", "Blender"]);
+    expect(equipment(D(["Sear in a smoking pan 60 s per side.", "Pour over smoking-hot oil (200 °C)."]))).toEqual([]); // hot is not a smoker
+    expect(equipment(D(["Smoke at 120 °C over oak to core 93 °C."]))).toEqual(["Smoker"]);
+    expect(equipment(D(["Coat; fry at 175 °C 4 min until golden."]))).toEqual(["Deep fryer"]);
+    expect(equipment(D(["Shallow-fry at 170 °C 2 min per side.", "Fry onion and garlic at 160 °C 8 min."]))).toEqual([]);
+    expect(equipment(D(["Beat the cream cheese smooth on low speed."]))).toEqual(["Stand mixer"]);
     expect(station("RED WINE JUS", [], [4, 0, 0])).toBe("Sauce");
     expect(station("TO SERVE", [], [4, 0, 0])).toBe("Pass");
     expect(station("COD", ["Pan-fry"], [4, 5, 0])).toBe("Fish");

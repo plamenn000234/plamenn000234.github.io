@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { t as tx, spoonText, tp } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tp, pn, rt } from "../core/i18n.svelte";
   // Cook mode: one step at a time in large type, the screen stays on, swipe or tap to move, times start timers.
   import { untrack } from "svelte";
   import { win } from "../core/review";
   import { awakeHeld, wake } from "../core/awake";
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
-  import { byId, detail, type Detail } from "../core/catalog";
-  import { part, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
+  import { byId, detail, headIn, isEs, piecesIn, stepsIn, type Detail } from "../core/catalog";
+  import { partOf, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   import { noteOf } from "../core/notes.svelte";
@@ -27,7 +27,7 @@
   const SKIP = new Set(["fresh", "ground", "whole", "chopped", "sliced", "diced", "peeled", "dried", "unsalted", "salted", "minced", "grated", "crushed", "large", "small", "medium", "white", "black", "green", "plain", "light", "dark", "extra", "virgin", "cold", "warm", "soft", "hard", "with", "without", "cooked", "raw", "house", "dice", "cubes", "leaves", "sprigs", "juice", "pieces"]);
   function named(text: string, list: Detail["c"][number][2]) {
     const t = " " + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
-    const out: { n: string; q: number }[] = []; const taken = new Set<string>();
+    const out: { n: string; full: string; q: number }[] = []; const taken = new Set<string>();
     for (const x of list) {
       if (typeof x[1] !== "number" || /^(cooked |total )?yield/i.test(x[0])) continue;
       const base = x[0].split(/[,(;]/)[0].toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").trim();
@@ -35,12 +35,12 @@
       // a word shared by two ingredients ("beef" in Beef chuck and Beef stock) goes to the first one unless the step names the other in full
       const full = t.includes(" " + base + " ");
       const w = words.find((w) => !taken.has(w) && (t.includes(" " + w + " ") || t.includes(" " + w + "s ") || (w.endsWith("s") && t.includes(" " + w.slice(0, -1) + " "))));
-      if (full || w) { out.push({ n: x[0].split(/[,(]/)[0].trim(), q: x[1] }); if (w) taken.add(w); }
+      if (full || w) { out.push({ n: x[0].split(/[,(]/)[0].trim(), full: x[0], q: x[1] }); if (w) taken.add(w); }
     }
     return out.slice(0, 6);
   }
-  const steps = $derived(d ? d.c.flatMap((c) => c[3].map((s) => ({ comp: d!.c.length > 1 ? c[0] : "", s, use: named(s, c[2]) }))) : []);
-  const ings = $derived(d ? d.c.flatMap((c) => c[2].map((x) => ({ comp: d!.c.length > 1 ? c[0] : "", n: x[0], q: x[1] }))) : []);
+  const steps = $derived(d ? d.c.flatMap((c) => stepsIn(d, c).map((s, k) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", s, use: named(c[3][k], c[2]), c, k }))) : []);
+  const ings = $derived(d ? d.c.flatMap((c) => c[2].map((x) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", n: x[0], q: x[1] }))) : []);
 
   $effect(() => {
     untrack(() => wake(true).then((ok) => { awake = ok; if (!ok) { try { if (!sessionStorage.getItem("bb-wake-told")) { sessionStorage.setItem("bb-wake-told", "1"); toast.show(tx("This browser can't keep the screen on")); } } catch {} } }));
@@ -50,36 +50,48 @@
     document.documentElement.classList.add("cooking");
     return () => { wake(false); document.removeEventListener("visibilitychange", vis); removeEventListener("keydown", key); document.documentElement.classList.remove("cooking"); };
   });
+  // a call or a closed app does not lose the place: the step is kept on this device for six hours
+  const PLACE = "cs-cook";
+  let back = false;
+  $effect(() => {
+    const n = steps.length, at = i; if (!n) return;
+    untrack(() => {
+      if (!back) { back = true; try { const k = JSON.parse(localStorage.getItem(PLACE) || "null"); if (k?.id === id && k.i > 0 && k.i < n && Date.now() - k.t < 216e5) { i = k.i; toast.show(tx("You stopped at this step")); return; } } catch {} }
+      try { if (at && !served) localStorage.setItem(PLACE, JSON.stringify({ id, i: at, t: Date.now() })); else localStorage.removeItem(PLACE); } catch {}
+    });
+  });
+  let box = $state<HTMLElement>();
+  $effect(() => { void i; box?.scrollTo(0, 0); });
   function go(dir: number) { const n = i + dir; if (n >= 0 && n < steps.length) i = n; else if (n >= steps.length) finish(); }
   // the last step: "Service!" (the bell on the pass), what was cooked, then back to the recipe
   const t0 = Date.now();
   let served = $state(false);
-  function finish() { if (served) return; win("cook:done"); served = true; }
+  function finish() { if (served) return; win("cook:done"); served = true; try { localStorage.removeItem(PLACE); } catch {} }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
-{#if served}<Service dish={r?.t || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
+{#if served}<Service dish={(r && rt(r)) || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
     <button class="ib" aria-label={tx("Exit cook mode")} onclick={exit}><Icon name="close" size={20} /></button>
-    <div class="ttl"><b>{r?.t || tx("Recipe")}</b><small>{tp(por(p))}{awake ? " · " + tx("screen stays on") : ""}</small></div>
+    <div class="ttl"><b>{(r && rt(r)) || tx("Recipe")}</b><small>{tp(por(p))}{awake ? " · " + tx("screen stays on") : ""}</small></div>
     <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label={tx("Ingredients")} onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
   {#if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
     <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>
-      <ul>{#each ings as x}<li><span>{x.n}{#if x.comp}<small>{part(x.comp)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
+      <ul>{#each ings as x}<li><span>{pn(x.n)}{#if x.comp}<small>{partOf(x.comp, p !== r.N)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
       <button class="back2" onclick={() => (showIng = false)}>{tx("Back to the steps")}</button></section>
   {:else if !steps.length}<p class="wait">{tx("This recipe has no method yet.")}</p>
   {:else}
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
-    <section class="step" onpointerdown={down} onpointerup={up} role="presentation">
-      <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + part(steps[i].comp) : ""}</p></div>
-      {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r?.t || ""} /></p>
-        {#if steps[i].use.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{u.n}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}</ul>{/if}{/key}
-      {#if who.home}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
+    <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
+      <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + partOf(steps[i].comp, p !== r.N) : ""}</p></div>
+      {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r ? rt(r) : ""} /></p>
+        {@const pcs = piecesIn(d, steps[i].c, steps[i].k, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{pn(u.full) === u.full ? u.n : pn(u.full).split(/[,(]/)[0].trim()}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}{/key}
+      {#if who.home && !isEs(d)}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}
     </section>

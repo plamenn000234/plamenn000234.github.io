@@ -348,8 +348,8 @@ const THANKS: Season = {
     ["Tuesday", "Pie dough and blind-baked shells. Make the gravy base. Brine the turkeys (or dry-brine with salt) for 24–48 h."],
     ["Wednesday", "Bake the pumpkin and pecan pies. Mix the stuffing and the casseroles in trays, cover and chill. Peel the potatoes, keep them in water. Label everything with date and allergens."],
     ["Thursday, 08:00", "Turkeys out of the brine, dry the skin. Count back from service: about 12–15 min per kg at 160–165 °C for a whole bird, plus 45 min rest."],
-    ["Thursday, 10:00", "Turkeys in the oven. Probe the thickest part of the thigh and the breast: 74 °C, or the time-temperature table of your HACCP plan."],
-    ["Thursday, 14:00", "Turkeys rest under foil. Stuffing and casseroles in the oven: stuffing to 74 °C in the core. Finish the gravy with the roasting juices. Rolls in the oven."],
+    ["Thursday, 10:00", "Turkeys in the oven. Probe the thickest part of the thigh and the breast: 75 °C, or the time-temperature table of your HACCP plan."],
+    ["Thursday, 14:00", "Turkeys rest under foil. Stuffing and casseroles in the oven: stuffing to 75 °C in the core. Finish the gravy with the roasting juices. Rolls in the oven."],
     ["Thursday, 15:00", "Carve and serve. Hot food at 63 °C or hotter on the line. Pies and whipped cream at the end."],
     ["Friday", "Cool the leftover turkey within 90 minutes, slice it off the bone and label it. Turkey stock from the carcasses. Close the HACCP logs."],
   ],
@@ -359,15 +359,15 @@ const THANKS: Season = {
       "Thanksgiving is the big family dinner of the United States, on the fourth Thursday of November. In 2027 it falls on 25 November. Canada celebrates its own Thanksgiving earlier, on the second Monday of October.",
       "The centre is a whole roast turkey with stuffing (dressing), gravy and cranberry sauce, then mashed potatoes, green bean casserole, sweet potatoes and rolls, and pumpkin and pecan pies to finish.",
       "A frozen turkey thaws in the fridge, never on the bench: about 24 hours for every 2 kg at 0–4 °C. Start early: a 9 kg bird needs 4–5 days.",
-      "Turkey is safe at 74 °C in the thickest part of the thigh and the breast. Probe it, do not judge by colour or by the pop-up timer.",
-      "Stuffing inside the bird must also reach 74 °C, which overcooks the breast. Professional kitchens bake the stuffing in trays and roast the turkey empty, or bone it into a crown and a leg ballotine.",
+      "Turkey is safe at 75 °C in the thickest part of the thigh and the breast. Probe it, do not judge by colour or by the pop-up timer.",
+      "Stuffing inside the bird must also reach 75 °C, which overcooks the breast. Professional kitchens bake the stuffing in trays and roast the turkey empty, or bone it into a crown and a leg ballotine.",
       "Rest the turkey 30–45 minutes under foil before carving: the juices settle and the core temperature keeps rising a few degrees.",
     ],
     quiz: [
       ["When is Thanksgiving in the United States?", ["The last Monday of November", "The fourth Thursday of November", "Always on 25 November", "The second Monday of October"], 1],
       ["How long does a 9 kg frozen turkey need to thaw in the walk-in?", ["4–5 days", "One night", "2 hours in warm water", "It is roasted frozen"], 0],
-      ["What core temperature makes turkey safe?", ["58 °C", "65 °C", "74 °C in the thigh and the breast", "90 °C"], 2],
-      ["Why do many kitchens bake the stuffing in trays?", ["It is cheaper", "Stuffing in the bird must reach 74 °C, which overcooks the breast", "Guests prefer it", "It needs no seasoning"], 1],
+      ["What core temperature makes turkey safe?", ["58 °C", "65 °C", "75 °C in the thigh and the breast", "90 °C"], 2],
+      ["Why do many kitchens bake the stuffing in trays?", ["It is cheaper", "Stuffing in the bird must reach 75 °C, which overcooks the breast", "Guests prefer it", "It needs no seasoning"], 1],
       ["How long does the turkey rest before carving?", ["None", "2 minutes", "30–45 minutes under foil", "3 hours in the fridge"], 2],
     ],
   },
@@ -389,7 +389,7 @@ const XMAS_FULL: Season = {
     ["22 Dec", "Roast bones and make the gravy base and the jus. Bake the Yule log sponge. Bone and tie the turkey ballotines."],
     ["23 Dec", "Mix the stuffing, wrap the pigs in blankets, prepare the sprouts, roots and red cabbage. Label everything with date and allergens."],
     ["24 Dec", "Blanch the potatoes for roasting. Assemble the Yule log and the trifles. Christmas Eve dinners: carp, julbord, fish dishes."],
-    ["25 Dec, 08:00", "Turkeys in the oven, probe to 74 °C. Steam the puddings 2 h. Check deliveries and fridge temperatures."],
+    ["25 Dec, 08:00", "Turkeys in the oven, probe to 75 °C. Steam the puddings 2 h. Check deliveries and fridge temperatures."],
     ["25 Dec, 11:30", "Turkeys rest. Potatoes and stuffing in the oven, finish the gravy. Brigade briefing: menu, timings, the allergen matrix."],
     ["25 Dec, 13:00", "Canapés and drinks, then soup, the main, the pudding with brandy butter. Cool the leftovers within 90 minutes."],
   ],
@@ -398,7 +398,7 @@ const XMAS_FULL: Season = {
     text: [
       "Christmas lunch is a banquet that most guests know by heart, so the classics must be perfect: roast turkey or goose, stuffing, gravy, sprouts, roast potatoes, a pudding or a Yule log.",
       "Some things are made weeks ahead. Christmas pudding and fruit cake mature for 6–8 weeks; mince pies, stollen and biscuits freeze well.",
-      "A frozen turkey thaws in the fridge: about 24 hours for every 2 kg at 0–4 °C. Roast it to 74 °C in the thickest part of the thigh and the breast, then rest it 30–45 minutes.",
+      "A frozen turkey thaws in the fridge: about 24 hours for every 2 kg at 0–4 °C. Roast it to 75 °C in the thickest part of the thigh and the breast, then rest it 30–45 minutes.",
       "A boned turkey ballotine cooks evenly and carves into equal portions. It is the professional answer to a dry breast and an underdone leg.",
       "Christmas Day has more allergens than most days: nuts in stuffing and desserts, gluten in stuffing, bread sauce and pastry, alcohol in puddings and sauces. Keep the allergen matrix on the pass.",
       "Plan the oven space hour by hour. Turkeys roast in the morning; potatoes, stuffing and pigs in blankets go in while the birds rest.",
@@ -406,7 +406,7 @@ const XMAS_FULL: Season = {
     quiz: [
       ["When do you make the Christmas puddings?", ["On Christmas Eve", "6–8 weeks before", "In the morning of the 25th", "In January"], 1],
       ["How long does a 10 kg frozen turkey need in the walk-in?", ["About 5 days", "One night", "2 hours", "It is roasted frozen"], 0],
-      ["What core temperature makes turkey safe?", ["60 °C", "74 °C in the thigh and the breast", "65 °C in the wing", "100 °C"], 1],
+      ["What core temperature makes turkey safe?", ["60 °C", "75 °C in the thigh and the breast", "65 °C in the wing", "100 °C"], 1],
       ["Why roast a boned turkey ballotine?", ["It cooks evenly and carves into equal portions", "It needs no seasoning", "It is a vegetarian dish", "It can be served raw"], 0],
       ["What goes in the oven while the turkeys rest?", ["The puddings", "The cranberry sauce", "Roast potatoes, stuffing and pigs in blankets", "Nothing"], 2],
     ],
@@ -552,8 +552,6 @@ export function daysTo(date: string, today = dayKey()) {
 }
 /** Whole days left until the holiday's midnight: the same number the split-flap countdown shows (16 calendar days at 5 pm = 15 days 7 hours). */
 export const daysLeft = (date: string) => Math.max(0, Math.floor((new Date(date + "T00:00:00").getTime() - Date.now()) / 864e5));
-/** "today", "1 day to 1.04" (the eve) or "15 days to 24.12", matching the countdown. */
-export function whenLabel(date: string, label: string) { const n = daysTo(date); return n === 0 ? "today" : n === 1 ? "1 " + label.replace(/^days\b/, "day") : daysLeft(date) + " " + label; }
 
 /** Season test results, kept with the other season settings. */
 export function seasonQuiz(id: string): number | null { const q = (read<any>(KEYS.season, {}).quiz || {})[id]; return typeof q === "number" ? q : null; }

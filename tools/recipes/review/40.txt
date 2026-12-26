@@ -1,0 +1,195 @@
+@@ c77376cc
+r 80 g houria on a small plate: 2 olives, 1 egg quarter, 2 g olive oil => 80 g houria on a small plate: 8 g olives, 25 g egg (2 quarters), 2 g olive oil
+pg 110
+@@ 83303392
+r 80 g hmiss => 90 g hmiss
+pg 90
+@@ 41795344
+r divide 75 g balls => divide 100 g balls
+r spread 60 g filling => spread 80 g filling
+r 1 mhajeb (120 g) => 1 mhajeb (170 g)
+q Yield 3300 => 2750
+pg 170
+@@ f544f86a
+r with 20 g honey or cheese => with 12 g honey and 25 g white cheese
+pg 160
+@@ 5abc7fc9
+r 2 zlabia (50 g) => 1 zlabia (50 g)
+@@ 78002992
+r Shape 60 g patties => Shape 55 g patties
+r 90 g on a plate => 2 patties (90 g) on a plate
+@@ ce66ba71
+r Shape 40 g flat patties => Shape 55 g flat patties
+r 3 fritters (120 g) => 3 fritters (170 g)
+q Yield 1200 => 1700
+pg 170
+@@ 501f8e34
+r 5 pieces => 4 pieces
+@@ d215aee7
+r 120 g bhel => 180 g bhel
+q Yield 1450 => 2170
+pg 180
+@@ 2f43b10b
+r 150 g papdi chaat => 200 g papdi chaat
+r 30 g whipped yoghurt => 50 g whipped yoghurt
+r 10 g green chutney, 5 g sev, 3 g pomegranate => 8 g green chutney, 8 g sev, 8 g pomegranate
+q Yield 1500 => 2000
+pg 200
+@@ db9bd060
+r fill with 70 g masala => fill with 105 g masala
+r 1 dabeli (160 g), toasted in 3 g butter => 1 dabeli (215 g), toasted in 6 g butter
+q Yield 2000 => 2600
+pg 215
+@@ d2da8dd0
+r Drop 25 g balls => Drop 22 g balls
+r 120 g bonda (5 pieces) => 80 g bonda (4 pieces)
+@@ 589618b4
+r 400 g per portion => 540 g per portion
+r 2 warm buttered pav => 2 warm pav
+q Yield 6000 => 5400
+pg 540
+@@ 7531666e
+w bread
+@@ 9e87f449
+w roti
+@@ df3edbb1
+w roti
+@@ 6f488905
+w roti
+@@ 2744e96c
+w roti
+@@ 06510c9c
+w paratha
+@@ e193762d
+w bread
+@@ 6be7084e
+w bread
+@@ ff0c0623
+w bread
+@@ 698bad09
+r 1 g saffron => 1 saffron thread
+@@ 43cb3d19
+r 2 thepla) => 4 thepla)
+r 2 theplas (100 g) => 4 theplas (130 g)
+q Yield 1700 => 1560
+pg 130
+@@ ffde4e5b
+r 5 g ghee, 40 g coconut => 40 g coconut
+@@ c50e7780
+r 2 diamonds (25 g) => 2 diamonds (22 g)
+q Yield 1000 => 890
+pg 22
+@@ 6a995a38
+r 300 g per portion => 425 g per portion
+pg 425
+@@ 4a8dca30
+r 1 parcel (280 g) => 1 parcel (315 g)
+pg 315
+@@ e83a12be
+r fill with 30 g chicharrón => fill with 40 g chicharrón
+r 2 gorditas (200 g) => 2 gorditas (240 g)
+pg 260
+@@ af9eb204
+r- heat 40 g remaining oil => heat 4 g of the remaining oil
+r- 450 g per portion => 510 g per portion
+e Para servir: 450 g por ración => Para servir: 510 g por ración
+pg 510
+@@ 008ccc59
+r 300 g per portion => 375 g per portion
+pg 375
+@@ 760c2e8c
+r 280 g per portion => 320 g per portion
+pg 320
+@@ dda8542f
+n 20
+@@ 59ea35eb
+r- 450 g per portion => 620 g per portion
+e Para servir: 450 g por ración => Para servir: 620 g por ración
+pg 770
+@@ 53ed545f
+n 24
+@@ 42c3911b
+r Griddle 60 g mounds => Griddle 50 g mounds
+r 3 johnnycakes (180 g) on a warm plate: 10 g butter, 15 g maple syrup => 3 johnnycakes (130 g) on a warm plate with 25 g maple butter
+q Yield 2200 => 1860
+pg 155
+@@ 53797237
+r 220 g casserole => 300 g casserole
+al+ 1 cornflakes, barley malt
+pg 300
+@@ 30d231a9
+r 2 slices (130 g) => 2 slices (195 g)
+r 15 g apple butter => 25 g apple butter
+q Yield 3200 => 3520
+pg 220
+@@ 5243319b
+r 180 g baked beans => 250 g baked beans
+pg 250
+@@ fe1db19e
+r 150 g per portion => 180 g per portion
+pg 180
+@@ 91dfa813
+r 170 g per portion => 225 g per portion
+pg 225
+@@ dc263d50
+r 150 g per portion => 190 g per portion
+pg 190
+@@ 2b1f7aec
+r 1 slice (150 g) => 1 slice (230 g)
+pg 230
+@@ 25779fed
+r 1 slice (150 g) => 1 slice (240 g)
+pg 240
+@@ da23e4c1
+r 1 slice (120 g): on a chilled plate, 15 g whipped cream => 1 slice (180 g): on a chilled plate, whipped cream on top
+pg 180
+@@ 5f296d20
+r 100 g banana => 120 g banana
+@@ ddfa44a7
+r 1 slice (140 g) => 1 slice (220 g)
+pg 220
+@@ 4c76e277
+r with 15 g honey butter => with 13 g honey butter
+r 1 wedge (100 g) => 1 wedge (112 g)
+r 10 g honey butter; => 13 g honey butter;
+q Yield 2200 => 2000
+pg 125
+@@ e1f33dd8
+r 200 g cobbler in a warm bowl: 40 g => 240 g cobbler in a warm bowl: 80 g
+pg 320
+@@ 903d345f
+r 250 g in a warm bowl => 300 g in a warm bowl
+pg 300
+@@ d810db84
+r 250 g per portion => 300 g per portion
+pg 300
+@@ ada81080
+r 350 g per portion => 450 g per portion
+pg 450
+@@ d0c21855
+r 350 g per portion => 430 g per portion
+pg 430
+@@ 70aa82bd
+r 2 ham-wrapped endives (300 g) => 2 ham-wrapped endives (360 g)
+pg 360
+@@ 896c429b
+r 100 g mushrooms with 2 spoons of nage => 80 g mushrooms with 45 g nage
+pg 125
+@@ d22eb2ef
+q Egg whites 10 => 360
+@@ ea564d8f
+w pasta
+@@ 129cb53d
+r 6 panisses (100 g) => 6 panisses (140 g)
+q Yield 1200 => 1700
+pg 140
+@@ 76929ea7
+r 2 potato cakes (100 g) => 2 potato cakes (135 g)
+q Yield 1200 => 1620
+pg 135
+@@ 926094dc
+r 200 g per portion => 255 g per portion
+q Yield 2400 => 3100
+pg 255
+@@ 73ed3fb0
+r 2 rings (40 g) => 1 ring (40 g)

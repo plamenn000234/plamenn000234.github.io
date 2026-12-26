@@ -2,6 +2,7 @@
 // whether it is cooked ahead, half made ahead or cooked that evening (index.json r[13], see tools/week_data.py).
 // Pure (no stores), so it is unit-tested; the screen is screens/Week.svelte.
 import type { Detail, Recipe } from "./catalog";
+import { rt, rs } from "./i18n.svelte";
 import { dayPlan } from "./plan";
 import { cardTime } from "./cardinfo";
 import { region } from "./region";
@@ -22,7 +23,7 @@ export interface WeekPlan { start: string; people: number; items: WeekItem[]; do
 
 /** The plain name first for a home cook: "Braised Beef Cheeks", with "Joues de Bœuf au Vin Rouge" under it. */
 export function plainName(r: Recipe): [string, string] {
-  if (!r.w[4]) return [r.t, r.s];
+  if (!r.w[4] || rt(r) !== r.t) return [rt(r), rs(r)];
   const [first, ...rest] = r.s.split(" · ");
   return [first, [r.t, ...rest].join(" · ")];
 }
@@ -122,6 +123,8 @@ export function dayOf(start: string, off: number) { const t = new Date(start + "
 export const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** The next Sunday, today included: the day most people have time to cook. */
 export function nextSunday(now = new Date()) { const t = new Date(now); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return iso(t); }
+/** Today and the six days after it, to choose the cooking day from. A day chosen further ahead stays in the row as the last one. */
+export function cookDays(start: string, now = new Date()): string[] { const t = iso(now), d = [0, 1, 2, 3, 4, 5, 6].map((n) => iso(dayOf(t, n))); return d.includes(start) || start < t ? d : [...d.slice(0, 6), start]; }
 /** Days from the cooking day to a date (today): -1 = tomorrow is the cooking day. */
 export const offset = (start: string, now = new Date()) => Math.round((+new Date(iso(now) + "T12:00:00") - +new Date(start + "T12:00:00")) / 864e5);
 /** The last evening of the week is behind: what comes now belongs to the next one. */

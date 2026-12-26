@@ -97,7 +97,10 @@
   addEventListener("resize", kbCheck); visualViewport?.addEventListener("resize", kbCheck);
   addEventListener("focusin", () => setTimeout(kbCheck, 350)); addEventListener("focusout", () => setTimeout(kbCheck, 50));
   addEventListener("keydown", (e) => { if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !(e.target as HTMLElement)?.closest("input,textarea,select")) { e.preventDefault(); searching = true; } });
+  /** Amounts, guests and prices are never below zero: a minus typed by mistake is dropped before any screen counts with it. HACCP temperatures have no min and keep theirs. */
+  function noMinus(e: Event) { const t = e.target; if (t instanceof HTMLInputElement && t.type === "number" && t.min !== "" && +t.min >= 0 && t.value.startsWith("-")) t.value = t.value.slice(1); }
 </script>
+<svelte:window oninputcapture={noMinus} />
 {#if rt.view !== "guest" && rt.view !== "station"}<TopBar onsearch={() => (searching = true)} />{/if}
 <main style="view-transition-name: main">
   {#if err}
@@ -129,7 +132,7 @@
   {:else if rt.view === "week"}{#key day.v}<Lazy load={L.Week} />{/key}
   {:else if rt.view === "slist"}{#key rt.arg}<Lazy load={L.SharedList} id={rt.arg} />{/key}
   {:else if rt.view === "sets"}<Lazy load={L.Sets} />
-  {:else if rt.view === "year"}<Lazy load={L.Year} />
+  {:else if rt.view === "year"}{#key day.v}<Lazy load={L.Year} />{/key}
   {:else if rt.view === "dinners"}<Lazy load={L.Dinners} />
   {:else if rt.view === "set"}{#key rt.arg + day.v}<Lazy load={L.SetPage} id={rt.arg} />{/key}
   {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}

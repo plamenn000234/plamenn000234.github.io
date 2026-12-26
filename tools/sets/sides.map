@@ -1,11 +1,11 @@
 # dish: its sides, the usual one first (slugs from 05-sides.txt). Dishes that are a whole meal are not here.
 goulash: potatoes mash noodles
-cottage: greenbeans broccoli
+cottage: greenbeans broccoli roastcarrots greens
 leek: bread
 chilli: rice tortillas
 lasagne: greensalad
 tagine: couscous greensalad
-chickpea: rice
+chickpea: rice quinoa raita
 lentil: bread greensalad
 minestrone: bread
 meatballs: noodles bread greensalad
@@ -15,9 +15,9 @@ bolognese: greensalad
 chickenpie: greenbeans broccoli
 tomatosoup: bread
 chickencurry: rice
-madras: rice
-dal: rice tortillas
-ale: potatoes mash
+madras: rice raita flatbreads
+dal: rice tortillas flatbreads raita
+ale: potatoes mash greens roastcarrots
 porkbeans: bread greensalad
 splitpea: bread
 tinga: tortillas rice slaw
@@ -35,22 +35,22 @@ onionsoup: greensalad
 albondigas: wedges rice bread
 chilindron: potatoes bread
 lentejas: bread
-brisket: mash slaw
+brisket: mash slaw greens roastcarrots
 brunswick: slaw bread
 chowder: bread
 kavarma: rice potatoes bread
 taskebap: mash rice
 leshta: bread tomatosalad
 lambtagine: couscous
-harissachicken: couscous bread
+harissachicken: couscous bread flatbreads
 redlentil: bread
 mince: mash greenbeans
 irishstew: bread
 lentilbacon: bread
 lentilragu: greensalad
-chickpeaveg: rice couscous bread
+chickpeaveg: rice couscous bread quinoa
 pumpkin: bread
-pastitsio: greensalad tomatosalad
+pastitsio: greensalad tomatosalad cauliflower
 involtini: greensalad bread
 butterbean: bread
 gigantes: bread tomatosalad
@@ -59,7 +59,7 @@ fishpie: greenbeans broccoli
 veglasagne: greensalad
 lentilmoussaka: greensalad tomatosalad
 broccolisoup: bread
-beanchilli: rice tortillas
+beanchilli: rice tortillas quinoa
 barleystew: bread greensalad
 peanutsoup: bread rice
 lentilballs: greensalad tomatosalad
@@ -71,9 +71,9 @@ gingerchicken: rice cucumber
 lambpeas: rice bulgur
 tavuksote: bulgur rice
 maghmour: bulgur bread
-tarragonchicken: potatoes greenbeans mash
+tarragonchicken: potatoes greenbeans mash cauliflower
 beefbeans: rice tomatosalad
-mushroomgratin: greensalad
+mushroomgratin: greensalad cauliflower
 polishbeans: bread
 shchi: bread
 kedjenou: rice couscous
@@ -82,28 +82,28 @@ ostri: bread wedges
 kottbullar: mash potatoes
 dawoodbasha: rice bulgur
 kufteta: tomatosalad greensalad
-rajma: rice
-lentilpie: greenbeans greensalad
+rajma: rice raita flatbreads
+lentilpie: greenbeans greensalad roastcarrots greens
 gulyas: bread
 revithada: bread greensalad
 chickenbarley: bread
 karjalan: mash potatoes
-kjottkaker: potatoes greenbeans mash
+kjottkaker: potatoes greenbeans mash roastcarrots
 lohikeitto: bread
 pfeffer: potatoes mash
-kohlrouladen: potatoes mash
+kohlrouladen: potatoes mash roastcarrots
 kartoffelsuppe: bread
 caldereta: rice
 afritada: rice
 ginataang: rice
 funghi: greensalad tomatosalad
 haddockchowder: bread
-butterchicken: rice
-keema: rice tortillas
-chana: rice
-meatloaf: mash greenbeans wedges
+butterchicken: rice flatbreads raita
+keema: rice tortillas flatbreads raita
+chana: rice flatbreads raita
+meatloaf: mash greenbeans wedges roastcarrots
 gumbo: rice
-maccheese: broccoli greensalad
+maccheese: broccoli greensalad cauliflower
 stroganoff: noodles mash
 toltott: bread mash
 borscht: bread
@@ -111,9 +111,9 @@ springlamb: potatoes bread
 springpeas: bread
 asparagusquiche: greensalad
 navarin: bread
-polpettone: mash greenbeans
+polpettone: mash greenbeans cauliflower
 pasqualina: tomatosalad
-squashtagine: couscous
+squashtagine: couscous quinoa
 mushroomstifado: bread couscous
 artichokes: bread
 harira: bread
@@ -150,3 +150,37 @@ squashlasagne: greensalad
 turkeycurry: rice
 turkeypie: greenbeans
 nutroast: potatoes greenbeans
+codolives: potatoes polenta bread greens
+chraime: couscous bread rice flatbreads quinoa
+bengalifish: rice raita
+marmitako: bread
+fishgratin: greenbeans broccoli greensalad roastcarrots
+laxpudding: greenbeans cucumber greensalad roastcarrots
+potajecod: bread
+haketagine: bread greensalad quinoa
+tempehragu: greensalad
+tofucannelloni: greensalad tomatosalad
+prebranac: bread tomatosalad slaw greens
+pastaceci: bread greensalad
+misirwat: tortillas rice tomatosalad flatbreads greens
+githeri: slaw tortillas greens
+quinoapeppers: greensalad slaw
+porotos: tomatosalad bread
+peanutbeans: rice
+sayurlodeh: rice
+matarpaneer: rice tortillas raita flatbreads
+parmigiana: bread greensalad greens
+ratatouille: bread polenta rice quinoa
+coqauvin: mash potatoes bread
+roganjosh: rice flatbreads raita
+moussaka: greensalad tomatosalad
+rendang: rice cucumber
+vindaloo: rice raita flatbreads
+korma: rice flatbreads
+souvlaki: flatbreads greensalad wedges couscous
+beefbarley: bread
+shepherdspie: greenbeans broccoli greens
+aloogobi: flatbreads rice raita
+cauliflowercheese: greensalad bread
+giouvetsi: greensalad tomatosalad
+gnocchibake: greensalad

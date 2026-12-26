@@ -5,7 +5,7 @@ import { asHome, iso, isOver, nextSunday, offset, suggestDays, weekTasks, type W
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
 import { addLib } from "./libShop";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
-import { cookedYear, isSouth } from "./year";
+import { cookedYear, isSouth, mondayOf, plusDays } from "./year";
 import { tally } from "./kitchen.svelte";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
@@ -117,9 +117,11 @@ export function toggleWeek(id: string) {
 export function setHome(id: string, on: boolean) { const it = wk.v.items.find((x) => x.id === id); if (!it) return; if (on) { it.s = 1; it.sd ??= side(id); } else delete it.s; wk.save(); }
 /** The cooking day of the next week. A day chosen by hand stays while it is still ahead. */
 export const nextStart = () => { const o = offset(wk.v.start); return o > 0 || (o === 0 && wk.v.items.length) ? nextSunday() : wk.v.start; };
+/** The dinners of a cooking day belong to the calendar week of the day after it: is that the week we are in? */
+export const thisWeek = (start: string) => mondayOf(plusDays(start, 1)) === mondayOf(iso(new Date()));
 /** The whole set goes into a new week: three dishes on their evenings; `ids` when some were changed. */
-export function useSet(s: HomeSet, people = wk.v.people, ids: string[] = s.r) {
-  setWeek({ start: nextStart(), people, done: [], set: s.id, items: ids.map((id, i) => ({ id, days: [...SET_DAYS[i]], s: 1 as const, sd: side(id), ...(i === 2 ? { l: [2] } : {}) })) });
+export function useSet(s: HomeSet, people = wk.v.people, ids: string[] = s.r, start = nextStart()) {
+  setWeek({ start, people, done: [], set: s.id, items: ids.map((id, i) => ({ id, days: [...SET_DAYS[i]], s: 1 as const, sd: side(id), ...(i === 2 ? { l: [2] } : {}) })) });
   track("week:set:" + s.id);
 }
 export const homeOf = (r: Recipe): Recipe => { const h = home.d?.r[r.id]; return h ? asHome(r, h, loc(h.n, lang.v)) : r; };

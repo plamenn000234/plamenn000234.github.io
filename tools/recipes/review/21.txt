@@ -1,0 +1,55 @@
+@@ 89719644
+r 20 g dill sauce, leaves => 60 g tartare sauce, 30 g pickled cucumber
+@@ 23f26f84
+r on a chilled plate => on a warm plate, the sauce in a ramekin
+@@ 3cc41fe7
+r (17 g fish, 25 g chips) => (17 g fish, 19 g chips, 4 g sauce)
+@@ debf914b
+r chives and sesame; serve at once, at ≤ 5 °C. Served with it but not in this card's allergens: sesame (11 Sesame). => chives and crispy quinoa; serve at once, at ≤ 5 °C.
+@@ 1d174cf3
+r roll 250 g base => roll 220 g base
+@@ 1371ea55
+pg 600
+r 1 g spring onion, 1 tempura prawn optional, shichimi on the side => 220 g soba, 300 ml broth, kamaboko, 1 egg halved, 8 g spring onion, shichimi on the side
+w shichimi
+@@ af36b2ba
+r 6 snails (95 g with butter) => 12 snails (125 g with butter)
+@@ 7d3d38ac
+r Portion: 220 g fish + 70 g sauce => Portion: 220 g (150 g fish + 70 g sauce)
+r serve at once, above 63 °C => serve at once
+@@ 73092329
+r Portion: 160 g tartare + 150 g frites => Portion: 310 g (160 g tartare + 150 g frites)
+r 160 g per portion. Serve at once with frites. => 310 g per portion: 160 g tartare with the yolk on a cold plate, 150 g frites in a separate bowl; serve at once.
+pg 310
+@@ c83ca54f
+w toast
+@@ b439cb1d
+w tzatziki
+@@ ccd98821
+w bread
+@@ 1c8b7400
+w bread
+@@ 563f9094
+pg 480
+@@ 2496fc2d
+w bread
+@@ f64c5c37
+w bread
+@@ 312ed5b0
+w bread
+@@ 082faa2d
+pg 300
+@@ 2a63c752
+n 16
+@@ db673e10
+r on 120 g quinoa => on 85 g quinoa
+r core 52 °C, serve at once => core 63 °C, serve at once
+@@ 9cd174e3
+pg 430
+r 100 g salmon, edamame, cucumber, avocado, 5 g sesame, 10 ml ponzu => 120 g salmon, edamame, cucumber, avocado, sesame
+@@ 314beaac
+w bread
+@@ 3cc41fe7
+e 25 g de patatas => 19 g de patatas, 4 g de salsa
+@@ debf914b
+e cebollino y sésamo; servir al momento, a ≤ 5 °C. Se sirve con, no incluido en los alérgenos de la ficha: sésamo (11 Sésamo). => cebollino y quinoa crujiente; servir al momento, a ≤ 5 °C.

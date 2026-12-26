@@ -25,7 +25,6 @@ h2{font-size:24px}h3{font-size:16px}
 input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .cta a:not(.btn){color:#FF8A4C}
 .tkt .sr{color:#666}
-@media (prefers-color-scheme:dark){.cta{--acc:#B23A0A}.cta a:not(.btn){color:#B23A0A}.cta :focus-visible{outline-color:#14171B}}
 /* tap targets: 44 px or more on a phone */
 header.top .logo{min-height:44px}
 nav.m a{display:inline-flex;align-items:center;min-height:44px}@media (max-width:760px){nav.m a.mp{display:none}}
@@ -35,9 +34,9 @@ nav.m a{display:inline-flex;align-items:center;min-height:44px}@media (max-width
 .lng a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px}
 .fl{gap:10px}.fl a{display:inline-flex;align-items:center;min-height:44px;min-width:48px;justify-content:center;padding:0 12px;border-radius:999px}
 .soc a{min-height:44px}
-.btn,.cact .btn,.calcs .btn{min-height:44px}
+.btn{min-height:44px}
 .scale input,.pm{min-height:44px}
-.rj a,.jump a{display:inline-flex;align-items:center;min-height:44px}
+.jump a{display:inline-flex;align-items:center;min-height:44px}
 a.chip{display:inline-flex;align-items:center;min-height:44px}
 a.mlink{display:inline-block;padding:11px 0}a.mlink,a.ios{color:#B23A0A}@media (prefers-color-scheme:dark){a.mlink,a.ios{color:var(--acc)}}
 .cta .ios,.acts .ios{display:inline-flex;align-items:center;min-height:44px}
@@ -48,16 +47,15 @@ a.mlink{display:inline-block;padding:11px 0}a.mlink,a.ios{color:#B23A0A}@media (
 @media (prefers-color-scheme:dark){.hcd>a:focus-visible{outline-color:#FF7A33}}
 /* chips that are only facts (portions, kcal, allergens) do not look like buttons */
 span.chip{background:transparent;border-color:transparent;border-radius:6px;padding:4px 2px;color:var(--muted)}
-span.chip+span.chip::before{content:"·";margin-right:8px;color:var(--line)}
 span.chip.a{background:var(--accs);color:var(--acc);padding:4px 10px}
-span.chip.al{background:var(--bg);color:var(--ink2);padding:4px 10px}span.chip.al::before{content:none}
+span.chip.al{background:var(--bg);color:var(--ink2);padding:4px 10px}
 /* tiles (collections, calculators) are cards, not buttons */
-.calcs .btn{border-radius:14px;font-weight:600;max-width:100%;min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+
 /* press feedback: the interface heard the tap */
 .btn,.card a,a.card,ul.list a,a.coll,a.chip,.pm,.hs,.soc a,.fl a{transition:transform 140ms cubic-bezier(.23,1,.32,1)}
 .btn:active,a.card:active,ul.list a:active,a.coll:active,a.chip:active,.pm:active,.hs:active,.soc a:active,.fl a:active{transform:scale(.97)}
 /* the search overlay follows the phone's real height */
-.hsb{max-height:calc(100dvh - 90px)}
+
 /* the enquiry form: 16 px, so iPhone does not zoom into the field */
 .enq input,.enq select,.enq textarea,label.f input,label.f select{font-size:16px}
 /* "reduce motion": things appear, nothing travels or bounces */
@@ -96,12 +94,49 @@ def gate_hover(css):
     return "".join(out)
 
 
+_SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=[−-]?\d)")
 _UNIT = re.compile(r"(\d)[ ](°C|°F|°|h|min|sec|s|g|kg|ml|l|cl|dl|cm|mm|%|pcs|portions?)(?![\w])")
 
 
 def units_nbsp(text):
-    """'4 °C' -> '4 °C': the number and its unit never break across lines."""
-    return _UNIT.sub(lambda m: m.group(1) + " " + m.group(2), text)
+    """'4 °C' -> '4 °C': the number, its unit and a "<" or "≥" in front never break across lines."""
+    return _SIGN.sub(lambda m: m.group(1) + " ", _UNIT.sub(lambda m: m.group(1) + " " + m.group(2), text))
+
+
+_TEXT = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>|[^<]*\d [^<]*", re.S)
+
+
+_SHORT = re.compile(r"<td>(?=[^<]{1,9}</td>)(?=[−-]?\d)")
+
+
+def units_page(html):
+    """units_nbsp() for the text of a whole page: tables, notes and leads. A short number cell ("48–50 °C") stays on one line."""
+    return _TEXT.sub(lambda m: m.group(0) if m.group(0)[0] == "<" else units_nbsp(m.group(0)), _SHORT.sub('<td class="nw">', html))
+
+
+_RT = re.compile(r'<table class="rt"><thead><tr>(.*?)</tr></thead><tbody>(.*?)</tbody></table>', re.S)
+_CELL = re.compile(r"<td( class=\"[^\"]*\")?>(.*?)</td>", re.S)
+
+
+def stack_tables(html):
+    """A table of sentences in three or more columns becomes one block per row on a phone: the first cell is its heading,
+    the others carry their column name (data-l). Tables of short values stay tables."""
+    def one(m):
+        heads = [re.sub("<[^>]+>", "", h) for h in re.findall(r"<th[^>]*>(.*?)</th>", m.group(1), re.S)]
+        rows = [r for r in m.group(2).split("</tr>") if "<td" in r]
+        if len(heads) < 3 or not rows or "colspan" in m.group(2):
+            return m.group(0)
+        text = sum(len(re.sub("<[^>]+>", "", r)) for r in rows) / len(rows)
+        if text < (60 if len(heads) > 3 else 72):
+            return m.group(0)
+        out = []
+        for r in rows:
+            k = iter(heads)
+            r = _CELL.sub(lambda c: f'<td{c.group(1) or ""} data-l="{next(k, "")}">{c.group(2)}</td>', r) + "</tr>"
+            # "202" alone says nothing as a heading: a code keeps its column name in front ("Unit 202")
+            out.append(re.sub(r'<td( data-l="[^"]*">(?:<b>)?[A-Z]{0,3}\d)', r'<td class="cd"\1', r, count=1) if re.match(r'<tr><td data-l="[^"]*">(?:<b>)?[A-Z]{0,3}\d', r) else r)
+        return f'<table class="rt stk"><thead><tr>{m.group(1)}</tr></thead><tbody>{"".join(out)}</tbody></table>'
+    return _RT.sub(one, html)
 
 
 _MLINK = re.compile(r'<a href="([^"]+)">([^<]{1,80}?→)</a>')
@@ -131,8 +166,8 @@ ol.menu .btn{margin-top:14px}
 .hcd .hk{color:var(--muted)}.hcd .he{color:var(--ink2)}.hcd .hl{color:#B23A0A}
 @media (prefers-color-scheme:dark){.hcd .hl{color:#FF7A33}}
 .hcd>a:focus-visible{outline-color:var(--acc)}
-.trio{display:grid;gap:28px;margin:44px 0 12px;grid-template-columns:1fr}
-@media(min-width:860px){.trio{grid-template-columns:repeat(3,1fr)}}
-.trio>div{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column}
-.trio h2{margin:0 0 8px;font-size:20px}.trio p{margin:0 0 4px;color:var(--ink2)}.trio .acts{margin:14px 0 0}
+
+@media(min-width:860px){}
+
+
 """

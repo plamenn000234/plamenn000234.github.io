@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // For chefs: one link for a new cook with the tests to pass, the recipes of the section and a first-week checklist.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -21,7 +21,7 @@
     LP.v.chef = b; LP.save();
     return packLink({ by: b, st: st.trim(), due: "", mods: [...mods], recs: [...recs], check: check.split("\n").map((x) => x.trim()).filter(Boolean) }, days);
   }
-  function share() { const l = link(); if (l) shareText("Welcome to the kitchen", `${by.trim()} has prepared your first weeks${st.trim() ? " in " + st.trim() : ""} in Toquebook: tests, recipes and a checklist.\n${l}`); }
+  function share() { const l = link(); if (l) shareText(tx("Welcome to the kitchen"), (st.trim() ? tf("{0} has prepared your first weeks in {1} in Toquebook: tests, recipes and a checklist.", by.trim(), st.trim()) : tf("{0} has prepared your first weeks in Toquebook: tests, recipes and a checklist.", by.trim())) + "\n" + l); }
   function copy() { const l = link(); if (l) copyText(l, "Link copied"); }
 </script>
 <div class="page">

@@ -54,7 +54,7 @@ describe("lemon and lime", () => {
 
 describe("sets.json", () => {
   it("has 52 sets of 3 dishes, all in both languages", () => {
-    expect(D.sets).toHaveLength(52); expect(Object.values(D.r).filter((h) => !h.c)).toHaveLength(156);
+    expect(D.sets).toHaveLength(52); expect(new Set(D.sets.flatMap((s) => s.r)).size).toBe(156);
     for (const s of D.sets) { expect(s.r).toHaveLength(3); for (const r of s.r) expect(D.r[r], r).toBeTruthy(); }
     for (const h of Object.values(D.r)) { expect(h.n.every(Boolean)).toBe(true); for (const s of h.s) expect(s[5] && s[6]).toBeTruthy(); for (const i of h.i) expect(i[5] && i[6]).toBeTruthy(); }
   });
@@ -122,6 +122,13 @@ describe("one cook, one oven", () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+  it("keeps the oven for a glazing that is late because the hands were busy", () => {
+    const by = (k: string) => Object.values(D.r).find((h) => h.k === k)!;
+    for (const [glazed, ...rest] of [["charsiu", "enchiladas", "imambayildi"], ["charsiu", "parmigiana", "shepherdspie"], ["cannelloni", "shepherdspie", "enchiladas"]]) {
+      const L = [glazed, ...rest].map(by), J = session(L).jobs.filter((j) => j.oven), mine = J.filter((j) => j.dish === 0), last = mine[mine.length - 1], before = mine[mine.length - 2];
+      expect(J.filter((j) => j.dish && j.oven !== last.oven && j.at > before.at && j.at < last.at), glazed).toEqual([]);
+    }
   });
   it("says one stock is enough when a set asks for several, but never counts fish stock", () => {
     const many = D.sets.filter((s) => manyStocks(shopping(s.r.map((r) => ({ dish: D.r[r], p: 4 }))).secs)).map((s) => s.id);

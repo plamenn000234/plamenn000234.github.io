@@ -16,7 +16,7 @@
   async function open(sid: string) {
     one = null; loading = true;
     try { const r = (await api("GET", "/share/" + sid)).recipe; one = { id: sid, name: r.name, at: r.at, data: r.data }; err = ""; }
-    catch (e) { err = errText(e); }
+    catch (e) { err = tx(errText(e)).replace(/[^.]$/, "$&."); }
     loading = false;
   }
   $effect(() => { if (id) open(id); });
@@ -28,7 +28,7 @@
   {#if one}
     <div class="head"><p class="eyebrow">{tx("Sent to you by link")} · {fmtD(one.at)}</p><h1>{one.name}</h1></div>
     <section class="card pad st">
-      <p class="note">{one.data.N} portion{one.data.N === 1 ? "" : "s"}{one.data.algs?.length ? " · allergens: " + euAlgs({ ...one.data }).algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
+      <p class="note">{one.data.N} {tx(one.data.N === 1 ? "portion" : "portions")}{one.data.algs?.length ? " · " + tx("Allergens") + ": " + euAlgs({ ...one.data }).algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
       <ul class="ing">{#each one.data.ing as [n, x]}<li><span>{n}</span><b>{qty(x)}</b></li>{/each}</ul>
       {#if one.data.steps?.length}<ol class="steps">{#each one.data.steps as s}<li>{s}</li>{/each}</ol>{/if}
       <div class="acts"><Button kind="pri" icon="plus" onclick={() => save(one!)}>{tx("Save to my recipes")}</Button></div>

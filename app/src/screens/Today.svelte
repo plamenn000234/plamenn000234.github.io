@@ -4,7 +4,7 @@
   const AWAY = _ad() >= 3;
 </script>
 <script lang="ts">
-  import { cap, t as tx, tp, dloc } from "../core/i18n.svelte";
+  import { cap, t as tx, tp, pn, dloc, rt } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import ReportProblem from "../ui/ReportProblem.svelte";
   import Icon from "../ui/Icon.svelte";
@@ -12,7 +12,7 @@
   import Dish from "../ui/Dish.svelte";
   import { TOOLS } from "../tools/registry.svelte";
   import { toolFavs, recent, favs, ord, compute } from "../core/kitchen.svelte";
-  import { byId, D } from "../core/catalog";
+  import { byId, D, dishPic } from "../core/catalog";
   import { recipeOfDay } from "../core/daypick";
   import { read, KEYS } from "../core/store.svelte";
   import { timers } from "../core/ui.svelte";
@@ -24,18 +24,19 @@
   import { askKeep, kept } from "../core/keep";
   import { backup } from "../core/store.svelte";
   import { saveFile, today as isoToday } from "../core/files";
-  import { daysTo, seasonIds, whenLabel } from "../core/seasons";
+  import { daysTo, seasonIds } from "../core/seasons";
+  import { seasonWhen, whenLabel } from "../core/seasonText";
   import Fuego from "../ui/Fuego.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
   import { activeSeason, hideSeason } from "../core/seasons";
   const sea = activeSeason();
   let seaShow = $state(!!sea);
-  import { H, dueToday } from "../core/haccp.svelte";
+  import { H, dueToday, lim } from "../core/haccp.svelte";
   const nDue = H.v.on ? dueToday().length : 0;
   import { S, low } from "../core/stock.svelte";
   const nLow = S.v.on ? low().length : 0;
   import { wk, weekToday } from "../core/weekState.svelte";
-  import { plainName, offset, type WeekTask } from "../core/week";
+  import { iso, plainName, offset, type WeekTask } from "../core/week";
   // My week at home: today's jobs from the plan
   let wt = $state.raw<WeekTask[]>([]);
   $effect(() => { void JSON.stringify(wk.v); weekToday().then((x) => (wt = x?.tasks || [])).catch(() => {}); });
@@ -66,7 +67,7 @@
   const lp = read<any>(KEYS.learn, { done: {} });
   const lessonsDone = Object.keys(lp.done || {}).length;
   // the usage-count question waits for the second day, so the first visit shows one clear thing (local key, not synced)
-  const today = now.toISOString().slice(0, 10);
+  const today = iso(now);
   // Fuego's burner follows today's order list: a small service burns low, a big one (80+ guests) at full flame
   const heat = $derived(o.lines.length && o.date === today ? ((p) => (p < 30 ? 1 : p < 80 ? 2 : 3))(Number(o.pax) || 0) : 2);
   let first = today; try { first = localStorage.getItem("bb-first") || ""; if (!first) { localStorage.setItem("bb-first", today); first = today; } } catch {}
@@ -107,16 +108,16 @@
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
     </div>{/if}
     {#if cools.length || shift?.tasks.length}<div class="shift">
-      {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {c.max} °C</small></span><Icon name="thermo" size={18} /></a>{/each}
+      {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {lim(c.max)}</small></span><Icon name="thermo" size={18} /></a>{/each}
       {#if shift?.tasks.length}<p class="sh">{tx(DAY_NAME[shift.day])} · {shift.tasks.length} {tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
-        {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{x.dish}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
+        {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{pn(x.dish)}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
         {#if shift.tasks.length > 5}<a class="more" href="#prep">{shift.tasks.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}
     </div>{/if}
     <div class="hb"><a class="go press" href="#kitchen">{tx(o.lines.length ? "Open order" : "Pick dishes")}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
   </section>
   {#if sea && seaShow && !tour.on}{@const c0 = sea.count.find(([, d]) => daysTo(d) >= 0)}
-    <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{sea.eyebrow}</small><b>{sea.title}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
+    <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{seasonWhen(sea.eyebrow)}</small><b>{tx(sea.title)}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
       <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
   {#if news.show && day2 && !tour.on && !keepShow && !statsAsk}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
     <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " " + tx("and") + " " + (Math.min(3, NEWS[0].items.length) - 1) + " " + tx("more") : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
@@ -151,17 +152,17 @@
 
   {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>{tx("Continue")}</h2></div>
     <div class="list group cont">
-      {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={last.ty[1]} size={44} /><span><b>{last.t}</b><small>{tx("Last opened ·")} {tx(D.folders[last.f][0])}</small></span><Icon name="fwd" size={16} /></a>{/if}
+      {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={dishPic(last)} size={44} /><span><b>{last.t}</b><small>{tx("Last opened ·")} {tx(D.folders[last.f][0])}</small></span><Icon name="fwd" size={16} /></a>{/if}
       {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>{tx("Learn")}</b><small>{lessonsDone} {tx("of")} {LEARN_N.lessons} {tx("lessons done")}</small></span><Icon name="fwd" size={16} /></a>{/if}
     </div></section>{/if}
 
   {#if rec.length > 1}
     <section class="sec"><div class="sec-h"><h2>{tx("Recently opened")}</h2><a href="#recipes">{tx("Recipes")}</a></div>
-      <div class="car">{#each rec as r (r!.id)}<a class="rc card press" href="#r-{r!.id}"><Dish kind={r!.ty[1]} size={88} /><b>{r!.t}</b><small>{tx(D.folders[r!.f][0])}</small></a>{/each}</div></section>
+      <div class="car">{#each rec as r (r!.id)}<a class="rc card press" href="#r-{r!.id}"><Dish kind={dishPic(r!)} size={88} /><b>{rt(r!)}</b><small>{tx(D.folders[r!.f][0])}</small></a>{/each}</div></section>
   {/if}
 
   <section class="sec two">
-    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={fr.ty[1]} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
+    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={dishPic(fr)} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
     {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>

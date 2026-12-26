@@ -42,7 +42,7 @@
 {#snippet one({ d, T }: { d: number; T: WeekTask[] })}{@const open = d === act}{@const pots = d === 0 && cooks.length > 1}
   <section class="pd" class:ticket={open} class:done={T.every((t) => got.has(t.k))}>
     <div class="h"><DayDot date={dayOf(w.start, d)} size={40} /><h2>{cap(weekday(w.start, d))}<small>{date(d)}{d === off ? ", " + tx("today") : ""}</small></h2></div>
-    {#if pots}<p class="pl">{cooks.length} {tx("dishes")}, {minText(S.total)}, {tx("hands-on")} {minText(S.hands)}</p>{#if !cooked}<Button kind={open ? "pri" : "line"} icon="flame" href="#session">{tx("Cook minute by minute")}</Button>{/if}{/if}
+    {#if pots}<p class="pl">{cooks.length} {tx("dishes")}, <span class="nobr">{minText(S.total)}</span>, {tx("hands-on")} <span class="nobr">{minText(S.hands)}</span></p>{#if !cooked}<Button kind={open ? "pri" : "line"} icon="flame" href="#session">{tx("Cook minute by minute")}</Button>{/if}{/if}
     <ul>{#each T as t (t.k)}{@const sd = t.kind === "warm" || t.kind === "cook" && t.day > 0 ? sideOf(home.d, w, t.r.id) : null}{@const mw = t.kind === "warm" ? mealWord(w, t) : ""}
       <li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick([t.k])}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button>
         <div><a href={taskHref(t)}><b>{plainName(t.r)[0]}</b><small>{#if t.kind === "warm" && t.r.home}{mw ? cap(mw) + ", " : ""}{from(t)}{#if open && d >= off && !t.r.home.c}. {taskText(t)}{/if}{:else}{taskText(t)}{/if}</small>{#if t.box && d >= off}<small>{tx("Boxes")}: {boxText(t.box)}</small>{/if}</a>

@@ -1,0 +1,68 @@
+@@ 84a7edfa
+r 300 g per portion: kačamak in a warm bowl => 300 g kačamak in a warm bowl
+q Yield 3000 => 4000
+pg 400
+@@ 6acffd44
+r 2 ružice (60 g) => 1 ružica (80 g)
+q Yield 1800 => 2400
+pg 80
+@@ 43b42920
+r 220 g per portion => 170 g per portion
+q Yield 2200 => 1700
+pg 170
+@@ 7c226fc4
+r 250 g per portion => 205 g per portion
+q Yield 2500 => 2050
+pg 205
+@@ dcf35157
+r 2 stuffed peppers (350 g) => 3 stuffed peppers (350 g)
+@@ fc2944e0
+r 3 cubes (25 g) => 1 cube (25 g)
+@@ d621c640
+r 30 balls (25 g) => 30 balls (31 g)
+r 2 pieces (50 g) => 1 piece (50 g)
+@@ 70563e58
+r Hot hold ≥ 63 °C 4 h => Hot hold ≥ 63 °C max 2 h
+@@ 1eb93b83
+r Hot hold ≥ 63 °C 4 h => Hot hold ≥ 63 °C max 2 h
+r left in the dispenser after 4 h => left in the dispenser after 2 h
+@@ d43f5f94
+r Fry 40 g spoonfuls => Fry 45 g spoonfuls
+r 4 fritters (200 g) => 4 fritters (170 g)
+q Yield 2000 => 1700
+pg 170
+@@ 058eb9bd
+r 4 draniki (200 g), crisp from the pan: on a warm plate, 40 g smetana => 4 draniki (150 g), crisp from the pan: on a warm plate, 40 g smetana, 15 g crisp bacon
+@@ d696e656
+r put 3 cherries on each => put 2 cherries on each
+r (60 vareniki) => (about 100 vareniki)
+q Yield 2000 => 2500
+pg 250
+@@ 1f0423d0
+r Room temperature 6 h => Room temperature max 4 h
+@@ d119b559
+r 2 pieces (60 g) => 3 pieces (80 g)
+q Yield 1800 => 2400
+pg 80
+@@ c2bf79bd
+r 120 g per portion => 140 g per portion
+q Yield 1440 => 1680
+pg 140
+@@ 8f2fd595
+r 80 g, warm => 100 g, warm
+r 1 piece (80 g) => 1 piece (100 g)
+q Yield 1600 => 2000
+pg 100
+@@ c7987a96
+r Press into 7 cm rings => Press into 8 cm rings
+r 1 frittatina (120 g) => 1 frittatina (190 g)
+q Yield 1920 => 3040
+pg 190
+@@ df172631
+r 100 g hot sciatt on a bed of dressed chicory => 105 g hot sciatt on 25 g dressed chicory
+q Yield 1200 => 1560
+pg 130
+@@ a5fc4722
+r 10 skewers (200 g) => 10 skewers (165 g)
+q Yield 2000 => 1650
+pg 165

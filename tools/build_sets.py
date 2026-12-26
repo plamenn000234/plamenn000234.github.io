@@ -5,7 +5,7 @@ Each set is three library cards rewritten in plain words for 4 portions (A Tue +
 Source format, " | " between English and Spanish:
 
   %% id | Name | Nombre | what is in it EN | ES
-  %% @breakfast, %% @sweet, %% @side: the recipes after it belong to no set; a side has "-" for the card id (cooked that evening, tools/sets/sides.map says with what)
+  %% @breakfast, %% @sweet, %% @dinner, %% @side: the recipes after it belong to no set (a dinner is offered when a dish of a set is swapped); a side has "-" for the card id (cooked that evening, tools/sets/sides.map says with what)
   === slug | card id | drawing in img/dish | Name | Nombre | fz60   (fz60: freezer days when the card gives none; say why in NOTES.md;
       kp72: hours it keeps, for a dry thing whose card gives a time that is not a fridge time; the card's own text must say it;
       st48: the card's text keeps the dish so long, but its list time is short because of rice or mash cooked with it, and the home recipe leaves that out)
@@ -31,7 +31,7 @@ OUT = os.path.join(ROOT, "app/src/core/sets.json")
 UNITS = {"", "large", "small", "tbsp", "tsp", "clove", "stick", "can", "sprig", "bunch", "pinch", "leaf", "square", "slice", "bottle", "cm", "ml", "g", "pc"}
 FR = {"½": 0.5, "¼": 0.25, "¾": 0.75}
 # what people do not eat, read from the ingredient names (English): p pork, b beef, l lamb, c chicken and turkey, a alcohol; f fish and seafood comes from the allergens
-KINDS = [("p", r"\b(pork|bacon|ham|chorizo|pancetta|prosciutto|sausages?)\b"), ("b", r"\b(beef|veal)\b"), ("l", r"\blamb\b"), ("c", r"\b(chicken|turkey|duck)\b"), ("a", r"\b(red|white|dry) wine\b(?! vinegar)|\b(beer|ale|stout|brandy|sherry|port|rum|marsala|mirin)\b")]
+KINDS = [("p", r"\b(pork|bacon|ham|chorizo|pancetta|prosciutto|sausages?|gelatine)\b"), ("b", r"\b(beef|veal)\b"), ("l", r"\blamb\b"), ("c", r"\b(chicken|turkey|duck)\b"), ("a", r"\b(red|white|dry) wine\b(?! vinegar)|\b(beer|ale|stout|brandy|sherry|port|rum|marsala|mirin)\b")]
 FISH = {2, 4, 14}
 errs = []
 
@@ -70,8 +70,8 @@ def parse():
                 if grp == "side": sides[a[0]] = cur
                 else:
                     recs[a[1]] = cur
-                    if grp: cur["c"] = {"breakfast": "b", "sweet": "s"}[grp]
-                    else: st["r"].append(a[1])
+                    if grp in ("breakfast", "sweet"): cur["c"] = grp[0]
+                    elif not grp: st["r"].append(a[1])
                 if not os.path.exists(os.path.join(ROOT, "img/dish", a[2] + ".webp")): errs.append(f"{at}: no drawing {a[2]}")
             elif s[0] in "@+!" and s[1] == " ": cur[{"@": "e", "+": "d", "!": "l"}[s[0]]] = two(s[2:], at)
             elif s.startswith("> "):
@@ -137,7 +137,7 @@ def main():
             m = re.search(r"(\d+) (h|days?|weeks?)\b", STORE.get(c["id"], "")); says = int(m[1]) * {"h": 1, "d": 24, "w": 168}[m[2][0]] if m else 0
             if says != c["_kp"] or not c.get("c") or not c["l"]: errs.append(f"{at}: kp{c['_kp']}, but the card says {STORE.get(c['id'])!r}, or there is no ! line")
             c["kp"] = c["_kp"]
-        elif c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1], 120)   # with meat in it: two days, like the dinners
+        elif c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1] or c["_st"], 120)   # with meat in it: two days, like the dinners
         elif c["k"] in usual: c["sd"] = usual[c["k"]]
         if c["_st"]:
             says = [int(x) for x in re.findall(r"(\d+) h\b", STORE.get(c["id"], ""))]

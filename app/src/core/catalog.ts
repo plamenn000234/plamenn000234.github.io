@@ -1,24 +1,33 @@
 // The recipe library: index.json, the per-collection r/*.json files, and the cook's own recipes (bb-mine).
 // Logic ported from the 2.x app so numbers stay identical.
 import type { HomeDish } from "./home";
-import { fold, key, splitName, shelf } from "./util";
+import { SAME } from "./sameProduct";
+import { fold, key, splitName, shelf, stepPieces } from "./util";
+import { dec } from "./dec";
 import { read, write, KEYS } from "./store.svelte";
 
+import { dishArt } from "./dishArt";
 import { ROOT } from "./root";
 export { ROOT };
 import { getData } from "./data";
 import { NO_FACTS, isDinner, type WeekFacts } from "./week";
+import { findHome, queryWords, type Hit } from "./homeFind";
+import { lang, names, namesReady, rt, titles, titlesFrom, titlesReady } from "./i18n.svelte";
 import { esStart, esToEn, potWords, relax, wantsIdeas } from "./plainSearch";
 export type Product = [name: string, sec: number, unit: string, k: number, per: number, note: string];
 export interface Recipe {
   id: string; name: string; t: string; s: string; f: number; sub: string; N: number; pg: number; pu: string;
   algs: number[]; kcal: number; also: number[]; lines: [number, number][]; diet: number;
-  hay: string; tl: string; ty: [number, string]; tg: [course: number, main: number, cuisine: number]; w: WeekFacts;
+  hay: string; tl: string; tg: [course: number, main: number, cuisine: number]; w: WeekFacts;
   mine?: boolean; semi?: boolean; y?: number; semis?: [string, number][];
   /** set only on the copy My week uses for a home version of the card (core/home.ts) */
   home?: HomeDish;
+  /** the Spanish name, folded for the search */
+  te?: string;
 }
-export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string> }
+export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string>; es?: EsCard }
+/** The Spanish text of a tech card (es/<collection>.json, the same files the website uses): name, yield, [heading, steps] of each part, storage, allergens. */
+export interface EsCard { n: string; yl: string; c: [string, string[]][]; st: string; al: string }
 export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";
@@ -37,11 +46,18 @@ const cache = new Map<string, Promise<Record<string, Detail>>>();
 
 export const mineFolder = () => MINE_F;
 export const mineList = () => mine;
+/** The subsection of a card without its original name: "Soups (Zuppe)" → "Soups". */
+export const subOf = (r: Recipe) => r.sub.replace(/ \(.+\)$/, "");
+/** Subsections of a collection in the order of the library, with their number of cards. Cards borrowed from other collections have none here. */
+export function subsOf(f: number): [string, number][] { const m = new Map<string, number>(); for (const r of R) if (r.f === f && r.sub) m.set(subOf(r), (m.get(subOf(r)) || 0) + 1); return [...m]; }
 /** Library collections, without the cook's own "My recipes" (same number as the website). */
 export const libCollections = () => D.folders.length - (MINE_F >= 0 ? 1 : 0);
 
+// the search reads the Spanish card names too; they come before or after the library, whichever file is faster
+const nameEs = (t: Record<string, string>) => { for (const o of R) if (t[o.id] && !o.te) { o.te = fold(splitName(t[o.id])[0]); o.hay += " " + fold(t[o.id]); } VOCAB = null; };
+titlesFrom(() => getData("es/titles.json").then((x) => { if (!x.ok) throw new Error("http"); return x.json(); }), nameEs);
 export async function load() {
-  const res = await getData("index.json");
+  const [res] = await Promise.all([getData("index.json"), namesReady(), titlesReady()]);
   if (!res.ok) throw new Error("index.json " + res.status);
   const j = await res.json();
   D.v = j.v; D.sections = j.sections; D.folders = j.folders; D.products = j.products;
@@ -49,9 +65,9 @@ export async function load() {
   prodHay = D.products.map((p) => fold(p[0]));
   R = j.r.map((a: any[]) => {
     const [t, s] = splitName(a[1]);
-    const o: Recipe = { id: a[0], name: a[1], t, s, f: a[2], sub: a[3], N: a[4] || 1, pg: a[5], pu: a[6], algs: a[7], kcal: a[8], also: a[9], lines: a[10], diet: a[11], hay: "", tl: "", ty: [0, ""], tg: a[12] || [-1, -1, -1], w: a[13] || NO_FACTS };
+    const o: Recipe = { id: a[0], name: a[1], t, s, f: a[2], sub: a[3], N: a[4] || 1, pg: a[5], pu: a[6], algs: a[7], kcal: a[8], also: a[9], lines: a[10], diet: a[11], hay: "", tl: "", tg: a[12] || [-1, -1, -1], w: a[13] || NO_FACTS };
     o.hay = fold(a[1] + " " + a[3] + " " + D.folders[a[2]][0]); o.tl = fold(t);
-    folderCount[a[2]]++; o.also.forEach((x) => folderCount[x]++); o.ty = dishType(o);
+    folderCount[a[2]]++; o.also.forEach((x) => folderCount[x]++);
     byId.set(o.id, o); return o;
   });
   // cards merged into another card keep working for favourites, notes, plans and old links
@@ -60,6 +76,7 @@ export async function load() {
   if (MINE_F < 0) { D.folders.push(["My recipes", MINE_SLUG]); MINE_F = D.folders.length - 1; folderCount.push(0); }
   if (!D.sections.includes(OTHER_SEC)) D.sections.push(OTHER_SEC);
   mineSync();
+  if (titles.v) nameEs(titles.v);
 }
 
 // The public page of a library tech card on toquebook.app (same slug as tools/build_site.py), or the home page for own recipes.
@@ -67,8 +84,9 @@ export const SITE = "https://toquebook.app";
 export function webUrl(r: Recipe | null | undefined) {
   if (!r || r.mine || r.id.length !== 8) return SITE + "/";
   const TR: Record<string, string> = { "œ": "oe", "Œ": "Oe", "æ": "ae", "Æ": "Ae", "ø": "o", "Ø": "O", "ß": "ss", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "þ": "th", "ð": "d", "ı": "i" };  // same as the site's slug()
-  const s = r.name.split(" · ")[0].replace(/[œŒæÆøØßđĐłŁþðı]/g, (c) => TR[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";
-  return `${SITE}/r/${s}-${r.id}/`;
+  const slug = (n: string) => n.replace(/[œŒæÆøØßđĐłŁþðı]/g, (c) => TR[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";
+  const es = lang.v === "es" && titles.v?.[r.id]; // the Spanish page of the card
+  return es ? `${SITE}/es/r/${slug(splitName(es)[0])}-${r.id}/` : `${SITE}/r/${slug(splitName(r.name)[0])}-${r.id}/`;
 }
 
 export function prodIndex(name: string) {
@@ -107,8 +125,8 @@ function mineToR(u: Mine): Recipe {
   const [t, s0] = splitName(u.name);
   const o: Recipe = { id: u.id, name: u.name, t, s: s0, f: MINE_F, sub: u.semi ? "Sub-recipe" : "", N, pg: Number(u.pg) || 0, pu: "g",
     algs: [...info.algs].sort((a, b) => a - b), kcal: Number(u.kcal) || 0, also: [], lines: [...acc].map(([pi, g]) => [pi, g] as [number, number]), diet: info.diet, mine: true,
-    semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", ty: [0, ""], tg: [u.semi ? 7 : -1, -1, -1], w: mineFacts(u.st) };
-  o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t); o.ty = dishType(o);
+    semi: !!u.semi, y: u.semi ? semiYield(u) : 0, semis: info.semis.map(([id, q]) => [id, q / N] as [string, number]), hay: "", tl: "", tg: [u.semi ? 7 : -1, -1, -1], w: mineFacts(u.st) };
+  o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t);
   return o;
 }
 export function mineSync() {
@@ -132,14 +150,47 @@ export async function detail(r: Recipe): Promise<Detail> {
   const all = await cache.get(slug)!;
   if (!all[r.id]) { // a saved copy older than index.json: ask the network once
     const x = await getData("r/" + slug + ".json", true).then((y) => (y.ok ? y.json() : null)).catch(() => null);
-    if (x) { cache.set(slug, Promise.resolve(x)); return x[r.id]; }
+    if (x) { cache.set(slug, Promise.resolve(x)); return inSpanish(x[r.id], slug, r.id); }
   }
-  return all[r.id];
+  return inSpanish(all[r.id], slug, r.id);
 }
+/* The Spanish text sits beside the English one: grams, scaling, shelf life and the plan are read from the English card. */
+let esNotes: Promise<unknown> | null = null, NOTES: Record<string, string> = {};
+const json = (p: string) => getData(p).then((x) => { if (!x.ok) throw new Error("http"); return x.json(); });
+async function inSpanish(d: Detail, slug: string, id: string): Promise<Detail> {
+  if (!d || lang.v !== "es" || !titles.v?.[id]) return d;
+  try {
+    const k = "es/" + slug; if (!cache.has(k)) cache.set(k, json(k + ".json").catch((e) => { cache.delete(k); throw e; }));
+    const [all] = await Promise.all([cache.get(k)!, (esNotes ??= json("es/notes.json").then((n) => { NOTES = n; }, () => { esNotes = null; }))]);
+    const es = all[id] as unknown as EsCard | undefined;
+    // a translation that is behind the card is not shown: steps must match one to one
+    return es && es.c.length === d.c.length && es.c.every((c, i) => c[1].length === d.c[i][3].length) ? { ...d, es } : d;
+  } catch { return d; }
+}
+type Comp = Detail["c"][number];
+type D0 = Detail | null | undefined;
+const esOf = (d: D0) => (lang.v === "es" ? d?.es : undefined);
+const esPart = (d: D0, c: Comp) => esOf(d)?.c[d!.c.indexOf(c)];
+/** Is the text of this card shown in Spanish? */
+export const isEs = (d: D0): boolean => !!esOf(d);
+/** Heading and steps of a part, storage and allergen line, in the language of the app. */
+export const headIn = (d: D0, c: Comp): string => esPart(d, c)?.[0] || c[0];
+export const stepsIn = (d: D0, c: Comp): string[] => esPart(d, c)?.[1] || c[3];
+export const storeIn = (d: D0): string => esOf(d)?.st || d?.st || "";
+export const algsIn = (d: D0): string => esOf(d)?.al || d?.al || "";
+/** The small note of a part ("Yield ≈ 1200 g"): the pattern is in es/notes.json, the numbers come from the card. */
+export function noteIn(d: D0, s: string): string {
+  if (!esOf(d)) return s;
+  const n: string[] = [], e = NOTES[s.replace(/\d[\d.,]*\d|\d/g, (x) => (n.push(x), "#"))];
+  return e ? e.replace(/#/g, () => dec(n.shift() ?? "")) : s;
+}
+/** Pieces of a step with the word the Spanish step uses: "Shape 20 patties" / "Formar 20 hamburguesas". */
+export const piecesIn = (d: D0, c: Comp, i: number, N: number, p: number): [number, string][] =>
+  stepPieces(c[3][i], N, p).map(([q, w]) => { const e = esPart(d, c)?.[1][i], m = e && new RegExp("(?<![\\d.,])" + Math.round((q / p) * N) + " (\\p{L}+)", "u").exec(e); return [q, m ? m[1] : w]; });
 
 /* ---------- search ---------- */
 export const inColl = (r: Recipe, c: number) => r.f === c || r.also.includes(c);
-export interface Filter { q: string; coll: number; diet: number; free: Set<number>; low: boolean; sort: "rel" | "az" | "kcal"; only?: Set<string> | null; not?: Set<number> | null; course?: number; main?: number; cui?: number; home?: boolean }
+export interface Filter { q: string; coll: number; diet: number; free: Set<number>; low: boolean; sort: "rel" | "az" | "kcal"; only?: Set<string> | null; not?: Set<number> | null; course?: number; main?: number; cui?: number; sub?: string; home?: boolean }
 // Search that understands cooks from everywhere: US and UK names, plurals and one typo.
 // Each group lists names of the same thing; the first is the one used in the tech cards.
 const SYN: string[][] = [
@@ -148,7 +199,7 @@ const SYN: string[][] = [
   ["single cream", "light cream"], ["icing sugar", "powdered sugar", "confectioners sugar", "confectioners"], ["caster sugar", "superfine sugar"],
   ["minced", "ground"], ["mince", "ground meat"], ["chickpea", "garbanzo"], ["cornflour", "cornstarch", "corn starch"], ["plain flour", "all-purpose flour", "all purpose flour", "ap flour"],
   ["strong flour", "bread flour"], ["beetroot", "beet"], ["swede", "rutabaga"], ["mangetout", "snow pea"], ["broad bean", "fava"], ["butter bean", "lima bean"],
-  ["romaine", "cos"], ["biscuit", "cookie"], ["savoiardi", "ladyfinger"], ["fillet", "filet"], ["yoghurt", "yogurt"], ["chilli", "chili"],
+  ["romaine", "cos"], ["lasagne", "lasagna"], ["biscuit", "cookie"], ["savoiardi", "ladyfinger"], ["fillet", "filet"], ["yoghurt", "yogurt"], ["chilli", "chili"],
   ["pepper", "capsicum", "bell pepper"], ["grill", "broil"], ["crisps", "potato chips"], ["chips", "fries"], ["tomato puree", "tomato paste"], ["passata", "tomato sauce"],
   ["bicarbonate of soda", "baking soda"], ["dark chocolate", "bittersweet chocolate", "semisweet chocolate"], ["treacle", "molasses"], ["golden syrup", "light corn syrup"],
   ["stock", "broth"], ["beef mince", "ground beef", "minced beef", "hamburger meat"], ["pork mince", "ground pork", "minced pork"], ["turkey mince", "ground turkey", "minced turkey"], ["chicken mince", "ground chicken", "minced chicken"], ["lamb mince", "ground lamb", "minced lamb"], ["clingfilm", "plastic wrap"], ["greaseproof paper", "parchment"], ["porridge", "oatmeal"],
@@ -181,10 +232,11 @@ const SYN: string[][] = [
 const SYN_MAP = new Map<string, string[]>();
 for (const g of SYN) for (const w of g) SYN_MAP.set(fold(w), g.map(fold).filter((x) => x !== fold(w)));
 const SYN_RE: [RegExp, string[]][] = [...SYN_MAP].filter(([k]) => k.length > 2).map(([k, a]) => [new RegExp(`(^|[^\\p{L}])${k}(?=[^\\p{L}]|$)`, "u"), a]);
-const stem = (t: string) => t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
+const stem = (t: string) => /^(tomat|potat)oe$/.test(t) ? t.slice(0, -1) : t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
 let VOCAB: Set<string> | null = null;
 function vocab() {
-  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); }
+  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w);
+    for (const k of SYN_MAP.keys()) for (const w of k.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); }
   return VOCAB;
 }
 function near(a: string, b: string, max: number) { // edit distance <= max (insert, delete, change, swap)
@@ -206,19 +258,32 @@ function fixTypo(t: string) { // a word that appears nowhere: the closest word t
   if (t.length < 5 || /\d/.test(t)) return t;
   if (fixCache.has(t)) return fixCache.get(t)!;
   const V = vocab(); let out = t;
-  if (![...V].some((w) => w.includes(t))) { const max = t.length >= 8 ? 2 : 1; for (const w of V) if (near(t, w, max)) { out = w; break; } }
+  if (![...V].some((w) => w.includes(t))) for (const max of t.length >= 8 ? [1, 2] : [1]) { const w = [...V].find((x) => near(t, x, max)); if (w) { out = w; break; } } // one slip before two
   fixCache.set(t, out); return out;
 }
 const FILLER = new Set(["and", "with", "the", "of", "con", "de", "del"]); // "chicken and rice": "and" was found in "sandwich"
 /** The folded text, in English when it is Spanish, and with US/UK names swapped. */
 function variants(q: string): string[] {
-  const base = fold(q).replace(/\s+/g, " ").trim(), strs = new Set([base]), en = esToEn(base); if (en) strs.add(en);
+  // a slip is put right first, so that "zuchini" is courgette too; a Spanish word is not a slip
+  const base = fold(q).trim().split(/\s+/).map((w) => (esToEn(w) === w && /^\p{L}+$/u.test(w) ? fixTypo(w) : w)).join(" "), strs = new Set([base]), en = esToEn(base); if (en) strs.add(en);
   for (const [re, alts] of SYN_RE) if (re.test(base) || re.test(en)) for (const a of alts) for (const s0 of [...strs]) if (strs.size < 10) strs.add(s0.replace(re, `$1${a}`));
   return [...strs];
 }
 /** Versions of the query to try: as typed (plurals stemmed, typos fixed) and with US/UK names swapped. */
 export function queryAlts(q: string): string[][] {
-  return variants(q).map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t, _i, a) => (t.length > 1 || /\d/.test(t)) && !(a.length > 1 && FILLER.has(t))).map((t) => stem(fixTypo(t))));
+  return variants(q).map((s1) => s1.split(/[^\p{L}\p{N}%]+/u).filter((t, _i, a) => (t.length > 1 || /\d/.test(t)) && !(a.length > 1 && FILLER.has(t))).map(stem));
+}
+
+const DIET: [RegExp, (h: HomeDish) => boolean][] = [
+  [/(^| )(vegan[oa]?s?|plant[ -]based)(?= |$)/, (h) => h.dt > 1], [/(^| )(vegetarian[oa]?s?|veggie|meatless|meat[ -]free|sin carne)(?= |$)/, (h) => h.dt > 0],
+  [/(^| )(gluten[ -]free|sin gluten)(?= |$)/, (h) => !h.al.includes(1)], [/(^| )(dairy[ -]free|lactose[ -]free|sin lactosa)(?= |$)/, (h) => !h.al.includes(7)]];
+/** Home dishes for a search: a slip in a word, the US, UK or Spanish name, and "vegan dinner" as any vegan dish. */
+export function homeHits(list: [string, HomeDish][], q: string, l: "en" | "es"): Hit[] {
+  let t = fold(q).replace(/\s+/g, " ").trim();
+  for (const [re, ok] of DIET) if (re.test(t)) { list = list.filter(([, h]) => ok(h)); t = t.replace(re, "$1").replace(/ +/g, " ").trim(); t = relax(t) ?? t; }
+  if (!queryWords(t).length) return findHome(list, "", l);
+  for (const v of variants(t)) { const h = findHome(list, v, l); if (h.length) return h; }
+  return [];
 }
 
 const SOFT = "Texture-Modified Meals (IDDSI)"; // for people who cannot chew: "ground beef" must not start with "Minced & Moist"
@@ -244,6 +309,7 @@ export function filtered(ui: Filter): Recipe[] {
   for (const r of R) {
     if (ui.only && !ui.only.has(r.id)) continue;
     if (ui.coll >= 0 && !inColl(r, ui.coll)) continue;
+    if (ui.sub && (r.f !== ui.coll || subOf(r) !== ui.sub)) continue;
     if (ui.course != null && ui.course >= 0 && r.tg[0] !== ui.course) continue;
     if (ui.main != null && ui.main >= 0 && r.tg[1] !== ui.main) continue;
     if (ui.cui != null && ui.cui > -2 && r.tg[2] !== ui.cui) continue; // -2 any cuisine, -1 international
@@ -257,12 +323,12 @@ export function filtered(ui: Filter): Recipe[] {
         let sc = 0, ok = toks.length > 0;
         for (const [k, t] of toks.entries()) {
           const o = t.includes("|") ? t.split("|") : [t], has = (h: string) => o.some((x) => h.includes(x)); // "cookies": cookie or cooky
-          const whole = words[n][k].test(r.tl) ? 0 : 2;
-          if (o.some((x) => r.tl.startsWith(x))) sc += 6 - whole; else if (has(r.tl)) sc += 4 - whole; else if (has(r.hay)) sc += 2;
+          if (has(r.tl) || (r.te && has(r.te))) { const T = has(r.tl) ? r.tl : r.te!; sc += (o.some((x) => T.startsWith(x)) ? 6 : 4) - (words[n][k].test(T) ? 0 : 2); } else if (has(r.hay)) sc += 2;
           else if (r.lines.some((l) => has(prodHay[l[0]]))) sc += 1; else { ok = false; break; }
         }
         const both = near2[n];
         if (ok && both) { if (both.test(r.tl)) sc += 4; else if (both.test(r.hay)) sc += 2; else if (r.lines.some((l) => both.test(prodHay[l[0]]))) sc += 3; }
+        if (ok && n) sc = Math.max(0, sc - 2.5); // another name of the same thing: "gravy" is gravy before jus
         if (ok && sc > score) score = sc;
       }
       if (score < 0) continue;
@@ -271,10 +337,10 @@ export function filtered(ui: Filter): Recipe[] {
     } else score = 0;
     out.push([r, score]);
   }
-  if (ui.sort === "az") out.sort((a, b) => a[0].t.localeCompare(b[0].t));
+  if (ui.sort === "az") out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0])));
   else if (ui.sort === "kcal") out.sort((a, b) => (a[0].kcal || 9999) - (b[0].kcal || 9999));
-  else if (alts.length) out.sort((a, b) => b[1] - a[1] || a[0].t.localeCompare(b[0].t));
-  else out.sort((a, b) => a[0].t.localeCompare(b[0].t));
+  else if (alts.length) out.sort((a, b) => b[1] - a[1] || rt(a[0]).localeCompare(rt(b[0])));
+  else out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0])));
   return out.map((x) => x[0]);
 }
 
@@ -285,11 +351,47 @@ let use: number[] | null = null;
 export function findProducts(q: string, n = 8, es = false): number[] {
   const t0 = fold(q).trim(); if (t0.length < 2) return [];
   if (!use) { use = D.products.map(() => 0); for (const r of R) for (const [pi] of r.lines) use[pi] = (use[pi] || 0) + 1; }
+  const sp = es && names.v ? names.v : null; // in Spanish the Spanish names answer too
   const en = es ? esStart(t0) : "", ts = en ? [en] : variants(t0), rank = new Map<number, number>();
-  prodHay.forEach((h, i) => { if ((use![i] || 0) > 0) for (const t of ts) { const st = h.startsWith(t) ? 0 : h.includes(" " + t) ? 1 : h.includes(t) || allWords(h, t) ? 2 : 3; if (st < 3) rank.set(i, Math.min(st, rank.get(i) ?? 3)); } });
+  const see = (i: number, h: string, t: string) => { const st = h.startsWith(t) ? 0 : h.includes(" " + t) ? 1 : h.includes(t) || allWords(h, t) ? 2 : 3; if (st < 3) rank.set(i, Math.min(st, rank.get(i) ?? 3)); };
+  prodHay.forEach((h, i) => { if ((use![i] || 0) > 0) { for (const t of ts) see(i, h, t); const n = sp?.[D.products[i][0]]; if (n) see(i, fold(n), t0); } });
   const made = (i: number) => (MADE_OF.test(prodHay[i]) && !ts.some((t) => MADE_OF.test(t)) ? 1 : 0); // the chicken before its stock
-  return [...rank.keys()].sort((a, b) => rank.get(a)! - rank.get(b)! || made(a) - made(b) || use![b] - use![a]).slice(0, n);
+  const list = [...rank.keys()].sort((a, b) => rank.get(a)! - rank.get(b)! || made(a) - made(b) || use![b] - use![a]);
+  return [...new Set(list.map(leadOf))].slice(0, n); // one product once, not under each of its names
 }
+/* ---------- one product under two names ---------- */
+/** "Flaked almonds" and "Almonds, flaked" are one thing to buy: the same words in another order, or one of many. */
+const wordKey = (n: string) => (fold(n).match(/[a-z0-9]+/g) || []).filter((w) => !/^(and|or|the|of)$/.test(w)).map((w) => w.replace(/(es|s)$/, "")).sort().join(" ");
+let ALSO: Map<string, string> | null = null; // "minced beef" -> "beef mince": two names for one product, listed in sameProduct.ts
+const also = (k: string) => (ALSO ??= new Map(SAME.flatMap((g) => g.map((n): [string, string] => [wordKey(n), wordKey(g[0])])))).get(k) ?? k;
+/** Kilograms and litres of one product add up (the library counts 1 L as 1 kg); pieces do not. */
+const unitKey = (p: Product) => ((p[2] === "kg" || p[2] === "L") && p[4] === 1000 ? "kg" : p[2]);
+const sameKey = (p: Product) => also(wordKey(p[0])) + "|" + unitKey(p);
+let TW: { of: Product[]; lead: number[]; all: Map<number, number[]>; at: Map<string, number> } | null = null;
+function twinTable() {
+  if (TW && TW.of === D.products) return TW;
+  const n = D.products.map(() => 0); for (const r of R) for (const [pi] of r.lines) n[pi] = (n[pi] || 0) + 1;
+  const by = new Map<string, number[]>(), lead: number[] = [], all = new Map<number, number[]>(), at = new Map<string, number>();
+  D.products.forEach((p, i) => { if (p[5] === "My product") return; const k = sameKey(p); by.set(k, [...(by.get(k) || []), i]); });
+  for (const g of by.values()) { g.sort((a, b) => n[b] - n[a] || a - b); all.set(g[0], g); for (const i of g) lead[i] = g[0]; }
+  D.products.forEach((p, i) => { const j = lead[i] ?? i; if (!at.has(p[0])) at.set(p[0], j); });
+  return (TW = { of: D.products, lead, all, at });
+}
+let LOC: { of: unknown; at: Map<string, string> } | null = null;
+/** The library product a cook means by a name typed in Spanish: "mantequilla" is Butter. Of several, the one most cards use. */
+export function libName(name: string): string | null {
+  const t = twinTable(), d = names.v;
+  if (!LOC || LOC.of !== (d || t)) {
+    const n = new Map<string, number>(), at = new Map<string, string>(); for (const r of R) for (const [pi] of r.lines) { const k = D.products[pi][0]; n.set(k, (n.get(k) || 0) + 1); }
+    for (const p of D.products) { const es = d?.[p[0]]; if (!es) continue; const k = fold(es), was = at.get(k); if (!was || (n.get(p[0]) || 0) > (n.get(was) || 0)) at.set(k, p[0]); }
+    LOC = { of: d || t, at };
+  }
+  return LOC.at.get(fold(name).trim()) ?? null;
+}
+/** The product that stands for all its twins: the name most cards use. */
+export const leadOf = (pi: number) => twinTable().lead[pi] ?? pi;
+/** Every name of a product, the leading one first. A name outside the library is alone. */
+export function namesOf(name: string): string[] { const t = twinTable(), i = t.at.get(name), g = i == null ? null : t.all.get(i); return g ? [...new Set(g.map((x) => D.products[x][0]))] : [name]; }
 const allWords = (h: string, t: string) => t.split(" ").every((w) => h.startsWith(w) || h.includes(" " + w));
 export const isStaple = (pi: number) => STAPLE.has(fold(D.products[pi]?.[0] || ""));
 export interface Have { r: Recipe; hit: number; miss: number }
@@ -336,35 +438,14 @@ export function byProducts(picks: Pick[], base: Recipe[]): Have[] {
 }
 
 /* ---------- dish picture ---------- */
-export function dishType(r: Recipe): [number, string] {
-  if(r.semi)return [30,"semi"];
-  const f=D.folders[r.f][0], t=" "+fold(r.t)+" ";
-  const sec=[0,0,0,0,0,0,0,0];for(const [pi,g] of r.lines){const p=D.products[pi];if(p[2]!=="pcs")sec[p[1]]+=g}
-  const W=(re: string)=>new RegExp("\\b("+re+")","i").test(t);
-  if(f==="Drinks"||f==="Bar & Lounge"||/Cocktail|Punch|Mocktail|Bar Spec/.test(f)||W("cocktail|smoothie|lemonade|spritz|mocktail|punch|juice|negroni|martini|mojito|sangria|liqueur"))return W("coffee|espresso|latte|chai|tea|cocoa|chocolate|lassi|ayran")?[28,"coffee"]:[265,"glass"];
-  if(f==="Desserts")return W("ice cream|gelato|sorbet|semifreddo|granita|affogato|popsicle|kulfi")?[300,"ice"]:[335,"cake"];
-  if(f==="Soups"||W("soup|chorba|veloute|bisque|shorba|ramen|pho|chowder|gazpacho|consomme|minestrone|borscht|tarator"))return [36,"soup"];
-  if(W("burger|slider"))return [26,"burger"];
-  if(W("taco|burrito|quesadilla|nacho|enchilada|tostada|fajita"))return [48,"taco"];
-  if(W("risotto|pilaf|paella|biryani|fried rice|rice|pulao|jollof|congee|arancini"))return [44,"rice"];
-  if(W("noodle|udon|soba|pad thai|chow mein|lo mein|japchae"))return [0,"noodle"];
-  if(W("pizza|calzone|pinsa|pide|lahmacun"))return [8,"pizza"];
-  if(W("pasta|tagliolini|taglierini|bucatini|trofie|orecchiette|pici|paccheri|ziti|farfalle|conchiglie|fusilli|cannelloni|spaghetti|penne|tagliatelle|linguine|lasagn|ravioli|tortellini|gnocchi|risotto|noodle|orzo|macaroni|fettuccine|pappardelle|rigatoni|carbonara"))return [44,"pasta"];
-  if(W("skewer|kebab|souvlaki|yakitori|satay|brochette|shish"))return [16,"skewer"];
-  if(W("canape|crostini|bruschetta|tapas|pintxo|mezze"))return [285,"tapas"];
-  if(f==="Sauces"||f==="Marinades"||f==="Fermentation & Pickling")return [f==="Fermentation & Pickling"?95:18,"jar"];
-  if(sec[1]>=sec[0]&&sec[1]>15)return [W("shrimp|prawn|lobster|crab|mussel|clam|oyster|squid|octopus|scallop|calamari")?14:205,"fish"];
-  if(sec[0]>15)return [W("chicken|duck|turkey|poultry|quail|goose|pheasant")?30:8,"meat"];
-  if(W("sauce|dressing|marinade|vinaigrette|pesto|salsa|chutney|relish|aioli|mayonnaise|jus|gravy|coulis|stock|pickle|pickled|ferment|kimchi|sauerkraut|brine|rub"))return [W("pickle|pickled|ferment|kimchi|sauerkraut|brine")||f==="Fermentation & Pickling"?95:18,"jar"];
-  if(/(\b(cake|tart|tarte|mousse|ice cream|gelato|sorbet|cookies?|biscuits?|pudding|panna cotta|tiramisu|brownies?|meringue|macarons?|cheesecake|baklava|praline|ganache|caramel|truffles?|eclairs?|profiteroles?|churros|donuts?|doughnuts?|halva|fudge|parfait|creme brulee|crepes?|compote|jam|tres leches|dacquoise|sponge)\b)|torte\b|kaka\b/.test(t))return [335,"cake"];
-  if(f==="Bakery & Bread"||W("bread|focaccia|brioche|baguette|loaf|sourdough|dough|buns?|rolls?|pita|naan|flatbread|croissant|bagel|muffin|scone|pretzel|banitsa|pie|tortilla|pizza|toast|sandwich|crostini|bruschetta"))return [32,"bread"];
-  if(f==="Breakfast"||W("uova|huevos|oeufs|omelette|omelet|benedict|shakshuka|frittata|scrambled|eggs?|pancake|waffle|porridge|granola|oats"))return [46,"egg"];
-  if(W("cheese|burrata|halloumi|feta|camembert|brie|fondue|raclette|mozzarella|labneh"))return [50,"cheese"];
-  if(f==="Salads"||W("salad|slaw|tabbouleh|ceviche|carpaccio"))return [108,"leaf"];
-  if(W("curry|stew|tagine|ragout|ragu|goulash|chili|casserole|braise|kapama|moussaka|dal|daal"))return [22,"pot"];
-  // meat cut by name when the bird or joint is counted in pieces (goose, capon, whole turkey)
-  if(r.diet===0&&W("goose|turkey|capon|duck|chicken|poussin|guinea fowl|pheasant|quail|lamb|beef|pork|veal|venison|steak|ham|ribs|brisket|shank|loin|wellington|roast"))return [W("goose|turkey|capon|duck|chicken|poussin|guinea fowl|pheasant|quail")?30:8,"meat"];
-  return [r.diet===2?140:120,"leaf"];
+/** The drawing of a card, worked out when it is first shown (rules in dishArt.ts). Kept beside the card, not on it:
+ *  a screen may hold the card in its own state, which must not change while it is drawn. */
+const pics = new WeakMap<Recipe, string>();
+export function dishPic(r: Recipe): string {
+  const seen = pics.get(r); if (seen) return seen;
+  let meat = 0, fish = 0; for (const [pi, g] of r.lines) { const p = D.products[pi]; if (p[2] === "pcs") continue; if (p[1] === 0) meat += g; else if (p[1] === 1) fish += g; }
+  const pic = dishArt({ t: r.tl, s: fold(r.s), folder: D.folders[r.f][0], tg: r.tg, semi: r.semi, meat, fish });
+  pics.set(r, pic); return pic;
 }
 import { DISH, DISHA, FST, ALG } from "./constants";
 export const dishImg = (k: string) => { const d = DISH.includes(k) ? k : DISHA[k] || null; return d ? ROOT + "img/dish/" + d + ".webp" : ROOT + "img/dish/pot.webp"; };
@@ -381,6 +462,8 @@ export function euAlgs<T extends { algs?: number[]; av?: number }>(u: T): T {
 }
 export function mineSave(u: Mine) {
   u.av ??= ALG_V;
+  // "Mantequilla" from the list is saved as Butter, so its price, allergens and order line work in both languages; a sub-recipe of the cook keeps its name
+  u.ing = u.ing.map(([n, q]) => [SEMI.has(key(String(n))) ? n : libName(String(n)) ?? n, q]);
   const a = read<Mine[]>(KEYS.mine, []); const i = a.findIndex((x) => x.id === u.id); u.up = Date.now(); u.updatedAt = u.up;
   u.ver = (i >= 0 ? Number(a[i].ver) || 1 : 0) + 1;
   if (i >= 0) a[i] = u; else a.unshift(u); write(KEYS.mine, a); mineSync();
@@ -407,7 +490,7 @@ export function mineDraft(r: Recipe, d: Detail): Omit<Mine, "id"> {
   const comps = new Set(d.c.map((c) => fold(c[0] || "")).filter(Boolean)); // a component used in another one is already counted by its own lines
   for (const c of d.c) {
     for (const x of c[2]) { if (/^(cooked |total )?yield/i.test(x[0]) || /\([A-Z]\)\s*$/.test(x[0]) || (many && comps.has(fold(x[0].replace(/\s*\([^)]*\)\s*$/, ""))))) continue; ing.push([x[0], x[1]]); }
-    for (const st of c[3]) steps.push(many && c[0] ? c[0] + ": " + st : st);
+    for (const st of stepsIn(d, c)) steps.push(many && c[0] ? headIn(d, c) + ": " + st : st);
   }
-  return { name: r.name, N: r.N, pg: r.pu === "g" || !r.pu ? r.pg || 0 : 0, kcal: r.kcal || 0, diet: r.diet || 0, algs: [...r.algs], ing, steps, st: d.st || "", from: r.id };
+  return { name: (isEs(d) && titles.v?.[r.id]) || r.name, N: r.N, pg: r.pu === "g" || !r.pu ? r.pg || 0 : 0, kcal: r.kcal || 0, diet: r.diet || 0, algs: [...r.algs], ing, steps, st: storeIn(d), from: r.id };
 }

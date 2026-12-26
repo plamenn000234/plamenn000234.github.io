@@ -1,0 +1,258 @@
+@@ 8859068e
+pg 580
+r 520 g plate: 2 Cumberland sausages (140 g) on 250 g buttery mash, 100 ml onion gravy, 30 g peas => 580 g plate: 2 Cumberland sausages (140 g) on 220 g buttery mash, 140 ml onion gravy, 80 g peas
+@@ 0d54c953
+w butter
+@@ 7bab807e
+pg 570
+r Portion: ≈ 1/4 bird + stuffing => Portion: ≈ 570 g with bone (340 g chicken + stuffing, bread sauce, gravy)
+r 380 g Sunday roast on a warm plate: 1/4 chicken, 30 g sage and onion stuffing, 1 Yorkshire pudding, 120 g roast potatoes, 60 g greens, 80 ml gravy => 570 g per portion on a warm plate: 340 g chicken on the bone, 90 g sage and onion stuffing, 60 g bread sauce, 80 ml gravy; roast potatoes, greens and Yorkshire pudding alongside
+@@ 38fd48bd
+r 60 g andouille, 2 eggs, => 60 g andouille, 1 egg,
+@@ fd4984be
+pg 515
+r 450 g chicken and dumplings in a warm deep bowl, 2 dumplings on top => 515 g chicken and dumplings in a warm deep bowl, 3 dumplings on top
+@@ d5c94d99
+pg 305
+r (380 g total) => (305 g total)
+@@ 6442fe0c
+w coleslaw, biscuit
+@@ 68112b25
+pg 355
+r 6 khinkali (300 g) => 5 khinkali (355 g)
+@@ 4e8b033c
+pg 270
+@@ ce043e31
+pg 310
+r 380 g shkmeruli => 310 g shkmeruli
+w bread
+@@ e126e343
+pg 395
+r roll 60 g in each leaf => roll 85 g in each leaf
+r 3 rolls (350 g with sauce) on a warm plate: 60 ml cream sauce, 100 g boiled potatoes, 20 g lingonberries => 2 rolls (320 g) on a warm plate: 60 ml cream sauce, 15 g lingonberries, boiled potatoes alongside
+r 20 g lingonberries per plate => 15 g lingonberries per plate
+@@ cc2bdc1f
+w bread
+@@ fde1bdc9
+pg 580
+r 480 g plate => 580 g plate
+@@ 0cfd069d
+pg 155
+r 180 g per portion (3 merguez) => 155 g per portion (3 merguez)
+w couscous
+@@ ca15bd2e
+pg 570
+r 450 g per portion on a warm platter => 570 g per portion on a warm platter
+@@ 04bd5098
+pg 590
+r 1 francesinha (500 g with sauce) => 1 francesinha (590 g with sauce)
+r 100 ml hot beer-tomato sauce around, 150 g fries => 170 ml hot beer-tomato sauce around, fries alongside
+@@ 52c7e540
+pg 260
+@@ 881bf358
+pg 125
+r 100 g per portion at 8–12 °C => 125 g per portion at 8–12 °C
+@@ 62df97da
+w flatbread
+@@ 6d2c94e0
+r 130 g chicken on a chilled plate: 20 g peanut sauce => 130 g per portion on a chilled plate: 60 g chicken, 25 g peanut sauce
+@@ bf9fd5f4
+w bread
+@@ c1a06fd2
+w bread
+@@ aea8198e
+w bread
+@@ 906a0c21
+r (3 rolls, 140 g sauce) => (2 rolls, 160 g sauce)
+@@ af6e6618
+r Carve into quarters; serve with roasted apples. => Carve off the bone; serve with the roasted apples.
+r 1/4 duck (300 g on the bone) with 120 g baked apples on a warm plate: 30 ml jus over; with 150 g potatoes or red cabbage => 420 g per portion on a warm plate: 200 g carved duck, 60 g baked apples and 160 g red cabbage
+@@ 3c5e99ea
+w bread
+@@ 69349d49
+r (about 20 pieces) => (15 pieces)
+@@ 1056ab94
+w bread
+@@ a23ec957
+pg 450
+r in 100 ml caper sauce on a warm plate: 150 g boiled potatoes, 40 g beetroot => in 130 ml caper sauce on a warm plate: 180 g boiled potatoes, pickled beetroot alongside
+@@ a731a319
+w coleslaw
+@@ 4811b412
+pg 350
+r 300 g per portion (vetkoek with filling) => 350 g per portion (2 vetkoek with filling)
+@@ 21771f2c
+r 4 dolmeh (160 g) => 5 dolmeh (160 g)
+@@ 324966f8
+pg 250
+r 200 g per portion (3 kotlet) => 250 g per portion (3 kotlet = 170 g)
+@@ 90d8189a
+pg 250
+r 2 shami (220 g with garnish) on a warm plate: 20 g pickles, 30 g tomato salad, lavash => 3 shami with sauce (250 g) on a warm plate: pickles, tomato salad and lavash alongside
+w flatbread
+@@ 17c15101
+pg 465
+r 400 g locro per portion => 450 g locro per portion
+@@ 0c9fff75
+pg 250
+r 1 pastel (200 g) per portion => 2 pastéis (250 g) per portion
+@@ dd2c968e
+pg 365
+r 2 sopes (230 g) => 3 sopes (365 g)
+@@ 719341e9
+r (about 14 g) => (about 18 g raw)
+@@ 51ea7439
+pg 375
+r 1 chopped cheese hero (330 g) => 1 chopped cheese hero (375 g)
+@@ 210750d5
+pg 260
+r 2 corn dogs (200 g) on sticks => 2 corn dogs (230 g) on sticks
+@@ 060eb0bd
+r cut in 4: on a plate => cut in 3: on a plate
+@@ 4fe102d4
+pg 335
+r 1 trapizzino (240 g) => 2 trapizzini (335 g)
+@@ 37f8f174
+pg 360
+r 3 tacos (90 g migas each) => 360 g per portion: 3 tacos (80 g migas each)
+@@ 14aae4ba
+pg 500
+r Fill 10 trays × 420 g => Fill 10 trays × 470 g
+r 420 g per box => 500 g per box
+@@ 62c39a0e
+pg 360
+r 400 g per box => 360 g per box
+@@ 52f4fbab
+r Tray: 180 g couscous => Tray: 270 g couscous
+@@ ad682acd
+r 30 × 40 g => 30 × 47 g
+r oval kofta (33 g) => oval kofta (47 g raw)
+r Tray: 160 g pilaf, 3 kofta in 100 g sauce => Tray: 190 g pilaf, 3 kofta in 130 g sauce
+@@ e281c476
+r 2 fingers (38 g) => 1 finger (38 g)
+@@ 04bd5098
+e 100 ml de salsa caliente de cerveza y tomate alrededor y 150 g de patatas fritas => 170 ml de salsa caliente de cerveza y tomate alrededor y patatas fritas aparte
+@@ 0e3598c7
+r Roast crown to core 72 °C and ballotine to 75 °C => Roast crown and ballotine to core 75 °C
+@@ 6b119094
+pg 100
+r 1 flatbread (70 g) per guest => 2 flatbreads (100 g) per guest
+@@ 887249ee
+r ≤ 3 h from sunset => max 2 h
+@@ 99086fbf
+w bread
+@@ a34f304c
+pg 550
+r 450 g per portion: 220 g tochitură beside 150 g mămăligă => 550 g per portion: 220 g tochitură beside 230 g mămăligă
+@@ a9f3d8eb
+r on a chilled plate => on a warm plate
+@@ 8cabb1eb
+r (69 g hot-water crust, 88 g filling), on a warm plate => (69 g hot-water crust, 88 g filling), cold, wrapped or on a board
+@@ 39e16de5
+w bread
+@@ 9511752f
+w Worcestershire sauce
+@@ 157b9c13
+w XO sauce
+@@ 51d5a2a3
+w tentsuyu
+@@ 02c6fd04
+w bread
+@@ 091b00e6
+r Spread 40 g mince => Spread 55 g mince
+@@ 49b9d85d
+r 4 rolls with smoked bacon => 3 rolls with smoked ribs
+w sour cream
+@@ 89e51c77
+w sour cream
+@@ f339787c
+r 2 stuffed peppers (380 g) => 3 stuffed peppers (380 g)
+@@ 622c98cd
+pg 340
+r 300 g per portion => 340 g per portion
+@@ 5aabd85d
+w bread
+@@ 457b95f2
+r 3 kolduny (300 g) on a warm plate: 40 g smetana and 15 g fried bacon-onion over => 3 kolduny (300 g with sauce) on a warm plate: 90 g mushroom and sour cream sauce over
+@@ 5c71e02f
+pg 200
+r 20 cutlets × 80 g => 20 cutlets × 100 g
+r Shape 80 g oval => Shape 100 g oval
+r 2 cutlets (250 g with garnish) on a warm plate: 10 g melted butter over, with 150 g mashed potato and 50 g green peas => 2 cutlets (200 g) on a warm plate: 10 g melted butter over, mashed potato and green peas alongside
+@@ 28bed2c6
+r 1 Kyiv (250 g with garnish) on a warm plate, rested 2 min: 150 g mashed potato or pommes, 30 g green peas, => 1 Kyiv (250 g) on a warm plate, rested 2 min: mashed potato or pommes and green peas alongside,
+@@ ebcb5cf3
+pg 450
+r 350 g machanka in a bowl; 3 blini to dip and wrap. => 320 g machanka in a bowl; 3 blini to dip and wrap.
+r 350 g machanka in a warm clay pot or bowl: with 3 draniki or 1 blin for dipping => 320 g machanka in a warm clay pot or bowl: with 3 blini (130 g) for dipping
+@@ 6ccddb5c
+w sour cream
+@@ 9ca63b7e
+r with 2 herb dumplings => with 3 herb dumplings
+@@ 23c0e6f9
+r fried quail eggs => fried eggs
+@@ dcc7435f
+w bread
+@@ 57cdd3e4
+pg 620
+r 500 g per portion => 620 g per portion
+@@ 4b68d6dc
+pg 450
+r 1 wedge (380 g) => 1 wedge (370 g)
+@@ ef65751a
+w flatbread
+@@ 1a772ff9
+pg 540
+r 450 g plate: 1 pie, 150 g mash, 80 ml => 540 g plate: 1 pie, 200 g mash, 90 ml
+@@ 5d064dc4
+pg 465
+r 400 g per portion: 170 g mince beside 180 g mash => 465 g per portion: 215 g mince beside 200 g mash
+@@ 2f5121a9
+pg 140
+r 1 çibörek (120 g) => 1 çibörek (140 g)
+w ayran
+@@ 48f53343
+w vermicelli rice
+@@ 82dc2ada
+w vermicelli rice
+@@ dc5c58d6
+pg 300
+r 180 g per portion. Serve on pita => 300 g per portion: 2 skewers (150 g). Serve on pita
+@@ aeee1dd4
+w flatbread
+@@ ec76a984
+w bread
+@@ f927f75b
+q Yield 3000 => 4450
+pg 445
+r 300 g per portion: crispy omelette on 200 g jasmine rice => 445 g per portion: crispy omelette (175 g) on 225 g jasmine rice
+@@ 17c15101
+e 400 g por ración en => 450 g por ración en
+@@ 0c9fff75
+e 1 pastel (200 g) por ración => 2 pastéis (250 g) por ración
+@@ 6b119094
+e 1 pan plano (70 g) por comensal => 2 panes planos (100 g) por comensal
+@@ 887249ee
+e ≤ 3 h desde la puesta del sol => máximo 2 h
+@@ 23c0e6f9
+e huevos de codorniz fritos => huevos fritos
+@@ 1d0a764e
+q Yield 2400 => 3200
+@@ 5c10939a
+pg 460
+r 400 g paprikás with nokedli => 460 g paprikás with nokedli
+@@ a55bd1f7
+r 1 Pinkel (150 g) => ½ Pinkel (75 g)
+@@ 19361ed9
+r 2 slices Saumagen (380 g with garnish) on a warm plate: 120 g sauerkraut, 100 g mashed potato => 380 g per portion on a warm plate: 2 slices Saumagen (260 g) with 120 g sauerkraut, mashed potato alongside
+@@ 6bbd8fbc
+pg 430
+r 380 g kjøttkaker in brown sauce on a warm plate: 100 g potatoes, 50 g mushy peas, 20 g lingonberries => 430 g per portion on a warm plate: kjøttkaker in brown sauce with 100 g pea stew, boiled potatoes and lingonberries alongside
+@@ 8c747cf5
+r 380 g plate: 2 faggots in onion gravy, 150 g mash, 50 g mushy peas => 380 g per portion: 2 faggots in onion gravy, mash and mushy peas alongside
+@@ 82dc2ada
+r (6 meatballs => (5 meatballs
+@@ ec76a984
+r Wrap 280 g mix => Wrap 200 g mix
+@@ 4c8752b5
+r 6 balls => 4–5 balls

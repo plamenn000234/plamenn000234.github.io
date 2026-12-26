@@ -13,10 +13,15 @@ describe("finding a home dish by a product", () => {
   it("every word has to be there", () => { const a = names("spinach"), b = names("spinach chicken"); expect(b.length).toBeLessThan(a.length); for (const x of b) expect(a).toContain(x); });
   it("plurals, commas and Spanish", () => {
     expect(names("potatoes")).toEqual(names("potato")); expect(names("onions, carrots")).toEqual(names("carrot onion"));
-    expect(names("patatas", "es").length).toBeGreaterThan(5); expect(names("aubergine")).toEqual(names("eggplant"));
+    expect(names("patatas", "es").length).toBeGreaterThan(5); expect(names("aubergine").sort()).toEqual(names("eggplant").sort());
   });
   it("ham is not hamburger and egg is not eggplant", () => { for (const x of findHome(all, "eggs", "en")) expect(x.uses.join(" ") + d.r[x.id].n[0]).not.toMatch(/^aubergines?$/i); });
   it("a spice answers when nothing fresh does", () => { const x = findHome(all, "cumin", "en"); expect(x.length).toBeGreaterThan(3); expect(x[0].uses[0]).toMatch(/cumin/i); });
   it("nonsense finds nothing", () => expect(names("zzxq")).toEqual([]));
   it("words", () => expect(queryWords("Chicken and leeks, tomatoes")).toEqual(["chicken", "leek", "tomato"]));
+});
+describe("how people type a home dish", () => {
+  it("jam is not jamón, but jamón is still found", () => { for (const n of names("jam")) expect(n).not.toMatch(/\bham\b/i); expect(names("jamon")).toContain("Split pea and ham soup"); });
+  it("the words in the name come first", () => expect(names("tomato soup")[0]).toMatch(/tomato.*soup/i));
+  it("spring rolls are not rolled pastry, roast chicken is not noodles with roasted peanuts", () => { expect(names("spring rolls")).toEqual([]); expect(names("roast chicken").join()).not.toMatch(/noodles/i); });
 });

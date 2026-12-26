@@ -1,15 +1,16 @@
 <script lang="ts">
   import { pickDishes } from "../core/ui.svelte";
-  import { t as tx, tp, dloc } from "../core/i18n.svelte";
+  import { t as tx, tp, dloc, pn, rt } from "../core/i18n.svelte";
+  import { dec } from "../core/dec";
   // Prep list for the current order: semi-finished first, then each dish scaled, tick lines off as you go.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
   import { ord } from "../core/kitchen.svelte";
   import { byId, D } from "../core/catalog";
-  import { part, fmtG } from "../core/util";
+  import { part, partOf, fmtG } from "../core/util";
   import { prepData, semiNeeds, prepPdf, labelsPdf, type PrepItem } from "../core/pdfs";
-  import { makePdf, fileBase, today } from "../core/files";
+  import { makePdf, fileBase, today, fmtDay } from "../core/files";
   import Seg from "../ui/Seg.svelte";
   import { dayPlan, DAY_NAME, dayDate, hrsText, setBought, type Day } from "../core/plan";
   const o = ord.v;
@@ -31,7 +32,7 @@
   {#if !o.lines.length}
     <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" onclick={pickDishes}>{tx("Pick dishes")}</Button></div></Empty>
   {:else}
-    <div class="sub-h"><div><p class="eyebrow">{tx(o.name || "Order")} · {o.date || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep plan")}</h1></div>
+    <div class="sub-h"><div><p class="eyebrow">{tx(o.name || "Order")} · {fmtDay(o.date) || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep plan")}</h1></div>
       <div class="acts"><Button icon="tool-label" onclick={() => makePdf("Labels_" + fileBase(o.name || "prep") + "_" + today() + ".pdf", labelsPdf)}>{tx("Labels")}</Button><Button kind="pri" icon="pdf" onclick={() => makePdf("Prep_List_" + base() + ".pdf", prepPdf)}>{tx("PDF")}</Button></div></div>
     <div class="segw"><Seg options={["By day", "By dish"]} value={view} onchange={(i) => (view = i)} /></div>
     <p class="note">{view === 0 ? tx("When to make each part, from the tech cards: long brines, stocks and overnight sets move earlier, the last part is finished on the day. Move tasks to suit your kitchen.") : tx("Tap a line to tick it off. Labels print on an A4 sheet of 14 (99 × 38 mm), with the use-by date from the storage note.")}</p>
@@ -40,24 +41,24 @@
     {:else if view === 0}
       {#each days as { d, tasks } (d)}
         <section class="card pd day" class:svc={d === 0}><h2>{tx(DAY_NAME[d])}{#if dayDate(o.date, d)}<span class="dd">{" · " + dayDate(o.date, d, dloc())}</span>{/if}</h2><small class="muted">{tasks.length} {tx(tasks.length === 1 ? "task" : "tasks")}</small>
-          <ul>{#each tasks as x (x.k)}<li class:got={got.has("d" + x.k)}><button onclick={() => tick("d" + x.k)}><span><b class="dn">{x.dish}</b><small>{tp(part(x.what))}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></button>{#if x.kind === "semi" || x.kind === "buy"}<button class="mb" onclick={() => mb(x.id, x.kind === "semi")}>{x.kind === "semi" ? tx("Buy ready") : tx("Make it")}</button>{/if}</li>{/each}</ul>
+          <ul>{#each tasks as x (x.k)}<li class:got={got.has("d" + x.k)}><button onclick={() => tick("d" + x.k)}><span><b class="dn">{pn(x.dish)}</b><small>{tp(part(x.what))}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></button>{#if x.kind === "semi" || x.kind === "buy"}<button class="mb" onclick={() => mb(x.id, x.kind === "semi")}>{x.kind === "semi" ? tx("Buy ready") : tx("Make it")}</button>{/if}</li>{/each}</ul>
         </section>
       {/each}
     {:else}
       {#if need.length}
         <section class="card pd semi"><h2>{tx("Sub-recipes to make first")}</h2><small class="muted">{tx("For the dishes below. Open one to scale its batch.")}</small>
-          <ul>{#each need as [id, g]}{@const s = byId.get(id)}{#if s}<li class:got={got.has("s" + id)}><button onclick={() => tick("s" + id)}><span><a href="#r-{id}" onclick={(e) => e.stopPropagation()}>{s.t}</a></span><b class="num">{fmtG(g)}</b></button></li>{/if}{/each}</ul></section>
+          <ul>{#each need as [id, g]}{@const s = byId.get(id)}{#if s}<li class:got={got.has("s" + id)}><button onclick={() => tick("s" + id)}><span><a href="#r-{id}" onclick={(e) => e.stopPropagation()}>{rt(s)}</a></span><b class="num">{fmtG(g)}</b></button></li>{/if}{/each}</ul></section>
       {/if}
       {#each P as { r, d, p }, di}
         {@const f = p / r.N}
         <section class="card pd">
-          <h2><a href="#r-{r.id}">{r.t}</a></h2>
-          <small class="muted">{(Math.round(p * 10) / 10).toLocaleString("en")} portions{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""} · {D.folders[r.f][0]}</small>
+          <h2><a href="#r-{r.id}">{rt(r)}</a></h2>
+          <small class="muted">{dec((Math.round(p * 10) / 10).toLocaleString("en"))} {tx("portions")}{r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""} · {D.folders[r.f][0]}</small>
           {#if !d || !d.c.length}<p class="note">{tx("No recipe card yet.")}</p>
           {:else}{#each d.c as c, ci}
             {@const yl = c[2].find((x) => isY(x[0]))}
-            <h3>{part(c[0]) || "Ingredients"}</h3>
-            <ul>{#each c[2].filter((x) => !isY(x[0])) as x, i}{@const k = di + "." + ci + "." + i}<li class:got={got.has(k)}><button onclick={() => tick(k)}><span>{x[0]}</span><b class="num">{typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}</b></button></li>{/each}</ul>
+            <h3>{partOf(c[0], Math.abs(f - 1) > 0.01) || tx("Ingredients")}</h3>
+            <ul>{#each c[2].filter((x) => !isY(x[0])) as x, i}{@const k = di + "." + ci + "." + i}<li class:got={got.has(k)}><button onclick={() => tick(k)}><span>{pn(x[0])}</span><b class="num">{typeof x[1] === "number" ? fmtG(x[1] * f) : x[1]}</b></button></li>{/each}</ul>
             {#if yl && typeof yl[1] === "number"}<p class="yl">{tx("Yield ≈")} {fmtG(yl[1] * f)}</p>{/if}
           {/each}{/if}
           {#if d?.st}<p class="note st">{d.st}</p>{/if}
@@ -69,6 +70,12 @@
 <style>
   .day ul { min-width: 0; } .day li { display: flex; align-items: center; gap: 8px; min-width: 0; } .day li > button:first-child { flex: 1 1 0; width: auto; min-width: 0; }
   .day li .mb { flex: none; width: auto; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 12.5px; padding: 6px 11px; box-shadow: none; text-decoration: none; }
+  /* on a phone the switch goes under the task, so the task keeps the whole width */
+  @media (max-width: 480px) {
+    .day li:has(.mb) { flex-wrap: wrap; gap: 0; box-shadow: inset 0 -1px 0 var(--hair); padding-bottom: 10px; }
+    .day li:has(.mb) > button:first-child { flex: 1 1 100%; box-shadow: none; padding-bottom: 6px; }
+    .day li .mb { min-height: 36px; }
+  }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .pd { padding: 18px 20px 14px; margin-top: 14px; display: grid; }
   .pd h2 { font-size: 19px; } .pd h2 a { color: var(--ink); }

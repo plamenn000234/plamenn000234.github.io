@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf, rt } from "../core/i18n.svelte";
   // The new cook's first weeks: tests from the chef, recipes to learn, a checklist. Opened from the chef's link.
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -27,16 +27,16 @@
   {#if !p}
     <Empty title={tx("No onboarding yet")}>{tx("Your chef sends you a link. Open it on this phone and your first weeks appear here.")}</Empty>
   {:else}
-    <div class="head"><p class="eyebrow">{tx("From")} {p.by}{p.due ? " · tests due " + dueTxt(p.due) : ""}</p><h1>{tx("Welcome")}{p.st ? " to " + p.st : ""}</h1></div>
-    <section class="card pad prog"><b class="num">{pr.done}</b><small>of {pr.total} done</small>
+    <div class="head"><p class="eyebrow">{tx("From")} {p.by}{p.due ? " · " + tf("tests due {0}", dueTxt(p.due)) : ""}</p><h1>{p.st ? tf("Welcome to {0}", p.st) : tx("Welcome")}</h1></div>
+    <section class="card pad prog"><b class="num">{pr.done}</b><small>{tf("of {0} done", pr.total)}</small>
       <div class="bar"><i style="width:{pr.total ? (pr.done / pr.total) * 100 : 0}%"></i></div></section>
     <LearnLoad>
       {#if p.mods.length}<section class="blk"><h2>{tx("Tests to pass")}</h2><div class="group">
-        {#each p.mods as mid}{@const m = LD.mods.find((x) => x.id === mid)}{#if m}<a class="it" href="#m-{m.id}"><span class="ck" class:on={passed(m.id)}><Icon name="check" size={14} /></span><span><b>{tx("Module")} {m.n}: {m.t}</b><small>{passed(m.id) ? "Passed · send the certificate from Learn" : m.L.length + " lessons, then the test"}</small></span><Icon name="fwd" size={16} /></a>{/if}{/each}
+        {#each p.mods as mid}{@const m = LD.mods.find((x) => x.id === mid)}{#if m}<a class="it" href="#m-{m.id}"><span class="ck" class:on={passed(m.id)}><Icon name="check" size={14} /></span><span><b>{tx("Module")} {m.n}: {m.t}</b><small>{passed(m.id) ? tx("Passed · send the certificate from Learn") : tf("{0} lessons, then the test", m.L.length)}</small></span><Icon name="fwd" size={16} /></a>{/if}{/each}
       </div></section>{/if}
     </LearnLoad>
     {#if p.recs.length}<section class="blk"><h2>{tx("Recipes to learn")}</h2><div class="group">
-      {#each p.recs as rid}{@const r = byId.get(rid)}{#if r}<div class="it"><button class="ck" class:on={p.known.includes(rid)} aria-pressed={p.known.includes(rid)} aria-label="I know {r.t}" onclick={() => know(rid)}><Icon name="check" size={14} /></button><a href="#r-{rid}"><b>{r.t}</b><small>{p.known.includes(rid) ? "I know it" : "Open, cook it with the team, then tick it"}</small></a></div>{/if}{/each}
+      {#each p.recs as rid}{@const r = byId.get(rid)}{#if r}<div class="it"><button class="ck" class:on={p.known.includes(rid)} aria-pressed={p.known.includes(rid)} aria-label={tf("I know {0}", rt(r))} onclick={() => know(rid)}><Icon name="check" size={14} /></button><a href="#r-{rid}"><b>{rt(r)}</b><small>{tx(p.known.includes(rid) ? "I know it" : "Open, cook it with the team, then tick it")}</small></a></div>{/if}{/each}
     </div></section>{/if}
     {#if p.check.length}<section class="blk"><h2>{tx("First week")}</h2><div class="group">
       {#each p.check as c, i}<button class="it ckl" aria-pressed={p.ticks.includes(i)} onclick={() => tick(i)}><span class="ck" class:on={p.ticks.includes(i)}><Icon name="check" size={14} /></span><span><b>{c}</b></span></button>{/each}

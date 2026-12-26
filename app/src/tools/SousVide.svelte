@@ -50,11 +50,11 @@
   {#if isFinite(mins)}
     <Outs items={needHold ? [["Core reaches bath", hm(mins)], [tx("Hold at") + " " + bath + " °C", hm(hold)], ["Minimum in bath", hm(total)]] : [["Minimum in bath", hm(total)]]} />
     <p class="note">{tx("Start a timer for the minimum:")} <Timed text={total + " min"} label={r[0]} />{#if total > guideMax}{" "}{tx("The piece is thicker than the guide row: go by this time, not")} {r[2]}.{/if}</p>
-  {:else}<p class="note">{tx("Over")} {maxMm} {tx("mm is past the table")}{s.sh ? "" : " for a slab"}{tx(". Cut the piece thinner or check the core with a probe.")}</p>{/if}
+  {:else}<p class="note">{tx("Over")} {maxMm} {tx("mm is past the table")}{s.sh ? "" : " " + tx("for a slab")}{tx(". Cut the piece thinner or check the core with a probe.")}</p>{/if}
   <p class="note">{tx("Thickness is the thinnest side of the piece. Slab: steak, breast, fillet. Cylinder: loin, tenderloin, rolled roast.")}
     {#if needHold}{tx("The hold makes")} {r[0].toLowerCase()} {tx("safe at")} {bath} {tx("°C (Listeria, 6-log), counted from when the core reaches the bath.")}{:else if fish}{tx("Fish at this bath is not pasteurised: serve it right away, and freeze it first (−20 °C, 24 h) against parasites.")}{/if}
     {tx("Times: D. Baldwin, via NSW Food Authority (2022).")}</p>
 {/if}
-{#if !veg}<div class="g2"><Field label={tx("Raw weight")} unit="g" bind:value={s.w} /><Outs items={[["Salt " + r[3], f1(((+s.w || 0) * num(r[3])) / 100), " g"]]} /></div>
+{#if !veg}<div class="g2"><Field label={tx("Raw weight")} unit="g" bind:value={s.w} /><Outs items={[[tx("Salt") + " " + r[3], f1(((+s.w || 0) * num(r[3])) / 100), " g"]]} /></div>
 {:else}<p class="note">{tx("No salt in the bag for")} {r[0].toLowerCase()}{tx(": season after cooking.")}</p>{/if}
 <p class="note">{tx("Chill the bag in iced water if not served at once.")}</p>

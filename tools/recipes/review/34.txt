@@ -1,0 +1,132 @@
+# Cards 2784-2882
+@@ 1d8d857b
+r 165 g cherries and sauce flambéed => 105 g cherries and sauce flambéed
+@@ aa77f0db
+r 3 cubes (15 g) => 1 cube (15 g)
+@@ bed1af5e
+r 120 pcs (60 apricot + 60 sirene) for 77 guests, 15:00 coffee break => 120 pcs (60 apricot + 60 sirene)
+r 2 mini croissants (35 g), 1 sweet and 1 savoury => 1 mini croissant (29 g), sweet or savoury
+q Yield 4200 => 3480
+pg 29
+@@ 56909534
+r 40 croissants (side table 13:00–19:00) => 40 croissants
+@@ ba80bd48
+r 105 g saffron poached pears, 33 g sablé breton, 78 g raspberry sorbet => 90 g saffron poached pears, 30 g sablé breton, 60 g raspberry sorbet, 15 g saffron glaze
+@@ 799ef8db
+r 15 g orange segments, 5–10 ml lemon juice zest and a mint tip => 15 g orange segments, lemon zest and a mint tip
+@@ 28b51143
+r 16 g per portion, 125 portions per batch => 16 g (2 shells) per portion, 62 portions per batch
+@@ a6239452
+al+ 3 chocolate ice cream
+al+ 6 chocolate sauce, chocolate ice cream
+r 15 g whipped cream => 20 g whipped cream
+@@ 79f1bb85
+r 15 g whipped cream => 20 g whipped cream
+@@ 0c0e4009
+r 10 g whipped cream => 20 g whipped cream
+@@ b05c0759
+r 10 g whipped cream and 1 g gingerbread crumb => 15 g whipped cream and 5 g gingerbread crumb
+@@ 6a6b9f79
+r 10 g whipped cream => 15 g whipped cream
+@@ dc66dd51
+r 15 g whipped cream => 30 g whipped cream
+@@ 432e18a6
+r 15 g whipped cream => 30 g whipped cream
+@@ 7c2abf7f
+r 10 g whipped cream => 25 g whipped cream
+@@ c1170f57
+r Hold 70 °C max 3 h => Hold 70 °C max 2 h
+@@ 1d535b7d
+q Cloves 6 => 1
+@@ 46b0b22f
+q Cloves 10 => 1
+@@ ba746b1e
+q Cloves 5 => 1
+@@ 97ac9e45
+q Cloves 4 => 1
+@@ 9f09ef68
+q Cloves 4 => 1
+@@ c2504aeb
+q Yield 2200 => 1700
+@@ 5aa4c8d7
+r Divide 60 g pieces => Divide into 24 pieces of 77 g
+q Yield 1450 => 1630
+pg 68
+@@ 1a6c74fb
+r Portion: 300 g + 20 g garlic vinegar => Portion: 320 g (300 g soup + 20 g garlic vinegar)
+pg 320
+@@ 6be21008
+pg 32
+@@ f16f06a4
+r pipe 4 g chantilly and 4 g curd => pipe 5 g chantilly and 9 g curd
+pg 25
+@@ 1d73f3dc
+r  and 0.5 g vegetarian hard cheese => 
+@@ d348a454
+pg 24
+@@ 1ea6b1bc
+r Crumble or dice the feta 5 mm; keep at 0–4 °C => Keep the feta slabs at 0–4 °C
+@@ 867b4e1b
+w white cheese
+@@ 1a6c74fb
+r garlic-vinegar (30 g) => garlic-vinegar (20 g)
+@@ f3352193
+r Portion: 150 g beef + 200 ml consommé => Portion: 440 g (150 g beef, 200 g consommé, 90 g tortillas and garnish)
+pg 440
+# Cards 2883-2965
+@@ aff51909
+r 1/9 of a pandoro => 1/10 of a pandoro
+@@ 1afa3ed1
+r 3 pcs ≈ 30 g => 3 pcs ≈ 45 g
+r 2 speculaas (30 g) => 3 speculaas (45 g)
+pg 45
+@@ db31247b
+r Portion: 1 slice ≈ 140 g + 20 g cream => Portion: 160 g (1 slice 140 g + 20 g cream)
+r 140 g per portion, 10 portions per batch of ≈ 1250 g => 1 slice (140 g) with 20 g whipped cream per portion, 10 portions per pie
+pg 160
+@@ acf3cf38
+r 250 ml per portion in a chilled bowl => 250 g per portion in a chilled bowl
+n 18
+pg 250
+@@ 85601470
+r 4 rosettes (120 g) => 3 rosettes (120 g)
+@@ 58adeda7
+r hold at 82–88 °C for up to 2 h => hold at 65–80 °C for up to 2 h
+r max. 4 h => max. 2 h
+@@ 5c294fb2
+r milk, sulphites from the prunes) => milk)
+@@ 29bad59d
+r nuts, sulphites from the dried fruit; => nuts;
+@@ 817f7bfe
+r 120 g per portion (60 g pâte à choux, 70 g crème pâtissière) => 1 slice (185 g) per portion with 2 caramelised choux, on a chilled plate
+r Portion: ≈ 120 g => Portion: ≈ 185 g
+q Yield 1200 => 1850
+pg 185
+@@ d05e2b15
+r core 56–58 °C => core 54–56 °C
+@@ 62049733
+r core 68 °C => core 70 °C
+pg 365
+@@ 87333d65
+r per batch of ≈ 1350 g => per pie of ≈ 2000 g
+@@ aa77f0db
+e 3 cubos (15 g), espolvoreados => 1 cubo (15 g), espolvoreado
+@@ bed1af5e
+e  para 77 invitados, pausa café de las 15:00 => 
+e 2 minicruasanes (35 g), 1 dulce y 1 salado, => 1 minicruasán (29 g), dulce o salado,
+@@ 56909534
+e 40 cruasanes (mesa auxiliar 13:00–19:00) => 40 cruasanes
+@@ ba80bd48
+e 105 g de peras escalfadas al azafrán, 33 g de sablé breton, 78 g de sorbete de frambuesa => 90 g de peras escalfadas al azafrán, 30 g de sablé breton, 60 g de sorbete de frambuesa, 15 g de glaseado de azafrán
+@@ 799ef8db
+e decorar cada ración con 15 g => decorar cada ración con 15 g
+@@ 1d73f3dc
+e  y 0,5 g de queso curado vegetariano => 
+@@ 1ea6b1bc
+e Desmigar o cortar la feta en dados de 5 mm; mantener a 0–4 °C => Mantener las planchas de feta a 0–4 °C
+@@ f3352193
+e Ración: 150 g de carne + 200 ml de consomé => Ración: 440 g (150 g de carne, 200 g de consomé, 90 g de tortillas y guarnición)
+@@ d7bdf589
+r 80 tartlets Ø 6 cm (77 guests + 3 spare) => 80 tartlets Ø 6 cm
+@@ d7bdf589
+e  (77 invitados + 3 de reserva) => 

@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, cap } from "../core/i18n.svelte";
   // The holiday pack hero: warm light on graphite, countdown chips. The brand colours stay as they are.
   import Icon from "./Icon.svelte";
   import Countdown from "./Countdown.svelte";
   import { daysTo, daysLeft, seasonIds, type Season } from "../core/seasons";
+  import { seasonWhen, countWords, dayWords, untilWords } from "../core/seasonText";
   import { canRive, calm } from "../core/rive";
   import { animOn } from "../core/fuego.svelte";
   let { s, link = true, onhide }: { s: Season; link?: boolean; onhide?: () => void } = $props();
@@ -16,22 +17,21 @@
   const board = $derived(flap && animOn() && counts.length > 0 && counts[0][1] > 0);
   let cw = $state(0);
   const bw = $derived(Math.round(Math.min(cw || 306, 380) / 0.948));
-  const until = (l: string) => tx("Until") + " " + l.replace(/^days /, "").replace(/^to /, "");
 </script>
-<section class="sea {s.look}" aria-label={s.name}>
+<section class="sea {s.look}" aria-label={tx(s.name)}>
   <span class="sp a"></span><span class="sp b"></span><span class="sp c"></span><span class="sp d"></span><span class="sp e"></span>
   <div class="tx">
-    <p class="eyebrow">{s.eyebrow}</p>
-    <h2>{s.title}</h2>
-    {#if !link}<p class="bl">{s.blurb}</p>{/if}
+    <p class="eyebrow">{seasonWhen(s.eyebrow)}</p>
+    <h2>{tx(s.title)}</h2>
+    {#if !link}<p class="bl">{tx(s.blurb)}</p>{/if}
   </div>
   <div class="cnt" bind:clientWidth={cw}>
-    {#if board}{@const [l, , date] = counts[0]}<div class="brd" style="--bw:{bw}px"><small class="cap">{until(l)}</small>
-      <Countdown {date} w={bw}><span class="stat"><b class="num">{daysLeft(date)}</b><small>{l}</small></span></Countdown></div>{/if}
+    {#if board}{@const [l, , date] = counts[0]}<div class="brd" style="--bw:{bw}px"><small class="cap">{untilWords(l)}</small>
+      <Countdown {date} w={bw}><span class="stat"><b class="num">{daysLeft(date)}</b><small>{countWords(l)}</small></span></Countdown></div>{/if}
     <div class="chips">
       <span class="stat"><b class="num">{n}</b><small>{tx("tech cards")}</small></span>
-      {#each counts as [l, d, date], i}{#if i === 0 && d > 0}{#if !board}<span class="stat"><b class="num">{daysLeft(date)}</b><small>{l}</small></span>{/if}
-        {:else}<span class="stat"><b class="num">{d}</b><small>{d === 0 ? "today" : l}</small></span>{/if}{/each}
+      {#each counts as [l, d, date], i}{#if i === 0 && d > 0}{#if !board}<span class="stat"><b class="num">{daysLeft(date)}</b><small>{countWords(l)}</small></span>{/if}
+        {:else}<span class="stat"><b class="num">{d || cap(tx("today"))}</b><small>{d ? countWords(l) : dayWords(l)}</small></span>{/if}{/each}
     </div>
   </div>
   {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">{tx("Open the pack")}<Icon name="fwd" size={16} /></a>

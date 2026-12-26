@@ -1,0 +1,204 @@
+@@ 420b3165
+r 40 g tomato sauce, 5 g parmesan => 30 g tomato sauce
+@@ 68f95f2d
+r 1 shank ≈ 240 g + 250 g risotto + 50 g sauce · Main => 550 g · Main
+r 240 g per portion. Plate risotto => 550 g per portion (240 g shank, 250 g risotto, 50 g sauce). Plate risotto
+pg 550
+@@ 0a30c7da
+r 100 g ice cream · 20 g sauce · 20 g toppings · 20 g cream => 200 g (100 g ice cream, 60 g sauce, 20 g toppings, 20 g cream)
+r 30 g hot sauce of choice, 10 g toppings; => 60 g sauces of choice, 20 g toppings, 20 g chantilly;
+pg 200
+@@ 04330e6e
+r 1 crêpe 75 g · 60 g filling => 165 g (1 crêpe 75 g, 90 g filling)
+r with 25 g hazelnut cocoa spread and 40 g banana slices => with 20 g hazelnut cocoa spread, 30 g banana slices, 20 g berries and 15 g cream
+pg 165
+@@ f0016181
+r 1 waffle 90 g · 40 g toppings => 140 g (1 waffle 90 g, 50 g toppings)
+r 20 g berries or 12 g spread => 20 g berries and 12 g spread
+pg 140
+@@ a78a7464
+r 2 witch fingers (22 g) => 1 witch finger (22 g)
+@@ 44db0c42
+pg 240
+r 170 g per portion => 240 g per portion
+@@ bb63bf03
+r in a poppy-seed bun: mustard, relish, onion, tomato wedges, pickle spear, sport peppers, celery salt; => in its bun: mustard, onion, tomato wedges, pickle spear, sport peppers;
+@@ e32d3da7
+r 20 g sauerkraut optional => 40 g sauerkraut
+@@ 8c492edb
+r 1 cup (35 g) => 1 cup (28 g)
+pg 28
+@@ ef0fefee
+r cut 4 × 4 cm => cut 6 × 4 cm
+@@ 740fe7d4
+r 1 rectangle (80 g), cut 9 × 3 cm => 1 piece (92 g), cut 5 × 5 cm
+r 15 g raspberry coulis line => 13 g raspberry coulis line
+@@ 6ffc92c5
+r 80 portions 7 × 7 cm => 80 portions 5 × 6 cm
+r into 7 × 7 cm squares => into 5 × 6 cm pieces
+r Plate: square slightly => Plate: piece slightly
+@@ b173a506
+r ≈ 1872 g => ≈ 1440 g
+@@ 8debedf6
+r 3 éclairs (37 g) => 1 éclair (37 g)
+@@ 841b58f3
+r (1 tin Ø 24 cm) => (2 tins Ø 24 cm)
+r 1 TIN Ø 24 CM => 2 TINS Ø 24 CM
+r Yield after baking ≈ 1300 g => Per tin: yield after baking ≈ 1300 g
+r squash 1000 g → 650 g roasted => squash 2000 g → 1300 g roasted
+r Cut into 8. => Cut each into 8.
+r (8 × 32 g) => (16 × 32 g)
+r (8 × 18 g) => (16 × 18 g)
+r 2 g sea salt flakes => 0.25 g sea salt flakes
+@@ 9b50fc48
+r 1 slice (75 g) => 1 slice (90 g)
+@@ 6e4f7b63
+e 9 Apio (caldo de pollo). Curry => 9 Apio (caldo de pollo) · 10 Mostaza (curry en polvo). Curry
+@@ e41d63ef
+e 9 Apio (caldo de ternera). Contiene apio. => 9 Apio (caldo de ternera) · 10 Mostaza (curry en polvo). Contiene apio y mostaza.
+@@ 0a30c7da
+e 100 g de helado · 20 g de salsa · 20 g de toppings · 20 g de nata => 200 g (100 g de helado, 60 g de salsa, 20 g de toppings, 20 g de nata)
+e 30 g de salsa caliente a elegir y 10 g de toppings; => 60 g de salsas a elegir, 20 g de toppings y 20 g de chantilly;
+@@ 04330e6e
+e 1 crêpe de 75 g · 60 g de relleno => 165 g (1 crêpe de 75 g, 90 g de relleno)
+e con 25 g de crema de cacao y avellana y 40 g de plátano en rodajas => con 20 g de crema de cacao y avellana, 30 g de plátano en rodajas, 20 g de frutos rojos y 15 g de nata
+@@ f0016181
+e 1 gofre de 90 g · 40 g de toppings => 140 g (1 gofre de 90 g, 50 g de toppings)
+e 20 g de frutos rojos o 12 g de crema => 20 g de frutos rojos y 12 g de crema
+@@ a78a7464
+e 2 dedos de bruja (22 g) => 1 dedo de bruja (22 g)
+@@ 740fe7d4
+e 1 rectángulo (80 g), cortado de 9 × 3 cm => 1 pieza (92 g), cortada de 5 × 5 cm
+e una línea de 15 g => una línea de 13 g
+@@ 6ffc92c5
+e en cuadrados de 7 × 7 cm => en piezas de 5 × 6 cm
+e el cuadrado algo descentrado => la pieza algo descentrada
+@@ 8debedf6
+e 3 éclairs (37 g) => 1 éclair (37 g)
+@@ 841b58f3
+e (1 molde de Ø 24 cm) => (2 moldes de Ø 24 cm)
+e Cortar en 8. => Cortar cada uno en 8.
+@@ b1fce142
+r 19 g lemon curd) => 30 g lemon tartlet)
+@@ 2909e8db
+r 2 pieces (25 g) => 1 piece (25 g)
+@@ 28b00b10
+r 3 crescents (10 g) => 1 crescent (10 g)
+@@ aa15b52a
+r per batch of ≈ 1400 g => per batch of ≈ 1800 g
+@@ 2635c023
+r 2 koulourakia (28 g) => 1 koulouraki (28 g)
+@@ a821cf85
+r 0–4 °C 48 h. => 0–4 °C 24 h.
+@@ deae11f6
+r Japanese mayo: 0–4 °C 48 h. => Japanese mayo: 0–4 °C 24 h.
+@@ c0fb0a5a
+r Portion: 1 pear + 60 g ice cream + 50 g sauce => Portion: 250 g (1 pear 130 g, 60 g ice cream, 55 g sauce)
+r 60 g per portion. Plate a drained pear with a scoop of ice cream => 250 g per portion. Plate a drained pear with a 60 g scoop of ice cream
+pg 250
+@@ 933a8806
+r a 3 cm slice cut => a 4 cm slice cut
+@@ 897c745c
+r Portion: ≈ 350 g => Portion: ≈ 420 g
+r 350 g per portion: => 420 g per portion:
+pg 420
+@@ 19522a70
+r Batch · 10 shells => Batch · 20 shells
+r (10 cannoli) => (20 cannoli)
+@@ 5ec75f38
+r (≈ 5 pieces) => (3 pieces)
+al+ 12 Vin Santo for dipping
+@@ f2e31076
+r Yield ≈ 800 g => Yield ≈ 1600 g
+@@ 5f7b51cf
+r 2 eggs in egg cups => 1 egg in an egg cup
+@@ 087acf0c
+r tare, 450 ml boiling broth => tare, 400 ml boiling broth
+@@ 825c5cdd
+r 230 g per portion on a warm plate => 265 g per portion on a warm plate
+pg 265
+@@ c9fefce4
+r cut in 10 on a plate => cut in 8 on a plate
+r Room temperature, max 4 h. => Room temperature, max 2 h.
+@@ cdb7371b
+r 40 ml yuzu-kosho jus => 32 g yuzu-kosho jus
+@@ a181374e
+r (sandwich 230 g + fries 150 g) => (sandwich 280 g + fries 100 g)
+r 1 steak sandwich (380 g), cut in half => 1 steak sandwich (280 g), cut in half
+@@ c95f6a4b
+r and 30 g Gruyère gratinated => and 25 g Gruyère gratinated
+@@ 4a7d9f8b
+r 1 burrata (60 g) torn on top, 5 g pistachio => 80 g burrata torn on top, 25 g pesto, 3 g pistachio
+@@ b4c2eab5
+r To use: portion 100 ml; label with name, date and use-by. => To serve: 80 ml tea at 80 °C in a warm cup, 3 drops thyme oil on top, 1 brioche soldier beside.
+@@ 6be5dce2
+r 30 g Branston pickle => 40 g apple chutney
+@@ a97958ea
+r Portion: ≈ 120 g => Portion: ≈ 150 g
+r 1 slice (120 g) => 1 slice (150 g)
+pg 150
+@@ bb3bb4e3
+r Portion: ≈ 250 g => Portion: ≈ 300 g
+r 180 g cauliflower, 40 g dip => 230 g cauliflower, 40 g dip
+pg 300
+@@ b5b31ce2
+r Portion: ≈ 150 g => Portion: ≈ 175 g
+r 3 hot slices, 25 g => 3 hot slices (150 g), 25 g
+pg 175
+@@ 54f16277
+r Portion: ≈ 150 g => Portion: ≈ 200 g
+r 1 slice (150 g) => 1 slice (200 g)
+pg 200
+@@ 0e7a7dd2
+r Portion: ≈ 140 g => Portion: ≈ 165 g
+r 1 slice (140 g) on a chilled plate, 20 g whipped cream, 2 g chocolate shavings => 1 slice (165 g) on a chilled plate
+pg 165
+@@ 73736601
+n 50
+r 10 loaves × 4 wedges = 40 portions => 10 loaves × 5 wedges = 50 portions
+r 1/4 muffuletta (280 g) => 1/5 muffuletta (280 g)
+@@ 06696fbf
+n 20
+r = 30 diamonds, 10 portions × 3 => = 40 diamonds, 20 portions × 2
+r Cut into 20 diamonds => Cut into 40 diamonds
+@@ 7eafabbe
+r Portion: ≈ 90 g => Portion: ≈ 130 g
+r 2 shakarbura (90 g) => 3 shakarbura (130 g)
+pg 130
+@@ 393816f0
+r Portion: ≈ 380 g => Portion: ≈ 435 g
+r 380 g per portion: => 435 g per portion:
+pg 435
+@@ 1da42444
+r Portion: ≈ 140 g => Portion: ≈ 158 g
+r 1 slice (140 g) => 1 slice (158 g)
+pg 158
+@@ 1bf1b4a9
+r 15 g remoulade, 5 g crisp onions, 5 g grated horseradish => 25 g remoulade, 6 g crisp onions, 4 g grated horseradish
+@@ 4bf2c7a7
+n 15
+r 60 pcs = 10 × 6 => 60 pcs = 15 × 4
+@@ 6f58c509
+r 1/4 pide (60 g) => 1/8 pide (60 g)
+@@ 35781778
+r Portion: ≈ 110 g => Portion: ≈ 125 g
+r 1 slice (110 g) => 1 slice (125 g)
+pg 125
+@@ 0d7eb065
+r Portion: ≈ 75 g => Portion: ≈ 108 g
+r 1 slice (75 g) => 1 slice (108 g)
+pg 108
+@@ 005bd291
+r Portion: ≈ 110 g => Portion: ≈ 155 g
+r 1 slice (110 g) => 1 slice (155 g)
+pg 155
+@@ cc527952
+r 10 × 180 g · Portion: 233 g => 10 × 200 g · Portion: 200 g
+r 233 g per portion: 180 g somlói => 200 g per portion: 150 g somlói
+pg 200
+@@ b1fce142
+e 19 g de lemon curd) => 30 g de tartaleta de limón)
+@@ 2909e8db
+e 2 piezas (25 g) => 1 pieza (25 g)
+@@ 28b00b10
+e 3 medias lunas (10 g) rebozadas => 1 media luna (10 g) rebozada

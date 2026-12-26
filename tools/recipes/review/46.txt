@@ -1,0 +1,35 @@
+@@ 329a2e37
+r 3 tequeños (150 g) => 4 tequeños (150 g)
+@@ 1eb61c11
+r 2 makroudh (60 g) => 1 makroudh (60 g)
+@@ 4c5108a4
+n* 21
+q Yield 1200 => 860
+@@ 9ac32f42
+n* 36
+@@ 3121422f
+n* 22
+@@ 823b73c4
+r 1 slice (90 g) => 1 slice (67 g)
+pg 67
+@@ 39c70a7e
+r 3 canelés (≈ 30 g) => 3 canelés (≈ 45 g)
+q Yield 1080 => 900
+pg 45
+@@ ce511074
+r pipe 60 × 8 g balls => pipe 70 × 7 g balls
+@@ 2424d29b
+r Spoon 9 g into => Spoon 7 g into
+@@ d445c4b1
+r amaretti: gluten, egg, nuts => amaretti: egg, nuts; check the label for gluten
+e amaretti: gluten, huevo, frutos de cáscara) => amaretti: huevo, frutos de cáscara; comprobar el gluten en la etiqueta)
+@@ ac99a2be
+r 2 daifuku (about 80 g) => 2 daifuku (about 115 g)
+pg 115
+@@ 80a5c4a9
+r 30 portions (≈ 110 g) => 30 portions (≈ 140 g)
+pg 140
+@@ bf0835b3
+pg 190
+@@ fc30840a
+r typical of the dish; no declared allergens => typical of the dish; label: 10 Mustard (mustard greens)

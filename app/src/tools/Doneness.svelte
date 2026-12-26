@@ -11,13 +11,13 @@
       ["Medium (blush pink)", "60–61 °C", "63 °C", "Pale pink, juicy"],
       ["Well done", "68 °C", "71 °C", "White, no pink"],
       ["Pork belly, shoulder (slow)", "88–90 °C", "90 °C +", "Pulls apart"],
-    ], "Whole cuts are safe at 63 °C core after 3 min rest. Minced pork: 72 °C."],
+    ], "Whole cuts are safe at 63 °C core after 5 min rest. Minced pork and sausages: 75 °C."],
     ["Poultry", [
-      ["Chicken breast", "70 °C", "74 °C", "White, juices clear"],
+      ["Chicken breast", "71 °C", "75 °C", "White, juices clear"],
       ["Chicken thigh, leg", "78 °C", "82 °C", "Tender, falls off the bone"],
       ["Whole chicken (thigh)", "72 °C", "75 °C +", "Juices clear at the joint"],
       ["Duck breast (pink)", "54 °C", "57 °C", "Rosy, fat rendered"],
-    ], "Chicken and turkey 74 °C core, or 65 °C held 10 min (pasteurisation). Duck breast is served pink."],
+    ], "Chicken and turkey 75 °C core, or 65 °C held 10 min (pasteurisation). Duck breast is served pink."],
     ["Fish", [
       ["Tuna, rare", "40 °C", "42 °C", "Seared outside, raw centre"],
       ["Salmon, medium", "46 °C", "48 °C", "Translucent, flakes slightly"],
@@ -37,4 +37,4 @@
 <Outs items={[["Pull at", r[1]], ["After rest", r[2]], ["Look", r[3]]]} />
 <p class="note">{tx(K[2])} {tx("The core rises 2–5 °C while it rests.")}</p>
 <h2 class="th">{tx("Resting")}</h2>
-<div class="tlist">{#each rs as x}<div><span>{tx(x[0])}</span><b><Timed text={x[1]} label={x[0]} /></b></div>{/each}</div>
+<div class="tlist">{#each rs as x}<div><span>{tx(x[0])}</span><b><Timed text={x[1].replace("loosely covered", tx("loosely covered"))} label={tx(x[0])} /></b></div>{/each}</div>

@@ -1,22 +1,24 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, rt } from "../core/i18n.svelte";
   import { untrack } from "svelte";
   // The kitchen's card book (global plan item 11): one PDF with a cover (title, kitchen, logo), contents and one card per page.
   // Sources: favourites, my recipes, the current order's dishes, or a collection (#book-fav, #book-mine, #book-order, #book-c-<slug>).
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { R, D, byId, inColl, mineFolder, type Recipe } from "../core/catalog";
+  import { R, D, byId, inColl, subOf, mineFolder, type Recipe } from "../core/catalog";
   import { favs, ord } from "../core/kitchen.svelte";
   import { makePdf, fileBase } from "../core/files";
+  import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   let { src: src0 }: { src: string } = $props();
   const src = untrack(() => src0); // the screen is re-created for each book source ({#key} in App)
   const MAX = 300, KEY = "cs-book";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } })();
   const fi = src.startsWith("c-") ? D.folders.findIndex((f) => f[1] === src.slice(2)) : -1;
-  const list: Recipe[] = (src === "fav" ? favs.v.map((id) => byId.get(id)) : src === "mine" ? R.filter((r) => r.f === mineFolder()) : src === "order" ? ord.v.lines.map((l) => byId.get(l.id)) : fi >= 0 ? R.filter((r) => inColl(r, fi)) : []).filter(Boolean) as Recipe[];
-  const srcName = src === "fav" ? "Favourites" : src === "mine" ? "My recipes" : src === "order" ? ord.v.name || "Event menu" : fi >= 0 ? D.folders[fi][0] : "";
+  const sub = untrack(() => router.route.q.get("s") || "");
+  const list: Recipe[] = (src === "fav" ? favs.v.map((id) => byId.get(id)) : src === "mine" ? R.filter((r) => r.f === mineFolder()) : src === "order" ? ord.v.lines.map((l) => byId.get(l.id)) : fi >= 0 ? R.filter((r) => inColl(r, fi) && (!sub || (r.f === fi && subOf(r) === sub))) : []).filter(Boolean) as Recipe[];
+  const srcName = src === "fav" ? tx("Favourites") : src === "mine" ? tx("My recipes") : src === "order" ? ord.v.name || tx("Event menu") : fi >= 0 ? tx(D.folders[fi][0]) + (sub ? ": " + tx(sub) : "") : "";
   let title = $state(srcName), kitchen = $state<string>(saved.kitchen || ""), logo = $state<string>(saved.logo || ""), scaled = $state(src === "order"), n = $state<number>(src === "order" ? ord.v.pax || 10 : 10), busy = $state(0);
   let skip = $state<Set<string>>(new Set());
   const chosen = $derived(list.filter((r) => !skip.has(r.id)).slice(0, MAX));
@@ -56,7 +58,7 @@
       </section>
       <section class="card pad st">
         <h2>{srcName} · {chosen.length}/{list.length}</h2>
-        <ul class="ml">{#each list as r (r.id)}<li><label><input type="checkbox" checked={!skip.has(r.id)} onchange={() => toggle(r.id)} /><span>{r.t}</span></label></li>{/each}</ul>
+        <ul class="ml">{#each list as r (r.id)}<li><label><input type="checkbox" checked={!skip.has(r.id)} onchange={() => toggle(r.id)} /><span>{rt(r)}</span></label></li>{/each}</ul>
       </section>
     </div>
   {/if}

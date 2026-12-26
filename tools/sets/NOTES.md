@@ -179,3 +179,80 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - peanutnoodles: the rice noodles are cooked on the evening, not on Sunday.
 - Labels: allergens a product usually has are counted, not only mentioned: Dijon and wholegrain mustard (12), beer (12), Worcestershire sauce (1, barley vinegar), fresh sausages (1, 12), smoked sausage and frankfurters (1, 9, 10). A product that only sometimes has one gets a `!` line.
 - `year.json` = the order of the 52 sets in 2027, checked by `tools/year_check.py`. Dates: Lunar New Year 6 February, Ramadan about 8 February, Easter 28 March, Orthodox Easter 2 May, Diwali about 29 October, Thanksgiving 25 November.
+
+## 16-breakfast-lunch-sweet.txt (25.12.2026)
+23 breakfasts, lunch-box dishes and sweets, so that the home cook has more than dinners. Portions are a home helping, not a buffet piece, so kcal is above the card in most lines. Nobody has cooked them yet.
+- Freezer time from the storage line of the card, where the index has none: burritos, falafel, shakshuka (the sauce only, the eggs go in on the evening).
+- burritos: potatoes boiled, then fried; no green chilli sauce. The eggs are cooked until set, because they are reheated.
+- shakshuka: 2 eggs a head, a `!` line about runny yolks.
+- strata: 50 minutes, first covered, to 75 °C; 20 minutes of soaking are enough for bread in cubes.
+- lentilsalad, barleysalad: shop-size amounts and less salt, the steps are the same as on the card.
+- eggsalad, tortilla: eggs cooked through, 48 hours.
+- quiche: bought pastry, the filling to 75 °C.
+- falafel: baked, not fried; dry chickpeas soaked overnight in the fridge. Kept raw, baked on the day.
+- crunchychickpeas, parkin, barabrith, choccookies: kept at room temperature, the `!` line says so. crunchychickpeas: whole, hard pulses are a choking hazard under five.
+- pannacotta: gelatine is meat for the filters (diet 0, kind p), so it is never offered to vegetarians or to people who do not eat pork.
+- tiramisu: whipped cream for raw eggs, no Marsala (12).
+- cheesecake: no gelatine, whipped cream holds it, so it is vegetarian and softer.
+- parkin: rolled oats ground in a blender for oatmeal.
+- barabrith: two tea bags for loose tea, cinnamon for mixed spice.
+- Rice pudding was left out: cooked rice is for the next day only, and here a dish must keep 48 hours.
+
+## 17-fish-plants.txt (25.12.2026)
+20 dinners that belong to no set (`%% @dinner`): the app offers them when a dish of a set is swapped and under "All home dishes". Counted before: of 156 dinners one fish dish could be frozen, three vegan dishes had 20 g of protein. Nobody has cooked them yet.
+- Freezer time where the index has none: 30 days for cooked fish in a sauce or a bake (chraime, bengalifish, fishgratin, potajecod; fish and potato lose texture sooner than safety), 60 to 90 days for beans, lentils and paneer, as for the like dishes above. The fish is cooked before it is frozen, to 63 °C, in a bake to 75 °C.
+- codolives, potajecod: fresh or frozen cod for salt cod, so nothing soaks for two days; less salt than the card for the olives.
+- chraime: a can of chickpeas added, otherwise a dinner has 240 kcal.
+- bengalifish: sunflower oil for mustard oil (10), cumin seeds alone for the five-spice mix panch phoron.
+- marmitako: sweet paprika for choricero pepper; the tuna stays in the freezer and goes in on the evening, so there is no freezer time and it is never reheated.
+- fishgratin: the fish goes in raw and bakes through, no poaching.
+- laxpudding: fresh salmon only, no smoked salmon and no cream.
+- tempehragu: soy sauce for red wine (12) and no vegan Parmesan (8).
+- tofucannelloni: no nutritional yeast, canned tomatoes; the label line says to look for tubes without egg.
+- prebranac, githeri, porotos, peanutbeans: canned beans, so 45 minutes in the oven and not a night of soaking; frozen sweetcorn for dried maize or cobs; peanut butter without additives for ground peanuts.
+- sayurlodeh: no candlenuts and galangal, no aubergine; ginger and more shallot instead.
+- matarpaneer: no cream.
+- quinoapeppers: quinoa is not rice, 72 hours stand on the card.
+
+## 18-bakes-lunch-sides.txt, 25.12.2026
+
+8 breakfasts and lunch-box dishes, 9 sweets and 6 more sides (flatbreads, roast carrots, cauliflower, quinoa, cabbage, raita). The sides have no card. Differences from the cards:
+
+- Small tins for four people everywhere: 16 cm round or an 18 × 9 cm loaf. Amounts are cut down from the card, the ratio stays.
+- cornbread: the card's mealie bread, baked in a loaf tin with frozen sweetcorn, not steamed. Two days at room temperature, no more: it is moist.
+- pasties: turnip for swede, easier to buy; shop pastry.
+- sausagerolls: no sesame, breadcrumbs instead of panko. Three pieces make a portion, the card counts more.
+- halloumicouscous: no salt in the list, the stock, harissa and halloumi bring enough. The halloumi is fried on the day.
+- tofuscramble: no almonds on top. Soya milk, not oat milk: with "oat" in the list the search for "oats" opened the dinners.
+- basquecheesecake: at least 75 °C in the middle. The top must be dark.
+- kladdkaka: the middle stays soft, so there is a line for pregnant women, children and older people.
+- fulmedames: the line about favism must stay.
+- raisins carry 12 (sulphites), as everywhere at home.
+
+## 19-classics.txt, 25.12.2026
+
+24 well-known dishes that people look for by name and that were only tech cards: 16 dinners outside the sets (`%% @dinner`), 3 for the lunch box, 5 sweets. Nobody has cooked them yet. Differences from the cards:
+
+- Freezer time where the index has none: 60 days for braises in a sauce (coqauvin, roganjosh, rendang, vindaloo, korma, beefbarley), cooked chicken (shawarma) and shepherdspie, as for the like dishes above.
+- ratatouille, babaganoush, muhammara, souvlaki, beefbarley, chickennoodle, bulgurpilaf, aloogobi, cauliflowercheese: a full plate, the card counts a side, a dip or a small bowl. Hence the higher kcal.
+- ratatouille: the aubergine is roasted on its own, so it takes less oil. One herb, canned tomatoes.
+- coqauvin: 500 ml of wine for 4 legs, boiled for 5 minutes before the stock. Alcohol stays in the sauce, the `!` line says so.
+- roganjosh: no asafoetida (wheat), green cardamom only, no garlic, as in the Kashmiri version.
+- moussaka: slices are roasted, not fried, no courgette, no red wine (12).
+- rendang: no galangal and kaffir lime leaves (lime zest instead), desiccated coconut toasted and crushed for kerisik. More beef and coconut than the card's portion.
+- chickennoodle: noodles are cooked on the evening, the soup is kept without them.
+- vindaloo: no mustard seeds (10), ground spices for whole. Cider vinegar carries 12 here.
+- korma: no saffron and rose water.
+- shawarma: Greek yoghurt with garlic and lemon for the mayonnaise sauce (3, 10). Only the chicken is frozen.
+- souvlaki: raw chicken in the marinade overnight at most, the card allows 24 h.
+- shepherdspie: vegetable stock for lamb stock.
+- aloogobi: a can of chickpeas for protein, lemon juice for amchur.
+- cauliflowercheese: Dijon for English mustard, so 12.
+- giouvetsi: Parmesan for kefalotyri.
+- gnocchibake: shop gnocchi, 3 stands in the allergens because many brands have egg.
+- muhammara: peppers from a jar, a little cumin.
+- bulgurpilaf: olive oil only and vegetable stock, so it is vegan; chickpeas for protein, no pepper paste.
+- cremecaramel: vanilla extract for pods.
+- lemontart, pumpkinpie: shop pastry (no 8), an 18 cm tin; cream for evaporated milk in the pumpkin pie. The lemon filling is cooked to 82 °C over water and not baked.
+- cantucci: no butter and honey (7), lemon zest for orange. Kept at room temperature; whole nuts are a choking hazard under five, the `!` line says so.
+- flourlesscake: a 16 cm tin, at least 75 °C in the middle.

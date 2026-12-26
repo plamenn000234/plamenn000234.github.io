@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // Bring your own tech cards in from a spreadsheet: an .xlsx or .csv file, or rows pasted from Excel or Google Sheets.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -28,7 +28,7 @@
   function save() {
     if (!drafts) return; let n = 0;
     drafts.forEach((d, i) => { if (!pick[i]) return; const { guessed, warn, ...m } = d; void guessed; void warn; mineSave({ ...m, id: "u" + Date.now().toString(36) + i }); n++; });
-    toast.show(n + (n === 1 ? " recipe" : " recipes") + " imported", "nod"); router.go("#c-" + MINE_SLUG);
+    toast.show(tf(n === 1 ? "1 recipe imported" : "{0} recipes imported", n), "nod"); router.go("#c-" + MINE_SLUG);
   }
 </script>
 <div class="page">

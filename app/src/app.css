@@ -45,8 +45,8 @@
   --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F3F4F6; --hero-muted: #A0A5AC;
-  /* engravings: drawn light straight on the dark, no pale discs (deep analysis 10.12 item 14) */
-  --paper: #1C1B18; --ill-bg: transparent; --dish-f: invert(.88) hue-rotate(180deg) saturate(.55);
+  /* engravings: the same picture as in light, a touch dimmer; never inverted, a negative turns eggs and bread black */
+  --paper: #1C1B18; --ill-bg: transparent; --dish-f: brightness(.92);
   --ticket: #E8E9EA; --alg: #FF8F7A;
   --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; } }
@@ -55,8 +55,8 @@
   --bg: #131210; --surface: #1C1B18; --raised: #25231F; --sunk: #0C0B0A; --ink: #EEEAE2; --ink-2: #CFCAC0; --muted: #9A958B; --line: #36332D; --line-2: #28261F; --hair: rgba(255, 245, 225, .08);
   --accent: #FF7A33; --accent-ink: #1A0C04; --accent-soft: #3A2014; --ok: #5BBF88; --ok-soft: #16291F; --mark: #F2B33D; --warn: #FF6B6B;
   --pri: #EEEAE2; --pri-ink: #131210; --hero: #25231F; --hero-ink: #F3F4F6; --hero-muted: #A0A5AC;
-  /* engravings: drawn light straight on the dark, no pale discs (deep analysis 10.12 item 14) */
-  --paper: #1C1B18; --ill-bg: transparent; --dish-f: invert(.88) hue-rotate(180deg) saturate(.55);
+  /* engravings: the same picture as in light, a touch dimmer; never inverted, a negative turns eggs and bread black */
+  --paper: #1C1B18; --ill-bg: transparent; --dish-f: brightness(.92);
   --ticket: #E8E9EA; --alg: #FF8F7A;
   --sh-1: 0 0 0 1px var(--line-2); --sh-2: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 245, 225, .07), 0 20px 48px rgba(0, 0, 0, .55); --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   color-scheme: dark; }
@@ -65,7 +65,7 @@
   --bg: #15110C; --surface: #201A13; --raised: #2A2219; --sunk: #0E0B08; --ink: #F2E6D2; --ink-2: #DCCDB5; --muted: #B29E86; --line: #3D3226; --line-2: #2E261D; --hair: rgba(255, 225, 180, .08);
   --accent: #E5534A; --accent-ink: #16120D; --accent-soft: #3E201A; --ok: #B5C28A; --ok-soft: #2A2C1C; --mark: #D8B06A; --warn: #F08A6E;
   --pri: #F2E6D2; --pri-ink: #16120D; --hero: #2A2219; --hero-ink: #F6EBDA; --hero-muted: #B8A68E;
-  --paper: #201A13; --ill-bg: transparent; --dish-f: invert(.88) hue-rotate(180deg) saturate(.55); --ticket: #EDE3CF; --alg: #FF8F7A; --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
+  --paper: #201A13; --ill-bg: transparent; --dish-f: brightness(.84) sepia(.3); --ticket: #EDE3CF; --alg: #FF8F7A; --sh-t: 0 14px 30px -14px rgba(0, 0, 0, .8);
   --sh-1: 0 0 0 1px rgba(255, 225, 180, .05); --sh-2: 0 0 0 1px rgba(255, 225, 180, .06), 0 8px 24px rgba(0, 0, 0, .4); --sh-3: 0 0 0 1px rgba(255, 225, 180, .07), 0 18px 48px rgba(0, 0, 0, .55);
   color-scheme: dark; }
 html.native { --sat: 0px; --sab: 0px; }
@@ -134,7 +134,7 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .page .back { color: var(--fr-mute); }
 .page .back::after, .page .back + :is(.head, .hd, .sub-h)::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 9px; background: var(--rail); box-shadow: var(--rail-e); }
 .page .back:has(+ :is(.head, .hd, .sub-h)) { margin-bottom: 0; padding-bottom: 6px; } .page .back:has(+ :is(.head, .hd, .sub-h))::after { display: none; }
-.page .back + :is(.head, .hd, .sub-h) { margin: 0 0 22px; padding: 0 0 30px; max-width: none; } .page .back + .hd img { filter: invert(.88) hue-rotate(180deg) saturate(.55); }
+.page .back + :is(.head, .hd, .sub-h) { margin: 0 0 22px; padding: 0 0 30px; max-width: none; }
 .page .back + .ticket { margin-top: -30px; padding-top: 34px; border-radius: 0; z-index: 0; }
 .hang { margin-top: -30px; z-index: 0; } .hang.ticket { border-radius: 0; }
 :root:has(:is(.mast, .back)) header.top { box-shadow: none; }
@@ -211,6 +211,8 @@ header.top { view-transition-name: bar; } .tabs.bottom { view-transition-name: t
 html.cooking nav.tabs, html.cooking header.top { display: none; }
 html.cooking .tbar { z-index: 55 !important; bottom: calc(var(--sab) + 96px) !important; }
 html.cooking body { overflow: hidden; }
+/* cooking a set step by step on a phone: the step has the whole screen, the way back is on the band and "Done" stays under the thumb */
+@media (max-width: 699px) { html.stepping nav.tabs, html.stepping header.top { display: none; } html.stepping .mast { padding-top: calc(var(--sat) + 14px); } }
 html.served .tbar { display: none !important; }
 /* phone keyboard open: no bottom tabs (App.svelte kbCheck), bars that sat above them drop to the edge */
 html.kb { --tabh: 0px; }
@@ -219,4 +221,5 @@ html.kb .tabs.bottom { display: none; }
 html.kb .mast > h1 { display: none; } html.kb .mast { padding: 10px 0 21px; margin-bottom: 14px; }
 html.picking .page { padding-bottom: calc(var(--tabh) + var(--sab) + 120px); }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-
+/* a time or a weight that must not break in the middle: "1 h 30 min" */
+.nobr { white-space: nowrap; }

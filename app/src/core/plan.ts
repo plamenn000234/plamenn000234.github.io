@@ -1,8 +1,9 @@
 // Prep plan by day for an event: what to start two days before, the day before and on the service day.
 // Built from the tech cards: long steps (brines, stocks, overnight sets) move earlier, the last component is finished on the day.
-import { part } from "./util";
+import { partOf } from "./util";
 import type { PrepItem } from "./pdfs";
-import { byId, type Detail } from "./catalog";
+import { byId, headIn, type Detail } from "./catalog";
+import { rt } from "./i18n.svelte";
 
 export type Day = -2 | -1 | 0;
 export interface Task { k: string; day: Day; kind: "thaw" | "semi" | "buy" | "comp" | "start" | "serve"; id: string; dish: string; what: string; g: number; hrs: number }
@@ -47,20 +48,20 @@ export function dayPlan(P: PrepItem[]): Task[] {
       const id = d?.li?.[n]; if (id && byId.has(id)) semi.set(id, (semi.get(id) || 0) + q * f);
     }));
     const withIng = comps.filter((c) => c[2].some((x) => !isY(x[0])));
-    if (!withIng.length) { out.push({ k: "v" + r.id, day: 0, kind: "serve", id: r.id, dish: r.t, what: "Cook and serve", g: (r.pg || 0) * p, hrs: 0 }); return; }
+    if (!withIng.length) { out.push({ k: "v" + r.id, day: 0, kind: "serve", id: r.id, dish: rt(r), what: "Cook and serve", g: (r.pg || 0) * p, hrs: 0 }); return; }
     const last = withIng[withIng.length - 1];
     withIng.forEach((c, ci) => {
       const yl = c[2].find((x) => isY(x[0]));
       const g = yl && typeof yl[1] === "number" ? yl[1] * f : c[2].reduce((a, x) => a + (!isY(x[0]) && typeof x[1] === "number" ? x[1] : 0), 0) * f;
-      const hrs = stepHours(c[3]), name = part(c[0]) || "Ingredients";
+      const hrs = stepHours(c[3]), name = partOf(headIn(d, c), Math.abs(f - 1) > 1e-6) || "Ingredients";
       if (c === last) {
-        if (hrs >= 12) out.push({ k: r.id + ".a" + ci, day: hrs >= 36 ? -2 : -1, kind: "start", id: r.id, dish: r.t, what: name + ": start", g, hrs });
-        out.push({ k: r.id + "." + ci, day: 0, kind: "serve", id: r.id, dish: r.t, what: withIng.length > 1 ? "Finish and plate: " + name : "Cook and serve", g: (r.pg || 0) * p || g, hrs: hrs >= 12 ? 0 : hrs });
-      } else { const dd = compDay(hrs, c[3]); out.push({ k: r.id + "." + ci, day: dd, kind: "comp", id: r.id, dish: r.t, what: dd === 0 ? name + ", morning mise en place" : name, g, hrs }); }
+        if (hrs >= 12) out.push({ k: r.id + ".a" + ci, day: hrs >= 36 ? -2 : -1, kind: "start", id: r.id, dish: rt(r), what: name + ": start", g, hrs });
+        out.push({ k: r.id + "." + ci, day: 0, kind: "serve", id: r.id, dish: rt(r), what: withIng.length > 1 ? "Finish and plate: " + name : "Cook and serve", g: (r.pg || 0) * p || g, hrs: hrs >= 12 ? 0 : hrs });
+      } else { const dd = compDay(hrs, c[3]); out.push({ k: r.id + "." + ci, day: dd, kind: "comp", id: r.id, dish: rt(r), what: dd === 0 ? name + ", morning mise en place" : name, g, hrs }); }
     });
   });
   const buy = bought();
-  semi.forEach((g, id) => { const s = byId.get(id); if (s && buy.has(id)) { out.push({ k: "b" + id, day: -1, kind: "buy", id, dish: s.t, what: "Bought ready-made: check the delivery", g, hrs: 0 }); return; } if (s) { const sd = prepDetail.get(id); const h = sd ? stepHours(sd.c.flatMap((c) => c[3])) : 0; out.push({ k: "s" + id, day: h >= 20 ? -2 : -1, kind: "semi", id, dish: s.t, what: "Sub-recipe, make first", g, hrs: h }); } });
+  semi.forEach((g, id) => { const s = byId.get(id); if (s && buy.has(id)) { out.push({ k: "b" + id, day: -1, kind: "buy", id, dish: rt(s), what: "Bought ready-made: check the delivery", g, hrs: 0 }); return; } if (s) { const sd = prepDetail.get(id); const h = sd ? stepHours(sd.c.flatMap((c) => c[3])) : 0; out.push({ k: "s" + id, day: h >= 20 ? -2 : -1, kind: "semi", id, dish: rt(s), what: "Sub-recipe, make first", g, hrs: h }); } });
   thaw.forEach((g, n) => out.push({ k: "t" + n, day: -2, kind: "thaw", id: "", dish: n, what: "Move to the chiller to thaw at 0–4 °C", g, hrs: 24 }));
   const ord = { thaw: 0, buy: 1, semi: 1, start: 2, comp: 3, serve: 4 };
   return out.sort((a, b) => a.day - b.day || ord[a.kind] - ord[b.kind]);

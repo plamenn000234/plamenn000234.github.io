@@ -18,7 +18,7 @@
   .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: var(--rail); box-shadow: var(--rail-e); }
   :global(:root:has(:is(.mast, .page .back))) .top::after { display: none; }
   .in { max-width: var(--maxw); margin: 0 auto; padding: 10px var(--gap); display: flex; align-items: center; gap: 12px; }
-  .logo { display: flex; align-items: center; gap: 8px; color: var(--ink); flex: none; }
+  .logo { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); flex: none; }
   /* the word mark: the app icon's orange dot, then the name in the heading face (theme switch lives in Settings, deep analysis 10.12 item 6) */
   .logo { gap: 7px; }
   .logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: -10px; }

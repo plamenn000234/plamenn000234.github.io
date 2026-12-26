@@ -1,0 +1,606 @@
+@@ c9f0479c
+r Brush with mustard; roast on a rack => Brush with mustard, crushed garlic and thyme; roast on a rack
+@@ 59d4eb61
+r 20 g horseradish cream on the side, 50 ml jus => 15 g horseradish cream on the side, 40 ml jus
+@@ 50be693f
+r 40 ml peppercorn sauce beside the meat; => 30 ml peppercorn sauce and 20 g béarnaise beside the meat;
+@@ b001bd38
+r 4 racks ≈ 2.6 kg cooked => 8 racks ≈ 5.2 kg cooked
+r Raw 4000 g → cooked ≈ 2600 g => Raw 8000 g → cooked ≈ 5200 g
+@@ 66d131a8
+r 10 g seasoned butter, 1 lime wedge, 10 g coriander => 1 lime wedge, 2 g coriander
+@@ 3041b079
+r To serve: 1 tomato half (110 g) => To serve: 2 tomato halves (110 g)
+@@ a1254d09
+r To serve: 2 crumpets (50 g) => To serve: 1 crumpet (50 g)
+@@ 47d506a7
+r with 1 g thyme and 5 g vegetarian hard cheese; => with 1 g thyme;
+@@ f9c5c680
+pg 180
+@@ 5023030a
+r hold above 63 °C max 1 h. => hold above 63 °C max 45 min.
+@@ 916d55a4
+al+ 4 BBQ sauce
+al+ 12 BBQ sauce
+@@ bdebc54c
+al+ 1 BBQ sauce
+al+ 4 BBQ sauce
+al+ 12 BBQ sauce
+@@ 8ce9de07
+al+ 4 BBQ sauce
+al+ 12 BBQ sauce
+@@ e36f6234
+r Add the BBQ sauce; braise => Add the BBQ sauce (made with vegan Worcestershire sauce, no anchovies); braise
+al+ 12 BBQ sauce
+@@ c9f0479c
+e Pincelar con mostaza; asar => Pincelar con mostaza, ajo majado y tomillo; asar
+@@ 50be693f
+e con 40 ml de salsa a la pimienta junto a la carne; => con 30 ml de salsa a la pimienta y 20 g de bearnesa junto a la carne;
+@@ 19c26ebd
+r 12–15 min to ≥ 74 °C core => 12–15 min to ≥ 75 °C core
+r Portion 110 g chicken, 70 g sauce => Portion 92 g chicken, 88 g sauce
+@@ 13648c76
+r 6–8 min, to 74 °C core => 6–8 min, to 75 °C core
+r To serve: 2 skewers (180 g) per guest => To serve: 1 skewer (140 g) and 40 g sauce per guest
+@@ 6f70913d
+r per guest 150 g sliced lamb => per guest 130 g sliced lamb
+@@ 14d0aac9
+r pink beef slices on top => beef slices on top
+@@ 34f25789
+al+ 12 lamb jus
+@@ 7fc4d604
+al+ 12 lamb jus
+@@ 533c8bac
+al+ 12 lamb jus
+@@ 0e6dc8a0
+al+ 12 demi-glace
+@@ 618f2fd4
+al+ 9 house seitan
+@@ 3b13377e
+al+ 9 house seitan
+@@ 617188d3
+al+ 9 house seitan
+@@ 467d3f14
+al+ 3 youtiao
+al+ 7 youtiao
+@@ 99bb5ccd
+al+ 11 har gow, siu mai
+al+ 14 siu mai
+@@ 9e9d540b
+al+ 6 chocolate sauce
+@@ ee92b003
+al+ 3 vanilla ice cream
+@@ 3c4e4a28
+al+ 3 vanilla ice cream
+@@ f6368ea3
+al+ 3 vanilla ice cream
+@@ 24f47670
+al+ 6 chocolate ice cream
+@@ 842a9f14
+al+ 3 pâte brisée
+@@ 2b47c22f
+al+ 12 plant beurre blanc
+@@ fe29affc
+al+ 12 beef jus
+@@ dbe11d63
+al+ 4 tonkatsu sauce
+@@ 61d615f4
+al+ 4 BBQ sauce
+al+ 12 BBQ sauce
+@@ 005b480f
+al+ 4 BBQ sauce
+al+ 12 BBQ sauce
+@@ e732b899
+al+ 4 BBQ sauce
+@@ 8edef79d
+al+ 10 curry powder
+@@ 3cbf2bfe
+r To serve: 4 sarmi (260 g) => To serve: 3 sarmi (260 g)
+@@ 4b4d305c
+r To serve: 4 peppers (250 g) => To serve: 3 peppers (250 g)
+@@ e967bc89
+r To serve: 200 g courgettes => To serve: 140 g courgettes
+@@ 14d0aac9
+e lonchas de ternera rosada encima => lonchas de ternera encima
+@@ 13648c76
+e 2 brochetas (180 g) por comensal => 1 brocheta (140 g) y 40 g de salsa por comensal
+@@ 08cb2fd4
+r Finish with 15 g parsley => Finish the pot with 15 g parsley
+@@ e402a77b
+r To serve: 6 sarmi (150 g) => To serve: 5 sarmi (150 g)
+@@ 10476c3d
+r add 4 g pear => add 6 g pear
+r Pipe 12 g per leaf; QC => QC
+pg 21
+@@ 3affcb6e
+r to 74 °C core => to 75 °C core
+@@ 156fa724
+r to 74 °C core => to 75 °C core
+@@ a0f29d65
+r to 72 °C core => to 75 °C core
+@@ 3a9d83be
+@@ d67cdd93
+r until pink inside (70 °C core) => until just cooked through (75 °C core)
+@@ 70419c18
+r 50–60 min to 70 °C core => 50–60 min to 75 °C core
+@@ 360f17e7
+r to core 72 °C => to core 75 °C
+@@ 5c06c5da
+r to core 70 °C => to core 75 °C
+@@ a9f3d8eb
+r to 72 °C core => to 75 °C core
+@@ 2e100356
+r (carry-over to ≥ 74 °C, record) => (carry-over to ≥ 75 °C, record)
+@@ 10476c3d
+e Escudillar 12 g por hoja; control => Control
+@@ 5bad24e8
+r on a warm tray, 5 g peanut sauce => on a warm tray, 8 g peanut sauce
+@@ 66661bcd
+r Portion: 1 chile + 120 g caldillo => Portion: 320 g (1 chile 200 g, 120 g caldillo)
+pg 320
+@@ 2045b194
+r Portion: 300 g chili + 150 g rice => Portion: 450 g (300 g chili, 150 g rice)
+r in a warm bowl with 100 g rice => in a warm bowl with 150 g rice
+pg 450
+@@ ed050519
+pg 41
+@@ d7848315
+e ≤ 3 h desde la puesta => ≤ 2 h desde la puesta
+@@ 66661bcd
+e Ración: 1 chile + 120 g de caldillo => Ración: 320 g (1 chile de 200 g, 120 g de caldillo)
+@@ 2045b194
+e Ración: 300 g de chili + 150 g de arroz => Ración: 450 g (300 g de chili, 150 g de arroz)
+e 100 g de arroz => 150 g de arroz
+@@ aa1d1152
+r Portion: 2 arepas => Portion: 290 g (2 filled arepas)
+e Ración: 2 arepas => Ración: 290 g (2 arepas rellenas)
+pg 290
+@@ 132e8535
+r To serve: 4 rings (160 g) per portion => To serve: 3 rings (160 g with syrup) per portion
+@@ 76725a7d
+n 48
+@@ f61d9ae5
+n 48
+pg 84
+@@ adfcf4d7
+n 48
+@@ 1f306e5e
+n 48
+@@ b9abf2ca
+r To serve: 2 tarts (55 g) => To serve: 1 tart (55 g)
+@@ 172a8897
+r To serve: 2 tartlets (33 g) => To serve: 1 tartlet (33 g)
+@@ 97360091
+r into 12 per 24 cm cake => into 10 per 24 cm cake
+@@ ab97515a
+r 1/8 of a 24 cm tart => 1/10 of a 24 cm tart
+@@ d2f00e81
+r 15 g berry coulis, 4 fresh berries, 1 tuile; => 12 g berry coulis, 10 g fresh berries;
+@@ e638a4fe
+pg 132
+@@ 132e8535
+e 4 aros (160 g) por ración => 3 aros (160 g con la miel) por ración
+@@ b9abf2ca
+e Para servir: 2 pasteles (55 g), recién salidos del horno o recalentados 3 min a 180 °C, en plato pequeño, espolvoreados con => Para servir: 1 pastel (55 g), recién salido del horno o recalentado 3 min a 180 °C, en plato pequeño, espolvoreado con
+@@ 172a8897
+e Para servir: 2 tartaletas (33 g) en cápsulas de papel => Para servir: 1 tartaleta (33 g) en cápsula de papel
+@@ d2f00e81
+e 15 g de coulis de frutos rojos, 4 frutos frescos y 1 teja; => 12 g de coulis de frutos rojos y 10 g de frutos frescos;
+@@ 74ac054a
+n 48
+r 14 g biscuit base, 64 g marquise => 11 g biscuit base, 53 g marquise
+@@ 6830f224
+r To serve: 195 g crumble in a warm individual dish or bowl: with 50 g crème anglaise => To serve: 150 g crumble in a warm individual dish or bowl: with 45 g crème anglaise
+@@ 725e1277
+r To serve: 1 banana (190 g with sauce) => To serve: 1 banana (130 g with sauce)
+r 50 g vanilla ice cream beside => 60 g vanilla ice cream beside
+@@ 6bade712
+r To serve: 175 g pudding with sauce => To serve: 135 g pudding with sauce
+r 30 g cherry compote on top => 40 g cherry compote on top
+@@ bf824b89
+r To serve: 3 madeleines (18 g), shell side up => To serve: 1 madeleine (18 g), shell side up
+@@ ab46aa14
+r To serve: 3 pieces (15 g), 2 cm cubes => To serve: 1 piece (15 g), 2.5 cm square
+@@ bf824b89
+e Para servir: 3 madeleines (18 g), con => Para servir: 1 madeleine (18 g), con
+@@ ab46aa14
+e 3 piezas (15 g), cubos de 2 cm rebozados => 1 pieza (15 g), cuadrado de 2,5 cm rebozado
+@@ eb5ada6f
+n 48
+@@ 81297069
+n 48
+r 51 g sacher sponge, 19 g chocolate glaze => 43 g sacher sponge, 10 g apricot jam, 16 g chocolate glaze
+@@ adfcf4d7
+r 51 g sacher sponge, 19 g chocolate glaze => 43 g sacher sponge, 10 g apricot jam, 16 g chocolate glaze
+@@ 475b3e4a
+n 48
+@@ 73e81ac9
+n 48
+pg 82
+@@ 4ae06147
+n 48
+pg 86
+@@ 740fe7d4
+n 48
+pg 105
+@@ 1c71347f
+n 48
+pg 99
+@@ f0e1ce97
+n 48
+@@ 38a52dcf
+n 48
+@@ 99280659
+n 48
+pg 74
+r 1/12 of a 24 cm tart => 5 × 5 cm
+@@ 8449540b
+n 48
+@@ c6907ed5
+n 48
+pg 96
+@@ 9b50fc48
+n 48
+pg 90
+@@ 36a9455f
+n 48
+r 28 g almond sponge, 45 g frangipane => 23 g almond sponge, 37 g frangipane, 10 g topping
+@@ b56847b6
+n 48
+r To use: 58 g per portion as a cake layer or base disc; store airtight at room temperature; label with name, date and use-by. => To serve: 1 piece 5 × 5 cm (58 g) on a dessert plate at 12–15 °C; keep the cake at 0–4 °C until 20 min before service.
+@@ a68087b3
+r 272 portions per batch of ≈ 490 g => 50 crisps per batch of ≈ 90 g
+@@ d94673ca
+r To use: batch ≈ 40 g; => To use: 40 g per portion, 15 portions per sheet;
+@@ 4f97fcfc
+n 20
+r Portion: 20 g + 50 ml => Portion: 25 g butter + 50 g sauce
+r To serve: 20 g per portion (one brandy-butter rosette or a spoon of warm brandy sauce) => To serve: 25 g brandy butter and 50 g warm brandy sauce per portion
+pg 75
+@@ 4ad05f21
+n 20
+r 130 g per portion, 15 portions per batch of ≈ 1900 g => 4 choux (160 g) per portion, 20 portions per tower of ≈ 3200 g
+r- fill choux from the base. Boil 1–2 min, whisking, so the starch cooks: core ≥ 85 °C. => fill choux from the base.
+pg 160
+@@ 94a33797
+r on 120 g lentils => on 200 g lentils
+pg 350
+w mustard
+@@ 34bf8862
+r 1 slice ≈ 90 g => 1 slice ≈ 85 g
+r 1 wedge (90 g) => 1 wedge (85 g)
+pg 85
+@@ adfcf4d7
+e 51 g de bizcocho sacher, 19 g de glaseado de chocolate => 43 g de bizcocho sacher, 10 g de mermelada de albaricoque, 16 g de glaseado de chocolate
+@@ 99280659
+e 1/12 de una tarta de 24 cm => 5 × 5 cm
+@@ 36a9455f
+e 28 g de bizcocho de almendra, 45 g de frangipane => 23 g de bizcocho de almendra, 37 g de frangipane, 10 g de cobertura
+@@ f0e2d5b6
+r 2 egg halves on top => 1–2 egg quarters on top
+@@ 7a3303b8
+r 1 shell ≈ 230 g => 1 shell ≈ 320 g
+r 1 shell (230 g) => 1 shell (320 g)
+pg 320
+@@ 933a5e17
+r 180 g monkfish medallions => 140 g monkfish medallions
+r 100 g Armoricaine sauce => 140 g Armoricaine sauce
+@@ fb57ae4e
+r To serve: 320 g => To serve: 370 g
+r 210 g veal => 260 g veal
+r Portion: ≈ 320 g => Portion: ≈ 370 g
+pg 370
+@@ a373a225
+r 1 duck leg and 70 g sausage => half a duck leg and 70 g sausage
+@@ 165c1774
+r with 50 g sauce and => with 60 g sauce and
+pg 310
+@@ d7b9c6bb
+w butter
+@@ 0e2ca0cf
+r Portion: 390 g steak + 50 g sauce + 150 g frites => Portion: 390 g (200 g steak, 40 g sauce, 150 g frites)
+@@ 312571c3
+r To serve: 200 g duck breast per portion => To serve: 150 g duck breast per portion
+@@ 2c6dc220
+r Portion: ≈ 200 g chicken + 50 g stuffing + vegetables => Portion: ≈ 380 g (200 g chicken, 70 g stuffing, 110 g vegetables)
+r To serve: 200 g per portion. => To serve: 380 g per portion (200 g hen, 70 g stuffing, 110 g vegetables).
+pg 380
+@@ 58a1edef
+d To use: batch ≈ 450 g; label with name, date and use-by.
+@@ 27736c39
+d To use: batch ≈ 420 g; label with name, date and use-by.
+@@ 60d0c5bb
+d To use: batch ≈ 470 g; label with name, date and use-by.
+@@ 81296eae
+d To use: batch ≈ 180 g; label with name, date and use-by.
+@@ dbe11d63
+r To use: batch ≈ 150 g; label with name, date and use-by. => To serve: 1 sando (150 g) cut in half, cut side up, on a board; serve at once.
+e Para usar: tanda ≈ 150 g; etiquetar con nombre, fecha y fecha de caducidad. => Para servir: 1 sando (150 g) cortado por la mitad, con el corte hacia arriba, en una tabla; servir enseguida.
+@@ 2ce9fb8a
+r To use: batch ≈ 20 g; => To use: 20 g per portion, 40 portions per batch;
+@@ cef7568b
+r To use: batch ≈ 20 g; => To use: 20 g per portion, 41 portions per batch;
+@@ db9e19da
+r To use: batch ≈ 50 ml; => To use: 50 ml per portion, 20 portions per litre;
+@@ 8a147342
+r To use: batch ≈ 50 ml; => To use: 50 ml per portion, 20 portions per litre;
+@@ 7a256c08
+r water bath 150 °C to core 68 °C => water bath 150 °C to core 75 °C
+r Press with 1 kg weight; chill 24 h. => Press with 1 kg weight; cool below 10 °C within 90 min; chill 24 h.
+@@ 4d339609
+n 90
+r 10 logs × 450 g · 18 slices × 50 g => 10 logs × 450 g = 90 slices × 50 g
+r Raw 1000 g → cleaned & poached ≈ 900 g => Raw 5000 g → cleaned & poached ≈ 4500 g
+pg 50
+@@ 97c73418
+r 90 g per portion, soaked 30 min, skin removed, cut into strips on a chilled plate => 90 g per portion, sliced off the skin on the bias, on a chilled plate
+@@ 21268bd9
+r brioche (1 Gluten) => brioche (1 Gluten, 3 Eggs)
+@@ 4d339609
+r brioche (1 Gluten) => brioche (1 Gluten, 3 Eggs, 7 Milk)
+@@ e0e4f8fe
+r brioche (1 Gluten) => brioche (1 Gluten, 3 Eggs)
+@@ af227ee0
+r To serve: 2 slices toasted sourdough => To serve: 3 slices toasted sourdough
+@@ 973e23e8
+r Rest 4–12 h at room temperature; => Rest 4 h at room temperature or 12 h at 0–4 °C;
+@@ 989ce14a
+r Yield ≈ 900 g (60 pieces) => Yield ≈ 800 g (60 pieces)
+r 6 pieces + 50 g salumi ≈ 170 g => 6 pieces + 50 g salumi ≈ 140 g
+r To serve: 120 g hot gnocco => To serve: 90 g hot gnocco
+q Yield 1700 => 1420
+pg 140
+@@ 3a9d83be
+r To serve: 8 olives (120 g) => To serve: 6 olives (120 g)
+@@ 44120e89
+pg 390
+@@ 075967b5
+r Portion: 15 tortellini (≈ 120 g) + 300 ml broth => Portion: ≈ 420 g (15 tortellini ≈ 120 g + 300 g broth)
+r To serve: 12 tortellini (≈120 g) in 250 g => To serve: 15 tortellini (≈120 g) in 300 g
+pg 420
+@@ e8ccade4
+r To serve: 4 discs (200 g) => To serve: 6 discs (200 g)
+@@ f92d416a
+r and chill to 0–4 °C within 2 h => and cool below 10 °C within 90 min
+@@ 808ddb5c
+r to core 68 °C (≈ 50 min) => to core 75 °C (≈ 60 min)
+@@ 5ff32c24
+r to core 68 °C (≈ 50 min); hold 2 min => to core 70 °C (≈ 55 min); hold 2 min
+@@ 4cbe40d6
+r to a core of 68 °C (≈ 40 min) => to a core of 70 °C held 2 min (≈ 45 min)
+@@ 15275d3a
+r to 68 °C core, about 50 min => to 70 °C core held 2 min, about 55 min
+@@ ab7ef876
+r Poach at 68 °C water bath 45 min to 72 °C core => Poach in an 80 °C water bath 45 min to 75 °C core
+@@ e0e4f8fe
+e brioche (1 Gluten) => brioche (1 Gluten, 3 Huevos)
+@@ 71907ab2
+r Batch · 4 portions => Batch · 12 portions
+@@ 446ac418
+r Batch · 5 portions => Batch · 10 portions
+@@ 2209991c
+r Batch · 6 portions => Batch · 12 portions
+@@ 1f91a0e1
+r Batch · 5 portions => Batch · 10 portions
+@@ 9ec4ce9b
+r Yield ≈ 300 g => Yield ≈ 900 g
+r Yield ≈ 380 g => Yield ≈ 1200 g
+r 4 portions => 12 portions
+r 60 g grated ricotta salata => 20 g grated ricotta salata
+@@ d2058bdb
+r Batch · 4 portions => Batch · 12 portions
+@@ c9b286fd
+r Batch · 5 portions => Batch · 10 portions
+@@ 68c30fa3
+r Batch · 4 portions => Batch · 12 portions
+@@ c64e6101
+r Batch · 4 portions => Batch · 12 portions
+@@ bb93c649
+r Batch · 2 portions => Batch · 10 portions
+@@ 5e4b17fc
+r 2 portions · Yield ≈ 2400 g => 10 portions · Yield ≈ 2400 g
+@@ 4aedb3ae
+r 4 portions => 12 portions
+@@ 148ccddf
+r Per 4 portions => Per 12 portions
+@@ f161ca89
+r 1 steak · 2 portions => 5 steaks × 1 kg · 10 portions
+@@ 7bf4c0cf
+r 4 portions => 12 portions
+@@ dff64304
+r 5 portions => 10 portions
+@@ bea9065d
+r 6 portions · Yield => 12 portions · Yield
+@@ a26ea022
+r 2 portions · Yield => 10 portions · Yield
+@@ e52c4837
+r Batch · 4 portions => Batch · 12 portions
+r 12 trout (4 portions) => 12 trout (12 portions)
+@@ 7beba4ef
+r Batch for 3 portions => Batch for 12 portions
+@@ 05644f05
+r Batch · 4 portions => Batch · 12 portions
+@@ 860b583e
+r Batch · 4 portions => Batch · 12 portions
+@@ 68ae04cb
+r 1 pizza · Baked yield ≈ 385 g => 10 pizzas · Baked yield ≈ 385 g each
+@@ 7e122bb4
+r 1 pizza · Baked yield ≈ 425 g => 10 pizzas · Baked yield ≈ 425 g each
+@@ 6e806983
+r Shave 50 g black truffle => Shave 5 g black truffle
+@@ 0386caec
+r Portion: 100 g dry pasta ≈ 370 g plated => Portion: ≈ 370 g (100 g dry pasta)
+r Raw olive oil, parsley, 5–10 ml lemon juice zest. No cheese. => Finish with raw olive oil, parsley and the lemon zest. No cheese.
+pg 370
+@@ 28bcec97
+r Portion: 120 g fresh pasta ≈ 180 g plated => Portion: ≈ 180 g (120 g fresh pasta)
+pg 180
+@@ c0379ad8
+r 16 g pesto => 160 g pesto
+@@ 47362439
+r and chill to 0–4 °C within 2 h => and cool below 10 °C within 90 min
+@@ 44df8377
+r To serve: 1 montanara (360 g) => To serve: 2 montanare (360 g)
+@@ 7367207d
+r Portion: 180 g pork + 20 g jus = 200 g => Portion: 200 g (180 g pork, 20 g jus)
+pg 200
+@@ 9cdb57ca
+r To use: 210 g per portion, 12 portions per batch of ≈ 1760 g; label with name, date and use-by. => To serve: 1 piece (210 g) on a warm plate or board; serve at once.
+@@ cb5ae39c
+x Pancetta, diced 300
+a 0 Guanciale, in strips 300
+r dice the pancetta; => cut the guanciale into 1 × 2 cm strips;
+r render the pancetta => render the guanciale
+r Prepped sausage and pancetta => Prepped sausage and guanciale
+@@ fd597c76
+x Smoked bacon, diced 250
+a 0 Guanciale, in strips 250
+a 0 Italian sausage, skinned 400
+r Render the bacon in the oil until crisp, 3–4 min; add the garlic 30 s. => Render the guanciale in the oil until crisp, 3–4 min; add the crumbled sausage, 4–5 min, core 75 °C; add the garlic 30 s.
+x Parmesan, grated 100
+x Cream 30% 250
+a 1 Pecorino Romano 200
+r Whisk the yolk, parmesan, cream and pepper. => Whisk the yolk, pecorino and pepper to a paste.
+@@ 15275d3a
+e hasta 68 °C en el corazón, unos 50 min => hasta 70 °C en el corazón durante 2 min, unos 55 min
+@@ 55489fc9
+r rice cool within 2 h => rice: cool below 10 °C within 90 min
+@@ d2701835
+r leftovers <10 °C within 2 h => leftovers <10 °C within 90 min
+@@ e41bc38b
+r 60 → 10 °C within 2 h => 60 → 10 °C within 90 min
+@@ e4980d5c
+r cool to 20 °C within 2 h, then chill 0–4 °C overnight => cool below 10 °C within 90 min, then chill 0–4 °C overnight
+@@ d2058bdb
+al+ 8 Pine nuts
+@@ c0379ad8
+al+ 8 Pine nuts
+@@ acbf9572
+al+ 8 Pine nuts
+@@ 09db1434
+al+ 8 Pine nuts
+@@ 254a45eb
+al+ 8 Pine nuts
+@@ 43219c64
+r Portion: 180 g fish & sauce + 150 g polenta => Portion: 330 g (180 g fish & sauce, 150 g polenta)
+pg 330
+@@ f161ca89
+r 10 portions (1 steak) => 10 portions (5 steaks)
+r To serve: 1 T-bone (≈400 g cooked, for sharing between 2 guests per kg raw) carved => To serve: 400 g per guest, 1 T-bone (1 kg raw) shared by 2 guests, carved
+@@ bf9c9bd2
+r Batch · 5 sea bass × 500 g => Batch · 10 sea bass × 500 g
+@@ 2fbd09d7
+r Batch · 5 sea bream × 500 g => Batch · 10 sea bream × 500 g
+@@ eb8602e0
+r Batch · 2–3 guinea fowl, total 3500 g => Batch · 4 guinea fowl, total 7000 g
+@@ 0aea3d6c
+r Batch · 3 chickens ≈ 1.17 kg => Batch · 6 chickens ≈ 1.17 kg
+r you get 6 halves => you get 12 halves
+@@ c044e3ff
+r To serve: 190 g chicken escalopes => To serve: 150 g chicken escalopes
+pg 230
+@@ d28cf128
+r Portion: 2 escalopes 140 g cooked + 100 g sauce => Portion: ≈ 240 g (2 escalopes 140 g, 100 g sauce)
+r on a warm plate, mushroom and white wine sauce spooned over => on a warm plate, 100 g mushroom and white wine sauce spooned over
+pg 240
+@@ 55489fc9
+e enfriar el arroz en 2 h => enfriar el arroz a menos de 10 °C en 90 min
+@@ eaf7462d
+r Portion: 1 fillet pair ≈ 160 g + 40 g butter sauce => Portion: 200 g (1 trout fillet 160 g, 40 g butter sauce)
+pg 200
+@@ 0f31eedf
+r To serve: 1 artichoke (140 g) opened like a flower => To serve: 2 artichokes (140 g) opened like flowers
+@@ a298fdd1
+r Portion: 1 babà ≈ 115 g soaked + 25 g chantilly => Portion: ≈ 140 g (1 soaked babà 115 g, 25 g chantilly)
+pg 140
+@@ 9232f668
+r Line a 1.2 L terrine => Line a 1.5 L terrine
+@@ 4708ae48
+r Portion: 55 g zabaione + 30 g berries => Portion: 85 g (55 g zabaione, 30 g berries)
+pg 85
+@@ f4da3874
+r 20 pcs · ≈ 52 g baked + 20 g crema => 20 pcs · Portion: 1 cornetto ≈ 74 g (52 g baked, 20 g crema, sugar)
+pg 74
+@@ 28966970
+r 20 pcs · ≈ 80 g baked => 20 pcs · ≈ 90 g baked and glazed
+pg 90
+@@ a9bbbdf5
+r Portion: 105 g eggs + 50 g toast => Portion: 155 g (105 g eggs, 50 g toast)
+pg 155
+@@ 3d974d9f
+r sear livers hot 1–2 min per side (core 65 °C, pink) => sear livers hot, then cook gently until the core has held 70 °C for 2 min
+@@ a86a0c31
+r- , 2 crisp flatbreads beside; => ;
+@@ 3fab1fb5
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 9bd74633
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 8a4568d5
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 5c2290ec
+d Taste and correct the seasoning in 1 g steps before service.
+@@ f9c5c680
+d Taste and correct the seasoning in 1 g steps before service.
+@@ d303517c
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 489732ab
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 5675a6c8
+d Taste and correct the seasoning in 1 g steps before service.
+@@ be2886a7
+d Taste and correct the seasoning in 1 g steps before service.
+@@ e6f635a7
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 32df0e6f
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 9f463d6b
+d Taste and correct the seasoning in 1 g steps before service.
+@@ e242fe99
+d Taste and correct the seasoning in 1 g steps before service.
+ed Probar y rectificar la sazón en pasos de 1 g antes del servicio.
+@@ de18f845
+d Taste and correct the seasoning in 1 g steps before service.
+@@ ac7e7e6b
+d Taste and correct the seasoning in 1 g steps before service.
+@@ b9d1428e
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 648af230
+d Taste and correct the seasoning in 1 g steps before service.
+@@ be4d7c74
+d Taste and correct the seasoning in 1 g steps before service.
+@@ b68d7854
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 53574643
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 9e3775aa
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 47ac1361
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 106fbcc1
+d Taste and correct the seasoning in 1 g steps before service.
+@@ cbb78014
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 4ab01656
+d Taste and correct the seasoning in 1 g steps before service.
+@@ dc04d1c4
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 3f3ada8e
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 6a0b2e27
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 6a1acbf9
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 5c84760a
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 3ebbcbe0
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 5a463ce5
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 30a950c6
+d Taste and correct the seasoning in 1 g steps before service.
+@@ afcf4829
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 1012249c
+d Taste and correct the seasoning in 1 g steps before service.
+@@ 66f8a5c7
+d Taste and correct the seasoning in 1 g steps before service.

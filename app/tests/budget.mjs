@@ -8,7 +8,10 @@ const LIMITS = { "fuego-": 1_200_000, "ui-": 200_000, "rive-": 2_600_000 }; // .
 // 09.12: 10.5 -> 11 MB for the own engraving of each collection (48 now + 14 to come, ~9 KB each).
 // 09.12: 11 -> 7.5 MB: the Rive runtime and .riv files (4.1 MB) are no longer saved at install, only on first use.
 // 25.12: 7.5 -> 7.7 MB for the last 15 sets of the 52 weeks (~120 KB of text, ~40 KB on the wire; the whole cache is 3.8 MB on the wire).
-const SHELL_MAX = 7_700_000;
+// 25.12: 7.7 -> 7.8 MB for 23 more home breakfasts, lunch-box dishes and sweets (~45 KB of text, ~12 KB on the wire).
+// 25.12: 7.8 -> 8.2 MB for single home dinners (fish, plant protein) and more breakfasts, sides and sweets: text only, ~2 KB per recipe, a third of it on the wire.
+// 25.12: 8.2 -> 8 MB: the Spanish words (0.4 MB) are saved only where the app speaks Spanish.
+const SHELL_MAX = 8_000_000;
 let bad = 0;
 for (const f of readdirSync(V3 + "assets")) {
   for (const [pre, max] of Object.entries(LIMITS)) {
