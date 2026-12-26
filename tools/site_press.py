@@ -19,7 +19,7 @@ HOME = [
 ]
 BRAND = [
     (("store/feature-graphic-home-1024x500.png",), "toquebook-banner-1024x500.png", "Banner, 1024 × 500 PNG"),
-    (("store/play-icon-512-v3.png",), "toquebook-icon-512.png", "App icon, 512 × 512 PNG"),
+    (("store/play-icon-512-v5.png",), "toquebook-icon-512.png", "App icon, 512 × 512 PNG"),
 ]
 CHEFS = [
     (("tools/fuego/fuego-og.png",), "toquebook-fuego.png", "Fuego, the mascot of the kitchen part, PNG"),
