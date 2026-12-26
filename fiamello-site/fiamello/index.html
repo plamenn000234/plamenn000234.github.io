@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fiamello: learn to cook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fiamello is a small fire who helps you cook dinner: one step at a time, with a picture of how the pan should look and a way out when it goes wrong.">
+<link rel="canonical" href="https://toquebook.app/fiamello/">
+<meta property="og:url" content="https://toquebook.app/fiamello/">
+<meta property="og:image" content="https://toquebook.app/fiamello/art/share.jpg">
+<meta name="theme-color" content="#1a110c">
+<meta property="og:title" content="Fiamello: learn to cook">
+<meta property="og:description" content="A small fire who helps you cook dinner, one step at a time.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/young-serif-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="art/kitchen.webp" media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="art/kitchen_phone.webp" media="(max-width: 699.9px)" fetchpriority="high">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('dark');</script>
+</head>
+<body id="top">
+<a class="skip" href="#words">Skip to the words</a>
+
+<header class="hero">
+  <div class="room">
+    <div class="plate">
+      <picture><source media="(max-width: 699.9px)" srcset="art/kitchen_phone.webp"><img src="art/kitchen.webp" alt="A crooked clay kitchen in the evening. A small round-eyed fire sits on logs in a brick hearth and lights the room." fetchpriority="high"></picture>
+      <div class="film" id="hearth" aria-hidden="true"></div>
+      <button class="him" type="button" aria-label="Fiamello. Give him a nudge"></button>
+    </div>
+    <i class="night"></i>
+  </div>
+  <nav aria-label="Fiamello"><a class="name" href="#top">Fiamello</a><a class="early" href="privacy">Privacy policy</a></nav>
+  <div class="words" id="words">
+    <h1>Learn to cook by making dinner</h1>
+    <div>
+      <p>Fiamello is a small fire who lives in your phone. He finds a dinner you can manage tonight, stays beside you at the stove, and knows what to do when the garlic turns brown.</p>
+      <a class="go" href="#garlic">Try it with the garlic</a>
+      <p class="small">An app for Android. Not in the store yet.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="garlic" id="garlic">
+  <div class="tell">
+    <h2>Try it with the garlic</h2>
+    <p>Golden garlic is sweet, brown garlic is bitter, and seconds lie between them. Fiamello is the heat under the pan. Make him smaller, watch the colour, and take the garlic off in time.</p>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="arch"><img src="art/arch.webp" alt="" loading="lazy"><canvas id="size" width="400" height="480"></canvas></div>
+    <div class="hob">
+      <img class="range" src="art/range.webp" alt="" loading="lazy"><img class="range hot" src="art/range_hot.webp" alt="" loading="lazy">
+      <div class="pan"><i class="shade"></i><img src="art/garlic_raw.webp" alt="" loading="lazy"><img class="gold" src="art/garlic_gold.webp" alt="" loading="lazy"><img class="burnt" src="art/garlic_burnt.webp" alt="" loading="lazy"><canvas id="drops"></canvas></div>
+      <i class="steam"></i><i class="steam two"></i>
+    </div>
+  </div>
+  <div class="tell do">
+    <p class="cue" id="cue" role="status">Raw. A sharp smell, no colour.</p>
+    <label class="heat" for="heat"><span id="level">Medium high</span><input id="heat" type="range" min="0" max="3" step="1" value="2" aria-valuetext="Medium high"></label>
+    <button class="go" id="act" type="button">Start the pan</button>
+    <p class="small">On a real stove it takes two or three minutes, on low heat.</p>
+  </div>
+</section>
+
+<section class="stove">
+  <div class="tell">
+    <h2>He stays beside you at the stove</h2>
+    <p>You get one step at a time, with a picture of how the pan should look right now and how high the heat should be.</p>
+    <p>When something looks wrong, tap it. He tells you what still saves dinner, and when it is better to start the garlic again.</p>
+    <p>Hands covered in flour? He reads the steps aloud and listens for a few short orders, such as “next step”.</p>
+  </div>
+  <div class="phones">
+    <img src="art/screen_wrong.webp" width="720" height="1558" loading="lazy" alt="Garlic in a pan on low heat. The app asks “What do you see?” and offers: nothing happens, it is getting brown, it is dark brown.">
+    <img src="art/screen_timer.webp" width="720" height="1558" loading="lazy" alt="A later step: tomatoes in the pan, a timer at seven minutes, and the words “Let the tomatoes burst. Shake the pan now and then.”">
+    <img src="art/screen_last.webp" width="720" height="1558" loading="lazy" alt="The last step: a plate of spaghetti with tomatoes, and the words “Heat off. Basil on top. Eat it hot.”">
+  </div>
+</section>
+
+<section class="dinners">
+  <fieldset class="pick">
+    <legend><h2>How long have you got?</h2></legend>
+    <label><input type="radio" name="time" value="short">Under half an hour</label>
+    <label><input type="radio" name="time" value="middle" checked>Up to 45 minutes</label>
+    <label><input type="radio" name="time" value="long">All evening</label>
+  </fieldset>
+    <ul class="plates" data-for="short">
+      <li><img src="art/dinner_omelette.webp" width="432" height="324" loading="lazy" alt=""><b>Cheese omelette</b> 15 minutes</li>
+      <li><img src="art/dinner_tunasalad.webp" width="432" height="324" loading="lazy" alt=""><b>Bean and tuna salad</b> 15 minutes</li>
+      <li><img src="art/dinner_gambas.webp" width="432" height="324" loading="lazy" alt=""><b>Garlic prawns</b> 20 minutes</li>
+      <li><img src="art/dinner_quesadilla.webp" width="432" height="324" loading="lazy" alt=""><b>Quesadilla</b> 20 minutes</li>
+      <li><img src="art/dinner_noodles.webp" width="432" height="324" loading="lazy" alt=""><b>Peanut noodles</b> 20 minutes</li>
+      <li><img src="art/dinner_beantacos.webp" width="432" height="324" loading="lazy" alt=""><b>Black bean tacos</b> 25 minutes</li>
+      <li><img src="art/dinner_burger.webp" width="432" height="324" loading="lazy" alt=""><b>Cheeseburger</b> 25 minutes</li>
+      <li><img src="art/dinner_friedrice.webp" width="432" height="324" loading="lazy" alt=""><b>Chicken fried rice</b> 25 minutes</li>
+    </ul>
+    <ul class="plates" data-for="middle">
+      <li><img src="art/dinner_pasta.webp" width="432" height="324" loading="lazy" alt=""><b>Tomato pasta</b> 30 minutes</li>
+      <li><img src="art/dinner_panpizza.webp" width="432" height="324" loading="lazy" alt=""><b>Pizza in a pan</b> 30 minutes</li>
+      <li><img src="art/dinner_mushtoast.webp" width="432" height="324" loading="lazy" alt=""><b>Mushrooms on toast</b> 35 minutes</li>
+      <li><img src="art/dinner_bibimbap.webp" width="432" height="324" loading="lazy" alt=""><b>Korean rice bowl</b> 35 minutes</li>
+      <li><img src="art/dinner_shak_gold.webp" width="432" height="324" loading="lazy" alt=""><b>Eggs in tomato</b> 40 minutes</li>
+      <li><img src="art/dinner_steakplate.webp" width="432" height="324" loading="lazy" alt=""><b>Steak, garlic butter</b> 40 minutes</li>
+      <li><img src="art/dinner_curry.webp" width="432" height="324" loading="lazy" alt=""><b>Chickpea curry</b> 40 minutes</li>
+      <li><img src="art/dinner_chicken.webp" width="432" height="324" loading="lazy" alt=""><b>Crisp chicken</b> 45 minutes</li>
+    </ul>
+    <ul class="plates" data-for="long">
+      <li><img src="art/dinner_lazylasagne.webp" width="432" height="324" loading="lazy" alt=""><b>Lazy lasagne</b> 1 hour</li>
+      <li><img src="art/dinner_tagine.webp" width="432" height="324" loading="lazy" alt=""><b>Moroccan chicken</b> 1 hour</li>
+      <li><img src="art/dinner_lemonchicken.webp" width="432" height="324" loading="lazy" alt=""><b>Lemon chicken</b> 1 hour 10 minutes</li>
+      <li><img src="art/dinner_jacket.webp" width="432" height="324" loading="lazy" alt=""><b>Baked potatoes</b> 1 hour 15 minutes</li>
+      <li><img src="art/dinner_bolognese.webp" width="432" height="324" loading="lazy" alt=""><b>Bolognese</b> 1 hour 20 minutes</li>
+      <li><img src="art/dinner_moussaka.webp" width="432" height="324" loading="lazy" alt=""><b>Bulgarian moussaka</b> 1 hour 30 minutes</li>
+      <li><img src="art/dinner_stuffed.webp" width="432" height="324" loading="lazy" alt=""><b>Stuffed peppers</b> 1 hour 30 minutes</li>
+      <li><img src="art/dinner_goulash.webp" width="432" height="324" loading="lazy" alt=""><b>Beef goulash</b> 2 hours 55 minutes</li>
+    </ul>
+  <p class="after">These are some of them. The app has more than sixty dinners, and every one says when it will be on the table if you start now.</p>
+</section>
+
+<section class="swap">
+  <div class="dish">
+    <img data-for="trout" src="art/trout.webp" width="1000" height="750" loading="lazy" alt="Trout with herb butter, small potatoes and half a lemon">
+    <img data-for="salmon" src="art/trout_salmon.webp" width="1000" height="750" loading="lazy" alt="The same plate with salmon">
+    <img data-for="cod" src="art/trout_cod.webp" width="1000" height="750" loading="lazy" alt="The same plate with cod">
+    <img data-for="bread" src="art/trout_bread.webp" width="1000" height="750" loading="lazy" alt="Trout with bread and salad in place of the potatoes">
+  </div>
+  <div class="tell">
+    <h2>Something is always missing</h2>
+    <p>Tell him what you don’t have, and he changes the recipe: the shopping, the steps, the minutes and the picture.</p>
+    <fieldset class="pick">
+      <legend>Trout with herb butter</legend>
+      <label><input type="radio" name="swap" value="trout" checked>I have it all</label>
+      <label><input type="radio" name="swap" value="salmon">No trout, I have salmon</label>
+      <label><input type="radio" name="swap" value="cod">No trout, I have cod</label>
+      <label><input type="radio" name="swap" value="bread">No potatoes in the house</label>
+    </fieldset>
+    <div class="then" aria-live="polite">
+      <p data-for="trout"><b>35 minutes.</b> Hot pan, oil, skin side down. Press for ten seconds. Hands off.</p>
+      <p data-for="salmon"><b>37 minutes.</b> Salmon is thicker, so it takes a minute longer on each side.</p>
+      <p data-for="cod"><b>35 minutes.</b> The nicer side goes down first. Turn it only once, cod breaks easily.</p>
+      <p data-for="bread"><b>20 minutes.</b> Bread and salad beside the fish, and no potatoes to wait for.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="tell">
+    <h2>Thirty short lessons, if you want them</h2>
+    <p>You can cook the first dinner without a single lesson. If you like, there is one a day for thirty days, and each leaves a thing in his kitchen with one rule worth keeping. These are from the first week.</p>
+  </div>
+  <ul class="things">
+      <li><img src="art/thing_towel.webp" loading="lazy" alt=""><h3>The damp towel</h3><p>Wet cloth under the board, and nothing slides.</p></li>
+      <li><img src="art/thing_knife.webp" loading="lazy" alt=""><h3>The old knife</h3><p>Pinch the steel. Knuckles in front, fingertips hidden.</p></li>
+      <li><img src="art/thing_onion_half.webp" loading="lazy" alt=""><h3>Half an onion</h3><p>The root stays on until the last cut.</p></li>
+      <li><img src="art/thing_garlic.webp" loading="lazy" alt=""><h3>A head of garlic</h3><p>Golden is sweet, brown is bitter. There are only seconds between them.</p></li>
+      <li><img src="art/thing_salt_pig.webp" loading="lazy" alt=""><h3>The salt pot</h3><p>A little every time, and a taste after it.</p></li>
+      <li><img src="art/thing_card.webp" loading="lazy" alt=""><h3>A recipe card</h3><p>Read it to the end before anything gets hot.</p></li>
+  </ul>
+</section>
+
+<section class="plain">
+  <h2>No account, no advertising</h2>
+  <div>
+    <p>Your dinners, notes and photos are kept on your phone and sent to nobody. The <a href="privacy">privacy policy</a> is one short page.</p>
+    <p>It works without the internet. Recipes come in grams, in ounces and cups, or in mugs and spoons if you own no scale. The oven speaks Celsius or Fahrenheit.</p>
+    <p>Tell him once what nobody at your table eats. He finds something to put in its place, or leaves that dinner out.</p>
+  </div>
+</section>
+
+<section class="open" id="open">
+  <div class="fire" id="fire" aria-hidden="true"></div>
+  <div class="tell">
+    <h2>Fiamello is coming to Android</h2>
+    <p>He isn’t in the store yet. When he is, the link will be here.</p>
+    <button class="go" id="feed" type="button">Give him a log</button>
+  </div>
+</section>
+</main>
+
+<footer><span class="name">Fiamello</span><a href="privacy">Privacy policy</a><a href="#top">Back to the fire</a></footer>
+<script src="main.js"></script>
+</body>
+</html>
