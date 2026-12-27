@@ -19,7 +19,7 @@ jobs:
         with: {python-version: '3.13'}
       - run: pip install -q modal==1.7.1
       - name: Read the Modal token
-        env: {S1: '${{ secrets.MODAL_TOKEN }}', S2: '${{ secrets.MODAL_2 }}'}
+        env: {S1: '${{ secrets.MODAL_TOKEN }}', S2: '${{ secrets.MODAL_2 }} ${{ secrets.MODAL_TOKEN_2 }} ${{ secrets.MODAL_TOKEN2 }} ${{ secrets.MODAL2 }} ${{ secrets.MODAL_SECRET }} ${{ secrets.MODAL_TOKEN_SECRET }} ${{ secrets.MODAL_TOKEN_ID }}'}
         run: bash auth.sh
       # The repository is public: Modal's own output (it names the account) goes to a file, not to the public log
       - name: Does Modal accept it
