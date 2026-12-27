@@ -1,0 +1,41 @@
+name: Fuego 3D render on Modal
+on:
+  push:
+    branches: [claude/project-thread-mwjwp2]
+    paths: ['fuego-3d/run.txt']
+permissions:
+  contents: write
+concurrency: fuego-3d
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: {run: {working-directory: fuego-3d}}
+    steps:
+      - uses: actions/checkout@v6
+        with: {sparse-checkout: fuego-3d}
+      - {id: mode, run: 'echo "m=$(head -c 200 run.txt)" >> "$GITHUB_OUTPUT"'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q modal==1.7.1
+      - name: Read the Modal token
+        env: {S1: '${{ secrets.MODAL_TOKEN }}', S2: '${{ secrets.MODAL_2 }}'}
+        run: bash auth.sh
+      # The repository is public: Modal's own output (it names the account) goes to a file, not to the public log
+      - name: Does Modal accept it
+        run: mkdir -p out && if modal token info > out/log.txt 2>&1; then echo "Modal accepted the token"; else echo "Modal REFUSED the token"; exit 1; fi
+      # run.txt says 'check' for a token check only, otherwise it holds the arguments, e.g. --frames 8,37 --gpus L40S --name test
+      - name: Render
+        id: render
+        if: ${{ !startsWith(steps.mode.outputs.m, 'check') }}
+        run: xargs modal run render.py < run.txt >> out/log.txt 2>&1
+      - name: Cost from Modal (can lag)
+        if: ${{ steps.render.outcome == 'success' }}
+        continue-on-error: true
+        run: modal billing report --for today --resolution h --show-resources --json > out/billing.json 2>> out/log.txt
+      - name: Hand over frames and log as a draft release (only people with write access see it)
+        if: ${{ !cancelled() && steps.render.outcome != 'skipped' }}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          tar cf frames.tar out
+          gh release create "fuego-3d-$GITHUB_RUN_ID" frames.tar --draft --title "Fuego 3D frames $GITHUB_RUN_ID" --notes "Render output"
