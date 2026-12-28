@@ -28,7 +28,7 @@ jobs:
       - name: Render
         id: render
         if: ${{ !startsWith(steps.mode.outputs.m, 'check') }}
-        run: timeout 12m xargs modal run render.py < run.txt >> out/log.txt 2>&1
+        run: if grep -q '^[a-z0-9_]*\.py ' run.txt; then timeout 30m xargs modal run < run.txt >> out/log.txt 2>&1; else timeout 12m xargs modal run render.py < run.txt >> out/log.txt 2>&1; fi
       - name: Cost from Modal (can lag)
         if: ${{ steps.render.outcome == 'success' }}
         continue-on-error: true

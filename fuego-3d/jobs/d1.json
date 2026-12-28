@@ -1,0 +1,55 @@
+[
+ {
+  "n": "A-film",
+  "p": "A frame from a big-budget hand-drawn anime feature film. Character close-up of a tiny living flame, a round chubby fire spirit sitting on the burner of a gas stove. His whole body is one plump drop of fire with a big soft pale-cream glowing face area; his hair is a lush swept-up crest of layered flame locks, golden yellow at the roots, orange, then crimson at the curling tips. Two very large, wide-set, glossy dark brown eyes with amber light inside and big white sparkles, set low on the face. Faint rosy cheeks. No mouth, no nose, no arms, no legs. Little blue gas flames ring his base where he touches the burner. Behind him, softly out of focus, a cosy professional kitchen at golden hour: copper pans, a teal enamel pot, herbs in a clay pot, tiled wall, a window with a sunset sky. Fine tapered line art in dark red-brown, crisp cel shading with painted glow, warm rim light, light spilling onto the metal burner, floating embers, cinematic lighting, richly painted background. Exceptional appeal, instantly lovable character design, clean silhouette, professional animation studio quality.",
+  "s": [
+   11,
+   12,
+   13
+  ]
+ },
+ {
+  "n": "B-3d",
+  "p": "A frame from a high-end stylised 3D animated feature film with anime-inspired character design. Character close-up of a tiny living flame, a round chubby fire spirit sitting on the burner of a gas stove. His whole body is one plump drop of fire with a big soft pale-cream glowing face area; his hair is a lush swept-up crest of layered flame locks, golden yellow at the roots, orange, then crimson at the curling tips. Two very large, wide-set, glossy dark brown eyes with amber light inside and big white sparkles, set low on the face. Faint rosy cheeks. No mouth, no nose, no arms, no legs. Little blue gas flames ring his base where he touches the burner. Behind him, softly out of focus, a cosy professional kitchen at golden hour: copper pans, a teal enamel pot, herbs in a clay pot, tiled wall, a window with a sunset sky. His body looks like soft translucent glowing fire with subsurface light, smooth sculpted flame locks, tiny drifting embers, volumetric light, shallow depth of field, beautiful global illumination, the fire lights up the steel burner around him. Exceptional appeal, instantly lovable character design, clean silhouette, professional animation studio quality.",
+  "s": [
+   21,
+   22,
+   23
+  ]
+ },
+ {
+  "n": "C-sheet",
+  "p": "Professional character model sheet on a plain light warm-grey background, 3D animated film character with anime-inspired design: a tiny living flame, a round chubby fire spirit sitting on the burner of a gas stove. His whole body is one plump drop of fire with a big soft pale-cream glowing face area; his hair is a lush swept-up crest of layered flame locks, golden yellow at the roots, orange, then crimson at the curling tips. Two very large, wide-set, glossy dark brown eyes with amber light inside and big white sparkles, set low on the face. Faint rosy cheeks. No mouth, no nose, no arms, no legs. Little blue gas flames ring his base where he touches the burner. Two rows: top row front view, three-quarter view, side view, back view; bottom row close-ups of expressions made with the eyes only: happy closed eyes, surprised wide eyes, sleepy half-closed eyes, determined eyes. Consistent design in every view, soft studio light. Exceptional appeal, instantly lovable character design, clean silhouette, professional animation studio quality.",
+  "s": [
+   31,
+   32
+  ],
+  "wh": [
+   1664,
+   928
+  ]
+ },
+ {
+  "n": "D-redraw",
+  "ref": [
+   "anime.jpg"
+  ],
+  "p": "Redesign this flame character at the level of a top animation studio, in a stylised 3D animated feature film look with anime appeal. Keep the camera, the stove burner and the kitchen composition, keep him a round flame with two big dark eyes, rosy cheeks and no mouth, no arms, no legs. Give him a lush crest of layered, elegantly curling flame locks with smooth gradients from golden yellow to crimson tips, a soft glowing translucent body, beautifully detailed glossy amber-brown eyes, warm light spilling on the burner, tiny embers, cinematic golden-hour light, shallow depth of field, rich background materials.",
+  "s": [
+   41,
+   42,
+   43
+  ]
+ },
+ {
+  "n": "E-redraw2d",
+  "ref": [
+   "anime.jpg"
+  ],
+  "p": "Repaint this picture as a frame of a big-budget hand-drawn anime feature film. Keep the camera and composition, keep him a round flame with two big dark eyes, rosy cheeks and no mouth, no arms, no legs. Much more beautiful character drawing: elegant tapered line art, lush layered flame hair with curling locks, smooth fire gradients and cel shading, luminous detailed eyes, glow and rim light, richly painted cosy kitchen background with golden-hour light.",
+  "s": [
+   51,
+   52
+  ]
+ }
+]
