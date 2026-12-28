@@ -62,6 +62,6 @@ Allergen and nutrition data are derived from ingredients and are estimates. Alwa
 **Privacy policy:** https://toquebook.app/privacy.html
 
 ## Graphics (in this folder)
-- App icon 512 × 512: `play-icon-512-v3.png`
+- App icon 512 × 512: `play-icon-512-v5.png` (26.12, T in sauce, made by tools/icon/render.sh)
 - Feature graphic 1024 × 500: `feature-graphic-1024x500-v3.png` (Toquebook)
 - Phone screenshots 1080 × 1920: `screenshots-v7/01_recipe.png` … `07_today.png` (04.12, made by tools/store_shots.mjs: grams for 80 guests first, no dated holiday cards); tablets `screenshots-v4-tablet/`

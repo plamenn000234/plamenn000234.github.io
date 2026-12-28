@@ -8,7 +8,7 @@ the same files the app uses, so a new recipe in the app is a new page here on th
 Cloudflare Pages: build command `python3 tools/build_site.py`, output directory `site`.
 The app itself lives at APP (app.toquebook.app); the site only links to it.
 """
-import hashlib, html, json, os, re, shutil, sys, unicodedata
+import datetime, hashlib, html, json, os, re, shutil, sys, time, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_extra as X
 import site_global as G
@@ -91,7 +91,7 @@ def two_lines(n):
     a, b = split_name(n)
     return html.escape(a) + (f"<small>{html.escape(b.replace(' · ', ', '))}</small>" if b else "")
 
-LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (tech cards and collections only)
+LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (cards and collections from git, other pages from page_dates())
 CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (left empty in a shallow clone)
 # 21.12 site cleanup (December core update): pages kept out of Google's index. They stay on the site for people and the app,
 # get <meta name="robots" content="noindex,follow"> and are left out of the sitemaps.
@@ -192,6 +192,38 @@ def card_dates():
             if h and h not in edge and re.match(r"\d{4}-\d\d-\d\d$", d):
                 for rid in json.load(open(os.path.join(ROOT, "r", f), encoding="utf-8")): CARD_DATE[rid] = d
     except Exception: CARD_DATE.clear()
+
+
+def page_dates(urls):
+    """Sitemap dates of the pages that have no JSON file of their own (home, tools, guides, weeks).
+
+    Each deploy publishes /page-dates.json: address -> [hash of the text in <main>, date]. The next deploy reads the live copy:
+    same text keeps its date, new text gets today's. Only the deploy sets SITE_DATES=1; elsewhere, or when the live copy can't be
+    read, these pages go without a date, because Google stops trusting dates that move without a change."""
+    if os.environ.get("SITE_DATES") != "1": return
+    import urllib.error, urllib.request
+    old = None
+    for wait in (0, 3, 10):
+        time.sleep(wait)
+        try:
+            req = urllib.request.Request(BASE + "/page-dates.json", headers={"User-Agent": "site-build"})
+            old = json.load(urllib.request.urlopen(req, timeout=15)); break
+        except urllib.error.HTTPError as e:
+            if e.code == 404: old = {}; break  # the first deploy with this file
+        except (OSError, ValueError): pass
+    if old is None:
+        print("page-dates: the live copy can't be read, pages go without dates"); return
+    today = datetime.date.today().isoformat(); new = {}
+    for u in urls:
+        m = re.search(r"<main.*?</main>", open(os.path.join(OUT, u.strip("/"), "index.html"), encoding="utf-8").read(), re.S)
+        if not m: continue
+        text = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", m[0], flags=re.S)
+        h = hashlib.sha1(" ".join(text.split()).encode()).hexdigest()[:12]
+        was = old.get(u)
+        new[u] = was if was and was[0] == h else [h, today]
+        LASTMOD.setdefault(u, new[u][1])
+    json.dump(new, open(os.path.join(OUT, "page-dates.json"), "w"), separators=(",", ":"))
+    print(f"page-dates: {len(new)} pages, {sum(v[1] == today for v in new.values())} dated today")
 
 
 IMGV = {}  # /img/dish/x.webp -> content hash
@@ -719,9 +751,16 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
-def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site", tail="", text=""):
+# 28.12: people who come for the course (most visitors from ChatGPT) land in Learn, not on the first-start question "Where do you cook?"
+OPEN_LEARN = {"en": "Open the course", "es": "Abrir el curso", "de": "Kurs öffnen"}
+
+
+def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site", learn=None, tail="", text=""):
+    """learn: "learn" (the whole course) or "m-<module id>": the button opens that place in the app. tail and text: any other place in the app and the words on its button."""
     t = L[lang]
-    tail = "#r-" + id_ if id_ else "#c-" + coll if coll else tail
+    if learn:
+        text = "Open this module" if learn != "learn" and lang == "en" else OPEN_LEARN[lang]
+    tail = "#" + learn if learn else "#r-" + id_ if id_ else "#c-" + coll if coll else tail
     open_ = f'<a class="btn p" href="{APP3}{tail}">{text or ({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
     play = f'<a class="btn" href="{play_ref(medium or ("card" if id_ else "page"), campaign)}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}<a class="ios" href="{G.APP_PATH[lang]}#iphone">{G.IOS_LINK[lang]}</a></div>'
@@ -858,6 +897,45 @@ def lib_link(fname, lang):
 
 
 KEEP_SAMPLE = {"0c385889", "d6c7599a"}  # cards the home and services pages link to
+
+
+NOT_ADJ = {"Hot Pot, Shabu-Shabu & Table Cooking", "Sushi & Japanese Counter"}  # "... recipes" does not read well after these
+
+
+# the dishes a reader knows a cuisine by, as links under its heading (short card names; a renamed card just drops out)
+KNOWN = {
+    "Adriatic & Balkan": ["Banitsa with Sirene", "Leskovački Ćevapi", "Sarma od Kiselog Kupusa", "Burek sa Mesom", "Ajvar"],
+    "African": ["Nigerian Party Jollof Rice", "Doro Wat", "Injera", "Bobotie", "Nyama Choma"],
+    "Alpine": ["Cheese Fondue", "Tartiflette", "Älplermagronen", "Tiroler Gröstl", "Kaiserschmarrn"],
+    "American Diner & Southern": ["Chicken & Andouille Gumbo", "Southern Buttermilk Fried Chicken", "Diner Meatloaf"],
+    "Caribbean": ["Jamaican Curry Goat", "Jamaican Rice & Peas", "Trinidad Callaloo"],
+    "Eastern European": ["Zelenyi Borshch", "Pierogi Ruskie", "Bigos", "Pelmeni", "Kotlety po-Kyivsky"],
+    "French": ["Bœuf Bourguignon", "Coq au Vin", "Blanquette de Veau", "Cassoulet de Castelnaudary", "Ratatouille Niçoise"],
+    "Georgian & Caucasus": ["Khachapuri Adjaruli", "Khinkali Kalakuri", "Chakhokhbili", "Satsivi", "Kharcho"],
+    "Greek": ["Moussaka", "Pastitsio", "Spanakopita", "Lamb Kleftiko", "Tzatziki", "Galaktoboureko"],
+    "Indian": ["Rogan Josh", "Chana Masala", "Naan"],
+    "Italian": ["Ossobuco alla Milanese", "Risotto alla Milanese", "Vitello Tonnato", "Tiramisù"],
+    "Latin American": ["Ceviche Clásico", "Lomo Saltado", "Cochinita Pibil", "Pollo en Mole Poblano", "Feijoada"],
+    "Middle Eastern": ["Hummus", "Falafel with Tahini Sauce", "Tabbouleh", "Shakshuka", "Chicken Shawarma with Garlic Sauce"],
+    "Nordic": ["Smørrebrød", "Janssons Frestelse", "Frikadeller", "Kanelbullar"],
+    "North African": ["Lamb Tagine", "Couscous Royal", "Chicken Pastilla", "Koshari"],
+    "Pan-Asian": ["Phở Bò", "Bibimbap", "Tom Yum Goong", "Okonomiyaki"],
+    "Portuguese": ["Bacalhau à Brás", "Caldo Verde", "Arroz de Marisco", "Francesinha", "Cataplana de Marisco"],
+    "Spanish & Tapas": ["Paella Valenciana", "Gambas al Ajillo", "Patatas Bravas", "Croquetas de Jamón", "Gazpacho Andaluz"],
+}
+
+
+def cuisine_intro(fn, lst, groups, url_of):
+    """Heading and first lines (HTML) of a national cuisine: what is inside, by section, and the dishes it is known for.
+    AI search shows the text around the heading, and "Greek" alone does not say that these are recipes."""
+    secs = sorted(((len(v), sec_en(g)) for g, v in groups.items() if g and g != ALSO_OTHER), key=lambda x: (-x[0], x[1]))[:5]
+    inside = ": " + ("; " if any("," in g for _, g in secs) else ", ").join(f"{e(g)} ({n})" for n, g in secs) if len(secs) > 2 else ""
+    at = {}
+    for b in sorted(lst, key=lambda b: (b[0] in NO_DEMAND, POP.get(b[0], 9999))): at.setdefault(short(b[1]), b[0])
+    dishes = [f'<a href="{url_of(at[d], "en")}">{e(d)}</a>' for d in KNOWN.get(fn, []) if d in at]
+    known = f' Among them: {", ".join(dishes)}.' if len(dishes) > 2 else ""
+    return e(fn) + " recipes", (f"{len(lst)} {e(fn)} recipes for professional kitchens, in grams{inside}.{known} "
+                                "Each has the batch yield, a numbered method, allergens and nutrition, and scales to any number of portions.")
 
 
 def main():
@@ -1226,10 +1304,12 @@ def main():
                          + "".join(f'<section class="grp" id="{gid(g)}"><h2>{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
+            c_h1, c_lead = e(fn), R["c_lead"].format(n=len(lst))
+            if lang == "en" and CGROUP.get(fname) == "cuisine" and fname not in NOT_ADJ: c_h1, c_lead = cuisine_intro(fn, lst, groups, url_of)
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
             if lang == "es": NOINDEX.add(cpath(fi, lang))  # 21.12: a Spanish collection is a bare list (~90 words), out of the index until it has its own text
             page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
-                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{lib_link(fname, lang)}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
+                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{c_h1}</h1><p class="lead">{c_lead}</p>{lib_link(fname, lang)}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
             urls.append(cpath(fi, lang))
             ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]
@@ -1422,7 +1502,7 @@ def main():
     home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=poster)
     urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
     urls += PR.build(dict(gctx, root=ROOT, learn=learn, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))
+    urls += X.build(dict(base=BASE, app=APP3, page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")
@@ -1504,6 +1584,7 @@ def main():
     for u in dict.fromkeys(urls):
         if u in NOINDEX: continue
         groups["cards-en" if u.startswith("/r/") else "cards-es" if u.startswith("/es/r/") else "pages"].append(u)
+    page_dates(groups["pages"])
     for g, us in groups.items():
         with open(os.path.join(OUT, f"sitemap-{g}.xml"), "w") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc>{lm(u)}</url>\n" for u in us) + "</urlset>\n")
