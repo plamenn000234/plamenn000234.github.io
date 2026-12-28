@@ -23,7 +23,7 @@ jobs:
         run: bash auth.sh
       # The repository is public: Modal's own output (it names the account) goes to a file, not to the public log
       - name: Does Modal accept it
-        run: mkdir -p out && if modal token info > out/log.txt 2>&1; then echo "Modal accepted the token"; else echo "Modal REFUSED the token"; grep -vE "@" out/log.txt | tail -8; exit 1; fi
+        run: mkdir -p out && if modal token info > /tmp/ti.txt 2>&1; then echo "Modal accepted the token"; else echo "Modal REFUSED the token"; grep -vE "@|ak-" /tmp/ti.txt | tail -8; exit 1; fi
       # run.txt says 'check' for a token check only, otherwise it holds the arguments, e.g. --frames 8,37 --gpus L40S --name test
       - name: Render
         id: render
