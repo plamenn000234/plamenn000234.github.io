@@ -1,0 +1,28 @@
+[
+ {
+  "n": "m1",
+  "film": 1,
+  "ref": [
+   "base.jpg",
+   "base.jpg"
+  ],
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, new objects appearing",
+  "s": [
+   111
+  ],
+  "p": "Hand-drawn anime feature film, smooth fluid animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. His flame hair sways and curls like living fire, small sparks rise. He blinks, turns and leans a little to the right to study the teal pot with curious big dark eyes, his hair swings after him, then he turns back to the camera and blinks. Blue gas flames flicker, warm light moves on the steel."
+ },
+ {
+  "n": "m2",
+  "film": 1,
+  "ref": [
+   "sleep.jpg",
+   "base.jpg"
+  ],
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, new objects appearing",
+  "s": [
+   112
+  ],
+  "p": "Hand-drawn anime feature film, smooth fluid animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. At first he is asleep, a small round soft lump breathing slowly, eyes closed. Then he stirs, wakes up, his body stretches up tall, his flame hair lights up and rises into a big bright flame, the blue gas flames grow, he opens his big shiny dark eyes and looks at the camera, blinking."
+ }
+]

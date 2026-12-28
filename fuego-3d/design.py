@@ -34,8 +34,24 @@ def film(j):   # Wan 2.2 image-to-video (Apache 2.0): 5 s, first frame and, if g
         if len(R)>1: k['last_image']=R[1]
         def cb(p,i,t,d): print('step',i,round(time.time()-t0),flush=True); return d
         with torch.inference_mode(): f=P(**k,callback_on_step_end=cb).frames[0]
-        f=(np.clip(f,0,1)*255+.5).astype(np.uint8); q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','16','-i','-','-c:v','libx264','-crf','10','-pix_fmt','yuv444p','/tmp/o.mp4'],stdin=subprocess.PIPE); q.communicate(f.tobytes()); out[f"{j['n']}-{s}"]=open('/tmp/o.mp4','rb').read(); print(j['n'],s,round(time.time()-t0),flush=True)
+        def save(f,fps): q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','10','-pix_fmt','yuv444p','/tmp/o.mp4'],stdin=subprocess.PIPE); q.communicate((np.clip(f,0,1)*255+.5).astype(np.uint8).tobytes()); return open('/tmp/o.mp4','rb').read()
+        out[f"{j['n']}-{s}"]=save(f,16); print(j['n'],s,round(time.time()-t0),flush=True)
+        try: out[f"{j['n']}-{s}-smooth"]=save(smooth(f),64)      # FILM in-between frames, 16 -> 64 fps
+        except Exception as ex: print('SMOOTH FAILED',repr(ex)[:800],flush=True)
     return out,time.time()-t0
+def smooth(f,times=2):
+    import torch,numpy as np,urllib.request; p='/hf/film_net_fp16.pt'
+    if not os.path.exists(p): urllib.request.urlretrieve('https://github.com/dajes/frame-interpolation-pytorch/releases/download/v1.0.2/film_net_fp16.pt',p); vol.commit()
+    m=torch.jit.load(p,map_location='cpu').eval().half().cuda(); H,W=f.shape[1:3]; ph,pw=-H%64,-W%64; dt=torch.full((1,1),.5).half().cuda()
+    T=lambda a: torch.nn.functional.pad(torch.from_numpy(a).permute(2,0,1)[None].float(),(0,pw,0,ph),mode='replicate').half().cuda()
+    F=list(f)
+    for _ in range(times):
+        G=[F[0]]
+        for a,b in zip(F,F[1:]):
+            with torch.no_grad(): c=m(T(a),T(b),dt)[0,:,:H,:W].float().clamp(0,1).permute(1,2,0).cpu().numpy()
+            G+=[c,b]
+        F=G
+    return np.stack(F)
 @app.local_entrypoint()
 def main(jobs:str,name:str='d1',steps:int=40):
     J=json.loads((HERE/jobs).read_text()); out=pathlib.Path('out')/name; out.mkdir(parents=True,exist_ok=True)
