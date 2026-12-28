@@ -751,10 +751,17 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
-def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site"):
+# 28.12: people who come for the course (most visitors from ChatGPT) land in Learn, not on the first-start question "Where do you cook?"
+OPEN_LEARN = {"en": "Open the course", "es": "Abrir el curso", "de": "Kurs öffnen"}
+
+
+def get_app_buttons(id_=None, lang="en", coll=None, medium=None, campaign="site", learn=None):
+    """learn: "learn" (the whole course) or "m-<module id>": the button opens that place in the app."""
     t = L[lang]
-    tail = "#r-" + id_ if id_ else "#c-" + coll if coll else ""
-    open_ = f'<a class="btn p" href="{APP3}{tail}">{({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
+    if learn:
+        open_l = "Open this module" if learn != "learn" and lang == "en" else OPEN_LEARN[lang]
+    tail = "#" + learn if learn else "#r-" + id_ if id_ else "#c-" + coll if coll else ""
+    open_ = f'<a class="btn p" href="{APP3}{tail}">{open_l if learn else ({"es": "Abrir en la app gratis", "de": "In der kostenlosen App öffnen"}.get(lang, "Open in the free app")) if tail else t["open"]}</a>'
     play = f'<a class="btn" href="{play_ref(medium or ("card" if id_ else "page"), campaign)}">{t["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{t["soon"]}</span>'
     return f'<div class="acts">{open_}{play}<a class="ios" href="{G.APP_PATH[lang]}#iphone">{G.IOS_LINK[lang]}</a></div>'
 
@@ -890,6 +897,45 @@ def lib_link(fname, lang):
 
 
 KEEP_SAMPLE = {"0c385889", "d6c7599a"}  # cards the home and services pages link to
+
+
+NOT_ADJ = {"Hot Pot, Shabu-Shabu & Table Cooking", "Sushi & Japanese Counter"}  # "... recipes" does not read well after these
+
+
+# the dishes a reader knows a cuisine by, as links under its heading (short card names; a renamed card just drops out)
+KNOWN = {
+    "Adriatic & Balkan": ["Banitsa with Sirene", "Leskovački Ćevapi", "Sarma od Kiselog Kupusa", "Burek sa Mesom", "Ajvar"],
+    "African": ["Nigerian Party Jollof Rice", "Doro Wat", "Injera", "Bobotie", "Nyama Choma"],
+    "Alpine": ["Cheese Fondue", "Tartiflette", "Älplermagronen", "Tiroler Gröstl", "Kaiserschmarrn"],
+    "American Diner & Southern": ["Chicken & Andouille Gumbo", "Southern Buttermilk Fried Chicken", "Diner Meatloaf"],
+    "Caribbean": ["Jamaican Curry Goat", "Jamaican Rice & Peas", "Trinidad Callaloo"],
+    "Eastern European": ["Zelenyi Borshch", "Pierogi Ruskie", "Bigos", "Pelmeni", "Kotlety po-Kyivsky"],
+    "French": ["Bœuf Bourguignon", "Coq au Vin", "Blanquette de Veau", "Cassoulet de Castelnaudary", "Ratatouille Niçoise"],
+    "Georgian & Caucasus": ["Khachapuri Adjaruli", "Khinkali Kalakuri", "Chakhokhbili", "Satsivi", "Kharcho"],
+    "Greek": ["Moussaka", "Pastitsio", "Spanakopita", "Lamb Kleftiko", "Tzatziki", "Galaktoboureko"],
+    "Indian": ["Rogan Josh", "Chana Masala", "Naan"],
+    "Italian": ["Ossobuco alla Milanese", "Risotto alla Milanese", "Vitello Tonnato", "Tiramisù"],
+    "Latin American": ["Ceviche Clásico", "Lomo Saltado", "Cochinita Pibil", "Pollo en Mole Poblano", "Feijoada"],
+    "Middle Eastern": ["Hummus", "Falafel with Tahini Sauce", "Tabbouleh", "Shakshuka", "Chicken Shawarma with Garlic Sauce"],
+    "Nordic": ["Smørrebrød", "Janssons Frestelse", "Frikadeller", "Kanelbullar"],
+    "North African": ["Lamb Tagine", "Couscous Royal", "Chicken Pastilla", "Koshari"],
+    "Pan-Asian": ["Phở Bò", "Bibimbap", "Tom Yum Goong", "Okonomiyaki"],
+    "Portuguese": ["Bacalhau à Brás", "Caldo Verde", "Arroz de Marisco", "Francesinha", "Cataplana de Marisco"],
+    "Spanish & Tapas": ["Paella Valenciana", "Gambas al Ajillo", "Patatas Bravas", "Croquetas de Jamón", "Gazpacho Andaluz"],
+}
+
+
+def cuisine_intro(fn, lst, groups, url_of):
+    """Heading and first lines (HTML) of a national cuisine: what is inside, by section, and the dishes it is known for.
+    AI search shows the text around the heading, and "Greek" alone does not say that these are recipes."""
+    secs = sorted(((len(v), sec_en(g)) for g, v in groups.items() if g and g != ALSO_OTHER), key=lambda x: (-x[0], x[1]))[:5]
+    inside = ": " + ("; " if any("," in g for _, g in secs) else ", ").join(f"{e(g)} ({n})" for n, g in secs) if len(secs) > 2 else ""
+    at = {}
+    for b in sorted(lst, key=lambda b: (b[0] in NO_DEMAND, POP.get(b[0], 9999))): at.setdefault(short(b[1]), b[0])
+    dishes = [f'<a href="{url_of(at[d], "en")}">{e(d)}</a>' for d in KNOWN.get(fn, []) if d in at]
+    known = f' Among them: {", ".join(dishes)}.' if len(dishes) > 2 else ""
+    return e(fn) + " recipes", (f"{len(lst)} {e(fn)} recipes for professional kitchens, in grams{inside}.{known} "
+                                "Each has the batch yield, a numbered method, allergens and nutrition, and scales to any number of portions.")
 
 
 def main():
@@ -1258,10 +1304,12 @@ def main():
                          + "".join(f'<section class="grp" id="{gid(g)}"><h2>{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
+            c_h1, c_lead = e(fn), R["c_lead"].format(n=len(lst))
+            if lang == "en" and CGROUP.get(fname) == "cuisine" and fname not in NOT_ADJ: c_h1, c_lead = cuisine_intro(fn, lst, groups, url_of)
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
             if lang == "es": NOINDEX.add(cpath(fi, lang))  # 21.12: a Spanish collection is a bare list (~90 words), out of the index until it has its own text
             page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
-                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{e(fn)}</h1><p class="lead">{R["c_lead"].format(n=len(lst))}</p>{lib_link(fname, lang)}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
+                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{c_h1}</h1><p class="lead">{c_lead}</p>{lib_link(fname, lang)}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
             urls.append(cpath(fi, lang))
             ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]
@@ -1454,7 +1502,7 @@ def main():
     home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=poster)
     urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
     urls += PR.build(dict(gctx, root=ROOT, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
-    urls += X.build(dict(page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))
+    urls += X.build(dict(base=BASE, app=APP3, page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")

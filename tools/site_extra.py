@@ -724,6 +724,19 @@ LESSONS = []  # (title, address, words) of every lesson with tables, for the sea
 REF_REDIR = []  # (old lesson address, its module guide), written to _redirects by build_site.py
 
 
+def LEARN_FAQ(n_mod, n_les, n_q):
+    """What people ask before they start a free course. Facts from the app: app/src/core/learnProgress.svelte.ts (pass mark, certificate)."""
+    return [
+        ("Is the cooking course free?", f"Yes. All {n_mod} modules, {n_les} lessons, the tests and the certificates are free. There are no ads and you do not need an account."),
+        ("Do I get a certificate?", "Yes. Each module ends with a test of 15 questions, and 80 % is a pass. You put your name on a PDF certificate for the module, the level or the whole course. It is a training record you can show a chef, not a formal or accredited qualification."),
+        ("Can I start with no experience?", "Yes. Level 1 (commis) starts with your first month in a kitchen, hygiene, safety and knife skills. Level 2 is for running a section and level 3 for running a shift, costs and banquets."),
+        ("What do the lessons teach?", f"Professional kitchen work: cooking methods, meat, fish, sauces, pastry, bread, food safety and allergens, food cost, team work and banquets. Each lesson gives one key rule, the numbers in tables and the common mistakes. {n_q} test questions check it."),
+        ("Which language is the course in?", 'The lessons are in English. The app menus are in English and Spanish, and the <a href="/glossary/">kitchen glossary</a> is in English, Spanish and German.'),
+        ("Does it work on a phone?", 'Yes. It opens in the browser on any phone, tablet or computer. Android has an app on Google Play, and on an iPhone you <a href="/app/#iphone">add the web app to the Home Screen</a>. After that it works offline.'),
+        ("Does it replace culinary school?", 'No. It gives the theory, the numbers and practice tasks to cook at your station, but nobody tastes your food. Culinary teachers use it beside their classes: see <a href="/schools/">Toquebook for schools</a>.'),
+    ]
+
+
 def build(ctx):
     page, e, buttons, contact = ctx["page"], ctx["e"], ctx["buttons"], ctx["contact"]
     learn, recipe_url, names, out = ctx["learn"], ctx["recipe_url"], ctx["names"], ctx["out"]
@@ -844,7 +857,7 @@ def build(ctx):
                     f'<details class="lmod"><summary><h3>{e(p_["t"])}</h3><span class="note">{e(p_["s"])}</span></summary><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><b>{e(u[0])}</b></td><td>{e(u[1])}{"" if u[3] else f"<br><small>{sh[5]}: {e(u[4])}</small>"}</td><td>{"<br>".join(e(str(mt[i]["n"]) + ". " + mt[i]["t"]) for i in u[2] if i in mt)}</td></tr>' for u in p_["u"])
                     + '</tbody></table></div></details>' for p_ in learn["syl"])
-            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>{prog}'
+            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang, learn="learn" if key == "schools" else None)}<div class="grid">{fs}</div>{prog}'
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))
 
@@ -878,7 +891,7 @@ def build(ctx):
                 page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
                      f'<p class="crumb"><a href="/reference/">Reference tables</a> › <a href="{gu}">{e(m["t"])}</a></p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h2")}'
                      f'<p><a href="{gu}">All {e(m["t"])} tables</a></p>'
-                     f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
+                     f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons(learn="m-" + m["id"])}</div>')
                 urls.append(u); ref_at[x["id"]] = u
                 secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p><a href="{u}">Tables: {e(caps)}</a></p></section>'
             else:
@@ -890,7 +903,7 @@ def build(ctx):
         d_ = (f'{m["t"]} for professional cooks: ' + "; ".join(x["t"] for x in ls) + ". Tables, numbers and common mistakes from the Toquebook course.")[:300]
         page(gu, t_, d_, f'<p class="crumb"><a href="/reference/">Reference tables</a></p><h1>{e(m["t"])}: reference tables</h1>'
              f'<p class="lead">The tables, numbers and common mistakes of the module “{e(m["t"])}” of the free Toquebook course: {len(ls)} lessons on one page.</p><nav class="wbar np" aria-label="On this page">{toc}</nav>{secs}'
-             f'<div class="cta"><h2>The full lessons and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
+             f'<div class="cta"><h2>The full lessons and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons(learn="m-" + m["id"])}</div>')
         urls.append(gu)
         items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls)
         idx += f'<section class="tfs"><details class="lmod"{"" if idx else " open"}><summary><h2>{e(m["t"])}</h2><span class="note">{len(ls)} table{"" if len(ls) == 1 else "s"}</span></summary><ul><li><a href="{gu}"><b>All on one page</b><small>{e(m["t"])}: every table, to read or print</small></a></li>{items}</ul></details></section>'
@@ -914,12 +927,22 @@ def build(ctx):
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary><h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul></details>'
+            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary><h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul><p><a href="{ctx["app"]}#m-{m["id"]}">Read the lessons and take the test<span class="vh"> of module {m["n"]}</span></a></p></details>'
         prog += "</section>"
+    faq = LEARN_FAQ(len(learn["mods"]), n_les, n_q)
+    plain = lambda x: re.sub(r"<[^>]+>", "", x)
+    faq_html = '<section class="guide faq"><h2>Questions about the course</h2>' + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faq) + "</section>"
+    course_ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Course", "name": "Professional cooking course, from commis to sous chef", "url": ctx["base"] + "/learn/", "inLanguage": "en", "isAccessibleForFree": True,
+         "description": f"{len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions for working cooks and culinary students, in three levels.",
+         "provider": {"@type": "Organization", "name": "Toquebook", "url": ctx["base"] + "/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "category": "Free"},
+         "educationalLevel": "Beginner to intermediate", "educationalCredentialAwarded": "Toquebook training record (not an accredited qualification)",
+         "syllabusSections": [{"@type": "Syllabus", "name": m["t"], "position": m["n"]} for m in sorted(learn["mods"], key=lambda m: m["n"])]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq]}]}
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
-         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test of 15 questions and a certificate. Teachers can run it as a class.</p>{buttons()}'
-         f'<input class="cf tf" type="search" placeholder="{FILT["en"][2]}" aria-label="{FILT["en"][2]}"><div data-tf>{prog}</div><div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons()}</div>')
+         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test of 15 questions and a certificate. Free, no account needed, in the browser, on Android and offline. Teachers can run it as a class.</p>{buttons(learn="learn")}'
+         f'<input class="cf tf" type="search" placeholder="{FILT["en"][2]}" aria-label="{FILT["en"][2]}"><div data-tf>{prog}</div>{faq_html}<div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons(learn="learn")}</div>', course_ld)
     urls.append("/learn/")
 
     # holiday menus (English)
