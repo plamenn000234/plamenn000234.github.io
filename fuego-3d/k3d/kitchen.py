@@ -38,7 +38,7 @@ def materials():
     M={}
     M['steel']=wear(mat('steel','#aeb4bd',.3,1),.27,.36,5,(.6,30,30))
     M['steelp']=wear(mat('steelp','#a3aab4',.34,1),.33,.42,4,(30,1,.6))
-    M['iron']=wear(mat('iron','#26262a',.5,.35),.32,.58,9,bumps=.35,bscale=26)
+    M['iron']=wear(mat('iron','#0a0b0e',.5,0,spec=.16),.30,.48,9,bumps=.35,bscale=26)
     M['enamel']=wear(mat('enamel','#1b1c20',.3,.0,coat=.5),.2,.45,5)
     M['copper']=wear(mat('copper','#e07a45',.2,1),.17,.27,2.6)
     M['tin']=wear(mat('tin','#cfc8ba',.3,1),.27,.36,2.2)

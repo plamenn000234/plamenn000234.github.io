@@ -7,7 +7,7 @@ img=(modal.Image.debian_slim(python_version='3.13').apt_install('xorg','libxkbco
      .add_local_dir(HERE/'k3d','/tmp/w/k3d',ignore=['__pycache__']))
 def work(idx,env,fps):
     t0=time.time(); ts=[repr(i/fps) for i in idx]
-    p=subprocess.Popen(['python','-u','/tmp/w/k3d/shot.py','o',*ts],env={**os.environ,'FPS':str(fps),**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    p=subprocess.Popen(['python','-u','/tmp/w/k3d/'+env.get('SCRIPT','shot.py'),'o',*ts],env={**os.environ,'FPS':str(fps),**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     out=''
     for l in p.stdout: out+=l; print(round(time.time()-t0,1),l,end='',flush=True)
     p.wait()
@@ -19,9 +19,9 @@ class R:
     @modal.method()
     def go(self,idx,env,fps): return work(idx,env,fps)
 @app.local_entrypoint()
-def main(frames:str='8,37,49,54,72',gpus:str='L40S',name:str='test',chunk:int=5,fps:int=24,spp:int=14,rx:int=1080,res:str='.016',seed:str='5'):
+def main(frames:str='8,37,49,54,72',gpus:str='L40S',name:str='test',chunk:int=5,fps:int=24,spp:int=14,rx:int=1080,res:str='.016',seed:str='5',script:str='shot3.py',r3:str='.0085'):
     idx=[j for f in frames.split(',') for j in (range(int(f.split('-')[0]),int(f.split('-')[1])+1) if '-' in f else [int(f)])]
-    env=dict(RX=str(rx),SPP=str(spp),RES=res,GPU='CUDA')
+    env=dict(RX=str(rx),SPP=str(spp),RES=res if script=='shot.py' else '.06',GPU='CUDA',SCRIPT=script,R3=r3)
     if seed: env['SEED']=seed
     rep={}
     for g in gpus.split(','):
