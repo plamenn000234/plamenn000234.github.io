@@ -1,1 +1,1 @@
-design.py --jobs jobs/e1.json --name e1
+design.py --jobs jobs/w1.json --name w1
