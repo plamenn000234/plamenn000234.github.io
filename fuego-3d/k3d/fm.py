@@ -35,7 +35,7 @@ def grid(t,ps,res):
         S=np.stack([c[0]+L*.35*v+.018*np.sin(5*v+8*t),c[1]+0*v,c[2]+L*v,q*np.interp(v,[0,.12,.3,1],[.35,.9,1,0])],-1); add(S,0,.5,.6)
     D=D-(.0065*en*sst(.45,.95,Z)*(np.sin(10*Z-8.5*t+4*X+2*Y)+.6*np.sin(17*Z-12*t+5*Y-6*X))).astype(np.float32)
     C,_=field_like(CORE,CBODY,X-.02*en*np.sin(3.1*t-3*Z)*sst(.7,1.2,Z),np.maximum(Y,-.13),Z*(1+.03*en*math.sin(3.7*t)*0),xs,ys,zs) if not lean else core_lean(X,Y,Z,xs,ys,zs,t,en,lean)
-    c1=sst(.03,-.05,C); c2=sst(-.05,-.17,C); dens=sst(.0,-.026,D)
+    c1=sst(.03,-.05,C); c2=sst(-.05,-.17,C); dens=sst(.0,-.019,D)
     n1=lnoise(sh,(6,5,2.4),11,t,2.0); w=lnoise(sh,(9,7,2.6),13,t,2.6); band=np.exp(-(w/.33)**2)
     heat=(.66*heat*sst(1.9,.5,Z)+.24*heat)*(1+.12*n1)+.13*band*np.clip(heat*4,0,1)*sst(1.7,.6,Z); heat=heat*(1-c1)+c1*np.maximum(heat,.62+.05*band)+c2*.20
     dens=dens*(1-.72*sst(.13,.0,Z)); return dict(density=dens.astype(np.float32),heat=np.clip(heat+ps.get('hot',0),0,1.2).astype(np.float32)),(D,np.array([xs[0],ys[0],zs[0]]),res)
@@ -53,7 +53,7 @@ def eye_material(sx):
     m,N,K,ou=nodes('eye%d'%sx); p,s=objz(N,K); x=mth(N,K,'MULTIPLY',s[0],sx); z=s[2]; V={}
     for n in('lid','tilt','low','lx','lz','glow'): q=N.new('ShaderNodeValue'); q.name=n; V[n]=q.outputs[0]
     x2=mth(N,K,'MULTIPLY',x,x)
-    top=mth(N,K,'ADD',mth(N,K,'SUBTRACT',V['lid'],mth(N,K,'MULTIPLY',x2,mth(N,K,'MULTIPLY',V['lid'],.30))),mth(N,K,'MULTIPLY',x,V['tilt']))
+    top=mth(N,K,'ADD',mth(N,K,'SUBTRACT',V['lid'],mth(N,K,'MULTIPLY',x2,mth(N,K,'MULTIPLY_ADD',mth(N,K,'ABSOLUTE',V['lid']),.16,.15))),mth(N,K,'MULTIPLY',x,V['tilt']))
     bot=mth(N,K,'SUBTRACT',V['low'],mth(N,K,'MULTIPLY',x2,mth(N,K,'MULTIPLY_ADD',V['low'],.55,.60)))
     dt=mth(N,K,'SUBTRACT',top,z); db=mth(N,K,'SUBTRACT',z,bot)            # >0 inside
     vis=mth(N,K,'MULTIPLY',mr(N,K,dt,-.02,.02,0,1),mr(N,K,db,-.02,.02,0,1))
@@ -62,13 +62,13 @@ def eye_material(sx):
     c=ramp(N,K,mr(N,K,z,-1,1,0,1,False),[(0,'#8a4a26'),(.22,'#52291a'),(.55,'#20110d'),(1,'#0d0807')])
     def disc(cx,cz,rx,rz): 
         a=mth(N,K,'DIVIDE',mth(N,K,'SUBTRACT',s[0],cx),rx); b=mth(N,K,'DIVIDE',mth(N,K,'SUBTRACT',z,cz),rz); return mr(N,K,mth(N,K,'ADD',mth(N,K,'MULTIPLY',a,a),mth(N,K,'MULTIPLY',b,b)),.80,1.15,1,0)
-    h=mth(N,K,'MAXIMUM',disc(mth(N,K,'ADD',V['lx'],-.32),mth(N,K,'ADD',V['lz'],.42),.27,.24),disc(mth(N,K,'ADD',V['lx'],.36),mth(N,K,'ADD',V['lz'],-.52),.11,.095)); h=mth(N,K,'MULTIPLY',h,mth(N,K,'SUBTRACT',1,lash))
+    h=mth(N,K,'MAXIMUM',disc(mth(N,K,'ADD',V['lx'],-.32),mth(N,K,'ADD',V['lz'],.42),.27,.24),disc(mth(N,K,'ADD',V['lx'],.36),mth(N,K,'ADD',V['lz'],-.52),.11,.095)); h=mth(N,K,'MULTIPLY',mth(N,K,'MULTIPLY',h,mth(N,K,'SUBTRACT',1,lash)),mr(N,K,V['lid'],-.22,.10,0,1))
     b=N.new('ShaderNodeBsdfPrincipled'); b.inputs['Roughness'].default_value=.18; b.inputs['Coat Weight'].default_value=.6; b.inputs['Coat Roughness'].default_value=.06; b.inputs['Specular IOR Level'].default_value=.25
     mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; K.new(lash,mx.inputs[0]); K.new(c,mx.inputs[6]); mx.inputs[7].default_value=srgb('#1c0c07'); mh=N.new('ShaderNodeMix'); mh.data_type='RGBA'; K.new(h,mh.inputs[0]); K.new(mx.outputs[2],mh.inputs[6]); mh.inputs[7].default_value=srgb('#fffaf0')
     K.new(mh.outputs[2],b.inputs['Base Color']); K.new(mh.outputs[2],b.inputs['Emission Color']); K.new(mth(N,K,'MULTIPLY_ADD',h,1.1,.55),b.inputs['Emission Strength'])
     tr=N.new('ShaderNodeBsdfTransparent'); ms=N.new('ShaderNodeMixShader'); K.new(vis,ms.inputs[0]); K.new(tr.outputs[0],ms.inputs[1]); K.new(b.outputs[0],ms.inputs[2]); K.new(ms.outputs[0],ou.inputs[0]); return m
 class Fuego3:
-    def __init__(s,res=.009,loc=(0,0,Z0)):
+    def __init__(s,res=.009,loc=(0,0,.265)):
         s.res=res; s.root=bpy.data.objects.new('fuego3',None); bpy.context.collection.objects.link(s.root); s.root.location=loc; s.vol=None; s.eyes=[]; s.n=0
         for sx in(-1,1):
             v,f=f3.Fuego.ell(None,(0,0,0),(1,1,1),n=48); e=put('eye%d'%sx,v,f,eye_material(sx)); e.parent=s.root; s.eyes.append(e)
@@ -87,6 +87,6 @@ class Fuego3:
             gx=F[ix+4,iy,iz]-F[ix-4,iy,iz]; gy=F[ix,iy+4,iz]-F[ix,iy-4,iz]; yaw=math.atan2(gx,-gy)*.75; e.location=(x,y+.016,z); e.rotation_euler=(0,0,yaw); e.scale=(.083*es,.046*es,.116*es*ps.get('eyeh',1.))
             nd=e.data.materials[0].node_tree.nodes; lid=ps.get('lid',0.); lid=lid if isinstance(lid,(int,float)) else lid[0 if sx<0 else 1]
             low=ps.get('low',0.); top=1.12-lid*1.62 if low<=0 else 1.12-lid*1.62   # lid 0 open .. 1 shut (a line at -.50)
-            nd['lid'].outputs[0].default_value=top; nd['tilt'].outputs[0].default_value=ps.get('brow',0.); nd['low'].outputs[0].default_value=-1.6+low*1.9
+            nd['lid'].outputs[0].default_value=top; nd['tilt'].outputs[0].default_value=ps.get('brow',0.)-.13*min(1,lid*2); nd['low'].outputs[0].default_value=-1.6+low*1.9
             if lid>=.995: nd['low'].outputs[0].default_value=-1.6
             nd['lx'].outputs[0].default_value=lx*.08; nd['lz'].outputs[0].default_value=ly*.06

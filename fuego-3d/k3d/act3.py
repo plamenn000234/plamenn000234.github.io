@@ -18,4 +18,4 @@ def pose(t):
     hot=keys(t,[(0,0),(3.3,0),(3.6,-.035),(4.2,-.035),(4.45,0),(6,0)])
     return dict(s=s,sq=sq,lean=lean,lid=(Lf,R),low=low,brow=brow,look=look,eye=eye,en=en,power=P,glow=glow,hot=hot,gas=keys(t,[(0,.75),(2.1,.8),(2.44,1.3),(3,1.1),(6,1.0)]))
 def camera(t):
-    u=ss(-.5,6.5,t); return (-.55+.95*u,-6.3+.75*u,2.45-.20*u),(.05,.0,1.34-.05*u),1.66-.20*u,1.2
+    u=ss(-.5,6.5,t); return (-.55+.95*u,-6.3+.75*u,2.45-.20*u),(.05,.0,1.34-.05*u),1.66-.20*u,2.0

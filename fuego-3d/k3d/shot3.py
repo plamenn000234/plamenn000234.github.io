@@ -4,10 +4,11 @@ AC=importlib.import_module(os.environ.get('ACT','act3')); s,Fg,emb,cam_,R=shot.s
 Fu=fm.Fuego3(float(GR)); cam_.data.sensor_fit='VERTICAL'
 for o in bpy.data.objects:   # the arm in front of him reads as a stick stuck into the flame
     if o.name.startswith('arm') and o.parent and abs(o.parent.location.x)<.6 and abs(o.rotation_euler.z-1.5*math.pi)<.01 and o.parent.location.y<1: o.hide_render=True
+P(emb.m).inputs['Emission Color'].default_value=srgb('#ff6a14'); P(emb.m).inputs['Emission Strength'].default_value=7
 def frame(t):
     ps=AC.pose(t); old=dict(act.pose(min(t,5.)),gas=ps['gas']); Fg.pose(t,old)
     for o in OLD: o.hide_render=True
-    emb.pose(t); Fu.pose(t,ps); k=ps['s']*(1-ps['sq']); P=ps['power']*(1+.04*math.sin(17*t)+.03*math.sin(29.3*t+1)); x=ps['lean']
+    emb.pose(t); [setattr(o,'scale',(o.scale[0]*.55,o.scale[0]*.55,o.scale[0]*.8)) for o in emb.o]; Fu.pose(t,ps); k=ps['s']*(1-ps['sq']); P=ps['power']*(1+.04*math.sin(17*t)+.03*math.sin(29.3*t+1)); x=ps['lean']
     Fg.light.location=(x*.8,-.10,.31+.74*k); Fg.light.data.energy=P; Fg.light.data.shadow_soft_size=.35*ps['s']; Fg.light2.location=(.12+x*1.4+.04*math.sin(5*t),0,.31+1.2*k); Fg.light2.data.energy=P*.35
     loc,to,half,fst=AC.camera(t); cam_.location=loc; v=Vector(to)-Vector(loc); cam_.rotation_euler=v.to_track_quat('-Z','Y').to_euler(); cam_.data.angle=2*math.atan(half/v.length); cam_.data.dof.focus_distance=v.length-.42; cam_.data.dof.aperture_fstop=fst
     for i,p in enumerate(R['pans']): p.rotation_euler=(shot.base[i][0]+act.swing(t-.12,i)*.6,shot.base[i][1]+act.swing(t-.12,i),0)

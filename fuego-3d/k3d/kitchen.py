@@ -36,8 +36,8 @@ def wear(m,rlo,rhi,scale=6,stretch=(1,1,1),bumps=0,bscale=60):
     return m
 def materials():
     M={}
-    M['steel']=wear(mat('steel','#aeb4bd',.3,1),.27,.36,5,(.6,30,30))
-    M['steelp']=wear(mat('steelp','#a3aab4',.34,1),.33,.42,4,(30,1,.6))
+    M['steel']=wear(mat('steel','#a9b2c0',.3,1),.30,.33,9,(.6,46,46))
+    M['steelp']=wear(mat('steelp','#9da7b6',.34,1),.35,.385,9,(46,1,.6))
     M['iron']=wear(mat('iron','#0a0b0e',.5,0,spec=.16),.30,.48,9,bumps=.35,bscale=26)
     M['enamel']=wear(mat('enamel','#1b1c20',.3,.0,coat=.5),.2,.45,5)
     M['copper']=wear(mat('copper','#e07a45',.2,1),.17,.27,2.6)
