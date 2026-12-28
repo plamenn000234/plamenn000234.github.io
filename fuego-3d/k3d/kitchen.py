@@ -1,6 +1,6 @@
 import math, random, numpy as np, bpy
 from kit import *
-rnd=random.Random(7); npr=np.random.RandomState(7)
+import os; TILE=os.environ.get('TILE','#8fa0b4,#c3cfdb').split(','); rnd=random.Random(7); npr=np.random.RandomState(7)
 def obj(name,v,f,m,smooth=True): return mesh(name,[tuple(map(float,p)) for p in v],[tuple(map(int,q)) for q in f],m,smooth)
 def lathe(name,prof,m,seg=96,loc=(0,0,0),rot=(0,0,0)):
     n=len(prof); v=[]; f=[]
@@ -43,12 +43,12 @@ def materials():
     M['copper']=wear(mat('copper','#e07a45',.2,1),.17,.27,2.6)
     M['tin']=wear(mat('tin','#cfc8ba',.3,1),.27,.36,2.2)
     M['brass']=wear(mat('brass','#c9973f',.25,1),.2,.36,6)
-    M['tile']=mat('tile','#d9d3c6',.16,0,coat=.3); M['grout']=mat('grout','#6d675e',.9)
+    M['tile']=mat('tile','#d9d3c6',.13,0,coat=.5); M['grout']=mat('grout','#66727f',.9); M['deck']=wear(mat('deck','#10141b',.2,0,coat=.6,spec=.5),.16,.24,3); M['satin']=mat('satin','#b9bfc9',.24,1); M['bcap']=wear(mat('bcap','#d79a3a',.25,1),.20,.30,3)
     M['knob']=wear(mat('knob','#ff7a24',.35,0,coat=.4),.28,.42,6); M['white']=mat('white','#f3efe6',.4)
     M['black']=wear(mat('black','#121215',.5),.35,.6,8)
     # tile colour variation by random per island
     nt=M['tile'].node_tree; g=nt.nodes.new('ShaderNodeNewGeometry'); r=nt.nodes.new('ShaderNodeValToRGB')
-    r.color_ramp.elements[0].color=srgb('#c3bdb2'); r.color_ramp.elements[1].color=srgb('#e6e0d3')
+    r.color_ramp.elements[0].color=srgb(TILE[0]); r.color_ramp.elements[1].color=srgb(TILE[1])
     nt.links.new(g.outputs['Random Per Island'],r.inputs[0]); nt.links.new(r.outputs[0],P(M['tile']).inputs['Base Color'])
     bump(M['tile'],3.2,.12,.03,2)
     return M
@@ -74,22 +74,21 @@ def tiles(M,y=5.0,x0=-6,x1=6,z0=-.2,z1=9,w=1.16,h=.56,g=.045):
     obj('grout',[(x0,y-.045,z0-3),(x1,y-.045,z0-3),(x1,y-.045,z1),(x0,y-.045,z1)],[(0,1,2,3)],M['grout'],False)
 def grate(M,cx,cy,w=2.5):
     e=bpy.data.objects.new('g',None); bpy.context.collection.objects.link(e); e.location=(cx,cy,0)
-    s=w/2; t=.15; top=.52; h=.2
+    s=w/2; t=.095; top=.40; h=.13
     for a in ((0,-s+t/2,w,t),(0,s-t/2,w,t),(-s+t/2,0,t,w-2*t),(s-t/2,0,t,w-2*t)):
-        o=box('gf',(a[0],a[1],top-h/2),(a[2],a[3],h),M['iron'],.045); o.parent=e
+        o=box('gf',(a[0],a[1],top-h/2),(a[2],a[3],h),M['iron'],.035); o.parent=e
     for x in(-1,1):
         for y in(-1,1):
-            o=box('gl',(x*(s-t/2),y*(s-t/2),(top-h)/2),(t*1.15,t*1.15,top-h+.02),M['iron'],.03); o.parent=e
-    for k in range(4):   # arms to the centre, tapered, with a small dropped nose
-        a=k*math.pi/2; L0=.66; L1=s-t*.5; ww=.12
-        prof=[(L0,top-.05),(L0+.05,top),(L1,top),(L1,top-h*1.05),(L0+.22,top-h*1.05),(L0,top-h*.72)]
-        v=[(x,-ww/2,z) for x,z in prof]+[(x,ww/2,z) for x,z in prof]; n=len(prof)
+            o=box('gl',(x*(s-t/2),y*(s-t/2),(top-h)/2),(t*1.5,t*1.5,top-h+.03),M['iron'],.03); o.parent=e
+    for k in range(4):   # arms run from the corners to the burner and lift a little at the nose
+        a=k*math.pi/2+math.pi/4; L0=.80; L1=(s-t*.6)*2**.5; tt=.47; q=[(L0,tt-.045),(L0+.035,tt),(L0+.30,tt),(L1-.30,top+.005),(L1,top),(L1,top-h),(L1-.30,top-h),(L0+.32,tt-h*.95),(L0+.03,tt-h*1.25),(L0,tt-h*1.1)]
+        n=len(q); wd=[.036,.040,.045,.05,.05,.05,.05,.045,.040,.036]; v=[(x,-ww,z) for (x,z),ww in zip(q,wd)]+[(x,ww,z) for (x,z),ww in zip(q,wd)]
         f=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)]
-        o=obj('arm',v,f,M['iron']); bevel(o,.028,3); o.modifiers.new('wn','WEIGHTED_NORMAL'); o.rotation_euler=(0,0,a); o.parent=e
+        o=obj('arm',v,f,M['iron']); bevel(o,.022,3); o.modifiers.new('wn','WEIGHTED_NORMAL'); o.rotation_euler=(0,0,a); o.parent=e
     return e
 def burner(M,cx,cy):
-    lathe('bowl',[(1.0,.012),(.98,.03),(.8,.035),(.74,.02),(.7,.02)],M['steel'],96,(cx,cy,0))
-    lathe('base',[(.62,0),(.62,.07),(.56,.10),(.5,.10)],M['steelp'],96,(cx,cy,0))
+    lathe('bowl',[(1.0,.012),(.98,.03),(.8,.035),(.74,.02),(.7,.02)],M['satin'],128,(cx,cy,0))
+    lathe('base',[(.62,0),(.62,.07),(.56,.10),(.5,.10)],M['bcap'],128,(cx,cy,0))
     # crown with ports: castellated ring
     seg=192; V=[];F=[]
     for i in range(seg):
@@ -99,8 +98,8 @@ def burner(M,cx,cy):
     for i in range(seg):
         j=(i+1)%seg
         for k in range(2): F.append((i*3+k,j*3+k,j*3+k+1,i*3+k+1))
-    obj('crown',V,F,M['port'],False)
-    lathe('cap',[(.52,.235),(.525,.262),(.49,.292),(.2,.305),(0,.305)],M['capm'],96,(cx,cy,0))
+    obj('crown',V,F,M['bcap'],False)
+    lathe('cap',[(.515,.235),(.525,.25),(.52,.268),(.49,.288),(.40,.300),(.385,.294),(.37,.300),(0,.305)],M['bcap'],96,(cx,cy,0))
 def pan_copper(M,x,z,y,r=.78,hook=.0,L=1.35,tilt=0,cast=False,back=False):
     e=bpy.data.objects.new('pan',None); bpy.context.collection.objects.link(e); e.location=(x,y,z)  # pivot = hook point
     d=.26*r/.78*1.25; outer=M['black'] if cast else M['copper']; inner=M['black'] if cast else M['tin']
@@ -164,7 +163,7 @@ def build(M=None):
     M=M or materials(); R={}
     tiles(M)
     # range top: pressed steel deck with raised front lip, panel below
-    box('deck',(0,1.6,-.1),(14,6.4,.2),M['steel'],.05)
+    box('deck',(0,1.6,-.1),(14,6.4,.2),M['deck'],.05)
     lip=[(-1.62,-.02),(-1.62,.05),(-1.68,.09),(-1.78,.09),(-1.9,.03),(-1.96,-.1),(-1.96,-.24),(-1.9,-.3),(-1.72,-.32)]
     V=[(x,y,z) for x in(-7,7) for y,z in lip]; n=len(lip); o=obj('lip',V,[(i,i+1,n+i+1,n+i) for i in range(n-1)],M['steelp'])
     box('panel',(0,-1.62,-1.15),(14,.2,1.8),M['steelp'],.02)

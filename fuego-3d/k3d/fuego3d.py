@@ -167,8 +167,8 @@ class Fuego:
         hm=mat('hl','#ffffff',.3,emit='#fffaf0',es=3.2); lm=s.lidmat(); km=mat('lash','#2a1208',.6)
         for sx in(-1,1):
             s.eyes.append(newobj('eye',em,True,True)); s.hl.append([newobj('h1',hm),newobj('h2',hm)]); s.lids.append(newobj('lid',lm)); s.lash.append(newobj('lash',km))
-        d=bpy.data.lights.new('fl','POINT'); d.shadow_soft_size=.34; d.color=(1,.42,.13); s.light=bpy.data.objects.new('fl',d); bpy.context.collection.objects.link(s.light)
-        d=bpy.data.lights.new('fl2','POINT'); d.shadow_soft_size=.16; d.color=(1,.50,.20); s.light2=bpy.data.objects.new('fl2',d); bpy.context.collection.objects.link(s.light2)
+        d=bpy.data.lights.new('fl','POINT'); d.shadow_soft_size=.34; d.color=(1,.50,.20); s.light=bpy.data.objects.new('fl',d); bpy.context.collection.objects.link(s.light)
+        d=bpy.data.lights.new('fl2','POINT'); d.shadow_soft_size=.16; d.color=(1,.56,.26); s.light2=bpy.data.objects.new('fl2',d); bpy.context.collection.objects.link(s.light2)
         d=bpy.data.lights.new('gl','POINT'); d.shadow_soft_size=.3; d.color=(.15,.35,1); s.gl=bpy.data.objects.new('gl',d); bpy.context.collection.objects.link(s.gl)
     def lidmat(s):
         m=bpy.data.materials.new('lidm'); m.use_nodes=True; nt=m.node_tree; N=nt.nodes; L=nt.links

@@ -14,14 +14,14 @@ def work(idx,env,fps):
     if p.returncode: raise RuntimeError(out[-1500:])
     fr=[(float(a),float(b),float(c)) for a,b,c in re.findall(r'FRAME (\S+) geo (\S+) render (\S+)',out)]
     return dict(wall=time.time()-t0,frames=fr,dev=re.findall(r'DEVICES (.*)',out)),{i:open(f'/tmp/w/out/o/{i:04d}.png','rb').read() for i in idx}
-@app.cls(image=img,cpu=4,memory=8192,timeout=600,max_containers=10,scaledown_window=5,retries=0)
+@app.cls(image=img,cpu=8,memory=24576,timeout=600,max_containers=10,scaledown_window=5,retries=0)
 class R:
     @modal.method()
     def go(self,idx,env,fps): return work(idx,env,fps)
 @app.local_entrypoint()
-def main(frames:str='8,37,49,54,72',gpus:str='L40S',name:str='test',chunk:int=5,fps:int=24,spp:int=14,rx:int=1080,res:str='.016',seed:str='5',script:str='shot3.py',r3:str='.0085'):
+def main(frames:str='8,37,49,54,72',gpus:str='L40S',name:str='test',chunk:int=5,fps:int=24,spp:int=14,rx:int=1080,res:str='.016',seed:str='5',script:str='shot4.py',r3:str='.0085'):
     idx=[j for f in frames.split(',') for j in (range(int(f.split('-')[0]),int(f.split('-')[1])+1) if '-' in f else [int(f)])]
-    env=dict(RX=str(rx),SPP=str(spp),RES=res if script=='shot.py' else '.06',GPU='CUDA',SCRIPT=script,R3=r3)
+    env=dict(RX=str(rx),SPP=str(spp),RES=res if script=='shot.py' else '.06',NW='8',GPU='CUDA',SCRIPT=script,R3=r3)
     if seed: env['SEED']=seed
     rep={}
     for g in gpus.split(','):
