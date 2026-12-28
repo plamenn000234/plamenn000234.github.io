@@ -1,0 +1,64 @@
+[
+ {
+  "n": "1-anime",
+  "ref": [
+   "A-film-12.jpg"
+  ],
+  "p": "Edit the character's face: completely remove the small mouth line and the nose, leaving clean smooth glowing skin there. No mouth at all. Expression only through the eyes, friendly and curious, eyes wide open looking at the camera. Remove any small arms, hands or feet: the body is just one round drop of fire. Keep the design, hair, lighting, camera and kitchen exactly the same.",
+  "s": [
+   61,
+   62
+  ],
+  "neg": "mouth, lips, smile, frown, teeth, nose, arms, hands, legs, feet, text, watermark, blurry, low quality"
+ },
+ {
+  "n": "2-3d",
+  "ref": [
+   "B-3d-22.jpg"
+  ],
+  "p": "Edit the character's face: completely remove the small mouth line and the nose, leaving clean smooth glowing skin there. No mouth at all. Expression only through the eyes, friendly and curious, eyes wide open looking at the camera. Remove any small arms, hands or feet: the body is just one round drop of fire. Keep the design, hair, lighting, camera and kitchen exactly the same.",
+  "s": [
+   63,
+   64
+  ],
+  "neg": "mouth, lips, smile, frown, teeth, nose, arms, hands, legs, feet, text, watermark, blurry, low quality"
+ },
+ {
+  "n": "3-simple",
+  "ref": [
+   "D-redraw-43.jpg"
+  ],
+  "p": "Edit the character's face: completely remove the small mouth line and the nose, leaving clean smooth glowing skin there. No mouth at all. Expression only through the eyes, friendly and curious, eyes wide open looking at the camera. Remove any small arms, hands or feet: the body is just one round drop of fire. Keep the design, hair, lighting, camera and kitchen exactly the same. Give the flame tongues a softer, more natural fire look with glowing translucent edges.",
+  "s": [
+   65,
+   66
+  ],
+  "neg": "mouth, lips, smile, frown, teeth, nose, arms, hands, legs, feet, text, watermark, blurry, low quality"
+ },
+ {
+  "n": "4-ink3d",
+  "ref": [
+   "ink.jpg"
+  ],
+  "p": "Turn this drawn flame mascot into the hero of a high-end stylised 3D animated feature film with anime appeal. Keep his recognisable silhouette: egg-shaped flame body, big main tongue leaning right, small side tongues, dark oval eyes with white highlights. He is a round, plump, living flame with no mouth, no nose, no arms, no legs. The face is the pale hot heart of the fire itself, it blends softly into orange flame at the edges, no hard border like skin and hair. Two very large, low, wide-set glossy dark brown eyes with amber light inside and white sparkles, soft rosy cheeks. The flame body flows upward into a few big, elegant flame tongues, golden at the root and orange-crimson at the tips, one main curl leaning to the right. Little blue gas flames ring his base on the steel stove burner. Cosy professional kitchen at golden hour, copper pans, a teal pot, a window with a sunset sky, shallow depth of field. Instantly lovable, professional animation studio quality. Soft translucent glowing fire with subsurface light, warm light spilling on the metal.",
+  "s": [
+   67,
+   68,
+   69
+  ],
+  "neg": "mouth, lips, smile, frown, teeth, nose, arms, hands, legs, feet, text, watermark, blurry, low quality"
+ },
+ {
+  "n": "5-inkanime",
+  "ref": [
+   "ink.jpg"
+  ],
+  "p": "Turn this drawn flame mascot into the hero of a big-budget hand-drawn anime feature film. Keep his recognisable silhouette: egg-shaped flame body, big main tongue leaning right, small side tongues, dark oval eyes with white highlights. He is a round, plump, living flame with no mouth, no nose, no arms, no legs. The face is the pale hot heart of the fire itself, it blends softly into orange flame at the edges, no hard border like skin and hair. Two very large, low, wide-set glossy dark brown eyes with amber light inside and white sparkles, soft rosy cheeks. The flame body flows upward into a few big, elegant flame tongues, golden at the root and orange-crimson at the tips, one main curl leaning to the right. Little blue gas flames ring his base on the steel stove burner. Cosy professional kitchen at golden hour, copper pans, a teal pot, a window with a sunset sky, shallow depth of field. Instantly lovable, professional animation studio quality. Fine tapered dark red-brown line art, crisp cel shading with painted glow and rim light, richly painted background.",
+  "s": [
+   70,
+   71,
+   72
+  ],
+  "neg": "mouth, lips, smile, frown, teeth, nose, arms, hands, legs, feet, text, watermark, blurry, low quality"
+ }
+]
