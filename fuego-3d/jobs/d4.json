@@ -1,0 +1,50 @@
+[
+ {
+  "n": "sleep",
+  "ref": [
+   "base.jpg"
+  ],
+  "neg": "mouth, lips, smile, frown, tongue, teeth, nose, nostrils, arms, hands, paws, legs, feet, text, watermark, blurry, low quality",
+  "s": [
+   101,
+   102
+  ],
+  "p": "Edit: the flame character is fast asleep. Both eyes are closed, drawn as two soft dark downward curves with tiny lashes. His body is a little lower and rounder, his flame hair is smaller and droops lazily to the right, the glow is dimmer, the blue gas flames are tiny. Everything else stays exactly the same: face glow, blush, line art, stove, kitchen, camera, framing. The face shows only two eyes and blush."
+ },
+ {
+  "n": "happy",
+  "ref": [
+   "base.jpg"
+  ],
+  "neg": "mouth, lips, smile, frown, tongue, teeth, nose, nostrils, arms, hands, paws, legs, feet, text, watermark, blurry, low quality",
+  "s": [
+   103,
+   104
+  ],
+  "p": "Edit: the flame character is delighted. Both eyes are closed in joy, drawn as two thick dark upward arcs. His flame hair stands up bouncy and bright, a few small sparks fly around him. Everything else stays exactly the same: face glow, blush, line art, stove, kitchen, camera, framing. The face shows only two eyes and blush."
+ },
+ {
+  "n": "wow",
+  "ref": [
+   "base.jpg"
+  ],
+  "neg": "mouth, lips, smile, frown, tongue, teeth, nose, nostrils, arms, hands, paws, legs, feet, text, watermark, blurry, low quality",
+  "s": [
+   105,
+   106
+  ],
+  "p": "Edit: the flame character is surprised. His two dark oval eyes are open very wide and bigger, looking up to the right at the teal pot, short thin brows raised high. His flame hair shoots straight up, taller and brighter. Everything else stays exactly the same: face glow, blush, line art, stove, kitchen, camera, framing. The face shows only two eyes and blush."
+ },
+ {
+  "n": "grumpy",
+  "ref": [
+   "base.jpg"
+  ],
+  "neg": "mouth, lips, smile, frown, tongue, teeth, nose, nostrils, arms, hands, paws, legs, feet, text, watermark, blurry, low quality",
+  "s": [
+   107,
+   108
+  ],
+  "p": "Edit: the flame character is unimpressed. Heavy upper eyelids in the colour of the glowing face cover the top half of both dark eyes, flat straight brows, he looks sideways to the right at the teal pot. Everything else stays exactly the same: face glow, blush, line art, stove, kitchen, camera, framing. The face shows only two eyes and blush."
+ }
+]
