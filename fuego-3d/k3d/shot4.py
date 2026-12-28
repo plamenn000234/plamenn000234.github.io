@@ -2,7 +2,7 @@ import sys,os; EXE=sys.executable; ENV=dict(os.environ)
 import sys,os,math,time; A=sys.argv[1:]; name=A[0]; times=[float(x) for x in A[1:]]; sys.argv=['shot','x']; sys.path.insert(0,'/tmp/w/k3d')
 os.environ.setdefault('RES','.06'); GR=os.environ.get('R3','.007'); import shot; from kit import *; import fm4,act,importlib
 AC=importlib.import_module(os.environ.get('ACT','act4')); s,Fg,emb,cam_,R=shot.s,shot.Fg,shot.emb,shot.cam_,shot.R; OLD=[Fg.body,Fg.halo,*Fg.eyes,*Fg.lids,*Fg.lash,*[h for q in Fg.hl for h in q],Fg.gas]
-Fu=fm4.Fuego4(float(GR)); cam_.data.sensor_fit='VERTICAL'
+Fu=fm4.Fuego4(float(GR)); cam_.data.sensor_fit='VERTICAL'; Fg.gl.visible_glossy=False
 P(emb.m).inputs['Emission Color'].default_value=srgb('#ff6a14'); P(emb.m).inputs['Emission Strength'].default_value=7
 def frame(t,pre=None):
     ps=AC.pose(t); old=dict(act.pose(min(t,5.)),gas=ps['gas']); Fg.pose(t,old)

@@ -51,9 +51,9 @@ def eye_material4(sx):
     m,N,K,ou=nodes('eye4%d'%sx); p,s=objz(N,K); x=mth(N,K,'MULTIPLY',s[0],sx); z=s[2]; V={}
     for n in('lid','tilt','curve','low','lx','lz','skin','shut'): q=N.new('ShaderNodeValue'); q.name=n; V[n]=q.outputs[0]
     M=lambda o,a,b: mth(N,K,o,a,b); x2=M('MULTIPLY',x,x); r2=M('ADD',x2,M('MULTIPLY',z,z)); r=M('POWER',r2,.5)
-    top=M('ADD',M('ADD',V['lid'],M('MULTIPLY',x2,V['curve'])),M('MULTIPLY',x,V['tilt'])); bot=M('SUBTRACT',V['low'],M('MULTIPLY',x2,M('MULTIPLY_ADD',V['low'],.45) if 0 else mth(N,K,'MULTIPLY_ADD',V['low'],.55,.55)))
+    top=M('ADD',M('ADD',V['lid'],M('MULTIPLY',x2,V['curve'])),M('MULTIPLY',x,V['tilt'])); bot=M('SUBTRACT',V['low'],M('MULTIPLY',x2,M('MULTIPLY_ADD',V['low'],.45) if 0 else mth(N,K,'MULTIPLY_ADD',V['low'],.75,.55)))
     dt=M('SUBTRACT',top,z); db=M('SUBTRACT',z,bot); up=mr(N,K,dt,-.015,.015,1,0); lo=M('MAXIMUM',mr(N,K,db,-.015,.015,1,0),M('MULTIPLY',V['shut'],M('SUBTRACT',1,up)))
-    lash=M('MAXIMUM',mr(N,K,mth(N,K,'ABSOLUTE',M('ADD',dt,.03)),.045,.075,1,0),M('MULTIPLY',mr(N,K,mth(N,K,'ABSOLUTE',db),.02,.05,1,0),.75)); lash=M('MULTIPLY',lash,mr(N,K,r,.93,1.0,1,0))
+    lash=M('MAXIMUM',mr(N,K,mth(N,K,'ABSOLUTE',M('ADD',dt,.03)),.045,.075,1,0),M('MULTIPLY',mr(N,K,mth(N,K,'ABSOLUTE',db),.02,.05,1,0),.75)); lash=M('MULTIPLY',lash,mr(N,K,r,1.5,1.6,1,0))
     c=ramp(N,K,mr(N,K,z,-1,.9,0,1,False),[(0,'#7a3a1c'),(.25,'#4a2214'),(.6,'#1c0e0b'),(1,'#0b0606')])
     def disc(cx,cz,rx,rz):
         a=M('DIVIDE',M('SUBTRACT',s[0],cx),rx); b=M('DIVIDE',M('SUBTRACT',z,cz),rz); return mr(N,K,M('ADD',M('MULTIPLY',a,a),M('MULTIPLY',b,b)),.80,1.15,1,0)
@@ -68,11 +68,12 @@ def eye_material4(sx):
     ball=mix(h,mix(sh,'#0a0504',c),'#fffaf0')
     b=N.new('ShaderNodeBsdfPrincipled'); b.inputs['Roughness'].default_value=.20; b.inputs['Coat Weight'].default_value=.4; b.inputs['Coat Roughness'].default_value=.08; b.inputs['Specular IOR Level'].default_value=.2
     K.new(ball,b.inputs['Base Color']); K.new(ball,b.inputs['Emission Color']); K.new(mth(N,K,'MULTIPLY_ADD',h,1.15,.62),b.inputs['Emission Strength'])
+    wet=mr(N,K,dt,.10,.34,0,1); K.new(M('MULTIPLY',wet,.4),b.inputs['Coat Weight']); K.new(M('MULTIPLY',wet,.2),b.inputs['Specular IOR Level']); K.new(mth(N,K,'MULTIPLY_ADD',wet,-.7,.9),b.inputs['Roughness'])
     # lids: glowing skin, darker towards the crease and the lash, lighter on the bulge
-    over=M('MULTIPLY',dt,-1); lit=M('MULTIPLY',mr(N,K,over,.02,.42,0,1),M('SUBTRACT',1,M('MULTIPLY',mr(N,K,r,.62,.98,0,1),mr(N,K,z,.0,.45,0,1)))); skin=mix(lit,'#ff9430','#ffd888'); low_=mix(mr(N,K,db,-.5,-.02,1,0),'#ffb45c','#ffe2ac')
+    over=M('MULTIPLY',dt,-1); lit=M('MULTIPLY',mr(N,K,over,.02,.42,0,1),M('SUBTRACT',1,M('MULTIPLY',mr(N,K,r,.62,.98,0,1),mr(N,K,z,.0,.45,0,1)))); skin=mix(lit,'#ff9430','#ffd888'); low_=mix(mr(N,K,db,-.5,-.02,1,0),'#ffb04e','#ffcb7a')
     ld=M('MAXIMUM',lash,M('MULTIPLY',M('SUBTRACT',1,up),M('SUBTRACT',1,lo))); lids=mix(ld,mix(lo,skin,low_),'#1c0a07'); e=N.new('ShaderNodeEmission'); K.new(lids,e.inputs[0]); K.new(V['skin'],e.inputs[1])
-    isl=M('MAXIMUM',M('MAXIMUM',up,lo),lash); m1=N.new('ShaderNodeMixShader'); K.new(isl,m1.inputs[0]); K.new(b.outputs[0],m1.inputs[1]); K.new(e.outputs[0],m1.inputs[2])
-    fade=M('MAXIMUM',M('SUBTRACT',1,isl),M('MAXIMUM',lash,mr(N,K,r,.86,.995,1,0)))
+    isl=M('MAXIMUM',M('MAXIMUM',up,lo),lash); rim=M('MULTIPLY',mr(N,K,r,.86,.93,0,1),M('MAXIMUM',mr(N,K,dt,.20,.45,1,0),mr(N,K,db,.12,.35,1,0))); isl=M('MAXIMUM',isl,rim); m1=N.new('ShaderNodeMixShader'); K.new(isl,m1.inputs[0]); K.new(b.outputs[0],m1.inputs[1]); K.new(e.outputs[0],m1.inputs[2])
+    fade=M('MAXIMUM',M('SUBTRACT',1,M('MAXIMUM',up,lo)),M('MAXIMUM',lash,mr(N,K,r,.86,.995,1,0)))
     ge=N.new('ShaderNodeNewGeometry'); vis=M('MULTIPLY',fade,ge.outputs['Backfacing']); tr=N.new('ShaderNodeBsdfTransparent'); ms=N.new('ShaderNodeMixShader'); K.new(vis,ms.inputs[0]); K.new(tr.outputs[0],ms.inputs[1]); K.new(m1.outputs[0],ms.inputs[2]); K.new(ms.outputs[0],ou.inputs[0]); return m
 def vdbfile(G,o,res):
     s=vdbfile; s.n=getattr(s,'n',0)+1; os.makedirs('/tmp/w/vdb',exist_ok=True); p=f'/tmp/w/vdb/f4-{os.getpid()}-{s.n}.vdb'; gs=[]
