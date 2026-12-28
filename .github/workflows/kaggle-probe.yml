@@ -1,0 +1,21 @@
+name: Kaggle GPU probe
+on:
+  push:
+    branches: [claude/project-thread-uqcosq]
+    paths: ['kaggle-probe/**', '.github/workflows/kaggle-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: kaggle-probe
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with: {sparse-checkout: kaggle-probe}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q kaggle==2.2.6
+      - run: bash kaggle-probe/run.sh
+        env: {KAGGLE_API_TOKEN: '${{ secrets.KAGGLE_API_TOKEN }}'}
