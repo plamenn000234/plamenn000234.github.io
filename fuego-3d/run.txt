@@ -1,1 +1,1 @@
-design.py --jobs jobs/m1.json --name m1
+design.py --clip clips/wake.mp4 --name sm

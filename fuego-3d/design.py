@@ -36,29 +36,26 @@ def film(j):   # Wan 2.2 image-to-video (Apache 2.0): 5 s, first frame and, if g
         with torch.inference_mode(): f=P(**k,callback_on_step_end=cb).frames[0]
         def save(f,fps): q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','10','-pix_fmt','yuv444p','/tmp/o.mp4'],stdin=subprocess.PIPE); q.communicate((np.clip(f,0,1)*255+.5).astype(np.uint8).tobytes()); return open('/tmp/o.mp4','rb').read()
         out[f"{j['n']}-{s}"]=save(f,16); print(j['n'],s,round(time.time()-t0),flush=True)
-        try: out[f"{j['n']}-{s}-smooth"]=save(smooth(f),64)      # FILM in-between frames, 16 -> 64 fps
-        except Exception as ex: print('SMOOTH FAILED',repr(ex)[:800],flush=True)
     return out,time.time()-t0
-def smooth(f,times=2):
-    import torch,numpy as np,urllib.request; p='/hf/film_net_fp16.pt'
+fimg=modal.Image.debian_slim(python_version='3.12').apt_install('ffmpeg').pip_install('torch==2.8.0','numpy')
+@app.function(image=fimg,gpu='L4',volumes={'/hf':vol},timeout=900,memory=16384,cpu=4,retries=0)
+def smooth(mp4,W=720,H=1280,times=2,fps=60):      # FILM in-between frames, 16 -> 60 fps (needs a torch that still has torch.jit)
+    import torch,numpy as np,urllib.request,subprocess; p='/hf/film_net_fp16.pt'; t0=time.time()
     if not os.path.exists(p): urllib.request.urlretrieve('https://github.com/dajes/frame-interpolation-pytorch/releases/download/v1.0.2/film_net_fp16.pt',p); vol.commit()
-    m=torch.jit.load(p,map_location='cpu').eval().half().cuda(); H,W=f.shape[1:3]; ph,pw=-H%64,-W%64; dt=torch.full((1,1),.5).half().cuda()
-    T=lambda a: torch.nn.functional.pad(torch.from_numpy(a).permute(2,0,1)[None].float(),(0,pw,0,ph),mode='replicate').half().cuda()
-    F=list(f)
-    for _ in range(times):
-        G=[F[0]]
-        for a,b in zip(F,F[1:]):
-            with torch.no_grad(): c=m(T(a),T(b),dt)[0,:,:H,:W].float().clamp(0,1).permute(1,2,0).cpu().numpy()
-            G+=[c,b]
-        F=G
-    return np.stack(F)
+    open('/tmp/i.mp4','wb').write(mp4); r=subprocess.run(['ffmpeg','-v','error','-i','/tmp/i.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout; F=list(torch.from_numpy(np.frombuffer(r,np.uint8).reshape(-1,H,W,3).copy()))
+    m=torch.jit.load(p,map_location='cpu').eval().half().cuda(); dt=torch.full((1,1),.5).half().cuda(); T=lambda a: torch.nn.functional.pad(a.cuda().permute(2,0,1)[None].half()/255,(0,-W%64,0,-H%64),mode='replicate')
+    def mid(a,b):
+        with torch.no_grad(): return (m(T(a),T(b),dt)[0,:,:H,:W].float().clamp(0,1)*255+.5).byte().permute(1,2,0).cpu()
+    for _ in range(times): F=[x for a,b in zip(F,F[1:]) for x in(a,mid(a,b))]+[F[-1]]
+    q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','10','-pix_fmt','yuv444p','/tmp/o.mp4'],stdin=subprocess.PIPE); q.communicate(torch.stack(F).numpy().tobytes()); print('smooth',len(F),round(time.time()-t0),flush=True); return open('/tmp/o.mp4','rb').read()
 @app.local_entrypoint()
-def main(jobs:str,name:str='d1',steps:int=40):
+def main(jobs:str='',name:str='d1',steps:int=40,clip:str=''):
+    if clip: o=pathlib.Path('out')/name; o.mkdir(parents=True,exist_ok=True); (o/'smooth.mp4').write_bytes(smooth.remote((HERE/clip).read_bytes())); return
     J=json.loads((HERE/jobs).read_text()); out=pathlib.Path('out')/name; out.mkdir(parents=True,exist_ok=True)
     for j in J: j['refs']=[(HERE/'ref'/f).read_bytes() for f in j.get('ref',[])]
     H=[film.spawn(j) for j in J if j.get('film')]+[go.spawn(q,e,steps) for e in(False,True) if (q:=[j for j in J if not j.get('film') and bool(j['refs'])==e])]; rep=[]
     for h in H:
         try:
-            r,t=h.get(); rep.append(round(t)); [(out/(k+('.png' if b[:4]==b'\x89PNG' else '.mp4'))).write_bytes(b) for k,b in r.items()]
+            r,t=h.get(); rep.append(round(t)); [(out/(k+'-60fps.mp4')).write_bytes(smooth.remote(b)) for k,b in r.items() if b[:4]!=b'\x89PNG']; [(out/(k+('.png' if b[:4]==b'\x89PNG' else '.mp4'))).write_bytes(b) for k,b in r.items()]
         except Exception as ex: print('FAILED',repr(ex)[:3000])
     (pathlib.Path('out')/'report.json').write_text(json.dumps(dict(seconds=rep)))
