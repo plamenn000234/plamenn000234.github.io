@@ -1,0 +1,49 @@
+[
+ {
+  "n": "r1",
+  "ref": [
+   "n3.jpg"
+  ],
+  "neg": "mouth, lips, smile, frown, teeth, nose, nostrils, arms, hands, legs, feet, text, watermark, blurry, low quality",
+  "s": [
+   81,
+   82
+  ],
+  "p": "Improve this flame character. The face area must look like the hot glowing heart of a fire, not like skin: luminous pale golden cream in the middle, softly melting through warm yellow into orange at the edges, with gentle painted inner glow. Two identical large oval glossy dark brown eyes with warm amber light at the bottom and one big round white highlight, no white eyeball showing. Small soft rosy blush under the eyes with blurred edges. Keep the exact silhouette, flame tongues, line art, pose, camera, stove and kitchen. No mouth, no nose."
+ },
+ {
+  "n": "r2",
+  "ref": [
+   "n3.jpg",
+   "A-film-12.jpg"
+  ],
+  "neg": "mouth, lips, smile, frown, teeth, nose, nostrils, arms, hands, legs, feet, text, watermark, blurry, low quality",
+  "s": [
+   83,
+   84
+  ],
+  "p": "Take the flame character of image 1 and paint his body with the beautiful fire rendering of image 2: luminous pale golden cream face that melts softly into glowing yellow and orange fire, fine flame strokes inside the body, glowing edges, small soft rosy blush, tapered fine dark red line art. Two identical large oval glossy dark brown eyes with amber light at the bottom. Keep the silhouette, the big tongue leaning right, the side tongues, the camera, stove and kitchen of image 1. No mouth, no nose."
+ },
+ {
+  "n": "v1",
+  "film": 1,
+  "ref": [
+   "n3.jpg"
+  ],
+  "s": [
+   91
+  ],
+  "p": "Hand-drawn anime feature film. The little flame character sits on the gas burner. His flame hair sways and flickers gently like living fire, the tips curl and small sparks rise. He blinks once, then his big dark eyes look up to the right at the teal pot, his body leans a little that way with curiosity, then he looks back at the camera and blinks happily. His face has no mouth. The blue gas flames flicker under him, warm light moves softly on the steel. Locked static camera, smooth fluid animation."
+ },
+ {
+  "n": "v2",
+  "film": 1,
+  "ref": [
+   "n3.jpg"
+  ],
+  "s": [
+   92
+  ],
+  "p": "Hand-drawn anime feature film. The little flame character sits on the gas burner. Suddenly he is startled: he squashes down, then stretches up tall, his flame hair flares high and bright, his big dark eyes open very wide, sparks fly up. Then he settles back down with a soft bounce and blinks twice, relieved. His face has no mouth. The blue gas flames flicker under him, the warm light on the steel brightens with him. Locked static camera, smooth fluid animation."
+ }
+]

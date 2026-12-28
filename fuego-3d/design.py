@@ -3,9 +3,10 @@ A job: {"n": name, "p": prompt, "s": [seeds], "ref": [files in ref/], "wh": [w,h
 import modal,json,pathlib,time,io,os
 HERE=pathlib.Path(__file__).parent
 app=modal.App('fuego-design'); vol=modal.Volume.from_name('hf-weights',create_if_missing=True)
-img=(modal.Image.debian_slim(python_version='3.12').pip_install('torch','torchvision','diffusers==0.43.0','transformers','accelerate','safetensors','sentencepiece','pillow','huggingface_hub[hf_xet]')
+img=(modal.Image.debian_slim(python_version='3.12').apt_install('ffmpeg').pip_install('torch','torchvision','diffusers==0.43.0','transformers','accelerate','safetensors','sentencepiece','pillow','huggingface_hub[hf_xet]')
      .env({'HF_HOME':'/hf','HF_XET_HIGH_PERFORMANCE':'1','PYTORCH_CUDA_ALLOC_CONF':'expandable_segments:True'}))
 NEG='mouth, smile, lips, teeth, nose, arms, hands, legs, feet, human, text, watermark, logo, signature, frame, blurry, low quality, jpeg artifacts, deformed, extra eyes, dull colors, flat clip art, sticker, oversaturated plastic look'
+VNEG='mouth, lips, talking, teeth, nose, arms, hands, legs, camera movement, zoom, morphing, flicker, blurry, low quality, jpeg artifacts, subtitles, text, watermark, static frozen image, new objects appearing'
 @app.function(image=img,gpu='H100',volumes={'/hf':vol},timeout=1500,memory=65536,retries=0)
 def go(jobs,edit,steps):
     import torch; from PIL import Image; t0=time.time()
@@ -19,13 +20,29 @@ def go(jobs,edit,steps):
             with torch.inference_mode(): im=P(**k).images[0]
             b=io.BytesIO(); im.save(b,'PNG'); out[f"{j['n']}-{s}"]=b.getvalue(); print(j['n'],s,round(time.time()-t0),flush=True)
     return out,time.time()-t0
+@app.function(image=img.pip_install('ftfy','imageio','imageio-ffmpeg'),gpu='H100',volumes={'/hf':vol},timeout=2400,memory=131072,retries=0)
+def film(j):   # Wan 2.2 image-to-video (Apache 2.0): 5 s, first frame and, if given, last frame
+    import torch,numpy as np,subprocess; from PIL import Image; from huggingface_hub import snapshot_download; t0=time.time(); B='cbensimon/Wan2.2-I2V-A14B-bf16-Diffusers'; A='Wan-AI/Wan2.2-I2V-A14B-Diffusers'
+    snapshot_download(B,allow_patterns=['transformer/*','transformer_2/*']); snapshot_download(A,ignore_patterns=['transformer/*','transformer_2/*','assets/*','examples/*']); vol.commit(); print('weights',round(time.time()-t0),flush=True)
+    from diffusers import WanImageToVideoPipeline,WanTransformer3DModel,AutoencoderKLWan; kw=dict(torch_dtype=torch.bfloat16)
+    P=WanImageToVideoPipeline.from_pretrained(A,transformer=WanTransformer3DModel.from_pretrained(B,subfolder='transformer',**kw),transformer_2=WanTransformer3DModel.from_pretrained(B,subfolder='transformer_2',**kw),vae=AutoencoderKLWan.from_pretrained(A,subfolder='vae',torch_dtype=torch.float32),**kw)
+    P.enable_model_cpu_offload(); P.set_progress_bar_config(disable=True); print('loaded',round(time.time()-t0),flush=True); W,H=j.get('wh',[720,1280])
+    def fit(b): m=Image.open(io.BytesIO(b)).convert('RGB'); k=max(W/m.width,H/m.height); m=m.resize((round(m.width*k),round(m.height*k)),Image.LANCZOS); x,y=(m.width-W)//2,(m.height-H)//2; return m.crop((x,y,x+W,y+H))
+    R=[fit(b) for b in j['refs']]; out={}
+    for s in j['s']:
+        k=dict(image=R[0],prompt=j['p'],negative_prompt=j.get('neg',VNEG),height=H,width=W,num_frames=j.get('frames',81),guidance_scale=j.get('cfg',3.5),guidance_scale_2=j.get('cfg2',3.5),num_inference_steps=j.get('steps',30),generator=torch.Generator('cpu').manual_seed(s))
+        if len(R)>1: k['last_image']=R[1]
+        def cb(p,i,t,d): print('step',i,round(time.time()-t0),flush=True); return d
+        with torch.inference_mode(): f=P(**k,callback_on_step_end=cb).frames[0]
+        f=(np.clip(f,0,1)*255+.5).astype(np.uint8); q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','16','-i','-','-c:v','libx264','-crf','10','-pix_fmt','yuv444p','/tmp/o.mp4'],stdin=subprocess.PIPE); q.communicate(f.tobytes()); out[f"{j['n']}-{s}"]=open('/tmp/o.mp4','rb').read(); print(j['n'],s,round(time.time()-t0),flush=True)
+    return out,time.time()-t0
 @app.local_entrypoint()
 def main(jobs:str,name:str='d1',steps:int=40):
     J=json.loads((HERE/jobs).read_text()); out=pathlib.Path('out')/name; out.mkdir(parents=True,exist_ok=True)
     for j in J: j['refs']=[(HERE/'ref'/f).read_bytes() for f in j.get('ref',[])]
-    H=[go.spawn(q,e,steps) for e in(False,True) if (q:=[j for j in J if bool(j['refs'])==e])]; rep=[]
+    H=[film.spawn(j) for j in J if j.get('film')]+[go.spawn(q,e,steps) for e in(False,True) if (q:=[j for j in J if not j.get('film') and bool(j['refs'])==e])]; rep=[]
     for h in H:
         try:
-            r,t=h.get(); rep.append(round(t)); [(out/f'{k}.png').write_bytes(b) for k,b in r.items()]
+            r,t=h.get(); rep.append(round(t)); [(out/(k+('.png' if b[:4]==b'\x89PNG' else '.mp4'))).write_bytes(b) for k,b in r.items()]
         except Exception as ex: print('FAILED',repr(ex)[:3000])
     (pathlib.Path('out')/'report.json').write_text(json.dumps(dict(seconds=rep)))
