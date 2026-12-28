@@ -8,7 +8,7 @@ the same files the app uses, so a new recipe in the app is a new page here on th
 Cloudflare Pages: build command `python3 tools/build_site.py`, output directory `site`.
 The app itself lives at APP (app.toquebook.app); the site only links to it.
 """
-import hashlib, html, json, os, re, shutil, sys, unicodedata
+import datetime, hashlib, html, json, os, re, shutil, sys, time, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_extra as X
 import site_global as G
@@ -91,7 +91,7 @@ def two_lines(n):
     a, b = split_name(n)
     return html.escape(a) + (f"<small>{html.escape(b.replace(' · ', ', '))}</small>" if b else "")
 
-LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (tech cards and collections only)
+LASTMOD = {}  # sitemap <lastmod>: page address -> YYYY-MM-DD (cards and collections from git, other pages from page_dates())
 CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (left empty in a shallow clone)
 # 21.12 site cleanup (December core update): pages kept out of Google's index. They stay on the site for people and the app,
 # get <meta name="robots" content="noindex,follow"> and are left out of the sitemaps.
@@ -192,6 +192,38 @@ def card_dates():
             if h and h not in edge and re.match(r"\d{4}-\d\d-\d\d$", d):
                 for rid in json.load(open(os.path.join(ROOT, "r", f), encoding="utf-8")): CARD_DATE[rid] = d
     except Exception: CARD_DATE.clear()
+
+
+def page_dates(urls):
+    """Sitemap dates of the pages that have no JSON file of their own (home, tools, guides, weeks).
+
+    Each deploy publishes /page-dates.json: address -> [hash of the text in <main>, date]. The next deploy reads the live copy:
+    same text keeps its date, new text gets today's. Only the deploy sets SITE_DATES=1; elsewhere, or when the live copy can't be
+    read, these pages go without a date, because Google stops trusting dates that move without a change."""
+    if os.environ.get("SITE_DATES") != "1": return
+    import urllib.error, urllib.request
+    old = None
+    for wait in (0, 3, 10):
+        time.sleep(wait)
+        try:
+            req = urllib.request.Request(BASE + "/page-dates.json", headers={"User-Agent": "site-build"})
+            old = json.load(urllib.request.urlopen(req, timeout=15)); break
+        except urllib.error.HTTPError as e:
+            if e.code == 404: old = {}; break  # the first deploy with this file
+        except (OSError, ValueError): pass
+    if old is None:
+        print("page-dates: the live copy can't be read, pages go without dates"); return
+    today = datetime.date.today().isoformat(); new = {}
+    for u in urls:
+        m = re.search(r"<main.*?</main>", open(os.path.join(OUT, u.strip("/"), "index.html"), encoding="utf-8").read(), re.S)
+        if not m: continue
+        text = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", m[0], flags=re.S)
+        h = hashlib.sha1(" ".join(text.split()).encode()).hexdigest()[:12]
+        was = old.get(u)
+        new[u] = was if was and was[0] == h else [h, today]
+        LASTMOD.setdefault(u, new[u][1])
+    json.dump(new, open(os.path.join(OUT, "page-dates.json"), "w"), separators=(",", ":"))
+    print(f"page-dates: {len(new)} pages, {sum(v[1] == today for v in new.values())} dated today")
 
 
 IMGV = {}  # /img/dish/x.webp -> content hash
@@ -1504,6 +1536,7 @@ def main():
     for u in dict.fromkeys(urls):
         if u in NOINDEX: continue
         groups["cards-en" if u.startswith("/r/") else "cards-es" if u.startswith("/es/r/") else "pages"].append(u)
+    page_dates(groups["pages"])
     for g, us in groups.items():
         with open(os.path.join(OUT, f"sitemap-{g}.xml"), "w") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc>{lm(u)}</url>\n" for u in us) + "</urlset>\n")

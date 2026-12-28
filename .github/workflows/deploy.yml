@@ -58,7 +58,7 @@ jobs:
       - name: Build and upload the website (toquebook.app)
         if: env.WHAT == 'all' || env.WHAT == 'site'
         run: |
-          python3 tools/build_site.py
+          SITE_DATES=1 python3 tools/build_site.py
           npx --yes wrangler@4 pages deploy site --project-name chefsheet --branch "$BRANCH" --commit-hash "$(git rev-parse HEAD)" --commit-message "$(git log -1 --format=%s | cut -c1-200)" --commit-dirty=true
 
       - name: Build and upload the app (app.toquebook.app)
