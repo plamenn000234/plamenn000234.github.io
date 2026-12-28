@@ -1,1 +1,1 @@
---frames 8,37,49,54,72 --gpus L40S,L4 --name test
+--frames 49 --gpus L40S --name one

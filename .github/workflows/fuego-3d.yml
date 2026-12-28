@@ -28,7 +28,7 @@ jobs:
       - name: Render
         id: render
         if: ${{ !startsWith(steps.mode.outputs.m, 'check') }}
-        run: xargs modal run render.py < run.txt >> out/log.txt 2>&1
+        run: timeout 12m xargs modal run render.py < run.txt >> out/log.txt 2>&1
       - name: Cost from Modal (can lag)
         if: ${{ steps.render.outcome == 'success' }}
         continue-on-error: true

@@ -7,12 +7,14 @@ img=(modal.Image.debian_slim(python_version='3.13').apt_install('xorg','libxkbco
      .add_local_dir(HERE/'k3d','/tmp/w/k3d',ignore=['__pycache__']))
 def work(idx,env,fps):
     t0=time.time(); ts=[repr(i/fps) for i in idx]
-    p=subprocess.run(['python','/tmp/w/k3d/shot.py','o',*ts],env={**os.environ,'FPS':str(fps),**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-    out=p.stdout; print(out[-3000:])
+    p=subprocess.Popen(['python','-u','/tmp/w/k3d/shot.py','o',*ts],env={**os.environ,'FPS':str(fps),**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    out=''
+    for l in p.stdout: out+=l; print(round(time.time()-t0,1),l,end='',flush=True)
+    p.wait()
     if p.returncode: raise RuntimeError(out[-1500:])
     fr=[(float(a),float(b),float(c)) for a,b,c in re.findall(r'FRAME (\S+) geo (\S+) render (\S+)',out)]
     return dict(wall=time.time()-t0,frames=fr,dev=re.findall(r'DEVICES (.*)',out)),{i:open(f'/tmp/w/out/o/{i:04d}.png','rb').read() for i in idx}
-@app.cls(image=img,cpu=4,memory=8192,timeout=3600,max_containers=10,scaledown_window=5,retries=1)
+@app.cls(image=img,cpu=4,memory=8192,timeout=600,max_containers=10,scaledown_window=5,retries=0)
 class R:
     @modal.method()
     def go(self,idx,env,fps): return work(idx,env,fps)
