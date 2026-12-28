@@ -1,0 +1,88 @@
+[
+ {
+  "n": "c1",
+  "film": 1,
+  "ref": [
+   "k_S.jpg",
+   "k_P.jpg"
+  ],
+  "frames": 49,
+  "s": [
+   201
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He sleeps, his round soft body slowly swells and sinks with deep breaths, the red flame tuft droops and sways, small gas flames flicker. Then he stirs and lazily opens one eye to look at the camera, the other eye stays shut.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing"
+ },
+ {
+  "n": "c2",
+  "film": 1,
+  "ref": [
+   "k_P.jpg",
+   "k_Q.jpg"
+  ],
+  "frames": 33,
+  "s": [
+   202
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He squeezes his eyes tight shut and crouches down wide and low, gathering strength, while his flame hair ignites and is swept to the right, the blue gas flames grow.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing"
+ },
+ {
+  "n": "c3",
+  "film": 2,
+  "ref": [
+   "k_Q.jpg",
+   "k_T.jpg"
+  ],
+  "frames": 33,
+  "s": [
+   203,
+   213
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. With a sudden energetic burst he springs up from a low crouch into a tall bright flame, his flame hair shoots upward, his eyes pop wide open and sparkle, glowing orange sparks fly up.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing"
+ },
+ {
+  "n": "c4",
+  "film": 2,
+  "ref": [
+   "k_T.jpg",
+   "k_B.jpg"
+  ],
+  "frames": 33,
+  "s": [
+   204
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He drops back from tall to his normal round shape with a soft elastic bounce, his flame hair whips and settles, he blinks, orange sparks float away.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing"
+ },
+ {
+  "n": "c5",
+  "film": 3,
+  "ref": [
+   "k_B.jpg",
+   "k_L.jpg"
+  ],
+  "frames": 41,
+  "s": [
+   205,
+   215
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He blinks once, then his big eyes dart to the right and he leans over to the right toward the teal pot with curiosity, his flame hair swings behind him and flickers like living fire.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing"
+ },
+ {
+  "n": "c6",
+  "film": 3,
+  "ref": [
+   "k_L.jpg",
+   "k_G.jpg"
+  ],
+  "frames": 41,
+  "s": [
+   206
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He turns back to the camera, wiggles with joy, and closes his eyes into two happy curved arcs, his flame hair dances like living fire, small sparks rise.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing"
+ }
+]

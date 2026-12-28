@@ -21,21 +21,23 @@ def go(jobs,edit,steps):
             b=io.BytesIO(); im.save(b,'PNG'); out[f"{j['n']}-{s}"]=b.getvalue(); print(j['n'],s,round(time.time()-t0),flush=True)
     return out,time.time()-t0
 @app.function(image=img.pip_install('ftfy','imageio','imageio-ffmpeg'),gpu='H100',volumes={'/hf':vol},timeout=2400,memory=131072,retries=0)
-def film(j):   # Wan 2.2 image-to-video (Apache 2.0): 5 s, first frame and, if given, last frame
+def film(J):   # Wan 2.2 image-to-video (Apache 2.0): 5 s, first frame and, if given, last frame
     import torch,numpy as np,subprocess; from PIL import Image; from huggingface_hub import snapshot_download; t0=time.time(); B='cbensimon/Wan2.2-I2V-A14B-bf16-Diffusers'; A='Wan-AI/Wan2.2-I2V-A14B-Diffusers'
     snapshot_download(B,allow_patterns=['transformer/*','transformer_2/*']); snapshot_download(A,ignore_patterns=['transformer/*','transformer_2/*','assets/*','examples/*']); vol.commit(); print('weights',round(time.time()-t0),flush=True)
     from diffusers import WanImageToVideoPipeline,WanTransformer3DModel,AutoencoderKLWan; kw=dict(torch_dtype=torch.bfloat16)
     P=WanImageToVideoPipeline.from_pretrained(A,transformer=WanTransformer3DModel.from_pretrained(B,subfolder='transformer',**kw),transformer_2=WanTransformer3DModel.from_pretrained(B,subfolder='transformer_2',**kw),vae=AutoencoderKLWan.from_pretrained(A,subfolder='vae',torch_dtype=torch.float32),**kw)
-    P.enable_model_cpu_offload(); P.set_progress_bar_config(disable=True); print('loaded',round(time.time()-t0),flush=True); W,H=j.get('wh',[720,1280])
+    P.enable_model_cpu_offload(); P.set_progress_bar_config(disable=True); print('loaded',round(time.time()-t0),flush=True); W,H=720,1280
     def fit(b): m=Image.open(io.BytesIO(b)).convert('RGB'); k=max(W/m.width,H/m.height); m=m.resize((round(m.width*k),round(m.height*k)),Image.LANCZOS); x,y=(m.width-W)//2,(m.height-H)//2; return m.crop((x,y,x+W,y+H))
-    R=[fit(b) for b in j['refs']]; out={}
-    for s in j['s']:
-        k=dict(image=R[0],prompt=j['p'],negative_prompt=j.get('neg',VNEG),height=H,width=W,num_frames=j.get('frames',81),guidance_scale=j.get('cfg',3.5),guidance_scale_2=j.get('cfg2',3.5),num_inference_steps=j.get('steps',30),generator=torch.Generator('cpu').manual_seed(s))
-        if len(R)>1: k['last_image']=R[1]
-        def cb(p,i,t,d): print('step',i,round(time.time()-t0),flush=True); return d
-        with torch.inference_mode(): f=P(**k,callback_on_step_end=cb).frames[0]
-        def save(f,fps): q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','10','-pix_fmt','yuv444p','/tmp/o.mp4'],stdin=subprocess.PIPE); q.communicate((np.clip(f,0,1)*255+.5).astype(np.uint8).tobytes()); return open('/tmp/o.mp4','rb').read()
-        out[f"{j['n']}-{s}"]=save(f,16); print(j['n'],s,round(time.time()-t0),flush=True)
+    out={}
+    for j in J:
+        R=[fit(b) for b in j['refs']]
+        for s in j['s']:
+            k=dict(image=R[0],prompt=j['p'],negative_prompt=j.get('neg',VNEG),height=H,width=W,num_frames=j.get('frames',81),guidance_scale=j.get('cfg',3.5),guidance_scale_2=j.get('cfg2',3.5),num_inference_steps=j.get('steps',30),generator=torch.Generator('cpu').manual_seed(s))
+            if len(R)>1: k['last_image']=R[1]
+            def cb(p,i,t,d): print('step',i,round(time.time()-t0),flush=True); return d
+            with torch.inference_mode(): f=P(**k,callback_on_step_end=cb).frames[0]
+            def save(f,fps): q=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','10','-pix_fmt','yuv444p','/tmp/o.mp4'],stdin=subprocess.PIPE); q.communicate((np.clip(f,0,1)*255+.5).astype(np.uint8).tobytes()); return open('/tmp/o.mp4','rb').read()
+            out[f"{j['n']}-{s}"]=save(f,16); print(j['n'],s,round(time.time()-t0),flush=True)
     return out,time.time()-t0
 fimg=modal.Image.debian_slim(python_version='3.12').apt_install('ffmpeg').pip_install('torch==2.8.0','numpy')
 @app.function(image=fimg,gpu='L4',volumes={'/hf':vol},timeout=900,memory=16384,cpu=4,retries=0)
@@ -53,9 +55,9 @@ def main(jobs:str='',name:str='d1',steps:int=40,clip:str=''):
     if clip: o=pathlib.Path('out')/name; o.mkdir(parents=True,exist_ok=True); (o/'smooth.mp4').write_bytes(smooth.remote((HERE/clip).read_bytes())); return
     J=json.loads((HERE/jobs).read_text()); out=pathlib.Path('out')/name; out.mkdir(parents=True,exist_ok=True)
     for j in J: j['refs']=[(HERE/'ref'/f).read_bytes() for f in j.get('ref',[])]
-    H=[film.spawn(j) for j in J if j.get('film')]+[go.spawn(q,e,steps) for e in(False,True) if (q:=[j for j in J if not j.get('film') and bool(j['refs'])==e])]; rep=[]
+    H=[film.spawn([j for j in J if j.get('film')==g]) for g in sorted({j['film'] for j in J if j.get('film')})]+[go.spawn(q,e,steps) for e in(False,True) if (q:=[j for j in J if not j.get('film') and bool(j['refs'])==e])]; rep=[]
     for h in H:
         try:
-            r,t=h.get(); rep.append(round(t)); [(out/(k+'-60fps.mp4')).write_bytes(smooth.remote(b)) for k,b in r.items() if b[:4]!=b'\x89PNG']; [(out/(k+('.png' if b[:4]==b'\x89PNG' else '.mp4'))).write_bytes(b) for k,b in r.items()]
+            r,t=h.get(); rep.append(round(t)); [(out/(k+('.png' if b[:4]==b'\x89PNG' else '.mp4'))).write_bytes(b) for k,b in r.items()]
         except Exception as ex: print('FAILED',repr(ex)[:3000])
     (pathlib.Path('out')/'report.json').write_text(json.dumps(dict(seconds=rep)))
