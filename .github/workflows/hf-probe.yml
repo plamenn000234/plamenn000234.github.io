@@ -1,0 +1,24 @@
+name: Hugging Face probe
+on:
+  push:
+    branches: [claude/project-thread-uqcosq]
+    paths: ['hf-probe/run.txt']
+permissions:
+  contents: write
+concurrency: hf-probe
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {HF_TOKEN: '${{ secrets.HF_TOKEN }}'}
+    steps:
+      - uses: actions/checkout@v6
+        with: {sparse-checkout: hf-probe}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q gradio_client==2.7.2
+      - run: if [ -z "$HF_TOKEN" ]; then echo "Secret HF_TOKEN is not set yet"; else python hf-probe/probe.py; fi
+      - name: Hand over the files as a draft release (only people with write access see it)
+        if: ${{ hashFiles('out/*') != '' }}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release create "hf-probe-$GITHUB_RUN_ID" out/* --draft --title "HF probe $GITHUB_RUN_ID" --notes "Test output"
