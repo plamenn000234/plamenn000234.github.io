@@ -1,0 +1,60 @@
+[
+ {
+  "n": "c2",
+  "film": 1,
+  "ref": [
+   "k_P.jpg",
+   "k_Q.jpg"
+  ],
+  "frames": 33,
+  "s": [
+   222,
+   232
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He closes his eye, squeezes both eyes tight shut and crouches down wide and low like a spring. His long orange and red flame hair smoothly rises and is swept to the right, always whole and curved, orange and red only. The blue gas flames under him grow.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing, pink, magenta, purple, stars, white lines, cut hair, broken shape, debris"
+ },
+ {
+  "n": "c4",
+  "film": 2,
+  "ref": [
+   "k_T.jpg",
+   "k_B.jpg"
+  ],
+  "frames": 33,
+  "s": [
+   224,
+   234
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He settles from a tall stretched shape down to his normal round shape with a small soft elastic bounce. His long curved flame hair always stays long, whole and pointed, it waves gently from side to side like living fire. He blinks once and looks at the camera.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing, pink, magenta, purple, stars, white lines, cut hair, broken shape, debris"
+ },
+ {
+  "n": "c2",
+  "film": 3,
+  "ref": [
+   "k_P.jpg",
+   "k_Q.jpg"
+  ],
+  "frames": 25,
+  "s": [
+   242
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He closes his eye, squeezes both eyes tight shut and crouches down wide and low like a spring. His long orange and red flame hair smoothly rises and is swept to the right, always whole and curved, orange and red only. The blue gas flames under him grow.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing, pink, magenta, purple, stars, white lines, cut hair, broken shape, debris"
+ },
+ {
+  "n": "c4",
+  "film": 3,
+  "ref": [
+   "k_T.jpg",
+   "k_B.jpg"
+  ],
+  "frames": 25,
+  "s": [
+   244
+  ],
+  "p": "Hand-drawn anime feature film, lively bouncy character animation, locked static camera. A little flame spirit sits on a gas burner, his smooth glowing face shows only two eyes and rosy cheeks. He settles from a tall stretched shape down to his normal round shape with a small soft elastic bounce. His long curved flame hair always stays long, whole and pointed, it waves gently from side to side like living fire. He blinks once and looks at the camera.",
+  "neg": "mouth, open mouth, lips, smile, talking, teeth, tongue, nose, arms, hands, legs, camera movement, zoom, blurry, low quality, jpeg artifacts, text, watermark, static frozen image, slow motion, new objects appearing, pink, magenta, purple, stars, white lines, cut hair, broken shape, debris"
+ }
+]
