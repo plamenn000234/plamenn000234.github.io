@@ -29,9 +29,9 @@ def grid(t,ps,res):
     tips={}
     for nm,P in LICKS.items(): S=lick(P,nm,t,en,26 if nm=='main' else 16); tips[nm]=S[-1]; add(S,.035,.78)
     for i,(nm,rate) in enumerate((('main',.92),('r2',.71),('main',.92),('l1',.63))):     # licks that let go and burn out
-        u=(t*rate+[0,.35,.5,.8][i])%1; q=(.052 if nm=='main' else .034)*math.sin(math.pi*u)**.7*(1-.45*u)*min(1.3,max(0,(en-.45)*1.8))
+        u=(t*rate+[0,.35,.5,.8][i])%1; q=(.044 if nm=='main' else .032)*math.sin(math.pi*u)**.7*(1-.80*u)*min(1.0,max(0,(en-.45)*1.8))
         if q<.010: continue
-        t0=t-u/rate; b=lick(LICKS[nm],nm,t0,en,12)[-1]; c=np.array([b[0]+.10*u+.03*math.sin(9*u+i),b[1],b[2]-.02+.42*u]); L=q*4.2; v=np.linspace(0,1,9)
+        t0=t-u/rate; b=lick(LICKS[nm],nm,t0,en,12)[-1]; c=np.array([b[0]+.10*u+.03*math.sin(9*u+i),b[1],b[2]-.02+.34*u]); L=q*4.2; v=np.linspace(0,1,9)
         S=np.stack([c[0]+L*.35*v+.018*np.sin(5*v+8*t),c[1]+0*v,c[2]+L*v,q*np.interp(v,[0,.12,.3,1],[.35,.9,1,0])],-1); add(S,0,.5,.6)
     D=D-(.0065*en*sst(.45,.95,Z)*(np.sin(10*Z-8.5*t+4*X+2*Y)+.6*np.sin(17*Z-12*t+5*Y-6*X))).astype(np.float32)
     C,_=field_like(CORE,CBODY,X-.02*en*np.sin(3.1*t-3*Z)*sst(.7,1.2,Z),np.maximum(Y,-.13),Z*(1+.03*en*math.sin(3.7*t)*0),xs,ys,zs) if not lean else core_lean(X,Y,Z,xs,ys,zs,t,en,lean)

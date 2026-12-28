@@ -38,7 +38,7 @@ def materials():
     M={}
     M['steel']=wear(mat('steel','#a9b2c0',.3,1),.30,.33,9,(.6,46,46))
     M['steelp']=wear(mat('steelp','#9da7b6',.34,1),.35,.385,9,(46,1,.6))
-    M['iron']=wear(mat('iron','#0a0b0e',.5,0,spec=.16),.30,.48,9,bumps=.35,bscale=26)
+    M['iron']=wear(mat('iron','#090b10',.5,0,spec=.16),.42,.50,9,bumps=.10,bscale=110); M['capm']=mat('capm','#07090e',.30,0,spec=.30); M['port']=mat('port','#15171c',.55,0,spec=.10)
     M['enamel']=wear(mat('enamel','#1b1c20',.3,.0,coat=.5),.2,.45,5)
     M['copper']=wear(mat('copper','#e07a45',.2,1),.17,.27,2.6)
     M['tin']=wear(mat('tin','#cfc8ba',.3,1),.27,.36,2.2)
@@ -99,8 +99,8 @@ def burner(M,cx,cy):
     for i in range(seg):
         j=(i+1)%seg
         for k in range(2): F.append((i*3+k,j*3+k,j*3+k+1,i*3+k+1))
-    obj('crown',V,F,M['brass'],False)
-    lathe('cap',[(.52,.235),(.525,.262),(.49,.292),(.2,.305),(0,.305)],M['iron'],96,(cx,cy,0))
+    obj('crown',V,F,M['port'],False)
+    lathe('cap',[(.52,.235),(.525,.262),(.49,.292),(.2,.305),(0,.305)],M['capm'],96,(cx,cy,0))
 def pan_copper(M,x,z,y,r=.78,hook=.0,L=1.35,tilt=0,cast=False,back=False):
     e=bpy.data.objects.new('pan',None); bpy.context.collection.objects.link(e); e.location=(x,y,z)  # pivot = hook point
     d=.26*r/.78*1.25; outer=M['black'] if cast else M['copper']; inner=M['black'] if cast else M['tin']

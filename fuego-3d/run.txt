@@ -1,1 +1,1 @@
---frames 0-143 --gpus L40S --name m2 --chunk 15 --spp 24 --r3 .008
+--frames 0-143 --gpus L40S --name m3 --chunk 15 --spp 24 --r3 .008
