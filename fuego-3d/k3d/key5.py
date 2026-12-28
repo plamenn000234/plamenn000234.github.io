@@ -19,7 +19,7 @@ os.makedirs('/tmp/w/out/'+A[0],exist_ok=True); fps=float(os.environ.get('FPS','1
 for a in A[1:]:
     i=int(round(float(a)*fps)); st,pn,cn=KEYS[i]; ps=POSE[pn]; t0=time.time()
     for k_,f in FU.items():
-        for o in [f.vol,f.gas.v,*f.eyes,*f.brows]:
+        for o in [f.vol,f.gas.v,*f.eyes,*f.brows,*f.sock]:
             if o: o.hide_render=k_!=st
     FU[st].pose(ps['t'],ps); [setattr(o,'hide_render',False) for o in (FU[st].vol,FU[st].gas.v)]; k=ps['s']; P_=ps['power']
     L1.location=(0,-.10,.29+.74*k); L1.data.energy=P_; L1.data.shadow_soft_size=.35*k; L2.location=(.15,0,.29+1.2*k); L2.data.energy=P_*.35

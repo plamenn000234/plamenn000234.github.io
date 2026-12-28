@@ -1,1 +1,1 @@
---frames 0-7 --fps 1 --gpus L40S --name k1 --chunk 4 --spp 160 --r3 .006 --script key5.py
+--frames 0-7 --fps 1 --gpus L40S --name k2 --chunk 4 --spp 160 --r3 .006 --script key5.py
