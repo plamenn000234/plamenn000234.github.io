@@ -1,1 +1,1 @@
---frames 0-479 --fps 60 --gpus L40S --name n1 --chunk 48 --spp 20 --r3 .0075
+--frames 0-479 --fps 60 --gpus L40S --name n2 --chunk 48 --spp 20 --r3 .0075
