@@ -1,0 +1,25 @@
+[
+ {
+  "n": "room",
+  "ref": [
+   "base.jpg"
+  ],
+  "s": [
+   301,
+   302
+  ],
+  "p": "Remove the flame character completely. Keep the same hand-drawn anime kitchen, the same camera, light and colours, at exactly the same positions: window with sunset, hanging copper pans, copper pot on the left, teal pot with lid on the right, stove and brass pan in front. The front gas burner is empty: only a low ring of small blue gas flames burns on it. Behind the burner the tiled wall, the window sill and the back of the stove are fully visible.",
+  "neg": "character, flame spirit, face, eyes, person, text, watermark, blurry, low quality, deformed"
+ },
+ {
+  "n": "roomoff",
+  "ref": [
+   "sleep.jpg"
+  ],
+  "s": [
+   303
+  ],
+  "p": "Remove the flame character completely. Keep the same hand-drawn anime kitchen, the same camera, light and colours, at exactly the same positions: window with sunset, hanging copper pans, copper pot on the left, teal pot with lid on the right, stove and brass pan in front. The front gas burner is empty: the gas is off, no flames, only the black grate and the metal burner. Behind the burner the tiled wall, the window sill and the back of the stove are fully visible.",
+  "neg": "character, flame spirit, face, eyes, person, text, watermark, blurry, low quality, deformed"
+ }
+]
