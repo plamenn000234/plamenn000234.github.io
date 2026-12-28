@@ -19,7 +19,7 @@ class R:
 @app.local_entrypoint()
 def main(frames:str='8,37,49,54,72',gpus:str='L40S',name:str='test',chunk:int=5,fps:int=24,spp:int=14,rx:int=1080,res:str='.016',seed:str='5'):
     idx=[j for f in frames.split(',') for j in (range(int(f.split('-')[0]),int(f.split('-')[1])+1) if '-' in f else [int(f)])]
-    env=dict(RX=str(rx),SPP=str(spp),RES=res,GPU='OPTIX')
+    env=dict(RX=str(rx),SPP=str(spp),RES=res,GPU='CUDA')
     if seed: env['SEED']=seed
     rep={}
     for g in gpus.split(','):
