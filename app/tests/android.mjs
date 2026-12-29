@@ -16,6 +16,9 @@ const idx = JSON.parse(readFileSync(new URL("../../index.json", import.meta.url)
 const [RID, RNAME] = idx.r[0];
 
 let fails = 0;
+// Playwright may still write to the WebView of an app process that Android has just ended (a restart, a new screen size): that socket
+// error is no result of a test, and thrown it ended the whole run. A test that needs the page fails by itself.
+process.on("uncaughtException", (e) => { if (e?.code !== "EPIPE" && e?.code !== "ECONNRESET") { console.error(e); process.exit(1); } console.log("     socket of an old WebView: " + e.code); });
 async function test(name, fn) {
   // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
   if (page?.isClosed()) { try { await sleep(3000); page = await connect(running() ? undefined : start()); } catch {} }
