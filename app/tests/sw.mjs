@@ -59,6 +59,16 @@ const saved = async (locale, before) => {
 await test("an English phone does not download the Spanish words", async () => { const n = await saved("en-GB"); assert(n === 0, n + " saved"); });
 await test("a Spanish phone has them offline", async () => { const n = await saved("es-MX"); assert(n === 2, n + " saved"); });
 await test("an update keeps Spanish offline for a cook who switched to it", async () => { const n = await saved("en-GB", async () => { await (await caches.open("cs3-old")).put("/v3/assets/es-old.js", new Response("x")); }); assert(n === 2, n + " saved"); });
+// The drawings of the home dishes (3 MB) are saved when they are seen, not at the first start; an update keeps the seen ones
+const pics = async (before) => {
+  const c = await b.newContext(); await c.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|toquebook\.app/, (r) => r.abort());
+  const q = await c.newPage(); if (before) { await q.goto(URL0 + "ok.json"); await q.evaluate(before); }
+  await q.goto(URL0 + "#tools"); await q.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
+  const n = await q.evaluate(async () => { const n = []; for (const k of await caches.keys()) if (k !== "cs3-old") n.push(...(await (await caches.open(k)).keys()).map((r) => (r.url.match(/img\/dish\/([\w-]+)\.webp/) || [])[1]).filter(Boolean)); return n; });
+  await c.close(); return n;
+};
+await test("the first start saves the shared drawings, not those of single home dishes", async () => { const n = await pics(); assert(n.includes("pot") && n.length > 90, "shared: " + n.length); assert(!n.includes("goulash") && !n.includes("madras"), "home drawings saved at once"); });
+await test("an update keeps the drawings of the dishes this phone has shown", async () => { const n = await pics(async () => { await (await caches.open("cs3-old")).put("/img/dish/madras.webp", new Response("x")); }); assert(n.includes("madras") && !n.includes("goulash"), "kept: " + n.includes("madras")); });
 await b.close(); srv.close();
 console.log(out.join("\n") + `\n\n${failed ? failed + " failed" : "all " + out.length + " passed"}`);
 process.exit(failed ? 1 : 0);
