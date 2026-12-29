@@ -366,6 +366,10 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void cancelReminder(String id) { ReminderReceiver.cancel(MainActivity.this, id); }
 
+        /** The week for the widget on the first screen, see app/src/core/widget.ts. */
+        @JavascriptInterface
+        public void widget(String json) { if (trusted() && json != null && json.length() < 20000) WeekWidget.save(MainActivity.this, json); }
+
         @JavascriptInterface
         public void cancelTimer(String id) { TimerReceiver.cancel(MainActivity.this, id); }
 

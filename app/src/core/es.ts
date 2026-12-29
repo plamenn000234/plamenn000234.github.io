@@ -2181,6 +2181,7 @@ export const ES: Record<string, string> = {
 "Pick a dish and the evenings. Toquebook cooks it ahead when the card says it keeps, and leaves the rest for that evening.": "Elige un plato y las noches. Toquebook lo adelanta si la ficha dice que se conserva y deja el resto para esa noche.",
 "Plan": "Plan",
 "Print labels": "Imprimir etiquetas",
+"Choose the dishes of the week": "Elige los platos de la semana",
 "Ready in the fridge": "Listo en la nevera",
 "Ready. If you serve it hot, reheat to 75 °C all through": "Listo. Si lo sirves caliente, recaliéntalo a 75 °C en el centro",
 "Removed from my week": "Quitado de mi semana",

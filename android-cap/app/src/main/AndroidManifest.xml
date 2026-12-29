@@ -30,6 +30,8 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- press and hold the icon: my week, shopping list, find a recipe -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -72,6 +74,14 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
+        <receiver android:name=".WeekWidget" android:exported="false" android:label="@string/short_week">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/week_widget" />
+        </receiver>
         <receiver android:name=".TimerReceiver" android:exported="false" />
         <receiver android:name=".ReminderReceiver" android:exported="false" />
     </application>

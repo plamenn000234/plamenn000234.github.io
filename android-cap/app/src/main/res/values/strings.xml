@@ -5,4 +5,14 @@
     <string name="package_name">app.chefsheet</string>
     <string name="custom_url_scheme">app.chefsheet</string>
     <string name="share_recipe">Add to Toquebook</string>
+    <string name="short_week">My week</string>
+    <string name="short_list">Shopping list</string>
+    <string name="short_find">Find a recipe</string>
+    <string name="widget_none">Open the app to see your dinners here</string>
+    <string name="widget_about">What is for dinner today and what is still to buy</string>
+    <string name="widget_x_head">Today</string>
+    <string name="widget_x_dish">Beef goulash</string>
+    <string name="widget_x_sub">Ready in the fridge</string>
+    <string name="widget_x_left">5 left to buy</string>
+    <string name="widget_x_items">Onions 600 g, red peppers, sour cream</string>
 </resources>

@@ -13,10 +13,10 @@ import { replan } from "./remind";
 
 export const blankWeek = (people = 2): WeekPlan => ({ start: nextSunday(), people, items: [], done: [] });
 /** Every change of the week plans its reminders again. */
-let watch: (() => void) | null = null;
-/** The shared list listens here for changes of the week. */
-export const onWeek = (f: () => void) => { watch = f; };
-class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); watch?.(); } }
+const watch: (() => void)[] = [];
+/** The shared list and the Android widget listen here for changes of the week. */
+export const onWeek = (f: () => void) => { watch.push(f); };
+class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); for (const f of watch) f(); } }
 export const wk = new Week(KEYS.week, blankWeek());
 if (!wk.v || !Array.isArray(wk.v.items) || !/^\d{4}-\d{2}-\d{2}$/.test(wk.v.start || "")) wk.set(blankWeek());
 if (!Array.isArray(wk.v.done)) wk.v.done = [];

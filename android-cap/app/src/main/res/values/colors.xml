@@ -2,4 +2,9 @@
     <color name="brand">#E2552B</color>
     <color name="bg">#EBEDEF</color>
     <color name="ic_bg">#E2552B</color>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_ink">#1C1F23</color>
+    <color name="widget_muted">#5B6168</color>
+    <color name="widget_accent">#B8431D</color>
+    <color name="widget_strip">#F1F2F3</color>
 </resources>

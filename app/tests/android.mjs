@@ -344,6 +344,25 @@ await test("Google Play Services restarts while the app opens: the app stays", a
   page = await connect(start());
 });
 
+// The widget is the real one, held by a small screen of the test APK (android-cap/app/src/debug) instead of a launcher.
+await test("the widget shows the dinner and the shopping, a tap opens the screen; the icon has shortcuts", async () => {
+  await page.evaluate(() => {
+    const d = new Date(), day = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify({ start: day, people: 2, items: [{ id: "7d679b2b", days: [1, 3], s: 1 }], own: ["Coffee"], done: [] })); location.hash = "#today"; location.reload();
+  });
+  await sleep(9000);
+  adb(`shell appwidget grantbind --package ${PKG} --user 0`);
+  const screen = async (file) => { adb(`shell am start -W -n ${PKG}/.WidgetTest`); await sleep(2500); adb("shell uiautomator dump /sdcard/u.xml"); const x = adb("shell cat /sdcard/u.xml"); adb("shell screencap -p /sdcard/w.png"); adb("pull /sdcard/w.png cap-shots/" + file); return x; };
+  const at = (x, id) => { const m = x.match(new RegExp(`resource-id="${PKG}:id/${id}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`)); check(m, "no " + id + " in the widget"); return `${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`; };
+  const tap = async (p, want) => { adb("shell input tap " + p); for (let i = 0; i < 25; i++) { await sleep(1000); try { if (want.test(await page.evaluate(() => location.hash))) return; } catch { /* the page is loading */ } } throw new Error("the tap did not open " + want); };
+  let x = await screen("widget-light.png");
+  check(/text="Cooking day"/.test(x) && /goulash/i.test(x) && /\d+ left to buy/.test(x), "wrong words: " + [...x.matchAll(/text="([^"]+)"/g)].map((m) => m[1]).join(" | ").slice(0, 300));
+  await tap(at(x, "w_buy"), /^#week\?v=2/);
+  adb("shell cmd uimode night yes"); await sleep(1500); x = await screen("widget-dark.png"); adb("shell cmd uimode night no");
+  await tap(at(x, "w_day"), /^#(r-|h-|week)/);
+  const sc = adb("shell dumpsys shortcut"); for (const id of ["list", "week", "find"]) check(new RegExp(`id=${id}\\b`).test(sc), "no shortcut " + id);
+});
+
 await test("screenshots to look at (orange status bar, light bottom)", async () => {
   await page.screenshot({ path: "cap-shots/final.png" });
   adb("shell screencap -p /sdcard/full.png"); adb("pull /sdcard/full.png cap-shots/full-screen.png");
