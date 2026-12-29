@@ -17,6 +17,9 @@
   import { BASE, SET_DAYS, clock, fill, ingText, loc, session, sizeNote, type HomeDish } from "../core/home";
   import { fitSet, pickIds } from "../core/eat";
   import { router } from "../core/router.svelte";
+  import { voice, type Said } from "../core/voice.svelte";
+  import { SvelteSet } from "svelte/reactivity";
+  import { untrack } from "svelte";
   let { id = "" }: { id?: string } = $props();
   home.load().catch(() => {});
   // #session-h:chicken-soup?p=4: one home dish by itself, straight from its card
@@ -51,6 +54,17 @@
   const ready = $derived(new Date(now + (S.total - (cur?.at ?? 0)) * 6e4).toLocaleTimeString(dloc(), { hour: "2-digit", minute: "2-digit" }));
   const cooking = $derived(i >= 0 && i < S.jobs.length);
   $effect(() => { if (!cooking) return; const off = keepAwake(); document.documentElement.classList.add("stepping"); return () => { off(); document.documentElement.classList.remove("stepping"); }; });
+  const ticks = new SvelteSet<string>();
+  const tick = (k: string) => { if (!ticks.delete(k)) ticks.add(k); };
+  // read aloud: the dish when there are several, the step, then its amounts
+  const read = () => {
+    if (!cur) return; const l = lang.v === "es" ? "es" : "en", h = list[cur.dish].h, c = cur;
+    const amounts = step(c)[4].filter((k) => !ticks.has(i + ":" + k)).map((k) => { const x = h.i[k]; return loc([x[5], x[6]], lang.v) + ", " + ingText(x, list[c.dish].p / BASE, lang.v)[0]; });
+    const say: Said[] = [[(one ? "" : name(c) + ". ") + txt(c), l]]; if (amounts.length) say.push([amounts.join(". ") + ".", l]);
+    voice.say(say);
+  };
+  $effect(() => { void i; if (voice.on && cooking) untrack(read); });
+  $effect(() => () => voice.stop());
   function done(timer: boolean) {
     if (!cur) return; haptic(12);
     // this dish goes on: its timer that has rung is dealt with
@@ -77,9 +91,9 @@
   {:else if cur}{@const s = step(cur)}
     {#key i}<section class="ticket hang stay nowt">
       {#if free > 4}<p class="free"><Icon name="timer" size={18} />{tx("Free for about")} {minText(free)}. {tx("Then:")}</p>{/if}
-      <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b></div>
+      <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b>{#if voice.can}<button class="vo" aria-pressed={voice.on} aria-label={tx("Read the steps aloud")} onclick={() => voice.toggle()}><Icon name="voice" size={20} /></button>{/if}</div>
       <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
-      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}<li><span>{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></li>{/each}</ul>{/if}
+      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}{@const on = ticks.has(i + ":" + k)}<li><button aria-pressed={on} onclick={() => tick(i + ":" + k)}><span>{#if on}<Icon name="check" size={16} />{/if}{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></button></li>{/each}</ul>{/if}
       {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withUS(heat(i) + " °C")}</p>{/if}
       {#if cur.wait >= 3}<button class="un nt" onclick={() => done(false)}>{tx("Done, no timer")}</button>{/if}
       <div class="ab">{#if i > 0}<button class="bs" aria-label={tx("Step back")} onclick={() => set(i - 1)}><Icon name="back" size={22} /></button>{/if}{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}</div>
@@ -107,7 +121,9 @@
   ul, ol { list-style: none; margin: 0; padding: 0; } img { object-fit: contain; }
   .st0 li { display: flex; align-items: center; gap: 12px; padding: 4px 0; box-shadow: inset 0 -1px 0 var(--line); } .st0 li span { display: grid; } .st0 li b { font: 600 17px/1.25 var(--f-display); } small { color: var(--muted); font-size: 13.5px; } .st0 :global(.btn), .ab :global(.btn) { min-height: 54px; font-size: 16.5px; }
   .free { display: flex; align-items: center; gap: 8px; color: var(--ok); font-weight: 600; } .who { display: flex; align-items: center; gap: 10px; margin: -6px 0 -8px; } .who b { font: 800 25px/1 var(--f-mark); }
-  .big { font-size: 21px; line-height: 1.42; } .use { box-shadow: inset 0 1px 0 var(--line); } .use li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); font-size: 16px; } .use b { white-space: nowrap; } .use small { font-weight: 500; }
+  .big { font-size: 21px; line-height: 1.42; } .use { box-shadow: inset 0 1px 0 var(--line); } .use li { box-shadow: inset 0 -1px 0 var(--line); } .use button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-align: left; }
+  .use button span { display: inline-flex; align-items: center; gap: 8px; } .use button[aria-pressed="true"] { opacity: .62; text-decoration: line-through; }
+  .vo { margin-left: auto; flex: none; width: 46px; height: 46px; border: 0; border-radius: var(--r-c); display: grid; place-items: center; background: none; color: inherit; box-shadow: inset 0 0 0 1.5px var(--line); } .vo[aria-pressed="true"] { background: var(--tk-ink, #1C1F23); color: #fff; box-shadow: none; } .use b { white-space: nowrap; } .use small { font-weight: 500; }
   .heat { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
   /* the next step is always in reach: the row sticks to the bottom of the screen while the ticket is longer than it */
   .ab { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; margin: -6px -20px -22px; padding: 10px 20px calc(var(--sab) + 14px); background: var(--surface); box-shadow: 0 -1px 0 var(--line); } .ab :global(.btn.pri) { flex: 1 1 auto; min-width: 0; } .bs { flex: none; width: 54px; min-height: 54px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); }

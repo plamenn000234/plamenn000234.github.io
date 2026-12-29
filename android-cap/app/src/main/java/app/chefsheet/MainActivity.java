@@ -67,6 +67,7 @@ public class MainActivity extends BridgeActivity {
 
     byte[] pendingBytes;
     ActivityResultLauncher<Intent> saveLauncher;
+    Speaker speaker;
 
     @SuppressLint({"AddJavascriptInterface", "SetJavaScriptEnabled"})
     @Override
@@ -265,6 +266,24 @@ public class MainActivity extends BridgeActivity {
         try { return HOST.equals(Uri.parse(page).getHost()); } catch (Exception e) { return false; }
     }
 
+    Speaker speaker() {
+        if (speaker == null) speaker = new Speaker(this, () -> bridge.getWebView().evaluateJavascript("window.chefsheetVoice && window.chefsheetVoice()", null));
+        return speaker;
+    }
+
+    // a voice that goes on after the app is put away has nobody to stop it
+    @Override
+    public void onStop() {
+        if (speaker != null) speaker.hush();
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroy() {
+        if (speaker != null) speaker.close();
+        super.onDestroy();
+    }
+
     class Bridge {
         /** The app calls this once it has started. The app is built in, so there is nothing to repair here. */
         @JavascriptInterface
@@ -380,6 +399,16 @@ public class MainActivity extends BridgeActivity {
                 });
             });
         }
+
+        /** Reads a sentence aloud after the ones before it, in "en" or "es"; hush() stops and forgets the rest. */
+        @JavascriptInterface
+        public void speak(String text, String lang) {
+            if (!trusted()) return;
+            runOnUiThread(() -> speaker().speak(text, lang));
+        }
+
+        @JavascriptInterface
+        public void hush() { runOnUiThread(() -> { if (speaker != null) speaker.hush(); }); }
 
         @JavascriptInterface
         public void keepScreenOn(boolean on) {

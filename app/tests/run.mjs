@@ -1821,6 +1821,17 @@ await test("phones: a card shows grams on the first screen, a list has one searc
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("cook mode reads a step aloud, ticks stay with the place, a tap on Next goes on", async () => {
+  const p = await page({ init: () => { localStorage.setItem("bb-tour3", "1"); window.said = []; window.ChefsheetApp = { ready() {}, shell: () => 3, keepScreenOn() {}, speak: (t, l) => window.said.push(l + ":" + t), hush: () => window.said.push("-") }; } });
+  await p.goto(BASE + "#cook-93af688b?p=50"); await p.waitForSelector(".cook .use button"); assert(!(await p.evaluate(() => window.said)).some((x) => x !== "-"), "speaks before it is asked");
+  await p.click(".cook button[aria-label='Read the steps aloud']"); let s = (await p.evaluate(() => window.said)).join("|"); assert(/en:Cut the beef into 2\.5 centimetres cubes/.test(s) && /Beef chuck, 3 kilos/.test(s), s);
+  await p.locator(".cook .use button").first().click(); assert(await p.locator(".cook .use button").first().getAttribute("aria-pressed") === "true", "no tick");
+  await p.click(".cook .nxt"); await p.waitForSelector("text=Step 2 of"); s = (await p.evaluate(() => window.said)).join("|"); assert(/Red wine, 1\.5 kilos/.test(s), s);
+  await p.reload(); await p.waitForSelector("text=Step 2 of"); await p.click(".cook .pv"); assert(await p.locator(".cook .use button").first().getAttribute("aria-pressed") === "true", "the tick is lost"); await noHScroll(p);
+  await p.click(".cook button[aria-label='Read the steps aloud']"); const n = await p.evaluate(() => window.said.length); await p.click(".cook .nxt"); assert(!(await p.evaluate((k) => window.said.slice(k), n)).some((x) => x !== "-"), "speaks when off");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("home dish: Cook opens step 1 for the chosen portions and ends with how to serve", async () => {
   const p = await page({ vp: { width: 360, height: 780 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".bar");
   await p.click(".bar button[aria-label*='ore']"); await p.click(".do a:has-text('Cook')"); await p.waitForSelector("h1:has-text('Step 1')"); assert(/#session-h:goulash\?p=5/.test(p.url()), p.url()); await noHScroll(p);

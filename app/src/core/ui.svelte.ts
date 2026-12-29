@@ -3,7 +3,7 @@ import { Persisted, KEYS } from "./store.svelte";
 import { fuego, type Cue } from "./fuego.svelte";
 import { t as tx } from "./i18n.svelte";
 
-declare global { interface Window { ChefsheetApp?: any; webkitAudioContext?: any } }
+declare global { interface Window { ChefsheetApp?: any; chefsheetVoice?: () => void; webkitAudioContext?: any } }
 export const native = () => !!window.ChefsheetApp;
 /** The Android app 3.1+ (Capacitor): the whole app and every tech card are built in, so no offline worker is needed. */
 export const builtIn = () => !!(window as any).Capacitor?.isNativePlatform?.();
