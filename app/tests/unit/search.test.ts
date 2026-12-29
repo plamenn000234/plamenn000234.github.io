@@ -2,7 +2,8 @@
 import { describe, it, expect, vi } from "vitest";
 vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, KEYS: {} }));
 (globalThis as any).location = { href: "https://app.toquebook.app/v3/" };
-const { queryAlts } = await import("../../src/core/catalog");
+const { queryAlts, pickMatch } = await import("../../src/core/catalog");
+const { esStart, enToEs, esToEn, relax, wantsIdeas, potWords } = await import("../../src/core/plainSearch");
 const has = (q: string, alt: string) => queryAlts(q).some((toks) => toks.join(" ") === alt);
 
 describe("search synonyms", () => {
@@ -17,4 +18,58 @@ describe("search synonyms", () => {
   it("keeps the query as typed first", () => {
     expect(queryAlts("parmesan foam")[0]).toEqual(["parmesan", "foam"]);
   });
+  it("a Spanish word is not a slip of an English one", () => { for (const q of ["lasaña", "macarrones", "galletas"]) expect(queryAlts(q)[0][0]).toMatch(/^(lasana|macarrone|galleta)/); expect(has("ternera guisada", "beef stew")).toBe(true); });
+  it("reads tomatoe and potatoe as one tomato, one potato", () => {
+    expect(queryAlts("tomatoe soup")[0]).toEqual(["tomato", "soup"]);
+    expect(queryAlts("potatoes")[0]).toEqual(["potato"]);
+  });
+});
+
+describe("how people at home type", () => {
+  it("leaves out the evening, the pot and the wallet", () => {
+    expect(relax("Air fryer chicken")).toBe("chicken");
+    expect(relax("one pot pasta")).toBe("pasta");
+    expect(relax("healthy lunch")).toBe("");
+    expect(relax("cena rápida")).toBe("");
+    expect(relax("chicken")).toBeNull();
+  });
+  it("knows when any dinner will do", () => {
+    for (const q of ["easy dinner", "meal prep", "30 minute meals", "cena para dos"]) expect(wantsIdeas(q)).toBe(true);
+    for (const q of ["chicken dinner", "quick", "dinner rolls"]) expect(wantsIdeas(q)).toBe(false);
+    expect(potWords("sheet pan chicken")).toBe(true);
+    expect(potWords("pan-roasted cod")).toBe(false);
+  });
+  it("reads Spanish food words and leaves the rest alone", () => {
+    expect(esToEn("arroz con pollo")).toBe("rice chicken");
+    expect(esToEn("tortilla de patatas")).toBe("spanish omelette");
+    expect(esToEn("camarones")).toBe("prawn");
+    for (const q of ["gazpacho", "pan", "chicken with rice", "crème brûlée"]) expect(esToEn(q)).toBe(q);
+    expect(has("ensalada", "ensalada")).toBe(true); expect(has("ensalada", "salad")).toBe(true);
+  });
+  it("does not look for 'and' in sandwich", () => expect(has("chicken and rice", "chicken rice")).toBe(true));
+});
+
+describe("what is in the fridge", () => {
+  it("reads Spanish from the first letters", () => {
+    expect(esStart("poll")).toBe("chicken"); expect(esStart("pan")).toBe("bread"); expect(esStart("carne picada")).toBe("mince"); expect(esStart("xyz")).toBe("");
+    expect(enToEs("chicken")).toBe("pollo"); expect(enToEs("tuna")).toBe("atún"); expect(enToEs("miso")).toBe("miso");
+  });
+  it("chicken is not its stock, potatoes are not sweet potatoes", () => {
+    const chicken = pickMatch("chicken"), rice = pickMatch("rice"), potato = pickMatch("potato"), mince = pickMatch("beef mince");
+    expect(chicken("Chicken thighs")).toBe(true); expect(chicken("Chicken stock")).toBe(false); expect(chicken("Chicken legs, skin-on")).toBe(true);
+    expect(rice("Basmati rice")).toBe(true); expect(rice("Rice vinegar")).toBe(false); expect(rice("Licorice")).toBe(false);
+    expect(potato("Floury potatoes")).toBe(true); expect(potato("Sweet potatoes")).toBe(false);
+    expect(mince("Beef mince, 5% fat")).toBe(true); expect(mince("Minced beef")).toBe(true); expect(mince("Beef chuck")).toBe(false);
+  });
+});
+
+describe("home dishes for a search", async () => {
+  const { homeHits } = await import("../../src/core/catalog"), d = (await import("../../src/core/sets.json")).default as any, all = Object.entries(d.r) as any;
+  const names = (q: string, l: "en" | "es" = "en") => homeHits(all, q, l).map((x) => d.r[x.id]);
+  it("another name or a slip", () => { expect(names("ternera guisada", "es").length).toBeGreaterThan(0); expect(names("lasagna")[0].n[0]).toMatch(/lasagne/i); expect(names("lasange")[0].n[0]).toMatch(/lasagne/i); expect(names("shrimp").length).toBe(names("prawn").length); });
+  it("vegan, vegetarian, without gluten", () => {
+    const v = names("vegan dinner"); expect(v.length).toBeGreaterThan(5); expect(v.every((h: any) => h.dt > 1)).toBe(true);
+    expect(names("vegetarian lasagne").every((h: any) => h.dt > 0)).toBe(true); expect(names("gluten free dinner").every((h: any) => !h.al.includes(1))).toBe(true);
+  });
+  it("an empty search gives everything", () => expect(names("").length).toBe(all.length));
 });

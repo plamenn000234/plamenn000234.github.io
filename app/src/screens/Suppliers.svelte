@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // Suppliers: name and phone. In the order list, "By supplier" groups products and opens WhatsApp or Viber.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -30,7 +30,7 @@
     <div class="row new"><input aria-label={tx("New supplier")} bind:value={name} placeholder={tx("New supplier, e.g. Metro")} maxlength="60" onkeydown={(e) => e.key === "Enter" && add()} /><input aria-label={tx("New supplier phone")} type="tel" bind:value={phone} placeholder={tx("Phone (optional)")} onkeydown={(e) => e.key === "Enter" && add()} />
       <button class="x add" aria-label={tx("Add supplier")} onclick={add}><Icon name="plus" size={18} /></button></div>
   </div>
-  {#if s.list.length}<p class="note">{linked} product{linked === 1 ? " has" : "s have"} {tx("a supplier.")}</p>{/if}
+  {#if s.list.length}<p class="note">{linked === 1 ? tx("1 product has a supplier.") : tf("{0} products have a supplier.", linked)}</p>{/if}
   <div class="acts" style="margin-top:16px"><Button href="#kitchen" kind="pri" icon="kitchen">{tx("Back to the order")}</Button></div>
 </div>
 <style>
@@ -38,7 +38,7 @@
   .row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 40px; gap: 8px; padding: 10px 12px; align-items: center; }
   .row input { min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 10px 12px; font-size: 15px; outline: none; }
   .row input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
-  .x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .x { width: 40px; height: 40px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; }
   .x.add { background: var(--pri); color: var(--pri-ink); }
   .note { margin-top: 10px; }
   /* phone: the name gets the whole first line, so "New supplier, e.g. Metro" is not cut off */

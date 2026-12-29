@@ -1,0 +1,353 @@
+#! More breakfasts, lunch-box food and sweets, 25.12.2026. Differences from the cards: NOTES.md
+%% @breakfast
+
+=== bircher | f55616da | jar | Swiss Bircher muesli with apple | Muesli suizo Bircher con manzana
+160 | 160 g | 5 | Rolled oats | Copos de avena | oats, rolled
+260 | 260 ml | 2 | Milk | Leche | milk
+150 | 150 g | 2 | Plain yoghurt | Yogur natural | yoghurt
+30 | 3 tbsp p | 5 | Raisins | Pasas | raisins +12
+30 | 1½ tbsp p | 5 | Honey | Miel
+180 | 1 large e | 3 | Apple | Manzana | apple
+10 | 2 tsp e | 3 | Lemon juice | Zumo de limón
+25 | 3 tbsp e | 5 | Hazelnuts | Avellanas | hazelnuts
+> 4+0 1,2,3,4,5 | Mix the oats, milk, yoghurt, raisins and honey in a box with a lid. Close it and leave it in the fridge overnight. | Mezcla la avena, la leche, el yogur, las pasas y la miel en un recipiente con tapa. Ciérralo y déjalo en la nevera toda la noche.
+@ Grate the apple with its skin, mix it with the lemon juice and stir it in. Loosen with a splash of milk and put the chopped hazelnuts on top. | Ralla la manzana con piel, mézclala con el zumo de limón e incorpórala. Aligera con un chorrito de leche y pon encima las avellanas picadas.
+
+=== crepes | d8f85537 | pan | Thin pancakes for the fridge or freezer | Crepes para la nevera o el congelador
+120 | 120 g p | 5 | Flour | Harina | wheat flour
+12 | 1 tbsp p | 5 | Sugar | Azúcar
+0.5 | 1 pinch p | 6 | Salt | Sal
+100 | 2 | 2 | Eggs | Huevos
+300 | 300 ml | 2 | Milk | Leche | milk
+25 | 2 tbsp | 2 | Butter | Mantequilla
+9 | 2 tsp p | 6 | Sunflower oil | Aceite de girasol
+> 6+30 1,2,3,4,5,6 | Whisk the flour, sugar and salt with the eggs and a third of the milk until there are no lumps. Whisk in the rest of the milk and the melted butter. Leave the batter in the fridge for 30 minutes. | Bate la harina, el azúcar y la sal con los huevos y un tercio de la leche hasta que no queden grumos. Añade el resto de la leche y la mantequilla derretida. Deja la masa en la nevera 30 minutos.
+> 18+0 7 | Heat a 24 cm pan and wipe it with a little oil. Pour in a small ladle of batter, tilt the pan to spread it and cook for about a minute on each side. Make {8} pancakes and stack them with baking paper between them. | Calienta una sartén de 24 cm y úntala con un poco de aceite. Echa un cucharón pequeño de masa, inclina la sartén para repartirla y cocina cerca de un minuto por cada lado. Haz {8} crepes y apílalas con papel de horno entre ellas.
+@ Two for each person. Warm them in a dry pan for half a minute on each side. | Dos por persona. Caliéntalas en una sartén seca medio minuto por cada lado.
++ Berries, yoghurt, or ham and cheese | Frutos rojos, yogur, o jamón y queso
+
+=== burritos | 996f55b1 | taco | Breakfast burritos with egg, chorizo and potato | Burritos de desayuno con huevo, chorizo y patata | fz30 | st48
+300 | 2 | 3 | Potatoes | Patatas | potatoes
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+160 | 160 g | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
+80 | 1 small | 3 | Onion | Cebolla
+400 | 8 | 2 | Eggs | Huevos
+2 | ¼ tsp p | 6 | Salt | Sal
+80 | 80 g | 2 | Cheddar, grated | Queso cheddar rallado | cheddar
+280 | 4 large | 5 | Large flour tortillas | Tortillas de trigo grandes | flour tortilla
+> 6+8 1 | Cut the potatoes into 1 cm cubes and boil them for 8 minutes, until just soft. Drain them and let them steam dry. | Corta las patatas en dados de 1 cm y hiérvelas 8 minutos, hasta que estén tiernas. Escúrrelas y deja que se sequen con su vapor.
+> 10+0 ~ 2,3,4 | Fry the crumbled chorizo and the diced onion in the oil for 8 minutes, until the chorizo is cooked through. Add the potatoes and fry until the edges are crisp. Lift everything out. | Fríe el chorizo desmenuzado y la cebolla en dados en el aceite 8 minutos, hasta que el chorizo esté bien hecho. Añade las patatas y fríe hasta que los bordes estén crujientes. Sácalo todo.
+> 4+0 5,6 | Beat the eggs with the salt and scramble them in the same pan over low heat until fully set. | Bate los huevos con la sal y revuélvelos en la misma sartén a fuego bajo hasta que cuajen del todo.
+> 8+0 7,8 | Let the filling cool for a few minutes. Divide the eggs, potatoes and cheese between the tortillas, fold in the sides and roll them up tight. Wrap each one in foil and put them in the fridge or freezer. | Deja que el relleno se temple unos minutos. Reparte el huevo, las patatas y el queso en las tortillas, dobla los lados y enróllalas apretadas. Envuelve cada una en papel de aluminio y guárdalas en la nevera o el congelador.
+@ Take off the foil and microwave for 2 to 3 minutes, turning once, or heat in the oven at 180 °C for 20 minutes in the foil, until steaming in the middle. Thaw frozen ones in the fridge overnight. | Quita el papel y caliéntalos en el microondas 2 o 3 minutos, dándoles la vuelta, o en el horno a 180 °C 20 minutos con el papel, hasta que humeen por el centro. Los congelados, descongélalos en la nevera durante la noche.
++ Tomato salsa, lime | Salsa de tomate, lima
+
+=== cheesemuffins | f9e39f31 | teastand | Cheddar and courgette muffins | Muffins de cheddar y calabacín | st72
+140 | 1 small | 3 | Courgette (zucchini) | Calabacín | courgette
+2.5 | ½ tsp p | 6 | Salt | Sal
+160 | 160 g p | 5 | Flour | Harina | wheat flour
+7 | 1½ tsp p | 5 | Baking powder | Levadura química | baking powder
+50 | 1 | 2 | Egg | Huevo | eggs
+120 | 120 ml | 2 | Milk | Leche | milk
+45 | 3 tbsp | 2 | Butter | Mantequilla
+5 | 1 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+90 | 90 g | 2 | Cheddar, grated | Queso cheddar rallado | cheddar
+25 | 2 | 3 | Spring onions | Cebolletas | spring onion
+12 | 4 tsp | 5 | Pumpkin or sunflower seeds | Pipas de calabaza o girasol | pumpkin seeds
+> 8+0 1,2 | Heat the oven to 190 °C. Grate the courgette, mix it with the salt and squeeze out as much water as you can. | Calienta el horno a 190 °C. Ralla el calabacín, mézclalo con la sal y apriétalo para sacarle toda el agua que puedas.
+> 6+0 3,4,5,6,7,8,9,10 | Mix the flour and baking powder. Whisk the egg, milk, melted butter and mustard and stir them in, only until you see no dry flour. Fold in the courgette, spring onions and most of the cheddar. | Mezcla la harina y la levadura. Bate el huevo, la leche, la mantequilla derretida y la mostaza y añádelos, solo hasta que no se vea harina seca. Incorpora el calabacín, las cebolletas y casi todo el cheddar.
+> 3+22 o190 9,11 | Fill {8} paper cases and put the rest of the cheddar and the seeds on top. Bake for 22 minutes, until a skewer comes out clean. | Llena {8} moldes de papel y pon encima el resto del cheddar y las pipas. Hornea 22 minutos, hasta que un palillo salga limpio.
+@ Two for each person. They taste best warm: 5 minutes in the oven at 160 °C. | Dos por persona. Templados saben mejor: 5 minutos en el horno a 160 °C.
+
+=== breakfastbeans | 71aa7300 | bowlfood | Baked beans in tomato sauce | Alubias en salsa de tomate para el desayuno
+80 | 1 small | 3 | Onion | Cebolla
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+220 | 220 g | 5 | Tomato passata | Tomate triturado (passata)
+16 | 4 tsp p | 5 | Sugar | Azúcar
+10 | 2 tsp p | 6 | Cider vinegar | Vinagre de sidra
+2.5 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce
+3 | ½ tsp p | 6 | Salt | Sal
+480 | 2 can d | 5 | Cannellini beans | Alubias blancas | white beans, cooked
+> 8+0 1,2 | Chop the onion fine and cook it in the oil for 6 minutes, until soft but not brown. | Pica fina la cebolla y cocínala en el aceite 6 minutos, hasta que esté blanda pero sin dorarse.
+> 3+10 3,4,5,6,7 | Add the passata, sugar, vinegar, paprika, salt and {80 ml} water. Simmer for 10 minutes and blend until smooth. | Añade el tomate, el azúcar, el vinagre, el pimentón, la sal y {80 ml} de agua. Cuece a fuego suave 10 minutos y tritura hasta que quede fino.
+> 2+15 8 | Stir in the drained beans and simmer for 15 minutes, until the sauce clings to them. Taste: a little more vinegar or sugar puts it right. | Añade las alubias escurridas y cuece a fuego suave 15 minutos, hasta que la salsa se pegue a ellas. Prueba: un poco más de vinagre o de azúcar lo equilibra.
+@ Reheat until steaming all through, with a spoonful of water if they are thick. | Recaliéntalas hasta que humeen por completo, con una cucharada de agua si están espesas.
++ Toast, eggs | Tostadas, huevos
+
+=== berrycompote | c925d589 | jar | Berry compote for yoghurt and porridge | Compota de frutos rojos para yogur y gachas
+400 | 400 g | 3 | Frozen mixed berries | Frutos rojos congelados | berries, mixed
+50 | 4 tbsp p | 5 | Sugar | Azúcar
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+8 | 1 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+> 6+0 1,2,3 | Bring the berries, sugar and lemon juice slowly to the boil in a small pan. | Lleva despacio a ebullición los frutos rojos, el azúcar y el zumo de limón en un cazo.
+> 3+0 4 | Mix the cornflour with {2 tbsp} cold water, stir it into the berries and boil for a minute, until glossy. Taste and add lemon juice if it is too sweet. | Disuelve la maicena en {2 tbsp} de agua fría, añádela a la fruta y hierve un minuto, hasta que brille. Prueba y añade limón si está muy dulce.
+> 1+0 | Spread it in a wide dish so it cools quickly, then put it in the fridge in a clean jar. | Extiéndela en una fuente ancha para que se enfríe rápido y guárdala en la nevera en un tarro limpio.
+@ Cold or warm, about 3 tablespoons for each person. Use a clean spoon every time. | Fría o templada, unas 3 cucharadas por persona. Usa siempre una cuchara limpia.
++ Yoghurt, porridge or pancakes | Yogur, gachas o crepes
+
+=== shakshuka | 5e4b17fc | pan | Shakshuka, eggs in tomato and pepper sauce | Shakshuka, huevos en salsa de tomate y pimiento | st72 | fz90
+160 | 1 large | 3 | Onion | Cebolla
+200 | 1 large | 3 | Red pepper | Pimiento rojo | red pepper
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+16 | 4 clove | 3 | Garlic | Ajo
+3 | 1½ tsp p | 6 | Smoked paprika | Pimentón ahumado
+2 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
+0.5 | 1 pinch p | 6 | Chilli flakes | Copos de chile
+800 | 2 can | 5 | Chopped tomatoes | Tomate troceado
+30 | 2 tbsp p | 5 | Tomato paste | Concentrado de tomate
+6 | 1 tsp p | 6 | Salt | Sal
+400 | 8 e | 2 | Eggs | Huevos
+80 | 80 g e | 2 | Feta | Queso feta | feta
+10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 12+0 1,2,3 | Dice the onion and pepper and cook them in the oil over medium heat for 8 minutes, until soft. | Corta en dados la cebolla y el pimiento y cocínalos en el aceite a fuego medio 8 minutos, hasta que estén blandos.
+> 1+0 4,5,6,7 | Add the crushed garlic, paprika, cumin and chilli flakes and stir for half a minute. | Añade el ajo majado, el pimentón, el comino y los copos de chile y remueve medio minuto.
+> 2+20 8,9,10 | Add the tomatoes, tomato paste and salt and simmer for 20 minutes, until thick. The sauce keeps in the fridge or freezer, the eggs go in on the day. | Añade el tomate, el concentrado y la sal y cuece a fuego suave 20 minutos, hasta que espese. La salsa se guarda en la nevera o el congelador; los huevos se ponen en el día.
+@ Bring the sauce to the boil in a wide pan. Make 2 hollows for each person, crack in the eggs, cover and cook on low heat for 6 minutes, until the whites are set. Finish with feta and parsley. | Lleva la salsa a ebullición en una sartén ancha. Haz 2 huecos por persona, casca los huevos dentro, tapa y cocina a fuego bajo 6 minutos, hasta que cuajen las claras. Termina con feta y perejil.
++ Crusty bread or pitta | Pan de corteza o pan de pita
+! For pregnant women, small children and older people cook the yolks until firm, unless your eggs are safe to eat runny where you live. | Para embarazadas, niños pequeños y personas mayores, cuaja también las yemas, salvo que en tu país los huevos se puedan comer poco hechos.
+
+=== strata | 33094fcf | bread | Bread bake with sausage, spinach and cheese | Pudin salado de pan con salchicha, espinacas y queso
+260 | 260 g | 5 | Sourdough bread | Pan de masa madre
+200 | 3 | 0 | Pork sausages | Salchichas frescas de cerdo | pork sausages +1,12
+80 | 1 small | 3 | Onion | Cebolla
+100 | 100 g | 3 | Spinach | Espinacas
+200 | 4 | 2 | Eggs | Huevos
+330 | 330 ml | 2 | Milk | Leche | milk
+5 | 1 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+2.5 | ½ tsp p | 6 | Salt | Sal
+100 | 100 g | 2 | Gruyère or cheddar, grated | Queso gruyer o cheddar rallado | gruyere
+10 | 2 tsp | 2 | Butter | Mantequilla
+> 12+0 2,3,4 | Take the sausages out of their skins. Fry the meat in crumbs with the chopped onion for 8 minutes, until no pink is left. Add the spinach and stir until it wilts. | Quita la piel a las salchichas. Fríe la carne desmenuzada con la cebolla picada 8 minutos, hasta que no quede nada rosado. Añade las espinacas y remueve hasta que se ablanden.
+> 6+20 1,5,6,7,8,9,10 | Cut the bread into 3 cm cubes. Butter a 20 × 20 cm dish and layer the bread, sausage and cheese. Whisk the eggs, milk, mustard and salt, pour them over, press the bread down and leave it in the fridge for 20 minutes. | Corta el pan en dados de 3 cm. Unta con mantequilla una fuente de 20 × 20 cm y pon capas de pan, salchicha y queso. Bate los huevos, la leche, la mostaza y la sal, viértelos por encima, aprieta el pan y déjalo en la nevera 20 minutos.
+> 1+30 o180 | Cover with foil and bake at 180 °C for 30 minutes. | Tapa con papel de aluminio y hornea a 180 °C 30 minutos.
+> 1+20 o180 | Take off the foil and bake for 20 minutes more, until puffed, golden and 75 °C in the middle. Cut it into {4} pieces. | Quita el papel y hornea 20 minutos más, hasta que esté hinchado, dorado y a 75 °C en el centro. Córtalo en {4} trozos.
+@ Reheat in the oven at 180 °C for about 15 minutes, covered, until steaming all through. | Recaliéntalo en el horno a 180 °C unos 15 minutos, tapado, hasta que humee por completo.
++ Tomato salad or leaves | Ensalada de tomate o de hojas
+
+=== lentilsalad | 5c6a729f | bento | Lentil salad with lemon and parsley | Ensalada de lentejas con limón y perejil | st48
+250 | 250 g | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
+0.5 | 1 leaf p | 6 | Bay leaf | Hoja de laurel
+55 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+45 | 1 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
+4 | 1 clove | 3 | Garlic | Ajo
+2 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
+6 | 1 tsp p | 6 | Salt | Sal
+100 | 1 | 3 | Red onion | Cebolla morada
+20 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+250 | 250 g e | 3 | Cherry tomatoes | Tomates cherry
+> 3+25 1,2 | Rinse the lentils and simmer them with the bay leaf in plenty of water for 25 minutes, until soft but whole. Drain them and take out the bay leaf. | Lava las lentejas y cuécelas a fuego suave con el laurel en mucha agua 25 minutos, hasta que estén tiernas pero enteras. Escúrrelas y quita el laurel.
+> 5+0 ~ 3,4,5,6,7 | Whisk the oil, lemon zest and juice, grated garlic, cumin and salt. | Bate el aceite, la piel y el zumo de limón, el ajo rallado, el comino y la sal.
+> 6+0 ~~ 8,9 | Toss the warm lentils with the dressing, they take in more flavour now than when cold. Let them cool, then add the thinly sliced onion and the chopped parsley. | Mezcla las lentejas templadas con el aliño: ahora toman más sabor que frías. Deja que se enfríen y añade la cebolla en láminas finas y el perejil picado.
+@ Add the halved tomatoes. Eat it cold or at room temperature, but not after more than 2 hours out of the fridge. | Añade los tomates por la mitad. Cómela fría o a temperatura ambiente, pero no después de más de 2 horas fuera de la nevera.
++ Feta or a boiled egg, bread | Feta o un huevo cocido, pan
+
+=== barleysalad | 17d3b825 | bento | Pearl barley salad with roast squash and feta | Ensalada de cebada con calabaza asada y feta | st48
+200 | 200 g | 5 | Pearl barley | Cebada perlada
+500 | 500 g | 3 | Butternut squash | Calabaza cacahuete | butternut squash
+60 | 4½ tbsp p | 6 | Olive oil | Aceite de oliva
+20 | 1½ tbsp | 3 | Lemon juice | Zumo de limón
+10 | 1½ tsp p | 5 | Honey | Miel
+5 | 1 tsp p | 6 | Salt | Sal
+120 | 120 g e | 2 | Feta | Queso feta | feta
+70 | 70 g e | 3 | Pomegranate seeds | Granos de granada | pomegranate seeds
+60 | 60 g e | 3 | Rocket | Rúcula | rocket
+> 2+35 1 | Simmer the barley in plenty of salted water for 35 minutes, until tender. Drain it well. | Cuece la cebada a fuego suave en mucha agua con sal 35 minutos, hasta que esté tierna. Escúrrela bien.
+> 8+25 ~ o200 2,3 | Heat the oven to 200 °C. Peel the squash and cut it into 2 cm cubes. Toss it with a third of the oil and roast for 25 minutes, until brown at the edges. | Calienta el horno a 200 °C. Pela la calabaza y córtala en dados de 2 cm. Mézclala con un tercio del aceite y ásala 25 minutos, hasta que se doren los bordes.
+> 5+0 ~~ 3,4,5,6 | Whisk the rest of the oil with the lemon juice, honey and salt. Mix it into the barley and squash, spread them out to cool and put them in the fridge. | Bate el resto del aceite con el zumo de limón, la miel y la sal. Mézclalo con la cebada y la calabaza, extiéndelas para que se enfríen y guárdalas en la nevera.
+@ Put the crumbled feta, pomegranate seeds and rocket on top. | Pon encima el feta desmenuzado, los granos de granada y la rúcula.
+
+=== tortilla | 252112a0 | egg | Spanish potato omelette | Tortilla de patatas | st48
+600 | 600 g | 3 | Waxy potatoes | Patatas de carne firme | potato
+160 | 1 large | 3 | Onion | Cebolla
+75 | 80 ml p | 6 | Olive oil | Aceite de oliva
+300 | 6 | 2 | Eggs | Huevos
+5 | 1 tsp p | 6 | Salt | Sal
+> 10+25 1,2,3 | Peel the potatoes and cut them into 3 mm slices, slice the onion. Cook both in the oil in a 24 cm pan over low heat for 25 minutes. Cover, turn them now and then and keep them pale. | Pela las patatas y córtalas en rodajas de 3 mm; corta la cebolla en láminas. Cocínalas en el aceite en una sartén de 24 cm a fuego bajo 25 minutos. Tapa, dales la vuelta de vez en cuando y que no se doren.
+> 2+10 4,5 | Beat the eggs with the salt. Lift the potatoes out of the oil, mix them into the eggs and leave for 10 minutes. | Bate los huevos con la sal. Saca las patatas del aceite, mézclalas con los huevos y déjalas 10 minutos.
+> 10+0 | Pour everything back into the pan and cook on medium heat for 6 minutes. Put a plate on top, turn the omelette over, slide it back and cook for 3 minutes, until set all through. Cut it into {4} pieces. | Vuelve a echarlo todo en la sartén y cocina a fuego medio 6 minutos. Pon un plato encima, dale la vuelta, deslízala de nuevo y cocina 3 minutos, hasta que cuaje por dentro. Córtala en {4} trozos.
+@ Good cold, straight from the lunch box. Keep it in the fridge until you leave. | Está buena fría, directa del táper. Guárdala en la nevera hasta que salgas.
++ Bread, tomato salad | Pan, ensalada de tomate
+
+=== eggsalad | 195422b0 | egg | Egg salad for sandwiches | Ensalada de huevo para bocadillos | st48
+300 | 6 | 2 | Eggs | Huevos
+60 | 4 tbsp | 5 | Mayonnaise | Mayonesa | mayonnaise
+5 | 1 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+40 | 1 stick | 3 | Celery | Apio
+10 | 1 bunch | 4 | Chives | Cebollino
+5 | 1 tsp | 3 | Lemon juice | Zumo de limón
+2 | ¼ tsp p | 6 | Salt | Sal
+> 1+10 1 | Lower the eggs into boiling water and cook them for 10 minutes. Cool them at once under cold running water. | Mete los huevos en agua hirviendo y cuécelos 10 minutos. Enfríalos enseguida bajo el grifo de agua fría.
+> 8+0 1,2,3,4,5,6,7 | Peel the eggs and chop them roughly. Mix them with the mayonnaise, mustard, finely diced celery, chopped chives, lemon juice and salt. Put it in the fridge at once. | Pela los huevos y pícalos en trozos. Mézclalos con la mayonesa, la mostaza, el apio en daditos, el cebollino picado, el zumo de limón y la sal. Guárdala enseguida en la nevera.
+@ Fill the sandwich in the morning and carry it with an ice pack. | Rellena el bocadillo por la mañana y llévalo con un acumulador de frío.
++ Bread, lettuce, tomato | Pan, lechuga, tomate
+
+=== quiche | b39178c5 | khachapuri | Quiche Lorraine | Quiche Lorraine
+230 | 1 pc | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
+140 | 140 g | 0 | Smoked bacon | Beicon ahumado
+150 | 3 | 2 | Eggs | Huevos
+150 | 150 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+120 | 120 ml | 2 | Milk | Leche | milk
+0.5 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+1 | 1 pinch p | 6 | Salt | Sal
+60 | 60 g | 2 | Gruyère, grated | Gruyer rallado | gruyère
+> 5+15 o190 1 | Heat the oven to 190 °C. Line a 24 cm tin with the pastry and prick the base. Cover it with baking paper and dry beans and bake for 15 minutes. | Calienta el horno a 190 °C. Forra un molde de 24 cm con la masa y pincha el fondo. Cúbrelo con papel de horno y legumbres secas y hornea 15 minutos.
+> 8+0 ~ 2 | Cut the bacon into strips and fry it in a dry pan for 5 minutes, until it colours lightly. Drain off the fat. | Corta el beicon en tiras y fríelo en una sartén sin aceite 5 minutos, hasta que se dore un poco. Escurre la grasa.
+> 1+5 ~~ o190 | Take out the paper and beans and bake the base for 5 minutes more, until dry. | Quita el papel y las legumbres y hornea el fondo 5 minutos más, hasta que esté seco.
+> 4+35 o170 2,3,4,5,6,7,8 | Turn the oven down to 170 °C. Whisk the eggs, cream, milk, nutmeg and salt. Put the bacon and cheese in the case, pour the eggs over and bake for 35 minutes, until just set in the middle, 75 °C. | Baja el horno a 170 °C. Bate los huevos, la nata, la leche, la nuez moscada y la sal. Pon el beicon y el queso en la base, vierte el huevo y hornea 35 minutos, hasta que cuaje justo en el centro, a 75 °C.
+@ Eat it cold, or warm it in the oven at 160 °C for about 15 minutes. A microwave makes the pastry soft. | Cómela fría o caliéntala en el horno a 160 °C unos 15 minutos. En el microondas la masa se ablanda.
++ Green salad | Ensalada verde
+
+=== falafel | 46167829 | chickpea | Oven falafel with tahini sauce | Falafel al horno con salsa de tahini | fz30 | st48
+220 | 220 g | 5 | Dry chickpeas | Garbanzos secos | chickpeas, dry
+80 | 1 small | 3 | Onion | Cebolla
+12 | 3 clove | 3 | Garlic | Ajo
+15 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+12 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+3 | 1½ tsp p | 6 | Ground cumin | Comino molido | cumin
+2 | 1 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+5 | 1 tsp p | 6 | Salt | Sal
+1 | ¼ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+50 | 3 tbsp e | 5 | Tahini | Tahini
+25 | 1½ tbsp e | 3 | Lemon juice | Zumo de limón
+> 1+0 1 | The evening before, cover the dry chickpeas with three times as much cold water and leave them in the fridge overnight. Canned chickpeas do not work here, the balls fall apart. | La víspera, cubre los garbanzos secos con el triple de agua fría y déjalos en la nevera toda la noche. Los de bote no sirven aquí: las bolas se deshacen.
+> 10+0 1,2,3,4,5,6,7,8,9 | Drain the chickpeas well. Chop them in a food processor with the onion, garlic, herbs, cumin, coriander, salt and baking soda until they look like coarse wet sand and hold together when you squeeze them. | Escurre bien los garbanzos. Pícalos en el robot con la cebolla, el ajo, las hierbas, el comino, el cilantro molido, la sal y el bicarbonato hasta que parezcan arena gruesa húmeda y se mantengan unidos al apretarlos.
+> 10+0 10 | Shape {16} flat balls and brush them all over with the oil. Keep them raw in the fridge, or freeze them on a tray and then put them in a bag. | Forma {16} bolas aplastadas y píntalas enteras con el aceite. Guárdalas crudas en la nevera, o congélalas en una bandeja y después pásalas a una bolsa.
+@ Bake them at 200 °C for 25 minutes, turning once, until brown, crisp and 75 °C inside. Frozen ones go in as they are and need 5 minutes more. Whisk the tahini with the lemon juice, a pinch of salt and cold water until it runs off the spoon. | Hornéalos a 200 °C 25 minutos, dándoles la vuelta una vez, hasta que estén dorados, crujientes y a 75 °C por dentro. Los congelados van directos y necesitan 5 minutos más. Bate el tahini con el zumo de limón, una pizca de sal y agua fría hasta que caiga de la cuchara.
++ Pitta, tomato and cucumber, pickles | Pan de pita, tomate y pepino, encurtidos
+
+=== crunchychickpeas | d96872f3 | chickpea | Crunchy chickpeas with smoked paprika | Garbanzos crujientes con pimentón ahumado | kp72
+240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
+9 | 2 tsp p | 6 | Olive oil | Aceite de oliva
+2 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
+1 | ½ tsp p | 6 | Ground cumin | Comino molido | cumin
+2 | ¼ tsp p | 6 | Salt | Sal
+> 5+0 1 | Heat the oven to 200 °C. Drain the chickpeas and rub them very dry in a clean towel. Any water left keeps them soft. | Calienta el horno a 200 °C. Escurre los garbanzos y sécalos muy bien frotándolos con un paño limpio. Si queda agua, no se ponen crujientes.
+> 2+35 o200 2 | Toss them with the oil, spread them in one layer and roast for 35 minutes, shaking the tray every 10. Bite one: it has to be crunchy to the middle. | Mézclalos con el aceite, extiéndelos en una sola capa y ásalos 35 minutos, moviendo la bandeja cada 10. Muerde uno: tiene que estar crujiente hasta el centro.
+> 2+0 3,4,5 | Toss the hot chickpeas with the paprika, cumin and salt. Let them cool on the tray before you close them in a box. | Mezcla los garbanzos calientes con el pimentón, el comino y la sal. Deja que se enfríen en la bandeja antes de cerrarlos en una caja.
+@ A small handful for each person. If they went soft, 5 minutes in a hot oven bring the crunch back. | Un puñado pequeño por persona. Si se han ablandado, 5 minutos en el horno caliente les devuelven el crujiente.
+! Keep them in a closed box at room temperature. Whole crunchy chickpeas are not for children under five. | Guárdalos en una caja cerrada a temperatura ambiente. Los garbanzos enteros crujientes no son para niños menores de cinco años.
+
+%% @sweet
+
+=== pannacotta | 34f70f0c | platedsweet | Vanilla panna cotta with berries | Panna cotta de vainilla con frutos rojos
+5 | 3 leaf | 5 | Gelatine leaves | Hojas de gelatina | gelatine leaves
+260 | 260 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+140 | 140 ml | 2 | Milk | Leche | milk
+80 | 6½ tbsp p | 5 | Sugar | Azúcar
+4 | 1 tsp p | 5 | Vanilla extract | Extracto de vainilla | vanilla extract
+200 | 200 g | 3 | Frozen mixed berries | Frutos rojos congelados | berries, mixed
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+> 1+5 1 | Soak the gelatine in cold water for 5 minutes. | Remoja la gelatina en agua fría 5 minutos.
+> 7+0 1,2,3,4,5 | Heat the cream and milk with two thirds of the sugar and the vanilla until it steams, do not let it boil. Take it off the heat, squeeze out the gelatine and stir it in until it melts. | Calienta la nata y la leche con dos tercios del azúcar y la vainilla hasta que humee, sin que hierva. Retíralo del fuego, escurre la gelatina y remueve hasta que se disuelva.
+> 2+0 | Pour it into {4} glasses. When they are no longer hot, put them in the fridge for at least 4 hours. | Repártelo en {4} vasos. Cuando ya no estén calientes, mételos en la nevera al menos 4 horas.
+> 6+0 4,6,7 | Cook the berries with the rest of the sugar and the lemon juice for 5 minutes, until syrupy. Cool them and keep them in a closed jar. | Cuece los frutos rojos con el resto del azúcar y el zumo de limón 5 minutos, hasta que queden almibarados. Enfríalos y guárdalos en un tarro cerrado.
+@ Spoon the berries on top. | Pon los frutos rojos por encima.
+! Gelatine is made from pork or beef, so this is not vegetarian. Do not freeze it, it weeps. | La gelatina es de cerdo o de ternera, así que no es vegetariano. No la congeles: suelta agua.
+
+=== tiramisu | f2e31076 | coffee | Tiramisu without raw eggs | Tiramisú sin huevo crudo
+250 | 250 g | 2 | Mascarpone | Mascarpone | mascarpone
+60 | 6 tbsp | 5 | Icing sugar | Azúcar glas | icing sugar
+200 | 200 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+160 | 160 ml p | 6 | Strong coffee, cold | Café fuerte, frío | brewed coffee
+140 | 140 g | 5 | Ladyfinger biscuits | Bizcochos de soletilla | ladyfingers
+8 | 1 tbsp | 5 | Cocoa powder | Cacao en polvo | cocoa powder
+> 6+0 1,2,3 | Stir the cold mascarpone with the icing sugar until smooth. Whip the cream to soft peaks and fold it in. | Mezcla el mascarpone frío con el azúcar glas hasta que quede liso. Monta la nata a picos blandos e incorpórala.
+> 8+0 4,5 | Dip half the biscuits in the coffee, one second on each side, and lay them in a dish of about 18 × 18 cm. Spread half the cream over them and repeat. | Moja la mitad de los bizcochos en el café, un segundo por cada lado, y colócalos en una fuente de unos 18 × 18 cm. Extiende encima la mitad de la crema y repite.
+> 1+0 | Cover it and leave it in the fridge for at least 4 hours, better overnight. | Tápalo y déjalo en la nevera al menos 4 horas, mejor toda la noche.
+> 1+0 6 | Sift the cocoa over the top and cut it into {4} pieces. | Espolvorea el cacao por encima y córtalo en {4} trozos.
+@ Straight from the fridge. Thaw a frozen piece in the fridge overnight. | Recién sacado de la nevera. Descongela los trozos congelados en la nevera durante la noche.
+! Coffee: use decaffeinated for children. | Café: usa descafeinado para los niños.
+
+=== cheesecake | 225bd218 | cake | No-bake blueberry cheesecake | Tarta de queso y arándanos sin horno
+90 | 90 g | 5 | Digestive biscuits | Galletas digestive | digestive biscuits
+45 | 3 tbsp | 2 | Butter | Mantequilla
+280 | 280 g | 2 | Cream cheese | Queso crema | cream cheese
+50 | 5 tbsp | 5 | Icing sugar | Azúcar glas | icing sugar
+45 | 1 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
+120 | 120 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+150 | 150 g | 3 | Blueberries | Arándanos | blueberries
+18 | 1½ tbsp p | 5 | Sugar | Azúcar
+> 6+0 1,2 | Crush the biscuits, mix them with the melted butter and press them into a lined tin, 16 cm across. Put it in the fridge. | Tritura las galletas, mézclalas con la mantequilla derretida y aprieta la mezcla en un molde con papel de 16 cm. Mételo en la nevera.
+> 7+0 3,4,5,6 | Beat the cream cheese with the icing sugar, lemon zest and half the juice until smooth. Whip the cream until it holds its shape, fold it in and spread it over the base. | Bate el queso crema con el azúcar glas, la piel de limón y la mitad del zumo hasta que quede liso. Monta la nata hasta que mantenga la forma, incorpórala y extiéndelo sobre la base.
+> 7+0 5,7,8 | Simmer the blueberries with the sugar and the rest of the lemon juice for 6 minutes, until thick. Let them cool and spread them on top. | Cuece los arándanos con el azúcar y el resto del zumo de limón a fuego suave 6 minutos, hasta que espesen. Deja que se enfríen y extiéndelos por encima.
+> 1+0 | Leave it in the fridge for at least 6 hours before you cut it into {4} pieces. | Déjala en la nevera al menos 6 horas antes de cortarla en {4} trozos.
+@ Cut it with a knife dipped in hot water. | Córtala con un cuchillo mojado en agua caliente.
+! It stays softer than a cheesecake with gelatine, so keep it cold until you eat it. | Queda más tierna que una tarta con gelatina, así que mantenla fría hasta comerla.
+
+=== choccookies | d75d3034 | choco | Chocolate chip cookies | Galletas con trozos de chocolate
+60 | 4 tbsp | 2 | Butter | Mantequilla
+50 | 4 tbsp p | 5 | Brown sugar | Azúcar moreno
+25 | 2 tbsp p | 5 | Sugar | Azúcar
+18 | 1 | 2 | Egg yolk | Yema de huevo | egg yolk
+2 | ½ tsp p | 5 | Vanilla extract | Extracto de vainilla | vanilla extract
+85 | 85 g p | 5 | Flour | Harina | wheat flour
+1 | ¼ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+1 | 1 pinch p | 6 | Salt | Sal
+70 | 70 g | 5 | Dark chocolate | Chocolate negro | dark chocolate +6
+> 8+30 1,2,3,4,5,6,7,8,9 | Beat the soft butter with both sugars for 2 minutes, then beat in the yolk and vanilla. Stir in the flour, baking soda and salt, then the chocolate in small pieces. Chill the dough for 30 minutes. | Bate la mantequilla blanda con los dos azúcares 2 minutos y añade la yema y la vainilla. Incorpora la harina, el bicarbonato y la sal, y después el chocolate en trozos pequeños. Enfría la masa 30 minutos.
+> 4+12 o180 | Heat the oven to 180 °C. Roll {8} balls, set them well apart on a lined tray and bake for 12 minutes: the edges are set and the middle still soft. Leave them on the tray until firm. | Calienta el horno a 180 °C. Forma {8} bolas, ponlas separadas en una bandeja con papel y hornea 12 minutos: los bordes firmes y el centro todavía tierno. Déjalas en la bandeja hasta que tomen cuerpo.
+@ Two for each person. The raw balls freeze well for a month: bake them from frozen, 2 minutes longer. | Dos por persona. Las bolas crudas se congelan bien un mes: hornéalas sin descongelar, 2 minutos más.
+! Keep them in a closed box at room temperature. | Guárdalas en una caja cerrada a temperatura ambiente.
+
+=== cinnamonrolls | f810b23e | boule | Cinnamon rolls with cream cheese icing | Rollos de canela con crema de queso
+220 | 220 g p | 5 | Flour | Harina | wheat flour
+4 | 1 tsp | 5 | Dry yeast | Levadura seca de panadería | dry yeast
+25 | 2 tbsp p | 5 | Sugar | Azúcar
+3 | ½ tsp p | 6 | Salt | Sal
+100 | 100 ml | 2 | Milk | Leche | milk
+50 | 1 | 2 | Egg | Huevo | eggs
+60 | 4 tbsp | 2 | Butter | Mantequilla
+60 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno
+5 | 2 tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+50 | 50 g | 2 | Cream cheese | Queso crema | cream cheese
+35 | 3½ tbsp | 5 | Icing sugar | Azúcar glas | icing sugar
+> 12+60 1,2,3,4,5,6,7 | Mix the flour, yeast, sugar and salt. Add the lukewarm milk and the egg and knead for 8 minutes, working in a third of the soft butter at the end. The dough is soft and a little sticky. Cover it and leave it in a warm place for an hour, until doubled. | Mezcla la harina, la levadura, el azúcar y la sal. Añade la leche tibia y el huevo y amasa 8 minutos, incorporando al final un tercio de la mantequilla blanda. La masa es blanda y algo pegajosa. Tápala y déjala en un sitio cálido una hora, hasta que doble su tamaño.
+> 10+40 7,8,9 | Roll the dough into a rectangle of about 30 × 25 cm. Spread it with the rest of the butter and scatter over the brown sugar and cinnamon. Roll it up, cut {8} pieces, set them in a lined dish and let them rise for 40 minutes. | Estira la masa en un rectángulo de unos 30 × 25 cm. Úntala con el resto de la mantequilla y reparte el azúcar moreno y la canela. Enróllala, corta {8} trozos, ponlos en una fuente con papel y deja que suban 40 minutos.
+> 1+20 o180 | Bake at 180 °C for 20 minutes, until golden. | Hornea a 180 °C 20 minutos, hasta que se doren.
+> 4+0 10,11 | Beat the cream cheese with the icing sugar and spread it over the rolls while they are warm. | Bate el queso crema con el azúcar glas y extiéndelo sobre los rollos todavía templados.
+@ Two for each person. Warm them in the oven at 160 °C for 5 minutes. | Dos por persona. Caliéntalos en el horno a 160 °C 5 minutos.
+
+=== parkin | 94a9d7e5 | cake | Parkin, a sticky oat and ginger cake | Parkin, bizcocho húmedo de avena y jengibre | kp336
+60 | 4 tbsp | 2 | Butter | Mantequilla
+60 | 3 tbsp | 5 | Golden syrup or honey | Sirope dorado o miel | golden syrup
+35 | 1½ tbsp | 5 | Black treacle or molasses | Melaza | black treacle
+35 | 3 tbsp p | 5 | Brown sugar | Azúcar moreno
+80 | 80 g | 5 | Rolled oats | Copos de avena | oats, rolled
+80 | 80 g p | 5 | Flour | Harina | wheat flour
+4 | 1 tsp p | 5 | Baking powder | Levadura química | baking powder
+5 | 2 tsp p | 6 | Ground ginger | Jengibre molido | ground ginger
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+50 | 1 | 2 | Egg | Huevo | eggs
+30 | 2 tbsp | 2 | Milk | Leche | milk
+> 5+0 1,2,3,4 | Heat the oven to 150 °C. Melt the butter with the syrup, treacle and brown sugar over low heat, do not let it boil. | Calienta el horno a 150 °C. Derrite la mantequilla con el sirope, la melaza y el azúcar moreno a fuego bajo, sin que hierva.
+> 5+0 5,6,7,8,9,10,11 | Blend the oats to a coarse meal and mix them with the flour, baking powder, ginger and cinnamon. Stir in the warm syrup, then the egg and milk. | Tritura la avena hasta una harina gruesa y mézclala con la harina, la levadura, el jengibre y la canela. Añade el sirope templado y después el huevo y la leche.
+> 1+50 o150 | Pour it into a small lined loaf tin, 18 × 9 cm for 4 portions, and bake for 50 minutes, until a skewer comes out clean. | Viértelo en un molde alargado pequeño con papel, de 18 × 9 cm para 4 raciones, y hornea 50 minutos, hasta que un palillo salga limpio.
+> 1+0 | Let it cool, wrap it and wait. After three days it is soft and sticky and at its best. Cut it into {8} squares. | Deja que se enfríe, envuélvelo y espera. A los tres días está tierno y pegajoso, en su mejor momento. Córtalo en {8} cuadrados.
+@ Two squares for each person, with a cup of tea. | Dos cuadrados por persona, con una taza de té.
+! Keep it wrapped in a closed tin at room temperature. | Guárdalo envuelto en una lata cerrada a temperatura ambiente.
+
+=== posset | 3d3b07c7 | glass | Lemon posset with raspberries | Posset de limón con frambuesas
+320 | 320 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+85 | 7 tbsp p | 5 | Sugar | Azúcar
+60 | 2 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
+80 | 80 g e | 3 | Raspberries or frozen berries | Frambuesas o frutos rojos congelados | raspberries
+60 | 4 pc e | 5 | Shortbread biscuits | Galletas de mantequilla (shortbread) | shortbread biscuits
+> 7+0 1,2 | Bring the cream and sugar to the boil in a pan with high sides and let it bubble for 3 minutes. Stay with it, cream boils over quickly. | Lleva a ebullición la nata y el azúcar en un cazo alto y deja que burbujee 3 minutos. No te alejes: la nata se sale enseguida.
+> 3+10 3 | Take it off the heat, whisk in the lemon zest and juice and wait for 10 minutes. It thickens by itself, with no gelatine and no eggs. | Retírala del fuego, añade batiendo la piel y el zumo de limón y espera 10 minutos. Espesa sola, sin gelatina ni huevos.
+> 2+0 | Strain it into {4} small glasses. Put them in the fridge for at least 4 hours, until set. | Cuélala y repártela en {4} vasos pequeños. Mételos en la nevera al menos 4 horas, hasta que cuajen.
+@ Put the raspberries on top and a biscuit beside each glass. | Pon las frambuesas por encima y una galleta junto a cada vaso.
+
+=== barabrith | e8c85f63 | bread | Bara brith, Welsh tea loaf | Bara brith, pan galés de té y pasas | kp168
+4 | 2 pc | 5 | Black tea bag | Bolsita de té negro | black tea
+180 | 180 g | 5 | Raisins | Pasas | raisins +12
+60 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno
+160 | 160 g p | 5 | Flour | Harina | wheat flour
+5 | 1 tsp p | 5 | Baking powder | Levadura química | baking powder
+2 | 1 tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+50 | 1 | 2 | Egg | Huevo | eggs
+> 5+0 1,2,3 | The evening before, make strong tea with {120 ml} boiling water and leave the bags in for 5 minutes. Pour it over the raisins and brown sugar, cover and leave overnight. | La víspera, haz un té fuerte con {120 ml} de agua hirviendo y deja las bolsitas 5 minutos. Viértelo sobre las pasas y el azúcar moreno, tapa y déjalo toda la noche.
+> 5+0 4,5,6,7 | Heat the oven to 160 °C. Stir the flour, baking powder, cinnamon and egg into the raisins and their tea. | Calienta el horno a 160 °C. Añade la harina, la levadura, la canela y el huevo a las pasas con su té.
+> 1+55 o160 | Spoon it into a small lined loaf tin, 18 × 9 cm for 4 portions. Bake for 55 minutes, until a skewer comes out clean. Let it cool in the tin and cut {8} slices. | Échalo en un molde alargado pequeño con papel, de 18 × 9 cm para 4 raciones. Hornea 55 minutos, hasta que un palillo salga limpio. Deja que se enfríe en el molde y corta {8} rebanadas.
+@ Two slices for each person, with butter if you like. | Dos rebanadas por persona, con mantequilla si quieres.
+! Keep it wrapped at room temperature. There is no fat in the loaf, butter on top adds milk. | Guárdalo envuelto a temperatura ambiente. El pan no lleva grasa; la mantequilla por encima añade leche.

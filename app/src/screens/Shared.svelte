@@ -16,7 +16,7 @@
   async function open(sid: string) {
     one = null; loading = true;
     try { const r = (await api("GET", "/share/" + sid)).recipe; one = { id: sid, name: r.name, at: r.at, data: r.data }; err = ""; }
-    catch (e) { err = errText(e); }
+    catch (e) { err = tx(errText(e)).replace(/[^.]$/, "$&."); }
     loading = false;
   }
   $effect(() => { if (id) open(id); });
@@ -28,7 +28,7 @@
   {#if one}
     <div class="head"><p class="eyebrow">{tx("Sent to you by link")} · {fmtD(one.at)}</p><h1>{one.name}</h1></div>
     <section class="card pad st">
-      <p class="note">{one.data.N} portion{one.data.N === 1 ? "" : "s"}{one.data.algs?.length ? " · allergens: " + euAlgs({ ...one.data }).algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
+      <p class="note">{one.data.N} {tx(one.data.N === 1 ? "portion" : "portions")}{one.data.algs?.length ? " · " + tx("Allergens") + ": " + euAlgs({ ...one.data }).algs.map((a) => ALG[a]).filter(Boolean).join(", ") : ""}</p>
       <ul class="ing">{#each one.data.ing as [n, x]}<li><span>{n}</span><b>{qty(x)}</b></li>{/each}</ul>
       {#if one.data.steps?.length}<ol class="steps">{#each one.data.steps as s}<li>{s}</li>{/each}</ol>{/if}
       <div class="acts"><Button kind="pri" icon="plus" onclick={() => save(one!)}>{tx("Save to my recipes")}</Button></div>
@@ -38,7 +38,6 @@
   {:else}<Empty title={tx("Recipe not found")}>{err} {tx("The link may be wrong, or the cook removed the card.")}</Empty>{/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
   .st { display: grid; gap: 12px; margin-top: 18px; max-width: 760px; }
   .ing { list-style: none; margin: 0; padding: 0; } .ing li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; box-shadow: inset 0 -1px 0 var(--hair); font-size: 15px; }

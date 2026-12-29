@@ -1,22 +1,24 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, rt } from "../core/i18n.svelte";
   import { untrack } from "svelte";
   // The kitchen's card book (global plan item 11): one PDF with a cover (title, kitchen, logo), contents and one card per page.
   // Sources: favourites, my recipes, the current order's dishes, or a collection (#book-fav, #book-mine, #book-order, #book-c-<slug>).
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { R, D, byId, inColl, mineFolder, type Recipe } from "../core/catalog";
+  import { R, D, byId, inColl, subOf, mineFolder, type Recipe } from "../core/catalog";
   import { favs, ord } from "../core/kitchen.svelte";
   import { makePdf, fileBase } from "../core/files";
+  import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
   let { src: src0 }: { src: string } = $props();
   const src = untrack(() => src0); // the screen is re-created for each book source ({#key} in App)
   const MAX = 300, KEY = "cs-book";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } })();
   const fi = src.startsWith("c-") ? D.folders.findIndex((f) => f[1] === src.slice(2)) : -1;
-  const list: Recipe[] = (src === "fav" ? favs.v.map((id) => byId.get(id)) : src === "mine" ? R.filter((r) => r.f === mineFolder()) : src === "order" ? ord.v.lines.map((l) => byId.get(l.id)) : fi >= 0 ? R.filter((r) => inColl(r, fi)) : []).filter(Boolean) as Recipe[];
-  const srcName = src === "fav" ? "Favourites" : src === "mine" ? "My recipes" : src === "order" ? ord.v.name || "Event menu" : fi >= 0 ? D.folders[fi][0] : "";
+  const sub = untrack(() => router.route.q.get("s") || "");
+  const list: Recipe[] = (src === "fav" ? favs.v.map((id) => byId.get(id)) : src === "mine" ? R.filter((r) => r.f === mineFolder()) : src === "order" ? ord.v.lines.map((l) => byId.get(l.id)) : fi >= 0 ? R.filter((r) => inColl(r, fi) && (!sub || (r.f === fi && subOf(r) === sub))) : []).filter(Boolean) as Recipe[];
+  const srcName = src === "fav" ? tx("Favourites") : src === "mine" ? tx("My recipes") : src === "order" ? ord.v.name || tx("Event menu") : fi >= 0 ? tx(D.folders[fi][0]) + (sub ? ": " + tx(sub) : "") : "";
   let title = $state(srcName), kitchen = $state<string>(saved.kitchen || ""), logo = $state<string>(saved.logo || ""), scaled = $state(src === "order"), n = $state<number>(src === "order" ? ord.v.pax || 10 : 10), busy = $state(0);
   let skip = $state<Set<string>>(new Set());
   const chosen = $derived(list.filter((r) => !skip.has(r.id)).slice(0, MAX));
@@ -56,20 +58,19 @@
       </section>
       <section class="card pad st">
         <h2>{srcName} · {chosen.length}/{list.length}</h2>
-        <ul class="ml">{#each list as r (r.id)}<li><label><input type="checkbox" checked={!skip.has(r.id)} onchange={() => toggle(r.id)} /><span>{r.t}</span></label></li>{/each}</ul>
+        <ul class="ml">{#each list as r (r.id)}<li><label><input type="checkbox" checked={!skip.has(r.id)} onchange={() => toggle(r.id)} /><span>{rt(r)}</span></label></li>{/each}</ul>
       </section>
     </div>
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 10px; display: grid; gap: 6px; }
   .lead { max-width: 760px; color: var(--ink-2); margin: 0 0 6px; }
   .cols { display: grid; gap: 14px; } @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
   .st { display: grid; gap: 12px; } .st h2 { font-size: 18px; }
   .lg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .lbl { font-size: 13px; color: var(--muted); width: 100%; }
-  .lg img { max-height: 56px; max-width: 160px; border-radius: 6px; background: #fff; box-shadow: var(--sh-1); }
-  .up { position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; font-weight: 600; } .up input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .lg img { max-height: 56px; max-width: 160px; border-radius: var(--r-c); background: #fff; box-shadow: var(--sh-1); }
+  .up { position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-c); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; font-weight: 600; } .up input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .sw { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; cursor: pointer; } .sw input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
   .sw span { display: grid; gap: 2px; } .sw b { font-weight: 600; font-size: 15px; } .sw small { font-size: 13px; color: var(--muted); }
   .ml { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow: auto; }

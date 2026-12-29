@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   import { rowsOf } from "../core/learn";
   import { num, f0, f1 } from "../core/util";
   import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte"; import Button from "../ui/Button.svelte"; import Icon from "../ui/Icon.svelte";
@@ -20,7 +20,7 @@
   s.list ??= [];
   const fmt = (v: number, un: string) => (v >= 1000 ? f1(v / 1000) + (un === "ml" ? " l" : " kg") : f0(v) + " " + un);
   function add() { const nm = r[0]; s.list = [...s.list.filter((x: any) => x.n !== nm), { n: nm, q: tot, u }]; }
-  const listText = () => "Buffet for " + s.p + " guests\n" + s.list.map((x: any) => x.n + ": " + fmt(x.q, x.u)).join("\n");
+  const listText = () => tf("Buffet for {0} guests", s.p) + "\n" + s.list.map((x: any) => tx(x.n) + ": " + fmt(x.q, x.u)).join("\n");
   const tot = $derived((+s.p || 0) * (+s.g || 0) * Number(KS[s.ki]) * (1 + (+s.rs || 0) / 100));
 </script>
 <Seg options={["4 or more proteins", "2 proteins"]} bind:value={s.t} />
@@ -31,8 +31,8 @@
 <div class="acts"><Button small icon="plus" onclick={add}>{tx("Add to the list")}</Button></div>
 {#if s.list.length}
   <h2 class="th">{tx("Buffet list")}</h2>
-  <div class="tlist">{#each s.list as x, j (x.n)}<div><span>{x.n}</span><b>{fmt(x.q, x.u)} <button class="x" aria-label="Remove {x.n}" onclick={() => (s.list = s.list.filter((_: any, k: number) => k !== j))}><Icon name="close" size={14} /></button></b></div>{/each}</div>
-  <div class="acts"><Button small icon="share" onclick={() => shareText("Buffet list", listText())}>{tx("Share the list")}</Button><Button small kind="ghost" onclick={() => (s.list = [])}>{tx("Clear")}</Button></div>
+  <div class="tlist">{#each s.list as x, j (x.n)}<div><span>{tx(x.n)}</span><b>{fmt(x.q, x.u)} <button class="x" aria-label={tf("Remove {0}", tx(x.n))} onclick={() => (s.list = s.list.filter((_: any, k: number) => k !== j))}><Icon name="close" size={14} /></button></b></div>{/each}</div>
+  <div class="acts"><Button small icon="share" onclick={() => shareText(tx("Buffet list"), listText())}>{tx("Share the list")}</Button><Button small kind="ghost" onclick={() => (s.list = [])}>{tx("Clear")}</Button></div>
 {/if}
 <p class="note">{tx("Raw quantity per guest. With fewer proteins on the line each one gets a bigger share. K 1 = average, 1.3 = very popular (salmon, trout), 0.7 = less popular (couscous). For a full menu use Kitchen.")}</p>
 <style>

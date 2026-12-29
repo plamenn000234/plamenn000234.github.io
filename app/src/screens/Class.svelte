@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf, dloc } from "../core/i18n.svelte";
+  import { iso } from "../core/week";
   // A class (teacher mode). Teacher: join code, what the class should do (modules, single lessons, station practice,
   // class exams) with due dates, a progress table of every student, where the class goes wrong, a second teacher, CSV.
   // Student: what the teacher gave, with their own progress, class exams, and leave the class.
@@ -71,7 +72,7 @@
   }
   const delExam = (m: string) => saveAll(c!.assign.filter((a) => a.m !== m));
   const cell = (p: Partial<Prog>, mid: string) => p.mods?.[mid];
-  const late = (due: string) => !!due && due < new Date().toISOString().slice(0, 10);
+  const late = (due: string) => !!due && due < iso(new Date());
   /** What one student did with one thing given: [text, done, late]. */
   function res(s: St, a: Assign): [string, boolean, boolean] {
     const k = kind(a), p = s.prog;
@@ -132,13 +133,13 @@
           <p class="note">{tx("Give whole modules, or open a module to give single lessons and station practice. A due date is optional.")}</p>
           <ul class="ml">{#each LD.mods as m (m.id)}
             <li><label><input type="checkbox" checked={m.id in pick} onchange={() => toggle(m.id)} /><span><b>{m.n}. {m.t}</b><small>{m.L.length} {tx("lessons")}</small></span></label>
-              {#if m.id in pick}<input type="date" aria-label="Due date for {m.t}" value={pick[m.id] || ""} onchange={(e) => (pick = { ...pick, [m.id]: (e.target as HTMLInputElement).value })} />{/if}
-              <button class="ex" aria-expanded={!!openM[m.id]} aria-label="Single lessons of {m.t}" onclick={() => (openM = { ...openM, [m.id]: !openM[m.id] })}><Icon name={openM[m.id] ? "close" : "plus"} size={14} /></button></li>
+              {#if m.id in pick}<input type="date" aria-label={tf("Due date for {0}", m.t)} value={pick[m.id] || ""} onchange={(e) => (pick = { ...pick, [m.id]: (e.target as HTMLInputElement).value })} />{/if}
+              <button class="ex" aria-expanded={!!openM[m.id]} aria-label={tf("Single lessons of {0}", m.t)} onclick={() => (openM = { ...openM, [m.id]: !openM[m.id] })}><Icon name={openM[m.id] ? "close" : "plus"} size={14} /></button></li>
             {#if openM[m.id]}{#each m.L as l (l.id)}
               <li class="sub"><span class="lt2">{l.t}</span>
-                <label class="ck"><input type="checkbox" checked={"l:" + l.id in pick} onchange={() => toggle("l:" + l.id)} aria-label="Lesson {l.t}" />{tx("Lesson")}</label>
-                {#if l.pr}<label class="ck"><input type="checkbox" checked={"p:" + l.id in pick} onchange={() => toggle("p:" + l.id)} aria-label="Practice {l.t}" />{tx("Practice")}</label>{/if}
-                {#each ["l:", "p:"] as p}{#if p + l.id in pick}<input type="date" aria-label="Due date for {p === 'l:' ? 'lesson' : 'practice'} {l.t}" value={pick[p + l.id] || ""} onchange={(e) => (pick = { ...pick, [p + l.id]: (e.target as HTMLInputElement).value })} />{/if}{/each}
+                <label class="ck"><input type="checkbox" checked={"l:" + l.id in pick} onchange={() => toggle("l:" + l.id)} aria-label={tf("Lesson {0}", l.t)} />{tx("Lesson")}</label>
+                {#if l.pr}<label class="ck"><input type="checkbox" checked={"p:" + l.id in pick} onchange={() => toggle("p:" + l.id)} aria-label={tf("Practice {0}", l.t)} />{tx("Practice")}</label>{/if}
+                {#each ["l:", "p:"] as p}{#if p + l.id in pick}<input type="date" aria-label={tf("Due date for {0}", l.t)} value={pick[p + l.id] || ""} onchange={(e) => (pick = { ...pick, [p + l.id]: (e.target as HTMLInputElement).value })} />{/if}{/each}
               </li>
             {/each}{/if}
           {/each}</ul>
@@ -170,7 +171,7 @@
         {#if !sts.length}<p class="note">{tx("No students yet. Share the code.")}</p>
         {:else}<div class="tw"><table class="pt">
           <thead><tr><th>{tx("Student")}</th><th>{tx("Lessons")}</th>{#each c.assign as a (a.m)}<th title={full(a)}>{head(a)}{a.due ? " · " + a.due.slice(5) : ""}</th>{/each}<th></th></tr></thead>
-          <tbody>{#each sts as s (s.uid)}<tr><td><b>{s.name}</b>{#if s.at}<small>{tx("seen")} {new Date(s.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small>{/if}</td><td class="num">{s.prog.done || 0}/{s.prog.all || "–"}</td>
+          <tbody>{#each sts as s (s.uid)}<tr><td><b>{s.name}</b>{#if s.at}<small>{tx("seen")} {new Date(s.at).toLocaleDateString(dloc(), { day: "numeric", month: "short" })}</small>{/if}</td><td class="num">{s.prog.done || 0}/{s.prog.all || "–"}</td>
             {#each c.assign as a (a.m)}{@const r = res(s, a)}<td class="num" class:ok={r[1]} class:late={r[2]} title={kind(a) === "p" && s.prog.a?.[a.m] ? tx("Accepted by") + " " + s.prog.a[a.m] : undefined}>{r[0]}</td>{/each}
             <td><button class="x" class:arm={arm === "s:" + s.uid} aria-label="Remove {s.name}" onclick={() => confirm("s:" + s.uid, () => removeSt(s.uid))}>{#if arm === "s:" + s.uid}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button></td></tr>{/each}</tbody>
         </table></div>
@@ -215,7 +216,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 10px; display: grid; gap: 6px; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }
   .st { display: grid; gap: 12px; margin-top: 14px; max-width: 900px; } .st h2 { font-size: 18px; }
@@ -227,18 +227,18 @@
   .ml li { display: flex; align-items: center; gap: 10px; padding: 10px 0; box-shadow: inset 0 -1px 0 var(--hair); } .ml li:last-child { box-shadow: none; }
   .ml li.sub { padding: 8px 0 8px 32px; flex-wrap: wrap; font-size: 14px; } .lt2 { flex: 1 1 180px; min-width: 0; color: var(--ink-2); }
   .ck { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; } .ck input { width: 18px; height: 18px; accent-color: var(--accent); }
-  .ex { width: 32px; height: 32px; border: 0; border-radius: 999px; background: var(--sunk); color: var(--ink-2); display: grid; place-items: center; flex: none; }
+  .ex { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink-2); display: grid; place-items: center; flex: none; }
   .ml label, .ml a { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--ink); min-width: 0; }
   .ml li.sub label { flex: none; }
   .ml label input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
   .ml span { flex: 1; display: grid; min-width: 0; } .ml b { font-weight: 600; font-size: 15px; } .ml small { font-size: 12.5px; color: var(--muted); }
-  .ml input[type="date"] { border: 0; border-radius: 8px; background: var(--sunk); padding: 6px 8px; font: inherit; font-size: 13px; }
+  .ml input[type="date"] { border: 0; border-radius: var(--r-c); background: var(--sunk); padding: 6px 8px; font: inherit; font-size: 13px; }
   .lt { font-style: normal; font-size: 12px; font-weight: 700; color: var(--warn); }
   .xf { display: grid; gap: 12px; padding: 14px; border-radius: var(--r-s); background: var(--sunk); }
   .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
   .sub2 { font-size: 13px; font-weight: 600; color: var(--ink-2); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border-radius: 999px; background: var(--surface); font-size: 13px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border-radius: var(--r-c); background: var(--surface); font-size: 13px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
   .chip.on { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); } .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .tw { overflow-x: auto; margin: 0 -4px; }
   .pt { border-collapse: collapse; width: 100%; font-size: 13.5px; }
@@ -249,6 +249,6 @@
   .wk li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-s); background: var(--sunk); }
   .wk .n { flex: none; min-width: 44px; font-weight: 700; color: var(--warn); font-size: 15px; } .wk div { display: grid; gap: 4px; min-width: 0; }
   .wk p { font-weight: 600; font-size: 14.5px; line-height: 1.4; } .wk small { font-size: 12.5px; color: var(--ink-2); } .wk a { font-size: 13px; font-weight: 600; }
-  .x { width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
+  .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
   .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
 </style>

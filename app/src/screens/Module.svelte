@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tp } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
@@ -23,8 +23,8 @@
     {#if !m}<Empty title={tx("Module not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const d = modDone(m)}{@const q = LP.v.quiz[m.id]}{@const nx = m.L.find((l) => !LP.v.done[l.id]) || m.L[0]}
-      <LearnHead ic={m.id} crumb="{levelOf(m.id)?.t ? levelOf(m.id)?.t.split(' · ')[0] + ' · ' : ''}Module {m.n} · {m.L.length} lessons" title={m.t} stats={[["Lessons done", d + " of " + m.L.length], ["Test", Math.min(TEST_N, modQs(m).length) + " questions"], ["Best score", q ? q.best + "%" : "–"]]}>
-        <Button kind="pri" href="#l-{nx.id}" icon="cap">{d ? (d === m.L.length ? "Review lessons" : "Continue") : "Start module"}</Button>
+      <LearnHead ic={m.id} crumb="{levelOf(m.id)?.t ? tp(levelOf(m.id)?.t || '').split(' · ')[0] + ' · ' : ''}{tx("Module")} {m.n} · {m.L.length} {tx("lessons")}" title={m.t} stats={[[tx("Lessons done"), d + " " + tx("of") + " " + m.L.length], [tx("Test"), Math.min(TEST_N, modQs(m).length) + " " + tx("questions")], [tx("Best score"), q ? q.best + "%" : "–"]]}>
+        <Button kind="pri" href="#l-{nx.id}" icon="cap">{tx(d ? (d === m.L.length ? "Review lessons" : "Continue") : "Start module")}</Button>
         <Button href="#quiz-{m.id}" icon="learn-quiz">{tx("Take the test")}</Button>
         {#if q?.pass}<Button icon="pdf" onclick={() => cert(m)}>{tx("Certificate")}</Button>{/if}
         <Button icon="pdf" onclick={() => makePdf("Paper_test_Module_" + m.n + ".pdf", async () => (await import("../core/printables")).moduleTestPdf(m))}>{tx("Paper test")}</Button>
@@ -45,6 +45,6 @@
   .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--sunk); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); }
   .ok .n { background: var(--ok); color: #fff; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-size: 15.5px; font-weight: 600; } .t small { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .tg { display: flex; gap: 6px; margin-top: 4px; } .tg i { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 6px; } .tg i.sg { color: var(--ok); background: var(--ok-soft); }
+  .tg { display: flex; gap: 6px; margin-top: 4px; } .tg i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: var(--r-c); } .tg i.sg { color: var(--ok); background: var(--ok-soft); }
   .ls a :global(svg) { color: var(--muted); flex: none; }
 </style>

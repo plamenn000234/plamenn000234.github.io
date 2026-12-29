@@ -47,6 +47,18 @@ await test("a new reset id drops the worker and its saved copies, the data stays
   assert(await p.evaluate(() => localStorage.getItem("bb-tour3")) === "1", "saved data must stay");
   await opens(); // and the app still opens, from the network
 });
+// The Spanish words (0.4 MB) are saved only where they are read: a Spanish phone, or an older version that has saved them
+const saved = async (locale, before) => {
+  const c = await b.newContext({ locale }); await c.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|toquebook\.app/, (r) => r.abort());
+  await c.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); localStorage.setItem("cs-api", "http://localhost:1"); });
+  const q = await c.newPage(); if (before) { await q.goto(URL0 + "ok.json"); await q.evaluate(before); }
+  await q.goto(URL0); await q.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
+  const n = await q.evaluate(async () => { let n = 0; for (const k of await caches.keys()) if (k !== "cs3-old") n += (await (await caches.open(k)).keys()).filter((r) => /\/assets\/(es|esNames)-/.test(r.url)).length; return n; });
+  await c.close(); return n;
+};
+await test("an English phone does not download the Spanish words", async () => { const n = await saved("en-GB"); assert(n === 0, n + " saved"); });
+await test("a Spanish phone has them offline", async () => { const n = await saved("es-MX"); assert(n === 2, n + " saved"); });
+await test("an update keeps Spanish offline for a cook who switched to it", async () => { const n = await saved("en-GB", async () => { await (await caches.open("cs3-old")).put("/v3/assets/es-old.js", new Response("x")); }); assert(n === 2, n + " saved"); });
 await b.close(); srv.close();
 console.log(out.join("\n") + `\n\n${failed ? failed + " failed" : "all " + out.length + " passed"}`);
 process.exit(failed ? 1 : 0);

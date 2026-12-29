@@ -1,0 +1,28 @@
+@@ d87337e0
+al+ 1 black pudding
+r- with chopped chives, 40 g sauerkraut => with chopped parsley, 50 g sauerkraut
+@@ aa68db22
+r 2 slices (250 g), fried crisp: on a warm plate, 20 g apple sauce, 100 g Bratkartoffeln => 2 slices (200 g), fried crisp: on a warm plate, 50 g fried apple and onion
+@@ 18dca5d7
+r 3 Quarkkeulchen (200 g) => 3 Quarkkeulchen (150 g)
+@@ 6c54fa4c
+r core ≥ 72 °C => core ≥ 75 °C
+q Yield 1300 => 1680
+pg 105
+@@ 5033acfd
+r- 20 tamales; 2 per portion => 10 tamales; 1 per portion
+@@ 2b44527e
+r- 10 huaraches × 160 g, 30 cm long => 10 huaraches × 170 g, 25 cm long
+@@ 916505f6
+r- Press 50 g masa => Press 44 g masa
+w sour cream
+@@ 569cb7c1
+w sour cream
+@@ 170b06a0
+r 2 ponchiks (100 g) => 1 ponchik (100 g)
+@@ fc6a8874
+r 350 g kyselo in a warm bowl: 1 chopped hard-boiled egg on top; with 1 slice bread => 350 g kyselo in a warm bowl with the soft scrambled egg and the potatoes; with 1 slice bread
+@@ bf1d4023
+r Divide the dough into 30 g pieces => Divide the dough into 36 g pieces
+@@ 003139eb
+r 40 g lingonberry jam, 100 g sauerkraut => 25 g lingonberry jam, 60 g sauerkraut

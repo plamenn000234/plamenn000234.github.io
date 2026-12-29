@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // For chefs: one link for a new cook with the tests to pass, the recipes of the section and a first-week checklist.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -21,7 +21,7 @@
     LP.v.chef = b; LP.save();
     return packLink({ by: b, st: st.trim(), due: "", mods: [...mods], recs: [...recs], check: check.split("\n").map((x) => x.trim()).filter(Boolean) }, days);
   }
-  function share() { const l = link(); if (l) shareText("Welcome to the kitchen", `${by.trim()} has prepared your first weeks${st.trim() ? " in " + st.trim() : ""} in Toquebook: tests, recipes and a checklist.\n${l}`); }
+  function share() { const l = link(); if (l) shareText(tx("Welcome to the kitchen"), (st.trim() ? tf("{0} has prepared your first weeks in {1} in Toquebook: tests, recipes and a checklist.", by.trim(), st.trim()) : tf("{0} has prepared your first weeks in Toquebook: tests, recipes and a checklist.", by.trim())) + "\n" + l); }
   function copy() { const l = link(); if (l) copyText(l, "Link copied"); }
 </script>
 <div class="page">
@@ -49,12 +49,11 @@
   </LearnLoad>
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 8px; display: grid; gap: 6px; }
   .lead { max-width: 640px; }
   .blk { display: grid; gap: 12px; margin-top: 14px; max-width: 860px; } .blk h2 { font-size: 18px; }
   .ch { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ch button { border: 0; border-radius: 999px; padding: 8px 13px; background: var(--sunk); color: var(--ink-2); font-size: 13.5px; text-align: left; }
+  .ch button { border: 0; border-radius: var(--r-c); padding: 8px 13px; background: var(--sunk); color: var(--ink-2); font-size: 13.5px; text-align: left; }
   .ch button[aria-pressed="true"] { background: var(--pri); color: var(--pri-ink); }
   .end { margin: 18px 0 8px; }
   @media (max-width: 520px) { .ob { grid-template-columns: minmax(0, 1fr); } }

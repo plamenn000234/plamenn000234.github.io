@@ -1,0 +1,74 @@
+@@ 3b771eed
+r 100 ml rosemary-red wine gravy, 60 g roast roots => 100 ml rosemary-red wine gravy
+@@ db1fc765
+pg 160
+@@ 5b16e370
+r (110 g ham hocks, 9 g terrine, 90 g piccalilli & bread) => (110 g terrine, 50 g piccalilli, 40 g toasted bloomer)
+@@ d00e269d
+pg 235
+@@ 697f79c0
+pg 225
+@@ 62b6ad88
+pg 160
+@@ 0ef7f1f1
+r 1 wedge (190 g), 1/8 of the pie, on a plate => 1 wedge (190 g) on a plate
+pg 250
+@@ cb891db4
+r 1 slice (130 g) on a chilled plate, 20 g whipped cream rosette => 1 slice (120 g) on a chilled plate, 25 g whipped cream rosette
+pg 145
+@@ 4b930731
+pg 400
+@@ 54f0aa37
+r 4 rolls (140 g) => 3 rolls (160 g)
+pg 160
+@@ 590a7aea
+r 110 g pkhali => 135 g pkhali
+pg 135
+@@ 96262273
+r shape 30 g balls => shape 36 g balls
+r 2 balls (110 g) => 3 balls (110 g)
+@@ 0cab0986
+r 340 g in a warm clay bowl => 300 g in a warm clay bowl
+pg 300
+@@ 64529c2d
+r 16 wedges, 10 portions => 16 wedges
+r 1 wedge (110 g) => 1 wedge (82 g)
+n 16
+pg 82
+@@ 98dc9067
+r 1/4 imeruli (240 g), cut into wedges => 240 g imeruli (2–3 wedges)
+@@ 9923ba03
+r 1/4 megruli (270 g) in wedges => 270 g megruli (2–3 wedges)
+@@ 5c951364
+r 1/4 kubdari (280 g) in wedges => 280 g kubdari (2–3 wedges)
+@@ 377805b8
+r 1/4 lobiani (250 g) in wedges => 250 g lobiani (2–3 wedges)
+@@ eb2f457b
+r 3 diamonds (60 g) => 4 diamonds (60 g)
+@@ 51afb3ad
+r 330 g per portion: mtsvadi off the skewer on a warm plate with 30 g onion rings => 260 g per portion: 170 g mtsvadi off the skewer on a warm plate with 40 g onion rings
+pg 260
+@@ 7ed391a1
+r 1 square (120 g) => 2 squares (120 g)
+@@ a6d76521
+r 2 pies (130 g) => 2 pies (160 g)
+pg 200
+@@ 0877acb7
++ 1.1 Simmer the beef chuck in salted water at 90–95 °C 2 h until tender, core ≥ 75 °C (record); cool below 10 °C within 90 min.
+@@ b01dcdf9
+pg 400
+@@ 49532b10
+r 180 g risalamande in a bowl: 40 g warm cherry sauce over => 140 g risalamande in a bowl: 60 g warm cherry sauce over
+pg 200
+@@ 01b0cd8b
+r Pour 180 g into bowls => Pour 160 g into bowls
+r 180 g rødgrød in a deep plate: 30 ml cold cream => 160 g rødgrød in a deep plate: 40 ml cold cream
+pg 200
+@@ 4abadd9e
+r 135 g rice with 265 g stew => 135 g rice with 360 g stew
+pg 495
+@@ c766112c
+r 3 ghriba (70 g) => 4 ghriba (70 g)
+@@ dd922326
+r divide into 4; => divide into 12 (≈ 425 g each);
+r cut each round into 5 wedges => cut each round into 4 wedges

@@ -1,0 +1,182 @@
+@@ ebb61ed7
+r 340 ml broth with 2 Nockerl => 300 ml broth with 2 Nockerl
+@@ a16b2de2
+r Portion: ≈ 70 g => Portion: ≈ 90 g
+r 1 Punschkrapfen (70 g) => 1 Punschkrapfen (90 g)
+pg 90
+@@ 80ce9a68
+r Portion: ≈ 320 g => Portion: ≈ 270 g
+r 60 ml onion jus, 20 g crisp => 60 ml onion jus, 25 g crisp
+pg 270
+@@ 8da0a0c0
+r Portion: 1 ≈ 380 g => Portion: 1 ≈ 430 g
+r 1 sabich (380 g) => 1 sabich (430 g)
+pg 430
+@@ be9e0701
+r Portion: ≈ 330 g => Portion: ≈ 370 g
+r 80 g halloumi, a poached egg => 80 g halloumi, 2 poached eggs (100 g)
+pg 370
+@@ 88793cbe
+r Portion: ≈ 380 g => Portion: ≈ 480 g
+r 1 slice (380 g with garnish) on a warm plate: 40 g pickled red cabbage, 50 g peas => 1 slice (335 g) on a warm plate: 60 g pickled red cabbage, 85 g peas
+pg 480
+@@ 6b76d0eb
+r 40 ml herb sauce => 40 g herb sour cream, 70 ml chive velouté
+@@ 1061ffd8
+r 260 g ravioli on a warm plate: 15 g lemon butter, 2 mint leaves, 5 g parmesan => 260 g per portion: 6 ravioli on a warm plate, 50 g lemon butter with pea shoots and toasted pine nuts
+@@ b4da2859
+r Portion: ≈ 420 g => Portion: ≈ 510 g
+r 1 slice (420 g) => 1 slice (510 g)
+pg 510
+@@ 89703207
+r Portion: ≈ 190 g => Portion: ≈ 220 g
+r 1 bun (190 g) => 1 bun (220 g)
+pg 220
+@@ 92a115b5
+r 1 pc ≈ 28 g => 1 pc ≈ 40 g
+r 1 slice (28 g) => 1 slice (40 g)
+pg 40
+@@ 8364ec7d
+r 2 sablés (15 g) => 1 sablé (15 g)
+@@ 47b2c2f0
+r 1 pc ≈ 30 g => 1 pc ≈ 46 g
+r 1 square (30 g), 4 × 4 cm => 1 piece (46 g), 4 × 6 cm
+pg 46
+@@ 407b018f
+r 1 pc ≈ 22 g => 1 pc ≈ 30 g
+r 1 tartlet (22 g) => 1 tartlet (30 g)
+pg 30
+@@ 09c4d197
+r 1 pc ≈ 30 g => 1 pc ≈ 52 g
+r cut 3.5 cm cubes => cut 50 pieces 4 × 6 cm
+r a buttercream dome on each cube => a buttercream dome on each piece
+r Pour over the cubes => Pour over the pieces
+r 1 fancy (30 g) => 1 fancy (52 g)
+pg 52
+@@ 0e709fc0
+r 1 pc ≈ 24 g => 1 pc ≈ 36 g
+r 1 tartlet (24 g) => 1 tartlet (36 g)
+pg 36
+@@ df8e62c9
+r 1 pc ≈ 12 g => 1 pc ≈ 16 g
+r 1 rocher (12 g) => 1 rocher (16 g)
+pg 16
+@@ 1dadfff1
+r 1 g grated tonka => a light grating of tonka (max 0.05 g, coumarin)
+@@ 0c401c0c
+r stand 30 raspberries => stand 30 g raspberries
+@@ 3956fbaa
+r Portion: 380 g => Portion: 440 g
+r 380 g per portion: 180 g gnocchi => 440 g per portion: 180 g gnocchi
+pg 440
+@@ 1dadfff1
+e 1 g de tonka rallada => un toque de tonka rallada (máx. 0,05 g, cumarina)
+@@ 0c401c0c
+e colocar 30 frambuesas => colocar 30 g de frambuesas
+@@ 2c0d41ce
+q Yield 2200 => 3000
+n* 12
+r 10 plates · Portion: 180 g => 12 plates · Portion: 250 g
+r 1 square (180 g) => 1 square (250 g)
+pg 250
+@@ 2535a03b
+r on a warm plate. => on a chilled plate.
+@@ dfd13c81
+r Portion: 144 g => Portion: 110 g
+r 1 croissant (144 g) => 1 croissant (110 g)
+pg 110
+@@ 06d9bb43
++ 1.3 Cut the root off the enoki; blanch 2 min in boiling water; drain (raw enoki can carry Listeria).
+r poured over raw enoki and => poured over the blanched enoki and
+@@ 6fd938ff
+r 1.5 cm slices of 60 g · 2 per portion => 1.5 cm slabs of 120 g · 1 per portion
+r into 150 g slabs => into 120 g slabs
+@@ f38aaa61
+r 2 crêpes (200 g) => 3 crêpes (200 g)
+@@ 9f714d66
+r Portion: 300 g => Portion: 350 g
+r 100 g fries or boiled potatoes => 150 g boiled potatoes
+pg 350
+@@ 47ae6450
+r To serve: 160 g on => To serve: 205 g on
+pg 205
+@@ fce72c66
+r place 25 g filling => place 15 g filling
+@@ eaf70456
+r 350 g per portion in => 430 g per portion in
+pg 430
+@@ a428b069
+r Portion: 70 g => Portion: 100 g
+r 70 g Baumkuchen => 100 g Baumkuchen
+pg 100
+@@ 13ab6526
+r Portion: 300 g => Portion: 360 g (300 g soup, 1 egg)
+pg 360
+@@ c3d1e066
+r Portion: 80 g => Portion: 105 g
+r 1 slice (80 g) => 1 slice (105 g)
+pg 105
+@@ 79f22a19
+r Portion: 60 g => Portion: 73 g
+r 1 mazarin (60 g) => 1 mazarin (73 g)
+pg 73
+@@ 8a26675f
+r 120 g cake with => 135 g cake with
+pg 180
+@@ 18bf8695
+r Portion: 400 g => Portion: 490 g
+r 400 g per portion: 150 g haggis, 125 g neeps and 125 g tatties shaped with a ring, 30 g sauce => 490 g per portion: 150 g haggis, 150 g neeps and 150 g tatties shaped with a ring, 40 g sauce
+pg 490
+@@ 2535a03b
+e 20 g de crujiente de nibs de cacao). => 20 g de crujiente de nibs de cacao), en plato frío.
+@@ 5084fec0
+r Portion: 120 g Wagyu ≈ 280 g => Portion: ≈ 280 g (120 g Wagyu)
+r 20 g black garlic purée, 30 g pomme purée, 40 g red-wine jus => 10 g black garlic purée, 1 potato fondant (120 g), 30 g red-wine jus
+pg 280
+@@ 5801fcc6
+r Portion: 160 g lamb + rice & sauce ≈ 520 g => Portion: ≈ 520 g (160 g lamb, rice and sauce)
+r 160 g per portion. Spoon over => 520 g per portion (160 g lamb). Spoon over
+pg 520
+@@ 1503677b
+n* 15
+r 30 pcs = 10 × 3 => 30 pcs = 15 × 2
+@@ e7ddf9b2
+r 1 pc ≈ 25 g => 1 pc ≈ 36 g
+r mark 3 × 4 cm => mark 4 × 6 cm
+r 1 square (25 g) => 1 piece (36 g)
+pg 36
+@@ 8262ec21
+r 1 pc ≈ 30 g => 1 pc ≈ 40 g
+r 1 mini sponge (30 g) => 1 mini sponge (40 g)
+pg 40
+@@ e2b7542b
+r 1 pc ≈ 22 g => 1 pc ≈ 28 g
+r 1 whirl (22 g) => 1 whirl (28 g)
+pg 28
+@@ b0fc333e
+r 1 pc ≈ 6 g => 1 pc ≈ 9 g
+r 2 orangettes (12 g) => 2 orangettes (18 g)
+pg 9
+@@ edd7b6bd
+r Portion: 80 g => Portion: 112 g
+r 1 rectangle (80 g) => 1 rectangle (112 g)
+pg 112
+@@ 5d8ad107
+q Yield 900 => 1080
+r Portion: 30 g => Portion: 36 g
+r 2 vanilice (30 g) => 2 vanilice (36 g)
+pg 36
+@@ 3ee5dc3c
+q Yield 1200 => 1480
+r Portion: 30 g => Portion: 37 g
+r 2 maslenki (30 g) => 1 maslenka (37 g)
+pg 37
+@@ 54bb5083
+q Yield 1000 => 1190
+r Portion: 25 g => Portion: 30 g
+r cut 3 × 3 cm squares => cut 40 pieces 3 × 5 cm
+r 1 square (25 g) => 1 piece (30 g)
+pg 30
+@@ 2df73ef6
+r Portion: 80 g Obatzda + garnish => Portion: 190 g (80 g Obatzda, 80 g pretzel, 30 g radish and onion)
+pg 190

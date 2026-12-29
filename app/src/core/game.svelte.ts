@@ -1,5 +1,6 @@
 // Learning games, all on the device: XP and brigade ranks, badges, the weekly challenge, 60-second blitz,
 // a streak freeze, the daily goal and team challenges by link. Stored in bb-learn under `game` (new field; 2.x ignores it).
+import { tf } from "./i18n.svelte";
 import { LP, dayKey, DAY, shuf, streakNow, passed, addMiss, SITE } from "./learnProgress.svelte";
 import { LD, allQs, type Module } from "./learn";
 import { read, KEYS } from "./store.svelte";
@@ -129,7 +130,7 @@ export const badgesGot = () => BADGES.filter((b) => b.got());
 
 /* ---------- team challenge by link, no server: the chef shares the week, cooks send their result back ---------- */
 export function teamLink(by: string, week = isoWeek()) {
-  return `${by} invites you to this week's Toquebook challenge: 10 questions, the same for the whole team.\n${SITE}#challenge?by=${encodeURIComponent(by)}&w=${week}`;
+  return `${tf("{0} invites you to this week's Toquebook challenge: 10 questions, the same for the whole team.", by)}\n${SITE}#challenge?by=${encodeURIComponent(by)}&w=${week}`;
 }
 /** A short check so a result link is not typed by hand. */
 export function sig(s: string) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return (h % 1679616).toString(36).padStart(4, "0"); }

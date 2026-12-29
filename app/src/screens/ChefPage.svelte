@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // The chef's public page (global plan item 13): a link a chef can put in a CV, Instagram bio or a menu.
   // Off until turned on. Shows only what the chef picks: a line, a few words, up to 12 own tech cards, Learn certificates.
   import Icon from "../ui/Icon.svelte";
@@ -27,7 +27,7 @@
   }
   $effect(() => { if (cloud.signed) load(); });
   const url = $derived(API.replace(/\/+$/, "") + "/chef/" + f.slug);
-  function toggle(id: string) { const n = new Set(pick); if (n.has(id)) n.delete(id); else if (n.size >= MAX) { toast.show("Up to " + MAX + " tech cards"); return; } else n.add(id); pick = n; }
+  function toggle(id: string) { const n = new Set(pick); if (n.has(id)) n.delete(id); else if (n.size >= MAX) { toast.show(tf("Up to {0} tech cards", MAX)); return; } else n.add(id); pick = n; }
   async function save(pub = f.pub) {
     const slug = toSlug(f.slug); if (slug.length < 3) { toast.show(tx("The link needs at least 3 letters or numbers")); return; }
     const cards = mine.filter((m) => pick.has(m.id)).map((m) => ({ name: m.name, N: m.N, ing: m.ing, steps: m.steps }));
@@ -75,7 +75,6 @@
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 10px; display: grid; gap: 6px; }
   .lead { max-width: 760px; color: var(--ink-2); margin: 0 0 4px; }
   .ea { display: flex; justify-content: center; margin-top: 12px; }

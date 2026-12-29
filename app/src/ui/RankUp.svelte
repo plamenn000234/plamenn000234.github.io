@@ -54,7 +54,7 @@
   <div class="ru" role="dialog" aria-modal="true" aria-label={tx("New rank")}>
     <div class="stage">
       <Rv artboard="RankUp" sm="RankUp" w={340} h={340} cls="bd" setup={(vm) => { const a = vm?.color("accent"); if (a) a.value = argb("#FF7A33"); bd = vm; tryGo(); return () => (bd = null); }}></Rv>
-      {#if fuegoSet.v.on}<div class="fg"><Fuego size={170} rank={RK[Math.max(0, show - 1)]} ready={(f) => { fz = f; f.set("season", 0); f.set("particles", 0); tryGo(); }} /></div>{/if}
+      {#if fuegoSet.v.on}<div class="fg"><Fuego size={120} rank={RK[Math.max(0, show - 1)]} ready={(f) => { fz = f; f.set("season", 0); f.set("particles", 0); tryGo(); }} /></div>{/if}
     </div>
     <div class="txt">
       <p class="eyebrow">{tx("New rank")}</p>
@@ -74,6 +74,6 @@
   .eyebrow { color: #FF7A33; }
   h2 { font: 700 30px/1.15 var(--f-display); color: #fff; }
   p { color: color-mix(in srgb, var(--hero-ink) 70%, transparent); font-size: 15px; }
-  .go { margin-top: 16px; height: 60px; border: 0; border-radius: 18px; background: var(--accent); color: var(--accent-ink); font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .go { margin-top: 16px; height: 60px; border: 0; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   @media (prefers-reduced-motion: reduce) { .ru { animation: none; } }
 </style>

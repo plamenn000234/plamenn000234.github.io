@@ -1,5 +1,5 @@
 Toquebook: Recetas para chefs
-Recetas profesionales y escandallo para chefs: escala lotes, alérgenos, pedidos
+Escalar recetas y escandallo para chefs: 8.700+ fichas técnicas en gramos, APPCC
 Toquebook está hecho para profesionales de cocina: jefes de cocina, segundos, jefes de partida, pasteleros, equipos de banquetes y catering y estudiantes de cocina. Cada receta es una ficha técnica en gramos con rendimiento por tanda, elaboración con temperaturas y tiempos, conservación, alérgenos y nutrición.
 
 ESCALA CUALQUIER RECETA
@@ -38,4 +38,4 @@ PRIVACIDAD
 • Inicio de sesión con Google opcional, solo para una copia en la nube y una cocina compartida.
 • Estadísticas anónimas de uso solo si aceptas; los informes de errores se pueden desactivar en Ajustes.
 
-La interfaz de la app está en inglés. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones. Revisa siempre las etiquetas de los productos.
+La app está en inglés y en español. Los datos de alérgenos y nutrición se calculan a partir de los ingredientes y son estimaciones. Revisa siempre las etiquetas de los productos.

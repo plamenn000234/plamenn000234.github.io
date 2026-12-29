@@ -1,11 +1,11 @@
 <script lang="ts">
   // The tool's header picture: a hand-engraved illustration (Rive file "toquebook-icons", exported as WebP),
-  // the same in light and dark themes. Five tools borrow an engraving of the dish set (same style), so every tool header matches.
+  // the same in light and dark themes. Eight tools borrow an engraving of the dish set (same style), so every tool header matches.
   import Icon from "./Icon.svelte";
   import { ROOT } from "../core/catalog";
   let { id, icon, size = 34 }: { id: string; icon: string; size?: number } = $props();
   const ART = new Set(["yield", "bakers", "doneness", "sousvide", "salt", "gel", "cost", "convert", "pans", "ratios", "oven", "thaw", "pastry", "shelf"]);
-  const DISH: Record<string, string> = { trim: "knife", buffet: "cloche", par: "fridge", menu: "flatware", glossary: "chef" };
+  const DISH: Record<string, string> = { trim: "knife", buffet: "cloche", par: "fridge", menu: "flatware", glossary: "chef", bar: "shaker", gelato: "ice", cure: "ham" };
   const px = $derived(Math.round(size * 1.75));
 </script>
 <span class="ti">

@@ -1,0 +1,21 @@
+@@ ecc62cf3
+r prawns, crab, lobster and shells, 30 g Marie Rose, 1 lemon wedge, 20 g mignonette => prawns, crab, shellfish and tuna, 15 g mayonnaise, 1 lemon wedge, 10 g mignonette
+@@ cd3b64c3
+r To serve: 220 g gnocchi in a hot terracotta dish => To serve: 380 g per portion (220 g gnocchi) in a hot terracotta dish
+pg 380
+@@ 2572a1e4
+d Grill bread slices for service.
+r raw olive oil and grilled bread; => and raw olive oil;
+pg 300
+@@ 82048a0b
+r To serve: 100 g per portion: => To serve: 100 g veal and 70 g sauce per portion:
+pg 180
+@@ fe0deb5f
+r 5 g peanuts, 3 long beans, 2 cabbage wedges; => 5 g peanuts on top;
+@@ 6bf3b04d
+r 100 g caponata, 5 g basil oil => 150 g caponata, 20 g basil oil
+pg 300
+@@ 97b2b9e0
+r- vegetarian hard cheese, amaretti crumble => Vegetarian hard cheese, amaretti crumble
+@@ 8dc1adc5
+r 30 g grissini (4–5 sticks) => 30 g grissini (3 sticks)

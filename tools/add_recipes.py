@@ -18,7 +18,7 @@ Source: tools/recipes/*.txt, one or more cards per file:
   tag Starters & canapés / Vegetables          (optional: course / main / cuisine, names from tag_recipes_names.py)
 
 Nutrition and allergens come from tools/nutrition.py; an ingredient it does not know stops the run.
-Writes r/<collection>.json and index.json rows, then runs build_order_lines.py and tag_recipes.py.
+Writes r/<collection>.json and index.json rows, then runs build_order_lines.py, tag_recipes.py and week_data.py.
 Writes one HTML file per card to --html <dir> (Drive converts it to a Google Doc) and <dir>/manifest.json.
 Usage: python3 tools/add_recipes.py [--dry] [--html DIR] [files…]
 """
@@ -156,6 +156,7 @@ json.dump(D, open(os.path.join(ROOT, "index.json"), "w", encoding="utf-8"), ensu
 json.dump(tags, open(TP, "w"), separators=(",", ":"), sort_keys=True)
 subprocess.run([sys.executable, "tools/build_order_lines.py"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable, "tools/tag_recipes.py"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, "tools/week_data.py"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
 # ---------- Google Doc copies, in the format of the Drive "02 Recipes" docs ----------
 if HT:

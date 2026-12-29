@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { tp } from "../core/i18n.svelte";
   let { label, options, value = $bindable() }: { label: string; options: string[]; value: number } = $props();
 </script>
-<label class="fld"><span>{label}</span>
+<label class="fld"><span>{tp(label)}</span>
   <select value={String(value)} onchange={(e) => (value = Number((e.target as HTMLSelectElement).value))}>
-    {#each options as o, i}<option value={String(i)}>{o}</option>{/each}
+    {#each options as o, i}<option value={String(i)}>{tp(o)}</option>{/each}
   </select>
 </label>
 <style>

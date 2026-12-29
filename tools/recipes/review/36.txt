@@ -1,0 +1,62 @@
+# After 32-35: weights inside the yield and serving lines; cards 3402-3700
+@@ acf3cf38
+r Yield: 10 portions => Yield: 18 portions
+@@ 62049733
+r To serve: 420 g per portion => To serve: 365 g per portion
+@@ 6be21008
+r 1 mini cheesecake (25 g) => 1 mini cheesecake (32 g)
+@@ d348a454
+r 1 crostino (20 g) => 1 crostino (24 g)
+@@ 5aa4c8d7
+r 1 lussekatt (60 g) => 1 lussekatt (68 g)
+@@ 59f7cceb
+r To serve: 230 g per portion => To serve: 265 g per portion
+@@ 6d20b186
+r 20 muffins × 120 g => 20 muffins × 60 g
+@@ f1822b6d
+r Halve 1 ripe avocado, remove the stone => Halve 2 ripe avocados, remove the stones
+@@ 79be0246
+r Halve 1 ripe avocado, remove the stone => Halve 2 ripe avocados, remove the stones
+r 1 batch ≈ 225 g (7 × 30 g) => 1 batch ≈ 450 g (15 × 30 g)
+n 15
+@@ 7c631bd6
+r Halve 1 ripe avocado, remove the stone => Halve 2 ripe avocados, remove the stones
+@@ 1936b48e
+r Halve 1 ripe avocado, remove the stone => Halve 2 ripe avocados, remove the stones
+@@ 648e018d
+r (1 avocado, ≈ 220 g gross) => (2 avocados, ≈ 430 g gross)
+@@ be642a50
+r Yield ≈ 980 g => Yield ≈ 1900 g
+@@ 52aa4d98
+r Yield ≈ 980 g => Yield ≈ 1900 g
+@@ e684e0e3
+r 380 g soup in a warm bowl: 10 g vegetarian hard cheese crisp, 1 g chives => 380 g soup in a warm bowl, topped with the cauliflower crisps and 5 g olive oil
+@@ fe98682d
+r (260 g green pea cream soup, 42 g almond foam, 13 g mint oil) => (250 g green pea cream soup, 30 g almond foam, 9 g mint oil)
+@@ 3f86bfff
+r Core 55–57 °C for medium-rare, 63 °C for medium; rest 5 min. => Core ≥ 75 °C (record).
+@@ 575d8aec
+r 1 meringue (20 g): goat curd piped, 0.5 g fresh horseradish grated => 3 meringues (40 g) with the goat curd piped on top
+pg 40
+@@ 1fa91914
+r on a chilled plate => on a warm plate
+@@ f003158d
+r crémeux quenelle, 10 g miso caramel, 10 g crumb, 1 tuile => 80 g crémeux quenelle, 30 g miso caramel, 1 cocoa nib tuile, 30 g crème fraîche sorbet
+@@ 5e7302c6
+r 80 g granita in a frozen glass over 5 g vanilla cream => 80 g granita in a frozen glass over 30 g vanilla cream
+pg 110
+@@ 19656c71
+r ≈ 250 g · 50 portions × 5 g => ≈ 220 g · 44 portions × 5 g
+n* 44
+@@ 7a51e1b2
+r 140 g plate: panna cotta unmoulded, 10 g raspberry gel, 3 raspberries, 1 tuile => 1 bowl (160 g): panna cotta with the raspberry gel, pistachio sablé crumble and raspberries on top
+pg 160
+@@ 07e32c0a
+r 70 g sorbet quenelle in a chilled bowl with gel dots, meringue and 5 g seasonal fruit => 80 g sorbet quenelle in a chilled bowl with 25 g gel dots and 5 g meringue
+pg 110
+@@ 669404a3
+r toss 190 g pasta with 190 g hot ragù => toss 190 g pasta with 280 g hot ragù
+pg 470
+@@ 7df84af1
+r 480 g stew in a warm deep bowl with 2 dumplings on top => 360 g stew in a warm deep bowl with 2 dumplings (65 g) on top
+pg 425

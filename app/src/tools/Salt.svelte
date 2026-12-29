@@ -31,4 +31,4 @@
   <Outs items={[["Fine salt", f1(((+s.w || 0) * (+s.p || 0)) / 100), " g"]]} />
 {/if}
 {#if it[2]}<p class="note">{tx("Time:")} <Timed text={it[2]} label={it[0]} /></p>{/if}
-<p class="note">{s.m === 2 ? "Brine % is salt in water. Keep it at 0–4 °C. Rinse and pat dry after brining." : s.m === 1 ? "Weigh the finished batch (or raw meat), then season to the %." : "Spread evenly, refrigerate uncovered on a rack."}</p>
+<p class="note">{tx(s.m === 2 ? "Brine % is salt in water. Keep it at 0–4 °C. Rinse and pat dry after brining." : s.m === 1 ? "Weigh the finished batch (or raw meat), then season to the %." : "Spread evenly, refrigerate uncovered on a rack.")}</p>

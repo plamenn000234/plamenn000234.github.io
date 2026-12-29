@@ -1,0 +1,48 @@
+# Spanish allergen lines that did not name the same allergens as the English card
+@@ e732b899
+e  · 7 Leche (brioche) =>  · 4 Pescado (salsa barbacoa) · 7 Leche (brioche)
+@@ bdebc54c
+e 7 Leche (mantequilla, yogur griego 10 %). Contiene leche. => 1 Gluten (salsa barbacoa) · 4 Pescado (salsa barbacoa) · 7 Leche (mantequilla, yogur griego 10 %) · 12 Sulfitos (salsa barbacoa). Contiene gluten, pescado, leche y sulfitos.
+@@ f6368ea3
+e 7 Leche (mantequilla, helado de vainilla) · 8 => 3 Huevos (helado de vainilla) · 7 Leche (mantequilla, helado de vainilla) · 8
+e Contiene leche y frutos de cáscara. => Contiene huevo, leche y frutos de cáscara.
+@@ 24f47670
+e 3 Huevos (amaretti) · 7 => 3 Huevos (amaretti) · 6 Soja (helado de chocolate) · 7
+e Contiene huevo, leche y => Contiene huevo, soja, leche y
+@@ 34f25789
+e 9 Apio (jugo de cordero). Contiene leche y apio. => 9 Apio (jugo de cordero) · 12 Sulfitos (jugo de cordero). Contiene leche, apio y sulfitos.
+@@ 7fc4d604
+e jugo de cordero). Contiene leche y apio. => jugo de cordero) · 12 Sulfitos (jugo de cordero). Contiene leche, apio y sulfitos.
+@@ 618f2fd4
+e  · 11 Sésamo (salsa hoisin =>  · 9 Apio (seitán casero) · 11 Sésamo (salsa hoisin
+e Contiene gluten, soja, sésamo => Contiene gluten, soja, apio, sésamo
+@@ dbe11d63
+e  · 7 Leche · =>  · 4 Pescado (salsa tonkatsu) · 7 Leche ·
+@@ 7fdcc41e
+e  · 12 Sulfitos (pasas doradas). Contiene => . Contiene
+@@ b495ea41
+e  · 12 Sulfitos (pasas doradas). Contiene => . Contiene
+@@ f54cd477
+e 12 Sulfitos (sidra natural) => Ninguno de los 14 alérgenos de la UE.
+@@ 760d8590
+e  · 12 Sulfitos (brandy). Contiene crustáceos, pescado, apio y sulfitos. => . Contiene crustáceos, pescado y apio.
+@@ 852e324a
+e  · 12 Sulfitos (brandy). Contiene gluten, crustáceos, leche y sulfitos. => . Contiene gluten, crustáceos y leche.
+@@ 47365a81
+e  · 12 Sulfitos (sidra seca). Contiene gluten, leche, apio, mostaza y sulfitos. => . Contiene gluten, leche, apio y mostaza.
+@@ c336254b
+e  · 12 Sulfitos (brandy). Contiene leche, apio, mostaza y sulfitos. => . Contiene leche, apio y mostaza.
+@@ 360f17e7
+e  · 12 Sulfitos (brandy, vinagre de sidra). Contiene huevos, frutos de cáscara y sulfitos. => . Contiene huevo y frutos de cáscara.
+@@ e7b5ab45
+e  · 12 Sulfitos (vinagre de sidra). Contiene pescado y sulfitos. => . Contiene pescado.
+@@ 508cb6f3
+e  · 12 Sulfitos (chicha de jora o sidra seca). Contiene pescado, apio y sulfitos. => . Contiene pescado y apio.
+@@ 3ed13d92
+e 12 Sulfitos (vinagre de sidra). Contiene sulfitos. => Ninguno de los 14 alérgenos de la UE.
+@@ 4da78aa9
+e mantequilla)  · 7 => mantequilla) · 7
+@@ f54cd477
+e Ninguno de los 14 alérgenos de la UE. => Ninguno de los 14 alérgenos de declaración obligatoria.
+@@ 3ed13d92
+e Ninguno de los 14 alérgenos de la UE. => Ninguno de los 14 alérgenos de declaración obligatoria.

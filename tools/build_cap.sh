@@ -5,6 +5,7 @@
 set -euo pipefail
 rm -rf cap_dist && mkdir -p cap_dist
 cp -r v3 r img lessons cap_dist/
+cp -rL es cap_dist/es && rm cap_dist/es/ing.json cap_dist/es/collections.json
 rm -f cap_dist/v3/sw.js # the files are already on the phone: no offline worker
 cp index.json learn.json drops.json manifest.json privacy.html terms.html icon-192.png icon-512.png icon-maskable-512.png cap_dist/
 printf '{"app":"toquebook"}\n' > cap_dist/alive.json

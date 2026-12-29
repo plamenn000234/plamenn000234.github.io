@@ -4,7 +4,7 @@
   import { fold } from "../core/util";
   import Seg from "../ui/Seg.svelte";
   let { s }: { s: any } = $props();
-  s.q ??= ""; s.sec ??= 0; s.lang ??= 0;
+  s.q ??= ""; s.sec ??= 0; s.lang ??= 2; // Spanish: the second language of most kitchens that read this in English, and the reader's own in the Spanish interface
   // rows: [EN, BG, RU, ES, DE]; English always shows, the second column follows the language picked
   const LANGS = [["Български", 1], ["Русский", 2], ["Español", 3], ["Deutsch", 4]] as const;
   const secs = ["All", ...LD.gloss.map((g) => g[0])];

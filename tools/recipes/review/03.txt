@@ -1,0 +1,95 @@
+@@ 7f27e7b1
+r Yield: ≈ 950 g => Yield: ≈ 1900 g
+@@ 8468e836
+r Yield: ≈ 850 g => Yield: ≈ 1700 g
+@@ ff5856a4
+r Yield: ≈ 600 g => Yield: ≈ 1200 g
+@@ 1b42d100
+r Yield: ≈1920 g => Yield: ≈3840 g
+r- Batch · Yield ≈ 1920 g => Batch · Yield ≈ 3840 g
+@@ 1c304f7b
+r Yield: ≈2160 g => Yield: ≈4320 g
+r- Batch · Yield ≈ 2160 g => Batch · Yield ≈ 4320 g
+@@ 20961d53
+r Yield: ≈2240 g => Yield: ≈4480 g
+r- Batch · Yield ≈ 2240 g => Batch · Yield ≈ 4480 g
+@@ 434b4bb6
+r Yield: ≈2560 g => Yield: ≈5120 g
+r- Batch · Yield ≈ 2560 g => Batch · Yield ≈ 5120 g
+@@ adb1500b
+r Yield: ≈ 1900 g => Yield: ≈ 3800 g
+@@ 2614dc42
+r Yield: ≈ 2400 g => Yield: ≈ 4800 g
+@@ 3c27e418
+r Yield: ≈ 1000 g => Yield: ≈ 3000 g
+@@ 7758b255
+r Yield: ≈ 1000 g => Yield: ≈ 3000 g
+@@ 93844eb9
+r- Yield ≈1520 g => Yield ≈3040 g
+@@ 4d5bda3c
+r 10 timbales × 100 g + 30 g fonduta => 10 × 130 g (100 g flan + 30 g fonduta)
+pg 130
+@@ 752af37c
+r ≥ 63 °C max 3 h => ≥ 63 °C max 2 h
+@@ cb139893
+r Portion: 200 g slice + 50 g sauce => Portion: 270 g (220 g slice, 50 g sauce)
+r rest 10 min; slice 2 cm => rest 10 min; slice 3 cm
+pg 270
+@@ c2d96050
+r batch of ≈ 1155 g => batch of ≈ 1030 g
+@@ c2e48d16
+r To serve: 2 arayes halves (185 g), crisp from the grill: => To serve: 1 filled half (155 g), crisp from the grill, cut in two:
+@@ 58e64619
+r in a bowl: 1 g mint, 2 olives; => in a bowl, mint leaves on top;
+@@ faf88ced
+r , 1 g parsley, 2 g toasted pine nuts => , 1 g parsley and mint
+@@ df0debec
+r To serve: 300 g shawarma plate: 150 g sliced chicken on a warm plate, 40 g toum, 30 g pickles, 30 g tomato-onion salad, 1 warm pita; core 75 °C, serve at once. => To serve: 1 wrap (300 g) per guest, cut on the bias, on a warm plate; core 75 °C, serve at once.
+@@ b79cafa9
+r To serve: 200 g kofta on a warm plate: 40 g yoghurt-mint dressing => To serve: 2 kofta (145 g) on a warm plate: 55 g yoghurt-mint dressing
+@@ f0a5f9e2
+r Portion: 300 g tagine + 150 g couscous => Portion: 450 g (300 g tagine, 150 g couscous)
+r 3 g toasted almonds, 1 g sesame, 1 g coriander => 3 g toasted almonds, 1 g coriander
+pg 450
+@@ 52afe711
+n 48
+r Portion: 70 g => Portion: 90 g
+r 1 piece (70 g) => 1 piece (90 g)
+pg 90
+@@ 7927ad78
+r Portion: 2 dumplings + 250 g broth => Portion: 370 g (2 dumplings 120 g, 250 g broth)
+r To serve: 1 Kaspressknödel in 200 ml hot Rindssuppe in a warm soup plate (250 g) => To serve: 2 Kaspressknödel (120 g) in 250 g hot Rindssuppe in a warm soup plate
+pg 370
+@@ a58b5264
+r Portion: 2 dumplings + 150 g kraut => Portion: 325 g (2 dumplings 165 g, 160 g kraut)
+r To serve: 150 g per portion. => To serve: 325 g per portion.
+pg 325
+@@ d312b082
+r 1 Wiener Schnitzel (160 g) => 1 Wiener Schnitzel (≈ 200 g)
+pg 200
+@@ b10de62b
+r Portion: 150 g cheese + garnish => Portion: 390 g (150 g cheese, 240 g garnish)
+r To serve: 150 g per portion in its dish => To serve: 150 g cheese per portion in its dish
+pg 390
+@@ 85a61c3a
+r Portion: ≈ 180 g fondue + 100 g bread + 100 g potatoes => Portion: 415 g (180 g fondue, 100 g bread, 100 g potatoes, 35 g pickles)
+r To serve: 180 g per portion. => To serve: 180 g fondue per portion.
+pg 415
+@@ f64edf3a
+r Portion: 200 g meat + garnish => Portion: 320 g (200 g meat, 120 g garnish)
+r To serve: 200 g per portion. => To serve: 200 g sliced meat per portion.
+pg 320
+@@ e1657502
+r Portion: 200 g cheese + 200 g potatoes + garnish => Portion: 500 g (200 g cheese, 200 g potatoes, 100 g garnish)
+r scraped to order over 150 g boiled potatoes => scraped to order over 200 g boiled potatoes
+pg 500
+@@ 1abbb1fb
+r divide into 4, brush => divide into 12, brush
+r scatter ¼ of the crumbs over the lower third, then ¼ of the apples => scatter 1/12 of the crumbs over the lower third, then 1/12 of the apples
+@@ 116127e7
+r Portion: 80 g mas huni + 2 roshi ≈ 180 g => Portion: 180 g (80 g mas huni, 2 roshi, lime)
+pg 180
+@@ 4d5bda3c
+e 10 timbales × 100 g + 30 g de fonduta => 10 × 130 g (100 g de flan + 30 g de fonduta)
+@@ cb139893
+e Ración: 200 g de corte + 50 g de salsa => Ración: 270 g (220 g de corte, 50 g de salsa)

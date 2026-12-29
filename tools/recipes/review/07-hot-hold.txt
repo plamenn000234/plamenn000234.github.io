@@ -1,0 +1,184 @@
+@@ 004e5b89
+r Hold hot in the broth ≥ 63 °C max 4 h => Hold hot in the broth ≥ 63 °C max 2 h
+@@ d7848315
+r hold in the soup kettle ≥ 63 °C max 3 h => hold in the soup kettle ≥ 63 °C max 2 h
+@@ ea762db9
+r Hold in the soup kettle ≥ 63 °C max 3 h => Hold in the soup kettle ≥ 63 °C max 2 h
+@@ 8cfcdf19
+r coats about 1.3 kg => coats about 1 kg
+@@ 81a0d48c
+r coats about 1.2 kg => coats about 1 kg
+@@ 690891af
+r coats about 2 kg => coats about 1 kg
+@@ 92ac3961
+r coats about 2 kg => coats about 1 kg
+@@ 1d15b1e8
+r coats about 2.5 kg => coats about 1 kg
+@@ b8dfebf4
+r Hold ≥ 63 °C max 4 h => Hold ≥ 63 °C max 2 h
+@@ a3c2ba66
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 1430d49a
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ f42099ee
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 810d82a8
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 0ed26b15
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 11fde455
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ f9b592ef
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 271cfb50
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ d94c3040
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ a3b8418e
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 7915a7b1
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 425503c9
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 59ecc2ce
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 15bbe249
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ a69c0e8b
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 3cde5ca7
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 16c61083
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 1c9714fa
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 2db5b88c
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 8f5533ec
+r Hot hold in broth ≥ 63 °C max 3 h => Hot hold in broth ≥ 63 °C max 2 h
+@@ 3ea560fe
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 983b2a72
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 453e7769
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ f4861e1d
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 8ce19ec5
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ ed6a16f9
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 4dffe205
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 0c57d85e
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 2c577107
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 0fabc8c3
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ c936cde1
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 82e29014
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ bf91ae5a
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 67c990d1
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 1a56322a
+r Hold hot ≥ 63 °C max 3 h => Hold hot ≥ 63 °C max 2 h
+@@ ca4c129a
+r Hold hot ≥ 63 °C max 3 h => Hold hot ≥ 63 °C max 2 h
+@@ 24cbc2be
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ bbafd0d4
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ da1fe636
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 8fa90710
+r Hold both covered ≥ 63 °C max 3 h => Hold both covered ≥ 63 °C max 2 h
+@@ 13558b19
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ d0873858
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ dcf35157
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ 70563e58
+r Hold at ≥ 63 °C for max 4 h => Hold at ≥ 63 °C for max 2 h
+@@ 1eb93b83
+r Hold at ≥ 63 °C for max 4 h => Hold at ≥ 63 °C for max 2 h
+@@ 2e100356
+r Hold ≥ 63 °C max 4 h => Hold ≥ 63 °C max 2 h
+@@ 2b63dc2a
+r Hot hold above 63 °C max 4 h => Hot hold above 63 °C max 2 h
+@@ b43af8d9
+r Hold ≥ 63 °C max 4 h => Hold ≥ 63 °C max 2 h
+@@ 905767dd
+r Hold wrapped above 63 °C max 4 h => Hold wrapped above 63 °C max 2 h
+r Hot hold above 63 °C max 4 h => Hot hold above 63 °C max 2 h
+@@ 5a179486
+r Hold chicken ≥ 63 °C max 4 h => Hold chicken ≥ 63 °C max 2 h
+@@ c6e33f15
+r Hold ≥ 63 °C max 4 h => Hold ≥ 63 °C max 2 h
+@@ 6ba7bca0
+r Hot hold above 63 °C max 4 h => Hot hold above 63 °C max 2 h
+@@ 2a9007be
+r Hold above 63 °C max 4 h => Hold above 63 °C max 2 h
+r Hot hold above 63 °C max 4 h => Hot hold above 63 °C max 2 h
+@@ 6cd60277
+r Hold above 63 °C max 4 h => Hold above 63 °C max 2 h
+r Hot hold above 63 °C max 4 h => Hot hold above 63 °C max 2 h
+@@ 41d9face
+r Hot hold above 63 °C max 4 h => Hot hold above 63 °C max 2 h
+@@ 64dc1a72
+r Hot hold above 63 °C max 4 h => Hot hold above 63 °C max 2 h
+@@ 76473af2
+r coats about 2 kg => coats about 1 kg
+@@ 8381af72
+r coats about 2 kg => coats about 1 kg
+@@ f12a3649
+r Hold at ≥ 63 °C max 4 h => Hold at ≥ 63 °C max 2 h
+@@ 17897eef
+r Hold at ≥ 63 °C max 4 h => Hold at ≥ 63 °C max 2 h
+@@ bd6ac331
+r Hold at ≥ 63 °C max 4 h => Hold at ≥ 63 °C max 2 h
+@@ fa76afdc
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 5075dd5c
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 51dd2f14
+r Hot hold ≥63 °C max 3 h => Hot hold ≥63 °C max 2 h
+@@ 2d9234ae
+r Hot hold ≥63 °C max 3 h => Hot hold ≥63 °C max 2 h
+@@ 2703b8dc
+r Hot hold ≥63 °C max 3 h => Hot hold ≥63 °C max 2 h
+@@ 23ad90b2
+r Hot hold ≥63 °C max 3 h => Hot hold ≥63 °C max 2 h
+@@ 3e78fd09
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 4ba86f9a
+r Hot hold ≥ 63 °C max 3 h => Hot hold ≥ 63 °C max 2 h
+@@ e4055201
+r Hot hold ≥63 °C max 3 h => Hot hold ≥63 °C max 2 h
+@@ 7a9a7716
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+r Hot hold ≥63 °C max 3 h => Hot hold ≥63 °C max 2 h
+@@ c9ed1508
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ a23f9083
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ a4c1d3f2
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 845619a6
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ fa321f2d
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ fe61ae46
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 7d8f0bd8
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h
+@@ 5d064dc4
+r Hold ≥ 63 °C max 3 h => Hold ≥ 63 °C max 2 h

@@ -39,7 +39,7 @@
   h2 { font-size: 22px; line-height: 1.25; color: #fff; }
   p { color: color-mix(in srgb, var(--hero-ink) 70%, transparent); font-size: 15px; }
   .bt { display: grid; gap: 10px; margin-top: 14px; }
-  .go { height: 60px; border: 0; border-radius: 18px; background: var(--accent); color: var(--accent-ink); font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-  .again { height: 48px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 16px; background: none; color: inherit; font-size: 15px; }
+  .go { height: 60px; border: 0; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .again { height: 48px; border: 1px solid rgba(255, 255, 255, .22); border-radius: var(--r); background: none; color: inherit; font-size: 15px; }
   @media (prefers-reduced-motion: reduce) { .svc { animation: none; } }
 </style>

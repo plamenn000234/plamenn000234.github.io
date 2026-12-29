@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { dec } from "../core/dec";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // Menu engineering: each dish by popularity (how many sold) and by profit per portion.
   // Star = popular and profitable, Plowhorse = popular but low profit, Puzzle = profitable but rarely ordered, Dog = neither.
   // Popular = at least 70 % of an equal share of the sales (Kasavana & Smith). Profitable = profit per portion at or above the menu's weighted average.
@@ -15,7 +16,7 @@
   const M = new Persisted<{ vat: number | ""; src: string; rows: Record<string, Row> }>(KEYS.mix, { vat: 20, src: "", rows: {} });
   if (!M.v.rows) M.v.rows = {};
   const menus = savedMenus();
-  const srcs = [...(ord.v.lines.length ? [["o", "Current order: " + (ord.v.name || "Order")]] : []), ...menus.map((m) => ["m:" + m.id, "Menu: " + m.name])] as [string, string][];
+  const srcs = [...(ord.v.lines.length ? [["o", tx("Current order:") + " " + tx(ord.v.name || "Order")]] : []), ...menus.map((m) => ["m:" + m.id, tx("Menu:") + " " + m.name])] as [string, string][];
   if (!srcs.some((x) => x[0] === M.v.src)) M.v.src = srcs[0]?.[0] || "";
   const ids = $derived.by(() => {
     const src = M.v.src;
@@ -52,7 +53,7 @@
     Puzzle: "It earns well but sells little. Move it to a better place on the menu, rename or describe it better, let the staff recommend it.",
     Dog: "Low sales and low profit. Replace it or rework it, unless it must stay (a guest favourite, kids menu).",
   };
-  const c = curSym(), m2 = (v: number | null) => (v == null || !isFinite(v) ? "–" : (Math.round(v * 100) / 100).toFixed(2));
+  const c = curSym(), m2 = (v: number | null) => (v == null || !isFinite(v) ? "–" : dec((Math.round(v * 100) / 100).toFixed(2)));
   function text() {
     let t = "MENU ENGINEERING · " + (srcs.find((x) => x[0] === M.v.src)?.[1] || "") + "\n" + res.total + " sold · average profit " + money(res.avgCm) + " per portion\n";
     for (const k of ["Star", "Plowhorse", "Puzzle", "Dog"]) { const a = res.rows.filter((r) => r.cls === k); if (a.length) t += "\n" + k.toUpperCase() + "\n" + a.map((r) => "- " + r.t + ": " + r.sold + " sold, profit " + money(r.cm!) + ", food cost " + f1(r.fc!) + " %").join("\n") + "\n" + ADVICE[k] + "\n"; }
@@ -70,25 +71,25 @@
   <p class="note">{tx("For each dish: menu price with VAT and portions sold in the period (a week or a month from your till). Portion cost comes from your product prices; type it if it is missing.")}</p>
   <div class="mm">{#each ids as id (id)}{@const x = M.v.rows[id]}{@const r = res.rows.find((y) => y.id === id)}{#if x}
     <div class="dish">
-      <div class="dn"><a href="#r-{id}">{byId.get(id)!.t}</a>{#if r?.cls}<em class="cls {r.cls.toLowerCase()}">{r.cls}</em>{/if}</div>
+      <div class="dn"><a href="#r-{id}">{byId.get(id)!.t}</a>{#if r?.cls}<em class="cls {r.cls.toLowerCase()}">{tx(r.cls)}</em>{/if}</div>
       <div class="g3">
         <Field label={tx("Menu price")} unit={c} bind:value={x.p} />
         <Field label={tx("Sold")} bind:value={x.n} />
-        <Field label={tx("Portion cost")} unit={c} placeholder={r?.ac != null ? m2(r.ac) : "type it"} bind:value={x.c} />
+        <Field label={tx("Portion cost")} unit={c} placeholder={r?.ac != null ? m2(r.ac) : tx("type it")} bind:value={x.c} />
       </div>
-      {#if r?.cm != null}<small class="muted">{tx("Profit")} {m2(r.cm)} {c} {tx("· food cost")} {f1(r.fc!)} %{r.mix != null ? " · " + f1(r.mix) + " % of sales" : ""}</small>{/if}
+      {#if r?.cm != null}<small class="muted">{tx("Profit")} {m2(r.cm)} {c} {tx("· food cost")} {f1(r.fc!)} %{r.mix != null ? " · " + tf("{0} % of sales", f1(r.mix)) : ""}</small>{/if}
     </div>
   {/if}{/each}</div>
   {#if res.n >= 2}
     <Outs items={[["Portions sold", String(res.total), ""], ["Average profit", m2(res.avgCm), " " + c], ["Food cost", res.fc != null ? f1(res.fc) : "–", " %"], ["Gross profit", m2(res.gp), " " + c]]} />
     <div class="quad">
       {#each [["Plowhorse", "Popular, low profit"], ["Star", "Popular, high profit"], ["Dog", "Rare, low profit"], ["Puzzle", "Rare, high profit"]] as [k, l]}
-        <div class="q {k.toLowerCase()}"><b>{k}</b><small>{l}</small><ul>{#each res.rows.filter((r) => r.cls === k) as r}<li>{r.t}</li>{:else}<li class="muted">–</li>{/each}</ul></div>
+        <div class="q {k.toLowerCase()}"><b>{tx(k)}</b><small>{tx(l)}</small><ul>{#each res.rows.filter((r) => r.cls === k) as r}<li>{r.t}</li>{:else}<li class="muted">–</li>{/each}</ul></div>
       {/each}
     </div>
-    {#each ["Star", "Plowhorse", "Puzzle", "Dog"] as k}{#if res.rows.some((r) => r.cls === k)}<p class="note"><b>{k}:</b> {ADVICE[k]}</p>{/if}{/each}
+    {#each ["Star", "Plowhorse", "Puzzle", "Dog"] as k}{#if res.rows.some((r) => r.cls === k)}<p class="note"><b>{tx(k)}:</b> {tx(ADVICE[k])}</p>{/if}{/each}
     <p class="note">{tx("Popular = at least")} {f1(res.popLim)} {tx("% of portions sold (70 % of an equal share). High profit =")} {m2(res.avgCm)} {c} {tx("per portion or more (the weighted average).")}</p>
-    <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Menu engineering", text())}>{tx("Share")}</Button></div>
+    <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Menu engineering"), text())}>{tx("Share")}</Button></div>
   {:else}<p class="note">{tx("Enter price and sold for at least two dishes to see the result.")}</p>{/if}
 {/if}
 <style>
@@ -96,7 +97,7 @@
   .dish { display: grid; gap: 8px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--hair); }
   .dn { display: flex; align-items: center; gap: 10px; justify-content: space-between; } .dn a { font: 600 15px var(--f-display); color: var(--ink); }
   .g3 { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cls { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--sunk); flex: none; }
+  .cls { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: var(--r-c); background: var(--sunk); flex: none; }
   .cls.star, .q.star b { color: light-dark(#1f7a3a, #6fd08c); } .cls.plowhorse, .q.plowhorse b { color: light-dark(#8a5200, #f0b45a); } .cls.puzzle, .q.puzzle b { color: light-dark(#2b5cab, #8fb4ff); } .cls.dog, .q.dog b { color: var(--warn); }
   .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
   .q { padding: 12px 14px; border-radius: var(--r-s); background: var(--sunk); display: grid; gap: 2px; align-content: start; }

@@ -1,0 +1,195 @@
+@@ 728a6f51
+r To serve: 110 g vegetables and eggs => To serve: 110 g vegetables, olives, anchovies and halved eggs
+e 110 g de verduras y huevos, 155 g => 110 g de verduras, aceitunas, anchoas y huevos por la mitad, 155 g
+@@ 51192df1
+r batch of ≈ 1900 g => batch of ≈ 3150 g
+@@ ca6baa3f
+r Portion: 380 g => Portion: 480 g
+r To serve: 380 g per portion => To serve: 480 g per portion
+pg 480
+e Ración: 380 g => Ración: 480 g
+e Para servir: 380 g => Para servir: 480 g
+@@ 62b301c7
+r red onion, grilled pepper and 40 g urnebes alongside => grilled red onion and 50 g urnebes alongside
+e cebolla morada, pimiento asado y 40 g de urnebes => cebolla morada asada y 50 g de urnebes
+@@ 6f9e92cc
+r batch of ≈ 2129 g => batch of ≈ 1900 g
+@@ 911ff34c
+r Portion: 220 g skate + garnish ≈ 330 g => Portion: 330 g (220 g skate + garnish)
+r To serve: 220 g per portion. Plate skate => To serve: 330 g per portion. Plate 220 g skate
+pg 330
+e Ración: 220 g de raya + guarnición ≈ 330 g => Ración: 330 g (220 g de raya + guarnición)
+e Para servir: 220 g por ración. Emplatar la raya => Para servir: 330 g por ración. Emplatar 220 g de raya
+@@ bbaf60c2
+r Portion: 160 g raw beef + rice + vegetables ≈ 430 g => Portion: 430 g (from 160 g raw beef, with vegetables, rice and dip)
+r To serve: 160 g beef cubes => To serve: 130 g beef cubes
+pg 430
+e Ración: 160 g de ternera en crudo + arroz + verduras ≈ 430 g => Ración: 430 g (160 g de ternera en crudo, verduras, arroz y salsa)
+e Para servir: 160 g de dados de ternera => Para servir: 130 g de dados de ternera
+@@ 9c90b734
+r Portion: 1 ≈ 330 g => Portion: 1 ≈ 365 g
+r 1 patacón (330 g) => 1 patacón (365 g)
+pg 365
+e Ración: 1 ≈ 330 g => Ración: 1 ≈ 365 g
+e 1 patacón (330 g) => 1 patacón (365 g)
+@@ 6f2d6b20
+r Yield: ≈2400 g => Yield: ≈4800 g
+r Batch · Yield ≈ 2400 g => Batch · Yield ≈ 4800 g
+e ≈ 2400 g => ≈ 4800 g
+@@ 98d24d59
+r Fry 50 g ladles => Fry 60 g ladles
+@@ 3b64697d
+q Curing salt No. 1 (6.25 % sodium nitrite) 2.4 => 2.3
+r 2.4 g curing salt No. 1 (6.25 % sodium nitrite) for 1.9 kg meat, liver and fat = 81 mg/kg => 2.3 g curing salt No. 1 (6.25 % sodium nitrite) for 1.85 kg meat, liver and fat = 78 mg/kg
+r to core 70 °C => to core ≥ 75 °C
+e 2,4 g de sal de curado n.º 1 (6,25 % de nitrito sódico) para 1,9 kg de carne, hígado y grasa = 81 mg/kg => 2,3 g de sal de curado n.º 1 (6,25 % de nitrito sódico) para 1,85 kg de carne, hígado y grasa = 78 mg/kg
+e hasta 70 °C en el corazón => hasta ≥ 75 °C en el corazón
+@@ 9f05dce2
+a 1 Brussels sprouts 3500
+a 1 Carrots 3000
++ 1 Trim the sprouts; cut the carrots into batons; steam at 100 °C 8–10 min until a knife goes in easily; season.
+r 50 g sprouts and carrots => 50 g steamed sprouts and carrots
+e+ 1 Limpiar las coles de Bruselas; cortar las zanahorias en bastones; cocer al vapor a 100 °C 8–10 min hasta que el cuchillo entre con facilidad; sazonar.
+@@ cdab386d
+r Portion: ≈ 130 g => Portion: ≈ 190 g
+r 1 slice (130 g) => 1 slice (190 g)
+pg 190
+e Ración: ≈ 130 g => Ración: ≈ 190 g
+e 1 porción (130 g) => 1 porción (190 g)
+@@ 70419c18
+q Chicken livers 500 => 250
+q Butter 300 => 150
+q Eggs 150 => 75
+q Shallot 60 => 30
+q Port 60 => 30
+q Brandy 30 => 15
+q Thyme 3 => 2
+q Salt 9 => 5
+q Yield 950 => 475
+r thyme in 20 g butter => thyme in 10 g butter
+@@ 0aae268f
+q White bread rolls 12 => 720
+r beef dipped in jus, 20 g horseradish => beef dipped in jus, 12 g horseradish
+@@ c77228f7
+r Portion: 80 g tuna ≈ 140 g plated => Portion: 140 g plated (80 g tuna)
+pg 140
+e Ración: 80 g de atún ≈ 140 g emplatado => Ración: 140 g emplatado (80 g de atún)
+@@ a169e5d9
+r Portion: 500 g raw bone-in → ≈ 400 g cooked + garnish => Portion: 670 g (≈ 400 g cooked T-bone from 500 g raw, 270 g garnish)
+r To serve: 500 g per portion: T-bone on a warm board, 25 g herb butter on top, grilled tomato beside => To serve: 670 g per portion: T-bone on a warm board, 15 g herb butter on top, grilled tomato and fries beside
+pg 670
+e Ración: 500 g en crudo con hueso → ≈ 400 g cocinado + guarnición => Ración: 670 g (≈ 400 g de T-bone cocinado a partir de 500 g en crudo, 270 g de guarnición)
+e Para servir: 500 g por ración: T-bone sobre tabla caliente, 25 g de mantequilla de hierbas encima y tomate asado al lado => Para servir: 670 g por ración: T-bone sobre tabla caliente, 15 g de mantequilla de hierbas encima, tomate asado y patatas fritas al lado
+@@ fc94c4c5
+r Batch · 8 portions => Batch · 16 portions
+e Rendimiento: 16 raciones => Rendimiento: 16 raciones
+@@ 300552d6
+r wine and vinegar to 3 tbsp => wine and vinegar to ≈ 45 g
+e a 3 cucharadas => a ≈ 45 g
+@@ 8fb7e33d
+q Yield 1600 => 2200
+r Batch · Yield ≈ 1600 g => Batch · Yield ≈ 2200 g
+r To serve: 160 g (90 g dry => To serve: 220 g (90 g dry
+pg 220
+e Ración: 160 g => Ración: 220 g
+e Para servir: 160 g (90 g => Para servir: 220 g (90 g
+@@ 1a303858
+r Portion: ≈ 420 g => Portion: ≈ 520 g
+pg 520
+e Ración: ≈ 420 g => Ración: ≈ 520 g
+@@ e0e4f8fe
+r Portion: 120 g granita + 30 g cream => Portion: 150 g (120 g granita + 30 g cream)
+pg 150
+e Ración: 120 g de granizado + 30 g de nata => Ración: 150 g (120 g de granizado + 30 g de nata)
+@@ 09b60c1b
+x Vegetarian hard cheese (Parmesan-style) 100
+q Vegetarian hard cheese (Parmesan-style) 250 => 350
+@@ 9607c266
+r 16 portions (Ø24 cm) => 16 portions (2 pies Ø24 cm)
+r 1 pie => 2 pies
+r line a Ø24 cm tin => line two Ø24 cm tins
+r Cut into 8. => Cut each pie into 8.
+r 1/8 of the pie => 1/8 of a pie
+e 16 raciones (Ø 24 cm) => 16 raciones (2 tartas de Ø 24 cm)
+e forrar un molde de Ø 24 cm => forrar dos moldes de Ø 24 cm
+e Cortar en 8. => Cortar cada tarta en 8.
+e 1/8 de la tarta => 1/8 de una tarta
+@@ d79c91ea
+r To serve: 220 g per portion => To serve: 240 g per portion
+pg 240
+e Rendimiento: 10 × 220 g · Ración: 220 g => Rendimiento: 10 × 240 g · Ración: 240 g
+e Para servir: 220 g => Para servir: 240 g
+@@ 6479eedb
+r 20/15 cm, 3 layers each => 25/15 cm, 4 layers each
+e Rendimiento: 40 raciones => Rendimiento: 40 raciones
+@@ 5d00024f
+r 1 flamenquín (100 g) => 1 flamenquín (180 g)
+r Portion: 200 g => Portion: 280 g
+pg 280
+e Ración: 200 g => Ración: 280 g
+e Para servir: 200 g por ración. Servir con patatas fritas y mayonesa. => Para servir: 1 flamenquín (180 g) cortado al bies en plato caliente con 85 g de patatas fritas y 15 g de mayonesa; servir al momento.
+@@ adaa9879
+pg 500
+@@ 66c36865
+n 5
+@@ 941078d9
+r 30 g coconut sambol and 20 g seeni sambol => 20 g lunu miris and 20 g seeni sambol
+e 30 g de sambol de coco y 20 g de seeni sambol => 20 g de lunu miris y 20 g de seeni sambol
+@@ 46167829
+r To serve: 5 falafel (150 g with sauce) => To serve: 4 falafel (120 g)
+r 40 g tahini sauce, 20 g pickled => 30 g tahini sauce, 20 g pickled
+e Para servir: 5 faláfeles (150 g con salsa) => Para servir: 4 faláfeles (120 g)
+e 40 g de salsa de tahini => 30 g de salsa de tahini
+@@ 8bf802c3
+r 400 g beef and broth over => 500 g beef and broth over
+pg 650
+e Ración: 400 g => Ración: 650 g
+e Para servir: 400 g por ración. Servir en boles => Para servir: 500 g de carne y caldo por ración. Servir en boles
+@@ c1deede4
+r Portion: 250 g secreto · 150 g potatoes g => Portion: 280 g (130 g secreto, 150 g potatoes)
+r To serve: 250 g per portion: 130 g secreto sliced across the grain on a warm plate: over 120 g => To serve: 280 g per portion: 130 g secreto sliced across the grain on a warm plate: over 150 g
+pg 280
+e Ración: 130 g de secreto · 150 g de patatas => Ración: 280 g (130 g de secreto, 150 g de patatas)
+e sobre 120 g de patatas a lo pobre, 0.5 g => sobre 150 g de patatas a lo pobre, 0,5 g
+@@ 93960f08
+r Portion: 300 g => Portion: 230 g
+r toss in butter and chives => toss in butter
+pg 230
+e Ración: 300 g => Ración: 230 g
+e saltearlas con mantequilla y cebollino => saltearlas con mantequilla
+@@ f0074644
+r Portion: 280 g liver + 80 g onions + jus => Portion: 280 g (130 g liver, 120 g onions, 30 g jus)
+r 160 g liver per portion, cooked pink, on a warm plate on 90 g caramelised onions => 130 g liver (160 g raw), cooked pink, on a warm plate on 120 g caramelised onions
+e Ración: 280 g de hígado + 80 g de cebolla + jugo => Ración: 280 g (130 g de hígado, 120 g de cebolla, 30 g de jugo)
+e 160 g de hígado, rosado, en plato caliente sobre 90 g => 130 g de hígado (160 g en crudo), rosado, en plato caliente sobre 120 g
+@@ 4bda6545
+d Label with name, date, use-by; vegan, nut-free
+d Cover with a film of oil; store at 0–4 °C.
+ed Etiquetar con nombre, fecha y fecha de caducidad; vegano
+ed Cubrir con una capa de aceite; guardar a 0–4 °C.
+@@ b7dc6dc4
+r To serve: 2 cocadas (30 g) => To serve: 1 cocada (30 g)
+e Para servir: 2 cocadas (30 g) => Para servir: 1 cocada (30 g)
+@@ 4e494931
+r Portion: 100 g dry pasta ≈ 360 g plated => Portion: 360 g plated (100 g dry pasta)
+pg 360
+e Ración: 100 g de pasta seca ≈ 360 g emplatado => Ración: 360 g emplatado (100 g de pasta seca)
+@@ cf578a02
+r Portion: 150 g tortellini ≈ 260 g plated => Portion: 260 g plated (150 g tortellini)
+r To serve: 150 g per portion => To serve: 260 g per portion
+pg 260
+e Ración: 150 g de tortellini ≈ 260 g emplatado => Ración: 260 g emplatado (150 g de tortellini)
+e Para servir: 150 g por ración => Para servir: 260 g por ración
+@@ b7e2e45b
+r Portion: 140 g turkey · 50 g stuffing g => Portion: 190 g (140 g turkey, 50 g stuffing)
+r to core 72 °C => to core ≥ 75 °C
+r 2 slices ballotine (140 g) => 2 slices ballotine (190 g)
+pg 190
+e Ración: 140 g de pavo · 50 g de relleno => Ración: 190 g (140 g de pavo, 50 g de relleno)
+e hasta 72 °C en el corazón => hasta ≥ 75 °C en el corazón
+e ballotine (140 g) => ballotine (190 g)
+@@ fce2be66
+r Portion: 150 g fish · 15 ml oil g => Portion: 150 g fish, 17 g oil
+r 10 g olive oil, 1 lemon wedge => 17 g lemon-parsley oil, 1 lemon wedge
+e 15 ml de aceite => 17 g de aceite
+e 10 g de aceite de oliva, 1 cuña => 17 g de aceite de limón y perejil, 1 cuña

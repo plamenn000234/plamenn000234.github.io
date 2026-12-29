@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { dec } from "../core/dec";
   import { t as tx } from "../core/i18n.svelte";
   // Menu price from portion cost: by target food cost %, or by the profit each portion must bring. Optional rounding to a menu-friendly price.
   import { f1 } from "../core/util";
@@ -18,7 +19,7 @@
     return cand + 1e-9 >= g ? cand : cand + 1;
   });
   const net = $derived(gross / vat);
-  const m2 = (v: number) => (isFinite(v) ? (Math.round(v * 100) / 100).toFixed(2) : "–");
+  const m2 = (v: number) => (isFinite(v) ? dec((Math.round(v * 100) / 100).toFixed(2)) : "–");
 </script>
 <div class="g2"><Field label={tx("Portion cost")} unit={c} bind:value={s.c} /><Field label={tx("VAT %")} bind:value={s.v} /></div>
 <Seg options={["By food cost %", "By profit per portion"]} bind:value={s.by} />

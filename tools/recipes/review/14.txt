@@ -1,0 +1,120 @@
+@@ ac23138a
+r pour in 3 parts stock to 1 part rice => pour in 2.5 parts stock to 1 part rice
+@@ 29cb1f9d
+r guests take 20 g dip => guests take 40 g dip
+@@ 5dcbc94a
+r 60 g katsu fanned, 30 g sauce => 60 g katsu fanned, 60 g sauce
+pg 200
+@@ 1beff1ae
+r wrap (230 g) with 130 g fries => wrap (290 g) with 130 g fries
+pg 420
+@@ 7aa7cfa8
+r 240 g salad, 110 g chicken => 300 g salad, 110 g chicken
+pg 470
+@@ 3cbd1660
+pg 79
+@@ c9b970e8
+r toss with lemon and cinnamon => toss with lemon
+@@ 09911eca
+pg 325
+@@ 95c277ea
+q Yield 2800 => 2300
+pg 390
+@@ d98bcda2
+r 1 half on wilted kale with 30 g vegan gravy; => 1 half (400 g);
+pg 400
+@@ 5dafc840
+pg 480
+@@ fa5c272d
+a 0 Polenta 300
+r 300 g ghiveci beside 120 g soft polenta (mămăligă, cooked 1:4 in water 30 min) => 420 g ghiveci beside 150 g soft polenta (mămăligă, 300 g polenta cooked in 1.2 kg water 30 min)
+q Yield 4200 => 5700
+pg 570
+@@ 45f87924
+r 1.3 kg filling along the long edge => 1.05 kg filling along the long edge
+@@ 733a4847
+r 60 g upma inside => 100 g upma inside
+pg 280
+@@ 23a73706
+pg 75
+@@ 9ea623c3
+pg 475
+@@ c9b2f59e
+pg 560
+@@ 106b6564
+pg 450
+@@ efabbc23
+pg 590
+@@ 3f00f2a2
+pg 500
+@@ bb8b01c7
+r 250 g mushroom masala beside it => 310 g mushroom masala beside it
+pg 510
+@@ adcbe356
+pg 610
+@@ 1151106c
+r 40 g toum in a ramekin => 65 g toum in a ramekin
+pg 390
+@@ a3e22058
+pg 370
+@@ f0ddfbb2
+pg 290
+@@ e203672c
+r 20 g pineapple, 10 g onion-coriander and 30 g salsa verde on each plate => 45 g pineapple, 20 g onion-coriander and 60 g salsa verde on each plate
+pg 350
+@@ 8233ef4a
+al- 4
+e  · 4 Pescado => 
+e con gluten, pescado, leche => con gluten, leche
+@@ 4a0b51b3
+r 320 g per portion: unmoulded stack (230 g) on 40 g hot tomato sauce => 210 g per portion: unmoulded stack (140 g) on 40 g hot tomato sauce
+pg 210
+@@ 42569ecb
+n* 33
+@@ 837e8dcd
+r- To serve: 30 g per portion => To serve: 26 g per portion
+e Para servir: 30 g por ración => Para servir: 26 g por ración
+pg 26
+@@ 47d506a7
+r (220 g total) => (185 g total)
+pg 185
+@@ b2e01123
+pg 130
+@@ a3594214
+pg 280
+@@ 87712750
+q Eggs 20 => 1100
+r 2 eggs, 150 g grits, 40 ml gravy over ham => 2 eggs, 240 g grits, 50 ml gravy over ham
+r 380 g plate: ham steak, 50 ml red-eye gravy, 2 fried eggs, 100 g grits or 1 biscuit => 520 g plate: ham steak, 50 ml red-eye gravy, 2 fried eggs, 240 g grits
+q Yield 3800 => 5200
+pg 520
+@@ f835d1b1
+r Skin and pin-bone sea bream; salt lightly => Use fish frozen at −20 °C for 24 h (or farmed on parasite-free feed). Skin and pin-bone sea bream; salt lightly
+@@ 5eaf2a5f
+r Portion: 150 g chicken + 130 g sauce => Portion: 280 g (150 g chicken + 130 g sauce)
+r 150 g chicken with masala in a warm handi => 150 g chicken with 130 g masala in a warm handi
+pg 280
+@@ 1c3aa16b
+r Portion: 140 g fish + 150 g sauce => Portion: 290 g (140 g fish + 150 g sauce)
+r 140 g fish in curry in a warm bowl => 140 g fish in 150 g curry in a warm bowl
+pg 290
+@@ 8270356f
+r Portion: 160 g pork + 120 g sauce => Portion: 280 g (160 g pork + 120 g sauce)
+r 160 g vindaloo in a warm bowl => 280 g vindaloo in a warm bowl
+pg 280
+@@ 00460a3c
+name Ragù alla Bolognese · Slow-Cooked Beef, Pancetta & Milk
+r Yield: 10 portions · Portion: 350 g => Yield: 25 portions · Portion: 140 g
+r 350 g per portion, plated to order => 140 g per portion, plated to order
+n* 25
+pg 140
+@@ e124a425
+r with 60 g coconut chutney => with 40 g coconut chutney
+pg 95
+@@ a35b8fb2
+r with 60 g coconut chutney => with 40 g coconut chutney
+pg 150
+@@ 84cbabcf
+pg 44
+@@ 05c436b5
+pg 55

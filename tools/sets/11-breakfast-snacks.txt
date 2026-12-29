@@ -1,0 +1,127 @@
+#! Six more breakfasts and two sweet things (24.12.2026). Differences from the cards are in NOTES.md.
+
+%% @breakfast
+
+=== granola | 1c50e3a7 | jar | Honey and almond granola | Granola de miel y almendra | kp504
+125 | 125 g | 5 | Rolled oats | Copos de avena | oats, rolled
+30 | 4 tbsp | 5 | Flaked almonds | Almendras laminadas | almonds, flaked
+20 | 2 tbsp | 5 | Sunflower seeds | Pipas de girasol | sunflower seeds
+30 | 1½ tbsp p | 5 | Honey | Miel
+15 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+10 | 2 tsp p | 5 | Brown sugar | Azúcar moreno
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+0.5 | 1 pinch p | 6 | Salt | Sal
+20 | 2 tbsp | 5 | Raisins | Pasas | raisins +12
+> 6+0 1,2,3,4,5,6,7,8 | Heat the oven to 150 °C. Warm the honey, oil, sugar, cinnamon and salt in a pan until runny. Stir in the oats, almonds and seeds until everything is coated. | Calienta el horno a 150 °C. Templa la miel, el aceite, el azúcar, la canela y la sal en un cazo hasta que estén líquidos. Añade la avena, las almendras y las pipas y remueve hasta que todo quede cubierto.
+> 4+28 o150 | Spread it 1.5 cm thick on a lined tray and bake for 28 minutes. Stir it after 10 and 18 minutes, then press it flat and leave it alone, so it sets in clusters. | Extiéndela en una bandeja con papel, con 1,5 cm de grosor, y hornea 28 minutos. Remueve a los 10 y a los 18 minutos; después apriétala y no la toques más, para que se formen trozos.
+> 2+0 9 | Let it cool on the tray, it turns crisp as it cools. Break it up and mix in the raisins. | Deja que se enfríe en la bandeja: al enfriarse queda crujiente. Rómpela en trozos y mezcla las pasas.
+@ A handful for each person, over cold milk or yoghurt. | Un puñado por persona, con leche fría o yogur.
++ Greek yoghurt or milk, and berries | Yogur griego o leche, y frutos rojos
+! It keeps for three weeks in a closed jar at room temperature, so you can make 12 portions at once. | Aguanta tres semanas en un tarro cerrado a temperatura ambiente, así que puedes hacer 12 raciones de una vez.
+
+=== carrotmuffins | 72ca08fd | teastand | Carrot, apple and walnut muffins | Muffins de zanahoria, manzana y nueces | kp72
+75 | 75 g p | 5 | Flour | Harina | wheat flour
+50 | 4 tbsp p | 5 | Brown sugar | Azúcar moreno
+2 | ½ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+1 | ¼ tsp p | 5 | Baking powder | Levadura química | baking powder
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+0.5 | 1 pinch p | 6 | Salt | Sal
+75 | 1 | 3 | Carrot | Zanahoria | carrots
+40 | ½ small | 3 | Apple | Manzana | apple
+20 | 2 tbsp | 5 | Raisins | Pasas | raisins +12
+20 | 3 tbsp | 5 | Walnuts | Nueces | walnuts
+15 | 3 tbsp | 5 | Desiccated coconut | Coco rallado | desiccated coconut
+50 | 1 | 2 | Egg | Huevo | eggs
+42 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+> 10+0 1,2,3,4,5,6,7,8,9,10,11 | Heat the oven to 175 °C. Mix the flour, sugar, baking soda, baking powder, cinnamon and salt. Grate the carrot and apple and stir them in with the raisins, chopped walnuts and coconut. | Calienta el horno a 175 °C. Mezcla la harina, el azúcar, el bicarbonato, la levadura, la canela y la sal. Ralla la zanahoria y la manzana y añádelas con las pasas, las nueces troceadas y el coco.
+> 4+20 o175 12,13 | Whisk the egg with the oil and fold it in, just until no dry flour is left. Fill {8} small paper cases and bake for 20 minutes, until a skewer comes out clean. | Bate el huevo con el aceite e incorpóralo, solo hasta que no quede harina seca. Llena {8} moldes pequeños de papel y hornea 20 minutos, hasta que un palillo salga limpio.
+@ Two small muffins for each person. A minute in a warm oven makes them soft again. | Dos muffins pequeños por persona. Un minuto en el horno caliente y vuelven a estar tiernos.
+! Keep them in a closed box at room temperature. | Guárdalos en una caja cerrada a temperatura ambiente.
+
+=== eggbake | c6404c15 | egg | Egg bake with mushrooms, spinach and cheddar | Huevos al horno con champiñones, espinacas y cheddar
+350 | 7 | 2 | Eggs | Huevos
+100 | 100 ml | 2 | Milk | Leche
+15 | 1 tbsp | 2 | Butter | Mantequilla
+125 | 125 g | 3 | Mushrooms | Champiñones
+80 | 80 g | 3 | Spinach | Espinacas
+20 | 2 | 3 | Spring onions | Cebolletas | spring onion
+60 | 60 g | 2 | Mature cheddar | Cheddar curado | cheddar
+2.5 | ½ tsp p | 6 | Salt | Sal
+0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
+> 10+0 3,4,5 | Heat the oven to 170 °C. Fry the sliced mushrooms in the butter for 6 minutes, until the pan is dry. Add the spinach for 1 minute, then drain and squeeze out the water. | Calienta el horno a 170 °C. Saltea los champiñones en láminas en la mantequilla 6 minutos, hasta que la sartén quede seca. Añade las espinacas 1 minuto, escurre todo y aprieta para sacar el agua.
+> 5+30 o170 1,2,6,7,8,9 | Whisk the eggs with the milk, salt and pepper. Stir in the vegetables, sliced spring onions and most of the grated cheese. Pour into a lined 20 × 20 cm dish, top with the rest of the cheese and bake for 30 minutes, until set and 75 °C in the middle. | Bate los huevos con la leche, la sal y la pimienta. Añade las verduras, la cebolleta en rodajas y casi todo el queso rallado. Vierte en una fuente de 20 × 20 cm con papel, cubre con el resto del queso y hornea 30 minutos, hasta que cuaje y llegue a 75 °C en el centro.
+@ Cut it into {4} squares. Heat a square until steaming all through. | Córtalo en {4} cuadrados. Calienta cada uno hasta que humee por completo.
++ Toast or a bread roll | Pan tostado o un panecillo
+
+=== gfmuffins | 81b7c998 | teastand | Blueberry and lemon muffins without gluten | Muffins de arándanos y limón sin gluten
+110 | 110 g | 5 | Gluten-free flour mix | Mezcla de harina sin gluten | gluten-free flour blend
+25 | 3 tbsp | 5 | Ground almonds | Almendra molida | almond flour
+55 | 4 tbsp p | 5 | Sugar | Azúcar
+4 | 1 tsp p | 5 | Baking powder | Levadura química | baking powder
+0.5 | 1 pinch p | 6 | Salt | Sal
+50 | 1 | 2 | Egg | Huevo | eggs
+50 | 2½ tbsp | 2 | Plain yoghurt | Yogur natural | yoghurt
+30 | 30 ml | 2 | Milk | Leche
+35 | 2½ tbsp p | 6 | Sunflower oil | Aceite de girasol
+2 | 1 tsp | 3 | Lemon zest | Ralladura de limón | lemon zest
+60 | 60 g | 3 | Blueberries | Arándanos | blueberries
+> 8+15 1,2,3,4,5,6,7,8,9,10 | Mix the flour, ground almonds, sugar, baking powder and salt. Whisk the egg, yoghurt, milk, oil and lemon zest, stir them in and leave the batter for 15 minutes, so the flour takes up the liquid. | Mezcla la harina, la almendra, el azúcar, la levadura y la sal. Bate el huevo, el yogur, la leche, el aceite y la ralladura de limón, añádelos y deja reposar la masa 15 minutos, para que la harina absorba el líquido.
+> 4+20 o180 11 | Heat the oven to 180 °C. Fold in the blueberries and fill {8} small paper cases. Bake for 20 minutes, until a skewer comes out clean. | Calienta el horno a 180 °C. Incorpora los arándanos y llena {8} moldes pequeños de papel. Hornea 20 minutos, hasta que un palillo salga limpio.
+@ Two small muffins for each person. For someone with coeliac disease check that the flour mix and the baking powder say gluten-free. | Dos muffins pequeños por persona. Si hay alguien celíaco, comprueba que la harina y la levadura digan sin gluten.
+! Keep them in a closed box at room temperature. | Guárdalos en una caja cerrada a temperatura ambiente.
+
+=== quinoaporridge | c28b308b | spa | Quinoa porridge with cinnamon and berries | Gachas de quinoa con canela y frutos rojos
+160 | 160 g | 5 | Quinoa | Quinoa
+600 | 600 ml | 5 | Almond milk | Bebida de almendra | almond milk
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+0.5 | 1 pinch p | 6 | Salt | Sal
+30 | 1½ tbsp p | 5 | Maple syrup or sugar | Sirope de arce o azúcar | maple syrup
+120 | 120 g e | 3 | Frozen mixed berries | Frutos rojos congelados | berries, mixed
+40 | 4 tbsp e | 5 | Pumpkin or sunflower seeds | Pipas de calabaza o girasol | pumpkin seeds
+> 4+25 1,2,3,4,5 | Rinse the quinoa in a sieve until the water runs clear. Simmer it with the almond milk, {160 ml} water, the cinnamon and salt for 25 minutes, stirring often, until creamy. Stir in the syrup. | Lava la quinoa en un colador hasta que el agua salga clara. Cuécela a fuego suave con la bebida de almendra, {160 ml} de agua, la canela y la sal 25 minutos, removiendo a menudo, hasta que quede cremosa. Añade el sirope.
+@ Heat it with a splash of almond milk until steaming all through. Put the berries and seeds on top. | Caliéntalas con un chorrito de bebida de almendra hasta que humeen por completo. Pon encima los frutos rojos y las pipas.
+
+=== hummus | ffe953c1 | hummus | Hummus for toast and lunch boxes | Hummus para tostadas y táper
+240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
+40 | 2½ tbsp | 5 | Tahini | Tahini
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+4 | 1 clove | 3 | Garlic | Ajo
+3 | ½ tsp p | 6 | Salt | Sal
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+> 4+0 1 | Drain the chickpeas and heat them in fresh water for 3 minutes. Warm chickpeas blend smoother. Drain them again. | Escurre los garbanzos y caliéntalos en agua limpia 3 minutos. Templados se trituran más finos. Escúrrelos otra vez.
+> 6+0 2,3,4,5,6 | Blend them with the tahini, lemon juice, garlic and salt. With the motor running add the olive oil and {30 ml} ice-cold water, until creamy. | Tritúralos con el tahini, el zumo de limón, el ajo y la sal. Con el motor en marcha añade el aceite y {30 ml} de agua muy fría, hasta que quede cremoso.
+@ Spread it on toast, or take it with carrot and cucumber sticks. | Úntalo en una tostada o llévatelo con palitos de zanahoria y pepino.
++ Toast or pitta, carrot and cucumber sticks | Tostada o pan de pita, palitos de zanahoria y pepino
+
+%% @sweet
+
+=== carrotcake | 475b3e4a | cake | Carrot cake with cream cheese frosting | Tarta de zanahoria con crema de queso
+60 | 60 g p | 5 | Flour | Harina | wheat flour
+70 | 5 tbsp p | 5 | Sugar | Azúcar
+50 | 1 | 2 | Egg | Huevo | eggs
+42 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+70 | 1 | 3 | Carrot | Zanahoria | carrots
+20 | 3 tbsp | 5 | Walnuts | Nueces | walnuts
+2 | ½ tsp p | 5 | Baking powder | Levadura química | baking powder
+1 | ¼ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+0.5 | 1 pinch p | 6 | Salt | Sal
+60 | 60 g | 2 | Cream cheese | Queso crema | cream cheese
+15 | 1 tbsp | 2 | Butter | Mantequilla
+25 | 3 tbsp | 5 | Icing sugar | Azúcar glas | icing sugar
+> 10+0 1,2,3,4,5,6,7,8,9,10 | Heat the oven to 170 °C. Beat the egg and sugar for 3 minutes, then pour in the oil in a thin stream. Fold in the flour, baking powder, baking soda, cinnamon and salt, then the grated carrot and chopped walnuts. | Calienta el horno a 170 °C. Bate el huevo con el azúcar 3 minutos y añade el aceite en un hilo fino. Incorpora la harina, la levadura, el bicarbonato, la canela y la sal, y después la zanahoria rallada y las nueces troceadas.
+> 2+28 o170 | Pour it into a small lined loaf tin, 18 × 9 cm for 4 portions, and bake for 28 minutes, until a skewer comes out clean. Let it cool completely, or the frosting melts. | Viértela en un molde alargado pequeño con papel, de 18 × 9 cm para 4 raciones, y hornea 28 minutos, hasta que un palillo salga limpio. Deja que se enfríe del todo, o la crema se derretirá.
+> 6+0 11,12,13 | Beat the soft butter with the icing sugar until pale. Beat in the cold cream cheese, only until smooth, and spread it over the cake. Cut it into {4} pieces. | Bate la mantequilla blanda con el azúcar glas hasta que blanquee. Añade el queso crema frío, bate solo hasta que quede liso y extiéndelo sobre la tarta. Córtala en {4} trozos.
+@ Take it out of the fridge 20 minutes before, so the cake is soft. | Sácala de la nevera 20 minutos antes, para que el bizcocho esté tierno.
+
+=== oatballs | 26ee67bb | mochi | Swedish oat and cocoa balls | Bolitas suecas de avena y cacao
+50 | 3½ tbsp | 2 | Butter | Mantequilla
+45 | 3½ tbsp p | 5 | Sugar | Azúcar
+10 | 1½ tbsp | 5 | Cocoa powder | Cacao en polvo | cocoa powder
+10 | 2 tsp p | 6 | Strong coffee, cold | Café fuerte, frío | brewed coffee
+75 | 75 g | 5 | Rolled oats | Copos de avena | oats, rolled
+0.5 | 1 pinch p | 6 | Salt | Sal
+20 | 3 tbsp | 5 | Desiccated coconut | Coco rallado | desiccated coconut
+> 6+30 1,2,3,4,5,6 | Beat the soft butter with the sugar and cocoa for 2 minutes. Beat in the coffee and salt, then mix in the oats. Chill for 30 minutes. | Bate la mantequilla blanda con el azúcar y el cacao 2 minutos. Añade el café y la sal, y después la avena. Enfría 30 minutos.
+> 6+0 7 | Roll {8} balls and turn them in the coconut. Chill them for an hour before you eat them. | Forma {8} bolitas y pásalas por el coco. Enfríalas una hora antes de comerlas.
+@ Two for each person, straight from the fridge. | Dos por persona, recién sacadas de la nevera.

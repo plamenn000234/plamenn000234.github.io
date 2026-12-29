@@ -5,6 +5,8 @@ Reference tables (from the Learn lessons) and holiday menus (from the app's holi
 like the tech cards. All text is our own.
 """
 import datetime, json, os, re
+import site_tools_guide as TG
+import site_tools_faq as FQ
 
 # ---------- section paths and names in the three languages ----------
 SEC = {  # key: {lang: (path, nav name)}
@@ -19,6 +21,12 @@ SEC = {  # key: {lang: (path, nav name)}
     "hol": {"en": ("/holidays/", "Holiday menus"), "es": ("/holidays/", "Menús festivos (EN)"), "de": ("/holidays/", "Feiertagsmenüs (EN)")},
 }
 LANGS = ("en", "es", "de")
+
+
+# the engraving over each holiday on /holidays/
+HOL_PIC = {"christmas": "roast", "new-year": "celebrate", "lunar-new-year": "dumpling", "valentines": "platedsweet", "ramadan": "dates", "easter": "egg", "mardi-gras": "crawfish",
+           "st-patricks": "beer", "holi": "punch", "passover": "soup", "mothers-day": "cake", "eid-al-adha": "tagine", "summer-grill": "grill", "mid-autumn": "teapot",
+           "oktoberfest": "pretzel", "diwali": "mochi", "halloween": "candy", "hanukkah": "choco", "thanksgiving": "pheasant"}
 
 
 def sp(key, lang): return SEC[key][lang][0]
@@ -38,11 +46,11 @@ def footer_links(lang):
 
 
 W = {  # small interface words
-    "en": dict(in_app="Open the free app", more_tools="All calculators", result="Result", read="Read", min="min read", app_line="These calculators are also in the free Toquebook app, with your own products and prices, offline.",
+    "en": dict(in_app="Open the free app", more_tools="All calculators", result="Result", read="Read", min="min read", app_line="These calculators are also in the free Toquebook app, with your own products and prices, offline.", app_read="The free Toquebook app holds the tech cards, a recipe scaler and the calculators. It works offline.",
                en_only="", tool_link="Calculator"),
-    "es": dict(in_app="Abrir la app gratis", more_tools="Todas las calculadoras", result="Resultado", read="Leer", min="min de lectura", app_line="Estas calculadoras también están en la app gratuita Toquebook, con tus productos y precios, sin conexión.",
+    "es": dict(in_app="Abrir la app gratis", more_tools="Todas las calculadoras", result="Resultado", read="Leer", min="min de lectura", app_line="Estas calculadoras también están en la app gratuita Toquebook, con tus productos y precios, sin conexión.", app_read="La app gratuita Toquebook tiene las fichas técnicas, un escalador de recetas y las calculadoras. Funciona sin conexión.",
                en_only="El contenido de esta sección está en inglés.", tool_link="Calculadora"),
-    "de": dict(in_app="Kostenlose App öffnen", more_tools="Alle Rechner", result="Ergebnis", read="Lesen", min="Min. Lesezeit", app_line="Diese Rechner gibt es auch in der kostenlosen Toquebook-App, mit deinen eigenen Produkten und Preisen, offline.",
+    "de": dict(in_app="Kostenlose App öffnen", more_tools="Alle Rechner", result="Ergebnis", read="Lesen", min="Min. Lesezeit", app_line="Diese Rechner gibt es auch in der kostenlosen Toquebook-App, mit deinen eigenen Produkten und Preisen, offline.", app_read="Die kostenlose Toquebook-App enthält die Rezepturen, einen Portionsrechner und die Küchenrechner. Sie funktioniert offline.",
                en_only="Die Inhalte dieses Bereichs sind auf Englisch.", tool_link="Rechner"),
 }
 
@@ -121,13 +129,19 @@ PLAN_FIX = {"Blanch the potatoes for roasting. Assemble the Yule log and the tri
 
 
 # ---------- calculator page parts ----------
+FLD_MAX = {"s1": 6, "s2": 6, "l": 99, "tr": 90, "eg": 10000}  # folds, trim loss, offcuts, eggs; a % field stops at 100
+
+
 def fld(id_, label, val, unit="", step="any"):
+    lo = "" if id_ in ("t", "c1") else ' min="0"'  # only a temperature can be below zero
+    hi = FLD_MAX.get(id_) or (100 if unit == "%" else 0)
+    lim = lo + (f' max="{hi}"' if hi else "")
     if unit == "%" and label.endswith(" %"): label = label[:-2]  # "VAT %" with a % box after the number says it twice
-    return f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="number" inputmode="decimal" step="{step}" value="{val}">{f"<i>{unit}</i>" if unit else ""}</span></label>'
+    return f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="number" inputmode="decimal" step="{step}"{lim} value="{val}">{f"<i>{unit}</i>" if unit else ""}</span></label>'
 
 
 def sel(id_, label, opts, cur=0):
-    o = "".join(f'<option value="{v}"{" selected" if i == cur else ""}{a}>{t}</option>' for i, (v, t, a) in enumerate((x if len(x) == 3 else (x[0], x[1], "")) for x in opts))
+    o = "".join(f'<option value="{v}"{" selected" if i == cur else ""}{a}>{t.replace(" · ", ": ", 1).replace(" · ", ", ")}</option>' for i, (v, t, a) in enumerate((x if len(x) == 3 else (x[0], x[1], "")) for x in opts))
     return f'<label class="f"><span>{label}</span><select id="{id_}">{o}</select></label>'
 
 
@@ -202,7 +216,7 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
                    lead="La carne y el pescado pierden agua al cocinarse. Elige producto y método para ver el peso cocinado, o cuánto crudo comprar para el peso cocinado que necesitas.",
                    l=["Producto", "Método", "Peso crudo", "Peso cocinado necesario", "Cocinado", "Pérdida", "Comprar en crudo", "Rendimiento"],
                    note="Rendimientos medios de pruebas en cocina. Haz tus propias pruebas: el equipo, el corte y la temperatura interior cambian los números."),
-        "de": dict(slug="garausbeute-rechner", h1="Garausbeute-Rechner: von roh zu gegart", desc="Gargewicht aus Rohgewicht für Fleisch und Fisch nach Garmethode: Sous-vide, Schmoren, Braten, Grillen. Wie viel Rohware für das benötigte Gargewicht.",
+        "de": dict(slug="garausbeute-rechner", h1="Garverlust-Rechner: Garausbeute von roh zu gegart", desc="Gargewicht aus Rohgewicht für Fleisch und Fisch nach Garmethode: Sous-vide, Schmoren, Braten, Grillen. Wie viel Rohware für das benötigte Gargewicht.",
                    lead="Fleisch und Fisch verlieren beim Garen Wasser. Wähle Produkt und Methode für das Gargewicht, oder wie viel Rohware du für das benötigte Gargewicht kaufst.",
                    l=["Produkt", "Garmethode", "Rohgewicht", "Benötigtes Gargewicht", "Gegart", "Verlust", "Roh einkaufen", "Ausbeute"],
                    note="Durchschnittswerte aus Küchentests. Mach eigene Tests: Gerät, Zuschnitt und Kerntemperatur verändern die Zahlen."),
@@ -210,15 +224,15 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
     "conv": {
         "en": dict(slug="kitchen-unit-converter", h1="Kitchen unit converter: grams, cups, spoons, °C and °F", desc="Convert grams to cups, tablespoons and ml with the real density of flour, sugar, butter and other products. Oven °C to °F and eggs in grams.",
                    lead="Cups and spoons measure volume, so the grams depend on the product. Pick it, type the amount and unit.",
-                   l=["Amount", "Unit", "Product (for cups and spoons)", "Oven temperature", "°C → °F", "°F → °C", "Eggs, size L", "Whole, out of shell", "Yolks", "Whites"],
+                   l=["Amount", "Unit", "Product (for cups and spoons)", "Oven temperature", "°C → °F", "°F → °C", "Eggs, size L", "Whole, out of shell", "Yolks", "Whites", "Temperature, °C or °F", "Number of eggs"],
                    note="For pastry, weigh: cups depend on how they are filled. Egg L ≈ 63 g in shell: 55 g out of shell, 18 g yolk, 35 g white."),
         "es": dict(slug="conversor-medidas-cocina", h1="Conversor de medidas de cocina: gramos, tazas, cucharadas, °C y °F", desc="Convierte gramos en tazas, cucharadas y ml con la densidad real de harina, azúcar, mantequilla y otros productos. °C a °F y huevos en gramos.",
                    lead="Tazas y cucharas miden volumen, así que los gramos dependen del producto. Elígelo y escribe cantidad y unidad.",
-                   l=["Cantidad", "Unidad", "Producto (para tazas y cucharas)", "Temperatura del horno", "°C → °F", "°F → °C", "Huevos, talla L", "Enteros, sin cáscara", "Yemas", "Claras"],
+                   l=["Cantidad", "Unidad", "Producto (para tazas y cucharas)", "Temperatura del horno", "°C → °F", "°F → °C", "Huevos, talla L", "Enteros, sin cáscara", "Yemas", "Claras", "Temperatura, °C o °F", "Número de huevos"],
                    note="En pastelería, pesa: las tazas dependen de cómo se llenan. Huevo L ≈ 63 g con cáscara: 55 g sin cáscara, 18 g de yema, 35 g de clara."),
         "de": dict(slug="kuechen-einheitenrechner", h1="Küchen-Einheitenrechner: Gramm, Cups, Löffel, °C und °F", desc="Gramm in Cups, Esslöffel und ml umrechnen, mit der echten Dichte von Mehl, Zucker, Butter und anderen Produkten. Ofen °C in °F und Eier in Gramm.",
                    lead="Cups und Löffel messen Volumen, die Gramm hängen also vom Produkt ab. Wähle es, gib Menge und Einheit ein.",
-                   l=["Menge", "Einheit", "Produkt (für Cups und Löffel)", "Ofentemperatur", "°C → °F", "°F → °C", "Eier, Größe L", "Ganz, ohne Schale", "Eigelb", "Eiweiß"],
+                   l=["Menge", "Einheit", "Produkt (für Cups und Löffel)", "Ofentemperatur", "°C → °F", "°F → °C", "Eier, Größe L", "Ganz, ohne Schale", "Eigelb", "Eiweiß", "Temperatur, °C oder °F", "Anzahl der Eier"],
                    note="In der Patisserie wiegen: Cups hängen davon ab, wie sie gefüllt werden. Ei L ≈ 63 g mit Schale: 55 g ohne Schale, 18 g Eigelb, 35 g Eiweiß."),
     },
     "pans": {
@@ -244,7 +258,7 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
                    lead="La sal en % del peso sazona igual cada vez. En seco es % del producto; la salmuera es % del agua.",
                    l=["Producto", "Salado en seco", "Salmuera (sal en agua)", "Peso del producto", "Sal %", "Recipiente", "En bolsa · 1 : 1", "En recipiente · 1,5 : 1", "Sal fina", "Agua", "Tiempo"],
                    note="Mantén las salmueras a 0–4 °C. Enjuaga y seca después. Lo salado en seco reposa sin tapar sobre rejilla en la cámara."),
-        "de": dict(slug="lake-und-salz-rechner", h1="Lake- und Salzrechner für Fleisch und Fisch", desc="Wie viel Salz zum Trockensalzen und für schnelle Laken: Prozente und Zeiten für Fisch, Meeresfrüchte, Hähnchen, Rind, Schwein und Lamm, mit dem Wasser zum Bedecken.",
+        "de": dict(slug="lake-und-salz-rechner", h1="Pökellake- und Salzrechner für Fleisch und Fisch", desc="Wie viel Salz zum Trockensalzen und für schnelle Laken: Prozente und Zeiten für Fisch, Meeresfrüchte, Hähnchen, Rind, Schwein und Lamm, mit dem Wasser zum Bedecken.",
                    lead="Salz in % vom Gewicht würzt jedes Mal gleich. Trocken: % vom Produkt; Lake: % vom Wasser.",
                    l=["Produkt", "Trockensalzen", "Lake (Salz in Wasser)", "Gewicht des Produkts", "Salz %", "Behälter", "Im Beutel · 1 : 1", "Im Behälter · 1,5 : 1", "Feines Salz", "Wasser", "Zeit"],
                    note="Laken bei 0–4 °C halten. Danach abspülen und trocken tupfen. Trocken gesalzene Produkte offen auf einem Gitter im Kühlraum ruhen lassen."),
@@ -253,30 +267,91 @@ C_TXT = {  # calculator texts: slug, title, h1, lead, labels, note
         "en": dict(slug="meat-doneness-temperatures", h1="Meat and fish doneness: core temperatures", desc="Core temperatures for beef, lamb, pork, poultry and fish: when to pull, the temperature after resting, how it looks, and resting times.",
                    lead="Pull the meat a few degrees before the target: the core rises 2–5 °C while it rests.",
                    l=["Beef & lamb", "Pork", "Poultry", "Fish", "Doneness", "Pull at", "After rest", "Look", "Resting", "Cut", "Rest"],
-                   notes=["Probe the thickest part, away from the bone.", "Whole cuts are safe at 63 °C core after 3 min rest. Minced pork: 72 °C.", "Chicken and turkey 74 °C core, or 65 °C held 10 min. Duck breast is served pink.", "Fish served below 60 °C must be frozen first (−20 °C for 24 h) against parasites."],
+                   notes=["Probe the thickest part, away from the bone.", "Whole cuts are safe at 63 °C core after 5 min rest. Minced pork and sausages: 75 °C.", "Chicken and turkey 75 °C core, or 65 °C held 10 min. Duck breast is served pink.", "Fish served below 60 °C must be frozen first (−20 °C for 24 h) against parasites."],
                    note="Check the rules for your country and your HACCP plan: some require higher core temperatures for guests at risk."),
         "es": dict(slug="temperaturas-punto-coccion-carne", h1="Puntos de cocción de carne y pescado: temperaturas interiores", desc="Temperaturas interiores para ternera, cordero, cerdo, aves y pescado: cuándo sacar, la temperatura tras el reposo, el aspecto y los tiempos de reposo.",
                    lead="Saca la carne unos grados antes: el interior sube 2–5 °C durante el reposo.",
                    l=["Ternera y cordero", "Cerdo", "Aves", "Pescado", "Punto", "Sacar a", "Tras reposo", "Aspecto", "Reposo", "Pieza", "Reposo"],
-                   notes=["Pincha la parte más gruesa, lejos del hueso.", "Las piezas enteras son seguras a 63 °C interior tras 3 min de reposo. Cerdo picado: 72 °C.", "Pollo y pavo 74 °C interior, o 65 °C mantenidos 10 min. El magret se sirve rosado.", "El pescado servido por debajo de 60 °C debe congelarse antes (−20 °C durante 24 h) por los parásitos."],
+                   notes=["Pincha la parte más gruesa, lejos del hueso.", "Las piezas enteras son seguras a 63 °C interior tras 5 min de reposo. Cerdo picado y salchichas: 75 °C.", "Pollo y pavo 75 °C interior, o 65 °C mantenidos 10 min. El magret se sirve rosado.", "El pescado servido por debajo de 60 °C debe congelarse antes (−20 °C durante 24 h) por los parásitos."],
                    note="Consulta la normativa de tu país y tu plan APPCC: algunas exigen temperaturas más altas para clientes de riesgo."),
         "de": dict(slug="garstufen-kerntemperaturen", h1="Garstufen von Fleisch und Fisch: Kerntemperaturen", desc="Kerntemperaturen für Rind, Lamm, Schwein, Geflügel und Fisch: wann herausnehmen, die Temperatur nach dem Ruhen, das Aussehen und die Ruhezeiten.",
                    lead="Nimm das Fleisch einige Grad vorher heraus: der Kern steigt beim Ruhen um 2–5 °C.",
                    l=["Rind & Lamm", "Schwein", "Geflügel", "Fisch", "Garstufe", "Herausnehmen bei", "Nach dem Ruhen", "Aussehen", "Ruhezeit", "Stück", "Ruhen"],
-                   notes=["Am dicksten Teil messen, nicht am Knochen.", "Ganze Stücke sind bei 63 °C Kerntemperatur nach 3 Min. Ruhe sicher. Schweinehack: 72 °C.", "Hähnchen und Pute 74 °C Kern, oder 65 °C für 10 Min. Entenbrust wird rosa serviert.", "Fisch, der unter 60 °C serviert wird, muss vorher gefroren werden (−20 °C für 24 h), gegen Parasiten."],
+                   notes=["Am dicksten Teil messen, nicht am Knochen.", "Ganze Stücke sind bei 63 °C Kerntemperatur nach 5 Min. Ruhe sicher. Schweinehack und Würste: 75 °C.", "Hähnchen und Pute 75 °C Kern, oder 65 °C für 10 Min. Entenbrust wird rosa serviert.", "Fisch, der unter 60 °C serviert wird, muss vorher gefroren werden (−20 °C für 24 h), gegen Parasiten."],
                    note="Prüfe die Vorschriften deines Landes und dein HACCP-Konzept: manche verlangen höhere Kerntemperaturen für Risikogruppen."),
     },
 }
-C_ORDER = ["cost", "scale", "trim", "yield", "conv", "pans", "salt", "done"]
-TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness"}
-TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["scale", "trim", "yield"]), ("Cooking", ["done", "salt"]), ("Units and pans", ["conv", "pans"])],
-               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["scale", "trim", "yield"]), ("Cocción", ["done", "salt"]), ("Unidades y bandejas", ["conv", "pans"])],
-               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["scale", "trim", "yield"]), ("Garen", ["done", "salt"]), ("Einheiten und Behälter", ["conv", "pans"])]}
-FILT = {"en": ("Find a term", "Find a table"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
+# 22.12 cleanup item 8: three calculators for searches that already reached the site before 13.12
+# ("croissant layer calculator", "laminating pastry", "cook chill process", "blast chilling", "pastry ratio", "preferment")
+C_TXT.update({
+    "lam": {
+        "en": dict(slug="lamination-calculator", h1="Lamination calculator: croissant and puff pastry layers and butter", desc="Butter weight, total dough and the number of butter layers for croissant, Danish and puff pastry from your folds. How many pieces the dough gives.",
+                   lead="Pick a dough or set your own folds. The calculator gives the butter to lock in, the layers after folding and how many pieces you cut.",
+                   l=["Dough", "Dough base (détrempe)", "Butter, % of the dough base", "Single folds (×3)", "Double folds (×4)", "Piece weight", "Trim and offcuts", "Butter to lock in", "Laminated dough", "Butter layers", "Dough layers", "Pieces"],
+                   p=["Croissant · 3 single folds", "Croissant · 1 double + 1 single", "Danish · 3 single folds", "Puff pastry · 6 single folds (classic)", "Puff pastry · 4 double folds"],
+                   note="One butter layer at the lock-in. A single (letter) fold triples the layers, a double (book) fold multiplies them by four. Keep dough and butter at the same firmness, 12–15 °C for the butter, and rest the dough cold for 20–30 minutes between folds."),
+        "es": dict(slug="calculadora-laminado-hojaldre", h1="Calculadora de laminado: capas y mantequilla para cruasán y hojaldre", desc="Peso de mantequilla, masa total y número de capas de cruasán, danesa y hojaldre según las vueltas. Cuántas piezas da la masa.",
+                   lead="Elige una masa o pon tus propias vueltas. La calculadora da la mantequilla para empastar, las capas después de plegar y cuántas piezas cortas.",
+                   l=["Masa", "Masa base (détrempe)", "Mantequilla, % de la masa base", "Vueltas sencillas (×3)", "Vueltas dobles (×4)", "Peso por pieza", "Recortes", "Mantequilla para empastar", "Masa laminada", "Capas de mantequilla", "Capas de masa", "Piezas"],
+                   p=["Cruasán · 3 vueltas sencillas", "Cruasán · 1 doble + 1 sencilla", "Danesa · 3 vueltas sencillas", "Hojaldre · 6 vueltas sencillas (clásico)", "Hojaldre · 4 vueltas dobles"],
+                   note="Una capa de mantequilla al empastar. Una vuelta sencilla triplica las capas, una doble las multiplica por cuatro. Masa y mantequilla con la misma firmeza, la mantequilla a 12–15 °C, y 20–30 minutos de reposo en frío entre vueltas."),
+        "de": dict(slug="tourieren-rechner", h1="Tourier-Rechner: Schichten und Butter für Croissant und Blätterteig", desc="Ziehbutter, Teiggewicht und Butterschichten für Croissant, Plunder und Blätterteig nach Touren. Wie viele Stücke der Teig ergibt.",
+                   lead="Wähle einen Teig oder gib deine eigenen Touren ein. Der Rechner zeigt die Ziehbutter, die Schichten nach dem Tourieren und wie viele Stücke du schneidest.",
+                   l=["Teig", "Grundteig (Vorteig)", "Ziehbutter, % vom Grundteig", "Einfache Touren (×3)", "Doppelte Touren (×4)", "Stückgewicht", "Abschnitte", "Ziehbutter", "Tourierter Teig", "Butterschichten", "Teigschichten", "Stücke"],
+                   p=["Croissant · 3 einfache Touren", "Croissant · 1 doppelte + 1 einfache", "Plunder · 3 einfache Touren", "Blätterteig · 6 einfache Touren (klassisch)", "Blätterteig · 4 doppelte Touren"],
+                   note="Eine Butterschicht beim Einschlagen. Eine einfache Tour verdreifacht die Schichten, eine doppelte vervierfacht sie. Teig und Butter gleich fest halten, Butter 12–15 °C, zwischen den Touren 20–30 Minuten kalt ruhen lassen."),
+    },
+    "cool": {
+        "en": dict(slug="cooling-time-calculator", h1="Cooling time check: cook-chill and HACCP cooling limits", desc="When cooked food must reach each cooling limit, and whether a probe reading is still on time. US Food Code two-stage cooling, UK cook-chill 90 minutes, 63 → 10 °C in 2 hours.",
+                   lead="Set the cooling limit your HACCP plan uses and the time cooking ended. Type a probe reading to see if the batch is still on time.",
+                   l=["Cooling limit", "Cooking ended at", "Stage 1: reach", "Stage 2: reach", "Deadline", "Probe reading", "Time of the reading", "Core temperature", "Status", "Needed cooling speed"],
+                   p=["US Food Code · 57 → 21 °C in 2 h, → 5 °C in 6 h", "UK cook-chill · to 3 °C within 90 min", "63 → 10 °C within 2 h (common in EU plans)"],
+                   st=["On time: reach {t} °C by {h}", "Too slow: reheat to 75 °C core and cool again, or throw away", "Cooled within the limit", "Type a probe reading"],
+                   note="Limits differ by country and by your own HACCP plan: use the one written there. Cool in shallow GN pans, 5 cm deep at most, uncovered in the blast chiller, and write every reading in the cooling log."),
+        "es": dict(slug="calculadora-enfriamiento-appcc", h1="Control de enfriamiento: abatimiento y límites APPCC", desc="A qué hora debe llegar la comida cocinada a cada límite de enfriamiento y si una lectura de sonda va a tiempo. Enfriamiento en dos fases, cook-chill de 90 minutos, de 63 a 10 °C en 2 horas.",
+                   lead="Elige el límite de enfriamiento de tu plan APPCC y la hora en que terminó la cocción. Escribe una lectura de sonda para ver si el lote va a tiempo.",
+                   l=["Límite de enfriamiento", "La cocción terminó a las", "Fase 1: llegar a", "Fase 2: llegar a", "Hora límite", "Lectura de sonda", "Hora de la lectura", "Temperatura interior", "Estado", "Velocidad de enfriamiento necesaria"],
+                   p=["Food Code de EE. UU. · 57 → 21 °C en 2 h, → 5 °C en 6 h", "Cook-chill del Reino Unido · a 3 °C en 90 min", "63 → 10 °C en menos de 2 h (habitual en planes de la UE)"],
+                   st=["A tiempo: llegar a {t} °C antes de las {h}", "Demasiado lento: regenerar a 75 °C interior y volver a enfriar, o desechar", "Enfriado dentro del límite", "Escribe una lectura de sonda"],
+                   note="Los límites cambian según el país y tu propio plan APPCC: usa el que esté escrito allí. Enfría en bandejas GN poco profundas, 5 cm como máximo, sin tapar en el abatidor, y anota cada lectura en el registro de enfriamiento."),
+        "de": dict(slug="abkuehlzeit-rechner", h1="Abkühlzeit-Rechner: Cook & Chill und HACCP-Grenzwerte", desc="Bis wann gegarte Speisen jede Abkühlgrenze erreichen müssen und ob ein Messwert noch in der Zeit liegt. Zweistufiges Abkühlen, Cook & Chill in 90 Minuten, 63 → 10 °C in 2 Stunden.",
+                   lead="Wähle die Abkühlgrenze aus deinem HACCP-Konzept und die Uhrzeit, zu der das Garen endete. Gib einen Messwert ein, um zu sehen, ob die Charge noch in der Zeit ist.",
+                   l=["Abkühlgrenze", "Garen endete um", "Stufe 1: erreichen", "Stufe 2: erreichen", "Spätestens um", "Messwert", "Uhrzeit der Messung", "Kerntemperatur", "Status", "Nötige Abkühlgeschwindigkeit"],
+                   p=["US Food Code · 57 → 21 °C in 2 h, → 5 °C in 6 h", "Cook & Chill (UK) · auf 3 °C in 90 Min.", "63 → 10 °C in 2 h (üblich in EU-Konzepten)"],
+                   st=["In der Zeit: {t} °C bis {h} erreichen", "Zu langsam: auf 75 °C Kern erhitzen und neu abkühlen oder entsorgen", "Innerhalb der Grenze abgekühlt", "Messwert eingeben"],
+                   note="Grenzwerte hängen vom Land und deinem eigenen HACCP-Konzept ab: nimm den, der dort steht. In flachen GN-Behältern abkühlen, höchstens 5 cm hoch, offen im Schockkühler, und jeden Messwert im Abkühlprotokoll eintragen."),
+    },
+    "bak": {
+        "en": dict(slug="bakers-percentage-calculator", h1="Baker's percentage calculator: hydration and dough weight", desc="Turn a bread or pastry recipe into baker's percentages, see the hydration, and rescale the dough to any total weight or number of pieces.",
+                   lead="Paste the recipe with grams. Flour is 100 % and every other ingredient is a share of it. Set a new dough weight to rescale the whole recipe.",
+                   l=["Recipe, one per line: ingredient and grams", "Ingredient", "Grams", "Baker's %", "New grams", "Pieces", "Piece weight", "Total flour", "Hydration", "Dough weight", "New dough weight", "Factor"],
+                   ex="Bread flour 900 g\nWholemeal flour 100 g\nWater 700 g\nSalt 20 g\nFresh yeast 10 g",
+                   note="Lines with flour, rye, spelt or semolina in the name count as flour; put * in front of any other line to count it too. Hydration counts water in full, milk as 87 % water and whole egg as 75 %."),
+        "es": dict(slug="calculadora-porcentaje-panadero", h1="Porcentaje del panadero: hidratación y peso de masa", desc="Convierte una receta de pan o bollería en porcentajes del panadero, mira la hidratación y escala la masa a cualquier peso total o número de piezas.",
+                   lead="Pega la receta con gramos. La harina es el 100 % y cada ingrediente es una parte de ella. Pon un nuevo peso de masa para escalar toda la receta.",
+                   l=["Receta, una línea por ingrediente: nombre y gramos", "Ingrediente", "Gramos", "% panadero", "Gramos nuevos", "Piezas", "Peso por pieza", "Harina total", "Hidratación", "Peso de la masa", "Nuevo peso de masa", "Factor"],
+                   ex="Harina de fuerza 900 g\nHarina integral 100 g\nAgua 700 g\nSal 20 g\nLevadura fresca 10 g",
+                   note="Las líneas con harina, centeno, espelta o sémola en el nombre cuentan como harina; pon * delante de cualquier otra para contarla también. La hidratación cuenta el agua entera, la leche como 87 % de agua y el huevo entero como 75 %."),
+        "de": dict(slug="baeckerprozente-rechner", h1="Bäckerprozente-Rechner: Hydration und Teiggewicht", desc="Ein Brot- oder Gebäckrezept in Bäckerprozente umrechnen, die Hydration sehen und den Teig auf jedes Gesamtgewicht oder jede Stückzahl umrechnen.",
+                   lead="Füge das Rezept mit Gramm ein. Mehl ist 100 %, jede andere Zutat ein Anteil davon. Gib ein neues Teiggewicht ein, um das ganze Rezept umzurechnen.",
+                   l=["Rezept, eine Zeile pro Zutat: Name und Gramm", "Zutat", "Gramm", "Bäckerprozent", "Neue Gramm", "Stücke", "Stückgewicht", "Mehl gesamt", "Hydration", "Teiggewicht", "Neues Teiggewicht", "Faktor"],
+                   ex="Weizenmehl 550 900 g\nVollkornmehl 100 g\nWasser 700 g\nSalz 20 g\nFrischhefe 10 g",
+                   note="Zeilen mit Mehl, Roggen, Dinkel oder Grieß im Namen zählen als Mehl; setze * vor jede andere Zeile, um sie mitzuzählen. Die Hydration zählt Wasser voll, Milch als 87 % Wasser und Vollei als 75 %."),
+    },
+})
+LAM_P = [(3, 0, 30), (1, 1, 30), (3, 0, 35), (6, 0, 60), (0, 4, 60)]  # single folds, double folds, butter % of the dough base
+COOL_P = [[[21, 120], [5, 360]], [[3, 90]], [[10, 120]]]  # [target °C, minutes after cooking ended]
+
+C_ORDER = ["cost", "scale", "trim", "yield", "conv", "pans", "salt", "done", "lam", "bak", "cool"]
+TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}
+TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["scale", "trim", "yield"]), ("Cooking", ["done", "salt"]), ("Pastry and bakery", ["lam", "bak"]), ("Food safety", ["cool"]), ("Units and pans", ["conv", "pans"])],
+               "es": [("Coste y precio", ["cost"]), ("Pedido y rendimiento", ["scale", "trim", "yield"]), ("Cocción", ["done", "salt"]), ("Pastelería y panadería", ["lam", "bak"]), ("Seguridad alimentaria", ["cool"]), ("Unidades y bandejas", ["conv", "pans"])],
+               "de": [("Kosten und Preis", ["cost"]), ("Bestellung und Ausbeute", ["scale", "trim", "yield"]), ("Garen", ["done", "salt"]), ("Patisserie und Bäckerei", ["lam", "bak"]), ("Lebensmittelsicherheit", ["cool"]), ("Einheiten und Behälter", ["conv", "pans"])]}
+FILT = {"en": ("Find a term", "Find a table", "Find a lesson"), "es": ("Buscar un término", "Buscar una tabla"), "de": ("Begriff suchen", "Tabelle suchen")}
 
 DONE_ROWS = {
     1: [["Medium (blush pink)", "60–61 °C", "63 °C", "Pale pink, juicy"], ["Well done", "68 °C", "71 °C", "White, no pink"], ["Pork belly, shoulder (slow)", "88–90 °C", "90 °C +", "Pulls apart"]],
-    2: [["Chicken breast", "70 °C", "74 °C", "White, juices clear"], ["Chicken thigh, leg", "78 °C", "82 °C", "Tender, falls off the bone"], ["Whole chicken (thigh)", "72 °C", "75 °C +", "Juices clear at the joint"], ["Duck breast (pink)", "54 °C", "57 °C", "Rosy, fat rendered"]],
+    2: [["Chicken breast", "71 °C", "75 °C", "White, juices clear"], ["Chicken thigh, leg", "78 °C", "82 °C", "Tender, falls off the bone"], ["Whole chicken (thigh)", "72 °C", "75 °C +", "Juices clear at the joint"], ["Duck breast (pink)", "54 °C", "57 °C", "Rosy, fat rendered"]],
     3: [["Tuna, rare", "40 °C", "42 °C", "Seared outside, raw centre"], ["Salmon, medium", "46 °C", "48 °C", "Translucent, flakes slightly"], ["Salmon, cooked through", "52 °C", "54 °C", "Opaque, flakes"], ["White fish (cod, sea bass)", "55 °C", "57 °C", "Opaque, flakes easily"]],
 }
 
@@ -285,11 +360,11 @@ def calc_body(key, lang, learn, e):
     T = C_TXT[key][lang]; l = T["l"]; t = lambda s: e(tr(s, lang))
     if key == "cost":
         return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10, "%")}</div>{fld("fc", l[2], 30, "%")}' \
-               f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h3>{l[6]}</h3>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
+               f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h2>{l[6]}</h2>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
     if key == "scale":
         return f'<div class="calc" data-calc="scale"><label class="f"><span>{l[0]}</span><textarea id="ing" rows="7" spellcheck="false">{e(T["ex"])}</textarea></label>' \
                f'<div class="g2">{fld("n0", l[1], 10, "", "1")}{fld("n1", l[2], 80, "", "1")}</div>' \
-               f'<div class="tw"><table class="rt"><thead><tr><th>{l[3]}</th><th>{l[4]}</th><th>{l[5]}</th></tr></thead><tbody id="sc"></tbody></table></div>' \
+               f'<div class="tw"><table class="rt"><thead><tr><th>{l[3]}</th><th class="num">{l[4]}</th><th class="num">{l[5]}</th></tr></thead><tbody id="sc"></tbody></table></div>' \
                f'{outs([("o1", l[6], "×"), ("o2", l[7], "g"), ("o3", l[8], "g")])}</div>'
     if key == "trim":
         opts = [(p, t(n) + f" · {p} %") for n, p in TRIM] + [("", t("Custom"))]
@@ -304,18 +379,37 @@ def calc_body(key, lang, learn, e):
     if key == "conv":
         uo = [(f"{k}|{v}", t(n)) for n, k, v in UNITS]
         tbl = "".join(f'<tr><td>{t(n)}</td><td class="num" id="u{i}">–</td></tr>' for i, (n, _, _) in enumerate(UNITS))
-        return f'<div class="calc" data-calc="conv"><div class="g2">{fld("a", l[0], 1)}{sel("u", l[1], uo, 8)}</div>{sel("d", l[2], [(d, t(n) + f" · {d:g} g/ml") for n, d in DENS], 6)}' \
-               f'<table class="ing"><tbody>{tbl}</tbody></table><h3>{l[3]}</h3>{fld("t", l[3], 180)}{outs([("f1", l[4], "°F"), ("f2", l[5], "°C")])}' \
-               f'<h3>{l[6]}</h3>{fld("eg", l[6], 6)}{outs([("e1", l[7], "g"), ("e2", l[8], "g"), ("e3", l[9], "g")])}</div>'
+        return f'<div class="calc" data-calc="conv"><div class="g2">{fld("a", l[0], 1)}{sel("u", l[1], uo, 8)}</div>{sel("d", l[2], [(d, t(n) + ", " + f"{d:g}".replace(".", "," if lang != "en" else ".") + " g/ml") for n, d in DENS], 6)}' \
+               f'<table class="ing"><tbody>{tbl}</tbody></table><h2>{l[3]}</h2>{fld("t", l[10], 180, "°")}{outs([("f1", l[4], "°F"), ("f2", l[5], "°C")])}' \
+               f'<h2>{l[6]}</h2>{fld("eg", l[11], 6)}{outs([("e1", l[7], "g"), ("e2", l[8], "g"), ("e3", l[9], "g")])}</div>'
     if key == "pans":
         po = [(a, n) for n, a in PANS] + [("r", l[6])]
         return f'<div class="calc" data-calc="pans"><div class="g2"><div>{sel("a", l[0], po, 1)}{fld("da", l[2], 240, "mm")}</div><div>{sel("b", l[1], po, 3)}{fld("db", l[2], 260, "mm")}</div></div>' \
                f'{fld("q", l[3], 2400)}{outs([("o1", l[4], "×"), ("o2", l[5], "")])}</div>'
     if key == "salt":
         dry = rows_of(learn, "salt-tables", 0); br = rows_of(learn, "salt-tables", 1)
-        opts = [(f"0|{mid(r[1])}|{t(r[2])}", t(r[0]) + " · " + r[1], "") for r in dry] + [(f"1|{mid(r[1])}|{t(r[2])}", t(r[0]) + " · " + r[1] + " · " + l[2].split(" (")[0].lower(), "") for r in br]
+        dc = lambda x: x if lang == "en" else re.sub(r"(\d)\.(\d)", r"\1,\2", x)
+        opts = [(f"0|{mid(r[1])}|{dc(t(r[2]))}", t(r[0]) + " · " + dc(r[1]), "") for r in dry] + [(f"1|{mid(r[1])}|{dc(t(r[2]))}", t(r[0]) + " · " + dc(r[1]) + " · " + l[2].split(" (")[0].lower(), "") for r in br]
         return f'<div class="calc" data-calc="salt">{sel("p", l[0], opts, 3)}<div class="g2">{fld("w", l[3], 1000, "g")}{fld("s", l[4], 1.0, "%")}</div>' \
                f'{sel("cv", l[5], [(1, l[6]), (1.5, l[7])])}{outs([("o1", l[8], "g"), ("o2", l[9], "g"), ("o3", l[10], "")])}</div>'
+    if key == "lam":
+        opts = [("|".join(map(str, p)), T["p"][i]) for i, p in enumerate(LAM_P)]
+        return f'<div class="calc" data-calc="lam">{sel("p", l[0], opts)}<div class="g2">{fld("d", l[1], 1700, "g")}{fld("b", l[2], LAM_P[0][2], "%")}</div>' \
+               f'<div class="g2">{fld("s1", l[3], LAM_P[0][0], "", "1")}{fld("s2", l[4], LAM_P[0][1], "", "1")}</div>' \
+               f'{outs([("o1", l[7], "g"), ("o2", l[8], "g"), ("o3", l[9], ""), ("o4", l[10], "")])}' \
+               f'<div class="g2">{fld("pw", l[5], 70, "g")}{fld("tr", l[6], 10, "%")}</div>{outs([("o5", l[11], "")])}</div>'
+    if key == "bak":
+        return f'<div class="calc" data-calc="bak"><label class="f"><span>{l[0]}</span><textarea id="ing" rows="7" spellcheck="false">{e(T["ex"])}</textarea></label>' \
+               f'<div class="g2">{fld("tw", l[10], 1730, "g")}<div class="g2">{fld("np", l[5], "", "", "1")}{fld("pw", l[6], "", "g")}</div></div>' \
+               f'<div class="tw"><table class="rt"><thead><tr><th>{l[1]}</th><th class="num">{l[2]}</th><th class="num">{l[3]}</th><th class="num">{l[4]}</th></tr></thead><tbody id="sc"></tbody></table></div>' \
+               f'{outs([("o1", l[7], "g"), ("o2", l[8], "%"), ("o3", l[9], "g"), ("o4", l[11], "×")])}</div>'
+    if key == "cool":
+        opts = [(i, p) for i, p in enumerate(T["p"])]
+        tm = lambda id_, label, val: f'<label class="f"><span>{label}</span><span class="in"><input id="{id_}" type="time" value="{val}"></span></label>'
+        return f'<div class="calc" data-calc="cool" data-c=\'{json.dumps(COOL_P)}\' data-st=\'{json.dumps(T["st"], ensure_ascii=False)}\'>{sel("p", l[0], opts)}{tm("t0", l[1], "14:00")}' \
+               f'{outs([("o1", l[2], "°C"), ("o2", l[4], ""), ("o3", l[3], "°C"), ("o4", l[4], "")])}<h2>{l[5]}</h2>' \
+               f'<div class="g2">{tm("t1", l[6], "15:10")}{fld("c1", l[7], 38, "°C")}</div>' \
+               f'<div class="outs"><div><span>{l[8]}</span><b id="o5" style="font-size:17px">–</b></div><div><span>{l[9]}</span><b id="o6">–</b><i>°C/h</i></div></div></div>'
     if key == "done":
         beef = rows_of(learn, "grill-doneness", 0); rest = rows_of(learn, "grill-doneness", 1)
         out = ""
@@ -327,11 +421,13 @@ def calc_body(key, lang, learn, e):
 
 
 CALC_JS = r"""(function(){var f=document.querySelector('[data-calc]');if(!f)return;var k=f.dataset.calc,loc=document.documentElement.lang;
-function $(i){return document.getElementById(i)}function v(i){var e=$(i);if(!e)return 0;var x=parseFloat(String(e.value).replace(',','.'));return isFinite(x)?x:0}
+function $(i){return document.getElementById(i)}function v(i){var e=$(i);if(!e)return 0;var x=lim(e,parseFloat(String(e.value).replace(',','.')));return isFinite(x)?x:0}
+function lim(e,x){if(e.min!==''&&e.min!==undefined&&x<+e.min)x=+e.min;if(e.max&&x>+e.max)x=+e.max;return x}
+f.addEventListener('change',function(ev){var e=ev.target;if(e.type==='number'&&e.value!==''&&lim(e,+e.value)!==+e.value){e.value=lim(e,+e.value);e.dispatchEvent(new Event('input',{bubbles:true}))}});
 function n(x,d){return isFinite(x)&&x!==null?x.toLocaleString(loc,{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'–'}function s(i,t){var e=$(i);if(e)e.textContent=t}
 var C={cost:function(){var c=v('c'),vat=1+v('v')/100,fc=v('fc')/100,net=fc>0?c/fc:NaN;s('o1',n(net*vat,2));s('o2',n(net,2));s('o3',n(net-c,2));s('o0',n(fc*100,0));var mp=v('mp')/vat;s('o4',mp>0?n(c/mp*100,1):'–');s('o5',mp>0?n(mp-c,2):'–')},
 trim:function(ev){if(ev&&ev.target.id==='p'&&$('p').value!=='')$('l').value=$('p').value;var l=Math.min(99,Math.max(0,v('l')))/100,w=v('w'),need=$('m').value==='1',g=need?w/(1-l):w,nt=need?w:w*(1-l);s('o1',n(g,2));s('o2',n(nt,2));s('o3',n(g-nt,2));s('o4',n(v('pr')/(1-l),2));s('o5',n((1-l)*100,0))},
-yield:function(){var y=JSON.parse(f.dataset.y)[+$('p').value]||[],p=y[+$('k').value]||0,r=v('raw'),nd=v('need');if(!p){['o1','o2','o3','o4'].forEach(function(i){s(i,'–')});return}s('o1',n(r*p/100));s('o2',n(r*(1-p/100)));s('o3',nd>0?n(nd/(p/100)):'–');s('o4',n(p))},
+yield:function(){var y=JSON.parse(f.dataset.y)[+$('p').value]||[],K=$('k'),p,r=v('raw'),nd=v('need');[].forEach.call(K.options,function(o,i){o.disabled=!y[i]});if(!y[+K.value])K.value=[2,1,0,3].filter(function(i){return y[i]})[0];p=y[+K.value];s('o1',n(r*p/100));s('o2',n(r*(1-p/100)));s('o3',nd>0?n(nd/(p/100)):'–');s('o4',n(p))},
 conv:function(){var u=$('u').value.split('|'),d=+$('d').value,g=v('a')*+u[0]*(u[1]==='1'?d:1);document.querySelectorAll('#u0,#u1,#u2,#u3,#u4,#u5,#u6,#u7,#u8,#u9,#u10,#u11').forEach(function(e,i){var o=$('u').options[i].value.split('|'),x=o[1]==='1'?g/d/+o[0]:g/+o[0];e.textContent=x>=100?n(x):n(x,x<10?2:1)});var t=v('t');s('f1',n(t*9/5+32));s('f2',n((t-32)*5/9));var eg=v('eg');s('e1',n(eg*55));s('e2',n(eg*18));s('e3',n(eg*35))},
 pans:function(){function a(id,dk){var x=$(id).value;$(dk).closest('label').style.display=x==='r'?'':'none';return x==='r'?Math.PI*Math.pow(v(dk)/2,2):+x}var A=a('a','da'),B=a('b','db'),m=A>0?B/A:0;s('o1',n(m,2));s('o2',m?n(v('q')*m):'–')},
 salt:function(ev){var o=$('p').value.split('|'),br=o[0]==='1';if(ev&&ev.target.id==='p')$('s').value=o[1];$('cv').closest('label').style.display=br?'':'none';var w=v('w'),p=v('s'),wa=br?w*+$('cv').value:0;s('o1',n((br?wa:w)*p/100,1));s('o2',br?n(wa):'–');s('o3',o[2])},
@@ -340,21 +436,32 @@ String($('ing').value).split('\n').forEach(function(line){var t=line.trim();if(!
 if(!m){rows+='<tr><td>'+esc(t)+'</td><td>–</td><td>–</td></tr>';return}var q=parseFloat(m[2].replace(',','.')),u=(m[3]||'').toLowerCase(),g=u==='kg'||u==='l'?q*1000:u==='cl'?q*10:(u===''||u==='g'||u==='ml')?q:0;tot+=g;var x=q*k,d=x>=100?0:x>=10?1:2,us=m[3]?' '+esc(m[3]):'',fx=isFinite(x)?x.toLocaleString(loc,{maximumFractionDigits:u&&!g?1:d}):'–';
 rows+='<tr><td>'+esc(m[1]||'')+'</td><td class="num">'+q.toLocaleString(loc,{maximumFractionDigits:3})+us+'</td><td class="num">'+fx+us+'</td></tr>'});
 $('sc').innerHTML=rows;s('o1',n(k,k<10?2:1));s('o2',n(tot*k));s('o3',b>0&&tot?n(tot*k/b):'–')},
+lam:function(ev){if(ev&&ev.target.id==='p'){var o=$('p').value.split('|');$('s1').value=o[0];$('s2').value=o[1];$('b').value=o[2]}var d=v('d'),b=d*v('b')/100,t=d+b,L=Math.pow(3,Math.max(0,Math.round(v('s1'))))*Math.pow(4,Math.max(0,Math.round(v('s2')))),pw=v('pw'),tr=Math.min(90,Math.max(0,v('tr')))/100;s('o1',n(b));s('o2',n(t));s('o3',n(L));s('o4',n(L+1));s('o5',pw>0?n(Math.floor(t*(1-tr)/pw)):'–')},
+bak:function(){var rs=[],fl=0,hy=0,tot=0,esc=function(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+String($('ing').value).split('\n').forEach(function(line){var t=line.trim();if(!t)return;var m=t.match(/^(.*?)[\s:–-]*(\d+(?:[.,]\d+)?)\s*(kg|g)?\.?$/i);if(!m){rs.push([t,NaN]);return}var q=parseFloat(m[2].replace(',','.'))*((m[3]||'').toLowerCase()==='kg'?1000:1),nm=m[1]||'',fx=/^\s*\*/.test(nm)||/flour|farine|harina|mehl|semol|sémola|grie(ß|ss)|rye|centeno|roggen|spelt|espelta|dinkel/i.test(nm);
+if(fx)fl+=q;tot+=q;hy+=q*(/water|agua|wasser|\beau\b/i.test(nm)?1:/milk|leche|milch|lait/i.test(nm)?0.87:/\beggs?\b|huevos?|\beier?\b|oeufs?|œufs?/i.test(nm)?0.75:0);rs.push([nm.replace(/^\s*\*\s*/,''),q])});
+var np=v('np'),pw=v('pw'),tw=np>0&&pw>0?np*pw:v('tw'),k=tw>0&&tot>0?tw/tot:1,h='';rs.forEach(function(r){var q=r[1],ok=isFinite(q);h+='<tr><td>'+esc(r[0])+'</td><td class="num">'+(ok?n(q,q<10?1:0):'–')+'</td><td class="num">'+(ok&&fl?n(q/fl*100,1):'–')+'</td><td class="num">'+(ok?n(q*k,q*k<10?1:0):'–')+'</td></tr>'});
+$('sc').innerHTML=h;s('o1',n(fl));s('o2',fl?n(hy/fl*100,1):'–');s('o3',n(tot));s('o4',n(k,2))},
+cool:function(){var P=JSON.parse(f.dataset.c)[+$('p').value]||[],S=JSON.parse(f.dataset.st);function mi(id){var x=String($(id).value).split(':');return x.length<2||x[0]===''?NaN:+x[0]*60+ +x[1]}function hm(m){m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+var t0=mi('t0'),two=P.length>1;s('o1',P[0]?n(P[0][0]):'–');s('o2',P[0]&&isFinite(t0)?hm(t0+P[0][1]):'–');['o3','o4'].forEach(function(i){$(i).parentNode.style.display=two?'':'none'});if(two){s('o3',n(P[1][0]));s('o4',isFinite(t0)?hm(t0+P[1][1]):'–')}
+var t1=mi('t1'),c=String($('c1').value).trim()===''?NaN:v('c1');if(!isFinite(t0)||!isFinite(t1)||!isFinite(c)){s('o5',S[3]);s('o6','–');return}var el=t1-t0;if(el<0)el+=1440;var msg=S[2],r='–';
+for(var i=0;i<P.length;i++){var T=P[i][0],L=P[i][1];if(c<=T)continue;if(el<=L){msg=S[0].replace('{t}',n(T)).replace('{h}',hm(t0+L));r=L>el?n((c-T)/((L-el)/60),1):'–'}else msg=S[1];break}s('o5',msg);s('o6',r)},
 done:function(){}};
 f.addEventListener('input',function(ev){C[k](ev)});f.addEventListener('change',function(ev){C[k](ev)});C[k]({target:{id:'p'}})})();"""
 
 EXTRA_CSS = """
 .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;max-width:720px}
-.calc h3{margin:8px 0 0}.g2{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}.g2>div{display:grid;gap:12px;align-content:start}
+.calc h2{font-size:17px;margin:8px 0 0}.g2{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}.g2>div{display:grid;gap:12px;align-content:start}
 label.f{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:600}label.f .in{display:flex;align-items:center;gap:8px}label.f i{font-style:normal;color:var(--muted)}
 label.f textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}label.f input,label.f select{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
 .outs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.outs div{background:var(--accs);border-radius:12px;padding:10px 12px}.outs span{display:block;font-size:13px;color:var(--muted)}.outs b{font-size:22px;font-variant-numeric:tabular-nums}.outs i{font-style:normal;margin-left:4px;color:var(--muted)}
 .tw{overflow-x:auto}table.rt{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}table.rt th,table.rt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rt th{font-size:13px;color:var(--muted);background:var(--bg)}
 td.num{text-align:right;font-weight:600}
 .art{max-width:720px}.art p,.art li{font-size:17px}
-.kv{display:grid;gap:4px;color:var(--ink)}.kv small{color:var(--muted)}
+.guide{max-width:720px;margin-top:28px}.guide p{font-size:17px}
+
 .btn.pr{cursor:pointer;font:inherit;font-weight:700}
-@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.rj,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
+@media print{header.top,footer,.cta,.scale,.acts,.btn.pr,h2+ul.list,.crumb,.hsecs,.np,.hs,.totop,.toast,.jump,.tf{display:none!important}.paper{box-shadow:none}.rhi{display:none}body{background:#fff;color:#000;font-size:12pt}.card{border:0;padding:0}.two{grid-template-columns:1fr 1fr!important}a{color:#000}}
 """
 
 # ---------- glossary ES / DE (EN terms come from learn.json) ----------
@@ -534,6 +641,8 @@ ARTS = [
            ("Ausbeute und Kalkulation", ["Aus 1 kg Butter werden etwa 800 g braune Butter: das Wasser geht, das Fett bleibt. Kalkuliere die Rezeptur mit den 800 g, nicht mit dem Kilo, sonst ist jede Portion, die sie verwendet, um ein Fünftel zu billig gerechnet."]),
            ("Lagerung und Service", ["Im geschlossenen Behälter auf 4 °C oder darunter kühlen, mit Name, Datum und Verbrauchsdatum beschriften, 7 Tage bei 0–4 °C oder 3 Monate bei −18 °C lagern. Für den Service flüssig erwärmen: 10 g pro Portion über Fisch, Gemüse oder Pasta. Allergen: Milch (7)."])])},
 ]
+TG.extend(ARTS)
+TG.GUIDE.update(FQ.GUIDE_ADD)  # 22.12: how-to for the unit converter and the gastronorm pans  # 15.12: longer cook-chill article, new laminated dough article
 CARD_LINK = {"en": "The tech card", "es": "La ficha técnica", "de": "Die Rezeptur"}
 ART_HEAD = {"en": ("Articles for professional cooks", "Short, practical articles on costing, ordering and food safety, written by a working chef."),
             "es": ("Artículos para cocineros profesionales", "Artículos cortos y prácticos sobre escandallos, pedidos y seguridad alimentaria, escritos por un chef en activo."),
@@ -606,7 +715,26 @@ SYL_HEAD = {"en": ("Syllabus map", "Where the topics of each unit are taught in 
             "de": ("Lehrplan-Abgleich", "Wo die Themen jeder Einheit in Toquebook behandelt werden (auf Englisch). Toquebook ist nicht von City & Guilds, Skills England oder dem französischen Bildungsministerium akkreditiert: der Abgleich ist eine Lern- und Planungshilfe und ersetzt nicht den offiziellen Lehrplan oder seine Prüfungen.", "Einheit", "Thema", "Toquebook-Module", "Teilweise")}
 PROG_LINK = {"en": "The full course programme →", "es": "Programa completo del curso (EN) →", "de": "Der ganze Lehrplan (EN) →"}
 TOOL_FOR_LESSON = {"cost": "cost", "yield": "yield", "salt": "salt", "doneness": "done"}
-LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt"}
+LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt", "laminated": "lam", "blast-chiller": "cool", "hold-regen": "cool",
+               "bakers-percent": "bak", "preferments": "bak", "enriched-doughs": "bak", "flatbreads-pizza": "bak", "bread-faults": "bak"}
+
+
+REF_KEEP = {"laminated", "spherification"}  # 21.12: reference pages with the most Google impressions keep their own address
+LESSONS = []  # (title, address, words) of every lesson with tables, for the search
+REF_REDIR = []  # (old lesson address, its module guide), written to _redirects by build_site.py
+
+
+def LEARN_FAQ(n_mod, n_les, n_q):
+    """What people ask before they start a free course. Facts from the app: app/src/core/learnProgress.svelte.ts (pass mark, certificate)."""
+    return [
+        ("Is the cooking course free?", f"Yes. All {n_mod} modules, {n_les} lessons, the tests and the certificates are free. There are no ads and you do not need an account."),
+        ("Do I get a certificate?", "Yes. Each module ends with a test of 15 questions, and 80 % is a pass. You put your name on a PDF certificate for the module, the level or the whole course. It is a training record you can show a chef, not a formal or accredited qualification."),
+        ("Can I start with no experience?", "Yes. Level 1 (commis) starts with your first month in a kitchen, hygiene, safety and knife skills. Level 2 is for running a section and level 3 for running a shift, costs and banquets."),
+        ("What do the lessons teach?", f"Professional kitchen work: cooking methods, meat, fish, sauces, pastry, bread, food safety and allergens, food cost, team work and banquets. Each lesson gives one key rule, the numbers in tables and the common mistakes. {n_q} test questions check it."),
+        ("Which language is the course in?", 'The lessons are in English. The app menus are in English and Spanish, and the <a href="/glossary/">kitchen glossary</a> is in English, Spanish and German.'),
+        ("Does it work on a phone?", 'Yes. It opens in the browser on any phone, tablet or computer. Android has an app on Google Play, and on an iPhone you <a href="/app/#iphone">add the web app to the Home Screen</a>. After that it works offline.'),
+        ("Does it replace culinary school?", 'No. It gives the theory, the numbers and practice tasks to cook at your station, but nobody tastes your food. Culinary teachers use it beside their classes: see <a href="/schools/">Toquebook for schools</a>.'),
+    ]
 
 
 def build(ctx):
@@ -618,27 +746,71 @@ def build(ctx):
     calc_url = {k: {l: sp("tools", l) + C_TXT[k][l]["slug"] + "/" for l in LANGS} for k in C_ORDER}
     rlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}</a>' if i in recipe_url else e(names.get(i, ""))
 
+    # 15.12: a how-to under each calculator (tools/site_tools_guide.py) and the article on the same subject
+    art_by = {a[l_]["slug"]: a for a in ARTS for l_ in ("en",)}
+    def guide_read(k, lang):
+        a = art_by.get(TG.ARTICLE.get(k, ""))
+        if not a: return ""
+        A = a[lang]
+        return f'<p class="note">{TG.READ[lang]}: <a href="{sp("arts", lang)}{A["slug"]}/">{e(A["t"])}</a></p>'
+
+    # 22.12: a table to read without typing (from the calculator's own data where it has one) and a line to the app
+    def ref_table(k, lang):
+        t = lambda x: tr(x, lang)
+        if k in FQ.TABLE: return FQ.table_html(*FQ.TABLE[k][lang], e)
+        if k == "trim":
+            h, c = FQ.H["trim"][lang]; return FQ.table_html(h, c, [[t(n), f"{p} %", f"{100 - p} %"] for n, p in TRIM], e)
+        if k == "yield":
+            h, c = FQ.H["yield"][lang]; return FQ.table_html(h, c, [[t(r[0])] + [x.replace(".", ",") if lang != "en" else x for x in r[1:5]] for r in rows_of(learn, "yield-method", 0)], e)
+        if k == "salt":
+            out = ""
+            for n, key in ((0, "salt_dry"), (1, "salt_wet")):
+                h, c = FQ.H[key][lang]
+                rows = [[t(r[0]), r[1].replace(".", ",") if lang != "en" else r[1], t(r[2])] for r in rows_of(learn, "salt-tables", n)]
+                out += FQ.table_html(h, c, rows, e)
+            return out
+        if k == "conv":
+            h, c = FQ.H["conv"][lang]
+            num = lambda v: (f"{v:.0f}" if v >= 10 else f"{v:.1f}").replace(".", "," if lang != "en" else ".")
+            return FQ.table_html(h, c, [[t(n), num(236.59 * d) + " g", num(14.787 * d) + " g", num(4.929 * d) + " g"] for n, d in DENS], e)
+        if k == "pans":
+            h, c = FQ.H["pans"][lang]; base = 510 * 305
+            return FQ.table_html(h, c, [[n.split(" · ")[0], n.split(" · ")[1] if " · " in n else "600×400", ("×" + f"{a / base:.2f}").replace(".", "," if lang != "en" else ".")] for n, a in PANS], e)
+        return ""
+    APP_LINE = {"en": "The same calculator is in the free Toquebook app, offline, with your own products and prices",
+                "es": "La misma calculadora está en la app gratuita Toquebook, sin conexión, con tus productos y precios",
+                "de": "Derselbe Rechner ist in der kostenlosen Toquebook-App, offline, mit deinen Produkten und Preisen"}
+    def app_link(k, lang):
+        if not ctx.get("play_ref"): return ""
+        return f'<p class="note"><a href="{ctx["play_ref"]("tool", C_TXT[k]["en"]["slug"])}" rel="noopener">{APP_LINE[lang]}</a></p>'
+
     # calculators
     for lang in LANGS:
         cards = ""
         for k in C_ORDER:
             T = C_TXT[k][lang]
-            others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"]}</a></li>' for o in C_ORDER if o != k)
+            others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"].split(":")[0]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
-            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="fh"><img class="ico fhi" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72"><h1>{T["h1"]}</h1>{fz}</div><p class="lead">{T["lead"]}</p>{calc_body(k, lang, learn, e)}' \
-                   f'<p class="note">{T["note"]}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>' \
-                   f'<h2>{W[lang]["more_tools"]}</h2><ul class="list">{others}</ul>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
+            body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="ch"><div><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p></div><div class="chs"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async">{fz}</div></div><div class="cl"><div class="clm">{calc_body(k, lang, learn, e)}' \
+                   f'<p class="note">{T["note"]}</p>{app_link(k, lang)}{ref_table(k, lang)}{TG.html(k, lang, e)}{FQ.faq_html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang, medium="tool", campaign=C_TXT[k]["en"]["slug"])}</div></div>' \
+                   f'<aside class="cla"><h2>{W[lang]["more_tools"]}</h2><ul>{others}</ul></aside></div>{"" if k == "done" else "<script src=/t.js defer></script><script src=\"/fuego/f.js\" defer></script>"}'
             ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["h1"].split(":")[0], "description": T["desc"], "url": "https://toquebook.app" + calc_url[k][lang],
                   "inLanguage": lang, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Toquebook", "url": "https://toquebook.app"}}
-            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, None if k == "done" else ld, lang, calc_url[k], ctx.get("og_tools"))
+            fq = FQ.faq_ld(k, lang)
+            if k == "done": ld = None; ld = {"@context": "https://schema.org", **fq} if fq else None
+            elif fq: ld = {"@context": "https://schema.org", "@graph": [{x: y for x, y in ld.items() if x != "@context"}, fq]}
+            page(calc_url[k][lang], T["h1"] + " | Toquebook", T["desc"], body, ld, lang, calc_url[k])
             urls.append(calc_url[k][lang])
         h, ld = TOOL_HEAD[lang]
+        def two(t):  # "Food cost calculator: recipe costing and menu price": the name, and on a phone the rest under it
+            a, _, b = t.partition(": ")
+            return f"<b>{a}</b>" + (f'<small class="s1">{b[:1].upper() + b[1:]}</small>' if b else "")
         for gname, keys in TOOL_GROUPS[lang]:
-            cards += f'<h2 class="cgh">{gname}</h2><div class="grid tools">' + "".join(
-                f'<a class="card kv tl" href="{calc_url[k][lang]}"><img class="ico" src="/img/tool/{TOOL_ICON[k]}.webp" alt="" width="72" height="72" loading="lazy"><span><b>{C_TXT[k][lang]["h1"]}</b><small>{C_TXT[k][lang]["lead"]}</small></span></a>' for k in keys) + "</div>"
-        extra = f'<h2>{sn("ref", lang)}</h2><p><a href="/reference/">{sn("ref", lang)} →</a> · <a href="{sp("gloss", lang)}">{sn("gloss", lang)} →</a></p>'
-        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"), ctx.get("og_tools"))
+            cards += "".join(f'<li><a href="{calc_url[k][lang]}"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async">{two(C_TXT[k][lang]["h1"])}<small>{C_TXT[k][lang]["lead"]}</small></a></li>' for k in keys)
+        cards = f'<ul class="shg">{cards}</ul>'
+        extra = f'<p class="ln"><a href="/reference/">{sn("ref", lang)}</a><a href="{sp("gloss", lang)}">{sn("gloss", lang)}</a></p>'
+        page(sp("tools", lang), h + " | Toquebook", ld, f'<h1>{h}</h1><p class="lead">{ld}</p>{cards}{extra}', None, lang, alts_of("tools"))
         urls.append(sp("tools", lang))
 
     # glossary
@@ -648,10 +820,10 @@ def build(ctx):
         secs = ""
         for g, items in learn["gloss"]:
             gname = g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi]
-            trs = "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td>{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
-            secs += f'<section class="tfs"><h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
+            trs = "".join(f'<tr><td lang="en"><b>{e(x[0])}</b></td><td lang="es">{e(x[3] if len(x) > 4 else GL.get(x[0], ("", ""))[0])}</td><td lang="de">{e(x[4] if len(x) > 4 else GL.get(x[0], ("", ""))[1])}</td></tr>' for x in items)
+            secs += f'<section class="tfs"><h2 id="{re.sub(r"[^a-z]+", "-", g.lower())}">{e(gname)}</h2><div class="tw"><table class="rt g3"><thead><tr><th>{ce}</th><th>{cs}</th><th>{cd}</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
         jmp = "".join(f'<a href="#{re.sub(r"[^a-z]+", "-", g.lower())}">{e(g if lang == "en" else GL_GROUPS.get(g, (g, g))[gi])}</a>' for g, _ in learn["gloss"])
-        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p><input class="cf tf" type="search" placeholder="{FILT[lang][0]}" aria-label="{FILT[lang][0]}"><nav class="jump">{jmp}</nav><div data-tf>{secs}</div><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
+        page(sp("gloss", lang), h1 + " | Toquebook", lead, f'<h1>{h1}</h1><p class="lead">{lead}</p><input class="cf tf" type="search" placeholder="{FILT[lang][0]}" aria-label="{FILT[lang][0]}"><nav class="wbar np" aria-label="{dict(en="On this page", es="En esta página", de="Auf dieser Seite")[lang]}">{jmp}</nav><div data-tf>{secs}</div><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{lead}</p>{buttons(lang=lang)}</div>', None, lang, alts_of("gloss"))
         urls.append(sp("gloss", lang))
 
     # articles
@@ -659,61 +831,84 @@ def build(ctx):
         lst = ""
         for a in ARTS:
             A = a[lang]; u = sp("arts", lang) + A["slug"] + "/"
-            words = sum(len(p.split()) for _, ps in A["b"] for p in ps)
             body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in A["b"])
             ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Toquebook"}}
-            if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"]}</a>'
+            if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"].split(":")[0]}</a>'
             else: link = f'<a class="btn p" href="{recipe_url[a["card"]]}">{CARD_LINK[lang]}: {e(names[a["card"]])}</a>'
             page(u, A.get("st", A["t"]) + " | Toquebook", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
-                 f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang)}</div>',
+                 f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
-            lst += f'<li><a href="{u}">{e(A["t"])}<small>{e(A["d"])} · {max(1, round(words / 200))} {W[lang]["min"]}</small></a></li>'
+            lst += f'<li><a href="{u}"><b>{e(A["t"])}</b><small>{e(A["d"])}</small></a></li>'
         h, d = ART_HEAD[lang]
-        page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list">{lst}</ul>', None, lang, alts_of("arts"))
+        page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list arl">{lst}</ul>', None, lang, alts_of("arts"))
         urls.append(sp("arts", lang))
 
     # schools and teams
     for key, D in (("schools", SCHOOLS), ("teams", TEAMS)):
         for lang in LANGS:
             T = D[lang]
-            fs = "".join(f'<div class="card"><h3 style="margin-top:0">{h.format(n=n_rec, m=n_mod)}</h3><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
+            fs = "".join(f'<div class="card"><h2 style="margin-top:0;font-size:17px">{h.format(n=n_rec, m=n_mod)}</h2><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
             subj = "Toquebook%20for%20schools" if key == "schools" else "Toquebook%20kitchen%20pilot"
             prog = f'<p><a class="btn" href="/learn/">{PROG_LINK[lang]}</a></p>' if key == "schools" else ""
             if key == "schools" and learn.get("syl"):
                 sh = SYL_HEAD[lang]; mt = {m["id"]: m for m in learn["mods"]}
                 prog += f'<h2 id="syllabus">{sh[0]}</h2><p>{e(sh[1])}</p>' + "".join(
-                    f'<section class="tfs"><h3>{e(p_["t"])}</h3><p class="note">{e(p_["s"])}</p><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
+                    f'<details class="lmod"><summary><h3>{e(p_["t"])}</h3><span class="note">{e(p_["s"])}</span></summary><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><b>{e(u[0])}</b></td><td>{e(u[1])}{"" if u[3] else f"<br><small>{sh[5]}: {e(u[4])}</small>"}</td><td>{"<br>".join(e(str(mt[i]["n"]) + ". " + mt[i]["t"]) for i in u[2] if i in mt)}</td></tr>' for u in p_["u"])
-                    + '</tbody></table></div></section>' for p_ in learn["syl"])
-            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang)}<div class="grid">{fs}</div>{prog}'
+                    + '</tbody></table></div></details>' for p_ in learn["syl"])
+            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang, learn="learn" if key == "schools" else None)}<div class="grid">{fs}</div>{prog}'
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))
 
-    # reference tables (English)
+    # reference tables (English). 21.12 site cleanup (item 4): 158 short pages, one per lesson, became one guide per module
+    # (/reference/<module>/, each lesson a section); the old lesson addresses 301 to their guide. The lessons Google
+    # showed most keep their own page (REF_KEEP), and their guide links to it.
     idx = ""
+    ref_at = {}
+    def ref_tables(x, h):
+        tabs = ""
+        for tb in x["tb"]:
+            th = "".join(f"<th>{e(c)}</th>" for c in tb["h"])
+            trs = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in tb["r"])
+            tabs += f'<{h}>{e(tb["c"])}</{h}><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+        mist = (f"<{h}>Common mistakes</{h}><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
+        tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
+        tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"].split(":")[0]}</a></p>' if tk else ""
+        return tabs + mist + tool
+    lesson_ids = {x["id"] for m in learn["mods"] for x in m["L"]}
     for m in learn["mods"]:
-        items = ""
-        for x in m["L"]:
-            if not x.get("tb"): continue
-            u = f'/reference/{x["id"]}/'
-            tabs = ""
-            for tb in x["tb"]:
-                th = "".join(f"<th>{e(c)}</th>" for c in tb["h"])
-                trs = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in tb["r"])
-                tabs += f'<h2>{e(tb["c"])}</h2><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
-            mist = ("<h2>Common mistakes</h2><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
-            tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
-            tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"]}</a></p>' if tk else ""
+        ls = [x for x in m["L"] if x.get("tb")]
+        if not ls: continue
+        gs = re.sub(r"[^a-z0-9]+", "-", m["t"].lower().replace("&", "and")).strip("-")
+        assert gs not in lesson_ids, f"guide address {gs} is also a lesson id"
+        gu = f"/reference/{gs}/"
+        secs, toc = "", ""
+        for x in ls:
             caps = ", ".join(tb["c"] for tb in x["tb"])
-            page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
-                 f'<p class="crumb"><a href="/reference/">Reference tables</a> › {e(m["t"])}</p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{tabs}{mist}{tool}'
-                 f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons()}</div>')
-            urls.append(u)
-            items += f'<li><a href="{u}">{e(x["t"])}<small>{e(caps)}</small></a></li>'
-        if items: idx += f'<section class="tfs"><h2 id="m{len(idx)}">{e(m["t"])}</h2><ul class="list grid">{items}</ul></section>'
+            if x["id"] in REF_KEEP:
+                u = f'/reference/{x["id"]}/'
+                page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
+                     f'<p class="crumb"><a href="/reference/">Reference tables</a> › <a href="{gu}">{e(m["t"])}</a></p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h2")}'
+                     f'<p><a href="{gu}">All {e(m["t"])} tables</a></p>'
+                     f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons(learn="m-" + m["id"])}</div>')
+                urls.append(u); ref_at[x["id"]] = u
+                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p><a href="{u}">Tables: {e(caps)}</a></p></section>'
+            else:
+                REF_REDIR.append((f'/reference/{x["id"]}/', gu)); ref_at[x["id"]] = f'{gu}#{x["id"]}'
+                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h3")}</section>'
+            LESSONS.append((x["t"], ref_at[x["id"]], f'{x["k"]} {caps}'))
+            toc += f'<a href="#{x["id"]}">{e(x["t"])}</a>'
+        t_ = f'{m["t"]}: reference tables for chefs | Toquebook'
+        d_ = (f'{m["t"]} for professional cooks: ' + "; ".join(x["t"] for x in ls) + ". Tables, numbers and common mistakes from the Toquebook course.")[:300]
+        page(gu, t_, d_, f'<p class="crumb"><a href="/reference/">Reference tables</a></p><h1>{e(m["t"])}: reference tables</h1>'
+             f'<p class="lead">The tables, numbers and common mistakes of the module “{e(m["t"])}” of the free Toquebook course: {len(ls)} lessons on one page.</p><nav class="wbar np" aria-label="On this page">{toc}</nav>{secs}'
+             f'<div class="cta"><h2>The full lessons and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons(learn="m-" + m["id"])}</div>')
+        urls.append(gu)
+        items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls)
+        idx += f'<section class="tfs"><details class="lmod"{"" if idx else " open"}><summary><h2>{e(m["t"])}</h2><span class="note">{len(ls)} table{"" if len(ls) == 1 else "s"}</span></summary><ul><li><a href="{gu}"><b>All on one page</b><small>{e(m["t"])}: every table, to read or print</small></a></li>{items}</ul></details></section>'
     page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
-         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><nav class="jump">{"".join(f'<a href="#{i_}">{t_}</a>' for i_, t_ in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', idx))}</nav><div data-tf>{idx}</div>')
+         f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><div data-tf>{idx}</div>')
     urls.append("/reference/")
 
     # the course programme (English): levels, modules, lessons; lessons with tables link to their reference page
@@ -722,21 +917,32 @@ def build(ctx):
     n_les = sum(len(m["L"]) for m in learn["mods"]); bank = lambda m: len(m["quiz"]) + sum(len(x.get("lq") or []) for x in m["L"])
     n_q = sum(bank(m) for m in learn["mods"])
     prog = ""
-    for lv in learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]:
+    levels = learn.get("lv") or [{"t": "Modules", "k": "", "m": list(mods)}]
+    for lv in levels:
         ms = [mods[i] for i in lv["m"] if i in mods]
-        prog += f'<section class="tfs"><h2>{e(lv["t"])}</h2><p>{e(lv["k"])}</p>'
+        prog += f'<section class="tfs"><h2>{e(lv["t"].replace(" · ", ": "))}</h2><p>{e(lv["k"])}</p>'
         for m in ms:
             def lesson_li(x):
                 b = f'<b>{e(x["t"])}</b>'
-                if x["id"] in has_ref: b = f'<a href="/reference/{x["id"]}/">{b}</a>'
+                if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<h3>Module {m["n"]}: {e(m["t"])}</h3><ul class="list">{li}</ul><p class="note">{len(m["L"])} lessons; the test draws {min(15, bank(m))} questions from {bank(m)}, with a certificate.</p>'
+            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary><h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul><p><a href="{ctx["app"]}#m-{m["id"]}">Read the lessons and take the test<span class="vh"> of module {m["n"]}</span></a></p></details>'
         prog += "</section>"
+    faq = LEARN_FAQ(len(learn["mods"]), n_les, n_q)
+    plain = lambda x: re.sub(r"<[^>]+>", "", x)
+    faq_html = '<section class="guide faq"><h2>Questions about the course</h2>' + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faq) + "</section>"
+    course_ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Course", "name": "Professional cooking course, from commis to sous chef", "url": ctx["base"] + "/learn/", "inLanguage": "en", "isAccessibleForFree": True,
+         "description": f"{len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions for working cooks and culinary students, in three levels.",
+         "provider": {"@type": "Organization", "name": "Toquebook", "url": ctx["base"] + "/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "category": "Free"},
+         "educationalLevel": "Beginner to intermediate", "educationalCredentialAwarded": "Toquebook training record (not an accredited qualification)",
+         "syllabusSections": [{"@type": "Syllabus", "name": m["t"], "position": m["n"]} for m in sorted(learn["mods"], key=lambda m: m["n"])]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq]}]}
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
-         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test and a certificate. Teachers can run it as a class.</p>{buttons()}'
-         f'{prog}<div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons()}</div>')
+         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test of 15 questions and a certificate. Free, no account needed, in the browser, on Android and offline. Teachers can run it as a class.</p>{buttons(learn="learn")}'
+         f'<input class="cf tf" type="search" placeholder="{FILT["en"][2]}" aria-label="{FILT["en"][2]}"><div data-tf>{prog}</div>{faq_html}<div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons(learn="learn")}</div>', course_ld)
     urls.append("/learn/")
 
     # holiday menus (English)
@@ -756,7 +962,10 @@ def build(ctx):
             for i in ids:
                 if i in recipe_url: nn[names[i]] = nn.get(names[i], 0) + 1
         hlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}<small>{e(ctx["coll"].get(i, ""))}</small></a>' if nn.get(names[i], 0) > 1 else rlink(i)
-        secs = "".join(f'<h2>{e(t)}</h2><ul class="list grid">' + "".join(f"<li>{hlink(i)}</li>" for i in ids if i in recipe_url) + "</ul>" for t, ids in s["secs"] if any(i in recipe_url for i in ids))
+        # a Christmas of 150 dishes was fifteen phone screens: the first list is open, the field opens the rest
+        kept = [(t, [i for i in ids if i in recipe_url]) for t, ids in s["secs"]]; kept = [x for x in kept if x[1]]
+        secs = "".join(f'<section class="tfs"><details class="lmod"{" open" if k == 0 or len(kept) < 3 else ""}><summary><h2>{e(t)}</h2><span class="note">{len(ids)} tech card{"" if len(ids) == 1 else "s"}</span></summary><ul class="hl">' + "".join(f"<li>{hlink(i)}</li>" for i in ids) + "</ul></details></section>" for k, (t, ids) in enumerate(kept))
+        if len(kept) > 2: secs = f'<input class="cf tf" type="search" placeholder="Find a dish on this page" aria-label="Find a dish on this page"><div data-tf>{secs}</div>'
         menu = ""
         # this year's pack may come without a set menu or a prep plan: the same holiday's next pack has them
         src = s if s.get("menu") else next((x for x in lst if x["from"] > s["from"] and x.get("menu")), s)
@@ -770,9 +979,10 @@ def build(ctx):
              f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{('<p class="np"><button class="btn" type="button" onclick="print()">Print the menu and prep plan</button></p>') if menu or plan else ""}<div class="hsecs">{secs}</div>'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
-        hl.append((s["from"] if s["to"] >= today else "9" + s["from"], f'<a class="card kv" href="{u}"><b>{e(name)}</b><small>{e(s["eyebrow"])} · {n_cards} tech cards</small></a>'))
+        when = re.sub(r"^\D+? · ", "", s["eyebrow"]).replace(" · ", ", ")  # the name of the holiday stands above it
+        hl.append((min([c[1] for c in s.get("count", []) if c[1] >= today] or [("" if s["to"] >= today else "9") + s["to"]]),  f'<li><a href="{u}"><img src="/img/big/{HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="520" height="520"{"" if len(hl) < 4 else ' loading="lazy"'} decoding="async"><b>{e(name)}</b><small>{e(when)}<br>{n_cards} tech cards</small></a></li>'))
     hl.sort()
     page("/holidays/", "Holiday menus for professional kitchens | Toquebook", "Tech cards, banquet menus and prep timelines for Christmas, New Year, Lunar New Year, Ramadan, Easter, Thanksgiving, Diwali and other holidays around the world.",
-         f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p>{ctx["countdown"]("en")}<div class="grid">{"".join(x[1] for x in hl)}</div><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>')
+         f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p>{ctx["countdown"]("en")}<ul class="shg hol">{"".join(x[1] for x in hl)}</ul><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>')
     urls.append("/holidays/")
     return urls

@@ -7,7 +7,7 @@ import { ROOT } from "./root";
 
 const SERVER = "https://toquebook-app.pages.dev/"; // the same files as app.toquebook.app (which the app itself answers inside)
 const CACHE = "cs-data", META = "cs-data", CHECK = "cs-data-check", EVERY = 6 * 3600e3;
-type Manifest = { v: string; f: Record<string, string> };
+type Manifest = { v: string; f: Record<string, string>; /** the Spanish text of tech cards, downloaded only by an app in Spanish */ es?: Record<string, string> };
 type Meta = { base: string; v: string; files: string[] };
 
 const builtIn = () => !!(window as any).Capacitor?.isNativePlatform?.();
@@ -39,7 +39,14 @@ export async function getData(path: string, fresh = false): Promise<Response> {
 
 export interface Refresh { checked: boolean; v?: string; changed?: number; error?: string }
 /** In the background, at most every 6 hours, not on mobile data or Data Saver: download changed files for the next start. */
+let going: Promise<Refresh> | null = null;
+/** One check at a time: a tap on "Check for new tech cards" during the background check waits for it, nothing is downloaded twice. */
 export async function refreshData(force = false): Promise<Refresh> {
+  if (going) { const r = await going; if (r.checked || !force) return r; }
+  const run = check(force); going = run;
+  try { return await run; } finally { if (going === run) going = null; }
+}
+async function check(force: boolean): Promise<Refresh> {
   if (!builtIn()) return { checked: false };
   try {
     const c: any = (navigator as any).connection;
@@ -50,14 +57,16 @@ export async function refreshData(force = false): Promise<Refresh> {
     const l = await localManifest(); if (!l) return { checked: false, error: "no built-in list" };
     const s: Manifest = await fetch(server() + "data.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); });
     try { localStorage.setItem(CHECK, String(Date.now())); } catch {}
+    const es = globalThis.document?.documentElement.lang === "es"; if (es && s.es) s.v += "+es";
     const m = meta();
     if (m && m.base === l.v && m.v === s.v) return { checked: true, v: s.v, changed: m.files.length };
-    const changed = Object.keys(s.f).filter((p) => s.f[p] !== l.f[p]);
+    const want = es ? { ...s.f, ...s.es } : s.f, have: Record<string, string> = { ...l.f, ...l.es };
+    const changed = Object.keys(want).filter((p) => want[p] !== have[p]);
     if (!changed.length) { try { localStorage.removeItem(META); } catch {} return { checked: true, v: s.v, changed: 0 }; }
     // into a new cache first; the copy in use is swapped only when every file is in
     const tmp = CACHE + "-new"; await caches.delete(tmp); const box = await caches.open(tmp);
     for (const p of changed) {
-      const r = await fetch(server() + p + "?v=" + s.f[p]);
+      const r = await fetch(server() + p + "?v=" + want[p]);
       if (!r.ok) throw new Error(p + " " + r.status);
       await box.put(p, new Response(await r.blob(), { headers: { "Content-Type": "application/json" } }));
     }

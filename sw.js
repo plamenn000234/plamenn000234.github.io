@@ -1,6 +1,6 @@
 /* Toquebook: the app moved to /v3/ (it has its own offline cache in /v3/sw.js).
    This worker only replaces the old 2.x worker: it removes the old caches and keeps the small start page offline. */
-const V="bb-v49";
+const V="bb-v50";
 const SHELL=["./","index.html","icon-192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("bb-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

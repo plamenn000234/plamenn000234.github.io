@@ -17,9 +17,12 @@ const [RID, RNAME] = idx.r[0];
 
 let fails = 0;
 async function test(name, fn) {
+  // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
+  if (page?.isClosed()) { try { await sleep(3000); page = await connect(running() ? undefined : start()); } catch {} }
   try { await Promise.race([fn(), sleep(150000).then(() => { throw new Error("took over 150 s"); })]); console.log("ok   " + name); }
-  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); }
+  catch (e) { fails++; console.log("FAIL " + name + "\n     " + String(e && e.message || e).split("\n")[0]); if (/closed/.test(String(e))) console.log(diag()); }
 }
+const running = () => { try { return !!adb(`shell pidof ${PKG}`).trim(); } catch { return false; } };
 function check(ok, msg) { if (!ok) throw new Error(msg); }
 
 // Playwright's Android support talks to the app's WebView over adb (debug builds allow it)
@@ -47,6 +50,7 @@ async function connect(fresh) {
 function diag() {
   let out = "";
   try { out += "pid: " + adb(`shell pidof ${PKG}`) + "\n"; } catch { out += "app not running\n"; }
+  try { out += adb("logcat -b crash -d -t 60"); } catch {}
   try { out += adb("logcat -d -t 400").split("\n").filter((l) => /AndroidRuntime|Capacitor|chromium|FATAL|chefsheet/i.test(l)).slice(-40).join("\n"); } catch {}
   return out;
 }
@@ -54,6 +58,11 @@ const next = () => device.waitForEvent("webview", { predicate: (w) => w.pkg() ==
 const start = () => { const w = next(); adb(`shell am force-stop ${PKG}`); adb(`shell am start -W -n ${PKG}/.MainActivity`); return w; };
 const net = (on) => { adb(`shell svc wifi ${on ? "enable" : "disable"}`); adb(`shell svc data ${on ? "enable" : "disable"}`); };
 
+// At every start the WebView itself (in every app that has one) reads its spare fonts from Google Play Services inside the app's
+// process. On a fresh emulator Play Services updates itself and restarts, and Android then ends whoever is reading from it.
+// The app can't change that, so the walk turns this one reading off; debug system images take WebView flags from this file.
+adb(`shell "echo '_ --disable-features=AndroidDownloadableFontsMatching,GMSCoreEmoji' > /data/local/tmp/webview-command-line"`);
+adb("shell chmod 644 /data/local/tmp/webview-command-line");
 adb("install -r " + APK);
 adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
 
@@ -63,6 +72,7 @@ await test("first start with no internet at all: Today opens from the files insi
   page = await connect(start());
   const t = await page.evaluate(() => document.getElementById("app").innerText);
   check(/tools/i.test(t), "Today has no tools: " + t.slice(0, 120));
+  await page.evaluate(() => localStorage.setItem("cs-data-check", String(Date.now()))); // no background check of the real server 15 s after a start: it met the check in the test below
   await page.screenshot({ path: "cap-shots/today-offline.png" });
 });
 
@@ -91,7 +101,11 @@ await test("saved data survives an app update", async () => {
   await sleep(8000); // the WebView writes localStorage to disk a few seconds later (a cook's data is long on disk by an update)
   adb("install -r " + APK);
   page = await connect(start());
-  const v = await page.evaluate(() => localStorage.getItem("bb-android-test"));
+  // right after an update the first WebView can be torn down and replaced within seconds (seen on the CI emulator):
+  // then read from the one that replaced it; the data must still be there
+  let v;
+  try { v = await page.evaluate(() => localStorage.getItem("bb-android-test")); }
+  catch (e) { if (!/closed/.test(String(e))) throw e; await sleep(3000); page = await connect(); v = await page.evaluate(() => localStorage.getItem("bb-android-test")); }
   check(v === "kept", "after the update: " + v);
 });
 
@@ -112,6 +126,30 @@ await test("back from a card returns to the previous screen", async () => {
   await page.screenshot({ path: "cap-shots/tools.png" });
 });
 
+// 3.1.1 on phones: the keyboard was taken off the page twice (Capacitor's SystemBars and our own insets), the page
+// shrank to a strip under the search field and the results seemed gone. The page must lose about one keyboard of height.
+await test("typing in search: the page shrinks once for the keyboard, results stay in view", async () => {
+  await page.evaluate(() => { location.hash = "#recipes"; });
+  const inp = page.locator('input[aria-label="Search recipes"]'); await inp.waitFor({ timeout: 20000 });
+  const h0 = await page.evaluate(() => innerHeight), dpr = await page.evaluate(() => devicePixelRatio);
+  // the dump waits for a still screen; a moving Fuego or a slow emulator can refuse it once
+  for (let i = 0; ; i++) { try { adb("shell uiautomator dump /sdcard/ui.xml"); break; } catch (e) { if (i > 3) throw e; await sleep(3000); } }
+  const ui = adb("shell cat /sdcard/ui.xml");
+  const wv = ui.match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  check(wv, "no WebView in the screen dump");
+  const box = await inp.boundingBox();
+  adb(`shell input tap ${Math.round(+wv[1] + (box.x + 40) * dpr)} ${Math.round(+wv[2] + (box.y + box.height / 2) * dpr)}`);
+  await sleep(2500);
+  await inp.pressSequentially("Pickled gar", { delay: 30 }); await sleep(1500);
+  const r = await page.evaluate(() => ({ h: innerHeight, kb: document.documentElement.classList.contains("kb"), rows: [...document.querySelectorAll("main .list > *")].filter((e) => { const b = e.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; }).length }));
+  try { adb("shell screencap -p /sdcard/k.png"); adb("pull /sdcard/k.png cap-shots/keyboard-search.png"); } catch {}
+  console.log("     page height " + h0 + " -> " + r.h + " with the keyboard, " + r.rows + " result rows in view, tabs hidden: " + r.kb);
+  adb("shell input keyevent KEYCODE_BACK"); await sleep(1000);
+  if (r.h > h0 * 0.95) { console.log("     the emulator showed no on-screen keyboard: nothing to measure"); return; }
+  check(r.h > h0 * 0.42, `the page shrank from ${h0} to ${r.h} px: the keyboard is taken off twice`);
+  check(r.rows >= 1, "no search result in view above the keyboard");
+});
+
 // A stand-in for the server (toquebook-app.pages.dev): the built-in files, with one tech card changed.
 await test("new tech cards from the server: downloaded in the background, used from the next start, also offline", async () => {
   const dist = new URL("../../cap_dist/", import.meta.url);
@@ -127,7 +165,7 @@ await test("new tech cards from the server: downloaded in the background, used f
   try {
     adb("reverse tcp:8799 tcp:8799");
     net(true); await sleep(3000);
-    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); location.hash = "#settings-offline"; });
+    await page.evaluate(() => { localStorage.setItem("cs-data-server", "http://localhost:8799/"); localStorage.setItem("cs-data-check", String(Date.now())); location.hash = "#settings-offline"; });
     await page.getByText("Check for new tech cards").click();
     await page.waitForFunction(() => /New tech cards are ready/.test(document.body.innerText), null, { timeout: 60000 });
     check(hits === 2, "downloaded " + hits + " files, expected only the 2 that changed");
@@ -187,6 +225,58 @@ await test("turning the phone keeps the open screen (no reload)", async () => {
   check(k[0] === 1 && k[1] === "#tools" && k[2] > 50, "after turning: " + JSON.stringify(k));
 });
 
+// Plamen 15.12 (3.1.4): after minimising the app and opening it again the screen was white. These look at the real
+// screen (adb screencap, not the page's own picture): the app must be drawn there, with many colours, not one flat background.
+function screenColours() {
+  const raw = execSync("adb exec-out screencap", { maxBuffer: 128e6 }); // width, height, format (+ colour space), then RGBA
+  const w = raw.readUInt32LE(0), h = raw.readUInt32LE(4), off = raw.length - w * h * 4, seen = new Set();
+  for (let y = Math.floor(h * 0.15); y < h * 0.85; y += 7) for (let x = 0; x < w; x += 7) {
+    const i = off + (y * w + x) * 4; seen.add(((raw[i] >> 4) << 8) | ((raw[i + 1] >> 4) << 4) | (raw[i + 2] >> 4));
+  }
+  return seen.size;
+}
+const shot = (n) => { try { adb("shell screencap -p /sdcard/x.png"); adb("pull /sdcard/x.png cap-shots/" + n); } catch {} };
+
+await test("minimise and come back: the app is drawn again, not a white screen", async () => {
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(1500);
+  await page.evaluate(() => { location.hash = "#today"; }); await sleep(3000);
+  const before = screenColours();
+  adb("shell input keyevent KEYCODE_HOME"); await sleep(8000);
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(3000);
+  const after = screenColours(), t = await page.evaluate(() => [document.visibilityState, document.getElementById("app").innerText.length]);
+  shot("after-minimise.png");
+  console.log(`     colours on the screen: ${before} before, ${after} after coming back`);
+  check(t[0] === "visible" && t[1] > 50, "the page after coming back: " + JSON.stringify(t));
+  check(after > 20 && after > before * 0.5, `the screen came back nearly flat: ${after} colours (was ${before})`);
+});
+
+await test("Android ends the page's renderer while the app is in the background: it opens again on the same screen", async () => {
+  try {
+    await page.evaluate(() => { location.hash = "#tools"; }); await sleep(1500);
+    const pid = adb(`shell pidof ${PKG}`);
+    adb("shell input keyevent KEYCODE_HOME"); await sleep(2000);
+    adb("logcat -c");
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.crash").catch(() => {});
+    await sleep(3000);
+    const log = adb("logcat -d -s Toquebook:W");
+    check(/renderer gone/.test(log), "the app was not told the renderer was gone: " + log.replace(/\s+/g, " ").slice(-300));
+    const line = (log.split("\n").find((l) => /renderer gone/.test(l)) || "").replace(/^.*Toquebook: /, "");
+    console.log("     " + line);
+    check(/opening again: https:\/\/app\.toquebook\.app\/\S*#tools/.test(line), "not reopening the same screen: " + line);
+    adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(8000);
+    // the new WebView is in the same process behind the same DevTools socket, which Playwright does not attach to
+    // again: look at the real screen and at the app's files being loaded again instead
+    let now = ""; try { now = adb(`shell pidof ${PKG}`); } catch {}
+    check(now === pid, `the app was killed and started again (pid ${pid} -> ${now || "none"})`);
+    const served = adb("logcat -d -s Capacitor:D").split("\n").filter((l) => /Handling local request: https:\/\/app\.toquebook\.app\/v3\/assets\//.test(l)).length;
+    const c = screenColours(); shot("after-renderer-gone.png");
+    console.log(`     after the renderer came back: ${c} colours on the screen`);
+    check(served > 3, "the app's files were not loaded again after the renderer was gone: " + served);
+    check(c > 20, `white screen after the renderer came back: ${c} colours`);
+  } finally { page = await connect(start()); } // a fresh start for the tests after this one
+});
+
 await test("a cook from before 2.6 (data still at the old address) gets it after the update", async () => {
   net(true); await sleep(2000);
   await page.evaluate(() => { location.href = "https://plamenn000234.github.io/privacy.html"; });
@@ -202,6 +292,56 @@ await test("a cook from before 2.6 (data still at the old address) gets it after
   check(!/move=/.test(again), "the hand-over link stayed in the address: " + again.slice(0, 80));
   const p = adb(`shell run-as ${PKG} cat shared_prefs/MainActivity.xml`);
   check(/name="moved" value="true"/.test(p), "not marked as moved: " + p);
+});
+
+// The home role on five screens: real Android font, bars and WebView, one start per size. Every screen is measured
+// (nothing wider than the screen, nothing under the bottom menu's edge) and photographed for a look.
+// The emulator caps a side at 1920 px (three times its own screen), so big screens are given in fewer pixels at a lower
+// density: 360 × 640, 411 × 890, 448 × 960, 800 × 1280 and 1280 × 800 in the app's own units.
+const DEVICES = [["small", "720x1280", 320, "1.3"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
+for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} device (${size}, letters ×${font}): the year, a set in the week, the list, a dish`, async () => {
+  adb(`shell wm size ${size}`); adb(`shell wm density ${dpi}`); adb(`shell settings put system font_scale ${font}`); await sleep(2500);
+  page = await connect(start()); await sleep(1000);
+  await page.evaluate(() => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-tour3", "1"); localStorage.removeItem("bb-week"); location.hash = "#tools"; location.reload(); });
+  await sleep(4000);
+  const bad = [];
+  const see = async (n, hash, sel) => {
+    if (hash) await page.evaluate((h) => { location.hash = h; }, hash);
+    await page.waitForFunction((q) => !!document.querySelector(q), sel, { timeout: 20000 }).catch(() => { throw new Error(n + ": no " + sel); }); await sleep(900);
+    const r = await page.evaluate(() => { const w = innerWidth, out = [...document.querySelectorAll("main *")].filter((e) => { const b = e.getBoundingClientRect(); if (!b.width || b.right <= w + 1) return false; for (let q = e.parentElement; q; q = q.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(q).overflowX)) return false; return true; }); return { w, h: innerHeight, sw: document.documentElement.scrollWidth, out: out.slice(0, 3).map((e) => e.tagName + "." + e.className) }; });
+    if (r.sw > r.w || r.out.length) bad.push(n + " " + JSON.stringify(r));
+    shot(`home-${name}-${n}.png`); return r;
+  };
+  const r = await see("year", "#year", ".mt li");
+  // the page must fill the screen between the status bar and the navigation bar, not only a part of it
+  const want = size.split("x")[1] * 160 / dpi, sees = () => adb("shell dumpsys input_method").match(/mInputShown=\w+/)?.[0];
+  console.log(`     page ${r.w} × ${r.h} on a screen ${want.toFixed(0)} high, ${sees()}`);
+  if (r.h < want * 0.85) { console.log("     " + adb("shell dumpsys window displays").match(/init=.*cur=\S+.*/)?.[0]); bad.push(`the page is ${r.h} high on a screen of ${want.toFixed(0)}`); }
+  await page.evaluate(() => document.querySelector(".tk .btn").click()); await page.waitForFunction(() => location.hash === "#week", null, { timeout: 10000 });
+  await see("week", "", ".segw");
+  await page.evaluate(() => { const b = [...document.querySelectorAll(".segw button")].find((x) => /^Shopping/.test(x.textContent.trim())); b.click(); });
+  await see("list", "", "main input[type=checkbox], main li button");
+  await see("today", "#today", ".yl");
+  await see("set", "#set-" + await page.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).set), ".dl a[href^='#h-']");
+  await see("dish", await page.evaluate(() => document.querySelector(".dl a[href^='#h-']").getAttribute("href")), "ol");
+  await see("dinners", "#dinners", "main li");
+  check(!bad.length, "does not fit the screen: " + bad.join("; ").slice(0, 400));
+});
+adb("shell wm size reset"); adb("shell wm density reset"); adb("shell settings put system font_scale 1.0"); await sleep(2000);
+try { page = await connect(start()); } catch {}
+
+// Play Services restarts by itself (an update, low memory). Android then ends every app that is reading from one of its providers
+// at that moment. The WebView's own reading is off here (see the top), so this shows whether our side of the app reads anything.
+await test("Google Play Services restarts while the app opens: the app stays", async () => {
+  page = await connect(start()); const pid = () => { try { return adb(`shell pidof ${PKG}`).trim(); } catch { return "gone"; } };
+  for (let round = 0; round < 4; round++) {
+    adb(`shell am force-stop ${PKG}`); adb("logcat -c"); adb(`shell am start -W -n ${PKG}/.MainActivity`); const was = pid();
+    if (!round) { await sleep(1500); check(adb("logcat -d").includes("COMMAND-LINE FLAGS"), "the WebView did not read its flags"); }
+    for (let i = 0; i < 8; i++) { adb("shell am force-stop com.google.android.gms"); await sleep(400); }
+    const why = adb("logcat -d -s ActivityManager:I").split("\n").filter((l) => l.includes("Killing") && l.includes(PKG)).join(" ");
+    check(pid() === was, `round ${round + 1}: the app was closed. ${why.slice(0, 300)}`);
+  }
+  page = await connect(start());
 });
 
 await test("screenshots to look at (orange status bar, light bottom)", async () => {

@@ -1,0 +1,42 @@
+@@ fab8597e
+r 4 bombette (200 g) => 5 bombette (200 g)
+@@ e11896d9
+r crack in 2 eggs per portion => crack in 1 egg per portion
+r 300 g peas in a warm clay dish with 2 poached eggs => 260 g peas in a warm clay dish with 1 poached egg
+e cascar 2 huevos por ración => cascar 1 huevo por ración
+e 300 g de guisantes en cazuela de barro caliente con 2 huevos escalfados => 260 g de guisantes en cazuela de barro caliente con 1 huevo escalfado
+@@ eeb70e5e
+r Wrap each in 30 g dough => Wrap each in 45 g dough
+r 4 dumplings (≈200 g) => 3 dumplings (≈260 g)
+q Yield 2000 => 2600
+pg 260
+@@ df57dfce
+r 1 slice (110 g) of the meringue pudding: on a plate, 30 g => 1 slice (85 g) of the meringue pudding: on a plate, 45 g
+q Yield 1350 => 1560
+pg 130
+@@ 2929f3b0
+r- 240 g warm potatoes => 190 g warm potatoes
+@@ 12ed328d
+r 2 cubes (50 g) => 2 cubes (70 g)
+q Yield 1500 => 2100
+pg 70
+@@ 441abe09
+r 1 square (110 g) => 1 square (70 g)
+q Yield 2200 => 1400
+pg 70
+@@ e1cf0a19
+r 2 slices 2 cm thick (≈70 g) => 1 slice 3 cm thick (≈80 g)
+q Yield 1750 => 1920
+pg 80
+@@ 4a2c22df
+r 100 g chips and 30 g tartare sauce => 100 g chips and a lemon wedge
+@@ 55120d3d
+r 2 cakes (90 g) => 1 cake (90 g)
+@@ 524705d2
+al+ 7 kefir
+@@ 7d4be59f
+r core ≥ 72 °C => core ≥ 75 °C
+@@ ac4137bc
+r 3 fritters per portion => 4 fritters per portion
+@@ b7fabf43
+r on a warm plate, above 63 °C => on a plate: the sauce cold (≤ 8 °C), the eggs and potatoes warm

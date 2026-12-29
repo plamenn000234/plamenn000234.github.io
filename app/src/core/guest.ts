@@ -4,6 +4,7 @@
 import qrcode from "qrcode-generator";
 import { byId, swapOld, type Recipe } from "./catalog";
 import { pdfDoc, pdfSafe } from "./files";
+import { t as tx, rt, rs } from "./i18n.svelte";
 
 export interface GuestDish { t: string; s: string; algs: number[]; diet: number }
 import { b64u as b64, unb64u as unb64, appBase } from "./util";
@@ -18,7 +19,7 @@ export function readGuest(q: string | null): { name: string; dishes: GuestDish[]
     const o = JSON.parse(unb64(q)); if (!o || !Array.isArray(o.d)) return null;
     const dishes: GuestDish[] = [];
     for (const x of o.d) {
-      if (typeof x === "string") { const r = byId.get(x); if (r) dishes.push({ t: r.t, s: r.s, algs: r.algs, diet: r.diet }); }
+      if (typeof x === "string") { const r = byId.get(x); if (r) dishes.push({ t: rt(r), s: rs(r), algs: r.algs, diet: r.diet }); }
       else if (Array.isArray(x) && typeof x[0] === "string") dishes.push({ t: String(x[0]).slice(0, 120), s: "", algs: (Array.isArray(x[1]) ? x[1] : []).map(Number).map((a: number) => (o.v === 2 ? a : swapOld(a))).filter((a: number) => a >= 1 && a <= 14), diet: Number(x[2]) || 0 });
     }
     return { name: String(o.n || "").slice(0, 60), dishes };
@@ -38,12 +39,12 @@ export async function guestPdf(name: string, link: string) {
   for (let i = 0; i < 4; i++) {
     const x0 = (i % 2) * CW, y0 = Math.floor(i / 2) * CH, size = 70, cell = size / n, qx = x0 + (CW - size) / 2, qy = y0 + 40;
     doc.setDrawColor(200, 200, 200); doc.setLineDashPattern([1, 1.5], 0); doc.rect(x0 + 0.5, y0 + 0.5, CW - 1, CH - 1); doc.setLineDashPattern([], 0);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(194, 65, 12); doc.text("ALLERGENS", x0 + CW / 2, y0 + 18, { align: "center" });
-    doc.setFontSize(15); doc.setTextColor(20, 23, 27); doc.text(doc.splitTextToSize(pdfSafe(name || "Our menu"), CW - 20), x0 + CW / 2, y0 + 27, { align: "center" });
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(194, 65, 12); doc.text(pdfSafe(tx("Allergens").toUpperCase()), x0 + CW / 2, y0 + 18, { align: "center" });
+    doc.setFontSize(15); doc.setTextColor(20, 23, 27); doc.text(doc.splitTextToSize(pdfSafe(name || tx("Our menu")), CW - 20), x0 + CW / 2, y0 + 27, { align: "center" });
     doc.setFillColor(0, 0, 0);
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) doc.rect(qx + c * cell, qy + r * cell, cell + 0.02, cell + 0.02, "F");
-    doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.text("Scan with your phone camera", x0 + CW / 2, qy + size + 10, { align: "center" });
-    doc.setFontSize(8.5); doc.setTextColor(106, 114, 124); doc.text(doc.splitTextToSize("to see the 14 allergens in each dish. Please tell your server about any allergy.", CW - 24), x0 + CW / 2, qy + size + 16, { align: "center" });
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.text(pdfSafe(tx("Scan with your phone camera")), x0 + CW / 2, qy + size + 10, { align: "center" });
+    doc.setFontSize(8.5); doc.setTextColor(106, 114, 124); doc.text(doc.splitTextToSize(pdfSafe(tx("to see the 14 allergens in each dish. Please tell your server about any allergy.")), CW - 24), x0 + CW / 2, qy + size + 16, { align: "center" });
   }
   return doc.output("arraybuffer") as ArrayBuffer;
 }

@@ -43,4 +43,4 @@
 {#if s.m === 0}<Select label={tx("Gelatin you have")} options={GEL.map((x) => x[0])} bind:value={s.g} />{/if}
 <div class="g2"><Field label={tx("Liquid")} unit="g" bind:value={s.w} /><Field label={roux ? "Flour %" : "Dose %"} bind:value={s.p} /></div>
 <Outs items={outs} />
-<p class="note">{NOTE[s.m]}</p>
+<p class="note">{tx(NOTE[s.m])}</p>

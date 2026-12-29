@@ -19,9 +19,10 @@
   };
 </script>
 <script lang="ts">
+  import { t as tx } from "../core/i18n.svelte";
   import { ALG } from "../core/constants";
   let { a, size = 18, label = true }: { a: number; size?: number; label?: boolean } = $props();
-  const name = $derived((ALG as Record<number, string>)[a] || "");
+  const name = $derived(tx((ALG as Record<number, string>)[a] || ""));
 </script>
 <span class="alg" title={name}><b class="n">{a}</b><i><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={AP[a]} /></svg></i>{#if label}<span>{name}</span>{/if}</span>
 <style>

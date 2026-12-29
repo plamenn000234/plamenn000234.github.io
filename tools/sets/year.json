@@ -1,0 +1,44 @@
+{
+ "year": 2027,
+ "north": [
+  "light", "veganpots", "diner", "soups", "asian", "iftar", "comfort", "pulses", "nogluten", "levant", "british", "lent", "easter",
+  "balls", "spring", "japanese", "fishveg", "greek", "proteintwo", "portuguese", "vegbakes", "thai", "turkish", "veganclassics", "nordic", "barbecue",
+  "plant", "nooven", "filipino", "caribbean", "meatfree", "spanish", "moroccan", "italian", "school", "korean", "latin", "protein", "german",
+  "fishmonday", "pumpkinpots", "family", "curryhouse", "eastern", "french", "balkan", "american", "winter", "curry", "budget", "oven", "leftturkey"
+ ],
+ "south": [
+  "light", "nooven", "caribbean", "school", "asian", "iftar", "spanish", "thai", "plant", "levant", "british", "lent", "easter",
+  "japanese", "pumpkinpots", "protein", "fishmonday", "greek", "balls", "french", "curry", "comfort", "pulses", "eastern", "family", "winter",
+  "veganpots", "nordic", "soups", "balkan", "diner", "budget", "korean", "nogluten", "oven", "fishveg", "latin", "veganclassics", "german",
+  "spring", "filipino", "vegbakes", "curryhouse", "portuguese", "turkish", "proteintwo", "american", "moroccan", "meatfree", "barbecue", "italian", "leftturkey"
+ ],
+ "why": {
+  "1": ["A light start to the year", "Empezar el año con platos ligeros"],
+  "5": ["Lunar New Year, 6 February", "Año Nuevo lunar, 6 de febrero"],
+  "6": ["Ramadan begins around 8 February", "El Ramadán empieza hacia el 8 de febrero"],
+  "10": ["Eid al-Fitr, around 9 March", "Eid al-Fitr, hacia el 9 de marzo"],
+  "11": ["St Patrick's Day, 17 March", "Día de San Patricio, 17 de marzo"],
+  "12": ["Holy Week without meat or dairy", "Semana Santa sin carne ni lácteos"],
+  "13": ["Easter week", "Semana de Pascua"],
+  "18": ["Greek Easter, 2 May", "Pascua griega, 2 de mayo"],
+  "37": ["Mexican Independence Day, 16 September", "Independencia de México, 16 de septiembre"],
+  "39": ["Oktoberfest", "Oktoberfest"],
+  "43": ["Diwali, around 29 October", "Diwali, hacia el 29 de octubre"],
+  "47": ["Thanksgiving, 25 November", "Día de Acción de Gracias, 25 de noviembre"],
+  "52": ["The day after Christmas", "El día después de Navidad"]
+ },
+ "whyNorth": {
+  "25": ["Midsummer in the Nordic countries", "Fiesta nórdica del solsticio de verano"],
+  "26": ["Fourth of July weekend", "Fin de semana del 4 de julio"],
+  "28": ["High summer, the oven stays off", "Pleno verano, el horno descansa"],
+  "35": ["Back to school", "Vuelta al cole"],
+  "41": ["Pumpkin and mushroom season", "Temporada de calabaza y setas"]
+ },
+ "whySouth": {
+  "2": ["High summer, the oven stays off", "Pleno verano, el horno descansa"],
+  "4": ["Back to school", "Vuelta al cole"],
+  "15": ["Pumpkin and mushroom season", "Temporada de calabaza y setas"],
+  "40": ["Spring greens are here", "Llegan las verduras de primavera"],
+  "50": ["Barbecue season", "Temporada de barbacoas"]
+ }
+}

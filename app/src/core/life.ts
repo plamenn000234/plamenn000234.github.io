@@ -7,7 +7,7 @@ import { cloud, track } from "./cloud.svelte";
 
 const K = "cs-life";
 const DAY = 86_400_000;
-interface Life { first: string; old: boolean; hit: Record<string, 1>; sent: Record<string, 1>; wk: Record<string, 1> }
+interface Life { first: string; old: boolean; n?: number; hit: Record<string, 1>; sent: Record<string, 1>; wk: Record<string, 1> }
 
 function ymd(t = Date.now()) { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 const dayNo = (s: string) => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / DAY);
@@ -52,11 +52,20 @@ function weekly(ev: string) {
 /** On every app start. */
 export function lifeStart() {
   const l = load(), d = dayNo(ymd()) - dayNo(l.first);
+  l.n = (l.n || 0) + 1;
   l.hit.install = 1;
   if (d === 1) l.hit.d1 = 1;
   if (d >= 7 && d <= 13) l.hit.d7 = 1;
   if (d >= 28 && d <= 35) l.hit.d30 = 1;
   save(); send(); weekly("wau");
+}
+
+/** Added to every usage event: days since this device first opened the app, and which start this is. Two plain
+ *  numbers, no id: enough to see whether people come back (opens on day 7+, second and later starts). Old users
+ *  (before 3.0's counter) count from the day this version first ran. */
+export function lifeAge() {
+  const l = load();
+  return { days_since_first: Math.max(0, dayNo(ymd()) - dayNo(l.first)), open_no: l.n || 1, returning: l.old || (l.n || 1) > 1 };
 }
 
 /** A first-time step in the funnel: "card" (opened a tech card), "order" (added a dish to an order), "work". */

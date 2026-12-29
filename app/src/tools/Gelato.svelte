@@ -54,7 +54,7 @@
 <div class="rows">
   {#each s.rows as x, i (i)}
     <div class="row">
-      <label class="nm"><span>{tx("Ingredient")} {i + 1}</span><select bind:value={x.i}>{#each I as it, j}<option value={j}>{it[0]}</option>{/each}</select></label>
+      <label class="nm"><span>{tx("Ingredient")} {i + 1}</span><select bind:value={x.i}>{#each I as it, j}<option value={j}>{tx(it[0])}</option>{/each}</select></label>
       <Field label="g" bind:value={x.g} />
     </div>
   {/each}

@@ -1,0 +1,287 @@
+@@ c98f19b9
+pg 245
+@@ dd8870d1
+r 2 diamonds (110 g) => 4 diamonds (110 g)
+@@ d5bc42ee
+e en un aro de 20 cm => en un marco de 24 × 12 cm
+r Layer with the butter cream in a 20 cm ring => Layer with the butter cream in a 24 × 12 cm frame
+@@ 9ef2ac9d
+r Line a 24 cm tin => Line a 26 cm tin
+@@ 79366ede
+e Para servir: 260 g por ración en plato caliente con rodajas => Para servir: 285 g por ración en plato caliente: 200 g de cerdo con rodajas
+r cut into 260 g portions => cut into 200 g portions
+r 10 × 220 g · Portion: 220 g + garnish => 10 × 200 g · Portion: 200 g + garnish
+r To serve: 260 g per portion on a warm plate with orange slices => To serve: 285 g per portion on a warm plate: 200 g pork with orange slices
+pg 285
+@@ f7421ef7
+r with 30 g bread => with 40 g bread
+pg 120
+@@ 5925b367
+r 20 g hollandaise or dressing => 35 g hollandaise
+@@ 1dc8f3ad
+r with 100 ml cold milk => with 50 ml warm milk
+@@ 276be37f
+r 5 peppers (100 g) => 6 peppers (100 g)
+@@ 01d50cbd
+r 2 crostini (110 g) => 3 crostini (110 g)
+@@ 03a8691f
+r to core ≥ 72 °C (record) => to core ≥ 75 °C (record)
+@@ ccad109f
+pg 220
+@@ e320eec6
+r 1 tray 30 × 20 cm => 1 tray 30 × 25 cm
+pg 170
+@@ abfe3548
+r 1 tray 30 × 20 cm => 1 tray 30 × 25 cm
+@@ 6e74f6d4
+r 420 g per portion on a warm plate: 150 g beef, 120 g sauce, 4 slices knedlíky, a lemon slice topped with whipped cream and cranberries => 330 g per portion on a warm plate: 150 g beef, 120 g sauce, a lemon slice topped with whipped cream and cranberries, 4 slices knedlíky alongside
+w knedlíky
+pg 330
+@@ e320eec6
+r 1 slice (130 g) => 1 slice (170 g)
+@@ 8c3de30e
+r 180 g roast pork in 2 slices, 4 slices houskové knedlíky (150 g), 150 g braised cabbage on a warm plate => 180 g roast pork in 2 slices, 140 g braised cabbage on a warm plate, 4 slices houskové knedlíky (150 g) alongside
+r ≈ 480 g plated => ≈ 330 g + knedlíky
+w knedlíky
+pg 330
+@@ a55155be
+r 130 g per plate at room temperature => 170 g per plate at room temperature
+pg 170
+@@ 5b3240d3
+r 1 slice (170 g) => 2 slices (170 g)
+@@ fae65fe7
+r 270 g per portion (5 Kasnudeln) => 230 g per portion (3 Kasnudeln)
+r with 10 g brown butter => with 15 g brown butter
+pg 230
+@@ bb2ededf
+r 3 slices (130 g) => 2 slices (130 g)
+@@ 0b5dd750
+r 10 g oxtail dice and 5 g brunoise => 40 g oxtail dice and 30 g brunoise
+r pour 300 ml consommé => pour 280 ml consommé
+@@ 1ac9f5b1
+r 2 festivals (110 g) => 3 festivals (110 g)
+@@ a116b6c5
+r 5 balls (≈90 g) => 5 balls (≈ 105 g)
+r 20 g tamarind chutney => 35 g tamarind chutney
+pg 140
+@@ 4f31719e
+r 1 slice (100 g) => 1 slice (115 g)
+pg 115
+@@ 3520c987
+r 20 g pickled red onion => 40 g pickled red onion
+pg 220
+@@ 0c2e8965
+r 4 fritters (≈ 90 g) => 4 fritters (≈ 110 g)
+pg 140
+@@ 6bc59595
+w injera
+@@ 00ed8a93
+pg 390
+@@ 0c2a0e61
+r 220 g jollof => 290 g jollof
+r 60 g dodo => 65 g dodo
+pg 355
+@@ 907a2162
+r 2 mandazi (100 g) => 4 mandazi (100 g)
+@@ 2662ef8c
+r 1 slice (110 g) => 1 slice (150 g)
+pg 150
+@@ ec6a9019
+r 300 g adas polo => 370 g adas polo
+pg 370
+@@ 1940a528
+w wafers
+@@ d569fbd7
+r 40 g syrup each => 60 g syrup each
+@@ d112ace0
+r 1 wedge (140 g) => 2 squares (140 g)
+@@ bfbb0970
+r 3 cookies (60 g) => 6 cookies (60 g)
+@@ f4f3a827
+r 1/4 barbari (150 g) => 1/2 barbari (150 g)
+@@ f7421ef7
+r To serve: 80 g chouriço => To serve: 120 g chouriço
+@@ 3520c987
+r To serve: 180 g mangú on a warm plate => To serve: 180 g mangú per portion on a warm plate
+@@ 9acc7b41
+r 180 g per portion => 220 g per portion
+e 180 g por ración => 220 g por ración
+pg 220
+@@ 28cd517a
+r- 22 cm ring mould => 24 cm ring mould
+@@ 34b3cf67
+r- sugar 10 moulds => sugar 20 moulds
+r 1 quindim (100 g) per portion => 2 quindins (100 g) per portion
+e 1 quindim (100 g) por ración desmoldado => 2 quindins (100 g) por ración desmoldados
+@@ 68f23b9c
+r 250 g pasta + 150 g steak => 310 g pasta + 150 g steak
+r 400 g per portion => 460 g per portion
+pg 460
+@@ f6337a4e
+r 1 tlayuda (300 g) => 1 tlayuda (370 g)
+pg 370
+@@ 12bdd8d5
+r 1 egg waffle (100 g), rolled into a paper cone => 1 egg waffle (120 g) with 30 g ice cream and 20 g berries, rolled into a paper cone
+pg 120
+@@ 261025b4
+r 3 beignets (120 g) under 10 g icing sugar => 4 beignets (140 g) under 20 g icing sugar
+pg 140
+@@ 00b72a9c
+r 1 sfenj (120 g) => 3 sfenj (120 g)
+@@ c46405b0
+r Spread 40 g mushrooms => Spread 85 g mushrooms
+r with 25 g grated emmental => with 50 g grated emmental
+r 10 g ketchup line, 1 g chives => 20 g ketchup line, 3 g chives
+@@ 92a56ae2
+r 330 g per portion => 270 g per portion
+r 40 g hollandaise => 30 g hollandaise
+pg 270
+@@ f07a35ed
+r 60 g salsa roja on one and 60 g verde => 65 g salsa roja on one and 70 g verde
+pg 390
+@@ 7994025c
+r 360 g per portion => 420 g per portion
+pg 420
+@@ 0f5f5a31
+r 380 g per portion => 430 g per portion
+r bread beside; warn => 60 g bread beside; warn
+pg 490
+@@ be2886a7
+q Yield 900 => 340
+r 1 popover (90 g) straight from the oven with 20 g strawberry butter => 1 popover (65 g) straight from the oven with 25 g strawberry butter
+r 1 + 20 g butter => 1 + 25 g butter
+@@ 343985ed
+r 330 g per portion in the pan on a board, 30 g feta => 350 g per portion in the pan on a board, 20 g feta
+r bread beside; warn => 60 g bread beside; warn
+pg 410
+@@ 3a4a49ac
+r roll 30 g in each slice => roll 35 g in each slice
+r 380 g involtini => 460 g involtini
+pg 460
+@@ 9e076382
+r 15 g brown butter, 5 g poppy seeds, 8 g grated smoked ricotta => 20 g brown butter with poppy seeds, 10 g grated cheese
+@@ a54a27d9
+r 500 g plate: 350 g chili over 120 g rice => 630 g plate: 450 g chili over 150 g rice
+pg 630
+@@ f2996795
+r 330 g paccheri => 360 g paccheri
+pg 460
+@@ 36631740
+r 380 g quinotto => 300 g quinotto
+pg 430
+@@ a2201988
+r 450 g per portion => 510 g per portion
+pg 510
+@@ 2f3eb595
+r 300 g strozzapreti => 350 g strozzapreti
+pg 350
+@@ 10b48d36
+r 1 focaccia sandwich (250 g) => 1 focaccia sandwich (310 g)
+pg 310
+@@ a3dd0e55
+r with a 6 cm cutter => with a 4.5 cm cutter
+@@ 8262ec21
+r cut 4 × 4 cm => cut 4 × 6 cm
+@@ b914a9c1
+r through the base 20 g => through the base 25 g
+r 1 choux bun (28 g) => 1 choux bun (40 g)
+pg 40
+@@ 19642733
+r 1 verrine (60 g) => 1 verrine (50 g)
+pg 50
+@@ 6cdd837e
+r 1 dome (100 g) => 1 dome (90 g)
+pg 90
+@@ 99012dfa
+r 1 piece (8 g) => 1 piece (11 g)
+pg 11
+@@ b6732d0f
+r- 20 × 30 × 2 cm => 20 × 20 × 2 cm
+@@ a116b6c5
+e 5 bolas (≈ 90 g) => 5 bolas (≈ 105 g)
+e con 20 g de chutney => con 35 g de chutney
+@@ 3520c987
+e Para servir: 180 g de mangú en plato => Para servir: 180 g de mangú por ración en plato
+@@ 9fd419a2
+r 1 piece (10 g) => 1 piece (15 g)
+pg 15
+@@ 6791842c
+r- 4 logs Ø 3 cm => 4 logs Ø 4 cm
+@@ a8de50e8
+r 5 g truffle cream => 10 g truffle cream
+@@ d7848315
+r soup kettle ≥ 63 °C ≤ 3 h => soup kettle ≥ 63 °C ≤ 2 h
+@@ b831e33b
+r 2 qatayef (110 g) => 2 qatayef (95 g)
+r 15 ml syrup => 30 ml syrup
+pg 125
+@@ fe483d3f
+r pipe 110 g cream over => pipe 125 g cream over
+r 40 g crumb, 110 g cream => 40 g crumb, 125 g cream
+pg 185
+@@ 7034f753
+r 20 cm cake, 10 slices => 24 cm cake, 10 slices
+@@ b8e1673c
+r max 1 h (quality), then rebrew => max 30 min, then rebrew
+@@ dfa0c59e
+n* 12
+r To serve: 1 square (180 g) => To serve: 1 square (215 g)
+r Yield: 10 plates => Yield: 12 squares
+pg 215
+@@ cf082558
+r ≈ 80 pcs, 10 per portion => ≈ 80 pcs, 8 per portion
+@@ 923b83b0
+r 2 papanași (140 g) per portion stacked => 1 ring with its ball (140 g) per portion
+pg 230
+@@ e15882f7
+n* 12
+r GN 1/2 tray, 12 pieces => 30 × 40 cm tray, 12 pieces
+r cut into 10 × 120 g => cut into 12 × 120 g
+r Yield: 10 plates => Yield: 12 pieces
+@@ a87e5645
+r Hot-fill sterilised jars at ≥ 85 °C, seal and invert; or cool below 10 °C within 90 min for use within a week. => Fill clean jars; cool below 10 °C within 90 min; keep at 0–4 °C or freeze. There is no acid in the recipe, so sealed jars are not safe in a cupboard.
+r Sealed jars cool and dark 6 months; opened or unjarred 0–4 °C 1 week. => 0–4 °C 1 week; −18 °C 3 months.
+@@ 5739af56
+r hot-fill sterilised jars => hot-fill sterilised jars, then cool below 10 °C within 90 min and keep at 0–4 °C (too little acid for a cupboard jar)
+r Jars: cool and dark 6 months; opened 0–4 °C 2 weeks. => 0–4 °C 2 weeks; −18 °C 3 months.
+@@ a0e13745
+r 1 bowl (85 g) => 1 bowl (75 g)
+pg 75
+@@ 4a674062
+r line a 30 × 25 cm tin => line a 30 × 20 cm tin
+@@ bd92277e
+r 3 grissini (15 g) => 1 grissino (15 g)
+@@ b6efc084
+r 4 L → ~480 g curd => 8 L → ~960 g curd
+@@ 7437ff29
+r 5 L → ~700 g curd => 10 L → ~1400 g curd
+@@ 05565893
+r 4 L → ~500 g => 12 L → ~1500 g
+name Fresh Mozzarella · 30-Minute Stretched Curd · 12 Balls
+@@ 501c49b0
+r 0–4 °C 10 days; keep fully submerged => 0–4 °C 7 days; keep fully submerged
+@@ bd92277e
+e 3 grissini (15 g) por cliente => 1 grisín (15 g) por cliente
+@@ 987a0459
+r 0–4 °C 4 days; frozen => 0–4 °C 72 h; frozen
+@@ e0b9231c
+r porcini sliced 2 mm => porcini sliced 1 mm
+r 130 g per portion => 110 g per portion
+pg 110
+@@ 1ce43dc4
+r 2 × 26 cm pans => 2 × 24 cm pans
+@@ 0ba9a5ff
+r keep 0–4 °C 3 months => once opened keep 0–4 °C 1 month
+@@ 48272ba8
+r keep 0–4 °C up to 14 days => keep 0–4 °C up to 1 week
+@@ 0c7deed0
+w savoiardi
+@@ 630af2b8
+r Allergens (eggs); 18+ => Allergens (eggs, nuts); 18+
+@@ 60977920
+r 2.8% curing salt · => 2.8% salt including the curing salt No. 1 ·
+@@ 95fa0a6f
+r per hamper of 4 => for 3 hampers of 4 guests
+r 12 guests (1 hamper) => 12 guests (3 hampers)
+@@ 48272ba8
+e conservar a 0–4 °C hasta 14 días => conservar a 0–4 °C hasta 1 semana

@@ -1,0 +1,173 @@
+# Portions: number of portions counted pieces or batches, portion weight left out part of the plate, nutrition counted a sub-recipe twice
+@@ 69e0b794
+sub Levain 525
+@@ 9a86686f
+sub Coconut tiger's milk 240
+sub Curry leaf oil 40
+@@ 9af36005
+sub Glazed chayote 650
+sub Chilli oil 50
+@@ b39178c5
+sub Pâte brisée 420
+@@ dba9c714
+sub Crème anglaise 1100
+@@ b2a42d21
+sub Apple compote 700
+@@ a09f1ff4
+sub Pâte brisée 420
+@@ b2e8c682
+sub Pâte brisée 420
+@@ 40adf083
+sub Avgolemono 320
+@@ 5a2f8ad9
+sub Spiced beef ragù 1250
+@@ 0e30df1b
+sub Steak 2600
+@@ 101482cb
+sub Herb oil 300
+@@ a1661b60
+sub Aubergine 500
+@@ 1dd0f201
+sub Laksa paste 400
+sub Laksa broth 5500
+@@ fa95db61
+sub Polenta & Barolo jus 2000
+@@ d6a0d316
+sub Ricotta filling 1000
+@@ 6bc1daf4
+sub Lemon cream 1150
+@@ debf914b
+sub Crispy quinoa 80
+@@ 6fa0314f
+sub Bordelaise with foie gras 350
+@@ a86a0c31
+sub Aubergine tartare 1300
+@@ e0c96b47
+sub Potato purée 800
+sub Chimichurri 220
+@@ a216bc28
+sub Madeira truffle sauce 400
+@@ ca5e8df6
+n 10
+@@ c1170f57
+n 15
+@@ 09649122
+n 30
+@@ 56148501
+n 60
+@@ b16bcbc1
+n 25
+@@ c3857304
+n 10
+@@ db9e19da
+n 20
+@@ 5c7a5aee
+n 5
+@@ 8a147342
+n 20
+@@ 0fccc12e
+n 10
+r- 2 slices ≈ 110 g => 2 slices ≈ 190 g
+pg 190
+@@ 1b40a069
+n 10
+pg 100
+@@ 5b11d665
+n 10
+@@ d9476939
+n 10
+@@ 4df164b1
+n 10
+@@ b006d072
+n 10
+@@ aa1d1152
+n 10
+@@ e4291b59
+n 10
+@@ d112ace0
+n 10
+@@ 7ed391a1
+n 10
+@@ 1a521092
+n 15
+pg 150
+@@ 28b51143
+n 62
+@@ 50aac783
+n 28
+@@ 8e8859bf
+n 23
+@@ 554966bb
+r- 280 g fish · 180 g salad g => 310 g (130 g fish, 180 g salad)
+r- To serve: 280 g per portion: 130 g carp on a warm plate: 150 g potato salad => To serve: 310 g per portion: 130 g carp on a warm plate: 180 g potato salad
+pg 310
+@@ c2504aeb
+r- 170 g capon · 60 ml sauce g => 230 g (170 g capon, 60 g sauce)
+pg 230
+@@ ca2884fa
+r- 150 g goose · 60 g stuffing · 40 ml jus g => 260 g (150 g goose, 60 g stuffing, 50 g jus)
+pg 260
+@@ 4556eb30
+r- 150 g meatballs · 60 ml gravy · 20 g lingonberry g => 260 g (150 g meatballs, 90 g gravy, 20 g lingonberry jam)
+r- To serve: 150 g per portion (meatballs in gravy) => To serve: 150 g meatballs in 90 g gravy per portion
+pg 260
+@@ 9b64b5fd
+r- 3 latkes 150 g · 30 g apple sauce · 20 g sour cream g => 200 g (3 latkes 150 g, 30 g apple sauce, 20 g sour cream)
+pg 200
+@@ c4c01001
+r- 40 g membrillo · 50 g Manchego g => 90 g (30 g membrillo, 50 g Manchego, 10 g walnuts)
+@@ 491f2cad
+r- (5 balls) => (4 balls)
+r- 4 meatballs 120 g · 60 g sauce g => 180 g (120 g meatballs, 60 g sauce)
+pg 180
+@@ 22db1790
+r- 90 g prawns · 25 ml oil g => 115 g (90 g prawns, 25 g oil)
+pg 115
+@@ 53f96671
+r- 120 g potatoes · 1 egg · 20 g jamón g => 190 g (120 g potatoes, 1 egg, 20 g jamón)
+r- To serve: 120 g per portion in a warm cazuela: potatoes topped => To serve: 190 g per portion in a warm cazuela: 120 g potatoes topped
+pg 190
+@@ 0ac598ed
+r- over 80 g cachelos => over 100 g cachelos
+r- 120 g octopus · 100 g potato g => 220 g (120 g octopus, 100 g potato)
+pg 220
+@@ d758f9a3
+r- 300 g rice · 25 g alioli g => 325 g (300 g rice, 25 g allioli)
+r 20 g allioli beside => 25 g allioli beside
+pg 325
+@@ eaa5ef60
+r- 300 g rice · 25 g alioli g => 325 g (300 g rice, 25 g allioli)
+pg 325
+@@ 538b4296
+r- 300 g fideuà · 25 g alioli g => 325 g (300 g fideuà, 25 g allioli)
+pg 325
+@@ 88bcded4
+r- 180 g cod · 40 g pil-pil g => 220 g (180 g cod, 40 g pil-pil)
+pg 220
+@@ e710bf97
+r- 60 ml sauce g => 60 g sauce
+@@ 1362226c
+r- on a warm plate, 30 ml roasting juices => on a warm plate with 150 g potatoes, 30 ml roasting juices
+r- 300 g pig on the bone · 150 g potatoes g => 450 g (300 g pig on the bone, 150 g potatoes)
+pg 450
+@@ cae0e732
+r- 280 g chicken on the bone · 30 ml sauce g => 310 g (280 g chicken on the bone, 30 g sauce)
+pg 310
+@@ 3da67afb
+r- 400 g oxtail on the bone · 100 ml sauce g => 500 g (400 g oxtail on the bone, 100 g sauce)
+pg 500
+@@ e8ad753a
+r- 250 ml broth · 350 g meats, chickpeas & vegetables g => 600 g (250 g broth, 350 g meats, chickpeas and vegetables)
+pg 600
+@@ 4ad73a3f
+r- 220 g pisto · 1 egg g => 280 g (220 g pisto, 1 egg)
+pg 280
+@@ 29721b8a
+r- 300 ml soup · 1 egg g => 350 g (300 g soup, 1 egg)
+pg 350
+@@ 08cc8e44
+r- 2 slices 150 g g => 2 slices 150 g
+@@ dca5d24e
+r- 3 peppers 120 g · 40 g sauce g => 170 g (3 peppers 95 g, 75 g sauce)
+r- 3 piquillos (120 g with sauce) on a warm plate: 30 g piquillo sauce => 3 piquillos (95 g) on a warm plate: 75 g piquillo sauce
+pg 170

@@ -1,0 +1,116 @@
+# Cards 2487-2695: read whole
+@@ b17043ea
+r 230 g base => 296 g base
+pg 370
+@@ 3089fb6b
+r 1 cake (200 g with garnish) => 2 cakes (200 g)
+@@ 72f02ac8
+r 1/2 toasted muffin, 40 g wilted spinach => 2 toasted muffin halves, 70 g wilted spinach
+@@ 4704f2ea
+r 1 scoop vanilla ice cream (40 g) => 1 scoop vanilla ice cream (60 g)
+@@ 252112a0
+r cut 8 wedges => cut each tortilla into 5 wedges
+@@ 9a593bf7
+r toasted walnuts and dill on top => toasted walnuts and parsley on top
+@@ 1c2e0306
+r coriander on top => parsley on top
+@@ 9579da26
+r Dairy-free (Sat): no butter. => Dairy-free: no butter.
+@@ dde7014b
+r At 20:40 finish in combi => For service finish in combi
+@@ 8de6faad
+r steak sliced pink over => steak sliced over
+@@ 47a0eb0c
+r 140 g sliced pork neck => 125 g sliced pork neck
+@@ 77a3bbc9
+r per guest 1 muffin half with ham and 1 poached egg => per guest 2 muffin halves with ham and 2 poached eggs
+@@ 452f26c2
+r cut 2 cm medallions (≈ 55 g) => cut 20 medallions (≈ 65 g, 2 cm)
+r Portion: pork 110 g, sauce 60 g => Portion: pork 90 g, sauce 80 g
+r per guest 3 pork medallions => per guest 2 pork medallions
+@@ 81563096
+r cut 110 g escalopes => cut 10 escalopes (≈ 120 g)
+@@ 414cdbe1
+r portion 100 g pork, 100 g sauerkraut => portion 80 g pork, 120 g sauerkraut
+@@ cdca29b0
+r portion 120 g pork, 20 g apple, 40 g jus => portion 100 g pork, 30 g apple, 50 g jus
+r 140 g sliced pork loin => 100 g sliced pork loin
+@@ 6ea50a25
+r 16 g basil oil => 25 g cherry tomatoes, 8 g basil oil
+@@ 75f0ecd0
+r cut 12 portions per GN 1/1 => cut 10 portions per GN 1/1
+@@ 4489b897
+r smoked paprika => paprika
+@@ 2c15b70f
+r smoked paprika => paprika
+@@ 09ab35ea
+r Core temperature min 70 °C for 2 min. => Core temperature ≥ 75 °C.
+r 1 patty (150 g), cooked => 1 patty (150 g raw, ≈ 110 g cooked), cooked
+@@ 9a593bf7
+e nueces tostadas y eneldo encima => nueces tostadas y perejil encima
+@@ 1c2e0306
+e cilantro encima => perejil encima
+@@ 9579da26
+e Sin lácteos (sábado): sin mantequilla. => Sin lácteos: sin mantequilla.
+@@ dde7014b
+e A las 20:40 terminar en horno mixto => Para el servicio terminar en horno mixto
+@@ 8de6faad
+e en lonchas, rosado, sobre => en lonchas sobre
+@@ 77a3bbc9
+e medio muffin con jamón y 1 huevo escalfado => 2 mitades de muffin con jamón y 2 huevos escalfados
+@@ 452f26c2
+e cortar medallones de 2 cm (≈ 55 g) => cortar 20 medallones (≈ 65 g, 2 cm)
+@@ 81563096
+e cortar escalopes de 110 g => cortar 10 escalopes (≈ 120 g)
+@@ 6ea50a25
+e 16 g de aceite de albahaca => 25 g de tomates cherry, 8 g de aceite de albahaca
+@@ 4489b897
+e pimentón ahumado => pimentón
+@@ 2c15b70f
+e pimentón ahumado => pimentón
+# Cards 2696-2783
+@@ 57738fe8
+r keep the cured meat at 0–4 °C until the skewers go on => keep the vegetables at 0–4 °C until then
+@@ 44cb112b
+r Roll 15 g balls with gloved => Roll 12 g balls with gloved
+@@ f4f87657
+r Portion: 450 g + garnish => Portion: 540 g (450 g pozole + 90 g garnish)
+pg 540
+@@ 8a7dc4bf
+r Portion: 330 g + garnish => Portion: 425 g (330 g broth + 95 g garnish)
+r 330 g per portion poured over => 330 g broth per portion poured over
+pg 425
+@@ 73b6cdab
+r 1 tortilla (30 g) per portion => 3 tortillas (90 g) per portion
+@@ 1a5f0d47
+r 2 skewers (150 g) => 2 skewers (115 g)
+@@ 947e3e17
+r 1 provoleta (110 g) per portion => 1 provoleta (105 g) per portion
+pg 145
+@@ c0b1f8a5
+r 2 alfajores (≈ 60 g) => 2 alfajores (≈ 90 g)
+@@ 4ae06147
+r 1 slice (80 g) => 1 slice (86 g)
+@@ 1c71347f
+r 1 slice (95 g) => 1 slice (99 g)
+@@ c6907ed5
+r 5 × 5 cm (85 g) => 5 × 5 cm (96 g)
+@@ 60afe249
+r deliver to the room at 15:00 with plates, forks and a cake server => serve with plates, forks and a cake server
+@@ 743f61c3
+r 40 g Chantilly in the nest, 50 g mixed berries on top => 43 g Chantilly in the nest, 40 g mixed berries on top
+@@ 57738fe8
+e Montar en bandejas frías => Montar en bandejas frías
+@@ f4f87657
+e Ración: 450 g + guarnición => Ración: 540 g (450 g de pozole + 90 g de guarnición)
+@@ 8a7dc4bf
+e Ración: 330 g + guarnición => Ración: 425 g (330 g de caldo + 95 g de guarnición)
+e 330 g por ración en un bol => 330 g de caldo por ración en un bol
+@@ 73b6cdab
+e 1 tortilla (30 g) por ración => 3 tortillas (90 g) por ración
+@@ 947e3e17
+e 1 provoleta (110 g) por ración => 1 provoleta (105 g) por ración
+@@ c0b1f8a5
+e 2 alfajores (≈60 g) => 2 alfajores (≈90 g)
+@@ 60afe249
+e entregar en la habitación a las 15:00 con platos => servir con platos

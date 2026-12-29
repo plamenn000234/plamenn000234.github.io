@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // The optional account: sign in with Google, cloud copy, kitchens, sign out, delete.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -8,7 +8,7 @@
   import { fmtD } from "../core/files";
   import { router } from "../core/router.svelte";
   let gEl = $state<HTMLElement>(), gState = $state<"wait" | "ok" | "no">("wait");
-  $effect(() => { if (!cloud.signed && gEl) googleButton(gEl, (u) => toast.show("Signed in as " + u.name)).then((ok) => (gState = ok ? "ok" : "no")); });
+  $effect(() => { if (!cloud.signed && gEl) googleButton(gEl, (u) => toast.show(tx("Signed in as") + " " + u.name)).then((ok) => (gState = ok ? "ok" : "no")); });
   $effect(() => { if (cloud.signed) refresh().catch(() => {}); });
   let kName = $state(""), kCode = $state(""), arm = $state("");
   const isNative = document.documentElement.classList.contains("native");
@@ -22,17 +22,17 @@
   async function join() {
     const c = kCode.trim(); if (!c) { toast.show(tx("Type the code from your chef")); return; }
     const j = await tryApi(() => api("POST", "/kitchens/join", { code: c })); if (!j) return;
-    kCode = ""; await refresh(); toast.show("You joined " + j.kitchen.name); router.go("#team-" + j.kitchen.id);
+    kCode = ""; await refresh(); toast.show(tf("You joined {0}", j.kitchen.name)); router.go("#team-" + j.kitchen.id);
   }
   async function save() { cloud.busy = true; const at = await tryApi(pushCopy); cloud.busy = false; if (at) toast.show(tx("Saved to the cloud")); }
   function restoreCloud() {
     confirm("pull", async () => {
       cloud.busy = true; const n = await tryApi(pullCopy); cloud.busy = false;
       if (n == null) return; if (n < 0) { toast.show(tx("No cloud copy yet. Save one first")); return; }
-      toast.show(n + " parts restored. Reloading…"); setTimeout(() => location.reload(), 900);
+      toast.show(n + " " + tx("parts restored. Reloading…")); setTimeout(() => location.reload(), 900);
     });
   }
-  const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Cook" };
+  const ROLE: Record<string, string> = { owner: "Head chef", chef: "Chef", cook: "Line cook" };
 </script>
 <div class="page">
   <a class="back" href="#settings"><Icon name="back" size={16} />{tx("Settings")}</a>
@@ -47,7 +47,7 @@
         <li><Icon name="learn-cert" size={16} /><span><b>{tx("Certificates with a QR")}</b> {tx("that an employer can check.")}</span></li>
       </ul>
       <div class="g" bind:this={gEl}></div>
-      {#if gState === "no"}<p class="note">{isIOSApp ? "Sign-in in the iPhone app comes with the next app update. For now, sign in on app.toquebook.app in Safari." : isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online."}</p>{/if}
+      {#if gState === "no"}<p class="note">{tx(isIOSApp ? "Sign-in in the iPhone app comes with the next app update. For now, sign in on app.toquebook.app in Safari." : isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online.")}</p>{/if}
       <p class="note">{tx("Without an account everything works as now and stays on this device. We only keep your name and email from Google.")} <a href="../privacy.html">{tx("Privacy policy")}</a></p>
     </section>
   {:else}
@@ -55,9 +55,9 @@
     <section class="card pad st who"><span class="av">{u.name.slice(0, 1).toUpperCase()}</span><span><b>{u.name}</b><small>{u.email || tx("Student account: joined a class with a code")}</small></span></section>
     <section class="card pad st">
       <h2>{tx("Cloud copy")}</h2>
-      <p class="note">{cloud.a.syncAt ? "Last synced " + fmtD(cloud.a.syncAt, true) : "Not saved yet."} {tx("The cloud copy holds the same as “Back up everything”.")}</p>
+      <p class="note">{cloud.a.syncAt ? tx("Last synced") + " " + fmtD(cloud.a.syncAt, true) : tx("Not saved yet.")} {tx("The cloud copy holds the same as “Back up everything”.")}</p>
       <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => { cloud.save(); if (cloud.a.auto) syncNow(); }} /><span><b>{tx("Sync between my devices")}</b><small>{tx("Sign in on your phone and tablet: favourites, own recipes, orders, notes and Learn progress follow you. The newest change wins.")}</small></span></label>
-      <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>{tx("Save now")}</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud"}</Button></div>
+      <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>{tx("Save now")}</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{tx(arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud")}</Button></div>
     </section>
     <a class="card pad row" href="#chefpage"><Icon name="share" size={18} /><span><b>{tx("Your chef page")}</b><small>{tx("A public link with your tech cards and certificates, for a CV or Instagram")}</small></span><Icon name="fwd" size={16} /></a>
     {#if cloud.a.admin}<a class="card pad row adm" href="#admin"><Icon name="check" size={18} /><span><b>{tx("Admin")}</b><small>{tx("Recipe reports, app errors, usage")}</small></span><Icon name="fwd" size={16} /></a>{/if}
@@ -73,18 +73,17 @@
     </section>{/if}
     <section class="card pad st">
       <div class="acts"><Button icon="back" onclick={() => signOut().then(() => toast.show("Signed out. Your data stays on this device"))}>{tx("Sign out")}</Button>
-        <Button icon="trash" onclick={() => confirm("del", () => deleteAccount().then(() => toast.show("Account and cloud data deleted")).catch((e) => toast.show(errText(e))))}>{arm === "del" ? "Tap again: delete forever" : "Delete account"}</Button></div>
+        <Button icon="trash" onclick={() => confirm("del", () => deleteAccount().then(() => toast.show("Account and cloud data deleted")).catch((e) => toast.show(errText(e))))}>{tx(arm === "del" ? "Tap again: delete forever" : "Delete account")}</Button></div>
       <p class="note">{tx("Deleting removes your account, the cloud copy, kitchens you made, your certificates and shared recipes from the server. What is on this device stays.")}</p>
     </section>
   {/if}
 </div>
 <style>
-  .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); margin: 16px 0 4px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--sh-1); }
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
   .st { display: grid; gap: 14px; margin-top: 14px; max-width: 760px; } .st h2 { font-size: 19px; }
   .ben { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
   .ben li { display: flex; gap: 10px; align-items: flex-start; } .ben :global(svg) { color: var(--accent); flex: none; margin-top: 3px; } .ben b { color: var(--ink); }
-  .g { min-height: 44px; } .g :global(.gbtn) { height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; }
+  .g { min-height: 44px; } .g :global(.gbtn) { height: 44px; padding: 0 20px; border-radius: var(--r-c); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; }
   .who { display: flex; align-items: center; gap: 14px; } .who span:last-child { display: grid; } .who b { font: 600 17px var(--f-display); } .who small { color: var(--muted); font-size: 13px; }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font: 700 20px var(--f-display); flex: none; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }

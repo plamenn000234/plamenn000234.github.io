@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx } from "../core/i18n.svelte";
+  import { t as tx, tf, rt, rs } from "../core/i18n.svelte";
   // One holiday pack: the hero, then its recipes by course, then links to the related collections.
   import SeasonCard from "../ui/SeasonCard.svelte";
   import RecipeRow from "../ui/RecipeRow.svelte";
@@ -28,23 +28,24 @@
   const best = $derived(s ? seasonQuiz(s.id) : null);
   function check(x: Season) {
     const q = x.lesson!.quiz; const ok = q.filter((it, i) => ans[i] === it[2]).length; const pct = Math.round((ok / q.length) * 100);
-    res = pct; shown = true; saveSeasonQuiz(x.id, pct); toast.show(pct >= 80 ? "Passed: " + pct + " %. Yes, chef" : pct + " %. 80 % to pass");
+    res = pct; shown = true; saveSeasonQuiz(x.id, pct); toast.show(pct >= 80 ? tx("Passed:") + " " + pct + " %. " + tx("Yes, chef") : pct + " %. " + tx("80 % to pass"));
   }
 </script>
 <div class="page">
-  <div class="head"><a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a><h1>{s ? s.name : "Holiday pack"}</h1></div>
+  <a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a>
+  <div class="head"><h1>{s ? tx(s.name) : tx("Holiday pack")}</h1></div>
   {#if !s}<Empty art="search" title={tx("This pack is not here")}>{tx("It may have ended. Holiday packs come back every season.")}</Empty>
   {:else}
     <SeasonCard {s} link={false} />
     {#each s.secs as [t, ids]}
       {@const rs = ids.map((x) => byId.get(x)).filter(Boolean)}
-      {#if rs.length}<section class="sec"><div class="sec-h"><h2>{t}</h2><span class="note">{rs.length}</span></div>
+      {#if rs.length}<section class="sec"><div class="sec-h"><h2>{tx(t)}</h2><span class="note">{rs.length}</span></div>
         <div class="list group">{#each rs as r (r!.id)}<RecipeRow r={r!} />{/each}</div></section>{/if}
     {/each}
-    {#if s.menu}<section class="sec"><div class="sec-h"><h2>{tx("Gala menu")}</h2><span class="note">{s.menu.lines.length} courses</span></div>
+    {#if s.menu}<section class="sec"><div class="sec-h"><h2>{tx("Gala menu")}</h2><span class="note">{tf("{0} courses", s.menu.lines.length)}</span></div>
       <div class="card menu">
-        <ol>{#each s.menu.lines as [c, rid]}{@const r = byId.get(rid)}{#if r}<li><small>{c}</small><a href="#r-{r.id}"><b>{generic(r.t) && r.s ? r.s.replace(/^\d+ [A-Za-z-]+ · /, "") : r.t}</b>{#if r.s && !generic(r.t)}<span>{r.s}</span>{/if}</a></li>{/if}{/each}</ol>
-        <div class="ma"><Button kind="pri" icon="plus" onclick={() => useMenu(s)}>{arm ? "Tap again to replace the order" : "Use as my order"}</Button><span class="note">{tx("Then set the guests: grams and the shopping list follow.")}</span></div>
+        <ol>{#each s.menu.lines as [c, rid]}{@const r = byId.get(rid)}{#if r}<li><small>{c}</small><a href="#r-{r.id}"><b>{generic(r.t) && r.s && rt(r) === r.t ? r.s.replace(/^\d+ [A-Za-z-]+ · /, "") : rt(r)}</b>{#if r.s && !generic(r.t)}<span>{rs(r)}</span>{/if}</a></li>{/if}{/each}</ol>
+        <div class="ma"><Button kind="pri" icon="plus" onclick={() => useMenu(s)}>{tx(arm ? "Tap again to replace the order" : "Use as my order")}</Button><span class="note">{tx("Then set the guests: grams and the shopping list follow.")}</span></div>
       </div></section>{/if}
     {#if s.plan?.length}<section class="sec"><div class="sec-h"><h2>{tx("Prep timeline")}</h2></div>
       <ol class="plan card">{#each s.plan as [w, t]}<li><b>{w}</b><span>{t}</span></li>{/each}</ol></section>{/if}
@@ -55,10 +56,10 @@
         <ol class="qz">{#each s.lesson.quiz as [q, opts, right], i}<li><b>{q}</b>
           <div class="opts">{#each opts as o, j}<button aria-pressed={ans[i] === j} class:ok={shown && j === right} class:bad={shown && ans[i] === j && j !== right} onclick={() => { ans[i] = j; shown = false; }}>{o}</button>{/each}</div></li>{/each}</ol>
         <div class="ma"><Button kind="pri" icon="check" disabled={Object.keys(ans).length < s.lesson.quiz.length} onclick={() => check(s)}>{tx("Check answers")}</Button>
-          {#if res != null}<span class="res" class:pass={res >= 80}>{res} %{res >= 80 ? " · season badge earned" : " · 80 % to pass"}</span>{/if}</div>
+          {#if res != null}<span class="res" class:pass={res >= 80}>{res} %{" · " + tx(res >= 80 ? "season badge earned" : "80 % to pass")}</span>{/if}</div>
       </div></section>{/if}
     {#if s.links?.length}<section class="sec"><div class="sec-h"><h2>{tx("More for the season")}</h2></div>
-      <div class="list group">{#each s.links as [t, x, h]}<a class="lk" href={h}><span><b>{t}</b><small>{x}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
+      <div class="list group">{#each s.links as [t, x, h]}<a class="lk" href={h}><span><b>{tx(t)}</b><small>{tx(x)}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
   {/if}
 </div>
 <style>
@@ -67,7 +68,7 @@
   .menu { padding: 6px 16px 16px; }
   .menu ol { list-style: none; margin: 0; padding: 0; counter-reset: c; }
   .menu li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 11px 0; box-shadow: inset 0 -1px 0 var(--hair); align-items: baseline; }
-  .menu li small { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .menu li small { font-size: 12px; color: var(--muted); font-weight: 600; }
   .menu li a { color: var(--ink); display: grid; } .menu li a b { font-weight: 600; } .menu li a span { font-size: 12.5px; color: var(--muted); }
   .ma { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
   .plan { list-style: none; margin: 0; padding: 6px 16px; }

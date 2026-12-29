@@ -1,0 +1,107 @@
+@@ 8f5b6858
+r 180 g curry spooned beside 150 g steamed rice on a warm plate, 50 g satini or rougay in a ramekin; => 230 g curry spooned beside 150 g steamed rice on a warm plate;
+@@ d6a84ba6
+r 1 crab cake (90 g) on a warm plate, 30 g papaya satini on the side, 3 dots => 2 crab cakes (90 g) on a warm plate, 40 g papaya satini on the side, 5 dots
+@@ 8fab7756
+r Aioli: 0–4 °C 48 h => Aioli: 0–4 °C 24 h
+@@ 876f927a
+r fish core 60 °C => fish core 63 °C
+@@ 1063871f
+r on a warm plate, 20 g dipping sauce, 1 lime wedge => on a warm plate, 1 lime wedge
+@@ 3bc3ec05
+r 1 lime wedge, 3 crisps; => 1 lime wedge;
+@@ 0c99ae00
+r 30 g tartare sauce, 1 lemon wedge => 2 lemon wedges
+@@ 4118b894
+r 160 g whitebait, fried to order => 130 g whitebait, fried to order
+r 25 g lemon mayonnaise => 30 g lemon mayonnaise
+@@ 796ee05e
+r 5 devils (100 g) => 4 devils (100 g)
+@@ c2df6cd4
+r 2 oysters (60 g) => 1 oyster (60 g)
+@@ 37c0d498
+r cook to order (core 63 °C) => cook to order (core 52 °C)
+@@ d30c46a0
+r cook to order (core 63 °C) => cook to order (core 60 °C)
+@@ 036de9a4
+r (core 72 °C) => (core 75 °C)
+r 10 g pickled beetroot => 30 g pickled beetroot
+@@ 2e693b57
+swap Herring fillet, marinated 1500 => Herring fillets, fresh, skin-on
+@@ 521d4aed
+q Salt cod (baccalà), soaked 1500 => 600
+q Milk 3% 1000 => 500
+q Yield 1200 => 480
+q Yield 1000 => 1200
+@@ 1363b3a1
+q Salt cod (baccalà), soaked 1500 => 750
+q Milk 3% 1000 => 500
+r (40 g each) => (30 g each)
+r 3 pastéis (120 g) => 4 pastéis (120 g)
+@@ 20239ec4
+r 1 lemon wedge, 1 slice cornbread => 1 lemon wedge
+@@ 5a633265
+r (≈ 5 pcs) => (≈ 4 pcs)
+@@ 51a2796f
+pg 260
+r 150 g sardines => 165 g sardines
+@@ 4610ab20
+pg 650
+r 480 g fish couscous => 650 g fish couscous
+@@ f98574e1
+pg 420
+@@ 7fd4833c
+pg 260
+@@ 999a53ca
+pg 260
+r 200 g per portion => 260 g per portion
+@@ dd1ef08f
+pg 400
+@@ c9badc04
+r Baked pies 0–4 °C 48 h; reheat 170 °C to core 75 °C. => Steamed puddings 0–4 °C 48 h; steam again to core 75 °C.
+@@ 0ffa8a04
+r 20 g melted butter => 12 g brown butter
+@@ b26a5c01
+r 30 g seasonal garnish, 1 g chervil => 60 g glazed carrots, tarragon leaves
+@@ 0726a767
+r 15 g cucumber ketchup, 5 g horseradish cream, 3 cucumber discs => 30 g cucumber ketchup, 25 g horseradish snow, 5 g sea herbs
+@@ 8a28e164
+r 330 g gratin on a warm plate: 10 g melted butter, 30 g grated carrot salad; => 330 g gratin on a warm plate;
+@@ 100b873d
+r 60 g pâté quenelle => 80 g pâté quenelle
+@@ 0c424c50
+r 1 egg, => ½ egg,
+@@ 6d496795
+r 60 g boiled green banana or callaloo => 65 g fried plantain
+e 60 g de plátano verde hervido o callaloo => 65 g de plátano macho frito
+@@ 63fe79e1
+pg 310
+r 370 g plate => 310 g plate
+@@ b7ad4c79
+pg 500
+@@ 66aac914
+pg 300
+r 220 g per portion => 300 g per portion
+@@ 7b46be46
+pg 330
+r 10 × 2 rolls => 10 rolls (5 matjes, 5 backfisch)
+r 1 Fischbrötchen (260 g): matjes, onion rings, pickle, remoulade; serve at 8–10 °C. => 1 Fischbrötchen (330 g), matjes or backfisch; matjes at 8–10 °C, backfisch straight from the fryer.
+@@ 3e7f89f1
+pg 210
+@@ 531d8761
+pg 330
+r 380 g per portion => 330 g per portion
+r 40 g Old Bay hollandaise => 30 g Old Bay hollandaise
+@@ 9113669f
+pg 330
+r 250 g per portion => 330 g per portion
+@@ 5b11d665
+r 3 slices on a chilled plate => 2 slices on a chilled plate
+@@ c1016566
+r use by D+2 => use by D+1
+@@ 44d1146e
+r 2 ribbon sandwiches (35 g) => 1 ribbon sandwich (35 g)
+@@ edc99a7e
+r Bake on the day; hold 0–4 °C; refresh 160 °C 4–5 min; serve warm within 2 h. => Bake the choux on the day; filling 0–4 °C 24 h; fill within 1 h of service; serve cold.
+@@ 5e85fcf5
+r Live: 4–8 °C under a damp cloth, cook the same day. Cooked or cleaned meat 0–2 °C 48 h. Shells to stock the same day. => Whole squid on flaked ice 0–2 °C, clean the same day. Cleaned tubes and tentacles 0–2 °C 48 h.

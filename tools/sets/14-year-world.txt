@@ -1,0 +1,307 @@
+#! The year of dinners, part 2: Japan, Korea, Turkey, Portugal, the Caribbean, 25.12.2026. Format: see tools/build_sets.py. Differences from the cards: NOTES.md.
+
+%% japanese | Japanese home cooking | Cocina casera japonesa | Beef curry, simmered chicken with vegetables and salmon teriyaki | Curri de ternera, pollo guisado con verduras y salmón teriyaki
+
+=== japanesecurry | 31a3351c | rice | Japanese beef curry | Curri japonés de ternera | fz60 | st72
+550 | | 0 | Beef chuck | Aguja de ternera
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+300 | 2 large | 3 | Onions | Cebollas
+8 | 2 clove | 3 | Garlic | Ajo
+8 | 2 cm | 3 | Ginger | Jengibre
+100 | 1 small | 3 | Apple | Manzana
+240 | 3 | 3 | Carrots | Zanahorias
+300 | 2 | 3 | Waxy potatoes | Patatas de carne firme | potato
+110 | 5 pc | 5 | Japanese curry roux cubes | Pastillas de curri japonés | japanese curry roux
+7 | 1 tsp p | 5 | Honey | Miel
+12 | 2 tsp | 6 | Soy sauce | Salsa de soja | soy sauce
+> 10+0 1,2 | Cut the beef into 3 cm cubes. Brown it in half the oil in two batches and take it out. | Corta la ternera en dados de 3 cm. Dórala en la mitad del aceite en dos tandas y sácala.
+> 14+0 3,2 | Slice the onions thinly and fry them in the rest of the oil for 12 minutes, until deep golden. Stir often, they give the curry its colour. | Corta las cebollas en láminas finas y fríelas en el resto del aceite 12 minutos, hasta que estén bien doradas. Remueve a menudo: dan color al curri.
+> 5+90 1,4,5,6 | Add the grated garlic, ginger and apple, then the beef and {750 ml} water. Cover and simmer for 1 hour 30 minutes, until tender. | Añade el ajo, el jengibre y la manzana rallados, y después la ternera y {750 ml} de agua. Tapa y cuece a fuego lento 1 hora y 30 minutos, hasta que esté tierna.
+> 6+20 7,8 | Add the carrots and potatoes in 3 cm chunks. Simmer for 20 minutes. | Añade las zanahorias y las patatas en trozos de 3 cm. Cuece a fuego lento 20 minutos.
+> 3+5 9,10,11 | Take the pot off the heat and stir until the roux cubes melt. Add the honey and soy sauce and simmer for 5 minutes, stirring, until thick. | Retira la olla del fuego y remueve hasta que se deshagan las pastillas de curri. Añade la miel y la salsa de soja y cuece a fuego lento 5 minutos, removiendo, hasta que espese.
+@ Reheat with a splash of water, stirring, until steaming all through. | Recalienta con un chorrito de agua, removiendo, hasta que humee por completo.
++ Short-grain rice and pickles | Arroz de grano corto y encurtidos
+! The roux cubes bring gluten, soy, milk and celery. Brands differ, so check the label. | Las pastillas de curri llevan gluten, soja, leche y apio. Cambia según la marca: revisa la etiqueta.
+
+=== chikuzenni | 4818d4bd | hotpot | Simmered chicken with root vegetables and shiitake | Pollo guisado con raíces y setas shiitake | fz60
+15 | 6 | 5 | Dried shiitake mushrooms | Setas shiitake secas | shiitake, dried
+600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+14 | 1 tbsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
+240 | 3 | 3 | Carrots | Zanahorias
+300 | 3 | 3 | Parsnips | Chirivías | parsnip
+45 | 3 tbsp | 6 | Mirin | Mirin
+12 | 1 tbsp p | 5 | Sugar | Azúcar
+50 | 3 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+120 | | 3 | Green beans | Judías verdes | green beans
+> 2+20 1 | Pour {450 ml} boiling water over the mushrooms and leave them for 20 minutes. Keep the water, it is the stock. | Vierte {450 ml} de agua hirviendo sobre las setas y déjalas 20 minutos. Guarda el agua: es el caldo.
+> 10+0 ~ 2,3,4,5 | Cut the chicken into 4 cm pieces and the peeled carrots and parsnips into 3 cm chunks. Fry the chicken in the oil for 5 minutes, add the vegetables and stir for 3 minutes. | Corta el pollo en trozos de 4 cm y las zanahorias y chirivías peladas en trozos de 3 cm. Fríe el pollo en el aceite 5 minutos, añade las verduras y remueve 3 minutos.
+> 4+10 1,6,7 | Cut the mushrooms in half without the stalks. Add them with their water, but leave the grit in the bowl. Add the mirin and sugar and simmer for 10 minutes. | Corta las setas por la mitad, sin el pie. Añádelas con su agua, dejando los posos en el bol. Añade el mirin y el azúcar y cuece a fuego lento 10 minutos.
+> 2+15 8,2 | Add the soy sauce and simmer for 15 minutes without the lid. Shake the pot now and then, until little sauce is left and it shines. The chicken must be 75 °C inside. | Añade la salsa de soja y cuece a fuego lento 15 minutos sin tapa. Mueve la olla de vez en cuando, hasta que quede poca salsa y brille. El pollo tiene que estar a 75 °C por dentro.
+> 2+4 9 | Add the green beans in 3 cm lengths for the last 4 minutes. | Añade las judías verdes en trozos de 3 cm los últimos 4 minutos.
+@ Reheat with a spoon of water until steaming all through. | Recalienta con una cucharada de agua hasta que humee por completo.
++ Rice | Arroz
+
+=== teriyaki | cf9cf672 | fish | Salmon teriyaki with broccoli | Salmón teriyaki con brócoli
+500 | 4 pc | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+400 | 1 large | 3 | Broccoli | Brócoli | broccoli
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+50 | 3 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+60 | 4 tbsp | 6 | Mirin | Mirin
+12 | 1 tbsp p | 5 | Sugar | Azúcar
+8 | 2 cm | 3 | Ginger | Jengibre
+12 | 1½ tbsp | 5 | Sesame seeds | Semillas de sésamo | sesame seeds
+30 | 2 e | 3 | Spring onions | Cebolletas | spring onion
+> 2+5 4,5,6,7 | Heat the oven to 200 °C. Boil the soy sauce, mirin, sugar and grated ginger for 5 minutes, until syrupy. | Calienta el horno a 200 °C. Hierve la salsa de soja, el mirin, el azúcar y el jengibre rallado 5 minutos, hasta que quede como un jarabe.
+> 6+8 o200 2,3 | Cut the broccoli into small florets, toss with the oil and roast on a lined tray for 8 minutes. | Corta el brócoli en ramitos pequeños, mézclalo con el aceite y ásalo en una bandeja con papel 8 minutos.
+> 3+12 o200 1,2,4,5,8 | Push the broccoli aside. Lay the salmon on the tray, brush it with half the sauce and roast for 12 minutes, until it flakes and is 63 °C inside. Brush with the rest and scatter the sesame. | Aparta el brócoli. Pon el salmón en la bandeja, píntalo con la mitad de la salsa y ásalo 12 minutos, hasta que se separe en lascas y llegue a 63 °C por dentro. Pinta con el resto y esparce el sésamo.
+@ Good cold on warm rice. Or cover and reheat gently until steaming. Scatter with sliced spring onions. | Está bueno frío sobre arroz caliente. O tapa y recalienta a fuego suave hasta que humee. Esparce la cebolleta en rodajas.
++ Rice | Arroz
+
+%% korean | Korean table | Mesa coreana | Spicy chicken with potatoes, soy-braised beef and kimchi stew with tofu | Pollo picante con patatas, ternera guisada con soja y guiso de kimchi con tofu
+
+=== dakbokkeum | a306718f | hotpot | Korean spicy chicken with potatoes | Pollo picante coreano con patatas | fz60
+700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+50 | 2½ tbsp | 5 | Gochujang (Korean chilli paste) | Gochujang (pasta de chile coreana) | gochujang
+8 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce
+50 | 3 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+12 | 1 tbsp p | 5 | Sugar | Azúcar
+20 | 5 clove | 3 | Garlic | Ajo
+8 | 2 cm | 3 | Ginger | Jengibre
+450 | 3 | 3 | Waxy potatoes | Patatas de carne firme | potato
+160 | 2 | 3 | Carrots | Zanahorias
+160 | 1 large | 3 | Onion | Cebolla
+5 | 2 tsp | 5 | Sesame seeds | Semillas de sésamo | sesame seeds
+30 | 2 e | 3 | Spring onions | Cebolletas | spring onion
+> 8+10 1,2,3,4,5,6,7 | Mix the gochujang, paprika, soy sauce, sugar and grated garlic and ginger in a wide pot. Add the chicken in 5 cm pieces and {400 ml} water. Bring to the boil and simmer for 10 minutes. | Mezcla el gochujang, el pimentón, la salsa de soja, el azúcar y el ajo y el jengibre rallados en una olla ancha. Añade el pollo en trozos de 5 cm y {400 ml} de agua. Lleva a ebullición y cuece a fuego lento 10 minutos.
+> 8+20 8,9 | Add the potatoes in 3 cm chunks and the carrots in 2 cm pieces. Cover and simmer for 20 minutes, until soft. | Añade las patatas en trozos de 3 cm y las zanahorias en trozos de 2 cm. Tapa y cuece a fuego lento 20 minutos, hasta que estén blandas.
+> 3+10 10,1 | Add the onion in wedges and cook for 10 minutes without the lid, until the sauce is thick. The chicken must be 75 °C inside. | Añade la cebolla en gajos y cocina 10 minutos sin tapa, hasta que la salsa espese. El pollo tiene que estar a 75 °C por dentro.
+> 3+0 11 | Toast the sesame seeds in a dry pan until golden and scatter them over. | Tuesta las semillas de sésamo en una sartén seca hasta que se doren y espárcelas por encima.
+@ Reheat with a splash of water until steaming all through. Scatter with sliced spring onions. | Recalienta con un chorrito de agua hasta que humee por completo. Esparce la cebolleta en rodajas.
++ Rice | Arroz
+
+=== galbijjim | b19d3517 | marinade | Korean soy-braised beef with pear and chestnuts | Ternera guisada con soja, pera y castañas | fz60
+700 | | 0 | Beef chuck | Aguja de ternera
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+150 | 1 | 3 | Pear | Pera | pear
+120 | 1 | 3 | Onion | Cebolla
+16 | 4 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+70 | 4 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+30 | 2 tbsp | 6 | Mirin | Mirin
+16 | 4 tsp p | 5 | Brown sugar | Azúcar moreno
+300 | 2 | 3 | Turnips or daikon | Nabos o daikon | turnip
+160 | 2 | 3 | Carrots | Zanahorias
+100 | | 5 | Cooked chestnuts, peeled | Castañas cocidas y peladas | chestnuts, cooked
+5 | 1 tsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
+> 10+0 1,2 | Cut the beef into 5 cm pieces and brown them in the oil in two batches. | Corta la ternera en trozos de 5 cm y dóralos en el aceite en dos tandas.
+> 6+0 3,4,5,6,7,8,9 | Blend the peeled pear, onion, garlic and ginger with the soy sauce, mirin and brown sugar. | Tritura la pera pelada, la cebolla, el ajo y el jengibre con la salsa de soja, el mirin y el azúcar moreno.
+> 2+90 1 | Pour the sauce and {400 ml} water over the beef. Cover and simmer gently for 1 hour 30 minutes. | Vierte la salsa y {400 ml} de agua sobre la ternera. Tapa y cuece a fuego suave 1 hora y 30 minutos.
+> 6+35 10,11,12,1 | Add the turnips and carrots in 3 cm chunks and the chestnuts. Simmer for 35 minutes, until the beef falls apart. | Añade los nabos y las zanahorias en trozos de 3 cm y las castañas. Cuece a fuego lento 35 minutos, hasta que la ternera se deshaga.
+> 3+5 13 | Spoon off the fat. Boil for 5 minutes without the lid until the sauce shines, then stir in the sesame oil. | Retira la grasa con una cuchara. Hierve 5 minutos sin tapa hasta que la salsa brille e incorpora el aceite de sésamo.
+@ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
++ Rice | Arroz
+
+=== kimchijjigae | 83bf11ac | soup | Kimchi and pork stew with tofu | Guiso de kimchi y cerdo con tofu
+300 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
+9 | 2 tsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
+400 | 1 | 5 | Kimchi, with its juice | Kimchi con su jugo | kimchi
+8 | 2 clove | 3 | Garlic | Ajo
+120 | 1 | 3 | Onion | Cebolla
+20 | 1 tbsp | 5 | Gochujang (Korean chilli paste) | Gochujang (pasta de chile coreana) | gochujang
+12 | 2 tsp | 6 | Soy sauce | Salsa de soja | soy sauce
+4 | 1 tsp p | 5 | Sugar | Azúcar
+400 | 1 | 5 | Firm tofu | Tofu firme | tofu, firm
+30 | 2 e | 3 | Spring onions | Cebolletas | spring onion
+> 8+0 1,2 | Cut the pork into thin bite-size slices and fry it in the oil for 5 minutes. | Corta el cerdo en lonchas finas del tamaño de un bocado y fríelo en el aceite 5 minutos.
+> 6+0 3,4 | Add the kimchi, cut into 3 cm pieces, with its juice and the chopped garlic. Fry for 5 minutes, it takes the raw edge off. | Añade el kimchi en trozos de 3 cm con su jugo y el ajo picado. Fríe 5 minutos: así pierde fuerza.
+> 4+25 5,6,7,8 | Add the sliced onion, gochujang, soy sauce, sugar and {800 ml} water. Simmer for 25 minutes, until the pork is tender. | Añade la cebolla en láminas, el gochujang, la salsa de soja, el azúcar y {800 ml} de agua. Cuece a fuego lento 25 minutos, hasta que el cerdo esté tierno.
+> 3+5 9 | Lay the tofu in, in 1 cm slices, and simmer for 5 minutes. | Añade el tofu en lonchas de 1 cm y cuece a fuego lento 5 minutos.
+@ Reheat until it bubbles all through. Scatter with sliced spring onions. | Recalienta hasta que burbujee por completo. Esparce la cebolleta en rodajas.
++ Rice | Arroz
+! Kimchi usually contains fish sauce or shrimp. Check the label. | El kimchi suele llevar salsa de pescado o gambas. Revisa la etiqueta.
+
+%% turkish | Turkish kitchen | Cocina turca | Clay-pot beef, mince börek and aubergines stuffed with onion and tomato | Ternera a la cazuela, börek de carne y berenjenas rellenas de cebolla y tomate
+
+=== testikebab | bac86778 | pot | Turkish pot-baked beef with peppers and mushrooms | Ternera turca a la cazuela con pimientos y champiñones | fz60
+700 | | 0 | Beef chuck | Aguja de ternera
+200 | 2 | 3 | Onions, medium | Cebollas medianas | onion
+240 | 2 | 3 | Green pepper | Pimiento verde | green pepper
+200 | 2 | 3 | Tomatoes | Tomates | tomatoes
+12 | 3 clove | 3 | Garlic | Ajo
+200 | | 3 | Mushrooms | Champiñones
+30 | 2 tbsp | 5 | Tomato paste | Concentrado de tomate
+4 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
+25 | 2 tbsp | 2 | Butter | Mantequilla
+9 | 1½ tsp p | 6 | Salt | Sal
+> 15+0 1,2,3,4,5,6 | Cut the beef into 2.5 cm cubes, the onions, peppers and tomatoes into 2 cm pieces and the mushrooms in half. Chop the garlic. | Corta la ternera en dados de 2,5 cm, las cebollas, los pimientos y los tomates en trozos de 2 cm y los champiñones por la mitad. Pica el ajo.
+> 5+0 1,2,3,4,5,6,7,8,9,10,11 | Put everything in a heavy pot with a lid. Add the tomato paste, paprika, thyme, butter in small pieces, salt and {100 ml} water and mix with your hands. | Pon todo en una cazuela pesada con tapa. Añade el concentrado de tomate, el pimentón, el tomillo, la mantequilla en trocitos, la sal y {100 ml} de agua y mezcla con las manos.
+> 2+150 o180 1 | Press baking paper onto the meat and close the lid. Put it into the cold oven, set it to 180 °C and bake for 2 hours 30 minutes, until the beef is very tender. | Pon papel de horno pegado a la carne y tapa. Mete la cazuela en el horno frío, ponlo a 180 °C y hornea 2 horas y 30 minutos, hasta que la ternera esté muy tierna.
+@ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
++ Bulgur or rice | Bulgur o arroz
+
+=== minceborek | 1ac46ae6 | pan | Tray börek with spiced mince | Börek de bandeja con carne especiada | fz60
+450 | | 0 | Beef mince | Carne picada de ternera
+160 | 1 large | 3 | Onion | Cebolla
+45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp | 5 | Tomato paste | Concentrado de tomate
+4 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce
+0.5 | 1 pinch p | 6 | Chilli flakes | Copos de chile
+6 | 1 tsp p | 6 | Salt | Sal
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+50 | 1 | 2 | Egg | Huevo | eggs
+150 | 150 ml | 2 | Milk | Leche
+250 | 10 pc | 5 | Filo pastry | Masa filo | filo pastry
+8 | 1 tbsp | 5 | Sesame seeds | Semillas de sésamo | sesame seeds
+> 5+10 1,2,3 | Fry the diced onion in a third of the oil until soft. Add the mince, break it up and cook for 10 minutes, until dry and browned. | Fríe la cebolla en dados en un tercio del aceite hasta que esté blanda. Añade la carne, desmenúzala y cocina 10 minutos, hasta que esté seca y dorada.
+> 3+15 4,5,6,7,8 | Stir in the tomato paste, paprika, chilli flakes, salt and chopped parsley. Spread it on a plate and let it cool for 15 minutes, warm mince makes the pastry soggy. | Incorpora el concentrado de tomate, el pimentón, los copos de chile, la sal y el perejil picado. Extiéndela en un plato y deja enfriar 15 minutos: la carne caliente ablanda la masa.
+> 2+0 ~ 9,10,3 | Heat the oven to 180 °C. Whisk the egg with the milk and the rest of the oil. | Calienta el horno a 180 °C. Bate el huevo con la leche y el resto del aceite.
+> 10+0 11,1,9,10,12 | Lay half the filo in an oiled 20 × 30 cm dish and brush each sheet with the egg and milk. Spread the mince, cover with the rest of the sheets, brush each one, and scatter the sesame. Cut into {8} pieces before baking. | Pon la mitad de la masa filo en una fuente engrasada de 20 × 30 cm y pinta cada hoja con la mezcla de huevo y leche. Reparte la carne, cubre con el resto de las hojas, pinta cada una y esparce el sésamo. Corta en {8} trozos antes de hornear.
+> 1+35 o180 11 | Bake for 35 minutes, until deep golden, crisp and 75 °C in the middle. | Hornea 35 minutos, hasta que esté bien dorado, crujiente y a 75 °C en el centro.
+@ Reheat at 180 °C for 15 minutes, until crisp and 75 °C in the middle. | Recalienta a 180 °C 15 minutos, hasta que esté crujiente y a 75 °C en el centro.
++ Tomato and cucumber salad, yoghurt | Ensalada de tomate y pepino, yogur
+
+=== imambayildi | 11b32bbc | aubergine | Aubergines stuffed with onion and tomato (imam bayildi) | Berenjenas rellenas de cebolla y tomate (imam bayildi)
+1000 | 4 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
+75 | 5 tbsp p | 6 | Olive oil | Aceite de oliva
+400 | 3 large | 3 | Onions | Cebollas
+16 | 4 clove | 3 | Garlic | Ajo
+120 | 1 | 3 | Green pepper | Pimiento verde | green pepper
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+4 | 1 tsp p | 5 | Sugar | Azúcar
+8 | 1¼ tsp p | 6 | Salt | Sal
+15 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+150 | | 2 | Feta | Queso feta | feta
+> 5+45 o180 1,2 | Heat the oven to 180 °C. Peel the aubergines in stripes, prick them, brush with a third of the oil and roast whole for 45 minutes, until soft. | Calienta el horno a 180 °C. Pela las berenjenas a tiras, pínchalas, píntalas con un tercio del aceite y ásalas enteras 45 minutos, hasta que estén blandas.
+> 7+15 ~ 3,4,5,2 | Slice the onions and pepper and chop the garlic. Cook them gently in the rest of the oil for 15 minutes, until soft and sweet. | Corta las cebollas y el pimiento en láminas y pica el ajo. Cocínalos en el resto del aceite a fuego suave 15 minutos, hasta que estén blandos y dulces.
+> 3+8 6,7,8,9 | Add the tomatoes, sugar and salt and simmer for 8 minutes, until thick. Stir in the chopped parsley. | Añade el tomate, el azúcar y la sal y cuece a fuego lento 8 minutos, hasta que espese. Incorpora el perejil picado.
+> 6+25 o180 1,3,6,10 | Slit the aubergines along the top and press them open in an oven dish. Fill with the onions and tomatoes, crumble the feta over, pour {60 ml} water around and bake at 180 °C for 25 minutes. | Abre las berenjenas a lo largo por arriba y sepáralas en una fuente de horno. Rellena con la cebolla y el tomate, desmenuza el feta por encima, vierte {60 ml} de agua alrededor y hornea a 180 °C 25 minutos.
+@ Good at room temperature, half an hour out of the fridge. Or cover and reheat until steaming all through. | Están buenas a temperatura ambiente, media hora después de sacarlas de la nevera. O tapa y recalienta hasta que humeen por completo.
++ Bread or bulgur | Pan o bulgur
+
+%% portuguese | Portuguese table | Mesa portuguesa | Piri piri chicken, bean stew with pork and chorizo, cod with potatoes and eggs | Pollo piri piri, guiso de alubias con cerdo y chorizo, bacalao con patatas y huevo
+
+=== piripiri | 8cb6e59c | pheasant | Piri piri chicken with roasted peppers | Pollo piri piri con pimientos asados
+700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+15 | 1 large | 3 | Red chilli | Guindilla roja | red chilli
+12 | 3 clove | 3 | Garlic | Ajo
+4 | 2 tsp p | 6 | Smoked paprika | Pimentón ahumado
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+9 | 1½ tsp p | 6 | Salt | Sal
+450 | 3 | 3 | Red peppers | Pimientos rojos | red pepper
+200 | 2 | 3 | Red onion | Cebolla morada
+> 7+30 1,2,3,4,5,6,7,8 | Blend the chilli, garlic, paprika, oregano, lemon juice, two thirds of the oil and two thirds of the salt. Rub two thirds of it into the chicken and leave it in the fridge for 30 minutes, or overnight. | Tritura la guindilla, el ajo, el pimentón, el orégano, el zumo de limón, dos tercios del aceite y dos tercios de la sal. Frota el pollo con dos tercios de la mezcla y déjalo en la nevera 30 minutos, o toda la noche.
+> 6+10 o210 ~ 9,10,7,8 | Heat the oven to 210 °C. Cut the peppers into strips and the onions into wedges. Toss with the rest of the oil and salt on a big tray and roast for 10 minutes. | Calienta el horno a 210 °C. Corta los pimientos en tiras y las cebollas en gajos. Mézclalos con el resto del aceite y de la sal en una bandeja grande y ásalos 10 minutos.
+> 3+25 o210 1 | Lay the chicken on the peppers and roast for 25 minutes, until dark at the edges and 75 °C inside. | Pon el pollo sobre los pimientos y ásalo 25 minutos, hasta que se tueste por los bordes y llegue a 75 °C por dentro.
+> 1+3 1 | Brush the chicken with the rest of the piri piri and put it back in the oven for 3 minutes. | Pinta el pollo con el resto del piri piri y vuelve a meterlo en el horno 3 minutos.
+@ Cover and reheat until steaming all through. | Tapa y recalienta hasta que humee por completo.
++ Potatoes or rice | Patatas o arroz
+
+=== transmontana | 616aba24 | potjie | Portuguese bean stew with pork, chorizo and cabbage | Feijoada portuguesa con cerdo, chorizo y repollo | fz60
+400 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
+120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+120 | 1 | 3 | Onion | Cebolla
+80 | 1 | 3 | Carrot | Zanahoria
+12 | 3 clove | 3 | Garlic | Ajo
+4 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
+4 | ¾ tsp p | 6 | Salt | Sal
+480 | 2 can d | 5 | Kidney beans | Alubias rojas | kidney beans, cooked
+250 | ¼ | 3 | Savoy cabbage | Repollo rizado | savoy cabbage
+> 12+0 1,2,3 | Cut the pork into 3 cm cubes and the chorizo into thick slices. Brown them in the oil and pour off extra fat. | Corta el cerdo en dados de 3 cm y el chorizo en rodajas gruesas. Dóralos en el aceite y retira la grasa que sobre.
+> 5+8 4,5,6 | Add the diced onion, sliced carrot and chopped garlic. Cook for 8 minutes. | Añade la cebolla en dados, la zanahoria en rodajas y el ajo picado. Cocina 8 minutos.
+> 2+60 7,8,9,10,1 | Stir in the paprika, then add the tomatoes, bay leaves, salt and {500 ml} water. Cover and simmer for 1 hour, until the pork is tender. | Incorpora el pimentón y añade el tomate, el laurel, la sal y {500 ml} de agua. Tapa y cuece a fuego lento 1 hora, hasta que el cerdo esté tierno.
+> 5+20 11,12,9 | Add the rinsed beans and the cabbage in wide strips. Simmer for 20 minutes. Take out the bay leaves. | Añade las alubias enjuagadas y el repollo en tiras anchas. Cuece a fuego lento 20 minutos. Saca el laurel.
+@ Reheat until steaming all through. | Recalienta hasta que humee por completo.
++ Rice | Arroz
+! Check the chorizo label, some brands contain milk or gluten. | Revisa la etiqueta del chorizo, algunas marcas llevan leche o gluten.
+
+=== gomesdesa | a8f21dd9 | fish | Portuguese cod bake with potatoes, onions and eggs | Bacalao al horno con patatas, cebolla y huevo
+700 | 4 large | 3 | Waxy potatoes | Patatas de carne firme | potato
+150 | 3 | 2 | Eggs | Huevos
+400 | 3 large | 3 | Onions | Cebollas
+12 | 3 clove | 3 | Garlic | Ajo
+70 | 5 tbsp p | 6 | Olive oil | Aceite de oliva
+10 | 1¾ tsp p | 6 | Salt | Sal
+500 | | 1 | Hake or cod fillet, skinless | Filete de merluza o bacalao sin piel | hake fillet
+60 | | 5 | Black olives, pitted | Aceitunas negras sin hueso | black olives
+10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 5+20 1,2 | Boil the potatoes in their skins for 20 minutes. Put the eggs in for the last 10 minutes. Cool both under the tap and peel them. | Cuece las patatas con piel 20 minutos. Añade los huevos los últimos 10 minutos. Enfría todo bajo el grifo y pélalo.
+> 6+18 ~ 3,4,5 | Slice the onions and garlic. Cook them slowly in the oil for 18 minutes, until soft and sweet, without browning. | Corta las cebollas y el ajo en láminas. Cocínalos despacio en el aceite 18 minutos, hasta que estén blandos y dulces, sin que se doren.
+> 6+0 1,7,3,6 | Slice the potatoes 1 cm thick. Cut the fish into 4 cm pieces. Layer potatoes, fish and onions with their oil in a 20 × 30 cm oven dish and salt each layer. | Corta las patatas en rodajas de 1 cm. Corta el pescado en trozos de 4 cm. Alterna patatas, pescado y cebolla con su aceite en una fuente de horno de 20 × 30 cm, con sal en cada capa.
+> 1+20 o200 7 | Bake at 200 °C for 20 minutes, until the fish flakes and is 63 °C inside. | Hornea a 200 °C 20 minutos, hasta que el pescado se separe en lascas y llegue a 63 °C por dentro.
+> 3+0 2,8 | Top with the sliced eggs and the olives. | Cubre con los huevos en rodajas y las aceitunas.
+@ Cover and reheat at 170 °C for 20 minutes or in the microwave until steaming all through. Scatter with chopped parsley. | Tapa y recalienta a 170 °C 20 minutos o en el microondas hasta que humee por completo. Esparce perejil picado.
++ Green salad | Ensalada verde
+
+%% caribbean | Caribbean kitchen | Cocina caribeña | Brown stew chicken, lamb curry with allspice and a coconut pot with pumpkin | Pollo guisado jamaicano, curri de cordero con pimienta de Jamaica y olla de coco con calabaza
+
+=== brownstew | 4bd0338e | pot | Jamaican brown stew chicken | Pollo guisado jamaicano | fz60
+700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+1.5 | ¾ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+3 | ½ tsp p | 6 | Salt | Sal
+18 | 4 tsp p | 6 | Sunflower oil | Aceite de girasol
+16 | 4 tsp p | 5 | Brown sugar | Azúcar moreno
+160 | 1 large | 3 | Onion | Cebolla
+12 | 3 clove | 3 | Garlic | Ajo
+8 | 2 cm | 3 | Ginger | Jengibre
+160 | 2 | 3 | Carrots | Zanahorias
+120 | 1 | 3 | Green pepper | Pimiento verde | green pepper
+200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
+25 | 1½ tbsp | 5 | Tomato ketchup | Kétchup | tomato ketchup
+3 | 6 sprig | 4 | Thyme | Tomillo | thyme, fresh
+10 | 1 | 3 | Scotch bonnet or other hot chilli | Chile habanero u otro picante | red chilli
+> 5+15 1,2,3,4 | Mix the chicken with the soy sauce, allspice and salt. Leave it for 15 minutes. | Mezcla el pollo con la salsa de soja, la pimienta de Jamaica y la sal. Déjalo 15 minutos.
+> 12+0 1,5,6 | Heat the oil with the brown sugar until dark brown and just smoking. Add the chicken in two batches and turn it for 3 minutes on each side. Take it out. | Calienta el aceite con el azúcar moreno hasta que esté marrón oscuro y empiece a humear. Añade el pollo en dos tandas y dale 3 minutos por cada lado. Sácalo.
+> 7+3 7,8,9,10,11 | Add the sliced onion, chopped garlic, grated ginger, carrots in slices and pepper in strips. Cook for 3 minutes. | Añade la cebolla en láminas, el ajo picado, el jengibre rallado, las zanahorias en rodajas y el pimiento en tiras. Cocina 3 minutos.
+> 4+30 1,12,13,14,15 | Put the chicken back with the tomatoes, ketchup, thyme, {250 ml} water and the whole chilli. Do not cut it, or the stew gets very hot. Cover and simmer for 30 minutes, until the chicken is 75 °C inside. | Devuelve el pollo con el tomate, el kétchup, el tomillo, {250 ml} de agua y el chile entero. No lo cortes o picará mucho. Tapa y cuece a fuego lento 30 minutos, hasta que el pollo esté a 75 °C por dentro.
+> 1+5 15 | Take the chilli and thyme out. Simmer for 5 minutes without the lid, until the gravy coats a spoon. | Saca el chile y el tomillo. Cuece a fuego lento 5 minutos sin tapa, hasta que la salsa cubra una cuchara.
+@ Reheat until steaming all through. | Recalienta hasta que humee por completo.
++ Rice | Arroz
+
+=== jamaicalamb | f9557b26 | potjie | Jamaican lamb curry with potatoes | Curri jamaicano de cordero con patatas | fz60
+700 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
+18 | 3 tbsp p | 6 | Curry powder | Curri en polvo
+1.5 | ¾ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+9 | 1½ tsp p | 6 | Salt | Sal
+160 | 1 large | 3 | Onion | Cebolla
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+50 | 3 | 3 | Spring onions | Cebolletas | spring onion
+2 | 4 sprig | 4 | Thyme | Tomillo | thyme, fresh
+10 | 1 | 3 | Scotch bonnet or other hot chilli | Chile habanero u otro picante | red chilli
+18 | 4 tsp p | 6 | Sunflower oil | Aceite de girasol
+400 | 2 large | 3 | Potatoes | Patatas | potatoes
+> 10+15 1,2,3,4,5,6,7,8,9 | Cut the lamb into 4 cm pieces. Mix it with two thirds of the curry powder, the allspice, salt, diced onion, chopped garlic, grated ginger, sliced spring onions and thyme. Leave it for 15 minutes, or overnight in the fridge. | Corta el cordero en trozos de 4 cm. Mézclalo con dos tercios del curri, la pimienta de Jamaica, la sal, la cebolla en dados, el ajo picado, el jengibre rallado, las cebolletas en rodajas y el tomillo. Déjalo 15 minutos, o toda la noche en la nevera.
+> 10+0 1,2,11 | Fry the rest of the curry powder in the oil for 30 seconds. Add the lamb in two batches and brown it. | Fríe el resto del curri en el aceite 30 segundos. Añade el cordero en dos tandas y dóralo.
+> 2+90 10 | Add {600 ml} water and the whole chilli. Do not cut it, or the curry gets very hot. Cover and simmer for 1 hour 30 minutes. | Añade {600 ml} de agua y el chile entero. No lo cortes o picará mucho. Tapa y cuece a fuego lento 1 hora y 30 minutos.
+> 6+30 12,10,1 | Take the chilli and thyme out. Add the potatoes in 2 cm dice and cook for 30 minutes, until they break up and thicken the gravy and the lamb is tender. | Saca el chile y el tomillo. Añade las patatas en dados de 2 cm y cocina 30 minutos, hasta que se deshagan un poco y espesen la salsa y el cordero esté tierno.
+@ Reheat until steaming all through. | Recalienta hasta que humee por completo.
++ Rice | Arroz
+! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
+
+=== rundown | 4783cf18 | gyuvech | Coconut run-down with pumpkin, sweet potato and beans | Guiso de coco con calabaza, boniato y alubias
+400 | 1 can | 5 | Coconut milk | Leche de coco | coconut milk
+120 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+2 | 4 sprig | 4 | Thyme | Tomillo | thyme, fresh
+1 | ½ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+10 | 1 | 3 | Scotch bonnet or other hot chilli | Chile habanero u otro picante | red chilli
+350 | | 3 | Pumpkin or butternut squash, peeled | Calabaza pelada | pumpkin
+300 | 1 large | 3 | Sweet potato | Boniato
+200 | 1 large | 3 | Waxy potatoes | Patatas de carne firme | potato
+7 | 1¼ tsp p | 6 | Salt | Sal
+480 | 2 can d | 5 | Kidney beans | Alubias rojas | kidney beans, cooked
+150 | | 3 | Spinach | Espinacas
+15 | 1 tbsp e | 3 | Lime juice | Zumo de lima
+> 2+10 1 | Simmer the coconut milk in a wide pot for 10 minutes, until the oil starts to come out. This is the run-down. | Cuece la leche de coco a fuego lento en una olla ancha 10 minutos, hasta que empiece a soltar el aceite. De ahí viene el nombre: run-down.
+> 5+0 2,3,4,5,6 | Add the diced onion, chopped garlic, thyme, allspice and the whole chilli. Do not cut it, or the pot gets very hot. | Añade la cebolla en dados, el ajo picado, el tomillo, la pimienta de Jamaica y el chile entero. No lo cortes o picará mucho.
+> 9+20 7,8,9,10 | Add the pumpkin, sweet potato and potatoes in 2.5 cm cubes, the salt and {200 ml} water. Cover and simmer for 20 minutes, until soft. | Añade la calabaza, el boniato y las patatas en dados de 2,5 cm, la sal y {200 ml} de agua. Tapa y cuece a fuego lento 20 minutos, hasta que estén blandos.
+> 3+5 11,12,6 | Add the rinsed beans and spinach and cook for 5 minutes. Take the chilli and thyme out. | Añade las alubias enjuagadas y las espinacas y cocina 5 minutos. Saca el chile y el tomillo.
+@ Reheat until steaming all through. Add the lime juice at the end. | Recalienta hasta que humee por completo. Añade el zumo de lima al final.
++ Rice or bread | Arroz o pan

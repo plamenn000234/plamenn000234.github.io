@@ -1,7 +1,7 @@
 <script lang="ts">
   // Header of module, lesson, test and review screens: a ticket of the training record (deep analysis 10.12 item 11).
   import type { Snippet } from "svelte";
-  // ic: module id; its engraved icon (public/learn/ic/<id>.webp) sits on a paper disc at the top right
+  // ic: module id; its engraved icon (public/learn/ic/<id>.webp) is printed at the top right
   let { crumb, title, stats = [], ic = "", children }: { crumb: string; title: string; stats?: [string, string | number][]; ic?: string; children?: Snippet } = $props();
   const BASE = import.meta.env.BASE_URL;
 </script>
@@ -16,8 +16,8 @@
   .lh { display: grid; gap: 10px; padding: 18px 20px 22px; margin-bottom: 14px; }
   .eyebrow { color: var(--hero-muted); font-family: var(--f-num); letter-spacing: .06em; }
   h1 { font-size: 32px; color: var(--hero-ink); }
-  .mi { position: absolute; top: 14px; right: 16px; width: 72px; height: 72px; border-radius: 50%; background: #F6F1E7; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
-  .mi img { width: 60px; height: 60px; display: block; }
+  .mi { position: absolute; top: 14px; right: 16px; width: 72px; height: 72px; display: grid; place-items: center; }
+  .mi img { width: 72px; height: 72px; display: block; }
   .wi .eyebrow, .wi h1 { padding-right: 84px; }
   dl { display: flex; flex-wrap: wrap; gap: 24px; margin: 6px 0 0; }
   dt { font-size: 12px; color: var(--hero-muted); } dd { margin: 2px 0 0; font: 700 20px var(--f-num); }

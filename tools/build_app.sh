@@ -5,6 +5,7 @@
 set -euo pipefail
 rm -rf app_dist && mkdir -p app_dist
 cp -r v3 r img lessons .well-known app_dist/
+cp -rL es app_dist/es && rm app_dist/es/ing.json app_dist/es/collections.json # the Spanish text of tech cards, for the app in Spanish
 cp index.html 404.html index.json learn.json drops.json manifest.json sw.js privacy.html terms.html \
    icon-192.png icon-512.png icon-maskable-512.png app_dist/
 # Files of the two previous app builds stay online too: a phone that still has the old version open can load the
@@ -58,6 +59,8 @@ cat > app_dist/_headers <<'H'
 /drops.json
   Access-Control-Allow-Origin: *
 /r/*
+  Access-Control-Allow-Origin: *
+/es/*
   Access-Control-Allow-Origin: *
 /lessons/*
   Access-Control-Allow-Origin: *

@@ -11,7 +11,8 @@
   s.k ??= 0; s.g ??= 100; s.dr ??= 2;
   const rows = $derived((s.rows as { n: string; ml: number | ""; a: number | "" }[]).filter((x) => +x.ml > 0));
   const vol = $derived(rows.reduce((t, x) => t + (+x.ml || 0), 0));
-  const alc = $derived(rows.reduce((t, x) => t + ((+x.ml || 0) * (+x.a || 0)) / 100, 0));
+  // ABV is a share of the volume: a typo like 400 counts as 100 %, never as more alcohol than liquid
+  const alc = $derived(rows.reduce((t, x) => t + ((+x.ml || 0) * Math.min(100, Math.max(0, +x.a || 0))) / 100, 0));
   const dil = $derived(DIL[s.k][1]);
   const water = $derived((vol * dil) / 100);
   const fin = $derived(vol + water);
@@ -31,13 +32,13 @@
   <button class="add" onclick={() => s.rows.push({ n: "", ml: "", a: "" })}>+ {tx("Add a line")}</button>
 </div>
 <Seg options={DIL.map((x) => x[0])} bind:value={s.k} />
-<Outs items={[["ABV in the glass", f1(abv), " %"], ["Drink volume", f0(fin), " ml"], ["Alcohol", f1(units), " UK units"]]} />
-<h3 class="sh">{tx("Batch for an event")}</h3>
+<Outs items={[["ABV in the glass", f1(abv), " %"], ["Drink volume", f0(fin), " ml"], ["Alcohol", f1(units), " " + tx("UK units")]]} />
+<h2 class="sh">{tx("Batch for an event")}</h2>
 <div class="g2"><Field label={tx("Guests")} bind:value={s.g} /><Field label={tx("Drinks each")} bind:value={s.dr} /></div>
 {#if n && rows.length}
-  <ul class="bl">{#each rows as x}<li><span>{x.n || tx("Ingredient")}</span><b>{f1(((+x.ml || 0) * n) / 1000)} L</b></li>{/each}
-    {#if water}<li><span>{tx("Water, chilled (the dilution the ice would add)")}</span><b>{f1((water * n) / 1000)} L</b></li>{/if}
-    <li class="tot"><span>{n} {tx("drinks")}</span><b>{f1((fin * n) / 1000)} L</b></li></ul>
+  <ul class="bl">{#each rows as x}<li><span>{x.n || tx("Ingredient")}</span><b>{f1(((+x.ml || 0) * n) / 1000)}&nbsp;L</b></li>{/each}
+    {#if water}<li><span>{tx("Water, chilled (the dilution the ice would add)")}</span><b>{f1((water * n) / 1000)}&nbsp;L</b></li>{/if}
+    <li class="tot"><span>{n} {tx("drinks")}</span><b>{f1((fin * n) / 1000)}&nbsp;L</b></li></ul>
   <p class="note">{tx("Pre-diluted batches keep in sealed bottles at 0–4 °C (or the freezer for spirit-forward drinks); add fresh citrus juice on the day. Serve over fresh ice without shaking again, or the drink dilutes twice.")}</p>
 {/if}
 <style>

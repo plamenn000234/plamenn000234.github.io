@@ -1,0 +1,472 @@
+#! Well-known dishes people search for and home did not have: 16 dinners, 3 lunch-box dishes, 5 sweets. Differences from the cards: NOTES.md
+%% @dinner
+
+=== ratatouille | 2216f9f0 | aubergine | Ratatouille | Ratatouille
+500 | 2 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
+400 | 2 | 3 | Courgettes (zucchini) | Calabacines | courgette
+300 | 2 | 3 | Red peppers | Pimientos rojos | red pepper
+240 | 2 | 3 | Onions | Cebollas | onion
+12 | 3 clove | 3 | Garlic | Ajo
+70 | 5 tbsp p | 6 | Olive oil | Aceite de oliva
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
+9 | 1½ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+4 | 8 leaf e | 4 | Basil | Albahaca | basil, fresh
+> 8+25 o200 1,6,9 | Heat the oven to 200 °C. Cut the aubergines into 2 cm cubes. Toss them on a tray with half the oil and a third of the salt and roast for 25 minutes, until brown and soft. | Calienta el horno a 200 °C. Corta las berenjenas en dados de 2 cm. Mézclalas en una bandeja con la mitad del aceite y un tercio de la sal y ásalas 25 minutos, hasta que estén doradas y tiernas.
+> 16+0 ~ 3,4,6 | Slice the onions and cut the peppers into 2 cm pieces. Cook them in the rest of the oil in a wide pan over medium heat for 10 minutes, until soft. | Corta las cebollas en láminas y los pimientos en trozos de 2 cm. Cocínalos en el resto del aceite en una sartén ancha a fuego medio 10 minutos, hasta que estén blandos.
+> 5+15 2,5,7,8,9,10 | Slice the garlic and cut the courgettes into 2 cm pieces. Add them with the tomatoes, thyme, pepper and the rest of the salt and simmer without a lid for 15 minutes. | Corta el ajo en láminas y los calabacines en trozos de 2 cm. Añádelos con el tomate, el tomillo, la pimienta y el resto de la sal y cuece a fuego suave sin tapa 15 minutos.
+> 1+5 | Fold in the aubergine and simmer for 5 minutes. The pieces should still hold their shape. | Incorpora la berenjena y cuece a fuego suave 5 minutos. Los trozos deben conservar la forma.
+@ Warm it gently until it steams, or eat it cold. Torn basil on top. | Caliéntalo a fuego suave hasta que humee, o cómelo frío. Albahaca troceada por encima.
++ A fried egg, feta or grilled sausages | Un huevo frito, feta o salchichas a la plancha
+
+=== coqauvin | f1423b09 | chicken | Coq au vin, chicken in red wine | Coq au vin, pollo al vino tinto | fz60
+1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
+100 | | 0 | Smoked bacon | Beicon ahumado
+250 | 250 g | 3 | Shallots or small onions | Chalotas o cebollitas | shallots
+200 | 2 | 3 | Carrots | Zanahorias | carrot
+8 | 2 clove | 3 | Garlic | Ajo
+14 | 1½ tbsp p | 5 | Flour | Harina | wheat flour
+15 | 1 tbsp p | 5 | Tomato paste | Concentrado de tomate
+500 | 500 ml | 6 | Red wine | Vino tinto
+200 | 200 ml | 7 | Chicken stock | Caldo de pollo
+3 | 4 sprig | 4 | Thyme | Tomillo | thyme, fresh
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
+250 | 250 g | 3 | Mushrooms | Champiñones
+20 | 1½ tbsp | 2 | Butter | Mantequilla
+6 | 1 tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+> 7+0 2 | Cut the bacon into strips and fry it in a wide pot over medium heat for 5 minutes, until crisp. Lift it out and leave the fat in the pot. | Corta el beicon en tiras y fríelo en una olla ancha a fuego medio 5 minutos, hasta que esté crujiente. Sácalo y deja la grasa en la olla.
+> 12+0 1,14,15 | Pat the chicken dry, season it with the salt and pepper and brown it in the bacon fat, 5 minutes on each side. Lift it out. | Seca el pollo, salpimiéntalo y dóralo en la grasa del beicon, 5 minutos por cada lado. Sácalo.
+> 12+0 3,4,5,6,7 | Peel the shallots, slice the carrots 1 cm thick and crush the garlic. Cook them in the same pot for 5 minutes, then stir in the flour and tomato paste for a minute. | Pela las chalotas, corta las zanahorias en rodajas de 1 cm y maja el ajo. Cocínalos en la misma olla 5 minutos y luego añade la harina y el concentrado de tomate y remueve un minuto.
+> 1+5 8 | Pour in the wine and let it boil for 5 minutes, so that the sharp alcohol goes off. | Vierte el vino y deja que hierva 5 minutos, para que se vaya el alcohol más fuerte.
+> 2+60 1,9,10,11 | Add the stock, thyme and bay leaves and put the chicken back. Cover and simmer gently for 1 hour, until the meat comes off the bone and is at least 75 °C beside it. | Añade el caldo, el tomillo y el laurel y devuelve el pollo. Tapa y cuece a fuego suave 1 hora, hasta que la carne se separe del hueso y esté al menos a 75 °C junto a él.
+> 9+0 ~ 12,13 | Quarter the mushrooms and fry them in the butter over high heat for 7 minutes, until golden. | Corta los champiñones en cuartos y saltéalos en la mantequilla a fuego fuerte 7 minutos, hasta que estén dorados.
+> 3+5 2 | Lift out the chicken, thyme and bay leaves and boil the sauce for 5 minutes, until it coats a spoon. Put the chicken back with the mushrooms and bacon. | Saca el pollo, el tomillo y el laurel y hierve la salsa 5 minutos, hasta que cubra una cuchara. Devuelve el pollo con los champiñones y el beicon.
+@ Cover and reheat gently for about 20 minutes, until the chicken is steaming hot down to the bone. | Tapa y recalienta a fuego suave unos 20 minutos, hasta que el pollo humee hasta el hueso.
+! It is better on the second day. Some of the alcohol stays in the sauce. | Está mejor al segundo día. Parte del alcohol se queda en la salsa.
+
+=== roganjosh | e5527b67 | handi | Lamb rogan josh | Rogan josh de cordero | fz60
+700 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+240 | 2 | 3 | Onions | Cebollas | onion
+1.5 | 5 pc | 6 | Green cardamom pods | Vainas de cardamomo verde | cardamom pods
+3 | 1 pc p | 6 | Cinnamon stick | Rama de canela
+0.4 | 4 pc p | 6 | Cloves | Clavos de olor | cloves
+6 | 3 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+4 | 2 tsp p | 6 | Fennel seeds | Semillas de hinojo | fennel seeds
+2 | 1 tsp p | 6 | Ground ginger | Jengibre molido | ground ginger
+150 | 150 g | 2 | Plain yoghurt | Yogur natural | yoghurt
+15 | 1 tbsp p | 5 | Tomato paste | Concentrado de tomate
+7 | 1¼ tsp p | 6 | Salt | Sal
+2 | 1 tsp p | 6 | Garam masala | Garam masala
+> 15+0 1,2 | Cut the lamb into 4 cm pieces. Brown it in the oil in a heavy pot in two batches, about 5 minutes each. Lift it out. | Corta el cordero en trozos de 4 cm. Dóralo en el aceite en una olla gruesa en dos tandas, unos 5 minutos cada una. Sácalo.
+> 12+0 3,4,5,6 | Slice the onions. Let the cardamom, cinnamon and cloves sizzle in the same fat for half a minute, then add the onions and cook for 10 minutes, until golden. | Corta las cebollas en láminas. Deja que el cardamomo, la canela y los clavos chisporroteen en la misma grasa medio minuto, añade la cebolla y cocina 10 minutos, hasta que se dore.
+> 4+0 7,8,9,10,11 | Crush the fennel seeds. Whisk the yoghurt with the chilli powder, fennel, ginger and tomato paste. Take the pot off the heat and stir the yoghurt in spoon by spoon, so it does not split. | Machaca las semillas de hinojo. Bate el yogur con el chile, el hinojo, el jengibre y el concentrado de tomate. Retira la olla del fuego y añade el yogur a cucharadas, removiendo, para que no se corte.
+> 2+90 1,12 | Put the lamb back with the salt and {250 ml} water. Cover and simmer gently for 1½ hours, until a fork goes in easily. | Devuelve el cordero con la sal y {250 ml} de agua. Tapa y cuece a fuego suave 1 hora y media, hasta que un tenedor entre sin esfuerzo.
+> 2+5 13 | Take off the lid, stir in the garam masala and boil for 5 minutes, until the sauce is thick and glossy. Pick out the whole spices. | Quita la tapa, añade el garam masala y hierve 5 minutos, hasta que la salsa quede espesa y brillante. Retira las especias enteras.
+@ Cover and reheat gently until steaming all through. Add a splash of water if the sauce is too thick. | Tapa y recalienta a fuego suave hasta que humee por completo. Añade un chorrito de agua si la salsa está muy espesa.
+
+=== moussaka | db36770b | aubergine | Moussaka | Musaca griega
+600 | 2 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
+350 | 2 | 3 | Potatoes | Patatas | potatoes
+56 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+120 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+400 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+15 | 1 tbsp p | 5 | Tomato paste | Concentrado de tomate
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
+9 | 1½ tsp p | 6 | Salt | Sal
+35 | 2½ tbsp | 2 | Butter | Mantequilla
+36 | 4 tbsp p | 5 | Flour | Harina | wheat flour
+400 | 400 ml | 2 | Milk | Leche | milk
+50 | 1 | 2 | Egg | Huevo | eggs
+0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+40 | 40 g | 2 | Parmesan, grated | Parmesano rallado | parmesan
+> 12+25 o200 1,2,3,11 | Heat the oven to 200 °C. Slice the aubergines 1 cm and the peeled potatoes ½ cm thick. Lay them on two lined trays, brush with three quarters of the oil, sprinkle with a third of the salt and roast for 25 minutes, until soft. | Calienta el horno a 200 °C. Corta las berenjenas en rodajas de 1 cm y las patatas peladas de ½ cm. Ponlas en dos bandejas con papel de horno, píntalas con tres cuartos del aceite, reparte un tercio de la sal y ásalas 25 minutos, hasta que estén tiernas.
+> 14+0 ~ 3,4,5,6 | Chop the onion and garlic and soften them in the rest of the oil for 5 minutes. Add the mince and fry until brown, breaking it up. | Pica la cebolla y el ajo y póchalos en el resto del aceite 5 minutos. Añade la carne y fríela hasta que se dore, desmenuzándola.
+> 2+20 ~~ 7,8,9,10,11 | Add the tomatoes, tomato paste, cinnamon, oregano and half of the remaining salt. Simmer for 20 minutes, until thick and almost dry. | Añade el tomate, el concentrado, la canela, el orégano y la mitad de la sal que queda. Cuece a fuego suave 20 minutos, hasta que quede espeso y casi seco.
+> 10+0 ~ 12,13,14,11,15,16,17 | Melt the butter, stir in the flour for a minute, then whisk in the milk little by little and simmer for 4 minutes, until thick. Off the heat add the rest of the salt, the nutmeg and half the cheese. Let it cool for a few minutes and whisk in the egg. | Derrite la mantequilla, añade la harina y remueve un minuto; vierte la leche poco a poco, batiendo, y cuece a fuego suave 4 minutos, hasta que espese. Fuera del fuego añade el resto de la sal, la nuez moscada y la mitad del queso. Deja que se temple unos minutos e incorpora el huevo batiendo.
+> 5+40 o180 17 | Turn the oven down to 180 °C. Layer the potatoes, half the aubergine, the meat and the rest of the aubergine in a baking dish. Spread the white sauce on top, scatter the rest of the cheese and bake for 40 minutes, until golden and 75 °C in the middle. | Baja el horno a 180 °C. Monta en una fuente capas de patata, la mitad de la berenjena, la carne y el resto de la berenjena. Extiende la bechamel por encima, reparte el resto del queso y hornea 40 minutos, hasta que esté dorada y a 75 °C en el centro.
+> 0+15 | Leave it for 15 minutes before you cut it, otherwise the layers slide. | Déjala reposar 15 minutos antes de cortarla; si no, las capas se deslizan.
+@ Warm it covered in the oven at 160 °C for about 25 minutes, or in the microwave, until steaming in the middle. | Caliéntala tapada en el horno a 160 °C unos 25 minutos, o en el microondas, hasta que humee en el centro.
+
+=== rendang | cc3b6daa | pot | Beef rendang | Rendang de ternera | fz60
+700 | | 0 | Beef chuck | Aguja de ternera
+150 | 4 large | 3 | Shallots | Chalotas | shallots
+40 | 2 stick | 3 | Lemongrass | Hierba limón (citronela) | lemongrass
+16 | 4 clove | 3 | Garlic | Ajo
+16 | 4 cm | 3 | Ginger | Jengibre
+8 | 2 small | 3 | Red chilli | Guindilla roja | red chilli
+2 | 1 tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+300 | 300 ml | 5 | Coconut milk | Leche de coco
+3 | 1 pc p | 6 | Cinnamon stick | Rama de canela
+2 | 2 pc | 6 | Star anise | Anís estrellado | star anise
+30 | 6 tbsp | 5 | Desiccated coconut | Coco rallado | desiccated coconut
+12 | 2 tsp | 6 | Tamarind paste | Pasta de tamarindo
+12 | 1 tbsp p | 5 | Brown sugar | Azúcar moreno
+7 | 1¼ tsp p | 6 | Salt | Sal
+60 | 1 | 3 | Lime | Lima
+> 12+0 2,3,4,5,6,7 | Use only the soft lower third of the lemongrass and slice it thinly. Blend it with the shallots, garlic, ginger, red chilli, turmeric and {3 tbsp} water to a smooth paste. | Usa solo el tercio inferior y tierno de la hierba limón y córtalo en rodajas finas. Tritúralo con las chalotas, el ajo, el jengibre, las guindillas, la cúrcuma y {3 tbsp} de agua hasta tener una pasta fina.
+> 9+0 8 | Fry the paste in the oil in a wide heavy pot over medium heat for 8 minutes, stirring, until it darkens and smells sweet. | Fríe la pasta en el aceite en una olla ancha y gruesa a fuego medio 8 minutos, removiendo, hasta que se oscurezca y huela dulce.
+> 10+120 1,9,10,11,15 | Cut the beef into 4 cm pieces. Add it with the coconut milk, cinnamon, star anise, salt and {200 ml} water. Simmer without a lid for 2 hours. Stir now and then, and more often towards the end. Add a little water if it dries before the beef is tender. | Corta la ternera en trozos de 4 cm. Añádela con la leche de coco, la canela, el anís estrellado, la sal y {200 ml} de agua. Cuece a fuego suave sin tapa 2 horas. Remueve de vez en cuando, y más a menudo hacia el final. Añade un poco de agua si se seca antes de que la carne esté tierna.
+> 5+0 ~ 12 | Toast the coconut in a dry pan until deep golden, stirring all the time. Crush it in a mortar or with a rolling pin. | Tuesta el coco en una sartén sin aceite hasta que esté bien dorado, sin dejar de remover. Machácalo en un mortero o con un rodillo.
+> 12+0 12,13,14,16 | Stir in the coconut, tamarind, sugar and the grated zest of the lime. Cook for 10 minutes, stirring, until the sauce is dark and clings to the meat. Take out the cinnamon and star anise. | Añade el coco, el tamarindo, el azúcar y la ralladura de la lima. Cocina 10 minutos, removiendo, hasta que la salsa esté oscura y se pegue a la carne. Retira la canela y el anís estrellado.
+@ Reheat gently with {3 tbsp} water until steaming all through. Serve with the lime cut into wedges. | Recalienta a fuego suave con {3 tbsp} de agua hasta que humee por completo. Sírvelo con la lima en gajos.
++ Cucumber slices | Rodajas de pepino
+
+=== chickennoodle | 6c9c594c | soup | Chicken noodle soup | Sopa de pollo con fideos
+500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+120 | 1 | 3 | Onion | Cebolla
+200 | 2 | 3 | Carrots | Zanahorias | carrot
+80 | 2 stick | 3 | Celery | Apio
+8 | 2 clove | 3 | Garlic | Ajo
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+1400 | 1400 ml | 7 | Chicken stock | Caldo de pollo
+4 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+160 | 160 g e | 5 | Dried egg noodles | Fideos de huevo secos | egg noodles, dry
+10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 15+0 2,3,4,5,6 | Dice the onion, carrots and celery and crush the garlic. Cook them in the oil in a large pot over low heat for 8 minutes, until soft but still pale. | Corta en dados la cebolla, las zanahorias y el apio y maja el ajo. Cocínalos en el aceite en una olla grande a fuego bajo 8 minutos, hasta que estén blandos pero sin color.
+> 2+25 1,7,8,9 | Pour in the stock and bring it to a simmer. Add the whole pieces of chicken, the salt and pepper and simmer gently for 25 minutes, until the chicken is at least 75 °C inside. | Vierte el caldo y llévalo a un hervor suave. Añade el pollo en piezas enteras, la sal y la pimienta y cuece a fuego suave 25 minutos, hasta que el pollo esté al menos a 75 °C por dentro.
+> 5+0 | Lift out the chicken, pull it apart with two forks and put it back in the soup. | Saca el pollo, desmenúzalo con dos tenedores y devuélvelo a la sopa.
+@ Bring the soup to the boil. Cook the noodles in a separate pan of salted water, as the packet says, drain them and share them out. Pour the soup over, chopped parsley on top. | Lleva la sopa a ebullición. Cuece los fideos aparte en agua con sal, según el paquete, escúrrelos y repártelos. Vierte la sopa encima y añade perejil picado.
+! Keep the noodles out of the box: in the soup they swell and drink it up. | No guardes los fideos en la sopa: se hinchan y se beben el caldo.
+
+=== vindaloo | 8270356f | handi | Pork vindaloo | Vindaloo de cerdo | fz60
+700 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
+24 | 6 clove | 3 | Garlic | Ajo
+16 | 4 cm | 3 | Ginger | Jengibre
+60 | 4 tbsp p | 6 | Cider vinegar | Vinagre de sidra
+6 | 3 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+1.5 | 1 tsp p | 6 | Chilli flakes | Copos de chile
+4 | 2 tsp p | 6 | Ground cumin | Comino molido | cumin
+2 | 1 tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+0.4 | 4 pc p | 6 | Cloves | Clavos de olor | cloves
+1 | ½ tsp p | 6 | Black pepper | Pimienta negra
+8 | 2 tsp p | 5 | Brown sugar | Azúcar moreno
+7 | 1¼ tsp p | 6 | Salt | Sal
+240 | 2 | 3 | Onions | Cebollas | onion
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+200 | 2 | 3 | Tomatoes | Tomates | tomatoes
+> 12+30 1,2,3,4,5,6,7,8,9,10,11,12,13 | Blend the garlic, ginger, vinegar, all the spices, the sugar and salt to a paste. Cut the pork into 3 cm pieces, mix it with the paste and leave it in the fridge for 30 minutes, or overnight. | Tritura el ajo, el jengibre, el vinagre, todas las especias, el azúcar y la sal hasta tener una pasta. Corta el cerdo en trozos de 3 cm, mézclalo con la pasta y déjalo en la nevera 30 minutos, o toda la noche.
+> 14+0 ~ 14,15 | Slice the onions and cook them in the oil in a heavy pot over medium heat for 12 minutes, until deep golden. | Corta las cebollas en láminas y cocínalas en el aceite en una olla gruesa a fuego medio 12 minutos, hasta que estén bien doradas.
+> 9+0 1 | Add the pork with all its paste and fry for 8 minutes, stirring, until the raw smell of the garlic is gone. | Añade el cerdo con toda su pasta y fríe 8 minutos, removiendo, hasta que el ajo deje de oler a crudo.
+> 3+90 16 | Chop the tomatoes and add them with {200 ml} water. Cover and simmer gently for 1½ hours, until the pork is tender. Boil without the lid at the end if the sauce is thin. | Trocea los tomates y añádelos con {200 ml} de agua. Tapa y cuece a fuego suave 1 hora y media, hasta que el cerdo esté tierno. Si la salsa queda ligera, hierve sin tapa al final.
+@ Cover and reheat gently until steaming all through. | Tapa y recalienta a fuego suave hasta que humee por completo.
+! Hot. Leave out the chilli flakes for a mild one. It is better on the second day. | Pica. Sin los copos de chile queda suave. Está mejor al segundo día.
+
+=== korma | dbd21666 | handi | Chicken korma | Korma de pollo | fz60
+600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+120 | 120 g | 2 | Plain yoghurt | Yogur natural | yoghurt
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+7 | 1¼ tsp p | 6 | Salt | Sal
+50 | 50 g | 5 | Cashew nuts, unsalted | Anacardos sin sal | cashew nuts
+240 | 2 | 3 | Onions | Cebollas | onion
+30 | 2 tbsp | 2 | Ghee or butter | Ghee o mantequilla | ghee
+1.2 | 4 pc | 6 | Green cardamom pods | Vainas de cardamomo verde | cardamom pods
+3 | 1 pc p | 6 | Cinnamon stick | Rama de canela
+0.3 | 3 pc p | 6 | Cloves | Clavos de olor | cloves
+4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+80 | 80 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+2 | 1 tsp p | 6 | Garam masala | Garam masala
+15 | 2 tbsp e | 5 | Flaked almonds | Almendras laminadas | almonds
+> 10+0 1,2,3,4,5 | Cut the chicken into 3 cm pieces. Mix it with the yoghurt, grated garlic and ginger and the salt and put it in the fridge. | Corta el pollo en trozos de 3 cm. Mézclalo con el yogur, el ajo y el jengibre rallados y la sal y mételo en la nevera.
+> 14+0 6,7,8 | Pour boiling water over the cashews. Slice the onions and cook them in the ghee over medium heat for 12 minutes, until golden. | Cubre los anacardos con agua hirviendo. Corta las cebollas en láminas y cocínalas en el ghee a fuego medio 12 minutos, hasta que se doren.
+> 3+0 6,7 | Lift the onions out of the fat, drain the cashews and blend both with {150 ml} water until smooth. | Saca la cebolla de la grasa, escurre los anacardos y tritura ambos con {150 ml} de agua hasta que quede fino.
+> 6+0 1,9,10,11 | Let the cardamom, cinnamon and cloves sizzle in the same fat for half a minute. Add the chicken with its yoghurt and cook for 5 minutes, stirring. | Deja que el cardamomo, la canela y los clavos chisporroteen en la misma grasa medio minuto. Añade el pollo con su yogur y cocina 5 minutos, removiendo.
+> 2+20 12 | Stir in the onion paste and the ground coriander. Cover and simmer gently for 20 minutes, until the chicken is at least 75 °C inside. Stir now and then, nuts catch easily. | Añade la pasta de cebolla y el cilantro molido. Tapa y cuece a fuego suave 20 minutos, hasta que el pollo esté al menos a 75 °C por dentro. Remueve de vez en cuando: los frutos secos se agarran con facilidad.
+> 3+0 13,14 | Stir in the cream and garam masala and simmer for 2 minutes. Pick out the whole spices. | Añade la nata y el garam masala y cuece 2 minutos. Retira las especias enteras.
+@ Cover and reheat gently until steaming all through, with a splash of water if it is thick. Almonds on top. | Tapa y recalienta a fuego suave hasta que humee por completo, con un chorrito de agua si está espeso. Almendras por encima.
+
+=== shawarma | df0debec | taco | Chicken shawarma in pita | Shawarma de pollo en pan de pita | fz60
+700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+80 | 4 tbsp | 2 | Plain yoghurt | Yogur natural | yoghurt
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+16 | 4 clove | 3 | Garlic | Ajo
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+4 | 2 tsp p | 6 | Ground cumin | Comino molido | cumin
+5 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce
+2 | 1 tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+1 | ½ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+0.5 | ¼ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+9 | 1½ tsp p | 6 | Salt | Sal
+200 | 200 g | 2 | Greek yoghurt | Yogur griego
+280 | 4 e | 5 | Pita breads | Panes de pita | pita bread
+200 | 2 e | 3 | Tomatoes | Tomates | tomatoes
+100 | ½ e | 3 | Cucumber | Pepino | cucumber
+> 10+60 1,2,3,4,5,6,7,8,9,10,11 | Mix the yoghurt, two thirds of the lemon juice, three quarters of the garlic (grated), the oil, all the spices and most of the salt. Turn the chicken in it and leave it in the fridge for 1 hour, or overnight. | Mezcla el yogur, dos tercios del zumo de limón, tres cuartos del ajo (rallado), el aceite, todas las especias y casi toda la sal. Impregna bien el pollo y déjalo en la nevera 1 hora, o toda la noche.
+> 3+0 ~ 3,4,11,12 | Grate the rest of the garlic into the Greek yoghurt and stir in the rest of the lemon juice and salt. Keep the sauce in the fridge. | Ralla el resto del ajo sobre el yogur griego y mézclalo con el resto del zumo de limón y la sal. Guarda la salsa en la nevera.
+> 3+25 o220 1 | Heat the oven to 220 °C. Spread the chicken flat on a lined tray and roast it for 25 minutes, until the edges are dark and it is at least 75 °C inside. | Calienta el horno a 220 °C. Extiende el pollo en una bandeja con papel de horno y ásalo 25 minutos, hasta que los bordes estén oscuros y esté al menos a 75 °C por dentro.
+> 4+5 | Leave it for 5 minutes, then slice it thinly and mix it with the juices from the tray. | Déjalo reposar 5 minutos, córtalo en tiras finas y mézclalo con los jugos de la bandeja.
+@ Fry the chicken in a hot dry pan until steaming and crisp at the edges. Warm the pitas and fill them with the chicken, sliced tomato and cucumber and the garlic sauce. | Saltea el pollo en una sartén bien caliente sin aceite hasta que humee y tenga los bordes crujientes. Calienta los panes y rellénalos con el pollo, tomate y pepino en rodajas y la salsa de ajo.
+! Freeze only the chicken. The garlic sauce keeps for two days in the fridge. | Congela solo el pollo. La salsa de ajo aguanta dos días en la nevera.
+
+=== souvlaki | b164f23c | skewer | Greek lemon and oregano chicken (souvlaki) | Pollo griego con limón y orégano (souvlaki)
+700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+60 | 4 tbsp | 2 | Greek yoghurt | Yogur griego
+42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+8 | 2 clove | 3 | Garlic | Ajo
+2 | 2 tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
+2.5 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce
+7 | 1¼ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+300 | 3 e | 3 | Tomatoes | Tomates | tomatoes
+100 | 1 e | 3 | Red onion | Cebolla morada
+> 10+60 1,2,3,4,5,6,7,8,9 | Cut the chicken into 3 cm cubes. Mix it with the yoghurt, oil, lemon juice, crushed garlic, oregano, paprika, salt and pepper and leave it in the fridge for 1 hour, or overnight. | Corta el pollo en dados de 3 cm. Mézclalo con el yogur, el aceite, el zumo de limón, el ajo majado, el orégano, el pimentón, la sal y la pimienta y déjalo en la nevera 1 hora, o toda la noche.
+> 8+18 o230 1 | Heat the oven to 230 °C. Thread the chicken on {8} metal or soaked wooden skewers and lay them on a rack over a tray. Roast for 18 minutes, turning once, until brown and at least 75 °C inside. | Calienta el horno a 230 °C. Ensarta el pollo en {8} brochetas de metal o de madera remojada y ponlas en una rejilla sobre una bandeja. Ásalas 18 minutos, con una vuelta, hasta que estén doradas y al menos a 75 °C por dentro.
+@ Warm the skewers covered in the oven at 180 °C for about 10 minutes, until steaming, or eat them cold. Tomato wedges and thin onion rings beside them. | Calienta las brochetas tapadas en el horno a 180 °C unos 10 minutos, hasta que humeen, o cómelas frías. Acompaña con gajos de tomate y aros finos de cebolla.
+
+=== beefbarley | 1490d89d | soup | Beef and barley soup | Sopa de ternera y cebada | fz60
+400 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+120 | 1 | 3 | Onion | Cebolla
+15 | 1 tbsp p | 5 | Tomato paste | Concentrado de tomate
+1500 | 1500 ml | 7 | Beef stock | Caldo de carne
+90 | 90 g | 5 | Pearl barley | Cebada perlada
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
+200 | 2 | 3 | Carrots | Zanahorias | carrot
+200 | 2 | 3 | Parsnips | Chirivías | parsnip
+40 | 1 stick | 3 | Celery | Apio
+3 | ½ tsp p | 6 | Salt | Sal
+10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 14+0 1,2,3,4 | Cut the beef into 1.5 cm cubes and brown it well in the oil in a large pot, about 8 minutes. Add the chopped onion and cook until soft, then stir in the tomato paste for a minute. | Corta la ternera en dados de 1,5 cm y dórala bien en el aceite en una olla grande, unos 8 minutos. Añade la cebolla picada y cocina hasta que esté blanda; luego incorpora el concentrado de tomate y remueve un minuto.
+> 3+60 5,6,7,8 | Rinse the barley. Add it with the stock, thyme and bay leaves, bring to the boil and skim. Cover and simmer gently for 1 hour. | Enjuaga la cebada. Añádela con el caldo, el tomillo y el laurel, lleva a ebullición y retira la espuma. Tapa y cuece a fuego suave 1 hora.
+> 10+0 ~ 9,10,11 | Peel the carrots and parsnips and dice them and the celery 1 cm. | Pela las zanahorias y las chirivías y córtalas, junto con el apio, en dados de 1 cm.
+> 1+25 9,10,11,12 | Add the vegetables and the salt and simmer for 25 minutes, until the beef and the barley are soft. Take out the bay leaves. | Añade las verduras y la sal y cuece a fuego suave 25 minutos, hasta que la carne y la cebada estén tiernas. Retira el laurel.
+@ Reheat until it boils. The barley drinks the stock, so add a little water. Chopped parsley on top. | Recalienta hasta que hierva. La cebada absorbe el caldo, así que añade un poco de agua. Perejil picado por encima.
+
+=== shepherdspie | 0ec17440 | gyuvech | Shepherd's pie | Pastel de cordero y patata (shepherd's pie) | fz60
+500 | | 0 | Lamb mince | Carne picada de cordero | lamb mince
+160 | 1 large | 3 | Onion | Cebolla
+200 | 2 | 3 | Carrots | Zanahorias | carrot
+9 | 1 tbsp p | 5 | Flour | Harina | wheat flour
+30 | 2 tbsp p | 5 | Tomato paste | Concentrado de tomate
+16 | 1 tbsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
+300 | 300 ml | 7 | Vegetable stock | Caldo de verduras
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
+100 | | 3 | Frozen peas | Guisantes congelados | peas
+800 | 800 g | 3 | Floury potatoes | Patatas harinosas | potatoes
+30 | 2 tbsp | 2 | Butter | Mantequilla
+80 | 80 ml | 2 | Milk | Leche | milk
+7 | 1¼ tsp p | 6 | Salt | Sal
+> 10+20 10,13 | Peel the potatoes and cut them into 4 cm pieces. Cover them with cold water, add half the salt and boil for 20 minutes, until soft. | Pela las patatas y córtalas en trozos de 4 cm. Cúbrelas con agua fría, añade la mitad de la sal y cuécelas 20 minutos, hasta que estén blandas.
+> 17+0 ~ 1,2,3 | Brown the mince in a dry pan over high heat for 6 minutes and pour off most of the fat. Dice the onion and carrots, add them and cook for 8 minutes. | Dora la carne en una sartén sin aceite a fuego fuerte 6 minutos y retira casi toda la grasa. Corta en dados la cebolla y las zanahorias, añádelas y cocina 8 minutos.
+> 3+25 ~~ 4,5,6,7,8,13 | Stir in the flour and tomato paste for a minute, then the stock, Worcestershire sauce, thyme and the rest of the salt. Simmer for 25 minutes, until thick. | Añade la harina y el concentrado de tomate y remueve un minuto; luego el caldo, la salsa Worcestershire, el tomillo y el resto de la sal. Cuece a fuego suave 25 minutos, hasta que espese.
+> 5+0 ~ 10,11,12 | Drain the potatoes and let them steam dry. Mash them with the butter and the warm milk. | Escurre las patatas y deja que se sequen con su vapor. Aplástalas con la mantequilla y la leche templada.
+> 5+30 o190 9 | Heat the oven to 190 °C. Stir the peas into the meat and put it in a baking dish. Spread the mash on top, rough it up with a fork and bake for 30 minutes, until golden and 75 °C in the middle. | Calienta el horno a 190 °C. Mezcla los guisantes con la carne y ponla en una fuente. Extiende el puré por encima, ráyalo con un tenedor y hornea 30 minutos, hasta que esté dorado y a 75 °C en el centro.
+@ Warm it covered in the oven at 170 °C for about 30 minutes, or in the microwave, until steaming in the middle. | Caliéntalo tapado en el horno a 170 °C unos 30 minutos, o en el microondas, hasta que humee en el centro.
+
+=== aloogobi | 1f1daae9 | vegplate | Potato and cauliflower curry (aloo gobi) | Curri de patata y coliflor (aloo gobi)
+40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+5 | 2 tsp p | 6 | Cumin seeds | Comino en grano | cumin
+120 | 1 | 3 | Onion | Cebolla
+12 | 3 cm | 3 | Ginger | Jengibre
+5 | 1 | 3 | Green chilli | Chile verde
+200 | 2 | 3 | Tomatoes | Tomates | tomatoes
+3 | 1½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+2 | 1 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+450 | 3 | 3 | Potatoes | Patatas | potatoes
+800 | 1 | 3 | Cauliflower | Coliflor | cauliflower
+240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
+7 | 1¼ tsp p | 6 | Salt | Sal
+2 | 1 tsp p | 6 | Garam masala | Garam masala
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+10 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 10+0 1,2,3,4,5 | Chop the onion, ginger and chilli. Let the cumin seeds sizzle in the oil in a wide pan for half a minute, add the onion, ginger and chilli and cook for 6 minutes, until golden. | Pica la cebolla, el jengibre y el chile. Deja que el comino chisporrotee en el aceite en una sartén ancha medio minuto, añade la cebolla, el jengibre y el chile y cocina 6 minutos, hasta que se doren.
+> 4+0 6,7,8,9 | Add the chopped tomatoes, turmeric, ground coriander and chilli powder and cook until the tomatoes fall apart. | Añade los tomates troceados, la cúrcuma, el cilantro molido y el chile en polvo y cocina hasta que el tomate se deshaga.
+> 10+20 10,11,12,13 | Peel the potatoes and cut them into 2 cm cubes, the cauliflower into 4 cm florets. Turn them in the spices with the drained chickpeas, the salt and {150 ml} water. Cover and cook over low heat for 20 minutes, until tender. | Pela las patatas y córtalas en dados de 2 cm, y la coliflor en ramilletes de 4 cm. Mézclalas con las especias, los garbanzos escurridos, la sal y {150 ml} de agua. Tapa y cocina a fuego bajo 20 minutos, hasta que estén tiernas.
+> 5+0 14,15 | Take off the lid and fry for 4 minutes over higher heat, until the pan is dry. Stir in the garam masala and lemon juice. | Quita la tapa y saltea 4 minutos a fuego más fuerte, hasta que no quede líquido. Añade el garam masala y el zumo de limón.
+@ Warm it in a pan until steaming all through. Coriander on top. | Caliéntalo en una sartén hasta que humee por completo. Cilantro por encima.
+
+=== cauliflowercheese | d3ecfab6 | cheese | Cauliflower cheese | Coliflor gratinada con cheddar
+1000 | 1 large | 3 | Cauliflower | Coliflor | cauliflower
+45 | 3 tbsp | 2 | Butter | Mantequilla
+45 | 5 tbsp p | 5 | Flour | Harina | wheat flour
+500 | 500 ml | 2 | Milk | Leche | milk
+160 | 160 g | 2 | Mature cheddar, grated | Queso cheddar curado rallado | cheddar
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+4 | ¾ tsp p | 6 | Salt | Sal
+25 | 4 tbsp | 5 | Breadcrumbs | Pan rallado
+> 6+4 1 | Cut the cauliflower into 4 cm florets and slice the stalk. Boil them in salted water for 4 minutes, drain very well and let them steam dry. | Corta la coliflor en ramilletes de 4 cm y el tallo en láminas. Cuécelos en agua con sal 4 minutos, escúrrelos muy bien y deja que se sequen con su vapor.
+> 9+0 2,3,4 | Melt the butter, stir in the flour for a minute, then whisk in the milk little by little. Simmer for 5 minutes, stirring, until thick. | Derrite la mantequilla, añade la harina y remueve un minuto; luego vierte la leche poco a poco, batiendo. Cuece a fuego suave 5 minutos, removiendo, hasta que espese.
+> 2+0 5,6,7,8 | Off the heat stir in three quarters of the cheese, the mustard, nutmeg and salt. | Fuera del fuego añade tres cuartos del queso, la mostaza, la nuez moscada y la sal.
+> 4+25 o200 1,5,9 | Heat the oven to 200 °C. Turn the cauliflower in the sauce in a baking dish, top with the breadcrumbs and the rest of the cheese and bake for 25 minutes, until brown and bubbling. | Calienta el horno a 200 °C. Mezcla la coliflor con la salsa en una fuente, cubre con el pan rallado y el resto del queso y hornea 25 minutos, hasta que esté dorada y burbujee.
+@ Warm it in the oven at 180 °C for about 20 minutes, until bubbling at the edge and hot in the middle. | Caliéntala en el horno a 180 °C unos 20 minutos, hasta que burbujee en los bordes y esté caliente en el centro.
++ Roast chicken or sausages, if you eat meat | Pollo asado o salchichas, si comes carne
+
+=== giouvetsi | f142877f | pasta | Greek chicken and orzo bake (giouvetsi) | Pollo griego al horno con orzo (giouvetsi)
+600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+120 | 1 | 3 | Onion | Cebolla
+12 | 3 clove | 3 | Garlic | Ajo
+25 | 1½ tbsp p | 5 | Tomato paste | Concentrado de tomate
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+3 | 1 pc p | 6 | Cinnamon stick | Rama de canela
+1 | ½ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
+0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
+6 | 1 tsp p | 6 | Salt | Sal
+700 | 700 ml | 7 | Chicken stock | Caldo de pollo
+260 | 260 g | 5 | Orzo pasta | Orzo (pasta con forma de arroz) | orzo
+40 | 40 g | 2 | Parmesan, grated | Parmesano rallado | parmesan
+> 10+0 1,2 | Cut each piece of chicken into three. Brown it in the oil in an ovenproof pot for 6 minutes. | Corta cada contramuslo en tres trozos. Dóralos en el aceite en una olla apta para horno 6 minutos.
+> 8+0 3,4,5 | Add the chopped onion and garlic and cook for 5 minutes, then stir in the tomato paste for a minute. | Añade la cebolla y el ajo picados y cocina 5 minutos; luego incorpora el concentrado de tomate y remueve un minuto.
+> 2+15 6,7,8,9,10 | Add the tomatoes, cinnamon, allspice, bay leaves and salt. Cover and simmer for 15 minutes. | Añade el tomate, la canela, la pimienta de Jamaica, el laurel y la sal. Tapa y cuece a fuego suave 15 minutos.
+> 3+30 o180 11,12 | Heat the oven to 180 °C. Stir in the hot stock and the orzo. Bake without a lid for 30 minutes, stirring once, until the orzo is soft and the chicken is at least 75 °C inside. | Calienta el horno a 180 °C. Añade el caldo caliente y el orzo. Hornea sin tapa 30 minutos, removiendo una vez, hasta que el orzo esté tierno y el pollo al menos a 75 °C por dentro.
+> 1+3 13 | Take out the cinnamon and bay leaves, scatter the cheese on top and put it back in the oven for 3 minutes. | Retira la canela y el laurel, reparte el queso por encima y vuelve a meterlo en el horno 3 minutos.
+@ Loosen it with a splash of hot stock or water and reheat, covered, until steaming all through. | Suéltalo con un chorrito de caldo o agua caliente y recaliéntalo tapado hasta que humee por completo.
+
+=== gnocchibake | 22c4c1f2 | pasta | Baked gnocchi with tomato and mozzarella | Ñoquis al horno con tomate y mozzarella
+56 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+12 | 3 clove | 3 | Garlic | Ajo
+800 | 2 can | 5 | Chopped tomatoes | Tomate troceado
+5 | 1 tsp p | 6 | Salt | Sal
+4 | 8 leaf | 4 | Basil | Albahaca | basil, fresh
+800 | 800 g | 5 | Potato gnocchi | Ñoquis de patata | potato gnocchi +3
+250 | 2 | 2 | Mozzarella | Mozzarella
+40 | 40 g | 2 | Vegetarian hard cheese, grated | Queso curado vegetariano rallado | Vegetarian hard cheese (Parmesan-style)
+> 4+20 1,2,3,4,5 | Slice the garlic and warm it in the oil for a minute. Add the tomatoes and salt and simmer for 20 minutes, until thick. Tear in the basil. | Corta el ajo en láminas y caliéntalo en el aceite un minuto. Añade el tomate y la sal y cuece a fuego suave 20 minutos, hasta que espese. Añade la albahaca troceada.
+> 4+0 ~ 7 | Dice the mozzarella and leave it to drain in a sieve in the fridge. | Corta la mozzarella en dados y déjala escurrir en un colador en la nevera.
+> 6+0 6 | Boil the gnocchi in salted water until they float, 2 minutes at most, and drain them. | Cuece los ñoquis en agua con sal hasta que floten, 2 minutos como mucho, y escúrrelos.
+> 3+20 o200 7,8 | Heat the oven to 200 °C. Mix the gnocchi with the sauce in a baking dish, scatter both cheeses on top and bake for 20 minutes, until bubbling and golden. | Calienta el horno a 200 °C. Mezcla los ñoquis con la salsa en una fuente, reparte los dos quesos por encima y hornea 20 minutos, hasta que burbujee y se dore.
+@ Warm it covered in the oven at 180 °C for about 20 minutes, or in the microwave, until steaming in the middle. | Caliéntalo tapado en el horno a 180 °C unos 20 minutos, o en el microondas, hasta que humee en el centro.
+! Many shop gnocchi contain egg. Read the label. | Muchos ñoquis comprados llevan huevo. Lee la etiqueta.
+
+%% @breakfast
+
+=== babaganoush | 43fc74fc | aubergine | Smoky aubergine dip (baba ganoush) | Crema de berenjena asada (baba ganoush)
+900 | 3 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
+64 | 4 tbsp | 5 | Tahini | Tahini
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+4 | 1 clove | 3 | Garlic | Ajo
+28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+1 | ½ tsp p | 6 | Ground cumin | Comino molido | cumin
+5 | 1 tsp p | 6 | Salt | Sal
+10 | 1 bunch e | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 2+45 o230 1 | Heat the oven to 230 °C. Prick the aubergines all over with a fork and roast them whole on a tray for 45 minutes, until the skin is black in places and they collapse. | Calienta el horno a 230 °C. Pincha las berenjenas por todas partes con un tenedor y ásalas enteras en una bandeja 45 minutos, hasta que la piel se ennegrezca en algunas zonas y se hundan.
+> 5+15 | Cut them open, scoop out the flesh and leave it to drain in a sieve for 15 minutes. | Ábrelas, saca la pulpa y déjala escurrir en un colador 15 minutos.
+> 5+0 2,3,4,5,6,7 | Chop the flesh finely and beat it with the tahini, lemon juice, grated garlic, oil, cumin and salt until creamy. Put it in the fridge. | Pica fina la pulpa y bátela con el tahini, el zumo de limón, el ajo rallado, el aceite, el comino y la sal hasta que quede cremosa. Métela en la nevera.
+@ Straight from the fridge with chopped parsley on top. | Directa de la nevera con perejil picado por encima.
++ Warm pita, raw vegetables | Pan de pita caliente, verduras crudas
+! Do not freeze it, it turns watery. | No la congeles: suelta agua.
+
+=== muhammara | d17f8eee | sauce | Red pepper and walnut dip (muhammara) | Crema de pimiento asado y nueces (muhammara)
+80 | 80 g | 5 | Walnuts | Nueces
+400 | 2 | 5 | Roasted red peppers, drained | Pimientos asados en conserva, escurridos | roasted red peppers
+20 | 3 tbsp | 5 | Breadcrumbs | Pan rallado
+4 | 1 clove | 3 | Garlic | Ajo
+42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
+20 | 1 tbsp | 5 | Pomegranate molasses | Melaza de granada | pomegranate molasses
+1 | ½ tsp p | 6 | Chilli flakes | Copos de chile
+1 | ½ tsp p | 6 | Ground cumin | Comino molido | cumin
+3 | ½ tsp p | 6 | Salt | Sal
+> 1+8 o160 1 | Toast the walnuts on a tray at 160 °C for 8 minutes and let them cool. | Tuesta las nueces en una bandeja a 160 °C 8 minutos y deja que se enfríen.
+> 5+0 1,2,3,4,5,6,7,8,9,10 | Blend the walnuts, breadcrumbs and garlic to crumbs. Pat the peppers dry, add them with everything else and blend to a thick paste. Put it in the fridge. | Tritura las nueces, el pan rallado y el ajo hasta tener migas. Seca los pimientos, añádelos con todo lo demás y tritura hasta tener una pasta espesa. Métela en la nevera.
+@ Take it out of the fridge 15 minutes before, the flavour opens up. | Sácala de la nevera 15 minutos antes: gana sabor.
++ Bread, grilled chicken, a sandwich with feta | Pan, pollo a la plancha, un bocadillo con feta
+
+=== bulgurpilaf | 64333b8a | rice | Tomato bulgur with chickpeas | Bulgur con tomate y garbanzos
+120 | 1 | 3 | Onion | Cebolla
+120 | 1 | 3 | Green pepper | Pimiento verde | green pepper
+42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
+30 | 2 tbsp p | 5 | Tomato paste | Concentrado de tomate
+2.5 | 1 tsp p | 6 | Sweet paprika | Pimentón dulce
+200 | 2 | 3 | Tomatoes | Tomates | tomatoes
+250 | 250 g | 5 | Bulgur, medium or coarse | Bulgur medio o grueso | bulgur
+240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
+450 | 450 ml | 7 | Vegetable stock | Caldo de verduras
+3 | ½ tsp p | 6 | Salt | Sal
+> 10+0 1,2,3,4,5 | Chop the onion and pepper and cook them in the oil for 6 minutes, until soft. Stir in the tomato paste and paprika for a minute. | Pica la cebolla y el pimiento y cocínalos en el aceite 6 minutos, hasta que estén blandos. Añade el concentrado de tomate y el pimentón y remueve un minuto.
+> 5+12 6,7,8,9,10 | Grate the tomatoes and cook them for 2 minutes. Add the bulgur, the drained chickpeas, the hot stock and salt. Cover and cook over low heat for 12 minutes, until the liquid is gone. | Ralla los tomates y cocínalos 2 minutos. Añade el bulgur, los garbanzos escurridos, el caldo caliente y la sal. Tapa y cocina a fuego bajo 12 minutos, hasta que no quede líquido.
+> 1+10 | Take it off the heat, put a clean cloth under the lid and leave it for 10 minutes. Loosen it with a fork. | Retíralo del fuego, pon un paño limpio debajo de la tapa y déjalo 10 minutos. Suéltalo con un tenedor.
+@ Eat it cold with a squeeze of lemon, or warm it covered until steaming. | Cómelo frío con un chorrito de limón, o caliéntalo tapado hasta que humee.
++ Yoghurt, cucumber, olives | Yogur, pepino, aceitunas
+! Spread it on a tray to cool and put it in the fridge within an hour. | Extiéndelo en una bandeja para que se enfríe y mételo en la nevera antes de una hora.
+
+%% @sweet
+
+=== cremecaramel | 83ba7518 | platedsweet | Crème caramel | Flan de huevo
+130 | 10 tbsp p | 5 | Sugar | Azúcar
+400 | 400 ml | 2 | Milk | Leche | milk
+150 | 3 | 2 | Eggs | Huevos
+18 | 1 | 2 | Egg yolk | Yema de huevo | egg yolk
+4 | 1 tsp p | 5 | Vanilla extract | Extracto de vainilla | vanilla extract
+> 8+0 1 | Melt two thirds of the sugar with {2 tbsp} water in a small pan and boil without stirring until deep amber. Pour it at once into {4} ramekins. Careful, caramel burns badly. | Funde dos tercios del azúcar con {2 tbsp} de agua en un cazo pequeño y hierve sin remover hasta que tenga un color ámbar oscuro. Repártelo enseguida en {4} flaneras. Cuidado: el caramelo quema mucho.
+> 6+0 1,2,3,4,5 | Warm the milk until it steams. Whisk the eggs, yolk, vanilla and the rest of the sugar without making foam. Pour in the milk, stirring, and strain it into the ramekins. | Calienta la leche hasta que humee. Mezcla los huevos, la yema, la vainilla y el resto del azúcar sin hacer espuma. Vierte la leche removiendo y cuela la mezcla sobre las flaneras.
+> 3+40 o150 | Heat the oven to 150 °C. Stand the ramekins in a deep dish, pour hot water halfway up their sides and bake for 40 minutes, until set with a slight wobble, 80 °C in the middle. | Calienta el horno a 150 °C. Pon las flaneras en una fuente honda, vierte agua caliente hasta la mitad de su altura y hornea 40 minutos, hasta que cuajen y tiemblen un poco, a 80 °C en el centro.
+> 1+0 | Let them cool, cover them and leave them in the fridge for at least 6 hours. | Deja que se enfríen, tápalos y déjalos en la nevera al menos 6 horas.
+@ Run a knife round the edge and turn them out onto plates. | Pasa un cuchillo por el borde y desmóldalos en los platos.
+! Do not freeze them. | No los congeles.
+
+=== lemontart | 274e7dc3 | cake | Lemon tart | Tarta de limón
+160 | 160 g | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
+100 | 2 | 2 | Eggs | Huevos
+90 | 7 tbsp p | 5 | Sugar | Azúcar
+70 | 2 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
+60 | 4 tbsp | 2 | Butter | Mantequilla
+> 5+15 o190 1 | Heat the oven to 190 °C. Line an 18 cm tin with the pastry for 4 portions and prick the base. Cover it with baking paper and dry beans and bake for 15 minutes. | Calienta el horno a 190 °C. Forra con la masa un molde de 18 cm para 4 raciones y pincha el fondo. Cúbrelo con papel de horno y legumbres secas y hornea 15 minutos.
+> 1+12 o190 | Take out the paper and beans and bake for 12 minutes more, until golden and dry. This pastry is not baked again. | Quita el papel y las legumbres y hornea 12 minutos más, hasta que esté dorada y seca. Esta masa no vuelve al horno.
+> 12+0 ~ 2,3,4 | Whisk the eggs, sugar, lemon zest and juice in a bowl over a pan of simmering water, stirring all the time, for about 10 minutes, until as thick as custard, 82 °C. | Bate los huevos, el azúcar, la ralladura y el zumo de limón en un bol sobre un cazo con agua a hervor suave, sin dejar de remover, unos 10 minutos, hasta que espese como unas natillas, a 82 °C.
+> 4+0 5 | Take it off the heat, leave it until just warm and whisk in the butter bit by bit. Pour it into the pastry case and leave it in the fridge for at least 4 hours. | Retíralo del fuego, deja que se temple e incorpora la mantequilla poco a poco, batiendo. Viértelo en la base y déjala en la nevera al menos 4 horas.
+@ Straight from the fridge. Cut it with a hot dry knife. | Recién sacada de la nevera. Córtala con un cuchillo caliente y seco.
++ Raspberries, whipped cream | Frambuesas, nata montada
+! Do not freeze it, the filling splits. | No la congeles: el relleno se corta.
+
+=== cantucci | 5ec75f38 | coffee | Cantucci, almond biscuits baked twice | Cantucci, galletas de almendra horneadas dos veces
+60 | 60 g | 5 | Blanched almonds | Almendras peladas | almonds
+120 | 120 g p | 5 | Flour | Harina | wheat flour
+65 | 5 tbsp p | 5 | Sugar | Azúcar
+2 | ½ tsp p | 5 | Baking powder | Levadura química | baking powder
+0.5 | 1 pinch p | 6 | Salt | Sal
+50 | 1 | 2 | Egg | Huevo | eggs
+2 | 1 tsp | 3 | Lemon zest | Ralladura de limón | lemon zest
+> 8+0 1,2,3,4,5,6,7 | Heat the oven to 180 °C. Mix the flour, sugar, baking powder, salt and zest. Work in the egg, then the whole almonds. The dough is firm and a little sticky. | Calienta el horno a 180 °C. Mezcla la harina, el azúcar, la levadura, la sal y la ralladura. Incorpora el huevo y luego las almendras enteras. La masa queda firme y un poco pegajosa.
+> 3+22 o180 | With wet hands shape a log about 4 cm wide on a lined tray, two logs for 8 portions. Bake for 22 minutes, until golden. | Con las manos mojadas forma un rollo de unos 4 cm de ancho en una bandeja con papel de horno, dos rollos para 8 raciones. Hornea 22 minutos, hasta que se dore.
+> 4+10 | Leave it for 10 minutes. Cut it at an angle into slices 1 cm thick with a bread knife. | Déjalo 10 minutos. Córtalo en diagonal en rodajas de 1 cm con un cuchillo de pan.
+> 1+12 o150 | Lay the slices flat and bake them at 150 °C for 12 minutes, until dry. They harden as they cool. | Pon las rodajas planas y hornéalas a 150 °C 12 minutos, hasta que estén secas. Se endurecen al enfriarse.
+@ Three or four biscuits for each person, to dip in coffee. | Tres o cuatro galletas por persona, para mojar en el café.
+! They keep in a closed tin at room temperature. Hard biscuits with whole nuts are not for children under five. | Se guardan en una lata cerrada a temperatura ambiente. Las galletas duras con frutos secos enteros no son para menores de cinco años.
+
+=== pumpkinpie | db31247b | cake | Pumpkin pie | Tarta de calabaza especiada
+350 | | 3 | Pumpkin or butternut squash, peeled | Calabaza pelada | pumpkin
+160 | 160 g | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
+100 | 2 | 2 | Eggs | Huevos
+120 | 120 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+60 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno
+2 | 1 tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
+1 | ½ tsp p | 6 | Ground ginger | Jengibre molido | ground ginger
+0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 6+30 o190 1 | Heat the oven to 190 °C. Cut the pumpkin into 3 cm cubes and roast it on a lined tray for 30 minutes, until soft and dry at the edges. | Calienta el horno a 190 °C. Corta la calabaza en dados de 3 cm y ásala en una bandeja con papel de horno 30 minutos, hasta que esté blanda y con los bordes secos.
+> 5+15 ~ o190 2 | Line an 18 cm tin with the pastry for 4 portions and prick the base. Cover it with baking paper and dry beans and bake for 15 minutes. Take them out and bake until the base is dry. | Forra con la masa un molde de 18 cm para 4 raciones y pincha el fondo. Cúbrelo con papel de horno y legumbres secas y hornea 15 minutos. Quítalos y hornea hasta que el fondo esté seco.
+> 5+0 1,3,4,5,6,7,8,9 | Blend the pumpkin until smooth. Blend in the eggs, cream, sugar, cinnamon, ginger, nutmeg and salt. | Tritura la calabaza hasta que quede fina. Añade los huevos, la nata, el azúcar, la canela, el jengibre, la nuez moscada y la sal y vuelve a triturar.
+> 1+40 o170 | Turn the oven down to 170 °C. Pour the filling into the case and bake for 40 minutes, until set with a slight wobble, at least 75 °C in the middle. | Baja el horno a 170 °C. Vierte el relleno en la base y hornea 40 minutos, hasta que cuaje y tiemble un poco, al menos a 75 °C en el centro.
+> 1+0 | Let it cool, then put it in the fridge within 2 hours. | Deja que se enfríe y métela en la nevera antes de 2 horas.
+@ Cold, or 15 minutes out of the fridge. | Fría, o tras 15 minutos fuera de la nevera.
++ Whipped cream | Nata montada
+
+=== flourlesscake | 542255ca | choco | Flourless chocolate cake | Tarta de chocolate sin harina
+100 | 100 g | 5 | Dark chocolate | Chocolate negro | dark chocolate +6
+70 | 5 tbsp | 2 | Butter | Mantequilla
+100 | 2 | 2 | Eggs | Huevos
+70 | 5½ tbsp p | 5 | Sugar | Azúcar
+2 | ½ tsp p | 5 | Vanilla extract | Extracto de vainilla | vanilla extract
+14 | 2 tbsp p | 5 | Cocoa powder | Cacao en polvo | cocoa powder
+0.5 | 1 pinch p | 6 | Salt | Sal
+> 4+0 1,2 | Heat the oven to 160 °C. Melt the chocolate and butter over a pan of hot water and let them cool a little. | Calienta el horno a 160 °C. Funde el chocolate y la mantequilla sobre un cazo con agua caliente y deja que se templen un poco.
+> 6+0 3,4,5 | Whisk the eggs, sugar and vanilla with a hand mixer for 5 minutes, until pale and thick. | Bate los huevos, el azúcar y la vainilla con las varillas eléctricas 5 minutos, hasta que estén pálidos y espesos.
+> 4+30 o160 6,7 | Fold in the chocolate, then the sifted cocoa and salt. Pour it into a small lined tin, 16 cm across for 4 portions, and bake for 30 minutes, until firm at the edge and at least 75 °C in the middle. | Incorpora el chocolate y luego el cacao tamizado y la sal. Vierte la masa en un molde pequeño forrado, de 16 cm para 4 raciones, y hornea 30 minutos, hasta que el borde esté firme y el centro al menos a 75 °C.
+> 1+0 | Let it cool in the tin and leave it in the fridge for at least 4 hours before you cut it. | Deja que se enfríe en el molde y déjala en la nevera al menos 4 horas antes de cortarla.
+@ At room temperature it is softer, straight from the fridge denser. | A temperatura ambiente queda más tierna; recién sacada de la nevera, más densa.
++ Raspberries, plain yoghurt | Frambuesas, yogur natural
+! For a table without gluten check that the chocolate and cocoa have no traces. | Si alguien no toma gluten, comprueba que el chocolate y el cacao no lleven trazas.

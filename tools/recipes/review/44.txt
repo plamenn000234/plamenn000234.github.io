@@ -1,0 +1,20 @@
+@@ 26ee67bb
+r 2 balls (30 g) => 1 ball (30 g)
+@@ d521e16e
+r 1 non (200 g) => 1 non (165 g)
+q Yield 1800 => 1650
+pg 165
+@@ 2b210dfe
+r 6 paniyaram (180 g) => 6 paniyaram (150 g)
+@@ 99bbb300
+r 2 sandesh (60 g) => 3 sandesh (60 g)
+@@ c06e7ea3
+r 2 koláče (170 g) => 3 koláče (170 g)
+@@ 53c99eda
+r Rice cool < 2 h; 0–4 °C 24 h => Rice cooled below 10 °C within 90 min; 0–4 °C 24 h
+@@ f19f961a
+r 1 jachnun (250 g) => 1 jachnun (150 g)
+@@ 36cf94cb
+r 1 malawach (275 g) => 1 malawach (180 g)
+@@ baf51ca4
+al+ 3 almond macaroons

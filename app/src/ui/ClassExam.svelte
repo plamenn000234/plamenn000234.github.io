@@ -8,6 +8,7 @@
   import { classExamQs, cexOf, cexStart, cexPick, cexSubmit, shuf, EXAM_PASS } from "../core/learnProgress.svelte";
   import { pushProgress, loadClasses, type Assign } from "../core/classes";
   import { withF } from "../core/region";
+  import { iso } from "../core/week";
   let { cid, a }: { cid: string; a: Assign } = $props();
   const xid = $derived(a.m.slice(2)), k = $derived(cid + ":" + xid);
   const qs = $derived(classExamQs(a.mods || [], a.n || 20, cid + ":" + xid));
@@ -21,7 +22,7 @@
   function start() { cexStart(k, a.min || 20); now = Date.now(); rev++; window.scrollTo(0, 0); }
   function pick(i: number, j: number) { cexPick(k, i, j); rev++; }
   const mmss = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-  const late = $derived(!!a.due && a.due < new Date().toISOString().slice(0, 10));
+  const late = $derived(!!a.due && a.due < iso(new Date()));
 </script>
 {#key rev}{@const e = cexOf(k)}
 <div class="xb">

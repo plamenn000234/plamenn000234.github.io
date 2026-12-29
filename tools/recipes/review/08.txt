@@ -1,0 +1,232 @@
+@@ bc39b0a1
+r To serve: 230 g per child => To serve: 300 g per child (160 g pasta, 130 g sauce)
+pg 300
+@@ 1a6bbacd
+r Portion: ≈ 180 g => Portion: ≈ 200 g
+r To serve: 1 quesadilla (180 g) => To serve: 1 quesadilla (140 g)
+r 20 g mild salsa and 20 g sour cream => 40 g mild salsa and 20 g sour cream
+pg 200
+@@ b3c509f2
+r and 5 g sprinkles => and 8 g sprinkles
+pg 112
+@@ 406b59d8
+r To serve: 200 g bravas, fried to order => To serve: 160 g potatoes, fried to order
+r Portion: 200 g => Portion: 220 g (160 g potatoes, 30 g salsa brava, 30 g alioli)
+r- 10 portions × 200 g => 10 portions
+pg 220
+@@ 406b59d8
+e 10 raciones × 200 g · Ración: 200 g => 10 raciones · Ración: 220 g (160 g de patatas, 30 g de salsa brava, 30 g de alioli)
+ed Por ración: 300 g de PATATAS, 60 g de SALSA BRAVA en cazuelita o por encima, 40 g de ALIOLI en puntos con manga. Servir al momento; sin mantener.
+e Para servir: 400 g de bravas, fritas al momento: en una cazuela caliente, 60 g de salsa brava y 30 g de alioli por encima => Para servir: 160 g de patatas, fritas al momento: en una cazuela caliente, 30 g de salsa brava y 30 g de alioli por encima
+@@ 58a1edef
+r- Finish with the basil leaves. Cut into 6–8 pieces. Serve at ≥63 °C. => To serve: 1 pizza (450 g) finished with the basil leaves and cut into 6–8 pieces on a warm plate; serve at ≥ 63 °C.
+@@ 27736c39
+r- Cut into 6–8 pieces. Serve at ≥63 °C. => To serve: 1 pizza (420 g) cut into 6–8 pieces on a warm plate; serve at ≥ 63 °C.
+@@ 60d0c5bb
+r- Cut into 6–8 pieces. Serve at ≥63 °C. => To serve: 1 pizza (470 g) cut into 6–8 pieces on a warm plate; serve at ≥ 63 °C.
+@@ 81296eae
+r- Finish with the olive oil and serve immediately on a chilled plate. => To serve: 180 g on a chilled plate, finished with the olive oil; serve immediately.
+@@ e52c4837
+w herb butter
+@@ 46a21cc3
+r To serve: 2 fish cakes (110 g) on a warm plate: 30 g tartare sauce => To serve: 2 fish cakes (220 g) on a warm plate: 40 g tartare sauce
+r 10 portions × 2 + 40 g sauce => 10 portions · Portion: 260 g (2 cakes, 40 g sauce)
+pg 260
+@@ 2600acb2
+r Portion: 180 g raw → ≈ 150 g + 120 g sauce => Portion: 270 g (150 g pork from 180 g raw, 120 g sauce)
+r To serve: 180 g pork medallions => To serve: 150 g pork medallions
+pg 270
+@@ d3812ed3
+r To serve: 3 cutlets => To serve: 4 cutlets
+@@ fd8ac00f
+r 24 g black truffle butter => 20 g black truffle butter
+@@ 14956b01
+r- 1 chicken · Cooked weight ≈ 1150 g with bone => 3 chickens × 1650 g · Cooked weight ≈ 1150 g each with bone
+r- For 1 chicken => For 3 chickens
+r To serve: 300 g chicken (1/4) on a warm plate: 40 ml jus => To serve: 280 g chicken (1/4) on a warm plate: 20 g jus
+@@ ecf36333
+r- For 1 chicken ≈ 1.4 kg => For 3 chickens ≈ 1.4 kg each
+r- 1 chicken · Cooked weight ≈ 1000 g with bone => 3 chickens × 1400 g · Cooked weight ≈ 1000 g each with bone
+@@ 32af25cb
+r- To use: portion 190 g; label with name, date and use-by. => To serve: 190 g chicken per portion, sliced across the grain, on a warm plate; serve at once.
+@@ 8c997d8d
+r- To use: portion 250 g; label with name, date and use-by. => To serve: 250 g wings per portion on a warm plate with a finger bowl; serve at once.
+@@ 280f5e64
+n 21
+r 27 portions per batch of ≈ 1340 g => 21 portions per batch of ≈ 1050 g drained
+@@ 2a1ad828
+n 21
+r 28 portions per batch of ≈ 1400 g => 21 portions per batch of ≈ 1050 g drained
+@@ ba2b56ee
+r- To use: 174 g per portion, 10 portions per batch of ≈ 1740 g => To use: 174 g for 1 kg of lamb; the batch of ≈ 1740 g coats 10 kg
+@@ c7ccfdfc
+r about 800 g fish => about 1 kg fish
+@@ e768f068
+r about 800 g fish => about 1 kg fish
+@@ 1f4276c0
+r about 800 g fish => about 1 kg fish
+@@ 0bdacb52
+r To use: 140 g per portion, 14 portions per batch of ≈ 2000 g; label with name, date and use-by. => To serve: 1 slice (140 g) at room temperature on a dessert plate.
+@@ d0fa43e8
+r To use: 95 g per portion, 12 portions per batch of ≈ 1150 g; label with name, date and use-by. => To serve: 1 slice (95 g) at room temperature on a dessert plate.
+@@ 6fd20b64
+r To use: 125 g per portion, 12 portions per batch of ≈ 1500 g; label with name, date and use-by. => To serve: 1 slice (125 g) at 4–8 °C on a dessert plate, dusted with icing sugar.
+@@ 10eb5ab2
+r To use: 75 g per portion, 12 portions per batch of ≈ 900 g; label with name, date and use-by. => To serve: 75 g per portion in a glass or as a quenelle, at 4–8 °C.
+@@ dd783cfb
+r To use: portion 250 g; label with name, date and use-by. => To serve: 250 g in a warm bowl, above 63 °C.
+@@ 808ddb5c
+r To use: 100 g per portion, 20 portions per batch of ≈ 2200 g; label with name, date and use-by. => To serve: 1 slice (100 g) at 8–10 °C on a cold plate, cut with a hot knife.
+@@ 51192df1
+r To use: 110 g per portion, 28 portions per batch of ≈ 3150 g; label with name, date and use-by. => To serve: 1 slice (110 g) at room temperature on a dessert plate.
+@@ 7a256c08
+r To use: 75 g per portion, 20 portions per batch of ≈ 1600 g; label with name, date and use-by. => To serve: 1 slice (75 g) at 8–10 °C on a cold plate.
+@@ 6f9e92cc
+r To use: 80 g per portion, 24 portions per batch of ≈ 1900 g; label with name, date and use-by. => To serve: 80 g per portion, warm or at room temperature, cut into squares.
+@@ 0bdacb52
+e Para usar: tanda ≈ 140 g; etiquetar con nombre, fecha y fecha de caducidad. => Para servir: 1 porción (140 g) a temperatura ambiente en plato de postre.
+@@ 10eb5ab2
+e Para usar: 75 g por ración, 12 raciones por tanda de ≈ 900 g; etiquetar con nombre, fecha y fecha de caducidad. => Para servir: 75 g por ración en copa o en quenelle, a 4–8 °C.
+@@ 808ddb5c
+e Para usar: 100 g por ración, 20 raciones por tanda de ≈ 2200 g; etiquetar con nombre, fecha y fecha de caducidad. => Para servir: 1 loncha (100 g) a 8–10 °C en plato frío, cortada con cuchillo caliente.
+@@ 51192df1
+e Para usar: 110 g por ración, 28 raciones por tanda de ≈ 3150 g; etiquetar con nombre, fecha y fecha de caducidad. => Para servir: 1 porción (110 g) a temperatura ambiente en plato de postre.
+@@ 6f9e92cc
+e Para usar: 80 g por ración, 24 raciones por tanda de ≈ 1900 g; etiquetar con nombre, fecha y fecha de caducidad. => Para servir: 80 g por ración, tibia o a temperatura ambiente, cortada en cuadrados.
+@@ aca4ee6e
+r about 800 g fish => about 1 kg fish
+@@ a4609cb1
+r- To use: 327 g per portion, 10 portions per batch of ≈ 3270 g => To use: 327 g for 1 kg of lamb; the batch of ≈ 3270 g coats 10 kg
+@@ 51dc6d5b
+r To serve: 4 rolls (120 g) => To serve: 3 rolls (120 g)
+@@ aa33d0b5
+r- To use: portion 140 g; label with name, date and use-by. => To serve: 1 patty (140 g) per portion in a burger bun or on a warm plate; serve at once.
+@@ aca4ee6e
+e cubre unos 800 g de pescado => cubre 1 kg de pescado
+@@ 464aa720
+r- To use: portion 140 g; label with name, date and use-by. => To serve: 1 patty (140 g) per portion in a burger bun or on a warm plate; serve at once.
+@@ 0c385889
+r- Hold at 50–55 °C in a bain-marie for max. 2 h => Hold at 55–60 °C in a bain-marie for max. 1 h
+@@ 59ce7212
+r hold at 60 °C max 1 h => hold at 63–65 °C max 2 h
+@@ bd67f0d0
+n* 11
+pg 190
+r 1 batch ≈ 1100 g (11 × 100 g) => ≈ 1800 g base · 11 portions
+r Portion: 100 g => Portion: 190 g finished sauce (160 g base)
+r- ≈ 1100 g finished => ≈ 2100 g finished
+r 100 g per portion, 18 portions per batch of ≈ 1800 g => 190 g per portion, 11 portions per batch
+@@ 5a911a74
+r- Batch · 16 pcs × 80 g => Batch · 32 pcs × 80 g
+r Shape 16 patties of 80 g => Shape 32 patties of 80 g
+@@ 3ad9c04d
+r- 40 g pomme purée; core 75 °C, serve at once => 60 g asparagus, 90 g pommes purée; serve at once
+pg 340
+r Portion: ≈ 300 g => Portion: ≈ 340 g
+r- To serve: 300 g plate => To serve: 340 g plate
+@@ bc8cdc58
+r- To serve: 290 g velouté in a warm bowl: 20 g whipped feta quenelle, 1 g dill, 2 g olive oil => To serve: 250 g velouté in a warm bowl: 30 g whipped feta, 5 g walnuts, 3 g herb oil, 2 g micro greens
+@@ ad9dc5b0
+r Portion: ≈ 45 g => Portion: ≈ 65 g
+r To serve: 3 gougères (45 g) => To serve: 3 gougères (65 g)
+pg 65
+@@ 500d2f48
+r- 10 g coconut cream swirl, 1 lime wedge, 1 g coriander => 5 g chilli oil and 8 g toasted pumpkin seeds
+@@ 751cbd63
+r Portion: ≈ 300 g => Portion: ≈ 225 g
+r- To serve: 300 g plate: 75 g pink loin, 1 pressed shoulder square, 40 g purée, 40 ml jus => To serve: 225 g plate: 75 g pink loin, 1 pressed shoulder square (75 g), 50 g smoked aubergine, 25 g salsa verde
+pg 225
+@@ 3958992b
+r Portion: ≈ 40 g => Portion: 2 cones ≈ 75 g
+r To serve: 1 cone (40 g) stood in a holder => To serve: 2 cones (75 g) stood in a holder
+pg 75
+@@ aa3832e2
+r Portion: ≈ 170 g => Portion: ≈ 210 g
+r with 20 g caramel => with 30 g caramel
+pg 210
+@@ fd9563d3
+r To serve: 250 g spring vegetables in a warm bowl, 80 g hot nage => To serve: 160 g spring vegetables in a warm bowl, 90 g hot nage
+@@ a5a2efd4
+r To serve: 1 pair of kippers (300 g with butter) => To serve: 1 kipper (≈ 240 g with butter)
+@@ d58946fc
+q Yield 5500 => 4500
+r Portion: ≈ 450 g => Portion: ≈ 590 g (450 g gumbo, 140 g rice)
+r- To serve: 300 g gumbo over 150 g white rice in a warm bowl: 2 g spring onion, 1 g filé; => To serve: 450 g gumbo over 140 g white rice in a warm bowl: 2 g spring onion;
+r- 130 g scoop => 140 g scoop
+pg 590
+@@ f12cfe33
+r- (40 rounds) => (50 rounds)
+r To serve: 6 khinkali (260 g) => To serve: 5 khinkali (260 g)
+@@ 91d52ed4
+r Portion: ≈ 90 g => Portion: 4 pcs ≈ 120 g
+r To serve: 3 horns (90 g) => To serve: 4 horns (120 g)
+pg 120
+@@ a8f21dd9
+r To serve: 300 g per portion => To serve: 380 g per portion
+pg 380
+@@ 2b033b58
+r To serve: 220 g bacalhau à brás => To serve: 260 g bacalhau à brás
+pg 260
+@@ 794299c0
+r Portion: ≈ 260 g => Portion: 2 patties ≈ 340 g
+r To serve: 1 patty (260 g for 2 pieces) per portion => To serve: 2 patties (340 g) per portion
+pg 340
+@@ ad881bf7
+r 10 moulds × 100 g => 10 moulds × 70 g
+r Portion: ≈ 170 g => Portion: ≈ 140 g
+r To serve: 1 Mohr im Hemd (170 g with sauce) => To serve: 1 Mohr im Hemd (140 g with sauce and cream)
+pg 140
+@@ 794299c0
+e Ración: ≈ 260 g => Ración: 2 piezas ≈ 340 g
+e Para servir: 1 empanadilla por ración (260 g las 2 piezas) => Para servir: 2 empanadillas por ración (340 g)
+@@ f1a74bf3
+r Portion: 1 chile ≈ 330 g => Portion: 1 chile ≈ 400 g
+r To serve: 1 chile (330 g) => To serve: 1 chile (400 g)
+r stuff chiles 170 g each => stuff chiles 180 g each
+pg 400
+@@ 7418780d
+r To serve: 4 pão de queijo => To serve: 5 pão de queijo
+@@ 313e8b53
+r Portion: ≈ 380 g => Portion: ≈ 420 g
+r- To serve: 380 g plate: 1 square bobotie => To serve: 420 g plate: 1 square bobotie (270 g)
+pg 420
+@@ f6932fc2
+r 10 × 230 g rice => 10 × 210 g rice
+r + 230 g rice => + 210 g rice
+r on 250 g dill-broad bean rice => on 210 g dill-broad bean rice
+@@ 255ca3d2
+r Portion: ≈ 140 g => Portion: ≈ 120 g
+r To serve: 140 g malva => To serve: 120 g malva
+pg 120
+@@ 1a90518f
+r To serve: 1 papa rellena (240 g) per portion => To serve: 2 papas rellenas (240 g) per portion
+@@ f8d73fa5
+r Portion: ≈ 340 g => Portion: ≈ 415 g
+r- To serve: 1 pastilla (340 g) on a warm plate: => To serve: 1 slice (370 g) on a warm plate, 45 g harissa yoghurt alongside:
+pg 415
+@@ 5db14853
+r Portion: ≈ 480 g => Portion: ≈ 640 g
+r- To serve: 1/2 stuffed squash (480 g) in a warm bowl: 5 g pumpkin seeds, 1 g sage => To serve: 1/2 stuffed squash (580 g with skin) in a warm bowl, 60 g velouté poured around, 1 g sage
+pg 640
+@@ 9915e57f
+r To serve: 350 g risotto => To serve: 430 g risotto
+pg 430
+@@ ec6a9019
+r- Raw 1000 g → steamed ≈ 2600 g => Raw 900 g → steamed ≈ 2340 g
+@@ 23ca2ab5
+r- Raw 1000 g → steamed ≈ 2600 g => Raw 900 g → steamed ≈ 2340 g
+@@ f6932fc2
+r- Raw 1000 g → steamed ≈ 2600 g => Raw 800 g → steamed ≈ 2080 g
+@@ 9469b854
+r- Raw 1000 g → steamed ≈ 2600 g => Raw 800 g → steamed ≈ 2080 g
+@@ 69316eee
+r- Raw 1000 g → steamed ≈ 2600 g => Raw 800 g → steamed ≈ 2080 g
+@@ 7418780d
+e 4 pão de queijo (110 g) => 5 pão de queijo (110 g)
+@@ 1a90518f
+e 1 papa rellena (240 g) => 2 papas rellenas (240 g)
+@@ f1605a60
+r Portion: ≈ 420 g => Portion: ≈ 365 g
+r Box: 120 g potatoes, 100 g steak, 100 g salad, 30 g chimichurri pot. => Box: 100 g potatoes, 105 g steak, 130 g salad, 30 g chimichurri pot.
+r use-by D+3 => use-by D+2
+pg 365

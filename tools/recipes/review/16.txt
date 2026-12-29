@@ -1,0 +1,314 @@
+@@ de9cbfa2
+w pita
+@@ aebcf4df
+pg 275
+r 1 kebab ≈ 130 g + garnish & bread => 1 kebab ≈ 130 g + 145 g garnish & bread = 275 g
+@@ 6b70b05d
+pg 190
+r Portion: 150 g chicken + 40 g tomato => Portion: 190 g = 150 g chicken + 40 g tomato
+@@ 284217f6
+pg 180
+r Portion: 2 kebabs ≈ 140 g cooked + tomato => Portion: 180 g = 2 kebabs (≈ 140 g cooked) + 40 g tomato
+r 1 koobideh skewer (140 g) laid on lavash => 2 koobideh kebabs (140 g) laid on lavash
+w flatbread
+@@ 005d63c3
+w pita
+@@ 9f3a9d9e
+w bread
+@@ 3858cdde
+w bread
+@@ 9b2d1c9f
+pg 370
+r Portion: 170 g chicken + 200 g rice => Portion: 370 g = 170 g chicken + 200 g rice
+r 170 g chicken on 250 g kabsa rice => 170 g chicken on 200 g kabsa rice
+@@ 5d9731c5
+pg 320
+r Portion: 1 dumpling + 250 g broth => Portion: 320 g = 1 dumpling (70 g) + 250 g broth
+@@ 903e0ad4
+pg 280
+r Portion: 1 cutlet ≈ 200 g + 80 g salad => Portion: 280 g = 1 cutlet (≈ 200 g) + 80 g salad
+r 200 g per portion: 1 cotoletta on a warm plate => 280 g per portion: 1 cotoletta (200 g) on a warm plate
+@@ a374ea46
+w roti
+@@ 6424480a
+n 20
+@@ 1dd0f201
+n 20
+@@ afc0255f
+n 20
+@@ a45b07bb
+n 22
+@@ ef3cccb2
+pg 180
+r 1 roll ≈ 230 g => 1 roll ≈ 180 g
+r 1 roll (230 g) => 1 roll (180 g)
+@@ b8e4f5e7
+e Para servir: 1 gözleme (190 g) => Para servir: ½ gözleme (190 g)
+r 1 gözleme (190 g) per guest => ½ gözleme (190 g) per guest
+@@ 28222f9b
+e Ración: 120 g de fideos => Ración: 315 g = 120 g de fideos
+e 120 g por ración. Servir con cebolleta. => 315 g por ración: fideos, proteína y verduras con la salsa. Servir con cebolleta.
+pg 315
+r Portion: 120 g noodles => Portion: 315 g = 120 g noodles
+r 120 g per portion. Serve with spring onion. => 315 g per portion: noodles, protein and vegetables in the sauce. Serve with spring onion.
+@@ 3c27e418
+w blue cheese dip, celery leaf
+@@ 5a179486
+r 4 chickens · 16 portions => 8 chickens · 16 portions
+r Raw 6000 g → cooked ≈ 4200 g => Raw 12000 g → cooked ≈ 8400 g
+@@ 5b0eb88b
+pg 235
+r Portion: 203 g cooked chicken => Portion: 235 g = 160 g chicken + 75 g kachumber
+r 203 g per portion: 150 g tikka => 235 g per portion: 160 g tikka
+r 20 g sliced onion => 75 g kachumber
+@@ 5eaf2a5f
+w flatbread
+@@ 18bc7b33
+w naan
+@@ abcde034
+pg 430
+r Portion: 280 g curry + 150 g basmati rice => Portion: 430 g = 280 g curry + 150 g basmati rice
+@@ 5e79dec7
+w bread
+@@ dbd21666
+pg 300
+r Portion: 150 g chicken + 150 g sauce => Portion: 300 g = 150 g chicken + 150 g sauce
+r 150 g korma in a warm copper handi => 300 g korma (150 g chicken, 150 g sauce) in a warm copper handi
+@@ 7e1bbb9e
+pg 280
+r 1 leg ≈ 230 g cooked => 280 g = 1 leg (≈ 230 g cooked) + 50 g onion & lemon
+r 230 g per portion (1 leg) => 280 g per portion (1 leg of 230 g)
+@@ 6dfd5a5e
+w eggs
+@@ 89bae4ac
+w bread
+@@ 5a313f42
+w bread
+@@ 5b0f1bab
+r 2 kebapcheta (150 g) per guest => 3 kebapcheta (114 g) per guest
+@@ dc7d58c7
+r 2 kebapcheta (150 g) per guest => 3 kebapcheta (114 g) per guest
+@@ 0148df91
+e 4 alitas (135 g) => 2 alitas enteras (135 g)
+r 4 wings (135 g) per guest => 2 whole wings (135 g) per guest
+@@ 51926a4e
+e , sujeta con una brocheta; => , sin brocheta;
+r mozzarella eyes in place, held with a skewer; serve => mozzarella eyes in place, no skewer; serve
+@@ 6035a1fd
+w burger bun
+@@ c533820b
+w burger bun
+@@ b861140d
+r 20 g sauerkraut, 10 g mustard => 40 g sauerkraut, 15 g mustard
+@@ 6b604fa8
+q Smoked sriracha mayo 250 => 230
+r (9 portions × 25 g) => (10 portions × 23 g)
+@@ 0db587e2
+e Añadir medio huevo => Añadir las 2 mitades de un huevo
+r Pipe 4 g cream => Pipe 3 g cream
+r Add half an egg, 2 g trout roe => Add the 2 halves of an egg, 2 g trout roe
+@@ a6e01087
+e Ración: 1 muslo + 150 g de mole => Ración: 430 g = 1 muslo (230 g) + 200 g de mole
+e 150 g de pollo por ración en plato caliente, 120 g de mole por encima => 430 g por ración: 1 muslo (230 g) en plato caliente, 200 g de mole por encima
+pg 430
+r Portion: 1 leg + 150 g mole => Portion: 430 g = 1 leg (230 g) + 200 g mole
+r 150 g chicken per portion on a warm plate, 120 g mole over => 430 g per portion: 1 leg (230 g) on a warm plate, 200 g mole over
+@@ 6008ebf3
+e Ración: 2 uds => Ración: 2 uds = 220 g
+e 110 g por ración (40 g de relleno, 77 g de masa). => 2 tamales (220 g) por ración, en su hoja, en plato caliente; servir por encima de 63 °C.
+pg 220
+r Portion: 2 pcs => Portion: 2 pcs = 220 g
+r 110 g per portion (40 g filling, 77 g masa). => 2 tamales (220 g) per portion, in the husk on a warm plate; serve above 63 °C.
+@@ 55489fc9
+e Ración: 280 g de pollo => Ración: 460 g = 280 g de pollo
+e 280 g por ración troceados en plato caliente, arroz con guisantes => 460 g por ración: 280 g de pollo troceado en plato caliente, 180 g de arroz con frijoles
+pg 460
+r Portion: 280 g chicken + 180 g rice & peas => Portion: 460 g = 280 g chicken + 180 g rice & peas
+r 280 g per portion chopped on a warm plate, rice and peas => 460 g per portion: 280 g chicken chopped on a warm plate, 180 g rice and peas
+@@ ca2884fa
+pg 470
+r 260 g (150 g goose, 60 g stuffing, 50 g jus) => 470 g (300 g goose, 120 g stuffing, 50 g jus)
+r 150 g carved goose => 300 g carved goose
+r 60 g apple-prune stuffing, 60 ml gravy => 120 g apple-prune stuffing, 50 ml jus
+@@ 681fde53
+r 230 g jiaozi (about 12) => 230 g jiaozi (10 pcs)
+@@ a89e1ee2
+pg 460
+r 380 g ozōni => 460 g ozōni
+r 2 grilled mochi, chicken, kamaboko, 1 mitsuba leaf, 1 yuzu peel twist => 1 grilled mochi, chicken, vegetables, spinach and lemon zest
+@@ 0dc67e49
+r 1 quail (330 g with garnish) => 2 quails (330 g with garnish)
+@@ 12a5ae90
+r 5 legs · Yield => 10 legs · Yield
+@@ 5c06c5da
+pg 125
+r Portion: 80 g => Portion: 125 g = 80 g terrine + 15 g gherkins + 30 g toast
+r To use: 80 g per portion, 20 portions per batch of ≈ 2500 g; label with name, date and use-by. => To serve: 125 g per portion: 1 slice of terrine (80 g) on a cold plate with 15 g cornichons and 30 g toasted sourdough.
+@@ 93742aa3
+pg 415
+r 40 ml apple-cider sauce => 70 ml Calvados cream
+@@ ef4cbb7e
+pg 535
+r × ½ bird (≈ 300 g bone-in) => × 535 g = ½ bird (≈ 380 g bone-in) + sauces and garnish
+r 300 g per portion. Serve with => 535 g per portion: ½ pheasant (380 g bone-in), 110 g bread sauce and juices. Serve with
+@@ 7ab543a6
+pg 260
+@@ 1a521092
+pg 127
+r 30 sausages × 150 g · Portion: 2 sausages => 30 sausages × 75 g raw · Portion: 2 sausages ≈ 127 g grilled
+r 75 g (2 sausages) per portion => 2 sausages (127 g) per portion
+@@ 763f1db8
+r 6 keftedes (130 g) => 5 keftedes (130 g)
+w tzatziki
+@@ 328fbc71
+r with 5 meatballs => with 4 meatballs
+r roll in 5–10 g flour if soft => roll in 5–10 g corn starch if soft
+@@ 148ccddf
+r (4 × 180 g) => (12 × 180 g)
+q Greek yoghurt 10 % 1500 => 405
+q Cucumber, grated 540 => 146
+q Garlic 30 => 8
+q Olive oil, extra virgin 75 => 20
+q White wine vinegar 24 => 7
+q Dill, chopped 30 => 8
+q Salt 18 => 5
+q White pepper, ground 3 => 1
+q Yield 2220 => 600
+r Yield ≈ 2220 g => Yield ≈ 600 g (12 × 50 g)
+@@ b164f23c
+w pita
+@@ 40adf083
+r 6 dolmades => 8 dolmades
+@@ aa974575
+w pasta, Parmesan
+@@ b01b77cb
+r grated myzithra on top => grated kefalotyri on top
+@@ ea515edd
+r 4 cabbage rolls => 5 cabbage rolls
+@@ a5cf8e50
+r 2 stuffed peppers with => 1 stuffed pepper with
+@@ 743b70ab
+w bread
+@@ 2e906801
+r pork skewer and sausage, 50 g lyutenitsa, 20 g chopped onion and parsley => pork neck steak and sausage, fries with sirene, 30 g lyutenitsa, 15 g chopped onion and parsley
+@@ c688ba9c
+pg 645
+r × ½ (≈ 450 g bone-in) => × 645 g = ½ chicken (≈ 450 g bone-in) + corn and yoghurt
+r 450 g per portion: half spatchcock chicken on a warm plate => 645 g per portion: half spatchcock chicken (450 g bone-in) on a warm plate, 2 corn halves, 40 g garlic yoghurt
+@@ d67cdd93
+r 4 crostini (60 g bread) => 3 crostini (60 g bread)
+@@ 8ff5433e
+w mostarda
+@@ 7826981f
+a 0 Black olives 150
+r Add tomatoes and herbs; return the chicken. => Add tomatoes, olives and herbs; return the chicken.
+@@ a0f29d65
+pg 280
+r Portion: 2 slices 200 g + 80 g sauce => Portion: 280 g = 2 slices (200 g) + 80 g sauce
+@@ af38401a
+r 3 escalopes (≈225 g => 2 escalopes (≈225 g
+@@ 6832ce23
+w pasta
+@@ f0c0ba15
+w pasta
+@@ a641bb0e
+w pasta
+@@ b1ddda53
+w naan
+@@ cae0e732
+w bread
+@@ 7beba4ef
+r 3 portions => 12 portions
+@@ a7550583
+pg 450
+r Portion: 300 g curry + 150 g jasmine rice => Portion: 450 g = 300 g curry + 150 g jasmine rice
+@@ ecd8ae15
+r Batch · 6 portions × 350 g => Batch · 12 portions × 350 g
+@@ a86367e0
+r Arrange the legs in a deep GN and cover with the melted duck fat. => Pack the legs tightly in a deep GN and pour over the melted duck fat; they release their own fat and end up covered.
+@@ 2614dc42
+r 1 g dill => 1 g parsley
+@@ 860b583e
+r Yield: 8 drumsticks => Yield: 24 drumsticks
+@@ ea41c479
+w pasta
+@@ 8536e1ab
+pg 415
+r 320 g curry per portion in a warm bowl => 415 g per portion: 370 g curry in a warm bowl
+r jasmine rice and pickled cucumber alongside => jasmine rice and 45 g cucumber relish alongside
+@@ 6ef089a4
+pg 260
+r Portion: 1 leg ≈ 230 g + 30 g sauce => Portion: 260 g = 1 leg (≈ 230 g) + 30 g sauce
+r 230 g per portion (1 leg) chopped => 260 g per portion: 1 leg (230 g) chopped
+r 40 g nam jim jaew => 30 g nam jim jaew
+@@ 3030db53
+pg 540
+r 450 g per portion: noodles => 540 g per portion: noodles
+@@ 83d05ecf
+pg 650
+r CURRY SAUCE · 2 L => CURRY SAUCE · 2.5 KG
+r 520 g per portion. Serve on rice with 200 ml curry sauce => 650 g per portion. Serve on rice with 250 g curry sauce
+@@ 4c6044f6
+r chicken, egg half, nori => chicken, 1 halved egg, nori
+@@ 1e6dbd4b
+pg 520
+r 430 g per portion: 230 g rice => 520 g per portion: 190 g rice
+@@ 03b3cbfa
+pg 595
+r 520 g per portion: noodles => 595 g per portion: noodles
+@@ e09f2f1d
+pg 285
+@@ 2305a1e7
+r 5 siu mai (120 g) => 4 siu mai (120 g)
+@@ fbb88522
+r 6 mandu (160 g) => 5 mandu (160 g)
+@@ 07782ea9
+r 4 rolls (130 g) => 3 rolls (130 g)
+@@ feb1bd9b
+pg 765
+r 550 g per portion: noodles => 765 g per portion: noodles
+@@ 179c2205
+pg 285
+r Portion: 1 leg ≈ 250 g => Portion: 285 g = 1 leg (≈ 230 g) + 55 g sides
+r 250 g per portion. Serve with sambal, cucumber and lime. => 285 g per portion: 1 leg (230 g) with sambal, cucumber and lime.
+@@ 436aac08
+pg 380
+r 330 g per portion in a warm bowl => 380 g per portion in a warm bowl
+w roti
+@@ 930dfa2b
+pg 300
+r Portion: 4 skewers ≈ 220 g => Portion: 300 g = 4 skewers (140 g) + 160 g sauce and sides
+r 220 g per portion. Serve with cucumber => 300 g per portion: 4 skewers (140 g) with peanut sauce, cucumber
+@@ e507bad1
+pg 630
+r 90 g chicken, ½ egg; ladle => 90 g chicken, 1 halved egg; ladle
+r 500 g per portion: noodles => 630 g per portion: noodles
+@@ 6fe53ff9
+pg 495
+r 420 g plate: chicken, buttery mash, seasonal greens, 40 ml jus => 495 g plate: chicken, buttery mash, seasonal greens, 60 ml jus
+@@ d8c68907
+pg 460
+r 380 g per portion in a warm bowl => 460 g per portion in a warm bowl
+@@ 26783cc5
+r 12 sandwiches (8 halves) => 12 sandwiches (24 halves)
+r Per batch of 4 sandwiches => Per batch of 12 sandwiches
+@@ 8f038ec3
+al+ 10 curry powder
+@@ 13dff757
+r 320 g broth in a warm bowl: duck liver slices, noodles or vegetables, 1 g spring onion => 320 g per portion in a warm bowl: 200 ml broth over soba, pak choi and 35 g duck liver, 1 g spring onion
+@@ 22013e42
+r Yield: 25 nuggets => Yield: 50 nuggets
+@@ bb7abfc3
+pg 55
+r to core 64 °C => to core 70 °C
+r 30 g: 2 chicken-skin crisps with 10 g parfait piped, 1 g fruit gel => 55 g: 3 chicken-skin crisps with 12 g parfait piped on each, 2 rings of pickled shallot
+@@ ea70443c
+pg 170
+r slice 60 g with a hot knife => slice 85 g with a hot knife
+r 110 g plate: 1 slice terrine (85 g), 10 g quince gel => 170 g plate: 1 slice terrine (85 g), 50 g quince gel
+@@ 5a7e3b8c
+pg 465
+r 400 g per portion: 120 g brown rice with 250 g chilli => 465 g per portion: 105 g brown rice with 330 g chilli
+@@ 77a55e66
+pg 260
+r 230 g per portion: 170 g hot filling in a bowl with 4 lettuce cups => 260 g per portion: 200 g hot filling in a bowl with 3 lettuce cups

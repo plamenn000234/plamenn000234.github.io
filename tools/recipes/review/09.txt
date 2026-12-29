@@ -1,0 +1,369 @@
+@@ ba14706d
+r To serve: 70 g purée swept, 1 steak (≈200 g), 80 g freekeh, 30 g romesco, 15 g salsa => To serve: 50 g purée swept, 1 steak (≈200 g), 70 g freekeh, 60 g romesco, 15 g salsa
+@@ b3de4825
+r 4 × 20 g per guest => 4 × 23 g raw per guest
+r Roll 20 g balls (about 180) => Roll 23 g balls (about 200)
+@@ cea39f03
+r To serve: 200 g molokhia per guest from a GN chafing dish, 60 g shredded poached chicken and 80 g vermicelli rice on the side, 10 ml lemon-garlic vinegar in a jug => To serve: 120 g molokhia per guest from a GN chafing dish with 80 g shredded poached chicken, steamed rice on the side
+@@ ea762db9
+r ≥ 63 °C ≤ 3 h from sunset => ≥ 63 °C ≤ 2 h from sunset
+@@ 1c4ea894
+r To serve: 5 mici (240 g) => To serve: 4 mici (240 g)
+@@ 481c7fca
+r toss in 1 tbsp flour from the weight => toss in 10 g flour from the weight
+r cut 7 × 7 grid into 50 squares => cut a 10 × 5 grid into 50 squares
+@@ 379b3158
+r To serve: 2 empanadillas (≈100 g) => To serve: 1 empanadilla (50 g)
+@@ 4e3a3103
+r line a 30 × 25 cm tin => line a 30 × 20 cm tin
+@@ 0be27e02
+r To use: 825 g pastry per 24 cm tart case => To use: 275 g pastry per 24 cm tart case
+@@ c1b427e7
+r ganache quenelle on a chilled plate, blood orange segments and gel, 5 ml olive oil and sea salt flakes => 3 ganache bulbs (63 g) on a chilled plate, 4 blood orange segments, 20 g sourdough crumb, 70 g sorbet quenelle on the crumb, olive oil drops and sea salt flakes
+@@ 97606efd
+r cover; keep at room temperature for service => cover; use within 2 h at room temperature, or chill below 10 °C within 90 min and keep 0–4 °C 24 h
+@@ dc7b7054
+r 3 chocolate-coated coffee beans => 3 roasted coffee beans
+@@ 5623b1ea
+r Line a 20 × 30 cm frame => Line a 20 × 20 cm frame
+r cut 2 cm squares => cut 2.4 cm squares
+@@ 084d2931
+r To serve: 81 ml punch per guest => To serve: 100–120 ml punch per guest
+@@ 9ff89112
+r Pour 150 g pucks => Pour 160 g pucks
+r warmed under a sugar lamp to 150 °C before => warmed under a sugar lamp to 85–90 °C before
+@@ 399cf0dc
+r add water 1 tsp at a time => add water 5 g at a time
+@@ 0be27e02
+name Gluten-Free Pâte Sucrée · Almond Sweet Pastry · 12 × 24 cm Cases
+ename Pâte sucrée sin gluten · Masa dulce de almendra · 12 bases de 24 cm
+@@ ddb754ef
+name Tome-Wan · Akadashi Red Miso Soup with Enoki, Tofu & Mitsuba
+@@ c9eb2cdd
+al+ 2 kimchi
+al+ 4 kimchi
+@@ fbb88522
+al+ 2 kimchi
+al+ 4 kimchi
+@@ 21bd7a7d
+al+ 2 kimchi
+al+ 4 kimchi
+@@ 156f470d
+al+ 2 kimchi
+al+ 4 kimchi
+@@ 99b8e519
+al+ 2 kimchi
+al+ 4 kimchi
+@@ 9950fc5f
+al+ 2 kimchi
+al+ 4 kimchi
+@@ 1f095690
+al+ 2 kimchi
+al+ 4 kimchi
+@@ 62c39a0e
+al+ 2 kimchi
+al+ 4 kimchi
+@@ 83bf11ac
+al+ 2 kimchi
+@@ 967718a3
+r 40 × 25 g => 40 × 22 g
+@@ 491b173e
+r Dice roasted char siu 5 mm => Roast the pork at 200 °C 35 min to core ≥ 75 °C (record); cool; dice 5 mm
+@@ c7de74d0
+r 15 g Worcestershire or sweet chilli dip => 15 g sweet chilli dip
+@@ beca2fa8
+a 0 Toasted sesame oil 10
+al+ 11 sesame oil
+r Serve at room temperature within 4 h => Serve at room temperature within 2 h
+@@ f1434e1e
+q Wheat flour 500 => 100
+q Sugar 120 => 80
+q Water 280 => 300
+q Yield 2100 => 1700
+r replaces 40% of the flour => 40% of the flour, in the same détrempe
+r Use 400 g wholemeal spelt in place of 400 g of the wheat flour; +20 g water; honey in place of 40 g sugar. => Add the wholemeal spelt flour and the honey to the détrempe with the other flours.
+r To serve: 1 croissant (106 g) => To serve: 1 croissant (89 g)
+pg 89
+@@ f87a8e96
+r cut 24 × 4 cm => cut 24 × 2.5 cm
+@@ 4974bae5
+r cut 8 × 12 cm rectangles => cut 20 rectangles of 8 × 10 cm
+@@ 9e3df1f6
+r 8 × 250 g => 16 × 250 g
+@@ 1e64af22
+r To serve: 2 buns (68 g) per portion => To serve: 1 bun (68 g) per portion
+@@ 7ddf4965
+r- to core 64 °C => to core 70 °C, held 2 min
+@@ bdb88331
+r a 40 g quenelle => a 65 g quenelle
+@@ 1c93a501
+al+ 8 cashew crème fraîche
+@@ cea39f03
+e Para servir: 200 g de molokhia por comensal desde un chafing GN, 60 g de pollo escalfado deshilachado y 80 g de arroz con fideos al lado, 10 ml de vinagre de limón y ajo en una jarrita => Para servir: 120 g de molokhia por comensal desde un chafing GN con 80 g de pollo escalfado deshilachado, arroz al vapor al lado
+@@ ea762db9
+e ≥ 63 °C ≤ 3 h desde => ≥ 63 °C ≤ 2 h desde
+@@ c1b427e7
+e quenelle de ganache en plato frío, gajos y gel de naranja sanguina, 5 ml de aceite de oliva y escamas de sal marina => 3 bulbos de ganache (63 g) en plato frío, 4 gajos de naranja sanguina, 20 g de crumble de pan de masa madre, quenelle de sorbete de 70 g encima, gotas de aceite de oliva y escamas de sal marina
+@@ 97606efd
+e mantener a temperatura ambiente para el servicio => usar en 2 h a temperatura ambiente, o enfriar por debajo de 10 °C en 90 min y conservar a 0–4 °C 24 h
+@@ dc7b7054
+e 3 granos de café bañados en chocolate => 3 granos de café tostados
+@@ 8dcaba5d
+r Spread 120 g in a dish => Spread 90 g in a dish
+@@ 075a21e4
+r Shape 40 g shell => Shape 45 g shell
+r fill with 20 g filling => fill with 30 g filling
+r To serve: 3 kufta (250 g) => To serve: 3 kufta (220 g)
+@@ 9407182b
+r To serve: 1 trout (380 g with potatoes) => To serve: 1 trout (480 g with potatoes)
+pg 480
+@@ c5ed1bc2
+r To serve: 200 g eggs and salmon on toasted brioche on a warm plate, 1 g dill => To serve: 105 g eggs and 50 g salmon on 50 g toasted brioche on a warm plate, 15 g crème fraîche, 1 g dill
+pg 220
+@@ 766806b4
+r cut 24 rounds × 40 g => cut 24 rounds × 45 g
+r stew with 1 cheddar scone => stew with 2 cheddar scones
+@@ f04a79b2
+r To serve: 150 g cuttlefish on a warm plate with the parsley oil spooned over and 15 g alioli => To serve: 113 g cuttlefish on a warm plate with 22 g parsley oil spooned over and 15 g alioli
+@@ dac96623
+r To serve: 1 partridge half (380 g with sauce) => To serve: 1 partridge, halved (380 g with sauce)
+@@ 64fcd325
+r core ≥ 74 °C at the thigh => core ≥ 75 °C at the thigh
+@@ 09243dff
+r Use stockfish soaked 3–5 days => Use stockfish soaked 5–7 days
+@@ 7a108d31
+r 150 g celeriac purée on a warm plate, 160 g venison noisettes cooked pink on top, 50 g poivrade sauce => 130 g celeriac purée on a warm plate, 130 g venison noisettes cooked pink on top, 40 g poivrade sauce
+@@ d49d80b2
+r To serve: 6 pommes dauphine (100 g) => To serve: 5 pommes dauphine (100 g)
+@@ 5f71294c
+r To serve: 6 pets de nonne (70 g) => To serve: 5 pets de nonne (70 g)
+@@ a4639d55
+r To serve: 2 navettes (25 g) => To serve: 1 navette (25 g)
+@@ 3e75708c
+r 120 g sauerkraut, 150 g mashed potato => 150 g mashed potato, sauerkraut alongside
+@@ 1f65c041
+r To serve: 150 g per portion => To serve: 190 g per portion
+pg 190
+@@ 2dc01c31
+r To serve: 1 slice (80 g) => To serve: 1 slice (110 g)
+pg 110
+@@ 5e694bea
+r Roll into 12 g balls => Roll into 19 g balls
+r To serve: 1 samsa (30 g) => To serve: 1 samsa (47 g)
+pg 47
+@@ ab449b28
+r To serve: 1 square (80 g) => To serve: 1 square (110 g)
+pg 110
+@@ ad6ce841
+r To serve: 1 piece (25 g) => To serve: 1 piece (20 g)
+pg 20
+@@ dfd9a7ea
+r To serve: 450 g per portion => To serve: 800 g per portion
+pg 800
+@@ 886e0934
+r To serve: 450 g per portion => To serve: 750 g per portion
+pg 750
+@@ 1bb07f81
+r To serve: 380 g per portion => To serve: 660 g per portion
+pg 660
+@@ ea2871cb
+r To serve: 320 g per portion => To serve: 440 g per portion
+pg 440
+@@ 508cb6f3
+r To serve: 350 g per portion => To serve: 500 g per portion
+pg 500
+@@ cfc80639
+r To serve: 450 g per portion => To serve: 620 g per portion
+pg 620
+w white cheese
+@@ 036fa0bc
+r (gluten, milk, peanuts, sulphites) => (gluten, milk, peanuts)
+r To serve: 150 g per portion => To serve: 180 g per portion
+pg 180
+@@ 50d2f19c
+r To serve: 300 g per portion with rice => To serve: 340 g stew per portion with rice
+pg 460
+@@ c9af2ed7
+r To serve: 400 g per portion => To serve: 500 g per portion
+pg 500
+@@ 13fddace
+r To serve: 380 g per portion topped with a fried egg => To serve: 475 g per portion topped with a fried egg (55 g)
+pg 530
+@@ cb407112
+r To serve: 650 g per portion => To serve: 830 g per portion
+pg 830
+@@ 8f131304
+r To serve: 550 g per portion => To serve: 750 g per portion
+pg 750
+@@ 7539e5bc
+r To serve: 1 baleada (220 g) => To serve: 1 baleada (330 g)
+pg 330
+@@ a88317d3
+r To serve: 150 g per portion => To serve: 180 g per portion
+pg 180
+@@ 444b7758
+r To serve: 1 po'boy (330 g), dressed (lettuce, tomato, pickles, 20 g remoulade) => To serve: 1 po'boy (440 g), dressed (lettuce, tomato, pickles, 30 g comeback sauce)
+pg 440
+@@ c53b71da
+q Yield 4400 => 4100
+r To serve: 1 club (340 g) => To serve: 1 club (410 g)
+pg 410
+@@ 30d61579
+r To serve: 400 g per portion => To serve: 560 g per portion
+pg 560
+@@ b748a03b
+r fill 40 g => fill 52 g
+r To serve: 2 pies (160 g) => To serve: 2 pies (210 g)
+pg 210
+@@ 5713c604
+r To serve: 300 g bisque in a warm bowl: 15 g crab meat on top => To serve: 330 g bisque in a warm bowl: 50 g crab meat on top
+pg 380
+@@ 8b1ce391
+r To serve: 150 g per portion => To serve: 200 g per portion
+pg 200
+@@ bf0d28d0
+r 35 g tartare => 50 g tartare
+@@ 270a26f3
+r To serve: 350 g per portion: 150 g Camargue red rice on a warm plate, stew with olives alongside => To serve: 500 g per portion: 150 g Camargue red rice on a warm plate, 350 g stew with olives alongside
+pg 500
+@@ 9a098a67
+r To serve: 400 g per portion => To serve: 500 g per portion
+r partridge half, sausage => 1 partridge, sausage
+pg 500
+@@ 677d0705
+r core 72 °C => core 75 °C
+r 30 g sauce verte spooned alongside => 30 g tomato coulis spooned alongside
+@@ 24d98ef1
+r To serve: 130 g per portion => To serve: 180 g per portion
+pg 180
+@@ 7fb65348
+q Yield 2200 => 1800
+r 1 fondant (110 g) => 1 fondant (90 g)
+pg 150
+@@ 158fbeb7
+pg 250
+@@ b3de4825
+e bolas de 20 g => bolas de 23 g
+@@ 766806b4
+e guiso con 1 scone de cheddar => guiso con 2 scones de cheddar
+@@ dac96623
+e 1 media perdiz (380 g con salsa) => 1 perdiz en mitades (380 g con salsa)
+@@ 1bb07f81
+e Para servir: 380 g => Para servir: 660 g
+@@ 508cb6f3
+e Para servir: 350 g => Para servir: 500 g
+@@ cfc80639
+e Para servir: 450 g => Para servir: 620 g
+@@ 036fa0bc
+e Para servir: 150 g => Para servir: 180 g
+@@ 50d2f19c
+e Para servir: 300 g por ración. Servir con => Para servir: 340 g de guiso por ración. Servir con
+@@ f04a79b2
+e Para servir: 150 g por ración. Napar la sepia con el aceite de perejil; servir con mayonesa de ajo. => Para servir: 113 g de sepia en plato caliente, napada con 22 g de aceite de perejil; 15 g de alioli aparte.
+@@ 7539e5bc
+e Para servir: 1 baleada (220 g) => Para servir: 1 baleada (330 g)
+@@ a88317d3
+e Para servir: 150 g => Para servir: 180 g
+@@ 13fddace
+e Para servir: 380 g => Para servir: 475 g
+@@ 3acad061
+r Serve 50 g with the tripe => Serve 70 g with the tripe
+@@ 01cc2432
+q Yield 1800 => 2640
+r To serve: 150 g per portion => To serve: 220 g per portion
+pg 220
+@@ 16007100
+r Yield: 20 pieces => Yield: 20 portions (3 wafers)
+@@ 41c7e583
+r Yield: 20 pieces => Yield: 20 portions (3 croquants)
+@@ 60e257f6
+r To serve: 250 g hash in a warm pan or plate: => To serve: 200 g hash in a warm pan or plate:
+@@ bd3a24b9
+r Yield: 20 slices => Yield: 20 portions (2 slices)
+@@ 9b049c43
+r 2 g candied peel strips => 3 g candied peel strips
+@@ 581b044b
+r Shape 20 cakes of 110 g => Shape 20 cakes of 130 g
+r To serve: 1 cake (180 g) on a warm plate: 1 fried egg on top => To serve: 1 cake (130 g) on a warm plate: 1 poached egg on top
+@@ bd3a24b9
+e Rendimiento: 20 porciones => Rendimiento: 20 raciones (2 lonchas)
+@@ 2703b8dc
+r To serve: 280 g per guest: 2 beef olives, strings removed => To serve: 280 g per guest: 1 beef olive, string removed
+@@ bcc4d392
+r serve with 50 g custard => serve with 60 g custard
+r To serve: 1 sponge (150 g) => To serve: 1 sponge (90 g)
+@@ 64c5a81c
+r Medium bell peppers ~120 g => 24 medium peppers, ~100 g each
+@@ 6215a514
+r Portion 150 g meat and 200 g peas with sauce per plate => Portion 110 g meat and 240 g peas with sauce per plate
+@@ d960583a
+r 350 g ribs (on the bone) with potatoes => 250 g ribs (on the bone) with 200 g potatoes
+@@ f0a0cdc1
+r Shape 50 g patties => Shape 45 g patties
+r 3 patties with yoghurt sauce => 4 patties with yoghurt sauce
+r To serve: 4 patties (200 g) per portion => To serve: 4 patties (170 g) per portion
+@@ 0d19c239
+q Yield 2500 => 3300
+r To serve: 2 breaded peppers (250 g) per portion on a warm plate, garlic yoghurt alongside => To serve: 3 breaded peppers (280 g) per portion on a warm plate, 50 g garlic yoghurt alongside
+pg 330
+@@ 8ce19ec5
+r 40 meatballs × 40 g => 50 meatballs × 40 g
+q Yield 4000 => 5200
+r To serve: 400 g per portion: 5 meatballs in tomato sauce in a warm deep plate, with 150 g mash => To serve: 520 g per portion: 5 meatballs in tomato sauce in a warm deep plate, with 200 g mash
+pg 520
+@@ f4df8676
+q Yield 2400 => 3240
+r To serve: 1 slice (100 g) => To serve: 1 slice (135 g)
+pg 135
+@@ 8ace7d72
+q Yield 3500 => 4000
+r To serve: 350 g per portion => To serve: 400 g per portion
+pg 400
+@@ 15fe4c2f
+r over 180 g rice => over 90 g rice
+@@ 2703b8dc
+e 2 rollitos de ternera, sin el bramante => 1 rollito de ternera, sin el bramante
+@@ 8e728cfa
+r To serve: 4 pallotte (90 g) => To serve: 3 pallotte (90 g)
+@@ f4e506a1
+q Yield 4200 => 5400
+r To serve: 1 square (350 g) => To serve: 1 square (450 g)
+pg 450
+@@ d7a8a9db
+r 12 g filling => 5 g filling
+r ≈8 tortelli (≈180 g) => ≈10 tortelli (≈180 g)
+@@ ae998aaa
+r To serve: 3 rolls (220 g) => To serve: 4 rolls (220 g)
+@@ 2891629f
+r (gluten, milk, nuts, sulphites from brandy; soya if in the chocolate) => (gluten, egg, milk, nuts; soya if in the chocolate)
+@@ 74ea853c
+r 10 g allioli => 10 g allioli (garlic and oil, no egg)
+@@ 49d6eb7f
+al+ 3 bread dumplings (Semmelknödel)
+al+ 7 bread dumplings (Semmelknödel)
+@@ 74ea853c
+e 10 g de allioli => 10 g de allioli (ajo y aceite, sin huevo)
+@@ 7a74b023
+q Yield 900 => 1600
+q Yield 1450 => 1400
+r To serve: 230 g per portion (90 g noodles, 140 g mushrooms) => To serve: 300 g per portion (160 g noodles, 110 g mushrooms)
+pg 300
+@@ 9e379d67
+r To serve: 1 cachapa (250 g) per portion folded on a warm plate => To serve: 2 cachapas (250 g) per portion folded on a warm plate
+@@ 56663d8c
+w shito
+@@ 0254936d
+r seared octopus (6 g) => seared octopus (14 g)
+pg 28
+@@ 4da78aa9
+x Egg yolks 20
+al- 3
+@@ bc2ef331
+pg 75
+@@ 6571062c
+pg 90
+@@ 9e379d67
+e Para servir: 1 cachapa (250 g) por ración doblada => Para servir: 2 cachapas (250 g) por ración dobladas
+@@ 4da78aa9
+e  · 3 Huevos (yemas) =>  
+e Contiene gluten, huevo y leche => Contiene gluten y leche

@@ -1,0 +1,64 @@
+# after core75.py: the sous-vide figure of this card is held, and the poaching water has to be hotter than the core it must reach
+@@ 775145b6
+r at 68 °C water 45 min (core ≥ 75 °C, held 3 min) => at 68 °C water 45 min (core 68 °C, held 3 min)
+e agua a ≥ 75 °C 45 min (≥ 75 °C en el centro mantenidos 3 min) => agua a 68 °C 45 min (68 °C en el centro mantenidos 3 min)
+@@ a64d4065
+r Poach at 75–80 °C (never boil) 25 min => Poach at 80 °C (never boil) 30 min
+@@ 1aa7affc
+r Poach at 75 °C 20 min => Poach at 80 °C 25 min
+@@ 59a76157
+r Core ≥ 70 °C (pink => Core ≥ 75 °C (pink
+@@ fbcdcbf0
+r Cook to core ≥ 72 °C => Cook to core ≥ 75 °C
+r until browned outside, just pink inside and core => until browned outside, no longer pink inside and core
+e apenas rosados por dentro => sin color rosado por dentro
+e Cocinar hasta ≥ 72 °C => Cocinar hasta ≥ 75 °C
+@@ 3ad9c04d
+r Sous-vide 62 °C 1 h, or pan-roast skin side; crisp the skin in butter with thyme to order; core 70 °C. => Sous-vide 62 °C 1 h 30 min (core 62 °C held 30 min), or pan-roast skin side to core ≥ 75 °C; crisp the skin in butter with thyme to order.
+r breast and leg on a warm plate => breast on a warm plate
+@@ 15b7914d
+e Mezclar la sal, el azúcar, la pimienta, el tomillo y el ajo. => Mezclar la sal, el azúcar, la pimienta, el tomillo y el ajo (para 3 patos).
+r For 1 duck => For 3 ducks
+@@ 4646f8e0
+r , torched 5 s, 5 g tobiko and spring onion; serve at once => ; serve at once
+e , soplete 5 s, 5 g de tobiko y cebolleta => 
+@@ e710bf97
+r Portion: 160 g cheeks => Portion: 370 g = 160 g cheeks
+e Ración: 160 g => Ración: 370 g = 160 g
+e 40 ml de glaseado de PX por encima, 100 g de puré => 60 ml de glaseado de PX por encima, 150 g de puré
+pg 370
+r with 40 g PX glaze over and 100 g potato purée => with 60 g PX glaze over and 150 g potato purée
+@@ fe06e011
+r Slice 1.5 cm; serve with mustard dressing. => Slice 1.5 cm. Whisk the mustard, vinegar and oil to a dressing.
+e servir con el aliño de mostaza. => batir la mostaza, el vinagre y el aceite para el aliño.
+@@ 8a999977
+r 80 g celeriac purée, 200 g Wellington slice, 40 g jus, 30 g greens; serve => 85 g celeriac purée, 200 g Wellington slice, 45 g jus; serve
+e 80 g de puré de apionabo, 200 g de rodaja de Wellington, 40 g de jugo, 30 g de verdura; => 85 g de puré de apionabo, 200 g de rodaja de Wellington, 45 g de jugo;
+@@ 0e9a2154
+q Eggs 30 => 1500
+@@ 7235df5d
+pg 130
+@@ 64badca8
+r Reduce the stock to 400 ml; dissolve the soaked gelatine; season. => Reduce the stock to 400 ml; dissolve the soaked gelatine; whisk in the mustard; season.
+r with 10 g Dijon dressing and leaves; serve => ; serve
+e disolver la gelatina hidratada; sazonar => disolver la gelatina hidratada; añadir la mostaza batiendo; sazonar
+e  con 10 g de vinagreta de Dijon y hojas => 
+@@ 4a503307
+r Sweat onion; mix with minces => Sweat onion with the tomato paste; mix with minces
+e Rehogar la cebolla; => Rehogar la cebolla con el concentrado de tomate;
+@@ 413e89bd
+a 0 Artichoke hearts, marinated 300
+r the ham into strips and the olives into rings => the ham into strips and the olives into rings; quarter the drained artichokes
+r then the ham, mushrooms and olives evenly => then the ham, mushrooms, artichokes and olives evenly
+e y las aceitunas en aros => y las aceitunas en aros; cortar en cuartos las alcachofas escurridas
+e los champiñones y las aceitunas de forma => los champiñones, las alcachofas y las aceitunas de forma
+@@ f4e61d6e
+r Rub legs with five-spice and salt; => Rub legs with five-spice, salt, grated ginger and garlic;
+e con cinco especias y sal; => con cinco especias, sal, jengibre rallado y ajo;
+@@ 15e4dbf5
+r Portion 110 g skinless; salt 10 min; rinse. => Use trout frozen to a core of −20 °C for at least 24 h (parasite control, HACCP: it is served below 60 °C); thaw at 0–4 °C. Portion 110 g skinless; salt 10 min; rinse.
+e Racionar en 110 g => Usar reo congelado a −20 °C en el centro al menos 24 h (control de parásitos, APPCC: se sirve por debajo de 60 °C); descongelar a 0–4 °C. Racionar en 110 g
+@@ bd148e4a
+e hasta 74 °C en el corazón (14–16 min) => hasta ≥ 75 °C en el corazón (14–16 min)
+@@ 0bb6d82d
+e hasta 74 °C en el corazón; => hasta ≥ 75 °C en el corazón;

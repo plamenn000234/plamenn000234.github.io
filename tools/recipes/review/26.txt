@@ -1,0 +1,241 @@
+@@ e6afbca6
+pg 560
+r 400 g per portion: 170 g soft polenta => 560 g per portion: 230 g soft polenta
+r 230 g fish and sauce => 330 g fish and sauce (fish on the bone)
+@@ e7a0a9db
+w challah
+@@ 33635e7e
+r 3 slices each of tuna => 5 slices each of tuna
+@@ ef395a9a
+r 150 g sliced meat => 180 g sliced meat
+r guests cook each slice 10–15 s => guests cook beef 10–15 s a slice, pork 1 min
+@@ ec4f4aee
+r (1 g stone, 150 g beef, 56 g salts & dips), on a warm plate => (150 g beef, 56 g salts & dips): raw beef on a chilled plate beside the hot stone
+@@ 9950fc5f
+r (200 g pork, 250 g ssam & sides), on a warm plate => (200 g pork, 250 g ssam & sides): raw pork on a chilled plate, grilled at the table
+@@ 65658ac8
+r keep 0–4 °C 48 h => keep 0–4 °C 72 h
+@@ bb05eef7
+r plate to order. Raw fish: sashimi-grade, frozen −20 °C 24 h (parasite control) unless certified farmed. => plate to order.
+@@ efa09944
+r 10 × 30 g => 10 × 25 g
+@@ 46d2f43a
+r 4 × 700 g, for 8 => 8 × 700 g, for 16
+@@ de067cd7
+r 2 × 2 kg, for 8 => 4 × 2 kg, for 16
+@@ 25f53308
+r core 55 °C => core 60 °C
+@@ 18b02fc6
+r on a chilled plate => on a warm plate
+@@ 5029cc7e
+r on a chilled plate => on a warm plate
+@@ c28428a9
+r 130 g whole fish (AP) per portion yields about 2 fillets for 1 plate; fillets skin on => 130 g fillet per portion, 2 portions from each fish; fillets skin on
+@@ d0b65f64
+r 150 g whole turbot (AP) per portion => 150 g skinless fillet per portion
+@@ 980511bb
+pg 290
+r 40 ml melted butter or dill-sour-cream sauce => 40 ml butter sauce
+@@ 4f0eaa60
+pg 60
+r 2 egg halves (50 g) => 2 egg halves (60 g)
+e 2 mitades de huevo (50 g) => 2 mitades de huevo (60 g)
+@@ 8df0b3ed
+pg 230
+r 150 g per portion => 230 g per portion
+@@ 5e928b20
+r 5 croquetas (120 g) => 4 croquetas (120 g)
+@@ 8c7fb8a0
+r 2 skewers (200 g) => 1 skewer (200 g)
+@@ 9b0c4826
+r (3 pieces) => (4 pieces)
+@@ ce65466e
+pg 270
+r 180 g per portion => 270 g per portion
+@@ ccc1c192
+pg 490
+r 350 g per portion => 490 g per portion
+@@ cc359d78
+w pretzel
+@@ 605596e1
+pg 350
+r 220 g per portion => 350 g per portion
+@@ 19837d22
+pg 420
+r 20 g pickled beetroot => 30 g pickled beetroot, 30 g rye bread
+@@ 0b3ed119
+pg 420
+r 300 g fish balls in white sauce => 260 g fish balls in white sauce
+r 1 g curry or parsley, 100 g boiled potatoes, 40 g carrots => 1 g parsley, 110 g boiled potatoes, 50 g carrots
+@@ 4b73ff5f
+pg 460
+r 380 g per portion: 180 g fried plaice => 460 g per portion: 210 g fried plaice
+r 80 g parsley sauce => 100 g parsley sauce
+@@ 539efb8d
+pg 200
+r 1 pot (130 g) => 1 pot (150 g)
+r 2 toast soldiers => 50 g toast soldiers
+@@ de23f60c
+pg 220
+r 160 g per portion => 220 g per portion
+@@ 38a4c72e
+pg 460
+r 400 g per portion => 460 g per portion
+@@ 5abfedf3
+pg 510
+r 450 g per portion => 510 g per portion
+al+ 9 bouillon powder
+@@ afe8d09b
+pg 200
+r 150 g pickled fish => 200 g pickled fish
+w butter
+al+ 10 curry powder
+@@ ef129936
+pg 135
+r 2 fricassé (120 g) => 1 fricassé (135 g)
+@@ 0f45d8b4
+pg 200
+r 1 slice (150 g) => 1 slice (200 g)
+@@ 7f47aef0
+pg 230
+r 4 blini (180 g) => 4 blini (230 g)
+r 20 g salmon or 10 g caviar optional => 50 g salmon
+@@ bba961b0
+pg 650
+r 450 g zarzuela => 650 g zarzuela
+@@ 6d058863
+pg 480
+r 400 g per portion => 480 g per portion
+@@ 8c434383
+pg 440
+r 380 g per portion => 440 g per portion
+@@ 37efb69e
+pg 460
+r 380 g ukha => 460 g ukha
+@@ be192994
+pg 190
+r 150 g in a chilled bowl => 190 g in a chilled bowl
+@@ 07e30503
+pg 240
+r 1 square (200 g) => 1 square (240 g)
+@@ 3f8165b9
+q Yield 2400 => 3200
+pg 200
+r 1 slice (150 g) => 1 slice (200 g)
+@@ 199566b2
+r shredded cabbage and lemon, rice and miso soup alongside => blistered shishito and grated daikon, rice alongside
+@@ 4f8ca5dd
+al+ 4 musaengchae
+al+ 11 musaengchae
+@@ bf208f43
+w soy sauce
+@@ fc7b93fe
+w bread
+@@ d88c9805
+pg 380
+r 300 g very cold => 380 g very cold
+@@ 0daa5df4
+pg 440
+r 250 g per portion => 440 g per portion
+@@ 84b07508
+pg 850
+r 450 g per portion => 850 g per portion
+@@ 4ddcb520
+pg 750
+r 450 g per portion => 750 g per portion
+@@ b5a7c195
+pg 210
+r 60 g spread between 2 slices => 100 g spread between 2 slices
+r 150 g per sandwich => 210 g per sandwich
+@@ 5cd47a58
+pg 520
+r 180 g veal with gravy over 160 g grits => 320 g veal and gravy over 200 g grits
+@@ 1d4dfd54
+pg 520
+r 400 g courtbouillon over 100 g rice => 370 g courtbouillon over 150 g rice
+@@ fa76afdc
+pg 540
+r 380 g per portion => 540 g per portion
+@@ 5648d9fb
+q Lemons 3 => 300
+pg 350
+r 300 g plate => 350 g plate
+r 30 g tartare sauce => 45 g tartare sauce
+@@ 031f359e
+al+ 10 curry powder
+@@ c4bd7035
+al+ 10 curry powder
+@@ af55b790
+al+ 10 curry powder
+@@ 9ec5378e
+al+ 10 curry powder
+@@ 016b3483
+al+ 10 curry powder
+@@ 0d629b96
+al+ 10 curry powder
+@@ f39d7b95
+al+ 10 curry powder
+@@ a374ea46
+al+ 10 curry powder
+@@ 7c3da7e0
+al+ 10 curry powder
+@@ 57c65947
+al+ 10 curry powder
+@@ bc8b6817
+al+ 10 curry powder
+@@ 3da9e2b3
+al+ 10 curry powder
+@@ 679fbfba
+al+ 10 curry powder
+@@ 2fa0d430
+al+ 10 curry powder
+@@ adcbe356
+al+ 10 curry powder
+@@ cbb85548
+al+ 10 curry powder
+@@ 204af5db
+al+ 10 curry powder
+@@ 3bf4cae2
+al+ 10 curry powder
+@@ b84dd0ec
+al+ 10 curry powder
+@@ 1a68d3c6
+al+ 10 curry powder
+@@ 5dcbc94a
+al+ 10 curry powder
+@@ 30d61579
+al+ 10 curry powder
+@@ 6e4f7b63
+al+ 10 curry powder
+@@ e41d63ef
+al+ 10 curry powder
+@@ 7a9a7716
+al+ 10 curry powder
+@@ 3f7a2242
+al+ 10 curry powder
+@@ 553c0126
+al+ 10 curry powder
+@@ b6260c3c
+al+ 10 curry powder
+@@ 845619a6
+al+ 10 curry powder
+@@ ae090148
+al+ 10 curry powder
+@@ 7345722d
+al+ 10 curry powder
+@@ 0f5de255
+al+ 10 curry powder
+@@ b8e439d6
+al+ 10 curry powder
+@@ b7adcdd0
+al+ 10 curry powder
+@@ 508dd5ab
+al+ 10 curry powder
+@@ d88c9805
+e 300 g por ración => 380 g por ración
+@@ 84b07508
+e 450 g por ración => 850 g por ración
+@@ 4ddcb520
+e 450 g por ración => 750 g por ración
+@@ e41d63ef
+e en un chafing GN => en un chafing GN

@@ -1,6 +1,6 @@
 // Import the cook's own tech cards from a spreadsheet: CSV, a table pasted from Excel or Google Sheets, or an .xlsx file.
 // One row per ingredient; the dish name repeats or is left empty under the first row. Steps can sit in their own column.
-import type { Mine } from "./catalog";
+import { libName, type Mine } from "./catalog";
 import { ALG } from "./constants";
 
 export type Table = string[][];
@@ -131,7 +131,7 @@ export function toDrafts(rows: Table): Draft[] | null {
     const al = cell(r, "al"); if (al) { cur.algs = [...new Set([...cur.algs, ...algsOf(al)])].sort((a, b) => a - b); cur.guessed = false; }
   }
   for (const d of out) {
-    if (d.guessed) d.algs = guessAlgs(d.ing.map((x) => x[0]));
+    if (d.guessed) d.algs = guessAlgs(d.ing.map((x) => libName(String(x[0])) ?? String(x[0])));
     if (!d.ing.length) d.warn.push("No ingredients");
     const txt = d.ing.filter((x) => typeof x[1] !== "number").length; if (txt) d.warn.push(txt + " amount" + (txt > 1 ? "s" : "") + " not in grams");
     if (!d.steps.length) d.warn.push("No method");
