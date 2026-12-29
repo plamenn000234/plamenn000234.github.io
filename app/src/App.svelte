@@ -112,7 +112,7 @@
   {:else if rt.view === "tools"}<Tools />
   {:else if rt.view === "tool"}{#key rt.arg}<Tool id={rt.arg} />{/key}
   {:else if rt.view === "kitchen"}<Kitchen />
-  {:else if rt.view === "recipes"}{#key rt.arg}<Recipes />{/key}
+  {:else if rt.view === "recipes"}{#key rt.arg + "?" + (rt.q.get("q") ?? "") + router.again}<Recipes />{/key}
   {:else if rt.view === "recipe"}<Recipe id={rt.arg} />
   {:else if rt.view === "learn"}<Lazy load={L.Learn} />
   {:else if rt.view === "cook"}{#key rt.arg}<Lazy load={L.Cook} id={rt.arg} />{/key}

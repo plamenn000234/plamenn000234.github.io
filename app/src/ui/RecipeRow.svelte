@@ -5,15 +5,13 @@
   import { D, type Recipe, dishPic } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { favs } from "../core/kitchen.svelte";
-  import { who } from "../core/who.svelte";
   import { por } from "../core/util";
-  // dense: long lists (a collection, search results) drop the dish mark, so 7–8 cards fit on a phone screen;
-  // home cooks choose by eye and keep a small one
+  // dense: long lists (a collection, search results) have a small drawing of the dish type, no taller than the three lines beside it
   // place: what stands first in the last line instead of the collection ("" = nothing)
   let { r, hint = "", dense = false, place }: { r: Recipe; hint?: string; dense?: boolean; place?: string } = $props();
 </script>
 <a class="row" class:dense href="#r-{r.id}">
-  {#if !dense || who.home}<Dish kind={dishPic(r)} size={dense ? 44 : 56} />{/if}
+  <Dish kind={dishPic(r)} size={dense ? 44 : 56} />
   <span class="tx">
     {#if hint}<small class="hint">{hint}</small>{/if}
     <b>{rt(r)}</b>

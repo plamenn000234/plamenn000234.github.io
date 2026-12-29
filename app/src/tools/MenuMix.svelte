@@ -77,18 +77,18 @@
         <Field label={tx("Sold")} bind:value={x.n} />
         <Field label={tx("Portion cost")} unit={c} placeholder={r?.ac != null ? m2(r.ac) : tx("type it")} bind:value={x.c} />
       </div>
-      {#if r?.cm != null}<small class="muted">{tx("Profit")} {m2(r.cm)} {c} {tx("· food cost")} {f1(r.fc!)} %{r.mix != null ? " · " + tf("{0} % of sales", f1(r.mix)) : ""}</small>{/if}
+      {#if r?.cm != null}<small class="muted">{tx("Profit")} {money(r.cm)} {tx("· food cost")} {f1(r.fc!)} %{r.mix != null ? " · " + tf("{0} % of sales", f1(r.mix)) : ""}</small>{/if}
     </div>
   {/if}{/each}</div>
   {#if res.n >= 2}
-    <Outs items={[["Portions sold", String(res.total), ""], ["Average profit", m2(res.avgCm), " " + c], ["Food cost", res.fc != null ? f1(res.fc) : "–", " %"], ["Gross profit", m2(res.gp), " " + c]]} />
+    <Outs items={[["Portions sold", String(res.total), ""], ["Average profit", money(res.avgCm)], ["Food cost", res.fc != null ? f1(res.fc) : "–", " %"], ["Gross profit", money(res.gp)]]} />
     <div class="quad">
       {#each [["Plowhorse", "Popular, low profit"], ["Star", "Popular, high profit"], ["Dog", "Rare, low profit"], ["Puzzle", "Rare, high profit"]] as [k, l]}
         <div class="q {k.toLowerCase()}"><b>{tx(k)}</b><small>{tx(l)}</small><ul>{#each res.rows.filter((r) => r.cls === k) as r}<li>{r.t}</li>{:else}<li class="muted">–</li>{/each}</ul></div>
       {/each}
     </div>
     {#each ["Star", "Plowhorse", "Puzzle", "Dog"] as k}{#if res.rows.some((r) => r.cls === k)}<p class="note"><b>{tx(k)}:</b> {tx(ADVICE[k])}</p>{/if}{/each}
-    <p class="note">{tx("Popular = at least")} {f1(res.popLim)} {tx("% of portions sold (70 % of an equal share). High profit =")} {m2(res.avgCm)} {c} {tx("per portion or more (the weighted average).")}</p>
+    <p class="note">{tx("Popular = at least")} {f1(res.popLim)} {tx("% of portions sold (70 % of an equal share). High profit =")} {money(res.avgCm)} {tx("per portion or more (the weighted average).")}</p>
     <div class="acts"><Button small icon="copy" onclick={() => copyText(text(), "Copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Menu engineering"), text())}>{tx("Share")}</Button></div>
   {:else}<p class="note">{tx("Enter price and sold for at least two dishes to see the result.")}</p>{/if}
 {/if}

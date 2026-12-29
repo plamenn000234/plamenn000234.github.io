@@ -10,6 +10,7 @@ import { dishArt } from "./dishArt";
 import { ROOT } from "./root";
 export { ROOT };
 import { getData } from "./data";
+import { knownScore } from "./known";
 import { NO_FACTS, isDinner, type WeekFacts } from "./week";
 import { findHome, queryWords, type Hit } from "./homeFind";
 import { lang, names, namesReady, rt, titles, titlesFrom, titlesReady } from "./i18n.svelte";
@@ -190,7 +191,7 @@ export const piecesIn = (d: D0, c: Comp, i: number, N: number, p: number): [numb
 
 /* ---------- search ---------- */
 export const inColl = (r: Recipe, c: number) => r.f === c || r.also.includes(c);
-export interface Filter { q: string; coll: number; diet: number; free: Set<number>; low: boolean; sort: "rel" | "az" | "kcal"; only?: Set<string> | null; not?: Set<number> | null; course?: number; main?: number; cui?: number; sub?: string; home?: boolean }
+export interface Filter { q: string; coll: number; diet: number; free: Set<number>; low: boolean; sort: "rel" | "az" | "kcal"; only?: Set<string> | null; not?: Set<number> | null; course?: number; main?: number; cui?: number; sub?: string; home?: boolean; /** without a search: known dishes first, then these (the open holiday) */ lead?: Set<string> | null }
 // Search that understands cooks from everywhere: US and UK names, plurals and one typo.
 // Each group lists names of the same thing; the first is the one used in the tech cards.
 const SYN: string[][] = [
@@ -340,8 +341,16 @@ export function filtered(ui: Filter): Recipe[] {
   if (ui.sort === "az") out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0])));
   else if (ui.sort === "kcal") out.sort((a, b) => (a[0].kcal || 9999) - (b[0].kcal || 9999));
   else if (alts.length) out.sort((a, b) => b[1] - a[1] || rt(a[0]).localeCompare(rt(b[0])));
-  else out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0])));
+  else { out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0]))); if (ui.lead) return knownFirst(out.map((x) => x[0]), ui.lead); }
   return out.map((x) => x[0]);
+}
+let KN: { n: number; at: Map<string, number> } | null = null;
+/** A list by the alphabet with the dishes people know in front, then those of the open holiday; the second card of one name waits behind them. */
+function knownFirst(list: Recipe[], season: Set<string>): Recipe[] {
+  const head = (r: Recipe) => r.name.split(" · ")[0].toLowerCase();
+  if (KN?.n !== R.length) { const c = new Map<string, number>(); for (const r of R) c.set(head(r), (c.get(head(r)) || 0) + 1); KN = { n: R.length, at: new Map(R.map((r) => [r.id, knownScore(r.name, c.get(head(r))!)])) }; }
+  const seen = new Set<string>(), rank = new Map(list.map((r) => { const s = KN!.at.get(r.id) || 0, again = seen.has(head(r)); seen.add(head(r)); return [r, Math.max(again ? Math.min(s, 2) : s, season.has(r.id) ? 2.5 : 0)]; }));
+  return [...list].sort((a, b) => rank.get(b)! - rank.get(a)!);
 }
 
 /* ---------- what can I cook: search by the products you have ---------- */

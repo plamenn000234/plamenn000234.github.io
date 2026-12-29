@@ -7,6 +7,7 @@
   import Icon from "../ui/Icon.svelte";
   import Timed from "../ui/Timed.svelte";
   import { byId, detail, headIn, isEs, piecesIn, stepsIn, type Detail } from "../core/catalog";
+  import { cardUses, type Use } from "../core/stepUse";
   import { partOf, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { router } from "../core/router.svelte";
   import { toast } from "../core/ui.svelte";
@@ -23,23 +24,8 @@
   const note = $derived(noteOf(id));
   let d = $state<Detail | null>(null), i = $state(0), showIng = $state(false), awake = $state(false);
   $effect(() => { const rr = r; if (rr) detail(rr).then((x) => (d = x || { c: [] })).catch(() => (d = { c: [] })); });
-  // the grams of the ingredients a step names ("Season the beef with the salt and pepper" -> beef 2 kg · salt 20 g · pepper 5 g)
-  const SKIP = new Set(["fresh", "ground", "whole", "chopped", "sliced", "diced", "peeled", "dried", "unsalted", "salted", "minced", "grated", "crushed", "large", "small", "medium", "white", "black", "green", "plain", "light", "dark", "extra", "virgin", "cold", "warm", "soft", "hard", "with", "without", "cooked", "raw", "house", "dice", "cubes", "leaves", "sprigs", "juice", "pieces"]);
-  function named(text: string, list: Detail["c"][number][2]) {
-    const t = " " + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
-    const out: { n: string; full: string; q: number }[] = []; const taken = new Set<string>();
-    for (const x of list) {
-      if (typeof x[1] !== "number" || /^(cooked |total )?yield/i.test(x[0])) continue;
-      const base = x[0].split(/[,(;]/)[0].toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").trim();
-      const words = base.split(/\s+/).filter((w) => w.length >= 4 && !SKIP.has(w));
-      // a word shared by two ingredients ("beef" in Beef chuck and Beef stock) goes to the first one unless the step names the other in full
-      const full = t.includes(" " + base + " ");
-      const w = words.find((w) => !taken.has(w) && (t.includes(" " + w + " ") || t.includes(" " + w + "s ") || (w.endsWith("s") && t.includes(" " + w.slice(0, -1) + " "))));
-      if (full || w) { out.push({ n: x[0].split(/[,(]/)[0].trim(), full: x[0], q: x[1] }); if (w) taken.add(w); }
-    }
-    return out.slice(0, 6);
-  }
-  const steps = $derived(d ? d.c.flatMap((c) => stepsIn(d, c).map((s, k) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", s, use: named(c[3][k], c[2]), c, k }))) : []);
+  const uses = $derived(d ? cardUses(d.c) : []);
+  const steps = $derived(d ? d.c.flatMap((c, n) => stepsIn(d, c).map((s, k) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", s, use: uses[n][k]?.use ?? [], rest: uses[n][k]?.rest ?? [], c, k }))) : []);
   const ings = $derived(d ? d.c.flatMap((c) => c[2].map((x) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", n: x[0], q: x[1] }))) : []);
 
   $effect(() => {
@@ -72,6 +58,7 @@
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
+{#snippet amount(u: Use)}<li><span>{pn(u.full) === u.full ? u.n : pn(u.full).split(/[,(]/)[0].trim()}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b>{#if u.many}<small>{tx("in all")}</small>{/if}</li>{/snippet}
 {#if served}<Service dish={(r && rt(r)) || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
@@ -90,7 +77,8 @@
     <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + partOf(steps[i].comp, p !== r.N) : ""}</p></div>
       {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r ? rt(r) : ""} /></p>
-        {@const pcs = piecesIn(d, steps[i].c, steps[i].k, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u}<li><span>{pn(u.full) === u.full ? u.n : pn(u.full).split(/[,(]/)[0].trim()}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b></li>{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}{/key}
+        {@const pcs = piecesIn(d, steps[i].c, steps[i].k, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u (u.key)}{@render amount(u)}{/each}{#each pcs as [q, w] (w)}<li><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}
+        {#if steps[i].rest.length}<p class="rl">{tx("Also in the recipe")}</p><ul class="use">{#each steps[i].rest as u (u.key)}{@render amount(u)}{/each}</ul>{/if}{/key}
       {#if who.home && !isEs(d)}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
       {#if i === 0 && note}<p class="next cn"><span>{tx("My notes")}</span>{note}</p>{/if}
       {#if steps[i + 1]}<p class="next"><span>{tx("Next")}</span>{steps[i + 1].s}</p>{/if}
@@ -105,7 +93,7 @@
 <style>
   .use { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .use li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: var(--r); background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); font-size: 15px; }
-  .use b { font-size: 16px; color: var(--accent); }
+  .use b { font-size: 16px; color: var(--accent); } .use small { font-size: 13px; color: var(--muted); margin-left: -3px; } .rl { margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--muted); } .rl + .use { margin-top: 8px; }
   .cook { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); padding: 0 0 calc(var(--sab) + 14px); }
   header { display: flex; align-items: center; gap: 12px; padding: calc(var(--sat) + 10px) 16px 10px; background: var(--fr); --ink: var(--fr-ink); --muted: var(--fr-mute); --sunk: var(--fr-2); color: var(--ink); }
   .ttl { flex: 1; min-width: 0; display: grid; text-align: center; } .ttl b { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ttl small { font-size: 12.5px; color: var(--muted); }

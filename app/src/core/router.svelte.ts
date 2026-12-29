@@ -149,6 +149,10 @@ class Router {
   get keep(): Record<string, any> { return this.#trail[this.#at]?.keep ?? {}; }
   /** Changes the address of the open screen without a new entry in the history. */
   swap(h: string) { history.replaceState(history.state, "", h); const t = this.#trail[this.#at]; if (t) t.h = h; this.#want = h; this.hash = h; }
+  /** Counts the times a list was asked for again under the address it already has. */
+  again = $state(0);
+  /** A link to a list with a search: also when the address is the same, the list starts over from it and not from what was typed there since. */
+  ask(h: string) { if (location.hash !== h) { location.hash = h; return; } const t = this.#trail[this.#at]; if (t) t.keep = {}; this.again++; jump(0); }
   go(h: string) { if (location.hash === h) { this.#want = h; this.hash = h; } else location.hash = h; }
 }
 export const router = new Router();

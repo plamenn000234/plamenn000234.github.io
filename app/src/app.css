@@ -138,7 +138,8 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .page .back + .ticket { margin-top: -30px; padding-top: 34px; border-radius: 0; z-index: 0; }
 .hang { margin-top: -30px; z-index: 0; } .hang.ticket { border-radius: 0; }
 :root:has(:is(.mast, .back)) header.top { box-shadow: none; }
-@media (max-width: 360px) { .mast h1 { font-size: 46px; } }
+/* phones: the band is a head, not a poster, so the content starts higher */
+@media (max-width: 699px) { .mast { padding: 8px 0 24px; } .mast h1 { font-size: 42px; } .mast.slim { padding: 4px 0 20px; } }
 
 /* surfaces */
 .card { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); }
