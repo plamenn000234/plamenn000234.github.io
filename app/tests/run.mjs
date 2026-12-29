@@ -1955,6 +1955,16 @@ await test("at home: dinner in 45 minutes, cook it, say if it is worth a second 
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("at home: the cooking diary by months, one tap on a dish writes it, a wrong line goes away", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#diary"); await p.waitForSelector("text=Nothing cooked yet");
+  await p.goto(BASE + "#h-goulash"); await p.click(".log button:has-text('I cooked it today')"); await p.waitForSelector(".log button:has-text('Cooked today')"); await p.click(".log .ag button:has-text('Yes')");
+  await p.click(".log a:has-text('Cooking diary')"); await p.waitForSelector("h1:has-text('Cooking diary')"); await p.waitForSelector("section li"); const s = await p.locator("section li").innerText(); assert(/oulash/i.test(s) && /Cook it again/.test(s), "the line: " + s);
+  assert(/Cooked 1 time, 1 dish/.test(await p.locator(".mast").innerText()), "one is one: " + await p.locator(".mast").innerText());
+  await p.click("section li a"); await p.waitForFunction(() => location.hash === "#h-goulash"); await p.goBack(); await p.waitForSelector("h1:has-text('Cooking diary')");
+  await p.click("button:text-is('Edit')"); await p.click("section li button"); await p.waitForSelector("text=Nothing cooked yet"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("at home: yesterday's dinner is asked about once, and a dish nobody wants again leaves the dinners", async () => {
   const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
   await p.goto(BASE + "#today"); await p.waitForSelector(".sw a"); const k = (await p.locator(".sw a").first().getAttribute("href")).slice(3), id = Object.entries(SETS.r).find(([, r]) => r.k === k)[0];

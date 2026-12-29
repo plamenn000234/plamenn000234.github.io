@@ -24,3 +24,10 @@ export const skipped = (l: Cooked[]) => byMark(l, -1);
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 /** The dish to ask about on the first screen: cooked yesterday to a week ago and not answered yet. */
 export const ask = (l: Cooked[], today: string) => l.find((e) => { const n = days(e.d, today); return e.m === undefined && n >= 1 && n <= 7; })?.k || "";
+export const uncook = (l: Cooked[], k: string, d: string): Cooked[] => l.filter((e) => e.k !== k || e.d !== d);
+/** The diary by months, the newest first. */
+export function months(l: Cooked[]): { k: string; rows: Cooked[] }[] {
+  const out: { k: string; rows: Cooked[] }[] = [];
+  for (const e of [...l].sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0))) { const k = e.d.slice(0, 7); if (out[out.length - 1]?.k !== k) out.push({ k, rows: [] }); out[out.length - 1].rows.push(e); }
+  return out;
+}

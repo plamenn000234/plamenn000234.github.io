@@ -1,9 +1,14 @@
 // What was cooked at home and whether to cook it again.
 import { describe, expect, it } from "vitest";
-import { ask, cleanDiary, cooked, history, liked, mark, skipped } from "../../src/core/diary";
+import { ask, cleanDiary, cooked, history, liked, mark, skipped, months, uncook } from "../../src/core/diary";
 import type { Cooked } from "../../src/core/diary";
 const e = (k: string, d: string, m?: 1 | 0 | -1): Cooked => ({ k, d, ...(m === undefined ? {} : { m }) });
 
+describe("the diary page", () => {
+  const l = [{ k: "b", d: "2027-01-02" }, { k: "a", d: "2026-12-29", m: 1 as const }, { k: "b", d: "2026-12-30", m: 0 as const }];
+  it("a wrong tap goes away, the other days stay", () => { expect(uncook(l, "b", "2027-01-02")).toEqual(l.slice(1)); expect(uncook(l, "x", "2027-01-02")).toEqual(l); });
+  it("months from the newest, days from the newest", () => { expect(months(l).map((m) => [m.k, m.rows.map((r) => r.d)])).toEqual([["2027-01", ["2027-01-02"]], ["2026-12", ["2026-12-30", "2026-12-29"]]]); });
+});
 describe("cooking diary", () => {
   it("writes a dish once a day, newest first", () => {
     let l = cooked([], "a", "2026-12-01"); l = cooked(l, "a", "2026-12-01"); l = cooked(l, "b", "2026-12-02");

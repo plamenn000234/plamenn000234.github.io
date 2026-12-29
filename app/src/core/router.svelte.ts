@@ -19,6 +19,7 @@ export function parse(h: string): Route {
   // cooking at home: ready sets, a set, a home recipe, cooking several dishes by the minute
   if (h === "#sets") return { tab: "kitchen", view: "sets", arg: "", q };
   if (h === "#year") return { tab: "kitchen", view: "year", arg: "", q };
+  if (h === "#diary") return { tab: "today", view: "diary", arg: "", q };
   if (h === "#dinners") return { tab: "kitchen", view: "dinners", arg: "", q };
   if ((a = m("#set-")) != null) return { tab: "kitchen", view: "set", arg: a, q };
   if ((a = m("#h-")) != null) return { tab: "kitchen", view: "homedish", arg: a, q };

@@ -88,7 +88,7 @@
   .res b { font-size: 18px; } .res p { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
   .res.fz { display: flex; align-items: center; gap: 12px; padding-left: 8px; }
   .cf { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .cf .tf { flex: 1 1 220px; }
-  .one { padding: 18px 18px 20px; display: grid; gap: 14px; animation: in .22s var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateX(14px); } } @media (prefers-reduced-motion: reduce) { .one { animation: none; } }
+  .one, .qz { max-width: 760px; } .one { padding: 18px 18px 20px; display: grid; gap: 14px; animation: in .22s var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateX(14px); } } @media (prefers-reduced-motion: reduce) { .one { animation: none; } }
   .cnt { font-size: 14px; color: var(--muted); } .dots { display: flex; gap: 4px; } .dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--sunk); } .dots .now { background: var(--ink-2); } .dots .ok { background: var(--ok); } .dots .no { background: var(--warn); }
   .one h2 { font-size: 22px; line-height: 1.25; margin: 2px 0 4px; } .one .opts button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; font-size: 16px; }
   .nx { display: grid; gap: 14px; } .nx p { font-size: 15.5px; line-height: 1.45; } .nx a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .nx :global(.btn) { min-height: 52px; font-size: 16px; }

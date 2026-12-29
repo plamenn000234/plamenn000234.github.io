@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cap, t as tx, lang, dloc, nf } from "../core/i18n.svelte";
+  import { cap, t as tx, lang, dloc, nf, rt } from "../core/i18n.svelte";
   // The first screen at home: what is for dinner today, the ready sets, and the whole library by dish.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -59,7 +59,7 @@
   const quick = $derived(home.d ? tonight(home.d, eat.v, Math.floor((Date.now() - now.getTimezoneOffset() * 6e4) / 864e5), 6, skipped(diary.v)) : []);
   const good = $derived(home.d ? liked(diary.v).filter((id) => home.d!.r[id]).slice(0, 8) : []);
   // cooked in the last days and not answered yet: one question, one tap
-  const how = $derived.by(() => { const id = askDish(diary.v, iso(now)); return id ? { id, n: home.d?.r[id]?.n || home.bySlug(id)?.dish.n } : null; });
+  const how = $derived.by(() => { const id = askDish(diary.v, iso(now)); return id ? { id, n: home.d?.r[id]?.n || home.bySlug(id)?.dish.n || (byId.get(id) ? ([rt(byId.get(id)!), rt(byId.get(id)!)] as [string, string]) : undefined) } : null; });
   let first = ""; try { first = localStorage.getItem("bb-first") || ""; if (!first) localStorage.setItem("bb-first", iso(now)); } catch {}
   const day2 = !!first && first < iso(now);
   const ask = $derived(!how && !cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
@@ -93,7 +93,7 @@
 
   {#snippet row(ids: string[], d: NonNullable<typeof home.d>)}<div class="sw">{#each ids as id (id)}{@const h = d.r[id]}<a href="#h-{h.k}"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="112" height="112" loading="lazy" decoding="async" /><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}</small></a>{/each}</div>{/snippet}
   {#if home.d && quick.length}<section class="sec"><div class="sec-h"><h2>{tx("Dinner in 45 minutes")}</h2><a href="#dinners">{tx("All dishes")}</a></div>{@render row(quick, home.d)}</section>{/if}
-  {#if home.d && good.length > 1}<section class="sec"><div class="sec-h"><h2>{tx("Worth cooking again")}</h2></div>{@render row(good, home.d)}</section>{/if}
+  {#if home.d && good.length > 1}<section class="sec"><div class="sec-h"><h2>{tx("Worth cooking again")}</h2><a href="#diary">{tx("Cooking diary")}</a></div>{@render row(good, home.d)}</section>{:else if diary.v.length}<a class="lib" href="#diary"><Icon name="flame" size={22} /><span><b>{tx("Cooking diary")}</b><small>{tx("What you cooked, when, and whether to cook it again")}</small></span><Icon name="fwd" size={16} /></a>{/if}
 
   {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 

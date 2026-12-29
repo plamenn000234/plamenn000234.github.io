@@ -6,7 +6,7 @@
   import MyPhoto from "./MyPhoto.svelte";
   import Again from "./Again.svelte";
   import { history } from "../core/diary";
-  import { diary } from "../core/diary.svelte";
+  import { cookedNow, cookedOn, diary, forget } from "../core/diary.svelte";
   import { dayOf } from "../core/week";
   import { noteOf, notes, setNote } from "../core/notes.svelte";
   import { toast } from "../core/ui.svelte";
@@ -19,7 +19,8 @@
 </script>
 <section class="log">
   <h2>{tx("In your kitchen")}</h2>
-  {#if H.n}<p class="n">{tx("Times cooked")}: <b>{H.n}</b>. {tx("Last time")}: {last}.</p>{/if}
+  {#if H.n}<p class="n">{tx("Times cooked")}: <b>{H.n}</b>. {tx("Last time")}: {last}. <a href="#diary">{tx("Cooking diary")}</a></p>{/if}
+  <div><Button small icon={cookedOn(id) ? "check" : "flame"} pressed={cookedOn(id)} onclick={() => (cookedOn(id) ? forget(id) : cookedNow([id]))}>{tx(cookedOn(id) ? "Cooked today" : "I cooked it today")}</Button></div>
   <p>{tx("Would you cook it again?")}</p>
   <Again {id} {name} />
   {#if edit}<label class="tf"><span>{tx("My notes")}</span><!-- svelte-ignore a11y_autofocus --><textarea rows="4" bind:value={draft} maxlength="2000" autofocus placeholder={tx("e.g. Less chilli for the children. Ten minutes longer in our oven.")}></textarea></label>
@@ -28,7 +29,7 @@
   <MyPhoto {id} {name} bind:photo>{#if !edit && !note}<Button small icon="edit" onclick={() => { draft = ""; edit = true; }}>{tx("Add a note")}</Button>{/if}</MyPhoto>
 </section>
 <style>
-  .log { display: grid; gap: 12px; margin-top: 36px; max-width: 68ch; } h2 { margin: 0; } p { margin: 0; } .n { color: var(--ink-2); } .n b { color: var(--ink); } .two { display: flex; flex-wrap: wrap; gap: 8px; }
+  .log { display: grid; gap: 12px; margin-top: 36px; max-width: 68ch; } h2 { margin: 0; } p { margin: 0; } .n { color: var(--ink-2); } .n a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .n b { color: var(--ink); } .two { display: flex; flex-wrap: wrap; gap: 8px; }
   .tf { display: grid; gap: 5px; font-size: 13px; color: var(--muted); } textarea { width: 100%; padding: 12px 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.45; resize: vertical; } textarea:focus { outline: 2px solid var(--ink); }
   .nt { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); } .nt p { flex: 1; white-space: pre-line; font-size: 16px; overflow-wrap: anywhere; } .nt button { border: 0; background: none; min-height: 44px; padding: 0 4px; margin: -8px 0; color: var(--ink-2); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 </style>

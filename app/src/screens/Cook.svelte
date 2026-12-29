@@ -15,6 +15,7 @@
   import { who } from "../core/who.svelte";
   import { plainWords } from "../core/plain";
   import Plain from "../ui/Plain.svelte";
+  import { cookedNow } from "../core/diary.svelte";
   import Service from "../ui/Service.svelte";
   import { voice, type Said } from "../core/voice.svelte";
   import { SvelteSet } from "svelte/reactivity";
@@ -67,7 +68,7 @@
   // the last step: "Service!" (the bell on the pass), what was cooked, then back to the recipe
   const t0 = Date.now();
   let served = $state(false);
-  function finish() { if (served) return; win("cook:done"); served = true; try { localStorage.removeItem(PLACE); } catch {} }
+  function finish() { if (served) return; win("cook:done"); if (who.home && r) cookedNow([r.id]); served = true; try { localStorage.removeItem(PLACE); } catch {} }
   function exit() { router.go("#r-" + id); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };

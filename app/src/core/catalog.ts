@@ -352,13 +352,13 @@ export function filtered(ui: Filter): Recipe[] {
   else { out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0]))); if (ui.lead) return knownFirst(out.map((x) => x[0]), ui.lead); }
   return out.map((x) => x[0]);
 }
-let KN: { n: number; at: Map<string, number> } | null = null;
+let KN: { n: number; many: Map<string, number>; at: Map<string, number> } | null = null;
 const KNOWN_UP = [0, 1, 1, 4, 6];
 const headName = (r: Recipe) => r.name.split(" · ")[0].toLowerCase();
-/** How well people know the dish, 0 to 4 (known.ts); counted once for the whole library. */
+/** How well people know the dish, 0 to 4 (known.ts); counted when a list first meets it. */
 function known(r: Recipe): number {
-  if (KN?.n !== R.length) { const c = new Map<string, number>(); for (const x of R) c.set(headName(x), (c.get(headName(x)) || 0) + 1); KN = { n: R.length, at: new Map(R.map((x) => [x.id, knownScore(x.name, c.get(headName(x))!)])) }; }
-  return KN.at.get(r.id) || 0;
+  if (KN?.n !== R.length) { const many = new Map<string, number>(); for (const x of R) many.set(headName(x), (many.get(headName(x)) || 0) + 1); KN = { n: R.length, many, at: new Map() }; }
+  let s = KN.at.get(r.id); if (s === undefined) KN.at.set(r.id, (s = knownScore(r.name, KN.many.get(headName(r))!))); return s;
 }
 /** A list by the alphabet with the dishes people know in front, then those of the open holiday; the second card of one name waits behind them. */
 function knownFirst(list: Recipe[], season: Set<string>): Recipe[] {
