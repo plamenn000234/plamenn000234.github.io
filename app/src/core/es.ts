@@ -3791,4 +3791,5 @@ export const ES: Record<string, string> = {
 "Maybe": "Quizá",
 "No": "No",
 "Start over": "Empezar de nuevo",
+"Recent searches": "Búsquedas recientes",
 };

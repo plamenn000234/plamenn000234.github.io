@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
+  import { finds } from "../core/finds.svelte";
   import { t as tx, lang, nf, tf, pn, titles } from "../core/i18n.svelte";
   import { enToEs } from "../core/plainSearch";
   import RecipeRow from "../ui/RecipeRow.svelte";
@@ -66,6 +68,7 @@
   let subAt = $state<string>(kept.sub ?? "");
   const sub = $derived(subs.find(([n]) => coll + ":" + n === subAt)?.[0] ?? "");
   /** in a collection the row says the subsection: the name of the collection is the title above */
+  onDestroy(() => { if (q.trim() && res.list.length) finds.add(q); });
   const place = (r: (typeof R)[number]) => (coll < 0 || r.f !== coll || !r.sub ? undefined : sub ? "" : subOf(r));
   const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter((x) => x[1] > 0);
   const browsing = $derived(!!q.trim() || coll >= 0 || course >= 0 || onlyFav || onlyNew || diet > 0 || free.size > 0 || low || esOnly || avoid.v.length > 0);

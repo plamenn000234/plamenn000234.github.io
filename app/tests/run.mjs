@@ -1979,6 +1979,12 @@ await test("tools: what to use instead finds a product by a word", async () => {
   assert(/lemon juice/.test(await p.locator("main dl").innerText()), "buttermilk has its answer"); await p.locator("main input[type=search]").last().fill("zzz"); await p.waitForSelector("text=No replacement here"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("search: the last searches wait in the empty search, one tap brings one back", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#kitchen"); await p.click(".sbtn"); await p.fill(".panel input", "carbonara"); await p.waitForSelector(".panel .rl a"); await p.click(".panel .rl a"); await p.waitForSelector(".panel", { state: "detached" });
+  await p.click(".sbtn"); await p.waitForSelector(".panel .ch button:has-text('carbonara')"); assert(await p.locator(".panel h4:has-text('Recently opened')").count() === 1, "the dish opened last is there"); await p.click(".panel .ch button"); await p.waitForSelector(".panel .rl a");
+  await p.fill(".panel input", ""); await p.click(".panel button:has-text('Clear')"); await p.waitForSelector(".panel .ch", { state: "detached" }); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);
