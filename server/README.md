@@ -24,6 +24,7 @@ after `ChefsheetApp.googleSignIn(clientId)`.
 `/kitchens` (create, join, members and roles, `/board` prep board, `/recipes` shared recipes), `/certs` + `/c/<id>` (public check page),
 `/community` (list, search, share, report, admin moderation), `/ev` (anonymous counts) + `/stats` (admin), `/import` (photo, needs the key).
 v3: `/scores` + `/kitchens/<id>/scores` + `/leaders` (leaderboards, public only with a nickname), `/me/profile`, `/share` + `/s/<id>` (tech card by link),
+`POST /recipe` (reads the recipe data of a web page for "Import recipes"; keeps nothing),
 `/fix` + `/admin/fixes` (recipe mistake reports), `/sync?meta=1` and `base` (sync between devices), `/kitchens/<id>/order` (order for the brigade),
 `/push`, `/push/key`, `/push/msg` + the cron `scheduled()` (reminders).
 
