@@ -15,6 +15,8 @@
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES, REPORT_TO } from "../core/constants";
   import { track } from "../core/cloud.svelte";
+  import { dropFolder, folders, nameFolder } from "../core/folders.svelte";
+  import FolderSheet from "../ui/FolderSheet.svelte";
   import { favs } from "../core/kitchen.svelte";
   import { router } from "../core/router.svelte";
   import { Typed } from "../core/typed.svelte";
@@ -34,6 +36,11 @@
   const esIds = $derived(lang.v === "es" && titles.v ? new Set(Object.keys(titles.v)) : null), esOnly = $derived(esPick && !!esIds);
   const arg = $derived(router.route.arg);
   const onlyFav = $derived(arg === "fav");
+  // one of the cook's own folders (#folder-…)
+  const own = $derived(arg.startsWith("f:") ? folders.v.find((f) => f.id === arg.slice(2)) : undefined), inOwn = $derived(arg.startsWith("f:"));
+  let making = $state(false), naming = $state<string | null>(null), arm = $state(false);
+  const saveName = () => { if (own && naming !== null) nameFolder(own.id, naming); naming = null; };
+  function drop0() { if (!own) return; if (!arm) { arm = true; setTimeout(() => (arm = false), 3500); return; } dropFolder(own.id); arm = false; location.replace("#recipes-fav"); toast.show("Folder deleted, the recipes stay in the library"); }
   const haveMode = $derived(arg === "have");
   const useText = (h: { hit: number; miss: number }) => `${tx("Uses")} ${h.hit} ${tx("of")} ${pantry.v.length}` + (h.miss ? ` · ${h.miss} ${tx("more to get")}` : " · " + tx("nothing else to buy"));
   const onlyNew = $derived(arg === "new");
@@ -71,16 +78,16 @@
   onDestroy(() => { if (q.trim() && res.list.length) finds.add(q); });
   const place = (r: (typeof R)[number]) => (coll < 0 || r.f !== coll || !r.sub ? undefined : sub ? "" : subOf(r));
   const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter((x) => x[1] > 0);
-  const browsing = $derived(!!q.trim() || coll >= 0 || course >= 0 || onlyFav || onlyNew || diet > 0 || free.size > 0 || low || esOnly || avoid.v.length > 0);
+  const browsing = $derived(!!q.trim() || coll >= 0 || course >= 0 || onlyFav || inOwn || onlyNew || diet > 0 || free.size > 0 || low || esOnly || avoid.v.length > 0);
   let rev = $state(0);
   function restore(e: Event) {
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
     f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Toquebook backup" : n + " " + tx("recipes restored")); rev++; inp.value = ""; });
   }
-  const res = $derived.by(() => { void rev; return search({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : esOnly ? esIds : null, not: notSet, course, main, cui, sub, home: who.home, lead: onlyFav || coll === mineFolder() ? null : lead }); });
+  const res = $derived.by(() => { void rev; return search({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: inOwn ? new Set(own?.ids) : onlyFav ? new Set(favs.v) : onlyNew ? newIds : esOnly ? esIds : null, not: notSet, course, main, cui, sub, home: who.home, lead: onlyFav || inOwn || coll === mineFolder() ? null : lead }); });
   const list = $derived(res.list);
   let first = true;
-  $effect(() => { q; coll; course; main; cui; sub; onlyFav; onlyNew; diet; sort; free; low; esOnly; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
+  $effect(() => { q; coll; course; main; cui; sub; onlyFav; own; onlyNew; diet; sort; free; low; esOnly; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
   $effect(() => { Object.assign(kept, { q: find.text, diet, sort, free: [...free], low, esOnly: esPick, showF, main, cui, sub: subAt, shown }); });
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + (esOnly ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
@@ -92,6 +99,7 @@
     {#if coll >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(D.folders[coll][0])}</h1>
     {:else if course >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(COURSES[course][0])}</h1>
     {:else if onlyFav}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("Favourites")}</h1>
+    {:else if inOwn}<a class="bk" href="#recipes-fav"><Icon name="back" size={16} />{tx("Favourites")}</a><h1>{own?.n || tx("Folder")}</h1>
     {:else if haveMode}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("What can I cook?")}</h1>
     {:else}<h1>{tx("Recipes")}</h1>{/if}
     {#if !haveMode}<div class="sbar">
@@ -106,9 +114,9 @@
       <Button small icon="filter" pressed={showF} onclick={() => (showF = !showF)}>{tx("Filters")}{nFilters ? " · " + nFilters : ""}</Button></div>
     {#if pantry.v.length}<div class="have">{#each pantry.v as i}<button class="hc" onclick={() => pantry.del(i)} aria-label="{tx("Remove")} {label(i)}">{label(i)}<Icon name="close" size={14} /></button>{/each}<button class="clr" onclick={() => pantry.set([])}>{tx("Clear")}</button></div>{/if}
   {:else}
-  {#if drop && (coll < 0 && course < 0 && !onlyFav && !q.trim() || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx(who.home ? "new recipes" : "new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>
-  {:else if drop === undefined && coll < 0 && course < 0 && !onlyFav && !q.trim()}<div class="drop" aria-hidden="true" style:visibility="hidden">&nbsp;</div>{/if}
-  {#if coll < 0 && course < 0 && !onlyFav && !q.trim()}<div class="chips">
+  {#if drop && (coll < 0 && course < 0 && !onlyFav && !inOwn && !q.trim() || onlyNew)}<a class="drop" class:on={onlyNew} href={onlyNew ? "#recipes" : "#recipes-new"}><b>{tx("New this month")}</b><span>{drop.ids.length} {tx(who.home ? "new recipes" : "new tech cards")}</span><Icon name={onlyNew ? "close" : "fwd"} size={14} /></a>
+  {:else if drop === undefined && coll < 0 && course < 0 && !onlyFav && !inOwn && !q.trim()}<div class="drop" aria-hidden="true" style:visibility="hidden">&nbsp;</div>{/if}
+  {#if coll < 0 && course < 0 && !onlyFav && !inOwn && !q.trim()}<div class="chips">
     {#each seas as s (s.id)}<a class="chip sea" href="#season-{s.id}"><Icon name="star" size={14} />{tx(s.name)}</a>{/each}
     <a class="chip" class:on={onlyFav} href={onlyFav ? "#recipes" : "#recipes-fav"}><Icon name="star" size={14} />{tx("Favourites")} {favs.v.length || ""}</a>
     {#if esIds}<button class="chip" class:on={esOnly} aria-pressed={esOnly} onclick={() => (esPick = !esPick)}>{tx("In Spanish")} {nf(esIds.size)}</button>{/if}
@@ -117,6 +125,15 @@
     <a class="chip" href="#new"><Icon name="plus" size={14} />{tx("New recipe")}</a>
   </div>{/if}
   {/if}
+  {#if (onlyFav || inOwn) && !q.trim()}
+    <div class="tags" aria-label={tx("Folders")}>
+      <a class="chip" class:on={onlyFav} href="#recipes-fav"><Icon name="star" size={14} />{tx("Favourites")} <small>{favs.v.length}</small></a>
+      {#each folders.v as f (f.id)}<a class="chip" class:on={own?.id === f.id} href="#folder-{f.id}">{f.n} <small>{f.ids.length}</small></a>{/each}
+      <button class="chip" onclick={() => (making = true)}><Icon name="plus" size={14} />{tx("New folder")}</button>
+    </div>
+    {#if own}<div class="acts mine" style="margin-top:12px">{#if naming !== null}<form class="rn" onsubmit={(e) => { e.preventDefault(); saveName(); }}><input aria-label={tx("Name")} bind:value={naming} maxlength="40" /><Button small kind="pri" icon="check">{tx("Save")}</Button></form>{:else}<Button small icon="edit" onclick={() => (naming = own.n)}>{tx("Rename")}</Button><Button small icon="trash" onclick={drop0}>{tx(arm ? "Tap again to delete" : "Delete folder")}</Button>{/if}</div>{/if}
+  {/if}
+  {#if making}<FolderSheet onclose={() => (making = false)} />{/if}
   {#if course >= 0}
     <div class="tags" aria-label={tx("Made of")}>
       <button class="chip" class:on={main < 0} onclick={() => (main = -1)}>{tx("Any")}</button>
@@ -164,12 +181,14 @@
   {:else if browsing}
     {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} alt={res.q} />{/if}
     {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
-    <p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1] + (sub ? "?s=" + encodeURIComponent(sub) : ""))}>{tx("Card book PDF")}</a>{/if}</p>
+    <p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || own || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (own ? "f-" + own.id : onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1] + (sub ? "?s=" + encodeURIComponent(sub) : ""))}>{tx("Card book PDF")}</a>{/if}</p>
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} place={place(r)} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
     {:else if onlyFav && !favs.v.length}
       <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
+    {:else if inOwn && !own?.ids.length}
+      <Empty art="fav" title={tx("Nothing in this folder yet")}>{tx("Open a recipe and choose Put in a folder.")}</Empty>
     {:else if arg === "c:__mine" && !q.trim() && !R.some((r) => r.f === mineFolder())}
       <Empty art="fav" title={tx("No recipes of your own yet")}>{tx("Write your first tech card, or bring your cards from Excel.")}</Empty>
       <div class="more"><a class="btn pri" href="#new"><Icon name="plus" size={16} /><span>{tx("New recipe")}</span></a></div>
@@ -231,7 +250,7 @@
   .ask :global(svg) { color: var(--accent); }
   .rack { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 2px var(--gap) 12px; scroll-snap-type: x mandatory; }
   .rack::-webkit-scrollbar { display: none; }
-  .mine { margin: 4px 0 6px; }
+  .mine { margin: 4px 0 6px; } .rn { display: flex; gap: 8px; flex: 1; max-width: 420px; } .rn input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font: inherit; font-size: 16px; }
   .tags { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 10px calc(-1 * var(--gap)) 0; padding: 2px var(--gap) 4px; }
   .tags::-webkit-scrollbar { display: none; }
   .tags .chip { border: 0; } .tags small { color: var(--muted); font-weight: 400; } .tags .on small { color: inherit; opacity: .75; }

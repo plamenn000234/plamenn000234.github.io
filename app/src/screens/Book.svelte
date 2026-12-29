@@ -7,6 +7,7 @@
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
   import { R, D, byId, inColl, subOf, mineFolder, type Recipe } from "../core/catalog";
+  import { folders } from "../core/folders.svelte";
   import { favs, ord } from "../core/kitchen.svelte";
   import { makePdf, fileBase } from "../core/files";
   import { router } from "../core/router.svelte";
@@ -16,9 +17,10 @@
   const MAX = 300, KEY = "cs-book";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } })();
   const fi = src.startsWith("c-") ? D.folders.findIndex((f) => f[1] === src.slice(2)) : -1;
+  const own = src.startsWith("f-") ? folders.v.find((f) => f.id === src.slice(2)) : undefined;
   const sub = untrack(() => router.route.q.get("s") || "");
-  const list: Recipe[] = (src === "fav" ? favs.v.map((id) => byId.get(id)) : src === "mine" ? R.filter((r) => r.f === mineFolder()) : src === "order" ? ord.v.lines.map((l) => byId.get(l.id)) : fi >= 0 ? R.filter((r) => inColl(r, fi) && (!sub || (r.f === fi && subOf(r) === sub))) : []).filter(Boolean) as Recipe[];
-  const srcName = src === "fav" ? tx("Favourites") : src === "mine" ? tx("My recipes") : src === "order" ? ord.v.name || tx("Event menu") : fi >= 0 ? tx(D.folders[fi][0]) + (sub ? ": " + tx(sub) : "") : "";
+  const list: Recipe[] = (own ? own.ids.map((id) => byId.get(id)) : src === "fav" ? favs.v.map((id) => byId.get(id)) : src === "mine" ? R.filter((r) => r.f === mineFolder()) : src === "order" ? ord.v.lines.map((l) => byId.get(l.id)) : fi >= 0 ? R.filter((r) => inColl(r, fi) && (!sub || (r.f === fi && subOf(r) === sub))) : []).filter(Boolean) as Recipe[];
+  const srcName = own ? own.n : src === "fav" ? tx("Favourites") : src === "mine" ? tx("My recipes") : src === "order" ? ord.v.name || tx("Event menu") : fi >= 0 ? tx(D.folders[fi][0]) + (sub ? ": " + tx(sub) : "") : "";
   let title = $state(srcName), kitchen = $state<string>(saved.kitchen || ""), logo = $state<string>(saved.logo || ""), scaled = $state(src === "order"), n = $state<number>(src === "order" ? ord.v.pax || 10 : 10), busy = $state(0);
   let skip = $state<Set<string>>(new Set());
   const chosen = $derived(list.filter((r) => !skip.has(r.id)).slice(0, MAX));
@@ -39,7 +41,7 @@
   function toggle(id: string) { const s = new Set(skip); s.has(id) ? s.delete(id) : s.add(id); skip = s; }
 </script>
 <div class="page">
-  <a class="back" href={src === "order" ? "#kitchen" : src === "fav" ? "#recipes-fav" : fi >= 0 ? "#c-" + D.folders[fi][1] : "#recipes"}><Icon name="back" size={16} />{tx("Back")}</a>
+  <a class="back" href={src === "order" ? "#kitchen" : own ? "#folder-" + own.id : src === "fav" ? "#recipes-fav" : fi >= 0 ? "#c-" + D.folders[fi][1] : "#recipes"}><Icon name="back" size={16} />{tx("Back")}</a>
   <div class="head"><h1>{tx("Card book")}</h1></div>
   {#if !list.length}<Empty art="orders" title={tx("No tech cards here yet")}>{tx("Add favourites, your own recipes or dishes to an order, then make the book.")}</Empty>
   {:else}

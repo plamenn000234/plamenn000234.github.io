@@ -2017,13 +2017,21 @@ await test("a home dish: what to use instead, a note, a photo of the plate, shar
 
 await test("tools: what to use instead finds a product by a word", async () => {
   const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#tool-subs"); await p.waitForSelector("input[type=search]"); await p.locator("main input[type=search]").last().fill("buttermilk"); await p.waitForFunction(() => document.querySelectorAll("main dl dt").length === 1);
-  assert(/lemon juice/.test(await p.locator("main dl").innerText()), "buttermilk has its answer"); await p.locator("main input[type=search]").last().fill("zzz"); await p.waitForSelector("text=No replacement here"); assert(p.errors.length === 0, p.errors.join("; "));
+  assert(/lemon juice/.test(await p.locator("main dl").innerText()), "buttermilk has its answer"); await p.locator("main input[type=search]").last().fill("zzz"); await p.waitForSelector("text=We have no replacement"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("search: the last searches wait in the empty search, one tap brings one back", async () => {
   const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#kitchen"); await p.click(".sbtn"); await p.fill(".panel input", "carbonara"); await p.waitForSelector(".panel .rl a"); await p.click(".panel .rl a"); await p.waitForSelector(".panel", { state: "detached" });
   await p.click(".sbtn"); await p.waitForSelector(".panel .ch button:has-text('carbonara')"); assert(await p.locator(".panel h4:has-text('Recently opened')").count() === 1, "the dish opened last is there"); await p.click(".panel .ch button"); await p.waitForSelector(".panel .rl a");
   await p.fill(".panel input", ""); await p.click(".panel button:has-text('Clear')"); await p.waitForSelector(".panel .ch", { state: "detached" }); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("own folders: a recipe goes in a new folder, the folder opens, gets a new name and goes away", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#r-1b695f7f"); await p.click("button[aria-label='More']"); await p.click(".menu button[aria-label='Folders']");
+  await p.fill("dialog input", "Christmas menu"); await p.click("dialog form button"); await p.waitForSelector("dialog li button[aria-pressed='true']:has-text('Christmas menu')"); await p.click("dialog .ft button"); await p.waitForSelector("dialog", { state: "detached" });
+  await p.waitForSelector(".menu :text('Christmas menu')"); await p.reload(); await p.goto(BASE + "#recipes-fav"); await p.click(".tags a:has-text('Christmas menu')"); await p.waitForSelector("h1:has-text('Christmas menu')"); await p.waitForSelector(".list a[href^='#r-1b695f7f']"); assert(await p.locator(".list a").count() === 1, "only its own recipe");
+  await p.click("button:has-text('Rename')"); await p.fill(".rn input", "New Year"); await p.click(".rn button"); await p.waitForSelector("h1:has-text('New Year')"); await p.click(".count a"); await p.waitForSelector("text=One PDF for the pass"); assert(/New Year/.test(await p.locator("input").first().inputValue()), "the book has the name of the folder"); await p.goBack();
+  await p.click("button:has-text('Delete folder')"); await p.click("button:has-text('Tap again')"); await p.waitForSelector("h1:has-text('Favourites')"); assert(!(await p.locator(".tags a:has-text('New Year')").count()), "the folder is still there"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await b.close();

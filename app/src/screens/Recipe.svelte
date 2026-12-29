@@ -27,6 +27,8 @@
   import { REPORT_TO, ALG } from "../core/constants";
   import { stepWeights, headOf, partOf, batchNote, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { withF, region, rules } from "../core/region";
+  import { foldersOf } from "../core/folders.svelte";
+  import FolderSheet from "../ui/FolderSheet.svelte";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
@@ -61,7 +63,7 @@
   let sbOpen = $state(false), why = $state(""), whyP = 0; // "scale by portion size / from what I have" panel and what it scaled to
   $effect(() => { if (p !== whyP) why = ""; });
   function week() { if (r) toast.show(tx(toggleWeek(r.id) ? "Added to my week" : "Removed from my week")); }
-  let editNote = $state(false), draft = $state(""), more = $state(false);
+  let editNote = $state(false), draft = $state(""), more = $state(false), folder = $state(false);
   // a kitchen note the chef wrote sits at the top, where the cook reads it before cooking; "add a note" waits at the bottom
   let noteAt = $state<"top" | "bottom">("bottom");
   const note = $derived.by(() => { void notes.v; return r ? noteOf(r.id) : ""; });
@@ -87,6 +89,7 @@
   // home batches: eggs in pieces and small amounts in spoons beside the grams
   const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g) || (who.home ? vegPcs(n, g) : "")) : "");
   const cost = $derived(r ? recipeCost(r) : null);
+  const inF = $derived(r ? foldersOf(r.id) : []);
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
   home.load().catch(() => {});
@@ -218,11 +221,13 @@
     <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(rt(r)) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
     <button aria-label={tx("Grab & Go labels")} onclick={() => makePdf("Labels_" + fileBase(rt(r)) + "_" + p + ".pdf", () => ppdsPdf(r, d, p, { kitchen: (() => { try { return JSON.parse(localStorage.getItem("cs-book") || "{}").kitchen || ""; } catch { return ""; } })() }))}><Icon name="pdf" size={18} /><span>{tx("Grab & Go labels")} · {p}</span></button>
     <button aria-label={tx("Share")} onclick={() => shareText(rt(r), text())}><Icon name="share" size={18} /><span>{tx("Share as text")}</span></button>
+    <button aria-label={tx("Folders")} onclick={() => (folder = true)}><Icon name="book" size={18} /><span>{tx(inF.length ? "In your folders" : "Put in a folder")}{#if inF.length}: {inF.map((x) => x.n).join(", ")}{/if}</span></button>
     <button aria-label={tx("Copy")} onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>{tx("Copy as text")}</span></button>
     {#if r.mine}<a aria-label={tx("Edit")} href="#edit-{r.id}"><Icon name="edit" size={18} /><span>{tx("Edit")}</span></a><button aria-label={tx("Send by link")} disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>{tx("Send by link: anyone can open and save it")}</span></button>
     {:else}<a aria-label={tx("Make it mine")} href="#new?from={r.id}"><Icon name="edit" size={18} /><span>{tx("Make it mine: a copy you can edit")}</span></a>{/if}
   </div>{/if}
 
+  {#if folder}<FolderSheet id={r.id} name={rt(r)} onclose={() => (folder = false)} />{/if}
   <div class="stick-s" bind:this={sent} aria-hidden="true"></div>
   <div class="scaler card" class:stuck>
     <span class="lb">{tx("Portions")}</span>

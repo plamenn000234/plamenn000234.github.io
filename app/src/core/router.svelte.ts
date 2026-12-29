@@ -41,6 +41,7 @@ export function parse(h: string): Route {
   if ((a = m("#edit-")) != null) return { tab: "recipes", view: "editor", arg: a, q };
   if (h === "#recipes") return { tab: "recipes", view: "recipes", arg: "", q };
   if (h === "#recipes-fav") return { tab: "recipes", view: "recipes", arg: "fav", q };
+  if ((a = m("#folder-")) != null) return { tab: "recipes", view: "recipes", arg: "f:" + a, q };
   if (h === "#recipes-new") return { tab: "recipes", view: "recipes", arg: "new", q };
   if (h === "#recipes-have") return { tab: "recipes", view: "recipes", arg: "have", q };
   if ((a = m("#c-")) != null) return { tab: "recipes", view: "recipes", arg: "c:" + a, q };
