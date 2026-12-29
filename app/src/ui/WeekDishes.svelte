@@ -13,7 +13,7 @@
   import { loc, homeTime } from "../core/home";
   import { cardFits, fits, options, sides } from "../core/eat";
   import { minText } from "../core/cardinfo";
-  import { dropDish, eat, edit, home, inWeek, setHome, setSide, swapDish, toggleExtra, toggleWeek, weekDishes, wk } from "../core/weekState.svelte";
+  import { dropDish, eat, edit, home, inWeek, setHome, setSide, swapDish, table, loved, recentIds, toggleExtra, toggleWeek, weekDishes, wk } from "../core/weekState.svelte";
   import { DAYS, dayOf, keepHours, mealsOf, plainName, reach, weekKit } from "../core/week";
   import { dayName, notEaten, sideOf } from "../core/weekText";
   let { onfirst }: { onfirst?: () => void } = $props();
@@ -40,7 +40,7 @@
   const it = (id: string) => w.items.find((x) => x.id === id);
 
   // ideas: home recipes that share the shopping first, then library dishes that keep, need no special equipment and use easy products
-  const near = $derived(d ? options(d, w.items.map((x) => x.id), [1, 3], eat.v).slice(0, 4).map((id) => ({ id, h: d.r[id] })) : []);
+  const near = $derived(d ? options(d, w.items.map((x) => x.id), [1, 3], table(), "", recentIds(), loved()).slice(0, 4).map((id) => ({ id, h: d.r[id] })) : []);
   const common = (() => { const n = new Map<number, number>(); for (const r of R) for (const [pi] of r.lines) n.set(pi, (n.get(pi) || 0) + 1); return n; })();
   const names = D.products.map((x) => x[0]);
   const pool = $derived(R.filter((r) => r.w[0] === 2 && (r.w[1] >= 48 || r.w[2]) && !r.w[3] && (r.tg[0] === 4 || r.tg[0] === 3) && r.kcal >= 250 && r.kcal <= 900 && !r.mine && r.lines.length > 4 && cardFits(r, names, eat.v) && r.lines.every(([pi]) => (common.get(pi) || 0) >= 30)));

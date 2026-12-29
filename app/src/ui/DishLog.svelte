@@ -21,8 +21,8 @@
   <h2>{tx("In your kitchen")}</h2>
   {#if H.n}<p class="n">{tx("Times cooked")}: <b>{H.n}</b>. {tx("Last time")}: {last}. <a href="#diary">{tx("Cooking diary")}</a></p>{/if}
   <div><Button small icon={cookedOn(id) ? "check" : "flame"} pressed={cookedOn(id)} onclick={() => (cookedOn(id) ? forget(id) : cookedNow([id]))}>{tx(cookedOn(id) ? "Cooked today" : "I cooked it today")}</Button></div>
-  <p>{tx("Would you cook it again?")}</p>
-  <Again {id} {name} />
+  {#if H.n}<p>{tx("Would you cook it again?")}</p>
+  <Again {id} {name} />{/if}
   {#if edit}<label class="tf"><span>{tx("My notes")}</span><!-- svelte-ignore a11y_autofocus --><textarea rows="4" bind:value={draft} maxlength="2000" autofocus placeholder={tx("e.g. Less chilli for the children. Ten minutes longer in our oven.")}></textarea></label>
     <div class="two"><Button small kind="pri" icon="check" onclick={save}>{tx("Save note")}</Button><Button small onclick={() => (edit = false)}>{tx("Cancel")}</Button></div>
   {:else if note}<div class="nt"><p>{note}</p><button onclick={() => { draft = note; edit = true; }}>{tx("Edit")}</button></div>{/if}

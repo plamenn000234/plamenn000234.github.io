@@ -1458,12 +1458,12 @@ await test("reminders in the Android app: planned on the phone for the next days
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
-await test("the week after: a cooked week is kept, dishes get a star, the same week goes on the next Sunday", async () => {
+await test("the week after: a cooked week is kept, dishes get an answer, the same week goes on the next Sunday", async () => {
   const d = new Date(); d.setDate(d.getDate() - 8); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const week = { start, people: 3, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };
   const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); } }, arg: week });
-  await p.goto(BASE + "#week"); await ready(p); await p.click(".lk button:has-text('Beef goulash')");
-  assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-favs")))).includes("7d679b2b"), "no star");
+  await p.goto(BASE + "#week"); await ready(p); await p.click(".lr:has-text('Beef goulash') button:text-is('Yes')");
+  assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-diary")))).some((e) => e.k === "7d679b2b" && e.m === 1 && e.d), "no answer");
   await p.click("text=Cook this week again"); await p.waitForSelector(".ov", { state: "detached" });
   const r = await p.evaluate(() => [JSON.parse(localStorage.getItem("bb-week")), JSON.parse(localStorage.getItem("bb-weeks"))]);
   assert(r[0].start > start && r[0].people === 3 && r[0].items.length === 3 && r[1].length === 1 && r[1][0].start === start, JSON.stringify(r));
@@ -1963,6 +1963,16 @@ await test("at home: the cooking diary by months, one tap on a dish writes it, a
   assert(/Cooked 1 time, 1 dish/.test(await p.locator(".mast").innerText()), "one is one: " + await p.locator(".mast").innerText());
   await p.click("section li a"); await p.waitForFunction(() => location.hash === "#h-goulash"); await p.goBack(); await p.waitForSelector("h1:has-text('Cooking diary')");
   await p.click("button:text-is('Edit')"); await p.click("section li button"); await p.waitForSelector("text=Nothing cooked yet"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: a dish answered with No leaves the ready set, and a week that is over asks about its dishes", async () => {
+  const s = SETS.sets[0], bad = SETS.r[s.r[1]];
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#set-" + s.id); await p.waitForSelector(".dl a"); await p.evaluate((k) => localStorage.setItem("bb-diary", JSON.stringify([{ k, d: "2026-12-01", m: -1 }])), s.r[1]); await p.reload();
+  await p.waitForSelector(".dl a"); assert(!(await p.locator(`.dl a[href^='#h-${bad.k}?']`).count()), "the dish is still in the set"); assert(/Changed for you/.test(await p.locator(".chg").innerText()), "it says so");
+  await p.evaluate((id) => { const d = new Date(); d.setDate(d.getDate() - 9); localStorage.setItem("bb-week", JSON.stringify({ start: d.toISOString().slice(0, 10), people: 2, items: [{ id, days: [1, 3] }], done: [] })); }, s.r[0]);
+  await p.goto(BASE + "#week"); await p.reload(); await p.waitForSelector(".ov .ag"); await p.click(".ov .ag button:text-is('Yes')"); const l = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-diary"))), w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).start);
+  assert(l[0].k === s.r[0] && l[0].m === 1 && l[0].d === w, "kept for its cooking day: " + JSON.stringify(l[0])); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("at home: yesterday's dinner is asked about once, and a dish nobody wants again leaves the dinners", async () => {

@@ -7,6 +7,13 @@ import { setRegion, withUS } from "../../src/core/region";
 const D = data as unknown as HomeData;
 const E = (no = "", al: number[] = []): Eat => ({ no, al });
 
+describe("a dish nobody wants again", () => {
+  const s = D.sets[0], no: Eat = { no: "", al: [], not: [s.r[1]] };
+  it("leaves the ready set, and another one takes its evenings", () => {
+    const f = fitSet(D, s, no); expect(f.ok).toBe(true); expect(f.r).not.toContain(s.r[1]); expect([f.r[0], f.r[2]]).toEqual([s.r[0], s.r[2]]); expect(f.out[0][0]).toBe(s.r[1]);
+    expect(fitSet(D, s, E()).r).toEqual(s.r); });
+  it("is not offered in its place either", () => expect(options(D, s.r.slice(0, 1), SET_DAYS[1], no)).not.toContain(s.r[1]));
+});
 describe("what a dish has in it", () => {
   it("is read from the ingredients", () => {
     const m = (k: string) => Object.values(D.r).find((h) => h.k === k)!.m;

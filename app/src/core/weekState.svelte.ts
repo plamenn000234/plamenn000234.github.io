@@ -6,7 +6,9 @@ import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type H
 import { addLib } from "./libShop";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
 import { cookedYear, isSouth, mondayOf, plusDays } from "./year";
-import { tally } from "./kitchen.svelte";
+import { favs, tally } from "./kitchen.svelte";
+import { liked, skipped } from "./diary";
+import { diary } from "./diary.svelte";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
 import { replan } from "./remind";
@@ -48,6 +50,10 @@ export const recentIds = () => weeks.v.slice(0, 3).flatMap((x) => x.items.map((y
 /** What nobody at this table eats (bb-eat): sets, swaps and ideas keep to it. */
 export const eat = new Persisted<Eat>(KEYS.eat, NO_EAT);
 eat.v = cleanEat(eat.v);
+/** The same with the dishes of the diary nobody wants again: sets, swaps and ideas leave them out too. */
+export const table = (): Eat => ({ ...eat.v, not: skipped(diary.v) });
+/** Dishes to offer first: the stars and "cook it again". */
+export const loved = () => [...favs.v, ...liked(diary.v)];
 
 /** Winter in July: the year of dinners starts half a year later there (bb-south). Guessed from the time zone until somebody says otherwise. */
 export const south = new Persisted<boolean>(KEYS.south, isSouth());

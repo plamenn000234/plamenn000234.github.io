@@ -4,10 +4,10 @@
   import { history, type Mark } from "../core/diary";
   import { diary, markDish } from "../core/diary.svelte";
   import { haptic } from "../core/ui.svelte";
-  let { id, name = "", ondone }: { id: string; name?: string; ondone?: (m: Mark) => void } = $props();
+  let { id, name = "", day, ondone }: { id: string; name?: string; /** when it was cooked, if the diary does not know it yet */ day?: string; ondone?: (m: Mark) => void } = $props();
   const m = $derived(history(diary.v, id).m);
   const ALL: [Mark, string][] = [[1, "Yes"], [0, "Maybe"], [-1, "No"]];
-  const pick = (x: Mark) => { haptic(8); markDish(id, x); ondone?.(x); };
+  const pick = (x: Mark) => { haptic(8); markDish(id, x, day); ondone?.(x); };
 </script>
 <div class="ag" role="group" aria-label="{tx('Would you cook it again?')} {name}">{#each ALL as [x, t] (x)}<button aria-pressed={m === x} onclick={() => pick(x)}>{tx(t)}</button>{/each}</div>
 <style>

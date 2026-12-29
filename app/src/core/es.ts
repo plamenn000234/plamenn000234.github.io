@@ -2534,7 +2534,6 @@ export const ES: Record<string, string> = {
 "We keep this one for the fridge only.": "Este plato lo dejamos solo para la nevera.",
 "One of your favourites": "Uno de tus favoritos",
 "Cook this week again": "Repetir esta semana",
-"Star what you would cook again. It comes first when you swap a dish.": "Marca con una estrella lo que repetirías. Saldrá primero al cambiar un plato.",
 "What is left over": "Lo que sobra",
 "Move what is left of a can to a box: two days in the fridge, or freeze it. Herbs freeze well chopped.": "Pasa lo que sobre de una lata a un recipiente: dos días en la nevera, o congélalo. Las hierbas se congelan bien picadas.",
 "can": "lata",
@@ -3810,4 +3809,5 @@ export const ES: Record<string, string> = {
 "Remove from the diary": "Quitar del diario",
 "Cooked 1 time, 1 dish.": "Cocinado 1 vez, 1 plato.",
 "Cooked {0} times, 1 dish.": "Cocinado {0} veces, 1 plato.",
+"Would you cook it again? A yes comes first when you swap a dish, a no stays away.": "¿Lo cocinarías otra vez? Un sí sale primero al cambiar un plato; un no deja de salir.",
 };

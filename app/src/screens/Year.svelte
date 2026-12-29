@@ -8,7 +8,7 @@
   import Seg from "../ui/Seg.svelte";
   import { ROOT } from "../core/catalog";
   import { minText } from "../core/cardinfo";
-  import { cooked, eat, home, nextStart, south, useSet, wk } from "../core/weekState.svelte";
+  import { cooked, home, nextStart, south, useSet, wk, table } from "../core/weekState.svelte";
   import { loc, session } from "../core/home";
   import { dayOf, isOver } from "../core/week";
   import { plusDays, yearWeeks, type YearWeek } from "../core/year";
@@ -17,7 +17,7 @@
   const live = $derived(wk.v.items.length > 0 && !isOver(wk.v));
   // a week planned for the cooking day ahead stays on top until it is cooked
   let start = $state(nextStart());
-  const rows = $derived(home.d ? yearWeeks(home.d, plusDays(start, 1), south.v, eat.v) : []);
+  const rows = $derived(home.d ? yearWeeks(home.d, plusDays(start, 1), south.v, table()) : []);
   const top = $derived(rows[0]);
   const months = $derived.by(() => { const m: { k: string; name: string; rows: YearWeek[] }[] = []; for (const r of rows.slice(1)) { const k = r.mon.slice(0, 7); if (m[m.length - 1]?.k !== k) m.push({ k, name: cap(dayOf(r.mon, 0).toLocaleDateString(dloc(), { month: "long" })) + (k.endsWith("-01") ? " " + k.slice(0, 4) : ""), rows: [] }); m[m.length - 1].rows.push(r); } return m; });
   const day = (d: string, n: number, month: "short" | "long" = "short") => dayOf(d, n).toLocaleDateString(dloc(), { day: "numeric", month }).replace(".", "");

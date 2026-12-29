@@ -12,7 +12,7 @@
   import { keepAwake } from "../core/awake";
   import { haptic, timers } from "../core/ui.svelte";
   import { Persisted, KEYS } from "../core/store.svelte";
-  import { eat, home, weekDishes, wk } from "../core/weekState.svelte";
+  import { home, weekDishes, wk, table } from "../core/weekState.svelte";
   import { mealsOf } from "../core/week";
   import { BASE, SET_DAYS, clock, fill, ingText, loc, session, sizeNote, type HomeDish } from "../core/home";
   import { fitSet, pickIds } from "../core/eat";
@@ -31,7 +31,7 @@
   const list = $derived.by<{ id: string; h: HomeDish; p: number }[]>(() => {
     const d = home.d; if (!d) return [];
     if (one) { const x = home.bySlug(one); return x ? [{ id: x.id || one, h: x.dish, p: Math.min(60, Math.max(1, Math.round(Number(router.route.q.get("p"))) || BASE)) }] : []; }
-    if (id) { const s = d.sets.find((x) => x.id === id); return s ? (pickIds(d, q) || fitSet(d, s, eat.v).r).map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
+    if (id) { const s = d.sets.find((x) => x.id === id); return s ? (pickIds(d, q) || fitSet(d, s, table()).r).map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
     return weekDishes().filter((x) => x.r.home).map(({ r, days }) => ({ id: r.id, h: r.home!, p: mealsOf(r, days).filter((m) => m.made === 0).length * wk.v.people })).filter((x) => x.p > 0);
   });
   const size = $derived(sizeNote(Math.max(0, ...list.filter((x) => !x.h.c).map((x) => x.p)) / BASE || 1));
