@@ -2,7 +2,7 @@
 
 %% fishveg | Fish and vegetables | Pescado y verduras | Fish pie first, then baked beans and spinach cannelloni | Primero pastel de pescado, después judiones al horno y canelones de espinacas
 
-=== gigantes | d3e2394e | gyuvech | Greek baked butter beans with dill | Judiones al horno a la griega con eneldo
+=== gigantes | d3e2394e | gigantes | Greek baked butter beans with dill | Judiones al horno a la griega con eneldo
 720 | 3 can d | 5 | Butter beans (lima beans) | Judiones | butter beans, cooked
 150 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -22,7 +22,7 @@
 @ Reheat until steaming, in a pan or covered in the oven at 180 °C. | Recalienta hasta que humee, en un cazo o tapado en el horno a 180 °C.
 + Feta and bread | Queso feta y pan
 
-=== cannelloni | 9d254926 | cheese | Spinach and ricotta cannelloni | Canelones de espinacas y ricotta
+=== cannelloni | 9d254926 | cannelloni | Spinach and ricotta cannelloni | Canelones de espinacas y ricotta
 400 | | 3 | Spinach | Espinacas
 500 | | 2 | Ricotta | Ricotta
 250 | | 5 | Dried cannelloni tubes | Canelones secos | lasagne sheets, dried +3
@@ -41,7 +41,7 @@
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 25 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 25 minutos.
 + Tomato salad | Ensalada de tomate
 
-=== fishpie | 00169985 | fish | Fish pie with cheddar mash | Pastel de pescado con puré y cheddar
+=== fishpie | 00169985 | fishpie | Fish pie with cheddar mash | Pastel de pescado con puré y cheddar
 400 | | 1 | Hake or cod fillet, skinless | Filete de merluza o bacalao sin piel | hake fillet
 300 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
 500 | 500 ml | 2 | Milk | Leche | milk
@@ -66,7 +66,7 @@
 
 %% vegbakes | Meat-free bakes | Horneados sin carne | Vegetable lasagne, lentil moussaka and broccoli soup | Lasaña de verduras, musaca de lentejas y crema de brócoli
 
-=== veglasagne | 0a47d84d | cheese | Roasted vegetable lasagne | Lasaña de verduras asadas
+=== veglasagne | 0a47d84d | veglasagne | Roasted vegetable lasagne | Lasaña de verduras asadas
 270 | 1 large | 3 | Courgette (zucchini) | Calabacín | courgette
 300 | 1 | 3 | Aubergine (eggplant) | Berenjena | aubergine
 200 | 1 large | 3 | Red pepper | Pimiento rojo | red pepper
@@ -92,7 +92,7 @@
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos.
 + Green salad | Ensalada verde
 
-=== lentilmoussaka | 77eb7972 | aubergine | Lentil moussaka with feta | Musaca de lentejas con feta
+=== lentilmoussaka | 77eb7972 | lentilmoussaka | Lentil moussaka with feta | Musaca de lentejas con feta
 600 | 2 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 100 | 1 | 3 | Onion | Cebolla
@@ -117,7 +117,7 @@
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 25 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 25 minutos.
 + Green salad | Ensalada verde
 
-=== broccolisoup | 04002865 | soup | Broccoli and spinach soup | Crema de brócoli y espinacas
+=== broccolisoup | 04002865 | broccolisoup | Broccoli and spinach soup | Crema de brócoli y espinacas
 15 | 1 tbsp | 2 | Butter | Mantequilla
 80 | 1 small | 3 | Onion | Cebolla
 100 | 1 small | 3 | Potato | Patata | potatoes
@@ -135,7 +135,7 @@
 
 %% veganpots | Vegan one-pots | Ollas veganas | Bean chilli, barley stew and peanut soup | Chili de frijoles, guiso de cebada y sopa de cacahuete
 
-=== beanchilli | e105e7bc | chili | Black bean and sweet potato chilli | Chili de frijoles negros y boniato
+=== beanchilli | e105e7bc | beanchilli | Black bean and sweet potato chilli | Chili de frijoles negros y boniato
 150 | 1 large | 3 | Onion | Cebolla
 150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
 10 | 2 clove | 3 | Garlic | Ajo
@@ -157,7 +157,7 @@
 @ Reheat until steaming. Lime juice and coriander on top. | Recalienta hasta que humee. Zumo de lima y cilantro por encima.
 + Rice or warm tortillas | Arroz o tortillas calientes
 
-=== barleystew | 7bb7edf9 | porcini | Mushroom and barley stew | Guiso de setas y cebada
+=== barleystew | 7bb7edf9 | barleystew | Mushroom and barley stew | Guiso de setas y cebada
 400 | | 3 | Mushrooms | Champiñones
 150 | 1 large | 3 | Onion | Cebolla
 160 | 2 | 3 | Carrots | Zanahorias | carrot
@@ -178,7 +178,7 @@
 @ Reheat with a splash of water until steaming, the barley drinks up the sauce. | Recalienta con un chorrito de agua hasta que humee, porque la cebada absorbe la salsa.
 + Bread | Pan
 
-=== peanutsoup | 10f896c4 | soup | West African peanut soup with sweet potato | Sopa africana de cacahuete y boniato
+=== peanutsoup | 10f896c4 | peanutsoup | West African peanut soup with sweet potato | Sopa africana de cacahuete y boniato
 320 | 1 | 3 | Sweet potato | Boniato | sweet potatoes
 80 | 1 small | 3 | Onion | Cebolla
 5 | 1 clove | 3 | Garlic | Ajo
@@ -200,7 +200,7 @@
 
 %% veganclassics | Classics without meat | Clásicos sin carne | Lentil balls with spaghetti, mushroom kavarma and corn soup, all vegan | Albóndigas de lentejas con espaguetis, kavarma de setas y crema de maíz, todo vegano
 
-=== lentilballs | 8e60ba3d | pasta | Lentil and walnut balls with spaghetti | Albóndigas de lentejas y nueces con espaguetis
+=== lentilballs | 8e60ba3d | lentilballs | Lentil and walnut balls with spaghetti | Albóndigas de lentejas y nueces con espaguetis
 240 | 1 can d | 5 | Green or brown lentils | Lentejas verdes o pardinas | green lentils, cooked
 60 | | 5 | Walnuts | Nueces
 120 | | 3 | Mushrooms | Champiñones
@@ -221,7 +221,7 @@
 @ Reheat the balls in the sauce until steaming, stirring gently. Boil the spaghetti fresh, it takes about 9 minutes. | Recalienta las albóndigas en la salsa hasta que humeen, removiendo con cuidado. Cuece los espaguetis en el momento, unos 9 minutos.
 + Green salad | Ensalada verde
 
-=== vegkavarma | 9e8e509f | gyuvech | Mushroom and vegetable kavarma with potatoes | Kavarma de setas y verduras con patatas
+=== vegkavarma | 9e8e509f | vegkavarma | Mushroom and vegetable kavarma with potatoes | Kavarma de setas y verduras con patatas
 400 | | 3 | Mushrooms | Champiñones
 250 | 1 | 3 | Aubergine (eggplant) | Berenjena | aubergine
 180 | 1 large | 3 | Onion | Cebolla
@@ -242,7 +242,7 @@
 @ Boil the potatoes fresh, 15 to 20 minutes. Reheat the kavarma until steaming and serve it over them. | Cuece las patatas en el momento, de 15 a 20 minutos. Recalienta el kavarma hasta que humee y sírvelo encima.
 + Green salad | Ensalada verde
 
-=== cornsoup | af0f68cf | soup | Sweetcorn and coconut soup | Crema de maíz y coco
+=== cornsoup | af0f68cf | cornsoup | Sweetcorn and coconut soup | Crema de maíz y coco
 500 | | 3 | Frozen sweetcorn | Maíz dulce congelado | sweetcorn
 90 | 1 small | 3 | Onion | Cebolla
 5 | 1 clove | 3 | Garlic | Ajo

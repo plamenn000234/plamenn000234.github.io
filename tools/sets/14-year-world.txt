@@ -2,7 +2,7 @@
 
 %% japanese | Japanese home cooking | Cocina casera japonesa | Beef curry, simmered chicken with vegetables and salmon teriyaki | Curri de ternera, pollo guisado con verduras y salmón teriyaki
 
-=== japanesecurry | 31a3351c | rice | Japanese beef curry | Curri japonés de ternera | fz60 | st72
+=== japanesecurry | 31a3351c | japanesecurry | Japanese beef curry | Curri japonés de ternera | fz60 | st72
 550 | | 0 | Beef chuck | Aguja de ternera
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 300 | 2 large | 3 | Onions | Cebollas
@@ -23,7 +23,7 @@
 + Short-grain rice and pickles | Arroz de grano corto y encurtidos
 ! The roux cubes bring gluten, soy, milk and celery. Brands differ, so check the label. | Las pastillas de curri llevan gluten, soja, leche y apio. Cambia según la marca: revisa la etiqueta.
 
-=== chikuzenni | 4818d4bd | hotpot | Simmered chicken with root vegetables and shiitake | Pollo guisado con raíces y setas shiitake | fz60
+=== chikuzenni | 4818d4bd | chikuzenni | Simmered chicken with root vegetables and shiitake | Pollo guisado con raíces y setas shiitake | fz60
 15 | 6 | 5 | Dried shiitake mushrooms | Setas shiitake secas | shiitake, dried
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 14 | 1 tbsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
@@ -41,7 +41,7 @@
 @ Reheat with a spoon of water until steaming all through. | Recalienta con una cucharada de agua hasta que humee por completo.
 + Rice | Arroz
 
-=== teriyaki | cf9cf672 | fish | Salmon teriyaki with broccoli | Salmón teriyaki con brócoli
+=== teriyaki | cf9cf672 | teriyaki | Salmon teriyaki with broccoli | Salmón teriyaki con brócoli
 500 | 4 pc | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
 400 | 1 large | 3 | Broccoli | Brócoli | broccoli
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -59,7 +59,7 @@
 
 %% korean | Korean table | Mesa coreana | Spicy chicken with potatoes, soy-braised beef and kimchi stew with tofu | Pollo picante con patatas, ternera guisada con soja y guiso de kimchi con tofu
 
-=== dakbokkeum | a306718f | hotpot | Korean spicy chicken with potatoes | Pollo picante coreano con patatas | fz60
+=== dakbokkeum | a306718f | dakbokkeum | Korean spicy chicken with potatoes | Pollo picante coreano con patatas | fz60
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 50 | 2½ tbsp | 5 | Gochujang (Korean chilli paste) | Gochujang (pasta de chile coreana) | gochujang
 8 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce
@@ -79,7 +79,7 @@
 @ Reheat with a splash of water until steaming all through. Scatter with sliced spring onions. | Recalienta con un chorrito de agua hasta que humee por completo. Esparce la cebolleta en rodajas.
 + Rice | Arroz
 
-=== galbijjim | b19d3517 | marinade | Korean soy-braised beef with pear and chestnuts | Ternera guisada con soja, pera y castañas | fz60
+=== galbijjim | b19d3517 | galbijjim | Korean soy-braised beef with pear and chestnuts | Ternera guisada con soja, pera y castañas | fz60
 700 | | 0 | Beef chuck | Aguja de ternera
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 150 | 1 | 3 | Pear | Pera | pear
@@ -101,7 +101,7 @@
 @ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
 + Rice | Arroz
 
-=== kimchijjigae | 83bf11ac | soup | Kimchi and pork stew with tofu | Guiso de kimchi y cerdo con tofu
+=== kimchijjigae | 83bf11ac | kimchijjigae | Kimchi and pork stew with tofu | Guiso de kimchi y cerdo con tofu
 300 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 9 | 2 tsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
 400 | 1 | 5 | Kimchi, with its juice | Kimchi con su jugo | kimchi
@@ -122,7 +122,7 @@
 
 %% turkish | Turkish kitchen | Cocina turca | Clay-pot beef, mince börek and aubergines stuffed with onion and tomato | Ternera a la cazuela, börek de carne y berenjenas rellenas de cebolla y tomate
 
-=== testikebab | bac86778 | pot | Turkish pot-baked beef with peppers and mushrooms | Ternera turca a la cazuela con pimientos y champiñones | fz60
+=== testikebab | bac86778 | testikebab | Turkish pot-baked beef with peppers and mushrooms | Ternera turca a la cazuela con pimientos y champiñones | fz60
 700 | | 0 | Beef chuck | Aguja de ternera
 200 | 2 | 3 | Onions, medium | Cebollas medianas | onion
 240 | 2 | 3 | Green pepper | Pimiento verde | green pepper
@@ -140,7 +140,7 @@
 @ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
 + Bulgur or rice | Bulgur o arroz
 
-=== minceborek | 1ac46ae6 | pan | Tray börek with spiced mince | Börek de bandeja con carne especiada | fz60
+=== minceborek | 1ac46ae6 | minceborek | Tray börek with spiced mince | Börek de bandeja con carne especiada | fz60
 450 | | 0 | Beef mince | Carne picada de ternera
 160 | 1 large | 3 | Onion | Cebolla
 45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -161,7 +161,7 @@
 @ Reheat at 180 °C for 15 minutes, until crisp and 75 °C in the middle. | Recalienta a 180 °C 15 minutos, hasta que esté crujiente y a 75 °C en el centro.
 + Tomato and cucumber salad, yoghurt | Ensalada de tomate y pepino, yogur
 
-=== imambayildi | 11b32bbc | aubergine | Aubergines stuffed with onion and tomato (imam bayildi) | Berenjenas rellenas de cebolla y tomate (imam bayildi)
+=== imambayildi | 11b32bbc | imambayildi | Aubergines stuffed with onion and tomato (imam bayildi) | Berenjenas rellenas de cebolla y tomate (imam bayildi)
 1000 | 4 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 75 | 5 tbsp p | 6 | Olive oil | Aceite de oliva
 400 | 3 large | 3 | Onions | Cebollas
@@ -181,7 +181,7 @@
 
 %% portuguese | Portuguese table | Mesa portuguesa | Piri piri chicken, bean stew with pork and chorizo, cod with potatoes and eggs | Pollo piri piri, guiso de alubias con cerdo y chorizo, bacalao con patatas y huevo
 
-=== piripiri | 8cb6e59c | pheasant | Piri piri chicken with roasted peppers | Pollo piri piri con pimientos asados
+=== piripiri | 8cb6e59c | piripiri | Piri piri chicken with roasted peppers | Pollo piri piri con pimientos asados
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 15 | 1 large | 3 | Red chilli | Guindilla roja | red chilli
 12 | 3 clove | 3 | Garlic | Ajo
@@ -199,7 +199,7 @@
 @ Cover and reheat until steaming all through. | Tapa y recalienta hasta que humee por completo.
 + Potatoes or rice | Patatas o arroz
 
-=== transmontana | 616aba24 | potjie | Portuguese bean stew with pork, chorizo and cabbage | Feijoada portuguesa con cerdo, chorizo y repollo | fz60
+=== transmontana | 616aba24 | transmontana | Portuguese bean stew with pork, chorizo and cabbage | Feijoada portuguesa con cerdo, chorizo y repollo | fz60
 400 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -220,7 +220,7 @@
 + Rice | Arroz
 ! Check the chorizo label, some brands contain milk or gluten. | Revisa la etiqueta del chorizo, algunas marcas llevan leche o gluten.
 
-=== gomesdesa | a8f21dd9 | fish | Portuguese cod bake with potatoes, onions and eggs | Bacalao al horno con patatas, cebolla y huevo
+=== gomesdesa | a8f21dd9 | gomesdesa | Portuguese cod bake with potatoes, onions and eggs | Bacalao al horno con patatas, cebolla y huevo
 700 | 4 large | 3 | Waxy potatoes | Patatas de carne firme | potato
 150 | 3 | 2 | Eggs | Huevos
 400 | 3 large | 3 | Onions | Cebollas
@@ -240,7 +240,7 @@
 
 %% caribbean | Caribbean kitchen | Cocina caribeña | Brown stew chicken, lamb curry with allspice and a coconut pot with pumpkin | Pollo guisado jamaicano, curri de cordero con pimienta de Jamaica y olla de coco con calabaza
 
-=== brownstew | 4bd0338e | pot | Jamaican brown stew chicken | Pollo guisado jamaicano | fz60
+=== brownstew | 4bd0338e | brownstew | Jamaican brown stew chicken | Pollo guisado jamaicano | fz60
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
 1.5 | ¾ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice
@@ -264,7 +264,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice | Arroz
 
-=== jamaicalamb | f9557b26 | potjie | Jamaican lamb curry with potatoes | Curri jamaicano de cordero con patatas | fz60
+=== jamaicalamb | f9557b26 | jamaicalamb | Jamaican lamb curry with potatoes | Curri jamaicano de cordero con patatas | fz60
 700 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 18 | 3 tbsp p | 6 | Curry powder | Curri en polvo
 1.5 | ¾ tsp p | 6 | Ground allspice | Pimienta de Jamaica molida | allspice

@@ -1,5 +1,5 @@
 # White paper -> transparent. Body = everything inside the bold outline; the hatched shadow outside it keeps only its ink.
-import sys
+import os,sys
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 from scipy import ndimage as nd
@@ -32,9 +32,18 @@ def tone(a):
 def cut(src,out,size=192,fill=170):
     im=Image.open(src).convert('RGB'); a=np.asarray(im).astype(np.float32); m=a.min(2)
     p=m>236; bg=flood(L(p)); far=nd.binary_dilation(flood(L(nd.binary_erosion(p,iterations=3,border_value=1))),iterations=4)
-    leak=nd.binary_dilation(nd.binary_erosion(bg&~far,iterations=5),iterations=9); bg&=~leak   # cream that the paper flooded through a gap in a thin outline
+    leak=nd.binary_dilation(nd.binary_erosion(bg&~far,iterations=5),iterations=9); bg&=~leak; hole=os.environ.get('HOLE')
+    if hole:                                          # paper seen through a handle: a point inside it, in parts of the width and height
+        H,W=m.shape; hl=np.zeros_like(bg)
+        for q in hole.split(';'):
+            x,y=[float(v) for v in q.split(',')]; f=L(m>240); ImageDraw.floodfill(f,(int(x*W),int(y*H)),128); hl|=np.asarray(f)==128
+        hl=nd.binary_dilation(hl,iterations=2); bg|=hl
+    else: hl=None
+    # cream that the paper flooded through a gap in a thin outline
     b,how=body(m,bg); print(src.split("/")[-1],how)
     b=np.asarray(L(b).filter(F.MedianFilter(5)))>0
+    if hl is not None: b&=~hl
+    if os.environ.get('NOSTEAM'): a[:np.nonzero(b.any(1))[0][0]+int(os.environ['NOSTEAM'])][~b[:np.nonzero(b.any(1))[0][0]+int(os.environ['NOSTEAM'])]]=255; m=a.min(2)   # thin steam breaks into specks on the dark theme
     soft=np.asarray(L(b&~bg).filter(F.GaussianBlur(1.2))).astype(np.float32)/255
     inkA=np.clip((235-m)/200,0,1)                     # outside: alpha is the darkness of the ink
     A=np.where(b&~bg,np.maximum(soft,inkA),inkA*(~b|bg))

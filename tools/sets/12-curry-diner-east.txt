@@ -2,7 +2,7 @@
 
 %% curryhouse | Curry house at home | Curris de restaurante en casa | Butter chicken, lamb keema with peas and chana masala | Butter chicken, keema de cordero con guisantes y chana masala
 
-=== butterchicken | 34032119 | handi | Butter chicken | Butter chicken (pollo a la mantequilla) | fz60
+=== butterchicken | 34032119 | butterchicken | Butter chicken | Butter chicken (pollo a la mantequilla) | fz60
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 80 | 5 tbsp | 2 | Greek yoghurt | Yogur griego
 25 | 5 clove | 3 | Garlic | Ajo
@@ -26,7 +26,7 @@
 @ Reheat gently until steaming all through. A spoon of water loosens the sauce. | Recalienta a fuego suave hasta que humee por completo. Una cucharada de agua aligera la salsa.
 + Rice or naan | Arroz o naan
 
-=== keema | 5e79dec7 | pan | Lamb keema with peas | Keema de cordero con guisantes | fz60
+=== keema | 5e79dec7 | keema | Lamb keema with peas | Keema de cordero con guisantes | fz60
 600 | | 0 | Lamb mince | Carne picada de cordero | lamb mince
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 2 | 1 tsp p | 6 | Cumin seeds | Comino en grano | cumin
@@ -53,7 +53,7 @@
 @ Reheat with a splash of water until steaming all through. | Recalienta con un chorrito de agua hasta que humee por completo.
 + Rice, flatbread or toasted buns | Arroz, pan plano o panecillos tostados
 
-=== chana | 17683484 | chickpea | Chana masala | Chana masala
+=== chana | 17683484 | chana | Chana masala | Chana masala
 480 | 2 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
 2 | 1 pc | 5 | Black tea bag | Bolsita de té negro | black tea
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -81,7 +81,7 @@
 
 %% diner | Diner classics | Clásicos de diner | Glazed meatloaf, chicken gumbo, mac and cheese | Pastel de carne glaseado, gumbo de pollo y macarrones con queso
 
-=== meatloaf | b83eba67 | terrine | Meatloaf with tomato glaze | Pastel de carne con glaseado de tomate | fz60 | st48
+=== meatloaf | b83eba67 | meatloaf | Meatloaf with tomato glaze | Pastel de carne con glaseado de tomate | fz60 | st48
 500 | | 0 | Beef mince | Carne picada de ternera
 250 | | 0 | Pork mince | Carne picada de cerdo | pork mince
 120 | 1 | 3 | Onion | Cebolla
@@ -106,7 +106,7 @@
 + Mash and green beans | Puré de patata y judías verdes
 ! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
 
-=== gumbo | d58946fc | crawfish | Chicken and sausage gumbo | Gumbo de pollo y salchicha | fz60 | st48
+=== gumbo | d58946fc | gumbo | Chicken and sausage gumbo | Gumbo de pollo y salchicha | fz60 | st48
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 200 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage +1,9,10
 54 | 4 tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -132,7 +132,7 @@
 + Rice, cooked fresh | Arroz recién hecho
 ! Cajun seasoning, stock and sausage can contain celery, mustard or milk. Check the labels. | El condimento cajún, el caldo y la salchicha pueden llevar apio, mostaza o leche. Revisa las etiquetas.
 
-=== maccheese | e44619d8 | cheese | Mac and cheese | Macarrones con queso
+=== maccheese | e44619d8 | maccheese | Mac and cheese | Macarrones con queso
 320 | 320 g | 5 | Dried macaroni | Macarrones secos | durum spaghetti, dried
 35 | | 2 | Butter | Mantequilla
 32 | 4 tbsp p | 5 | Flour | Harina | wheat flour
@@ -150,7 +150,7 @@
 
 %% eastern | Eastern European kitchen | Cocina de Europa del Este | Beef stroganoff, stuffed peppers and borscht | Ternera Stroganoff, pimientos rellenos y borsch
 
-=== stroganoff | c5994d62 | marinade | Beef stroganoff | Ternera Stroganoff | fz60
+=== stroganoff | c5994d62 | stroganoff | Beef stroganoff | Ternera Stroganoff | fz60
 600 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 240 | 2 | 3 | Onions | Cebollas | onion
@@ -171,7 +171,7 @@
 + Pasta or mash, and a gherkin | Pasta o puré de patata, y un pepinillo
 ! Dijon mustard often contains sulphites. Check the label. | La mostaza de Dijon suele llevar sulfitos. Revisa la etiqueta.
 
-=== toltott | 6ccddb5c | pot | Stuffed peppers in tomato sauce | Pimientos rellenos en salsa de tomate | st72
+=== toltott | 6ccddb5c | toltott | Stuffed peppers in tomato sauce | Pimientos rellenos en salsa de tomate | st72
 500 | | 0 | Pork mince | Carne picada de cerdo | pork mince
 80 | | 5 | Bulgur, medium or coarse | Bulgur medio o grueso | bulgur
 120 | 1 | 3 | Onion | Cebolla

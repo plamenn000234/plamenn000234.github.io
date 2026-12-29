@@ -85,7 +85,7 @@
 @ Cold or warm, about 3 tablespoons for each person. Use a clean spoon every time. | Fría o templada, unas 3 cucharadas por persona. Usa siempre una cuchara limpia.
 + Yoghurt, porridge or pancakes | Yogur, gachas o crepes
 
-=== shakshuka | 5e4b17fc | pan | Shakshuka, eggs in tomato and pepper sauce | Shakshuka, huevos en salsa de tomate y pimiento | st72 | fz90
+=== shakshuka | 5e4b17fc | shakshuka | Shakshuka, eggs in tomato and pepper sauce | Shakshuka, huevos en salsa de tomate y pimiento | st72 | fz90
 160 | 1 large | 3 | Onion | Cebolla
 200 | 1 large | 3 | Red pepper | Pimiento rojo | red pepper
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva

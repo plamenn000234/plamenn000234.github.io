@@ -2,7 +2,7 @@
 
 %% comfort | Comfort classics | Clásicos de siempre | Goulash, cottage pie and a leek and potato soup | Gulash, pastel de carne y crema de puerro y patata
 
-=== goulash | 7d679b2b | gyuvech | Beef goulash | Gulash de ternera
+=== goulash | 7d679b2b | goulash | Beef goulash | Gulash de ternera
 650 | | 0 | Beef chuck | Aguja de ternera
 230 | 2 | 3 | Onions, medium | Cebollas medianas | onion
 150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
@@ -27,7 +27,7 @@
 + Bread, pasta or potatoes, and a spoon of sour cream | Pan, pasta o patatas y una cucharada de nata agria
 ! Sour cream adds milk. Check the stock label. | La nata agria añade leche. Revisa la etiqueta del caldo.
 
-=== cottage | 9a18fab8 | pan | Turkey cottage pie | Pastel de pavo con puré
+=== cottage | 9a18fab8 | cottage | Turkey cottage pie | Pastel de pavo con puré
 600 | | 0 | Turkey mince | Carne picada de pavo
 120 | 1 | 3 | Onion | Cebolla
 120 | 1 large | 3 | Carrot | Zanahoria
@@ -54,7 +54,7 @@
 + Green beans | Judías verdes
 ! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
 
-=== leek | 0de43491 | soup | Leek and potato soup | Crema de puerro y patata
+=== leek | 0de43491 | leek | Leek and potato soup | Crema de puerro y patata
 240 | 2 | 3 | Leeks, cleaned | Puerros limpios | leek
 60 | ½ | 3 | Onion | Cebolla
 400 | 3 | 3 | Floury potatoes | Patatas harinosas | potatoes
@@ -74,7 +74,7 @@
 
 %% protein | High protein | Mucha proteína | Beef chilli, turkey lasagne and a chicken tagine | Chili de ternera, lasaña de pavo y tajín de pollo
 
-=== chilli | 06c018fa | chili | Beef chilli | Chili de ternera
+=== chilli | 06c018fa | chilli | Beef chilli | Chili de ternera
 500 | | 0 | Beef mince | Carne picada de ternera
 200 | 1 large | 3 | Onion | Cebolla
 120 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
@@ -99,7 +99,7 @@
 + Rice, cooked fresh, and a spoon of sour cream | Arroz recién hecho y una cucharada de nata agria
 ! Check the chocolate and stock labels. Sour cream adds milk. | Revisa las etiquetas del chocolate y del caldo. La nata agria añade leche.
 
-=== lasagne | 67095004 | cheese | Turkey and spinach lasagne | Lasaña de pavo y espinacas
+=== lasagne | 67095004 | lasagne | Turkey and spinach lasagne | Lasaña de pavo y espinacas
 500 | | 0 | Turkey mince | Carne picada de pavo
 70 | 1 small | 3 | Onion | Cebolla
 50 | 1 small | 3 | Carrot | Zanahoria
@@ -124,7 +124,7 @@
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos.
 + Green salad | Ensalada verde
 
-=== tagine | 2f7adb9e | tagine | Chicken and chickpea tagine | Tajín de pollo y garbanzos
+=== tagine | 2f7adb9e | chickentagine | Chicken and chickpea tagine | Tajín de pollo y garbanzos
 650 | | 0 | Chicken breast | Pechuga de pollo
 240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
 120 | 1 | 3 | Onion | Cebolla
@@ -148,7 +148,7 @@
 
 %% meatfree | Meat-free | Sin carne | Chickpea curry, lentil soup and minestrone | Curri de garbanzos, sopa de lentejas y minestrone
 
-=== chickpea | 9ec5378e | chickpea | Chickpea, sweet potato and spinach curry | Curri de garbanzos, boniato y espinacas
+=== chickpea | 9ec5378e | chickpeacurry | Chickpea, sweet potato and spinach curry | Curri de garbanzos, boniato y espinacas
 480 | 2 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
 250 | 1 | 3 | Sweet potato | Boniato
 160 | 1 large | 3 | Onion | Cebolla
@@ -170,7 +170,7 @@
 + Rice, cooked fresh | Arroz recién hecho
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== lentil | e3d51638 | soup | Greek lentil soup | Sopa griega de lentejas
+=== lentil | e3d51638 | lentil | Greek lentil soup | Sopa griega de lentejas
 200 | | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
 80 | 1 small | 3 | Onion | Cebolla
 60 | 1 | 3 | Carrot | Zanahoria
@@ -190,7 +190,7 @@
 + Bread and olives | Pan y aceitunas
 ! Bread adds gluten. | El pan añade gluten.
 
-=== minestrone | ad5c5f68 | pot | Minestrone with pesto | Minestrone con pesto
+=== minestrone | ad5c5f68 | minestrone | Minestrone with pesto | Minestrone con pesto
 800 | 800 ml | 7 | Vegetable stock | Caldo de verduras
 120 | 1 small | 3 | Courgette (zucchini) | Calabacín | courgette
 120 | 1 | 3 | Potato | Patata | potatoes
@@ -215,7 +215,7 @@
 
 %% italian | Italian Sunday | Domingo italiano | Meatballs, hunter's chicken and a white bean soup | Albóndigas, pollo a la cazadora y sopa de alubias
 
-=== meatballs | c96652f4 | marinade | Meatballs in tomato sauce | Albóndigas en salsa de tomate
+=== meatballs | c96652f4 | meatballs | Meatballs in tomato sauce | Albóndigas en salsa de tomate
 400 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
 100 | 2 | 2 | Eggs | Huevos
 60 | | 5 | Breadcrumbs | Pan rallado
@@ -239,7 +239,7 @@
 @ Reheat until 75 °C inside. The rest of the parmesan goes on top. | Recalienta hasta 75 °C por dentro. El resto del parmesano va por encima.
 + Toasted ciabatta or fresh spaghetti | Chapata tostada o espaguetis recién hechos
 
-=== hunter | 7826981f | gyuvech | Hunter's chicken | Pollo a la cazadora
+=== hunter | 7826981f | hunter | Hunter's chicken | Pollo a la cazadora
 1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
 240 | 2 | 3 | Onions | Cebollas | onion
 20 | 4 clove | 3 | Garlic | Ajo
@@ -258,7 +258,7 @@
 @ Reheat covered until 75 °C next to the bone. | Recalienta tapado hasta 75 °C junto al hueso.
 + Bread or polenta | Pan o polenta
 
-=== whitebean | cd006425 | pot | Tuscan white bean soup | Sopa toscana de alubias blancas
+=== whitebean | cd006425 | whitebean | Tuscan white bean soup | Sopa toscana de alubias blancas
 480 | 2 can d | 5 | White beans | Alubias blancas | white beans, cooked
 80 | 1 small | 3 | Onion | Cebolla
 60 | 1 | 3 | Carrot | Zanahoria
