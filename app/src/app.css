@@ -131,7 +131,8 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .page .back, .page .back + :is(.head, .hd, .sub-h) { position: relative; z-index: 1; color: var(--fr-ink); background: var(--fr);
   --ink: var(--fr-ink); --ink-2: var(--fr-ink); --muted: var(--fr-mute); --surface: var(--fr-2); --sunk: var(--fr-2); --line: var(--fr-mute); --hair: var(--fr-2); --accent: var(--fr-acc); }
 .back { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0 24px; padding: 14px 0 25px; color: var(--fr-mute); font-size: 14.5px; font-weight: 500; }
-.page .back { color: var(--fr-mute); }
+.page .back { color: var(--fr-mute); } .page .back > svg:first-child { margin-left: -4px; }
+@media (max-width: 699px) { .page .back { padding-top: 0; } }
 .page .back::after, .page .back + :is(.head, .hd, .sub-h)::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 9px; background: var(--rail); box-shadow: var(--rail-e); }
 .page .back:has(+ :is(.head, .hd, .sub-h)) { margin-bottom: 0; padding-bottom: 6px; } .page .back:has(+ :is(.head, .hd, .sub-h))::after { display: none; }
 .page .back + :is(.head, .hd, .sub-h) { margin: 0 0 22px; padding: 0 0 30px; max-width: none; }

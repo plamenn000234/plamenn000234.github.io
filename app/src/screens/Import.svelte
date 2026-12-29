@@ -58,7 +58,7 @@
 </script>
 <div class="page">
   <a class="back" href="#c-{MINE_SLUG}"><Icon name="back" size={16} />{tx("My recipes")}</a>
-  <div class="head"><p class="eyebrow">{tx("My recipes")}</p><h1>{tx("Import recipes")}</h1></div>
+  <div class="head"><h1>{tx("Import recipes")}</h1></div>
   <form class="card pad ps lk" onsubmit={(e) => { e.preventDefault(); get(); }}>
     <h2>{tx("From a web page")}</h2>
     <label class="tf"><span>{tx("Paste the address of a recipe. The app takes the ingredients and the steps, not the rest of the page.")}</span>

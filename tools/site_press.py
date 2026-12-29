@@ -48,7 +48,7 @@ def texts(n, sets, home, lessons):
                ("In total", f"{sets} sets, {d} dinners, {home} home recipes"),
                ("Diets", "Mark what you don't eat (meat, pork, fish, dairy, gluten or any of the 14 EU allergens) and the sets change to fit"),
                ("Units", "Grams, or US cups, ounces, pounds and °F"),
-               ("Library", f"{r} recipes written for professional kitchens, 17 kitchen tools, {lessons} short lessons"),
+               ("Library", f"{r} recipes written for professional kitchens, 18 kitchen tools, {lessons} short lessons"),
                ("Price", "Free. No ads, no subscription, no account needed"),
                ("Works on", f'Any browser at {WEB} and Android (<a href="{PLAY}">Google Play</a>). ' + "No iPhone app yet"),
                ("Offline", "Yes, after the first start"),

@@ -30,6 +30,7 @@
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   {#if !o.lines.length}
+    <div class="sub-h"><div><h1>{tx("Prep plan")}</h1></div></div>
     <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" onclick={pickDishes}>{tx("Pick dishes")}</Button></div></Empty>
   {:else}
     <div class="sub-h"><div><p class="eyebrow">{tx(o.name || "Order")} · {fmtDay(o.date) || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep plan")}</h1></div>

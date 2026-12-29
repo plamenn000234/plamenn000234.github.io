@@ -18,6 +18,7 @@ async function test(name, fn) {
   finally { for (const c of opened.splice(0)) await c.close().catch(() => {}); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
+const SETS = JSON.parse(readFileSync(new URL("../src/core/sets.json", import.meta.url), "utf8"));
 const HOME = Object.fromEntries(Object.values(JSON.parse(readFileSync(new URL("../src/core/sets.json", import.meta.url), "utf8")).r).map((r) => [r.k, r.nu])); // home dish -> [protein, fat, carbs, kcal]: the amounts of a dish may change
 const NU = ([p, f, c, k]) => `${k} kcal.*${p} g Protein.*${f} g Fat.*${c} g Carbs`;
 
@@ -1938,6 +1939,44 @@ await test("every screen opens at its top, Back returns to the same place, the o
   assert(await p.locator(".panel input").count() === 0 && Math.abs(await y() - c) <= 2, "search closed at " + await y());
   await p.click(".tabs.bottom a[href='#recipes']"); await p.waitForFunction(() => scrollY === 0, null, { timeout: 3000 });
   assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: dinner in 45 minutes, cook it, say if it is worth a second time, and the first screen remembers", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#today"); await p.waitForSelector("h2:has-text('Dinner in 45 minutes')"); const first = await p.locator(".sw a").first().getAttribute("href"); assert(await p.locator(".sw a").count() === 6, "six dinners");
+  await p.click(".sw a"); await p.waitForSelector(".bar"); assert((await p.evaluate(() => location.hash)) === first, "the card opens its dish");
+  await p.click(".do a:has-text('Cook')"); await p.waitForFunction(() => /^#session/.test(location.hash));
+  await p.click("button:has-text('Start cooking')").catch(() => {});
+  for (let i = 0; i < 40 && !(await p.locator("a:has-text('Back to the recipe')").count()); i++) { await p.locator(".nt, .ab .btn").first().click(); await p.waitForTimeout(60); }
+  await p.waitForSelector("a:has-text('Back to the recipe')"); const d = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-diary"))); assert(d.length === 1 && d[0].m === undefined, "the diary has it: " + JSON.stringify(d));
+  await p.goto(BASE + first); await p.waitForSelector(".log"); assert(/Times cooked: 1/.test(await p.locator(".log").innerText()), "the dish knows it was cooked");
+  await p.click(".log .ag button:has-text('Yes')"); await p.reload(); await p.waitForSelector(".log .ag button[aria-pressed='true']"); assert(await p.locator(".log .ag button[aria-pressed='true']").innerText() === "Yes", "the answer is kept");
+  await p.goto(BASE + "#today"); await p.waitForSelector("h2:has-text('Recently opened')"); assert((await p.locator(".rl a").first().getAttribute("href")) === first, "the home dish is in Recently opened, as a home dish");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: yesterday's dinner is asked about once, and a dish nobody wants again leaves the dinners", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#today"); await p.waitForSelector(".sw a"); const k = (await p.locator(".sw a").first().getAttribute("href")).slice(3), id = Object.entries(SETS.r).find(([, r]) => r.k === k)[0];
+  await p.evaluate((id) => { const d = new Date(); d.setDate(d.getDate() - 1); localStorage.setItem("bb-diary", JSON.stringify([{ k: id, d: new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) }])); }, id);
+  await p.reload(); await p.waitForSelector(".hw .ag"); await p.click(".hw button:text-is('No')"); await p.waitForSelector(".hw", { state: "detached" });
+  assert(!(await p.locator(`.sw a[href='#h-${k}']`).count()), "it is still offered"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a home dish: what to use instead, a note, a photo of the plate, share", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => { localStorage.setItem("bb-role", '"home"'); navigator.share = (d) => { window.__sh = d; return Promise.resolve(); }; } });
+  await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".mis"); await p.click(".mis"); await p.waitForSelector("dialog dl"); { const s = await p.locator("dialog dl").innerText(); assert(/caraway|paprika|Beef stock/i.test(s), "answers: " + s.slice(0, 200)); }; await p.keyboard.press("Escape"); await p.waitForSelector("dialog", { state: "detached" });
+  await p.click(".log button:has-text('Add a note')"); await p.fill(".log textarea", "Less caraway"); await p.click("button:has-text('Save note')"); await p.waitForSelector(".log .nt:has-text('Less caraway')");
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8Dwn4EIAAAyEQIBrIxQ9gAAAABJRU5ErkJggg==", "base64");
+  await p.setInputFiles(".log input[type=file]", { name: "plate.png", mimeType: "image/png", buffer: png }); await p.waitForSelector(".log figure img"); assert(/^data:image\/jpeg/.test(await p.locator(".pic img").getAttribute("src")), "the photo stands in the header");
+  await p.reload(); await p.waitForSelector(".log figure img"); await p.click("button:has-text('Remove the photo')"); await p.waitForSelector(".log figure", { state: "detached" });
+  await p.click("button[aria-label='Share the recipe']"); await p.waitForFunction(() => window.__sh || document.querySelector(".toast")); const s = await p.evaluate(() => window.__sh?.text || ""); assert(!s || (/Beef chuck: 650 g/.test(s) && /#h-goulash\?p=4/.test(s)), "shared: " + s.slice(0, 80));
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("tools: what to use instead finds a product by a word", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#tool-subs"); await p.waitForSelector("input[type=search]"); await p.locator("main input[type=search]").last().fill("buttermilk"); await p.waitForFunction(() => document.querySelectorAll("main dl dt").length === 1);
+  assert(/lemon juice/.test(await p.locator("main dl").innerText()), "buttermilk has its answer"); await p.locator("main input[type=search]").last().fill("zzz"); await p.waitForSelector("text=No replacement here"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await b.close();

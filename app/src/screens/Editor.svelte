@@ -7,6 +7,7 @@
   import Empty from "../ui/Empty.svelte";
   import { D, MINE_SLUG, OTHER_SEC, mineList, mineSave, mineRemove, mineDraft, byId, detail, type Mine } from "../core/catalog";
   import { setNote, noteOf } from "../core/notes.svelte";
+  import { photoDel } from "../core/photos";
   import { ALG } from "../core/constants";
   import { fold } from "../core/util";
   import { favs, recent, ord } from "../core/kitchen.svelte";
@@ -57,7 +58,7 @@
     if (!u) return;
     if (!armDel) { armDel = true; setTimeout(() => (armDel = false), 3000); return; }
     mineRemove(u.id);
-    favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id));
+    photoDel("dish:" + u.id).catch(() => {}); favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id));
     ord.v.lines = ord.v.lines.filter((l) => l.id !== u.id); ord.save();
     toast.show(tx("Recipe deleted"), "eightysix"); router.go("#c-" + MINE_SLUG);
   }
@@ -68,7 +69,7 @@
   {#if missing}
     <Empty title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
   {:else}
-    <div class="sub-h"><div><p class="eyebrow">{tx("My recipes")}</p><h1>{tx(u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe")}</h1></div></div>
+    <div class="sub-h"><div><h1>{tx(u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe")}</h1></div></div>
     {#if !u && !fromName}<p class="note imp">{tx("Is the recipe on a web page or in Excel?")} <a href="#import">{tx("Import it")}</a></p>{/if}
     {#if fromName}<p class="note from">{tx("A copy of")} <a href="#r-{fromId}">{fromName}</a>{tx(". Change grams, steps and serving as you work. The library recipe stays as it is.")}</p>{/if}
     <p class="note">{tx("Saved on this device only. Your recipe works with scaling, orders, prep lists, labels, allergens and food cost.")}</p>
@@ -91,7 +92,7 @@
       <h2>{tx("Ingredients")}</h2><p class="note">{tx("For the whole batch, net, in g or ml.")}</p>
       <div class="ing">
         {#each x.ing as row, i}
-          <div class="ir"><input class="n" list="prodlist" bind:value={row.n} placeholder={tx("Ingredient, e.g. Butter")} autocomplete="off" aria-label={tf("Ingredient {0}", i + 1)} /><input class="q" type="number" inputmode="decimal" step="any" min="0" bind:value={row.q} placeholder={tx("g / ml")} aria-label={tf("Amount {0}", i + 1)} />
+          <div class="ir"><input class="n" list="prodlist" bind:value={row.n} placeholder={tx(i ? "Ingredient" : "e.g. Butter")} autocomplete="off" aria-label={tf("Ingredient {0}", i + 1)} /><input class="q" type="number" inputmode="decimal" step="any" min="0" bind:value={row.q} placeholder={tx("g / ml")} aria-label={tf("Amount {0}", i + 1)} />
             <button class="x" aria-label={tf("Remove ingredient {0}", i + 1)} onclick={() => x.ing.splice(i, 1)}><Icon name="close" size={16} /></button></div>
         {/each}
       </div>

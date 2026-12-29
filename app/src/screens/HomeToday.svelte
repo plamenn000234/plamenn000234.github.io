@@ -7,10 +7,9 @@
   import DayDot from "../ui/DayDot.svelte";
   import SetCard from "../ui/SetCard.svelte";
   import ReportProblem from "../ui/ReportProblem.svelte";
-  import { R, byId, courseCount, dishImg, dishPic } from "../core/catalog";
+  import { R, ROOT, byId, courseCount, dishImg, dishPic } from "../core/catalog";
   import { COURSES } from "../core/constants";
   import { recent, favs } from "../core/kitchen.svelte";
-  import { recipeOfDay } from "../core/daypick";
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
   import { cooked as cookedWeeks, eat, home, nextStart, thisWeek, south, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
@@ -18,6 +17,10 @@
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, dayTitle, isOver, iso, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
+  import { tonight } from "../core/tonight";
+  import { ask as askDish, liked, skipped } from "../core/diary";
+  import { diary } from "../core/diary.svelte";
+  import Again from "../ui/Again.svelte";
   import { news, NEWS } from "../core/news.svelte";
   import { cloud, answerStats } from "../core/cloud.svelte";
   import { lifeConsent } from "../core/life";
@@ -50,11 +53,16 @@
   let q = $state("");
   const go = (e: Event) => { e.preventDefault(); router.go("#recipes" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "")); };
   const tiles = COURSES.map((c, i) => [i, courseCount(i)] as [number, number]).filter(([i, n]) => n > 0 && i <= 9 && i !== 7).slice(0, 9);
-  const rec = $derived(recent.v.map((id) => byId.get(id)).filter((r) => !!r).slice(0, 4));
-  const day = recipeOfDay();
+  // a dish with a home version opens as the home version, with its own drawing
+  const rec = $derived(recent.v.map((id) => byId.get(id)).filter((r) => !!r).slice(0, 4).map((r) => ({ r, h: home.d?.r[r.id] })));
+  // dinner for today without a plan: other dishes every day, without the ones this kitchen did not like
+  const quick = $derived(home.d ? tonight(home.d, eat.v, Math.floor((Date.now() - now.getTimezoneOffset() * 6e4) / 864e5), 6, skipped(diary.v)) : []);
+  const good = $derived(home.d ? liked(diary.v).filter((id) => home.d!.r[id]).slice(0, 8) : []);
+  // cooked in the last days and not answered yet: one question, one tap
+  const how = $derived.by(() => { const id = askDish(diary.v, iso(now)); return id ? { id, n: home.d?.r[id]?.n || home.bySlug(id)?.dish.n } : null; });
   let first = ""; try { first = localStorage.getItem("bb-first") || ""; if (!first) localStorage.setItem("bb-first", iso(now)); } catch {}
   const day2 = !!first && first < iso(now);
-  const ask = $derived(!cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
+  const ask = $derived(!how && !cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
   // the set of this week and two from the weeks after it, so in December there is no "Hot days, no oven". The third fills the row on a wide screen.
   const few = $derived(seasonFew(weeks.slice(0, 8).map((x) => x.s), Math.floor(Date.now() / 864e5)));
 </script>
@@ -77,10 +85,15 @@
     {#if next.length}<div class="nx">{#each next as x (x.r.id + x.day)}<a href="#week" title={plainName(x.r)[0]}><DayDot date={dayOf(w.start, x.day)} /><span>{plainName(x.r)[0]}</span>{#if x.l}<small>{tx("lunch")}</small>{/if}</a>{/each}</div>{/if}
   </section>
 
+  {#if how?.n && !tour.on}<section class="nw hw"><p><b>{loc(how.n, lang.v)}</b> {tx("Would you cook it again?")}</p><Again id={how.id} name={loc(how.n, lang.v)} /></section>{/if}
   {#if news.show && !wk.v.set && day2 && !tour.on && !ask}<section class="nw"><p><b>{tx(NEWS[0].items[0][0])}</b> {tx(NEWS[0].items[0][1])}</p><Button small onclick={() => news.done()}>{tx("Got it")}</Button></section>{/if}
   {#if ask}<section class="nw ask"><p><b>{tx("Help make Toquebook better?")}</b> {tx("Send anonymous counts of which screens and tools you open. No account, device or person id. You can change it in Settings.")}</p><div class="acts"><Button small kind="pri" onclick={() => { answerStats(true); observeSync(); lifeConsent(); }}>{tx("Yes, send")}</Button><Button small onclick={() => answerStats(false)}>{tx("No, thanks")}</Button></div></section>{/if}
 
   {#if sent && guest.v}<section class="sec"><a class="ln" href="#list-{guest.v.id}"><Icon name="tab-order" size={20} /><span><b>{tx("Shared list")}</b><small>{sentLeft > 0 ? sentLeft + " " + tx("left to buy") : tx("Everything is in the basket")}</small></span><Icon name="fwd" size={16} /></a></section>{/if}
+
+  {#snippet row(ids: string[], d: NonNullable<typeof home.d>)}<div class="sw">{#each ids as id (id)}{@const h = d.r[id]}<a href="#h-{h.k}"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="112" height="112" loading="lazy" decoding="async" /><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}</small></a>{/each}</div>{/snippet}
+  {#if home.d && quick.length}<section class="sec"><div class="sec-h"><h2>{tx("Dinner in 45 minutes")}</h2><a href="#dinners">{tx("All dishes")}</a></div>{@render row(quick, home.d)}</section>{/if}
+  {#if home.d && good.length > 1}<section class="sec"><div class="sec-h"><h2>{tx("Worth cooking again")}</h2></div>{@render row(good, home.d)}</section>{/if}
 
   {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 
@@ -92,8 +105,8 @@
     {#if favs.v.length}<a class="ln" href="#recipes-fav"><Icon name="star" size={20} /><span><b>{tx("Favourites")}</b><small>{favs.v.length}</small></span><Icon name="fwd" size={16} /></a>{/if}
   </section>
 
-  {#if rec.length || day}<section class="sec"><div class="sec-h"><h2>{tx(rec.length ? "Recently opened" : "Recipe of the day")}</h2></div>
-    <div class="rl">{#each rec.length ? rec : [day!] as r (r.id)}<a class="ln" href="#r-{r.id}"><Dish kind={dishPic(r)} size={48} /><span><b>{plainName(r)[0]}</b><small>{r.kcal ? r.kcal + " kcal" : ""}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
+  {#if rec.length}<section class="sec"><div class="sec-h"><h2>{tx("Recently opened")}</h2></div>
+    <div class="rl">{#each rec as { r, h } (r.id)}<a class="ln" href={h ? "#h-" + h.k : "#r-" + r.id}><Dish kind={dishPic(r)} art={h?.art || ""} size={48} /><span><b>{h ? loc(h.n, lang.v) : plainName(r)[0]}</b><small>{h ? minText(homeTime(h).total) + ", " + h.nu[3] + " kcal" : r.kcal ? r.kcal + " kcal" : ""}</small></span><Icon name="fwd" size={16} /></a>{/each}</div></section>{/if}
 
   <section class="sec more"><a class="ln" href="#learn"><Icon name="cap" size={20} /><span><b>{tx("Learn to cook")}</b><small>{tx("Short lessons on knives, heat, sauces and doughs")}</small></span><Icon name="fwd" size={16} /></a>
     <a class="ln" href="#kitchen"><Icon name="tab-order" size={20} /><span><b>{tx("Cooking for a crowd")}</b><small>{tx("Guests, order list, prep plan and labels for an event")}</small></span><Icon name="fwd" size={16} /></a></section>
@@ -107,7 +120,10 @@
   .ck { flex: none; width: 44px; min-height: 48px; margin-left: -8px; border: 0; background: none; display: grid; place-items: center; align-content: start; padding-top: 11px; } .ck i { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink); color: #fff; } .got .ck i { background: var(--ok); box-shadow: none; } .got b { color: var(--muted); text-decoration: line-through; }
   .nx { display: grid; gap: 8px; } .nx a { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 15.5px; min-height: 36px; } .nx small { margin-left: auto; color: var(--muted); font-size: 13px; }
   .nw { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; font-size: 14.5px; color: var(--ink-2); } .nw p { flex: 1 1 240px; } .nw b { color: var(--ink); }
-  .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (max-width: 993px) { .gr > :global(:nth-child(3)) { display: none; } }
+  /* a row to swipe: the next card always shows a slice of itself */
+  .sw { display: flex; gap: 10px; margin: 0 -20px; padding: 2px 20px 4px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 20px; scrollbar-width: none; } .sw::-webkit-scrollbar { display: none; }
+  .sw a { flex: 0 0 152px; display: grid; align-content: start; gap: 3px; padding: 12px 12px 14px; border-radius: var(--r); background: var(--raised); box-shadow: var(--sh-1); color: var(--ink); scroll-snap-align: start; } .sw img { width: 112px; height: 112px; object-fit: contain; margin: 0 auto 6px; filter: var(--dish-f); } .sw b { font: 600 15.5px/1.22 var(--f-display); } .sw small { font-size: 13px; color: var(--muted); } .sw a:active { transform: scale(.985); }
+  .hw { display: grid; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (max-width: 993px) { .gr > :global(:nth-child(3)) { display: none; } }
   .cat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; margin-bottom: 18px; } .cat a { display: grid; justify-items: center; text-align: center; color: var(--ink); } .cat img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .cat b { font: 600 14.5px/1.2 var(--f-display); } .cat small { font-size: 13px; color: var(--muted); }
   @media (min-width: 700px) { .cat { grid-template-columns: repeat(9, minmax(0, 1fr)); } .rl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .tk { max-width: 720px; } } @media (min-width: 981px) { .tk.wide { max-width: none; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; } .wide .nx { gap: 4px; } }
   .yl i { font-style: normal; font-size: 15px; font-weight: 600; }

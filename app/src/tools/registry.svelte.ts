@@ -39,6 +39,8 @@ export const TOOLS: ToolDef[] = [
     load: () => import("./Pans.svelte") },
   { id: "trim", name: "Yield & trim", hide: () => true, group: "Calculate", icon: "tool-trim", desc: "Trim loss, what to buy, cost of a net kilo", kw: "brutto netto gross net trim waste peel clean fillet bone yield purchase",
     load: () => import("./Trim.svelte"), fromRecipe: (x) => ({ m: 1, w: Math.round((x.raw || 1000) / 100) / 10 }) },
+  { id: "subs", name: "Replacements", home: "What to use instead", group: "Calculate", icon: "instead", desc: "No buttermilk, no wine, no eggs: what to use and how much", kw: "substitute substitution replace replacement swap instead missing out of buttermilk cream egg wine butter milk vegan dairy free gluten free allergy",
+    load: () => import("./Subs.svelte") },
   { id: "ratios", name: "Base ratios", group: "Calculate", icon: "book", desc: "Vinaigrette, roux, doughs, custards by weight", kw: "ratio ratios vinaigrette mayonnaise roux pasta dough choux shortcrust crepe custard anglaise brine pickle risotto polenta rice",
     load: () => import("./Ratios.svelte") },
   { id: "par", name: "Par level", hide: () => !read<any>(KEYS.stock, {}).on, group: "Calculate", icon: "stock", desc: "How much to prep or order", kw: "par level prep order stock safety mise en place forecast",

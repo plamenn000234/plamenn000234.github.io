@@ -25,11 +25,13 @@ const KNOWN = new RegExp("\\b(" + [
 ].join("|") + ")\\b");
 // a small bite, a children's plate, a canteen batch or a diet version is a take on the dish
 const TAKE = /\b(canape|mini|minis|kids|shots?|skewers?|station|buffet|staff|canteen|cook-chill|batched|batch|banquet|picnic|box|pot|tray|urn|keto|low|lighter|protein|egg-white|minced|level|patty|dough|schedule|finger|slider|sliders|leftover|jars?|cups?|bites?|bowl|wraps?|free|vegan|vegetarian|light|leftover|filling|fillings|for|sous-vide|room service|portions|spider|graveyard|bloody(?! mary)|festive|deconstructed|crisps?|puffs?|sheet|stock pot|snack|style|poutine|tartlets?|ice cream|gelato|foam|espuma|powder|oil|butter(?! chicken))\b/;
+// a product nobody expects in it, or the way one kitchen makes it: the plain dish goes first
+const ODD = /\b(black garlic|eel|tamarind|kimchi|miso|yuzu|truffled?|gochujang|matcha|caviar|uni|combi oven|bansko)\b/;
 const PLAIN = /\b(classic|classico|clasico|traditional|traditionnelle?|house|homemade|insalata|bulgarian|de tradition|the|with|and|al|alla|aux?|sauce|cake|soup)\b/g;
 /** 4 = the dish itself, 3 = one more word to it ("Chicken Caesar Salad"), 2 = a take on it, 1 = a dish the library has in several versions, 0 = the rest. `n` = how many versions there are. */
 export function knownScore(name: string, n: number): number {
   const f = fold(name).replace(/['’`“”"]/g, ""), [head, second = ""] = f.split(" · "), k = KNOWN.exec(head)?.[0];
-  if (k) { if (TAKE.test(f)) return 2; const more = head.replace(k, " ").replace(PLAIN, " ").split(/[^a-z]+/).filter((w) => w.length > 1).length; return more ? (more === 1 ? 3 : 2) : 4; }
+  if (k) { if (TAKE.test(f) || ODD.test(f.replace(k, " "))) return 2; const more = head.replace(k, " ").replace(PLAIN, " ").split(/[^a-z]+/).filter((w) => w.length > 1).length; return more ? (more === 1 ? 3 : 2) : 4; }
   // "Boeuf Bourguignon · Beef Stew" and "Domatosoupa · Greek Tomato Soup": the second half may hold the name people know
   if (KNOWN.test(second) && !TAKE.test(f) && second.split(" ").length < 5) return 2;
   return n >= 3 ? 1 : 0;

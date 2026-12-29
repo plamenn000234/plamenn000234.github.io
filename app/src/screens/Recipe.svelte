@@ -33,6 +33,7 @@
   import { router } from "../core/router.svelte";
   import { recipePdf, svcPdf, ppdsPdf } from "../core/pdfs";
   import { makePdf, fileBase } from "../core/files";
+  import MyPhoto from "../ui/MyPhoto.svelte";
   import { notes, noteOf, setNote } from "../core/notes.svelte";
   import { CK, checkOf, markChecked, unmark, cardVer, STANDARD_ED } from "../core/checks.svelte";
   import { LP } from "../core/learnProgress.svelte";
@@ -176,6 +177,7 @@
       {:else}
         <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx(who.home ? "Add a note" : "Add a note for your kitchen")}</button>
       {/if}
+      {#if r}<div class="mp"><MyPhoto id={r.id} name={rt(r)} /></div>{/if}
     </section>
 {/snippet}
 {#snippet homeLink()}{#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}{/snippet}
@@ -313,6 +315,7 @@
   /* a short header: dish mark at the side, the name, one line of numbers; the grams start on the first screen */
   /* the head of the card is printed on a kitchen ticket, like the site (deep analysis 10.12 item 3) */
   .rt { padding: 34px 16px 16px; margin-bottom: 22px; }
+  .mp { display: grid; gap: 10px; margin-top: 10px; } .mp:empty { display: none; }
   .rt .pass { margin-bottom: 0; box-shadow: inset 0 1px 0 var(--line); }
   .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; padding: 4px 0 0; }
   .hd > :not(.art) { grid-column: 2; }

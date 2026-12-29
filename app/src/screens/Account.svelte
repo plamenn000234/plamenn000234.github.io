@@ -35,7 +35,7 @@
 </script>
 <div class="page">
   <a class="back" href="#settings"><Icon name="back" size={16} />{tx("Settings")}</a>
-  <div class="head"><p class="eyebrow">{tx("Optional")}</p><h1>{tx("Account")}</h1></div>
+  <div class="head"><h1>{tx("Account")}</h1></div>
   {#if !cloud.signed}
     <section class="card pad st">
       <h2>{tx("Sign in to keep your kitchen in the cloud")}</h2>
