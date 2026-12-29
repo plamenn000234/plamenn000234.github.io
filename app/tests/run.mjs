@@ -1,6 +1,7 @@
 // Smoke tests for Toquebook 3.0. Serve the repo root on PORT (default 8765), then: npm test
 // Run in CI on every PR (see .github/workflows/v3.yml).
 import { createRequire } from "module";
+import { readFileSync } from "fs";
 const { chromium } = createRequire(import.meta.url)("playwright"); // global install locally, npm i in CI
 const BASE = `http://localhost:${process.env.PORT || 8765}/v3/`;
 const SHOTS = process.env.SHOTS || "";
@@ -17,6 +18,8 @@ async function test(name, fn) {
   finally { for (const c of opened.splice(0)) await c.close().catch(() => {}); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
+const HOME = Object.fromEntries(Object.values(JSON.parse(readFileSync(new URL("../src/core/sets.json", import.meta.url), "utf8")).r).map((r) => [r.k, r.nu])); // home dish -> [protein, fat, carbs, kcal]: the amounts of a dish may change
+const NU = ([p, f, c, k]) => `${k} kcal.*${p} g Protein.*${f} g Fat.*${c} g Carbs`;
 
 // The account tests need the local API: start it here when nobody runs it (node server/dev.mjs does the same by hand)
 try { await fetch("http://localhost:8787/"); } catch { await (await import("../../server/dev.mjs")).serve(8787); }
@@ -90,6 +93,7 @@ await test("recipe: add to my week, small batches show spoons", async () => {
   await p.click(".scaler .qk button:has-text('2') >> nth=0"); assert(/tsp|pinch/.test(await p.locator(".ing").first().innerText() + await p.locator(".body").innerText()), "no spoons at 2 portions");
   await p.click(".wkl button"); await p.waitForSelector(".wkl a[href='#week']"); await noHScroll(p);
   await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); // further down the bar shows only the stepper
+  await p.waitForSelector(".scaler:not(.stuck)"); // a click while it is still short scrolls the page to look for the button, and that keeps it short
   await p.click(".scaler .qk button:has-text('100')"); assert(!/tsp/.test(await p.locator(".body").innerText()), "spoons at 100 portions");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -1855,7 +1859,7 @@ await test("cook mode reads a step aloud, ticks stay with the place, a tap on Ne
 
 await test("home dish: calories, protein, fat and carbs of one portion", async () => {
   const p = await page({ vp: { width: 320, height: 700 } }); await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".nu"); const t = async () => (await p.locator(".nu").innerText()).replace(/\s+/g, " ").trim();
-  const one = await t(); assert(/454 kcal.*34 g Protein.*29 g Fat.*14 g Carbs/.test(one), one); await p.click(".bar button[aria-label*='ore']"); assert(await t() === one, "one portion must not grow with the portions"); await noHScroll(p);
+  const one = await t(); assert(new RegExp(NU(HOME.goulash)).test(one), one); await p.click(".bar button[aria-label*='ore']"); assert(await t() === one, "one portion must not grow with the portions"); await noHScroll(p);
 });
 
 await test("home dish: Cook opens step 1 for the chosen portions and ends with how to serve", async () => {
