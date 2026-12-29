@@ -3792,4 +3792,10 @@ export const ES: Record<string, string> = {
 "No": "No",
 "Start over": "Empezar de nuevo",
 "Recent searches": "Búsquedas recientes",
+"Question": "Pregunta",
+"Right.": "Correcto.",
+"Not this one.": "No es esta.",
+"It is in the lesson": "Está en la lección",
+"Next question": "Siguiente pregunta",
+"See the result": "Ver el resultado",
 };
