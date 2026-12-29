@@ -112,7 +112,6 @@
     <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>{tx("My recipes")} {folderCount[mineFolder()] || ""}</a>
     <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />{tx("What can I cook?")}</a>
     <a class="chip" href="#new"><Icon name="plus" size={14} />{tx("New recipe")}</a>
-    <a class="chip" href="#import"><Icon name="plus" size={14} />{tx("From a link")}</a>
   </div>{/if}
   {/if}
   {#if course >= 0}

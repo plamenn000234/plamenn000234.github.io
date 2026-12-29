@@ -360,12 +360,16 @@ await test("the widget shows the dinner and the shopping, a tap opens the screen
   await tap(at(x, "w_buy"), /^#week\?v=2/);
   adb("shell cmd uimode night yes"); await sleep(1500); x = await screen("widget-dark.png"); adb("shell cmd uimode night no");
   await tap(at(x, "w_day"), /^#(r-|h-|week)/);
+  await sleep(3000); shot("widget-opened.png"); // the app must be drawn after the tap, not only be on the right address
+  const c = screenColours(), t = await page.evaluate(() => [document.visibilityState, document.getElementById("app").innerText.length]);
+  check(t[0] === "visible" && t[1] > 50 && c > 20, "after the tap: " + JSON.stringify(t) + ", " + c + " colours");
   const sc = adb("shell dumpsys shortcut"); for (const id of ["list", "week", "find"]) check(new RegExp(`id=${id}\\b`).test(sc), "no shortcut " + id);
 });
 
 await test("screenshots to look at (orange status bar, light bottom)", async () => {
-  await page.screenshot({ path: "cap-shots/final.png" });
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(2000);
   adb("shell screencap -p /sdcard/full.png"); adb("pull /sdcard/full.png cap-shots/full-screen.png");
+  page = await connect(running() ? undefined : start()); await page.screenshot({ path: "cap-shots/final.png" });
 });
 
 console.log(fails ? `\n${fails} failed` : "\nall passed");

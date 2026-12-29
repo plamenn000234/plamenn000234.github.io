@@ -323,7 +323,6 @@ export const ES: Record<string, string> = {
 "Your own tech cards": "Tus propias fichas técnicas",
 "Import recipes": "Importar recetas",
 "From a web page": "Desde una página web",
-"From a link": "Desde un enlace",
 "From a spreadsheet": "Desde una hoja de cálculo",
 "Paste the address of a recipe. The app takes the ingredients and the steps, not the rest of the page.": "Pega la dirección de una receta. La app toma los ingredientes y los pasos, no el resto de la página.",
 "Address of the recipe page": "Dirección de la página de la receta",
