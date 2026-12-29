@@ -16,7 +16,7 @@
 
   /* ---------- from a web page ---------- */
   const WHY: Record<string, string> = {
-    offline: "No connection. Try again when you are online", bad_url: "This is not the address of a web page.", page_missing: "The site says this page does not exist.",
+    offline: "No connection. Try again when you are online", bad_url: "That is not a web address.", page_missing: "The site says this page does not exist.",
     page_refused: "This site does not let the app read its page. Open it in the browser and copy the text into a new recipe.", no_recipe: "There is no recipe the app can read on this page. It works with most recipe sites and food blogs.", limit: "Too many pages at once. Try again in a minute.",
   };
   let link = $state(""), linkErr = $state(""), getting = $state(false), web = $state<WebDraft | null>(null);
@@ -70,7 +70,7 @@
     <section class="card pad web"><div class="wh"><div><h2>{web.name}</h2><p class="note">{web.N} {tx("portions")} · {host(web.src)}</p></div></div>
       <table><thead><tr><th>{tx("On the page")}</th><th>{tx("In your card")}</th></tr></thead><tbody>
         {#each web.lines as l, i (i)}<tr class:none={l.g == null}><td>{l.was}</td><td>{#if l.g != null}<b>{l.sure ? "" : "≈ "}{l.g} g</b>{:else}{tx("no weight")}{/if}</td></tr>{/each}</tbody></table>
-      {#if web.lines.some((l) => !l.sure)}<p class="note">{tx("≈ is a usual weight of a cup, spoon or piece. You can change every weight after saving.")}</p>{/if}
+      {#if web.lines.some((l) => !l.sure)}<p class="note">{tx("≈ is the usual weight of a cup, spoon or piece. You can change every weight after saving.")}</p>{/if}
       <p class="al">{tx("Allergens guessed from the names, check them:")} {web.algs.length ? web.algs.map((a) => tx(ALG[a])).join(", ") : tx("none found")}</p>
       {#if web.steps.length}<ol>{#each web.steps as s, i (i)}<li>{s}</li>{/each}</ol>{:else}<p class="note bad">{tx("No method")}</p>{/if}
       <div class="acts"><Button kind="pri" icon="check" onclick={keep}>{tx("Save to My recipes")}</Button></div></section>

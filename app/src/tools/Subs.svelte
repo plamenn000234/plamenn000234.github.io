@@ -12,7 +12,7 @@
 <label class="f"><span>{tx("What is missing?")}</span><input type="search" bind:value={s.q} placeholder={tx("Buttermilk, egg, wine")} autocomplete="off" enterkeyhint="search" /></label>
 {#if !eatsAll(eat.v)}<p class="note">{tx("Without what you do not eat.")}</p>{/if}
 {#each G as { g, rows }, i (g)}<details open={!!s.q.trim() || !i}><summary><h2>{tx(g)}</h2><small>{rows.length}</small></summary><dl>{#each rows as r (r.name)}<div><dt>{r.name}</dt>{#each r.o as o (o)}<dd>{withUS(o)}</dd>{/each}</div>{/each}</dl></details>
-{:else}<p class="none">{tx("No replacement here for this one. Try one word, for example “cream”.")}</p>{/each}
+{:else}<p class="none">{tx("We have no replacement for this one yet. Try one word, for example “cream”.")}</p>{/each}
 <p class="note">{tx("Measures: 1 tsp = 5 ml, 1 tbsp = 15 ml. A replacement can bring another allergen: check the label.")}</p>
 <style>
   .f { display: grid; gap: 5px; } .f span { font-size: 13px; color: var(--muted); } input { height: 48px; border: 0; border-radius: var(--r-c); background: var(--sunk); padding: 0 14px; font-size: 16px; color: var(--ink); }
