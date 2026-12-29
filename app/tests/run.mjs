@@ -1853,6 +1853,11 @@ await test("cook mode reads a step aloud, ticks stay with the place, a tap on Ne
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("home dish: calories, protein, fat and carbs of one portion", async () => {
+  const p = await page({ vp: { width: 320, height: 700 } }); await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".nu"); const t = async () => (await p.locator(".nu").innerText()).replace(/\s+/g, " ").trim();
+  const one = await t(); assert(/454 kcal.*34 g Protein.*29 g Fat.*14 g Carbs/.test(one), one); await p.click(".bar button[aria-label*='ore']"); assert(await t() === one, "one portion must not grow with the portions"); await noHScroll(p);
+});
+
 await test("home dish: Cook opens step 1 for the chosen portions and ends with how to serve", async () => {
   const p = await page({ vp: { width: 360, height: 780 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".bar");
   await p.click(".bar button[aria-label*='ore']"); await p.click(".do a:has-text('Cook')"); await p.waitForSelector("h1:has-text('Step 1')"); assert(/#session-h:goulash\?p=5/.test(p.url()), p.url()); await noHScroll(p);

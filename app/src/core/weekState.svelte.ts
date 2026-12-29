@@ -10,13 +10,17 @@ import { tally } from "./kitchen.svelte";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
 import { replan } from "./remind";
+import { lifeWeek, weekSteps } from "./life";
 
 export const blankWeek = (people = 2): WeekPlan => ({ start: nextSunday(), people, items: [], done: [] });
+/** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
+export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
+export const weeks = new Persisted<PastWeek[]>(KEYS.weeks, []);
 /** Every change of the week plans its reminders again. */
 const watch: (() => void)[] = [];
 /** The shared list and the Android widget listen here for changes of the week. */
 export const onWeek = (f: () => void) => { watch.push(f); };
-class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); for (const f of watch) f(); } }
+class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); for (const f of watch) f(); lifeWeek(...weekSteps(this.v, weeks.v.length)); } }
 export const wk = new Week(KEYS.week, blankWeek());
 if (!wk.v || !Array.isArray(wk.v.items) || !/^\d{4}-\d{2}-\d{2}$/.test(wk.v.start || "")) wk.set(blankWeek());
 if (!Array.isArray(wk.v.done)) wk.v.done = [];
@@ -26,9 +30,6 @@ if (wk.v.sh && !(wk.v.sh.id && wk.v.sh.b?.own && wk.v.sh.b?.done)) delete wk.v.s
 export const freshStart = () => { if (!wk.v.items.length && offset(wk.v.start) > 0) wk.v.start = nextSunday(); };
 freshStart();
 
-/** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
-export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
-export const weeks = new Persisted<PastWeek[]>(KEYS.weeks, []);
 if (!Array.isArray(weeks.v)) weeks.v = [];
 /** The year so far: weeks cooked before and the one on the table now. */
 export const cooked = () => cookedYear([...(wk.v.items.length && offset(wk.v.start) >= 1 ? [wk.v] : []), ...weeks.v], iso(new Date()));

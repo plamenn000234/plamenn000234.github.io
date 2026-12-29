@@ -13,11 +13,12 @@
   import { router } from "../core/router.svelte";
   import { wk, edit, loadWeek, newWeek, cookAgain, eat, home, nextStart, south, thisWeek } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
+  import { lifeWeek } from "../core/life";
   import { plusDays, yearWeeks } from "../core/year";
   import { loc } from "../core/home";
   import { dayOf, isOver, plainName, type WeekDish } from "../core/week";
   const w = $derived(wk.v);
-  home.load().catch(() => {});
+  home.load().catch(() => {}); lifeWeek("open");
   // #week?v=1 opens the dishes, v=2 the shopping list; the tabs change it from there
   let view = $derived(Math.min(2, Number(router.route.q.get("v")) || 0));
   let L = $state.raw<WeekDish[] | null>(null);

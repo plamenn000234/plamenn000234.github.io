@@ -711,6 +711,7 @@ export const ES: Record<string, string> = {
 "Batch": "Tanda",
 "Portion": "Ración",
 "Energy": "Energía",
+"One portion": "Una ración",
 "Cost": "Coste",
 "/ port.": "/ rac.",
 "No EU allergens": "Sin alérgenos UE",

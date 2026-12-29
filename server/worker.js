@@ -341,6 +341,8 @@ export async function digestText(env, t = now()) {
     `Opens: ${n(ev, "open")}${ch(n(ev, "open"), n(evp, "open"))}`,
     `Screens: ${top("view:")}`, `Calculators: ${top("tool:")}`,
     `Files saved: ${files}`, `Cook mode finished: ${n(ev, "cook:done")}`, "",
+    "MY WEEK (cooks, each step counted once a week per device)",
+    `Opened ${n(ev, "mw:open")} > planned ${n(ev, "mw:plan")}${ch(n(ev, "mw:plan"), n(evp, "mw:plan"))} > bought ${n(ev, "mw:shop")} > cooked ${n(ev, "mw:cook")}; planned again after a cooked week ${n(ev, "mw:again")}`, "",
     "ACCOUNTS AND SHARING",
     `Accounts: ${users} (new this week: ${newUsers}), shared kitchens: ${kitchens}`,
     `Tech cards shared by link: ${shares}, community recipes posted: ${posts}`,
