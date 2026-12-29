@@ -177,6 +177,7 @@
       {/if}
     </section>
 {/snippet}
+{#snippet homeLink()}{#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}{/snippet}
 {#if !r}
   <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
@@ -194,8 +195,8 @@
     <div><dt>{tx("Batch")}</dt><dd>{r.N}<small> {tx(r.N === 1 ? "portion" : "portions")}</small></dd></div>
     <div><dt>{tx("Portion")}</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
     {#if r.kcal}<div><dt>{tx("Energy")}</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
-    {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
-    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
+    {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum)}<small> {tx("/ port.")}</small></dd></div>{/if}
+    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs" class:many={r.algs.length > 3}>{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
   </dl>
   </div>
   {#if who.home && notEaten(r)}<p class="noeat" role="note">{tx("You said you do not eat")}: {notEaten(r)}.</p>{/if}
@@ -206,9 +207,7 @@
     <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
-  {#if who.home}<p class="wf note">{wfit}{#if iw}. <a href="#week">{tx("Open my week")}</a>{/if}</p>
-  {:else}<div class="wkl"><button aria-pressed={iw} onclick={week}><Icon name={iw ? "check" : "plus"} size={18} /><span><b>{tx(iw ? "In my week" : "Add to my week")}</b><small>{wfit}</small></span></button>{#if iw}<a href="#week">{tx("Open")}</a>{/if}</div>{/if}
-  {#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  {#if who.home}<p class="wf note">{wfit}{#if iw}. <a href="#week">{tx("Open my week")}</a>{/if}</p>{@render homeLink()}{/if}
   {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
     {#if who.home}<button onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}><Icon name="tab-order" size={18} /><span>{tx(io ? "In the order" : "Add to order")}</span></button>{/if}
     <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(rt(r)) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} {tx(p === 1 ? "portion" : "portions")}</span></button>
@@ -224,11 +223,9 @@
   <div class="scaler card" class:stuck>
     <span class="lb">{tx("Portions")}</span>
     <Stepper bind:value={p} />
-    <div class="qk">{#each quick as qv}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
+    <div class="qk" {@attach (el) => { void id; requestAnimationFrame(() => { const on = el.querySelector<HTMLElement>('[aria-pressed="true"]'); if (on) el.scrollLeft = on.offsetLeft - el.offsetLeft - 44; }); }}>{#each quick as qv (qv)}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
     {#if p !== r.N}<span class="fx note">× {dec((Math.round(f * 100) / 100).toLocaleString("en"))} {tx("of the base batch")}{#if why} · {why}{/if}</span>{/if}
-    {#if d?.c.length}<button class="sbt" aria-expanded={sbOpen} onclick={() => (sbOpen = !sbOpen)}>{tx("By weight")}</button>{/if}
   </div>
-  {#if sbOpen && d}<ScaleBy {r} {d} onpick={(n, w) => { whyP = n; p = n; why = w; sbOpen = false; }} />{/if}
   {#if noteAt === "top"}{@render notesBox()}{/if}
 
   {#if err}<p class="note pad">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
@@ -236,7 +233,8 @@
   {:else if !d.c.length}<Empty title={tx("This recipe card is not finished yet")}>{tx("Ingredients and method will be added in an update.")}</Empty>
   {:else}
     <div class="body">
-      <section><h2>{tx("Ingredients")}</h2>
+      <section><div class="ih"><h2>{tx("Ingredients")}</h2><button class="sbt" aria-expanded={sbOpen} onclick={() => (sbOpen = !sbOpen)}>{tx("By weight")}</button></div>
+        {#if sbOpen}<ScaleBy {r} {d} onpick={(n, w) => { whyP = n; p = n; why = w; sbOpen = false; }} />{/if}
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
           {#if d.c.length > 1 || c[0]}<h3>{partOf(headIn(d, c), p !== r.N)}</h3>{/if}
           {#if c[1]?.length}<p class="note">{p !== r.N && c[1].some(batchNote) ? tf("Full batch of {0}:", r.N) + " " : ""}{c[1].map((n) => noteIn(d, n)).join(" · ").replace(/Batch · /g, "")}</p>{/if}
@@ -252,6 +250,7 @@
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={dishPic(x)} size={36} /><span>{rt(x)}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
     </div>
+    {#if !who.home}<div class="wkl"><button aria-pressed={iw} onclick={week}><Icon name={iw ? "check" : "plus"} size={18} /><span><b>{tx(iw ? "In my week" : "Add to my week")}</b><small>{wfit}</small></span></button>{#if iw}<a href="#week">{tx("Open")}</a>{/if}</div>{@render homeLink()}{/if}
     <section class="bench" aria-label={tx("Tools for this recipe")}>
       <p class="eyebrow">{tx("Tools for this batch")}</p>
       <div class="strip">
@@ -427,7 +426,7 @@
   /* phones: grams on the first screen. Compact ticket (no serial line, the batch is in the pass anyway), one-line
      section label, smaller title, allergens on one row; ingredients start right under the scaler */
   @media (max-width: 600px) {
-    .rt { padding: 32px 14px 12px; margin-bottom: 14px; } .rt .serial { display: none; }
+    .mast.slim { padding: 0 0 20px; } .rt { padding: 22px 14px 10px; margin-bottom: 12px; } .rt .serial { display: none; }
     .art :global(.dish) { width: 40px !important; height: 40px !important; animation: none; }
     .hd { column-gap: 12px; } .hd .art { grid-row: 1 / span 2; }
     .hd .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -435,7 +434,7 @@
     .sub { font-size: 14px; line-height: 1.3; }
     .pass { margin-top: 10px; } .pass div { padding: 6px 4px; } dd { font-size: 19px; }
     .pass div.k { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 6px 4px; }
-    .pass div.k .algs { padding-top: 0; }
+    .pass div.k .algs { padding-top: 0; } .algs.many { gap: 5px; } .algs.many :global(svg) { display: none; }
     .pass div.alg:has(.algs) dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     /* a long label or a large phone font moves the last buttons to a second row instead of running out of the button */
     .acts { margin-top: 10px; gap: 8px; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: max-content; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
@@ -444,12 +443,13 @@
     @media (max-width: 385px) { .acts > :global(:first-child .om) { display: none; } } /* the whole mark: its canvas would stay on the letters */
     @media (max-width: 380px) { .acts { gap: 6px; } .acts > :global(:first-child) { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
-    .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
-    .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .comp h3 { margin: 0 0 4px; }
+    /* one row: the stepper, then the usual batches; more of them wait to the right */
+    .scaler { flex-wrap: nowrap; } .scaler:has(.fx) { flex-wrap: wrap; } .qk { flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; } .qk::-webkit-scrollbar { display: none; } .qk button { flex: 1 0 42px; min-width: 42px; min-height: 44px; padding: 7px 4px; }
+    .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .body { padding-top: 8px; } .body .ih { margin-bottom: 0; } .comp h3 { margin: 0 0 4px; }
     .scaler.stuck { padding: 6px 10px; gap: 8px; } .scaler.stuck .qk, .scaler.stuck .fx { display: none; }
   }
   .scaler.stuck .fx { display: none; }
   .sbt { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--accent); font: 600 14px var(--f-body, inherit); margin-left: auto; }
-  .scaler.stuck .sbt { display: none; }
+  .ih { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .body .ih { margin-bottom: 14px; } .body .ih h2 { margin: 0; }
   .setp { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; }
 </style>

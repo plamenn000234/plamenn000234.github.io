@@ -43,3 +43,8 @@ export function cookedYear(past: { start: string; set?: string }[], today: strin
 /** Countries with winter in July, from the time zone. The tropics keep the northern calendar. */
 export const isSouth = (z = zone()) => /^(Australia\/(?!Darwin|North)|Antarctica\/|Pacific\/(Auckland|Chatham|Norfolk)|America\/(Argentina|Buenos_Aires|Cordoba|Mendoza|Santiago|Punta_Arenas|Coyhaique|Montevideo|Asuncion|Sao_Paulo|Campo_Grande)|Africa\/(Johannesburg|Maseru|Mbabane|Windhoek|Gaborone|Maputo|Harare)|Indian\/(Mauritius|Reunion))/.test(z);
 function zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } }
+/** Three sets for the first screen, from a list that starts with this week: the set of the week, and two of the weeks after it that change every day. */
+export function seasonFew<T>(weeks: T[], day: number): T[] {
+  const [first, ...rest] = [...new Set(weeks)]; if (rest.length < 3) return [...new Set(weeks)].slice(0, 3);
+  const pool = rest.slice(0, 5), k = (day * 2) % pool.length; return [first, pool[k], pool[(k + 1) % pool.length]];
+}

@@ -14,8 +14,7 @@
   import { router } from "../core/router.svelte";
   import { minText } from "../core/cardinfo";
   import { cooked as cookedWeeks, eat, home, nextStart, thisWeek, south, toBuy, wk, weekDishes, loadWeek } from "../core/weekState.svelte";
-  import { fitSets } from "../core/eat";
-  import { plusDays, yearWeeks } from "../core/year";
+  import { plusDays, seasonFew, yearWeeks } from "../core/year";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, dayTitle, isOver, iso, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
@@ -46,7 +45,7 @@
   const cookDay = $derived(dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long" }));
   const cooked = $derived(tasks.some((t) => t.kind === "cook" && t.r.home) && tasks.every((t) => t.kind !== "cook" || got.has(t.k)));
   function tick(k: string) { w.done = got.has(k) ? w.done.filter((x) => x !== k) : [...w.done, k]; wk.save(); }
-  const year = $derived(home.d ? yearWeeks(home.d, plusDays(nextStart(), 1), south.v, eat.v)[0] : undefined);
+  const weeks = $derived(home.d ? yearWeeks(home.d, plusDays(nextStart(), 1), south.v, eat.v) : []), year = $derived(weeks.length ? weeks[0] : undefined);
   const when = $derived(thisWeek(nextStart()) ? "This week" : "Next week");
   let q = $state("");
   const go = (e: Event) => { e.preventDefault(); router.go("#recipes" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "")); };
@@ -56,8 +55,8 @@
   let first = ""; try { first = localStorage.getItem("bb-first") || ""; if (!first) localStorage.setItem("bb-first", iso(now)); } catch {}
   const day2 = !!first && first < iso(now);
   const ask = $derived(!cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
-  // a few sets on the first screen, others tomorrow; first those that this table eats as they are. The third fills the row on a wide screen.
-  const few = $derived.by(() => { if (!home.d) return []; const a = fitSets(home.d, eat.v), near = a.filter((x) => x.f.out.length < 2), s = near.length > 2 ? near : a, k = Math.floor(Date.now() / 864e5) * 3; return s.length > 3 ? [0, 1, 2].map((i) => s[(k + i) % s.length].s) : s.map((x) => x.s); });
+  // the set of this week and two from the weeks after it, so in December there is no "Hot days, no oven". The third fills the row on a wide screen.
+  const few = $derived(seasonFew(weeks.slice(0, 8).map((x) => x.s), Math.floor(Date.now() / 864e5)));
 </script>
 <div class="page">
   <div class="mast"><p class="dt">{date}</p><h1>{weekday}</h1>

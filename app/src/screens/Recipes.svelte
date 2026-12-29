@@ -18,9 +18,9 @@
   import { Typed } from "../core/typed.svelte";
   import { saveOffline } from "../core/offline";
   import { pantry, avoid } from "../core/have.svelte";
-  import { activeSeasons } from "../core/seasons";
+  import { activeSeasons, seasonIds } from "../core/seasons";
   import { latestDrop, type Drop } from "../core/drops";
-  const seas = activeSeasons();
+  const seas = activeSeasons(), lead = new Set(seas.flatMap(seasonIds));
   // the search, the filters and the opened rows are still here after Back from a recipe
   const kept = router.keep;
   const find = new Typed(kept.q ?? router.route.q.get("q") ?? "");
@@ -74,7 +74,7 @@
     const inp = e.target as HTMLInputElement, f = inp.files?.[0]; if (!f) return;
     f.text().then((t) => { const n = mineRestore(t); toast.show(n < 0 ? "This file is not a Toquebook backup" : n + " " + tx("recipes restored")); rev++; inp.value = ""; });
   }
-  const res = $derived.by(() => { void rev; return search({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : esOnly ? esIds : null, not: notSet, course, main, cui, sub, home: who.home }); });
+  const res = $derived.by(() => { void rev; return search({ q, coll, diet: [0, 1, 2][diet], free, low, sort: (["rel", "az", "kcal"] as const)[sort], only: onlyFav ? new Set(favs.v) : onlyNew ? newIds : esOnly ? esIds : null, not: notSet, course, main, cui, sub, home: who.home, lead: onlyFav || coll === mineFolder() ? null : lead }); });
   const list = $derived(res.list);
   let first = true;
   $effect(() => { q; coll; course; main; cui; sub; onlyFav; onlyNew; diet; sort; free; low; esOnly; pantry.v; avoid.v; if (first) first = false; else shown = 40; });
@@ -145,7 +145,7 @@
       <div><p class="eyebrow">{tx("Without")}</p>
         <div class="pk"><label class="sq sm"><Icon name="minus" size={16} /><input type="search" bind:value={aq} placeholder={tx("e.g. mushroom, pork, garlic")} autocomplete="off" aria-label={tx("Recipes without this product")} onkeydown={(e) => { if (e.key === "Enter") { if (awordN > 1) avoidPick(aword); else if (asugg.length) avoidPick(asugg[0]); } }} /></label>
           {#if awordN > 1 || asugg.length}<ul class="sg" role="listbox">{#if awordN > 1}<li><button class="any" role="option" aria-selected="false" onclick={() => avoidPick(aword)}>{label(aword)}<small>{awordN} {tx("products")}</small></button></li>{/if}{#each asugg as i}<li><button role="option" aria-selected="false" onclick={() => avoidPick(i)}>{pn(D.products[i][0])}</button></li>{/each}</ul>{/if}</div></div>
-      <div class="fr"><label class="ck"><input type="checkbox" bind:checked={low} /> {tx("Up to 400 kcal")}</label>{#if esIds}<label class="ck"><input type="checkbox" bind:checked={esPick} /> {tx("Only cards in Spanish")}</label>{/if}<span><span class="eyebrow">{tx("Sort")}</span> <Seg options={["Best match", "A–Z", "Lightest"]} bind:value={sort} /></span></div>
+      <div class="fr"><label class="ck"><input type="checkbox" bind:checked={low} /> {tx("Up to 400 kcal")}</label>{#if esIds}<label class="ck"><input type="checkbox" bind:checked={esPick} /> {tx("Only cards in Spanish")}</label>{/if}<span><span class="eyebrow">{tx("Sort")}</span> <Seg options={[q.trim() ? "Best match" : "Best known", "A–Z", "Lightest"]} bind:value={sort} /></span></div>
     </div>
   {/if}
   {#if haveMode}

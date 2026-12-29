@@ -42,7 +42,7 @@
     <h1 class:long={loc(h.n, lang.v).length > 22}>{loc(h.n, lang.v)}</h1>
     <p class="note">{minText(T.total)}, {tx("hands-on")} {minText(T.active)}. {h.nu[3]}&nbsp;kcal, {h.nu[0]}&nbsp;g {tx("protein per portion")}.</p>
     <span class="pic"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="150" height="150" /></span></div>
-  <div class="bar"><div class="pp"><span>{tx("Portions")}</span><Stepper min={1} max={60} bind:value={p} /></div>{#if !side}<Button icon={on ? "check" : "plus"} kind={on ? "line" : "pri"} onclick={week}>{tx(on ? "In my week" : "Add to my week")}</Button>{/if}</div>
+  <div class="bar"><div class="pp"><span>{tx("Portions")}</span><Stepper min={1} max={60} bind:value={p} /></div><div class="do"><Button icon="flame" kind="pri" href="#session-h:{id}?p={p}">{tx("Cook")}</Button>{#if !side}<Button icon={on ? "check" : "plus"} onclick={week}>{tx(on ? "In my week" : "Add to my week")}</Button>{/if}</div></div>
   {#if no}<p class="warn" role="note">{tx("You said you do not eat")}: {no}.</p>{/if}
   <div class="body">
     <section><h2>{tx("Ingredients")}</h2>
@@ -69,7 +69,7 @@
   .pic { grid-row: 2 / span 2; grid-column: 2 !important; align-self: end; margin: 0 -10px -6px 0; } .pic img { display: block; width: 116px; height: 116px; object-fit: contain; filter: var(--dish-f); }
   @media (max-width: 360px) { .pic img { width: 92px; height: 92px; } }
   .fav { position: absolute; top: 12px; right: 0; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--fr-2); color: var(--fr-ink); } .fav[aria-pressed="true"] :global(svg) { fill: currentColor; }
-  .bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; } .pp { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; } .do { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 auto; justify-content: flex-end; } @media (max-width: 560px) { .bar { display: grid; justify-content: stretch; } .do > :global(*) { flex: 1 1 auto; } } .pp { display: grid; justify-items: start; gap: 5px; font-size: 13px; color: var(--muted); }
   .body { display: grid; gap: 32px; } @media (min-width: 860px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; } }
   h2 { margin-bottom: 8px; } ul, ol { list-style: none; margin: 0; padding: 0; }
   .ing { box-shadow: inset 0 1.5px 0 var(--ink); } .ing li { box-shadow: inset 0 -1px 0 var(--line); } .ing button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border: 0; background: none; text-align: left; font-size: 16px; color: inherit; } .ing small { display: block; font-size: 13px; color: var(--muted); }

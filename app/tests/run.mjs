@@ -89,6 +89,7 @@ await test("recipe: add to my week, small batches show spoons", async () => {
   const p = await page({ vp: { width: 360, height: 780 } }); await p.goto(BASE + "#r-6f0f657e"); await ready(p); await p.waitForSelector(".ing");
   await p.click(".scaler .qk button:has-text('2') >> nth=0"); assert(/tsp|pinch/.test(await p.locator(".ing").first().innerText() + await p.locator(".body").innerText()), "no spoons at 2 portions");
   await p.click(".wkl button"); await p.waitForSelector(".wkl a[href='#week']"); await noHScroll(p);
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); // further down the bar shows only the stepper
   await p.click(".scaler .qk button:has-text('100')"); assert(!/tsp/.test(await p.locator(".body").innerText()), "spoons at 100 portions");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -1131,9 +1132,9 @@ await test("tool upgrades: doneness kinds, price rounding, brine to cover, dough
   assert(await has(/PULL AT 71 °C.*AFTER REST 75 °C/i), "poultry " + await out());
   await p.click(".tool-body .seg button:has-text('Fish')"); await p.waitForSelector("text=against parasites");
   await open("cost"); await p.click(".tool-body .seg button:has-text('.90')");
-  assert(await has(/MENU PRICE, WITH VAT 12.90/i), "round " + await out());
+  assert(await has(/MENU PRICE, WITH VAT \$12.90/i), "round " + await out());
   await p.click(".tool-body .seg button:has-text('Exact')"); await p.click(".tool-body .seg button:has-text('By profit')");
-  assert(await has(/MENU PRICE, WITH VAT 13.44/i), "profit " + await out());
+  assert(await has(/MENU PRICE, WITH VAT \$13.44/i), "profit " + await out());
   await open("salt"); await p.click(".tool-body .seg button:has-text('Brine')");
   assert(await has(/WATER 2,000 g.*FINE SALT 60 g/i), "brine " + await out());
   await p.click(".tool-body .seg button:has-text('container')"); assert(await has(/WATER 3,000 g.*FINE SALT 90 g/i), "brine2 " + await out());
@@ -1165,8 +1166,8 @@ await test("stock: off by default, turn on, add, delivered and cooked order, wri
   await p.evaluate(() => localStorage.setItem("bb-prices", JSON.stringify({ Butter: 10 })));
   await p.reload(); await ready(p);
   await p.click(".seg button:has-text('Write-off')"); await p.fill(".tf.wide input", "Butter"); await p.fill(".form input[type=number]", "0.5");
-  await p.selectOption(".form select", "1"); await p.waitForSelector("text=Value € 5.00"); await p.click(".form button:has-text('Write off')");
-  await p.waitForSelector("h2:has-text('1 write-off · € 5.00')");
+  await p.selectOption(".form select", "1"); await p.waitForSelector("text=Value €5.00"); await p.click(".form button:has-text('Write off')");
+  await p.waitForSelector("h2:has-text('1 write-off · €5.00')");
   st = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-stock")));
   assert(st.have.Butter.q === 1.5 && st.log[0].k === "waste" && st.log[0].why === "Past use-by", JSON.stringify(st.log[0]));
   if (SHOTS) await p.screenshot({ path: SHOTS + "/stock.png", fullPage: true });
@@ -1184,7 +1185,7 @@ await test("menu engineering: classes from price, sold and cost", async () => {
   assert(await p.locator(".dish >> nth=0 >> em.cls").innerText() === "Star", "first not star");
   assert(await p.locator(".dish >> nth=1 >> em.cls").innerText() === "Dog", "second not dog");
   const o = (await p.locator(".tool-body .outs").innerText()).replace(/\s+/g, " ");
-  assert(/PORTIONS SOLD 120/i.test(o) && /AVERAGE PROFIT 13.17/i.test(o), o);
+  assert(/PORTIONS SOLD 120/i.test(o) && /AVERAGE PROFIT \$13.17/i.test(o), o);
   if (SHOTS) await p.screenshot({ path: SHOTS + "/menu-eng.png", fullPage: true });
   assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -1801,6 +1802,35 @@ await test("rank-up waits for the end of a test and closes with Escape or back",
 
 // Plamen 15.12 (3.1.4): with many results the search could not be scrolled. On a short screen (keyboard open) the recipe
 // list shrank to nothing inside the height-limited results, so there was nothing to scroll.
+await test("search from the top bar changes the Recipes list that is already open", async () => {
+  const p = await page({ vp: { width: 1180, height: 820 } }); await p.goto(BASE + "#recipes?q=lamb"); await ready(p); const f = p.locator(".mast label.sq input"); await f.waitFor(); assert(await f.inputValue() === "lamb", "start " + await f.inputValue());
+  for (const w of ["risotto", "risotto", "duck"]) {
+    await f.fill("lamb"); await p.keyboard.press("Escape"); await p.click(".sbtn"); await p.fill(".panel input", w); await p.locator(".panel a[href^='#recipes?q=']").first().click();
+    await p.waitForFunction((x) => document.querySelector(".mast label.sq input")?.value === x, w, { timeout: 5000 });
+  }
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("phones: a card shows grams on the first screen, a list has one search field", async () => {
+  const p = await page(); await p.goto(BASE + "#r-887249ee"); await ready(p); await p.waitForSelector(".ing li"); await p.waitForTimeout(300);
+  const n = await p.evaluate(() => { const foot = document.querySelector(".tabs.bottom").getBoundingClientRect().top; return [...document.querySelectorAll(".ing li")].filter((x) => x.getBoundingClientRect().bottom <= foot).length; });
+  assert(n >= 3, n + " rows of grams on the first screen");
+  for (const h of ["#recipes", "#tools"]) { await p.goto(BASE + h); await p.waitForSelector(".mast label.sq"); await p.locator(".sbtn").waitFor({ state: "hidden", timeout: 1000 }); // the scroll back to the top reaches the bar a frame later
+    await p.evaluate(() => scrollTo({ top: 600, behavior: "instant" })); await p.locator(".sbtn").waitFor(); }
+  await p.goto(BASE + "#r-887249ee"); await p.waitForSelector(".scaler"); assert(await p.locator(".sbtn").isVisible(), "no search on a card");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("home dish: Cook opens step 1 for the chosen portions and ends with how to serve", async () => {
+  const p = await page({ vp: { width: 360, height: 780 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".bar");
+  await p.click(".bar button[aria-label*='ore']"); await p.click(".do a:has-text('Cook')"); await p.waitForSelector("h1:has-text('Step 1')"); assert(/#session-h:goulash\?p=5/.test(p.url()), p.url()); await noHScroll(p);
+  const all = Number((await p.locator("h1").innerText()).split("/")[1]); assert(all > 2, "steps " + all);
+  for (let i = 0; i < all; i++) await p.click(".ticket button:has-text('Done')");
+  await p.waitForSelector("h1:has-text('Ready')"); await noHScroll(p); await p.click("text=Back to the recipe"); await p.waitForSelector("h1:has-text('Beef goulash')");
+  await p.click(".do a:has-text('Cook')"); await p.waitForSelector("h1:has-text('Step 1')"); // cooked before: from the start again
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("3.2: search with many results scrolls on a short screen, every recipe row has its height", async () => {
   const p = await page({ vp: { width: 390, height: 420 } }); await p.goto(BASE); await ready(p);
   await p.click(".sbtn"); await p.fill(".panel input", "chicken"); await p.waitForSelector(".panel .rl > *");

@@ -19,11 +19,14 @@
   import { router } from "../core/router.svelte";
   let { id = "" }: { id?: string } = $props();
   home.load().catch(() => {});
+  // #session-h:chicken-soup?p=4: one home dish by itself, straight from its card
+  const one = $derived(id.startsWith("h:") ? id.slice(2) : "");
   // #session-french?d=a,b,c: a set with dishes changed on its page
   const q = router.route.q.get("d");
   /** Dishes and portions: a ready set for the people of the week, or everything of my week cooked on the cooking day. */
   const list = $derived.by<{ id: string; h: HomeDish; p: number }[]>(() => {
     const d = home.d; if (!d) return [];
+    if (one) { const x = home.bySlug(one); return x ? [{ id: x.id || one, h: x.dish, p: Math.min(60, Math.max(1, Math.round(Number(router.route.q.get("p"))) || BASE)) }] : []; }
     if (id) { const s = d.sets.find((x) => x.id === id); return s ? (pickIds(d, q) || fitSet(d, s, eat.v).r).map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
     return weekDishes().filter((x) => x.r.home).map(({ r, days }) => ({ id: r.id, h: r.home!, p: mealsOf(r, days).filter((m) => m.made === 0).length * wk.v.people })).filter((x) => x.p > 0);
   });
@@ -31,8 +34,9 @@
   const S = $derived(session(list.map((x) => x.h)));
   const key = $derived(list.map((x) => x.id).join("+"));
   const st = new Persisted<{ k: string; i: number; t: number }>(KEYS.cooking, { k: "", i: 0, t: 0 });
-  // half a day later it is another cooking session
-  const i = $derived(st.v.k === key && Date.now() - st.v.t < 432e5 ? Math.min(st.v.i, S.jobs.length) : -1);
+  // half a day later it is another cooking session; one dish that was finished starts again when it is opened again
+  const opened = st.v;
+  const i = $derived(st.v.k === key && Date.now() - st.v.t < 432e5 && !(one && st.v === opened && st.v.i >= S.jobs.length) ? Math.min(st.v.i, S.jobs.length) : one ? 0 : -1);
   const set = (n: number) => { st.set({ k: key, i: n, t: Date.now() }); scrollTo({ top: 0 }); };
   const cur = $derived(i >= 0 && i < S.jobs.length ? S.jobs[i] : null);
   const step = (j: { dish: number; step: number }) => list[j.dish].h.s[j.step];
@@ -60,10 +64,10 @@
 <div class="page">
   {#if home.d && !list.length}<div class="mast"><h1>{tx("Cooking plan")}</h1></div><Empty title={tx("Nothing to cook together")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if list.length}
-  <div class="mast"><a class="bk" href={id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(id ? "The set" : "My week")}</a>
+  <div class="mast"><a class="bk" href={one ? "#h-" + one : id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(one ? "The recipe" : id ? "The set" : "My week")}</a>
     {#if i < 0}<h1>{tx("Cooking plan")}</h1><p class="note">{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}. {tx("One cook, one oven, up to four pots.")}</p>
     {:else if cur}<div class="hd1"><h1>{tx("Step")} {i + 1} <i>/ {S.jobs.length}</i></h1><p class="note">{tx("Ready around")} {ready}</p></div>
-    {:else}<h1>{tx("All cooked")}</h1>{/if}<TimerRow /></div>
+    {:else}<h1>{tx(one ? "Ready" : "All cooked")}</h1>{/if}<TimerRow /></div>
 
   <div class="duo">
   {#if i < 0}
@@ -80,13 +84,18 @@
       {#if cur.wait >= 3}<button class="un nt" onclick={() => done(false)}>{tx("Done, no timer")}</button>{/if}
       <div class="ab">{#if i > 0}<button class="bs" aria-label={tx("Step back")} onclick={() => set(i - 1)}><Icon name="back" size={22} /></button>{/if}{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}</div>
     </section>{/key}
+  {:else if one}{@const h = list[0].h}
+    <section class="ticket hang st0"><div class="who"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="64" height="64" /><b>{loc(h.n, lang.v)}</b></div>
+      {#if h.e}<h2>{tx(h.c ? "To serve" : "On the evening")}</h2><p class="big">{withUS(fill(loc(h.e, lang.v), list[0].p / BASE, lang.v))}</p>{/if}
+      <p>{tx("What you keep goes in the fridge within 2 hours, in portions.")}</p>
+      <Button kind="pri" href="#h-{one}?p={list[0].p}">{tx("Back to the recipe")}</Button><button class="un" onclick={() => st.set({ k: "", i: 0, t: 0 })}>{tx("Cook it again")}</button></section>
   {:else}
     <section class="ticket hang st0"><p>{tx("Cool the pots within 2 hours: spread the food in shallow boxes, lids off until it stops steaming.")}</p><p>{tx("Two days go in the fridge, later evenings in the freezer. Write the day on every box.")}</p>
       <Button kind="pri" href="#week">{tx("Boxes and labels")}</Button><button class="un" onclick={() => st.set({ k: "", i: 0, t: 0 })}>{tx("Cook it again")}</button></section>
   {/if}
 
   <section class="sec"><div class="sec-h"><h2>{tx(cur ? "Coming up" : "Minute by minute")}</h2></div>
-    <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div><b>{name(j)}</b><p>{withUS(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {exactMin(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withUS(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
+    <ol>{#each S.jobs as j, n (n)}{#if !cur || n > i}<li><span class="t num">{clock(cur ? j.at - cur.at : j.at)}</span><div>{#if !one}<b>{name(j)}</b>{/if}<p>{withUS(txt(j))}</p>{#if j.wait >= 10}<small>{tx("then")} {exactMin(j.wait)} {tx(j.oven ? "in the oven" : "on its own")}</small>{/if}{#if heat(n)}<small class="hh">{tx("Heat the oven to")} {withUS(heat(n) + " °C")}</small>{/if}</div></li>{/if}{/each}</ol>
   </section>
   </div>
   {/if}
