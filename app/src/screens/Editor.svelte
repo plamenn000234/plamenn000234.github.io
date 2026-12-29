@@ -48,7 +48,7 @@
     const r: Mine = { id: nid, name, N: Math.max(1, Math.round(Number(x.N) || 1)), pg: Number(x.pg) || 0, kcal: Number(x.kcal) || 0, diet: x.diet, algs: [...x.algs].sort((a, b) => a - b),
       ing: x.ing.map((i) => [i.n.trim(), num(i.q)] as [string, number | string]).filter((i) => i[0]),
       steps: x.steps.split("\n").map((s) => s.trim()).filter(Boolean), st: x.st.trim() };
-    const from = u?.from || fromId; if (from) r.from = from;
+    const from = u?.from || fromId; if (from) r.from = from; if (u?.src) r.src = u.src;
     if (x.semi) { r.semi = true; const y = num(x.y); if (y) r.y = y as number; }
     if (r.semi && mineList().some((v) => v.id !== nid && v.semi && k(v.name) === k(name))) { toast.show(tx("Another semi-finished recipe has this name")); return; }
     mineSave(r); if (fromId && !id && noteOf(fromId) && !noteOf(nid)) setNote(nid, noteOf(fromId)); toast.show("Recipe saved", "nod"); router.go("#r-" + nid);
@@ -69,7 +69,7 @@
     <Empty title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
   {:else}
     <div class="sub-h"><div><p class="eyebrow">{tx("My recipes")}</p><h1>{tx(u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe")}</h1></div></div>
-    {#if !u && !fromName}<p class="note imp">{tx("Have your tech cards in Excel?")} <a href="#import">{tx("Import them all at once")}</a></p>{/if}
+    {#if !u && !fromName}<p class="note imp">{tx("Is the recipe on a web page or in Excel?")} <a href="#import">{tx("Import it")}</a></p>{/if}
     {#if fromName}<p class="note from">{tx("A copy of")} <a href="#r-{fromId}">{fromName}</a>{tx(". Change grams, steps and serving as you work. The library recipe stays as it is.")}</p>{/if}
     <p class="note">{tx("Saved on this device only. Your recipe works with scaling, orders, prep lists, labels, allergens and food cost.")}</p>
 

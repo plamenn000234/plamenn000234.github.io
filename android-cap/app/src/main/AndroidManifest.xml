@@ -42,6 +42,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="app.toquebook.app" />
             </intent-filter>
+            <!-- a recipe page shared from the browser goes to the import screen -->
+            <intent-filter android:label="@string/share_recipe">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
             <!-- tech card pages on the site open the card in the app -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />

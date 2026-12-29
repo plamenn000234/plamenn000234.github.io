@@ -21,6 +21,40 @@ await test("google sign-in makes a user once; bad token refused", async () => {
   cook = await login("2", "cook@example.com", "Ivan"); other = await login("3", "x@example.com", "Other");
   const bad = await api("POST", "/auth/google", { credential: "a.b.c" }); eq(bad.s, 401, "bad");
 });
+/* recipe by link: the pages are made up here, nothing goes out to the network */
+const ld = (o) => `<html><head><title>x</title><script type="application/ld+json">${typeof o === "string" ? o : JSON.stringify(o)}</script></head><body>…</body></html>`;
+async function withPages(pages, fn) {
+  const real = globalThis.fetch, seen = [];
+  globalThis.fetch = async (u, o) => { u = String(u?.url || u); seen.push([u, o]); const p = pages[u]; if (!p) throw new TypeError("no such host"); return typeof p === "string" ? new Response(p, { headers: { "Content-Type": "text/html; charset=utf-8" } }) : p; };
+  try { return await fn(seen); } finally { globalThis.fetch = real; }
+}
+await test("recipe by link: name, portions, ingredients and steps of the page", async () => withPages({
+  "https://example.com/stew": ld({ "@context": "https://schema.org", "@graph": [{ "@type": "WebPage" }, { "@type": ["Recipe", "NewsArticle"], name: "Beef &amp; ale stew", recipeYield: ["4", "4 servings"], recipeIngredient: ["1 kg  beef chuck", "<b>2</b> onions"],
+    author: { "@type": "Person", name: "Jo" }, recipeInstructions: [{ "@type": "HowToSection", name: "Stew", itemListElement: [{ "@type": "HowToStep", text: "Brown the beef.<br>Add ale." }] }, { "@type": "HowToStep", name: "Rest", text: "Rest 10&nbsp;minutes." }] }] }),
+}, async (seen) => {
+  const r = await api("POST", "/recipe", { url: "https://example.com/stew#top" });
+  eq(r.j, { name: "Beef & ale stew", y: "4 servings", ing: ["1 kg beef chuck", "2 onions"], steps: ["Brown the beef. Add ale.", "Rest 10 minutes."], by: "Jo", url: "https://example.com/stew" }, "recipe");
+  eq(seen.length, 1, "one request"); ok(!JSON.stringify(seen[0][1].headers || {}).includes("plamen"), "nothing about the user goes out");
+}));
+await test("recipe by link: loose pages", async () => withPages({
+  "https://a.example/1": ld('{"@type":"Recipe","name":"Soup","recipeYield":6,"recipeIngredient":["1 leek"],"recipeInstructions":"1. Cut the leek.\n2. Cook\tit."}'),
+  "https://a.example/2": "<script type=application/ld+json>{broken</script>" + ld([{ "@type": "http://schema.org/Recipe", name: "Pie", ingredients: ["200 g flour"], recipeInstructions: ["Mix", { text: "Bake" }] }]),
+}, async () => {
+  const a = (await api("POST", "/recipe", { url: "a.example/1" })).j; eq([a.y, a.steps], ["6", ["Cut the leek.", "Cook it."]], "text steps");
+  const b = (await api("POST", "/recipe", { url: "https://a.example/2" })).j; eq([b.name, b.ing, b.steps, b.y], ["Pie", ["200 g flour"], ["Mix", "Bake"], ""], "second block");
+}));
+await test("recipe by link: says why it did not work", async () => withPages({
+  "https://e.example/none": ld({ "@type": "Article", name: "No recipe" }), "https://e.example/no": new Response("no", { status: 403 }), "https://e.example/gone": new Response("no", { status: 404 }),
+  "https://e.example/pdf": new Response("%PDF", { headers: { "Content-Type": "application/pdf" } }), "https://e.example/in": new Response(null, { status: 302, headers: { Location: "http://127.0.0.1/admin" } }),
+  "https://e.example/hop": new Response(null, { status: 301, headers: { Location: "/pie" } }), "https://e.example/pie": ld({ "@type": "Recipe", name: "Pie", recipeIngredient: ["1 egg"] }),
+}, async (seen) => {
+  const err = async (url) => (await api("POST", "/recipe", { url })).j.error;
+  eq([await err("https://e.example/none"), await err("https://e.example/no"), await err("https://e.example/gone"), await err("https://e.example/pdf"), await err("https://nowhere.example/")], ["no_recipe", "page_refused", "page_missing", "no_recipe", "page_refused"], "reasons");
+  const n = seen.length;
+  for (const u of ["", "hello", "ftp://x.example/a", "http://localhost/a", "http://127.0.0.1/", "http://[::1]/", "http://10.0.0.1/a", "http://2130706433/", "https://x.example:8443/", "https://me:pw@x.example/", "http://db.internal/", "http://x.local/"]) eq(await err(u), "bad_url", u);
+  eq(seen.length, n, "bad addresses are never asked"); eq(await err("https://e.example/in"), "bad_url", "a redirect inside");
+  eq((await api("POST", "/recipe", { url: "https://e.example/hop" })).j.url, "https://e.example/pie", "a redirect");
+}));
 await test("cloud copy: put and get the backup", async () => {
   const data = { app: "chefsheet", v: 3, data: { "bb-favs": ["a"] } };
   const p = await api("PUT", "/sync", { data }, chef.token); ok(p.j.at > 0, "at");

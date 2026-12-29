@@ -112,6 +112,7 @@
     <a class="chip" class:on={coll === mineFolder()} href={coll === mineFolder() ? "#recipes" : "#c-" + D.folders[mineFolder()][1]}>{tx("My recipes")} {folderCount[mineFolder()] || ""}</a>
     <a class="chip" href="#recipes-have"><Icon name="kitchen" size={14} />{tx("What can I cook?")}</a>
     <a class="chip" href="#new"><Icon name="plus" size={14} />{tx("New recipe")}</a>
+    <a class="chip" href="#import"><Icon name="plus" size={14} />{tx("From a link")}</a>
   </div>{/if}
   {/if}
   {#if course >= 0}
@@ -133,7 +134,7 @@
   {/if}
   {#if coll === mineFolder()}
     <div class="acts mine"><Button small icon="share" onclick={() => saveFile("Toquebook_My_Recipes_" + today() + ".json", mineBackup())}>{tx("Back up my recipes")}</Button>
-      <Button small icon="plus" href="#import">{tx("Import from Excel or CSV")}</Button>
+      <Button small icon="plus" href="#import">{tx("Import recipes")}</Button>
       <label class="btnf"><Icon name="plus" size={16} />{tx("Restore from a file")}<input type="file" accept=".json,application/json" onchange={restore} hidden /></label></div>
     <p class="note">{tx("Your recipes live on this device. Back them up to a file to move them to a new phone.")}</p>
   {/if}

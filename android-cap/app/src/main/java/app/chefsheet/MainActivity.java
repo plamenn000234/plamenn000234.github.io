@@ -183,8 +183,7 @@ public class MainActivity extends BridgeActivity {
      * packs it into the link and opens the new address once (core/move.ts), as 2.6–2.8 did.
      */
     String startUrl(Intent i) {
-        Uri d = i != null ? i.getData() : null;
-        String link = d == null ? null : linkUrl(d);
+        String link = intentUrl(i);
         SharedPreferences p = prefs();
         if (!p.getBoolean("moved", false)) {
             // a new install has nothing at the old address; an update from 2.x before 2.6 may (2.6+ moved by itself)
@@ -192,6 +191,20 @@ public class MainActivity extends BridgeActivity {
             else if (online()) { moving = true; return "https://" + OLD_HOST + "/privacy.html"; } // a light page outside the old app; offline: next start
         }
         return link;
+    }
+
+    static final java.util.regex.Pattern WEB = java.util.regex.Pattern.compile("https?://[^\\s<>\"]+");
+
+    /** What an intent opens: a link of ours, or a web page shared from the browser, which goes to the import screen. */
+    static String intentUrl(Intent i) {
+        if (i == null) return null;
+        if (Intent.ACTION_SEND.equals(i.getAction())) {
+            String t = i.getStringExtra(Intent.EXTRA_TEXT);
+            java.util.regex.Matcher m = t == null ? null : WEB.matcher(t);
+            // t = a new address every time, or sharing the same page twice would change nothing
+            return m != null && m.find() ? HOME + "#import?url=" + Uri.encode(m.group()) + "&t=" + System.currentTimeMillis() : null;
+        }
+        return i.getData() == null ? null : linkUrl(i.getData());
     }
 
     /** An app link (app.toquebook.app or the old address) or a tech card page of toquebook.app, as an address inside the app. */
@@ -213,8 +226,7 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         if (!created) return;
-        Uri d = intent.getData();
-        String u = d == null ? null : linkUrl(d);
+        String u = intentUrl(intent);
         if (u != null) bridge.getWebView().loadUrl(u);
     }
 

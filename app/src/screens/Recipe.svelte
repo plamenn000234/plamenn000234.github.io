@@ -23,7 +23,7 @@
   import ReportFix from "../ui/ReportFix.svelte";
   import { shareLink, shareUrl, errText } from "../core/cloud.svelte";
   import { read, KEYS } from "../core/store.svelte";
-  import { algsIn, byId, detail, D, headIn, isEs, noteIn, piecesIn, R, stepsIn, storeIn, webUrl, type Detail, type Recipe, dishPic } from "../core/catalog";
+  import { algsIn, byId, detail, D, headIn, isEs, noteIn, piecesIn, R, stepsIn, storeIn, webUrl, type Detail, type Mine, type Recipe, dishPic } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
   import { stepWeights, headOf, partOf, batchNote, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { withF, region, rules } from "../core/region";
@@ -162,6 +162,7 @@
   }
   const nv = (v: number, i: number) => (typeof v === "number" ? (i === 3 ? Math.round(v) : dec(String(Math.round(v * 10) / 10))) : v);
   const tick = (s: Set<string>, k: string) => { haptic(8); const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
+  const web = $derived.by(() => { const s = r?.mine ? read<Mine[]>(KEYS.mine, []).find((x) => x.id === r!.id)?.src : ""; return s && /^https?:\/\//.test(s) ? s : ""; });
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
 {#snippet notesBox()}
@@ -289,6 +290,7 @@
       {:else if !ckOpen && !who.home}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
     </div>
     {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}</div>
+    {#if web}<p class="disc">{tx("From the page")} <a href={web} target="_blank" rel="noopener noreferrer">{web.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/.*$/, "")}</a></p>{/if}
     <p class="disc">{r.mine ? tx("Your own recipe, saved on this device.") + " " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={rt(r)} mail={reportHref(r)} /></div>{/if}
   {/if}
 </article>

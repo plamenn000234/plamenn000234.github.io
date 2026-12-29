@@ -1410,11 +1410,32 @@ await test("own cards: import from pasted Excel rows and from an .xlsx file, all
     + `<row r="2">${c("A2", 5, 1)}${c("B2", 8)}${c("C2", 6, 1)}${c("D2", 120)}${c("E2", 7, 1)}</row>`
     + `<row r="3">${c("C3", 8, 1)}${c("D3", 50)}${c("E3", 7, 1)}</row><row r="4">${c("C4", 9, 1)}${c("D4", 60)}${c("E4", 7, 1)}</row></sheetData></worksheet>`;
   const xlsx = Buffer.from(zipSync({ "xl/sharedStrings.xml": strToU8(sst), "xl/worksheets/sheet1.xml": strToU8(sheet) }));
-  await p.goto(BASE + "#import"); await p.waitForSelector("h1:has-text('Import from a spreadsheet')");
+  await p.goto(BASE + "#import"); await p.waitForSelector("h1:has-text('Import recipes')");
   await p.setInputFiles("input[aria-label='Spreadsheet file']", { name: "cards.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: xlsx });
   await p.waitForSelector(".dr:has-text('Pesto')"); const x = await p.locator(".dr").innerText();
   assert(/8 portions · 3 ingredients/.test(x) && !/Nuts/.test(x) && /Milk/.test(x), x.replace(/\n/g, " "));
   assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a recipe from a web page: link in, weights to check, saved with its address; an unreadable page says why", async () => {
+  const p = await page(); let asked = [];
+  await p.route("**/recipe", async (r) => { if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" } });
+    const u = r.request().postDataJSON().url; asked.push(u); const h = { "Access-Control-Allow-Origin": "*" };
+    if (/none/.test(u)) return r.fulfill({ status: 404, headers: h, contentType: "application/json", body: '{"error":"no_recipe"}' });
+    await r.fulfill({ headers: h, contentType: "application/json", body: JSON.stringify({ name: "Lemon pancakes", y: "4 servings", ing: ["2 cups all-purpose flour", "300 ml milk", "3 eggs", "Maple syrup, to serve"], steps: ["Whisk.", "Fry in butter."], by: "Jo", url: "https://www.example.com/pancakes" }) }); });
+  await p.goto(BASE + "#c-__mine"); await ready(p); await p.click("a:has-text('Import recipes')"); await p.waitForSelector("h1:has-text('Import recipes')");
+  await p.fill("input[aria-label='Address of the recipe page']", "https://e.example/none"); await p.click("button:has-text('Get the recipe')"); await p.waitForSelector("text=no recipe the app can read");
+  await p.fill("input[aria-label='Address of the recipe page']", "example.com/pancakes"); await p.keyboard.press("Enter"); await p.waitForSelector("h2:has-text('Lemon pancakes')");
+  const t = (await p.locator(".web").innerText()).replace(/\s+/g, " "); assert(/2 cups all-purpose flour/.test(t) && /300 g/.test(t) && /Maple syrup/.test(t) && /Gluten/.test(t) && /Milk/.test(t), t); await noHScroll(p);
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/import-link.png", fullPage: true });
+  await p.click("button:has-text('Save to My recipes')"); await p.waitForSelector("h1:has-text('Lemon pancakes')");
+  assert(await p.locator("a[href='https://www.example.com/pancakes']").count() === 1, "no source on the card");
+  let m = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-mine"))[0]); assert(m.N === 4 && m.ing[1][1] === 300 && m.src === "https://www.example.com/pancakes" && !("lines" in m), JSON.stringify(m));
+  await p.goto(BASE + "#edit-" + m.id); await p.fill("#ed-name", "Our pancakes"); await p.click("button:has-text('Save')"); await p.waitForSelector("h1:has-text('Our pancakes')");
+  m = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-mine"))[0]); assert(m.src === "https://www.example.com/pancakes", "editing loses the source");
+  // shared from the phone's browser
+  const n = asked.length; await p.goto(BASE + "#import?url=" + encodeURIComponent("https://www.example.com/pancakes")); await p.waitForSelector("h2:has-text('Lemon pancakes')"); assert(asked.length === n + 1, "asked " + (asked.length - n) + " times");
+  assert(p.errors.filter((e) => !/404/.test(e)).length === 0, p.errors.join("; "));
 });
 
 await test("reminders in the Android app: planned on the phone for the next days", async () => {

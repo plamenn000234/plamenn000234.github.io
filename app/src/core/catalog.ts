@@ -29,7 +29,7 @@ export interface Recipe {
 export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string>; es?: EsCard }
 /** The Spanish text of a tech card (es/<collection>.json, the same files the website uses): name, yield, [heading, steps] of each part, storage, allergens. */
 export interface EsCard { n: string; yl: string; c: [string, string[]][]; st: string; al: string }
-export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number }
+export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number; /** the web page it came from */ src?: string }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";
 export const D = { v: "", sections: [] as string[], folders: [] as [string, string][], products: [] as Product[] };
