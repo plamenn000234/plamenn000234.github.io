@@ -8,6 +8,7 @@
 3. Settings → Variables and Secrets:
    - `GOOGLE_CLIENT_ID` (Text): the Web client ID from Google Cloud (see below).
    - `ADMIN_EMAILS` (Text): emails that may see `/stats` and moderate community recipes, comma separated.
+   - iPhone app: `GOOGLE_IOS_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID` (Text), `APPLE_KEY` (Secret). See `ios/README.md`.
    - `ANTHROPIC_API_KEY` (Secret), only for the photo import later.
 4. Settings → Triggers → Cron Triggers → Add: `*/15 * * * *` (reminders by web push, every 15 minutes).
 5. Tables and the web push key are created on the first request. No SQL to paste, no key to copy.
@@ -20,7 +21,7 @@ The Android app needs a native sign-in (WebView blocks Google sign-in): next And
 after `ChefsheetApp.googleSignIn(clientId)`.
 
 ## Endpoints
-`/auth/google`, `/auth/logout`, `/me` (GET, PATCH, DELETE = delete account and data), `/sync` (cloud copy),
+`/auth/google`, `/auth/apple`, `/auth/logout`, `/me` (GET, PATCH, DELETE = delete account and data), `/sync` (cloud copy),
 `/kitchens` (create, join, members and roles, `/board` prep board, `/recipes` shared recipes), `/certs` + `/c/<id>` (public check page),
 `/community` (list, search, share, report, admin moderation), `/ev` (anonymous counts) + `/stats` (admin), `/import` (photo, needs the key).
 v3: `/scores` + `/kitchens/<id>/scores` + `/leaders` (leaderboards, public only with a nickname), `/me/profile`, `/share` + `/s/<id>` (tech card by link),

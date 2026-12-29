@@ -17,6 +17,7 @@ interface TQ {
   haptic(o: { kind: "tap" | "alarm" | "success" }): Promise<void>;
   requestReview(): Promise<void>;
   appleSignIn(): Promise<{ identityToken: string; authorizationCode: string; user: string; email: string; name: string }>;
+  googleSignIn(o: { clientId: string }): Promise<{ idToken: string }>;
   info(): Promise<{ version: string; build: string }>;
   addListener(ev: "open", f: (d: { hash?: string; timer?: number; label?: string }) => void): Promise<unknown>;
 }
@@ -43,6 +44,9 @@ export function installIOS() {
     keepScreenOn: (on: boolean) => quiet(TQ.keepScreenOn({ on })),
     haptic: (kind: "tap" | "alarm" | "success" = "tap") => quiet(TQ.haptic({ kind })),
     requestReview: () => quiet(TQ.requestReview()),
+    // Both answer with a promise; it fails with code "canceled" when the cook closes the sheet (cloud.svelte.ts, iosButtons).
+    appleSignIn: () => TQ.appleSignIn(),
+    googleSignInIOS: (clientId: string) => TQ.googleSignIn({ clientId }),
   };
   // Spotlight, Siri and Shortcuts, quick actions, notification taps. Waits in native code until this listener is on.
   quiet(TQ.addListener("open", (d) => {

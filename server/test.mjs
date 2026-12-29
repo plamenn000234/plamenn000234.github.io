@@ -265,6 +265,48 @@ await test("real Google token shape: RS256 signature, audience, expiry", async (
   eq((await call(await sign({ ...base, exp: 1000 })))[1].error, "expired", "exp");
   const t = await sign(base); eq((await call(t.slice(0, -4) + "AAAA"))[1].error, "bad_token", "tampered");
 });
+await test("Google on iPhone: its own client id is accepted once it is set", async () => {
+  const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const jwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "ios1", alg: "RS256" }, b = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const h = b({ alg: "RS256", kid: "ios1" }) + "." + b({ iss: "https://accounts.google.com", aud: "ios.apps", sub: "g-ios", email: "gi@example.com", name: "GI", exp: Math.floor(Date.now() / 1000) + 600 });
+  const tok = h + "." + Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, new TextEncoder().encode(h))).toString("base64url");
+  const real = Date.now; Date.now = () => real() + 120e3; // past the one-minute guard, so the new key is fetched
+  try {
+    const call = async (x) => { const r = await worker.fetch(new Request("http://x/auth/google", { method: "POST", body: JSON.stringify({ credential: tok }) }), { ...E, DEV_AUTH: "0", GOOGLE_CLIENT_ID: "web.apps", SENTRY_OFF: "1", FETCH: async () => new Response(JSON.stringify({ keys: [jwk] })), ...x }); return [r.status, (await r.json()).error]; };
+    eq(await call({}), [401, "bad_audience"], "not set"); eq(await call({ GOOGLE_IOS_CLIENT_ID: "ios.apps" }), [200, undefined], "set");
+  } finally { Date.now = real; }
+});
+await test("Sign in with Apple: token checks, name kept from the first time, revoked with the account", async () => {
+  const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const jwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "a1", alg: "RS256" }, b = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const sign = async (pl) => { const h = b({ alg: "RS256", kid: "a1" }) + "." + b(pl); return h + "." + Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, new TextEncoder().encode(h))).toString("base64url"); };
+  const ec = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const pem = "-----BEGIN PRIVATE KEY-----\n" + Buffer.from(await crypto.subtle.exportKey("pkcs8", ec.privateKey)).toString("base64").replace(/(.{64})/g, "$1\n") + "\n-----END PRIVATE KEY-----\n";
+  const sent = []; let down = false;
+  const G = { ...E, DEV_AUTH: "0", SENTRY_OFF: "1", APPLE_TEAM_ID: "TEAM", APPLE_KEY_ID: "KEY", APPLE_KEY: pem, FETCH: async (u, o) => {
+    if (u.endsWith("/auth/keys")) return new Response(JSON.stringify({ keys: [jwk] }));
+    const q = Object.fromEntries(new URLSearchParams(o.body)); sent.push([u, q]);
+    if (down) return new Response('{"error":"server_error"}', { status: 500 });
+    return new Response(u.endsWith("/auth/token") ? JSON.stringify({ refresh_token: "rt-" + q.code }) : ""); } };
+  const call = async (method, path, body, token, env = G) => { const r = await worker.fetch(new Request("http://x" + path, { method, headers: { Origin: "capacitor://app.toquebook.app", ...(token ? { Authorization: "Bearer " + token } : {}) }, body: body ? JSON.stringify(body) : undefined }), env); return { s: r.status, j: await r.json(), h: r.headers }; };
+  const base = { iss: "https://appleid.apple.com", aud: "app.toquebook", sub: "001.abc", email: "x9@privaterelay.appleid.com", email_verified: "true", exp: Math.floor(Date.now() / 1000) + 600 };
+  const a = await call("POST", "/auth/apple", { credential: await sign(base), code: "c1", name: "Ana Petrova" }); eq([a.s, a.j.user.name], [200, "Ana Petrova"], "first time"); eq(a.h.get("access-control-allow-origin"), "capacitor://app.toquebook.app", "cors");
+  const again = await call("POST", "/auth/apple", { credential: await sign({ ...base, email: undefined }), code: "c2" }); eq([again.j.user.id, again.j.user.name, again.j.user.email], [a.j.user.id, "Ana Petrova", base.email], "same user, name and email stay");
+  for (const [x, e] of [[{ aud: "other.app" }, "bad_audience"], [{ iss: "https://accounts.google.com" }, "bad_issuer"], [{ exp: 1000 }, "expired"], [{ exp: undefined }, "expired"], [{ sub: "" }, "bad_token"]]) eq((await call("POST", "/auth/apple", { credential: await sign({ ...base, ...x }) })).j.error, e, e);
+  const t = await sign(base); eq((await call("POST", "/auth/apple", { credential: t.slice(0, -4) + "AAAA" })).j.error, "bad_token", "tampered");
+  const un = await call("POST", "/auth/apple", { credential: await sign({ ...base, sub: "002", email: "admin@example.com", email_verified: "false" }) }); eq([un.j.user.email, un.j.user.name], ["", "Chef"], "an unverified email is not kept"); eq((await call("GET", "/me", null, un.j.token)).j.admin, false, "and gives no admin rights");
+  // the secret sent to Apple is a real ES256 signature with the right claims
+  const [u1, q1] = sent[0], [h1, p1, s1] = q1.client_secret.split("."); eq([u1, q1.grant_type, q1.code, q1.client_id], ["https://appleid.apple.com/auth/token", "authorization_code", "c1", "app.toquebook"], "exchange");
+  ok(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, ec.publicKey, Buffer.from(s1, "base64url"), new TextEncoder().encode(h1 + "." + p1)), "signature");
+  const cl = JSON.parse(Buffer.from(p1, "base64url")); eq([cl.iss, cl.aud, cl.sub, JSON.parse(Buffer.from(h1, "base64url")).kid], ["TEAM", "https://appleid.apple.com", "app.toquebook", "KEY"], "claims");
+  ok(!("appletokens" in (await backupData(G)).tables), "Apple tokens are not in the mailed backup");
+  eq((await call("DELETE", "/me", null, a.j.token)).j.ok, true, "deleted"); const last = sent.at(-1); eq([last[0], last[1].token, last[1].token_type_hint], ["https://appleid.apple.com/auth/revoke", "rt-c2", "refresh_token"], "revoked");
+  eq((await call("GET", "/me", null, a.j.token)).s, 401, "gone"); eq(await G.DB.prepare("SELECT count(*) n FROM appletokens").first().then((r) => r.n), 0, "token gone");
+  // Apple down: signing in and deleting still work; without the key nothing is sent
+  const c = await call("POST", "/auth/apple", { credential: await sign({ ...base, sub: "003" }), code: "c3" }); down = true; eq((await call("DELETE", "/me", null, c.j.token)).j.ok, true, "delete with Apple down");
+  eq((await call("POST", "/auth/apple", { credential: await sign({ ...base, sub: "004" }), code: "c4" })).s, 200, "sign in with Apple's token server down");
+  const n = sent.length; eq((await call("POST", "/auth/apple", { credential: await sign({ ...base, sub: "005" }), code: "c5" }, "", { ...G, APPLE_KEY: "" })).s, 200, "no key"); eq(sent.length, n, "nothing sent");
+});
 await test("shopping list for two: no account, ticks from both phones, only the owner changes the recipes' lines", async () => {
   eq((await api("POST", "/list", { l: [], ops: [] })).s, 400, "empty");
   const L = [["h:onion", 3, "Onions", "3 (450 g)"], ["h:beef", 0, "Beef chuck", "650 g"]], A = (await api("POST", "/list", { l: L, ops: [["a", "Milk"], ["+", "h:onion"]] })).j;

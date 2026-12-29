@@ -1196,6 +1196,20 @@ async function signIn(p, who, name) {
   await p.evaluate((j) => localStorage.setItem("cs-account", JSON.stringify({ token: j.token, user: j.user, kitchens: [], syncAt: 0, auto: true, stats: true, team: true, asked: true })), j);
   return j;
 }
+await test("iPhone app: Sign in with Apple first, then Google; closing the sheet is quiet; the account can be deleted", async () => {
+  const p = await page(); await p.addInitScript((run) => {
+    window.closeSheet = true;
+    window.ChefsheetApp = { platform: "ios", ready() {}, appleSignIn: async () => { if (window.closeSheet) throw Object.assign(new Error("canceled"), { code: "canceled" }); return { identityToken: "dev:ap" + run + ":ap@example.com:x", authorizationCode: "c", name: "Ana Petrova" }; },
+      googleSignInIOS: async (id) => ({ idToken: "dev:gi" + run + ":gi@example.com:" + id }) };
+    document.addEventListener("readystatechange", () => document.documentElement.classList.add("ios-app"), { once: true });
+  }, RUN);
+  await p.goto(BASE + "#account"); await ready(p); await p.waitForSelector(".gbtn.apple"); assert((await p.locator(".g .gbtn").allInnerTexts()).join("|") === "Sign in with Apple|Sign in with Google", "buttons");
+  if (SHOTS) for (const th of ["light", "dark"]) { await p.evaluate((t) => { document.documentElement.dataset.theme = t; }, th); await p.screenshot({ path: SHOTS + "/ios-signin-" + th + ".png" }); }
+  await p.click(".gbtn.apple"); await p.waitForTimeout(300); assert(await p.locator("text=Something went wrong").count() === 0, "closing the sheet shows an error"); assert(await p.locator(".gbtn.apple").isEnabled(), "the button is stuck");
+  await p.evaluate(() => { window.closeSheet = false; }); await p.click(".gbtn.apple"); await p.waitForSelector(".who:has-text('Ana Petrova')");
+  await p.click("button:has-text('Delete account')"); await p.click("button:has-text('Tap again')"); await p.waitForSelector(".gbtn:has-text('Sign in with Google')");
+  await p.click(".gbtn:has-text('Sign in with Google')"); await p.waitForSelector(".who:has-text('dev-ios')"); assert(p.errors.length === 0, p.errors.join("; "));
+});
 await test("account: optional, cloud copy, kitchen with code, live prep board with roles", async () => {
   const p = await page(); await p.goto(BASE + "#settings-account"); await ready(p); await p.waitForSelector("text=Send anonymous usage counts");
   await p.click("a:has-text('Sign in')"); await p.waitForSelector("text=Sign in to keep your kitchen in the cloud");

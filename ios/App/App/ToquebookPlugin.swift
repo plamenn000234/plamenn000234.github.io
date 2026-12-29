@@ -9,6 +9,7 @@ import Capacitor
 import UserNotifications
 import StoreKit
 import AuthenticationServices
+import CryptoKit
 #if canImport(ActivityKit)
 import ActivityKit
 #endif
@@ -29,12 +30,14 @@ public class ToquebookPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "appleSignIn", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "googleSignIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "info", returnType: CAPPluginReturnPromise),
     ]
 
     private let center = UNUserNotificationCenter.current()
     private var appleCall: CAPPluginCall?
     private var appleDelegate: AppleSignIn?
+    private var google: GoogleSignIn?
 
     override public func load() {
         DeepLinks.shared.attach { [weak self] data in
@@ -229,6 +232,98 @@ public class ToquebookPlugin: CAPPlugin, CAPBridgedPlugin {
             ctl.presentationContextProvider = d
             ctl.performRequests()
         }
+    }
+}
+
+extension ToquebookPlugin {
+    // MARK: Sign in with Google
+
+    @objc func googleSignIn(_ call: CAPPluginCall) {
+        guard let clientId = call.getString("clientId"), clientId.hasSuffix(".apps.googleusercontent.com") else { return call.reject("clientId") }
+        DispatchQueue.main.async {
+            let g = GoogleSignIn(clientId: clientId, anchor: self.bridge?.viewController?.view.window)
+            self.google = g
+            g.start { result in
+                DispatchQueue.main.async {
+                    self.google = nil
+                    switch result {
+                    case .success(let token): call.resolve(["idToken": token])
+                    case .failure(let e):
+                        let canceled = (e as? ASWebAuthenticationSessionError)?.code == .canceledLogin
+                        call.reject(e.localizedDescription, canceled ? "canceled" : "failed")
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Google's sign-in page in the iPhone's own secure browser sheet (web views may not show it), with PKCE, so no Google
+/// SDK and no secret is needed: https://developers.google.com/identity/protocols/oauth2/native-app
+final class GoogleSignIn: NSObject, ASWebAuthenticationPresentationContextProviding {
+    private struct Failed: LocalizedError { let errorDescription: String? }
+    private let clientId: String
+    private let anchor: UIWindow?
+    private let verifier = GoogleSignIn.random()
+    private let state = GoogleSignIn.random()
+    private var session: ASWebAuthenticationSession?
+    private var scheme: String { clientId.split(separator: ".").reversed().joined(separator: ".") }
+    private var redirect: String { scheme + ":/oauth2redirect" }
+
+    init(clientId: String, anchor: UIWindow?) { self.clientId = clientId; self.anchor = anchor }
+
+    private static func base64url(_ d: Data) -> String {
+        d.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+    }
+    private static func random() -> String {
+        var g = SystemRandomNumberGenerator()
+        return base64url(Data((0..<32).map { _ in UInt8.random(in: 0...255, using: &g) }))
+    }
+
+    func start(_ done: @escaping (Result<String, Error>) -> Void) {
+        var c = URLComponents(string: "https://accounts.google.com/o/oauth2/v2/auth")!
+        c.queryItems = [
+            URLQueryItem(name: "client_id", value: clientId), URLQueryItem(name: "redirect_uri", value: redirect),
+            URLQueryItem(name: "response_type", value: "code"), URLQueryItem(name: "scope", value: "openid email profile"),
+            URLQueryItem(name: "code_challenge", value: Self.base64url(Data(SHA256.hash(data: Data(verifier.utf8))))),
+            URLQueryItem(name: "code_challenge_method", value: "S256"), URLQueryItem(name: "state", value: state),
+        ]
+        let s = ASWebAuthenticationSession(url: c.url!, callbackURLScheme: scheme) { url, error in
+            if let error { return done(.failure(error)) }
+            let q = url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) }?.queryItems ?? []
+            guard q.first(where: { $0.name == "state" })?.value == self.state,
+                  let code = q.first(where: { $0.name == "code" })?.value else { return done(.failure(Failed(errorDescription: "Google did not sign you in"))) }
+            self.exchange(code, done)
+        }
+        s.presentationContextProvider = self
+        session = s
+        if !s.start() { done(.failure(Failed(errorDescription: "Could not open the sign-in page"))) }
+    }
+
+    private func exchange(_ code: String, _ done: @escaping (Result<String, Error>) -> Void) {
+        var form = URLComponents()
+        form.queryItems = [
+            URLQueryItem(name: "client_id", value: clientId), URLQueryItem(name: "code", value: code),
+            URLQueryItem(name: "code_verifier", value: verifier), URLQueryItem(name: "grant_type", value: "authorization_code"),
+            URLQueryItem(name: "redirect_uri", value: redirect),
+        ]
+        var r = URLRequest(url: URL(string: "https://oauth2.googleapis.com/token")!)
+        r.httpMethod = "POST"
+        r.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        // a "+" means a space in a form, and URLComponents leaves it as it is
+        r.httpBody = form.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
+        URLSession.shared.dataTask(with: r) { data, _, error in
+            if let error { return done(.failure(error)) }
+            let j = data.flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]
+            guard let token = j?["id_token"] as? String else { return done(.failure(Failed(errorDescription: "Google did not sign you in"))) }
+            done(.success(token))
+        }.resume()
+    }
+
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        if let a = anchor { return a }
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        return scenes.compactMap { $0.keyWindow }.first ?? ASPresentationAnchor(windowScene: scenes[0])
     }
 }
 
