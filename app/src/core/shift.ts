@@ -21,9 +21,11 @@ export async function shiftTasks() {
   const o = ord.v; if (!o.lines.length || !/^\d{4}-\d\d-\d\d$/.test(o.date || "")) return null;
   const ev = new Date(o.date + "T12:00:00"), now = new Date(); now.setHours(12, 0, 0, 0);
   const off = Math.round((now.getTime() - ev.getTime()) / 864e5);
-  if (off < -2 || off > 0) return null;
-  const tasks = dayPlan(await prepData()).filter((x) => x.day === off);
-  return { day: off as Day, tasks };
+  if (off > 0 || off < -30) return null;
+  const plan = dayPlan(await prepData()), at = plan.filter((x) => x.day > off).sort((a, b) => a.day - b.day)[0]?.day;
+  // nothing to do today: when the prep starts, and with how many tasks
+  const next = at === undefined ? null : { day: at, in: at - off, n: plan.filter((x) => x.day === at).length };
+  return { day: Math.max(-2, off) as Day, tasks: plan.filter((x) => x.day === off), next };
 }
 export async function prepDays(prep: string | undefined) {
   const o = ord.v; if (prep === "" || !o.lines.length || !/^\d{4}-\d\d-\d\d$/.test(o.date || "")) return [];

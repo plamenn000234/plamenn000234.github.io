@@ -3823,4 +3823,12 @@ export const ES: Record<string, string> = {
 "Compare them": "Compararlas",
 "Compare": "Comparar",
 "Cost per portion": "Coste por ración",
+"tomorrow": "mañana",
+"All done": "Todo hecho",
+"Prep starts": "La preparación empieza",
+"{0} of {1} done": "{0} de {1} hechas",
+"{0} of {1} tasks left": "Quedan {0} de {1} tareas",
+"The whole plan is done, chef.": "El plan está hecho, chef.",
+"more to make": "más por preparar",
+"more to buy": "más por comprar",
 };

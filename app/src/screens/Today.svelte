@@ -4,14 +4,14 @@
   const AWAY = _ad() >= 3;
 </script>
 <script lang="ts">
-  import { cap, t as tx, tp, pn, dloc, rt } from "../core/i18n.svelte";
+  import { cap, t as tx, tf, tp, pn, dloc, rt } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import ReportProblem from "../ui/ReportProblem.svelte";
   import Icon from "../ui/Icon.svelte";
   import { LEARN_N } from "../core/learnCount";
   import Dish from "../ui/Dish.svelte";
   import { TOOLS } from "../tools/registry.svelte";
-  import { toolFavs, recent, favs, ord, compute } from "../core/kitchen.svelte";
+  import { toolFavs, recent, favs, ord, orderTick, compute } from "../core/kitchen.svelte";
   import { byId, D, dishPic } from "../core/catalog";
   import { recipeOfDay } from "../core/daypick";
   import { read, KEYS } from "../core/store.svelte";
@@ -107,11 +107,12 @@
       {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>{tx(nDue > 1 ? "temperature checks due" : "temperature check due")}</small></a>{/if}
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
     </div>{/if}
-    {#if cools.length || shift?.tasks.length}<div class="shift">
+    {#if cools.length || shift?.tasks.length || shift?.next}<div class="shift">
       {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {lim(c.max)}</small></span><Icon name="thermo" size={18} /></a>{/each}
-      {#if shift?.tasks.length}<p class="sh">{tx(DAY_NAME[shift.day])} · {shift.tasks.length} {tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
-        {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{pn(x.dish)}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
-        {#if shift.tasks.length > 5}<a class="more" href="#prep">{shift.tasks.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}
+      {#if shift?.tasks.length}{@const open = shift.tasks.filter((x) => !orderTick("d" + x.k, x.g).done)}<p class="sh">{tx(DAY_NAME[shift.day])} · {!open.length ? tx("All done") : open.length < shift.tasks.length ? tf("{0} of {1} tasks left", open.length, shift.tasks.length) : shift.tasks.length + " " + tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
+        {#each open.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{pn(x.dish)}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
+        {#if open.length > 5}<a class="more" href="#prep">{open.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}
+      {#if shift?.next && !shift.tasks.some((x) => !orderTick("d" + x.k, x.g).done)}<a class="more" href="#prep">{tx("Prep starts")} {shift.next.in === 1 ? tx("tomorrow") : new Date(Date.now() + shift.next.in * 864e5).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}: {shift.next.n} {tx(shift.next.n === 1 ? "task" : "tasks")}</a>{/if}
     </div>{/if}
     <div class="hb"><a class="go press" href="#kitchen">{tx(o.lines.length ? "Open order" : "Pick dishes")}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>

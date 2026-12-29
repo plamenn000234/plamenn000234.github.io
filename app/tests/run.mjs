@@ -252,8 +252,7 @@ await test("timer starts from a recipe step", async () => {
 // An order with two dishes, shared by the kitchen tests below.
 async function withOrder() {
   const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
-  await p.fill("input[aria-label='Search recipes']", "salmon"); await p.waitForSelector("a.row");
-  const ids = await p.$$eval("a.row", (a) => a.slice(0, 2).map((x) => x.getAttribute("href").slice(3)));
+  const ids = ["9054d9a8", "cdd4727b"]; // two salmon cards with butter in them, whatever order the search puts them in
   await p.evaluate((ids) => { localStorage.setItem("bb-order", JSON.stringify({ name: "Test banquet", date: "2026-12-05", pax: 40, reserve: 10, sid: null,
     lines: ids.map((id) => ({ id, pax: null, mode: "plated", gpg: null, pre: null, k: 1 })) })); }, ids);
   return { p, ids };
@@ -966,7 +965,7 @@ await test("cards in Spanish: the app in Spanish shows the Spanish text, finds i
 });
 await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
   const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
-  const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });
+  const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.getItem("bb-order") || localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });
   await q.goto(BASE + "#kitchen"); await ready(q); await q.click("a.hz:has-text('Station screen')"); await q.waitForSelector(".stn h1");
   assert(await q.locator("nav.tabs").count() === 0, "tabs on the station screen");
   await q.waitForSelector(".stn .tl li"); const n = await q.locator(".stn .tl li").count(); assert(n >= 1, "no tasks");
@@ -1980,6 +1979,15 @@ await test("a recipe: compare it with another version, by portion and by the kil
   const one = await p.locator(".bo li").first().innerText(); await p.click("button:has-text('In 1 kg of the mix')"); assert((await p.locator(".bo li").first().innerText()) !== one, "the kilo changes the grams");
   await p.click("button:has-text('Another card')"); await p.fill(".add input", "tiramisu"); await p.click(".hits button"); await p.waitForFunction(() => !/dcb65bc3/.test(location.hash)); await p.waitForSelector(".two .hd:nth-child(2) b:has-text('iramis')"); await noHScroll(p);
   await p.click(".bk"); await p.waitForFunction(() => location.hash === "#r-1b695f7f"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("prep plan and shopping: a tick stays after a restart, more guests open the line again with what is missing", async () => {
+  const d = new Date(); d.setDate(d.getDate() + 1); const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const p = await page(); await p.goto(BASE + "#prep"); await p.evaluate((ds) => localStorage.setItem("bb-order", JSON.stringify({ name: "Gala", date: ds, pax: 100, reserve: 0, sid: null, lines: ["1b695f7f", "ba966d23"].map((id) => ({ id, pax: null, mode: "plated", gpg: null, pre: null, k: 1 })) })), ds);
+  await p.reload(); await p.waitForSelector(".day li"); await p.click(".day li button >> nth=0"); await p.waitForSelector(".day li.got"); const n = await p.locator(".day li").count(); assert((await p.locator(".pg").innerText()).includes(`${n - 1} of ${n} tasks left`), "count: " + await p.locator(".pg").innerText());
+  await p.reload(); await p.waitForSelector(".day li.got"); await p.goto(BASE + "#kitchen"); await p.click("#k-shop li button >> nth=0"); await p.reload(); await p.waitForSelector("#k-shop li.got");
+  await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("bb-order")); o.pax = 150; localStorage.setItem("bb-order", JSON.stringify(o)); }); await p.reload(); await p.waitForSelector("#k-shop .mr:has-text('more to buy')"); assert(!(await p.locator("#k-shop li.got").count()), "the line is open again");
+  await p.goto(BASE + "#prep"); await p.waitForSelector(".day .mr:has-text('more to make')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("at home: yesterday's dinner is asked about once, and a dish nobody wants again leaves the dinners", async () => {

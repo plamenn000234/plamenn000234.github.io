@@ -2,7 +2,6 @@
   import { t as tx, dloc, lang } from "../core/i18n.svelte";
   // My week: cook once, eat for days. The plan from the shopping to the last evening, the dishes to change, one shopping list.
   import Button from "../ui/Button.svelte";
-  import Icon from "../ui/Icon.svelte";
   import Seg from "../ui/Seg.svelte";
   import Again from "../ui/Again.svelte";
   import Stepper from "../ui/Stepper.svelte";
