@@ -20,6 +20,7 @@ import site_look as LK
 import site_sets as SE
 import site_pass as PS
 import site_words as KW
+import home_art
 import og_images
 import og_home
 import og_pages
@@ -957,8 +958,9 @@ def main():
             shutil.copy(os.path.join(ROOT, ENG, sub_, f), os.path.join(OUT, "img", sub_, f))
             IMGV[f"/img/{sub_}/{f}"] = hashlib.md5(open(os.path.join(ROOT, ENG, sub_, f), "rb").read()).hexdigest()[:8]
     PS.big_pictures(ROOT, OUT)
-    for f in os.listdir(os.path.join(OUT, "img/big")): IMGV["/img/big/" + f] = hashlib.md5(open(os.path.join(OUT, "img/big", f), "rb").read()).hexdigest()[:8]
     shutil.copytree(os.path.join(ROOT, "tools/site-data/rich"), os.path.join(OUT, "img", "rich"))  # Recipe JSON-LD pictures (tools/rich_images.py)
+    for n in home_art.build(ROOT, OUT): IMGV[f"/img/dish/{n}.webp"] = hashlib.md5(open(os.path.join(OUT, "img/dish", n + ".webp"), "rb").read()).hexdigest()[:8]
+    for f in os.listdir(os.path.join(OUT, "img/big")): IMGV["/img/big/" + f] = hashlib.md5(open(os.path.join(OUT, "img/big", f), "rb").read()).hexdigest()[:8]
     shutil.copy(os.path.join(ROOT, "icon-192.png"), os.path.join(OUT, "img/icon-192.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/toquebook-tech-card-sample.pdf"), os.path.join(OUT, "img/toquebook-tech-card-sample.pdf"))
     shutil.copy(os.path.join(ROOT, "tools/fuego/banquet-hall.webp"), os.path.join(OUT, "img/banquet-hall.webp"))  # the hall before Rive draws it

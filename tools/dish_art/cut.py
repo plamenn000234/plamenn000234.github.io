@@ -1,15 +1,14 @@
 # White paper -> transparent. Body = everything inside the bold outline; the hatched shadow outside it keeps only its ink.
 import os,sys
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 import numpy as np
 from scipy import ndimage as nd
 F=ImageFilter
 def L(b): return Image.fromarray(np.where(b,255,0).astype(np.uint8)).copy()
 def flood(im):
-    W,H=im.size
-    for p in [(0,0),(W-1,0),(0,H-1),(W-1,H-1),(W//2,0),(0,H//2),(W-1,H//2),(W//2,H-1)]:
-        if im.getpixel(p)==255: ImageDraw.floodfill(im,p,128)
-    return np.asarray(im)==128
+    W,H=im.size; lab,_=nd.label(np.asarray(im)==255)
+    at={lab[y,x] for x,y in [(0,0),(W-1,0),(0,H-1),(W-1,H-1),(W//2,0),(0,H//2),(W-1,H//2),(W//2,H-1)]}-{0}
+    return np.isin(lab,list(at))
 def body(m,bg):
     lab,n=nd.label((m>236)&~bg); area=np.bincount(lab.ravel()); big=np.isin(lab,1+np.flatnonzero(area[1:]>500)) if n else np.zeros_like(bg)
     tint=(m<=238)&(m>165); big|=nd.binary_dilation(nd.binary_erosion(tint,iterations=4),iterations=3)   # solid pale tint is the object, not the shadow
@@ -36,7 +35,7 @@ def cut(src,out,size=192,fill=170):
     if hole:                                          # paper seen through a handle: a point inside it, in parts of the width and height
         H,W=m.shape; hl=np.zeros_like(bg)
         for q in hole.split(';'):
-            x,y=[float(v) for v in q.split(',')]; f=L(m>240); ImageDraw.floodfill(f,(int(x*W),int(y*H)),128); hl|=np.asarray(f)==128
+            x,y=[float(v) for v in q.split(',')]; lab,_=nd.label(m>240); v=lab[int(y*H),int(x*W)]; hl|=(lab==v)&(v>0)
         hl=nd.binary_dilation(hl,iterations=2); bg|=hl
     else: hl=None
     # cream that the paper flooded through a gap in a thin outline
@@ -53,10 +52,10 @@ def cut(src,out,size=192,fill=170):
     k=min(fill/o.width,.87*fill/o.height); o=o.resize((round(o.width*k),round(o.height*k)),Image.LANCZOS)
     c=Image.new('RGBA',(size,size),(0,0,0,0)); at=((size-o.width)//2,(size-o.height)//2); c.paste(o,at)
     # a dark object (iron pan) gets a thin pale rim, unseen on light paper, so that it does not sink into the dark theme
-    S=4; q=Image.new('L',(size,size),0); q.paste(B.resize(o.size,Image.LANCZOS),at); Q=np.asarray(q.resize((size*S,size*S),Image.BICUBIC))>128
+    S=4 if size<300 else 2; q=Image.new('L',(size,size),0); q.paste(B.resize(o.size,Image.LANCZOS),at); Q=np.asarray(q.resize((size*S,size*S),Image.BICUBIC))>128
     w=size/192; d=nd.distance_transform_edt(~Q)/S/w; rim=np.asarray(Image.fromarray((np.clip(1.7-d,0,1)*255).astype(np.uint8)).resize((size,size),Image.BOX))/255.
     p=np.asarray(c).astype(float); al=p[...,3]/255; bd=np.asarray(q)/255.; lum=p[...,:3].mean(-1); num=nd.gaussian_filter(lum*bd,4*w); den=nd.gaussian_filter(bd,4*w)+1e-3
     R=rim*np.clip((105-num/den)/40,0,1)*(1-bd); o2=al+R*(1-al); col=(p[...,:3]*al[...,None]+np.array((228,232,236))*(R*(1-al))[...,None])/np.maximum(o2,1e-4)[...,None]
     c=Image.fromarray(np.dstack([col,o2*255]).round().clip(0,255).astype(np.uint8),'RGBA')
-    c.save(out,quality=90,method=6) if out.endswith('webp') else c.save(out)
+    c.save(out,quality=90,method=4) if out.endswith('webp') else c.save(out)
 if __name__=='__main__': cut(sys.argv[1],sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 192,int(sys.argv[4]) if len(sys.argv)>4 else 170)
