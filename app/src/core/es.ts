@@ -3831,4 +3831,5 @@ export const ES: Record<string, string> = {
 "The whole plan is done, chef.": "El plan está hecho, chef.",
 "more to make": "más por preparar",
 "more to buy": "más por comprar",
+"Clear the ticks": "Quitar las marcas",
 };

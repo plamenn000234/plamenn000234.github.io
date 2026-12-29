@@ -1,5 +1,4 @@
 <script lang="ts" module>
-  const scaleMem = new Map<string, number>();
   let banquet = false; // Fuego's "that's a banquet" comes once per app session
 </script>
 <script lang="ts">
@@ -10,6 +9,7 @@
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
+  import { bench, keepBench } from "../core/bench";
   import OrderMark from "../ui/OrderMark.svelte";
   import FavStar from "../ui/FavStar.svelte";
   import StepMark from "../ui/StepMark.svelte";
@@ -69,15 +69,16 @@
   let got = $state(new Set<string>()), done = $state(new Set<string>());
   let marks = $state(false); // the animated step ticks are drawn (else the CSS tick)
   $effect(() => {
-    const rr = r; d = null; err = false; got = new Set(); done = new Set(); editNote = false;
+    const rr = r; d = null; err = false; const was = rr && bench(rr.id); got = new Set(was?.g); done = new Set(was?.d); editNote = false;
     noteAt = rr && untrack(() => noteOf(rr.id)) ? "top" : "bottom";
     if (!rr) return;
     // a link from the site carries the portions the cook set there: #r-id?p=80
     const qp = Math.round(Number(untrack(() => router.route.q.get("p"))));
-    p = (qp >= 1 && qp <= 5000 ? qp : 0) || scaleMem.get(rr.id) || (who.home && rr.N > BASE ? BASE : rr.N); untrack(() => { seen(rr.id); lifeHit("card"); });
+    p = (qp >= 1 && qp <= 5000 ? qp : 0) || was?.p || (who.home && rr.N > BASE ? BASE : rr.N); untrack(() => { seen(rr.id); lifeHit("card"); });
     detail(rr).then((x) => { if (r === rr) d = x || { c: [] }; }).catch(() => (err = true));
   });
-  $effect(() => { if (r) scaleMem.set(r.id, p); });
+  // the phone may close the app in the middle of a shift: portions and ticks wait on the card (bench.ts)
+  $effect(() => { if (r && d && (p !== r.N || got.size || done.size || bench(r.id))) keepBench({ id: r.id, p, g: [...got], d: [...done] }); });
   // scaled up past 300 portions: a surprised Fuego (once per session, never when the card opens already scaled)
   let p0 = -1;
   $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } if (p0 >= 0 && v !== p0 && r && v !== r.N) untrack(softWin); p0 = v; });
@@ -243,7 +244,7 @@
           {#if c[1]?.length}<p class="note">{p !== r.N && c[1].some(batchNote) ? tf("Full batch of {0}:", r.N) + " " : ""}{c[1].map((n) => noteIn(d, n)).join(" · ").replace(/Batch · /g, "")}</p>{/if}
           <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{pn(x[0])}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + rt(byId.get(d.li[x[0]])!)}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
         </div>{/if}{/each}
-        <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
+        {#if got.size || done.size}<button class="clr" onclick={() => { got = new Set(); done = new Set(); }}>{tx("Clear the ticks")}</button>{:else}<p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>{/if}
       </section>
       <section><h2>{tx("Method")}</h2>
         {#if words.length}<details class="kw"><summary>{tx("Kitchen words here")}: <span>{words.map((w) => w.w).join(", ")}</span></summary><Plain {words} /></details>{/if}
@@ -401,6 +402,7 @@
   .ing button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border: 0; background: transparent; text-align: left; font-size: 15px; color: var(--ink); }
   .ing b { font: 700 15.5px var(--f-num); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ing li.yl { color: var(--muted); font-style: italic; }
+  .clr { min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14.5px; font-weight: 600; }
   .ing li.got button { color: var(--muted); text-decoration: line-through; }
   .ing li.got b { animation: done .35s var(--ease-out); }
   @keyframes done { 40% { transform: scale(1.1); color: var(--ok); } }

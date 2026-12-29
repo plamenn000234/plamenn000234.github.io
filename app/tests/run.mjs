@@ -1990,6 +1990,12 @@ await test("prep plan and shopping: a tick stays after a restart, more guests op
   await p.goto(BASE + "#prep"); await p.waitForSelector(".day .mr:has-text('more to make')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a recipe: portions and ticks are there after the phone closed the app, and go away in one tap", async () => {
+  const p = await page(); await p.goto(BASE + "#r-1b695f7f?p=80"); await p.waitForSelector(".ing li"); await p.click(".ing li button >> nth=1"); await p.waitForSelector(".ing li.got");
+  await p.goto(BASE + "#today"); await p.reload(); await p.goto(BASE + "#r-1b695f7f"); await p.waitForSelector(".ing li.got"); assert(/160 g/.test(await p.locator(".ing li").first().innerText()), "80 portions: " + await p.locator(".ing li").first().innerText());
+  await p.click(".clr"); await p.waitForSelector(".ing li.got", { state: "detached" }); await p.reload(); await p.waitForSelector(".ing li"); assert(!(await p.locator(".ing li.got").count()), "the tick came back"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("at home: yesterday's dinner is asked about once, and a dish nobody wants again leaves the dinners", async () => {
   const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
   await p.goto(BASE + "#today"); await p.waitForSelector(".sw a"); const k = (await p.locator(".sw a").first().getAttribute("href")).slice(3), id = Object.entries(SETS.r).find(([, r]) => r.k === k)[0];
