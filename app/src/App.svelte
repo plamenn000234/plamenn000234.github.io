@@ -41,6 +41,7 @@
     Team: () => import("./screens/Team.svelte"),
     Board: () => import("./screens/Board.svelte"),
     Shared: () => import("./screens/Shared.svelte"),
+    Compare: () => import("./screens/Compare.svelte"),
     Prices: () => import("./screens/Prices.svelte"),
     Editor: () => import("./screens/Editor.svelte"),
     Import: () => import("./screens/Import.svelte"),
@@ -153,6 +154,7 @@
   {:else if rt.view === "book"}{#key rt.arg}<Lazy load={L.Book} src={rt.arg} />{/key}
   {:else if rt.view === "class"}{#key rt.arg}<Lazy load={L.Class} id={rt.arg} />{/key}
   {:else if rt.view === "editor"}{#key rt.arg}<Lazy load={L.Editor} id={rt.arg.startsWith("+") ? "" : rt.arg} semi={rt.arg === "+semi"} />{/key}
+  {:else if rt.view === "compare"}<Lazy load={L.Compare} ids={rt.arg} />
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}
 </main>

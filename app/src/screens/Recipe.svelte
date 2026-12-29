@@ -260,6 +260,7 @@
         {#each front as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
         {#if moreTools}{#each rest as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
           <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep plan")}</span></a>
+          <a href="#compare-{r.id}"><Icon name="shuffle" size={22} /><span>{tx("Compare")}</span></a>
           <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
         {:else}<button class="more" aria-expanded="false" onclick={() => (moreTools = true)}><Icon name="plus" size={20} /><span>{tx("More tools")}</span></button>{/if}
       </div>
@@ -279,7 +280,7 @@
       {#if tm && (tm.total >= 10 || kit.length)}<div><h3 class="fh">{tx("Time and equipment")}</h3>
         {#if tm.total >= 10}<p><b>≈ {minText(tm.total)}</b> {tx("of cooking and waiting")}</p>{/if}
         {#if kit.length}<p>{kit.map((k) => tx(k)).join(", ")}</p>{/if}<p class="note">{tx(tm.total >= 10 ? "Read from the method. Cutting and cleaning come on top." : "Read from the method.")}</p></div>{/if}
-      {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{rt(v)}</a>{#if v.sub}<small class="muted"> · {v.sub}</small>{/if}</p>{/each}</div>{/if}
+      {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{rt(v)}</a>{#if v.sub}{" "}<small class="muted">· {v.sub}</small>{/if}</p>{/each}<p><a class="cmp" href="#compare-{r.id},{vers[0].id}">{tx("Compare them")}</a></p></div>{/if}
       {#if les.length}<div><h3 class="fh">{tx("Learn the technique")}</h3>{#each les as x (x.id)}<p><a href="#l-{x.id}">{x.t}</a> <small class="muted">· {x.m}</small></p>{/each}</div>{/if}
       <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(storeIn(d)) || tx("Not stated.")}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
       <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{algsIn(d) || r.algs.map((a) => tx(ALG[a])).join(", ")}</p>{:else}<p>{tx("None of the 14 allergens is in the ingredients here. Check the labels of what you buy.")}</p>{/if}</div>

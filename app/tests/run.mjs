@@ -1975,6 +1975,13 @@ await test("at home: a dish answered with No leaves the ready set, and a week th
   assert(l[0].k === s.r[0] && l[0].m === 1 && l[0].d === w, "kept for its cooking day: " + JSON.stringify(l[0])); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a recipe: compare it with another version, by portion and by the kilo", async () => {
+  const p = await page(); await p.goto(BASE + "#r-1b695f7f"); await p.click(".cmp"); await p.waitForSelector(".bo li"); assert(/Butter/.test(await p.locator(".bo").innerText()) && /Eggs/.test(await p.locator(".bo").innerText()), "in both: butter and eggs");
+  const one = await p.locator(".bo li").first().innerText(); await p.click("button:has-text('In 1 kg of the mix')"); assert((await p.locator(".bo li").first().innerText()) !== one, "the kilo changes the grams");
+  await p.click("button:has-text('Another card')"); await p.fill(".add input", "tiramisu"); await p.click(".hits button"); await p.waitForFunction(() => !/dcb65bc3/.test(location.hash)); await p.waitForSelector(".two .hd:nth-child(2) b:has-text('iramis')"); await noHScroll(p);
+  await p.click(".bk"); await p.waitForFunction(() => location.hash === "#r-1b695f7f"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("at home: yesterday's dinner is asked about once, and a dish nobody wants again leaves the dinners", async () => {
   const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
   await p.goto(BASE + "#today"); await p.waitForSelector(".sw a"); const k = (await p.locator(".sw a").first().getAttribute("href")).slice(3), id = Object.entries(SETS.r).find(([, r]) => r.k === k)[0];
