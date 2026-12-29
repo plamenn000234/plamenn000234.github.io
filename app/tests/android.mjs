@@ -182,6 +182,11 @@ await test("new tech cards from the server: downloaded in the background, used f
 });
 
 const top = () => adb("shell dumpsys activity activities").split("\n").find((l) => /mResumedActivity|topResumedActivity/.test(l)) || "";
+// Back closes a system window; on a busy emulator that takes seconds, and the first press may only close the keyboard in it
+async function backToApp() {
+  for (let i = 0; i < 24 && !top().includes(PKG); i++) { if (i % 8 === 0) adb("shell input keyevent KEYCODE_BACK"); await sleep(1000); }
+  check(top().includes(PKG), "the app is not back in front: " + top().trim());
+}
 const notes = () => adb("shell dumpsys notification --noredact");
 
 await test("save a file: Android's save dialog opens", async () => {
@@ -192,8 +197,7 @@ await test("save a file: Android's save dialog opens", async () => {
   check(r === "ok", "saveFile: " + r);
   let t = ""; for (let i = 0; i < 20 && !/documentsui/i.test(t); i++) { await sleep(500); t = top(); }
   check(/documentsui/i.test(t), "no save dialog: " + t.trim());
-  adb("shell input keyevent KEYCODE_BACK"); await sleep(1500);
-  check(top().includes(PKG), "the app is not back in front: " + top().trim());
+  await backToApp();
 });
 
 await test("share: Android's share sheet opens", async () => {
