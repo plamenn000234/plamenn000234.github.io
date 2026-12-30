@@ -1108,7 +1108,7 @@ await test("onboarding: chef makes a link, cook opens it, tests become tasks, ti
   assert((await c.evaluate(() => location.hash)) === "#welcome", "query not stripped");
   await c.locator(".ckl").first().click(); await c.locator("button[aria-label^='I know']").click();
   const s = await c.evaluate(() => ({ o: JSON.parse(localStorage.getItem("bb-onboard")), l: JSON.parse(localStorage.getItem("bb-learn")) }));
-  assert(s.o.packs[0].ticks.length === 1 && s.o.packs[0].known.length === 1 && Object.values(s.l.tasks)[0].by === "Chef Ivan", JSON.stringify(s).slice(0, 300));
+  assert(s.o.packs[0].ticks.length === 1 && s.o.packs[0].known.length === 1 && Object.values(s.l.tasks)[0].by === "Chef Ivan", JSON.stringify([s.o.packs[0].ticks, s.o.packs[0].known, s.l.tasks]));
   await c.goto(BASE + "#learn"); await c.waitForSelector("a.ob:has-text('2 of')"); await c.waitForSelector("text=Assigned to you");
   if (SHOTS) { await c.goto(BASE + "#welcome"); await c.waitForSelector(".it"); await c.screenshot({ path: SHOTS + "/welcome.png", fullPage: true }); }
   assert(c.errors.length === 0 && p.errors.length === 0, c.errors.concat(p.errors).join("; "));

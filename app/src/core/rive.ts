@@ -11,11 +11,11 @@ export type RivFile = "fuego" | "ui";
 let p: Promise<typeof import("@rive-app/webgl2")> | null = null;
 // Started 2.5 s after the page has loaded, when the phone is idle: the first screen draws and answers taps with its plain
 // pictures first, then the animations fade in over them (09.12: starting Rive at once kept a mid phone busy 3.6 s at start).
-// Later screens start their animations at once: the runtime is already there.
+// Later screens start theirs in the first idle moment, so the text of a recipe is on the screen before its star moves (29.12).
 const START = 2500;
+const ric = (f: () => void, timeout: number) => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(f, { timeout }) : setTimeout(f, 300));
 const idle = () => new Promise<void>((ok) => {
-  const ric = (f: () => void) => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 300));
-  const go = () => setTimeout(() => ric(ok), Math.max(0, START - performance.now()));
+  const go = () => setTimeout(() => ric(ok, 2000), Math.max(0, START - performance.now()));
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 });
 // Each .riv is fetched once per app session and shared by every animation on screen.
@@ -28,7 +28,7 @@ export const rivBytes = () => rivFile("fuego");
 /** The quiet moment after the start. Whoever is off screen again by then (the loading page, most of the time) asks for
  *  nothing: no 3.7 MB of runtime and drawings, and no second of work on a mid phone, for a picture nobody sees. */
 let quiet: Promise<void> | null = null;
-const wanted = (alive: () => boolean) => (quiet ??= idle()).then(() => { if (!alive()) throw new Error("gone"); });
+const wanted = (alive: () => boolean) => (quiet ??= idle()).then(() => new Promise<void>((ok) => ric(ok, 800))).then(() => { if (!alive()) throw new Error("gone"); });
 
 /** The small UI file is read into Rive once per app session and shared by every small animation (earlier each one
  *  copied and parsed the whole file: 32 copies on a recipe with 20 steps). They all draw through Rive's one
