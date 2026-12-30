@@ -5,7 +5,7 @@ export interface News { id: string; date: string; items: [title: string, text: s
 export const NEWS: News[] = [
   { id: "2027-01-3.6", date: "January 2027", items: [
     ["Put recipes in folders", "Christmas menu, staff meal, Sundays: open a recipe, tap More, then Put in a folder. A folder prints as one card book.", "#recipes-fav"],
-    ["A recipe from any web page", "Paste the address of a recipe page, or share the page to Toquebook. Ingredients come in with their amounts, ready to scale.", "#import"],
+    ["Recipes from the web", "Paste the address of a recipe page, or share the page to Toquebook. Ingredients come in with their amounts, ready to scale.", "#import"],
     ["Hands full? Listen", "In cook mode tap the speaker: every step is read aloud with its amounts, and each one can be ticked off.", "#recipes"],
   ] },
   { id: "2026-12-year", date: "December 2026", items: [
