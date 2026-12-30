@@ -416,6 +416,7 @@
   .kw > :global(dl) { padding: 0 14px 14px; }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2px; }
   .steps li { counter-increment: s; display: flex; gap: 16px; padding: 12px 6px; border-radius: var(--r-m); cursor: pointer; font-size: 15.5px; line-height: 1.6; transition: background .15s; }
+  .steps li > :global(span) { min-width: 0; } .steps, .facts p, .ing li > button > span { overflow-wrap: anywhere; }
   .steps li:active { background: var(--sunk); }
   .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); box-shadow: var(--sh-1); display: grid; place-items: center; font: 600 14px var(--f-display); margin-top: 0; transition: background .2s, color .2s; }
   .steps li::before { background: var(--sunk); box-shadow: none; }

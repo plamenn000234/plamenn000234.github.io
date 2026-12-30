@@ -47,7 +47,7 @@
   section { margin-bottom: 30px; } h2 { font-size: 24px; padding-bottom: 8px; box-shadow: inset 0 -1.5px 0 var(--ink); } ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; align-items: center; gap: 10px; box-shadow: inset 0 -1px 0 var(--line); } li a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 12px 0; color: var(--ink); }
   .im { flex: none; width: 64px; height: 64px; } .im img { display: block; width: 64px; height: 64px; object-fit: contain; filter: var(--dish-f); } .im.ph img { object-fit: cover; border-radius: var(--r-c); filter: none; }
-  .t { display: grid; gap: 2px; min-width: 0; } b { font: 600 17px/1.25 var(--f-display); } small { font-size: 14px; line-height: 1.4; color: var(--muted); } .good { color: var(--ok); font-weight: 600; } .nt { color: var(--ink-2); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  .t { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; overflow-wrap: anywhere; } b { font: 600 17px/1.25 var(--f-display); } small { font-size: 14px; line-height: 1.4; color: var(--muted); } .good { color: var(--ok); font-weight: 600; } .nt { color: var(--ink-2); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
   li button { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); }
   @media (min-width: 900px) { ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } }
 </style>

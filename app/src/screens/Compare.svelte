@@ -54,7 +54,7 @@
 <style>
   .hd { display: grid; gap: 8px; align-content: start; justify-items: start; min-width: 0; } .hd a { display: grid; gap: 2px; min-width: 0; color: var(--ink); } .hd b { font: 600 18px/1.2 var(--f-display); overflow-wrap: anywhere; } small { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
   .hd button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14.5px; font-weight: 600; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .lead { margin: 16px 0 10px; } .ch { margin: 8px 0 20px; } h2 { margin: 26px 0 0; padding-bottom: 8px; font-size: 22px; box-shadow: inset 0 -1.5px 0 var(--ink); }
+  .lead { margin: 16px 0 10px; } .ch { margin: 8px 0 20px; } h2, li span { overflow-wrap: anywhere; } h2 { margin: 26px 0 0; padding-bottom: 8px; font-size: 22px; box-shadow: inset 0 -1.5px 0 var(--ink); }
   .rows button { width: 100%; display: grid; gap: 2px; min-height: 56px; align-content: center; padding: 8px 0; border: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); color: var(--ink); text-align: left; } .rows b { font-size: 16px; }
   .fx { margin: 18px 0; box-shadow: inset 0 1px 0 var(--line); } .fx div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); } dt { grid-column: 1 / -1; font-size: 13px; color: var(--muted); } dd { margin: 0; font-size: 16px; font-weight: 600; }
   .sg { margin: 20px 0 -6px; } ul { list-style: none; margin: 0; padding: 0; } li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; box-shadow: inset 0 -1px 0 var(--line); font-size: 16px; } li b { font-weight: 500; white-space: nowrap; }

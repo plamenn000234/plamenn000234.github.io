@@ -2064,6 +2064,13 @@ await test("own folders: a recipe goes in a new folder, the folder opens, gets a
   await p.reload(); await p.goto(BASE + "#edit-uX"); await p.click("button:has-text('Delete')"); await p.click("button:has-text('Tap again')"); await p.waitForFunction(() => !JSON.parse(localStorage.getItem("bb-mine")).length); await p.goto(BASE + "#folder-f1"); await p.waitForSelector("h1:has-text('Soups')"); assert(/Soups\s*1$/.test((await p.locator(".tags a:has-text('Soups')").innerText()).trim()), "the deleted recipe is still counted"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a very long name without spaces does not stretch the screen", async () => {
+  const n = "a".repeat(90), L = { id: "1b695f7f", pax: null, mode: "plated", gpg: null, pre: null, k: 1 }, d = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const p = await page({ vp: { width: 360, height: 780 } }); await p.goto(BASE + "#tools"); await p.evaluate(([n, L, d]) => { const set = (k, v) => localStorage.setItem(k, JSON.stringify(v)); set("bb-order", { name: n, date: d, pax: 100, reserve: 0, sid: null, lines: [L] }); set("bb-mine", [{ id: "uX", name: n, N: 4, pg: 0, kcal: 0, diet: 0, algs: [], ing: [[n, 100]], steps: [n], st: n }]); set("bb-folders", [{ id: "f1", n: n.slice(0, 40), ids: ["uX"] }]); set("bb-diary", [{ k: "uX", d: "2026-12-28" }]); }, [n, L, d]); await p.reload();
+  for (const h of ["#today", "#kitchen", "#prep", "#folder-f1", "#r-uX", "#edit-uX", "#cook-uX", "#compare-uX,1b695f7f", "#diary", "#book-order"]) { await p.goto(BASE + h); await p.waitForTimeout(350); await noHScroll(p); }
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);

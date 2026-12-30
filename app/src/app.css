@@ -81,6 +81,8 @@ h1, h2 { font-family: var(--f-head); font-stretch: var(--head-w); font-weight: 7
 h1 { font: 800 46px/.98 var(--f-mark); font-stretch: var(--head-w); letter-spacing: -.015em; } h3 { font-size: 17px; } h4 { font-size: 15px; }
 p { margin: 0; text-wrap: pretty; } /* no lone word on the last line (impeccable straggler 13.12) */
 h1, h2, h3 { text-wrap: balance; }
+/* names people type themselves: a long one without spaces breaks inside the word instead of stretching the screen */
+main :is(h1, .ht h2, .th h2, .card.st h2, .eyebrow, .note, .back) { overflow-wrap: anywhere; } main :is(.th, .sub-h, .ht) > * { min-width: 0; }
 a { color: var(--accent); text-decoration: none; }
 /* a link inside running text is underlined, so it does not rely on colour alone (axe link-in-text-block) */
 :is(p, li) > a:not([class]) { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
