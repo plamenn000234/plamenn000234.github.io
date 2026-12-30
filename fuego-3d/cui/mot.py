@@ -14,7 +14,7 @@ TXT=dict(
  W2="A big flame burns on a gas burner next to the small candle whose flame now burns strong. "+FACE+CAN+"They look at each other, the big flame squints happily, stretches up and leans to the little one. ")
 END="Expressive cartoon acting, smooth natural motion, clear air."
 NEG="mouth, smile, lips, teeth, grin, open mouth, nose, arms, hands, legs, smoke, smoke trail, steam, string, text, blurry, low quality, plastic, glass, photo, jitter"
-def prep(n,first,W=480,H=832,blur=1.5):
+def prep(n,first,W=480,H=832,blur=1.2):
     d=f'/content/ctl/{n}'; m=d+'_m'
     for x in (d,m): shutil.rmtree(x,ignore_errors=True); os.makedirs(x)
     c=cv2.VideoCapture(f'in/{n}.mp4'); i=0
@@ -25,7 +25,7 @@ def prep(n,first,W=480,H=832,blur=1.5):
         else: g=cv2.GaussianBlur(cv2.cvtColor(cv2.resize(f,(W,H)),cv2.COLOR_BGR2GRAY),(0,0),blur); f=cv2.merge([g,g,g]); k=255
         cv2.imwrite(f'{d}/{i:04d}.png',f); cv2.imwrite(f'{m}/{i:04d}.png',np.full((H,W,3),k,np.uint8)); i+=1
     return i
-def clip(n,key,seed=5,first=None,strength=.9,cfg=2.5,steps=8,split=4,out=None):
+def clip(n,key,seed=5,first=None,strength=1.0,cfg=2.5,steps=8,split=4,out=None):
     shutil.copy(f'in/{key}','/root/ComfyUI/input/'+key); k=prep(n,first if first is not None else [cv2.imread(f'in/{key}')])
     g=vace(n,k,480,832,out or n,ref=key,strength=strength,seed=seed,prompt=STY+TXT[n]+END,steps=steps,split=split); g['15']['inputs']['cfg']=cfg; g['9']['inputs']['text']=NEG
     return do(g,out or n)
