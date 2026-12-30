@@ -1,1 +1,1 @@
-cui.py --job job_a.py,job_b.py --name m2
+cui.py --job job_e.py --name k5

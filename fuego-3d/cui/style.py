@@ -7,3 +7,11 @@ REST="The small candle is thick cream wax with one wide plain red diagonal strip
 CLOSE="A close shot of a small candle: thick cream wax with drips and one plain red diagonal stripe, its own living flame is painted with flowing brush strokes, golden core, orange body, crimson tip, with two big glossy dark brown eyes and two small eyebrows. Behind it a polished copper pot with painted warm reflections, cast iron grate, a night window painted with wide blue and violet strokes and a few stars, no moon. Clear air."
 
 CLOSE2=CLOSE+" On the left a glowing teardrop of the same painted fire floats in the air, without a face."
+
+PAINT3=("Repaint picture 1 in exactly the look of picture 2: a premium painterly 3D animated fairy-tale feature film. Sculpted three-dimensional forms with cinematic volumetric light, visible soft gouache brush strokes that follow the forms, crisp painted highlights, warm firelight against cool blue shadow. "
+"The background behind the pot is softly painted and slightly out of focus like in picture 2: smooth deep blue night sky, simple soft shapes of a night town with a few small warm lights, dark window bars. No scratchy or pixelated strokes. ")
+C3="A close shot of a small candle: thick cream wax with drips and one plain red diagonal stripe. Its own living flame is painted with flowing brush strokes, golden core, orange body, crimson tip, with %s and two small eyebrows; below the eyes only smooth bright fire. Behind it a large polished copper pot with soft painted warm reflections, cast iron grate. Clear air."
+EYES="two big glossy dark brown round eyes"
+SHUT="two closed eyes drawn as two simple thin dark curved lines"
+HAPPY="two happy closed eyes drawn as two simple thin dark upward arches"
+DROP=" On the left a glowing teardrop of the same painted fire floats in the air, pure fire, without a face and without a wick."
