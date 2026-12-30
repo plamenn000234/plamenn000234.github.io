@@ -2071,6 +2071,13 @@ await test("a very long name without spaces does not stretch the screen", async 
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("cook mode without network says the card did not load, not that it has no method", async () => {
+  const p = await page(); await p.route(/\/r\/[^/]+\.json/, (r) => r.abort());
+  await p.goto(BASE + "#cook-93af688b"); await p.reload(); await p.waitForTimeout(900);
+  const t = await p.locator("body").innerText();
+  assert(/Could not load this recipe/.test(t), "no load message: " + t.slice(0, 200)); assert(!/no method yet/.test(t), "blames the card");
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);

@@ -25,8 +25,8 @@
   const f = $derived(r ? p / r.N : 1);
   const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g) || (who.home ? vegPcs(n, g) : "")) : "");
   const note = $derived(noteOf(id));
-  let d = $state<Detail | null>(null), i = $state(0), showIng = $state(false), awake = $state(false);
-  $effect(() => { const rr = r; if (rr) detail(rr).then((x) => (d = x || { c: [] })).catch(() => (d = { c: [] })); });
+  let d = $state<Detail | null>(null), err = $state(false), i = $state(0), showIng = $state(false), awake = $state(false);
+  $effect(() => { const rr = r; if (rr) detail(rr).then((x) => (d = x || { c: [] })).catch(() => (err = true)); });
   const uses = $derived(d ? cardUses(d.c) : []);
   const steps = $derived(d ? d.c.flatMap((c, n) => stepsIn(d, c).map((s, k) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", s, use: uses[n][k]?.use ?? [], rest: uses[n][k]?.rest ?? [], c, k }))) : []);
   const ings = $derived(d ? d.c.flatMap((c) => c[2].map((x) => ({ comp: d!.c.length > 1 ? headIn(d, c) : "", n: x[0], q: x[1] }))) : []);
@@ -83,7 +83,8 @@
     {#if voice.can}<button class="ib" class:on={voice.on} aria-pressed={voice.on} aria-label={tx("Read the steps aloud")} onclick={() => voice.toggle()}><Icon name="voice" size={20} /></button>{/if}
     <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label={tx("Ingredients")} onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
-  {#if !d}<p class="wait">{tx("Loading…")}</p>
+  {#if err && !d}<p class="wait" role="alert">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
+  {:else if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
     <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>
       <ul>{#each ings as x}<li><span>{pn(x.n)}{#if x.comp}<small>{partOf(x.comp, p !== r.N)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
