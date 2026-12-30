@@ -1,0 +1,7 @@
+KEEP="Keep the composition, the camera, every object and both characters in exactly the same positions, sizes, poses and with the same gaze. "
+PAINT=("Repaint this frame as a finished frame of a modern painterly 3D animated feature film: three-dimensional characters and set with real volume and cinematic light, but every surface is covered with bold hand-painted brush strokes. "
+"Chunky confident dabs of thick opaque paint follow the form, crisp graphic edges, hard-edged painted shadow shapes, simplified storybook detail, broken colour with strokes of teal, violet and magenta in the shadows and orange and gold in the lights. "
+"Background painted looser with big flat brush strokes. High contrast, rich saturated colour, dramatic rim light. ")
+FIRE=("The big character is a living flame: layered bold brush strokes of white-gold core, yellow, orange and deep crimson edges, sharp calligraphic curling flame tongues with crisp painted tips, glowing from inside, casting warm painted light on the stove and pot. "
+"On the flame there are only two big glossy dark brown eyes and two eyebrows, below the eyes only smooth bright painted fire. It stands on a thin ring of small blue gas flames. ")
+REST="The small candle is thick cream wax with one plain red diagonal stripe, its own tiny flame has two dark eyes. Polished copper pot, cast iron grate, moonlit window with a night town, stars. No text, no smoke, no strings."
