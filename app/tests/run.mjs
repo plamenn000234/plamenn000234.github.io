@@ -797,6 +797,15 @@ await test("a link to the screen that is already open: the new search, portions 
   assert(!wrong.length, wrong.join("; ")); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a link that tidies its address leaves the next screen's address alone", async () => {
+  const p = await page(); await p.goto(BASE + "#challenge"); await ready(p); await p.waitForSelector(".qz li"); const wrong = [];
+  for (const [link, first] of [["#challenge?n=Ivan&w=2026-W53&s=9&t=10&c=bad", "#challenge"], ["#welcome?d=bad", "#tools"]]) for (const ms of [0, 15, 30, 45, 60, 80, 100, 130]) {
+    await p.evaluate(async ([link, first, ms]) => { const w = (t) => new Promise((r) => setTimeout(r, t)); location.hash = first; await w(350); location.hash = link; await w(ms); location.hash = "#blitz"; await w(500); }, [link, first, ms]);
+    const h = await p.evaluate(() => location.hash); if (h !== "#blitz") wrong.push(`${link} left after ${ms} ms: ${h}`);
+  }
+  assert(!wrong.length, wrong.join("; "));
+});
+
 await test("at home: a search in everyday words, in English and in Spanish", async () => {
   const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.reload(); await ready(p);
   await p.goto(BASE + "#recipes?q=air%20fryer%20chicken"); await p.waitForSelector(".hh:has-text('chicken')"); await p.waitForSelector("text=No recipe has all of these words"); assert(await p.locator(".list .row").count() > 10, "air fryer chicken");
