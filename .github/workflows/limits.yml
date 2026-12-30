@@ -1,0 +1,29 @@
+name: GPU limits
+# How much is left on Hugging Face and Modal. Run it before a render: change limits/run.txt and push.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['limits/run.txt']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with: {sparse-checkout: limits}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q modal==1.7.1 huggingface_hub
+      - name: Read the Modal token
+        continue-on-error: true
+        env: {S1: '${{ secrets.MODAL_TOKEN }}', S2: '${{ secrets.MODAL_2 }}'}
+        run: bash limits/auth.sh
+      - name: Check
+        env: {HF_TOKEN: '${{ secrets.HF_TOKEN }}'}
+        run: bash limits/check.sh
+      # The repository is public and Modal's output can name the account: a draft release, not the log
+      - name: Hand over
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release create "limits-$GITHUB_RUN_ID" out/limits.txt --draft --title "GPU limits $GITHUB_RUN_ID" --notes "Limits"
