@@ -8,3 +8,5 @@ export function ticked(t: Ticks | undefined, k: string, now: number): { done: bo
 export function toggle(t: Ticks | undefined, k: string, now: number): Ticks {
   const n = { ...t }; if (ticked(t, k, now).done) delete n[k]; else n[k] = now; return n;
 }
+/** An event whose day has passed gets a new date: it is cooked again, from the start. A date half typed (year 0202) is no date. */
+export const again = (was: string, date: string, today: string) => was > "2000" && was < today && date >= today;

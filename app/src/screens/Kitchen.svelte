@@ -11,9 +11,10 @@
   import AddDish from "../ui/AddDish.svelte";
   import { replan } from "../core/remind";
   import { menuBalance } from "../core/balance";
-  import { ord, orderTick, tickOrder, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supOf, setSup, supPhone } from "../core/kitchen.svelte";
+  import { ord, orderTick, tickOrder, clearTicks, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supOf, setSup, supPhone } from "../core/kitchen.svelte";
   import { orderPdf, orderCsv, mxPdf, svcPdf, orderDishes } from "../core/pdfs";
-  import { makePdf, saveFile, fileBase, fmtDay } from "../core/files";
+  import { makePdf, saveFile, fileBase, fmtDay, today } from "../core/files";
+  import { again } from "../core/ticks";
   import { byId, D, dishPic } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { fmtQ, fmtQU, wholeP } from "../core/util";
@@ -51,6 +52,8 @@
   }
   const STEPS = [["ev", "Event"], ["dishes", "Dishes"], ["shop", "Shopping"], ["", "Prep plan"], ["files", "Files"]];
   function goStep(id: string) { if (!id) return router.go("#prep"); document.getElementById("k-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  let was = "";
+  function dated() { if (again(was, o.date, today())) clearTicks(); if (o.date > "2000") was = o.date; upd(); }
   function newOrder() { ord.set(blankOrder()); toast.show(tx("New order")); }
 </script>
 <div class="page">
@@ -70,7 +73,7 @@
       <div class="kcols"><div class="kl">
       <section class="card pad ev" id="k-ev">
         <label class="tf"><span>{tx("Event or menu")}</span><input bind:value={o.name} oninput={upd} placeholder={tx("e.g. Saturday buffet")} /></label>
-        <label class="tf"><span>{tx("Date")}</span><input type="date" bind:value={o.date} oninput={upd} /></label>
+        <label class="tf"><span>{tx("Date")}</span><input type="date" bind:value={o.date} onfocus={() => (was = o.date)} oninput={dated} /></label>
         <Field label={tx("Guests")} bind:value={o.pax} /><Field label={tx("Reserve %")} bind:value={o.reserve} />
       </section>
       <section class="sec" id="k-dishes"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small><a class="sug" href="#menu-idea"><Icon name="shuffle" size={15} />{tx("Suggest a menu")}</a></div>

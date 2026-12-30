@@ -75,7 +75,7 @@
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
 {#snippet amount(u: Use)}{@const k = i + ":" + u.key}<li><button aria-pressed={ticks.has(k)} onclick={() => tick(k)}>{#if ticks.has(k)}<Icon name="check" size={16} />{/if}<span>{nameOf(u)}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b>{#if u.many}<small>{tx("in all")}</small>{/if}</button></li>{/snippet}
-{#if served}<Service dish={(r && rt(r)) || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; i = 0; }} />{/if}
+{#if served}<Service dish={(r && rt(r)) || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; ticks.clear(); i = 0; }} />{/if}
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>
     <button class="ib" aria-label={tx("Exit cook mode")} onclick={exit}><Icon name="close" size={20} /></button>

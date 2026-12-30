@@ -8,6 +8,7 @@
   import { D, MINE_SLUG, OTHER_SEC, mineList, mineSave, mineRemove, mineDraft, byId, detail, type Mine } from "../core/catalog";
   import { setNote, noteOf } from "../core/notes.svelte";
   import { photoDel } from "../core/photos";
+  import { foldersOf, putIn } from "../core/folders.svelte";
   import { ALG } from "../core/constants";
   import { fold } from "../core/util";
   import { favs, recent, ord } from "../core/kitchen.svelte";
@@ -58,7 +59,7 @@
     if (!u) return;
     if (!armDel) { armDel = true; setTimeout(() => (armDel = false), 3000); return; }
     mineRemove(u.id);
-    photoDel("dish:" + u.id).catch(() => {}); favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id));
+    photoDel("dish:" + u.id).catch(() => {}); favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id)); for (const f of foldersOf(u.id)) putIn(f.id, u.id);
     ord.v.lines = ord.v.lines.filter((l) => l.id !== u.id); ord.save();
     toast.show(tx("Recipe deleted"), "eightysix"); router.go("#c-" + MINE_SLUG);
   }

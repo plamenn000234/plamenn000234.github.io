@@ -73,6 +73,8 @@ export function course(r: Recipe): [string, number] {
 /** Is a line of the prep plan ("d", "s", "i" keys) or of the shopping ("b") done, and how much is missing when the guests changed. */
 export const orderTick = (k: string, q: number) => ticked(ord.v.done, k, q);
 export function tickOrder(k: string, q: number) { ord.v.done = toggle(ord.v.done, k, q); ord.save(); }
+/** Takes the ticks off: all of them, or those of the prep plan only (the shopping, "b", stays). */
+export function clearTicks(prep = false) { ord.v.done = prep ? Object.fromEntries(Object.entries(ord.v.done || {}).filter(([k]) => k[0] === "b")) : undefined; ord.save(); }
 export const inOrder = (id: string) => ord.v.lines.some((l) => l.id === id);
 export function addLine(id: string) {
   const r = byId.get(id); if (!r) return false;

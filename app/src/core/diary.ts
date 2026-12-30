@@ -7,7 +7,10 @@ export type Mark = 1 | 0 | -1;
 export interface Cooked { k: string; d: string; m?: Mark }
 const MAX = 400, DAY = /^\d{4}-\d\d-\d\d$/;
 
-export const cleanDiary = (x: unknown): Cooked[] => (Array.isArray(x) ? x : []).flatMap((e: any) => (typeof e?.k === "string" && DAY.test(e.d) ? [{ k: e.k, d: e.d, ...([1, 0, -1].includes(e.m) ? { m: e.m as Mark } : {}) }] : []));
+export function cleanDiary(x: unknown): Cooked[] {
+  const seen = new Set<string>();
+  return (Array.isArray(x) ? x : []).flatMap((e: any) => { const id = e?.k + "|" + e?.d; if (typeof e?.k !== "string" || !DAY.test(e.d) || seen.has(id)) return []; seen.add(id); return [{ k: e.k, d: e.d, ...([1, 0, -1].includes(e.m) ? { m: e.m as Mark } : {}) }]; });
+}
 /** One line for a dish and a day, however often its last step is ticked. */
 export const cooked = (l: Cooked[], k: string, d: string): Cooked[] => (l.some((e) => e.k === k && e.d === d) ? l : [{ k, d }, ...l].slice(0, MAX));
 export function history(l: Cooked[], k: string): { n: number; last: string; m: Mark | undefined } {

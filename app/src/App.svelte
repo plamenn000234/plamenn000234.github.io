@@ -66,6 +66,7 @@
     Admin: () => import("./screens/Admin.svelte"),
   };
   import { load } from "./core/catalog";
+  import { moveMerged } from "./core/moved";
   import { day, watchDay } from "./core/day.svelte";
   import { autoOffline } from "./core/offline";
   import { maybeAskReview } from "./core/review";
@@ -73,7 +74,7 @@
   import { track, cloud } from "./core/cloud.svelte";
   import { toast } from "./core/ui.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
-  load().then(() => { ready = true; setTimeout(autoOffline, 20e3); if (window.ChefsheetApp?.widget) import("./core/widgetSend").then((m) => m.startWidget()).catch(() => {}); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
+  load().then(() => { moveMerged(); ready = true; setTimeout(autoOffline, 20e3); if (window.ChefsheetApp?.widget) import("./core/widgetSend").then((m) => m.startWidget()).catch(() => {}); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
   watchDay();
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
@@ -148,7 +149,7 @@
   {:else if rt.view === "team"}{#key rt.arg}<Lazy load={L.Team} id={rt.arg} />{/key}
   {:else if rt.view === "board"}{#key rt.arg}<Lazy load={L.Board} id={rt.arg} />{/key}
   {:else if rt.view === "shared"}{#key rt.arg}<Lazy load={L.Shared} id={rt.arg} />{/key}
-  {:else if rt.view === "import"}<Lazy load={L.Import} />
+  {:else if rt.view === "import"}{#key rt.q.toString()}<Lazy load={L.Import} />{/key}
   {:else if rt.view === "station"}<Lazy load={L.Station} />
   {:else if rt.view === "chefpage"}<Lazy load={L.ChefPage} />
   {:else if rt.view === "book"}{#key rt.arg}<Lazy load={L.Book} src={rt.arg} />{/key}

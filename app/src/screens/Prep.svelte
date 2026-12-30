@@ -6,7 +6,7 @@
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { ord, orderTick, tickOrder } from "../core/kitchen.svelte";
+  import { ord, orderTick, tickOrder, clearTicks } from "../core/kitchen.svelte";
   import { byId, D } from "../core/catalog";
   import { part, partOf, fmtG } from "../core/util";
   import { prepData, semiNeeds, prepPdf, labelsPdf, type PrepItem } from "../core/pdfs";
@@ -24,6 +24,8 @@
   const days = $derived(([-2, -1, 0] as Day[]).map((d) => ({ d, tasks: plan.filter((x) => x.day === d) })).filter((x) => x.tasks.length));
   const isY = (n: string) => /^(cooked )?yield/i.test(n);
   const left = $derived(plan.filter((x) => !orderTick("d" + x.k, x.g).done).length);
+  let arm = $state(false);
+  function clear() { if (!arm) { arm = true; setTimeout(() => (arm = false), 3500); return; } arm = false; clearTicks(true); }
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
 </script>
 {#snippet box(on: boolean)}<i class="ck" class:on aria-hidden="true">{#if on}<Icon name="check" size={16} />{/if}</i>{/snippet}
@@ -35,7 +37,7 @@
   {:else}
     <div class="sub-h"><div><p class="eyebrow">{tx(o.name || "Order")} · {fmtDay(o.date) || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep plan")}</h1></div>
       <div class="acts"><Button icon="tool-label" onclick={() => makePdf("Labels_" + fileBase(o.name || "prep") + "_" + today() + ".pdf", labelsPdf)}>{tx("Labels")}</Button><Button kind="pri" icon="pdf" onclick={() => makePdf("Prep_List_" + base() + ".pdf", prepPdf)}>{tx("PDF")}</Button></div></div>
-    {#if plan.length && left < plan.length}<div class="pg" role="status"><i style:--w="{((plan.length - left) / plan.length) * 100}%"></i><span>{left ? tf("{0} of {1} tasks left", left, plan.length) : tx("The whole plan is done, chef.")}</span></div>{/if}
+    {#if plan.length && left < plan.length}<div class="pg" role="status"><i style:--w="{((plan.length - left) / plan.length) * 100}%"></i><span>{left ? tf("{0} of {1} tasks left", left, plan.length) : tx("The whole plan is done, chef.")}</span><button onclick={clear}>{tx(arm ? "Tap again to clear" : "Clear the ticks")}</button></div>{/if}
     <div class="segw"><Seg options={["By day", "By dish"]} value={view} onchange={(i) => (view = i)} /></div>
     <p class="note">{view === 0 ? tx("When to make each part, from the tech cards: long brines, stocks and overnight sets move earlier, the last part is finished on the day. Move tasks to suit your kitchen.") : tx("Tap a line to tick it off. Labels print on an A4 sheet of 14 (99 × 38 mm), with the use-by date from the storage note.")}</p>
     {#if !P}
@@ -91,7 +93,8 @@
   li.got button { color: var(--muted); text-decoration: line-through; }
   .yl { font-size: 13px; color: var(--muted); margin-top: 8px; font-style: italic; }
   .st { margin-top: 10px; }
-  .pg { display: grid; gap: 6px; margin: 0 0 14px; font-size: 14.5px; font-weight: 600; } .pg i { height: 6px; border-radius: 3px; background: linear-gradient(var(--ok) 0 0) 0 / var(--w) 100% no-repeat, var(--sunk); }
+  .pg button { min-height: 44px; margin: -10px 0; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .pg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0 0 14px; font-size: 14.5px; font-weight: 600; } .pg i { flex: 1 0 100%; height: 6px; border-radius: 3px; background: linear-gradient(var(--ok) 0 0) 0 / var(--w) 100% no-repeat, var(--sunk); }
   .segw { margin: 4px 0 8px; }
   .day h2 .dd { color: var(--muted); font-weight: 500; }
   .day li span { display: grid; gap: 2px; } .day li small { font-size: 12.5px; color: var(--muted); text-decoration: none; }

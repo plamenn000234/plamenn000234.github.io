@@ -57,6 +57,7 @@
   $effect(() => { if (!cooking) return; const off = keepAwake(); document.documentElement.classList.add("stepping"); return () => { off(); document.documentElement.classList.remove("stepping"); }; });
   const ticks = new SvelteSet<string>();
   const tick = (k: string) => { if (!ticks.delete(k)) ticks.add(k); };
+  const again = () => { ticks.clear(); st.set({ k: "", i: 0, t: 0 }); };
   // read aloud: the dish when there are several, the step, then its amounts
   const read = () => {
     if (!cur) return; const l = lang.v === "es" ? "es" : "en", h = list[cur.dish].h, c = cur;
@@ -104,10 +105,10 @@
     <section class="ticket hang st0"><div class="who"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="64" height="64" /><b>{loc(h.n, lang.v)}</b></div>
       {#if h.e}<h2>{tx(h.c ? "To serve" : "On the evening")}</h2><p class="big">{withUS(fill(loc(h.e, lang.v), list[0].p / BASE, lang.v))}</p>{/if}
       <p>{tx("What you keep goes in the fridge within 2 hours, in portions.")}</p>
-      <Button kind="pri" href="#h-{one}?p={list[0].p}">{tx("Back to the recipe")}</Button><button class="un" onclick={() => st.set({ k: "", i: 0, t: 0 })}>{tx("Start over")}</button></section>
+      <Button kind="pri" href="#h-{one}?p={list[0].p}">{tx("Back to the recipe")}</Button><button class="un" onclick={again}>{tx("Start over")}</button></section>
   {:else}
     <section class="ticket hang st0"><p>{tx("Cool the pots within 2 hours: spread the food in shallow boxes, lids off until it stops steaming.")}</p><p>{tx("Two days go in the fridge, later evenings in the freezer. Write the day on every box.")}</p>
-      <Button kind="pri" href="#week">{tx("Boxes and labels")}</Button><button class="un" onclick={() => st.set({ k: "", i: 0, t: 0 })}>{tx("Start over")}</button></section>
+      <Button kind="pri" href="#week">{tx("Boxes and labels")}</Button><button class="un" onclick={again}>{tx("Start over")}</button></section>
   {/if}
 
   <section class="sec"><div class="sec-h"><h2>{tx(cur ? "Coming up" : "Minute by minute")}</h2></div>

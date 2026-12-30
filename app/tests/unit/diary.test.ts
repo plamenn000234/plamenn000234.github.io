@@ -5,6 +5,7 @@ import type { Cooked } from "../../src/core/diary";
 const e = (k: string, d: string, m?: 1 | 0 | -1): Cooked => ({ k, d, ...(m === undefined ? {} : { m }) });
 
 describe("the diary page", () => {
+  it("a dish has one line a day, also in a copy put together by hand", () => { expect(cleanDiary([{ k: "a", d: "2026-12-29" }, { k: "a", d: "2026-12-29", m: 1 }, { k: "a", d: "2026-12-28" }])).toEqual([{ k: "a", d: "2026-12-29" }, { k: "a", d: "2026-12-28" }]); });
   const l = [{ k: "b", d: "2027-01-02" }, { k: "a", d: "2026-12-29", m: 1 as const }, { k: "b", d: "2026-12-30", m: 0 as const }];
   it("a wrong tap goes away, the other days stay", () => { expect(uncook(l, "b", "2027-01-02")).toEqual(l.slice(1)); expect(uncook(l, "x", "2027-01-02")).toEqual(l); });
   it("months from the newest, days from the newest", () => { expect(months(l).map((m) => [m.k, m.rows.map((r) => r.d)])).toEqual([["2027-01", ["2027-01-02"]], ["2026-12", ["2026-12-30", "2026-12-29"]]]); });
