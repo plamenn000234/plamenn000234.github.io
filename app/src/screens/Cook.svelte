@@ -146,4 +146,8 @@
   .cnote span, .cn span { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
   .cn { white-space: pre-wrap; box-shadow: inset 3px 0 0 var(--accent); }
   .wait { padding: 40px 24px; color: var(--muted); }
+  /* a phone on its side: the step and its amounts first, everything around them lower */
+  @media (max-height: 480px) and (orientation: landscape) {
+    header { padding: calc(var(--sat) + 4px) 16px 4px; } .step { padding: 14px 24px 12px; max-width: none; } .step .tx { font-size: 24px; } .nav { padding-top: 8px; max-width: none; } .nav button { height: 54px; }
+  }
 </style>

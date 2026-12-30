@@ -220,6 +220,11 @@ html.cooking .tbar { z-index: 55 !important; bottom: calc(var(--sab) + 96px) !im
 html.cooking body { overflow: hidden; }
 /* cooking a set step by step on a phone: the step has the whole screen, the way back is on the band and "Done" stays under the thumb */
 @media (max-width: 699px) { html.stepping nav.tabs, html.stepping header.top { display: none; } html.stepping .mast { padding-top: calc(var(--sat) + 14px); } }
+/* a phone on its side by the stove: the header is one line, so the step has the screen */
+@media (max-height: 480px) and (orientation: landscape) {
+  html.stepping nav.tabs, html.stepping header.top { display: none; } html.stepping main { padding-left: 0; }
+  html.stepping .mast { padding: calc(var(--sat) + 10px) 0 19px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; } html.stepping .mast h1 { font-size: 26px; } html.stepping .mast .bk { margin: -8px 0 -8px -4px; }
+}
 html.served .tbar { display: none !important; }
 /* phone keyboard open: no bottom tabs (App.svelte kbCheck), bars that sat above them drop to the edge */
 html.kb { --tabh: 0px; }

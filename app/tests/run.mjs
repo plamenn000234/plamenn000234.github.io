@@ -2102,6 +2102,17 @@ await test("big letters in the phone's settings (150% and 200%): no screen slide
   }
 });
 
+await test("cooking with the phone on its side: the step's text is on the screen above the button", async () => {
+  for (const vp of [{ width: 780, height: 360 }, { width: 640, height: 320 }]) {
+    const p = await page({ vp }); await p.goto(BASE + "#session-h:goulash?p=4"); await p.waitForSelector(".nowt .big"); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => { const g = document.createRange(); g.selectNodeContents(document.querySelector(".nowt .big")); const t = g.getBoundingClientRect(), a = document.querySelector(".nowt .ab").getBoundingClientRect(); return { top: t.top, line: t.top + 60, btn: a.top, end: a.bottom, h: innerHeight }; });
+    assert(r.line <= r.btn && r.end <= r.h + 1, `${vp.width}x${vp.height}: ` + JSON.stringify(r)); await noHScroll(p); await p.close();
+  }
+  const p = await page({ vp: { width: 780, height: 360 } }); await p.goto(BASE + "#cook-1b695f7f"); await p.waitForSelector(".cook .use button"); await p.waitForTimeout(300);
+  const [u, n] = await p.evaluate(() => [document.querySelector(".cook .use button").getBoundingClientRect().bottom, document.querySelector(".cook .nav").getBoundingClientRect().top]);
+  assert(u <= n, `the amounts end at ${u}, the buttons start at ${n}`);
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);

@@ -134,5 +134,8 @@
   .ab { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; margin: -6px -20px -22px; padding: 10px 20px calc(var(--sab) + 14px); background: var(--surface); box-shadow: 0 -1px 0 var(--line); } .ab :global(.btn.pri) { flex: 1 1 auto; min-width: 0; } .bs { flex: none; width: 54px; min-height: 54px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); }
   .hd1 { display: grid; gap: 8px; } @media (max-width: 699px) { .hd1 { grid-template-columns: minmax(0, auto) auto; align-items: baseline; justify-content: space-between; } .hd1 h1 { font-size: 40px; } .hd1 .note { text-align: right; } } .un { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; justify-self: start; } .nt { margin: -8px 0; }
   ol { max-width: 760px; } ol li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); } .t { font: 700 15px/1.5 var(--f-num); color: var(--muted); } ol b { font: 600 15.5px var(--f-display); } ol p { font-size: 15px; color: var(--ink-2); } ol small { display: block; margin-top: 2px; } .hh { color: var(--accent); }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .hd1 { display: flex; align-items: baseline; gap: 22px; } .nowt { padding-top: 26px; gap: 10px; max-width: none; } .who { margin: 0; } .who img { width: 40px; height: 40px; } .who b { font-size: 20px; } .ab { padding: 8px 20px calc(var(--sab) + 8px); } .ab :global(.btn), .bs { min-height: 48px; }
+  }
   @media (prefers-reduced-motion: reduce) { .nowt { animation: none; } }
 </style>
