@@ -1,0 +1,25 @@
+name: Fuego key frames on Hugging Face
+on:
+  push:
+    branches: [claude/project-thread-mwjwp2]
+    paths: ['fuego-3d/hf/jobs.json']
+permissions:
+  contents: write
+concurrency: fuego-key
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: {run: {working-directory: fuego-3d/hf}}
+    steps:
+      - uses: actions/checkout@v6
+        with: {sparse-checkout: fuego-3d/hf}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q gradio_client==2.7.2 huggingface_hub
+      - env: {HF_TOKEN: '${{ secrets.HF_TOKEN }}'}
+        run: python key.py
+      - name: Hand over as a draft release
+        if: ${{ !cancelled() }}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: tar cf key.tar out && gh release create "fuego-key-$GITHUB_RUN_ID" key.tar --draft --title "Fuego key $GITHUB_RUN_ID" --notes "Key frames"
