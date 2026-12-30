@@ -784,6 +784,19 @@ await test("at home: home dishes come first in every search, at work the library
   await p.goto(BASE + "#week"); await p.click(".al"); await p.waitForSelector("h1:has-text('All home dishes')"); await p.goto(BASE + "#today"); await p.goto(BASE + "#dinners?q=oats"); await p.waitForSelector(".seg button[aria-pressed='true']:has-text('Breakfast'), .seg [aria-checked='true']:has-text('Breakfast'), .page li:has-text('oats')"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("a link to the screen that is already open: the new search, portions and tab are taken", async () => {
+  const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.reload(); await ready(p);
+  const wrong = [], go = (h) => p.evaluate((x) => { location.hash = x; }, h);
+  const shows = async (from, to, what, fn, arg) => { await go(from); await p.waitForTimeout(700); await go(to); try { await p.waitForFunction(fn, arg, { timeout: 5000 }); } catch { wrong.push(`${from} -> ${to}: ${what}`); } };
+  await shows("#dinners", "#dinners?q=oats", "the search", () => document.querySelector("main input")?.value === "oats");
+  await shows("#dinners?q=oats", "#dinners?q=leek", "the next search", () => document.querySelector("main input")?.value === "leek");
+  await shows("#h-goulash?p=3", "#h-goulash?p=6", "portions of a home dish", () => document.querySelector("main .stp input")?.value === "6");
+  await shows("#r-1b695f7f?p=40", "#r-1b695f7f?p=80", "portions of a card", () => [...document.querySelectorAll("main input")].some((x) => x.value === "80"));
+  await go("#stock"); await p.click("main button.pri, main .ea button"); await p.waitForSelector("main .seg");
+  await shows("#stock", "#stock?t=waste", "the write-offs tab", () => document.querySelector("main .seg button:nth-child(2)")?.getAttribute("aria-pressed") === "true");
+  assert(!wrong.length, wrong.join("; ")); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("at home: a search in everyday words, in English and in Spanish", async () => {
   const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.reload(); await ready(p);
   await p.goto(BASE + "#recipes?q=air%20fryer%20chicken"); await p.waitForSelector(".hh:has-text('chicken')"); await p.waitForSelector("text=No recipe has all of these words"); assert(await p.locator(".list .row").count() > 10, "air fryer chicken");
@@ -2083,8 +2096,7 @@ await test("the diary leaves out a dish that is gone, and says so when nothing i
   await p.goto(BASE + "#diary"); await p.waitForSelector("h1:has-text('Cooking diary')"); // a reload in the same moment as the move can open the old address
   await p.reload(); await p.waitForSelector("section li");
   assert((await p.locator("main section h2").allInnerTexts()).join() === "December 2026", "an empty month is shown");
-  await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "uGone", d: "2026-11-02" }]))); await p.reload(); await p.waitForTimeout(900);
-  assert(/Nothing cooked yet/.test(await p.locator("main").innerText()), "an empty page");
+  await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "uGone", d: "2026-11-02" }]))); await p.reload(); await p.waitForSelector("main :text('Nothing cooked yet')");
 });
 
 await test("big letters in the phone's settings (150% and 200%): no screen slides sideways, the tab bar stays readable", async () => {
