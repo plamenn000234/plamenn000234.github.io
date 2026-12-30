@@ -2,15 +2,16 @@
 // Bindings: D1 database "chefsheet" as DB.
 // Variables (Settings > Variables and Secrets): GOOGLE_CLIENT_ID (text), ADMIN_EMAILS (text, comma separated),
 // ANTHROPIC_API_KEY (secret, only for photo import). Nothing secret lives in this file.
+// iPhone app: GOOGLE_IOS_CLIENT_ID (text); APPLE_TEAM_ID, APPLE_KEY_ID (text) + APPLE_KEY (secret, the Sign in with Apple .p8 file).
 // Triggers > Cron Triggers: "*/15 * * * *" for reminders (web push). The push key is made by the server itself.
 // Weekly digest (Monday 06:00 UTC), daily mail until DAILY_UNTIL, weekly database backup (Sunday 03:00 UTC):
 // Send email binding DIGEST + DIGEST_TO (text); optional CF_API_TOKEN (secret) + CF_ACCOUNT_ID for site visits.
 //
-// Accounts are optional: the app works without them. Signing in with Google gives a cloud copy,
+// Accounts are optional: the app works without them. Signing in with Google (or Apple, on iPhone) gives a cloud copy,
 // shared kitchens with roles, a live prep board and verifiable certificates.
 // Anonymous usage counts and error reports need no account and store no device or person id.
 
-const ORIGINS = ["https://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
+const ORIGINS = ["https://app.toquebook.app", "capacitor://app.toquebook.app", "https://toquebook.app", "https://plamenn000234.github.io", "https://appassets.androidplatform.net"];
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const LIMITS = { shares: 30, fixes: 20, reminders: 12, sync: 2_000_000, recipe: 60_000, board: 300, kitchens: 10, members: 60, posts: 20, certs: 30, imports: 10, text: 300, page: 300_000, pageCards: 12, skills: 160, classes: 20, students: 80, teachers: 5, guests: 30, lists: 20, listSize: 60_000 };
 const SESSION_DAYS = 180;
@@ -108,27 +109,63 @@ async function posthogProxy(req, env, url, h) {
   return new Response(await r.arrayBuffer(), { status: r.status, headers: { "Content-Type": r.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store", ...h } });
 }
 
-/* ---------- Google sign-in: verify the ID token (RS256) ---------- */
-let KEYS = null, KEYS_AT = 0;
-async function googleKeys(env, kid) {
-  // Google rotates its keys: a token signed with a key newer than our copy fetches the list again (at most once a minute)
-  if (KEYS && now() - KEYS_AT < 3600e3 && (!kid || KEYS.some((k) => k.kid === kid) || now() - KEYS_AT < 60e3)) return KEYS;
-  const r = await (env.FETCH || fetch)("https://www.googleapis.com/oauth2/v3/certs"); if (!r.ok) fail(502, "google_keys");
-  KEYS = (await r.json()).keys; KEYS_AT = now(); return KEYS;
+/* ---------- Google and Apple sign-in: verify the ID token (RS256) ---------- */
+const JWKS = new Map(); // key list address -> { keys, at }
+async function jwks(env, url, kid, err) {
+  // They rotate their keys: a token signed with a key newer than our copy fetches the list again (at most once a minute)
+  const c = JWKS.get(url), age = c ? now() - c.at : 0;
+  if (c && age < 3600e3 && (c.keys.some((k) => k.kid === kid) || age < 60e3)) return c.keys;
+  const r = await (env.FETCH || fetch)(url); if (!r.ok) fail(502, err);
+  const keys = (await r.json()).keys; JWKS.set(url, { keys, at: now() }); return keys;
 }
-async function verifyGoogle(token, env) {
-  if (env.DEV_AUTH === "1" && token.startsWith("dev:")) { const [, sub, email, name] = token.split(":"); return { sub: "dev-" + sub, email, name: name || email }; }
+/** the claims of an ID token, once its signature, audience, issuer and time are right */
+async function verifyIdToken(env, token, { url, err, aud, iss }) {
   const parts = String(token).split("."); if (parts.length !== 3) fail(401, "bad_token");
   let head, pl; try { head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))); pl = JSON.parse(new TextDecoder().decode(b64u(parts[1]))); } catch { fail(401, "bad_token"); }
-  const jwk = (await googleKeys(env, head.kid)).find((k) => k.kid === head.kid); if (!jwk || head.alg !== "RS256") fail(401, "bad_token");
+  const jwk = (await jwks(env, url, head.kid, err)).find((k) => k.kid === head.kid); if (!jwk || head.alg !== "RS256") fail(401, "bad_token");
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
   if (!ok) fail(401, "bad_token");
-  if (!env.GOOGLE_CLIENT_ID || pl.aud !== env.GOOGLE_CLIENT_ID) fail(401, "bad_audience");
-  if (!["accounts.google.com", "https://accounts.google.com"].includes(pl.iss)) fail(401, "bad_issuer");
-  if (pl.exp * 1000 < now() - 60e3) fail(401, "expired");
+  if (!pl.aud || !aud.includes(pl.aud)) fail(401, "bad_audience");
+  if (!iss.includes(pl.iss)) fail(401, "bad_issuer");
+  if (!(pl.exp * 1000 >= now() - 60e3)) fail(401, "expired");
+  if (!pl.sub) fail(401, "bad_token");
+  return pl;
+}
+const devToken = (token, env, who) => { if (env.DEV_AUTH !== "1" || !token.startsWith("dev:")) return null; const [, sub, email, name] = token.split(":"); return { sub: who + sub, email, name: name || email }; };
+async function verifyGoogle(token, env) {
+  const dev = devToken(token, env, "dev-"); if (dev) return dev;
+  const pl = await verifyIdToken(env, token, { url: "https://www.googleapis.com/oauth2/v3/certs", err: "google_keys",
+    aud: [env.GOOGLE_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID].filter(Boolean), iss: ["accounts.google.com", "https://accounts.google.com"] });
   if (!pl.email || pl.email_verified === false) fail(401, "no_email");
   return { sub: pl.sub, email: pl.email, name: pl.name || pl.email.split("@")[0] };
+}
+/** Sign in with Apple. The name is not in the token: the phone gets it once, at the first sign-in, and sends it along.
+    The email may be Apple's private relay address, or missing for some managed Apple accounts. */
+const APPLE_ID = "https://appleid.apple.com", APPLE_AUD = "app.toquebook"; // the bundle id of the iPhone app
+async function verifyApple(token, env, name) {
+  const dev = devToken(token, env, "apple:dev-"); if (dev) return { ...dev, name: name || dev.name };
+  const pl = await verifyIdToken(env, token, { url: APPLE_ID + "/auth/keys", err: "apple_keys", aud: [APPLE_AUD], iss: [APPLE_ID] });
+  const email = pl.email && String(pl.email_verified) === "true" ? pl.email : "";
+  return { sub: "apple:" + pl.sub, email, name: name || (email && !/@privaterelay\.appleid\.com$/i.test(email) ? email.split("@")[0] : "Chef") };
+}
+/* Apple asks for its own token to be revoked when an account is deleted. For that the one-time code of a sign-in is
+   exchanged for a refresh token, kept in "appletokens" until then. Without the key (APPLE_KEY) signing in still works. */
+const appleReady = (env) => !!(env.APPLE_TEAM_ID && env.APPLE_KEY_ID && env.APPLE_KEY);
+async function appleCall(env, path, params) {
+  const enc = (o) => b64e(new TextEncoder().encode(JSON.stringify(o))), t = Math.floor(now() / 1000);
+  const h = enc({ alg: "ES256", kid: env.APPLE_KEY_ID }) + "." + enc({ iss: env.APPLE_TEAM_ID, iat: t, exp: t + 300, aud: APPLE_ID, sub: APPLE_AUD });
+  const der = b64u(String(env.APPLE_KEY).replace(/-----[^-]+-----/g, "").replace(/\\n|\s/g, "").replace(/=+$/, ""));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(h)));
+  const r = await (env.FETCH || fetch)(APPLE_ID + path, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: APPLE_AUD, client_secret: h + "." + b64e(sig), ...params }).toString() });
+  if (!r.ok) throw new Error("apple " + path + " " + r.status + " " + str((await r.json().catch(() => ({}))).error, 60));
+  return path === "/auth/token" ? r.json() : null;
+}
+async function keepAppleToken(env, uid, code) {
+  const j = await appleCall(env, "/auth/token", { grant_type: "authorization_code", code });
+  if (j.refresh_token) await run(env, "INSERT INTO appletokens(uid, rt) VALUES (?1, ?2) ON CONFLICT(uid) DO UPDATE SET rt = ?2", uid, j.refresh_token);
 }
 
 /* ---------- database ---------- */
@@ -136,6 +173,7 @@ const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, sub TEXT UNIQUE NOT NULL, email TEXT NOT NULL, name TEXT NOT NULL, created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions (h TEXT PRIMARY KEY, uid TEXT NOT NULL, created INTEGER NOT NULL, seen INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS sessions_uid ON sessions(uid);
+CREATE TABLE IF NOT EXISTS appletokens (uid TEXT PRIMARY KEY, rt TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS sync (uid TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL, size INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS kitchens (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner TEXT NOT NULL, code TEXT UNIQUE NOT NULL, created INTEGER NOT NULL, rev INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS members (kid TEXT NOT NULL, uid TEXT NOT NULL, role TEXT NOT NULL, joined INTEGER NOT NULL, PRIMARY KEY (kid, uid));
@@ -421,7 +459,7 @@ export async function daily(env, t = now()) {
 /* ---------- weekly backup of the database to the owner's mailbox (Sunday 03:00 UTC) ---------- */
 // A copy outside Cloudflare: every table as JSON, gzipped, attached to one email. Session tokens are left out
 // (everyone simply signs in again after a restore). Restore: docs/HOW-IT-WORKS.md.
-const BACKUP_SKIP = new Set(["sessions", "slists"]);
+const BACKUP_SKIP = new Set(["sessions", "appletokens", "slists"]);
 const BACKUP_MAX = 20_000_000; // bytes of gzip; mail limit is about 25 MB
 export async function backupData(env) {
   const tables = (await all(env, "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")).map((r) => r.name)
@@ -555,7 +593,7 @@ async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/", m = req.method, seg = p.split("/").filter(Boolean);
   const body = async () => { if (m === "GET" || m === "DELETE") return {}; try { return (await req.json()) || {}; } catch { fail(400, "bad_json"); } };
 
-  if (p === "/") return { ok: true, service: "chefsheet-api", v: 3, google: env.GOOGLE_CLIENT_ID || "" };
+  if (p === "/") return { ok: true, service: "chefsheet-api", v: 3, google: env.GOOGLE_CLIENT_ID || "", googleIos: env.GOOGLE_IOS_CLIENT_ID || "" };
 
   /* anonymous usage counts: event names only, no ids */
   if (p === "/ev" && m === "POST") {
@@ -628,13 +666,16 @@ async function route(req, env, url, ctx) {
   }
 
   /* sign in and out */
-  if (p === "/auth/google" && m === "POST") {
-    const b = await body(), g = await verifyGoogle(str(b.credential, 4000), env);
+  if ((p === "/auth/google" || p === "/auth/apple") && m === "POST") {
+    const b = await body(), tok = str(b.credential, 4000), apple = p === "/auth/apple";
+    const g = apple ? await verifyApple(tok, env, str(b.name, 60)) : await verifyGoogle(tok, env);
     let u = await one(env, "SELECT id, email, name FROM users WHERE sub = ?1", g.sub);
     if (!u) { u = { id: rid(), email: g.email, name: str(g.name, 60) }; await run(env, "INSERT INTO users(id, sub, email, name, created) VALUES (?1, ?2, ?3, ?4, ?5)", u.id, g.sub, u.email, u.name, now()); }
-    else if (u.email !== g.email) await run(env, "UPDATE users SET email = ?1 WHERE id = ?2", g.email, u.id);
+    else if (g.email && u.email !== g.email) { u.email = g.email; await run(env, "UPDATE users SET email = ?1 WHERE id = ?2", g.email, u.id); }
+    const code = str(b.code, 2000);
+    if (apple && code && appleReady(env)) { try { await keepAppleToken(env, u.id, code); } catch (e) { reportWorkerError(env, ctx, e, { where: "apple-token" }); } }
     const t = rid(32); await run(env, "INSERT INTO sessions(h, uid, created, seen) VALUES (?1, ?2, ?3, ?3)", await sha(t), u.id, now());
-    return { token: t, user: { ...u, email: g.email } };
+    return { token: t, user: u };
   }
   const u = await auth(req, env, false);
   if (p === "/auth/logout" && m === "POST") { const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""); if (t) await run(env, "DELETE FROM sessions WHERE h = ?1", await sha(t)); return { ok: true }; }
@@ -803,11 +844,13 @@ async function route(req, env, url, ctx) {
   }
   if (p === "/me/page" && m === "DELETE") { await run(env, "DELETE FROM chefpages WHERE uid = ?1", u.id); await run(env, "DELETE FROM chefskills WHERE uid = ?1", u.id); return { ok: true }; }
   if (p === "/me" && m === "DELETE") {
-    // Deletes the account and everything it owns. Kitchens it owns go with it.
+    // Deletes the account and everything it owns. Kitchens it owns go with it. A failed call to Apple never stops the deletion.
+    const at = await one(env, "SELECT rt FROM appletokens WHERE uid = ?1", u.id);
+    if (at && appleReady(env)) { try { await appleCall(env, "/auth/revoke", { token: at.rt, token_type_hint: "refresh_token" }); } catch (e) { reportWorkerError(env, ctx, e, { where: "apple-revoke" }); } }
     for (const k of await all(env, "SELECT id FROM kitchens WHERE owner = ?1", u.id)) for (const t of ["members", "board", "krecipes", "korder", "kcards", "kreads"]) await run(env, `DELETE FROM ${t} WHERE kid = ?1`, k.id);
     await run(env, "DELETE FROM kitchens WHERE owner = ?1", u.id);
     for (const c of await all(env, "SELECT id FROM classes WHERE owner = ?1", u.id)) await dropClass(env, c.id);
-    for (const t of ["sessions", "sync", "syncmeta", "members", "kreads", "chefpages", "chefskills", "cmembers", "cteachers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
+    for (const t of ["sessions", "appletokens", "sync", "syncmeta", "members", "kreads", "chefpages", "chefskills", "cmembers", "cteachers", "certs", "community", "reports", "profiles", "scores", "shares"]) await run(env, `DELETE FROM ${t} WHERE uid = ?1`, u.id);
     await run(env, "DELETE FROM users WHERE id = ?1", u.id); return { ok: true };
   }
 

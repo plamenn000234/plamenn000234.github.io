@@ -1223,6 +1223,20 @@ async function signIn(p, who, name) {
   await p.evaluate((j) => localStorage.setItem("cs-account", JSON.stringify({ token: j.token, user: j.user, kitchens: [], syncAt: 0, auto: true, stats: true, team: true, asked: true })), j);
   return j;
 }
+await test("iPhone app: Sign in with Apple first, then Google; closing the sheet is quiet; the account can be deleted", async () => {
+  const p = await page(); await p.addInitScript((run) => {
+    window.closeSheet = true;
+    window.ChefsheetApp = { platform: "ios", ready() {}, appleSignIn: async () => { if (window.closeSheet) throw Object.assign(new Error("canceled"), { code: "canceled" }); return { identityToken: "dev:ap" + run + ":ap@example.com:x", authorizationCode: "c", name: "Ana Petrova" }; },
+      googleSignInIOS: async (id) => ({ idToken: "dev:gi" + run + ":gi@example.com:" + id }) };
+    document.addEventListener("readystatechange", () => document.documentElement.classList.add("ios-app"), { once: true });
+  }, RUN);
+  await p.goto(BASE + "#account"); await ready(p); await p.waitForSelector(".gbtn.apple"); assert((await p.locator(".g .gbtn").allInnerTexts()).join("|") === "Sign in with Apple|Sign in with Google", "buttons");
+  if (SHOTS) for (const th of ["light", "dark"]) { await p.evaluate((t) => { document.documentElement.dataset.theme = t; }, th); await p.screenshot({ path: SHOTS + "/ios-signin-" + th + ".png" }); }
+  await p.click(".gbtn.apple"); await p.waitForTimeout(300); assert(await p.locator("text=Something went wrong").count() === 0, "closing the sheet shows an error"); assert(await p.locator(".gbtn.apple").isEnabled(), "the button is stuck");
+  await p.evaluate(() => { window.closeSheet = false; }); await p.click(".gbtn.apple"); await p.waitForSelector(".who:has-text('Ana Petrova')");
+  await p.click("button:has-text('Delete account')"); await p.click("button:has-text('Tap again')"); await p.waitForSelector(".gbtn:has-text('Sign in with Google')");
+  await p.click(".gbtn:has-text('Sign in with Google')"); await p.waitForSelector(".who:has-text('dev-ios')"); assert(p.errors.length === 0, p.errors.join("; "));
+});
 await test("account: optional, cloud copy, kitchen with code, live prep board with roles", async () => {
   const p = await page(); await p.goto(BASE + "#settings-account"); await ready(p); await p.waitForSelector("text=Send anonymous usage counts");
   await p.click("a:has-text('Sign in')"); await p.waitForSelector("text=Sign in to keep your kitchen in the cloud");
@@ -2101,7 +2115,7 @@ await test("cook mode without network says the card did not load, not that it ha
 });
 
 await test("the diary leaves out a dish that is gone, and says so when nothing is left", async () => {
-  const p = await page(); await p.goto(BASE + "#tools"); await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "goulash", d: "2026-12-28" }, { k: "uGone", d: "2026-11-02" }])));
+  const p = await page(); await p.goto(BASE + "#tools"); await p.waitForSelector("h1"); await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "goulash", d: "2026-12-28" }, { k: "uGone", d: "2026-11-02" }])));
   await p.goto(BASE + "#diary"); await p.waitForSelector("h1:has-text('Cooking diary')"); // a reload in the same moment as the move can open the old address
   await p.reload(); await p.waitForSelector("section li");
   assert((await p.locator("main section h2").allInnerTexts()).join() === "December 2026", "an empty month is shown");

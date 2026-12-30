@@ -193,7 +193,7 @@
 @ Reheat covered in the sauce until 75 °C in the middle. Halve the peppers first, they heat faster. Serve with the sour cream. | Recalienta tapado en la salsa hasta 75 °C en el centro. Corta antes los pimientos por la mitad, se calientan más rápido. Sirve con la nata agria.
 + Bread | Pan
 
-=== borscht | a4711f09 | soup | Borscht with beef | Borsch con ternera
+=== borscht | a4711f09 | borscht | Borscht with beef | Borsch con ternera
 250 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
 300 | 2 | 3 | Beetroot, raw | Remolacha cruda | beetroot
 160 | ¼ small | 3 | White cabbage | Repollo blanco | white cabbage

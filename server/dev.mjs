@@ -15,7 +15,7 @@ export function d1() {
   // D1's batch: the statements one after another (D1 runs them in one transaction)
   return { prepare: (sql) => stmt(sql), batch: async (list) => { const out = []; for (const x of list) out.push(await x.run()); return out; } };
 }
-export function env(extra = {}) { return { DB: d1(), DEV_AUTH: "1", GOOGLE_CLIENT_ID: "dev", ADMIN_EMAILS: "admin@example.com", ...extra }; }
+export function env(extra = {}) { return { DB: d1(), DEV_AUTH: "1", GOOGLE_CLIENT_ID: "dev", GOOGLE_IOS_CLIENT_ID: "dev-ios", ADMIN_EMAILS: "admin@example.com", ...extra }; }
 
 export function serve(port = 8787, e = env()) {
   const srv = createServer(async (req, res) => {
