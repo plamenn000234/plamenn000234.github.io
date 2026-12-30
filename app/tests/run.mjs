@@ -2096,8 +2096,7 @@ await test("the diary leaves out a dish that is gone, and says so when nothing i
   const p = await page(); await p.goto(BASE + "#tools"); await p.waitForSelector("h1"); /* the app has started: leaving in the same moment as its first replaceState loses the new address */ await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "goulash", d: "2026-12-28" }, { k: "uGone", d: "2026-11-02" }])));
   await p.goto(BASE + "#diary"); await p.reload(); await p.waitForSelector("section li");
   assert((await p.locator("main section h2").allInnerTexts()).join() === "December 2026", "an empty month is shown");
-  await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "uGone", d: "2026-11-02" }]))); await p.reload(); await p.waitForTimeout(900);
-  assert(/Nothing cooked yet/.test(await p.locator("main").innerText()), "an empty page");
+  await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "uGone", d: "2026-11-02" }]))); await p.reload(); await p.waitForSelector("main :text('Nothing cooked yet')");
 });
 
 await test("big letters in the phone's settings (150% and 200%): no screen slides sideways, the tab bar stays readable", async () => {
