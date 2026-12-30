@@ -35,3 +35,19 @@ def tail(p,a):
         ok,f=c.read()
         if not ok: return L[a:]
         L.append(f)
+def clip2(n,keys,ref,rng=None,seed=5,cfg=2.5,out=None,txt=None):
+    """keys = {frame no.: picture}: several finished frames lead the look; rng = part of the control"""
+    out=out or n; shutil.copy('in/'+ref,'/root/ComfyUI/input/'+ref); d=f'/content/ctl/{out}'; m=d+'_m'
+    for x in (d,m): shutil.rmtree(x,ignore_errors=True); os.makedirs(x)
+    c=cv2.VideoCapture(f'in/{n}.mp4'); i=j=0
+    while True:
+        ok,f=c.read()
+        if not ok: break
+        if rng is None or rng[0]<=i<rng[1]:
+            if i in keys:
+                f=keys[i]; f=cv2.imread('in/'+f) if isinstance(f,str) else f; f=cv2.resize(f,(480,832),interpolation=cv2.INTER_AREA); k=0
+            else: g=cv2.GaussianBlur(cv2.cvtColor(cv2.resize(f,(480,832)),cv2.COLOR_BGR2GRAY),(0,0),1.2); f=cv2.merge([g,g,g]); k=255
+            cv2.imwrite(f'{d}/{j:04d}.png',f); cv2.imwrite(f'{m}/{j:04d}.png',np.full((832,480,3),k,np.uint8)); j+=1
+        i+=1
+    g=vace(out,j,480,832,out,ref=ref,strength=1.0,seed=seed,prompt=STY+(txt or TXT[n])+END,steps=8,split=4); g['15']['inputs']['cfg']=cfg; g['9']['inputs']['text']=NEG+', white eyes, eyelashes, scratchy background, posterized'
+    return do(g,out)
