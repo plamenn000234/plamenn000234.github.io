@@ -2093,7 +2093,7 @@ await test("cook mode without network says the card did not load, not that it ha
 });
 
 await test("the diary leaves out a dish that is gone, and says so when nothing is left", async () => {
-  const p = await page(); await p.goto(BASE + "#tools"); await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "goulash", d: "2026-12-28" }, { k: "uGone", d: "2026-11-02" }])));
+  const p = await page(); await p.goto(BASE + "#tools"); await p.waitForSelector("h1"); /* the app has started: leaving in the same moment as its first replaceState loses the new address */ await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "goulash", d: "2026-12-28" }, { k: "uGone", d: "2026-11-02" }])));
   await p.goto(BASE + "#diary"); await p.reload(); await p.waitForSelector("section li");
   assert((await p.locator("main section h2").allInnerTexts()).join() === "December 2026", "an empty month is shown");
   await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "uGone", d: "2026-11-02" }]))); await p.reload(); await p.waitForTimeout(900);
