@@ -120,7 +120,7 @@
 <style>
   .ea { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
   h1 i { font-style: normal; color: var(--fr-mute); font-size: .6em; }
-  .st0, .nowt { padding: 38px 20px 22px; display: grid; gap: 16px; max-width: 720px; } .nowt { animation: hang .28s var(--ease-out); }
+  .st0, .nowt { padding: 38px 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; } .nowt { animation: hang .28s var(--ease-out); }
   @keyframes hang { from { transform: translateY(-26px); } }
   ul, ol { list-style: none; margin: 0; padding: 0; } img { object-fit: contain; }
   .st0 li { display: flex; align-items: center; gap: 12px; padding: 4px 0; box-shadow: inset 0 -1px 0 var(--line); } .st0 li span { display: grid; } .st0 li b { font: 600 17px/1.25 var(--f-display); } small { color: var(--muted); font-size: 13.5px; } .st0 :global(.btn), .ab :global(.btn) { min-height: 54px; font-size: 16.5px; }
@@ -130,6 +130,7 @@
   .vo { margin-left: auto; flex: none; width: 46px; height: 46px; border: 0; border-radius: var(--r-c); display: grid; place-items: center; background: none; color: inherit; box-shadow: inset 0 0 0 1.5px var(--line); } .vo[aria-pressed="true"] { background: var(--tk-ink, #1C1F23); color: #fff; box-shadow: none; } .use b { white-space: nowrap; } .use small { font-weight: 500; }
   .heat { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
   /* the next step is always in reach: the row sticks to the bottom of the screen while the ticket is longer than it */
+  :global(html.bigtext) .ab { flex-wrap: wrap; }
   .ab { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; margin: -6px -20px -22px; padding: 10px 20px calc(var(--sab) + 14px); background: var(--surface); box-shadow: 0 -1px 0 var(--line); } .ab :global(.btn.pri) { flex: 1 1 auto; min-width: 0; } .bs { flex: none; width: 54px; min-height: 54px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); }
   .hd1 { display: grid; gap: 8px; } @media (max-width: 699px) { .hd1 { grid-template-columns: minmax(0, auto) auto; align-items: baseline; justify-content: space-between; } .hd1 h1 { font-size: 40px; } .hd1 .note { text-align: right; } } .un { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; justify-self: start; } .nt { margin: -8px 0; }
   ol { max-width: 760px; } ol li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); } .t { font: 700 15px/1.5 var(--f-num); color: var(--muted); } ol b { font: 600 15.5px var(--f-display); } ol p { font-size: 15px; color: var(--ink-2); } ol small { display: block; margin-top: 2px; } .hh { color: var(--accent); }

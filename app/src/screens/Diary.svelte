@@ -20,7 +20,7 @@
     const h = home.d?.r[k], side = h ? null : home.bySlug(k)?.dish, d = h || side; if (d) return { n: loc(d.n, lang.v), href: "#h-" + d.k, img: `${ROOT}img/dish/${d.art}.webp` };
     const r = byId.get(k); return r ? { n: rt(r), href: "#r-" + r.id, img: dishImg(dishPic(r)) } : null;
   }
-  const M = $derived(months(diary.v)), all = $derived(diary.v.filter((e) => home.d && what(e.k)));
+  const all = $derived(diary.v.filter((e) => home.d && what(e.k))), M = $derived(months(all));
   const different = $derived(new Set(all.map((e) => e.k)).size);
   let mine = $state.raw<Record<string, string>>({});
   $effect(() => { const ks = [...new Set(diary.v.map((e) => e.k))]; Promise.all(ks.map((k) => photoGet("dish:" + k).then((u) => [k, u] as const))).then((x) => { mine = Object.fromEntries(x.filter((y): y is [string, string] => !!y[1])); }); });
@@ -32,7 +32,7 @@
 <div class="page">
   <div class="mast"><a class="bk" href="#today"><Icon name="back" size={16} />{tx("Home")}</a><h1>{tx("Cooking diary")}</h1>
     {#if all.length}<p class="note">{all.length === 1 ? tx("Cooked 1 time, 1 dish.") : different === 1 ? tf("Cooked {0} times, 1 dish.", all.length) : tf("Cooked {0} times, {1} different dishes.", all.length, different)}</p>{/if}</div>
-  {#if !diary.v.length}
+  {#if !diary.v.length || (home.d && !all.length)}
     <Empty art="recipes" title={tx("Nothing cooked yet")}>{tx("Cook a dish step by step, or tap “I cooked it today” on its page. It shows up here with your photo and note.")}<div class="ea"><Button kind="pri" href="#dinners">{tx("All home dishes")}</Button></div></Empty>
   {:else if home.d}{void notes.v}
     <div class="tp"><Button small pressed={ed} onclick={() => (ed = !ed)}>{tx(ed ? "Done" : "Edit")}</Button></div>

@@ -48,6 +48,8 @@
 </div>
 <style>
   .set { display: grid; grid-template-columns: auto minmax(0, 190px); gap: 16px; align-items: end; justify-content: start; margin-top: 8px; --sunk: var(--fr-2); --raised: var(--fr); --sh-1: 0 0 0 0; color-scheme: dark; }
+  .set input { height: 46px; min-height: 46px; }
+  :global(html.bigtext) .set { grid-template-columns: minmax(0, 260px); gap: 10px; } :global(html.bigtext) .set :global(.stp) { justify-self: start; }
   @media (max-width: 345px) { .set { grid-template-columns: minmax(0, 190px); gap: 10px; } }
   .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--fr-ink); font-size: 15.5px; text-align: left; } .sum b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .first { margin-bottom: 14px; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (min-width: 994px) { .gr > :global(:nth-child(4)) { display: none; } }

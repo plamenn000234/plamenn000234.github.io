@@ -301,11 +301,11 @@ await test("a cook from before 2.6 (data still at the old address) gets it after
   check(/name="moved" value="true"/.test(p), "not marked as moved: " + p);
 });
 
-// The home role on five screens: real Android font, bars and WebView, one start per size. Every screen is measured
+// The home role on six screens: real Android font, bars and WebView, one start per size. Every screen is measured
 // (nothing wider than the screen, nothing under the bottom menu's edge) and photographed for a look.
 // The emulator caps a side at 1920 px (three times its own screen), so big screens are given in fewer pixels at a lower
 // density: 360 × 640, 411 × 890, 448 × 960, 800 × 1280 and 1280 × 800 in the app's own units.
-const DEVICES = [["small", "720x1280", 320, "1.3"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
+const DEVICES = [["small", "720x1280", 320, "1.3"], ["small-big-letters", "720x1280", 320, "1.5"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
 for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} device (${size}, letters ×${font}): the year, a set in the week, the list, a dish`, async () => {
   adb(`shell wm size ${size}`); adb(`shell wm density ${dpi}`); adb(`shell settings put system font_scale ${font}`); await sleep(2500);
   page = await connect(start()); await sleep(1000);
@@ -320,6 +320,8 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
     shot(`home-${name}-${n}.png`); return r;
   };
   const r = await see("year", "#year", ".mt li");
+  const tz = Number(await page.evaluate(() => document.documentElement.style.getPropertyValue("--tz")));
+  console.log(`     letters measured ×${tz}`); if (Math.abs(tz - Number(font)) > 0.1) bad.push(`letters ×${font} measured as ×${tz}`);
   // the page must fill the screen between the status bar and the navigation bar, not only a part of it
   const want = size.split("x")[1] * 160 / dpi, sees = () => adb("shell dumpsys input_method").match(/mInputShown=\w+/)?.[0];
   console.log(`     page ${r.w} × ${r.h} on a screen ${want.toFixed(0)} high, ${sees()}`);

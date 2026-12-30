@@ -9,7 +9,7 @@
 @font-face { font-family: "Toque Num"; src: url("/fonts/jetbrains-mono-700.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
 /* The wordmark keeps Archivo condensed (SIL OFL 1.1, see fonts/LICENSE.txt), the same letters as the site, the icon and the store graphics: Latin only, 32 KB */
 @font-face { font-family: "Toque Mark"; src: url("/fonts/archivo-cond-latin-wght.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
-:root {
+:root { --cap: min(1, 1.15 / var(--tz, 1)); /* letters in one-line places (tab bar, small tables) grow with the phone's setting, but not past 115% */
   --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
   /* steel and graphite */
   --bg: #EBEDEF; --surface: #F6F7F8; --raised: #FFFFFF; --sunk: #DFE2E5; --ink: #1A1C1F; --ink-2: #363A40; --muted: #5A5F66; --line: #CCD1D6; --line-2: #DDE0E4; --hair: rgba(26, 28, 31, .09);
@@ -109,6 +109,9 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .sec-h h2 { font-size: 24px; }
 .sec-h a, .sec-h small { font-size: 13px; }
+html.bigtext .btn { white-space: normal; padding-top: 8px; padding-bottom: 8px; min-width: 0; max-width: 100%; }
+html.bigtext .serial { flex-wrap: wrap; } html.bigtext .prog > * { min-width: 0; }
+html.bigtext .sec-h { flex-wrap: wrap; row-gap: 6px; } .sec-h > * { min-width: 0; }
 .sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 @media (min-width: 981px) { .page { padding-bottom: 48px; } }

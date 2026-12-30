@@ -44,7 +44,7 @@
   <div class="tx">{@render children?.()}</div>
 </div>
 <style>
-  .empty { text-align: center; padding: 20px 18px; display: grid; gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
+  .empty { text-align: center; padding: 20px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
   .empty :global(.scn) { width: 260px; height: 177px; max-width: 100%; margin: -12px 0 -6px; }
   .fz { width: 84px; height: 84px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--sunk); }
   .art { width: 120px; height: 120px; margin-bottom: 4px; animation: pop .5s var(--ease-out) both; }
@@ -61,5 +61,5 @@
   .thick { stroke-width: 6; }
   .plus { fill: none; stroke: var(--accent-ink); stroke-width: 2.6; stroke-linecap: round; }
   b { font-family: var(--f-display); font-size: 18px; color: var(--ink); font-weight: 600; }
-  .tx { max-width: 420px; }
+  .tx { max-width: 420px; min-width: 0; }
 </style>

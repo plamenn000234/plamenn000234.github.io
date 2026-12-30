@@ -13,7 +13,7 @@
 </div>
 <style>
 /* the result comes out like a printed ticket stub: thermal paper in every theme, mono figures, a torn edge (deep analysis 10.12 item 3) */
-.outs { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0; background: var(--ticket); color: var(--t-ink); border-radius: 3px 3px 0 0; border-top: 1px dashed var(--t-rule); box-shadow: var(--sh-t); margin-bottom: 8px; }
+.outs { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(120px * var(--tz, 1))), 1fr)); gap: 0; background: var(--ticket); color: var(--t-ink); border-radius: 3px 3px 0 0; border-top: 1px dashed var(--t-rule); box-shadow: var(--sh-t); margin-bottom: 8px; }
   .outs::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: radial-gradient(circle at 6px 8px, transparent 5px, var(--ticket) 5.5px) 0 0 / 12px 8px repeat-x; }
   .outs div { color: var(--t-ink); padding: 14px 18px 12px; display: grid; gap: 4px; min-width: 0; }
   .outs div + div { box-shadow: inset 1px 0 0 var(--t-line); }

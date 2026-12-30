@@ -20,7 +20,7 @@
   {:else if q.trim().length >= 2}<p class="note">{tx("Nothing found.")}</p>{/if}
 </div>
 <style>
-  .add { display: grid; gap: 8px; margin-bottom: 12px; }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 12px; }
   .box { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: var(--r-s); background: var(--sunk); color: var(--muted); }
   .box input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 12px 0; font-size: 16px; outline: none; color: var(--ink); }
   .box:focus-within { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }

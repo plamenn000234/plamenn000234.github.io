@@ -1860,9 +1860,9 @@ await test("cook mode reads a step aloud, ticks stay with the place, a tap on Ne
 });
 
 await test("a card merged into another one stays in favourites and folders under the new card", async () => {
-  const p = await page({ init: () => { if (localStorage.getItem("bb-folders")) return; localStorage.setItem("bb-favs", '["e9d18674","46d2f43a"]'); localStorage.setItem("bb-folders", '[{"id":"f1","n":"Old","ids":["e9d18674"]}]'); } });
+  const p = await page({ init: () => { if (localStorage.getItem("bb-folders")) return; localStorage.setItem("bb-favs", '["e9d18674","46d2f43a"]'); localStorage.setItem("bb-folders", '[{"id":"f1","n":"Old","ids":["e9d18674"]}]'); localStorage.setItem("bb-diary", '[{"k":"e9d18674","d":"2026-12-28","m":1}]'); } });
   await p.goto(BASE + "#folder-f1"); await p.waitForSelector(".list a[href^='#r-46d2f43a']", { timeout: 5000 }); await p.goto(BASE + "#recipes-fav"); await p.waitForSelector(".list a[href^='#r-46d2f43a']");
-  assert(await p.evaluate(() => localStorage.getItem("bb-favs")) === '["46d2f43a"]', "favourites: " + await p.evaluate(() => localStorage.getItem("bb-favs"))); assert(p.errors.length === 0, p.errors.join("; "));
+  assert(await p.evaluate(() => localStorage.getItem("bb-diary")) === '[{"k":"46d2f43a","d":"2026-12-28","m":1}]', "the diary keeps the old card"); assert(await p.evaluate(() => localStorage.getItem("bb-favs")) === '["46d2f43a"]', "favourites: " + await p.evaluate(() => localStorage.getItem("bb-favs"))); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
 await test("cooking a recipe again starts without the ticks of the last time", async () => {
@@ -2076,6 +2076,30 @@ await test("cook mode without network says the card did not load, not that it ha
   await p.goto(BASE + "#cook-93af688b"); await p.reload(); await p.waitForTimeout(900);
   const t = await p.locator("body").innerText();
   assert(/Could not load this recipe/.test(t), "no load message: " + t.slice(0, 200)); assert(!/no method yet/.test(t), "blames the card");
+});
+
+await test("the diary leaves out a dish that is gone, and says so when nothing is left", async () => {
+  const p = await page(); await p.goto(BASE + "#tools"); await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "goulash", d: "2026-12-28" }, { k: "uGone", d: "2026-11-02" }])));
+  await p.goto(BASE + "#diary"); await p.reload(); await p.waitForSelector("section li");
+  assert((await p.locator("main section h2").allInnerTexts()).join() === "December 2026", "an empty month is shown");
+  await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "uGone", d: "2026-11-02" }]))); await p.reload(); await p.waitForTimeout(900);
+  assert(/Nothing cooked yet/.test(await p.locator("main").innerText()), "an empty page");
+});
+
+await test("big letters in the phone's settings (150% and 200%): no screen slides sideways, the tab bar stays readable", async () => {
+  for (const [z, lang, role] of [[150, "es", "home"], [200, "en", "chef"], [200, "es", "home"]]) {
+    const c = await b.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage();
+    // the WebView draws all text bigger; the browser does the same with text-size-adjust
+    await p.addInitScript(([z, lang, role]) => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-role", JSON.stringify(role)); localStorage.setItem("cs-lang", lang);
+      new MutationObserver(() => { if (!document.head || document.getElementById("zz")) return; const s = document.createElement("style"); s.id = "zz"; s.textContent = `html{text-size-adjust:${z}% !important}`; document.head.append(s); }).observe(document, { childList: true, subtree: true }); }, [z, lang, role]);
+    for (const h of ["#today", "#week", "#recipes", "#h-goulash", "#r-1b695f7f", "#kitchen", "#prices", "#menu-idea", "#tools", "#tool-oven", "#tool-subs", "#session-h:goulash?p=4", "#learn"]) {
+      await p.goto(BASE + h); await p.waitForTimeout(500);
+      const w = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.style.getPropertyValue("--tz")]);
+      assert(w[1] === String(z / 100), `letters measured as ${w[1]}, not ${z / 100}`); assert(w[0] <= 361, `${h} at ${z}% (${lang}, ${role}) is ${w[0]} px wide`);
+    }
+    const cut = await p.evaluate(() => [...document.querySelectorAll("nav.tabs.bottom a")].filter((a) => { const g = document.createRange(); g.selectNodeContents(a); const r = g.getBoundingClientRect(), q = a.getBoundingClientRect(); return r.bottom > q.bottom + 1 || r.right > q.right + 4; }).map((a) => a.textContent.trim()));
+    assert(!cut.length, `cut in the tab bar at ${z}% (${lang}): ${cut}`); await c.close();
+  }
 });
 
 await b.close();
