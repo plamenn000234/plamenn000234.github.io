@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="share_recipe">Añadir a Toquebook</string>
+    <string name="short_week">Mi semana</string>
+    <string name="short_list">Lista de la compra</string>
+    <string name="short_find">Buscar receta</string>
+    <string name="widget_none">Abre la app para ver aquí tus cenas</string>
+    <string name="widget_about">Qué hay hoy de cena y qué falta por comprar</string>
+    <string name="widget_x_head">Hoy</string>
+    <string name="widget_x_dish">Goulash de ternera</string>
+    <string name="widget_x_sub">Listo en la nevera</string>
+    <string name="widget_x_left">5 por comprar</string>
+    <string name="widget_x_items">Cebollas 600 g, pimientos rojos, nata agria</string>
+</resources>

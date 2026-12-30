@@ -2,7 +2,7 @@
 
 %% family | Family favourites | Los favoritos de casa | Bolognese, a chicken pie and tomato soup | Boloñesa, pastel de pollo y crema de tomate
 
-=== bolognese | 54882454 | pasta | Spaghetti bolognese | Espaguetis a la boloñesa
+=== bolognese | 54882454 | bolognese | Spaghetti bolognese | Espaguetis a la boloñesa
 400 | | 0 | Beef mince | Carne picada de ternera
 120 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -21,8 +21,9 @@
 > 4+0 5,6 | Add the chopped garlic for 1 minute, then the tomato paste for 3 minutes. | Añade el ajo picado 1 minuto, después el concentrado de tomate 3 minutos.
 > 3+75 7,8,9,11 | Return the meat. Add the tomatoes, stock, oregano and salt. Simmer for 1 hour 15 minutes, until thick. Stir now and then. | Vuelve a poner la carne. Añade el tomate, el caldo, el orégano y la sal. Cuece a fuego lento 1 hora y 15 minutos, hasta que espese. Remueve de vez en cuando.
 @ Reheat the sauce until steaming. Boil the spaghetti fresh, it takes about 9 minutes. Cheese on top. | Recalienta la salsa hasta que humee. Cuece los espaguetis en el momento, unos 9 minutos. Queso por encima.
+! For a deeper taste use red wine for the stock. Wine contains sulphites. | Para un sabor más profundo, usa vino tinto en lugar del caldo. El vino contiene sulfitos.
 
-=== chickenpie | 1cba14a8 | pan | Chicken and leek pie with sweet potato | Pastel de pollo y puerro con boniato
+=== chickenpie | 1cba14a8 | chickenpie | Chicken and leek pie with sweet potato | Pastel de pollo y puerro con boniato
 640 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 400 | 400 ml | 7 | Chicken stock | Caldo de pollo
 55 | | 2 | Butter | Mantequilla
@@ -41,13 +42,13 @@
 > 9+10 ~ 3,4,5 | Slice the leeks and mushrooms. Cook them in half the butter for 10 minutes. | Corta los puerros y los champiñones en láminas. Cocínalos en la mitad de la mantequilla 10 minutos.
 > 6+10 6,7,2 | Stir the flour into the leeks for 1 minute. Pour in the stock and milk little by little and simmer for 10 minutes, until thick. | Incorpora la harina a los puerros 1 minuto. Vierte el caldo y la leche poco a poco y cuece a fuego lento 10 minutos, hasta que espese.
 > 6+0 1,8,9,12 | Dice the chicken. Stir it into the sauce with the mustard, chopped tarragon and two thirds of the salt. | Corta el pollo en dados. Mézclalo con la salsa, la mostaza, el estragón picado y dos tercios de la sal.
-> 4+0 3,11,12 | Mash the sweet potatoes with the rest of the butter, the nutmeg and the rest of the salt. | Haz un puré con los boniatos, el resto de la mantequilla, la nuez moscada y el resto de la sal.
+> 6+0 3,11,12 | Put the sweet potatoes in a dry pan over low heat for 2 minutes, so that the steam goes. Mash them with the rest of the butter, the nutmeg and the rest of the salt. | Pon los boniatos en una olla seca a fuego bajo 2 minutos, para que se vaya el vapor. Haz un puré con el resto de la mantequilla, la nuez moscada y el resto de la sal.
 > 5+0 | Divide the filling between small ovenproof dishes, two portions in each, and spread the mash on top. | Reparte el relleno en fuentes pequeñas aptas para horno, dos raciones en cada una, y extiende el puré por encima.
 > 1+15 o200 | Bake at 200 °C for 15 minutes, until hot in the middle and golden. | Hornea a 200 °C 15 minutos, hasta que esté caliente en el centro y dorado.
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. Boil the peas for 3 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos. Hierve los guisantes 3 minutos.
 ! Dijon mustard often contains sulphites. Check the label. | La mostaza de Dijon suele llevar sulfitos. Revisa la etiqueta.
 
-=== tomatosoup | b6c84e03 | soup | Roasted tomato and basil soup | Crema de tomate asado y albahaca
+=== tomatosoup | b6c84e03 | tomatosoup | Roasted tomato and basil soup | Crema de tomate asado y albahaca
 670 | 6 | 3 | Ripe tomatoes | Tomates maduros | tomatoes
 120 | 1 | 3 | Onion | Cebolla
 65 | 1 small | 3 | Carrot | Zanahoria
@@ -62,14 +63,14 @@
 > 5+25 o200 1,5,9,10 | Halve the tomatoes and toss them with two thirds of the oil, half the salt and the pepper. Roast at 200 °C for 25 minutes, until the edges brown. | Parte los tomates por la mitad y mézclalos con dos tercios del aceite, la mitad de la sal y la pimienta. Ásalos a 200 °C 25 minutos, hasta que se doren los bordes.
 > 8+8 ~ 2,3,4,5 | Dice the onion and carrot and slice the garlic. Cook them in the rest of the oil for 8 minutes. | Pica la cebolla y la zanahoria y lamina el ajo. Cocínalos en el resto del aceite 8 minutos.
 > 4+20 6,7 | Stir the tomato paste into the vegetables for 2 minutes. Add the roasted tomatoes with all their juice and the stock. Simmer for 20 minutes. | Incorpora el concentrado de tomate a las verduras y cocina 2 minutos. Añade los tomates asados con todo su jugo y el caldo. Cuece a fuego lento 20 minutos.
-> 4+0 8,9 | Blend until smooth. Season with the sugar and the rest of the salt. | Tritura hasta que quede fina. Ajusta con el azúcar y el resto de la sal.
+> 4+0 8,9 | Blend until smooth and add the rest of the salt. Taste, then add the sugar little by little: ripe summer tomatoes need less. | Tritura hasta que quede fina y añade el resto de la sal. Prueba y añade el azúcar poco a poco: los tomates maduros de verano necesitan menos.
 @ Reheat until steaming. Tear the basil over the bowl. | Recalienta hasta que humee. Trocea la albahaca sobre el plato.
 + Grilled cheese sandwiches or bread | Sándwiches de queso a la plancha o pan
 ! Vegetable stock often contains celery. Check the label. | El caldo de verduras suele llevar apio. Revisa la etiqueta.
 
 %% curry | Curry night | Noche de curri | Chicken curry, beef madras and yellow dal | Curri de pollo, ternera madrás y dal amarillo
 
-=== chickencurry | 64ff0b26 | handi | Chicken curry with coconut | Curri de pollo con coco
+=== chickencurry | 64ff0b26 | chickencurry | Chicken curry with coconut | Curri de pollo con coco
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 240 | 2 | 3 | Onions | Cebollas | onion
 15 | 3 clove | 3 | Garlic | Ajo
@@ -93,7 +94,7 @@
 + Rice, cooked fresh | Arroz recién hecho
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== madras | e41d63ef | potjie | Beef madras | Ternera madrás
+=== madras | e41d63ef | madras | Beef madras | Ternera madrás
 700 | | 0 | Beef chuck | Aguja de ternera
 200 | 2 small | 3 | Onions | Cebollas | onion
 12 | 2 clove | 3 | Garlic | Ajo
@@ -117,7 +118,7 @@
 + Rice or naan | Arroz o pan naan
 ! Some curry powders contain mustard. Naan adds gluten. | Algunos curris en polvo llevan mostaza. El pan naan añade gluten.
 
-=== dal | 940787f4 | hummus | Yellow dal with garlic and cumin | Dal amarillo con ajo y comino
+=== dal | 940787f4 | dal | Yellow dal with garlic and cumin | Dal amarillo con ajo y comino
 200 | | 5 | Yellow split lentils (moong or toor dal) | Lentejas amarillas partidas (moong o toor dal) | moong dal, dry
 75 | 1 small | 3 | Onion | Cebolla
 100 | 1 | 3 | Tomato | Tomate | tomatoes
@@ -132,7 +133,7 @@
 10 | 2 tsp e | 3 | Lemon juice | Zumo de limón
 8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
 > 2+30 1 | Rinse the lentils until the water runs clear. Soak them for 30 minutes and drain. | Enjuaga las lentejas hasta que el agua salga clara. Déjalas en remojo 30 minutos y escúrrelas.
-> 3+35 10,11 | Simmer the lentils with {750 ml} water and the turmeric for 35 minutes, until soft. Skim the foam. Whisk smooth and add the salt. | Cuece las lentejas a fuego lento con {750 ml} de agua y la cúrcuma 35 minutos, hasta que estén tiernas. Retira la espuma. Bate hasta que quede cremoso y añade la sal.
+> 3+35 10,11 | Simmer the lentils with {750 ml} water and the turmeric for 35 minutes, until soft. Toor dal takes longer, up to 1 hour. Skim the foam. Whisk smooth and add the salt. | Cuece las lentejas a fuego lento con {750 ml} de agua y la cúrcuma 35 minutos, hasta que estén tiernas. El toor dal tarda más, hasta 1 hora. Retira la espuma. Bate hasta que quede cremoso y añade la sal.
 > 10+0 ~ 2,5,6,3,7 | Chop the onion, ginger, chilli and tomato. Fry them in half the ghee for 8 minutes. | Pica la cebolla, el jengibre, el chile y el tomate. Fríelos en la mitad del ghee 8 minutos.
 > 1+5 | Stir the onion mix into the lentils and simmer for 5 minutes. | Mezcla el sofrito con las lentejas y cuece a fuego lento 5 minutos.
 > 4+0 7,8,4,9 | Heat the rest of the ghee. Let the cumin crackle, add the sliced garlic until golden, take it off the heat, add the chilli powder and pour it over the dal. | Calienta el resto del ghee. Deja que el comino crepite, añade el ajo laminado hasta que se dore, aparta del fuego, añade el chile en polvo y viértelo sobre el dal.
@@ -141,7 +142,7 @@
 
 %% winter | Slow winter stews | Guisos lentos de invierno | Beef and ale, pork with chorizo and beans, split pea soup | Ternera a la cerveza, cerdo con chorizo y alubias, crema de guisantes
 
-=== ale | 249b669f | potjie | Beef and ale stew | Guiso de ternera a la cerveza
+=== ale | 249b669f | ale | Beef and ale stew | Guiso de ternera a la cerveza
 880 | | 0 | Beef chuck | Aguja de ternera
 400 | 3 | 3 | Onions, medium | Cebollas medianas | onion
 330 | 1 bottle | 6 | Dark beer | Cerveza negra | dark beer +12
@@ -159,14 +160,14 @@
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 > 16+0 1,14,15,5,6,7 | Cut the beef into 5 cm pieces, season and dust with the flour. Brown it in batches in an ovenproof pot, in the oil and half the butter. Take it out. | Corta la carne en trozos de 5 cm, salpimienta y espolvorea con la harina. Dórala por tandas en una olla apta para horno, con el aceite y la mitad de la mantequilla. Retírala.
 > 6+20 2,6,8,9 | Slice the onions. Cook them slowly in the same pot with the rest of the butter for 20 minutes, until golden. Add the sugar and vinegar. | Corta las cebollas en láminas. Cocínalas despacio en la misma olla con el resto de la mantequilla 20 minutos, hasta que se doren. Añade el azúcar y el vinagre.
-> 5+150 o150 3,4,12,13,11,10 | Return the beef. Add the beer, stock and herbs. Spread the mustard on the bread and lay it on top. Cover and cook in the oven at 150 °C for 2½ hours, until tender. | Vuelve a poner la carne. Añade la cerveza, el caldo y las hierbas. Unta la mostaza en el pan y ponlo encima. Tapa y cocina en el horno a 150 °C 2 horas y media, hasta que esté tierna.
+> 5+150 o150 3,4,12,13,11,10 | Return the beef. Add the beer, stock and herbs. Spread the mustard on the bread and lay it on top. Cover and cook in the oven at 150 °C for 2½ hours, until a fork goes in easily. If it does not, give it 20 to 30 minutes more. | Vuelve a poner la carne. Añade la cerveza, el caldo y las hierbas. Unta la mostaza en el pan y ponlo encima. Tapa y cocina en el horno a 150 °C 2 horas y media, hasta que un tenedor entre sin esfuerzo. Si no entra, dale de 20 a 30 minutos más.
 > 3+0 | Stir the soft bread into the sauce. Take out the bay leaf and thyme and taste. | Deshaz el pan en la salsa. Retira el laurel y el tomillo y prueba.
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Chips or boiled potatoes | Patatas fritas o cocidas
 ! Gingerbread loaf can contain egg, milk or nuts. Check the label. | El pan de especias puede llevar huevo, leche o frutos secos. Revisa la etiqueta.
 
-=== porkbeans | d63226a4 | gyuvech | Spanish pork, chorizo and bean stew | Guiso de cerdo, chorizo y alubias
-320 | | 0 | Pork shoulder | Paleta de cerdo
+=== porkbeans | d63226a4 | porkbeans | Spanish pork, chorizo and bean stew | Guiso de cerdo, chorizo y alubias
+500 | | 0 | Pork shoulder | Paleta de cerdo
 80 | | 0 | Chorizo | Chorizo
 120 | 1 | 3 | Onion | Cebolla
 100 | 1 small | 3 | Red pepper | Pimiento rojo | red pepper
@@ -174,7 +175,7 @@
 6 | 2½ tsp p | 6 | Smoked paprika | Pimentón ahumado
 200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
 240 | 1 can d | 5 | White beans | Alubias blancas | white beans, cooked
-120 | 120 ml | 7 | Chicken stock | Caldo de pollo
+150 | 150 ml | 7 | Chicken stock | Caldo de pollo
 0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 6 | 1 tsp p | 6 | Salt | Sal
@@ -188,7 +189,7 @@
 + Crusty bread | Pan crujiente
 ! Check the chorizo label, some brands contain milk or gluten. | Revisa la etiqueta del chorizo, algunas marcas llevan leche o gluten.
 
-=== splitpea | fd405a0d | pot | Split pea and ham soup | Crema de guisantes secos y jamón
+=== splitpea | fd405a0d | splitpea | Split pea and ham soup | Crema de guisantes secos y jamón
 300 | | 5 | Green split peas | Guisantes verdes partidos | green split peas
 400 | 1 | 0 | Smoked ham hock | Codillo de cerdo ahumado | smoked ham hock
 100 | 1 small | 3 | Onion | Cebolla
@@ -200,16 +201,16 @@
 0.7 | ½ tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 80 | 2 slice | 5 | White bread | Pan blanco
-> 2+60 2 | Put the ham hock in {1.3 l} water and simmer for 1 hour. | Pon el codillo en {1.3 l} de agua y cuece a fuego lento 1 hora.
+> 5+90 2 | Cover the ham hock with cold water, bring it to the boil and pour the water away: this takes off extra salt. Add {1.4 l} fresh water, cover and simmer for 1½ hours. | Cubre el codillo con agua fría, llévalo a ebullición y tira el agua: así pierde el exceso de sal. Añade {1.4 l} de agua limpia, tapa y cuece a fuego lento 1 hora y media.
 > 9+0 ~ 3,4,5,6,7 | Dice the onion, carrot, celery and garlic. Cook them in half the butter for 8 minutes. | Pica la cebolla, la zanahoria, el apio y el ajo. Cocínalos en la mitad de la mantequilla 8 minutos.
-> 3+60 1,8,9 | Rinse the peas. Add them to the hock with the vegetables, bay leaf and thyme. Simmer for 1 hour, until the peas fall apart. | Enjuaga los guisantes. Añádelos al codillo con las verduras, el laurel y el tomillo. Cuece a fuego lento 1 hora, hasta que se deshagan.
+> 3+60 1,8,9 | Rinse the peas. Add them to the hock with the vegetables, bay leaf and thyme. Simmer for 1 hour, until the peas fall apart and the meat comes off the bone. Stir now and then. | Enjuaga los guisantes. Añádelos al codillo con las verduras, el laurel y el tomillo. Cuece a fuego lento 1 hora, hasta que se deshagan y la carne se suelte del hueso. Remueve de vez en cuando.
 > 4+10 ~ o180 11,7 | Dice the bread, toss it in the rest of the butter, melted, and bake at 180 °C for 10 minutes. Keep the croutons in a dry closed box. | Corta el pan en dados, mézclalo con el resto de la mantequilla derretida y hornéalo a 180 °C 10 minutos. Guarda los picatostes en un recipiente seco y cerrado.
 > 8+0 10 | Take out the hock and the bay leaf. Pull the meat off the bone and dice it. Blend half the soup, put the ham back and add the pepper. Salt only if it needs it. | Saca el codillo y el laurel. Separa la carne del hueso y córtala en dados. Tritura la mitad de la crema, devuelve la carne y añade la pimienta. Sal solo si hace falta.
 @ Reheat until steaming. It thickens in the fridge, so add a little water. Croutons go on in the bowl. | Recalienta hasta que humee. Espesa en la nevera, así que añade un poco de agua. Los picatostes se ponen en el plato.
 
 %% latin | Tacos and beans | Tacos y frijoles | Chicken tinga, Cuban beef and black bean soup | Tinga de pollo, ropa vieja y sopa de frijoles negros
 
-=== tinga | 96bf54ac | taco | Chicken tinga for tacos | Tinga de pollo para tacos
+=== tinga | 96bf54ac | tinga | Chicken tinga for tacos | Tinga de pollo para tacos
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 500 | 5 | 3 | Ripe tomatoes | Tomates maduros | tomatoes
 300 | 2 large | 3 | Onions | Cebollas | onion
@@ -224,7 +225,7 @@
 10 | 2 tsp | 3 | Lime juice | Zumo de lima
 > 2+20 1,6 | Simmer the chicken in the stock for 20 minutes, until 75 °C inside. Take it out and keep the stock. | Cuece el pollo en el caldo a fuego lento 20 minutos, hasta 75 °C por dentro. Sácalo y guarda el caldo.
 > 9+0 ~ 2,4 | Char the whole tomatoes and unpeeled garlic in a dry heavy pan until blistered. Peel the garlic. | Tuesta los tomates enteros y el ajo sin pelar en una sartén gruesa y seca hasta que se ampollen. Pela el ajo.
-> 4+0 5,6 | Blend the tomatoes, garlic and chipotle with half of the stock you kept. | Tritura los tomates, el ajo y el chipotle con la mitad del caldo reservado.
+> 4+0 5,6 | Blend the tomatoes, garlic and chipotle with half of the stock you kept. For children use half the chipotle. | Tritura los tomates, el ajo y el chipotle con la mitad del caldo reservado. Para niños, pon la mitad del chipotle.
 > 5+10 3,7 | Slice the onions and cook them in the oil for 10 minutes, until lightly golden. | Corta las cebollas en láminas y cocínalas en el aceite 10 minutos, hasta que se doren un poco.
 > 6+0 | Pour the sauce into the hot onions and fry for 5 minutes, until darker. | Vierte la salsa sobre la cebolla caliente y fríe 5 minutos, hasta que oscurezca.
 > 2+10 8,9,10,11 | Add the oregano, bay leaf, salt, sugar and a splash of stock. Simmer for 10 minutes. | Añade el orégano, el laurel, la sal, el azúcar y un chorrito de caldo. Cuece a fuego lento 10 minutos.
@@ -233,7 +234,7 @@
 + Corn tortillas, avocado, sour cream | Tortillas de maíz, aguacate, nata agria
 ! Check the labels of the stock and the chipotle. Sour cream adds milk. | Revisa las etiquetas del caldo y del chipotle. La nata agria añade leche.
 
-=== ropa | 7594ed8b | marinade | Cuban shredded beef | Ropa vieja
+=== ropa | 7594ed8b | ropa | Cuban shredded beef | Ropa vieja
 800 | | 0 | Beef flank or skirt | Falda de ternera | beef flank steak
 600 | 600 ml | 7 | Beef stock | Caldo de carne
 160 | 1 large | 3 | Onion | Cebolla
@@ -249,7 +250,7 @@
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 24 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 6 | 1 tsp p | 6 | Salt | Sal
-> 3+120 1,2,13 | Put the beef in the stock with the bay leaf. Cover and simmer very gently for 2 hours, until it pulls apart. | Pon la carne en el caldo con el laurel. Tapa y cuece a fuego muy suave 2 horas, hasta que se deshaga.
+> 3+150 1,2,13 | Put the beef in the stock with the bay leaf. Cover and simmer very gently for 2½ hours, until it pulls apart. | Pon la carne en el caldo con el laurel. Tapa y cuece a fuego muy suave 2 horas y media, hasta que se deshaga.
 > 8+8 ~ 3,4,5,6,14 | Slice the onion, both peppers and the garlic. Cook them in the oil for 8 minutes, without browning. | Corta en tiras la cebolla y los dos pimientos y lamina el ajo. Cocínalos en el aceite 8 minutos, sin que se doren.
 > 7+0 1 | Take out the beef and the bay leaf and pull the meat into thin strands with two forks. Keep the stock. | Saca la carne y el laurel y deshebra la carne en tiras finas con dos tenedores. Guarda el caldo.
 > 4+15 8,7,11,12 | Pour the wine over the vegetables and boil it down by half. Add the passata, cumin, oregano and {120 ml} of the stock. Simmer for 15 minutes. | Vierte el vino sobre las verduras y deja que se reduzca a la mitad. Añade el tomate, el comino, el orégano y {120 ml} del caldo. Cuece a fuego lento 15 minutos.
@@ -257,21 +258,23 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + White rice and black beans | Arroz blanco y frijoles negros
 
-=== blackbean | 7dbff2f0 | soup | Black bean soup with lime | Sopa de frijoles negros con lima
+=== blackbean | 7dbff2f0 | blackbean | Black bean soup with lime | Sopa de frijoles negros con lima
 480 | 2 can d | 5 | Black beans | Alubias negras (frijoles) | black beans, cooked
 100 | 1 | 3 | Onion | Cebolla
 80 | 1 small | 3 | Green pepper | Pimiento verde | green pepper
 8 | 2 clove | 3 | Garlic | Ajo
 20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
 2.5 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
+700 | 700 ml | 7 | Vegetable stock | Caldo de verduras
 0.8 | ¾ tsp p | 6 | Dried oregano | Orégano seco | oregano, dried
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
 8 | 1½ tsp p | 6 | Red wine vinegar | Vinagre de vino tinto
-5 | ¾ tsp p | 6 | Salt | Sal
+2 | ¼ tsp p | 6 | Salt | Sal
 60 | 4 tbsp e | 2 | Sour cream | Nata agria
 60 | 1 e | 3 | Lime | Lima
 8 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
-> 7+10 2,3,4,5,6,7 | Chop the onion, pepper and garlic. Cook them in the oil with the cumin and oregano for 10 minutes. | Pica la cebolla, el pimiento y el ajo. Cocínalos en el aceite con el comino y el orégano 10 minutos.
-> 3+20 1,8 | Add the rinsed beans, {700 ml} water and the bay leaf. Simmer for 20 minutes. | Añade los frijoles enjuagados, {700 ml} de agua y el laurel. Cuece a fuego lento 20 minutos.
-> 4+0 9,10 | Take out the bay leaf. Blend half the soup and stir it back in. Add the vinegar and salt and taste. | Retira el laurel. Tritura la mitad de la sopa y vuelve a mezclarla. Añade el vinagre y la sal y prueba.
+> 7+10 2,3,4,5,6,8 | Chop the onion, pepper and garlic. Cook them in the oil with the cumin and oregano for 10 minutes. | Pica la cebolla, el pimiento y el ajo. Cocínalos en el aceite con el comino y el orégano 10 minutos.
+> 3+20 1,7,9 | Add the rinsed beans, the stock and the bay leaf. Simmer for 20 minutes. | Añade los frijoles enjuagados, el caldo y el laurel. Cuece a fuego lento 20 minutos.
+> 4+0 10,11 | Take out the bay leaf. Blend half the soup and stir it back in. Add the vinegar and taste before you add the salt. | Retira el laurel. Tritura la mitad de la sopa y vuelve a mezclarla. Añade el vinagre y prueba antes de poner la sal.
 @ Reheat until steaming. A spoon of sour cream, lime and coriander go on in the bowl. | Recalienta hasta que humee. Una cucharada de nata agria, lima y cilantro se ponen en el plato.
+! Vegetable stock often contains celery. Check the label. | El caldo de verduras suele llevar apio. Revisa la etiqueta.

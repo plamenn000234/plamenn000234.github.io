@@ -95,7 +95,7 @@
 
 %% @sweet
 
-=== carrotcake | 475b3e4a | cake | Carrot cake with cream cheese frosting | Tarta de zanahoria con crema de queso
+=== carrotcake | 475b3e4a | carrotcake | Carrot cake with cream cheese frosting | Tarta de zanahoria con crema de queso
 60 | 60 g p | 5 | Flour | Harina | wheat flour
 70 | 5 tbsp p | 5 | Sugar | Azúcar
 50 | 1 | 2 | Egg | Huevo | eggs

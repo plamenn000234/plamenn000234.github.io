@@ -341,6 +341,8 @@ export async function digestText(env, t = now()) {
     `Opens: ${n(ev, "open")}${ch(n(ev, "open"), n(evp, "open"))}`,
     `Screens: ${top("view:")}`, `Calculators: ${top("tool:")}`,
     `Files saved: ${files}`, `Cook mode finished: ${n(ev, "cook:done")}`, "",
+    "MY WEEK (cooks, each step counted once a week per device)",
+    `Opened ${n(ev, "mw:open")} > planned ${n(ev, "mw:plan")}${ch(n(ev, "mw:plan"), n(evp, "mw:plan"))} > bought ${n(ev, "mw:shop")} > cooked ${n(ev, "mw:cook")}; planned again after a cooked week ${n(ev, "mw:again")}`, "",
     "ACCOUNTS AND SHARING",
     `Accounts: ${users} (new this week: ${newUsers}), shared kitchens: ${kitchens}`,
     `Tech cards shared by link: ${shares}, community recipes posted: ${posts}`,
@@ -485,6 +487,69 @@ async function member(env, kid, uid, roles = ["owner", "chef", "cook"]) {
 }
 const touch = (env, kid) => run(env, "UPDATE kitchens SET rev = rev + 1 WHERE id = ?1", kid);
 
+/* ---------- recipe by link ----------
+   The person gives the address of a recipe page; the worker reads the recipe that the page itself publishes for search engines
+   (schema.org JSON-LD). No AI, nothing stored, no picture taken. The address is not written down anywhere. */
+const PAGE_MAX = 4e6;
+function pageUrl(v, base) {
+  let u; try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) || base ? v : "https://" + v, base); } catch { return null; }
+  // public web addresses only: a name with a dot, the usual ports, no sign-in inside the address
+  if (!/^https?:$/.test(u.protocol) || u.port || u.username || u.password) return null;
+  if (!/^(?:[a-z0-9_-]+\.)+[a-z][a-z0-9-]*[a-z0-9]\.?$/i.test(u.hostname) || /(?:^|\.)(?:local|localhost|internal|intranet|lan|home|corp|test|arpa|onion)\.?$/i.test(u.hostname)) return null;
+  u.hash = ""; return u;
+}
+async function pageText(u) {
+  const stop = AbortSignal.timeout(9000);
+  for (let hop = 0; hop < 5; hop++) {
+    let r; try { r = await fetch(u.href, { redirect: "manual", signal: stop, headers: { Accept: "text/html,application/xhtml+xml", "Accept-Language": "en,es;q=0.8", "User-Agent": "Mozilla/5.0 (compatible; ToquebookRecipe/1.0; +https://toquebook.app)" } }); } catch { fail(502, "page_refused"); }
+    if (r.status >= 300 && r.status < 400 && r.headers.get("Location")) { u = pageUrl(r.headers.get("Location"), u.href); if (!u) fail(400, "bad_url"); continue; }
+    if (r.status === 404 || r.status === 410) fail(404, "page_missing");
+    if (!r.ok || !r.body) fail(502, "page_refused");
+    if (!/html|xml|text\/plain/i.test(r.headers.get("Content-Type") || "html")) fail(404, "no_recipe");
+    const rd = r.body.getReader(), parts = []; let n = 0;
+    try { for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; if (n > PAGE_MAX) { rd.cancel().catch(() => {}); break; } } } catch { fail(502, "page_refused"); }
+    const all = new Uint8Array(n); let at = 0; for (const x of parts) { all.set(x, at); at += x.length; }
+    const cs = /charset=["']?([\w-]+)/i.exec(r.headers.get("Content-Type") || "")?.[1] || "utf-8";
+    let dec; try { dec = new TextDecoder(cs); } catch { dec = new TextDecoder(); }
+    return [dec.decode(all), u.href];
+  }
+  fail(502, "page_refused");
+}
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", deg: "°", frac12: "½", frac14: "¼", frac34: "¾", ndash: "–", mdash: "–", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", hellip: "…", eacute: "é", egrave: "è", ntilde: "ñ", aacute: "á", iacute: "í", oacute: "ó", uacute: "ú", uuml: "ü", ouml: "ö", auml: "ä", ccedil: "ç", times: "×" };
+const unent = (s) => s.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|([a-z][a-z0-9]{1,8}));/gi, (m, d, h, n) => { if (n) return ENT[n] ?? ENT[n.toLowerCase()] ?? m; const c = d ? +d : parseInt(h, 16); return c > 8 && c < 0x110000 && !(c >= 0xd800 && c < 0xe000) ? String.fromCodePoint(c) : ""; });
+/** Plain text of a field: entities twice (sites encode them twice), tags out, a line break kept as \n. */
+const flat = (v) => unent(unent(String(v ?? ""))).replace(/<\s*(?:br|\/p|\/li|\/div)\b[^>]*>/gi, "\n").replace(/<[^>]*>/g, "").replace(/[^\S\n]+/g, " ").replace(/ ?\n[ \n]*/g, "\n").trim();
+const line = (v, max) => flat(v).replace(/\n/g, " ").slice(0, max);
+const arr = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]);
+function findRecipe(o, deep = 0) {
+  if (!o || typeof o !== "object" || deep > 8) return null;
+  if (Array.isArray(o)) { for (const x of o) { const r = findRecipe(x, deep + 1); if (r) return r; } return null; }
+  if (arr(o["@type"]).some((t) => /(?:^|[/:])Recipe$/i.test(String(t))) && (o.recipeIngredient || o.ingredients || o.recipeInstructions)) return o;
+  for (const k of ["@graph", "mainEntity", "mainEntityOfPage", "itemListElement", "item", "hasPart"]) { const r = findRecipe(o[k], deep + 1); if (r) return r; }
+  return null;
+}
+function steps(v, deep = 0) {
+  if (deep > 4) return [];
+  if (typeof v === "string") return flat(v).split("\n").map((x) => x.replace(/^\s*(?:step\s*)?\d{1,2}\s*[.):]\s+/i, "").trim()).filter(Boolean);
+  if (Array.isArray(v)) return v.flatMap((x) => steps(x, deep + 1));
+  if (!v || typeof v !== "object") return [];
+  if (v.itemListElement) return steps(v.itemListElement, deep + 1);
+  const t = line(v.text || v.description || v.name, 1500); return t ? [t] : [];
+}
+export function recipeOf(html) {
+  for (const m of html.matchAll(/<script\b[^>]*\btype\s*=\s*["']?application\/ld\+json\b[^>]*>([\s\S]*?)<\/script\s*>/gi)) {
+    const raw = m[1].replace(/^\s*(?:<!--|\/\/<!\[CDATA\[|<!\[CDATA\[)|(?:-->|\/\/\]\]>|\]\]>)\s*$/g, "").trim(); let j;
+    // eslint-disable-next-line no-control-regex
+    try { j = JSON.parse(raw); } catch { try { j = JSON.parse(raw.replace(/[\u0000-\u001f]+/g, (c) => (c.includes("\n") ? "\\n" : " ")).replace(/\\n(?=\s*["{}[\],:])/g, " ").replace(/,\s*(?=[}\]])/g, "")); } catch { continue; } }
+    const r = findRecipe(j); if (!r) continue;
+    const ys = arr(r.recipeYield ?? r.yield).map((x) => line(typeof x === "object" ? x?.value ?? "" : x, 60)).filter(Boolean);
+    const out = { name: line(r.name || r.headline, 140), y: ys.find((x) => /\D/.test(x)) || ys[0] || "", ing: arr(r.recipeIngredient || r.ingredients).flatMap((x) => flat(typeof x === "object" ? x?.name ?? "" : x).split("\n")).map((x) => x.trim().slice(0, 300)).filter(Boolean).slice(0, 100),
+      steps: steps(r.recipeInstructions).map((x) => x.slice(0, 1500)).slice(0, 80), by: line(arr(r.author).map((x) => (typeof x === "object" ? x?.name || "" : x)).filter(Boolean)[0] || "", 80) };
+    if (out.name && (out.ing.length || out.steps.length)) return out;
+  }
+  return null;
+}
+
 /* ---------- routes ---------- */
 async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/", m = req.method, seg = p.split("/").filter(Boolean);
@@ -502,6 +567,12 @@ async function route(req, env, url, ctx) {
     if (good.length) await env.DB.batch(good.map((ev) => env.DB.prepare("INSERT INTO stats(day, ev, v, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, ev, v) DO UPDATE SET n = n + 1").bind(day(), ev, v)));
     if (v !== "site" && !b.ph) forwardEvents(env, ctx, v, good); // the site, and apps with PostHog on board (ph: 1), send to PostHog themselves
     return { ok: true };
+  }
+  if (p === "/recipe" && m === "POST") {
+    if (tooMany(req, 30)) fail(429, "limit");
+    const u = pageUrl(str((await body()).url, 2000)); if (!u) fail(400, "bad_url");
+    const [html, at] = await pageText(u), r = recipeOf(html); if (!r) fail(404, "no_recipe");
+    return { ...r, url: at };
   }
   /* chef services enquiry from toquebook.app/services/: one email to the owner, reply goes to the sender; 40 a day in all */
   if (p === "/enquiry" && m === "POST") {

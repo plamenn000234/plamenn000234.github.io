@@ -2,7 +2,7 @@
 
 %% light | Light and fresh | Ligero y fresco | Turkey meatballs, chicken with vegetables and carrot soup | Albóndigas de pavo, pollo con verduras y crema de zanahoria
 
-=== turkeyballs | a8091421 | pan | Turkey meatballs in tomato sauce | Albóndigas de pavo en salsa de tomate
+=== turkeyballs | a8091421 | turkeyballs | Turkey meatballs in tomato sauce | Albóndigas de pavo en salsa de tomate
 450 | | 0 | Turkey mince | Carne picada de pavo
 160 | 1 large | 3 | Onion | Cebolla
 12 | 3 clove | 3 | Garlic | Ajo
@@ -23,7 +23,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice, pasta or a green salad | Arroz, pasta o ensalada verde
 
-=== chickenveg | adb1500b | gyuvech | Chicken and summer vegetable stew | Guiso de pollo con verduras
+=== chickenveg | adb1500b | chickenveg | Chicken and summer vegetable stew | Guiso de pollo con verduras
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 120 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -48,7 +48,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Bread, couscous or rice | Pan, cuscús o arroz
 
-=== carrotsoup | e3dafbb6 | soup | Carrot and ginger soup with coconut | Crema de zanahoria y jengibre con coco
+=== carrotsoup | e3dafbb6 | carrotsoup | Carrot and ginger soup with coconut | Crema de zanahoria y jengibre con coco
 700 | 7 | 3 | Carrots | Zanahorias | carrot
 120 | 1 | 3 | Onion | Cebolla
 24 | 6 cm | 3 | Ginger | Jengibre
@@ -67,7 +67,7 @@
 
 %% greek | Greek table | Mesa griega | Cumin meatballs, beef stifado and white bean soup | Albóndigas con comino, stifado de ternera y sopa de alubias
 
-=== soutzoukakia | 9ac35287 | marinade | Greek cumin meatballs in tomato sauce | Albóndigas griegas con comino en salsa de tomate
+=== soutzoukakia | 9ac35287 | soutzoukakia | Greek cumin meatballs in tomato sauce | Albóndigas griegas con comino en salsa de tomate
 480 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
 40 | 1 slice | 5 | White bread | Pan blanco
 40 | 40 ml | 6 | Red wine | Vino tinto
@@ -90,7 +90,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Rice or mashed potatoes | Arroz o puré de patatas
 
-=== stifado | ed94623f | potjie | Greek beef stew with small onions | Guiso griego de ternera con cebollitas
+=== stifado | ed94623f | stifado | Greek beef stew with small onions | Guiso griego de ternera con cebollitas
 700 | | 0 | Beef chuck | Aguja de ternera
 450 | | 3 | Shallots or small onions | Chalotas o cebollitas | shallots
 10 | 2 clove | 3 | Garlic | Ajo
@@ -113,7 +113,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Orzo, rice or mashed potatoes | Pasta orzo, arroz o puré de patatas
 
-=== fasolada | 59d3b6f4 | soup | Greek white bean soup | Sopa griega de alubias blancas
+=== fasolada | 59d3b6f4 | fasolada | Greek white bean soup | Sopa griega de alubias blancas
 480 | 2 can d | 5 | White beans | Alubias blancas | white beans, cooked
 100 | 1 | 3 | Onion | Cebolla
 120 | 1 large | 3 | Carrot | Zanahoria
@@ -134,7 +134,7 @@
 
 %% french | French bistro | Bistró francés | Chicken in mustard sauce, beef in red wine and onion soup | Pollo a la mostaza, ternera al vino tinto y sopa de cebolla
 
-=== moutarde | ea41c479 | pan | Chicken in mustard sauce | Pollo a la mostaza
+=== moutarde | ea41c479 | moutarde | Chicken in mustard sauce | Pollo a la mostaza
 650 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 240 | 2 | 3 | Onions | Cebollas | onion
 10 | 2 clove | 3 | Garlic | Ajo
@@ -153,7 +153,7 @@
 @ Reheat on low heat and stir until steaming all through. On high heat the cream can split. | Recalienta a fuego bajo y remueve hasta que humee por completo. A fuego fuerte la nata se puede cortar.
 + Rice, tagliatelle or mashed potatoes | Arroz, tallarines o puré de patatas
 
-=== daube | 03f482f2 | wine | Beef in red wine with olives | Ternera al vino tinto con aceitunas
+=== daube | 03f482f2 | daube | Beef in red wine with olives | Ternera al vino tinto con aceitunas
 800 | | 0 | Beef chuck | Aguja de ternera
 80 | | 0 | Smoked bacon | Beicon ahumado
 120 | 1 | 3 | Onion | Cebolla
@@ -178,7 +178,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Mashed potatoes, polenta or pasta | Puré de patatas, polenta o pasta
 
-=== onionsoup | c95f6a4b | soup | French onion soup | Sopa de cebolla francesa
+=== onionsoup | c95f6a4b | onionsoup | French onion soup | Sopa de cebolla francesa
 1000 | 7 | 3 | Onions, medium | Cebollas medianas | onion
 60 | | 2 | Butter | Mantequilla
 16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
@@ -197,7 +197,7 @@
 
 %% spanish | Spanish home cooking | Cocina casera española | Meatballs in almond sauce, lamb with peppers and lentils with chorizo | Albóndigas en salsa de almendras, cordero al chilindrón y lentejas con chorizo
 
-=== albondigas | 491f2cad | marinade | Meatballs in almond sauce | Albóndigas en salsa de almendras
+=== albondigas | 491f2cad | albondigas | Meatballs in almond sauce | Albóndigas en salsa de almendras
 480 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
 50 | 1 | 2 | Egg | Huevo | eggs
 40 | 4 tbsp p | 5 | Breadcrumbs | Pan rallado
@@ -221,7 +221,7 @@
 @ Reheat until steaming. Add a little water if the sauce is too thick. | Recalienta hasta que humee. Añade un poco de agua si la salsa está muy espesa.
 + Bread, rice or fried potatoes | Pan, arroz o patatas fritas
 
-=== chilindron | 04756733 | gyuvech | Lamb with red peppers | Cordero al chilindrón
+=== chilindron | 04756733 | chilindron | Lamb with red peppers | Cordero al chilindrón
 750 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 60 | | 0 | Serrano ham | Jamón serrano
 200 | 1 large | 3 | Onion | Cebolla
@@ -240,7 +240,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Bread or boiled potatoes | Pan o patatas cocidas
 
-=== lentejas | c8f8d82d | pot | Lentil stew with chorizo | Lentejas con chorizo
+=== lentejas | c8f8d82d | lentejas | Lentil stew with chorizo | Lentejas con chorizo
 250 | | 5 | Dry brown lentils | Lentejas pardinas secas | lentils, brown
 130 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
 100 | 1 | 3 | Onion | Cebolla
@@ -263,7 +263,7 @@
 
 %% american | American comfort | Clásicos americanos | Beer-braised brisket, Brunswick stew and corn chowder | Pecho de ternera a la cerveza, guiso Brunswick y crema de maíz
 
-=== brisket | c9f6252e | marinade | Beer-braised brisket with onions | Pecho de ternera a la cerveza con cebolla
+=== brisket | c9f6252e | brisket | Beer-braised brisket with onions | Pecho de ternera a la cerveza con cebolla
 900 | | 0 | Beef brisket | Pecho de ternera
 350 | 3 | 3 | Onions, medium | Cebollas medianas | onion
 8 | 2 clove | 3 | Garlic | Ajo
@@ -286,7 +286,7 @@
 + Mashed potatoes or soft rolls | Puré de patatas o panecillos
 ! Mustard and beer often contain sulphites. Check the labels. | La mostaza y la cerveza suelen llevar sulfitos. Revisa las etiquetas.
 
-=== brunswick | feb161b4 | pot | Brunswick stew with chicken and corn | Guiso Brunswick de pollo y maíz
+=== brunswick | feb161b4 | brunswick | Brunswick stew with chicken and corn | Guiso Brunswick de pollo y maíz
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 120 | | 0 | Smoked bacon | Beicon ahumado
 100 | 1 | 3 | Onion | Cebolla
@@ -310,7 +310,7 @@
 + Cornbread or crackers | Pan de maíz o galletas saladas
 ! Worcestershire sauce contains fish and often barley (gluten). Check the labels of the BBQ sauce and stock. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa las etiquetas de la salsa barbacoa y del caldo.
 
-=== chowder | f09a52e4 | soup | Sweetcorn chowder with bacon | Crema de maíz y patata con beicon
+=== chowder | f09a52e4 | chowder | Sweetcorn chowder with bacon | Crema de maíz y patata con beicon
 400 | | 3 | Frozen sweetcorn | Maíz dulce congelado | sweetcorn
 250 | 2 | 3 | Potatoes | Patatas | potatoes
 80 | | 0 | Smoked bacon | Beicon ahumado
@@ -333,7 +333,7 @@
 
 %% balkan | Balkan kitchen | Cocina balcánica | Pork kavarma, beef in onion sauce and lentil stew | Kavarma de cerdo, ternera en salsa de cebolla y guiso de lentejas
 
-=== kavarma | e9b53992 | gyuvech | Pork kavarma with peppers and mushrooms | Kavarma de cerdo con pimiento y champiñones
+=== kavarma | e9b53992 | kavarma | Pork kavarma with peppers and mushrooms | Kavarma de cerdo con pimiento y champiñones
 600 | | 0 | Pork neck or shoulder | Aguja o paleta de cerdo | pork neck
 160 | 1 large | 3 | Onion | Cebolla
 150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
@@ -354,7 +354,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Bread, rice or boiled potatoes | Pan, arroz o patatas cocidas
 
-=== taskebap | 91acba93 | potjie | Beef in onion and red wine sauce | Ternera en salsa de cebolla y vino tinto
+=== taskebap | 91acba93 | taskebap | Beef in onion and red wine sauce | Ternera en salsa de cebolla y vino tinto
 700 | | 0 | Beef chuck | Aguja de ternera
 350 | 3 | 3 | Onions, medium | Cebollas medianas | onion
 16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
@@ -374,7 +374,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Mashed potatoes or rice | Puré de patatas o arroz
 
-=== leshta | 13558b19 | pot | Balkan lentil stew | Guiso balcánico de lentejas
+=== leshta | 13558b19 | leshta | Balkan lentil stew | Guiso balcánico de lentejas
 250 | | 5 | Dry brown lentils | Lentejas pardinas secas | lentils, brown
 120 | 1 | 3 | Onion | Cebolla
 120 | 1 large | 3 | Carrot | Zanahoria
@@ -398,7 +398,7 @@
 
 %% moroccan | Moroccan spices | Especias de Marruecos | Lamb with apricots, harissa chicken and red lentil soup | Cordero con orejones, pollo con harissa y sopa de lentejas rojas
 
-=== lambtagine | f0a5f9e2 | tagine | Lamb tagine with apricots | Tajín de cordero con orejones
+=== lambtagine | f0a5f9e2 | lambtagine | Lamb tagine with apricots | Tajín de cordero con orejones
 700 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 160 | 1 large | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
@@ -423,7 +423,7 @@
 @ Reheat until steaming all through. Pour {300 ml} boiling water over the couscous, cover for 5 minutes and fluff it with a fork. Almonds and coriander on top. | Recalienta hasta que humee por completo. Vierte {300 ml} de agua hirviendo sobre el cuscús, tapa 5 minutos y suéltalo con un tenedor. Almendras y cilantro por encima.
 ! Most dried apricots contain sulphites. Check the label. | La mayoría de los orejones llevan sulfitos. Revisa la etiqueta.
 
-=== harissachicken | 52f4fbab | pheasant | Harissa chicken with peppers and chickpeas | Pollo con harissa, pimientos y garbanzos
+=== harissachicken | 52f4fbab | harissachicken | Harissa chicken with peppers and chickpeas | Pollo con harissa, pimientos y garbanzos
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 30 | 2 tbsp | 5 | Harissa paste | Pasta de harissa | harissa
 10 | 2 tsp | 3 | Lemon juice | Zumo de limón
@@ -446,7 +446,7 @@
 > 5+0 12,14 | Mix the couscous with the vegetables, rinsed chickpeas and chopped parsley. Slice the chicken and put it on top. | Mezcla el cuscús con las verduras, los garbanzos enjuagados y el perejil picado. Corta el pollo en tiras y ponlo encima.
 @ Cover and reheat with a spoon of water until steaming all through. Serve with the cold yoghurt. | Tapa y recalienta con una cucharada de agua hasta que humee por completo. Sirve con el yogur frío.
 
-=== redlentil | 86617f59 | soup | Red lentil soup with lemon | Sopa de lentejas rojas con limón
+=== redlentil | 86617f59 | redlentil | Red lentil soup with lemon | Sopa de lentejas rojas con limón
 170 | | 5 | Dry red lentils | Lentejas rojas secas | red lentils
 100 | 1 | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -470,7 +470,7 @@
 
 %% british | British and Irish | Cocina británica e irlandesa | Scottish mince, Irish stew and lentil soup with bacon | Carne picada escocesa, guiso irlandés y sopa de lentejas con beicon
 
-=== mince | 5d064dc4 | pan | Scottish mince with carrots and peas | Carne picada escocesa con zanahoria y guisantes
+=== mince | 5d064dc4 | mince | Scottish mince with carrots and peas | Carne picada escocesa con zanahoria y guisantes
 600 | | 0 | Beef mince | Carne picada de ternera
 120 | 1 | 3 | Onion | Cebolla
 160 | 2 | 3 | Carrots | Zanahorias | carrot
@@ -488,7 +488,7 @@
 + Mashed potatoes | Puré de patatas
 ! Worcestershire sauce contains fish and often barley (gluten). Check the label. | La salsa Worcestershire lleva pescado y a menudo cebada (gluten). Revisa la etiqueta.
 
-=== irishstew | 4f5f1b98 | potjie | Irish stew | Guiso irlandés de cordero
+=== irishstew | 4f5f1b98 | irishstew | Irish stew | Guiso irlandés de cordero
 650 | | 0 | Lamb neck or shoulder, boneless | Cuello o paletilla de cordero sin hueso | lamb neck
 160 | 1 large | 3 | Onion | Cebolla
 160 | 2 | 3 | Carrots | Zanahorias | carrot
@@ -507,7 +507,7 @@
 + Soda bread and butter | Pan de soda y mantequilla
 ! Soda bread and butter add milk. | El pan de soda y la mantequilla añaden leche.
 
-=== lentilbacon | 726a097e | soup | Red lentil soup with bacon | Sopa de lentejas rojas con beicon
+=== lentilbacon | 726a097e | lentilbacon | Red lentil soup with bacon | Sopa de lentejas rojas con beicon
 170 | | 5 | Dry red lentils | Lentejas rojas secas | red lentils
 100 | | 0 | Smoked bacon | Beicon ahumado
 80 | 1 small | 3 | Onion | Cebolla
@@ -529,7 +529,7 @@
 
 %% plant | All plant-based | Todo vegetal | Lentil ragù, chickpea stew and pumpkin soup | Ragú de lentejas, guiso de garbanzos y crema de calabaza
 
-=== lentilragu | 188738d4 | pasta | Spaghetti with lentil ragù | Espaguetis con ragú de lentejas
+=== lentilragu | 188738d4 | lentilragu | Spaghetti with lentil ragù | Espaguetis con ragú de lentejas
 170 | | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
 80 | 1 small | 3 | Onion | Cebolla
 80 | 1 | 3 | Carrot | Zanahoria
@@ -549,7 +549,7 @@
 > 1+0 12 | Take out the bay leaf and stir in the salt. | Retira el laurel e incorpora la sal.
 @ Reheat the ragù until steaming. Boil the spaghetti fresh, it takes about 9 minutes. | Recalienta el ragú hasta que humee. Cuece los espaguetis en el momento, unos 9 minutos.
 
-=== chickpeaveg | ab9a224e | chickpea | Smoky chickpea and vegetable stew | Guiso de garbanzos y verduras con pimentón
+=== chickpeaveg | ab9a224e | chickpeaveg | Smoky chickpea and vegetable stew | Guiso de garbanzos y verduras con pimentón
 480 | 2 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
 140 | 1 | 3 | Onion | Cebolla
 120 | 1 large | 3 | Carrot | Zanahoria
@@ -572,7 +572,7 @@
 @ Reheat until steaming all through. Parsley on top. | Recalienta hasta que humee por completo. Perejil por encima.
 + Rice, cooked fresh, or bread | Arroz recién hecho o pan
 
-=== pumpkin | 5df0fcc2 | soup | Pumpkin and red lentil soup | Crema de calabaza y lentejas rojas
+=== pumpkin | 5df0fcc2 | pumpkin | Pumpkin and red lentil soup | Crema de calabaza y lentejas rojas
 600 | | 3 | Pumpkin or butternut squash, peeled | Calabaza pelada | pumpkin
 120 | | 5 | Dry red lentils | Lentejas rojas secas | red lentils
 120 | 1 | 3 | Onion | Cebolla
@@ -593,7 +593,7 @@
 
 %% oven | Straight from the oven | Recién salido del horno | Greek baked pasta, aubergine rolls and tomato bean soup | Pasta griega al horno, rollitos de berenjena y sopa de tomate con judiones
 
-=== pastitsio | 5a2f8ad9 | pasta | Greek baked pasta with beef | Pastitsio, pasta griega al horno
+=== pastitsio | 5a2f8ad9 | pastitsio | Greek baked pasta with beef | Pastitsio, pasta griega al horno
 350 | | 0 | Beef mince | Carne picada de ternera
 80 | 1 small | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
@@ -619,7 +619,7 @@
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 30 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 30 minutos.
 + Green salad | Ensalada verde
 
-=== involtini | 3a4a49ac | aubergine | Aubergine rolls with ricotta | Rollitos de berenjena con ricotta
+=== involtini | 3a4a49ac | involtini | Aubergine rolls with ricotta | Rollitos de berenjena con ricotta
 900 | 3 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 300 | | 2 | Ricotta | Ricotta
 50 | | 2 | Parmesan or vegetarian hard cheese, grated | Parmesano o queso curado vegetariano rallado | parmesan
@@ -641,7 +641,7 @@
 @ Cover and reheat in the oven at 180 °C until 75 °C in the middle, about 25 minutes. | Tapa y recalienta en el horno a 180 °C hasta 75 °C en el centro, unos 25 minutos.
 + Bread and a green salad | Pan y ensalada verde
 
-=== butterbean | 4c9f7ef5 | soup | Tomato and butter bean soup | Sopa de tomate y judiones
+=== butterbean | 4c9f7ef5 | butterbean | Tomato and butter bean soup | Sopa de tomate y judiones
 480 | 2 can d | 5 | Butter beans (lima beans) | Judiones | butter beans, cooked
 800 | 2 can | 5 | Chopped tomatoes | Tomate troceado
 120 | 1 | 3 | Onion | Cebolla

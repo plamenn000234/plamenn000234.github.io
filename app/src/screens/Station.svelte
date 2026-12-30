@@ -7,7 +7,7 @@
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Board from "./Board.svelte";
-  import { ord } from "../core/kitchen.svelte";
+  import { ord, orderTick, tickOrder } from "../core/kitchen.svelte";
   import { timers } from "../core/ui.svelte";
   import { cloud } from "../core/cloud.svelte";
   import { router } from "../core/router.svelte";
@@ -16,7 +16,7 @@
   import type { Task } from "../core/plan";
 
   type Cfg = { name: string; k: string };
-  const KEY = "cs-station", DONE = "cs-station-done";
+  const KEY = "cs-station";
   const load = (): Cfg => { try { return { name: "", k: "", ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { name: "", k: "" }; } };
   let cfg = $state<Cfg>(load());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch {} };
@@ -24,12 +24,8 @@
   const kid = $derived(kitchens.some((k) => k.id === cfg.k) ? cfg.k : "");
 
   /* this device's prep plan for today */
-  let today = new Date().toDateString();
   let tasks = $state<Task[] | null>(null), cool = $state<{ id: string; food: string; at: number; first: boolean; max: number }[]>([]);
-  let done = $state<Set<string>>((() => { try { const j = JSON.parse(localStorage.getItem(DONE) || "{}"); return new Set(j.d === today ? j.k : []); } catch { return new Set<string>(); } })());
-  function tick(k: string) { const n = new Set(done); n.has(k) ? n.delete(k) : n.add(k); done = n; try { localStorage.setItem(DONE, JSON.stringify({ d: today, k: [...n] })); } catch {} }
   async function refresh() {
-    const d = new Date().toDateString(); if (d !== today) { today = d; done = new Set(); } // the tablet hangs on the wall all night: a new day starts with no ticks
     const S = await import("../core/shift");
     try { tasks = (await S.shiftTasks())?.tasks || []; } catch { tasks = []; }
     cool = S.coolDue();
@@ -53,7 +49,7 @@
   const QUICK = [1, 3, 5, 10, 15, 20, 30, 45];
   let set = $state(false), armX = $state(false);
   function exit() { if (!armX) { armX = true; setTimeout(() => (armX = false), 3000); return; } router.go("#kitchen"); }
-  const left = $derived(tasks ? tasks.filter((t) => !done.has(t.k)).length : 0);
+  const left = $derived(tasks ? tasks.filter((t) => !orderTick("d" + t.k, t.g).done).length : 0);
 </script>
 <div class="stn">
   <header>
@@ -72,7 +68,7 @@
       {#if kid}<Board id={kid} embed />
       {:else if tasks === null}<p class="note">{tx("Loading…")}</p>
       {:else if !tasks.length}<p class="note big">{#if ord.v.lines.length && !ord.v.date}{tx("The order in Kitchen has no date yet. Set it and the prep tasks of the day show here.")} <a href="#kitchen">{tx("Open order")}</a>{:else}{tx("No prep tasks for today. Plan an event in Kitchen and its prep plan shows here by day.")}{/if}</p>
-      {:else}<ul class="tl card">{#each tasks as x (x.k)}<li class:done={done.has(x.k)}><button onclick={() => tick(x.k)}><i class="ck">{#if done.has(x.k)}<Icon name="check" size={20} />{/if}</i><span><b>{pn(x.dish)}</b><small>{withF(tx(x.what))}</small></span><em class="num">{fmtG(x.g)}</em></button></li>{/each}</ul>{/if}
+      {:else}<ul class="tl card">{#each tasks as x (x.k)}{@const T = orderTick("d" + x.k, x.g)}<li class:done={T.done}><button aria-pressed={T.done} onclick={() => tickOrder("d" + x.k, x.g)}><i class="ck">{#if T.done}<Icon name="check" size={20} />{/if}</i><span><b>{pn(x.dish)}</b><small>{withF(tx(x.what))}{#if T.more}. {fmtG(T.more)} {tx("more to make")}{/if}</small></span><em class="num">{fmtG(x.g)}</em></button></li>{/each}</ul>{/if}
     </section>
     <section class="col side">
       <h2>{tx("Timers")}</h2>

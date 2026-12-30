@@ -4,8 +4,8 @@ import type { Recipe } from "./catalog";
 import { hasAlcohol, hasGelatine, hasPork } from "./menuIdea";
 import { SET_DAYS, prodKey, session, type HomeData, type HomeDish, type HomeSet } from "./home";
 
-/** `no`: letters of EAT; `al`: EU allergen numbers (constants.ts ALG). */
-export interface Eat { no: string; al: number[] }
+/** `no`: letters of EAT; `al`: EU allergen numbers (constants.ts ALG); `not`: dishes answered with "not again" in the diary, never kept in bb-eat. */
+export interface Eat { no: string; al: number[]; not?: string[] }
 export const NO_EAT: Eat = { no: "", al: [] };
 /** v = no meat or fish, w = nothing from animals, the rest are the letters of HomeDish.m */
 export const EAT: [k: string, name: string][] = [["v", "Meat and fish"], ["w", "Anything from animals"], ["p", "Pork"], ["b", "Beef"], ["l", "Lamb"], ["c", "Chicken and turkey"], ["f", "Fish and seafood"], ["a", "Wine and beer in food"]];
@@ -54,7 +54,7 @@ export function options(d: HomeData, others: string[], days: number[], eat: Eat,
     return shared(h, rest).length * 2 + (light.has(id) === soup ? 6 : 0) + (m.length ? (!busy.size && rest.length > 1 ? -12 : m.some((c) => busy.has(c)) ? -3 : 1) : 1) - (hist.includes(id) ? 3 : 0) + (liked.includes(id) ? 5 : 0)
       - Math.max(0, session([...rest, h]).total - 200) / 8; // two ovens at different temperatures would take the whole Sunday
   };
-  return Object.keys(d.r).filter((id) => !d.r[id].c && id !== was && !others.includes(id) && canServe(d.r[id], days) && fits(d.r[id], eat))
+  return Object.keys(d.r).filter((id) => !d.r[id].c && id !== was && !others.includes(id) && !eat.not?.includes(id) && canServe(d.r[id], days) && fits(d.r[id], eat))
     .map((id) => [id, mark(id)] as const).sort((a, b) => b[1] - a[1] || d.r[a[0]].n[0].localeCompare(d.r[b[0]].n[0])).map((x) => x[0]);
 }
 
@@ -70,14 +70,14 @@ export interface Fitted { r: string[]; out: [string, string][]; ok: boolean }
 let seen = new Map<string, Fitted>(), seenFor = "";
 /** The list, its filters and every card ask for the same set: worked out once for one answer. */
 export function fitSet(d: HomeData, s: HomeSet, eat: Eat): Fitted {
-  const k = eat.no + "|" + eat.al.join(); if (k !== seenFor) { seen = new Map(); seenFor = k; }
+  const k = [eat.no, eat.al, eat.not || ""].join("|"); if (k !== seenFor) { seen = new Map(); seenFor = k; }
   let f = seen.get(s.id); if (!f) seen.set(s.id, (f = work(d, s, eat))); return f;
 }
 function work(d: HomeData, s: HomeSet, eat: Eat): Fitted {
   const r: string[] = [...s.r], out: [string, string][] = []; let ok = true;
-  if (eatsAll(eat)) return { r, out, ok };
+  if (eatsAll(eat) && !eat.not?.length) return { r, out, ok };
   s.r.forEach((id, i) => {
-    if (fits(d.r[id], eat)) return;
+    if (fits(d.r[id], eat) && !eat.not?.includes(id)) return;
     const to = options(d, [...r.filter((_, j) => j !== i), ...s.r.filter((_, j) => j !== i)], SET_DAYS[i], eat, id)[0];
     if (to) { r[i] = to; out.push([id, to]); } else ok = false;
   });

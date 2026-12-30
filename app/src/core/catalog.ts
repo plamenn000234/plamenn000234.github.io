@@ -29,7 +29,7 @@ export interface Recipe {
 export interface Detail { yl?: string; c: [string, string[], [string, number | string][], string[]][]; st?: string; al?: string; nu?: { p?: number[]; h?: number[] } | null; ln?: string[]; li?: Record<string, string>; es?: EsCard }
 /** The Spanish text of a tech card (es/<collection>.json, the same files the website uses): name, yield, [heading, steps] of each part, storage, allergens. */
 export interface EsCard { n: string; yl: string; c: [string, string[]][]; st: string; al: string }
-export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number }
+export interface Mine { id: string; name: string; N: number; pg?: number; kcal?: number; diet?: number; algs: number[]; av?: number; ing: [string, number | string][]; steps: string[]; st?: string; semi?: boolean; y?: number; up?: number; updatedAt?: number; from?: string; ver?: number; /** the web page it came from */ src?: string }
 
 export const MINE_SLUG = "__mine", OTHER_SEC = "Other (my products)";
 export const D = { v: "", sections: [] as string[], folders: [] as [string, string][], products: [] as Product[] };
@@ -306,6 +306,7 @@ export function filtered(ui: Filter): Recipe[] {
   const words = alts.map((toks) => toks.map((t) => new RegExp(`(^|[^a-z0-9])(${t})[a-z]{0,2}([^a-z0-9]|$)`)));
   const near2 = alts.map((toks) => { if (toks.length < 2) return null; const run = (a: string[]) => a.map((t) => `(${t})[a-z]{0,2}`).join("[ ,-]+"); // two words in any order: "pollo asado" is "chicken roast"
     return new RegExp(`(^|[^a-z0-9])(${run(toks)}${toks.length === 2 ? "|" + run([toks[1], toks[0]]) : ""})([^a-z0-9]|$)`); });
+  const typed = fold(ui.q).trim();
   const out: [Recipe, number][] = [];
   for (const r of R) {
     if (ui.only && !ui.only.has(r.id)) continue;
@@ -321,14 +322,16 @@ export function filtered(ui: Filter): Recipe[] {
     let score = -1;
     if (alts.length) {
       for (const [n, toks] of alts.entries()) {
-        let sc = 0, ok = toks.length > 0;
+        let sc = 0, ok = toks.length > 0, inT = ok;
         for (const [k, t] of toks.entries()) {
           const o = t.includes("|") ? t.split("|") : [t], has = (h: string) => o.some((x) => h.includes(x)); // "cookies": cookie or cooky
-          if (has(r.tl) || (r.te && has(r.te))) { const T = has(r.tl) ? r.tl : r.te!; sc += (o.some((x) => T.startsWith(x)) ? 6 : 4) - (words[n][k].test(T) ? 0 : 2); } else if (has(r.hay)) sc += 2;
-          else if (r.lines.some((l) => has(prodHay[l[0]]))) sc += 1; else { ok = false; break; }
+          if (has(r.tl) || (r.te && has(r.te))) { const T = has(r.tl) ? r.tl : r.te!; const w = words[n][k].test(T); sc += (o.some((x) => T.startsWith(x)) ? 6 : 4) - (w ? 0 : 2); inT &&= w; } else if (has(r.hay)) { sc += 2; inT = false; }
+          else if (r.lines.some((l) => has(prodHay[l[0]]))) { sc += 1; inT = false; } else { ok = false; break; }
         }
         const both = near2[n];
         if (ok && both) { if (both.test(r.tl)) sc += 4; else if (both.test(r.hay)) sc += 2; else if (r.lines.some((l) => both.test(prodHay[l[0]]))) sc += 3; }
+        // one word finds hundreds: the dishes people mean come first, and the name typed in full before them all
+        if (ok && inT) sc += KNOWN_UP[known(r)] + (r.tl === typed || r.te === typed ? 8 : 0);
         if (ok && n) sc = Math.max(0, sc - 2.5); // another name of the same thing: "gravy" is gravy before jus
         if (ok && sc > score) score = sc;
       }
@@ -340,16 +343,26 @@ export function filtered(ui: Filter): Recipe[] {
   }
   if (ui.sort === "az") out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0])));
   else if (ui.sort === "kcal") out.sort((a, b) => (a[0].kcal || 9999) - (b[0].kcal || 9999));
-  else if (alts.length) out.sort((a, b) => b[1] - a[1] || rt(a[0]).localeCompare(rt(b[0])));
+  else if (alts.length) {
+    out.sort((a, b) => b[1] - a[1] || rt(a[0]).localeCompare(rt(b[0])));
+    // the second card of one name waits behind the other dishes, so that the first screen shows a choice
+    const seen = new Set<string>(); for (const x of out) { const h = headName(x[0]); if (seen.has(h)) x[1] -= 4; seen.add(h); }
+    out.sort((a, b) => b[1] - a[1]);
+  }
   else { out.sort((a, b) => rt(a[0]).localeCompare(rt(b[0]))); if (ui.lead) return knownFirst(out.map((x) => x[0]), ui.lead); }
   return out.map((x) => x[0]);
 }
-let KN: { n: number; at: Map<string, number> } | null = null;
+let KN: { n: number; many: Map<string, number>; at: Map<string, number> } | null = null;
+const KNOWN_UP = [0, 1, 1, 4, 6];
+const headName = (r: Recipe) => r.name.split(" · ")[0].toLowerCase();
+/** How well people know the dish, 0 to 4 (known.ts); counted when a list first meets it. */
+export function known(r: Recipe): number {
+  if (KN?.n !== R.length) { const many = new Map<string, number>(); for (const x of R) many.set(headName(x), (many.get(headName(x)) || 0) + 1); KN = { n: R.length, many, at: new Map() }; }
+  let s = KN.at.get(r.id); if (s === undefined) KN.at.set(r.id, (s = knownScore(r.name, KN.many.get(headName(r))!))); return s;
+}
 /** A list by the alphabet with the dishes people know in front, then those of the open holiday; the second card of one name waits behind them. */
 function knownFirst(list: Recipe[], season: Set<string>): Recipe[] {
-  const head = (r: Recipe) => r.name.split(" · ")[0].toLowerCase();
-  if (KN?.n !== R.length) { const c = new Map<string, number>(); for (const r of R) c.set(head(r), (c.get(head(r)) || 0) + 1); KN = { n: R.length, at: new Map(R.map((r) => [r.id, knownScore(r.name, c.get(head(r))!)])) }; }
-  const seen = new Set<string>(), rank = new Map(list.map((r) => { const s = KN!.at.get(r.id) || 0, again = seen.has(head(r)); seen.add(head(r)); return [r, Math.max(again ? Math.min(s, 2) : s, season.has(r.id) ? 2.5 : 0)]; }));
+  const seen = new Set<string>(), rank = new Map(list.map((r) => { const s = known(r), again = seen.has(headName(r)); seen.add(headName(r)); return [r, Math.max(again ? Math.min(s, 2) : s, season.has(r.id) ? 2.5 : 0)]; }));
   return [...list].sort((a, b) => rank.get(b)! - rank.get(a)!);
 }
 

@@ -19,6 +19,7 @@ export function parse(h: string): Route {
   // cooking at home: ready sets, a set, a home recipe, cooking several dishes by the minute
   if (h === "#sets") return { tab: "kitchen", view: "sets", arg: "", q };
   if (h === "#year") return { tab: "kitchen", view: "year", arg: "", q };
+  if (h === "#diary") return { tab: "today", view: "diary", arg: "", q };
   if (h === "#dinners") return { tab: "kitchen", view: "dinners", arg: "", q };
   if ((a = m("#set-")) != null) return { tab: "kitchen", view: "set", arg: a, q };
   if ((a = m("#h-")) != null) return { tab: "kitchen", view: "homedish", arg: a, q };
@@ -34,11 +35,13 @@ export function parse(h: string): Route {
   if (h === "#suppliers") return { tab: "kitchen", view: "suppliers", arg: "", q };
   if (h === "#prices") return { tab: "kitchen", view: "prices", arg: "", q };
   if ((a = m("#prices-")) != null) return { tab: "recipes", view: "prices", arg: a, q };
+  if ((a = m("#compare-")) != null) return { tab: "recipes", view: "compare", arg: a, q };
   if (h === "#import") return { tab: "recipes", view: "import", arg: "", q };
   if (h === "#new" || h === "#new-semi") return { tab: "recipes", view: "editor", arg: h === "#new-semi" ? "+semi" : "+", q };
   if ((a = m("#edit-")) != null) return { tab: "recipes", view: "editor", arg: a, q };
   if (h === "#recipes") return { tab: "recipes", view: "recipes", arg: "", q };
   if (h === "#recipes-fav") return { tab: "recipes", view: "recipes", arg: "fav", q };
+  if ((a = m("#folder-")) != null) return { tab: "recipes", view: "recipes", arg: "f:" + a, q };
   if (h === "#recipes-new") return { tab: "recipes", view: "recipes", arg: "new", q };
   if (h === "#recipes-have") return { tab: "recipes", view: "recipes", arg: "have", q };
   if ((a = m("#c-")) != null) return { tab: "recipes", view: "recipes", arg: "c:" + a, q };

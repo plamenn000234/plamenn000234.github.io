@@ -3,6 +3,11 @@
 import { Persisted, KEYS, read } from "./store.svelte";
 export interface News { id: string; date: string; items: [title: string, text: string, href: string][] }
 export const NEWS: News[] = [
+  { id: "2027-01-3.6", date: "January 2027", items: [
+    ["Put recipes in folders", "Christmas menu, staff meal, Sundays: open a recipe, tap More, then Put in a folder. A folder prints as one card book.", "#recipes-fav"],
+    ["A recipe from any web page", "Paste the address of a recipe page, or share the page to Toquebook. Ingredients come in with their amounts, ready to scale.", "#import"],
+    ["Hands full? Listen", "In cook mode tap the speaker: every step is read aloud with its amounts, and each one can be ticked off.", "#recipes"],
+  ] },
   { id: "2026-12-year", date: "December 2026", items: [
     ["Shop together", "My week, Shopping: send a link and tick the list from two phones. The other person needs no account.", "#week?v=2"],
     ["52 weeks of dinners", "Every week of the year has its own set of three dinners. One tap puts it into your week, and the app counts the weeks you have cooked.", "#year"],

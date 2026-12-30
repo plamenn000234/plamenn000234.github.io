@@ -16,6 +16,8 @@ export const WEEK_KIT = ["Water bath (sous-vide)", "Steam oven", "Ice-cream mach
 export const weekKit = (r: Recipe) => WEEK_KIT.filter((_, i) => (r.w[3] >> i) & 1);
 
 /** The evenings a week covers: the cooking day itself (0) and the six days after it. */
+/** Past weeks that can be shown: a real date and a list of dishes. */
+export const okWeeks = <T extends { start: string; items: unknown }>(l: T[]) => l.filter((w) => w && !Number.isNaN(Date.parse(w.start)) && Array.isArray(w.items));
 export const DAYS = [0, 1, 2, 3, 4, 5, 6];
 /** `s: 1` = cook the plain home version of the card (core/home.ts); `l` = the days eaten at lunch, not in the evening; `sd` = the side cooked with it (home.ts sd). */
 export interface WeekItem { id: string; days: number[]; s?: 1; l?: number[]; sd?: string }

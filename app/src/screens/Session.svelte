@@ -12,11 +12,15 @@
   import { keepAwake } from "../core/awake";
   import { haptic, timers } from "../core/ui.svelte";
   import { Persisted, KEYS } from "../core/store.svelte";
-  import { eat, home, weekDishes, wk } from "../core/weekState.svelte";
+  import { home, weekDishes, wk, table } from "../core/weekState.svelte";
   import { mealsOf } from "../core/week";
   import { BASE, SET_DAYS, clock, fill, ingText, loc, session, sizeNote, type HomeDish } from "../core/home";
   import { fitSet, pickIds } from "../core/eat";
   import { router } from "../core/router.svelte";
+  import { voice, type Said } from "../core/voice.svelte";
+  import { cookedNow } from "../core/diary.svelte";
+  import { SvelteSet } from "svelte/reactivity";
+  import { untrack } from "svelte";
   let { id = "" }: { id?: string } = $props();
   home.load().catch(() => {});
   // #session-h:chicken-soup?p=4: one home dish by itself, straight from its card
@@ -27,7 +31,7 @@
   const list = $derived.by<{ id: string; h: HomeDish; p: number }[]>(() => {
     const d = home.d; if (!d) return [];
     if (one) { const x = home.bySlug(one); return x ? [{ id: x.id || one, h: x.dish, p: Math.min(60, Math.max(1, Math.round(Number(router.route.q.get("p"))) || BASE)) }] : []; }
-    if (id) { const s = d.sets.find((x) => x.id === id); return s ? (pickIds(d, q) || fitSet(d, s, eat.v).r).map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
+    if (id) { const s = d.sets.find((x) => x.id === id); return s ? (pickIds(d, q) || fitSet(d, s, table()).r).map((x, i) => ({ id: x, h: d.r[x], p: SET_DAYS[i].length * wk.v.people })) : []; }
     return weekDishes().filter((x) => x.r.home).map(({ r, days }) => ({ id: r.id, h: r.home!, p: mealsOf(r, days).filter((m) => m.made === 0).length * wk.v.people })).filter((x) => x.p > 0);
   });
   const size = $derived(sizeNote(Math.max(0, ...list.filter((x) => !x.h.c).map((x) => x.p)) / BASE || 1));
@@ -51,6 +55,18 @@
   const ready = $derived(new Date(now + (S.total - (cur?.at ?? 0)) * 6e4).toLocaleTimeString(dloc(), { hour: "2-digit", minute: "2-digit" }));
   const cooking = $derived(i >= 0 && i < S.jobs.length);
   $effect(() => { if (!cooking) return; const off = keepAwake(); document.documentElement.classList.add("stepping"); return () => { off(); document.documentElement.classList.remove("stepping"); }; });
+  const ticks = new SvelteSet<string>();
+  const tick = (k: string) => { if (!ticks.delete(k)) ticks.add(k); };
+  const again = () => { ticks.clear(); st.set({ k: "", i: 0, t: 0 }); };
+  // read aloud: the dish when there are several, the step, then its amounts
+  const read = () => {
+    if (!cur) return; const l = lang.v === "es" ? "es" : "en", h = list[cur.dish].h, c = cur;
+    const amounts = step(c)[4].filter((k) => !ticks.has(i + ":" + k)).map((k) => { const x = h.i[k]; return loc([x[5], x[6]], lang.v) + ", " + ingText(x, list[c.dish].p / BASE, lang.v)[0]; });
+    const say: Said[] = [[(one ? "" : name(c) + ". ") + txt(c), l]]; if (amounts.length) say.push([amounts.join(". ") + ".", l]);
+    voice.say(say);
+  };
+  $effect(() => { void i; if (voice.on && cooking) untrack(read); });
+  $effect(() => () => voice.stop());
   function done(timer: boolean) {
     if (!cur) return; haptic(12);
     // this dish goes on: its timer that has rung is dealt with
@@ -58,11 +74,12 @@
     if (timer) timers.add(cur.wait * 60, name(cur), inPot(cur), true);
     // the last step ticks the cooking off in my week
     if (i + 1 >= S.jobs.length && !id) { wk.v.done = [...new Set([...wk.v.done, ...list.map((x) => x.id + ".0.c")])]; wk.save(); }
+    if (i + 1 >= S.jobs.length) cookedNow(list.map((x) => x.id));
     set(i + 1);
   }
 </script>
 <div class="page">
-  {#if home.d && !list.length}<div class="mast"><h1>{tx("Cooking plan")}</h1></div><Empty title={tx("Nothing to cook together")}><a href="#sets">{tx("Ready sets")}</a></Empty>
+  {#if home.d && !list.length}<div class="mast"><h1>{tx("Cooking plan")}</h1></div><Empty art="orders" title={tx("Nothing to cook together")}>{tx("Put two or more dishes in your week and their steps line up here in one order, so nothing waits for the oven.")}<div class="ea"><Button kind="pri" href="#sets">{tx("Choose a set")}</Button><Button href="#week">{tx("My week")}</Button></div></Empty>
   {:else if list.length}
   <div class="mast"><a class="bk" href={one ? "#h-" + one : id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(one ? "The recipe" : id ? "The set" : "My week")}</a>
     {#if i < 0}<h1>{tx("Cooking plan")}</h1><p class="note">{minText(S.total)}, {tx("hands-on")} {minText(S.hands)}. {tx("One cook, one oven, up to four pots.")}</p>
@@ -77,9 +94,9 @@
   {:else if cur}{@const s = step(cur)}
     {#key i}<section class="ticket hang stay nowt">
       {#if free > 4}<p class="free"><Icon name="timer" size={18} />{tx("Free for about")} {minText(free)}. {tx("Then:")}</p>{/if}
-      <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b></div>
+      <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b>{#if voice.can}<button class="vo" aria-pressed={voice.on} aria-label={tx("Read the steps aloud")} onclick={() => voice.toggle()}><Icon name="voice" size={20} /></button>{/if}</div>
       <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
-      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}<li><span>{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></li>{/each}</ul>{/if}
+      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}{@const on = ticks.has(i + ":" + k)}<li><button aria-pressed={on} onclick={() => tick(i + ":" + k)}><span>{#if on}<Icon name="check" size={16} />{/if}{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></button></li>{/each}</ul>{/if}
       {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withUS(heat(i) + " °C")}</p>{/if}
       {#if cur.wait >= 3}<button class="un nt" onclick={() => done(false)}>{tx("Done, no timer")}</button>{/if}
       <div class="ab">{#if i > 0}<button class="bs" aria-label={tx("Step back")} onclick={() => set(i - 1)}><Icon name="back" size={22} /></button>{/if}{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}</div>
@@ -88,10 +105,10 @@
     <section class="ticket hang st0"><div class="who"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="64" height="64" /><b>{loc(h.n, lang.v)}</b></div>
       {#if h.e}<h2>{tx(h.c ? "To serve" : "On the evening")}</h2><p class="big">{withUS(fill(loc(h.e, lang.v), list[0].p / BASE, lang.v))}</p>{/if}
       <p>{tx("What you keep goes in the fridge within 2 hours, in portions.")}</p>
-      <Button kind="pri" href="#h-{one}?p={list[0].p}">{tx("Back to the recipe")}</Button><button class="un" onclick={() => st.set({ k: "", i: 0, t: 0 })}>{tx("Cook it again")}</button></section>
+      <Button kind="pri" href="#h-{one}?p={list[0].p}">{tx("Back to the recipe")}</Button><button class="un" onclick={again}>{tx("Start over")}</button></section>
   {:else}
     <section class="ticket hang st0"><p>{tx("Cool the pots within 2 hours: spread the food in shallow boxes, lids off until it stops steaming.")}</p><p>{tx("Two days go in the fridge, later evenings in the freezer. Write the day on every box.")}</p>
-      <Button kind="pri" href="#week">{tx("Boxes and labels")}</Button><button class="un" onclick={() => st.set({ k: "", i: 0, t: 0 })}>{tx("Cook it again")}</button></section>
+      <Button kind="pri" href="#week">{tx("Boxes and labels")}</Button><button class="un" onclick={again}>{tx("Start over")}</button></section>
   {/if}
 
   <section class="sec"><div class="sec-h"><h2>{tx(cur ? "Coming up" : "Minute by minute")}</h2></div>
@@ -101,17 +118,24 @@
   {/if}
 </div>
 <style>
+  .ea { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
   h1 i { font-style: normal; color: var(--fr-mute); font-size: .6em; }
-  .st0, .nowt { padding: 38px 20px 22px; display: grid; gap: 16px; max-width: 720px; } .nowt { animation: hang .28s var(--ease-out); }
+  .st0, .nowt { padding: 38px 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; } .nowt { animation: hang .28s var(--ease-out); }
   @keyframes hang { from { transform: translateY(-26px); } }
   ul, ol { list-style: none; margin: 0; padding: 0; } img { object-fit: contain; }
   .st0 li { display: flex; align-items: center; gap: 12px; padding: 4px 0; box-shadow: inset 0 -1px 0 var(--line); } .st0 li span { display: grid; } .st0 li b { font: 600 17px/1.25 var(--f-display); } small { color: var(--muted); font-size: 13.5px; } .st0 :global(.btn), .ab :global(.btn) { min-height: 54px; font-size: 16.5px; }
   .free { display: flex; align-items: center; gap: 8px; color: var(--ok); font-weight: 600; } .who { display: flex; align-items: center; gap: 10px; margin: -6px 0 -8px; } .who b { font: 800 25px/1 var(--f-mark); }
-  .big { font-size: 21px; line-height: 1.42; } .use { box-shadow: inset 0 1px 0 var(--line); } .use li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); font-size: 16px; } .use b { white-space: nowrap; } .use small { font-weight: 500; }
+  .big { font-size: 21px; line-height: 1.42; } .use { box-shadow: inset 0 1px 0 var(--line); } .use li { box-shadow: inset 0 -1px 0 var(--line); } .use button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-align: left; }
+  .use button span { display: inline-flex; align-items: center; gap: 8px; } .use button[aria-pressed="true"] { opacity: .62; text-decoration: line-through; }
+  .vo { margin-left: auto; flex: none; width: 46px; height: 46px; border: 0; border-radius: var(--r-c); display: grid; place-items: center; background: none; color: inherit; box-shadow: inset 0 0 0 1.5px var(--line); } .vo[aria-pressed="true"] { background: var(--tk-ink, #1C1F23); color: #fff; box-shadow: none; } .use b { white-space: nowrap; } .use small { font-weight: 500; }
   .heat { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
   /* the next step is always in reach: the row sticks to the bottom of the screen while the ticket is longer than it */
+  :global(html.bigtext) .ab { flex-wrap: wrap; }
   .ab { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; margin: -6px -20px -22px; padding: 10px 20px calc(var(--sab) + 14px); background: var(--surface); box-shadow: 0 -1px 0 var(--line); } .ab :global(.btn.pri) { flex: 1 1 auto; min-width: 0; } .bs { flex: none; width: 54px; min-height: 54px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); }
   .hd1 { display: grid; gap: 8px; } @media (max-width: 699px) { .hd1 { grid-template-columns: minmax(0, auto) auto; align-items: baseline; justify-content: space-between; } .hd1 h1 { font-size: 40px; } .hd1 .note { text-align: right; } } .un { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; justify-self: start; } .nt { margin: -8px 0; }
   ol { max-width: 760px; } ol li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); } .t { font: 700 15px/1.5 var(--f-num); color: var(--muted); } ol b { font: 600 15.5px var(--f-display); } ol p { font-size: 15px; color: var(--ink-2); } ol small { display: block; margin-top: 2px; } .hh { color: var(--accent); }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .hd1 { display: flex; align-items: baseline; gap: 22px; } .nowt { padding-top: 26px; gap: 10px; max-width: none; } .who { margin: 0; } .who img { width: 40px; height: 40px; } .who b { font-size: 20px; } .ab { padding: 8px 20px calc(var(--sab) + 8px); } .ab :global(.btn), .bs { min-height: 48px; }
+  }
   @media (prefers-reduced-motion: reduce) { .nowt { animation: none; } }
 </style>

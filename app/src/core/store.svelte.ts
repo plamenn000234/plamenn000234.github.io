@@ -5,12 +5,17 @@ export const KEYS = {
   theme: "bb-theme", favs: "bb-favs", recent: "bb-recent", order: "bb-order", saved: "bb-saved", menus: "bb-menus",
   mine: "bb-mine", prices: "bb-prices", cur: "bb-cur", sup: "bb-sup", learn: "bb-learn", toolfav: "bb-toolfav",
   schema: "bb-schema", tools: "bb-tools3", tour: "bb-tour3", notes: "bb-notes", news: "bb-news3", haccp: "bb-haccp", onboard: "bb-onboard", stock: "bb-stock", mix: "bb-mix", season: "bb-season", toolout: "bb-toolout", fuego: "bb-fuego", role: "bb-role", checks: "bb-checks",
-  region: "bb-region", packs: "bb-packs", buy: "bb-buy", week: "bb-week", weeks: "bb-weeks", cooking: "bb-cooking", eat: "bb-eat", south: "bb-south", slist: "bb-slist",
+  region: "bb-region", packs: "bb-packs", buy: "bb-buy", week: "bb-week", weeks: "bb-weeks", cooking: "bb-cooking", eat: "bb-eat", south: "bb-south", slist: "bb-slist", diary: "bb-diary", folders: "bb-folders",
 } as const;
 export type Key = (typeof KEYS)[keyof typeof KEYS];
 
+/** A list or an object damaged into something else (an old copy, a broken sync) counts as not saved: the app must always start. */
 export function read<T>(k: Key, d: T): T {
-  try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch { return d; }
+  try {
+    const v = JSON.parse(localStorage.getItem(k) || "null"); if (v == null) return d;
+    if (Array.isArray(d)) return Array.isArray(v) ? v.filter((x) => x != null) as T : d;
+    return d && typeof d === "object" && (typeof v !== "object" || Array.isArray(v)) ? d : v;
+  } catch { return d; }
 }
 export function write(k: Key, v: unknown) {
   try { localStorage.setItem(k, JSON.stringify(v)); touchKey(k); return true; }

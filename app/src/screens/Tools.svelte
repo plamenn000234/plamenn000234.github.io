@@ -7,7 +7,7 @@
   import { fold } from "../core/util";
   import { who } from "../core/who.svelte";
   // a home cook asks about cups, the oven, a steak and a frozen bird: these come first, the rest stays below
-  const HOME = ["convert", "oven", "doneness", "thaw", "pans", "ratios"];
+  const HOME = ["subs", "convert", "oven", "doneness", "thaw", "pans", "ratios"];
   const first = $derived(who.home ? HOME.map((id) => TOOLS.find((t) => t.id === id)!) : []);
   let q = $state("");
   const toks = $derived(fold(q).split(/\s+/).filter(Boolean));

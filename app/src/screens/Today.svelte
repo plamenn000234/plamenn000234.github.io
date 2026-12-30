@@ -4,14 +4,14 @@
   const AWAY = _ad() >= 3;
 </script>
 <script lang="ts">
-  import { cap, t as tx, tp, pn, dloc, rt } from "../core/i18n.svelte";
+  import { cap, t as tx, tf, tp, pn, dloc, rs, rt } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import ReportProblem from "../ui/ReportProblem.svelte";
   import Icon from "../ui/Icon.svelte";
   import { LEARN_N } from "../core/learnCount";
   import Dish from "../ui/Dish.svelte";
   import { TOOLS } from "../tools/registry.svelte";
-  import { toolFavs, recent, favs, ord, compute } from "../core/kitchen.svelte";
+  import { toolFavs, recent, favs, ord, orderTick, compute } from "../core/kitchen.svelte";
   import { byId, D, dishPic } from "../core/catalog";
   import { recipeOfDay } from "../core/daypick";
   import { read, KEYS } from "../core/store.svelte";
@@ -107,11 +107,12 @@
       {#if nDue}<a class="kpi hot press" href="#haccp"><b class="num">{nDue}</b><small>{tx(nDue > 1 ? "temperature checks due" : "temperature check due")}</small></a>{/if}
       {#if nLow}<a class="kpi press" href="#stock"><b class="num">{nLow}</b><small>{tx("running low")}</small></a>{/if}
     </div>{/if}
-    {#if cools.length || shift?.tasks.length}<div class="shift">
+    {#if cools.length || shift?.tasks.length || shift?.next}<div class="shift">
       {#each cools as c (c.id)}<a class="sl hot" href="#haccp"><span><b>{c.food}</b><small>{c.first ? tx("Cooling: probe by") : tx("Cooling, 6-hour check by")} {hhmm(c.at)} · {tx("max")} {lim(c.max)}</small></span><Icon name="thermo" size={18} /></a>{/each}
-      {#if shift?.tasks.length}<p class="sh">{tx(DAY_NAME[shift.day])} · {shift.tasks.length} {tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
-        {#each shift.tasks.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{pn(x.dish)}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
-        {#if shift.tasks.length > 5}<a class="more" href="#prep">{shift.tasks.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}
+      {#if shift?.tasks.length}{@const open = shift.tasks.filter((x) => !orderTick("d" + x.k, x.g).done)}<p class="sh">{tx(DAY_NAME[shift.day])} · {!open.length ? tx("All done") : open.length < shift.tasks.length ? tf("{0} of {1} tasks left", open.length, shift.tasks.length) : shift.tasks.length + " " + tx(shift.tasks.length === 1 ? "task" : "tasks")}</p>
+        {#each open.slice(0, 5) as x (x.k)}<a class="sl" href="#prep"><span><b>{pn(x.dish)}</b><small>{tp(x.what)}{#if hrsText(x.hrs)}{" · " + tx("needs") + " " + hrsText(x.hrs)}{/if}</small></span><b class="num">{fmtG(x.g)}</b></a>{/each}
+        {#if open.length > 5}<a class="more" href="#prep">{open.length - 5} {tx("more in the prep plan")}</a>{/if}{/if}
+      {#if shift?.next && !shift.tasks.some((x) => !orderTick("d" + x.k, x.g).done)}<a class="more" href="#prep">{tx("Prep starts")} {shift.next.in === 1 ? tx("tomorrow") : new Date(Date.now() + shift.next.in * 864e5).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}: {shift.next.n} {tx(shift.next.n === 1 ? "task" : "tasks")}</a>{/if}
     </div>{/if}
     <div class="hb"><a class="go press" href="#kitchen">{tx(o.lines.length ? "Open order" : "Pick dishes")}<Icon name="fwd" size={16} /></a>
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
@@ -120,7 +121,7 @@
     <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{seasonWhen(sea.eyebrow)}</small><b>{tx(sea.title)}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
       <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
   {#if news.show && day2 && !tour.on && !keepShow && !statsAsk}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
-    <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{NEWS[0].items[0][0]}{NEWS[0].items.length > 1 ? " " + tx("and") + " " + (Math.min(3, NEWS[0].items.length) - 1) + " " + tx("more") : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
+    <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{tx(NEWS[0].items[0][0])}{NEWS[0].items.length > 1 ? " " + tx("and") + " " + (Math.min(3, NEWS[0].items.length) - 1) + " " + tx("more") : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
     {#if newsOpen}<ul>{#each NEWS[0].items.slice(0, 3) as [t, x, h]}<li><a href={h}><b>{tx(t)}</b><small>{tx(x)}</small></a></li>{/each}</ul>
       <div class="nf"><button class="ok" onclick={() => news.done()}>{tx("Got it")}</button></div>{/if}
   </section>{/if}
@@ -162,7 +163,7 @@
   {/if}
 
   <section class="sec two">
-    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={dishPic(fr)} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
+    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={dishPic(fr)} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{rt(fr)}</b><small>{rs(fr) || tx(D.folders[fr.f][0])}</small></span></a>{/if}
     {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>

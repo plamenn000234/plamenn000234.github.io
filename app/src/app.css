@@ -9,7 +9,7 @@
 @font-face { font-family: "Toque Num"; src: url("/fonts/jetbrains-mono-700.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
 /* The wordmark keeps Archivo condensed (SIL OFL 1.1, see fonts/LICENSE.txt), the same letters as the site, the icon and the store graphics: Latin only, 32 KB */
 @font-face { font-family: "Toque Mark"; src: url("/fonts/archivo-cond-latin-wght.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
-:root {
+:root { --cap: min(1, 1.15 / var(--tz, 1)); /* letters in one-line places (tab bar, small tables) grow with the phone's setting, but not past 115% */
   --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
   /* steel and graphite */
   --bg: #EBEDEF; --surface: #F6F7F8; --raised: #FFFFFF; --sunk: #DFE2E5; --ink: #1A1C1F; --ink-2: #363A40; --muted: #5A5F66; --line: #CCD1D6; --line-2: #DDE0E4; --hair: rgba(26, 28, 31, .09);
@@ -81,6 +81,8 @@ h1, h2 { font-family: var(--f-head); font-stretch: var(--head-w); font-weight: 7
 h1 { font: 800 46px/.98 var(--f-mark); font-stretch: var(--head-w); letter-spacing: -.015em; } h3 { font-size: 17px; } h4 { font-size: 15px; }
 p { margin: 0; text-wrap: pretty; } /* no lone word on the last line (impeccable straggler 13.12) */
 h1, h2, h3 { text-wrap: balance; }
+/* names people type themselves: a long one without spaces breaks inside the word instead of stretching the screen */
+main :is(h1, .ht h2, .th h2, .card.st h2, .eyebrow, .note, .back) { overflow-wrap: anywhere; } main :is(.th, .sub-h, .ht) > * { min-width: 0; }
 a { color: var(--accent); text-decoration: none; }
 /* a link inside running text is underlined, so it does not rely on colour alone (axe link-in-text-block) */
 :is(p, li) > a:not([class]) { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
@@ -107,6 +109,9 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .sec-h h2 { font-size: 24px; }
 .sec-h a, .sec-h small { font-size: 13px; }
+html.bigtext .btn { white-space: normal; padding-top: 8px; padding-bottom: 8px; min-width: 0; max-width: 100%; }
+html.bigtext .serial { flex-wrap: wrap; } html.bigtext .prog > * { min-width: 0; }
+html.bigtext .sec-h { flex-wrap: wrap; row-gap: 6px; } .sec-h > * { min-width: 0; }
 .sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 @media (min-width: 981px) { .page { padding-bottom: 48px; } }
@@ -131,7 +136,8 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 .page .back, .page .back + :is(.head, .hd, .sub-h) { position: relative; z-index: 1; color: var(--fr-ink); background: var(--fr);
   --ink: var(--fr-ink); --ink-2: var(--fr-ink); --muted: var(--fr-mute); --surface: var(--fr-2); --sunk: var(--fr-2); --line: var(--fr-mute); --hair: var(--fr-2); --accent: var(--fr-acc); }
 .back { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0 24px; padding: 14px 0 25px; color: var(--fr-mute); font-size: 14.5px; font-weight: 500; }
-.page .back { color: var(--fr-mute); }
+.page .back { color: var(--fr-mute); } .page .back > svg:first-child { margin-left: -4px; }
+@media (max-width: 699px) { .page .back { padding-top: 0; } }
 .page .back::after, .page .back + :is(.head, .hd, .sub-h)::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 9px; background: var(--rail); box-shadow: var(--rail-e); }
 .page .back:has(+ :is(.head, .hd, .sub-h)) { margin-bottom: 0; padding-bottom: 6px; } .page .back:has(+ :is(.head, .hd, .sub-h))::after { display: none; }
 .page .back + :is(.head, .hd, .sub-h) { margin: 0 0 22px; padding: 0 0 30px; max-width: none; }
@@ -214,6 +220,11 @@ html.cooking .tbar { z-index: 55 !important; bottom: calc(var(--sab) + 96px) !im
 html.cooking body { overflow: hidden; }
 /* cooking a set step by step on a phone: the step has the whole screen, the way back is on the band and "Done" stays under the thumb */
 @media (max-width: 699px) { html.stepping nav.tabs, html.stepping header.top { display: none; } html.stepping .mast { padding-top: calc(var(--sat) + 14px); } }
+/* a phone on its side by the stove: the header is one line, so the step has the screen */
+@media (max-height: 480px) and (orientation: landscape) {
+  html.stepping nav.tabs, html.stepping header.top { display: none; } html.stepping main { padding-left: 0; }
+  html.stepping .mast { padding: calc(var(--sat) + 10px) 0 19px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; } html.stepping .mast h1 { font-size: 26px; } html.stepping .mast .bk { margin: -8px 0 -8px -4px; }
+}
 html.served .tbar { display: none !important; }
 /* phone keyboard open: no bottom tabs (App.svelte kbCheck), bars that sat above them drop to the edge */
 html.kb { --tabh: 0px; }

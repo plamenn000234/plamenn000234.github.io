@@ -150,8 +150,8 @@
   .cnt { padding: 4px 16px; max-width: 640px; }
   .cr { display: flex; align-items: center; gap: 10px; min-height: 56px; box-shadow: inset 0 -1px 0 var(--hair); }
   .cr > span:first-child { flex: 1; min-width: 0; display: grid; } .cr b { font-size: 15px; font-weight: 600; } .cr small { font-size: 12.5px; color: var(--muted); }
-  .st { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: var(--r-c); background: var(--sunk); }
-  .st button { width: 38px; height: 38px; border: 0; border-radius: var(--r-c); background: var(--raised); box-shadow: var(--sh-1); display: grid; place-items: center; color: var(--ink); }
+  .st { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: var(--r-c); background: var(--sunk); }
+  .st button { width: 44px; height: 44px; border: 0; border-radius: var(--r-c); background: var(--raised); box-shadow: var(--sh-1); display: grid; place-items: center; color: var(--ink); }
   .st button:disabled { opacity: .4; }
   .st b { width: 30px; text-align: center; font: 700 17px var(--f-num); }
   .mo { width: 100%; min-height: 48px; border: 0; background: transparent; color: var(--accent); font-size: 14px; font-weight: 600; text-align: left; }

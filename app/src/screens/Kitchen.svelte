@@ -11,9 +11,10 @@
   import AddDish from "../ui/AddDish.svelte";
   import { replan } from "../core/remind";
   import { menuBalance } from "../core/balance";
-  import { ord, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supOf, setSup, supPhone } from "../core/kitchen.svelte";
+  import { ord, orderTick, tickOrder, clearTicks, compute, portions, saveOrder, savedOrders, savedMenus, openSaved, orderText, money, blankOrder, saveMenu, deleteSaved, sup, supGroups, supText, supOf, setSup, supPhone } from "../core/kitchen.svelte";
   import { orderPdf, orderCsv, mxPdf, svcPdf, orderDishes } from "../core/pdfs";
-  import { makePdf, saveFile, fileBase, fmtDay } from "../core/files";
+  import { makePdf, saveFile, fileBase, fmtDay, today } from "../core/files";
+  import { again } from "../core/ticks";
   import { byId, D, dishPic } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { fmtQ, fmtQU, wholeP } from "../core/util";
@@ -31,7 +32,6 @@
   let rev = $state(0);
   const o = $derived(ord.v);
   const c = $derived.by(() => { void rev; void JSON.stringify(o); return compute(); });
-  let ticked = $state(new Set<string>());
   const saved = $derived.by(() => { void rev; return savedOrders(); });
   const menus = $derived.by(() => { void rev; return savedMenus(); });
   const KS = ["0.5", "0.7", "0.8", "1", "1.2", "1.3", "1.5"];
@@ -39,7 +39,6 @@
   // a long order shows its dishes as short rows; the pencil opens guests, grams and popularity of one dish
   let opened = $state<string[]>([]);
   function remove(id: string) { o.lines = o.lines.filter((l) => l.id !== id); upd(); }
-  function tick(k: string) { const n = new Set(ticked); n.has(k) ? n.delete(k) : n.add(k); ticked = n; }
   let by = $state(0), showMx = $state(false), arm = $state("");
   const groups = $derived.by(() => { void JSON.stringify(sup.v); return by ? supGroups(c) : []; });
   const dishes = $derived.by(() => { void JSON.stringify(o.lines); return orderDishes(); });
@@ -53,7 +52,9 @@
   }
   const STEPS = [["ev", "Event"], ["dishes", "Dishes"], ["shop", "Shopping"], ["", "Prep plan"], ["files", "Files"]];
   function goStep(id: string) { if (!id) return router.go("#prep"); document.getElementById("k-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
-  function newOrder() { ord.set(blankOrder()); ticked = new Set(); toast.show(tx("New order")); }
+  let was = "";
+  function dated() { if (again(was, o.date, today())) clearTicks(); if (o.date > "2000") was = o.date; upd(); }
+  function newOrder() { ord.set(blankOrder()); toast.show(tx("New order")); }
 </script>
 <div class="page">
   <div class="mast"><h1>{tx("Kitchen")}</h1></div>
@@ -72,7 +73,7 @@
       <div class="kcols"><div class="kl">
       <section class="card pad ev" id="k-ev">
         <label class="tf"><span>{tx("Event or menu")}</span><input bind:value={o.name} oninput={upd} placeholder={tx("e.g. Saturday buffet")} /></label>
-        <label class="tf"><span>{tx("Date")}</span><input type="date" bind:value={o.date} oninput={upd} /></label>
+        <label class="tf"><span>{tx("Date")}</span><input type="date" bind:value={o.date} onfocus={() => (was = o.date)} oninput={dated} /></label>
         <Field label={tx("Guests")} bind:value={o.pax} /><Field label={tx("Reserve %")} bind:value={o.reserve} />
       </section>
       <section class="sec" id="k-dishes"><div class="sec-h"><h2>{tx("Dishes")}</h2><small class="muted">{o.lines.length}</small><a class="sug" href="#menu-idea"><Icon name="shuffle" size={15} />{tx("Suggest a menu")}</a></div>
@@ -105,7 +106,7 @@
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
             <h3>{tx(D.sections[i])}</h3>
-            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}<li class:got={ticked.has(k)}><button onclick={() => tick(k)}><span>{pn(it.name)}{#if it.note}<small>{tx(it.note)}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {tx(it.unit)} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? tf("buy {0}", fmtQ(sb.buy)) : tx("enough")}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{tx(fmtQU(it.q, it.unit)[1])}</i></b></button></li>{/each}</ul>
+            <ul>{#each s as it}{@const k = it.name + "|" + it.unit}{@const sb = S.v.on ? toBuy(it.name, it.q) : null}{@const T = orderTick("b" + k, it.q)}<li class:got={T.done}><button aria-pressed={T.done} onclick={() => tickOrder("b" + k, it.q)}><span>{pn(it.name)}{#if it.note}<small>{tx(it.note)}</small>{/if}{#if it.pk}<small class="pk">{it.pk} × {it.pz} {tx(it.unit)} {tx("packs")}</small>{/if}{#if sb?.tracked}<small class="sb">{tx("On hand")} {fmtQ(sb.have) === "–" ? "0" : fmtQ(sb.have)} · {sb.buy > 0 ? tf("buy {0}", fmtQ(sb.buy)) : tx("enough")}</small>{/if}{#if T.more}<small class="mr">{fmtQU(T.more, it.unit)[0]} {tx(fmtQU(T.more, it.unit)[1])} {tx("more to buy")}</small>{/if}</span><b class="num">{fmtQU(it.q, it.unit)[0]} <i>{tx(fmtQU(it.q, it.unit)[1])}</i></b></button></li>{/each}</ul>
           {/if}{/each}
         {:else}
           {#each groups as g}
@@ -202,7 +203,7 @@
   .ticket li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; box-shadow: inset 0 -1px 0 var(--hair); background: transparent; text-align: left; font-size: 15px; }
   .ticket li span { display: grid; } .ticket li small { font-size: 12px; color: var(--muted); }
   .ticket li b { font: 600 15.5px var(--f-display); white-space: nowrap; } .ticket li i { font-style: normal; font-size: 12px; color: var(--muted); }
-  .ticket li small.sb { color: var(--accent); font-weight: 600; }
+  .ticket li small.sb, .ticket li small.mr { color: var(--accent); font-weight: 600; }
   .ticket li.got button { color: var(--muted); text-decoration: line-through; }
   .al { margin-top: 12px; } .cost { margin-top: 10px; font-size: 14px; } .cost b { font: 600 18px var(--f-display); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
