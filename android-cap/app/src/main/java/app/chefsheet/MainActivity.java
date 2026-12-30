@@ -67,6 +67,7 @@ public class MainActivity extends BridgeActivity {
 
     byte[] pendingBytes;
     ActivityResultLauncher<Intent> saveLauncher;
+    Speaker speaker;
 
     @SuppressLint({"AddJavascriptInterface", "SetJavaScriptEnabled"})
     @Override
@@ -182,8 +183,7 @@ public class MainActivity extends BridgeActivity {
      * packs it into the link and opens the new address once (core/move.ts), as 2.6–2.8 did.
      */
     String startUrl(Intent i) {
-        Uri d = i != null ? i.getData() : null;
-        String link = d == null ? null : linkUrl(d);
+        String link = intentUrl(i);
         SharedPreferences p = prefs();
         if (!p.getBoolean("moved", false)) {
             // a new install has nothing at the old address; an update from 2.x before 2.6 may (2.6+ moved by itself)
@@ -191,6 +191,20 @@ public class MainActivity extends BridgeActivity {
             else if (online()) { moving = true; return "https://" + OLD_HOST + "/privacy.html"; } // a light page outside the old app; offline: next start
         }
         return link;
+    }
+
+    static final java.util.regex.Pattern WEB = java.util.regex.Pattern.compile("https?://[^\\s<>\"]+");
+
+    /** What an intent opens: a link of ours, or a web page shared from the browser, which goes to the import screen. */
+    static String intentUrl(Intent i) {
+        if (i == null) return null;
+        if (Intent.ACTION_SEND.equals(i.getAction())) {
+            String t = i.getStringExtra(Intent.EXTRA_TEXT);
+            java.util.regex.Matcher m = t == null ? null : WEB.matcher(t);
+            // t = a new address every time, or sharing the same page twice would change nothing
+            return m != null && m.find() ? HOME + "#import?url=" + Uri.encode(m.group()) + "&t=" + System.currentTimeMillis() : null;
+        }
+        return i.getData() == null ? null : linkUrl(i.getData());
     }
 
     /** An app link (app.toquebook.app or the old address) or a tech card page of toquebook.app, as an address inside the app. */
@@ -212,8 +226,7 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         if (!created) return;
-        Uri d = intent.getData();
-        String u = d == null ? null : linkUrl(d);
+        String u = intentUrl(intent);
         if (u != null) bridge.getWebView().loadUrl(u);
     }
 
@@ -263,6 +276,24 @@ public class MainActivity extends BridgeActivity {
     boolean trusted() {
         runOnUiThread(() -> { String u = bridge.getWebView().getUrl(); if (u != null) page = u; });
         try { return HOST.equals(Uri.parse(page).getHost()); } catch (Exception e) { return false; }
+    }
+
+    Speaker speaker() {
+        if (speaker == null) speaker = new Speaker(this, () -> bridge.getWebView().evaluateJavascript("window.chefsheetVoice && window.chefsheetVoice()", null));
+        return speaker;
+    }
+
+    // a voice that goes on after the app is put away has nobody to stop it
+    @Override
+    public void onStop() {
+        if (speaker != null) speaker.hush();
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroy() {
+        if (speaker != null) speaker.close();
+        super.onDestroy();
     }
 
     class Bridge {
@@ -335,6 +366,10 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void cancelReminder(String id) { ReminderReceiver.cancel(MainActivity.this, id); }
 
+        /** The week for the widget on the first screen, see app/src/core/widget.ts. */
+        @JavascriptInterface
+        public void widget(String json) { if (trusted() && json != null && json.length() < 20000) WeekWidget.save(MainActivity.this, json); }
+
         @JavascriptInterface
         public void cancelTimer(String id) { TimerReceiver.cancel(MainActivity.this, id); }
 
@@ -380,6 +415,16 @@ public class MainActivity extends BridgeActivity {
                 });
             });
         }
+
+        /** Reads a sentence aloud after the ones before it, in "en" or "es"; hush() stops and forgets the rest. */
+        @JavascriptInterface
+        public void speak(String text, String lang) {
+            if (!trusted()) return;
+            runOnUiThread(() -> speaker().speak(text, lang));
+        }
+
+        @JavascriptInterface
+        public void hush() { runOnUiThread(() -> { if (speaker != null) speaker.hush(); }); }
 
         @JavascriptInterface
         public void keepScreenOn(boolean on) {

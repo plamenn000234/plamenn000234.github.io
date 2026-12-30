@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- the phone's own text to speech, for reading the steps aloud -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -23,6 +30,8 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- press and hold the icon: my week, shopping list, find a recipe -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -34,6 +43,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="app.toquebook.app" />
+            </intent-filter>
+            <!-- a recipe page shared from the browser goes to the import screen -->
+            <intent-filter android:label="@string/share_recipe">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
             <!-- tech card pages on the site open the card in the app -->
             <intent-filter android:autoVerify="true">
@@ -59,6 +74,14 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
+        <receiver android:name=".WeekWidget" android:exported="false" android:label="@string/short_week">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/week_widget" />
+        </receiver>
         <receiver android:name=".TimerReceiver" android:exported="false" />
         <receiver android:name=".ReminderReceiver" android:exported="false" />
     </application>

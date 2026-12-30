@@ -5,10 +5,10 @@
   import { minText } from "../core/cardinfo";
   import { loc, session, type HomeData, type HomeSet } from "../core/home";
   import { fitSet } from "../core/eat";
-  import { eat, weeks } from "../core/weekState.svelte";
+  import { weeks, table } from "../core/weekState.svelte";
   import { dayOf } from "../core/week";
   let { s, d }: { s: HomeSet; d: HomeData } = $props();
-  const fit = $derived(fitSet(d, s, eat.v));
+  const fit = $derived(fitSet(d, s, table()));
   const dishes = $derived(fit.r.map((id) => d.r[id]));
   const was = $derived(weeks.v.find((x) => x.set === s.id)?.start);
   const S = $derived(session(dishes));

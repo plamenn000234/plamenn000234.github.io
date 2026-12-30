@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="list" android:enabled="true" android:icon="@drawable/ic_short_list" android:shortcutShortLabel="@string/short_list">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.chefsheet" android:targetClass="app.chefsheet.MainActivity" android:data="https://app.toquebook.app/#week?v=2" />
+    </shortcut>
+    <shortcut android:shortcutId="week" android:enabled="true" android:icon="@drawable/ic_short_week" android:shortcutShortLabel="@string/short_week">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.chefsheet" android:targetClass="app.chefsheet.MainActivity" android:data="https://app.toquebook.app/#week" />
+    </shortcut>
+    <shortcut android:shortcutId="find" android:enabled="true" android:icon="@drawable/ic_short_find" android:shortcutShortLabel="@string/short_find">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.chefsheet" android:targetClass="app.chefsheet.MainActivity" android:data="https://app.toquebook.app/#recipes" />
+    </shortcut>
+</shortcuts>

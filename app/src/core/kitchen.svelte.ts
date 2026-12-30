@@ -3,13 +3,14 @@ import { Persisted, KEYS, read, write } from "./store.svelte";
 import { D, byId, leadOf, namesOf, type Recipe } from "./catalog";
 import { CURS, ALG } from "./constants";
 import { roundQty, fmtQU, wholeP } from "./util";
-import { dec } from "./dec";
+import { curText } from "./dec";
 import { lifeHit } from "./life";
+import { ticked, toggle, type Ticks } from "./ticks";
 import { fmtDay } from "./files";
 import { t as tx, tf, pn } from "./i18n.svelte";
 
 export interface Line { id: string; pax: number | null | ""; mode: "buffet" | "plated"; gpg: number | null; pre: string | null; k: number }
-export interface Order { name: string; date: string; pax: number; reserve: number; lines: Line[]; sid: string | null }
+export interface Order { name: string; date: string; pax: number; reserve: number; lines: Line[]; sid: string | null; /** ticked off in the prep plan and the shopping (ticks.ts) */ done?: Ticks }
 export const blankOrder = (): Order => ({ name: "", date: "", pax: 50, reserve: 10, lines: [], sid: null });
 
 export const favs = new Persisted<string[]>(KEYS.favs, []);
@@ -32,7 +33,7 @@ export const lastOut = new LastOut();
 if (!ord.v || !Array.isArray(ord.v.lines)) ord.set(blankOrder());
 
 export const curSym = () => (CURS.find((c) => c[0] === cur.v) || CURS[0])[1];
-export const money = (v: number) => curSym() + " " + dec((Math.round(v * 100) / 100).toFixed(2));
+export const money = (v: number) => curText(v, curSym());
 
 export function toggleFav(id: string) {
   favs.set(favs.v.includes(id) ? favs.v.filter((x) => x !== id) : [id, ...favs.v]);
@@ -69,6 +70,11 @@ export function course(r: Recipe): [string, number] {
   if (f === "Sides" || /garnish|side/.test(s)) return ["Garnish", 50];
   return ["Main", 90];
 }
+/** Is a line of the prep plan ("d", "s", "i" keys) or of the shopping ("b") done, and how much is missing when the guests changed. */
+export const orderTick = (k: string, q: number) => ticked(ord.v.done, k, q);
+export function tickOrder(k: string, q: number) { ord.v.done = toggle(ord.v.done, k, q); ord.save(); }
+/** Takes the ticks off: all of them, or those of the prep plan only (the shopping, "b", stays). */
+export function clearTicks(prep = false) { ord.v.done = prep ? Object.fromEntries(Object.entries(ord.v.done || {}).filter(([k]) => k[0] === "b")) : undefined; ord.save(); }
 export const inOrder = (id: string) => ord.v.lines.some((l) => l.id === id);
 export function addLine(id: string) {
   const r = byId.get(id); if (!r) return false;
@@ -109,7 +115,7 @@ export function tally(dishes: { r: Recipe; p: number }[]) {
   }
   return { secs, algs: [...algs].sort((a, b) => a - b), count: secs.reduce((a, s) => a + s.length, 0), miss, cost, buy };
 }
-export interface Saved { id: string; kind?: string; name: string; date?: string; pax: number; reserve: number; lines: Line[]; updatedAt: number; deleted?: boolean }
+export interface Saved { id: string; kind?: string; name: string; date?: string; pax: number; reserve: number; lines: Line[]; updatedAt: number; deleted?: boolean; done?: Ticks }
 export const savedOrders = () => read<Saved[]>(KEYS.saved, []).filter((x) => x && Array.isArray(x.lines) && !x.deleted);
 export const savedMenus = () => read<Saved[]>(KEYS.menus, []).filter((x) => x && Array.isArray(x.lines) && !x.deleted);
 export function saveOrder() {
@@ -117,14 +123,14 @@ export function saveOrder() {
   const o = ord.v, s = read<Saved[]>(KEYS.saved, []);
   if (!o.sid) o.sid = "l" + Date.now().toString(36);
   const rec: Saved = { kind: "order", id: o.sid, name: o.name || "Untitled order", date: o.date || "", pax: Number(o.pax) || 0, reserve: Number(o.reserve) || 0,
-    lines: o.lines.map((l) => ({ id: l.id, pax: l.pax, mode: l.mode, gpg: l.gpg, pre: l.pre || null, k: Number(l.k) || 1 })), updatedAt: Date.now() };
+    lines: o.lines.map((l) => ({ id: l.id, pax: l.pax, mode: l.mode, gpg: l.gpg, pre: l.pre || null, k: Number(l.k) || 1 })), updatedAt: Date.now(), ...(o.done ? { done: { ...o.done } } : {}) };
   const i = s.findIndex((x) => x.id === o.sid); if (i >= 0) s[i] = rec; else s.unshift(rec);
   write(KEYS.saved, s); ord.save(); return rec;
 }
 export function openSaved(id: string, menu = false) {
   const o = (menu ? savedMenus() : savedOrders()).find((x) => x.id === id); if (!o) return false;
   ord.set({ name: o.name || "", date: menu ? "" : o.date || "", pax: o.pax || (menu ? ord.v.pax : 0), reserve: o.reserve ?? 10,
-    lines: (o.lines || []).filter((l) => byId.has(l.id)).map((l) => ({ ...l })), sid: menu ? null : id });
+    lines: (o.lines || []).filter((l) => byId.has(l.id)).map((l) => ({ ...l })), sid: menu ? null : id, ...(!menu && o.done ? { done: { ...o.done } } : {}) });
   return true;
 }
 /** "1.2 kg", "24 pcs" in the language of the app. */

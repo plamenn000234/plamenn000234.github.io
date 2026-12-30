@@ -36,7 +36,7 @@
 </script>
 <div class="page">
   <a class="back" href="#settings"><Icon name="back" size={16} />{tx("Settings")}</a>
-  <div class="head"><p class="eyebrow">{tx("Optional")}</p><h1>{tx("Account")}</h1></div>
+  <div class="head"><h1>{tx("Account")}</h1></div>
   {#if !cloud.signed}
     <section class="card pad st">
       <h2>{tx("Sign in to keep your kitchen in the cloud")}</h2>
@@ -47,7 +47,7 @@
         <li><Icon name="learn-cert" size={16} /><span><b>{tx("Certificates with a QR")}</b> {tx("that an employer can check.")}</span></li>
       </ul>
       <div class="g" bind:this={gEl}></div>
-      {#if gState === "no"}<p class="note">{tx(isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online.")}</p>{/if}
+      {#if gState === "no"}<p class="note">{tx(isNative && !isIOSApp ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online.")}</p>{/if}
       <p class="note">{tx(isIOSApp ? "Without an account everything works as now and stays on this device. We only keep your name and email from Apple or Google." : "Without an account everything works as now and stays on this device. We only keep your name and email from Google.")} <a href="../privacy.html">{tx("Privacy policy")}</a></p>
     </section>
   {:else}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- only in the test APK, never in the bundle for Google Play -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="app.chefsheet.WidgetTest" android:exported="true" android:theme="@android:style/Theme.DeviceDefault.DayNight" />
+    </application>
+</manifest>

@@ -256,3 +256,27 @@ may say "checked by a chef" until Plamen has checked it. Differences from the ca
 - lemontart, pumpkinpie: shop pastry (no 8), an 18 cm tin; cream for evaporated milk in the pumpkin pie. The lemon filling is cooked to 82 °C over water and not baked.
 - cantucci: no butter and honey (7), lemon zest for orange. Kept at room temperature; whole nuts are a choking hazard under five, the `!` line says so.
 - flourlesscake: a 16 cm tin, at least 75 °C in the middle.
+
+## Check of the first 24 dishes, 29.12.2026
+
+Plamen asked Claude to check them against professional norms: ratios, salt, times, core temperatures, reheating. This is a desk check
+with published professional recipes and arithmetic. Nobody cooked them, so the rule at the top of this file still holds.
+
+- goulash: 400 g onions for 650 g beef and no flour. Thomas Sixt cooks onion and beef one to one, the onions are the thickener; the card has a third.
+- cottage: 300 g cauliflower and 400 g potatoes, dried in the pan, 40 ml milk. With more cauliflower than potato the mash runs.
+- leek: 400 g leeks and 300 g potatoes. The card has them the other way round and tastes of potato.
+- lasagne: quark drained, a spoon of cornflour in it. America's Test Kitchen puts starch in its cream sauce so that it does not curdle.
+- tagine: boneless thighs, 30 minutes. A breast is done at 71 to 74 °C and dries out when it is reheated; a thigh is best near 90 °C.
+- chickpea: 240 ml coconut milk, as on the card for the same chickpeas.
+- lentil: half the vinegar first, the rest to taste.
+- minestrone: half the salt, because the stock, the pesto and the cheese bring about 2 g a head.
+- meatballs: one egg and 60 ml milk for two eggs. One egg a pound of mince is the norm, two make them firm and rubbery.
+- hunter: one can of tomatoes, 2 tbsp of paste, 200 ml wine. RecipeTin Eats, Once Upon a Chef and Tesco use one 400 g can for 4 people or more.
+- chickenpie: the sweet potatoes are dried in the pan before the mash.
+- porkbeans: 500 g pork, 145 g of meat a head with the chorizo; it was 100 g.
+- splitpea: the hock is blanched to take off salt, then 2½ hours in all; it was 2.
+- ropa: the flank simmers for 2½ hours. Saveur gives 2 to 3.
+- blackbean: stock instead of water, less salt: rinsed canned beans give the water nothing.
+- bolognese: stays without wine; the `!` line says how to use it. The recipe registered in Bologna in 2023 has wine, the milk is optional.
+- tinga: 40 g of chipotle stays (Rick Bayless has 3 to 4 chillies for a pound of chicken), half for children. ale, dal, tomatosoup: the step says what to do when the meat, the toor dal or the tomatoes differ.
+- chilli, whitebean, chickencurry, madras: no change.

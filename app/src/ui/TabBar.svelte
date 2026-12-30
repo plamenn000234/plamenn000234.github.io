@@ -26,15 +26,15 @@
 </nav>
 <style>
   /* docked to the edge like the shelf of the pass, the open tab marked by an orange ticket tab (deep analysis 10.12 item 5) */
-  .tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); height: calc(var(--tabh) + var(--sab)); padding: 0 4px var(--sab);
+  .tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: calc(var(--tabh) + var(--sab)); padding: 0 4px var(--sab);
     background: var(--fr); --ink: var(--fr-ink); --muted: var(--fr-mute); --accent: var(--fr-acc); --surface: var(--fr); }
-  a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; transition: color .2s; -webkit-user-select: none; user-select: none; }
+  a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--muted); font-size: calc(12px * var(--cap)); font-weight: 600; letter-spacing: .01em; transition: color .2s; -webkit-user-select: none; user-select: none; }
   .pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: var(--r-c); transition: background .25s var(--ease), transform .25s var(--ease-out); }
   a:active .pill { transform: scale(.9); }
   a[aria-current="page"] { color: var(--ink); font-weight: 700; }
   a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 3px; background: var(--accent); }
   a[aria-current="page"] .pill :global(svg) { stroke-width: 1.9; }
-  .badge { position: absolute; top: 6px; left: calc(50% + 12px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: var(--r-c); background: var(--accent); color: var(--accent-ink); font: 700 10.5px/17px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px var(--surface); }
+  .badge { position: absolute; top: 6px; left: calc(50% + 12px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: var(--r-c); background: var(--accent); color: var(--accent-ink); font: 700 calc(10.5px * var(--cap))/17px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px var(--surface); }
   .top { display: none; }
   /* tablets in portrait: a rail on the left keeps the thumb zone free and gives the page its full height */
   @media (min-width: 700px) and (max-width: 980px) {

@@ -2,7 +2,7 @@
 
 %% barbecue | Barbecue from the oven | Barbacoa en el horno | Pulled pork, sticky BBQ chicken and Boston baked beans | Cerdo desmigado, pollo glaseado con barbacoa y alubias al estilo de Boston
 
-=== pulledpork | 6ba7bca0 | smoker | Pulled pork with vinegar sauce | Cerdo desmigado con salsa de vinagre | fz60
+=== pulledpork | 6ba7bca0 | pulledpork | Pulled pork with vinegar sauce | Cerdo desmigado con salsa de vinagre | fz60
 1000 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 16 | 1 tbsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 25 | 2 tbsp p | 5 | Brown sugar | Azúcar moreno
@@ -19,7 +19,7 @@
 @ Cover and reheat with a spoon of water until steaming all through. | Tapa y recalienta con una cucharada de agua hasta que humee por completo.
 + Soft buns and slaw | Panecillos tiernos y ensalada de col
 
-=== stickychicken | b6fbbdee | grill | Sticky BBQ chicken | Pollo glaseado con salsa barbacoa | fz60
+=== stickychicken | b6fbbdee | stickychicken | Sticky BBQ chicken | Pollo glaseado con salsa barbacoa | fz60
 1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 8 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce
@@ -37,7 +37,7 @@
 + Potato wedges or slaw | Gajos de patata o ensalada de col
 ! BBQ sauces often contain mustard, celery or fish. Check the label. | Las salsas barbacoa suelen llevar mostaza, apio o pescado. Revisa la etiqueta.
 
-=== bostonbeans | 5243319b | potjie | Boston baked beans with bacon | Alubias al horno al estilo de Boston con beicon
+=== bostonbeans | 5243319b | bostonbeans | Boston baked beans with bacon | Alubias al horno al estilo de Boston con beicon
 150 | | 0 | Smoked bacon | Beicon ahumado
 160 | 1 large | 3 | Onion | Cebolla
 720 | 3 can d | 5 | White beans | Alubias blancas | white beans, cooked
@@ -57,7 +57,7 @@
 
 %% nooven | Hot days, no oven | Días de calor, sin horno | Summer vegetable soup with pesto, caponata with mozzarella and cold peanut chicken noodles | Sopa de verduras de verano con pesto, caponata con mozzarella y fideos fríos de pollo y cacahuete
 
-=== pistou | fc4a68f3 | soup | Summer vegetable soup with basil pesto | Sopa de verduras de verano con pesto de albahaca | fz60
+=== pistou | fc4a68f3 | pistou | Summer vegetable soup with basil pesto | Sopa de verduras de verano con pesto de albahaca | fz60
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 200 | 1 large | 3 | Leek, cleaned | Puerro limpio | leek
 160 | 2 | 3 | Carrots | Zanahorias
@@ -123,7 +123,7 @@
 
 %% school | Back to school | Vuelta al cole | Sausage and bean pot, penne bake with hidden vegetables and a cod tray with red pepper sauce | Salchichas con judiones, macarrones al horno con verduras escondidas y bandeja de bacalao con salsa de pimiento
 
-=== sausagebeans | 23ad90b2 | pan | Sausage and butter bean pot | Salchichas con judiones y tomate | fz60
+=== sausagebeans | 23ad90b2 | sausagebeans | Sausage and butter bean pot | Salchichas con judiones y tomate | fz60
 480 | 8 | 0 | Pork sausages | Salchichas frescas de cerdo | pork sausages +1,12
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 160 | 1 large | 3 | Onion | Cebolla
@@ -141,7 +141,7 @@
 + Mash or bread | Puré de patatas o pan
 ! Most sausages contain wheat and sulphites, some contain milk or mustard. Check the label. | Casi todas las salchichas llevan trigo y sulfitos, y algunas leche o mostaza. Revisa la etiqueta.
 
-=== pennebake | 14aae4ba | pasta | Penne bake with beef and hidden vegetables | Macarrones al horno con carne y verduras escondidas
+=== pennebake | 14aae4ba | pennebake | Penne bake with beef and hidden vegetables | Macarrones al horno con carne y verduras escondidas
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 450 | | 0 | Beef mince | Carne picada de ternera
 120 | 1 | 3 | Onion | Cebolla
@@ -162,7 +162,7 @@
 @ Cover and reheat with a spoon of water until steaming all through. | Tapa y recalienta con una cucharada de agua hasta que humee por completo.
 + Green salad | Ensalada verde
 
-=== codromesco | 688c57d2 | fish | One-tray cod with potatoes, beans and red pepper sauce | Bacalao en bandeja con patatas, judías verdes y salsa de pimiento
+=== codromesco | 688c57d2 | codromesco | One-tray cod with potatoes, beans and red pepper sauce | Bacalao en bandeja con patatas, judías verdes y salsa de pimiento
 600 | | 3 | Small potatoes | Patatas pequeñas | potato
 75 | 5 tbsp p | 6 | Olive oil | Aceite de oliva
 4 | 2 tsp p | 6 | Smoked paprika | Pimentón ahumado
@@ -182,7 +182,7 @@
 
 %% pumpkinpots | Pumpkin and mushrooms | Calabaza y setas | Lamb and lentil curry with pumpkin, mushroom bourguignon and squash lasagne | Curri de cordero y lentejas con calabaza, champiñones a la borgoñona y lasaña de calabaza
 
-=== dhansak | 5827aed7 | handi | Lamb, lentil and pumpkin curry (dhansak) | Curri de cordero, lentejas y calabaza (dhansak) | fz60
+=== dhansak | 5827aed7 | dhansak | Lamb, lentil and pumpkin curry (dhansak) | Curri de cordero, lentejas y calabaza (dhansak) | fz60
 140 | | 5 | Dry red lentils | Lentejas rojas secas | red lentils
 350 | | 3 | Pumpkin or butternut squash, peeled | Calabaza pelada | pumpkin
 200 | ½ can | 5 | Chopped tomatoes | Tomate troceado
@@ -206,7 +206,7 @@
 @ Reheat with a splash of water until steaming all through. | Recalienta con un chorrito de agua hasta que humee por completo.
 + Rice or flatbread | Arroz o pan plano
 
-=== mushroombourguignon | 82f240ae | porcini | Mushroom bourguignon with lentils | Champiñones a la borgoñona con lentejas | fz60
+=== mushroombourguignon | 82f240ae | mushroombourguignon | Mushroom bourguignon with lentils | Champiñones a la borgoñona con lentejas | fz60
 15 | | 5 | Dried porcini | Boletus secos | dried porcini
 800 | | 3 | Mushrooms | Champiñones
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva

@@ -67,7 +67,7 @@
 > 2+5 13 | Take off the lid, stir in the garam masala and boil for 5 minutes, until the sauce is thick and glossy. Pick out the whole spices. | Quita la tapa, añade el garam masala y hierve 5 minutos, hasta que la salsa quede espesa y brillante. Retira las especias enteras.
 @ Cover and reheat gently until steaming all through. Add a splash of water if the sauce is too thick. | Tapa y recalienta a fuego suave hasta que humee por completo. Añade un chorrito de agua si la salsa está muy espesa.
 
-=== moussaka | db36770b | aubergine | Moussaka | Musaca griega
+=== moussaka | db36770b | moussaka | Moussaka | Musaca griega
 600 | 2 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 350 | 2 | 3 | Potatoes | Patatas | potatoes
 56 | 4 tbsp p | 6 | Olive oil | Aceite de oliva

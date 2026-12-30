@@ -9,7 +9,7 @@
   import DayDot from "../ui/DayDot.svelte";
   import { ROOT, D } from "../core/catalog";
   import { minText } from "../core/cardinfo";
-  import { eat, home, nextStart, useSet, wk } from "../core/weekState.svelte";
+  import { eat, home, nextStart, useSet, wk, table } from "../core/weekState.svelte";
   import { manyStocks, SET_DAYS, buyText, loc, session, shopping, prodName } from "../core/home";
   import { dayOf, isOver } from "../core/week";
   import { router } from "../core/router.svelte";
@@ -20,7 +20,7 @@
   home.load().catch(() => {});
   const s = $derived(home.d?.sets.find((x) => x.id === id));
   // the set as written, changed for what this table does not eat, or changed by hand (kept in the address: ?d=a,b,c)
-  const fit = $derived(s && home.d ? fitSet(home.d, s, eat.v) : null);
+  const fit = $derived(s && home.d ? fitSet(home.d, s, table()) : null);
   const ids = $derived((home.d && pickIds(home.d, router.route.q.get("d"))) || fit?.r || []);
   const own = $derived(!!fit && ids.join() !== fit.r.join());
   const out = $derived(own || !fit ? [] : fit.out);

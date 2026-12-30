@@ -1,5 +1,4 @@
 <script lang="ts" module>
-  const scaleMem = new Map<string, number>();
   let banquet = false; // Fuego's "that's a banquet" comes once per app session
 </script>
 <script lang="ts">
@@ -10,6 +9,7 @@
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
   import Icon from "../ui/Icon.svelte";
+  import { bench, keepBench } from "../core/bench";
   import OrderMark from "../ui/OrderMark.svelte";
   import FavStar from "../ui/FavStar.svelte";
   import StepMark from "../ui/StepMark.svelte";
@@ -23,16 +23,19 @@
   import ReportFix from "../ui/ReportFix.svelte";
   import { shareLink, shareUrl, errText } from "../core/cloud.svelte";
   import { read, KEYS } from "../core/store.svelte";
-  import { algsIn, byId, detail, D, headIn, isEs, noteIn, piecesIn, R, stepsIn, storeIn, webUrl, type Detail, type Recipe, dishPic } from "../core/catalog";
+  import { algsIn, byId, detail, D, headIn, isEs, noteIn, piecesIn, R, stepsIn, storeIn, webUrl, type Detail, type Mine, type Recipe, dishPic } from "../core/catalog";
   import { REPORT_TO, ALG } from "../core/constants";
   import { stepWeights, headOf, partOf, batchNote, fmtG, por, eggPcs, spoons, vegPcs } from "../core/util";
   import { withF, region, rules } from "../core/region";
+  import { foldersOf } from "../core/folders.svelte";
+  import FolderSheet from "../ui/FolderSheet.svelte";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
   import { router } from "../core/router.svelte";
   import { recipePdf, svcPdf, ppdsPdf } from "../core/pdfs";
   import { makePdf, fileBase } from "../core/files";
+  import MyPhoto from "../ui/MyPhoto.svelte";
   import { notes, noteOf, setNote } from "../core/notes.svelte";
   import { CK, checkOf, markChecked, unmark, cardVer, STANDARD_ED } from "../core/checks.svelte";
   import { LP } from "../core/learnProgress.svelte";
@@ -60,7 +63,7 @@
   let sbOpen = $state(false), why = $state(""), whyP = 0; // "scale by portion size / from what I have" panel and what it scaled to
   $effect(() => { if (p !== whyP) why = ""; });
   function week() { if (r) toast.show(tx(toggleWeek(r.id) ? "Added to my week" : "Removed from my week")); }
-  let editNote = $state(false), draft = $state(""), more = $state(false);
+  let editNote = $state(false), draft = $state(""), more = $state(false), folder = $state(false);
   // a kitchen note the chef wrote sits at the top, where the cook reads it before cooking; "add a note" waits at the bottom
   let noteAt = $state<"top" | "bottom">("bottom");
   const note = $derived.by(() => { void notes.v; return r ? noteOf(r.id) : ""; });
@@ -68,15 +71,16 @@
   let got = $state(new Set<string>()), done = $state(new Set<string>());
   let marks = $state(false); // the animated step ticks are drawn (else the CSS tick)
   $effect(() => {
-    const rr = r; d = null; err = false; got = new Set(); done = new Set(); editNote = false;
+    const rr = r; d = null; err = false; const was = rr && bench(rr.id); got = new Set(was?.g); done = new Set(was?.d); editNote = false;
     noteAt = rr && untrack(() => noteOf(rr.id)) ? "top" : "bottom";
     if (!rr) return;
     // a link from the site carries the portions the cook set there: #r-id?p=80
     const qp = Math.round(Number(untrack(() => router.route.q.get("p"))));
-    p = (qp >= 1 && qp <= 5000 ? qp : 0) || scaleMem.get(rr.id) || (who.home && rr.N > BASE ? BASE : rr.N); untrack(() => { seen(rr.id); lifeHit("card"); });
+    p = (qp >= 1 && qp <= 5000 ? qp : 0) || was?.p || (who.home && rr.N > BASE ? BASE : rr.N); untrack(() => { seen(rr.id); lifeHit("card"); });
     detail(rr).then((x) => { if (r === rr) d = x || { c: [] }; }).catch(() => (err = true));
   });
-  $effect(() => { if (r) scaleMem.set(r.id, p); });
+  // the phone may close the app in the middle of a shift: portions and ticks wait on the card (bench.ts)
+  $effect(() => { if (r && d && (p !== r.N || got.size || done.size || bench(r.id))) keepBench({ id: r.id, p, g: [...got], d: [...done] }); });
   // scaled up past 300 portions: a surprised Fuego (once per session, never when the card opens already scaled)
   let p0 = -1;
   $effect(() => { const v = p; if (p0 >= 0 && p0 < 300 && v >= 300 && !banquet) { banquet = true; toast.show("That's a banquet, chef. Check pans and fridge space", "hot"); } if (p0 >= 0 && v !== p0 && r && v !== r.N) untrack(softWin); p0 = v; });
@@ -85,6 +89,7 @@
   // home batches: eggs in pieces and small amounts in spoons beside the grams
   const small = (n: string, g: number) => eggPcs(n, g) || (p <= 12 ? spoonText(spoons(n, g) || (who.home ? vegPcs(n, g) : "")) : "");
   const cost = $derived(r ? recipeCost(r) : null);
+  const inF = $derived(r ? foldersOf(r.id) : []);
   const fav = $derived(r ? favs.v.includes(r.id) : false);
   const io = $derived.by(() => { void ord.v.lines.length; return r ? inOrder(r.id) : false; });
   home.load().catch(() => {});
@@ -162,6 +167,7 @@
   }
   const nv = (v: number, i: number) => (typeof v === "number" ? (i === 3 ? Math.round(v) : dec(String(Math.round(v * 10) / 10))) : v);
   const tick = (s: Set<string>, k: string) => { haptic(8); const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };
+  const web = $derived.by(() => { const s = r?.mine ? read<Mine[]>(KEYS.mine, []).find((x) => x.id === r!.id)?.src : ""; return s && /^https?:\/\//.test(s) ? s : ""; });
   const usedIn = $derived(r?.semi ? R.filter((x) => x.mine && x.semis?.some((s) => s[0] === r!.id)) : []);
 </script>
 {#snippet notesBox()}
@@ -175,8 +181,10 @@
       {:else}
         <button class="nadd" onclick={() => { draft = ""; editNote = true; }}><Icon name="edit" size={16} />{tx(who.home ? "Add a note" : "Add a note for your kitchen")}</button>
       {/if}
+      {#if r}<div class="mp"><MyPhoto id={r.id} name={rt(r)} /></div>{/if}
     </section>
 {/snippet}
+{#snippet homeLink()}{#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}{/snippet}
 {#if !r}
   <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
@@ -194,8 +202,8 @@
     <div><dt>{tx("Batch")}</dt><dd>{r.N}<small> {tx(r.N === 1 ? "portion" : "portions")}</small></dd></div>
     <div><dt>{tx("Portion")}</dt><dd>{r.pg ? r.pg : "–"}<small> {r.pg ? r.pu || "g" : ""}</small></dd></div>
     {#if r.kcal}<div><dt>{tx("Energy")}</dt><dd>{r.kcal}<small> kcal</small></dd></div>{/if}
-    {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum).replace(/^\S+ /, "")}<small> {tx("/ port.")}</small></dd></div>{/if}
-    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs">{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
+    {#if cost && cost.n}<div><dt>{tx("Cost")}</dt><dd>{money(cost.sum)}<small> {tx("/ port.")}</small></dd></div>{/if}
+    <div class="k alg"><dt>{tx("Allergens")}</dt><dd class="sm">{#if r.algs.length}<span class="algs" class:many={r.algs.length > 3}>{#each r.algs as a}<Allergen {a} />{/each}</span>{:else}{tx("No EU allergens")}{/if}</dd></div>
   </dl>
   </div>
   {#if who.home && notEaten(r)}<p class="noeat" role="note">{tx("You said you do not eat")}: {notEaten(r)}.</p>{/if}
@@ -206,29 +214,27 @@
     <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
-  {#if who.home}<p class="wf note">{wfit}{#if iw}. <a href="#week">{tx("Open my week")}</a>{/if}</p>
-  {:else}<div class="wkl"><button aria-pressed={iw} onclick={week}><Icon name={iw ? "check" : "plus"} size={18} /><span><b>{tx(iw ? "In my week" : "Add to my week")}</b><small>{wfit}</small></span></button>{#if iw}<a href="#week">{tx("Open")}</a>{/if}</div>{/if}
-  {#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  {#if who.home}<p class="wf note">{wfit}{#if iw}. <a href="#week">{tx("Open my week")}</a>{/if}</p>{@render homeLink()}{/if}
   {#if more}<div class="menu card" role="group" aria-label={tx("More for this recipe")}>
     {#if who.home}<button onclick={() => toast.show(addLine(r.id) ? "Heard. On the order" : "86'd from the order")}><Icon name="tab-order" size={18} /><span>{tx(io ? "In the order" : "Add to order")}</span></button>{/if}
     <button aria-label={tx("PDF")} onclick={() => makePdf(fileBase(rt(r)) + "_" + p + "p.pdf", async () => (d ? recipePdf(r, d, p, note) : null))}><Icon name="pdf" size={18} /><span>{tx("PDF for")} {p} {tx(p === 1 ? "portion" : "portions")}</span></button>
     <button aria-label={tx("Service card")} onclick={() => makePdf("Service_Card_" + fileBase(rt(r)) + ".pdf", () => svcPdf([r]))}><Icon name="cook" size={18} /><span>{tx("Service card for the waiters")}</span></button>
     <button aria-label={tx("Grab & Go labels")} onclick={() => makePdf("Labels_" + fileBase(rt(r)) + "_" + p + ".pdf", () => ppdsPdf(r, d, p, { kitchen: (() => { try { return JSON.parse(localStorage.getItem("cs-book") || "{}").kitchen || ""; } catch { return ""; } })() }))}><Icon name="pdf" size={18} /><span>{tx("Grab & Go labels")} · {p}</span></button>
     <button aria-label={tx("Share")} onclick={() => shareText(rt(r), text())}><Icon name="share" size={18} /><span>{tx("Share as text")}</span></button>
+    <button aria-label={tx("Folders")} onclick={() => (folder = true)}><Icon name="book" size={18} /><span>{tx(inF.length ? "In your folders" : "Put in a folder")}{#if inF.length}: {inF.map((x) => x.n).join(", ")}{/if}</span></button>
     <button aria-label={tx("Copy")} onclick={() => copyText(text(), "Recipe copied")}><Icon name="copy" size={18} /><span>{tx("Copy as text")}</span></button>
     {#if r.mine}<a aria-label={tx("Edit")} href="#edit-{r.id}"><Icon name="edit" size={18} /><span>{tx("Edit")}</span></a><button aria-label={tx("Send by link")} disabled={linkBusy} onclick={() => byLink(r)}><Icon name="share" size={18} /><span>{tx("Send by link: anyone can open and save it")}</span></button>
     {:else}<a aria-label={tx("Make it mine")} href="#new?from={r.id}"><Icon name="edit" size={18} /><span>{tx("Make it mine: a copy you can edit")}</span></a>{/if}
   </div>{/if}
 
+  {#if folder}<FolderSheet id={r.id} name={rt(r)} onclose={() => (folder = false)} />{/if}
   <div class="stick-s" bind:this={sent} aria-hidden="true"></div>
   <div class="scaler card" class:stuck>
     <span class="lb">{tx("Portions")}</span>
     <Stepper bind:value={p} />
-    <div class="qk">{#each quick as qv}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
+    <div class="qk" {@attach (el) => { void id; requestAnimationFrame(() => { const on = el.querySelector<HTMLElement>('[aria-pressed="true"]'); if (on) el.scrollLeft = on.offsetLeft - el.offsetLeft - 44; }); }}>{#each quick as qv (qv)}<button aria-pressed={p === qv} onclick={() => (p = qv)}>{qv}</button>{/each}</div>
     {#if p !== r.N}<span class="fx note">× {dec((Math.round(f * 100) / 100).toLocaleString("en"))} {tx("of the base batch")}{#if why} · {why}{/if}</span>{/if}
-    {#if d?.c.length}<button class="sbt" aria-expanded={sbOpen} onclick={() => (sbOpen = !sbOpen)}>{tx("By weight")}</button>{/if}
   </div>
-  {#if sbOpen && d}<ScaleBy {r} {d} onpick={(n, w) => { whyP = n; p = n; why = w; sbOpen = false; }} />{/if}
   {#if noteAt === "top"}{@render notesBox()}{/if}
 
   {#if err}<p class="note pad">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
@@ -236,13 +242,14 @@
   {:else if !d.c.length}<Empty title={tx("This recipe card is not finished yet")}>{tx("Ingredients and method will be added in an update.")}</Empty>
   {:else}
     <div class="body">
-      <section><h2>{tx("Ingredients")}</h2>
+      <section><div class="ih"><h2>{tx("Ingredients")}</h2><button class="sbt" aria-expanded={sbOpen} onclick={() => (sbOpen = !sbOpen)}>{tx("By weight")}</button></div>
+        {#if sbOpen}<ScaleBy {r} {d} onpick={(n, w) => { whyP = n; p = n; why = w; sbOpen = false; }} />{/if}
         {#each d.c as c, ci}{#if c[2].some((x) => !/^(cooked |total )?yield/i.test(x[0]))}<div class="comp">
           {#if d.c.length > 1 || c[0]}<h3>{partOf(headIn(d, c), p !== r.N)}</h3>{/if}
           {#if c[1]?.length}<p class="note">{p !== r.N && c[1].some(batchNote) ? tf("Full batch of {0}:", r.N) + " " : ""}{c[1].map((n) => noteIn(d, n)).join(" · ").replace(/Batch · /g, "")}</p>{/if}
           <ul class="ing">{#each c[2] as x, i}{@const k = ci + ":" + i}<li class:got={got.has(k)} class:yl={/^(yield|cooked yield)/i.test(x[0])}><button onclick={() => (got = tick(got, k))}><span>{pn(x[0])}</span><b class="num">{typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}</b></button>{#if d.li?.[x[0]] && byId.get(d.li[x[0]])}<a class="pl press" href="#r-{d.li[x[0]]}" aria-label={tx("Open the tech card") + ": " + rt(byId.get(d.li[x[0]])!)}><Icon name="fwd" size={16} /></a>{/if}</li>{/each}</ul>
         </div>{/if}{/each}
-        <p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>
+        {#if got.size || done.size}<button class="clr" onclick={() => { got = new Set(); done = new Set(); }}>{tx("Clear the ticks")}</button>{:else}<p class="note">{tx("Tap an ingredient or a step to tick it off. Tap a time to start a timer.")}</p>{/if}
       </section>
       <section><h2>{tx("Method")}</h2>
         {#if words.length}<details class="kw"><summary>{tx("Kitchen words here")}: <span>{words.map((w) => w.w).join(", ")}</span></summary><Plain {words} /></details>{/if}
@@ -252,12 +259,14 @@
         {#if links.length}<div class="lnk-c"><p class="eyebrow">{tx("Tech cards used here")}</p>{#each links as x (x.id)}<a class="press" href="#r-{x.id}"><Dish kind={dishPic(x)} size={36} /><span>{rt(x)}</span><Icon name="fwd" size={16} /></a>{/each}</div>{/if}
       </section>
     </div>
+    {#if !who.home}<div class="wkl"><button aria-pressed={iw} onclick={week}><Icon name={iw ? "check" : "plus"} size={18} /><span><b>{tx(iw ? "In my week" : "Add to my week")}</b><small>{wfit}</small></span></button>{#if iw}<a href="#week">{tx("Open")}</a>{/if}</div>{@render homeLink()}{/if}
     <section class="bench" aria-label={tx("Tools for this recipe")}>
       <p class="eyebrow">{tx("Tools for this batch")}</p>
       <div class="strip">
         {#each front as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
         {#if moreTools}{#each rest as t}<button onclick={() => openTool(t.id)}><Icon name={t.icon} size={22} /><span>{tx(t.name)}</span></button>{/each}
           <a href="#prep"><Icon name="tool-prep" size={22} /><span>{tx("Prep plan")}</span></a>
+          <a href="#compare-{r.id}"><Icon name="shuffle" size={22} /><span>{tx("Compare")}</span></a>
           <a href="#prices-{r.id}"><Icon name="tool-price" size={22} /><span>{tx("Prices")}</span></a>
         {:else}<button class="more" aria-expanded="false" onclick={() => (moreTools = true)}><Icon name="plus" size={20} /><span>{tx("More tools")}</span></button>{/if}
       </div>
@@ -277,7 +286,7 @@
       {#if tm && (tm.total >= 10 || kit.length)}<div><h3 class="fh">{tx("Time and equipment")}</h3>
         {#if tm.total >= 10}<p><b>≈ {minText(tm.total)}</b> {tx("of cooking and waiting")}</p>{/if}
         {#if kit.length}<p>{kit.map((k) => tx(k)).join(", ")}</p>{/if}<p class="note">{tx(tm.total >= 10 ? "Read from the method. Cutting and cleaning come on top." : "Read from the method.")}</p></div>{/if}
-      {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{rt(v)}</a>{#if v.sub}<small class="muted"> · {v.sub}</small>{/if}</p>{/each}</div>{/if}
+      {#if vers.length}<div><h3 class="fh">{tx("Other versions of this dish")}</h3>{#each vers as v (v.id)}<p><a href="#r-{v.id}">{rt(v)}</a>{#if v.sub}{" "}<small class="muted">· {v.sub}</small>{/if}</p>{/each}<p><a class="cmp" href="#compare-{r.id},{vers[0].id}">{tx("Compare them")}</a></p></div>{/if}
       {#if les.length}<div><h3 class="fh">{tx("Learn the technique")}</h3>{#each les as x (x.id)}<p><a href="#l-{x.id}">{x.t}</a> <small class="muted">· {x.m}</small></p>{/each}</div>{/if}
       <div><h3 class="fh">{tx("Storage")}</h3><p>{withF(storeIn(d)) || tx("Not stated.")}</p>{#if region() !== "eu"}<p class="note rule">{tx(rules().note)}</p>{/if}</div>
       <div><h3 class="fh">{tx("Allergens")}</h3>{#if r.algs.length}<p>{algsIn(d) || r.algs.map((a) => tx(ALG[a])).join(", ")}</p>{:else}<p>{tx("None of the 14 allergens is in the ingredients here. Check the labels of what you buy.")}</p>{/if}</div>
@@ -290,6 +299,7 @@
       {:else if !ckOpen && !who.home}<button class="lnk" onclick={openCheck}>{tx("Mark as checked by the chef")}</button>{/if}
     </div>
     {#if ckOpen}<div class="ckf"><input bind:value={ckBy} aria-label={tx("Checked by")} placeholder={tx("Chef's name")} maxlength="60" onkeydown={(e) => e.key === "Enter" && doCheck()} /><Button small kind="pri" onclick={doCheck}>{tx("Checked")}</Button><Button small onclick={() => (ckOpen = false)}>{tx("Cancel")}</Button></div>{/if}</div>
+    {#if web}<p class="disc">{tx("From the page")} <a href={web} target="_blank" rel="noopener noreferrer">{web.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/.*$/, "")}</a></p>{/if}
     <p class="disc">{r.mine ? tx("Your own recipe, saved on this device.") + " " : ""}{tx("Allergens and diet tags come from the listed ingredients. Always check the labels of the products you buy. Nutrition values are estimates.")} </p>{#if !r.mine}<div class="disc"><ReportFix rid={r.id} name={rt(r)} mail={reportHref(r)} /></div>{/if}
   {/if}
 </article>
@@ -312,6 +322,7 @@
   /* a short header: dish mark at the side, the name, one line of numbers; the grams start on the first screen */
   /* the head of the card is printed on a kitchen ticket, like the site (deep analysis 10.12 item 3) */
   .rt { padding: 34px 16px 16px; margin-bottom: 22px; }
+  .mp { display: grid; gap: 10px; margin-top: 10px; } .mp:empty { display: none; }
   .rt .pass { margin-bottom: 0; box-shadow: inset 0 1px 0 var(--line); }
   .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; padding: 4px 0 0; }
   .hd > :not(.art) { grid-column: 2; }
@@ -377,6 +388,7 @@
   .qk { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); }
   .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
   .qk button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
+  :global(html.bigtext) dd small { display: block; font-size: calc(13px * var(--cap)); }
   .fx { margin-left: auto; }
   @media (max-width: 560px) { .fx { margin-left: 0; width: 100%; } }
   .skel { height: 300px; border-radius: var(--r); background: linear-gradient(90deg, var(--sunk), var(--surface), var(--sunk)); background-size: 200% 100%; animation: sk 1.2s infinite; }
@@ -396,6 +408,7 @@
   .ing button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border: 0; background: transparent; text-align: left; font-size: 15px; color: var(--ink); }
   .ing b { font: 700 15.5px var(--f-num); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ing li.yl { color: var(--muted); font-style: italic; }
+  .clr { min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14.5px; font-weight: 600; }
   .ing li.got button { color: var(--muted); text-decoration: line-through; }
   .ing li.got b { animation: done .35s var(--ease-out); }
   @keyframes done { 40% { transform: scale(1.1); color: var(--ok); } }
@@ -404,6 +417,7 @@
   .kw > :global(dl) { padding: 0 14px 14px; }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2px; }
   .steps li { counter-increment: s; display: flex; gap: 16px; padding: 12px 6px; border-radius: var(--r-m); cursor: pointer; font-size: 15.5px; line-height: 1.6; transition: background .15s; }
+  .steps li > :global(span) { min-width: 0; } .steps, .facts p, .ing li > button > span { overflow-wrap: anywhere; }
   .steps li:active { background: var(--sunk); }
   .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); box-shadow: var(--sh-1); display: grid; place-items: center; font: 600 14px var(--f-display); margin-top: 0; transition: background .2s, color .2s; }
   .steps li::before { background: var(--sunk); box-shadow: none; }
@@ -417,17 +431,17 @@
   .steps.rvm li.done::before { content: counter(s); background: var(--sunk); color: var(--ink); box-shadow: none; animation: none; }
   .stn { margin-left: 8px; font: 500 11px var(--f-body); color: var(--muted); background: var(--sunk); padding: 3px 7px; border-radius: var(--r-c); vertical-align: middle; }
   .facts { display: grid; gap: 12px; margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-  .facts > div { background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); padding: 18px 20px; display: grid; gap: 8px; align-content: start; font-size: 14.5px; }
   .facts .fh { font-family: var(--f-body); font-size: 12px; color: var(--muted); font-weight: 500; }
   .big { font: 600 24px var(--f-display); }
-  .nut { border-collapse: collapse; font-size: 13.5px; } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .nut { border-collapse: collapse; font-size: calc(13.5px * var(--cap)); } .nut th, .nut td { padding: 5px 10px 5px 0; text-align: left; font-variant-numeric: tabular-nums; } .nut th { font-weight: 500; color: var(--muted); font-size: calc(12px * var(--cap)); }
   .disc { font-size: 12px; color: var(--muted); margin: 20px 0 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pad { padding: 20px 0; }
   /* phones: grams on the first screen. Compact ticket (no serial line, the batch is in the pass anyway), one-line
      section label, smaller title, allergens on one row; ingredients start right under the scaler */
   @media (max-width: 600px) {
-    .rt { padding: 32px 14px 12px; margin-bottom: 14px; } .rt .serial { display: none; }
+    .mast.slim { padding: 0 0 20px; } .rt { padding: 22px 14px 10px; margin-bottom: 12px; } .rt .serial { display: none; }
     .art :global(.dish) { width: 40px !important; height: 40px !important; animation: none; }
     .hd { column-gap: 12px; } .hd .art { grid-row: 1 / span 2; }
     .hd .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -435,7 +449,7 @@
     .sub { font-size: 14px; line-height: 1.3; }
     .pass { margin-top: 10px; } .pass div { padding: 6px 4px; } dd { font-size: 19px; }
     .pass div.k { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 6px 4px; }
-    .pass div.k .algs { padding-top: 0; }
+    .pass div.k .algs { padding-top: 0; } .algs.many { gap: 5px; } .algs.many :global(svg) { display: none; }
     .pass div.alg:has(.algs) dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     /* a long label or a large phone font moves the last buttons to a second row instead of running out of the button */
     .acts { margin-top: 10px; gap: 8px; } .acts > :global(:first-child) { flex: 1 1 auto; min-width: max-content; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
@@ -444,12 +458,13 @@
     @media (max-width: 385px) { .acts > :global(:first-child .om) { display: none; } } /* the whole mark: its canvas would stay on the letters */
     @media (max-width: 380px) { .acts { gap: 6px; } .acts > :global(:first-child) { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
     .scaler .lb { display: none; } .scaler { gap: 4px 8px; padding: 8px 10px; margin: 8px 0 8px; }
-    .qk { flex: 1 1 auto; min-width: 0; } .qk button { flex: 1 1 0; min-width: 40px; min-height: 44px; padding: 7px 4px; }
-    .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .comp h3 { margin: 0 0 4px; }
+    /* one row: the stepper, then the usual batches; more of them wait to the right */
+    .scaler { flex-wrap: nowrap; } .scaler:has(.fx) { flex-wrap: wrap; } .qk { flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; } .qk::-webkit-scrollbar { display: none; } .qk button { flex: 1 0 42px; min-width: 42px; min-height: 44px; padding: 7px 4px; }
+    .body { margin-top: 4px; padding-top: 16px; } .body h2 { font-size: 21px; margin-bottom: 8px; } .body { padding-top: 8px; } .body .ih { margin-bottom: 0; } .comp h3 { margin: 0 0 4px; }
     .scaler.stuck { padding: 6px 10px; gap: 8px; } .scaler.stuck .qk, .scaler.stuck .fx { display: none; }
   }
   .scaler.stuck .fx { display: none; }
   .sbt { border: 0; background: none; min-height: 44px; padding: 0 4px; color: var(--accent); font: 600 14px var(--f-body, inherit); margin-left: auto; }
-  .scaler.stuck .sbt { display: none; }
+  .ih { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .body .ih { margin-bottom: 14px; } .body .ih h2 { margin: 0; }
   .setp { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; }
 </style>

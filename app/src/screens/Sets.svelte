@@ -5,21 +5,21 @@
   import SetCard from "../ui/SetCard.svelte";
   import EatBar from "../ui/EatBar.svelte";
   import PastWeeks from "../ui/PastWeeks.svelte";
-  import { eat, home } from "../core/weekState.svelte";
+  import { eat, home, table } from "../core/weekState.svelte";
   import { eatsAll, fitSet, fitSets } from "../core/eat";
   import { R } from "../core/catalog";
   import { session, type HomeData, type HomeSet } from "../core/home";
   import { router } from "../core/router.svelte";
   home.load().catch(() => {});
   // what decides the choice at home: no meat, how long the Sunday takes, whether there is an oven
-  const dishes = (d: HomeData, s: HomeSet) => fitSet(d, s, eat.v).r.map((id) => d.r[id]);
+  const dishes = (d: HomeData, s: HomeSet) => fitSet(d, s, table()).r.map((id) => d.r[id]);
   const SHOW: [string, (d: HomeData, s: HomeSet) => boolean][] = [["All", () => true], ["Up to 2 hours", (d, s) => session(dishes(d, s)).total <= 120], ["25 g of protein", (d, s) => dishes(d, s).every((x) => x.nu[0] >= 25)], ["Meat-free", (d, s) => dishes(d, s).every((x) => x.dt > 0)],
     ["No oven", (d, s) => dishes(d, s).every((x) => !x.s.some((y) => y[2]) && !/oven|grill/.test(x.e[0]))]];
   const kept = router.keep;
   let on = $state<number>(kept.on ?? 0);
   $effect(() => { kept.on = on; });
   // sets that fit as they are, then those with one dish changed; what is left needs two or three changes and opens on a tap
-  const fit = $derived.by(() => { const d = home.d; return d ? fitSets(d, eat.v) : []; });
+  const fit = $derived.by(() => { const d = home.d; return d ? fitSets(d, table()) : []; });
   const lists = $derived.by(() => { const d = home.d; return d ? SHOW.map(([, f]) => fit.filter((x) => f(d, x.s))) : []; });
   const near = $derived((lists[on] || []).filter((x) => x.f.out.length < 2)), far = $derived((lists[on] || []).filter((x) => x.f.out.length > 1));
   let more = $state<boolean>(kept.more ?? false);

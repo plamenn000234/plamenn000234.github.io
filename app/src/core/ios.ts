@@ -18,6 +18,8 @@ interface TQ {
   requestReview(): Promise<void>;
   appleSignIn(): Promise<{ identityToken: string; authorizationCode: string; user: string; email: string; name: string }>;
   googleSignIn(o: { clientId: string }): Promise<{ idToken: string }>;
+  speak(o: { text: string; lang: string }): Promise<void>;
+  hush(): Promise<void>;
   info(): Promise<{ version: string; build: string }>;
   addListener(ev: "open", f: (d: { hash?: string; timer?: number; label?: string }) => void): Promise<unknown>;
 }
@@ -43,6 +45,9 @@ export function installIOS() {
     copyText: (text: string) => quiet(TQ.copyText({ text })),
     keepScreenOn: (on: boolean) => quiet(TQ.keepScreenOn({ on })),
     haptic: (kind: "tap" | "alarm" | "success" = "tap") => quiet(TQ.haptic({ kind })),
+    // Sentences are read one after another; without a voice for the language the page says so (voice.svelte.ts).
+    speak: (text: string, lang: string) => { TQ.speak({ text, lang }).catch(() => (window as any).chefsheetVoice?.()); },
+    hush: () => quiet(TQ.hush()),
     requestReview: () => quiet(TQ.requestReview()),
     // Both answer with a promise; it fails with code "canceled" when the cook closes the sheet (cloud.svelte.ts, iosButtons).
     appleSignIn: () => TQ.appleSignIn(),

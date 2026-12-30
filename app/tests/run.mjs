@@ -1,6 +1,7 @@
 // Smoke tests for Toquebook 3.0. Serve the repo root on PORT (default 8765), then: npm test
 // Run in CI on every PR (see .github/workflows/v3.yml).
 import { createRequire } from "module";
+import { readFileSync } from "fs";
 const { chromium } = createRequire(import.meta.url)("playwright"); // global install locally, npm i in CI
 const BASE = `http://localhost:${process.env.PORT || 8765}/v3/`;
 const SHOTS = process.env.SHOTS || "";
@@ -17,6 +18,9 @@ async function test(name, fn) {
   finally { for (const c of opened.splice(0)) await c.close().catch(() => {}); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m); };
+const SETS = JSON.parse(readFileSync(new URL("../src/core/sets.json", import.meta.url), "utf8"));
+const HOME = Object.fromEntries(Object.values(JSON.parse(readFileSync(new URL("../src/core/sets.json", import.meta.url), "utf8")).r).map((r) => [r.k, r.nu])); // home dish -> [protein, fat, carbs, kcal]: the amounts of a dish may change
+const NU = ([p, f, c, k]) => `${k} kcal.*${p} g Protein.*${f} g Fat.*${c} g Carbs`;
 
 // The account tests need the local API: start it here when nobody runs it (node server/dev.mjs does the same by hand)
 try { await fetch("http://localhost:8787/"); } catch { await (await import("../../server/dev.mjs")).serve(8787); }
@@ -89,6 +93,8 @@ await test("recipe: add to my week, small batches show spoons", async () => {
   const p = await page({ vp: { width: 360, height: 780 } }); await p.goto(BASE + "#r-6f0f657e"); await ready(p); await p.waitForSelector(".ing");
   await p.click(".scaler .qk button:has-text('2') >> nth=0"); assert(/tsp|pinch/.test(await p.locator(".ing").first().innerText() + await p.locator(".body").innerText()), "no spoons at 2 portions");
   await p.click(".wkl button"); await p.waitForSelector(".wkl a[href='#week']"); await noHScroll(p);
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); // further down the bar shows only the stepper
+  await p.waitForSelector(".scaler:not(.stuck)"); // a click while it is still short scrolls the page to look for the button, and that keeps it short
   await p.click(".scaler .qk button:has-text('100')"); assert(!/tsp/.test(await p.locator(".body").innerText()), "spoons at 100 portions");
   assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -246,8 +252,7 @@ await test("timer starts from a recipe step", async () => {
 // An order with two dishes, shared by the kitchen tests below.
 async function withOrder() {
   const p = await page(); await p.goto(BASE + "#recipes"); await ready(p);
-  await p.fill("input[aria-label='Search recipes']", "salmon"); await p.waitForSelector("a.row");
-  const ids = await p.$$eval("a.row", (a) => a.slice(0, 2).map((x) => x.getAttribute("href").slice(3)));
+  const ids = ["9054d9a8", "cdd4727b"]; // two salmon cards with butter in them, whatever order the search puts them in
   await p.evaluate((ids) => { localStorage.setItem("bb-order", JSON.stringify({ name: "Test banquet", date: "2026-12-05", pax: 40, reserve: 10, sid: null,
     lines: ids.map((id) => ({ id, pax: null, mode: "plated", gpg: null, pre: null, k: 1 })) })); }, ids);
   return { p, ids };
@@ -376,10 +381,10 @@ await test("learn: lesson with diagram, mark done, test, mistakes, card of the d
   await p.click("button:has-text('Mark as done')"); await p.waitForTimeout(300);
   const lp = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")));
   assert(lp.done["standard-cuts"] > 0 && lp.tasks["l:standard-cuts"].by === "Chef Ivan", "bb-learn " + JSON.stringify(lp).slice(0, 200));
-  await p.goto(BASE + "#quiz-" + mid); await p.waitForSelector(".qz li");
-  const n = await p.locator(".qz li").count(); assert(n === 15, "test draws 15 from the bank, got " + n);
-  for (let i = 0; i < n; i++) await p.locator(".qz li").nth(i).locator(".opts button").first().click();
-  await p.click("button:has-text('Check answers')"); await p.waitForSelector(".res");
+  await p.goto(BASE + "#quiz-" + mid); await p.waitForSelector(".one .opts button");
+  assert(/^Question 1 of 15$/.test((await p.locator(".one .cnt").innerText()).trim()), "one question of 15 at a time: " + await p.locator(".one .cnt").innerText());
+  for (let i = 0; i < 15; i++) { await p.locator(".one .opts button").first().click(); assert(await p.locator(".one .opts .right").count() === 1, "the right answer shows at once"); if (i === 4) { await p.reload(); await p.waitForSelector(".one .opts button"); } await p.locator(".one .nx .btn").click(); }
+  await p.waitForSelector(".res"); assert(await p.locator(".qz li").count() === 15, "the list of all answers at the end");
   const q = await p.evaluate((mid) => JSON.parse(localStorage.getItem("bb-learn")).quiz[mid], mid); assert(q && typeof q.best === "number", "quiz not saved");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/quiz.png" });
   await p.goto(BASE + "#learn"); await p.waitForSelector("#daily .opts button");
@@ -960,7 +965,7 @@ await test("cards in Spanish: the app in Spanish shows the Spanish text, finds i
 });
 await test("station screen: no tabs, today's prep tasks tick and stay, big quick timers", async () => {
   const day = new Date(); const ymd = day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
-  const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });
+  const q = await page({ vp: { width: 1180, height: 820 }, init: (d) => localStorage.getItem("bb-order") || localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: d, pax: 20, reserve: 0, sid: null, lines: [{ id: "428421f0", pax: "", mode: "plated", gpg: null, pre: null, k: 1 }] })), arg: ymd });
   await q.goto(BASE + "#kitchen"); await ready(q); await q.click("a.hz:has-text('Station screen')"); await q.waitForSelector(".stn h1");
   assert(await q.locator("nav.tabs").count() === 0, "tabs on the station screen");
   await q.waitForSelector(".stn .tl li"); const n = await q.locator(".stn .tl li").count(); assert(n >= 1, "no tasks");
@@ -1103,7 +1108,7 @@ await test("onboarding: chef makes a link, cook opens it, tests become tasks, ti
   assert((await c.evaluate(() => location.hash)) === "#welcome", "query not stripped");
   await c.locator(".ckl").first().click(); await c.locator("button[aria-label^='I know']").click();
   const s = await c.evaluate(() => ({ o: JSON.parse(localStorage.getItem("bb-onboard")), l: JSON.parse(localStorage.getItem("bb-learn")) }));
-  assert(s.o.packs[0].ticks.length === 1 && s.o.packs[0].known.length === 1 && Object.values(s.l.tasks)[0].by === "Chef Ivan", JSON.stringify(s).slice(0, 300));
+  assert(s.o.packs[0].ticks.length === 1 && s.o.packs[0].known.length === 1 && Object.values(s.l.tasks)[0].by === "Chef Ivan", JSON.stringify([s.o.packs[0].ticks, s.o.packs[0].known, s.l.tasks]));
   await c.goto(BASE + "#learn"); await c.waitForSelector("a.ob:has-text('2 of')"); await c.waitForSelector("text=Assigned to you");
   if (SHOTS) { await c.goto(BASE + "#welcome"); await c.waitForSelector(".it"); await c.screenshot({ path: SHOTS + "/welcome.png", fullPage: true }); }
   assert(c.errors.length === 0 && p.errors.length === 0, c.errors.concat(p.errors).join("; "));
@@ -1131,9 +1136,9 @@ await test("tool upgrades: doneness kinds, price rounding, brine to cover, dough
   assert(await has(/PULL AT 71 °C.*AFTER REST 75 °C/i), "poultry " + await out());
   await p.click(".tool-body .seg button:has-text('Fish')"); await p.waitForSelector("text=against parasites");
   await open("cost"); await p.click(".tool-body .seg button:has-text('.90')");
-  assert(await has(/MENU PRICE, WITH VAT 12.90/i), "round " + await out());
+  assert(await has(/MENU PRICE, WITH VAT \$12.90/i), "round " + await out());
   await p.click(".tool-body .seg button:has-text('Exact')"); await p.click(".tool-body .seg button:has-text('By profit')");
-  assert(await has(/MENU PRICE, WITH VAT 13.44/i), "profit " + await out());
+  assert(await has(/MENU PRICE, WITH VAT \$13.44/i), "profit " + await out());
   await open("salt"); await p.click(".tool-body .seg button:has-text('Brine')");
   assert(await has(/WATER 2,000 g.*FINE SALT 60 g/i), "brine " + await out());
   await p.click(".tool-body .seg button:has-text('container')"); assert(await has(/WATER 3,000 g.*FINE SALT 90 g/i), "brine2 " + await out());
@@ -1165,8 +1170,8 @@ await test("stock: off by default, turn on, add, delivered and cooked order, wri
   await p.evaluate(() => localStorage.setItem("bb-prices", JSON.stringify({ Butter: 10 })));
   await p.reload(); await ready(p);
   await p.click(".seg button:has-text('Write-off')"); await p.fill(".tf.wide input", "Butter"); await p.fill(".form input[type=number]", "0.5");
-  await p.selectOption(".form select", "1"); await p.waitForSelector("text=Value € 5.00"); await p.click(".form button:has-text('Write off')");
-  await p.waitForSelector("h2:has-text('1 write-off · € 5.00')");
+  await p.selectOption(".form select", "1"); await p.waitForSelector("text=Value €5.00"); await p.click(".form button:has-text('Write off')");
+  await p.waitForSelector("h2:has-text('1 write-off · €5.00')");
   st = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-stock")));
   assert(st.have.Butter.q === 1.5 && st.log[0].k === "waste" && st.log[0].why === "Past use-by", JSON.stringify(st.log[0]));
   if (SHOTS) await p.screenshot({ path: SHOTS + "/stock.png", fullPage: true });
@@ -1184,7 +1189,7 @@ await test("menu engineering: classes from price, sold and cost", async () => {
   assert(await p.locator(".dish >> nth=0 >> em.cls").innerText() === "Star", "first not star");
   assert(await p.locator(".dish >> nth=1 >> em.cls").innerText() === "Dog", "second not dog");
   const o = (await p.locator(".tool-body .outs").innerText()).replace(/\s+/g, " ");
-  assert(/PORTIONS SOLD 120/i.test(o) && /AVERAGE PROFIT 13.17/i.test(o), o);
+  assert(/PORTIONS SOLD 120/i.test(o) && /AVERAGE PROFIT \$13.17/i.test(o), o);
   if (SHOTS) await p.screenshot({ path: SHOTS + "/menu-eng.png", fullPage: true });
   assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -1423,11 +1428,34 @@ await test("own cards: import from pasted Excel rows and from an .xlsx file, all
     + `<row r="2">${c("A2", 5, 1)}${c("B2", 8)}${c("C2", 6, 1)}${c("D2", 120)}${c("E2", 7, 1)}</row>`
     + `<row r="3">${c("C3", 8, 1)}${c("D3", 50)}${c("E3", 7, 1)}</row><row r="4">${c("C4", 9, 1)}${c("D4", 60)}${c("E4", 7, 1)}</row></sheetData></worksheet>`;
   const xlsx = Buffer.from(zipSync({ "xl/sharedStrings.xml": strToU8(sst), "xl/worksheets/sheet1.xml": strToU8(sheet) }));
-  await p.goto(BASE + "#import"); await p.waitForSelector("h1:has-text('Import from a spreadsheet')");
+  await p.goto(BASE + "#import"); await p.waitForSelector("h1:has-text('Import recipes')");
   await p.setInputFiles("input[aria-label='Spreadsheet file']", { name: "cards.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: xlsx });
   await p.waitForSelector(".dr:has-text('Pesto')"); const x = await p.locator(".dr").innerText();
   assert(/8 portions · 3 ingredients/.test(x) && !/Nuts/.test(x) && /Milk/.test(x), x.replace(/\n/g, " "));
   assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a recipe from a web page: link in, weights to check, saved with its address; an unreadable page says why", async () => {
+  const p = await page(); let asked = [];
+  await p.route("**/recipe", async (r) => { if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" } });
+    const u = r.request().postDataJSON().url; asked.push(u); const h = { "Access-Control-Allow-Origin": "*" };
+    if (/none/.test(u)) return r.fulfill({ status: 404, headers: h, contentType: "application/json", body: '{"error":"no_recipe"}' });
+    await r.fulfill({ headers: h, contentType: "application/json", body: JSON.stringify({ name: "Lemon pancakes", y: "4 servings", ing: ["2 cups all-purpose flour", "300 ml milk", "3 eggs", "Maple syrup, to serve"], steps: ["Whisk.", "Fry in butter."], by: "Jo", url: "https://www.example.com/pancakes" }) }); });
+  await p.goto(BASE + "#c-__mine"); await ready(p); await p.click("a:has-text('Import recipes')"); await p.waitForSelector("h1:has-text('Import recipes')");
+  await p.fill("input[aria-label='Address of the recipe page']", "https://e.example/none"); await p.click("button:has-text('Get the recipe')"); await p.waitForSelector("text=no recipe the app can read");
+  await p.fill("input[aria-label='Address of the recipe page']", "example.com/pancakes"); await p.keyboard.press("Enter"); await p.waitForSelector("h2:has-text('Lemon pancakes')");
+  const t = (await p.locator(".web").innerText()).replace(/\s+/g, " "); assert(/2 cups all-purpose flour/.test(t) && /300 g/.test(t) && /Maple syrup/.test(t) && /Gluten/.test(t) && /Milk/.test(t), t); await noHScroll(p);
+  if (SHOTS) await p.screenshot({ path: SHOTS + "/import-link.png", fullPage: true });
+  await p.click("button:has-text('Save to My recipes')"); await p.waitForSelector("h1:has-text('Lemon pancakes')");
+  assert(await p.locator("a[href='https://www.example.com/pancakes']").count() === 1, "no source on the card");
+  let m = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-mine"))[0]); assert(m.N === 4 && m.ing[1][1] === 300 && m.src === "https://www.example.com/pancakes" && !("lines" in m), JSON.stringify(m));
+  await p.goto(BASE + "#edit-" + m.id); await p.fill("#ed-name", "Our pancakes"); await p.click("button:has-text('Save')"); await p.waitForSelector("h1:has-text('Our pancakes')");
+  m = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-mine"))[0]); assert(m.src === "https://www.example.com/pancakes", "editing loses the source");
+  // shared from the phone's browser
+  const n = asked.length; await p.goto(BASE + "#import?url=" + encodeURIComponent("https://www.example.com/pancakes")); await p.waitForSelector("h2:has-text('Lemon pancakes')"); assert(asked.length === n + 1, "asked " + (asked.length - n) + " times");
+  // a second page shared while the import screen is still open
+  await p.evaluate(() => { location.hash = "#import?url=" + encodeURIComponent("https://www.example.com/other") + "&t=2"; }); await p.waitForFunction(() => document.querySelector("input[aria-label='Address of the recipe page']").value.endsWith("/other"), null, { timeout: 4000 }); assert(asked.at(-1).endsWith("/other"), "the second shared page is not read");
+  assert(p.errors.filter((e) => !/404/.test(e)).length === 0, p.errors.join("; "));
 });
 
 await test("reminders in the Android app: planned on the phone for the next days", async () => {
@@ -1445,12 +1473,12 @@ await test("reminders in the Android app: planned on the phone for the next days
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
-await test("the week after: a cooked week is kept, dishes get a star, the same week goes on the next Sunday", async () => {
+await test("the week after: a cooked week is kept, dishes get an answer, the same week goes on the next Sunday", async () => {
   const d = new Date(); d.setDate(d.getDate() - 8); const start = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const week = { start, people: 3, set: "comfort", done: [], items: [{ id: "7d679b2b", days: [2, 4], s: 1 }, { id: "9a18fab8", days: [3, 5], s: 1 }, { id: "0de43491", days: [1, 2], s: 1, l: [2] }] };
   const p = await page({ init: (w) => { if (!localStorage.getItem("bb-week")) { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify(w)); } }, arg: week });
-  await p.goto(BASE + "#week"); await ready(p); await p.click(".lk button:has-text('Beef goulash')");
-  assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-favs")))).includes("7d679b2b"), "no star");
+  await p.goto(BASE + "#week"); await ready(p); await p.click(".lr:has-text('Beef goulash') button:text-is('Yes')");
+  assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-diary")))).some((e) => e.k === "7d679b2b" && e.m === 1 && e.d), "no answer");
   await p.click("text=Cook this week again"); await p.waitForSelector(".ov", { state: "detached" });
   const r = await p.evaluate(() => [JSON.parse(localStorage.getItem("bb-week")), JSON.parse(localStorage.getItem("bb-weeks"))]);
   assert(r[0].start > start && r[0].people === 3 && r[0].items.length === 3 && r[1].length === 1 && r[1][0].start === start, JSON.stringify(r));
@@ -1815,6 +1843,67 @@ await test("rank-up waits for the end of a test and closes with Escape or back",
 
 // Plamen 15.12 (3.1.4): with many results the search could not be scrolled. On a short screen (keyboard open) the recipe
 // list shrank to nothing inside the height-limited results, so there was nothing to scroll.
+await test("search from the top bar changes the Recipes list that is already open", async () => {
+  const p = await page({ vp: { width: 1180, height: 820 } }); await p.goto(BASE + "#recipes?q=lamb"); await ready(p); const f = p.locator(".mast label.sq input"); await f.waitFor(); assert(await f.inputValue() === "lamb", "start " + await f.inputValue());
+  for (const w of ["risotto", "risotto", "duck"]) {
+    await f.fill("lamb"); await p.keyboard.press("Escape"); await p.click(".sbtn"); await p.fill(".panel input", w); await p.locator(".panel a[href^='#recipes?q=']").first().click();
+    await p.waitForFunction((x) => document.querySelector(".mast label.sq input")?.value === x, w, { timeout: 5000 });
+  }
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("phones: a card shows grams on the first screen, a list has one search field", async () => {
+  const p = await page(); await p.goto(BASE + "#r-887249ee"); await ready(p); await p.waitForSelector(".ing li"); await p.waitForTimeout(300);
+  const n = await p.evaluate(() => { const foot = document.querySelector(".tabs.bottom").getBoundingClientRect().top; return [...document.querySelectorAll(".ing li")].filter((x) => x.getBoundingClientRect().bottom <= foot).length; });
+  assert(n >= 3, n + " rows of grams on the first screen");
+  for (const h of ["#recipes", "#tools"]) { await p.goto(BASE + h); await p.waitForSelector(".mast label.sq"); await p.locator(".sbtn").waitFor({ state: "hidden", timeout: 1000 }); // the scroll back to the top reaches the bar a frame later
+    await p.evaluate(() => scrollTo({ top: 600, behavior: "instant" })); await p.locator(".sbtn").waitFor(); }
+  await p.goto(BASE + "#r-887249ee"); await p.waitForSelector(".scaler"); assert(await p.locator(".sbtn").isVisible(), "no search on a card");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("cook mode reads a step aloud, ticks stay with the place, a tap on Next goes on", async () => {
+  const p = await page({ init: () => { localStorage.setItem("bb-tour3", "1"); window.said = []; window.ChefsheetApp = { ready() {}, shell: () => 3, keepScreenOn() {}, speak: (t, l) => window.said.push(l + ":" + t), hush: () => window.said.push("-") }; } });
+  await p.goto(BASE + "#cook-93af688b?p=50"); await p.waitForSelector(".cook .use button"); assert(!(await p.evaluate(() => window.said)).some((x) => x !== "-"), "speaks before it is asked");
+  await p.click(".cook button[aria-label='Read the steps aloud']"); let s = (await p.evaluate(() => window.said)).join("|"); assert(/en:Cut the beef into 2\.5 centimetres cubes/.test(s) && /Beef chuck, 3 kilos/.test(s), s);
+  await p.locator(".cook .use button").first().click(); assert(await p.locator(".cook .use button").first().getAttribute("aria-pressed") === "true", "no tick");
+  await p.click(".cook .nxt"); await p.waitForSelector("text=Step 2 of"); s = (await p.evaluate(() => window.said)).join("|"); assert(/Red wine, 1\.5 kilos/.test(s), s);
+  await p.reload(); await p.waitForSelector("text=Step 2 of"); await p.click(".cook .pv"); assert(await p.locator(".cook .use button").first().getAttribute("aria-pressed") === "true", "the tick is lost"); await noHScroll(p);
+  await p.click(".cook button[aria-label='Read the steps aloud']"); const n = await p.evaluate(() => window.said.length); await p.click(".cook .nxt"); assert(!(await p.evaluate((k) => window.said.slice(k), n)).some((x) => x !== "-"), "speaks when off");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a card merged into another one stays in favourites and folders under the new card", async () => {
+  const p = await page({ init: () => { if (localStorage.getItem("bb-folders")) return; localStorage.setItem("bb-favs", '["e9d18674","46d2f43a"]'); localStorage.setItem("bb-folders", '[{"id":"f1","n":"Old","ids":["e9d18674"]}]'); localStorage.setItem("bb-diary", '[{"k":"e9d18674","d":"2026-12-28","m":1}]'); } });
+  await p.goto(BASE + "#folder-f1"); await p.waitForSelector(".list a[href^='#r-46d2f43a']", { timeout: 5000 }); await p.goto(BASE + "#recipes-fav"); await p.waitForSelector(".list a[href^='#r-46d2f43a']");
+  assert(await p.evaluate(() => localStorage.getItem("bb-diary")) === '[{"k":"46d2f43a","d":"2026-12-28","m":1}]', "the diary keeps the old card"); assert(await p.evaluate(() => localStorage.getItem("bb-favs")) === '["46d2f43a"]', "favourites: " + await p.evaluate(() => localStorage.getItem("bb-favs"))); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("cooking a recipe again starts without the ticks of the last time", async () => {
+  const p = await page(); await p.goto(BASE + "#cook-93af688b?p=50"); await p.waitForSelector(".cook .use button"); await p.locator(".cook .use button").first().click();
+  while (await p.locator(".cook .nx:has-text('Next step')").count()) await p.click(".cook .nx"); await p.click(".cook .nx");
+  await p.click("button.again"); await p.waitForSelector("text=Step 1 of"); assert(await p.locator(".cook .use button").first().getAttribute("aria-pressed") === "false", "an old tick in cook mode");
+  await p.goto(BASE + "#session-h:goulash?p=4"); await p.waitForSelector("h1:has-text('Step 1')"); let k = 0; while (!(await p.locator(".use button").count())) { await p.click(".ticket button:has-text('Done')"); k++; }
+  await p.locator(".use button").first().click(); while (!(await p.locator("button:has-text('Start over')").count())) await p.click(".ticket button:has-text('Done')");
+  await p.click("button:has-text('Start over')"); await p.waitForSelector("h1:has-text('Step 1')"); for (let i = 0; i < k; i++) await p.click(".ticket button:has-text('Done')");
+  assert(await p.locator(".use button").first().getAttribute("aria-pressed") === "false", "an old tick in the cooking plan"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("home dish: calories, protein, fat and carbs of one portion", async () => {
+  const p = await page({ vp: { width: 320, height: 700 } }); await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".nu"); const t = async () => (await p.locator(".nu").innerText()).replace(/\s+/g, " ").trim();
+  const one = await t(); assert(new RegExp(NU(HOME.goulash)).test(one), one); await p.click(".bar button[aria-label*='ore']"); assert(await t() === one, "one portion must not grow with the portions"); await noHScroll(p);
+});
+
+await test("home dish: Cook opens step 1 for the chosen portions and ends with how to serve", async () => {
+  const p = await page({ vp: { width: 360, height: 780 }, init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".bar");
+  await p.click(".bar button[aria-label*='ore']"); await p.click(".do a:has-text('Cook')"); await p.waitForSelector("h1:has-text('Step 1')"); assert(/#session-h:goulash\?p=5/.test(p.url()), p.url()); await noHScroll(p);
+  const all = Number((await p.locator("h1").innerText()).split("/")[1]); assert(all > 2, "steps " + all);
+  for (let i = 0; i < all; i++) await p.click(".ticket button:has-text('Done')");
+  await p.waitForSelector("h1:has-text('Ready')"); await noHScroll(p); await p.click("text=Back to the recipe"); await p.waitForSelector("h1:has-text('Beef goulash')");
+  await p.click(".do a:has-text('Cook')"); await p.waitForSelector("h1:has-text('Step 1')"); // cooked before: from the start again
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("3.2: search with many results scrolls on a short screen, every recipe row has its height", async () => {
   const p = await page({ vp: { width: 390, height: 420 } }); await p.goto(BASE); await ready(p);
   await p.click(".sbtn"); await p.fill(".panel input", "chicken"); await p.waitForSelector(".panel .rl > *");
@@ -1881,6 +1970,161 @@ await test("every screen opens at its top, Back returns to the same place, the o
   assert(await p.locator(".panel input").count() === 0 && Math.abs(await y() - c) <= 2, "search closed at " + await y());
   await p.click(".tabs.bottom a[href='#recipes']"); await p.waitForFunction(() => scrollY === 0, null, { timeout: 3000 });
   assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: dinner in 45 minutes, cook it, say if it is worth a second time, and the first screen remembers", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#today"); await p.waitForSelector("h2:has-text('Dinner in 45 minutes')"); const first = await p.locator(".sw a").first().getAttribute("href"); assert(await p.locator(".sw a").count() === 6, "six dinners");
+  await p.click(".sw a"); await p.waitForSelector(".bar"); assert((await p.evaluate(() => location.hash)) === first, "the card opens its dish");
+  await p.click(".do a:has-text('Cook')"); await p.waitForFunction(() => /^#session/.test(location.hash));
+  await p.click("button:has-text('Start cooking')").catch(() => {});
+  for (let i = 0; i < 40 && !(await p.locator("a:has-text('Back to the recipe')").count()); i++) { await p.locator(".nt, .ab .btn").first().click(); await p.waitForTimeout(60); }
+  await p.waitForSelector("a:has-text('Back to the recipe')"); const d = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-diary"))); assert(d.length === 1 && d[0].m === undefined, "the diary has it: " + JSON.stringify(d));
+  await p.goto(BASE + first); await p.waitForSelector(".log"); assert(/Times cooked: 1/.test(await p.locator(".log").innerText()), "the dish knows it was cooked");
+  await p.click(".log .ag button:has-text('Yes')"); await p.reload(); await p.waitForSelector(".log .ag button[aria-pressed='true']"); assert(await p.locator(".log .ag button[aria-pressed='true']").innerText() === "Yes", "the answer is kept");
+  await p.goto(BASE + "#today"); await p.waitForSelector("h2:has-text('Recently opened')"); assert((await p.locator(".rl a").first().getAttribute("href")) === first, "the home dish is in Recently opened, as a home dish");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: the cooking diary by months, one tap on a dish writes it, a wrong line goes away", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#diary"); await p.waitForSelector("text=Nothing cooked yet");
+  await p.goto(BASE + "#h-goulash"); await p.click(".log button:has-text('I cooked it today')"); await p.waitForSelector(".log button:has-text('Cooked today')"); await p.click(".log .ag button:has-text('Yes')");
+  await p.click(".log a:has-text('Cooking diary')"); await p.waitForSelector("h1:has-text('Cooking diary')"); await p.waitForSelector("section li"); const s = await p.locator("section li").innerText(); assert(/oulash/i.test(s) && /Cook it again/.test(s), "the line: " + s);
+  assert(/Cooked 1 time, 1 dish/.test(await p.locator(".mast").innerText()), "one is one: " + await p.locator(".mast").innerText());
+  await p.click("section li a"); await p.waitForFunction(() => location.hash === "#h-goulash"); await p.goBack(); await p.waitForSelector("h1:has-text('Cooking diary')");
+  await p.click("button:text-is('Edit')"); await p.click("section li button"); await p.waitForSelector("text=Nothing cooked yet"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: a dish answered with No leaves the ready set, and a week that is over asks about its dishes", async () => {
+  const s = SETS.sets[0], bad = SETS.r[s.r[1]];
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#set-" + s.id); await p.waitForSelector(".dl a"); await p.evaluate((k) => localStorage.setItem("bb-diary", JSON.stringify([{ k, d: "2026-12-01", m: -1 }])), s.r[1]); await p.reload();
+  await p.waitForSelector(".dl a"); assert(!(await p.locator(`.dl a[href^='#h-${bad.k}?']`).count()), "the dish is still in the set"); assert(/Changed for you/.test(await p.locator(".chg").innerText()), "it says so");
+  await p.evaluate((id) => { const d = new Date(); d.setDate(d.getDate() - 9); localStorage.setItem("bb-week", JSON.stringify({ start: d.toISOString().slice(0, 10), people: 2, items: [{ id, days: [1, 3] }], done: [] })); }, s.r[0]);
+  await p.goto(BASE + "#week"); await p.reload(); await p.waitForSelector(".ov .ag"); await p.click(".ov .ag button:text-is('Yes')"); const l = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-diary"))), w = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).start);
+  assert(l[0].k === s.r[0] && l[0].m === 1 && l[0].d === w, "kept for its cooking day: " + JSON.stringify(l[0])); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a recipe: compare it with another version, by portion and by the kilo", async () => {
+  const p = await page(); await p.goto(BASE + "#r-1b695f7f"); await p.click(".cmp"); await p.waitForSelector(".bo li"); assert(/Butter/.test(await p.locator(".bo").innerText()) && /Eggs/.test(await p.locator(".bo").innerText()), "in both: butter and eggs");
+  const one = await p.locator(".bo li").first().innerText(); await p.click("button:has-text('In 1 kg of the mix')"); assert((await p.locator(".bo li").first().innerText()) !== one, "the kilo changes the grams");
+  await p.click("button:has-text('Another card')"); await p.fill(".add input", "tiramisu"); await p.click(".hits button"); await p.waitForFunction(() => !/dcb65bc3/.test(location.hash)); await p.waitForSelector(".two .hd:nth-child(2) b:has-text('iramis')"); await noHScroll(p);
+  await p.click(".bk"); await p.waitForFunction(() => location.hash === "#r-1b695f7f"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("prep plan and shopping: a tick stays after a restart, more guests open the line again with what is missing", async () => {
+  const d = new Date(); d.setDate(d.getDate() + 1); const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const p = await page(); await p.goto(BASE + "#prep"); await p.evaluate((ds) => localStorage.setItem("bb-order", JSON.stringify({ name: "Gala", date: ds, pax: 100, reserve: 0, sid: null, lines: ["1b695f7f", "ba966d23"].map((id) => ({ id, pax: null, mode: "plated", gpg: null, pre: null, k: 1 })) })), ds);
+  await p.reload(); await p.waitForSelector(".day li"); await p.click(".day li button >> nth=0"); await p.waitForSelector(".day li.got"); const n = await p.locator(".day li").count(); assert((await p.locator(".pg").innerText()).includes(`${n - 1} of ${n} tasks left`), "count: " + await p.locator(".pg").innerText());
+  await p.reload(); await p.waitForSelector(".day li.got"); await p.goto(BASE + "#kitchen"); await p.click("#k-shop li button >> nth=0"); await p.reload(); await p.waitForSelector("#k-shop li.got");
+  await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("bb-order")); o.pax = 150; localStorage.setItem("bb-order", JSON.stringify(o)); }); await p.reload(); await p.waitForSelector("#k-shop .mr:has-text('more to buy')"); assert(!(await p.locator("#k-shop li.got").count()), "the line is open again");
+  await p.goto(BASE + "#prep"); await p.waitForSelector(".day .mr:has-text('more to make')"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("an event of last week with a new date starts without ticks; a moved date of a coming event keeps them; the plan clears in two taps", async () => {
+  const p = await page(); const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const put = async (date) => { await p.goto(BASE + "#tools"); await p.evaluate((ds) => localStorage.setItem("bb-order", JSON.stringify({ name: "Gala", date: ds, pax: 100, reserve: 0, sid: null, lines: [{ id: "1b695f7f", pax: null, mode: "plated", gpg: null, pre: null, k: 1 }], done: { "bX|g": 5, "dY": 7 } })), date); await p.reload(); await p.goto(BASE + "#kitchen"); await p.waitForSelector("input[type=date]"); };
+  const done = () => p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-order")).done || {}).length);
+  await put(day(3)); await p.fill("input[type=date]", day(5)); await p.waitForTimeout(100); assert(await done() === 2, "a moved event lost its ticks");
+  await put(day(-6)); await p.fill("input[type=date]", day(2)); await p.waitForTimeout(100); assert(await done() === 0, "last week's ticks are still there");
+  await p.goto(BASE + "#prep"); await p.click(".day li button >> nth=0"); await p.waitForSelector(".day li.got"); await p.click(".pg button"); await p.click(".pg button:has-text('Tap again')"); await p.waitForSelector(".pg", { state: "detached" }); assert(await done() === 0, "not cleared"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a recipe: portions and ticks are there after the phone closed the app, and go away in one tap", async () => {
+  const p = await page(); await p.goto(BASE + "#r-1b695f7f?p=80"); await p.waitForSelector(".ing li"); await p.click(".ing li button >> nth=1"); await p.waitForSelector(".ing li.got");
+  await p.goto(BASE + "#today"); await p.reload(); await p.goto(BASE + "#r-1b695f7f"); await p.waitForSelector(".ing li.got"); assert(/160 g/.test(await p.locator(".ing li").first().innerText()), "80 portions: " + await p.locator(".ing li").first().innerText());
+  await p.click(".clr"); await p.waitForSelector(".ing li.got", { state: "detached" }); await p.reload(); await p.waitForSelector(".ing li"); assert(!(await p.locator(".ing li.got").count()), "the tick came back"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("at home: yesterday's dinner is asked about once, and a dish nobody wants again leaves the dinners", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => localStorage.setItem("bb-role", '"home"') });
+  await p.goto(BASE + "#today"); await p.waitForSelector(".sw a"); const k = (await p.locator(".sw a").first().getAttribute("href")).slice(3), id = Object.entries(SETS.r).find(([, r]) => r.k === k)[0];
+  await p.evaluate((id) => { const d = new Date(); d.setDate(d.getDate() - 1); localStorage.setItem("bb-diary", JSON.stringify([{ k: id, d: new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) }])); }, id);
+  await p.reload(); await p.waitForSelector(".hw .ag"); await p.click(".hw button:text-is('No')"); await p.waitForSelector(".hw", { state: "detached" });
+  assert(!(await p.locator(`.sw a[href='#h-${k}']`).count()), "it is still offered"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a home dish: what to use instead, a note, a photo of the plate, share", async () => {
+  const p = await page({ vp: { width: 390, height: 844 }, init: () => { localStorage.setItem("bb-role", '"home"'); navigator.share = (d) => { window.__sh = d; return Promise.resolve(); }; } });
+  await p.goto(BASE + "#h-goulash"); await p.waitForSelector(".mis"); await p.click(".mis"); await p.waitForSelector("dialog dl"); { const s = await p.locator("dialog dl").innerText(); assert(/caraway|paprika|Beef stock/i.test(s), "answers: " + s.slice(0, 200)); }; await p.keyboard.press("Escape"); await p.waitForSelector("dialog", { state: "detached" });
+  await p.click(".log button:has-text('Add a note')"); await p.fill(".log textarea", "Less caraway"); await p.click("button:has-text('Save note')"); await p.waitForSelector(".log .nt:has-text('Less caraway')");
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8Dwn4EIAAAyEQIBrIxQ9gAAAABJRU5ErkJggg==", "base64");
+  await p.setInputFiles(".log input[type=file]", { name: "plate.png", mimeType: "image/png", buffer: png }); await p.waitForSelector(".log figure img"); assert(/^data:image\/jpeg/.test(await p.locator(".pic img").getAttribute("src")), "the photo stands in the header");
+  await p.reload(); await p.waitForSelector(".log figure img"); await p.click("button:has-text('Remove the photo')"); await p.waitForSelector(".log figure", { state: "detached" });
+  await p.click("button[aria-label='Share the recipe']"); await p.waitForFunction(() => window.__sh || document.querySelector(".toast")); const s = await p.evaluate(() => window.__sh?.text || ""); assert(!s || (/Beef chuck: 650 g/.test(s) && /#h-goulash\?p=4/.test(s)), "shared: " + s.slice(0, 80));
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("tools: what to use instead finds a product by a word", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#tool-subs"); await p.waitForSelector("input[type=search]"); await p.locator("main input[type=search]").last().fill("buttermilk"); await p.waitForFunction(() => document.querySelectorAll("main dl dt").length === 1);
+  assert(/lemon juice/.test(await p.locator("main dl").innerText()), "buttermilk has its answer"); await p.locator("main input[type=search]").last().fill("zzz"); await p.waitForSelector("text=We have no replacement"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("search: the last searches wait in the empty search, one tap brings one back", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#kitchen"); await p.click(".sbtn"); await p.fill(".panel input", "carbonara"); await p.waitForSelector(".panel .rl a"); await p.click(".panel .rl a"); await p.waitForSelector(".panel", { state: "detached" });
+  await p.click(".sbtn"); await p.waitForSelector(".panel .ch button:has-text('carbonara')"); assert(await p.locator(".panel h4:has-text('Recently opened')").count() === 1, "the dish opened last is there"); await p.click(".panel .ch button"); await p.waitForSelector(".panel .rl a");
+  await p.fill(".panel input", ""); await p.click(".panel button:has-text('Clear')"); await p.waitForSelector(".panel .ch", { state: "detached" }); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("own folders: a recipe goes in a new folder, the folder opens, gets a new name and goes away", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#r-1b695f7f"); await p.click("button[aria-label='More']"); await p.click(".menu button[aria-label='Folders']");
+  await p.fill("dialog input", "Christmas menu"); await p.click("dialog form button"); await p.waitForSelector("dialog li button[aria-pressed='true']:has-text('Christmas menu')"); await p.click("dialog .ft button"); await p.waitForSelector("dialog", { state: "detached" });
+  await p.waitForSelector(".menu :text('Christmas menu')"); await p.reload(); await p.goto(BASE + "#recipes-fav"); await p.click(".tags a:has-text('Christmas menu')"); await p.waitForSelector("h1:has-text('Christmas menu')"); await p.waitForSelector(".list a[href^='#r-1b695f7f']"); assert(await p.locator(".list a").count() === 1, "only its own recipe");
+  await p.click("button:has-text('Rename')"); await p.fill(".rn input", "New Year"); await p.click(".rn button"); await p.waitForSelector("h1:has-text('New Year')"); await p.click(".count a"); await p.waitForSelector("text=One PDF for the pass"); assert(/New Year/.test(await p.locator("input").first().inputValue()), "the book has the name of the folder"); await p.goBack();
+  await p.click("button:has-text('Delete folder')"); await p.click("button:has-text('Tap again')"); await p.waitForSelector("h1:has-text('Favourites')"); assert(!(await p.locator(".tags a:has-text('New Year')").count()), "the folder is still there");
+  // an own recipe that is deleted leaves its folder too
+  await p.evaluate(() => { localStorage.setItem("bb-mine", JSON.stringify([{ id: "uX", name: "Our soup", N: 4, pg: 0, kcal: 0, diet: 0, algs: [], ing: [["Onions", 100]], steps: ["Cook."], st: "" }])); localStorage.setItem("bb-folders", JSON.stringify([{ id: "f1", n: "Soups", ids: ["uX", "1b695f7f"] }])); });
+  await p.reload(); await p.goto(BASE + "#edit-uX"); await p.click("button:has-text('Delete')"); await p.click("button:has-text('Tap again')"); await p.waitForFunction(() => !JSON.parse(localStorage.getItem("bb-mine")).length); await p.goto(BASE + "#folder-f1"); await p.waitForSelector("h1:has-text('Soups')"); assert(/Soups\s*1$/.test((await p.locator(".tags a:has-text('Soups')").innerText()).trim()), "the deleted recipe is still counted"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("a very long name without spaces does not stretch the screen", async () => {
+  const n = "a".repeat(90), L = { id: "1b695f7f", pax: null, mode: "plated", gpg: null, pre: null, k: 1 }, d = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const p = await page({ vp: { width: 360, height: 780 } }); await p.goto(BASE + "#tools"); await p.evaluate(([n, L, d]) => { const set = (k, v) => localStorage.setItem(k, JSON.stringify(v)); set("bb-order", { name: n, date: d, pax: 100, reserve: 0, sid: null, lines: [L] }); set("bb-mine", [{ id: "uX", name: n, N: 4, pg: 0, kcal: 0, diet: 0, algs: [], ing: [[n, 100]], steps: [n], st: n }]); set("bb-folders", [{ id: "f1", n: n.slice(0, 40), ids: ["uX"] }]); set("bb-diary", [{ k: "uX", d: "2026-12-28" }]); }, [n, L, d]); await p.reload();
+  for (const h of ["#today", "#kitchen", "#prep", "#folder-f1", "#r-uX", "#edit-uX", "#cook-uX", "#compare-uX,1b695f7f", "#diary", "#book-order"]) { await p.goto(BASE + h); await p.waitForTimeout(350); await noHScroll(p); }
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
+await test("cook mode without network says the card did not load, not that it has no method", async () => {
+  const p = await page(); await p.route(/\/r\/[^/]+\.json/, (r) => r.abort());
+  await p.goto(BASE + "#cook-93af688b"); await p.reload(); await p.waitForTimeout(900);
+  const t = await p.locator("body").innerText();
+  assert(/Could not load this recipe/.test(t), "no load message: " + t.slice(0, 200)); assert(!/no method yet/.test(t), "blames the card");
+});
+
+await test("the diary leaves out a dish that is gone, and says so when nothing is left", async () => {
+  const p = await page(); await p.goto(BASE + "#tools"); await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "goulash", d: "2026-12-28" }, { k: "uGone", d: "2026-11-02" }])));
+  await p.goto(BASE + "#diary"); await p.reload(); await p.waitForSelector("section li");
+  assert((await p.locator("main section h2").allInnerTexts()).join() === "December 2026", "an empty month is shown");
+  await p.evaluate(() => localStorage.setItem("bb-diary", JSON.stringify([{ k: "uGone", d: "2026-11-02" }]))); await p.reload(); await p.waitForTimeout(900);
+  assert(/Nothing cooked yet/.test(await p.locator("main").innerText()), "an empty page");
+});
+
+await test("big letters in the phone's settings (150% and 200%): no screen slides sideways, the tab bar stays readable", async () => {
+  for (const [z, lang, role] of [[150, "es", "home"], [200, "en", "chef"], [200, "es", "home"]]) {
+    const c = await b.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, serviceWorkers: "block" }), p = await c.newPage();
+    // the WebView draws all text bigger; the browser does the same with text-size-adjust
+    await p.addInitScript(([z, lang, role]) => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-role", JSON.stringify(role)); localStorage.setItem("cs-lang", lang);
+      new MutationObserver(() => { if (!document.head || document.getElementById("zz")) return; const s = document.createElement("style"); s.id = "zz"; s.textContent = `html{text-size-adjust:${z}% !important}`; document.head.append(s); }).observe(document, { childList: true, subtree: true }); }, [z, lang, role]);
+    for (const h of ["#today", "#week", "#recipes", "#h-goulash", "#r-1b695f7f", "#kitchen", "#prices", "#menu-idea", "#tools", "#tool-oven", "#tool-subs", "#session-h:goulash?p=4", "#learn"]) {
+      await p.goto(BASE + h); await p.waitForTimeout(500);
+      const w = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.style.getPropertyValue("--tz")]);
+      assert(w[1] === String(z / 100), `letters measured as ${w[1]}, not ${z / 100}`); assert(w[0] <= 361, `${h} at ${z}% (${lang}, ${role}) is ${w[0]} px wide`);
+    }
+    const cut = await p.evaluate(() => [...document.querySelectorAll("nav.tabs.bottom a")].filter((a) => { const g = document.createRange(); g.selectNodeContents(a); const r = g.getBoundingClientRect(), q = a.getBoundingClientRect(); return r.bottom > q.bottom + 1 || r.right > q.right + 4; }).map((a) => a.textContent.trim()));
+    assert(!cut.length, `cut in the tab bar at ${z}% (${lang}): ${cut}`); await c.close();
+  }
+});
+
+await test("cooking with the phone on its side: the step's text is on the screen above the button", async () => {
+  for (const vp of [{ width: 780, height: 360 }, { width: 640, height: 320 }]) {
+    const p = await page({ vp }); await p.goto(BASE + "#session-h:goulash?p=4"); await p.waitForSelector(".nowt .big"); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => { const g = document.createRange(); g.selectNodeContents(document.querySelector(".nowt .big")); const t = g.getBoundingClientRect(), a = document.querySelector(".nowt .ab").getBoundingClientRect(); return { top: t.top, line: t.top + 60, btn: a.top, end: a.bottom, h: innerHeight }; });
+    assert(r.line <= r.btn && r.end <= r.h + 1, `${vp.width}x${vp.height}: ` + JSON.stringify(r)); await noHScroll(p); await p.close();
+  }
+  const p = await page({ vp: { width: 780, height: 360 } }); await p.goto(BASE + "#cook-1b695f7f"); await p.waitForSelector(".cook .use button"); await p.waitForTimeout(300);
+  const [u, n] = await p.evaluate(() => [document.querySelector(".cook .use button").getBoundingClientRect().bottom, document.querySelector(".cook .nav").getBoundingClientRect().top]);
+  assert(u <= n, `the amounts end at ${u}, the buttons start at ${n}`);
 });
 
 await b.close();

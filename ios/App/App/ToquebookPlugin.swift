@@ -10,6 +10,7 @@ import UserNotifications
 import StoreKit
 import AuthenticationServices
 import CryptoKit
+import AVFoundation
 #if canImport(ActivityKit)
 import ActivityKit
 #endif
@@ -31,6 +32,8 @@ public class ToquebookPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "appleSignIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "googleSignIn", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "speak", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "hush", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "info", returnType: CAPPluginReturnPromise),
     ]
 
@@ -38,6 +41,7 @@ public class ToquebookPlugin: CAPPlugin, CAPBridgedPlugin {
     private var appleCall: CAPPluginCall?
     private var appleDelegate: AppleSignIn?
     private var google: GoogleSignIn?
+    private lazy var speaker = Speaker()
 
     override public func load() {
         DeepLinks.shared.attach { [weak self] data in
@@ -205,6 +209,21 @@ public class ToquebookPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    // MARK: reading the steps aloud
+
+    /// Reads a sentence after the ones before it, in "en" or "es". Fails when the iPhone has no voice for that language.
+    @objc func speak(_ call: CAPPluginCall) {
+        let text = call.getString("text") ?? "", lang = call.getString("lang") ?? "en"
+        DispatchQueue.main.async {
+            if self.speaker.speak(text, lang) { call.resolve() } else { call.reject("No voice", "no_voice") }
+        }
+    }
+
+    /// Stops at once and forgets the rest.
+    @objc func hush(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { self.speaker.hush(); call.resolve() }
+    }
+
     @objc func info(_ call: CAPPluginCall) {
         let i = Bundle.main.infoDictionary
         call.resolve(["version": i?["CFBundleShortVersionString"] as? String ?? "", "build": i?["CFBundleVersion"] as? String ?? ""])
@@ -353,4 +372,38 @@ final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate, ASAuthoriz
     }
 
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) { done(.failure(error)) }
+}
+
+/// The iPhone's own voice for cook mode. Music from another app gets quieter while a step is read and comes back after it.
+/// Works on the main thread only. Stops when the app is put away: nobody could stop it from there.
+final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
+    private let voice = AVSpeechSynthesizer()
+
+    override init() {
+        super.init()
+        voice.delegate = self
+        NotificationCenter.default.addObserver(self, selector: #selector(hush), name: UIApplication.didEnterBackgroundNotification, object: nil)
+    }
+
+    func speak(_ text: String, _ lang: String) -> Bool {
+        guard let v = AVSpeechSynthesisVoice(language: lang == "es" ? "es-ES" : "en-GB") else { return false }
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? session.setActive(true)
+        let u = AVSpeechUtterance(string: text)
+        u.voice = v
+        voice.speak(u) // the synthesizer keeps its own queue
+        return true
+    }
+
+    @objc func hush() { if voice.isSpeaking { voice.stopSpeaking(at: .immediate) } }
+
+    /// After the last sentence the sound goes back to other apps. The short wait lets the next sentence of the queue begin.
+    private func rest() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            if !self.voice.isSpeaking { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        }
+    }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { rest() }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { rest() }
 }

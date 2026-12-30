@@ -2,7 +2,7 @@
   import { t as tx } from "../core/i18n.svelte";
   // Brutto / netto: what you buy (gross) and what you get after cleaning and trimming (net), with the cost of a net kilo.
   import { f1 } from "../core/util";
-  import { curSym } from "../core/kitchen.svelte";
+  import { curSym, money } from "../core/kitchen.svelte";
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte"; import Seg from "../ui/Seg.svelte";
   let { s }: { s: any } = $props();
   // typical trim and cleaning loss, % of the gross weight
@@ -17,5 +17,5 @@
 <Field label={tx("Trim loss")} unit="%" bind:value={s.l} />
 <Seg options={["I have (gross)", "I need (net)"]} bind:value={s.m} />
 <div class="g2"><Field label={s.m ? "Net weight needed" : "Gross weight"} unit="kg" bind:value={s.w} /><Field label={tx("Price per kg, as bought")} unit={c} bind:value={s.p} /></div>
-<Outs items={[[s.m ? "Buy (gross)" : "You get (net)", f1(s.m ? gross : net), "kg"], ["Waste", f1(gross - net), "kg"], ["Cost per net kg", loss < 1 ? (Math.round(((+s.p || 0) / (1 - loss)) * 100) / 100).toFixed(2) : "–", c], ["Yield", Math.round((1 - loss) * 100) + "", "%"]]} />
+<Outs items={[[s.m ? "Buy (gross)" : "You get (net)", f1(s.m ? gross : net), "kg"], ["Waste", f1(gross - net), "kg"], ["Cost per net kg", money(loss < 1 ? (+s.p || 0) / (1 - loss) : NaN)], ["Yield", Math.round((1 - loss) * 100) + "", "%"]]} />
 <p class="note">{tx("Typical values. Weigh your own trim a few times and type the % you get: it depends on size, season and the cook. Cooking loss is a second step: use the Yield tool.")}</p>

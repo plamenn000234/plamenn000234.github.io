@@ -4,6 +4,9 @@
   let { name, size = 20 }: { name: string; size?: number } = $props();
   const INK = new Set<string>();
   const P: Record<string, string> = {
+    instead: "M4 8.5h14M14.5 5L18 8.5 14.5 12M20 15.5H6M9.5 12L6 15.5 9.5 19",
+    camera: "M4 7.5h3.5L9 5h6l1.5 2.5H20V19H4zM12 9.5a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8z",
+    voice: "M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11",
     back: "M15 5l-7 7 7 7", fwd: "M9 5l7 7-7 7", close: "M6 6l12 12M18 6L6 18", plus: "M12 5v14M5 12h14", minus: "M5 12h14", check: "M5 12.5l4.5 4.5L19 7",
     search: "M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L20 20",
     star: "M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z",

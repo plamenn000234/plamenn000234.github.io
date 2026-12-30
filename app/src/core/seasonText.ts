@@ -1,7 +1,7 @@
 // Words of the holiday cards in the interface language. The packs (seasons.ts) are written in English; dates in them
 // follow a few patterns, so Spanish is built from the pattern instead of one string for every year.
 import { cap, lang, t } from "./i18n.svelte";
-import { daysLeft, daysTo } from "./seasons";
+import { daysTo } from "./seasons";
 const MON: Record<string, string> = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
 const DAY: Record<string, string> = { Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado", Sunday: "domingo" };
 /** "until 26 December" -> "hasta el 26 de diciembre", "Tuesday 9 February" -> "martes 9 de febrero". */
@@ -17,8 +17,9 @@ export function seasonWhen(s: string): string {
   if (lang.v !== "es") return s;
   return s.split(" · ").map((x) => (t(x) !== x ? t(x) : esWhen(x).replace(/^Halloween /, "Halloween, "))).join(" · ");
 }
-/** The words beside a countdown: "days to Easter 28.03", "to Christmas Day". */
-export function countWords(l: string): string {
+/** The words beside a countdown: "days to Easter 28.03", "day to Easter" beside a 1, "to Christmas Day". */
+export function countWords(l: string, n = 0): string {
+  if (n === 1) return countWords(l).replace(/^days\b/, "day").replace(/^días(?=\s)/, "día");
   if (lang.v !== "es") return l;
   const m = /^(.*?)((?: ≈)? [\d.]+)?$/.exec(l)!;
   return t(m[1]) + (m[2] || "");
@@ -27,8 +28,7 @@ export function countWords(l: string): string {
 export const dayWords = (l: string) => cap(countWords(l).replace(/^(days|días) /, "").replace(/^(to|para) /, "").replace(/^(the|el|la) /, ""));
 /** "Until 24.12" over the split-flap board. */
 export const untilWords = (l: string) => t("Until") + " " + countWords(l).replace(/^(days|días) /, "").replace(/^(to|para) /, "");
-/** "today", "1 day to 1.04" (the eve) or "15 days to 24.12", matching the countdown. */
+/** "today", "1 day to 1.04" (the eve) or "15 days to 24.12", by the calendar. */
 export function whenLabel(date: string, label: string) {
-  const n = daysTo(date), w = countWords(label);
-  return n === 0 ? t("today") : n === 1 ? "1 " + w.replace(/^days\b/, "day").replace(/^días(?=\s)/, "día") : daysLeft(date) + " " + w;
+  const n = daysTo(date); return n === 0 ? t("today") : n + " " + countWords(label, n);
 }

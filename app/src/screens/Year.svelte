@@ -8,7 +8,7 @@
   import Seg from "../ui/Seg.svelte";
   import { ROOT } from "../core/catalog";
   import { minText } from "../core/cardinfo";
-  import { cooked, eat, home, nextStart, south, useSet, wk } from "../core/weekState.svelte";
+  import { cooked, home, nextStart, south, useSet, wk, table } from "../core/weekState.svelte";
   import { loc, session } from "../core/home";
   import { dayOf, isOver } from "../core/week";
   import { plusDays, yearWeeks, type YearWeek } from "../core/year";
@@ -17,7 +17,7 @@
   const live = $derived(wk.v.items.length > 0 && !isOver(wk.v));
   // a week planned for the cooking day ahead stays on top until it is cooked
   let start = $state(nextStart());
-  const rows = $derived(home.d ? yearWeeks(home.d, plusDays(start, 1), south.v, eat.v) : []);
+  const rows = $derived(home.d ? yearWeeks(home.d, plusDays(start, 1), south.v, table()) : []);
   const top = $derived(rows[0]);
   const months = $derived.by(() => { const m: { k: string; name: string; rows: YearWeek[] }[] = []; for (const r of rows.slice(1)) { const k = r.mon.slice(0, 7); if (m[m.length - 1]?.k !== k) m.push({ k, name: cap(dayOf(r.mon, 0).toLocaleDateString(dloc(), { month: "long" })) + (k.endsWith("-01") ? " " + k.slice(0, 4) : ""), rows: [] }); m[m.length - 1].rows.push(r); } return m; });
   const day = (d: string, n: number, month: "short" | "long" = "short") => dayOf(d, n).toLocaleDateString(dloc(), { day: "numeric", month }).replace(".", "");
@@ -50,7 +50,7 @@
     <div class="eb"><EatBar /></div>
     <nav class="mo" aria-label={tx("Months")}>{#each months as m (m.k)}<button onclick={() => jump(m.k)}>{cap(dayOf(m.k + "-15", 0).toLocaleDateString(dloc(), { month: "short" }).replace(".", ""))}</button>{/each}</nav>
     {#each months as m (m.k)}<section class="mt" id="m{m.k}"><h2 tabindex="-1">{m.name}</h2>
-      <ul>{#each m.rows as r (r.mon)}{@const was = cooked().last.get(r.s.id)}<li class:arm={arm === r.mon}><a href="#set-{r.s.id}"><small class="dt num">{span(r.mon)}</small><b>{loc(r.s.n, lang.v)}</b><span>{names(r)}</span>
+      <ul>{#each m.rows as r (r.mon)}{@const was = cooked().last.get(r.s.id)}<li class:arm={arm === r.mon}><img class="pi" src="{ROOT}img/dish/{d.r[r.f.r[0]].art}.webp" alt="" width="64" height="64" loading="lazy" decoding="async" /><a href="#set-{r.s.id}"><small class="dt num">{span(r.mon)}</small><b>{loc(r.s.n, lang.v)}</b><span>{names(r)}</span>
           {#if r.why}<small class="why">{loc(r.why, lang.v)}</small>{/if}{#if was}<small class="ok"><Icon name="check" size={13} />{tx("Cooked on")} {day(was, 0, "long")}</small>{/if}{#if r.f.out.length}<small class="ok">{tx("Changed for you")}: {r.f.out.map(([, b]) => loc(d.r[b].n, lang.v)).join(", ")}</small>{/if}</a>
         <button class:in={mine(r)} onclick={() => put(r)} aria-label="{tx(mine(r) ? 'Open my week' : arm === r.mon ? 'Replace the week you have' : 'Put into my week')}: {loc(r.s.n, lang.v)}">{#if arm === r.mon}{tx("Replace the week you have")}{:else}<Icon name={mine(r) ? "check" : "plus"} size={20} />{/if}</button></li>{/each}</ul></section>{/each}
     <section class="hs"><p>{tx("Where you live, winter is in")}</p><Seg options={["January", "July"]} value={south.v ? 1 : 0} onchange={(i: number) => south.set(i === 1)} /></section>
@@ -65,6 +65,7 @@
   .eb { margin-top: 22px; } .mo { display: flex; gap: 6px; margin: 20px -16px 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; } .mo button { flex: none; min-width: 48px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-c); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14.5px; font-weight: 500; }
   .mt { padding-top: 22px; scroll-margin-top: 56px; } h2 { font-size: 24px; outline: none; margin-bottom: 4px; } ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; align-items: center; gap: 12px; box-shadow: inset 0 -1px 0 var(--line); } li a { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 13px 0; color: var(--ink); } li b { font: 600 18px/1.25 var(--f-display); } li span { font-size: 14.5px; line-height: 1.4; color: var(--ink-2); } li small { font-size: 13.5px; color: var(--muted); } .why { color: var(--ink); font-weight: 600; } .ok { display: flex; align-items: center; gap: 4px; color: var(--ok); }
+  .pi { flex: none; width: 64px; height: 64px; object-fit: contain; filter: var(--dish-f); }
   li button { flex: none; width: 48px; min-height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14.5px; font-weight: 600; } .arm button { width: auto; max-width: 42%; padding: 6px 12px; } .in { background: var(--ok); color: var(--on-ok, #fff); }
   .hs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 28px; font-size: 15px; }
   @media (min-width: 981px) { .mt { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; } .mt h2 { margin-top: 12px; } }

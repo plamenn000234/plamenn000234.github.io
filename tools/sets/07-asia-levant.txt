@@ -3,7 +3,7 @@
 
 %% asian | Asian comfort | Sabores de Asia | Vietnamese beef stew, char siu pork and ginger chicken | Guiso vietnamita de ternera, cerdo char siu y pollo al jengibre
 
-=== bokho | 399e73ae | hotpot | Vietnamese beef stew with lemongrass | Guiso vietnamita de ternera con hierba limón | fz60
+=== bokho | 399e73ae | bokho | Vietnamese beef stew with lemongrass | Guiso vietnamita de ternera con hierba limón | fz60
 800 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin
 20 | 4 tsp | 5 | Fish sauce | Salsa de pescado | fish sauce
 10 | 2 tsp p | 5 | Sugar | Azúcar
@@ -27,7 +27,7 @@
 @ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
 + Rice, lime and Thai basil or coriander | Arroz, lima y albahaca tailandesa o cilantro
 
-=== charsiu | 9487ef06 | roast | Char siu, Chinese honey roast pork | Char siu, cerdo asado con miel | fz60
+=== charsiu | 9487ef06 | charsiu | Char siu, Chinese honey roast pork | Char siu, cerdo asado con miel | fz60
 800 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 50 | 3 tbsp | 6 | Hoisin sauce | Salsa hoisin | hoisin sauce
 35 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
@@ -43,7 +43,7 @@
 @ Cover the slices, add a spoon of water and reheat until steaming all through. | Tapa las lonchas, añade una cucharada de agua y recalienta hasta que humeen por completo.
 + Rice and greens | Arroz y verdura verde
 
-=== gingerchicken | aeda27af | wok | Vietnamese ginger and caramel chicken | Pollo vietnamita con jengibre y caramelo
+=== gingerchicken | aeda27af | gingerchicken | Vietnamese ginger and caramel chicken | Pollo vietnamita con jengibre y caramelo
 800 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 28 | 1½ tbsp | 5 | Fish sauce | Salsa de pescado | fish sauce
 45 | 3½ tbsp p | 5 | Sugar | Azúcar
@@ -64,7 +64,7 @@
 
 %% levant | Eastern Mediterranean | Mediterráneo oriental | Lamb with peas, Turkish chicken and an aubergine stew | Cordero con guisantes, pollo a la turca y guiso de berenjena
 
-=== lambpeas | d8cef849 | pot | Lamb, pea and carrot stew | Guiso de cordero con guisantes y zanahoria
+=== lambpeas | d8cef849 | lambpeas | Lamb, pea and carrot stew | Guiso de cordero con guisantes y zanahoria
 500 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
 150 | 1 large | 3 | Onion | Cebolla
@@ -85,7 +85,7 @@
 @ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
 + Rice or bulgur | Arroz o bulgur
 
-=== tavuksote | 958a3f37 | pan | Turkish chicken with peppers and mushrooms | Pollo a la turca con pimientos y champiñones | fz60
+=== tavuksote | 958a3f37 | tavuksote | Turkish chicken with peppers and mushrooms | Pollo a la turca con pimientos y champiñones | fz60
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 150 | 1 large | 3 | Onion | Cebolla
@@ -105,7 +105,7 @@
 @ Reheat in a pan until it bubbles all through. | Recalienta en una sartén hasta que hierva por completo.
 + Bulgur or rice, yoghurt | Bulgur o arroz, yogur
 
-=== maghmour | 1e3259ad | aubergine | Aubergine and chickpea stew with mint | Guiso de berenjena y garbanzos con menta
+=== maghmour | 1e3259ad | maghmour | Aubergine and chickpea stew with mint | Guiso de berenjena y garbanzos con menta
 750 | 3 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
 150 | 1 large | 3 | Onion | Cebolla
@@ -125,7 +125,7 @@
 
 %% nogluten | Without gluten | Sin gluten | Mustard chicken, beef with white beans and a mushroom gratin | Pollo a la mostaza, ternera con alubias y gratén de champiñones
 
-=== tarragonchicken | ad6b3821 | herb | Mustard chicken with tarragon | Pollo a la mostaza con estragón
+=== tarragonchicken | ad6b3821 | tarragonchicken | Mustard chicken with tarragon | Pollo a la mostaza con estragón
 800 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 40 | 2½ tbsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
 30 | 2 tbsp | 6 | Wholegrain mustard | Mostaza en grano | wholegrain mustard +12
@@ -144,7 +144,7 @@
 @ Cover and reheat gently until the chicken is steaming all through. If the sauce is too thick, add a spoon of water. | Tapa y recalienta a fuego suave hasta que el pollo humee por completo. Si la salsa está muy espesa, añade una cucharada de agua.
 + Boiled potatoes and green beans | Patatas cocidas y judías verdes
 
-=== beefbeans | a9270f16 | potjie | Turkish beef with white beans | Alubias blancas con ternera a la turca | fz60
+=== beefbeans | a9270f16 | beefbeans | Turkish beef with white beans | Alubias blancas con ternera a la turca | fz60
 400 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
 480 | 2 can d | 5 | White beans | Alubias blancas | white beans, cooked
 150 | 1 large | 3 | Onion | Cebolla
@@ -160,7 +160,7 @@
 @ Reheat in a pan with a little water until it bubbles for a few minutes. | Recalienta en un cazo con un poco de agua hasta que hierva unos minutos.
 + Rice and pickles | Arroz y encurtidos
 
-=== mushroomgratin | dd238c34 | porcini | Potato and mushroom gratin | Gratén de patata y champiñones
+=== mushroomgratin | dd238c34 | mushroomgratin | Potato and mushroom gratin | Gratén de patata y champiñones
 900 | 5 large | 3 | Waxy potatoes | Patatas de carne firme | potato
 250 | | 3 | Mushrooms | Champiñones | mushrooms
 80 | 1 small | 3 | Onion | Cebolla
@@ -184,7 +184,7 @@
 
 %% budget | Cheaper cuts, big pots | Cortes baratos, ollas grandes | Beans with sausage, cabbage soup and chicken legs | Alubias con salchicha, sopa de col y muslos de pollo
 
-=== polishbeans | ab4a2c1a | pot | Polish baked beans with sausage | Alubias a la polaca con salchicha ahumada
+=== polishbeans | ab4a2c1a | polishbeans | Polish baked beans with sausage | Alubias a la polaca con salchicha ahumada
 720 | 3 can d | 5 | White beans | Alubias blancas | white beans, cooked
 100 | | 0 | Smoked bacon | Beicon ahumado | smoked bacon
 250 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage +1,9,10
@@ -205,7 +205,7 @@
 + Rye bread | Pan de centeno
 ! Sausages differ: check the pack for gluten, milk, mustard and celery. | Cada marca de salchichas es distinta: mira en el envase si llevan gluten, leche, mostaza o apio.
 
-=== shchi | b643e3b5 | soup | Sauerkraut and beef soup | Sopa de chucrut con ternera
+=== shchi | b643e3b5 | shchi | Sauerkraut and beef soup | Sopa de chucrut con ternera
 350 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin
 400 | 400 g | 5 | Sauerkraut, drained | Chucrut escurrido | sauerkraut
 250 | 2 large | 3 | Potatoes | Patatas | potato
@@ -226,7 +226,7 @@
 @ Reheat in a pan until it bubbles for a few minutes. | Recalienta en un cazo hasta que hierva unos minutos.
 + Soured cream, dill and rye bread | Nata agria, eneldo y pan de centeno
 
-=== kedjenou | c6b2cb64 | potjie | Pot-steamed chicken with aubergine and tomato | Pollo en su jugo con berenjena y tomate
+=== kedjenou | c6b2cb64 | kedjenou | Pot-steamed chicken with aubergine and tomato | Pollo en su jugo con berenjena y tomate
 1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
 150 | 1 large | 3 | Onion | Cebolla
 300 | 3 | 3 | Tomatoes | Tomates | tomato

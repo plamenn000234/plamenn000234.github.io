@@ -76,5 +76,14 @@ export function lifeHit(k: "card" | "order" | "work") {
   l.hit["first_" + k] = 1; save(); send();
 }
 
+/** How far this week's plan got: a dish chosen, something bought, something cooked, and a second week after one that was cooked. */
+export function weekSteps(w: { items: unknown[]; done: string[] }, past: number): string[] {
+  if (!w.items.length) return [];
+  const job = (k: string) => /^\w+\.\d+\.\w+$/.test(k); // "7d679b2b.0.c"; everything else in `done` is a line of the shopping list
+  return ["plan", ...(w.done.some((k) => !job(k)) ? ["shop"] : []), ...(w.done.some(job) ? ["cook"] : []), ...(past ? ["again"] : [])];
+}
+/** The same steps as counts, each at most once a week from one device: "mw:open", "mw:plan", "mw:shop", "mw:cook", "mw:again". */
+export function lifeWeek(...steps: string[]) { for (const s of steps) weekly("mw:" + s); }
+
 /** Right after the cook says yes to usage counts: what was reached so far goes out once. */
 export function lifeConsent() { send(); weekly("wau"); }

@@ -19,6 +19,7 @@ export function parse(h: string): Route {
   // cooking at home: ready sets, a set, a home recipe, cooking several dishes by the minute
   if (h === "#sets") return { tab: "kitchen", view: "sets", arg: "", q };
   if (h === "#year") return { tab: "kitchen", view: "year", arg: "", q };
+  if (h === "#diary") return { tab: "today", view: "diary", arg: "", q };
   if (h === "#dinners") return { tab: "kitchen", view: "dinners", arg: "", q };
   if ((a = m("#set-")) != null) return { tab: "kitchen", view: "set", arg: a, q };
   if ((a = m("#h-")) != null) return { tab: "kitchen", view: "homedish", arg: a, q };
@@ -34,11 +35,13 @@ export function parse(h: string): Route {
   if (h === "#suppliers") return { tab: "kitchen", view: "suppliers", arg: "", q };
   if (h === "#prices") return { tab: "kitchen", view: "prices", arg: "", q };
   if ((a = m("#prices-")) != null) return { tab: "recipes", view: "prices", arg: a, q };
+  if ((a = m("#compare-")) != null) return { tab: "recipes", view: "compare", arg: a, q };
   if (h === "#import") return { tab: "recipes", view: "import", arg: "", q };
   if (h === "#new" || h === "#new-semi") return { tab: "recipes", view: "editor", arg: h === "#new-semi" ? "+semi" : "+", q };
   if ((a = m("#edit-")) != null) return { tab: "recipes", view: "editor", arg: a, q };
   if (h === "#recipes") return { tab: "recipes", view: "recipes", arg: "", q };
   if (h === "#recipes-fav") return { tab: "recipes", view: "recipes", arg: "fav", q };
+  if ((a = m("#folder-")) != null) return { tab: "recipes", view: "recipes", arg: "f:" + a, q };
   if (h === "#recipes-new") return { tab: "recipes", view: "recipes", arg: "new", q };
   if (h === "#recipes-have") return { tab: "recipes", view: "recipes", arg: "have", q };
   if ((a = m("#c-")) != null) return { tab: "recipes", view: "recipes", arg: "c:" + a, q };
@@ -149,6 +152,10 @@ class Router {
   get keep(): Record<string, any> { return this.#trail[this.#at]?.keep ?? {}; }
   /** Changes the address of the open screen without a new entry in the history. */
   swap(h: string) { history.replaceState(history.state, "", h); const t = this.#trail[this.#at]; if (t) t.h = h; this.#want = h; this.hash = h; }
+  /** Counts the times a list was asked for again under the address it already has. */
+  again = $state(0);
+  /** A link to a list with a search: also when the address is the same, the list starts over from it and not from what was typed there since. */
+  ask(h: string) { if (location.hash !== h) { location.hash = h; return; } const t = this.#trail[this.#at]; if (t) t.keep = {}; this.again++; jump(0); }
   go(h: string) { if (location.hash === h) { this.#want = h; this.hash = h; } else location.hash = h; }
 }
 export const router = new Router();

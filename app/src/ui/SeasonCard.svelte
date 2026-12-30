@@ -3,7 +3,7 @@
   // The holiday pack hero: warm light on graphite, countdown chips. The brand colours stay as they are.
   import Icon from "./Icon.svelte";
   import Countdown from "./Countdown.svelte";
-  import { daysTo, daysLeft, seasonIds, type Season } from "../core/seasons";
+  import { daysTo, seasonIds, type Season } from "../core/seasons";
   import { seasonWhen, countWords, dayWords, untilWords } from "../core/seasonText";
   import { canRive, calm } from "../core/rive";
   import { animOn } from "../core/fuego.svelte";
@@ -27,11 +27,11 @@
   </div>
   <div class="cnt" bind:clientWidth={cw}>
     {#if board}{@const [l, , date] = counts[0]}<div class="brd" style="--bw:{bw}px"><small class="cap">{untilWords(l)}</small>
-      <Countdown {date} w={bw}><span class="stat"><b class="num">{daysLeft(date)}</b><small>{countWords(l)}</small></span></Countdown></div>{/if}
+      <Countdown {date} w={bw}><span class="stat"><b class="num">{daysTo(date)}</b><small>{countWords(l, daysTo(date))}</small></span></Countdown></div>{/if}
     <div class="chips">
       <span class="stat"><b class="num">{n}</b><small>{tx("tech cards")}</small></span>
-      {#each counts as [l, d, date], i}{#if i === 0 && d > 0}{#if !board}<span class="stat"><b class="num">{daysLeft(date)}</b><small>{countWords(l)}</small></span>{/if}
-        {:else}<span class="stat"><b class="num">{d || cap(tx("today"))}</b><small>{d ? countWords(l) : dayWords(l)}</small></span>{/if}{/each}
+      {#each counts as [l, d], i}{#if i === 0 && d > 0}{#if !board}<span class="stat"><b class="num">{d}</b><small>{countWords(l, d)}</small></span>{/if}
+        {:else}<span class="stat"><b class="num">{d || cap(tx("today"))}</b><small>{d ? countWords(l, d) : dayWords(l)}</small></span>{/if}{/each}
     </div>
   </div>
   {#if link}<div class="acts"><a class="go press" href="#season-{s.id}">{tx("Open the pack")}<Icon name="fwd" size={16} /></a>

@@ -16,6 +16,9 @@ const idx = JSON.parse(readFileSync(new URL("../../index.json", import.meta.url)
 const [RID, RNAME] = idx.r[0];
 
 let fails = 0;
+// Playwright may still write to the WebView of an app process that Android has just ended (a restart, a new screen size): that socket
+// error is no result of a test, and thrown it ended the whole run. A test that needs the page fails by itself.
+process.on("uncaughtException", (e) => { if (e?.code !== "EPIPE" && e?.code !== "ECONNRESET") { console.error(e); process.exit(1); } console.log("     socket of an old WebView: " + e.code); });
 async function test(name, fn) {
   // a WebView that died in the test before (its renderer on the CI emulator) must not fail every test after it
   if (page?.isClosed()) { try { await sleep(3000); page = await connect(running() ? undefined : start()); } catch {} }
@@ -179,6 +182,11 @@ await test("new tech cards from the server: downloaded in the background, used f
 });
 
 const top = () => adb("shell dumpsys activity activities").split("\n").find((l) => /mResumedActivity|topResumedActivity/.test(l)) || "";
+// Back closes a system window; on a busy emulator that takes seconds, and the first press may only close the keyboard in it
+async function backToApp() {
+  for (let i = 0; i < 24 && !top().includes(PKG); i++) { if (i % 8 === 0) adb("shell input keyevent KEYCODE_BACK"); await sleep(1000); }
+  check(top().includes(PKG), "the app is not back in front: " + top().trim());
+}
 const notes = () => adb("shell dumpsys notification --noredact");
 
 await test("save a file: Android's save dialog opens", async () => {
@@ -189,8 +197,7 @@ await test("save a file: Android's save dialog opens", async () => {
   check(r === "ok", "saveFile: " + r);
   let t = ""; for (let i = 0; i < 20 && !/documentsui/i.test(t); i++) { await sleep(500); t = top(); }
   check(/documentsui/i.test(t), "no save dialog: " + t.trim());
-  adb("shell input keyevent KEYCODE_BACK"); await sleep(1500);
-  check(top().includes(PKG), "the app is not back in front: " + top().trim());
+  await backToApp();
 });
 
 await test("share: Android's share sheet opens", async () => {
@@ -294,11 +301,11 @@ await test("a cook from before 2.6 (data still at the old address) gets it after
   check(/name="moved" value="true"/.test(p), "not marked as moved: " + p);
 });
 
-// The home role on five screens: real Android font, bars and WebView, one start per size. Every screen is measured
+// The home role on six screens: real Android font, bars and WebView, one start per size. Every screen is measured
 // (nothing wider than the screen, nothing under the bottom menu's edge) and photographed for a look.
 // The emulator caps a side at 1920 px (three times its own screen), so big screens are given in fewer pixels at a lower
 // density: 360 × 640, 411 × 890, 448 × 960, 800 × 1280 and 1280 × 800 in the app's own units.
-const DEVICES = [["small", "720x1280", 320, "1.3"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
+const DEVICES = [["small", "720x1280", 320, "1.3"], ["small-big-letters", "720x1280", 320, "1.5"], ["phone", "886x1920", 345, "1.0"], ["large", "896x1920", 320, "1.0"], ["tablet", "1200x1920", 240, "1.0"], ["tablet-wide", "1920x1200", 240, "1.0"]];
 for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} device (${size}, letters ×${font}): the year, a set in the week, the list, a dish`, async () => {
   adb(`shell wm size ${size}`); adb(`shell wm density ${dpi}`); adb(`shell settings put system font_scale ${font}`); await sleep(2500);
   page = await connect(start()); await sleep(1000);
@@ -313,6 +320,8 @@ for (const [name, size, dpi, font] of DEVICES) await test(`at home on a ${name} 
     shot(`home-${name}-${n}.png`); return r;
   };
   const r = await see("year", "#year", ".mt li");
+  const tz = Number(await page.evaluate(() => document.documentElement.style.getPropertyValue("--tz")));
+  console.log(`     letters measured ×${tz}`); if (Math.abs(tz - Number(font)) > 0.1) bad.push(`letters ×${font} measured as ×${tz}`);
   // the page must fill the screen between the status bar and the navigation bar, not only a part of it
   const want = size.split("x")[1] * 160 / dpi, sees = () => adb("shell dumpsys input_method").match(/mInputShown=\w+/)?.[0];
   console.log(`     page ${r.w} × ${r.h} on a screen ${want.toFixed(0)} high, ${sees()}`);
@@ -344,9 +353,32 @@ await test("Google Play Services restarts while the app opens: the app stays", a
   page = await connect(start());
 });
 
+// The widget is the real one, held by a small screen of the test APK (android-cap/app/src/debug) instead of a launcher.
+await test("the widget shows the dinner and the shopping, a tap opens the screen; the icon has shortcuts", async () => {
+  await page.evaluate(() => {
+    const d = new Date(), day = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-week", JSON.stringify({ start: day, people: 2, items: [{ id: "7d679b2b", days: [1, 3], s: 1 }], own: ["Coffee"], done: [] })); location.hash = "#today"; location.reload();
+  });
+  await sleep(9000);
+  adb(`shell appwidget grantbind --package ${PKG} --user 0`);
+  const screen = async (file) => { adb(`shell am start -W -n ${PKG}/.WidgetTest`); await sleep(2500); adb("shell uiautomator dump /sdcard/u.xml"); const x = adb("shell cat /sdcard/u.xml"); adb("shell screencap -p /sdcard/w.png"); adb("pull /sdcard/w.png cap-shots/" + file); return x; };
+  const at = (x, id) => { const m = x.match(new RegExp(`resource-id="${PKG}:id/${id}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`)); check(m, "no " + id + " in the widget"); return `${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`; };
+  const tap = async (p, want) => { adb("shell input tap " + p); for (let i = 0; i < 25; i++) { await sleep(1000); try { if (want.test(await page.evaluate(() => location.hash))) return; } catch { /* the page is loading */ } } throw new Error("the tap did not open " + want); };
+  let x = await screen("widget-light.png");
+  check(/text="Cooking day"/.test(x) && /goulash/i.test(x) && /\d+ left to buy/.test(x), "wrong words: " + [...x.matchAll(/text="([^"]+)"/g)].map((m) => m[1]).join(" | ").slice(0, 300));
+  await tap(at(x, "w_buy"), /^#week\?v=2/);
+  adb("shell cmd uimode night yes"); await sleep(1500); x = await screen("widget-dark.png"); adb("shell cmd uimode night no");
+  await tap(at(x, "w_day"), /^#(r-|h-|week)/);
+  await sleep(3000); shot("widget-opened.png"); // the app must be drawn after the tap, not only be on the right address
+  const c = screenColours(), t = await page.evaluate(() => [document.visibilityState, document.getElementById("app").innerText.length]);
+  check(t[0] === "visible" && t[1] > 50 && c > 20, "after the tap: " + JSON.stringify(t) + ", " + c + " colours");
+  const sc = adb("shell dumpsys shortcut"); for (const id of ["list", "week", "find"]) check(new RegExp(`id=${id}\\b`).test(sc), "no shortcut " + id);
+});
+
 await test("screenshots to look at (orange status bar, light bottom)", async () => {
-  await page.screenshot({ path: "cap-shots/final.png" });
+  adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(2000);
   adb("shell screencap -p /sdcard/full.png"); adb("pull /sdcard/full.png cap-shots/full-screen.png");
+  page = await connect(running() ? undefined : start()); await page.screenshot({ path: "cap-shots/final.png" });
 });
 
 console.log(fails ? `\n${fails} failed` : "\nall passed");

@@ -2,7 +2,7 @@
 
 %% spring | Spring greens | Verde de primavera | Lamb with lettuce and dill, pea stew with mint and asparagus quiche | Cordero con lechuga y eneldo, guiso de guisantes con menta y quiche de espárragos
 
-=== springlamb | c82cf10f | pot | Turkish lamb with lettuce, spring onions and dill | Cordero turco con lechuga, cebolletas y eneldo | fz60
+=== springlamb | c82cf10f | springlamb | Turkish lamb with lettuce, spring onions and dill | Cordero turco con lechuga, cebolletas y eneldo | fz60
 650 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 25 | 2 tbsp | 2 | Butter | Mantequilla
 9 | 1½ tsp p | 6 | Salt | Sal
@@ -18,7 +18,7 @@
 @ Reheat until steaming all through, then add the lemon juice. | Recalienta hasta que humee por completo y añade el zumo de limón.
 + Boiled potatoes or bread | Patatas cocidas o pan
 
-=== springpeas | c94a06da | herb | Pea stew with mint and yoghurt | Guiso de guisantes con menta y yogur
+=== springpeas | c94a06da | springpeas | Pea stew with mint and yoghurt | Guiso de guisantes con menta y yogur
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 120 | 1 | 3 | Onion | Cebolla
 120 | 1 large | 3 | Carrot | Zanahoria
@@ -38,7 +38,7 @@
 @ Reheat until steaming all through. Serve with a big spoon of cold yoghurt. | Recalienta hasta que humee por completo. Sirve con una buena cucharada de yogur frío.
 + Crusty bread | Pan de corteza
 
-=== asparagusquiche | 5fdad278 | egg | Asparagus quiche | Quiche de espárragos verdes
+=== asparagusquiche | 5fdad278 | asparagusquiche | Asparagus quiche | Quiche de espárragos verdes
 230 | 1 pc | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
 350 | | 3 | Green asparagus | Espárragos verdes | asparagus
 150 | 3 | 2 | Eggs | Huevos
@@ -59,7 +59,7 @@
 
 %% easter | Easter week | Semana de Pascua | Lamb navarin, Italian stuffed meatloaf and Ligurian Easter pie | Navarin de cordero, polpettone relleno y torta pascualina
 
-=== navarin | cbb83ac2 | pot | Lamb navarin with spring vegetables | Navarin de cordero con verduras de primavera | fz60
+=== navarin | cbb83ac2 | navarin | Lamb navarin with spring vegetables | Navarin de cordero con verduras de primavera | fz60
 650 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 18 | 4 tsp p | 6 | Sunflower oil | Aceite de girasol
 120 | 1 | 3 | Onion | Cebolla
@@ -84,7 +84,7 @@
 @ Reheat gently until steaming all through. | Recalienta a fuego suave hasta que humee por completo.
 + Bread for the sauce | Pan para la salsa
 
-=== polpettone | a0f29d65 | terrine | Italian meatloaf with ham and cheese | Polpettone relleno de jamón y queso
+=== polpettone | a0f29d65 | polpettone | Italian meatloaf with ham and cheese | Polpettone relleno de jamón y queso
 60 | 2 slice | 5 | White bread, a day old | Pan blanco del día anterior | white bread
 60 | 60 ml | 2 | Milk | Leche
 500 | | 0 | Mince, half beef, half pork | Carne picada, mitad ternera, mitad cerdo | beef and pork mince
@@ -107,7 +107,7 @@
 @ Cover and reheat the slices in the sauce until steaming all through. | Tapa y recalienta las lonchas en la salsa hasta que humeen por completo.
 + Mash or green beans | Puré de patatas o judías verdes
 
-=== pasqualina | 267f3e69 | egg | Ligurian Easter pie with chard, ricotta and whole eggs | Torta pascualina de acelgas, ricotta y huevos enteros
+=== pasqualina | 267f3e69 | pasqualina | Ligurian Easter pie with chard, ricotta and whole eggs | Torta pascualina de acelgas, ricotta y huevos enteros
 600 | | 3 | Swiss chard | Acelgas | swiss chard
 120 | 1 | 3 | Onion | Cebolla
 45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -129,7 +129,7 @@
 
 %% lent | Lent, no meat, eggs or dairy | Cuaresma, sin carne, huevo ni lácteos | Chickpea and squash tagine, mushroom stifado and artichokes with dill | Tajín de garbanzos y calabaza, stifado de champiñones y alcachofas con eneldo
 
-=== squashtagine | c845542a | tagine | Chickpea, squash and apricot tagine | Tajín de garbanzos, calabaza y orejones | fz60
+=== squashtagine | c845542a | squashtagine | Chickpea, squash and apricot tagine | Tajín de garbanzos, calabaza y orejones | fz60
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 160 | 1 large | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
@@ -151,7 +151,7 @@
 + Couscous | Cuscús
 ! Preserved lemon often contains sulphites. Check the label. | El limón en conserva suele llevar sulfitos. Revisa la etiqueta.
 
-=== mushroomstifado | db4dc75a | porcini | Greek mushroom stew with shallots and red wine | Stifado griego de champiñones con chalotas y vino tinto | fz60
+=== mushroomstifado | db4dc75a | mushroomstifado | Greek mushroom stew with shallots and red wine | Stifado griego de champiñones con chalotas y vino tinto | fz60
 800 | | 3 | Mushrooms | Champiñones
 45 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 300 | | 3 | Shallots or small onions | Chalotas o cebollitas | shallots
@@ -174,7 +174,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Bread, couscous or orzo | Pan, cuscús u orzo
 
-=== artichokes | cf77789b | olive | Artichokes with potatoes, carrots and dill | Alcachofas con patatas, zanahorias y eneldo
+=== artichokes | cf77789b | artichokes | Artichokes with potatoes, carrots and dill | Alcachofas con patatas, zanahorias y eneldo
 120 | 1 | 3 | Onion | Cebolla
 60 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
 500 | 3 | 3 | Waxy potatoes | Patatas de carne firme | potato
@@ -195,7 +195,7 @@
 
 %% iftar | Iftar table | Mesa de iftar | Harira with lamb, chicken with preserved lemon and a kafta tray | Harira con cordero, pollo con limón en conserva y bandeja de kafta
 
-=== harira | 3c824548 | soup | Harira, Moroccan soup with lamb, lentils and chickpeas | Harira, sopa marroquí de cordero, lentejas y garbanzos | fz60
+=== harira | 3c824548 | harira | Harira, Moroccan soup with lamb, lentils and chickpeas | Harira, sopa marroquí de cordero, lentejas y garbanzos | fz60
 300 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 18 | 4 tsp p | 6 | Olive oil | Aceite de oliva
 160 | 1 large | 3 | Onion | Cebolla
@@ -220,7 +220,7 @@
 @ Reheat until steaming all through, with a splash of water if it is thick. Add the lemon juice. | Recalienta hasta que humee por completo, con un poco de agua si está espesa. Añade el zumo de limón.
 + Dates and bread | Dátiles y pan
 
-=== lemonchicken | 9f3a9d9e | tagine | Moroccan chicken with preserved lemon and olives | Pollo marroquí con limón en conserva y aceitunas | fz60
+=== lemonchicken | 9f3a9d9e | lemonchicken | Moroccan chicken with preserved lemon and olives | Pollo marroquí con limón en conserva y aceitunas | fz60
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 250 | 2 large | 3 | Onions | Cebollas
 12 | 3 clove | 3 | Garlic | Ajo
@@ -240,7 +240,7 @@
 + Couscous or flatbread | Cuscús o pan plano
 ! Preserved lemon often contains sulphites. Check the label. | El limón en conserva suele llevar sulfitos. Revisa la etiqueta.
 
-=== kaftatray | 97f2bca2 | marinade | Baked kafta tray with potatoes and tomatoes | Bandeja de kafta con patatas y tomate
+=== kaftatray | 97f2bca2 | kaftatray | Baked kafta tray with potatoes and tomatoes | Bandeja de kafta con patatas y tomate
 600 | 4 | 3 | Waxy potatoes | Patatas de carne firme | potato
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 9 | 1½ tsp p | 6 | Salt | Sal
@@ -263,7 +263,7 @@
 
 %% thai | Thai curries at home | Curris tailandeses en casa | Massaman beef, northern pork curry with ginger and green chicken curry | Massaman de ternera, curri de cerdo del norte con jengibre y curri verde de pollo
 
-=== massaman | d4b26a7d | handi | Massaman beef curry with potatoes and peanuts | Curri massaman de ternera con patatas y cacahuetes | fz60
+=== massaman | d4b26a7d | massaman | Massaman beef curry with potatoes and peanuts | Curri massaman de ternera con patatas y cacahuetes | fz60
 600 | | 0 | Beef shin or chuck | Morcillo o aguja de ternera | beef shin
 400 | 1 can | 5 | Coconut milk | Leche de coco | coconut milk
 80 | 5 tbsp | 5 | Massaman curry paste | Pasta de curri massaman | massaman curry paste
@@ -283,7 +283,7 @@
 + Jasmine rice | Arroz jazmín
 ! The curry paste usually contains shrimp. | La pasta de curri suele llevar gambas.
 
-=== hunglay | 679fbfba | potjie | Northern Thai pork curry with ginger | Curri de cerdo con jengibre del norte de Tailandia | fz60
+=== hunglay | 679fbfba | hunglay | Northern Thai pork curry with ginger | Curri de cerdo con jengibre del norte de Tailandia | fz60
 700 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 80 | 2 | 3 | Shallots | Chalotas | shallots
 35 | 9 clove | 3 | Garlic | Ajo
@@ -305,7 +305,7 @@
 + Rice | Arroz
 ! Some curry powders contain mustard or celery. Check the label. | Algunos curris en polvo llevan mostaza o apio. Revisa la etiqueta.
 
-=== greencurry | 484c7163 | rice | Thai green chicken curry | Curri verde tailandés de pollo
+=== greencurry | 484c7163 | greencurry | Thai green chicken curry | Curri verde tailandés de pollo
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 60 | 4 tbsp | 5 | Green curry paste | Pasta de curri verde | green curry paste

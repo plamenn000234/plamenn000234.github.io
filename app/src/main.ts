@@ -3,6 +3,7 @@ import { mount } from "svelte";
 import { migrate } from "./core/store.svelte";
 import { applyTheme } from "./core/ui.svelte";
 import { startStats, autoCopy, refresh, cloud, bootSync } from "./core/cloud.svelte";
+import { applyTextSize } from "./core/textSize";
 import { startReminders } from "./core/remind";
 import { moveHome } from "./core/move";
 import { lifeStart } from "./core/life";
@@ -28,6 +29,7 @@ iosReady.then(moveHome).then((away) => {
   if (away) return;
   migrate();
   applyTheme();
+  applyTextSize(); document.addEventListener("visibilitychange", () => { if (!document.hidden) applyTextSize(); }); // changed in the phone's settings meanwhile
   startStats(); lifeStart(); autoCopy(); setTimeout(checkRemoteSwitch, 3000);
   if (cloud.a.token) refresh().catch(() => {});
   // The screens load after the other devices' changes are in (at most 1.2 s; never when offline), so they show the newest data.

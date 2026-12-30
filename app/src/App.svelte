@@ -26,6 +26,7 @@
     Week: () => import("./screens/Week.svelte"),
     Sets: () => import("./screens/Sets.svelte"),
     Year: () => import("./screens/Year.svelte"),
+    Diary: () => import("./screens/Diary.svelte"),
     Dinners: () => import("./screens/Dinners.svelte"),
     SetPage: () => import("./screens/SetPage.svelte"),
     HomeDish: () => import("./screens/HomeDish.svelte"),
@@ -40,6 +41,7 @@
     Team: () => import("./screens/Team.svelte"),
     Board: () => import("./screens/Board.svelte"),
     Shared: () => import("./screens/Shared.svelte"),
+    Compare: () => import("./screens/Compare.svelte"),
     Prices: () => import("./screens/Prices.svelte"),
     Editor: () => import("./screens/Editor.svelte"),
     Import: () => import("./screens/Import.svelte"),
@@ -64,6 +66,7 @@
     Admin: () => import("./screens/Admin.svelte"),
   };
   import { load } from "./core/catalog";
+  import { moveMerged } from "./core/moved";
   import { day, watchDay } from "./core/day.svelte";
   import { autoOffline } from "./core/offline";
   import { maybeAskReview } from "./core/review";
@@ -71,7 +74,7 @@
   import { track, cloud } from "./core/cloud.svelte";
   import { toast } from "./core/ui.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
-  load().then(() => { ready = true; setTimeout(autoOffline, 20e3); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
+  load().then(() => { moveMerged(); ready = true; setTimeout(autoOffline, 20e3); if (window.ChefsheetApp?.widget) import("./core/widgetSend").then((m) => m.startWidget()).catch(() => {}); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
   watchDay();
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
@@ -112,7 +115,7 @@
   {:else if rt.view === "tools"}<Tools />
   {:else if rt.view === "tool"}{#key rt.arg}<Tool id={rt.arg} />{/key}
   {:else if rt.view === "kitchen"}<Kitchen />
-  {:else if rt.view === "recipes"}{#key rt.arg}<Recipes />{/key}
+  {:else if rt.view === "recipes"}{#key rt.arg + "?" + (rt.q.get("q") ?? "") + router.again}<Recipes />{/key}
   {:else if rt.view === "recipe"}<Recipe id={rt.arg} />
   {:else if rt.view === "learn"}<Lazy load={L.Learn} />
   {:else if rt.view === "cook"}{#key rt.arg}<Lazy load={L.Cook} id={rt.arg} />{/key}
@@ -133,6 +136,7 @@
   {:else if rt.view === "slist"}{#key rt.arg}<Lazy load={L.SharedList} id={rt.arg} />{/key}
   {:else if rt.view === "sets"}<Lazy load={L.Sets} />
   {:else if rt.view === "year"}{#key day.v}<Lazy load={L.Year} />{/key}
+  {:else if rt.view === "diary"}<Lazy load={L.Diary} />
   {:else if rt.view === "dinners"}<Lazy load={L.Dinners} />
   {:else if rt.view === "set"}{#key rt.arg + day.v}<Lazy load={L.SetPage} id={rt.arg} />{/key}
   {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}
@@ -145,12 +149,13 @@
   {:else if rt.view === "team"}{#key rt.arg}<Lazy load={L.Team} id={rt.arg} />{/key}
   {:else if rt.view === "board"}{#key rt.arg}<Lazy load={L.Board} id={rt.arg} />{/key}
   {:else if rt.view === "shared"}{#key rt.arg}<Lazy load={L.Shared} id={rt.arg} />{/key}
-  {:else if rt.view === "import"}<Lazy load={L.Import} />
+  {:else if rt.view === "import"}{#key rt.q.toString()}<Lazy load={L.Import} />{/key}
   {:else if rt.view === "station"}<Lazy load={L.Station} />
   {:else if rt.view === "chefpage"}<Lazy load={L.ChefPage} />
   {:else if rt.view === "book"}{#key rt.arg}<Lazy load={L.Book} src={rt.arg} />{/key}
   {:else if rt.view === "class"}{#key rt.arg}<Lazy load={L.Class} id={rt.arg} />{/key}
   {:else if rt.view === "editor"}{#key rt.arg}<Lazy load={L.Editor} id={rt.arg.startsWith("+") ? "" : rt.arg} semi={rt.arg === "+semi"} />{/key}
+  {:else if rt.view === "compare"}<Lazy load={L.Compare} ids={rt.arg} />
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}
 </main>

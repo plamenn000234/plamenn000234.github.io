@@ -550,9 +550,6 @@ export const seasonHidden = (id: string) => (pref().hide || []).includes(id);
 export function daysTo(date: string, today = dayKey()) {
   return Math.round((Date.parse(date + "T12:00:00") - Date.parse(today + "T12:00:00")) / 864e5);
 }
-/** Whole days left until the holiday's midnight: the same number the split-flap countdown shows (16 calendar days at 5 pm = 15 days 7 hours). */
-export const daysLeft = (date: string) => Math.max(0, Math.floor((new Date(date + "T00:00:00").getTime() - Date.now()) / 864e5));
-
 /** Season test results, kept with the other season settings. */
 export function seasonQuiz(id: string): number | null { const q = (read<any>(KEYS.season, {}).quiz || {})[id]; return typeof q === "number" ? q : null; }
 export function saveSeasonQuiz(id: string, pct: number) { const p = read<any>(KEYS.season, {}); p.quiz = { ...(p.quiz || {}), [id]: Math.max(pct, p.quiz?.[id] || 0) }; write(KEYS.season, p); }

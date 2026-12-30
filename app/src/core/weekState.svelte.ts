@@ -1,22 +1,29 @@
 // The cook's week (bb-week): saved on the device and synced like orders.
 import { Persisted, KEYS } from "./store.svelte";
 import { byId, detail, type Detail, type Recipe } from "./catalog";
-import { asHome, iso, isOver, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
+import { asHome, iso, isOver, nextSunday, offset, okWeeks, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
 import { addLib } from "./libShop";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
 import { cookedYear, isSouth, mondayOf, plusDays } from "./year";
-import { tally } from "./kitchen.svelte";
+import { favs, tally } from "./kitchen.svelte";
+import { liked, skipped } from "./diary";
+import { diary } from "./diary.svelte";
 import { lang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
 import { replan } from "./remind";
+import { lifeWeek, weekSteps } from "./life";
 
 export const blankWeek = (people = 2): WeekPlan => ({ start: nextSunday(), people, items: [], done: [] });
+/** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
+export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
+export const weeks = new Persisted<PastWeek[]>(KEYS.weeks, []);
+{ const ok = okWeeks(weeks.v); if (ok.length !== weeks.v.length) weeks.v = ok; }
 /** Every change of the week plans its reminders again. */
-let watch: (() => void) | null = null;
-/** The shared list listens here for changes of the week. */
-export const onWeek = (f: () => void) => { watch = f; };
-class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); watch?.(); } }
+const watch: (() => void)[] = [];
+/** The shared list and the Android widget listen here for changes of the week. */
+export const onWeek = (f: () => void) => { watch.push(f); };
+class Week extends Persisted<WeekPlan> { save() { super.save(); replan(); for (const f of watch) f(); lifeWeek(...weekSteps(this.v, weeks.v.length)); } }
 export const wk = new Week(KEYS.week, blankWeek());
 if (!wk.v || !Array.isArray(wk.v.items) || !/^\d{4}-\d{2}-\d{2}$/.test(wk.v.start || "")) wk.set(blankWeek());
 if (!Array.isArray(wk.v.done)) wk.v.done = [];
@@ -26,9 +33,6 @@ if (wk.v.sh && !(wk.v.sh.id && wk.v.sh.b?.own && wk.v.sh.b?.done)) delete wk.v.s
 export const freshStart = () => { if (!wk.v.items.length && offset(wk.v.start) > 0) wk.v.start = nextSunday(); };
 freshStart();
 
-/** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
-export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
-export const weeks = new Persisted<PastWeek[]>(KEYS.weeks, []);
 if (!Array.isArray(weeks.v)) weeks.v = [];
 /** The year so far: weeks cooked before and the one on the table now. */
 export const cooked = () => cookedYear([...(wk.v.items.length && offset(wk.v.start) >= 1 ? [wk.v] : []), ...weeks.v], iso(new Date()));
@@ -47,6 +51,10 @@ export const recentIds = () => weeks.v.slice(0, 3).flatMap((x) => x.items.map((y
 /** What nobody at this table eats (bb-eat): sets, swaps and ideas keep to it. */
 export const eat = new Persisted<Eat>(KEYS.eat, NO_EAT);
 eat.v = cleanEat(eat.v);
+/** The same with the dishes of the diary nobody wants again: sets, swaps and ideas leave them out too. */
+export const table = (): Eat => ({ ...eat.v, not: skipped(diary.v) });
+/** Dishes to offer first: the stars and "cook it again". */
+export const loved = () => [...favs.v, ...liked(diary.v)];
 
 /** Winter in July: the year of dinners starts half a year later there (bb-south). Guessed from the time zone until somebody says otherwise. */
 export const south = new Persisted<boolean>(KEYS.south, isSouth());
