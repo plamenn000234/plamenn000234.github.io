@@ -9,8 +9,13 @@ export const KEYS = {
 } as const;
 export type Key = (typeof KEYS)[keyof typeof KEYS];
 
+/** A list or an object damaged into something else (an old copy, a broken sync) counts as not saved: the app must always start. */
 export function read<T>(k: Key, d: T): T {
-  try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch { return d; }
+  try {
+    const v = JSON.parse(localStorage.getItem(k) || "null"); if (v == null) return d;
+    if (Array.isArray(d)) return Array.isArray(v) ? v.filter((x) => x != null) as T : d;
+    return d && typeof d === "object" && (typeof v !== "object" || Array.isArray(v)) ? d : v;
+  } catch { return d; }
 }
 export function write(k: Key, v: unknown) {
   try { localStorage.setItem(k, JSON.stringify(v)); touchKey(k); return true; }

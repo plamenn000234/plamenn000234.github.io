@@ -1,7 +1,7 @@
 // The cook's week (bb-week): saved on the device and synced like orders.
 import { Persisted, KEYS } from "./store.svelte";
 import { byId, detail, type Detail, type Recipe } from "./catalog";
-import { asHome, iso, isOver, nextSunday, offset, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
+import { asHome, iso, isOver, nextSunday, offset, okWeeks, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
 import { addLib } from "./libShop";
 import { NO_EAT, cleanEat, usualSide, type Eat } from "./eat";
@@ -18,6 +18,7 @@ export const blankWeek = (people = 2): WeekPlan => ({ start: nextSunday(), peopl
 /** Weeks that were cooked, newest first (bb-weeks): to cook one again and to offer other dishes in a swap. */
 export interface PastWeek { start: string; people: number; set?: string; items: WeekItem[] }
 export const weeks = new Persisted<PastWeek[]>(KEYS.weeks, []);
+{ const ok = okWeeks(weeks.v); if (ok.length !== weeks.v.length) weeks.v = ok; }
 /** Every change of the week plans its reminders again. */
 const watch: (() => void)[] = [];
 /** The shared list and the Android widget listen here for changes of the week. */
