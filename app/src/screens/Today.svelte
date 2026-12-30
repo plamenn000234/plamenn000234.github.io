@@ -4,7 +4,7 @@
   const AWAY = _ad() >= 3;
 </script>
 <script lang="ts">
-  import { cap, t as tx, tf, tp, pn, dloc, rt } from "../core/i18n.svelte";
+  import { cap, t as tx, tf, tp, pn, dloc, rs, rt } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import ReportProblem from "../ui/ReportProblem.svelte";
   import Icon from "../ui/Icon.svelte";
@@ -163,7 +163,7 @@
   {/if}
 
   <section class="sec two">
-    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={dishPic(fr)} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{fr.t}</b><small>{fr.s || D.folders[fr.f][0]}</small></span></a>{/if}
+    {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={dishPic(fr)} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{rt(fr)}</b><small>{rs(fr) || tx(D.folders[fr.f][0])}</small></span></a>{/if}
     {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
   </section>

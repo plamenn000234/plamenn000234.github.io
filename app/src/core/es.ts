@@ -3844,4 +3844,5 @@ export const ES: Record<string, string> = {
 "Nothing in this folder yet": "Esta carpeta está vacía",
 "Open a recipe and choose Put in a folder.": "Abre una receta y elige Guardar en una carpeta.",
 "Rename": "Renombrar",
+"Put two or more dishes in your week and their steps line up here in one order, so nothing waits for the oven.": "Pon dos o más platos en tu semana y sus pasos se ordenan aquí en un solo plan, para que nada espere al horno.",
 };

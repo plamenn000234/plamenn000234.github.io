@@ -181,7 +181,7 @@
   {:else if browsing}
     {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} alt={res.q} />{/if}
     {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
-    <p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || own || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (own ? "f-" + own.id : onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1] + (sub ? "?s=" + encodeURIComponent(sub) : ""))}>{tx("Card book PDF")}</a>{/if}</p>
+    {#if list.length}<p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || own || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (own ? "f-" + own.id : onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1] + (sub ? "?s=" + encodeURIComponent(sub) : ""))}>{tx("Card book PDF")}</a>{/if}</p>{/if}
     {#if list.length}
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} place={place(r)} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
