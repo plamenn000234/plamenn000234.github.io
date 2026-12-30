@@ -76,6 +76,9 @@
   let ready = $state(false), err = $state(""), searching = $state(false);
   load().then(() => { moveMerged(); ready = true; setTimeout(autoOffline, 20e3); if (window.ChefsheetApp?.widget) import("./core/widgetSend").then((m) => m.startWidget()).catch(() => {}); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
+  // A screen that reads the part after "?" once, when it opens, is opened again when that part changes: a link to a dish that is
+  // already on the screen, for 6 people instead of 3, used to do nothing. Week, Cook and a set follow the address by themselves.
+  const full = $derived(rt.arg + "?" + rt.q.toString());
   watchDay();
   // Screens that do not need the recipe library open at once; the rest wait for index.json (cached after the first start).
   const NOCAT = new Set(["tools", "learn", "module", "lesson", "quiz", "exam", "syllabus", "review", "game", "account", "class", "chefpage", "slist"]);
@@ -110,26 +113,26 @@
     <div class="page boot"><h2>{tx("Could not load the recipe library")}</h2><p class="note">{tx("Check your connection and reload. (")}{err})</p></div>
   {:else if !ready && !early}
     <div class="page boot sk" aria-busy="true" aria-label={tx("Loading the recipe library")}><i class="b w30"></i><i class="b w60 h"></i>{#if fuegoSet.v.on}<div class="bf"><Fuego size={56} /><LoadBar w={180} /><span>{tx("Lighting the burner…")}</span></div>{:else}<i class="blk hero"></i>{/if}<div class="g"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div><i class="blk tall"></i></div>
-  {:else if rt.view === "guest"}<Lazy load={L.Guest} />
+  {:else if rt.view === "guest"}{#key full}<Lazy load={L.Guest} />{/key}
   {:else if rt.view === "today"}{#key day.v}{#if who.home}<Lazy load={L.HomeToday} />{:else}<Today />{/if}{/key}
   {:else if rt.view === "tools"}<Tools />
   {:else if rt.view === "tool"}{#key rt.arg}<Tool id={rt.arg} />{/key}
   {:else if rt.view === "kitchen"}<Kitchen />
   {:else if rt.view === "recipes"}{#key rt.arg + "?" + (rt.q.get("q") ?? "") + router.again}<Recipes />{/key}
-  {:else if rt.view === "recipe"}<Recipe id={rt.arg} />
+  {:else if rt.view === "recipe"}{#key rt.q.get("p")}<Recipe id={rt.arg} />{/key}
   {:else if rt.view === "learn"}<Lazy load={L.Learn} />
   {:else if rt.view === "cook"}{#key rt.arg}<Lazy load={L.Cook} id={rt.arg} />{/key}
   {:else if rt.view === "module"}{#key rt.arg}<Lazy load={L.Module} id={rt.arg} />{/key}
-  {:else if rt.view === "lesson"}{#key rt.arg}<Lazy load={L.Lesson} id={rt.arg} />{/key}
-  {:else if rt.view === "quiz"}{#key rt.arg}<Lazy load={L.Quiz} id={rt.arg} />{/key}
+  {:else if rt.view === "lesson"}{#key full}<Lazy load={L.Lesson} id={rt.arg} />{/key}
+  {:else if rt.view === "quiz"}{#key full}<Lazy load={L.Quiz} id={rt.arg} />{/key}
   {:else if rt.view === "syllabus"}<Lazy load={L.Syllabus} />
   {:else if rt.view === "exam"}{#key rt.arg}<Lazy load={L.Exam} id={rt.arg} />{/key}
   {:else if rt.view === "season"}{#key rt.arg}<Lazy load={L.Season} id={rt.arg} />{/key}
   {:else if rt.view === "admin"}<Lazy load={L.Admin} />
-  {:else if rt.view === "game"}{#key rt.arg}<Lazy load={L.Play} id={rt.arg} />{/key}
+  {:else if rt.view === "game"}{#key full}<Lazy load={L.Play} id={rt.arg} />{/key}
   {:else if rt.view === "review"}<Lazy load={L.Review} />
   {:else if rt.view === "onboard"}<Lazy load={L.Onboard} />
-  {:else if rt.view === "welcome"}<Lazy load={L.Welcome} />
+  {:else if rt.view === "welcome"}{#key full}<Lazy load={L.Welcome} />{/key}
   {:else if rt.view === "settings"}{#key rt.arg}<Lazy load={L.Settings} sec={rt.arg} />{/key}
   {:else if rt.view === "prep"}<Lazy load={L.Prep} />
   {:else if rt.view === "week"}{#key day.v}<Lazy load={L.Week} />{/key}
@@ -137,14 +140,14 @@
   {:else if rt.view === "sets"}<Lazy load={L.Sets} />
   {:else if rt.view === "year"}{#key day.v}<Lazy load={L.Year} />{/key}
   {:else if rt.view === "diary"}<Lazy load={L.Diary} />
-  {:else if rt.view === "dinners"}<Lazy load={L.Dinners} />
+  {:else if rt.view === "dinners"}{#key full}<Lazy load={L.Dinners} />{/key}
   {:else if rt.view === "set"}{#key rt.arg + day.v}<Lazy load={L.SetPage} id={rt.arg} />{/key}
-  {:else if rt.view === "homedish"}{#key rt.arg}<Lazy load={L.HomeDish} id={rt.arg} />{/key}
-  {:else if rt.view === "session"}{#key rt.arg}<Lazy load={L.Session} id={rt.arg} />{/key}
+  {:else if rt.view === "homedish"}{#key full}<Lazy load={L.HomeDish} id={rt.arg} />{/key}
+  {:else if rt.view === "session"}{#key full}<Lazy load={L.Session} id={rt.arg} />{/key}
   {:else if rt.view === "menuidea"}<Lazy load={L.MenuIdea} />
   {:else if rt.view === "suppliers"}<Lazy load={L.Suppliers} />
   {:else if rt.view === "haccp"}<Lazy load={L.Haccp} />
-  {:else if rt.view === "stock"}<Lazy load={L.Stock} />
+  {:else if rt.view === "stock"}{#key full}<Lazy load={L.Stock} />{/key}
   {:else if rt.view === "account"}<Lazy load={L.Account} />
   {:else if rt.view === "team"}{#key rt.arg}<Lazy load={L.Team} id={rt.arg} />{/key}
   {:else if rt.view === "board"}{#key rt.arg}<Lazy load={L.Board} id={rt.arg} />{/key}
@@ -152,9 +155,9 @@
   {:else if rt.view === "import"}{#key rt.q.toString()}<Lazy load={L.Import} />{/key}
   {:else if rt.view === "station"}<Lazy load={L.Station} />
   {:else if rt.view === "chefpage"}<Lazy load={L.ChefPage} />
-  {:else if rt.view === "book"}{#key rt.arg}<Lazy load={L.Book} src={rt.arg} />{/key}
+  {:else if rt.view === "book"}{#key full}<Lazy load={L.Book} src={rt.arg} />{/key}
   {:else if rt.view === "class"}{#key rt.arg}<Lazy load={L.Class} id={rt.arg} />{/key}
-  {:else if rt.view === "editor"}{#key rt.arg}<Lazy load={L.Editor} id={rt.arg.startsWith("+") ? "" : rt.arg} semi={rt.arg === "+semi"} />{/key}
+  {:else if rt.view === "editor"}{#key full}<Lazy load={L.Editor} id={rt.arg.startsWith("+") ? "" : rt.arg} semi={rt.arg === "+semi"} />{/key}
   {:else if rt.view === "compare"}<Lazy load={L.Compare} ids={rt.arg} />
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}

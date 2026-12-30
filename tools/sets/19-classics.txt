@@ -1,7 +1,7 @@
 #! Well-known dishes people search for and home did not have: 16 dinners, 3 lunch-box dishes, 5 sweets. Differences from the cards: NOTES.md
 %% @dinner
 
-=== ratatouille | 2216f9f0 | aubergine | Ratatouille | Ratatouille
+=== ratatouille | 2216f9f0 | ratatouille | Ratatouille | Ratatouille
 500 | 2 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 400 | 2 | 3 | Courgettes (zucchini) | Calabacines | courgette
 300 | 2 | 3 | Red peppers | Pimientos rojos | red pepper
@@ -20,7 +20,7 @@
 @ Warm it gently until it steams, or eat it cold. Torn basil on top. | Caliéntalo a fuego suave hasta que humee, o cómelo frío. Albahaca troceada por encima.
 + A fried egg, feta or grilled sausages | Un huevo frito, feta o salchichas a la plancha
 
-=== coqauvin | f1423b09 | chicken | Coq au vin, chicken in red wine | Coq au vin, pollo al vino tinto | fz60
+=== coqauvin | f1423b09 | coqauvin | Coq au vin, chicken in red wine | Coq au vin, pollo al vino tinto | fz60
 1200 | 4 | 0 | Chicken legs | Muslos de pollo con contramuslo | chicken legs, bone-in
 100 | | 0 | Smoked bacon | Beicon ahumado
 250 | 250 g | 3 | Shallots or small onions | Chalotas o cebollitas | shallots
@@ -46,7 +46,7 @@
 @ Cover and reheat gently for about 20 minutes, until the chicken is steaming hot down to the bone. | Tapa y recalienta a fuego suave unos 20 minutos, hasta que el pollo humee hasta el hueso.
 ! It is better on the second day. Some of the alcohol stays in the sauce. | Está mejor al segundo día. Parte del alcohol se queda en la salsa.
 
-=== roganjosh | e5527b67 | handi | Lamb rogan josh | Rogan josh de cordero | fz60
+=== roganjosh | e5527b67 | roganjosh | Lamb rogan josh | Rogan josh de cordero | fz60
 700 | | 0 | Lamb shoulder, boneless | Paletilla de cordero deshuesada | lamb shoulder
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 240 | 2 | 3 | Onions | Cebollas | onion
@@ -93,7 +93,7 @@
 > 0+15 | Leave it for 15 minutes before you cut it, otherwise the layers slide. | Déjala reposar 15 minutos antes de cortarla; si no, las capas se deslizan.
 @ Warm it covered in the oven at 160 °C for about 25 minutes, or in the microwave, until steaming in the middle. | Caliéntala tapada en el horno a 160 °C unos 25 minutos, o en el microondas, hasta que humee en el centro.
 
-=== rendang | cc3b6daa | pot | Beef rendang | Rendang de ternera | fz60
+=== rendang | cc3b6daa | rendang | Beef rendang | Rendang de ternera | fz60
 700 | | 0 | Beef chuck | Aguja de ternera
 150 | 4 large | 3 | Shallots | Chalotas | shallots
 40 | 2 stick | 3 | Lemongrass | Hierba limón (citronela) | lemongrass
@@ -118,7 +118,7 @@
 @ Reheat gently with {3 tbsp} water until steaming all through. Serve with the lime cut into wedges. | Recalienta a fuego suave con {3 tbsp} de agua hasta que humee por completo. Sírvelo con la lima en gajos.
 + Cucumber slices | Rodajas de pepino
 
-=== chickennoodle | 6c9c594c | soup | Chicken noodle soup | Sopa de pollo con fideos
+=== chickennoodle | 6c9c594c | chickennoodle | Chicken noodle soup | Sopa de pollo con fideos
 500 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 120 | 1 | 3 | Onion | Cebolla
 200 | 2 | 3 | Carrots | Zanahorias | carrot
@@ -136,7 +136,7 @@
 @ Bring the soup to the boil. Cook the noodles in a separate pan of salted water, as the packet says, drain them and share them out. Pour the soup over, chopped parsley on top. | Lleva la sopa a ebullición. Cuece los fideos aparte en agua con sal, según el paquete, escúrrelos y repártelos. Vierte la sopa encima y añade perejil picado.
 ! Keep the noodles out of the box: in the soup they swell and drink it up. | No guardes los fideos en la sopa: se hinchan y se beben el caldo.
 
-=== vindaloo | 8270356f | handi | Pork vindaloo | Vindaloo de cerdo | fz60
+=== vindaloo | 8270356f | vindaloo | Pork vindaloo | Vindaloo de cerdo | fz60
 700 | | 0 | Pork shoulder, boneless | Paleta de cerdo deshuesada | pork shoulder
 24 | 6 clove | 3 | Garlic | Ajo
 16 | 4 cm | 3 | Ginger | Jengibre
@@ -160,7 +160,7 @@
 @ Cover and reheat gently until steaming all through. | Tapa y recalienta a fuego suave hasta que humee por completo.
 ! Hot. Leave out the chilli flakes for a mild one. It is better on the second day. | Pica. Sin los copos de chile queda suave. Está mejor al segundo día.
 
-=== korma | dbd21666 | handi | Chicken korma | Korma de pollo | fz60
+=== korma | dbd21666 | korma | Chicken korma | Korma de pollo | fz60
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 120 | 120 g | 2 | Plain yoghurt | Yogur natural | yoghurt
 12 | 3 clove | 3 | Garlic | Ajo
@@ -184,7 +184,7 @@
 > 3+0 13,14 | Stir in the cream and garam masala and simmer for 2 minutes. Pick out the whole spices. | Añade la nata y el garam masala y cuece 2 minutos. Retira las especias enteras.
 @ Cover and reheat gently until steaming all through, with a splash of water if it is thick. Almonds on top. | Tapa y recalienta a fuego suave hasta que humee por completo, con un chorrito de agua si está espeso. Almendras por encima.
 
-=== shawarma | df0debec | taco | Chicken shawarma in pita | Shawarma de pollo en pan de pita | fz60
+=== shawarma | df0debec | shawarma | Chicken shawarma in pita | Shawarma de pollo en pan de pita | fz60
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 80 | 4 tbsp | 2 | Plain yoghurt | Yogur natural | yoghurt
 30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
@@ -207,7 +207,7 @@
 @ Fry the chicken in a hot dry pan until steaming and crisp at the edges. Warm the pitas and fill them with the chicken, sliced tomato and cucumber and the garlic sauce. | Saltea el pollo en una sartén bien caliente sin aceite hasta que humee y tenga los bordes crujientes. Calienta los panes y rellénalos con el pollo, tomate y pepino en rodajas y la salsa de ajo.
 ! Freeze only the chicken. The garlic sauce keeps for two days in the fridge. | Congela solo el pollo. La salsa de ajo aguanta dos días en la nevera.
 
-=== souvlaki | b164f23c | skewer | Greek lemon and oregano chicken (souvlaki) | Pollo griego con limón y orégano (souvlaki)
+=== souvlaki | b164f23c | souvlaki | Greek lemon and oregano chicken (souvlaki) | Pollo griego con limón y orégano (souvlaki)
 700 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 60 | 4 tbsp | 2 | Greek yoghurt | Yogur griego
 42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -223,7 +223,7 @@
 > 8+18 o230 1 | Heat the oven to 230 °C. Thread the chicken on {8} metal or soaked wooden skewers and lay them on a rack over a tray. Roast for 18 minutes, turning once, until brown and at least 75 °C inside. | Calienta el horno a 230 °C. Ensarta el pollo en {8} brochetas de metal o de madera remojada y ponlas en una rejilla sobre una bandeja. Ásalas 18 minutos, con una vuelta, hasta que estén doradas y al menos a 75 °C por dentro.
 @ Warm the skewers covered in the oven at 180 °C for about 10 minutes, until steaming, or eat them cold. Tomato wedges and thin onion rings beside them. | Calienta las brochetas tapadas en el horno a 180 °C unos 10 minutos, hasta que humeen, o cómelas frías. Acompaña con gajos de tomate y aros finos de cebolla.
 
-=== beefbarley | 1490d89d | soup | Beef and barley soup | Sopa de ternera y cebada | fz60
+=== beefbarley | 1490d89d | beefbarley | Beef and barley soup | Sopa de ternera y cebada | fz60
 400 | | 0 | Stewing beef (chuck) | Ternera para guisar (aguja) | beef chuck
 28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 120 | 1 | 3 | Onion | Cebolla
@@ -243,7 +243,7 @@
 > 1+25 9,10,11,12 | Add the vegetables and the salt and simmer for 25 minutes, until the beef and the barley are soft. Take out the bay leaves. | Añade las verduras y la sal y cuece a fuego suave 25 minutos, hasta que la carne y la cebada estén tiernas. Retira el laurel.
 @ Reheat until it boils. The barley drinks the stock, so add a little water. Chopped parsley on top. | Recalienta hasta que hierva. La cebada absorbe el caldo, así que añade un poco de agua. Perejil picado por encima.
 
-=== shepherdspie | 0ec17440 | gyuvech | Shepherd's pie | Pastel de cordero y patata (shepherd's pie) | fz60
+=== shepherdspie | 0ec17440 | shepherdspie | Shepherd's pie | Pastel de cordero y patata (shepherd's pie) | fz60
 500 | | 0 | Lamb mince | Carne picada de cordero | lamb mince
 160 | 1 large | 3 | Onion | Cebolla
 200 | 2 | 3 | Carrots | Zanahorias | carrot
@@ -264,7 +264,7 @@
 > 5+30 o190 9 | Heat the oven to 190 °C. Stir the peas into the meat and put it in a baking dish. Spread the mash on top, rough it up with a fork and bake for 30 minutes, until golden and 75 °C in the middle. | Calienta el horno a 190 °C. Mezcla los guisantes con la carne y ponla en una fuente. Extiende el puré por encima, ráyalo con un tenedor y hornea 30 minutos, hasta que esté dorado y a 75 °C en el centro.
 @ Warm it covered in the oven at 170 °C for about 30 minutes, or in the microwave, until steaming in the middle. | Caliéntalo tapado en el horno a 170 °C unos 30 minutos, o en el microondas, hasta que humee en el centro.
 
-=== aloogobi | 1f1daae9 | vegplate | Potato and cauliflower curry (aloo gobi) | Curri de patata y coliflor (aloo gobi)
+=== aloogobi | 1f1daae9 | aloogobi | Potato and cauliflower curry (aloo gobi) | Curri de patata y coliflor (aloo gobi)
 40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
 5 | 2 tsp p | 6 | Cumin seeds | Comino en grano | cumin
 120 | 1 | 3 | Onion | Cebolla
@@ -287,7 +287,7 @@
 > 5+0 14,15 | Take off the lid and fry for 4 minutes over higher heat, until the pan is dry. Stir in the garam masala and lemon juice. | Quita la tapa y saltea 4 minutos a fuego más fuerte, hasta que no quede líquido. Añade el garam masala y el zumo de limón.
 @ Warm it in a pan until steaming all through. Coriander on top. | Caliéntalo en una sartén hasta que humee por completo. Cilantro por encima.
 
-=== cauliflowercheese | d3ecfab6 | cheese | Cauliflower cheese | Coliflor gratinada con cheddar
+=== cauliflowercheese | d3ecfab6 | cauliflowercheese | Cauliflower cheese | Coliflor gratinada con cheddar
 1000 | 1 large | 3 | Cauliflower | Coliflor | cauliflower
 45 | 3 tbsp | 2 | Butter | Mantequilla
 45 | 5 tbsp p | 5 | Flour | Harina | wheat flour
@@ -304,7 +304,7 @@
 @ Warm it in the oven at 180 °C for about 20 minutes, until bubbling at the edge and hot in the middle. | Caliéntala en el horno a 180 °C unos 20 minutos, hasta que burbujee en los bordes y esté caliente en el centro.
 + Roast chicken or sausages, if you eat meat | Pollo asado o salchichas, si comes carne
 
-=== giouvetsi | f142877f | pasta | Greek chicken and orzo bake (giouvetsi) | Pollo griego al horno con orzo (giouvetsi)
+=== giouvetsi | f142877f | giouvetsi | Greek chicken and orzo bake (giouvetsi) | Pollo griego al horno con orzo (giouvetsi)
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 120 | 1 | 3 | Onion | Cebolla
@@ -325,7 +325,7 @@
 > 1+3 13 | Take out the cinnamon and bay leaves, scatter the cheese on top and put it back in the oven for 3 minutes. | Retira la canela y el laurel, reparte el queso por encima y vuelve a meterlo en el horno 3 minutos.
 @ Loosen it with a splash of hot stock or water and reheat, covered, until steaming all through. | Suéltalo con un chorrito de caldo o agua caliente y recaliéntalo tapado hasta que humee por completo.
 
-=== gnocchibake | 22c4c1f2 | pasta | Baked gnocchi with tomato and mozzarella | Ñoquis al horno con tomate y mozzarella
+=== gnocchibake | 22c4c1f2 | gnocchibake | Baked gnocchi with tomato and mozzarella | Ñoquis al horno con tomate y mozzarella
 56 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
 12 | 3 clove | 3 | Garlic | Ajo
 800 | 2 can | 5 | Chopped tomatoes | Tomate troceado
@@ -343,7 +343,7 @@
 
 %% @breakfast
 
-=== babaganoush | 43fc74fc | aubergine | Smoky aubergine dip (baba ganoush) | Crema de berenjena asada (baba ganoush)
+=== babaganoush | 43fc74fc | babaganoush | Smoky aubergine dip (baba ganoush) | Crema de berenjena asada (baba ganoush)
 900 | 3 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 64 | 4 tbsp | 5 | Tahini | Tahini
 30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
@@ -359,7 +359,7 @@
 + Warm pita, raw vegetables | Pan de pita caliente, verduras crudas
 ! Do not freeze it, it turns watery. | No la congeles: suelta agua.
 
-=== muhammara | d17f8eee | sauce | Red pepper and walnut dip (muhammara) | Crema de pimiento asado y nueces (muhammara)
+=== muhammara | d17f8eee | muhammara | Red pepper and walnut dip (muhammara) | Crema de pimiento asado y nueces (muhammara)
 80 | 80 g | 5 | Walnuts | Nueces
 400 | 2 | 5 | Roasted red peppers, drained | Pimientos asados en conserva, escurridos | roasted red peppers
 20 | 3 tbsp | 5 | Breadcrumbs | Pan rallado
@@ -375,7 +375,7 @@
 @ Take it out of the fridge 15 minutes before, the flavour opens up. | Sácala de la nevera 15 minutos antes: gana sabor.
 + Bread, grilled chicken, a sandwich with feta | Pan, pollo a la plancha, un bocadillo con feta
 
-=== bulgurpilaf | 64333b8a | rice | Tomato bulgur with chickpeas | Bulgur con tomate y garbanzos
+=== bulgurpilaf | 64333b8a | bulgurpilaf | Tomato bulgur with chickpeas | Bulgur con tomate y garbanzos
 120 | 1 | 3 | Onion | Cebolla
 120 | 1 | 3 | Green pepper | Pimiento verde | green pepper
 42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -395,7 +395,7 @@
 
 %% @sweet
 
-=== cremecaramel | 83ba7518 | platedsweet | Crème caramel | Flan de huevo
+=== cremecaramel | 83ba7518 | cremecaramel | Crème caramel | Flan de huevo
 130 | 10 tbsp p | 5 | Sugar | Azúcar
 400 | 400 ml | 2 | Milk | Leche | milk
 150 | 3 | 2 | Eggs | Huevos
@@ -408,7 +408,7 @@
 @ Run a knife round the edge and turn them out onto plates. | Pasa un cuchillo por el borde y desmóldalos en los platos.
 ! Do not freeze them. | No los congeles.
 
-=== lemontart | 274e7dc3 | cake | Lemon tart | Tarta de limón
+=== lemontart | 274e7dc3 | lemontart | Lemon tart | Tarta de limón
 160 | 160 g | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
 100 | 2 | 2 | Eggs | Huevos
 90 | 7 tbsp p | 5 | Sugar | Azúcar
@@ -422,7 +422,7 @@
 + Raspberries, whipped cream | Frambuesas, nata montada
 ! Do not freeze it, the filling splits. | No la congeles: el relleno se corta.
 
-=== cantucci | 5ec75f38 | coffee | Cantucci, almond biscuits baked twice | Cantucci, galletas de almendra horneadas dos veces
+=== cantucci | 5ec75f38 | cantucci | Cantucci, almond biscuits baked twice | Cantucci, galletas de almendra horneadas dos veces
 60 | 60 g | 5 | Blanched almonds | Almendras peladas | almonds
 120 | 120 g p | 5 | Flour | Harina | wheat flour
 65 | 5 tbsp p | 5 | Sugar | Azúcar
@@ -437,7 +437,7 @@
 @ Three or four biscuits for each person, to dip in coffee. | Tres o cuatro galletas por persona, para mojar en el café.
 ! They keep in a closed tin at room temperature. Hard biscuits with whole nuts are not for children under five. | Se guardan en una lata cerrada a temperatura ambiente. Las galletas duras con frutos secos enteros no son para menores de cinco años.
 
-=== pumpkinpie | db31247b | cake | Pumpkin pie | Tarta de calabaza especiada
+=== pumpkinpie | db31247b | pumpkinpie | Pumpkin pie | Tarta de calabaza especiada
 350 | | 3 | Pumpkin or butternut squash, peeled | Calabaza pelada | pumpkin
 160 | 160 g | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
 100 | 2 | 2 | Eggs | Huevos
@@ -455,7 +455,7 @@
 @ Cold, or 15 minutes out of the fridge. | Fría, o tras 15 minutos fuera de la nevera.
 + Whipped cream | Nata montada
 
-=== flourlesscake | 542255ca | choco | Flourless chocolate cake | Tarta de chocolate sin harina
+=== flourlesscake | 542255ca | flourlesscake | Flourless chocolate cake | Tarta de chocolate sin harina
 100 | 100 g | 5 | Dark chocolate | Chocolate negro | dark chocolate +6
 70 | 5 tbsp | 2 | Butter | Mantequilla
 100 | 2 | 2 | Eggs | Huevos

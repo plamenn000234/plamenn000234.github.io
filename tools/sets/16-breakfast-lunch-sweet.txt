@@ -1,7 +1,7 @@
 #! More breakfasts, lunch-box food and sweets, 25.12.2026. Differences from the cards: NOTES.md
 %% @breakfast
 
-=== bircher | f55616da | jar | Swiss Bircher muesli with apple | Muesli suizo Bircher con manzana
+=== bircher | f55616da | bircher | Swiss Bircher muesli with apple | Muesli suizo Bircher con manzana
 160 | 160 g | 5 | Rolled oats | Copos de avena | oats, rolled
 260 | 260 ml | 2 | Milk | Leche | milk
 150 | 150 g | 2 | Plain yoghurt | Yogur natural | yoghurt
@@ -13,7 +13,7 @@
 > 4+0 1,2,3,4,5 | Mix the oats, milk, yoghurt, raisins and honey in a box with a lid. Close it and leave it in the fridge overnight. | Mezcla la avena, la leche, el yogur, las pasas y la miel en un recipiente con tapa. Ciérralo y déjalo en la nevera toda la noche.
 @ Grate the apple with its skin, mix it with the lemon juice and stir it in. Loosen with a splash of milk and put the chopped hazelnuts on top. | Ralla la manzana con piel, mézclala con el zumo de limón e incorpórala. Aligera con un chorrito de leche y pon encima las avellanas picadas.
 
-=== crepes | d8f85537 | pan | Thin pancakes for the fridge or freezer | Crepes para la nevera o el congelador
+=== crepes | d8f85537 | crepes | Thin pancakes for the fridge or freezer | Crepes para la nevera o el congelador
 120 | 120 g p | 5 | Flour | Harina | wheat flour
 12 | 1 tbsp p | 5 | Sugar | Azúcar
 0.5 | 1 pinch p | 6 | Salt | Sal
@@ -26,7 +26,7 @@
 @ Two for each person. Warm them in a dry pan for half a minute on each side. | Dos por persona. Caliéntalas en una sartén seca medio minuto por cada lado.
 + Berries, yoghurt, or ham and cheese | Frutos rojos, yogur, o jamón y queso
 
-=== burritos | 996f55b1 | taco | Breakfast burritos with egg, chorizo and potato | Burritos de desayuno con huevo, chorizo y patata | fz30 | st48
+=== burritos | 996f55b1 | burritos | Breakfast burritos with egg, chorizo and potato | Burritos de desayuno con huevo, chorizo y patata | fz30 | st48
 300 | 2 | 3 | Potatoes | Patatas | potatoes
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 160 | 160 g | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
@@ -42,7 +42,7 @@
 @ Take off the foil and microwave for 2 to 3 minutes, turning once, or heat in the oven at 180 °C for 20 minutes in the foil, until steaming in the middle. Thaw frozen ones in the fridge overnight. | Quita el papel y caliéntalos en el microondas 2 o 3 minutos, dándoles la vuelta, o en el horno a 180 °C 20 minutos con el papel, hasta que humeen por el centro. Los congelados, descongélalos en la nevera durante la noche.
 + Tomato salsa, lime | Salsa de tomate, lima
 
-=== cheesemuffins | f9e39f31 | teastand | Cheddar and courgette muffins | Muffins de cheddar y calabacín | st72
+=== cheesemuffins | f9e39f31 | cheesemuffins | Cheddar and courgette muffins | Muffins de cheddar y calabacín | st72
 140 | 1 small | 3 | Courgette (zucchini) | Calabacín | courgette
 2.5 | ½ tsp p | 6 | Salt | Sal
 160 | 160 g p | 5 | Flour | Harina | wheat flour
@@ -59,7 +59,7 @@
 > 3+22 o190 9,11 | Fill {8} paper cases and put the rest of the cheddar and the seeds on top. Bake for 22 minutes, until a skewer comes out clean. | Llena {8} moldes de papel y pon encima el resto del cheddar y las pipas. Hornea 22 minutos, hasta que un palillo salga limpio.
 @ Two for each person. They taste best warm: 5 minutes in the oven at 160 °C. | Dos por persona. Templados saben mejor: 5 minutos en el horno a 160 °C.
 
-=== breakfastbeans | 71aa7300 | bowlfood | Baked beans in tomato sauce | Alubias en salsa de tomate para el desayuno
+=== breakfastbeans | 71aa7300 | breakfastbeans | Baked beans in tomato sauce | Alubias en salsa de tomate para el desayuno
 80 | 1 small | 3 | Onion | Cebolla
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 220 | 220 g | 5 | Tomato passata | Tomate triturado (passata)
@@ -74,7 +74,7 @@
 @ Reheat until steaming all through, with a spoonful of water if they are thick. | Recaliéntalas hasta que humeen por completo, con una cucharada de agua si están espesas.
 + Toast, eggs | Tostadas, huevos
 
-=== berrycompote | c925d589 | jar | Berry compote for yoghurt and porridge | Compota de frutos rojos para yogur y gachas
+=== berrycompote | c925d589 | berrycompote | Berry compote for yoghurt and porridge | Compota de frutos rojos para yogur y gachas
 400 | 400 g | 3 | Frozen mixed berries | Frutos rojos congelados | berries, mixed
 50 | 4 tbsp p | 5 | Sugar | Azúcar
 10 | 2 tsp | 3 | Lemon juice | Zumo de limón
@@ -106,7 +106,7 @@
 + Crusty bread or pitta | Pan de corteza o pan de pita
 ! For pregnant women, small children and older people cook the yolks until firm, unless your eggs are safe to eat runny where you live. | Para embarazadas, niños pequeños y personas mayores, cuaja también las yemas, salvo que en tu país los huevos se puedan comer poco hechos.
 
-=== strata | 33094fcf | bread | Bread bake with sausage, spinach and cheese | Pudin salado de pan con salchicha, espinacas y queso
+=== strata | 33094fcf | strata | Bread bake with sausage, spinach and cheese | Pudin salado de pan con salchicha, espinacas y queso
 260 | 260 g | 5 | Sourdough bread | Pan de masa madre
 200 | 3 | 0 | Pork sausages | Salchichas frescas de cerdo | pork sausages +1,12
 80 | 1 small | 3 | Onion | Cebolla
@@ -124,7 +124,7 @@
 @ Reheat in the oven at 180 °C for about 15 minutes, covered, until steaming all through. | Recaliéntalo en el horno a 180 °C unos 15 minutos, tapado, hasta que humee por completo.
 + Tomato salad or leaves | Ensalada de tomate o de hojas
 
-=== lentilsalad | 5c6a729f | bento | Lentil salad with lemon and parsley | Ensalada de lentejas con limón y perejil | st48
+=== lentilsalad | 5c6a729f | lentilsalad | Lentil salad with lemon and parsley | Ensalada de lentejas con limón y perejil | st48
 250 | 250 g | 5 | Dry green lentils | Lentejas verdes secas | green lentils, dry
 0.5 | 1 leaf p | 6 | Bay leaf | Hoja de laurel
 55 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -141,7 +141,7 @@
 @ Add the halved tomatoes. Eat it cold or at room temperature, but not after more than 2 hours out of the fridge. | Añade los tomates por la mitad. Cómela fría o a temperatura ambiente, pero no después de más de 2 horas fuera de la nevera.
 + Feta or a boiled egg, bread | Feta o un huevo cocido, pan
 
-=== barleysalad | 17d3b825 | bento | Pearl barley salad with roast squash and feta | Ensalada de cebada con calabaza asada y feta | st48
+=== barleysalad | 17d3b825 | barleysalad | Pearl barley salad with roast squash and feta | Ensalada de cebada con calabaza asada y feta | st48
 200 | 200 g | 5 | Pearl barley | Cebada perlada
 500 | 500 g | 3 | Butternut squash | Calabaza cacahuete | butternut squash
 60 | 4½ tbsp p | 6 | Olive oil | Aceite de oliva
@@ -156,7 +156,7 @@
 > 5+0 ~~ 3,4,5,6 | Whisk the rest of the oil with the lemon juice, honey and salt. Mix it into the barley and squash, spread them out to cool and put them in the fridge. | Bate el resto del aceite con el zumo de limón, la miel y la sal. Mézclalo con la cebada y la calabaza, extiéndelas para que se enfríen y guárdalas en la nevera.
 @ Put the crumbled feta, pomegranate seeds and rocket on top. | Pon encima el feta desmenuzado, los granos de granada y la rúcula.
 
-=== tortilla | 252112a0 | egg | Spanish potato omelette | Tortilla de patatas | st48
+=== tortilla | 252112a0 | tortilla | Spanish potato omelette | Tortilla de patatas | st48
 600 | 600 g | 3 | Waxy potatoes | Patatas de carne firme | potato
 160 | 1 large | 3 | Onion | Cebolla
 75 | 80 ml p | 6 | Olive oil | Aceite de oliva
@@ -168,7 +168,7 @@
 @ Good cold, straight from the lunch box. Keep it in the fridge until you leave. | Está buena fría, directa del táper. Guárdala en la nevera hasta que salgas.
 + Bread, tomato salad | Pan, ensalada de tomate
 
-=== eggsalad | 195422b0 | egg | Egg salad for sandwiches | Ensalada de huevo para bocadillos | st48
+=== eggsalad | 195422b0 | eggsalad | Egg salad for sandwiches | Ensalada de huevo para bocadillos | st48
 300 | 6 | 2 | Eggs | Huevos
 60 | 4 tbsp | 5 | Mayonnaise | Mayonesa | mayonnaise
 5 | 1 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
@@ -181,7 +181,7 @@
 @ Fill the sandwich in the morning and carry it with an ice pack. | Rellena el bocadillo por la mañana y llévalo con un acumulador de frío.
 + Bread, lettuce, tomato | Pan, lechuga, tomate
 
-=== quiche | b39178c5 | khachapuri | Quiche Lorraine | Quiche Lorraine
+=== quiche | b39178c5 | quiche | Quiche Lorraine | Quiche Lorraine
 230 | 1 pc | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
 140 | 140 g | 0 | Smoked bacon | Beicon ahumado
 150 | 3 | 2 | Eggs | Huevos
@@ -197,7 +197,7 @@
 @ Eat it cold, or warm it in the oven at 160 °C for about 15 minutes. A microwave makes the pastry soft. | Cómela fría o caliéntala en el horno a 160 °C unos 15 minutos. En el microondas la masa se ablanda.
 + Green salad | Ensalada verde
 
-=== falafel | 46167829 | chickpea | Oven falafel with tahini sauce | Falafel al horno con salsa de tahini | fz30 | st48
+=== falafel | 46167829 | falafel | Oven falafel with tahini sauce | Falafel al horno con salsa de tahini | fz30 | st48
 220 | 220 g | 5 | Dry chickpeas | Garbanzos secos | chickpeas, dry
 80 | 1 small | 3 | Onion | Cebolla
 12 | 3 clove | 3 | Garlic | Ajo
@@ -216,7 +216,7 @@
 @ Bake them at 200 °C for 25 minutes, turning once, until brown, crisp and 75 °C inside. Frozen ones go in as they are and need 5 minutes more. Whisk the tahini with the lemon juice, a pinch of salt and cold water until it runs off the spoon. | Hornéalos a 200 °C 25 minutos, dándoles la vuelta una vez, hasta que estén dorados, crujientes y a 75 °C por dentro. Los congelados van directos y necesitan 5 minutos más. Bate el tahini con el zumo de limón, una pizca de sal y agua fría hasta que caiga de la cuchara.
 + Pitta, tomato and cucumber, pickles | Pan de pita, tomate y pepino, encurtidos
 
-=== crunchychickpeas | d96872f3 | chickpea | Crunchy chickpeas with smoked paprika | Garbanzos crujientes con pimentón ahumado | kp72
+=== crunchychickpeas | d96872f3 | crunchychickpeas | Crunchy chickpeas with smoked paprika | Garbanzos crujientes con pimentón ahumado | kp72
 240 | 1 can d | 5 | Chickpeas | Garbanzos | chickpeas, cooked
 9 | 2 tsp p | 6 | Olive oil | Aceite de oliva
 2 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
@@ -230,7 +230,7 @@
 
 %% @sweet
 
-=== pannacotta | 34f70f0c | platedsweet | Vanilla panna cotta with berries | Panna cotta de vainilla con frutos rojos
+=== pannacotta | 34f70f0c | pannacotta | Vanilla panna cotta with berries | Panna cotta de vainilla con frutos rojos
 5 | 3 leaf | 5 | Gelatine leaves | Hojas de gelatina | gelatine leaves
 260 | 260 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
 140 | 140 ml | 2 | Milk | Leche | milk
@@ -245,7 +245,7 @@
 @ Spoon the berries on top. | Pon los frutos rojos por encima.
 ! Gelatine is made from pork or beef, so this is not vegetarian. Do not freeze it, it weeps. | La gelatina es de cerdo o de ternera, así que no es vegetariano. No la congeles: suelta agua.
 
-=== tiramisu | f2e31076 | coffee | Tiramisu without raw eggs | Tiramisú sin huevo crudo
+=== tiramisu | f2e31076 | tiramisu | Tiramisu without raw eggs | Tiramisú sin huevo crudo
 250 | 250 g | 2 | Mascarpone | Mascarpone | mascarpone
 60 | 6 tbsp | 5 | Icing sugar | Azúcar glas | icing sugar
 200 | 200 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
@@ -259,7 +259,7 @@
 @ Straight from the fridge. Thaw a frozen piece in the fridge overnight. | Recién sacado de la nevera. Descongela los trozos congelados en la nevera durante la noche.
 ! Coffee: use decaffeinated for children. | Café: usa descafeinado para los niños.
 
-=== cheesecake | 225bd218 | cake | No-bake blueberry cheesecake | Tarta de queso y arándanos sin horno
+=== cheesecake | 225bd218 | cheesecake | No-bake blueberry cheesecake | Tarta de queso y arándanos sin horno
 90 | 90 g | 5 | Digestive biscuits | Galletas digestive | digestive biscuits
 45 | 3 tbsp | 2 | Butter | Mantequilla
 280 | 280 g | 2 | Cream cheese | Queso crema | cream cheese
@@ -275,7 +275,7 @@
 @ Cut it with a knife dipped in hot water. | Córtala con un cuchillo mojado en agua caliente.
 ! It stays softer than a cheesecake with gelatine, so keep it cold until you eat it. | Queda más tierna que una tarta con gelatina, así que mantenla fría hasta comerla.
 
-=== choccookies | d75d3034 | choco | Chocolate chip cookies | Galletas con trozos de chocolate
+=== choccookies | d75d3034 | choccookies | Chocolate chip cookies | Galletas con trozos de chocolate
 60 | 4 tbsp | 2 | Butter | Mantequilla
 50 | 4 tbsp p | 5 | Brown sugar | Azúcar moreno
 25 | 2 tbsp p | 5 | Sugar | Azúcar
@@ -290,7 +290,7 @@
 @ Two for each person. The raw balls freeze well for a month: bake them from frozen, 2 minutes longer. | Dos por persona. Las bolas crudas se congelan bien un mes: hornéalas sin descongelar, 2 minutos más.
 ! Keep them in a closed box at room temperature. | Guárdalas en una caja cerrada a temperatura ambiente.
 
-=== cinnamonrolls | f810b23e | boule | Cinnamon rolls with cream cheese icing | Rollos de canela con crema de queso
+=== cinnamonrolls | f810b23e | cinnamonrolls | Cinnamon rolls with cream cheese icing | Rollos de canela con crema de queso
 220 | 220 g p | 5 | Flour | Harina | wheat flour
 4 | 1 tsp | 5 | Dry yeast | Levadura seca de panadería | dry yeast
 25 | 2 tbsp p | 5 | Sugar | Azúcar
@@ -308,7 +308,7 @@
 > 4+0 10,11 | Beat the cream cheese with the icing sugar and spread it over the rolls while they are warm. | Bate el queso crema con el azúcar glas y extiéndelo sobre los rollos todavía templados.
 @ Two for each person. Warm them in the oven at 160 °C for 5 minutes. | Dos por persona. Caliéntalos en el horno a 160 °C 5 minutos.
 
-=== parkin | 94a9d7e5 | cake | Parkin, a sticky oat and ginger cake | Parkin, bizcocho húmedo de avena y jengibre | kp336
+=== parkin | 94a9d7e5 | parkin | Parkin, a sticky oat and ginger cake | Parkin, bizcocho húmedo de avena y jengibre | kp336
 60 | 4 tbsp | 2 | Butter | Mantequilla
 60 | 3 tbsp | 5 | Golden syrup or honey | Sirope dorado o miel | golden syrup
 35 | 1½ tbsp | 5 | Black treacle or molasses | Melaza | black treacle
@@ -327,7 +327,7 @@
 @ Two squares for each person, with a cup of tea. | Dos cuadrados por persona, con una taza de té.
 ! Keep it wrapped in a closed tin at room temperature. | Guárdalo envuelto en una lata cerrada a temperatura ambiente.
 
-=== posset | 3d3b07c7 | glass | Lemon posset with raspberries | Posset de limón con frambuesas
+=== posset | 3d3b07c7 | posset | Lemon posset with raspberries | Posset de limón con frambuesas
 320 | 320 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
 85 | 7 tbsp p | 5 | Sugar | Azúcar
 60 | 2 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
@@ -338,7 +338,7 @@
 > 2+0 | Strain it into {4} small glasses. Put them in the fridge for at least 4 hours, until set. | Cuélala y repártela en {4} vasos pequeños. Mételos en la nevera al menos 4 horas, hasta que cuajen.
 @ Put the raspberries on top and a biscuit beside each glass. | Pon las frambuesas por encima y una galleta junto a cada vaso.
 
-=== barabrith | e8c85f63 | bread | Bara brith, Welsh tea loaf | Bara brith, pan galés de té y pasas | kp168
+=== barabrith | e8c85f63 | barabrith | Bara brith, Welsh tea loaf | Bara brith, pan galés de té y pasas | kp168
 4 | 2 pc | 5 | Black tea bag | Bolsita de té negro | black tea
 180 | 180 g | 5 | Raisins | Pasas | raisins +12
 60 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno

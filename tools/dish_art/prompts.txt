@@ -130,7 +130,7 @@ gumbo|b|dark brown Louisiana gumbo with chicken, sausage slices and green okra r
 maccheese|k|macaroni and cheese with a golden breadcrumb crust, a spoon lifting some with long strings of melted cheese|the cheddar sauce
 stroganoff|p|beef stroganoff: strips of beef and mushrooms in a pale creamy sauce over wide tagliatelle, parsley, a small gherkin|a pinch of paprika
 toltott|b|two whole red peppers stuffed with meat and grain, standing in tomato sauce, a spoon of sour cream|the tomato sauce
-borscht|s|deep ruby beetroot borscht with pieces of beef and cabbage, a spoon of sour cream and dill, a slice of dark rye bread on the rim|a few carrot matchsticks
+borscht|s|beetroot borscht with thick dark ruby beet sticks and pieces of beef, a spoon of sour cream and dill in the middle|the whole surface of the soup around them
 springlamb|c|pieces of tender lamb with wilted green romaine lettuce, spring onions and much dill in a pale lemon broth|a lemon slice with golden edge
 springpeas|b|a stew of green peas with small potato cubes and carrot, mint leaves and a spoon of white yoghurt|the carrot cubes
 asparagusquiche|p|a wedge of quiche with whole green asparagus spears lying in the golden egg filling, crisp pastry edge|the golden top
@@ -190,7 +190,7 @@ quiche|p|a tall wedge of quiche Lorraine with bacon pieces in a smooth pale fill
 falafel|p|six round crisp brown falafel, one broken open so that the green inside shows, a small bowl of white tahini sauce, tomato and cucumber slices|the tomato slices
 crunchychickpeas|n|a small white bowl full of crunchy roasted chickpeas dusted with smoked paprika, a few spilled beside it|the paprika
 pannacotta|p|a smooth white dome-shaped panna cotta with dark berry sauce running down and three berries, a mint leaf|a small physalis fruit beside it
-tiramisu|p|a square slice of tiramisu, cut side to the viewer: coffee-soaked ladyfingers and thick mascarpone cream in layers, dark cocoa on top|the amber coffee in the biscuits
+tiramisu|p|a square slice of tiramisu, cut side to the viewer: thick white mascarpone cream and layers of light brown coffee-soaked ladyfingers, dark cocoa on top; the cake itself has no orange|only the amber coffee in a small white espresso cup beside the slice
 cheesecake|p|a wedge of no-bake cheesecake with a crumb base, thick white filling and shiny dark blueberries on top|the golden biscuit base
 choccookies|n|a stack of three thick chocolate chip cookies, one in front broken in half with melted chocolate|the golden edges
 cinnamonrolls|n|two big cinnamon rolls with a clear dark spiral, white cream cheese icing running down|the caramel at the base
@@ -219,7 +219,7 @@ matarpaneer|t|cubes of white paneer cheese and green peas in a smooth tomato cur
 parmigiana|p|a square portion of aubergine parmigiana: thin aubergine slices in many layers with tomato sauce and melted mozzarella, basil on top|the tomato sauce
 tofuscramble|k|crumbled golden tofu scramble with red pepper pieces and wilted spinach, a slice of toast beside it|the turmeric golden tofu
 fulmedames|b|Egyptian brown fava beans, half mashed, with olive oil, cumin, diced tomato, parsley and a lemon wedge, half a boiled egg|the egg yolk
-gfbananaloaf|w|a dark banana and walnut loaf with whole walnuts on top, one thick slice cut off in front|the golden crumb
+gfbananaloaf|w|a banana and walnut loaf with whole walnuts on top, one thick slice cut off in front; the crumb is pale cream with small walnut pieces, NOT orange|only the thin golden crust on the outside of the loaf
 pasties|n|two golden half-moon Cornish pasties with a thick crimped edge, one cut open so that beef, potato and turnip show|the golden crust
 sausagerolls|w|five short golden puff pastry sausage rolls with sesame seeds, one end to the viewer showing the filling, a small bowl of mustard, apple slices|the golden pastry
 halloumicouscous|b|couscous with strips of roast red pepper, slices of grilled halloumi with dark grill lines, a spoon of yoghurt and mint|the harissa couscous
@@ -235,7 +235,7 @@ orangespicecake|n|a ring-shaped spice cake dusted with sugar, one slice cut out 
 kladdkaka|p|a flat wedge of very sticky dark chocolate cake with a gooey middle, icing sugar, whipped cream and raspberries|a curl of orange zest on the cream
 peachcobbler|d|a peach cobbler: peach slices in syrup under golden biscuit dough rounds|the peach slices
 ratatouille|k|ratatouille with thin round slices of aubergine, courgette, tomato and red pepper standing in a spiral over tomato sauce, thyme|the tomato slices
-coqauvin|c|coq au vin: chicken legs in a dark red wine sauce with mushrooms, small onions, bacon and carrot pieces, thyme|the carrots
+coqauvin|c|coq au vin: two browned chicken legs in a deep dark wine-red sauce with mushrooms, small onions, bacon and carrot pieces, thyme; the sauce is dark wine red, the chicken skin is golden brown|the carrots
 roganjosh|t|lamb rogan josh: tender lamb pieces in a deep red aromatic sauce with a spoon of yoghurt, cardamom pods and coriander|the red oil on the sauce
 rendang|b|dry dark brown beef rendang coated in toasted coconut, a kaffir lime leaf, sliced red chilli, cucumber slices at the side|a slice of orange-red chilli
 chickennoodle|s|clear golden chicken soup with egg noodles, shredded chicken, carrot rounds and celery, parsley|the carrot rounds
@@ -253,7 +253,7 @@ babaganoush|b|smoky pale aubergine dip with a spoon swirl, olive oil, pomegranat
 muhammara|b|thick rough red pepper and walnut dip with a spoon swirl, walnut halves, olive oil and a mint leaf|the red pepper dip
 bulgurpilaf|b|tomato bulgur pilaf with chickpeas and green pepper, a spoon of yoghurt and a slice of cucumber|the tomato bulgur
 cremecaramel|p|a smooth creme caramel with a dark amber top and clear caramel sauce in a pool around it|the caramel
-lemontart|p|a slim wedge of lemon tart with a smooth shiny yellow filling and a thin crisp pastry edge, a thin lemon slice and icing sugar|the golden lemon filling
+lemontart|p|a slim wedge of lemon tart: the smooth filling is pale lemon yellow, NOT orange, dusted with icing sugar, a thin lemon slice on top|only the golden baked pastry edge
 cantucci|n|a small stack of five almond biscotti cut at a slant with whole almonds in the cut sides, a small glass of dessert wine beside them|the amber wine
 pumpkinpie|p|a wedge of pumpkin pie with a smooth spiced filling and crimped pastry edge, a spoon of whipped cream on top|the pumpkin filling
 flourlesscake|p|a wedge of dense flourless chocolate cake with a cracked top, icing sugar and three raspberries|a thin curl of orange peel

@@ -152,6 +152,8 @@ class Router {
   get keep(): Record<string, any> { return this.#trail[this.#at]?.keep ?? {}; }
   /** Changes the address of the open screen without a new entry in the history. */
   swap(h: string) { history.replaceState(history.state, "", h); const t = this.#trail[this.#at]; if (t) t.h = h; this.#want = h; this.hash = h; }
+  /** Shortens the address of a link that has been used, `from` it, to `h`. A cook who has already gone to another screen keeps that address. */
+  tidy(from: string, h: string) { if (location.hash === from) history.replaceState(history.state, "", h); }
   /** Counts the times a list was asked for again under the address it already has. */
   again = $state(0);
   /** A link to a list with a search: also when the address is the same, the list starts over from it and not from what was typed there since. */

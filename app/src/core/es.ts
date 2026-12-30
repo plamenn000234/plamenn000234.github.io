@@ -3851,7 +3851,7 @@ export const ES: Record<string, string> = {
 "Put two or more dishes in your week and their steps line up here in one order, so nothing waits for the oven.": "Pon dos o más platos en tu semana y sus pasos se ordenan aquí en un solo plan, para que nada espere al horno.",
 "Put recipes in folders": "Recetas en carpetas",
 "Christmas menu, staff meal, Sundays: open a recipe, tap More, then Put in a folder. A folder prints as one card book.": "Menú de Navidad, comida del personal, domingos: abre una receta, toca Más y luego Guardar en una carpeta. Cada carpeta se imprime como un libro de fichas.",
-"A recipe from any web page": "Una receta de cualquier web",
+"Recipes from the web": "Recetas de la web",
 "Paste the address of a recipe page, or share the page to Toquebook. Ingredients come in with their amounts, ready to scale.": "Pega la dirección de una receta o comparte la página con Toquebook. Los ingredientes llegan con sus cantidades, listos para escalar.",
 "Hands full? Listen": "¿Manos ocupadas? Escucha",
 "In cook mode tap the speaker: every step is read aloud with its amounts, and each one can be ticked off.": "En el modo cocina toca el altavoz: cada paso se lee en voz alta con sus cantidades y se puede marcar como hecho.",

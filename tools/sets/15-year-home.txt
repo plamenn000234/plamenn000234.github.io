@@ -77,7 +77,7 @@
 + Bread | Pan
 ! Pesto often contains cashews or pine nuts, and most jars are made with Parmesan, which vegetarians avoid. Check the label. | El pesto suele llevar anacardos o piñones, y casi siempre parmesano, que los vegetarianos evitan. Revisa la etiqueta.
 
-=== caponata | b16f36b1 | aubergine | Sicilian caponata with mozzarella | Caponata siciliana con mozzarella
+=== caponata | b16f36b1 | caponata | Sicilian caponata with mozzarella | Caponata siciliana con mozzarella
 900 | 3 | 3 | Aubergines (eggplants) | Berenjenas | aubergine
 90 | 6 tbsp p | 6 | Olive oil | Aceite de oliva
 160 | 1 large | 3 | Onion | Cebolla
@@ -98,7 +98,7 @@
 + Toasted bread | Pan tostado
 ! Olives and capers can contain sulphites. Check the label. | Las aceitunas y las alcaparras pueden llevar sulfitos. Revisa la etiqueta.
 
-=== peanutnoodles | e5ea12b0 | noodle | Cold peanut chicken noodles | Fideos fríos con pollo y cacahuete
+=== peanutnoodles | e5ea12b0 | peanutnoodles | Cold peanut chicken noodles | Fideos fríos con pollo y cacahuete
 450 | | 0 | Chicken breast | Pechuga de pollo
 5 | ¾ tsp p | 6 | Salt | Sal
 200 | e | 5 | Flat rice noodles | Fideos de arroz planos | rice noodles
@@ -230,7 +230,7 @@
 @ Reheat until steaming all through. | Recalienta hasta que humee por completo.
 + Mash or bread | Puré de patatas o pan
 
-=== squashlasagne | 5dafc840 | cheese | Squash, ricotta and sage lasagne | Lasaña de calabaza, ricotta y salvia
+=== squashlasagne | 5dafc840 | squashlasagne | Squash, ricotta and sage lasagne | Lasaña de calabaza, ricotta y salvia
 1000 | 1 large | 3 | Butternut squash | Calabaza cacahuete | butternut squash
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 6 | 12 leaf | 4 | Sage | Salvia | sage
@@ -254,7 +254,7 @@
 
 %% leftturkey | After the big turkey | Después del pavo | Turkey curry and turkey pie from the leftovers, and a chestnut nut roast | Curri y pastel con el pavo que sobró, y asado de castañas y nueces
 
-=== nutroast | c8a1a5c8 | terrine | Chestnut, mushroom and cranberry nut roast | Asado de castañas, champiñones, nueces y arándanos | fz60
+=== nutroast | c8a1a5c8 | nutroast | Chestnut, mushroom and cranberry nut roast | Asado de castañas, champiñones, nueces y arándanos | fz60
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 160 | 1 large | 3 | Onion | Cebolla
 80 | 2 stick | 3 | Celery | Apio
@@ -275,7 +275,7 @@
 @ Reheat the slices at 180 °C for 10 minutes, until steaming, or fry them gently in a little butter. | Recalienta las lonchas a 180 °C 10 minutos, hasta que humeen, o dóralas a fuego suave con un poco de mantequilla.
 + Roast potatoes and cranberry sauce | Patatas asadas y salsa de arándanos rojos
 
-=== turkeypie | ea42ae87 | pheasant | Turkey, ham and leek pie | Pastel de pavo, jamón y puerro | fz60 | st48
+=== turkeypie | ea42ae87 | turkeypie | Turkey, ham and leek pie | Pastel de pavo, jamón y puerro | fz60 | st48
 400 | 2 large | 3 | Leeks, cleaned | Puerros limpios | leek
 40 | 3 tbsp | 2 | Butter | Mantequilla
 40 | 5 tbsp p | 5 | Flour | Harina
@@ -297,7 +297,7 @@
 + Green beans | Judías verdes
 ! Dijon mustard often contains sulphites. Check the label. | La mostaza de Dijon suele llevar sulfitos. Revisa la etiqueta.
 
-=== turkeycurry | afce46de | handi | Leftover turkey curry with apple and cabbage | Curri de pavo asado con manzana y repollo
+=== turkeycurry | afce46de | turkeycurry | Leftover turkey curry with apple and cabbage | Curri de pavo asado con manzana y repollo
 30 | 2 tbsp | 2 | Butter | Mantequilla
 160 | 1 large | 3 | Onion | Cebolla
 150 | 1 | 3 | Apple | Manzana

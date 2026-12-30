@@ -2,7 +2,7 @@
 
 %% @breakfast
 
-=== peanutbars | dc93b3bf | seedloaf | No-bake oat, date and peanut bars | Barritas de avena, dátil y cacahuete sin horno
+=== peanutbars | dc93b3bf | peanutbars | No-bake oat, date and peanut bars | Barritas de avena, dátil y cacahuete sin horno
 75 | 75 g | 5 | Rolled oats | Copos de avena | oats, rolled
 50 | 3 | 5 | Medjool dates, stoned | Dátiles Medjool sin hueso | medjool dates
 36 | 2 tbsp | 5 | Peanut butter | Crema de cacahuete | peanut butter
@@ -15,7 +15,7 @@
 @ One bar for each person. | Una barrita por persona.
 ! Keep them in a closed box in the fridge. Dark chocolate often contains soy: check the label. | Guárdalas en una caja cerrada en la nevera. El chocolate negro suele llevar soja: revisa la etiqueta.
 
-=== spinachfilo | 41b48687 | khachapuri | Spinach and feta filo pie | Pastel de filo con espinacas y feta
+=== spinachfilo | 41b48687 | spinachfilo | Spinach and feta filo pie | Pastel de filo con espinacas y feta
 250 | | 3 | Spinach | Espinacas
 150 | | 2 | Feta | Queso feta
 100 | 2 | 2 | Eggs | Huevos
@@ -32,7 +32,7 @@
 
 %% @sweet
 
-=== oatcookies | d5b5ff96 | teastand | Chewy oat and raisin cookies | Galletas tiernas de avena y pasas
+=== oatcookies | d5b5ff96 | oatcookies | Chewy oat and raisin cookies | Galletas tiernas de avena y pasas
 50 | 3½ tbsp | 2 | Butter | Mantequilla
 65 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno
 18 | 1 | 2 | Egg yolk | Yema de huevo | egg yolk
@@ -47,7 +47,7 @@
 @ Two cookies for each person. | Dos galletas por persona.
 ! Keep them in a closed box at room temperature. | Guárdalas en una caja cerrada a temperatura ambiente.
 
-=== polentacake | 8142439b | cake | Lemon, almond and polenta cake without flour | Bizcocho de limón, almendra y polenta sin harina
+=== polentacake | 8142439b | polentacake | Lemon, almond and polenta cake without flour | Bizcocho de limón, almendra y polenta sin harina
 85 | 6 tbsp | 2 | Butter | Mantequilla
 120 | 9½ tbsp p | 5 | Sugar | Azúcar
 75 | 1½ | 2 | Eggs | Huevos
@@ -61,7 +61,7 @@
 @ One slice for each person, at room temperature. | Una rebanada por persona, a temperatura ambiente.
 ! Keep it covered in the fridge. If gluten is a problem for you, check the polenta and baking powder labels. | Guárdalo tapado en la nevera. Si no puedes tomar gluten, comprueba las etiquetas de la polenta y la levadura.
 
-=== bakedapples | 552e814b | spa | Baked apples with walnuts | Manzanas asadas con nueces
+=== bakedapples | 552e814b | bakedapples | Baked apples with walnuts | Manzanas asadas con nueces
 800 | 4 | 3 | Apples | Manzanas | apple
 32 | 4 tbsp | 5 | Walnuts | Nueces | walnuts
 1.6 | ¾ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon

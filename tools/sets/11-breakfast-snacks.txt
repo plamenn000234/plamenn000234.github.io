@@ -2,7 +2,7 @@
 
 %% @breakfast
 
-=== granola | 1c50e3a7 | jar | Honey and almond granola | Granola de miel y almendra | kp504
+=== granola | 1c50e3a7 | granola | Honey and almond granola | Granola de miel y almendra | kp504
 125 | 125 g | 5 | Rolled oats | Copos de avena | oats, rolled
 30 | 4 tbsp | 5 | Flaked almonds | Almendras laminadas | almonds, flaked
 20 | 2 tbsp | 5 | Sunflower seeds | Pipas de girasol | sunflower seeds
@@ -19,7 +19,7 @@
 + Greek yoghurt or milk, and berries | Yogur griego o leche, y frutos rojos
 ! It keeps for three weeks in a closed jar at room temperature, so you can make 12 portions at once. | Aguanta tres semanas en un tarro cerrado a temperatura ambiente, así que puedes hacer 12 raciones de una vez.
 
-=== carrotmuffins | 72ca08fd | teastand | Carrot, apple and walnut muffins | Muffins de zanahoria, manzana y nueces | kp72
+=== carrotmuffins | 72ca08fd | carrotmuffins | Carrot, apple and walnut muffins | Muffins de zanahoria, manzana y nueces | kp72
 75 | 75 g p | 5 | Flour | Harina | wheat flour
 50 | 4 tbsp p | 5 | Brown sugar | Azúcar moreno
 2 | ½ tsp p | 5 | Baking soda | Bicarbonato | baking soda
@@ -38,7 +38,7 @@
 @ Two small muffins for each person. A minute in a warm oven makes them soft again. | Dos muffins pequeños por persona. Un minuto en el horno caliente y vuelven a estar tiernos.
 ! Keep them in a closed box at room temperature. | Guárdalos en una caja cerrada a temperatura ambiente.
 
-=== eggbake | c6404c15 | egg | Egg bake with mushrooms, spinach and cheddar | Huevos al horno con champiñones, espinacas y cheddar
+=== eggbake | c6404c15 | eggbake | Egg bake with mushrooms, spinach and cheddar | Huevos al horno con champiñones, espinacas y cheddar
 350 | 7 | 2 | Eggs | Huevos
 100 | 100 ml | 2 | Milk | Leche
 15 | 1 tbsp | 2 | Butter | Mantequilla
@@ -53,7 +53,7 @@
 @ Cut it into {4} squares. Heat a square until steaming all through. | Córtalo en {4} cuadrados. Calienta cada uno hasta que humee por completo.
 + Toast or a bread roll | Pan tostado o un panecillo
 
-=== gfmuffins | 81b7c998 | teastand | Blueberry and lemon muffins without gluten | Muffins de arándanos y limón sin gluten
+=== gfmuffins | 81b7c998 | gfmuffins | Blueberry and lemon muffins without gluten | Muffins de arándanos y limón sin gluten
 110 | 110 g | 5 | Gluten-free flour mix | Mezcla de harina sin gluten | gluten-free flour blend
 25 | 3 tbsp | 5 | Ground almonds | Almendra molida | almond flour
 55 | 4 tbsp p | 5 | Sugar | Azúcar
@@ -70,7 +70,7 @@
 @ Two small muffins for each person. For someone with coeliac disease check that the flour mix and the baking powder say gluten-free. | Dos muffins pequeños por persona. Si hay alguien celíaco, comprueba que la harina y la levadura digan sin gluten.
 ! Keep them in a closed box at room temperature. | Guárdalos en una caja cerrada a temperatura ambiente.
 
-=== quinoaporridge | c28b308b | spa | Quinoa porridge with cinnamon and berries | Gachas de quinoa con canela y frutos rojos
+=== quinoaporridge | c28b308b | quinoaporridge | Quinoa porridge with cinnamon and berries | Gachas de quinoa con canela y frutos rojos
 160 | 160 g | 5 | Quinoa | Quinoa
 600 | 600 ml | 5 | Almond milk | Bebida de almendra | almond milk
 1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
@@ -114,7 +114,7 @@
 > 6+0 11,12,13 | Beat the soft butter with the icing sugar until pale. Beat in the cold cream cheese, only until smooth, and spread it over the cake. Cut it into {4} pieces. | Bate la mantequilla blanda con el azúcar glas hasta que blanquee. Añade el queso crema frío, bate solo hasta que quede liso y extiéndelo sobre la tarta. Córtala en {4} trozos.
 @ Take it out of the fridge 20 minutes before, so the cake is soft. | Sácala de la nevera 20 minutos antes, para que el bizcocho esté tierno.
 
-=== oatballs | 26ee67bb | mochi | Swedish oat and cocoa balls | Bolitas suecas de avena y cacao
+=== oatballs | 26ee67bb | oatballs | Swedish oat and cocoa balls | Bolitas suecas de avena y cacao
 50 | 3½ tbsp | 2 | Butter | Mantequilla
 45 | 3½ tbsp p | 5 | Sugar | Azúcar
 10 | 1½ tbsp | 5 | Cocoa powder | Cacao en polvo | cocoa powder
