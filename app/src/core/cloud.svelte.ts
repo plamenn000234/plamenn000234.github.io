@@ -5,6 +5,7 @@
 import { backup, restore, mergeIn, initMt, setOnWrite, mtimes } from "./store.svelte";
 import { phCapture, obs, startObserve } from "./observe";
 import { toast } from "./ui.svelte";
+import { t as tx } from "./i18n.svelte";
 
 // own domain since 04.12.2026 (Workers custom domain); the old patient-firefly-eed2...workers.dev address keeps working
 const DEFAULT_API = "https://api.toquebook.app";
@@ -23,6 +24,7 @@ function load(): Acct { try { return { ...blank(), ...JSON.parse(localStorage.ge
 class Cloud {
   a = $state<Acct>(load());
   google = $state<string | null>(null); // the Google client id from the server, "" = not set up yet, null = not asked
+  googleIos = ""; // the same for the iPhone app, which has its own client id
   online = $state(true);
   busy = $state(false);
   fresh = $state(false); // another device's changes were taken in: the screens show them after a reload
@@ -60,11 +62,11 @@ export async function tryApi<T>(f: () => Promise<T>): Promise<T | null> { try { 
 /* ---------- sign in ---------- */
 export async function serverInfo() {
   if (cloud.google != null) return cloud.google;
-  try { const j = await api<{ google: string | boolean }>("GET", "/"); cloud.google = typeof j.google === "string" ? j.google : ""; } catch { cloud.google = null; }
+  try { const j = await api<{ google: string | boolean; googleIos?: string }>("GET", "/"); cloud.googleIos = j.googleIos || ""; cloud.google = typeof j.google === "string" ? j.google : ""; } catch { cloud.google = null; }
   return cloud.google;
 }
-export async function signInWith(credential: string) {
-  const j = await api<{ token: string; user: User }>("POST", "/auth/google", { credential });
+export async function signInWith(credential: string, apple?: { code: string; name: string }) {
+  const j = await api<{ token: string; user: User }>("POST", apple ? "/auth/apple" : "/auth/google", { credential, ...apple });
   cloud.a.token = j.token; cloud.a.user = j.user; cloud.save(); await refresh(); return j.user;
 }
 let gis: Promise<any> | null = null;
@@ -72,15 +74,32 @@ function loadGis() {
   gis ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = () => ok((window as any).google); s.onerror = () => { gis = null; no(new Error("gis")); }; document.head.appendChild(s); });
   return gis;
 }
-/** Draws the Google button into el. Returns false where Google sign-in can't run (no client id, offline, the Android app). */
-export async function googleButton(el: HTMLElement, done: (u: User) => void) {
-  const id = await serverInfo(); if (!id) return false;
-  const A: any = (window as any).ChefsheetApp;
+const APPLE_LOGO = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
+/** The iPhone app: Sign in with Apple first, then Google once its iPhone client id is set on the server. Both open the iPhone's own sheet. */
+function iosButtons(el: HTMLElement, A: any, done: (u: User) => void) {
+  const make = (cls: string, icon: string, label: string, run: () => Promise<User>) => {
+    const b = document.createElement("button"); b.className = "gbtn " + cls; b.innerHTML = icon; b.append(label);
+    b.onclick = async () => { // closing the sheet is not an error
+      b.disabled = true;
+      try { done(await run()); } catch (e: any) { if (e?.code !== "canceled") toast.show(errText(e)); } finally { b.disabled = false; }
+    };
+    return b;
+  };
+  const list = [make("apple", APPLE_LOGO, tx("Sign in with Apple"), async () => { const r = await A.appleSignIn(); return signInWith(r.identityToken, { code: r.authorizationCode, name: r.name }); })];
+  if (cloud.googleIos) list.push(make("", "", tx("Sign in with Google"), async () => signInWith((await A.googleSignInIOS(cloud.googleIos)).idToken)));
+  el.replaceChildren(...list);
+}
+/** Draws the sign-in buttons into el. Returns false where signing in can't run (no client id, offline, an old Android app). */
+export async function signInButtons(el: HTMLElement, done: (u: User) => void) {
+  const id = await serverInfo(), A: any = (window as any).ChefsheetApp;
+  if (A?.appleSignIn) { if (id == null) return false; iosButtons(el, A, done); return true; }
+  if (!id) return false;
   if (A?.googleSignIn) { // the Android app signs in natively and hands back the ID token
     const b = document.createElement("button"); b.className = "gbtn"; b.textContent = "Sign in with Google";
     b.onclick = () => { (window as any).chefsheetGoogle = (tok: string) => tok && signInWith(tok).then(done).catch((e) => toast.show(errText(e))); A.googleSignIn(id); };
     el.replaceChildren(b); return true;
   }
+  // in-app web views may not show Google's sign-in page
   if (document.documentElement.classList.contains("native")) return false;
   try {
     const g = await loadGis();

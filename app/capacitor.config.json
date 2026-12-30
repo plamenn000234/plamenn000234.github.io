@@ -14,6 +14,14 @@
     "appendUserAgent": "ChefsheetApp/7",
     "backgroundColor": "#EBEDEF"
   },
+  "ios": {
+    "path": "../ios",
+    "scheme": "App",
+    "appendUserAgent": "ToquebookiOS/1",
+    "backgroundColor": "#EBEDEF",
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  },
   "plugins": {
     "SystemBars": {
       "insetsHandling": "disable"

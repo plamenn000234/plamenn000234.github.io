@@ -1,17 +1,18 @@
 <script lang="ts">
   import { t as tx, tf } from "../core/i18n.svelte";
-  // The optional account: sign in with Google, cloud copy, kitchens, sign out, delete.
+  // The optional account: sign in with Google (and Apple on iPhone), cloud copy, kitchens, sign out, delete.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
-  import { cloud, teamOn, googleButton, signOut, deleteAccount, refresh, pushCopy, pullCopy, tryApi, api, errText, syncNow } from "../core/cloud.svelte";
+  import { cloud, teamOn, signInButtons, signOut, deleteAccount, refresh, pushCopy, pullCopy, tryApi, api, errText, syncNow } from "../core/cloud.svelte";
   import { toast } from "../core/ui.svelte";
   import { fmtD } from "../core/files";
   import { router } from "../core/router.svelte";
   let gEl = $state<HTMLElement>(), gState = $state<"wait" | "ok" | "no">("wait");
-  $effect(() => { if (!cloud.signed && gEl) googleButton(gEl, (u) => toast.show(tx("Signed in as") + " " + u.name)).then((ok) => (gState = ok ? "ok" : "no")); });
+  $effect(() => { if (!cloud.signed && gEl) signInButtons(gEl, (u) => toast.show(tx("Signed in as") + " " + u.name)).then((ok) => (gState = ok ? "ok" : "no")); });
   $effect(() => { if (cloud.signed) refresh().catch(() => {}); });
   let kName = $state(""), kCode = $state(""), arm = $state("");
   const isNative = document.documentElement.classList.contains("native");
+  const isIOSApp = document.documentElement.classList.contains("ios-app");
   function confirm(k: string, f: () => void) { if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3500); return; } arm = ""; f(); }
   async function create() {
     const n = kName.trim(); if (!n) { toast.show(tx("Type the kitchen name")); return; }
@@ -46,8 +47,8 @@
         <li><Icon name="learn-cert" size={16} /><span><b>{tx("Certificates with a QR")}</b> {tx("that an employer can check.")}</span></li>
       </ul>
       <div class="g" bind:this={gEl}></div>
-      {#if gState === "no"}<p class="note">{tx(isNative ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online.")}</p>{/if}
-      <p class="note">{tx("Without an account everything works as now and stays on this device. We only keep your name and email from Google.")} <a href="../privacy.html">{tx("Privacy policy")}</a></p>
+      {#if gState === "no"}<p class="note">{tx(isNative && !isIOSApp ? "Sign-in in the Android app comes with the next app update. For now, sign in on app.toquebook.app in a browser." : cloud.online ? "Sign-in is being set up. Try again later." : "No connection. Sign in when you are online.")}</p>{/if}
+      <p class="note">{tx(isIOSApp ? "Without an account everything works as now and stays on this device. We only keep your name and email from Apple or Google." : "Without an account everything works as now and stays on this device. We only keep your name and email from Google.")} <a href="../privacy.html">{tx("Privacy policy")}</a></p>
     </section>
   {:else}
     {@const u = cloud.a.user!}
@@ -82,7 +83,10 @@
   .st { display: grid; gap: 14px; margin-top: 14px; max-width: 760px; } .st h2 { font-size: 19px; }
   .ben { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
   .ben li { display: flex; gap: 10px; align-items: flex-start; } .ben :global(svg) { color: var(--accent); flex: none; margin-top: 3px; } .ben b { color: var(--ink); }
-  .g { min-height: 44px; } .g :global(.gbtn) { height: 44px; padding: 0 20px; border-radius: var(--r-c); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; }
+  .g { min-height: 44px; display: flex; flex-wrap: wrap; gap: 10px; } .g :global(.gbtn) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: var(--r-c); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; }
+  :global(.ios-app) .g :global(.gbtn) { width: 100%; max-width: 340px; } .g :global(.gbtn.apple) { background: #000; color: #fff; border-color: #000; } .g :global(.gbtn:disabled) { opacity: .6; }
+  :global([data-theme="dark"]) .g :global(.gbtn.apple), :global([data-theme="night"]) .g :global(.gbtn.apple) { background: #fff; color: #000; border-color: #fff; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .g :global(.gbtn.apple) { background: #fff; color: #000; border-color: #fff; } }
   .who { display: flex; align-items: center; gap: 14px; } .who span:last-child { display: grid; } .who b { font: 600 17px var(--f-display); } .who small { color: var(--muted); font-size: 13px; }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font: 700 20px var(--f-display); flex: none; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
