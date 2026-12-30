@@ -1,0 +1,10 @@
+/* Shared look of the home-cook store pictures: graphite pass, steel rail, day tags, engravings. */
+@font-face { font-family: A; src: url(../../app/public/fonts/archivo-cond-latin-wght.woff2); font-weight: 100 900; }
+@font-face { font-family: P; src: url(../../app/public/fonts/ibm-plex-sans-latin-wdth.woff2); font-weight: 100 700; }
+* { box-sizing: border-box; margin: 0; }
+body { overflow: hidden; font-family: P; color: #14171B; background: #1B1E23; }
+h1 { font: 800 1em/.98 A; letter-spacing: -.015em; }
+.logo { display: flex; align-items: center; gap: .32em; font: 700 1em/1 A; letter-spacing: -.01em; } .logo::before { content: ""; width: .3em; height: .3em; border-radius: 50%; background: #FF7A33; margin-top: -.18em; }
+.rail { background: linear-gradient(#F4F6F8, #8E969F); }
+.tag { display: grid; place-items: center; color: #fff; font: 700 1em/1 P; }
+.Mon { background: #1F5DB0; } .Tue { background: #F2C230; color: #14171B; } .Wed { background: #C4202F; } .Thu { background: #7A4A2B; } .Fri { background: #2B8A45; }
