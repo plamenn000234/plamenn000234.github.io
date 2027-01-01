@@ -159,9 +159,9 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14px; }
   .chip[aria-pressed="true"] { background: var(--pri); color: var(--pri-ink); }
-  .go { position: sticky; bottom: calc(var(--tabh) + var(--sab) + 12px); z-index: 2; max-width: 640px; }
+  .go { position: sticky; bottom: calc(var(--tabh) + var(--sab)); z-index: 2; max-width: 640px; margin: 0 -20px; padding: 10px 20px 12px; background: var(--bg); box-shadow: 0 -1px 0 var(--line); }
   .go :global(.btn) { width: 100%; min-height: 52px; font-size: 16px; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
-  @media (min-width: 981px) { .go { bottom: 16px; } }
+  @media (min-width: 700px) { .go { margin: 0; padding: 12px 0; } } @media (min-width: 981px) { .go { bottom: 0; } }
   .tb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
   .grps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
   .grp { padding: 6px 8px 6px 16px; }

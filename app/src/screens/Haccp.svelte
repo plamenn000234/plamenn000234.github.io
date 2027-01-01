@@ -80,7 +80,7 @@
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   <div class="head"><div><p class="eyebrow">{tx("Food safety")}</p><h1>{tx("Logs")}</h1></div></div>
   {#if !v.on}
-    <Empty title={tx("Food safety logs are off")}>{tx("Fridge temperatures, cooling and deliveries, with a PDF for the inspection. You can turn them off again in Settings.")}<div class="ea"><Button kind="pri" onclick={() => { H.v.on = true; H.save(); }}>{tx("Turn on")}</Button></div></Empty>
+    <Empty art="fridge" title={tx("Food safety logs are off")}>{tx("Fridge temperatures, cooling and deliveries, with a PDF for the inspection. You can turn them off again in Settings.")}<div class="ea"><Button kind="pri" onclick={() => { H.v.on = true; H.save(); }}>{tx("Turn on")}</Button></div></Empty>
   {:else}
   <div class="top">
     <label class="tf by"><span>{tx("Checked by")}</span><input bind:value={H.v.by} placeholder={tx("Your name or initials")} maxlength="40" onchange={() => H.save()} /></label>

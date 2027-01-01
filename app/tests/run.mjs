@@ -72,6 +72,7 @@ await test("the message about the week does not cover the bar of the week", asyn
 });
 await test("cook mode of a dish that is not in the library says so", async () => {
   const p = await page(); await p.goto(BASE + "#cook-nosuchdish"); await p.waitForSelector(".cook >> text=This dish is not on the menu"); await p.click(".cook a"); await p.waitForSelector("h1:has-text('Recipes')"); assert(!(await p.locator(".cook").count()), "still in cook mode");
+  await p.goto(BASE + "#session-h:nosuchdish"); await p.waitForSelector("text=This dish is not on the menu"); await p.goto(BASE + "#list-"); await p.waitForSelector("text=The list did not open");
 });
 await test("home dishes: sorted by time, protein, calories and name, filters on one line on a phone", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-role", '"home"') }); await p.goto(BASE + "#dinners"); await p.waitForSelector("main li small");
@@ -324,10 +325,10 @@ await test("prep list, labels and order PDF, CSV", async () => {
   let f = await download(p, () => p.click("button:has-text('PDF')")); assert(/^Prep_List_Test_banquet_2026-12-05\.pdf$/.test(f), f);
   f = await download(p, () => p.click("button:has-text('Labels')")); assert(/^Labels_.*\.pdf$/.test(f), f);
   await p.goto(BASE + "#kitchen"); await p.waitForSelector(".ticket li");
-  f = await download(p, () => p.click(".acts button:has-text('PDF')")); assert(/^Order_List_.*\.pdf$/.test(f), f);
-  f = await download(p, () => p.click(".acts button:has-text('CSV')")); assert(/\.csv$/.test(f), f);
-  f = await download(p, () => p.click(".acts button:has-text('Service cards')")); assert(/^Service_Cards_/.test(f), f);
-  await p.click(".acts button:has-text('Allergen matrix')"); await p.waitForSelector(".mx tbody tr");
+  f = await download(p, () => p.click("#k-files button:has-text('PDF')")); assert(/^Order_List_.*\.pdf$/.test(f), f);
+  f = await download(p, () => p.click("#k-files button:has-text('CSV')")); assert(/\.csv$/.test(f), f);
+  f = await download(p, () => p.click("#k-files button:has-text('Service cards')")); assert(/^Service_Cards_/.test(f), f);
+  await p.click("#k-files button:has-text('Allergen matrix')"); await p.waitForSelector(".mx tbody tr");
   f = await download(p, () => p.click(".mx button:has-text('PDF')")); assert(/^Allergen_Matrix_/.test(f), f);
   assert(p.errors.length === 0, p.errors.join("; "));
 });
@@ -348,7 +349,7 @@ await test("event flow: steps, add a dish inline, prep plan by day with dates", 
 
 await test("suppliers: add one, assign a product, order grouped by supplier", async () => {
   const { p } = await withOrder(); await p.goto(BASE + "#suppliers"); await p.reload(); await ready(p);
-  await p.fill("input[aria-label='New supplier']", "Metro"); await p.fill("input[aria-label='New supplier phone']", "+359 88 123 4567"); await p.click("button[aria-label='Add supplier']");
+  await p.fill("input[aria-label='New supplier']", "Metro"); await p.fill("input[aria-label='New supplier phone']", "+359 88 123 4567"); await p.click("button:has-text('Add supplier')");
   await p.waitForSelector("input[aria-label='Supplier name']");
   await p.goto(BASE + "#kitchen"); await p.waitForSelector(".ticket li"); await p.click(".ticket button:has-text('By supplier')");
   await p.waitForSelector("h3:has-text('No supplier')"); await p.locator(".si select").first().selectOption({ label: "Metro" });
@@ -363,13 +364,13 @@ await test("prices: set a price, food cost appears; save as menu and delete it",
   const pr = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-prices"))); assert(Object.values(pr)[0] === 4.5, "price not saved");
   await p.goto(BASE + "#kitchen"); await p.waitForSelector("text=Food cost");
   await p.click("button:has-text('Save as menu')"); await p.goto(BASE + "#kitchen-saved"); await p.waitForSelector("text=Test banquet");
-  const del = p.locator("button[aria-label='Delete menu Test banquet']"); await del.click(); await del.click();
-  await p.waitForTimeout(200); assert((await p.evaluate(() => JSON.parse(localStorage.getItem("bb-menus")).length)) === 0, "menu not deleted");
+  const del = p.locator("button[aria-label='Delete menu Test banquet']"); await del.click();
+  const n = () => p.evaluate(() => JSON.parse(localStorage.getItem("bb-menus")).length); await p.waitForTimeout(200); assert(await n() === 0, "menu not deleted"); await p.click("button:has-text('Undo')"); await p.waitForTimeout(200); assert(await n() === 1, "Undo did not bring the menu back");
 });
 
 await test("guest allergens: QR in the allergen matrix, link opens a clean page, table cards PDF", async () => {
   const { p } = await withOrder(); await p.goto(BASE + "#kitchen"); await p.reload(); await p.waitForSelector(".ticket li");
-  await p.click(".acts button:has-text('Allergen matrix')"); await p.click("button:has-text('QR for guests')"); await p.waitForSelector(".qimg svg");
+  await p.click("#k-files button:has-text('Allergen matrix')"); await p.click("button:has-text('QR for guests')"); await p.waitForSelector(".qimg svg");
   const link = await p.getAttribute(".qt a:has-text('Preview')", "href"); assert(/#guest\?d=/.test(link), link);
   const f = await download(p, () => p.click("button:has-text('Table cards PDF')")); assert(/^Allergen_QR_/.test(f), f);
   const g = await page({ tour: true }); await g.goto(link); await g.waitForSelector(".gp li");
@@ -807,7 +808,7 @@ await test("wide window: the set, the list and the step stand in two columns, th
     const two = async (l, r, what) => { const [a, b] = [await p.locator(l).first().boundingBox(), await p.locator(r).first().boundingBox()]; assert(b.x >= a.x + a.width && b.y < a.y + a.height, what + " is not in two columns at " + vp.width); await noHScroll(p); };
     await p.goto(BASE + "#set-comfort"); await p.waitForSelector("text=Put into my week"); await two(".tk", ".dl", "the set");
     await p.click("text=Put into my week"); await p.waitForSelector(".bxs"); await two(".pd.ticket", ".bxs", "the week");
-    await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); await two(".shop ul", ".shop .add", "the list");
+    await p.goto(BASE + "#week?v=2"); await p.waitForSelector(".shop li"); await two(".shop ul", ".shop h3:has-text('Check at home')", "the list");
     await p.goto(BASE + "#session"); await p.click("text=Start cooking"); await p.waitForSelector("h1:has-text('Step 1')"); await two(".nowt", "ol", "the step");
     assert(p.errors.length === 0, p.errors.join("; "));
   }
@@ -2253,7 +2254,9 @@ await test("Undo: a dish, an order and a diary line come back on one tap, and th
 await test("the drawing of a dish flies from its row to the page and back, and nothing waits when there is none", async () => {
   const p = await page(); await p.addInitScript(() => { localStorage.setItem("bb-role", '"home"'); window.fl = []; const f = Document.prototype.startViewTransition; Document.prototype.startViewTransition = function (cb) { const t = f.call(this, cb); t.ready.then(() => window.fl.push(document.getAnimations().map((a) => a.effect?.pseudoElement).filter((x) => /\(hero\)/.test(x || "")))).catch(() => window.fl.push("no")); return t; }; });
   await p.goto(BASE + "#dinners"); await ready(p); await p.waitForSelector("main li a img"); await p.waitForTimeout(400);
-  await p.locator("main li a[href^='#h-']").nth(2).click(); await p.waitForSelector("[data-hero] img"); await p.waitForFunction(() => window.fl.length === 1);
+  // the page and its picture are loaded once before: on a slow machine the first visit may take longer than the change of screens waits
+  const row = p.locator("main li a[href^='#h-']").nth(2); await row.click(); await p.waitForFunction(() => document.querySelector("[data-hero] img")?.naturalWidth > 0); await p.goBack(); await p.waitForFunction(() => window.fl.length === 2); await p.waitForTimeout(600); await p.evaluate(() => (window.fl = []));
+  await row.click(); await p.waitForSelector("[data-hero] img"); await p.waitForFunction(() => window.fl.length === 1);
   await p.goBack(); await p.waitForFunction(() => window.fl.length === 2); await p.evaluate(() => (location.hash = "#tools")); await p.waitForFunction(() => window.fl.length === 3);
   const f = await p.evaluate(() => window.fl); assert(f[0].includes("::view-transition-group(hero)"), "out: " + f[0]); assert(f[1].includes("::view-transition-group(hero)"), "back: " + f[1]); assert(Array.isArray(f[2]) && !f[2].length, "a picture where none moves: " + f[2]);
   await p.waitForTimeout(500); assert(!(await p.evaluate(() => [...document.querySelectorAll("img")].filter((i) => i.style.viewTransitionName).length)), "a name was left on a picture");

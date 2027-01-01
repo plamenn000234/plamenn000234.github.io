@@ -122,16 +122,20 @@
       </div>
 
       <a class="card hz press plan" href="#prep"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep plan by day")}</b><small>{tx("Two days before, the day before, service day: what to start when")}</small></span><Icon name="fwd" size={16} /></a>
-      <div class="acts" id="k-files">
+      <div class="acts">
         <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device", "heard"); } }}>{tx(o.sid ? "Update saved order" : "Save order")}</Button>
-        <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{tx("PDF")}</Button>
-        <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{tx("CSV")}</Button>
-        <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>{tx("Allergen matrix")}</Button>
-        <Button icon="pdf" href="#book-order">{tx("Card book")}</Button>
-        <Button icon="cook" onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>{tx("Service cards")}</Button>
         <Button icon="book" onclick={() => { const m = saveMenu(); if (m) { rev++; toast.show(tf(m.updated ? "Menu updated: {0}" : "Menu saved: {0}", m.name)); } }}>{tx("Save as menu")}</Button>
         <Button icon="plus" onclick={newOrder}>{tx("New order")}</Button>
       </div>
+      {#snippet file(ic: string, t: string, d: string)}<Icon name={ic} size={20} /><span><b>{tx(t)}</b><small>{tx(d)}</small></span><Icon name="fwd" size={16} />{/snippet}
+      <section class="sec" id="k-files"><div class="sec-h"><h2>{tx("Files to print and send")}</h2></div>
+        <div class="card fl">
+          <button disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{@render file("pdf", "Order list, PDF", "By shop section, to print or send")}</button>
+          <button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{@render file("copy", "Order list, CSV", "Opens in Excel and Google Sheets")}</button>
+          <button onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>{@render file("cook", "Service cards", "For the waiters: what is in each dish, two on a page")}</button>
+          <a href="#book-order">{@render file("book", "Card book", "The tech cards of the order in one PDF")}</a>
+          <button aria-expanded={showMx} onclick={() => (showMx = !showMx)}>{@render file("tool-allergen", "Allergen matrix", "14 allergens in every dish, and a QR for the guests")}</button>
+        </div>
       {#if showMx}
         <section class="card pad mx">
           <div class="th"><div><p class="eyebrow">{tx("The 14 allergens, EU 1169/2011")}</p><h2>{tx("Allergen matrix")}</h2></div><Button small icon="pdf" onclick={() => makePdf("Allergen_Matrix_" + base() + ".pdf", mxPdf)}>{tx("PDF")}</Button></div>
@@ -147,7 +151,8 @@
           </div>{/if}
         </section>
       {/if}
-      <p class="note">{tx("Gross (as-bought) quantities from the recipe net weights with standard trim losses. Deduct your stock on hand. Deep-frying oil is not included. Suppliers:")} <a href="#suppliers">{sup.v.list.length ? tf("{0} saved", sup.v.list.length) : tx("add yours")}</a>.</p>
+      </section>
+      <p class="note" style:margin-top="14px">{tx("Gross (as-bought) quantities from the recipe net weights with standard trim losses. Deduct your stock on hand. Deep-frying oil is not included. Suppliers:")} <a href="#suppliers">{sup.v.list.length ? tf("{0} saved", sup.v.list.length) : tx("add yours")}</a>.</p>
     {/if}
   {:else}
     <section class="sec"><div class="sec-h"><h2>{tx("Saved orders")}</h2><small class="muted">{saved.length}</small></div>
@@ -173,6 +178,7 @@
   .tabs2 a { display: grid; align-items: center; min-height: 38px; padding: 6px 14px; border-radius: var(--r-c); color: var(--muted); font-size: 13.5px; font-weight: 500; line-height: 1.25; }
   .tabs2 a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06); }
   .bal { margin-top: 12px; }
+  .fl { max-width: 760px; padding: 2px 16px; } .fl > * { width: 100%; min-height: 62px; display: flex; align-items: center; gap: 14px; padding: 10px 0; border: 0; background: none; color: var(--ink); text-align: left; } .fl > * + * { box-shadow: inset 0 1px 0 var(--hair); } .fl span { flex: 1; min-width: 0; display: grid; } .fl b { font: 600 15.5px var(--f-display); } .fl small { font-size: 13px; line-height: 1.35; color: var(--muted); } .fl button:disabled { opacity: .5; } .fl [aria-expanded="true"] > :global(svg:last-child) { transform: rotate(90deg); }
   .sec-h .sug { margin: 0 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 13px; font-weight: 500; }
   .bal ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
   .bal li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: var(--muted); }
