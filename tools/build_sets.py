@@ -140,8 +140,8 @@ def main():
         elif c.get("c"): c["kp"] = 48 if set(c["m"]) - {"a"} else min(r[13][1] or c["_st"], 120)   # with meat in it: two days, like the dinners
         elif c["k"] in usual: c["sd"] = usual[c["k"]]
         if c["_st"]:
-            says = [int(x) for x in re.findall(r"(\d+) h\b", STORE.get(c["id"], ""))]
-            if r[13][0] == 2 and r[13][1] >= 48 or c["_st"] < 48 or c["_st"] not in says: errs.append(f"{at}: st{c['_st']}, but the card says {STORE.get(c['id'])!r}, or it needs no st")
+            says = [int(x) * (24 if u == "days" else 1) for x, u in re.findall(r"(\d+) (h|days)\b", STORE.get(c["id"], ""))]
+            if r[13][0] == 2 and r[13][1] >= 48 or c["_st"] < 48 or c["_st"] > max(says, default=0): errs.append(f"{at}: st{c['_st']}, but the card says {STORE.get(c['id'])!r}, or it needs no st")
         elif not c["_kp"] and (r[13][0] != 2 or r[13][1] < 48): errs.append(f"{at}: the card does not keep 48 h")
         if r and set(r[7]) ^ al: print(f"  {c['k']}: allergens card {r[7]} home {sorted(al)}")
         if r and r[8] and not 0.75 < c["nu"][3] / r[8] < 1.33: print(f"  {c['k']}: kcal card {r[8]} home {c['nu'][3]}")
