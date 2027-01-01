@@ -27,7 +27,7 @@ def put(src, art):
 if __name__ == "__main__":
     if sys.argv[1] == "--large":
         os.makedirs(os.path.join(ROOT, "img/dish-l"), exist_ok=True)
-        with Pool() as pool: print(len(pool.map(again, sorted(glob.glob(os.path.join(ROOT, "tools/site-data/home-art/*.webp")) + glob.glob(os.path.join(ROOT, "tools/site-data/card-art/side-*.webp")) + glob.glob(os.path.join(ROOT, "tools/site-data/card-art/[lh]-*.webp"))))), "large drawings")
+        with Pool() as pool: print(len(pool.map(again, sorted(glob.glob(os.path.join(ROOT, "tools/site-data/home-art/*.webp")) + glob.glob(os.path.join(ROOT, "tools/site-data/card-art/[lh]-*.webp"))))), "large drawings")
         sys.exit()
     jobs = []
     for p in sorted(glob.glob(os.path.join(ROOT, "tools/sets/*.txt"))):
