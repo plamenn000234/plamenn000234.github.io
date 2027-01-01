@@ -726,23 +726,23 @@ REF_REDIR = []  # (old lesson address, its module guide), written to _redirects 
 
 # the drawing of each module of the course, by its number
 MOD_ART = dict(zip(range(1, 27), "chef knife fridge pan pasta vegplate egg roast fish sauce soup cake cloche smoker meat terrine platedsweet bread pickle tagine dietplate shaker steamer t-cost canteen celebrate".split()))
-def mod_pic(m):
+def mod_pic(m, size=64, eager=False):
     a = MOD_ART.get(m["n"], "chef"); src = f"/img/tool/{a[2:]}.webp" if a.startswith("t-") else f"/img/dish/{a}.webp"
-    return f'<img src="{src}" alt="" width="64" height="64" loading="lazy" decoding="async">'
+    return f'<img src="{src}" alt="" width="{size}" height="{size}"{"" if eager else ' loading="lazy"'} decoding="async">'
 
 
 # five questions from the tests: [lesson, number of the question in it, how far the answers are turned round (in the data the right one is mostly the second)]
 QUIZ = [("core-temps", 1, 1), ("allergy-orders", 1, 3), ("emulsions", 1, 0), ("steak-salting", 0, 2), ("food-cost", 0, 0)]
-def course_quiz(mods, ctx, n, n_q, buttons):
+def course_quiz(mods, ctx, n_q, picks=QUIZ, head="Try the tests", end="The tests in the app have {q} questions. The ones you miss come back until you know them.", go=("learn", "Open the course")):
     """Try the course before opening it: pass/quiz.js shows one question at a time. Without JavaScript all five stand there with their answers."""
     at = {x["id"]: (m, x) for m in mods.values() for x in m["L"]}; out = ""; e = html.escape
-    for lid, i, turn in QUIZ:
+    for lid, i, turn in picks:
         if lid not in at or len(at[lid][1].get("lq") or []) <= i: continue
         m, x = at[lid]; q, opts, ok = x["lq"][i][:3]; order = [(k + turn) % len(opts) for k in range(len(opts))]
         out += (f'<li class="qz"><h3>{e(q)}</h3><div class="qo">{"".join(f'<button type="button"{" data-ok" if k == ok else ""}>{e(opts[k])}</button>' for k in order)}</div>'
-                f'<div class="qk" role="status"><p><b data-ok="Right." data-no="Not quite.">Answer: {e(opts[ok])}.</b> {e(x["k"])}</p><p class="qf"><button class="btn p qn" type="button">Next question</button><a href="{ctx["app"]}#m-{m["id"]}">Lesson: {e(x["t"])}</a></p></div></li>')
-    return (f'<section class="quiz" aria-labelledby="qh"><div class="qh"><h2 id="qh">Try the tests</h2><span class="qno" data-t="{{n}} of {{m}}"></span></div><ol>{out}</ol>'
-            f'<div class="qend" data-t="{{n}} of {{m}} right" hidden><b></b><p>The tests in the app have {n_q} questions. The ones you miss come back until you know them.</p><div class="acts"><a class="btn p" href="{ctx["app"]}#learn">Open the course</a><button class="btn" type="button">Try again</button></div></div></section>')
+                f'<div class="qk" role="status"><p><b data-ok="Right." data-no="Not quite.">Answer: {e(opts[ok])}.</b> {e(x["k"])}</p><p class="qf"><button class="btn p qn" type="button">Next question</button><a href="{ctx["app"] + "#m-" + m["id"] if picks is QUIZ else "#" + lid}">Lesson: {e(x["t"])}</a></p></div></li>')
+    return (f'<section class="quiz" aria-labelledby="qh"><div class="qh"><h2 id="qh">{e(head)}</h2><span class="qno" data-t="{{n}} of {{m}}"></span></div><ol>{out}</ol>'
+            f'<div class="qend" data-t="{{n}} of {{m}} right" hidden><b></b><p>{end.format(q=n_q)}</p><div class="acts"><a class="btn p" href="{ctx["app"]}#{go[0]}">{go[1]}</a><button class="btn" type="button">Try again</button></div></div></section>')
 
 
 def LEARN_FAQ(n_mod, n_les, n_q):
@@ -895,13 +895,29 @@ def build(ctx):
             tabs += f'<{h}>{e(tb["c"])}</{h}><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
         mist = (f"<{h}>Common mistakes</{h}><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
         tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
-        tool = f'<p><a class="btn p" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"].split(":")[0]}</a></p>' if tk else ""
-        return tabs + mist + tool
+        tool = f'<p><a class="btn" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"].split(":")[0]}</a></p>' if tk else ""
+        return f'<div class="lt2"><div>{tabs}</div><div>{mist}{tool}</div></div>'
+    def lesson_text(x, h, opened=False):
+        """The lesson itself under its tables: what to know, why it works, the steps, one example in numbers, what to check, a task at the station."""
+        li = lambda a: "".join(f"<li>{e(z)}</li>" for z in a)
+        d = x.get("d") or {}; pr = x.get("pr") or {}
+        left = f'<{h}>What to know</{h}><ul class="lpt">{li(x.get("p") or [])}</ul>'
+        if d: left += f'<{h}>Why it works</{h}><p>{e(d["w"])}</p><{h}>Step by step</{h}><ol class="lst">{li(d["s"])}</ol>'
+        right = (f'<div class="lex"><{h}>An example in numbers</{h}><p>{e(d["e"])}</p></div><{h}>Check before you move on</{h}><ul class="lchk">{li(d["c"])}</ul>' if d else "")
+        if pr:
+            cards = [i for i in pr.get("r") or [] if i in recipe_url]
+            right += (f'<{h}>Practice at your station</{h}><p>{e(pr["t"])}</p>' + ("" if d else f'<ul class="lchk">{li(pr["c"])}</ul>')
+                      + (f'<p class="lrc">Cook it from {"a tech card" if len(cards) == 1 else "these tech cards"}:</p><ul class="lcards">' + "".join(f'<li><a href="{recipe_url[i]}">{e(names[i])}</a></li>' for i in cards) + "</ul>" if cards else ""))
+        what = [f'{len(x["p"])} points'] + ([f'{len(d["s"])} steps', "an example in numbers"] if d else []) + (["a practice task"] if pr else [])
+        return f'<details class="lread"{" open" if opened else ""}><summary><b>Read the lesson<span class="vh">: {e(x["t"])}</span></b><span class="note">{", ".join(what)}</span></summary><div class="lcol"><div>{left}</div><div>{right}</div></div></details>'
     lesson_ids = {x["id"] for m in learn["mods"] for x in m["L"]}
+    course = sorted((m for m in learn["mods"] if any(x.get("tb") for x in m["L"])), key=lambda m: m["n"])
+    gslug = lambda m: re.sub(r"[^a-z0-9]+", "-", m["t"].lower().replace("&", "and")).strip("-")
+    level_of = {i: lv["t"].split(" · ")[-1].lower() for lv in learn.get("lv") or [] for i in lv["m"]}
     for m in learn["mods"]:
         ls = [x for x in m["L"] if x.get("tb")]
         if not ls: continue
-        gs = re.sub(r"[^a-z0-9]+", "-", m["t"].lower().replace("&", "and")).strip("-")
+        gs = gslug(m)
         assert gs not in lesson_ids, f"guide address {gs} is also a lesson id"
         gu = f"/reference/{gs}/"
         secs, toc = "", ""
@@ -910,24 +926,35 @@ def build(ctx):
             if x["id"] in REF_KEEP:
                 u = f'/reference/{x["id"]}/'
                 page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
-                     f'<p class="crumb"><a href="/reference/">Reference tables</a> › <a href="{gu}">{e(m["t"])}</a></p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h2")}'
-                     f'<p><a href="{gu}">All {e(m["t"])} tables</a></p>'
-                     f'<div class="cta"><h2>The full lesson and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons(learn="m-" + m["id"])}</div>')
+                     f'<p class="crumb"><a href="/reference/">Reference tables</a> › <a href="{gu}">{e(m["t"])}</a></p><h1>{e(x["t"])}</h1><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h2")}{lesson_text(x, "h3", True)}'
+                     f'<p class="ln"><a href="{gu}">All lessons of {e(m["t"])}</a></p>'
+                     f'<div class="cta"><h2>Take the test in the app</h2><p>The module “{e(m["t"])}” ends with a test and a certificate. Free, works offline.</p>{buttons(learn="m-" + m["id"])}</div>')
                 urls.append(u); ref_at[x["id"]] = u
-                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p><a href="{u}">Tables: {e(caps)}</a></p></section>'
+                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p class="ln"><a href="{u}">Open the lesson: {e(caps[:1].lower() + caps[1:])}</a></p></section>'
             else:
                 REF_REDIR.append((f'/reference/{x["id"]}/', gu)); ref_at[x["id"]] = f'{gu}#{x["id"]}'
-                secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p class="lead">{e(x["k"])}</p>{ref_tables(x, "h3")}</section>'
+                secs += f'<section class="lsn" id="{x["id"]}"><h2>{e(x["t"])}</h2><p class="lkey">{e(x["k"])}</p>{ref_tables(x, "h3")}{lesson_text(x, "h4", x is ls[0])}</section>'
             LESSONS.append((x["t"], ref_at[x["id"]], f'{x["k"]} {caps}'))
             toc += f'<a href="#{x["id"]}">{e(x["t"])}</a>'
         t_ = f'{m["t"]}: reference tables for chefs | Toquebook'
         d_ = (f'{m["t"]} for professional cooks: ' + "; ".join(x["t"] for x in ls) + ". Tables, numbers and common mistakes from the Toquebook course.")[:300]
-        page(gu, t_, d_, f'<p class="crumb"><a href="/reference/">Reference tables</a></p><h1>{e(m["t"])}: reference tables</h1>'
-             f'<p class="lead">The tables, numbers and common mistakes of the module “{e(m["t"])}” of the free Toquebook course: {len(ls)} lessons on one page.</p><nav class="wbar np" aria-label="On this page">{toc}</nav>{secs}'
-             f'<div class="cta"><h2>The full lessons and a test are in the app</h2><p>Module “{e(m["t"])}”: lessons, tables and a test with a certificate. Free, offline.</p>{buttons(learn="m-" + m["id"])}</div>')
+        # five questions of this module, one from each lesson, the right answer never in the same place twice in a row
+        picks = [(x["id"], min(1, len(x["lq"]) - 1), (m["n"] + j * 3) % 4) for j, x in enumerate([x for x in m["L"] if x.get("lq")][:5])]
+        n_bank = len(m["quiz"]) + sum(len(x.get("lq") or []) for x in m["L"])
+        quiz = course_quiz({m["id"]: m}, ctx, n_bank, picks, "Test yourself", "The module has {q} questions in the app, and a test of 15 gives you a certificate.", ("m-" + m["id"], "Take the full test"))
+        k = course.index(m); near = [(w, course[j]) for w, j in (("Previous module", k - 1), ("Next module", k + 1)) if 0 <= j < len(course)]
+        step = '<nav class="mnx np" aria-label="Modules">' + "".join(f'<a href="/reference/{gslug(z)}/">{mod_pic(z)}<small>{w}</small><b>{e(z["t"])}</b></a>' for w, z in near) + "</nav>"
+        mld = {"@context": "https://schema.org", "@type": "LearningResource", "name": m["t"], "url": ctx["base"] + gu, "inLanguage": "en", "isAccessibleForFree": True, "learningResourceType": "Lesson",
+               "educationalLevel": level_of.get(m["id"], "").capitalize(), "teaches": [x["t"] for x in ls], "isPartOf": {"@type": "Course", "name": "Professional cooking course, from commis to sous chef", "url": ctx["base"] + "/learn/"},
+               "provider": {"@type": "Organization", "name": "Toquebook", "url": ctx["base"] + "/"}}
+        page(gu, t_, d_, f'<p class="crumb"><a href="/learn/">Free cooking course</a> › <a href="/reference/">Reference tables</a></p><div class="mhd"><div><h1>{e(m["t"])}: lessons and reference tables</h1>'
+             f'<p class="lead">Module {m["n"]} of the free Toquebook course, {level_of.get(m["id"], "")} level: {len(ls)} lessons with their tables, steps and common mistakes.</p>'
+             f'<div class="acts np"><a class="btn p" href="{ctx["app"]}#m-{m["id"]}">Take the test in the app</a><button class="btn" type="button" onclick="print()">Print the module</button></div></div>{mod_pic(m, 200, True)}</div>'
+             f'<nav class="wbar np" aria-label="On this page">{toc}</nav>{secs}{quiz}{step}'
+             f'<div class="cta"><h2>Learn it at your station</h2><p>In the app the lessons work offline, the questions you miss come back, and the test gives you a certificate. Free, no account.</p>{buttons(learn="m-" + m["id"])}</div><script src="/quiz.js" defer></script>', mld)
         urls.append(gu)
         items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls)
-        idx += f'<section class="tfs"><details class="lmod"{"" if idx else " open"}><summary><h2>{e(m["t"])}</h2><span class="note">{len(ls)} table{"" if len(ls) == 1 else "s"}</span></summary><ul><li><a href="{gu}"><b>All on one page</b><small>{e(m["t"])}: every table, to read or print</small></a></li>{items}</ul></details></section>'
+        idx += f'<section class="tfs"><details class="lmod"{"" if idx else " open"}><summary>{mod_pic(m)}<h2>{e(m["t"])}</h2><span class="note">{len(ls)} table{"" if len(ls) == 1 else "s"}</span></summary><ul><li><a href="{gu}"><b>The whole module on one page</b><small>Tables and lessons, to read or print</small></a></li>{items}</ul></details></section>'
     page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
          f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><div data-tf>{idx}</div>')
     urls.append("/reference/")
@@ -948,10 +975,10 @@ def build(ctx):
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary>{mod_pic(m)}<h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul><p><a href="{ctx["app"]}#m-{m["id"]}">Read the lessons and take the test<span class="vh"> of module {m["n"]}</span></a></p></details>'
+            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary>{mod_pic(m)}<h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul><p class="ln">{f'<a href="/reference/{gslug(m)}/">Read the module<span class="vh"> {m["n"]}</span></a>' if m in course else ""}<a href="{ctx["app"]}#m-{m["id"]}">Take the test<span class="vh"> of module {m["n"]}</span></a></p></details>'
         prog += "</section>"
     faq = LEARN_FAQ(len(learn["mods"]), n_les, n_q)
-    quiz = course_quiz(mods, ctx, len(QUIZ), n_q, buttons)
+    quiz = course_quiz(mods, ctx, n_q)
     one = next(x for m in learn["mods"] for x in m["L"] if x["id"] == "standard-cuts"); om = next(m for m in learn["mods"] if one in m["L"])
     tab = lambda t: f'<h3>{e(t["c"])}</h3><div class="tw"><table class="rt"><thead><tr>{"".join(f"<th>{e(h)}</th>" for h in t["h"])}</tr></thead><tbody>{"".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r_) + "</tr>" for r_ in t["r"])}</tbody></table></div>'
     sample = (f'<section class="less"><h2>One lesson in full: {e(one["t"].lower())}</h2><p class="lkey">{e(one["k"])}</p><div class="lt2">{"".join(f"<div>{tab(t)}</div>" for t in one["tb"])}</div>'
