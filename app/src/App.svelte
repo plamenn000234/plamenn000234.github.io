@@ -18,7 +18,7 @@
   import Recipe from "./screens/Recipe.svelte";
   import Tour from "./ui/Tour.svelte";
   import { tour } from "./core/tour.svelte";
-  import Lazy from "./ui/Lazy.svelte";
+  import Lazy, { warm } from "./ui/Lazy.svelte";
   import { router } from "./core/router.svelte";
   import { who } from "./core/who.svelte";
   const L = {
@@ -74,7 +74,7 @@
   import { track, cloud } from "./core/cloud.svelte";
   import { toast } from "./core/ui.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
-  load().then(() => { moveMerged(); ready = true; setTimeout(autoOffline, 20e3); if (window.ChefsheetApp?.widget) import("./core/widgetSend").then((m) => m.startWidget()).catch(() => {}); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
+  load().then(() => { moveMerged(); ready = true; setTimeout(() => warm(who.home ? [L.Week, L.HomeDish, L.Dinners, L.SetPage, L.Session, L.HomeToday] : [L.Learn, L.Cook, L.Prep, L.Lesson]), 1500); setTimeout(autoOffline, 20e3); if (window.ChefsheetApp?.widget) import("./core/widgetSend").then((m) => m.startWidget()).catch(() => {}); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
   // A screen that reads the part after "?" once, when it opens, is opened again when that part changes: a link to a dish that is
   // already on the screen, for 6 people instead of 3, used to do nothing. Week, Cook and a set follow the address by themselves.

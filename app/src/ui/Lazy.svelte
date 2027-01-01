@@ -2,6 +2,13 @@
   import type { Component } from "svelte";
   type Loader = () => Promise<{ default: Component<any> }>;
   const done = new Map<Loader, Component<any>>();
+  /** Reads the code of the next likely screens one by one while the phone is idle, so the first tap on a tab opens the screen at once. */
+  export async function warm(list: Loader[]) {
+    for (const l of list) {
+      await new Promise<void>((ok) => ("requestIdleCallback" in window ? requestIdleCallback(() => ok(), { timeout: 4000 }) : setTimeout(ok, 400)));
+      if (!done.has(l)) await l().then((m) => done.set(l, m.default)).catch(() => {});
+    }
+  }
 </script>
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";

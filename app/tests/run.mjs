@@ -2263,6 +2263,14 @@ await test("no second question: one tap clears or replaces, Undo brings it all b
   await p.goto(BASE + "#r-uX"); await p.waitForSelector("h1:has-text('Our soup')"); assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("the first tap on a tab opens its screen at once, never an empty page", async () => {
+  for (const [role, tab] of [["home", "#week"], ["cook", "#learn"]]) {
+    const p = await page({ init: (r) => localStorage.setItem("bb-role", JSON.stringify(r)), arg: role }); await p.goto(BASE); await ready(p); await p.waitForTimeout(4000);
+    const empty = await p.evaluate((t) => new Promise((ok) => { const m = document.querySelector("main"), old = m.querySelector("h1"); let n = 0; new MutationObserver(() => { if (!m.innerText.trim()) n++; const h = m.querySelector("h1"); if (h && h !== old) ok(n); }).observe(m, { childList: true, subtree: true }); document.querySelector(`nav.tabs.bottom a[href="${t}"]`).click(); setTimeout(() => ok("never"), 8000); }), tab);
+    assert(empty === 0, `${role} ${tab}: empty ${empty}`); await p.context().close();
+  }
+});
+
 await test("the tab bar keeps every word in its own place, in Spanish and with big letters", async () => {
   for (const vp of [{ width: 360, height: 740 }, { width: 320, height: 640 }, { width: 740, height: 360 }]) {
     const p = await page({ vp, init: () => { localStorage.setItem("cs-lang", "es"); localStorage.setItem("bb-role", '"chef"'); } }); await p.goto(BASE + "#recipes"); await ready(p);
