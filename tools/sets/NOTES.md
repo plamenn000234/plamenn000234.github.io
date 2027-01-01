@@ -312,3 +312,11 @@ with published professional recipes and arithmetic. Nobody cooked them, so the r
 - saltimbocca: 150 g of chicken a head, the card has 208 g; stock in the sauce (9).
 - dandan: no ya cai (mustard greens, 10) and no wine; rice vinegar for black vinegar.
 - tunanicoise: canned tuna for seared fresh tuna; eggs boiled until firm.
+
+## Check of the other dishes, 02.01.2027
+
+All 241 older dinners, breakfasts, sweets, snacks and sides read again at the desk: amounts, times, order of the steps, core temperatures, keeping. Nobody cooked them for this. Times and temperatures stay. Changed:
+
+- Too much salt once the salt of the stock is counted (bought stock has about 8 g a litre). onionsoup 6 to 3 g, lentilbacon 3 to 1.5 g, ribollita 5 to 3 g, chickenbarley 5 to 3 g, navarin 9 to 6 g, giouvetsi 6 to 5 g, each for four. chickennoodle has 1 litre of stock and 400 ml of water for 1.4 litres of stock and 3 g of salt for 4, beefbarley 1 litre of stock and 500 ml of water for 1.5 litres. They were at 3 to 4 g a portion and are now at about 2.5.
+- carrotmuffins: 2 g of baking soda for 75 g of flour tastes of soap, there is little acid in it. Now 1 g of soda and 3 g of baking powder.
+- The same weight has the same spoon everywhere: 5 g of salt is ¾ tsp, 8 g is 1¼ tsp, 5 g of baking powder is 1¼ tsp.
