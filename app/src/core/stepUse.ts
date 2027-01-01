@@ -1,7 +1,7 @@
 // Which ingredients a step of the method uses, so cook mode shows their grams beside the words. The cards write the way
 // cooks talk ("season the lamb", "add the oil"), so after the plain names come the usual words for salt, oil, spices and
 // herbs. What no step names is never lost: it stands on the first step of its part as `rest`. Pure, so it is unit-tested.
-import { partsOf } from "./stepPart";
+import { partsOf } from "./stepPart.ts";
 export type Comp = [name: string, notes: string[], items: [name: string, grams: number | string][], steps: string[]];
 export interface Use { key: string; full: string; n: string; q: number; many: boolean; /** weighed already in this step (counted from 0 over the whole card), -1 = weighed here */ from: number }
 
