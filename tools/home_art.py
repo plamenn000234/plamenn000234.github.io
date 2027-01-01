@@ -2,6 +2,7 @@
 small one: img/dish/<art>.webp. The build makes the big picture (/img/big/, 520 px) and the three pictures for Google's
 recipe results (/img/rich/, see rich_images.py) from the master, so the repository keeps one file per dish."""
 import json, os, shutil, sys
+from concurrent.futures import ThreadPoolExecutor
 
 DIR = "tools/site-data/home-art"
 name = lambda f: f[:-5]
@@ -21,8 +22,9 @@ def build(root, out):
     try: from PIL import Image
     except ImportError: return names
     from rich_images import SIZES, place
-    for n in names:
+    def make(n):
         im = Image.open(os.path.join(src, n + ".webp")).convert("RGBA"); k = 520 / im.width
         im.resize((520, round(im.height * k)), Image.LANCZOS).save(os.path.join(out, "img/big", n + ".webp"), "WEBP", quality=72, method=4)
         for s, (w, h) in SIZES.items(): place(im, w, h).save(os.path.join(out, "img/rich", f"{n}-{s}.jpg"), quality=78)
+    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(make, names))
     return names

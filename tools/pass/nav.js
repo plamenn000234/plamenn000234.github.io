@@ -160,6 +160,12 @@
     });
   });
 
+  // the footer on a phone: five names, each opens its links
+  if (matchMedia("(max-width:620px)").matches) D.querySelectorAll(".fg h2.ft").forEach(function (h) {
+    var b = D.createElement("button"); b.type = "button"; b.className = "ftb"; b.textContent = h.textContent; b.setAttribute("aria-expanded", "false"); h.replaceChildren(b);
+    h.closest(".fg").classList.add("fo"); b.onclick = function () { b.setAttribute("aria-expanded", h.parentNode.classList.toggle("on")); };
+  });
+
   // a long page: the bar with its parts stays under the header and marks the part on screen
   var bar = D.querySelector(".wbar"), raf = 0, on = null; if (!bar) return;
   var parts = [].map.call(bar.children, function (a) { return { a: a, x: D.getElementById(a.hash.slice(1)) }; });
