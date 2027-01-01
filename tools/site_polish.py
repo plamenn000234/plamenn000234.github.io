@@ -98,19 +98,27 @@ _SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=[−-]?\d)")
 _UNIT = re.compile(r"(\d)[ ](°C|°F|°|h|min|sec|s|g|kg|ml|l|cl|dl|cm|mm|%|pcs|portions?)(?![\w])")
 
 
+_HMIN = re.compile("(\\d\u00a0h) (?=\\d+\u00a0min)")
+_RANGE = re.compile(r"(?<=\d)–(?=\d)")
+
+
 def units_nbsp(text):
-    """'4 °C' -> '4 °C': the number, its unit and a "<" or "≥" in front never break across lines."""
-    return _SIGN.sub(lambda m: m.group(1) + " ", _UNIT.sub(lambda m: m.group(1) + " " + m.group(2), text))
+    """'4 °C' -> '4\u00a0°C': the number, its unit and a "<" or "≥" in front never break across lines, nor does "1 h 35 min"."""
+    text = _SIGN.sub(lambda m: m.group(1) + "\u00a0", _UNIT.sub(lambda m: m.group(1) + "\u00a0" + m.group(2), text))
+    return _HMIN.sub(lambda m: m.group(1) + "\u00a0", text)
 
 
 _TEXT = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>|[^<]*\d [^<]*", re.S)
 
 
+_SPAN = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>|[^<]*\d–\d[^<]*", re.S)
 _SHORT = re.compile(r"<td>(?=[^<]{1,9}</td>)(?=[−-]?\d)")
 
 
-def units_page(html):
-    """units_nbsp() for the text of a whole page: tables, notes and leads. A short number cell ("48–50 °C") stays on one line."""
+def units_page(html, ranges=False):
+    """units_nbsp() for the text of a whole page: tables, notes and leads. A short number cell ("48–50 °C") stays on one line.
+    ranges: "25–35" stays whole too; not for recipes, where scripts read the temperatures and times from the text."""
+    if ranges: return _SPAN.sub(lambda m: m.group(0) if m.group(0)[0] == "<" else _RANGE.sub("–\u2060", m.group(0)), units_page(html))
     return _TEXT.sub(lambda m: m.group(0) if m.group(0)[0] == "<" else units_nbsp(m.group(0)), _SHORT.sub('<td class="nw">', html))
 
 

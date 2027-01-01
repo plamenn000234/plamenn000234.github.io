@@ -147,7 +147,7 @@ HT = {
                kit="Rezepturen für deine eigene Karte?", kitp="Schick deine Karte und bekomme professionelle Rezepturen mit Wareneinsatz und Allergenen. Die ersten 5 sind kostenlos."),
 }
 NUM = {"home": (2, 4, 6, 8), "pro": (20, 40, 80, 200)}
-TOOL_PIC = {"cost": "cost", "scale": "yield", "trim": "ratios", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}
+TOOL_PIC = X.TOOL_PIC
 SHELF = {  # one or two words under a tool on the shelf
     "en": dict(cost="Food cost", scale="Recipe scaler", trim="Gross and net", conv="Units", pans="Pans and trays", salt="Brine and salt", done="Doneness", lam="Lamination", bak="Baker's %", cool="Cooling", **{"yield": "Cooking yield"}),
     "es": dict(cost="Escandallo", scale="Escalar recetas", trim="Bruto y neto", conv="Unidades", pans="Bandejas GN", salt="Salmueras", done="Punto de cocción", lam="Laminado", bak="% panadero", cool="Enfriamiento", **{"yield": "Rendimiento"}),

@@ -343,6 +343,7 @@ C_TXT.update({
 LAM_P = [(3, 0, 30), (1, 1, 30), (3, 0, 35), (6, 0, 60), (0, 4, 60)]  # single folds, double folds, butter % of the dough base
 COOL_P = [[[21, 120], [5, 360]], [[3, 90]], [[10, 120]]]  # [target °C, minutes after cooking ended]
 
+TOOL_PIC = {"cost": "cost", "scale": "yield", "trim": "ratios", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}  # the drawing of each calculator
 C_ORDER = ["cost", "scale", "trim", "yield", "conv", "pans", "salt", "done", "lam", "bak", "cool"]
 TOOL_ICON = {"cost": "cost", "scale": "ratios", "trim": "yield", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}
 TOOL_GROUPS = {"en": [("Cost and price", ["cost"]), ("Ordering and yield", ["scale", "trim", "yield"]), ("Cooking", ["done", "salt"]), ("Pastry and bakery", ["lam", "bak"]), ("Food safety", ["cool"]), ("Units and pans", ["conv", "pans"])],
@@ -812,7 +813,7 @@ def build(ctx):
         cards = ""
         for k in C_ORDER:
             T = C_TXT[k][lang]
-            others = "".join(f'<li><a href="{calc_url[o][lang]}">{C_TXT[o][lang]["h1"].split(":")[0]}</a></li>' for o in C_ORDER if o != k)
+            others = "".join(f'<li><a href="{calc_url[o][lang]}"><img src="/img/tool/{TOOL_PIC[o]}.webp" alt="" width="44" height="44" loading="lazy" decoding="async">{C_TXT[o][lang]["h1"].split(":")[0]}</a></li>' for o in C_ORDER if o != k)
             fz = '' if k == "done" else '<span class="fgo" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" decoding="async"></span>'
             body = f'<p class="crumb"><a href="{sp("tools", lang)}">{sn("tools", lang)}</a></p><div class="ch"><div><h1>{T["h1"]}</h1><p class="lead">{T["lead"]}</p></div><div class="chs"><img src="/img/big/t-{TOOL_ICON[k]}.webp" alt="" width="384" height="384" decoding="async">{fz}</div></div><div class="cl"><div class="clm">{calc_body(k, lang, learn, e)}' \
                    f'<p class="note">{T["note"]}</p>{app_link(k, lang)}{ref_table(k, lang)}{TG.html(k, lang, e)}{FQ.faq_html(k, lang, e)}{guide_read(k, lang)}<div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_line"]}</p>{buttons(lang=lang, medium="tool", campaign=C_TXT[k]["en"]["slug"])}</div></div>' \

@@ -749,7 +749,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
     # engraved icons carry their content hash: a phone that cached an older picture (max-age 1 day) gets the new one at once
     body = P.mark_arrow_links(body).replace('src="/fuego/fuego.webp"', FUEGO_SRCSET)
-    if "/r/" not in path: body = P.stack_tables(P.units_page(body))  # a tech card does it for its steps and storage
+    if "/r/" not in path: body = P.stack_tables(P.units_page(body, not re.search(r"meal-prep|52-", path)))  # a tech card does it for its steps and storage
     html_ = ONE_RE.sub(lambda m: "1 " + ONE[m.group(1)], img_v(head + body + foot))
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
