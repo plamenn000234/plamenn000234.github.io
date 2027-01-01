@@ -1017,7 +1017,7 @@ def main():
     V["js"] = h(SCALE_JS.encode())
 
     # from the app's own rules (tools/card_extras.mjs): the ingredients of each step and the cards that are close
-    EX = dict(u={}, h={}, s={})
+    EX = dict(u={}, h={}, s={}, k={})
     try: EX = json.loads(subprocess.run(["node", "--no-warnings", os.path.join(ROOT, "tools/card_extras.mjs")], capture_output=True, check=True, text=True).stdout)
     except (OSError, subprocess.CalledProcessError) as x:
         if os.environ.get("CI"): raise
@@ -1109,6 +1109,10 @@ def main():
         return PICS[a[0]]
 
     NI_ = noindex_cards([a for a in rows if a[0] in recipe_url], details)  # no links from a card to second copies
+    wanted = {n for l in KNOWN.values() for n in l}
+    def fame(a):
+        """Lower = better known: the name of the dish (app/src/core/known.ts), then the cards Google shows."""
+        return 1000 - 200 * max(EX["k"].get(a[0], 0), 4 if short(a[1]) in wanted else 0) - (150 - POP[a[0]] // 4 if a[0] in POP else 0) + (60 if a[0] in NO_DEMAND else 0)
     def recipe_page(a, lang):
         rid, name, fi, sub, N, pg, pu, algs, kcal, also, lines, diet = a[:12]
         R = RW[lang]; tx = ES.get(rid) if lang == "es" else None
@@ -1210,13 +1214,14 @@ def main():
         ld["keywords"] = ", ".join(kw)
         if diet: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
-        pool.sort(key=lambda b: (b[3] != sub, POP.get(b[0], 9999)))  # 11: a main course is followed by mains, not soups; 15.12: the cards Google already shows first
+        pool.sort(key=lambda b: (b[3] != sub, fame(b)))  # 11: a main course is followed by mains, not soups; 15.12: the cards Google already shows first
         pool = pool[:8]; dn = dupnames(pool, lang)
         rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(nlab(b, lang))}{", " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool)
         # the dish next to this one by what is in it, with its drawing; the names below are the same collection
         near = [BYID[x] for x in EX["s"].get(rid, []) if x in BYID and x in recipe_url and (lang != "es" or x in ES) and x not in NI_]
         seen_p = {}; near = [b for b in near if seen_p.setdefault(pic_of(b), []).append(b) or len(seen_p[pic_of(b)]) < 3][:6]  # no column of the same drawing
         pool = [b for b in pool if b not in near]
+        allc = f'<p class="allc"><a href="{cpath(fi, lang)}">{dict(en="All", es="Todas:")[lang]} {len(by_folder[fi]) if lang == "en" else ""} {e(fname)}</a></p>'.replace("  ", " ")
         nearh = "".join(f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>{e(short(name_of(b, lang)))}</b><small>{e(", ".join(x for x in (split_name(name_of(b, lang))[1].replace(" · ", ", "), f"{b[8]} kcal" if b[8] else "") if x))}</small></span></a></li>' for b in near)
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
         # tech cards this one refers to ("see the Pâte Sucrée tech card")
@@ -1260,7 +1265,7 @@ def main():
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 {SE.HR.from_card(rid, lang, slug, ROOT)}<div class="fact"><div><h2 id="alg">{R["allergens"]}</h2>{alg_html}</div><div>{nut.replace("<h2>", '<h2 id="nut">', 1)}</div></div>
 {note_html}<div class="np">{f'<h2>{dict(en="Close to this dish", es="Platos parecidos")[lang]}</h2><ul class="dsh">{nearh}</ul>' if nearh else ""}{calc}
-{f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}</div>
+{f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>{allc}' if rel else ''}</div>
 <script src="/s.js" defer></script><script src="/cook.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
         og = None
@@ -1307,6 +1312,19 @@ def main():
     def what(b, lang, dn):
         """What the dish is, in a few words: "Bourdeto" alone says nothing to a cook who is not from Corfu."""
         return dsub(b, lang, dn) or next((e(x.strip()) + ", " for x in split_name(name_of(b, lang))[1].split(" · ") if len(x) > 3 and not x[0].isdigit() and x.strip().lower() not in ("vegan", "vegetarian", "vegano", "vegetariano")), "")
+    def start_with(lst, lang, fi):
+        """Six dishes of a long collection that most people know, each with its own drawing; the full list below is by section and alphabet."""
+        out, pics, seen = [], [], set()
+        best = sorted(lst, key=lambda b: (b[0] in NI_, fame(b) + (0 if b[2] == fi else 250 if CGROUP.get(folders[fi][0]) == "cuisine" else 1000), len(short(name_of(b, lang)))))
+        for twice in (1, 2, 3):  # a bar or a bakery has few kinds of drawing: then two or three dishes may share one
+            for b in best:
+                n_ = short(name_of(b, lang)); w_ = {x for x in re.findall(r"[^\W\d_]{3,}", n_.lower())} - {"with", "and", "the", "sauce"}
+                if len(out) == 6: break
+                if b in out or len(n_) > 32 or pics.count(pic_of(b)) >= twice or (w_ & seen and twice < 3): continue
+                pics.append(pic_of(b)); seen |= w_; out.append(b)
+        if len(out) < 6: return ""
+        return (f'<section class="fst np"><h2>{dict(en="Start with these", es="Para empezar")[lang]}</h2><ul>' + "".join(
+            f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" srcset="/img/dish/{pic_of(b)}.webp 192w, /img/big/{pic_of(b)}.webp 520w" sizes="(max-width:620px) 96px, 132px" alt="" width="132" height="132" decoding="async"><b>{e(short(name_of(b, lang)))}</b></a></li>' for b in out) + "</ul></section>")
     def sec_pic(lst):
         """The drawing most cards of a section share."""
         ps = [pic_of(b) for b in lst]
@@ -1337,7 +1355,7 @@ def main():
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
             if lang == "es": NOINDEX.add(cpath(fi, lang))  # 21.12: a Spanish collection is a bare list (~90 words), out of the index until it has its own text
             page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
-                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{c_h1}</h1><p class="lead">{c_lead}</p>{lib_link(fname, lang)}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
+                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{c_h1}</h1><p class="lead">{c_lead}</p>{lib_link(fname, lang)}{start_with(lst, lang, fi) if len(lst) > 24 else ""}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
             urls.append(cpath(fi, lang))
             ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]
@@ -1566,11 +1584,10 @@ def main():
     yr, wk = PS.Y.load(ROOT, hsets)["north"], {}
     for i_, sid in enumerate(yr):
         for lg in ("en", "es"): wk.setdefault(SE.PATH[lg] + sid + "/", []).append(i_ + 1)
-    wanted = {n for l in KNOWN.values() for n in l}
     cards_ = {}
     for a in rows:
         if a[0] not in recipe_url: continue
-        at_ = (pic_of(a), (a[0] in NO_DEMAND, POP.get(a[0], 500 if short(a[1]) in wanted else 999)))
+        at_ = (pic_of(a), (a[0] in NI_, fame(a)))
         cards_[recipe_url[a[0]]] = at_
         if a[0] in es_url: cards_[es_url[a[0]]] = at_
     site_find.build(OUT, wk, X.LESSONS, cards_)

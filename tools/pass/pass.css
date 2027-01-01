@@ -385,3 +385,9 @@ main :is(a,button,input,select,summary){scroll-margin:72px 0 24px}
 @media(max-width:620px){.lsh{display:block}.lsh img{float:right;width:88px;height:88px;margin:-8px -4px 0 8px}}
 @media(prefers-color-scheme:dark){.lsh img,.ll img{mix-blend-mode:normal;filter:brightness(.94)}}
 @media print{.lsh img{width:18mm;height:18mm}.lsh h2{font-size:16pt}.lsh .lkey{font-size:11pt}}
+/* /c/…/: six known dishes before the whole list */
+.fst{margin:30px 0 8px}.fst h2{margin:0 0 14px}.fst ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 28px}.fst li{margin:0}.fst a{display:block;height:100%;color:var(--ink);text-decoration:none;text-align:center;padding:6px 0 10px}.fst img{display:block;width:100%;max-width:132px;height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 8px;mix-blend-mode:multiply}.fst b{display:block;font:600 16px/1.25 Plex,sans-serif;text-wrap:balance;overflow-wrap:anywhere}.fst a:hover b{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){.fst ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}.fst img{max-width:96px}.fst b{font-size:15px}}
+@media(prefers-color-scheme:dark){.fst img{mix-blend-mode:normal;filter:brightness(.94)}}
+main:has(#cf:not(:placeholder-shown)) .fst{display:none}
+.allc{margin:14px 0 0}.allc a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
