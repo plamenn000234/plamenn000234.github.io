@@ -38,8 +38,8 @@ class Poster:
     def pic(self, name, w, h):
         """The drawing, trimmed to its pixels, in a box of w x h."""
         if name not in self.pics:
-            own = os.path.join(self.dir, "../home-art", name + ".webp")  # a home dish: the master is transparent
-            if os.path.exists(own): a = Image.open(own).convert("RGBA"); p = Image.new("RGB", a.size, PAPER); p.paste(a, (0, 0), a)
+            own = next((f for d_ in ("card-art", "home-art") if os.path.exists(f := os.path.join(self.dir, "..", d_, name + ".webp"))), None)  # the master is transparent
+            if own: a = Image.open(own).convert("RGBA"); p = Image.new("RGB", a.size, PAPER); p.paste(a, (0, 0), a)
             else: p = Image.open(os.path.join(self.dir, name + "-1x1.jpg")).convert("RGB")
             box = ImageChops.difference(p, Image.new("RGB", p.size, PAPER)).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()
             self.pics[name] = p.crop(box)

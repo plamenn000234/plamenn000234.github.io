@@ -973,9 +973,9 @@ def build(ctx):
         prog += f'<section class="tfs"><h2>{e(lv["t"].replace(" · ", ": "))}</h2><p>{e(lv["k"])}</p>'
         for m in ms:
             def lesson_li(x):
-                b = f'<b>{e(x["t"])}</b>'
+                b = f'<b>{e(x["t"])}</b>'; im = LK.ART["lessons"].get(x["id"])
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
-                return f'<li>{b}<small>{e(x["k"])}</small></li>'
+                return f'<li{' class="ll"' if im else ""}>{LK.small_pic(im, 72) if im else ""}{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
             prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary>{mod_pic(m)}<h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul><p class="ln">{f'<a href="/reference/{gslug(m)}/">Read the module<span class="vh"> {m["n"]}</span></a>' if m in course else ""}<a href="{ctx["app"]}#m-{m["id"]}">Take the test<span class="vh"> of module {m["n"]}</span></a></p></details>'
         prog += "</section>"

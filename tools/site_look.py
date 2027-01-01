@@ -353,7 +353,7 @@ box-shadow:0 1px 0 rgba(28,27,24,.06),0 12px 26px -16px rgba(28,27,24,.45);
 .rh::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle at 6px 8px,transparent 5px,var(--ticket) 5.5px) 0 0/12px 8px repeat-x}
 .rh .ser{border-bottom:1px dashed var(--t-rule);padding-bottom:10px;margin-bottom:4px;color:#5A5F66}
 .rh h1{font-size:clamp(34px,5vw,50px)}
-.rh .rhi{background:#EEF0F2;border-radius:50%;padding:8px;filter:none}
+.rh .rhi{background:none;border-radius:0;padding:0;filter:none;mix-blend-mode:multiply;align-self:center}
 /* allergens: one strip, the EU number and the word, a warning colour that is not the brand orange */
 span.chip.al{background:transparent;border:0;color:var(--alg);box-shadow:inset 0 0 0 1.5px var(--alg);border-radius:4px;padding:3px 10px;font-weight:600}
 span.chip.al b{font:700 12px var(--num);margin-right:3px}
