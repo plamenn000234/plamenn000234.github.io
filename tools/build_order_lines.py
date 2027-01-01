@@ -13,6 +13,7 @@ Usage: python3 tools/build_order_lines.py [--dry]
 """
 import json, glob, re, sys, unicodedata, collections
 from product_units import NOT_BOUGHT, wanted
+from index_file import write_index
 
 DRY = "--dry" in sys.argv
 D = json.load(open("index.json", encoding="utf-8"))
@@ -176,6 +177,5 @@ print("new products:", len(added))
 for k, i in list(added.items()):
     print("  ", P[i][0], "|", D["sections"][P[i][1]], "|", P[i][2])
 if not DRY:
-    with open("index.json", "w", encoding="utf-8") as f:
-        json.dump(D, f, ensure_ascii=False, separators=(",", ":"))
+    write_index(D)
     print("index.json written")
