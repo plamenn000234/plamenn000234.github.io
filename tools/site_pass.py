@@ -138,7 +138,7 @@ HT = {
                lib="La biblioteca", libp="{n} fichas técnicas en español, abiertas para todos. Busca por plato, producto o cocina.", libs="Buscar entre {n} fichas", liba="Todas las colecciones", libg=[("Cocinas", "cuisine"), ("Platos", "dish"), ("Pastelería y pan", "pastry"), ("Eventos", "event")],
                app="Llévala a los fogones", appp="La app gratis ajusta la receta, escribe una sola lista de la compra o de pedido y canta los pasos con temporizadores. Funciona sin conexión.", appi=("La app: una semana de cenas", "La app: la lista de la compra"),
                kit="¿Necesitas fichas para tu carta?", kitp="Envía tu carta y recibe fichas técnicas profesionales, con escandallo y alérgenos. Las 5 primeras son gratis."),
-    "de": dict(h1="Rezepturen in Gramm, von zwanzig bis zweihundert Gästen", q="Für wie viele kochst du?", pro="",
+    "de": dict(h1="Rezepturen in Gramm, für zwanzig bis zweihundert Gäste", q="Für wie viele kochst du?", pro="",
                ph="{n} Rezepturen, die deinen Gästen folgen", pp="Gramm, Temperaturen, HACCP-Punkte und 14 Allergene auf jeder Karte. Ändere die Zahl, und jede Zeile folgt. Die Rezepturen sind auf Englisch.", browse="Rezepturen ansehen", event="Event planen",
                ban="Ein Event für <span class=\"np2\">80</span>", banp="Menüs mit Mengen, Bestellliste und Produktionsplan nach Tagen (Englisch).", bl=[("Hochzeitsbankett", "/plan/wedding-banquet-120-guests/"), ("Buffet", "/plan/buffet-dinner-100-guests/"), ("Canapé-Empfang", "/plan/canape-reception-100-guests/"), ("Alle Event-Planer", "/plan/")],
                cal="Nachrechnen", calp="Küchenrechner, die sofort offen sind, ohne Anmeldung.",

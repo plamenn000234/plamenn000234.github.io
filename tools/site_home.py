@@ -105,8 +105,8 @@ def from_card(rid, lang, slug, root):
     d = HOME.get(rid)
     if not d: return ""
     n = html.escape(d["n"][0 if lang == "en" else 1]); u = address({"slug": slug}, d, lang)
-    return (f'<p>Cooking at home? <a href="{u}">{n} for 4 in plain words</a>, with spoons and how long it keeps.</p>' if lang == "en"
-            else f'<p>¿Cocinas en casa? <a href="{u}">{n} para 4 en palabras sencillas</a>, con cucharadas y cuánto aguanta.</p>')
+    return (f'<p class="ath np">Cooking at home? <a href="{u}">{n} for 4, in plain words</a></p>' if lang == "en"
+            else f'<p class="ath np">¿Cocinas en casa? <a href="{u}">{n} para 4, en palabras sencillas</a></p>')
 
 
 FT = {"en": dict(ph="What is in the fridge?", lab="Search by food", st="{n} of {a}", no="Nothing fits all of that. Take one filter off.", clr="Clear",
