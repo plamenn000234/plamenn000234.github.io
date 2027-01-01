@@ -32,6 +32,12 @@ const more = Object.entries(D.r).filter(([id]) => !inSet.has(id)).map(([id, x]) 
 writeFileSync("tools/site-data/home-more.json", "[\n" + more.map((s) => JSON.stringify(s)).join(",\n") + "\n]\n");
 console.log("tools/site-data/home-more.json:", more.length, "dishes outside the sets");
 
+// "I don't have it": what to use in place of a product (core/subs.ts), the same table as in the app
+const sb = await build({ entryPoints: ["app/src/core/subs.ts"], bundle: true, write: false, format: "esm", platform: "node", plugins: [stub2], logLevel: "error" });
+const SB = await import("data:text/javascript;base64," + Buffer.from(sb.outputFiles[0].text).toString("base64"));
+writeFileSync("tools/site-data/subs.json", "[\n" + SB.SUBS.map((x) => JSON.stringify({ re: x.re.source, n: x.n, o: x.o })).join(",\n") + "\n]\n");
+console.log("tools/site-data/subs.json:", SB.SUBS.length, "products with a stand-in");
+
 // Kitchen words in plain words (GN, combi, deglaze): the same list the app shows to home cooks (core/plain.ts)
 const pw = await build({ stdin: { contents: 'export { PLAIN } from "./app/src/core/plain.ts"; export { ES } from "./app/src/core/es.ts";', resolveDir: "." }, bundle: true, write: false, format: "esm", platform: "node", plugins: [stub2], logLevel: "error" });
 const PW = await import("data:text/javascript;base64," + Buffer.from(pw.outputFiles[0].text).toString("base64"));
