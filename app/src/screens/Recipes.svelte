@@ -202,10 +202,10 @@
     <section class="sec"><div class="sec-h"><h2>{tx("What dish")}</h2></div>
       <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="88" height="88" loading="lazy" /><span><b>{tx(COURSES[i][0])}</b><small>{nf(n)}</small></span></a>{/each}</div>
     </section>
-    {#each groups as [g, ids]}
+    {#each groups as [g, ids]}{#if ids.some((i) => folderCount[i])}
       <section class="sec"><div class="sec-h"><h2>{tx(g)}</h2><small class="muted">{ids.length}</small></div>
         <div class="rack">{#each ids as i}<a class="coll" href="#c-{D.folders[i][1]}"><img src={dishImg(folderStyle(i)[1])} alt="" width="72" height="72" loading="lazy" /><span><b>{tx(D.folders[i][0])}</b><small>{folderCount[i]} {tx(folderCount[i] === 1 ? "recipe" : "recipes")}</small></span></a>{/each}</div>
-      </section>
+      </section>{/if}
     {/each}
     <section class="sec card pad off"><div><b>{tx("Use it without internet")}</b><p class="note">{tx("Save every recipe collection on this phone, so recipes open in a basement kitchen or on a plane.")}</p></div><Button icon="check" onclick={saveOffline}>{tx("Save all recipes")}</Button></section>
   {/if}
@@ -255,7 +255,7 @@
   .tags::-webkit-scrollbar { display: none; }
   .tags .chip { border: 0; } .tags small { color: var(--muted); font-weight: 400; } .tags .on small { color: inherit; opacity: .75; }
   /* the dish drawings stand on the steel, no boxes */
-  .dish { display: grid; gap: 20px 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .dish { display: grid; gap: 20px 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } @media (min-width: 900px) { .dish { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .dt { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; color: var(--ink); transition: transform .15s var(--ease); }
   .dt:active { transform: scale(.97); }
   .dt img { width: 88px; height: 88px; object-fit: contain;  flex: none; filter: var(--dish-f); }

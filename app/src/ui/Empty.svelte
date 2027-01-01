@@ -2,19 +2,22 @@
   // Empty states: Fuego keeps the empty page company (unimpressed when a search finds nothing).
   // With Fuego turned off: graphite line drawings with one orange accent, in the app's own style.
   import type { Snippet } from "svelte";
-  import Fuego from "./Fuego.svelte";
   import Rv from "./Rv.svelte";
+  import { who } from "../core/who.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
   import { REST_FUEGO } from "../core/rive";
   let { art = "", title, children }: { art?: string; title: string; children?: Snippet } = $props();
-  // Painted Rive scenes (Fuego file): Fuego with the props of that empty page. The round Fuego shows first.
+  // Painted Rive scenes (Fuego file), for people at work: Fuego with the props of that empty page. It takes its place while it
+  // loads; the drawing comes only when the scene is late or does not come. At home the drawing is there at once.
   const SCENE: Record<string, string> = { fav: "EmptyFav", orders: "EmptyOrders", search: "EmptySearch", offline: "EmptyOffline", shifts: "EmptyShifts" };
-  const DRAWN = ["orders", "menu", "fav", "book", "search"];
 </script>
 <div class="empty">
-  {#if art && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={190} h={129} vm={false} keep={false} rest={REST_FUEGO} cls="scn"><div class="fz"><Fuego size={72} sleepy mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div></Rv>
-  {:else if art && fuegoSet.v.on}<div class="fz"><Fuego size={72} sleepy mood={art === "search" ? 1 : 0} cue={art === "search" ? undefined : "nod"} /></div>
-  {:else if DRAWN.includes(art)}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
+  {#if art && !who.home && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={260} h={177} vm={false} box keep={false} rest={REST_FUEGO} cls="scn"><span class="late">{@render drawing()}</span></Rv>
+  {:else if art}{@render drawing()}{/if}
+  <b>{title}</b>
+  <div class="tx">{@render children?.()}</div>
+</div>
+{#snippet drawing()}<svg class="art" viewBox="0 0 140 140" aria-hidden="true">
     <circle cx="70" cy="70" r="62" class="bg" />
     <ellipse cx="70" cy="118" rx="34" ry="5" class="sh" />
     {#if art === "orders"}
@@ -39,14 +42,11 @@
       <path class="ln" d="M44 46h36M44 56h28M44 66h32M44 76h20" />
       <circle class="lens" cx="88" cy="78" r="17" /><path class="acc-ln thick" d="M100 90l12 12" />
     {/if}
-  </svg>{/if}
-  <b>{title}</b>
-  <div class="tx">{@render children?.()}</div>
-</div>
+  </svg>{/snippet}
 <style>
   .empty { text-align: center; padding: 20px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; justify-items: center; color: var(--muted); font-size: 14px; }
-  .empty :global(.scn) { width: 260px; height: 177px; max-width: 100%; margin: -12px 0 -6px; }
-  .fz { width: 84px; height: 84px; display: grid; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--sunk); }
+  .empty :global(.scn) { max-width: 100%; margin: -12px 0 -6px; }
+  .late { display: grid; place-items: center; width: 260px; height: 177px; max-width: 100%; animation: late .3s 1.2s var(--ease-out) backwards; } @keyframes late { from { opacity: 0; } }
   .art { width: 120px; height: 120px; margin-bottom: 4px; animation: pop .5s var(--ease-out) both; }
   @keyframes pop { from { transform: scale(.9); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }

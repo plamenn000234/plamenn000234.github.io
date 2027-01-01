@@ -61,8 +61,6 @@
   {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? tf(nDue > 1 ? "{0} units not checked today" : "1 unit not checked today", nDue) : tx("Temperatures checked today")}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? tf(nLow > 1 ? "{0} products running low" : "1 product running low", nLow) : tf("{0} products on hand", Object.keys(S.v.have).length)}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#team-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Kitchen mode ·")} {kk.name}</b><small>{tx("Prep board, house cards and team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
-  <a class="card hz press wkc" href="#week"><Icon name="week" size={22} /><span><b>{tx("My week")}</b><small>{tx("At home: cook once, eat for days. Any recipe fits.")}</small></span><Icon name="fwd" size={16} /></a>
-  <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
   <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>{tx("Current order")}</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>{tx("Saved orders and menus")}</a></div>
 
   {#if tab === 0}
@@ -159,12 +157,17 @@
       {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show(tf("New order from menu: {0}", s.name)); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label={tf("Delete menu {0}", s.name)} onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
       {:else}<Empty art="menu" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
   {/if}
+  <section class="sec lks">
+    <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
+    <a class="card hz press wkc" href="#week"><Icon name="week" size={22} /><span><b>{tx("My week")}</b><small>{tx("At home: cook once, eat for days. Any recipe fits.")}</small></span><Icon name="fwd" size={16} /></a>
+  </section>
 </div>
 <style>
   /* the wall-tablet screen: on tablets, or on a phone when the team or the food safety logs are on */
   @media (max-width: 759px) { .stl:not(.keep) { display: none; } }
   @media (min-width: 980px) { .kcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; } .kcols > .ticket { margin-top: 0; } }
     .hz { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; color: var(--ink); max-width: 760px; }
+  .lks { display: grid; gap: 12px; } .lks .hz { margin: 0; } @media (min-width: 980px) { .lks { grid-template-columns: 1fr 1fr; } }
   .hz span { flex: 1; display: grid; } .hz b { font: 600 15.5px var(--f-display); } .hz small { font-size: 12.5px; color: var(--muted); }
   .tabs2 { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); margin-bottom: 18px; width: max-content; max-width: 100%; }
   .tabs2 a { display: grid; align-items: center; min-height: 38px; padding: 6px 14px; border-radius: var(--r-c); color: var(--muted); font-size: 13.5px; font-weight: 500; line-height: 1.25; }
