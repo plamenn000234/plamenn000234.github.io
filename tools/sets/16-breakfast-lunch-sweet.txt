@@ -147,7 +147,7 @@
 60 | 4½ tbsp p | 6 | Olive oil | Aceite de oliva
 20 | 1½ tbsp | 3 | Lemon juice | Zumo de limón
 10 | 1½ tsp p | 5 | Honey | Miel
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 120 | 120 g e | 2 | Feta | Queso feta | feta
 70 | 70 g e | 3 | Pomegranate seeds | Granos de granada | pomegranate seeds
 60 | 60 g e | 3 | Rocket | Rúcula | rocket
@@ -161,7 +161,7 @@
 160 | 1 large | 3 | Onion | Cebolla
 75 | 80 ml p | 6 | Olive oil | Aceite de oliva
 300 | 6 | 2 | Eggs | Huevos
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 > 10+25 1,2,3 | Peel the potatoes and cut them into 3 mm slices, slice the onion. Cook both in the oil in a 24 cm pan over low heat for 25 minutes. Cover, turn them now and then and keep them pale. | Pela las patatas y córtalas en rodajas de 3 mm; corta la cebolla en láminas. Cocínalas en el aceite en una sartén de 24 cm a fuego bajo 25 minutos. Tapa, dales la vuelta de vez en cuando y que no se doren.
 > 2+10 4,5 | Beat the eggs with the salt. Lift the potatoes out of the oil, mix them into the eggs and leave for 10 minutes. | Bate los huevos con la sal. Saca las patatas del aceite, mézclalas con los huevos y déjalas 10 minutos.
 > 10+0 | Pour everything back into the pan and cook on medium heat for 6 minutes. Put a plate on top, turn the omelette over, slide it back and cook for 3 minutes, until set all through. Cut it into {4} pieces. | Vuelve a echarlo todo en la sartén y cocina a fuego medio 6 minutos. Pon un plato encima, dale la vuelta, deslízala de nuevo y cocina 3 minutos, hasta que cuaje por dentro. Córtala en {4} trozos.
@@ -205,7 +205,7 @@
 12 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
 3 | 1½ tsp p | 6 | Ground cumin | Comino molido | cumin
 2 | 1 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 1 | ¼ tsp p | 5 | Baking soda | Bicarbonato | baking soda
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 50 | 3 tbsp e | 5 | Tahini | Tahini
@@ -343,7 +343,7 @@
 180 | 180 g | 5 | Raisins | Pasas | raisins +12
 60 | 5 tbsp p | 5 | Brown sugar | Azúcar moreno
 160 | 160 g p | 5 | Flour | Harina | wheat flour
-5 | 1 tsp p | 5 | Baking powder | Levadura química | baking powder
+5 | 1¼ tsp p | 5 | Baking powder | Levadura química | baking powder
 2 | 1 tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
 50 | 1 | 2 | Egg | Huevo | eggs
 > 5+0 1,2,3 | The evening before, make strong tea with {120 ml} boiling water and leave the bags in for 5 minutes. Pour it over the raisins and brown sugar, cover and leave overnight. | La víspera, haz un té fuerte con {120 ml} de agua hirviendo y deja las bolsitas 5 minutos. Viértelo sobre las pasas y el azúcar moreno, tapa y déjalo toda la noche.

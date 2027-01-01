@@ -54,7 +54,7 @@
 180 | 1 large | 3 | Potato | Patata | potatoes
 150 | 1 | 3 | Turnip | Nabo | turnip
 80 | 1 small | 3 | Onion | Cebolla
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 460 | 2 pc | 5 | Shortcrust pastry, ready-rolled | Masa quebrada extendida | shortcrust pastry
 20 | 4 tsp | 2 | Butter | Mantequilla
@@ -286,14 +286,14 @@
 800 | 1 | 3 | Cauliflower | Coliflor | cauliflower
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 2.5 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 15 | 1 tbsp | 3 | Lemon juice | Zumo de limón
 > 6+25 o210 1,2,3,4 | Heat the oven to 210 °C. Cut the cauliflower into small florets and the stalk into slices. Toss with the oil, paprika and salt and roast for 25 minutes, turning once. | Calienta el horno a 210 °C. Corta la coliflor en ramilletes pequeños y el tallo en láminas. Mézclala con el aceite, el pimentón y la sal y asa 25 minutos, dándole una vuelta.
 > 1+0 5 | Lemon juice over it while it is hot. | Zumo de limón por encima en caliente.
 
 === quinoa | - | side-quinoa | Quinoa with lemon | Quinoa con limón
 250 | 250 g | 5 | Quinoa | Quinoa
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
 10 | 2 tsp | 3 | Lemon juice | Zumo de limón
 > 3+15 1,2 | Rinse the quinoa well in a sieve, otherwise it is bitter. Simmer it with {500 ml} water and the salt, covered, for 15 minutes. | Lava bien la quinoa en un colador; si no, amarga. Cuécela tapada a fuego suave con {500 ml} de agua y la sal 15 minutos.

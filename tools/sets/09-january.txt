@@ -165,7 +165,7 @@
 200 | 2 | 3 | Tomatoes | Tomates | tomato
 800 | 800 ml | 7 | Vegetable stock | Caldo de verduras
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
-5 | ¾ tsp p | 6 | Salt | Sal
+3 | ½ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 > 14+0 4,5,6,9 | Dice the onion, carrot and celery small and cook them in the oil over medium heat for 10 minutes, until soft. | Corta la cebolla, la zanahoria y el apio en dados pequeños y cocínalos en el aceite a fuego medio 10 minutos, hasta que estén tiernos.
 > 5+0 1,7 | Rinse the beans and mash a third of them with a fork. Add the mash and the chopped tomatoes to the pan for 3 minutes. | Enjuaga las alubias y aplasta un tercio con un tenedor. Añade el puré y los tomates picados a la olla 3 minutos.
@@ -250,7 +250,7 @@
 1000 | 1000 ml | 7 | Chicken stock | Caldo de pollo
 0.4 | 2 pc p | 6 | Bay leaves | Hojas de laurel | bay leaves
 1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | dried thyme
-5 | ¾ tsp p | 6 | Salt | Sal
+3 | ½ tsp p | 6 | Salt | Sal
 1 | ½ tsp p | 6 | Black pepper | Pimienta negra
 > 2+20 2 | Pour {200 ml} of hot water over the porcini and leave them for 20 minutes. Lift them out, chop them and keep the water without the grit at the bottom. | Vierte {200 ml} de agua caliente sobre los boletus y déjalos 20 minutos. Sácalos, pícalos y guarda el agua sin la arenilla del fondo.
 > 14+0 ~ 3,5,6,7,8,9 | Meanwhile dice the onion, carrot and celery and cook them with the chopped garlic in the butter for 5 minutes. Add the sliced mushrooms for 5 minutes. | Mientras tanto, corta en dados la cebolla, la zanahoria y el apio y cocínalos con el ajo picado en la mantequilla 5 minutos. Añade los champiñones en láminas 5 minutos.
