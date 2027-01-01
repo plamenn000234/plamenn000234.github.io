@@ -6,7 +6,7 @@
   let { crumb, title, stats = [], ic = "", children }: { crumb: string; title: string; stats?: [string, string | number][]; ic?: string; children?: Snippet } = $props();
   const BASE = import.meta.env.BASE_URL;
 </script>
-<div class="lw">{#if ic}<span class="mi" style:--g={moduleGap(ic)} aria-hidden="true"><img src="{BASE}learn/ic/{ic}.webp" alt="" width="64" height="64" decoding="async" onerror={(e) => ((e.currentTarget as HTMLElement).parentElement!.hidden = true)} /></span>{/if}
+<div class="lw">{#if ic}<span class="mi" data-hero style:--g={moduleGap(ic)} aria-hidden="true"><img src="{BASE}learn/ic/{ic}.webp" alt="" width="64" height="64" decoding="async" onerror={(e) => ((e.currentTarget as HTMLElement).parentElement!.hidden = true)} /></span>{/if}
 <header class="lh ticket">
   <p class="eyebrow">{crumb}</p>
   <h1>{title}</h1>

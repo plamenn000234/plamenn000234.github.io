@@ -192,7 +192,7 @@
   <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
 <article class="page sheet">
-  <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a><span class="stand" aria-hidden="true">{#if hv}<BigDish art={hv.art} />{:else}<Dish kind={dishPic(r)} size={112} />{/if}</span></div>
+  <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a><span class="stand" data-hero aria-hidden="true">{#if hv}<BigDish art={hv.art} />{:else}<Dish kind={dishPic(r)} size={112} />{/if}</span></div>
   <div class="ticket rt hang">
   <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">

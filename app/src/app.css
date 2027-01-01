@@ -172,6 +172,9 @@ header.top { view-transition-name: bar; } .tabs.bottom { view-transition-name: t
   ::view-transition-old(main) { animation: vt-out .14s var(--ease) both; }
   ::view-transition-new(main) { animation: vt-in .22s var(--ease) both; }
 }
+/* the drawing that was tapped moves to its place on the next screen (core/hero.ts) */
+::view-transition-group(hero) { animation-duration: .34s; animation-timing-function: cubic-bezier(.3, .9, .3, 1); }
+::view-transition-old(hero), ::view-transition-new(hero) { width: 100%; height: 100%; object-fit: contain; animation-duration: .2s; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-4px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
 /* deeper in: the new screen comes from the right; back: from the left */

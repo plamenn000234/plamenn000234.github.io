@@ -35,7 +35,7 @@
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : tx("Tools")}</a>
     <header class="hd">
       <div><p class="eyebrow">{tx(t.group)}</p><h1>{usWords(tx(toolName(t)))}</h1><p class="note">{tx(t.desc)}</p></div>
-      <span class="ic" aria-hidden="true" style:--g={toolGap(id)}><ToolIcon {id} icon={t.icon} size={72} /></span>
+      <span class="ic" data-hero aria-hidden="true" style:--g={toolGap(id)}><ToolIcon {id} icon={t.icon} size={72} /></span>
     </header>
     <div class="acts">
       <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? (who.home ? "Pinned" : "Heard. Pinned to Today") : "Unpinned", on ? "heard" : undefined); }}>{tx(pinned ? "Pinned" : who.home ? "Pin to the top" : "Pin to Today")}</Button>

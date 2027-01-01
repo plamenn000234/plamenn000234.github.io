@@ -2227,6 +2227,15 @@ await test("Undo: a dish, an order and a diary line come back on one tap, and th
   await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-order")).lines.length === 1);
 });
 
+await test("the drawing of a dish flies from its row to the page and back, and nothing waits when there is none", async () => {
+  const p = await page(); await p.addInitScript(() => { localStorage.setItem("bb-role", '"home"'); window.fl = []; const f = Document.prototype.startViewTransition; Document.prototype.startViewTransition = function (cb) { const t = f.call(this, cb); t.ready.then(() => window.fl.push(document.getAnimations().map((a) => a.effect?.pseudoElement).filter((x) => /\(hero\)/.test(x || "")))).catch(() => window.fl.push("no")); return t; }; });
+  await p.goto(BASE + "#dinners"); await ready(p); await p.waitForSelector("main li a img"); await p.waitForTimeout(400);
+  await p.locator("main li a[href^='#h-']").nth(2).click(); await p.waitForSelector("[data-hero] img"); await p.waitForFunction(() => window.fl.length === 1);
+  await p.goBack(); await p.waitForFunction(() => window.fl.length === 2); await p.evaluate(() => (location.hash = "#tools")); await p.waitForFunction(() => window.fl.length === 3);
+  const f = await p.evaluate(() => window.fl); assert(f[0].includes("::view-transition-group(hero)"), "out: " + f[0]); assert(f[1].includes("::view-transition-group(hero)"), "back: " + f[1]); assert(Array.isArray(f[2]) && !f[2].length, "a picture where none moves: " + f[2]);
+  await p.waitForTimeout(500); assert(!(await p.evaluate(() => [...document.querySelectorAll("img")].filter((i) => i.style.viewTransitionName).length)), "a name was left on a picture");
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);
