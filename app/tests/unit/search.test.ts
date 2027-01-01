@@ -2,7 +2,7 @@
 import { describe, it, expect, vi } from "vitest";
 vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, KEYS: {} }));
 (globalThis as any).location = { href: "https://app.toquebook.app/v3/" };
-const { queryAlts, pickMatch } = await import("../../src/core/catalog");
+const { queryAlts, pickMatch, warmSearch } = await import("../../src/core/catalog");
 const { maxMin, guests, esStart, enToEs, esToEn, relax, wantsIdeas, potWords } = await import("../../src/core/plainSearch");
 const has = (q: string, alt: string) => queryAlts(q).some((toks) => toks.join(" ") === alt);
 
@@ -77,4 +77,12 @@ describe("home dishes for a search", async () => {
 describe("the numbers in a search", () => {
   it("minutes", () => { expect(maxMin("quick pasta")).toBe(35); expect(maxMin("cena rápida")).toBe(35); expect(maxMin("20 minute dinner")).toBe(20); expect(maxMin("pasta en 30 minutos")).toBe(30); expect(maxMin("pasta")).toBe(0); expect(maxMin("breakfast")).toBe(0); });
   it("guests", () => { expect(guests("soup for 80 people")).toEqual({ q: "soup", n: 80 }); expect(guests("100 pax beef stew")).toEqual({ q: "beef stew", n: 100 }); expect(guests("7 up cake")).toEqual({ q: "7 up cake", n: 0 }); });
+});
+
+describe("the words of the cards read ahead while the phone is idle", () => {
+  it("come in parts and leave the search as it is", async () => {
+    let n = 0; await warmSearch(async () => { n++; });
+    expect(n).toBeGreaterThan(0);
+    expect(queryAlts("parmesan foam")[0]).toEqual(["parmesan", "foam"]);
+  });
 });

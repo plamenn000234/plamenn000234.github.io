@@ -55,7 +55,7 @@ export function subsOf(f: number): [string, number][] { const m = new Map<string
 export const libCollections = () => D.folders.length - (MINE_F >= 0 ? 1 : 0);
 
 // the search reads the Spanish card names too; they come before or after the library, whichever file is faster
-const nameEs = (t: Record<string, string>) => { for (const o of R) if (t[o.id] && !o.te) { o.te = fold(splitName(t[o.id])[0]); o.hay += " " + fold(t[o.id]); } VOCAB = null; };
+const nameEs = (t: Record<string, string>) => { for (const o of R) if (t[o.id] && !o.te) { o.te = fold(splitName(t[o.id])[0]); o.hay += " " + fold(t[o.id]); } forget(); };
 titlesFrom(() => getData("es/titles.json").then((x) => { if (!x.ok) throw new Error("http"); return x.json(); }), nameEs);
 export async function load() {
   const [res] = await Promise.all([getData("index.json"), namesReady(), titlesReady()]);
@@ -131,7 +131,7 @@ function mineToR(u: Mine): Recipe {
   return o;
 }
 export function mineSync() {
-  VOCAB = null; fixCache.clear();
+  forget(); fixCache.clear();
   const all = read<Mine[]>(KEYS.mine, []);
   if (Array.isArray(all) && all.some((u) => u && typeof u === "object" && u.av !== ALG_V)) { all.forEach((u) => u && typeof u === "object" && euAlgs(u)); write(KEYS.mine, all); }
   mine = (Array.isArray(all) ? all : []).filter((u) => u && u.id && u.name && Array.isArray(u.ing));
@@ -234,12 +234,21 @@ const SYN_MAP = new Map<string, string[]>();
 for (const g of SYN) for (const w of g) SYN_MAP.set(fold(w), g.map(fold).filter((x) => x !== fold(w)));
 const SYN_RE: [RegExp, string[]][] = [...SYN_MAP].filter(([k]) => k.length > 2).map(([k, a]) => [new RegExp(`(^|[^\\p{L}])${k}(?=[^\\p{L}]|$)`, "u"), a]);
 const stem = (t: string) => /^(tomat|potat)oe$/.test(t) ? t.slice(0, -1) : t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
-let VOCAB: Set<string> | null = null;
+let VOCAB: Set<string> | null = null, vgen = 0;
+function forget() { VOCAB = null; vgen++; }
 const SHORT = new Set<string>(); // the words of three letters and less
+const WORD = /[^\p{L}\p{N}]+/u;
+const addWords = (V: Set<string>, text: string) => { for (const w of text.split(WORD)) (w.length > 3 ? V : SHORT).add(w); };
 function vocab() {
-  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) (w.length > 3 ? VOCAB : SHORT).add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) (w.length > 3 ? VOCAB : SHORT).add(w);
-    for (const k of SYN_MAP.keys()) for (const w of k.split(/[^\p{L}\p{N}]+/u)) (w.length > 3 ? VOCAB : SHORT).add(w); }
+  if (!VOCAB) { const V = (VOCAB = new Set<string>()); for (const r of R) addWords(V, r.hay); for (const h of prodHay) addWords(V, h); for (const k of SYN_MAP.keys()) addWords(V, k); }
   return VOCAB;
+}
+/** The words of 8,900 cards, read in small parts while the phone is idle: the first search does not have to wait for them. */
+export async function warmSearch(rest: () => Promise<void>) {
+  const V = new Set<string>(), n = R.length, g = vgen;
+  for (let i = 0; i < n; i += 600) { await rest(); if (VOCAB || g !== vgen) return; for (let j = i; j < Math.min(n, i + 600); j++) addWords(V, R[j].hay); }
+  await rest(); if (VOCAB || g !== vgen) return;
+  for (const h of prodHay) addWords(V, h); for (const k of SYN_MAP.keys()) addWords(V, k); VOCAB = V;
 }
 function near(a: string, b: string, max: number) { // edit distance <= max (insert, delete, change, swap)
   if (Math.abs(a.length - b.length) > max) return false;
