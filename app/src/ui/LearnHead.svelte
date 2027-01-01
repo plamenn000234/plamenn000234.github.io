@@ -1,12 +1,14 @@
 <script lang="ts">
   // Header of module, lesson, test and review screens: a ticket of the training record (deep analysis 10.12 item 11).
   import type { Snippet } from "svelte";
-  // ic: module id; its engraved icon (public/learn/ic/<id>.webp) is printed at the top right
+  import { moduleArt } from "../core/cardArt";
+  import { ROOT } from "../core/catalog";
+  // ic: module id; its drawing (img/dish) is printed at the top right
   let { crumb, title, stats = [], ic = "", children }: { crumb: string; title: string; stats?: [string, string | number][]; ic?: string; children?: Snippet } = $props();
-  const BASE = import.meta.env.BASE_URL;
+  const art = $derived(moduleArt(ic));
 </script>
-<header class="lh ticket" class:wi={!!ic}>
-  {#if ic}<span class="mi" aria-hidden="true"><img src="{BASE}learn/ic/{ic}.webp" alt="" width="64" height="64" decoding="async" onerror={(e) => ((e.currentTarget as HTMLElement).parentElement!.hidden = true)} /></span>{/if}
+<header class="lh ticket" class:wi={!!art}>
+  {#if art}<span class="mi" aria-hidden="true"><img src="{ROOT}img/dish/{art}.webp" alt="" width="64" height="64" decoding="async" /></span>{/if}
   <p class="eyebrow">{crumb}</p>
   <h1>{title}</h1>
   {#if stats.length}<dl>{#each stats as [k, v]}<div><dt>{k}</dt><dd class="num">{v}</dd></div>{/each}</dl>{/if}
