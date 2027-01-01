@@ -5,7 +5,7 @@
   // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
   import Button from "../ui/Button.svelte";
   import Dish from "../ui/Dish.svelte";
-  import { lessonArt } from "../core/cardArt";
+  import { lessonArt, moduleArt } from "../core/cardArt";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Classes from "../ui/Classes.svelte";
   import { sendBack } from "../ui/Assign.svelte";
@@ -17,7 +17,7 @@
   import { toast } from "../core/ui.svelte";
   import { OB, progress } from "../core/onboard.svelte";
   import { xp, rank, RANKS, goalToday, GOAL, streakSafe, freezeLeft, G, isoWeek, weekEnds, badgesGot, BADGES, gamesOn } from "../core/game.svelte";
-  const v = LP.v, BASE = import.meta.env.BASE_URL;
+  const v = LP.v;
   function courseCert() {
     v.name = v.name.trim(); LP.save();
     if (!v.name) { toast.show(tx("Add your name first")); return; }
@@ -83,7 +83,7 @@
             {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
               <li class:here={cur === m} class:full={!!q?.pass}>
                 <a class="mh press" href="#m-{m.id}">
-                  <span class="mic"><img src="{BASE}learn/ic/{m.id}.webp" alt="" width="52" height="52" loading="lazy" decoding="async" />{#if q?.pass}<span class="ck"><Icon name="check" size={13} /></span>{/if}</span>
+                  <span class="mic"><Dish kind="" art={moduleArt(m.id)} size={52} />{#if q?.pass}<span class="ck"><Icon name="check" size={13} /></span>{/if}</span>
                   <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small><span class="num">{String(m.n).padStart(2, "0")}</span>{" · "}{k} {tx("of")} {m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
                     <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
                   <Icon name="fwd" size={16} />
@@ -210,7 +210,7 @@
   .mods { list-style: none; margin: 0; padding: 0; display: grid; box-shadow: inset 0 1.5px 0 var(--ink); }
   .mods li { position: relative; box-shadow: inset 0 -1px 0 var(--line); }
   .mh { display: flex; align-items: center; gap: 14px; padding: 13px 2px; color: var(--ink); }
-  .mic { position: relative; flex: none; width: 52px; height: 52px; } .mic img { display: block; width: 52px; height: 52px; filter: var(--dish-f); }
+  .mic { position: relative; flex: none; width: 52px; height: 52px; }
   .ck { position: absolute; right: -3px; bottom: -1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px var(--bg); display: grid; place-items: center; } .mh .ck :global(svg) { color: #fff; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-weight: 600; font-size: 15.5px; } .t small { font-size: 12.5px; color: var(--muted); }
   .t em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); }

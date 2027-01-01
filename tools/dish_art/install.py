@@ -9,13 +9,13 @@ ready = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(sys.argv[1]
 done = set()
 
 
-def large(im, art):
-    """The picture of the dish page: no empty margin, 520 px at most (a lesson or a holiday stands smaller: 300 px). `--large` makes all of them again from the masters."""
-    im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 24)).getbbox()); k = min(520 / im.width, 440 / im.height, 1) * (.58 if re.match("[lh]-", art) else 1)
-    im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(os.path.join(ROOT, "img/dish-l", art + ".webp"), quality=58, alpha_quality=70, method=6)
+def large(im, art, k2=1):
+    """The picture of the dish page: no empty margin, 520 px at most (the drawings of cards, lessons and holidays stand smaller: 300 px), AVIF: 40 % lighter than WebP, and all of them ride in the Android app; a phone too old for it gets the small one (BigDish.svelte). `--large` makes all of them again from the masters."""
+    im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 24)).getbbox()); k = min(520 / im.width, 440 / im.height, 1) * k2
+    im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(os.path.join(ROOT, "img/dish-l", art + ".avif"), quality=45, speed=3)
 
 
-def again(f): large(Image.open(f).convert("RGBA"), os.path.basename(f)[:-5])
+def again(f): large(Image.open(f).convert("RGBA"), os.path.basename(f)[:-5], .58 if "card-art" in f else 1)
 
 
 def put(src, art):
@@ -27,7 +27,7 @@ def put(src, art):
 if __name__ == "__main__":
     if sys.argv[1] == "--large":
         os.makedirs(os.path.join(ROOT, "img/dish-l"), exist_ok=True)
-        with Pool() as pool: print(len(pool.map(again, sorted(glob.glob(os.path.join(ROOT, "tools/site-data/home-art/*.webp")) + glob.glob(os.path.join(ROOT, "tools/site-data/card-art/[lh]-*.webp"))))), "large drawings")
+        with Pool() as pool: print(len(pool.map(again, sorted(glob.glob(os.path.join(ROOT, "tools/site-data/home-art/*.webp")) + glob.glob(os.path.join(ROOT, "tools/site-data/card-art/*.webp"))))), "large drawings")
         sys.exit()
     jobs = []
     for p in sorted(glob.glob(os.path.join(ROOT, "tools/sets/*.txt"))):

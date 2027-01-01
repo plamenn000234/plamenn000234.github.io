@@ -6,7 +6,7 @@
   let failed = $state("");
   const less = $derived(failed === art);
 </script>
-{#key art}<img class:less src="{ROOT}img/{less ? 'dish' : 'dish-l'}/{art}.webp" alt="" decoding="async" onerror={() => { if (!less) failed = art; }} />{/key}
+{#key art}<img class:less src="{ROOT}img/{less ? `dish/${art}.webp` : `dish-l/${art}.avif`}" alt="" decoding="async" onerror={() => { if (!less) failed = art; }} />{/key}
 <style>
   img { display: block; max-width: min(100%, 400px); width: auto; height: 100%; object-fit: contain; object-position: 50% 100%; filter: var(--dish-f); animation: put .24s var(--ease-out); }
   /* the small file has an empty margin around the drawing */
