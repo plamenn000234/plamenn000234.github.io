@@ -12,6 +12,7 @@ import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, time, uni
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from concurrent.futures import ThreadPoolExecutor
 import site_extra as X
+import site_kit as SK
 import site_global as G
 import site_find
 import site_growth as GR
@@ -662,13 +663,13 @@ SKIP = {"en": "Skip to content", "es": "Ir al contenido", "de": "Zum Inhalt spri
 FUEGO_SRCSET = 'src="/fuego/fuego.webp" srcset="/fuego/fuego-200.webp 200w, /fuego/fuego.webp 360w" sizes="150px"'
 HS = {"en": ("Search", "Search tech cards, calculators, articles", "Nothing found. Try a product or another spelling.", "Cancel"),
       "es": ("Buscar", "Buscar fichas, calculadoras, artículos", "Nada encontrado. Prueba un producto u otra grafía.", "Cancelar"),
-      "de": ("Suchen", "Rezepturen (Englisch), Rechner, Artikel suchen", "Nichts gefunden. Versuchen Sie ein Produkt oder eine andere Schreibweise.", "Abbrechen")}
+      "de": ("Suchen", "Rezepturen (Englisch), Rechner, Artikel suchen", "Nichts gefunden. Versuch es mit einem Produkt oder einer anderen Schreibweise.", "Abbrechen")}
 ENQ = {"en": ("What do you need?", ["Tech cards for my menu", "A new menu", "Kitchen launch or audit", "Something else"], "Dishes or guests", "City / country", "When", "Anything else", "Chef services enquiry",
               "Your name", "Your email", "Thank you! Your message is on its way. I reply within two days.", "Could not send. Your mail app opens with the same text.", "Sent by email to Plamen; nothing is stored on the site."),
        "es": ("¿Qué necesitas?", ["Fichas técnicas para mi carta", "Una carta nueva", "Apertura o auditoría de cocina", "Otra cosa"], "Platos o comensales", "Ciudad / país", "Cuándo", "Algo más", "Consulta de servicios",
               "Tu nombre", "Tu email", "¡Gracias! Tu mensaje está en camino. Respondo en dos días.", "No se pudo enviar. Se abre tu app de correo con el mismo texto.", "Se envía por email a Plamen; la web no guarda nada."),
-       "de": ("Was brauchen Sie?", ["Rezepturen für meine Karte", "Eine neue Karte", "Küchenstart oder Audit", "Etwas anderes"], "Gerichte oder Gäste", "Stadt / Land", "Wann", "Sonst noch etwas", "Anfrage Chef-Service",
-              "Ihr Name", "Ihre E-Mail", "Danke! Ihre Nachricht ist unterwegs. Ich antworte innerhalb von zwei Tagen.", "Senden fehlgeschlagen. Ihr Mailprogramm öffnet sich mit demselben Text.", "Geht per E-Mail an Plamen; die Website speichert nichts.")}
+       "de": ("Was brauchst du?", ["Rezepturen für meine Karte", "Eine neue Karte", "Küchenstart oder Audit", "Etwas anderes"], "Gerichte oder Gäste", "Stadt / Land", "Wann", "Sonst noch etwas", "Anfrage Chef-Service",
+              "Dein Name", "Deine E-Mail", "Danke! Deine Nachricht ist unterwegs. Ich antworte innerhalb von zwei Tagen.", "Senden fehlgeschlagen. Dein Mailprogramm öffnet sich mit demselben Text.", "Geht per E-Mail an Plamen; die Website speichert nichts.")}
 API = "https://api.toquebook.app"
 
 
@@ -1531,19 +1532,19 @@ def main():
         pk = "".join(f'<li{" class=free" if i == 0 else ""}><div class="mh"><h2>{h}</h2><span class="ld" aria-hidden="true"></span><b class="mp">{pr}</b></div><p class="md">{" ".join(x.rstrip(".") + "." for x in li)}</p>{f"<p class=note>{n}</p>" if n else ""}<a class="btn{" p" if i == 0 else ""}" href="?k={i}#enq">{bt or S["btn"]}</a></li>' for h, pr, li, n, i, bt in packs)
         msg = ([f'<a class="btn" href="https://wa.me/{G.WHATSAPP}" rel="noopener">WhatsApp</a>'] if G.WHATSAPP else []) + ([f'<a class="btn" href="https://t.me/{G.TELEGRAM}" rel="noopener">Telegram</a>'] if G.TELEGRAM else [])
         msg = f'<p class="msg">{K["msg"]} {"".join(msg)}</p>' if msg else ""
-        std = f'<div class="card sam"><div><h2 style="margin-top:0">{K["std"][0]}</h2><p>{K["std"][1]}</p><div class="acts"><a class="btn" href="/standard/">{K["std"][2]}</a><a class="btn" href="/plan/wedding-banquet-300-guests/">{K["std"][3]}</a></div></div></div>'
+        _a = next(a for a in rows if a[0] == SAMPLE_ID); KT = SK.T[lang]
+        std = SK.demo(lang, dict(details[SAMPLE_ID], id=SAMPLE_ID), _sn, f"{_a[5]:g}", _a[8], recipe_url.get(SAMPLE_ID, "/recipes/"))
         S = dict(S, faq=S["faq"] + [K["faq"]])
         page(px + "/services/", K["title"], S["desc"],
-             f"""<p class="kick">{K["kick"]}</p><h1>{K["h1"]}</h1><p class="lead">{S["lead"]}</p><ol class="menu">{pk}</ol>{std}{bq}
+             f"""{SK.CSS}<p class="kick">{K["kick"]}</p><h1>{K["h1"]}</h1><p class="lead">{S["lead"]}</p><div class="acts"><a class="btn p" href="?k=0#enq">{KT["send"]}</a><a class="btn" href="#prices">{KT["price"]}</a></div>{std}<h2 id="prices">{KT["ph"]}</h2><ol class="menu">{pk}</ol>{bq}
 <h2>{S["how_h"]}</h2><div class="how"><span class="fgo" data-mood="0" role="img" aria-label="Fuego, the Toquebook kitchen flame"><img src="/fuego/fuego.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><ol>{"".join(f'<li data-cue="{c}"><b>{h}</b><span>{x}</span></li>' for (h, x), c in zip(S["how"], ("heard", "hot", "behind", "celebrate")))}</ol></div>
-<div class="card sam"><div><h2 style="margin-top:0">{S["sam_h"]}</h2><p>{S["sam_p"]}</p><div class="acts"><a class="btn" href="{recipe_url.get(SAMPLE_ID, "/recipes/")}">{S["sam_a"]}</a><a class="btn" href="/img/toquebook-tech-card-sample.pdf" download>{S["sam_pdf"]}</a></div></div></div>
 <h2>{S["faq_h"]}</h2><div class="faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in S["faq"])}</div>
 <div class="cta" id="enq"><h2>{S["cta_h"]}</h2><p>{S["cta_p"]}</p>{enquiry(lang, S["btn"])}{msg}</div><p class="note">{S["note"]}</p><script src="/s.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>""",
              None, lang, {k: PFX[k] + "/services/" for k in SERV})
         A = ABOUT[lang]; ap = X.sp("about", lang)
         page(ap, A["title"], A["desc"],
-             f"""<h1>{X.sn("about", lang)}</h1>{"".join(f'<p class="lead">{x}</p>' if i == 0 else f"<p>{x}</p>" for i, x in enumerate(A["p"]))}
-<h2>{A["std_h"]}</h2><ul class="std">{"".join(f"<li>{x}</li>" for x in A["std"])}</ul>
+             f"""{SK.ABOUT_CSS}<div class="abt"><div class="abx"><h1>{X.sn("about", lang)}</h1>{"".join(f'<p class="lead">{x}</p>' if i == 0 else f"<p>{x}</p>" for i, x in enumerate(A["p"]))}</div>{SK.about(lang, details[SAMPLE_ID], _sn)}</div>
+<h2>{A["std_h"]}</h2><ul class="abr">{"".join(f"<li>{LK.small_pic(k, 84)}<span>{x}</span></li>" for k, x in zip(SK.ABOUT_PIC, A["std"]))}</ul>
 <div class="acts"><a class="btn p" href="{px}/services/">{L[lang]["serv"]}</a><a class="btn" href="{CONTACT}?subject=Toquebook">{A["btn"]}</a></div>""",
              None, lang, X.alts_of("about"))
         urls.append(ap)

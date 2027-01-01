@@ -95,7 +95,7 @@ def gate_hover(css):
 
 
 _SIGN = re.compile(r"([<>≤≥≈~]|&[lg]t;) (?=[−-]?\d)")
-_UNIT = re.compile(r"(\d)[ ](°C|°F|°|h|min|sec|s|g|kg|ml|l|cl|dl|cm|mm|%|pcs|portions?)(?![\w])")
+_UNIT = re.compile(r"(\d)[ ](°C|°F|°|h|min|sec|s|g|kg|ml|l|cl|dl|cm|mm|%|pcs|portions?|€)(?![\w])")
 
 
 _HMIN = re.compile("(\\d\u00a0h) (?=\\d+\u00a0min)")

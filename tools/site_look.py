@@ -11,7 +11,7 @@ import os
 import re
 import unicodedata
 
-FONTS = ("LICENSE-archivo.txt",)  # Archivo is the wordmark only; text and headings use IBM Plex Sans from app/public/fonts
+FONTS = ("LICENSE-archivo.txt", "LICENSE-caveat.txt", "caveat-600.woff2")  # Archivo is the wordmark only; text and headings use IBM Plex Sans from app/public/fonts
 # nine letters, 2 KB, inside the CSS: the logo needs no request and does not change shape while a page loads.
 # Made from app/public/fonts/archivo-cond-latin-wght.woff2: pyftsubset <file> --text=Toquebook --flavor=woff2 --layout-features=kern
 _MARK = "data:font/woff2;base64," + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/fonts/archivo-cond-wordmark.woff2"), "rb").read()).decode()
