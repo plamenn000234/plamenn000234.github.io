@@ -8,7 +8,7 @@ the same files the app uses, so a new recipe in the app is a new page here on th
 Cloudflare Pages: build command `python3 tools/build_site.py`, output directory `site`.
 The app itself lives at APP (app.toquebook.app); the site only links to it.
 """
-import datetime, hashlib, html, json, os, re, shutil, sys, time, unicodedata
+import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, time, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_extra as X
 import site_global as G
@@ -20,6 +20,7 @@ import site_look as LK
 import site_sets as SE
 import site_pass as PS
 import site_words as KW
+import site_saved as SV
 import home_art
 import og_images
 import og_home
@@ -181,7 +182,6 @@ HEADERS = """/*
 
 def card_dates():
     """Last-commit date of each r/*.json, for the sitemap. Skipped when git or its history is missing."""
-    import subprocess
     try:
         git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         # in a shallow clone the oldest fetched commits look as if they changed every file: their dates are not used
@@ -296,7 +296,7 @@ def fmt_g(g):
 ENG = "tools/site-data/eng"  # the site's engraved icons (the app gets the same set with its next release)
 # which engraving stands for each calculator and each "What it does" card
 TOOL_ICON = X.TOOL_ICON
-FEAT_ICON = ["tool/ratios", "tool/convert", "tool/shelf", "tool/bakers", "tool/oven", "dish/celebrate"]
+FEAT_ICON = ["tool/ratios", "tool/convert", "tool/shelf", "dish/chef", "dish/pan", "dish/celebrate"]
 
 
 def es_n(n): return f"{n:,}".replace(",", ".")  # 1.794, as in Spanish and German
@@ -506,8 +506,6 @@ SCALE_JS = """(function(){document.querySelectorAll("form.enq").forEach(function
 function mail(){var p=document.createElement("p");p.className="enqm";p.textContent=f.dataset.bad;f.appendChild(p);location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(f.dataset.subj)+"&body="+encodeURIComponent(t.join("\\n")+"\\n");b.disabled=false}
 fetch(f.dataset.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){if(r.ok&&j.ok){if(window.tq)tq("site:enq");var d=document.createElement("p");d.className="enqm ok";d.setAttribute("role","status");d.textContent=f.dataset.ok;f.replaceWith(d)}else if(j.error=="bad_email"){b.disabled=false;f.querySelector("[name=email]").focus()}else mail()})}).catch(mail)})})})();
 (function(){var k=new URLSearchParams(location.search).get("k"),s=document.querySelector("form.enq select");if(s&&k!==null&&s.options[+k])s.selectedIndex=+k})();
-(function(){document.querySelectorAll("[data-off]").forEach(function(b){b.addEventListener("click",function(){function say(t){var p=document.createElement("p");p.className="offm";p.setAttribute("role","status");p.textContent=t;b.parentNode.after(p);setTimeout(function(){p.remove()},6000)}
-if(!("serviceWorker" in navigator)||!window.caches){say(b.dataset.bad);return}navigator.serviceWorker.register("/sw.js").then(function(){return caches.open("tq-saved-v1")}).then(function(c){var u=[location.pathname];document.querySelectorAll("link[rel=stylesheet],script[src]").forEach(function(x){var h=x.href||x.src;if(h&&h.indexOf(location.origin)==0)u.push(h)});return c.addAll(u)}).then(function(){say(b.dataset.off);if(window.tq)tq("site:offline")}).catch(function(){say(b.dataset.bad)})})})})();
 (function(){var d=document.querySelector(".denote");if(d&&(location.hash=="#de"||/^de/i.test(navigator.language||"")))d.hidden=false})();
 (function(){var sh=document.getElementById("shots");if(sh){var bs=document.querySelectorAll(".sha");function up(){bs[0].disabled=sh.scrollLeft<8;bs[1].disabled=sh.scrollLeft+sh.clientWidth>=sh.scrollWidth-8}bs.forEach(function(b){b.addEventListener("click",function(){sh.scrollBy({left:+b.dataset.dir*sh.clientWidth*.8,behavior:"smooth"})})});sh.addEventListener("scroll",up,{passive:true});up()}
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],t=document.title;function toast(){var d=document.createElement("div");d.className="toast";d.textContent=b.dataset.share;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(toast)}})})})();
@@ -582,14 +580,14 @@ L = {  # interface words of the site in its three languages; tech cards themselv
 PFX = {"en": "", "es": "/es", "de": "/de"}
 RW = {  # tech card page words
     "en": dict(tc="Tech cards", portions="portions", batch="1 batch", per_portion="per portion", ing="Ingredients", method="Method", storage="Storage and service", allergens="Allergens", none="none of the 14 declared allergens.",
-               nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein", "Fat", "Carbs", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
+               nutr="Nutrition", portion="Portion", nut_h=["Per", "Protein, g", "Fat, g", "Carbs, g", "kcal"], vegan="Vegan", veg="Vegetarian", yield_="Yield", print="Print or save as PDF",
                scale="All grams follow.", cta_h="Use this tech card in your kitchen", more="More from", kcal=" kcal per portion",
                cta_p="Scale it for any number of guests, add it to an order list for your supplier, cook with timers. Free, no ads, works offline.",
                title="{t} recipe in grams, {N} portions | Toquebook", title_b="{t} recipe: chef's method in grams | Toquebook", t2="{t} recipe in grams | Toquebook", desc="{t} recipe for {N} portions{g}, every ingredient in grams. Chef's method, allergens{a}{k}. Scale it to any batch.",
                c_title="{f}: {n} professional recipes in grams | Toquebook", c_desc="{n} professional tech cards for {f}: ingredients in grams, batch yields, method, allergens and nutrition. Scale any recipe to your portions.",
                c_lead="{n} tech cards in grams with batch yields, allergens and nutrition.", alg=list(ALG.values())),
     "es": dict(tc="Fichas técnicas", portions="raciones", batch="1 tanda", per_portion="por ración", ing="Ingredientes", method="Elaboración", storage="Conservación y servicio", allergens="Alérgenos", none="ninguno de los 14 alérgenos de declaración obligatoria.",
-               nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas", "Grasas", "Hidratos", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
+               nutr="Nutrición", portion="Ración", nut_h=["Por", "Proteínas, g", "Grasas, g", "Hidratos, g", "kcal"], vegan="Vegano", veg="Vegetariano", yield_="Rendimiento", print="Imprimir o guardar en PDF",
                scale="Todos los gramos se ajustan.", cta_h="Usa esta ficha en tu cocina", more="Más de", kcal=" kcal por ración",
                cta_p="Escálala a cualquier número de comensales, añádela a la lista de pedido para tu proveedor y cocina con temporizadores. Gratis, sin anuncios, funciona sin conexión.",
                title="{t}: receta en gramos, {N} raciones | Toquebook", title_b="{t}: receta de chef en gramos | Toquebook", t2="{t}: receta en gramos | Toquebook", desc="Receta de {t} para {N} raciones{g}, todo en gramos. Elaboración de chef, alérgenos{a}{k}. Escálala a cualquier tanda.",
@@ -741,7 +739,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
-    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/us.js"', f'src="/us.js?v={V.get("us", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/saved.js"', f'src="/saved.js?v={V.get("saved", "")}"').replace('src="/quiz.js"', f'src="/quiz.js?v={V.get("quiz", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/us.js"', f'src="/us.js?v={V.get("us", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/home.js' in body and lang != "de": head = head.replace('<link rel="stylesheet"', PS.PRO_HEAD + '<link rel="stylesheet"', 1)
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js)
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
@@ -1017,6 +1015,14 @@ def main():
     V["css"] = h(css_all.encode())  # the whole written file: polish/search CSS changes used to keep the old ?v= (phones kept the old file)
     V["js"] = h(SCALE_JS.encode())
 
+    # from the app's own rules (tools/card_extras.mjs): the ingredients of each step and the cards that are close
+    EX = dict(u={}, h={}, s={})
+    try: EX = json.loads(subprocess.run(["node", "--no-warnings", os.path.join(ROOT, "tools/card_extras.mjs")], capture_output=True, check=True, text=True).stdout)
+    except (OSError, subprocess.CalledProcessError) as x:
+        if os.environ.get("CI"): raise
+        print("card_extras.mjs did not run (Node 22.18+ needed): no amounts under the steps, no close cards", x)
+    du = lambda use, i: f' data-u="{",".join(map(str, use[i]))}"' if i < len(use) and use[i] else ""
+
     urls, by_folder = ["/", "/recipes/", "/services/"], {}
     recipe_url = {}
     for a in rows:
@@ -1062,7 +1068,7 @@ def main():
         fi = fidx.get(name)
         if fi is None or not by_folder.get(fi) or (lang == "es" and folders[fi][1] not in ESF): return None
         return re.sub(r"\s*\(.*\)$", "", fname_of(fi, lang)), cpath(fi, lang)
-    for f_, k_, js_ in (("h.js", "h", PS.read("find.js") + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("us.js", "us", PS.us_js()), ("cook.js", "cook", PS.cook_js(h(PS.us_js().encode()))), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
+    for f_, k_, js_ in (("h.js", "h", PS.read("find.js") + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("us.js", "us", PS.us_js()), ("cook.js", "cook", PS.cook_js(h(PS.us_js().encode()))), ("saved.js", "saved", PS.read("saved.js")), ("quiz.js", "quiz", PS.read("quiz.js")), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
         open(os.path.join(OUT, f_), "w", encoding="utf-8").write(js_); V[k_] = h(js_.encode())
 
     TCOUNT = {}
@@ -1095,6 +1101,12 @@ def main():
     def pcs(h, lang):  # "Magronen · 10 portions": the number is a span the portions field updates
         return re.sub(r"\b(\d+)\s+(portions?|raciones|ración)\b", lambda m: f'<span class="pc" data-n="{m[1]}">{m[1]}</span> {portions_word(m[1], lang)}', h)
 
+    PICS = {}
+    def pic_of(a):
+        if a[0] not in PICS: PICS[a[0]] = LK.dish_pic(*split_name(a[1]), folders[a[2]][0], a[10], idx["products"], a[11], icons)
+        return PICS[a[0]]
+
+    NI_ = noindex_cards([a for a in rows if a[0] in recipe_url], details)  # no links from a card to second copies
     def recipe_page(a, lang):
         rid, name, fi, sub, N, pg, pu, algs, kcal, also, lines, diet = a[:12]
         R = RW[lang]; tx = ES.get(rid) if lang == "es" else None
@@ -1108,7 +1120,7 @@ def main():
         cuisine = CUISINES[tg[2]] if tg and len(tg) > 2 and 0 <= tg[2] < len(CUISINES) else ""
         alg_names = [R["alg"][x - 1] for x in algs if x in ALG]
         alg_nums = [x for x in algs if x in ALG]
-        pic = LK.dish_pic(*split_name(name), folders[fi][0], lines, idx["products"], diet, icons)  # the dish, not its collection
+        pic = pic_of(a)  # the dish, not its collection
         dietw = R["vegan"] if diet == 2 else R["veg"] if diet == 1 else ""
         comps, ing_ld, steps_ld = [], [], []
         page_url = BASE + url_of(rid, lang); sn = 0  # steps are numbered across components: #step-1, #step-2 … (HowToStep.url)
@@ -1127,7 +1139,7 @@ def main():
                     amt = f"<td>{e(ING.get(x[1], x[1]) if tx else x[1])}</td>"
                     if not y: ing_ld.append(f"{x[1]} {iname}")
                 trs.append(f'<tr{" class=y" if y else ""}><td>{e(iname)}</td>{amt}</tr>')
-            st = "".join(f'<li id="step-{sn + i + 1}">{PS.hot(P.units_nbsp(e(z)))}</li>' for i, z in enumerate(csteps))
+            st = "".join(f'<li id="step-{sn + i + 1}"{du(EX["u"].get(rid, []), sn + i)}>{PS.hot(P.units_nbsp(e(z)))}</li>' for i, z in enumerate(csteps))
             many = cname and len(d["c"]) > 1
             steps_ld += [{"@type": "HowToStep", "name": step_name(z), "text": (cname + ": " if many else "") + z, "url": f"{page_url}#step-{sn + i + 1}"} for i, z in enumerate(csteps)]
             sn += len(csteps)
@@ -1199,6 +1211,11 @@ def main():
         pool.sort(key=lambda b: (b[3] != sub, POP.get(b[0], 9999)))  # 11: a main course is followed by mains, not soups; 15.12: the cards Google already shows first
         pool = pool[:8]; dn = dupnames(pool, lang)
         rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(nlab(b, lang))}{", " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool)
+        # the dish next to this one by what is in it, with its drawing; the names below are the same collection
+        near = [BYID[x] for x in EX["s"].get(rid, []) if x in BYID and x in recipe_url and (lang != "es" or x in ES) and x not in NI_]
+        seen_p = {}; near = [b for b in near if seen_p.setdefault(pic_of(b), []).append(b) or len(seen_p[pic_of(b)]) < 3][:6]  # no column of the same drawing
+        pool = [b for b in pool if b not in near]
+        nearh = "".join(f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>{e(short(name_of(b, lang)))}</b><small>{e(", ".join(x for x in (split_name(name_of(b, lang))[1].replace(" · ", ", "), f"{b[8]} kcal" if b[8] else "") if x))}</small></span></a></li>' for b in near)
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
         # tech cards this one refers to ("see the Pâte Sucrée tech card")
         lk = [b for b in (BYID.get(x) for x in d.get("ln") or []) if b and (lang != "es" or b[0] in ES)]
@@ -1235,12 +1252,12 @@ def main():
         jump = "".join(f'<a href="#{k}">{v}</a>' for k, v in (("ing", R["ing"]), ("met", R["method"]), ("alg", R["allergens"])) + ((("nut", R["nutr"]),) if nut else ()))
         body = f"""<p class="crumb"><a href="{cards_root}">{R["tc"]}</a> › <a href="{cpath(fi, lang)}">{e(fname)}</a>{' › ' + e(sec_en(sub)) if sub and lang == "en" else ''}</p>
 <header class="rh"><div class="rht"><p class="ser">TQ-{rid[:5].upper()} · {e(fname.upper())} · BASE {N}</p><h1>{e(t)}</h1>{f'<p class="lead">{e(s_)}</p>' if s_ else ''}<div class="meta">{''.join(chips)}</div>{f'<div class="meta">{algc}</div>' if algc else ''}{f'<p class="yl">{e(yl)}</p>' if yl else ''}</div><img class="ico rhi" src="/img/dish/{pic}.webp" alt="" width="128" height="128"></header>
-<div class="byr">{byline}<div class="qa"><button type="button" class="sh" data-share="{e(SW[1])}">{SW[0]}</button><button type="button" onclick="print()">{R["print"]}</button><button type="button" data-off="{e(G.CARD[lang]["saved"])}" data-bad="{e(G.CARD[lang]["offbad"])}">{G.CARD[lang]["off"]}</button></div></div>
+<div class="byr">{byline}<div class="qa"><button type="button" class="sh" data-share="{e(SW[1])}">{SW[0]}</button><button type="button" onclick="print()">{R["print"]}</button>{SE.HR.save_button(pic, ", ".join(x for x in (nlab(a, lang), f"{kcal} kcal" if kcal else "") if x), "c", lang, "")}</div></div>
 <div class="scale"><label for="px"><b>{R["portions"].capitalize()}</b></label><span class="stp"><button class="pm" type="button" data-k="-1" aria-label="{SW[3]}">−</button><input id="px" type="number" aria-label="{R["portions"].capitalize()}" min="1" max="5000" inputmode="numeric" value="{N}" data-n="{N}"><button class="pm" type="button" data-k="1" aria-label="{SW[4]}">+</button></span><span class="pre">{"".join(f'<button type="button" data-p="{x}">{x}</button>' for x in (10, 20, 50, 100, 250))}</span><button class="btn p ckb" type="button" data-cook>{dict(en="Cook mode", es="Modo cocina")[lang]}</button></div>
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 {SE.HR.from_card(rid, lang, slug, ROOT)}<div class="fact"><div><h2 id="alg">{R["allergens"]}</h2>{alg_html}</div><div>{nut.replace("<h2>", '<h2 id="nut">', 1)}</div></div>
-{note_html}<div class="np">{calc}
+{note_html}<div class="np">{f'<h2>{dict(en="Close to this dish", es="Platos parecidos")[lang]}</h2><ul class="dsh">{nearh}</ul>' if nearh else ""}{calc}
 {f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>' if rel else ''}</div>
 <script src="/s.js" defer></script><script src="/cook.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
@@ -1285,6 +1302,13 @@ def main():
         if c_ is None or c_ < 0: continue
         LIB_N[str(c_)] = LIB_N.get(str(c_), 0) + 1
         if c_ == 4 and (a[11] or 0) >= 1: LIB_N["4&d=1"] = LIB_N.get("4&d=1", 0) + 1
+    def what(b, lang, dn):
+        """What the dish is, in a few words: "Bourdeto" alone says nothing to a cook who is not from Corfu."""
+        return dsub(b, lang, dn) or next((e(x.strip()) + ", " for x in split_name(name_of(b, lang))[1].split(" · ") if len(x) > 3 and not x[0].isdigit() and x.strip().lower() not in ("vegan", "vegetarian", "vegano", "vegetariano")), "")
+    def sec_pic(lst):
+        """The drawing most cards of a section share."""
+        ps = [pic_of(b) for b in lst]
+        return f'<img src="/img/dish/{max(sorted(set(ps)), key=ps.count)}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">'
     cards, cards_es, CARD_F = [], [], {}
     for fi, (fname, fslug) in enumerate(folders):
         for lang in ("en", "es"):
@@ -1293,7 +1317,7 @@ def main():
             R = RW[lang]; fn = fname_of(fi, lang)
             lst.sort(key=lambda b: name_of(b, lang).lower())
             dn = dupnames(lst, lang)
-            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(fname_of(b[2], lang)) + ", " if b[2] != fi else e(sec_en(b[3])) + ", " if sub and b[3] and lang == "en" else ""}{e(nlab(b, lang))}{", " + str(b[8]) + " kcal" if b[8] else ""}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
+            li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{what(b, lang, dn)}{e(fname_of(b[2], lang)) + ", " if b[2] != fi else e(sec_en(b[3])) + ", " if sub and b[3] and lang == "en" else ""}{str(b[8]) + "\u00a0kcal" if b[8] else e(nlab(b, lang))}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
             groups = {}
             for b in lst: groups.setdefault(re.sub(r"^(.+?) \(\1\)$", r"\1", also_group(fname, fi, b)) if lang == "en" else "", []).append(b)
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
@@ -1303,7 +1327,7 @@ def main():
                 gn = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
                 items = (f'<input id="cf" class="cf" type="search" placeholder="{dict(en="Filter by dish or product", es="Filtrar por plato o producto")[lang]}" aria-label="Filter">'
                          + '<nav class="wbar np" aria-label="On this page">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
-                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
+                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{sec_pic(groups[g])}{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
             c_h1, c_lead = e(fn), R["c_lead"].format(n=len(lst))
@@ -1316,7 +1340,7 @@ def main():
             urls.append(cpath(fi, lang))
             ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]
             if ds: LASTMOD[cpath(fi, lang)] = max(ds)
-            card = f'<a class="card coll" href="{cpath(fi, lang)}"><img class="ico" src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="56" height="56"><span><b>{e(fn)}</b><small>{len(lst)} {R["tc"].lower()}</small></span></a>'
+            card = f'<a class="card coll" href="{cpath(fi, lang)}"><img class="ico" src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="56" height="56"><span><b>{e(fn)}</b><small>{len(lst)} {dict(en="cards", es="fichas")[lang]}</small></span></a>'
             (cards if lang == "en" else cards_es).append(card); CARD_F[card] = fname
     n_rec = len(recipe_url)
     def grouped(cl, lang):
@@ -1359,9 +1383,11 @@ def main():
                     else ("Plato, producto o cocina", "Nada encontrado. Prueba un producto u otra grafía."))
         return f'<input id="rq" class="cf" type="search" placeholder="{e(ph)}" aria-label="{e("Search tech cards" if lang == "en" else "Buscar fichas")}" data-src="{src}" data-none="{e(none)}" autocomplete="off"><ul id="rr" class="list grid" hidden></ul>'
     top = [i for i in sorted(POP, key=POP.get) if i in recipe_url][:48]
-    pop_html = ('<h2>Tech cards chefs open most</h2><ul class="list grid">' + "".join(f'<li><a href="{recipe_url[i]}">{e(short(BYID[i][1]))}</a></li>' for i in top) + "</ul>") if top else ""
+    pop_li = lambda i: f'<li><a href="{recipe_url[i]}"><img src="/img/dish/{pic_of(BYID[i])}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>{e(short(BYID[i][1]))}</b><small>{e(fname_of(BYID[i][2], "en"))}</small></span></a></li>'
+    pop_html = ('<h2>Tech cards chefs open most</h2><ul class="dsh pop">' + "".join(map(pop_li, top[:12])) + "</ul>"
+                + (f'<details class="hrec"><summary>{len(top) - 12} more</summary><ul class="list grid">' + "".join(f'<li><a href="{recipe_url[i]}">{e(short(BYID[i][1]))}</a></li>' for i in top[12:]) + "</ul></details>" if len(top) > 12 else "")) if top else ""
     page("/recipes/", f"{n_rec:,} professional tech cards for chefs | Toquebook", f"{n_rec:,} professional tech cards in {len(cards)} collections: cuisines, banquet, buffet, pastry, bakery, fine dining. Grams, yields, allergens, nutrition.",
-         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{q_box("en")}<nav class="ln" aria-label="More ways into the library">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav><div id="rg">{grouped(cards, "en")}{pop_html}</div>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p><script src="/s.js" defer></script>',
+         f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{q_box("en")}<nav class="ln lnk" aria-label="More ways into the library">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav><div id="rg">{grouped(cards, "en")}{pop_html}</div>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
         page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
@@ -1426,7 +1452,7 @@ def main():
     hsets = json.load(open(os.path.join(ROOT, "tools/site-data/sets.json"), encoding="utf-8"))
     hmore = json.load(open(os.path.join(ROOT, "tools/site-data/home-more.json"), encoding="utf-8"))
     hyear = PS.Y.load(ROOT, hsets)
-    hctx = dict(slug=slug, by={s_["id"]: s_ for s_ in hsets}, order=hyear["north"], n_home=len({d_["id"] for s_ in hsets for d_ in s_["dishes"]} | {d_["id"] for d_ in hmore}))
+    hctx = dict(tonight=SE.HR.tonight(({d_["id"]: d_ for s_ in hsets for d_ in s_["dishes"]} | {d_["id"]: d_ for d_ in hmore}).values()), slug=slug, by={s_["id"]: s_ for s_ in hsets}, order=hyear["north"], n_home=len({d_["id"] for s_ in hsets for d_ in s_["dishes"]} | {d_["id"] for d_ in hmore}))
     os.makedirs(os.path.join(OUT, "52-weeks"), exist_ok=True)
     for lg, half in ((a_, b_) for a_ in ("en", "es") for b_ in ("north", "south")):  # the home page is built for today: its script reads the other weeks from here
         o_ = hyear[half]
@@ -1447,6 +1473,7 @@ def main():
         page(px + "/", H["title"], H["desc"].format(n=nrl), PS.home_body(lang, hctx, ticket(T, lang), hgroups(lang), f"{len(ES):,}".replace(",", ".") if lang == "es" else nrl, len(cards), get_app_buttons(lang=lang), countdown(lang)),
              ld_home, lang, {k: PFX[k] + "/" for k in HOME})
         AP = G.APPP[lang]
+        new = "".join(f'<div class="card"><img class="ico fi" src="/img/{i_}.webp" alt="" width="72" height="72" loading="lazy"><h3>{h_}</h3><p>{x_}</p></div>' for i_, (h_, x_) in zip(G.NEW_ICON, AP["new"][1]))
         steps = "".join(f"<li>{x.format(s=G.SHARE_SVG, p=G.PLUS_SVG)}</li>" for x in AP["ios"][2])
         andr = f'<a class="btn p" href="{play_ref("home")}">{L[lang]["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{L[lang]["soon"]}</span>'
         page(G.APP_PATH[lang], AP["title"], AP["desc"].format(n=nrl),
@@ -1454,6 +1481,7 @@ def main():
 <span class="ph"><img src="/img/app-week.webp" alt="" width="560" height="901" decoding="async"><img src="/img/app-shop.webp" alt="" width="560" height="901" decoding="async"></span></div>
 <h2>{AP["home"][0]}</h2><p class="apl">{AP["home"][1]}</p><div class="shw"><div class="shots">{PR.row(lang)}</div></div>
 <p class="ln"><a href="{"/es/52-semanas/" if lang == "es" else "/52-weeks/"}">{AP["home"][2]}</a></p>
+<h2>{AP["new"][0]}</h2><div class="grid feat">{new}</div>
 <h2>{AP["get"]}</h2><ol class="ways"><li><h3>{AP["web"][0]}</h3><p>{AP["web"][1]}</p><a class="btn p" href="{APP3}">{AP["open"]}</a></li>
 <li><h3>{AP["android"][0]}</h3><p>{AP["android"][1]}</p>{andr}</li>
 <li id="iphone"><h3>{AP["ios"][0]}</h3><p>{AP["ios"][1]}</p><ol class="steps-i">{steps}</ol></li></ol>
@@ -1502,6 +1530,7 @@ def main():
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
     home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=poster)
+    home_ctx.update(uses=EX["h"], du=du); SV.build(page, get_app_buttons, NOINDEX)
     urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
     urls += PR.build(dict(gctx, root=ROOT, learn=learn, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
     urls += X.build(dict(base=BASE, app=APP3, page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))

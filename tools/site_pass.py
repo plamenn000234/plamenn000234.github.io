@@ -7,10 +7,12 @@ decides which one is seen. Fuego lives in the professional part only.
 
 Styles and scripts are plain files in tools/pass/: pass.css goes last into s.css, nav.js into h.js, home.js and cook.js are pages' own."""
 import html, json, os, re, shutil
+from concurrent.futures import ThreadPoolExecutor
 
 import site_extra as X
 import site_global as G
 import site_home as HR
+import site_saved as SV
 import site_sets as SE
 import site_year as Y
 
@@ -59,14 +61,14 @@ def menus(coll):
     yw = Y.T
     m = {
         "en": dict(
-            home=[dict(h="Plan", l=[(yw["en"]["nav"], Y.PATH["en"]), ("All ready weeks", "/meal-prep/"), ("Single recipes for home", HR.PATHS["en"]), ("How long food keeps", SE.SK.URL["en"])]), dict(h="Weeks by need", w=1, l=hub("en"))],
-            lib=[dict(h="Find a card", l=[("Search with filters", "/search/"), ("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("New this month", "/new/"), ("In Spanish", "/es/recetas/")]), dict(h="Collections", w=1, l=cl("en") + [("All collections", "/recipes/#rg")]), dict(h="Behind the cards", l=[("Quantities per person", "/portions/"), ("Tech card standard", "/standard/"), (sn("ref", "en"), sp("ref", "en")), (sn("gloss", "en"), sp("gloss", "en"))])],
+            home=[dict(h="Plan", l=[(yw["en"]["nav"], Y.PATH["en"]), ("All ready weeks", "/meal-prep/"), ("Single recipes for home", HR.PATHS["en"]), ("How long food keeps", SE.SK.URL["en"]), (SV.NAV["en"], SV.PATHS["en"])]), dict(h="Weeks by need", w=1, l=hub("en"))],
+            lib=[dict(h="Find a card", l=[("Search with filters", "/search/"), ("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("New this month", "/new/"), ("In Spanish", "/es/recetas/"), (SV.NAV["en"], SV.PATHS["en"])]), dict(h="Collections", w=1, l=cl("en") + [("All collections", "/recipes/#rg")]), dict(h="Behind the cards", l=[("Quantities per person", "/portions/"), ("Tech card standard", "/standard/"), (sn("ref", "en"), sp("ref", "en")), (sn("gloss", "en"), sp("gloss", "en"))])],
             calc=[dict(h="Calculators", w=1, l=calc("en")), dict(h="On paper", l=[("Free kitchen templates", "/templates/"), (sn("ref", "en"), sp("ref", "en"))])],
             kit=[dict(h="Services", l=[("Tech cards for your menu", "/services/"), ("Event planners", "/plan/"), (sn("hol", "en"), sp("hol", "en"))]), dict(h="Your team", l=[(sn(k, "en"), sp(k, "en")) for k in ("teams", "schools", "learn", "arts")] + [("Free templates", "/templates/")])],
             app=[dict(h="Get the app", l=[("Open it in the browser", APP), ("Add it to an iPhone", "/app/#iphone"), ("What it does", "/app/")]), dict(h="Toquebook", l=[(sn("about", "en"), sp("about", "en")), ("Press kit", "/press/"), ("Questions and answers", "/faq/")])]),
         "es": dict(
-            home=[dict(h="Planificar", l=[(yw["es"]["nav"], Y.PATH["es"]), ("Todos los menús", "/es/meal-prep/"), ("Recetas sueltas para casa", HR.PATHS["es"]), ("Cuánto aguanta la comida", SE.SK.URL["es"])]), dict(h="Menús según lo que buscas", w=1, l=hub("es"))],
-            lib=[dict(h="Encontrar una ficha", l=[("Todas las fichas en español", "/es/recetas/"), ("Búsqueda con filtros (EN)", "/search/"), ("Por ingrediente (EN)", "/ingredient/"), ("Por técnica (EN)", "/technique/")]), dict(h="Colecciones", w=1, l=cl("es") + [("Todas las colecciones", "/es/recetas/#rg")]), dict(h="Consulta", l=[(sn(k, "es"), sp(k, "es")) for k in ("gloss", "ref")])],
+            home=[dict(h="Planificar", l=[(yw["es"]["nav"], Y.PATH["es"]), ("Todos los menús", "/es/meal-prep/"), ("Recetas sueltas para casa", HR.PATHS["es"]), ("Cuánto aguanta la comida", SE.SK.URL["es"]), (SV.NAV["es"], SV.PATHS["es"])]), dict(h="Menús según lo que buscas", w=1, l=hub("es"))],
+            lib=[dict(h="Encontrar una ficha", l=[("Todas las fichas en español", "/es/recetas/"), ("Búsqueda con filtros (EN)", "/search/"), ("Por ingrediente (EN)", "/ingredient/"), ("Por técnica (EN)", "/technique/"), (SV.NAV["es"], SV.PATHS["es"])]), dict(h="Colecciones", w=1, l=cl("es") + [("Todas las colecciones", "/es/recetas/#rg")]), dict(h="Consulta", l=[(sn(k, "es"), sp(k, "es")) for k in ("gloss", "ref")])],
             calc=[dict(h="Calculadoras", w=1, l=calc("es")), dict(h="En papel", l=[("Plantillas de cocina (EN)", "/templates/"), (sn("ref", "es"), sp("ref", "es"))])],
             kit=[dict(h="Servicios", l=[("Fichas para tu carta", "/es/services/"), ("Planificadores de eventos (EN)", "/plan/"), (sn("hol", "es"), sp("hol", "es"))]), dict(h="Tu equipo", l=[(sn(k, "es"), sp(k, "es")) for k in ("teams", "schools", "learn", "arts")])],
             app=[dict(h="Usar la app", l=[("Abrirla en el navegador", APP), ("Añadirla a un iPhone", "/es/app/#iphone"), ("Qué hace", "/es/app/")]), dict(h="Toquebook", l=[(sn("about", "es"), sp("about", "es"))])]),
@@ -118,7 +120,7 @@ HT = {
                week="Week {w}: {n}", wp="Cook three dishes in one go on Sunday, {m} in all, and dinner is ready from Monday to Friday.", open="Open this week", all="See all 52 weeks",
                ph="{n} tech cards that follow your guests", pp="Grams, temperatures, HACCP points and 14 allergens on every card. Move the number and every line moves with it.", browse="Browse tech cards", event="Plan an event",
                eat="{a} and {b}", days=["Sunday", "Mon", "Tue", "Wed", "Thu", "Fri"], buy="To buy for <span class=\"np\">4</span>", rest="and {n} more lines", shop="Whole shopping list", kcal="{k} kcal and {p} g of protein",
-               nx="The next four weeks", nxp="Every week has three dinners, one shopping list and a cooking plan by the minute.", more="All ready weeks", single="{n} single recipes for home",
+               nx="The next four weeks", nxp="Every week has three dinners, one shopping list and a cooking plan by the minute.", more="All ready weeks", din="Dinner tonight", dinp="On the table within 45 minutes, for two to eight.", single="{n} single recipes for home",
                ban="An event for <span class=\"np2\">80</span>", banp="Menus with quantities, an order list and a prep plan by the day.", bl=[("Wedding banquet", "/plan/wedding-banquet-120-guests/"), ("Buffet dinner", "/plan/buffet-dinner-100-guests/"), ("Canapé reception", "/plan/canape-reception-100-guests/"), ("All event planners", "/plan/")],
                cal="Work it out", calp="Kitchen calculators that open at once, no sign-up.",
                lib="The library", libp="{n} tech cards in {c} collections, open to everyone. Search by dish, product or cuisine.", libs="Search {n} cards", liba="All collections", libg=[("Cuisines", "cuisine"), ("Dishes", "dish"), ("Pastry and bread", "pastry"), ("Events", "event")],
@@ -128,7 +130,7 @@ HT = {
                week="Semana {w}: {n}", wp="Cocina tres platos de una vez el domingo, {m} en total, y la cena está lista de lunes a viernes.", open="Abrir esta semana", all="Ver las 52 semanas",
                ph="{n} fichas técnicas que siguen a tus comensales", pp="Gramos, temperaturas, puntos APPCC y 14 alérgenos en cada ficha. Cambia el número y cambia cada línea.", browse="Ver las fichas", event="Planificar un evento",
                eat="{a} y {b}", days=["domingo", "lunes", "martes", "miércoles", "jueves", "viernes"], buy="Comprar para <span class=\"np\">4</span>", rest="y {n} líneas más", shop="Lista de la compra entera", kcal="{k} kcal y {p} g de proteína",
-               nx="Las próximas cuatro semanas", nxp="Cada semana trae tres cenas, una lista de la compra y un plan de cocina minuto a minuto.", more="Todos los menús", single="{n} recetas sueltas para casa",
+               nx="Las próximas cuatro semanas", nxp="Cada semana trae tres cenas, una lista de la compra y un plan de cocina minuto a minuto.", more="Todos los menús", din="Para cenar hoy", dinp="En la mesa en 45 minutos, para dos a ocho personas.", single="{n} recetas sueltas para casa",
                ban="Un evento para <span class=\"np2\">80</span>", banp="Menús con cantidades, lista de pedido y plan de producción por días (en inglés).", bl=[("Banquete de boda", "/plan/wedding-banquet-120-guests/"), ("Cena bufé", "/plan/buffet-dinner-100-guests/"), ("Recepción con canapés", "/plan/canape-reception-100-guests/"), ("Todos los planificadores", "/plan/")],
                cal="Calcular", calp="Calculadoras de cocina que se abren al momento, sin registro.",
                lib="La biblioteca", libp="{n} fichas técnicas en español, abiertas para todos. Busca por plato, producto o cocina.", libs="Buscar entre {n} fichas", liba="Todas las colecciones", libg=[("Cocinas", "cuisine"), ("Platos", "dish"), ("Pastelería y pan", "pastry"), ("Eventos", "event")],
@@ -212,6 +214,8 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
     if two:
         nx = (f'<section class="nx"><div class="sh"><h2>{t["nx"]}</h2><p>{t["nxp"]}</p></div><ul class="wk4" data-next>{next_four(w, order, by, lang)}</ul>'
               f'<p class="ln"><a href="{Y.PATH[lang]}">{t["all"]}</a><a href="{T["home"][0]}">{t["more"]}</a><a href="{HR.PATHS[lang]}">{t["single"].format(n=ctx["n_home"])}</a></p></section>')
+        din = "".join(f'<li><a href="{HR.address(ctx, d, lang)}"><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><b>{e(d["n"][0 if lang == "en" else 1])}</b><small>{HR.mins(d["min"])}</small></a></li>' for d in ctx["tonight"])
+        nx += f'<section class="shf din"><div class="sh"><h2>{t["din"]}</h2><p>{t["dinp"]}</p></div><div class="shw2"><ul>{din}</ul></div></section>'
     cols = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{e(n)} <small>{c}</small></a></li>" for n, u, c in groups[k][:9])}</ul></div>' for h, k in t["libg"] if groups.get(k))
     lib = (f'<section class="lb bleed"><div class="w"><div class="sh"><h2>{t["lib"]}</h2><p>{t["libp"].format(n=n_rec, c=n_col)}</p><button class="ms" type="button" data-search=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>{t["libs"].format(n=n_rec)}</button></div>'
            f'<div class="lbc">{cols}</div><p class="ln"><a href="{T["lib"][0]}">{t["liba"]}</a></p></div></section>')
@@ -232,7 +236,8 @@ def hot(text):
 def index_row(card):
     """A collection tile as a line of the index: the name and the number of cards."""
     u, n = re.search(r'href="([^"]+)"', card).group(1), re.search(r"<small>([\d,.]+)", card).group(1)
-    return f'<li><a href="{u}">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
+    pic = re.search(r'src="([^"]+)"', card).group(1)
+    return f'<li><a href="{u}"><img src="{pic}" alt="" width="36" height="36" loading="lazy" decoding="async">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
 
 
 def big_pictures(root, out):
@@ -259,14 +264,14 @@ def big_pictures(root, out):
         under = white(p.size).convert("RGBA"); under.putalpha(rim); top = p.convert("RGBA"); top.putalpha(a)
         return Image.alpha_composite(under, top)
 
-    for f in sorted(os.listdir(big)):
+    def tool(f):
         cut_out(Image.open(os.path.join(big, f)).convert("RGB"), os.path.join(root, "img/tool", f)).save(os.path.join(dst, "t-" + f), "WEBP", quality=72, method=4)
-    for f in sorted(os.listdir(src)):
-        if not f.endswith("-1x1.jpg"): continue
+    def dish(f):
         p = Image.open(os.path.join(src, f)); p.draft("RGB", (600, 600)); p = p.convert("RGB").point(lambda v: min(255, round(v * 255 / 249)))
         p = p.crop(ink(p)); k = 520 / max(p.size); p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
         im = white((520, 520)); im.paste(p, ((520 - p.width) // 2, (520 - p.height) // 2))
         cut_out(im, os.path.join(root, "img/dish", f[:-8] + ".webp")).save(os.path.join(dst, f[:-8] + ".webp"), "WEBP", quality=70, method=4)
+    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(tool, sorted(os.listdir(big)))); list(pool.map(dish, sorted(f for f in os.listdir(src) if f.endswith("-1x1.jpg"))))
 
 
 FOOT = {"en": ("At home", "Recipes", "Kitchen tools", "Learn", "Toquebook"), "es": ("En casa", "Fichas", "Herramientas", "Aprender", "Toquebook"), "de": ("Zu Hause", "Rezepturen", "Werkzeuge", "Lernen", "Toquebook")}
@@ -278,7 +283,7 @@ def footer(lang, px, switch, t, say, social, stickers, contact, extra):
     w = lambda a, b, c: {"en": a, "es": b, "de": c}[lang]
     hl = lang if lang in Y.PATH else "en"; tail = " (EN)" if lang == "de" else ""
     cols = [
-        [(Y.T[hl]["nav"] + tail, Y.PATH[hl]), (w("Ready weeks", "Menús para la semana", "Meal-Prep-Sets (EN)"), SE.PATH[hl]), (w("Single recipes", "Recetas sueltas", "Einzelne Rezepte (EN)"), HR.PATHS[hl]), (w("How long food keeps", "Cuánto aguanta la comida", "Wie lange Essen hält (EN)"), SE.SK.URL[hl])],
+        [(Y.T[hl]["nav"] + tail, Y.PATH[hl]), (w("Ready weeks", "Menús para la semana", "Meal-Prep-Sets (EN)"), SE.PATH[hl]), (w("Single recipes", "Recetas sueltas", "Einzelne Rezepte (EN)"), HR.PATHS[hl]), (w("How long food keeps", "Cuánto aguanta la comida", "Wie lange Essen hält (EN)"), SE.SK.URL[hl]), (SV.NAV[lang], SV.PATHS[hl])],
         [(t["cards"], T["lib"][0].split("#")[0]), (w("Search with filters", "Búsqueda con filtros (EN)", "Suche mit Filtern (EN)"), "/search/")] + ([("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("New this month", "/new/"), ("Quantities per person", "/portions/"), ("Tech card standard", "/standard/")] if en else []) + [x("hol")],
         [x("tools"), (w("Event planners", "Planificadores de eventos (EN)", "Event-Planer (EN)"), "/plan/"), x("ref")] + ([("Free kitchen templates", "/templates/")] if en else []),
         [x("gloss"), x("arts"), x("learn"), x("schools"), x("teams")],

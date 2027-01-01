@@ -162,7 +162,9 @@ def mins(m):
     return " ".join(x for x in (f"{h} h" if h else "", f"{r} min" if r else "") if x)
 
 
-PRINT = {"en": '<button class="btn pr" type="button" onclick="print()">Print the week</button>', "es": '<button class="btn pr" type="button" onclick="print()">Imprimir la semana</button>'}
+HREC = {"en": "Ingredients and method of this dish", "es": "Ingredientes y preparación de este plato"}
+small = lambda b: re.sub(r" \(([\d.,]+ k?g)\)$", r" <small>(\1)</small>", b)  # "3 (400 g)": the weight is the quieter half
+PRINT = {"en": ("Print the week", "Share", "Link copied", "Send the list"), "es": ("Imprimir la semana", "Compartir", "Enlace copiado", "Enviar la lista")}
 
 YEAR = {"en": ("/52-weeks/", "52 weeks of dinners"), "es": ("/es/52-semanas/", "52 semanas de cenas")}
 
@@ -223,26 +225,30 @@ def build(ctx):
             u = PATH[lang] + s["id"] + "/"; ds = s["dishes"]
             week = sorted((d, 0 if (k == 2 and d == 2) else 1, k) for k, days in enumerate(s["days"]) for d in days)
             wk = "".join(f'<li><a href="#{ds[k]["k"]}"><b>{DAY[lang][d]}</b><img src="/img/dish/{ds[k]["art"]}.webp" alt="" width="128" height="128" decoding="async"><span>{e(ds[k]["n"][li])}</span><small>{t["even"] if ev else t["lunch"]}, {t["fr"] if d <= 2 else t["fz"]}</small></a></li>' for d, ev, k in week)
-            buy = "".join(f'<div><h3>{SEC[lang][i]}</h3><ul>' + "".join(f'<li><span>{e(x["n"][li])}</span> <b>{e(x["b"][li])}</b></li>' for x in xs) + "</ul></div>" for i, xs in enumerate(s["shop"]) if xs)
+            buy = "".join(f'<div><h3>{SEC[lang][i]}</h3><ul>' + "".join(f'<li><span>{e(x["n"][li])}</span> <b>{small(e(x["b"][li]))}</b></li>' for x in xs) + "</ul></div>" for i, xs in enumerate(s["shop"]) if xs)
             if s["home"]: buy += f'<div><h3>{t["home"]}</h3><p>{e(", ".join(x[li] for x in s["home"]))}</p></div>'
-            plan = "".join(f'<li><time>{j["at"]}</time><div><b>{e(ds[j["d"]]["n"][li])}</b><br>{ctx["hot"](e(j["t"][li]))}' + (f'<small>{", ".join(x for x in (t["oven"].format(t=j["oven"]) if j["oven"] else "", t["wait"].format(m=exact(j["wait"])) if j["wait"] else "") if x)}</small>' if j["wait"] or j["oven"] else "") + "</div></li>" for j in s["plan"])
+            def at_step(j):  # which step of which dish this is: its amounts go under it
+                d = ds[j["d"]]; i = next((i for i, x in enumerate(d["s"]) if x[0] == j["t"][0]), None)
+                u_ = "" if i is None else ctx["du"](ctx["uses"].get(d["id"], []), i)
+                return u_ and f'{u_} data-d="{j["d"]}"'
+            plan = "".join(f'<li{at_step(j)}><time>{j["at"]}</time><div><b>{e(ds[j["d"]]["n"][li])}</b><br>{ctx["hot"](e(j["t"][li]))}' + (f'<small>{", ".join(x for x in (t["oven"].format(t=j["oven"]) if j["oven"] else "", t["wait"].format(m=exact(j["wait"])) if j["wait"] else "") if x)}</small>' if j["wait"] or j["oven"] else "") + "</div></li>" for j in s["plan"])
             rec, ld = "", []
             for d in ds:
                 amt = lambda x: e(x["a"][li] or f'{x["g"]} g') + (f' <small>({round(x["g2"])} g)</small>' if x["a"][li] and x["g2"] >= 1 else "")
                 rec += (f'<section class="hdish" id="{d["k"]}"><div class="hh"><img src="/img/dish/{d["art"]}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h2><a href="{HR.address(ctx, d, lang)}">{e(d["n"][li])}</a></h2><p class="note">{mins(d["min"])}, {mins(d["act"])} {t["act"]}. {d["nu"][3]} kcal, {d["nu"][0]} g {t["prot"]} {t["per"]}.</p></div></div>'
-                        f'<div class="hcols"><div><h3>{t["ing2"]}</h3><ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span> <b>{amt(x)}</b></li>" for x in d["i"])}</ul></div><div><h3>{t["how"]}</h3><ol>{"".join(f"<li>{ctx['hot'](e(x[li]))}</li>" for x in d["s"])}</ol>'
-                        f'<h3>{t["eve"]}</h3><p>{e(d["e"][li])}{" " + t["serve"] + ": " + e(d["d"][li]) + "." if d["d"] else ""}</p><p class="note">{t["al"]}: {e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}.</p>'
-                        + (f'<p class="np"><a href="{url[d["id"]]}">{t["card"]}</a></p>' if d["id"] in url else "") + "</div></div></section>")
+                        f'<p><b>{t["eve"]}.</b> {e(d["e"][li])}{" " + t["serve"] + ": " + e(d["d"][li]) + "." if d["d"] else ""}</p><details class="hrec"><summary>{HREC[lang]}</summary><div class="hcols"><div><h3>{t["ing2"]}</h3><ul class="hi">{"".join(f"<li><span>{e(x['n'][li])}</span> <b>{amt(x)}</b></li>" for x in d["i"])}</ul></div><div><h3>{t["how"]}</h3><ol>{"".join(f"<li{ctx['du'](ctx['uses'].get(d['id'], []), i)}>{ctx['hot'](e(x[li]))}</li>" for i, x in enumerate(d["s"]))}</ol>'
+                        f'<p class="note">{t["al"]}: {e(", ".join(al[a - 1] for a in d["al"])) or t["none"]}.</p>'
+                        + (f'<p class="np"><a href="{url[d["id"]]}">{t["card"]}</a></p>' if d["id"] in url else "") + "</div></div></details></section>")
                 ld.append({"@type": "ListItem", "position": len(ld) + 1, "name": d["n"][li], "url": ctx["base"] + HR.address(ctx, d, lang)})
             f = dict(d=s["x"][li].rstrip("."), m=mins(s["min"]), a=mins(s["act"]), s=s["n"][li])
             og = ctx["poster"] and f'og-site/sets/{lang}-{s["id"]}.jpg'
             if og: ctx["poster"].week(os.path.join(ctx["out"], og), s["n"][li], ONCE[lang].format(m=mins(s["min"])), [(d["n"][li], d["art"]) for d in ds])
             page(u, HR.brand(t["st"].format(**f)), t["sd"].format(**f),
-                 f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><div class="wkp"><div class="hhd"><div><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p><div class="acts"><button class="btn p" type="button" data-cook>{t["run"]}</button>{PRINT[lang]}</div></div></div>'
-                 f'<h2 class="vh">{t["week"]}</h2><div class="rl"></div><ul class="wkd">{wk}</ul><nav class="wbar np" aria-label="{"On this page" if lang == "en" else "En esta página"}"><a href="#buy">{t["buy"]}</a><a href="#plan">{t["plan"]}</a>{"".join(f"<a href='#{d['k']}'>{e(d['n'][li])}</a>" for d in ds)}</nav><section class="slip" id="buy"><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p>{HR.seg(2, t["people"], 1)}{HR.MEASURES if lang == "en" else ""}<div class="buy">{buy}</div></section>'
+                 f'<p class="crumb"><a href="{PATH[lang]}">{t["all"]}</a></p><div class="wkp"><div class="hhd"><div><h1>{e(s["n"][li])}</h1><p class="lead">{t["sl"].format(**f)}</p><div class="acts"><button class="btn p" type="button" data-cook>{t["run"]}</button>{HR.save_button(ds[0]["art"], e(", ".join(d["n"][li] for d in ds)), "w", lang)}</div><div class="qa"><button type="button" data-share="{PRINT[lang][2]}">{PRINT[lang][1]}</button><button class="pr" type="button" onclick="print()">{PRINT[lang][0]}</button></div></div></div>'
+                 f'<h2 class="vh">{t["week"]}</h2><div class="rl"></div><ul class="wkd">{wk}</ul><nav class="wbar np" aria-label="{"On this page" if lang == "en" else "En esta página"}"><a href="#buy">{t["buy"]}</a><a href="#plan">{t["plan"]}</a>{"".join(f"<a href='#{d['k']}'>{e(d['n'][li])}</a>" for d in ds)}</nav><section class="slip" id="buy"><h2>{t["buy"]}</h2><p class="note">{t["buyn"]}</p>{HR.seg(2, t["people"], 1)}{HR.MEASURES if lang == "en" else ""}<div class="buy">{buy}</div><p class="np lsb"><button class="btn" type="button" data-list=".buy">{PRINT[lang][3]}</button></p></section>'
                  f'<h2 class="pg" id="plan">{t["plan"]}</h2><p class="note">{t["plann"]}</p><p class="segn np" hidden>{t["segn"]}</p><ol class="mins">{plan}</ol><h2>{t["keep_h"]}</h2><p>{t["keep"]} <a class="np" href="{SK.URL[lang]}">{SK.T[lang]["link"]}</a>.</p><div class="pg">{rec}</div><p class="ponly">{ctx["base"].split("//")[1]}{u}</p></div>'
                  f'<div class="cta"><h2>{t["cta"]}</h2><p>{t["ctap"]}</p>{go(s)}</div>'
-                 f'<div class="np"><h2>{t["more"]}</h2><ul class="sets">{"".join(card(x) for x in near(s))}</ul><p class="ln"><a href="{PATH[lang]}">{t["all"]}</a><a href="{YEAR[lang][0]}">{YEAR[lang][1]}</a></p><p class="note">{t["src"]}</p></div>{'<script src="/us.js" defer></script>' if lang == "en" else ""}<script src="/cook.js" defer></script>',
+                 f'<div class="np"><h2>{t["more"]}</h2><ul class="sets">{"".join(card(x) for x in near(s))}</ul><p class="ln"><a href="{PATH[lang]}">{t["all"]}</a><a href="{YEAR[lang][0]}">{YEAR[lang][1]}</a></p><p class="note">{t["src"]}</p></div><script src="/s.js" defer></script>{'<script src="/us.js" defer></script>' if lang == "en" else ""}<script src="/cook.js" defer></script>',
                  {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}, lang, alts(s["id"] + "/"), og and f'{ctx["base"]}/{og}')
             urls.append(u)
     into_search(ctx, sets)
