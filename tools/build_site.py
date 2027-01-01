@@ -1324,10 +1324,17 @@ def main():
         if len(out) < 6: return ""
         return (f'<section class="fst np"><h2>{dict(en="Start with these", es="Para empezar")[lang]}</h2><ul>' + "".join(
             f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" srcset="/img/dish/{pic_of(b)}.webp 192w, /img/big/{pic_of(b)}.webp 520w" sizes="(max-width:620px) 96px, 132px" alt="" width="132" height="132" decoding="async"><b>{e(short(name_of(b, lang)))}</b></a></li>' for b in out) + "</ul></section>")
-    def sec_pic(lst):
-        """The drawing most cards of a section share."""
-        ps = [pic_of(b) for b in lst]
-        return f'<img src="/img/dish/{max(sorted(set(ps)), key=ps.count)}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">'
+    def sec_pics(groups, lang, fi):
+        """A drawing for each section: what its name says, else its best known dish; no drawing twice on a page."""
+        out, used = {}, set()
+        own = CGROUP.get(folders[fi][0]) == "cuisine" or folders[fi][1] == "canapes"
+        for g in sorted(groups, key=lambda g: not LK.sec_art(g)):
+            lst = sorted(groups[g], key=lambda b: (fame(b), len(short(name_of(b, lang)))))
+            best = [LK.sec_art(g)] + [pic_of(b) for b in lst]
+            if own and LK.SEC_DISH.search(g) and fame(lst[0]) <= (1000 if folders[fi][1] == "canapes" else 500): best = best[1:] + best[:1]
+            k = next((x for x in best if x and x not in used), best[1] if len(best) > 1 else best[0]); used.add(k)
+            out[g] = f'<img src="/img/dish/{k}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">'
+        return out
     cards, cards_es, CARD_F = [], [], {}
     for fi, (fname, fslug) in enumerate(folders):
         for lang in ("en", "es"):
@@ -1342,11 +1349,12 @@ def main():
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
                 order = sorted(groups, key=lambda g: (g == ALSO_OTHER, g == "", g.lower()))
                 gid = lambda g: "s-" + (slug(g) or "more")
+                sp = sec_pics(groups, lang, fi)
                 other = dict(en="More", es="Más")[lang]
                 gn = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
                 items = (f'<input id="cf" class="cf" type="search" placeholder="{dict(en="Filter by dish or product", es="Filtrar por plato o producto")[lang]}" aria-label="Filter">'
                          + '<nav class="wbar np" aria-label="On this page">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
-                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{sec_pic(groups[g])}{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
+                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{sp[g]}{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
             c_h1, c_lead = e(fn), R["c_lead"].format(n=len(lst))

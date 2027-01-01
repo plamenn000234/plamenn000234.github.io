@@ -444,3 +444,32 @@ def with_pic(path, alts, body):
     art = ""
     if m and m[3]: body, art = m[2] + body[m.end():], m[3]
     return _HEAD.sub(lambda g: f'<div class="mhd sbj"><img src="{art_src(k, True)}" alt="" width="240" height="240" fetchpriority="low" decoding="async"><div>{g[2]}</div></div>{art or g[1]}', body, count=1)
+
+
+# the drawing at the head of a section of a collection: what the word means to a cook; no line = the best known dish of the section
+SEC_ART = [(re.compile(r, re.I), k) for r, k in (
+    (r"^chinese & dim", "steamer"), (r"^filipino", "brownstew"), (r"^mini tartlets", "tartlets"), (r"^mayonnaise", "mayo"), (r"^cook-chill banquet", "l-blast-chiller"), (r"^tomato & veg", "l-pasta-sauce"), (r"^fermented salami", "salamiboard"), (r"^americas$", "taco"),
+    (r"^robata", "robata"), (r"^nikkei", "ceviche"), (r"^coverings", "whippedcream"), (r"^high-protein plates", "chickenbreast"), (r"^late-night", "fries"), (r"^pies, cakes", "applepie"), (r"^bar snacks", "onionrings"), (r"^sausages, pies", "sausages"),
+    (r"hot flask", "flask"), (r"mulled|hot punch|hot drinks", "punch"), (r"smoothies, shakes|^snacks, shakes", "milkshake"), (r"mocktail|zero-proof sig", "cocktailtall"), (r"coffee", "coffee"), (r"^iced teas|tea & inf", "teapot"),
+    (r"hot chocolate", "hotchocolate"), (r"juices|lemonade|fermented drinks|dates, drinks", "jug"), (r"syrups", "cordial"), (r"highball", "cocktailtall"), (r"stirred & spirit", "rocks"), (r"sours", "cocktailcoupe"),
+    (r"christmas feast", "turkeyroast"), (r"festive|christmas", "h-christmas"), (r"new year", "h-newyear"), (r"easter", "braid"), (r"halloween", "h-halloween"), (r"other holidays", "celebrate"), (r"ramadan", "h-ramadan"),
+    (r"porridge", "porridge"), (r"pancakes & griddle", "pancakes"), (r"^breakfast pastry|breakfast bakery", "croissant"), (r"breakfast & snack pots|healthy break|^granola", "granolapot"), (r"^(diner |hot |high-protein |international hotel )?(breakfast|buffet)( & snacks)?$", "l-breakfast"), (r"^eggs$", "poachedegg"),
+    (r"finger sandw", "fingersandwiches"), (r"wraps$|sandwiches, wraps", "wrap"), (r"hot sandwich|sandwiches & melts", "grilledcheese"), (r"sandwiches, burgers", "burger"), (r"chicken, fish & veggie burgers", "chickenburger"), (r"patties", "pattyfritters"), (r"burger", "burger"), (r"hot dogs", "hotdog"), (r"cold sandw", "baguette"), (r"sandwich", "clubsandwich"),
+    (r"raw bar|cold seafood", "oyster"), (r"crudo", "carpaccio"), (r"shellfish & crust", "lobster"), (r"shellfish cook", "mussels"), (r"whole fish", "wholefish"), (r"fish prep", "l-fish-prep"), (r"fabrication", "l-fish-prep"), (r"fish marinades", "marinatedherring"), (r"fish & seafood soups", "fishchowder"), (r"fish & seafood salads", "tunanicoise"),
+    (r"fish & meat by", "fishbroth"), (r"fish mains|^mains: fish", "fishfillet"), (r"bacalhau", "codpotato"), (r"^(fish|seafood)|grill & seafood", "grilledfish"),
+    (r"meat marinades", "l-marinades"), (r"poultry marinades", "marinade"), (r"pickle|ferments|kimchi", "jarveg"), (r"cream & pur", "creamsoup"), (r"cold soups", "chilledsoup"), (r"bean, lentil & grain", "lentil"), (r"meat & broth", "meatsoup"), (r"^consomm", "consommecup"), (r"broths|^stocks|stocks, sauces", "l-stocks"), (r"soups & lent", "redlentil"),
+    (r"layered salad", "grainsalad"), (r"slaws", "slaw"), (r"vegetable & leaf", "saladbowl"), (r"grain, pulse", "grainsalad"), (r"meat & poultry salads", "chickensalad"), (r"^salads, dips|^cold mezze|dips$", "hummus"), (r"^salads|cold salads", "saladbowl"),
+    (r"venison", "venison"), (r"wild boar", "rabbit"), (r"feathered", "pheasant"), (r"lamb, veal", "chops"), (r"beef steaks|^beef$", "boneinsteak"), (r"^pork$", "porkloin"), (r"poultry", "roastchicken"), (r"smoked meats", "smoker"), (r"^hot tapas", "croquettes"),
+    (r"^rice\b|rice, grains", "pilaf"), (r"^pasta, risotto", "risotto"), (r"^pasta$", "pastapomodoro"), (r"fresh pasta", "l-pasta-dough"), (r"^bases & doughs", "dough"), (r"^pizza", "pizza"), (r"batters, bread", "l-batters-biscuits"), (r"^thai$", "greencurry"),
+    (r"plant protein", "tofu"), (r"vegan mains|stews, curries", "chickpeacurry"), (r"vegetable prep", "l-standard-cuts"), (r"^potatoes", "roastpotatoes"), (r"^vegetables & eggs", "asparagus"), (r"vegetable", "ratatouille"), (r"garnish mise", "l-mise-en-place"),
+    (r"foams", "foam"), (r"pur[ée]+es", "puree"), (r"flavoured oils|^butters & oils", "herboil"), (r"butters & spreads", "butter"), (r"crumbs", "crumble"), (r"jams", "jar"), (r"marmalades", "l-fruit-prep"), (r"classic & hot", "l-mother-sauces"), (r"french classical", "l-reductions"), (r"european table", "ravigote"), (r"cold cream", "yoghurtdip"), (r"spice", "spicejars"),
+    (r"^sauces", "sauce"), (r"condiments", "chutney"), (r"chocolate d|chocolate & car", "choco"), (r"sugar work", "l-sugar-choc"), (r"moulded bonbons", "chocbox"), (r"caramel, nut", "brittle"), (r"sugar conf", "marshmallows"), (r"ice cream|gelato", "gelatotub"), (r"fruit & compotes|fruit, vegan", "fruitplate"),
+    (r"kosher", "h-hanukkah"), (r"iced|picnic", "picnic"), (r"trail", "nutmix"), (r"testing & drinks", "l-iddsi"), (r"level 5", "mincedmeal"), (r"level 6", "casserole"), (r"grill|kebab", "grill"), (r"working lunch|cold lunch", "lunchbox"), (r"^dairy, bread", "k-dairy"), (r"^techniques", "l-foams-siphon"),
+)]
+
+
+SEC_DISH = re.compile(r"^(fish|meat|poultry|salads|soups|mains|desserts|seafood)", re.I)  # in a cuisine these show the dish it is known for
+
+
+def sec_art(title):
+    return next((k for r, k in SEC_ART if r.search(title)), "")
