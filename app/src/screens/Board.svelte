@@ -12,6 +12,7 @@
   import { ord, portions } from "../core/kitchen.svelte";
   import { byId } from "../core/catalog";
   import { toast } from "../core/ui.svelte";
+  import { undoable } from "../core/undo";
   import { router } from "../core/router.svelte";
   type Shared = { name: string; date: string; pax: number; reserve: number; lines: any[]; list: { id: string; t: string; p: number }[] };
   let shared = $state<{ order: Shared | null; by?: string; at?: number }>({ order: null }), orev = -1;
@@ -57,11 +58,11 @@
     const data = { name: o.name, date: o.date, pax: o.pax, reserve: o.reserve, lines: JSON.parse(JSON.stringify(o.lines)), list };
     if (await tryApi(() => api("PUT", `/kitchens/${id}/order`, { data }))) { toast.show(tx("The brigade sees this order now")); poll(true); }
   }
-  let armO = $state(false);
   function useOrder() {
     const s = shared.order; if (!s) return;
-    if (ord.v.lines.length && !armO) { armO = true; setTimeout(() => (armO = false), 3500); return; }
-    armO = false; ord.set({ name: s.name, date: s.date, pax: s.pax, reserve: s.reserve, lines: s.lines, sid: null }); toast.show(tx("It is your current order now")); router.go("#kitchen");
+    const go = () => ord.set({ name: s.name, date: s.date, pax: s.pax, reserve: s.reserve, lines: s.lines, sid: null }), m = "It is your current order now";
+    if (ord.v.lines.length) undoable(m, [ord], go); else { go(); toast.show(m); }
+    router.go("#kitchen");
   }
   let arm = $state("");
   async function del(t: Task) {
@@ -87,7 +88,7 @@
     <section class="card pad so">
       <div class="soh"><b>{tx("Order for the brigade")}</b>{#if shared.order}<small>{shared.order.name || "Order"}{shared.order.date ? " · " + fmtDay(shared.order.date) : ""} {tx("· from")} {shared.by}</small>{/if}</div>
       {#if shared.order}<ul class="ol">{#each shared.order.list as x (x.id)}<li><a href="#r-{x.id}">{x.t}</a><b class="num">{por(x.p)}</b></li>{/each}</ul>
-        <div class="acts"><Button onclick={useOrder}>{tx(armO ? "Tap again: replace my order" : "Use as my order")}</Button>{#if canEdit && ord.v.lines.length}<Button icon="share" onclick={shareOrder}>{tx("Share my current order instead")}</Button>{/if}</div>
+        <div class="acts"><Button onclick={useOrder}>{tx("Use as my order")}</Button>{#if canEdit && ord.v.lines.length}<Button icon="share" onclick={shareOrder}>{tx("Share my current order instead")}</Button>{/if}</div>
       {:else}<p class="note">{tx(canEdit ? "Share your current order and every cook sees the dishes and portions." : "Your chef has not shared an order yet.")}</p>
         {#if canEdit && ord.v.lines.length}<div class="acts"><Button kind="pri" icon="share" onclick={shareOrder}>{tx("Share my current order")}</Button></div>{/if}{/if}
     </section>

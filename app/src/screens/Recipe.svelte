@@ -384,6 +384,7 @@
   .qk { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); }
   .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
   .qk button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
+  @media (max-width: 480px) { :global(html.bigtext) .acts > :global(:first-child) { flex-basis: 100%; } :global(html.bigtext) .acts .cookb { flex: 1; justify-content: center; } }
   :global(html.bigtext) dd small { display: block; font-size: calc(13px * var(--cap)); }
   .fx { margin-left: auto; }
   @media (max-width: 560px) { .fx { margin-left: 0; width: 100%; } }

@@ -12,6 +12,7 @@
   import { fmtQ } from "../core/util";
   import { fold } from "../core/util";
   import { toast } from "../core/ui.svelte";
+  import { undoable } from "../core/undo";
   import { router } from "../core/router.svelte";
   let tab = $state(router.route.q.get("t") === "waste" ? 1 : 0);
   const v = $derived(S.v);
@@ -94,7 +95,7 @@
             <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={rIn[n]} placeholder={tx(it.u)} aria-label={tf("Received {0}", pn(n))} /><Button small onclick={() => doIn(n)}>{tx("Received")}</Button></div>
             <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={cIn[n]} placeholder={tx(it.u)} aria-label={tf("Counted {0}", pn(n))} /><Button small onclick={() => doCount(n)}>{tx("Counted")}</Button></div>
             <div class="in"><input type="number" inputmode="decimal" min="0" step="any" bind:value={mIn[n]} placeholder={it.min ? String(it.min) : "min"} aria-label={tf("Minimum of {0}", pn(n))} /><Button small onclick={() => doMin(n)}>{tx("Set minimum")}</Button></div>
-            <div class="in"><Button small onclick={() => { w = { ...w, p: pn(n) }; tab = 1; }}>{tx("Write off")}</Button><button class="x" class:arm={arm === "d:" + n} aria-label={tf("Remove {0} from stock", pn(n))} onclick={() => confirm("d:" + n, () => { drop(n); open = ""; })}>{#if arm === "d:" + n}{tx("Remove?")}{:else}<Icon name="trash" size={16} />{/if}</button></div>
+            <div class="in"><Button small onclick={() => { w = { ...w, p: pn(n) }; tab = 1; }}>{tx("Write off")}</Button><button class="x" aria-label={tf("Remove {0} from stock", pn(n))} onclick={() => { undoable("Removed", [S], () => drop(n)); open = ""; }}><Icon name="trash" size={16} /></button></div>
           </div>{/if}
         </li>
       {:else}<li class="muted">{tx("Nothing matches.")}</li>{/each}</ul>
@@ -120,7 +121,7 @@
     {#if v.log.length}<ul class="log card">{#each v.log.slice(0, 60) as m (m.id)}
       <li class:bad={m.k === "waste"}><span>{pn(m.p)}<small>{when(m.at)} · {tx(KIND_LABEL[m.k])}{m.why ? ": " + tx(m.why) : ""}{m.note ? " · " + m.note : ""}{m.ref ? " · " + m.ref : ""}{m.by ? " · " + m.by : ""}</small></span>
         <b class="num">{sign(m.k)}{fmtQ(m.q) === "–" ? "0" : fmtQ(m.q)} {tx(m.u)}</b>
-        <button class="x" class:arm={arm === m.id} aria-label={tx("Undo this change")} onclick={() => confirm(m.id, () => { undo(m.id); toast.show("Undone"); })}>{#if arm === m.id}{tx("Undo?")}{:else}<Icon name="close" size={14} />{/if}</button></li>
+        <button class="x" aria-label={tx("Undo this change")} onclick={() => undoable("Undone", [S], () => undo(m.id))}><Icon name="close" size={14} /></button></li>
     {/each}</ul>{:else}<p class="note">{tx("No changes yet.")}</p>{/if}
   {/if}
   <p class="note foot">{tx("Saved on this device only. Quantities are in the order list units (kg, l, pcs). Values use your prices without VAT.")}</p>
@@ -157,7 +158,6 @@
   .in input { width: 86px; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 8px 10px; font: 600 16px var(--f-display); text-align: right; outline: none; }
   .in input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
   .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
-  .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .h2 { font-size: 17px; margin: 20px 0 8px; }
   .sum { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-width: 760px; margin-bottom: 8px; }
   .sum div { display: grid; gap: 2px; padding: 12px 14px; } .sum small { font-size: 12px; color: var(--muted); } .sum b { font: 700 18px var(--f-display); }

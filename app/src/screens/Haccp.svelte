@@ -73,8 +73,7 @@
   const d0 = new Date(); let mi = $state(0);
   const months = [0, 1, 2].map((k) => new Date(d0.getFullYear(), d0.getMonth() - k, 1));
   function pdf() { const m = months[mi]; makePdf("Food_Safety_Log_" + m.getFullYear() + "-" + String(m.getMonth() + 1).padStart(2, "0") + ".pdf", () => haccpPdf(m.getFullYear(), m.getMonth())); }
-  let arm = $state("");
-  function del(list: "temps" | "cool" | "recv", id: string) { if (arm !== id) { arm = id; setTimeout(() => { if (arm === id) arm = ""; }, 3000); return; } arm = ""; removeRec(list, id); }
+  function del(list: "temps" | "cool" | "recv", id: string) { undoable("Removed", [H], () => removeRec(list, id)); }
 </script>
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
@@ -103,7 +102,7 @@
       <button class="lnk" onclick={() => (editUnits = !editUnits)}>{tx(editUnits ? "Done" : "Add or remove units")}</button>
       {#if editUnits}<div class="add"><input bind:value={nu} placeholder={tx("e.g. Pastry fridge")} aria-label={tx("New unit name")} /><Seg options={KINDS.map((k) => k[1])} bind:value={nk} /><Button small icon="plus" onclick={addUnit}>{tx("Add")}</Button></div>{/if}
     </section>
-    {#if recentT.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each recentT as x (x.id)}{@const u = unitOf(x.u)}<li class:bad={!!u && !tempOk(u.kind, x.t)}><span>{u ? tx(u.name) : tx("Removed unit")}<small>{when(x.at)}{x.by ? " · " + x.by : ""}</small></span><b class="num">{deg(x.t)}</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete reading")} onclick={() => del("temps", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if recentT.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each recentT as x (x.id)}{@const u = unitOf(x.u)}<li class:bad={!!u && !tempOk(u.kind, x.t)}><span>{u ? tx(u.name) : tx("Removed unit")}<small>{when(x.at)}{x.by ? " · " + x.by : ""}</small></span><b class="num">{deg(x.t)}</b><button class="x" aria-label={tx("Delete reading")} onclick={() => del("temps", x.id)}><Icon name="close" size={14} /></button></li>{/each}</ul>{/if}
 
   {:else if tab === 1}
     <section class="card pad form">
@@ -119,7 +118,7 @@
         <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tUnit()} aria-label={tf("Core temperature of {0}", c.food)} /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? (COOL1.h === 1.5 ? tx("90 min check") : tf("{0} h check", COOL1.h)) : tx("Final check")}</Button></div>
       </section>
     {/each}
-    {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {[c.t0, c.t1, c.t2].filter((x) => x != null).map((x) => deg(x!)).join(" → ")}{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : tx("Failed")}</b><button class="x" class:arm={arm === c.id} aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}>{#if arm === c.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {[c.t0, c.t1, c.t2].filter((x) => x != null).map((x) => deg(x!)).join(" → ")}{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : tx("Failed")}</b><button class="x" aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}><Icon name="close" size={14} /></button></li>{/each}</ul>{/if}
 
   {:else}
     <section class="card pad form">
@@ -137,7 +136,7 @@
       {#if rWarn}<p class="warn">{tx("Too warm: reject it or tell the supplier.")}</p>{/if}
       <div><Button kind="pri" icon="check" onclick={saveR}>{tx("Save delivery")}</Button></div>
     </section>
-    {#if v.recv.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each v.recv.slice(0, 15) as x (x.id)}<li class:bad={!x.ok}><span>{x.prod}<small>{when(x.at)}{x.sup ? " · " + x.sup : ""}{x.useBy ? " · " + tx("use by") + " " + fmtD(new Date(x.useBy + "T12:00").getTime()) : ""}{x.by ? " · " + x.by : ""}</small></span><b>{x.t != null ? deg(x.t) + " · " : ""}{tx(x.ok ? "Accepted" : "Rejected")}</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete record")} onclick={() => del("recv", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if v.recv.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each v.recv.slice(0, 15) as x (x.id)}<li class:bad={!x.ok}><span>{x.prod}<small>{when(x.at)}{x.sup ? " · " + x.sup : ""}{x.useBy ? " · " + tx("use by") + " " + fmtD(new Date(x.useBy + "T12:00").getTime()) : ""}{x.by ? " · " + x.by : ""}</small></span><b>{x.t != null ? deg(x.t) + " · " : ""}{tx(x.ok ? "Accepted" : "Rejected")}</b><button class="x" aria-label={tx("Delete record")} onclick={() => del("recv", x.id)}><Icon name="close" size={14} /></button></li>{/each}</ul>{/if}
   {/if}
   <p class="note foot">{tx("Saved on this device only. Make the PDF each month and keep it with your HACCP file. These limits are common defaults: follow your own plan and local rules.")}</p>
   {/if}
@@ -162,7 +161,6 @@
   .in input { width: 92px; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 12px; font: 600 18px var(--f-display); text-align: right; outline: none; }
   .in input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
   .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
-  .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .lnk { justify-self: start; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; padding: 2px 0; }
   .add { display: grid; gap: 10px; }
   .add input { border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 11px 12px; font-size: 16px; }

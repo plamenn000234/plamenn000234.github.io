@@ -11,6 +11,7 @@
   import WeekDishes from "../ui/WeekDishes.svelte";
   import WeekShop from "../ui/WeekShop.svelte";
   import { router } from "../core/router.svelte";
+  import { undoable } from "../core/undo";
   import { wk, edit, loadWeek, newWeek, cookAgain, home, nextStart, south, thisWeek, table } from "../core/weekState.svelte";
   import { fitSets } from "../core/eat";
   import { lifeWeek } from "../core/life";
@@ -27,8 +28,8 @@
   // the week is over: the set of the coming week is the next step
   const next = $derived(over && home.d ? yearWeeks(home.d, plusDays(nextStart(), 1), south.v, table())[0] : undefined);
   const show = (i: number) => { view = i; scrollTo({ top: 0, behavior: "instant" }); };
-  let set = $state(false), arm = $state(false);
-  function fresh() { if (!arm) { arm = true; setTimeout(() => (arm = false), 3000); return; } arm = false; newWeek(); view = 0; }
+  let set = $state(false);
+  function fresh() { undoable("New week", [wk], () => { newWeek(); view = 0; }); }
 </script>
 <div class="page">
   <div class="mast"><h1>{tx("My week")}</h1>
@@ -43,7 +44,7 @@
   {#if !has || view === 1}
     {#if !has && home.d}{@const d = home.d}{@const S = fitSets(d, table()).slice(0, 4)}{#if S.length}<section class="first"><div class="sec-h"><h2>{tx("Start with a ready set")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each S as { s } (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}{/if}
     {#if has || home.ready}<WeekDishes onfirst={() => (view = 1)} />{/if}
-    {#if has}<div class="acts nw"><Button href="#sets">{tx("Ready sets")}</Button><Button onclick={fresh}>{tx(arm ? "Tap again to clear" : "New week")}</Button></div>{/if}
+    {#if has}<div class="acts nw"><Button href="#sets">{tx("Ready sets")}</Button><Button onclick={fresh}>{tx("New week")}</Button></div>{/if}
   {:else if view === 0}{#if L}<WeekPlan {L} onshop={() => show(2)} />{:else}<div class="skel"></div>{/if}
   {:else}<WeekShop />{/if}
 </div>
