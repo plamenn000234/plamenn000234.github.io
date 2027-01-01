@@ -15,6 +15,7 @@ import site_global as G
 import site_home as HR
 import site_saved as SV
 import site_sets as SE
+import site_look as LK
 import site_year as Y
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pass")
@@ -146,7 +147,7 @@ HT = {
                kit="Rezepturen für deine eigene Karte?", kitp="Schick deine Karte und bekomme professionelle Rezepturen mit Wareneinsatz und Allergenen. Die ersten 5 sind kostenlos."),
 }
 NUM = {"home": (2, 4, 6, 8), "pro": (20, 40, 80, 200)}
-TOOL_PIC = {"cost": "cost", "scale": "yield", "trim": "ratios", "yield": "doneness", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}
+TOOL_PIC = {"cost": "cost", "scale": "yield", "trim": "ratios", "yield": "oven", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}
 SHELF = {  # one or two words under a tool on the shelf
     "en": dict(cost="Food cost", scale="Recipe scaler", trim="Gross and net", conv="Units", pans="Pans and trays", salt="Brine and salt", done="Doneness", lam="Lamination", bak="Baker's %", cool="Cooling", **{"yield": "Cooking yield"}),
     "es": dict(cost="Escandallo", scale="Escalar recetas", trim="Bruto y neto", conv="Unidades", pans="Bandejas GN", salt="Salmueras", done="Punto de cocción", lam="Laminado", bak="% panadero", cool="Enfriamiento", **{"yield": "Rendimiento"}),
@@ -217,7 +218,7 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
               f'<p class="ln"><a href="{Y.PATH[lang]}">{t["all"]}</a><a href="{T["home"][0]}">{t["more"]}</a><a href="{HR.PATHS[lang]}">{t["single"].format(n=ctx["n_home"])}</a></p></section>')
         din = "".join(f'<li><a href="{HR.address(ctx, d, lang)}"><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><b>{e(d["n"][0 if lang == "en" else 1])}</b><small>{HR.mins(d["min"])}</small></a></li>' for d in ctx["tonight"])
         nx += f'<section class="shf din"><div class="sh"><h2>{t["din"]}</h2><p>{t["dinp"]}</p></div><div class="shw2"><ul>{din}</ul></div></section>'
-    cols = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{e(n)} <small>{c}</small></a></li>" for n, u, c in groups[k][:9])}</ul></div>' for h, k in t["libg"] if groups.get(k))
+    cols = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{coll_pic(u)}<span>{e(n)}</span> <small>{c}</small></a></li>" for n, u, c in groups[k][:9])}</ul></div>' for h, k in t["libg"] if groups.get(k))
     lib = (f'<section class="lb bleed"><div class="w"><div class="sh"><h2>{t["lib"]}</h2><p>{t["libp"].format(n=n_rec, c=n_col)}</p><button class="ms" type="button" data-search=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>{t["libs"].format(n=n_rec)}</button></div>'
            f'<div class="lbc">{cols}</div><p class="ln"><a href="{T["lib"][0]}">{t["liba"]}</a></p></div></section>')
     shelf = "".join(f'<li><a href="{u}"><img src="/img/big/t-{TOOL_PIC[k]}.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><b>{e(SHELF[lang].get(k) or n)}</b></a></li>' for k, (u, n) in ci.items())
@@ -234,11 +235,17 @@ def hot(text):
     return _HOT.sub(lambda m: f"<b>{m.group(0)}</b>", text)
 
 
+def coll_pic(u):
+    """The small drawing of a collection, by its address."""
+    k = LK.ART["folders"].get(u.strip("/").split("/")[-1])
+    return LK.small_pic(k, 44) if k else ""
+
+
 def index_row(card):
     """A collection tile as a line of the index: the name and the number of cards."""
     u, n = re.search(r'href="([^"]+)"', card).group(1), re.search(r"<small>([\d,.]+)", card).group(1)
     pic = re.search(r'src="([^"]+)"', card).group(1)
-    return f'<li><a href="{u}"><img src="{pic}" alt="" width="36" height="36" loading="lazy" decoding="async">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
+    return f'<li><a href="{u}"><img src="{pic}" alt="" width="44" height="44" loading="lazy" decoding="async">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
 
 
 def big_pictures(root, out):
