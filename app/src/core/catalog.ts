@@ -469,9 +469,11 @@ export function dishPic(r: Recipe): string {
   const pic = dishArt({ t: r.tl, s: fold(r.s), folder: D.folders[r.f][0], tg: r.tg, semi: r.semi, meat, fish });
   pics.set(r, pic); return pic;
 }
-import { DISH, DISHA, FST, ALG } from "./constants";
-export const dishImg = (k: string) => { const d = DISH.includes(k) ? k : DISHA[k] || null; return d ? ROOT + "img/dish/" + d + ".webp" : ROOT + "img/dish/pot.webp"; };
-export const folderStyle = (i: number): [number, string] => FST[D.folders[i]?.[0]] || [150, "pot"];
+import { DISHA, FST, ALG } from "./constants";
+import { folderArt } from "./cardArt";
+/** Any name from dishArt.ts or cardArt.ts is a file in img/dish (tests check it); DISHA keeps the old names of saved cards. */
+export const dishImg = (k: string) => ROOT + "img/dish/" + (DISHA[k] || k || "pot") + ".webp";
+export const folderStyle = (i: number): [number, string] => { const n = D.folders[i]?.[0]; return [FST[n]?.[0] ?? 150, folderArt(n) || FST[n]?.[1] || "pot"]; };
 
 /* ---------- the cook's own recipes: save, delete, backup ---------- */
 /** Allergen numbers follow the EU order (Reg. 1169/2011 Annex II) since 04.12.2026: 12 Sulphites, 13 Lupin, 14 Molluscs.
