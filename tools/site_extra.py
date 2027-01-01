@@ -683,6 +683,8 @@ SCHOOLS = {
                   ("Offline und kostenlos", "Keine Konten, keine Werbung. Läuft auf jedem Handy, Tablet und im Browser, auch in einer Lehrküche mit schlechtem Empfang.")],
                cta="Toquebook mit einer Klasse nutzen?", ctap="Schreib mir: ich richte Module und Rezepturen nach deinem Lehrplan ein und helfe beim Start.", btn="Schreib mir"),
 }
+F_PIC = {"schools": ("l-knife-safety", "l-kitchen-career", "l-briefing", "k-mine", "t-yield", "t-cost", "chef"),  # one drawing for each point
+         "teams": ("l-kitchen-standards", "k-season", "fridge", "l-first-month", "l-people")}
 TEAMS = {
     "en": dict(t="Toquebook for kitchen teams: tech cards, order lists, HACCP logs | Toquebook", h1="For kitchen teams in hotels, banquets and restaurants",
                lead="One standard for the whole brigade: the same tech cards, the same portions, the same order list. Free for every cook.",
@@ -871,8 +873,8 @@ def build(ctx):
     # schools and teams
     for key, D in (("schools", SCHOOLS), ("teams", TEAMS)):
         for lang in LANGS:
-            T = D[lang]
-            fs = "".join(f'<div class="card"><h2 style="margin-top:0;font-size:17px">{h.format(n=n_rec, m=n_mod)}</h2><p>{x.format(n=n_rec, m=n_mod)}</p></div>' for h, x in T["f"])
+            T = D[lang]; n_ = n_rec if lang == "en" else n_rec.replace(",", ".")
+            fs = "".join(f'<li>{LK.small_pic(k, 84)}<div><h2>{h.format(n=n_, m=n_mod)}</h2><p>{x.format(n=n_, m=n_mod)}</p></div></li>' for k, (h, x) in zip(F_PIC[key], T["f"]))
             subj = "Toquebook%20for%20schools" if key == "schools" else "Toquebook%20kitchen%20pilot"
             prog = f'<p><a class="btn" href="/learn/">{PROG_LINK[lang]}</a></p>' if key == "schools" else ""
             if key == "schools" and learn.get("syl"):
@@ -881,7 +883,7 @@ def build(ctx):
                     f'<details class="lmod"><summary><h3>{e(p_["t"])}</h3><span class="note">{e(p_["s"])}</span></summary><div class="tw"><table class="rt"><thead><tr><th>{sh[2]}</th><th>{sh[3]}</th><th>{sh[4]}</th></tr></thead><tbody>'
                     + "".join(f'<tr><td><b>{e(u[0])}</b></td><td>{e(u[1])}{"" if u[3] else f"<br><small>{sh[5]}: {e(u[4])}</small>"}</td><td>{"<br>".join(e(str(mt[i]["n"]) + ". " + mt[i]["t"]) for i in u[2] if i in mt)}</td></tr>' for u in p_["u"])
                     + '</tbody></table></div></details>' for p_ in learn["syl"])
-            page(sp(key, lang), T["t"].format(n=n_rec), T["lead"].format(n=n_rec), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_rec)}</p>{buttons(lang=lang, learn="learn" if key == "schools" else None)}<div class="grid">{fs}</div>{prog}'
+            page(sp(key, lang), T["t"].format(n=n_), T["lead"].format(n=n_), f'<h1>{T["h1"]}</h1><p class="lead">{T["lead"].format(n=n_)}</p>{buttons(lang=lang, learn="learn" if key == "schools" else None)}<ul class="abr">{fs}</ul>{prog}'
                  f'<div class="cta"><h2>{T["cta"]}</h2><p>{T["ctap"]}</p><div class="acts"><a class="btn p" href="{contact}?subject={subj}">{T["btn"]}</a></div></div>', None, lang, alts_of(key))
             urls.append(sp(key, lang))
 

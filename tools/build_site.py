@@ -511,7 +511,7 @@ function mail(){var p=document.createElement("p");p.className="enqm";p.textConte
 fetch(f.dataset.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){if(r.ok&&j.ok){if(window.tq)tq("site:enq");var d=document.createElement("p");d.className="enqm ok";d.setAttribute("role","status");d.textContent=f.dataset.ok;f.replaceWith(d)}else if(j.error=="bad_email"){b.disabled=false;f.querySelector("[name=email]").focus()}else mail()})}).catch(mail)})})})();
 (function(){var k=new URLSearchParams(location.search).get("k"),s=document.querySelector("form.enq select");if(s&&k!==null&&s.options[+k])s.selectedIndex=+k})();
 (function(){var d=document.querySelector(".denote");if(d&&(location.hash=="#de"||/^de/i.test(navigator.language||"")))d.hidden=false})();
-(function(){var sh=document.getElementById("shots");if(sh){var bs=document.querySelectorAll(".sha");function up(){bs[0].disabled=sh.scrollLeft<8;bs[1].disabled=sh.scrollLeft+sh.clientWidth>=sh.scrollWidth-8}bs.forEach(function(b){b.addEventListener("click",function(){sh.scrollBy({left:+b.dataset.dir*sh.clientWidth*.8,behavior:"smooth"})})});sh.addEventListener("scroll",up,{passive:true});up()}
+(function(){document.querySelectorAll(".shw").forEach(function(w){var sh=w.querySelector(".shots"),bs=w.querySelectorAll(".sha");if(bs.length<2)return;function up(){bs[0].disabled=sh.scrollLeft<8;bs[1].disabled=sh.scrollLeft+sh.clientWidth>=sh.scrollWidth-8}bs.forEach(function(b){b.addEventListener("click",function(){sh.scrollBy({left:+b.dataset.dir*sh.clientWidth*.8,behavior:"smooth"})})});sh.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);up()});
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],t=document.title;function toast(){var d=document.createElement("div");d.className="toast";d.textContent=b.dataset.share;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else tqCopy(u,toast)})})})();
 (function(){document.querySelectorAll(".yt").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;var d=document.createElement("div");d.className="yt";d.style.cursor="default";d.appendChild(f);b.replaceWith(d)},{once:true})})})();
 (function(){var r=document.getElementById('gx');if(!r)return;var o=document.getElementById('go'),n=+r.dataset.n,L=document.documentElement.lang||'en';function f(g){if(g>=1000)return(Math.round(g/10)/100).toLocaleString(L)+' kg';if(g>=500)return Math.round(g/5)*5+' g';if(g>=10)return Math.round(g)+' g';return(Math.round(g*10)/10).toLocaleString(L)+' g'}
@@ -973,20 +973,13 @@ def main():
     shutil.copytree(os.path.join(ROOT, "store/signature"), os.path.join(OUT, "img", "signature"), dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, "store/feature-graphic-1024x500-v3.png"), os.path.join(OUT, "img/feature.png"))
     shutil.copy(os.path.join(ROOT, "tools/site-data/promo-poster.webp"), os.path.join(OUT, "img/promo-poster.webp"))
-    for f in ("app-week.webp", "app-shop.webp"): shutil.copy(os.path.join(ROOT, "tools/site-data", f), os.path.join(OUT, "img", f))
+    shutil.copytree(os.path.join(ROOT, "tools/site-data/app"), os.path.join(OUT, "img/app"))  # made by tools/site_app_shots.mjs
     os.makedirs(os.path.join(OUT, "fonts"))
     for f in ("jetbrains-mono-700.woff2", "ibm-plex-sans-latin-wdth.woff2", "ibm-plex-sans-latin-ext-wdth.woff2", "ibm-plex-sans-cyrillic-wdth.woff2", "LICENSE.txt"): shutil.copy(os.path.join(ROOT, "app/public/fonts", f), os.path.join(OUT, "fonts", f))
     shutil.copy(os.path.join(ROOT, "tools/site-data/fonts/inter-latin-ext-wght-normal.woff2"), os.path.join(OUT, "fonts"))  # Vietnamese letters only (Plex has none)
     for f in LK.FONTS: shutil.copy(os.path.join(ROOT, "tools/site-data/fonts", f), os.path.join(OUT, "fonts", f))  # heading font of the new look
-    shots = sorted(os.listdir(os.path.join(ROOT, "store/screenshots-v9")))
-    try: from PIL import Image  # screenshots as WebP at the size the page shows them (2x of 240 px): about a tenth of the PNG weight
-    except ImportError: Image = None  # CI check without Pillow: plain copies
-    for f in shots:
-        if Image:
-            im = Image.open(os.path.join(ROOT, "store/screenshots-v9", f)).convert("RGB"); im.thumbnail((480, 1100))
-            im.save(os.path.join(OUT, "img", f[:-4] + ".webp"), "WEBP", quality=82, method=6)
-        else: shutil.copy(os.path.join(ROOT, "store/screenshots-v9", f), os.path.join(OUT, "img", f[:-4] + ".webp"))
-    shots = [f[:-4] + ".webp" for f in shots]
+    try: from PIL import Image
+    except ImportError: Image = None  # CI check without Pillow
     # favicon.ico and apple-touch-icon.png at the root, where browsers and iOS look for them without asking
     if Image:
         ic = Image.open(os.path.join(ROOT, "icon-512.png")).convert("RGBA")
@@ -1416,8 +1409,9 @@ def main():
          f'<h1>{n_rec:,} tech cards for professional kitchens</h1><p class="lead">Recipes written as technical cards: grams, batch yields, method, storage, 14 allergens and nutrition. Pick a collection or search.</p>{q_box("en")}<nav class="ln lnk" aria-label="More ways into the library">{"".join(f'<a href="{u}">{n}</a>' for n, u in G.LIB_LINKS)}</nav><div id="rg">{grouped(cards, "en")}{pop_html}</div>{f"""<p><a href="/es/recetas/">{len(ES):,} fichas técnicas en español</a></p>""" if ES else ""}<p class="note denote" hidden lang="de">Die Rezepturen sind auf Englisch ({len(ES):,} auch auf Spanisch). Gramm, Allergene und Methode bleiben gleich.</p><script src="/s.js" defer></script>',
          None, "en", {"en": "/recipes/", "es": "/es/recetas/"} if ES else None)
     if ES:
-        page("/es/recetas/", f"{len(ES):,} fichas técnicas profesionales en español | Toquebook", f"{len(ES):,} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
-             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{es_n(len(ES))} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Para cocinar en casa hay <a href="/es/meal-prep/">menús listos para la semana</a>. Seguimos traduciendo colección a colección; <a href="/recipes/">la biblioteca completa, {es_n(n_rec)} fichas, está en inglés</a>.</p>{q_box("es")}<div id="rg">{grouped(cards_es, "es")}</div><script src="/s.js" defer></script>',
+        n_es = es_n(len(ES))
+        page("/es/recetas/", f"{n_es} fichas técnicas profesionales en español | Toquebook", f"{n_es} fichas técnicas profesionales en español: gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Escala cualquier receta a tus raciones.",
+             f'<h1>Fichas técnicas para cocinas profesionales</h1><p class="lead">{n_es} fichas técnicas ya traducidas al español, con gramos, rendimientos, elaboración, conservación, 14 alérgenos y nutrición. Para cocinar en casa hay <a href="/es/meal-prep/">menús listos para la semana</a>. Seguimos traduciendo colección a colección; <a href="/recipes/">la biblioteca completa, {es_n(n_rec)} fichas, está en inglés</a>.</p>{q_box("es")}<div id="rg">{grouped(cards_es, "es")}</div><script src="/s.js" defer></script>',
              None, "es", {"en": "/recipes/", "es": "/es/recetas/"})
         urls.append("/es/recetas/")
     missing = sorted({x[0] for rid in ES for c in details[rid]["c"] for x in c[2] if x[0] not in ING and not re.match(r"^(cooked |total )?yield", x[0], re.I)})
@@ -1429,8 +1423,6 @@ def main():
     import learn_io
     learn = learn_io.load()
     n_mod = len(learn["mods"])
-    SHOT_H = 520 if not (shots and Image) else round(240 * Image.open(os.path.join(OUT, "img", shots[0])).height / 480)
-    shots_html = "".join(f'<img src="/img/{f}" alt="Toquebook: {e(f[3:-5].replace("_", " "))}" loading="lazy" width="240" height="{SHOT_H}">' for f in shots)
     ld_app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toquebook", "operatingSystem": "Android, Web", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE, "downloadUrl": PLAY, "installUrl": PLAY}
     # the home page also says who publishes the site and how to search it (Organization + WebSite, for search and AI answers)
     ld_home = {"@context": "https://schema.org", "@graph": [
@@ -1499,19 +1491,20 @@ def main():
         page(px + "/", H["title"], H["desc"].format(n=nrl), PS.home_body(lang, hctx, ticket(T, lang), hgroups(lang), f"{len(ES):,}".replace(",", ".") if lang == "es" else nrl, len(cards), get_app_buttons(lang=lang), countdown(lang)),
              ld_home, lang, {k: PFX[k] + "/" for k in HOME})
         AP = G.APPP[lang]
+        sha = f'''<button class="sha l" type="button" aria-label="{T["sh_back"]}" data-dir="-1">‹</button><button class="sha r" type="button" aria-label="{T["sh_more"]}" data-dir="1">›</button>'''
         new = "".join(f'<div class="card"><img class="ico fi" src="/img/{i_}.webp" alt="" width="72" height="72" loading="lazy"><h3>{h_}</h3><p>{x_}</p></div>' for i_, (h_, x_) in zip(G.NEW_ICON, AP["new"][1]))
         steps = "".join(f"<li>{x.format(s=G.SHARE_SVG, p=G.PLUS_SVG)}</li>" for x in AP["ios"][2])
         andr = f'<a class="btn p" href="{play_ref("home")}">{L[lang]["play"]}</a>' if PLAY_LIVE else f'<span class="soon">{L[lang]["soon"]}</span>'
         page(G.APP_PATH[lang], AP["title"], AP["desc"].format(n=nrl),
              f"""<div class="aph"><div><h1>{AP["h1"]}</h1><p class="lead">{AP["lead"].format(n=nrl)}</p>{get_app_buttons(lang=lang)}</div>
-<span class="ph"><img src="/img/app-week.webp" alt="" width="560" height="901" decoding="async"><img src="/img/app-shop.webp" alt="" width="560" height="901" decoding="async"></span></div>
-<h2>{AP["home"][0]}</h2><p class="apl">{AP["home"][1]}</p><div class="shw"><div class="shots">{PR.row(lang)}</div></div>
+{PR.phones(lang)}</div>
+<h2>{AP["home"][0]}</h2><p class="apl">{AP["home"][1]}</p><div class="shw"><div class="shots">{PR.row(lang)}</div>{sha}</div>
 <p class="ln"><a href="{"/es/52-semanas/" if lang == "es" else "/52-weeks/"}">{AP["home"][2]}</a></p>
 <h2>{AP["new"][0]}</h2><div class="grid feat">{new}</div>
 <h2>{AP["get"]}</h2><ol class="ways"><li><h3>{AP["web"][0]}</h3><p>{AP["web"][1]}</p><a class="btn p" href="{APP3}">{AP["open"]}</a></li>
 <li><h3>{AP["android"][0]}</h3><p>{AP["android"][1]}</p>{andr}</li>
 <li id="iphone"><h3>{AP["ios"][0]}</h3><p>{AP["ios"][1]}</p><ol class="steps-i">{steps}</ol></li></ol>
-<h2>{AP["pro"][0]}</h2><p class="apl">{AP["pro"][1]}</p><div class="shw"><div class="shots" id="shots">{shots_html}</div><button class="sha l" type="button" aria-label="{T["sh_back"]}" data-dir="-1">‹</button><button class="sha r" type="button" aria-label="{T["sh_more"]}" data-dir="1">›</button></div>
+<h2>{AP["pro"][0]}</h2><p class="apl">{AP["pro"][1]}</p><div class="shw"><div class="shots">{PR.pro_row(lang)}</div>{sha}</div>
 {promo(lang)}<h2>{AP["what"]}</h2><div class="grid feat">{feats}</div>
 <h2>{AP["bridge"][0]}</h2><p class="apl">{AP["bridge"][1]}</p><script src="/s.js" defer></script>""",
              ld_app, lang, dict(G.APP_PATH))

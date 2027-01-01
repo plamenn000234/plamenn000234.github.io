@@ -63,9 +63,8 @@ def demo(lang, card, base, portion, kcal, url):
 ABOUT_CSS = """<style>.abt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(32px,5vw,80px);align-items:start}.abt h1,.abt .abx>.lead{max-width:none}.abt .abx p{max-width:66ch}
 .tkc{position:sticky;top:92px;background:var(--ticket);color:#1A1C1F;padding:22px 24px 26px;box-shadow:0 18px 30px -22px rgba(0,0,0,.5);border-radius:2px;color-scheme:light;margin-top:14px}
 .tkc h2{margin:0 0 6px!important;font-size:28px;color:#1A1C1F}.tkc p{margin:0 0 14px;color:#4A4F57}.tkc table{width:100%;border-collapse:collapse;background:none;border:0}.tkc :is(th,td){padding:10px 0;border:0;border-bottom:1px solid #D6D9DD;text-align:left;font-size:16px;background:none;color:#1A1C1F}.tkc :is(th,td)+:is(th,td){text-align:right;padding-left:14px;white-space:nowrap}.tkc td+td{font:700 17px var(--num);letter-spacing:-.03em}.tkc th:last-child,.tkc td:last-child{color:#B23A0A}
-.abr{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}.abr li{margin:0;padding-top:12px;border-top:1.5px solid var(--ink)}.abr img{display:block;width:84px;height:84px;margin-bottom:8px;mix-blend-mode:multiply}
-@media(max-width:980px){.abt{grid-template-columns:minmax(0,1fr)}.tkc{position:static;margin-inline:-16px;padding:20px 16px 24px}.abr{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}@media(max-width:520px){.abr{grid-template-columns:minmax(0,1fr);gap:0}.abr li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.abr img{width:72px;height:72px;margin:0}}
-@media(prefers-color-scheme:dark){.abr img{mix-blend-mode:normal;filter:brightness(.94)}}</style>"""
+@media(max-width:980px){.abt{grid-template-columns:minmax(0,1fr)}.tkc{position:static;margin-inline:-16px;padding:20px 16px 24px}}
+</style>"""
 
 
 def about(lang, card, base):

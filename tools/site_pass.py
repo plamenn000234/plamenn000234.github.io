@@ -17,6 +17,7 @@ import site_saved as SV
 import site_sets as SE
 import site_look as LK
 import site_year as Y
+import site_press as PR
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pass")
 
@@ -223,7 +224,7 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
            f'<div class="lbc">{cols}</div><p class="ln"><a href="{T["lib"][0]}">{t["liba"]}</a></p></div></section>')
     shelf = "".join(f'<li><a href="{u}"><img src="/img/big/t-{TOOL_PIC[k]}.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><b>{e(SHELF[lang].get(k) or n)}</b></a></li>' for k, (u, n) in ci.items())
     calc = f'<section class="shf"><div class="sh"><h2>{T["calc"][1]}</h2><p>{t["calp"]}</p></div><div class="shw2"><ul>{shelf}</ul></div></section>'
-    end = (f'<section class="two2"><div class="ap"><div><h2>{t["app"]}</h2><p>{t["appp"]}</p>{apps}</div><span class="ph"><img src="/img/app-week.webp" alt="{t["appi"][0]}" width="560" height="901" loading="lazy" decoding="async"><img src="/img/app-shop.webp" alt="{t["appi"][1]}" width="560" height="901" loading="lazy" decoding="async"></span></div><div><h2>{t["kit"]}</h2><p>{t["kitp"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div></section>')
+    end = (f'<section class="two2"><div class="ap"><div><h2>{t["app"]}</h2><p>{t["appp"]}</p>{apps}</div>{PR.phones(lang, t["appi"], " loading=\"lazy\"")}</div><div><h2>{t["kit"]}</h2><p>{t["kitp"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div></section>')
     return hero + nx + lib + calc + f'<div class="cdx">{countdown}</div>' + end + '<script src="/s.js" defer></script><script src="/home.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>'
 
 
