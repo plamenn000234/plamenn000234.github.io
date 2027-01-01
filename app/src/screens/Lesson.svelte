@@ -15,6 +15,8 @@
   import { LD } from "../core/learn";
   import { LP, lessonRecipes, takeTask } from "../core/learnProgress.svelte";
   import { ART } from "../core/learnArt";
+  import { lessonArt } from "../core/cardArt";
+  import Dish from "../ui/Dish.svelte";
   import { STEPS } from "../core/learnSteps";
   import { TOOLS } from "../tools/registry.svelte";
   import { toast } from "../core/ui.svelte";
@@ -52,7 +54,7 @@
     {:else}
       {@const m = e.m}{@const l = e.l}{@const nx = m.L[e.li + 1]}{@const pv = m.L[e.li - 1]}{@const dn = !!LP.v.done[l.id]}{@const lr = lessonRecipes(l)}{@const tool = l.tool ? TOOLS.find((t) => t.id === l.tool) : null}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
-      <LearnHead ic={m.id} crumb="{tx("Module")} {m.n} · {tx("Lesson")} {e.li + 1} {tx("of")} {m.L.length}" title={l.t} />
+      <LearnHead art={lessonArt(l.id)} crumb="{tx("Module")} {m.n} · {tx("Lesson")} {e.li + 1} {tx("of")} {m.L.length}" title={l.t} />
       <article class="lb">
         <Assign k={"l:" + l.id} mode="banner" />
         <div class="key"><Icon name="today" size={22} /><p>{rf(l.k)}</p></div>
@@ -93,6 +95,7 @@
           {#if lr.n > lr.top.length}<p class="note" style="margin-top:8px">{lr.n} {tx("recipes match “")}{lr.q}{tx("”. Search for it in Recipes.")}</p>{/if}
         {/if}
       </article>
+      {#if nx}<a class="nx card press" href="#l-{nx.id}"><Dish kind="" art={lessonArt(nx.id)} size={56} /><span><small>{tx("Next lesson")}</small><b>{nx.t}</b></span><Icon name="fwd" size={16} /></a>{/if}
       <div class="foot">
         {#if pv}<Button href="#l-{pv.id}" icon="back">{tx("Previous")}</Button>{:else}<span></span>{/if}
         <Button kind={dn ? "line" : "pri"} icon={dn ? "check" : undefined} pressed={dn} onclick={() => mark(l.id)}>{tx(dn ? "Done" : "Mark as done")}</Button>
@@ -104,7 +107,7 @@
 <style>
   .lb { display: grid; gap: 14px; margin-top: 18px; max-width: 820px; }
   .lb h2 { font-size: 19px; margin-top: 10px; }
-  .key { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
+  .key { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1); }
   .key :global(svg) { color: var(--accent); flex: none; margin-top: 2px; } .key p { font-size: 16px; line-height: 1.5; font-weight: 500; }
   .lay { display: flex; }
   .prn { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--r); background: var(--sunk); } .prn > span { font-size: 13px; font-weight: 600; color: var(--ink-2); } .prn .acts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -127,6 +130,7 @@
   .tool { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--ink); width: 100%; max-width: 420px; }
   .ti { width: 44px; height: 44px; border-radius: var(--r); background: var(--sunk); display: grid; place-items: center; flex: none; }
   .tool span:nth-child(2) { flex: 1; display: grid; } .tool b { font-weight: 600; } .tool small { font-size: 12.5px; color: var(--muted); }
+  .nx { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; margin-top: 24px; max-width: 820px; color: var(--ink); } .nx span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px; } .nx b { font: 600 15.5px/1.25 var(--f-display); } .nx small { font-size: 12.5px; color: var(--muted); }
   .foot { display: flex; justify-content: space-between; gap: 8px; margin: 24px 0 8px; flex-wrap: wrap; }
   /* lesson diagrams from learnArt.ts */
   /* the diagrams are drawn for light paper, so they keep the light sheet in the dark themes too */

@@ -4,6 +4,8 @@
   import Icon from "../ui/Icon.svelte";
   // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
   import Button from "../ui/Button.svelte";
+  import Dish from "../ui/Dish.svelte";
+  import { lessonArt } from "../core/cardArt";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Classes from "../ui/Classes.svelte";
   import { sendBack } from "../ui/Assign.svelte";
@@ -15,7 +17,7 @@
   import { toast } from "../core/ui.svelte";
   import { OB, progress } from "../core/onboard.svelte";
   import { xp, rank, RANKS, goalToday, GOAL, streakSafe, freezeLeft, G, isoWeek, weekEnds, badgesGot, BADGES, gamesOn } from "../core/game.svelte";
-  const v = LP.v;
+  const v = LP.v, BASE = import.meta.env.BASE_URL;
   function courseCert() {
     v.name = v.name.trim(); LP.save();
     if (!v.name) { toast.show(tx("Add your name first")); return; }
@@ -43,7 +45,7 @@
     {@const gm = gamesOn()}
     <section class="ticket prog">
       <p class="serial"><span>{tx("Training record")}</span><span>{nPass}/{LD.mods.length} {tx("tests")}</span></p>
-      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} {tx("of")} {all} {tx("lessons")}</h2></div></div>
+      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} {tx("of")} {all} {tx("lessons")}</h2></div>{#if next}<Dish kind="" art={lessonArt(next.id)} size={72} />{/if}</div>
       <!-- the modules as one bar of segments, each filled by its lessons done (replaces the stock photo, frontend-design 09.12) -->
       <div class="mbar" aria-hidden="true" style="--n:{LD.mods.length}">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
@@ -81,8 +83,8 @@
             {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
               <li class:here={cur === m} class:full={!!q?.pass}>
                 <a class="mh press" href="#m-{m.id}">
-                  <span class="n">{String(m.n).padStart(2, "0")}</span>
-                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} {tx("of")} {m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
+                  <span class="mic"><img src="{BASE}learn/ic/{m.id}.webp" alt="" width="52" height="52" loading="lazy" decoding="async" />{#if q?.pass}<span class="ck"><Icon name="check" size={13} /></span>{/if}</span>
+                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small><span class="num">{String(m.n).padStart(2, "0")}</span>{" · "}{k} {tx("of")} {m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
                     <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
                   <Icon name="fwd" size={16} />
                 </a>
@@ -208,9 +210,8 @@
   .mods { list-style: none; margin: 0; padding: 0; display: grid; box-shadow: inset 0 1.5px 0 var(--ink); }
   .mods li { position: relative; box-shadow: inset 0 -1px 0 var(--line); }
   .mh { display: flex; align-items: center; gap: 14px; padding: 13px 2px; color: var(--ink); }
-  .n { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--line); font: 700 14px var(--f-num); color: var(--muted); }
-  .here .n { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
-  .full .n { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .mic { position: relative; flex: none; width: 52px; height: 52px; } .mic img { display: block; width: 52px; height: 52px; filter: var(--dish-f); }
+  .ck { position: absolute; right: -3px; bottom: -1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px var(--bg); display: grid; place-items: center; } .mh .ck :global(svg) { color: #fff; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-weight: 600; font-size: 15.5px; } .t small { font-size: 12.5px; color: var(--muted); }
   .t em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); }
   .pb { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin-top: 6px; } .pb i { display: block; height: 100%; background: var(--ok); }

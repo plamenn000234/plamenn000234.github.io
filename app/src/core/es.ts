@@ -603,6 +603,7 @@ export const ES: Record<string, string> = {
 "From": "De",
 "Assigned to you": "Asignado a ti",
 "Done": "Hecho",
+"Next lesson": "Siguiente lección",
 "Overdue": "Atrasado",
 "Remove task": "Quitar tarea",
 "Card of the day": "Ficha del día",

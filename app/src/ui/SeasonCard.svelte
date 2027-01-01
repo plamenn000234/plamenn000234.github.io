@@ -2,6 +2,8 @@
   import { t as tx, cap } from "../core/i18n.svelte";
   // The holiday pack hero: warm light on graphite, countdown chips. The brand colours stay as they are.
   import Icon from "./Icon.svelte";
+  import BigDish from "./BigDish.svelte";
+  import { holidayArt } from "../core/cardArt";
   import Countdown from "./Countdown.svelte";
   import { daysTo, seasonIds, type Season } from "../core/seasons";
   import { seasonWhen, countWords, dayWords, untilWords } from "../core/seasonText";
@@ -21,6 +23,7 @@
 <section class="sea {s.look}" aria-label={tx(s.name)}>
   <span class="sp a"></span><span class="sp b"></span><span class="sp c"></span><span class="sp d"></span><span class="sp e"></span>
   <div class="tx">
+    <span class="pic" aria-hidden="true"><BigDish art={holidayArt(s.id)} /></span>
     <p class="eyebrow">{seasonWhen(s.eyebrow)}</p>
     <h2>{tx(s.title)}</h2>
     {#if !link}<p class="bl">{tx(s.blurb)}</p>{/if}
@@ -57,6 +60,8 @@
   .eyebrow { color: #E0A84A; }
   h2 { font-size: 23px; line-height: 1.2; color: #fff; margin-top: 6px; max-width: 24ch; }
   .bl { color: #B9C0C8; font-size: 14px; margin-top: 8px; max-width: 52ch; }
+  .pic { float: right; display: flex; justify-content: flex-end; width: 118px; height: 104px; margin: -4px -6px 8px 12px; } .pic :global(img) { width: auto; max-width: 100%; height: 100%; }
+  @container (min-width: 640px) { .pic { width: 220px; height: 168px; margin: 0 0 0 24px; } }
   .tx, .cnt, .acts { position: relative; z-index: 1; }
   .cnt { display: grid; gap: 12px; max-width: 400px; }
   .brd { display: grid; gap: 2px; }

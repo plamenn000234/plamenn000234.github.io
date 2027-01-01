@@ -17,6 +17,7 @@
   import Button from "../ui/Button.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
   import Question from "../ui/Question.svelte";
+  import { CHEERS } from "../core/cardArt";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Assign from "../ui/Assign.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -55,7 +56,7 @@
     {:else}
       {@const s = { ...st(m), rev }}{@const n = s.qs.length}{@const bank = modQs(m).length}{@const ok = s.qs.filter((x, i) => s.a[i] === x.x[2]).length}{@const sc = Math.round((ok / n) * 100)}{@const pass = sc >= 80}{@const q = LP.v.quiz[m.id]}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
-      {#if s.sub || !s.at}<LearnHead crumb="{tx("Module")} {m.n} · {tx("Test")}" title={m.t} stats={[[tx("Questions"), bank > n ? n + " " + tx("of") + " " + bank : n], [tx("Pass mark"), "80%"], [tx("Best score"), q ? q.best + "%" : "–"]]} />{/if}
+      {#if s.sub || !s.at}<LearnHead ic={m.id} art={s.sub && pass ? CHEERS : ""} crumb="{tx("Module")} {m.n} · {tx("Test")}" title={m.t} stats={[[tx("Questions"), bank > n ? n + " " + tx("of") + " " + bank : n], [tx("Pass mark"), "80%"], [tx("Best score"), q ? q.best + "%" : "–"]]} />{/if}
       <div class="qb">
         <Assign k={"q:" + m.id} mode="banner" />
         {#if s.sub}<div class="res" class:pass class:fz={fuegoSet.v.on}>{#if fuegoSet.v.on}<Fuego size={48} mood={pass ? 0 : 1} cue={pass ? "celebrate" : undefined} />{/if}<div><b>{sc}% · {tf("{0} of {1} correct", ok, n)}</b><p>{tx(pass ? "Passed. Yes, chef! Add your name for the certificate." : "Below 80%. Review the lessons and try again. Wrong answers go to Repeat mistakes.")}</p></div></div>{/if}

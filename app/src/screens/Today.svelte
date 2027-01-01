@@ -29,6 +29,7 @@
   import Fuego from "../ui/Fuego.svelte";
   import { fuegoSet } from "../core/fuego.svelte";
   import { activeSeason, hideSeason } from "../core/seasons";
+  import { holidayArt } from "../core/cardArt";
   const sea = activeSeason();
   let seaShow = $state(!!sea);
   import { H, dueToday, lim } from "../core/haccp.svelte";
@@ -118,7 +119,7 @@
       {#if o.lines.length}<a class="go2 press" href="#prep">{tx("Prep plan")}</a>{/if}</div>
   </section>
   {#if sea && seaShow && !tour.on}{@const c0 = sea.count.find(([, d]) => daysTo(d) >= 0)}
-    <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><span class="st"><small class="eyebrow">{seasonWhen(sea.eyebrow)}</small><b>{tx(sea.title)}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
+    <div class="sea sealine card {sea.look}"><a class="go press" href="#season-{sea.id}"><Dish kind="" art={holidayArt(sea.id)} size={56} /><span class="st"><small class="eyebrow">{seasonWhen(sea.eyebrow)}</small><b>{tx(sea.title)}</b><small>{seasonIds(sea).length} {tx("tech cards")}{#if c0}{" · "}{whenLabel(c0[1], c0[0])}{/if}</small></span></a>
       <button class="hide" aria-label={tx("Hide")} onclick={() => { hideSeason(sea.id); seaShow = false; }}><Icon name="close" size={16} /></button></div>{/if}
   {#if news.show && day2 && !tour.on && !keepShow && !statsAsk}<section class="card news" class:open={newsOpen} aria-label={tx("What's new")}>
     <button class="nl" aria-expanded={newsOpen} onclick={() => (newsOpen = !newsOpen)}><span class="pill">{tx("New")}</span><span class="nt">{tx(NEWS[0].items[0][0])}{NEWS[0].items.length > 1 ? " " + tx("and") + " " + (Math.min(3, NEWS[0].items.length) - 1) + " " + tx("more") : ""}</span><span class="chev"><Icon name="fwd" size={16} /></span></button>
