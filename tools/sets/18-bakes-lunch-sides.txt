@@ -264,7 +264,7 @@
 
 %% @side
 
-=== flatbreads | - | bread | Quick yoghurt flatbreads | Panes planos rápidos de yogur
+=== flatbreads | - | side-flatbreads | Quick yoghurt flatbreads | Panes planos rápidos de yogur
 250 | 250 g p | 5 | Flour | Harina | wheat flour
 6 | 1½ tsp p | 5 | Baking powder | Levadura química | baking powder
 4 | ¾ tsp p | 6 | Salt | Sal
@@ -273,7 +273,7 @@
 > 6+10 1,2,3,4,5 | Mix everything to a soft dough and knead it for 2 minutes. Cover it and leave it for 10 minutes. | Mezcla todo hasta tener una masa blanda y amásala 2 minutos. Tápala y déjala 10 minutos.
 > 12+0 | Divide it into {4} pieces and roll them out 5 mm thick. Bake each in a hot dry pan for about 2 minutes on each side, until brown spots appear. | Divídela en {4} trozos y extiéndelos a 5 mm de grosor. Hazlos de uno en uno en una sartén seca bien caliente, unos 2 minutos por cada lado, hasta que salgan manchas doradas.
 
-=== roastcarrots | - | vegplate | Roast carrots with honey and cumin | Zanahorias asadas con miel y comino
+=== roastcarrots | - | side-roastcarrots | Roast carrots with honey and cumin | Zanahorias asadas con miel y comino
 600 | 600 g | 3 | Carrots | Zanahorias | carrot
 28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 2 | 1 tsp p | 6 | Cumin seeds | Comino en grano | cumin
@@ -282,7 +282,7 @@
 > 6+25 o200 1,2,3,4 | Heat the oven to 200 °C. Quarter the carrots lengthwise and toss them on a tray with the oil, cumin and salt. Roast for 25 minutes. | Calienta el horno a 200 °C. Corta las zanahorias en cuartos a lo largo y mézclalas en una bandeja con el aceite, el comino y la sal. Asa 25 minutos.
 > 1+5 o200 5 | Turn them in the honey and roast for 5 minutes more, until the edges are brown. | Mézclalas con la miel y asa 5 minutos más, hasta que los bordes estén dorados.
 
-=== cauliflower | - | vegplate | Roast cauliflower with paprika and lemon | Coliflor asada con pimentón y limón
+=== cauliflower | - | side-cauliflower | Roast cauliflower with paprika and lemon | Coliflor asada con pimentón y limón
 800 | 1 | 3 | Cauliflower | Coliflor | cauliflower
 40 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 2.5 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
@@ -291,7 +291,7 @@
 > 6+25 o210 1,2,3,4 | Heat the oven to 210 °C. Cut the cauliflower into small florets and the stalk into slices. Toss with the oil, paprika and salt and roast for 25 minutes, turning once. | Calienta el horno a 210 °C. Corta la coliflor en ramilletes pequeños y el tallo en láminas. Mézclala con el aceite, el pimentón y la sal y asa 25 minutos, dándole una vuelta.
 > 1+0 5 | Lemon juice over it while it is hot. | Zumo de limón por encima en caliente.
 
-=== quinoa | - | rice | Quinoa with lemon | Quinoa con limón
+=== quinoa | - | side-quinoa | Quinoa with lemon | Quinoa con limón
 250 | 250 g | 5 | Quinoa | Quinoa
 5 | 1 tsp p | 6 | Salt | Sal
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -299,7 +299,7 @@
 > 3+15 1,2 | Rinse the quinoa well in a sieve, otherwise it is bitter. Simmer it with {500 ml} water and the salt, covered, for 15 minutes. | Lava bien la quinoa en un colador; si no, amarga. Cuécela tapada a fuego suave con {500 ml} de agua y la sal 15 minutos.
 > 1+5 3,4 | Leave it covered off the heat for 5 minutes. Loosen it with a fork and stir in the oil and lemon juice. | Déjala tapada fuera del fuego 5 minutos. Suéltala con un tenedor y añade el aceite y el zumo de limón.
 
-=== greens | - | leaf | Cabbage with garlic and olive oil | Repollo salteado con ajo y aceite de oliva
+=== greens | - | side-greens | Cabbage with garlic and olive oil | Repollo salteado con ajo y aceite de oliva
 600 | 1 small | 3 | Savoy cabbage | Repollo rizado | cabbage, savoy
 28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 8 | 2 clove | 3 | Garlic | Ajo
@@ -307,7 +307,7 @@
 > 5+0 1 | Quarter the cabbage, cut out the core and slice the leaves 1 cm wide. | Corta el repollo en cuartos, quita el tronco y corta las hojas en tiras de 1 cm.
 > 7+0 2,3,4 | Warm the sliced garlic in the oil for a minute. Add the cabbage, the salt and {3 tbsp} water and cook over high heat for 5 minutes, stirring, until soft but still green. | Calienta el ajo en láminas en el aceite un minuto. Añade el repollo, la sal y {3 tbsp} de agua y cocina a fuego fuerte 5 minutos, removiendo, hasta que esté tierno pero aún verde.
 
-=== raita | - | sauce | Cucumber yoghurt (raita) | Yogur con pepino (raita)
+=== raita | - | side-raita | Cucumber yoghurt (raita) | Yogur con pepino (raita)
 300 | 300 g | 2 | Plain yoghurt | Yogur natural | yoghurt
 200 | 1 | 3 | Cucumber | Pepino | cucumber
 1 | ½ tsp p | 6 | Ground cumin | Comino molido | cumin

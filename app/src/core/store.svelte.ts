@@ -31,7 +31,7 @@ function saveFailed(k: string) {
 /* ---------- change times per key, for sync between devices (kept outside bb-*, 2.x never sees them) ---------- */
 const MT = "cs-mt";
 let quiet = false, onWrite: (() => void) | null = null;
-export function mtimes(): Record<string, number> { try { return JSON.parse(localStorage.getItem(MT) || "{}") || {}; } catch { return {}; } }
+export function mtimes(): Record<string, number> { try { const v = JSON.parse(localStorage.getItem(MT) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
 export function saveMt(m: Record<string, number>) { try { localStorage.setItem(MT, JSON.stringify(m)); } catch {} }
 function touchKey(k: string) { if (quiet || k === KEYS.schema) return; const m = mtimes(); m[k] = Date.now(); saveMt(m); onWrite?.(); }
 /** Called after every local change (the sync uses it to save a little later). */
@@ -95,7 +95,7 @@ export function migrate() {
 /** Everything in one file, for the "Back up everything" button. */
 export function backup() {
   const o: Record<string, unknown> = { app: "chefsheet", v: 3, at: new Date().toISOString(), data: {}, mt: mtimes() };
-  for (const k of Object.values(KEYS)) { const raw = localStorage.getItem(k); if (raw != null) (o.data as any)[k] = JSON.parse(raw); }
+  for (const k of Object.values(KEYS)) { const raw = localStorage.getItem(k); if (raw != null) try { (o.data as any)[k] = JSON.parse(raw); } catch { /* one damaged value is left out, the rest is saved */ } }
   return o;
 }
 export function restore(o: any) {

@@ -1,11 +1,10 @@
 <script lang="ts">
   // The large drawing of a dish (img/dish-l, up to 520 px, no empty margin), for the one place of a screen where the dish is the picture.
   // It is fetched when it is first shown and kept; without a network the small drawing, which every list has shown already, stands in.
-  // small: the dish has no drawing of its own (a side).
   import { ROOT } from "../core/catalog";
-  let { art, small = false }: { art: string; small?: boolean } = $props();
+  let { art }: { art: string } = $props();
   let failed = $state("");
-  const less = $derived(small || failed === art);
+  const less = $derived(failed === art);
 </script>
 {#key art}<img class:less src="{ROOT}img/{less ? 'dish' : 'dish-l'}/{art}.webp" alt="" decoding="async" onerror={() => { if (!less) failed = art; }} />{/key}
 <style>
