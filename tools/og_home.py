@@ -1,16 +1,17 @@
-"""Link posters (Open Graph, 1200 x 630) for the home part of toquebook.app: the ready sets and the home recipes.
+"""Link posters (Open Graph, 1200 x 630) for toquebook.app: the ready sets, the home recipes and the tech cards.
 
 Called by site_sets.py and site_home.py through build_site.py. A link sent in WhatsApp, Telegram or Pinterest shows the
 same "pass" as the app: a graphite wall, a steel rail and a white ticket with the dish or the three dishes of the set.
 The drawings are cut out of tools/site-data/rich/<pic>-1x1.jpg, whose ground is the ticket's white.
 
-Needs Pillow, like og_images.py. Fonts in tools/fonts: Archivo and IBM Plex Sans (SIL OFL 1.1), cut to Latin.
+Every tech card gets the same ticket with its number, portion, kcal and portions; build_app.sh renders those into app_dist/og.
+Needs Pillow (requirements.txt). Fonts in tools/fonts: Archivo and IBM Plex Sans (SIL OFL 1.1), JetBrains Mono (Apache 2.0), cut to Latin.
 """
 import os
 
 try:
     from PIL import Image, ImageChops, ImageDraw, ImageFont
-except ImportError:  # the build goes on without pictures, as in og_images.py
+except ImportError:  # the build goes on without pictures, pages use the store graphic
     Image = None
 
 W, H = 1200, 630
@@ -22,9 +23,10 @@ RAIL, X0, X1, Y1 = 96, 64, W - 64, 588
 class Poster:
     def __init__(self, root):
         f = lambda n, s: ImageFont.truetype(os.path.join(root, "tools/fonts", n), s)
-        self.title = [f("Archivo-Cond-ExtraBold.ttf", s) for s in (100, 88, 76, 66)]
+        self.title = [f("Archivo-Cond-ExtraBold.ttf", s) for s in (100, 88, 76, 66)]; self.long = [f("Archivo-Cond-ExtraBold.ttf", s) for s in (66, 56, 48)]
         self.brand, self.sub, self.name = f("Archivo-Cond-ExtraBold.ttf", 44), f("IBMPlexSans-SemiBold.ttf", 31), f("IBMPlexSans-SemiBold.ttf", 25)
-        self.pics, self.dir = {}, os.path.join(root, "tools/site-data/rich")
+        self.num, self.small = f("JetBrainsMono-Bold.ttf", 44), f("JetBrainsMono-Bold.ttf", 21)
+        self.fits, self.pics, self.dir = {}, {}, os.path.join(root, "tools/site-data/rich")
         im = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(im)
         d.rectangle((X0, RAIL, X1, Y1), fill=PAPER)
         for x in range(X0, X1, 16): d.ellipse((x, Y1 - 7, x + 15, Y1 + 8), fill=WALL)  # the torn edge
@@ -60,9 +62,9 @@ class Poster:
             if len(ls) <= lines and max(d.textlength(x, font=f) for x in ls) <= width: break
         return f, ls[:lines]
 
-    def save(self, im, path):
+    def save(self, im, path, quality=80):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        im.save(path, "JPEG", quality=80, optimize=True, progressive=True)
+        im.save(path, "JPEG", quality=quality, optimize=True, progressive=True)
 
     def dish(self, path, name, lines, art):
         im = self.ground.copy(); d = ImageDraw.Draw(im); x = X0 + 48
@@ -76,6 +78,23 @@ class Poster:
         y += 26
         for t in sub: d.text((x, y), t, font=self.sub, fill=MUTED); y += 42
         self.save(im, path)
+
+    def card(self, path, serial, name, sub, stats, art):
+        """A tech card: its number, the dish, what it is, and portions, weight and kcal in the figures of a scale."""
+        im = self.ground.copy(); d = ImageDraw.Draw(im); x = X0 + 48
+        p = self.fits.get(art) or self.fits.setdefault(art, self.pic(art, 410, 380))
+        im.paste(p, (X1 - 40 - 205 - p.width // 2, (RAIL + Y1) // 2 - p.height // 2))
+        d.text((x, RAIL + 42), serial, font=self.small, fill=MUTED, anchor="ls")
+        for w in range(x, x + 560, 12): d.line((w, RAIL + 60, w + 6, RAIL + 60), fill=(185, 190, 196), width=2)
+        f, ls = self.fit(d, name, 560, 2, self.title[1:3])
+        if len(self.wrap(d, name, f, 560)) > 2 or max(d.textlength(t, font=f) for t in ls) > 560: f, ls = self.fit(d, name, 560, 3, self.long)
+        lh = round(f.size * .98); y = RAIL + 74
+        for t in ls: d.text((x, y), t, font=f, fill=INK); y += lh
+        for t in self.wrap(d, sub, self.sub, 560)[:2 if len(ls) < 3 else 1] if sub else (): d.text((x, y + 14), t, font=self.sub, fill=MUTED); y += 38
+        for v, lab in stats[:3]:
+            d.text((x, Y1 - 70), v, font=self.num, fill=(178, 58, 10), anchor="ls"); d.text((x, Y1 - 37), lab, font=self.small, fill=MUTED, anchor="ls")
+            x += max(d.textlength(v, font=self.num), d.textlength(lab, font=self.small)) + 48
+        self.save(im, path, 62)  # one for each of 8,800 cards
 
     def week(self, path, name, line, dishes):
         im = self.ground.copy(); d = ImageDraw.Draw(im); x = X0 + 48

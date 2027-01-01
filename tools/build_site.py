@@ -10,6 +10,7 @@ The app itself lives at APP (app.toquebook.app); the site only links to it.
 """
 import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, time, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from concurrent.futures import ThreadPoolExecutor
 import site_extra as X
 import site_global as G
 import site_find
@@ -22,7 +23,6 @@ import site_pass as PS
 import site_words as KW
 import site_saved as SV
 import home_art
-import og_images
 import og_home
 import og_pages
 
@@ -1271,10 +1271,10 @@ def main():
         og = None
         if OG:
             if lang == "en":
-                stats = [(f"{pg:g}{'' if (pu or 'g') == 'g' else ' '}{pu or 'g'}", "portion")] if pg else []
+                stats = [(f"{pg:g} {pu or 'g'}", "portion")] if pg else []
                 if kcal: stats.append((str(kcal), "kcal"))
                 stats.append((str(N), "portions") if N > 1 else (nlab(a, "en")[:12], "yield"))
-                if CARD_OG_DIR: OG.make(os.path.join(CARD_OG_DIR, rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_, stats, icons.get(folders[fi][0], "pot"))
+                if CARD_OG_DIR: og_jobs.append(og_pool.submit(poster.card, os.path.join(CARD_OG_DIR, rid + ".jpg"), f"TQ-{rid[:5].upper()} · {fname.upper()}", t, s_.replace(" · ", ", "), stats, pic))
             og = f"{OG_HOST}/og/{rid}.jpg"  # the link poster (with text) stays for WhatsApp, Telegram, Facebook
         # 15.12: Google's recipe results crop the picture to 1:1, 4:3 or 16:9; the poster's text came out cut in half there.
         # Three clean drawings of the dish, 1200 px wide (tools/rich_images.py), one per collection picture.
@@ -1283,7 +1283,8 @@ def main():
         urls.append(url_of(rid, lang))
         if rid in CARD_DATE: LASTMOD[url_of(rid, lang)] = CARD_DATE[rid]
 
-    OG = og_images.Maker(ROOT) if og_images.available() and os.environ.get("NO_OG") != "1" else None
+    OG = og_home.Image is not None and os.environ.get("NO_OG") != "1"
+    og_pool, og_jobs = ThreadPoolExecutor(os.cpu_count()), []
     if not OG: print("og: Pillow not installed or NO_OG=1, tech card pages use the store graphic")
     if CARD_OG_DIR and not OG: sys.exit("CARD_OG_DIR needs Pillow (pip install -r requirements.txt)")
     poster = og_home.Poster(ROOT) if OG else None
@@ -1301,6 +1302,7 @@ def main():
         if a[0] not in recipe_url or (k_ % sample and a[0] not in KEEP_SAMPLE): continue
         recipe_page(a, "en")
         if a[0] in ES: recipe_page(a, "es")
+    for j_ in og_jobs: j_.result()  # a poster that could not be drawn stops the build
 
     # collections
     for a in rows:
