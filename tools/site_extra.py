@@ -738,7 +738,7 @@ def course_quiz(mods, ctx, n, n_q, buttons):
     at = {x["id"]: (m, x) for m in mods.values() for x in m["L"]}; out = ""; e = html.escape
     for lid, i, turn in QUIZ:
         if lid not in at or len(at[lid][1].get("lq") or []) <= i: continue
-        m, x = at[lid]; q, opts, ok = x["lq"][i]; order = [(k + turn) % len(opts) for k in range(len(opts))]
+        m, x = at[lid]; q, opts, ok = x["lq"][i][:3]; order = [(k + turn) % len(opts) for k in range(len(opts))]
         out += (f'<li class="qz"><h3>{e(q)}</h3><div class="qo">{"".join(f'<button type="button"{" data-ok" if k == ok else ""}>{e(opts[k])}</button>' for k in order)}</div>'
                 f'<div class="qk" role="status"><p><b data-ok="Right." data-no="Not quite.">Answer: {e(opts[ok])}.</b> {e(x["k"])}</p><p class="qf"><button class="btn p qn" type="button">Next question</button><a href="{ctx["app"]}#m-{m["id"]}">Lesson: {e(x["t"])}</a></p></div></li>')
     return (f'<section class="quiz" aria-labelledby="qh"><div class="qh"><h2 id="qh">Try the tests</h2><span class="qno" data-t="{{n}} of {{m}}"></span></div><ol>{out}</ol>'
