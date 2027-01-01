@@ -46,6 +46,7 @@ Single-component cards may put the whole method in one component; buffet-style c
 ## Storage
 - `st` gives the real shelf life first: storage temperature and hours/days (e.g. `0–4 °C 72 h`),
   then cook-chill, freezing and reheating (≥ 75 °C core). It never starts with a hot-hold or reheat line.
+- Cooked and par-cooked rice: 0–4 °C 24 h, reheat once. A stew served with rice gives the rice its own line.
 - Herb and vegetable oils, raw fish and dressed salads: short lives (24–96 h).
 
 ## Allergens and nutrition
