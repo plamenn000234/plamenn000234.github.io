@@ -935,7 +935,7 @@ def build(ctx):
                 secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p class="ln"><a href="{u}">Open the lesson: {e(caps[:1].lower() + caps[1:])}</a></p></section>'
             else:
                 REF_REDIR.append((f'/reference/{x["id"]}/', gu)); ref_at[x["id"]] = f'{gu}#{x["id"]}'
-                secs += f'<section class="lsn" id="{x["id"]}"><div class="lhd">{LK.small_pic(LK.ART["lessons"][x["id"]], 120) if x["id"] in LK.ART["lessons"] else ""}<div><h2>{e(x["t"])}</h2><p class="lkey">{e(x["k"])}</p></div></div>{ref_tables(x, "h3")}{lesson_text(x, "h4", x is ls[0])}</section>'
+                secs += f'<section class="lsn" id="{x["id"]}"><div class="lsh">{LK.small_pic(LK.ART["lessons"][x["id"]], 120) if x["id"] in LK.ART["lessons"] else ""}<div><h2>{e(x["t"])}</h2><p class="lkey">{e(x["k"])}</p></div></div>{ref_tables(x, "h3")}{lesson_text(x, "h4", x is ls[0])}</section>'
             LESSONS.append((x["t"], ref_at[x["id"]], f'{x["k"]} {caps}'))
             toc += f'<a href="#{x["id"]}">{e(x["t"])}</a>'
         t_ = f'{m["t"]}: reference tables for chefs | Toquebook'

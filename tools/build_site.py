@@ -554,7 +554,7 @@ HQ_CSS = """
 .tkp,.tko{display:none}
 @media(max-width:700px){.tkt{transform:none;padding:16px 16px 18px}.tkt h2{font-size:22px;margin:10px 0}
 .tkt label{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:2px;padding:10px 14px 6px}
-.tkt input[type=range]{grid-column:1/-1;grid-row:2;width:100%;height:36px;margin:0}
+.tkt input[type=range]{grid-column:1/-1;grid-row:2;width:100%;height:44px;margin:-4px 0}
 .tkt output{grid-column:2;grid-row:1}
 .tkp{display:flex;gap:8px;margin:8px 0 2px}
 .tkp button{flex:1;min-height:40px;border:1px solid #DDD;border-radius:10px;background:#fff;color:#1A1A1A;font:700 15px var(--num);cursor:pointer;touch-action:manipulation}
