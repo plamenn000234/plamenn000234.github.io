@@ -31,6 +31,8 @@
   import { foldersOf } from "../core/folders.svelte";
   import FolderSheet from "../ui/FolderSheet.svelte";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
+  import { weekTap } from "../core/weekTap";
+  import { undoable } from "../core/undo";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
   import { router } from "../core/router.svelte";
@@ -43,7 +45,7 @@
   import { cloud } from "../core/cloud.svelte";
   import { fmtD } from "../core/files";
   import { cardTime, minText, equipment, station, versions, lessonsFor } from "../core/cardinfo";
-  import { home, inWeek, toggleWeek, wk } from "../core/weekState.svelte";
+  import { home, inWeek, wk } from "../core/weekState.svelte";
   import { notEaten } from "../core/weekText";
   import { keepHours } from "../core/week";
   import { BASE } from "../core/home";
@@ -63,7 +65,7 @@
   let p = $state(1);
   let sbOpen = $state(false), why = $state(""), whyP = 0; // "scale by portion size / from what I have" panel and what it scaled to
   $effect(() => { if (p !== whyP) why = ""; });
-  function week() { if (r) toast.show(tx(toggleWeek(r.id) ? "Added to my week" : "Removed from my week")); }
+  function week() { if (r) weekTap(r.id, false); }
   let editNote = $state(false), draft = $state(""), more = $state(false), folder = $state(false);
   // a kitchen note the chef wrote sits at the top, where the cook reads it before cooking; "add a note" waits at the bottom
   let noteAt = $state<"top" | "bottom">("bottom");
@@ -211,7 +213,7 @@
     {#if who.home}<Button kind={iw ? "line" : "pri"} icon={iw ? "check" : "plus"} onclick={week}>{tx(iw ? "In my week" : "Add to my week")}</Button>
     {:else}<Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{tx(io ? "In the order" : "Add to order")}</Button>{/if}
     <a class="cookb" title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={18} />{tx("Cook")}</a>
-    <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
+    <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => (fav ? undoable("Removed from favourites", [favs], () => toggleFav(r.id)) : (toggleFav(r.id), toast.show("Added to favourites")))}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
   {#if who.home}<p class="wf note">{wfit}{#if iw}. <a href="#week">{tx("Open my week")}</a>{/if}</p>{@render homeLink()}{/if}

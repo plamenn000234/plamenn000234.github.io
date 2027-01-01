@@ -2136,7 +2136,7 @@ await test("own folders: a recipe goes in a new folder, the folder opens, gets a
   await p.fill("dialog input", "Christmas menu"); await p.click("dialog form button"); await p.waitForSelector("dialog li button[aria-pressed='true']:has-text('Christmas menu')"); await p.click("dialog .ft button"); await p.waitForSelector("dialog", { state: "detached" });
   await p.waitForSelector(".menu :text('Christmas menu')"); await p.reload(); await p.goto(BASE + "#recipes-fav"); await p.click(".tags a:has-text('Christmas menu')"); await p.waitForSelector("h1:has-text('Christmas menu')"); await p.waitForSelector(".list a[href^='#r-1b695f7f']"); assert(await p.locator(".list a").count() === 1, "only its own recipe");
   await p.click("button:has-text('Rename')"); await p.fill(".rn input", "New Year"); await p.click(".rn button"); await p.waitForSelector("h1:has-text('New Year')"); await p.click(".count a"); await p.waitForSelector("text=One PDF for the pass"); assert(/New Year/.test(await p.locator("input").first().inputValue()), "the book has the name of the folder"); await p.goBack();
-  await p.click("button:has-text('Delete folder')"); await p.click("button:has-text('Tap again')"); await p.waitForSelector("h1:has-text('Favourites')"); assert(!(await p.locator(".tags a:has-text('New Year')").count()), "the folder is still there");
+  await p.click("button:has-text('Delete folder')"); await p.waitForSelector("h1:has-text('Favourites')"); assert(!(await p.locator(".tags a:has-text('New Year')").count()), "the folder is still there");
   // an own recipe that is deleted leaves its folder too
   await p.evaluate(() => { localStorage.setItem("bb-mine", JSON.stringify([{ id: "uX", name: "Our soup", N: 4, pg: 0, kcal: 0, diet: 0, algs: [], ing: [["Onions", 100]], steps: ["Cook."], st: "" }])); localStorage.setItem("bb-folders", JSON.stringify([{ id: "f1", n: "Soups", ids: ["uX", "1b695f7f"] }])); });
   await p.reload(); await p.goto(BASE + "#edit-uX"); await p.click("button:has-text('Delete')"); await p.click("button:has-text('Tap again')"); await p.waitForFunction(() => !JSON.parse(localStorage.getItem("bb-mine")).length); await p.goto(BASE + "#folder-f1"); await p.waitForSelector("h1:has-text('Soups')"); assert(/Soups\s*1$/.test((await p.locator(".tags a:has-text('Soups')").innerText()).trim()), "the deleted recipe is still counted"); assert(p.errors.length === 0, p.errors.join("; "));
@@ -2207,6 +2207,20 @@ await test("Learn: after an answer one sentence says why, in the lesson, the tes
   await p.goto(BASE + "#l-knife-safety"); await p.waitForSelector(".chk .opts button"); assert(!(await p.locator(".chk .why").count()), "the reason before the answer");
   await p.locator(".chk .opts button").first().click(); assert(/Because of 75/.test(await p.locator(".chk .why").innerText()), "no reason in the lesson");
   for (const h of ["#quiz-m2", "#challenge"]) { await p.goto(BASE + h); await p.waitForSelector(".one .opts button"); await p.locator(".one .opts button").first().click(); assert(/Because of 75/.test(await p.locator(".one .nx p").innerText()), "no reason in " + h); }
+});
+
+await test("Undo: a dish, an order and a diary line come back on one tap, and the button goes away after another change", async () => {
+  const day = new Date().toISOString().slice(0, 10), C = SETS.sets.find((s) => s.id === "comfort").r;
+  const p = await page({ init: ([d, r]) => { if (localStorage.getItem("bb-role")) return; localStorage.setItem("bb-role", '"home"');
+    localStorage.setItem("bb-week", JSON.stringify({ start: d, people: 2, done: [], set: "comfort", items: r.map((id, i) => ({ id, days: [i + 1], s: 1 })) }));
+    localStorage.setItem("bb-diary", JSON.stringify([{ k: r[0], d }]));
+    localStorage.setItem("bb-order", JSON.stringify({ name: "Lunch", date: "", pax: 20, reserve: 0, sid: null, lines: [{ id: "1b695f7f", pax: null, mode: "plated", gpg: null, pre: null, k: 1 }] })); }, arg: [day, C] });
+  const items = () => p.evaluate(() => JSON.parse(localStorage.getItem("bb-week")).items.length), undo = p.locator(".toast button");
+  await p.goto(BASE + "#week"); await ready(p); await p.getByRole("button", { name: "Dishes" }).first().click(); await p.locator(".page button.x").first().click(); await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-week")).items.length === 2);
+  await undo.click(); await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-week")).items.length === 3); assert(!(await undo.count()), "Undo stays after it was used");
+  await p.locator(".page button.x").first().click(); await undo.waitFor(); await p.evaluate(() => 0); await p.locator(".page button.x").first().click(); await undo.click(); assert((await items()) === 2, "Undo takes back more than the last change: " + (await items()));
+  await p.goto(BASE + "#kitchen"); await p.waitForSelector("text=Lunch >> visible=true").catch(() => {}); await p.getByRole("button", { name: "New order" }).click(); await undo.click();
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-order")).lines.length === 1);
 });
 
 await b.close();

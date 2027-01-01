@@ -632,6 +632,8 @@ export const ES: Record<string, string> = {
 "Progress and test results are saved on this device.": "El progreso y los resultados se guardan en este dispositivo.",
 "Add your name first": "Primero añade tu nombre",
 "Removed": "Eliminado",
+"Removed from the order": "Quitado del pedido",
+"Removed from the diary": "Quitado del diario",
 "This lesson is not on the menu": "Esta lección no está en la carta",
 "Back to Learn": "Volver a Aprender",
 "Key points": "Puntos clave",

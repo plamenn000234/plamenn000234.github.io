@@ -11,6 +11,7 @@
   import { withF } from "../core/region";
   import { LP, modDone, passed, dailyPick, streakNow, answerDaily, missDue, shuf, dayKey, taskTitle, taskDone, taskHref, dueTxt, certPdf, examRes, EXAM_N, EXAM_MIN, skillList, passportPdf } from "../core/learnProgress.svelte";
   import { makePdf, fileBase } from "../core/files";
+  import { undoable } from "../core/undo";
   import { toast } from "../core/ui.svelte";
   import { OB, progress } from "../core/onboard.svelte";
   import { xp, rank, RANKS, goalToday, GOAL, streakSafe, freezeLeft, G, isoWeek, weekEnds, badgesGot, BADGES, gamesOn } from "../core/game.svelte";
@@ -25,7 +26,7 @@
     if (!v.name) { toast.show(tx("Add your name first")); return; }
     makePdf("Skills_passport_" + fileBase(v.name) + ".pdf", () => passportPdf());
   }
-  function rmTask(k: string) { delete v.tasks[k]; LP.save(); toast.show(tx("Removed")); }
+  function rmTask(k: string) { undoable("Removed", [LP], () => { delete v.tasks[k]; LP.save(); }); }
 </script>
 <div class="page">
   <div class="mast"><h1>{tx("Learn")}</h1></div>

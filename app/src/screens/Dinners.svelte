@@ -6,10 +6,10 @@
   import SortPick from "../ui/SortPick.svelte";
   import { ROOT, homeHits } from "../core/catalog";
   import { minText } from "../core/cardinfo";
-  import { haptic, toast } from "../core/ui.svelte";
+  import { weekTap } from "../core/weekTap";
   import { homeTime, loc, type HomeDish } from "../core/home";
   import { eatsAll, fits } from "../core/eat";
-  import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
+  import { eat, home, inWeek, wk } from "../core/weekState.svelte";
   import { router } from "../core/router.svelte";
   home.load().catch(() => {});
   const SHOW: [string, (h: HomeDish, min: number) => boolean][] = [["Up to 30 minutes", (_, m) => m <= 30], ["Up to 1 hour", (_, m) => m <= 60], ["30 g of protein", (h) => h.nu[0] >= 30], ["Freezes well", (h) => h.fz > 0], ["Meat-free", (h) => h.dt > 0], ["Vegan", (h) => h.dt === 2], ["No oven", (h) => !h.s.some((s) => s[2]) && !/oven|grill/.test(h.e[0])]];
@@ -30,11 +30,6 @@
   const there = $derived(home.d && q && !rows.length ? homeHits(Object.entries(home.d.r).filter(([, h]) => !!h.c !== (part === 1) && fits(h, eat.v)), q, lang.v).length : 0);
   const flip = (i: number) => { if (SHOW[i][0] === "30 g of protein" && sort < 2) sort = on.includes(i) ? 0 : 1; // who asks for protein reads the list from the most of it
     on = on.includes(i) ? on.filter((x) => x !== i) : [...on, i]; };
-  function put(id: string, h: HomeDish) {
-    haptic(8);
-    if (h.c) toggleExtra(id); else if (toggleWeek(id)) setHome(id, true);
-    toast.show(tx(inWeek(id) ? "Added to my week" : "Removed from my week"));
-  }
 </script>
 <div class="page">
   <div class="mast"><a class="bk" href="#sets"><Icon name="back" size={16} />{tx("Ready sets")}</a><h1>{tx("All home dishes")}</h1><p class="note">{tx("Pick your own three. The shopping list and the cooking plan follow.")}</p>
@@ -44,7 +39,7 @@
     {#if part === 0}<div class="chips rowx" role="group" aria-label={tx("Show")}>{#each SHOW as [name], i (name)}{@const c = found.filter((x) => pass(x, on.includes(i) ? on : [...on, i])).length}{#if i || c || on.includes(0)}<button aria-pressed={on.includes(i)} disabled={!c && !on.includes(i)} onclick={() => flip(i)}>{tx(name)} <small>{c}</small></button>{/if}{/each}</div>{/if}
     <div class="cs"><p class="ct" role="status">{rows.length} {tx(rows.length === 1 ? "dish" : "dishes")}{#if !eatsAll(eat.v)}, {tx("without what you do not eat")}{/if}</p>{#if rows.length > 1}<SortPick options={SORT} bind:value={sort} />{/if}</div>
     <ul>{#each rows as { id, h, min, uses } (id)}{@const inw = inWeek(id)}<li><a href="#h-{h.k}"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span><b>{loc(h.n, lang.v)}</b><small>{minText(min)}, {h.nu[3]} kcal, {h.nu[0]} g {tx("protein")}</small>{#if uses.length}<small class="us">{tx("Uses")}: {uses.join(", ")}</small>{/if}</span></a>
-      <button aria-pressed={inw} aria-label="{tx('My week')}: {loc(h.n, lang.v)}" onclick={() => put(id, h)}><Icon name={inw ? "check" : "plus"} size={20} /></button></li>{/each}</ul>
+      <button aria-pressed={inw} aria-label="{tx('My week')}: {loc(h.n, lang.v)}" onclick={() => weekTap(id)}><Icon name={inw ? "check" : "plus"} size={20} /></button></li>{/each}</ul>
     {#if !rows.length}<div class="no"><p>{tx("No home dish has all of this.")}</p>{#if there}<button onclick={() => { part = 1 - part; on = []; }}>{tx(part ? "Dinners" : "Breakfast, lunch, sweet")}: {there} {tx(there === 1 ? "dish" : "dishes")}</button>{/if}{#if q}<a href="#recipes?q={encodeURIComponent(q)}">{tx("Search the whole library")}</a>{/if}</div>{/if}
   {/if}
 </div>

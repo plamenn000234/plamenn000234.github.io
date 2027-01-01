@@ -4,6 +4,7 @@
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import { sup } from "../core/kitchen.svelte";
+  import { undoable } from "../core/undo";
   import { toast } from "../core/ui.svelte";
   let name = $state(""), phone = $state("");
   const s = sup.v;
@@ -12,9 +13,7 @@
     s.list.push({ id: "s" + Date.now().toString(36), name: n, phone: phone.trim() }); sup.save(); name = ""; phone = ""; toast.show(tx("Supplier added"));
   }
   function remove(id: string) {
-    s.list = s.list.filter((x) => x.id !== id);
-    for (const k of Object.keys(s.map)) if (s.map[k] === id) delete s.map[k];
-    sup.save(); toast.show(tx("Supplier deleted"));
+    undoable("Supplier deleted", [sup], () => { s.list = s.list.filter((x) => x.id !== id); for (const k of Object.keys(s.map)) if (s.map[k] === id) delete s.map[k]; sup.save(); });
   }
   const linked = $derived(Object.keys(s.map).length);
 </script>

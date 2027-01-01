@@ -18,6 +18,8 @@
   import { byId, D, dishPic } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { fmtQ, fmtQU, wholeP } from "../core/util";
+  import { KEYS } from "../core/store.svelte";
+  import { undoable } from "../core/undo";
   import { toast, copyText, shareText } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
   import { H, dueToday } from "../core/haccp.svelte";
@@ -38,23 +40,21 @@
   function upd() { ord.save(); replan(); }
   // a long order shows its dishes as short rows; the pencil opens guests, grams and popularity of one dish
   let opened = $state<string[]>([]);
-  function remove(id: string) { o.lines = o.lines.filter((l) => l.id !== id); upd(); }
-  let by = $state(0), showMx = $state(false), arm = $state("");
+  function remove(id: string) { undoable("Removed from the order", [ord], () => { o.lines = o.lines.filter((l) => l.id !== id); upd(); }, { back: replan }); }
+  let by = $state(0), showMx = $state(false);
   const groups = $derived.by(() => { void JSON.stringify(sup.v); return by ? supGroups(c) : []; });
   const dishes = $derived.by(() => { void JSON.stringify(o.lines); return orderDishes(); });
   const bal = $derived.by(() => { void JSON.stringify(o); return menuBalance(o.lines.map((l) => ({ r: byId.get(l.id)!, portions: portions(l) / (1 + (Number(o.reserve) || 0) / 100) })).filter((x) => x.r), Number(o.pax) || 0); });
   const AK = Object.keys(ALG).map(Number);
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
   function del(id: string, menu: boolean) {
-    const k = (menu ? "m:" : "o:") + id;
-    if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3000); return; }
-    arm = ""; deleteSaved(id, menu); rev++; toast.show(menu ? "Menu deleted" : "Order deleted", "eightysix");
+    undoable(menu ? "Menu deleted" : "Order deleted", [menu ? KEYS.menus : KEYS.saved, ord], () => deleteSaved(id, menu), { cue: "eightysix", back: () => rev++ }); rev++;
   }
   const STEPS = [["ev", "Event"], ["dishes", "Dishes"], ["shop", "Shopping"], ["", "Prep plan"], ["files", "Files"]];
   function goStep(id: string) { if (!id) return router.go("#prep"); document.getElementById("k-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
   let was = "";
   function dated() { if (again(was, o.date, today())) clearTicks(); if (o.date > "2000") was = o.date; upd(); }
-  function newOrder() { ord.set(blankOrder()); toast.show(tx("New order")); }
+  function newOrder() { undoable("New order", [ord], () => ord.set(blankOrder()), { back: replan }); }
 </script>
 <div class="page">
   <div class="mast"><h1>{tx("Kitchen")}</h1></div>
@@ -151,10 +151,10 @@
     {/if}
   {:else}
     <section class="sec"><div class="sec-h"><h2>{tx("Saved orders")}</h2><small class="muted">{saved.length}</small></div>
-      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show(tf("Opened: {0}", s.name)); }}><b>{s.name}</b><small>{fmtDay(s.date || "") || tx("no date")} · {s.pax} {tx("guests ·")} {s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")}</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label={tf("Delete {0}", s.name)} onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show(tf("Opened: {0}", s.name)); }}><b>{s.name}</b><small>{fmtDay(s.date || "") || tx("no date")} · {s.pax} {tx("guests ·")} {s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")}</small></button><button class="dl" aria-label={tf("Delete {0}", s.name)} onclick={() => del(s.id, false)}><Icon name="trash" size={17} /></button></div>{/each}</div>
       {:else}<p class="note">{tx("Save an order to keep it here.")}</p>{/if}</section>
     <section class="sec"><div class="sec-h"><h2>{tx("Menus")}</h2><small class="muted">{menus.length}</small></div>
-      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show(tf("New order from menu: {0}", s.name)); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label={tf("Delete menu {0}", s.name)} onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show(tf("New order from menu: {0}", s.name)); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" aria-label={tf("Delete menu {0}", s.name)} onclick={() => del(s.id, true)}><Icon name="trash" size={17} /></button></div>{/each}</div>
       {:else}<Empty art="prep" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
   {/if}
   <section class="sec lks">
@@ -214,7 +214,6 @@
   .sv { display: flex; align-items: center; }
   .sv .op { flex: 1; min-width: 0; display: grid; gap: 4px; text-align: left; padding: 16px 18px; border: 0; background: transparent; color: var(--ink); }
   .dl { flex: none; margin-right: 10px; min-width: 40px; height: 40px; padding: 0 10px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
-  .dl.arm { background: var(--warn); color: #fff; }
   .segw { margin: 12px 0 4px; }
   .sg { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; } .sg h3 { margin: 0; }
   .sga { display: flex; gap: 6px; }

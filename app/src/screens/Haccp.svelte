@@ -9,6 +9,7 @@
   import { H, KINDS, kindLimit, deg, lim, typed, tUnit, tempOk, coolState, recvOk, addTemp, startCool, checkCool, addRecv, removeRec, dueToday, unitOf, haccpPdf, COOL1, COOL2 } from "../core/haccp.svelte";
   import { sup } from "../core/kitchen.svelte";
   import { makePdf, fmtD } from "../core/files";
+  import { undoable } from "../core/undo";
   import { toast, timers } from "../core/ui.svelte";
   import Thermo from "../ui/Thermo.svelte";
   import { region, rules } from "../core/region";
@@ -33,7 +34,7 @@
   }
   let nu = $state(""), nk = $state(0), editUnits = $state(false);
   function addUnit() { const n = nu.trim(); if (!n) return; H.v.units.push({ id: "u" + Date.now().toString(36), name: n, kind: KINDS[nk][0] }); H.save(); nu = ""; }
-  function delUnit(id: string) { H.v.units = H.v.units.filter((u) => u.id !== id); H.save(); }
+  function delUnit(id: string) { undoable("Removed", [H], () => { H.v.units = H.v.units.filter((u) => u.id !== id); H.save(); }); }
   const recentT = $derived(v.temps.slice(0, 12));
   // the thermometer's target range for each kind of unit, and for deliveries
   const RANGE = { fridge: [-1, 5], freezer: [-30, -18], hot: [rules().hot, 110] } as Record<string, [number, number]>;

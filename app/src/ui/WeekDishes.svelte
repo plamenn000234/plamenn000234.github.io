@@ -9,6 +9,7 @@
   import SwapSheet from "./SwapSheet.svelte";
   import PickSheet from "./PickSheet.svelte";
   import { D, R, type Recipe, dishPic } from "../core/catalog";
+  import { undoable } from "../core/undo";
   import { toast } from "../core/ui.svelte";
   import { loc, homeTime } from "../core/home";
   import { cardFits, fits, options, sides } from "../core/eat";
@@ -25,7 +26,7 @@
     if (it.days.includes(n) && it.days.length === 1) { toast.show(tx("Keep at least one evening, or remove the dish")); return; }
     edit(() => { it.days = it.days.includes(n) ? it.days.filter((x) => x !== n) : [...it.days, n].sort((a, b) => a - b); });
   }
-  function remove(r: Recipe) { dropDish(r.id); toast.show(tx("Removed from my week")); }
+  function remove(r: Recipe) { undoable("Removed from my week", [wk], () => dropDish(r.id)); }
   function add(r: Recipe) { if (inWeek(r.id)) return; const first = !w.items.length; toggleWeek(r.id); if (first) onfirst?.(); if (d?.r[r.id]) setHome(r.id, true); toast.show(tx("Added to my week")); }
   const nDays = (h: number) => { const n = Math.floor(h / 24); return n + " " + tx(n === 1 ? "day" : "days"); };
   /** One line under a recipe: what it means for the week. */

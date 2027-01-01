@@ -14,7 +14,8 @@
   import { fits, serveFits } from "../core/eat";
   import { haptic, shareText, toast } from "../core/ui.svelte";
   import { notIn } from "../core/weekText";
-  import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
+  import { weekTap } from "../core/weekTap";
+  import { eat, home, inWeek, wk } from "../core/weekState.svelte";
   import { BASE, fill, homeTime, ingText, loc, sizeNote } from "../core/home";
   import { router } from "../core/router.svelte";
   import { favs, seen, toggleFav } from "../core/kitchen.svelte";
@@ -37,7 +38,7 @@
   const side = $derived(!!hit && !hit.id);
   /** What of this dish the table does not eat: "pork, milk". */
   const no = $derived(h ? notIn(h, eat.v) : "");
-  function week() { if (!hit) return; if (h?.c) { toggleExtra(hit.id); toast.show(tx(inWeek(hit.id) ? "Added to my week" : "Removed from my week")); return; } const a = toggleWeek(hit.id); if (a) setHome(hit.id, true); toast.show(tx(a ? "Added to my week" : "Removed from my week")); }
+  function week() { if (hit) weekTap(hit.id); }
   const main = $derived(h ? h.i.map((x, i) => ({ x, i })) : []);
   // the photo the cook took of it stands in the header instead of the drawing
   const key = $derived(hit ? hit.id || id : "");

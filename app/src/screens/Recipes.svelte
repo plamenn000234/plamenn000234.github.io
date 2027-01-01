@@ -13,6 +13,7 @@
   import Button from "../ui/Button.svelte";
   import { R, D, filtered, search, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, subsOf, subOf, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
   import { saveFile, today } from "../core/files";
+  import { undoable } from "../core/undo";
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES, REPORT_TO } from "../core/constants";
   import { track } from "../core/cloud.svelte";
@@ -39,9 +40,9 @@
   const onlyFav = $derived(arg === "fav");
   // one of the cook's own folders (#folder-…)
   const own = $derived(arg.startsWith("f:") ? folders.v.find((f) => f.id === arg.slice(2)) : undefined), inOwn = $derived(arg.startsWith("f:"));
-  let making = $state(false), naming = $state<string | null>(null), arm = $state(false);
+  let making = $state(false), naming = $state<string | null>(null);
   const saveName = () => { if (own && naming !== null) nameFolder(own.id, naming); naming = null; };
-  function drop0() { if (!own) return; if (!arm) { arm = true; setTimeout(() => (arm = false), 3500); return; } dropFolder(own.id); arm = false; location.replace("#recipes-fav"); toast.show("Folder deleted, the recipes stay in the library"); }
+  function drop0() { if (!own) return; const id = own.id; undoable("Folder deleted, the recipes stay in the library", [folders], () => dropFolder(id)); location.replace("#recipes-fav"); }
   const haveMode = $derived(arg === "have");
   const useText = (h: { hit: number; miss: number }) => `${tx("Uses")} ${h.hit} ${tx("of")} ${pantry.v.length}` + (h.miss ? ` · ${h.miss} ${tx("more to get")}` : " · " + tx("nothing else to buy"));
   const onlyNew = $derived(arg === "new");
@@ -135,7 +136,7 @@
       {#each folders.v as f (f.id)}<a class="chip" class:on={own?.id === f.id} href="#folder-{f.id}">{f.n} <small>{f.ids.length}</small></a>{/each}
       <button class="chip" onclick={() => (making = true)}><Icon name="plus" size={14} />{tx("New folder")}</button>
     </div>
-    {#if own}<div class="acts mine" style="margin-top:12px">{#if naming !== null}<form class="rn" onsubmit={(e) => { e.preventDefault(); saveName(); }}><input aria-label={tx("Name")} bind:value={naming} maxlength="40" /><Button small kind="pri" icon="check">{tx("Save")}</Button></form>{:else}<Button small icon="edit" onclick={() => (naming = own.n)}>{tx("Rename")}</Button><Button small icon="trash" onclick={drop0}>{tx(arm ? "Tap again to delete" : "Delete folder")}</Button>{/if}</div>{/if}
+    {#if own}<div class="acts mine" style="margin-top:12px">{#if naming !== null}<form class="rn" onsubmit={(e) => { e.preventDefault(); saveName(); }}><input aria-label={tx("Name")} bind:value={naming} maxlength="40" /><Button small kind="pri" icon="check">{tx("Save")}</Button></form>{:else}<Button small icon="edit" onclick={() => (naming = own.n)}>{tx("Rename")}</Button><Button small icon="trash" onclick={drop0}>{tx("Delete folder")}</Button>{/if}</div>{/if}
   {/if}
   {#if making}<FolderSheet onclose={() => (making = false)} />{/if}
   {#if course >= 0}
