@@ -3,8 +3,8 @@
 (function () {
   var D = document, H = D.documentElement, es = H.lang == "es", all = function (q, r) { return [].slice.call((r || D).querySelectorAll(q)); };
   var W = es
-    ? { cook: "Modo cocina", step: "Paso {a} de {b}", next: "Siguiente", back: "Atrás", end: "Terminar", close: "Salir del modo cocina", ing: "Ingredientes", start: "Temporizador: {t}", stop: "Quitar el temporizador del paso {n}", over: "Listo", done: "Hecho. Que aproveche.", run: "Paso {n}", back2: "Volver a la receta", again: "Seguir en el paso {n}" }
-    : { cook: "Cook mode", step: "Step {a} of {b}", next: "Next step", back: "Back", end: "Finish", close: "Leave cook mode", ing: "Ingredients", start: "Start {t} timer", stop: "Remove the timer of step {n}", over: "Time is up", done: "Done. Enjoy it.", run: "Step {n}", back2: "Back to the recipe", again: "Go on at step {n}" };
+    ? { cook: "Modo cocina", step: "Paso {a} de {b}", next: "Siguiente", back: "Atrás", end: "Terminar", close: "Salir del modo cocina", ing: "Ingredientes", start: "Temporizador: {t}", stop: "Quitar el temporizador del paso {n}", over: "Listo", done: "Hecho. Que aproveche.", run: "Paso {n}", back2: "Volver a la receta", again: "Seguir en el paso {n}", mark: "Paso {n} hecho", tm: "Poner un temporizador de {t}", inall: "en total", save: "Guardar", saved: "Guardada", sv: "Guardada en este dispositivo.", svn: "Ver lo guardado", un: "Ya no está guardada.", full: "Este navegador no deja guardar.", copied: "Lista copiada", list: "Lista de la compra" }
+    : { cook: "Cook mode", step: "Step {a} of {b}", next: "Next step", back: "Back", end: "Finish", close: "Leave cook mode", ing: "Ingredients", start: "Start {t} timer", stop: "Remove the timer of step {n}", over: "Time is up", done: "Done. Enjoy it.", run: "Step {n}", back2: "Back to the recipe", again: "Go on at step {n}", mark: "Step {n} is done", tm: "Start a timer for {t}", inall: "in all", save: "Save", saved: "Saved", sv: "Saved on this device.", svn: "See what you saved", un: "No longer saved.", full: "This browser does not allow saving.", copied: "List copied", list: "Shopping list" };
   var say = function (k, o) { return W[k].replace(/\{(\w)\}/g, function (_, x) { return o[x]; }); };
   function el(tag, cls, text) { var x = D.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
 
@@ -76,9 +76,46 @@
     if (was && was != base && btn.some(function (b) { return +b.value == was; })) set(was, true);
   });
 
+  // a week folds the recipe of each dish: a link to the dish opens it, and paper gets all of them
+  function unfold(id) { var x = id && D.getElementById(id), d = x && x.querySelector("details.hrec"); if (d) d.open = true; }
+  all('a[href^="#"]').forEach(function (a) { a.addEventListener("click", function () { unfold(a.hash.slice(1)); }); }); unfold(location.hash.slice(1));
+  var folded = []; addEventListener("beforeprint", function () { folded = all("details.hrec:not([open])"); folded.forEach(function (d) { d.open = true; }); }); addEventListener("afterprint", function () { folded.forEach(function (d) { d.open = false; }); });
+
   /* 3. the ingredients stay beside the method; a list longer than the screen sticks by its lower edge */
   var side = D.querySelector(".two>#ing,.hone>.ingp");
   if (side) { var place = function () { side.style.setProperty("--st", Math.min(80, innerHeight - side.offsetHeight - 16) + "px"); }; place(); addEventListener("resize", place); if (window.ResizeObserver) new ResizeObserver(place).observe(side); }
+
+  /* keep the page: a list on this device (/saved/) and a copy that opens without internet */
+  var note = null;
+  function toast(t, href) { if (note) note.remove(); note = el("div", "toast", t); note.setAttribute("role", "status"); if (href) { var a = el("a", "", W.svn); a.href = href; note.append(" ", a); } D.body.appendChild(note); var me = note; setTimeout(function () { me.remove(); }, 5000); }
+  all("[data-save]").forEach(function (b) {
+    var KEY = "tq-saved", me = location.pathname, t = b.querySelector("span") || b;
+    function read() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+    function look() { var on = read().some(function (x) { return x.u == me; }); b.setAttribute("aria-pressed", on); t.textContent = on ? W.saved : W.save; return on; }
+    look();
+    b.addEventListener("click", function () {
+      var l = read(), on = l.some(function (x) { return x.u == me; }), d = JSON.parse(b.dataset.save); l = l.filter(function (x) { return x.u != me; });
+      if (!on) l.unshift({ u: me, n: D.querySelector("h1").textContent, i: d.i, m: d.m, k: d.k });
+      try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 300))); } catch (e) { toast(W.full); return; }
+      look(); toast(on ? W.un : W.sv, on ? "" : es ? "/es/guardados/" : "/saved/");
+      if (on) { if (window.caches) caches.open("tq-saved-v1").then(function (c) { c.delete(me); }).catch(function () {}); return; }
+      if (window.tq1) tq1("site:save");
+      if ("serviceWorker" in navigator && window.caches) navigator.serviceWorker.register("/sw.js").then(function () { return caches.open("tq-saved-v1"); }).then(function (c) {
+        var u = [me, es ? "/es/guardados/" : "/saved/"]; all("link[rel=stylesheet],script[src],main img").forEach(function (x) { var h = x.href || x.currentSrc || x.src; if (h && h.indexOf(location.origin) == 0 && u.indexOf(h) < 0) u.push(h); });
+        return Promise.all(u.map(function (x) { return c.add(x).catch(function () {}); }));
+      }).catch(function () {});
+    });
+  });
+  /* what is not ticked yet, as text: into a messenger on a phone, to the clipboard on a computer */
+  all("[data-list]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = all(b.dataset.list + " li:not(.got)").map(function (r) { return r.lastElementChild.textContent.trim() + " " + r.firstElementChild.textContent.trim(); });
+      var s = D.querySelector("h1").textContent + "\n" + t.join("\n");
+      if (window.tq1) tq1("site:list");
+      if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: W.list, text: s + "\n" + location.href.split(/[?#]/)[0] }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { toast(W.copied); });
+    });
+  });
 
   /* on a tech card a reader in the US gets ounces and °F beside the grams */
   /*ISUS*/
@@ -91,12 +128,13 @@
   var open = all("[data-cook]"); if (!open.length || !window.HTMLDialogElement) { open.forEach(function (b) { b.hidden = true; }); return; }
   var steps = [], lists = [], at = 0, timers = [], wake = null, ac = null, tick = 0, dlg, U = {};
   function rows(box) { return all("tr:not(.y),li", box).map(function (r) { var n = r.querySelector(".tick span"), b = r.lastElementChild; return { r: r, n: n ? n.textContent : r.firstElementChild.textContent, b: b }; }); }
+  function own(l) { return [].filter.call(l.childNodes, function (n) { return !/^(sdn|us)$/.test(n.className || ""); }).map(function (n) { return n.textContent; }).join(""); }
   function head(x) { var p = x.previousElementSibling; return p && /^H[23]$/.test(p.tagName) ? p.textContent : ""; }
   function read() {
     steps = []; lists = [];
     all("#ing table.ing, .hone .hi:not(.alt)").forEach(function (t) { lists.push({ h: t.tagName == "TABLE" ? head(t) : "", x: rows(t) }); });
-    all("#met ol.steps, .hone ol").forEach(function (o) { var h = o.closest("#met") ? head(o) : ""; all("li", o).forEach(function (l) { steps.push({ h: h, t: l.textContent }); }); });
-    all(".mins li").forEach(function (l) { var d = l.lastElementChild, h = d.querySelector("b"), n = d.querySelector("small"); steps.push({ h: h.textContent, t: d.textContent.replace(h.textContent, "").replace(n ? n.textContent : "", "").trim() }); });
+    all("#met ol.steps, .hone ol").forEach(function (o) { var h = o.closest("#met") ? head(o) : ""; all("li", o).forEach(function (l) { steps.push({ h: h, t: own(l), l: l }); }); });
+    all(".mins li").forEach(function (l) { var d = l.lastElementChild, h = d.querySelector("b"), n = d.querySelector("small"); steps.push({ h: h.textContent, t: own(d).replace(h.textContent, "").replace(n ? n.textContent : "", "").trim(), l: l }); });
     all(".hdish").forEach(function (x) { lists.push({ h: x.querySelector("h2").textContent, x: rows(x.querySelector(".hi")) }); });
     all(".hone [data-eve]").forEach(function (p) { steps.push({ h: head(p), t: p.textContent }); });
   }
@@ -141,6 +179,8 @@
     U.no.textContent = end ? "" : say("step", { a: at + 1, b: steps.length }); U.bar.style.transform = "scaleX(" + (end ? 1 : (at + 1) / steps.length) + ")";
     U.h.textContent = end ? "" : s.h; U.t.textContent = end ? W.done : s.t; U.t.className = "ckt" + (!end && s.t.length > 210 ? " long" : "");
     U.go.replaceChildren(); if (s) times(s.t).forEach(function (x) { var b = el("button", "", say("start", { t: x.l })); b.type = "button"; b.onclick = function () { start(x.s, at + 1); }; U.go.appendChild(b); });
+    U.us.replaceChildren(); var use = s && s.l ? uses(s.l) : []; U.us.hidden = !use.length;
+    use.forEach(function (r) { var o = el("li"); o.append(el("span", "", r.n.split(/[,(]/)[0].trim()), el("b", "", qty(r))); if (r.k > 1) o.append(el("small", "", W.inall)); U.us.appendChild(o); });
     U.back.disabled = !at; U.next.textContent = end ? W.back2 : at == steps.length - 1 ? W.end : W.next;
     var L = lists.filter(function (l) { return s && s.h && l.h == s.h; }); if (!L.length) L = lists;
     U.li.replaceChildren(); L.forEach(function (l) { l.x.forEach(function (r) { var o = el("li", r.r.classList.contains("got") ? "got" : ""); o.append(el("span", "", r.n), el("b", "", r.b.textContent + (r.b.dataset.oz ? " / " + r.b.dataset.oz : ""))); U.li.appendChild(o); }); });
@@ -152,13 +192,13 @@
   function build() {
     dlg = el("dialog", "ck"); dlg.setAttribute("aria-label", W.cook);
     var top = el("div", "ckh"), x = el("button", "cx", "×"), main = el("div", "ckm"), side = el("details", "cki"), foot = el("div", "ckf"), b = el("div", "ckb");
-    U.no = el("p", "ckn"); U.h = el("p", "ckp"); U.t = el("p", "ckt"); U.t.setAttribute("aria-live", "polite"); U.go = el("div", "ckg"); U.tm = el("ul", "ckc"); U.tm.hidden = true; U.li = el("ul"); U.bar = el("i"); U.live = el("p", "vh"); U.live.setAttribute("role", "status");
+    U.no = el("p", "ckn"); U.h = el("p", "ckp"); U.t = el("p", "ckt"); U.t.setAttribute("aria-live", "polite"); U.go = el("div", "ckg"); U.us = el("ul", "cku"); U.tm = el("ul", "ckc"); U.tm.hidden = true; U.li = el("ul"); U.bar = el("i"); U.live = el("p", "vh"); U.live.setAttribute("role", "status");
     U.back = el("button", "btn", W.back); U.next = el("button", "btn p", W.next); x.setAttribute("aria-label", W.close); [x, U.back, U.next].forEach(function (z) { z.type = "button"; });
     top.append(el("b", "", (D.querySelector("h1") || {}).textContent || ""), U.no, x); b.appendChild(U.bar);
     side.append(el("summary", "", W.ing), U.li); side.open = innerWidth > 860;
-    var mid = el("div", "ckx"); mid.append(U.h, U.t, U.go); main.append(side, mid); foot.append(U.back, U.next);
+    var mid = el("div", "ckx"); mid.append(U.h, U.t, U.us, U.go); main.append(side, mid); foot.append(U.back, U.next);
     dlg.append(top, b, U.tm, main, foot, U.live); U.main = main; D.body.appendChild(dlg);
-    U.chip = el("button", "ckq"); U.chip.type = "button"; U.chip.hidden = true; U.chip.onclick = enter; D.body.appendChild(U.chip);
+    U.chip = el("button", "ckq"); U.chip.type = "button"; U.chip.hidden = true; U.chip.onclick = function () { var x = timers.slice().sort(function (a, b) { return a.end - b.end; })[0]; enter(); if (x) show(x.n - 1); }; D.body.appendChild(U.chip);
     x.onclick = shut; U.back.onclick = function () { move(-1); }; U.next.onclick = function () { move(1); };
     dlg.addEventListener("keydown", function (e) { if (e.key == "ArrowRight") move(1); if (e.key == "ArrowLeft" && at) move(-1); });
     var sx = 0, sy = 0; mid.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
@@ -168,5 +208,54 @@
   }
   function enter() { if (window.tqUS) read(); if (!dlg) build(); show(at); dlg.showModal(); H.classList.add("dl"); history.pushState({ cook: 1 }, ""); U.next.focus({ preventScroll: true }); awake(); chip(); if (window.tq1) tq1("site:cook"); }
   if (!steps.length) open.forEach(function (b) { b.hidden = true; });
-  open.forEach(function (b) { b.addEventListener("click", enter); });
+  open.forEach(function (b) { b.addEventListener("click", function () { enter(); }); });
+
+  /* 5. on the page itself: the amounts under each step (phones, where the list is a screen away), a step to tick, a time to tap */
+  var marks = [], paints = [];
+  function dress(ls, first) {
+    var seen = [];
+    ls.forEach(function (l, i) {
+      var box = l.closest(".mins") ? l.lastElementChild : l, b = el("button", "sdn", l.closest(".mins") ? l.firstElementChild.textContent : i + 1), t = b.firstChild;
+      b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", say("mark", { n: i + 1 }));
+      b.onclick = function () { b.setAttribute("aria-pressed", l.classList.toggle("dn")); keep(); };
+      if (box == l) { l.classList.add("hb"); l.insertBefore(b, l.firstChild); } else { l.firstElementChild.replaceChildren(b); }
+      marks.push(l);
+      var u = uses(l).filter(function (r) { return seen.indexOf(r.r) < 0; }); u.forEach(function (r) { seen.push(r.r); });
+      if (u.length) { var p = el("p", "us"); box.appendChild(p); paints.push(function () { p.replaceChildren(); u.forEach(function (r) { var x = el("span", "", r.n.split(/[,(]/)[0].trim() + " "); x.appendChild(el("b", "", qty(r))); p.append(x, " "); }); }); }
+      if (first < 0) return;
+      all("b", box).forEach(function (x) {
+        if (x.closest(".us")) return; var pre = "", y = x; while ((y = y.previousSibling)) pre = y.textContent + pre;
+        var m = times(pre.slice(-24) + x.textContent).pop(); if (!m || m.s < 60 || !times(x.textContent).length) return;
+        var g = el("button", "tmb"); g.type = "button"; while (x.firstChild) g.appendChild(x.firstChild); g.title = say("tm", { t: m.l }); x.replaceWith(g);
+        g.onclick = function () { if (!dlg) build(); start(m.s, first + i + 1); };
+      });
+    });
+  }
+  function uses(l) {
+    var u = l.dataset.u; if (!u) return [];
+    var home = l.closest(".hdish"), L = home ? rows(home.querySelector(".hi")) : l.dataset.d ? lists[+l.dataset.d].x : [].concat.apply([], lists.map(function (x) { return x.x; }));
+    return u.split(",").map(function (i) { var r = L[+i]; return r && { r: r.r, n: r.n, b: r.b, k: many(l, i) }; }).filter(Boolean);
+  }
+  function many(l, i) { var k = l.dataset.d, n = 0; all("li[data-u]", l.parentNode.closest("#met,.hone,.hdish") || l.parentNode).forEach(function (x) { if (x.dataset.d == k && ("," + x.dataset.u + ",").indexOf("," + i + ",") >= 0) n++; }); return n; }
+  function qty(r) { return r.b.textContent.trim() + (r.b.dataset.oz ? " / " + r.b.dataset.oz : ""); }
+  var main = all("#met ol.steps li, .hone ol li"); dress(main, main.length ? 0 : -1); dress(all(".mins li"), 0); all(".hdish").forEach(function (x) { dress(all("ol li", x), -1); });
+  var soon = 0; function again() { if (!soon) soon = requestAnimationFrame(function () { soon = 0; paints.forEach(function (f) { f(); }); }); }
+  paints.forEach(function (f) { f(); });
+  if (window.MutationObserver) all("#ing table.ing,.hi:not(.alt)").forEach(function (x) { new MutationObserver(again).observe(x, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-oz"] }); });
+
+  /* 6. a phone that reloads the page in the middle of cooking gives the ticks and the portions back (12 hours) */
+  var KEEP = "tq-bench", ticks = all(".tick input");
+  function keep() {
+    try { localStorage.setItem(KEEP, JSON.stringify({ u: location.pathname, t: Date.now(), g: ticks.map(function (i) { return +i.checked; }).join(""), s: marks.map(function (l) { return +l.classList.contains("dn"); }).join(""), p: (D.querySelector(".hone .seg[data-base] [aria-pressed=true]") || {}).value })); } catch (e) {}
+  }
+  try {
+    var old = JSON.parse(localStorage.getItem(KEEP) || "null");
+    if (old && old.u == location.pathname && Date.now() - old.t < 432e5 && old.g.length == ticks.length && old.s.length == marks.length) {
+      ticks.forEach(function (i, k) { if (old.g[k] == "1") { i.checked = true; i.closest("tr,li").classList.add("got"); } });
+      marks.forEach(function (l, k) { if (old.s[k] == "1") { l.classList.add("dn"); l.querySelector(".sdn").setAttribute("aria-pressed", "true"); } });
+      var pb = old.p && D.querySelector('.hone .seg[data-base] button[value="' + old.p + '"]'); if (pb && pb.getAttribute("aria-pressed") != "true") pb.click();
+    }
+  } catch (e) {}
+  D.addEventListener("change", function (e) { if (e.target.closest(".tick")) keep(); });
+  all(".hone .seg[data-base] button").forEach(function (b) { b.addEventListener("click", keep); });
 })();

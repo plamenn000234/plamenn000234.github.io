@@ -7,10 +7,12 @@ decides which one is seen. Fuego lives in the professional part only.
 
 Styles and scripts are plain files in tools/pass/: pass.css goes last into s.css, nav.js into h.js, home.js and cook.js are pages' own."""
 import html, json, os, re, shutil
+from concurrent.futures import ThreadPoolExecutor
 
 import site_extra as X
 import site_global as G
 import site_home as HR
+import site_saved as SV
 import site_sets as SE
 import site_year as Y
 
@@ -59,14 +61,14 @@ def menus(coll):
     yw = Y.T
     m = {
         "en": dict(
-            home=[dict(h="Plan", l=[(yw["en"]["nav"], Y.PATH["en"]), ("All ready weeks", "/meal-prep/"), ("Single recipes for home", HR.PATHS["en"]), ("How long food keeps", SE.SK.URL["en"])]), dict(h="Weeks by need", w=1, l=hub("en"))],
-            lib=[dict(h="Find a card", l=[("Search with filters", "/search/"), ("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("New this month", "/new/"), ("In Spanish", "/es/recetas/")]), dict(h="Collections", w=1, l=cl("en") + [("All collections", "/recipes/#rg")]), dict(h="Behind the cards", l=[("Quantities per person", "/portions/"), ("Tech card standard", "/standard/"), (sn("ref", "en"), sp("ref", "en")), (sn("gloss", "en"), sp("gloss", "en"))])],
+            home=[dict(h="Plan", l=[(yw["en"]["nav"], Y.PATH["en"]), ("All ready weeks", "/meal-prep/"), ("Single recipes for home", HR.PATHS["en"]), ("How long food keeps", SE.SK.URL["en"]), (SV.NAV["en"], SV.PATHS["en"])]), dict(h="Weeks by need", w=1, l=hub("en"))],
+            lib=[dict(h="Find a card", l=[("Search with filters", "/search/"), ("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("New this month", "/new/"), ("In Spanish", "/es/recetas/"), (SV.NAV["en"], SV.PATHS["en"])]), dict(h="Collections", w=1, l=cl("en") + [("All collections", "/recipes/#rg")]), dict(h="Behind the cards", l=[("Quantities per person", "/portions/"), ("Tech card standard", "/standard/"), (sn("ref", "en"), sp("ref", "en")), (sn("gloss", "en"), sp("gloss", "en"))])],
             calc=[dict(h="Calculators", w=1, l=calc("en")), dict(h="On paper", l=[("Free kitchen templates", "/templates/"), (sn("ref", "en"), sp("ref", "en"))])],
             kit=[dict(h="Services", l=[("Tech cards for your menu", "/services/"), ("Event planners", "/plan/"), (sn("hol", "en"), sp("hol", "en"))]), dict(h="Your team", l=[(sn(k, "en"), sp(k, "en")) for k in ("teams", "schools", "learn", "arts")] + [("Free templates", "/templates/")])],
             app=[dict(h="Get the app", l=[("Open it in the browser", APP), ("Add it to an iPhone", "/app/#iphone"), ("What it does", "/app/")]), dict(h="Toquebook", l=[(sn("about", "en"), sp("about", "en")), ("Press kit", "/press/"), ("Questions and answers", "/faq/")])]),
         "es": dict(
-            home=[dict(h="Planificar", l=[(yw["es"]["nav"], Y.PATH["es"]), ("Todos los menús", "/es/meal-prep/"), ("Recetas sueltas para casa", HR.PATHS["es"]), ("Cuánto aguanta la comida", SE.SK.URL["es"])]), dict(h="Menús según lo que buscas", w=1, l=hub("es"))],
-            lib=[dict(h="Encontrar una ficha", l=[("Todas las fichas en español", "/es/recetas/"), ("Búsqueda con filtros (EN)", "/search/"), ("Por ingrediente (EN)", "/ingredient/"), ("Por técnica (EN)", "/technique/")]), dict(h="Colecciones", w=1, l=cl("es") + [("Todas las colecciones", "/es/recetas/#rg")]), dict(h="Consulta", l=[(sn(k, "es"), sp(k, "es")) for k in ("gloss", "ref")])],
+            home=[dict(h="Planificar", l=[(yw["es"]["nav"], Y.PATH["es"]), ("Todos los menús", "/es/meal-prep/"), ("Recetas sueltas para casa", HR.PATHS["es"]), ("Cuánto aguanta la comida", SE.SK.URL["es"]), (SV.NAV["es"], SV.PATHS["es"])]), dict(h="Menús según lo que buscas", w=1, l=hub("es"))],
+            lib=[dict(h="Encontrar una ficha", l=[("Todas las fichas en español", "/es/recetas/"), ("Búsqueda con filtros (EN)", "/search/"), ("Por ingrediente (EN)", "/ingredient/"), ("Por técnica (EN)", "/technique/"), (SV.NAV["es"], SV.PATHS["es"])]), dict(h="Colecciones", w=1, l=cl("es") + [("Todas las colecciones", "/es/recetas/#rg")]), dict(h="Consulta", l=[(sn(k, "es"), sp(k, "es")) for k in ("gloss", "ref")])],
             calc=[dict(h="Calculadoras", w=1, l=calc("es")), dict(h="En papel", l=[("Plantillas de cocina (EN)", "/templates/"), (sn("ref", "es"), sp("ref", "es"))])],
             kit=[dict(h="Servicios", l=[("Fichas para tu carta", "/es/services/"), ("Planificadores de eventos (EN)", "/plan/"), (sn("hol", "es"), sp("hol", "es"))]), dict(h="Tu equipo", l=[(sn(k, "es"), sp(k, "es")) for k in ("teams", "schools", "learn", "arts")])],
             app=[dict(h="Usar la app", l=[("Abrirla en el navegador", APP), ("Añadirla a un iPhone", "/es/app/#iphone"), ("Qué hace", "/es/app/")]), dict(h="Toquebook", l=[(sn("about", "es"), sp("about", "es"))])]),
@@ -259,14 +261,14 @@ def big_pictures(root, out):
         under = white(p.size).convert("RGBA"); under.putalpha(rim); top = p.convert("RGBA"); top.putalpha(a)
         return Image.alpha_composite(under, top)
 
-    for f in sorted(os.listdir(big)):
+    def tool(f):
         cut_out(Image.open(os.path.join(big, f)).convert("RGB"), os.path.join(root, "img/tool", f)).save(os.path.join(dst, "t-" + f), "WEBP", quality=72, method=4)
-    for f in sorted(os.listdir(src)):
-        if not f.endswith("-1x1.jpg"): continue
+    def dish(f):
         p = Image.open(os.path.join(src, f)); p.draft("RGB", (600, 600)); p = p.convert("RGB").point(lambda v: min(255, round(v * 255 / 249)))
         p = p.crop(ink(p)); k = 520 / max(p.size); p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
         im = white((520, 520)); im.paste(p, ((520 - p.width) // 2, (520 - p.height) // 2))
         cut_out(im, os.path.join(root, "img/dish", f[:-8] + ".webp")).save(os.path.join(dst, f[:-8] + ".webp"), "WEBP", quality=70, method=4)
+    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(tool, sorted(os.listdir(big)))); list(pool.map(dish, sorted(f for f in os.listdir(src) if f.endswith("-1x1.jpg"))))
 
 
 FOOT = {"en": ("At home", "Recipes", "Kitchen tools", "Learn", "Toquebook"), "es": ("En casa", "Fichas", "Herramientas", "Aprender", "Toquebook"), "de": ("Zu Hause", "Rezepturen", "Werkzeuge", "Lernen", "Toquebook")}
@@ -278,7 +280,7 @@ def footer(lang, px, switch, t, say, social, stickers, contact, extra):
     w = lambda a, b, c: {"en": a, "es": b, "de": c}[lang]
     hl = lang if lang in Y.PATH else "en"; tail = " (EN)" if lang == "de" else ""
     cols = [
-        [(Y.T[hl]["nav"] + tail, Y.PATH[hl]), (w("Ready weeks", "Menús para la semana", "Meal-Prep-Sets (EN)"), SE.PATH[hl]), (w("Single recipes", "Recetas sueltas", "Einzelne Rezepte (EN)"), HR.PATHS[hl]), (w("How long food keeps", "Cuánto aguanta la comida", "Wie lange Essen hält (EN)"), SE.SK.URL[hl])],
+        [(Y.T[hl]["nav"] + tail, Y.PATH[hl]), (w("Ready weeks", "Menús para la semana", "Meal-Prep-Sets (EN)"), SE.PATH[hl]), (w("Single recipes", "Recetas sueltas", "Einzelne Rezepte (EN)"), HR.PATHS[hl]), (w("How long food keeps", "Cuánto aguanta la comida", "Wie lange Essen hält (EN)"), SE.SK.URL[hl]), (SV.NAV[lang], SV.PATHS[hl])],
         [(t["cards"], T["lib"][0].split("#")[0]), (w("Search with filters", "Búsqueda con filtros (EN)", "Suche mit Filtern (EN)"), "/search/")] + ([("By ingredient", "/ingredient/"), ("By technique", "/technique/"), ("New this month", "/new/"), ("Quantities per person", "/portions/"), ("Tech card standard", "/standard/")] if en else []) + [x("hol")],
         [x("tools"), (w("Event planners", "Planificadores de eventos (EN)", "Event-Planer (EN)"), "/plan/"), x("ref")] + ([("Free kitchen templates", "/templates/")] if en else []),
         [x("gloss"), x("arts"), x("learn"), x("schools"), x("teams")],

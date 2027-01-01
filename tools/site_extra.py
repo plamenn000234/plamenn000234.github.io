@@ -4,7 +4,7 @@ Kitchen calculators, glossary, schools, kitchen teams and articles are in Englis
 Reference tables (from the Learn lessons) and holiday menus (from the app's holiday packs) are in English,
 like the tech cards. All text is our own.
 """
-import datetime, json, os, re
+import datetime, html, json, os, re
 import site_tools_guide as TG
 import site_tools_faq as FQ
 
@@ -724,6 +724,27 @@ LESSONS = []  # (title, address, words) of every lesson with tables, for the sea
 REF_REDIR = []  # (old lesson address, its module guide), written to _redirects by build_site.py
 
 
+# the drawing of each module of the course, by its number
+MOD_ART = dict(zip(range(1, 27), "chef knife fridge pan pasta vegplate egg roast fish sauce soup cake cloche smoker meat terrine platedsweet bread pickle tagine dietplate shaker steamer t-cost canteen celebrate".split()))
+def mod_pic(m):
+    a = MOD_ART.get(m["n"], "chef"); src = f"/img/tool/{a[2:]}.webp" if a.startswith("t-") else f"/img/dish/{a}.webp"
+    return f'<img src="{src}" alt="" width="64" height="64" loading="lazy" decoding="async">'
+
+
+# five questions from the tests: [lesson, number of the question in it, how far the answers are turned round (in the data the right one is mostly the second)]
+QUIZ = [("core-temps", 1, 1), ("allergy-orders", 1, 3), ("emulsions", 1, 0), ("steak-salting", 0, 2), ("food-cost", 0, 0)]
+def course_quiz(mods, ctx, n, n_q, buttons):
+    """Try the course before opening it: pass/quiz.js shows one question at a time. Without JavaScript all five stand there with their answers."""
+    at = {x["id"]: (m, x) for m in mods.values() for x in m["L"]}; out = ""; e = html.escape
+    for lid, i, turn in QUIZ:
+        if lid not in at or len(at[lid][1].get("lq") or []) <= i: continue
+        m, x = at[lid]; q, opts, ok = x["lq"][i]; order = [(k + turn) % len(opts) for k in range(len(opts))]
+        out += (f'<li class="qz"><h3>{e(q)}</h3><div class="qo">{"".join(f'<button type="button"{" data-ok" if k == ok else ""}>{e(opts[k])}</button>' for k in order)}</div>'
+                f'<div class="qk" role="status"><p><b data-ok="Right." data-no="Not quite.">Answer: {e(opts[ok])}.</b> {e(x["k"])}</p><p class="qf"><button class="btn p qn" type="button">Next question</button><a href="{ctx["app"]}#m-{m["id"]}">Lesson: {e(x["t"])}</a></p></div></li>')
+    return (f'<section class="quiz" aria-labelledby="qh"><div class="qh"><h2 id="qh">Try the tests</h2><span class="qno" data-t="{{n}} of {{m}}"></span></div><ol>{out}</ol>'
+            f'<div class="qend" data-t="{{n}} of {{m}} right" hidden><b></b><p>The tests in the app have {n_q} questions. The ones you miss come back until you know them.</p><div class="acts"><a class="btn p" href="{ctx["app"]}#learn">Open the course</a><button class="btn" type="button">Try again</button></div></div></section>')
+
+
 def LEARN_FAQ(n_mod, n_les, n_q):
     """What people ask before they start a free course. Facts from the app: app/src/core/learnProgress.svelte.ts (pass mark, certificate)."""
     return [
@@ -927,9 +948,14 @@ def build(ctx):
                 if x["id"] in ref_at: b = f'<a href="{ref_at[x["id"]]}">{b}</a>'
                 return f'<li>{b}<small>{e(x["k"])}</small></li>'
             li = "".join(lesson_li(x) for x in m["L"])
-            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary><h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul><p><a href="{ctx["app"]}#m-{m["id"]}">Read the lessons and take the test<span class="vh"> of module {m["n"]}</span></a></p></details>'
+            prog += f'<details class="lmod"{" open" if m is ms[0] and lv is levels[0] else ""}><summary>{mod_pic(m)}<h3>Module {m["n"]}: {e(m["t"])}</h3><span class="note">{len(m["L"])} lessons</span></summary><ul>{li}</ul><p><a href="{ctx["app"]}#m-{m["id"]}">Read the lessons and take the test<span class="vh"> of module {m["n"]}</span></a></p></details>'
         prog += "</section>"
     faq = LEARN_FAQ(len(learn["mods"]), n_les, n_q)
+    quiz = course_quiz(mods, ctx, len(QUIZ), n_q, buttons)
+    one = next(x for m in learn["mods"] for x in m["L"] if x["id"] == "standard-cuts"); om = next(m for m in learn["mods"] if one in m["L"])
+    tab = lambda t: f'<h3>{e(t["c"])}</h3><div class="tw"><table class="rt"><thead><tr>{"".join(f"<th>{e(h)}</th>" for h in t["h"])}</tr></thead><tbody>{"".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r_) + "</tr>" for r_ in t["r"])}</tbody></table></div>'
+    sample = (f'<section class="less"><h2>One lesson in full: {e(one["t"].lower())}</h2><p class="lkey">{e(one["k"])}</p><div class="lt2">{"".join(f"<div>{tab(t)}</div>" for t in one["tb"])}</div>'
+              f'<h3>Practice at your station</h3><p>{e(one["pr"]["t"])} Then check your own work:</p><ul class="lchk">{"".join(f"<li>{e(c)}</li>" for c in one["pr"]["c"])}</ul><p><a href="{ctx["app"]}#m-{om["id"]}">Open module {om["n"]} with its {len(om["L"])} lessons</a></p></section>')
     plain = lambda x: re.sub(r"<[^>]+>", "", x)
     faq_html = '<section class="guide faq"><h2>Questions about the course</h2>' + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faq) + "</section>"
     course_ld = {"@context": "https://schema.org", "@graph": [
@@ -941,8 +967,8 @@ def build(ctx):
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq]}]}
     page("/learn/", "Free professional cooking course: modules, lessons and tests | Toquebook",
          f"A free course for working cooks and culinary students: {len(learn['mods'])} modules, {n_les} lessons and {n_q} test questions in three levels, from commis to sous chef. In the Toquebook app, offline.",
-         f'<h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons for working cooks who want to grow and for culinary students. Each lesson has the key rule, the numbers, tables and the common mistakes; each module ends with a test of 15 questions and a certificate. Free, no account needed, in the browser, on Android and offline. Teachers can run it as a class.</p>{buttons(learn="learn")}'
-         f'<input class="cf tf" type="search" placeholder="{FILT["en"][2]}" aria-label="{FILT["en"][2]}"><div data-tf>{prog}</div>{faq_html}<div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons(learn="learn")}</div>', course_ld)
+         f'<div class="lhd"><div><h1>A free cooking course, from commis to sous chef</h1><p class="lead">{len(learn["mods"])} modules and {n_les} lessons, from the first month in a kitchen to running banquets. A lesson is one key rule, the numbers in tables and the common mistakes. Each module ends with a test and a certificate. Free, no account needed, works offline.</p>{buttons(learn="learn")}</div>{quiz}</div>'
+         f'<input class="cf tf" type="search" placeholder="{FILT["en"][2]}" aria-label="{FILT["en"][2]}"><div data-tf>{prog}</div>{sample}{faq_html}<div class="cta"><h2>Learn in the app</h2><p>Lessons, tests, mistakes to repeat and certificates are in the free Toquebook app, offline. Teaching a class? See <a href="{sp("schools", "en")}">Toquebook for schools</a>.</p>{buttons(learn="learn")}</div><script src="/quiz.js" defer></script>', course_ld)
     urls.append("/learn/")
 
     # holiday menus (English)
