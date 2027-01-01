@@ -192,7 +192,7 @@
   .plan { margin: 16px 0 0; }
   .ead { max-width: 480px; margin: 14px auto 0; text-align: left; }
   .ea { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-  .ev { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
+  .ev { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: start; }
   .tf { display: grid; gap: 5px; min-width: 0; }
   .tf span { font-size: 12px; color: var(--muted); }
   .tf input, .tf select { width: 100%; min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 11px 14px; font-size: 16px; outline: none; }

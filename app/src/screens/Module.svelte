@@ -22,7 +22,7 @@
   <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>
   <LearnLoad>
     {@const m = LD.mods.find((x) => x.id === id)}
-    {#if !m}<Empty art="search" title={tx("Module not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
+    {#if !m}<Empty page art="search" title={tx("Module not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const d = modDone(m)}{@const q = LP.v.quiz[m.id]}{@const nx = m.L.find((l) => !LP.v.done[l.id]) || m.L[0]}
       <LearnHead ic={m.id} crumb="{levelOf(m.id)?.t ? tp(levelOf(m.id)?.t || '').split(' · ')[0] + ' · ' : ''}{tx("Module")} {m.n} · {m.L.length} {tx("lessons")}" title={m.t} stats={[[tx("Lessons done"), d + " " + tx("of") + " " + m.L.length], [tx("Questions"), Math.min(TEST_N, modQs(m).length)], [tx("Best score"), q ? q.best + "%" : "–"]]}>

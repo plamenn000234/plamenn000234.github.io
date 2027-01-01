@@ -189,7 +189,7 @@
 {/snippet}
 {#snippet homeLink()}{#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}{/snippet}
 {#if !r}
-  <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
+  <div class="page"><Empty page art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
 <article class="page sheet">
   <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a><span class="stand" data-hero aria-hidden="true"><BigDish art={hv ? hv.art : dishPic(r)} /></span></div>

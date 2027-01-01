@@ -45,7 +45,7 @@
   }
 </script>
 <div class="page">
-  {#if home.d && !s}<Empty art="search" title={tx("This set is not here")}><a href="#sets">{tx("Ready sets")}</a></Empty>
+  {#if home.d && !s}<Empty page art="search" title={tx("This set is not here")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if s}
   <div class="mast"><a class="bk" href="#sets"><Icon name="back" size={16} />{tx("Ready sets")}</a><h1>{loc(s.n, lang.v)}</h1><p class="note">{own || out.length ? cap(dishes.map((x) => loc(x.n, lang.v)).join(", ")) : loc(s.x, lang.v)}</p>
     <div class="trio" aria-hidden="true">{#each dishes as x (x.k)}<BigDish art={x.art} />{/each}</div></div>

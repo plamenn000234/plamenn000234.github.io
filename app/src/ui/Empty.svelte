@@ -8,7 +8,7 @@
   import { fuegoSet } from "../core/fuego.svelte";
   import { REST_FUEGO } from "../core/rive";
   type Art = "" | "diary" | "box" | "bag" | "fridge" | "ticket" | "search" | "offline" | "prep" | "stock";
-  let { art = "", title, children }: { art?: Art; title: string; children?: Snippet } = $props();
+  let { art = "", title, page = false, children }: { art?: Art; title: string; /** the whole screen is this answer: its title is the heading of the page */ page?: boolean; children?: Snippet } = $props();
   const SCENE: Record<string, string> = { box: "EmptyFav", ticket: "EmptyOrders", search: "EmptySearch", offline: "EmptyOffline" };
   let broken = $state(false);
 </script>
@@ -16,7 +16,7 @@
 <div class="empty">
   {#if art && !who.home && fuegoSet.v.on && SCENE[art]}<Rv file="fuego" artboard={SCENE[art]} sm="Scene" w={260} h={177} vm={false} box keep={false} rest={REST_FUEGO} cls="scn"><span class="late">{@render drawing()}</span></Rv>
   {:else if art}{@render drawing()}{/if}
-  <b>{title}</b>
+  <svelte:element this={page ? "h1" : "b"} class="t">{title}</svelte:element>
   <div class="tx">{@render children?.()}</div>
 </div>
 <style>
@@ -26,6 +26,6 @@
   .art { width: 176px; height: 148px; object-fit: contain; margin-bottom: 10px; filter: var(--dish-f); animation: rise .28s var(--ease-out); } .late .art { animation: none; }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
-  b { font: 800 24px/1.1 var(--f-mark); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+  .t { font: 800 24px/1.1 var(--f-mark); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
   .tx { max-width: 420px; min-width: 0; }
 </style>

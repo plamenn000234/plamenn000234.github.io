@@ -88,7 +88,7 @@
   }
 </script>
 <div class="page">
-  {#if home.d && !list.length && id}<Empty art="search" title={tx(one ? "This dish is not on the menu" : "This set is not here")}><a href="#sets">{tx("Ready sets")}</a></Empty>
+  {#if home.d && !list.length && id}<Empty page art="search" title={tx(one ? "This dish is not on the menu" : "This set is not here")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if home.d && !list.length}<div class="mast"><h1>{tx("Cooking plan")}</h1></div><Empty art="ticket" title={tx("Nothing to cook together")}>{tx("Put two or more dishes in your week and their steps line up here in one order, so nothing waits for the oven.")}<div class="ea"><Button kind="pri" href="#sets">{tx("Choose a set")}</Button><Button href="#week">{tx("My week")}</Button></div></Empty>
   {:else if list.length}
   <div class="mast"><a class="bk" href={one ? "#h-" + one : id ? "#set-" + id + (q ? "?d=" + q : "") : "#week"}><Icon name="back" size={16} />{tx(one ? "The recipe" : id ? "The set" : "My week")}</a>

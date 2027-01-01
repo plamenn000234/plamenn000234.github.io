@@ -52,7 +52,7 @@
 <LearnLoad>
   {@const m = LD.mods.find((x) => x.id === id)}
   <div class="page">
-    {#if !m}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty art="search" title={tx("Test not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
+    {#if !m}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty page art="search" title={tx("Test not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const s = { ...st(m), rev }}{@const n = s.qs.length}{@const bank = modQs(m).length}{@const ok = s.qs.filter((x, i) => s.a[i] === x.x[2]).length}{@const sc = Math.round((ok / n) * 100)}{@const pass = sc >= 80}{@const q = LP.v.quiz[m.id]}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
