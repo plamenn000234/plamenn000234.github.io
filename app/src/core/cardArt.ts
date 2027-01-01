@@ -33,3 +33,8 @@ export const holidayArt = (id: string): string => "h-" + (HOLIDAY[id.replace(/-\
 export const lessonArt = (id: string): string => "l-" + id;
 /** The last screen of a module or a test that was passed. */
 export const CHEERS = "l-cheers";
+
+/** Modules of Learn. */
+const MODULE: Record<string, string> = { m1: "chef", m2: "knife", m3: "l-five-rules", m4: "meat", m5: "fish", m6: "sauce", m7: "l-pasta-dough", m8: "pickle", m9: "canape", m10: "l-food-cost", m11: "eclair", m12: "shaker", m13: "dietplate", m14: "l-rota", m15: "board", m16: "terrine", m17: "boule", m18: "l-combi-oven", m19: "tiered", m20: "l-foams-siphon", m21: "pan", m22: "soup", m23: "egg", m24: "l-potato-types", m25: "l-sponges", m26: "l-spices" };
+/** Drawing of a module, or "" for a new module without one. */
+export const moduleArt = (id: string): string => MODULE[id] || "";

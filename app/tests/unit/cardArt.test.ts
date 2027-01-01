@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { folderArt, holidayArt, lessonArt, CHEERS } from "../../src/core/cardArt";
+import { folderArt, holidayArt, lessonArt, moduleArt, CHEERS } from "../../src/core/cardArt";
 
 const at = (p: string) => new URL("../../../" + p, import.meta.url);
 const json = (p: string) => JSON.parse(readFileSync(at(p), "utf8"));
@@ -22,6 +22,8 @@ describe("drawings of collections, holidays and lessons", () => {
   it("every lesson has a drawing", () => {
     const ids: string[] = json("learn.json").mods.flatMap((m: any) => m.L.map((l: any) => l.id));
     expect(ids.filter((id) => !has(lessonArt(id)))).toEqual([]);
+    const mods: string[] = json("learn.json").mods.map((m: any) => m.id);
+    expect(mods.filter((id) => !has(moduleArt(id)))).toEqual([]);
     expect(has(CHEERS)).toBe(true);
   });
 });
