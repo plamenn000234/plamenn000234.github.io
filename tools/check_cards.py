@@ -71,6 +71,10 @@ for a in R:
     if steps and not SERVE.search(steps[-1]): std['last step does not serve, use or store'].append(rid)
     ings = ' '.join(str(i[0]) for s in secs for i in s[2] if not NOTMEAT.search(str(i[0])))
     if not (a[11] if len(a) > 11 else 0) and MEAT.search(ings) and not CURED.search(a[1]) and not re.search(r'\bcore\b', ' '.join(steps), re.I): std['meat without a core temperature'].append(rid)
+    # 02.01.2027: portions × weight may not be more than what goes in. Rice, pasta, pulses and drinks over ice take up water: the old ones stand in the baseline
+    put = sum(i[1] for s in secs for i in s[2] if isinstance(i[1], (int, float)) and not re.match('yield|total', str(i[0]), re.I))
+    if put and a[5] and a[5] > 20 and a[4] * a[5] > put * 1.065: std['portions weigh more than the ingredients'].append(rid)
+    if 12 not in a[7] and re.search(r'\bcider\b(?! vin)|golden raisin|dried apricot|apricots?, dried', ' '.join(str(i[0]) for s in secs for i in s[2]), re.I): std['sulphites missing (cider, golden raisins, dried apricots)'].append(rid)
     amts = ' '.join(f'{i[0]} {i[1]}' for s in secs for i in s[2] if not isinstance(i[1], (int, float)))
     if VAGUE.search(amts): std['vague amount'].append(rid)
 BASE_F = 'tools/card-standard-baseline.json'
