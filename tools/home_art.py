@@ -16,15 +16,21 @@ def check(root):
     if miss: sys.exit("no big drawing (tools/site-data/home-art) for: " + ", ".join(miss))
 
 
+CARDS = "tools/site-data/card-art"  # the masters of everything else: kinds of dish, k- collections, h- holidays, l- lessons, side- side dishes
+
+
 def build(root, out):
-    check(root); src = os.path.join(root, DIR); names = sorted(name(f) for f in os.listdir(src))
+    """Small, big and recipe-result pictures. Lessons and sides are only ever shown small; recipe results need the drawings of dishes only."""
+    check(root); src = {name(f): os.path.join(root, d, f) for d in (CARDS, DIR) if os.path.isdir(os.path.join(root, d)) for f in sorted(os.listdir(os.path.join(root, d)))}
+    names = sorted(src)
     for n in names: shutil.copy(os.path.join(root, "img/dish", n + ".webp"), os.path.join(out, "img/dish", n + ".webp"))
     try: from PIL import Image
     except ImportError: return names
     from rich_images import SIZES, place
     def make(n):
-        im = Image.open(os.path.join(src, n + ".webp")).convert("RGBA"); k = 520 / im.width
+        im = Image.open(src[n]).convert("RGBA"); k = 520 / im.width
         im.resize((520, round(im.height * k)), Image.LANCZOS).save(os.path.join(out, "img/big", n + ".webp"), "WEBP", quality=72, method=4)
+        if n[:2] in ("k-", "h-") or os.environ.get("NO_OG") and CARDS in src[n]: return
         for s, (w, h) in SIZES.items(): place(im, w, h).save(os.path.join(out, "img/rich", f"{n}-{s}.jpg"), quality=78)
-    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(make, names))
+    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(make, [n for n in names if n[:2] != "l-" and n[:5] != "side-"]))
     return names

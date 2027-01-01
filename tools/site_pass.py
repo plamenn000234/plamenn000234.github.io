@@ -9,6 +9,7 @@ Styles and scripts are plain files in tools/pass/: pass.css goes last into s.css
 import html, json, os, re, shutil
 from concurrent.futures import ThreadPoolExecutor
 
+import home_art
 import site_extra as X
 import site_global as G
 import site_home as HR
@@ -271,7 +272,7 @@ def big_pictures(root, out):
         p = p.crop(ink(p)); k = 520 / max(p.size); p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
         im = white((520, 520)); im.paste(p, ((520 - p.width) // 2, (520 - p.height) // 2))
         cut_out(im, os.path.join(root, "img/dish", f[:-8] + ".webp")).save(os.path.join(dst, f[:-8] + ".webp"), "WEBP", quality=70, method=4)
-    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(tool, sorted(os.listdir(big)))); list(pool.map(dish, sorted(f for f in os.listdir(src) if f.endswith("-1x1.jpg"))))
+    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(tool, sorted(os.listdir(big)))); list(pool.map(dish, sorted(f for f in os.listdir(src) if f.endswith("-1x1.jpg") and not os.path.exists(os.path.join(root, home_art.CARDS, f[:-8] + ".webp")))))
 
 
 FOOT = {"en": ("At home", "Recipes", "Kitchen tools", "Learn", "Toquebook"), "es": ("En casa", "Fichas", "Herramientas", "Aprender", "Toquebook"), "de": ("Zu Hause", "Rezepturen", "Werkzeuge", "Lernen", "Toquebook")}

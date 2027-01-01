@@ -380,3 +380,7 @@ main :is(a,button,input,select,summary){scroll-margin:72px 0 24px}
 /* results with their drawings: /recipes/ and /search/ */
 #rr li>a:has(>img),.sg #so li>a:has(>img){display:flex;align-items:center;gap:14px}#rr a>img,#so a>img{flex:none;width:56px;height:56px;mix-blend-mode:multiply}#rr a>span,#so a>span{min-width:0}
 @media(prefers-color-scheme:dark){.so li a>img,#rr a>img,#so a>img{mix-blend-mode:normal;filter:brightness(.94)}}
+.lhd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:center;margin-bottom:8px}.lhd img{order:2;width:120px;height:120px;margin:-10px 0;mix-blend-mode:multiply}.lhd h2{margin:0 0 8px;font-size:clamp(27px,3vw,38px);line-height:1.05}.lhd .lkey{margin:0}
+@media(max-width:620px){.lhd{display:block}.lhd img{float:right;width:88px;height:88px;margin:-8px -4px 0 8px}}
+@media(prefers-color-scheme:dark){.lhd img{mix-blend-mode:normal;filter:brightness(.94)}}
+@media print{.lhd img{width:18mm;height:18mm}.lhd h2{font-size:16pt}.lhd .lkey{font-size:11pt}}

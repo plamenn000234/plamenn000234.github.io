@@ -421,8 +421,8 @@ def _fmt(g, unit="g"):
 
 
 # the drawing on the list of planners, by address
-PLAN_PIC = {"wedding-banquet": "tiered", "buffet-dinner": "cloche", "canape-reception": "canape", "conference-day": "coffee", "bowl-food-reception": "bowlfood", "christmas-lunch": "roast", "new-year-gala": "celebrate",
-            "thanksgiving-dinner": "pumpkinpie", "iftar-buffet": "dates", "easter-lunch": "egg"}
+PLAN_PIC = {"wedding-banquet": "k-banquet", "buffet-dinner": "k-buffet", "canape-reception": "canape", "conference-day": "k-coffeebreak", "bowl-food-reception": "k-bowlfood", "christmas-lunch": "h-christmas", "new-year-gala": "h-newyear",
+            "thanksgiving-dinner": "h-thanksgiving", "iftar-buffet": "h-ramadan", "easter-lunch": "h-easter"}
 
 
 def _days_before(w):

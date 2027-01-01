@@ -6,6 +6,7 @@ with the EU number, engravings without discs in the dark theme, one container wi
 LOOK_CSS goes last in s.css. dish_pic() is the picture of a card page; dish_kind() is the app's dishType (app/src/core/catalog.ts) in Python, so a card page shows
 the dish (Beef Wellington: the meat engraving), not its collection's picture (a champagne bottle for Festive & Holidays)."""
 import base64
+import json
 import os
 import re
 import unicodedata
@@ -388,26 +389,33 @@ ol.ways h2{margin:6px 0 8px;font-size:28px}ol.ways p{margin:0 0 14px;color:var(-
 """.replace("MARK_FONT", _MARK)
 
 
+# Which drawing stands for a tech card, a collection, a holiday and a lesson: the app's own table, written by
+# tools/dish_art/card_table.mjs. A card that is newer than the table gets its drawing from dish_pic() above.
+ART = {"cards": {}, "folders": {}, "holidays": {}, "lessons": {}}
+_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-data/card-art.json")
+if os.path.exists(_F): ART.update(json.load(open(_F, encoding="utf-8")))
+
+
 # ---------- the drawing of a page that is about a subject: its header, the lists that lead to it and the search show the same one ----------
 SUBJECT_PIC = {
-    "ingredient": "beef:meat chicken:chicken pork:ham lamb:springlamb duck:hunter turkey:pheasant game:goulash salmon:gravlax white-fish:haddockchowder sea-bass:fish tuna:sardines prawns:crawfish shellfish:oyster eggs:egg tofu:tofuscramble "
-                  "cheese:cheese potatoes:kartoffelsuppe rice:rice pasta:pasta pulses:chickpea tomatoes:tomatosoup aubergine:aubergine mushrooms:mushroomgratin squash:pumpkin root-vegetables:vegplate greens:leaf brassicas:cauliflowercheese "
-                  "apples-pears:stewedapples berries:berrycompote citrus-tropical:orangecake chocolate:choco bread-dough:bread",
-    "technique": "sous-vide:t-sousvide braising:brownstew confit:potjie smoking:smoker curing:t-salt fermenting:jar pickling:pickle poaching:pot deep-frying:falafel grilling:grill slow-roasting:roast baking-bread:boule",
-    "portions": "beef:meat chicken:chicken pork:ham lamb:springlamb fish:fish salmon:gravlax prawns:crawfish potatoes:kartoffelsuppe rice:rice pasta:pasta vegetables:vegplate salad:leaf sauce:sauce soup:soup bread:bread dessert:platedsweet "
-                "canapes:canape cheese:cheese fruit:berrycompote coffee:coffee wine:wine",
-    "templates": "tech-card-template:t-yield food-cost-calculator:t-cost fridge-freezer-temperature-log:fridge cooling-log:t-shelf allergen-matrix:dietplate order-sheet:canteen",
+    "ingredient": "beef:meat chicken:roastchicken pork:porkbelly lamb:chops duck:duckbreast turkey:h-thanksgiving game:venison salmon:salmon white-fish:fishfillet sea-bass:wholefish tuna:tunaseared prawns:prawns shellfish:mussels eggs:egg tofu:tofu "
+                  "cheese:cheese potatoes:roastpotatoes rice:risotto pasta:pasta pulses:beans tomatoes:tomatosalad aubergine:aubergine mushrooms:mushroomgratin squash:pumpkin root-vegetables:carrots greens:greens brassicas:cauliflower "
+                  "apples-pears:poachedpear berries:berrycompote citrus-tropical:fruitplate chocolate:choco bread-dough:dough",
+    "technique": "sous-vide:k-sousvide braising:beefstew confit:chickenleg smoking:smoker curing:t-salt fermenting:k-preserves pickling:pickle poaching:poachedegg deep-frying:friedfish grilling:grill slow-roasting:roast baking-bread:boule",
+    "portions": "beef:meat chicken:roastchicken pork:porkbelly lamb:chops fish:wholefish salmon:salmon prawns:prawns potatoes:roastpotatoes rice:risotto pasta:pasta vegetables:roastveg salad:saladbowl sauce:sauce soup:soup bread:bread dessert:platedsweet "
+                "canapes:canape cheese:cheese fruit:fruitplate coffee:coffee wine:wine",
+    "templates": "tech-card-template:k-mine food-cost-calculator:t-cost fridge-freezer-temperature-log:fridge cooling-log:t-shelf allergen-matrix:k-diets order-sheet:k-season",
     "articles": "food-cost-menu-price:t-cost gross-net-weight-order:t-yield cooling-cooked-food-safely:t-shelf core-temperatures-meat-poultry-fish:t-doneness brine-cure-salt-percentage:t-salt temper-chocolate-on-marble:choco "
-                "water-biscuits-crackers-for-cheese:board beurre-noisette-brown-butter:pan laminated-dough-croissant-puff-pastry:t-pastry",
-    "reference": "laminated:t-pastry spherification:quenelle",
+                "water-biscuits-crackers-for-cheese:cookies beurre-noisette-brown-butter:glaze laminated-dough-croissant-puff-pastry:t-pastry",
+    "reference": "laminated:l-laminated spherification:l-spherification",
 }
 SUBJECT_PIC = {k: dict(x.split(":") for x in v.split()) for k, v in SUBJECT_PIC.items()}
-PAGE_PIC = {"/ingredient/": "knife", "/technique/": "pan", "/portions/": "canteen", "/templates/": "t-shelf", "/articles/": "t-ratios", "/meal-prep/how-long-it-keeps/": "t-shelf", "/es/meal-prep/cuanto-dura/": "t-shelf",
-            "/schools/": "chef", "/teams/": "cloche", "/services/": "cloche", "/standard/": "t-yield", "/glossary/": "herb"}
+PAGE_PIC = {"/ingredient/": "k-season", "/technique/": "k-livestation", "/portions/": "k-buffet", "/templates/": "k-mine", "/articles/": "t-ratios", "/meal-prep/how-long-it-keeps/": "lunchbox", "/es/meal-prep/cuanto-dura/": "lunchbox",
+            "/schools/": "chef", "/teams/": "k-misenplace", "/services/": "k-banquet", "/standard/": "t-yield", "/glossary/": "pestle", "/new/": "k-season"}
 
 
-def art_src(k, big=False):
-    return f"/img/big/{k}.webp" if big else f"/img/tool/{k[2:]}.webp" if k.startswith("t-") else f"/img/dish/{k}.webp"
+def art_src(k, big=False):  # lessons have no big picture
+    return f"/img/big/{k}.webp" if big and k[:2] != "l-" else f"/img/tool/{k[2:]}.webp" if k.startswith("t-") else f"/img/dish/{k}.webp"
 
 
 def small_pic(k, size=64):
@@ -419,6 +427,7 @@ def page_pic(path, alts=None):
     for u in (path, (alts or {}).get("en", "")):
         if u in PAGE_PIC: return PAGE_PIC[u]
         p = u.strip("/").split("/")
+        if len(p) == 2 and p[0] == "c" and p[1] in ART["folders"]: return ART["folders"][p[1]]
         if len(p) == 2 and p[0] in SUBJECT_PIC:
             k = p[1].removesuffix("-per-person") if p[0] == "portions" else p[1]
             if k in SUBJECT_PIC[p[0]]: return SUBJECT_PIC[p[0]][k]

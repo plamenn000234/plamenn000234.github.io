@@ -935,7 +935,7 @@ def build(ctx):
                 secs += f'<section id="{x["id"]}"><h2>{e(x["t"])}</h2><p>{e(x["k"])}</p><p class="ln"><a href="{u}">Open the lesson: {e(caps[:1].lower() + caps[1:])}</a></p></section>'
             else:
                 REF_REDIR.append((f'/reference/{x["id"]}/', gu)); ref_at[x["id"]] = f'{gu}#{x["id"]}'
-                secs += f'<section class="lsn" id="{x["id"]}"><h2>{e(x["t"])}</h2><p class="lkey">{e(x["k"])}</p>{ref_tables(x, "h3")}{lesson_text(x, "h4", x is ls[0])}</section>'
+                secs += f'<section class="lsn" id="{x["id"]}"><div class="lhd">{LK.small_pic(LK.ART["lessons"][x["id"]], 120) if x["id"] in LK.ART["lessons"] else ""}<div><h2>{e(x["t"])}</h2><p class="lkey">{e(x["k"])}</p></div></div>{ref_tables(x, "h3")}{lesson_text(x, "h4", x is ls[0])}</section>'
             LESSONS.append((x["t"], ref_at[x["id"]], f'{x["k"]} {caps}'))
             toc += f'<a href="#{x["id"]}">{e(x["t"])}</a>'
         t_ = f'{m["t"]}: reference tables for chefs | Toquebook'
@@ -1035,11 +1035,11 @@ def build(ctx):
         plan = '<h2 id="prep">Prep timeline</h2><ol class="prl">' + "".join(f"<li><b>{e(w)}</b><p>{e(PLAN_FIX.get(x, x))}</p></li>" for w, x in src["plan"]) + "</ol>" if src.get("plan") else ""
         n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
         page(u, f"{name}: tech cards, banquet menu and prep plan | Toquebook", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
-             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><div class="mhd"><div><h1>{e(s["title"])}</h1><p class="hwhen">{e(s["eyebrow"].replace(" · ", ", "))}</p><p class="lead">{e(s["blurb"])}</p><div class="acts np"><a class="btn p" href="#dishes">See the {n_cards} dishes</a>{'<button class="btn" type="button" onclick="print()">Print the menu and prep plan</button>' if menu or plan else ""}</div></div><img src="/img/big/{HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="240" height="240" decoding="async"></div>{menu}{plan}<h2 id="dishes">All dishes of the pack</h2><div class="hsecs">{secs}</div>'
+             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><div class="mhd"><div><h1>{e(s["title"])}</h1><p class="hwhen">{e(s["eyebrow"].replace(" · ", ", "))}</p><p class="lead">{e(s["blurb"])}</p><div class="acts np"><a class="btn p" href="#dishes">See the {n_cards} dishes</a>{'<button class="btn" type="button" onclick="print()">Print the menu and prep plan</button>' if menu or plan else ""}</div></div><img src="/img/big/{LK.ART["holidays"].get(key) or HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="240" height="240" decoding="async"></div>{menu}{plan}<h2 id="dishes">All dishes of the pack</h2><div class="hsecs">{secs}</div>'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
         when = re.sub(r"^\D+? · ", "", s["eyebrow"]).replace(" · ", ", ")  # the name of the holiday stands above it
-        hl.append((min([c[1] for c in s.get("count", []) if c[1] >= today] or [("" if s["to"] >= today else "9") + s["to"]]),  f'<li><a href="{u}"><img src="/img/big/{HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="520" height="520"{"" if len(hl) < 4 else ' loading="lazy"'} decoding="async"><b>{e(name)}</b><small>{e(when)}<br>{n_cards} tech cards</small></a></li>'))
+        hl.append((min([c[1] for c in s.get("count", []) if c[1] >= today] or [("" if s["to"] >= today else "9") + s["to"]]),  f'<li><a href="{u}"><img src="/img/big/{LK.ART["holidays"].get(key) or HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="520" height="520"{"" if len(hl) < 4 else ' loading="lazy"'} decoding="async"><b>{e(name)}</b><small>{e(when)}<br>{n_cards} tech cards</small></a></li>'))
     hl.sort()
     page("/holidays/", "Holiday menus for professional kitchens | Toquebook", "Tech cards, banquet menus and prep timelines for Christmas, New Year, Lunar New Year, Ramadan, Easter, Thanksgiving, Diwali and other holidays around the world.",
          f'<h1>Holiday menus for professional kitchens</h1><p class="lead">Festive tech cards, a set menu and a prep timeline for the big holidays around the world, in the order they come.</p>{ctx["countdown"]("en")}<ul class="shg hol">{"".join(x[1] for x in hl)}</ul><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>')

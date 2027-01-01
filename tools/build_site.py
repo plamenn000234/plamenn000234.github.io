@@ -944,7 +944,7 @@ def main():
     idx = json.load(open(os.path.join(ROOT, "index.json"), encoding="utf-8"))
     card_dates()
     folders, rows = idx["folders"], idx["r"]
-    icons = folder_icons()
+    icons = {**folder_icons(), **{fn: LK.ART["folders"][fs] for fn, fs in folders if LK.ART["folders"].get(fs)}}
     details = {}
     for fname, fslug in folders:
         p = os.path.join(ROOT, "r", fslug + ".json")
@@ -1104,7 +1104,7 @@ def main():
 
     PICS = {}
     def pic_of(a):
-        if a[0] not in PICS: PICS[a[0]] = LK.dish_pic(*split_name(a[1]), folders[a[2]][0], a[10], idx["products"], a[11], icons)
+        if a[0] not in PICS: PICS[a[0]] = LK.ART["cards"].get(a[0]) or LK.dish_pic(*split_name(a[1]), folders[a[2]][0], a[10], idx["products"], a[11], icons)
         return PICS[a[0]]
 
     NI_ = noindex_cards([a for a in rows if a[0] in recipe_url], details)  # no links from a card to second copies

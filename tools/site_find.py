@@ -4,6 +4,8 @@ q.json gets s = {lang: [[words typed, words on the cards], ...]}, more rows in x
 """
 import html, json, os, re, unicodedata
 
+import site_look as LK
+
 # typed (regular expression, plain letters, a final s is allowed) : what the cards say; with = the typed words are replaced and read again
 EN = """lasagna:lasagne
 shrimp:prawn
@@ -289,8 +291,9 @@ def build(out, weeks, lessons, cards):
     """Runs after all pages are written. weeks = {set address: [week numbers]}, lessons = [(title, address, words)],
     cards = {address of a tech card: (its drawing, its place: the dishes people look for first)}."""
     arts = {}
-    def art(u):  # the first drawing of a page; a lesson has the one of its module
-        u = u.split("#")[0].split("?")[0]
+    def art(u):  # the first drawing of a page; a lesson has its own
+        u, _, part = u.partition("#"); u = u.split("?")[0]
+        if part in LK.ART["lessons"]: return LK.ART["lessons"][part]
         if u not in arts:
             f = os.path.join(out, u.strip("/"), "index.html"); f = f if os.path.isfile(f) else os.path.join(out, u.strip("/") + ".html")
             m = re.search(r'/img/(?:dish|tool|big)/([\w-]+)\.webp', open(f, encoding="utf-8").read().partition("<main")[2].partition("</main>")[0]) if os.path.isfile(f) else None
