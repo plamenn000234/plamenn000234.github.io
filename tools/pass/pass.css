@@ -378,5 +378,5 @@ main :is(a,button,input,select,summary){scroll-margin:72px 0 24px}
 @media(prefers-color-scheme:dark){ul.arl img,.rt.qt img{mix-blend-mode:normal;filter:brightness(.94)}}
 @media print{.mhd.sbj>img{width:26mm}.rt.qt img{display:none}}
 /* results with their drawings: /recipes/ and /search/ */
-main #rr li>a:has(>img),main #so li>a:has(>img){display:flex;align-items:center;gap:14px}#rr a>img,#so a>img{flex:none;width:56px;height:56px;mix-blend-mode:multiply}#rr a>span,#so a>span{min-width:0}
+#rr li>a:has(>img),.sg #so li>a:has(>img){display:flex;align-items:center;gap:14px}#rr a>img,#so a>img{flex:none;width:56px;height:56px;mix-blend-mode:multiply}#rr a>span,#so a>span{min-width:0}
 @media(prefers-color-scheme:dark){.so li a>img,#rr a>img,#so a>img{mix-blend-mode:normal;filter:brightness(.94)}}
