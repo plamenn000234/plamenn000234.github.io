@@ -127,6 +127,8 @@ export const num = (s: unknown) => {
   return m.length > 1 && /[–-]/.test(String(s)) ? (parseFloat(m[0]) + parseFloat(m[1])) / 2 : parseFloat(m[0]);
 };
 export const f1 = (v: number) => (isFinite(v) ? dec((Math.round(v * 10) / 10).toLocaleString("en")) : "–");
+/** Three digits that count: 0.125, 2.84, 48, 1,250. For conversions, where one decimal turned 125 g into "0.1 kg". */
+export const f3 = (v: number) => (isFinite(v) ? dec(Number(v >= 1000 ? Math.round(v) : v.toPrecision(3)).toLocaleString("en", { maximumFractionDigits: 3 })) : "–");
 export const f0 = (v: number) => (isFinite(v) ? dec(Math.round(v).toLocaleString("en")) : "–");
 export function fmtT(s: number) {
   s = Math.max(0, Math.ceil(s));

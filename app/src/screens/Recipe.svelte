@@ -19,6 +19,7 @@
   import ScaleBy from "../ui/ScaleBy.svelte";
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
+  import BigDish from "../ui/BigDish.svelte";
   import Allergen from "../ui/Allergen.svelte";
   import ReportFix from "../ui/ReportFix.svelte";
   import { shareLink, shareUrl, errText } from "../core/cloud.svelte";
@@ -189,11 +190,10 @@
   <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
 <article class="page sheet">
-  <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a></div>
+  <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a><span class="stand" aria-hidden="true">{#if hv}<BigDish art={hv.art} />{:else}<Dish kind={dishPic(r)} size={112} />{/if}</span></div>
   <div class="ticket rt hang">
   <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">
-    <div class="art"><Dish kind={dishPic(r)} size={72} /></div>
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{tx(D.folders[r.f][0])}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + tx(m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{rt(r)}</h1>
     {#if r.s}<p class="sub">{rs(r)}</p>{/if}
@@ -324,15 +324,9 @@
   .rt { padding: 34px 16px 16px; margin-bottom: 22px; }
   .mp { display: grid; gap: 10px; margin-top: 10px; } .mp:empty { display: none; }
   .rt .pass { margin-bottom: 0; box-shadow: inset 0 1px 0 var(--line); }
-  .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; padding: 4px 0 0; }
-  .hd > :not(.art) { grid-column: 2; }
-  .hd .art { grid-row: 1 / span 3; margin: 2px 0 0; }
-  /* no photo of the real dish: a small mark of the dish type, the name carries the header */
-  .art { display: grid; place-items: center; }
-  .art :global(.dish) { width: 56px !important; height: 56px !important; }
-  .art :global(.dish) { animation: rise .5s var(--ease-out) both; }
-  @keyframes rise { from { transform: translateY(10px) scale(.94); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .art :global(.dish) { animation: none; } }
+  .hd { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 4px 0 0; }
+  /* the dish stands on the rail beside the way back, its card hangs under it */
+  .mast.slim { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding-bottom: 5px; } .stand { position: relative; z-index: 1; display: grid; grid-template-rows: 100%; align-items: end; justify-items: end; height: 120px; max-width: 200px; margin-bottom: -9px; } .stand :global(.dish) { align-self: end; margin-bottom: -6px; }
   .hd .eyebrow a { color: inherit; }
   h1 { font-size: clamp(30px, 8.4vw, 42px); line-height: 1.02; }
   .hd .eyebrow { margin: 0; }
@@ -441,9 +435,7 @@
   /* phones: grams on the first screen. Compact ticket (no serial line, the batch is in the pass anyway), one-line
      section label, smaller title, allergens on one row; ingredients start right under the scaler */
   @media (max-width: 600px) {
-    .mast.slim { padding: 0 0 20px; } .rt { padding: 22px 14px 10px; margin-bottom: 12px; } .rt .serial { display: none; }
-    .art :global(.dish) { width: 40px !important; height: 40px !important; animation: none; }
-    .hd { column-gap: 12px; } .hd .art { grid-row: 1 / span 2; }
+    .mast.slim { padding: 0 0 5px; } .stand { height: 84px; max-width: 120px; margin-top: 4px; } .stand :global(.dish) { width: 88px !important; height: 88px !important; } .rt { padding: 22px 14px 10px; margin-bottom: 12px; } .rt .serial { display: none; }
     .hd .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     h1 { font-size: clamp(24px, 6.8vw, 30px); line-height: 1.04; }
     .sub { font-size: 14px; line-height: 1.3; }
