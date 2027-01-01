@@ -4,7 +4,7 @@
 
 === rice | - | rice | Boiled rice | Arroz blanco
 300 | 300 g | 5 | Long-grain or basmati rice | Arroz largo o basmati | rice, dry
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 > 2+12 1,2 | Rinse the rice in a sieve until the water runs clear. Put it in a pan with {450 ml} cold water and the salt, bring to the boil, cover and cook on the lowest heat for 12 minutes. | Lava el arroz en un colador hasta que el agua salga clara. Ponlo en un cazo con {450 ml} de agua fría y la sal, llévalo a ebullición, tapa y cuece al mínimo 12 minutos.
 > 1+5 | Take it off the heat and leave it covered for 5 minutes, then loosen it with a fork. Do not keep cooked rice for the next days. | Retíralo del fuego y déjalo tapado 5 minutos; luego suéltalo con un tenedor. No guardes el arroz cocido para otros días.
 
@@ -50,7 +50,7 @@
 === polenta | - | puree | Soft polenta | Polenta cremosa
 200 | 200 g | 5 | Quick polenta | Polenta instantánea | polenta
 30 | 2 tbsp | 2 | Butter | Mantequilla
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 > 8+0 1,3 | Bring {900 ml} water to the boil with the salt. Pour in the polenta in a thin stream while you whisk, then stir on low heat for 5 minutes. | Pon a hervir {900 ml} de agua con la sal. Añade la polenta en hilo sin dejar de batir y luego remueve a fuego bajo 5 minutos.
 > 1+0 2 | Take it off the heat and stir in the butter. Serve at once, it sets as it cools. | Retírala del fuego y mezcla la mantequilla. Sírvela enseguida, se endurece al enfriarse.
 
@@ -74,7 +74,7 @@
 600 | 1 large | 3 | Broccoli | Brócoli | broccoli
 20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
 10 | 2 tsp | 3 | Lemon juice | Zumo de limón
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 > 4+5 1,4 | Cut the broccoli into florets and the stalk into thin slices. Boil them in salted water for 4 to 5 minutes. | Corta el brócoli en ramilletes y el tallo en láminas finas. Cuécelo en agua con sal de 4 a 5 minutos.
 > 1+0 2,3 | Drain well and dress with the oil and the lemon juice. | Escúrrelo bien y alíñalo con el aceite y el zumo de limón.
 
@@ -84,7 +84,7 @@
 42 | 3 tbsp p | 6 | Olive oil | Aceite de oliva
 15 | 1 tbsp p | 6 | Red wine vinegar | Vinagre de vino tinto | vinegar, wine
 5 | 1 tsp p | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
-2 | ½ tsp p | 6 | Salt | Sal
+2 | ¼ tsp p | 6 | Salt | Sal
 > 2+0 3,4,5,6 | Whisk the vinegar, mustard and salt in the salad bowl, then the oil. | Bate el vinagre, la mostaza y la sal en la ensaladera, y después el aceite.
 > 3+0 1,2 | Add the sliced cucumber and the leaves. Turn them in the dressing just before you eat. | Añade el pepino en rodajas y las hojas. Mézclalo con el aliño justo antes de comer.
 
@@ -102,14 +102,14 @@
 160 | 2 | 3 | Carrots | Zanahorias | carrot
 30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
 28 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 3 | ¾ tsp p | 5 | Sugar | Azúcar
 > 7+0 1,2,3,4,5,6 | Slice the cabbage as thin as you can and grate the carrots. Rub them with the salt and sugar for a minute, then add the lemon juice and the oil. It keeps two days in the fridge. | Corta la col lo más fina que puedas y ralla las zanahorias. Frótalas con la sal y el azúcar un minuto y añade el zumo de limón y el aceite. Aguanta dos días en la nevera.
 
 === bulgur | - | hummus | Bulgur with olive oil | Bulgur con aceite de oliva
 250 | 250 g | 5 | Bulgur, medium or coarse | Bulgur medio o grueso | bulgur
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 > 2+12 1,2,3 | Warm the bulgur in the oil for a minute. Add {500 ml} of boiling water and the salt, cover and cook on the lowest heat for 12 minutes, until the water is gone. | Calienta el bulgur en el aceite un minuto. Añade {500 ml} de agua hirviendo y la sal, tapa y cuece al mínimo 12 minutos, hasta que se absorba el agua.
 > 1+5 | Take it off the heat, leave it covered for 5 minutes and loosen it with a fork. | Retíralo del fuego, déjalo tapado 5 minutos y suéltalo con un tenedor.
 

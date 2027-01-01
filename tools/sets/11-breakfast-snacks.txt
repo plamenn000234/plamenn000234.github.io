@@ -22,8 +22,8 @@
 === carrotmuffins | 72ca08fd | carrotmuffins | Carrot, apple and walnut muffins | Muffins de zanahoria, manzana y nueces | kp72
 75 | 75 g p | 5 | Flour | Harina | wheat flour
 50 | 4 tbsp p | 5 | Brown sugar | Azúcar moreno
-2 | ½ tsp p | 5 | Baking soda | Bicarbonato | baking soda
-1 | ¼ tsp p | 5 | Baking powder | Levadura química | baking powder
+1 | ¼ tsp p | 5 | Baking soda | Bicarbonato | baking soda
+3 | ¾ tsp p | 5 | Baking powder | Levadura química | baking powder
 1 | ½ tsp p | 6 | Ground cinnamon | Canela molida | cinnamon
 0.5 | 1 pinch p | 6 | Salt | Sal
 75 | 1 | 3 | Carrot | Zanahoria | carrots

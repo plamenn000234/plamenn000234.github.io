@@ -39,7 +39,7 @@
 === bengalifish | 8525bd61 | bengalifish | Bengali fish curry with potatoes | Curri bengalí de pescado con patatas | fz30
 600 | | 1 | Hake or cod fillet, skinless | Filete de merluza o bacalao sin piel | hake fillet
 3 | 1½ tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
-8 | 1½ tsp p | 6 | Salt | Sal
+8 | 1¼ tsp p | 6 | Salt | Sal
 40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
 2 | 1 tsp p | 6 | Cumin seeds | Comino en grano | cumin
 450 | 3 | 3 | Potatoes | Patatas | potatoes
@@ -100,7 +100,7 @@
 150 | 3 | 2 | Eggs | Huevos
 350 | 350 ml | 2 | Milk | Leche | milk
 10 | 1 bunch | 4 | Dill, small bunch | Eneldo, manojo pequeño | dill, fresh
-8 | 1½ tsp p | 6 | Salt | Sal
+8 | 1¼ tsp p | 6 | Salt | Sal
 0.3 | 1 pinch p | 6 | White pepper | Pimienta blanca
 > 10+5 1 | Heat the oven to 175 °C. Peel the potatoes, slice them 3 mm thin and boil them for 5 minutes. Drain well. | Calienta el horno a 175 °C. Pela las patatas, córtalas en rodajas de 3 mm y hiérvelas 5 minutos. Escúrrelas bien.
 > 7+0 ~ 3,4 | Slice the onion and cook it in the butter for 6 minutes, until soft but not brown. | Corta la cebolla en láminas y cocínala en la mantequilla 6 minutos, hasta que esté blanda pero sin dorarse.
@@ -248,7 +248,7 @@
 400 | 400 ml | 7 | Vegetable stock | Caldo de verduras
 480 | 2 can d | 5 | Kidney beans | Alubias rojas | kidney beans, cooked
 300 | 300 g | 3 | Frozen sweetcorn | Maíz dulce congelado | sweetcorn
-5 | 1 tsp p | 6 | Salt | Sal
+5 | ¾ tsp p | 6 | Salt | Sal
 10 | 1 bunch e | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
 150 | 1 e | 3 | Avocado | Aguacate | avocado
 > 8+0 1,2,3 | Chop the onion and garlic and cook them in the oil for 6 minutes, until golden at the edges. | Pica la cebolla y el ajo y cocínalos en el aceite 6 minutos, hasta que los bordes se doren.
