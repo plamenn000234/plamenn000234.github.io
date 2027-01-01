@@ -39,14 +39,14 @@ describe("drawing of a dish", () => {
     expect(own("Avocado Toast with Poached Egg", "", [0, 9, 1], "Breakfast")).toBe("poachedegg");
     expect(own("Salmon Trout Fish Cakes with Tartare Sauce", "", [4, 5, 3])).toBe("fishcakes");
     expect(own("Tochitură", "Pork & Sausage Stew · Fried Egg", [4, 1, 0])).toBe("beefstew");
-    expect(own("Tamarind Okra", "Okra in Tomato & Olive Oil", [4, 9, 5])).toBe("greens");
+    expect(own("Tamarind Okra", "Okra in Tomato & Olive Oil", [4, 9, 5])).toBe("okrapot");
     expect(own("Char Siu Sou", "Barbecued Pork Puffs", [1, 1, 7])).toBe("charsiu");
     expect(own("Dry Martini", "Gin, Dry Vermouth", [10, -1, -1], "Drinks")).toBe("cocktailcoupe");
     expect(own("Peach Iced Tea", "", [10, -1, -1], "Drinks")).toBe("teapot");
     expect(own("Tempeh Mendoan", "Javanese Battered Tempeh", [1, 12, 7])).toBe("tofu");
   });
   it("a wrong course or a side in the name does not win", () => {
-    expect(own("Pierogi z Mięsem", "Braised Pork & Beef Pierogi · Bacon Crackling", [8, -1, 4], "Eastern European")).toBe("dumpling");
+    expect(own("Pierogi z Mięsem", "Braised Pork & Beef Pierogi · Bacon Crackling", [8, -1, 4], "Eastern European")).toBe("halfmoons");
     expect(own("Room Service Cheese Plate", "3 Cheeses × 30 g", [8, 8, 2], "Cheese Course & Trolley")).toBe("cheese");
     expect(own("Roast Pheasant", "Bread Sauce, Game Chips", [10, -1, -1], "Game")).toBe("pheasant");
     expect(own("Gaska s Kiselo Zele", "Roast Goose with Sauerkraut", [4, 3, 0], "Adriatic & Balkan")).toBe("carvedduck");
