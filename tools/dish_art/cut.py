@@ -38,6 +38,8 @@ def cut(src,out,size=192,fill=170):
             x,y=[float(v) for v in q.split(',')]; lab,_=nd.label(m>240); v=lab[int(y*H),int(x*W)]; hl|=(lab==v)&(v>0)
         hl=nd.binary_dilation(hl,iterations=2); bg|=hl
     else: hl=None
+    if os.environ.get('SEE'):                         # paper seen between shelves or through handles: every closed patch of pure white larger than this many pixels
+        lab,n=nd.label(nd.binary_erosion(a.min(2)>=245,iterations=1)); area=np.bincount(lab.ravel()); ok=1+np.flatnonzero(area[1:]>int(os.environ['SEE'])); hl=nd.binary_dilation(np.isin(lab,ok),iterations=3)|(hl if hl is not None else False); bg|=hl
     # cream that the paper flooded through a gap in a thin outline
     b,how=body(m,bg); print(src.split("/")[-1],how)
     b=np.asarray(L(b).filter(F.MedianFilter(5)))>0
