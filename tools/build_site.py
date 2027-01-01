@@ -534,7 +534,7 @@ function hide(){out.hidden=true;i.setAttribute('aria-expanded','false');if(grid)
 function show(){if(out.hidden)fit();out.hidden=false;i.setAttribute('aria-expanded','true');if(!dd&&grid)grid.hidden=true;quiet(true)}
 function go(){raf=0;var q=fold(i.value.trim());if(q.length<2){lastQ=null;hide();return}if(!idx){load();if(dd){out.innerHTML='<li class="none">…</li>';show()}return}if(q==lastQ){show();return}lastQ=q;var lim=dd?20:60,z=tqFind(q,idx,xs,dd?3:4,lim),ex=z.ex,hit=z.hit,tot=z.tot;
 var all=dd&&tot>lim&&i.dataset.all?'<li class="hall"><a href="'+i.dataset.all+encodeURIComponent(i.value.trim())+'">'+esc(i.dataset.allt)+'</a></li>':'';
-out.innerHTML=ex.length+hit.length?(z.said?'<li class="none">'+esc(z.said)+'</li>':'')+ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'"><span class="hsk">'+esc(x[1])+'</span>'+esc(x[0])+'</a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?', '+x[4]+' kcal':'')+'</small></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
+out.innerHTML=ex.length+hit.length?(z.said?'<li class="none">'+esc(z.said)+'</li>':'')+ex.map(function(x){return'<li class="hx"><a href="'+x[2]+'">'+tqFind.pic(x)+'<span>'+esc(x[0])+'<small class="hsk">'+esc(x[1])+'</small></span></a></li>'}).join('')+hit.map(function(x){return'<li><a href="'+x[2]+'">'+tqFind.pic(x)+'<span>'+esc(x[0])+'<small>'+esc(x[3])+(x[4]?', '+x[4]+' kcal':'')+'</small></span></a></li>'}).join('')+all:'<li class="none">'+esc(i.dataset.none)+'</li>';out.scrollTop=0;show()}
 function later(){if(!raf)raf=requestAnimationFrame(go)}  // fast typing: one search per frame, not one per key
 i.addEventListener('focus',function(){load();if(dd&&i.value.trim().length>1)go();});i.addEventListener('input',later);
 if(dd){i.setAttribute('role','combobox');i.setAttribute('aria-autocomplete','list');i.setAttribute('aria-controls','rr');i.setAttribute('aria-expanded','false');i.addEventListener('keydown',function(e){if(e.key=='Escape'){hide()}});document.addEventListener('pointerdown',function(e){if(!out.hidden&&!e.target.closest('.hq'))hide()})}})();"""
@@ -739,6 +739,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
+    body = LK.with_pic(path, alts, body)
     body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/saved.js"', f'src="/saved.js?v={V.get("saved", "")}"').replace('src="/quiz.js"', f'src="/quiz.js?v={V.get("quiz", "")}"').replace('src="/plan.js"', f'src="/plan.js?v={V.get("plan", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/us.js"', f'src="/us.js?v={V.get("us", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/home.js' in body and lang != "de": head = head.replace('<link rel="stylesheet"', PS.PRO_HEAD + '<link rel="stylesheet"', 1)
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js)
@@ -1564,7 +1565,14 @@ def main():
     yr, wk = PS.Y.load(ROOT, hsets)["north"], {}
     for i_, sid in enumerate(yr):
         for lg in ("en", "es"): wk.setdefault(SE.PATH[lg] + sid + "/", []).append(i_ + 1)
-    site_find.build(OUT, wk, X.LESSONS)
+    wanted = {n for l in KNOWN.values() for n in l}
+    cards_ = {}
+    for a in rows:
+        if a[0] not in recipe_url: continue
+        at_ = (pic_of(a), (a[0] in NO_DEMAND, POP.get(a[0], 500 if short(a[1]) in wanted else 999)))
+        cards_[recipe_url[a[0]]] = at_
+        if a[0] in es_url: cards_[es_url[a[0]]] = at_
+    site_find.build(OUT, wk, X.LESSONS, cards_)
 
     # 301s from addresses that changed on 04.12.2026 (letters like œ, æ, ß, â used to be dropped)
     redir = []

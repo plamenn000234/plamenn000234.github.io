@@ -7,6 +7,7 @@ like the tech cards. All text is our own.
 import datetime, html, json, os, re
 import site_tools_guide as TG
 import site_tools_faq as FQ
+import site_look as LK
 
 # ---------- section paths and names in the three languages ----------
 SEC = {  # key: {lang: (path, nav name)}
@@ -861,7 +862,7 @@ def build(ctx):
                  f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
-            lst += f'<li><a href="{u}"><b>{e(A["t"])}</b><small>{e(A["d"])}</small></a></li>'
+            lst += f'<li><a href="{u}">{LK.small_pic(LK.SUBJECT_PIC["articles"][a["en"]["slug"]], 96)}<b>{e(A["t"])}</b><small>{e(A["d"])}</small></a></li>'
         h, d = ART_HEAD[lang]
         page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list arl">{lst}</ul>', None, lang, alts_of("arts"))
         urls.append(sp("arts", lang))

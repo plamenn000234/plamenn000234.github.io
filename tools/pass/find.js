@@ -101,9 +101,12 @@
   };
   F.row = function (x, text, name) { return [x, " " + norm(text) + " ", " " + norm(name) + " "]; };
   F.table = function (j) {
-    j.r.forEach(function (x) { if (x[2][0] == "-") x[2] = F.slug(x[0]) + x[2]; });
+    j.r.forEach(function (x) { x.i = j.d[x.pop()]; if (x[2][0] == "-") x[2] = F.slug(x[0]) + x[2]; });
+    (j.x || []).concat(j.de || []).forEach(function (x) { if (x.length > 4) x.i = j.d[x[4]]; });
     T = (j.s[lang] || j.s.en || []).map(function (r) { return [new RegExp(" (?:" + r[0] + ")(?:e?s)?(?= )", "g"), r[1].split("|"), r[0], r[1][0] == "=" && " " + r[1].slice(1)]; }); V = null;
   };
+  // the small drawing of a row
+  F.pic = function (x) { return x.i ? '<img src="/img/' + (x.i.indexOf("t-") ? "dish/" + x.i : "tool/" + x.i.slice(2)) + '.webp" alt="" width="48" height="48" loading="lazy" decoding="async">' : ""; };
   F.slug = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   // q.json as two lists: the tech cards, and everything else (home recipes, weeks, calculators, pages)
   F.load = function (j) {

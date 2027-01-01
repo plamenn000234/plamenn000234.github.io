@@ -386,3 +386,52 @@ ol.ways h2{margin:6px 0 8px;font-size:28px}ol.ways p{margin:0 0 14px;color:var(-
 .sf .alg label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 
 """.replace("MARK_FONT", _MARK)
+
+
+# ---------- the drawing of a page that is about a subject: its header, the lists that lead to it and the search show the same one ----------
+SUBJECT_PIC = {
+    "ingredient": "beef:meat chicken:chicken pork:ham lamb:springlamb duck:hunter turkey:pheasant game:goulash salmon:gravlax white-fish:haddockchowder sea-bass:fish tuna:sardines prawns:crawfish shellfish:oyster eggs:egg tofu:tofuscramble "
+                  "cheese:cheese potatoes:kartoffelsuppe rice:rice pasta:pasta pulses:chickpea tomatoes:tomatosoup aubergine:aubergine mushrooms:mushroomgratin squash:pumpkin root-vegetables:vegplate greens:leaf brassicas:cauliflowercheese "
+                  "apples-pears:stewedapples berries:berrycompote citrus-tropical:orangecake chocolate:choco bread-dough:bread",
+    "technique": "sous-vide:t-sousvide braising:brownstew confit:potjie smoking:smoker curing:t-salt fermenting:jar pickling:pickle poaching:pot deep-frying:falafel grilling:grill slow-roasting:roast baking-bread:boule",
+    "portions": "beef:meat chicken:chicken pork:ham lamb:springlamb fish:fish salmon:gravlax prawns:crawfish potatoes:kartoffelsuppe rice:rice pasta:pasta vegetables:vegplate salad:leaf sauce:sauce soup:soup bread:bread dessert:platedsweet "
+                "canapes:canape cheese:cheese fruit:berrycompote coffee:coffee wine:wine",
+    "templates": "tech-card-template:t-yield food-cost-calculator:t-cost fridge-freezer-temperature-log:fridge cooling-log:t-shelf allergen-matrix:dietplate order-sheet:canteen",
+    "articles": "food-cost-menu-price:t-cost gross-net-weight-order:t-yield cooling-cooked-food-safely:t-shelf core-temperatures-meat-poultry-fish:t-doneness brine-cure-salt-percentage:t-salt temper-chocolate-on-marble:choco "
+                "water-biscuits-crackers-for-cheese:board beurre-noisette-brown-butter:pan laminated-dough-croissant-puff-pastry:t-pastry",
+    "reference": "laminated:t-pastry spherification:quenelle",
+}
+SUBJECT_PIC = {k: dict(x.split(":") for x in v.split()) for k, v in SUBJECT_PIC.items()}
+PAGE_PIC = {"/ingredient/": "knife", "/technique/": "pan", "/portions/": "canteen", "/templates/": "t-shelf", "/articles/": "t-ratios", "/meal-prep/how-long-it-keeps/": "t-shelf", "/es/meal-prep/cuanto-dura/": "t-shelf",
+            "/schools/": "chef", "/teams/": "cloche", "/services/": "cloche", "/standard/": "t-yield", "/glossary/": "herb"}
+
+
+def art_src(k, big=False):
+    return f"/img/big/{k}.webp" if big else f"/img/tool/{k[2:]}.webp" if k.startswith("t-") else f"/img/dish/{k}.webp"
+
+
+def small_pic(k, size=64):
+    return f'<img src="{art_src(k)}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async">'
+
+
+def page_pic(path, alts=None):
+    """The drawing for the page at this address, or None. Pages in Spanish and German take the one of their English page."""
+    for u in (path, (alts or {}).get("en", "")):
+        if u in PAGE_PIC: return PAGE_PIC[u]
+        p = u.strip("/").split("/")
+        if len(p) == 2 and p[0] in SUBJECT_PIC:
+            k = p[1].removesuffix("-per-person") if p[0] == "portions" else p[1]
+            if k in SUBJECT_PIC[p[0]]: return SUBJECT_PIC[p[0]][k]
+
+
+_HEAD = re.compile(r'^((?:<article class="art">)?)((?:<p class="crumb">.*?</p>)?<h1[^>]*>.*?</h1>(?:\s*<p class="lead">.*?</p>)?)', re.S)
+
+
+def with_pic(path, alts, body):
+    """Puts the drawing beside the title, the crumbs and the first lines."""
+    k = page_pic(path, alts)
+    if not k: return body
+    m = re.match(r'((?:<article class="art">)?)(<p class="crumb">.*?</p>)(<article class="art">)?', body, re.S)
+    art = ""
+    if m and m[3]: body, art = m[2] + body[m.end():], m[3]
+    return _HEAD.sub(lambda g: f'<div class="mhd sbj"><img src="{art_src(k, True)}" alt="" width="240" height="240" fetchpriority="low" decoding="async"><div>{g[2]}</div></div>{art or g[1]}', body, count=1)

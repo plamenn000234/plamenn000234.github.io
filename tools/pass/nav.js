@@ -59,9 +59,9 @@
   // 3. search: tech cards, home recipes, weeks, calculators and articles in one list; "/" or Ctrl+K opens it
   var sd, si, so, idx = null, xs = [], busy = 0;
   var SEEN = "tq-seen", seen = (get(SEEN) || []).filter(function (x) { return x && x[2] == lang; });
-  function row(href, name, sub, mark) { return '<li><a href="' + href + '">' + (mark ? '<span class="hsk">' + esc(mark) + "</span>" : "") + "<b>" + esc(name) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</a></li>"; }
+  function row(href, name, sub, mark, pic) { return '<li><a href="' + href + '">' + (pic || "") + "<b>" + esc(name) + "</b>" + (mark ? '<small class="hsk">' + esc(mark) + "</small>" : sub ? "<small>" + esc(sub) + "</small>" : "") + "</a></li>"; }
   function idle() {
-    return (seen.length ? '<p class="mh">' + W.seen + "</p><ul>" + seen.slice(0, 6).map(function (x) { return row(x[1], x[0]); }).join("") + "</ul>" : "") +
+    return (seen.length ? '<p class="mh">' + W.seen + "</p><ul>" + seen.slice(0, 6).map(function (x) { return row(x[1], x[0], "", "", x[3] && tqFind.pic({ i: x[3] })); }).join("") + "</ul>" : "") +
       '<p class="mh">' + W.start + '</p><ul class="sq">' + W.tries.map(function (t) { return '<li><button type="button">' + esc(t) + "</button></li>"; }).join("") + "</ul>" +
       '<p class="mh">' + W.go + "</p><ul>" + W.links.map(function (x) { return row(x[1], x[0], x[2]); }).join("") + "</ul>";
   }
@@ -78,7 +78,7 @@
     if (!idx) { so.innerHTML = '<p class="none">…</p>'; load(); return; }
     var z = tqFind(q, idx, xs, 6, 30);
     if (!z.ex.length && !z.hit.length) { so.innerHTML = '<p class="none">' + esc(hs.dataset.none) + '</p><p class="mh">' + W.go + "</p><ul>" + W.links.map(function (x) { return row(x[1], x[0], x[2]); }).join("") + "</ul>"; return; }
-    so.innerHTML = (z.said ? '<p class="none">' + esc(z.said) + "</p>" : "") + "<ul>" + z.ex.map(function (x) { return row(x[2], x[0], "", x[1]); }).join("") + z.hit.map(function (x) { return row(x[2], x[0], x[3] + (x[4] ? ", " + x[4] + " kcal" : "")); }).join("") + "</ul>" +
+    so.innerHTML = (z.said ? '<p class="none">' + esc(z.said) + "</p>" : "") + "<ul>" + z.ex.map(function (x) { return row(x[2], x[0], "", x[1], tqFind.pic(x)); }).join("") + z.hit.map(function (x) { return row(x[2], x[0], x[3] + (x[4] ? ", " + x[4] + " kcal" : ""), "", tqFind.pic(x)); }).join("") + "</ul>" +
       (z.tot > 30 && W.all ? '<p class="sa"><a href="/search/?q=' + encodeURIComponent(si.value.trim()) + '">' + W.all.replace("{n}", z.tot.toLocaleString(lang)) + "</a></p>" : "");
     so.scrollTop = 0;
   }
@@ -135,7 +135,7 @@
     if (es) { nf.lang = "es"; nf.querySelector("h1").textContent = "Esta página no existe"; nf.querySelector(".lead").innerHTML = 'Prueba con las <a href="/es/recetas/">fichas técnicas</a>, las <a href="/es/herramientas/">calculadoras</a> o el <a href="/es/">inicio</a>.'; }
     if (words.length > 2) fetch(es ? hs.dataset.src.replace("/q.json", "/q-es.json").replace(/\?.*/, "") : hs.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
       var z = tqFind.load(j); z = tqFind(words, z[0], z[1], 3, 6);
-      var l = z.ex.map(function (x) { return row(x[2], x[0], "", x[1]); }).concat(z.hit.map(function (x) { return row(x[2], x[0], x[3]); })).slice(0, 6);
+      var l = z.ex.map(function (x) { return row(x[2], x[0], "", x[1], tqFind.pic(x)); }).concat(z.hit.map(function (x) { return row(x[2], x[0], x[3], "", tqFind.pic(x)); })).slice(0, 6);
       if (l.length) { say.innerHTML = "<h2>" + (es ? "Quizá buscabas" : "Were you looking for") + "</h2><ul>" + l.join("") + "</ul>"; say.hidden = false; }
     }).catch(function () {});
   }
@@ -143,7 +143,8 @@
   // 5. the last recipes opened on this phone or computer: kept in the browser only, shown in the empty search
   var h1 = D.querySelector("main h1");
   if (h1 && /\/(r|recipes|recetas|meal-prep|52-weeks|52-semanas)\/[^/]+\/$/.test(location.pathname)) {
-    var me = [h1.textContent.trim(), location.pathname, lang];
+    var me = [h1.textContent.trim(), location.pathname, lang], im = D.querySelector('main img[src^="/img/big/"],main img[src^="/img/dish/"]');
+    if (im) me.push(im.getAttribute("src").replace(/.*\/|\.webp.*/g, ""));
     put(SEEN, [me].concat((get(SEEN) || []).filter(function (x) { return x && x[1] != me[1]; })).slice(0, 12));
   }
 

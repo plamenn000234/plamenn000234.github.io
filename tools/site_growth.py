@@ -10,6 +10,8 @@
 """
 import json, os, re, shutil
 
+from site_look import SUBJECT_PIC, art_src, small_pic
+
 GUESTS = [10, 20, 30, 50, 75, 100, 150, 200, 250, 300, 400, 500]
 
 # Per guest, as bought for meat and fish (raw, boneless unless said), dry weight for rice and pasta.
@@ -215,7 +217,7 @@ def build(ctx):
         urls.append(u)
     page("/ingredient/", "Tech cards by main ingredient | Toquebook", "Find professional tech cards by main ingredient: beef, chicken, fish, shellfish, vegetables, rice, pasta, cheese, chocolate and more.",
          '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by main ingredient</h1><p class="lead">Every card where the ingredient carries the dish, grouped by collection.</p>'
-         + '<div class="tq">' + "".join(f'<a class="card" href="{hub_url[s]}"><b>{e(t)}</b><br><small class="note">{len(hub_cards[s]):,} cards</small></a>' for s, t, *_x in HUBS if s in hub_cards) + "</div>"
+         + '<ul class="dsh sbl">' + "".join(f'<li><a href="{hub_url[s]}">{small_pic(SUBJECT_PIC["ingredient"][s])}<span><b>{e(t)}</b><small>{len(hub_cards[s]):,} cards</small></span></a></li>' for s, t, *_x in HUBS if s in hub_cards) + "</ul>"
          + '<p><a href="/technique/">Tech cards by technique</a></p>' + CSS, None, "en")
     urls.append("/ingredient/")
 
@@ -235,7 +237,7 @@ def build(ctx):
         urls.append(u)
     page("/technique/", "Tech cards by technique | Toquebook", "Professional tech cards by cooking technique: sous-vide, braising, confit, smoking, curing, fermentation, pickling, poaching, frying, grilling and bread.",
          '<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Tech cards by technique</h1><p class="lead">Cards grouped by the technique in their method.</p>'
-         + '<div class="tq">' + "".join(f'<a class="card" href="/technique/{s}/"><b>{e(t)}</b><br><small class="note">{tech_n[s]:,} cards</small></a>' for s, t, *_x in TECHNIQUES if s in tech_n) + "</div>"
+         + '<ul class="dsh sbl">' + "".join(f'<li><a href="/technique/{s}/">{small_pic(SUBJECT_PIC["technique"][s])}<span><b>{e(t)}</b><small>{tech_n[s]:,} cards</small></span></a></li>' for s, t, *_x in TECHNIQUES if s in tech_n) + "</ul>"
          + '<p><a href="/ingredient/">Tech cards by main ingredient</a></p>' + CSS, None, "en")
     urls.append("/technique/")
 
@@ -263,7 +265,7 @@ def build(ctx):
                 f'<h2>Other quantities</h2><p class="gl">{" ".join(f"<a href=/portions/{s}-per-person/>{e(n)}</a>" for s, n, *_x in PORTIONS if s != slug)}</p><script src="/pt.js" defer></script>')
         page(u, f"{how} {name.lower()} per person: chart for 10 to 500 guests | Toquebook", f"{lead} Quantities for 10 to 500 guests, chef notes and tech cards that scale to your number.", body + CSS, ld, "en")
         urls.append(u)
-        all_rows += (f'<tr><td><a href="{u}">{e(name)}</a></td><td class="num">{per(va, unit)}<br><small class="note">{e(la)}</small></td><td class="num">{per(vb, unit)}<br><small class="note">{e(lb)}</small></td>'
+        all_rows += (f'<tr><td><a href="{u}">{small_pic(SUBJECT_PIC["portions"][slug], 44)}{e(name)}</a></td><td class="num">{per(va, unit)}<br><small class="note">{e(la)}</small></td><td class="num">{per(vb, unit)}<br><small class="note">{e(lb)}</small></td>'
                      f'<td class="num"><span data-pp="{va}" data-u="{unit}">{fmt(100 * va, unit)}</span></td><td class="num"><span data-pp="{vb}" data-u="{unit}">{fmt(100 * vb, unit)}</span></td></tr>')
     page("/portions/", "Food quantities per person: catering chart for 10 to 500 guests | Toquebook",
          "How much meat, fish, potatoes, rice, pasta, vegetables, sauce, bread, dessert, canapés, coffee and wine per guest, plated and buffet. Type your guest count and every number follows.",
@@ -292,10 +294,10 @@ def build(ctx):
                 f'<h2>Other templates</h2><ul class="list">{"".join(f"<li><a href=/templates/{o[chr(115) + chr(108) + chr(117) + chr(103)]}/>{e(o[chr(104) + chr(49)])}</a></li>" for o in meta if o is not T)}</ul>')
         page(u, T["title"], T["desc"], body + CSS, {"@context": "https://schema.org", "@type": "DigitalDocument", "name": T["h1"], "description": T["desc"], "isAccessibleForFree": True, "url": "https://toquebook.app" + u, "publisher": {"@type": "Organization", "name": "Toquebook"}}, "en")
         urls.append(u)
-        tcards += f'<div class="card"><h2><a href="{u}">{e(T["h1"])}</a></h2><p>{e(T["lead"])}</p><p class="note">{" and ".join("Excel" if f.endswith(".xlsx") else "PDF" for f in T["files"])}</p></div>'
+        tcards += f'<li><img src="{art_src(SUBJECT_PIC["templates"][T["slug"]], True)}" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h2><a href="{u}">{e(re.sub(" [(](Excel|PDF).*[)]$", "", T["h1"]))}</a></h2><p>{e(T["lead"])}</p><p class="note">{" and ".join("Excel" if f.endswith(".xlsx") else "PDF" for f in T["files"])}</p></div></li>'
     page("/templates/", "Free kitchen templates: tech card, food cost, HACCP logs, allergen matrix | Toquebook",
          "Free Excel and PDF templates for professional kitchens: tech card with scaling, food cost calculator, fridge and freezer temperature log, cooling log, 14-allergen matrix and an order sheet.",
-         f'<h1>Free kitchen templates</h1><p class="lead">Excel and PDF files a kitchen uses every day. Download, print, change them: no sign-up.</p><div class="tq">{tcards}</div>' + CSS, None, "en")
+         f'<h1>Free kitchen templates</h1><p class="lead">Excel and PDF files a kitchen uses every day. Download, print, change them: no sign-up.</p><ul class="evs">{tcards}</ul>' + CSS, None, "en")
     urls.append("/templates/")
 
     # ---------- item 4: FAQ for search and AI answers ----------

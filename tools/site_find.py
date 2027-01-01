@@ -285,8 +285,17 @@ def plain(name):  # the same as F.slug in tools/pass/find.js
     return re.sub("[^a-z0-9]+", "-", t).strip("-")
 
 
-def build(out, weeks, lessons):
-    """Runs after all pages are written. weeks = {set address: [week numbers]}, lessons = [(title, address, words)]."""
+def build(out, weeks, lessons, cards):
+    """Runs after all pages are written. weeks = {set address: [week numbers]}, lessons = [(title, address, words)],
+    cards = {address of a tech card: (its drawing, its place: the dishes people look for first)}."""
+    arts = {}
+    def art(u):  # the first drawing of a page; a lesson has the one of its module
+        u = u.split("#")[0].split("?")[0]
+        if u not in arts:
+            f = os.path.join(out, u.strip("/"), "index.html"); f = f if os.path.isfile(f) else os.path.join(out, u.strip("/") + ".html")
+            m = re.search(r'/img/(?:dish|tool|big)/([\w-]+)\.webp', open(f, encoding="utf-8").read().partition("<main")[2].partition("</main>")[0]) if os.path.isfile(f) else None
+            arts[u] = "" if not m else m[1] if "/tool/" not in m[0] else "t-" + m[1]
+        return arts[u]
     def h1(u):
         t = open(os.path.join(out, u.strip("/"), "index.html"), encoding="utf-8").read()
         return html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S).group(1))).strip()
@@ -310,6 +319,13 @@ def build(out, weeks, lessons):
         p = os.path.join(out, fn); j = json.load(open(p, encoding="utf-8"))
         j["x"] += more; j["s"] = tabs
         if fn == "q.json": j["de"] = de
+        # the dishes people ask for come first, and "i" picks the drawing of each row from the list "d"
+        j["r"].sort(key=lambda x: cards[j["p"] + x[2] + "/"][1])
+        names, seen = [], {}
+        def pic(k):
+            if k not in seen: seen[k] = len(names); names.append(k)
+            return seen[k]
+        for x in j["r"]: x.append(pic(cards[j["p"] + x[2] + "/"][0]))
         # nine addresses out of ten are the name and eight letters: only the letters travel, find.js puts the name back (a sixth of the file)
         for x in j["r"]:
             head, _, tail = x[2].rpartition("-")
@@ -318,6 +334,8 @@ def build(out, weeks, lessons):
             extra = [KEYS.get(x[2], "")] + [f"week {w} semana {w}" for w in weeks.get(x[2], [])]
             used.add(x[2]); extra = " ".join(filter(None, extra))
             if extra: x[3:] = [((x[3] + " ") if len(x) > 3 else "") + extra]
+            if art(x[2]): x[len(x):] = [""] * (4 - len(x)) + [pic(art(x[2]))]
+        j["d"] = names
         open(p, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
     gone = sorted(set(KEYS) - used)
     if gone: raise SystemExit(f"site_find.py KEYS: no such page in the search: {gone}")
