@@ -714,7 +714,7 @@ TOOL_HEAD = {"en": ("Free kitchen calculators for chefs", "Food cost, trim loss,
 SYL_HEAD = {"en": ("Syllabus map", "Where the topics of each unit are taught in Toquebook. Toquebook is not accredited by City & Guilds, Skills England or the French Ministry of Education: the map is a study and planning aid and does not replace the official specification or its assessments.", "Unit", "Topic", "Toquebook modules", "Partly covered"),
             "es": ("Mapa de programas", "Dónde se enseñan en Toquebook los temas de cada unidad (en inglés). Toquebook no está acreditado por City & Guilds, Skills England ni el Ministerio de Educación francés: el mapa es una ayuda para estudiar y planificar y no sustituye al programa oficial ni a sus evaluaciones.", "Unidad", "Tema", "Módulos de Toquebook", "Parcialmente"),
             "de": ("Lehrplan-Abgleich", "Wo die Themen jeder Einheit in Toquebook behandelt werden (auf Englisch). Toquebook ist nicht von City & Guilds, Skills England oder dem französischen Bildungsministerium akkreditiert: der Abgleich ist eine Lern- und Planungshilfe und ersetzt nicht den offiziellen Lehrplan oder seine Prüfungen.", "Einheit", "Thema", "Toquebook-Module", "Teilweise")}
-PROG_LINK = {"en": "The full course programme →", "es": "Programa completo del curso (EN) →", "de": "Der ganze Lehrplan (EN) →"}
+PROG_LINK = {"en": "The full course programme", "es": "Programa completo del curso (EN)", "de": "Der ganze Lehrplan (EN)"}
 TOOL_FOR_LESSON = {"cost": "cost", "yield": "yield", "salt": "salt", "doneness": "done"}
 LESSON_TOOL = {"yield-method": "yield", "salt-tables": "salt", "grill-doneness": "done", "buffet-salt": "salt", "laminated": "lam", "blast-chiller": "cool", "hold-regen": "cool",
                "bakers-percent": "bak", "preferments": "bak", "enriched-doughs": "bak", "flatbreads-pizza": "bak", "bread-faults": "bak"}
@@ -891,14 +891,14 @@ def build(ctx):
     ref_at = {}
     def ref_tables(x, h):
         tabs = ""
-        for tb in x["tb"]:
+        for tb in x.get("tb") or []:
             th = "".join(f"<th>{e(c)}</th>" for c in tb["h"])
             trs = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in tb["r"])
             tabs += f'<{h}>{e(tb["c"])}</{h}><div class="tw"><table class="rt"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
         mist = (f"<{h}>Common mistakes</{h}><ul>" + "".join(f"<li>{e(z)}</li>" for z in x["x"]) + "</ul>") if x.get("x") else ""
         tk = LESSON_TOOL.get(x["id"]) or TOOL_FOR_LESSON.get(x.get("tool") or "")
         tool = f'<p><a class="btn" href="{calc_url[tk]["en"]}">Calculator: {C_TXT[tk]["en"]["h1"].split(":")[0]}</a></p>' if tk else ""
-        return f'<div class="lt2"><div>{tabs}</div><div>{mist}{tool}</div></div>'
+        return f'<div class="lt2"><div>{tabs}</div><div>{mist}{tool}</div></div>' if tabs else f'<div>{mist}{tool}</div>'
     def lesson_text(x, h, opened=False):
         """The lesson itself under its tables: what to know, why it works, the steps, one example in numbers, what to check, a task at the station."""
         li = lambda a: "".join(f"<li>{e(z)}</li>" for z in a)
@@ -917,14 +917,14 @@ def build(ctx):
     gslug = lambda m: re.sub(r"[^a-z0-9]+", "-", m["t"].lower().replace("&", "and")).strip("-")
     level_of = {i: lv["t"].split(" · ")[-1].lower() for lv in learn.get("lv") or [] for i in lv["m"]}
     for m in learn["mods"]:
-        ls = [x for x in m["L"] if x.get("tb")]
-        if not ls: continue
+        ls = m["L"]
+        if not any(x.get("tb") for x in ls): continue
         gs = gslug(m)
         assert gs not in lesson_ids, f"guide address {gs} is also a lesson id"
         gu = f"/reference/{gs}/"
         secs, toc = "", ""
         for x in ls:
-            caps = ", ".join(tb["c"] for tb in x["tb"])
+            caps = ", ".join(tb["c"] for tb in x.get("tb") or [])
             if x["id"] in REF_KEEP:
                 u = f'/reference/{x["id"]}/'
                 page(u, f'{x["t"]}: {caps} | Toquebook', f'{x["k"]} Reference tables for professional cooks: {caps}.'[:300],
@@ -955,8 +955,8 @@ def build(ctx):
              f'<nav class="wbar np" aria-label="On this page">{toc}</nav>{secs}{quiz}{step}'
              f'<div class="cta"><h2>Learn it at your station</h2><p>In the app the lessons work offline, the questions you miss come back, and the test gives you a certificate. Free, no account.</p>{buttons(learn="m-" + m["id"])}</div><script src="/quiz.js" defer></script>', mld)
         urls.append(gu)
-        items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls)
-        idx += f'<section class="tfs"><details class="lmod"{"" if idx else " open"}><summary>{mod_pic(m)}<h2>{e(m["t"])}</h2><span class="note">{len(ls)} table{"" if len(ls) == 1 else "s"}</span></summary><ul><li><a href="{gu}"><b>The whole module on one page</b><small>Tables and lessons, to read or print</small></a></li>{items}</ul></details></section>'
+        items = "".join(f'<li><a href="{ref_at[x["id"]]}">{e(x["t"])}<small>{e(", ".join(tb["c"] for tb in x["tb"]))}</small></a></li>' for x in ls if x.get("tb"))
+        idx += f'<section class="tfs"><details class="lmod"{"" if idx else " open"}><summary>{mod_pic(m)}<h2>{e(m["t"])}</h2><span class="note">{sum(len(x.get("tb") or []) for x in ls)} tables</span></summary><ul><li><a href="{gu}"><b>The whole module on one page</b><small>Tables and lessons, to read or print</small></a></li>{items}</ul></details></section>'
     page("/reference/", "Reference tables for professional cooks | Toquebook", "Kitchen reference tables from the Toquebook lessons: doneness, yields, salting and brines, ratios, cooling, storage, allergens, pastry, bread and more.",
          f'<h1>Reference tables for professional cooks</h1><p class="lead">The tables from the Toquebook lessons: temperatures, yields, ratios, salting, storage and service standards.</p><input class="cf tf" type="search" placeholder="{FILT["en"][1]}" aria-label="{FILT["en"][1]}"><div data-tf>{idx}</div>')
     urls.append("/reference/")
