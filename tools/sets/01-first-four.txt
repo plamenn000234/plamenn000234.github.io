@@ -86,7 +86,7 @@
 400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
 240 | 1 can d | 5 | Kidney beans | Alubias rojas | kidney beans, cooked
 100 | 100 ml | 7 | Beef stock | Caldo de carne
-5 | 1 square | 5 | Dark chocolate | Chocolate negro
+5 | 1 square | 5 | Dark chocolate | Chocolate negro | dark chocolate +6
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 9 | 1½ tsp p | 6 | Salt | Sal
 > 10+0 1,14 | Brown the mince in the hot oil in two batches. Pour off extra fat. | Dora la carne picada en el aceite caliente en dos tandas. Retira la grasa sobrante.
@@ -112,7 +112,7 @@
 20 | | 2 | Parmesan, grated | Parmesano rallado | parmesan
 0.3 | 1 pinch p | 6 | Nutmeg | Nuez moscada
 150 | | 3 | Spinach | Espinacas
-100 | | 5 | Dried lasagne sheets | Placas de lasaña secas | lasagne sheets, dried
+100 | | 5 | Dried lasagne sheets | Placas de lasaña secas | lasagne sheets, dried +3
 6 | 1 tsp p | 6 | Salt | Sal
 > 8+0 1 | Brown the mince in a non-stick pan without oil. | Dora la carne picada en una sartén antiadherente sin aceite.
 > 7+6 2,3,4,5 | Dice the onion, carrot, celery and garlic small. Add them and cook for 6 minutes. | Pica fino la cebolla, la zanahoria, el apio y el ajo. Añádelos y cocina 6 minutos.
