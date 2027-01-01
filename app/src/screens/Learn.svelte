@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, tp, nf, tf, dloc } from "../core/i18n.svelte";
+  import { t as tx, tp, nf, tf, dloc, lang } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
   import Icon from "../ui/Icon.svelte";
   // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
@@ -45,7 +45,7 @@
     {@const gm = gamesOn()}
     <section class="ticket prog">
       <p class="serial"><span>{tx("Training record")}</span><span>{nPass}/{LD.mods.length} {tx("tests")}</span></p>
-      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} {tx("of")} {all} {tx("lessons")}</h2></div>{#if next}<Dish kind="" art={lessonArt(next.id)} size={72} />{/if}</div>
+      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} {tx("of")} {all} {tx("lessons")}</h2>{#if lang.v === "es"}<p class="en">{tx("The lessons are in English; the glossary is in Spanish too.")}</p>{/if}</div>{#if next}<Dish kind="" art={lessonArt(next.id)} size={72} />{/if}</div>
       <!-- the modules as one bar of segments, each filled by its lessons done (replaces the stock photo, frontend-design 09.12) -->
       <div class="mbar" aria-hidden="true" style="--n:{LD.mods.length}">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
@@ -84,8 +84,8 @@
               <li class:here={cur === m} class:full={!!q?.pass}>
                 <a class="mh press" href="#m-{m.id}">
                   <span class="mic"><Dish kind="" art={moduleArt(m.id)} size={52} />{#if q?.pass}<span class="ck"><Icon name="check" size={13} /></span>{/if}</span>
-                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small><span class="num">{String(m.n).padStart(2, "0")}</span>{" · "}{k} {tx("of")} {m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
-                    <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
+                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small><span class="num">{String(m.n).padStart(2, "0")}</span>{" · "}{#if k}{k} {tx("of")} {/if}{m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
+                    {#if k}<span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span>{/if}</span>
                   <Icon name="fwd" size={16} />
                 </a>
               </li>
@@ -156,8 +156,9 @@
   .xp { font-size: 13.5px; color: var(--hero-muted); } .xp b { font: 700 28px var(--f-num); color: var(--hero-ink); letter-spacing: -.02em; } .xp .fire { color: #FF9A5C; font-weight: 600; }
   .ladder { display: flex; justify-content: space-between; font-size: 12px; color: #D3D8DE; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); margin-top: -6px; } .ladder .on { color: #FF9A5C; font-weight: 700; }
   .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .gm { display: grid; gap: 10px; padding: 14px; color: var(--ink); }
-  .gi { width: 56px; height: 56px; border-radius: var(--r); background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
+  .en { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .gm { display: grid; align-content: start; gap: 10px; padding: 14px; color: var(--ink); }
+  .gi { width: max-content; min-width: 56px; padding: 0 9px; height: 56px; border-radius: var(--r); background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
   .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gm .gi small { font-size: 12px; color: #C3C9D1; margin-top: 2px; }
   .gm > span:last-child { display: grid; gap: 2px; } .gm b { font: 600 15px var(--f-display); } .gm small { font-size: 12.5px; color: var(--muted); }
   .bdg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 10px; color: var(--ink); }

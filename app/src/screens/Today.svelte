@@ -85,7 +85,6 @@
   // so a new cook sees the tour, then the library, then this question, not all three at once (analysis 14.12, item 6)
   const statsAsk = $derived(!cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
   async function doInstall() { const ok = await install(); installDone(); instShow = false; if (ok) toast.show(tx("Toquebook is on your home screen")); }
-  const last = $derived(rec[0]);
   // one line under the greeting with what matters right now (frontend-design 09.12): checks due, today's guests, running timers
   const status = $derived([
     nDue ? nDue + " " + tx(nDue > 1 ? "temperature checks due" : "temperature check due") : "",
@@ -152,21 +151,15 @@
     {#if !toolFavs.v.length}<p class="note hint">{tx("Pin the tools you use most: open a tool and tap “Pin to Today”.")}</p>{/if}
   </section>
 
-  {#if last || lessonsDone}<section class="sec"><div class="sec-h"><h2>{tx("Continue")}</h2></div>
-    <div class="list group cont">
-      {#if last}<a class="cr" href="#r-{last.id}"><Dish kind={dishPic(last)} size={44} /><span><b>{last.t}</b><small>{tx("Last opened ·")} {tx(D.folders[last.f][0])}</small></span><Icon name="fwd" size={16} /></a>{/if}
-      {#if lessonsDone}<a class="cr" href="#learn"><span class="ci"><Icon name="cap" size={22} /></span><span><b>{tx("Learn")}</b><small>{lessonsDone} {tx("of")} {LEARN_N.lessons} {tx("lessons done")}</small></span><Icon name="fwd" size={16} /></a>{/if}
-    </div></section>{/if}
-
-  {#if rec.length > 1}
+  {#if rec.length}
     <section class="sec"><div class="sec-h"><h2>{tx("Recently opened")}</h2><a href="#recipes">{tx("Recipes")}</a></div>
       <div class="car">{#each rec as r (r!.id)}<a class="rc card press" href="#r-{r!.id}"><Dish kind={dishPic(r!)} size={88} /><b>{rt(r!)}</b><small>{tx(D.folders[r!.f][0])}</small></a>{/each}</div></section>
   {/if}
 
   <section class="sec two">
     {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={dishPic(fr)} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{rt(fr)}</b><small>{rs(fr) || tx(D.folders[fr.f][0])}</small></span></a>{/if}
-    {#if !lessonsDone}<a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small><b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small></span></a>{/if}
-    {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx("saved recipe")}{nFav === 1 ? "" : "s"}</b></span></a>{/if}
+    <a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small>{#if lessonsDone}<b>{lessonsDone} {tx("of")} {LEARN_N.lessons} {tx("lessons done")}</b><small>{tx("Go on where you stopped")}</small>{:else}<b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small>{/if}</span></a>
+    {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx(nFav === 1 ? "saved recipe" : "saved recipes")}</b></span></a>{/if}
   </section>
   <section class="sec"><ReportProblem from="today" card /></section>
   </div></div>
@@ -228,10 +221,6 @@
   .go2 { display: inline-flex; align-items: center; padding: 9px 15px; border-radius: var(--r-c); border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent); color: var(--hero-ink); font-size: 14px; font-weight: 600; }
   .wkt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 16px 0 14px; color: var(--ink); } .wkt > :global(svg:last-child) { color: var(--muted); flex: none; }
   .wx { flex: 1; min-width: 0; display: grid; gap: 1px; } .wx b { font: 600 16px var(--f-display); } .wx small { font-size: 13px; color: var(--muted); line-height: 1.4; } .wx i { font-style: normal; color: var(--ink); }
-  .cont .cr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); }
-  .cr > span:not(.ci) { flex: 1; min-width: 0; display: grid; } .cr b { font: 600 15px var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cr small { font-size: 12.5px; color: var(--muted); }
-  .ci { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); color: var(--ink-2); flex: none; }
-  .cr > :global(svg:last-child) { color: var(--muted); flex: none; }
   .go { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: var(--r-c); background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600; min-height: 46px; }
   .fi { width: 72px; height: 72px; border-radius: var(--r); background: var(--sunk); display: grid; place-items: center; flex: none; }
   .tools { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; }
