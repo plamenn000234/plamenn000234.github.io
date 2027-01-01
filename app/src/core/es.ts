@@ -2505,7 +2505,7 @@ export const ES: Record<string, string> = {
 "Everything is in the basket": "Todo está en la cesta",
 "In the basket": "En la cesta",
 "Also buy": "Compra también",
-"Milk, coffee": "Leche, café",
+"Add milk, coffee…": "Añade leche, café…",
 "Tap what has run out. It goes on the list.": "Toca lo que se ha acabado y pasa a la lista.",
 "Remove from the list": "Quitar de la lista",
 "Changed for you": "Cambiado para ti",
