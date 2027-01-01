@@ -36,7 +36,7 @@
           </div></li>{/each}</ol>
         <div class="foot"><Button icon="today" onclick={start}>{tx("New round")}</Button><Button kind="pri" href="#learn">{tx("Done")}</Button></div>
       {:else}
-        <Empty art="book" title={tx("Nothing to repeat")}>{tx("Wrong answers from tests and the card of the day appear here.")}</Empty>
+        <Empty art="diary" title={tx("Nothing to repeat")}>{tx("Wrong answers from tests and the card of the day appear here.")}</Empty>
       {/if}
     {/if}
   </LearnLoad>

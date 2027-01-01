@@ -46,7 +46,7 @@
 <LearnLoad lesson={id}>
   {@const e = LD.byL.get(id)}
   <div class="page">
-    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty title={tx("This lesson is not on the menu")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
+    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty art="search" title={tx("This lesson is not on the menu")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const m = e.m}{@const l = e.l}{@const nx = m.L[e.li + 1]}{@const pv = m.L[e.li - 1]}{@const dn = !!LP.v.done[l.id]}{@const lr = lessonRecipes(l)}{@const tool = l.tool ? TOOLS.find((t) => t.id === l.tool) : null}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>

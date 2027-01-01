@@ -29,7 +29,7 @@
   });
 </script>
 <div class="page">
-  {#if !t}<Empty title={tx("This tool is not on the line")}><a href="#tools">{tx("All tools")}</a></Empty>
+  {#if !t}<Empty art="search" title={tx("This tool is not on the line")}><a href="#tools">{tx("All tools")}</a></Empty>
   {:else}
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : tx("Tools")}</a>
     <header class="hd">

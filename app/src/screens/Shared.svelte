@@ -35,7 +35,7 @@
       <p class="note">{tx("Sent by a cook, not checked by Toquebook. Check allergens and food safety before you cook it for guests.")}</p>
     </section>
   {:else if loading}<p class="note">{tx("Loading…")}</p>
-  {:else}<Empty title={tx("Recipe not found")}>{err} {tx("The link may be wrong, or the cook removed the card.")}</Empty>{/if}
+  {:else}<Empty art="search" title={tx("Recipe not found")}>{err} {tx("The link may be wrong, or the cook removed the card.")}</Empty>{/if}
 </div>
 <style>
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }

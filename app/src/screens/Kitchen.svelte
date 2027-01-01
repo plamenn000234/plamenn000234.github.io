@@ -65,7 +65,7 @@
 
   {#if tab === 0}
     {#if !o.lines.length}
-      <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button icon="shuffle" href="#menu-idea">{tx("Suggest a menu")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
+      <Empty art="ticket" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button icon="shuffle" href="#menu-idea">{tx("Suggest a menu")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
     {:else}
       <nav class="steps" aria-label={tx("Event steps")}>{#each STEPS as [id, name], i}<button onclick={() => goStep(id)}><i>{i + 1}</i>{tx(name)}</button>{/each}</nav>
       <div class="kcols"><div class="kl">
@@ -155,7 +155,7 @@
       {:else}<p class="note">{tx("Save an order to keep it here.")}</p>{/if}</section>
     <section class="sec"><div class="sec-h"><h2>{tx("Menus")}</h2><small class="muted">{menus.length}</small></div>
       {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show(tf("New order from menu: {0}", s.name)); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label={tf("Delete menu {0}", s.name)} onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
-      {:else}<Empty art="menu" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
+      {:else}<Empty art="prep" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
   {/if}
   <section class="sec lks">
     <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>

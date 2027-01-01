@@ -65,7 +65,7 @@
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   <div class="head"><h1>{tx("Stock on hand")}</h1></div>
   {#if !v.on}
-    <Empty title={tx("Stock is off")}>{tx("What is on the shelf, what was written off and why. You can turn it off again in Settings.")}<div class="ea"><Button kind="pri" onclick={() => { S.v.on = true; S.save(); }}>{tx("Turn on")}</Button></div></Empty>
+    <Empty art="stock" title={tx("Stock is off")}>{tx("What is on the shelf, what was written off and why. You can turn it off again in Settings.")}<div class="ea"><Button kind="pri" onclick={() => { S.v.on = true; S.save(); }}>{tx("Turn on")}</Button></div></Empty>
   {:else}
   <div class="top">
     <label class="tf by"><span>{tx("Your name")}</span><input bind:value={S.v.by} placeholder={tx("Name or initials")} maxlength="40" onchange={() => S.save()} /></label>

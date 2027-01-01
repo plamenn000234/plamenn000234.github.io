@@ -39,7 +39,7 @@
 <LearnLoad>
   {@const lv = LD.lv.find((x) => x.id === id && x.t)}
   <div class="page">
-    {#if !lv}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty title={tx("Exam not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
+    {#if !lv}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty art="search" title={tx("Exam not found")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const ms = levelMods(lv)}{@const np = ms.filter((m) => passed(m.id)).length}{@const r = examRes(lv.id)}{@const s = rev >= 0 && EX[lv.id] ? { ...EX[lv.id], rev } : undefined}
       <a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a>

@@ -68,7 +68,7 @@
 <div class="page">
   <a class="back" href={back}><Icon name="back" size={16} />{u ? u.name : src ? src.t : tx("My recipes")}</a>
   {#if missing}
-    <Empty title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
+    <Empty art="search" title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
   {:else}
     <div class="sub-h"><div><h1>{tx(u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe")}</h1></div></div>
     {#if !u && !fromName}<p class="note imp">{tx("Is the recipe on a web page or in Excel?")} <a href="#import">{tx("Import it")}</a></p>{/if}

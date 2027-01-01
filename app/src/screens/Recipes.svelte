@@ -169,7 +169,7 @@
     </div>
   {/if}
   {#if haveMode}
-    {#if !pantry.v.length}<Empty art="search" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
+    {#if !pantry.v.length}<Empty art="fridge" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
     {:else}
       {#if who.home}<HomeHits picks={pantry.v} note={useText} />{/if}
       <p class="count note">{nf(haves.length)} {tx(haves.length === 1 ? "recipe" : "recipes")} {tx("use your products")}</p>
@@ -186,11 +186,11 @@
       <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} place={place(r)} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
     {:else if onlyFav && !favs.v.length}
-      <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
+      <Empty art="box" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
     {:else if inOwn && !own?.ids.length}
-      <Empty art="fav" title={tx("Nothing in this folder yet")}>{tx("Open a recipe and choose Put in a folder.")}</Empty>
+      <Empty art="box" title={tx("Nothing in this folder yet")}>{tx("Open a recipe and choose Put in a folder.")}</Empty>
     {:else if arg === "c:__mine" && !q.trim() && !R.some((r) => r.f === mineFolder())}
-      <Empty art="fav" title={tx("No recipes of your own yet")}>{tx("Write your first tech card, or bring your cards from Excel.")}</Empty>
+      <Empty art="box" title={tx("No recipes of your own yet")}>{tx("Write your first tech card, or bring your cards from Excel.")}</Empty>
       <div class="more"><a class="btn pri" href="#new"><Icon name="plus" size={16} /><span>{tx("New recipe")}</span></a></div>
     {:else}
       <Empty art="search" title={tx("Nothing found")}>{tx("Try another word or fewer filters.")}</Empty>

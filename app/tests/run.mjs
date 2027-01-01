@@ -1817,10 +1817,10 @@ await test("Fuego: lives on Today, not in cook mode, files load locally, can be 
   assert(await p.locator(".svc").count() === 0, "Service! stays");
   // empty pages: the painted Rive scene (Fuego with the props of that page) instead of the drawing
   await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty .scn.shown", { timeout: 20000 });
-  assert(!(await p.locator(".empty svg.art").count()), "drawing shown next to Fuego");
+  assert(!(await p.locator(".empty img.art").count()), "drawing shown next to Fuego");
   await p.goto(BASE + "#settings-look"); await p.uncheck("label.sw:has-text('Fuego') input");
   await p.goto(BASE + "#today"); await p.waitForSelector(".hero"); assert(await p.locator(".fuego").count() === 0, "Fuego still shown");
-  await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty svg.art");
+  await p.goto(BASE + "#kitchen"); await p.waitForSelector(".empty img.art");
   assert(p.errors.length === 0, p.errors.join("; "));
   // the welcome tour: Fuego in the card, through to the last one
   const t = await page({ fuego: true, tour: true }); await t.goto(BASE); await ready(t);
