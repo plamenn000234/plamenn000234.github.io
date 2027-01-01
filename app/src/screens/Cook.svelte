@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, lang, spoonText, tp, pn, rt } from "../core/i18n.svelte";
+  import { t as tx, tf, lang, spoonText, tp, pn, rt } from "../core/i18n.svelte";
   // Cook mode: one step at a time in large type, the screen stays on, swipe or tap to move, times start timers.
   import { untrack } from "svelte";
   import { win } from "../core/review";
@@ -46,7 +46,7 @@
   // read aloud: the step in the language of the card, then its amounts
   const read = () => {
     const s = steps[i]; if (!s || !d) return;
-    const say: Said[] = [[s.s, isEs(d) ? "es" : "en"]], amounts = s.use.filter((u) => !ticks.has(i + ":" + u.key)).map((u) => nameOf(u) + ", " + fmtG(u.q * f));
+    const say: Said[] = [[s.s, isEs(d) ? "es" : "en"]], amounts = s.use.filter((u) => !ticks.has(i + ":" + u.key) && u.from < 0).map((u) => nameOf(u) + ", " + fmtG(u.q * f));
     if (amounts.length) say.push([amounts.join(". ") + ".", lang.v === "es" ? "es" : "en"]);
     voice.say(say);
   };
@@ -74,7 +74,7 @@
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
 </script>
-{#snippet amount(u: Use)}{@const k = i + ":" + u.key}<li><button aria-pressed={ticks.has(k)} onclick={() => tick(k)}>{#if ticks.has(k)}<Icon name="check" size={16} />{/if}<span>{nameOf(u)}</span><b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b>{#if u.many}<small>{tx("in all")}</small>{/if}</button></li>{/snippet}
+{#snippet amount(u: Use)}{@const k = i + ":" + u.key}<li><button aria-pressed={ticks.has(k)} onclick={() => tick(k)}>{#if ticks.has(k)}<Icon name="check" size={16} />{/if}<span>{nameOf(u)}</span>{#if u.from >= 0}<small>{tf("from step {0}", u.from + 1)}</small>{:else}<b class="num">{fmtG(u.q * f)}{small(u.n, u.q * f)}</b>{#if u.many}<small>{tx("in all")}</small>{/if}{/if}</button></li>{/snippet}
 {#if served}<Service dish={(r && rt(r)) || tx("Recipe")} portions={tp(por(p))} steps={steps.length} mins={Math.round((Date.now() - t0) / 60000)} onclose={exit} onagain={() => { served = false; ticks.clear(); i = 0; }} />{/if}
 <div class="cook" role="dialog" aria-modal="true" aria-label={tx("Cook mode")}>
   <header>

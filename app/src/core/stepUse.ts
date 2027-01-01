@@ -1,8 +1,9 @@
 // Which ingredients a step of the method uses, so cook mode shows their grams beside the words. The cards write the way
 // cooks talk ("season the lamb", "add the oil"), so after the plain names come the usual words for salt, oil, spices and
 // herbs. What no step names is never lost: it stands on the first step of its part as `rest`. Pure, so it is unit-tested.
+import { partsOf } from "./stepPart";
 export type Comp = [name: string, notes: string[], items: [name: string, grams: number | string][], steps: string[]];
-export interface Use { key: string; full: string; n: string; q: number; many: boolean }
+export interface Use { key: string; full: string; n: string; q: number; many: boolean; /** weighed already in this step (counted from 0 over the whole card), -1 = weighed here */ from: number }
 
 const SKIP = new Set("fresh ground whole chopped sliced diced peeled dried unsalted salted minced grated crushed large small medium white black green red yellow brown blue purple pink plain light dark extra virgin cold warm soft hard hot dry with without and the for from cooked raw house dice cubes cube leaf sprig piece pieces cut thin thick fine finely mixed full fat free low style type optional about each per rind skin bone boneless skinless trimmed picked cleaned shredded squeezed drained tinned canned frozen smoked toasted roasted ripe young baby wild long short good strong double single all new old sea baking cooking table".split(" "));
 const stem = (w: string) => w === "peppers" ? w : /(ss|us|is)$/.test(w) || w.length < 4 ? w : /ves$/.test(w) && !/(chive|clove|olive|endive|sieve)s$/.test(w) ? w.replace(/ves$/, "f") : /ies$/.test(w) ? w.replace(/ies$/, "y") : /(o|sh|ch|ss|x)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, "");
@@ -27,6 +28,8 @@ const SAY: [what: RegExp, sure: RegExp, guess?: RegExp][] = [
   [/\b(lemon|lime|orange|berries|raspberr(y|ies)|strawberr(y|ies)|blueberr(y|ies)|mango|pineapple|apple|pear)\b/i, /\bfruits?\b|\bcitrus\b|\bzest\b|\bacid\b|\bberries\b/i, /\bgarnish|\bwedges?\b/i],
   [/\b(gelatine?|agar|pectin|xanthan)\b/i, /\bgelatine?\b|\bbloom\b/i, /\bset\b|\bdissolve\b/i],
 ];
+// these go in little by little without the card saying so: two steps that name the salt are not the same salt
+const STAPLE = /\b(salt|sugar|pepper|oil|butter|water|flour|stock|broth|dashi|wine|cream|milk|cheese|parmesan|pecorino|parmigiano|starch|cornflour|vinegar|juice|eggs?|yolks?|whites?|soy|honey|syrup|parsley|dill|mint|basil|coriander|chives?|oregano|thyme|sesame|sauce|yoghurt|ghee|lard|cocoa|chilli|cinnamon|paprika|breadcrumbs|panko|lemons?|limes?|mayonnaise|glaze)\b/i;
 const ALL = /\b(all|remaining|rest of the|other) (the )?(other |remaining |dry )?(ingredients|products)\b|\beverything\b|\ball (together|in)\b|\bthe rest\b/i;
 
 interface Item { key: string; full: string; n: string; q: number; phrase: string; head: string; mods: string[]; spice: boolean }
@@ -76,8 +79,15 @@ export function cardUses(c: Comp[]): { use: Use[]; rest: Use[] }[][] {
     // "Whisk the dressing" in the part DRESSING is everything the dressing is made of
     const name = words(title.split("·")[0]).filter((w) => w.length > 3 && !SKIP.has(w)), k = ks.find((n) => words(steps[n].text).some((w) => name.includes(w)));
     if (k !== undefined) for (const x of open(list)) at.set(x, [k]);
-    const use = (x: Item): Use => ({ key: x.key, full: x.full, n: x.n, q: x.q, many: at.get(x)!.length > 1 });
-    for (const x of list) for (const n of at.get(x)!) steps[n].to.use.push(use(x));
+    const use = (x: Item): Use => ({ key: x.key, full: x.full, n: x.n, q: x.q, many: at.get(x)!.length > 1, from: -1 });
+    for (const x of list) {
+      // the plates at the end are made from what is in the pot
+      const plate = (n: number) => /^to serve\b/i.test(steps[n].text), ns = [...at.get(x)!].sort((a, b) => a - b).filter((n, k) => !k || !plate(n)), part = partsOf(x.full, ns.map((n) => ({ at: n, text: steps[n].plain })), false), staple = STAPLE.test(x.full);
+      ns.forEach((n, k) => { const y = part[k], u = { ...use(x), many: ns.length > 1 };
+        if (y.f !== null && y.f < 1 && !plate(n)) { u.q = x.q * y.f; u.many = false; } else if (!staple && y.from >= 0) { u.from = y.from; u.many = false; }
+        else if (y.f === null && y.from < 0) u.many = true; else if (!staple && y.f === 1 && part.every((z, j) => j === k || z.from >= 0)) u.many = false;
+        steps[n].to.use.push(u); });
+    }
     steps[ks[0]].to.rest.push(...open(list).map(use));
   }
   return out;

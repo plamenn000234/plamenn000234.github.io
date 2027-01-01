@@ -14,10 +14,12 @@ const VAGUE = new Set("fresh ground whole chopped sliced diced peeled dried plai
 const cut = (s: string) => s.toLowerCase().replace(/[{}]/g, "").replace(/\bfor (children|a mild)[^.]*/g, "").replace(/\b(three|two)[ -](quarters|thirds)\b/g, "$1_$2").replace(/\b(?:a|one) (quarter|third)\b/g, "a_$1").replace(/\bother half\b/g, "other_half").match(/\d+\/\d+|[\p{L}\p{N}_½¼¾⅓⅔]+|[.,;:()]/gu) || [];
 const fr = (w: string): Share => { const x = w.replace(/_/g, " "); for (const [re, v] of FR) if (re.test(x)) return v; return null; };
 /** The share said in front of the word at `j`; `list` = a comma or "and" stands between, so the share may belong to another product. */
-function before(t: string[], j: number): { s: Share; list: boolean } {
+function before(t: string[], j: number, loose: boolean): { s: Share; list: boolean } {
   let list = false;
   for (let k = j - 1; k >= 0 && k > j - 14; k--) {
-    const w = t[k], s = fr(w); if (s !== null) return { s, list };
+    const w = t[k], s = fr(w);
+    // a tech card: "half a boiled egg" is for one plate, "half-cook the rice" is no share; only "half the", "2/3 of the" are
+    if (s !== null) return { s: loose || typeof s !== "number" || t[k + 1] === "of" || t[k + 1] === "the" ? s : null, list };
     if (w === "," || w === "and") { list = true; continue; }
     if (/^(the|its|their|your)$/.test(w)) { const p = t[k - 1] === "of" ? k - 2 : k - 1, q = p >= 0 ? fr(t[p]) : null; return { s: q, list }; }
     if (STOP.test(w) || (w !== "of" && /^\d/.test(w))) return { s: null, list };
@@ -25,22 +27,23 @@ function before(t: string[], j: number): { s: Share; list: boolean } {
   return { s: null, list };
 }
 /** What a step says of a product: a share, "the rest", "some", or null when it names it without a share. `named` = it is named at all. */
-export function shareOf(text: string, name: string): { s: Share; list: boolean; /** first it is named without a share */ plain: boolean; named: boolean; both: boolean } {
+export function shareOf(text: string, name: string, loose = true): { s: Share; list: boolean; /** first it is named without a share */ plain: boolean; named: boolean; both: boolean } {
   const t = cut(text), T = t.map(stem), base = name.toLowerCase().split(/[,(]| or /)[0].split(/[^\p{L}\p{N}]+/u).filter(Boolean), good = base.filter((w) => w.length > 2 && !VAGUE.has(w)).map(stem), all = base.map(stem);
   const run = T.flatMap((_, j) => (all.length > 1 && all.every((w, k) => T[j + k] === w) ? [j] : []));
   let at = run.length ? run : [good[good.length - 1], good[0], all[all.length - 1]].map((w) => T.flatMap((x, j) => (x === w ? [j] : []))).map((a, n) => (n === 1 ? a.filter((j) => !T[j + 1] || all.includes(T[j + 1]) || /^(,|and|or)$/.test(T[j + 1]) || STOP.test(T[j + 1])) : a)).find((a) => a.length) || []; // "the peanut sauce" is not the peanut butter
   for (const [re, w] of KIND) if (!at.length && re.test(name)) at = T.flatMap((x, j) => (x === w ? [j] : []));
-  const got = at.map((j) => before(t, j)), said = got.filter((x) => x.s !== null);
+  const got = at.map((j) => before(t, j, loose)), said = got.filter((x) => x.s !== null);
   // "Scatter half the cheese over the pasta and the rest on top": all of it goes in here
   const tail = /\b(the rest|the other half|the remainder)\b(?! of\b)/i.test(text), nums = said.filter((x) => typeof x.s === "number"), both = (tail && nums.length > 0) || (nums.length > 0 && said.some((x) => x.s === "rest"));
   const one = said.find((x) => x.s === "some" && (said.length === got.length)) || (nums.length > 1 ? { s: nums.reduce((a, x) => a + (x.s as number), 0), list: nums.some((x) => x.list) } : said.find((x) => x.s !== "some"));
   return { s: one?.s ?? null, list: !!one?.list, plain: got.length > 0 && got[0].s === null, named: at.length > 0, both };
 }
-/** For one product and the steps that use it, in their order: what each step takes. */
-export function partsOf(name: string, steps: { at: number; text: string }[]): Part[] {
-  const S = steps.map((x) => shareOf(x.text, name)), many = steps.length > 1;
+/** `lists` = "half the garlic and ginger" is half of both (the home dishes are written so; in the tech cards only the first is sure).
+ *  For one product and the steps that use it, in their order: what each step takes. */
+export function partsOf(name: string, steps: { at: number; text: string }[], lists = true): Part[] {
+  const S = steps.map((x) => shareOf(x.text, name, lists)), many = steps.length > 1;
   // a share read through a list counts only for a product the steps really divide
-  const share = (k: number): Share => ((S[k].list || S[k].plain) && !many ? null : S[k].s), out: Part[] = [];
+  const share = (k: number): Share => ((S[k].list || S[k].plain) && !many) || (S[k].list && !lists && S[k].s !== "rest") ? null : S[k].s, out: Part[] = [];
   let left = 1, sure = true, cutUp = -1, last = -1;
   for (let k = 0; k < steps.length; k++) {
     let s = share(k); const later = S.slice(k + 1).some((x) => x.s !== null), put = (f: number | null, from = -1) => { out.push({ f, from }); if (from < 0) last = steps[k].at; };
