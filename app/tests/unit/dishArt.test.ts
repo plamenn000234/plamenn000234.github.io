@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { dishArt } from "../../src/core/dishArt";
+import { NAMES } from "../../src/core/dishArtNames";
+import { CLOSER } from "../../src/core/dishArtMore";
 import { fold, splitName } from "../../src/core/util";
 
 const j = JSON.parse(readFileSync(new URL("../../../index.json", import.meta.url), "utf8"));
@@ -18,26 +20,36 @@ describe("drawing of a dish", () => {
     // the library is not one lettuce and one pot
     expect(pics.size).toBeGreaterThan(400);
   });
+  it("every name in the list is a card, once, and every drawing of a second look exists", () => {
+    const cards = new Set(j.r.map((a: any[]) => fold(splitName(a[1])[0]).trim().toLowerCase())), names = Object.values(NAMES).flatMap((l) => l.split("|"));
+    expect(names.filter((n) => !cards.has(n))).toEqual([]);
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+    expect([...Object.keys(NAMES), ...CLOSER].filter((p) => !existsSync(new URL(`../../../img/dish/${p}.webp`, import.meta.url)))).toEqual([]);
+  });
+  it("one drawing does not stand for a hundred dishes", () => {
+    const n: Record<string, number> = {}; for (const a of j.r) { const p = art(a); n[p] = (n[p] || 0) + 1; }
+    expect(Object.entries(n).filter(([, k]) => k > 90)).toEqual([]);
+  });
   it("only salads and greens show lettuce", () => {
     const wrong = j.r.filter((a: any[]) => art(a) === "leaf" && a[12][0] !== 2).map((a: any[]) => a[1]);
     expect(wrong).toEqual([]);
   });
   it("the name of the dish decides, its garnish does not", () => {
-    expect(own("Dark Chocolate Crémeux", "", [8, -1, 2], "Desserts")).toBe("mousseglass");
+    expect(own("Dark Chocolate Crémeux", "", [8, -1, 2], "Desserts")).toBe("chocmousse");
     expect(own("Avocado Toast with Poached Egg", "", [0, 9, 1], "Breakfast")).toBe("poachedegg");
     expect(own("Salmon Trout Fish Cakes with Tartare Sauce", "", [4, 5, 3])).toBe("fishcakes");
     expect(own("Tochitură", "Pork & Sausage Stew · Fried Egg", [4, 1, 0])).toBe("beefstew");
-    expect(own("Tamarind Okra", "Okra in Tomato & Olive Oil", [4, 9, 5])).toBe("greens");
+    expect(own("Tamarind Okra", "Okra in Tomato & Olive Oil", [4, 9, 5])).toBe("okrapot");
     expect(own("Char Siu Sou", "Barbecued Pork Puffs", [1, 1, 7])).toBe("charsiu");
     expect(own("Dry Martini", "Gin, Dry Vermouth", [10, -1, -1], "Drinks")).toBe("cocktailcoupe");
     expect(own("Peach Iced Tea", "", [10, -1, -1], "Drinks")).toBe("teapot");
     expect(own("Tempeh Mendoan", "Javanese Battered Tempeh", [1, 12, 7])).toBe("tofu");
   });
   it("a wrong course or a side in the name does not win", () => {
-    expect(own("Pierogi z Mięsem", "Braised Pork & Beef Pierogi · Bacon Crackling", [8, -1, 4], "Eastern European")).toBe("dumpling");
+    expect(own("Pierogi z Mięsem", "Braised Pork & Beef Pierogi · Bacon Crackling", [8, -1, 4], "Eastern European")).toBe("halfmoons");
     expect(own("Room Service Cheese Plate", "3 Cheeses × 30 g", [8, 8, 2], "Cheese Course & Trolley")).toBe("cheese");
     expect(own("Roast Pheasant", "Bread Sauce, Game Chips", [10, -1, -1], "Game")).toBe("pheasant");
-    expect(own("Gaska s Kiselo Zele", "Roast Goose with Sauerkraut", [4, 3, 0], "Adriatic & Balkan")).toBe("pheasant");
+    expect(own("Gaska s Kiselo Zele", "Roast Goose with Sauerkraut", [4, 3, 0], "Adriatic & Balkan")).toBe("carvedduck");
     expect(own("Sunday Roast", "Roast Chicken · Sage & Onion Stuffing", [4, 3, 3])).toBe("roastchicken");
     expect(own("Roast Potatoes", "Duck Fat · Rosemary", [5, 3, -1], "Sides")).toMatch(/potatoes/);
     expect(own("Steamed Salmon Trout, Cauliflower", "", [4, -1, -1], "Buffet")).toBe("salmon");

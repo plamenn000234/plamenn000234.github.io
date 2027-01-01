@@ -2,6 +2,8 @@
 // of the card, then the words after the title: a chocolate crémeux gets a plated dessert, not a head of lettuce.
 // The names are files in img/dish: kinds of dish (soup, steakplate) and the drawings of the home dishes (goulash, tiramisu),
 // which a tech card of the same dish shares. A new name needs the file there and a line in cardArt.ts; the test counts both.
+import { NAMES } from "./dishArtNames";
+import { closer } from "./dishArtMore";
 export interface ArtFacts { t: string; s: string; folder: string; tg: [course: number, main: number, cuisine: number]; semi?: boolean; meat: number; fish: number }
 type Rule = [pic: string, re: RegExp];
 const R = (pic: string, words: string): Rule => [pic, new RegExp("\\b(?:" + words + ")\\b", "i")];
@@ -169,13 +171,18 @@ function fit(pic: string, t: string, more: string) {
   if (pic === "beefstew" && !meat) return fish || /\b(?:seafood|prawns?|mussels?|octopus|squid|clams?|cuttlefish)\b/i.test(s) ? "seafoodsoup" : bird ? "chickenveg" : /(?<!green )\b(?:beans?|lentils?|chickpeas?|peas?)\b/i.test(s) ? "fasolada" : /summer/i.test(s) ? "ratatouille" : "gyuvech";
   if (pic === "curryrice" && fish && !bird) return "bengalifish";
   if (pic === "grill" && !meat) return fish ? pick(SEA, s) || "wholefish" : bird ? "chickenleg" : pick(SHELL, t) || pick(SHELL, s) || (/\b(?:halloumi|cheese|pecorino|provolone|taleggio)\b/i.test(t + more.split(" · ")[0]) ? "cheese" : pick(VEG, t) ? "roastveg" : "grill");
-  if (pic === "roast" && !meat) return pick(VEG, t) || (bird ? (/\b(?:chicken|hen|capon|poulet|pollo)\b/i.test(s) ? "roastchicken" : "pheasant") : "roast");
+  if (pic === "roast" && !meat) return pick(VEG, t) || (bird ? (/\b(?:chicken|hen|capon|poulet|pollo)\b/i.test(s) ? "roastchicken" : "pheasant") : /plant-based|vegan/i.test(s) ? "roastveg" : "roast");
   if (pic === "meatpie" && !meat && !bird && !fish) return "filopie";
   return pic;
 }
 
-export function dishArt(f: ArtFacts): string {
+const BY_NAME = new Map(Object.entries(NAMES).flatMap(([pic, names]) => names.split("|").map((n) => [n, pic] as const)));
+
+/** the drawing of a card: what kind of dish it is, then the closest of the drawings of that kind */
+export const dishArt = (f: ArtFacts): string => closer(first(f), f.t, f.s.split(" · ").find((x) => x && !/^\d/.test(x)) || "");
+function first(f: ArtFacts): string {
   if (f.semi) return "semi";
+  const own = BY_NAME.get(f.t.trim().toLowerCase()); if (own) return own;
   const [course, main] = f.tg, { t, folder } = f;
   // after the name: the first words that are not a number of a menu say what the dish is, the rest are garnishes
   const said = f.s.split(" · ").find((x) => x && !/^\d/.test(x)) || "";
