@@ -12,6 +12,9 @@ const STOP = /^(in|into|with|on|onto|over|to|for|until|then|from|at|by|it|them|w
 const VAGUE = new Set("fresh ground whole chopped sliced diced peeled dried plain large small medium white black green red yellow brown light dark extra virgin boneless skinless unsalted salted smoked sweet hot cold full fat free low powder flakes seeds leaves fillet fillets can tinned cooked raw frozen".split(" ").map((w) => w));
 /** Words and stops of a text; "two thirds" and "a quarter" are one word ("Quarter the mushrooms" is not a share). */
 const cut = (s: string) => s.toLowerCase().replace(/[{}]/g, "").replace(/\bfor (children|a mild)[^.]*/g, "").replace(/\b(three|two)[ -](quarters|thirds)\b/g, "$1_$2").replace(/\b(?:a|one) (quarter|third)\b/g, "a_$1").replace(/\bother half\b/g, "other_half").match(/\d+\/\d+|[\p{L}\p{N}_½¼¾⅓⅔]+|[.,;:()]/gu) || [];
+/** One step is read for each of its products: its words are kept while the same card is on. */
+const seen = new Map<string, [string[], string[]]>();
+const read = (text: string) => { let r = seen.get(text); if (!r) { if (seen.size > 60) seen.clear(); const t = cut(text); seen.set(text, (r = [t, t.map(stem)])); } return r; };
 const fr = (w: string): Share => { const x = w.replace(/_/g, " "); for (const [re, v] of FR) if (re.test(x)) return v; return null; };
 /** The share said in front of the word at `j`; `list` = a comma or "and" stands between, so the share may belong to another product. */
 function before(t: string[], j: number, loose: boolean): { s: Share; list: boolean } {
@@ -28,7 +31,7 @@ function before(t: string[], j: number, loose: boolean): { s: Share; list: boole
 }
 /** What a step says of a product: a share, "the rest", "some", or null when it names it without a share. `named` = it is named at all. */
 export function shareOf(text: string, name: string, loose = true): { s: Share; list: boolean; /** first it is named without a share */ plain: boolean; named: boolean; both: boolean } {
-  const t = cut(text), T = t.map(stem), base = name.toLowerCase().split(/[,(]| or /)[0].split(/[^\p{L}\p{N}]+/u).filter(Boolean), good = base.filter((w) => w.length > 2 && !VAGUE.has(w)).map(stem), all = base.map(stem);
+  const [t, T] = read(text), base = name.toLowerCase().split(/[,(]| or /)[0].split(/[^\p{L}\p{N}]+/u).filter(Boolean), good = base.filter((w) => w.length > 2 && !VAGUE.has(w)).map(stem), all = base.map(stem);
   const run = T.flatMap((_, j) => (all.length > 1 && all.every((w, k) => T[j + k] === w) ? [j] : []));
   let at = run.length ? run : [good[good.length - 1], good[0], all[all.length - 1]].map((w) => T.flatMap((x, j) => (x === w ? [j] : []))).map((a, n) => (n === 1 ? a.filter((j) => !T[j + 1] || all.includes(T[j + 1]) || /^(,|and|or)$/.test(T[j + 1]) || STOP.test(T[j + 1])) : a)).find((a) => a.length) || []; // "the peanut sauce" is not the peanut butter
   for (const [re, w] of KIND) if (!at.length && re.test(name)) at = T.flatMap((x, j) => (x === w ? [j] : []));

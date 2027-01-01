@@ -67,7 +67,7 @@ describe("the grams each step of cook mode shows", () => {
     }
     console.info(`steps: ${all} ingredient lines, ${rest} named by no step`);
     expect(all).toBeGreaterThan(90000); expect(lost).toBe(0); expect(rest / all).toBeLessThan(0.03);
-  });
+  }, 30000); // the whole library, on a slow machine too
   it("does not lend the salt of one part to another part that has its own", () => {
     const u = cardUses([["FISH", [], [["Sea bass", 1600], ["Salt", 12]], ["Dry the fish; salt before cooking."]], ["ARTICHOKES", [], [["Artichokes", 500], ["Salt", 4]], ["Cook the artichokes until tender."]]] as Comp[]);
     expect(u[0][0].use.filter((x) => x.n === "Salt").map((x) => x.q)).toEqual([12]);
