@@ -95,7 +95,7 @@
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + partOf(steps[i].comp, p !== r.N) : ""}</p>{#if voice.on && voice.can}<button class="rd" onclick={read}><Icon name="voice" size={16} />{tx("Read again")}</button>{/if}</div>
-      {#key i}<p class="tx"><Timed text={steps[i].s} ctx={r ? rt(r) : ""} /></p>
+      {#key i}<p class="tx" class:short={steps[i].s.length < 110}><Timed text={steps[i].s} ctx={r ? rt(r) : ""} /></p>
         {@const pcs = piecesIn(d, steps[i].c, steps[i].k, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u (u.key)}{@render amount(u)}{/each}{#each pcs as [q, w] (w)}<li class="pc"><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}
         {#if steps[i].rest.length}<p class="rl">{tx("Also in the recipe")}</p><ul class="use">{#each steps[i].rest as u (u.key)}{@render amount(u)}{/each}</ul>{/if}{/key}
       {#if who.home && !isEs(d)}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}
@@ -125,15 +125,16 @@
   .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; } .sh :global(.fuego) { margin: -14px -4px -4px 0; }
   .n { font-size: 13px; font-weight: 700; color: var(--accent); }
   /* a tablet on the wall or a laptop on the pass: the step reads from a metre away (deep analysis 10.12 item 13) */
-  @media (min-width: 900px) { .step, .nav, .ing { max-width: 1000px; } .step .tx { font-size: clamp(34px, 3.4vw, 48px); line-height: 1.25; } .use button, .use .pc { font-size: 18px; } .next { font-size: 18px; } }
+  @media (min-width: 900px) { .step, .nav, .ing { max-width: 1000px; } .step .tx { font-size: clamp(34px, 3.4vw, 48px); line-height: 1.25; } .step .tx.short { font-size: clamp(40px, 4.2vw, 56px); line-height: 1.18; } .use button, .use .pc { font-size: 18px; } .next { font-size: 18px; } }
   .tx { font-size: clamp(24px, 6.4vw, 34px); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; margin-top: 14px; animation: in .25s var(--ease); }
+  .tx.short { font-size: clamp(28px, 7.8vw, 40px); line-height: 1.26; }
   .tx :global(button) { font-size: inherit; }
   @keyframes in { from { opacity: 0; transform: translateX(16px); } }
   .next { margin-top: 28px; padding: 14px 16px; border-radius: var(--r-m); background: var(--sunk); color: var(--ink-2); font-size: 15px; line-height: 1.45; }
   .nxt { display: block; width: 100%; border: 0; font-family: inherit; text-align: left; } .nxt:active { box-shadow: inset 0 0 0 2px var(--ink-2); }
   .rd { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -12px 0; border: 0; background: none; color: var(--ink-2); font: 600 14px var(--f-body, inherit); }
   .next span { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-  .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 10px 16px 0; max-width: 760px; width: 100%; margin: 0 auto; }
+  .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 10px 16px 0; box-sizing: border-box; max-width: 1000px; width: 100%; margin: 0 auto; }
   .nav button { height: 76px; border: 0; border-radius: var(--r); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; font-weight: 700; }
   .pv { background: var(--sunk); color: var(--ink); } .pv:disabled { opacity: .4; }
   .nx { background: var(--accent); color: var(--accent-ink); }
@@ -149,6 +150,6 @@
   .wait { padding: 40px 24px; color: var(--muted); }
   /* a phone on its side: the step and its amounts first, everything around them lower */
   @media (max-height: 480px) and (orientation: landscape) {
-    header { padding: calc(var(--sat) + 4px) 16px 4px; } .step { padding: 14px 24px 12px; max-width: none; } .step .tx { font-size: 24px; } .nav { padding-top: 8px; max-width: none; } .nav button { height: 54px; }
+    header { padding: calc(var(--sat) + 4px) 16px 4px; } .step { padding: 14px 24px 12px; max-width: none; } .step .tx, .step .tx.short { font-size: 24px; } .nav { padding-top: 8px; max-width: none; } .nav button { height: 54px; }
   }
 </style>

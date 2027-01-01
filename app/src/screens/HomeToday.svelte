@@ -93,7 +93,7 @@
 
   {#snippet row(ids: string[], d: NonNullable<typeof home.d>)}<div class="sw">{#each ids as id (id)}{@const h = d.r[id]}<a href="#h-{h.k}"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="112" height="112" loading="lazy" decoding="async" /><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}</small></a>{/each}</div>{/snippet}
   {#if home.d && quick.length}<section class="sec"><div class="sec-h"><h2>{tx("Dinner in 45 minutes")}</h2><a href="#dinners">{tx("All dishes")}</a></div>{@render row(quick, home.d)}</section>{/if}
-  {#if home.d && good.length > 1}<section class="sec"><div class="sec-h"><h2>{tx("Worth cooking again")}</h2><a href="#diary">{tx("Cooking diary")}</a></div>{@render row(good, home.d)}</section>{:else if diary.v.length}<a class="lib" href="#diary"><Icon name="flame" size={22} /><span><b>{tx("Cooking diary")}</b><small>{tx("What you cooked, when, and whether to cook it again")}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  {#if home.d && good.length > 1}<section class="sec"><div class="sec-h"><h2>{tx("Worth cooking again")}</h2><a href="#diary">{tx("Cooking diary")}</a></div>{@render row(good, home.d)}</section>{:else if diary.v.length}<section class="sec"><a class="ln" href="#diary"><Icon name="flame" size={20} /><span><b>{tx("Cooking diary")}</b><small>{tx("What you cooked, when, and whether to cook it again")}</small></span><Icon name="fwd" size={16} /></a></section>{/if}
 
   {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 

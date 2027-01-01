@@ -2187,6 +2187,15 @@ await test("cooking with the phone on its side: the step's text is on the screen
   assert(u <= n, `the amounts end at ${u}, the buttons start at ${n}`);
 });
 
+await test("a search at home waits for the home dishes, so the list does not jump down under the finger", async () => {
+  const p = await page(); await p.addInitScript(() => localStorage.setItem("bb-role", '"home"'));
+  let let_go; const held = new Promise((ok) => { let_go = ok; });
+  await p.route(/assets\/sets-[^/]*\.js/, async (r) => { await held; await r.continue(); });
+  await p.goto(BASE + "#recipes?q=chicken"); await p.waitForSelector(".mast h1"); await p.waitForTimeout(500);
+  assert(!(await p.locator(".page .list").count()), "the cards came before the home dishes");
+  let_go(); await p.waitForSelector(".page .hh"); await p.waitForSelector(".page .list");
+});
+
 await b.close();
 console.log(results.join("\n"));
 console.log(failed ? `\n${failed} failed` : `\nall ${results.length} passed`);

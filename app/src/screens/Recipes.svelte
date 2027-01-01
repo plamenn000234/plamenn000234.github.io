@@ -6,6 +6,7 @@
   import RecipeRow from "../ui/RecipeRow.svelte";
   import HomeHits from "../ui/HomeHits.svelte";
   import { who } from "../core/who.svelte";
+  import { home } from "../core/weekState.svelte";
   import Seg from "../ui/Seg.svelte";
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -92,6 +93,9 @@
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + (esOnly ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
   // "Courses" collections repeat the dish types at the top of the screen: their cards stay, found by dish type and search
+  // at home the plain dishes stand above the cards: wait for them, so the list does not jump down under the finger
+  if (who.home) home.load().catch(() => {});
+  const hold = $derived(who.home && !!q.trim() && !onlyFav && coll < 0 && !home.ready);
   const groups = GROUPS.filter(([g]) => g !== "Courses").map(([g, names]) => [g, names.map((n) => D.folders.findIndex((f) => f[0] === n)).filter((i) => i >= 0)] as [string, number[]]);
 </script>
 <div class="page">
@@ -178,6 +182,7 @@
         {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{haves.length - shown})</Button></div>{/if}
       {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
+  {:else if browsing && hold}<div class="skel" aria-hidden="true"></div>
   {:else if browsing}
     {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} alt={res.q} />{/if}
     {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
@@ -220,7 +225,7 @@
   .sg button { width: 100%; text-align: left; border: 0; background: none; padding: 11px 12px; border-radius: var(--r-s); font-size: 15px; color: var(--ink); }
   .sg .any { display: flex; justify-content: space-between; font-weight: 600; } .sg .any small { color: var(--muted); font-weight: 400; }
   .sg button:hover, .sg button:focus-visible { background: var(--sunk); }
-  .loose { margin-bottom: 14px; }
+  .loose { margin-bottom: 14px; } .skel { height: 320px; margin-top: 16px; border-radius: var(--r); background: var(--sunk); }
   .have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .hc { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 8px 10px 8px 14px; border-radius: var(--r-c); background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 500; }
   .av .hc { background: var(--accent-soft); color: var(--accent); }

@@ -112,7 +112,7 @@ b.num, dd.num, td.num, .numf { font-family: var(--f-num); font-weight: 700; lett
 html.bigtext .btn { white-space: normal; padding-top: 8px; padding-bottom: 8px; min-width: 0; max-width: 100%; }
 html.bigtext .serial { flex-wrap: wrap; } html.bigtext .prog > * { min-width: 0; }
 html.bigtext .sec-h { flex-wrap: wrap; row-gap: 6px; } .sec-h > * { min-width: 0; }
-.sec-h a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px -8px; padding: 0 8px; }
+.sec-h a { display: inline-flex; align-items: center; min-height: 44px; flex: none; max-width: 50%; margin: -12px -8px; padding: 0 8px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 @media (min-width: 981px) { .page { padding-bottom: 48px; } }
 /* the menu is a rail on the left: nothing to clear at the bottom, and whatever floats there is centred on the page, not on the window */

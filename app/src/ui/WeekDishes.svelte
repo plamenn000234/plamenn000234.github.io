@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, lang } from "../core/i18n.svelte";
+  import { t as tx, lang, titles } from "../core/i18n.svelte";
   // What the week is made of: swap a dish, choose its evenings and its side, add a breakfast or any recipe of the library.
   import Icon from "./Icon.svelte";
   import Button from "./Button.svelte";
@@ -45,7 +45,7 @@
   const names = D.products.map((x) => x[0]);
   const pool = $derived(R.filter((r) => r.w[0] === 2 && (r.w[1] >= 48 || r.w[2]) && !r.w[3] && (r.tg[0] === 4 || r.tg[0] === 3) && r.kcal >= 250 && r.kcal <= 900 && !r.mine && r.lines.length > 4 && cardFits(r, names, eat.v) && r.lines.every(([pi]) => (common.get(pi) || 0) >= 30)));
   let seed = $state(Math.floor(Date.now() / 864e5));
-  const ideas = $derived.by(() => { const n = pool.length; if (!n) return []; const s = new Set<Recipe>(); for (let i = 0; s.size < Math.min(6, n) && i < 60; i++) { const r = pool[(seed * 7919 + i * 1427) % n]; if (!inWeek(r.id)) s.add(r); } return [...s]; });
+  const ideas = $derived.by(() => { const es = lang.v === "es" && titles.v ? pool.filter((r) => titles.v![r.id]) : [], P = es.length >= 12 ? es : pool, n = P.length; if (!n) return []; const s = new Set<Recipe>(); for (let i = 0; s.size < Math.min(6, n) && i < 60; i++) { const r = P[(seed * 7919 + i * 1427) % n]; if (!inWeek(r.id)) s.add(r); } return [...s]; });
   const xs = $derived(d ? (["b", "s"] as const).map((c) => ({ t: tx(c === "b" ? "Breakfast" : "Something sweet"), rows: Object.entries(d.r).filter(([, h]) => h.c === c && fits(h, eat.v)).map(([id, h]) => ({ id, h, on: inWeek(id), good: h.kp && h.kp >= 72 ? tx("keeps") + " " + nDays(h.kp) : "" })) })) : []);
 </script>
 {#if list.length}<div class="lines">{#each list as { r, days } (r.id)}{@const [n1, n2] = plainName(r)}{@const kit = weekKit(r)}{@const sd = sideOf(d, w, r.id)}
@@ -65,7 +65,7 @@
   <AddDish to={{ add, has: inWeek, title: (r) => plainName(r)[0], note: fit, ph: "Any recipe: type a name" }} />
   {#if near.length}<ul class="nr">{#each near as { id, h } (id)}<li><a href="#h-{h.k}"><Dish kind="" art={h.art} size={56} /><span><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}, {h.nu[3]} kcal</small></span></a><button aria-label="{tx('Add')} {loc(h.n, lang.v)}" onclick={() => { const r = R.find((x) => x.id === id); if (r) add(r); }}><Icon name="plus" size={18} /></button></li>{/each}</ul><a class="al" href="#dinners">{tx("All home dishes")} <small>{Object.keys(d?.r || {}).length}</small><Icon name="fwd" size={16} /></a>{/if}
   <div class="sec-h sm"><h3>{tx("From the whole library")}</h3><button class="lk" onclick={() => (seed += 1)}>{tx("More ideas")}</button></div>
-  <ul class="nr">{#each ideas as r (r.id)}<li><a href="#r-{r.id}"><span><b>{plainName(r)[0]}</b><small>{fit(r)}</small></span></a><button aria-label="{tx('Add')} {plainName(r)[0]}" onclick={() => add(r)}><Icon name="plus" size={18} /></button></li>{/each}</ul>
+  <ul class="nr">{#each ideas as r (r.id)}<li><a href="#r-{r.id}"><Dish kind={dishPic(r)} size={48} /><span><b>{plainName(r)[0]}</b><small>{fit(r)}</small></span></a><button aria-label="{tx('Add')} {plainName(r)[0]}" onclick={() => add(r)}><Icon name="plus" size={18} /></button></li>{/each}</ul>
 </section>
 {#if d && swap && it(swap)}<SwapSheet {d} was={swap} others={w.items.map((x) => x.id).filter((x) => x !== swap && !d.r[x]?.c)} days={it(swap)!.days} onpick={(id) => { swapDish(swap, id); swap = ""; toast.show(tx("Swapped. The shopping list is new too")); }} onclose={() => (swap = "")} />{/if}
 {#if d && side && it(side)}{@const cur = it(side)?.sd}<PickSheet title={tx("What goes with it")} note={tx("Cooked that evening while the dinner warms up")} groups={[{ rows: sides(d, d.r[side], eat.v).map((k) => ({ id: k, h: d.sd[k], on: k === cur, good: k === d.r[side]?.sd?.[0] ? tx("goes best with it") : "" })) }]} onpick={(k) => { setSide(side, k === cur ? "" : k); side = ""; }} onclose={() => (side = "")}>
