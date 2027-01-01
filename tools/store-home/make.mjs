@@ -1,6 +1,6 @@
 // Google Play banner and 30 s promo for home cooks (drafts: nothing goes to Google Play without the owner's OK).
 // From the repo root, with the repo served locally:  python3 -m http.server 8765 &
-//   node tools/store-home/make.mjs banner            -> store/feature-graphic-home-1024x500.png
+//   node tools/store-home/make.mjs banner            -> store/feature-graphic-home-1024x500.png and -es.png
 //   node tools/store-home/make.mjs stills            -> OUT/<shot>_<second>.jpg, a few per shot, to look at first
 //   node tools/store-home/make.mjs film              -> OUT/f/00000.jpg ... (900 frames); then tools/store-home/sound.sh joins them with the sound
 import { createRequire } from "node:module";
@@ -12,8 +12,10 @@ const SHOTS = [["open", 4, "2027-01-02T09:30:00", 0, [1, 1.9, 3.5]], ["year", 7,
 const mode = process.argv[2] || "stills"; mkdirSync(OUT + "/f", { recursive: true });
 const b = await chromium.launch();
 if (mode === "banner") {
-  const p = await b.newPage({ viewport: { width: 1024, height: 500 } }); await p.goto(BASE + "/tools/store-home/banner.html"); await p.evaluate(() => document.fonts.ready);
-  await p.screenshot({ path: process.env.PNG || "store/feature-graphic-home-1024x500.png" }); await b.close(); process.exit();
+  const p = await b.newPage({ viewport: { width: 1024, height: 500 } }); for (const l of ["", "es"]) {
+    await p.goto(BASE + "/tools/store-home/banner.html" + (l && "?" + l)); await p.waitForLoadState("networkidle"); await p.evaluate(() => document.fonts.ready);
+    await p.screenshot({ path: `${process.env.DIR || "store"}/feature-graphic-home-1024x500${l && "-" + l}.png` });
+  } await b.close(); process.exit();
 }
 const only = process.env.ONLY?.split(",");
 let at = 0; const jobs = SHOTS.map((s) => { const j = [...s, Math.round(at * FPS)]; at += s[1]; return j; }).filter((s) => !only || only.includes(s[0]));
