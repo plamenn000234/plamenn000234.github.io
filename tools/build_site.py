@@ -739,7 +739,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if path.endswith(".html"): fn = os.path.join(OUT, path.strip("/"))
     else:
         d = os.path.join(OUT, path.strip("/")); os.makedirs(d, exist_ok=True); fn = os.path.join(d, "index.html")
-    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/saved.js"', f'src="/saved.js?v={V.get("saved", "")}"').replace('src="/quiz.js"', f'src="/quiz.js?v={V.get("quiz", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/us.js"', f'src="/us.js?v={V.get("us", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
+    body = body.replace('src="/s.js"', f'src="/s.js?v={V.get("js", "")}"').replace('src="/list.js"', f'src="/list.js?v={V.get("list", "")}"').replace('src="/saved.js"', f'src="/saved.js?v={V.get("saved", "")}"').replace('src="/quiz.js"', f'src="/quiz.js?v={V.get("quiz", "")}"').replace('src="/plan.js"', f'src="/plan.js?v={V.get("plan", "")}"').replace('src="/year.js"', f'src="/year.js?v={V.get("year", "")}"').replace('src="/cook.js"', f'src="/cook.js?v={V.get("cook", "")}"').replace('src="/us.js"', f'src="/us.js?v={V.get("us", "")}"').replace('src="/home.js"', f'src="/home.js?v={V.get("home", "")}"').replace('src="/fuego/f.js"', f'src="/fuego/f.js?v={V.get("fuego", "")}"').replace('src="/fuego/ui.js"', f'src="/fuego/ui.js?v={V.get("ui", "")}"')
     if 'src="/home.js' in body and lang != "de": head = head.replace('<link rel="stylesheet"', PS.PRO_HEAD + '<link rel="stylesheet"', 1)
     if 'src="/fuego/ui.js' in body:  # Rive parts of the page (ui.js)
         head = head.replace('<link rel="stylesheet"', RV_HEAD + '<link rel="stylesheet"', 1)
@@ -1068,7 +1068,7 @@ def main():
         fi = fidx.get(name)
         if fi is None or not by_folder.get(fi) or (lang == "es" and folders[fi][1] not in ESF): return None
         return re.sub(r"\s*\(.*\)$", "", fname_of(fi, lang)), cpath(fi, lang)
-    for f_, k_, js_ in (("h.js", "h", PS.read("find.js") + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("us.js", "us", PS.us_js()), ("cook.js", "cook", PS.cook_js(h(PS.us_js().encode()))), ("saved.js", "saved", PS.read("saved.js")), ("quiz.js", "quiz", PS.read("quiz.js")), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
+    for f_, k_, js_ in (("h.js", "h", PS.read("find.js") + PS.nav_js(coll_link) + G.OBS_JS + G.GOAL_JS), ("home.js", "home", PS.read("home.js")), ("us.js", "us", PS.us_js()), ("cook.js", "cook", PS.cook_js(h(PS.us_js().encode()))), ("saved.js", "saved", PS.read("saved.js")), ("quiz.js", "quiz", PS.read("quiz.js")), ("plan.js", "plan", PS.read("plan.js")), ("year.js", "year", PS.read("year.js")), ("list.js", "list", PS.read("list.js"))):
         open(os.path.join(OUT, f_), "w", encoding="utf-8").write(js_); V[k_] = h(js_.encode())
 
     TCOUNT = {}
@@ -1526,14 +1526,14 @@ def main():
 
     names = {a[0]: short(a[1]) for a in rows}
     gctx = dict(rows=rows, recipe_url=recipe_url, details=details, folders=folders, CGROUP=CGROUP, page=page, e=e, split_name=split_name, short=short, two_lines=two_lines, n_rec=n_rec, out=OUT,
-                sample_url=recipe_url.get(SAMPLE_ID, "/recipes/"), plan_case="/plan/wedding-banquet-300-guests/", PACKS=PACKS, kit_url="/services/")
+                sample_url=recipe_url.get(SAMPLE_ID, "/recipes/"), plan_case="/plan/wedding-banquet-300-guests/", PACKS=PACKS, kit_url="/services/", idx=idx, pic_of=pic_of)
     urls += G.search_page(gctx) + G.standard_page(gctx) + G.planners(gctx)
     urls += GR.build(dict(gctx, products=idx["products"], root=ROOT))  # PR plan items 2-5: per-person quantities, templates, FAQ, ingredient and technique hubs
     home_ctx = dict(hot=PS.hot, page=page, e=e, recipe_url=recipe_url, base=BASE, author=AUTHOR_LD, alg=list(ALG.values()), buttons=get_app_buttons, root=ROOT, slug=slug, out=OUT, poster=poster)
     home_ctx.update(uses=EX["h"], du=du); SV.build(page, get_app_buttons, NOINDEX)
     urls += SE.build(home_ctx) + PS.Y.build(home_ctx, hsets)  # ready sets for a week at home, and one for every week of the year
     urls += PR.build(dict(gctx, root=ROOT, learn=learn, n_sets=len(hsets), n_home=sum(u.startswith("/meal-prep/recipes/") for u in urls) - 1))  # PR plan item 14: press kit
-    urls += X.build(dict(base=BASE, app=APP3, page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown))
+    urls += X.build(dict(base=BASE, app=APP3, page=page, e=e, buttons=get_app_buttons, play_ref=play_ref if PLAY_LIVE else None, contact=CONTACT, learn=learn, recipe_url=recipe_url, names=names, coll={a[0]: folders[a[2]][0] for a in rows}, out=OUT, root=ROOT, countdown=countdown, pic=lambda i: pic_of(BYID[i]), desc=lambda i: html.unescape(what(BYID[i], "en", ())).removesuffix(", ")))
 
     # monthly content drop (global plan item 17): /new/ with the newest drop's cards by collection, older drops below, and an RSS feed
     dp = os.path.join(ROOT, "drops.json")

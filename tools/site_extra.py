@@ -724,6 +724,7 @@ LESSONS = []  # (title, address, words) of every lesson with tables, for the sea
 REF_REDIR = []  # (old lesson address, its module guide), written to _redirects by build_site.py
 
 
+HOL_PLAN = {"christmas": ("christmas-lunch", (50, 100, 200)), "new-year": ("new-year-gala", (50, 100, 200)), "thanksgiving": ("thanksgiving-dinner", (50, 100, 200)), "ramadan": ("iftar-buffet", (100, 200, 300)), "easter": ("easter-lunch", (50, 100, 150))}  # site_global.HOLIDAY_PLANS
 # the drawing of each module of the course, by its number
 MOD_ART = dict(zip(range(1, 27), "chef knife fridge pan pasta vegplate egg roast fish sauce soup cake cloche smoker meat terrine platedsweet bread pickle tagine dietplate shaker steamer t-cost canteen celebrate".split()))
 def mod_pic(m, size=64, eager=False):
@@ -1014,22 +1015,26 @@ def build(ctx):
         for _, ids in s["secs"]:
             for i in ids:
                 if i in recipe_url: nn[names[i]] = nn.get(names[i], 0) + 1
-        hlink = lambda i: f'<a href="{recipe_url[i]}">{e(names[i])}<small>{e(ctx["coll"].get(i, ""))}</small></a>' if nn.get(names[i], 0) > 1 else rlink(i)
+        def hlink(i, small=None):
+            """A dish with its drawing and, in a few words, what it is (or its collection when the pack has two of one name)."""
+            t = small or (ctx["coll"].get(i, "") if nn.get(names[i], 0) > 1 else ctx["desc"](i))
+            return f'<a href="{recipe_url[i]}"><img src="/img/dish/{ctx["pic"](i)}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>{e(names[i])}</b>{f"<small>{e(t)}</small>" if t else ""}</span></a>'
         # a Christmas of 150 dishes was fifteen phone screens: the first list is open, the field opens the rest
         kept = [(t, [i for i in ids if i in recipe_url]) for t, ids in s["secs"]]; kept = [x for x in kept if x[1]]
-        secs = "".join(f'<section class="tfs"><details class="lmod"{" open" if k == 0 or len(kept) < 3 else ""}><summary><h2>{e(t)}</h2><span class="note">{len(ids)} tech card{"" if len(ids) == 1 else "s"}</span></summary><ul class="hl">' + "".join(f"<li>{hlink(i)}</li>" for i in ids) + "</ul></details></section>" for k, (t, ids) in enumerate(kept))
+        secs = "".join(f'<section class="tfs"><details class="lmod"{" open" if k == 0 or len(kept) < 3 else ""}><summary><h2>{e(t)}</h2><span class="note">{len(ids)} tech card{"" if len(ids) == 1 else "s"}</span></summary><ul class="dsh">' + "".join(f"<li>{hlink(i)}</li>" for i in ids) + "</ul></details></section>" for k, (t, ids) in enumerate(kept))
         if len(kept) > 2: secs = f'<input class="cf tf" type="search" placeholder="Find a dish on this page" aria-label="Find a dish on this page"><div data-tf>{secs}</div>'
         menu = ""
         # this year's pack may come without a set menu or a prep plan: the same holiday's next pack has them
         src = s if s.get("menu") else next((x for x in lst if x["from"] > s["from"] and x.get("menu")), s)
         if src.get("menu"):
             M = src["menu"]
-            menu = f'<h2>Set menu: {e(M["name"])}</h2><p class="note">Planned for {M["pax"]} guests. In the app it loads into an order list for any number of guests.</p><div class="tw"><table class="rt"><tbody>' + \
-                   "".join(f"<tr><td>{e(c)}</td><td>{rlink(i)}</td></tr>" for c, i in M["lines"]) + "</tbody></table></div>"
-        plan = ("<h2>Prep timeline</h2><div class=\"tw\"><table class=\"rt\"><tbody>" + "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(PLAN_FIX.get(x, x))}</td></tr>" for w, x in src["plan"]) + "</tbody></table></div>") if src.get("plan") else ""
+            pl = HOL_PLAN.get(key)
+            menu = (f'<section class="hmenu"><div class="hmh"><h2>{e(M["name"])}</h2><p class="note">A set menu for {M["pax"]} guests</p></div><ul class="dsh">' + "".join(f"<li>{hlink(i, c)}</li>" for c, i in M["lines"] if i in recipe_url) + "</ul>"
+                    + (f'<div class="hmf np"><b>Plan it with quantities for</b><div class="gl">{"".join(f"""<a href="/plan/{pl[0]}-{g}-guests/">{g}<span class="vh"> guests</span></a>""" for g in pl[1])}</div><b>guests</b></div>' if pl else "") + "</section>")
+        plan = '<h2 id="prep">Prep timeline</h2><ol class="prl">' + "".join(f"<li><b>{e(w)}</b><p>{e(PLAN_FIX.get(x, x))}</p></li>" for w, x in src["plan"]) + "</ol>" if src.get("plan") else ""
         n_cards = len({i for _, ids in s["secs"] for i in ids if i in recipe_url})
         page(u, f"{name}: tech cards, banquet menu and prep plan | Toquebook", f'{s["blurb"]} {n_cards} professional tech cards.'[:300],
-             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><p class="chip a" style="display:inline-block">{e(s["eyebrow"])}</p><h1>{e(s["title"])}</h1><p class="lead">{e(s["blurb"])}</p>{buttons()}{menu}{plan}{('<p class="np"><button class="btn" type="button" onclick="print()">Print the menu and prep plan</button></p>') if menu or plan else ""}<div class="hsecs">{secs}</div>'
+             f'<p class="crumb"><a href="/holidays/">Holiday menus</a></p><div class="mhd"><div><h1>{e(s["title"])}</h1><p class="hwhen">{e(s["eyebrow"].replace(" · ", ", "))}</p><p class="lead">{e(s["blurb"])}</p><div class="acts np"><a class="btn p" href="#dishes">See the {n_cards} dishes</a>{'<button class="btn" type="button" onclick="print()">Print the menu and prep plan</button>' if menu or plan else ""}</div></div><img src="/img/big/{HOL_PIC.get(key, "platedsweet")}.webp" alt="" width="240" height="240" decoding="async"></div>{menu}{plan}<h2 id="dishes">All dishes of the pack</h2><div class="hsecs">{secs}</div>'
              f'<div class="cta"><h2>Cook it for your guest count</h2><p>In the app the pack opens on the Today screen before the holiday, with the menu, the order list and a short test for the team.</p>{buttons()}</div>')
         urls.append(u)
         when = re.sub(r"^\D+? · ", "", s["eyebrow"]).replace(" · ", ", ")  # the name of the holiday stands above it
