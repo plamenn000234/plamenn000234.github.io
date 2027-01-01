@@ -19,10 +19,11 @@
 <Outs items={[["Weight", grams >= 1000 ? f1(grams / 1000) : Math.round(grams).toLocaleString("en"), grams >= 1000 ? "kg" : "g"], ["Volume", to(4), "ml"], ["Cups (US)", to(8), ""], ["Tablespoons", to(7), ""]]} />
 <table class="tb"><tbody>{#each U as u, i}<tr><td>{tx(u[0])}</td><td class="num">{to(i)}</td></tr>{/each}</tbody></table>
 <h2 class="th">{tx("Oven temperature")}</h2>
-<div class="g2"><Field label={tx("Temperature")} bind:value={s.t} /><Outs items={[["°C → °F", Math.round(F) + "", "°F"], ["°F → °C", Math.round(C) + "", "°C"]]} /></div>
+<div class="io"><Field label={tx("Temperature")} bind:value={s.t} /><Outs items={[["°C → °F", Math.round(F) + "", "°F"], ["°F → °C", Math.round(C) + "", "°C"]]} /></div>
 <h2 class="th">{tx("Eggs")}</h2>
-<div class="g2"><Field label={tx("Eggs, size L")} bind:value={s.e} /><Outs items={[["Whole, out of shell", Math.round(e * 55) + "", "g"], ["Yolks", Math.round(e * 18) + "", "g"], ["Whites", Math.round(e * 35) + "", "g"]]} /></div>
+<div class="io"><Field label={tx("Eggs, size L")} bind:value={s.e} /><Outs items={[["Whole, out of shell", Math.round(e * 55) + "", "g"], ["Yolks", Math.round(e * 18) + "", "g"], ["Whites", Math.round(e * 35) + "", "g"]]} /></div>
 <p class="note">{tx("Cups and spoons depend on how the product is filled; for pastry weigh, don't measure. Egg L ≈ 63 g in shell: 55 g out of shell, 18 g yolk, 35 g white.")}</p>
 <style>
+  .io { display: grid; gap: 12px; align-items: start; } @media (min-width: 620px) { .io { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; } }
   .tb { width: 100%; border-collapse: collapse; margin-top: 4px; } .tb td { padding: 8px 4px; box-shadow: inset 0 -1px 0 var(--hair); font-size: 14.5px; } .tb td.num { text-align: right; font-weight: 600; }
 </style>

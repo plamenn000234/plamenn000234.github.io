@@ -69,7 +69,7 @@
   const t0 = Date.now();
   let served = $state(false);
   function finish() { if (served) return; win("cook:done"); if (who.home && r) cookedNow([r.id]); served = true; try { localStorage.removeItem(PLACE); } catch {} }
-  function exit() { router.go("#r-" + id); }
+  function exit() { router.go(r ? "#r-" + id : "#recipes"); }
   let x0 = 0, y0 = 0;
   const down = (e: PointerEvent) => { x0 = e.clientX; y0 = e.clientY; };
   const up = (e: PointerEvent) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
@@ -83,7 +83,8 @@
     {#if voice.can}<button class="ib" class:on={voice.on} aria-pressed={voice.on} aria-label={tx("Read the steps aloud")} onclick={() => voice.toggle()}><Icon name="voice" size={20} /></button>{/if}
     <button class="ib" class:on={showIng} aria-pressed={showIng} aria-label={tx("Ingredients")} onclick={() => (showIng = !showIng)}><Icon name="tool-prep" size={20} /></button>
   </header>
-  {#if err && !d}<p class="wait" role="alert">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
+  {#if !r}<div class="wait"><p role="alert">{tx("This dish is not on the menu")}</p><a class="btn pri" href="#recipes"><span>{tx("Back to all recipes")}</span></a></div>
+  {:else if err && !d}<p class="wait" role="alert">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
   {:else if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
     <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>

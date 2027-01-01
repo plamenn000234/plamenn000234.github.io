@@ -5,6 +5,7 @@
   import Button from "../ui/Button.svelte";
   import Stepper from "../ui/Stepper.svelte";
   import Empty from "../ui/Empty.svelte";
+  import BigDish from "../ui/BigDish.svelte";
   import CookDay from "../ui/CookDay.svelte";
   import DayDot from "../ui/DayDot.svelte";
   import { ROOT, D } from "../core/catalog";
@@ -46,7 +47,8 @@
 <div class="page">
   {#if home.d && !s}<Empty title={tx("This set is not here")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if s}
-  <div class="mast"><a class="bk" href="#sets"><Icon name="back" size={16} />{tx("Ready sets")}</a><h1>{loc(s.n, lang.v)}</h1><p class="note">{own || out.length ? cap(dishes.map((x) => loc(x.n, lang.v)).join(", ")) : loc(s.x, lang.v)}</p></div>
+  <div class="mast"><a class="bk" href="#sets"><Icon name="back" size={16} />{tx("Ready sets")}</a><h1>{loc(s.n, lang.v)}</h1><p class="note">{own || out.length ? cap(dishes.map((x) => loc(x.n, lang.v)).join(", ")) : loc(s.x, lang.v)}</p>
+    <div class="trio" aria-hidden="true">{#each dishes as x (x.k)}<BigDish art={x.art} />{/each}</div></div>
   <div class="duo">
   <section class="ticket hang tk">
     <p class="lead"><b>{minText(S.total)}</b> {tx("of cooking on")} {dayOf(start, 0).toLocaleDateString(dloc(), { weekday: "long" })}<small>{tx("hands-on")} {minText(S.hands)}</small></p>
@@ -75,9 +77,13 @@
   {/if}
 </div>
 <style>
+  /* the three dishes stand side by side on the rail */
+  .mast:has(.trio) { padding-bottom: 5px; } .trio { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 100%; gap: 10px; align-items: end; justify-items: center; height: clamp(84px, 25vw, 170px); max-width: 620px; margin: 4px 0 -7px; }
   .tk { padding: 38px 20px 22px; display: grid; gap: 16px; max-width: 720px; }
   .lead { font-size: 16px; } .lead small { display: block; margin-top: 2px; } .lead b { font: 800 24px/1 var(--f-mark); }
   .days { list-style: none; margin: 0; padding: 0; } .days li { display: flex; align-items: center; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); } .days span:last-child { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .days b { font-weight: 600; font-size: 16px; line-height: 1.25; } .days small { color: var(--muted); font-size: 13.5px; }
+  /* on a phone the button stays above the tabs while the ticket is longer than the screen */
+  @media (max-width: 739px) { .go { position: sticky; bottom: calc(var(--tabh) + var(--sab)); z-index: 2; margin: 0 -20px -22px; padding: 10px 20px 16px; background: var(--surface); box-shadow: 0 -1px 0 var(--line); } .go .pp > span { display: none; } .go.go { flex-wrap: nowrap; align-items: center; } }
   .go { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; } .go :global(.btn) { flex: 1 1 130px; min-height: 48px; padding: 0 12px; font-size: 16px; } .pp { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
   .dl { display: grid; gap: 0 24px; } .dl > div { display: flex; align-items: center; gap: 8px; box-shadow: inset 0 -1px 0 var(--line); } .dl a, .ses { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 8px 0; color: var(--ink); } .ses { box-shadow: inset 0 -1px 0 var(--line); }
   .dl button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14.5px; font-weight: 600; } .undo { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14.5px; font-weight: 600; } .chg { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; color: var(--ok); } .bad { color: var(--warn); } .dl span, .ses span { flex: 1; min-width: 0; display: grid; gap: 2px; } .dl img { width: 88px; height: 88px; object-fit: contain; filter: var(--dish-f); } .dl b { font: 600 18px/1.2 var(--f-display); } .dl .sd { color: var(--ink-2); font-size: 14.5px; } small { color: var(--muted); font-size: 13.5px; }

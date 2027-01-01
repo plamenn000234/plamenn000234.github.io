@@ -16,7 +16,7 @@
     {#if hint}<small class="hint">{hint}</small>{/if}
     <b>{rt(r)}</b>
     {#if r.s || place !== ""}<small class="s">{r.s ? rs(r) : tx(place ?? D.folders[r.f][0])}</small>{/if}
-    <small class="meta">{#if place && r.s}<span class="pl">{tx(place)}</span>{/if}<span>{tp(por(r.N))}</span>{#if r.kcal}<span>{r.kcal} kcal</span>{/if}{#if r.diet === 2}<span class="veg">{tx("Vegan")}</span>{:else if r.diet === 1}<span class="veg">{tx("Vegetarian")}</span>{/if}{#if r.algs.length}<span title={r.algs.map((a) => tx(ALG[a])).join(", ")}>{r.algs.length} {tx(r.algs.length > 1 ? "allergens" : "allergen")}</span>{/if}</small>
+    <small class="meta"><span>{tp(por(r.N))}</span>{#if r.kcal}<span>{r.kcal} kcal</span>{/if}{#if r.diet === 2}<span class="veg">{tx("Vegan")}</span>{:else if r.diet === 1}<span class="veg">{tx("Vegetarian")}</span>{/if}{#if r.algs.length}<span title={r.algs.map((a) => tx(ALG[a])).join(", ")}>{r.algs.length} {tx(r.algs.length > 1 ? "allergens" : "allergen")}</span>{/if}{#if place && r.s}<span>{tx(place)}</span>{/if}</small>
   </span>
   {#if favs.v.includes(r.id)}<span class="fav"><Icon name="star" size={16} /></span>{/if}<span class="chev"><Icon name="fwd" size={16} /></span>
 </a>
@@ -29,8 +29,10 @@
   .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
   b { font: 600 16px/1.3 var(--f-display); letter-spacing: .01em; }
   .s { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .meta { display: flex; gap: 4px 12px; white-space: nowrap; overflow: hidden; } .pl { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  /* one line: what has no room drops out whole, never cut in the middle of a word */
+  .meta { display: flex; flex-wrap: wrap; gap: 0 12px; height: 18px; line-height: 18px; white-space: nowrap; overflow: hidden; }
+  :global(html.bigtext) .meta { height: auto; white-space: normal; }
+  .meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
   .veg { color: var(--ok); }
   .fav { color: var(--accent); }
   .fav :global(path) { fill: currentColor; }

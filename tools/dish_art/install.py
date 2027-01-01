@@ -1,5 +1,5 @@
 """Puts ready drawings into the app: python3 tools/dish_art/install.py DIR (DIR holds <dish key>.webp, 640 px, from cut.py cell.png out.webp 640 620).
-Keeps the master for the site in tools/site-data/home-art, puts a 192 px copy in img/dish and names it in tools/sets/*.txt; run tools/build_sets.py after it."""
+Keeps the master for the site in tools/site-data/home-art, puts a 192 px copy in img/dish and a large one in img/dish-l (cut to the edge of the drawing: it stands on the rail of the dish page), and names it in tools/sets/*.txt; run tools/build_sets.py after it."""
 import glob, os, re, sys
 from multiprocessing import Pool
 from PIL import Image
@@ -9,13 +9,26 @@ ready = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(sys.argv[1]
 done = set()
 
 
+def large(im, art):
+    """The picture of the dish page: no empty margin, 520 px at most. `--large` makes all of them again from the masters."""
+    im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 24)).getbbox()); k = min(520 / im.width, 440 / im.height, 1)
+    im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(os.path.join(ROOT, "img/dish-l", art + ".webp"), quality=58, alpha_quality=70, method=6)
+
+
+def again(f): large(Image.open(f).convert("RGBA"), os.path.basename(f)[:-5])
+
+
 def put(src, art):
-    im = Image.open(src).convert("RGBA"); im.save(os.path.join(ROOT, "tools/site-data/home-art", art + ".webp"), quality=70, method=4)
+    im = Image.open(src).convert("RGBA"); im.save(os.path.join(ROOT, "tools/site-data/home-art", art + ".webp"), quality=70, method=4); large(im, art)
     im = im.crop(im.getbbox()); k = min(170 / im.width, .87 * 170 / im.height); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     c = Image.new("RGBA", (192, 192), (0, 0, 0, 0)); c.paste(im, ((192 - im.width) // 2, (192 - im.height) // 2)); c.save(os.path.join(ROOT, "img/dish", art + ".webp"), quality=82, method=6)
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--large":
+        os.makedirs(os.path.join(ROOT, "img/dish-l"), exist_ok=True)
+        with Pool() as pool: print(len(pool.map(again, sorted(glob.glob(os.path.join(ROOT, "tools/site-data/home-art/*.webp"))))), "large drawings")
+        sys.exit()
     jobs = []
     for p in sorted(glob.glob(os.path.join(ROOT, "tools/sets/*.txt"))):
         out, side = [], False

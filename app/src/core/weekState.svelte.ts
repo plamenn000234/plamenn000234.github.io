@@ -9,7 +9,7 @@ import { cookedYear, isSouth, mondayOf, plusDays } from "./year";
 import { favs, tally } from "./kitchen.svelte";
 import { liked, skipped } from "./diary";
 import { diary } from "./diary.svelte";
-import { lang } from "./i18n.svelte";
+import { lang, onLang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
 import { replan } from "./remind";
 import { lifeWeek, weekSteps } from "./life";
@@ -60,11 +60,14 @@ export const loved = () => [...favs.v, ...liked(diary.v)];
 export const south = new Persisted<boolean>(KEYS.south, isSouth());
 
 /** The ready sets and home recipes, once a screen or the week needs them. */
-class Home { d = $state.raw<HomeData | null>(null); failed = $state(false); async load() { try { return (this.d ||= await loadHome()); } catch (e) { this.failed = true; throw e; } }
+class Home { d = $state.raw<HomeData | null>(null); failed = $state(false); #es = false;
+  /** Loaded once; once more, with the Spanish texts, when the app is in Spanish. */
+  async load() { const es = lang.v === "es"; try { if (!this.d || (es && !this.#es)) { const d = await loadHome(es); if (!this.#es || es) this.d = d; this.#es ||= es; } return this.d!; } catch (e) { this.failed = true; throw e; } }
   /** The dishes are here, or will not come: what stands under them can be drawn without jumping down later. */
   get ready() { return !!this.d || this.failed; }
   bySlug(k: string) { const e = Object.entries(this.d?.r || {}).find(([, x]) => x.k === k), s = this.d?.sd[k]; return e ? { id: e[0], dish: e[1] } : s ? { id: "", dish: s } : null; } }
 export const home = new Home();
+onLang(() => { if (home.d) home.load().catch(() => {}); });
 if (wk.v.items.length) home.load().catch(() => {});
 
 /** Every home dish and side of the week with its portions: what the shopping list adds up. */

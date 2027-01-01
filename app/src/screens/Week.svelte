@@ -5,6 +5,7 @@
   import Seg from "../ui/Seg.svelte";
   import Again from "../ui/Again.svelte";
   import Stepper from "../ui/Stepper.svelte";
+  import CookDay from "../ui/CookDay.svelte";
   import SetCard from "../ui/SetCard.svelte";
   import WeekPlan from "../ui/WeekPlan.svelte";
   import WeekDishes from "../ui/WeekDishes.svelte";
@@ -32,7 +33,7 @@
 <div class="page">
   <div class="mast"><h1>{tx("My week")}</h1>
     {#if set || !has}<div class="set"><div class="tf"><span>{tx("People")}</span><Stepper min={1} max={12} label="People" bind:value={() => w.people, (v) => edit(() => { w.people = v; })} /></div>
-      <label class="tf"><span>{tx("Cooking day")}</span><input type="date" value={w.start} onchange={(e) => { const v = (e.target as HTMLInputElement).value; if (v) { w.start = v; w.done = w.done.filter((k) => /^[hbo]:/.test(k)); wk.save(); } }} /></label></div>
+      <CookDay bind:start={() => w.start, (v) => { if (v === w.start) return; w.start = v; w.done = w.done.filter((k) => /^[hbo]:/.test(k)); wk.save(); }} /></div>
     {:else}<button class="sum" onclick={() => (set = true)}><span>{w.people} {tx(w.people === 1 ? "person" : "people")}, {tx("cooking on")} {dayOf(w.start, 0).toLocaleDateString(dloc(), { weekday: "long", day: "numeric", month: "long" })}</span><b>{tx("Change")}</b></button>{/if}
   </div>
   {#if has}<div class="segw"><Seg options={["Plan", "Dishes", "Shopping"]} value={view} onchange={show} /></div>{/if}
@@ -47,10 +48,8 @@
   {:else}<WeekShop />{/if}
 </div>
 <style>
-  .set { display: grid; grid-template-columns: auto minmax(0, 190px); gap: 16px; align-items: end; justify-content: start; margin-top: 8px; --sunk: var(--fr-2); --raised: var(--fr); --sh-1: 0 0 0 0; color-scheme: dark; }
-  .set input { height: 46px; min-height: 46px; }
-  :global(html.bigtext) .set { grid-template-columns: minmax(0, 260px); gap: 10px; } :global(html.bigtext) .set :global(.stp) { justify-self: start; }
-  @media (max-width: 345px) { .set { grid-template-columns: minmax(0, 190px); gap: 10px; } }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 8px; --sunk: var(--fr-2); --ink-2: var(--fr-mute); --surface: var(--fr); --raised: var(--fr); --sh-1: 0 0 0 0; color-scheme: dark; }
+  .set .tf { justify-items: start; } @media (min-width: 740px) { .set { grid-template-columns: auto minmax(0, 420px); gap: 28px; align-items: end; justify-content: start; } }
   .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--fr-ink); font-size: 15.5px; text-align: left; } .sum b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .first { margin-bottom: 14px; } .gr { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); } @media (min-width: 994px) { .gr > :global(:nth-child(4)) { display: none; } }
   .nw { margin-top: 24px; } .segw { margin: 0 0 12px; } .ov { display: grid; gap: 10px; justify-items: start; padding: 18px 20px 20px; margin-bottom: 20px; max-width: 720px; } .ov h2 { font: 800 26px/1 var(--f-mark); }

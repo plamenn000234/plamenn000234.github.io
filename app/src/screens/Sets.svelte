@@ -30,7 +30,7 @@
     <p class="note">{tx("Three dishes, one shopping list, one cooking session. Dinner is ready for five evenings and one lunch.")}</p></div>
   <EatBar />
   <PastWeeks />
-  {#if home.d}{@const d = home.d}<div class="chips" role="group" aria-label={tx("Show")}>{#each SHOW as [name], i (name)}<button aria-pressed={on === i} onclick={() => (on = i)}>{tx(name)} <small>{lists[i].length}</small></button>{/each}</div>
+  {#if home.d}{@const d = home.d}<div class="chips rowx" role="group" aria-label={tx("Show")}>{#each SHOW as [name], i (name)}<button aria-pressed={on === i} onclick={() => (on = i)}>{tx(name)} <small>{lists[i].length}</small></button>{/each}</div>
     <div class="gr">{#each more || !near.length ? [...near, ...far] : near as { s } (s.id)}<SetCard {s} {d} />{/each}</div>
     {#if far.length && near.length && !more}<button class="far" onclick={() => (more = true)}>{tx("Sets with more changes")} <small>{far.length}</small></button>{/if}
     {#if !near.length && !far.length}<p class="note no">{tx(eatsAll(eat.v) ? "No set here yet." : "No set fits all of this. Take one answer off, or build the week yourself.")}</p>{/if}{/if}
@@ -39,7 +39,7 @@
   {#if home.ready}<a class="lib l2" href="#recipes"><span><b>{tx("Build your own week")}</b><small>{tx("Any of the")} {nf(R.length)} {tx("recipes can go into a week")}</small></span><Icon name="fwd" size={16} /></a>{/if}
 </div>
 <style>
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .chips { margin-block: 0 14px; }
   .chips button { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-c); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 14.5px; font-weight: 500; }
   .chips small { margin-left: 2px; font-size: 13px; color: var(--muted); }
   .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; } .chips button[aria-pressed="true"] small { color: inherit; opacity: .8; }

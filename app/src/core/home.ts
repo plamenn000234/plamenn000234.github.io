@@ -4,6 +4,7 @@ import type { Lang } from "./i18n.svelte";
 import { inches, region } from "./region";
 import { usWords } from "./usWords";
 import { fmtG0 } from "./util";
+import { joinEs } from "./setsLang";
 
 /** [grams for 4, amount, unit, flags (p at home already, e for the evening, d drained), shop section, name, name in Spanish] */
 export type HomeIng = [g: number, q: number, u: string, fl: string, sec: number, en: string, es: string];
@@ -25,11 +26,15 @@ export const SET_DAYS: [number[], number[], number[]] = [[2, 4], [3, 5], [1, 2]]
 /** Home dishes stay in the fridge for two days at most (UK advice: eat leftovers within 48 hours); later evenings come from the freezer. */
 export const HOME_KEEP = 48;
 
-let data: Promise<HomeData> | null = null;
-export const loadHome = () => (data ||= import("./sets.json").then((m) => m.default as unknown as HomeData, (e) => { data = null; throw e; }));
-export const loc = (x: [string, string] | null | undefined, l: Lang) => (x ? (l === "es" ? x[1] : usWords(x[0])) : "");
+let data: Promise<HomeData> | null = null, both: Promise<HomeData> | null = null;
+/** The dishes in English; with `es` the Spanish texts are in their places too. Without that file (never saved, no network) the English words stand in. */
+export const loadHome = (es = false): Promise<HomeData> => {
+  const en = (data ||= import("virtual:sets-en").then((m) => m.default as HomeData, (e) => { data = null; throw e; }));
+  return es ? (both ||= Promise.all([en, import("virtual:sets-es")]).then(([d, m]) => joinEs(d, m.default), () => { both = null; return en; })) : en;
+};
+export const loc = (x: [string, string] | null | undefined, l: Lang) => (x ? (l === "es" && x[1]) || usWords(x[0]) : "");
 /** The name of a product on the shopping list. */
-export const prodName = (e: { en: string; es: string }, l: Lang) => (l === "es" ? e.es : usWords(e.en));
+export const prodName = (e: { en: string; es: string }, l: Lang) => ((l === "es" && e.es) || usWords(e.en));
 
 /* ---------- amounts ---------- */
 const FRAC: [number, string][] = [[0, ""], [0.25, "¼"], [0.5, "½"], [0.75, "¾"], [1, ""]];
