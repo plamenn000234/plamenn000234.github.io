@@ -120,7 +120,7 @@ HT = {
                week="Week {w}: {n}", wp="Cook three dishes in one go on Sunday, {m} in all, and dinner is ready from Monday to Friday.", open="Open this week", all="See all 52 weeks",
                ph="{n} tech cards that follow your guests", pp="Grams, temperatures, HACCP points and 14 allergens on every card. Move the number and every line moves with it.", browse="Browse tech cards", event="Plan an event",
                eat="{a} and {b}", days=["Sunday", "Mon", "Tue", "Wed", "Thu", "Fri"], buy="To buy for <span class=\"np\">4</span>", rest="and {n} more lines", shop="Whole shopping list", kcal="{k} kcal and {p} g of protein",
-               nx="The next four weeks", nxp="Every week has three dinners, one shopping list and a cooking plan by the minute.", more="All ready weeks", single="{n} single recipes for home",
+               nx="The next four weeks", nxp="Every week has three dinners, one shopping list and a cooking plan by the minute.", more="All ready weeks", din="Dinner tonight", dinp="On the table within 45 minutes, for two to eight.", single="{n} single recipes for home",
                ban="An event for <span class=\"np2\">80</span>", banp="Menus with quantities, an order list and a prep plan by the day.", bl=[("Wedding banquet", "/plan/wedding-banquet-120-guests/"), ("Buffet dinner", "/plan/buffet-dinner-100-guests/"), ("Canapé reception", "/plan/canape-reception-100-guests/"), ("All event planners", "/plan/")],
                cal="Work it out", calp="Kitchen calculators that open at once, no sign-up.",
                lib="The library", libp="{n} tech cards in {c} collections, open to everyone. Search by dish, product or cuisine.", libs="Search {n} cards", liba="All collections", libg=[("Cuisines", "cuisine"), ("Dishes", "dish"), ("Pastry and bread", "pastry"), ("Events", "event")],
@@ -130,7 +130,7 @@ HT = {
                week="Semana {w}: {n}", wp="Cocina tres platos de una vez el domingo, {m} en total, y la cena está lista de lunes a viernes.", open="Abrir esta semana", all="Ver las 52 semanas",
                ph="{n} fichas técnicas que siguen a tus comensales", pp="Gramos, temperaturas, puntos APPCC y 14 alérgenos en cada ficha. Cambia el número y cambia cada línea.", browse="Ver las fichas", event="Planificar un evento",
                eat="{a} y {b}", days=["domingo", "lunes", "martes", "miércoles", "jueves", "viernes"], buy="Comprar para <span class=\"np\">4</span>", rest="y {n} líneas más", shop="Lista de la compra entera", kcal="{k} kcal y {p} g de proteína",
-               nx="Las próximas cuatro semanas", nxp="Cada semana trae tres cenas, una lista de la compra y un plan de cocina minuto a minuto.", more="Todos los menús", single="{n} recetas sueltas para casa",
+               nx="Las próximas cuatro semanas", nxp="Cada semana trae tres cenas, una lista de la compra y un plan de cocina minuto a minuto.", more="Todos los menús", din="Para cenar hoy", dinp="En la mesa en 45 minutos, para dos a ocho personas.", single="{n} recetas sueltas para casa",
                ban="Un evento para <span class=\"np2\">80</span>", banp="Menús con cantidades, lista de pedido y plan de producción por días (en inglés).", bl=[("Banquete de boda", "/plan/wedding-banquet-120-guests/"), ("Cena bufé", "/plan/buffet-dinner-100-guests/"), ("Recepción con canapés", "/plan/canape-reception-100-guests/"), ("Todos los planificadores", "/plan/")],
                cal="Calcular", calp="Calculadoras de cocina que se abren al momento, sin registro.",
                lib="La biblioteca", libp="{n} fichas técnicas en español, abiertas para todos. Busca por plato, producto o cocina.", libs="Buscar entre {n} fichas", liba="Todas las colecciones", libg=[("Cocinas", "cuisine"), ("Platos", "dish"), ("Pastelería y pan", "pastry"), ("Eventos", "event")],
@@ -214,6 +214,8 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
     if two:
         nx = (f'<section class="nx"><div class="sh"><h2>{t["nx"]}</h2><p>{t["nxp"]}</p></div><ul class="wk4" data-next>{next_four(w, order, by, lang)}</ul>'
               f'<p class="ln"><a href="{Y.PATH[lang]}">{t["all"]}</a><a href="{T["home"][0]}">{t["more"]}</a><a href="{HR.PATHS[lang]}">{t["single"].format(n=ctx["n_home"])}</a></p></section>')
+        din = "".join(f'<li><a href="{HR.address(ctx, d, lang)}"><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><b>{e(d["n"][0 if lang == "en" else 1])}</b><small>{HR.mins(d["min"])}</small></a></li>' for d in ctx["tonight"])
+        nx += f'<section class="shf din"><div class="sh"><h2>{t["din"]}</h2><p>{t["dinp"]}</p></div><div class="shw2"><ul>{din}</ul></div></section>'
     cols = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{e(n)} <small>{c}</small></a></li>" for n, u, c in groups[k][:9])}</ul></div>' for h, k in t["libg"] if groups.get(k))
     lib = (f'<section class="lb bleed"><div class="w"><div class="sh"><h2>{t["lib"]}</h2><p>{t["libp"].format(n=n_rec, c=n_col)}</p><button class="ms" type="button" data-search=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>{t["libs"].format(n=n_rec)}</button></div>'
            f'<div class="lbc">{cols}</div><p class="ln"><a href="{T["lib"][0]}">{t["liba"]}</a></p></div></section>')
@@ -234,7 +236,8 @@ def hot(text):
 def index_row(card):
     """A collection tile as a line of the index: the name and the number of cards."""
     u, n = re.search(r'href="([^"]+)"', card).group(1), re.search(r"<small>([\d,.]+)", card).group(1)
-    return f'<li><a href="{u}">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
+    pic = re.search(r'src="([^"]+)"', card).group(1)
+    return f'<li><a href="{u}"><img src="{pic}" alt="" width="36" height="36" loading="lazy" decoding="async">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
 
 
 def big_pictures(root, out):

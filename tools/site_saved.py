@@ -15,7 +15,7 @@ T = {
 def build(page, buttons, noindex):
     for lang, t in T.items():
         noindex.add(PATHS[lang])
-        sec = "".join(f'<section data-k="{k}" hidden><h2>{t[k]}</h2><ul class="nx"></ul></section>' for k in "hwc")
+        sec = "".join(f'<section data-k="{k}" hidden><h2>{t[k]}</h2><ul class="dsh"></ul></section>' for k in "hwc")
         page(PATHS[lang], t["h1"] + " | Toquebook", t["lead"],
              f'<h1>{t["h1"]}</h1><p class="lead">{t["lead"]}</p><noscript><p>{t["js"]}</p></noscript>'
              f'<div id="sv" data-rm="{t["rm"]}" data-gone="{t["gone"]}" data-undo="{t["undo"]}">{sec}<div class="sv0" hidden><img src="/img/big/pot.webp" alt="" width="200" height="200"><div><h2>{t["none"]}</h2><p>{t["nonep"]}</p><div class="acts"><a class="btn p" href="{t["a"][0][1]}">{t["a"][0][0]}</a><a class="btn" href="{t["a"][1][1]}">{t["a"][1][0]}</a></div></div></div></div>'

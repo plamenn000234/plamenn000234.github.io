@@ -53,6 +53,19 @@ def words(d):
     return {re.sub(r"(es|s)$", "", x["n"][0].lower().split(",")[0]) for x in d["i"] if not x["home"] and not re.search(r"stock|onion|garlic|carrot|butter$|tomato paste|bunch|celery", x["n"][0], re.I)}
 
 
+def tonight(dishes, n=8, top=45):
+    """Quick dinners for the home page: one from each kind of food in turn, the shortest first, no two with the same drawing."""
+    kinds = {}
+    for d in sorted((d for d in dishes if d["min"] <= top and not d.get("c")), key=lambda d: (d["min"], d["n"][0])): kinds.setdefault(group(d), []).append(d)
+    out = []
+    while len(out) < n and any(kinds.values()):
+        for k in list(kinds):
+            while kinds[k]:
+                d = kinds[k].pop(0)
+                if d["art"] not in {x["art"] for x in out}: out.append(d); break
+    return out[:n]
+
+
 def group(d):
     """The heading a dinner stands under: by the meat or fish there is most of. Stock, pâté and fish sauce do not count."""
     if d["dt"]: return "vegan" if d["dt"] == 2 else "veg"
