@@ -62,7 +62,7 @@ function amount0(q: number, u: string, l: Lang): string {
   if (u === "ml" || u === "g") return q >= 1000 ? Math.round(q / 10) / 100 + (u === "g" ? " kg" : " l") : five(q) + " " + u;
   if (u === "l") return Math.round(q * 10) / 10 + " l";
   if (u === "tsp" && q >= 3) { q /= 3; u = "tbsp"; }
-  const n = u === "tbsp" || u === "tsp" ? frac(q, q >= 2 ? 0.5 : 0.25) : q >= 3 ? String(Math.round(q)) : u === "can" || !u || u === "large" || u === "small" ? frac(q, 0.5) : String(Math.max(1, Math.round(q)));
+  const n = u === "tbsp" || u === "tsp" ? frac(q, q >= 2 ? 0.5 : 0.25) : q >= 3 ? String(Math.round(q)) : u === "can" || u === "clove" || !u || u === "large" || u === "small" ? frac(q, 0.5) : String(Math.max(1, Math.round(q)));
   const w = WORD[u]; if (!w) return n;
   const many = !/^(1|½|¼|¾)$/.test(n), t = w[(l === "es" ? 2 : 0) + (many ? 1 : 0)]; return t ? n + " " + t : n;
 }

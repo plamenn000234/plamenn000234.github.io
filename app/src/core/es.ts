@@ -4138,4 +4138,5 @@ export const ES: Record<string, string> = {
 "From a web page, Excel or CSV": "Desde una página web, Excel o CSV",
 "Write your own card": "Escribe tu propia ficha",
 "In the app": "En la app",
+"from step {0}": "del paso {0}",
 };

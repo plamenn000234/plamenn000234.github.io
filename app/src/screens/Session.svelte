@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, lang, dloc } from "../core/i18n.svelte";
+  import { t as tx, tf, lang, dloc } from "../core/i18n.svelte";
   // Several dishes cooked in one go: one step at a time in the order that fills the waiting, with the minutes and the timers.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -16,6 +16,7 @@
   import { mealsOf } from "../core/week";
   import { BASE, SET_DAYS, clock, fill, ingText, loc, session, sizeNote, type HomeDish } from "../core/home";
   import { fitSet, pickIds } from "../core/eat";
+  import { partsOf, type Part } from "../core/stepPart";
   import { router } from "../core/router.svelte";
   import { voice, type Said } from "../core/voice.svelte";
   import { cookedNow } from "../core/diary.svelte";
@@ -45,6 +46,11 @@
   const cur = $derived(i >= 0 && i < S.jobs.length ? S.jobs[i] : null);
   const step = (j: { dish: number; step: number }) => list[j.dish].h.s[j.step];
   const txt = (j: { dish: number; step: number }) => { const s = step(j); return fill(loc([s[5], s[6]], lang.v), list[j.dish].p / BASE, lang.v); };
+  /** What this step takes of each product: "half of the garlic" is its own weight, and the chicken cut in step 1 is not weighed again. */
+  const parts = $derived.by(() => { const c = cur, out = new Map<number, Part>(); if (!c) return out; const h = list[c.dish].h;
+    for (const k of step(c)[4]) { const at = h.s.flatMap((s, n) => (s[4].includes(k) ? [{ at: n, text: s[5] }] : [])), x = partsOf(h.i[k][5], at)[at.findIndex((y) => y.at === c.step)]; out.set(k, x.from < 0 ? x : { f: null, from: S.jobs.findIndex((j) => j.dish === c.dish && j.step === x.from) + 1 }); }
+    return out; });
+  const amount = (k: number) => { const c = cur!; return ingText(list[c.dish].h.i[k], (list[c.dish].p / BASE) * (parts.get(k)?.f ?? 1), lang.v); };
   const name = (j: { dish: number }) => loc(list[j.dish].h.n, lang.v);
   /** What is on the stove, for the timer: two pots of one dish are told apart by the product there is most of. */
   const inPot = (j: { dish: number; step: number }) => { const h = list[j.dish].h, [x] = step(j)[4].map((k) => h.i[k]).sort((a, b) => b[0] - a[0]); return x ? loc([x[5], x[6]], lang.v).split(/, | \(/)[0] : ""; };
@@ -61,17 +67,20 @@
   // read aloud: the dish when there are several, the step, then its amounts
   const read = () => {
     if (!cur) return; const l = lang.v === "es" ? "es" : "en", h = list[cur.dish].h, c = cur;
-    const amounts = step(c)[4].filter((k) => !ticks.has(i + ":" + k)).map((k) => { const x = h.i[k]; return loc([x[5], x[6]], lang.v) + ", " + ingText(x, list[c.dish].p / BASE, lang.v)[0]; });
+    const amounts = step(c)[4].filter((k) => !ticks.has(i + ":" + k) && !(parts.get(k)!.from > 0)).map((k) => { const x = h.i[k]; return loc([x[5], x[6]], lang.v) + ", " + amount(k)[0] + (parts.get(k)!.f === null ? " " + tx("in all") : ""); });
     const say: Said[] = [[(one ? "" : name(c) + ". ") + txt(c), l]]; if (amounts.length) say.push([amounts.join(". ") + ".", l]);
     voice.say(say);
   };
   $effect(() => { void i; if (voice.on && cooking) untrack(read); });
   $effect(() => () => voice.stop());
+  /** The cook started the clock by a tap on the time in the text: the button does not start another one. */
+  const timed = $derived(!!cur && timers.list.some((t) => !t.fired && t.ctx === name(cur) && t.dur === cur.wait * 60 && t.end - t.dur * 1000 >= (st.v.k === key ? st.v.t : 0)));
   function done(timer: boolean) {
     if (!cur) return; haptic(12);
     // this dish goes on: its timer that has rung is dealt with
     for (const t of timers.list.filter((x) => x.fired && x.label === name(cur))) timers.remove(t.id);
-    if (timer) timers.add(cur.wait * 60, name(cur), inPot(cur), true);
+    // the step was done once already and then taken back: its clock starts again, it does not get a second one
+    if (timer) { for (const t of timers.list.filter((x) => x.label === name(cur) && x.ctx === inPot(cur) && x.dur === cur.wait * 60)) timers.remove(t.id); timers.add(cur.wait * 60, name(cur), inPot(cur), true); }
     // the last step ticks the cooking off in my week
     if (i + 1 >= S.jobs.length && !id) { wk.v.done = [...new Set([...wk.v.done, ...list.map((x) => x.id + ".0.c")])]; wk.save(); }
     if (i + 1 >= S.jobs.length) cookedNow(list.map((x) => x.id));
@@ -96,10 +105,10 @@
       {#if free > 4}<p class="free"><Icon name="timer" size={18} />{tx("Free for about")} {minText(free)}. {tx("Then:")}</p>{/if}
       <div class="who"><img src="{ROOT}img/dish/{list[cur.dish].h.art}.webp" alt="" width="64" height="64" /><b>{name(cur)}</b>{#if voice.can}<button class="vo" aria-pressed={voice.on} aria-label={tx("Read the steps aloud")} onclick={() => voice.toggle()}><Icon name="voice" size={20} /></button>{/if}</div>
       <p class="big"><Timed text={withUS(txt(cur))} ctx={name(cur)} /></p>
-      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = ingText(x, list[cur.dish].p / BASE, lang.v)}{@const on = ticks.has(i + ":" + k)}<li><button aria-pressed={on} onclick={() => tick(i + ":" + k)}><span>{#if on}<Icon name="check" size={16} />{/if}{loc([x[5], x[6]], lang.v)}</span><b>{a}{#if g}<small>{" "}{g}</small>{/if}</b></button></li>{/each}</ul>{/if}
+      {#if s[4].length}<ul class="use">{#each s[4] as k (k)}{@const x = list[cur.dish].h.i[k]}{@const [a, g] = amount(k)}{@const pt = parts.get(k)!}{@const on = ticks.has(i + ":" + k)}<li><button aria-pressed={on} onclick={() => tick(i + ":" + k)}><span>{#if on}<Icon name="check" size={16} />{/if}{loc([x[5], x[6]], lang.v)}</span>{#if pt.from > 0}<small class="fr">{tf("from step {0}", pt.from)}</small>{:else}<b>{a}{#if g}<small>{" "}{g}</small>{/if}{#if pt.f === null}<small>{" "}{tx("in all")}</small>{/if}</b>{/if}</button></li>{/each}</ul>{/if}
       {#if heat(i)}<p class="heat"><Icon name="tool-oven" size={18} />{tx("Heat the oven to")} {withUS(heat(i) + " °C")}</p>{/if}
-      {#if cur.wait >= 3}<button class="un nt" onclick={() => done(false)}>{tx("Done, no timer")}</button>{/if}
-      <div class="ab">{#if i > 0}<button class="bs" aria-label={tx("Step back")} onclick={() => set(i - 1)}><Icon name="back" size={22} /></button>{/if}{#if cur.wait >= 3}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}</div>
+      {#if cur.wait >= 3 && !timed}<button class="un nt" onclick={() => done(false)}>{tx("Done, no timer")}</button>{/if}
+      <div class="ab">{#if i > 0}<button class="bs" aria-label={tx("Step back")} onclick={() => set(i - 1)}><Icon name="back" size={22} /></button>{/if}{#if cur.wait >= 3 && !timed}<Button kind="pri" icon="timer" onclick={() => done(true)}>{tx("Done, start")} {exactMin(cur.wait)}</Button>{:else}<Button kind="pri" icon="check" onclick={() => done(false)}>{tx("Done")}</Button>{/if}</div>
     </section>{/key}
   {:else if one}{@const h = list[0].h}
     <section class="ticket hang st0"><div class="who"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="64" height="64" /><b>{loc(h.n, lang.v)}</b></div>

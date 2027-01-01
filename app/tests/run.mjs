@@ -290,6 +290,17 @@ await test("global search: guests open the card at that number, a screen of the 
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
+await test("cooking at home: a step shows its own share, what was weighed before is not weighed again, a step done twice has one clock", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#session-h:butterchicken?p=4"); await p.waitForSelector("h1:has-text('Step 1')");
+  const row = (s) => p.locator(".use li", { hasText: s }).first().innerText(); const garlic = await row("Garlic"); assert(/2½ cloves/.test(garlic), garlic);
+  await p.click(".ab button:has-text('Done, start 30 min')"); await p.waitForSelector("h1:has-text('Step 2')"); assert(/2½ cloves/.test(await row("Garlic")), "the rest of the garlic");
+  await p.click("button[aria-label='Step back']"); await p.waitForSelector("h1:has-text('Step 1')"); await p.click(".ab button:has-text('Done, start 30 min')"); await p.waitForSelector("h1:has-text('Step 2')");
+  const clocks = () => p.evaluate(() => JSON.parse(localStorage.getItem("cs-timers") || "[]").length); assert((await clocks()) === 1, "one clock, not " + (await clocks()));
+  // the time in the text started by hand: the button only goes on
+  await p.click(".big .tm"); await p.waitForSelector(".ab button:text-is('Done')"); await p.click(".ab button:has-text('Done')"); await p.waitForSelector("h1:has-text('Step 3')"); assert((await clocks()) === 2, "two clocks, not " + (await clocks()));
+  assert(/from step 1/.test(await row("Chicken")), await row("Chicken")); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("timer starts from a recipe step", async () => {
   const p = await page(); await p.goto(BASE + "#r-" + rid); await p.waitForSelector(".steps li");
   const tm = p.locator(".steps .tm").first();
