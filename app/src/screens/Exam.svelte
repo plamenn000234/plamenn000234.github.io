@@ -7,6 +7,7 @@
   import { t as tx, tf, tp } from "../core/i18n.svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
+  import ExamPaper from "../ui/ExamPaper.svelte";
   import LearnHead from "../ui/LearnHead.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Empty from "../ui/Empty.svelte";
@@ -64,17 +65,8 @@
           {#if s.sub && pass}
             <div class="cf card pad"><label class="tf"><span>{tx("Name on the certificate")}</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(lv)}>{tx("Certificate PDF")}</Button></div>
           {/if}
-          <ol class="qz">
-            {#each s.qs as { x, m }, i}
-              <li class="card"><small>{tx("Module")} {m.n} · {m.t}</small><p>{x[0]}</p><div class="opts">
-                {#each s.o[i] as j}<button class:sel={s.a[i] === j} class:right={s.sub && j === x[2]} class:wrong={s.sub && s.a[i] === j && j !== x[2]} aria-pressed={s.a[i] === j} disabled={s.sub} onclick={() => pick(i, j)}>{x[1][j]}</button>{/each}
-              </div></li>
-            {/each}
-          </ol>
-          <div class="foot">
-            {#if s.sub}<Button kind="pri" href="#learn">{tx("Back to Learn")}</Button>
-            {:else}<span class="note">{na < n ? tf("{0} unanswered count as wrong", n - na) : tx("All answered")}</span><Button kind="pri" onclick={finish}>{tx("Finish the exam")}</Button>{/if}
-          </div>
+          <ExamPaper qs={s.qs} order={(i) => s.o[i]} a={{ ...s.a }} sub={s.sub} onpick={pick} onfinish={finish} />
+          {#if s.sub}<div><Button kind="pri" href="#learn">{tx("Back to Learn")}</Button></div>{/if}
         {/if}
         {#if !s && r?.pass}
           <div class="cf card pad"><label class="tf"><span>{tx("Name on the certificate")}</span><input id="cert-name" bind:value={LP.v.name} onchange={() => LP.save()} placeholder={tx("Your full name")} autocomplete="name" /></label><Button kind="pri" icon="pdf" onclick={() => cert(lv)}>{tx("Certificate PDF")}</Button></div>
@@ -84,12 +76,12 @@
   </div>
 </LearnLoad>
 <style>
-  .xb { display: grid; gap: 14px; margin-top: 18px; }
+  .xb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
   .intro { display: grid; gap: 12px; } .intro > p:first-child { font-size: 15px; line-height: 1.5; }
   .mods { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; color: var(--ink-2); }
   .mods li { display: flex; align-items: center; gap: 8px; } .mods li.ok { color: var(--ok); } .mods :global(svg) { flex: none; } .d { width: 14px; height: 14px; flex: none; display: grid; place-items: center; } .d::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
   .okl { font-weight: 700; color: var(--ok); }
-  .tm { position: sticky; top: 8px; z-index: 5; display: flex; align-items: baseline; gap: 12px; padding: 12px 16px 16px; border-radius: var(--r-m); background: var(--hero); color: var(--hero-ink); box-shadow: var(--sh-2); overflow: hidden; }
+  .tm { position: sticky; top: calc(var(--sat) + 70px); z-index: 5; display: flex; align-items: baseline; gap: 12px; padding: 12px 16px 16px; border-radius: var(--r-m); background: var(--hero); color: var(--hero-ink); box-shadow: var(--sh-2); overflow: hidden; }
   .tm b { font: 700 24px var(--f-num); letter-spacing: -.02em; } .tm span { font-size: 13px; color: var(--hero-muted); }
   .tm i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--accent); transition: width 1s linear; }
   .tm.low b { color: #FF9A5C; }
@@ -98,14 +90,4 @@
   .res b { font-size: 18px; } .res p { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
   .res.fz { display: flex; align-items: center; gap: 12px; padding-left: 8px; }
   .cf { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .cf .tf { flex: 1 1 220px; }
-  .qz { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: q; }
-  .qz li { padding: 16px; counter-increment: q; } .qz small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .qz p { font-weight: 600; font-size: 15.5px; margin-bottom: 10px; } .qz p::before { content: counter(q) ". "; color: var(--muted); }
-  .opts { display: grid; gap: 8px; }
-  .opts button { text-align: left; padding: 11px 14px; border: 0; border-radius: var(--r-s); background: var(--sunk); color: var(--ink); font-size: 14.5px; line-height: 1.4; }
-  .opts button.sel { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
-  .opts button.right { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); }
-  .opts button.wrong { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--warn); }
-  .opts button:disabled { cursor: default; opacity: 1; }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
 </style>

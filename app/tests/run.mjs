@@ -429,7 +429,7 @@ await test("learn: lesson with diagram, mark done, test, mistakes, card of the d
   await p.locator("#daily .opts button").first().click(); await p.waitForSelector(".dres");
   if (SHOTS) await p.screenshot({ path: SHOTS + "/learn.png", fullPage: true });
   const miss = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("bb-learn")).miss).length);
-  if (miss) { await p.goto(BASE + "#review"); await p.waitForSelector(".qz li"); }
+  if (miss) { await p.goto(BASE + "#review"); await p.waitForSelector(".one .opts button"); await p.locator(".one .opts button").first().click(); await p.waitForSelector(".one .nx p"); }
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 
@@ -444,8 +444,11 @@ await test("station practice, level exam and skills passport", async () => {
   const pr = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).prac["standard-cuts"]); assert(pr.by === "Chef Ana Ruiz" && pr.c.length === nc, "prac " + JSON.stringify(pr));
   // level exam: 40 questions from the level, a timer, one attempt a day
   await p.goto(BASE + "#exam-l3"); await p.click("button:has-text('Start the exam')"); await p.waitForSelector(".tm b");
-  const n = await p.locator(".qz li").count(); assert(n === 40, "exam has 40 questions, got " + n);
-  for (let i = 0; i < n; i++) await p.locator(".qz li").nth(i).locator(".opts button").first().click();
+  const n = await p.locator(".nums button").count(); assert(n === 40, "exam has 40 questions, got " + n);
+  for (let i = 0; i < n; i++) { await p.locator(".nums button").nth(i).click(); await p.locator(".one .opts button").first().click(); }
+  assert(await p.locator(".nums .an").count() === n, "an answered number is not marked"); assert(!(await p.locator(".right, .wrong").count()), "the exam shows the marks before the end");
+  await p.setViewportSize({ width: 390, height: 844 }); await p.locator(".nums button").nth(6).click(); await p.evaluate(() => scrollTo({ top: 400, behavior: "instant" })); await p.waitForTimeout(150);
+  const hid = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.querySelector(".tm").getBoundingClientRect().top - document.querySelector("header.top").getBoundingClientRect().bottom]); assert(hid[0] <= 0 && hid[1] >= 0, "exam on a phone: sideways " + hid[0] + ", the clock under the head " + hid[1]);
   await p.click("button:has-text('Finish the exam')"); await p.waitForSelector(".res b");
   const ex = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).exam.l3); assert(typeof ex.last === "number" && ex.day, "exam " + JSON.stringify(ex));
   await p.reload(); await p.waitForSelector("text=Next attempt tomorrow"); assert(!(await p.locator("button:has-text('Start the exam')").count()), "second try the same day");
@@ -1369,8 +1372,9 @@ await test("classes: single lessons, a class exam, a second teacher, a student w
   await s.fill("input[placeholder='6 letters']", code); await s.fill("input[placeholder='First and last name']", "Mia Guest"); await s.click(".cls button:has-text('Join')");
   await s.waitForSelector("h1:has-text('Group 3A')"); await s.waitForSelector(".ml li:has-text('Lesson: Roux')");
   await s.click(".ml a:has-text('Class exam: Sauce check')"); await s.click("button:has-text('Start the exam')"); await s.waitForSelector(".tm b");
-  const n = await s.locator(".qz li").count(); assert(n === 10, "exam has 10 questions, got " + n);
-  for (let i = 0; i < n; i++) await s.locator(".qz li").nth(i).locator(".opts button").first().click();
+  const n = await s.locator(".nums button").count(); assert(n === 10, "exam has 10 questions, got " + n);
+  for (let i = 0; i < n; i++) { await s.locator(".nums button").nth(i).click(); await s.locator(".one .opts button").first().click(); }
+  assert(await s.locator(".nums .an").count() === n, "an answered number is not marked"); assert(!(await s.locator(".right, .wrong").count()), "the exam shows the marks before the end");
   await s.click("button:has-text('Finish the exam')"); await s.waitForSelector(".res"); await s.waitForTimeout(1000);
   await s.reload(); await s.waitForSelector(".res"); assert(await s.locator("button:has-text('Start the exam')").count() === 0, "one attempt only");
   // the teacher sees the student, the score and the questions the class got wrong

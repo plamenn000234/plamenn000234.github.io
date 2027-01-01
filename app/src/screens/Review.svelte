@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx,  } from "../core/i18n.svelte";
+  import { t as tx, tf } from "../core/i18n.svelte";
   // Repeat mistakes: wrong answers come back after a day. A right answer clears one.
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
@@ -8,13 +8,13 @@
   import Empty from "../ui/Empty.svelte";
   import { qOf } from "../core/learn";
   import { LP, missDue, shuf, addMiss } from "../core/learnProgress.svelte";
-  import { withF } from "../core/region";
+  import Question from "../ui/Question.svelte";
   import { G } from "../core/game.svelte";
-  let round = $state<{ keys: string[]; a: Record<string, number>; early: boolean } | null>(null);
+  let round = $state<{ keys: string[]; a: Record<string, number>; at: number; early: boolean } | null>(null);
   function start() {
     const due = missDue(), v = LP.v;
     const keys = (due.length ? due : Object.keys(v.miss)).sort((a, b) => v.miss[a].due - v.miss[b].due).slice(0, 10);
-    round = { keys, a: {}, early: !due.length };
+    round = { keys, a: {}, at: 0, early: !due.length };
   }
   function answer(k: string, j: number, right: number) {
     if (!round || round.a[k] != null) return; round.a[k] = j;
@@ -30,12 +30,12 @@
       {@const done = Object.keys(round.a).length}{@const ok = items.filter((it) => round!.a[it.k] === it.x[2]).length}
       <LearnHead crumb={tx("Learn") + " · " + tx("Practice")} title={tx("Repeat mistakes")} stats={[[tx("In this round"), items.length], [tx("Answered"), done], [tx("Right"), ok]]} />
       <p class="note sub">{tx(round.early && items.length ? "Nothing is due yet. Practise early if you like." : "Questions you got wrong come back after a day. Answer right to clear them.")}</p>
-      {#if items.length}
-        <ol class="qz">{#each items as it (it.k)}{@const a = round.a[it.k]}
-          <li class="card"><p>{withF(it.x[0])}<small>{tx("Module")} {it.m.n} · {it.m.t}</small></p><div class="opts">
-            {#each shuf(it.x[1].length, it.k) as j}<button disabled={a != null} class:right={a != null && j === it.x[2]} class:wrong={a === j && j !== it.x[2]} onclick={() => answer(it.k, j, it.x[2])}>{withF(it.x[1][j])}</button>{/each}
-          </div>{#if a != null && it.x[3]}<p class="why" role="status">{withF(it.x[3])}</p>{/if}</li>{/each}</ol>
-        <div class="foot"><Button icon="today" onclick={start}>{tx("New round")}</Button><Button kind="pri" href="#learn">{tx("Done")}</Button></div>
+      {#if items.length && round.at < items.length}{@const it = items[round.at]}
+        <Question at={round.at} marks={items.map((x) => (round!.a[x.k] == null ? null : round!.a[x.k] === x.x[2]))} q={it.x[0]} opts={it.x[1]} order={shuf(it.x[1].length, it.k)} right={it.x[2]} picked={round.a[it.k]} why={it.x[3]}
+          note="{tx("Module")} {it.m.n} · {it.m.t}" onpick={(j) => answer(it.k, j, it.x[2])} onnext={() => round!.at++}>{#snippet less()}{#if it.l}{tx("It is in the lesson")} <a href="#l-{it.l.id}">{it.l.t}</a>.{/if}{/snippet}</Question>
+      {:else if items.length}
+        <section class="card pad end"><h2>{tf("{0} of {1} right", ok, items.length)}</h2><p>{tx(ok === items.length ? "All cleared. They will not come back." : "The right ones are cleared. The others come back tomorrow.")}</p>
+          <div class="foot">{#if Object.keys(LP.v.miss).length}<Button icon="today" onclick={start}>{tx("New round")}</Button>{/if}<Button kind="pri" href="#learn">{tx("Done")}</Button></div></section>
       {:else}
         <Empty art="diary" title={tx("Nothing to repeat")}>{tx("Wrong answers from tests and the card of the day appear here.")}</Empty>
       {/if}
@@ -44,13 +44,6 @@
 </div>
 <style>
   .sub { margin: 14px 0; }
-  .qz { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .qz li { padding: 16px; } .qz p { font-weight: 600; font-size: 15.5px; margin-bottom: 10px; } .qz small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
-  .qz .why { margin: 12px 0 0; font-weight: 400; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
-  .opts { display: grid; gap: 8px; }
-  .opts button { text-align: left; padding: 11px 14px; border: 0; border-radius: var(--r-s); background: var(--sunk); color: var(--ink); font-size: 14.5px; }
-  .opts button.right { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); }
-  .opts button.wrong { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--warn); }
-  .opts button:disabled { cursor: default; }
-  .foot { display: flex; justify-content: space-between; gap: 8px; margin: 16px 0 8px; }
+  .end { display: grid; gap: 10px; max-width: 760px; } .end h2 { font-size: 24px; } .end p { color: var(--ink-2); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 </style>
