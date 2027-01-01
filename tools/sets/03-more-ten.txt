@@ -184,7 +184,7 @@
 16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
 120 | 120 ml | 6 | White wine | Vino blanco
 1000 | 1000 ml | 7 | Beef stock | Caldo de carne
-6 | 1 tsp p | 6 | Salt | Sal
+3 | ½ tsp p | 6 | Salt | Sal
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
 100 | e | 5 | Baguette | Baguette
 100 | e | 2 | Gruyère, grated | Gruyer rallado | gruyère
@@ -518,7 +518,7 @@
 2 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
 1000 | 1000 ml | 7 | Chicken stock | Caldo de pollo
 0.2 | 1 pc p | 6 | Bay leaf | Hoja de laurel
-3 | ½ tsp p | 6 | Salt | Sal
+1.5 | ¼ tsp p | 6 | Salt | Sal
 0.5 | 1 pinch p | 6 | Black pepper | Pimienta negra
 > 9+0 2 | Dice the bacon and fry it for 8 minutes, until crisp. Keep a third of it in the fridge for the bowls. | Corta el beicon en dados y fríelo 8 minutos, hasta que esté crujiente. Guarda un tercio en la nevera para los platos.
 > 6+8 3,4,5 | Dice the onion, carrot and celery. Cook them with the bacon for 8 minutes. | Pica la cebolla, la zanahoria y el apio. Cocínalos con el beicon 8 minutos.

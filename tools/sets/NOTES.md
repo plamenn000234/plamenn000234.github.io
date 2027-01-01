@@ -280,3 +280,43 @@ with published professional recipes and arithmetic. Nobody cooked them, so the r
 - bolognese: stays without wine; the `!` line says how to use it. The recipe registered in Bologna in 2023 has wine, the milk is optional.
 - tinga: 40 g of chipotle stays (Rick Bayless has 3 to 4 chillies for a pound of chicken), half for children. ale, dal, tomatosoup: the step says what to do when the meat, the toor dal or the tomatoes differ.
 - chilli, whitebean, chickencurry, madras: no change.
+
+## 20-quick.txt, 01.01.2027
+
+32 dinners that are on the table in 30 minutes or less. Before them no home dinner was quicker than 33 minutes, most took over an hour. The time counts every wait, and pasta and noodles are cooked in the steps and not left for the evening. Rice, potatoes or bread from `sides.map` cook beside the dish and are not in the number. Nobody has cooked them yet. Times are checked with `homeTime` (app/src/core/home.ts), amounts and temperatures at the desk.
+
+- Keeping (`st48`): these cards give the time of a part (sauce, filling, gravy, cooked meat), because a restaurant finishes the plate to order. At home the finished dish keeps the same two days as every dinner. "Do not keep tossed pasta" on the puttanesca card is about texture: the pasta goes soft, so the evening line says how to loosen it. `build_sets.py` now also reads "5 days" on a card and wants the card to allow at least the hours after `st`.
+- All pasta dishes: a dinner of 75 to 80 g of dry pasta a head; the cards for puttanesca, courgettebolognese and lecso are for a smaller plate, hence the kcal.
+- puttanesca: two cans of tuna added for protein. Salt only in the water.
+- chorizospaghetti: 30 g of chorizo a head, the card has 37 g, no sugar, 80 g of pasta for 100 g.
+- salmonfarfalle, misosalmon, chorizocod: fish to 63 °C, because it may be reheated (the cards for misosalmon and chorizocod serve it at 52 to 60 °C). chorizocod has water for the stock (no 9).
+- mushroompenne, peapenne: stock for wine (no 12); smoked bacon for pancetta.
+- prawnorzo: peeled prawns and bought fish stock (4, 9) for a stock of the shells, no ouzo.
+- sweetsourchicken: breast in cornflour fried in a pan, no egg (3); vinegar carries 12.
+- porklomein: fillet strips from the pan for marinated roast shoulder, no honey.
+- mapotofu: no fermented black beans and no chilli flakes; the bean paste brings the heat.
+- tofunoodles: pan-fried tofu, honey for sugar. `udon noodles, cooked` is new in tools/nutrition.py.
+- tomkha: breast sliced 5 mm, mushrooms and tomatoes added so that it is a dinner. No freezer time is taken over for the lime and herbs on top, they go in fresh.
+- panang: peanut butter for ground peanuts, green beans added. The paste has shrimp in it (2).
+- eggcurry: shorter: canned tomatoes, onions over a higher heat; the eggs are not fried; spinach added.
+- kadaipaneer: ground spices for the fresh masala, no soaking of the paneer.
+- sloppyjoes: plain burger buns for brioche (no 3, 7).
+- mushroomstroganoff: 2 tbsp of flour (1) so that the sour cream holds; mustard carries 12.
+- lecso: smoked sausage with its usual allergens (1, 9, 10); eggs cooked until set.
+- spetzofai: fresh pork sausages (1, 12), simmered to 75 °C.
+- zhajiang: hoisin and miso for tianmianjiang and huangjiang (hoisin has sesame, 11), no wine.
+- creamychicken: thin slices browned and finished in the sauce for a whole roast breast.
+- misosalmon: 15 minutes under the miso at most, no mirin.
+- chickengyros: strips from a hot pan for the pressed terrine; no fries in the pita, hence the lower kcal.
+- porkpeppercorn: fillet to 63 °C and 5 minutes of rest for loin to 66 °C.
+- saltimbocca: 150 g of chicken a head, the card has 208 g; stock in the sauce (9).
+- dandan: no ya cai (mustard greens, 10) and no wine; rice vinegar for black vinegar.
+- tunanicoise: canned tuna for seared fresh tuna; eggs boiled until firm.
+
+## Check of the other dishes, 02.01.2027
+
+All 241 older dinners, breakfasts, sweets, snacks and sides read again at the desk: amounts, times, order of the steps, core temperatures, keeping. Nobody cooked them for this. Times and temperatures stay. Changed:
+
+- Too much salt once the salt of the stock is counted (bought stock has about 8 g a litre). onionsoup 6 to 3 g, lentilbacon 3 to 1.5 g, ribollita 5 to 3 g, chickenbarley 5 to 3 g, navarin 9 to 6 g, giouvetsi 6 to 5 g, each for four. chickennoodle has 1 litre of stock and 400 ml of water for 1.4 litres of stock and 3 g of salt for 4, beefbarley 1 litre of stock and 500 ml of water for 1.5 litres. They were at 3 to 4 g a portion and are now at about 2.5.
+- carrotmuffins: 2 g of baking soda for 75 g of flour tastes of soap, there is little acid in it. Now 1 g of soda and 3 g of baking powder.
+- The same weight has the same spoon everywhere: 5 g of salt is ¾ tsp, 8 g is 1¼ tsp, 5 g of baking powder is 1¼ tsp.

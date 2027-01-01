@@ -426,6 +426,7 @@ T = [
     # ---- Asian pantry (added for the Asia pack; specific names first) ----
     (r"rice, cooked|cooked rice|rice \(cooked\)|rice, (?:short-grain|jasmine|long-grain), cooked|\brice\b[^|]*, cooked", 2.7, 0.3, 28, [], 2),
     (r"fresh rice noodles|rice noodles, fresh", 2, 0.5, 25, [], 2),
+    (r"udon noodles, cooked", 4, 0.5, 27, [1], 2),
     (r"noodles, fresh|fresh noodles|ramen noodles, fresh|fresh ramen|udon, fresh|fresh udon|udon noodles, fresh", 9, 1.5, 52, [1], 1),
     (r"shokupan|milk bread", 9, 5, 48, [1, 7], 1),
     (r"chicken fat|schmaltz", 0, 99, 0, [], 0),

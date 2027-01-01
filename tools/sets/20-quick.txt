@@ -1,0 +1,650 @@
+#! Dinners on the table in about 30 minutes, every wait counted, pasta and noodles included; rice, where it goes with the dish, cooks beside it. Differences from the cards: NOTES.md
+%% @dinner
+
+=== puttanesca | 86cc61b5 | pasta | Spaghetti puttanesca with tuna | Espaguetis a la puttanesca con atún | st48
+320 | 320 g | 5 | Dried spaghetti | Espaguetis secos | durum spaghetti, dried
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+12 | 3 clove | 3 | Garlic | Ajo
+16 | 4 pc | 5 | Anchovy fillets in oil | Filetes de anchoa en aceite | anchovy
+1 | ½ tsp p | 6 | Chilli flakes | Copos de chile
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+80 | | 5 | Black olives, pitted | Aceitunas negras sin hueso | black olives
+24 | 2 tbsp | 5 | Capers | Alcaparras
+220 | 2 can d | 5 | Canned tuna in olive oil | Atún en aceite de oliva en lata | tuna in oil, drained
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 2+9 | Put a large pan with {3 l} of lightly salted water on to boil, with the lid on. | Pon a hervir {3 l} de agua con poca sal en una olla grande tapada.
+> 6+0 ~ 2,3,4,5 | Slice the garlic. Warm the oil in a wide pan over low heat with the garlic, anchovies and chilli flakes for 2 minutes, until the anchovies melt. The garlic must not brown. | Corta el ajo en láminas. Calienta el aceite en una sartén ancha a fuego bajo con el ajo, las anchoas y los copos de chile 2 minutos, hasta que las anchoas se deshagan. El ajo no debe dorarse.
+> 2+10 6,7,8 | Add the tomatoes, olives and capers and simmer without a lid for 10 minutes, until thick. | Añade el tomate, las aceitunas y las alcaparras y cuece a fuego suave sin tapa 10 minutos, hasta que espese.
+> 1+9 ~ 1 | Cook the spaghetti in the boiling water 1 minute less than the packet says. Keep a cup of the water before you drain it. | Cuece los espaguetis en el agua hirviendo 1 minuto menos de lo que indica el paquete. Guarda una taza del agua antes de escurrirlos.
+> 4+0 1,9,10 | Chop the parsley. Toss the spaghetti in the sauce with a few spoons of the pasta water for a minute, then fold in the tuna in large flakes and the parsley. Taste before you add any salt. | Pica el perejil. Mezcla los espaguetis con la salsa y unas cucharadas del agua de la pasta durante un minuto e incorpora el atún en trozos grandes y el perejil. Prueba antes de añadir sal.
+@ Reheat in a pan with a splash of water until steaming hot, or eat it cold as a pasta salad. | Recaliéntalo en una sartén con un chorrito de agua hasta que humee, o cómelo frío como ensalada de pasta.
+! Anchovies, olives and capers bring all the salt the sauce needs. | Las anchoas, las aceitunas y las alcaparras aportan toda la sal que necesita la salsa.
+
+=== chorizospaghetti | c64e6101 | pasta | Spicy tomato spaghetti with chorizo | Espaguetis picantes con tomate y chorizo | st48
+320 | 320 g | 5 | Dried spaghetti | Espaguetis secos | durum spaghetti, dried
+120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+12 | 3 clove | 3 | Garlic | Ajo
+5 | 1 small | 3 | Red chilli | Guindilla roja | red chilli
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+250 | 250 g | 3 | Cherry tomatoes | Tomates cherry
+4 | ¾ tsp p | 6 | Salt | Sal
+4 | 8 leaf | 4 | Basil | Albahaca | basil, fresh
+40 | | 2 | Parmesan, grated | Parmesano rallado | parmesan
+> 2+9 | Put a large pan with {3 l} of salted water on to boil, with the lid on. | Pon a hervir {3 l} de agua con sal en una olla grande tapada.
+> 8+0 ~ 2,3,4,5 | Slice the chorizo, garlic and chilli thinly. Fry the chorizo in the oil in a wide pan over medium heat for 3 minutes, until the edges are crisp. Add the garlic and chilli for a minute. | Corta el chorizo, el ajo y la guindilla en láminas finas. Fríe el chorizo en el aceite en una sartén ancha a fuego medio 3 minutos, hasta que los bordes estén crujientes. Añade el ajo y la guindilla un minuto.
+> 2+10 6,7,8 | Halve the cherry tomatoes. Add them with the chopped tomatoes and salt and simmer for 10 minutes, until the sauce is thick and the cherry tomatoes are soft. | Corta los tomates cherry por la mitad. Añádelos con el tomate troceado y la sal y cuece a fuego suave 10 minutos, hasta que la salsa espese y los cherry estén blandos.
+> 1+9 ~ 1 | Cook the spaghetti in the boiling water 1 minute less than the packet says. Keep a cup of the water before you drain it. | Cuece los espaguetis en el agua hirviendo 1 minuto menos de lo que indica el paquete. Guarda una taza del agua antes de escurrirlos.
+> 2+0 1,9,10 | Toss the spaghetti in the sauce with a few spoons of the pasta water for a minute. Tear the basil over and add the Parmesan. | Mezcla los espaguetis con la salsa y unas cucharadas del agua de la pasta durante un minuto. Añade la albahaca troceada y el parmesano.
+@ Reheat in a pan with a splash of water until steaming hot. | Recaliéntalo en una sartén con un chorrito de agua hasta que humee.
+
+=== salmonfarfalle | 505b529e | pasta | Salmon pasta with cream and dill | Pasta con salmón, nata y eneldo | st48
+320 | 320 g | 5 | Dried farfalle | Lacitos secos (farfalle) | durum spaghetti, dried
+400 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+15 | 1 tbsp | 2 | Butter | Mantequilla
+80 | 2 | 3 | Shallots | Chalotas | shallots
+60 | 60 ml | 6 | White wine | Vino blanco
+200 | 200 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+4 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+100 | 100 g | 3 | Spinach | Espinacas
+40 | 1 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
+10 | 1 bunch | 4 | Dill, small bunch | Eneldo, manojo pequeño | dill, fresh
+> 2+9 | Put a large pan with {3 l} of salted water on to boil, with the lid on. | Pon a hervir {3 l} de agua con sal en una olla grande tapada.
+> 7+0 ~ 2,4,10,11 | Chop the shallots and dill and grate the yellow skin of the lemon. Cut the salmon into 2 cm cubes and feel for bones. Put the salmon back in the fridge. | Pica las chalotas y el eneldo y ralla la parte amarilla de la piel del limón. Corta el salmón en dados de 2 cm y comprueba que no tenga espinas. Devuelve el salmón a la nevera.
+> 1+11 1 | Cook the pasta for the time on the packet, about 11 minutes. Keep a cup of the water before you drain it. | Cuece la pasta el tiempo que indica el paquete, unos 11 minutos. Guarda una taza del agua antes de escurrirla.
+> 6+0 ~ 3,4,5,6 | Soften the shallots in the butter in a wide pan over medium heat for 2 minutes. Pour in the wine and let it boil down by half, then add the cream and simmer for 2 minutes. | Ablanda las chalotas en la mantequilla en una sartén ancha a fuego medio 2 minutos. Vierte el vino y deja que se reduzca a la mitad, añade la nata y cuece a fuego suave 2 minutos.
+> 1+4 ~ 2,7,8 | Season the salmon with the salt and pepper and lay it in the sauce. Cook gently for 4 minutes without stirring, until it flakes and is 63 °C inside. | Salpimienta el salmón y ponlo en la salsa. Cocina a fuego suave 4 minutos sin remover, hasta que se separe en lascas y llegue a 63 °C por dentro.
+> 3+0 1,9,10,11 | Stir the spinach into the hot drained pasta until it wilts. Fold in the sauce with the lemon zest, half the juice and the dill, and loosen it with pasta water. Taste and add more juice. | Mezcla las espinacas con la pasta escurrida y caliente hasta que se ablanden. Incorpora la salsa con la ralladura de limón, la mitad del zumo y el eneldo y aligérala con agua de la pasta. Prueba y añade más zumo.
+@ Reheat gently with a splash of milk until steaming hot. The sauce must not boil hard. | Recaliéntalo a fuego suave con un chorrito de leche hasta que humee. La salsa no debe hervir fuerte.
+
+=== mushroompenne | d8c68907 | pasta | Creamy chicken and mushroom pasta | Pasta cremosa con pollo y champiñones | st48
+300 | 300 g | 5 | Dried penne or macaroni | Macarrones secos | durum spaghetti, dried
+450 | | 0 | Chicken breast | Pechuga de pollo
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+300 | 300 g | 3 | Mushrooms | Champiñones
+80 | 2 | 3 | Shallots | Chalotas | shallots
+8 | 2 clove | 3 | Garlic | Ajo
+150 | 150 ml | 7 | Chicken stock | Caldo de pollo
+150 | 150 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+1 | 1 tsp p | 6 | Dried thyme | Tomillo seco | thyme, dried
+4 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+50 | | 2 | Parmesan, grated | Parmesano rallado | parmesan
+> 2+9 | Put a large pan with {3 l} of salted water on to boil, with the lid on. | Pon a hervir {3 l} de agua con sal en una olla grande tapada.
+> 9+0 ~ 4,5,6,2 | Slice the mushrooms and chop the shallots and garlic. Then, on a separate board, cut the chicken into strips 1 cm thick. | Corta los champiñones en láminas y pica las chalotas y el ajo. Después, en otra tabla, corta el pollo en tiras de 1 cm.
+> 5+0 2,3,10,11 | Season the chicken with the salt and pepper. Fry it in half the oil in a wide pan over high heat for 4 minutes, until golden. Lift it out. | Salpimienta el pollo. Fríelo en la mitad del aceite en una sartén ancha a fuego fuerte 4 minutos, hasta que se dore. Sácalo.
+> 1+10 1 | Cook the pasta for the time on the packet, about 10 minutes. Keep a cup of the water before you drain it. | Cuece la pasta el tiempo que indica el paquete, unos 10 minutos. Guarda una taza del agua antes de escurrirla.
+> 6+0 ~ 3,4,5,6 | Fry the mushrooms in the rest of the oil over high heat for 5 minutes, until dry and brown. Add the shallots and garlic for a minute. | Saltea los champiñones en el resto del aceite a fuego fuerte 5 minutos, hasta que estén secos y dorados. Añade las chalotas y el ajo un minuto.
+> 1+4 ~ 2,7,8,9 | Add the stock, cream, thyme and the chicken with its juices. Simmer for 4 minutes, until the chicken is 75 °C inside and the sauce coats a spoon. | Añade el caldo, la nata, el tomillo y el pollo con sus jugos. Cuece a fuego suave 4 minutos, hasta que el pollo llegue a 75 °C por dentro y la salsa cubra una cuchara.
+> 2+0 1,12 | Take the pan off the heat and stir in the Parmesan and the drained pasta. Loosen it with pasta water. | Retira la sartén del fuego y añade el parmesano y la pasta escurrida. Aligérala con agua de la pasta.
+@ Reheat with a splash of milk or water until steaming hot all through. | Recaliéntalo con un chorrito de leche o agua hasta que humee por completo.
++ Green salad | Ensalada verde
+
+=== peapenne | be5d7672 | pasta | Pasta with peas, bacon and mint | Pasta con guisantes, beicon y menta
+320 | 320 g | 5 | Dried penne or macaroni | Macarrones secos | durum spaghetti, dried
+150 | | 0 | Smoked bacon | Beicon ahumado
+120 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+350 | 350 g | 3 | Frozen peas | Guisantes congelados | peas
+150 | 150 ml | 7 | Chicken stock | Caldo de pollo
+100 | 100 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+50 | | 2 | Parmesan, grated | Parmesano rallado | parmesan
+8 | 1 bunch | 4 | Mint, small bunch | Menta, manojo pequeño | mint, fresh
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+> 2+9 | Put a large pan with {3 l} of salted water on to boil, with the lid on. | Pon a hervir {3 l} de agua con sal en una olla grande tapada.
+> 9+0 ~ 2,3,4 | Chop the onion and garlic and cut the bacon into strips. Fry the bacon in a wide dry pan over medium heat for 5 minutes, until crisp. Lift out half of it for the top. | Pica la cebolla y el ajo y corta el beicon en tiras. Fríe el beicon en una sartén ancha sin aceite a fuego medio 5 minutos, hasta que esté crujiente. Reserva la mitad para el final.
+> 1+10 1 | Cook the pasta for the time on the packet, about 10 minutes. Keep a cup of the water before you drain it. | Cuece la pasta el tiempo que indica el paquete, unos 10 minutos. Guarda una taza del agua antes de escurrirla.
+> 5+0 ~ 2,3,4 | Cook the onion and garlic in the bacon fat with the rest of the bacon for 4 minutes, until soft. | Cocina la cebolla y el ajo en la grasa del beicon con el resto del beicon 4 minutos, hasta que estén blandos.
+> 2+3 5,6 | Add the stock and peas and simmer for 3 minutes. Crush about a third of the peas with a fork to thicken the sauce. | Añade el caldo y los guisantes y cuece a fuego suave 3 minutos. Aplasta un tercio de los guisantes con un tenedor para espesar la salsa.
+> 3+0 1,7,8,9,10 | Stir in the cream, Parmesan, pepper and drained pasta and loosen with pasta water. Chop the mint and scatter it over with the crisp bacon. | Añade la nata, el parmesano, la pimienta y la pasta escurrida y aligera con agua de la pasta. Pica la menta y espárcela por encima con el beicon crujiente.
+@ Reheat with a splash of milk or water until steaming hot. | Recaliéntalo con un chorrito de leche o agua hasta que humee.
+
+=== prawnorzo | b3a9d0fb | codromesco | Prawn and tomato orzo | Orzo con gambas y tomate | st48
+300 | 300 g | 5 | Orzo pasta | Orzo (pasta con forma de arroz) | orzo
+400 | | 1 | Raw prawns, peeled | Gambas crudas peladas | raw prawns
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+80 | 2 | 3 | Shallots | Chalotas | shallots
+12 | 3 clove | 3 | Garlic | Ajo
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+600 | 600 ml | 7 | Fish stock | Caldo de pescado
+4 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+20 | 1½ tbsp | 2 | Butter | Mantequilla
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+40 | 1 | 3 | Lemon, zest and juice | Limón, piel y zumo | lemon juice
+> 8+0 3,4,5 | Chop the shallots and garlic. Soften them in the oil in a wide deep pan over medium heat for 4 minutes. | Pica las chalotas y el ajo. Ablándalos en el aceite en una sartén ancha y honda a fuego medio 4 minutos.
+> 3+10 1,6,7,8,9 | Stir in the orzo for a minute. Add the tomatoes, hot stock, salt and pepper and simmer for 10 minutes. Stir often, it catches easily. | Añade el orzo y remueve un minuto. Añade el tomate, el caldo caliente, la sal y la pimienta y cuece a fuego suave 10 minutos. Remueve a menudo, se pega con facilidad.
+> 3+0 ~ 11,12 | Chop the parsley and grate the yellow skin of the lemon. | Pica el perejil y ralla la parte amarilla de la piel del limón.
+> 1+3 2 | Stir in the prawns and cook for 3 minutes, until they are pink and firm all through. Add a splash of water if the pan is dry. | Añade las gambas y cocina 3 minutos, hasta que estén rosadas y firmes por dentro. Añade un chorrito de agua si la sartén está seca.
+> 1+0 10,11,12 | Take it off the heat and stir in the butter, parsley, lemon zest and a little of the juice. | Retira del fuego y añade la mantequilla, el perejil, la ralladura de limón y un poco del zumo.
+@ The orzo drinks the sauce in the fridge: reheat it with a good splash of water until the prawns are steaming hot. | El orzo absorbe la salsa en la nevera: recaliéntalo con un buen chorro de agua hasta que las gambas humeen.
+
+=== sweetsourchicken | 1677a75f | bowlfood | Sweet and sour chicken | Pollo agridulce | st48
+600 | | 0 | Chicken breast | Pechuga de pollo
+24 | 3 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+4 | ¾ tsp p | 6 | Salt | Sal
+40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+120 | 1 | 3 | Onion | Cebolla
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+150 | 1 large | 3 | Green pepper | Pimiento verde | green pepper
+230 | 1 can | 5 | Canned pineapple in juice | Piña en su jugo en lata | pineapple, canned
+70 | 4 tbsp | 5 | Tomato ketchup | Kétchup | tomato ketchup
+45 | 3 tbsp p | 6 | Rice or white wine vinegar | Vinagre de arroz o de vino blanco | rice vinegar +12
+24 | 2 tbsp p | 5 | Sugar | Azúcar
+18 | 1 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+> 8+0 5,6,7,8,9,10,11,12 | Cut the onion and peppers into 2 cm pieces. Drain the pineapple over a bowl and cut it up. Stir the ketchup, vinegar, sugar and soy sauce into its juice. | Corta la cebolla y los pimientos en trozos de 2 cm. Escurre la piña sobre un bol y trocéala. Mezcla su jugo con el kétchup, el vinagre, el azúcar y la salsa de soja.
+> 5+0 1,2,3 | On a separate board cut the chicken into 2 cm pieces. Toss it with the salt and cornflour. | En otra tabla corta el pollo en trozos de 2 cm. Mézclalo con la sal y la maicena.
+> 7+0 1,4 | Fry the chicken in two thirds of the oil in a wide pan over high heat for 6 minutes, turning it, until golden and 75 °C inside. Lift it out. | Fríe el pollo en dos tercios del aceite en una sartén ancha a fuego fuerte 6 minutos, dándole la vuelta, hasta que esté dorado y a 75 °C por dentro. Sácalo.
+> 3+0 4,5,6,7 | Fry the onion and peppers in the rest of the oil for 3 minutes. They should stay crisp. | Saltea la cebolla y los pimientos en el resto del aceite 3 minutos. Deben quedar crujientes.
+> 1+2 8,9,10,11,12 | Pour in the sauce with the pineapple and boil for 2 minutes, until glossy. | Vierte la salsa con la piña y hierve 2 minutos, hasta que brille.
+> 1+0 1 | Turn the chicken through the sauce and serve at once, while the outside is still crisp. | Mezcla el pollo con la salsa y sírvelo enseguida, mientras siga crujiente por fuera.
+@ Reheat in a pan until the chicken is steaming hot. The coating is soft on the second day, the taste is the same. | Recaliéntalo en una sartén hasta que el pollo humee. Al segundo día el rebozado está blando, el sabor es el mismo.
+
+=== porklomein | abe60ce2 | wok | Pork lo mein with pak choi | Lo mein de cerdo con pak choi
+240 | 240 g | 5 | Dried egg noodles | Fideos de huevo secos | egg noodles, dry
+450 | | 0 | Pork fillet (tenderloin) | Solomillo de cerdo | pork tenderloin
+36 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+36 | 2 tbsp | 6 | Hoisin sauce | Salsa hoisin | hoisin sauce
+18 | 1 tbsp | 6 | Oyster sauce | Salsa de ostras | oyster sauce
+1 | ½ tsp | 6 | Five-spice powder | Cinco especias chinas en polvo | five-spice powder
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+8 | 2 clove | 3 | Garlic | Ajo
+8 | 2 cm | 3 | Ginger | Jengibre
+160 | 2 | 3 | Carrots | Zanahorias | carrot
+250 | 2 | 3 | Pak choi | Pak choi | pak choi
+45 | 3 | 3 | Spring onions | Cebolletas | spring onion
+5 | 1 tsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
+> 9+0 3,4,5,8,9,10,11,12 | Cut the carrots into thin sticks and the pak choi and spring onions into 3 cm pieces. Chop the garlic and ginger. Stir the soy, hoisin and oyster sauces with {3 tbsp} water. | Corta las zanahorias en bastones finos y el pak choi y las cebolletas en trozos de 3 cm. Pica el ajo y el jengibre. Mezcla las salsas de soja, hoisin y ostras con {3 tbsp} de agua.
+> 1+5 1 | Cook the noodles as the packet says, about 5 minutes in boiling water from the kettle. Drain and rinse them. | Cuece los fideos como indica el paquete, unos 5 minutos en agua hirviendo del hervidor. Escúrrelos y enjuágalos.
+> 5+0 ~ 2,6 | On a separate board cut the pork into strips 5 mm thick. Rub them with the five-spice. | En otra tabla corta el cerdo en tiras de 5 mm. Frótalas con las cinco especias.
+> 5+0 2,7 | Fry the pork in half the oil in a wide pan over the highest heat, in two batches, 2 minutes each, until brown outside and no longer pink inside. Lift it out. | Saltea el cerdo en la mitad del aceite en una sartén ancha al fuego más fuerte, en dos tandas de 2 minutos, hasta que esté dorado por fuera y sin rosa por dentro. Sácalo.
+> 3+0 7,8,9,10,11 | Fry the carrots in the rest of the oil for a minute. Add the garlic, ginger and pak choi for another minute. | Saltea las zanahorias en el resto del aceite un minuto. Añade el ajo, el jengibre y el pak choi otro minuto.
+> 2+0 1,2,3,4,5,12,13 | Add the noodles, pork, sauce and spring onions and toss for 2 minutes, until everything is steaming hot. Finish with the sesame oil. | Añade los fideos, el cerdo, la salsa y las cebolletas y saltea 2 minutos, hasta que todo humee. Termina con el aceite de sésamo.
+@ Reheat in a hot pan with a spoon of water until steaming. | Recaliéntalo en una sartén caliente con una cucharada de agua hasta que humee.
+
+=== mapotofu | 48f61750 | chili | Mapo tofu with beef | Mapo tofu con ternera
+600 | 600 g | 2 | Silken tofu | Tofu sedoso | tofu, silken
+200 | | 0 | Beef mince | Carne picada de ternera
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+36 | 2 tbsp | 5 | Doubanjiang (chilli bean paste) | Doubanjiang (pasta de habas y chile) | doubanjiang
+12 | 3 clove | 3 | Garlic | Ajo
+8 | 2 cm | 3 | Ginger | Jengibre
+300 | 300 ml | 7 | Chicken stock | Caldo de pollo
+12 | 2 tsp | 6 | Soy sauce | Salsa de soja | soy sauce
+4 | 1 tsp p | 5 | Sugar | Azúcar
+12 | 1½ tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+2 | 1 tsp | 6 | Sichuan peppercorns | Pimienta de Sichuan en grano | sichuan pepper
+45 | 3 | 3 | Spring onions | Cebolletas | spring onion
+> 7+0 5,6,11,12 | Chop the garlic and ginger and slice the spring onions. Toast the peppercorns in a dry pan for a minute and crush them. | Pica el ajo y el jengibre y corta las cebolletas en rodajas. Tuesta la pimienta en una sartén seca un minuto y machácala.
+> 2+2 1 | Cut the tofu into 2 cm cubes. Slide it into lightly salted water that just simmers and leave it for 2 minutes, so that it holds its shape. Drain it with a slotted spoon. | Corta el tofu en dados de 2 cm. Deslízalo en agua con poca sal que apenas hierva y déjalo 2 minutos, para que no se rompa. Sácalo con una espumadera.
+> 6+0 2,3 | Fry the mince in the oil in a wide pan over high heat for 5 minutes, until brown and crisp. | Fríe la carne en el aceite en una sartén ancha a fuego fuerte 5 minutos, hasta que esté dorada y crujiente.
+> 2+0 4,5,6 | Turn the heat to medium. Stir in the chilli bean paste, garlic and ginger for 2 minutes, until the oil is red. | Baja a fuego medio. Añade la pasta de habas y chile, el ajo y el jengibre y remueve 2 minutos, hasta que el aceite se ponga rojo.
+> 2+4 1,7,8,9 | Add the stock, soy sauce and sugar, then the tofu. Simmer for 4 minutes. Push the tofu gently, do not stir it. | Añade el caldo, la salsa de soja y el azúcar, y luego el tofu. Cuece a fuego suave 4 minutos. Empuja el tofu con cuidado, no lo remuevas.
+> 2+0 10,11,12 | Mix the cornflour with {3 tbsp} cold water and pour it in a little at a time until the sauce clings to the tofu. Scatter with the pepper and spring onions. | Disuelve la maicena en {3 tbsp} de agua fría y viértela poco a poco hasta que la salsa se pegue al tofu. Esparce la pimienta y las cebolletas.
+@ Reheat gently until bubbling in the middle as well. | Recaliéntalo a fuego suave hasta que burbujee también en el centro.
+! Brands of chilli bean paste differ a lot in salt: start with half and taste. | La sal cambia mucho de una marca a otra de pasta de habas y chile: empieza con la mitad y prueba.
+
+=== tofunoodles | 1336702b | wok | Vegetable noodles with crisp tofu | Fideos con verduras y tofu crujiente | st48
+400 | 1 | 5 | Firm tofu | Tofu firme | tofu, firm
+24 | 3 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+600 | 600 g | 5 | Udon noodles, ready to use | Fideos udon listos para usar | udon noodles, cooked
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+250 | 1 | 3 | Broccoli | Brócoli | broccoli
+80 | 1 | 3 | Carrot | Zanahoria | carrots
+8 | 2 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+54 | 3 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+14 | 2 tsp p | 5 | Honey | Miel
+9 | 2 tsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
+45 | 3 | 3 | Spring onions | Cebolletas | spring onion
+9 | 1 tbsp | 5 | Sesame seeds | Semillas de sésamo | sesame seeds
+> 5+0 1,2 | Press the tofu between kitchen paper, cut it into 2 cm cubes and toss them in the cornflour. | Aprieta el tofu entre papel de cocina, córtalo en dados de 2 cm y rebózalos en la maicena.
+> 2+7 1,3 | Lay the tofu in two thirds of the hot oil in a wide pan. Fry over medium-high heat for 7 minutes and turn it every two minutes, until crisp all round. | Pon el tofu en dos tercios del aceite caliente en una sartén ancha. Fríe a fuego medio-alto 7 minutos y dale la vuelta cada dos minutos, hasta que esté crujiente por todos lados.
+> 9+0 ~ 5,6,7,8,9,10,11,12,13 | Cut the broccoli into small florets, the pepper and carrot into thin strips and the spring onions into pieces. Grate the garlic and ginger into the soy sauce and stir in the honey and sesame oil. | Corta el brócoli en ramitos pequeños, el pimiento y la zanahoria en tiras finas y las cebolletas en trozos. Ralla el ajo y el jengibre sobre la salsa de soja y mezcla con la miel y el aceite de sésamo.
+> 5+0 3,5,6,7 | Lift out the tofu. Fry the broccoli and carrot in the rest of the oil over the highest heat for 3 minutes with a spoon of water, then add the pepper for a minute. | Saca el tofu. Saltea el brócoli y la zanahoria en el resto del aceite al fuego más fuerte 3 minutos con una cucharada de agua y añade el pimiento un minuto.
+> 3+0 1,4,10,13,14 | Loosen the noodles under hot water and drain them. Add them with the sauce and spring onions and toss for 2 minutes, until steaming hot. Put the tofu and sesame seeds on top. | Suelta los fideos bajo el agua caliente y escúrrelos. Añádelos con la salsa y las cebolletas y saltea 2 minutos, hasta que humeen. Pon encima el tofu y el sésamo.
+@ Keep the tofu apart if you can. Reheat the noodles in a hot pan with a spoon of water and crisp the tofu beside them. | Guarda el tofu aparte si puedes. Recalienta los fideos en una sartén caliente con una cucharada de agua y dora el tofu al lado.
+! With sugar or maple syrup in place of honey it is vegan. | Con azúcar o sirope de arce en lugar de miel es vegano.
+
+=== tomkha | 54d4c11a | soup | Thai coconut chicken soup (tom kha gai) | Sopa tailandesa de pollo y coco (tom kha gai)
+450 | | 0 | Chicken breast | Pechuga de pollo
+800 | 2 can | 5 | Coconut milk | Leche de coco
+500 | 500 ml | 7 | Chicken stock | Caldo de pollo
+40 | 2 stick | 3 | Lemongrass | Hierba limón (citronela) | lemongrass
+30 | 6 cm | 3 | Galangal or ginger | Galanga o jengibre | galangal
+2 | 6 leaf | 6 | Makrut lime leaves | Hojas de lima makrut | lime leaves
+250 | 250 g | 3 | Mushrooms | Champiñones
+200 | 200 g | 3 | Cherry tomatoes | Tomates cherry
+5 | 1 small | 3 | Red chilli | Guindilla roja | red chilli
+36 | 2 tbsp | 5 | Fish sauce | Salsa de pescado | fish sauce
+30 | 2 tbsp | 3 | Lime juice | Zumo de lima
+4 | 1 tsp p | 5 | Sugar | Azúcar
+10 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+> 5+0 4,5,6 | Crush the lemongrass with the back of a knife and cut it into long pieces. Slice the galangal and tear the lime leaves. | Aplasta la hierba limón con el lomo del cuchillo y córtala en trozos largos. Corta la galanga en rodajas y rompe las hojas de lima.
+> 1+8 2,3,4,5,6 | Bring the coconut milk and stock with the lemongrass, galangal and lime leaves just to a simmer and leave for 8 minutes. | Calienta la leche de coco y el caldo con la hierba limón, la galanga y las hojas de lima hasta que apenas hierva y déjalo 8 minutos.
+> 7+0 ~ 7,8,9,1 | Quarter the mushrooms, halve the tomatoes and slice the chilli. Then, on a separate board, slice the chicken 5 mm thick. | Corta los champiñones en cuartos, los tomates por la mitad y la guindilla en rodajas. Después, en otra tabla, corta el pollo en láminas de 5 mm.
+> 1+6 1,7,8,9 | Add the mushrooms, tomatoes, chilli and chicken. Simmer gently for 6 minutes, until the chicken is 75 °C inside. Do not let it boil hard, or the coconut milk splits. | Añade los champiñones, los tomates, la guindilla y el pollo. Cuece a fuego suave 6 minutos, hasta que el pollo llegue a 75 °C por dentro. No debe hervir fuerte, o la leche de coco se corta.
+> 2+0 10,11,12,13 | Take it off the heat and add the fish sauce, lime juice, sugar and coriander leaves. Taste: it should be sour, salty and a little sweet. | Retira del fuego y añade la salsa de pescado, el zumo de lima, el azúcar y las hojas de cilantro. Prueba: debe quedar ácida, salada y un poco dulce.
+@ Reheat gently until steaming hot and add a little fresh lime juice. | Recaliéntala a fuego suave hasta que humee y añade un poco de zumo de lima.
+! Leave the lemongrass, galangal and lime leaves in the bowl: they give taste and are not eaten. | La hierba limón, la galanga y las hojas de lima se dejan en el plato: dan sabor y no se comen.
+
+=== panang | dbd9de5e | massaman | Thai panang beef curry | Curri panang tailandés de ternera
+600 | | 0 | Beef sirloin or rump steak | Lomo bajo o cadera de ternera | beef sirloin
+400 | 1 can | 5 | Coconut milk | Leche de coco
+70 | 4 tbsp | 5 | Panang or red curry paste | Pasta de curri panang o rojo | panang curry paste
+30 | 2 tbsp | 5 | Peanut butter | Crema de cacahuete | peanut butter
+27 | 1½ tbsp | 5 | Fish sauce | Salsa de pescado | fish sauce
+12 | 1 tbsp p | 5 | Brown sugar | Azúcar moreno
+300 | 2 | 3 | Red peppers | Pimientos rojos | red pepper
+200 | 200 g | 3 | Green beans | Judías verdes | green beans
+2 | 4 leaf | 6 | Makrut lime leaves | Hojas de lima makrut | lime leaves
+4 | 8 leaf | 4 | Basil | Albahaca | basil, fresh
+> 6+0 7,8,9 | Slice the peppers, cut the beans into 3 cm pieces and shred the lime leaves as finely as you can, without the middle rib. | Corta los pimientos en tiras, las judías en trozos de 3 cm y las hojas de lima en hilos muy finos, sin el nervio central.
+> 5+0 1 | On a separate board slice the beef 3 to 4 mm thick, across the grain. | En otra tabla corta la ternera en láminas de 3 a 4 mm, contra la fibra.
+> 4+0 2,3,4 | Boil a quarter of the coconut milk in a wide pan for 2 minutes. Add the curry paste and peanut butter and fry for 2 minutes, until it smells strong and the oil comes out. | Hierve un cuarto de la leche de coco en una sartén ancha 2 minutos. Añade la pasta de curri y la crema de cacahuete y fríe 2 minutos, hasta que huela fuerte y suelte el aceite.
+> 1+4 2,5,6,7,8 | Add the rest of the coconut milk, fish sauce, sugar, beans and peppers. Simmer for 4 minutes. | Añade el resto de la leche de coco, la salsa de pescado, el azúcar, las judías y los pimientos. Cuece a fuego suave 4 minutos.
+> 1+3 1,9 | Stir in the beef and the lime leaves and simmer for 3 minutes, until the meat is no longer pink. Longer makes it tough. | Añade la ternera y las hojas de lima y cuece a fuego suave 3 minutos, hasta que la carne no esté rosada. Si cuece más, se endurece.
+> 1+0 10 | Tear the basil over the top. | Añade la albahaca troceada por encima.
+@ Reheat gently until steaming hot all through. | Recaliéntalo a fuego suave hasta que humee por completo.
+! Curry pastes differ in salt and heat, and most contain shrimp: start with 3 spoons and taste. | Las pastas de curri varían en sal y picante, y la mayoría lleva gamba: empieza con 3 cucharadas y prueba.
+
+=== eggcurry | 6f488905 | chickpeacurry | Egg curry with tomato and spinach | Curri de huevo con tomate y espinacas | st48
+440 | 8 | 2 | Eggs | Huevos
+40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+240 | 2 | 3 | Onions | Cebollas | onion
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+2 | 1 tsp p | 6 | Cumin seeds | Comino en grano
+4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+2 | 1 tsp p | 6 | Ground turmeric | Cúrcuma molida | turmeric
+4 | 2 tsp p | 6 | Kashmiri chilli powder or paprika | Chile de Cachemira o pimentón | kashmiri chilli powder
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+7 | 1¼ tsp p | 6 | Salt | Sal
+200 | 200 g | 3 | Spinach | Espinacas
+3 | 1½ tsp p | 6 | Garam masala | Garam masala
+> 2+9 1 | Lower the eggs into boiling water from the kettle and boil them for 9 minutes. Then cool them in cold water. | Mete los huevos en agua hirviendo del hervidor y cuécelos 9 minutos. Después enfríalos en agua fría.
+> 13+0 ~ 2,3,4,5,6 | Chop the onions finely and grate the garlic and ginger. Let the cumin sizzle in the oil in a wide pan, add the onions and fry over medium-high heat for 8 minutes, until brown at the edges. | Pica las cebollas finas y ralla el ajo y el jengibre. Deja que el comino chisporrotee en el aceite en una sartén ancha, añade la cebolla y fríe a fuego medio-alto 8 minutos, hasta que se dore por los bordes.
+> 2+0 4,5,7,8,9 | Stir in the garlic, ginger, ground coriander, turmeric and chilli powder for a minute. | Añade el ajo, el jengibre, el cilantro molido, la cúrcuma y el chile y remueve un minuto.
+> 1+8 10,11 | Add the tomatoes, salt and {200 ml} water and simmer for 8 minutes, until the sauce is thick. | Añade el tomate, la sal y {200 ml} de agua y cuece a fuego suave 8 minutos, hasta que la salsa espese.
+> 4+0 ~ 1 | Peel the eggs and cut three shallow slits in each. | Pela los huevos y haz tres cortes poco profundos en cada uno.
+> 1+3 1,12,13 | Stir in the spinach and garam masala, add the eggs and simmer for 3 minutes. | Añade las espinacas y el garam masala, incorpora los huevos y cuece a fuego suave 3 minutos.
+@ Cut the eggs in half and reheat them in the sauce until steaming hot in the middle. | Corta los huevos por la mitad y recaliéntalos en la salsa hasta que humeen en el centro.
+
+=== kadaipaneer | c0e5c7f6 | matarpaneer | Paneer with peppers in spiced tomato sauce (kadai paneer) | Paneer con pimientos en salsa de tomate especiada (kadai paneer)
+450 | 450 g | 2 | Paneer | Paneer
+40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
+240 | 2 | 3 | Onions | Cebollas | onion
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+150 | 1 large | 3 | Green pepper | Pimiento verde | green pepper
+12 | 3 clove | 3 | Garlic | Ajo
+12 | 3 cm | 3 | Ginger | Jengibre
+4 | 2 tsp p | 6 | Ground coriander | Cilantro molido | coriander, ground
+2 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
+0.5 | 1 pinch p | 6 | Chilli flakes | Copos de chile
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+5 | ¾ tsp p | 6 | Salt | Sal
+30 | 2 tbsp | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+2 | 1 tsp p | 6 | Garam masala | Garam masala
+> 9+0 1,3,4,5,6,7 | Cut the paneer, the peppers and one of the onions into 2 cm pieces. Chop the other onion finely and grate the garlic and ginger. | Corta el paneer, los pimientos y una de las cebollas en trozos de 2 cm. Pica la otra cebolla fina y ralla el ajo y el jengibre.
+> 4+0 2,3,4,5 | Fry the peppers and the pieces of onion in a third of the oil over high heat for 3 minutes, until charred at the edges and still crisp. Lift them out. | Saltea los pimientos y los trozos de cebolla en un tercio del aceite a fuego fuerte 3 minutos, hasta que se tuesten por los bordes y sigan crujientes. Sácalos.
+> 6+0 2,3 | Fry the chopped onion in the rest of the oil over medium heat for 6 minutes, until golden. | Fríe la cebolla picada en el resto del aceite a fuego medio 6 minutos, hasta que se dore.
+> 1+6 6,7,8,9,10,11,12 | Add the garlic, ginger, ground coriander, cumin and chilli flakes, stir for half a minute, then add the tomatoes and salt. Simmer for 6 minutes, until thick. | Añade el ajo, el jengibre, el cilantro, el comino y los copos de chile, remueve medio minuto y añade el tomate y la sal. Cuece a fuego suave 6 minutos, hasta que espese.
+> 1+3 1,3,4,5,13,14 | Stir in the cream, garam masala, paneer, peppers and onion. Simmer for 3 minutes, until the paneer is soft and hot. | Añade la nata, el garam masala, el paneer, los pimientos y la cebolla. Cuece a fuego suave 3 minutos, hasta que el paneer esté tierno y caliente.
+@ Reheat gently with a splash of water until steaming hot. | Recaliéntalo a fuego suave con un chorrito de agua hasta que humee.
+
+=== chickenpiccata | a6b9532d | lemonchicken | Chicken piccata with lemon and capers | Piccata de pollo con limón y alcaparras
+600 | | 0 | Chicken breast | Pechuga de pollo
+5 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+24 | 3 tbsp p | 5 | Flour | Harina | wheat flour
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+100 | 100 ml | 6 | White wine | Vino blanco
+150 | 150 ml | 7 | Chicken stock | Caldo de pollo
+24 | 2 tbsp | 5 | Capers | Alcaparras
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+40 | | 2 | Butter | Mantequilla
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 8+0 1,2,3,4 | Cut each breast in half through the middle into two thin slices. Flatten them to 8 mm between two sheets of baking paper. Season with the salt and pepper and turn them in the flour. | Abre cada pechuga por la mitad a lo largo para sacar dos filetes finos. Aplánalos a 8 mm entre dos hojas de papel de horno. Salpimiéntalos y pásalos por la harina.
+> 10+0 1,5 | Fry the chicken in the oil in a wide pan over medium-high heat in two batches, 2 to 3 minutes on each side, until golden and 75 °C inside. Keep it warm under foil. | Fríe el pollo en el aceite en una sartén ancha a fuego medio-alto en dos tandas, de 2 a 3 minutos por cada lado, hasta que esté dorado y a 75 °C por dentro. Mantenlo caliente bajo papel de aluminio.
+> 1+5 6,7 | Pour the wine and stock into the same pan, scrape up the brown bits and boil for 5 minutes, until half is left. | Vierte el vino y el caldo en la misma sartén, rasca el fondo y hierve 5 minutos, hasta que quede la mitad.
+> 2+0 ~ 11 | Chop the parsley. | Pica el perejil.
+> 2+0 1,8,9,10,11 | Take the pan off the heat. Swirl in the cold butter with the lemon juice and capers, then add the parsley and the chicken. | Retira la sartén del fuego. Añade la mantequilla fría con el zumo de limón y las alcaparras moviendo la sartén, y luego el perejil y el pollo.
+@ Reheat gently, covered, with a splash of water until the chicken is steaming hot. | Recaliéntalo tapado a fuego suave con un chorrito de agua hasta que el pollo humee.
+
+=== chorizocod | 50ae155f | haketagine | Cod with chorizo and white beans | Bacalao con chorizo y alubias blancas | st48
+600 | | 1 | Hake or cod fillet, skinless | Filete de merluza o bacalao sin piel | hake fillet
+120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+120 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+2 | 1 tsp p | 6 | Smoked paprika | Pimentón ahumado
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+480 | 2 can d | 5 | White beans | Alubias blancas | white beans, cooked
+5 | ¾ tsp p | 6 | Salt | Sal
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 10+0 2,3,4,5 | Slice the chorizo 5 mm thick and chop the onion and garlic. Fry the chorizo in the oil in a wide pan over medium heat for 2 minutes, add the onion and garlic and cook for 4 minutes, until soft. | Corta el chorizo en rodajas de 5 mm y pica la cebolla y el ajo. Fríe el chorizo en el aceite en una sartén ancha a fuego medio 2 minutos, añade la cebolla y el ajo y cocina 4 minutos, hasta que estén blandos.
+> 1+6 6,7,8,9 | Stir in the paprika, then the tomatoes, rinsed beans, half the salt and {100 ml} water. Simmer for 6 minutes, until thick. | Añade el pimentón y luego el tomate, las alubias enjuagadas, la mitad de la sal y {100 ml} de agua. Cuece a fuego suave 6 minutos, hasta que espese.
+> 3+0 ~ 1,9,10 | Chop the parsley. Cut the fish into 4 pieces, feel for bones and season it with the rest of the salt. | Pica el perejil. Corta el pescado en 4 trozos, comprueba que no tenga espinas y sálalo con el resto de la sal.
+> 1+8 1 | Lay the fish on the beans, cover and cook gently for 8 minutes, until it flakes and is 63 °C inside. | Pon el pescado sobre las alubias, tapa y cocina a fuego suave 8 minutos, hasta que se separe en lascas y llegue a 63 °C por dentro.
+> 1+0 10 | Scatter with the parsley. | Esparce el perejil por encima.
+@ Cover and reheat gently until the fish is steaming hot in the middle. | Tapa y recalienta a fuego suave hasta que el pescado humee en el centro.
++ Crusty bread | Pan de corteza
+
+=== sloppyjoes | a92f940d | burger | Sloppy joes | Sloppy joes, bocadillo de carne picada en salsa | st48
+500 | | 0 | Beef mince | Carne picada de ternera
+120 | 1 | 3 | Onion | Cebolla
+150 | 1 large | 3 | Green pepper | Pimiento verde | green pepper
+8 | 2 clove | 3 | Garlic | Ajo
+90 | 5 tbsp | 5 | Tomato ketchup | Kétchup | tomato ketchup
+30 | 2 tbsp p | 5 | Tomato paste | Concentrado de tomate
+17 | 1 tbsp p | 6 | Worcestershire sauce | Salsa Worcestershire | Worcestershire sauce +1
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+8 | 2 tsp p | 5 | Brown sugar | Azúcar moreno
+3 | ½ tsp p | 6 | Salt | Sal
+240 | 4 e | 5 | Burger buns | Panes de hamburguesa | burger buns
+90 | 3 e | 5 | Gherkins | Pepinillos en vinagre | gherkins +12
+> 6+0 2,3,4 | Chop the onion and pepper into 5 mm pieces and crush the garlic. | Pica la cebolla y el pimiento en trozos de 5 mm y maja el ajo.
+> 7+0 1 | Brown the mince in a wide dry pan over high heat for 6 minutes and break it up well. Pour off most of the fat. | Dora la carne en una sartén ancha sin aceite a fuego fuerte 6 minutos, desmenuzándola bien. Retira casi toda la grasa.
+> 4+0 2,3,4 | Add the onion, pepper and garlic and cook for 4 minutes. | Añade la cebolla, el pimiento y el ajo y cocina 4 minutos.
+> 2+10 5,6,7,8,9,10 | Stir in the ketchup, tomato paste, Worcestershire sauce, mustard, sugar, salt and {150 ml} water. Simmer for 10 minutes, until it stays on a spoon. | Añade el kétchup, el concentrado de tomate, la salsa Worcestershire, la mostaza, el azúcar, la sal y {150 ml} de agua. Cuece a fuego suave 10 minutos, hasta que se sostenga en una cuchara.
+@ Toast the cut sides of the buns. Heat the meat until bubbling, pile it into the buns and put the sliced gherkins on top. | Tuesta los panes por el lado del corte. Calienta la carne hasta que burbujee, reparte en los panes y pon encima los pepinillos en rodajas.
+
+=== mushroomstroganoff | 9f9f2c95 | mushroombourguignon | Mushroom stroganoff | Stroganoff de champiñones
+800 | 800 g | 3 | Mushrooms | Champiñones
+40 | | 2 | Butter | Mantequilla
+240 | 2 | 3 | Onions | Cebollas | onion
+12 | 3 clove | 3 | Garlic | Ajo
+6 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce
+16 | 2 tbsp p | 5 | Flour | Harina | wheat flour
+300 | 300 ml | 7 | Vegetable stock | Caldo de verduras
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+200 | 200 ml | 2 | Sour cream | Nata agria | sour cream
+10 | 2 tsp | 3 | Lemon juice | Zumo de limón
+5 | ¾ tsp p | 6 | Salt | Sal
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 9+0 1,3,4,12 | Slice the mushrooms thickly and the onions thinly. Chop the garlic and parsley. | Corta los champiñones en láminas gruesas y las cebollas en láminas finas. Pica el ajo y el perejil.
+> 9+0 1,2 | Fry the mushrooms in half the butter in a wide pan over high heat, in two batches, about 4 minutes each, until golden. Lift them out. | Saltea los champiñones en la mitad de la mantequilla en una sartén ancha a fuego fuerte, en dos tandas de unos 4 minutos, hasta que se doren. Sácalos.
+> 5+0 2,3,4 | Cook the onions and garlic in the rest of the butter over medium heat for 5 minutes, until soft. | Cocina la cebolla y el ajo en el resto de la mantequilla a fuego medio 5 minutos, hasta que estén blandos.
+> 2+3 1,5,6,7,8,11 | Stir in the paprika and flour, then the stock, mustard, salt and mushrooms. Simmer for 3 minutes, until the sauce thickens. | Añade el pimentón y la harina, y luego el caldo, la mostaza, la sal y los champiñones. Cuece a fuego suave 3 minutos, hasta que la salsa espese.
+> 1+0 9,10,12 | Take the pan off the heat and stir in the sour cream, lemon juice and parsley. | Retira la sartén del fuego y añade la nata agria, el zumo de limón y el perejil.
+@ Reheat gently until steaming hot. It must not boil, or the sour cream splits. | Recaliéntalo a fuego suave hasta que humee. No debe hervir, o la nata agria se corta.
+
+=== beeftacos | e4860d24 | taco | Beef tacos with tomato salsa | Tacos de ternera con pico de gallo | st48
+500 | | 0 | Beef mince | Carne picada de ternera
+120 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+4 | 2 tsp p | 6 | Smoked paprika | Pimentón ahumado
+4 | 2 tsp p | 6 | Ground cumin | Comino molido | cumin
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco
+0.5 | 1 pinch p | 6 | Chilli flakes | Copos de chile
+25 | 1½ tbsp p | 5 | Tomato paste | Concentrado de tomate
+6 | 1 tsp p | 6 | Salt | Sal
+300 | 3 | 3 | Tomatoes | Tomates | tomatoes
+60 | ½ | 3 | Red onion | Cebolla morada
+65 | 1 | 3 | Lime | Lima
+10 | 1 bunch | 4 | Coriander, small bunch | Cilantro, manojo pequeño | coriander, fresh
+360 | 12 small e | 5 | Corn tortillas | Tortillas de maíz | corn tortilla
+150 | ½ e | 3 | Romaine lettuce | Lechuga romana | lettuce
+60 | e | 2 | Mature cheddar, grated | Queso cheddar curado rallado | cheddar
+> 3+0 2,3 | Chop the onion and garlic. | Pica la cebolla y el ajo.
+> 8+0 1,2,3 | Brown the mince in a wide dry pan over high heat for 5 minutes and break it up well. Pour off most of the fat, add the onion and garlic and cook for 3 minutes. | Dora la carne en una sartén ancha sin aceite a fuego fuerte 5 minutos, desmenuzándola bien. Retira casi toda la grasa, añade la cebolla y el ajo y cocina 3 minutos.
+> 2+8 4,5,6,7,8,9 | Stir in the paprika, cumin, oregano, chilli flakes, tomato paste and most of the salt, then {150 ml} water. Simmer for 8 minutes, until juicy but not wet. | Añade el pimentón, el comino, el orégano, los copos de chile, el concentrado de tomate y casi toda la sal, y luego {150 ml} de agua. Cuece a fuego suave 8 minutos, hasta que quede jugosa, sin líquido.
+> 7+0 ~ 9,10,11,12,13 | Cut the tomatoes into small cubes and chop the red onion and coriander finely. Mix them with the juice of the lime and the rest of the salt. | Corta los tomates en daditos y pica finos la cebolla morada y el cilantro. Mézclalos con el zumo de la lima y el resto de la sal.
+@ Shred the lettuce. Heat the meat until bubbling and warm the tortillas in a dry pan, 20 seconds on each side. Fill them with meat, lettuce, tomato salsa and cheese. | Corta la lechuga en tiras. Calienta la carne hasta que burbujee y las tortillas en una sartén seca, 20 segundos por cada lado. Rellénalas con carne, lechuga, pico de gallo y queso.
+
+=== chickenfajitas | 2b1485d9 | burritos | Chicken fajitas with peppers | Fajitas de pollo con pimientos | st48
+600 | | 0 | Chicken breast | Pechuga de pollo
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+4 | 2 tsp p | 6 | Smoked paprika | Pimentón ahumado
+3 | 1½ tsp p | 6 | Ground cumin | Comino molido | cumin
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco
+6 | 1 tsp p | 6 | Salt | Sal
+150 | 1 | 3 | Red pepper | Pimiento rojo | red pepper
+150 | 1 large | 3 | Green pepper | Pimiento verde | green pepper
+240 | 2 | 3 | Onions | Cebollas | onion
+30 | 2 tbsp | 3 | Lime juice | Zumo de lima
+360 | 8 small e | 5 | Small flour tortillas | Tortillas de trigo pequeñas | flour tortilla
+120 | 120 ml e | 2 | Sour cream | Nata agria | sour cream
+160 | 160 g e | 5 | Tomato salsa, jar | Salsa mexicana de tomate, tarro | tomato salsa
+> 6+0 7,8,9 | Cut the peppers and onions into strips 1 cm wide. | Corta los pimientos y las cebollas en tiras de 1 cm.
+> 5+0 1,2,3,4,5,6 | On a separate board cut the chicken into strips 1 cm thick. Toss it with half the oil, the paprika, cumin, oregano and salt. | En otra tabla corta el pollo en tiras de 1 cm. Mézclalo con la mitad del aceite, el pimentón, el comino, el orégano y la sal.
+> 6+0 2,7,8,9 | Fry the peppers and onions in the rest of the oil in a wide pan over the highest heat for 5 minutes, until charred at the edges. Lift them out. | Saltea los pimientos y las cebollas en el resto del aceite en una sartén ancha al fuego más fuerte 5 minutos, hasta que se tuesten por los bordes. Sácalos.
+> 10+0 1 | Fry the chicken in the same pan in two batches, 4 to 5 minutes each, turning it once, until brown and 75 °C inside. | Fríe el pollo en la misma sartén en dos tandas de 4 a 5 minutos, dándole la vuelta una vez, hasta que esté dorado y a 75 °C por dentro.
+> 1+0 7,8,9,10 | Put the vegetables back and stir in the lime juice. | Devuelve las verduras y añade el zumo de lima.
+@ Heat the filling in a hot pan until steaming. Warm the tortillas in a dry pan for 20 seconds on each side and fill them with a spoon of salsa and sour cream. | Calienta el relleno en una sartén caliente hasta que humee. Calienta las tortillas en una sartén seca 20 segundos por cada lado y rellénalas con una cucharada de salsa y de nata agria.
+
+=== lecso | 3c5e99ea | shakshuka | Lecsó, Hungarian pepper stew with sausage and eggs | Lecsó, guiso húngaro de pimientos con salchicha y huevo
+700 | 4 large | 3 | Yellow or red peppers | Pimientos amarillos o rojos | red pepper
+240 | 2 | 3 | Onions | Cebollas | onion
+200 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage +1,9,10
+27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
+6 | 1 tbsp p | 6 | Sweet paprika | Pimentón dulce
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+5 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+220 | 4 | 2 | Eggs | Huevos
+> 8+0 1,2,3 | Slice the onions, cut the peppers into strips 1 cm wide and the sausage into slices 5 mm thick. | Corta las cebollas en láminas, los pimientos en tiras de 1 cm y la salchicha en rodajas de 5 mm.
+> 7+0 2,3,4 | Cook the onions and sausage in the oil in a wide pan over medium-high heat for 6 minutes, until golden. | Cocina las cebollas y la salchicha en el aceite en una sartén ancha a fuego medio-alto 6 minutos, hasta que se doren.
+> 2+10 1,5,6,7,8 | Take the pan off the heat and stir in the paprika. Add the peppers, tomatoes, salt and pepper, cover and simmer for 10 minutes, until the peppers are soft. | Retira la sartén del fuego y añade el pimentón. Añade los pimientos, el tomate, la sal y la pimienta, tapa y cuece a fuego suave 10 minutos, hasta que los pimientos estén blandos.
+> 3+0 9 | Beat the eggs and stir them in over low heat for 2 minutes, until they are just set and no liquid egg is left. | Bate los huevos y añádelos a fuego bajo, removiendo 2 minutos, hasta que estén cuajados y no quede huevo líquido.
+@ Reheat gently until steaming hot. | Recaliéntalo a fuego suave hasta que humee.
++ Crusty bread | Pan de corteza
+
+=== spetzofai | 743b70ab | sausagebeans | Greek sausage and pepper stew (spetzofai) | Guiso griego de salchicha y pimientos (spetzofai)
+500 | 6 large | 0 | Pork sausages | Salchichas frescas de cerdo | pork sausages +1,12
+300 | 2 | 3 | Green peppers | Pimientos verdes | green pepper
+300 | 2 | 3 | Red peppers | Pimientos rojos | red pepper
+120 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
+60 | 60 ml | 6 | Red wine | Vino tinto
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco
+0.5 | 1 pinch p | 6 | Chilli flakes | Copos de chile
+3 | ½ tsp p | 6 | Salt | Sal
+> 7+0 1,2,3,4,5 | Cut the peppers and onion into strips 1 cm wide and slice the garlic. Then cut the sausages into 2 cm pieces. | Corta los pimientos y la cebolla en tiras de 1 cm y el ajo en láminas. Después corta las salchichas en trozos de 2 cm.
+> 5+0 1,6 | Brown the sausages in the oil in a wide pan over medium-high heat for 5 minutes. Lift them out. | Dora las salchichas en el aceite en una sartén ancha a fuego medio-alto 5 minutos. Sácalas.
+> 5+0 2,3,4,5 | Cook the peppers, onion and garlic in the same fat for 5 minutes, until they start to soften. | Cocina los pimientos, la cebolla y el ajo en la misma grasa 5 minutos, hasta que empiecen a ablandarse.
+> 2+10 1,7,8,9,10,11 | Pour in the wine and let it bubble away. Add the tomatoes, oregano, chilli flakes, salt and sausages and simmer for 10 minutes, until the sausages are 75 °C inside. | Vierte el vino y deja que se evapore. Añade el tomate, el orégano, los copos de chile, la sal y las salchichas y cuece a fuego suave 10 minutos, hasta que las salchichas lleguen a 75 °C por dentro.
+@ Cover and reheat gently until the sausages are steaming hot in the middle. | Tapa y recalienta a fuego suave hasta que las salchichas humeen en el centro.
+
+=== tomatotofu | 1b11cf87 | tofumousse | Vietnamese tofu in tomato sauce | Tofu vietnamita en salsa de tomate | st48
+600 | 600 g | 5 | Firm tofu | Tofu firme | tofu, firm
+54 | 4 tbsp p | 6 | Sunflower oil | Aceite de girasol
+80 | 2 | 3 | Shallots | Chalotas | shallots
+12 | 3 clove | 3 | Garlic | Ajo
+400 | 1 can | 5 | Chopped tomatoes | Tomate troceado
+27 | 1½ tbsp | 5 | Fish sauce | Salsa de pescado | fish sauce
+12 | 1 tbsp p | 5 | Sugar | Azúcar
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+60 | 4 | 3 | Spring onions | Cebolletas | spring onion
+> 4+0 1 | Press the tofu between kitchen paper until dry and cut it into 3 cm squares, 1½ cm thick. | Aprieta el tofu entre papel de cocina hasta que esté seco y córtalo en cuadrados de 3 cm y 1 cm y medio de grosor.
+> 2+10 1,2 | Fry the tofu in three quarters of the oil in a wide pan over medium-high heat for 10 minutes. Turn it once, when the first side is golden. | Fríe el tofu en tres cuartos del aceite en una sartén ancha a fuego medio-alto 10 minutos. Dale la vuelta una vez, cuando el primer lado esté dorado.
+> 5+0 ~ 3,4,9 | Slice the shallots and spring onions and chop the garlic. | Corta las chalotas y las cebolletas en láminas y pica el ajo.
+> 1+0 2,3,4 | Lift out the tofu. Cook the shallots and garlic in the rest of the oil for a minute. | Saca el tofu. Cocina las chalotas y el ajo en el resto del aceite un minuto.
+> 1+5 5,6,7,8 | Add the tomatoes, fish sauce, sugar, pepper and {100 ml} water and simmer for 5 minutes. | Añade el tomate, la salsa de pescado, el azúcar, la pimienta y {100 ml} de agua y cuece a fuego suave 5 minutos.
+> 1+4 1,9 | Put the tofu back and simmer for 4 minutes, so that it drinks some of the sauce. Scatter with the spring onions. | Devuelve el tofu y cuece a fuego suave 4 minutos, para que absorba parte de la salsa. Esparce las cebolletas.
+@ Reheat gently until steaming hot. | Recaliéntalo a fuego suave hasta que humee.
+! With soy sauce in place of fish sauce it is vegan. | Con salsa de soja en lugar de salsa de pescado es vegano.
+
+=== courgettebolognese | a333e88a | pistou | Turkey bolognese with courgette ribbons | Boloñesa de pavo con cintas de calabacín | st48
+600 | | 0 | Turkey mince | Carne picada de pavo
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+120 | 1 | 3 | Onion | Cebolla
+80 | 1 | 3 | Carrot | Zanahoria | carrots
+40 | 1 stick | 3 | Celery | Apio
+8 | 2 clove | 3 | Garlic | Ajo
+15 | 1 tbsp p | 5 | Tomato paste | Concentrado de tomate
+400 | 400 g | 5 | Tomato passata | Tomate triturado (passata)
+1 | 1 tsp p | 6 | Dried oregano | Orégano seco
+6 | 1 tsp p | 6 | Salt | Sal
+800 | 4 | 3 | Courgettes (zucchini) | Calabacines | courgette
+40 | e | 2 | Parmesan, grated | Parmesano rallado | parmesan
+> 7+0 3,4,5,6 | Chop the onion, carrot, celery and garlic finely, or pulse them in a food processor. | Pica finos la cebolla, la zanahoria, el apio y el ajo, o tritúralos un poco en un robot de cocina.
+> 8+0 1,2,3,4,5,6 | Fry the vegetables in most of the oil in a wide pan over medium-high heat for 3 minutes. Add the mince and brown it for 5 minutes, breaking it up well. | Sofríe las verduras en casi todo el aceite en una sartén ancha a fuego medio-alto 3 minutos. Añade la carne y dórala 5 minutos, desmenuzándola bien.
+> 2+12 7,8,9,10 | Stir in the tomato paste, passata, oregano, most of the salt and {100 ml} water. Simmer for 12 minutes, until the sauce is thick and at least 75 °C. | Añade el concentrado de tomate, la passata, el orégano, casi toda la sal y {100 ml} de agua. Cuece a fuego suave 12 minutos, hasta que la salsa espese y esté al menos a 75 °C.
+> 6+0 ~ 11 | Cut the courgettes into long ribbons with a vegetable peeler and stop at the seeds. | Corta los calabacines en cintas largas con un pelador y para al llegar a las semillas.
+@ Turn the courgette ribbons in a hot pan with the rest of the oil and salt for 2 minutes, only until they bend. Spoon the hot sauce over and add the Parmesan. | Saltea las cintas de calabacín en una sartén caliente con el resto del aceite y de la sal 2 minutos, solo hasta que se doblen. Sirve la salsa caliente encima y añade el parmesano.
+! Raw ribbons and sauce keep apart in the fridge. Cooked courgette turns watery. | Guarda en la nevera las cintas crudas y la salsa por separado. El calabacín cocinado suelta agua.
+
+=== zhajiang | 24b1d2a7 | peanutnoodles | Beijing noodles with pork and bean sauce | Fideos de Pekín con cerdo y salsa de soja fermentada | st48
+280 | 280 g | 5 | Dried wheat noodles | Fideos de trigo secos | durum spaghetti, dried
+450 | | 0 | Pork mince | Carne picada de cerdo | pork mince
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+12 | 3 cm | 3 | Ginger | Jengibre
+45 | 3 | 3 | Spring onions | Cebolletas | spring onion
+60 | 4 tbsp | 6 | Hoisin sauce | Salsa hoisin | hoisin sauce
+50 | 3 tbsp | 5 | Brown miso or soybean paste | Miso oscuro o pasta de soja | miso +1
+5 | 2 tsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+300 | 1 large | 3 | Cucumber | Pepino | cucumber
+100 | 8 | 3 | Radishes | Rábanos | radish
+150 | 150 g | 3 | Frozen shelled edamame | Edamame desgranado congelado | edamame
+> 7+0 4,5,6,7,8,9,10 | Cut the cucumber and radishes into thin sticks. Chop the ginger and slice the spring onions. Whisk the hoisin, miso and cornflour with {200 ml} water. | Corta el pepino y los rábanos en bastones finos. Pica el jengibre y corta las cebolletas en rodajas. Bate la salsa hoisin, el miso y la maicena con {200 ml} de agua.
+> 1+8 | Put a large pan of water on to boil, without salt. | Pon a hervir una olla grande con agua, sin sal.
+> 8+0 ~ 2,3 | Fry the pork in the oil in a wide pan over high heat for 7 minutes, until the edges are brown and crisp. | Fríe la carne en el aceite en una sartén ancha a fuego fuerte 7 minutos, hasta que los bordes estén dorados y crujientes.
+> 2+5 4,5,6,7,8 | Add the ginger and half the spring onions for a minute, then the sauce. Simmer gently for 5 minutes, until dark and glossy. Stir, it catches easily. | Añade el jengibre y la mitad de las cebolletas un minuto, y luego la salsa. Cuece a fuego suave 5 minutos, hasta que esté oscura y brillante. Remueve, se pega con facilidad.
+> 1+5 ~ 1,11 | Boil the noodles for the time on the packet, about 5 minutes, and add the edamame for the last 3 minutes. Drain and rinse for a moment. | Cuece los fideos el tiempo que indica el paquete, unos 5 minutos, y añade el edamame los últimos 3 minutos. Escurre y enjuaga un momento.
+> 1+0 1,5,9,10,11 | Put the sauce on the noodles with the cucumber, radishes and the rest of the spring onions. Everyone mixes their own bowl. | Pon la salsa sobre los fideos con el pepino, los rábanos y el resto de las cebolletas. Cada uno mezcla su plato.
+@ Keep the sauce, the noodles and the raw vegetables apart. Heat the sauce until bubbling and dip the noodles in boiling water for half a minute. | Guarda por separado la salsa, los fideos y las verduras crudas. Calienta la salsa hasta que burbujee y pasa los fideos por agua hirviendo medio minuto.
+
+=== creamychicken | 19c26ebd | tarragonchicken | Chicken breast in mushroom sauce | Pechuga de pollo en salsa de champiñones
+600 | | 0 | Chicken breast | Pechuga de pollo
+5 | ¾ tsp p | 6 | Salt | Sal
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
+15 | 1 tbsp | 2 | Butter | Mantequilla
+350 | 350 g | 3 | Mushrooms | Champiñones
+120 | 1 | 3 | Onion | Cebolla
+8 | 2 clove | 3 | Garlic | Ajo
+8 | 1 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+200 | 200 ml | 7 | Chicken stock | Caldo de pollo
+120 | 120 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+10 | 1 bunch | 4 | Parsley, small bunch | Perejil, manojo pequeño | parsley
+> 8+0 6,7,8,12 | Slice the mushrooms 5 mm thick. Chop the onion, garlic and parsley. | Corta los champiñones en láminas de 5 mm. Pica la cebolla, el ajo y el perejil.
+> 3+0 1,2,3 | On a separate board cut each breast in half through the middle into two thin slices. Season them with the salt and pepper. | En otra tabla abre cada pechuga por la mitad a lo largo para sacar dos filetes finos. Salpimiéntalos.
+> 6+0 1,4 | Brown the chicken in the oil in a wide pan over medium-high heat for 5 minutes, turning it once. Lift it out, it is not done yet. | Dora el pollo en el aceite en una sartén ancha a fuego medio-alto 5 minutos, dándole la vuelta una vez. Sácalo, todavía no está hecho.
+> 6+0 5,6,7,8 | Fry the mushrooms in the butter in the same pan over high heat for 4 minutes, until golden. Add the onion and garlic for 2 minutes. | Saltea los champiñones en la mantequilla en la misma sartén a fuego fuerte 4 minutos, hasta que se doren. Añade la cebolla y el ajo 2 minutos.
+> 1+5 1,9,10,11 | Stir the cornflour into the cold stock and pour it in with the cream. Put the chicken back and simmer for 5 minutes, until it is 75 °C inside. | Disuelve la maicena en el caldo frío y viértelo con la nata. Devuelve el pollo y cuece a fuego suave 5 minutos, hasta que llegue a 75 °C por dentro.
+> 1+0 12 | Scatter with the parsley. | Esparce el perejil por encima.
+@ Cover and reheat gently until the chicken is steaming hot in the middle. | Tapa y recalienta a fuego suave hasta que el pollo humee en el centro.
+
+=== misosalmon | 07edf745 | teriyaki | Miso salmon with soba and edamame | Salmón al miso con soba y edamame | st48
+500 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+36 | 2 tbsp | 5 | White miso paste | Miso blanco | miso +1
+14 | 2 tsp p | 5 | Honey | Miel
+220 | 220 g | 5 | Dried soba noodles | Fideos soba secos | soba noodles
+200 | 200 g | 3 | Frozen shelled edamame | Edamame desgranado congelado | edamame
+250 | 2 | 3 | Pak choi | Pak choi | pak choi
+54 | 3 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+15 | 1 tbsp p | 6 | Rice or white wine vinegar | Vinagre de arroz o de vino blanco | rice vinegar +12
+14 | 1 tbsp | 6 | Toasted sesame oil | Aceite de sésamo tostado
+30 | 2 | 3 | Spring onions | Cebolletas | spring onion
+9 | 1 tbsp | 5 | Sesame seeds | Semillas de sésamo | sesame seeds
+> 5+6 1,2,3 | Heat the oven to 200 °C. Feel the salmon for bones and cut it into 4 pieces. Mix the miso with the honey and {1 tbsp} water, spread it over the salmon on a lined tray and keep it in the fridge until the oven is hot. | Calienta el horno a 200 °C. Comprueba que el salmón no tenga espinas y córtalo en 4 trozos. Mezcla el miso con la miel y {1 tbsp} de agua, extiéndelo sobre el salmón en una bandeja con papel y guárdalo en la nevera hasta que el horno esté caliente.
+> 6+0 ~ 6,7,8,9,10 | Put a large pan of water on to boil. Cut the pak choi into quarters and slice the spring onions. Stir the soy sauce with the vinegar and sesame oil. | Pon a hervir una olla grande con agua. Corta el pak choi en cuartos y las cebolletas en rodajas. Mezcla la salsa de soja con el vinagre y el aceite de sésamo.
+> 1+12 o200 1 | Roast the salmon for 12 minutes, until it flakes and is 63 °C inside. | Asa el salmón 12 minutos, hasta que se separe en lascas y llegue a 63 °C por dentro.
+> 1+5 ~ 4,5,6 | Boil the soba for 5 minutes, or as the packet says. Add the edamame and pak choi for the last 3 minutes. | Cuece la soba 5 minutos, o lo que indique el paquete. Añade el edamame y el pak choi los últimos 3 minutos.
+> 3+0 ~~ 4,5,6,7,8,9 | Drain the noodles and vegetables, rinse them under cold water and shake them dry. Turn them in the dressing. | Escurre los fideos y las verduras, enjuágalos con agua fría y sacúdelos bien. Mézclalos con el aliño.
+> 1+0 1,10,11 | Lay the salmon on the noodles and scatter with the spring onions and sesame seeds. | Pon el salmón sobre los fideos y esparce las cebolletas y el sésamo.
+@ Good cold, straight from the fridge. Or heat the salmon until steaming and leave the noodles cold. | Está bueno frío, directamente de la nevera. O calienta el salmón hasta que humee y deja los fideos fríos.
+! Most dried soba contains wheat as well as buckwheat. | La mayoría de los fideos soba secos lleva trigo además de trigo sarraceno.
+
+=== chickengyros | 148ccddf | shawarma | Chicken gyros with tzatziki | Gyros de pollo con tzatziki
+600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
+12 | 3 clove | 3 | Garlic | Ajo
+4 | 2 tsp p | 6 | Sweet paprika | Pimentón dulce
+2 | 2 tsp p | 6 | Dried oregano | Orégano seco
+2 | 1 tsp p | 6 | Ground cumin | Comino molido | cumin
+7 | 1¼ tsp p | 6 | Salt | Sal
+200 | 200 g | 2 | Greek yoghurt | Yogur griego
+150 | ½ large | 3 | Cucumber | Pepino | cucumber
+200 | 2 | 3 | Tomatoes | Tomates | tomatoes
+60 | ½ | 3 | Red onion | Cebolla morada
+280 | 4 e | 5 | Pita breads | Panes de pita | pita bread
+> 7+0 1,2,3,4,5,6,7,8 | Crush the garlic. Cut the chicken into strips 1 cm wide and mix it with half the oil, half the lemon juice, two thirds of the garlic, the paprika, oregano, cumin and most of the salt. | Maja el ajo. Corta el pollo en tiras de 1 cm y mézclalo con la mitad del aceite, la mitad del zumo de limón, dos tercios del ajo, el pimentón, el orégano, el comino y casi toda la sal.
+> 5+0 3,4,8,9,10 | Wash your hands and take a clean board. Grate the cucumber coarsely and squeeze out the water. Stir it into the yoghurt with the rest of the lemon juice, garlic and salt. | Lávate las manos y usa una tabla limpia. Ralla el pepino grueso y escúrrelo bien con las manos. Mézclalo con el yogur y el resto del zumo de limón, del ajo y de la sal.
+> 3+0 11,12 | Slice the tomatoes and the red onion thinly. | Corta los tomates y la cebolla morada en láminas finas.
+> 11+0 1,2 | Fry the chicken in the rest of the oil in a wide pan over high heat, in two batches, 5 minutes each, until dark at the edges and 75 °C inside. | Fríe el pollo en el resto del aceite en una sartén ancha a fuego fuerte, en dos tandas de 5 minutos, hasta que esté oscuro por los bordes y a 75 °C por dentro.
+@ Heat the chicken in a hot pan until steaming and warm the pitas. Fill them with chicken, tzatziki, tomato and onion. | Calienta el pollo en una sartén caliente hasta que humee y calienta los panes de pita. Rellénalos con pollo, tzatziki, tomate y cebolla.
+
+=== porkpeppercorn | 452f26c2 | moutarde | Pork medallions in peppercorn sauce | Medallones de cerdo en salsa de pimienta
+600 | | 0 | Pork fillet (tenderloin) | Solomillo de cerdo | pork tenderloin
+5 | ¾ tsp p | 6 | Salt | Sal
+20 | 1½ tbsp p | 6 | Sunflower oil | Aceite de girasol
+15 | 1 tbsp | 2 | Butter | Mantequilla
+80 | 2 | 3 | Shallots | Chalotas | shallots
+16 | 2 tbsp | 5 | Green peppercorns in brine | Pimienta verde en salmuera | green peppercorns
+80 | 80 ml | 6 | White wine | Vino blanco
+200 | 200 ml | 7 | Beef stock | Caldo de carne
+120 | 120 ml | 2 | Cream, 35% fat | Nata, 35 % de grasa | cream 35%
+5 | 2 tsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
+> 5+0 5,6 | Chop the shallots. Rinse the peppercorns and crush half of them with the back of a spoon. | Pica las chalotas. Enjuaga la pimienta verde y aplasta la mitad con el dorso de una cuchara.
+> 4+0 1,2 | Cut the pork into slices 2 cm thick, press them a little flatter with your hand and season them with the salt. | Corta el cerdo en medallones de 2 cm, aplástalos un poco con la mano y sálalos.
+> 8+0 1,3 | Fry the pork in the oil in a wide pan over medium-high heat for 3 to 4 minutes on each side, until brown and 63 °C inside. | Fríe el cerdo en el aceite en una sartén ancha a fuego medio-alto de 3 a 4 minutos por cada lado, hasta que esté dorado y a 63 °C por dentro.
+> 0+5 1 | Rest the pork on a warm plate under foil for 5 minutes. Keep the juices. | Deja reposar el cerdo en un plato caliente bajo papel de aluminio 5 minutos. Guarda los jugos.
+> 4+0 ~ 4,5,6,7 | Soften the shallots in the butter in the same pan for 2 minutes. Add the peppercorns and wine and boil until almost dry. | Ablanda las chalotas en la mantequilla en la misma sartén 2 minutos. Añade la pimienta verde y el vino y hierve hasta que casi se seque.
+> 1+4 8,9,10 | Stir the cornflour into the cold stock. Add it with the cream and the juices of the meat and boil for 4 minutes, until the sauce coats a spoon. | Disuelve la maicena en el caldo frío. Añádelo con la nata y los jugos de la carne y hierve 4 minutos, hasta que la salsa cubra una cuchara.
+> 1+0 1 | Pour the sauce over the pork. | Vierte la salsa sobre el cerdo.
+@ Warm the pork in its sauce over low heat until steaming hot in the middle. | Calienta el cerdo en su salsa a fuego bajo hasta que humee en el centro.
+
+=== saltimbocca | af38401a | lemonchicken | Chicken saltimbocca with sage | Saltimbocca de pollo con salvia
+600 | | 0 | Chicken breast | Pechuga de pollo
+90 | 8 slice | 0 | Prosciutto, thinly sliced | Jamón curado en lonchas finas (prosciutto) | prosciutto
+4 | 8 leaf | 4 | Sage | Salvia | sage
+27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
+120 | 120 ml | 6 | White wine | Vino blanco
+100 | 100 ml | 7 | Chicken stock | Caldo de pollo
+40 | | 2 | Butter | Mantequilla
+0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
+> 9+0 1,2,3,8 | Cut the chicken into 8 thin slices and flatten them to 5 mm between two sheets of baking paper. Season with the pepper only, the ham is salty. Press a slice of ham and a sage leaf onto each. | Corta el pollo en 8 filetes finos y aplánalos a 5 mm entre dos hojas de papel de horno. Ponles solo pimienta, el jamón ya es salado. Aprieta sobre cada uno una loncha de jamón y una hoja de salvia.
+> 11+0 1,4 | Fry them in the oil in a wide pan over medium-high heat in two batches, 2 to 3 minutes on the ham side and 2 minutes on the other, until 75 °C inside. Lift them out. | Fríelos en el aceite en una sartén ancha a fuego medio-alto en dos tandas, de 2 a 3 minutos por el lado del jamón y 2 minutos por el otro, hasta que lleguen a 75 °C por dentro. Sácalos.
+> 1+4 5,6 | Pour in the wine and stock and boil for 4 minutes, until about a third is left. | Vierte el vino y el caldo y hierve 4 minutos, hasta que quede un tercio.
+> 2+0 1,7 | Take the pan off the heat and swirl in the cold butter. Put the chicken back, ham side up, and spoon the sauce around it. | Retira la sartén del fuego y añade la mantequilla fría moviendo la sartén. Devuelve el pollo con el jamón hacia arriba y reparte la salsa alrededor.
+@ Cover and reheat gently with a spoon of water until the chicken is steaming hot. | Tapa y recalienta a fuego suave con una cucharada de agua hasta que el pollo humee.
+
+=== dandan | ea0ee93b | noodle | Dan dan noodles with crisp pork | Fideos dan dan con cerdo crujiente | st48
+280 | 280 g | 5 | Dried egg noodles | Fideos de huevo secos | egg noodles, dry
+400 | | 0 | Pork mince | Carne picada de cerdo | pork mince
+14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
+60 | 4 tbsp | 5 | Tahini | Tahini
+54 | 3 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
+15 | 1 tbsp p | 6 | Rice or white wine vinegar | Vinagre de arroz o de vino blanco | rice vinegar +12
+14 | 1 tbsp | 5 | Chilli oil | Aceite de chile | chilli oil
+8 | 2 tsp p | 5 | Sugar | Azúcar
+8 | 2 clove | 3 | Garlic | Ajo
+2 | 1 tsp | 6 | Sichuan peppercorns | Pimienta de Sichuan en grano | sichuan pepper
+200 | 200 ml | 7 | Chicken stock | Caldo de pollo
+375 | 3 | 3 | Pak choi | Pak choi | pak choi
+30 | 2 | 3 | Spring onions | Cebolletas | spring onion
+30 | 3 tbsp e | 5 | Roasted peanuts | Cacahuetes tostados | roasted peanuts
+> 2+9 | Put a large pan of water on to boil, with the lid on. | Pon a hervir una olla grande con agua, tapada.
+> 9+0 ~ 4,5,6,7,8,9,10,12,13 | Toast the peppercorns in a dry pan for a minute and crush them. Grate the garlic. Whisk both with the tahini, two thirds of the soy sauce, the vinegar, chilli oil and sugar. Quarter the pak choi and slice the spring onions. | Tuesta la pimienta en una sartén seca un minuto y machácala. Ralla el ajo. Bate ambos con el tahini, dos tercios de la salsa de soja, el vinagre, el aceite de chile y el azúcar. Corta el pak choi en cuartos y las cebolletas en rodajas.
+> 8+0 2,3,5 | Fry the pork in the oil in a wide pan over high heat for 7 minutes, until dry and crisp. Stir in the rest of the soy sauce. | Fríe la carne en el aceite en una sartén ancha a fuego fuerte 7 minutos, hasta que esté seca y crujiente. Añade el resto de la salsa de soja.
+> 1+5 1,12 | Boil the noodles for the time on the packet, about 5 minutes. Add the pak choi for the last 2 minutes. | Cuece los fideos el tiempo que indica el paquete, unos 5 minutos. Añade el pak choi los últimos 2 minutos.
+> 2+0 ~ 11 | Heat the stock and whisk it into the sauce. | Calienta el caldo e incorpóralo a la salsa batiendo.
+> 2+0 1,2,12,13 | Divide the sauce between the bowls. Put the drained noodles, pak choi, pork and spring onions on top. Mix before you eat. | Reparte la salsa en los platos. Pon encima los fideos escurridos, el pak choi, la carne y las cebolletas. Mezcla antes de comer.
+@ Chop the peanuts for the top. On the next day heat the pork and the sauce until steaming, each on its own, and dip the noodles in boiling water for half a minute. | Pica los cacahuetes para poner por encima. Al día siguiente calienta la carne y la salsa por separado hasta que humeen y pasa los fideos por agua hirviendo medio minuto.
+
+=== tunanicoise | 691aa14c | leaf | Tuna niçoise salad | Ensalada nizarda con atún | st48
+600 | 600 g | 3 | Small potatoes | Patatas pequeñas | potato
+220 | 4 | 2 | Eggs | Huevos
+300 | 300 g | 3 | Green beans | Judías verdes | green beans
+220 | 2 can d | 5 | Canned tuna in olive oil | Atún en aceite de oliva en lata | tuna in oil, drained
+250 | 250 g | 3 | Cherry tomatoes | Tomates cherry
+80 | | 5 | Black olives, pitted | Aceitunas negras sin hueso | black olives
+150 | 150 g e | 3 | Mixed salad leaves | Hojas de ensalada variadas | lettuce
+54 | 4 tbsp p | 6 | Olive oil | Aceite de oliva
+30 | 2 tbsp p | 6 | Red wine vinegar | Vinagre de vino tinto
+10 | 2 tsp | 5 | Dijon mustard | Mostaza de Dijon | mustard, Dijon +12
+4 | ¾ tsp p | 6 | Salt | Sal
+> 3+10 1 | Cut the potatoes in half, or in quarters if they are big. Cover them with boiling water from the kettle, add salt and boil for 10 minutes. | Corta las patatas por la mitad, o en cuartos si son grandes. Cúbrelas con agua hirviendo del hervidor, añade sal y cuécelas 10 minutos.
+> 8+0 ~ 3,5,8,9,10,11 | Trim the beans and halve the tomatoes. Shake the oil, vinegar, mustard and salt in a jar. | Quita las puntas a las judías y corta los tomates por la mitad. Agita el aceite, el vinagre, la mostaza y la sal en un tarro.
+> 1+9 2 | Lower the eggs into the pan with the potatoes and boil for 9 minutes, until the yolk is firm. | Mete los huevos en la olla de las patatas y cuece 9 minutos, hasta que la yema esté firme.
+> 1+4 ~ 3 | Cook the beans in a second pan of boiling water for 4 minutes. Drain them and rinse them cold. | Cuece las judías en otra olla con agua hirviendo 4 minutos. Escúrrelas y enjuágalas con agua fría.
+> 4+0 1,2,8 | Drain the potatoes and turn them warm in a third of the dressing. Cool, peel and quarter the eggs. | Escurre las patatas y mézclalas calientes con un tercio del aliño. Enfría, pela y corta los huevos en cuartos.
+> 2+0 3,4,5,6 | Mix the beans, tomatoes and olives with the rest of the dressing. Put the tuna in large pieces and the eggs on top. | Mezcla las judías, los tomates y las aceitunas con el resto del aliño. Pon encima el atún en trozos grandes y los huevos.
+@ Serve it on the salad leaves. It is a cold dish and keeps well in a lunch box, with the leaves packed apart. | Sírvela sobre las hojas de ensalada. Es un plato frío y aguanta bien en una fiambrera, con las hojas aparte.
