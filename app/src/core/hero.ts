@@ -28,10 +28,16 @@ export function hero(from: string, to: string): { land: () => Promise<void> | vo
     land() {
       tag(null); if (!moving) return;
       const find = () => (row ? big() : small(from) || big()), t0 = performance.now();
-      const set = () => { const e = find(); if (e) e.loading = "eager"; /* nothing is painted now, so a lazy picture would never start to load */ if (e && ready(e)) { e.style.animation = "none"; /* its own entrance would fade it in once more */ tag(e); return true; } return false; };
+      const set = (late = false) => {
+        const e = find(); if (!e) return false;
+        // nothing is painted now: a lazy picture would never start to load, and a row of a long list (content-visibility) counts as not there
+        e.loading = "eager"; const li = e.closest("li"); if (li) li.style.contentVisibility = "visible";
+        if (!late && !ready(e)) return false;
+        e.style.animation = "none"; tag(e); return true; // its own entrance would fade it in once more
+      };
       if (set()) return;
       // the page or its picture is a moment away: the old screen stays that long, never longer than a blink
-      return new Promise((ok) => { const go = () => (set() || performance.now() - t0 > 180 ? ok() : setTimeout(go, 12)); go(); });
+      return new Promise((ok) => { const go = () => (set(performance.now() - t0 > 150) || performance.now() - t0 > 180 ? ok() : setTimeout(go, 12)); go(); });
     },
     done() { if (mine === turn) tag(null); }, // a quick Back starts the next flight before this one has ended
   };
