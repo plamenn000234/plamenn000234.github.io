@@ -216,7 +216,7 @@
     var seen = [];
     ls.forEach(function (l, i) {
       var box = l.closest(".mins") ? l.lastElementChild : l, b = el("button", "sdn", l.closest(".mins") ? l.firstElementChild.textContent : i + 1), t = b.firstChild;
-      b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", say("mark", { n: i + 1 }));
+      b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", (box == l ? "" : t.data + ". ") + say("mark", { n: i + 1 }));
       b.onclick = function () { b.setAttribute("aria-pressed", l.classList.toggle("dn")); keep(); };
       if (box == l) { l.classList.add("hb"); l.insertBefore(b, l.firstChild); } else { l.firstElementChild.replaceChildren(b); }
       marks.push(l);

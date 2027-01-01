@@ -266,7 +266,7 @@ SEARCH_CSS = """.sf{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,
 
 .hq{margin:14px 0 4px}.hq .cf{width:100%}
 .ios{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
-.offm{font-size:14px;color:var(--muted);margin:6px 0 0}.by{font-size:14px;color:var(--muted);margin:4px 0 12px}@media print{}.steps-i{counter-reset:s;list-style:none;padding:0}.steps-i li{position:relative;padding:8px 0 8px 40px}.steps-i li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.by{font-size:14px;color:var(--muted);margin:4px 0 12px}@media print{}.steps-i{counter-reset:s;list-style:none;padding:0}.steps-i li{position:relative;padding:8px 0 8px 40px}.steps-i li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
 .steps-i svg{vertical-align:-5px}.msg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .plq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:14px 0;position:sticky;top:0;z-index:5}
 .plq input{width:110px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:700 18px var(--num);color:var(--ink);background:var(--bg)}.plq .pre button{min-height:40px}
