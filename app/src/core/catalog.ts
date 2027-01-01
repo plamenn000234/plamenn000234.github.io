@@ -1,6 +1,6 @@
 // The recipe library: index.json, the per-collection r/*.json files, and the cook's own recipes (bb-mine).
 // Logic ported from the 2.x app so numbers stay identical.
-import type { HomeDish } from "./home";
+import { homeTime, type HomeDish } from "./home";
 import { SAME } from "./sameProduct";
 import { fold, key, splitName, shelf, stepPieces } from "./util";
 import { dec } from "./dec";
@@ -14,7 +14,7 @@ import { knownScore } from "./known";
 import { NO_FACTS, isDinner, type WeekFacts } from "./week";
 import { findHome, queryWords, type Hit } from "./homeFind";
 import { lang, names, namesReady, rt, titles, titlesFrom, titlesReady } from "./i18n.svelte";
-import { esStart, esToEn, potWords, relax, wantsIdeas } from "./plainSearch";
+import { esStart, esToEn, guests, maxMin, potWords, relax, wantsIdeas } from "./plainSearch";
 export type Product = [name: string, sec: number, unit: string, k: number, per: number, note: string];
 export interface Recipe {
   id: string; name: string; t: string; s: string; f: number; sub: string; N: number; pg: number; pu: string;
@@ -235,9 +235,10 @@ for (const g of SYN) for (const w of g) SYN_MAP.set(fold(w), g.map(fold).filter(
 const SYN_RE: [RegExp, string[]][] = [...SYN_MAP].filter(([k]) => k.length > 2).map(([k, a]) => [new RegExp(`(^|[^\\p{L}])${k}(?=[^\\p{L}]|$)`, "u"), a]);
 const stem = (t: string) => /^(tomat|potat)oe$/.test(t) ? t.slice(0, -1) : t.length > 4 && /ies$/.test(t) ? t.slice(0, -1) + "|" + t.slice(0, -3) + "y" : t.length > 4 && /(oes|shes|ches|xes|sses|zes)$/.test(t) ? t.slice(0, -2) : t.length > 3 && /[^su]s$/.test(t) ? t.slice(0, -1) : t; // only ever shortens a word, so a match can only widen
 let VOCAB: Set<string> | null = null;
+const SHORT = new Set<string>(); // the words of three letters and less
 function vocab() {
-  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w);
-    for (const k of SYN_MAP.keys()) for (const w of k.split(/[^\p{L}\p{N}]+/u)) if (w.length > 3) VOCAB.add(w); }
+  if (!VOCAB) { VOCAB = new Set(); for (const r of R) for (const w of r.hay.split(/[^\p{L}\p{N}]+/u)) (w.length > 3 ? VOCAB : SHORT).add(w); for (const h of prodHay) for (const w of h.split(/[^\p{L}\p{N}]+/u)) (w.length > 3 ? VOCAB : SHORT).add(w);
+    for (const k of SYN_MAP.keys()) for (const w of k.split(/[^\p{L}\p{N}]+/u)) (w.length > 3 ? VOCAB : SHORT).add(w); }
   return VOCAB;
 }
 function near(a: string, b: string, max: number) { // edit distance <= max (insert, delete, change, swap)
@@ -256,9 +257,13 @@ function near(a: string, b: string, max: number) { // edit distance <= max (inse
 }
 const fixCache = new Map<string, string>();
 function fixTypo(t: string) { // a word that appears nowhere: the closest word that does
-  if (t.length < 5 || /\d/.test(t)) return t;
+  if (t.length < 3 || /\d/.test(t)) return t;
   if (fixCache.has(t)) return fixCache.get(t)!;
   const V = vocab(); let out = t;
+  if (t.length < 5) { // "egs": only when no word starts with it, and only to a word with the same first letter
+    if (!SHORT.has(t) && ![...V].some((w) => w.startsWith(t))) out = [...V].filter((x) => x[0] === t[0] && x.length >= t.length && near(t, x, 1)).sort((a, b) => a.length - b.length)[0] || t;
+    fixCache.set(t, out); return out;
+  }
   if (![...V].some((w) => w.includes(t))) for (const max of t.length >= 8 ? [1, 2] : [1]) { const w = [...V].find((x) => near(t, x, max)); if (w) { out = w; break; } } // one slip before two
   fixCache.set(t, out); return out;
 }
@@ -278,8 +283,14 @@ export function queryAlts(q: string): string[][] {
 const DIET: [RegExp, (h: HomeDish) => boolean][] = [
   [/(^| )(vegan[oa]?s?|plant[ -]based)(?= |$)/, (h) => h.dt > 1], [/(^| )(vegetarian[oa]?s?|veggie|meatless|meat[ -]free|sin carne)(?= |$)/, (h) => h.dt > 0],
   [/(^| )(gluten[ -]free|sin gluten)(?= |$)/, (h) => !h.al.includes(1)], [/(^| )(dairy[ -]free|lactose[ -]free|sin lactosa)(?= |$)/, (h) => !h.al.includes(7)]];
-/** Home dishes for a search: a slip in a word, the US, UK or Spanish name, and "vegan dinner" as any vegan dish. */
+/** Home dishes for a search, for how many people it is asked and how much time there is: "quick pasta for 6". Nothing that quick: the quickest there are. */
 export function homeHits(list: [string, HomeDish][], q: string, l: "en" | "es"): Hit[] {
+  const q1 = guests(q).q, m = maxMin(q1); if (!m) return homeHits1(list, q1, l);
+  const d = new Map(list), hits = homeHits1(list, relax(q1) ?? q1, l).map((x) => ({ x, t: homeTime(d.get(x.id)!).total })).sort((a, b) => a.t - b.t), fit = hits.filter((x) => x.t <= m);
+  return (fit.length ? fit : hits).map((x) => x.x);
+}
+/** A slip in a word, the US, UK or Spanish name, and "vegan dinner" as any vegan dish. */
+function homeHits1(list: [string, HomeDish][], q: string, l: "en" | "es"): Hit[] {
   let t = fold(q).replace(/\s+/g, " ").trim();
   for (const [re, ok] of DIET) if (re.test(t)) { list = list.filter(([, h]) => ok(h)); t = t.replace(re, "$1").replace(/ +/g, " ").trim(); t = relax(t) ?? t; }
   if (!queryWords(t).length) return findHome(list, "", l);
@@ -291,8 +302,17 @@ const SOFT = "Texture-Modified Meals (IDDSI)"; // for people who cannot chew: "g
 const EVERYDAY = new Set(["Healthy", "Meal Prep & Grab & Go", "Staff Canteen"]);
 /** Among equal matches a home cook sees first what makes a dinner and keeps for the week, and last a batch for a canteen. */
 const homeFit = (r: Recipe) => (r.w[0] === 2 ? 1 : 0) + (isDinner(r) ? 1 : 0) - (r.N >= 40 ? 2 : 0);
-/** The same search, and when nothing has all the words, a search without "easy", "air fryer" or "dinner". `q` = the words it was done with, "" = dinners in general. */
-export function search(ui: Filter): { list: Recipe[]; q: string | null } {
+/** The same search, and when nothing has all the words, a search without "easy", "air fryer" or "dinner". `q` = the words it was done with, "" = dinners in general.
+ *  `n` = the guests named in it ("beef for 100 guests"), 0 when none are. */
+export function search(f: Filter): { list: Recipe[]; q: string | null; n: number } {
+  const g = guests(f.q), ui = g.n ? { ...f, q: g.q } : f, s = search1(ui); if (s.list.length || !ui.q.trim()) return { ...s, n: g.n };
+  // still nothing: leave out the words no card has, then one word at a time. In English the last word is the dish ("spicy mango chicken"), in Spanish the first
+  const ws = [...new Set((relax(ui.q) ?? fold(ui.q)).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !FILLER.has(w)))].slice(0, 6), known1 = ws.filter((w) => filtered({ ...ui, q: w }).length);
+  const tries = known1.length < ws.length ? [known1] : []; if (known1.length > 1) for (const i of known1.keys()) tries.push(known1.filter((_, k) => k !== (lang.v === "es" ? known1.length - 1 - i : i)));
+  for (const t of tries) { const q = t.map((w) => queryAlts(w)[0]?.[0]?.split("|")[0] || w).join(" "), list = q ? filtered({ ...ui, q }) : []; if (list.length) return { list, q, n: g.n }; }
+  return { list: [], q: null, n: g.n };
+}
+function search1(ui: Filter): { list: Recipe[]; q: string | null } {
   const ideas = !!ui.home && (wantsIdeas(ui.q) || potWords(ui.q)), list = ideas ? [] : filtered(ui); if (list.length || !ui.q.trim()) return { list, q: null };
   const q = relax(ui.q); if (q === null) return { list, q };
   const more = filtered({ ...ui, q }); if (q) return { list: more, q };

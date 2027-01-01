@@ -8,15 +8,16 @@
   import { por } from "../core/util";
   // dense: long lists (a collection, search results) have a small drawing of the dish type, no taller than the three lines beside it
   // place: the subsection, when the list is one collection ("" = nothing). Without it a card without a second line names its collection
-  let { r, hint = "", dense = false, place }: { r: Recipe; hint?: string; dense?: boolean; place?: string } = $props();
+  // p: the portions named in the search ("beef for 100 guests"): the card opens at that number
+  let { r, hint = "", dense = false, place, p = 0 }: { r: Recipe; hint?: string; dense?: boolean; place?: string; p?: number } = $props();
 </script>
-<a class="row" class:dense href="#r-{r.id}">
+<a class="row" class:dense href="#r-{r.id}{p ? `?p=${p}` : ``}">
   <Dish kind={dishPic(r)} size={dense ? 44 : 56} />
   <span class="tx">
     {#if hint}<small class="hint">{hint}</small>{/if}
     <b>{rt(r)}</b>
     {#if r.s || place !== ""}<small class="s">{r.s ? rs(r) : tx(place ?? D.folders[r.f][0])}</small>{/if}
-    <small class="meta"><span>{tp(por(r.N))}</span>{#if r.kcal}<span>{r.kcal} kcal</span>{/if}{#if r.diet === 2}<span class="veg">{tx("Vegan")}</span>{:else if r.diet === 1}<span class="veg">{tx("Vegetarian")}</span>{/if}{#if r.algs.length}<span title={r.algs.map((a) => tx(ALG[a])).join(", ")}>{r.algs.length} {tx(r.algs.length > 1 ? "allergens" : "allergen")}</span>{/if}{#if place && r.s}<span>{tx(place)}</span>{/if}</small>
+    <small class="meta"><span>{p ? tp(por(p)) : tp(por(r.N))}</span>{#if r.kcal}<span>{r.kcal} kcal</span>{/if}{#if r.diet === 2}<span class="veg">{tx("Vegan")}</span>{:else if r.diet === 1}<span class="veg">{tx("Vegetarian")}</span>{/if}{#if r.algs.length}<span title={r.algs.map((a) => tx(ALG[a])).join(", ")}>{r.algs.length} {tx(r.algs.length > 1 ? "allergens" : "allergen")}</span>{/if}{#if place && r.s}<span>{tx(place)}</span>{/if}</small>
   </span>
   {#if favs.v.includes(r.id)}<span class="fav"><Icon name="star" size={16} /></span>{/if}<span class="chev"><Icon name="fwd" size={16} /></span>
 </a>

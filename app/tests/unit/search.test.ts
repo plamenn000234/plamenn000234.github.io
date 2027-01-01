@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, KEYS: {} }));
 (globalThis as any).location = { href: "https://app.toquebook.app/v3/" };
 const { queryAlts, pickMatch } = await import("../../src/core/catalog");
-const { esStart, enToEs, esToEn, relax, wantsIdeas, potWords } = await import("../../src/core/plainSearch");
+const { maxMin, guests, esStart, enToEs, esToEn, relax, wantsIdeas, potWords } = await import("../../src/core/plainSearch");
 const has = (q: string, alt: string) => queryAlts(q).some((toks) => toks.join(" ") === alt);
 
 describe("search synonyms", () => {
@@ -72,4 +72,9 @@ describe("home dishes for a search", async () => {
     expect(names("vegetarian lasagne").every((h: any) => h.dt > 0)).toBe(true); expect(names("gluten free dinner").every((h: any) => !h.al.includes(1))).toBe(true);
   });
   it("an empty search gives everything", () => expect(names("").length).toBe(all.length));
+});
+
+describe("the numbers in a search", () => {
+  it("minutes", () => { expect(maxMin("quick pasta")).toBe(35); expect(maxMin("cena rápida")).toBe(35); expect(maxMin("20 minute dinner")).toBe(20); expect(maxMin("pasta en 30 minutos")).toBe(30); expect(maxMin("pasta")).toBe(0); expect(maxMin("breakfast")).toBe(0); });
+  it("guests", () => { expect(guests("soup for 80 people")).toEqual({ q: "soup", n: 80 }); expect(guests("100 pax beef stew")).toEqual({ q: "beef stew", n: 100 }); expect(guests("7 up cake")).toEqual({ q: "7 up cake", n: 0 }); });
 });

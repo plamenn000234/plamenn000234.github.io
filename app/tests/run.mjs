@@ -281,6 +281,15 @@ await test("global search finds tools and recipes", async () => {
   if (SHOTS) await p.screenshot({ path: SHOTS + "/search.png" });
 });
 
+await test("global search: guests open the card at that number, a screen of the app is found, nothing found still gives a way on", async () => {
+  const p = await page({ vp: { width: 390, height: 844 } }); await p.goto(BASE + "#kitchen"); await ready(p); await p.click(".sbtn");
+  await p.fill(".panel input", "allergens"); await p.waitForSelector(".panel a[href='#kitchen']");
+  await p.fill(".panel input", "fridge temp"); await p.waitForSelector(".panel a[href='#haccp']"); assert(!(await p.locator(".panel a.row").count()), "no dishes for half of the words");
+  await p.fill(".panel input", "qqqq wwww"); await p.click(".panel a[href='#recipes-have']"); await p.waitForSelector("h1:has-text('What can I cook?')"); await p.click(".sbtn");
+  await p.fill(".panel input", "beef stew for 80 guests"); await p.click(".panel a.row[href$='?p=80'] >> nth=0"); await p.waitForSelector(".steps li"); assert(/[?&]p=80/.test(p.url()) && (await p.locator("input[type=number]").first().inputValue()) === "80", "the card is at 80 portions");
+  assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("timer starts from a recipe step", async () => {
   const p = await page(); await p.goto(BASE + "#r-" + rid); await p.waitForSelector(".steps li");
   const tm = p.locator(".steps .tm").first();
