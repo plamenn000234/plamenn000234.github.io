@@ -42,6 +42,11 @@ def cut(src,out,size=192,fill=170):
         lab,n=nd.label(nd.binary_erosion(a.min(2)>=245,iterations=1)); area=np.bincount(lab.ravel()); ok=1+np.flatnonzero(area[1:]>int(os.environ['SEE'])); hl=nd.binary_dilation(np.isin(lab,ok),iterations=3)|(hl if hl is not None else False); bg|=hl
     # cream that the paper flooded through a gap in a thin outline
     b,how=body(m,bg); print(src.split("/")[-1],how)
+    if os.environ.get('BODY'):                        # an open or hatched thing the outline search missed (a hand, a ball of twine): rough polygons, parts of width and height
+        from PIL import ImageDraw
+        I=L(np.zeros_like(bg)); d=ImageDraw.Draw(I)
+        for q in os.environ['BODY'].split(';'): d.polygon([(float(x)*m.shape[1],float(y)*m.shape[0]) for x,y in (v.split(',') for v in q.split())],fill=255)
+        I=np.asarray(I)>0; b|=I&~(bg&(m>236)); bg&=~(I&(m<=236))
     b=np.asarray(L(b).filter(F.MedianFilter(5)))>0
     if hl is not None: b&=~hl
     if os.environ.get('NOSTEAM'): a[:np.nonzero(b.any(1))[0][0]+int(os.environ['NOSTEAM'])][~b[:np.nonzero(b.any(1))[0][0]+int(os.environ['NOSTEAM'])]]=255; m=a.min(2)   # thin steam breaks into specks on the dark theme
