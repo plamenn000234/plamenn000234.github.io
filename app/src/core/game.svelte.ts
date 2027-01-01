@@ -62,8 +62,8 @@ export function beforeDaily() {
 export function afterDaily() { const g = G(); g.best = Math.max(g.best, LP.v.streak.n); LP.save(); }
 
 /* ---------- questions from every module test ---------- */
-export type Q = { k: string; m: Module; q: string; o: string[]; a: number };
-export const allQ = (): Q[] => allQs().map(({ k, m, x }) => ({ k, m, q: x[0], o: x[1], a: x[2] }));
+export type Q = { k: string; m: Module; q: string; o: string[]; a: number; why?: string };
+export const allQ = (): Q[] => allQs().map(({ k, m, x }) => ({ k, m, q: x[0], o: x[1], a: x[2], why: x[3] }));
 /** The same 10 questions for every cook this week. */
 export function weekQs(week = isoWeek()): Q[] { const A = allQ(); return shuf(A.length, "week" + week).slice(0, 10).map((k) => A[k]); }
 export function saveWeek(week: string, s: number, n: number) {

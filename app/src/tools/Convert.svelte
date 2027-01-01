@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t as tx } from "../core/i18n.svelte";
   // Units: weight ↔ volume with the product's density, US/imperial measures, eggs and oven °C/°F.
-  import { f1, f3 } from "../core/util";
+  import { f3 } from "../core/util";
   import Field from "../ui/Field.svelte"; import Outs from "../ui/Outs.svelte"; import Select from "../ui/Select.svelte";
   let { s }: { s: any } = $props();
   // g per ml (packed as kitchens measure: spooned and levelled for powders)

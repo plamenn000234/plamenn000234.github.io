@@ -4,6 +4,7 @@
   import { onDestroy } from "svelte";
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
+  import Question from "../ui/Question.svelte";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import { LP, shuf } from "../core/learnProgress.svelte";
   import { allQ, weekQs, isoWeek, weekEnds, saveWeek, saveBlitz, wrong, G, teamLink, resultLink, takeResult, BADGES, xp, rank, streakSafe, type Q } from "../core/game.svelte";
@@ -20,10 +21,13 @@
   if (by) { v.chef = by; LP.save(); }
   const got = q.get("n") ? takeResult(q) : "";
   if (q.get("n")) { toast.show(got ? tf("{0}: the result is in your team table", got) : "This result link is not valid"); router.tidy(router.hash, "#challenge"); }
-  let wa = $state<Record<number, number>>({}), wdone = $state<number | null>(null);
+  // one question at a time; an unfinished challenge waits on the device, like a module test
+  const KEEP = "cs-challenge"; let was: { w: string; a: Record<number, number>; at: number } | null = null; try { const x = JSON.parse(localStorage.getItem(KEEP) || "null"); if (x?.w === week && x.at >= 0 && x.at < 10 && x.a) was = x; } catch {}
+  let at = $state(was?.at || 0), wa = $state<Record<number, number>>(was?.a || {}), wdone = $state<number | null>(null);
+  function pick(j: number, qs: Q[]) { if (wa[at] != null) return; wa[at] = j; haptic(j === qs[at].a ? 8 : 20); try { localStorage.setItem(KEEP, JSON.stringify({ w: week, a: wa, at: Math.min(at + 1, qs.length - 1) })); } catch {} }
   function finishWeek(qs: Q[]) {
     const s = qs.filter((x, i) => wa[i] === x.a).length; qs.forEach((x, i) => { if (wa[i] !== x.a) wrong(x); });
-    wdone = s; saveWeek(week, s, qs.length); haptic(30);
+    try { localStorage.removeItem(KEEP); } catch {} wdone = s; saveWeek(week, s, qs.length); haptic(30);
   }
   function sendResult(n: number) {
     v.name = v.name.trim(); LP.save(); if (!v.name) { toast.show(tx("Add your name first")); return; }
@@ -82,16 +86,14 @@
     <div class="head"><p class="eyebrow">{tx("Week")} {week.slice(6)} {tx("· ends")} {ends}</p><h1>{tx("Weekly challenge")}</h1></div>
     {#if by || v.chef}<p class="inv card"><Icon name="cap" size={18} /><span><b>{by || v.chef}</b> {tx("invited you. Finish and send your result back.")}</span></p>{/if}
     {#if wdone == null}
-      <p class="note">{tx("The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.")}{#if mine} {tx("Your best:")} {mine.s} {tx("of")} {mine.n}.{/if}</p>
-      <ol class="qz">{#each qs as x, i}<li><b>{x.q}</b><small>{tx("Module")} {x.m.n} · {x.m.t}</small>
-        <div class="opts">{#each shuf(x.o.length, week + i) as j}<button aria-pressed={wa[i] === j} onclick={() => (wa[i] = j)}>{x.o[j]}</button>{/each}</div></li>{/each}</ol>
-      <div class="acts"><Button kind="pri" icon="check" disabled={Object.keys(wa).length < qs.length} onclick={() => finishWeek(qs)}>{tx("Finish ·")} {Object.keys(wa).length} {tx("of")} {qs.length}</Button></div>
+      <p class="note chn">{tx("The same 10 questions for every Toquebook cook this week. 10 XP for each right answer.")}{#if mine} {tx("Your best:")} {mine.s} {tx("of")} {mine.n}.{/if}</p>
+      <Question {at} marks={qs.map((y, i) => (wa[i] == null ? null : wa[i] === y.a))} q={qs[at].q} note="{tx("Module")} {qs[at].m.n} · {qs[at].m.t}" opts={qs[at].o} order={shuf(qs[at].o.length, week + at)} right={qs[at].a} picked={wa[at]} why={qs[at].why} onpick={(j) => pick(j, qs)} onnext={() => (at + 1 < qs.length ? (at += 1) : finishWeek(qs))} />
     {:else}
       <section class="res card"><b class="num">{wdone}<small> / {qs.length}</small></b><p>{tx(wdone === qs.length ? "Perfect week." : wdone >= 8 ? "Strong result." : "Wrong answers go to Repeat mistakes.")}</p>
         <ol class="rev">{#each qs as x, i}<li class:bad={wa[i] !== x.a}><span>{x.q}</span><small>{x.o[x.a]}</small></li>{/each}</ol>
         {#if by || v.chef}<label class="tf"><span>{tx("Your name")}</span><input bind:value={v.name} placeholder={tx("Name for the team table")} autocomplete="name" /></label>
           <Button kind="pri" icon="share" onclick={() => sendResult(qs.length)}>{tx("Send to")} {by || v.chef}</Button>{/if}
-        <Button onclick={() => { wa = {}; wdone = null; }}>{tx("Try again")}</Button></section>
+        <Button onclick={() => { wa = {}; at = 0; wdone = null; }}>{tx("Try again")}</Button></section>
     {/if}
     <section class="sec"><div class="sec-h"><h2>{tx("Your team this week")}</h2></div>
       <div class="card pad team">
@@ -130,13 +132,10 @@
   </LearnLoad>
 </div>
 <style>
-  .head { margin: 0 0 14px; display: grid; gap: 6px; }
+  .chn { margin-bottom: 14px; } .head { margin: 0 0 14px; display: grid; gap: 6px; }
   .inv { display: flex; gap: 10px; align-items: center; padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); font-size: 14px; }
-  .qz { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 18px; }
-  .qz b { font-weight: 600; font-size: 15px; display: block; } .qz small { font-size: 12px; color: var(--muted); }
   .opts { display: grid; gap: 6px; margin-top: 8px; }
   .opts button { text-align: left; padding: 11px 13px; border-radius: var(--r-s); border: 0; background: var(--surface); box-shadow: var(--sh-1), inset 0 0 0 1px var(--hair); font-size: 14.5px; color: var(--ink); }
-  .opts button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
   .opts button:active { transform: scale(.98); }
   .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .res { padding: 20px; display: grid; gap: 12px; justify-items: start; }

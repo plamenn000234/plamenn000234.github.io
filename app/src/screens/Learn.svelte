@@ -8,6 +8,7 @@
   import Classes from "../ui/Classes.svelte";
   import { sendBack } from "../ui/Assign.svelte";
   import { LD } from "../core/learn";
+  import { withF } from "../core/region";
   import { LP, modDone, passed, dailyPick, streakNow, answerDaily, missDue, shuf, dayKey, taskTitle, taskDone, taskHref, dueTxt, certPdf, examRes, EXAM_N, EXAM_MIN, skillList, passportPdf } from "../core/learnProgress.svelte";
   import { makePdf, fileBase } from "../core/files";
   import { toast } from "../core/ui.svelte";
@@ -103,7 +104,7 @@
       <a class="fact" href="#l-{fl.id}"><span>{fl.k}</span><small>{fl.t} {tx("· Module")} {fm.n}</small></a>
       <p class="dq">{qx[0]}</p>
       <div class="opts">{#each shuf(qx[1].length, today + dp.q.k) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
-      {#if d}<p class="dres" class:good={d.a === qx[2]}>{tx(d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes.")}</p>
+      {#if d}<p class="dres" class:good={d.a === qx[2]}>{tx(d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes.")}</p>{#if qx[3]}<p class="note">{withF(qx[3])}</p>{/if}
       {:else}<p class="note">{tx(gm ? "Answer every day to keep your streak." : "A new card every day.")}</p>{/if}
     </section>
 

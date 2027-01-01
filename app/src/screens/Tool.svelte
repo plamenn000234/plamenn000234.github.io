@@ -9,6 +9,7 @@
   import { byId } from "../core/catalog";
   import { toolFavs, toggleTool } from "../core/kitchen.svelte";
   import { toast } from "../core/ui.svelte";
+  import { toolGap } from "../core/stand";
   import { usWords } from "../core/usWords";
   import { who } from "../core/who.svelte";
   import { router } from "../core/router.svelte";
@@ -34,7 +35,7 @@
     <a class="back" href={fr ? "#r-" + fr.id : "#tools"}><Icon name="back" size={16} />{fr ? fr.t : tx("Tools")}</a>
     <header class="hd">
       <div><p class="eyebrow">{tx(t.group)}</p><h1>{usWords(tx(toolName(t)))}</h1><p class="note">{tx(t.desc)}</p></div>
-      <span class="ic" aria-hidden="true"><ToolIcon {id} icon={t.icon} size={72} /></span>
+      <span class="ic" aria-hidden="true" style:--g={toolGap(id)}><ToolIcon {id} icon={t.icon} size={72} /></span>
     </header>
     <div class="acts">
       <Button small icon="star" pressed={pinned} onclick={() => { const on = toggleTool(id); toast.show(on ? (who.home ? "Pinned" : "Heard. Pinned to Today") : "Unpinned", on ? "heard" : undefined); }}>{tx(pinned ? "Pinned" : who.home ? "Pin to the top" : "Pin to Today")}</Button>
@@ -53,9 +54,9 @@
   .hd { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
   .hd div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; flex: 1; }
   .hd h1 { overflow-wrap: break-word; hyphens: auto; }
-  .ic { position: relative; z-index: 1; flex: none; display: grid; place-items: end; margin: -40px -6px -34px 0; }
+  .ic { position: relative; z-index: 1; flex: none; display: grid; place-items: end; margin: -40px -6px calc(-28px - var(--g) * 104px) 0; }
   .ic :global(img) { width: 104px; height: 104px; filter: var(--dish-f); } .ic :global(svg) { width: 72px; height: 72px; margin-bottom: 14px; color: var(--fr-mute); }
-  @media (min-width: 700px) { .ic :global(img) { width: 136px; height: 136px; } .ic { margin-bottom: -36px; } }
+  @media (min-width: 700px) { .ic :global(img) { width: 136px; height: 136px; } .ic { margin-bottom: calc(-28px - var(--g) * 136px); } }
   .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 18px; }
   .pair { margin: -4px 0 14px; max-width: 420px; }
   .tool-body { border-radius: var(--r); padding: 22px; }

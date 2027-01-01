@@ -8,6 +8,7 @@
   import Empty from "../ui/Empty.svelte";
   import { qOf } from "../core/learn";
   import { LP, missDue, shuf, addMiss } from "../core/learnProgress.svelte";
+  import { withF } from "../core/region";
   import { G } from "../core/game.svelte";
   let round = $state<{ keys: string[]; a: Record<string, number>; early: boolean } | null>(null);
   function start() {
@@ -31,9 +32,9 @@
       <p class="note sub">{tx(round.early && items.length ? "Nothing is due yet. Practise early if you like." : "Questions you got wrong come back after a day. Answer right to clear them.")}</p>
       {#if items.length}
         <ol class="qz">{#each items as it (it.k)}{@const a = round.a[it.k]}
-          <li class="card"><p>{it.x[0]}<small>{tx("Module")} {it.m.n} · {it.m.t}</small></p><div class="opts">
-            {#each shuf(it.x[1].length, it.k) as j}<button disabled={a != null} class:right={a != null && j === it.x[2]} class:wrong={a === j && j !== it.x[2]} onclick={() => answer(it.k, j, it.x[2])}>{it.x[1][j]}</button>{/each}
-          </div></li>{/each}</ol>
+          <li class="card"><p>{withF(it.x[0])}<small>{tx("Module")} {it.m.n} · {it.m.t}</small></p><div class="opts">
+            {#each shuf(it.x[1].length, it.k) as j}<button disabled={a != null} class:right={a != null && j === it.x[2]} class:wrong={a === j && j !== it.x[2]} onclick={() => answer(it.k, j, it.x[2])}>{withF(it.x[1][j])}</button>{/each}
+          </div>{#if a != null && it.x[3]}<p class="why" role="status">{withF(it.x[3])}</p>{/if}</li>{/each}</ol>
         <div class="foot"><Button icon="today" onclick={start}>{tx("New round")}</Button><Button kind="pri" href="#learn">{tx("Done")}</Button></div>
       {:else}
         <Empty art="diary" title={tx("Nothing to repeat")}>{tx("Wrong answers from tests and the card of the day appear here.")}</Empty>
@@ -45,6 +46,7 @@
   .sub { margin: 14px 0; }
   .qz { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .qz li { padding: 16px; } .qz p { font-weight: 600; font-size: 15.5px; margin-bottom: 10px; } .qz small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  .qz .why { margin: 12px 0 0; font-weight: 400; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
   .opts { display: grid; gap: 8px; }
   .opts button { text-align: left; padding: 11px 14px; border: 0; border-radius: var(--r-s); background: var(--sunk); color: var(--ink); font-size: 14.5px; }
   .opts button.right { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); }

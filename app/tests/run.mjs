@@ -92,7 +92,7 @@ await test("dish drawings are never shown as a negative, in any theme", async ()
   for (const theme of ["light", "dark"]) for (const h of ["#today", "#recipes", "#set-comfort", "#h-goulash", "#tool-yield"]) {
     const p = await page({ init: (t) => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-theme", JSON.stringify(t)); }, arg: theme });
     await p.goto(BASE + h); await ready(p);
-    await p.waitForSelector("img[src*='img/dish/'], img[src*='img/tool/']", { timeout: 10000 });
+    await p.waitForSelector("img[src*='img/dish'], img[src*='img/tool/']", { timeout: 10000 });
     const bad = await p.evaluate(() => [...document.querySelectorAll("img")].filter((i) => { for (let e = i; e; e = e.parentElement) if (getComputedStyle(e).filter.includes("invert")) return true; return false; }).map((i) => i.getAttribute("src")));
     assert(bad.length === 0, `${theme} ${h}: inverted ${bad.slice(0, 3).join(", ")}`);
   }
@@ -710,10 +710,14 @@ await test("games: rank on Learn, weekly challenge, result link to the team tabl
   await p.goto(BASE + "#learn"); await ready(p); await p.waitForSelector(".rk h2");
   assert(/Commis/.test(await p.locator(".rk h2").innerText()), "rank"); assert(/190/.test(await p.locator(".xp").innerText()), await p.locator(".xp").innerText());
   if (SHOTS) await p.screenshot({ path: SHOTS + "/learn-rank.png" });
-  await p.click("a:has-text('Weekly challenge')"); await p.waitForSelector(".qz li");
-  const n = await p.locator(".qz > li").count(); assert(n === 10, "questions " + n);
-  for (let i = 0; i < n; i++) await p.locator(".qz > li").nth(i).locator(".opts button").first().click();
-  await p.click(".acts button:has-text('Finish')"); await p.waitForSelector(".res .num");
+  await p.click("a:has-text('Weekly challenge')"); await p.waitForSelector(".one .opts button");
+  // one question at a time, the right answer at once; leaving in the middle keeps the answers
+  for (let i = 0; i < 10; i++) {
+    assert((await p.locator(".one .cnt").innerText()).trim() === `Question ${i + 1} of 10`, await p.locator(".one .cnt").innerText());
+    await p.locator(".one .opts button").first().click(); assert(await p.locator(".one .opts .right").count() === 1, "the right answer shows at once");
+    if (i === 3) { await p.reload(); await p.waitForSelector(".one .opts button"); assert(await p.locator(".one .dots .ok, .one .dots .no").count() === 4, "the answers are lost after a reload"); } else await p.click(".one .nx .btn");
+  }
+  await p.waitForSelector(".res .num");
   const g = await p.evaluate(() => JSON.parse(localStorage.getItem("bb-learn")).game); assert(Object.keys(g.week).length === 1 && g.goal.n >= 1, JSON.stringify(g));
   // a cook's result link adds a row to the chef's table; a forged one does not
   const w = Object.keys(g.week)[0];
@@ -836,7 +840,7 @@ await test("a link to the screen that is already open: the new search, portions 
 });
 
 await test("a link that tidies its address leaves the next screen's address alone", async () => {
-  const p = await page(); await p.goto(BASE + "#challenge"); await ready(p); await p.waitForSelector(".qz li"); const wrong = [];
+  const p = await page(); await p.goto(BASE + "#challenge"); await ready(p); await p.waitForSelector(".one"); const wrong = [];
   for (const [link, first] of [["#challenge?n=Ivan&w=2026-W53&s=9&t=10&c=bad", "#challenge"], ["#welcome?d=bad", "#tools"]]) for (const ms of [0, 15, 30, 45, 60, 80, 100, 130]) {
     await p.evaluate(async ([link, first, ms]) => { const w = (t) => new Promise((r) => setTimeout(r, t)); location.hash = first; await w(350); location.hash = link; await w(ms); location.hash = "#blitz"; await w(500); }, [link, first, ms]);
     const h = await p.evaluate(() => location.hash); if (h !== "#blitz") wrong.push(`${link} left after ${ms} ms: ${h}`);
@@ -2194,6 +2198,15 @@ await test("a search at home waits for the home dishes, so the list does not jum
   await p.goto(BASE + "#recipes?q=chicken"); await p.waitForSelector(".mast h1"); await p.waitForTimeout(500);
   assert(!(await p.locator(".page .list").count()), "the cards came before the home dishes");
   let_go(); await p.waitForSelector(".page .hh"); await p.waitForSelector(".page .list");
+});
+
+await test("Learn: after an answer one sentence says why, in the lesson, the test and the challenge", async () => {
+  const p = await page(); const L = JSON.parse(readFileSync(new URL("../../learn.json", import.meta.url), "utf8"));
+  for (const m of L.mods) { for (const x of m.quiz) x[3] = "Because of 75 °C."; for (const l of m.L) for (const x of l.lq || []) x[3] = "Because of 75 °C."; }
+  await p.route(/learn\.json/, (r) => r.fulfill({ json: L }));
+  await p.goto(BASE + "#l-knife-safety"); await p.waitForSelector(".chk .opts button"); assert(!(await p.locator(".chk .why").count()), "the reason before the answer");
+  await p.locator(".chk .opts button").first().click(); assert(/Because of 75/.test(await p.locator(".chk .why").innerText()), "no reason in the lesson");
+  for (const h of ["#quiz-m2", "#challenge"]) { await p.goto(BASE + h); await p.waitForSelector(".one .opts button"); await p.locator(".one .opts button").first().click(); assert(/Because of 75/.test(await p.locator(".one .nx p").innerText()), "no reason in " + h); }
 });
 
 await b.close();

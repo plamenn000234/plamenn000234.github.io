@@ -26,6 +26,8 @@
   import { withF as rf, region, rules, REGIONS } from "../core/region";
   // lessons where the legal limits differ by region: the reader's rules are shown on top (EU text is the base)
   const RULED = new Set(["five-rules", "food-poisoning", "haccp-plan", "storage", "core-temps", "blast-chiller", "hold-regen", "soup-service", "rice", "starch-portions", "cleaning", "fish-receiving", "fish-parasites", "sous-vide", "cold-kitchen", "banquet-plan", "event-logistics"]);
+  // the table of board colours shows the colours
+  const BOARD: Record<string, string> = { Red: "#c8322b", Yellow: "#f0c02f", Blue: "#2f6db3", Green: "#3d8b46", Brown: "#7a4b2a", White: "#fff", Purple: "#7a4a9c" };
   let { id }: { id: string } = $props();
   // key lessons have two layers: Short (the lesson as it is) and In depth; the choice is kept for the next lesson
   let deep = $state(localStorage.getItem("cs-ldepth") === "1" ? 1 : 0);
@@ -72,7 +74,7 @@
         {#if STEPS[l.id]}<div class="art">{@html STEPS[l.id]()}</div>{/if}
         {#if l.p?.length}<h2>{tx("Key points")}</h2><ul class="pts">{#each l.p as p}<li><Timed text={p} label={l.t} /></li>{/each}</ul>{/if}
         {#each l.tb || [] as tb}
-          <!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="tw" role="region" aria-label={tb.c || l.t} tabindex="0"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{rf(c)}</td>{/each}</tr>{/each}</tbody></table></div>
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="tw" role="region" aria-label={tb.c || l.t} tabindex="0"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c, i}<td>{#if !i && tb.h?.[0] === "Colour" && BOARD[c]}<i class="bc" style:background={BOARD[c]}></i>{/if}{rf(c)}</td>{/each}</tr>{/each}</tbody></table></div>
         {/each}
         {#if l.x?.length}<div class="mist"><h3>{tx("Common mistakes")}</h3><ul>{#each l.x as x}<li>{rf(x)}</li>{/each}</ul></div>{/if}
         {#key l.id}<LessonCheck {l} />{#if l.pr}<StationPractice {l} />{/if}{/key}
@@ -112,6 +114,7 @@
   .ex { padding: 14px 18px; border-radius: var(--r); background: var(--sunk); } .ex b { font-size: 13px; color: var(--muted); } .ex p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
   .cp { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; } .cp li { display: flex; gap: 8px; align-items: flex-start; } .cp :global(svg) { color: var(--ok); flex: none; margin-top: 3px; }
   .pts { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; }
+  .bc { display: inline-block; width: 22px; height: 15px; margin-right: 10px; border-radius: 3px; vertical-align: -2px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .22); }
   .tw { overflow-x: auto; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   caption { text-align: left; padding: 12px 14px 4px; font-weight: 600; font-size: 14px; }
