@@ -98,7 +98,7 @@ CSS = """<style>.pr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5f
 .pa{list-style:none;padding:0;border-top:1.5px solid var(--ink);max-width:760px}.pa li{border-bottom:1px solid var(--line)}.pa a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:48px;color:var(--ink)}.pa small{color:var(--muted);white-space:nowrap}
 .prb{width:100%;height:auto;display:block;margin-top:10px}.pqa{margin:0}.pqa dt{font-weight:700;margin-top:16px}.pqa dd{margin:4px 0 0;max-width:64ch}
 @media(max-width:900px){.pr{grid-template-columns:minmax(0,1fr)}.prs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.pf div{grid-template-columns:1fr;gap:0}.prs{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px 8px;scroll-snap-type:x proximity}.prs li{flex:0 0 190px;scroll-snap-align:start;scroll-margin-left:16px}.cpy{margin-inline:-16px;padding:20px 16px}}</style>"""
-JS = """<script>document.querySelectorAll(".cpy .btn").forEach(function(b){b.hidden=!navigator.clipboard;b.addEventListener("click",function(){navigator.clipboard.writeText([].map.call(b.parentNode.querySelectorAll("p"),function(p){return p.textContent}).join("\\n\\n")).then(function(){var t=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=t},1600)})})})</script>"""
+JS = """<script>document.querySelectorAll(".cpy .btn").forEach(function(b){b.addEventListener("click",function(){tqCopy([].map.call(b.parentNode.querySelectorAll("p"),function(p){return p.textContent}).join("\\n\\n"),function(){var t=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=t},1600)})})})</script>"""
 
 
 def build(ctx):

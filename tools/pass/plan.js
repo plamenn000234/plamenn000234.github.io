@@ -52,7 +52,7 @@
     }).join("");
     if (window.tq1) tq1("site:list");
     if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: title(), text: s }).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { toast("The list is copied. Paste it into a message."); });
+    else tqCopy(s, function () { toast("The list is copied. Paste it into a message."); });
   });
   D.getElementById("plcsv").addEventListener("click", function () {
     var v = +i.value, q = function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }, out = [["Section", "Product", "Order, kg", "Net, kg", "For"]];

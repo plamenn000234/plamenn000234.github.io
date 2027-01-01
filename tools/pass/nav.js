@@ -1,3 +1,11 @@
+// copy a text: the browsers inside Facebook and Instagram refuse the clipboard, there the old way works
+window.tqCopy = function (s, done) {
+  function old() {
+    var t = document.createElement("textarea"); t.value = s; t.readOnly = true; t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0"; document.body.appendChild(t);
+    t.select(); t.setSelectionRange(0, s.length); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); if (ok) done(); else prompt("", s);
+  }
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, old); else old();
+};
 // The header of every page: panels under the five groups, the full-screen menu on a phone, and one search for everything.
 // Without this file the header still works: every group is a link and the "Menu" button jumps to the footer.
 // MENU, WORDS: written by tools/site_pass.py. tqFind: the matcher from build_site.py (FIND_JS), it stands above in the same file.

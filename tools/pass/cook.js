@@ -113,7 +113,7 @@
       var s = D.querySelector("h1").textContent + "\n" + t.join("\n");
       if (window.tq1) tq1("site:list");
       if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: W.list, text: s + "\n" + location.href.split(/[?#]/)[0] }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { toast(W.copied); });
+      else tqCopy(s, function () { toast(W.copied); });
     });
   });
 
