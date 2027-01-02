@@ -955,6 +955,14 @@ await test("shopping list for two: a link without an account, ticks from both ph
   assert(await a.locator(".shop li").count() > 5, "the owner lost the list"); assert(a.errors.length + b2.errors.length === 0, a.errors.concat(b2.errors).join("; "));
 });
 
+await test("a screen that is being left does not take the address of the next one", async () => {
+  const id = "AbCdEfGhIjKlMnOp", p = await page({ init: () => { if (!localStorage.getItem("bb-week")) localStorage.setItem("bb-week", JSON.stringify({ start: new Date().toISOString().slice(0, 10), people: 4, set: "comfort", items: [{ id: "goulash", days: [2, 4] }], done: [], own: [], sh: { id: "AbCdEfGhIjKlMnOp", w: "w", rev: 1, h: "", b: { own: [], done: [] } } })); } });
+  await p.route(/:8787\//, (r) => r.abort()); await p.goto(BASE + "#list-" + id); await ready(p); await p.waitForFunction(() => location.hash.startsWith("#week"));
+  // the link of the own list leads to the week; a tap on something else in the same moment wins
+  await p.evaluate((x) => { addEventListener("hashchange", () => { location.hash = "#set-curry"; }, { once: true }); location.hash = "#list-" + x; }, id);
+  await p.waitForTimeout(1200); assert(await p.evaluate(() => location.hash) === "#set-curry", "address: " + await p.evaluate(() => location.hash)); await p.waitForSelector("text=/Put into my week|Replace the week/", { timeout: 5000 });
+});
+
 await test("home recipes in the US: pounds, cups, inches and °F, grams beside them", async () => {
   const p = await page({ init: () => localStorage.setItem("bb-region", '"us"') }); await p.goto(BASE + "#h-goulash?p=4"); await ready(p); await p.waitForSelector(".ing li"); const t = await p.locator(".ing").innerText(); assert(/\d lb/.test(t) && /cups/.test(t) && /\d g/.test(t), t.slice(0, 200));
   assert(/in \(\d/.test(await p.locator("ol").innerText()), "no inches"); await p.goto(BASE + "#session-comfort"); await p.waitForSelector("text=/°F/"); await noHScroll(p); assert(p.errors.length === 0, p.errors.join("; "));

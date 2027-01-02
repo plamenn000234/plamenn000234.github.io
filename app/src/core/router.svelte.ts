@@ -103,6 +103,7 @@ class Router {
   #trail: Place[] = [];
   #at = 0;
   #want = location.hash; // the last address asked for: the screen follows a moment later, when its transition starts
+  #shown = location.hash; // the address that belongs to the screen on show: another one in the address bar means the reader is already on the way there
   #hold = 0; // the last request to hold a scroll place, so an older one stops
   constructor() {
     // The page scrolls as a whole, so without this every screen would open as far down as the last one was left.
@@ -112,11 +113,11 @@ class Router {
     const fix = (anim: boolean) => {
       const h = location.hash, qi = h.indexOf("?"), base = qi >= 0 ? h.slice(0, qi) : h;
       if (REDIRECT[base]) history.replaceState(null, "", REDIRECT[base] + (qi >= 0 ? h.slice(qi) : ""));
-      const next = location.hash, same = next === this.#want; if (anim && same) return; this.#want = next;
+      const next = location.hash, same = next === this.#want; if (anim && same) { this.#shown = next; return; } this.#want = next;
       const at = this.#at, left = this.#trail[at]?.h, y = this.#arrive(next), from = this.#at < at ? left : undefined, hello = () => arrived({ home: parse(next).view === "today", from }); if (same) return;
-      const d: any = document, show = () => { flushSync(() => (this.hash = next)); this.#scroll(y); hello(); };
+      const d: any = document, show = () => { this.#shown = next; flushSync(() => (this.hash = next)); this.#scroll(y); hello(); };
       if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const old = band(), pic = hero(this.hash, next); const t = d.startViewTransition(() => { show(); const now = band(); d.documentElement.style.setProperty("--vt-h", (old && now ? Math.min(old, now) : old || now) + "px"); return pic.land(); }); t.ready?.catch(() => {}); t.finished?.then(pic.done, pic.done); t.updateCallbackDone?.catch(() => {}); }
-      else if (anim) show(); else this.hash = next;
+      else if (anim) show(); else { this.#shown = next; this.hash = next; }
     };
     fix(false);
     addEventListener("hashchange", () => fix(true));
@@ -152,10 +153,10 @@ class Router {
   }
   /** What this screen keeps for the way back to it: lives as long as its place in the history. */
   get keep(): Record<string, any> { return this.#trail[this.#at]?.keep ?? {}; }
-  /** Changes the address of the open screen without a new entry in the history. */
-  swap(h: string) { history.replaceState(history.state, "", h); const t = this.#trail[this.#at]; if (t) t.h = h; this.#want = h; this.hash = h; }
+  /** Changes the address of the open screen without a new entry in the history. A screen that is being left does not: the address is the next one's by then. */
+  swap(h: string) { if (location.hash !== this.#shown) return; history.replaceState(history.state, "", h); this.#shown = location.hash; const t = this.#trail[this.#at]; if (t) t.h = h; this.#want = h; this.hash = h; }
   /** Shortens the address of a link that has been used, `from` it, to `h`. A cook who has already gone to another screen keeps that address. */
-  tidy(from: string, h: string) { if (location.hash === from) history.replaceState(history.state, "", h); }
+  tidy(from: string, h: string) { if (location.hash === from) { history.replaceState(history.state, "", h); this.#shown = location.hash; } }
   /** Counts the times a list was asked for again under the address it already has. */
   again = $state(0);
   /** A link to a list with a search: also when the address is the same, the list starts over from it and not from what was typed there since. */
