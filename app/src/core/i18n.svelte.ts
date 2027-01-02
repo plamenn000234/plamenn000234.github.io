@@ -28,6 +28,8 @@ type Named = { id: string; t: string; s: string; home?: unknown };
 const esName = (r: Named) => (lang.v === "es" && titles.v && !r.home ? titles.v[r.id] : undefined);
 /** The short name of a tech card in the language of the app, and the line under it. */
 export const rt = (r: Named): string => { const n = esName(r); return n ? splitName(n)[0] : r.t; };
+/** The whole name of a tech card in the language of the app, for lists, files and messages. */
+export const rn = (r: Named & { name: string }): string => esName(r) || r.name;
 export const rs = (r: Named): string => { const n = esName(r); return n ? splitName(n)[1] : r.s; };
 function load() { setDec(lang.v === "es"); if (lang.v === "es" && !dict.v) import("./es").then((m) => { dict.v = m.ES; }).catch(() => {}); namesReady(); titlesReady(); try { document.documentElement.lang = lang.v; } catch {} }
 load();

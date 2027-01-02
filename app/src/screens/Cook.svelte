@@ -87,7 +87,7 @@
   {:else if err && !d}<p class="wait" role="alert">{tx("Could not load this recipe. Check your connection and open it again.")}</p>
   {:else if !d}<p class="wait">{tx("Loading…")}</p>
   {:else if showIng}
-    <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {por(p)}</h2>
+    <section class="ing">{#if note}<p class="cnote"><span>{tx("My notes")}</span>{note}</p>{/if}<h2>{tx("Ingredients for")} {tp(por(p))}</h2>
       <ul>{#each ings as x}<li><span>{pn(x.n)}{#if x.comp}<small>{partOf(x.comp, p !== r.N)}</small>{/if}</span><b class="num">{typeof x.q === "number" ? fmtG(x.q * f) + small(x.n, x.q * f) : x.q}</b></li>{/each}</ul>
       <button class="back2" onclick={() => (showIng = false)}>{tx("Back to the steps")}</button></section>
   {:else if !steps.length}<p class="wait">{tx("This recipe has no method yet.")}</p>

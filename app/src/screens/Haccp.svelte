@@ -43,13 +43,13 @@
   let cf = $state(""), ct = $state(tUnit() === "°F" ? "158" : "70"), cIn = $state<Record<string, string>>({});
   function start() {
     const f = cf.trim(), t = num(ct); if (!f || t == null) { toast.show(tx("Type the food and its temperature")); return; }
-    startCool(f, t); cf = ""; timers.add(COOL1.h * 3600, "Cooling check", f); replan();
+    startCool(f, t); cf = ""; timers.add(COOL1.h * 3600, tx("Cooling check"), f); replan();
   }
   function check(id: string, food: string, first: boolean) {
     const t = num(cIn[id]); if (t == null) { toast.show(tx("Type the core temperature")); return; }
     checkCool(id, t); cIn[id] = ""; replan();
     const c = H.v.cool.find((x) => x.id === id)!;
-    if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), "Cooling final check", food); toast.show(tx("Stage 1 OK. Final check timer started")); }
+    if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), tx("Cooling final check"), food); toast.show(tx("Stage 1 OK. Final check timer started")); }
     else toast.show(coolState(c) === "ok" ? "Cooling done in time" : tf("Outside the limit: reheat to {0} or throw away, and note it", region() === "us" ? "165 °F" : "75 °C"), coolState(c) === "ok" ? "nod" : "angry");
   }
   const active = $derived.by(() => { void now; return v.cool.filter((c) => !c.done); });

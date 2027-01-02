@@ -1279,6 +1279,10 @@ await test("menu engineering: classes from price, sold and cost", async () => {
   const o = (await p.locator(".tool-body .outs").innerText()).replace(/\s+/g, " ");
   assert(/PORTIONS SOLD 120/i.test(o) && /AVERAGE PROFIT \$13.17/i.test(o), o);
   if (SHOTS) await p.screenshot({ path: SHOTS + "/menu-eng.png", fullPage: true });
+  // in Spanish the message for the team is in Spanish too, with the names of the dishes
+  await p.evaluate(() => { localStorage.setItem("cs-lang", "es"); window.ChefsheetApp = undefined; navigator.clipboard.writeText = async (t) => { window.copied = t; }; }); await p.reload(); await ready(p); await p.waitForSelector(".quad");
+  await p.evaluate(() => { navigator.clipboard.writeText = async (t) => { window.copied = t; }; }); await p.click(".tool-body button:has-text('Copiar')"); await p.waitForFunction(() => window.copied);
+  const es = await p.evaluate(() => window.copied); assert(/^INGENIERÍA DE MENÚ/i.test(es) && !/ sold|food cost|Keep it as/i.test(es), es);
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 

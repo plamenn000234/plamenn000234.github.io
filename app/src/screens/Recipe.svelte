@@ -4,7 +4,7 @@
 <script lang="ts">
   import { lifeHit } from "../core/life";
   import { softWin } from "../core/review";
-  import { t as tx, spoonText, tf, nf, pn, rt, rs } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tf, nf, pn, rt, rs, tp } from "../core/i18n.svelte";
   import { dec } from "../core/dec";
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
@@ -162,7 +162,7 @@
   }
   function text() {
     if (!r || !d) return "";
-    let t = `${[rt(r), rs(r)].filter(Boolean).join(" · ")}\n${por(p)}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
+    let t = `${[rt(r), rs(r)].filter(Boolean).join(" · ")}\n${tp(por(p))}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
     d.c.forEach((c) => { t += `\n${c[0] ? headOf(headIn(d, c), p !== r!.N).toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${pn(x[0])} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + stepsIn(d, c).map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
     if (note) t += `\n${tx("Notes")}: ${note}`;
     if (d.st) t += `\n${tx("Storage")}: ${storeIn(d)}`; if (r.algs.length) t += `\n${tx("Allergens:")} ${r.algs.map((a) => tx(ALG[a])).join(", ")}`;
