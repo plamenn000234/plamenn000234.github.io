@@ -1,5 +1,5 @@
 // What the website adds to a recipe at build time, from the app's own rules: which ingredients each step uses, and which cards are close.
-// node tools/card_extras.mjs  ->  JSON on stdout: {"u": {card id: [[line, line…] per step]}, "h": {home dish id: the same}, "s": {card id: [near ids]}, "k": {card id: 1-4, how well the dish is known by name}}
+// node tools/card_extras.mjs  ->  JSON on stdout: {"u": {card id: [[line, line…] per step]}, "h": {home dish id: the same, and a last list for the evening}, "s": {card id: [near ids]}, "k": {card id: 1-4, how well the dish is known by name}}
 // Lines are counted over the whole card without the "Yield" lines, as the page lists them. Needs Node 22.18+ (reads the .ts file as it is).
 import { readFileSync, readdirSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -19,7 +19,8 @@ function lines(c) {
 const u = {}, h = {}, s = {};
 for (const f of readdirSync(new URL("r/", root))) if (f.endsWith(".json")) for (const [id, d] of Object.entries(json("r/" + f))) if (d.c) u[id] = lines(d.c);
 for (const d of [...json("tools/site-data/sets.json").flatMap((x) => x.dishes), ...json("tools/site-data/home-more.json")])
-  h[d.id] = lines([["", [], d.i.map((x) => [x.n[0], x.g]), d.s.map((x) => x[0])]]);
+  // what is done on the evening is read as one more step, so the sour cream of a soup does not end up in step 1
+  h[d.id] = lines([["", [], d.i.map((x) => [x.n[0], x.g]), [...d.s.map((x) => x[0]), d.e?.[0] || ""]]]);
 
 // The same sums as app/src/core/similar.ts, over all pairs at once: the main products in common, the same course and cuisine first.
 const R = json("index.json").r.map((a) => ({ id: a[0], t: a[1], g: a[10] || [], diet: a[11] || 0, tg: a[12] || [-1, -1, -1] })).filter((r) => r.g.length), N = R.length;

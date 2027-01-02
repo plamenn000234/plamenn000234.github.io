@@ -136,11 +136,11 @@
     all("#met ol.steps, .hone ol").forEach(function (o) { var h = o.closest("#met") ? head(o) : ""; all("li", o).forEach(function (l) { steps.push({ h: h, t: own(l), l: l }); }); });
     all(".mins li").forEach(function (l) { var d = l.lastElementChild, h = d.querySelector("b"), n = d.querySelector("small"); steps.push({ h: h.textContent, t: own(d).replace(h.textContent, "").replace(n ? n.textContent : "", "").trim(), l: l }); });
     all(".hdish").forEach(function (x) { lists.push({ h: x.querySelector("h2").textContent, x: rows(x.querySelector(".hi")) }); });
-    all(".hone [data-eve]").forEach(function (p) { steps.push({ h: head(p), t: p.textContent }); });
+    all(".hone [data-eve]").forEach(function (p) { steps.push({ h: head(p), t: own(p), l: p }); });
   }
   read();
   // "2½–3 h", "8 to 10 minutes", "1 h 30 min": the shorter time, so the cook looks in early. "within 2 hours" is a limit, not a timer
-  var N = "(\\d+(?:[.,]\\d+)?\\s?[½¼¾⅓⅔]?|[½¼¾⅓⅔])", RT = new RegExp(N + "(?:\\s?(?:–|-|to|a|or|o)\\s?" + N + ")?\\s?(hours?|horas?|h|minutes?|minutos?|mins?|seconds?|segundos?|s)(?![\\wáéíóú])(?:\\s(\\d+)\\s?min)?", "gi");
+  var N = "(\\d+(?:[.,]\\d+)?\\s?[½¼¾⅓⅔]?|[½¼¾⅓⅔])", RT = new RegExp(N + "(?:\\s?(?:–|-|to|a|or|o)\\s?" + N + ")?\\s?(hours?|horas?|h|minutes?|minutos?|mins?|seconds?|segundos?|s)(?![\\wáéíóú])(?:\\s(?:and |y )?(\\d+)\\s?min)?", "gi");
   function val(s) { var m = s.match(/^(\d+(?:[.,]\d+)?)?\s?([½¼¾⅓⅔])?$/); return (m[1] ? +m[1].replace(",", ".") : 0) + (m[2] ? FR[m[2]] : 0); }
   function times(t) {
     var out = [], m; RT.lastIndex = 0;
@@ -212,6 +212,7 @@
 
   /* 5. on the page itself: the amounts under each step (phones, where the list is a screen away), a step to tick, a time to tap */
   var marks = [], paints = [];
+  function under(box, u) { if (u.length) { var p = el("p", "us"); box.appendChild(p); paints.push(function () { p.replaceChildren(); u.forEach(function (r) { var x = el("span", "", r.n.split(/[,(]/)[0].trim() + " "); x.appendChild(el("b", "", qty(r))); p.append(x, " "); }); }); } }
   function dress(ls, first) {
     var seen = [];
     ls.forEach(function (l, i) {
@@ -221,7 +222,7 @@
       if (box == l) { l.classList.add("hb"); l.insertBefore(b, l.firstChild); } else { l.firstElementChild.replaceChildren(b); }
       marks.push(l);
       var u = uses(l).filter(function (r) { return seen.indexOf(r.r) < 0; }); u.forEach(function (r) { seen.push(r.r); });
-      if (u.length) { var p = el("p", "us"); box.appendChild(p); paints.push(function () { p.replaceChildren(); u.forEach(function (r) { var x = el("span", "", r.n.split(/[,(]/)[0].trim() + " "); x.appendChild(el("b", "", qty(r))); p.append(x, " "); }); }); }
+      under(box, u);
       if (first < 0) return;
       all("b", box).forEach(function (x) {
         if (x.closest(".us")) return; var pre = "", y = x; while ((y = y.previousSibling)) pre = y.textContent + pre;
@@ -236,9 +237,10 @@
     var home = l.closest(".hdish"), L = home ? rows(home.querySelector(".hi")) : l.dataset.d ? lists[+l.dataset.d].x : [].concat.apply([], lists.map(function (x) { return x.x; }));
     return u.split(",").map(function (i) { var r = L[+i]; return r && { r: r.r, n: r.n, b: r.b, k: many(l, i) }; }).filter(Boolean);
   }
-  function many(l, i) { var k = l.dataset.d, n = 0; all("li[data-u]", l.parentNode.closest("#met,.hone,.hdish") || l.parentNode).forEach(function (x) { if (x.dataset.d == k && ("," + x.dataset.u + ",").indexOf("," + i + ",") >= 0) n++; }); return n; }
+  function many(l, i) { var k = l.dataset.d, n = 0; all("[data-u]", l.parentNode.closest("#met,.hone,.hdish") || l.parentNode).forEach(function (x) { if (x.dataset.d == k && ("," + x.dataset.u + ",").indexOf("," + i + ",") >= 0) n++; }); return n; }
   function qty(r) { return r.b.textContent.trim() + (r.b.dataset.oz ? " / " + r.b.dataset.oz : ""); }
   var main = all("#met ol.steps li, .hone ol li"); dress(main, main.length ? 0 : -1); dress(all(".mins li"), 0); all(".hdish").forEach(function (x) { dress(all("ol li", x), -1); });
+  all(".hone [data-eve]").forEach(function (p) { var done = []; main.forEach(function (l) { uses(l).forEach(function (r) { done.push(r.r); }); }); under(p, uses(p).filter(function (r) { return done.indexOf(r.r) < 0; })); });
   var soon = 0; function again() { if (!soon) soon = requestAnimationFrame(function () { soon = 0; paints.forEach(function (f) { f(); }); }); }
   paints.forEach(function (f) { f(); });
   if (window.MutationObserver) all("#ing table.ing,.hi:not(.alt)").forEach(function (x) { new MutationObserver(again).observe(x, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-oz"] }); });
