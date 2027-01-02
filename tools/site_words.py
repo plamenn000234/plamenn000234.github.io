@@ -47,12 +47,14 @@ def words(steps, lang):
     return [(w, t) for _, w, t in sorted(hits, key=lambda x: x[0])]
 
 
+def _n(w):  # "(record)" stands in brackets in a step; as a word of the list it stands alone
+    return w.strip("()").capitalize() if w.startswith("(") else w
 def block(steps, lang):
     ws = words(steps, lang)
     if not ws: return ""
     e = html.escape
-    return (f'<details class="kw"><summary><span><b>{TXT[lang]}:</b> {e(", ".join(w for w, _ in ws))}</span></summary><dl>'
-            + "".join(f"<dt>{e(w)}</dt><dd>{e(t)}</dd>" for w, t in ws) + "</dl></details>")
+    return (f'<details class="kw"><summary><span><b>{TXT[lang]}:</b> {e(", ".join(_n(w) for w, _ in ws))}</span></summary><dl>'
+            + "".join(f"<dt>{e(_n(w))}</dt><dd>{e(t)}</dd>" for w, t in ws) + "</dl></details>")
 
 
 CSS = ".kw{margin:0 0 14px;border-radius:8px;background:var(--bg);font-size:15px}.kw summary{padding:8px 14px;cursor:pointer;line-height:1.4}.kw dl{margin:0;padding:2px 14px 10px}.kw dt{font-weight:700}.kw dd{margin:0 0 8px;color:var(--ink2)}"

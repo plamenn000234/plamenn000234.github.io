@@ -21,7 +21,7 @@
   function mark() {
     raf = 0; var k = null, y = 190; ms.forEach(function (m) { if (m.getBoundingClientRect().top < y) k = m; });
     if (k == on) return; on = k;
-    bar.querySelectorAll("a").forEach(function (a) { if (k && a.hash == "#" + k.id) { a.setAttribute("aria-current", "true"); bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + 30, behavior: "smooth" }); } else a.removeAttribute("aria-current"); });
+    bar.querySelectorAll("a").forEach(function (a) { if (k && a.hash == "#" + k.id) { a.setAttribute("aria-current", "true"); bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + 30, behavior: "smooth" }); } else a.removeAttribute("aria-current"); }); if (!k) bar.scrollTo({ left: 0 });
   }
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true }); mark();
 })();

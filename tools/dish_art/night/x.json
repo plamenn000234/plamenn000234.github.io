@@ -1,86 +1,282 @@
 [
 {
 "k": [
-"chickensalad",
-"warmsalad",
-"citrussalad",
-"coconutcurry",
-"yellowcurry",
-"biryani",
-"pilafplate",
-"crescents",
-"spicedcookies"
+"memelas",
+"ensaimada",
+"flaounes",
+"bannock",
+"piragi",
+"lardycake",
+"puto",
+"pryanik",
+"paodemel"
 ],
-"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a wide shallow bowl of salad with sliced grilled chicken breast, avocado, leaves and walnuts; the orange part: the sweetcorn and orange segments. 2. top centre: a flat plate of mixed leaves with two toasts of melted goat's cheese, pear slices and walnuts, toast pale cream (NOT orange); the orange part: the honey dressing drizzled over. 3. top right: a flat plate of thin round orange slices and shaved fennel with black olives and dill; the orange part: the orange slices. 4. middle left: a deep bowl of pale green Thai coconut curry with chicken, small round aubergines and basil leaves; the orange part: the two chillies on top. 5. centre: an iron karahi pan of thick creamy curry with chicken pieces, coriander and a swirl of cream, sauce pale sand (NOT orange); the orange part: the chilli oil pooled at the edge. 6. middle right: a sealed round copper-look handi pot with the lid leaning, full of layered long-grain rice with herbs, fried onions and a boiled egg, metal pale grey; the orange part: the saffron-stained grains on top. 7. bottom left: an oval platter with a dome of herbed rice, a lamb shank leaning on it, nuts and herbs; the orange part: the dried apricots. 8. bottom centre: a small plate of crescent biscuits and round snowball biscuits covered with icing sugar, pale cream (NOT orange); the orange part: the ribbon around a small bag of them behind. 9. bottom right: a wire rack with star-shaped and heart-shaped spiced biscuits with white icing lines, pale grey-brown; the orange part: the small bow on one of them."
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: thick oval corn masa cakes spread with black beans and crumbled white cheese on a round clay griddle, no meat; the orange part: a small bowl of salsa. 2. top centre: a large flat coiled spiral pastry dusted with icing sugar on round paper, one piece torn off; the orange part: a ribbon of an open box behind it. 3. top right: square folded pastries sprinkled with sesame seeds, the cheese filling showing in the middle, one cut; the orange part: the baked filling. 4. middle left: a round flat pan bread in a cast-iron pan, cut into wedges, a knob of butter; the orange part: a small jar of syrup. 5. centre: a basket of small plump crescent rolls, one broken open with bacon and onion inside; the orange part: the filling. 6. middle right: a square layered sticky bread cake with currants, one corner piece cut to show thin layers; the orange part: the sticky glaze on top. 7. bottom left: small round white steamed rice cakes with a strip of cheese and a slice of egg yolk on top, in a bamboo steamer; the orange part: the slices of egg yolk. 8. bottom centre: a rectangular spice cake with a stamped ornament of leaves on top, one end cut to show a jam layer; the orange part: the jam layer. 9. bottom right: round small cakes fully coated in dark chocolate, one cut in half with caramel filling; the orange part: the caramel filling."
 },
 {
 "k": [
-"chocchip",
-"bakedfeta",
-"grilledcheese",
-"fishchowder",
-"fishstew",
-"misosoup",
-"consommecup",
-"breaddumplings",
-"halfmoons"
+"zefir",
+"banush",
+"huli",
+"salbutes",
+"picapollo",
+"haupia",
+"biscuitsgravy",
+"zuccotto",
+"marquesitas"
 ],
-"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a pile of four round chunky cookies with dark chocolate pieces, one with a bite, pale sand (NOT orange); the orange part: the glass's striped paper straw next to a glass of milk. 2. top centre: a small oval earthenware dish with a baked block of white cheese, olives, oregano and oil; the orange part: the tomato and pepper around the cheese. 3. top right: a small cast iron pan with a seared golden-cream slab of halloumi cheese cut in strips, mint and honey dipper, cheese NOT orange; the orange part: the honey pooled in the pan. 4. middle left: a bowl of creamy white chowder with chunks of fish, potato and dill, crackers beside; the orange part: the salmon pieces. 5. centre: a wide earthenware pot of fisherman's stew with white fish, potatoes and herbs, a ladle; the orange part: the tomato broth. 6. middle right: a small dark lacquered bowl of clear soup with tofu cubes, seaweed and spring onion, chopsticks beside; the orange part: the inside rim band of the bowl. 7. bottom left: a two-handled porcelain cup of perfectly clear broth on a saucer with a few diced vegetables and a spoon; the orange part: the diced carrot in the broth. 8. bottom centre: a plate with three large round bread dumplings with herbs in brown butter and sauerkraut beside, dumplings cream (NOT orange); the orange part: the crisp breadcrumbs on top. 9. bottom right: a plate of large half-moon pierogi with crimped edges, fried onions and sour cream, dough cream (NOT orange); the orange part: the small jug of melted butter."
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a plate of round piped white and pale rose marshmallow swirls dusted with sugar, an apple beside; the orange part: the apple. 2. top centre: a clay bowl of creamy cornmeal with crumbled white cheese, mushrooms and small pork cracklings on top; the orange part: the cracklings. 3. top right: a split grilled chicken with grill marks on a wooden board with grilled pineapple rings; the orange part: the pineapple rings. 4. middle left: three small puffed fried tortillas topped with shredded turkey, pickled onion rings and avocado slices; the orange part: the tomato slices. 5. centre: a plate of crunchy fried chicken pieces with flat fried green plantain discs and lime wedges; the orange part: the crust of the chicken. 6. middle right: white coconut milk jelly squares on a long green leaf, half a coconut beside; the orange part: a hibiscus flower. 7. bottom left: two split tall soft biscuits covered with thick white gravy with crumbled sausage on a plate; the orange part: a coffee mug. 8. bottom centre: a dome shaped cake on a stand, one wedge cut out, white ricotta cream inside with candied fruit and chocolate pieces; the orange part: the candied fruit. 9. bottom right: two long crisp rolled wafers in paper, filled with grated cheese and caramel; the orange part: the caramel."
 },
 {
 "k": [
-"pestojar",
-"chimichurri",
-"currypaste",
-"pho",
-"curryramen",
-"creamedspinach",
-"okrapot",
-"pattyfritters",
-"pakora"
+"iceboxcake",
+"typhooncrab",
+"fryjacks",
+"nacatamal",
+"cemita",
+"zongzi",
+"squirrelfish",
+"hudut",
+"thalipeeth"
 ],
-"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: an open glass jar of bright sage-green pesto with a spoon, pine nuts and basil leaves around it; the orange part: the cloth cover with string lying beside. 2. top centre: a small wooden bowl of chopped green herb sauce in oil with garlic and parsley, a small spoon; the orange part: the chopped chilli in the sauce. 3. top right: a grey stone mortar with thick paste and a pestle leaning, lemongrass, galangal and shallots beside; the orange part: the curry paste in the mortar. 4. middle left: a big white bowl of clear noodle soup with thin beef slices, flat rice noodles, herbs and bean sprouts, lime wedge on the side; the orange part: the sliced chilli on top. 5. centre: a deep bowl of creamy broth noodles with prawns, tofu puff, half egg and coriander, chopsticks resting; the orange part: the curry oil and broth surface. 6. middle right: a small cast iron dish of creamed spinach with a spoon and grated nutmeg, pale sage green; the orange part: the thin cloth under the dish. 7. bottom left: a shallow bowl of okra pods braised with onions and lemon; the orange part: the tomato sauce around the okra. 8. bottom centre: a slate board with five round flat herb patties with crisp edges, a bowl of white yoghurt sauce and dill, patties pale green-brown; the orange part: the small heap of pickled carrot. 9. bottom right: a paper-lined basket of small craggy battered bites with coriander, batter pale sand (NOT orange); the orange part: the chutney in a small bowl."
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a rectangular glass dish with layers of biscuits and white lime cream, lime slices on top, one piece cut out; the orange part: the biscuit layers. 2. top centre: a whole crab cut in pieces on a plate under a heap of golden fried garlic crumbs with chilli and spring onion; the orange part: the crab shell. 3. top right: puffed triangles of fried dough on a plate with refried beans and a fried egg; the orange part: the egg yolk. 4. middle left: an opened banana leaf parcel with a corn dough cake, pieces of pork, potato slices and mint; the orange part: the tomato slice. 5. centre: a tall round sesame seed roll sandwich with a breaded cutlet, pulled white cheese strings and avocado; the orange part: the breaded cutlet. 6. middle right: pyramid shaped rice parcels wrapped in bamboo leaves and tied with string, one opened with sticky rice, pork and an egg yolk; the orange part: the egg yolk. 7. bottom left: a whole fried fish with the flesh scored into a crisp pattern like a pine cone, tail up, pine nuts on top; the orange part: the sweet and sour sauce. 8. bottom centre: a bowl of white coconut broth with a fish steak and herbs, a smooth ball of pounded plantain on a plate beside; the orange part: the pounded plantain. 9. bottom right: two round brown multigrain flatbreads with small holes, flecks of onion and coriander, on a plate; the orange part: a small bowl of chutney."
 },
 {
 "k": [
-"jamtart",
-"fruittart",
-"tartslice",
-"smallpancakes",
-"thinpancakes",
-"garlicprawns",
-"prawncocktail",
-"crispyprawns",
-"vegbake"
+"niangao",
+"conchfritters",
+"potatopancakes",
+"alcapurrias",
+"dundee",
+"coquito",
+"bazin",
+"chiconsgratin",
+"papet"
 ],
-"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a round lattice-topped jam tart with one slice pulled out, pastry cream (NOT orange); the orange part: the jam between the lattice. 2. top centre: a round custard tart topped with neat rings of berries, kiwi and grapes, glazed; the orange part: the apricot halves in the middle ring. 3. top right: a triangular slice of nut tart on a small plate with a quenelle of cream and a fork, filling grey-brown; the orange part: the physalis berry beside it. 4. middle left: a small plate of many tiny round puffed pancakes with icing sugar and a wooden skewer, pale cream (NOT orange); the orange part: the knob of butter melting over them. 5. centre: a large flat thin pancake folded in quarters on a plate with sugar and a lemon wedge, pale cream (NOT orange); the orange part: the jam showing in the fold. 6. middle right: a small round earthenware dish of sizzling prawns in oil with sliced garlic and parsley, bread beside (NOT orange); the orange part: the prawn tails. 7. bottom left: a stemmed glass with shredded lettuce, prawns hanging over the rim and a lemon wedge; the orange part: the cocktail sauce on top. 8. bottom centre: a plate of crumbed fried prawns standing tails up with lettuce, crumb pale sand (NOT orange); the orange part: the sweet chilli sauce in a small bowl. 9. bottom right: an oval enamel dish of layered courgette and aubergine slices baked with cheese and breadcrumbs; the orange part: the tomato slices between the layers."
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a plate of fried oval white rice cake slices with shredded pork, cabbage and mushrooms; the orange part: the carrot strips. 2. top centre: a basket of small round fried fritters with lime wedges, one broken open; the orange part: a bowl of dipping sauce. 3. top right: a stack of thin crisp shredded potato pancakes with lacy edges on a plate, apple slices beside, no cream; the orange part: a bowl of apple sauce. 4. middle left: torpedo shaped fried fritters on paper, one broken open with minced meat inside; the orange part: the minced filling. 5. centre: a round dark fruit cake with circles of whole almonds on top, one slice cut; the orange part: strips of orange peel beside. 6. middle right: a small glass of creamy white coconut drink with a cinnamon stick, a corked bottle and half a coconut behind; the orange part: the cinnamon sticks. 7. bottom left: a smooth dome of barley dough in the middle of a wide bowl, around it sauce with lamb pieces, potatoes and halved boiled eggs; the orange part: the sauce. 8. bottom centre: an oval baking dish with chicory rolls wrapped in ham under a browned cheese sauce; the orange part: the ham. 9. bottom right: a plate of soft creamy leeks and potatoes with a thick curved smoked sausage on top, cut into slices; the orange part: the sausage."
 },
 {
 "k": [
-"breadcrumbbake",
-"croque",
-"openrye",
-"rarebit",
-"picklecrock",
-"jarveg",
-"sausagemash",
-"sausagecoil",
-"smokedsausages"
+"handvo",
+"guatita",
+"tacacho",
+"chowfun",
+"westlakesoup",
+"sachima",
+"buttermochi",
+"jericalla",
+"khaopoon"
 ],
-"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a square glass baking dish with a creamy casserole and a crunchy crumb top, a portion spooned out, crumb pale cream (NOT orange); the orange part: the melted cheddar inside. 2. top centre: a hot toasted ham and cheese sandwich on a plate with a fried egg on top, toast cream (NOT orange); the orange part: the egg yolk. 3. top right: two dark rye open sandwiches on a board with sliced egg, prawns, dill and radish; the orange part: the small heap of trout roe. 4. middle left: a thick slice of sourdough on a board with melted cheese sauce bubbling over the edge, a fork, bread cream (NOT orange); the orange part: the bubbling cheese sauce. 5. centre: a stoneware crock with a weight stone and cucumbers in brine with dill, lid beside; the orange part: the band around the crock. 6. middle right: three small glass jars of different pickled vegetables in a row: cauliflower, cucumber slices, peppers; the orange part: the peppers in the front jar. 7. bottom left: a plate with two thick grilled sausages on a mound of mash with onion gravy and a sprig of thyme, mash cream (NOT orange); the orange part: the glazed carrots beside. 8. bottom centre: a long coiled sausage in an iron pan with bay leaf and peppers, skin grey-brown; the orange part: the pepper strips. 9. bottom right: a hanging string of dried cured sausages with a cut piece and a few slices on brown paper, meat muted rose; the orange part: the string and label tag."
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: square pieces of a thick savoury lentil cake with sesame and mustard seeds on a crisp top, curry leaves; the orange part: the crisp top. 2. top centre: a plate of tripe strips and potato cubes in peanut sauce with white rice and avocado; the orange part: the peanut sauce. 3. top right: two balls of mashed green plantain with slices of smoked pork and a cooked sausage on a plate; the orange part: the sausage. 4. middle left: a plate of wide flat rice noodles with slices of beef, bean sprouts and spring onion; the orange part: the strips of pepper. 5. centre: a porcelain bowl of thick clear soup with minced beef, white egg ribbons and coriander; the orange part: a porcelain spoon. 6. middle right: a stack of square bars made of crisp short noodle strands with sesame and raisins; the orange part: the syrup glaze on the top bar. 7. bottom left: a square baking tin with a chewy golden rice cake cut into squares, two squares on a plate; the orange part: the baked top. 8. bottom centre: a small glass cup of custard with a dark burnt spotted top, a cinnamon stick beside; the orange part: the custard. 9. bottom right: a bowl of coconut curry soup with thin white rice noodles, shredded chicken, bean sprouts, mint and lime; the orange part: the curry broth."
 },
 {
 "k": [
-"layeredpotatoes",
-"newpotatoes",
-"meatballbowl",
-"koftaplate",
-"wokveg",
-"sushirice",
-"tomatorice",
-"greenrisotto",
-"seafoodrisotto"
+"shannoodles",
+"panuozzo",
+"melimato",
+"songpyeon",
+"chebamau",
+"jjimdak",
+"moleverde",
+"fricando",
+"bandera"
 ],
-"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a neat golden-cream cake of thin overlapping potato slices on a plate, one wedge cut out showing layers (NOT orange); the orange part: the knob of herb butter sauce in a small pot. 2. top centre: a bowl of small boiled new potatoes with skins, butter, chives and dill, cream (NOT orange); the orange part: the cloth under the bowl. 3. top right: a deep bowl of small meatballs in pale yoghurt sauce with mint and pine nuts; the orange part: the paprika butter drizzled over. 4. middle left: an oval plate with five long oval grilled meat patties, flatbread, onion and parsley (bread NOT orange); the orange part: the grilled tomato half. 5. centre: a round black wok with stir-fried broccoli, mushrooms, baby corn and mangetout, tossed; the orange part: the carrot slices. 6. middle right: a round wooden tub of white rice with a flat paddle and a folded cloth; the orange part: the cloth. 7. bottom left: a shallow bowl of fluffy rice with peas, herbs and a lime wedge; the orange part: the rice grains stained with tomato. 8. bottom centre: a shallow plate of creamy risotto with peas, asparagus tips and cheese shavings, pale green; the orange part: the lemon zest curls on top. 9. bottom right: a shallow plate of creamy risotto with mussels, squid rings and a whole prawn, rice cream (NOT orange); the orange part: the prawn."
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a bowl of flat rice noodles with chunky tomato chicken sauce, crushed peanuts and pickled greens; the orange part: the tomato sauce. 2. top centre: a long pizza dough sandwich cut in half with roast pork slices, melted cheese and rocket; the orange part: the tomato slices. 3. top right: a plate with a dome of fresh white cheese, walnut halves, honey dripping from a wooden dipper; the orange part: the honey. 4. middle left: half-moon rice cakes in white, pale green and a third colour on a bed of pine needles; the orange part: the third colour rice cakes. 5. centre: a tall glass with layers of red beans, yellow bean paste, green jelly strips, crushed ice and coconut cream, a long spoon; the orange part: the bean paste layer. 6. middle right: a wide plate of braised chicken pieces with glass noodles, potatoes, dried chillies and spring onion in dark sauce; the orange part: the carrots. 7. bottom left: chicken pieces under a smooth green sauce with pumpkin seeds and herb leaves, in a clay dish; the orange part: a bowl of rice with tomato. 8. bottom centre: thin braised veal slices in brown gravy with small mushrooms in a clay dish; the orange part: the small mushrooms. 9. bottom right: a plate with a dome of white rice, a bowl of stewed red beans, stewed chicken and a small salad; the orange part: the fried sweet plantain slices."
+},
+{
+"k": [
+"fahsa",
+"hobakjuk",
+"joumou",
+"jareesh",
+"pongal",
+"djondjon",
+"lomilomi",
+"pogacsa",
+"champon"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a black stone bowl of bubbling shredded lamb stew with pale whipped foam on top, torn flatbread beside; the orange part: the stew. 2. top centre: a bowl of smooth pumpkin porridge with small white rice balls and pine nuts, a small pumpkin beside; the orange part: the porridge. 3. top right: a bowl of pumpkin soup with rigatoni, beef cubes, cabbage and turnip; the orange part: the pumpkin broth. 4. middle left: a bowl of creamy crushed wheat porridge with dark fried onions on top and a dried black lime; the orange part: the fried onions. 5. centre: a bowl of soft rice and mung dal porridge with black peppercorns, curry leaves and cashew nuts; the orange part: the melted ghee on top. 6. middle right: a plate with a dome of black mushroom rice with green peas and a sprig of thyme; the orange part: a small chilli pepper. 7. bottom left: a bowl of diced cured salmon with diced tomato, sweet onion and spring onion on ice; the orange part: the salmon. 8. bottom centre: small round tall savoury scones with a criss-cross scored top on a cloth, one split in layers; the orange part: the glazed tops. 9. bottom right: a large bowl of thick noodles in milky broth under a heap of cabbage, squid, pork and prawns; the orange part: the prawns."
+},
+{
+"k": [
+"liangpi",
+"gundruk",
+"angelfood",
+"popiah",
+"flautas",
+"reganmian",
+"shukto",
+"reindeer",
+"patjuk"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a bowl of wide cold translucent noodles with cucumber strips, spongy gluten cubes and bean sprouts; the orange part: the chilli oil. 2. top centre: a bowl of thin soup with dark dried leaf greens, potato pieces and soybeans; the orange part: the tomato pieces. 3. top right: a tall white ring cake with a hole in the middle on a cake stand, one slice cut, berries on top; the orange part: the berries. 4. middle left: soft fresh white spring rolls, two cut to show vegetables, prawns and egg inside, no frying; the orange part: the carrot in the filling. 5. centre: a row of thin crisp rolled tacos on a plate with shredded lettuce, cream drizzle and crumbled cheese; the orange part: the salsa. 6. middle right: a bowl of thick dry noodles with sesame paste, spring onion and small pickled radish cubes, chopsticks, no meat, no egg; the orange part: the radish cubes. 7. bottom left: a bowl of pale vegetable stew with bitter gourd slices, green banana, aubergine and bean pods; the orange part: the pumpkin cubes. 8. bottom centre: a plate with mashed potato and a heap of thin brown sautéed meat shavings; the orange part: the lingonberries. 9. bottom right: a bowl of smooth dark bean porridge with small white rice balls; the orange part: a wooden spoon."
+},
+{
+"k": [
+"tresleches",
+"battenberg",
+"victoriasponge",
+"bakedalaska",
+"strawberryshortcake",
+"chiffon",
+"castella",
+"steamedpudding",
+"frankfurterkranz"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a square of white sponge cake standing in a pool of milk with whipped cream and cinnamon on top; the orange part: the caramel layer on top. 2. top centre: a long marzipan covered cake cut to show a two by two chequered sponge; the orange part: two of the four squares. 3. top right: a round two layer sponge cake with cream and jam in the middle, dusted with icing sugar, one slice cut; the orange part: the jam layer. 4. middle left: a dome dessert of ice cream covered with toasted meringue peaks, one slice cut out showing layers; the orange part: the sorbet layer inside. 5. centre: a white cream cake with strawberries on top and between the layers, one slice beside; the orange part: the strawberries. 6. middle right: a tall pale green tube cake with a hole in the middle, one slice beside, green leaves; the orange part: a ribbon around the plate. 7. bottom left: a long rectangular honey sponge loaf cut in even slices, dark top and bottom; the orange part: the top crust. 8. bottom centre: a tall steamed sponge pudding turned out on a plate with jam running down, a small jug of custard beside; the orange part: the jam. 9. bottom right: a ring cake covered in cream and brittle crumbs with cherries on rosettes, one slice cut showing layers; the orange part: the cherries."
+},
+{
+"k": [
+"birthdaycake",
+"spongesheet",
+"lamingtons",
+"cherrysheetcake",
+"bakedcamembert",
+"goatlogs",
+"cheesestraws",
+"marinatedcheese",
+"freshcurd"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a tall round cake with dark glossy chocolate dripping down the sides, sprinkles and candles; the orange part: the candles. 2. top centre: a thin flat sponge sheet on a baking tray with paper, one corner rolled up, a palette knife beside; the orange part: the handle of the palette knife. 3. top right: cubes of sponge cake coated in chocolate and grated coconut, one cut in half; the orange part: the jam line inside. 4. middle left: a square tin of light sponge with whole cherries baked in, dusted with sugar, one piece cut; the orange part: the cherries. 5. centre: a whole round baked cheese in its wooden box, cut open and melting, rosemary, bread sticks beside; the orange part: the melted cheese centre. 6. middle right: three small logs of fresh white cheese, one rolled in herbs, one in ash, one plain, on a slate, one sliced; the orange part: a small pot of honey. 7. bottom left: a glass jar full of long twisted cheese pastry sticks; the orange part: a bowl of tomato jam. 8. bottom centre: a clip jar with small white cheese balls in oil with herbs, peppercorns and chilli; the orange part: the chilli peppers. 9. bottom right: a bowl of soft white fresh cheese with a swirl, chopped chives on top, a slice of bread beside; the orange part: a radish cut in half."
+},
+{
+"k": [
+"whippedricotta",
+"quesorelleno",
+"quincecheese",
+"cheeserolls",
+"stilton",
+"hash",
+"bubblesqueak",
+"hashbrowns",
+"hoytod"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a shallow bowl of whipped white cheese with walnuts and a spoon; the orange part: the honey on top. 2. top centre: a hollowed round cheese filled with minced meat, a wedge cut out, on a plate with sauce; the orange part: the tomato sauce. 3. top right: two thick slices of firm cheese with a slab of quince paste on a small board; the orange part: the quince paste. 4. middle left: rolled sheets of soft white cheese with mint inside in a shallow bowl of white sauce; the orange part: the rim pattern of the bowl. 5. centre: a wedge of blue veined cheese with half a poached pear, walnuts and an oat biscuit on a plate; the orange part: the poached pear. 6. middle right: a cast-iron pan of fried potato cubes, onion and meat pieces with a fried egg on top; the orange part: the egg yolk. 7. bottom left: thick round crisp potato and cabbage cakes on a plate with green cabbage showing at the edges, no egg, no meat; the orange part: a small jug of brown sauce. 8. bottom centre: four flat oval golden shredded potato patties on paper; the orange part: a small bowl of ketchup. 9. bottom right: a crisp thin pancake with mussels and egg on a plate with bean sprouts and spring onion; the orange part: a bowl of chilli sauce."
+},
+{
+"k": [
+"mangostickyrice",
+"semolinahalva",
+"asure",
+"tapiocacoconut",
+"vermicellipudding",
+"bakedricepudding",
+"carrothalwa",
+"zarda",
+"sesamesoup"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a mound of sticky white rice with a sliced fanned mango, coconut cream in a small jug; the orange part: the mango. 2. top centre: a smooth moulded ring of semolina halva on a plate with a few raisins and cinnamon, one piece cut, no nuts; the orange part: a dusting spoon of cinnamon. 3. top right: a glass bowl of wheat berry pudding with beans, dried figs, pomegranate seeds and walnuts on top; the orange part: the dried apricots. 4. middle left: a bowl of white coconut milk pudding with small tapioca pearls and banana slices; the orange part: the sweet potato cubes. 5. centre: a bowl of milk pudding with thin vermicelli, pistachios, cashews and raisins; the orange part: the saffron threads. 6. middle right: a clay ramekin of rice pudding with a dark spotted browned skin; the orange part: the browned skin. 7. bottom left: a bowl of soft grated carrot pudding with slivered nuts and cardamom pods; the orange part: the carrot pudding. 8. bottom centre: a plate of sweet long grain rice with raisins, almonds and cardamom; the orange part: the saffron rice grains. 9. bottom right: a small bowl of smooth black sesame soup with a white swirl; the orange part: a porcelain spoon."
+},
+{
+"k": [
+"mangopomelo",
+"opera",
+"montblanc",
+"petitsfours",
+"mirrorglaze",
+"lemondome",
+"entremetslice",
+"maamoul",
+"florentines"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a glass bowl of mango cream with pomelo threads, sago pearls and mango cubes; the orange part: the mango cream. 2. top centre: a rectangular slice of a very even seven layer cake with a dark shiny chocolate top; the orange part: two of the thin layers. 3. top right: a small meringue base with a nest of thin chestnut cream strands and a white cream top; the orange part: a candied chestnut on top. 4. middle left: a tray of small square iced cakes in pale colours with piped lines and tiny flowers; the orange part: the icing of three cakes. 5. centre: a glossy glaze being poured from a steel jug over a round smooth cake on a rack, drips into a tray, no hands; the orange part: the glaze. 6. middle right: a small smooth dome cake with pale glossy cream, a tiny leaf and lemon zest on top, one cut open; the orange part: the cream inside. 7. bottom left: a rectangular slice of a modern mousse cake with clean layers, a thin biscuit base and a fruit jelly layer, a berry on top; the orange part: the fruit jelly layer. 8. bottom centre: small round moulded biscuits with a carved pattern dusted with sugar, one broken with date filling, a wooden mould beside; the orange part: the date filling. 9. bottom right: thin round lacy almond biscuits, two turned over to show a chocolate side; the orange part: the candied orange pieces."
+},
+{
+"k": [
+"honeycookies",
+"taralli",
+"twistcookies",
+"alfajores",
+"coconutmacaroons",
+"chebakia",
+"thumbprint",
+"crackers",
+"blackrisotto"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: oval soaked biscuits with walnut crumbs on a plate in syrup, a honey dipper beside; the orange part: the honey. 2. top centre: a bowl of small ring shaped baked biscuits, a few beside it; the orange part: a glass of wine. 3. top right: small twisted and braided butter biscuits with sesame seeds on a plate; the orange part: half an orange. 4. middle left: round soft sandwich biscuits with caramel filling and grated coconut around the edge, stacked; the orange part: the caramel filling. 5. centre: small peaked mounds of toasted coconut with dark chocolate dipped bases on a plate; the orange part: the toasted peaks. 6. middle right: flower shaped fried pastry ribbons soaked in honey with sesame seeds on a plate; the orange part: the honey glaze. 7. bottom left: round butter biscuits with a dimple of jam in the middle on a cooling rack; the orange part: the jam. 8. bottom centre: a stack of thin round crisp crackers with small holes and sea salt, a few leaning; the orange part: a fig cut in half. 9. bottom right: a plate of glossy black risotto with two small cuttlefish and a lemon wedge; the orange part: the chilli slices."
+},
+{
+"k": [
+"saffronrisotto",
+"redrisotto",
+"pumpkinrisotto",
+"sausagerisotto",
+"musselrisotto",
+"tempering",
+"sugarwork",
+"chocolatebark",
+"chocolatesalami"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a wide plate of creamy golden risotto with a marrow bone in the middle; the orange part: the risotto. 2. top centre: a plate of deep purple risotto with crumbled white cheese and thyme; the orange part: the carrot crisps on top. 3. top right: a bowl of creamy risotto with roasted pumpkin cubes and fried sage leaves; the orange part: the pumpkin cubes. 4. middle left: a bowl of risotto with crumbled sausage pieces and parsley, grated cheese; the orange part: the sausage pieces. 5. centre: a bowl of risotto with open black mussels and parsley; the orange part: the mussel meat. 6. middle right: melted chocolate spread on a marble slab with a wide scraper and a palette knife, a bowl beside; the orange part: the handle of the scraper. 7. bottom left: a sugar showpiece with a blown glass ball, a ribbon and a fine spun sugar nest on a base; the orange part: the blown ball. 8. bottom centre: broken shards of dark chocolate with pistachios, dried fruit and berries on paper; the orange part: the dried fruit. 9. bottom right: a log of chocolate with biscuit pieces dusted with sugar and tied with string, four slices cut; the orange part: the string."
+},
+{
+"k": [
+"sugarflowers",
+"bonbons",
+"arancini",
+"beefbroccoli",
+"basilchicken",
+"sisig",
+"cashewchicken",
+"cuminlamb",
+"squidstirfry"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a white sugar paste rose, a peony and leaves beside modelling tools and a small rolling pin; the orange part: the rose. 2. top centre: shiny half sphere moulded chocolates in rows with painted splashes, one cut open with soft filling; the orange part: the filling and splashes. 3. top right: four cone and ball shaped fried rice balls, one cut open with rice and melting cheese, peas; the orange part: a bowl of tomato sauce. 4. middle left: a plate of stir-fried beef slices with green broccoli florets and ginger in dark glossy sauce; the orange part: the carrot slices. 5. centre: a plate of stir-fried minced chicken with basil leaves beside a dome of rice with a fried egg on top; the orange part: the egg yolk. 6. middle right: a sizzling iron plate of finely chopped crisp pork with onion, chilli and calamansi halves, a raw egg yolk in the middle; the orange part: the egg yolk. 7. bottom left: a plate of stir-fried chicken pieces with cashew nuts, dried chillies and spring onion; the orange part: the peppers. 8. bottom centre: a plate of thin stir-fried lamb slices with cumin seeds, dried chillies, spring onion and coriander; the orange part: the dried chillies. 9. bottom right: a pan of stir-fried squid rings with scored squid pieces, cabbage and onion in spicy sauce; the orange part: the spicy sauce."
+},
+{
+"k": [
+"twicecookedpork",
+"grissini",
+"simit",
+"ciabatta",
+"sodabread",
+"garlicbread",
+"garlicsoup",
+"cauliflowersoup",
+"parsnipsoup"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a plate of thin curled pork belly slices with green leeks and chilli peppers in glossy sauce; the orange part: the chilli peppers. 2. top centre: a tall glass filled with long thin breadsticks, a few lying in front; the orange part: a small dish of oil and tomato. 3. top right: a stack of thin bread rings covered with sesame seeds; the orange part: a glass of tea. 4. middle left: a flat long rustic loaf dusted with flour, half of it cut to show large open holes; the orange part: a small bowl of olive oil. 5. centre: a round floury loaf with a deep cross cut on top, two slices beside, oats; the orange part: a small dish of butter. 6. middle right: a baguette cut in slices and filled with herb butter on foil, garlic cloves beside; the orange part: the toasted edges. 7. bottom left: a clay bowl of garlic soup with bread pieces and a poached egg, a garlic head beside; the orange part: the paprika broth. 8. bottom centre: a bowl of smooth white soup with small roasted cauliflower florets on top, half a cauliflower beside; the orange part: the spice oil drops. 9. bottom right: a bowl of smooth pale soup with thin curled parsnip crisps on top, two parsnips beside; the orange part: the parsnip crisps."
+},
+{
+"k": [
+"braisedleeks",
+"artichokesoup",
+"fabesclams",
+"beanpuree",
+"kidneystoast",
+"tripetomato",
+"sweetbreads",
+"foiegras",
+"haggis"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: an oval dish of whole tender leeks lying side by side with herbs and dressing, no egg, no cheese; the orange part: the carrot slices. 2. top centre: a bowl of smooth beige soup with fried thin root slices and herb oil, knobbly jerusalem artichokes beside; the orange part: the fried root slices. 3. top right: a clay dish of large white beans with open clams and parsley; the orange part: the saffron broth. 4. middle left: a bowl of smooth thick pale bean soup with a swirl of olive oil and cumin powder, flatbread beside; the orange part: the paprika on top. 5. centre: slices of toast topped with sautéed kidneys in glossy sauce and parsley; the orange part: the sauce. 6. middle right: a shallow bowl of tripe strips in tomato sauce with grated cheese and mint; the orange part: the tomato sauce. 7. bottom left: glazed round sweetbread pieces on a plate with peas and small mushrooms; the orange part: the glaze sauce. 8. bottom centre: a seared slice of foie gras on toasted brioche with caramelised apple slices; the orange part: the apple slices. 9. bottom right: a plate with a cut haggis, a mound of mashed potato and a mound of mashed swede; the orange part: the mashed swede."
+},
+{
+"k": [
+"teaeggs",
+"scrambledeggs",
+"hoppers",
+"lambleg",
+"lambloin",
+"papayasalad",
+"danish",
+"painauchocolat",
+"painauxraisins"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: a bowl of peeled marbled brown boiled eggs in dark broth with star anise, one cut in half; the orange part: the egg yolk. 2. top centre: a plate of soft creamy scrambled eggs with chives beside a slice of toast; the orange part: the scrambled eggs. 3. top right: two bowl shaped lacy rice pancakes, one with an egg baked in the middle; the orange part: the egg yolk. 4. middle left: a whole roast leg of lamb on a board with rosemary and garlic, two slices cut, pink inside; the orange part: a small bowl of carrots. 5. centre: slices of pink lamb loin with a herb crust fanned on green purée on a wide plate; the orange part: the baby carrots. 6. middle right: a clay mortar with shredded green papaya, long beans and lime, a wooden pestle; the orange part: the cherry tomatoes. 7. bottom left: two square puff pastries with folded corners, custard and half an apricot in the middle; the orange part: the apricot halves. 8. bottom centre: a rectangular laminated pastry with two dark chocolate ends, one cut to show layers; the orange part: a cup of coffee with an orange band. 9. bottom right: round flat spiral pastries with raisins and custard, glazed; the orange part: the custard spiral."
+},
+{
+"k": [
+"kouignamann",
+"palmiers",
+"cruffin",
+"mintchutney",
+"coconutchutney",
+"quincepreserve",
+"berryjam",
+"milkpudding",
+"rasmalai"
+],
+"t": "The attached sheet shows ten icons of our cookbook app. Draw nine NEW icons for the same set, so that nobody can tell them from the old ones: the same engraver, the same black ink line weight and hatching, the same very pale flat tints (cream, sand, cool light grey, a hint of muted rose, pale yellow or pale sage green), the same three-quarter view from above, the same small hatched ink shadow under the object. Everything stays black ink on pale tints; only ONE clearly defined part of each drawing is filled with the same flat orange as the cheese in the burger and the egg yolk. No brown, no red, no other bright colour, no gradients. Arrange them in a 3x3 grid on a pure white square, each centred in its own cell and filling about 72% of it, with wide white gaps, nothing touching or cropped, no text, no letters, no numbers, no frames, no grid lines. 1. top left: small crown shaped caramelised layered pastries on paper; the orange part: the caramelised tops. 2. top centre: heart shaped caramelised puff pastry slices on a rack; the orange part: the caramelised edges. 3. top right: tall spiral laminated muffins with cream on top, one cut; the orange part: the fruit curd filling. 4. middle left: a small bowl of smooth green herb chutney with mint sprigs, no nuts; the orange part: a small chilli. 5. centre: a small bowl of white coarse coconut chutney with mustard seeds and curry leaves, half a coconut beside; the orange part: the dried chilli on top. 6. middle right: a glass jar of quince pieces in syrup with lemon peel, a whole quince beside; the orange part: the quince pieces. 7. bottom left: an open jar of dark berry jam with a spoon, raspberries and blueberries beside; the orange part: a checked cloth lid. 8. bottom centre: a small glass bowl of smooth white milk pudding with crushed pistachio and a rose petal on top; the orange part: the syrup on top. 9. bottom right: a bowl of flat white cheese dumplings in milk with slivered pistachios; the orange part: the saffron milk."
 }
 ]

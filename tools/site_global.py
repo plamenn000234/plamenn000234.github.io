@@ -60,7 +60,7 @@ APPP = {
                pro=("In a professional kitchen", "Set the guest count and every gram follows, from one card to the order list for the whole menu."), get="Put it on your phone or computer",
                android=("Android", "From Google Play. Tech card links from this site open straight in the app."),
                ios=("iPhone and iPad", "There is no App Store version yet. The web app does the same and stays on your phone, offline:",
-                    ["Open <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tap Share {s}, then <b>Add to Home Screen</b> {p}.", "Open Toquebook from the Home Screen: it starts full screen and works without internet."]),
+                    ["Open <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tap Share {s}, then <b>Add to Home Screen</b>&nbsp;{p}.", "Open Toquebook from the Home Screen: it starts full screen and works without internet."]),
                web=("Computer", "Open the web app in any browser. It keeps working offline once it has loaded."), open="Open the web app",
                bridge=("From this site to the app", "Every tech card and collection here has an Open in the app button: it opens that card or collection in the app, ready to scale for your guests."),
                what="What it does",
@@ -71,7 +71,7 @@ APPP = {
                pro=("En una cocina profesional", "Pon los comensales y cada gramo se ajusta, desde una ficha hasta la lista de pedido de todo el menú."), get="Ponla en tu teléfono o en tu ordenador",
                android=("Android", "Desde Google Play. Los enlaces a fichas de esta web se abren directamente en la app."),
                ios=("iPhone y iPad", "Todavía no hay versión en App Store. La app web hace lo mismo y se queda en tu teléfono, sin conexión:",
-                    ["Abre <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> en Safari.", "Toca Compartir {s} y después <b>Añadir a pantalla de inicio</b> {p}.", "Abre Toquebook desde la pantalla de inicio: se abre a pantalla completa y funciona sin internet."]),
+                    ["Abre <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> en Safari.", "Toca Compartir {s} y después <b>Añadir a pantalla de inicio</b>&nbsp;{p}.", "Abre Toquebook desde la pantalla de inicio: se abre a pantalla completa y funciona sin internet."]),
                web=("Ordenador", "Abre la app web en cualquier navegador. Sigue funcionando sin conexión una vez cargada."), open="Abrir la app web",
                bridge=("De esta web a la app", "Cada ficha y colección tiene el botón Abrir en la app: abre esa ficha o colección en la app, lista para escalar a tus comensales."),
                what="Qué hace",
@@ -82,7 +82,7 @@ APPP = {
                pro=("In der Profiküche", "Gästezahl eingeben und jedes Gramm passt sich an, von einer Rezeptur bis zur Bestellliste für das ganze Menü."), get="Auf Telefon oder Computer einrichten",
                android=("Android", "Über Google Play. Links zu Rezepturen auf dieser Website öffnen sich direkt in der App."),
                ios=("iPhone und iPad", "Eine App-Store-Version gibt es noch nicht. Die Web-App kann dasselbe und bleibt offline auf deinem Telefon:",
-                    ["Öffne <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tippe auf Teilen {s} und dann auf <b>Zum Home-Bildschirm</b> {p}.", "Öffne Toquebook vom Home-Bildschirm: es startet im Vollbild und funktioniert ohne Internet."]),
+                    ["Öffne <a href=\"https://app.toquebook.app/\">app.toquebook.app</a> in Safari.", "Tippe auf Teilen {s} und dann auf <b>Zum Home-Bildschirm</b>&nbsp;{p}.", "Öffne Toquebook vom Home-Bildschirm: es startet im Vollbild und funktioniert ohne Internet."]),
                web=("Computer", "Öffne die Web-App in jedem Browser. Nach dem ersten Laden funktioniert sie auch offline."), open="Web-App öffnen",
                bridge=("Von der Website in die App", "Jede Rezeptur und jede Sammlung hier hat den Knopf In der App öffnen: er öffnet genau diese Rezeptur oder Sammlung, bereit zum Skalieren."),
                what="Was die App kann",
@@ -197,7 +197,7 @@ When you quote a card, link to its page: the grams scale on the page with ?p=<po
 # offline it serves what was saved with "Save offline" or seen before. ----------
 SW_JS = """const C="tq-saved-v1";self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-e.respondWith(fetch(r).then(res=>{if(res.ok&&(r.mode==="navigate"||/\\.(css|js|woff2|webp)$/.test(new URL(r.url).pathname)))caches.open(C).then(c=>c.match(r,{ignoreSearch:true}).then(m=>{if(m)c.put(r,res.clone())})).catch(()=>{});return res}).catch(()=>caches.open(C).then(c=>c.match(r,{ignoreSearch:true})).then(m=>m||Response.error())))});
+e.respondWith(fetch(r).then(res=>{if(res.ok&&(r.mode==="navigate"||/\\.(css|js|woff2|webp)$/.test(new URL(r.url).pathname)))caches.open(C).then(c=>c.match(r,{ignoreSearch:true}).then(m=>{if(m)c.put(r,res.clone())})).catch(()=>{});return res}).catch(()=>caches.open(C).then(c=>c.match(r,{ignoreSearch:true})).then(m=>m||r.mode==="navigate"&&caches.open(C).then(c=>{const p=["/saved/","/es/guardados/"];if(new URL(r.url).pathname.startsWith("/es/"))p.reverse();return c.match(p[0]).then(x=>x||c.match(p[1]))}).then(x=>x||Response.error())||Response.error())))});
 """
 
 # ---------- 17: goals without cookies. One anonymous count per action, only from browsers that run JavaScript
@@ -249,7 +249,7 @@ if(s.q){var z=tqFind(s.q,l,[],0,l.length);hits=z.hit;said=z.said}else hits=l.map
 var n=["c","u","k","d","m"].filter(function(k){return s[k]}).length+f.querySelectorAll("[name=a]:checked").length;document.getElementById("sfn").textContent="Filters"+(n?", "+n+" on":"");
 shown=60;draw();url(s);if(window.tq1&&(s.q||s.c||s.u||s.k||s.d||s.a||s.m))tq1("site:filter")}
 function draw(){cnt.textContent=hits.length.toLocaleString("en")+" "+(hits.length==1?"tech card":"tech cards")+(said?". "+said:"");
-out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+esc(r[0])+"<small>"+(r[1]?esc(r[1].replace(/ · /g,", "))+"<br>":"")+esc(D.c[r[3]])+(r[4]?", "+r[4]+" kcal":"")+(r[8]==2?", vegan":r[8]==1?", vegetarian":"")+"</small></a></li>"}).join("")||'<li class="sn">No card fits all of this. '+(document.getElementById("sfn").textContent=="Filters"?"Try one product or a shorter word.":"Clear a filter or try a shorter word.")+"</li>";more.hidden=hits.length<=shown}
+out.innerHTML=hits.slice(0,shown).map(function(r){return'<li><a href="'+D.p+r[2]+'/">'+tqFind.pic(r)+"<span>"+esc(r[0])+"<small>"+(r[1]?esc(r[1].replace(/ · /g,", "))+"<br>":"")+esc(D.c[r[3]])+(r[4]?", "+r[4]+" kcal":"")+(r[8]==2?", vegan":r[8]==1?", vegetarian":"")+"</small></span></a></li>"}).join("")||'<li class="sn">No card fits all of this. '+(document.getElementById("sfn").textContent=="Filters"?"Try one product or a shorter word.":"Clear a filter or try a shorter word.")+"</li>";more.hidden=hits.length<=shown}
 more.addEventListener("click",function(){shown+=120;draw()});
 var P=new URLSearchParams(location.search);["q","c","u","k","d","m"].forEach(function(k){if(P.get(k)!==null&&f.elements[k])f.elements[k].value=P.get(k)});P.getAll("a").forEach(function(v){var x=f.querySelector("[name=a][value='"+v+"']");if(x)x.checked=true});
 f.addEventListener("input",go);f.addEventListener("change",go);f.addEventListener("submit",function(e){e.preventDefault();go()});
@@ -413,76 +413,93 @@ HOLIDAY_PLANS = [("christmas-2027", "christmas-lunch", "Christmas Day lunch", [5
 
 
 def _fmt(g, unit="g"):
+    round = lambda x: math.floor(x + .5)  # halves go up, as in pass/plan.js
     if unit == "ml":
         return f"{g / 1000:,.1f} L" if g >= 1000 else f"{round(g):,} ml"
     if g >= 1000: return f"{g / 1000:,.1f} kg" if g < 100000 else f"{round(g / 1000):,} kg"
     return f"{round(g):,} g" if g >= 10 else f"{g:.1f} g"
 
 
-PLAN_JS = r"""(function(){var i=document.getElementById("pg");if(!i)return;var L="en";function f(g,u){if(!(g>0))return"–";if(u=="ml")return g>=1000?(Math.round(g/100)/10).toLocaleString(L)+" L":Math.round(g).toLocaleString(L)+" ml";if(g>=100000)return Math.round(g/1000).toLocaleString(L)+" kg";if(g>=1000)return(Math.round(g/100)/10).toLocaleString(L)+" kg";return g>=10?Math.round(g).toLocaleString(L)+" g":(Math.round(g*10)/10)+" g"}
-var gl=[].slice.call(document.querySelectorAll(".gl a[href*='-guests/']"));
-function set(v){v=Math.round(v);if(!(v>=10&&v<=2000))return;i.value=v;document.querySelectorAll("[data-sh]").forEach(function(c){var p=Math.ceil(v*+c.dataset.sh*1.03);c.textContent=p.toLocaleString(L);var w=c.parentNode.querySelector("[data-pw]");if(w)w.textContent=f(p*+w.dataset.pw,w.dataset.u)});
-document.querySelectorAll("[data-href]").forEach(function(a){a.href=a.dataset.href+"?p="+Math.ceil(v*+a.dataset.s*1.03)});
-document.querySelectorAll("[data-k]").forEach(function(c){c.textContent=f(v*+c.dataset.k,c.dataset.u)});document.querySelectorAll(".pgn").forEach(function(c){c.textContent=v});
-gl.forEach(function(a){if(parseInt(a.textContent,10)==v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(window.tq1)tq1("site:plan")}
-var g0=+i.value;i.addEventListener("input",function(){set(+i.value)});i.addEventListener("change",function(){set(Math.min(2000,Math.max(10,+i.value||g0)))})})();"""
+# the drawing on the list of planners, by address
+PLAN_PIC = {"wedding-banquet": "k-banquet", "buffet-dinner": "k-buffet", "canape-reception": "canape", "conference-day": "k-coffeebreak", "bowl-food-reception": "k-bowlfood", "christmas-lunch": "h-christmas", "new-year-gala": "h-newyear",
+            "thanksgiving-dinner": "h-thanksgiving", "iftar-buffet": "h-ramadan", "easter-lunch": "h-easter"}
+
+
+def _days_before(w):
+    """"3 weeks before" -> 21, "1 day before" -> 1, the day itself and the service -> 0, a fixed date of a holiday -> None."""
+    m = re.match(r"(\d+)(?:\s*[–-]\s*\d+)? (week|day)s? before", w)
+    if m: return int(m[1]) * (7 if m[2] == "week" else 1)
+    return 0 if re.match(r"(Day\b|Service|During the day|After)", w) else None
 
 
 def planners(ctx):
-    rows, details, recipe_url, page, e, short, PACKS, kit_url = (ctx[k] for k in ("rows", "details", "recipe_url", "page", "e", "short", "PACKS", "kit_url"))
+    """/plan/: a menu from real cards for a number of guests. tools/pass/plan.js changes the guests, sends the list, saves it as a table and puts dates to the prep plan."""
+    rows, details, recipe_url, page, e, short, PACKS, kit_url, idx, pic_of = (ctx[k] for k in ("rows", "details", "recipe_url", "page", "e", "short", "PACKS", "kit_url", "idx", "pic_of"))
     R = {a[0]: a for a in rows}
+    SECS = idx["sections"] + ["Other"]
     plans = [dict(p) for p in PLANS]
     for sid, slug, name, guests, shares in HOLIDAY_PLANS:
         s = next((x for x in PACKS if x["id"] == sid), None)
         if not s or not s.get("menu"): continue
         lines = [(c, rid, shares.get(c, 1)) for c, rid in s["menu"]["lines"]]
-        plans.append(dict(slug=slug, name=name, kind="Holiday", guests=guests, intro=f'{s["blurb"]} The set menu of the Toquebook holiday pack, with its prep timeline.', lines=lines, plan=s.get("plan", []), hol=s["id"].rsplit("-", 1)[0]))
+        plans.append(dict(slug=slug, name=name, kind="Holiday", guests=guests, intro=s["blurb"], lines=lines, plan=s.get("plan", []), hol=s["id"].rsplit("-", 1)[0]))
     urls, index = [], []
-    open(os.path.join(ctx["out"], "pl.js"), "w", encoding="utf-8").write(PLAN_JS)
     for P in plans:
         lines = [(c, R[rid], sh) for c, rid, sh in P["lines"] if rid in R and rid in recipe_url and rid in details]
         if len(lines) < 3: continue
+        mid = P["guests"][len(P["guests"]) // 2]
         for G in P["guests"]:
-            menu_rows, buy, k = "", {}, 0
+            menu_rows, buy = "", {}
             for c, a, sh in lines:
                 N = a[4] or 1; pg = a[5] or 0; pu = a[6] or "g"
                 por = math.ceil(G * sh * RESERVE)
                 tot = por * pg if pg else 0
                 href = recipe_url[a[0]]
-                menu_rows += (f'<tr><td>{e(c)}</td><td><a href="{href}?p={por}" data-href="{href}" data-s="{sh}">{e(short(a[1]))}</a></td><td class="num">{f"{pg:g} {pu}" if pg else ""}</td>'
+                menu_rows += (f'<tr><td>{e(c)}</td><td><a href="{href}?p={por}" data-href="{href}" data-s="{sh}"><img src="/img/dish/{pic_of(a)}.webp" alt="" width="44" height="44" loading="lazy" decoding="async">{e(short(a[1]))}</a></td><td class="num">{f"{pg:g} {pu}" if pg else ""}</td>'
                               f'<td class="num" data-sh="{sh}">{por:,}</td><td class="num"{f" data-pw={chr(34)}{pg}{chr(34)} data-u={chr(34)}{pu}{chr(34)}" if pg else ""}>{_fmt(tot, pu) if tot else "–"}</td></tr>')
-                for comp in details[a[0]].get("c", []):
-                    for x in comp[2]:
-                        if not isinstance(x[1], (int, float)) or re.match(r"^(cooked |total )?yield", x[0], re.I): continue
-                        nm = re.sub(r"\s+", " ", x[0]).strip()
-                        if NOT_BOUGHT.search(nm): continue  # water and ice are not ordered
-                        key = nm.lower()
-                        if key not in buy: buy[key] = [nm, 0.0, "g", set()]
-                        buy[key][1] += x[1] * sh * RESERVE / N  # per guest
-                        buy[key][3].add(short(a[1]))
-            items = sorted(buy.values(), key=lambda v: -v[1])
-            buy_rows = "".join(f'<tr><td>{e(v[0])}<br><small class="note">{e("; ".join(sorted(v[3])) if len(v[3]) < 5 else f"in {len(v[3])} dishes")}</small></td><td class="num" data-k="{v[1]:.4f}" data-u="g">{_fmt(v[1] * G)}</td></tr>' for v in items[:30])
-            rest = "".join(f'<tr><td>{e(v[0])}</td><td class="num" data-k="{v[1]:.4f}" data-u="g">{_fmt(v[1] * G)}</td></tr>' for v in items[30:])
-            plan_rows = "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(x)}</td></tr>" for w, x in P["plan"])
-            others = "".join(f'<a href="/plan/{P["slug"]}-{g}-guests/"{" aria-current=page" if g == G else ""}>{g} guests</a>' for g in P["guests"])
+                for pi, g1 in a[10]:  # grams of a product in one portion, the same numbers the app's order list adds up
+                    nm = idx["products"][pi][0]
+                    if NOT_BOUGHT.search(nm): continue  # water and ice are not ordered
+                    v = buy.setdefault(pi, [nm, 0.0, set()]); v[1] += g1 * sh * RESERVE; v[2].add(short(a[1]))
+            # the order: by supplier section, as in the app, with the trim of each product on top of the net weight (index.json products)
+            secs = {}
+            for pi, v in buy.items():
+                pr = idx["products"][pi]; secs.setdefault(pr[1] if 0 <= pr[1] < len(SECS) else len(SECS) - 1, []).append((v, pr[3] or 1.0))
+            buy_h = ""
+            def row(v, f):
+                net, order = v[1], v[1] * f
+                dishes = e("; ".join(sorted(v[2]))) if len(v[2]) < 4 else f"{len(v[2])} dishes"
+                return (f'<li><label class="tick"><input type="checkbox"><span><b>{e(v[0])}</b><small>{dishes}</small></span></label><span class="num q"><b data-k="{order:.4f}" data-u="g">{_fmt(order * G)}</b>'
+                        + (f'<small>net <span data-k="{net:.4f}" data-u="g">{_fmt(net * G)}</span></small>' if f > 1 else "") + "</span></li>")
+            for k in sorted(secs):
+                li = sorted(secs[k], key=lambda x: -x[0][1] * x[1]); head, tail = (li, []) if len(li) <= 9 else (li[:7], li[7:])
+                buy_h += (f'<section><h3>{e(SECS[k])}</h3><ul class="ord">{"".join(row(*x) for x in head)}</ul>'
+                          + (f'<details class="ordm"><summary>{len(tail)} more, small amounts</summary><ul class="ord">{"".join(row(*x) for x in tail)}</ul></details>' if tail else "") + "</section>")
+            off = [_days_before(w) for w, _ in P["plan"]]; dated = off and None not in off
+            plan_rows = "".join(f'<li><b>{e(w)}{f"""<small data-off="{o}"></small>""" if dated else ""}</b><p>{e(x)}</p></li>' for (w, x), o in zip(P["plan"], off))
+            others = "".join(f'<a href="/plan/{P["slug"]}-{g}-guests/"{" aria-current=page" if g == G else ""}>{g}<span class="vh"> guests</span></a>' for g in P["guests"])
             u = f'/plan/{P["slug"]}-{G}-guests/'
-            hol = f'<p>More festive cards: <a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0])} tech cards</a></p>' if P.get("hol") else ""
-            body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/plan/">Event planners</a></p><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
-<p class="lead">{e(P["intro"])} Below: portions and kilos of every dish, one purchase list and the prep plan by day, all from real tech cards.</p><nav class="gl" aria-label="Guest count">{others}</nav>
-<div class="plq"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>
-<h2>Menu and portions</h2><div class="tw"><table class="rt mt"><thead><tr><th>Course</th><th>Dish (opens the card scaled)</th><th class="num">Portion</th><th class="num">Portions</th><th class="num">Total</th></tr></thead><tbody>{menu_rows}</tbody></table></div>
-<p class="note">Portions include a 3 % reserve for the pass and replacements, rounded up. Canapés count in pieces. Each dish name opens its tech card already scaled to these portions.</p>
-<h2>Purchase list</h2><p class="note">Net weights from the cards, before trim losses (liquids: 1 kg is about 1 L): add the trim of whole vegetables, fish and meat (the <a href="/tools/trim-loss-calculator/">trim calculator</a> does it).</p>
-<div class="tw"><table class="rt"><thead><tr><th>Product</th><th class="num">Quantity</th></tr></thead><tbody>{buy_rows}</tbody></table></div>{f'<details><summary>{len(items) - 30} more products</summary><div class="tw"><table class="rt"><tbody>{rest}</tbody></table></div></details>' if rest else ""}
-<h2>Prep plan</h2><div class="tw"><table class="rt"><tbody>{plan_rows}</tbody></table></div>{hol}
+            hol = f'<p class="ln"><a href="/holidays/{P["hol"]}/">{e(P["name"].split(" ")[0] if P["hol"] != "new-year" else "New Year")} tech cards</a></p>' if P.get("hol") else ""
+            body = f"""<p class="crumb"><a href="/recipes/">Tech cards</a> › <a href="/plan/">Event planners</a></p><div class="mhd"><div><h1>{e(P["name"])} for <span class="pgn">{G}</span> guests</h1>
+<p class="lead">{e(P["intro"])}</p></div><img src="/img/big/{PLAN_PIC.get(P["slug"], "cloche")}.webp" alt="" width="240" height="240" decoding="async"></div>
+<div class="plq np"><label for="pg"><b>Guests</b></label><input id="pg" type="number" min="10" max="2000" inputmode="numeric" value="{G}"><nav class="gl" aria-label="Guest count">{others}</nav><button class="btn pr" type="button" onclick="print()">Print the plan</button></div>
+<nav class="wbar np" aria-label="On this page"><a href="#menu">Menu and portions</a><a href="#buy">Purchase list</a>{'<a href="#prep">Prep plan</a>' if plan_rows else ""}</nav>
+<h2 id="menu">Menu and portions</h2><div class="tw"><table class="rt mt"><thead><tr><th>Course</th><th>Dish (opens the card scaled)</th><th class="num">Portion</th><th class="num">Portions</th><th class="num">Total</th></tr></thead><tbody>{menu_rows}</tbody></table></div>
+<p class="note">Portions include a 3 % reserve for the pass and replacements, rounded up. Canapés count in pieces.</p>
+<h2 id="buy">Purchase list</h2><p class="note">What to order, by supplier, with trim losses added: the net weight from the cards stands under it where they differ. Tick what is in the store.</p>
+<div class="acts np"><button class="btn p" type="button" id="plsend">Send the list</button><button class="btn" type="button" id="plcsv">Save as a table</button></div><div class="ords">{buy_h}</div>
+{f'<h2 id="prep">Prep plan</h2>{"""<div class="pld np"><label for="pdt">Date of the event</label><input id="pdt" type="date"></div>""" if dated else ""}<ol class="prl">{plan_rows}</ol>' if plan_rows else ""}{hol}
 <div class="cta"><h2>Want this planned for your own event?</h2><p>Your menu, your guest count and budget: portion weights, one purchase list, a prep plan by day and station, and a tech card for every dish. From €290 an event, ready in 5 working days.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a><a class="btn" href="https://app.toquebook.app/v3/">Build it in the free app</a></div></div>
-<script src="/pl.js" defer></script>"""
+<script src="/plan.js" defer></script>"""
             title = f'{P["name"]} for {G} guests: menu, quantities, prep plan | Toquebook'
             if len(title) > 70: title = f'{P["name"]} for {G} guests: quantities | Toquebook'
             page(u, title, f'{P["name"]} for {G} guests: a menu from real tech cards with portions and kilos per dish, a purchase list and a prep plan by day. Change the guest count and everything follows.', body, None, "en")
             urls.append(u)
-        index.append(f'<div class="card"><h2 style="margin-top:0">{e(P["name"])}</h2><p class="note">{e(P["kind"])}, {len(lines)} dishes</p><p>{e(P["intro"])}</p><div class="gl">{"".join(f"<a href=/plan/{P[chr(115)+chr(108)+chr(117)+chr(103)]}-{g}-guests/>{g} guests</a>" for g in P["guests"])}</div></div>')
+        one = re.match(r".*?[.](?= |$)", P["intro"])[0]
+        index.append(f'<li><img src="/img/big/{PLAN_PIC.get(P["slug"], "cloche")}.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h2><a href="/plan/{P["slug"]}-{mid}-guests/" data-g="/plan/{P["slug"]}-{mid}-guests/">{e(P["name"])}</a></h2><p class="note">{len(lines)} dishes</p><p>{e(one)}</p>'
+                     f'<div class="gl">{"".join(f"""<a href="/plan/{P["slug"]}-{g}-guests/"><span class="vh">{e(P["name"])} for </span>{g}<span class="vh"> guests</span></a>""" for g in P["guests"])}</div></div></li>')
     page("/plan/", "Event planners: menus with quantities for 50 to 300 guests | Toquebook", "Banquet, buffet, canapé, conference and holiday menus from real tech cards, with portions, a purchase list and a prep plan for 50 to 300 guests.",
-         f'<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, kilos, a purchase list and a prep plan by day. Type your own guest count on any plan and every number follows.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{"".join(index)}</div>'
-         f'<div class="cta"><h2>Your own event</h2><p>Your menu and guest count, planned by a chef: from €290 an event.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a></div></div>', None, "en")
+         f'<p class="crumb"><a href="/recipes/">Tech cards</a></p><h1>Event planners</h1><p class="lead">How much to cook and buy for a wedding of 150, a buffet of 300 or a conference of 100: real menus from the library with portions, one purchase list and a prep plan by day.</p>'
+         f'<div class="plq np" hidden><label for="pg0"><b>Guests</b></label><input id="pg0" type="number" min="10" max="2000" inputmode="numeric" placeholder="120"><span class="note">Then pick the event: its plan opens for your number.</span></div><ul class="evs">{"".join(index)}</ul>'
+         f'<div class="cta"><h2>Your own event</h2><p>Your menu and guest count, planned by a chef: from €290 an event.</p><div class="acts"><a class="btn p" href="{kit_url}?k=2#enq">Plan my event</a></div></div><script src="/plan.js" defer></script>', None, "en")
     return ["/plan/"] + urls

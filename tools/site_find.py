@@ -4,8 +4,12 @@ q.json gets s = {lang: [[words typed, words on the cards], ...]}, more rows in x
 """
 import html, json, os, re, unicodedata
 
-# typed (regular expression, plain letters, a final s is allowed) : what the cards say; with = the typed words are replaced and read again
-EN = """lasagna:lasagne
+import site_look as LK
+
+# typed (regular expression, plain letters, a final s is allowed) : what the cards say; with = the typed words are replaced and read again,
+# with ! only these words count, whole: "easter" is not "Eastern", "app" is not "apple"
+EN = """budget|cheap|cheaper:cheap|cheaper
+lasagna:lasagne
 shrimp:prawn
 prawn:shrimp
 eggplant:aubergine
@@ -78,7 +82,8 @@ plant based|meatless:vegan|vegetarian
 gluten free|coeliac|celiac:gluten free|without gluten
 dairy free|lactose free|without dairy:dairy free|without dairy
 high protein|protein:protein
-low calorie|low carb|diet:light|400 kcal
+low calorie|diet:light|400 kcal
+low carb:low carb|keto
 xmas:christmas
 thanks ?giving:thanksgiving
 super ?bowl|game day:wings|nachos
@@ -87,7 +92,13 @@ cost|costing|price|pricing|margin:cost
 measure(?:ment)?|conversion|convert|converter:convert
 scale|scaling|multiply:scal
 temp|temperature:temperature
-defrost|thaw:thaw|defrost"""
+defrost|thaw:thaw|defrost
+easter:!easter
+valentines?(?: day)?:!valentine|valentines
+macarons?:!macaron|macarons
+(?:shopping|grocery) lists?|groceries:!shopping
+(?:the )?(?:download|install) (?:the )?app|apps?:!app
+what (?:to|should i|can i) (?:cook|eat|make)(?: tonight| today| for dinner)?|whats for dinner|dinner (?:tonight|ideas?):!whattocook"""
 
 ES = """lasana|lasagna:lasana|lasagna
 gambas?|camaron(?:es)?|langostino:gamba|langostino
@@ -100,7 +111,8 @@ mani|cacahuate|cacahuete:cacahuete
 remolacha|betabel:remolacha
 calabacin(?:es)?|zapallito:calabacin
 batata|boniato|camote:boniato|batata
-crema|nata:nata|crema
+barat[oa]s?|economic[oa]s?:barat
+crema:crema|nata
 manteca|mantequilla:mantequilla
 res|vacuno|ternera|vaca:ternera|vacuno|buey
 puerco|cerdo|chancho:cerdo
@@ -118,7 +130,12 @@ temperatura:temperatura
 hongo|seta|champinon(?:es)?:seta|champinon|hongo
 al horno:horno|asad
 haccp|appcc:haccp|appcc
-boda|banquete:boda|banquete"""
+boda|banquete:boda|banquete
+apio:!apio
+macarons?:!macaron|macarons
+que (?:cocinar|cenar|comer|hacer)(?: hoy| de cenar| de comer| para cenar)*|ideas para cenar:!whattocook
+lista de (?:la )?compra:!compra
+(?:descargar|instalar) (?:la )?app|apps?|aplicacion:!app"""
 
 DE = """r(?:u|ue)hrei(?:er)?:=scrambled egg
 spiegelei(?:er)?:=fried egg
@@ -198,7 +215,7 @@ br(?:u|ue)he|fond:stock
 brote?:bread
 brotchen|semmel:roll
 brezeln?:pretzel
-kuchen:cake
+kuchen:!cake|cakes|tart
 torte:torte|cake|gateau
 apfelstrudel:apple strudel
 apfel:apple
@@ -215,13 +232,16 @@ laktosefrei|milchfrei:dairy free|without dairy
 vegetarisch(?:e|es)?:vegetarian
 vegan(?:e|es)?:vegan
 weihnachten|weihnachts:christmas
-ostern|oster:easter
 silvester|neujahr:new year
 hochzeit:wedding
 g(?:a|ae)ste|personen|portionen:guest|person
 rechner:rechner
 tempereren|temperieren:temper
-einmachen|einlegen:pickl"""
+einmachen|einlegen:pickl
+einkaufsliste|einkaufszettel:!shopping
+was (?:koche|esse|kochen)(?: ich| wir)*(?: heute)?:!whattocook
+ostern|oster:!easter
+app herunterladen|apps?:!app"""
 
 # words people type for a page that its title does not have
 KEYS = {
@@ -229,7 +249,7 @@ KEYS = {
     "/tools/recipe-scaler/": "scale scaling multiply double halve portions servings convert batch",
     "/tools/trim-loss-calculator/": "waste trim loss peel yield order how much to buy",
     "/tools/cooking-yield-calculator/": "shrink weight loss raw cooked weight rice pasta meat",
-    "/tools/kitchen-unit-converter/": "convert conversion cups cup grams gram ounces oz ml millilitres litres tablespoon tablespoons tbsp teaspoon tsp pounds lb pint quart gallon fahrenheit celsius measurement volume weight butter flour sugar stick",
+    "/tools/kitchen-unit-converter/": "convert conversion cups cup grams gram ounces oz ml millilitres litres oven temperature gas mark tablespoon tablespoons tbsp teaspoon tsp pounds lb pint quart gallon fahrenheit celsius measurement volume weight butter flour sugar stick",
     "/tools/gastronorm-pan-calculator/": "gn hotel pan tray steam table size volume buffet",
     "/tools/brine-and-salt-calculator/": "cure curing gravlax wet dry chicken turkey pork salmon ham salinity",
     "/tools/meat-doneness-temperatures/": "core internal temperature temperatures thermometer steak beef lamb pork chicken turkey duck salmon fish rare medium well done safe cooked",
@@ -240,7 +260,10 @@ KEYS = {
     "/articles/core-temperatures-meat-poultry-fish/": "internal temperature thermometer steak beef lamb pork chicken turkey duck salmon rare medium well done",
     "/articles/cooling-cooked-food-safely/": "haccp fridge rice leftovers bacteria hours danger zone food safety",
     "/articles/brine-cure-salt-percentage/": "salmon gravlax ham pickle",
-    "/meal-prep/how-long-it-keeps/": "keep keeps store storage shelf life days leftovers chicken rice soup cooked freeze freezer fridge refrigerator expire",
+    "/meal-prep/": "shopping list grocery whattocook ideas supper", "/52-weeks/": "shopping list whattocook ideas",
+    "/es/meal-prep/": "lista de la compra whattocook ideas", "/es/52-semanas/": "lista de la compra whattocook ideas",
+    "/app/": "app download install android iphone google play free offline", "/es/app/": "app aplicacion descargar instalar android iphone gratis", "/de/app/": "app herunterladen installieren android iphone kostenlos",
+    "/meal-prep/how-long-it-keeps/": "reheat reheating warm keep keeps store storage shelf life days leftovers chicken rice soup cooked freeze freezer fridge refrigerator expire",
     "/glossary/": "terms words meaning what is dictionary french translation",
     "/search/": "allergen allergens allergy vegan vegetarian gluten free dairy nut calories kcal",
     "/plan/": "event party catering wedding menu quantities people guests",
@@ -250,7 +273,7 @@ KEYS = {
     "/templates/allergen-matrix/": "allergy chart allergens sheet",
     "/templates/fridge-freezer-temperature-log/": "haccp sheet record",
     "/templates/cooling-log/": "haccp sheet record",
-    "/templates/order-sheet/": "inventory stock list suppliers",
+    "/templates/order-sheet/": "shopping inventory stock list suppliers",
     "/templates/tech-card-template/": "recipe card spec sheet standard recipe",
     "/templates/": "excel pdf download free sheet",
     "/learn/": "course training lessons culinary school commis certificate test",
@@ -275,6 +298,10 @@ KEYS = {
 HOL_ES = {"christmas": "Navidad", "new-year": "Nochevieja y Año Nuevo", "easter": "Pascua", "valentines": "San Valentín", "halloween": "Halloween y Día de Muertos", "mothers-day": "Día de la Madre", "ramadan": "Ramadán", "thanksgiving": "Acción de Gracias",
           "summer-grill": "Barbacoa de verano", "lunar-new-year": "Año Nuevo Lunar", "mardi-gras": "Carnaval", "oktoberfest": "Oktoberfest"}
 
+POR_ES = {"beef": "Cuánta carne de vacuno", "bread": "Cuánto pan", "canapes": "Cuántos canapés", "cheese": "Cuánto queso", "chicken": "Cuánto pollo", "coffee": "Cuánto café", "dessert": "Cuánto postre", "fish": "Cuánto pescado", "fruit": "Cuánta fruta",
+          "lamb": "Cuánto cordero", "pasta": "Cuánta pasta", "pork": "Cuánto cerdo", "potatoes": "Cuántas patatas", "prawns": "Cuántas gambas", "rice": "Cuánto arroz", "salad": "Cuánta ensalada", "salmon": "Cuánto salmón", "sauce": "Cuánta salsa",
+          "soup": "Cuánta sopa", "vegetables": "Cuánta verdura", "wine": "Cuánto vino"}
+
 
 def table(text):
     return [list(r.rsplit(":", 1)) for r in text.strip().split("\n")]
@@ -285,8 +312,18 @@ def plain(name):  # the same as F.slug in tools/pass/find.js
     return re.sub("[^a-z0-9]+", "-", t).strip("-")
 
 
-def build(out, weeks, lessons):
-    """Runs after all pages are written. weeks = {set address: [week numbers]}, lessons = [(title, address, words)]."""
+def build(out, weeks, lessons, cards):
+    """Runs after all pages are written. weeks = {set address: [week numbers]}, lessons = [(title, address, words)],
+    cards = {address of a tech card: (its drawing, its place: the dishes people look for first)}."""
+    arts = {}
+    def art(u):  # the first drawing of a page; a lesson has its own
+        u, _, part = u.partition("#"); u = u.split("?")[0]
+        if part in LK.ART["lessons"]: return LK.ART["lessons"][part]
+        if u not in arts:
+            f = os.path.join(out, u.strip("/"), "index.html"); f = f if os.path.isfile(f) else os.path.join(out, u.strip("/") + ".html")
+            m = re.search(r'/img/(?:dish|tool|big)/([\w-]+)\.webp', open(f, encoding="utf-8").read().partition("<main")[2].partition("</main>")[0]) if os.path.isfile(f) else None
+            arts[u] = "" if not m else m[1] if "/tool/" not in m[0] else "t-" + m[1]
+        return arts[u]
     def h1(u):
         t = open(os.path.join(out, u.strip("/"), "index.html"), encoding="utf-8").read()
         return html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S).group(1))).strip()
@@ -304,12 +341,19 @@ def build(out, weeks, lessons):
     de = []
     for d, kind in (("werkzeuge", "Rechner"), ("artikel", "Artikel")): de += [[h1(u).split(": ")[0] if d == "werkzeuge" else h1(u), kind, u] for u in under("de/" + d)]
     de += [[h1(u), "Seite", u] for u in ("/de/glossar/", "/de/werkzeuge/", "/de/kuechenteams/", "/de/kochschulen/", "/de/ueber-den-autor/", "/de/app/")]
-    es = [[f"{t}: menú y fichas (EN)", "Menú festivo", f"/holidays/{k}/"] for k, t in HOL_ES.items()]
+    es = [[f"{t}: menú y fichas (EN)", "Menú festivo", f"/holidays/{k}/"] for k, t in HOL_ES.items()] + [[f"{t} por persona (EN)", "Cantidades", f"/portions/{k}-per-person/"] for k, t in POR_ES.items()]
     used = set()
     for fn, more, tabs in (("q.json", en, {"en": table(EN), "de": table(DE) + table(EN)}), ("q-es.json", es, {"es": table(ES)})):
         p = os.path.join(out, fn); j = json.load(open(p, encoding="utf-8"))
         j["x"] += more; j["s"] = tabs
         if fn == "q.json": j["de"] = de
+        # the dishes people ask for come first, and "i" picks the drawing of each row from the list "d"
+        j["r"].sort(key=lambda x: cards[j["p"] + x[2] + "/"][1])
+        names, seen = [], {}
+        def pic(k):
+            if k not in seen: seen[k] = len(names); names.append(k)
+            return seen[k]
+        for x in j["r"]: x.append(pic(cards[j["p"] + x[2] + "/"][0]))
         # nine addresses out of ten are the name and eight letters: only the letters travel, find.js puts the name back (a sixth of the file)
         for x in j["r"]:
             head, _, tail = x[2].rpartition("-")
@@ -318,6 +362,8 @@ def build(out, weeks, lessons):
             extra = [KEYS.get(x[2], "")] + [f"week {w} semana {w}" for w in weeks.get(x[2], [])]
             used.add(x[2]); extra = " ".join(filter(None, extra))
             if extra: x[3:] = [((x[3] + " ") if len(x) > 3 else "") + extra]
+            if art(x[2]): x[len(x):] = [""] * (4 - len(x)) + [pic(art(x[2]))]
+        j["d"] = names
         open(p, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
     gone = sorted(set(KEYS) - used)
     if gone: raise SystemExit(f"site_find.py KEYS: no such page in the search: {gone}")
