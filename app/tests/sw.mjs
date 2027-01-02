@@ -71,6 +71,15 @@ const pics = async (before) => {
 };
 await test("the first start saves the shared drawings, not those of single home dishes", async () => { const n = await pics(), no = DISH.filter((d) => !n.includes(d)); assert(DISH.length > 50 && !no.length, `${n.length} saved, missing: ${no}`); assert(!n.includes("goulash") && !n.includes("madras"), "home drawings saved at once"); });
 await test("an update keeps the drawings of the dishes this phone has shown", async () => { const n = await pics(async () => { await (await caches.open("cs3-old")).put("/img/dish/madras.webp", new Response("x")); }); assert(n.includes("madras") && !n.includes("goulash"), "kept: " + n.includes("madras")); });
+// A home cook gets the drawings of the home dishes with the recipes, quietly, once
+await test("at home the drawings of every home dish are saved for offline", async () => {
+  const c = await b.newContext(); await c.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|toquebook\.app/, (r) => r.abort());
+  await c.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); localStorage.setItem("cs-api", "http://localhost:1"); });
+  const q = await c.newPage(); await q.goto(URL0 + "#settings-offline"); await q.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
+  await q.click("button:has-text('Save all recipes now')");
+  const has = (u) => q.waitForFunction(async (x) => !!(await caches.match(x)), u, { timeout: 60000, polling: 500 });
+  await has("/r/breakfast.json"); await has("/img/dish/lasagne.webp"); await c.close();
+});
 await b.close(); srv.close();
 console.log(out.join("\n") + `\n\n${failed ? failed + " failed" : "all " + out.length + " passed"}`);
 process.exit(failed ? 1 : 0);

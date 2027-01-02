@@ -26,6 +26,7 @@
   import { saveOffline, autoOffline, autoOn, autoKey } from "../core/offline";
   let offAuto = $state(autoOn());
   import { tour } from "../core/tour.svelte";
+  import { who } from "../core/who.svelte";
   import { NEWS } from "../core/news.svelte";
   import { H } from "../core/haccp.svelte";
   import { seasonsOn, setSeasonsOn } from "../core/seasons";
@@ -116,7 +117,7 @@
     {:else}
     <p class="note">{tx("Tools, lessons and recipes you opened already work offline.")}</p>
     <label class="sw"><input type="checkbox" checked={offAuto} onchange={(e) => { offAuto = (e.target as HTMLInputElement).checked; try { localStorage.setItem(autoKey, offAuto ? "1" : "0"); } catch {} if (offAuto) autoOffline(); }} />
-      <span><b>{tx("Keep every recipe on this device")}</b><small>{tx("Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.")}</small></span></label>
+      <span><b>{tx("Keep every recipe on this device")}</b><small>{who.home ? tx("Saved quietly on Wi-Fi, about 5 MB with the drawings, updated when the library changes. Never on mobile data.") : tx("Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.")}</small></span></label>
     <div><Button icon="check" onclick={saveOffline}>{tx("Save all recipes now")}</Button></div>
     {/if}
   </section>{/if}

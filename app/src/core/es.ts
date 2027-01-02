@@ -1040,6 +1040,7 @@ export const ES: Record<string, string> = {
 "New tech cards are ready: they open the next time you start the app.": "Hay fichas técnicas nuevas: se abrirán la próxima vez que inicies la app.",
 "All tech cards are up to date.": "Todas las fichas técnicas están al día.",
 "Keep every recipe on this device": "Guardar todas las recetas en este dispositivo",
+"Saved quietly on Wi-Fi, about 5 MB with the drawings, updated when the library changes. Never on mobile data.": "Se guardan en silencio por Wi-Fi, unos 5 MB con los dibujos, y se actualizan cuando cambia la biblioteca. Nunca con datos móviles.",
 "Saved quietly on Wi-Fi, about 1.5 MB, updated when the library changes. Never on mobile data.": "Se guardan en silencio por Wi-Fi, unos 1,5 MB, y se actualizan cuando cambia la biblioteca. Nunca con datos móviles.",
 "Save all recipes now": "Guardar todas las recetas ahora",
 "Extra sections": "Secciones extra",
