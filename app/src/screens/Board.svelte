@@ -12,6 +12,8 @@
   import { ord, portions } from "../core/kitchen.svelte";
   import { byId } from "../core/catalog";
   import { toast } from "../core/ui.svelte";
+  import { day } from "../core/day.svelte";
+  import { plusDays } from "../core/year";
   import { undoable } from "../core/undo";
   import { router } from "../core/router.svelte";
   type Shared = { name: string; date: string; pax: number; reserve: number; lines: any[]; list: { id: string; t: string; p: number }[] };
@@ -19,13 +21,14 @@
   async function loadOrder() { try { shared = await api("GET", `/kitchens/${id}/order`); } catch {} }
   let { id, embed = false }: { id: string; embed?: boolean } = $props();
   type Task = { id: string; text: string; qty: string; who: string; done: number; by: string; at: number };
-  const iso = (k: number) => { const d = new Date(); d.setDate(d.getDate() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   let di = $state(0), tasks = $state<Task[]>([]), rev = $state(0), role = $state(""), name = $state(""), err = $state(""), loaded = $state(false), live = $state(true);
-  const d = $derived(iso(di));
+  const d = $derived(plusDays(day.v, di)); // a board on a kitchen tablet stays open overnight
   async function meta() { try { const j = await api("GET", "/kitchens/" + id); role = j.role; name = j.kitchen.name; } catch (e: any) { err = e?.code || "server"; } }
   async function poll(force = false) {
+    const at = d;
     try {
-      const j = await api("GET", `/kitchens/${id}/board?day=${d}${force ? "" : "&rev=" + rev}`); live = true;
+      const j = await api("GET", `/kitchens/${id}/board?day=${at}${force ? "" : "&rev=" + rev}`); live = true;
+      if (at !== d) return; // the answer for a day that is no longer on the screen
       if (!j.same) { tasks = j.tasks; rev = j.rev; if (orev !== j.rev) { orev = j.rev; loadOrder(); } } loaded = true;
     } catch (e: any) { live = false; if (e?.code !== "offline") err = e?.code || "server"; }
   }

@@ -19,7 +19,7 @@
   let tab = $state(0);
   const v = $derived(H.v);
   const hm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const when = (t: number) => (new Date(t).toDateString() === new Date().toDateString() ? tx("Today") + " " : fmtD(t) + " ") + hm(t);
+  const when = (t: number) => (new Date(t).toDateString() === new Date(now).toDateString() ? tx("Today") + " " : fmtD(t) + " ") + hm(t);
   /** A typed temperature in °C; a kitchen in the US types °F. */
   const num = (s: unknown) => { const n = parseFloat(String(s ?? "").replace(",", ".")); return isFinite(n) ? typed(n) : null; };
   let now = $state(Date.now()); $effect(() => { const iv = setInterval(() => (now = Date.now()), 30000); return () => clearInterval(iv); });
