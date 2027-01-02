@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t as tx, tf } from "../core/i18n.svelte";
+  import { t as tx, tf, tp } from "../core/i18n.svelte";
   // Kitchen mode: one screen for a shared kitchen. Prep board (live), house cards (versions, "read" by each cook), team and invite code.
   import Icon from "../ui/Icon.svelte";
   import { por } from "../core/util";
@@ -27,7 +27,7 @@
   }
   $effect(() => { if (cloud.signed) load(); });
   const canEdit = $derived(role === "owner" || role === "chef");
-  const invite = $derived(k?.code ? `Join our kitchen “${k.name}” in Toquebook: Settings → Account → Join with a code: ${k.code}` : "");
+  const invite = $derived(k?.code ? tf("Join our kitchen “{0}” in Toquebook: Settings → Account → Join with a code: {1}", k.name, k.code) : "");
   let arm = $state("");
   function confirm(x: string, f: () => void) { if (arm !== x) { arm = x; setTimeout(() => { if (arm === x) arm = ""; }, 3500); return; } arm = ""; f(); }
   async function setRole(uid: string, r: string) { if (await tryApi(() => api("PATCH", `/kitchens/${id}/members/${uid}`, { role: r }))) { toast.show(tx("Role changed")); load(); } }
@@ -70,7 +70,7 @@
     {:else if sec === 1}
     <section class="card pad st">
       <h2>{tx("House cards ·")} {recs.length}</h2>
-      {#if recs.length}<ul class="ms">{#each recs as r (r.id)}<li><span class="nm"><b>{r.name}{#if !r.read}<em class="new">{tx("New")}</em>{/if}</b><small>v{r.ver}{r.note ? " · " + r.note : ""}{r.by ? " · " + r.by : ""} · {por(r.data.N)}</small>
+      {#if recs.length}<ul class="ms">{#each recs as r (r.id)}<li><span class="nm"><b>{r.name}{#if !r.read}<em class="new">{tx("New")}</em>{/if}</b><small>v{r.ver}{r.note ? " · " + r.note : ""}{r.by ? " · " + r.by : ""} · {tp(por(r.data.N))}</small>
           {#if r.readBy}<small class="rd">{tx("Read")} {r.readBy.length}/{members.length}{r.readBy.length ? ": " + r.readBy.join(", ") : ""}</small>{/if}</span>
         <Button small kind={r.read ? undefined : "pri"} onclick={() => open(r)}>{r.read ? tx("Open") : tx("Read")}</Button>
         {#if canEdit}<button class="x" class:arm={arm === "r:" + r.id} aria-label={tf("Stop sharing {0}", r.name)} onclick={() => confirm("r:" + r.id, () => unshare(r.id))}>{#if arm === "r:" + r.id}{tx("Remove?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}</li>{/each}</ul>
@@ -82,7 +82,7 @@
     {:else}
     {#if k.code}<section class="card pad st">
       <h2>{tx("Invite your team")}</h2>
-      <div class="code"><b class="num">{k.code}</b><span class="acts"><Button small icon="copy" onclick={() => copyText(k!.code!, "Code copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Join our kitchen", invite)}>{tx("Share")}</Button></span></div>
+      <div class="code"><b class="num">{k.code}</b><span class="acts"><Button small icon="copy" onclick={() => copyText(k!.code!, "Code copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Join our kitchen"), invite)}>{tx("Share")}</Button></span></div>
       <p class="note">{tx("New people join as cooks. Cooks tick tasks and read recipes. Chefs also add tasks and share recipes.")}</p>
     </section>{/if}
     <section class="card pad st">

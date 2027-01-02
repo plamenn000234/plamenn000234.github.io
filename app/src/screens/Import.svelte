@@ -22,7 +22,7 @@
   let link = $state(""), linkErr = $state(""), getting = $state(false), web = $state<WebDraft | null>(null);
   async function get() {
     const url = link.trim(); if (!url || getting) return; getting = true; linkErr = ""; web = null;
-    try { const [r, home] = await Promise.all([api<WebRecipe>("POST", "/recipe", { url }), loadHome()]); web = toDraft(r, weigher(home)); }
+    try { const [r, home] = await Promise.all([api<WebRecipe>("POST", "/recipe", { url }), loadHome(true)]); web = toDraft(r, weigher(home)); }
     catch (e) { linkErr = tx(e instanceof ApiError && WHY[e.code] ? WHY[e.code] : "Something went wrong"); }
     getting = false;
   }

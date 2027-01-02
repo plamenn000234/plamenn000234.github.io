@@ -7,6 +7,7 @@
   import Button from "../ui/Button.svelte";
   import Empty from "../ui/Empty.svelte";
   import { ord, orderTick, tickOrder, clearTicks } from "../core/kitchen.svelte";
+  import { undoable } from "../core/undo";
   import { byId, D } from "../core/catalog";
   import { part, partOf, fmtG } from "../core/util";
   import { prepData, semiNeeds, prepPdf, labelsPdf, type PrepItem } from "../core/pdfs";
@@ -24,8 +25,7 @@
   const days = $derived(([-2, -1, 0] as Day[]).map((d) => ({ d, tasks: plan.filter((x) => x.day === d) })).filter((x) => x.tasks.length));
   const isY = (n: string) => /^(cooked )?yield/i.test(n);
   const left = $derived(plan.filter((x) => !orderTick("d" + x.k, x.g).done).length);
-  let arm = $state(false);
-  function clear() { if (!arm) { arm = true; setTimeout(() => (arm = false), 3500); return; } arm = false; clearTicks(true); }
+  function clear() { undoable("Ticks cleared", [ord], () => clearTicks(true)); }
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
 </script>
 {#snippet box(on: boolean)}<i class="ck" class:on aria-hidden="true">{#if on}<Icon name="check" size={16} />{/if}</i>{/snippet}
@@ -33,11 +33,11 @@
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   {#if !o.lines.length}
     <div class="sub-h"><div><h1>{tx("Prep plan")}</h1></div></div>
-    <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" onclick={pickDishes}>{tx("Pick dishes")}</Button></div></Empty>
+    <Empty art="prep" title={tx("The order is empty")}>{tx("Add dishes to an order first.")}<div class="ea"><Button kind="pri" onclick={pickDishes}>{tx("Pick dishes")}</Button></div></Empty>
   {:else}
     <div class="sub-h"><div><p class="eyebrow">{tx(o.name || "Order")} · {fmtDay(o.date) || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}%</p><h1>{tx("Prep plan")}</h1></div>
       <div class="acts"><Button icon="tool-label" onclick={() => makePdf("Labels_" + fileBase(o.name || "prep") + "_" + today() + ".pdf", labelsPdf)}>{tx("Labels")}</Button><Button kind="pri" icon="pdf" onclick={() => makePdf("Prep_List_" + base() + ".pdf", prepPdf)}>{tx("PDF")}</Button></div></div>
-    {#if plan.length && left < plan.length}<div class="pg" role="status"><i style:--w="{((plan.length - left) / plan.length) * 100}%"></i><span>{left ? tf("{0} of {1} tasks left", left, plan.length) : tx("The whole plan is done, chef.")}</span><button onclick={clear}>{tx(arm ? "Tap again to clear" : "Clear the ticks")}</button></div>{/if}
+    {#if plan.length && left < plan.length}<div class="pg" role="status"><i style:--w="{((plan.length - left) / plan.length) * 100}%"></i><span>{left ? tf("{0} of {1} tasks left", left, plan.length) : tx("The whole plan is done, chef.")}</span><button onclick={clear}>{tx("Clear the ticks")}</button></div>{/if}
     <div class="segw"><Seg options={["By day", "By dish"]} value={view} onchange={(i) => (view = i)} /></div>
     <p class="note">{view === 0 ? tx("When to make each part, from the tech cards: long brines, stocks and overnight sets move earlier, the last part is finished on the day. Move tasks to suit your kitchen.") : tx("Tap a line to tick it off. Labels print on an A4 sheet of 14 (99 × 38 mm), with the use-by date from the storage note.")}</p>
     {#if !P}

@@ -84,7 +84,10 @@
   .srch { flex: 1 1 220px; min-width: 0; max-width: 100%; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: var(--r-c); background: var(--sunk); color: var(--muted); }
   .srch input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 11px 0; font-size: 15px; outline: none; color: var(--ink); }
   .pr { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; }
-  .pr > span:first-child { display: grid; min-width: 0; } .pr b { font-weight: 500; font-size: 15px; } .pr small { font-size: 12px; color: var(--muted); }
+  .pr > span:first-child { display: grid; flex: 1; min-width: 0; } .in i:nth-of-type(2) { min-width: 30px; }
+  /* a phone: the name has the whole line, the numbers stand under each other on the next */
+  @media (max-width: 560px) { .pr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .pr > span:first-child { display: contents; } .pr b { grid-column: 1 / -1; } .pr small { align-self: center; } }
+  .pr b { font-weight: 500; font-size: 15px; } .pr small { font-size: 12px; color: var(--muted); }
   .in { display: flex; align-items: center; gap: 6px; flex: none; } .in i { font-style: normal; font-size: 13px; color: var(--muted); }
   .in input.pk { width: 64px; padding: 9px 8px; font-size: 14px; appearance: textfield; }
   .in input.pk::-webkit-inner-spin-button { display: none; }

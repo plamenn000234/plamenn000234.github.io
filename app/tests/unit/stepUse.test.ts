@@ -28,6 +28,17 @@ describe("the grams each step of cook mode shows", () => {
     const s = one([["Butter", 200], ["Leek", 50]], "Melt the butter.", "Finish with butter and leek.");
     expect(s[0].use[0].many).toBe(true); expect(s[1].use[1].many).toBe(false);
   });
+  it("half now and the rest later are two weights", () => {
+    const s = one([["Butter", 200], ["Leek", 50]], "Sweat the leek in half the butter.", "Whisk in the remaining butter."), b = (n: number) => s[n].use.find((x) => x.full === "Butter")!;
+    expect([b(0).q, b(0).many, b(1).q, b(1).many]).toEqual([100, false, 100, false]);
+  });
+  it("what was cut or browned before is not weighed again, but salt and butter may be added twice", () => {
+    const s = one([["Beef chuck", 2000], ["Salt", 20]], "Dice the beef; add salt.", "Simmer the beef, add salt.");
+    expect(s[0].use.find((x) => x.full === "Beef chuck")).toMatchObject({ q: 2000, many: false, from: -1 }); expect(s[1].use.find((x) => x.full === "Beef chuck")).toMatchObject({ from: 0 });
+    expect(s[1].use.find((x) => x.full === "Salt")).toMatchObject({ many: true, from: -1 });
+  });
+  it("the plating step does not ask to weigh the pot again", () => expect(names(one([["Beef chuck", 2000], ["Parsley", 10]], "Braise the beef.", "To serve: 200 g beef per plate, parsley on top.")[1].use)).toEqual(["Parsley"]));
+  it("sugar on the plate does not make the sugar of the dough \"in all\"", () => expect(one([["Sugar", 100]], "Whisk the sugar.", "To serve: dust with 1 g icing sugar.")[0].use[0].many).toBe(false));
   it("what no step names stands on the first step of its part", () => {
     const s = one([["Lentils", 500], ["Asafoetida", 1]], "Rinse the lentils.", "Boil.");
     expect(names(s[0].rest)).toEqual(["Asafoetida"]); expect(s[1].rest).toEqual([]);
@@ -56,7 +67,7 @@ describe("the grams each step of cook mode shows", () => {
     }
     console.info(`steps: ${all} ingredient lines, ${rest} named by no step`);
     expect(all).toBeGreaterThan(90000); expect(lost).toBe(0); expect(rest / all).toBeLessThan(0.03);
-  });
+  }, 30000); // the whole library, on a slow machine too
   it("does not lend the salt of one part to another part that has its own", () => {
     const u = cardUses([["FISH", [], [["Sea bass", 1600], ["Salt", 12]], ["Dry the fish; salt before cooking."]], ["ARTICHOKES", [], [["Artichokes", 500], ["Salt", 4]], ["Cook the artichokes until tender."]]] as Comp[]);
     expect(u[0][0].use.filter((x) => x.n === "Salt").map((x) => x.q)).toEqual([12]);

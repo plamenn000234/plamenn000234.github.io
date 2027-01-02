@@ -1,6 +1,7 @@
 // The cook's week (bb-week): saved on the device and synced like orders.
 import { Persisted, KEYS } from "./store.svelte";
-import { byId, detail, type Detail, type Recipe } from "./catalog";
+import { D, byId, detail, type Detail, type Recipe } from "./catalog";
+import { key } from "./util";
 import { asHome, iso, isOver, nextSunday, offset, okWeeks, suggestDays, weekTasks, type WeekDish, type WeekItem, type WeekPlan, type WeekTask } from "./week";
 import { SET_DAYS, loadHome, loc, shopping, type HomeData, type HomeDish, type HomeSet } from "./home";
 import { addLib } from "./libShop";
@@ -9,7 +10,7 @@ import { cookedYear, isSouth, mondayOf, plusDays } from "./year";
 import { favs, tally } from "./kitchen.svelte";
 import { liked, skipped } from "./diary";
 import { diary } from "./diary.svelte";
-import { lang } from "./i18n.svelte";
+import { lang, onLang } from "./i18n.svelte";
 import { track } from "./cloud.svelte";
 import { replan } from "./remind";
 import { lifeWeek, weekSteps } from "./life";
@@ -60,20 +61,35 @@ export const loved = () => [...favs.v, ...liked(diary.v)];
 export const south = new Persisted<boolean>(KEYS.south, isSouth());
 
 /** The ready sets and home recipes, once a screen or the week needs them. */
-class Home { d = $state.raw<HomeData | null>(null); failed = $state(false); async load() { try { return (this.d ||= await loadHome()); } catch (e) { this.failed = true; throw e; } }
+class Home { d = $state.raw<HomeData | null>(null); failed = $state(false); #es = false;
+  /** Loaded once; once more, with the Spanish texts, when the app is in Spanish. */
+  async load() { const es = lang.v === "es"; try { if (!this.d || (es && !this.#es)) { const d = await loadHome(es); if (!this.#es || es) this.d = d; this.#es ||= es; } return this.d!; } catch (e) { this.failed = true; throw e; } }
   /** The dishes are here, or will not come: what stands under them can be drawn without jumping down later. */
   get ready() { return !!this.d || this.failed; }
   bySlug(k: string) { const e = Object.entries(this.d?.r || {}).find(([, x]) => x.k === k), s = this.d?.sd[k]; return e ? { id: e[0], dish: e[1] } : s ? { id: "", dish: s } : null; } }
 export const home = new Home();
+onLang(() => { if (home.d) home.load().catch(() => {}); });
 if (wk.v.items.length) home.load().catch(() => {});
 
-/** Every home dish and side of the week with its portions: what the shopping list adds up. */
-export const homeParts = (): { dish: HomeDish; p: number }[] => weekDishes().flatMap(({ r, days, sd }) => { const p = days.length * wk.v.people, s = sd && home.d?.sd[sd]; return [...(r.home ? [{ dish: r.home, p }] : []), ...(s ? [{ dish: s, p }] : [])]; });
+type OfWeek = ReturnType<typeof weekDishes>[number];
+/** Every home dish and side with its portions: what the shopping list adds up. */
+export const homeParts = (l: OfWeek[] = weekDishes()): { dish: HomeDish; p: number }[] => l.flatMap(({ r, days, sd }) => { const p = days.length * wk.v.people, s = sd && home.d?.sd[sd]; return [...(r.home ? [{ dish: r.home, p }] : []), ...(s ? [{ dish: s, p }] : [])]; });
 /** The shopping of the week in one list: whole cans and onions, library cards counted the same way. `miss` = cards without product data. */
-export const weekShop = () => {
-  const hs = shopping(homeParts()), lib = tally(weekDishes().filter((x) => !x.r.home).map(({ r, days }) => ({ r, p: days.length * wk.v.people }))), items = lib.secs.flat();
+export const weekShop = (l: OfWeek[] = weekDishes()) => {
+  const hs = shopping(homeParts(l)), lib = tally(l.filter((x) => !x.r.home).map(({ r, days }) => ({ r, p: days.length * wk.v.people }))), items = lib.secs.flat();
   return { hs: items.length ? addLib(hs, items, home.d || { sets: [], r: {}, sd: {} }) : hs, miss: lib.miss };
 };
+/** Which dishes of the week need a product, by ShopLine.k: in the shop you see what you would miss without it. */
+export function neededFor(): Map<string, Recipe[]> {
+  const m = new Map<string, Recipe[]>(), l = weekDishes();
+  if (l.length > 1) for (const x of l) for (const e of weekShop([x]).hs.secs.flat()) for (const k of /hard cheese/.test(e.k) ? [e.k, "parmesan"] : [e.k]) m.set(k, [...(m.get(k) || []).filter((r) => r !== x.r), x.r]);
+  return m;
+}
+/** The shop section the recipes give to a product named like this, -1 = no recipe knows it. */
+export function knownSec(n: string): number {
+  const f = key(n); for (const h of [...Object.values(home.d?.r || {}), ...Object.values(home.d?.sd || {})]) for (const i of h.i) if (key(i[5]) === f || key(i[6] || "") === f) return i[4];
+  return D.products.find((p) => key(p[0]) === f)?.[1] ?? -1;
+}
 export const lineKey = (e: { id?: string; k: string }) => e.id || "h:" + e.k;
 /** Every line of that list with its amount, to see what a change adds. The keys are what wk.v.done keeps. */
 const amounts = () => { const m = new Map<string, number>(), { hs } = weekShop(); for (const e of hs.secs.flat()) m.set(lineKey(e), e.g || e.q); for (const n of wk.v.own || []) m.set("o:" + n, 1); return m; };

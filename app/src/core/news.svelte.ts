@@ -5,6 +5,11 @@ export interface News { id: string; date: string; items: [title: string, text: s
 // the iPhone app has no place in the share sheet of Safari yet
 const IOS = typeof document !== "undefined" && document.documentElement.classList.contains("ios-app");
 export const NEWS: News[] = [
+  { id: "2027-01-3.7", date: "January 2027", items: [
+    ["A drawing for every dish", "Each kind of dish, every collection, lesson and holiday now has its own engraving, large on the recipe page.", "#recipes"],
+    ["Search the way you speak", "Type goulash for 12 or soup 30 minutes. The search also opens tools, settings and other screens.", "#recipes"],
+    ["Undo instead of questions", "Removed a dish, a list or a folder by mistake? Tap Undo in the message at the bottom.", "#today"],
+  ] },
   { id: "2027-01-3.6", date: "January 2027", items: [
     ["Put recipes in folders", "Christmas menu, staff meal, Sundays: open a recipe, tap More, then Put in a folder. A folder prints as one card book.", "#recipes-fav"],
     ["Recipes from the web", IOS ? "Paste the address of a recipe page. Ingredients come in with their amounts, ready to scale." : "Paste the address of a recipe page, or share the page to Toquebook. Ingredients come in with their amounts, ready to scale.", "#import"],

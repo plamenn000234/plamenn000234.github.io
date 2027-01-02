@@ -9,7 +9,7 @@
   import { read, KEYS } from "../core/store.svelte";
   import type { Mine } from "../core/catalog";
   import { toast, copyText, shareText } from "../core/ui.svelte";
-  import { skillList } from "../core/learnProgress.svelte";
+  import { dayKey, skillList } from "../core/learnProgress.svelte";
   import { loadLearn } from "../core/learn";
   loadLearn().catch(() => {});
 
@@ -32,7 +32,7 @@
     const slug = toSlug(f.slug); if (slug.length < 3) { toast.show(tx("The link needs at least 3 letters or numbers")); return; }
     const cards = mine.filter((m) => pick.has(m.id)).map((m) => ({ name: m.name, N: m.N, ing: m.ing, steps: m.steps }));
     // signed skills from Learn station practice go with the certificates (same switch)
-    const skills = f.certs ? skillList().map((x) => ({ t: x.l.pr?.t || x.l.t, by: x.by, d: new Date(x.at).toISOString().slice(0, 10) })) : [];
+    const skills = f.certs ? skillList().map((x) => ({ t: x.l.pr?.t || x.l.t, by: x.by, d: dayKey(x.at) })) : [];
     try {
       await api("PUT", "/me/page", { ...f, slug, pub, cards, skills }); f.slug = slug; f.pub = pub; saved = true;
       toast.show(pub ? "Your chef page is public" : "Saved. The page is not public");

@@ -34,7 +34,7 @@
     { ts: [28, 34], fat: [0, 1], sug: [24, 30], msnf: [0, 0], pac: [270, 330], pod: [220, 270] },
   ];
   s.k ??= 0;
-  s.rows ??= [{ i: 0, g: 620 }, { i: 1, g: 150 }, { i: 2, g: 40 }, { i: 3, g: 140 }, { i: 4, g: 40 }, { i: 10, g: 5 }];
+  s.rows ??= [{ i: 0, g: 620 }, { i: 1, g: 150 }, { i: 2, g: 40 }, { i: 3, g: 145 }, { i: 4, g: 40 }, { i: 10, g: 5 }];
   const rows = $derived((s.rows as { i: number; g: number | "" }[]).filter((x) => +x.g > 0));
   const tot = $derived(rows.reduce((t, x) => t + (+x.g || 0), 0));
   const sum = (k: number) => rows.reduce((t, x) => t + ((+x.g || 0) * +I[x.i][k]) / 100, 0);
@@ -61,7 +61,7 @@
   <button class="add" onclick={() => s.rows.push({ i: 16, g: "" })}>+ {tx("Add a line")}</button>
 </div>
 <p class="note">{tx("Mix")}: <b>{f0(tot)} g</b></p>
-<ul class="bal">{#each out as [n, v, u, r]}{@const fl = flag(v, r)}<li class={fl}><span>{tx(n)}</span><b>{u ? f1(v) + " " + u : f0(v)}</b><small>{r[0]}–{r[1]}{u ? " " + u : ""} · {fl === "ok" ? tx("in range") : fl === "low" ? tx("low") : tx("high")}</small></li>{/each}</ul>
+<ul class="bal">{#each out as [n, v, u, r]}{@const fl = flag(v, r)}<li class={fl}><span>{tx(n)}</span><b>{u ? f1(v) + " " + u : f0(v)}</b><small>{r[0]}–{r[1]}{u ? " " + u : ""} · <em>{fl === "ok" ? tx("in range") : fl === "low" ? tx("low") : tx("high")}</em></small></li>{/each}</ul>
 <p class="note">{tx("PAC too low: the gelato sets hard; raise dextrose or invert sugar in place of some sucrose. PAC too high: soft and melting; use more sucrose or glucose powder. Ranges are for serving at about −11 to −13 °C from a display case. Pasteurise milk mixes at 85 °C (or 65 °C 30 min), cool to 4 °C within 90 min and age 4–12 h before churning.")}</p>
 <style>
   .rows { display: grid; gap: 10px; margin: 12px 0; }
@@ -73,6 +73,5 @@
   .bal li { display: grid; grid-template-columns: 1fr auto; padding: 10px 12px; border-radius: var(--r-s); background: var(--sunk); }
   .bal b { font: 700 18px var(--f-num); font-variant-numeric: tabular-nums; }
   .bal small { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; }
-  .bal li.low, .bal li.high { box-shadow: inset 3px 0 0 var(--warn); }
-  .bal li.ok { box-shadow: inset 3px 0 0 var(--ok); }
+  .bal em { font-style: normal; font-weight: 600; color: var(--warn); } .bal .ok em { color: var(--ok); }
 </style>

@@ -54,12 +54,12 @@ const saved = async (locale, before) => {
   await c.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); localStorage.setItem("cs-api", "http://localhost:1"); });
   const q = await c.newPage(); if (before) { await q.goto(URL0 + "ok.json"); await q.evaluate(before); }
   await q.goto(URL0); await q.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
-  const n = await q.evaluate(async () => { let n = 0; for (const k of await caches.keys()) if (k !== "cs3-old") n += (await (await caches.open(k)).keys()).filter((r) => /\/assets\/(es|esNames)-/.test(r.url)).length; return n; });
+  const n = await q.evaluate(async () => { let n = 0; for (const k of await caches.keys()) if (k !== "cs3-old") n += (await (await caches.open(k)).keys()).filter((r) => /\/assets\/(es|esNames|esSets)-/.test(r.url)).length; return n; });
   await c.close(); return n;
 };
 await test("an English phone does not download the Spanish words", async () => { const n = await saved("en-GB"); assert(n === 0, n + " saved"); });
-await test("a Spanish phone has them offline", async () => { const n = await saved("es-MX"); assert(n === 2, n + " saved"); });
-await test("an update keeps Spanish offline for a cook who switched to it", async () => { const n = await saved("en-GB", async () => { await (await caches.open("cs3-old")).put("/v3/assets/es-old.js", new Response("x")); }); assert(n === 2, n + " saved"); });
+await test("a Spanish phone has them offline", async () => { const n = await saved("es-MX"); assert(n === 3, n + " saved"); });
+await test("an update keeps Spanish offline for a cook who switched to it", async () => { const n = await saved("en-GB", async () => { await (await caches.open("cs3-old")).put("/v3/assets/es-old.js", new Response("x")); }); assert(n === 3, n + " saved"); });
 // The shared drawings are the DISH list of the app; the rest (3 MB) are saved when they are seen, not at the first start; an update keeps the seen ones
 const DISH = JSON.parse(readFileSync(new URL("../src/core/constants.ts", import.meta.url), "utf8").match(/export const DISH=(\[[^\]]*\])/)[1]);
 const pics = async (before) => {

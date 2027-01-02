@@ -2,16 +2,18 @@
   import { onDestroy } from "svelte";
   import { finds } from "../core/finds.svelte";
   import { t as tx, lang, nf, tf, pn, titles } from "../core/i18n.svelte";
-  import { enToEs } from "../core/plainSearch";
+  import { enToEs, looseNote } from "../core/plainSearch";
   import RecipeRow from "../ui/RecipeRow.svelte";
   import HomeHits from "../ui/HomeHits.svelte";
   import { who } from "../core/who.svelte";
+  import { home } from "../core/weekState.svelte";
   import Seg from "../ui/Seg.svelte";
   import Icon from "../ui/Icon.svelte";
   import Empty from "../ui/Empty.svelte";
   import Button from "../ui/Button.svelte";
   import { R, D, filtered, search, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, subsOf, subOf, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
   import { saveFile, today } from "../core/files";
+  import { undoable } from "../core/undo";
   import { toast } from "../core/ui.svelte";
   import { GROUPS, ALG, COURSES, MAINS, CUISINES, REPORT_TO } from "../core/constants";
   import { track } from "../core/cloud.svelte";
@@ -38,9 +40,9 @@
   const onlyFav = $derived(arg === "fav");
   // one of the cook's own folders (#folder-…)
   const own = $derived(arg.startsWith("f:") ? folders.v.find((f) => f.id === arg.slice(2)) : undefined), inOwn = $derived(arg.startsWith("f:"));
-  let making = $state(false), naming = $state<string | null>(null), arm = $state(false);
+  let making = $state(false), naming = $state<string | null>(null);
   const saveName = () => { if (own && naming !== null) nameFolder(own.id, naming); naming = null; };
-  function drop0() { if (!own) return; if (!arm) { arm = true; setTimeout(() => (arm = false), 3500); return; } dropFolder(own.id); arm = false; location.replace("#recipes-fav"); toast.show("Folder deleted, the recipes stay in the library"); }
+  function drop0() { if (!own) return; const id = own.id; undoable("Folder deleted, the recipes stay in the library", [folders], () => dropFolder(id)); location.replace("#recipes-fav"); }
   const haveMode = $derived(arg === "have");
   const useText = (h: { hit: number; miss: number }) => `${tx("Uses")} ${h.hit} ${tx("of")} ${pantry.v.length}` + (h.miss ? ` · ${h.miss} ${tx("more to get")}` : " · " + tx("nothing else to buy"));
   const onlyNew = $derived(arg === "new");
@@ -92,6 +94,9 @@
   const nFilters = $derived((diet ? 1 : 0) + free.size + (low ? 1 : 0) + (esOnly ? 1 : 0) + avoid.v.length);
   function toggleAlg(a: number) { const s = new Set(free); s.has(a) ? s.delete(a) : s.add(a); free = s; }
   // "Courses" collections repeat the dish types at the top of the screen: their cards stay, found by dish type and search
+  // at home the plain dishes stand above the cards: wait for them, so the list does not jump down under the finger
+  if (who.home) home.load().catch(() => {});
+  const hold = $derived(who.home && !!q.trim() && !onlyFav && coll < 0 && !home.ready);
   const groups = GROUPS.filter(([g]) => g !== "Courses").map(([g, names]) => [g, names.map((n) => D.folders.findIndex((f) => f[0] === n)).filter((i) => i >= 0)] as [string, number[]]);
 </script>
 <div class="page">
@@ -131,7 +136,7 @@
       {#each folders.v as f (f.id)}<a class="chip" class:on={own?.id === f.id} href="#folder-{f.id}">{f.n} <small>{f.ids.length}</small></a>{/each}
       <button class="chip" onclick={() => (making = true)}><Icon name="plus" size={14} />{tx("New folder")}</button>
     </div>
-    {#if own}<div class="acts mine" style="margin-top:12px">{#if naming !== null}<form class="rn" onsubmit={(e) => { e.preventDefault(); saveName(); }}><input aria-label={tx("Name")} bind:value={naming} maxlength="40" /><Button small kind="pri" icon="check">{tx("Save")}</Button></form>{:else}<Button small icon="edit" onclick={() => (naming = own.n)}>{tx("Rename")}</Button><Button small icon="trash" onclick={drop0}>{tx(arm ? "Tap again to delete" : "Delete folder")}</Button>{/if}</div>{/if}
+    {#if own}<div class="acts mine" style="margin-top:12px">{#if naming !== null}<form class="rn" onsubmit={(e) => { e.preventDefault(); saveName(); }}><input aria-label={tx("Name")} bind:value={naming} maxlength="40" /><Button small kind="pri" icon="check">{tx("Save")}</Button></form>{:else}<Button small icon="edit" onclick={() => (naming = own.n)}>{tx("Rename")}</Button><Button small icon="trash" onclick={drop0}>{tx("Delete folder")}</Button>{/if}</div>{/if}
   {/if}
   {#if making}<FolderSheet onclose={() => (making = false)} />{/if}
   {#if course >= 0}
@@ -169,7 +174,7 @@
     </div>
   {/if}
   {#if haveMode}
-    {#if !pantry.v.length}<Empty art="search" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
+    {#if !pantry.v.length}<Empty art="fridge" title={tx("Start with what is in the fridge")}>{tx("Add two or three products, for example chicken, cream and mushrooms.")}</Empty>
     {:else}
       {#if who.home}<HomeHits picks={pantry.v} note={useText} />{/if}
       <p class="count note">{nf(haves.length)} {tx(haves.length === 1 ? "recipe" : "recipes")} {tx("use your products")}</p>
@@ -178,19 +183,20 @@
         {#if haves.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{haves.length - shown})</Button></div>{/if}
       {:else}<Empty art="search" title={tx("No recipe uses these")}>{tx("Try fewer filters or another product.")}</Empty>{/if}
     {/if}
+  {:else if browsing && hold}<div class="skel" aria-hidden="true"></div>
   {:else if browsing}
     {#if who.home && q.trim() && !onlyFav && coll < 0}<HomeHits {q} alt={res.q} />{/if}
-    {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
+    {#if res.q !== null && list.length}<p class="note loose">{#if res.q}{tx(looseNote(q))} “{res.q}”.{:else}{tx("These dinners can be cooked ahead and keep for days.")}{/if}</p>{/if}
     {#if list.length}<p class="count note">{nf(list.length)} {tx(list.length === 1 ? "recipe" : "recipes")}{#if list.length && (onlyFav || own || coll >= 0) && !q.trim()}{" · "}<a class="bk" href={"#book-" + (own ? "f-" + own.id : onlyFav ? "fav" : coll === mineFolder() ? "mine" : "c-" + D.folders[coll][1] + (sub ? "?s=" + encodeURIComponent(sub) : ""))}>{tx("Card book PDF")}</a>{/if}</p>{/if}
     {#if list.length}
-      <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} place={place(r)} />{/each}</div>
+      <div class="list group">{#each list.slice(0, shown) as r (r.id)}<RecipeRow dense {r} place={place(r)} p={res.n} />{/each}</div>
       {#if list.length > shown}<div class="more"><Button onclick={() => (shown += 60)}>{tx("Show more (")}{list.length - shown})</Button></div>{/if}
     {:else if onlyFav && !favs.v.length}
-      <Empty art="fav" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
+      <Empty art="box" title={tx("No favourites yet")}>{tx("Tap the star on a recipe to keep it here.")}</Empty>
     {:else if inOwn && !own?.ids.length}
-      <Empty art="fav" title={tx("Nothing in this folder yet")}>{tx("Open a recipe and choose Put in a folder.")}</Empty>
+      <Empty art="box" title={tx("Nothing in this folder yet")}>{tx("Open a recipe and choose Put in a folder.")}</Empty>
     {:else if arg === "c:__mine" && !q.trim() && !R.some((r) => r.f === mineFolder())}
-      <Empty art="fav" title={tx("No recipes of your own yet")}>{tx("Write your first tech card, or bring your cards from Excel.")}</Empty>
+      <Empty art="box" title={tx("No recipes of your own yet")}>{tx("Write your first tech card, or bring your cards from Excel.")}</Empty>
       <div class="more"><a class="btn pri" href="#new"><Icon name="plus" size={16} /><span>{tx("New recipe")}</span></a></div>
     {:else}
       <Empty art="search" title={tx("Nothing found")}>{tx("Try another word or fewer filters.")}</Empty>
@@ -202,10 +208,10 @@
     <section class="sec"><div class="sec-h"><h2>{tx("What dish")}</h2></div>
       <div class="dish">{#each tiles as [i, n]}<a class="dt" href="#d-{COURSES[i][1]}"><img src={dishImg(COURSES[i][2])} alt="" width="88" height="88" loading="lazy" /><span><b>{tx(COURSES[i][0])}</b><small>{nf(n)}</small></span></a>{/each}</div>
     </section>
-    {#each groups as [g, ids]}
+    {#each groups as [g, ids]}{#if ids.some((i) => folderCount[i])}
       <section class="sec"><div class="sec-h"><h2>{tx(g)}</h2><small class="muted">{ids.length}</small></div>
         <div class="rack">{#each ids as i}<a class="coll" href="#c-{D.folders[i][1]}"><img src={dishImg(folderStyle(i)[1])} alt="" width="72" height="72" loading="lazy" /><span><b>{tx(D.folders[i][0])}</b><small>{folderCount[i]} {tx(folderCount[i] === 1 ? "recipe" : "recipes")}</small></span></a>{/each}</div>
-      </section>
+      </section>{/if}
     {/each}
     <section class="sec card pad off"><div><b>{tx("Use it without internet")}</b><p class="note">{tx("Save every recipe collection on this phone, so recipes open in a basement kitchen or on a plane.")}</p></div><Button icon="check" onclick={saveOffline}>{tx("Save all recipes")}</Button></section>
   {/if}
@@ -220,7 +226,7 @@
   .sg button { width: 100%; text-align: left; border: 0; background: none; padding: 11px 12px; border-radius: var(--r-s); font-size: 15px; color: var(--ink); }
   .sg .any { display: flex; justify-content: space-between; font-weight: 600; } .sg .any small { color: var(--muted); font-weight: 400; }
   .sg button:hover, .sg button:focus-visible { background: var(--sunk); }
-  .loose { margin-bottom: 14px; }
+  .loose { margin-bottom: 14px; } .skel { height: 320px; margin-top: 16px; border-radius: var(--r); background: var(--sunk); }
   .have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .hc { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 8px 10px 8px 14px; border-radius: var(--r-c); background: var(--pri); color: var(--pri-ink); font-size: 13.5px; font-weight: 500; }
   .av .hc { background: var(--accent-soft); color: var(--accent); }
@@ -255,7 +261,7 @@
   .tags::-webkit-scrollbar { display: none; }
   .tags .chip { border: 0; } .tags small { color: var(--muted); font-weight: 400; } .tags .on small { color: inherit; opacity: .75; }
   /* the dish drawings stand on the steel, no boxes */
-  .dish { display: grid; gap: 20px 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .dish { display: grid; gap: 20px 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } @media (min-width: 900px) { .dish { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .dt { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; color: var(--ink); transition: transform .15s var(--ease); }
   .dt:active { transform: scale(.97); }
   .dt img { width: 88px; height: 88px; object-fit: contain;  flex: none; filter: var(--dish-f); }

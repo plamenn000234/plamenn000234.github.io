@@ -5,7 +5,7 @@ import { APP } from "./move";
 import { Persisted, KEYS } from "./store.svelte";
 import { LD, allQs, modQs, type Module, type Q, type Level, type Lesson } from "./learn";
 import { R, type Recipe } from "./catalog";
-import { fold } from "./util";
+import { dayKeyIn, fold, localDay } from "./util";
 import { pdfDoc, pdfSafe } from "./files";
 import { beforeDaily, afterDaily, act, G } from "./game.svelte";
 
@@ -41,15 +41,15 @@ export const passed = (id: string) => !!LP.v.quiz[id]?.pass;
 
 /* ---------- card of the day ---------- */
 export function dailyPick() {
-  const n = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / DAY);
+  const n = localDay();
   const Q = allQs(), Ls = LD.mods.flatMap((m) => m.L.filter((l) => l.k).map((l) => [m, l] as const));
   return { q: Q[(n * 7919) % Q.length], f: Ls[(n * 104729) % Ls.length] };
 }
-export function streakNow() { const t = dayKey(), y = dayKey(Date.now() - DAY), s = LP.v.streak; return s.last === t || s.last === y ? s.n : 0; }
+export function streakNow() { const t = dayKey(), y = dayKeyIn(-1), s = LP.v.streak; return s.last === t || s.last === y ? s.n : 0; }
 export function answerDaily(j: number) {
   const { q }: { q: Q } = dailyPick(), today = dayKey(), v = LP.v; if (v.daily && v.daily.d === today) return;
   v.daily = { d: today, a: j }; beforeDaily();
-  v.streak = { last: today, n: (v.streak.last === dayKey(Date.now() - DAY) ? v.streak.n : 0) + 1 };
+  v.streak = { last: today, n: (v.streak.last === dayKeyIn(-1) ? v.streak.n : 0) + 1 };
   if (j !== q.x[2]) addMiss(q.k); else delete v.miss[q.k];
   afterDaily();
 }
@@ -147,7 +147,7 @@ export function takeTask(view: "lesson" | "quiz", id: string, q: URLSearchParams
   LP.v.tasks[(view === "quiz" ? "q:" : "l:") + id] = { by, due: /^\d{4}-\d\d-\d\d$/.test(due) ? due : "", at: Date.now() }; LP.save(); return by;
 }
 export function taskLink(k: string, by: string, days: number) {
-  const due = days ? dayKey(Date.now() + days * DAY) : "", t = taskTitle(k) || "";
+  const due = days ? dayKeyIn(days) : "", t = taskTitle(k) || "";
   const link = SITE + taskHref(k) + "?by=" + encodeURIComponent(by) + (due ? "&due=" + due : "");
   const q = k[0] === "q";
   return tf(q ? "{0} asks you to pass the test “{1}” in Toquebook." : "{0} asks you to read the lesson “{1}” in Toquebook.", by, t.replace(/^\w+ · /, "")) + (due ? " " + tf("Due: {0}.", dueTxt(due)) : "") + "\n" + (q ? tx("When you pass, tap “Send certificate” and send it back.") : tf("When you finish, tap “Tell {0}” and send it back.", by)) + "\n" + link;

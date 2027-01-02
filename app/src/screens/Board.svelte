@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fmtDay } from "../core/files";
-  import { t as tx, tf, rt } from "../core/i18n.svelte";
+  import { t as tx, tf, tp, rt } from "../core/i18n.svelte";
   // Live prep board of a shared kitchen. Chefs add tasks, everyone ticks them; the screen asks the server
   // for changes every few seconds while it is open, so the whole team sees the same board.
   import Icon from "../ui/Icon.svelte";
@@ -12,6 +12,7 @@
   import { ord, portions } from "../core/kitchen.svelte";
   import { byId } from "../core/catalog";
   import { toast } from "../core/ui.svelte";
+  import { undoable } from "../core/undo";
   import { router } from "../core/router.svelte";
   type Shared = { name: string; date: string; pax: number; reserve: number; lines: any[]; list: { id: string; t: string; p: number }[] };
   let shared = $state<{ order: Shared | null; by?: string; at?: number }>({ order: null }), orev = -1;
@@ -46,7 +47,7 @@
     if (await tryApi(() => api("POST", `/kitchens/${id}/board`, { day: d, ...nt }))) { nt = { text: "", qty: "", who: nt.who }; poll(true); }
   }
   async function fromOrder() {
-    const list = ord.v.lines.map((l) => { const r = byId.get(l.id); return r ? { text: rt(r), qty: wholeP(portions(l)) + " portions" } : null; }).filter(Boolean);
+    const list = ord.v.lines.map((l) => { const r = byId.get(l.id); return r ? { text: rt(r), qty: tp(por(wholeP(portions(l)))) } : null; }).filter(Boolean);
     if (!list.length) { toast.show(tx("No tickets yet: the order is empty")); return; }
     const j = await tryApi(() => api("POST", `/kitchens/${id}/board`, { day: d, tasks: list }));
     if (j) { toast.show(tf("{0} dishes added to the board", j.added.length)); poll(true); }
@@ -57,11 +58,11 @@
     const data = { name: o.name, date: o.date, pax: o.pax, reserve: o.reserve, lines: JSON.parse(JSON.stringify(o.lines)), list };
     if (await tryApi(() => api("PUT", `/kitchens/${id}/order`, { data }))) { toast.show(tx("The brigade sees this order now")); poll(true); }
   }
-  let armO = $state(false);
   function useOrder() {
     const s = shared.order; if (!s) return;
-    if (ord.v.lines.length && !armO) { armO = true; setTimeout(() => (armO = false), 3500); return; }
-    armO = false; ord.set({ name: s.name, date: s.date, pax: s.pax, reserve: s.reserve, lines: s.lines, sid: null }); toast.show(tx("It is your current order now")); router.go("#kitchen");
+    const go = () => ord.set({ name: s.name, date: s.date, pax: s.pax, reserve: s.reserve, lines: s.lines, sid: null }), m = "It is your current order now";
+    if (ord.v.lines.length) undoable(m, [ord], go); else { go(); toast.show(m); }
+    router.go("#kitchen");
   }
   let arm = $state("");
   async function del(t: Task) {
@@ -76,18 +77,18 @@
   {:else if err}<Empty title={tx(err === "no_kitchen" ? "You are not in this kitchen" : "Could not open the board")}><div class="ea"><Button onclick={() => { err = ""; meta(); poll(true); }}>{tx("Try again")}</Button></div></Empty>
   {:else}
     {#if !embed}<div class="head"><p class="eyebrow">{name} · <span class:off={!live}>{tx(live ? "live" : "offline, showing the last state")}</span></p><h1>{tx("Prep board")}</h1></div>{:else if !live}<p class="note off">{tx("Offline, showing the last state")}</p>{/if}
-    <div class="bar"><Seg options={["Today", "Tomorrow"]} bind:value={di} /><span class="note">{loaded ? (tasks.length ? left + " of " + tasks.length + " left" : "") : "Loading…"}</span></div>
+    <div class="bar"><Seg options={["Today", "Tomorrow"]} bind:value={di} /><span class="note">{loaded ? (tasks.length ? tf("{0} of {1} left", left, tasks.length) : "") : tx("Loading…")}</span></div>
     {#if loaded && !tasks.length}<p class="note emp">{tx(canEdit ? "No tasks yet. Add them below, or take the dishes from the current order." : "No tasks yet. Your chef adds them here.")}</p>{/if}
     {#if tasks.length}<ul class="tl card">{#each tasks as t (t.id)}
       <li class:done={!!t.done}>
         <button class="ck" role="checkbox" aria-checked={!!t.done} aria-label={t.text} onclick={() => tick(t)}>{#if t.done}<Icon name="check" size={16} />{/if}</button>
-        <span class="tx"><b>{t.text}</b><small>{[t.qty, t.who ? "→ " + t.who : "", t.done && t.by ? "done by " + t.by + " " + hm(t.at) : ""].filter(Boolean).join(" · ")}</small></span>
+        <span class="tx"><b>{t.text}</b><small>{[t.qty, t.who ? "→ " + t.who : "", t.done && t.by ? tf("done by {0} {1}", t.by, hm(t.at)) : ""].filter(Boolean).join(" · ")}</small></span>
         {#if canEdit}<button class="x" class:arm={arm === t.id} aria-label={tf("Delete {0}", t.text)} onclick={() => del(t)}>{#if arm === t.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button>{/if}
       </li>{/each}</ul>{/if}
     <section class="card pad so">
-      <div class="soh"><b>{tx("Order for the brigade")}</b>{#if shared.order}<small>{shared.order.name || "Order"}{shared.order.date ? " · " + fmtDay(shared.order.date) : ""} {tx("· from")} {shared.by}</small>{/if}</div>
-      {#if shared.order}<ul class="ol">{#each shared.order.list as x (x.id)}<li><a href="#r-{x.id}">{x.t}</a><b class="num">{por(x.p)}</b></li>{/each}</ul>
-        <div class="acts"><Button onclick={useOrder}>{tx(armO ? "Tap again: replace my order" : "Use as my order")}</Button>{#if canEdit && ord.v.lines.length}<Button icon="share" onclick={shareOrder}>{tx("Share my current order instead")}</Button>{/if}</div>
+      <div class="soh"><b>{tx("Order for the brigade")}</b>{#if shared.order}<small>{shared.order.name || tx("Order")}{shared.order.date ? " · " + fmtDay(shared.order.date) : ""} {tx("· from")} {shared.by}</small>{/if}</div>
+      {#if shared.order}<ul class="ol">{#each shared.order.list as x (x.id)}<li><a href="#r-{x.id}">{x.t}</a><b class="num">{tp(por(x.p))}</b></li>{/each}</ul>
+        <div class="acts"><Button onclick={useOrder}>{tx("Use as my order")}</Button>{#if canEdit && ord.v.lines.length}<Button icon="share" onclick={shareOrder}>{tx("Share my current order instead")}</Button>{/if}</div>
       {:else}<p class="note">{tx(canEdit ? "Share your current order and every cook sees the dishes and portions." : "Your chef has not shared an order yet.")}</p>
         {#if canEdit && ord.v.lines.length}<div class="acts"><Button kind="pri" icon="share" onclick={shareOrder}>{tx("Share my current order")}</Button></div>{/if}{/if}
     </section>
