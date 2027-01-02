@@ -61,7 +61,7 @@
     // Two shelves of the pass with the dishes of the library; one goes left, the other goes right
     const UP = ["paella", "nigiri", "croissant", "lasagna", "pho", "berrycheesecake", "taco", "biryani", "burger", "lobster", "pavlova", "vegramen", "pizza", "chocolatecake"], LO = ["lambleg", "macarons", "khachapuri", "greeksalad", "carvedduck", "waffle", "fishandchips", "bibimbap", "roastchicken", "dumpling", "strudel", "mussels", "curryramen", "birthdaycake"];
     const row = (names, top) => $(`<div class="hang" style="top:${top}px"><div class="run" style="position:absolute;left:0;bottom:0;width:0;height:0">${names.map((a, i) => `<img class="dish" style="width:310px;height:310px;left:${i * 322}px" src="../site-data/card-art/${a}.webp">`).join("")}</div><div class="rail"></div></div>`);
-    const h = $(`<div class="txt" style="top:70px;width:1700px"><h1 style="font-size:176px">${lines(L(["8,900+ recipes"], ["Más de 8.900 recetas"]))}</h1></div>`), a = row(UP, 628), c = row(LO, 1020);
+    const h = $(`<div class="txt" style="top:70px;width:1700px"><h1 style="font-size:176px">${lines(L(["9,100+ recipes"], ["Más de 9.100 recetas"]))}</h1></div>`), a = row(UP, 628), c = row(LO, 1020);
     for (const x of [a, c]) x.querySelector(".run").style.bottom = "22px";
     window.seek = (t) => { rise([...h.querySelectorAll(".ln > span")], t, .05); const d = t * 250; a.querySelector(".run").style.transform = `translateX(${-60 - d}px)`; c.querySelector(".run").style.transform = `translateX(${-60 - 7 * 322 + d}px)`; };
   } else {
