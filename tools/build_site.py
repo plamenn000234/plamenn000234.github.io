@@ -641,7 +641,7 @@ CGROUP = {'Breakfast': 'dish', 'Brunch & Eggs': 'dish', 'Starters': 'dish', 'Sou
 CG_NAMES = [("dish", "By dish", "Por plato"), ("cuisine", "Cuisines of the world", "Cocinas del mundo"), ("event", "Banquets, events and service styles", "Banquetes, eventos y servicio"),
             ("pastry", "Pastry, bakery and bread", "Pastelería, bollería y pan"), ("craft", "Kitchen craft", "Técnica de cocina"), ("diet", "Diets", "Dietas"), ("drink", "Drinks", "Bebidas"), ("more", "More", "Más")]
 FEATURED = ["plated-banquet-wedding", "buffet", "canapes", "modern-fine-dining", "french", "italian", "p-tisserie-boutique", "garde-manger-charcuterie", "festive-holidays", "bakery-bread", "breakfast", "sauces"]
-CG_TOP = {"en": "Most used", "es": "Las más usadas"}
+CG_TOP = {"en": "Most used", "es": "Con más fichas en español"}
 CARDW = {"en": ("Share", "Link copied", "Jump to", "Fewer portions", "More portions"), "es": ("Compartir", "Enlace copiado", "Ir a", "Menos raciones", "Más raciones"), "de": ("Teilen", "Link kopiert", "Springen zu", "Weniger Portionen", "Mehr Portionen")}
 def lean_yield(yl, n):
     """Drop "10 plates", "10 × 400 g" and "× 400 g = 4000 g" from the front of "Portion: 400 g": the card already says 10 portions."""
@@ -1387,6 +1387,9 @@ def main():
         # 102 collections A–Z gave no place to start: the most used first, then by kind
         byc = {re.search(r'href="(?:/es)?/c/([^/]+)/', c).group(1): c for c in cl}
         top = [byc[csl[x]] for x in FEATURED if csl.get(x) in byc][:6]
+        if lang == "es":  # a third of the collections have one to three cards in Spanish: the fullest come first
+            full = lambda c: -int(re.search(r"<small>([\d.,]+)", c).group(1).replace(".", "").replace(",", ""))
+            cl = sorted(cl, key=full); top = cl[:6]
         by = {}
         for c in cl: by.setdefault(CGROUP.get(CARD_F[c], "more"), []).append(c)
         out_ = f'<h2 class="cgh">{CG_TOP[lang]}</h2><div class="grid cgrid big">{"".join(top)}</div><nav class="jump ixj" aria-label="{CG_TOP[lang]}">' + "".join(f'<a href="#g-{k}">{en_ if lang == "en" else es_}</a>' for k, en_, es_ in CG_NAMES if by.get(k)) + '</nav><div class="lbc ix">'
