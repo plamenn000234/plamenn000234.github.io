@@ -350,6 +350,7 @@ T = [
     (r"^chipolatas?", 14, 25, 6, [1], 0),
     (r"^crab apples?", 0.4, 0.3, 20, [], 2),
     (r"^damsons?", 0.5, 0, 10, [], 2),
+    (r"^kangaroo", 22, 1.5, 0, [], 0),
     (r"^venison|^wild boar|^hare\b", 21, 4, 0, [], 0),
     (r"^cavolo nero", 3, 0.7, 5, [], 2),
     (r"^redcurrant jelly|^rowan jelly|^crab apple jelly", 0.2, 0, 65, [], 2),
@@ -679,7 +680,7 @@ T = [
     (r"baking soda|bicarbonate|baking powder", 0, 0, 25, [], 2),
     (r"^yeast|dry yeast|dried yeast|fresh yeast", 40, 7, 18, [], 2),
     (r"gelatin", 86, 0, 0, [], 0),
-    (r"black pepper|white pepper|mixed spice|baharat|banga spice|beletete|berbere|mitmita|bouillon powder|curry leaves|hibiscus|locust bean|\biru\b|advieh|ras el hanout|bzar|hawaij|curry powder|mahlab|\bginger\b(?! ?bread| biscuit)|pul biber|nigella|peppercorn|allspice|cumin|coriander seed|caraway|fenugreek|savory|sharena|chubritsa|oregano, dried|thyme, dried|bay lea|cloves|nutmeg|cinnamon|star anise|anise seed|aniseed|cardamom|paprika|chilli flakes|chili flakes|cayenne|turmeric|mint, dried|dried mint|fennel seed|mustard seed|\bmace\b|ginger, ground|ground ginger|juniper|quatre [ée]pices|sumac|saffron", 12, 10, 45, [], 2),
+    (r"black pepper|white pepper|pepperberry|mixed spice|baharat|banga spice|beletete|berbere|mitmita|bouillon powder|curry leaves|hibiscus|locust bean|\biru\b|advieh|ras el hanout|bzar|hawaij|curry powder|mahlab|\bginger\b(?! ?bread| biscuit)|pul biber|nigella|peppercorn|allspice|cumin|coriander seed|caraway|fenugreek|savory|sharena|chubritsa|oregano, dried|thyme, dried|bay lea|cloves|nutmeg|cinnamon|star anise|anise seed|aniseed|cardamom|paprika|chilli flakes|chili flakes|cayenne|turmeric|mint, dried|dried mint|fennel seed|mustard seed|\bmace\b|ginger, ground|ground ginger|juniper|quatre [ée]pices|sumac|saffron", 12, 10, 45, [], 2),
     (r"vanilla", 0, 0, 13, [], 2),
     # ---- herbs / greens ----
     (r"\b(?:parsley|dill|coriander|cilantro|mint|basil|chives|lovage|borage|chervil|burnet|tarragon|thyme|rosemary|sage|marjoram|oregano|devesil)\b", 3, 0.6, 6, [], 2),

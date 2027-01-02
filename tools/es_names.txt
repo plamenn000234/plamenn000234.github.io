@@ -1903,3 +1903,20 @@ Coleslaw | Ensalada de col
 Aioli | Alioli
 Radicchio di Treviso | Radicchio de Treviso
 Edam | Queso edam
+Gouda | Queso gouda
+Beef, boiled | Ternera cocida
+Cocktail onions | Cebollitas en vinagre
+Peas, cooked | Guisantes cocidos
+Chicken thighs, minced | Contramuslo de pollo picado
+Candied ginger | Jengibre confitado
+Sugar, for the top | Azúcar para espolvorear
+Dougan (pressed tofu) | Dougan (tofu prensado)
+Red beans, cooked, sweet | Judías rojas cocidas, dulces
+White bread, unsliced | Pan blanco sin cortar
+Kangaroo loin fillet | Lomo de canguro
+Macadamia oil | Aceite de macadamia
+Tasmanian pepperberry, ground | Pimienta de Tasmania molida
+Beef stock, reduced | Caldo de ternera reducido
+Wonton wrappers, thick | Obleas de wonton gruesas
+Soy sauce, to serve | Salsa de soja para servir
+White sandwich bread, crust off | Pan de molde blanco sin corteza
