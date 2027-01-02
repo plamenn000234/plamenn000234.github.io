@@ -36,7 +36,7 @@
 + Boiled potatoes and green beans | Patatas cocidas y judías verdes
 
 === lohikeitto | 3aaf133f | lohikeitto | Finnish salmon soup with dill | Sopa finlandesa de salmón con eneldo
-400 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon
+400 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet, farmed
 450 | 3 | 3 | Waxy potatoes | Patatas de carne firme | potato
 150 | 1 | 3 | Leek | Puerro | leek
 80 | 1 | 3 | Carrot | Zanahoria

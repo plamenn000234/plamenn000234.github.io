@@ -43,7 +43,7 @@
 
 === fishpie | 00169985 | fishpie | Fish pie with cheddar mash | Pastel de pescado con puré y cheddar
 400 | | 1 | Hake or cod fillet, skinless | Filete de merluza o bacalao sin piel | hake fillet
-300 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+300 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet, farmed
 500 | 500 ml | 2 | Milk | Leche | milk
 160 | 1 large | 3 | Leek, cleaned | Puerro limpio | leek
 80 | | 3 | Frozen peas | Guisantes congelados | peas

@@ -221,7 +221,7 @@ Katsuobushi | Katsuobushi
 Candlenuts | Nueces de la India (kemiri)
 Coconut, grated, fresh | Coco fresco rallado
 Pork & beef mince | Carne picada de cerdo y ternera
-Quark | Quark
+Quark | Queso quark
 Asafoetida (hing), compounded | Asafétida (hing) compuesta
 Skyr | Skyr
 Stock cube | Pastilla de caldo
@@ -1305,7 +1305,7 @@ Telemea (sheep cheese) | Telemea (queso de oveja)
 Chicken hearts | Corazones de pollo
 Sulguni | Sulguni
 Pike-perch fillets | Filetes de lucioperca
-Edam | Edam
+Edam | Queso edam
 Redcurrants | Grosellas rojas
 Gurnard fillets | Filetes de rubio
 Pork, minced | Cerdo picado
@@ -1705,3 +1705,291 @@ Borș (fermented wheat bran juice) | Borș (jugo fermentado de salvado de trigo)
 Plum jam, firm | Mermelada de ciruela firme
 Mung beans, peeled, dried | Judías mungo peladas secas
 Chicken pieces, bone in | Trozos de pollo con hueso
+Injera | Injera
+White maize meal | Harina de maíz blanca
+Date syrup | Sirope de dátil
+Water, warm (35 °C) | Agua templada (35 °C)
+Suckling pig, oven-ready, bone-in | Cochinillo listo para hornear, con hueso
+Marsala wine | Vino de Marsala
+Rabbit, jointed, bone-in | Conejo troceado, con hueso
+Small bread rolls (40 g) | Panecillos (40 g)
+Prawn paste (hae ko) | Pasta de gambas (hae ko)
+Jicama | Jícama
+Gherkins, sliced | Pepinillos, en rodajas
+Aubergine, whole | Berenjena entera
+Chilli, fresh, chopped | Guindilla fresca, picada
+First dough | Primera masa
+Eggs, large (10 pcs) | Huevos grandes (10 uds.)
+Pickled mustard seeds | Semillas de mostaza encurtidas
+Onion, small dice | Cebolla, en dados pequeños
+Carrot, small dice | Zanahoria, en dados pequeños
+Celery, small dice | Apio, en dados pequeños
+Egg noodles, dry | Fideos de huevo secos
+Pitta breads | Panes de pita
+Yoghurt 10%, thick | Yogur 10 %, espeso
+Garlic, crushed in skin | Ajo machacado con piel
+Rosemary or thyme, fresh | Romero o tomillo fresco
+Saffron risotto base | Base de risotto de azafrán
+Veal topside (girello) | Redondo de ternera (girello)
+Caper berries | Alcaparrones
+Gravy | Salsa
+Chicken tikka | Tikka de pollo
+Teriyaki | Teriyaki
+Veal shank, ossobuco cut | Jarrete de ternera, corte ossobuco
+Tarragon leaves, chopped | Hojas de estragón, picadas
+Clarified butter, warm | Mantequilla clarificada, templada
+Sunflower oil, refined | Aceite de girasol refinado
+Black pepper, fresh | Pimienta negra recién molida
+Passata / tomato purée | Passata / puré de tomate
+Beef mince 20% | Carne picada de ternera 20 %
+Mozzarella, 1 cm dice | Mozzarella, en dados de 1 cm
+Eggs, whole, beaten | Huevos enteros, batidos
+Tomato sauce, hot | Salsa de tomate caliente
+Buffalo mozzarella | Mozzarella de búfala
+Balsamic glaze | Glaseado balsámico
+Stale bread (ciabatta) | Pan duro (ciabatta)
+Cold water (soaking) | Agua fría (remojo)
+Veal topside, trimmed | Tapa de ternera, limpia
+Mayonnaise, pasteurised | Mayonesa pasteurizada
+Poaching liquid | Líquido de cocción
+Courgette, diced | Calabacín, en dados
+Potato, diced | Patata, en dados
+Cannellini, cooked | Alubias cannellini, cocidas
+Spinach, chopped | Espinacas, picadas
+Tomatoes, concassé | Tomate concassé
+Cavolo nero, shredded | Cavolo nero, en tiras
+Tuscan bread, stale | Pan toscano duro
+Tomato sauce, house | Salsa de tomate de la casa
+Mozzarella, diced | Mozzarella, en dados
+Beef bone marrow, diced | Tuétano de ternera, en dados
+Savoiardi | Savoiardi (bizcochos de soletilla)
+Veal stock, cold | Fondo de ternera frío
+Flour, type 500 | Harina, tipo 500
+Lager, cold | Cerveza lager fría
+Cod or hake fillet | Filete de bacalao o merluza
+Gherkins, finely chopped | Pepinillos, picados finos
+Cream 10% | Nata 10 %
+Golden apple (ambarella), peeled | Manzana dorada (ambarella), pelada
+Breadfruit fondant | Fondant de fruta del pan
+Golden apple chutney | Chutney de manzana dorada
+Cinnamon-vanilla jus | Jugo de canela y vainilla
+Butter, to finish | Mantequilla, para terminar
+Water, lukewarm | Agua tibia
+Butter (crumbs) | Mantequilla (para el pan rallado)
+Black peppercorns, crack | Pimienta negra en grano, machacada
+Brandy / cognac | Brandy / coñac
+Beef stock, concentrated | Fondo de ternera concentrado
+Rye bread, 2 slices | Pan de centeno, 2 rebanadas
+Emmental, sliced | Emmental, en lonchas
+Thousand Island dressing | Salsa mil islas
+Aperol | Aperol
+Coconut cream (cream of coconut, sweetened) | Crema de coco azucarada
+Waxy potatoes, washed | Patatas de carne firme, lavadas
+Eggs, boiled, peeled | Huevos cocidos, pelados
+Pickled gherkins, diced | Pepinillos encurtidos, en dados
+Red onion, fine | Cebolla roja, fina
+Celery stalk, fine | Tallo de apio, fino
+Potatoes, floury, skin-on | Patatas harinosas, con piel
+Coarse salt, baking bed | Sal gruesa, cama de horneado
+Chicken bones and trim | Huesos y recortes de pollo
+Celery stalks | Tallos de apio
+Poolish | Poolish
+Green pepper, deseeded | Pimiento verde, sin semillas
+Fresh oregano | Orégano fresco
+Sunflower oil, for pan | Aceite de girasol, para la sartén
+Cucumber, grated | Pepino, rallado
+Greek pita | Pita griega
+Olive oil, for pita | Aceite de oliva, para la pita
+French fries, cooked | Patatas fritas, hechas
+Aubergine, 5 mm slices | Berenjena, en rodajas de 5 mm
+Potato, 3 mm slices | Patata, en rodajas de 3 mm
+Courgette, 5 mm slices | Calabacín, en rodajas de 5 mm
+Minced beef and pork | Carne picada de ternera y cerdo
+Baguette, sliced | Baguette, en rebanadas
+Cucumber, fine dice | Pepino, en dados finos
+Garlic, finely minced | Ajo, picado muy fino
+Dill, finely chopped | Eneldo, picado fino
+Sea bass or bream fillet | Filete de lubina o dorada
+White bread, 2 slices | Pan blanco, 2 rebanadas
+Eggs, peeled (5 pcs) | Huevos, pelados (5 uds.)
+Anchovy fillets, chopped | Filetes de anchoa, picados
+Baguette, 8 slices | Baguette, 8 rebanadas
+Leek, white part, sliced | Puerro, parte blanca, en rodajas
+Beef chuck, 3–4 cm dice | Aguja de ternera, en dados de 3–4 cm
+Carrot, sliced | Zanahoria, en rodajas
+Button mushrooms, halved | Champiñones, por la mitad
+Baking potatoes, large | Patatas grandes para asar
+Polenta, instant, fine | Polenta instantánea fina
+Leerfish (mayatico) fillet | Filete de palometón
+Lemongrass, bruised | Citronela golpeada
+Galangal, sliced | Galanga en láminas
+Bacon, sliced | Beicon en lonchas
+Bacon | Beicon
+Toast bread, 3 slices | Pan de molde, 3 rebanadas
+Crispy nori | Nori crujiente
+Nikkei leche | Leche de tigre nikkei
+Oat cream | Crema de avena
+Dried fenugreek leaves | Hojas secas de fenogreco
+Basmati rice, raw | Arroz basmati crudo
+Prawn stock | Caldo de langostinos
+Spice paste | Pasta de especias
+Toasted coconut (kerisik) | Coco tostado (kerisik)
+Potato fondant | Patata fondant
+Butter 82%, cold, diced | Mantequilla 82 %, fría, en dados
+Herbs, chopped | Hierbas picadas
+Green peppercorns, brine | Pimienta verde en salmuera
+Tomato topping | Cobertura de tomate
+Tomato broth | Caldo de tomate
+Bay leaf (2 pcs) | Laurel (2 uds.)
+Beef ragù (A) | Ragú de ternera (A)
+Béchamel (B) | Bechamel (B)
+Veal shank, cross-cut | Jarrete de ternera en rodajas
+Flour, type 00 | Harina tipo 00
+Frying oil, sunflower | Aceite de girasol para freír
+Icing sugar (dusting) | Azúcar glas (para espolvorear)
+Gelatine, leaf | Gelatina en hojas
+Vanilla pod (1 pc) | Vaina de vainilla (1 ud.)
+Strawberries, diced | Fresas en dados
+Strawberries, garnish | Fresas para decorar
+Pizza sauce, canned | Salsa de pizza en conserva
+Pancetta, finely diced | Panceta en dados finos
+Carrot, finely diced | Zanahoria en dados finos
+Celery, finely diced | Apio en dados finos
+Beef mince, coarse | Carne picada de ternera, gruesa
+Chashu pork, braised | Chashu de cerdo braseado
+Beef rump cap (Tafelspitz) | Tapilla de ternera (Tafelspitz)
+Chicken breast, poached | Pechuga de pollo pochada
+Tripe, cooked (above) | Callos cocidos (ver arriba)
+Tripe cooking liquor (above) | Caldo de cocción de los callos (ver arriba)
+Mussel liquor (above) | Líquido de los mejillones (ver arriba)
+Sourdough discard | Descarte de masa madre
+Stiff levain, active | Levain firme activo
+Barley malt syrup | Sirope de malta de cebada
+Khorasan flour | Harina de jorasán
+Almond milk | Leche de almendra
+Whole egg, shelled | Huevo entero sin cáscara
+Olive oil, for tray | Aceite de oliva para la bandeja
+Ciabatta roll | Panecillo de chapata
+Duck leg confit, meat | Carne de confit de muslo de pato
+Blackcurrant sauce | Salsa de grosella negra
+Salmon, sashimi grade | Salmón calidad sashimi
+Salt (rice) | Sal (para el arroz)
+Kokum or tamarind paste | Kokum o pasta de tamarindo
+Coconut, fresh, diced | Coco fresco en dados
+Whole milk 3.5% | Leche entera 3,5 %
+Cocoa powder (Dutch) | Cacao en polvo (alcalinizado)
+Dry white wine (Glühwein) | Vino blanco seco (Glühwein)
+Gentian aperitivo syrup (house) | Jarabe de aperitivo de genciana (de la casa)
+Elderflower liqueur | Licor de flor de saúco
+Cava brut (sparkling wine) | Cava brut (vino espumoso)
+Dry vermouth (Noilly Prat) | Vermut seco (Noilly Prat)
+Jalapeño, fine dice | Jalapeño en dados finos
+Rye sour | Masa ácida de centeno
+Stock & meat | Caldo y carne
+Tomatoes, chopped, tin | Tomate troceado en conserva
+Chicken thigh, sliced | Contramuslo de pollo en tiras
+Tom yum paste | Pasta tom yum
+Prawns, peeled, raw | Langostinos pelados crudos
+Stale white bread | Pan blanco del día anterior
+Brown crab, live, in shell | Buey de mar vivo, entero
+Brown bread | Pan moreno
+Lyon cooking sausage (saucisson à cuire) | Salchicha de Lyon para cocer (saucisson à cuire)
+Cervelas sausages | Salchichas cervelas
+Whelks, live | Bucinos vivos
+Smen (aged butter) or ghee | Smen (mantequilla curada) o ghee
+Sirene (brine cheese) | Sirene (queso en salmuera)
+Coleslaw | Ensalada de col
+Aioli | Alioli
+Radicchio di Treviso | Radicchio de Treviso
+Gouda | Queso gouda
+Beef, boiled | Ternera cocida
+Cocktail onions | Cebollitas en vinagre
+Peas, cooked | Guisantes cocidos
+Chicken thighs, minced | Contramuslo de pollo picado
+Candied ginger | Jengibre confitado
+Sugar, for the top | Azúcar para espolvorear
+Dougan (pressed tofu) | Dougan (tofu prensado)
+White bread, unsliced | Pan blanco sin cortar
+Kangaroo loin fillet | Lomo de canguro
+Macadamia oil | Aceite de macadamia
+Tasmanian pepperberry, ground | Pimienta de Tasmania molida
+Beef stock, reduced | Caldo de ternera reducido
+Wonton wrappers, thick | Obleas de wonton gruesas
+Soy sauce, to serve | Salsa de soja para servir
+White sandwich bread, crust off | Pan de molde blanco sin corteza
+Water absorbed from the ice | Agua del hielo derretido
+Islay whisky, peated | Whisky de Islay ahumado
+Mezcal | Mezcal
+Violet liqueur | Licor de violeta
+Aromatised white wine (Lillet Blanc) | Vino blanco aromatizado (Lillet Blanc)
+Amaro | Amaro
+Yellow Chartreuse | Chartreuse amarillo
+Fernet | Fernet
+Crème de cacao, white | Crema de cacao blanca
+Crème de menthe, green | Crema de menta verde
+Crème de menthe, white | Crema de menta blanca
+Whisky and honey liqueur | Licor de whisky y miel
+Raspberry liqueur | Licor de frambuesa
+Passion fruit liqueur | Licor de maracuyá
+Vanilla liqueur (Galliano) | Licor de vainilla (Galliano)
+Blue curaçao | Curaçao azul
+Limoncello | Limoncello
+White port | Oporto blanco
+Tomato and clam juice | Zumo de tomate y almeja
+Honey syrup 1:1 | Jarabe de miel 1:1
+Raspberry syrup | Jarabe de frambuesa
+Passion fruit syrup | Jarabe de maracuyá
+Lime cordial | Cordial de lima
+Lemon sorbet | Sorbete de limón
+Sugarloaf | Pan de azúcar
+American cheese, sliced | Queso americano en lonchas
+Ancho chilli, ground | Chile ancho molido
+Butter, for lamination | Mantequilla para laminar
+Calf's feet, split | Manos de ternera partidas
+Cannelloni sheets, dried | Placas de canelones secas
+Gazpacho flatbread (torta cenceña) | Torta cenceña para gazpacho
+Gramigna or small curled egg pasta, dried | Gramigna o pasta rizada pequeña al huevo, seca
+Guindilla peppers, pickled | Guindillas encurtidas
+Italian bread, sliced | Pan italiano en rebanadas
+Marinara sauce | Salsa marinara
+Meat ravioli, fresh | Raviolis de carne frescos
+Pecorino toscano | Pecorino toscano
+Pickled red cabbage | Lombarda encurtida
+Potato tots, frozen | Croquetitas de patata congeladas
+Raspberry jelly, set (gelatine) | Gelatina de frambuesa cuajada
+Salami, soft (salam d'la duja) | Salami blando (salam d'la duja)
+Semolina and wheat flour for frying | Harina de trigo y sémola para freír
+Sponge cake, plain | Bizcocho sencillo
+Water (from the vegetables) | Agua de cocer las verduras
+Fresh white beans, podded (pochas) | Pochas desgranadas
+Corn chips | Fritos de maíz
+Corn oil | Aceite de maíz
+Seedless grapes | Uvas sin pepitas
+Peanuts, roasted and ground | Cacahuetes tostados y molidos
+Butifarra sausage | Butifarra
+Artichoke hearts, fresh or frozen | Corazones de alcachofa, frescos o congelados
+Aïoli | Alioli
+Breadcrumbs, dry | Pan rallado seco
+Breadcrumbs, fresh | Miga de pan fresca
+Burger buns | Panes de hamburguesa
+Cheddar cheese | Queso cheddar
+Chilli-lime salt | Sal con chile y lima
+Coarse cornmeal (corn grits) | Harina de maíz gruesa (polenta)
+Fine oatmeal | Harina de avena fina
+Ginger juice | Zumo de jengibre
+Glacé cherries | Cerezas confitadas
+Gold rum | Ron dorado
+Green peppers, long Italian | Pimientos verdes italianos
+Herbal liqueur (Bénédictine) | Licor de hierbas (Bénédictine)
+Lager beer, chilled | Cerveza lager fría
+Lemon-lime soda | Refresco de lima-limón
+Mozzarella, low-moisture block (for frying) | Mozzarella seca en bloque
+Orgeat (house almond syrup) | Orgeat (jarabe de almendra de la casa)
+Overproof rum | Ron de alta graduación
+Peach liqueur | Licor de melocotón
+Pineapple, peeled | Piña pelada
+Puffed rice cereal | Cereal de arroz inflado
+Ricotta, sheep's milk | Ricotta de oveja
+Squid rings | Anillas de calamar
+Strong wheat flour | Harina de fuerza
+Wheat flour tipo 00 | Harina de trigo tipo 00

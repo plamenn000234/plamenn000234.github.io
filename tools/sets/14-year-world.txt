@@ -42,7 +42,7 @@
 + Rice | Arroz
 
 === teriyaki | cf9cf672 | teriyaki | Salmon teriyaki with broccoli | Salmón teriyaki con brócoli
-500 | 4 pc | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+500 | 4 pc | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet, farmed
 400 | 1 large | 3 | Broccoli | Brócoli | broccoli
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
 50 | 3 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
