@@ -392,6 +392,10 @@ await test("recipe PDF and service card", async () => {
 await test("editor: semi-finished, a dish that uses it, edit and delete", async () => {
   const p = await page(); await p.goto(BASE + "#new-semi"); await ready(p);
   await p.fill("#ed-name", "House demi-glace"); await p.fill("input[aria-label='Ingredient 1']", "Butter"); await p.fill("input[aria-label='Amount 1']", "500");
+  // the names know more than the ticks: butter without Milk is asked about, one tap adds it
+  await p.click("button:has-text('Add ingredient')"); await p.fill("input[aria-label='Ingredient 2']", "Harina de trigo");
+  const hint = p.locator(".miss"); assert(/Gluten, Milk/.test(await hint.innerText()), "hint: " + await hint.innerText()); await hint.locator("button").click();
+  assert(await p.locator(".al .chip.on").count() === 2 && !(await hint.count()), "the two are ticked");
   await p.click("button:has-text('Save recipe')"); await p.waitForSelector("h1:has-text('House demi-glace')");
   await p.goto(BASE + "#new"); await p.waitForSelector("#ed-name");
   await p.fill("#ed-name", "Steak with demi"); await p.fill("input[aria-label='Ingredient 1']", "House demi-glace"); await p.fill("input[aria-label='Amount 1']", "200");

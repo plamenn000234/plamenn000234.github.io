@@ -3,6 +3,7 @@
   // Bring recipes in: from the address of a web page, or your own tech cards from a spreadsheet (.xlsx, .csv, pasted rows).
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
+  import { csv } from "../core/csv";
   import { parseText, parseXlsx, toDrafts, TEMPLATE, type Draft } from "../core/importer";
   import { mineSave, mineList, MINE_SLUG } from "../core/catalog";
   import { ALG } from "../core/constants";
@@ -79,7 +80,7 @@
   <p class="note lead">{tx("One row per ingredient: the dish name, portions, ingredient, quantity and unit. The method, storage and allergens can sit in their own columns. Leave the dish name empty on the rows under it.")}</p>
   <div class="acts">
     <label class="btnf pri"><Icon name="plus" size={16} />{busy ? tx("Reading…") : tx("Choose a file (.xlsx, .csv)")}<input type="file" aria-label={tx("Spreadsheet file")} accept=".xlsx,.csv,.tsv,.txt,text/csv" onchange={file} hidden /></label>
-    <Button icon="pdf" onclick={() => saveFile("Toquebook_import_template.csv", "﻿" + TEMPLATE)}>{tx("Template")}</Button>
+    <Button icon="pdf" onclick={() => saveFile("Toquebook_import_template.csv", csv(parseText(TEMPLATE).map((r) => r.map((c) => (/^\d+(\.\d+)?$/.test(c) ? Number(c) : c)))))}>{tx("Template")}</Button>
   </div>
   <section class="card pad ps">
     <label class="tf"><span>{tx("Or paste the rows from Excel or Google Sheets, with the header row")}</span><textarea bind:value={paste} rows="5" aria-label={tx("Pasted rows")} placeholder="Recipe	Portions	Ingredient	Quantity	Unit"></textarea></label>
