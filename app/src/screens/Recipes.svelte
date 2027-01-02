@@ -9,6 +9,7 @@
   import { home } from "../core/weekState.svelte";
   import Seg from "../ui/Seg.svelte";
   import Icon from "../ui/Icon.svelte";
+  import Dish from "../ui/Dish.svelte";
   import Empty from "../ui/Empty.svelte";
   import Button from "../ui/Button.svelte";
   import { R, D, filtered, search, byProducts, findProducts, pickSet, pickName, completeWord, folderCount, folderStyle, dishImg, courseCount, subsOf, subOf, mineFolder, libCollections, mineBackup, mineRestore } from "../core/catalog";
@@ -99,10 +100,11 @@
   const hold = $derived(who.home && !!q.trim() && !onlyFav && coll < 0 && !home.ready);
   const groups = GROUPS.filter(([g]) => g !== "Courses").map(([g, names]) => [g, names.map((n) => D.folders.findIndex((f) => f[0] === n)).filter((i) => i >= 0)] as [string, number[]]);
 </script>
+{#snippet head(name: string, pic: string)}<div class="hp"><h1>{name}</h1><Dish kind={pic} size={96} /></div>{/snippet}
 <div class="page">
   <div class="mast">
-    {#if coll >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(D.folders[coll][0])}</h1>
-    {:else if course >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx(COURSES[course][0])}</h1>
+    {#if coll >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a>{@render head(tx(D.folders[coll][0]), folderStyle(coll)[1])}
+    {:else if course >= 0}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a>{@render head(tx(COURSES[course][0]), COURSES[course][2])}
     {:else if onlyFav}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("Favourites")}</h1>
     {:else if inOwn}<a class="bk" href="#recipes-fav"><Icon name="back" size={16} />{tx("Favourites")}</a><h1>{own?.n || tx("Folder")}</h1>
     {:else if haveMode}<a class="bk" href="#recipes"><Icon name="back" size={16} />{tx("All recipes")}</a><h1>{tx("What can I cook?")}</h1>
@@ -248,9 +250,10 @@
   .fr { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
   .ck { display: flex; gap: 6px; align-items: center; font-size: 14px; }
   .count { margin: 16px 0 10px; }
+  .hp { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: -14px; } .hp h1 { min-width: 0; }
   .list { display: grid; max-width: 760px; }
   /* wide tablet / desktop: the list fills the page in two columns instead of leaving half the screen empty */
-  @media (min-width: 1100px) { .list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; } }
+  @media (min-width: 900px) { .list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; } }
   .more { display: flex; justify-content: center; margin-top: 14px; }
   .ask { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-c); background: var(--surface); box-shadow: var(--sh-1); color: var(--ink); font-weight: 600; text-decoration: none; }
   .ask :global(svg) { color: var(--accent); }

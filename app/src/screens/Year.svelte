@@ -68,5 +68,6 @@
   .pi { flex: none; width: 64px; height: 64px; object-fit: contain; filter: var(--dish-f); }
   li button { flex: none; width: 48px; min-height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 14.5px; font-weight: 600; } .arm button { width: auto; max-width: 42%; padding: 6px 12px; } .in { background: var(--ok); color: var(--on-ok, #fff); }
   .hs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 28px; font-size: 15px; }
+  @media (min-width: 700px) { .tk { max-width: none; } .set { position: relative; padding-right: 380px; } .im { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; } .im img { width: 112px; max-width: none; } }
   @media (min-width: 981px) { .mt { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; } .mt h2 { margin-top: 12px; } }
 </style>
