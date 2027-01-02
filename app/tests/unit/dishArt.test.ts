@@ -3,13 +3,15 @@ import { existsSync, readFileSync } from "node:fs";
 import { dishArt } from "../../src/core/dishArt";
 import { NAMES } from "../../src/core/dishArtNames";
 import { CLOSER } from "../../src/core/dishArtMore";
+import { HONEST } from "../../src/core/dishArtTruth";
+import { SHOWS } from "./dishArtShows";
 import { fold, splitName } from "../../src/core/util";
 
 const j = JSON.parse(readFileSync(new URL("../../../index.json", import.meta.url), "utf8"));
 const art = (a: any[]) => {
   const [t, s] = splitName(a[1]); let meat = 0, fish = 0;
   for (const [pi, g] of a[10]) { const p = j.products[pi]; if (p[2] === "pcs") continue; if (p[1] === 0) meat += g; else if (p[1] === 1) fish += g; }
-  return dishArt({ t: fold(t), s: fold(s), folder: j.folders[a[2]][0], tg: a[12] || [-1, -1, -1], meat, fish });
+  return dishArt({ t: fold(t), s: fold(s), folder: j.folders[a[2]][0], tg: a[12] || [-1, -1, -1], meat, fish, diet: a[11], al: a[7] });
 };
 const own = (t: string, s = "", tg: [number, number, number] = [4, 9, 0], folder = "Main Courses") => dishArt({ t: fold(t), s: fold(s), folder, tg, meat: 0, fish: 0 });
 
@@ -26,9 +28,16 @@ describe("drawing of a dish", () => {
     expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
     expect([...Object.keys(NAMES), ...CLOSER].filter((p) => !existsSync(new URL(`../../../img/dish/${p}.webp`, import.meta.url)))).toEqual([]);
   });
-  it("one drawing does not stand for a hundred dishes", () => {
+  it("a drawing shows no meat, egg, nuts, milk or seafood that the card does not have", () => {
+    const shows = Object.entries(SHOWS).map(([k, l]) => [Number(k), new Set(l.split(" "))] as const), wrong: string[] = [];
+    for (const a of j.r) { const p = art(a); for (const [k, set] of shows) if (set.has(p) && (k ? !a[7].includes(k) : a[11] > 0)) wrong.push(`${p}: ${a[1]}`); }
+    // eggs for a station that lists only the fillings, a block of plant butter that looks like butter, nuts beside a jar of peanut butter, shells beside sea urchins
+    expect(wrong.filter((w) => !/^egg: Egg Station|^butter: Plant Butter|^nutspread: House Roasted Peanut|^yieldseafood: Sea Urchin/.test(w))).toEqual([]);
+    expect(HONEST.filter((p) => !existsSync(new URL(`../../../img/dish/${p}.webp`, import.meta.url)))).toEqual([]);
+  });
+  it("one drawing does not stand for fifty dishes", () => {
     const n: Record<string, number> = {}; for (const a of j.r) { const p = art(a); n[p] = (n[p] || 0) + 1; }
-    expect(Object.entries(n).filter(([, k]) => k > 90)).toEqual([]);
+    expect(Object.entries(n).filter(([, k]) => k > 50)).toEqual([]);
   });
   it("only salads and greens show lettuce", () => {
     const wrong = j.r.filter((a: any[]) => art(a) === "leaf" && a[12][0] !== 2).map((a: any[]) => a[1]);
@@ -42,7 +51,7 @@ describe("drawing of a dish", () => {
     expect(own("Tamarind Okra", "Okra in Tomato & Olive Oil", [4, 9, 5])).toBe("okrapot");
     expect(own("Char Siu Sou", "Barbecued Pork Puffs", [1, 1, 7])).toBe("charsiu");
     expect(own("Dry Martini", "Gin, Dry Vermouth", [10, -1, -1], "Drinks")).toBe("cocktailcoupe");
-    expect(own("Peach Iced Tea", "", [10, -1, -1], "Drinks")).toBe("teapot");
+    expect(own("Peach Iced Tea", "", [10, -1, -1], "Drinks")).toBe("icedtea");
     expect(own("Tempeh Mendoan", "Javanese Battered Tempeh", [1, 12, 7])).toBe("tofu");
   });
   it("a wrong course or a side in the name does not win", () => {

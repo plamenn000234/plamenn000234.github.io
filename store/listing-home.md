@@ -286,5 +286,5 @@ Die App ist auf Englisch und Spanisch. Kalorien, Protein und Allergene werden au
 
 - Phone screenshots: `screenshots-v12/en/` and `/es/`, `01_set.png` … `08_all.png` (1620 × 2880), made by `tools/store_shots_v12.mjs en|es`. Other languages take the English ones.
 - Banner: `feature-graphic-home-1024x500.png` and `-es.png`, made by `tools/store-home/make.mjs banner`.
-- Promo, 30 s, 1920 × 1080, real app screens and real kitchen sounds (Freesound, CC0): `promo/toquebook-home-30s.mp4`, made by
+- Promo, 30 s, 1920 × 1080, real app screens and real kitchen sounds (Freesound, CC0): English and Spanish (`PROMO_LANG=es`), made by
   `tools/store-home/make.mjs film` and `tools/store-home/sound.sh`. Google Play takes it as a YouTube link.

@@ -1,6 +1,6 @@
 // Chef's words in search: "parmesan foam" must also look for "parmesan espuma", and so on. Run: npm run unit
 import { describe, it, expect, vi } from "vitest";
-vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, KEYS: {} }));
+vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, onOutside() {}, KEYS: {} }));
 (globalThis as any).location = { href: "https://app.toquebook.app/v3/" };
 const { queryAlts, pickMatch, warmSearch } = await import("../../src/core/catalog");
 const { maxMin, guests, esStart, enToEs, esToEn, relax, wantsIdeas, potWords } = await import("../../src/core/plainSearch");
