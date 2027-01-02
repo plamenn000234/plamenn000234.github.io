@@ -50,7 +50,7 @@
 <div class="page">
   {#if home.d && !h}<Empty page art="search" title={tx("This dish is not on the menu")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if h && T}
-  <div class="mast hm"><div class="tl"><a class="bk" href="#sets" onclick={back}><Icon name="back" size={16} />{tx("Back")}</a><button class="fav" aria-label={tx("Share the recipe")} onclick={() => shareText(loc(h.n, lang.v), shareDish(h, p, lang.v))}><Icon name="share" size={20} /></button>{#if card}<button class="fav" aria-pressed={favs.v.includes(card.id)} aria-label={tx("Favourite")} onclick={() => { haptic(8); toast.show(tx(toggleFav(card.id) ? "Added to favourites" : "Removed from favourites")); }}><Icon name="star" size={22} /></button>{/if}</div>
+  <div class="mast hm"><div class="tl"><a class="bk" href="#sets" onclick={back}><Icon name="back" size={16} />{tx("Back")}</a><button class="fav" aria-label={tx("Share the recipe")} onclick={() => shareText(loc(h.n, lang.v), shareDish(h, p, lang.v, side))}><Icon name="share" size={20} /></button>{#if card}<button class="fav" aria-pressed={favs.v.includes(card.id)} aria-label={tx("Favourite")} onclick={() => { haptic(8); toast.show(tx(toggleFav(card.id) ? "Added to favourites" : "Removed from favourites")); }}><Icon name="star" size={22} /></button>{/if}</div>
     <span class="pic" data-hero class:ph={!!photo}>{#if photo}<img src={photo} alt="" />{:else}<BigDish art={h.art} />{/if}</span></div>
   <section class="ticket hang hd"><div class="nm"><h1 class:long={loc(h.n, lang.v).length > 22}>{loc(h.n, lang.v)}</h1>
     <p class="note">{minText(T.total)}, {tx("hands-on")} {minText(T.active)}. {h.nu[3]}&nbsp;kcal, {h.nu[0]}&nbsp;g {tx("protein per portion")}.</p></div>

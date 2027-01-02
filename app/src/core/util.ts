@@ -214,3 +214,6 @@ export const appBase = () => location.href.replace(/[#?].*$/, "");
 export const localDay = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
 /** "2027-03-28": the day `n` days from today, by the calendar (the day the clocks change has 23 or 25 hours). */
 export function dayKeyIn(n = 0) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+const TR: Record<string, string> = { "œ": "oe", "Œ": "Oe", "æ": "ae", "Æ": "Ae", "ø": "o", "Ø": "O", "ß": "ss", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "þ": "th", "ð": "d", "ı": "i" };
+/** A name as an address on toquebook.app: the same as slug() in tools/build_site.py. */
+export const slug = (n: string) => n.replace(/[œŒæÆøØßđĐłŁþðı]/g, (c) => TR[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";

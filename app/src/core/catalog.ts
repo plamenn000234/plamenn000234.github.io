@@ -2,7 +2,7 @@
 // Logic ported from the 2.x app so numbers stay identical.
 import { homeTime, type HomeDish } from "./home";
 import { SAME } from "./sameProduct";
-import { fold, key, splitName, shelf, stepPieces } from "./util";
+import { fold, key, splitName, shelf, stepPieces, slug } from "./util";
 import { dec } from "./dec";
 import { read, write, KEYS } from "./store.svelte";
 
@@ -84,8 +84,6 @@ export async function load() {
 export const SITE = "https://toquebook.app";
 export function webUrl(r: Recipe | null | undefined) {
   if (!r || r.mine || r.id.length !== 8) return SITE + "/";
-  const TR: Record<string, string> = { "œ": "oe", "Œ": "Oe", "æ": "ae", "Æ": "Ae", "ø": "o", "Ø": "O", "ß": "ss", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "þ": "th", "ð": "d", "ı": "i" };  // same as the site's slug()
-  const slug = (n: string) => n.replace(/[œŒæÆøØßđĐłŁþðı]/g, (c) => TR[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";
   const es = lang.v === "es" && titles.v?.[r.id]; // the Spanish page of the card
   return es ? `${SITE}/es/r/${slug(splitName(es)[0])}-${r.id}/` : `${SITE}/r/${slug(splitName(r.name)[0])}-${r.id}/`;
 }
