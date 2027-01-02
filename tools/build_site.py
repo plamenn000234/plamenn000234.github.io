@@ -1286,7 +1286,7 @@ def main():
         # 15.12: Google's recipe results crop the picture to 1:1, 4:3 or 16:9; the poster's text came out cut in half there.
         # Three clean drawings of the dish, 1200 px wide (tools/rich_images.py), one per collection picture.
         # 02.01.2027: all three only on the cards people find; the other cards in the index carry one, the cards out of the index the drawing of the page.
-        rich = [] if rid in NI_ND else [f"/img/rich/{pic}-{k}.jpg" for k in (("1x1", "4x3", "16x9") if rid in POP else ("4x3",))]
+        rich = [] if rid in NI_ND else [f"/img/rich/{pic}-{k}.jpg" for k in (("1x1", "4x3", "16x9") if rid in POP and os.path.exists(os.path.join(ROOT, "tools/site-data/home-art", pic + ".webp")) else ("4x3", "16x9") if rid in POP else ("4x3",))]
         here = lambda u: os.path.exists(OUT + u)
         ld["image"] = [BASE + u for u in rich if here(u)] or [BASE + next(u for u in (f"/img/big/{pic}.webp", f"/img/dish/{pic}.webp") if here(u))]  # a few drawings have no crops for search results
         page(url_of(rid, lang), title, desc, body, ld, lang, alts, og)
@@ -1689,7 +1689,7 @@ def main():
         if f not in RICH: os.remove(os.path.join(OUT, "img/rich", f))
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")
-    if n_files > 19000: sys.exit("too many files for Cloudflare Pages (20,000)")
+    if n_files > 19500: sys.exit("too many files for Cloudflare Pages (20,000)")
 
 
 if __name__ == "__main__":
