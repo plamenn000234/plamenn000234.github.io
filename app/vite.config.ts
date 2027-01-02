@@ -62,16 +62,19 @@ let dead = false;
 const deadP = caches.open("cs3-meta").then((m) => m.match("dead")).then((r) => (r ? r.text() : "")).then((v) => (dead = dead || v === V)).catch(() => dead);
 const put = (k, r) => deadP.then((d) => (d || dead ? undefined : caches.open(V).then((x) => x.put(k, r))));
 // what the first start does not wait for: one file after another, in the background; what is missing is asked for again at the next start
-let asked = false;
+let asked = false, busy = false;
 const later = async () => {
-  if (asked || !self.registration.active) return; asked = true;
+  if (asked || busy || !self.registration.active) return; asked = busy = true;
+  try {
   const c = await caches.open(V), have = new Set((await c.keys()).map((r) => r.url));
-  for (const u of LATER) { const k = new URL(u, self.location.href).href; if (have.has(k) || dead) continue; try { const r = await fetch(k); if (r.ok) await put(k, r); } catch (_) { asked = false; return; } }
+  for (const u of LATER) { const k = new URL(u, self.location.href).href; if (have.has(k) || dead) continue; try { const r = await fetch(k); if (r.ok) await put(k, r); } catch (_) { break; } }
+  } finally { busy = false; }
 };
 self.addEventListener("install", (e) => { e.waitUntil(caches.open("cs3-meta").then((m) => m.delete("dead")).then(() => Promise.all([spanish(), seen()])).then(([es, pics]) => caches.open(V).then((c) => c.addAll([...SHELL, ...(es ? SPANISH : []), ...pics]))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("cs3-") && k !== V && k !== "cs3-meta").map((k) => caches.delete(k)))).then(() => self.clients.claim()).then(() => { later(); })); });
 self.addEventListener("fetch", (e) => {
   const req = e.request; if (req.method !== "GET" || dead) return;
+  if (req.mode === "navigate") asked = false;
   if (!asked) e.waitUntil(later());
   const url = new URL(req.url), fonts = /^fonts\\.(googleapis|gstatic)\\.com$/.test(url.hostname);
   if (url.origin !== self.location.origin && !fonts) return;
