@@ -9,6 +9,7 @@
   import { toast } from "../core/ui.svelte";
   import { CURS } from "../core/constants";
   import { fold } from "../core/util";
+  import { amount, decimalOf, priceRows } from "../core/amount";
   let { rid = "" }: { rid?: string } = $props();
   // svelte-ignore state_referenced_locally
   const r = rid ? byId.get(rid) : undefined;
@@ -23,6 +24,9 @@
     else a = D.products.map((_, i) => i);
     a = [...new Set(a.map(leadOf))]; const f = fold(q.trim()); return a.filter((i) => !f || hay[i].includes(f)).sort((x, y) => pn(D.products[x][0]).localeCompare(pn(D.products[y][0])));
   });
+  // 60 rows open at once on a slow phone, the next ones come while the cook scrolls
+  let shown = $state(60);
+  const more = (el: HTMLElement) => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) shown += 60; }, { rootMargin: "1200px" }); io.observe(el); return () => io.disconnect(); };
   const nSet = $derived(Object.keys(prices.v).length);
   function setPrice(name: string, v: string) {
     const n = parseFloat(v.replace(",", "."));
@@ -37,12 +41,10 @@
   // Import: one product per line, "name; price; pack" (tab, ; or , between; pack optional), e.g. pasted from a supplier's price list.
   let imp = $state(false), txt = $state(""), miss = $state<string[]>([]);
   const byName = new Map(D.products.map((p) => [fold(p[0]).trim(), p[0]]));
-  const num = (x: string | undefined) => { const n = parseFloat(String(x ?? "").replace(/[^\d.,-]/g, "").replace(",", ".")); return isFinite(n) && n > 0 ? n : 0; };
   function doImport() {
     let ok = 0; const no: string[] = [];
-    for (const line of txt.split(/\r?\n/)) {
-      if (!line.trim()) continue;
-      const c = line.includes("\t") ? line.split("\t") : line.includes(";") ? line.split(";") : line.split(/,(?=\s*[\d€$£])/);
+    const rows = priceRows(txt), d = decimalOf(rows.flatMap((c) => c.slice(1))), num = (x?: string) => { const n = amount(x, d); return n > 0 ? n : 0; };
+    for (const c of rows) {
       const name = byName.get(fold(c[0]).trim()) ?? libName(c[0]), pv = num(c[1]), pk = num(c[2]);
       if (!name || !pv) { if (c[0].trim()) no.push(c[0].trim()); continue; }
       setNamed(prices.v, name, Math.round(pv * 100) / 100); if (pk) setNamed(packs.v, name, pk); ok++;
@@ -66,12 +68,13 @@
   <div class="bar">{#if modes.length > 1}<Seg options={modes.map((m) => labels[m])} value={modes.indexOf(mode)} onchange={(i) => (mode = modes[i])} />{/if}
     <label class="srch"><Icon name="search" size={18} /><input type="search" bind:value={q} placeholder={tx("Search products, e.g. butter")} aria-label={tx("Search products")} autocomplete="off" /></label></div>
   <div class="group">
-    {#each ids.slice(0, 300) as i (i)}{@const p = D.products[i]}{@const v = priceNamed(p[0])}
+    {#each ids.slice(0, shown) as i (i)}{@const p = D.products[i]}{@const v = priceNamed(p[0])}
       <label class="pr"><span><b>{pn(p[0])}</b><small>{tx(D.sections[p[1]])}</small></span>
         <span class="in"><i>{curSym()}</i><input type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value={v ?? ""} onchange={(e) => setPrice(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Price per") + " " + tx(p[2]) + ": " + pn(p[0])} /><i>/ {tx(p[2])}</i>
           <input class="pk" type="number" inputmode="decimal" step="any" min="0" placeholder={tx("pack")} value={packNamed(p[0]) ?? ""} onchange={(e) => setPack(p[0], (e.target as HTMLInputElement).value)} aria-label={tx("Pack size in") + " " + tx(p[2]) + ": " + pn(p[0])} /></span></label>
     {:else}<p class="pr muted">{tx("No products match.")}</p>{/each}
   </div>
+  {#if shown < Math.min(ids.length, 300)}<div {@attach more} aria-hidden="true" style="height:1px"></div>{/if}
   {#if ids.length > 300}<p class="note" style="margin-top:10px">{tx("Showing 300 of")} {ids.length}{tx(". Search to find more.")}</p>{/if}
 </div>
 <style>

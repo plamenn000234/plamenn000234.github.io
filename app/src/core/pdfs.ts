@@ -1,5 +1,6 @@
 // Printable files: order list, recipe card, prep list, labels, service cards, allergen matrix, and the CSV.
 // Ported from 2.x with the same layouts; colours follow the 3.0 "pro kitchen" style.
+import { csv } from "./csv";
 import { D, byId, detail, headIn, stepsIn, storeIn, subOf, webUrl, type Recipe, type Detail } from "./catalog";
 import { ALG } from "./constants";
 import { fmtG, headOf, wholeP, fold, shelf } from "./util";
@@ -72,8 +73,8 @@ export async function orderPdf() {
 }
 
 export function orderCsv() {
-  const c = compute(); const q = (v: unknown) => '"' + String(v).replace(/"/g, '""') + '"';
-  return "﻿" + [lang.v === "es" ? "Sección" : "Section", ...["Item", "Unit", "Qty", "Note"].map((x) => tx(x))].join(",") + "\n" + c.secs.flatMap((s, i) => s.map((it) => [tx(D.sections[i]), pn(it.name), tx(it.unit), String(Math.round(it.q * 1000) / 1000), tx(it.note || "")].map(q).join(","))).join("\n");
+  const head = [lang.v === "es" ? "Sección" : "Section", ...["Item", "Unit", "Qty", "Note"].map((x) => tx(x))];
+  return csv([head, ...compute().secs.flatMap((s, i) => s.map((it) => [tx(D.sections[i]), pn(it.name), tx(it.unit), Math.round(it.q * 1000) / 1000, tx(it.note || "")]))]);
 }
 
 export async function recipePdf(r: Recipe, d: Detail, n: number, note = "") {
@@ -303,7 +304,7 @@ export async function svcPdf(list: Recipe[]) {
 type Tok = { t: string; b: boolean };
 const labelName = (n: string) => n.replace(/\s*\([^)]*\)/g, "").split(",")[0].replace(/\s+/g, " ").trim();
 async function ppdsIngr(d: Detail | null, depth = 0): Promise<Tok[][]> {
-  const { guessAlgs } = await import("./importer");
+  const { guessAlgs } = await import("./allergenWords");
   const m = new Map<string, { n: string; g: number; raw: string }>(), order: string[] = [];
   (d?.c || []).forEach((c) => c[2].forEach((x) => {
     const raw = String(x[0]).trim(); if (!raw || isYield(raw) || /^total\b/i.test(raw) || /\([A-Z]\)\s*$/.test(raw)) return;

@@ -56,6 +56,7 @@
     <section class="card pad st">
       <h2>{tx("Cloud copy")}</h2>
       <p class="note">{cloud.a.syncAt ? tx("Last synced") + " " + fmtD(cloud.a.syncAt, true) : tx("Not saved yet.")} {tx("The cloud copy holds the same as “Back up everything”.")}</p>
+      {#if cloud.tooBig}<p class="note big" role="status">{tx("Your data is larger than the cloud copy may be (2 MB), so new changes stay on this device. Save a backup file in Settings → Your data, and delete old orders, logs or recipes you no longer need.")}</p>{/if}
       <label class="sw"><input type="checkbox" bind:checked={cloud.a.auto} onchange={() => { cloud.save(); if (cloud.a.auto) syncNow(); }} /><span><b>{tx("Sync between my devices")}</b><small>{tx("Sign in on your phone and tablet: favourites, own recipes, orders, notes and Learn progress follow you. The newest change wins.")}</small></span></label>
       <div class="acts"><Button kind="pri" icon="share" disabled={cloud.busy} onclick={save}>{tx("Save now")}</Button><Button icon="back" disabled={cloud.busy} onclick={restoreCloud}>{tx(arm === "pull" ? "Tap again: replace this device" : "Restore from the cloud")}</Button></div>
     </section>
@@ -80,6 +81,7 @@
 </div>
 <style>
   .head { margin: 14px 0 14px; display: grid; gap: 6px; }
+  .big { color: var(--warn); }
   .st { display: grid; gap: 14px; margin-top: 14px; max-width: 760px; } .st h2 { font-size: 19px; }
   .ben { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
   .ben li { display: flex; gap: 10px; align-items: flex-start; } .ben :global(svg) { color: var(--accent); flex: none; margin-top: 3px; } .ben b { color: var(--ink); }

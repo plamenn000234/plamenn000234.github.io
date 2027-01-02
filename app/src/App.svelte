@@ -73,7 +73,6 @@
   import { maybeAskReview } from "./core/review";
   import { keepStorage } from "./core/keep";
   import { track, cloud } from "./core/cloud.svelte";
-  import { toast } from "./core/ui.svelte";
   let ready = $state(false), err = $state(""), searching = $state(false);
   load().then(() => { moveMerged(); ready = true; setTimeout(() => warm(who.home ? [L.Week, L.HomeDish, L.Dinners, L.SetPage, L.Session, L.HomeToday] : [L.Learn, L.Cook, L.Prep, L.Lesson]).then(() => warmSearch(rest)), 1500); setTimeout(autoOffline, 20e3); if (window.ChefsheetApp?.widget) import("./core/widgetSend").then((m) => m.startWidget()).catch(() => {}); setTimeout(() => import("./core/data").then((d) => d.refreshData()), 15e3); maybeAskReview(); keepStorage(); }).catch((e) => (err = String(e?.message || e)));
   const rt = $derived(router.route);
@@ -90,7 +89,8 @@
   const early = $derived(NOCAT.has(rt.view) || (rt.view === "tool" && rt.arg !== "menu"));
   $effect(() => { const v = rt.view; track(v === "tool" ? "tool:" + rt.arg : "view:" + v); });
   // a change that could not be saved on this device: say so (storage full), never lose it silently
-  addEventListener("cs-save-failed", () => toast.show(tx("Not saved: this device's storage is full. Make a backup in Settings and delete old orders or logs.")));
+  let noRoom = $state(false);
+  addEventListener("cs-save-failed", () => (noRoom = true)); addEventListener("cs-save-ok", () => (noRoom = false));
   // the Android app (2.8+) waits for this: no call within a few seconds means a broken start, and it resets the saved copy
   try { (window as any).ChefsheetApp?.ready?.(); } catch {}
   // phone keyboard open (the Android app shrinks the page above it): hide the bottom tabs, so search results and
@@ -164,7 +164,7 @@
   {:else if rt.view === "prices"}{#key rt.arg}<Lazy load={L.Prices} rid={rt.arg} />{/key}
   {/if}
 </main>
-{#if cloud.fresh}<div class="fresh" role="status"><span>{tx("Changes from your other device are in.")}</span><button onclick={() => location.reload()}>{tx("Show them")}</button></div>{/if}
+{#if noRoom}<div class="fresh" role="alert"><span>{tx("Not saved: this device's storage is full. Make a backup in Settings and delete old orders or logs.")}</span><a href="#settings-data">{tx("Your data")}</a></div>{:else if cloud.fresh}<div class="fresh" role="status"><span>{tx("Changes from your other device are in.")}</span><button onclick={() => location.reload()}>{tx("Show them")}</button></div>{/if}
 {#if rt.view !== "guest" && rt.view !== "station"}<TabBar place="bottom" />{/if}
 {#if rt.view !== "station" && rt.view !== "session"}<TimerBar />{/if}
 <PickBar />
@@ -173,8 +173,9 @@
 <Search bind:open={searching} />
 {#if ready && tour.on && !tourHold && rt.view !== "cook" && rt.view !== "guest" && rt.view !== "station"}<Tour />{/if}
 <style>
-  .fresh { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; border-radius: var(--r-c); background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: var(--sh-3, 0 8px 24px rgba(0,0,0,.25)); max-width: calc(100vw - 32px); }
-  .fresh button { border: 0; border-radius: var(--r-c); padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }
+  .fresh { position: fixed; left: 16px; right: 16px; width: fit-content; margin: 0 auto; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; border-radius: var(--r-c); background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: var(--sh-3, 0 8px 24px rgba(0,0,0,.25)); max-width: 560px; }
+  .fresh a { flex: none; text-decoration: none; }
+  .fresh button, .fresh a { border: 0; border-radius: var(--r-c); padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }
   .boot { display: grid; justify-items: center; gap: 14px; padding-top: 30vh; text-align: center; }
   .boot.sk { justify-items: stretch; padding-top: 30px; gap: 12px; text-align: left; }
   .sk i { display: block; border-radius: var(--r-c); background: linear-gradient(90deg, var(--sunk) 0%, var(--surface) 50%, var(--sunk) 100%); background-size: 200% 100%; animation: sk 1.3s ease-in-out infinite; }

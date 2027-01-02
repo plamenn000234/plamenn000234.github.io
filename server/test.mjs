@@ -152,6 +152,14 @@ await test("report a recipe mistake: anonymous, admin list and close", async () 
   await api("PATCH", "/admin/fixes/" + l[0].id, { status: "done" }, admin.token);
   eq((await api("GET", "/admin/fixes", null, admin.token)).j.list.length, 0, "closed"); eq((await api("GET", "/admin/fixes", null, cook.token)).s, 403, "not admin");
 });
+await test("sync: two devices saving at the same moment, only one goes through", async () => {
+  const s = await login("race", "race@example.com", "Race"), data = (n) => ({ app: "chefsheet", n });
+  const a = (await api("PUT", "/sync", { data: data(0), device: "phone", base: 0 }, s.token)).j.at;
+  const r = await Promise.all(["phone", "tablet", "laptop"].map((device, i) => api("PUT", "/sync", { data: data(i + 1), device, base: a }, s.token)));
+  eq(r.filter((x) => x.s === 200).length, 1, "saved"); eq(r.filter((x) => x.j.error === "changed").length, 2, "refused");
+  const g = (await api("GET", "/sync", null, s.token)).j, i = r.findIndex((x) => x.s === 200); eq([g.data.n, g.at], [i + 1, r[i].j.at], "the one that was saved"); ok(g.at > a, "a later time than before");
+  eq((await api("GET", "/sync?meta=1", null, s.token)).j.device, ["phone", "tablet", "laptop"][i], "its device");
+});
 await test("sync: meta, other device, stale base refused", async () => {
   const s = await login("30", "s@example.com", "Sync"), data = { app: "chefsheet", v: 3, data: {}, mt: {} };
   const a = (await api("PUT", "/sync", { data, device: "phone", base: 0 }, s.token)).j.at;

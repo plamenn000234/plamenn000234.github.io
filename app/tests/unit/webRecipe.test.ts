@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import sets from "../../src/core/sets.json";
 import type { HomeData } from "../../src/core/home";
-vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, KEYS: {} }));
+vi.mock("../../src/core/store.svelte", () => ({ read: (_k: string, d: unknown) => d, write: () => {}, onOutside() {}, KEYS: {} }));
 (globalThis as any).location = { href: "https://app.toquebook.app/v3/" };
 const { portions, toDraft, weigher } = await import("../../src/core/webRecipe");
 

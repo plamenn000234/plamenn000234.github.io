@@ -392,6 +392,10 @@ await test("recipe PDF and service card", async () => {
 await test("editor: semi-finished, a dish that uses it, edit and delete", async () => {
   const p = await page(); await p.goto(BASE + "#new-semi"); await ready(p);
   await p.fill("#ed-name", "House demi-glace"); await p.fill("input[aria-label='Ingredient 1']", "Butter"); await p.fill("input[aria-label='Amount 1']", "500");
+  // the names know more than the ticks: butter without Milk is asked about, one tap adds it
+  await p.click("button:has-text('Add ingredient')"); await p.fill("input[aria-label='Ingredient 2']", "Harina de trigo");
+  const hint = p.locator(".miss"); assert(/Gluten, Milk/.test(await hint.innerText()), "hint: " + await hint.innerText()); await hint.locator("button").click();
+  assert(await p.locator(".al .chip.on").count() === 2 && !(await hint.count()), "the two are ticked");
   await p.click("button:has-text('Save recipe')"); await p.waitForSelector("h1:has-text('House demi-glace')");
   await p.goto(BASE + "#new"); await p.waitForSelector("#ed-name");
   await p.fill("#ed-name", "Steak with demi"); await p.fill("input[aria-label='Ingredient 1']", "House demi-glace"); await p.fill("input[aria-label='Amount 1']", "200");
@@ -869,6 +873,26 @@ await test("a link that tidies its address leaves the next screen's address alon
   assert(!wrong.length, wrong.join("; "));
 });
 
+await test("two tabs: what one saves the other shows, and neither wipes the other's change", async () => {
+  const p = await page(); await p.goto(BASE + "#h-goulash"); await ready(p);
+  const q = await p.context().newPage(); await q.goto(BASE + "#h-lasagne"); await ready(q);
+  const star = (x) => x.getByRole("button", { name: /favourite/i }).first().click();
+  await star(p); await star(q);
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-favs") || "[]").length === 2, null, { timeout: 4000 });
+  await p.click("button:has-text('Add to my week')"); await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-week")).items.length === 1);
+  await q.click("button:has-text('Add to my week')"); await q.waitForFunction(() => JSON.parse(localStorage.getItem("bb-week")).items.length === 2, null, { timeout: 4000 });
+  await p.evaluate(() => { location.hash = "#week"; }); await p.waitForSelector("main :text('Beef goulash')"); await p.waitForSelector("main a[href^='#h-lasagne']", { timeout: 4000 });
+});
+await test("a full phone: the warning stays until there is room, then the change is saved", async () => {
+  const p = await page(); await p.goto(BASE + "#h-goulash"); await ready(p);
+  await p.evaluate(() => { const set = Storage.prototype.setItem; window.__full = true; Storage.prototype.setItem = function (k, v) { if (window.__full && k.startsWith("bb-")) throw new DOMException("full", "QuotaExceededError"); return set.call(this, k, v); }; });
+  await p.getByRole("button", { name: /favourite/i }).first().click(); await p.click("button:has-text('Add to my week')");
+  await p.waitForSelector("[role=alert]:has-text('Not saved')"); await p.waitForTimeout(3500); assert(await p.isVisible("[role=alert]:has-text('Not saved')"), "the warning went away");
+  await p.evaluate(() => { window.__full = false; });
+  await p.evaluate(() => { location.hash = "#settings-look"; }); await p.click("main button:has-text('Dark')");
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-favs") || "[]").length === 1 && JSON.parse(localStorage.getItem("bb-week")).items.length === 1, null, { timeout: 4000 });
+  assert(!await p.isVisible("[role=alert]:has-text('Not saved')"), "the warning is still there");
+});
 await test("keys and screen readers: the focus goes with the screen, the step and the question, and the tab has the name of the screen", async () => {
   const p = await page(); await p.goto(BASE + "#learn"); await ready(p); const on = () => p.evaluate(() => { const e = document.activeElement; return e.tagName + " " + e.textContent.replace(/\s+/g, " ").trim().slice(0, 40); });
   await p.waitForFunction(() => document.title === "Learn · Toquebook"); assert(/^BODY/.test(await on()), "the first screen takes the focus: " + await on());
@@ -1496,6 +1520,31 @@ await test("sync between devices: favourites from the phone appear on the tablet
   assert(st[0].includes(rid), "fav synced " + JSON.stringify(st[0])); assert(st[1].x === "tablet note", "newer note kept " + JSON.stringify(st[1]));
   await tb.goto(BASE + "#recipes-fav"); await tb.waitForSelector(`a[href^='#r-${rid}']`);
   assert(ph.errors.length === 0 && tb.errors.length === 0, ph.errors.concat(tb.errors).join("; "));
+});
+await test("overnight: the prep board and the temperature log left open turn to the new day", async () => {
+  const p = await page(), night = async (d) => { await p.clock.setSystemTime(new Date(d)); await p.evaluate(() => dispatchEvent(new Event("focus"))); };
+  await p.clock.install({ time: new Date("2026-12-26T22:00:00") }); await p.clock.resume();
+  const asked = []; let slow = null;
+  await p.route(API + "/**", async (r) => {
+    const json = (j) => r.fulfill({ json: j, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" } });
+    if (r.request().method() === "OPTIONS") return json({});
+    const u = new URL(r.request().url()), day = u.searchParams.get("day");
+    if (u.pathname === "/me") return json({ user: { id: "u", name: "Ana", email: "" }, kitchens: [{ id: "k1", name: "Main", role: "owner" }], sync: null });
+    if (!day) return json(u.pathname.endsWith("/order") ? { order: null } : { kitchen: { id: "k1", name: "Main", rev: 7 }, role: "owner", members: [] });
+    asked.push(day); if (slow === day) await new Promise((ok) => setTimeout(ok, 900));
+    return json(u.searchParams.get("rev") === "7" ? { rev: 7, same: true } : { rev: 7, day, tasks: [{ id: day, text: "Jobs of " + day, qty: "", who: "", done: 0, by: "", at: 1, pos: 1 }] });
+  });
+  await p.goto(BASE + "#about"); await ready(p);
+  await p.evaluate(() => { localStorage.setItem("cs-account", JSON.stringify({ token: "t", user: { id: "u", name: "Ana", email: "" }, kitchens: [{ id: "k1", name: "Main", role: "owner" }], syncAt: 1, auto: false }));
+    localStorage.setItem("bb-haccp", JSON.stringify({ on: true, units: [{ id: "f1", name: "Fridge 1", kind: "fridge" }], temps: [{ id: "a", u: "f1", t: 3, at: Date.now() - 36e5 }], cool: [], recv: [] })); });
+  await p.reload(); await p.goto(BASE + "#board-k1"); await p.waitForSelector("text=Jobs of 2026-12-26", { timeout: 6000 }).catch(async () => { throw new Error((await p.locator("main").innerText()) + asked + p.errors); });
+  await night("2026-12-27T07:00:00"); await p.waitForSelector("text=Jobs of 2026-12-27");
+  slow = "2026-12-28"; await p.click("button:has-text('Tomorrow')"); await p.waitForTimeout(150); await p.click(".bar button:has-text('Today')"); await p.waitForTimeout(1300);
+  assert(await p.locator("text=Jobs of 2026-12-27").count() === 1, "a late answer for tomorrow landed under Today");
+  await p.goto(BASE + "#haccp"); await p.waitForSelector("text=Fridge 1"); const was = await p.locator("main").innerText(); assert(!/Today 21:00/.test(was), "yesterday's check is called today's");
+  await p.evaluate(() => { const h = JSON.parse(localStorage.getItem("bb-haccp")); h.temps.unshift({ id: "b", u: "f1", t: 4, at: Date.now() }); localStorage.setItem("bb-haccp", JSON.stringify(h)); }); await p.reload(); await p.waitForSelector("text=Today 07:00");
+  await p.clock.setSystemTime(new Date("2026-12-28T07:00:00")); await p.clock.runFor(31e3); await p.waitForFunction(() => !/Today 07:0/.test(document.querySelector("main").innerText), null, { timeout: 5000 });
+  assert(!p.errors.length, p.errors.join());
 });
 await test("kitchen order: the chef shares the order, the cook sees it on the board and can take it", async () => {
   const { p: ch } = await withOrder(); await signIn(ch, "ordc", "Olga"); const tok = JSON.parse(await ch.evaluate(() => localStorage.getItem("cs-account"))).token;

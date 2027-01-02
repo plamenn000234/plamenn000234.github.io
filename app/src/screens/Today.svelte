@@ -13,6 +13,7 @@
   import { TOOLS } from "../tools/registry.svelte";
   import { toolFavs, recent, favs, ord, orderTick, compute } from "../core/kitchen.svelte";
   import { byId, D, dishPic } from "../core/catalog";
+  import { lessonArt } from "../core/cardArt";
   import { recipeOfDay } from "../core/daypick";
   import { read, KEYS } from "../core/store.svelte";
   import { timers } from "../core/ui.svelte";
@@ -66,7 +67,7 @@
   const dayLine = now.toLocaleDateString(dloc(), { day: "numeric", month: "long" }) + " · " + tx("week") + " " + week;
   const fr = recipeOfDay();
   const lp = read<any>(KEYS.learn, { done: {} });
-  const lessonsDone = Object.keys(lp.done || {}).length;
+  const lessonsDone = Object.keys(lp.done || {}).length, lastLesson = Object.entries(lp.done || {}).sort((a: any, b: any) => b[1] - a[1])[0]?.[0] || "first-month";
   // the usage-count question waits for the second day, so the first visit shows one clear thing (local key, not synced)
   const today = iso(now);
   // Fuego's burner follows today's order list: a small service burns low, a big one (80+ guests) at full flame
@@ -158,7 +159,7 @@
 
   <section class="sec two">
     {#if fr}<a class="feat card press" href="#r-{fr.id}"><Dish kind={dishPic(fr)} size={104} /><span><small class="eyebrow">{tx("Recipe of the day")}</small><b>{rt(fr)}</b><small>{rs(fr) || tx(D.folders[fr.f][0])}</small></span></a>{/if}
-    <a class="feat card press" href="#learn"><span class="fi"><Icon name="cap" size={34} /></span><span><small class="eyebrow">{tx("Learn")}</small>{#if lessonsDone}<b>{lessonsDone} {tx("of")} {LEARN_N.lessons} {tx("lessons done")}</b><small>{tx("Go on where you stopped")}</small>{:else}<b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small>{/if}</span></a>
+    <a class="feat card press" href="#learn"><Dish kind="" art={lessonArt(lastLesson)} size={104} /><span><small class="eyebrow">{tx("Learn")}</small>{#if lessonsDone}<b>{lessonsDone} {tx("of")} {LEARN_N.lessons} {tx("lessons done")}</b><small>{tx("Go on where you stopped")}</small>{:else}<b>{LEARN_N.mods} {tx("modules")}, {LEARN_N.lessons} {tx("lessons")}</b><small>{tx("Card of the day, tests and certificates")}</small>{/if}</span></a>
     {#if nFav}<a class="feat card press" href="#recipes-fav"><span class="fi"><Icon name="star" size={30} /></span><span><small class="eyebrow">{tx("Favourites")}</small><b>{nFav} {tx(nFav === 1 ? "saved recipe" : "saved recipes")}</b></span></a>{/if}
   </section>
   <section class="sec"><ReportProblem from="today" card /></section>
@@ -222,7 +223,6 @@
   .wkt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 16px 0 14px; color: var(--ink); } .wkt > :global(svg:last-child) { color: var(--muted); flex: none; }
   .wx { flex: 1; min-width: 0; display: grid; gap: 1px; } .wx b { font: 600 16px var(--f-display); } .wx small { font-size: 13px; color: var(--muted); line-height: 1.4; } .wx i { font-style: normal; color: var(--ink); }
   .go { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: var(--r-c); background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600; min-height: 46px; }
-  .fi { width: 72px; height: 72px; border-radius: var(--r); background: var(--sunk); display: grid; place-items: center; flex: none; }
   .tools { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; }
   .hint { margin-top: 10px; }
   .car { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gap)); padding: 4px var(--gap) 12px; scroll-snap-type: x mandatory; }

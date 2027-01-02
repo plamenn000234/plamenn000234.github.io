@@ -1,11 +1,12 @@
 <script lang="ts">
+  import { guessAlgs } from "../core/allergenWords";
   import { t as tx, tf, pn } from "../core/i18n.svelte";
   // Own recipe or semi-finished product, saved in bb-mine (same format as 2.x).
   import Icon from "../ui/Icon.svelte";
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { D, MINE_SLUG, OTHER_SEC, mineList, mineSave, mineRemove, mineDraft, mineSync, byId, detail, type Mine } from "../core/catalog";
+  import { libName, D, MINE_SLUG, OTHER_SEC, mineList, mineSave, mineRemove, mineDraft, mineSync, byId, detail, type Mine } from "../core/catalog";
   import { setNote, noteOf } from "../core/notes.svelte";
   import { photoDel, photoGet, photoPut } from "../core/photos";
   import { folders, foldersOf, putIn } from "../core/folders.svelte";
@@ -31,12 +32,12 @@
   // "Make it mine": #new?from=<library recipe id> starts from a copy of that recipe.
   // svelte-ignore state_referenced_locally
   const src = !id ? byId.get(router.route.q.get("from") || "") : undefined;
-  let fromName = $state(""), fromId = $state("");
+  let fromName = $state(""), fromId = $state(""), copied = $state.raw(new Set<string>());
   if (src && !src.mine) detail(src).then((dd) => {
     if (!dd?.c?.length) return; const m = mineDraft(src, dd);
     Object.assign(x, { name: m.name, N: m.N, pg: m.pg || "", kcal: m.kcal || "", diet: m.diet || 0, algs: m.algs, st: m.st || "", steps: m.steps.join("\n"),
       ing: m.ing.length ? m.ing.map((i) => ({ n: pn(String(i[0])), q: i[1] })) : x.ing });
-    fromName = src.t; fromId = src.id;
+    fromName = src.t; fromId = src.id; copied = new Set(x.ing.map((i) => k(i.n))); // the allergens of a library card are checked: its own lines are not asked about
   }).catch(() => toast.show(tx("Could not load the recipe to copy")));
   const k = (s: string) => fold(s).replace(/\s+/g, " ").trim();
   const usedIn = u ? mineList().filter((v) => v.id !== u.id && v.ing.some((i) => k(String(i[0])) === k(u.name))).length : 0;
@@ -66,6 +67,8 @@
     img.then(() => photoDel(ph)).catch(() => {});
     router.go("#c-" + MINE_SLUG);
   }
+  /** Allergens the ingredient names speak of and the cook has not ticked; a sub-recipe brings its own. */
+  const untold = $derived([...new Set(x.ing.filter((i) => i.n.trim() && !copied.has(k(i.n))).flatMap((i) => semis.find((v) => k(v.name) === k(i.n))?.algs ?? guessAlgs([libName(i.n) ?? i.n])))].filter((a) => !x.algs.includes(a)).sort((a, b) => a - b));
   function toggleAlg(n: number) { x.algs = x.algs.includes(n) ? x.algs.filter((a) => a !== n) : [...x.algs, n]; }
 </script>
 <div class="page">
@@ -110,7 +113,8 @@
       <label class="tf"><span>{tx("Storage")}</span><input bind:value={x.st} placeholder={tx("e.g. 0–4 °C 3 days")} /></label>
       <div class="tf"><span>{tx("Diet")}</span><Seg options={["None", "Vegetarian", "Vegan"]} value={x.diet} onchange={(i) => (x.diet = i)} /></div>
       <div class="tf"><span>{tx("Allergens it contains")}</span>
-        <div class="al">{#each Object.entries(ALG) as [n, a]}<button class="chip" class:on={x.algs.includes(+n)} aria-pressed={x.algs.includes(+n)} onclick={() => toggleAlg(+n)}><i>{n}</i>{tx(a)}</button>{/each}</div></div>
+        <div class="al">{#each Object.entries(ALG) as [n, a]}<button class="chip" class:on={x.algs.includes(+n)} aria-pressed={x.algs.includes(+n)} onclick={() => toggleAlg(+n)}><i>{n}</i>{tx(a)}</button>{/each}</div>
+        {#if untold.length}<div class="miss"><p>{tx("By the ingredient names also:")} <b>{untold.map((a) => tx((ALG as Record<number, string>)[a])).join(", ")}</b></p><Button small icon="plus" onclick={() => (x.algs = [...x.algs, ...untold])}>{tx(untold.length > 1 ? "Tick them" : "Tick it")}</Button></div>{/if}</div>
     </section>
 
     <div class="acts end">
@@ -130,6 +134,7 @@
   .ir input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
   .ir .q { text-align: right; font-variant-numeric: tabular-nums; }
   .x { width: 44px; height: 44px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .miss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; } .miss p { font-size: 14.5px; }
   .al { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 0; border-radius: var(--r-c); background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; }
   .chip i { font-style: normal; font-size: 12px; color: var(--muted); }

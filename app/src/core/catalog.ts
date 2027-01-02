@@ -4,7 +4,7 @@ import { homeTime, type HomeDish } from "./home";
 import { SAME } from "./sameProduct";
 import { fold, key, splitName, shelf, stepPieces, slug } from "./util";
 import { dec } from "./dec";
-import { read, write, KEYS } from "./store.svelte";
+import { read, write, onOutside, KEYS } from "./store.svelte";
 
 import { dishArt } from "./dishArt";
 import { ROOT } from "./root";
@@ -128,6 +128,7 @@ function mineToR(u: Mine): Recipe {
   o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t);
   return o;
 }
+onOutside(KEYS.mine, () => { if (D.products.length) mineSync(); });
 export function mineSync() {
   forget(); fixCache.clear();
   const all = read<Mine[]>(KEYS.mine, []);

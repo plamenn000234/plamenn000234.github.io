@@ -10,6 +10,7 @@
   import { toast } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
   import { fmtD } from "../core/files";
+  import { fmtG } from "../core/util";
   let { id = "" }: { id?: string } = $props();
   type Full = { id: string; name: string; at: number; data: Mine };
   let one = $state<Full | null>(null), loading = $state(true), err = $state("");
@@ -21,7 +22,7 @@
   }
   $effect(() => { if (id) open(id); });
   function save(f: Full) { const nid = "s" + f.id; mineSave(euAlgs({ ...f.data, id: nid })); toast.show(tx("Saved to your recipes. Change it as you like")); router.go("#r-" + nid); }
-  const qty = (x: number | string) => (typeof x === "number" ? (x >= 1000 ? Math.round(x / 10) / 100 + " kg" : x + " g") : x);
+  const qty = (x: number | string) => (typeof x === "number" ? fmtG(x) : x);
 </script>
 <div class="page">
   <a class="back" href="#recipes"><Icon name="back" size={16} />{tx("Recipes")}</a>

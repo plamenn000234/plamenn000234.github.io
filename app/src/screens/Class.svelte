@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { csv as toCsv } from "../core/csv"; // "3 of 12": Excel reads 3/12 as a date
   import { t as tx, tf, dloc } from "../core/i18n.svelte";
   import { iso } from "../core/week";
   // A class (teacher mode). Teacher: join code, what the class should do (modules, single lessons, station practice,
@@ -82,14 +83,13 @@
   }
   function csv() {
     const A = c!.assign, head2 = ["Student", "Lessons done", ...A.flatMap((a) => (kind(a) === "m" ? [full(a) + " lessons", full(a) + " test %", full(a) + " passed"] : [full(a)]))];
-    const rows = sts.map((s) => [s.name, (s.prog.done || 0) + "/" + (s.prog.all || 0), ...A.flatMap((a) => {
+    const rows = sts.map((s) => [s.name, (s.prog.done || 0) + " of " + (s.prog.all || 0), ...A.flatMap((a) => {
       const k = kind(a);
-      if (k === "m") { const x = cell(s.prog, a.m); return x ? [x[0] + "/" + x[1], String(x[2]), x[3] ? "yes" : "no"] : ["0", "", "no"]; }
+      if (k === "m") { const x = cell(s.prog, a.m); return x ? [x[0] + " of " + x[1], x[2] ?? "", x[3] ? "yes" : "no"] : ["0", "", "no"]; }
       if (k === "x") { const r = s.prog.x?.[a.m.slice(2)]; return [r ? r.s + "%" : ""]; }
       const v = s.prog.a?.[a.m]; return [k === "p" ? (v ? "signed by " + v : "no") : v ? "read" : "no"];
     })]);
-    const q = (v: string) => (/[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
-    saveFile(fileBase(c!.name) + "_progress.csv", "﻿" + [head2, ...rows].map((r) => r.map(q).join(",")).join("\n"));
+    saveFile(fileBase(c!.name) + "_progress.csv", toCsv([head2, ...rows]));
   }
   /** Where the class goes wrong: questions most students missed in class exams or still have in Repeat mistakes. */
   const weak = $derived.by(() => {

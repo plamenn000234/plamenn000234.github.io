@@ -862,9 +862,12 @@ async function route(req, env, url, ctx) {
     let b; try { b = JSON.parse(raw); } catch { fail(400, "bad_json"); }
     if (!b?.data || b.data.app !== "chefsheet") fail(400, "not_backup");
     if (b.base != null) { const cur = await one(env, "SELECT at FROM sync WHERE uid = ?1", u.id); if ((cur?.at || 0) !== Number(b.base)) fail(409, "changed"); }
-    const at = now(), data = JSON.stringify(b.data);
+    const data = JSON.stringify(b.data), base = b.base == null ? null : Number(b.base);
+    // the check and the write are one statement: of two devices saving at the same moment one gets "changed"; the time always grows, so a base never fits twice
+    const s = await one(env, "INSERT INTO sync(uid, data, at, size) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(uid) DO UPDATE SET data = ?2, at = MAX(?3, sync.at + 1), size = ?4 WHERE ?5 IS NULL OR sync.at = ?5 RETURNING at", u.id, data, now(), data.length, base);
+    if (!s) fail(409, "changed");
+    const at = s.at;
     await run(env, "INSERT INTO syncmeta(uid, device, at) VALUES (?1, ?2, ?3) ON CONFLICT(uid) DO UPDATE SET device = ?2, at = ?3", u.id, str(b.device, 40), at);
-    await run(env, "INSERT INTO sync(uid, data, at, size) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(uid) DO UPDATE SET data = ?2, at = ?3, size = ?4", u.id, data, at, data.length);
     return { at };
   }
 

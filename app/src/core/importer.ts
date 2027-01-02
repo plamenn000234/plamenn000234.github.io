@@ -2,6 +2,8 @@
 // One row per ingredient; the dish name repeats or is left empty under the first row. Steps can sit in their own column.
 import { libName, type Mine } from "./catalog";
 import { ALG } from "./constants";
+import { amount, decimalOf } from "./amount";
+import { guessAlgs } from "./allergenWords";
 
 export type Table = string[][];
 
@@ -39,7 +41,7 @@ export async function parseXlsx(buf: ArrayBuffer): Promise<Table> {
     const out: string[] = [];
     r.querySelectorAll("c").forEach((c) => {
       const t = c.getAttribute("t"), v = c.querySelector("v")?.textContent ?? "";
-      const val = t === "s" ? shared[Number(v)] ?? "" : t === "inlineStr" ? [...c.querySelectorAll("t")].map((x) => x.textContent || "").join("") : t === "b" ? (v === "1" ? "TRUE" : "FALSE") : v;
+      const val = t === "s" ? shared[Number(v)] ?? "" : t === "inlineStr" ? [...c.querySelectorAll("t")].map((x) => x.textContent || "").join("") : t === "b" ? (v === "1" ? "TRUE" : "FALSE") : /^[1-9]\d{0,2}\.\d{3}$/.test(v) ? v + "0" : v; // a number of the workbook: its point is always the decimal one
       out[col(c.getAttribute("r") || "A")] = val;
     });
     rows.push([...out].map((x) => (x ?? "").trim()));
@@ -67,33 +69,6 @@ export function findCols(head: string[]): Cols | null {
   return c.name != null && c.ing != null ? c : null;
 }
 
-// Allergen guess from ingredient names (EU 14). The cook checks it before saving.
-const AL_WORDS: [number, RegExp][] = [
-  [1, /\b(flour|wheat|bread|pasta|spaghetti|noodle|couscous|bulgur|semolina|barley|rye|spelt|brioche|crumbs|pastry|tortilla|beer|seitan)/i],
-  [2, /\b(prawn|shrimp|crab|lobster|langoustine|crayfish|scampi)/i],
-  [3, /\b(egg|eggs|yolk|mayonnaise|meringue|aioli)/i],
-  [4, /\b(fish|salmon|tuna|cod|anchov|sardine|trout|mackerel|haddock|sea ?bass|bream|halibut|fish sauce)/i],
-  [5, /\b(peanut|groundnut)/i],
-  [6, /\b(soy|soya|tofu|miso|edamame|tempeh)/i],
-  [7, /\b(milk|butter|cream|cheese|yog(h)?urt|parmesan|mozzarella|ricotta|mascarpone|ghee|crème|creme|kefir|whey)/i],
-  [8, /\b(almond|hazelnut|walnut|pecan|cashew|pistachio|macadamia|brazil nut|praline|marzipan)/i],
-  [9, /\b(celery|celeriac)/i],
-  [10, /\b(mustard)/i],
-  [11, /\b(sesame|tahini)/i],
-  [12, /\b(wine|sherry|port\b|madeira|marsala|vermouth|shaoxing|dried apricot)/i],
-  [13, /\b(lupin)/i],
-  [14, /\b(mussel|clam|oyster|scallop|squid|octopus|cuttlefish|snail|whelk)/i],
-];
-export function guessAlgs(names: string[]) {
-  const s = new Set<number>();
-  for (const n of names) for (const [a, re] of AL_WORDS) {
-    if (!re.test(n)) continue;
-    if (a === 7 && /\b(vegan|plant|oat|soy|almond|coconut|rice) (milk|butter|cream|cheese|yog)|cocoa butter|peanut butter|butternut|cream of tartar/i.test(n)) continue;
-    if (a === 3 && /eggplant/i.test(n)) continue;
-    s.add(a);
-  }
-  return [...s].sort((a, b) => a - b);
-}
 function algsOf(cell: string) {
   const s = new Set<number>();
   for (const p of cell.split(/[,;/|]+/).map((x) => x.trim()).filter(Boolean)) {
@@ -103,13 +78,14 @@ function algsOf(cell: string) {
   return [...s];
 }
 
-/** Grams from "1.2", "1,2 kg", "250 g", "0.5 l". Anything else (2 pcs, a pinch) stays as text. */
-export function qty(v: string, unit = ""): number | string {
-  const s = (v + " " + unit).trim().toLowerCase().replace(/\s+/g, " ");
-  const m = s.match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|gr|grams?|l|lt|litres?|liters?|ml|cl|dl)?\.?$/);
+const UNIT = "kg|g|gr|grams?|l|lt|litres?|liters?|ml|cl|dl";
+/** Grams from "1.2", "1,2 kg", "1,250 g", "0.5 l". Anything else (2 pcs, a pinch) stays as text. d: the decimal sign of the table. */
+export function qty(v: string, unit = "", d = decimalOf([])): number | string {
+  const own = new RegExp(`\\d\\s*(?:${UNIT})\\.?$`, "i").test(v.trim()), s = (own ? v : v + " " + unit).trim().toLowerCase().replace(/\s+/g, " ");
+  const m = s.match(new RegExp(`^(\\d[\\d.,' ’]*?)\\s*(${UNIT})?\\.?$`));
   if (!m) return v.trim() ? (v + (unit ? " " + unit : "")).trim() : "";
-  const n = parseFloat(m[1].replace(",", ".")), u = m[2] || "g";
-  const k = u === "kg" || u.startsWith("l") ? 1000 : u === "cl" ? 10 : u === "dl" ? 100 : 1;
+  const u = m[2] || "g", k = u === "kg" || u.startsWith("l") ? 1000 : u === "cl" ? 10 : u === "dl" ? 100 : 1;
+  const n = amount(m[1], k === 1000 ? (/,/.test(m[1]) ? "," : ".") : d); // 1,250 kg is a kilo and a quarter in any language
   return Math.round(n * k * 100) / 100;
 }
 
@@ -117,15 +93,15 @@ export interface Draft extends Omit<Mine, "id"> { guessed: boolean; warn: string
 /** Rows to recipes. Returns null when the header has no dish name and ingredient columns. */
 export function toDrafts(rows: Table): Draft[] | null {
   const hi = rows.findIndex((r) => findCols(r)); if (hi < 0) return null;
-  const c = findCols(rows[hi])!, out: Draft[] = []; let cur: Draft | null = null;
+  const c = findCols(rows[hi])!, d = decimalOf(rows.slice(hi + 1).flatMap((r) => [r[c.q], r[c.pg]].map((x) => x || ""))), headUnit = (c.q != null && rows[hi][c.q].match(/(?:^|[\s(,/])(kg|ml|cl|dl|l|g)\)?\s*$/i)?.[1]) || "", out: Draft[] = []; let cur: Draft | null = null;
   const cell = (r: string[], k: string) => (c[k] != null ? (r[c[k]] || "").trim() : "");
   for (const r of rows.slice(hi + 1)) {
     const name = cell(r, "name");
     if (name && (!cur || name !== cur.name)) { cur = { name, N: 1, pg: 0, kcal: 0, diet: 0, algs: [], ing: [], steps: [], st: "", guessed: true, warn: [] }; out.push(cur); }
     if (!cur) continue;
     const N = parseFloat(cell(r, "N").replace(",", ".")); if (N > 0 && cur.N === 1) cur.N = Math.round(N);
-    const pg = qty(cell(r, "pg")); if (typeof pg === "number" && pg > 0 && !cur.pg) cur.pg = pg;
-    const ing = cell(r, "ing"); if (ing) cur.ing.push([ing, qty(cell(r, "q"), cell(r, "unit"))]);
+    const pg = qty(cell(r, "pg"), "", d); if (typeof pg === "number" && pg > 0 && !cur.pg) cur.pg = pg;
+    const ing = cell(r, "ing"); if (ing) cur.ing.push([ing, qty(cell(r, "q"), cell(r, "unit") || headUnit, d)]);
     const st = cell(r, "step"); if (st) cur.steps.push(...st.split(/\n+/).map((x) => x.replace(/^\s*\d+[.)]\s*/, "").trim()).filter(Boolean));
     const sto = cell(r, "st"); if (sto && !cur.st) cur.st = sto;
     const al = cell(r, "al"); if (al) { cur.algs = [...new Set([...cur.algs, ...algsOf(al)])].sort((a, b) => a - b); cur.guessed = false; }

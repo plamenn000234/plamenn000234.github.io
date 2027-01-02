@@ -9,6 +9,8 @@
   import { ord, compute, money } from "../core/kitchen.svelte";
   import { D } from "../core/catalog";
   import { makePdf, fmtD, fmtHM } from "../core/files";
+  import { iso } from "../core/week";
+  import { day } from "../core/day.svelte";
   import { fmtQ } from "../core/util";
   import { fold } from "../core/util";
   import { toast } from "../core/ui.svelte";
@@ -18,7 +20,7 @@
   const v = $derived(S.v);
   const num = (s: unknown) => { const n = parseFloat(String(s ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
   const hm = fmtHM;
-  const when = (t: number) => (new Date(t).toDateString() === new Date().toDateString() ? "Today " : fmtD(t) + " ") + hm(t);
+  const when = (t: number) => (iso(new Date(t)) === day.v ? tx("Today") : fmtD(t)) + " " + hm(t);
   const names = [...new Set(D.products.map((p) => pn(p[0])))].sort((a, b) => a.localeCompare(b));
 
   /* on hand */
