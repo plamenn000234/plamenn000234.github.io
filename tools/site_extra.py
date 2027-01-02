@@ -647,6 +647,9 @@ TG.extend(ARTS)
 TG.GUIDE.update(FQ.GUIDE_ADD)  # 22.12: how-to for the unit converter and the gastronorm pans  # 15.12: longer cook-chill article, new laminated dough article
 CARD_LINK = {"en": "The tech card", "es": "La ficha técnica", "de": "Die Rezeptur"}
 # what the reader of one article needs next
+# the day each article went on the site
+ART_DATE = {"food-cost-menu-price": "2026-11-30", "gross-net-weight-order": "2026-11-30", "cooling-cooked-food-safely": "2026-11-30", "brine-cure-salt-percentage": "2026-12-04", "core-temperatures-meat-poultry-fish": "2026-12-04",
+            "beurre-noisette-brown-butter": "2026-12-14", "temper-chocolate-on-marble": "2026-12-14", "water-biscuits-crackers-for-cheese": "2026-12-14", "laminated-dough-croissant-puff-pastry": "2026-12-15"}
 ART_NEXT = {"food-cost-menu-price": "gross-net-weight-order core-temperatures-meat-poultry-fish", "gross-net-weight-order": "food-cost-menu-price cooling-cooked-food-safely",
             "cooling-cooked-food-safely": "core-temperatures-meat-poultry-fish brine-cure-salt-percentage", "core-temperatures-meat-poultry-fish": "cooling-cooked-food-safely brine-cure-salt-percentage",
             "brine-cure-salt-percentage": "core-temperatures-meat-poultry-fish gross-net-weight-order", "temper-chocolate-on-marble": "laminated-dough-croissant-puff-pastry beurre-noisette-brown-butter",
@@ -868,7 +871,7 @@ def build(ctx):
         for a in ARTS:
             A = a[lang]; u = sp("arts", lang) + A["slug"] + "/"
             body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in A["b"])
-            ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Toquebook"}}
+            ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "datePublished": ART_DATE[a["en"]["slug"]], "author": {"@type": "Organization", "name": "Toquebook"}}
             if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"].split(":")[0]}</a>'
             else: link = f'<a class="btn p" href="{recipe_url[a["card"]]}">{CARD_LINK[lang]}: {e(names[a["card"]])}</a>'
             nxt = "".join(art_row(by_slug[x], lang) for x in ART_NEXT[a["en"]["slug"]].split())

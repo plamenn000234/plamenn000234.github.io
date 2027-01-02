@@ -728,6 +728,8 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     if not og and "make" in PAGE_OG:
         f_ = PAGE_OG["make"](path, (alts or {}).get("en", path), body, desc, lang)
         og = f_ and BASE + f_
+    if ld and isinstance(ld, dict) and ld.get("@type") == "Article":  # search results want a picture and the address of an article
+        ld = {**ld, **({"image": [og]} if og else {}), "mainEntityOfPage": canon, "publisher": {"@type": "Organization", "name": "Toquebook", "url": BASE + "/", "logo": BASE + "/img/icon-192.png"}}
     alt = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{v}">' for k, v in (alts or {}).items())
     if alts: alt += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts["en"]}">'
     # the same header on every page: pages in one language only switch to the home page of the other languages
