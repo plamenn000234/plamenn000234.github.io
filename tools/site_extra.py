@@ -646,6 +646,12 @@ ARTS = [
 TG.extend(ARTS)
 TG.GUIDE.update(FQ.GUIDE_ADD)  # 22.12: how-to for the unit converter and the gastronorm pans  # 15.12: longer cook-chill article, new laminated dough article
 CARD_LINK = {"en": "The tech card", "es": "La ficha técnica", "de": "Die Rezeptur"}
+# what the reader of one article needs next
+ART_NEXT = {"food-cost-menu-price": "gross-net-weight-order core-temperatures-meat-poultry-fish", "gross-net-weight-order": "food-cost-menu-price cooling-cooked-food-safely",
+            "cooling-cooked-food-safely": "core-temperatures-meat-poultry-fish brine-cure-salt-percentage", "core-temperatures-meat-poultry-fish": "cooling-cooked-food-safely brine-cure-salt-percentage",
+            "brine-cure-salt-percentage": "core-temperatures-meat-poultry-fish gross-net-weight-order", "temper-chocolate-on-marble": "laminated-dough-croissant-puff-pastry beurre-noisette-brown-butter",
+            "water-biscuits-crackers-for-cheese": "laminated-dough-croissant-puff-pastry food-cost-menu-price", "beurre-noisette-brown-butter": "laminated-dough-croissant-puff-pastry temper-chocolate-on-marble",
+            "laminated-dough-croissant-puff-pastry": "temper-chocolate-on-marble beurre-noisette-brown-butter"}
 ART_HEAD = {"en": ("Articles for professional cooks", "Short, practical articles on costing, ordering and food safety, written by a working chef."),
             "es": ("Artículos para cocineros profesionales", "Artículos cortos y prácticos sobre escandallos, pedidos y seguridad alimentaria, escritos por un chef en activo."),
             "de": ("Artikel für Profiköche", "Kurze, praktische Artikel über Kalkulation, Bestellung und Lebensmittelsicherheit, geschrieben von einem aktiven Küchenchef.")}
@@ -853,6 +859,10 @@ def build(ctx):
         urls.append(sp("gloss", lang))
 
     # articles
+    def art_row(a, lang):
+        A = a[lang]
+        return f'<li><a href="{sp("arts", lang)}{A["slug"]}/">{LK.small_pic(LK.SUBJECT_PIC["articles"][a["en"]["slug"]], 96)}<b>{e(A["t"])}</b><small>{e(A["d"])}</small></a></li>'
+    by_slug = {a["en"]["slug"]: a for a in ARTS}
     for lang in LANGS:
         lst = ""
         for a in ARTS:
@@ -861,11 +871,12 @@ def build(ctx):
             ld = {"@context": "https://schema.org", "@type": "Article", "headline": A["t"], "description": A["d"], "inLanguage": lang, "author": {"@type": "Organization", "name": "Toquebook"}}
             if "tool" in a: link = f'<a class="btn p" href="{calc_url[a["tool"]][lang]}">{W[lang]["tool_link"]}: {C_TXT[a["tool"]][lang]["h1"].split(":")[0]}</a>'
             else: link = f'<a class="btn p" href="{recipe_url[a["card"]]}">{CARD_LINK[lang]}: {e(names[a["card"]])}</a>'
+            nxt = "".join(art_row(by_slug[x], lang) for x in ART_NEXT[a["en"]["slug"]].split())
             page(u, A.get("st", A["t"]) + " | Toquebook", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
-                 f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div>',
+                 f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div><h2>{dict(en="Read next", es="Sigue leyendo", de="Weiterlesen")[lang]}</h2><ul class="list arl">{nxt}</ul>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
-            lst += f'<li><a href="{u}">{LK.small_pic(LK.SUBJECT_PIC["articles"][a["en"]["slug"]], 96)}<b>{e(A["t"])}</b><small>{e(A["d"])}</small></a></li>'
+            lst += art_row(a, lang)
         h, d = ART_HEAD[lang]
         page(sp("arts", lang), h + " | Toquebook", d, f'<h1>{h}</h1><p class="lead">{d}</p><ul class="list arl">{lst}</ul>', None, lang, alts_of("arts"))
         urls.append(sp("arts", lang))

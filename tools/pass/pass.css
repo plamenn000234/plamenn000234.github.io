@@ -118,7 +118,9 @@ small.hsk{display:block;margin:0;font:600 14px/1.4 Plex,Inter,sans-serif!importa
 .shw2 li{margin:0}.shw2 a{display:block;color:var(--ink);text-align:center;text-decoration:none;padding:0 6px;border-radius:4px}.shw2 img{display:block;width:100%;max-width:96px;height:96px;margin:20px auto 0;object-fit:contain;mix-blend-mode:multiply;transition:transform .2s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}.shw2 b{display:block;margin-top:22px;font-size:15px;font-weight:600;line-height:1.25}
 .shw2 a:hover img{transform:translateY(-5px)}.shw2 a:hover b{color:var(--acc)}
 @media (prefers-color-scheme:dark){.shw2 img{mix-blend-mode:normal;filter:brightness(.94)}}
+.shw2.mor{margin-bottom:22px}.shw2.mor ul{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.shw2 small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--muted)}
 @media(max-width:1020px){.shw2{margin-inline:-16px;padding-inline:16px}.shw2 ul{grid-template-columns:repeat(11,112px);width:max-content}}
+@media(max-width:1020px){.shw2.mor ul{grid-template-columns:repeat(var(--n),124px)}}
 /* the app with two of its screens */
 .two2{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px 56px;align-items:stretch}.ap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;overflow:hidden}.ph{display:flex;gap:14px;align-self:end;height:330px;overflow:hidden}.ph img{width:200px;height:auto;align-self:flex-start}.ph img+img{margin-top:42px}
 @media(max-width:1020px){.two2{grid-template-columns:1fr}}@media(max-width:620px){.ap{grid-template-columns:1fr;gap:18px}.ph{height:270px;justify-content:center}.ph img{width:46%}}

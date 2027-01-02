@@ -1212,13 +1212,18 @@ def main():
         if diet: ld["suitableForDiet"] = "https://schema.org/VeganDiet" if diet == 2 else "https://schema.org/VegetarianDiet"
         pool = [b for b in by_folder.get(fi, []) if b[0] != rid and (lang != "es" or b[0] in ES)]
         pool.sort(key=lambda b: (b[3] != sub, fame(b)))  # 11: a main course is followed by mains, not soups; 15.12: the cards Google already shows first
-        pool = pool[:8]; dn = dupnames(pool, lang)
-        rel = "".join(f'<li><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{dsub(b, lang, dn)}{e(nlab(b, lang))}{", " + str(b[8]) + " kcal" if b[8] else ""}</small></a></li>' for b in pool)
         # the dish next to this one by what is in it, with its drawing; the names below are the same collection
         near = [BYID[x] for x in EX["s"].get(rid, []) if x in BYID and x in recipe_url and (lang != "es" or x in ES) and x not in NI_]
         seen_p = {}; near = [b for b in near if seen_p.setdefault(pic_of(b), []).append(b) or len(seen_p[pic_of(b)]) < 3][:6]  # no column of the same drawing
-        pool = [b for b in pool if b not in near]
-        allc = f'<p class="allc"><a href="{cpath(fi, lang)}">{dict(en="All", es="Todas:")[lang]} {len(by_folder[fi]) if lang == "en" else ""} {e(fname)}</a></p>'.replace("  ", " ")
+        # the rest of the collection stands on the steel shelf of the home page: eight known dishes, each with a drawing of its own
+        rel_, on_ = [], {pic} | {pic_of(b) for b in near}
+        for fits in (lambda b: pic_of(b) not in on_ and len(short(name_of(b, lang))) <= 30, lambda b: pic_of(b) not in on_, lambda b: True):
+            for b in pool:
+                if len(rel_) < 8 and b not in rel_ and b not in near and fits(b): rel_.append(b); on_.add(pic_of(b))
+        dn = dupnames(rel_, lang)
+        rel = "".join(f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><b>{e(short(name_of(b, lang)))}</b><small>{dsub(b, lang, dn).removesuffix("<br>")}</small></a></li>'.replace("<small></small>", "") for b in rel_)
+        adj = lang == "en" and CGROUP.get(fname) == "cuisine" and not re.search(r"Tapas|Dim Sum|Izakaya|Counter|Nikkei|Bar|Cooking", fname)
+        allc = f'<p class="allc"><a href="{cpath(fi, lang)}">{f"Todas: {e(fname)}" if lang == "es" else f"All {len(by_folder[fi])} {e(fname)} dishes" if adj else f"All {len(by_folder[fi])} cards in {e(fname)}"}</a></p>'
         nearh = "".join(f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>{e(short(name_of(b, lang)))}</b><small>{e(", ".join(x for x in (split_name(name_of(b, lang))[1].replace(" · ", ", "), f"{b[8]} kcal" if b[8] else "") if x))}</small></span></a></li>' for b in near)
         cards_root = "/es/recetas/" if lang == "es" else "/recipes/"
         # tech cards this one refers to ("see the Pâte Sucrée tech card")
@@ -1261,8 +1266,8 @@ def main():
 <div class="two"><section class="card paper" id="ing"><h2 style="margin-top:0">{R["ing"]}</h2><div class="pre pph" role="group" aria-label="{R["portions"].capitalize()}">{PRESETS}</div>{ing_col}{ing_app}</section><section class="card" id="met"><h2 style="margin-top:0">{R["method"]}</h2>{step_col}
 {lnk}{f'<h3>{R["storage"]}</h3><p>{P.units_nbsp(e(stg))}</p>' if stg else ''}</section></div>
 <div class="fact"><div><h2 id="alg">{R["allergens"]}</h2>{alg_html}</div><div>{nut.replace("<h2>", '<h2 id="nut">', 1)}</div></div>
-{note_html}<div class="np">{f'<h2>{dict(en="Close to this dish", es="Platos parecidos")[lang]}</h2><ul class="dsh">{nearh}</ul>' if nearh else ""}{calc}
-{f'<h2>{R["more"]} {e(fname)}</h2><ul class="list grid">{rel}</ul>{allc}' if rel else ''}</div>
+{note_html}<div class="np">{f'<h2>{dict(en="Close to this dish", es="Platos parecidos")[lang]}</h2><ul class="dsh">{nearh}</ul>' if nearh else ""}{f'<h2>{f"More {e(fname)} dishes" if adj else R["more"] + " " + e(fname)}</h2><div class="shw2 mor"><ul style="--n:{len(rel_)}">{rel}</ul></div>{allc}' if rel else ''}
+{calc}</div>
 <script src="/s.js" defer></script><script src="/cook.js" defer></script>"""
         alts = {"en": recipe_url[rid], "es": es_url[rid]} if rid in ES else None
         og = None
