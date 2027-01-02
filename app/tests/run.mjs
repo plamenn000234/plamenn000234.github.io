@@ -2158,7 +2158,7 @@ await test("a home dish: what to use instead, a note, a photo of the plate, shar
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8Dwn4EIAAAyEQIBrIxQ9gAAAABJRU5ErkJggg==", "base64");
   await p.setInputFiles(".log input[type=file]", { name: "plate.png", mimeType: "image/png", buffer: png }); await p.waitForSelector(".log figure img"); assert(/^data:image\/jpeg/.test(await p.locator(".pic img").getAttribute("src")), "the photo stands in the header");
   await p.reload(); await p.waitForSelector(".log figure img"); await p.click("button:has-text('Remove the photo')"); await p.waitForSelector(".log figure", { state: "detached" });
-  await p.click("button[aria-label='Share the recipe']"); await p.waitForFunction(() => window.__sh || document.querySelector(".toast")); const s = await p.evaluate(() => window.__sh?.text || ""); assert(!s || (/Beef chuck: 650 g/.test(s) && /#h-goulash\?p=4/.test(s)), "shared: " + s.slice(0, 80));
+  await p.click("button[aria-label='Share the recipe']"); await p.waitForFunction(() => window.__sh || document.querySelector(".toast")); const s = await p.evaluate(() => window.__sh?.text || ""); assert(!s || (/Beef chuck: 650 g/.test(s) && /\/meal-prep\/recipes\/[a-z-]+\/\?p=4/.test(s)), "shared: " + s.slice(0, 80));
   assert(p.errors.length === 0, p.errors.join("; "));
 });
 

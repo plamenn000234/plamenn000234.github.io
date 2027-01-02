@@ -113,10 +113,10 @@ class Router {
       const h = location.hash, qi = h.indexOf("?"), base = qi >= 0 ? h.slice(0, qi) : h;
       if (REDIRECT[base]) history.replaceState(null, "", REDIRECT[base] + (qi >= 0 ? h.slice(qi) : ""));
       const next = location.hash, same = next === this.#want; if (anim && same) return; this.#want = next;
-      const at = this.#at, left = this.#trail[at]?.h, y = this.#arrive(next), from = this.#at < at ? left : undefined, hello = () => arrived({ first: !anim, home: parse(next).view === "today", from }); if (same) { hello(); return; }
+      const at = this.#at, left = this.#trail[at]?.h, y = this.#arrive(next), from = this.#at < at ? left : undefined, hello = () => arrived({ home: parse(next).view === "today", from }); if (same) return;
       const d: any = document, show = () => { flushSync(() => (this.hash = next)); this.#scroll(y); hello(); };
       if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const old = band(), pic = hero(this.hash, next); const t = d.startViewTransition(() => { show(); const now = band(); d.documentElement.style.setProperty("--vt-h", (old && now ? Math.min(old, now) : old || now) + "px"); return pic.land(); }); t.ready?.catch(() => {}); t.finished?.then(pic.done, pic.done); t.updateCallbackDone?.catch(() => {}); }
-      else if (anim) show(); else { this.hash = next; hello(); }
+      else if (anim) show(); else this.hash = next;
     };
     fix(false);
     addEventListener("hashchange", () => fix(true));

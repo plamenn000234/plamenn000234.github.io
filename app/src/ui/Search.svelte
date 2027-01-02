@@ -5,7 +5,7 @@
   import RecipeRow from "./RecipeRow.svelte";
   import HomeHits from "./HomeHits.svelte";
   import { who } from "../core/who.svelte";
-  import { TOOLS } from "../tools/registry.svelte";
+  import { TOOLS, findTools } from "../tools/registry.svelte";
   import { byId, dishPic, search } from "../core/catalog";
   import { looseNote } from "../core/plainSearch";
   import Dish from "./Dish.svelte";
@@ -28,7 +28,7 @@
   $effect(() => { if (open) { setTimeout(() => el?.focus(), 30); if (who.home) home.load().catch(() => {}); if (!LD.ready) loadLearn().then(() => (learnReady = true)).catch(() => {}); } });
   const ways = PLACES.filter((p) => ["#recipes-have", "#import", "#new"].includes(p.href)); // nothing found: three ways on
   const toks = $derived(fold(q).split(/\s+/).filter((t) => t.length > 1));
-  const tools = $derived(toks.length ? TOOLS.filter((t) => toks.every((k) => fold(t.name + " " + t.desc + " " + t.kw + " " + t.group).includes(k))) : TOOLS.filter((t) => !t.hide?.()).slice(0, 4));
+  const tools = $derived(toks.length ? findTools(q) : TOOLS.filter((t) => !t.hide?.()).slice(0, 4));
   const spots = $derived(toks.length ? places(q, who.home) : []);
   const res = $derived.by(() => { const r = toks.length ? search({ q, coll: -1, diet: 0, free: new Set(), low: false, sort: "rel", home: who.home }) : { list: [], q: null, n: 0 }; return r.q && (spots.length || tools.length) ? { ...r, list: [], q: null } : r; }), recipes = $derived(res.list.slice(0, 8));
   const lessons = $derived.by(() => { learnReady; if (!toks.length || !LD.ready) return []; const out: { id: string; t: string; m: string }[] = [];
