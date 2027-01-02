@@ -2,7 +2,7 @@
 // Without an account the app works as before. Signed in: a cloud copy, shared kitchens with roles,
 // a live prep board, verifiable certificates and community recipes.
 // The session token is kept in its own key, outside bb-*, so it never lands in a backup file.
-import { backup, restore, mergeIn, initMt, setOnWrite, mtimes } from "./store.svelte";
+import { backup, restore, mergeIn, setBase, initMt, setOnWrite, mtimes } from "./store.svelte";
 import { phCapture, obs, startObserve } from "./observe";
 import { toast } from "./ui.svelte";
 import { t as tx } from "./i18n.svelte";
@@ -121,20 +121,27 @@ export async function refresh() {
 
 /* ---------- cloud copy and sync between devices ----------
    Every part (favourites, own recipes, orders, notes, Learn progress …) carries the time it last changed.
-   A device takes the parts that changed later on another device and keeps its own newer ones. */
+   A device takes the parts that changed later on another device and keeps its own newer ones; a list changed on both is joined. */
 export const DEVICE = (() => { try { let d = localStorage.getItem("cs-dev"); if (!d) { d = Math.random().toString(36).slice(2, 12); localStorage.setItem("cs-dev", d); } return d; } catch { return "x"; } })();
-export async function pushCopy() { const j = await api<{ at: number }>("PUT", "/sync", { data: backup(), device: DEVICE }); cloud.a.syncAt = j.at; cloud.save(); dirty = false; return j.at; }
+let dirty = false;
+async function push(careful: boolean) {
+  const data = backup(); dirty = false;
+  try { const j = await api<{ at: number }>("PUT", "/sync", { data, device: DEVICE, ...(careful ? { base: cloud.a.syncAt } : {}) }); cloud.a.syncAt = j.at; cloud.save(); setBase(data.mt as Record<string, number>); return j.at; }
+  catch (e) { dirty = true; throw e; }
+}
+export const pushCopy = () => push(false);
 export async function pullCopy() {
   const j = await api<{ at: number; data: any }>("GET", "/sync"); if (!j.data) return -1;
-  const n = restore(j.data); cloud.a.syncAt = j.at; cloud.save(); return n;
+  const n = restore(j.data); setBase(j.data.mt); cloud.a.syncAt = j.at; cloud.save(); return n;
 }
-let dirty = false, timer: any = 0, lastCheck = 0, running: Promise<number> | null = null;
+let timer: any = 0, lastCheck = 0, running: Promise<number> | null = null;
 /** Takes in what changed on the other devices. Returns how many parts changed here. */
 async function pullNewer() {
   const m = await api<{ at: number; device: string }>("GET", "/sync?meta=1"); lastCheck = Date.now();
   if (!m.at || m.at <= cloud.a.syncAt) return 0;
-  const j = await api<{ at: number; data: any }>("GET", "/sync"); const n = m.device === DEVICE ? 0 : mergeIn(j.data);
-  cloud.a.syncAt = j.at; cloud.save(); return n;
+  const j = await api<{ at: number; data: any }>("GET", "/sync"); const x = m.device === DEVICE ? null : mergeIn(j.data, !cloud.a.syncAt);
+  if (x?.joined) dirty = true; if (x?.stale) cloud.fresh = true;
+  cloud.a.syncAt = j.at; cloud.save(); return x?.n || 0;
 }
 /** Pulls, then saves this device's changes. Safe to call often. */
 export function syncNow(): Promise<number> {
@@ -142,10 +149,10 @@ export function syncNow(): Promise<number> {
   return (running ||= (async () => {
     let n = 0;
     try {
-      n = await pullNewer(); if (n) cloud.fresh = true;
+      n = await pullNewer();
       if (dirty || !cloud.a.syncAt) {
-        try { const j = await api<{ at: number }>("PUT", "/sync", { data: backup(), device: DEVICE, base: cloud.a.syncAt }); cloud.a.syncAt = j.at; cloud.save(); dirty = false; }
-        catch (e) { if (e instanceof ApiError && e.code === "changed") { const k = await pullNewer(); if (k) cloud.fresh = true; n += k; const j = await api<{ at: number }>("PUT", "/sync", { data: backup(), device: DEVICE, base: cloud.a.syncAt }); cloud.a.syncAt = j.at; cloud.save(); dirty = false; } else throw e; }
+        try { await push(true); }
+        catch (e) { if (e instanceof ApiError && e.code === "changed") { n += await pullNewer(); await push(true); } else throw e; }
       }
     } catch {} finally { running = null; }
     return n;
