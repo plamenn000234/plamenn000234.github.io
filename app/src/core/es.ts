@@ -354,6 +354,7 @@ export const ES: Record<string, string> = {
 "ingredients": "ingredientes",
 "steps": "pasos",
 "already in My recipes": "ya está en Mis recetas",
+"Your data is larger than the cloud copy may be (2 MB), so new changes stay on this device. Save a backup file in Settings → Your data, and delete old orders, logs or recipes you no longer need.": "Tus datos ocupan más de lo que admite la copia en la nube (2 MB), así que los cambios nuevos se quedan en este dispositivo. Guarda un archivo de copia en Ajustes → Tus datos y borra pedidos, registros o recetas que ya no necesites.",
 "By the ingredient names also:": "Por los nombres de los ingredientes, también:",
 "Tick them": "Marcarlos",
 "Tick it": "Marcarlo",

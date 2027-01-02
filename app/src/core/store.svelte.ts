@@ -39,7 +39,7 @@ const MT = "cs-mt";
 let quiet = false, onWrite: (() => void) | null = null;
 export function mtimes(): Record<string, number> { try { const v = JSON.parse(localStorage.getItem(MT) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
 export function saveMt(m: Record<string, number>) { try { localStorage.setItem(MT, JSON.stringify(m)); } catch {} }
-function touchKey(k: string) { if (quiet || k === KEYS.schema) return; const m = mtimes(); m[k] = Date.now(); saveMt(m); onWrite?.(); }
+function touchKey(k: string) { if (quiet || k === KEYS.schema) return; const m = mtimes(); m[k] = Math.max(Date.now(), (m[k] || 0) + 1); saveMt(m); onWrite?.(); } // never earlier than before: with a slow clock a new change would lose to the old one
 /** Called after every local change (the sync uses it to save a little later). */
 export function setOnWrite(f: (() => void) | null) { onWrite = f; }
 /** Data saved before change times existed counts as very old, so a newer copy from another device wins. */
@@ -56,6 +56,8 @@ export const onOutside = (k: Key, f: () => void) => { live.set(k, { take: f, put
 const BASE = "cs-mt-base";
 export function setBase(m: Record<string, number> | undefined) { try { localStorage.setItem(BASE, JSON.stringify(m || {})); } catch {} }
 function base(): Record<string, number> | null { try { const v = JSON.parse(localStorage.getItem(BASE) || "null"); return v && typeof v === "object" ? v : null; } catch { return null; } }
+/** Is there a change the server has not seen? at = the last meeting, for an app from before its times were kept. */
+export function changedHere(at: number): boolean { const m = mtimes(), b = base(); return Object.keys(m).some((k) => k !== KEYS.schema && (b ? m[k] !== (b[k] || 0) : m[k] > at)); }
 /** Takes in another device's copy. The part that changed later wins; a list that changed on both sides since they last met is joined, so
     neither loses what was added (core/merge.ts). first = this device has never met the server: what both have is joined too.
     n = parts changed here, joined = parts the server does not have like this yet, stale = a screen must be loaded again to show them. */

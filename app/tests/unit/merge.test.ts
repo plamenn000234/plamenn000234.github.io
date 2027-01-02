@@ -1,7 +1,7 @@
 // Two devices of one cook that were changed apart (one without internet): nothing that was added on either may be lost.
 import { beforeEach, describe, expect, test, vi } from "vitest";
 vi.hoisted(() => { (globalThis as any).location ??= { href: "http://localhost/v3/", hash: "" }; });
-import { KEYS, Persisted, mergeIn, mtimes, setBase } from "../../src/core/store.svelte";
+import { KEYS, Persisted, changedHere, mergeIn, mtimes, setBase, write } from "../../src/core/store.svelte";
 import { join } from "../../src/core/merge";
 
 const put = (k: string, v: unknown, mt: number) => { localStorage.setItem(k, JSON.stringify(v)); localStorage.setItem("cs-mt", JSON.stringify({ ...mtimes(), [k]: mt })); };
@@ -29,6 +29,18 @@ describe("the copy of another device", () => {
     put(KEYS.favs, ["a"], 10); setBase({ [KEYS.favs]: 10 }); const f = new Persisted<string[]>(KEYS.favs, []);
     const r = mergeIn(copy({ [KEYS.favs]: ["a", "b"] }, { [KEYS.favs]: 30 })); expect(r.stale).toBe(false); expect([...f.v]).toEqual(["a", "b"]);
     f.set([...f.v, "c"]); expect(has(KEYS.favs)).toEqual(["a", "b", "c"]);
+  });
+});
+describe("a phone with a slow clock", () => {
+  test("its change after the meeting still counts as the later one", () => {
+    const ahead = Date.now() + 3600e3; put(KEYS.week, { items: [1] }, ahead); setBase({ [KEYS.week]: ahead });
+    write(KEYS.week, { items: [2] }); expect(mtimes()[KEYS.week]).toBeGreaterThan(ahead);
+    mergeIn(copy({ [KEYS.week]: { items: [1] } }, { [KEYS.week]: ahead })); expect(has(KEYS.week)).toEqual({ items: [2] });
+  });
+  test("what was changed before the app was closed is known at the next start", () => {
+    expect(changedHere(5)).toBe(false); put(KEYS.favs, ["a"], 10); setBase({ [KEYS.favs]: 10 }); expect(changedHere(50)).toBe(false);
+    write(KEYS.favs, ["a", "b"]); expect(changedHere(Date.now() + 3600e3)).toBe(true);
+    localStorage.removeItem("cs-mt-base"); put(KEYS.favs, ["a"], 10); expect(changedHere(5)).toBe(true); expect(changedHere(50)).toBe(false); // an app from before the base was kept
   });
 });
 describe("joining two lists", () => {

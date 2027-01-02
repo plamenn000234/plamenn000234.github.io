@@ -2,7 +2,7 @@
 // Without an account the app works as before. Signed in: a cloud copy, shared kitchens with roles,
 // a live prep board, verifiable certificates and community recipes.
 // The session token is kept in its own key, outside bb-*, so it never lands in a backup file.
-import { backup, restore, mergeIn, setBase, initMt, setOnWrite, mtimes } from "./store.svelte";
+import { backup, restore, mergeIn, setBase, initMt, setOnWrite, changedHere } from "./store.svelte";
 import { phCapture, obs, startObserve } from "./observe";
 import { toast } from "./ui.svelte";
 import { t as tx } from "./i18n.svelte";
@@ -26,6 +26,7 @@ class Cloud {
   google = $state<string | null>(null); // the Google client id from the server, "" = not set up yet, null = not asked
   googleIos = ""; // the same for the iPhone app, which has its own client id
   online = $state(true);
+  tooBig = $state(false); // the cloud refused the copy: this device's changes are not in it
   busy = $state(false);
   fresh = $state(false); // another device's changes were taken in: the screens show them after a reload
   get signed() { return !!this.a.token && !!this.a.user; }
@@ -129,7 +130,8 @@ async function push(careful: boolean) {
   try { const j = await api<{ at: number }>("PUT", "/sync", { data, device: DEVICE, ...(careful ? { base: cloud.a.syncAt } : {}) }); cloud.a.syncAt = j.at; cloud.save(); setBase(data.mt as Record<string, number>); return j.at; }
   catch (e) { dirty = true; throw e; }
 }
-export const pushCopy = () => push(false);
+/** "Save now". With the sync on it takes in the other devices first; with it off this device's copy replaces the one in the cloud. */
+export const pushCopy = () => (cloud.a.auto ? meet() : push(false));
 export async function pullCopy() {
   const j = await api<{ at: number; data: any }>("GET", "/sync"); if (!j.data) return -1;
   const n = restore(j.data); setBase(j.data.mt); cloud.a.syncAt = j.at; cloud.save(); return n;
@@ -143,6 +145,8 @@ async function pullNewer() {
   if (x?.joined) dirty = true; if (x?.stale) cloud.fresh = true;
   cloud.a.syncAt = j.at; cloud.save(); return x?.n || 0;
 }
+/** Takes in the other devices' changes and saves this one's; another device may save in between, then once more. */
+async function meet() { await pullNewer(); try { return await push(true); } catch (e) { if (!(e instanceof ApiError && e.code === "changed")) throw e; await pullNewer(); return push(true); } }
 /** Pulls, then saves this device's changes. Safe to call often. */
 export function syncNow(): Promise<number> {
   if (!cloud.signed || !cloud.a.auto) return Promise.resolve(0);
@@ -154,7 +158,8 @@ export function syncNow(): Promise<number> {
         try { await push(true); }
         catch (e) { if (e instanceof ApiError && e.code === "changed") { n += await pullNewer(); await push(true); } else throw e; }
       }
-    } catch {} finally { running = null; }
+      cloud.tooBig = false;
+    } catch (e) { if (e instanceof ApiError && e.code === "too_big") cloud.tooBig = true; } finally { running = null; }
     return n;
   })());
 }
@@ -162,7 +167,7 @@ export function syncNow(): Promise<number> {
 export async function bootSync() {
   initMt(); if (!cloud.signed || !cloud.a.auto || !navigator.onLine) return;
   await Promise.race([pullNewer().catch(() => 0), new Promise((ok) => setTimeout(ok, 1200))]);
-  if (Object.values(mtimes()).some((t) => t > cloud.a.syncAt)) { dirty = true; setTimeout(() => syncNow(), 4000); } // changed here while offline
+  if (changedHere(cloud.a.syncAt)) { dirty = true; setTimeout(() => syncNow(), 4000); } // changed here while offline
 }
 export function autoCopy() {
   setOnWrite(() => { if (!cloud.signed || !cloud.a.auto) return; dirty = true; clearTimeout(timer); timer = setTimeout(() => syncNow(), 15e3); });
