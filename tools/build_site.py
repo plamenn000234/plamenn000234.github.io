@@ -1042,6 +1042,8 @@ def main():
             if f == "ing.json": ING = dd
             elif f == "collections.json": ESF = dd
             else: ES.update({k: v for k, v in dd.items() if k in recipe_url})
+        import build_es_names
+        ING = build_es_names.names()  # ing.json and es_names.txt, the same names as in the app
     es_url = {rid: f"/es/r/{slug(short(tx['n']))}-{rid}/" for rid, tx in ES.items()}
 
     def nlab(b, lang):  # "10 portions"; a one-batch card shows its yield ("≈ 150 g", "1 drink") instead of "1 portions"
