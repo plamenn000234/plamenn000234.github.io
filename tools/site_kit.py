@@ -39,7 +39,7 @@ CSS = """<style>@font-face{font-family:Caveat;src:url(/fonts/caveat-600.woff2) f
 .ntl{display:flex;flex-wrap:wrap;gap:0 26px;margin:0 0 34px}.ntl a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media(max-width:860px){.ntc{grid-template-columns:minmax(0,1fr)}.note1{font-size:25px;line-height:34px;background:repeating-linear-gradient(transparent 0 33px,#C9D3DE 33px 34px) 0 24px,#FBF7EA;margin:0 4px}.note1 li:first-child{font-size:29px}.tkc{margin-inline:-16px;padding:16px 16px 22px}.ntl{display:block}.ntl a{display:flex}}
 @media(prefers-color-scheme:dark){.note1{filter:brightness(.92)}}
-.how>ol{gap:0 28px}.how li{border:0;border-top:1.5px solid var(--ink);border-radius:0;background:none;padding:14px 0 20px}.how li.now{box-shadow:0 -2px 0 var(--acc);border-color:var(--acc)}.how>.fgo{transform:translate(150px,-69px)}
+.how>ol{gap:0 28px}.how li{border:0;border-top:1.5px solid var(--ink);border-radius:0;background:none;padding:14px 0 20px}.how li.now{box-shadow:0 -2px 0 var(--acc);border-color:var(--acc)}.how>.fgo{transform:translate(150px,-69px)}@media(max-width:1020px){.how li span{display:block;padding-right:74px}}
 .cta .msg{margin-top:18px}.cta .msg .btn{background:none;color:#fff;border:1px solid #4A4F57}
 .bq{background:none;border:0;padding:0;margin:40px 0 48px}</style>"""
 

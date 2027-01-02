@@ -196,6 +196,13 @@ def next_four(w, order, by, lang):
                    for k in [(w + i) % 52 + 1 for i in range(4)] for s in [by[order[k - 1]]])
 
 
+# the collections are in English, the German front page says what is in them
+COLL_DE = {"pan-asian": "Panasiatisch", "italian": "Italienisch", "french": "Französisch", "adriatic-balkan": "Adria und Balkan", "latin-american": "Lateinamerikanisch", "greek": "Griechisch", "indian": "Indisch", "middle-eastern": "Naher Osten",
+           "eastern-european": "Osteuropäisch", "turkish": "Türkisch", "german-austrian": "Deutsch und österreichisch", "vegetarian-mains": "Vegetarische Hauptgerichte", "sauces": "Saucen", "breakfast": "Frühstück", "seafood-raw-bar": "Fisch und Meeresfrüchte",
+           "sides": "Beilagen", "soups": "Suppen", "game": "Wild", "main-courses": "Hauptgerichte", "salads": "Salate", "starters": "Vorspeisen", "patisserie-boutique": "Pâtisserie", "gelato-frozen-desserts": "Gelato und Eisdesserts", "bakery-bread": "Brot und Gebäck",
+           "gluten-free-bakery-pastry": "Glutenfrei backen", "a-la-carte-plated-desserts": "Tellerdesserts à la carte", "asian-patisserie": "Asiatische Pâtisserie", "celebration-wedding-cakes": "Fest- und Hochzeitstorten", "viennoiserie-lab": "Viennoiserie",
+           "plated-banquet-wedding": "Bankett und Hochzeit", "modern-fine-dining": "Moderne Spitzenküche", "island-resort": "Inselhotel", "bowl-food-flying-dishes": "Bowls und Flying Buffet", "staff-canteen": "Personalkantine", "modern-bistro": "Modernes Bistro",
+           "festive-holidays": "Feste und Feiertage"}
 def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
     """groups: {kind: [(name, address, count)]} of the collections. ticket: the HTML of the Béarnaise ticket (build_site.py)."""
     t = HT[lang]; px = "" if lang == "en" else "/" + lang; T = TOP[lang]
@@ -219,6 +226,7 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
               f'<p class="ln"><a href="{Y.PATH[lang]}">{t["all"]}</a><a href="{T["home"][0]}">{t["more"]}</a><a href="{HR.PATHS[lang]}">{t["single"].format(n=ctx["n_home"])}</a></p></section>')
         din = "".join(f'<li><a href="{HR.address(ctx, d, lang)}"><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><b>{e(d["n"][0 if lang == "en" else 1])}</b><small>{HR.mins(d["min"])}</small></a></li>' for d in ctx["tonight"])
         nx += f'<section class="shf din"><div class="sh"><h2>{t["din"]}</h2><p>{t["dinp"]}</p></div><div class="shw2"><ul>{din}</ul></div></section>'
+    if lang == "de": groups = {k: [(COLL_DE.get(u.strip("/").split("/")[-1], n), u, c) for n, u, c in g] for k, g in groups.items()}
     cols = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{coll_pic(u)}<span>{e(n)}</span> <small>{c}</small></a></li>" for n, u, c in groups[k][:9])}</ul></div>' for h, k in t["libg"] if groups.get(k))
     lib = (f'<section class="lb bleed"><div class="w"><div class="sh"><h2>{t["lib"]}</h2><p>{t["libp"].format(n=n_rec, c=n_col)}</p><button class="ms" type="button" data-search=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>{t["libs"].format(n=n_rec)}</button></div>'
            f'<div class="lbc">{cols}</div><p class="ln"><a href="{T["lib"][0]}">{t["liba"]}</a></p></div></section>')

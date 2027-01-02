@@ -255,10 +255,10 @@ SEEN = {}
 SEEN_T = set()
 
 
-def nv(v, i):  # nutrition cell: grams with one decimal, kcal whole
+def nv(v, i, lang="en"):  # nutrition cell: grams with one decimal, kcal whole
     try: v = float(v)
     except (TypeError, ValueError): return e(v)
-    return f"{round(v)}" if i == 3 else f"{round(v, 1):g}"
+    return f"{round(v)}" if i == 3 else f"{round(v, 1):g}".replace(".", "," if lang == "es" else ".")
 
 
 def portions_word(n, lang):
@@ -1154,7 +1154,7 @@ def main():
         nu = d.get("nu") or {}
         nut = ""
         if nu.get("p"):
-            rows_ = f'<tr><td>{R["portion"]}</td>{"".join(f"<td>{nv(v, i)}</td>" for i, v in enumerate(nu["p"]))}</tr>' + (f'<tr><td>100 g</td>{"".join(f"<td>{nv(v, i)}</td>" for i, v in enumerate(nu["h"]))}</tr>' if nu.get("h") else "")
+            rows_ = f'<tr><td>{R["portion"]}</td>{"".join(f"<td>{nv(v, i, lang)}</td>" for i, v in enumerate(nu["p"]))}</tr>' + (f'<tr><td>100 g</td>{"".join(f"<td>{nv(v, i, lang)}</td>" for i, v in enumerate(nu["h"]))}</tr>' if nu.get("h") else "")
             nut = f'<h2>{R["nutr"]}</h2><table class="nut"><thead><tr>{"".join(f"<th>{h}</th>" for h in R["nut_h"])}</tr></thead><tbody>{rows_}</tbody></table>'
         chips = [f'<a class="chip" href="{cpath(fi, lang)}">{e(fname)}</a>', f'<span class="chip">{pcs(e(nlab(a, lang)), lang)}</span>']
         al, yl, stg = (tx.get("al"), tx.get("yl"), tx.get("st")) if tx else (d.get("al"), d.get("yl"), d.get("st"))

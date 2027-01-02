@@ -798,7 +798,7 @@ def build(ctx):
             out = ""
             for n, key in ((0, "salt_dry"), (1, "salt_wet")):
                 h, c = FQ.H[key][lang]
-                rows = [[t(r[0]), r[1].replace(".", ",") if lang != "en" else r[1], t(r[2])] for r in rows_of(learn, "salt-tables", n)]
+                rows = [[t(r[0]), r[1].replace(".", ",") if lang != "en" else r[1], re.sub(r"(\d)\.(\d)", r"\1,\2", t(r[2])) if lang != "en" else t(r[2])] for r in rows_of(learn, "salt-tables", n)]
                 out += FQ.table_html(h, c, rows, e)
             return out
         if k == "conv":
