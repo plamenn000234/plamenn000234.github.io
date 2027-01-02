@@ -62,18 +62,27 @@
     });
   }
   if (US && US.start) { US.paint = paint; US.start(); }
+  // ?p=7 in the address of a home recipe (the app shares it so): the page opens with that number of portions
+  var ask = Math.round(+new URLSearchParams(location.search).get("p")) || 0, toApp = all('.cta a[href*="#h-"]');
   all(".seg[data-base]").forEach(function (g) {
-    var base = +g.dataset.base, btn = all("button", g), keep = g.hasAttribute("data-keep");
+    var base = +g.dataset.base, one = g.closest(".hone"), want = one && ask >= 1 && ask <= 60 ? ask : 0;
+    if (want && !g.querySelector('button[value="' + want + '"]')) {
+      var nb = el("button", "", want); nb.type = "button"; nb.value = want; nb.setAttribute("aria-pressed", "false");
+      g.insertBefore(nb, all("button", g).filter(function (b) { return +b.value > want; })[0] || null);
+    }
+    var btn = all("button", g), keep = g.hasAttribute("data-keep");
     function set(v, quiet) {
       K = v / base; paint();
       btn.forEach(function (b) { b.setAttribute("aria-pressed", +b.value == v); });
       all("[data-x]").forEach(function (x) { x.textContent = v * +x.dataset.x; });
       all(".segn").forEach(function (x) { x.hidden = v < 6; });
+      if (one) toApp.forEach(function (x) { x.href = x.href.replace(/(#h-[^?]*).*/, "$1" + (v == base ? "" : "?p=" + v)); });
       if (!quiet) { if (keep) try { localStorage.setItem("tq-n", v); } catch (e) {} if (window.tq1) tq1("site:scale"); }
     }
     btn.forEach(function (b) { b.addEventListener("click", function () { set(+b.value); }); });
     var was = 0; if (keep) try { was = +localStorage.getItem("tq-n"); } catch (e) {}
     if (was && was != base && btn.some(function (b) { return +b.value == was; })) set(was, true);
+    if (want && want != base) set(want, true);
   });
 
   // a week folds the recipe of each dish: a link to the dish opens it, and paper gets all of them
@@ -101,7 +110,10 @@
       if (on) { if (window.caches) caches.open("tq-saved-v1").then(function (c) { c.delete(me); }).catch(function () {}); return; }
       if (window.tq1) tq1("site:save");
       if ("serviceWorker" in navigator && window.caches) navigator.serviceWorker.register("/sw.js").then(function () { return caches.open("tq-saved-v1"); }).then(function (c) {
-        var u = [me, es ? "/es/guardados/" : "/saved/"]; all("link[rel=stylesheet],script[src],main img").forEach(function (x) { var h = x.href || x.currentSrc || x.src; if (h && h.indexOf(location.origin) == 0 && u.indexOf(h) < 0) u.push(h); });
+        var sv = es ? "/es/guardados/" : "/saved/", u = [me, sv, "/img/dish/" + d.i + ".webp", "/img/big/pot.webp"]; all("link[rel=stylesheet],script[src],main img").forEach(function (x) { var h = x.href || x.currentSrc || x.src; if (h && h.indexOf(location.origin) == 0 && u.indexOf(h) < 0) u.push(h); });
+        performance.getEntriesByType("resource").forEach(function (x) { if (/\.woff2$/.test(x.name) && x.name.indexOf(location.origin) == 0) u.push(x.name); });
+        // the list page has a script of its own
+        fetch(sv).then(function (r) { return r.text(); }).then(function (t) { return Promise.all((t.match(/\/saved\.js\?v=\w+/g) || []).map(function (x) { return c.add(x); })); }).catch(function () {});
         return Promise.all(u.map(function (x) { return c.add(x).catch(function () {}); }));
       }).catch(function () {});
     });
@@ -113,7 +125,7 @@
       var s = D.querySelector("h1").textContent + "\n" + t.join("\n");
       if (window.tq1) tq1("site:list");
       if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: W.list, text: s + "\n" + location.href.split(/[?#]/)[0] }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { toast(W.copied); });
+      else tqCopy(s, function () { toast(W.copied); });
     });
   });
 
@@ -136,11 +148,11 @@
     all("#met ol.steps, .hone ol").forEach(function (o) { var h = o.closest("#met") ? head(o) : ""; all("li", o).forEach(function (l) { steps.push({ h: h, t: own(l), l: l }); }); });
     all(".mins li").forEach(function (l) { var d = l.lastElementChild, h = d.querySelector("b"), n = d.querySelector("small"); steps.push({ h: h.textContent, t: own(d).replace(h.textContent, "").replace(n ? n.textContent : "", "").trim(), l: l }); });
     all(".hdish").forEach(function (x) { lists.push({ h: x.querySelector("h2").textContent, x: rows(x.querySelector(".hi")) }); });
-    all(".hone [data-eve]").forEach(function (p) { steps.push({ h: head(p), t: p.textContent }); });
+    all(".hone [data-eve]").forEach(function (p) { steps.push({ h: head(p), t: own(p), l: p }); });
   }
   read();
   // "2½–3 h", "8 to 10 minutes", "1 h 30 min": the shorter time, so the cook looks in early. "within 2 hours" is a limit, not a timer
-  var N = "(\\d+(?:[.,]\\d+)?\\s?[½¼¾⅓⅔]?|[½¼¾⅓⅔])", RT = new RegExp(N + "(?:\\s?(?:–|-|to|a|or|o)\\s?" + N + ")?\\s?(hours?|horas?|h|minutes?|minutos?|mins?|seconds?|segundos?|s)(?![\\wáéíóú])(?:\\s(\\d+)\\s?min)?", "gi");
+  var N = "(\\d+(?:[.,]\\d+)?\\s?[½¼¾⅓⅔]?|[½¼¾⅓⅔])", RT = new RegExp(N + "(?:\\s?(?:–|-|to|a|or|o)\\s?" + N + ")?\\s?(hours?|horas?|h|minutes?|minutos?|mins?|seconds?|segundos?|s)(?![\\wáéíóú])(?:\\s(?:and |y )?(\\d+)\\s?min)?", "gi");
   function val(s) { var m = s.match(/^(\d+(?:[.,]\d+)?)?\s?([½¼¾⅓⅔])?$/); return (m[1] ? +m[1].replace(",", ".") : 0) + (m[2] ? FR[m[2]] : 0); }
   function times(t) {
     var out = [], m; RT.lastIndex = 0;
@@ -212,6 +224,7 @@
 
   /* 5. on the page itself: the amounts under each step (phones, where the list is a screen away), a step to tick, a time to tap */
   var marks = [], paints = [];
+  function under(box, u) { if (u.length) { var p = el("p", "us"); box.appendChild(p); paints.push(function () { p.replaceChildren(); u.forEach(function (r) { var x = el("span", "", r.n.split(/[,(]/)[0].trim() + " "); x.appendChild(el("b", "", qty(r))); p.append(x, " "); }); }); } }
   function dress(ls, first) {
     var seen = [];
     ls.forEach(function (l, i) {
@@ -221,12 +234,12 @@
       if (box == l) { l.classList.add("hb"); l.insertBefore(b, l.firstChild); } else { l.firstElementChild.replaceChildren(b); }
       marks.push(l);
       var u = uses(l).filter(function (r) { return seen.indexOf(r.r) < 0; }); u.forEach(function (r) { seen.push(r.r); });
-      if (u.length) { var p = el("p", "us"); box.appendChild(p); paints.push(function () { p.replaceChildren(); u.forEach(function (r) { var x = el("span", "", r.n.split(/[,(]/)[0].trim() + " "); x.appendChild(el("b", "", qty(r))); p.append(x, " "); }); }); }
+      under(box, u);
       if (first < 0) return;
       all("b", box).forEach(function (x) {
         if (x.closest(".us")) return; var pre = "", y = x; while ((y = y.previousSibling)) pre = y.textContent + pre;
         var m = times(pre.slice(-24) + x.textContent).pop(); if (!m || m.s < 60 || !times(x.textContent).length) return;
-        var g = el("button", "tmb"); g.type = "button"; while (x.firstChild) g.appendChild(x.firstChild); g.title = say("tm", { t: m.l }); x.replaceWith(g);
+        var g = el("button", "tmb"); g.type = "button"; while (x.firstChild) g.appendChild(x.firstChild); g.title = say("tm", { t: m.l }); x.replaceWith(g); var q = g.nextSibling, c = q && q.nodeType == 3 && /^[,.;:)]+/.exec(q.data); if (c) { var w = el("span", "nw"); g.replaceWith(w); w.append(g, c[0]); q.data = q.data.slice(c[0].length); }  // the comma after a time never starts a line
         g.onclick = function () { if (!dlg) build(); start(m.s, first + i + 1); };
       });
     });
@@ -236,9 +249,10 @@
     var home = l.closest(".hdish"), L = home ? rows(home.querySelector(".hi")) : l.dataset.d ? lists[+l.dataset.d].x : [].concat.apply([], lists.map(function (x) { return x.x; }));
     return u.split(",").map(function (i) { var r = L[+i]; return r && { r: r.r, n: r.n, b: r.b, k: many(l, i) }; }).filter(Boolean);
   }
-  function many(l, i) { var k = l.dataset.d, n = 0; all("li[data-u]", l.parentNode.closest("#met,.hone,.hdish") || l.parentNode).forEach(function (x) { if (x.dataset.d == k && ("," + x.dataset.u + ",").indexOf("," + i + ",") >= 0) n++; }); return n; }
+  function many(l, i) { var k = l.dataset.d, n = 0; all("[data-u]", l.parentNode.closest("#met,.hone,.hdish") || l.parentNode).forEach(function (x) { if (x.dataset.d == k && ("," + x.dataset.u + ",").indexOf("," + i + ",") >= 0) n++; }); return n; }
   function qty(r) { return r.b.textContent.trim() + (r.b.dataset.oz ? " / " + r.b.dataset.oz : ""); }
   var main = all("#met ol.steps li, .hone ol li"); dress(main, main.length ? 0 : -1); dress(all(".mins li"), 0); all(".hdish").forEach(function (x) { dress(all("ol li", x), -1); });
+  all(".hone [data-eve]").forEach(function (p) { var done = []; main.forEach(function (l) { uses(l).forEach(function (r) { done.push(r.r); }); }); under(p, uses(p).filter(function (r) { return done.indexOf(r.r) < 0; })); });
   var soon = 0; function again() { if (!soon) soon = requestAnimationFrame(function () { soon = 0; paints.forEach(function (f) { f(); }); }); }
   paints.forEach(function (f) { f(); });
   if (window.MutationObserver) all("#ing table.ing,.hi:not(.alt)").forEach(function (x) { new MutationObserver(again).observe(x, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-oz"] }); });
@@ -253,7 +267,7 @@
     if (old && old.u == location.pathname && Date.now() - old.t < 432e5 && old.g.length == ticks.length && old.s.length == marks.length) {
       ticks.forEach(function (i, k) { if (old.g[k] == "1") { i.checked = true; i.closest("tr,li").classList.add("got"); } });
       marks.forEach(function (l, k) { if (old.s[k] == "1") { l.classList.add("dn"); l.querySelector(".sdn").setAttribute("aria-pressed", "true"); } });
-      var pb = old.p && D.querySelector('.hone .seg[data-base] button[value="' + old.p + '"]'); if (pb && pb.getAttribute("aria-pressed") != "true") pb.click();
+      var pb = !ask && old.p && D.querySelector('.hone .seg[data-base] button[value="' + old.p + '"]'); if (pb && pb.getAttribute("aria-pressed") != "true") pb.click();
     }
   } catch (e) {}
   D.addEventListener("change", function (e) { if (e.target.closest(".tick")) keep(); });

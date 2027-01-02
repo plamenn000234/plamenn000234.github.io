@@ -493,7 +493,7 @@ const pics = new WeakMap<Recipe, string>();
 export function dishPic(r: Recipe): string {
   const seen = pics.get(r); if (seen) return seen;
   let meat = 0, fish = 0; for (const [pi, g] of r.lines) { const p = D.products[pi]; if (p[2] === "pcs") continue; if (p[1] === 0) meat += g; else if (p[1] === 1) fish += g; }
-  const pic = dishArt({ t: r.tl, s: fold(r.s), folder: D.folders[r.f][0], tg: r.tg, semi: r.semi, meat, fish });
+  const pic = dishArt({ t: r.tl, s: fold(r.s), folder: D.folders[r.f][0], tg: r.tg, semi: r.semi, meat, fish, diet: r.diet, al: r.mine ? undefined : r.algs });
   pics.set(r, pic); return pic;
 }
 import { DISHA, FST, ALG } from "./constants";

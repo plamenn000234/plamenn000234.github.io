@@ -30,12 +30,33 @@ CONTACT = "chef@toquebook.app"
 WEB = '<a href="https://app.toquebook.app/">app.toquebook.app</a>'
 
 
+PRO = {"en": [("01_card", "A tech card in grams"), ("02_cook", "Cook mode, one step at a time"), ("03_order", "An order for a party"), ("04_allergens", "The allergens of a menu"), ("05_cost", "Food cost of a dish"), ("06_learn", "A lesson of the course")],
+       "es": [("01_card", "Una ficha técnica en gramos"), ("03_order", "El pedido de un evento"), ("04_allergens", "Los alérgenos de un menú"), ("05_cost", "El food cost de un plato"), ("06_learn", "Una lección del curso")],
+       "de": [("01_card", "Eine Karte mit Mengen in Gramm"), ("02_cook", "Der Kochmodus, Schritt für Schritt"), ("03_order", "Eine Bestellung für eine Feier"), ("04_allergens", "Die Allergene eines Menüs"), ("05_cost", "Der Wareneinsatz eines Gerichts"), ("06_learn", "Eine Lektion des Kurses")]}
+
+
+def shot(src, alt):
+    return f'<img src="{src}" alt="{alt}" loading="lazy" width="440" height="782">'
+
+
 def row(lang):
     """The home screens of the app as one row of pictures, for the app page."""
-    alt = {"en": [x[2] for x in HOME], "es": ["Cenas para cada semana", "Un menú: tres cenas", "La lista de la compra", "El plan de cocina", "La semana, día a día", "Una receta para casa"],
-           "de": ["Abendessen für jede Woche", "Ein Set: drei Abendessen", "Die Einkaufsliste", "Der Kochplan", "Die Woche, Tag für Tag", "Ein Rezept für zu Hause"]}[lang]
+    if lang == "es":
+        return "".join(shot(f"/img/app/home-es/{n}.webp", a) for n, a in (("01_year", "Cenas para cada semana"), ("02_set", "Un menú: tres cenas"), ("03_shop", "La lista de la compra"), ("04_plan", "El plan de cocina"), ("05_week", "La semana, día a día"), ("06_dish", "Una receta para casa")))
+    alt = {"en": [x[2] for x in HOME], "de": ["Abendessen für jede Woche", "Ein Set: drei Abendessen", "Die Einkaufsliste", "Der Kochplan", "Die Woche, Tag für Tag", "Ein Rezept für zu Hause"]}[lang]
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    return "".join(f'<img src="/press/{n[:-4]}.webp" alt="{a}" loading="lazy" width="440" height="782">' for (fs, n, _), a in zip(HOME, alt) if any(os.path.exists(os.path.join(root, f)) for f in fs))
+    return "".join(shot(f"/press/{n[:-4]}.webp", a) for (fs, n, _), a in zip(HOME, alt) if any(os.path.exists(os.path.join(root, f)) for f in fs))
+
+
+def pro_row(lang):
+    """The professional screens; the app speaks English and Spanish, so a German reader sees the English ones."""
+    return "".join(shot(f"/img/app/pro-{'es' if lang == 'es' else 'en'}/{n}.webp", a) for n, a in PRO[lang])
+
+
+def phones(lang, alt=("", ""), attr=""):
+    """Two phones side by side: a ready set of dinners and its shopping list."""
+    v = "es" if lang == "es" else "en"
+    return '<span class="ph">' + "".join(f'<img src="/img/app/hero/{n}-{v}.webp" alt="{a}" width="560" height="901"{attr} decoding="async">' for n, a in zip(("week", "shop"), alt)) + "</span>"
 
 
 def texts(n, sets, home, lessons):
@@ -98,7 +119,7 @@ CSS = """<style>.pr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5f
 .pa{list-style:none;padding:0;border-top:1.5px solid var(--ink);max-width:760px}.pa li{border-bottom:1px solid var(--line)}.pa a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:48px;color:var(--ink)}.pa small{color:var(--muted);white-space:nowrap}
 .prb{width:100%;height:auto;display:block;margin-top:10px}.pqa{margin:0}.pqa dt{font-weight:700;margin-top:16px}.pqa dd{margin:4px 0 0;max-width:64ch}
 @media(max-width:900px){.pr{grid-template-columns:minmax(0,1fr)}.prs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.pf div{grid-template-columns:1fr;gap:0}.prs{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px 8px;scroll-snap-type:x proximity}.prs li{flex:0 0 190px;scroll-snap-align:start;scroll-margin-left:16px}.cpy{margin-inline:-16px;padding:20px 16px}}</style>"""
-JS = """<script>document.querySelectorAll(".cpy .btn").forEach(function(b){b.hidden=!navigator.clipboard;b.addEventListener("click",function(){navigator.clipboard.writeText([].map.call(b.parentNode.querySelectorAll("p"),function(p){return p.textContent}).join("\\n\\n")).then(function(){var t=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=t},1600)})})})</script>"""
+JS = """<script>document.querySelectorAll(".cpy .btn").forEach(function(b){b.addEventListener("click",function(){tqCopy([].map.call(b.parentNode.querySelectorAll("p"),function(p){return p.textContent}).join("\\n\\n"),function(){var t=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=t},1600)})})})</script>"""
 
 
 def build(ctx):

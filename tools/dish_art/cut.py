@@ -11,7 +11,7 @@ def flood(im):
     return np.isin(lab,list(at))
 def body(m,bg):
     lab,n=nd.label((m>236)&~bg); area=np.bincount(lab.ravel()); big=np.isin(lab,1+np.flatnonzero(area[1:]>500)) if n else np.zeros_like(bg)
-    tint=(m<=238)&(m>165); big|=nd.binary_dilation(nd.binary_erosion(tint,iterations=4),iterations=3)   # solid pale tint is the object, not the shadow
+    tint=(m<=238)&(m>60); big|=nd.binary_dilation(nd.binary_erosion(tint,iterations=4),iterations=3)   # solid tint, pale or deep, is the object, not the shadow
     best=None
     for lim,k,g in [(120,5,2),(120,3,2),(150,3,2),(150,3,4),(170,3,4),(170,1,2),(200,1,2),(200,1,4)]:   # bold outline first, then more and more forgiving
         ink=L(m<lim); bold=np.asarray(ink.filter(F.MinFilter(k)).filter(F.MaxFilter(k+g)))>0

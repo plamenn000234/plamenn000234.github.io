@@ -1,0 +1,67 @@
+cocktailcoupe: paper plane|naked and famous|bee's knees|southside|lemon drop|old cuban|rob roy|hanky panky|stinger|pisco punch
+cocktailtall: el diablo|chilcano de pisco|long island iced tea
+mojito: mint julep
+orangejuice: screwdriver|harvey wallbanger|garibaldi
+fruitfizz: tequila sunrise|sea breeze|sex on the beach
+pinacolada: singapore sling|hurricane|batida de coco|blue hawaiian
+icedcoffee: mudslide|carajillo
+shots: b-52
+bloodymary: bloody caesar
+lemonsorbet: sgroppino
+mulledwine: glogg|feuerzangenbowle
+sangria: tinto de verano
+chickenmushroom: luwombo
+side-polenta: sadza
+semolinahalva: asida
+thalipeeth: lahoh
+sweetpotatoes: pudding and souse
+chickenkiev: pozharsky cutlets
+sucklingpig: porceddu
+sweetbreads: finanziera
+pulled: montadito de pringa
+papayasalad: rojak
+cassoulet: olla podrida
+sausagemash: zuurkoolstamppot
+potatosalad: huzarensalade
+loadedfries: kapsalon
+currywurst: frikandel speciaal
+friedcheese: kaassouffle
+stuffedtomatoes: tomate aux crevettes grises
+lemontart: tarte au riz de verviers
+barabrith: ontbijtkoek
+breaddumplings: kniddelen mat speck
+plumtart: quetschentaart
+venison: grilled kangaroo loin
+kjottkaker: beef rissoles
+lambleg: colonial goose
+cheesetoastie: southland cheese rolls
+millionaires: caramel slice
+doughballs: golden syrup dumplings
+jamslices: louise cake
+bunnychow: guan cai ban
+steamedpudding: clootie dumpling
+bubblesqueak: rumbledethumps
+applecake: eve's pudding
+welshcakes: singin' hinnies
+crepefold: staffordshire oatcakes
+plaincake: gooey butter cake
+bakedricepudding: indian pudding
+fruitsalad: ambrosia
+chilli: frito pie
+shepherdspie: tater tot hotdish
+jalebi: funnel cake
+flapjacks: crispy rice treats
+pennebake: turkey tetrazzini
+dacquoise: marjolaine
+rabbit: gazpacho manchego
+codpotato: atascaburras
+sub: serranito
+friedsmallfish: pescaito frito
+scrambledeggs: zarangollo
+vegstew: menestra de verduras
+pithivier: pantxineta
+sausagebeans: botifarra amb mongetes
+cannoli: xuixo
+pasta: gramigna alla salsiccia
+beansalad: nervetti in insalata
+sausagerisotto: paniscia novarese

@@ -158,7 +158,7 @@
       at = i;
       steps.forEach(function (s, k) { s.classList.toggle("now", k === i); });
       var s = steps[i], rb = ol.getBoundingClientRect(), sb = s.getBoundingClientRect();
-      f.style.transform = "translate(" + Math.round(sb.right - rb.left - 72) + "px," + Math.round(sb.top - rb.top - 46) + "px)";
+      f.style.transform = "translate(" + Math.round(sb.right - rb.left - 72) + "px," + Math.round(sb.top - rb.top - 61) + "px)";
       if (!quiet && f.fuego) setTimeout(function () { f.fuego.fire(s.dataset.cue || "nod"); }, 450);
     }
     to(0, true); steps[0].classList.remove("now");
