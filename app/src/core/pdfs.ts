@@ -6,7 +6,7 @@ import { fmtG, headOf, wholeP, fold, shelf } from "./util";
 import { withF } from "./region";
 import { ord, portions, compute, qtyText } from "./kitchen.svelte";
 import { pdfDoc, pdfSafe, fmtD, fmtDay, madeWith } from "./files";
-import { lang, t as tx, tf, tp, dloc, pn, rt, rs } from "./i18n.svelte";
+import { lang, t as tx, tf, tp, dloc, pn, rt, rs, rn } from "./i18n.svelte";
 import { dec } from "./dec";
 import { dayPlan, prepDetail, DAY_NAME, dayDate, hrsText, type Day } from "./plan";
 import { dayOf, plainName, type Box } from "./week";
@@ -62,7 +62,7 @@ export async function orderPdf() {
     }); y += 2;
   });
   page(12); y += 2; doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfSafe(tx("Dishes")), M, y); y += 5; doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-  o.lines.forEach((l) => { const r = byId.get(l.id); if (!r) return; const ls = doc.splitTextToSize(pdfSafe(`${r.name}  -  ${por(wholeP(portions(l)))}`), W - 2 * M - 2); page((ls.length - 1) * 4); doc.text(ls, M + 2, y); y += ls.length * 4 + 0.6; });
+  o.lines.forEach((l) => { const r = byId.get(l.id); if (!r) return; const ls = doc.splitTextToSize(pdfSafe(`${rn(r)}  -  ${por(wholeP(portions(l)))}`), W - 2 * M - 2); page((ls.length - 1) * 4); doc.text(ls, M + 2, y); y += ls.length * 4 + 0.6; });
   if (c.algs.length) { const ls = doc.splitTextToSize(pdfSafe(tx("Allergens:") + " " + algText(c.algs, "", true)), W - 2 * M); page(2 + ls.length * 4); y += 2; doc.text(ls, M, y); y += ls.length * 4 + 4; }
   if (c.miss.length) { const ls = doc.splitTextToSize(pdfSafe(tx("Not counted (no product data yet):") + " " + c.miss.join(", ")), W - 2 * M); page(ls.length * 4.4); doc.setFontSize(9); doc.setTextColor(...WARN); doc.text(ls, M, y); doc.setTextColor(...INK); y += ls.length * 4.4 + 3; }
   page(4); doc.setFontSize(8); doc.setTextColor(...MUTED);

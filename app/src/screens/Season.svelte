@@ -8,20 +8,22 @@
   import { byId } from "../core/catalog";
   import Button from "../ui/Button.svelte";
   import { seasonById, seasonQuiz, saveSeasonQuiz, type Season } from "../core/seasons";
+  import { planWhen } from "../core/seasonText";
   import { ord, blankOrder } from "../core/kitchen.svelte";
   import { toast } from "../core/ui.svelte";
+  import { undoable } from "../core/undo";
   import { router } from "../core/router.svelte";
   let { id }: { id: string } = $props();
   const s = $derived(seasonById(id));
-  // The gala menu goes into the current order; a full order is only replaced on a second tap.
-  let arm = $state(false);
+  // The gala menu goes into the current order; "Undo" brings the old order back.
   const generic = (t: string) => /^(Canapé|Menu [IVX]+)$/.test(t); // the real dish name is in the subtitle
   function useMenu(x: Season) {
     if (!x.menu) return;
-    if (ord.v.lines.length && !arm) { arm = true; setTimeout(() => (arm = false), 3500); return; }
     const o = blankOrder(); o.name = x.menu.name; o.date = x.menu.date; o.pax = x.menu.pax;
     o.lines = x.menu.lines.filter(([, rid]) => byId.has(rid)).map(([, rid]) => ({ id: rid, pax: null, mode: "plated" as const, gpg: null, pre: null, k: 1 }));
-    ord.set(o); toast.show(tx("Gala menu is in the order. Set the guests there")); router.go("#kitchen");
+    const go = () => ord.set(o), m = "Gala menu is in the order. Set the guests there";
+    if (ord.v.lines.length) undoable(m, [ord], go); else { go(); toast.show(m); }
+    router.go("#kitchen");
   }
   // the season test
   let ans = $state<Record<number, number>>({}), shown = $state(false), res = $state<number | null>(null);
@@ -44,11 +46,11 @@
     {/each}
     {#if s.menu}<section class="sec"><div class="sec-h"><h2>{tx("Gala menu")}</h2><span class="note">{tf("{0} courses", s.menu.lines.length)}</span></div>
       <div class="card menu">
-        <ol>{#each s.menu.lines as [c, rid]}{@const r = byId.get(rid)}{#if r}<li><small>{c}</small><a href="#r-{r.id}"><b>{generic(r.t) && r.s && rt(r) === r.t ? r.s.replace(/^\d+ [A-Za-z-]+ · /, "") : rt(r)}</b>{#if r.s && !generic(r.t)}<span>{rs(r)}</span>{/if}</a></li>{/if}{/each}</ol>
-        <div class="ma"><Button kind="pri" icon="plus" onclick={() => useMenu(s)}>{tx(arm ? "Tap again to replace the order" : "Use as my order")}</Button><span class="note">{tx("Then set the guests: grams and the shopping list follow.")}</span></div>
+        <ol>{#each s.menu.lines as [c, rid]}{@const r = byId.get(rid)}{#if r}<li><small>{tx(c)}</small><a href="#r-{r.id}"><b>{generic(r.t) && r.s && rt(r) === r.t ? r.s.replace(/^\d+ [A-Za-z-]+ · /, "") : rt(r)}</b>{#if r.s && !generic(r.t)}<span>{rs(r)}</span>{/if}</a></li>{/if}{/each}</ol>
+        <div class="ma"><Button kind="pri" icon="plus" onclick={() => useMenu(s)}>{tx("Use as my order")}</Button><span class="note">{tx("Then set the guests: grams and the shopping list follow.")}</span></div>
       </div></section>{/if}
     {#if s.plan?.length}<section class="sec"><div class="sec-h"><h2>{tx("Prep timeline")}</h2></div>
-      <ol class="plan card">{#each s.plan as [w, t]}<li><b>{w}</b><span>{t}</span></li>{/each}</ol></section>{/if}
+      <ol class="plan card">{#each s.plan as [w, t]}<li><b>{planWhen(w)}</b><span>{tx(t)}</span></li>{/each}</ol></section>{/if}
     {#if s.lesson}<section class="sec"><div class="sec-h"><h2>{tx("Lesson & test")}</h2>{#if best != null}<span class="note">{tx("Best")} {best} %</span>{/if}</div>
       <div class="card les">
         <h3>{s.lesson.title}</h3>

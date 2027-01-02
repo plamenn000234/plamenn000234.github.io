@@ -38,7 +38,7 @@
 {#snippet only(t: string, rows: Pair[], k: "a" | "b")}{#if rows.length}<section class="on"><h2>{tx("Only in")} {t}</h2><ul>{#each rows as x (x.p)}<li><span>{pn(D.products[x.p][0])}</span><b class="num">{fmtG(x[k])}</b></li>{/each}</ul></section>{/if}{/snippet}
 <div class="page">
   <div class="mast"><a class="bk" href={a ? "#r-" + a.id : "#recipes"}><Icon name="back" size={16} />{tx("Back")}</a><h1>{tx("Compare two cards")}</h1></div>
-  {#if !a}<Empty art="recipes" title={tx("Nothing found.")} />
+  {#if !a}<Empty art="search" title={tx("Nothing found.")} />
   {:else if !b}{@render head(a, false)}<p class="note lead">{tx("Choose the card to put beside it.")}</p>{@render choose()}
   {:else if c}
     <div class="two">{@render head(a, false)}{@render head(b, true)}</div>

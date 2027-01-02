@@ -4,7 +4,8 @@
 import { getData } from "./data";
 export interface Table { c: string; h: string[]; r: string[][] }
 /** A test question: text, answers, index of the right answer. */
-export type QItem = [string, string[], number];
+/** question, answers, the right one, and one sentence on why it is right (shown after the answer). */
+export type QItem = [string, string[], number, string?];
 /** lq: the short check after the lesson; these questions also join the module test bank. */
 /** pr: station practice: a task, the criteria the chef checks, and hand-picked tech cards (ids) to practise on. */
 export interface Practice { t: string; c: string[]; r: string[] }

@@ -80,7 +80,7 @@
 <style>
   .tour { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: calc(var(--sat) + 16px) 16px calc(var(--sab) + 16px); background: var(--fr); animation: fade .25s var(--ease); }
   @keyframes fade { from { opacity: 0; } }
-  .card { width: min(460px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: var(--r); box-shadow: none; touch-action: pan-y; }
+  .card { width: min(460px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: 0 0 var(--r) var(--r); box-shadow: none; touch-action: pan-y; }
   .hero { position: relative; height: 96px; background: var(--fr); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 22px 24px; } .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--rail); box-shadow: var(--rail-e); }
   .fz { margin: 0 -6px -8px 0; }
   .brand { color: var(--fr-ink); font: 800 44px/.9 var(--f-mark); letter-spacing: -.015em; }

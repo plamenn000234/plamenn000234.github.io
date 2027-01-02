@@ -1,7 +1,7 @@
 #! Dinners on the table in about 30 minutes, every wait counted, pasta and noodles included; rice, where it goes with the dish, cooks beside it. Differences from the cards: NOTES.md
 %% @dinner
 
-=== puttanesca | 86cc61b5 | pasta | Spaghetti puttanesca with tuna | Espaguetis a la puttanesca con atún | st48
+=== puttanesca | 86cc61b5 | puttanesca | Spaghetti puttanesca with tuna | Espaguetis a la puttanesca con atún | st48
 320 | 320 g | 5 | Dried spaghetti | Espaguetis secos | durum spaghetti, dried
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 12 | 3 clove | 3 | Garlic | Ajo
@@ -20,7 +20,7 @@
 @ Reheat in a pan with a splash of water until steaming hot, or eat it cold as a pasta salad. | Recaliéntalo en una sartén con un chorrito de agua hasta que humee, o cómelo frío como ensalada de pasta.
 ! Anchovies, olives and capers bring all the salt the sauce needs. | Las anchoas, las aceitunas y las alcaparras aportan toda la sal que necesita la salsa.
 
-=== chorizospaghetti | c64e6101 | pasta | Spicy tomato spaghetti with chorizo | Espaguetis picantes con tomate y chorizo | st48
+=== chorizospaghetti | c64e6101 | chorizospaghetti | Spicy tomato spaghetti with chorizo | Espaguetis picantes con tomate y chorizo | st48
 320 | 320 g | 5 | Dried spaghetti | Espaguetis secos | durum spaghetti, dried
 120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -38,7 +38,7 @@
 > 2+0 1,9,10 | Toss the spaghetti in the sauce with a few spoons of the pasta water for a minute. Tear the basil over and add the Parmesan. | Mezcla los espaguetis con la salsa y unas cucharadas del agua de la pasta durante un minuto. Añade la albahaca troceada y el parmesano.
 @ Reheat in a pan with a splash of water until steaming hot. | Recaliéntalo en una sartén con un chorrito de agua hasta que humee.
 
-=== salmonfarfalle | 505b529e | pasta | Salmon pasta with cream and dill | Pasta con salmón, nata y eneldo | st48
+=== salmonfarfalle | 505b529e | salmonfarfalle | Salmon pasta with cream and dill | Pasta con salmón, nata y eneldo | st48
 320 | 320 g | 5 | Dried farfalle | Lacitos secos (farfalle) | durum spaghetti, dried
 400 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet, farmed
 15 | 1 tbsp | 2 | Butter | Mantequilla
@@ -58,7 +58,7 @@
 > 3+0 1,9,10,11 | Stir the spinach into the hot drained pasta until it wilts. Fold in the sauce with the lemon zest, half the juice and the dill, and loosen it with pasta water. Taste and add more juice. | Mezcla las espinacas con la pasta escurrida y caliente hasta que se ablanden. Incorpora la salsa con la ralladura de limón, la mitad del zumo y el eneldo y aligérala con agua de la pasta. Prueba y añade más zumo.
 @ Reheat gently with a splash of milk until steaming hot. The sauce must not boil hard. | Recaliéntalo a fuego suave con un chorrito de leche hasta que humee. La salsa no debe hervir fuerte.
 
-=== mushroompenne | d8c68907 | pasta | Creamy chicken and mushroom pasta | Pasta cremosa con pollo y champiñones | st48
+=== mushroompenne | d8c68907 | mushroompenne | Creamy chicken and mushroom pasta | Pasta cremosa con pollo y champiñones | st48
 300 | 300 g | 5 | Dried penne or macaroni | Macarrones secos | durum spaghetti, dried
 450 | | 0 | Chicken breast | Pechuga de pollo
 20 | 1½ tbsp p | 6 | Olive oil | Aceite de oliva
@@ -81,7 +81,7 @@
 @ Reheat with a splash of milk or water until steaming hot all through. | Recaliéntalo con un chorrito de leche o agua hasta que humee por completo.
 + Green salad | Ensalada verde
 
-=== peapenne | be5d7672 | pasta | Pasta with peas, bacon and mint | Pasta con guisantes, beicon y menta
+=== peapenne | be5d7672 | peapenne | Pasta with peas, bacon and mint | Pasta con guisantes, beicon y menta
 320 | 320 g | 5 | Dried penne or macaroni | Macarrones secos | durum spaghetti, dried
 150 | | 0 | Smoked bacon | Beicon ahumado
 120 | 1 | 3 | Onion | Cebolla
@@ -100,7 +100,7 @@
 > 3+0 1,7,8,9,10 | Stir in the cream, Parmesan, pepper and drained pasta and loosen with pasta water. Chop the mint and scatter it over with the crisp bacon. | Añade la nata, el parmesano, la pimienta y la pasta escurrida y aligera con agua de la pasta. Pica la menta y espárcela por encima con el beicon crujiente.
 @ Reheat with a splash of milk or water until steaming hot. | Recaliéntalo con un chorrito de leche o agua hasta que humee.
 
-=== prawnorzo | b3a9d0fb | codromesco | Prawn and tomato orzo | Orzo con gambas y tomate | st48
+=== prawnorzo | b3a9d0fb | prawnorzo | Prawn and tomato orzo | Orzo con gambas y tomate | st48
 300 | 300 g | 5 | Orzo pasta | Orzo (pasta con forma de arroz) | orzo
 400 | | 1 | Raw prawns, peeled | Gambas crudas peladas | raw prawns
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -120,7 +120,7 @@
 > 1+0 10,11,12 | Take it off the heat and stir in the butter, parsley, lemon zest and a little of the juice. | Retira del fuego y añade la mantequilla, el perejil, la ralladura de limón y un poco del zumo.
 @ The orzo drinks the sauce in the fridge: reheat it with a good splash of water until the prawns are steaming hot. | El orzo absorbe la salsa en la nevera: recaliéntalo con un buen chorro de agua hasta que las gambas humeen.
 
-=== sweetsourchicken | 1677a75f | bowlfood | Sweet and sour chicken | Pollo agridulce | st48
+=== sweetsourchicken | 1677a75f | sweetsourchicken | Sweet and sour chicken | Pollo agridulce | st48
 600 | | 0 | Chicken breast | Pechuga de pollo
 24 | 3 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
 4 | ¾ tsp p | 6 | Salt | Sal
@@ -141,7 +141,7 @@
 > 1+0 1 | Turn the chicken through the sauce and serve at once, while the outside is still crisp. | Mezcla el pollo con la salsa y sírvelo enseguida, mientras siga crujiente por fuera.
 @ Reheat in a pan until the chicken is steaming hot. The coating is soft on the second day, the taste is the same. | Recaliéntalo en una sartén hasta que el pollo humee. Al segundo día el rebozado está blando, el sabor es el mismo.
 
-=== porklomein | abe60ce2 | wok | Pork lo mein with pak choi | Lo mein de cerdo con pak choi
+=== porklomein | abe60ce2 | porklomein | Pork lo mein with pak choi | Lo mein de cerdo con pak choi
 240 | 240 g | 5 | Dried egg noodles | Fideos de huevo secos | egg noodles, dry
 450 | | 0 | Pork fillet (tenderloin) | Solomillo de cerdo | pork tenderloin
 36 | 2 tbsp | 6 | Soy sauce | Salsa de soja | soy sauce
@@ -163,7 +163,7 @@
 > 2+0 1,2,3,4,5,12,13 | Add the noodles, pork, sauce and spring onions and toss for 2 minutes, until everything is steaming hot. Finish with the sesame oil. | Añade los fideos, el cerdo, la salsa y las cebolletas y saltea 2 minutos, hasta que todo humee. Termina con el aceite de sésamo.
 @ Reheat in a hot pan with a spoon of water until steaming. | Recaliéntalo en una sartén caliente con una cucharada de agua hasta que humee.
 
-=== mapotofu | 48f61750 | chili | Mapo tofu with beef | Mapo tofu con ternera
+=== mapotofu | 48f61750 | mapotofu | Mapo tofu with beef | Mapo tofu con ternera
 600 | 600 g | 2 | Silken tofu | Tofu sedoso | tofu, silken
 200 | | 0 | Beef mince | Carne picada de ternera
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -185,7 +185,7 @@
 @ Reheat gently until bubbling in the middle as well. | Recaliéntalo a fuego suave hasta que burbujee también en el centro.
 ! Brands of chilli bean paste differ a lot in salt: start with half and taste. | La sal cambia mucho de una marca a otra de pasta de habas y chile: empieza con la mitad y prueba.
 
-=== tofunoodles | 1336702b | wok | Vegetable noodles with crisp tofu | Fideos con verduras y tofu crujiente | st48
+=== tofunoodles | 1336702b | tofunoodles | Vegetable noodles with crisp tofu | Fideos con verduras y tofu crujiente | st48
 400 | 1 | 5 | Firm tofu | Tofu firme | tofu, firm
 24 | 3 tbsp p | 5 | Cornflour (cornstarch) | Maicena | cornflour
 40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -208,7 +208,7 @@
 @ Keep the tofu apart if you can. Reheat the noodles in a hot pan with a spoon of water and crisp the tofu beside them. | Guarda el tofu aparte si puedes. Recalienta los fideos en una sartén caliente con una cucharada de agua y dora el tofu al lado.
 ! With sugar or maple syrup in place of honey it is vegan. | Con azúcar o sirope de arce en lugar de miel es vegano.
 
-=== tomkha | 54d4c11a | soup | Thai coconut chicken soup (tom kha gai) | Sopa tailandesa de pollo y coco (tom kha gai)
+=== tomkha | 54d4c11a | tomkha | Thai coconut chicken soup (tom kha gai) | Sopa tailandesa de pollo y coco (tom kha gai)
 450 | | 0 | Chicken breast | Pechuga de pollo
 800 | 2 can | 5 | Coconut milk | Leche de coco
 500 | 500 ml | 7 | Chicken stock | Caldo de pollo
@@ -230,7 +230,7 @@
 @ Reheat gently until steaming hot and add a little fresh lime juice. | Recaliéntala a fuego suave hasta que humee y añade un poco de zumo de lima.
 ! Leave the lemongrass, galangal and lime leaves in the bowl: they give taste and are not eaten. | La hierba limón, la galanga y las hojas de lima se dejan en el plato: dan sabor y no se comen.
 
-=== panang | dbd9de5e | massaman | Thai panang beef curry | Curri panang tailandés de ternera
+=== panang | dbd9de5e | panang | Thai panang beef curry | Curri panang tailandés de ternera
 600 | | 0 | Beef sirloin or rump steak | Lomo bajo o cadera de ternera | beef sirloin
 400 | 1 can | 5 | Coconut milk | Leche de coco
 70 | 4 tbsp | 5 | Panang or red curry paste | Pasta de curri panang o rojo | panang curry paste
@@ -250,7 +250,7 @@
 @ Reheat gently until steaming hot all through. | Recaliéntalo a fuego suave hasta que humee por completo.
 ! Curry pastes differ in salt and heat, and most contain shrimp: start with 3 spoons and taste. | Las pastas de curri varían en sal y picante, y la mayoría lleva gamba: empieza con 3 cucharadas y prueba.
 
-=== eggcurry | 6f488905 | chickpeacurry | Egg curry with tomato and spinach | Curri de huevo con tomate y espinacas | st48
+=== eggcurry | 6f488905 | eggcurry | Egg curry with tomato and spinach | Curri de huevo con tomate y espinacas | st48
 440 | 8 | 2 | Eggs | Huevos
 40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
 240 | 2 | 3 | Onions | Cebollas | onion
@@ -272,7 +272,7 @@
 > 1+3 1,12,13 | Stir in the spinach and garam masala, add the eggs and simmer for 3 minutes. | Añade las espinacas y el garam masala, incorpora los huevos y cuece a fuego suave 3 minutos.
 @ Cut the eggs in half and reheat them in the sauce until steaming hot in the middle. | Corta los huevos por la mitad y recaliéntalos en la salsa hasta que humeen en el centro.
 
-=== kadaipaneer | c0e5c7f6 | matarpaneer | Paneer with peppers in spiced tomato sauce (kadai paneer) | Paneer con pimientos en salsa de tomate especiada (kadai paneer)
+=== kadaipaneer | c0e5c7f6 | kadaipaneer | Paneer with peppers in spiced tomato sauce (kadai paneer) | Paneer con pimientos en salsa de tomate especiada (kadai paneer)
 450 | 450 g | 2 | Paneer | Paneer
 40 | 3 tbsp p | 6 | Sunflower oil | Aceite de girasol
 240 | 2 | 3 | Onions | Cebollas | onion
@@ -294,7 +294,7 @@
 > 1+3 1,3,4,5,13,14 | Stir in the cream, garam masala, paneer, peppers and onion. Simmer for 3 minutes, until the paneer is soft and hot. | Añade la nata, el garam masala, el paneer, los pimientos y la cebolla. Cuece a fuego suave 3 minutos, hasta que el paneer esté tierno y caliente.
 @ Reheat gently with a splash of water until steaming hot. | Recaliéntalo a fuego suave con un chorrito de agua hasta que humee.
 
-=== chickenpiccata | a6b9532d | lemonchicken | Chicken piccata with lemon and capers | Piccata de pollo con limón y alcaparras
+=== chickenpiccata | a6b9532d | chickenpiccata | Chicken piccata with lemon and capers | Piccata de pollo con limón y alcaparras
 600 | | 0 | Chicken breast | Pechuga de pollo
 5 | ¾ tsp p | 6 | Salt | Sal
 0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
@@ -313,7 +313,7 @@
 > 2+0 1,8,9,10,11 | Take the pan off the heat. Swirl in the cold butter with the lemon juice and capers, then add the parsley and the chicken. | Retira la sartén del fuego. Añade la mantequilla fría con el zumo de limón y las alcaparras moviendo la sartén, y luego el perejil y el pollo.
 @ Reheat gently, covered, with a splash of water until the chicken is steaming hot. | Recaliéntalo tapado a fuego suave con un chorrito de agua hasta que el pollo humee.
 
-=== chorizocod | 50ae155f | haketagine | Cod with chorizo and white beans | Bacalao con chorizo y alubias blancas | st48
+=== chorizocod | 50ae155f | chorizocod | Cod with chorizo and white beans | Bacalao con chorizo y alubias blancas | st48
 600 | | 1 | Hake or cod fillet, skinless | Filete de merluza o bacalao sin piel | hake fillet
 120 | | 0 | Chorizo, for cooking | Chorizo para guisar | chorizo
 14 | 1 tbsp p | 6 | Olive oil | Aceite de oliva
@@ -332,7 +332,7 @@
 @ Cover and reheat gently until the fish is steaming hot in the middle. | Tapa y recalienta a fuego suave hasta que el pescado humee en el centro.
 + Crusty bread | Pan de corteza
 
-=== sloppyjoes | a92f940d | burger | Sloppy joes | Sloppy joes, bocadillo de carne picada en salsa | st48
+=== sloppyjoes | a92f940d | sloppyjoes | Sloppy joes | Sloppy joes, bocadillo de carne picada en salsa | st48
 500 | | 0 | Beef mince | Carne picada de ternera
 120 | 1 | 3 | Onion | Cebolla
 150 | 1 large | 3 | Green pepper | Pimiento verde | green pepper
@@ -351,7 +351,7 @@
 > 2+10 5,6,7,8,9,10 | Stir in the ketchup, tomato paste, Worcestershire sauce, mustard, sugar, salt and {150 ml} water. Simmer for 10 minutes, until it stays on a spoon. | Añade el kétchup, el concentrado de tomate, la salsa Worcestershire, la mostaza, el azúcar, la sal y {150 ml} de agua. Cuece a fuego suave 10 minutos, hasta que se sostenga en una cuchara.
 @ Toast the cut sides of the buns. Heat the meat until bubbling, pile it into the buns and put the sliced gherkins on top. | Tuesta los panes por el lado del corte. Calienta la carne hasta que burbujee, reparte en los panes y pon encima los pepinillos en rodajas.
 
-=== mushroomstroganoff | 9f9f2c95 | mushroombourguignon | Mushroom stroganoff | Stroganoff de champiñones
+=== mushroomstroganoff | 9f9f2c95 | mushroomstroganoff | Mushroom stroganoff | Stroganoff de champiñones
 800 | 800 g | 3 | Mushrooms | Champiñones
 40 | | 2 | Butter | Mantequilla
 240 | 2 | 3 | Onions | Cebollas | onion
@@ -371,7 +371,7 @@
 > 1+0 9,10,12 | Take the pan off the heat and stir in the sour cream, lemon juice and parsley. | Retira la sartén del fuego y añade la nata agria, el zumo de limón y el perejil.
 @ Reheat gently until steaming hot. It must not boil, or the sour cream splits. | Recaliéntalo a fuego suave hasta que humee. No debe hervir, o la nata agria se corta.
 
-=== beeftacos | e4860d24 | taco | Beef tacos with tomato salsa | Tacos de ternera con pico de gallo | st48
+=== beeftacos | e4860d24 | beeftacos | Beef tacos with tomato salsa | Tacos de ternera con pico de gallo | st48
 500 | | 0 | Beef mince | Carne picada de ternera
 120 | 1 | 3 | Onion | Cebolla
 8 | 2 clove | 3 | Garlic | Ajo
@@ -394,7 +394,7 @@
 > 7+0 ~ 9,10,11,12,13 | Cut the tomatoes into small cubes and chop the red onion and coriander finely. Mix them with the juice of the lime and the rest of the salt. | Corta los tomates en daditos y pica finos la cebolla morada y el cilantro. Mézclalos con el zumo de la lima y el resto de la sal.
 @ Shred the lettuce. Heat the meat until bubbling and warm the tortillas in a dry pan, 20 seconds on each side. Fill them with meat, lettuce, tomato salsa and cheese. | Corta la lechuga en tiras. Calienta la carne hasta que burbujee y las tortillas en una sartén seca, 20 segundos por cada lado. Rellénalas con carne, lechuga, pico de gallo y queso.
 
-=== chickenfajitas | 2b1485d9 | burritos | Chicken fajitas with peppers | Fajitas de pollo con pimientos | st48
+=== chickenfajitas | 2b1485d9 | chickenfajitas | Chicken fajitas with peppers | Fajitas de pollo con pimientos | st48
 600 | | 0 | Chicken breast | Pechuga de pollo
 27 | 2 tbsp p | 6 | Sunflower oil | Aceite de girasol
 4 | 2 tsp p | 6 | Smoked paprika | Pimentón ahumado
@@ -415,7 +415,7 @@
 > 1+0 7,8,9,10 | Put the vegetables back and stir in the lime juice. | Devuelve las verduras y añade el zumo de lima.
 @ Heat the filling in a hot pan until steaming. Warm the tortillas in a dry pan for 20 seconds on each side and fill them with a spoon of salsa and sour cream. | Calienta el relleno en una sartén caliente hasta que humee. Calienta las tortillas en una sartén seca 20 segundos por cada lado y rellénalas con una cucharada de salsa y de nata agria.
 
-=== lecso | 3c5e99ea | shakshuka | Lecsó, Hungarian pepper stew with sausage and eggs | Lecsó, guiso húngaro de pimientos con salchicha y huevo
+=== lecso | 3c5e99ea | lecso | Lecsó, Hungarian pepper stew with sausage and eggs | Lecsó, guiso húngaro de pimientos con salchicha y huevo
 700 | 4 large | 3 | Yellow or red peppers | Pimientos amarillos o rojos | red pepper
 240 | 2 | 3 | Onions | Cebollas | onion
 200 | | 0 | Smoked sausage | Salchicha ahumada | smoked sausage +1,9,10
@@ -432,7 +432,7 @@
 @ Reheat gently until steaming hot. | Recaliéntalo a fuego suave hasta que humee.
 + Crusty bread | Pan de corteza
 
-=== spetzofai | 743b70ab | sausagebeans | Greek sausage and pepper stew (spetzofai) | Guiso griego de salchicha y pimientos (spetzofai)
+=== spetzofai | 743b70ab | spetzofai | Greek sausage and pepper stew (spetzofai) | Guiso griego de salchicha y pimientos (spetzofai)
 500 | 6 large | 0 | Pork sausages | Salchichas frescas de cerdo | pork sausages +1,12
 300 | 2 | 3 | Green peppers | Pimientos verdes | green pepper
 300 | 2 | 3 | Red peppers | Pimientos rojos | red pepper
@@ -450,7 +450,7 @@
 > 2+10 1,7,8,9,10,11 | Pour in the wine and let it bubble away. Add the tomatoes, oregano, chilli flakes, salt and sausages and simmer for 10 minutes, until the sausages are 75 °C inside. | Vierte el vino y deja que se evapore. Añade el tomate, el orégano, los copos de chile, la sal y las salchichas y cuece a fuego suave 10 minutos, hasta que las salchichas lleguen a 75 °C por dentro.
 @ Cover and reheat gently until the sausages are steaming hot in the middle. | Tapa y recalienta a fuego suave hasta que las salchichas humeen en el centro.
 
-=== tomatotofu | 1b11cf87 | tofumousse | Vietnamese tofu in tomato sauce | Tofu vietnamita en salsa de tomate | st48
+=== tomatotofu | 1b11cf87 | tomatotofu | Vietnamese tofu in tomato sauce | Tofu vietnamita en salsa de tomate | st48
 600 | 600 g | 5 | Firm tofu | Tofu firme | tofu, firm
 54 | 4 tbsp p | 6 | Sunflower oil | Aceite de girasol
 80 | 2 | 3 | Shallots | Chalotas | shallots
@@ -469,7 +469,7 @@
 @ Reheat gently until steaming hot. | Recaliéntalo a fuego suave hasta que humee.
 ! With soy sauce in place of fish sauce it is vegan. | Con salsa de soja en lugar de salsa de pescado es vegano.
 
-=== courgettebolognese | a333e88a | pistou | Turkey bolognese with courgette ribbons | Boloñesa de pavo con cintas de calabacín | st48
+=== courgettebolognese | a333e88a | courgettebolognese | Turkey bolognese with courgette ribbons | Boloñesa de pavo con cintas de calabacín | st48
 600 | | 0 | Turkey mince | Carne picada de pavo
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 120 | 1 | 3 | Onion | Cebolla
@@ -489,7 +489,7 @@
 @ Turn the courgette ribbons in a hot pan with the rest of the oil and salt for 2 minutes, only until they bend. Spoon the hot sauce over and add the Parmesan. | Saltea las cintas de calabacín en una sartén caliente con el resto del aceite y de la sal 2 minutos, solo hasta que se doblen. Sirve la salsa caliente encima y añade el parmesano.
 ! Raw ribbons and sauce keep apart in the fridge. Cooked courgette turns watery. | Guarda en la nevera las cintas crudas y la salsa por separado. El calabacín cocinado suelta agua.
 
-=== zhajiang | 24b1d2a7 | peanutnoodles | Beijing noodles with pork and bean sauce | Fideos de Pekín con cerdo y salsa de soja fermentada | st48
+=== zhajiang | 24b1d2a7 | zhajiang | Beijing noodles with pork and bean sauce | Fideos de Pekín con cerdo y salsa de soja fermentada | st48
 280 | 280 g | 5 | Dried wheat noodles | Fideos de trigo secos | durum spaghetti, dried
 450 | | 0 | Pork mince | Carne picada de cerdo | pork mince
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -509,7 +509,7 @@
 > 1+0 1,5,9,10,11 | Put the sauce on the noodles with the cucumber, radishes and the rest of the spring onions. Everyone mixes their own bowl. | Pon la salsa sobre los fideos con el pepino, los rábanos y el resto de las cebolletas. Cada uno mezcla su plato.
 @ Keep the sauce, the noodles and the raw vegetables apart. Heat the sauce until bubbling and dip the noodles in boiling water for half a minute. | Guarda por separado la salsa, los fideos y las verduras crudas. Calienta la salsa hasta que burbujee y pasa los fideos por agua hirviendo medio minuto.
 
-=== creamychicken | 19c26ebd | tarragonchicken | Chicken breast in mushroom sauce | Pechuga de pollo en salsa de champiñones
+=== creamychicken | 19c26ebd | creamychicken | Chicken breast in mushroom sauce | Pechuga de pollo en salsa de champiñones
 600 | | 0 | Chicken breast | Pechuga de pollo
 5 | ¾ tsp p | 6 | Salt | Sal
 0.5 | ¼ tsp p | 6 | Black pepper | Pimienta negra
@@ -530,7 +530,7 @@
 > 1+0 12 | Scatter with the parsley. | Esparce el perejil por encima.
 @ Cover and reheat gently until the chicken is steaming hot in the middle. | Tapa y recalienta a fuego suave hasta que el pollo humee en el centro.
 
-=== misosalmon | 07edf745 | teriyaki | Miso salmon with soba and edamame | Salmón al miso con soba y edamame | st48
+=== misosalmon | 07edf745 | misosalmon | Miso salmon with soba and edamame | Salmón al miso con soba y edamame | st48
 500 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet, farmed
 36 | 2 tbsp | 5 | White miso paste | Miso blanco | miso +1
 14 | 2 tsp p | 5 | Honey | Miel
@@ -551,7 +551,7 @@
 @ Good cold, straight from the fridge. Or heat the salmon until steaming and leave the noodles cold. | Está bueno frío, directamente de la nevera. O calienta el salmón hasta que humee y deja los fideos fríos.
 ! Most dried soba contains wheat as well as buckwheat. | La mayoría de los fideos soba secos lleva trigo además de trigo sarraceno.
 
-=== chickengyros | 148ccddf | shawarma | Chicken gyros with tzatziki | Gyros de pollo con tzatziki
+=== chickengyros | 148ccddf | chickengyros | Chicken gyros with tzatziki | Gyros de pollo con tzatziki
 600 | | 0 | Chicken thighs, boneless | Contramuslos de pollo deshuesados | chicken thigh, boneless
 27 | 2 tbsp p | 6 | Olive oil | Aceite de oliva
 30 | 2 tbsp | 3 | Lemon juice | Zumo de limón
@@ -571,7 +571,7 @@
 > 11+0 1,2 | Fry the chicken in the rest of the oil in a wide pan over high heat, in two batches, 5 minutes each, until dark at the edges and 75 °C inside. | Fríe el pollo en el resto del aceite en una sartén ancha a fuego fuerte, en dos tandas de 5 minutos, hasta que esté oscuro por los bordes y a 75 °C por dentro.
 @ Heat the chicken in a hot pan until steaming and warm the pitas. Fill them with chicken, tzatziki, tomato and onion. | Calienta el pollo en una sartén caliente hasta que humee y calienta los panes de pita. Rellénalos con pollo, tzatziki, tomate y cebolla.
 
-=== porkpeppercorn | 452f26c2 | moutarde | Pork medallions in peppercorn sauce | Medallones de cerdo en salsa de pimienta
+=== porkpeppercorn | 452f26c2 | porkpeppercorn | Pork medallions in peppercorn sauce | Medallones de cerdo en salsa de pimienta
 600 | | 0 | Pork fillet (tenderloin) | Solomillo de cerdo | pork tenderloin
 5 | ¾ tsp p | 6 | Salt | Sal
 20 | 1½ tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -591,7 +591,7 @@
 > 1+0 1 | Pour the sauce over the pork. | Vierte la salsa sobre el cerdo.
 @ Warm the pork in its sauce over low heat until steaming hot in the middle. | Calienta el cerdo en su salsa a fuego bajo hasta que humee en el centro.
 
-=== saltimbocca | af38401a | lemonchicken | Chicken saltimbocca with sage | Saltimbocca de pollo con salvia
+=== saltimbocca | af38401a | saltimbocca | Chicken saltimbocca with sage | Saltimbocca de pollo con salvia
 600 | | 0 | Chicken breast | Pechuga de pollo
 90 | 8 slice | 0 | Prosciutto, thinly sliced | Jamón curado en lonchas finas (prosciutto) | prosciutto
 4 | 8 leaf | 4 | Sage | Salvia | sage
@@ -606,7 +606,7 @@
 > 2+0 1,7 | Take the pan off the heat and swirl in the cold butter. Put the chicken back, ham side up, and spoon the sauce around it. | Retira la sartén del fuego y añade la mantequilla fría moviendo la sartén. Devuelve el pollo con el jamón hacia arriba y reparte la salsa alrededor.
 @ Cover and reheat gently with a spoon of water until the chicken is steaming hot. | Tapa y recalienta a fuego suave con una cucharada de agua hasta que el pollo humee.
 
-=== dandan | ea0ee93b | noodle | Dan dan noodles with crisp pork | Fideos dan dan con cerdo crujiente | st48
+=== dandan | ea0ee93b | dandan | Dan dan noodles with crisp pork | Fideos dan dan con cerdo crujiente | st48
 280 | 280 g | 5 | Dried egg noodles | Fideos de huevo secos | egg noodles, dry
 400 | | 0 | Pork mince | Carne picada de cerdo | pork mince
 14 | 1 tbsp p | 6 | Sunflower oil | Aceite de girasol
@@ -629,7 +629,7 @@
 > 2+0 1,2,12,13 | Divide the sauce between the bowls. Put the drained noodles, pak choi, pork and spring onions on top. Mix before you eat. | Reparte la salsa en los platos. Pon encima los fideos escurridos, el pak choi, la carne y las cebolletas. Mezcla antes de comer.
 @ Chop the peanuts for the top. On the next day heat the pork and the sauce until steaming, each on its own, and dip the noodles in boiling water for half a minute. | Pica los cacahuetes para poner por encima. Al día siguiente calienta la carne y la salsa por separado hasta que humeen y pasa los fideos por agua hirviendo medio minuto.
 
-=== tunanicoise | 691aa14c | leaf | Tuna niçoise salad | Ensalada nizarda con atún | st48
+=== tunanicoise | 691aa14c | tunanicoise | Tuna niçoise salad | Ensalada nizarda con atún | st48
 600 | 600 g | 3 | Small potatoes | Patatas pequeñas | potato
 220 | 4 | 2 | Eggs | Huevos
 300 | 300 g | 3 | Green beans | Judías verdes | green beans

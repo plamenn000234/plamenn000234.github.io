@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { undoable } from "../core/undo";
   import { cap, t as tx, tf, lang, dloc, rt } from "../core/i18n.svelte";
   // The cooking diary: what was cooked, on which day, was it good, with the cook's own photo and note. It writes itself when a
   // dish is cooked step by step; "I cooked it today" on a dish adds the rest.
@@ -33,13 +34,13 @@
   <div class="mast"><a class="bk" href="#today"><Icon name="back" size={16} />{tx("Home")}</a><h1>{tx("Cooking diary")}</h1>
     {#if all.length}<p class="note">{all.length === 1 ? tx("Cooked 1 time, 1 dish.") : different === 1 ? tf("Cooked {0} times, 1 dish.", all.length) : tf("Cooked {0} times, {1} different dishes.", all.length, different)}</p>{/if}</div>
   {#if !diary.v.length || (home.d && !all.length)}
-    <Empty art="recipes" title={tx("Nothing cooked yet")}>{tx("Cook a dish step by step, or tap “I cooked it today” on its page. It shows up here with your photo and note.")}<div class="ea"><Button kind="pri" href="#dinners">{tx("All home dishes")}</Button></div></Empty>
+    <Empty art="diary" title={tx("Nothing cooked yet")}>{tx("Cook a dish step by step, or tap “I cooked it today” on its page. It shows up here with your photo and note.")}<div class="ea"><Button kind="pri" href="#dinners">{tx("All home dishes")}</Button></div></Empty>
   {:else if home.d}{void notes.v}
     <div class="tp"><Button small pressed={ed} onclick={() => (ed = !ed)}>{tx(ed ? "Done" : "Edit")}</Button></div>
     {#each M as m (m.k)}<section><h2>{mon(m.k)}</h2>
       <ul>{#each m.rows as e (e.k + e.d)}{@const w = what(e.k)}{#if w}{@const n = noteOf(e.k)}<li><a href={w.href}><span class="im" class:ph={!!mine[e.k]}><img src={mine[e.k] || w.img} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
         <span class="t"><small class="num">{day(e.d)}</small><b>{w.n}</b>{#if e.m !== undefined}<small class:good={e.m === 1}>{mark(e.m)}</small>{/if}{#if n}<small class="nt">{n}</small>{/if}</span></a>
-        {#if ed}<button aria-label="{tx('Remove from the diary')}: {w.n}, {day(e.d)}" onclick={() => forget(e.k, e.d)}><Icon name="trash" size={18} /></button>{/if}</li>{/if}{/each}</ul></section>{/each}
+        {#if ed}<button aria-label="{tx('Remove from the diary')}: {w.n}, {day(e.d)}" onclick={() => undoable("Removed from the diary", [diary], () => forget(e.k, e.d))}><Icon name="trash" size={18} /></button>{/if}</li>{/if}{/each}</ul></section>{/each}
   {/if}
 </div>
 <style>

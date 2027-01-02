@@ -2,7 +2,7 @@
   import { t as tx } from "../core/i18n.svelte";
   import ToolTile from "../ui/ToolTile.svelte";
   import Icon from "../ui/Icon.svelte";
-  import { TOOLS, TOOL_GROUPS, toolName } from "../tools/registry.svelte";
+  import { TOOLS, TOOL_GROUPS, findTools } from "../tools/registry.svelte";
   import { toolFavs } from "../core/kitchen.svelte";
   import { fold } from "../core/util";
   import { who } from "../core/who.svelte";
@@ -11,7 +11,7 @@
   const first = $derived(who.home ? HOME.map((id) => TOOLS.find((t) => t.id === id)!) : []);
   let q = $state("");
   const toks = $derived(fold(q).split(/\s+/).filter(Boolean));
-  const hit = $derived(TOOLS.filter((t) => toks.every((k) => fold(toolName(t) + " " + t.name + " " + t.desc + " " + t.kw + " " + t.group).includes(k))));
+  const hit = $derived(findTools(q));
   const pinned = $derived(toolFavs.v.map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean));
 </script>
 <div class="page">

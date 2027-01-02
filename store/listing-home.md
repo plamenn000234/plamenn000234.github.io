@@ -1,7 +1,7 @@
 # Google Play listing for home cooks (draft, 26.12.2026)
 
 Draft for the January store page. Nothing here is in Google Play yet: it goes there only with the owner's OK. The Android
-version it describes (3.5, versionCode 19) is live. Numbers checked against main on 26.12.2026: 52 sets, 156 dinners, 265 home
+version it describes (3.5, versionCode 19) is live. Numbers checked against main on 02.01.2027: 52 sets, 156 dinners, 297 home
 recipes, 8,806 cards, 176 lessons. English goes to en-US, en-GB, en-AU and en-IN, Spanish to es-ES, es-419 and es-US.
 
 **App name (30 of 30):** Toquebook: Meal Prep & Recipes
@@ -31,7 +31,7 @@ MEAL PREP FOR THE WAY YOU EAT
 • Calories and protein for every home recipe
 
 RECIPES IN PLAIN WORDS
-• 265 home recipes: batch cooking, soups, stews, bakes, breakfasts and healthy snacks
+• 297 home recipes: batch cooking, soups, stews, bakes, breakfasts and healthy snacks
 • Spoons and cups next to grams. In the US also pounds, ounces and °F
 • Search by what is in the fridge: chicken, beans, leek
 • Side dishes that go with each dinner, added to the shopping list
@@ -87,7 +87,7 @@ A TU MANERA DE COMER
 • Calorías y proteína en cada receta de casa
 
 RECETAS CON PALABRAS SENCILLAS
-• 265 recetas de casa: sopas, guisos, platos al horno, desayunos y tentempiés
+• 297 recetas de casa: sopas, guisos, platos al horno, desayunos y tentempiés
 • Cucharadas junto a los gramos
 • Busca por lo que hay en la nevera: pollo, alubias, puerro
 • Guarniciones para cada cena, incluidas en la lista de la compra
@@ -143,7 +143,7 @@ SO, WIE DU ISST
 • Kalorien und Protein bei jedem Rezept für zu Hause
 
 REZEPTE IN EINFACHEN WORTEN
-• 265 Rezepte für zu Hause: Suppen, Eintöpfe, Aufläufe, Frühstück und Snacks
+• 297 Rezepte für zu Hause: Suppen, Eintöpfe, Aufläufe, Frühstück und Snacks
 • Löffelmaße neben den Gramm
 • Suche nach dem, was im Kühlschrank liegt
 • Passende Beilagen, die mit auf die Einkaufsliste kommen
@@ -199,7 +199,7 @@ Die App ist auf Englisch und Spanisch. Kalorien, Protein und Allergene werden au
 • Калории и белок у каждого домашнего рецепта
 
 РЕЦЕПТЫ ПРОСТЫМИ СЛОВАМИ
-• 265 домашних рецептов: супы, рагу, запеканки, завтраки и перекусы
+• 297 домашних рецептов: супы, рагу, запеканки, завтраки и перекусы
 • Ложки рядом с граммами
 • Поиск по тому, что есть в холодильнике
 • Гарниры к ужинам, сразу в списке покупок
@@ -255,7 +255,7 @@ Die App ist auf Englisch und Spanisch. Kalorien, Protein und Allergene werden au
 • Калории и протеин при всяка домашна рецепта
 
 РЕЦЕПТИ С ПРОСТИ ДУМИ
-• 265 домашни рецепти: супи, яхнии, ястия на фурна, закуски и десерти
+• 297 домашни рецепти: супи, яхнии, ястия на фурна, закуски и десерти
 • Лъжици до грамовете
 • Търсене по това, което има в хладилника
 • Гарнитури към вечерите, направо в списъка за пазар
@@ -284,7 +284,7 @@ Die App ist auf Englisch und Spanisch. Kalorien, Protein und Allergene werden au
 
 ## Pictures
 
-- Phone screenshots: `screenshots-v11/01_set.png` … `08_all.png` (1080 × 1920), made by `tools/store_shots_home.mjs`.
-- Banner: `feature-graphic-home-1024x500.png`, made by `tools/store-home/make.mjs banner`.
+- Phone screenshots: `screenshots-v12/en/` and `/es/`, `01_set.png` … `08_all.png` (1620 × 2880), made by `tools/store_shots_v12.mjs en|es`. Other languages take the English ones.
+- Banner: `feature-graphic-home-1024x500.png` and `-es.png`, made by `tools/store-home/make.mjs banner`.
 - Promo, 30 s, 1920 × 1080, real app screens and real kitchen sounds (Freesound, CC0): `promo/toquebook-home-30s.mp4`, made by
   `tools/store-home/make.mjs film` and `tools/store-home/sound.sh`. Google Play takes it as a YouTube link.

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { dec } from "../core/dec";
-  import { t as tx, tf } from "../core/i18n.svelte";
+  import { t as tx, tf, rt } from "../core/i18n.svelte";
   // Menu engineering: each dish by popularity (how many sold) and by profit per portion.
   // Star = popular and profitable, Plowhorse = popular but low profit, Puzzle = profitable but rarely ordered, Dog = neither.
   // Popular = at least 70 % of an equal share of the sales (Kasavana & Smith). Profitable = profit per portion at or above the menu's weighted average.
@@ -33,7 +33,7 @@
       const r = byId.get(id)!, x = M.v.rows[id] || {}, ac = autoCost(id);
       const cost = x.c !== "" && x.c != null && n0(x.c) ? n0(x.c) : ac, price = n0(x.p), sold = n0(x.n), net = price / vat;
       const cm = cost != null && price ? net - cost : null;
-      return { id, t: r.t, cost, ac, price, sold, net, cm, fc: cost != null && net ? (cost / net) * 100 : null };
+      return { id, t: rt(r), cost, ac, price, sold, net, cm, fc: cost != null && net ? (cost / net) * 100 : null };
     });
     const ok = rows.filter((r) => r.cm != null && r.sold > 0);
     const total = ok.reduce((a, r) => a + r.sold, 0);
@@ -55,8 +55,8 @@
   };
   const c = curSym(), m2 = (v: number | null) => (v == null || !isFinite(v) ? "–" : dec((Math.round(v * 100) / 100).toFixed(2)));
   function text() {
-    let t = "MENU ENGINEERING · " + (srcs.find((x) => x[0] === M.v.src)?.[1] || "") + "\n" + res.total + " sold · average profit " + money(res.avgCm) + " per portion\n";
-    for (const k of ["Star", "Plowhorse", "Puzzle", "Dog"]) { const a = res.rows.filter((r) => r.cls === k); if (a.length) t += "\n" + k.toUpperCase() + "\n" + a.map((r) => "- " + r.t + ": " + r.sold + " sold, profit " + money(r.cm!) + ", food cost " + f1(r.fc!) + " %").join("\n") + "\n" + ADVICE[k] + "\n"; }
+    let t = tx("Menu engineering").toUpperCase() + " · " + (srcs.find((x) => x[0] === M.v.src)?.[1] || "") + "\n" + tx("Portions sold") + ": " + res.total + " · " + tx("Average profit") + ": " + money(res.avgCm) + "\n";
+    for (const k of ["Star", "Plowhorse", "Puzzle", "Dog"]) { const a = res.rows.filter((r) => r.cls === k); if (a.length) t += "\n" + tx(k).toUpperCase() + "\n" + a.map((r) => `- ${r.t}: ${r.sold} ${tx("sold")} · ${tx("Average profit")} ${money(r.cm!)} · ${tx("Food cost")} ${f1(r.fc!)} %`).join("\n") + "\n" + tx(ADVICE[k]) + "\n"; }
     return t;
   }
 </script>

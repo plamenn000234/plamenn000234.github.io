@@ -24,8 +24,12 @@ export function haptic(ms = 12) { try { if (window.ChefsheetApp?.haptic) window.
 
 /* ---------- toast ---------- */
 class Toasts { msg = $state(""); n = $state(0); cue = $state<Cue | undefined>(undefined); private t: any = 0;
+  /** the change that can be taken back while the message is on the screen (core/undo.ts) */
+  act = $state.raw<{ go: () => void; ok: () => boolean } | null>(null);
   /** cue: Fuego reacts (the one on screen, or a small one in the toast). */
-  show(m: string, cue?: Cue) { haptic(); this.msg = tx(m); this.cue = cue; this.n++; clearTimeout(this.t); this.t = setTimeout(() => (this.msg = ""), 2600); if (cue) fuego.cue(cue); } }
+  show(m: string, cue?: Cue, ms = 2600) { haptic(); this.act = null; this.msg = tx(m); this.cue = cue; this.n++; clearTimeout(this.t); this.t = setTimeout(() => this.hide(), ms); if (cue) fuego.cue(cue); }
+  hide() { this.msg = ""; this.act = null; }
+  undo(m: string, go: () => void, ok: () => boolean, cue?: Cue) { this.show(m, cue, 6000); this.act = { go, ok }; } }
 export const toast = new Toasts();
 
 /* ---------- timers ---------- */

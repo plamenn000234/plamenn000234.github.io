@@ -4,7 +4,7 @@
 <script lang="ts">
   import { lifeHit } from "../core/life";
   import { softWin } from "../core/review";
-  import { t as tx, spoonText, tf, nf, pn, rt, rs } from "../core/i18n.svelte";
+  import { t as tx, spoonText, tf, nf, pn, rt, rs, tp } from "../core/i18n.svelte";
   import { dec } from "../core/dec";
   // The recipe: a short header, portions, then the grams. Tools for this batch, notes and card details follow the method.
   import { untrack } from "svelte";
@@ -19,6 +19,7 @@
   import ScaleBy from "../ui/ScaleBy.svelte";
   import Timed from "../ui/Timed.svelte";
   import Empty from "../ui/Empty.svelte";
+  import BigDish from "../ui/BigDish.svelte";
   import Allergen from "../ui/Allergen.svelte";
   import ReportFix from "../ui/ReportFix.svelte";
   import { shareLink, shareUrl, errText } from "../core/cloud.svelte";
@@ -30,6 +31,8 @@
   import { foldersOf } from "../core/folders.svelte";
   import FolderSheet from "../ui/FolderSheet.svelte";
   import { favs, toggleFav, seen, addLine, inOrder, ord, recipeCost, money } from "../core/kitchen.svelte";
+  import { weekTap } from "../core/weekTap";
+  import { undoable } from "../core/undo";
   import { toast, shareText, copyText, haptic } from "../core/ui.svelte";
   import { TOOLS, openWith } from "../tools/registry.svelte";
   import { router } from "../core/router.svelte";
@@ -42,7 +45,7 @@
   import { cloud } from "../core/cloud.svelte";
   import { fmtD } from "../core/files";
   import { cardTime, minText, equipment, station, versions, lessonsFor } from "../core/cardinfo";
-  import { home, inWeek, toggleWeek, wk } from "../core/weekState.svelte";
+  import { home, inWeek, wk } from "../core/weekState.svelte";
   import { notEaten } from "../core/weekText";
   import { keepHours } from "../core/week";
   import { BASE } from "../core/home";
@@ -62,7 +65,7 @@
   let p = $state(1);
   let sbOpen = $state(false), why = $state(""), whyP = 0; // "scale by portion size / from what I have" panel and what it scaled to
   $effect(() => { if (p !== whyP) why = ""; });
-  function week() { if (r) toast.show(tx(toggleWeek(r.id) ? "Added to my week" : "Removed from my week")); }
+  function week() { if (r) weekTap(r.id, false); }
   let editNote = $state(false), draft = $state(""), more = $state(false), folder = $state(false);
   // a kitchen note the chef wrote sits at the top, where the cook reads it before cooking; "add a note" waits at the bottom
   let noteAt = $state<"top" | "bottom">("bottom");
@@ -159,7 +162,7 @@
   }
   function text() {
     if (!r || !d) return "";
-    let t = `${[rt(r), rs(r)].filter(Boolean).join(" · ")}\n${por(p)}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
+    let t = `${[rt(r), rs(r)].filter(Boolean).join(" · ")}\n${tp(por(p))}${r.pg ? " × " + r.pg + " " + (r.pu || "g") : ""}\n`;
     d.c.forEach((c) => { t += `\n${c[0] ? headOf(headIn(d, c), p !== r!.N).toUpperCase() + "\n" : ""}`; c[2].forEach((x) => (t += `${pn(x[0])} — ${typeof x[1] === "number" ? fmtG((x[1] * p) / r.N) + small(x[0], (x[1] * p) / r.N) : x[1]}\n`)); if (c[3].length) t += "\n" + stepsIn(d, c).map((s, i) => `${i + 1}. ${s}`).join("\n") + "\n"; });
     if (note) t += `\n${tx("Notes")}: ${note}`;
     if (d.st) t += `\n${tx("Storage")}: ${storeIn(d)}`; if (r.algs.length) t += `\n${tx("Allergens:")} ${r.algs.map((a) => tx(ALG[a])).join(", ")}`;
@@ -186,14 +189,13 @@
 {/snippet}
 {#snippet homeLink()}{#if hv}<a class="hv" href="#h-{hv.k}"><span><b>{tx("Home version")}</b><small>{tx("The same dish in plain words, with spoons and cans, for 4 people")}</small></span><Icon name="fwd" size={16} /></a>{/if}{/snippet}
 {#if !r}
-  <div class="page"><Empty art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
+  <div class="page"><Empty page art="search" title={tx("This dish is not on the menu")}><a href="#recipes">{tx("Back to all recipes")}</a></Empty></div>
 {:else}
 <article class="page sheet">
-  <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a></div>
+  <div class="mast slim"><a class="bk" href="#recipes" onclick={(e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }}><Icon name="back" size={16} />{tx("Back")}</a><span class="stand" data-hero aria-hidden="true"><BigDish art={hv ? hv.art : dishPic(r)} /></span></div>
   <div class="ticket rt hang">
   <p class="serial"><span>TQ-{r.id.slice(0, 5).toUpperCase()}</span><span>{tx("Base")} {r.N}</span></p>
   <header class="hd">
-    <div class="art"><Dish kind={dishPic(r)} size={72} /></div>
     <p class="eyebrow"><a href="#c-{D.folders[r.f][1]}">{tx(D.folders[r.f][0])}</a>{#if r.sub}{@const m = /^(.+) \((.+)\)$/.exec(r.sub)}{" · " + tx(m ? m[1] : r.sub)}{#if m}<span class="orig">{" " + m[2]}</span>{/if}{/if}</p>
     <h1>{rt(r)}</h1>
     {#if r.s}<p class="sub">{rs(r)}</p>{/if}
@@ -211,7 +213,7 @@
     {#if who.home}<Button kind={iw ? "line" : "pri"} icon={iw ? "check" : "plus"} onclick={week}>{tx(iw ? "In my week" : "Add to my week")}</Button>
     {:else}<Button kind={io ? "line" : "pri"} onclick={() => { const on = addLine(r.id); toast.show(on ? "Heard. On the order" : "86'd from the order", on ? "heard" : "eightysix"); }}><OrderMark on={io} />{tx(io ? "In the order" : "Add to order")}</Button>{/if}
     <a class="cookb" title={tx("Cook mode: one step at a time, the screen stays on")} href="#cook-{r.id}?p={p}"><Icon name="flame" size={18} />{tx("Cook")}</a>
-    <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => toast.show(toggleFav(r.id) ? "Added to favourites" : "Removed from favourites")}><FavStar on={fav} /></button>
+    <button class="rb" class:on={fav} aria-pressed={fav} aria-label={tx("Favourite")} onclick={() => (fav ? undoable("Removed from favourites", [favs], () => toggleFav(r.id)) : (toggleFav(r.id), toast.show("Added to favourites")))}><FavStar on={fav} /></button>
     <button class="rb" class:open={more} aria-expanded={more} aria-label={tx("More")} onclick={() => (more = !more)}><Icon name="more" size={20} /></button>
   </div>
   {#if who.home}<p class="wf note">{wfit}{#if iw}. <a href="#week">{tx("Open my week")}</a>{/if}</p>{@render homeLink()}{/if}
@@ -324,15 +326,9 @@
   .rt { padding: 34px 16px 16px; margin-bottom: 22px; }
   .mp { display: grid; gap: 10px; margin-top: 10px; } .mp:empty { display: none; }
   .rt .pass { margin-bottom: 0; box-shadow: inset 0 1px 0 var(--line); }
-  .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; padding: 4px 0 0; }
-  .hd > :not(.art) { grid-column: 2; }
-  .hd .art { grid-row: 1 / span 3; margin: 2px 0 0; }
-  /* no photo of the real dish: a small mark of the dish type, the name carries the header */
-  .art { display: grid; place-items: center; }
-  .art :global(.dish) { width: 56px !important; height: 56px !important; }
-  .art :global(.dish) { animation: rise .5s var(--ease-out) both; }
-  @keyframes rise { from { transform: translateY(10px) scale(.94); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .art :global(.dish) { animation: none; } }
+  .hd { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 4px 0 0; }
+  /* the dish stands on the rail beside the way back, its card hangs under it */
+  .mast.slim { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding-bottom: 5px; } .stand { position: relative; z-index: 1; display: grid; grid-template-rows: 100%; align-items: end; justify-items: end; height: 120px; max-width: 200px; margin-bottom: -9px; } .stand :global(.dish) { align-self: end; margin-bottom: -6px; }
   .hd .eyebrow a { color: inherit; }
   h1 { font-size: clamp(30px, 8.4vw, 42px); line-height: 1.02; }
   .hd .eyebrow { margin: 0; }
@@ -388,6 +384,7 @@
   .qk { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); }
   .qk button { min-width: 44px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: var(--r-c); background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, box-shadow .2s; }
   .qk button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
+  @media (max-width: 480px) { :global(html.bigtext) .acts > :global(:first-child) { flex-basis: 100%; } :global(html.bigtext) .acts .cookb { flex: 1; justify-content: center; } }
   :global(html.bigtext) dd small { display: block; font-size: calc(13px * var(--cap)); }
   .fx { margin-left: auto; }
   @media (max-width: 560px) { .fx { margin-left: 0; width: 100%; } }
@@ -441,9 +438,7 @@
   /* phones: grams on the first screen. Compact ticket (no serial line, the batch is in the pass anyway), one-line
      section label, smaller title, allergens on one row; ingredients start right under the scaler */
   @media (max-width: 600px) {
-    .mast.slim { padding: 0 0 20px; } .rt { padding: 22px 14px 10px; margin-bottom: 12px; } .rt .serial { display: none; }
-    .art :global(.dish) { width: 40px !important; height: 40px !important; animation: none; }
-    .hd { column-gap: 12px; } .hd .art { grid-row: 1 / span 2; }
+    .mast.slim { padding: 0 0 5px; } .stand { height: 84px; max-width: 120px; margin-top: 4px; } .stand :global(.dish) { width: 88px !important; height: 88px !important; } .rt { padding: 22px 14px 10px; margin-bottom: 12px; } .rt .serial { display: none; }
     .hd .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     h1 { font-size: clamp(24px, 6.8vw, 30px); line-height: 1.04; }
     .sub { font-size: 14px; line-height: 1.3; }

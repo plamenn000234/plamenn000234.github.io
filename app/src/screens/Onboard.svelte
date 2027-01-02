@@ -11,7 +11,7 @@
   import { favs, ord } from "../core/kitchen.svelte";
   import { shareText, copyText, toast } from "../core/ui.svelte";
   let by = $state(LP.v.chef || LP.v.name || ""), st = $state(""), days = $state(14);
-  let mods = $state(new Set<string>()), recs = $state(new Set<string>()), check = $state(CHECK.join("\n"));
+  let mods = $state(new Set<string>()), recs = $state(new Set<string>()), check = $state(CHECK.map((x) => tx(x)).join("\n"));
   // Recipes to choose from: the current order and the favourites, library recipes only (own recipes stay on this phone).
   const pool = [...new Set([...ord.v.lines.map((l) => l.id), ...favs.v])].map((id) => byId.get(id)).filter((r) => r && !r.mine).slice(0, 40);
   const tog = (s: Set<string>, k: string) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; };

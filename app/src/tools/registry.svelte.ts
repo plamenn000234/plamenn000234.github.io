@@ -3,6 +3,8 @@ import { who } from "../core/who.svelte";
 import type { Component } from "svelte";
 import type { Recipe, Detail } from "../core/catalog";
 import { read, KEYS } from "../core/store.svelte";
+import { fold } from "../core/util";
+import { t as tx, lang } from "../core/i18n.svelte";
 
 export interface FromRecipe { r: Recipe; d: Detail | null; portions: number; raw: number; cooked: number | null; costPortion: number | null }
 export interface ToolDef {
@@ -64,6 +66,25 @@ export const TOOLS: ToolDef[] = [
 ];
 /** Some names are kitchen talk: a home cook sees the plain one. */
 export const toolName = (t: ToolDef) => (who.home && t.home) || t.name;
+/** What a Spanish kitchen types when it looks for a tool; the names and lines of the tools are searched in Spanish too. */
+const KW_ES: Record<string, string> = {
+  yield: "merma mermas rendimiento limpieza desperdicio crudo cocido peso bruto neto", bakers: "pan pizza masa madre harina hidratacion panadero porcentaje", buffet: "bufe invitados comensales gramos por persona cantidad banquete",
+  doneness: "punto de la carne temperatura interna sonda poco hecho al punto muy hecho reposo filete chuleton solomillo cerdo pollo pavo pato salmon atun", sousvide: "vacio bano maria bolsa baja temperatura ronner", salt: "sal salmuera sazonar porcentaje salar",
+  gel: "gelatina hojas laminas agar espesante espesar almidon maicena roux xantana panna cotta terrina", cost: "precio coste escandallo margen iva beneficio carta venta", menu: "ingenieria de menu ventas margen estrella popularidad carta",
+  convert: "convertir conversion medidas tazas cucharadas cucharaditas onzas libras gramos mililitros huevos", pans: "molde bandeja gastronorm tamano redondo cuadrado escalar", trim: "merma bruto neto limpieza hueso compra kilo limpio",
+  subs: "sustituir sustituto sustitutos reemplazar cambiar en lugar de sin huevo sin mantequilla nata", ratios: "proporcion proporciones basicas vinagreta mayonesa roux masa choux quebrada crepes natillas crema inglesa", par: "pedido existencias minimo cuanto preparar prevision",
+  oven: "horno aire ventilador conveccion temperatura grados fahrenheit gas", thaw: "descongelar descongelacion congelado nevera pavo agua fria", pastry: "azucar almibar jarabe brix caramelo bola blanda templar chocolate atemperar cobertura",
+  cure: "curado curar nitrito nitritos sal de cura bacon jamon salchichon chorizo embutido", gelato: "helado helados sorbete dextrosa solidos grasa", bar: "coctel cocteles alcohol graduacion dilucion ponche barra bebidas",
+  shelf: "vida util caducidad consumo preferente etiqueta etiquetas fecha conservacion nevera", glossary: "glosario diccionario traducir terminos",
+};
+const PLAIN = /^(de|del|la|el|los|las|un|una|para|por|con|en|y|the|a|of|for|and|to|how)$/;
+/** The tools that have every word of a search, in English and in the language of the app. */
+export function findTools(q: string): ToolDef[] {
+  const ws = fold(q).split(/\s+/).filter(Boolean), w = ws.filter((x) => !PLAIN.test(x)); if (!w.length) return [];
+  const hit = TOOLS.filter((t) => { const en = fold([toolName(t), t.name, t.desc, t.kw, t.group].join(" ")), es = lang.v === "es" ? " " + fold([tx(toolName(t)), tx(t.name), tx(t.desc), tx(t.group), KW_ES[t.id] || ""].join(" ")) : ""; return w.every((k) => en.includes(k) || es.includes(" " + k)); });
+  // Yield and Trim are two views of one tool with one name: one line for both
+  return hit.some((t) => t.id === "yield") ? hit.filter((t) => t.id !== "trim") : hit;
+}
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);
 
 /** Live inputs of each tool for this session, plus where they came from. */
@@ -72,5 +93,5 @@ export function openWith(id: string, x: FromRecipe) {
   const t = toolById(id); if (!t) return;
   const s = (TS[id] = TS[id] || {});
   Object.assign(s, t.fromRecipe?.(x) || {});
-  s.from = x.r.id; s.fromLabel = x.r.t + " · " + x.portions + " portions";
+  s.from = x.r.id; s.fromN = x.portions;
 }

@@ -127,6 +127,8 @@ export const num = (s: unknown) => {
   return m.length > 1 && /[–-]/.test(String(s)) ? (parseFloat(m[0]) + parseFloat(m[1])) / 2 : parseFloat(m[0]);
 };
 export const f1 = (v: number) => (isFinite(v) ? dec((Math.round(v * 10) / 10).toLocaleString("en")) : "–");
+/** Three digits that count: 0.125, 2.84, 48, 1,250. For conversions, where one decimal turned 125 g into "0.1 kg". */
+export const f3 = (v: number) => (isFinite(v) ? dec(Number(v >= 1000 ? Math.round(v) : v.toPrecision(3)).toLocaleString("en", { maximumFractionDigits: 3 })) : "–");
 export const f0 = (v: number) => (isFinite(v) ? dec(Math.round(v).toLocaleString("en")) : "–");
 export function fmtT(s: number) {
   s = Math.max(0, Math.ceil(s));
@@ -208,3 +210,10 @@ export const b64u = (s: string) => btoa(String.fromCharCode(...new TextEncoder()
 export const unb64u = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
 /** This app's own address without the hash, for links that open a screen of it. */
 export const appBase = () => location.href.replace(/[#?].*$/, "");
+/** The number of the day where the cook is: what changes once a day must not change in the middle of an American evening. */
+export const localDay = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
+/** "2027-03-28": the day `n` days from today, by the calendar (the day the clocks change has 23 or 25 hours). */
+export function dayKeyIn(n = 0) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+const TR: Record<string, string> = { "œ": "oe", "Œ": "Oe", "æ": "ae", "Æ": "Ae", "ø": "o", "Ø": "O", "ß": "ss", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "þ": "th", "ð": "d", "ı": "i" };
+/** A name as an address on toquebook.app: the same as slug() in tools/build_site.py. */
+export const slug = (n: string) => n.replace(/[œŒæÆøØßđĐłŁþðı]/g, (c) => TR[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "recipe";

@@ -7,7 +7,7 @@ import { curText } from "./dec";
 import { lifeHit } from "./life";
 import { ticked, toggle, type Ticks } from "./ticks";
 import { fmtDay } from "./files";
-import { t as tx, tf, pn } from "./i18n.svelte";
+import { t as tx, tf, pn, rn } from "./i18n.svelte";
 
 export interface Line { id: string; pax: number | null | ""; mode: "buffet" | "plated"; gpg: number | null; pre: string | null; k: number }
 export interface Order { name: string; date: string; pax: number; reserve: number; lines: Line[]; sid: string | null; /** ticked off in the prep plan and the shopping (ticks.ts) */ done?: Ticks }
@@ -105,7 +105,7 @@ export function tally(dishes: { r: Recipe; p: number }[]) {
   const secs: Item[][] = D.sections.map(() => []);
   for (const e of acc.values()) { const q = roundQty(e.q, e.unit); if (q > 0) secs[e.sec].push({ ...e, q }); }
   secs.forEach((s) => s.sort((a, b) => pn(a.name).localeCompare(pn(b.name))));
-  const miss = dishes.filter((x) => !x.r.lines.length).map((x) => x.r.name);
+  const miss = dishes.filter((x) => !x.r.lines.length).map((x) => rn(x.r));
   const cost = { sum: 0, n: 0 };
   const buy = { sum: 0, n: 0 };
   for (const s of secs) for (const it of s) {
@@ -122,7 +122,7 @@ export function saveOrder() {
   if (!ord.v.lines.length) return null;
   const o = ord.v, s = read<Saved[]>(KEYS.saved, []);
   if (!o.sid) o.sid = "l" + Date.now().toString(36);
-  const rec: Saved = { kind: "order", id: o.sid, name: o.name || "Untitled order", date: o.date || "", pax: Number(o.pax) || 0, reserve: Number(o.reserve) || 0,
+  const rec: Saved = { kind: "order", id: o.sid, name: o.name || tx("Untitled order"), date: o.date || "", pax: Number(o.pax) || 0, reserve: Number(o.reserve) || 0,
     lines: o.lines.map((l) => ({ id: l.id, pax: l.pax, mode: l.mode, gpg: l.gpg, pre: l.pre || null, k: Number(l.k) || 1 })), updatedAt: Date.now(), ...(o.done ? { done: { ...o.done } } : {}) };
   const i = s.findIndex((x) => x.id === o.sid); if (i >= 0) s[i] = rec; else s.unshift(rec);
   write(KEYS.saved, s); ord.save(); return rec;
@@ -139,7 +139,7 @@ export function orderText(c = compute()) {
   const o = ord.v;
   let t = `${tx("Order list").toUpperCase()}${o.name ? " · " + o.name : ""}\n${fmtDay(o.date) || tx("no date")} · ${o.pax} ${tx("guests · reserve")} ${o.reserve}%\n`;
   c.secs.forEach((s, i) => { if (!s.length) return; t += `\n${tx(D.sections[i]).toUpperCase()}\n`; s.forEach((it) => (t += `${pn(it.name)} — ${qtyText(it.q, it.unit)}${it.pk ? ` (${it.pk} × ${it.pz} ${tx(it.unit)})` : ""}\n`)); });
-  t += `\n${tx("Dishes")}:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${r.name} (${wholeP(portions(l))} ${tx("portions")})` : ""; }).join("\n");
+  t += `\n${tx("Dishes")}:\n` + o.lines.map((l) => { const r = byId.get(l.id); return r ? `- ${rn(r)} (${wholeP(portions(l))} ${tx("portions")})` : ""; }).join("\n");
   if (c.algs.length) t += `\n${tx("Allergens:")} ${c.algs.map((a) => a + " " + tx(ALG[a])).join(", ")}`;
   if (c.miss.length) t += `\n${tx("Not counted (no product data yet):")} ${c.miss.join(", ")}`;
   if (c.cost.n) t += `\n${tx("Food cost")}: ${money(c.cost.sum)}${c.cost.n < c.count ? ` (${tf("prices for {0} of {1}", c.cost.n, c.count)} ${tx("products")})` : ""}${c.buy.n ? ` · ${tx("buying whole packs")} ${money(c.buy.sum)}` : ""}`;

@@ -25,3 +25,6 @@ describe("how people type a home dish", () => {
   it("the words in the name come first", () => expect(names("tomato soup")[0]).toMatch(/tomato.*soup/i));
   it("spring rolls are not rolled pastry, roast chicken is not noodles with roasted peanuts", () => { expect(names("spring rolls")).toEqual([]); expect(names("roast chicken").join()).not.toMatch(/noodles/i); });
 });
+describe("without", () => {
+  it("a cake without eggs is not an answer to eggs, but it is one to cake without eggs", () => { const no = /without [^,]*egg/i; expect(all.some(([, h]) => no.test(h.n[0]))).toBe(true); for (const n of names("egg")) expect(n).not.toMatch(no); expect(names("cake without eggs").some((n) => no.test(n))).toBe(true); });
+});
